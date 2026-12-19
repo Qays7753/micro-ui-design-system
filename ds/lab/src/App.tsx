@@ -2141,10 +2141,52 @@ export function App() {
               onChange={setChipsMulti}
             />
           </div>
-          {/* #84 (الملحق ب، P4): عينة «قابل للتمرير» حُذفت — لا صف فلاتر
-              يتمرر أفقياً؛ الصف المتمرر نمط محظور (الفحص 44)، والاختيار
-              المتعدد أعلاه يعرض الوضع الافتراضي كاملاً. حالات الخلية
-              والقائمة (cells + menu†) في قسم filter-cells تحته. */}
+          {/* 79(…) / القسم 3 (MICRO-POLISH-R2-1.0): الأنواع الثلاثة
+              بثلاثة أشكال لا رابع — رقاقة القيمة بسهمها في النهاية
+              (يفتح قائمة/ورقة وحده — ف12)، ورقاقة التشغيل بلا سهم
+              (✓ في البداية حين تُشغّل)، ورقاقة العدّاد «الفلاتر · N»
+              بشكل المختار؛ وكلها في السطر الواحد الذي يتمرر (ف20). */}
+          <div className="lab-row lab-row--full" data-ds-check="filter-chips-kinds">
+            <span className="lab-label">{t('lab.chipsKinds')}</span>
+            <FilterChips
+              label={t('filter.groupName')}
+              leading={[
+                { value: 'from', label: t('filter.from'), variant: 'select', selectedLabel: 'عمّان', open: false },
+                { value: 'day', label: t('filter.day'), variant: 'select' },
+                { value: 'verified', label: 'موثّق' },
+                { value: 'all', label: t('button.all') },
+              ]}
+              value={['verified']}
+              onChange={() => {}}
+              onChipOpen={() => setToastText(t('filter.from'))}
+              counter={{ label: t('lab.filtersCounter') }}
+              appliedCount={2}
+              onAllFilters={() => setToastText(t('filter.allFilters'))}
+            />
+          </div>
+          {/* 79/ف20: السطر الواحد الذي يتمرر — ثمان رقاقات متنوعة
+              الأحجام على سطر واحد بلا لفّ، والحافة الظاهرة ≥ 24؛
+              على 320 وعلى خط 200% كذلك (المسبار يقيس الصف نفسه). */}
+          <div className="lab-row lab-row--full" data-ds-check="filter-chips-oneline">
+            <span className="lab-label">{t('lab.chipsOneLine')}</span>
+            <FilterChips
+              label={t('filter.groupName')}
+              leading={[
+                { value: 'from', label: t('filter.from'), variant: 'select', selectedLabel: 'عمّان' },
+                { value: 'day', label: t('filter.day'), variant: 'select' },
+                { value: 'in', label: t('movement.in') },
+                { value: 'out', label: t('movement.out') },
+                { value: 'transfer', label: t('movement.transfer') },
+                { value: 'all', label: t('button.all') },
+                { value: 'in2', label: t('movement.in') },
+                { value: 'out2', label: t('movement.out') },
+              ]}
+              value={['in']}
+              onChange={() => {}}
+              counter={{ label: t('lab.filtersCounter') }}
+              appliedCount={1}
+            />
+          </div>
         </section>
 
         {/* ---- FilterChips layout="cells" (ADDENDUM-B 1أ/1ج, ب1/ب5/ب6): the
@@ -5239,7 +5281,7 @@ export function App() {
             </div>
           </div>
           {/* القرار 79(أ)/ف8 (MICRO-POLISH-R2-1.0 §1): ارتفاع المحتوى —
-              height="content" يسقط الأرضية الثابتة 152 فلا فراغ مفروض،
+              contentHeight يسقط الأرضية الثابتة 152 فلا فراغ مفروض،
               ومربعا الصف الواحد يأخذان ارتفاع الأطول (align-items:
               stretch مكتوبة في عقد الشبكة). بلطتان بلا وصف (سطران)
               وبلطتان بسطر وصف (ثلاثة) — كلها ارتفاع واحد في الصف،
@@ -5249,7 +5291,7 @@ export function App() {
             <div className="mds-tile-grid" data-ds-check="tile-height-content">
               <Tile
                 corner="auto"
-                height="content"
+                contentHeight
                 label={t('fund.cashDrawer')}
                 leading={<FundCashIcon size={20} />}
                 value={<Money value="271.250" size="lg" />}
@@ -5257,7 +5299,7 @@ export function App() {
               />
               <Tile
                 corner="auto"
-                height="content"
+                contentHeight
                 label={getMoneyTexts().forYou}
                 leading={<ArrowDownLeftIcon size={20} />}
                 value={<Money value="82.500" size="lg" />}
@@ -5266,7 +5308,7 @@ export function App() {
               />
               <Tile
                 corner="auto"
-                height="content"
+                contentHeight
                 label={t('fund.bankAccount')}
                 leading={<FundBankIcon size={20} />}
                 value={<Money value="327.250" size="lg" />}
@@ -5274,7 +5316,7 @@ export function App() {
               />
               <Tile
                 corner="auto"
-                height="content"
+                contentHeight
                 label={getMoneyTexts().againstYou}
                 leading={<ArrowUpRightIcon size={20} />}
                 value={<Money value="1472" size="lg" />}

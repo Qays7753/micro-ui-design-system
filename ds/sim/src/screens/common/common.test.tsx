@@ -85,7 +85,7 @@ describe('S-مراجع — الشاشات المشتركة (خطة 1.4)', () => 
       await new Promise((r) => setTimeout(r, 60));
     });
     await press(screen.getByText('عمر الزعبي'));
-    await press(screen.getByText('احجز عمر الزعبي'));
+    await press(screen.getByText('احجز'));
     const type = (label: RegExp, value: string) => {
       const field = screen.getByLabelText(label) as HTMLInputElement;
       fireEvent.change(field, { target: { value } });

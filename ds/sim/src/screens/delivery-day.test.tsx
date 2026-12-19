@@ -63,24 +63,32 @@ describe('المجموعة 4 — يوم التوصيل على نموذج 3.3', (
     // القرار 73د (R2-A11): بطاقة «هل تعمل سائقاً؟» حُذفت من الدليل —
     //  دعوة التقدم للمالك من لوحة الحساب وحدها.
     expect(screen.queryByText('هل تعمل سائقاً؟')).toBeNull();
-    // O-04 من البطاقة — خطة 1.2: رأس كيان (علامة 64 والاسم والتقييم)
-    // بلا PageHeader يكرره، ومقاييس داخل سطح، والخطوط والأسعار والتقييمات.
+    /* O-04 من البطاقة — §4 (79و): رأس كيان (علامة 64 والاسم
+       ونجمة واحدة) بلا رقم داخلي في الرأس (ف6: الرقم في قائمة
+       ⋯)، والحقائق ثلاث خلايا، والأسعار صفوف (ف14: بلا قسم
+       «خطوطه الثابتة» منفصل)، ومتى وأين، والوثائق. */
     await press(screen.getByText('عمر الزعبي'));
-    expect(screen.getAllByText('السائق 1042').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText('خطوطه الثابتة')).toBeTruthy();
-    expect(screen.getByText('أسعاره')).toBeTruthy();
-    expect(screen.getByText('التقييمات')).toBeTruthy();
-    // ل7: الاسم مرة واحدة — لا PageHeader يكرره.
+    expect(screen.queryByText(/رقم السائق 1042/)).toBeNull();
+    /* ل7: الاسم مرة واحدة — لا PageHeader يكرره (قبل فتح ورقة
+       ⋯: كابتشن «شارك ملف السائق» يحمله بالنية). */
     expect(screen.getAllByText('عمر الزعبي').length).toBe(1);
+    // ف6: الرقم الداخلي في قائمة ⋯ فقط.
+    await press(document.querySelector('.mds-context-bar-more')!);
+    expect(screen.getAllByText('رقم السائق 1042').length).toBeGreaterThanOrEqual(1);
+    expect(screen.queryByText('خطوطه الثابتة')).toBeNull();
+    expect(screen.getByText('الأسعار')).toBeTruthy();
+    expect(screen.getByText('متى وأين')).toBeTruthy();
+    expect(screen.getByText('الوثائق')).toBeTruthy();
+    expect(screen.getByText('التقييمات')).toBeTruthy();
     // زر الحجز باسم السائق (خطة 1.2: «احجز {الاسم}»).
-    expect(screen.getByText('احجز عمر الزعبي')).toBeTruthy();
+    expect(screen.getByText('احجز')).toBeTruthy();
   });
 
   test('ر-ص1: نموذج الحجز من ملف السائق — شاشة عمق بثلاث خطوات (P9.1/القرار 28) حتى راجع الطلب', async () => {
     await ownerDelivery();
     await press(screen.getByRole('button', { name: 'دليل السائقين' }));
     await press(screen.getByText('عمر الزعبي'));
-    await press(screen.getByText('احجز عمر الزعبي'));
+    await press(screen.getByText('احجز'));
     // الخطوة 1: رأس الخطوة وشريط تقدمه، وPageHeader اسم الخطوة وحده،
     // وسطر السائق، والنوع والمسار.
     expect(screen.getByText('الخطوة 1 من 3')).toBeTruthy();
@@ -352,7 +360,7 @@ describe('S-توصيل — O-06 وO-16', () => {
     // بطاقة عمر تفتح ملفه، وزره يفتح النموذج (موقع الريف ناقص) — من الدليل.
     await press(screen.getByRole('button', { name: 'دليل السائقين' }));
     await press(screen.getByText('عمر الزعبي'));
-    await press(screen.getByText('احجز عمر الزعبي'));
+    await press(screen.getByText('احجز'));
     // الخطوة 1: الموقع ناقص يقولها بصدق.
     expect(screen.getByText('موقع مشروعك غير محفوظ بعد — سنطلبه منك قبل إرسال الطلب.')).toBeTruthy();
     const type = (label: RegExp, value: string) => {
