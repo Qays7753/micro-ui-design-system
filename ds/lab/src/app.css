@@ -1531,3 +1531,19 @@ button.lab-pending:disabled {
   flex-direction: column;
   gap: var(--mds-space-8);
 }
+
+/* القرار 75(أ) — the sub-header specimen INSIDE a list surface: a
+   plain non-row element between two row groups. The divider never
+   draws around it (only consecutive rows pair up), so the group's
+   first row carries no line above it. type.label in text-secondary —
+   the composition the screens' grouped lists use. */
+.lab-divider-group-label {
+  margin: 0;
+  padding-inline: var(--mds-layout-row-padding-inline);
+  padding-block: var(--mds-space-8);
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: var(--mds-type-label-weight);
+  color: var(--mds-color-text-secondary);
+}

@@ -20,6 +20,14 @@
    the ObjectRow 72 anatomy (mark → text → amount). */
 .mds-balance-row--with-mark {
   grid-template-columns: auto minmax(0, 1fr) auto;
+  /* القرار 75(أ): the divider lead this row hands its list surface —
+     the line starts after the 44 mark + its gap (the row-divider-inset
+     token pair's mark value), at the text's own start. The bare and
+     sentence rows hand 0 (the Surface rule's fallback): their line
+     starts at their own text. */
+  --mds-row-divider-lead: calc(
+    var(--mds-layout-row-divider-inset-44) + var(--mds-layout-row-gap)
+  );
 }
 
 .mds-balance-row--pressed {

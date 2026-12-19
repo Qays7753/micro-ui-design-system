@@ -211,3 +211,13 @@
   border-radius: 50%;
   background-color: var(--mds-role-dot-attention);
 }
+
+/* القرار 75(أ) — the cover row's divider lead (MARKET 2.1.9 B3): the
+   line starts after the 64 cover EntityMark + its row-gap, at the
+   text's own start. The bare order row (ق2: no EntityMark) hands 0
+   (the Surface rule's fallback): its line starts at its own text — the
+   attention dot rides inside the row's start padding and never carries
+   the line. */
+.mds-order-row--cover {
+  --mds-row-divider-lead: calc(var(--mds-size-entity-64) + var(--mds-layout-row-gap));
+}
