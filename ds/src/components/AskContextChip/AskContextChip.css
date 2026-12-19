@@ -9,15 +9,24 @@
    background (the white screen floor carries it), NO padding box, NO
    frame — the same single-line ellipsis the pill had (K2.1: a wrapped
    « · » separator starts/ends a drawn line — check 9). */
+/* 79د (MICRO-POLISH-R2 §6, ف10): رقاقة الرأس = اسم الشاشة وحده
+   بـtype.label بلا إطار ولا خلفية well، مع CaretDown 12 في
+   النهاية — لا «تسأل عن:» مرسومة ولا اسم مشروع (في التحية). */
 .mds-ask-context-chip {
   display: inline-flex;
   align-items: center;
+  gap: var(--mds-space-4);
   max-inline-size: 100%;
   min-inline-size: 0;
-  font-family: var(--mds-type-caption-font);
-  font-size: var(--mds-type-caption-size);
-  line-height: var(--mds-type-caption-line);
-  font-weight: var(--mds-type-caption-weight);
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: var(--mds-type-label-weight);
+  color: var(--mds-color-text-primary);
+}
+
+.mds-ask-context-chip-caret {
+  display: inline-flex;
   color: var(--mds-color-text-secondary);
 }
 

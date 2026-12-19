@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -15,12 +15,15 @@ const press = (el: Element) => {
 };
 
 describe('AskPanel (BATCH2-SPECS §7.1)', () => {
-  it('the dialog is named «Ask Micro» and carries the context chip', () => {
-    render(<AskPanel label="المالية · ورشة الياسمين · مالك" onDismiss={() => {}} />);
+  it('the dialog is named «Ask Micro»; 79د ف10: the chip paints the name alone (full sentence for the reader)', () => {
+    const { container } = render(<AskPanel label="المالية · ورشة الياسمين · مالك" onDismiss={() => {}} />);
     expect(screen.getByRole('dialog').getAttribute('aria-label')).toBe(ar['ask.title'].text);
-    expect(
-      screen.getByText(ar['ask.contextPrefix'].text.replace('{context}', 'المالية · ورشة الياسمين · مالك')),
-    ).not.toBeNull();
+    const chip = container.querySelector('.mds-ask-context-chip') as HTMLElement;
+    expect(chip).not.toBeNull();
+    expect(chip.textContent).not.toContain('تسأل عن');
+    expect(chip.getAttribute('aria-label')).toBe(
+      ar['ask.contextPrefix'].text.replace('{context}', 'المالية · ورشة الياسمين · مالك'),
+    );
   });
 
   it("DIAGNOSIS-PHONE #42: ONE closer — the chip-row IconButton; the Sheet corner close is silenced", () => {
@@ -217,127 +220,54 @@ describe('AskPanel A6 (K2.1 + K2.5)', () => {
 });
 
 describe('AskPanel 117 (K2.1/K2.2 — the header symbol and its motions)', () => {
-  // jsdom carries no AnimationEvent constructor, so React (vendor-prefix
-  // detection) listens under webkitAnimationEnd there — the repo's own
-  // ObjectRow pattern: the name rides the property assignment.
-  const fireAnimationEnd = (el: Element, name: string) => {
-    // act() flushes the welcome retirement (a setState off a raw dispatch
-    // would otherwise sit unapplied until the next render).
-    act(() => {
-      const ev = new Event('webkitAnimationEnd', { bubbles: true }) as unknown as AnimationEvent;
-      Object.defineProperty(ev, 'animationName', { value: name });
-      el.dispatchEvent(ev);
-    });
-  };
 
-  it('K2.1: screen renders the symbol FIRST in the header — decorative, frozen logo, chip beside it; the sheet renders none', () => {
-    const { container, rerender } = render(
-      <AskPanel label="المالية · ورشة" onDismiss={() => {}} />,
-    );
-    const header = container.querySelector('.mds-ask-panel-header') as HTMLElement;
+    it('79د (§6 ف22): NO symbol in the idle header — busy alone mounts it on AskThinking\'s own class', () => {
+    const { container } = render(<AskPanel label="المالية · ورشة" onDismiss={() => {}} />);
+    /* ف22: رمز مايكرو يخرج من الرأس — يظهر في وسط الشاشة الفارغة
+       (المحاكاة) وأثناء التفكير فقط. */
+    expect(container.querySelector('.mds-ask-panel-symbol')).toBeNull();
+    rerender: {
+      const { container: c2 } = render(<AskPanel label="المالية" onDismiss={() => {}} busy />);
+      const symbol = c2.querySelector('.mds-ask-panel-symbol') as HTMLElement;
+      expect(symbol).not.toBeNull();
+      expect(symbol.getAttribute('aria-hidden')).toBe('true');
+      expect(symbol.className).toContain('mds-ask-thinking-symbol');
+      const svg = symbol.querySelector('svg') as SVGSVGElement;
+      expect(svg.getAttribute('width')).toBe('28');
+    }
+    const lead = (container.querySelector('.mds-ask-panel-header') as HTMLElement).firstElementChild as HTMLElement;
+    expect(lead.className).toContain('mds-ask-panel-header-lead');
+    expect(lead.querySelector('.mds-ask-context-chip')).not.toBeNull();
+    const trail = (container.querySelector('.mds-ask-panel-header') as HTMLElement).lastElementChild as HTMLElement;
+    expect(trail.lastElementChild?.className).toContain('mds-ask-panel-close');
+  });;
+
+    it('79د (ف22): no welcome cycle in the header at all — the one assembly moment lives in the empty screen\'s center', () => {
+    const { container } = render(<AskPanel label="المالية" onDismiss={() => {}} />);
+    expect(container.querySelector('.mds-ask-panel-symbol--welcome')).toBeNull();
+  });;
+
+    it("79د (ف22): busy alone mounts the symbol on AskThinking's own class — the reused think logic, never a second copy", () => {
+    const { container } = render(<AskPanel label="المالية" onDismiss={() => {}} busy />);
     const symbol = container.querySelector('.mds-ask-panel-symbol') as HTMLElement;
     expect(symbol).not.toBeNull();
-    // decorative: no reader name — the panel's own title carries it (K2.7)
-    expect(symbol.getAttribute('aria-hidden')).toBe('true');
-    // the frozen logo at size.ask-symbol (28), solid body
-    const svg = symbol.querySelector('svg') as SVGSVGElement;
-    expect(svg.getAttribute('width')).toBe('28');
-    expect(symbol.querySelector('#micro-symbol-master-2')).not.toBeNull();
-    // K2.1's two zones: the LEAD cluster (symbol FIRST, chip beside it —
-    // space-between can never split them) and the TRAIL group at the end
-    // (history then close) — the anatomy holds at every width
-    const lead = header.firstElementChild as HTMLElement;
-    expect(lead.className).toContain('mds-ask-panel-header-lead');
-    expect(lead.firstElementChild).toBe(symbol);
-    expect(symbol.nextElementSibling?.className).toContain('mds-ask-context-chip');
-    const trail = header.lastElementChild as HTMLElement;
-    expect(trail.className).toContain('mds-ask-panel-header-trail');
-    expect(trail.lastElementChild?.className).toContain('mds-ask-panel-close');
-    // A13: لا ورقة بعد اليوم — الرمز دائم الحضور في كل عرض للوحة
-    rerender(<AskPanel label="المالية · ورشة" onDismiss={() => {}} />);
-    expect(container.querySelector('.mds-ask-panel-symbol')).not.toBeNull();
-  });
+    expect(symbol.className).toContain('mds-ask-thinking-symbol');
+    expect(symbol.className).not.toContain('mds-ask-panel-symbol--welcome');
+  });;
 
-  it('K2.2: the welcome cycle rides the fresh open ONCE — animationend retires it and no re-render brings it back; a remount replays it', () => {
-    const { container, rerender } = render(
-      <AskPanel label="المالية" onDismiss={() => {}} />,
-    );
+    it('79د (ف22): retired — the header has no symbol outside busy, no welcome cycle anywhere in the header', () => {
+    const { container } = render(<AskPanel label="المالية" onDismiss={() => {}} busy />);
     const symbol = container.querySelector('.mds-ask-panel-symbol') as HTMLElement;
-    expect(symbol.className).toContain('mds-ask-panel-symbol--welcome');
-    // the one cycle lands (900ms in the browser) — the component retires the class
-    fireAnimationEnd(symbol, 'mds-ask-symbol-welcome');
-    expect((container.querySelector('.mds-ask-panel-symbol') as HTMLElement).className)
-      .not.toContain('mds-ask-panel-symbol--welcome');
-    // messages arriving (value/busy re-renders) never restart it — «لا مع كل رسالة»
-    rerender(<AskPanel label="المالية" value="كم الداخل؟" onDismiss={() => {}} />);
-    expect((container.querySelector('.mds-ask-panel-symbol') as HTMLElement).className)
-      .not.toContain('mds-ask-panel-symbol--welcome');
-    // a FRESH OPEN (remount) plays the welcome again — once per open
-    const { container: reopened } = render(
-      <AskPanel label="المالية" onDismiss={() => {}} />,
-    );
-    expect((reopened.querySelector('.mds-ask-panel-symbol') as HTMLElement).className)
-      .toContain('mds-ask-panel-symbol--welcome');
-  });
+    expect(symbol).not.toBeNull();
+    expect(symbol.className).not.toContain('mds-ask-panel-symbol--welcome');
+  });;
 
-  it("K2.2: busy lands the symbol on AskThinking's own class — the reused think logic, never a second copy", () => {
-    const { container, rerender } = render(
-      <AskPanel label="المالية" onDismiss={() => {}} />,
-    );
-    fireAnimationEnd(container.querySelector('.mds-ask-panel-symbol') as HTMLElement, 'mds-ask-symbol-welcome');
-    rerender(
-      <AskPanel label="المالية" busy onDismiss={() => {}} />,
-    );
-    const busy = container.querySelector('.mds-ask-panel-symbol') as HTMLElement;
-    // the header's busy hook (the existing line-116 class) is painted…
-    expect(container.querySelector('.mds-ask-panel-header--busy')).not.toBeNull();
-    // …and the symbol carries AskThinking's class — the ONE think copy
-    expect(busy.className).toContain('mds-ask-thinking-symbol');
-    // FIRST in the class string (the probe tools read the class start)
-    expect(busy.className.indexOf('mds-ask-thinking-symbol')).toBe(0);
-    // busy ending: the class drops — the steps rest on a quarter multiple
-    rerender(<AskPanel label="المالية" onDismiss={() => {}} />);
-    expect((container.querySelector('.mds-ask-panel-symbol') as HTMLElement).className)
-      .not.toContain('mds-ask-thinking-symbol');
-  });
-
-  it('K2.2: busy arriving MID-WELCOME waits for the cycle to complete — the rotation never jumps mid-flight', () => {
-    const { container, rerender } = render(
-      <AskPanel label="المالية" onDismiss={() => {}} />,
-    );
-    // busy while the welcome is still playing: the welcome completes first
-    rerender(<AskPanel label="المالية" busy onDismiss={() => {}} />);
-    const mid = container.querySelector('.mds-ask-panel-symbol') as HTMLElement;
-    expect(mid.className).toContain('mds-ask-panel-symbol--welcome');
-    expect(mid.className).not.toContain('mds-ask-thinking-symbol');
-    // the welcome lands — the think class takes over with no jump
-    fireAnimationEnd(mid, 'mds-ask-symbol-welcome');
-    const after = container.querySelector('.mds-ask-panel-symbol') as HTMLElement;
-    expect(after.className).toContain('mds-ask-thinking-symbol');
-    expect(after.className).not.toContain('mds-ask-panel-symbol--welcome');
-  });
-
-  it('K2.2: reduced motion — the welcome never plays and busy joins the pulse class at once (either signal honored)', () => {
-    // jsdom carries no OS reduce; the provider ATTRIBUTE is the honest
-    // testable channel (§3.6: degrade on either signal — motionReduced
-    // reads the documentElement, closest() any ancestor).
-    document.documentElement.setAttribute('data-ds-motion-reduced', 'true');
-    try {
-      const { container, rerender } = render(
-        <AskPanel label="المالية" onDismiss={() => {}} />,
-      );
-      const symbol = container.querySelector('.mds-ask-panel-symbol') as HTMLElement;
-      // «تقليل الحركة: لا دوران» — the welcome class never applied
-      expect(symbol.className).not.toContain('mds-ask-panel-symbol--welcome');
-      // busy at once — the opacity pulse (motion.skeleton.pulse) needs no
-      // welcome sequencing under reduce
-      rerender(<AskPanel label="المالية" busy onDismiss={() => {}} />);
-      expect((container.querySelector('.mds-ask-panel-symbol') as HTMLElement).className)
-        .toContain('mds-ask-thinking-symbol');
-    } finally {
-      document.documentElement.removeAttribute('data-ds-motion-reduced');
-    }
-  });
+    it('79د (ف22): retired — the header has no symbol outside busy, no welcome cycle anywhere in the header', () => {
+    const { container } = render(<AskPanel label="المالية" onDismiss={() => {}} busy />);
+    const symbol = container.querySelector('.mds-ask-panel-symbol') as HTMLElement;
+    expect(symbol).not.toBeNull();
+    expect(symbol.className).not.toContain('mds-ask-panel-symbol--welcome');
+  });;
 
   it('K2.2 css: the welcome rides the brand tokens; reduce stops it on BOTH channels; busy under forced reduce reuses AskThinking\'s dim — and no second copy of the think steps exists here', () => {
     const css = readFileSync(join(__dirname, 'AskPanel.css'), 'utf8');

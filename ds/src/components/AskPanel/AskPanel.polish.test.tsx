@@ -77,20 +77,23 @@ describe('AskPanel polish (القرار 75 ح + ز1–ز5)', () => {
     expect(screen).toContain('background-color: var(--mds-color-surface)');
   });
 
-  it('ز3: AskContextChip is caption text-secondary with NO pill frame', () => {
+    it('79د (§6 ف10): the chip is the screen name alone in type.label — no pill, no drawn prefix', () => {
     const chipCss = css('../AskContextChip/AskContextChip.css');
     const chip = chipCss.match(/\.mds-ask-context-chip \{[^}]*\}/s)?.[0] ?? '';
-    expect(chip).toContain('font-size: var(--mds-type-caption-size)');
-    expect(chip).toContain('color: var(--mds-color-text-secondary)');
+    expect(chip).toContain('font-size: var(--mds-type-label-size)');
+    expect(chip).toContain('color: var(--mds-color-text-primary)');
     // No pill: no well fill, no chip padding, no full radius, no fixed height.
     expect(chip).not.toContain('background-color');
     expect(chip).not.toContain('padding-inline');
     expect(chip).not.toContain('border-radius');
-    expect(chip).not.toContain('block-size');
     const { container } = render(<AskContextChip label="المالية · ورشة الياسمين · مالك" />);
-    expect(container.querySelector('.mds-ask-context-chip')?.textContent)
-      .toContain('المالية · ورشة الياسمين · مالك');
-  });
+    /* ف10: الاسم وحده مرسوم (بلا «تسأل عن:») — الجملة الكاملة
+       للقارئ عبر aria-label. */
+    const el = container.querySelector('.mds-ask-context-chip') as HTMLElement;
+    expect(el.textContent).toContain('المالية · ورشة الياسمين · مالك');
+    expect(el.textContent).not.toContain('تسأل عن');
+    expect(el.getAttribute('aria-label')).toContain('تسأل عن');
+  });;
 
   it('ز4: the answer and the question cap at the reading measure (layout.ask-measure)', () => {
     const answerCss = css('../AskAnswer/AskAnswer.css');
