@@ -683,10 +683,12 @@ def main():
             # في القائمة حيث زر التبديل في نهايته R4-5). بلا إرخاء: بلاطات
             # السطر الثلاث موجودة والصف المستقل معدوم.
             orders_row_buttons = page.locator(live + '.sim-actions-row .mds-button').count()
+            # خمس بلاطات أيقونية على السطر: سهما تنقل الشهر + زر «+»
+            # (77) + «المنتجات» (77) + بلطة «اعرض كقائمة» (ج6).
             strip_tiles = page.locator(live + '.mds-period-switcher .mds-icon-button').count()
             a.record("الطلبات", "سطر المبدّل الموحد (القرار 77)",
-                     f"صف مستقل {orders_row_buttons} زر، بلاطات السطر {strip_tiles} (+ والمنتجات والتبديل)",
-                     strip_tiles == 3 and orders_row_buttons == 0)
+                     f"صف مستقل {orders_row_buttons} زر، بلاطات السطر {strip_tiles} (سهمان و+ والمنتجات والتبديل)",
+                     strip_tiles == 5 and orders_row_buttons == 0)
             a.tap('button[aria-label*="أضف طلباً"]', "زر + «أضف طلباً لليوم» (اليوم المحدد — القرار 77)")
             s = a.wait_sheet()
             a.record("الطلبات", "«أضف طلباً لليوم»", f"ورقة «{s['label'] if s else '—'}» بتاريخ اليوم معبأً",
@@ -730,7 +732,10 @@ def main():
             # القرار 73أ (العين الجديدة، 2026-12-18): السحب لأعلى على منطقة
             # قائمة اليوم المحدد يطوي الشهر إلى صف أسبوع ثابت (أسبوع اليوم
             # المحدد)، والسحب لأسفل يعيده — بحركة من رموز الحركة.
-            a.flick_y('.sim-month-strip', "قذفة لأعلى على شريط الشهر — طي الشهر (73أ)", -70)
+            # البند 157: الالتقاط عند النهايتين عند الإفلات — القذفة
+            # تسحب فوق نصف مسار الطي (88px من 160) فتلتقط مطويًا؛ -70
+            # القديمة كانت عتبة السرعة التي ألغاها عقد التتبع.
+            a.flick_y('.sim-month-strip', "قذفة لأعلى على شريط الشهر — طي الشهر (73أ)", -120)
             collapsed_grid = a.count('.mds-month-grid--collapsed')
             collapsed_weeks = a.count('.mds-month-grid--collapsed .mds-month-week')
             a.record(
@@ -739,7 +744,9 @@ def main():
                 f"الشبكة مطوية ({collapsed_grid}) · أسبوع واحد ظاهر ({collapsed_weeks})",
                 collapsed_grid == 1 and collapsed_weeks == 1,
             )
-            a.flick_y('.sim-month-strip', "قذفة لأسفل على الشريط المطوي — إعادة الشهر (73أ)", 80)
+            # البند 157: الالتقاط عند النهايتين — القذفة الهابطة أيضًا فوق
+            # نصف المسار (88px من 160) فتلتقط الفتح من المطوي.
+            a.flick_y('.sim-month-strip', "قذفة لأسفل على الشريط المطوي — إعادة الشهر (73أ)", 120)
             open_weeks = a.count('.mds-month-grid:not(.mds-month-grid--collapsed) .mds-month-week')
             a.record(
                 "الطلبات",
