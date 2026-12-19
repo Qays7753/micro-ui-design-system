@@ -1589,7 +1589,9 @@ def main():
             a.shot("driver-prices")
             a.tap('button[aria-label*="رجوع"]', "رجوع من أسعاري")
             time.sleep(0.6)
-            a.tap('button:has-text("أضف خطًا")', "«أضف خطًا» (D-15)")
+            # 151 (75و): زر «أضف خطًا» حُذف — صف «خطوطي الثابتة» في
+            # مجموعة «عملي» يفتح الورقة نفسها (D-15).
+            a.tap('[data-sim-screen] .mds-object-row:has-text("خطوطي الثابتة")', "صف «خطوطي الثابتة» (D-15)")
             time.sleep(0.8)
             s = a.wait_sheet()
             a.record("S-سائق", "D-15 خط ثابت (ورقة كاملة)",
