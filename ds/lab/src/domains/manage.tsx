@@ -11,8 +11,8 @@
 import { useState } from 'react';
 import {
   BalanceRow, Button, ChartBars, ChartCard, ContextBar, InsightCard, LedgerRow,
-  Money, NotificationsButton, OrderRow, ProjectSwitcher, Statement, StatusBadge, Surface,
-  TabBar, TabBarTab, WeekStrip, ar, t, NavTodayIcon, NavFinanceIcon } from '@micro/ds';
+  Money, MovementRow, NotificationsButton, ObjectRow, OrderRow, ProjectSwitcher, Statement, StatusBadge, Surface,
+  TabBar, TabBarTab, Tile, WeekStrip, ar, t, NavTodayIcon, NavFinanceIcon } from '@micro/ds';
 import { PageHeader } from '@micro/ds';
 /* MB5: the six new manage components land on this page at their journey
    positions (PLAN-MANAGE MB5: the row under the header in «مشروعي الآن»
@@ -22,6 +22,7 @@ import { ChoiceGrid, DateLine, LineItemRow, NameField, QuickActions, ReviewCard,
 import {
   NavOrdersIcon, OpCollectPayIcon, OpExpenseIcon, OpOwnerIcon, OpSaleIcon,
 } from '@micro/ds';
+import { TransferIcon, MetricSmall } from '@micro/ds';
 import type { DomainSection } from './index';
 
 const DAYS = [
@@ -132,6 +133,8 @@ function LedgerRowGarden() {
 }
 
 function BalanceRowGarden() {
+  // ت12 demo pattern (البند 153): press replays the one-shot landing light.
+  const [landedOn, setLandedOn] = useState(false);
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('lab.variant.row')}</span>
@@ -150,6 +153,22 @@ function BalanceRowGarden() {
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.markOn')}</span>
         <Surface>
           <BalanceRow label="سلمى الحوراني" caption="متبقٍ على طلب" amount={15} ageDays={5} />
+        </Surface>
+      </div>
+      {/* البند 153 — عقود «لك وعليك»: التاريخ يدخل الوصف معزولاً بعقد
+          IsolatedText المشترك (الفحص 21 أخضر — «يستحق 30/11» كانت تُحجز
+          من الوصف)، وضوء «وصل هنا» (ح26) بعقد DebtCard السابق: اضغط
+          لتعيد الضوء. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">البند 153 — وصف بتاريخ معزول وضوء «وصل هنا»</span>
+        <Surface>
+          <BalanceRow label="مؤسسة الخطيب" caption="يستحق 30/11 · طلب 1175" amount={45} mark="خ" />
+          <BalanceRow label="سلمى الحوراني" caption="يستحق 14/07/2026" amount={80} mark="س"
+            landed={landedOn ? 'frequent' : false}
+            onLandedEnd={() => setLandedOn(false)}
+            onPress={() => {
+              setLandedOn(false);
+              window.setTimeout(() => setLandedOn(true), 60);
+            }} />
         </Surface>
       </div>
     </div>
@@ -433,12 +452,184 @@ function ManageFinanceCompose() {
   );
 }
 
+/* القرار 75(أ) — the internal hairline between the rows of a LIST
+ * surface: every lead kind (mark 44, icon 20, bare), the mixed list,
+ * the sub-header break (no line around it), the lone row (no line at
+ * all), and the negative controls (a REGULAR surface, cards) that stay
+ * lineless. Specimens for the probe at 360×780, fonts 100% and 200%. */
+function Decision75DividerGarden() {
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">صفوف بعلامة 44 — الخط من بداية النص (72)</span>
+        <Surface density="list">
+          <ObjectRow leading="س" label="سلمى الحوراني" caption="يستحق 30/11 · طلب 1175" value="45.000 د" />
+          <ObjectRow leading="أ" label="أبو محمد" caption="يستحق 28/11 · طلب 1163" value="12.500 د" />
+          <ObjectRow leading="ن" label="مؤسسة النورس" caption="يستحق 24/12 · طلب 1201" value="8.250 د" />
+        </Surface>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">صفوف بأيقونة 20 — الخط من بداية النص (48)</span>
+        <Surface density="list">
+          <ObjectRow leading={<NavTodayIcon size={20} />} label="بياناتي" caption="الاسم ورقم الهاتف" />
+          <ObjectRow leading={<NavFinanceIcon size={20} />} label="الإشعارات" caption="مفعّلة" />
+          <ObjectRow leading={<NavOrdersIcon size={20} />} label="اللغة" caption="العربية" />
+        </Surface>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">صفوف بلا مقدمة — الخط من النص (16)</span>
+        <Surface density="list">
+          <ObjectRow label="سلمى الحوراني · فستان سهرة" caption="اليوم" value="4:00 م" />
+          <ObjectRow label="أم أحمد · تعديل مقاس" caption="اليوم" value="6:00 م" />
+          <ObjectRow label="ريم · جلسة قياس" caption="غداً" value="11:00 ص" />
+        </Surface>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">مختلطة — كل خط من نص صفه</span>
+        <Surface density="list">
+          <ObjectRow leading="س" label="سلمى الحوراني" value="45.000 د" />
+          <MovementRow label="بيع لرنا العبادي" caption="بيع · درج الكاش" value="+25.000 د" direction="in" time="10:40 ص" />
+          <ObjectRow label="طباعة" caption="مصروف · درج الكاش" value="−7.000 د" />
+          <BalanceRow label="مؤسسة الخطيب" caption="التزام مورد" amount={40} ageDays={2} mark="خ" />
+        </Surface>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">عنوان فرعي بين المجموعتين — لا خط حوله</span>
+        <Surface density="list">
+          <ObjectRow leading="س" label="سلمى الحوراني" value="45.000 د" />
+          <ObjectRow leading="أ" label="أبو محمد" value="12.500 د" />
+          <p className="lab-divider-group-label">غداً</p>
+          <ObjectRow leading="ر" label="ريم" value="جلسة قياس" />
+          <ObjectRow leading="ل" label="ليان" value="فستان عروس" />
+        </Surface>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">صف وحيد — لا خط إطلاقاً</span>
+        <Surface density="list">
+          <ObjectRow leading="س" label="سلمى الحوراني" value="45.000 د" />
+        </Surface>
+      </div>
+      {/* The negative controls: a REGULAR surface with the very same
+          rows stays lineless — the hairline lives in density="list"
+          alone, and cards keep their own border+spacing separation. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">سطح عادي وبطاقات — لا خطوط (الصورة الضدية)</span>
+        <Surface>
+          <ObjectRow leading="س" label="سلمى الحوراني" value="45.000 د" />
+          <ObjectRow leading="أ" label="أبو محمد" value="12.500 د" />
+        </Surface>
+      </div>
+      {/* 75(ب): the section title now HOLDS its group — 8 from title to
+          surface (was 12), the probe's own specimen. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">عنوان القسم ← سطحه: 8</span>
+        <Section label="لك وعليك" caption={57}>
+          <Surface density="list">
+            <BalanceRow label="سلمى الحوراني" caption="يستحق 30/11" amount={45} mark="س" />
+            <BalanceRow label="مؤسسة الخطيب" caption="التزام مورد" amount={40} mark="خ" />
+          </Surface>
+        </Section>
+      </div>
+      {/* 75(ج) — the fund tiles specimen for «المالية» (الوكيل الثالث):
+          the new Tile option — valueVariant="amount-row" carries the
+          balance as the Money line (16/24/600), and the negative rides
+          valueTone="problem" (status-problem-fg text, NO background). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">بلطات الصناديق 2× (خيار 75ج للثالث) — الرصيد بـamount-row والسالب بـproblem</span>
+        <div className="mds-tile-grid">
+          <Tile label="درج الكاش" value={<Money value={412500} />} valueVariant="amount-row" onPress={() => {}} />
+          <Tile label="الحساب البنكي" value={<Money value={210000} />} valueVariant="amount-row" onPress={() => {}} />
+          <Tile label="المحفظة" value={<Money value={-27000} />} valueVariant="amount-row" valueTone="problem" onPress={() => {}} />
+          <Tile label="الصندوق الرابع" value={<Money value={88000} />} valueVariant="amount-row" onPress={() => {}} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* البند 152 — عقود شبكة الصناديق على Tile (تطبيق 75ج أ.1): الخلية
+ * الرابعة فعل حين الصناديق ثلاثة — valueSlot="none" فلا «—» تحت
+ * «تحويل» (العلامة تشريح قراءة والفعل لا يقرأ رقمًا)، والزاوية 28
+ * خارجية واحدة لكل بلطة في مواضع الشبكة الأربعة (tone)، وضوء «وصل
+ * هنا» (ح26) الذي حملته FundCard قبل الشبكة رجع بعقد landed نفسه.
+ * شبكة الشبكة نفسها (minmax(0,1fr) + استعلام الحاوية) تمتلك سلوك
+ * الخط الكبير — لا حل مضيف مؤقت بعد الآن.
+ */
+function BoxesGridGarden() {
+  // ت12 demo pattern: press replays the one-shot landing light.
+  const [landedOn, setLandedOn] = useState(false);
+  return (
+    <div>
+      <div className="lab-row lab-row--full">
+        <span className="lab-label">ثلاثة صناديق + فعل «تحويل» الرابع — الفعل بلا خانة قيمة، والزوايا الأربع خارجية</span>
+        <div className="mds-tile-grid">
+          <Tile label="درج الكاش" tone="start" value={<Money value={412500} />} valueVariant="amount-row" onPress={() => {}} />
+          <Tile label="الحساب البنكي" tone="start-end" value={<Money value={210000} />} valueVariant="amount-row" onPress={() => {}} />
+          <Tile label="المحفظة" tone="end-start" value={<Money value={-27000} />} valueVariant="amount-row" valueTone="problem" onPress={() => {}} />
+          <Tile label="تحويل" tone="end" valueSlot="none" leading={<TransferIcon size={20} />} trailing="بين الصناديق" onPress={() => {}} />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full">
+        <span className="lab-label">ضوء «وصل هنا» (ح26) — عقد FundCard رجع للبلطات: اضغط لتعيد الضوء</span>
+        <div className="mds-tile-grid">
+          <Tile
+            label="درج الكاش"
+            tone="start"
+            value={<Money value={412500} />}
+            valueVariant="amount-row"
+            landed={landedOn ? 'frequent' : false}
+            onLandedEnd={() => setLandedOn(false)}
+            onPress={() => {
+              setLandedOn(false);
+              window.setTimeout(() => setLandedOn(true), 60);
+            }}
+          />
+          <Tile label="الحساب البنكي" tone="end" value={<Money value={210000} />} valueVariant="amount-row" onPress={() => {}} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* البند 154 — السطح القابل للضغط (ج.1 «رصيدك»): onPress يجعل جسد
+ * السطح كله يفتح وجهته — بلا زر يلفه (لا اسم يبتلع القراءتين)،
+ * والضغطة الناشئة داخل زر المصدر المدمج تقف عنده (تفاصيل أدق
+ * تبقى لمستخدمها). عدّاد التجربة يبين الفرق: جسد السطح يفتح،
+ * والزر المدمج وحده لا يشعل ضغط السطح.
+ */
+function PressableSurfaceGarden() {
+  const [opened, setOpened] = useState(0);
+  return (
+    <div className="lab-row lab-row--full">
+      <span className="lab-label">البند 154 — السطح كله يضغط (ج.1) — جسد السطح يفتح والزر المدمج يقف عنده</span>
+      <Surface
+        onPress={() => setOpened((n) => n + 1)}
+        aria-label="افتح المالية"
+      >
+        <div className="lab-p3-cells">
+          <MetricSmall
+            size="sm"
+            label="في الصناديق"
+            value="12.450"
+            trailing="د"
+            debt="صندوقان"
+            onDismiss={() => setOpened((n) => n + 100)}
+          />
+          <MetricSmall
+            size="sm"
+            label="لك وعليك"
+            value="3.200"
+            trailing="د"
+            debt="2 متأخرة"
+            onDismiss={() => {}}
+          />
+        </div>
+      </Surface>
+      <p className="lab-label">فتح المالية من جسد السطح: {opened % 100} مرة — ومن زر المصدر المدمج: {Math.floor(opened / 100)} مرة</p>
+    </div>
+  );
+}
+
 export const manageSections: DomainSection[] = [
   { id: 'order-row', name: 'صف الطلب (مانج)', content: <OrderRowGarden /> },
   { id: 'ledger-row', name: 'صف الحركة (مانج)', content: <LedgerRowGarden /> },
   { id: 'balance-row', name: 'صف المستحق (مانج)', content: <BalanceRowGarden /> },
+  { id: 'decision-75-divider', name: 'القرار 75 — الخط الداخلي بين الصفوف', content: <Decision75DividerGarden /> },
   { id: 'insight-card', name: 'بطاقة المؤشر (مانج)', content: <InsightCardGarden /> },
   { id: 'statement', name: 'قائمة الدخل (مانج)', content: <StatementGarden /> },
   { id: 'manage-options', name: 'خيارات مانج (3.9)', content: <ManageOptionsGarden /> },
+  { id: 'tiles-boxes-152', name: 'بلطات الصناديق — عقد البند 152 (الفعل بلا «—»، الزوايا الأربع، ووصل هنا)', content: <BoxesGridGarden /> },
+  { id: 'surface-press-154', name: 'السطح القابل للضغط — عقد البند 154 (ج.1 «رصيدك»)', content: <PressableSurfaceGarden /> },
   { id: 'manage-compose', name: 'تركيب مالية مانج', content: <ManageFinanceCompose /> },
 ];

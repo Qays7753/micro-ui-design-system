@@ -15,6 +15,29 @@ export interface AskPanelProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onC
   /** The conversation: AskUserMessage / AskThinking / AskAnswer /
    *  AskLimit nodes — the app composes them. */
   children?: ReactNode;
+  /** R4-9 (العين الجديدة): the conversation holds NO messages yet —
+   *  the first open's welcome + suggestions DISTRIBUTE (auto margins
+   *  center them, and the cluster starts from the top when it
+   *  overflows) instead of gluing to the bottom above the writing
+   *  box. The first message flips it off and the bottom glue (K2.3's
+   *  own chat behaviour) returns. The app owns the truth of the flag
+   *  (its turns list) — the welcome content stays its own. */
+  empty?: boolean;
+  /** القرار 75(ز1): the EMPTY conversation's greeting — rendered at the
+   *  conversation's CENTER (auto margins) as the Micro symbol 48
+   *  (size.empty-mark, aria-hidden) then the text in title-section.
+   *  Only painted while `empty` holds; the first message returns the
+   *  bottom glue. The app owns the words («كيف أساعدك في {المشروع}
+   *  اليوم؟»). */
+  welcome?: ReactNode;
+  /** القرار 75(ز1): the EMPTY conversation's suggestion chips — up to
+   *  4, painted ABOVE the writing box (the writing area's own top),
+   *  sending on press. Post-answer suggestions stay with their
+   *  AskAnswer (74هـ) — this slot serves the empty greeting alone. */
+  suggestions?: string[];
+  /** The empty-state suggestion press — the ONLY send path (the chip
+   *  sends directly, K2.4's own behaviour in its new home). */
+  onSuggestion?: (text: string) => void;
   /** Reports the field's text as it changes. */
   onChange?: (value: string) => void;
   /** The send press («أرسل») — the ONLY send path (no auto-send). */

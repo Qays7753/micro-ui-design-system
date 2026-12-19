@@ -208,16 +208,19 @@ export function DriverAcceptAllSheet({ day, project, onDismiss }: { day: string;
         {/* عيب جولة التصليح 7: يوم الأسبوع والتاريخ الكامل لا ISO الخام. */}
         <p className="sim-form-section__caption">{weekdayDateDisplay(day)} · {items.length} طلبات — وقت جلب واحد للكل.</p>
         <FilterChips
-          leading={['10:00', '10:15', '10:30', '11:00', '11:30', '12:00'].map((m) => ({ value: m, label: m }))}
+          leading={['10:00', '10:15', '10:30', '11:00', '11:30', '12:00'].map((m) => ({ value: m, label: time12(m)! }))}
           value={[pickup]}
           onChange={(v) => setPickup(v[v.length - 1] ?? pickup)}
           label="وقت الجلب"
         />
+        {/* R4-21: حقل السعر واحد للكل (الحالة واحدة بالفعل) — صار معلنًا
+            بسطره فوق القائمة، وأرقام الحجوزات قائمة قراءة بلا حقول
+            توهم سعرًا مستقلًا لكل حجز. */}
+        <AmountField label="سعر واحد لكل الطلبات" value={price} onChange={setPrice} />
         <div className="sim-rows">
           {items.map((b) => (
             <div key={b.id} className="sim-driver-acceptall">
               <span>{bookingNumber(b.id)}</span>
-              <AmountField label={`سعر ${bookingNumber(b.id)}`} value={price} onChange={setPrice} />
             </div>
           ))}
         </div>

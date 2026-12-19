@@ -26,7 +26,6 @@ import {
   OpExpenseIcon,
   OpOwnerIcon,
   OpSaleIcon,
-  ProjectSwitcher,
   QuickActions,
   ReportIcon,
   ReviewIcon,
@@ -43,7 +42,7 @@ import {
   NavTodayIcon,
 } from '@micro/ds';
 import type { IconSize } from '@micro/ds';
-import { PROJECTS, REEF, SIM_TODAY, FUNDS, debtAgeWord, fundBalance, orderStatusOf, totalBalance, visibleListings } from '../data';
+import { REEF, SIM_TODAY, FUNDS, debtAgeWord, fundBalance, orderStatusOf, totalBalance, visibleListings } from '../data';
 import type { Debt, Delivery, Movement, Order } from '../data/types';
 import { dateDisplay, time12 } from '../format';
 import { useSim, useSimDispatch } from '../state/store';
@@ -57,6 +56,7 @@ import { QUICK_ACTIONS, SCREEN_NAMES, TODAY_LINE } from '../texts';
 // ds/src/components/AskButton — الغلاف يبقى هنا للجسور المحاكاة فقط
 // (data-sim-ask-target لطبقة الوصول و data-sim-ask-loading للتفكير ت17).
 import { todayISO } from '../state/clock';
+import { ADMIN_DOCS, ADMIN_SIGNALS, ROAD_REQUESTS, docDaysLeft } from '../data/admin';
 import { baseBarSearchItems, useBarSearch } from './barSearch';
 import type { BarSearchItem } from './barSearch';
 import type { SimAction, SimState as SimStateT } from '../state/types';
@@ -155,21 +155,6 @@ export function ScreenDate() {
   return <p className="sim-screen__date"> {TODAY_LINE} </p>;
 }
 
-/** The role's line in the switcher (the driver serves one project — locked). */
-const ROLE_CAPTIONS: Record<string, string> = {
-  owner: 'مالك',
-  driver: 'سائق',
-  supplier: 'مورد',
-  reviewer: 'مراجعة المنصة',
-  guest: 'زائر',
-};
-
-/** القرار 56 (الملحق أ، 2026-12-11): المورد بلا مشروع — مربع حسابه يحمل
- *  اسم عمله «مخبز الأصيل للجملة» لا مشروع المالك الذي تتركه الحالة
- *  عليه (كان يعرض «ورشة الياسمين للخياطة»). يبقى علامة كيان لا صورة
- *  شخص (المورد عمل لا شخص — الفرق عن السائق والمراجع في 1.2). */
-const SUPPLIER_BUSINESS_NAME = 'مخبز الأصيل للجملة';
-
 /** The shared ContextBar (§5.1: المشترك لكل الأدوار) + MAIN-SCREENS-1.1 §1.2
  *  (ج-محاكاة 1): الشاشات الرئيسية بـvariant="main" — مربع الحساب يملأ
  *  البداية، ثم الإشعارات على البلاطة الثانوية، ثم «اسأل» في الزاوية،
@@ -187,17 +172,15 @@ const SUPPLIER_BUSINESS_NAME = 'مخبز الأصيل للجملة';
  * يفلتر الشاشة ويعرض سطره تحت الشريط حتى المسح أو مغادرة الشاشة. */
 export function ContextBarShell({ backTo, variant = 'sub', title, onMore }: { backTo?: string; variant?: 'main' | 'sub'; title?: string; onMore?: () => void } = {}) {
   const dispatch = useSimDispatch();
-  const { notifications, project, role, ui, toggles, askLabelUsed } = useSim();
+  const { notifications, role, ui } = useSim();
   // S3: ربط البحث — null حين الشاشة الحالية بلا بحث (K1.3).
   const barSearch = useBarSearch(simBarSearchItems);
-  // اسم الشاشة الحالية للمربع (القرار 39) — احتياط «Micro» إن خرج المفتاح.
+  // اسم الشاشة الحالية للمربع (القرار 39) — احتياط «مايكرو» (القرار 73و)
+  //  إن خرج المفتاح.
   // S-سوق (M-03/M-04/S-05): اسم الشاشة الحالي — التجاوز من الشاشة نفسها
   // حين يكون الاسم سياقاً (اسم القسم، أو عنوان النتائج، أو خطوة المحرر).
   const barName =
-    title ?? SCREEN_NAMES[ui.screen as keyof typeof SCREEN_NAMES] ?? 'Micro';
-  const current = PROJECTS.find((p) => p.id === project) ?? PROJECTS[0]!;
-  // جولة الإعدادات: الاسم المحرَّر (P-11) في هذه الجلسة يظهر في المبدّل.
-  const currentName = ui.settingsEdits.nameOverrides[current.id] ?? current.name;
+    title ?? SCREEN_NAMES[ui.screen as keyof typeof SCREEN_NAMES] ?? 'مايكرو';
   // المجموعة 3 (§5.1): مربع الحساب يفتح لوحة الحساب لكل الأدوار (كان
   // تلميح القفل ا-11 للدور الواحد — رجعت الإجابة لوحةً حقيقية بأقسامها).
   // §5.2.9: the notifications carry their own role — the bell shows the
@@ -207,8 +190,6 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore }: { ba
   // آخر غير الحالي (بيانات المحاكاة تحمل الدور لا المشروع، فالنقطة
   // على غير المقروء في دور آخر).
   const otherRoleUnread = notifications.some((n) => !n.read && n.role !== role);
-  // القرار 56: المورد بلا مشروع — مربعه باسم عمله لا مشروع المالك.
-  const ownBusiness = role === 'supplier' ? SUPPLIER_BUSINESS_NAME : null;
   // البند 127 (القرار 35، والجدول 21.1): الزائر بلا إشعارات وبلا «اسأل»
   // في شريطه الفرعي — الشاشات الفرعية للزائر (M-09 وM-03 وM-04 وM-02)
   // تدخل هنا فتُسقط الزرين؛ فرع الشريط الرئيسي وزر القائمة كما هما
@@ -283,22 +264,13 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore }: { ba
                   <BackIcon size={20} />
                 </IconButton>
               ) : null}
-              {/* القرار 35 (ملاحظة البند 127 المعلقة لصاحب البند 115):
-                 «الزائر: … ولا زر قائمة» — المبدّل في الشريط الفرعي
-                 (target="panel") هو المدخل الثاني للوحة الحساب، والزائر
-                 شاشاته الفرعية (M-09/M-03/M-04/M-02/S-05) تمر من هنا
-                 فيراه ويفتح اللوحة ببيانات المالك — يسقط في فرع الزائر
-                 وحده (زر الرجوع فوقه يبقى، والمالك والسائق والمراجع
-                 والمورد في الشاشات نفسها يرونه كاملًا). */}
-              {!isGuest ? (
-                <ProjectSwitcher
-                  label={ownBusiness ?? currentName}
-                  caption={ROLE_CAPTIONS[role ?? 'owner'] ?? current.role}
-                  target="panel"
-                  expanded={ui.accountPanel}
-                  onPress={() => dispatch({ type: 'ui/accountPanel', open: true })}
-                />
-              ) : null}
+              {/* القرار 72ب (17/12/2026، البند 145-ب): مبدّل المشروع لا
+                 يظهر في الشريط الفرعي لأي دور — مدخل لوحة الحساب في
+                 الشاشات الرئيسية وحدها (زر القائمة في فرع main أعلاه).
+                 البند 134 أسقطه للزائر (قرار 35)؛ هذا عمّمه لكل الأدوار:
+                 خانة البداية في الفرعي زر الرجوع وحده، فاسم الشاشة يأخذ
+                 عرضه كاملاً (المالكان 91px اللذان كانا للمبدّل عادا
+                 للاسم). */}
             </>
           )
         }
@@ -313,7 +285,15 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore }: { ba
                 onPress={() => dispatch({ type: 'ui/openSheet', id: 'notifications' })}
               >
                 <NotificationsIcon />
-                {unread ? <span className="sim-bell-dot" aria-hidden="true" /> : null}
+                {/* R2-B10: لغة شارات واحدة — الجرس بشارة عددية بنمط شارة
+                    التبويبات نفسه (كانت نقطة بلا عدد بينما التبويبات تحمل
+                    الأعداد). نقطة «واجهة أخرى» على زر القائمة فوق تبقى
+                    نقطة فهي بلا عدد حقاً. */}
+                {unread ? (
+                  <span className="mds-tab-badge" aria-hidden="true">
+                    <span className="mds-tab-badge-text">{unread}</span>
+                  </span>
+                ) : null}
               </IconButton>
             ) : isGuest ? null : (
               <NotificationsButton
@@ -325,8 +305,10 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore }: { ba
             {/* ت17 — التفكير يعبر إغلاق اللوحة: الجسر يظهر التحميل على
                 الزر، ونقطة غير المقروء (4.2) بعد جواب وصل واللوحة مغلقة.
                 data-sim-ask-target: هدف طبقة الوصول ح32/ح33 (ت4).
-                ملحق 1.1: البلاطة 40 والتسمية «اسأل» (showLabel — تنطوي
-                بعد أول فتح Ask، ووضع التقييم يبقيها دائمًا)، و ح41
+                ملحق 1.1 ثم القرار 74(أ): البلاطة 40 بالرمز وحده
+                من أول يوم (showLabel=false دائماً) والتعريف بالفقاعة
+                K1.5 وحدها — حلّ محل «التسمية حتى أول فتح» في §2 (لا
+                استثناء للتقييم أيضاً)، و ح41
                 الدعوة بسلح InviteGate (الأهلية عند التقييم مُخطّاة).
                 البند 127 (القرار 35): لا «اسأل» للزائر — المرساة كلها
                 تسقط في فرعه (طبقة الوصول تعالج غيابها). */}
@@ -335,7 +317,7 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore }: { ba
                 <AskButton
                   selected={ui.askUnread}
                   onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
-                  showLabel={toggles.evaluation || !askLabelUsed}
+                  showLabel={false}
                   invite={ui.inviteArmed}
                   inviteAllowed={() => ui.sheet === null && ui.askPending === null}
                   onInviteEnd={() => dispatch({ type: 'invite/end', day: todayISO() })}
@@ -400,6 +382,30 @@ export function ReviewerTabBar() {
   const dispatch = useSimDispatch();
   const reviewCount = state.reviewQueue.length;
   const reportsCount = state.reportsQueue.length;
+  // R4-27: شارة تبويب «التوصيل» بمجموع مهامه المفتوحة — المصدر نفسه الذي
+  //  تحسب منه شاشة إدارة التوصيل مهامها الثماني (A-01)، فترى المهام
+  //  العاجلة من أي تبويب كما يرى السائق شارات شاشاته.
+  const deliveryTasks = (() => {
+    const withAdmin = state.bookings.filter((b) => b.state === 'withAdmin').length;
+    const objections = state.bookings.filter(
+      (b) => (b.state === 'notDone' && b.events.driverObjectionAt) || b.events.rating?.objection === 'pending',
+    ).length;
+    const driverRequests =
+      state.bookingDrivers.filter((d) => d.status === 'pendingReview').length +
+      state.driversQueue.length +
+      (state.driverApply.status === 'review' ? 1 : 0);
+    const fileEdits = state.driverProfileEdit ? 1 : 0;
+    const signals = ADMIN_SIGNALS.filter((s) => !state.admin.ignoredSignals.includes(s.ref)).length;
+    const docs = ADMIN_DOCS.filter((d) => {
+      const driver = state.bookingDrivers.find((x) => x.id === d.driverId);
+      return driver && driver.status !== 'pendingReview' && driver.status !== 'rejected' && docDaysLeft(d) <= 30;
+    }).length;
+    const roadRequests = ROAD_REQUESTS.length + state.admin.roadRequests.length;
+    return (
+      state.admin.reports.length + withAdmin + objections + driverRequests +
+      fileEdits + signals + docs + roadRequests
+    );
+  })();
   const items: Array<{
     key: Screen;
     label: string;
@@ -422,7 +428,13 @@ export function ReviewerTabBar() {
       badgeLabel: reportsCount ? `البلاغات، ${reportsCount} بلاغاً مفتوحاً` : undefined,
     },
     { key: 'drivers', label: 'السائقون', icon: DriverIcon },
-    { key: 'deliveryAdmin', label: 'التوصيل', icon: NavDeliveryIcon },
+    {
+      key: 'deliveryAdmin',
+      label: 'التوصيل',
+      icon: NavDeliveryIcon,
+      badge: deliveryTasks || undefined,
+      badgeLabel: deliveryTasks ? `التوصيل، ${deliveryTasks} مهمة مفتوحة` : undefined,
+    },
   ];
   const index = Math.max(0, items.findIndex((i) => i.key === ui.screen));
   // ر-17: الضغط على التبويب النشط يعيد إلى الأعلى.
@@ -562,7 +574,9 @@ export function QuickActionsRow({ onPress }: { onPress: (value: string) => void 
  *  تُركت Regular حتى يصل وزن Fill فتُستبدل خاصية واحدة. */
 const GRID_ACTION_LABELS: Record<string, { label: string; fullLabel: string }> = {
   sale: { label: 'بيع', fullLabel: 'بيع أو طلب' },
-  collect_pay: { label: 'تحصيل وسداد', fullLabel: 'تحصيل وسداد' },
+  // R4-14: التسمية على البلاطة سطر واحد — «تحصيل» — والكاملة «تحصيل وسداد»
+  //  تبقى للقارئ والورقة (كانت «تحصيل وسداد» تلتف سطرين وتكسر إيقاع الشبكة).
+  collect_pay: { label: 'تحصيل', fullLabel: 'تحصيل وسداد' },
   expense: { label: 'مصروف', fullLabel: 'مصروف أو شراء' },
   owner: { label: 'إيداع وسحب', fullLabel: 'إيداع أو سحب شخصي' },
 };
@@ -630,12 +644,17 @@ export function financeNeedsYou(s: SimState): NeedsItem[] {
 
 /** A money string for Money's input (fils → the western-decimal string). */
 export function moneyText(fils: number): string {
+  // R2-A8 (توحيد الفواصل): الآلاف بفاصلة غربية والعشري نقطة — القاعدة
+  //  نفسها في كل مكان: منسق المكتبة formatMoney (كل مكوّن Money) ودالة
+  //  moneyD (ج3: «فاصل آلاف يمنع التباس 82.500 بثمانين ألفاً») — فلا
+  //  يظهر «1472» نصاً خام بجوار «1,472» عبر المكوّن في شاشة واحدة.
   const sign = fils < 0 ? '-' : '';
   const abs = Math.abs(fils);
   const int = Math.floor(abs / 1000);
   const frac = abs % 1000;
-  if (frac === 0) return `${sign}${int}`;
-  return `${sign}${int}.${String(frac).padStart(3, '0')}`;
+  const intGrouped = int.toLocaleString('en-US');
+  if (frac === 0) return `${sign}${intGrouped}`;
+  return `${sign}${intGrouped}.${String(frac).padStart(3, '0')}`;
 }
 
 /** صورة المحاكاة (SVG بيانات 4:3) — تملأ عناصر الإثبات والصور الحقيقية
@@ -686,7 +705,9 @@ export function moneyNode(fils: number): ReactNode {
 
 // ── The 8.1 weekly-bars drawing (BATCH2-SPECS §8 — the app owns the chart) ─
 
-const DAY_LABELS = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة'];
+/** أسماء أيام الأسبوع الأردني (أحد–سبت) — R2-A1: السبعة كاملة حتى
+ *  لا يقف العمود المضيء (اليوم) بلا اسم في رسم الأسبوع. */
+const DAY_LABELS = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
 
 export interface WeekBarsProps {
   /** The week's per-day values, fils (the latest bar = today, highlighted). */
@@ -697,6 +718,12 @@ export interface WeekBarsProps {
   ariaLabel: string;
   /** يفتح لوحة Ask بالسؤال المعدّ من AskAboutThis. */
   onAskAbout: (metric: string) => void;
+  /** الجزء 3 (مراجعة هاتف المالك 18/12): فتحة «اليوم» في الأسبوع الظاهر —
+   *  التراكوتا توقُف فوق اسم اليوم نفسه، لا فوق آخر فتحة عمياءً؛ واليوم
+   *  يُرسم دائماً ولو كان دخلُه صفراً (قاعدة ٦٪ له وحده). لا اليوم في
+   *  هذا الأسبوع (أسبوع ماضٍ): الإضاءة لأحدث يوم فيه دخل فعلاً (§8.0
+   *  «الأحدث»)، ولا إضاءة إن خلا الرسم من دخل. */
+  todayIndex?: number;
 }
 
 /**
@@ -706,10 +733,20 @@ export interface WeekBarsProps {
  * table toggle swaps to the DataTable marker (unbuilt). Hidden amounts: the
  * bars stay, no value is written anywhere (8.0).
  */
-export function WeekBars({ values, label, ariaLabel, onAskAbout }: WeekBarsProps) {
+export function WeekBars({ values, label, ariaLabel, onAskAbout, todayIndex }: WeekBarsProps) {
   const [table, setTable] = useState(false);
   const [scrub, setScrub] = useState<number | null>(null);
   const max = Math.max(...values, 1);
+  // الجزء 3: الإضاءة الجذرية — اليوم إن كان في الأسبوع الظاهر؛ وإلا
+  // فأحدث يوم فيه دخل فعلاً (لا آخر فتحة بلا دخل فتختفي التراكوتا).
+  const todayIdx = typeof todayIndex === 'number' ? todayIndex : -1;
+  const lastDataIdx = (() => {
+    for (let i = values.length - 1; i >= 0; i -= 1) {
+      if ((values[i] ?? 0) > 0) return i;
+    }
+    return -1;
+  })();
+  const highlightIdx = todayIdx >= 0 ? todayIdx : lastDataIdx;
   // م3 — القصّ الأفقي (مواصفة §8.0: «السحب يبرز العنصر تحت الإصبع
   // وشارة القيمة» — قصّ أفقي): خريطة x→عمود، والعنصر يلتقط المؤشر فتستمر
   // السحبة الأفقية ولو خرجت عن الرسم. `touch-action: pan-y` في sim.css
@@ -767,9 +804,13 @@ export function WeekBars({ values, label, ariaLabel, onAskAbout }: WeekBarsProps
             onPointerLeave={() => setScrub(null)}
           >
             {values.map((v, i) => {
-              const latest = i === values.length - 1;
+              const latest = i === highlightIdx;
               const active = scrub === i;
               const ratio = v / max;
+              // الجزء 3: اليوم يُرسم دائماً — ولو صفراً دخلُه — فلا يقف اسم
+              // يو م بلا عمود فوقه؛ بقية الأيام الصفرية تبقى صادقة (لا دخل
+              // فلا عمود)، والصغير غير الصفري يحتفظ بأرضه ٦٪.
+              const floor = v === 0 ? (i === todayIdx ? 6 : 0) : 6;
               return (
                 <div key={i} className="sim-bars__cell">
                   <span className="sim-bars__stack">
@@ -780,7 +821,7 @@ export function WeekBars({ values, label, ariaLabel, onAskAbout }: WeekBarsProps
                     ) : null}
                     <div
                       className={`sim-bars__bar${latest ? ' sim-bars__bar--latest' : ''}${active ? ' sim-bars__bar--active' : ''}`}
-                      style={{ height: `${Math.max(ratio * 100, v === 0 ? 0 : 6)}%` }}
+                      style={{ height: `${Math.max(ratio * 100, floor)}%` }}
                     />
                   </span>
                   <span className="sim-bars__day">{DAY_LABELS[i]}</span>

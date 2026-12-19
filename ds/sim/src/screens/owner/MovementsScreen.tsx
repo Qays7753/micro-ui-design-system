@@ -85,9 +85,12 @@ export function MovementsScreen() {
               <span className="sim-mov-head__date"><IsolatedText text={dateDisplay(group.date) ?? group.date} /></span>
               <Money className="sim-mov-head__sum" value={moneyText(groupNet(group.list))} />
             </div>
-            {/* L4/P1 (الفحص 6): الصفوف داخل سطح — لا صف يتيم خارج Surface. */}
-            <Surface>
-              <div className="sim-rows">
+            {/* أ.4 (75أ): الصفوف أبناء السطح مباشرة — density="list"
+                يرسم الخط الرفيع بين كل صفين متجاورين من المكتبة، يبدأ
+                بعد أيقونة الاتجاه (ط.2: «الخط الداخلي يبدأ بعد الأيقونة»)
+                ولا خط بعد آخر صف — بلا غلاف sim-rows (الغلاف يفصل الصف
+                عن السطح فينكسر مبدّل الأبناء المباشرين للفاصل). */}
+            <Surface density="list">
               {group.list.map((m) =>
                 m.type === 'transfer' ? (
                   <TransferRow
@@ -111,7 +114,6 @@ export function MovementsScreen() {
                   />
                 ),
               )}
-              </div>
             </Surface>
           </div>
         ))

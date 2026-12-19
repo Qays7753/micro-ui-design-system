@@ -3,13 +3,17 @@
  * reference; no raw hex/px/ms in this file (ds-raw-values).
  */
 
-/* Starts at the START; the conversation's width minus 40 (ق1). */
+/* Starts at the START; the conversation's width minus 40 (ق1). 75(ز4):
+   the question rides the SAME reading measure as the answer — the phone
+   keeps its own narrower column and the tablet stops stretching (the
+   answer's measure letter governs the whole conversation's text, or the
+   capped answer under an uncapped question would read broken). */
 .mds-ask-user-message {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--mds-space-4);
-  max-inline-size: calc(100% - var(--mds-space-40));
+  max-inline-size: min(calc(100% - var(--mds-space-40)), var(--mds-layout-ask-measure));
   animation: mds-ask-user-message-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro);
 }
 

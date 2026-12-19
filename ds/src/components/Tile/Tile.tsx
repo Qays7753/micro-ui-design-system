@@ -20,6 +20,7 @@ import { usePress } from '../../lib/use-press';
 import { useAmountVisibility } from '../../lib/amount-visibility';
 import { getMoneyTexts } from '../../i18n/ar';
 import { SparklineSvg } from '../../lib/sparkline';
+import { rowMotionAttrs, useRowLandedEnd } from '../../motion/row-motion';
 import { amountComparable, useValueSwap } from '../../motion/use-value-swap';
 import type { TileProps } from './Tile.types';
 import './Tile.css';
@@ -30,9 +31,14 @@ export function Tile({
   state = false,
   caption,
   value,
+  valueVariant = 'number-lg',
+  valueTone = 'neutral',
+  valueSlot = 'number',
   trailing,
   draft,
   tone = 'start',
+  landed,
+  onLandedEnd,
   onPress,
   disabled = false,
   className,
@@ -42,6 +48,12 @@ export function Tile({
   ...rest
 }: TileProps) {
   const { isPressed, pressProps } = usePress({ onPress: () => onPress?.(), disabled });
+  // ح26 (البند 152 — the light FundCard carried): the timer owns
+  // onLandedEnd at hold+fade exactly (ق1) — the same ladder the 2.2 rows
+  // share; the light itself lives in motion.css keyed by data-ds-landed.
+  useRowLandedEnd(landed, onLandedEnd);
+  // البند 152: an action cell reads nothing — no value slot at all.
+  const showValue = valueSlot !== 'none';
   // 23.22 («سلوك كل مكوّن» — Tile المالية): الرقم مخفي «•••» والخط الصغير
   // يبقى ظاهرًا بلا قيم؛ القيمة الحقيقية تغادر الصفحة. المفقودة «—» تغلب الإخفاء.
   // The FINANCE tile is the sparkline tile (23.9: «بلاطة واحدة كحد أقصى —
@@ -100,6 +112,7 @@ export function Tile({
       data-ds-exempt={disabled ? undefined : ''}
       {...pressProps}
       data-ds-check="tile"
+      {...rowMotionAttrs({ landed })}
       {...rest}
     >
       <span className="mds-tile-header">
@@ -120,8 +133,19 @@ export function Tile({
             />
           </span>
         ) : null}
+        {/* البند 152: an action tile (valueSlot="none") draws NO value
+            slot — «—» is a reading anatomy and an action reads nothing. */}
+        {showValue ? (
         <span
-          className={['mds-tile-value', valueSwap.n !== null ? 'mds-value-swap' : '']
+          className={[
+            'mds-tile-value',
+            /* القرار 75(ج): the fund tile's Money line + the negative
+             * balance's problem tone (text color only — never a
+             * background). */
+            valueVariant === 'amount-row' ? 'mds-tile-value--amount-row' : '',
+            valueTone === 'problem' ? 'mds-tile-value--problem' : '',
+            valueSwap.n !== null ? 'mds-value-swap' : '',
+          ]
             .filter(Boolean)
             .join(' ')}
           {...(isNodeValue ? {} : valueSwap.attrs)}
@@ -142,6 +166,7 @@ export function Tile({
             </>
           )}
         </span>
+        ) : null}
         {/* R3 (check 21): the tile's line («اليوم · التالي 4:00 م») —
             the time digits isolated, the words outside. */}
         {trailing ? <span className="mds-tile-line mds-type-caption">{IsolatedText({ text: trailing })}</span> : null}

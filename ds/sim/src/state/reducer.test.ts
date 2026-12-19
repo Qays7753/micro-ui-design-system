@@ -51,25 +51,28 @@ describe('SA3 · amounts hidden (ر2.4)', () => {
 });
 
 describe('SA3 · سجّل حركة (ر2.1 / ر2.2)', () => {
-  it('an inside movement: حساب counts to 470.000 and the total to 741.250', () => {
+  it('an inside movement: الحساب counts to 473.000 and the total to 741.250', () => {
     const s = run(S(), {
       type: 'movement/save',
       input: { type: 'in', fund: 'account', amount: 145_750, party: 'سلمى الحوراني', note: 'طقم' },
     });
-    expect(fundBalance(s.movements, 'account')).toBe(324_250 + 145_750);
+    // 75ج: الحساب 327.250 (فُصلت المحفظة) — والمحفظة لا تمس
+    expect(fundBalance(s.movements, 'account')).toBe(327_250 + 145_750);
+    expect(fundBalance(s.movements, 'wallet')).toBe(-3_000);
     expect(totalBalance(s.movements)).toBe(595_500 + 145_750);
     const added = s.movements[s.movements.length - 1]!;
     expect(added.id).toBe('ح22');
     expect(added.saved).toBe(true);
     expect(added.op).toBe('sale'); // الاحتياط الميكانيكي: داخل ← بيع أو طلب
   });
-  it('a transfer moves 45 between the two boxes and never changes the total (ر2.2)', () => {
+  it('a transfer moves 45 between درج الكاش and الحساب and never changes the total (ر2.2)', () => {
     const s = run(S(), {
       type: 'movement/save',
       input: { type: 'transfer', from: 'cash', to: 'account', amount: 45_000, party: null, note: 'تحويل' },
     });
     expect(fundBalance(s.movements, 'cash')).toBe(271_250 - 45_000);
-    expect(fundBalance(s.movements, 'account')).toBe(324_250 + 45_000);
+    expect(fundBalance(s.movements, 'account')).toBe(327_250 + 45_000);
+    expect(fundBalance(s.movements, 'wallet')).toBe(-3_000);
     expect(totalBalance(s.movements)).toBe(595_500);
   });
   it('a transfer between the same fund never happens (9.4)', () => {

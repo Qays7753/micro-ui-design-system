@@ -8,6 +8,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { afterEach, describe, expect, it } from 'vitest';
 import { App } from './App';
 import { SIM_VERSION } from './version';
+import { DATA_VERSION } from './state/storage';
 
 describe('App (the SA6 shell)', () => {
   afterEach(() => {
@@ -57,7 +58,7 @@ describe('App (the SA6 shell)', () => {
     });
     expect(key.checked).toBe(true);
     // المفتاح لا يُحفظ في اللقطة — يبدأ مخفيًا عند كل فتح (أداة لا تجربة).
-    const raw = JSON.parse(window.localStorage.getItem('micro-sim:v2')!);
+    const raw = JSON.parse(window.localStorage.getItem(`micro-sim:v${DATA_VERSION}`)!);
     expect(raw.state?.toggles?.devBar ?? false).toBe(false);
     // الدخول والمفتاح على: الشريط يظهر في الهيكل (الأحداث الاصطناعية
     // تعبر اللوحة المفتوحة في jsdom).
@@ -100,9 +101,9 @@ describe('App (the SA6 shell)', () => {
     // in the touch audit: computed 200%), so this drives the REAL hydration
     // path: a stored identity with fontScale 200 comes back from the device.
     window.localStorage.setItem(
-      'micro-sim:v2',
+      `micro-sim:v${DATA_VERSION}`,
       JSON.stringify({
-        version: 2,
+        version: DATA_VERSION,
         state: { identity: { fontScale: 200 }, movements: [], orders: [], deliveries: [], listings: [], debts: [], drivers: [], notifications: [], reviewQueue: [], reportsQueue: [], driversQueue: [] },
       }),
     );

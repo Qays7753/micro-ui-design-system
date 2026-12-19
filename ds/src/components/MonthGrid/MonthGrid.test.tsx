@@ -576,3 +576,151 @@ describe('MonthGrid collapsible + collapsed (DESIGN-STANDARD-4.0 K3.2)', () => {
     expect(reducedBlock).toContain('transition: none');
   });
 });
+
+describe('القرار 73أ (العين الجديدة): الشهر المضغوط — صفوف plain على درجة weekstrip-cell-44 فوق 360، و48 تحت (حراسة البعدين)', () => {
+  it('the plain strip compacts to 44 per row from 360 up — the same rung the collapsed week strip reads', () => {
+    // Measured before (390×844, the orders screen): the month block 314
+    // (names 24 + 5×48 + the 48 handle) and the selected day's first
+    // order ended at 760 of a 779 fold — 19px of luck, 7px on 384. The
+    // decision's compact month rides WeekStrip's own compact rung
+    // (size.weekstrip-cell-44) so the month and the collapsed week read
+    // one calendar system.
+    const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
+    expect(css).toMatch(
+      /@media \(min-width: 22\.5rem\) \{\s*\.mds-month-grid--plain \.mds-month-cell,[^}]*\.mds-month-grid--plain \.mds-month-cell-button,[^}]*\.mds-month-grid--plain \.mds-month-cell-static \{[^}]*min-height:\s*var\(--mds-size-weekstrip-cell-44\)/s,
+    );
+  });
+
+  it('the 320 guard: the plain strip keeps the touch-min 48 row below the media gate (a 41px-wide cell may not shrink on BOTH axes)', () => {
+    const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
+    // the compact rule lives ONLY inside the ≥22.5rem media block
+    const gate = css.indexOf('@media (min-width: 22.5rem)');
+    const before = css.slice(0, gate);
+    expect(before).not.toMatch(/\.mds-month-grid--plain \.mds-month-cell[^{]*\{[^}]*weekstrip-cell-44/s);
+    // the base cell rule (outside any media) still floors at touch-min
+    expect(before).toMatch(/\.mds-month-cell \{[^}]*min-height:\s*var\(--mds-size-touch-min\)/s);
+  });
+
+  it('the collapsed week strip keeps its OWN 56 rung — the compact month never touches it', () => {
+    const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
+    expect(css).toMatch(/\.mds-month-week--collapsed \{[^}]*var\(--mds-size-weekstrip-cell-56\)/s);
+  });
+});
+
+describe('MonthGrid collapseProgress — الطي المتتبع بالإصبع (البند 157، القرار 73أ)', () => {
+  /* November 2026 (rows: 1-7, 8-14, 15-21, 22-28, 29-30), the selected
+     day 16/11/2026 rides week 2 (15-21) — the anchor. The fold ladder
+     depth D=2: rank 0 = the two EDGE rows (0 and 4) fold first (the
+     reference's own mid frame: the rows clip and fade from BOTH edges
+     together), rank 1 = rows 1 and 3, and the anchor week never folds. */
+  const SELECTED = '16/11/2026';
+
+  it('0 and 1 are TODAY\'S anatomy exactly: no collapsing class, no fold plumbing on the rows', () => {
+    pinToday();
+    const { container: openTree } = render(
+      <MonthGrid month={NOVEMBER} mode="single" cellShape="plain" collapsible value={SELECTED} today="2026-11-27" collapseProgress={0} />,
+    );
+    const openGrid = openTree.querySelector('.mds-month-grid') as HTMLElement;
+    expect(openGrid.className).not.toContain('mds-month-grid--collapsing');
+    expect(openGrid.className).not.toContain('mds-month-grid--collapsed');
+    expect(openGrid.getAttribute('data-collapse-progress')).toBe('0');
+    expect(openTree.querySelectorAll('.mds-month-week')).toHaveLength(5);
+    expect(openTree.querySelector('.mds-month-week--anchor, .mds-month-week--folding, .mds-month-week--folded')).toBeNull();
+
+    const { container: shutTree } = render(
+      <MonthGrid month={NOVEMBER} mode="single" cellShape="plain" collapsible value={SELECTED} today="2026-11-27" collapseProgress={1} />,
+    );
+    const shutGrid = shutTree.querySelector('.mds-month-grid') as HTMLElement;
+    expect(shutGrid.className).toContain('mds-month-grid--collapsed');
+    expect(shutGrid.className).not.toContain('mds-month-grid--collapsing');
+    expect(shutGrid.getAttribute('data-collapse-progress')).toBe('1');
+    expect(shutTree.querySelectorAll('.mds-month-week')).toHaveLength(1);
+    expect(shutTree.querySelector('.mds-month-week--collapsed')).not.toBeNull();
+    expect(shutTree.querySelector('[data-day="16/11/2026"]')).not.toBeNull();
+  });
+
+  it('the mid ladder at 0.5: the far edge rows fully folded, the near rows open, the anchor week growing — all rows still mounted', () => {
+    pinToday();
+    const { container } = render(
+      <MonthGrid month={NOVEMBER} mode="single" cellShape="plain" collapsible value={SELECTED} today="2026-11-27" collapseProgress={0.5} />,
+    );
+    const grid = container.querySelector('.mds-month-grid') as HTMLElement;
+    expect(grid.className).toContain('mds-month-grid--collapsing');
+    expect(grid.className).not.toContain('mds-month-grid--collapsed');
+    expect(grid.style.getPropertyValue('--mds-month-progress')).toBe('0.5');
+    const rows = Array.from(container.querySelectorAll('.mds-month-week'));
+    expect(rows).toHaveLength(5);
+    expect(rows[0].className).toContain('mds-month-week--folded');
+    expect(rows[4].className).toContain('mds-month-week--folded');
+    expect(rows[1].className).not.toContain('mds-month-week--folding');
+    expect(rows[1].className).not.toContain('mds-month-week--folded');
+    expect(rows[3].className).not.toContain('mds-month-week--folding');
+    expect(rows[2].className).toContain('mds-month-week--anchor');
+    // the folded rows leave the tab order (visibility hidden), not unmounted ghosts
+    expect((rows[0] as HTMLElement).style.getPropertyValue('--mds-month-fold')).toBe('');
+  });
+
+  it('the partial rung at 0.25: the edge rows ride the fold fraction 0.5, the anchor keeps its seat', () => {
+    pinToday();
+    const { container } = render(
+      <MonthGrid month={NOVEMBER} mode="single" cellShape="plain" collapsible value={SELECTED} today="2026-11-27" collapseProgress={0.25} />,
+    );
+    const rows = Array.from(container.querySelectorAll('.mds-month-week'));
+    expect(rows[0].className).toContain('mds-month-week--folding');
+    expect((rows[0] as HTMLElement).style.getPropertyValue('--mds-month-fold')).toBe('0.5');
+    expect(rows[4].className).toContain('mds-month-week--folding');
+    expect((rows[4] as HTMLElement).style.getPropertyValue('--mds-month-fold')).toBe('0.5');
+    expect(rows[2].className).toContain('mds-month-week--anchor');
+    expect(rows[1].className).not.toContain('mds-month-week--folding');
+  });
+
+  it('the ladder obeys the clamp: 1.5 draws the strip, -0.5 draws the month', () => {
+    pinToday();
+    const { container: overTree } = render(
+      <MonthGrid month={NOVEMBER} mode="single" value={SELECTED} today="2026-11-27" collapsible collapseProgress={1.5} />,
+    );
+    expect(overTree.querySelectorAll('.mds-month-week')).toHaveLength(1);
+    expect(overTree.querySelector('.mds-month-grid')?.getAttribute('data-collapse-progress')).toBe('1');
+    const { container: underTree } = render(
+      <MonthGrid month={NOVEMBER} mode="single" value={SELECTED} today="2026-11-27" collapsible collapseProgress={-0.5} />,
+    );
+    expect(underTree.querySelectorAll('.mds-month-week')).toHaveLength(5);
+    expect(underTree.querySelector('.mds-month-grid')?.getAttribute('data-collapse-progress')).toBe('0');
+  });
+
+  it('the component does not own the gesture: the handle keeps the K3.2 host contract mid-fold', () => {
+    pinToday();
+    const onCollapsedChange = vi.fn();
+    const { container } = render(
+      <MonthGrid month={NOVEMBER} mode="single" cellShape="plain" collapsible collapsed={false} onCollapsedChange={onCollapsedChange}
+        value={SELECTED} today="2026-11-27" collapseProgress={0.5} />,
+    );
+    const handle = container.querySelector('.mds-month-collapse') as HTMLButtonElement;
+    // the SEMANTIC state stays the host's (false mid-drag) — the drawing is the progress's
+    expect(handle.getAttribute('aria-expanded')).toBe('true');
+    press(handle);
+    expect(onCollapsedChange).toHaveBeenCalledWith(true);
+  });
+
+  it('the CSS contract: the ladder rides tokens BY NAME — clip + fade on the folding rows, the anchor grows toward the strip, no raw px', () => {
+    const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
+    const start = css.indexOf('البند 157');
+    expect(start).toBeGreaterThan(0);
+    const section = css.slice(start);
+    // the folding row: height from the row rung, clip + fade — every value a token name
+    expect(section).toMatch(/--folding[^{]*\{[^}]*block-size:\s*calc\(var\(--mds-month-row-h[^)]*\)\s*\*\s*\(1 - var\(--mds-month-fold/s);
+    expect(section).toMatch(/--folding[^{]*\{[^}]*overflow: hidden/s);
+    expect(section).toMatch(/--folding[^{]*\{[^}]*opacity:\s*calc\(1 - var\(--mds-month-fold/s);
+    // the anchor grows toward WeekStrip's own rung — by name, never beyond it
+    expect(section).toMatch(/--anchor[^{]*\{[\s\S]*?min-block-size:\s*calc\([\s\S]*?var\(--mds-month-row-h\)[\s\S]*?var\(--mds-size-weekstrip-cell-56\)[\s\S]*?var\(--mds-month-progress\)[\s\S]*?\}/s);
+    // the folded row leaves the tab order and the layout
+    expect(section).toMatch(/--folded[^{]*\{[^}]*visibility:\s*hidden/s);
+    // the row rung itself: touch-min at large, WeekStrip's 44 for the plain strip from 360 up
+    expect(section).toMatch(/--mds-month-row-h:\s*var\(--mds-size-touch-min\)/);
+    expect(section).toMatch(/min-width: 22\.5rem[^}]*--collapsing[^{]*--plain[^{]*\{[^}]*--mds-month-row-h:\s*var\(--mds-size-weekstrip-cell-44\)/s);
+    // no internal motion anywhere in the tracked fold — the host's finger is the animation
+    expect(section).not.toContain('transition');
+    expect(section).not.toContain('animation');
+    expect(section).not.toMatch(/\b\d+px\b/);
+  });
+});

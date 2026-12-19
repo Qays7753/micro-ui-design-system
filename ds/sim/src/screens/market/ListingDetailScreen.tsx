@@ -36,6 +36,7 @@ import {
   hoursText,
   isWithinHours,
   marketCardProps,
+  marketPhotoUrl,
   servesText,
   unitSingular,
   unitWithCount,
@@ -56,7 +57,9 @@ import {
   ServiceAreaIcon,
 } from '@micro/ds';
 
-/** صورة المحاكاة: بديل SVG عن صور الإعلان الحقيقية (المعرض يطلب صوراً). */
+/** بديل المعرض الرقمي (الجزء 4): لمن photos: 0 وحده — بطاقة رمادية
+ * برقم الموضع. الإعلانات ذات الصور تأخذ ملفاتها الحقيقية من
+ * public/market عبر marketPhotoUrl. */
 function photoUrl(n: number): string {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="270"><rect width="360" height="270" fill="#eceff1"/><rect x="8" y="8" width="344" height="254" fill="none" stroke="#c8cdd0" stroke-width="2" rx="16"/><text x="180" y="160" font-size="72" text-anchor="middle" fill="#9aa3a7" font-family="sans-serif">${n}</text></svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
@@ -105,7 +108,7 @@ export function ListingDetailScreen() {
   const isGuest = state.role === 'guest' && !state.buyer;
   const publicVisible = listing.status === 'published';
   const unit = unitSingular(listing.unit);
-  const photos = Array.from({ length: Math.max(listing.photos, 1) }, (_, i) => ({ value: photoUrl(i + 1), caption: listing.title }));
+  const photos = Array.from({ length: Math.max(listing.photos, 1) }, (_, i) => ({ value: i < listing.photos ? marketPhotoUrl(listing.id, i + 1) : photoUrl(i + 1), caption: listing.title }));
   const within = isWithinHours(listing);
   const offHours = !within && listing.hours.mode === 'set';
   const needsQty = (listing.pricing === 'fixed' || listing.pricing === 'tiered') && listing.unit != null;
@@ -163,7 +166,7 @@ export function ListingDetailScreen() {
                   role="button"
                   tabIndex={0}
                   aria-pressed={saved}
-                  aria-label={saved ? 'إزالة الحفظ' : 'احفظ الإعلان'}
+                  aria-label={saved ? MK.details.removeSaveLabel : MK.details.saveLabel}
                   onClick={(e) => {
                     e.stopPropagation();
                     toggleSave();
@@ -223,7 +226,7 @@ export function ListingDetailScreen() {
         {listing.availability === 'busy' ? <InlineBanner tone="info" label={MK.details.staleBusy} /> : null}
 
         {/* بطاقة السعر + الحاسبة (قرارا 6 و8). */}
-        <Section label="السعر">
+        <Section label={MK.details.priceLabel}>
           <Surface>
             {listing.pricing === 'fixed' ? (
               <p className="sim-market-price">
@@ -276,50 +279,19 @@ export function ListingDetailScreen() {
                   </p>
                 ) : null}
                 {qtyHint ? <p className="sim-market-calc__hint">{qtyHint}</p> : null}
+                {/* R2-D5: سطر «تقدير غير ملزم» مع الحاسبة وحدها — لا مع
+                    «السعر عند التواصل» حيث لا تقدير في الشاشة أصلاً. */}
+                <p className="sim-market-detail__fixed">
+                  <InfoIcon size={16} /> {MK.price.estimateNote}
+                </p>
               </div>
             ) : null}
-            <p className="sim-market-detail__fixed">
-              <InfoIcon size={16} /> {MK.price.estimateNote}
-            </p>
           </Surface>
         </Section>
 
-        {/* معلومات التعامل (2.1.5 icon). */}
-        <Section label={MK.details.dealing}>
-          <KeyValueList
-            variant="icon"
-            items={[
-              { icon: <MapPinIcon size={20} />, label: 'الموقع', value: `${listing.area}، ${listing.city}` },
-              ...(listing.unit && listing.minOrderQty != null
-                ? [
-                    {
-                      icon: <MinOrderIcon size={20} />,
-                      label: 'أقل طلب',
-                      value: `${MK.minOrder(listing.minOrderQty, unitWithCount(listing.minOrderQty, listing.unit))}${(listing.multiple ?? 1) > 1 ? `\u00A0·\u00A0${MK.multiples(listing.multiple ?? 1)}` : ''}`,
-                    },
-                  ]
-                : []),
-              { icon: <AvailabilityIcon size={20} />, label: 'التوفر', value: MK.availability[listing.availability] },
-              ...(cat?.kind === 'service' ? [{ icon: <ServiceAreaIcon size={20} />, label: 'يخدم في', value: servesText(listing) }] : []),
-              ...(listing.unit ? [{ icon: <DeliveryIcon size={20} />, label: 'التوصيل', value: deliversText(listing) }] : []),
-              { icon: <PaymentIcon size={20} />, label: MK.paymentLabel, value: listing.payments.map((p) => MK.payments[p]).join(' · ') },
-              {
-                icon: <ClockIcon size={20} />,
-                label: 'ساعات التواصل',
-                value: hoursText(listing),
-                trailing: within ? (
-                  <StatusBadge tone="done">
-                    <SelectedIcon size={14} /> متاح الآن
-                  </StatusBadge>
-                ) : (
-                  <StatusBadge tone="neutral">خارج ساعات التواصل</StatusBadge>
-                ),
-              },
-            ]}
-          />
-        </Section>
-
-        {/* سطر المورد + رابط إعلاناته (M-04 — لا صفحة متجر). */}
+        {/* القرار 73ج (R2-D9): هوية المورد وتوثيقه تقرآن قبل «معلومات
+            التعامل» — قرار «هل أتعامل مع هذا؟» يسبق شروط العرض، بعد
+            بطاقة السعر مباشرة. */}
         {!isMine && supplier ? (
           <Section label={MK.details.supplier}>
             <SupplierHeader
@@ -345,6 +317,41 @@ export function ListingDetailScreen() {
             ) : null}
           </Section>
         ) : null}
+
+        {/* معلومات التعامل (2.1.5 icon). */}
+        <Section label={MK.details.dealing}>
+          <KeyValueList
+            variant="icon"
+            items={[
+              { icon: <MapPinIcon size={20} />, label: MK.filter.location, value: `${listing.area}، ${listing.city}` },
+              ...(listing.unit && listing.minOrderQty != null
+                ? [
+                    {
+                      icon: <MinOrderIcon size={20} />,
+                      label: MK.details.minOrderLabel,
+                      value: `${MK.minOrder(listing.minOrderQty, unitWithCount(listing.minOrderQty, listing.unit))}${(listing.multiple ?? 1) > 1 ? `\u00A0·\u00A0${MK.multiples(listing.multiple ?? 1)}` : ''}`,
+                    },
+                  ]
+                : []),
+              { icon: <AvailabilityIcon size={20} />, label: MK.filter.availability, value: MK.availability[listing.availability] },
+              ...(cat?.kind === 'service' ? [{ icon: <ServiceAreaIcon size={20} />, label: MK.filter.serves, value: servesText(listing) }] : []),
+              ...(listing.unit ? [{ icon: <DeliveryIcon size={20} />, label: MK.details.deliversLabel, value: deliversText(listing) }] : []),
+              { icon: <PaymentIcon size={20} />, label: MK.paymentLabel, value: listing.payments.map((p) => MK.payments[p]).join(' · ') },
+              {
+                icon: <ClockIcon size={20} />,
+                label: MK.details.hoursLabel,
+                value: hoursText(listing),
+                trailing: within ? (
+                  <StatusBadge tone="done">
+                    <SelectedIcon size={14} /> {MK.details.nowAvailable}
+                  </StatusBadge>
+                ) : (
+                  <StatusBadge tone="neutral">{MK.details.offHoursBadge}</StatusBadge>
+                ),
+              },
+            ]}
+          />
+        </Section>
 
         {/* الخيارات المتاحة أول ثلاثة. */}
         {listing.options?.length ? (

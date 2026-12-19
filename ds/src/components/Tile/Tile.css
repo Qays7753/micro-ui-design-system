@@ -4,11 +4,38 @@
  */
 
 /* The 2×2 grid: tile width = (content − 12) / 2 comes from the grid itself;
-   gap 12 (23.9). On tablet the block stays 2×2 inside the 720 content. */
+   gap 12 (23.9). On tablet the block stays 2×2 inside the 720 content.
+   البند 152: minmax(0,1fr) — a bare 1fr track's auto minimum is the
+   tile's min-content, so the money value pushed the grid 65px past the
+   viewport at 200%; the clamp lets the tracks shrink and the container
+   query below owns the real big-font behavior. container-type makes
+   the grid its own query container (the ChoiceGrid frame pattern with
+   no wrapper to add for hosts). */
 .mds-tile-grid {
+  container-type: inline-size;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--mds-layout-tile-gap);
+}
+
+/* البند 152 — the library's own big-font tile behavior (replaces the
+   sim's temporary 200% accommodation 1d5980b4): the tile's min-content
+   rides the root font (the Money line at type.amount-row), so the
+   threshold is rem ON PURPOSE — the grid reads the SAME viewport
+   narrower as the font grows. 13rem is the measured fit boundary
+   (مسبار 152: قيمة 144px عند 200% فتحتاج العمودان 368px): two columns
+   hold at 100/115/130% on every phone width and the grid stacks from
+   200% wherever half the width cannot hold the value; the value keeps
+   its full line inside the one wide column.
+   NOTE (engine, قيس مباشرة): var() DOES NOT resolve inside @container
+   conditions on the supported engines (Chromium 153 وWebKit 26 —
+   اختبار أ/ب في سجل المسبار) so the threshold is the LITERAL the
+   token size.tile-grid-stack-max documents — the ListingCard
+   calc(6em + 2 * 4px) precedent; the token stays for docs/TS. */
+@container (max-width: 13rem) {
+  .mds-tile-grid > .mds-tile {
+    grid-column: 1 / -1;
+  }
 }
 
 .mds-tile {
@@ -29,13 +56,26 @@
 
 /* The outer corner of the 2×2 block is 28 (23.9: كما في وحدات الرمز
    تماماً). tone=start: the top-start corner (first tile in RTL = top
-   right); tone=end: the bottom-end corner (fourth tile). */
+   right); tone=end: the bottom-end corner (fourth tile).
+   البند 152: the block has FOUR outer corners — start-end = top-end
+   (second tile) and end-start = bottom-start (third tile) join the
+   pair, so a 2×2 grid draws all four outer corners exactly (23.9:
+   «لكل بلاطة زاوية واحدة كبيرة — الزاوية الخارجية للشبكة التي تقع
+   فيها»); the internal seam corners stay 8. */
 .mds-tile--start {
   border-start-start-radius: var(--mds-radius-signature-outer);
 }
 
 .mds-tile--end {
   border-end-end-radius: var(--mds-radius-signature-outer);
+}
+
+.mds-tile--start-end {
+  border-start-end-radius: var(--mds-radius-signature-outer);
+}
+
+.mds-tile--end-start {
+  border-end-start-radius: var(--mds-radius-signature-outer);
 }
 
 /* Header (top): icon 20 text-secondary bare, 8, label 14/20/500. */
@@ -90,6 +130,24 @@
   font-weight: var(--mds-type-number-lg-weight);
   color: var(--mds-color-text-primary);
   font-variant-numeric: tabular-nums;
+}
+
+/* القرار 75(ج) — the fund-balance variant: the slot renders the Money
+   line at type.amount-row (16/24/600) instead of number-lg — the
+   «المالية» fund tiles' own anatomy (أ.1: «الرصيد Money
+   type.amount-row»). */
+.mds-tile-value--amount-row {
+  font-family: var(--mds-type-amount-row-font);
+  font-size: var(--mds-type-amount-row-size);
+  line-height: var(--mds-type-amount-row-line);
+  font-weight: var(--mds-type-amount-row-weight);
+}
+
+/* القرار 75(ج) — the negative balance: the text rides
+   status-problem-fg with NO background (أ.1: «بلا خلفية») — the sign
+   itself comes from the Money line as C3 draws it. */
+.mds-tile-value--problem {
+  color: var(--mds-color-status-problem-fg);
 }
 
 /* One 13/20 text-secondary line under the number. */

@@ -8,6 +8,11 @@
   display: flex;
   flex-direction: column;
   min-block-size: 100%;
+  /* القرار 75(ز5): the panel becomes the FLOATING zone's anchor —
+     the writing area (and the fade with it) positions from the panel's
+     own box while the conversation fills the whole column and passes
+     UNDER the zone. */
+  position: relative;
 }
 
 /* Header: the LEAD cluster (symbol + chip) at the start, the TRAIL group
@@ -109,33 +114,173 @@
 }
 
 /* The conversation: scrolls alone, contained (§7.1 item 2). K2.3: the
-   conversation rides GLUED to the BOTTOM of its area — the top stays
-   quiet for reading and the answers sit right above the writing box. */
+   conversation rides GLUED to the BOTTOM of its area while it FITS —
+   and the القرار 74(ب) seat needs the honest DOCUMENT flow the moment
+   it overflows: `safe flex-end` falls back to flex-start when the
+   content no longer fits, so the overflow lands on the START side
+   (scrollable — never the unreachable END side a plain flex-end pushes
+   new content into), the seated question STAYS at its seat while the
+   streamed answer grows DOWNWARD below it, and the manual reader
+   reaches every older turn. */
 .mds-ask-panel-conversation {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: safe flex-end;
   flex: 1;
   overflow-y: auto;
   overscroll-behavior: contain;
-  gap: var(--mds-layout-section-to-section);
+  /* القرار 74 (د) — the turn rhythm no longer rides the container's
+     gap: it is the QUESTION's own margins below (24 above it, 16 under
+     it), so a wrapped turn (the sim's .sim-ask-turn host boxes) and a
+     flat turn (the lab's bare messages) measure the SAME 24/16 —
+     margins cannot collapse through a flex item's box, and the
+     descendant match reaches the question inside any host wrapper. */
+  gap: 0;
   padding-inline: var(--mds-layout-sheet-padding);
   min-block-size: 0;
+  /* القرار 75(ز5): the conversation fills the WHOLE column — the
+     writing zone floats OVER it (its own rule below), so passing
+     content scrolls under the box and fades. The resting bottom rides
+     the zone's measured size (the panel's own effect writes
+     --mds-ask-writing-size: the writing area's offsetHeight + the
+     keyboard inset) plus the fade band: a resting last message sits
+     fully visible ABOVE the zone, never hidden behind it — K2.3's
+     bottom glue holds with the float. */
+  padding-block-end: calc(var(--mds-ask-writing-size, 0px) + var(--mds-space-16));
+}
+
+/* القرار 74 (د) — the turn rhythm, from the tokens: every question
+   starts its turn with layout.ask-turn-gap (the decision's new 24
+   token) above it, and leaves space-16 under it to its answer; the
+   answer's own body keeps its 12 (§7.4). No time on any message (the
+   history sheet alone dates conversations — K2.6). Scoped to the
+   conversation: the standalone message gardens stay metric-clean. */
+.mds-ask-panel-conversation .mds-ask-user-message {
+  margin-block-start: var(--mds-layout-ask-turn-gap);
+  margin-block-end: var(--mds-space-16);
+}
+
+/* القرار 74 (ب) — the reserved place: while the panel is busy the
+   conversation carries a spacer under the turns the size of its own
+   reading area (min-block-size against the scroll container itself),
+   so the pass can seat the new question at the TOP of the conversation
+   area with a WHOLE area reserved below it for the answer's stream.
+   Invisible (aria-hidden in the DOM, nothing painted here), inert, and
+   gone the moment busy ends. */
+.mds-ask-panel-reserve {
+  flex: none;
+  min-block-size: 100%;
+}
+
+/* R4-9 (العين الجديدة): the EMPTY conversation is a special state — the
+   first open's welcome + suggestions DISTRIBUTE in the reading position
+   instead of gluing to the bottom (measured: ~55% of the sheet sat
+   silent between the header and a bottom-stuck welcome — the eye read
+   an empty middle for the first 3 seconds of the first AI meeting).
+   The auto-margin pair centers the cluster AND collapses to zero when
+   the content overflows (auto margins never clip the start of a
+   scrollable column — the safe centering), so the tall cluster starts
+   from the top and stays reachable. The first message flips `empty` off
+   and the bottom glue above returns — K2.3's own chat behaviour. */
+.mds-ask-panel-conversation--empty {
+  justify-content: flex-start;
+}
+
+.mds-ask-panel-conversation--empty > :first-child {
+  margin-block-start: auto;
+}
+
+.mds-ask-panel-conversation--empty > :last-child {
+  margin-block-end: auto;
 }
 
 /* The writing area (K2.5): stays glued above the keyboard — the safe
-   area or keyboard below it (27.3, the ActionBar rule's own). */
+   area or keyboard below it (27.3, the ActionBar rule's own).
+   القرار 75(ز5): the zone FLOATS over the conversation — absolute at
+   the panel's bottom edge (its measured size rides the conversation's
+   own resting bottom through --mds-ask-writing-size), the keyboard
+   inset still lifts it by its margin, and the box carries the float
+   elevation below. */
 .mds-ask-panel-writing {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
   padding-block: var(--mds-layout-toast-padding-block);
   padding-block-end: calc(var(--mds-layout-toast-padding-block) + var(--mds-safe-bottom));
   padding-inline: var(--mds-layout-sheet-padding);
 }
 
-/* The box (K2.5): surface floor, surface-edge hairline, radius.xl, NO
-   shadow; the screen's margins ride the writing area's own padding
-   (layout.sheet-padding = the screen margin floor). One row: the
-   field grows inside, the trailing button glued to the box's bottom
-   end. */
+/* القرار 75(ز5) — the SHORT fade under the floating zone: passing
+   content fades out as it reaches the zone — the surface color over
+   space-16, opaque at the zone's own top edge going transparent
+   upward. The conversation's white floor (ز2 below) makes the fade a
+   pure veil: nothing paints between the message and the eye. Inert. */
+.mds-ask-panel-fade {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: var(--mds-ask-writing-size, 0px);
+  block-size: var(--mds-space-16);
+  background: linear-gradient(to top, var(--mds-color-surface), transparent);
+  pointer-events: none;
+}
+
+/* القرار 75(ز1) — the empty conversation's greeting cluster: the
+   Micro symbol 48 then the app's words in title-section, ONE column at
+   the center (--empty's auto margins seat it), the cluster itself
+   inert (the mark is decorative; the suggestions live in the writing
+   zone). */
+.mds-ask-panel-welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--mds-space-16);
+  padding-inline: var(--mds-layout-sheet-padding);
+  text-align: center;
+}
+
+.mds-ask-panel-welcome-mark {
+  display: inline-flex;
+  color: var(--mds-color-text-primary);
+}
+
+.mds-ask-panel-welcome-text {
+  margin: 0;
+  color: var(--mds-color-text-primary);
+}
+
+/* القرار 75(ز1) — the empty state's suggestions, ABOVE the box inside
+   the floating zone: the same chip anatomy the answers use (the sm
+   secondary button, brand-signal-tint fill, NO border), wrapping in a
+   chip-gap row; they arrive with the sm opacity and send on press. */
+.mds-ask-panel-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-layout-chip-gap);
+  padding-block-end: var(--mds-space-12);
+  animation: mds-ask-panel-suggestions-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro) 1 both;
+}
+
+@keyframes mds-ask-panel-suggestions-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-ask-panel-suggestions {
+    animation: none;
+  }
+}
+
+[data-ds-motion-reduced='true'] .mds-ask-panel-suggestions {
+  animation: none;
+}
+
+/* The box (K2.5 + 75(ز5)): surface floor, surface-edge hairline,
+   radius.xl, FLOATING — elevation.float over the conversation (it
+   passes under with the short fade); the screen's margins ride the
+   writing area's own padding (layout.sheet-padding = the screen
+   margin floor). One row: the field grows inside, the trailing
+   button glued to the box's bottom end. */
 .mds-ask-panel-box {
   display: flex;
   align-items: flex-end;
@@ -143,6 +288,10 @@
   background-color: var(--mds-color-surface);
   border: var(--mds-border-field) solid var(--mds-color-surface-edge);
   border-radius: var(--mds-radius-xl);
+  /* القرار 75(ز5): the box FLOATS — elevation.float over the
+     conversation that passes under it (K2.5's «بلا ظل» steps aside for
+     the decision's own letter: العائم يحمل الظل). */
+  box-shadow: var(--mds-elevation-float);
   padding: var(--mds-space-8);
 }
 
@@ -169,6 +318,21 @@
   justify-content: flex-end;
   gap: var(--mds-space-8);
   flex: none;
+}
+
+/* القرار 74(هـ) — while the inline recording plays, the VoiceInput
+   cluster (the wave + «يسجّل» + the clock + its trailing stop) takes
+   the FIELD's own place: the textarea steps out of the row (the wave
+   sits where the placeholder sat) and the actions slot stretches so
+   the cluster fills the box. Idle keeps the one-row anatomy. */
+.mds-ask-panel-box[data-ask-recording] .mds-ask-panel-field {
+  display: none;
+}
+
+.mds-ask-panel-box[data-ask-recording] .mds-ask-panel-actions {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  justify-content: flex-end;
 }
 
 /* The K2.5 trailing buttons: mic and stop ride the SAME terracotta
@@ -198,10 +362,11 @@
 
 /* K2.1 presentation="screen" (A6): the ask SHEET becomes the full-screen
    depth — 100% of the window, flat crown (the screen is a depth, not a
-   card), the canvas floor stays, the TabBar under it is covered, no
-   handle and no drag zone. The header keeps the ask anatomy (chip +
-   history + close); Sheet's size=full was rejected because it owns a
-   «رجوع» context-bar header (§3.5) — the wrong anatomy here. */
+   card), the surface floor rides it (75ح/ز2 — canvas stepped aside),
+   the TabBar under it is covered, no handle and no drag zone. The
+   header keeps the ask anatomy (chip + history + close); Sheet's
+   size=full was rejected because it owns a «رجوع» context-bar
+   header (§3.5) — the wrong anatomy here. */
 .mds-ask-panel-sheet--screen.mds-sheet .mds-sheet-panel {
   height: 100%;
   min-height: 0;
@@ -209,6 +374,29 @@
   border-top-left-radius: 0;
   border-top-right-radius: 0;
   padding-block-start: var(--mds-safe-top);
+  /* القرار 75(ح/ز2): the screen rides the SURFACE floor (white) — the
+     long-reading chat floor of real messaging apps, replacing K2.3's
+     canvas. The question rides surface-well above it (its own Well),
+     the answer reads as free text, and the fade below veils the passing
+     content in the same surface color. */
+  background-color: var(--mds-color-surface);
+}
+
+/* K2.3 + القرار 74(ب) — the screen owns its viewport: the sheet body's
+   own scroll and padding STEP ASIDE (the general Sheet keeps them —
+   ت6) so the panel is EXACTLY the body's height, the CONVERSATION alone
+   scrolls (bounded, bottom-glued, the pass's seat), and the writing
+   box rides the panel's own bottom edge (K2.5). This also kills the
+   doubled side margin (the body's 20 + the conversation's 20): the
+   screen's margins ride the conversation's padding-inline alone —
+   K2.3's «بين هامشي الشاشة». */
+.mds-ask-panel-sheet--screen.mds-sheet .mds-sheet-body {
+  padding: 0;
+  overflow: hidden;
+}
+
+.mds-ask-panel-sheet--screen.mds-sheet .mds-ask-panel {
+  block-size: 100%;
 }
 
 /* K2.1 (القرار 47's screen depth): no WRITTEN title and no handle bar.
