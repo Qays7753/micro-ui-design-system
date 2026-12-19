@@ -30,6 +30,8 @@ export function Tile({
   state = false,
   caption,
   value,
+  valueVariant = 'number-lg',
+  valueTone = 'neutral',
   trailing,
   draft,
   tone = 'start',
@@ -121,7 +123,15 @@ export function Tile({
           </span>
         ) : null}
         <span
-          className={['mds-tile-value', valueSwap.n !== null ? 'mds-value-swap' : '']
+          className={[
+            'mds-tile-value',
+            /* القرار 75(ج): the fund tile's Money line + the negative
+             * balance's problem tone (text color only — never a
+             * background). */
+            valueVariant === 'amount-row' ? 'mds-tile-value--amount-row' : '',
+            valueTone === 'problem' ? 'mds-tile-value--problem' : '',
+            valueSwap.n !== null ? 'mds-value-swap' : '',
+          ]
             .filter(Boolean)
             .join(' ')}
           {...(isNodeValue ? {} : valueSwap.attrs)}
