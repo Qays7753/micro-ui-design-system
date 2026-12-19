@@ -607,6 +607,28 @@ def main():
                 " return r.top >= 0 && r.top < window.innerHeight; }"
             )
             a.record("المالية", "«في 3 صناديق» (البطل)", f"ينزل إلى قسم الصناديق (ظاهر: {funds_in_view}) بلا ورقة", funds_in_view and not a.sheet()["open"])
+            # القرار 79أ (فلوسك): «حوّل» فعل نصي في سطر العنوان يفتح ورقة
+            # الحركة بنوع التحويل جاهزاً (مفتاح الأفعال نفسه — كان مربعاً
+            # رابعاً في الشبكة يقرأ «—»).
+            a.tap('.mds-section-see-all:has-text("حوّل")', "«حوّل» في سطر «فلوسك»")
+            s2 = a.wait_sheet()
+            a.record("المالية", "«حوّل» ← ورقة الحركة (79أ)", f"ورقة «{s2['label'] if s2 else '—'}»", s2 and s2["label"] == "سجّل حركة")
+            a.close_by_scrim("إغلاق ورقة التحويل")
+            # مربع «لك» ينزل إلى قسم «مين عليه لك» بلا ورقة (المربع كله
+            # يُضغط — ف13: القسمان من مربعيهما).
+            a.tap('.mds-tile-grid .mds-tile:has(.mds-tile-header-label:text-is("لك"))', "مربع «لك» في الشبكة")
+            time.sleep(0.8)  # smooth scroll settles
+            list_in_view = page.evaluate(
+                "() => { const el = document.getElementById('finance-for-you');"
+                " if (!el) return false; const r = el.getBoundingClientRect();"
+                " return r.top >= 0 && r.top < window.innerHeight; }"
+            )
+            a.record("المالية", "مربع «لك» ← «مين عليه لك» (79أ)", f"القسم ظاهر ({list_in_view}) بلا ورقة", list_in_view and not a.sheet()["open"])
+            # صف المحفظة تحت الشبكة يفتح ورقة الصندوق (كان بلطة رابعة).
+            a.tap('.sim-funds-wallet .mds-object-row', "صف «المحفظة» تحت الشبكة")
+            s3 = a.wait_sheet()
+            a.record("المالية", "صف «المحفظة» ← ورقة الصندوق (79أ)", f"ورقة «{s3['label'] if s3 else '—'}»", s3 and s3["label"] == "المحفظة")
+            a.close_by_scrim("إغلاق ورقة المحفظة")
             a.tap('.mds-section:has-text("الحركات") .mds-section-see-all', "«الكل» في «الحركات»")
             a.record("المالية", "ترويسة «الحركات»", f"الشاشة {a.body()}", a.body() == "movements")
             a.tap('[aria-label="رجوع إلى المالية"]', "رجوع إلى المالية")
@@ -626,7 +648,7 @@ def main():
                      mv_hits >= 1)
             page.keyboard.press("Enter")
             time.sleep(0.4)
-            a.tap('.mds-context-bar-back', "طي الحقل (اعتماد البحث)")
+            a.tap('.mds-context-bar-cancel', "طي الحقل (اعتماد البحث)")
             time.sleep(0.6)
             # MovementRow/TransferRow الحقيقية (MB5): كل صف يحمل mds-object-row
             # — القرار 75(أ.4): الصفوف أبناء سطح القائمة مباشرة (density=list
@@ -1279,7 +1301,7 @@ def main():
                      mk_hits >= 1)
             page.keyboard.press("Enter")
             time.sleep(0.4)
-            a.tap('.mds-context-bar-back', "طي الحقل (اعتماد البحث)")
+            a.tap('.mds-context-bar-cancel', "طي الحقل (اعتماد البحث)")
             time.sleep(0.8)
             cells = a.count(".sim-market-grid2 .mds-listing-card")
             a.record("السوق", "البحث المعتمد «طحين» يفلتر الشبكة",
@@ -1481,7 +1503,7 @@ def main():
             a.fill('.mds-context-bar-input', "20931")
             page.keyboard.press("Enter")
             time.sleep(0.4)
-            a.tap('.mds-context-bar-back', "طي الحقل (اعتماد البحث)")
+            a.tap('.mds-context-bar-cancel', "طي الحقل (اعتماد البحث)")
             time.sleep(0.6)
             a.record("الطلبات", "البحث المعتمد «20931» يفلتر القائمة",
                      f"سطر البحث المعتمد ({a.count('.mds-context-bar-applied')}) ورقم الحجز في القائمة ({a.has('20931')})",
@@ -1512,7 +1534,7 @@ def main():
             a.record("الطلبات", "«امسح الكل» تفرغ القائمة",
                      f"بقي {a.count('.mds-context-bar-recent-row')}",
                      a.count(".mds-context-bar-recent-row") == 0)
-            a.tap('.mds-context-bar-back', "طي الحقل")
+            a.tap('.mds-context-bar-cancel', "طي الحقل")
             time.sleep(0.4)
             # المجموعة 4 (0.10.0) — G-08 من طرف السائق: البند في ⋯ يفتح
             # الورقة نفسها، والاقتراح يسجَّل باسمه (دور الجلسة) فيرى
@@ -1765,7 +1787,7 @@ def main():
             a.fill('.mds-context-bar-input', "سائد")
             page.keyboard.press("Enter")
             time.sleep(0.4)
-            a.tap('.mds-context-bar-back', "طي الحقل (اعتماد البحث)")
+            a.tap('.mds-context-bar-cancel', "طي الحقل (اعتماد البحث)")
             time.sleep(0.6)
             a.record("A-05", "البحث المعتمد بالاسم يفلتر الدليل",
                      f"سائد وحده في القائمة ({a.has('سائد الحوراني')}) والسطر المعتمد ظاهر",
@@ -1812,7 +1834,7 @@ def main():
             a.fill('.mds-context-bar-input', "99999")
             time.sleep(0.6)
             a.record("A-01", "بلا نتائج", f"«لا نتائج لـ…» ({a.has('لا نتائج لـ')})", a.has("لا نتائج لـ"))
-            a.tap('.mds-context-bar-back', "طي الحقل الفارغ")
+            a.tap('.mds-context-bar-cancel', "طي الحقل الفارغ")
             time.sleep(0.4)
 
             # ── S-مراجع (خطة 1.5): شاشات الإدارة — من مهام A-01 ──────────
