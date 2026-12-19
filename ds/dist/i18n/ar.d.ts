@@ -1584,6 +1584,18 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "—";
     };
+    readonly 'lab.tileContentHeight': {
+        readonly kind: "title";
+        readonly text: "79أ/ف8: ارتفاع المحتوى — بلا أرضية 152 ومربعا الصف بارتفاع الأطول";
+    };
+    readonly 'lab.tileAtCustomers': {
+        readonly kind: "caption";
+        readonly text: "عند 3 عملاء";
+    };
+    readonly 'lab.tileAtSuppliers': {
+        readonly kind: "caption";
+        readonly text: "عند 4 موردين";
+    };
     readonly 'lab.muted': {
         readonly kind: "badge";
         readonly text: "مكتوم";
@@ -8029,6 +8041,18 @@ export declare const ar: {
     'lab.money79zSep': {
         readonly kind: "badge";
         readonly text: "—";
+    };
+    'lab.tileContentHeight': {
+        readonly kind: "title";
+        readonly text: "79أ/ف8: ارتفاع المحتوى — بلا أرضية 152 ومربعا الصف بارتفاع الأطول";
+    };
+    'lab.tileAtCustomers': {
+        readonly kind: "caption";
+        readonly text: "عند 3 عملاء";
+    };
+    'lab.tileAtSuppliers': {
+        readonly kind: "caption";
+        readonly text: "عند 4 موردين";
     };
     'lab.muted': {
         readonly kind: "badge";

@@ -5,5 +5,5 @@
  * a sparkline variant (finance tile only). Loading/error live in the
  * numbers the app passes, not the tile chrome.
  */
-export declare const TileStates: readonly ["default", "withDot", "withSparkline", "pressed", "focused", "disabled"];
+export declare const TileStates: readonly ["default", "withDot", "withSparkline", "pressed", "focused", "disabled", "contentHeight"];
 export type TileStateId = (typeof TileStates)[number];

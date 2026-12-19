@@ -261,6 +261,10 @@
   gap: var(--mds-space-12);
   padding-block-end: var(--mds-space-12);
   overflow-x: auto;
+  /* iOS Safari (16.4+, a target) ignores scrollbar-width — the WebKit rule
+     below hides the bar there; documented deviation like FilterChips and
+     TextField's ::selection (REPORT S4-3). */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
   scrollbar-width: none;
   animation: mds-ask-panel-suggestions-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro) both;
 }

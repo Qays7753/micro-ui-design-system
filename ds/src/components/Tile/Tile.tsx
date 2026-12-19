@@ -43,6 +43,7 @@ export function Tile({
   draft,
   tone = 'start',
   corner,
+  height = 'fixed',
   landed,
   onLandedEnd,
   onPress,
@@ -107,6 +108,10 @@ export function Tile({
      * grid, or the explicit corner below, own the radius alone); with
      * no corner the manual `tone` keeps today's behavior untouched. */
     corner === undefined ? `mds-tile--${tone}` : '',
+    /* القرار 79(أ) / ف8: `content` drops the fixed 152 floor — the
+     * height follows the content and the row squares stretch to the
+     * tallest (the grid's written align-items: stretch). */
+    height === 'content' ? 'mds-tile--height-content' : '',
     isPressed ? 'mds-tile--pressed' : '',
     disabled ? 'mds-tile--disabled' : '',
     className,

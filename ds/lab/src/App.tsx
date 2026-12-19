@@ -21,7 +21,7 @@ import { useEffect, useRef, useState } from 'react';
 import { GOVERNORATE_OPTIONS, DAY_OPTIONS, CAR_OPTIONS } from './filter-options';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
-import { IsolatedText, AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, SidePanel, AppointmentIcon, ViewListIcon, t, overrideTexts, resetTextOverrides } from '@micro/ds';
+import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, SidePanel, AppointmentIcon, ViewListIcon, t, overrideTexts, resetTextOverrides } from '@micro/ds';
 import { formatDateParts, weekStartOf, fromEpochDays, epochDays, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, SidePanelHandle } from '@micro/ds';
 import { pluralAr, pluralNouns } from '@micro/ds';
@@ -5235,6 +5235,51 @@ export function App() {
                 value="72%"
                 trailing={t('badge.done')}
                 onPress={() => setToastText(t('nav.market'))}
+              />
+            </div>
+          </div>
+          {/* القرار 79(أ)/ف8 (MICRO-POLISH-R2-1.0 §1): ارتفاع المحتوى —
+              height="content" يسقط الأرضية الثابتة 152 فلا فراغ مفروض،
+              ومربعا الصف الواحد يأخذان ارتفاع الأطول (align-items:
+              stretch مكتوبة في عقد الشبكة). بلطتان بلا وصف (سطران)
+              وبلطتان بسطر وصف (ثلاثة) — كلها ارتفاع واحد في الصف،
+              وأقصر من البلاطة الثابتة. القيم بالمبلغ الواحد 79ز. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('lab.tileContentHeight')}</span>
+            <div className="mds-tile-grid" data-ds-check="tile-height-content">
+              <Tile
+                corner="auto"
+                height="content"
+                label={t('fund.cashDrawer')}
+                leading={<FundCashIcon size={20} />}
+                value={<Money value="271.250" size="lg" />}
+                onPress={() => setToastText(t('fund.cashDrawer'))}
+              />
+              <Tile
+                corner="auto"
+                height="content"
+                label={getMoneyTexts().forYou}
+                leading={<ArrowDownLeftIcon size={20} />}
+                value={<Money value="82.500" size="lg" />}
+                trailing={t('lab.tileAtCustomers')}
+                onPress={() => setToastText(getMoneyTexts().forYou)}
+              />
+              <Tile
+                corner="auto"
+                height="content"
+                label={t('fund.bankAccount')}
+                leading={<FundBankIcon size={20} />}
+                value={<Money value="327.250" size="lg" />}
+                onPress={() => setToastText(t('fund.bankAccount'))}
+              />
+              <Tile
+                corner="auto"
+                height="content"
+                label={getMoneyTexts().againstYou}
+                leading={<ArrowUpRightIcon size={20} />}
+                value={<Money value="1472" size="lg" />}
+                trailing={t('lab.tileAtSuppliers')}
+                onPress={() => setToastText(getMoneyTexts().againstYou)}
               />
             </div>
           </div>
