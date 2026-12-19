@@ -102,8 +102,8 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     // جولة ف-خ2: بلا تسمية تحت المقياس — و-1 (وصفة رصيدك) بلا تسمية،
     // وعنوان القسم «رصيدك» يسمّي الرقم — التسمية كانت زوج نص تاسعًا (ف-خ2).
     expect(screen.queryByText('إجمالي الصناديق')).toBeNull();
-    expect(screen.getByText('نقد')).toBeTruthy();
-    expect(screen.getByText('حساب')).toBeTruthy();
+    expect(screen.getByText('درج الكاش')).toBeTruthy();
+    expect(screen.getByText('الحساب')).toBeTruthy();
     expect(screen.getByText('المستحقات لك')).toBeTruthy();
     expect(screen.getByText('الالتزامات عليك')).toBeTruthy();
     expect(screen.queryByText(/المستحقات لك 82\.500/)).toBeNull(); // ف-ت6
@@ -147,16 +147,45 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     // وشبكة العمليات الأربع و«بيع» مميزة (3.3/3.5) بترتيبها الثابت.
     expect(screen.getByText('بيع')).toBeTruthy();
     expect(screen.getByText('رصيدك')).toBeTruthy();
-    // بيانات المحاكاة فيها صندوقان (نقد وحساب) فسطر البطل الحي «في
-    // صندوقين» — صيغة القاعدة نفسها بعدّ حي (2.3: «في N صناديق»).
-    expect(screen.getByText(/في صندوقين/)).toBeTruthy();
+    // بيانات المحاكاة فيها ثلاثة صناديق (75ج: درج الكاش والحساب والمحفظة)
+    // فسطر البطل الحي «في 3 صناديق» — صيغة القاعدة نفسها بعدّ حي.
+    expect(screen.getByText(/في 3 صناديق/)).toBeTruthy();
     expect(screen.getByText(/أعلى من أمس/)).toBeTruthy();
     // The draft row is a REAL ObjectRow (the map names it so).
     expect(screen.getByText('مسودة · طباعة ملصق أسعار')).toBeTruthy();
-    // المرحلة 3 — البطاقات صارت مكوّنات المكتبة الحقيقية في القسم:
-    // FundCard ×2، وDebtCard للمستحقات، وMovementRow/TransferRow للحركات.
-    expect(document.querySelectorAll('.mds-fund-card').length).toBe(2);
-    expect(document.querySelectorAll('.mds-debt-card').length).toBeGreaterThanOrEqual(2);
+    // المرحلة 3 → القرار 75(ج): الصناديق شبكة بلطات Tile الحقيقية —
+    // ثلاث بلطات صناديق (الرابعة «تحويل» فعل) بأرباعية amount-row،
+    // والمحفظة السالبة بلون المشكلة، وDebtCard للمستحقات، و
+    // MovementRow/TransferRow للحركات.
+    const tiles = [...document.querySelectorAll('.mds-tile')];
+    expect(tiles.length).toBe(4);
+    expect(tiles.filter((el) => el.textContent?.includes('درج الكاش')).length).toBe(1);
+    expect(tiles.filter((el) => el.textContent?.includes('تحويل')).length).toBe(1);
+    const walletTile = tiles.find((el) => el.textContent?.includes('المحفظة'))!;
+    expect(walletTile.querySelector('.mds-tile-value--problem')).toBeTruthy();
+    expect(walletTile.querySelector('.mds-tile-value--amount-row')).toBeTruthy();
+    // القرار 75 (أ.2): «لك وعليك» خليتا P3 (MetricSmall) في سطح واحد،
+    // ثم مجموعتا «لك» و«عليك» صفوف BalanceRow في سطح قائمة لكل مجموعة —
+    // لا DebtSummary ولا برج بطاقات DebtCard. والمبالغ المهمة حية:
+    // لك 82.500 وعليك 1,472.
+    const p3 = [...document.querySelectorAll('.sim-p3-cells .mds-metric')];
+    expect(p3.length).toBe(2);
+    expect(p3[0]!.textContent).toContain('لك');
+    expect(p3[0]!.textContent).toContain('82.500');
+    expect(p3[1]!.textContent).toContain('عليك');
+    expect(p3[1]!.textContent).toContain('1,472');
+    const forYouRows = document.querySelectorAll('#finance-for-you .mds-balance-row');
+    const againstRows = document.querySelectorAll('#finance-against-you .mds-balance-row');
+    expect(forYouRows.length).toBe(3); // د1 سلمى، د2 أبو محمد، د5 خالد
+    expect(againstRows.length).toBe(4); // د3 الخطيب، د6 أم جهاد، د7 سامر، د8 أبو محمد
+    // أ.3: الدفع الجزئي وحده يحمل نصه — د1 «دُفع 35 من 80 د»، والصفر
+    //  (د2) بلا سطر دفع.
+    expect(forYouRows[0]!.textContent).toContain('دُفع 35 من 80 د');
+    expect(forYouRows[1]!.textContent).not.toContain('دُفع');
+    expect(forYouRows[1]!.textContent).toContain('متأخر');
+    // 75أ: الفاصل الرفيع بين صفوف القائمة من المكتبة (density=list).
+    expect(document.querySelector('#finance-for-you .mds-surface--list')).toBeTruthy();
+    expect(document.querySelector('#finance-against-you .mds-surface--list .mds-balance-row + .mds-balance-row')).toBeTruthy();
     expect(document.querySelector('.mds-movement-row, .mds-transfer-row')).toBeTruthy();
     // «الكل» (the movements section's link) opens the movements sub-screen.
     await press(screen.getByText('الكل'));
@@ -185,10 +214,12 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'الطلبات')!;
     await press(tab);
     await settleTransition();
-    // L6 (S2): سطر «اليوم» بدل البطل — التسمية والعدد وشارة المتأخرين،
+    // القرار 75(د): سطر «اليوم» مدموج في رأس قسم اليوم المختار تحت
+    // التقويم — كلمة «اليوم» بالتراكوتا والعدد العربي وشارة المتأخرين،
     // وP6.1: صف الأفعال زرّاه «أضف طلباً لليوم» (اليوم المحدد) و«المنتجات».
-    expect(screen.getByText('طلبات')).toBeTruthy();
-    expect(screen.getByText('اليوم', { selector: '.mds-object-row-hl' })).toBeTruthy();
+    expect(screen.getByText('اليوم', { selector: '.sim-ord-day-head__today' })).toBeTruthy();
+    expect(screen.getByText('طلبان', { selector: '.sim-ord-day-head__hl' })).toBeTruthy();
+    expect(screen.getAllByText(/متأخرة/).length).toBeGreaterThan(0);
     expect(screen.getByRole('button', { name: 'أضف طلباً ليوم 27/11/2026' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'المنتجات' })).toBeTruthy();
     // MAIN-SCREENS 4.1/4.3: التقويم هو الافتراضي — مبدّل الشهر وحده
@@ -385,7 +416,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
         <Probe />
       </SimProvider>,
     );
-    expect(screen.getByTestId('titles').textContent).toBe('طلب 1175|نقد|د2 · أبو محمد (بقالة النور)|ت3 · إلى الزرقاء، حي معصوم');
+    expect(screen.getByTestId('titles').textContent).toBe('طلب 1175|درج الكاش|د2 · أبو محمد (بقالة النور)|ت3 · إلى الزرقاء، حي معصوم');
   });
 
   test('the needs-you selectors: the fixed order from the live data (كلمات مانج)', () => {

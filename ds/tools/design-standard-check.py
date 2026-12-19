@@ -229,10 +229,12 @@ SIM_JOURNEYS = {
     "driver": {
         "driverBooking": ('.mds-tab-bar button:has-text("عملي")',
                           '[data-sim-screen] .mds-order-row'),
-        # S-سائق (خطة 1.3): أسعاري وعدّل معلوماتي من «ملفي»، والإشعارات
-        # من صفّها في اللوحة (G-05 — خطة 1.4).
+        # S-سائق (خطة 1.3، والقرار 75 و): أسعاري صارت صفًّا في مجموعة
+        # «عملي» (الأزرار داخل المحتوى صارت صفوفًا تفتح) وعدّل معلوماتي
+        # زر تحت «معلوماتي»، والإشعارات من صفّها في اللوحة (G-05 —
+        # خطة 1.4).
         "driverPrices": ('.mds-tab-bar button:has-text("ملفي")',
-                         'button:has-text("اعرض كل الأسعار وعدّلها")'),
+                         '[data-sim-screen] .mds-object-row:has-text("أسعاري")'),
         "driverEdit": ('.mds-tab-bar button:has-text("ملفي")',
                        'button:has-text("عدّل معلوماتي")'),
         "notificationsSetup": ('button[aria-label="القائمة"]',
@@ -563,13 +565,18 @@ PROBE_JS = r"""
   // القرار 71 (استثناء بسطر L6 وحده): سطر «طلبات اليوم» يُحسب وحدة
   // إشارة واحدة بمواضع التراكوتا الثلاثة (النقطة، وكلمة «اليوم»،
   // والمجموع). العلامة ثابتة يضعها مكوّنه أو المحاكاة على جذره:
-  // data-ds-signal-line="l6-today" — ولا تُكرَّم إلا على ObjectRow،
-  // فأي صف آخر بمواضع متعددة يبقى يُحسبها كلها ويفشل.
-  const L6_TODAY = '.mds-object-row[data-ds-signal-line="l6-today"]';
+  // data-ds-signal-line="l6-today" — ولا تُكرَّم إلا على موضعيها
+  // المعلنين (ObjectRow سطر L6 الأصلي، ورأس قسم اليوم المدموج بعد
+  // القرار 75(د): النقطة والكلمة والمجموع انتقلت إلى الرأس)، فأي صف
+  // آخر بمواضع متعددة يبقى يُحسبها كلها ويفشل.
+  const L6_TODAY = '.mds-object-row[data-ds-signal-line="l6-today"], .sim-ord-day-head[data-ds-signal-line="l6-today"]';
   // K2.4 (القرار 17): صف اقتراحات «اسأل مايكرو» موضع إشارة واحداً —
   // الأزرار الثلاثة/الأربعة كلها brand-signal-tint كقناة واحدة تحت
   // آخر جواب، لا أربعة مواضع (نمط تجميع الرسوم وعلامة الفراغ نفسه).
-  const ASK_SUGGESTIONS = '.mds-ask-suggestions';
+  // القرار 75(ز1): مركز الاقتراحات الثاني فوق مربع الكتابة في المنطقة
+  // العائمة (المحادثة الفارغة) — القناة نفسها بقلمها نفسه، فالتجميع
+  // نفسه: حتى 4 أزرار tint موضع واحد.
+  const ASK_SUGGESTIONS = '.mds-ask-suggestions, .mds-ask-panel-suggestions';
   const UNIT_GROUP = CHART_ROOTS + ', .mds-empty-state-mark, ' + L6_TODAY + ', ' + ASK_SUGGESTIONS;
 
   const out = {};
@@ -2064,16 +2071,31 @@ def wait_screen(page, key, ms=6000):
     return False
 
 
+def sim_data_version():
+    """إصدار بيانات المحاكاة (مفتاح التخزين micro-sim:vN) — يُقرأ من مصدر
+    المحاكاة نفسه (DATA_VERSION في storage.ts) فلا تنكسر كتابة خط 200%
+    عند قفز الإصدار (قفزت من 2 إلى 3 بالقرار 75ج: ثلاثة صناديق)."""
+    try:
+        src = ROOT / "ds" / "sim" / "src" / "state" / "storage.ts"
+        m = re.search(r"DATA_VERSION\s*=\s*(\d+)", src.read_text(encoding="utf-8"))
+        if m:
+            return int(m.group(1))
+    except Exception:
+        pass
+    return 2  # آخر إصدار معروف (السلوك القديم) إن غاب المصدر
+
+
 def enter_role(page, role, font=100):
     page.evaluate("() => window.localStorage.clear()")
     if font == 200:
         page.evaluate(
-            """(font) => { const key = 'micro-sim:v2';
+            """(args) => { const key = args.key;
                  const raw = localStorage.getItem(key);
-                 let env = { version: 2, state: {} };
+                 let env = { version: args.version, state: {} };
                  try { env = JSON.parse(raw) || env; } catch { }
-                 env.state = { ...env.state, identity: { ...(env.state?.identity ?? {}), fontScale: font } };
-                 localStorage.setItem(key, JSON.stringify(env)); }""", font)
+                 env.state = { ...env.state, identity: { ...(env.state?.identity ?? {}), fontScale: 200 } };
+                 localStorage.setItem(key, JSON.stringify(env)); }""",
+            {"key": f"micro-sim:v{sim_data_version()}", "version": sim_data_version()})
     page.reload(wait_until="load")
     page.wait_for_selector("[data-sim-role-screen]", timeout=15000)
     page.wait_for_timeout(600)
@@ -2117,11 +2139,12 @@ def enter_role_any_font(page, role, font):
     تحمل الهوية المكتوبة فخط الجذر يركبها)."""
     page.evaluate("() => window.localStorage.clear()")
     page.evaluate(
-        """(fnt) => { const key = 'micro-sim:v2';
-             let env = { version: 2, state: {} };
+        """(args) => { const key = args.key;
+             let env = { version: args.version, state: {} };
              try { env = JSON.parse(localStorage.getItem(key)) || env; } catch { }
-             env.state = { ...env.state, identity: { ...(env.state?.identity ?? {}), fontScale: fnt } };
-             localStorage.setItem(key, JSON.stringify(env)); }""", font)
+             env.state = { ...env.state, identity: { ...(env.state?.identity ?? {}), fontScale: args.font } };
+             localStorage.setItem(key, JSON.stringify(env)); }""",
+        {"key": f"micro-sim:v{sim_data_version()}", "version": sim_data_version(), "font": font})
     enter_role(page, role, 100)  # فرع 100 لا يكتب شيئاً في التخزين
     # فيبقى المكتوب أعلاه هو خط الجلسة
 

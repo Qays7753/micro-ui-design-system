@@ -38,7 +38,8 @@ import { PREV_WEEK_END, PREV_WEEK_START, WEEK_END, WEEK_START } from './index';
 
 const FILS = {
   cash: 271_250,
-  account: 324_250,
+  account: 327_250,
+  wallet: -3_000,
   total: 595_500,
   weekIn: 294_750,
   weekInCount: 7,
@@ -52,17 +53,21 @@ const FILS = {
   againstYou: 1_472_000,
 } as const;
 
-describe('SA2 · الصندوقان: الرصيد = المجموع الدقيق لحركاته (أ4)', () => {
-  it('نقد is 271.250 د — كما في الملحق §5.2.2 نفسه', () => {
-    expect(FUNDS.find((f) => f.id === 'cash')!.name).toBe('نقد');
+describe('SA2 · الصناديق الثلاثة: الرصيد = المجموع الدقيق لحركاته (§5.2.2 — القرار 75ج)', () => {
+  it('درج الكاش is 271.250 د — كما في الملحق §5.2.2 نفسه', () => {
+    expect(FUNDS.find((f) => f.id === 'cash')!.name).toBe('درج الكاش');
     expect(fundBalance(MOVEMENTS, 'cash')).toBe(FILS.cash);
   });
-  it('حساب is 324.250 د — البنكي 327.250 + المحفظة −3 (المصطلحات: بنك أو محفظة إلكترونية = حساب)', () => {
-    expect(FUNDS.find((f) => f.id === 'account')!.name).toBe('حساب');
+  it('الحساب is 327.250 د والمحفظة is −3 د — أُعيد فصل المحفظة (75ج: ح8 داخل 20 − ح9 خارج 23)', () => {
+    expect(FUNDS.find((f) => f.id === 'account')!.name).toBe('الحساب');
     expect(fundBalance(MOVEMENTS, 'account')).toBe(FILS.account);
-    expect(FUNDS).toHaveLength(2); // أ4: صندوقان كحد أقصى
+    expect(FUNDS.find((f) => f.id === 'wallet')!.name).toBe('المحفظة');
+    expect(fundBalance(MOVEMENTS, 'wallet')).toBe(FILS.wallet);
+    expect(FUNDS).toHaveLength(3); // §5.2.2: ثلاثة صناديق
+    // المجموع كما في الملحق دائماً — فصل المحفظة لا يمسه
+    expect(FILS.cash + FILS.account + FILS.wallet).toBe(FILS.total);
   });
-  it('the transfer counts once out of نقد and once into حساب', () => {
+  it('the transfer counts once out of درج الكاش and once into الحساب', () => {
     const transfer = MOVEMENTS.find((m) => m.id === 'ح21')!;
     expect(transfer.type).toBe('transfer');
     const cashWith = fundBalance(MOVEMENTS, 'cash');

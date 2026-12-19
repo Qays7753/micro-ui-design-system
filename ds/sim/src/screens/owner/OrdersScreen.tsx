@@ -4,10 +4,11 @@
  * طريقتا عرض لنفس الشاشة (بند 1: الترويسة ثابتة ولا رجوع، ورجوع أندرويد
  * يعود من التقويم إلى القائمة — ت6 جسر التاريخ).
  * فوقهما معًا (K3.3 من الأعلى):
- * 1. سطر «اليوم» (L6، والقرار 3): `Surface` بـdensity القائمة فيه
- *    `ObjectRow` واحد — نقطة «الآن» بالتراكوتا، وتسمية «طلبات اليوم»،
- *    والعدد قيمة، وشارة المتأخرين في نهايته. لا HeroSurface في هذه
- *    الشاشة (القرار 3).
+ * 1. رأس قسم اليوم المختار تحت التقويم — القرار 75(د) دمج فيه سطر
+ *    «طلبات اليوم» (L6 والقرار 3 بمعناهما الجديد): النقطة وكلمة «اليوم»
+ *    والعدد بالتراكوتا وشارة المتأخرين في نهايته حين اليوم المحدد هو
+ *    اليوم، و«الخميس 24/12 · طلبان» بلا تراكوتا لغيره. لا سطر منفصل
+ *    فوق التقويم، ولا HeroSurface في هذه الشاشة (القرار 3).
  * 2. صف الأفعال (P6.1، والقراران 4 و5): زرّا Button على الأرضية —
  *    «أضف طلباً ليوم {اليوم المحدد}» أساسي بأيقونة plus، و«المنتجات»
  *    ثانوي في نهاية الصف. بلا QuickActions pair (مهجور — N4).
@@ -37,7 +38,6 @@ import {
   ConfirmSheet,
   IconButton,
   MonthGrid,
-  ObjectRow,
   OrderRow,
   PeriodSwitcher,
   PlusIcon,
@@ -62,7 +62,8 @@ import { useToastExit } from '../../motion/toastMotion';
 import { scrollToTopOf } from '../../motion/scrollRestore';
 import { SIM_TODAY, orderStatusOf } from '../../data';
 import { nextDayIso } from '../../delivery/parts';
-import { dateDisplay, time12 } from '../../format';
+import { dateDisplay, time12, weekdayAr } from '../../format';
+import { arabicCount } from '../../lib/arabicCount';
 import type { Order, OrderStatus } from '../../data/types';
 import { orderSearchText } from '../barSearch';
 
@@ -228,12 +229,36 @@ export function OrdersScreen() {
     }
   }, [monthCollapsed]);
   const collapseSwipe = useCollapseSwipe(setMonthCollapsed);
+  /* القرار 75(د) — مقاس الصف الأسبوعي المطوي بالقياس الحي: عند الطي
+   * يعلق الشريط الأسبوعي ورأس اليوم تحته فوق القائمة، ورأس اليوم يحتاج
+   * ارتفاع الشريط نفسه (متغير — الشبكة تُخفي الأسابيع بالقص). يُقاس
+   * بـResizeObserver على جذر الشبكة ويكتب --sim-orders-strip-h على جسم
+   * الشاشة (نمط --sim-tabbar-h نفسه). بيئة بلا مراقب (jsdom) تكتب صفراً
+   * فتبقى القيمة المثبتة القيمة الساكنة والاختبارات بلا تخطيط. */
+  const monthStripRef = useRef<HTMLDivElement | null>(null);
+  const screenBodyRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    const strip = monthStripRef.current;
+    const body = screenBodyRef.current;
+    if (!strip || !body) return undefined;
+    const apply = () => {
+      body.style.setProperty('--sim-orders-strip-h', monthCollapsed ? `${strip.offsetHeight}px` : '0px');
+    };
+    apply();
+    if (typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver(apply);
+    ro.observe(strip);
+    return () => ro.disconnect();
+  }, [monthCollapsed]);
 
   const orders = projectView(state).orders;
 
-  // MAIN-SCREENS 2.3 (P-20): عددا البطل — طلبات اليوم، والمتأخرة منها.
-  const todayCount = orders.filter((o) => o.dueDate === SIM_TODAY).length;
+  // MAIN-SCREENS 2.3 (P-20) بعد القرار 75(د): عددا اليوم انتقلا إلى رأس
+  // قسم اليوم — المتأخرون وحدهم يبقى عدداً منفصلاً (شارة الرأس).
   const lateCount = orders.filter((o) => orderStatusOf(o) === 'overdue').length;
+  // القرار 75(د): صياغة العدد بالعربية («طلب واحد»/«طلبان»/«N طلبات»/«11
+  // طلباً»/«لا طلبات») — دالة العدد المشتركة.
+  const ORDERS_NOUN = { one: 'طلب', two: 'طلبان', few: 'طلبات', many: 'طلبًا' } as const;
 
   // §4.2: خريطة الشهر — كل يوم ذي طلبات يحمل حضوره؛ attention ليوم
   // فيه طلبات متأخرة (مضى ولم تُسلَّم) فيرسم نقطة الانتباه.
@@ -250,6 +275,7 @@ export function OrdersScreen() {
   const selectedOrders = orders
     .filter((o) => o.dueDate === selected)
     .sort((a, b) => (a.time ?? 'zz:zz').localeCompare(b.time ?? 'zz:zz'));
+  const selectedCountText = arabicCount(selectedOrders.length, ORDERS_NOUN);
   // M8 — ح14/ح15: قائمة متتبّع اليوم المحدد تعيش داخل usePresence فالخارج
   // يُلفح 120 exit ثم يسقط، والداخل entering — والتراجع يعيد المكان نفسه
   // (ت20: بعد سقوط الخارج يتركّز التالي في القائمة نفسها).
@@ -388,30 +414,15 @@ export function OrdersScreen() {
       {/* MAIN-SCREENS 1.2/2.1 (ج-محاكاة 1): الشريط الرئيسي ولا PageHeader —
           اسم الشاشة في مربع الشريط (القرار 39) وهو h1 الوحيد. */}
       <ContextBarShell variant="main" />
-      <div className="sim-screen__body" {...staggerRootAttrs(stagger)}>
-      {/* L6 (والقرار 3): سطر «اليوم» بدل البطل — Surface بdensity القائمة
-          فيه ObjectRow واحد: نقطة «الآن» (dot-signal بالتراكوتا)، وتسمية
-          «طلبات اليوم»، والعدد قيمة amount-row، وشارة المتأخرين (waiting)
-          أو «لا متأخرة» في النهاية. ارتفاعه row-plain (صف الأيقونة)،
-          ورقمه لا يتكرر في ملخص آخر. */}
-      <Surface density="list" data-section-kind="now">
-        {/* القرار 71: العلامة الثابتة لسطر L6 — الفحص 34 يحسب السطر
-            وحدة إشارة واحدة بمواضع تراكوتا الثلاثة (النقطة والكلمة والمجموع). */}
-        <ObjectRow
-          leading={<span className="sim-today-dot" aria-hidden="true" />}
-          label="طلبات اليوم"
-          highlight="اليوم"
-          value={String(todayCount)}
-          data-ds-signal-line="l6-today"
-          trailing={
-            lateCount ? (
-              <StatusBadge tone="waiting" label={`${lateCount} متأخر`} />
-            ) : (
-              <StatusBadge tone="neutral" label="لا متأخرة" />
-            )
-          }
-        />
-      </Surface>
+      <div
+        className="sim-screen__body"
+        ref={screenBodyRef}
+        /* القرار 75(د): العرض والطي على جسم الشاشة نفسه — التباعد 12 بين
+           الأفعال والتقويم في عرض التقويم وحده، ووسم التعليق عند الطي. */
+        data-orders-view={view}
+        data-month-collapsed={monthCollapsed || undefined}
+        {...staggerRootAttrs(stagger)}
+      >
       {/* P6.1 (والقراران 4 و5): صف الأفعال — الأول أساسي بأيقونة plus،
           والثاني وجهة ثانوية في نهاية الصف. على الأرضية مباشرة، يتمرر
           مع المحتوى، ويلتف عند خط 200% (الأول فوق). فعل إنشاء الطلب في
@@ -469,6 +480,7 @@ export function OrdersScreen() {
               تتمرر من المحتوى تحته)، فالقذفة تصل كاملة على اللمس الحقيقي
               لا يسرقها تمرير المتصفح. */}
           <MonthGrid
+            ref={monthStripRef}
             className="sim-month-strip"
             month={isoToDmy(monthStartIso).slice(3)}
             mode="single"
@@ -507,11 +519,42 @@ export function OrdersScreen() {
               يقرأ عدده من سطر L6 فوق الشبكة، فرأس اليوم تسمية التاريخ
               وحدها؛ ويوم آخر مختار يبقى عدده هنا (L6 عدد اليوم وحده
               فلا تكرار). */}
-          <div className="sim-ord-day-head" role="heading" aria-level={2}>
-            <span className="sim-ord-day-head__date"><IsolatedText text={dateDisplay(selected)?.split('/').slice(0, 2).join('/') ?? ''} /></span>
-            {selected !== SIM_TODAY ? (
-              <span className="sim-ord-day-head__count mds-type-caption">{selectedOrders.length}</span>
-            ) : null}
+          {/* القرار 75(د): سطر «طلبات اليوم» يُدمج في رأس قسم اليوم
+              المختار تحت التقويم — التراكوتا الثلاثة تنتقل معه (القرار 71
+              بمعناه في مكانه الجديد: النقطة وكلمة «اليوم» والمجموع،
+              والعلامة الثابتة على الرأس نفسه)، ويمس القرار 3 وL6. الرأس
+              يتبع اليوم المختار: اليوم يحمل النقطة والكلمة والعدد وشارة
+              المتأخرين، ويوم آخر «الخميس 24/12 · طلبان» بلا تراكوتا ولا
+              شارة. العدد يظهر هنا وحده في الشاشة فلا تكرار (R2-6). */}
+          <div
+            className="sim-ord-day-head"
+            role="heading"
+            aria-level={2}
+            data-ds-signal-line={selected === SIM_TODAY ? 'l6-today' : undefined}
+          >
+            {selected === SIM_TODAY ? (
+              <>
+                <span className="sim-today-dot" aria-hidden="true" />
+                <span className="sim-ord-day-head__date sim-ord-day-head__today">اليوم</span>
+                <span className="sim-ord-day-head__sep" aria-hidden="true">·</span>
+                <span className="sim-ord-day-head__date sim-ord-day-head__hl">{selectedCountText}</span>
+                <span className="sim-ord-day-head__badge">
+                  {lateCount ? (
+                    <StatusBadge tone="waiting" label={`${lateCount} متأخرة`} />
+                  ) : (
+                    <StatusBadge tone="neutral" label="لا متأخرة" />
+                  )}
+                </span>
+              </>
+            ) : (
+              <>
+                <span className="sim-ord-day-head__date">
+                  <IsolatedText text={`${weekdayAr(selected)} ${dateDisplay(selected)?.split('/').slice(0, 2).join('/') ?? ''}`} />
+                </span>
+                <span className="sim-ord-day-head__sep" aria-hidden="true">·</span>
+                <span className="sim-ord-day-head__date sim-ord-day-head__count">{selectedCountText}</span>
+              </>
+            )}
           </div>
           <div className="sim-ord-day">
             {heldSelected.length ? (

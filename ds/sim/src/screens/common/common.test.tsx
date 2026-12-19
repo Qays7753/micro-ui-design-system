@@ -8,6 +8,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { App } from '../../App';
 import { SimProvider } from '../../state/store';
+import { DATA_VERSION } from '../../state/storage';
 
 afterEach(cleanup);
 beforeEach(() => window.localStorage.clear());
@@ -127,7 +128,7 @@ describe('S-مراجع — الشاشات المشتركة (خطة 1.4)', () => 
 
   test('G-06/G-07: البلاغ يسجل لدى الإدارة — وبلا اتصال يفشل ويبقى بأعد المحاولة', async () => {
     // حقن حالة محفوظة فيها الانقطال (نفس شكل التخزين الحقيقي).
-    window.localStorage.setItem('micro-sim:v2', JSON.stringify({ version: 2, state: { toggles: { offline: true } } }));
+    window.localStorage.setItem(`micro-sim:v${DATA_VERSION}`, JSON.stringify({ version: DATA_VERSION, state: { toggles: { offline: true } } }));
     render(
       <SimProvider>
         <App />
