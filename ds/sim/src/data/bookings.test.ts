@@ -285,7 +285,7 @@ describe('3.4 — بطاقة الخطوة التالية (صاحب المشرو�
   it('ص2/ص3: بانتظار موافقتك — بالسعرين حين وُجد متوقع، وبالسعر وحده وإلا', () => {
     const c2 = nextActionCard(byId('B-20925'), 'owner');
     expect(c2.id).toBe('ص2');
-    expect(c2.sentence).toBe('وافق عمر الزعبي، لكن بـ 3.500 د بدل 3 د.');
+    expect(c2.sentence).toBe('وافق عمر الزعبي، لكن بـ 3.500 د بدل 3.000 د.');
     expect(c2.primary).toEqual({ kind: 'action', label: 'وافق بـ 3.500 د' });
     expect(c2.secondary).toEqual(['ارفض']);
     const c3 = nextActionCard(byId('B-20918'), 'owner');
@@ -349,7 +349,7 @@ describe('3.4 — بطاقة الخطوة التالية (صاحب المشرو�
   it('ص11: وصل — سطر المبلغ عند التسليم والإغلاق بعد 24 ساعة', () => {
     const card = nextActionCard(byId('B-20822'), 'owner');
     expect(card.id).toBe('ص11');
-    expect(card.sentence).toBe('سجّل عمر الزعبي التسليم 27/11/2026 10:15 ص. واستلم 12 د.');
+    expect(card.sentence).toBe('سجّل عمر الزعبي التسليم 27/11/2026 10:15 ص. واستلم 12.000 د.');
     expect(card.primary).toEqual({ kind: 'action', label: 'كل شيء سليم' });
     expect(card.secondary).toEqual(['هناك مشكلة']);
     expect(card.explanation).toContain('يصير الحجز «مكتملاً» 28/11/2026 10:15 ص.');
@@ -390,7 +390,7 @@ describe('3.4 — بطاقة الخطوة التالية (صاحب المشرو�
     expect(nextActionCard(byId('B-20790'), 'driver').codBlock).toBeNull();
     // وبلا تسليم من السائق: «لدى {السائق} {المبلغ}.»
     const unHanded = { ...byId('B-20790'), cod: { ...byId('B-20790').cod!, driverHandedToOwner: false } };
-    expect(nextActionCard(unHanded, 'owner').codBlock).toEqual({ line: 'لدى عمر الزعبي 6 د.', button: 'استلمت المبلغ' });
+    expect(nextActionCard(unHanded, 'owner').codBlock).toEqual({ line: 'لدى عمر الزعبي 6.000 د.', button: 'استلمت المبلغ' });
     // الحالة غير النهائية لا كتلة فيها
     expect(nextActionCard(byId('B-20876'), 'owner').codBlock).toBeNull();
   });
@@ -467,7 +467,7 @@ describe('3.4.2 — بطاقة الخطوة التالية (السائق س1–�
     expect(card.sentence).toBe('الغرض معك.');
     expect(card.primary).toEqual({ kind: 'action', label: 'وصّلت' });
     expect(card.secondary).toEqual(['تعذّر التسليم']);
-    expect(card.explanation).toContain('استلم 5 د قبل التسليم.');
+    expect(card.explanation).toContain('استلم 5.000 د قبل التسليم.');
     expect(card.explanation).toContain('في ماركا الشمالية، عمّان.');
   });
 
@@ -588,13 +588,15 @@ describe('اصطلاحات العرض', () => {
     expect(driverNumber('D-1042')).toBe('1042');
   });
 
-  it('المال بالفلس (ج3 compact): فلوس بثلاث خانات حين توجد وبلا خانات حين صفراً، بفاصل آلاف وبلا د (الوحدة عند من يستدعيها، قرار 25: trimZeros مهجور)', () => {
+  it('المال بالفلس (ج3، 79ز/ف2): ثلاث خانات دائماً وفاصل آلاف وبلا د — الشكل الواحد من منسّق المكتبة (الوحدة عند من يستدعيها)', () => {
     expect(moneyD(3500)).toBe('3.500');
-    expect(moneyD(3000)).toBe('3');
+    expect(moneyD(3000)).toBe('3.000');
+    expect(moneyD(0)).toBe('0.000');
     expect(moneyD(2750)).toBe('2.750');
     expect(moneyD(125)).toBe('0.125');
     expect(moneyD(1472500)).toBe('1,472.500');
-    expect(moneyD(-3500)).toBe('-3.500');
+    expect(moneyD(1472000)).toBe('1,472.000');
+    expect(moneyD(-3500)).toBe('−3.500');
   });
 
   it('الوقت 12 ساعة بص/م والتاريخ DD/MM/YYYY بأرقام غربية', () => {

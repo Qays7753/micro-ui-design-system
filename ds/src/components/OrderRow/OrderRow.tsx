@@ -50,7 +50,6 @@ export function OrderRow({
   extraStatus,
   action,
   swipeAction,
-  mode = 'compact',
   onPress,
   className,
   id,
@@ -199,7 +198,7 @@ export function OrderRow({
                     a no-break space glues the dot to what follows it, so
                     no rendered line starts with «· » (check 9). */}
                 {i > 0 ? <span aria-hidden="true">{'\u00A0· '}</span> : null}
-                {partToNode(part, mode)}
+                {partToNode(part)}
               </span>
             ))}
           </span>
@@ -284,14 +283,16 @@ export function OrderRow({
 }
 
 /** One caption part as a node (ن-خ5). */
-function partToNode(part: string | OrderCaptionPart, mode: 'compact' | 'detailed'): React.ReactNode {
+function partToNode(part: string | OrderCaptionPart): React.ReactNode {
   // R3 (check 21): a string part's date/time digits («الجلب 11:30 ص»)
   // ride the shared LTR isolation; node parts own their own spans.
   if (typeof part === 'string') return IsolatedText({ text: part });
+  // 79(ز): Money's shape is ONE — the caption's amount carries its
+  // three decimals and grouping through formatMoney alone.
   return (
     <>
       {part.label ? `${part.label} ` : ''}
-      <Money value={part.money} size="md" state={mode === 'detailed' ? 'idle' : undefined} />
+      <Money value={part.money} size="md" />
     </>
   );
 }

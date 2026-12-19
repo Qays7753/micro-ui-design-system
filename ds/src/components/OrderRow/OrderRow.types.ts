@@ -10,8 +10,6 @@ export interface OrderCaptionPart {
   readonly money: MoneyInput;
   /** The part's words rendered before the amount. */
   readonly label?: string;
-  /** The amount's mode (3.1: compact · detailed) — Money's own. */
-  readonly mode?: 'compact' | 'detailed';
 }
 
 /** ن-خ6: the row's trailing action button. */
@@ -103,8 +101,6 @@ export interface OrderRowProps extends Omit<HTMLAttributes<HTMLDivElement>, 'lab
   action?: OrderRowAction;
   /** The tracker-only swipe action (ح38) — the app enables it there. */
   swipeAction?: OrderSwipeAction;
-  /** compact («مشروعي الآن») · detailed (the lists) — passed to Money. */
-  mode?: 'compact' | 'detailed';
   /** The row's press. */
   onPress?: () => void;
   /** React 19 ref-as-prop on the root element. */

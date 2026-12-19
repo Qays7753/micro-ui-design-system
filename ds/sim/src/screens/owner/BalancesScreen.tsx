@@ -102,9 +102,9 @@ export function BalancesScreen() {
                       { label: 'الحجز', value: `${bookingNumber(b.id)} · ${dayDisplay(b.events.deliveredAt ?? b.deliveryDate)}` },
                       { label: 'المستلم', value: b.to?.contact?.name ?? '—' },
                       ...(b.cod!.feePayer === 'driverDeducts'
-                        ? [{ label: 'الأجرة المخصومة', value: <Money value={moneyText(b.offeredPrice ?? b.expectedPrice ?? 0)} mode="compact" /> }]
+                        ? [{ label: 'الأجرة المخصومة', value: <Money value={moneyText(b.offeredPrice ?? b.expectedPrice ?? 0)} /> }]
                         : []),
-                      { label: 'الصافي', value: <Money value={moneyText(Math.max(pendingCod(b) ?? 0, 0))} mode="compact" /> },
+                      { label: 'الصافي', value: <Money value={moneyText(Math.max(pendingCod(b) ?? 0, 0))} /> },
                       {
                         label: 'الحالة',
                         value: b.cod!.driverHandedToOwner ? 'سجّل أنه سلّمه' : 'لم يسلّمه بعد',

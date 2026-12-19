@@ -1572,13 +1572,13 @@ export declare const arBase: {
         readonly kind: "help";
         readonly text: "منذ {n} شهراً";
     };
-    readonly 'lab.modeDetailed': {
+    readonly 'lab.money79zTitle': {
         readonly kind: "badge";
-        readonly text: "تفصيلي";
+        readonly text: "79ز: الشكل الواحد";
     };
-    readonly 'lab.modeCompact': {
+    readonly 'lab.money79zSep': {
         readonly kind: "badge";
-        readonly text: "مختصر";
+        readonly text: "—";
     };
     readonly 'lab.muted': {
         readonly kind: "badge";
@@ -8014,13 +8014,13 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "منذ {n} شهراً";
     };
-    'lab.modeDetailed': {
+    'lab.money79zTitle': {
         readonly kind: "badge";
-        readonly text: "تفصيلي";
+        readonly text: "79ز: الشكل الواحد";
     };
-    'lab.modeCompact': {
+    'lab.money79zSep': {
         readonly kind: "badge";
-        readonly text: "مختصر";
+        readonly text: "—";
     };
     'lab.muted': {
         readonly kind: "badge";

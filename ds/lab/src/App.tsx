@@ -1688,14 +1688,19 @@ export function App() {
             <Money value={amounts[2]} debt="forYou" data-ds-check="money-md" />
             <Money value={amounts[2]} debt="againstYou" />
           </div>
-          {/* MA3 (§3.1) — the manage options: the two modes (ب1), the
-              direction with its colors (د4: in green, out plain), muted,
-              and the unknown balance (ب2). Manage's own data. */}
+          {/* 79(ز) / ف2 (MICRO-POLISH-R2-1.0): the shape is ONE — every
+              amount carries three decimals and the western grouping
+              ALWAYS («9.000 د»، «1,472.000 د»، «0.000 د») — the old
+              compact/detailed modes are repealed. */}
           <div className="lab-row">
-            <span className="lab-label">{t('lab.modeDetailed')}</span>
-            <Money value="1250" mode="detailed" data-ds-check="money-detailed" />
-            <span className="lab-label">{t('lab.modeCompact')}</span>
-            <Money value="1250" mode="compact" data-ds-check="money-compact" />
+            <span className="lab-label">{t('lab.money79zTitle')}</span>
+            <Money value="9" data-ds-check="money-79z-nine" />
+            <span className="lab-label">{t('lab.money79zSep')}</span>
+            <Money value="1472" data-ds-check="money-79z-grouped" />
+            <span className="lab-label">{t('lab.money79zSep')}</span>
+            <Money value="0" data-ds-check="money-79z-zero" />
+            <span className="lab-label">{t('lab.money79zSep')}</span>
+            <Money value={-3} data-ds-check="money-79z-negative" />
           </div>
           <div className="lab-row">
             <span className="lab-label">{t('op.collect')}</span>
@@ -5335,7 +5340,7 @@ export function App() {
             <Surface>
               <span className="lab-name">{t('f.cash')}</span>
               <Well>
-                <KeyValueList items={[{ label: t('r.recorded'), value: <Money value="271.250" mode="detailed" /> }]} />
+                <KeyValueList items={[{ label: t('r.recorded'), value: <Money value="271.250" /> }]} />
               </Well>
               <Radio
                 label={t('f.box')}
@@ -5351,7 +5356,7 @@ export function App() {
               <span className="lab-name">{t('f.cash')}</span>
               <span className="lab-note">
                 {mangRecon === 'mismatch' ? (
-                  <>{t('r.diff_less').split('{amount}')[0]}<Money value="3.500" mode="detailed" /></>
+                  <>{t('r.diff_less').split('{amount}')[0]}<Money value="3.500" /></>
                 ) : (
                   t('r.match')
                 )}

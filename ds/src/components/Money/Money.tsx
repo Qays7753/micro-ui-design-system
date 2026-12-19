@@ -31,7 +31,6 @@ export function Money({
   value,
   flow,
   debt,
-  mode,
   direction = 'none',
   muted = false,
   unknown = false,
@@ -68,7 +67,7 @@ export function Money({
   const flowForFormat =
     effectiveDirection === 'in' ? 'in' : effectiveDirection === 'out' ? 'out' : flow;
 
-  const result = formatMoney(value, { flow: flowForFormat, debt, hidden, mode, texts: getMoneyTexts() });
+  const result = formatMoney(value, { flow: flowForFormat, debt, hidden, texts: getMoneyTexts() });
 
   // ح17 (A10): the swap trigger is a real value change after the first
   // paint WITH the amounts visible — the hidden crossfade (23.22) and the
@@ -117,7 +116,7 @@ export function Money({
   // flash and slides the new one in. The old layer renders the SAME visual
   // markup with the previous value (formatMoney owns the shape).
   const renderVisual = (v: MoneyInput): ReactNode => {
-    const r = v === value ? result : formatMoney(v, { flow: flowForFormat, debt, hidden, mode, texts: getMoneyTexts() });
+    const r = v === value ? result : formatMoney(v, { flow: flowForFormat, debt, hidden, texts: getMoneyTexts() });
     return renderMoneyVisual(r, { hidden, unknown });
   };
 

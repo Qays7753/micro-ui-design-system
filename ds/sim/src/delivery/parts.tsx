@@ -480,19 +480,19 @@ export function MoneyBlock({ b, viewer }: { b: Booking; viewer: BookingViewer })
   const items: Array<{ label: string; value: ReactNode }> = [
     {
       label: 'الأجرة',
-      value: fee != null ? <Money value={moneyText(fee)} mode="detailed" /> : '—',
+      value: fee != null ? <Money value={moneyText(fee)} /> : '—',
     },
     { label: 'حالة الأجرة', value: feeState },
   ];
   if (b.cod) {
     items.push(
-      { label: 'المبلغ عند التسليم', value: <Money value={moneyText(b.cod.amount)} mode="detailed" /> },
+      { label: 'المبلغ عند التسليم', value: <Money value={moneyText(b.cod.amount)} /> },
       {
         label: 'المبلغ المستلم',
         value: b.cod.notReceivedReason
           ? `لم يُستلم: ${b.cod.notReceivedReason}`
           : b.cod.collectedByDriver
-            ? <Money value={moneyText(b.cod.amount)} mode="detailed" />
+            ? <Money value={moneyText(b.cod.amount)} />
             : 'لم يُسجَّل بعد',
       },
       {

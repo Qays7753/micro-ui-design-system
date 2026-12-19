@@ -698,7 +698,6 @@ export function OrdersScreen() {
                       }}
                     >
                       <OrderRow
-                        mode="compact"
                         label={o.customer}
                         caption={[o.content, `طلب ${o.id}`, o.time ? time12(o.time) ?? '' : ''].filter(Boolean)}
                         swipeAction={{ label: 'إخفاء من المتتبّع', onPress: () => setDetrackId(o.id) }}
@@ -738,7 +737,6 @@ export function OrdersScreen() {
                       {overdueRows.map((o) => (
                         <OrderRow
                           key={o.id}
-                          mode="compact"
                           label={o.customer}
                           caption={[o.content, `طلب ${o.id}`, dateDisplay(o.dueDate) ?? ''].filter(Boolean)}
                           status={{ label: 'متأخر', tone: 'problem' }}

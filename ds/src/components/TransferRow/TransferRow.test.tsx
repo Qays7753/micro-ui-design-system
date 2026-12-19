@@ -10,7 +10,7 @@ describe('TransferRow (BATCH2-SPECS §2.2)', () => {
       <TransferRow from={ar['fund.cashDrawer'].text} to={ar['fund.bankAccount'].text} value={45} time="أمس 9:15 مساءً" />,
     );
     const visual = container.querySelector('.mds-money-visual');
-    expect(visual?.textContent).toBe('45د'); // gap is CSS (flex gap), not text
+    expect(visual?.textContent).toBe('45.000د'); // gap is CSS (flex gap), not text
     expect(visual?.textContent).not.toContain('+');
     expect(visual?.textContent).not.toContain('−');
   });

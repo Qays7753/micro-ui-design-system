@@ -5,7 +5,7 @@
 صف الطلب (مانج 2.6، والتوصيل 2.3.6، والسوق 2.1.9). صفه في جدول تغطية المكوّنات (الجزء 20 من `docs/design-system/DESIGN-STANDARD-4.0.md`، الصف 84).
 
 ## الخصائص الأساسية (مانج 2.6)
-`label` و`caption` و`status` و`action` و`swipeAction` (ح38) و`mode` و`onPress` — كما في مواصفة مانج، ومعها خياران التوصيل 2.3.6: `route` و`attention`.
+`label` و`caption` و`status` و`action` و`swipeAction` (ح38) و`onPress` — كما في مواصفة مانج، ومعها خياران التوصيل 2.3.6: `route` و`attention`.
 
 ### خيارات السوق (2.1.9) — كلها مسودة
 | الخاصية | القيم | ملاحظة |

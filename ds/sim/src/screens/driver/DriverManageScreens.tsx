@@ -106,7 +106,7 @@ export function DriverPricesScreen() {
                 <ObjectRow
                   key={`${r.from}-${r.to}-${i}`}
                   label={`${r.from} ← ${r.to}`}
-                  value={<Money value={moneyText(r.amount)} mode="compact" />}
+                  value={<Money value={moneyText(r.amount)} />}
                   trailing={
                     <Button
                       variant="danger"

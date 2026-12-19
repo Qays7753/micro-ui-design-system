@@ -329,7 +329,7 @@ describe('PriceTierBuilder market options (A9 — السوق 2.1.11)', () => {
     expect(container.querySelector('.mds-price-tier-row-text')?.textContent).toContain(UNIT);
   });
 
-  it('model=from: Money rides detailed (decision 26) and the rows stay SORTED by quantity', () => {
+  it('model=from: Money carries the ONE amount shape (79ز: 3 decimals always) and the rows stay SORTED by quantity', () => {
     const shuffled = [...FROM_ITEMS].reverse();
     const { container } = render(
       <PriceTierBuilder label={LABEL} unit={UNIT} model="from" items={shuffled} unitForms={FORMS} />,
