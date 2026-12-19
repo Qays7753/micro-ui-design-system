@@ -541,6 +541,51 @@ function AskDecision74Garden() {
   );
 }
 
+/* القرار 75 (ح + ز1–ز5) — عينتا الجولة الجمالية لاسأل:
+ * الفارغة: التحية في وسط المحادثة (الرمز 48 ثم السؤال بنمط
+ * title-section) والاقتراحات فوق مربع الكتابة في المنطقة العائمة.
+ * المليئة: الأرضية البيضاء، والسؤال على البئر بلا حد، والجواب نصاً
+ * حراً بقياس القراءة، والمربع العائم فوق محادثة تمر تحته بتلاشٍ. */
+function AskDecision75Garden() {
+  const [sent75, setSent75] = useState<string | null>(null);
+  const [filledKey, setFilledKey] = useState(0);
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">الفارغة — التحية في الوسط والاقتراحات فوق المربع</span>
+        <div className="lab-sheet-stage">
+          <AskPanel
+            label="المالية · ورشة الياسمين للخياطة · مالك"
+            empty
+            welcome="كيف أساعدك في ورشة الياسمين اليوم؟"
+            suggestions={['كم بعت هذا الأسبوع؟', 'والمصروف؟', 'أعلى يوم مبيعاً؟', 'قارن بالشهر الماضي']}
+            onSuggestion={(s) => setSent75(s)}
+            onDismiss={() => {}}
+          />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">المليئة — الأرضية البيضاء والسؤال على البئر والمربع العائم (المسرح العريض لقياس 328)</span>
+        <div className="lab-sheet-stage lab-sheet-stage--wide">
+          <AskPanel
+            key={filledKey}
+            label="المالية · ورشة الياسمين للخياطة · مالك"
+            onDismiss={() => setFilledKey((k) => k + 1)}
+            onSend={(v) => setSent75(v)}
+          >
+            <AskUserMessage label="كم بعت هذا الأسبوع؟" />
+            <AskAnswer>
+              <p>بعت هذا الأسبوع 1,280 د من 32 حركة، وأعلى يوم كان الخميس بفارق واضح عن بقية أيام الأسبوع كلها، والتحصيل القادم يغطي كل المستحقات القادمة في الشهر نفسه.</p>
+              <p>والمصروفات مستقرة تماماً، فالصافي أفضل من الأسبوع الماضي بفارق ملموس في كل الصناديق الرئيسية دون استثناء واحد.</p>
+            </AskAnswer>
+            <AskUserMessage label="والمصروف؟" />
+            <AskAnswer>الخارج طبيعي تماماً، والصافي أفضل من الأسبوع الماضي بفارق واضح في كل الصناديق.</AskAnswer>
+          </AskPanel>
+        </div>
+      </div>
+      {sent75 ? <div className="lab-row lab-row--full"><span className="lab-label">أُرسل: {sent75}</span></div> : null}
+    </div>
+  );
+}
+
 export const askSections: DomainSection[] = [
   { id: 'ask-context-chip', name: t('lab.h.askContextChip'), content: <AskContextChipGarden /> },
   { id: 'ask-user-message', name: t('lab.h.askUserMessage'), content: <AskUserMessageGarden /> },
@@ -552,5 +597,6 @@ export const askSections: DomainSection[] = [
   { id: 'ask-about-this', name: t('lab.h.askAboutThis'), content: <AskAboutThisGarden /> },
   { id: 'ask-panel', name: t('lab.h.askPanel'), content: <AskPanelGarden /> },
   { id: 'ask-decision-74', name: 'القرار 74 — إيقاع الإرسال والمسافات', content: <AskDecision74Garden /> },
+  { id: 'ask-decision-75', name: 'القرار 75 — التحية والقياس والمربع العائم', content: <AskDecision75Garden /> },
   { id: 'ask-compose', name: t('lab.h.askCompose'), content: <AskCompose /> },
 ];

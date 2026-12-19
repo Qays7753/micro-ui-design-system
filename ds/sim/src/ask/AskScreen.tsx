@@ -312,17 +312,16 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
 
   const amountNode = (fils: number): ReactNode => <Money value={moneyText(fils)} />;
 
-  // K2.4: أسئلة الاقتراح — المحادثة الفارغة حتى 4، وتحت آخر جواب حتى 3
-  // (بلا ما سُأل). الاقتراح يُرسل مباشرة، وأي إرسال يخفيها من مكانها.
+  // K2.4: أسئلة الاقتراح — تحت آخر جواب حتى 3 (بلا ما سُأل). الاقتراح
+  // يُرسل مباشرة، وأي إرسال يخفيها من مكانها. اقتراحات المحادثة الفارغة
+  // (حتى 4) صارت من منطقة الكتابة العائمة (75ز1) لا من هنا.
   const asked = new Set(turns.map((t) => t.question));
   const suggestions =
-    turns.length === 0
-      ? suggestionPool(role, asked).slice(0, 4)
-      : lastTurn && lastTurn.result !== null && lastTurn.result.status === 'unknown'
-        ? lastTurn.result.available.map((a) => a.question).slice(0, 3)
-        : lastTurn && lastTurn.result !== null && lastTurn.result.status === 'answer' && !thinking
-          ? suggestionPool(role, asked).slice(0, 3)
-          : [];
+    lastTurn && lastTurn.result !== null && lastTurn.result.status === 'unknown'
+      ? lastTurn.result.available.map((a) => a.question).slice(0, 3)
+      : lastTurn && lastTurn.result !== null && lastTurn.result.status === 'answer' && !thinking
+        ? suggestionPool(role, asked).slice(0, 3)
+        : [];
   const onSuggestion = (text: string) => send(text);
 
   // K2.5: الإيقاف يبقي ما كُتب ويضيف «أوقفت الإجابة.» و«أعد السؤال» —
@@ -456,17 +455,28 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
         busy={thinking}
         onStop={thinking ? stopAnswer : undefined}
         onHistory={() => setHistoryOpen(true)}
+        /* القرار 75(ز1): المحادثة الفارغة — التحية في وسط المحادثة (الرمز
+           48 ثم السؤال بنمط title-section داخل المكتبة)، والاقتراحات
+           فوق مربع الكتابة في المنطقة العائمة، ومع أول رسالة يعود
+           الالتصاق بالأسفل. R4-42: المورد بلا مشروع — ترحيب بصيغة
+           سوقه لا «في {مشروع}». */
+        empty={turns.length === 0}
+        welcome={
+          turns.length === 0
+            ? role === 'supplier'
+              ? 'كيف أساعدك في سوقك اليوم؟'
+              : `كيف أساعدك في ${projectName} اليوم؟`
+            : undefined
+        }
+        suggestions={turns.length === 0 ? suggestionPool(role, asked).slice(0, 4) : undefined}
+        onSuggestion={onSuggestion}
         // ح26 — مسودة Ask تُحفظ داخل الشاشة فتمرر onClosed (يصل Sheet عبر
         // ما تنقله AskPanel في rest) لتفعيل الوصل المعلّق عند الخروج.
         onClosed={() => dispatch({ type: 'ui/land/activate' })}
       >
-        {/* K2.4 — المحادثة الفارغة: الترحيب ثم الاقتراحات بحسب الدور.
-            R4-42: المورد بلا مشروع — ترحيب بصيغة سوقه لا «في {مشروع}». */}
-        {turns.length === 0 ? (
-          <AskAnswer suggestions={suggestions} onSuggestion={onSuggestion}>
-            {role === 'supplier' ? 'كيف أساعدك في سوقك اليوم؟' : `كيف أساعدك في ${projectName} اليوم؟`}
-          </AskAnswer>
-        ) : null}
+        {/* K2.4 — اقتراحات ما بعد الجواب تبقى في مكانها المقرر: تحت آخر
+           جواب مكتمل (74هـ) عبر خيار AskAnswer لا هنا؛ اقتراحات الفراغ
+           انتقلت إلى المنطقة العائمة فوق مربع الكتابة (75ز1). */}
         {turns.map((turn, i) => {
           const last = i === turns.length - 1;
           const showSuggestions =
