@@ -103,11 +103,9 @@ function MarketCardGarden() {
           <ListingCard
             label="كراتين شحن مضلعة 40×30 سم"
             image={BOX}
-            aspect="square"
+            aspect="4:3"
             price={{ prefix: 'من', amount: 12.5, unit: 'الكرتونة' }}
-            lines={['أقل طلب: 10 كراتين', 'خلدا، عمان']}
-            postedAt="منذ 3 ساعات"
-            delivers
+            lines={['خلدا، عمان']}
             verified
             tag={{ label: 'جديد', fullLabel: 'إعلان جديد' }}
             saved={saved}
@@ -117,10 +115,9 @@ function MarketCardGarden() {
           <ListingCard
             label="خيط بوليستر 5000 م"
             image={BOX}
-            aspect="square"
+            aspect="4:3"
             price={{ byRequest: true }}
             lines={['عمان']}
-            postedAt="منذ يوم"
             stale
             notice={{ label: 'تغيّر السعر', tone: 'waiting' }}
             onPress={() => { setSavePresses((n) => n + 1); }}

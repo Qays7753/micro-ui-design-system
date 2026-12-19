@@ -13,11 +13,10 @@ const CSS = readFileSync(join(__dirname, 'ListingCard.css'), 'utf8');
 const MARKET = {
   label: 'كراتين شحن مضلعة 40×30 سم',
   image: 'https://picsum.photos/seed/box/288/288',
-  aspect: 'square' as const,
+  aspect: '4:3' as const,
   price: { prefix: ar['listing.from'].text, amount: 12.5, unit: 'الكرتونة' },
-  lines: ['أقل طلب: 10 كراتين', 'خلدا، عمان'],
-  postedAt: 'منذ 3 ساعات',
-  delivers: true,
+  supplier: 'مخبز الأصيل للجملة',
+  lines: ['خلدا، عمان'],
   verified: true,
   tag: { label: 'جديد', fullLabel: 'إعلان جديد', icon: undefined },
   /* A pressable market card reads as a link; without onPress the card
@@ -26,15 +25,18 @@ const MARKET = {
 };
 
 describe('ListingCard (BATCH2-SPECS §5.1)', () => {
-  it('125(أ)/#106: postedAt rides LTR-isolated — «08/12/2026» sits in one bdi dir=ltr, never raw', () => {
-    const { container } = render(<ListingCard label="طحين" supplier="مخبز" postedAt="08/12/2026" />);
-    const time = container.querySelector('.mds-listing-card-time') as HTMLElement;
-    expect(time).not.toBeNull();
-    const bdi = time.querySelector('bdi.mds-isolated-value') as HTMLElement;
-    expect(bdi).not.toBeNull();
-    expect(bdi.getAttribute('dir')).toBe('ltr');
-    expect(bdi.textContent).toBe('08/12/2026');
-    expect(time.textContent).toContain('08/12/2026');
+  it('75هـ.2: THE meta row — supplier + the single «موثّق» badge + city, ALL in ONE caption row under the price', () => {
+    const { container } = render(<ListingCard {...MARKET} />);
+    const meta = container.querySelector('.mds-listing-card-meta') as HTMLElement;
+    expect(meta).not.toBeNull();
+    expect(meta.textContent).toContain('مخبز الأصيل للجملة');
+    expect(meta.textContent).toContain(ar['supplier.verified'].text);
+    expect(meta.textContent).toContain('خلدا، عمان');
+    // the row is ONE line — the old caption rows are gone
+    expect(container.querySelectorAll('.mds-listing-card-line').length).toBe(0);
+    // the verified badge is INLINE here, never over the photo (75هـ.2)
+    expect(container.querySelector('.mds-listing-card-verified')).toBeNull();
+    expect(container.querySelector('.mds-listing-card-meta-verified')).not.toBeNull();
   });
 
   it('renders title, price with unit and supplier', () => {
@@ -97,14 +99,11 @@ describe('ListingCard market options (A9 — السوق 2.1.1)', () => {
     // the price in words (detailed, decision 26)
     expect(label).toContain('دينار');
     expect(label).toContain('فلس');
-    // أقل طلب + المنطقة والمدينة + الوقت
-    expect(label).toContain('أقل طلب: 10 كراتين');
+    // the composed name: المنطقة والمدينة والوسم وموثّق (بلا صف وقت بعد 75هـ.2)
     expect(label).toContain('خلدا، عمان');
-    expect(label).toContain('منذ 3 ساعات');
-    // the tag's fullLabel + موثّق + يوصّل
     expect(label).toContain('إعلان جديد');
     expect(label).toContain(ar['listing.verifiedWord'].text);
-    expect(label).toContain(ar['listing.deliversWord'].text);
+    expect(label).toContain('مخبز الأصيل للجملة');
   });
 
   it('ق2: the save button never fires the card onPress — onSave answers', () => {
@@ -131,13 +130,13 @@ describe('ListingCard market options (A9 — السوق 2.1.1)', () => {
     expect(container.querySelector('.mds-listing-card-save')).toBeNull();
   });
 
-  it('ق4: at most THREE elements over the photo — save + verified + tag and nothing more', () => {
+  it('ق4: at most TWO elements over the photo — save + tag and nothing more (75هـ.2: موثّق moved to the meta row)', () => {
     const { container } = render(<ListingCard {...MARKET} onSave={() => {}} />);
     const figure = container.querySelector('.mds-listing-card-figure') as HTMLElement;
     const overlays = Array.from(figure.children).filter(
       (c) => !(c as HTMLElement).classList.contains('mds-media-fill'),
     );
-    expect(overlays.length).toBe(3);
+    expect(overlays.length).toBe(2);
   });
 
   it('the verified badge and the tag are not buttons', () => {
@@ -151,11 +150,10 @@ describe('ListingCard market options (A9 — السوق 2.1.1)', () => {
     expect(container.querySelectorAll('.mds-listing-card-tag-inline').length).toBe(1);
   });
 
-  it('ق1: the square ratio is reserved by CSS before load — 1/1 on the square figure', () => {
+  it('ق1: the 4:3 ratio is reserved by CSS before load — the default figure (75هـ.2: the market grid went 4:3)', () => {
     const { container } = render(<ListingCard {...MARKET} />);
-    expect(container.querySelector('.mds-listing-card-figure--square')).not.toBeNull();
-    expect(CSS).toContain('.mds-listing-card-figure--square');
-    const rule = CSS.match(/\.mds-listing-card-figure--square\s*\{[^}]*aspect-ratio:\s*1\s*\/\s*1/);
+    expect(container.querySelector('.mds-listing-card-figure--square')).toBeNull();
+    const rule = CSS.match(/\.mds-listing-card-figure\s*\{[^}]*aspect-ratio:\s*4\s*\/\s*3/);
     expect(rule).not.toBeNull();
   });
 
@@ -181,11 +179,11 @@ describe('ListingCard market options (A9 — السوق 2.1.1)', () => {
     expect(container.querySelector('.mds-money')).toBeNull();
   });
 
-  it('the lines are one-line captions and the time row ends with Truck 16', () => {
+  it('the body rows ride layout.row-line-gap and the title sits layout.card-media-padding under the photo (75هـ.2)', () => {
     const { container } = render(<ListingCard {...MARKET} />);
-    expect(container.textContent).toContain('أقل طلب: 10 كراتين');
-    const time = container.querySelector('.mds-listing-card-time') as HTMLElement;
-    expect(time.querySelector('svg')).not.toBeNull();
+    expect(CSS).toMatch(/\.mds-listing-card-body\s*\{[^}]*var\(--mds-layout-row-line-gap\)/);
+    expect(CSS).toMatch(/\.mds-listing-card-body\s*\{[^}]*var\(--mds-layout-card-media-padding\)/);
+    expect(container.textContent).toContain('خلدا، عمان');
   });
 
   it('stale: ToneWaiting 14 + the hint caption', () => {

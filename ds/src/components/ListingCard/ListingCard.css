@@ -88,13 +88,15 @@
   object-fit: contain;
 }
 
-/* The content column: 4 horizontal padding inside the card's 8. */
+/* The content column: 4 horizontal padding inside the card's 8.
+   75هـ.2: the rows ride layout.row-line-gap (4) and the first row
+   starts layout.card-media-padding (12) under the photo. */
 .mds-listing-card-body {
   display: flex;
   flex-direction: column;
-  gap: var(--mds-space-4);
+  gap: var(--mds-layout-row-line-gap);
   padding-inline: var(--mds-space-4);
-  margin-block-start: var(--mds-space-8);
+  margin-block-start: var(--mds-layout-card-media-padding);
   flex: 1;
 }
 
@@ -319,23 +321,10 @@
   }
 }
 
-/* --- The verified badge: the EntityMark badge shape — an 18 white
-   circle, Fill 14, hairline surface ring — top START corner, same
-   inset; not a button. */
-.mds-listing-card-verified {
-  position: absolute;
-  inset-block-start: var(--mds-layout-overlay-inset);
-  inset-inline-start: var(--mds-layout-overlay-inset);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--mds-size-entity-badge);
-  height: var(--mds-size-entity-badge);
-  border-radius: 50%;
-  background-color: var(--mds-color-surface);
-  border: var(--mds-border-hairline) solid var(--mds-color-surface);
-  color: var(--mds-color-role-done-fg);
-}
+/* --- 75هـ.2: the over-photo verified badge is GONE — «موثّق» rides
+   inline in the meta row under the price (the card's single badge);
+   what stays over the photo is the functional tag below and the save
+   button above. */
 
 /* --- The status tag over the photo: bottom START corner at the same
    inset, the neutral StatusBadge with the SHORT label; its widest run
@@ -400,30 +389,35 @@
   color: var(--mds-color-text-primary);
 }
 
-/* --- The caption rows: one line each, «…» when long. The app orders
-   its line so the AREA truncates before the city (2.1.1: the card
-   takes the line as one unbreakable run). */
-.mds-listing-card-line {
-  color: var(--mds-color-text-secondary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* The time row: the caption + Truck 16 at its end when it delivers. */
-.mds-listing-card-time {
+/* --- 75هـ.2 — THE meta row: supplier + city + the single «موثّق»
+   badge, ALL in one text-secondary caption line under the price.
+   One line, «…» when long; the supplier and the city parts shrink
+   (min-width: 0 in a flex row), the verified word keeps its
+   caption-strong weight in status-done-fg (the SupplierHeader
+   pattern — a word badge, not a pill). */
+.mds-listing-card-meta {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: var(--mds-space-4);
   color: var(--mds-color-text-secondary);
   white-space: nowrap;
   overflow: hidden;
+}
+
+.mds-listing-card-meta-supplier,
+.mds-listing-card-meta-part {
+  min-width: 0;
+  overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.mds-listing-card-time-icon {
+.mds-listing-card-meta-verified {
   flex-shrink: 0;
-  color: var(--mds-color-text-secondary);
+  font-family: var(--mds-type-caption-strong-font);
+  font-size: var(--mds-type-caption-strong-size);
+  line-height: var(--mds-type-caption-strong-line);
+  font-weight: var(--mds-type-caption-strong-weight);
+  color: var(--mds-color-status-done-fg);
 }
 
 /* The stale hint: ToneWaiting 14, 4, then the caption. */
