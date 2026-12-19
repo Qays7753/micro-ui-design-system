@@ -43,6 +43,17 @@
   /* حارس الفيض الأيسر RTL (K21): الاحتواء يبقي المحتوى المتمرر خارج
      منطقة تمرير المستند. */
   contain: layout;
+  /* ملاحظة المالك بعد 0.17.5 (شريط السوق الأفقي): عند التمرير يميناً
+     ويساراً يظهر شريط تمرير يتحرك تحت البطاقات على الهاتف — القاعدة
+     نفسها التي في FilterChips: إخفاء المقبض بالمحركين، والتمرير باللمس
+     ولوحة المفاتيح باقٍ كما هو. iOS Safari (16.4+) يتجاهل
+     scrollbar-width فقاعدة WebKit تحجبه هناك. */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
+}
+
+.sim-market-strip::-webkit-scrollbar {
+  display: none;
 }
 
 .sim-market-strip > * {

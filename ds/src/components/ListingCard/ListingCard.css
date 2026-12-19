@@ -448,10 +448,14 @@
 }
 
 /* --- The mini card: 120 wide, photo 104, one-line title, the prefix
-   + amount alone in label-strong; no overlays, no rows. */
+   + amount alone in label-strong; no overlays, no rows.
+   ملاحظة المالك بعد 0.17.5 (شريط «شاهدتها مؤخراً»): البطاقات في
+   الصف الواحد ارتفاع واحد (ق2 — الجذر align-self: stretch)، فالنسخة
+   الصغيرة لم تعد تلغيه بflex-start: بطاقة «السعر عند التواصل» بلا
+   سطر سعر كانت أقصر 20px بخط 100% و40px بخط 200% — الآن الصف كله
+   يتمدد لطول أطول بطاقة فيه. */
 .mds-listing-card--mini {
   inline-size: var(--mds-size-listing-mini-width);
-  align-self: flex-start;
 }
 
 .mds-listing-card--mini .mds-listing-card-title {

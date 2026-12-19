@@ -364,3 +364,16 @@ describe('R2-D3 (العين الجديدة): «من 35,000 د» بعزل صحي�
     expect(container.querySelector('.mds-listing-card-price-digits')?.textContent).toBe('12.500');
   });
 });
+
+describe('ListingCard mini strips — one height (ملاحظة المالك بعد 0.17.5)', () => {
+  it('البطاقة الصغيرة لا تلغي تمدد الصف: بطاقات الشريط الواحد ارتفاع واحد (ق2)', () => {
+    // ق2: «بطاقات في صف واحد تتشارك ارتفاعاً واحداً (الصف يتمدد)» —
+    // جذر البطاقة align-self: stretch، والنسخة الصغيرة كانت تلغيه
+    // flex-start فقامت كل بطاقة بارتفاع محتواها (بطاقة «السعر عند
+    // التواصل» بلا سطر سعر أقصر 20px بخط 100% و40px بخط 200%).
+    expect(CSS).toMatch(/\.mds-listing-card\s*\{[^}]*align-self:\s*stretch/s);
+    const miniBlock = CSS.match(/\.mds-listing-card--mini\s*\{[^}]*\}/s)?.[0] ?? '';
+    expect(miniBlock).toContain('inline-size');
+    expect(miniBlock).not.toMatch(/align-self:\s*flex-start/);
+  });
+});
