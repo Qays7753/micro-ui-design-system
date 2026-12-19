@@ -130,6 +130,34 @@ export function driverPhoto(d: BookingDriver): string | undefined {
   return DRIVERS_WITHOUT_PHOTO.has(d.id) ? undefined : deliveryPhotoUrl(d.id);
 }
 
+/* ── صور المركبات (القرار 76 — DELIVERY-PHOTOS-R4) ────────────────────
+ * الملفات في ds/sim/public/delivery/vehicles/{id}.webp (والزاوية الثانية
+ * {id}-2.webp): مركبة السائق مطابقة لنوعها في البيانات، مولّدة بلا لوحة
+ * مقروءة ولا شعارات (المصدر في vehicles/CREDITS.md). تظهر في موضعين بلا
+ * مكوّن جديد: معرض 4:3 بعد هوية السائق في O-04، وأول صف «سيارتي» في
+ * D-13 بعلامة 44 بصورتها. السائق بلا صورة سيارة (D-1061 الجديد) بلا
+ * معرض وصفه بأيقونة المركبة. */
+const DRIVER_VEHICLE_PHOTOS: Readonly<Record<string, number>> = {
+  'D-1042': 2,
+  'D-1047': 1,
+  'D-1050': 1,
+  'D-1053': 2,
+  'D-1055': 2,
+  'D-1058': 1,
+  'D-1064': 1,
+  'D-1068': 1,
+  'D-1072': 1,
+};
+
+/** روابط صور مركبة السائق (الأولى ثم الزوايا) — فارغة لمن بلا صورة. */
+export function driverVehiclePhotoUrls(d: BookingDriver): string[] {
+  const n = DRIVER_VEHICLE_PHOTOS[d.id] ?? 0;
+  return Array.from(
+    { length: n },
+    (_, i) => `${import.meta.env.BASE_URL}delivery/vehicles/${d.id}${i === 0 ? '' : `-${i + 1}`}.webp`,
+  );
+}
+
 /** شارة الحالة (2.2.3) بحسب من يرى. */
 export function bookingBadge(b: Booking, viewer: BookingViewer): ReactNode {
   const label = bookingStateLabel(b.state, viewer, b.kind === 'fullDay');

@@ -59,6 +59,7 @@ import {
   needsDriverUpdate,
   codNetOf,
   driverPhoto,
+  driverVehiclePhotoUrls,
   liveDriver,
   agendaDayLabel,
   RatingDisplay,
@@ -732,11 +733,21 @@ export function DriverMineScreen() {
       </Surface>
 
       {/* و (القرار 75): «سيارتي» — مجموعة P5: صف يفتح تعديل نوع السيارة
-          واللوحة معًا (D-16 معلوماتي: تعديل السيارة يذهب للمراجعة). */}
+          واللوحة معًا (D-16 معلوماتي: تعديل السيارة يذهب للمراجعة).
+          القرار 76: أول الصف بعلامة 44 بصورة السيارة — وبلا صورة سيارة
+          (أو عند فشلها) أيقونة المركبة داخل العلامة نفسها، فلا حرف. */}
       <Section label="سيارتي">
         <Surface density="list">
           <ObjectRow
-            leading={<CategoryTransportIcon />}
+            leading={
+              driverVehiclePhotoUrls(driver)[0] ? (
+                <EntityMark src={driverVehiclePhotoUrls(driver)[0]} value={driver.vehicle.kind}>
+                  <CategoryTransportIcon />
+                </EntityMark>
+              ) : (
+                <CategoryTransportIcon />
+              )
+            }
             label="النوع واللوحة"
             caption={
               <>

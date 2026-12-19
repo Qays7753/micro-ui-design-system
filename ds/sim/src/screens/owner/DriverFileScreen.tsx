@@ -21,6 +21,7 @@ import {
   ContextBar,
   ContactBar,
   EntityMark,
+  Gallery,
   IconButton,
   InlineBanner,
   KeyValueList,
@@ -41,7 +42,7 @@ import { useSim, useSimDispatch } from '../../state/store';
 import { DRIVER_REVIEWS, driverNumber } from '../../data/bookings';
 import { moneyText } from '../parts';
 import type { BookingDriver } from '../../data/bookings';
-import { driverPhoto } from '../../delivery/parts';
+import { driverPhoto, driverVehiclePhotoUrls } from '../../delivery/parts';
 import { initialDraftFor } from '../../delivery/drafts';
 import { SCREEN_NAMES } from '../../texts';
 import { SimActionBar } from '../../shell/SimActionBar';
@@ -156,6 +157,11 @@ export function DriverFileBody({ driver, guest = false }: { driver: BookingDrive
   const state = useSim();
   const dispatch = useSimDispatch();
   const paused = driver.status === 'paused';
+  // القرار 76: صور المركبة (فارغة للسائق بلا صورة سيارة — لا معرض).
+  const vehiclePhotos = driverVehiclePhotoUrls(driver).map((value) => ({
+    value,
+    caption: `سيارة ${driver.name}`,
+  }));
   // محافظة المشروع لترتيب الأسعار — من موقعه المحفوظ (O-06).
   const projectGov = state.delivery.projectLocations[state.project]?.governorate ?? '';
   const rating = 'isNew' in driver.rating ? null : driver.rating;
@@ -189,6 +195,15 @@ export function DriverFileBody({ driver, guest = false }: { driver: BookingDrive
           </p>
         </div>
       </div>
+
+      {/* القرار 76: صورة السيارة بعد هوية السائق — Gallery بنسبة 4:3
+          فيها صورة السيارة أو صورتاه إن وُجدتا (نسبة المعرض محجوزة قبل
+          وصول الصورة فلا يقفز التخطيط)، وبلا صورة سيارة لا معرض. */}
+      {vehiclePhotos.length ? (
+        <div className="sim-driverfile-vehicle">
+          <Gallery items={vehiclePhotos} />
+        </div>
+      ) : null}
 
       {/* كتلة السمعة (2.2.9) داخل سطح واحد (ب3 — الخطة 1.2). */}
       <div className="sim-driverfile-reputation">
