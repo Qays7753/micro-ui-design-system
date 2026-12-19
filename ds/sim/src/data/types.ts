@@ -23,14 +23,15 @@ export interface SimProject {
   role: string;
 }
 
-/** أ4 — صندوقان كحد أقصى: «نقد» و«حساب» (بنك أو محفظة إلكترونية = حساب). */
-export type FundId = 'cash' | 'account';
+/** القرار 75(ج) — ثلاثة صناديق (مواصفة البيانات §5.2.2 كما كانت قبل دمج
+ *  المحفظة في الحساب لأ4): درج الكاش، والحساب، والمحفظة. */
+export type FundId = 'cash' | 'account' | 'wallet';
 
 export interface Fund {
   id: FundId;
-  /** مانج حرفيًا: «نقد» / «حساب» — لا أسماء بنوك أو محافظ. */
+  /** أسماء مانج §5.2.2: «درج الكاش» / «الحساب» / «المحفظة». */
   name: string;
-  /** The catalog kind: fund-cash / fund-account. */
+  /** The catalog kind: fund-cash / fund-account / fund-wallet. */
   kind: string;
 }
 
