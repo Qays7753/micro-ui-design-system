@@ -102,8 +102,8 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     // جولة ف-خ2: بلا تسمية تحت المقياس — و-1 (وصفة رصيدك) بلا تسمية،
     // وعنوان القسم «رصيدك» يسمّي الرقم — التسمية كانت زوج نص تاسعًا (ف-خ2).
     expect(screen.queryByText('إجمالي الصناديق')).toBeNull();
-    expect(screen.getByText('نقد')).toBeTruthy();
-    expect(screen.getByText('حساب')).toBeTruthy();
+    expect(screen.getByText('درج الكاش')).toBeTruthy();
+    expect(screen.getByText('الحساب')).toBeTruthy();
     expect(screen.getByText('المستحقات لك')).toBeTruthy();
     expect(screen.getByText('الالتزامات عليك')).toBeTruthy();
     expect(screen.queryByText(/المستحقات لك 82\.500/)).toBeNull(); // ف-ت6
@@ -147,15 +147,23 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     // وشبكة العمليات الأربع و«بيع» مميزة (3.3/3.5) بترتيبها الثابت.
     expect(screen.getByText('بيع')).toBeTruthy();
     expect(screen.getByText('رصيدك')).toBeTruthy();
-    // بيانات المحاكاة فيها صندوقان (نقد وحساب) فسطر البطل الحي «في
-    // صندوقين» — صيغة القاعدة نفسها بعدّ حي (2.3: «في N صناديق»).
-    expect(screen.getByText(/في صندوقين/)).toBeTruthy();
+    // بيانات المحاكاة فيها ثلاثة صناديق (75ج: درج الكاش والحساب والمحفظة)
+    // فسطر البطل الحي «في 3 صناديق» — صيغة القاعدة نفسها بعدّ حي.
+    expect(screen.getByText(/في 3 صناديق/)).toBeTruthy();
     expect(screen.getByText(/أعلى من أمس/)).toBeTruthy();
     // The draft row is a REAL ObjectRow (the map names it so).
     expect(screen.getByText('مسودة · طباعة ملصق أسعار')).toBeTruthy();
-    // المرحلة 3 — البطاقات صارت مكوّنات المكتبة الحقيقية في القسم:
-    // FundCard ×2، وDebtCard للمستحقات، وMovementRow/TransferRow للحركات.
-    expect(document.querySelectorAll('.mds-fund-card').length).toBe(2);
+    // المرحلة 3 → القرار 75(ج): الصناديق شبكة بلطات Tile الحقيقية —
+    // ثلاث بلطات صناديق (الرابعة «تحويل» فعل) بأرباعية amount-row،
+    // والمحفظة السالبة بلون المشكلة، وDebtCard للمستحقات، و
+    // MovementRow/TransferRow للحركات.
+    const tiles = [...document.querySelectorAll('.mds-tile')];
+    expect(tiles.length).toBe(4);
+    expect(tiles.filter((el) => el.textContent?.includes('درج الكاش')).length).toBe(1);
+    expect(tiles.filter((el) => el.textContent?.includes('تحويل')).length).toBe(1);
+    const walletTile = tiles.find((el) => el.textContent?.includes('المحفظة'))!;
+    expect(walletTile.querySelector('.mds-tile-value--problem')).toBeTruthy();
+    expect(walletTile.querySelector('.mds-tile-value--amount-row')).toBeTruthy();
     expect(document.querySelectorAll('.mds-debt-card').length).toBeGreaterThanOrEqual(2);
     expect(document.querySelector('.mds-movement-row, .mds-transfer-row')).toBeTruthy();
     // «الكل» (the movements section's link) opens the movements sub-screen.
@@ -387,7 +395,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
         <Probe />
       </SimProvider>,
     );
-    expect(screen.getByTestId('titles').textContent).toBe('طلب 1175|نقد|د2 · أبو محمد (بقالة النور)|ت3 · إلى الزرقاء، حي معصوم');
+    expect(screen.getByTestId('titles').textContent).toBe('طلب 1175|درج الكاش|د2 · أبو محمد (بقالة النور)|ت3 · إلى الزرقاء، حي معصوم');
   });
 
   test('the needs-you selectors: the fixed order from the live data (كلمات مانج)', () => {

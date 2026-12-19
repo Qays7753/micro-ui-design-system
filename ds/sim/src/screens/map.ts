@@ -96,7 +96,7 @@ export const SCREEN_SPECS: readonly ScreenSpec[] = [
       { component: 'Surface + رسم 8.1', note: 'الداخل لكل يوم (الأحد 22 → الجمعة 27)' },
       { component: 'ObjectRow', note: 'قسم «يحتاجك»: المسودة (طباعة) — الصف مكوّن حقيقي' },
       { component: 'DebtCard', note: 'قسم «يحتاجك»: الديون المتأخرة (د2)' },
-      { component: 'FundCard', note: 'قسم «الصناديق»: الثلاثة (المحفظة سالب، ونقطة المسودة على الدرج)' },
+      { component: 'Tile', note: 'قسم «الصناديق» (75ج): شبكة 2× — درج الكاش والحساب والمحفظة (الرابعة «تحويل» فعل) بأرباعية amount-row والسالب بلون المشكلة' },
       { component: 'MovementRow', note: 'قسم «الحركات»: حركات الفترة حتى 5 + «الكل» ← شاشة الحركات' },
       { component: 'TransferRow', note: 'قسم «الحركات»: التحويل ح21' },
       { component: 'DebtSummary', note: 'قسم «الديون»: لك 57.500 د من عميلين، وعليك 1,280 د' },

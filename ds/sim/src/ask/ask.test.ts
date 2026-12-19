@@ -82,13 +82,15 @@ describe('SA4 · س1: كم دخل هذا الأسبوع؟', () => {
 });
 
 describe('SA4 · س2: كم في الصناديق الآن؟', () => {
-  it('answers 595.500 with the two boxes نقد and حساب', () => {
+  it('answers 595.500 with the three funds درج الكاش والحساب والمحفظة (75ج)', () => {
     const r = askOwner(S(), 'كم في الصناديق الآن؟');
     expect(r.status).toBe('answer');
     if (r.status !== 'answer') return;
-    expect(amountsOf(r.parts)).toEqual([595_500, 595_500, 271_250, 324_250]);
+    expect(amountsOf(r.parts)).toEqual([595_500, 595_500, 271_250, 327_250, -3_000]);
     const words = wordParts(r.parts).join(' ');
     expect(words).toContain('في الصناديق');
+    // المحفظة سالبة (§5.2.2) فالجواب يسمّيها — بيانات البذرة نفسها
+    expect(words).toContain('المحفظة رصيده سالب');
   });
 });
 
@@ -147,7 +149,7 @@ describe('SA4 · س6 / س7: the Ask drafts', () => {
       kind: 'draft',
       type: 'out',
       amount: 7_000,
-      fund: 'نقد',
+      fund: 'درج الكاش',
       note: 'طباعة ملصق أسعار',
     });
     expect(wordParts(r.parts).join(' ')).toContain('هذه مسودة. راجعها واحفظها');
@@ -261,7 +263,7 @@ describe('SA4 · every later answer computes from the NEW data', () => {
       input: { type: 'in', fund: 'cash', amount: 25_000, party: 'رنا العبادي', note: 'بيع' },
     });
     const s2 = askOwner(changed, 'كم في الصناديق الآن؟');
-    expect(amountsOf((s2 as { parts: AskPart[] }).parts)).toEqual([620_500, 620_500, 296_250, 324_250]);
+    expect(amountsOf((s2 as { parts: AskPart[] }).parts)).toEqual([620_500, 620_500, 296_250, 327_250, -3_000]);
     const s8 = askOwner(changed, 'مين أكثر عميل دفع هالشهر؟');
     expect(amountsOf((s8 as { parts: AskPart[] }).parts)).toEqual([655_000, 655_000, 655_000, 242_500, 180_750]);
     expect((s8 as { parts: AskPart[] }).parts.find((p) => p.kind === 'computed')).toMatchObject({

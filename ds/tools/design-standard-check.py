@@ -2069,16 +2069,31 @@ def wait_screen(page, key, ms=6000):
     return False
 
 
+def sim_data_version():
+    """إصدار بيانات المحاكاة (مفتاح التخزين micro-sim:vN) — يُقرأ من مصدر
+    المحاكاة نفسه (DATA_VERSION في storage.ts) فلا تنكسر كتابة خط 200%
+    عند قفز الإصدار (قفزت من 2 إلى 3 بالقرار 75ج: ثلاثة صناديق)."""
+    try:
+        src = ROOT / "ds" / "sim" / "src" / "state" / "storage.ts"
+        m = re.search(r"DATA_VERSION\s*=\s*(\d+)", src.read_text(encoding="utf-8"))
+        if m:
+            return int(m.group(1))
+    except Exception:
+        pass
+    return 2  # آخر إصدار معروف (السلوك القديم) إن غاب المصدر
+
+
 def enter_role(page, role, font=100):
     page.evaluate("() => window.localStorage.clear()")
     if font == 200:
         page.evaluate(
-            """(font) => { const key = 'micro-sim:v2';
+            """(args) => { const key = args.key;
                  const raw = localStorage.getItem(key);
-                 let env = { version: 2, state: {} };
+                 let env = { version: args.version, state: {} };
                  try { env = JSON.parse(raw) || env; } catch { }
-                 env.state = { ...env.state, identity: { ...(env.state?.identity ?? {}), fontScale: font } };
-                 localStorage.setItem(key, JSON.stringify(env)); }""", font)
+                 env.state = { ...env.state, identity: { ...(env.state?.identity ?? {}), fontScale: 200 } };
+                 localStorage.setItem(key, JSON.stringify(env)); }""",
+            {"key": f"micro-sim:v{sim_data_version()}", "version": sim_data_version()})
     page.reload(wait_until="load")
     page.wait_for_selector("[data-sim-role-screen]", timeout=15000)
     page.wait_for_timeout(600)
@@ -2122,11 +2137,12 @@ def enter_role_any_font(page, role, font):
     تحمل الهوية المكتوبة فخط الجذر يركبها)."""
     page.evaluate("() => window.localStorage.clear()")
     page.evaluate(
-        """(fnt) => { const key = 'micro-sim:v2';
-             let env = { version: 2, state: {} };
+        """(args) => { const key = args.key;
+             let env = { version: args.version, state: {} };
              try { env = JSON.parse(localStorage.getItem(key)) || env; } catch { }
-             env.state = { ...env.state, identity: { ...(env.state?.identity ?? {}), fontScale: fnt } };
-             localStorage.setItem(key, JSON.stringify(env)); }""", font)
+             env.state = { ...env.state, identity: { ...(env.state?.identity ?? {}), fontScale: args.font } };
+             localStorage.setItem(key, JSON.stringify(env)); }""",
+        {"key": f"micro-sim:v{sim_data_version()}", "version": sim_data_version(), "font": font})
     enter_role(page, role, 100)  # فرع 100 لا يكتب شيئاً في التخزين
     # فيبقى المكتوب أعلاه هو خط الجلسة
 

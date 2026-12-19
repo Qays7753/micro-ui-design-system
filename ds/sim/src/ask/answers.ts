@@ -5,6 +5,7 @@
  * parts so hidden amounts (23.22) can blank every number inside answers.
  */
 import { dateDisplay, time12 } from '../format';
+import { FUNDS } from '../data';
 import type { AskCell, AskInlinePart, AskPart, AskQuestionRow, SimStateLike } from './types';
 
 const w = (text: string): AskInlinePart => ({ t: 'word', text });
@@ -34,7 +35,7 @@ function totalOf(s: SimStateLike): number {
 }
 
 /** One fund's live balance (fils) — a transfer leaves it and enters the other. */
-function fundOf(s: SimStateLike, id: 'cash' | 'account'): number {
+function fundOf(s: SimStateLike, id: 'cash' | 'account' | 'wallet'): number {
   let bal = 0;
   for (const m of s.movements) {
     if (!m.saved) continue;
@@ -127,19 +128,22 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
     keys: ['صناديق'],
     build: (s) => {
       const total = totalOf(s);
-      const accountNegative = fundOf(s, 'account') < 0;
-      const funds = (['cash', 'account'] as const).map((id) => [
-        cell(id === 'cash' ? 'نقد' : 'حساب'),
+      // القرار 75(ج): ثلاثة صناديق — درج الكاش والحساب والمحفظة (§5.2.2).
+      const negativeFund = (['cash', 'account', 'wallet'] as const)
+        .filter((id) => fundOf(s, id) < 0)
+        .map((id) => FUNDS.find((f) => f.id === id)!.name);
+      const funds = (['cash', 'account', 'wallet'] as const).map((id) => [
+        cell(FUNDS.find((f) => f.id === id)!.name),
         cellAmount(fundOf(s, id)),
       ] as const);
       return [
         {
           kind: 'answer',
-          inline: accountNegative
-            ? [w('في الصناديق '), a(total), w(' د. الحساب رصيده سالب.')]
+          inline: negativeFund.length
+            ? [w('في الصناديق '), a(total), w(` د. ${negativeFund.join(' و')} رصيده سالب.`)]
             : [w('في الصناديق '), a(total), w(' د.')],
         },
-        { kind: 'computed', fils: total, source: 'الصندوقان' },
+        { kind: 'computed', fils: total, source: 'الصناديق' },
         { kind: 'table', headers: ['الصندوق', 'الرصيد'], rows: funds },
       ];
     },
@@ -228,7 +232,7 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
     keys: ['سجل', 'مصروف'],
     build: () => [
       { kind: 'answer', inline: [w('هذه مسودة. راجعها واحفظها.')] },
-      { kind: 'draft', type: 'out', amount: 7_000, fund: 'نقد', party: null, note: 'طباعة ملصق أسعار' },
+      { kind: 'draft', type: 'out', amount: 7_000, fund: 'درج الكاش', party: null, note: 'طباعة ملصق أسعار' },
     ],
   },
   // س7 — سجّل بيع 25 دينار لرنا العبادي

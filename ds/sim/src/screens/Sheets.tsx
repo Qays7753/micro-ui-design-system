@@ -890,7 +890,7 @@ export function NewOperationSheet({ onDismiss }: { onDismiss: () => void }) {
  *  REPORT-SIM as a temporary accommodation; the save stays disabled with its
  *  reason until the form is complete. MC3: الأزرار السريعة و«عملية جديدة»
  *  تفتحها بمفتاح العملية (preset) فيصير النوع وورد مانج جاهزين. */
-export function MovementSheet({ onDismiss, preset }: { onDismiss: () => void; preset?: { op: Movement['op']; type: 'in' | 'out' } }) {
+export function MovementSheet({ onDismiss, preset }: { onDismiss: () => void; preset?: { op: Movement['op']; type: 'in' | 'out' | 'transfer' } }) {
   const dispatch = useSimDispatch();
   const state = useSim();
   const [form, setForm] = useState<{
@@ -1509,6 +1509,11 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
     );
   }
   if (sheet === 'movement') return <MovementSheet onDismiss={close} />;
+  if (sheet === 'movement:transfer') {
+    // القرار 75(ج): خلية «تحويل» الرابعة في شبكة الصناديق تفتح ورقة
+    // الحركة بنوع التحويل جاهزاً (نمط مفاتيح الأفعال السريعة نفسها).
+    return <MovementSheet onDismiss={close} preset={{ op: 'transfer', type: 'transfer' }} />;
+  }
   if (sheet.startsWith('movement:')) {
     // MC3 — الأزرار السريعة و«عملية جديدة» تفتح ورقة الحركة بمفتاح العملية:
     // النوع وورد مانج جاهزان، والمستخدم يكمل الصندوق والمبلغ والطرف.
