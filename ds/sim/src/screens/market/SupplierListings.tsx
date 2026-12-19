@@ -1,13 +1,15 @@
 /**
- * S-01 — إعلاناتي (مواصفة السوق §7/S-01): صفحة المورد بحالات إعلاناته.
- * للبادئ بلا بيانات مورد: بطاقة البدء (العنوان وثلاثة أسطر وفعل P6.1
- * «أضف إعلاناً»)، وللمكتمل: صفّا بيانات المورد (S-03) والتوثيق (S-04)،
- * و«آخر 30 يوماً» بثلاثة أرقام، والتبويبات الخمسة بأعدادها (FilterChips
- * باختيار واحد — الافتراضي «تحتاج إجراء» إن لم يكن صفراً)، وصفوف
- * OrderRow بعلامة الغلاف والشارة التسع وملاحظاتها وأزرارها السريعة
- * الواحدة لكل حالة والبقية في «⋯» (قرار 11: «منشور» زره «تحديث سريع»)،
- * وفعل «أضف إعلاناً» (P6.1 مع S-08 عند الحد). بحث الشريط للوحة (21.1)
- * يفلتر القائمة ويبدّل أعداد التبويبات (البند 111 — ui.search).
+ * S-01 — إعلاناتي (مواصفة السوق §7/S-01) بعد هـ.4
+ * (MICRO-VISUAL-POLISH-1.0): للبادئ بلا بيانات مورد: بطاقة البدء
+ * (العنوان وثلاثة أسطر وفعل P6.1 «أضف إعلاناً»)؛ وللمكتمل: صفّا
+ * بيانات المورد (S-03) والتوثيق (S-04)، و«آخر 30 يوماً» بثلاثة أرقام،
+ * وفعل «أضف إعلاناً» (P6.1 مع S-08 عند الحد)، ثم التبويبات بأعدادها
+ * — «الكل» أولاً وافتراضياً و«تحتاج إجراء» في مقدمته — وصفوف
+ * OrderRow بتشريح هـ.4: غلاف 64، وعنوان بسطرين، وسطر واحد تحته
+ * (إشارة وقت الحالة « · » المشاهدات)، وشارة الحالة في نهاية الصف،
+ * والزر السريع الواحد لكل حالة (قرار 11: «منشور» زره «تحديث سريع»)
+ * والبقية في «⋯». بحث الشريط للوحة (21.1) يفلتر القائمة ويبدّل أعداد
+ * التبويبات (البند 111 — ui.search).
  *
  * L3 (بند 4): إعلاناتي تبويب (القرار 50) وشاشات التبويب لا تحمل
  * ActionBar أسفلها أبداً («لا يجتمعان») — الفعل الرئيسي يلي الملخص
@@ -18,7 +20,7 @@ import { Button, FilterChips, KeyValueList, ListingStatusBadge, MetricSmall, Obj
 import { useMemo } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell } from '../parts';
-import { MK, LISTING_STATUS_META, cardPriceLine, marketCoverUrl, normalizeMarketText, postedRank } from './marketParts';
+import { MK, LISTING_STATUS_META, marketCoverUrl, normalizeMarketText, postedRank } from './marketParts';
 import {
   EntityMark,
   ForwardIcon,
@@ -74,15 +76,6 @@ function tabCounts(mine: readonly MarketListing[]) {
   };
 }
 
-/** سطر سعر الصف عبر نظام المال (3.4 وR4-50): جزء caption من OrderRow
- * يرسم Money — الفاصل الآلاف والعزل وفجوة الوحدة من المكتبة، بعد أن
- * صار المبلغ ديناراً عشرياً جاهزاً (R4-49). */
-function priceCaptionPart(l: MarketListing): string | { label?: string; money: number; mode: 'detailed' } {
-  const p = cardPriceLine(l);
-  if (p.byRequest) return MK.price.byRequest;
-  return { label: p.prefix, money: p.amount ?? 0, mode: 'detailed' };
-}
-
 export function SupplierListingsScreen() {
   const state = useSim();
   const dispatch = useSimDispatch();
@@ -130,13 +123,39 @@ export function SupplierListingsScreen() {
   }
 
   const tabMatch: Record<string, (l: MarketListing) => boolean> = {
+    all: () => true,
     published: (l) => l.status === 'published',
     needsAction: (l) => l.status === 'needsEdits' || l.status === 'rejected' || l.status === 'needsAvailability' || l.status === 'hidden',
     inReview: (l) => l.status === 'inReview',
     drafts: (l) => l.status === 'draft',
     paused: (l) => l.status === 'paused' || l.status === 'pausedByAdmin',
   };
-  const rows = matching.filter(tabMatch[tab] ?? tabMatch.published).sort((a, b) => postedRank(a.postedAt) - postedRank(b.postedAt));
+  const needsActionStatus = (l: MarketListing) => tabMatch.needsAction(l);
+  // هـ.4: الترتيب — الأحدث أولاً (رتبة الوقت نفسها)، وفي تبويب «الكل»
+  // «تحتاج إجراء» في المقدمة (كل طائفة بالأحدث داخلها).
+  const rows = matching
+    .filter(tabMatch[tab] ?? tabMatch.all)
+    .sort((a, b) => {
+      if (tab === 'all') {
+        const na = needsActionStatus(a) ? 0 : 1;
+        const nb = needsActionStatus(b) ? 0 : 1;
+        if (na !== nb) return na - nb;
+      }
+      return postedRank(a.postedAt) - postedRank(b.postedAt);
+    });
+
+  /** هـ.4 — سطر الصف الواحد: إشارة وقت الحالة ثم المشاهدات، بفاصل
+   * الصف « · » (إشارة الوقت من نصوص الحالة نفسها لا مخترعة). */
+  const rowLine = (l: MarketListing): string[] => {
+    const views = MK.details.views(l.views);
+    if (l.status === 'needsAvailability') return [MK.mine.meta.rowTime.needsAvailability(35), views].filter(Boolean);
+    if (l.status === 'hidden') return [MK.mine.meta.rowTime.hidden(l.postedAt), views].filter(Boolean);
+    if (l.status === 'draft') return [MK.mine.meta.rowTime.lastEdit(l.postedAt), views].filter(Boolean);
+    if (l.status === 'needsEdits' || l.status === 'rejected' || l.status === 'pausedByAdmin') {
+      return [l.adminNote ? MK.mine.meta.rowTime.reason(l.adminNote) : l.postedAt, views].filter(Boolean);
+    }
+    return [l.postedAt, views].filter(Boolean);
+  };
 
   const quickAction = (l: MarketListing) => {
     const meta = LISTING_STATUS_META[l.status];
@@ -223,10 +242,12 @@ export function SupplierListingsScreen() {
           </Button>
         </div>
 
-        {/* التبويبات الخمسة بأعدادها (الافتراضي «تحتاج إجراء» إن لم يكن صفراً). */}
+        {/* التبويبات بأعدادها (هـ.4: «الكل» أولاً وافتراضياً — و«تحتاج
+            إجراء» في مقدمته). */}
         <div className="sim-market-tabs">
           <FilterChips
             leading={[
+              { value: 'all', label: MK.mine.tabs.all(matching.length) },
               { value: 'published', label: MK.mine.tabs.published(counts.published) },
               { value: 'needsAction', label: MK.mine.tabs.needsAction(counts.needsAction) },
               { value: 'inReview', label: MK.mine.tabs.inReview(counts.inReview) },
@@ -234,12 +255,15 @@ export function SupplierListingsScreen() {
               { value: 'paused', label: MK.mine.tabs.paused(counts.paused) },
             ]}
             value={[tab]}
-            onChange={(next) => dispatch({ type: 'market/supplierTab', tab: (next[next.length - 1] ?? 'published') as typeof tab })}
+            onChange={(next) => dispatch({ type: 'market/supplierTab', tab: (next[next.length - 1] ?? 'all') as typeof tab })}
             label={MK.mine.tabsLabel}
           />
         </div>
 
-        {/* القائمة: صفوف OrderRow (2.1.9). */}
+        {/* القائمة: صفوف OrderRow — تشريح هـ.4: غلاف 64، وعنوان بسطرين،
+            وسطر واحد تحته (إشارة وقت الحالة « · » المشاهدات)، وشارة
+            الحالة في نهاية الصف. الأفعال السريعة و«خيارات أخرى» من صفحة
+            الإعلان نفسها (M-09: شريط المورد و⋮). */}
         {rows.length === 0 ? (
           <p className="sim-market-tabempty">{search ? MK.mine.noMatch(search) : (MK.mine.tabsEmpty[tab] ?? '')}</p>
         ) : (
@@ -247,19 +271,13 @@ export function SupplierListingsScreen() {
             <div className="sim-rows">
               {rows.map((l) => {
                 const meta = LISTING_STATUS_META[l.status];
-                const metaLines: string[] = [];
-                if (l.status === 'published' || l.status === 'needsAvailability') metaLines.push(MK.mine.meta.stats(l.views, l.contacts30d));
-                if (l.status === 'needsAvailability') metaLines.push(MK.mine.meta.needsAvailability(35));
-                if (l.status === 'hidden') metaLines.push(MK.mine.meta.hidden(l.postedAt));
-                if (l.status === 'needsEdits' || l.status === 'rejected' || l.status === 'pausedByAdmin') {
-                  if (l.adminNote) metaLines.push(MK.mine.meta.reason(l.adminNote));
-                }
-                if (l.status === 'draft') metaLines.push(MK.mine.meta.lastEdit(l.postedAt));
                 return (
                   <OrderRow
                     key={l.id}
                     label={l.title}
-                    caption={[priceCaptionPart(l), MK.details.listingNo(l.id)]}
+                    labelLines={2}
+                    statusAtEnd
+                    caption={rowLine(l)}
                     leading={<EntityMark src={coverUrl(l)} size="lg" />}
                     status={{
                       label: meta?.label ?? '',
@@ -267,7 +285,6 @@ export function SupplierListingsScreen() {
                       icon: statusIcon(l.status),
                     }}
                     extraStatus={l.editPending ? { label: MK.mine.editPendingReview, tone: 'info', icon: <ListingInReviewIcon size={16} /> } : undefined}
-                    meta={metaLines}
                     action={quickAction(l)}
                     more={
                       meta && meta.more.length

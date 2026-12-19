@@ -275,3 +275,52 @@ describe('R2-B1 (العين الجديدة): انضباط التفاف السط�
     expect(css).not.toMatch(/\.mds-order-row-name\s*\{[^}]*flex:\s*0 1 auto/s);
   });
 });
+
+describe('OrderRow market هـ.4 options — عنوان بسطرين وشارة في النهاية', () => {
+  it('labelLines={2}: العنوان ينكسر سطرين مقصوصاً — لا سطر واحد أفقياً', () => {
+    const { container } = render(<OrderRow label="عنوان طويل جداً" caption={['ب']} labelLines={2} />);
+    const row = container.querySelector('.mds-order-row') as HTMLElement;
+    expect(row.className).toContain('mds-order-row--label-2');
+    const css = readFileSync(join(__dirname, 'OrderRow.css'), 'utf8');
+    // السطران: قص الصندوق بخطين لا ellipsis أفقياً (الاسم الافتراضي).
+    expect(css).toMatch(/\.mds-order-row--label-2 \.mds-order-row-name\s*\{[^}]*-webkit-line-clamp:\s*2/s);
+  });
+
+  it('الافتراضي يبقى سطراً واحداً كما كان — لا صنف السطرين', () => {
+    const { container } = render(<OrderRow label="أ" caption={['ب']} />);
+    expect(container.querySelector('.mds-order-row')?.className).not.toContain('mds-order-row--label-2');
+  });
+
+  it('statusAtEnd: الشارة (والثانية) في نهاية الصف لا بجوار الاسم', () => {
+    const { container } = render(
+      <OrderRow
+        label="كراتين شحن"
+        caption={['منذ 3 ساعات', 'شوهد 320 مرة']}
+        statusAtEnd
+        status={{ label: 'منشور', tone: 'done' }}
+        extraStatus={{ label: 'تعديل قيد المراجعة', tone: 'info' }}
+      />,
+    );
+    const row = container.querySelector('.mds-order-row') as HTMLElement;
+    expect(row.className).toContain('mds-order-row--status-end');
+    const end = row.querySelector('.mds-order-row-end');
+    expect(end).toBeTruthy();
+    expect(end!.querySelectorAll('.mds-status-badge').length).toBe(2);
+    // وبجوار الاسم لا شارة إطلاقاً.
+    expect(row.querySelector('.mds-order-row-first')?.querySelector('.mds-status-badge')).toBeNull();
+    // والشارة بعد عمود النص في ترتيب القراءة (في النهاية).
+    const text = row.querySelector('.mds-order-row-text')!;
+    const follows = (text.compareDocumentPosition(end!) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+    expect(follows).toBe(true);
+  });
+
+  it('بلا statusAtEnd: الشارة بجوار الاسم كما كانت — لا حاوية نهاية', () => {
+    const { container } = render(
+      <OrderRow label="أ" caption={['ب']} status={{ label: 'مجدول', tone: 'neutral' }} />,
+    );
+    const row = container.querySelector('.mds-order-row') as HTMLElement;
+    expect(row.className).not.toContain('mds-order-row--status-end');
+    expect(row.querySelector('.mds-order-row-end')).toBeNull();
+    expect(row.querySelector('.mds-order-row-first')?.querySelector('.mds-status-badge')).toBeTruthy();
+  });
+});

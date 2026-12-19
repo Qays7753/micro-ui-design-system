@@ -533,7 +533,7 @@ export interface MarketFilters {
 export type MarketResultsScope = 'latest' | 'all' | 'search' | 'supplier';
 
 /** تبويبات إعلاناتي الخمسة (S-01). */
-export type MarketSupplierTab = 'published' | 'needsAction' | 'inReview' | 'drafts' | 'paused';
+export type MarketSupplierTab = 'all' | 'published' | 'needsAction' | 'inReview' | 'drafts' | 'paused';
 
 /** بيانات المورد (S-03) — تظهر على كل الإعلانات. */
 export interface MarketVendorProfile {
