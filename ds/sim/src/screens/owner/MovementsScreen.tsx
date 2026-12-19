@@ -13,7 +13,7 @@ import { useMemo, useState } from 'react';
 import { movementSearchText } from '../barSearch';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell, moneyText } from '../parts';
-import { dateDisplay, time12 } from '../../format';
+import { dateDisplay } from '../../format';
 import { SimActionBar } from '../../shell/SimActionBar';
 import { SCREEN_NAMES } from '../../texts';
 import { FUNDS, MOVEMENT_OP_WORDS } from '../../data';
@@ -92,6 +92,11 @@ export function MovementsScreen() {
                 عن السطح فينكسر مبدّل الأبناء المباشرين للفاصل). */}
             <Surface density="list">
               {group.list.map((m) =>
+                /* 78د (قرار المالك بعد مراجعة 0.17.5): التاريخ وحده هو
+                    القراءة الأولى للصف — وهو في رأس المجموعة المثبت
+                    أعلاه بتاريخه ومجموعه — والوقت تفصيل لا يعرض في
+                    الصف أصلاً: مكانه ورقة تفاصيل الحركة عند الضغط
+                    (كان الوقت يظهر تحت المبلغ). */
                 m.type === 'transfer' ? (
                   <TransferRow
                     key={m.id}
@@ -99,7 +104,6 @@ export function MovementsScreen() {
                     to={FUNDS.find((f) => f.id === m.to)?.name ?? '—'}
                     caption={m.note || MOVEMENT_OP_WORDS[m.op]}
                     value={moneyText(m.amount)}
-                    time={time12(m.time) ?? undefined}
                     onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
                   />
                 ) : (
@@ -109,7 +113,6 @@ export function MovementsScreen() {
                     caption={FUNDS.find((f) => f.id === m.fund)?.name}
                     value={moneyText(m.amount)}
                     direction={m.type === 'in' ? 'in' : 'out'}
-                    time={time12(m.time) ?? undefined}
                     onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
                   />
                 ),
