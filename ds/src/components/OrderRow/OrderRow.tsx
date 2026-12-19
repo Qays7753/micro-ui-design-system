@@ -44,6 +44,8 @@ export function OrderRow({
   route,
   attention = false,
   status,
+  statusAtEnd = false,
+  labelLines = 1,
   leading,
   meta,
   more,
@@ -139,6 +141,10 @@ export function OrderRow({
            rides its own class so the list divider's lead can follow it
            in CSS; the bare text-start row stays the default. */
         leading ? 'mds-order-row--cover' : '',
+        /* هـ.4: الشارة في نهاية الصف، والعنوان بسطرين — خيارا سوق
+           «إعلاناتي» (الافتراض كما كان بلا الصنفين). */
+        statusAtEnd ? 'mds-order-row--status-end' : '',
+        labelLines === 2 ? 'mds-order-row--label-2' : '',
         isPressed ? 'mds-order-row--pressed' : '',
         className,
       ]
@@ -179,10 +185,10 @@ export function OrderRow({
         <span className="mds-order-row-text">
           <span className="mds-order-row-first">
             <span className="mds-order-row-name mds-type-body-strong">{label}</span>
-            {status ? (
+            {statusAtEnd ? null : status ? (
               <StatusBadge tone={status.tone} label={status.label} icon={status.icon} />
             ) : null}
-            {extraStatus ? (
+            {statusAtEnd ? null : extraStatus ? (
               /* 2.1.9: the second badge beside the first, chip-gap apart */
               <span className="mds-order-row-extra-status">
                 <StatusBadge tone={extraStatus.tone} label={extraStatus.label} icon={extraStatus.icon} />
@@ -214,6 +220,18 @@ export function OrderRow({
             </span>
           ) : null}
         </span>
+        {statusAtEnd && (status || extraStatus) ? (
+          /* هـ.4: شارة الحالة (ومعها الثانية) في نهاية الصف — بعد عمود
+             النص — فالعنوان يملك سطره والشارة تقرأ حكم الصف في آخره. */
+          <span className="mds-order-row-end">
+            {status ? (
+              <StatusBadge tone={status.tone} label={status.label} icon={status.icon} />
+            ) : null}
+            {extraStatus ? (
+              <StatusBadge tone={extraStatus.tone} label={extraStatus.label} icon={extraStatus.icon} />
+            ) : null}
+          </span>
+        ) : null}
         {action || more ? (
           /* An ISOLATING wrapper (q1, 2.6 item 5): the action's own
              press events stop HERE, never reaching the row's pressProps

@@ -81,6 +81,33 @@
   flex: none;
 }
 
+/* MARKET هـ.4 (MICRO-VISUAL-POLISH-1.0) — «إعلاناتي»'s row options. */
+
+/* The two-line title: the listing's own words break a second line
+   (clamped at two) instead of the manage row's one ellipsized line. */
+.mds-order-row--label-2 .mds-order-row-name {
+  white-space: normal;
+  overflow: hidden;
+  text-overflow: clip;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* The status badge at the ROW'S END: after the text column, centered
+   on the row — the title owns its line and the badge reads the row's
+   verdict at the end (the extra badge rides beside it, chip-gap). */
+.mds-order-row-end {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0 var(--mds-layout-chip-gap);
+  align-self: center;
+  max-inline-size: 40%;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
 .mds-order-row-caption {
   color: var(--mds-color-text-secondary);
   min-inline-size: 0;

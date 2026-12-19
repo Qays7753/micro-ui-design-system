@@ -85,6 +85,17 @@ export interface OrderRowProps extends Omit<HTMLAttributes<HTMLDivElement>, 'lab
   attention?: boolean;
   /** The order's status badge beside the name. */
   status?: OrderRowStatus;
+  /** MARKET هـ.4 (MICRO-VISUAL-POLISH-1.0): `statusAtEnd` moves the
+   *  status badge (and `extraStatus`) from beside the name to the ROW'S
+   *  END — «إعلاناتي»'s row: the title owns the line, the badge reads
+   *  the row's verdict at its end. Default keeps the badge beside the
+   *  name exactly as it was. */
+  statusAtEnd?: boolean;
+  /** MARKET هـ.4: `labelLines={2}` lets the name break TWO lines
+   *  (clamped) instead of the manage row's one ellipsized line — the
+   *  listing title carries its own words. Default `1` keeps the manage
+   *  look exactly as it was. */
+  labelLines?: 1 | 2;
   /** MARKET 2.1.9 (B3): the EntityMark at the row's START — `lg` (64)
    *  with the listing's cover photo in `src` and radius.entity-64 (the
    *  cover leads the row; ق2's «no EntityMark» applies only when this

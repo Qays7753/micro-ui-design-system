@@ -304,10 +304,25 @@ export const MK = {
     verifyStates: { none: 'غير موثّق', inReview: 'قيد المراجعة', verified: 'موثّق', rejected: 'لم يُقبل' },
     stats30: 'آخر 30 يوماً',
     stats: { published: 'منشورة', views: 'مشاهدات', contacts: 'تواصل' },
-    tabs: { published: (n: number) => `منشورة (${n})`, needsAction: (n: number) => `تحتاج إجراء (${n})`, inReview: (n: number) => `قيد المراجعة (${n})`, drafts: (n: number) => `مسودات (${n})`, paused: (n: number) => `موقوفة (${n})` },
-    tabsEmpty: { published: 'لا إعلانات منشورة.', needsAction: 'لا شيء يحتاج إجراء.', inReview: 'لا إعلانات قيد المراجعة.', drafts: 'لا مسودات.', paused: 'لا إعلانات موقوفة.' },
+    tabs: { all: (n: number) => `الكل (${n})`, published: (n: number) => `منشورة (${n})`, needsAction: (n: number) => `تحتاج إجراء (${n})`, inReview: (n: number) => `قيد المراجعة (${n})`, drafts: (n: number) => `مسودات (${n})`, paused: (n: number) => `موقوفة (${n})` },
+    tabsEmpty: { all: 'لا إعلانات بعد.', published: 'لا إعلانات منشورة.', needsAction: 'لا شيء يحتاج إجراء.', inReview: 'لا إعلانات قيد المراجعة.', drafts: 'لا مسودات.', paused: 'لا إعلانات موقوفة.' },
     noMatch: (q: string) => `لا إعلانات تطابق "${q}".`,
-    meta: { needsAvailability: (days: number) => `يُخفى بعد ${days} أيام إن لم تؤكد توفره.`, hidden: (date: string) => `أُخفي ${date}.`, reason: (r: string) => `السبب: ${r}`, lastEdit: (t: string) => `آخر تعديل ${t}.`, stats: (v: number, c: number) => `المشاهدات ${v} · التواصل ${c}` },
+    meta: {
+      needsAvailability: (days: number) => `يُخفى بعد ${days} أيام إن لم تؤكد توفره.`,
+      /* هـ.4: السطر الواحد تحت العنوان — إشارة الوقت للحالة ثم المشاهدات،
+       * الفاصلة « · » من عمود الصف نفسه (OrderRow caption). */
+      hidden: (date: string) => `أُخفي ${date}.`,
+      reason: (r: string) => `السبب: ${r}`,
+      lastEdit: (t: string) => `آخر تعديل ${t}.`,
+      stats: (v: number, c: number) => `المشاهدات ${v} · التواصل ${c}`,
+      rowTime: {
+        published: (t: string) => t,
+        needsAvailability: (days: number) => `يُخفى بعد ${days} أيام إن لم تؤكد توفره`,
+        hidden: (date: string) => `أُخفي ${date}`,
+        reason: (r: string) => `السبب: ${r}`,
+        lastEdit: (t: string) => `آخر تعديل ${t}`,
+      },
+    },
     searchPlaceholder: 'ابحث في إعلاناتك',
     options: 'خيارات أخرى',
     /* أزرار الصف السريعة (قرار 11 وقاموس 0.4.1: الفعل باسمه في كل مكان). */

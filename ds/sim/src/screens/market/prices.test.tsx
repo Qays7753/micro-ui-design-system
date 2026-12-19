@@ -71,25 +71,35 @@ describe('R4-49 — أنبوب سعر السوق: الفلس لم يعد يصل 
     expect(priceLine?.textContent).not.toContain('18,900');
   });
 
-  test('«18.900 د» في صف «إعلاناتي» بعد التحديث السريع (سطر السعر بMoney — R4-50)', async () => {
+  test('«18.900 د» بعد التحديث السريع في صفحة الإعلان (السعر بMoney — R4-50 وهـ.4: سطر الصف وقت ومشاهدات)', async () => {
     renderApp();
     await press(screen.getByText('مخبز الأصيل للجملة'));
     await press(screen.getByRole('tab', { name: /إعلاناتي/ }));
-    // تبويب «منشورة» ثم صف 20937 «صواني تغليف» — ثابت 9.6 د بلا خيارات،
-    // فسطر سعره هو سعره الصحيح «9.600 د» (لا «9,600.000 د» متضخمة).
+    // تبويب «منشورة» ثم صف 20937 «صواني تغليف» — ثابت 9.6 د بلا خيارات.
     await press(screen.getByText(/منشورة \(/).closest('button')!);
     await waitFor(() => {
       expect(screen.getAllByText('تحديث سريع').length).toBeGreaterThan(0);
     });
     const trayRow = [...document.querySelectorAll('.mds-order-row')].find((r) => r.textContent?.includes('صواني تغليف'));
     expect(trayRow).toBeTruthy();
+    // هـ.4: سطر الصف الواحد وقت الحالة ومشاهداته — لا سعر فيه (السعر في
+    // صفحة الإعلان) فنتحقق من أنبوب السعر هناك: اضغط الصف ← التفاصيل.
+    expect(trayRow!.textContent).toMatch(/شوهد \d+ مرة/);
+    // المعالجات على عمود المحتوى (نمط editor.test) — اضغط الصف يفتح
+    // تفاصيل الإعلان.
+    await press(trayRow!.querySelector('.mds-order-row-content')!);
+    await waitFor(() => {
+      expect(document.querySelector('[data-sim-screen-body="marketListing"]')).toBeTruthy();
+    });
     // الفاصل الآلاف وعزل الرقم من Money: «9.600 د» لا «9,600.000 د».
-    expect(trayRow!.textContent).toContain('9.600');
-    expect(trayRow!.textContent).not.toContain('9,600');
-    expect(trayRow!.textContent).not.toContain('9600');
+    let priceLine = document.querySelector('.sim-market-price');
+    expect(priceLine?.textContent).toContain('9.600');
+    expect(priceLine?.textContent).not.toContain('9,600');
+    expect(priceLine?.textContent).not.toContain('9600');
 
-    // التحديث السريع: كتابة 18.900 ديناراً فتُعرض في الصف «18.900 د».
-    const quickBtn = [...trayRow!.querySelectorAll('button')].find((b) => b.textContent === 'تحديث سريع');
+    // التحديث السريع من شريط المورد في التفاصيل: كتابة 18.900 ديناراً
+    // فتُعرض في السعر الكبير «18.900 د».
+    const quickBtn = [...document.querySelectorAll('button')].find((b) => b.textContent === 'تحديث سريع');
     expect(quickBtn).toBeTruthy();
     await press(quickBtn!);
     await waitFor(() => {
@@ -101,9 +111,9 @@ describe('R4-49 — أنبوب سعر السوق: الفلس لم يعد يصل 
     fireEvent.change(priceInput!, { target: { value: '18.900' } });
     await press(screen.getByText('احفظ'));
     await waitFor(() => {
-      const row = [...document.querySelectorAll('.mds-order-row')].find((r) => r.textContent?.includes('صواني تغليف'));
-      expect(row?.textContent).toContain('18.900');
-      expect(row?.textContent).not.toContain('18,900');
+      priceLine = document.querySelector('.sim-market-price');
+      expect(priceLine?.textContent).toContain('18.900');
+      expect(priceLine?.textContent).not.toContain('18,900');
     });
   });
 
