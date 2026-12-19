@@ -255,22 +255,30 @@ describe('Tile boxes-grid contracts (البند 152 — 75ج أ.1)', () => {
     expect(css).toContain(".mds-tile-grid > .mds-tile[data-ds-corner='auto']:nth-last-child(2):nth-child(odd):not(:first-child)");
   });
 
-  it('القرار 78ب — the single column reads the owner letter: الأولى أعلى اليمين، الأخيرة أسفل اليسار، وما بينهما بلا زاوية', () => {
-    // The stack overrides live INSIDE the container query and AFTER the
-    // wide rules in source order (equal specificity — order decides).
+  it('القرار 79(أ) §1 — the single column reads the approved letter: الأول زاويتاه العلويتان، والأخير زاويتاه السفليتان، وما بينهما كل زواياه 8', () => {
+    // 78ب's own letter («أعلى اليمين» واحدة للإولى) refined by the
+    // approved R2 §1 table: the stack reads as ONE tall square with
+    // FOUR outer corners — both top corners on the first, both bottom
+    // corners on the last, no parity in one column. The stack overrides
+    // live INSIDE the container query and AFTER the wide rules in
+    // source order (equal specificity — order decides).
     const css = readFileSync(join(__dirname, 'Tile.css'), 'utf8');
     const autoWide = css.indexOf(".mds-tile-grid > .mds-tile[data-ds-corner='auto']:first-child");
     expect(autoWide).toBeGreaterThan(-1);
     const stackAt = css.indexOf('@container (max-width: 13rem)', autoWide);
     expect(stackAt).toBeGreaterThan(autoWide);
     const stackTail = css.slice(stackAt);
-    // middle tiles: NO distinctive corner
+    // middle tiles: NO distinctive corner at all
     expect(stackTail).toContain(":nth-child(n + 2):not(:last-child):not(:first-child)");
-    // the odd-count last reads bottom-END (أسفل اليسار), never the
-    // 2-column parity's bottom-start
-    expect(stackTail).toContain(':last-child:nth-child(odd):not(:first-child)');
-    expect(stackTail).toContain('border-end-end-radius: var(--mds-radius-signature-outer)');
-    expect(stackTail).toContain('border-end-start-radius: var(--mds-radius-sm)');
+    // الأول: زاويتاه العلويتان — start-start rides the wide first-child
+    // rule, its top-end corner joins inside the stack
+    const firstRule = stackTail.match(/\:first-child \{[^}]*\}/s)?.[0] ?? '';
+    expect(firstRule).toContain('border-start-end-radius: var(--mds-radius-signature-outer)');
+    // الأخير: زاويتاه السفليتان معاً (بلا شرط زوجية — العمود واحد)
+    const lastRule = stackTail.match(/\:last-child \{[^}]*\}/s)?.[0] ?? '';
+    expect(lastRule).toContain('border-end-start-radius: var(--mds-radius-signature-outer)');
+    expect(lastRule).toContain('border-end-end-radius: var(--mds-radius-signature-outer)');
+    expect(lastRule).not.toContain('nth-child');
   });
 
   it('القرار 78ب — the explicit corner values carry the physical corner alone, and none drops it', () => {
@@ -331,5 +339,53 @@ describe('Tile boxes-grid contracts (البند 152 — 75ج أ.1)', () => {
     });
     expect(onLandedEnd).toHaveBeenCalledTimes(1);
     vi.useRealTimers();
+  });
+});
+
+describe('Tile 79(أ)/ف8 — height by content, logical corners only (MICRO-POLISH-R2-1.0 §1)', () => {
+  it('height="content" drops the fixed 152 floor — the height follows the content', () => {
+    const { container } = render(
+      <div className="mds-tile-grid">
+        <Tile {...base()} height="content" />
+        <Tile {...base()} height="content" />
+      </div>,
+    );
+    const tiles = [...container.querySelectorAll('.mds-tile')];
+    expect(tiles).toHaveLength(2);
+    for (const tile of tiles) {
+      expect(tile.classList.contains('mds-tile--height-content')).toBe(true);
+    }
+    // The CSS contract: the floor dies under the content class, and the
+    // DEFAULT keeps the fixed floor untouched (backward compatible).
+    const css = readFileSync(join(__dirname, 'Tile.css'), 'utf8');
+    const content = css.match(/\.mds-tile--height-content \{[^}]*\}/s)?.[0] ?? '';
+    expect(content).toContain('min-height: 0');
+    // The newline anchor picks the tile's OWN rule — the container
+    // block's '.mds-tile-grid > .mds-tile {' would match first otherwise.
+    const base_rule = css.match(/\n\.mds-tile \{[^}]*\}/s)?.[0] ?? '';
+    expect(base_rule).toContain('min-height: var(--mds-size-tile-height)');
+  });
+
+  it('the default height stays fixed — no class, no change (23.9 untouched)', () => {
+    const { container } = render(<Tile {...base()} />);
+    const tile = container.querySelector('.mds-tile')!;
+    expect(tile.classList.contains('mds-tile--height-content')).toBe(false);
+  });
+
+  it('the grid row squares stretch to the tallest (align-items: stretch written in the grid contract)', () => {
+    const css = readFileSync(join(__dirname, 'Tile.css'), 'utf8');
+    const grid = css.match(/\.mds-tile-grid \{[^}]*\}/s)?.[0] ?? '';
+    expect(grid).toContain('align-items: stretch');
+  });
+
+  it('ف9 — Tile.css carries NO physical corner property at all (logical only)', () => {
+    const css = readFileSync(join(__dirname, 'Tile.css'), 'utf8');
+    const physical = css.match(/-(left|right)-[a-z]*-?radius/g) ?? [];
+    expect(physical).toEqual([]);
+    // and the seam (inner) corners ride radius.sm — 8, not 12: the cross
+    // between tiles reads sharp and the grid reads as ONE piece (§1).
+    const base_rule = css.match(/\n\.mds-tile \{[^}]*\}/s)?.[0] ?? '';
+    expect(base_rule).toContain('border-radius: var(--mds-radius-sm)');
+    expect(base_rule).not.toContain('radius-md');
   });
 });

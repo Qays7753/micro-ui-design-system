@@ -86,6 +86,15 @@ export interface TileProps {
   landed?: false | 'frequent' | 'rare';
   /** fires when the landing light completes (ت11 — the timer channel). */
   onLandedEnd?: () => void;
+  /** القرار 79(أ) / ف8 (MICRO-POLISH-R2-1.0 §1): the tile's HEIGHT.
+   *  `fixed` (default) keeps 23.9's own floor — the 152 min-height of
+   *  `size.tile-height` — untouched. `content` DROPS the fixed floor:
+   *  the height follows the content (the «فلوسك» funds grid's own
+   *  anatomy: two lines and the 16 padding — no imposed blank), and
+   *  the squares of one row take the TALLEST tile's height (the grid's
+   *  written align-items: stretch). The token itself stays for every
+   *  other fixed use — this option is the escape, not the new default. */
+  height?: 'fixed' | 'content';
   /** Tapping opens the filtered domain (BRIEF 23.9). */
   onPress?: () => void;
   /** Disables the tile (23.24(15)). */

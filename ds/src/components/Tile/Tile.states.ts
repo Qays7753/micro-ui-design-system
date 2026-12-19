@@ -12,6 +12,7 @@ export const TileStates = [
   'pressed',
   'focused',
   'disabled',
+  'contentHeight',
 ] as const;
 
 export type TileStateId = (typeof TileStates)[number];

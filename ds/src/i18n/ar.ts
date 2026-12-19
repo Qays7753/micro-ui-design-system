@@ -518,6 +518,9 @@ export const arBase = {
   // MA3 lab labels (the manage options' garden).
   'lab.money79zTitle': { kind: 'badge', text: '79ز: الشكل الواحد' },
   'lab.money79zSep': { kind: 'badge', text: '—' },
+  'lab.tileContentHeight': { kind: 'title', text: '79أ/ف8: ارتفاع المحتوى — بلا أرضية 152 ومربعا الصف بارتفاع الأطول' },
+  'lab.tileAtCustomers': { kind: 'caption', text: 'عند 3 عملاء' },
+  'lab.tileAtSuppliers': { kind: 'caption', text: 'عند 4 موردين' },
   'lab.muted': { kind: 'badge', text: 'مكتوم' },
   'lab.balance': { kind: 'badge', text: 'الرصيد' },
   'lab.fractionalQty': { kind: 'badge', text: 'كمية كسرية' },

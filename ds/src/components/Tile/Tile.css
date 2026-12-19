@@ -15,6 +15,11 @@
   container-type: inline-size;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* القرار 79(أ) / ف8 (MICRO-POLISH-R2-1.0 §1): the row's squares take
+     the TALLEST tile's height — written here as the contract, not left
+     to the default (grid's stretch default; an align-self elsewhere
+     must not cancel it — the he-strip lesson). */
+  align-items: stretch;
   gap: var(--mds-layout-tile-gap);
 }
 
@@ -141,11 +146,11 @@
 /* 'auto' in the single column (the big-font stack below) — the
    2-column parity rules above misread the stacked column, so this
    block (AFTER them in source order, matching-or-higher specificity)
-   corrects it to the owner's own letter: «في العمود الواحد (خط
-   200%): الأولى زاوية أعلى اليمين، والأخيرة أسفل اليسار، وما
-   بينهما بلا زاوية مميزة» — the first keeps its top-start corner
-   (the rule above still applies), the LAST takes bottom-end whatever
-   its parity, and every middle tile carries NO distinctive corner. */
+   corrects it to the approved letter (القرار 79(أ) / R2 §1، وهو تفصيل
+   أدق من صياغة 78ب): «عمود واحد (خط 200%): الأول زاويتاه العلويتان
+   28، والأخير زاويتاه السفليتان 28، وما بينهما كل زواياه 8» — the
+   stack reads as ONE tall square with FOUR outer corners like the logo,
+   and the column's parity means nothing (it is one column, not two). */
 @container (max-width: 13rem) {
   /* the middle tiles: no distinctive corner at all */
   .mds-tile-grid > .mds-tile[data-ds-corner='auto']:nth-child(n + 2):not(:last-child):not(:first-child) {
@@ -154,15 +159,20 @@
     border-end-start-radius: var(--mds-radius-sm);
     border-end-end-radius: var(--mds-radius-sm);
   }
-  /* the last tile of the column: bottom-end (أسفل اليسار) even when
-     the 2-column parity wanted bottom-start */
-  .mds-tile-grid > .mds-tile[data-ds-corner='auto']:last-child:nth-child(odd):not(:first-child) {
-    border-end-start-radius: var(--mds-radius-sm);
-    border-end-end-radius: var(--mds-radius-signature-outer);
+  /* الأول: زاويتاه العلويتان — start-start rides the wide first-child
+     rule above; its top-end corner joins HERE so the stack's top reads
+     a complete rounded square top (2-column's «second tile» corner
+     never belongs to the column's middle). */
+  .mds-tile-grid > .mds-tile[data-ds-corner='auto']:first-child {
+    border-start-end-radius: var(--mds-radius-signature-outer);
   }
-  /* the tile before the last is a MIDDLE row here — no corner */
-  .mds-tile-grid > .mds-tile[data-ds-corner='auto']:nth-last-child(2):nth-child(odd):not(:first-child) {
-    border-end-start-radius: var(--mds-radius-sm);
+  /* الأخير: زاويتاه السفليتان معاً — whatever the 2-column parity
+     wanted (even → bottom-end, odd → bottom-start), the column's last
+     takes BOTH bottom corners; a single-tile grid is the whole square:
+     first AND last together give it all four corners. */
+  .mds-tile-grid > .mds-tile[data-ds-corner='auto']:last-child {
+    border-end-start-radius: var(--mds-radius-signature-outer);
+    border-end-end-radius: var(--mds-radius-signature-outer);
   }
 }
 
@@ -287,6 +297,16 @@
 .mds-tile:focus-visible {
   outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
   outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+/* القرار 79(أ) / ف8 (MICRO-POLISH-R2-1.0 §1) — height="content": the
+   fixed 152 floor (size.tile-height) is DROPPED for this use; the
+   height follows the content (two lines and the 16 padding — no
+   imposed blank), and the row's squares take the tallest through the
+   grid's written align-items: stretch. The token itself stays for
+   every other fixed use — this class is the escape, not the default. */
+.mds-tile--height-content {
+  min-height: 0;
 }
 
 /* Disabled (23.24(15)): dims, no press motion. */

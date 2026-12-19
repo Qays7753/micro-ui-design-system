@@ -29,11 +29,20 @@ export interface AskPanelProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onC
      *  bottom glue. The app owns the words («كيف أساعدك في {المشروع}
      *  اليوم؟»). */
     welcome?: ReactNode;
-    /** القرار 75(ز1): the EMPTY conversation's suggestion chips — up to
-     *  4, painted ABOVE the writing box (the writing area's own top),
-     *  sending on press. Post-answer suggestions stay with their
-     *  AskAnswer (74هـ) — this slot serves the empty greeting alone. */
-    suggestions?: string[];
+    /** القرار 79د (MICRO-POLISH-R2 §6): the suggestions — ONE
+     *  horizontal scrolling row of chips above the writing capsule, up
+     *  to 6, each a NEUTRAL chip (surface-well, no border, radius.full)
+     *  with a small 16 icon in text-secondary then the label in
+     *  type.label — NEVER terracotta. A plain string paints no icon
+     *  (the host's own quick asks); an object names its icon from the
+     *  23.23 vocabulary by semantic name (calendar/chart/debt/fund-cash/
+     *  note). The suggestions stay per-time (79د) the host's own logic.
+     *  Post-answer suggestions stay with their AskAnswer (74هـ) — this
+     *  slot serves the empty greeting and the answer-follow-ups alike. */
+    suggestions?: (string | {
+        text: string;
+        icon?: 'calendar' | 'chart' | 'debt' | 'fund-cash' | 'note';
+    })[];
     /** The empty-state suggestion press — the ONLY send path (the chip
      *  sends directly, K2.4's own behaviour in its new home). */
     onSuggestion?: (text: string) => void;
