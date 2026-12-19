@@ -42,10 +42,11 @@ describe('SA7د — the reviewer screens (§5.1)', () => {
     const queue = document.querySelectorAll('.mds-review-queue-item');
     expect(queue.length).toBe(3);
     expect(screen.getByText('خبز صاج طازج — ربطة 10')).toBeTruthy();
-    // السطر الثاني مقسوم: caption «عرض جديد 1.5 د مخبز الأصيل للجملة»
+    // السطر الثاني مقسوم: caption «عرض جديد 1.500 د مخبز الأصيل للجملة»
+    // (moneyText وفق قرار 25: بلا تقريب — فلوس الع3 1500 تظهر «1.500»)
     //  (بلا فواصل — البند 104: الوحدة الملحومة أعرض من عمود caption على f200)
     //  والعمر نهاية الصف «منذ 5 ساعات» (ReviewQueueItem الحقيقي)
-    expect(screen.getByText('عرض جديد 1.5 د مخبز الأصيل للجملة')).toBeTruthy();
+    expect(screen.getByText('عرض جديد 1.500 د مخبز الأصيل للجملة')).toBeTruthy();
     expect(screen.getByText(/منذ 5 ساعات/)).toBeTruthy();
     expect(screen.getByText('مقلوبة مجمدة — صينية 4 أشخاص')).toBeTruthy();
     expect(screen.getByText('كعك بالسمسم — كيس 1 كغ')).toBeTruthy();
