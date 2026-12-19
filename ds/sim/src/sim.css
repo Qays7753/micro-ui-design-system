@@ -2262,3 +2262,43 @@ button.sim-later--tap {
   flex-direction: column;
   gap: var(--mds-space-8);
 }
+
+/* ══ و (القرار 75): «ملفي» — رأس الهوية داخل سطح واحد ════════════════
+   الصورة 64 والاسم وسطر «السائق 1042 · ★ 4.8 (23)» والشارة في سطح
+   واحد؛ اتجاه الصف على المحورين (flex-wrap لخط 200%). */
+.sim-driverfile-hero {
+  margin-block-start: var(--mds-space-12);
+}
+
+.sim-driverfile-hero .sim-driverfile-head {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--mds-space-12);
+  margin-block-start: 0;
+}
+
+.sim-driverfile-hero .sim-driverfile-id {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--mds-space-4);
+  min-width: 0;
+}
+
+/* سطر «السائق 1042 · ★ 4.8 (23)» — caption ثانوي؛ النجوم RatingDisplay
+   بحجمها الطبيعي inline مع الأرقام. */
+.sim-driverfile-hero .sim-driverfile-rating {
+  gap: var(--mds-space-4);
+  color: var(--mds-color-text-secondary);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+}
+
+/* نص تاريخ انتهاء الوثيقة البعيدة — caption ثانوي داخل نهاية الصف. */
+.sim-object-row-caption-inline {
+  color: var(--mds-color-text-secondary);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+}

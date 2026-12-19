@@ -21,9 +21,11 @@
 import {
   AgendaList,
   Button,
+  CategoryTransportIcon,
   Checkbox,
   ConfirmSheet,
   EntityMark,
+  FileIcon,
   FilterChips,
   HeroSurface,
   IsolatedText,
@@ -32,11 +34,13 @@ import {
   MetricSmall,
   Money,
   ObjectRow,
+  PriceTierIcon,
+  RouteIcon,
   Section,
   SegmentedControl,
+  ServiceAreaIcon,
   StatusBadge,
   Surface,
-  Well,
   TextField,
 } from '@micro/ds';
 import type { SegmentOption } from '@micro/ds';
@@ -61,6 +65,7 @@ import {
 } from '../../delivery/parts';
 import { SIM_DRIVER_ID } from '../../delivery/reducer';
 import { PROJECTS } from '../../data';
+import { docsOfDriver, docDaysLeft, type AdminDoc } from '../../data/admin';
 import { driverBookingSearchText } from '../barSearch';
 import { arabicCount } from '../../lib/arabicCount';
 
@@ -657,6 +662,15 @@ export function DriverMineScreen() {
   if (!driver) return null;
   const pendingEdit = state.driverProfileEdit;
   const paused = driver.status === 'paused';
+  // و (القرار 75): وثائق السائق من بذور الإدارة — رخصة عمر تنتهي خلال
+  //  أسبوعين فتظهر waiting، وهويته بعيدة.
+  const myDocs = docsOfDriver(driver.id);
+  const docBadge = (doc: AdminDoc) => {
+    const left = docDaysLeft(doc);
+    if (left < 0) return <StatusBadge tone="problem" label="منتهية" />;
+    if (left <= 30) return <StatusBadge tone="waiting" label={`تنتهي بعد ${arabicCount(left, { one: 'يوم', two: 'يومين', few: 'أيام', many: 'يوماً' })}`} />;
+    return <span className="sim-object-row-caption-inline">{`تنتهي ${dateDisplay(doc.expiresOn.split('T')[0]!)}`}</span>;
+  };
 
   return (
     <>
@@ -691,14 +705,143 @@ export function DriverMineScreen() {
         />
       ) : null}
 
-      {/* رأس الملف (البند 3). */}
-      <div className="sim-driverfile-head">
-        <EntityMark size="lg" src={driverPhoto(driver)} value={driver.name} />
-        <p className="sim-driverfile-name">
-          {driver.name} <span className="sim-driverfile-number">{`السائق ${driverNumber(driver.id)}`}</span>
-        </p>
-        <StatusBadge tone="done" label="مقبول" />
-      </div>
+      {/* و (القرار 75): رأس الهوية في سطح واحد — EntityMark 64 بصورة
+          السائق، والاسم، و«السائق 1042 · ★ 4.8 (23)» بـRatingDisplay،
+          وشارة الحالة. حساب التقييم من بذور السائق (2.2.9). */}
+      <Surface className="sim-driverfile-hero">
+        <div className="sim-driverfile-head">
+          <EntityMark size="lg" src={driverPhoto(driver)} value={driver.name} />
+          <div className="sim-driverfile-id">
+            <p className="sim-driverfile-name">{driver.name}</p>
+            <p className="sim-driverfile-rating">
+              {`السائق ${driverNumber(driver.id)}`}
+              {' · '}
+              {driver && !('isNew' in driver.rating) ? (
+                <>
+                  <RatingDisplay value={driver.rating.value} /> {`${driver.rating.value.toFixed(1)} (${driver.rating.count})`}
+                </>
+              ) : (
+                'سائق جديد'
+              )}
+            </p>
+            <StatusBadge tone="done" label="مقبول" />
+          </div>
+        </div>
+      </Surface>
+
+      {/* و (القرار 75): «سيارتي» — مجموعة P5: صف يفتح تعديل نوع السيارة
+          واللوحة معًا (D-16 معلوماتي: تعديل السيارة يذهب للمراجعة). */}
+      <Section label="سيارتي">
+        <Surface density="list">
+          <ObjectRow
+            leading={<CategoryTransportIcon />}
+            label="النوع واللوحة"
+            caption={`${driver.vehicle.kind} · ${driver.plate}`}
+            onPress={() => dispatch({ type: 'ui/navigate', screen: 'driverEdit', kind: 'forward' })}
+          />
+        </Surface>
+      </Section>
+
+      {/* و (القرار 75): «عملي» — المناطق (D-02.4)، وأسعاري (D-14)، وخطوطي
+          الثابتة (D-15). كل صف يفتح تعديله. */}
+      <Section label="عملي">
+        <Surface density="list">
+          <ObjectRow
+            leading={<ServiceAreaIcon />}
+            label="المناطق"
+            caption={[...new Set(driver.routes.flatMap((r) => r.toGovernorates.split('،')))].join('، ') || '—'}
+            onPress={() => dispatch({ type: 'ui/navigate', screen: 'driverEdit', kind: 'forward' })}
+          />
+          <ObjectRow
+            leading={<PriceTierIcon />}
+            label="أسعاري"
+            caption={
+              state.driverPrices.inside != null
+                ? `داخل ${driver.home.governorate} ${moneyText(state.driverPrices.inside)} د و${state.driverPrices.rows.length} طرق`
+                : `${state.driverPrices.rows.length} طرق`
+            }
+            onPress={() => dispatch({ type: 'ui/navigate', screen: 'driverPrices', kind: 'forward' })}
+          />
+          <ObjectRow
+            leading={<RouteIcon />}
+            label="خطوطي الثابتة"
+            caption={
+              driver.routes.length
+                ? driver.routes.map((r) => `${r.fromGovernorate} ← ${r.toGovernorates}`).join('؛ ')
+                : 'لا خطوط ثابتة'
+            }
+            onPress={() => dispatch({ type: 'ui/openSheet', id: 'driverRoute' })}
+          />
+        </Surface>
+      </Section>
+
+      {/* و (القرار 75): «الوثائق» — صف لكل وثيقة بتاريخ انتهائها؛ القريب
+          (≤ 30 يوماً) waiting والمنتهي problem (D-13 البند 9). */}
+      <Section label="الوثائق">
+        <Surface density="list">
+          {myDocs.map((d) => (
+            <ObjectRow
+              key={d.kind}
+              leading={<FileIcon />}
+              label={d.kind}
+              trailing={docBadge(d)}
+              onPress={() => dispatch({ type: 'ui/navigate', screen: 'driverEdit', kind: 'forward' })}
+            />
+          ))}
+        </Surface>
+      </Section>
+
+      {/* يوم كامل (البند 8) — يُطبَّق فورًا على الطلبات الجديدة فقط. */}
+      <Section label="يوم كامل">
+        <Surface>
+          <Checkbox
+            label="أقبل حجز يوم كامل"
+            selected={fullDayOn}
+            onChange={setFullDayOn}
+          />
+          {fullDayOn ? (
+            <TextField label="سعر اليوم" value={fullDayPrice} onChange={setFullDayPrice} caption="بالدنانير." />
+          ) : null}
+          <p className="sim-delivery-empty__line">يُطبَّق التعديل على الطلبات الجديدة فقط.</p>
+        </Surface>
+      </Section>
+
+      {/* معلوماتي (البند 9) — التعديل يذهب إلى الإدارة (D-16، خطة 1.3). */}
+      <Section label="معلوماتي">
+        <Surface>
+          <p className="sim-form-section__caption">التعديل هنا يذهب إلى الإدارة لمراجعته.</p>
+          {pendingEdit ? (
+            <StatusBadge label="بانتظار المراجعة" tone="info" />
+          ) : null}
+          <KeyValueList
+            items={[
+              { label: 'الاسم', value: pendingEdit?.name ?? driver.name },
+              { label: 'الهاتف', value: pendingEdit?.phone ?? driver.phone },
+              { label: 'نوع السيارة', value: pendingEdit?.vehicleKind ?? driver.vehicle.kind },
+              { label: 'رقم اللوحة', value: pendingEdit?.plate ?? driver.plate },
+            ]}
+          />
+          <Button
+            variant="secondary"
+            onPress={() => dispatch({ type: 'ui/navigate', screen: 'driverEdit', kind: 'forward' })}
+          >
+            عدّل معلوماتي
+          </Button>
+        </Surface>
+      </Section>
+
+      {/* الإشعارات (البند 10). */}
+      <Section label="الإشعارات">
+        <Surface>
+          <KeyValueList items={[{ label: 'الحالة', value: 'تعمل' }]} />
+          <Button variant="secondary" onPress={() => dispatch({ type: 'ui/openSheet', id: 'driverNotifyTest' })}>
+            جرّب الإشعار
+          </Button>
+        </Surface>
+      </Section>
+
+      {/* و (القرار 75): «زرّان في المحتوى» (21.2) يبقيان تحت آخر مجموعة —
+          شارك ملفي (13.3) واعرض ملفي (O-04 معاينة). */}
       <div className="sim-driverfile-tools">
         <Button variant="secondary" onPress={() => dispatch({ type: 'ui/openSheet', id: 'driverShare' })}>
           شارك ملفي
@@ -713,116 +856,6 @@ export function DriverMineScreen() {
           اعرض ملفي
         </Button>
       </div>
-
-      {/* خطوطي الثابتة (البند 5) — الضغط يفتح D-15 للتعديل (خطة 1.3). */}
-      <Section label="خطوطي الثابتة">
-        {driver.routes.length ? (
-          driver.routes.map((r, i) => (
-            <Surface key={i}>
-              <KeyValueList
-                items={[
-                  { label: 'الأيام', value: r.days },
-                  { label: 'المسار', value: `${r.fromGovernorate} ← ${r.toGovernorates}` },
-                  { label: 'الجلب', value: r.pickupTime },
-                ]}
-              />
-              <Button
-                variant="text"
-                onPress={() => dispatch({ type: 'ui/openSheet', id: `driverRoute:${i}` })}
-              >
-                عدّل الخط
-              </Button>
-            </Surface>
-          ))
-        ) : (
-          <p className="sim-delivery-empty__line">لا خطوط ثابتة لديك.</p>
-        )}
-        <Button variant="secondary" onPress={() => dispatch({ type: 'ui/openSheet', id: 'driverRoute' })}>
-          أضف خطًا
-        </Button>
-      </Section>
-
-      {/* أسعاري (البند 6) — من كتاب الأسعار (D-14)، وأول ثلاثة هنا. */}
-      <Section label="أسعاري">
-        <Well>
-          <KeyValueList
-            items={[
-              ...(state.driverPrices.inside != null
-                ? [{ label: `داخل ${driver.home.governorate}`, value: <Money value={moneyText(state.driverPrices.inside)} mode="compact" /> }]
-                : []),
-              ...state.driverPrices.rows.slice(0, 3).map((r) => ({
-                label: `${r.from} ← ${r.to}`,
-                value: <Money value={moneyText(r.amount)} mode="compact" />,
-              })),
-            ]}
-          />
-        </Well>
-        <Button
-          variant="text"
-          onPress={() => dispatch({ type: 'ui/navigate', screen: 'driverPrices', kind: 'forward' })}
-        >
-          اعرض كل الأسعار وعدّلها ({state.driverPrices.rows.length})
-        </Button>
-      </Section>
-
-      {/* أين أعمل (البند 7). */}
-      <Section label="أين أعمل">
-        <Well>
-          <KeyValueList
-            items={[
-              { label: 'محافظتي', value: `${driver.home.area}، ${driver.home.governorate}` },
-              { label: 'أوصّل إلى', value: [...new Set(driver.routes.flatMap((r) => r.toGovernorates.split('،')))].join('، ') || '—' },
-            ]}
-          />
-        </Well>
-      </Section>
-
-      {/* يوم كامل (البند 8) — يُطبَّق فورًا على الطلبات الجديدة فقط. */}
-      <Section label="يوم كامل">
-        <Checkbox
-          label="أقبل حجز يوم كامل"
-          selected={fullDayOn}
-          onChange={setFullDayOn}
-        />
-        {fullDayOn ? (
-          <TextField label="سعر اليوم" value={fullDayPrice} onChange={setFullDayPrice} caption="بالدنانير." />
-        ) : null}
-        <p className="sim-delivery-empty__line">يُطبَّق التعديل على الطلبات الجديدة فقط.</p>
-      </Section>
-
-      {/* معلوماتي (البند 9) — التعديل يذهب إلى الإدارة (D-16، خطة 1.3). */}
-      <Section label="معلوماتي">
-        <p className="sim-form-section__caption">التعديل هنا يذهب إلى الإدارة لمراجعته.</p>
-        {pendingEdit ? (
-          <StatusBadge label="بانتظار المراجعة" tone="info" />
-        ) : null}
-        <Well>
-          <KeyValueList
-            items={[
-              { label: 'الاسم', value: pendingEdit?.name ?? driver.name },
-              { label: 'الهاتف', value: pendingEdit?.phone ?? driver.phone },
-              { label: 'نوع السيارة', value: pendingEdit?.vehicleKind ?? driver.vehicle.kind },
-              { label: 'رقم اللوحة', value: pendingEdit?.plate ?? driver.plate },
-            ]}
-          />
-        </Well>
-        <Button
-          variant="secondary"
-          onPress={() => dispatch({ type: 'ui/navigate', screen: 'driverEdit', kind: 'forward' })}
-        >
-          عدّل معلوماتي
-        </Button>
-      </Section>
-
-      {/* الإشعارات (البند 10). */}
-      <Section label="الإشعارات">
-        <Well>
-          <KeyValueList items={[{ label: 'الحالة', value: 'تعمل' }]} />
-        </Well>
-        <Button variant="secondary" onPress={() => dispatch({ type: 'ui/openSheet', id: 'driverNotifyTest' })}>
-          جرّب الإشعار
-        </Button>
-      </Section>
     </>
   );
 }
