@@ -468,7 +468,16 @@ export function AdminDriverReviewScreen() {
           <Surface>
             <div className="sim-rows">
               <ObjectRow
-                leading={photoDriver ? <EntityMark src={driverPhoto(photoDriver)} value={applicant.name} /> : <span className="mds-empty-state-mark mds-mark-circle" aria-hidden="true"><ProfileIcon size={24} /></span>}
+                /* القرار 33 (الفحص 10): الصورة إن وُجدت وحدها في الصف
+                    التشغيلي — مقدم بلا صورة فعلاً (كمهند) على أيقونة
+                    الشخص مثل رافع المحاكاة بلا رفع، لا حرفاً. */
+                leading={
+                  photoDriver && driverPhoto(photoDriver) ? (
+                    <EntityMark src={driverPhoto(photoDriver)} value={applicant.name} />
+                  ) : (
+                    <span className="mds-empty-state-mark mds-mark-circle" aria-hidden="true"><ProfileIcon size={24} /></span>
+                  )
+                }
                 label={hasDriverPhoto ? 'صورة شخصية مرفوعة' : 'بلا صورة بعد'}
                 caption={!hasDriverPhoto ? 'يمكن قبوله وإكمالها لاحقاً.' : undefined}
               />

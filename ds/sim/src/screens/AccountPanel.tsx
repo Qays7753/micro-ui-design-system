@@ -192,10 +192,11 @@ export function AccountPanel() {
           <div className="mds-type-caption sim-account-role">{roleCaption}</div>
         </div>
 
-        {/* 5.5أ مشاريعي — مع أكثر من واجهة (المالك) */}
+        {/* 5.5أ مشاريعي — مع أكثر من واجهة (المالك). القرار 75 (ح):
+            سطح القائمة — الفاصل الرفيع بين الصفوف من المكتبة (75أ). */}
         {isOwner ? (
           <Section label="مشاريعي" data-section-kind="nav">
-            <Surface>
+            <Surface density="list">
               {PROJECTS.map((p) => {
                 const name = state.ui.settingsEdits.nameOverrides[p.id] ?? p.name;
                 return (
@@ -228,8 +229,9 @@ export function AccountPanel() {
 
         {/* 5.5ب السريعة — إخفاء المبالغ: Toggle هو الصف نفسه (كل الصف
             يُضغط — عقد المكوّن)، يقرأ ويكتب الحالة المحفوظة نفسها التي
-            يقرؤها AmountVisibilityToggle (ر2.4). */}
-        <Surface>
+            يقرؤها AmountVisibilityToggle (ر2.4). القرار 75 (ح): سطح
+            القائمة بفاصله الرفيع. */}
+        <Surface density="list">
           <Toggle
             label="إخفاء المبالغ"
             caption="لا تظهر الأرقام المالية في التطبيق."
@@ -270,8 +272,9 @@ export function AccountPanel() {
           </Surface>
         ) : null}
 
-        {/* 5.5ج الإعدادات */}
-        <Surface>
+        {/* 5.5ج الإعدادات — سطح قائمة (75ح): الفاصل الرفيع بين
+            صفوفها. */}
+        <Surface density="list">
           {hasProjectSettings ? (
             <ObjectRow
               label="إعدادات المشروع"
@@ -292,15 +295,24 @@ export function AccountPanel() {
           />
         </Surface>
 
-        {/* 5.5د الأسفل */}
-        <Surface>
-          <ObjectRow
-            label="المساعدة"
-            leading={<HelpIcon />}
-            onPress={() => dispatch({ type: 'ui/openSheet', id: 'help' })}
-          />
+        {/* القرار 75 (ح): الخروج مجموعة وحدها في الآخر بنص لون
+            المشكلة (status-problem-fg) — لا يجتمع مع المساعدة في سطح
+            واحد. غلاف المساعدة مجموعة مستقلة بلا عنوان (الكلمة نفسها
+            في الصف — C5)؛ الغلاف يفصل المجموعتين بنيوياً فيقرأهما
+            الفحص 48 مجموعتين لا سطحين متتاليين لصف واحد. */}
+        <div>
+          <Surface density="list">
+            <ObjectRow
+              label="المساعدة"
+              leading={<HelpIcon />}
+              onPress={() => dispatch({ type: 'ui/openSheet', id: 'help' })}
+            />
+          </Surface>
+        </div>
+        <Surface density="list">
           <ObjectRow
             label="سجّل الخروج"
+            className="sim-account-signout"
             leading={<SignOutIcon />}
             onPress={() => {
               close();

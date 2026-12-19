@@ -1500,6 +1500,13 @@ button.sim-later--tap {
   flex-direction: column;
   gap: var(--mds-layout-row-line-gap);
 }
+
+/* القرار 75 (ح): «سجّل الخروج» مجموعة وحدها في آخر اللوحة — نصه بلون
+   المشكلة (status-problem-fg) كما في رسمة المرجع؛ الأيقونة تبقى
+   ثانوية (اللون للنص وحده). */
+.sim-account-signout .mds-object-row-title {
+  color: var(--mds-color-status-problem-fg);
+}
 .sim-settings-reason {
   margin: 0;
   color: var(--mds-color-text-secondary);
@@ -1981,6 +1988,14 @@ button.sim-later--tap {
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+/* بداية صف السائق بلا صورة (DELIVERY-PHOTOS-R4): أيقونة الشخص على عرض
+   العلامة 44 — فتحة icon في ObjectRow تمتد بمحتواها (البند 21) فتبقى
+   نصوص الصفوف على خط واحد (الفحص 37) وبلا علامة حرفية (القرار 33). */
+.sim-driver-lead-icon {
+  width: var(--mds-size-entity-44);
+  height: var(--mds-size-entity-44);
 }
 
 /* الحرف البديل داخل صورة الملف: 40 = type.entity-initial.size-by-mark.photo

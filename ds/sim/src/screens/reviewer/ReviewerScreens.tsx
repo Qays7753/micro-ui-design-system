@@ -240,18 +240,16 @@ export function DriversScreen() {
             <div className="sim-rows">
               {filtered.map((d) => {
                 const flagged = ADMIN_SIGNALS.find((s) => s.ref === d.id && s.kind === 'driver' && !state.admin.ignoredSignals.includes(s.ref));
-                // C5/القرار 33 (البند 149): العلامة في الصف التشغيلي صورة
-                // وحدها — استثناء القرار عن شخص يُعرف بوجهه. السائق بلا
-                // صورة (مهند D-1061، وسائقو القرار 76 القادمون) يبدأ
-                // صفه بدائرة-أيقونة ProfileIcon الرمادية (نمط R2-C7
-                // المعتمد نفسه في صف الصورة بمراجعة التقديم): ليست
-                // EntityMark فلا حرفًا يكرر الاسم المكتوب بجانبه (13.10)،
-                // وكل الصفوف تبدأ بدائرة فتبقى المحاذاة على خط واحد (13.37).
-                const photoSrc = driverPhoto(d);
                 return (
                   <ObjectRow
                     key={d.id}
-                    leading={photoSrc ? <EntityMark src={photoSrc} value={d.name} /> : <span className="mds-empty-state-mark mds-mark-circle" aria-hidden="true"><ProfileIcon size={24} /></span>}
+                    /* القرار 33 (الفحص 10) و13.37: بداية الصف التشغيلي
+                       علامة بصورة — والسائق بلا صورة عمداً (D-1061 في
+                       DELIVERY-PHOTOS-R4) أيقونة شخص على عرض العلامة 44
+                       (sim-driver-lead-icon — البند 21: الفتحة تمتد
+                       بمحتواها) فتبقى نصوص الصفوف على خط واحد ولا
+                       علامة حرفية في صف تشغيلي. */
+                    leading={driverPhoto(d) ? <EntityMark src={driverPhoto(d)} value={d.name} /> : <ProfileIcon size={24} className="sim-driver-lead-icon" />}
                     label={`${d.name}\u00A0·\u00A0السائق ${d.id.replace(/^D-/, '')}`}
                     caption={
                       `${d.vehicle.kind}\u00A0·\u00A0${d.home.governorate}` +

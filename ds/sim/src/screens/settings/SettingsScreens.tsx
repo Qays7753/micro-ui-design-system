@@ -221,7 +221,9 @@ export function AppSettingsScreen() {
   return (
     <SettingsPage title="إعدادات التطبيق">
       <Section label="الإشعارات" data-section-kind="data">
-        <Surface>
+        {/* القرار 75 (ح): سطح القائمة — الفاصل الرفيع بين الصفوف (75أ).
+            الToast طبقة عابرة لا صف. */}
+        <Surface density="list">
           <ObjectRow
             label="الإشعارات"
             caption={permission === 'granted' ? 'تعمل على هذا الجهاز' : 'الحالة من إعدادات الهاتف'}
@@ -255,7 +257,7 @@ export function AppSettingsScreen() {
         </Surface>
       </Section>
       <Section label="حول مايكرو" data-section-kind="data">
-        <Surface>
+        <Surface density="list">
           <ObjectRow label="الإصدار" trailing={<span className="sim-settings-value">{SIM_VERSION.split(' · ')[0]}</span>} />
           <ObjectRow label="شروط الاستخدام" onPress={() => setAboutSheet('شروط الاستخدام')} />
           <ObjectRow label="سياسة الخصوصية" onPress={() => setAboutSheet('سياسة الخصوصية')} />

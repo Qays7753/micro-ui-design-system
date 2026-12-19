@@ -301,8 +301,9 @@ describe('SA7أ — the owner screens (§5.1)', () => {
       await new Promise((r) => setTimeout(r, 60));
     });
     expect(screen.getByRole('button', { name: 'من، الكل' })).toBeTruthy();
-    expect(screen.getByText('سائقان يطابقان')).toBeTruthy();
-    expect(document.querySelectorAll('.mds-driver-card').length).toBe(2);
+    expect(screen.getByText('8 سائقين يطابقون')).toBeTruthy();
+    // القرار 76: ثماني بطاقات مستقبِلين (الموقوف والجديد خارجا الدليل).
+    expect(document.querySelectorAll('.mds-driver-card').length).toBe(8);
     expect(screen.queryByText('هل تعمل سائقاً؟')).toBeNull(); // القرار 73د
   });
 
