@@ -42,10 +42,11 @@ describe('SA7د — the reviewer screens (§5.1)', () => {
     const queue = document.querySelectorAll('.mds-review-queue-item');
     expect(queue.length).toBe(3);
     expect(screen.getByText('خبز صاج طازج — ربطة 10')).toBeTruthy();
-    // السطر الثاني مقسوم: caption «عرض جديد 1.5 د مخبز الأصيل للجملة»
+    // السطر الثاني مقسوم: caption «عرض جديد 1.500 د مخبز الأصيل للجملة»
+    // (moneyText وفق قرار 25: بلا تقريب — فلوس الع3 1500 تظهر «1.500»)
     //  (بلا فواصل — البند 104: الوحدة الملحومة أعرض من عمود caption على f200)
     //  والعمر نهاية الصف «منذ 5 ساعات» (ReviewQueueItem الحقيقي)
-    expect(screen.getByText('عرض جديد 1.5 د مخبز الأصيل للجملة')).toBeTruthy();
+    expect(screen.getByText('عرض جديد 1.500 د مخبز الأصيل للجملة')).toBeTruthy();
     expect(screen.getByText(/منذ 5 ساعات/)).toBeTruthy();
     expect(screen.getByText('مقلوبة مجمدة — صينية 4 أشخاص')).toBeTruthy();
     expect(screen.getByText('كعك بالسمسم — كيس 1 كغ')).toBeTruthy();
@@ -96,6 +97,27 @@ describe('SA7د — the reviewer screens (§5.1)', () => {
     expect(screen.getByText(/التقييمات \(/)).toBeTruthy();
     expect(screen.getByText('نبّه')).toBeTruthy();
     expect(screen.getByText('أوقف السائق')).toBeTruthy();
+  });
+
+  test('السائقون (A-05, البند 149): صف السائق بلا صورة لا يحمل علامة كيان — أيقونة على مربّع العلامة فتبقى المحاذاة (C5/القرار 33 + 13.37)', async () => {
+    await enterReviewer();
+    const tab = screen.getAllByRole('tab').find((b) => b.textContent?.endsWith('السائقون'))!;
+    await press(tab);
+    // مهند D-1061 بلا صورة عمدًا (DRIVERS_WITHOUT_PHOTO): صفه التشغيلي
+    // لا يحمل EntityMark — الحرف يكرر الاسم المكتوب بجانبه (C5)،
+    // والاستثناء في القرار 33 للصورة وحدها.
+    const mohandRow = screen.getByText(/مهند العامري/).closest('button')!;
+    expect(mohandRow.querySelector('.mds-entity-mark')).toBeNull();
+    // ويبدأ صفه بأيقونة ProfileIcon على مربّع عرض العلامة 44
+    // (sim-driver-lead-icon — حل الوكيل الرابع في القرار 76 ب3:
+    // الفتحة تمتد بمحتواها فتبقى نصوص الصفوف على خط واحد 13.37).
+    expect(mohandRow.querySelector('.sim-driver-lead-icon')).not.toBeNull();
+    // والسائقون ذوو الصور (عمر وسائد من DELIVERY-PHOTOS-R4) تحتفظ
+    // صفوفهم بالعلامة-الصورة المسموحة استثناءً.
+    const saedRow = screen.getByText(/سائد الحوراني/).closest('button')!;
+    expect(saedRow.querySelector('.mds-entity-mark')).not.toBeNull();
+    const omarRow = screen.getByText(/عمر الزعبي/).closest('button')!;
+    expect(omarRow.querySelector('.mds-entity-mark')).not.toBeNull();
   });
 
   test('A-02/A-03: يزن — من «طلبات السائقين» إلى مراجعته بوثائقه وقرارها', async () => {

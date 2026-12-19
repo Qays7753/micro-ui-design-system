@@ -165,13 +165,22 @@ MEASURE_JS = r"""
 
 
 def enter_role_font(page, role, font):
+    # إصلاح 19/12 (جولة إغلاق 140-144): القرار 75ج قفز إصدار بيانات
+    # المحاكاة من 2 إلى 3 (صناديق المالية) فصار مفتاح 'micro-sim:v2'
+    # الثابت هنا قبراً صامتاً: الكتابة تذهب إلى مفتاح لم يعد يقرؤه
+    # التطبيق، فيبقى خط الجذر 100% في كل جلسة «بخط 200%» مزعومة
+    # والمسبارات تقيس على الخط الصغير وهي تحسب أنها على الكبير. يُقرأ
+    # الإصدار الآن من المصدر كما في أداة 13 (sim_data_version) فلا
+    # تنكسر الكتابة عند قفزة إصدار قادمة.
+    ver = dsc.sim_data_version()
     page.evaluate("() => window.localStorage.clear()")
     page.evaluate(
-        """(fnt) => { const key = 'micro-sim:v2';
-             let env = { version: 2, state: {} };
+        """(args) => { const key = args.key;
+             let env = { version: args.version, state: {} };
              try { env = JSON.parse(localStorage.getItem(key)) || env; } catch { }
-             env.state = { ...env.state, identity: { ...(env.state?.identity ?? {}), fontScale: fnt } };
-             localStorage.setItem(key, JSON.stringify(env)); }""", font)
+             env.state = { ...env.state, identity: { ...(env.state?.identity ?? {}), fontScale: args.font } };
+             localStorage.setItem(key, JSON.stringify(env)); }""",
+        {"key": f"micro-sim:v{ver}", "version": ver, "font": font})
     page.reload(wait_until="load")
     page.wait_for_selector("[data-sim-role-screen]", timeout=15000)
     page.wait_for_timeout(600)

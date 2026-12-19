@@ -1675,11 +1675,12 @@ def main():
             # وبحث الدليل من مربع الشريط (S3/L8/القرار 27: لا SearchField
             # في المحتوى)، والافتراضي «الكل» (R4-31: عنوان «كل السائقين»
             # يصدق من أول فتح): عمر وسائد في الدليل ومهند المتقدم في A-02
-            # بحالته.
+            # بحالته — والقرار 76 (الوكيل الرابع) أضاف سبعة سائقين
+            # جدد بصورهم فصار الدليل 10 صفوف بلا فلتر.
             drv_rows = a.count('.sim-rows .mds-object-row')
             a.record("A-05", "كل السائقين (خطة 1.5)",
-                     f"الشاشة {a.body()} · {drv_rows} صفوف بلا فلتر (R4-31: الكل افتراضياً — عمر وسائد ومهند) وخلية «الحالة ▾» في سطر النتيجة وبحث المربع (لا بحث في المحتوى)",
-                     a.body() == "drivers" and drv_rows == 3 and a.count('.sim-result-line .mds-filter-cell') == 1 and a.count('.mds-context-bar-box--search') == 1 and a.count('.sim-screen__body input[type="search"]') == 0)
+                     f"الشاشة {a.body()} · {drv_rows} صفوف بلا فلتر (R4-31: الكل افتراضياً — عمر وسائد ومهند وسبعة القرار 76) وخلية «الحالة ▾» في سطر النتيجة وبحث المربع (لا بحث في المحتوى)",
+                     a.body() == "drivers" and drv_rows == 10 and a.count('.sim-result-line .mds-filter-cell') == 1 and a.count('.mds-context-bar-box--search') == 1 and a.count('.sim-screen__body input[type="search"]') == 0)
             a.tap('.sim-result-line .mds-filter-cell:has-text("الحالة")', "خلية «الحالة ▾» (A-05 — الملحق ب)")
             time.sleep(0.5)
             a.tap('[role="option"]:has-text("قيد المراجعة")', "خيار «قيد المراجعة» (A-05)")

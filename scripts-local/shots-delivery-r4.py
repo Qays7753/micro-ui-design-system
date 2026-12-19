@@ -24,10 +24,30 @@ sys.path.insert(0, str(REPO / "tools" / "ds-gates"))
 from common import browser_session, LocalServer  # noqa: E402
 
 OUT = REPO / "reports" / "delivery-photos-r4"
-SET_FONT = """(fnt) => { const key = 'micro-sim:v2';
-  let env = { version: 2, state: {} };
+
+
+def _sim_version_args(font):
+    """مفتاح التخزين الحي — يُقرأ من مصدر المحاكاة (DATA_VERSION في
+    storage.ts). الكتابة الحرفية 'micro-sim:v2' كانت بعد القرار 75ج
+    (قفزة الإصدار 2←3) قبراً صامتاً: الكتابة تذهب إلى مفتاح لم يعد
+    يقرؤه التطبيق فيبقى خط الجذر 100% في كل جلسة «بخط 200%» مزعومة
+    (16px بدل 32px) — النمط نفسه كما في أداة 13 وenter_role_font."""
+    import re as _re
+    v = 2
+    try:
+        src = REPO / "ds" / "sim" / "src" / "state" / "storage.ts"
+        m = _re.search(r"DATA_VERSION\s*=\s*(\d+)", src.read_text(encoding="utf-8"))
+        if m:
+            v = int(m.group(1))
+    except Exception:
+        pass
+    return {"key": f"micro-sim:v{v}", "version": v, "font": font}
+
+
+SET_FONT = """(args) => { const key = args.key;
+  let env = { version: args.version, state: {} };
   try { env = JSON.parse(localStorage.getItem(key)) || env; } catch { }
-  env.state = { ...env.state, identity: { ...(env.state?.identity ?? {}), fontScale: fnt } };
+  env.state = { ...env.state, identity: { ...(env.state?.identity ?? {}), fontScale: args.font } };
   localStorage.setItem(key, JSON.stringify(env)); }"""
 
 
@@ -43,7 +63,7 @@ def fresh(page, url, font):
         "async () => { try { const regs = await navigator.serviceWorker.getRegistrations();"
         " for (const r of regs) await r.unregister();"
         " const keys = await caches.keys(); for (const k of keys) await caches.delete(k); } catch {} }")
-    page.evaluate(SET_FONT, font)
+    page.evaluate(SET_FONT, _sim_version_args(font))
     page.reload(wait_until="networkidle")
     page.wait_for_selector("[data-sim-role-screen]", timeout=20000)
     time.sleep(0.4)
