@@ -25,3 +25,13 @@
 | D-1064.webp | D-1064 إبراهيم العموش | بكب | 53KB | مولّدة — «Photograph of a clean dark grey double-cab pickup truck, parked in a light industrial area in Sahab, Jordan, soft daylight, no people, no faces, plain unmarked body, fictional generic unbranded vehicle design, completely smooth blank surfaces with no manufacturer badge or emblem anywhere, no license plate at all, empty plate holder, no text, no writing, no logos, no brand names, no company names, photorealistic, high quality, side view with the front turned away» |
 | D-1068.webp | D-1068 أحمد الطراونة | فان صغير | 77KB | مولّدة — «Photograph of a clean white high-roof cargo van, parked in a stone-walled town entrance in Karak, Jordan, soft daylight, no people, no faces, plain unmarked body, fictional generic unbranded vehicle design, completely smooth blank surfaces with no manufacturer badge or emblem anywhere, no license plate at all, empty plate holder, no text, no writing, no logos, no brand names, no company names, photorealistic, high quality, side three-quarter view from the rear» |
 | D-1072.webp | D-1072 زياد المجالي | شاحنة صغيرة (دينا) | 48KB | مولّدة — «Photograph of a clean white small box truck (dyna), parked in a warehouse yard in Wadi Al-Seer, Jordan, soft daylight, no people, no faces, plain unmarked body, fictional generic unbranded vehicle design, completely smooth blank surfaces with no manufacturer badge or emblem anywhere, no license plate at all, empty plate holder, no text, no writing, no logos, no brand names, no company names, photorealistic, high quality, side three-quarter view from the rear» |
+
+## حالة الربط (ب6 — 19/12/2026)
+
+المربوطة من هذه الملفات: 11 صورة (كل الجدول أعلاه عدا `D-1058.webp`).
+**`D-1058.webp` غير مربوطة عمداً:** أُعيد توليدها بعد شارة خلفية في
+النسخة الأولى، وبقي فحصها البصري المقيد الأخير غير مكتمل — حدّ معدّل
+الرؤية (429) ثلاث مرات في جولات منفصلة أوقف كل محاولة. حكم المالك في
+ب6: ما بلا فحص بصري مكتمل لا يُربط — يبقى سامي الرواشدة بلا صورة
+سيارة (بلا معرض في O-04 وصفه بأيقونة المركبة في D-13) حتى يكتمل
+الفحص فتُربط. الملف محفوظ هنا كمصدر، بلا حذف.
