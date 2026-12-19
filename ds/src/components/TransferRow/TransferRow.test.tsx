@@ -72,4 +72,11 @@ describe('TransferRow mark† (A7 — C5)', () => {
     expect(initial?.textContent).toBe('س');
     expect(container.querySelector('.mds-entity-mark svg')).toBeNull();
   });
+
+  it('القرار 79(ز): mode="detailed" — المبلغ دائمًا بثلاث خانات عشرية عبر Money نفسه', () => {
+    const { container } = render(
+      <TransferRow from="درج الكاش" to="الحساب" value="45" mode="detailed" />,
+    );
+    expect(container.querySelector('.mds-money')?.textContent).toContain('45.000');
+  });
 });

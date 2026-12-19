@@ -32,6 +32,7 @@ export function TransferRow({
   to,
   caption,
   value,
+  mode,
   mark,
   time,
   onPress,
@@ -138,7 +139,7 @@ export function TransferRow({
       </span>
       <span className="mds-object-row-end">
         <span className="mds-object-row-value mds-type-amount-row">
-          <Money value={value} flow="transfer" />
+          <Money value={value} flow="transfer" mode={mode} />
         </span>
         {/* R3 (check 21): the row's time digits isolated LTR. */}
         {time ? <span className="mds-object-row-time mds-type-caption">{IsolatedText({ text: time })}</span> : null}

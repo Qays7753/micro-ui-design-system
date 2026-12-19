@@ -163,7 +163,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(document.querySelector('[data-sim-later]')).toBeNull();
   });
 
-  test('المالية: the hero with the live total and diff, the draft row, the markers at the batch-2 places', async () => {
+  test('المالية: البطل والشبكة «فلوسك» (79أ) والحركات بالتاريخ وحده (78د)', async () => {
     await enterOwner();
     // Enter via the finance tile (the bento is pressable).
     await press(screen.getAllByText('المالية')[0]!);
@@ -173,47 +173,67 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     // وشبكة العمليات الأربع و«بيع» مميزة (3.3/3.5) بترتيبها الثابت.
     expect(screen.getByText('بيع')).toBeTruthy();
     expect(screen.getByText('رصيدك')).toBeTruthy();
-    // بيانات المحاكاة فيها ثلاثة صناديق (75ج: درج الكاش والحساب والمحفظة)
-    // فسطر البطل الحي «في 3 صناديق» — صيغة القاعدة نفسها بعدّ حي.
     expect(screen.getByText(/في 3 صناديق/)).toBeTruthy();
     expect(screen.getByText(/أعلى من أمس/)).toBeTruthy();
     // The draft row is a REAL ObjectRow (the map names it so).
     expect(screen.getByText('مسودة · طباعة ملصق أسعار')).toBeTruthy();
-    // المرحلة 3 → القرار 75(ج): الصناديق شبكة بلطات Tile الحقيقية —
-    // ثلاث بلطات صناديق (الرابعة «تحويل» فعل) بأرباعية amount-row،
-    // والمحفظة السالبة بلون المشكلة، وDebtCard للمستحقات، و
-    // MovementRow/TransferRow للحركات.
-    const tiles = [...document.querySelectorAll('.mds-tile')];
+    // القرار 79أ: «فلوسك» — العنوان، و«حوّل» فعل نصي بأيقونة في نهاية
+    // سطره (action في Section)، والشبكة 2×2: درج الكاش والحساب فوق
+    // و«لك» و«عليك» تحت — بلا مربع «تحويل» (حُذف: «تحويل ليس صندوقاً»).
+    expect(screen.getByRole('heading', { level: 2, name: 'فلوسك' })).toBeTruthy();
+    const convertBtn = screen.getByRole('button', { name: 'حوّل' });
+    expect(convertBtn.querySelector('svg')).toBeTruthy();
+    const tiles = [...document.querySelectorAll('.sim-funds-grid .mds-tile')];
     expect(tiles.length).toBe(4);
     expect(tiles.filter((el) => el.textContent?.includes('درج الكاش')).length).toBe(1);
-    expect(tiles.filter((el) => el.textContent?.includes('تحويل')).length).toBe(1);
-    const walletTile = tiles.find((el) => el.textContent?.includes('المحفظة'))!;
-    expect(walletTile.querySelector('.mds-tile-value--problem')).toBeTruthy();
-    expect(walletTile.querySelector('.mds-tile-value--amount-row')).toBeTruthy();
-    // القرار 75 (أ.2): «لك وعليك» خليتا P3 (MetricSmall) في سطح واحد،
-    // ثم مجموعتا «لك» و«عليك» صفوف BalanceRow في سطح قائمة لكل مجموعة —
-    // لا DebtSummary ولا برج بطاقات DebtCard. والمبالغ المهمة حية:
-    // لك 82.500 وعليك 1,472.
-    const p3 = [...document.querySelectorAll('.sim-p3-cells .mds-metric')];
-    expect(p3.length).toBe(2);
-    expect(p3[0]!.textContent).toContain('لك');
-    expect(p3[0]!.textContent).toContain('82.500');
-    expect(p3[1]!.textContent).toContain('عليك');
-    expect(p3[1]!.textContent).toContain('1,472');
+    expect(tiles.filter((el) => el.textContent?.includes('الحساب')).length).toBe(1);
+    expect(tiles.filter((el) => el.textContent?.includes('تحويل')).length).toBe(0);
+    // بلا أحمر ولا أخضر: لا قيمة بلون المشكلة في الشبكة كلها (السالب
+    // بإشارته الحقيقية وباللون نفسه — 79أ «الحالات»).
+    expect(document.querySelectorAll('.sim-funds-grid .mds-tile-value--problem').length).toBe(0);
+    // المربعان يُضغطان كلاهما: «لك» و«عليك» — الوصف بلا خط تحته (ف21:
+    // trailing التريلة بلا تسطير — لا زر مصدر داخل المربع).
+    const forYouTile = tiles.find((el) => el.querySelector('.mds-tile-header-label')?.textContent === 'لك')!;
+    const againstTile = tiles.find((el) => el.querySelector('.mds-tile-header-label')?.textContent === 'عليك')!;
+    expect(forYouTile.querySelector('.mds-tile-line')).toBeTruthy();
+    expect(forYouTile.querySelector('button')).toBeNull(); // لا رابط داخل المربع
+    expect(againstTile.querySelector('.mds-tile-line')).toBeTruthy();
+    // المحفظة صف واحد تحت الشبكة (Surface list — ObjectRow بأيقونة Wallet
+    // 20)، لا بلطة: رصيدها السالب −3.000 د بإشارة U+2212 وباللون نفسه.
+    const walletRow = document.querySelector('.sim-funds-wallet .mds-object-row')!;
+    expect(walletRow).toBeTruthy();
+    expect(walletRow.querySelector('.mds-object-row-icon svg')).toBeTruthy();
+    expect(walletRow.textContent).toContain('\u2212' + '3.000');
+    expect(document.querySelectorAll('.sim-funds-grid .mds-tile').length).toBe(4);
+    // ف13: لا عنوان متكرر — قسم «لك وعليك» المستقل حُذف، والقائمتان
+    // «مين عليه لك» و«لمين عليك» تفتحان من مربعيهما.
+    expect(screen.queryByRole('heading', { level: 2, name: 'لك وعليك' })).toBeNull();
+    expect(screen.getByRole('heading', { level: 2, name: 'مين عليه لك' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 2, name: 'لمين عليك' })).toBeTruthy();
     const forYouRows = document.querySelectorAll('#finance-for-you .mds-balance-row');
     const againstRows = document.querySelectorAll('#finance-against-you .mds-balance-row');
     expect(forYouRows.length).toBe(3); // د1 سلمى، د2 أبو محمد، د5 خالد
     expect(againstRows.length).toBe(4); // د3 الخطيب، د6 أم جهاد، د7 سامر، د8 أبو محمد
-    // أ.3: الدفع الجزئي وحده يحمل نصه — د1 «دُفع 35 من 80 د»، والصفر
-    //  (د2) بلا سطر دفع.
-    expect(forYouRows[0]!.textContent).toContain('دُفع 35 من 80 د');
+    // أ.3: الدفع الجزئي وحده يحمل نصه — د1 «دُفع 35.000 من 80.000 د» (79ز:
+    // ثلاث خانات عشرية دائماً)، والصفر (د2) بلا سطر دفع.
+    expect(forYouRows[0]!.textContent).toContain('دُفع 35.000 من 80.000 د');
     expect(forYouRows[1]!.textContent).not.toContain('دُفع');
     expect(forYouRows[1]!.textContent).toContain('متأخر');
     // 75أ: الفاصل الرفيع بين صفوف القائمة من المكتبة (density=list).
     expect(document.querySelector('#finance-for-you .mds-surface--list')).toBeTruthy();
     expect(document.querySelector('#finance-against-you .mds-surface--list .mds-balance-row + .mds-balance-row')).toBeTruthy();
     expect(document.querySelector('.mds-movement-row, .mds-transfer-row')).toBeTruthy();
-    // «الكل» (the movements section's link) opens the movements sub-screen.
+    // «حوّل» يفتح ورقة الحركة بنوع التحويل جاهزاً (مفتاح الأفعال نفسه).
+    await press(convertBtn);
+    expect(document.querySelector('.mds-sheet')).toBeTruthy();
+    expect(screen.getByText('احفظ الحركة')).toBeTruthy();
+    // أغلق الورقة (زر الإغلاق في رأسها) ثم «الكل» (the movements
+    // section's link) opens the movements sub-screen.
+    const closer = [...document.querySelectorAll<HTMLButtonElement>('.mds-sheet button')]
+      .find((btn) => (btn.getAttribute('aria-label') ?? '') === 'أغلق')!;
+    expect(closer).toBeTruthy();
+    await press(closer);
+    await act(async () => { await new Promise((r) => setTimeout(r, 400)); });
     await press(screen.getByText('الكل'));
     // S3 (K1.3، والقرار 27): البحث انتقل إلى مربع الشريط — المربع زر
     // يفتح البحث في الصفحة نفسها (لا SearchField في المحتوى — L8).
@@ -221,8 +241,8 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(movBox).toBeTruthy();
     expect(movBox!.getAttribute('aria-label')).toBe('الحركات');
     // S2 (L3/P6.2): فعل الإنشاء «عملية جديدة» في ActionBar ثابت أسفل
-    // الشاشة (لا TabBar فيها) — لا زر إنشاء في PageHeader (L3 بند 4)،
-    // وSimActionBar يقيسه فيحجز نهاية الجسم مساحته.
+    // الشاشة (لا TabBar فيها) — لا زر إنشاء في PageHeader (L3 بند 4) و
+    // SimActionBar يقيسه فيحجز نهاية الجسم مساحته.
     const newOperation = [...document.querySelectorAll<HTMLButtonElement>('.mds-action-bar button')]
       .find((b) => b.textContent === 'عملية جديدة')!;
     expect(newOperation).toBeTruthy();
@@ -234,44 +254,49 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByText('بيع أو طلب')).toBeTruthy();
   });
 
-  test('صدق المبالغ (مراجعة الهاتف): «لك وعليك» كلاهما من قاعدة Money نفسها (القرار 25) والعدد المعزول في الوصف', async () => {
+  test('صدق المبالغ (79ز): مربعا «لك» و«عليك» بثلاث خانات عشرية وفاصل آلاف من قاعدة Money نفسها', async () => {
     await enterOwner();
     await press(screen.getAllByText('المالية')[0]!);
     await settleTransition();
-    const p3 = [...document.querySelectorAll('.sim-p3-cells .mds-metric')];
-    expect(p3.length).toBe(2);
+    const tiles = [...document.querySelectorAll('.sim-funds-grid .mds-tile')];
+    const forYouTile = tiles.find((el) => el.textContent?.startsWith('لك'))!;
+    const againstTile = tiles.find((el) => el.textContent?.startsWith('عليك'))!;
     // القيم الحقيقية من البيانات: لك 82,500 فلساً (82.500 د) وعليك
-    // 1,472,000 فلساً = 1,472 ديناراً لا 1.472 — والشكلان بقاعدة واحدة
-    // مصدرها منسّق المكتبة formatMoney compact نفسه (القرار 25 — C3:
-    // «عبر Money وحده»): الفلوس ثلاث خانات حين توجد وبلا خانات حين
-    // صفراً، والآلاف فاصلة غربية والعشري نقطة. المنسّق هو الحكم هنا:
-    // لو انفصل مسار المحاكاة عن المكتبة (فلوس بلا تجميع، أو تجميع بلا
-    // قاعدة الفلوس، أو «1472» خاماً بلا فاصلة) انكسر هذا الاختبار.
+    // 1,472,000 فلساً = 1,472.000 د لا 1.472 — والقرار 79(ز) (يعدّل
+    // القرار 25): كل مبلغ بثلاث خانات عشرية وفاصل آلاف دائماً عبر
+    // منسّق المكتبة نفسه في وضع detailed. المنسّق هو الحكم هنا: لو
+    // انفصل مسار المحاكاة عن المكتبة (فلوس بلا تجميع، أو تجميع بلا
+    // الخانات الثلاث، أو «1472» خاماً) انكسر هذا الاختبار.
     const viaMoney = (fils: number) => {
-      const r = formatMoney(filsToMoneyString(fils), { mode: 'compact', texts: getMoneyTexts() });
+      const r = formatMoney(filsToMoneyString(fils), { mode: 'detailed', texts: getMoneyTexts() });
       return `${r.sign}${r.int}${r.frac}`;
     };
     expect(viaMoney(82_500)).toBe('82.500');
-    expect(viaMoney(1_472_000)).toBe('1,472');
-    expect(p3[0]!.textContent).toContain('لك');
-    expect(p3[0]!.textContent).toContain(viaMoney(82_500));
-    expect(p3[1]!.textContent).toContain('عليك');
-    expect(p3[1]!.textContent).toContain(viaMoney(1_472_000));
-    // الوصف بصياغة سليمة بالعدد المعزول على النمط نفسه في الخليتين:
+    expect(viaMoney(1_472_000)).toBe('1,472.000');
+    expect(forYouTile.textContent).toContain(viaMoney(82_500));
+    expect(againstTile.textContent).toContain(viaMoney(1_472_000));
+    // الوصف بصياغة سليمة بالعدد المعزول على النمط نفسه في المربعين:
     // «عند 3 عملاء» و«عند 4 موردين» — لا «لـ4 موردين» بلام ملتصقة.
-    expect(p3[0]!.textContent).toContain('عند 3 عملاء');
-    expect(p3[1]!.textContent).toContain('عند 4 موردين');
-    expect(p3[1]!.textContent).not.toContain('لـ4');
+    expect(forYouTile.textContent).toContain('عند 3 عملاء');
+    expect(againstTile.textContent).toContain('عند 4 موردين');
+    expect(againstTile.textContent).not.toContain('لـ4');
+    // ف3: المجموعان مرة واحدة في الشاشة — لا خلايا P3 تحملهما ثانيةً
+    // (قسم «لك وعليك» حُذف).
+    expect(document.querySelectorAll('.sim-p3-cells').length).toBe(0);
+    // ف2 يمتد للشاشة كلها: صفوف الحركات بالخانات الثلاث دائماً — أول
+    // صف في الأسبوع الظاهر مبلغه 45.000 د لا «45 د».
+    const anyMovementValue = document.querySelector('[data-section-kind="history"] .mds-money')!;
+    expect(anyMovementValue.textContent).toMatch(/\.000|\.250|\.500|\.750/);
   });
 
-  test('القرار 78ب: زوايا شبكة الصناديق الأربع بالموضع — الشبكة كلها مربع واحد كالشعار', async () => {
+  test('القرار 78ب + 79أ: زوايا شبكة «فلوسك» الأربع بالموضع — الشبكة كلها مربع واحد كالشعار', async () => {
     await enterOwner();
     await press(screen.getAllByText('المالية')[0]!);
     await settleTransition();
-    // بلاطات الشبكة بترتيبها: درج الكاش ثم الحساب ثم المحفظة ثم تحويل —
+    // بلاطات الشبكة بترتيبها: درج الكاش ثم الحساب ثم «لك» ثم «عليك» —
     // زاوية كل بلاطة خارجية بموضعها: أعلى اليمين، أعلى اليسار، أسفل
-    // اليمين، أسفل اليسار (corner يغلب tone؛ كانت الحساب والمحفظة
-    // تأخذان زاوية أعلى اليمين نفسها بافتراض tone اليدوي).
+    // اليمين، أسفل اليسار (corner يغلب tone؛ الشبكة من جهة المضيف
+    // sim-funds-grid بقاعدة ق1 فقيم صريحة لا 'auto').
     const corners = [...document.querySelectorAll('.sim-funds-grid .mds-tile')].map(
       (t) => t.getAttribute('data-ds-corner'),
     );
@@ -279,6 +304,8 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     // لا بلاطة بلا زاوية صريحة (لا tone يدوي يرسم زاوية أعلى اليمين
     // لكل من لا يمررها).
     expect(document.querySelectorAll('.sim-funds-grid .mds-tile--start').length).toBe(0);
+    // المحفظة ليست بلاطة أصلاً (79أ: صف تحت الشبكة) فلا تحمل زاوية.
+    expect(document.querySelector('.sim-funds-wallet .mds-tile')).toBeNull();
   });
 
   test('القرار 78د: التاريخ وحده في صف الحركة والوقت في ورقة التفاصيل عند الضغط', async () => {
@@ -427,12 +454,18 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     await waitFor(() => {
       expect(document.querySelectorAll('.sim-market-grid2 .mds-listing-card').length).toBe(1);
     });
-    const back = document.querySelector<HTMLButtonElement>('.mds-context-bar-back');
-    expect(back).toBeTruthy();
-    await press(back!);
+    // 79ج (العقد الجديد — 64327a9d): سهم الرجوع داخل المربع حُذف وحل
+    // محله زر «إلغاء» أثناء التوسع (يغلق التوسع ولا يمسح المعتمد) —
+    // والاعتماد بEnter يبقي التوسع مفتوحاً حتى «إلغاء»، فيظهر سطر
+    // «بحث: …» تحت الشريط والشبكة مفلترة.
+    expect(document.querySelector('.mds-context-bar-back')).toBeNull();
+    const cancelBtn = document.querySelector<HTMLButtonElement>('.mds-context-bar-cancel');
+    expect(cancelBtn).toBeTruthy();
+    await press(cancelBtn!);
     await waitFor(() => {
       expect(screen.getByText('بحث: زيت زيتون')).toBeTruthy();
     });
+    expect(document.querySelectorAll('.sim-market-grid2 .mds-listing-card').length).toBe(1);
   });
 
   test('M-03/M-05: خلية «يوصّل إلى» تفتح ورقة الفلتر — مربعات مكتبية بعدادات والصفرية معطلة آخراً وزر «عرض N» يطبق', async () => {

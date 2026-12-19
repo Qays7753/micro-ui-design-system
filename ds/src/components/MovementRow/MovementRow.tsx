@@ -47,6 +47,7 @@ export function MovementRow({
   label,
   caption,
   value,
+  mode,
   direction,
   mark,
   draft = false,
@@ -158,7 +159,7 @@ export function MovementRow({
       </span>
       <span className="mds-object-row-end">
         <span className="mds-object-row-value mds-type-amount-row">
-          <Money value={value} flow={direction} />
+          <Money value={value} flow={direction} mode={mode} />
         </span>
         {/* القرار 78(د): the row's single tail line — the host passes the
             DATE (the time lives in the movement's details); the slot
