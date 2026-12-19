@@ -1500,6 +1500,13 @@ button.sim-later--tap {
   flex-direction: column;
   gap: var(--mds-layout-row-line-gap);
 }
+
+/* القرار 75 (ح): «سجّل الخروج» مجموعة وحدها في آخر اللوحة — نصه بلون
+   المشكلة (status-problem-fg) كما في رسمة المرجع؛ الأيقونة تبقى
+   ثانوية (اللون للنص وحده). */
+.sim-account-signout .mds-object-row-title {
+  color: var(--mds-color-status-problem-fg);
+}
 .sim-settings-reason {
   margin: 0;
   color: var(--mds-color-text-secondary);
