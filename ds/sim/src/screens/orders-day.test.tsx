@@ -9,7 +9,7 @@
  * من اليوم فصاعدًا؛ بلا رقاقات فلتر (أزيلت بقرار المواصفة 4.3 —
  * اختباراها القديمان رحلا معها)، واختيار الأيام من الشبكة أو من الأجندة.
  */
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { App } from '../App';
 import { SimProvider } from '../state/store';
@@ -137,7 +137,10 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
   expect(screen.getAllByText(/30\/11/).length).toBeGreaterThanOrEqual(1);
   // K3.3: تسمية زر الصف تتبع اليوم المحدد — 30/11 ليس اليوم ولا الغد
   // فتاريخه رقماً (قرار 36).
-  expect(screen.getByRole('button', { name: 'أضف طلباً ليوم 30/11/2026' }).textContent).toContain('أضف طلباً ليوم 30/11');
+  /* القرار 77: زر + أيقوني بلا نص مرئي — الاسم الكامل في label القارئ
+     وحده (يتبع اليوم المحدد K3.3)، ولا صف أفعال مستقل في التقويم. */
+  expect(screen.getByRole('button', { name: 'أضف طلباً ليوم 30/11/2026' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'أضف طلباً ليوم 30/11/2026' }).textContent).not.toContain('أضف طلباً');
   // 29/11 فيه 1195 — التاريخ رقماً (قرار 36) وصفوفه.
   await press([...document.querySelectorAll<HTMLElement>('.mds-month-grid button')]
     .find((b) => b.textContent?.trim() === '29')!);
@@ -439,5 +442,27 @@ describe('القرار 73أ (العين الجديدة): الشهر المضغو
     expect(head.textContent).toContain('متأخرة');
     // العدد لا يتكرر: لا قيمة عدد أخرى في الشاشة خارج الرأس
     expect(document.querySelectorAll('.sim-ord-day-head__hl, .sim-ord-day-head__count').length).toBe(1);
+  });
+
+  test('القرار 77: لا صف أفعال مستقل في التقويم — زر + وسمّه الكامل وأيقونة المنتجات على سطر المبدّل', async () => {
+    await ownerOrders();
+    // (1) صف الأفعال المستقل حُذف من عرض التقويم — وجوده كسر مباشر.
+    expect(document.querySelector('.sim-screen__body[data-orders-view="calendar"] .sim-actions-row')).toBeNull();
+    // (2) زر + على سطر المبدّل باسم اليوم المحدد الكامل (K3.3) — فقدانه
+    //     أو فقد وسمه كسر مباشر. الاسم الافتراضي: اليوم 27/11/2026.
+    const plus = screen.getByRole('button', { name: /أضف طلباً ليوم 27\/11\/2026/ });
+    expect(plus.closest('.mds-period-switcher')).toBeTruthy();
+    // (3) أيقونة المنتجات على السطر نفسه باسمها.
+    const products = screen.getByRole('button', { name: 'المنتجات' });
+    expect(products.closest('.mds-period-switcher')).toBeTruthy();
+    // (4) البلطة الثالثة: التبديل إلى القائمة (ج6 كما هو).
+    expect(screen.getByRole('button', { name: /اعرض كقائمة/ }).closest('.mds-period-switcher')).toBeTruthy();
+    // (5) في القائمة يبقى صف الأفعال (R4-5: زر التبديل في نهايته) —
+    //     التبديل يظهر الصف ويزيل البلاطات عن سطر لا مبدّل فيه.
+    await switchView('list');
+    await waitFor(() => {
+      expect(document.querySelector('.sim-screen__body[data-orders-view="list"] .sim-actions-row')).toBeTruthy();
+    });
+    expect(screen.getByRole('button', { name: /أضف طلباً ليوم 27\/11\/2026/ }).closest('.mds-period-switcher')).toBeNull();
   });
 });

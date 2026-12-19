@@ -35,6 +35,7 @@ import {
   AgendaList,
   Button,
   CalendarIcon,
+  CategoryStoreIcon,
   ConfirmSheet,
   IconButton,
   MonthGrid,
@@ -489,35 +490,35 @@ export function OrdersScreen() {
         data-month-collapsed={monthCollapsed || undefined}
         {...staggerRootAttrs(stagger)}
       >
-      {/* P6.1 (والقراران 4 و5): صف الأفعال — الأول أساسي بأيقونة plus،
-          والثاني وجهة ثانوية في نهاية الصف. على الأرضية مباشرة، يتمرر
-          مع المحتوى، ويلتف عند خط 200% (الأول فوق). فعل إنشاء الطلب في
-          هذا الصف وحده (L3 بند 2) — رابط اليوم الفارغ حُذف. */}
-      <div className="sim-actions-row" role="group" aria-label="إجراءات الطلبات">
-        <Button
-          variant="primary"
-          size="sm"
-          mode="canvas"
-          leading={<PlusIcon size={20} />}
-          aria-label={addOrderAria}
-          onPress={() => dispatch({ type: 'ui/openSheet', id: 'newOrder' })}
-        >
-          {addOrderLabel}
-        </Button>
-        <Button
-          variant="secondary"
-          size="sm"
-          mode="canvas"
-          className="sim-actions-row__end"
-          onPress={() => dispatch({ type: 'ui/openSheet', id: 'products' })}
-        >
-          المنتجات
-        </Button>
-        {/* R4-5 + R2-A13 (العين الجديدة): في القائمة يجلس زر التبديل في صف
-            الأفعال نفسه في نهايته — لا صف كامل يتيم لأيقونة واحدة (في
-            التقويم يجلس في نهاية سطر المبدّل كما هو). */}
-        {view === 'list' ? switchToCalendar : null}
-      </div>
+      {/* القرار 77 (19/12/2026): في «الطلبات» صف الأفعال يُدمج في سطر
+          مبدّل الشهر — «أضف طلباً لليوم» زر + بأيقونة (aria-label بالنص
+          الكامل) و«المنتجات» أيقونة، استثناءً من جدول صفوف الأفعال لهذه
+          الشاشة. في القائمة (حيث لا مبدّل شهر) يبقى صف الأفعال كما هو
+          (R4-5 + R2-A13: زر التبديل في نهايته). */}
+      {view === 'list' ? (
+        <div className="sim-actions-row" role="group" aria-label="إجراءات الطلبات">
+          <Button
+            variant="primary"
+            size="sm"
+            mode="canvas"
+            leading={<PlusIcon size={20} />}
+            aria-label={addOrderAria}
+            onPress={() => dispatch({ type: 'ui/openSheet', id: 'newOrder' })}
+          >
+            {addOrderLabel}
+          </Button>
+          <Button
+            variant="secondary"
+            size="sm"
+            mode="canvas"
+            className="sim-actions-row__end"
+            onPress={() => dispatch({ type: 'ui/openSheet', id: 'products' })}
+          >
+            المنتجات
+          </Button>
+          {switchToCalendar}
+        </div>
+      ) : null}
       <OrdersViewFade
         activeKey={view}
         bodies={{
@@ -531,7 +532,28 @@ export function OrdersScreen() {
             weekStart={0}
             max={MAX_DMY}
             today={SIM_TODAY}
-            trailing={switchToList}
+            /* القرار 77: الفعلان على سطر المبدّل نفسه — زر + (aria-label
+               بالنص الكامل المتتبع لليوم المحدد K3.3) وأيقونة المنتجات،
+               ثم بلطة التبديل (ج6 كما هي). أهداف لمس 48 (IconButton). */
+            trailing={
+              <>
+                <IconButton
+                  variant="secondary"
+                  label={addOrderAria}
+                  onPress={() => dispatch({ type: 'ui/openSheet', id: 'newOrder' })}
+                >
+                  <PlusIcon size={20} />
+                </IconButton>
+                <IconButton
+                  variant="secondary"
+                  label="المنتجات"
+                  onPress={() => dispatch({ type: 'ui/openSheet', id: 'products' })}
+                >
+                  <CategoryStoreIcon size={20} />
+                </IconButton>
+                {switchToList}
+              </>
+            }
             onChange={(v) => setMonthStartIso(dmyToIso(v.start))}
           />
           {/* K3.3 سطر 4 + K3.1: الشبكة cellShape="plain" (خلايا بلا
