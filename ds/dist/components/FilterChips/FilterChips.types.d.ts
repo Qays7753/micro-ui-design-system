@@ -81,8 +81,14 @@ export interface FilterChipsProps {
     /**
      * `cells`† renders the ADDENDUM-B cell row instead of the scrolling
      * chips. Requires `cells`; `leading` stays for the default layout.
+     * `links`† renders the DECISION 75(و) shortcuts strip: the SAME chips
+     * in ONE row that scrolls horizontally — a scoped exception to the
+     * wrap rule (decision 65) granted for the STATELESS quick-links row
+     * alone (a hidden filter is a result the user can't see; a hidden
+     * shortcut is just a shortcut). No snap (L9: chips never snap), the
+     * next edge peeks (layout.scroll-peek-min), at most 6 links.
      */
-    layout?: 'cells';
+    layout?: 'cells' | 'links';
     /**
      * The cells (ADDENDUM-B 1أ) — required when `layout="cells"`. More
      * than 4 render 3 + «كل الفلاتر · N» (never hidden by scrolling).

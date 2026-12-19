@@ -120,9 +120,12 @@ export function MarketHomeBody({ locked = false }: { locked?: boolean }) {
           يراها بعد التصفح — القرار 73ب). */}
       {sellerActionsLast ? null : sellerActions}
 
-      {/* ب3: الفلاتر السريعة — روابط إلى M-04 (أو M-08 للموقع أولاً). */}
+      {/* ب3 ثم 75و: الفلاتر السريعة — روابط اختصار بلا حالة إلى M-04 (أو
+          M-08 للموقع أولاً)، شريط واحد يتمرر بطرف ظاهر لطرف الرقاقة
+          التالية (استثناء 75و من التفاف 65 لصف الاختصارات وحده). */}
       <div className="sim-market-quick" data-market-quick="">
         <FilterChips
+          layout="links"
           leading={quickFilters}
           value={[]}
           onChange={(next) => {

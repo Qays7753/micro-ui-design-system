@@ -12416,6 +12416,8 @@ function nr({
       }
     );
   }
+  if (s === "links" && e.length > 6)
+    throw new Error('FilterChips: layout="links" is for up to 6 quick links (decision 75و).');
   const N = (x) => {
     const v = n.includes(x) ? n.filter((A) => A !== x) : [...n, x];
     a(v);
@@ -12426,7 +12428,7 @@ function nr({
       ref: k,
       id: g,
       style: p,
-      className: ["mds-filter-chips", b].filter(Boolean).join(" "),
+      className: ["mds-filter-chips", s === "links" ? "mds-filter-chips--links" : "", b].filter(Boolean).join(" "),
       role: "group",
       "aria-label": i,
       "data-ds-check": "filter-chips",

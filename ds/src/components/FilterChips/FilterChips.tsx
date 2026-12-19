@@ -62,6 +62,7 @@
  *   (owner decision ب1).
  */
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type { CSSProperties, Ref } from 'react';
 import { usePress } from '../../lib/use-press';
 import { SelectedIcon, ExpandIcon } from '../../icons';
 import { tokens } from '../../tokens/tokens';
@@ -115,6 +116,12 @@ export function FilterChips({
       />
     );
   }
+  // القرار 75(و): شريط الاختصارات — روابط بلا حالة، حتى 6 فقط (ما
+  // منحه المالك لصف الاختصارات وحده؛ أكثر من ذلك يبقى صف الفلاتر
+  // الملتف كقرار 65).
+  if (layout === 'links' && leading.length > 6) {
+    throw new Error('FilterChips: layout="links" is for up to 6 quick links (decision 75و).');
+  }
   const toggle = (chipValue: string) => {
     const next = value.includes(chipValue)
       ? value.filter((v) => v !== chipValue)
@@ -122,12 +129,141 @@ export function FilterChips({
     onChange(next);
   };
 
+  if (layout === 'links') {
+    return (
+      <LinksStrip
+        ref={ref}
+        leading={leading}
+        value={value}
+        disabled={disabled}
+        label={label}
+        toggle={toggle}
+        className={className}
+        id={id}
+        style={style}
+        rest={rest}
+      />
+    );
+  }
+
   return (
     <div
       ref={ref}
       id={id}
       style={style}
       className={['mds-filter-chips', className].filter(Boolean).join(' ')}
+      role="group"
+      aria-label={label}
+      data-ds-check="filter-chips"
+      {...rest}
+    >
+      {leading.map((chip) => (
+        <Chip
+          key={chip.value}
+          chip={chip}
+          selected={value.includes(chip.value)}
+          disabled={disabled || chip.disabled === true}
+          onToggle={toggle}
+        />
+      ))}
+    </div>
+  );
+}
+
+/** شريط الاختصارات (75و): الرقاقات نفسها في صف واحد يتمرر — بضمان
+ *  الطرف الظاهر: إن كان القطع الطبيعي عند حافة الشريط أقل من
+ *  layout.scroll-peek-min يزحزح الشريط تمريره بمقدار الناقص فقط،
+ *  والرقاقة الأولى تستوعب الزحزحة في حشوتها الافتتاحية
+ *  (`--peek-lead`: chip-padding + scroll-peek-min) فلا يُقصّ نصها أبداً —
+ *  الحشوة الظاهرة تبقى ≥ حشوة الرقاقة نفسها. القياس بعد التخطيط
+ *  وعند كل تغيير مقاس (ResizeObserver) وبعد تحميل الخطوط، والتنفيذ
+ *  غائب في بيئات بلا تخطيط (jsdom: scrollWidth = 0 فلا شيء يُزحزح). */
+function LinksStrip({
+  leading,
+  value,
+  disabled,
+  label,
+  toggle,
+  className,
+  id,
+  style,
+  rest,
+  ref,
+}: {
+  leading: readonly ChipOption[];
+  value: readonly string[];
+  disabled?: boolean;
+  label: string;
+  toggle: (v: string) => void;
+  className?: string;
+  id?: string;
+  style?: CSSProperties;
+  rest: Record<string, unknown>;
+  ref?: Ref<HTMLDivElement>;
+}) {
+  const rowRef = useRef<HTMLDivElement>(null);
+  const setRefs = (el: HTMLDivElement | null) => {
+    rowRef.current = el;
+    if (typeof ref === 'function') ref(el);
+    else if (ref && typeof ref === 'object') ref.current = el;
+  };
+
+  const guaranteePeek = () => {
+    const row = rowRef.current;
+    if (!row) return;
+    const peek = tokens.layout['scroll-peek-min'];
+    const gap = tokens.layout['chip-gap'];
+    const first = row.querySelector<HTMLElement>(':scope > .mds-filter-chip');
+    if (!first || row.scrollWidth <= row.clientWidth + 1) {
+      if (first) first.classList.remove('mds-filter-chip--peek-lead');
+      row.scrollLeft = 0;
+      return;
+    }
+    // حجز سعة الزحزحة أولاً (الحشوة الافتتاحية للرقاقة الأولى: peek+gap
+    // — الحد الأقصى الممكن حسابياً 24+4) ثم القياس على التخطيط الجديد.
+    first.classList.add('mds-filter-chip--peek-lead');
+    const r = row.getBoundingClientRect();
+    const rtl = getComputedStyle(row).direction === 'rtl';
+    const rects = [...row.querySelectorAll<HTMLElement>(':scope > .mds-filter-chip')]
+      .map((c) => c.getBoundingClientRect());
+    // الرقاقة العابرة: ما ينطبق على حافة الفيض من الصف — واحدة على الأكثر
+    // (المتتالية التي بعدها خارجاً بالكلية). إن وجدت فزحزحتها الناقص إلى
+    // peek، وإلا فآخر رقاقة داخلية بالكامل تعبر هي (24 + بعدها عن الحافة).
+    const cross = rects.filter((ri) => (rtl ? ri.left < r.left - 1 && ri.right > r.left
+                                           : ri.right > r.right + 1 && ri.left < r.right))[0];
+    let nudge: number;
+    if (cross) {
+      const visible = rtl ? cross.right - r.left : r.right - cross.left;
+      nudge = Math.max(0, peek - visible);
+    } else {
+      const inside = rects.filter((ri) => (rtl ? ri.left >= r.left && ri.right <= r.right
+                                               : ri.left >= r.left && ri.right <= r.right));
+      const last = inside[inside.length - 1];
+      const s = last ? (rtl ? last.left - r.left : r.right - last.right) : 0;
+      nudge = peek + s;
+    }
+    // سعة الحشوة الافتتاحية = peek + gap (32): الحد الأقصى الممكن 28.
+    nudge = Math.min(nudge, peek + gap);
+    row.scrollLeft = (rtl ? -1 : 1) * nudge;
+  };
+
+  useLayoutEffect(guaranteePeek, [leading, value]);
+  useEffect(() => {
+    const row = rowRef.current;
+    if (!row || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => requestAnimationFrame(guaranteePeek));
+    ro.observe(row);
+    const fonts = (document as Document & { fonts?: { ready: Promise<unknown> } }).fonts;
+    if (fonts) void fonts.ready.then(() => guaranteePeek());
+    return () => ro.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={setRefs}
+      id={id}
+      style={style}
+      className={['mds-filter-chips', 'mds-filter-chips--links', className].filter(Boolean).join(' ')}
       role="group"
       aria-label={label}
       data-ds-check="filter-chips"
@@ -205,7 +341,7 @@ type CellsRowProps = {
   onCellOpen?: (cell: FilterCell) => void;
   className?: string;
   id?: string;
-  style?: React.CSSProperties;
+  style?: CSSProperties;
   rest: Record<string, unknown>;
 };
 

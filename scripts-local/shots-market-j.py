@@ -78,6 +78,17 @@ def main():
                     page.locator('.mds-quick-actions-grid--rows-2').first.scroll_into_view_if_needed()
                     time.sleep(0.6)
                     shot(page, f"j-he5-categories-f{font}-390")
+            if which == "he1":
+                for font in (100, 200):
+                    # المالك ← تبويب السوق ← شريط الفلاتر السريعة (75و)
+                    fresh(page, url, font)
+                    page.locator('[data-sim-role-screen] .mds-object-row:has-text("ورشة")').first.tap()
+                    time.sleep(1.6)
+                    page.locator('.mds-tab-bar .mds-tab:has-text("السوق")').first.tap()
+                    time.sleep(1.4)
+                    page.locator('.mds-filter-chips--links').first.scroll_into_view_if_needed()
+                    time.sleep(0.6)
+                    shot(page, f"j-he1-quicklinks-f{font}-390")
         print("done")
     finally:
         server.stop()
