@@ -348,11 +348,11 @@ describe('Tile boxes-grid contracts (البند 152 — 75ج أ.1)', () => {
 });
 
 describe('Tile 79(أ)/ف8 — height by content, logical corners only (MICRO-POLISH-R2-1.0 §1)', () => {
-  it('height="content" drops the fixed 152 floor — the height follows the content', () => {
+  it('contentHeight drops the fixed 152 floor — the height follows the content', () => {
     const { container } = render(
       <div className="mds-tile-grid">
-        <Tile {...base()} height="content" />
-        <Tile {...base()} height="content" />
+        <Tile {...base()} contentHeight />
+        <Tile {...base()} contentHeight />
       </div>,
     );
     const tiles = [...container.querySelectorAll('.mds-tile')];

@@ -1577,7 +1577,7 @@ export declare const arBase: {
         readonly text: "منذ {n} شهراً";
     };
     readonly 'lab.money79zTitle': {
-        readonly kind: "badge";
+        readonly kind: "title";
         readonly text: "79ز: الشكل الواحد";
     };
     readonly 'lab.money79zSep': {
@@ -1586,7 +1586,19 @@ export declare const arBase: {
     };
     readonly 'lab.tileContentHeight': {
         readonly kind: "title";
-        readonly text: "79أ/ف8: ارتفاع المحتوى — بلا أرضية 152 ومربعا الصف بارتفاع الأطول";
+        readonly text: "ارتفاع المحتوى 79أ";
+    };
+    readonly 'lab.chipsKinds': {
+        readonly kind: "title";
+        readonly text: "الأنواع الثلاثة ف12";
+    };
+    readonly 'lab.filtersCounter': {
+        readonly kind: "button";
+        readonly text: "الفلاتر";
+    };
+    readonly 'lab.chipsOneLine': {
+        readonly kind: "title";
+        readonly text: "سطر واحد ف20";
     };
     readonly 'lab.tileAtCustomers': {
         readonly kind: "caption";
@@ -2990,19 +3002,19 @@ export declare const arBase: {
     };
     readonly 'monthGrid.collapseP0': {
         readonly kind: "badge";
-        readonly text: "طيّ متتبع — التقدّم 0: الشهر مفتوح";
+        readonly text: "تقدّم 0";
     };
     readonly 'monthGrid.collapsePHalf': {
         readonly kind: "badge";
-        readonly text: "طيّ متتبع — التقدّم 0.5: نصف مطوي";
+        readonly text: "تقدّم ½";
     };
     readonly 'monthGrid.collapseP1': {
         readonly kind: "badge";
-        readonly text: "طيّ متتبع — التقدّم 1: شريط الأسبوع";
+        readonly text: "تقدّم 1";
     };
     readonly 'monthGrid.collapseSweep': {
         readonly kind: "badge";
-        readonly text: "طيّ متتبع — اكتسح التقدّم بإصبعك";
+        readonly text: "اكتساح حي";
     };
     readonly 'state.monthTitle': {
         readonly kind: "badge";
@@ -4211,10 +4223,6 @@ export declare const arBase: {
     readonly 'search.emptyHint': {
         readonly kind: "help";
         readonly text: "جرّب كلمة أقصر أو تحقق من الإملاء.";
-    };
-    readonly 'search.idleHint': {
-        readonly kind: "help";
-        readonly text: "اكتب للبحث في {screen} — تظهر النتائج هنا مع الكتابة.";
     };
     readonly 'search.error': {
         readonly kind: "error";
@@ -8035,7 +8043,7 @@ export declare const ar: {
         readonly text: "منذ {n} شهراً";
     };
     'lab.money79zTitle': {
-        readonly kind: "badge";
+        readonly kind: "title";
         readonly text: "79ز: الشكل الواحد";
     };
     'lab.money79zSep': {
@@ -8044,7 +8052,19 @@ export declare const ar: {
     };
     'lab.tileContentHeight': {
         readonly kind: "title";
-        readonly text: "79أ/ف8: ارتفاع المحتوى — بلا أرضية 152 ومربعا الصف بارتفاع الأطول";
+        readonly text: "ارتفاع المحتوى 79أ";
+    };
+    'lab.chipsKinds': {
+        readonly kind: "title";
+        readonly text: "الأنواع الثلاثة ف12";
+    };
+    'lab.filtersCounter': {
+        readonly kind: "button";
+        readonly text: "الفلاتر";
+    };
+    'lab.chipsOneLine': {
+        readonly kind: "title";
+        readonly text: "سطر واحد ف20";
     };
     'lab.tileAtCustomers': {
         readonly kind: "caption";
@@ -9364,19 +9384,19 @@ export declare const ar: {
     };
     'monthGrid.collapseP0': {
         readonly kind: "badge";
-        readonly text: "طيّ متتبع — التقدّم 0: الشهر مفتوح";
+        readonly text: "تقدّم 0";
     };
     'monthGrid.collapsePHalf': {
         readonly kind: "badge";
-        readonly text: "طيّ متتبع — التقدّم 0.5: نصف مطوي";
+        readonly text: "تقدّم ½";
     };
     'monthGrid.collapseP1': {
         readonly kind: "badge";
-        readonly text: "طيّ متتبع — التقدّم 1: شريط الأسبوع";
+        readonly text: "تقدّم 1";
     };
     'monthGrid.collapseSweep': {
         readonly kind: "badge";
-        readonly text: "طيّ متتبع — اكتسح التقدّم بإصبعك";
+        readonly text: "اكتساح حي";
     };
     'state.monthTitle': {
         readonly kind: "badge";
@@ -10577,10 +10597,6 @@ export declare const ar: {
     'search.emptyHint': {
         readonly kind: "help";
         readonly text: "جرّب كلمة أقصر أو تحقق من الإملاء.";
-    };
-    'search.idleHint': {
-        readonly kind: "help";
-        readonly text: "اكتب للبحث في {screen} — تظهر النتائج هنا مع الكتابة.";
     };
     'search.error': {
         readonly kind: "error";
