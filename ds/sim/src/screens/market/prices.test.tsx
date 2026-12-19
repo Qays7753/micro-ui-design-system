@@ -151,4 +151,31 @@ describe('R4-49 — أنبوب سعر السوق: الفلس لم يعد يصل 
     // عمق حقيقي عند المالك — سهم الرجوع ظاهر فلا انحشار.
     expect(document.querySelector('[aria-label="رجوع إلى السوق"]')).toBeTruthy();
   });
+
+  test('طابور المراجع (بذرة market.ts بالفلس): الفلس عبر moneyText وحدها — 1500 فلس «1.500 د»، وصفر الفلوس بلا «.000»', async () => {
+    // البذرة القديمة state.listings بالفلس (ع1 طحين 22000 = 22 ديناراً).
+    // الخلل الذي رآه المالك («170.000,000») عائد لفلس يصل Money خاماً:
+    // formatMoney يقرأ القيمة ديناراً فيضربها ألفاً («22,000.000 د»)،
+    // أو لقسمة يدوية /1000 خارج نظام المال. الاختبار يكسر بالحالتين:
+    // (1) عودة القسمة اليدوية «22» نصاً خاماً — تُرفض لأن moneyText
+    //     وحدها هي الطريق (R4-49: لا قسمة يدوية)؛
+    // (2) تمرير الرقم الفلسي إلى Money — «22,000» المتضخم مرفوض.
+    cleanup();
+    renderApp();
+    await press(screen.getByText('مراجعة المنصة'));
+    await waitFor(() => {
+      expect(document.querySelector('[data-sim-screen-body="review"]')).toBeTruthy();
+    });
+    // ع3 «خبز صاج طازج» 1500 فلس — سطر الطابور يعرض «1.500 د» عبر
+    // moneyText (قرار 25: لا تقريب — ثلاث خانات للفلوس، وبلا خانات
+    // حين صفر: ع1 طحين 22000 فلس يعرض «22 د» بلا «.000»).
+    const rows = [...document.querySelectorAll('.mds-review-queue-item, .mds-object-row')];
+    const row = rows.find((r) => r.textContent?.includes('خبز صاج طازج'));
+    expect(row).toBeTruthy();
+    expect(row!.textContent).toContain('1.500 د');
+    expect(row!.textContent).not.toContain('1,500.000');
+    // المتضخم القديم (فلس خام إلى Money) والقيمة النصية الخام بلا نقطة:
+    expect(row!.textContent).not.toContain('1,500');
+    expect(row!.textContent).not.toContain('1,500.000');
+  });
 });
