@@ -1115,6 +1115,9 @@ export const arBase = {
   'ask.stateLabeled': { kind: 'badge', text: 'بلاطة بتسمية' },
   'ask.foldAfterOpen': { kind: 'button', text: 'أوقف التسمية' },
   'ask.showLabelAgain': { kind: 'button', text: 'أعد التسمية' },
+  /* القرار 74(هـ): أفعال الجواب — «انسخ» تحت آخر جواب مكتمل وحده. */
+  'ask.actions': { kind: 'title', text: 'أفعال الجواب' },
+  'ask.copyAnswer': { kind: 'button', text: 'انسخ' },
   'ask.stateInvite': { kind: 'badge', text: 'الدعوة (ح41)' },
   'ask.armInvite': { kind: 'button', text: 'سلّح الدعوة' },
   'ask.inviteTip': { kind: 'sentence', text: 'اسأل مايكرو' },
@@ -1200,9 +1203,19 @@ export const arBase = {
   'search.searching': { kind: 'help', text: 'جارٍ البحث…' },
   'search.empty': { kind: 'empty', text: 'لا نتائج لـ«{query}» في {screen}.' },
   'search.emptyHint': { kind: 'help', text: 'جرّب كلمة أقصر أو تحقق من الإملاء.' },
+  /* R4-3 (العين الجديدة): the first open with nothing to show — a light
+     guidance line instead of a wordless dark scrim (one line, the field's
+     own placeholder tone). */
+  'search.idleHint': { kind: 'help', text: 'اكتب للبحث في {screen} — تظهر النتائج هنا مع الكتابة.' },
   'search.error': { kind: 'error', text: 'تعذّر البحث.' },
   'search.applied': { kind: 'badge', text: 'بحث: {query}' },
   'search.resultsCount': { kind: 'screen-reader', text: '{count} نتائج في {screen}' },
+  /* R2-S5 (العين الجديدة): the recents block's own section header — the
+     rows floated nameless under the bar (a «سلمى» row read as a result,
+     not a record), and the row's own remove names WHAT it removes (the
+     old label «امسح البحث» is the field's action, not the row's). */
+  'search.recentTitle': { kind: 'title', text: 'عمليات البحث الأخيرة' },
+  'sr.removeRecent': { kind: 'screen-reader', text: 'إزالة «{text}» من عمليات البحث الأخيرة' },
   'search.in': { kind: 'placeholder', text: 'ابحث في {area}' },
   'lab.h.searchField': { kind: 'title', text: 'بحث داخل قسم' },
   'lab.h.textArea': { kind: 'title', text: 'نص متعدد الأسطر' },

@@ -19,7 +19,7 @@
  *   هي الحكم. والزائر استثناء القرار 40: بحثه SearchField في المحتوى
  *   تحت GuestShell (يبقى في MarketBody)، لا مربع له أصلاً.
  */
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { Button, ObjectRow } from '@micro/ds';
 import { useSim, useSimDispatch } from '../state/store';
 import type { SimAction, SimState } from '../state/types';
@@ -580,16 +580,31 @@ export function useBarSearch(getItems: (state: SimState) => BarSearchItem[] | nu
   const [draft, setDraft] = useState('');
   const [recents, setRecents] = useState<string[]>(() => loadRecentSearches(screen));
 
-  // مغادرة الشاشة: قائمة جديدة (لكل شاشة سجلّها) ومسح المسودة.
-  useEffect(() => {
+  // مغادرة الشاشة: قائمة جديدة (لكل شاشة سجلّها) ومسح المسودة — بالنمط
+  // الرسمي «إعداد الحالة أثناء الرسم عند تغيّر المدخل» (react.dev:
+  // You Might Not Need an Effect) لا بأثر داخل useEffect: مقارنة الشاشة
+  // السابقة ثم الضبط في الرسم نفسه — بلا أثر جانبي غير مسموح وبلا
+  // إعادة رسم متسلسلة (React يتخلص من الرسم الحالي ويعيد فوراً).
+  const [prevScreen, setPrevScreen] = useState(screen);
+  if (prevScreen !== screen) {
+    setPrevScreen(screen);
     setDraft('');
     setRecents(loadRecentSearches(screen));
-  }, [screen]);
+  }
+
+  // الجزء 1أ (تدقيق R2): المطابقة بخطاف مذكّر — كانت تُحسب في كل رسم
+  // (matches.filter حي)، فكل رسم للمضيف (المخزن المشترك يرسم
+  // ContextBarShell مع كل تغيير حالة في الشاشة) يعيد الترشيح كاملاً.
+  // الخطاف هنا قبل أي return كي يبقى ترتيب الخطافات ثابتًا بين
+  // الشاشات (ببحثها وبلا بحثها) — React تشترط ذلك.
+  const q = useMemo(() => draft.trim(), [draft]);
+  const matches = useMemo(
+    () => (items && q ? items.filter((it) => it.text.includes(q)) : []),
+    [q, items],
+  );
 
   if (items === null) return null;
 
-  const q = draft.trim();
-  const matches = q ? items.filter((it) => it.text.includes(q)) : [];
   const commit = (text: string) => {
     const clean = text.trim();
     if (!clean) return;

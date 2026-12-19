@@ -133,10 +133,20 @@ export function OrderRow({
       ref={ref}
       id={id}
       style={style}
-      className={['mds-order-row', isPressed ? 'mds-order-row--pressed' : '', className]
+      className={[
+        'mds-order-row',
+        /* القرار 75(أ): the cover lead (64 EntityMark, MARKET 2.1.9 B3)
+           rides its own class so the list divider's lead can follow it
+           in CSS; the bare text-start row stays the default. */
+        leading ? 'mds-order-row--cover' : '',
+        isPressed ? 'mds-order-row--pressed' : '',
+        className,
+      ]
         .filter(Boolean)
         .join(' ')}
       data-ds-check="order-row"
+      /* القرار 75(أ): the list-row marker for the Surface list hairline. */
+      data-ds-row=""
       {...rest}
     >
       {attention ? (

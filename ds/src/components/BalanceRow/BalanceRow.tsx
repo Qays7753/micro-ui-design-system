@@ -65,6 +65,8 @@ export function BalanceRow({
           .filter(Boolean)
           .join(' ')}
         data-ds-check="balance-row"
+        /* القرار 75(أ): the list-row marker for the Surface list hairline. */
+        data-ds-row=""
         {...rest}
         {...pressProps}
       >
@@ -89,6 +91,8 @@ export function BalanceRow({
         .filter(Boolean)
         .join(' ')}
       data-ds-check="balance-row"
+      /* القرار 75(أ): the list-row marker for the Surface list hairline. */
+      data-ds-row=""
       {...rest}
       {...pressProps}
     >
@@ -96,7 +100,11 @@ export function BalanceRow({
           72 row-with-mark anatomy; NO mark stays the default (C5). */}
       {layout === 'row' && mark !== undefined ? <EntityMark value={mark} /> : null}
       <span className="mds-balance-row-text">
-        <span className="mds-balance-row-name mds-type-body-strong">{label}</span>
+        {/* #139 (مراجعة الهاتف): الرباعية المشتركة mds-truncate (مالكها
+            واحد في base.css — انضباط ds-dup) تحمل «…» مع القص، كما في
+            توأم LedgerRow — قبلها كان القص صلباً بلا نقاط (43 خلية
+            مقيسة). */}
+        <span className="mds-balance-row-name mds-type-body-strong mds-truncate">{label}</span>
         <span className="mds-balance-row-caption mds-type-caption">
           {caption}
           {/* C2.4 (#104/5، الفحص 9): الفاصل ملحم بما قبله وبما بعده —

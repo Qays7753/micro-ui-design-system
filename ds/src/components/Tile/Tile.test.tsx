@@ -1,4 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { ar, getMoneyTexts,} from '../../i18n/ar';
 import { AmountVisibilityProvider } from '../../lib/amount-visibility';
@@ -147,5 +149,40 @@ describe('Tile (BRIEF 23.9)', () => {
     expect((header.textContent ?? '').includes(LABEL)).toBe(true);
     // the app keeps the icon at the 20 cap from size.icon (rule 27)
     expect(icon.querySelector('svg')).not.toBeNull();
+  });
+});
+
+describe('Tile fund-balance option (القرار 75ج)', () => {
+  it('valueVariant="amount-row" rides the Money line quartet class (16/24/600)', () => {
+    const { container } = render(
+      <Tile label="درج الكاش" value={<Money value={412500} />} valueVariant="amount-row" />,
+    );
+    const value = container.querySelector('.mds-tile-value');
+    expect(value?.classList.contains('mds-tile-value--amount-row')).toBe(true);
+    // The Money node renders its own line inside the slot.
+    expect(value?.querySelector('.mds-money-visual') ?? value?.textContent).toBeTruthy();
+  });
+
+  it('valueTone="problem" paints the negative balance text with NO background', () => {
+    const { container } = render(
+      <Tile label="المحفظة" value={<Money value={-27000} />} valueVariant="amount-row" valueTone="problem" />,
+    );
+    const value = container.querySelector('.mds-tile-value');
+    expect(value?.classList.contains('mds-tile-value--problem')).toBe(true);
+    expect(container.querySelector('.mds-tile-value--problem')?.getAttribute('style')).toBeNull();
+    const css = readFileSync(join(__dirname, 'Tile.css'), 'utf8');
+    const tone = css.match(/\.mds-tile-value--problem \{[^}]*\}/s)?.[0] ?? '';
+    expect(tone).toContain('color: var(--mds-color-status-problem-fg)');
+    expect(tone).not.toContain('background');
+    const variant = css.match(/\.mds-tile-value--amount-row \{[^}]*\}/s)?.[0] ?? '';
+    expect(variant).toContain('font-size: var(--mds-type-amount-row-size)');
+    expect(variant).toContain('font-weight: var(--mds-type-amount-row-weight)');
+  });
+
+  it('the default tile stays untouched (no variant classes)', () => {
+    const { container } = render(<Tile {...base()} />);
+    const value = container.querySelector('.mds-tile-value');
+    expect(value?.classList.contains('mds-tile-value--amount-row')).toBe(false);
+    expect(value?.classList.contains('mds-tile-value--problem')).toBe(false);
   });
 });

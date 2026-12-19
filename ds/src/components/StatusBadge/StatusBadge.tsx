@@ -8,9 +8,14 @@
  * - Colors are the status pairs of 5.2: light bg + dark fg, no border and no
  *   colored dot (23.6).
  * - The word defaults to the copy dictionary for the tone; no Arabic text in
- *   this file (BRIEF 16.20, 24).
+ *   this file (BRIEF 16.20, 24). R2-D1 (العين الجديدة): a badge shows
+ *   its REAL text — hosts passing plain-string `children` instead of
+ *   `label` (seven market spots measured «محايد» on M-09) now read the
+ *   same as `label`; the tone word stays the LAST resort, never a
+ *   replacement for passed text.
  * - A tone change replays the quick cross-fade of 23.14 (content remount).
  */
+import { Children, isValidElement } from 'react';
 import type { ReactNode } from 'react';
 import { t } from '../../i18n/ar';
 import type { ArKey } from '../../i18n/ar';
@@ -55,16 +60,48 @@ export function StatusBadge({
   id,
   style,
   ref,
+  children,
   ...rest
 }: StatusBadgeProps) {
   // MANAGE §3.7 (ن-خ23): a passed icon rides INSTEAD of the tone's own —
   // for every tone alike (criterion 1). The neutral tone draws its own
   // Minus by default like the rest since the owner decision 2026-12-13.
   const ToneIcon = TONE_ICONS[tone];
-  const iconNode = icon !== undefined ? icon : ToneIcon ? <ToneIcon size={14} /> : null;
   const classes = ['mds-status-badge', `mds-status-badge--${tone}`, className]
     .filter(Boolean)
     .join(' ');
+  /* R2-D1 (العين الجديدة): the badge reads its REAL text. Before, hosts
+   * writing <StatusBadge tone="neutral">صنع في الأردن</StatusBadge> had
+   * their word silently DROPPED (explicit JSX children win over the
+   * children arriving through {...rest}, and the render never looked at
+   * them), so the badge printed the tone's dictionary word instead —
+   * measured three «— محايد» badges above the listing's title on M-09.
+   * The contract stays `label` (≤ 2 words); children now read as an
+   * implicit label: their string parts become the word, and (the mixed
+   * «متاح الآن» case) a single element child rides as the icon. Only
+   * when neither label nor children carry text does the tone's own word
+   * ride — the true default, never a replacement for passed text. */
+  let childrenText: string | undefined;
+  let childrenIcon: ReactNode;
+  if (label === undefined && children !== null && children !== undefined) {
+    const parts: Array<string> = [];
+    let elIcon: ReactNode;
+    Children.forEach(children, (child) => {
+      if (typeof child === 'string' || typeof child === 'number') {
+        const s = String(child).trim();
+        if (s) parts.push(s);
+      } else if (elIcon === undefined && isValidElement(child)) {
+        elIcon = child;
+      }
+    });
+    if (parts.length) {
+      childrenText = parts.join(' ');
+      childrenIcon = elIcon;
+    }
+  }
+  const word = label ?? childrenText ?? t(DEFAULT_LABEL_KEYS[tone]);
+  const iconNode =
+    icon !== undefined ? icon : childrenIcon !== undefined ? childrenIcon : ToneIcon ? <ToneIcon size={14} /> : null;
 
   return (
     <span ref={ref} id={id} style={style} className={classes} data-ds-check="status-badge" {...rest}>
@@ -72,7 +109,7 @@ export function StatusBadge({
           of 23.14 replays (BRIEF: تغيّر حالة الشارة — تلاشٍ متقاطع). */}
       <span className="mds-status-badge-content" key={tone}>
         {iconNode}
-        <span className="mds-status-badge-label">{label ?? t(DEFAULT_LABEL_KEYS[tone])}</span>
+        <span className="mds-status-badge-label">{word}</span>
       </span>
     </span>
   );

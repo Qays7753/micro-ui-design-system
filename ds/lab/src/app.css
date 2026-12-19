@@ -332,6 +332,16 @@
   min-height: 0;
 }
 
+/* K2.3 + القرار 74(ب) — the ask screen's own rule (height:100%,
+   max-height:none) would strip the stage's clamp and let the specimen
+   grow past it; the ask panel NEEDS the bounded stage exactly like the
+   app's bounded window (the conversation alone scrolls — the pass's
+   seat). The stage's clamp wins for every ask specimen too. */
+.lab-sheet-stage .mds-ask-panel-sheet--screen.mds-sheet .mds-sheet-panel {
+  block-size: 480px;
+  max-block-size: 480px;
+}
+
 /* Lab-only: the specimen's honest close flow (exit motion THEN remount)
    is compressed — the remount is immediate on dismiss, so the next
    press scan never races a mid-flight enter transition. The component's
@@ -1262,9 +1272,12 @@ button.lab-pending:disabled {
 /* A9 (السوق 2.1.1): the market grid — two columns at tile-gap 12
    (the spec's own geometry: 158-wide cards on 360, 138 on 320). The
    200% collapse reads the GRID's container: two cards that just fit
-   are 2×(6em+24)+12 — under that the grid is one column and the cards
-   answer with their horizontal shape (their own query). The em tracks
-   the inherited font, so the two decisions always agree. */
+   are 2×(6em+24)+12 — under that the grid is one column and the card
+   STAYS VERTICAL at content width (القرار 72أ, 17/12/2026: بطاقة
+   الشبكة لا تنقلب أبداً — the horizontal shape is the LIST pattern
+   outside the grid, opt-in via the flip† class, which the grid never
+   passes). The em tracks the inherited font, so the grid's own
+   collapse decision keeps its exact boundary. */
 .lab-grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1517,4 +1530,28 @@ button.lab-pending:disabled {
   display: flex;
   flex-direction: column;
   gap: var(--mds-space-8);
+}
+
+/* القرار 75(أ) — the sub-header specimen INSIDE a list surface: a
+   plain non-row element between two row groups. The divider never
+   draws around it (only consecutive rows pair up), so the group's
+   first row carries no line above it. type.label in text-secondary —
+   the composition the screens' grouped lists use. */
+.lab-divider-group-label {
+  margin: 0;
+  padding-inline: var(--mds-layout-row-padding-inline);
+  padding-block: var(--mds-space-8);
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: var(--mds-type-label-weight);
+  color: var(--mds-color-text-secondary);
+}
+
+/* القرار 75(ز4) — عينة القياس العريضة: قياس القراءة (layout.ask-measure
+   328) لا يُرى على المسرح الهاتفي (320): هذه العينة تفتح المسرح لعرض
+   الحاوية كله، فتُقاس الرسائل محدودة عند 328 على عرض التابلت (744)
+   بينما يعتم عمودها الطبيعي على الهاتف. */
+.lab-sheet-stage--wide {
+  max-width: none;
 }

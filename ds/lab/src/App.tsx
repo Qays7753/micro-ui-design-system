@@ -198,7 +198,7 @@ function ContextBarSearchGarden({ onMenu, onAsk }: { onMenu: () => void; onAsk: 
   return (
     <div>
       <div className="lab-row lab-row--full">
-        <span className="lab-label">مربع العنوان والبحث (K1) — مع نتائج (121: القائمة ثم اللوحة مكدستين) — النتائج {withResults ? 'معروضة' : 'مخفية'}</span>
+        <span className="lab-label">مربع العنوان والبحث (K1) — مع نتائج (121: القائمة ثم اللوحة مكدستين)، والعمليات الأخيرة برأس قسمها «عمليات البحث الأخيرة» وزر حذفها الهادئ بلا دائرة (R2-S5) — النتائج {withResults ? 'معروضة' : 'مخفية'}</span>
         <div className="lab-bar-stage" data-ds-check="context-bar-search">
           <ContextBar
             variant="main"
@@ -239,6 +239,25 @@ function ContextBarSearchGarden({ onMenu, onAsk }: { onMenu: () => void; onAsk: 
             leading={<IconButton label="رجوع" onPress={() => {}}><BackIcon /></IconButton>}
             onMore={() => {}}
             trailing={<AskButton onPress={onAsk} />}
+          />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full">
+        <span className="lab-label">أول فتح للبحث بلا سجل — سطر الإرشاد (R4-3: العين الجديدة)، والعدسة دائمة والستارة تتلاشى</span>
+        <div className="lab-bar-stage" data-ds-check="context-bar-search-idle">
+          {/* بلا recents وبلا نتائج: أول ما يُفتح يظهر سطر «اكتب للبحث…»
+              بدل شاشة معتمة صامتة — عدسة مربع الشريط دائمة (R2-S1) */}
+          <ContextBar
+            variant="main"
+            label="المالية"
+            leading={<IconButton label="القائمة" onPress={() => {}}><MenuIcon /></IconButton>}
+            search={{
+              onQueryChange: () => {},
+              onSubmit: () => {},
+              onCancel: () => {},
+            }}
+            searchState="idle"
+            trailing={<IconButton label="اسأل" onPress={() => {}}><AskSymbolIcon /></IconButton>}
           />
         </div>
       </div>
@@ -409,9 +428,10 @@ export function App() {
   const marketListings = ['طحين أبيض 50 كغ', 'خبز عربي 10 أرغفة', 'سميد ناعم 25 كغ'];
   const [askOpen, setAskOpen] = useState(false);
   const [askText, setAskText] = useState('');
-  /* The repair round, item 8: the labeled capsule's own memory (§2-2 —
-     showLabel until the first Ask open) and the invite's arm (§3) — both
-     are the APP's state, exactly as the host owns them in production. */
+  /* Decision 74(أ): the app never arms the label anymore — icon alone
+     from day one. askLabelShown stays the FOLD MOTION's own stage lever
+     (§2-3's capability specimen, its row says so), and the invite's arm
+     (§3) stays the app's state exactly as the host owns it. */
   const [askLabelShown, setAskLabelShown] = useState(true);
   const [askInviteArmed, setAskInviteArmed] = useState(false);
   /* K1.5 (A4): the tip's reason log — the host-side memory the rule
@@ -876,28 +896,16 @@ export function App() {
                   {accountUnread ? <span className="lab-bell-dot" aria-hidden="true" /> : null}
                 </IconButton>                <NotificationsButton value={notifUnread} onPress={() => setNotifOpen(true)} />
               </ContextBar>
-              {/* 81 (DIAGNOSIS): the sub bar's own account-box row — the
-                  settings screens' shape: the back IconButton and the box
-                  share the START slot, the screen's name owns the center.
-                  At 200% the slot runs under the box's 23.20 symbol-min;
-                  the box now floors at the touch minimum and ellipsizes
-                  (23.20's narrow column) so it never overflows its slot —
-                  the touch reaches the box and opens the SAME panel.
-                  probe-81-account-200 measures this row on both engines. */}
+              {/* 72ب (17/12/2026، البند 145-ب): نمط الشريط الفرعي بعد
+                  القرار — زر الرجوع وحده في خانة البداية والاسم يملأ
+                  المركز؛ لا مدخل لوحة حساب في الشريط الفرعي لأي دور
+                  (البند 81 التاريخي: كان المربع/زر القائمة هنا — سقط
+                  بالقرار؛ مدخل اللوحة عرض الشريط الرئيسي أعلاه).
+                  probe-81-account-200 التاريخي وثّق نمط المربع الذي
+                  أحالته 72ب إلى التقاعد. */}
               <ContextBar label={t('account.settingsApp')} data-ds-check="context-bar-sub-account">
                 <IconButton label={t('sr.back')} onPress={() => setToastText(t('button.back'))}>
                   <BackIcon />
-                </IconButton>
-                <IconButton
-                  variant="secondary"
-                  label="القائمة"
-                  aria-haspopup="dialog"
-                  aria-expanded={accountOpen}
-                  onPress={() => setAccountOpen(true)}
-                  data-ds-check="side-panel-entry"
-                >
-                  <MenuIcon />
-                  {accountUnread ? <span className="lab-bell-dot" aria-hidden="true" /> : null}
                 </IconButton>              </ContextBar>
               <div className="lab-account-behind">
                 <Surface>
@@ -3281,11 +3289,14 @@ export function App() {
             <span className="lab-label">{t('state.unread')}</span>
             <AskButton selected onPress={() => setAskOpen(true)} />
           </div>
-          {/* the repair round, item 8: the labeled capsule (§2-2) — the
-              app stops showLabel after the first Ask open; the fold rides
-              the transition itself (§2-3). */}
+          {/* Decision 74(أ) (18/12): the tile rides the SYMBOL ALONE from
+              day one — showLabel=false ALWAYS, the K1.5 tip alone
+              identifies it — replacing «label until the first open»
+              (MOTION-ADDENDUM 1.1 §2). The staged specimen below keeps the
+              label's fold MOTION inspectable (a library capability with
+              its own states); no host flow arms it anymore. */}
           <div className="lab-row">
-            <span className="lab-label">{t('ask.stateLabeled')}</span>
+            <span className="lab-label">{t('ask.stateLabeled')} — {t('ask.foldAfterOpen')}</span>
             <AskButton
               showLabel={askLabelShown}
               onPress={() => {

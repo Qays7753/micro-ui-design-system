@@ -76,13 +76,14 @@ describe('SA7د — the reviewer screens (§5.1)', () => {
     await enterReviewer();
     const tab = screen.getAllByRole('tab').find((b) => b.textContent?.endsWith('السائقون'))!;
     await press(tab);
-    // الدليل كاملاً بحالاته (مواصفة A-05): عمر وسائد ومهند — وفلتر الحالة
-    // خلية «الحالة ▾» في سطر النتيجة (الملحق ب) مختارة «مقبول» افتراضاً.
+    // الدليل كاملاً بحالاته (مواصفة A-05 + R4-31): عمر وسائد ومهند —
+    // والفلتر يفتح على «الكل» (عنوان «كل السائقين» يصدق من أول نظرة)،
+    // وخلية «الحالة ▾» في سطر النتيجة بلا اختيار بعد.
     expect(screen.getAllByText(/عمر الزعبي/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/سائد الحوراني/).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByRole('button', { name: 'الحالة، مقبول' })).toBeTruthy();
-    // خيار «قيد المراجعة»: مهند المتقدم في طابور A-02 ويظهر هنا بحالته.
-    await press(screen.getByRole('button', { name: 'الحالة، مقبول' }));
+    expect(screen.getByRole('button', { name: /الحالة/ })).toBeTruthy();
+    // «قيد المراجعة»: مهند المتقدم في طابور A-02 يظهر هنا بحالته.
+    await press(screen.getByRole('button', { name: /الحالة/ }));
     await press(screen.getByRole('option', { name: /قيد المراجعة/ }));
     expect(screen.getAllByText(/مهند العامري/).length).toBeGreaterThanOrEqual(1);
     // الاختيار أغلق القائمة — إعادة فتحها للمسح من أول خيار (الكل).
@@ -97,9 +98,30 @@ describe('SA7د — the reviewer screens (§5.1)', () => {
     expect(screen.getByText('أوقف السائق')).toBeTruthy();
   });
 
+  test('السائقون (A-05, البند 149): صف السائق بلا صورة لا يحمل علامة كيان — أيقونة على مربّع العلامة فتبقى المحاذاة (C5/القرار 33 + 13.37)', async () => {
+    await enterReviewer();
+    const tab = screen.getAllByRole('tab').find((b) => b.textContent?.endsWith('السائقون'))!;
+    await press(tab);
+    // مهند D-1061 بلا صورة عمدًا (DRIVERS_WITHOUT_PHOTO): صفه التشغيلي
+    // لا يحمل EntityMark — الحرف يكرر الاسم المكتوب بجانبه (C5)،
+    // والاستثناء في القرار 33 للصورة وحدها.
+    const mohandRow = screen.getByText(/مهند العامري/).closest('button')!;
+    expect(mohandRow.querySelector('.mds-entity-mark')).toBeNull();
+    // ويبدأ صفه بأيقونة ProfileIcon على مربّع عرض العلامة 44
+    // (sim-driver-lead-icon — حل الوكيل الرابع في القرار 76 ب3:
+    // الفتحة تمتد بمحتواها فتبقى نصوص الصفوف على خط واحد 13.37).
+    expect(mohandRow.querySelector('.sim-driver-lead-icon')).not.toBeNull();
+    // والسائقون ذوو الصور (عمر وسائد من DELIVERY-PHOTOS-R4) تحتفظ
+    // صفوفهم بالعلامة-الصورة المسموحة استثناءً.
+    const saedRow = screen.getByText(/سائد الحوراني/).closest('button')!;
+    expect(saedRow.querySelector('.mds-entity-mark')).not.toBeNull();
+    const omarRow = screen.getByText(/عمر الزعبي/).closest('button')!;
+    expect(omarRow.querySelector('.mds-entity-mark')).not.toBeNull();
+  });
+
   test('A-02/A-03: يزن — من «طلبات السائقين» إلى مراجعته بوثائقه وقرارها', async () => {
     await enterReviewer();
-    const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'التوصيل')!;
+    const tab = screen.getAllByRole('tab').find((b) => b.textContent?.includes('التوصيل'))!; // R4-27: الشارة تلحق عدد المهام قبل الاسم
     await press(tab);
     // A-01: صف «طلبات السائقين» يفتح A-02.
     await press(screen.getByText('طلبات السائقين'));

@@ -9,6 +9,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, test } from 'vitest';
 import { App } from '../../App';
 import { SimProvider } from '../../state/store';
+import { DATA_VERSION } from '../../state/storage';
 
 afterEach(cleanup);
 
@@ -177,7 +178,7 @@ test('D-05 (خطة 1.3): طلبان في مجموعة واحدة — صف أفع
   // المشروع «2 طلبات» بلا ضغط (الفعل في مكان واحد).
   const approveAll = screen.getAllByText('وافق على الكل').find((b) => b.closest('button'));
   expect(approveAll).toBeTruthy();
-  expect(screen.getByText('2 طلبات')).toBeTruthy();
+  expect(screen.getByText('طلبان')).toBeTruthy();
   // الضغط يفتح D-07 لمجموعة الياسمين.
   await press(approveAll!);
   expect(screen.getByText('وافق على طلبات ورشة الياسمين للخياطة')).toBeTruthy();
@@ -193,7 +194,7 @@ test('D-03/D-04 (إصلاح الأسلاك): بعد الإرسال المقدم�
     acceptMicro: true, pledge: true, status, reason: null,
   });
   // (1) قيد المراجعة: «قدّم كسائق» يفتح D-03 لا صفحة البدء.
-  window.localStorage.setItem('micro-sim:v2', JSON.stringify({ version: 2, state: { driverApply: applyOf('review') } }));
+  window.localStorage.setItem(`micro-sim:v${DATA_VERSION}`, JSON.stringify({ version: DATA_VERSION, state: { driverApply: applyOf('review') } }));
   renderApp();
   await press(screen.getByText('ورشة الياسمين للخياطة'));
   await press(screen.getByRole('button', { name: 'القائمة' }));
@@ -203,7 +204,7 @@ test('D-03/D-04 (إصلاح الأسلاك): بعد الإرسال المقدم�
   cleanup();
   window.localStorage.clear();
   // (2) القبول: نفس المدخل يفتح D-04 «مرحباً بك» برقمه ومهام أول يوم.
-  window.localStorage.setItem('micro-sim:v2', JSON.stringify({ version: 2, state: { driverApply: applyOf('accepted') } }));
+  window.localStorage.setItem(`micro-sim:v${DATA_VERSION}`, JSON.stringify({ version: DATA_VERSION, state: { driverApply: applyOf('accepted') } }));
   renderApp();
   await press(screen.getByText('ورشة الياسمين للخياطة'));
   await press(screen.getByRole('button', { name: 'القائمة' }));

@@ -21,6 +21,7 @@ import {
   BackIcon,
 } from '@micro/ds';
 import { useState } from 'react';
+import { arabicCount } from '../../lib/arabicCount';
 import { useSim, useSimDispatch } from '../../state/store';
 import { bookingNumber, driverNumber } from '../../data/bookings';
 import {
@@ -138,7 +139,7 @@ export function DriverBookingScreen() {
                   x.deliveryDate.split('T')[0] === day,
               );
               return same.length
-                ? `لديك يوم ${weekdayDateDisplay(day)} ${same.length} حجوزات.`
+                ? `لديك يوم ${weekdayDateDisplay(day)} ${arabicCount(same.length, { one: 'حجز', two: 'حجزان', few: 'حجوزات', many: 'حجزاً' })}.`
                 : `لا حجوزات لديك يوم ${weekdayDateDisplay(day)}.`;
             })()}
           </p>

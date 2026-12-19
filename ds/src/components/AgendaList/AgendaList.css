@@ -14,11 +14,20 @@
    with the count at its end, one baseline, surface background. The count
    rides inside the label's single flow span (93/check 9) — the heading
    itself stays flex (sticky, baseline) with ONE item, so its innerText is
-   the one drawn line and no flex-item boundary can start a «، » fragment. */
+   the one drawn line and no flex-item boundary can start a «، » fragment.
+   R2-S4 (العين الجديدة): the rung is layer.sticky (10) — a sticky heading
+   INSIDE the content, never the bar's own rung (layer.bars 20). The search
+   scrim (layer.scrim 30) is trapped inside the BAR's own stacking context
+   (the bar itself paints at 20), so a heading at 20 that follows the bar
+   in DOM order painted OVER the darkened screen (a floating white strip
+   cutting the scrim — measured live: «اليوم · 27/11/2026، 2» stayed white
+   above the dim). At 10 the heading rides under the bar and under the
+   scrim, and its sticky duty is untouched (the rung is about stacking
+   against siblings, not the stick itself). */
 .mds-agenda-list-heading {
   position: sticky;
   top: 0;
-  z-index: var(--mds-layer-bars);
+  z-index: var(--mds-layer-sticky);
   display: flex;
   align-items: baseline;
   padding: var(--mds-space-8) 0;

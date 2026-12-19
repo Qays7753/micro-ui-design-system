@@ -464,7 +464,7 @@ describe('Sheet size="full" (MANAGE §3.5, ن-خ20 — PLAN-MANAGE MA3.5)', () =
     expect(css).toContain('.mds-sheet-contextbar--scrolled');
   });
 
-  it('«رجوع» closes (the user own back), focus lands on the title, focus returns to the opener', async () => {
+  it('«رجوع» closes (the user own back), focus lands on the sheet CONTAINER (R2-A2 — never the titled heading), focus returns to the opener', async () => {
     const onDismiss = vi.fn();
     const opener = document.createElement('button');
     opener.textContent = 'مصروف أو شراء';
@@ -474,12 +474,14 @@ describe('Sheet size="full" (MANAGE §3.5, ن-خ20 — PLAN-MANAGE MA3.5)', () =
     const { container } = render(
       <Sheet size="full" style={{ position: 'fixed' }} label="مصروف أو شراء" onDismiss={onDismiss} />,
     );
-    // after the open (the first frame in jsdom's rAF fallback) the TITLE
-    // holds focus (§3.5-4)
+    // after the open (the first frame in jsdom's rAF fallback) the sheet's
+    // own CONTAINER holds focus (§3.5-4 + R2-A2: the titled heading never
+    // takes the landing — the touch-opened sheet painted the keyboard ring
+    // around «الإشعارات» before)
     await waitFor(() => {
-      expect(document.activeElement).toBe(
-        container.querySelector('.mds-sheet-title-full'),
-      );
+      const panel = container.querySelector('.mds-sheet-panel') as HTMLElement;
+      expect(document.activeElement).toBe(panel);
+      expect(document.activeElement?.className).not.toContain('mds-sheet-title-full');
     });
     const back = (container.querySelector('.mds-sheet-contextbar button') as HTMLElement);
     fireEvent.pointerDown(back);

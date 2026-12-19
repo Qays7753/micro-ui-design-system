@@ -42,6 +42,8 @@ export function VoiceInput({
   disabled = false,
   permissionDenied = false,
   supported = true,
+  presentation = 'bar',
+  onRecordingChange,
   className,
   id,
   style,
@@ -53,11 +55,25 @@ export function VoiceInput({
   const [heard, setHeard] = useState(true);
   const [endedNote, setEndedNote] = useState<string | undefined>(undefined);
   const field = useRef<HTMLTextAreaElement | null>(null);
-  const classes = ['mds-voice-input', disabled ? 'mds-voice-input--disabled' : '', className]
+  const classes = [
+    'mds-voice-input',
+    disabled ? 'mds-voice-input--disabled' : '',
+    presentation === 'inline' ? 'mds-voice-input--inline' : '',
+    recording ? 'mds-voice-input--recording' : '',
+    className,
+  ]
     .filter(Boolean)
     .join(' ');
   /** The polite announcements (§1.12-7). */
   const [announcement, setAnnouncement] = useState('');
+
+  /** Decision 74(هـ): every transition reports to the host — the ask
+   *  panel hides its field's placeholder while the inline cluster
+   *  takes the field's place. An idle mount reports false (harmless).
+   *  The effect keeps the report immune to stale closures. */
+  useEffect(() => {
+    onRecordingChange?.(recording);
+  }, [recording, onRecordingChange]);
 
   /** The clock: one second at a time; 60 stops by itself (§2.13, q4). */
   useEffect(() => {
@@ -105,21 +121,47 @@ export function VoiceInput({
   return (
     <div ref={ref} id={id} style={style} className={classes} data-ds-check="voice-input" {...rest}>
       {recording ? (
-        <div className="mds-voice-bar" role="status" aria-label={t('voice.recording')}>
-          <span className="mds-voice-wave" aria-hidden="true">
-            {BAR_LEVELS.map((level, index) => (
-              <span key={index} className="mds-voice-wave-bar" style={{ height: 'var(--mds-size-voice-bar-max)' }} data-level={level} />
-            ))}
-          </span>
-          <span className="mds-voice-live mds-type-body">{t('voice.recordingWord')}</span>
-          <span className={pastWarning ? 'mds-voice-clock mds-type-caption mds-voice-clock--warning' : 'mds-voice-clock mds-type-caption'}>
-            {clock}
-            {pastWarning ? ` ${t('voice.tenLeft')}` : ''}
-          </span>
-          <IconButton label={t('voice.stop')} onPress={stop}>
-            <StopIcon size={24} />
-          </IconButton>
-        </div>
+        presentation === 'inline' ? (
+          /* Decision 74(هـ): the ask panel's inline presentation — the
+           * recording visual is a FLAT cluster in the HOST's field
+           * place (the panel swaps its placeholder away): the wave,
+           * then «يسجّل», then the clock, with the trailing stop glued
+           * to the row's end. No bar floor — the host's box is the
+           * surface. */
+          <>
+            <div className="mds-voice-inline" role="status" aria-label={t('voice.recording')}>
+              <span className="mds-voice-wave" aria-hidden="true">
+                {BAR_LEVELS.map((level, index) => (
+                  <span key={index} className="mds-voice-wave-bar" style={{ height: 'var(--mds-size-voice-bar-max)' }} data-level={level} />
+                ))}
+              </span>
+              <span className="mds-voice-live mds-type-body">{t('voice.recordingWord')}</span>
+              <span className={pastWarning ? 'mds-voice-clock mds-type-caption mds-voice-clock--warning' : 'mds-voice-clock mds-type-caption'}>
+                {clock}
+                {pastWarning ? ` ${t('voice.tenLeft')}` : ''}
+              </span>
+            </div>
+            <IconButton label={t('voice.stop')} onPress={stop}>
+              <StopIcon size={24} />
+            </IconButton>
+          </>
+        ) : (
+          <div className="mds-voice-bar" role="status" aria-label={t('voice.recording')}>
+            <span className="mds-voice-wave" aria-hidden="true">
+              {BAR_LEVELS.map((level, index) => (
+                <span key={index} className="mds-voice-wave-bar" style={{ height: 'var(--mds-size-voice-bar-max)' }} data-level={level} />
+              ))}
+            </span>
+            <span className="mds-voice-live mds-type-body">{t('voice.recordingWord')}</span>
+            <span className={pastWarning ? 'mds-voice-clock mds-type-caption mds-voice-clock--warning' : 'mds-voice-clock mds-type-caption'}>
+              {clock}
+              {pastWarning ? ` ${t('voice.tenLeft')}` : ''}
+            </span>
+            <IconButton label={t('voice.stop')} onPress={stop}>
+              <StopIcon size={24} />
+            </IconButton>
+          </div>
+        )
       ) : (
         <div className="mds-voice-row">
           {supported ? (
@@ -127,7 +169,10 @@ export function VoiceInput({
               <MicIcon size={24} />
             </IconButton>
           ) : null}
-          {value !== undefined || !heard || seconds > 0 ? (
+          {/* The review row is the BAR presentation's own (§1.12) — the
+              inline host seats the transcript in ITS field (AskPanel's
+              K2.5 field reviews before send), so nothing renders here. */}
+          {presentation === 'bar' && (value !== undefined || !heard || seconds > 0) ? (
             <span className="mds-voice-review">
               <TextArea
                 label={t('voice.review')}

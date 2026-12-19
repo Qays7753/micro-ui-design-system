@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { ageWords, BalanceRow } from './BalanceRow';
@@ -80,5 +82,27 @@ describe('BalanceRow mark† (A7 — C5)', () => {
       <BalanceRow label="أبو محمد" amount={45} ageDays={3} layout="sentence" mark="سلمى الحوراني" />,
     );
     expect(container.querySelector('.mds-entity-mark')).toBeNull();
+  });
+});
+
+describe('139 (مراجعة الهاتف): the row name crops WITH the ellipsis — the shared truncate quartet', () => {
+  it('the name carries the shared mds-truncate class (the quartet\'s one owner lives in base.css)', () => {
+    const { container } = render(
+      <BalanceRow label="خالد الزعبي — مستحق طويل جداً للاختبار" amount={12.5} onPress={() => {}} />,
+    );
+    const name = container.querySelector('.mds-balance-row-name') as HTMLElement;
+    expect(name.classList.contains('mds-truncate')).toBe(true);
+    // and the shared quartet is the mds-truncate rule in base.css with the
+    // ellipsis — never a bespoke local crop block (ds-dup: one owner).
+    const baseCss = readFileSync(join(__dirname, '../../base.css'), 'utf8');
+    expect(baseCss).toMatch(/\.mds-truncate\s*\{[^}]*text-overflow:\s*ellipsis/s);
+  });
+
+  it('the local rule keeps ONLY place and ink — the crop trio moved to the shared owner', () => {
+    const css = readFileSync(join(__dirname, 'BalanceRow.css'), 'utf8');
+    const rule = css.match(/\.mds-balance-row-name\s*\{[^}]*\}/)?.[0] ?? '';
+    expect(rule).not.toContain('white-space');
+    expect(rule).not.toContain('overflow:');
+    expect(rule).not.toContain('text-overflow');
   });
 });

@@ -199,14 +199,17 @@ describe('AskPanel A6 (K2.1 + K2.5)', () => {
     expect(container.querySelector('.mds-ask-panel-sheet--screen')).not.toBeNull();
   });
 
-  it('the box css: surface floor, field hairline, radius.xl, no shadow', () => {
+  it('the box css: surface floor, field hairline, radius.xl, FLOATING (75ز5 elevation.float)', () => {
     const css = readFileSync(join(__dirname, 'AskPanel.css'), 'utf8');
     expect(css).toContain('.mds-ask-panel-box {');
     const box = css.match(/\.mds-ask-panel-box \{[^}]*\}/s)?.[0] ?? '';
     expect(box).toContain('background-color: var(--mds-color-surface)');
     expect(box).toContain('border: var(--mds-border-field) solid var(--mds-color-surface-edge)');
     expect(box).toContain('border-radius: var(--mds-radius-xl)');
-    expect(box).not.toContain('box-shadow');
+    /* القرار 75(ز5): the box FLOATS — elevation.float over the
+       conversation that passes under it (K2.5's «no shadow» stepped
+       aside for the decision's own letter). */
+    expect(box).toContain('box-shadow: var(--mds-elevation-float)');
     // send/stop: the terracotta fill with an on-anchor icon (Decision 17)
     expect(css).toContain('background-color: var(--mds-color-brand-signal-text)');
     expect(css).toContain('color: var(--mds-color-on-anchor)');
@@ -350,5 +353,206 @@ describe('AskPanel 117 (K2.1/K2.2 — the header symbol and its motions)', () =>
     // the think STEP keyframes stay in AskThinking.css — one copy only
     expect(css).not.toContain('@keyframes mds-ask-thinking-step');
     expect(css).not.toContain('@keyframes mds-ask-thinking-dim');
+  });
+});
+
+describe('R4-9 (العين الجديدة): المحادثة الفارغة موزعة — الترحيب في موضع القراءة لا لاصقاً بالقاع', () => {
+  it('empty=true rides the distributing modifier; without it the conversation keeps K2.3\'s bottom glue', () => {
+    const { container } = render(
+      <AskPanel label="المالية · مالك" empty onDismiss={() => {}}>
+        <div>كيف أساعدك اليوم؟</div>
+      </AskPanel>,
+    );
+    const conversation = container.querySelector('.mds-ask-panel-conversation') as HTMLElement;
+    expect(conversation.className).toContain('mds-ask-panel-conversation--empty');
+    const filled = render(
+      <AskPanel label="المالية · مالك" onDismiss={() => {}}>
+        <div>سؤال سابق</div>
+      </AskPanel>,
+    );
+    const plain = filled.container.querySelector('.mds-ask-panel-conversation') as HTMLElement;
+    expect(plain.className).not.toContain('mds-ask-panel-conversation--empty');
+  });
+
+  it('the CSS contract: the empty state centers by auto margins (the overflow-safe center), the base keeps the SAFE bottom glue (74ب: flex-start the moment it overflows)', () => {
+    const css = readFileSync(join(__dirname, 'AskPanel.css'), 'utf8');
+    expect(css).toMatch(/\.mds-ask-panel-conversation\s*\{[^}]*justify-content:\s*safe flex-end/s);
+    expect(css).toMatch(/\.mds-ask-panel-conversation--empty\s*\{[^}]*justify-content:\s*flex-start/s);
+    expect(css).toMatch(/\.mds-ask-panel-conversation--empty > :first-child\s*\{[^}]*margin-block-start:\s*auto/s);
+    expect(css).toMatch(/\.mds-ask-panel-conversation--empty > :last-child\s*\{[^}]*margin-block-end:\s*auto/s);
+  });
+
+  it('القرار 74 (د) — the turn rhythm from the tokens: 24 above every question (layout.ask-turn-gap), 16 under it to its answer, 12 inside the answer body; the container gap is zero so wrapped and flat turns measure the same; no time rides any message', () => {
+    const css = readFileSync(join(__dirname, 'AskPanel.css'), 'utf8');
+    expect(css).toMatch(/\.mds-ask-panel-conversation\s*\{[^}]*gap:\s*0/s);
+    expect(css).toMatch(
+      /\.mds-ask-panel-conversation \.mds-ask-user-message\s*\{[^}]*margin-block-start:\s*var\(--mds-layout-ask-turn-gap\)[^}]*margin-block-end:\s*var\(--mds-space-16\)/s,
+    );
+    const tokensCss = readFileSync(join(__dirname, '../../tokens/tokens.css'), 'utf8');
+    expect(tokensCss).toContain('--mds-layout-ask-turn-gap: 24px');
+    const answerCss = readFileSync(join(__dirname, '../AskAnswer/AskAnswer.css'), 'utf8');
+    expect(answerCss).toMatch(/\.mds-ask-answer-body\s*\{[^}]*gap:\s*var\(--mds-space-12\)/s);
+    // the reach: the descendant selector finds the question BOTH as a
+    // flat child and inside a host wrapper (the sim wraps its turns in
+    // .sim-ask-turn) — the same 24/16 in every app composition.
+    const flat = render(
+      <AskPanel label="المالية · مالك" onDismiss={() => {}}>
+        <AskUserMessage label="كم الداخل هذا الأسبوع؟" />
+        <AskAnswer><p>الداخل هذا الأسبوع مرتفع.</p></AskAnswer>
+        <AskUserMessage label="وكم الخارج؟" />
+        <AskAnswer><p>الخارج طبيعي.</p></AskAnswer>
+      </AskPanel>,
+    );
+    expect(flat.container.querySelectorAll('.mds-ask-panel-conversation .mds-ask-user-message').length).toBe(2);
+    const wrapped = render(
+      <AskPanel label="المالية · مالك" onDismiss={() => {}}>
+        <div>
+          <AskUserMessage label="كم الداخل هذا الأسبوع؟" />
+          <AskAnswer><p>مرتفع.</p></AskAnswer>
+        </div>
+        <div>
+          <AskUserMessage label="وكم الخارج؟" />
+          <AskAnswer><p>طبيعي.</p></AskAnswer>
+        </div>
+      </AskPanel>,
+    );
+    expect(wrapped.container.querySelectorAll('.mds-ask-panel-conversation .mds-ask-user-message').length).toBe(2);
+    // and the «no time on any message» half: the question renders its
+    // text ALONE — the history sheet is the only place that dates (K2.6).
+    const q = flat.container.querySelector('.mds-ask-user-message') as HTMLElement;
+    expect(q.textContent).toBe('كم الداخل هذا الأسبوع؟');
+  });
+
+  it('القرار 74(هـ) — the inline voice takes the FIELD\'s place: the mic press flags the box (data-ask-recording), the stop clears it, and the field\'s placeholder steps out only while the flag rides', () => {
+    const { container } = render(<AskPanel label="المالية · مالك" onDismiss={() => {}} />);
+    const box = container.querySelector('.mds-ask-panel-box') as HTMLElement;
+    expect(box.getAttribute('data-ask-recording')).toBeNull();
+    const css = readFileSync(join(__dirname, 'AskPanel.css'), 'utf8');
+    expect(css).toMatch(/\.mds-ask-panel-box\[data-ask-recording\] \.mds-ask-panel-field\s*\{[^}]*display:\s*none/s);
+    expect(css).toMatch(/\.mds-ask-panel-box\[data-ask-recording\] \.mds-ask-panel-actions\s*\{[^}]*flex:\s*1 1 auto/s);
+    // the mic press starts the inline recording: the box carries the flag
+    // (jsdom never lays CSS out; the flag IS the swap's contract) and the
+    // VoiceInput cluster — not the bar — renders in the actions slot.
+    const mic = container.querySelector('.mds-voice-input button[aria-label]') as HTMLElement;
+    const micBtn = Array.from(container.querySelectorAll('button')).find(
+      (b) => b.getAttribute('aria-label') === ar['voice.start'].text,
+    ) as HTMLElement;
+    expect(micBtn).not.toBeNull();
+    expect(mic).not.toBeNull();
+    press(micBtn);
+    expect(box.getAttribute('data-ask-recording')).not.toBeNull();
+    expect(container.querySelector('.mds-voice-inline')).not.toBeNull();
+    expect(container.querySelector('.mds-voice-bar')).toBeNull();
+    // the trailing stop ends the recording: the flag clears, the cluster
+    // goes, and the mic returns (nothing heard keeps the field empty).
+    const stopBtn = Array.from(container.querySelectorAll('button')).find(
+      (b) => b.getAttribute('aria-label') === ar['voice.stop'].text,
+    ) as HTMLElement;
+    expect(stopBtn).not.toBeNull();
+    press(stopBtn);
+    expect(box.getAttribute('data-ask-recording')).toBeNull();
+    expect(container.querySelector('.mds-voice-inline')).toBeNull();
+  });
+
+  it('القرار 74(ب) — the send moment: ONE pass seats a NEW question (scrollTo fires for its arrival alone, smooth); the stream\'s growth and the panel\'s own rerenders never scroll; the next question fires the next single pass', () => {
+    const threeTurns = (turns: Array<{ q: string; a: string }>) => (
+      <AskPanel label="المالية · مالك" onDismiss={() => {}}>
+        {turns.map((turn, i) => (
+          <div key={`${turn.q}-${i}`}>
+            <AskUserMessage label={turn.q} />
+            <AskAnswer><p>{turn.a}</p></AskAnswer>
+          </div>
+        ))}
+      </AskPanel>
+    );
+    const turns = [
+      { q: 'كم الداخل؟', a: 'مرتفع.' },
+      { q: 'وكم الخارج؟', a: 'طبيعي.' },
+    ];
+    const { container, rerender } = render(threeTurns(turns));
+    const conv = container.querySelector('.mds-ask-panel-conversation') as HTMLElement;
+    const scrollSpy = vi.fn();
+    conv.scrollTo = scrollSpy;
+    // jsdom's zero geometry: the seat clamps to 0 — the CONTRACT here is
+    // the pass's shape: { top: 0 }, smooth (no ancestor forced reduce).
+    scrollSpy.mockClear();
+    rerender(threeTurns([...turns, { q: 'وما أعلى يوم؟', a: 'الخميس.' }]));
+    expect(scrollSpy).toHaveBeenCalledTimes(1);
+    expect(scrollSpy).toHaveBeenCalledWith({ top: 0, behavior: 'smooth' });
+    // the stream GROWS the last answer (and rerenders land with it): no
+    // new question → NO pass at all — the frozen-scroll contract.
+    const grown = [...turns, { q: 'وما أعلى يوم؟', a: 'الخميس بفارق واضح عن بقية الأيام.' }];
+    rerender(threeTurns(grown));
+    rerender(threeTurns([...grown.slice(0, -1), { q: 'وما أعلى يوم؟', a: 'الخميس بفارق واضح جداً عن كل بقية أيام الأسبوع.' }]));
+    expect(scrollSpy).toHaveBeenCalledTimes(1);
+    // the next NEW question fires exactly ONE more pass.
+    rerender(threeTurns([...grown, { q: 'وما الصافي؟', a: 'جيد.' }]));
+    expect(scrollSpy).toHaveBeenCalledTimes(2);
+    const lastQuestion = conv.querySelectorAll('.mds-ask-user-message');
+    expect(lastQuestion.length).toBe(4);
+  });
+
+  it('القرار 74(ج) — the keyboard: the writing box follows the board\'s edge (the visualViewport inset on the box\'s margin), a tap on inert conversation text never blurs the field, a suggestion keeps its own path, and a deliberate downward swipe closes the board', () => {
+    const realViewport = window.visualViewport ?? null;
+    Object.defineProperty(window, 'visualViewport', {
+      value: {
+        height: window.innerHeight - 300,
+        offsetTop: 0,
+        scale: 1,
+        addEventListener: () => undefined,
+        removeEventListener: () => undefined,
+      } as unknown as VisualViewport,
+      configurable: true,
+      writable: true,
+    });
+    try {
+      const { container } = render(
+        <AskPanel label="المالية · مالك" onDismiss={() => {}}>
+          <AskUserMessage label="كم الداخل؟" />
+          <AskAnswer suggestions={['وكم الخارج؟']} onSuggestion={() => {}}>
+            <p>الداخل مرتفع هذا الأسبوع.</p>
+          </AskAnswer>
+        </AskPanel>,
+      );
+      // (ج) the box rides the board's edge: the inset = the visual
+      // viewport's missing height (300 here) on the writing area's end.
+      const writing = container.querySelector('.mds-ask-panel-writing') as HTMLElement;
+      expect(writing.style.marginBlockEnd).toBe('300px');
+      // (ج) the tap on INERT text: the press's default is prevented so
+      // the board never closes (the real-device keyboard timing stays
+      // the owner's eye check; the guard IS the automatable contract).
+      const inertP = container.querySelector('.mds-ask-answer-body p') as HTMLElement;
+      const inertEvt = new window.Event('pointerdown', { bubbles: true, cancelable: true });
+      inertP.dispatchEvent(inertEvt);
+      expect(inertEvt.defaultPrevented).toBe(true);
+      // (ج) interactive children keep their own path: a suggestion's
+      // press is never guarded.
+      const chip = container.querySelector('.mds-ask-suggestion') as HTMLElement;
+      const chipEvt = new window.Event('pointerdown', { bubbles: true, cancelable: true });
+      chip.dispatchEvent(chipEvt);
+      expect(chipEvt.defaultPrevented).toBe(false);
+      // (ج) the deliberate downward touch swipe (≥ the gesture overdrag
+      // bar, 24) blurs the field: the board closes.
+      const conv = container.querySelector('.mds-ask-panel-conversation') as HTMLElement;
+      const field = container.querySelector('.mds-ask-panel-field') as HTMLTextAreaElement;
+      field.focus();
+      expect(document.activeElement).toBe(field);
+      fireEvent.pointerDown(conv, { pointerType: 'touch', clientY: 100 });
+      fireEvent.pointerMove(conv, { pointerType: 'touch', clientY: 124 });
+      expect(document.activeElement).not.toBe(field);
+      // and a shallow drift (under the bar) keeps the board.
+      field.focus();
+      expect(document.activeElement).toBe(field);
+      fireEvent.pointerDown(conv, { pointerType: 'touch', clientY: 100 });
+      fireEvent.pointerMove(conv, { pointerType: 'touch', clientY: 110 });
+      fireEvent.pointerUp(conv, { pointerType: 'touch' });
+      expect(document.activeElement).toBe(field);
+    } finally {
+      Object.defineProperty(window, 'visualViewport', {
+        value: realViewport,
+        configurable: true,
+        writable: true,
+      });
+    }
   });
 });

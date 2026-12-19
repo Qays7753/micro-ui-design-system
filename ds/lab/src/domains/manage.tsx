@@ -11,8 +11,8 @@
 import { useState } from 'react';
 import {
   BalanceRow, Button, ChartBars, ChartCard, ContextBar, InsightCard, LedgerRow,
-  Money, NotificationsButton, OrderRow, ProjectSwitcher, Statement, StatusBadge, Surface,
-  TabBar, TabBarTab, WeekStrip, ar, t, NavTodayIcon, NavFinanceIcon } from '@micro/ds';
+  Money, MovementRow, NotificationsButton, ObjectRow, OrderRow, ProjectSwitcher, Statement, StatusBadge, Surface,
+  TabBar, TabBarTab, Tile, WeekStrip, ar, t, NavTodayIcon, NavFinanceIcon } from '@micro/ds';
 import { PageHeader } from '@micro/ds';
 /* MB5: the six new manage components land on this page at their journey
    positions (PLAN-MANAGE MB5: the row under the header in «مشروعي الآن»
@@ -433,10 +433,97 @@ function ManageFinanceCompose() {
   );
 }
 
+/* القرار 75(أ) — the internal hairline between the rows of a LIST
+ * surface: every lead kind (mark 44, icon 20, bare), the mixed list,
+ * the sub-header break (no line around it), the lone row (no line at
+ * all), and the negative controls (a REGULAR surface, cards) that stay
+ * lineless. Specimens for the probe at 360×780, fonts 100% and 200%. */
+function Decision75DividerGarden() {
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">صفوف بعلامة 44 — الخط من بداية النص (72)</span>
+        <Surface density="list">
+          <ObjectRow leading="س" label="سلمى الحوراني" caption="يستحق 30/11 · طلب 1175" value="45.000 د" />
+          <ObjectRow leading="أ" label="أبو محمد" caption="يستحق 28/11 · طلب 1163" value="12.500 د" />
+          <ObjectRow leading="ن" label="مؤسسة النورس" caption="يستحق 24/12 · طلب 1201" value="8.250 د" />
+        </Surface>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">صفوف بأيقونة 20 — الخط من بداية النص (48)</span>
+        <Surface density="list">
+          <ObjectRow leading={<NavTodayIcon size={20} />} label="بياناتي" caption="الاسم ورقم الهاتف" />
+          <ObjectRow leading={<NavFinanceIcon size={20} />} label="الإشعارات" caption="مفعّلة" />
+          <ObjectRow leading={<NavOrdersIcon size={20} />} label="اللغة" caption="العربية" />
+        </Surface>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">صفوف بلا مقدمة — الخط من النص (16)</span>
+        <Surface density="list">
+          <ObjectRow label="سلمى الحوراني · فستان سهرة" caption="اليوم" value="4:00 م" />
+          <ObjectRow label="أم أحمد · تعديل مقاس" caption="اليوم" value="6:00 م" />
+          <ObjectRow label="ريم · جلسة قياس" caption="غداً" value="11:00 ص" />
+        </Surface>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">مختلطة — كل خط من نص صفه</span>
+        <Surface density="list">
+          <ObjectRow leading="س" label="سلمى الحوراني" value="45.000 د" />
+          <MovementRow label="بيع لرنا العبادي" caption="بيع · درج الكاش" value="+25.000 د" direction="in" time="10:40 ص" />
+          <ObjectRow label="طباعة" caption="مصروف · درج الكاش" value="−7.000 د" />
+          <BalanceRow label="مؤسسة الخطيب" caption="التزام مورد" amount={40} ageDays={2} mark="خ" />
+        </Surface>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">عنوان فرعي بين المجموعتين — لا خط حوله</span>
+        <Surface density="list">
+          <ObjectRow leading="س" label="سلمى الحوراني" value="45.000 د" />
+          <ObjectRow leading="أ" label="أبو محمد" value="12.500 د" />
+          <p className="lab-divider-group-label">غداً</p>
+          <ObjectRow leading="ر" label="ريم" value="جلسة قياس" />
+          <ObjectRow leading="ل" label="ليان" value="فستان عروس" />
+        </Surface>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">صف وحيد — لا خط إطلاقاً</span>
+        <Surface density="list">
+          <ObjectRow leading="س" label="سلمى الحوراني" value="45.000 د" />
+        </Surface>
+      </div>
+      {/* The negative controls: a REGULAR surface with the very same
+          rows stays lineless — the hairline lives in density="list"
+          alone, and cards keep their own border+spacing separation. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">سطح عادي وبطاقات — لا خطوط (الصورة الضدية)</span>
+        <Surface>
+          <ObjectRow leading="س" label="سلمى الحوراني" value="45.000 د" />
+          <ObjectRow leading="أ" label="أبو محمد" value="12.500 د" />
+        </Surface>
+      </div>
+      {/* 75(ب): the section title now HOLDS its group — 8 from title to
+          surface (was 12), the probe's own specimen. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">عنوان القسم ← سطحه: 8</span>
+        <Section label="لك وعليك" caption={57}>
+          <Surface density="list">
+            <BalanceRow label="سلمى الحوراني" caption="يستحق 30/11" amount={45} mark="س" />
+            <BalanceRow label="مؤسسة الخطيب" caption="التزام مورد" amount={40} mark="خ" />
+          </Surface>
+        </Section>
+      </div>
+      {/* 75(ج) — the fund tiles specimen for «المالية» (الوكيل الثالث):
+          the new Tile option — valueVariant="amount-row" carries the
+          balance as the Money line (16/24/600), and the negative rides
+          valueTone="problem" (status-problem-fg text, NO background). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">بلطات الصناديق 2× (خيار 75ج للثالث) — الرصيد بـamount-row والسالب بـproblem</span>
+        <div className="mds-tile-grid">
+          <Tile label="درج الكاش" value={<Money value={412500} />} valueVariant="amount-row" onPress={() => {}} />
+          <Tile label="الحساب البنكي" value={<Money value={210000} />} valueVariant="amount-row" onPress={() => {}} />
+          <Tile label="المحفظة" value={<Money value={-27000} />} valueVariant="amount-row" valueTone="problem" onPress={() => {}} />
+          <Tile label="الصندوق الرابع" value={<Money value={88000} />} valueVariant="amount-row" onPress={() => {}} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export const manageSections: DomainSection[] = [
   { id: 'order-row', name: 'صف الطلب (مانج)', content: <OrderRowGarden /> },
   { id: 'ledger-row', name: 'صف الحركة (مانج)', content: <LedgerRowGarden /> },
   { id: 'balance-row', name: 'صف المستحق (مانج)', content: <BalanceRowGarden /> },
+  { id: 'decision-75-divider', name: 'القرار 75 — الخط الداخلي بين الصفوف', content: <Decision75DividerGarden /> },
   { id: 'insight-card', name: 'بطاقة المؤشر (مانج)', content: <InsightCardGarden /> },
   { id: 'statement', name: 'قائمة الدخل (مانج)', content: <StatementGarden /> },
   { id: 'manage-options', name: 'خيارات مانج (3.9)', content: <ManageOptionsGarden /> },

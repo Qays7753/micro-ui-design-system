@@ -22,6 +22,19 @@ export interface VoiceInputProps extends Omit<HTMLAttributes<HTMLDivElement>, 'o
   /** The browser has no speech recognition: the mic button never
    *  renders (§1.12-4). */
   supported?: boolean;
+  /** Decision 74(هـ): the ask panel's inline presentation — the
+   *  recording visual (the wave + «يسجّل» + the clock, then the
+   *  trailing stop) renders as a FLAT cluster the host seats in its
+   *  field's own place (AskPanel swaps the placeholder for it), with
+   *  NO bar floor of its own — the host's box is the surface. The
+   *  default bar keeps the standalone size.field bar (§1.12) and its
+   *  own review row; inline seats the review in the HOST's field. */
+  presentation?: 'bar' | 'inline';
+  /** Decision 74(هـ): reports the recording's start and every end to
+   *  the host — AskPanel hides its field's placeholder while the
+   *  inline cluster takes the field's place. Fires on each transition
+   *  (an idle mount reports false harmlessly). */
+  onRecordingChange?: (recording: boolean) => void;
   /** React 19 ref-as-prop on the root. */
   ref?: Ref<HTMLDivElement>;
   /** Standard pass-throughs. */
