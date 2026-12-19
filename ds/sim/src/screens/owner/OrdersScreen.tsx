@@ -125,6 +125,58 @@ function useCollapseSwipe(onSetCollapsed: (next: boolean) => void) {
   };
 }
 
+/** إيماءات شريط الشهر (مرجع Samsung — أمر المالك 19/12): قفل محور
+ *  واحد لكل سحبة — عمودي يطوي/يفتح (73أ كما هو)، وأفقي ينقل شهراً
+ *  باتجاه RTL الصحيح: السحب لليسار = الشهر التالي (ولليمين = السابق).
+ *  Pointer Events وحدها (قاعدة المعيار: لا مكتبة إيماءات خارجية)،
+ *  وtouch-action: pan-x على الشريط يحجز العمودي للمكوّن — الأفقي لا
+ *  يجد تمريراً أفقياً ليستوله المتصفح فتصل الأحداث (كما وصلت القذفة
+ *  العمودية بالدليل 73أ). عتبة 48 لمسةً صادقة، والقفل عند أول 10px
+ *  يمنع تنفيذ الإيماءتين معاً. */
+function useStripGestures(onSetCollapsed: (next: boolean) => void, onMonthStep: (delta: 1 | -1) => void) {
+  const start = useRef<{ x: number; y: number; lastX: number; lastY: number; t: number; axis: 'v' | 'h' | null } | null>(null);
+  const settle = () => {
+    const s = start.current;
+    start.current = null;
+    if (!s || !s.axis) return;
+    const dt = performance.now() - s.t;
+    if (dt > 600) return;
+    if (s.axis === 'v') {
+      const dy = s.y - s.lastY; /* موجب = لأعلى */
+      if (Math.abs(dy) < 32) return;
+      if (dy > 0) onSetCollapsed(true);
+      else onSetCollapsed(false);
+    } else {
+      const dx = s.x - s.lastX; /* موجب = انتهى يسار البداية = التالي (RTL) */
+      if (Math.abs(dx) < 48) return;
+      onMonthStep(dx > 0 ? 1 : -1);
+    }
+  };
+  return {
+    onPointerDown: (e: React.PointerEvent) => {
+      start.current = { x: e.clientX, y: e.clientY, lastX: e.clientX, lastY: e.clientY, t: performance.now(), axis: null };
+    },
+    onPointerMove: (e: React.PointerEvent) => {
+      const s = start.current;
+      if (!s) return;
+      s.lastX = e.clientX;
+      s.lastY = e.clientY;
+      if (!s.axis) {
+        const dy = Math.abs(e.clientY - s.y);
+        const dx = Math.abs(e.clientX - s.x);
+        if (dy > 10 && dy > dx) s.axis = 'v';
+        else if (dx > 10 && dx > dy) s.axis = 'h';
+      }
+    },
+    onPointerUp: () => {
+      settle();
+    },
+    onPointerCancel: () => {
+      settle();
+    },
+  };
+}
+
 /** ISO 'YYYY-MM-DD' → 'D/M/YYYY' (PeriodSwitcher's date words). */
 function isoToDmy(iso: string): string {
   const [y, m, d] = iso.split('-');
@@ -209,6 +261,17 @@ export function OrdersScreen() {
   // وزر «هذا الشهر» يسلكان التاريخ الحقيقي) — عيب ج6 الموثّق في
   // DIAGNOSIS-PHONE #36، لا يُتحايل عليه.
   const [monthStartIso, setMonthStartIso] = useState(`${SIM_TODAY.slice(0, 7)}-01`);
+  /* خطوة شهر بإيماءة السحب الأفقي (مرجع Samsung — أمر المالك 19/12):
+     بداية الشهر ± شهر واحد بصيغة ISO، مثل مبدّل المالية تماماً. */
+  const stepMonth = (delta: 1 | -1) => {
+    setMonthStartIso((cur) => {
+      const [y, m] = cur.split('-').map(Number);
+      const total = y * 12 + (m - 1) + delta;
+      const ny = Math.floor(total / 12);
+      const nm = (total % 12) + 1;
+      return `${ny}-${String(nm).padStart(2, '0')}-01`;
+    });
+  };
 
   // القرار 73أ + R2-S6: حالة طي الشهر — الشاشة تملكها وتخزّنها مع
   // العرض (micro-sim:orders-collapse) فيبقى قرار المستخدم بين الزيارات؛
@@ -229,6 +292,9 @@ export function OrdersScreen() {
     }
   }, [monthCollapsed]);
   const collapseSwipe = useCollapseSwipe(setMonthCollapsed);
+  /* الشريط: الإيماءتان معاً (طي عمودي 73أ + نقل شهري أفقي RTL) —
+     منطقة القائمة تحته تبقى على الطي العمودي وحده (المقبض بديل). */
+  const stripGestures = useStripGestures(setMonthCollapsed, stepMonth);
   /* القرار 75(د) — مقاس الصف الأسبوعي المطوي بالقياس الحي: عند الطي
    * يعلق الشريط الأسبوعي ورأس اليوم تحته فوق القائمة، ورأس اليوم يحتاج
    * ارتفاع الشريط نفسه (متغير — الشبكة تُخفي الأسابيع بالقص). يُقاس
@@ -491,7 +557,7 @@ export function OrdersScreen() {
             items={monthItems}
             weekStart={0}
             style={{ touchAction: 'pan-x' }}
-            {...collapseSwipe}
+            {...stripGestures}
             /* القرار 73أ: الشاشة تملك حالة الطي (تخزين R2-S6) — المقبض
                 والقذفة معاً من نفس البوابة، والحركة انتقال K3.2. */
             collapsed={monthCollapsed}
