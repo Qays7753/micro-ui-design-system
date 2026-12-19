@@ -41,6 +41,32 @@
   margin-inline-end: var(--mds-layout-chip-padding);
 }
 
+/* DECISION 75(و) — the quick-LINKS strip (layout="links"): the same
+   chips in ONE row that scrolls horizontally, an owner-granted scoped
+   exception to decision 65's wrap, for the STATELESS shortcut row
+   alone (M-01's quick links): a hidden filter is a result the user
+   can't see; a hidden shortcut is just a shortcut. No wrap, the
+   hidden-scrollbar rules above ride the same .mds-filter-chips base,
+   NO snap (L9: chips never snap — the strip stops wherever the finger
+   lets go), and the next edge peeks ≥ layout.scroll-peek-min whenever
+   the row overflows — the component GUARANTEES it (below) and check 44
+   verifies it live. Stateful filter rows keep the wrapping default. */
+.mds-filter-chips--links {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+
+/* The peek-LEAD pad (75و): when the strip nudges its initial scroll to
+   guarantee the ≥24 peek, the FIRST chip absorbs the nudge in its own
+   start padding — a calc of tokens (chip-padding + scroll-peek-min +
+   chip-gap = 48 of capacity vs the 28 the math ever needs), never a
+   raw value — so its label never clips: the pill rides wider, the
+   nudge cuts only the pad, and the visible padding stays ≥ the
+   chip's own 16. */
+.mds-filter-chips--links > .mds-filter-chip--peek-lead {
+  padding-inline-start: calc(var(--mds-layout-chip-padding) + var(--mds-layout-scroll-peek-min) + var(--mds-layout-chip-gap));
+}
+
 /* The chip (9.1): full radius, 16 inline padding, label typography;
    capped at 200 wide (23.20).
    أ17 (DIAGNOSIS-PHONE #24 — the owner's ruling: judge by the ACTUAL

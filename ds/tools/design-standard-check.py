@@ -1340,10 +1340,29 @@ PROBE_JS = r"""
 
   // ── الفحص 44 (الملحق ب، P4/P4.1): صفوف الفلاتر لا تتمرر أفقياً،
   // وكل خلية ظاهرة كاملة على 360 و320.
+  // استثناء واحد (القرار 75و): شريط الاختصارات layout="links" — روابط
+  // بلا حالة لا تحمل نتيجة يجب أن تُرى، فالتمرير مباح له وحده، لكن
+  // بطرف ظاهر مقيس: طرف الرقاقة التالية ≥ layout.scroll-peek-min عند
+  // حافة الشريط، وإلا فشل. صفوف الفلاتر ذات الحالة تبقى ملتفة (65).
   out.filterRowProblems = [];
   for (const row of scope.querySelectorAll('.mds-filter-chips, .mds-filter-cells')) {
     if (!vis(row)) continue;
     const over = row.scrollWidth - row.clientWidth;
+    const links = row.classList.contains('mds-filter-chips--links');
+    if (over > 1 && links) {
+      const r = row.getBoundingClientRect();
+      const chips = [...row.querySelectorAll('.mds-filter-chip')].filter(vis);
+      const peek = chips.some((c) => {
+        const ri = c.getBoundingClientRect();
+        const cutLeft = ri.left < r.left - 1 && (ri.right - r.left) >= T.scrollPeekMin;
+        const cutRight = (r.right - ri.left) >= T.scrollPeekMin && ri.right > r.right + 1;
+        return cutLeft || cutRight;
+      });
+      if (!peek) {
+        out.filterRowProblems.push(desc(row) + ' شريط الاختصارات يتمرر بلا طرف ظاهر للرقاقة التالية (75و: scroll-peek-min)');
+      }
+      continue;
+    }
     if (over > 1) {
       out.filterRowProblems.push(desc(row) + ' يتمرر أفقياً (' + over + 'px) — لا صف فلاتر يتمرر (P4)');
       continue;

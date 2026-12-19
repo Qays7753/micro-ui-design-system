@@ -186,22 +186,27 @@ a.mds-quick-actions-tile {
   text-decoration: none;
 }
 
-/* DECISION 55 (M-01/M-02): the CATEGORY tiles — rows=2 is the
-   categories grid's own marker (2.1.2), and there the section icon
-   rides INSIDE the shared K6 mark circle (.mds-mark-circle in
-   base.css — the same disc as EmptyState's, ds-dup owns it there
-   once): the icon is FORCED to size.category-icon (32) in the K6
-   contrast pair brand-signal-text on brand-signal-tint, and the tile
-   grows to size.category-tile (96) to fit the circle + the label.
-   Only the ink override lives here: the operations tile-icon rule
-   below (loaded after base.css) carries brand-text, the category
-   disc needs the K6 pair. */
+/* DECISION 55 (M-01/M-02) as amended by DECISION 75(ز): the CATEGORY
+   tiles — rows=2 is the categories grid's own marker (2.1.2), and
+   there the section icon rides INSIDE the shared K6 mark circle
+   (.mds-mark-circle in base.css — the same disc as EmptyState's,
+   ds-dup owns it there once): the icon is FORCED to
+   size.category-icon (32) and the tile grows to size.category-tile
+   (96) to fit the circle + the label. 75(ز) recolors the CATEGORY
+   disc away from the K6 signal pair: «دوائر أقسام السوق بلون
+   brand-selected-bg والأيقونة brand-text» — terracotta stays a
+   SIGNAL (16 category circles are not 16 calls for attention), and
+   check 34 passes with no exception. The shared .mds-mark-circle
+   itself (EmptyState's K6 empty mark) keeps the signal pair — this
+   scoped rows-2 rule (two classes over one) overrides disc bg + ink
+   for the categories alone. */
 .mds-quick-actions-grid--rows-2 .mds-quick-actions-tile {
   min-height: var(--mds-size-category-tile);
 }
 
 .mds-quick-actions-grid--rows-2 .mds-quick-actions-tile-icon {
-  color: var(--mds-color-brand-signal-text);
+  background-color: var(--mds-color-brand-selected-bg);
+  color: var(--mds-color-brand-text);
 }
 
 .mds-quick-actions-grid--rows-2 .mds-quick-actions-tile-icon svg {
