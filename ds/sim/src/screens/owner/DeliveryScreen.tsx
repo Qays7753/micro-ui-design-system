@@ -30,7 +30,6 @@ import {
   DriverIcon,
   EntityMark,
   FilterChips,
-  HeroSurface,
   InlineBanner,
   ObjectRow,
   PlusIcon,
@@ -526,23 +525,38 @@ function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDe
       {suspended ? (
         <InlineBanner tone="waiting" label="أُوقف حجز التوصيل لمشروعك: مراجعة بيانات المشروع." />
       ) : null}
-      <HeroSurface
-        data-section-kind="now"
-        data-primary=""
-        label="بانتظار قرارك"
-        value={String(needs.length)}
-        direction={<span className="sim-hero-delta"><span>{upcomingWord}</span></span>}
-      />
+      {/* د.1 (القرار 75هـ = حكم POLISH د.1): البطل حُذف وحل محله سطر
+          الملخص (L6) — Surface بdensity القائمة فيه ObjectRow واحد 56:
+          نقطة «الآن» بالتراكوتا (نمط سطر «طلبات اليوم» في الطلبات)،
+          وتسمية «6 بانتظار قرارك»، و«11 قادمة» في النهاية. العدد لا
+          يستحق ثلث الشاشة، والقرارات نفسها تحته مباشرة، والقرار 37
+          (tone anchor/featured) يسقط بزوال البطل. */}
+      <Surface density="list" data-section-kind="now" data-primary="">
+        <ObjectRow
+          leading={<span className="sim-today-dot" aria-hidden="true" />}
+          label={arabicCount(needs.length, { one: 'حجز', two: 'حجزان', few: 'حجوزات', many: 'حجزاً' }, { one: 'بانتظار قرارك', two: 'بانتظار قرارك', few: 'بانتظار قرارك', many: 'بانتظار قرارك' })}
+          value={upcomingCount ? String(upcomingCount) : undefined}
+          data-ds-signal-line="l6-delivery"
+          trailing={
+            upcomingCount ? (
+              <StatusBadge tone="neutral" label={upcomingWord} />
+            ) : (
+              <StatusBadge tone="neutral" label="لا قادمة" />
+            )
+          }
+        />
+      </Surface>
       {/* ب2 (الملحق ب): أفعال التوصيل QuickActions grid من 3 — «احجز
-          توصيلاً» المميز أولًا (يفتح الدليل لاختيار سائق)، و«دليل
-          السائقين» بأيقونة driver† بلا شارة (العدد في البطل)، و«مبالغ
-          لدى السائقين» بلاطة دائمة (لا تختفي بذهاب الرصيد). الحجز
-          معطّل حين الإيقاف، وبلاطة المبالغ تعمل دائماً. */}
+          توصيلاً» أولًا (يفتح الدليل لاختيار سائق)، و«دليل السائقين»
+          بأيقونة driver† بلا شارة (العدد في سطر الملخص)، و«مبالغ
+          لدى السائقين» بلاطة دائمة. القرار 37 (featured/anchor) يسقط
+          بزوال البطل (د.1) — البلاطات الثلاث متساوية. الحجز معطّل حين
+          الإيقاف، وبلاطة المبالغ تعمل دائماً. */}
       <QuickActions
         layout="grid"
         label="إجراءات التوصيل"
         items={[
-          { value: 'book', label: 'احجز توصيلاً', icon: <PlusIcon />, featured: !suspended, disabled: suspended },
+          { value: 'book', label: 'احجز توصيلاً', icon: <PlusIcon />, disabled: suspended },
           { value: 'directory', label: 'دليل السائقين', icon: <DriverIcon /> },
           { value: 'balances', label: 'مبالغ لدى السائقين' },
         ]}
@@ -556,8 +570,8 @@ function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDe
         }}
       />
 
-      {/* رأس القسم (R2-A4 = R4-10): التسمية وحدها — العدد في البطلة
-          فوقه، فلا يتكرر الرقم نفسه مرتين في أول الشاشة. */}
+      {/* رأس القسم (R2-A4 = R4-10، ود.1): التسمية وحدها — العدد في سطر
+          الملخص فوقه، فلا يتكرر الرقم نفسه مرتين في أول الشاشة. */}
       {needs.length ? (
         <Section
           label="بانتظار قرارك"
@@ -622,6 +636,7 @@ function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDe
               })),
             }))}
             initialDate="2026-11-27"
+            highlight="اليوم"
           />
         )}
       </Section>
