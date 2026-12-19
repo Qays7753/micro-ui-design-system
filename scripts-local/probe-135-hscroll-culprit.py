@@ -52,14 +52,20 @@ SCAN_JS = r"""
 
 
 def enter_role_font(page, role, font):
+    """مفتاح التخزين يُقرأ ديناميكياً (dsc.sim_data_version) لأن الكتابة
+    الحرفية 'micro-sim:v2' صارت بعد القرار 75ج (قفزة الإصدار 2←3)
+    قبراً صامتاً: الكتابة تذهب إلى مفتاح لم يعد يقرؤه التطبيق فيبقى خط
+    الجذر 100% في كل جلسة «بخط 200%» مزعومة (16px بدل 32px)."""
+    _ver = dsc.sim_data_version()
     page.evaluate("() => window.localStorage.clear()")
     page.evaluate(
-        """(font) => { const key = 'micro-sim:v2';
+        """(args) => { const key = args.key;
              const raw = localStorage.getItem(key);
-             let env = { version: 2, state: {} };
+             let env = { version: args.version, state: {} };
              try { env = JSON.parse(raw) || env; } catch { }
-             env.state = { ...env.state, identity: { ...(env.state?.identity ?? {}), fontScale: font } };
-             localStorage.setItem(key, JSON.stringify(env)); }""", font)
+             env.state = { ...env.state, identity: { ...(env.state?.identity ?? {}), fontScale: args.font } };
+             localStorage.setItem(key, JSON.stringify(env)); }""",
+        {"key": f"micro-sim:v{_ver}", "version": _ver, "font": font})
     page.reload(wait_until="load")
     page.wait_for_selector("[data-sim-role-screen]", timeout=15000)
     page.wait_for_timeout(600)

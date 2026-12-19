@@ -7,6 +7,8 @@
  */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { App } from '../App';
 import { SimProvider } from '../state/store';
 
@@ -199,6 +201,28 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     const cashTile = [...document.querySelectorAll('.mds-tile')]
       .find((el) => el.textContent?.includes('درج الكاش'));
     expect(cashTile?.textContent).toContain('264.25');
+  });
+
+  test('فحص 13.1 (ق1): شبكة الصناديق من جهة المضيف — الرصيد يلتف ولا يفيض عند الخط الكبير', async () => {
+    await ownerFinance();
+    // الصنف المضيف بضمان ق1 (سابقة DebtSummary §2.5 ق1)، لا صنف المكتبة
+    // الثابت mds-tile-grid: قيس 19/12 — عموداه (repeat(2,1fr) بأرضية
+    // auto) دفعا رصيد البلطة إلى 385 من 360 بخط 200% (فشل 13.1). أي
+    // عودة إليه تعيد الفيض فيكسر هذا الاختبار.
+    const grid = document.querySelector('#finance-funds .sim-funds-grid');
+    expect(grid).toBeTruthy();
+    expect(document.querySelector('#finance-funds .mds-tile-grid')).toBeNull();
+    // البلطات الأربع ما زالت بلطات المكتبة الحقيقية (Tile بخيارَي 75ج)
+    expect(grid!.querySelectorAll('.mds-tile').length).toBe(4);
+    // الضمان نفسه في sim.css (نمط weekBars.test.tsx): التفاف بدل القص
+    // بأرضية min-content (الرقم المفرد لا ينكسر — ق1)، والفجوة من الرموز
+    // بالاسم، وعمود واحد صراحةً عند خط 200%.
+    const css = readFileSync(join(__dirname, '../sim.css'), 'utf8');
+    expect(css).toMatch(/\.sim-funds-grid\s*\{[^}]*flex-wrap:\s*wrap/s);
+    expect(css).toMatch(/\.sim-funds-grid\s*\{[^}]*gap:\s*var\(--mds-layout-tile-gap\)/s);
+    expect(css).toMatch(/\.sim-funds-grid\s*>\s\*\s*\{[^}]*flex:\s*1 1 calc\(50% - var\(--mds-layout-tile-gap\) \/ 2\)/s);
+    expect(css).toMatch(/\.sim-funds-grid\s*>\s\*\s*\{[^}]*min-width:\s*min-content[^}]*max-width:\s*100%/s);
+    expect(css).toMatch(/\[data-sim-font="200"\]\s+\.sim-funds-grid\s*>\s\*\s*\{[^}]*flex-basis:\s*100%/s);
   });
 
   test('بطاقات «يحتاجك» في اليوم تفتح ورقة الكائن (§5.1)', async () => {
