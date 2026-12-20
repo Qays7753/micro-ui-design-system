@@ -188,9 +188,15 @@
 }
 
 /* The badge opens the price line — it never shrinks (the line keeps its
-   one-line ellipsis; the badge owns its fixed shape). */
+   one-line ellipsis; the badge owns its fixed shape). The label trio's
+   weight rides explicitly here (base.css leaves it to the consumer —
+   §5's price is type.label 14/500). */
 .mds-order-row--status-inline .mds-order-row-caption .mds-status-badge {
   flex: none;
+}
+
+.mds-order-row--status-inline .mds-order-row-caption {
+  font-weight: var(--mds-type-label-weight);
 }
 
 /* The reason/alert line: up to TWO lines (§5: «حتى سطرين») — the
@@ -207,8 +213,13 @@
 
 /* The action line INSIDE the text column: spans the column's width (the
    cap and the wrap-below behavior of the manage row do not apply here —
-   the line is always its own row under the reason). */
+   the line is always its own row under the reason; the button carries
+   its full §5 words with no 120 cap). */
 .mds-order-row--status-inline .mds-order-row-action-wrap {
+  max-inline-size: none;
+}
+
+.mds-order-row--status-inline .mds-order-row-action {
   max-inline-size: none;
 }
 
