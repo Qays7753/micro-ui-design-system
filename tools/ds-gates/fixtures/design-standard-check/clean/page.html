@@ -79,6 +79,8 @@
   .gap32 { margin-block: 32px; }
   /* الملحق ب — النمط الصحيح (P4/P4.1): خلايا ثابتة وقائمة صادقة */
   .mds-filter-cells { display: flex; gap: 8px; margin: 8px 16px; }
+  /* الفحص 44 (R2 §3): الشريط القانوني — سطر واحد يتحرك أفقياً */
+  .mds-filter-chips { display: flex; gap: 8px; overflow-x: auto; margin: 8px 16px; }
   /* 128: ورقة الاختيار الواحد (2.2.5) — هندسة الورقة الكاملة عند فحص openSheet */
   .single-choice-sheet { position: fixed; inset: 0; background: #fff; z-index: 60; padding: 16px; }
   .mds-filter-cell { flex: 1 1 0; min-width: 0; min-height: 56px; border-radius: 8px; border: 0; background: #fff; display: flex; flex-direction: column; align-items: flex-start; padding: 6px 8px; }
@@ -123,6 +125,14 @@
 
     <!-- الملحق ب (P4.1): صف أدوات واحد فوق المحتوى — أربع خلايا بلا تمرير
          (44 و45)، وقائمة الخلية تفتح فلترها وحده وتغلق صادقة (46) -->
+    <!-- الفحص 44 (R2 §3/ف20) — الشريط القانوني: سطر واحد يتمرر
+         وقطعة ≥ scroll-peek-min (44px) من الرقاقة الثالثة ظاهرة -->
+    <div class="mds-filter-chips" role="group" aria-label="فلاتر" data-ds-check="clean-scrolling-strip" style="max-width:260px">
+      <button type="button" class="mds-filter-chip" style="min-width:100px">الكل</button>
+      <button type="button" class="mds-filter-chip" style="min-width:100px">عمّان</button>
+      <button type="button" class="mds-filter-chip" style="min-width:100px">الزرقاء</button>
+      <button type="button" class="mds-filter-chip" style="min-width:100px">إربد</button>
+    </div>
     <div class="mds-filter-cells" role="group" aria-label="فلاتر الدليل" data-ds-check="clean-filter-cells">
       <button type="button" class="mds-filter-cell" aria-haspopup="listbox" aria-expanded="false">
         <span class="mds-filter-cell-name">من</span><span class="mds-filter-cell-value">الكل</span>

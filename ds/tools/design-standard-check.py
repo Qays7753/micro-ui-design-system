@@ -346,7 +346,7 @@ PART13_COVERAGE = [
     (41, "كل مكوّن له حالة يُرسم بحالتين بتباين 3:1", "here", "Y7، والقرار 49"),
     (42, "هامش الأمان لا يدخل ارتفاع الشريط", "here", "L11، والقرار 49"),
     (43, "كل تبويب فيه أيقونة والنشط Fill", "here", "K7، والقرار 49"),
-    (44, "صفوف الفلاتر لا تتمرر أفقياً وكل خلية ظاهرة كاملة", "here", "P4.1 (الملحق ب)"),
+    (44, "خلايا الفلاتر (.mds-filter-cells) لا تتمرر أبداً وكل خلية ظاهرة كاملة، وشريط الفلاتر (.mds-filter-chips) سطر واحد يتمرر بعقد الحافة المقيسة: طرف الرقاقة التالية ≥ scroll-peek-min (75و للروابط وR2 §3/ف20 لصف الفلاتر)", "here", "P4.1 (الملحق ب)، و75و، وR2 §3"),
     (45, "صف أدوات واحد فوق المحتوى، والمبدّل للعروض وحدها، والزائر في GuestShell استثناء بالاسم (ب4)", "here", "P4، وب4 (الملحق ب)"),
     (46, "كل خلية قائمة: haspopup، وفتح فلترها وحده، وإغلاق صادق، وخياراتها ≤ 15", "here", "P4.1 (الملحق ب)"),
     # 47 «أعمدة الشبكات» محجوز لفحص جولة الهاتف (البند 136/137) — الفحصان
@@ -1347,18 +1347,20 @@ PROBE_JS = r"""
     };
   }
 
-  // ── الفحص 44 (الملحق ب، P4/P4.1): صفوف الفلاتر لا تتمرر أفقياً،
-  // وكل خلية ظاهرة كاملة على 360 و320.
-  // استثناء واحد (القرار 75و): شريط الاختصارات layout="links" — روابط
-  // بلا حالة لا تحمل نتيجة يجب أن تُرى، فالتمرير مباح له وحده، لكن
-  // بطرف ظاهر مقيس: طرف الرقاقة التالية ≥ layout.scroll-peek-min عند
-  // حافة الشريط، وإلا فشل. صفوف الفلاتر ذات الحالة تبقى ملتفة (65).
+  // ── الفحص 44 (الملحق ب، P4/P4.1 + R2 §3): صفوف الفلاتر —
+  // الخلايا (.mds-filter-cells) ثابتة لا تتمرر أبداً وكل خلية ظاهرة
+  // كاملة على 360 و320 (P4)، والشريط (.mds-filter-chips) سطر واحد
+  // يتحرك أفقياً بلا التفاف (R2 §3/ف20 — قرار المالك المعتمد ينسخ
+  // حظر P4 للتمرير على الشريط كما نسخه قبله على شريط الاختصارات)
+  // لكن بعقد الحافة المقيسة: طرف الرقاقة التالية عند حافة الشريط
+  // ≥ layout.scroll-peek-min وإلا فشل — 75و للروابط وR2 §3 لصف
+  // الفلاتر، القياس واحد لا إعفاء بالاسم.
   out.filterRowProblems = [];
   for (const row of scope.querySelectorAll('.mds-filter-chips, .mds-filter-cells')) {
     if (!vis(row)) continue;
     const over = row.scrollWidth - row.clientWidth;
-    const links = row.classList.contains('mds-filter-chips--links');
-    if (over > 1 && links) {
+    const strip = row.classList.contains('mds-filter-chips');
+    if (over > 1 && strip) {
       const r = row.getBoundingClientRect();
       const chips = [...row.querySelectorAll('.mds-filter-chip')].filter(vis);
       const peek = chips.some((c) => {
@@ -1368,12 +1370,12 @@ PROBE_JS = r"""
         return cutLeft || cutRight;
       });
       if (!peek) {
-        out.filterRowProblems.push(desc(row) + ' شريط الاختصارات يتمرر بلا طرف ظاهر للرقاقة التالية (75و: scroll-peek-min)');
+        out.filterRowProblems.push(desc(row) + ' شريط يتمرر بلا طرف ظاهر للرقاقة التالية (75و/R2 §3-ف20: scroll-peek-min)');
       }
       continue;
     }
     if (over > 1) {
-      out.filterRowProblems.push(desc(row) + ' يتمرر أفقياً (' + over + 'px) — لا صف فلاتر يتمرر (P4)');
+      out.filterRowProblems.push(desc(row) + ' يتمرر أفقياً (' + over + 'px) — الخلايا الثابتة لا تتمرر (P4)');
       continue;
     }
     for (const c of row.querySelectorAll('.mds-filter-cell, .mds-filter-chip')) {

@@ -111,14 +111,20 @@
     <button type="button" class="mds-segmented-segment mds-segmented-segment--selected">السائقون</button>
     <button type="button" class="mds-segmented-segment">حجوزاتي</button>
   </div>
-  <!-- الملحق ب — الفحص 44: صف فلاتر يتمرر أفقياً -->
-  <div class="mds-filter-chips" role="group" aria-label="فلاتر" data-ds-check="bad-scrolling-filters">
-    <button type="button" class="mds-filter-chip">الكل</button>
-    <button type="button" class="mds-filter-chip">عمّان</button>
-    <button type="button" class="mds-filter-chip">الزرقاء</button>
-    <button type="button" class="mds-filter-chip">إربد</button>
-    <button type="button" class="mds-filter-chip">العقبة</button>
-    <button type="button" class="mds-filter-chip">الكرك</button>
+  <!-- الملحق ب — الفحص 44 (بعد R2 §3): (1) خلايا تتمرر = مخالفة
+       قائمة (P4: الخلايا ثابتة لا تتمرر أبداً)، و(2) شريط فلاتر يتمرر
+       بلا إطلالة ≥ scroll-peek-min للرقاقة التالية (ف20) — الرقاقة
+       الثالثة المقطوعة ظاهر منها 20px فقط -->
+  <div class="mds-filter-cells" role="group" aria-label="فلاتر الدليل" data-ds-check="bad-scrolling-cells" style="max-width:180px; overflow-x:auto">
+    <button type="button" class="mds-filter-cell" style="min-width:100px">الكل</button>
+    <button type="button" class="mds-filter-cell" style="min-width:100px">عمّان</button>
+    <button type="button" class="mds-filter-cell" style="min-width:100px">الزرقاء</button>
+  </div>
+  <div class="mds-filter-chips" role="group" aria-label="فلاتر" data-ds-check="bad-scrolling-filters" style="max-width:236px">
+    <button type="button" class="mds-filter-chip" style="min-width:100px">الكل</button>
+    <button type="button" class="mds-filter-chip" style="min-width:100px">عمّان</button>
+    <button type="button" class="mds-filter-chip" style="min-width:100px">الزرقاء</button>
+    <button type="button" class="mds-filter-chip" style="min-width:100px">إربد</button>
   </div>
   <!-- الملحق ب — الفحص 46: خلية تفتح ورقة فيها كل الفلاتر (لا فلترها وحده) -->
   <div class="mds-filter-cells" role="group" aria-label="فلاتر الدليل">
