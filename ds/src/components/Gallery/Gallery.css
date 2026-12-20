@@ -3,10 +3,16 @@
  * raw hex/px/ms in this file (ds-raw-values).
  */
 
-/* The region: strip + dots (23.16). */
+/* The region: strip + dots (23.16).
+   R2-D12 (العين الجديدة، جزء المكتبة): gap 8→4 — the measured 104px of
+   silence between the photo and M-09's content was a STACK: strip 48-min
+   dots row + this gap + the screen's section-to-section + the tags'
+   own margins. The strip→dots halving rides HERE (the tags margin and
+   the section gap belong to the screen's own files); the 48 touch
+   floor of the dots row stays (23.16's own contract). */
 .mds-gallery {
   display: grid;
-  gap: var(--mds-space-8);
+  gap: var(--mds-space-4);
   width: 100%;
   position: relative;
 }
@@ -16,7 +22,14 @@
   display: flex;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  /* 79/ف1 (MICRO-POLISH-R2-1.0): لا شريط تمرير ظاهر في أي عنصر يتمرر —
+     iOS Safari (16.4+, a target) ignores scrollbar-width, so the WebKit
+     rule below hides the bar there too; documented deviation like
+     FilterChips and TextField's ::selection (REPORT S4-3). */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
 }
+
 
 .mds-gallery-strip::-webkit-scrollbar {
   display: none;
@@ -58,7 +71,13 @@
   inline-size: var(--mds-size-dot-event);
   block-size: var(--mds-size-dot-event);
   border-radius: var(--mds-radius-full);
-  background-color: var(--mds-color-surface-track);
+  /* R2-D2 (العين الجديدة): --mds-color-surface-track was a DEAD
+     reference (the ladder's name is --mds-color-track) — an invalid
+     computed value left the inactive dots fully transparent, so a
+     4-photo listing showed ONE dot and the user never knew swiping
+     had more. The real token paints them #DDE2E6 on canvas #E8ECEF —
+     visible, and still a whisper next to the active brand-data dot. */
+  background-color: var(--mds-color-track);
   border: none;
   padding: 0;
   /* 23.16: the dot's touch target is the 48 row it sits in. */
@@ -75,7 +94,7 @@
   inline-size: var(--mds-size-dot-event);
   block-size: var(--mds-size-dot-event);
   border-radius: var(--mds-radius-full);
-  background-color: var(--mds-color-surface-track);
+  background-color: var(--mds-color-track);
 }
 
 .mds-gallery-dot:active::after {
@@ -143,7 +162,11 @@
   z-index: var(--mds-layer-sheet-2);
   display: flex;
   flex-direction: column;
-  animation: mds-gallery-viewer-in var(--mds-motion-duration-sm) linear;
+  /* R2-D8 (العين الجديدة): the viewer ENTERS on the library's own
+     micro curve — was `linear` while its exit already rode
+     ease-exit, two curves for one layer against معيار الحركة 0.7
+     («الحركة تستعير منحنياتها من نظام واحد»). Same duration-sm. */
+  animation: mds-gallery-viewer-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro);
 }
 
 .mds-gallery-viewer--closing {
@@ -386,3 +409,4 @@
 .mds-gallery-overlay > *:disabled:active::before {
   transform: none;
 }
+

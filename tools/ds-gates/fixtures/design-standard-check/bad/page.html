@@ -28,6 +28,14 @@
   .mds-button--primary { background: #0E3E46; color: #fff; }
   .mds-button--secondary { background: #fff; color: #0E3E46; border: 1px solid #C9D2D6; }
   .mds-action-bar { display: flex; padding: 12px 16px; background: #fff; }
+  /* الفحص 48/49 (القرار 75): أسطح متتالية بصف واحد، وقراءة معروضة مرتين */
+  .mds-hero-surface { display: flex; flex-direction: column; padding: 16px; background: #fff; border-radius: 16px; }
+  .mds-hero-label, .mds-metric-label { font-size: 13px; color: #667; margin: 0; }
+  .mds-hero-value, .mds-metric-value { font-size: 32px; font-weight: 700; margin: 0; }
+  .mds-section-count, .mds-section-caption { font-size: 13px; color: #667; margin: 0; }
+  .mds-object-row-title { font-weight: 600; }
+  .mds-object-row-value { font-weight: 600; margin-inline-start: auto; }
+
   .mds-empty-state { display: flex; flex-direction: column; gap: 16px; background: #fff; border-radius: 16px; padding: 16px; }
   .mds-empty-state-sentence { margin: 0; }
   .mds-entity-mark { display: inline-flex; width: 44px; height: 44px; background: #F0E7E1; border-radius: 10px; align-items: center; justify-content: center; }
@@ -127,7 +135,14 @@
     <div role="listbox"><div role="option">أي يوم</div><div role="option">السبت</div></div>
     <button type="button" id="bad-sheet-close">إغلاق</button>
   </div>
+
+  <!-- 48 (ط.1/القرار 75): سطحان متتاليان أشقاء، كل منهما صف ObjectRow واحد -->
+  <div class="p48-run" style="display:flex;flex-direction:column;gap:12px;">
+    <div class="mds-surface"><button type="button" class="mds-object-row"><span class="mds-object-row-label">حجز عمّان</span></button></div>
+    <div class="mds-surface"><button type="button" class="mds-object-row"><span class="mds-object-row-label">حجز الزرقاء</span></button></div>
+  </div>
   <script>
+
     // 128: الخلية تفتح ورقة صفوفها لا تغلق بالاختيار — مثال مخالف للبصمة
     (function () {
       var sheet2 = document.getElementById('bad-sheet-2');
@@ -271,6 +286,23 @@
 
     <!-- الفحص 1 — عنصر أعرض من الصفحة (خارج أي ممر تمرير) -->
     <div class="wide">أعرض من الشاشة</div>
+    <!-- الفحص 47 (مراجعة الهاتف، البند 136) — شبكة الأقسام المنهارة: ثماني
+         بلاطات على عمودين ضخمين والاسم يتسع بسطرين في بلاطة الأربعة —
+         عين المالك رأت هذا بعينها على هاتفه (كانت كل الفحوص خضراء) -->
+    <div style="margin:16px">
+      <div data-ds-check="quick-actions" class="mds-quick-actions-grid mds-quick-actions-grid--rows-2">
+        <div class="mds-quick-actions-grid-track" style="display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))">
+          <div class="mds-quick-actions-tile" style="display:flex;flex-direction:column;align-items:center;gap:8px;min-height:96px;padding:12px 4px;background:#fff;border:1px solid #C9D2D6;border-radius:12px"><span class="mds-quick-actions-tile-label" style="font-size:14px">التغليف</span></div>
+          <div class="mds-quick-actions-tile" style="display:flex;flex-direction:column;align-items:center;gap:8px;min-height:96px;padding:12px 4px;background:#fff;border:1px solid #C9D2D6;border-radius:12px"><span class="mds-quick-actions-tile-label" style="font-size:14px">مواد غذائية</span></div>
+          <div class="mds-quick-actions-tile" style="display:flex;flex-direction:column;align-items:center;gap:8px;min-height:96px;padding:12px 4px;background:#fff;border:1px solid #C9D2D6;border-radius:12px"><span class="mds-quick-actions-tile-label" style="font-size:14px">معدات مطاعم</span></div>
+          <div class="mds-quick-actions-tile" style="display:flex;flex-direction:column;align-items:center;gap:8px;min-height:96px;padding:12px 4px;background:#fff;border:1px solid #C9D2D6;border-radius:12px"><span class="mds-quick-actions-tile-label" style="font-size:14px">العدد</span></div>
+          <div class="mds-quick-actions-tile" style="display:flex;flex-direction:column;align-items:center;gap:8px;min-height:96px;padding:12px 4px;background:#fff;border:1px solid #C9D2D6;border-radius:12px"><span class="mds-quick-actions-tile-label" style="font-size:14px">التنظيف</span></div>
+          <div class="mds-quick-actions-tile" style="display:flex;flex-direction:column;align-items:center;gap:8px;min-height:96px;padding:12px 4px;background:#fff;border:1px solid #C9D2D6;border-radius:12px"><span class="mds-quick-actions-tile-label" style="font-size:14px">الصيانة</span></div>
+          <div class="mds-quick-actions-tile" style="display:flex;flex-direction:column;align-items:center;gap:8px;min-height:96px;padding:12px 4px;background:#fff;border:1px solid #C9D2D6;border-radius:12px"><span class="mds-quick-actions-tile-label" style="font-size:14px">معدات صناعية</span></div>
+          <div class="mds-quick-actions-tile" style="display:flex;flex-direction:column;align-items:center;gap:8px;min-height:96px;padding:12px 4px;background:#fff;border:1px solid #C9D2D6;border-radius:12px"><span class="mds-quick-actions-tile-label" style="font-size:14px">كل الأقسام</span></div>
+        </div>
+      </div>
+    </div>
   </main>
 </body>
 </html>

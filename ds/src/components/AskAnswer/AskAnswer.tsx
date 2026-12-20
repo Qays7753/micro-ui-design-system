@@ -8,6 +8,10 @@
  *   arrive as children and space themselves with row-gap.
  * - Loading: AskThinking takes the answer's place. Error: the caption
  *   «لم يكتمل الجواب.» + the text Button «أعد المحاولة».
+ * - Decision 74(هـ): the answer's own small action row (IconButton
+ *   «انسخ» under the LAST completed answer alone) renders in the idle
+ *   state alone; the suggestions' FIRST appearance fades in on
+ *   motion.duration.sm (never during the stream).
  * - Screen reader (§7.4 item 7): «Micro:» before the text; the polite
  *   region announces at completion (23.17) — the region carries the
  *   answer's words only once complete, never the working state.
@@ -17,6 +21,7 @@ import { t } from '../../i18n/ar';
 import { AskSymbolIcon } from '../../icons';
 import { AskThinking } from '../AskThinking/index';
 import { Button } from '../Button/index';
+import { IconButton } from '../IconButton/index';
 import type { AskAnswerProps } from './AskAnswer.types';
 import './AskAnswer.css';
 
@@ -25,6 +30,7 @@ export function AskAnswer({
   state = 'idle',
   suggestions,
   onSuggestion,
+  actions,
   onRetry,
   className,
   id,
@@ -72,21 +78,39 @@ export function AskAnswer({
         </>
       )}
     
+      {state === 'idle' && actions && actions.length ? (
+        <div className="mds-ask-actions" role="group" aria-label={t('ask.actions')}>
+          {actions.map((action, i) => (
+            <IconButton
+              key={`${action.label}-${i}`}
+              label={action.label}
+              onPress={action.onPress}
+              className="mds-ask-action"
+            >
+              {action.icon}
+            </IconButton>
+          ))}
+        </div>
+      ) : null}
+
       {state !== 'loading' && suggestions && suggestions.length ? (
         <div className="mds-ask-suggestions" role="group" aria-label={t('ask.suggestions')}>
           {/* K2.4: up to 4 in the EMPTY conversation, up to 3 after each
               answer — the channel's own max is 4 (the spec's ceiling);
               the host passes the conversation's own count. */}
-          {suggestions.slice(0, 4).map((s) => (
-            <button
-              key={s}
-              type="button"
-              className="mds-ask-suggestion mds-button mds-button--secondary mds-button--sm"
-              onClick={() => onSuggestion?.(s)}
-            >
-              {s}
-            </button>
-          ))}
+          {suggestions.slice(0, 4).map((s) => {
+            const text = typeof s === 'string' ? s : s.text;
+            return (
+              <button
+                key={text}
+                type="button"
+                className="mds-ask-suggestion"
+                onClick={() => onSuggestion?.(text)}
+              >
+                {text}
+              </button>
+            );
+          })}
         </div>
       ) : null}</div>
   );

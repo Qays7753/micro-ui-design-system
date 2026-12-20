@@ -12,8 +12,8 @@ import type { ChipOption } from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { movementSearchText } from '../barSearch';
 import { useSim, useSimDispatch } from '../../state/store';
-import { ContextBarShell, moneyText } from '../parts';
-import { dateDisplay, time12 } from '../../format';
+import { ContextBarShell } from '../parts';
+import { dateDisplay, filsToMoneyString } from '../../format';
 import { SimActionBar } from '../../shell/SimActionBar';
 import { SCREEN_NAMES } from '../../texts';
 import { FUNDS, MOVEMENT_OP_WORDS } from '../../data';
@@ -83,20 +83,27 @@ export function MovementsScreen() {
             <div className="sim-mov-head" role="heading" aria-level={2}>
               {/* R3/الفحص 21: تاريخ رأس المجموعة معزول LTR (عنصري أنا). */}
               <span className="sim-mov-head__date"><IsolatedText text={dateDisplay(group.date) ?? group.date} /></span>
-              <Money className="sim-mov-head__sum" value={moneyText(groupNet(group.list))} />
+              <Money className="sim-mov-head__sum" value={filsToMoneyString(groupNet(group.list))} />
             </div>
-            {/* L4/P1 (الفحص 6): الصفوف داخل سطح — لا صف يتيم خارج Surface. */}
-            <Surface>
-              <div className="sim-rows">
+            {/* أ.4 (75أ): الصفوف أبناء السطح مباشرة — density="list"
+                يرسم الخط الرفيع بين كل صفين متجاورين من المكتبة، يبدأ
+                بعد أيقونة الاتجاه (ط.2: «الخط الداخلي يبدأ بعد الأيقونة»)
+                ولا خط بعد آخر صف — بلا غلاف sim-rows (الغلاف يفصل الصف
+                عن السطح فينكسر مبدّل الأبناء المباشرين للفاصل). */}
+            <Surface density="list">
               {group.list.map((m) =>
+                /* 78د (قرار المالك بعد مراجعة 0.17.5): التاريخ وحده هو
+                    القراءة الأولى للصف — وهو في رأس المجموعة المثبت
+                    أعلاه بتاريخه ومجموعه — والوقت تفصيل لا يعرض في
+                    الصف أصلاً: مكانه ورقة تفاصيل الحركة عند الضغط
+                    (كان الوقت يظهر تحت المبلغ). */
                 m.type === 'transfer' ? (
                   <TransferRow
                     key={m.id}
                     from={FUNDS.find((f) => f.id === m.from)?.name ?? '—'}
                     to={FUNDS.find((f) => f.id === m.to)?.name ?? '—'}
                     caption={m.note || MOVEMENT_OP_WORDS[m.op]}
-                    value={moneyText(m.amount)}
-                    time={time12(m.time) ?? undefined}
+                    value={filsToMoneyString(m.amount)}
                     onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
                   />
                 ) : (
@@ -104,14 +111,12 @@ export function MovementsScreen() {
                     key={m.id}
                     label={m.party ?? m.note ?? MOVEMENT_OP_WORDS[m.op]}
                     caption={FUNDS.find((f) => f.id === m.fund)?.name}
-                    value={moneyText(m.amount)}
+                    value={filsToMoneyString(m.amount)}
                     direction={m.type === 'in' ? 'in' : 'out'}
-                    time={time12(m.time) ?? undefined}
                     onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
                   />
                 ),
               )}
-              </div>
             </Surface>
           </div>
         ))

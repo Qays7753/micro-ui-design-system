@@ -2,9 +2,14 @@
  * AskComputedResult — a computed number inside an answer
  * (BATCH2-SPECS §7.5).
  *
- * - A Surface with the surface-edge border (on the panel's white
- *   background): MetricSmall (the label + the number-lg), then 8, then
- *   the source link «كيف حُسبت؟» (caption-strong, underlined 23.24(9)).
+ * - Decision 79 (MICRO-POLISH-R2 §6, ف3/ف7/ف21): NO box and NO
+ *   «النتيجة» label — the NUMBER FIRST alone in type.number-lg, then
+ *   the context sentence under it, then «كيف حُسبت؟» as a text button
+ *   in brand-text with NO underline (ف21: the element itself presses;
+ *   the drawn underline was the old 23.24(9) link look). The number
+ *   appears ONCE — the sentence's own amount stays the sentence's
+ *   (the sim must not repeat the figure; ف3's exhibit was the box
+ *   repeating «294.750 د» under a sentence already carrying it).
  * - ق1: NO source (items) → the component does not render at all.
  * - The link opens the second sheet (sheet-2): «مصدر الرقم», the way
  *   line, and the source rows.
@@ -13,7 +18,6 @@
  */
 import { useState } from 'react';
 import { t } from '../../i18n/ar';
-import { MetricSmall } from '../MetricSmall/index';
 import { Sheet } from '../Sheet/index';
 import { Surface } from '../Surface/index';
 import type { AskComputedResultProps } from './AskComputedResult.types';
@@ -36,7 +40,10 @@ export function AskComputedResult({
 
   return (
     <>
-      <Surface
+      {/* 79 (§6): الرقم أولًا بلا صندوق ولا عنوان «النتيجة» (ف3/ف7) —
+          ثم جملة السياق caption، ثم «كيف حُسبت؟» نصي بلون brand-text
+          بلا خط تحته (ف21). */}
+      <div
         ref={ref}
         id={id}
         style={style}
@@ -44,16 +51,22 @@ export function AskComputedResult({
         data-ds-check="ask-computed-result"
         {...rest}
       >
-        <MetricSmall label={label} value={value} trailing={trailing} />
+        <bdi className="mds-ask-computed-value mds-type-number-lg" dir="ltr">
+          {value}
+          {trailing ? ` ${trailing}` : ''}
+        </bdi>
+        {items.caption ? (
+          <p className="mds-ask-computed-context mds-type-caption">{items.caption}</p>
+        ) : null}
         <button
           type="button"
-          className="mds-ask-computed-link mds-type-caption-strong"
+          className="mds-ask-computed-link mds-type-label"
           aria-label={t('sr.howCalculated', { label })}
           onClick={() => setOpen(true)}
         >
           {t('ask.howCalculated')}
         </button>
-      </Surface>
+      </div>
       {open ? (
         <Sheet label={t('ask.numberSource')} onDismiss={() => setOpen(false)}>
           <div className="mds-sheet-body">

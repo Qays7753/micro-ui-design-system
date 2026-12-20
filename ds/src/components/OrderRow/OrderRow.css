@@ -47,11 +47,20 @@
   align-self: stretch;
 }
 
-/* The first line: the name (one line, ellipsized — the badge never
-   clips) then 8 then the badge. */
+/* The first line: the name (one line, ellipsized ONLY after the wrap is
+   exhausted — R2-B1) then 8 then the badge. */
 .mds-order-row-first {
   display: flex;
   align-items: center;
+  /* R2-B1 (العين الجديدة): one coherent wrap — the name keeps its full
+     content width first and the BADGE wraps below when the two cannot
+     share the line; the name ellipsizes only when it ALONE overflows the
+     line («القصّ عند اكتمال السطر لا قبل الالتفاف»). Before: no wrap
+     here meant the name carried the whole squeeze alone (measured live:
+     driver orders 390×100% — «ورشة الياسمين للخياطة» cut 141→130 so the
+     154px badge «بانتظار موافقته على السعر» kept its line; at 200% the
+     name was cut 286→124, a dead truncation on a line the badge owned). */
+  flex-wrap: wrap;
   gap: var(--mds-space-8);
   min-inline-size: 0;
 }
@@ -62,11 +71,41 @@
   overflow: hidden;
   text-overflow: ellipsis;
   min-inline-size: 0;
-  flex: 0 1 auto;
+  /* R2-B1: grows into the free line, shrinks ONLY after the badge had
+     its chance to wrap — the truncation is the LAST resort, never the
+     first (the badge is flex: none below and yields by wrapping). */
+  flex: 1 1 auto;
 }
 
 .mds-order-row-first .mds-status-badge {
   flex: none;
+}
+
+/* MARKET هـ.4 (MICRO-VISUAL-POLISH-1.0) — «إعلاناتي»'s row options. */
+
+/* The two-line title: the listing's own words break a second line
+   (clamped at two) instead of the manage row's one ellipsized line. */
+.mds-order-row--label-2 .mds-order-row-name {
+  white-space: normal;
+  overflow: hidden;
+  text-overflow: clip;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* The status badge at the ROW'S END: after the text column, centered
+   on the row — the title owns its line and the badge reads the row's
+   verdict at the end (the extra badge rides beside it, chip-gap). */
+.mds-order-row-end {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0 var(--mds-layout-chip-gap);
+  align-self: center;
+  max-inline-size: 40%;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 .mds-order-row-caption {
@@ -198,4 +237,14 @@
   height: var(--mds-size-dot-attention);
   border-radius: 50%;
   background-color: var(--mds-role-dot-attention);
+}
+
+/* القرار 75(أ) — the cover row's divider lead (MARKET 2.1.9 B3): the
+   line starts after the 64 cover EntityMark + its row-gap, at the
+   text's own start. The bare order row (ق2: no EntityMark) hands 0
+   (the Surface rule's fallback): its line starts at its own text — the
+   attention dot rides inside the row's start padding and never carries
+   the line. */
+.mds-order-row--cover {
+  --mds-row-divider-lead: calc(var(--mds-size-entity-64) + var(--mds-layout-row-gap));
 }

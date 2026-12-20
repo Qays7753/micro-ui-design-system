@@ -11,13 +11,19 @@
  *   h1 (L7). With `search` it is a surface pill (radius.full, hairline
  *   edge) that expands into the search field (K1.3); without it the
  *   name paints bare at the same position — never a button.
- * - K1.3: the expansion hides the tiles (motion.quick fade), the input
- *   takes the row (the name fades into the placeholder), the scrim
- *   (color.scrim at layer.scrim) rides under the bar over the screen,
- *   and the recents/results/states show under the bar. Clear inside
- *   the field (touch 48), Enter submits, Escape/scrim/back cancels the
- *   unsubmitted draft. Typing debounces onQueryChange by
- *   quality.search-debounce-ms. The library stores NOTHING (23.18).
+ * - Decision 79ج (MICRO-POLISH-R2 §7): the expansion is NATIVE, never a
+ *   web-popup — NO scrim and NO dropdown panel: the box expands in its
+ *   place by clip-path and the content UNDER the bar becomes the search
+ *   page on a fully opaque canvas (the original screen is never seen
+ *   behind it). The tiles hide (motion.exit.xs fade) and «إلغاء» — a
+ *   TEXT button, type.label-strong in brand-text, touch 48 — takes the
+ *   end slot: it replaces the in-field back arrow (K1.3: leaving
+ *   without submitting = cancel) and names exactly what happens.
+ *   Clear inside the field (XCircle, touch 48) when text exists, Enter
+ *   submits, Escape/back/إلغاء cancels the unsubmitted draft. Typing
+ *   debounces onQueryChange by quality.search-debounce-ms. The library
+ *   stores NOTHING (23.18). ف18: the instructive guidance line is GONE
+ *   (the placeholder suffices); ف19: no scrim, no panel.
  * - K1.4: the box expands by clip-path — never an animated width (M4).
  *   The field enters AT the box's own measured rect (the «from» frame
  *   carries the insets), then opens to the full row over the md step
@@ -34,7 +40,8 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from '../../lib/flush-sync';
 import { usePress } from '../../lib/use-press';
-import { BackIcon, ClearIcon, HistoryIcon, MoreIcon, SearchIcon } from '../../icons';
+import { ClearIcon, CloseIcon, HistoryIcon, MoreIcon, SearchIcon } from '../../icons';
+import { Skeleton } from '../Skeleton/Skeleton';
 import { t } from '../../i18n/ar';
 import { getToken } from '../../tokens/tokens';
 import type { ContextBarProps } from './ContextBar.types';
@@ -100,18 +107,34 @@ export function ContextBar({
    * (never an impure random during render). */
   const boxHintId = useId();
 
-  /* K1.2: the search icon hides when the name's own width falls under
-   * size.row-text-min-width (the hidden description stays) — measured,
-   * never guessed (the same discipline as the bar's own 200% growth). */
+  /* R2-S1 (العين الجديدة، القرار: لا يحتاج — عقد مكوّن قائم): the lens
+   * is PERMANENT. The old rule hid it whenever the name's own drawn width
+   * fell under size.row-text-min-width (96) — a FLOOR MEANT FOR ROW TEXT,
+   * so every short screen name («الطلبات» ≈46px) lost its lens on all
+   * screens (measured live: the hide class was on every bar). The new
+   * contract measures SQUEEZE, not the name: the lens hides only when the
+   * name is actually truncated (scrollWidth > clientWidth — the real
+   * pressure at 200%), and comes back only when the name owns the icon's
+   * full footprint again (icon 20 + layout.button-icon-gap by name) — a
+   * two-threshold hysteresis, so freeing the icon's own space can never
+   * oscillate the swap. The hidden description stays either way (K1.2). */
   const [iconHidden, setIconHidden] = useState(false);
   useLayoutEffect(() => {
     const name = nameRef.current;
     if (!name || typeof ResizeObserver === 'undefined') return;
-    const min = getToken('size.row-text-min-width');
-    const check = () => setIconHidden(name.getBoundingClientRect().width < min);
+    const iconSpace = 20 + getToken('layout.button-icon-gap');
+    const check = () => {
+      const slack = name.clientWidth - name.scrollWidth;
+      setIconHidden((hidden) => (hidden ? slack < iconSpace : slack < 0));
+    };
     check();
     const ro = new ResizeObserver(check);
     ro.observe(name);
+    /* Fonts landing after first paint can raise the name's content width
+     * at a constant client width — re-check once they are ready. */
+    if (typeof document !== 'undefined' && document.fonts?.ready) {
+      document.fonts.ready.then(() => check()).catch(() => {});
+    }
     return () => ro.disconnect();
   }, [expanded, label]);
 
@@ -233,9 +256,10 @@ export function ContextBar({
   };
 
   const { isPressed: boxPressed, pressProps: boxPress } = usePress({ onPress: openSearch });
-  const { isPressed: backPressed, pressProps: backPress } = usePress({ onPress: () => beginCollapse(true) });
+  /* 79ج: «إلغاء» تُغلق التوسيع كإلغاء — نفس عقد السهم القديم
+   * (K1.3: الكتابة بلا اعتماد لا تفلتر شيئاً أبدًا). */
+  const { isPressed: cancelPressed, pressProps: cancelPress } = usePress({ onPress: () => beginCollapse(true) });
   const { isPressed: morePressed, pressProps: morePress } = usePress({ onPress: onMore });
-  const { pressProps: scrimPress } = usePress({ onPress: () => beginCollapse(true) });
   const { isPressed: clearPressed, pressProps: clearPress } = usePress({
     onPress: () => {
       setDraft('');
@@ -255,6 +279,9 @@ export function ContextBar({
     variant === 'main' ? 'mds-context-bar--main' : '',
     caption ? 'mds-context-bar--scrolled' : '',
     expanded ? 'mds-context-bar--searching' : '',
+    /* R2-S2 (العين الجديدة): the closing phase is on the root too — the
+     * scrim rides its own exit fade while the field reverses its clip. */
+    expanded && clip?.mode === 'closing' ? 'mds-context-bar--closing' : '',
     className,
   ]
     .filter(Boolean)
@@ -365,19 +392,6 @@ export function ContextBar({
               if (e.propertyName === 'clip-path' && clip?.mode === 'closing') finishCollapse();
             }}
           >
-            <button
-              type="button"
-              className={[
-                'mds-context-bar-back',
-                backPressed ? 'mds-context-bar-back--pressed' : '',
-              ]
-                .filter(Boolean)
-                .join(' ')}
-              aria-label={t('button.back')}
-              {...backPress}
-            >
-              <BackIcon />
-            </button>
             <input
               ref={inputRef}
               className="mds-context-bar-input mds-type-body-strong"
@@ -408,6 +422,26 @@ export function ContextBar({
             ) : null}
           </div>
         ) : null}
+
+        {/* 79ج (MICRO-POLISH-R2 §7): «إلغاء» نصية في جهة النهاية —
+            تحل محل سهم الرجوع داخل المربع: تُقرأ على المنصتين وتقول
+            بالضبط ماذا يحدث (K1.3: الخروج بلا اعتماد = إلغاء).
+            type.label-strong بلون brand-text ولمس 48. تدخل بإزاحة
+            motion.tab.shift وشفافية بعد motion.value.overlap. */}
+        {expanded ? (
+          <button
+            type="button"
+            className={[
+              'mds-context-bar-cancel',
+              cancelPressed ? 'mds-context-bar-cancel--pressed' : '',
+            ]
+              .filter(Boolean)
+              .join(' ')}
+            {...cancelPress}
+          >
+            {t('button.cancel')}
+          </button>
+        ) : null}
       </div>
 
       <div className="mds-context-bar-end" aria-hidden={expanded || undefined}>
@@ -435,10 +469,21 @@ export function ContextBar({
           open or applied: the scrim (layer.scrim) over the screen, the
           recents, the results, the states, and the applied row. */}
       {expanded ? (
+        /* 79ج (ف19): لا غشاء ولا لوحة منبثقة — المحتوى تحت الشريط
+           يُستبدل بمحتوى البحث على canvas معتم بالكامل؛ الشاشة
+           الأصلية لا تُرى خلفه (لا شفافية على الإطلاق). */
         <div className="mds-context-bar-below">
-          <div className="mds-context-bar-scrim" {...scrimPress} />
           {showRecent ? (
             <div className="mds-context-bar-recent">
+              {/* R2-S5 (العين الجديدة): the recents' own section header — the
+                  rows floated nameless under the bar (a «سلمى» row read as
+                  a RESULT, not a record). The library's small section
+                  header style: caption-strong in text-secondary, the rows
+                  it names right under it. «امسح الكل» stays Decision 62's
+                  own text in the host's results slot. */}
+              <p className="mds-context-bar-recent-title mds-type-caption-strong">
+                {t('search.recentTitle')}
+              </p>
               {recent!.slice(0, 5).map((text) => (
                 <RecentRow key={text} text={text} onPress={onRecentPress} onRemove={onRecentRemove} />
               ))}
@@ -447,7 +492,14 @@ export function ContextBar({
           {showPanel ? (
             <div className="mds-context-bar-panel" aria-live="polite">
               {searchState === 'loading' ? (
-                <p className="mds-context-bar-state mds-type-caption">{t('search.searching')}</p>
+                /* 79ج: لا سطر «جارٍ البحث…» — ثلاثة صفوف هيكلية
+                   (motion.skeleton.*) بلا نص؛ تظهر بعد
+                   skeleton.show-after عبر CSS animation-delay. */
+                <div className="mds-context-bar-loading" aria-hidden="true">
+                  {[0, 1, 2].map((i) => (
+                    <Skeleton key={i} variant="body" className="mds-context-bar-loading-row" />
+                  ))}
+                </div>
               ) : null}
               {searchState === 'empty' ? (
                 <div className="mds-context-bar-state">
@@ -470,6 +522,11 @@ export function ContextBar({
               {results}
             </div>
           ) : null}
+          {/* R4-3 (العين الجديدة): the first open with NOTHING to show — no
+              results yet, no recents — was a dark scrim with not one word
+              in it. A light guidance line names what the field searches;
+              real content (states, results, recents) replaces it the
+              moment it exists. */}
         </div>
       ) : applied ? (
         <div className="mds-context-bar-applied">
@@ -488,8 +545,11 @@ export function ContextBar({
   );
 }
 
-/** The recent row (K1.3): the history icon 20, the text, the clear
- *  IconButton for removing it — the host stores the list, not us. */
+/** The recent row (K1.3): the history icon 20, the text, the remove —
+ *  the host stores the list, not us. R2-S5 (العين الجديدة): the remove
+ *  is the CALM Phosphor X (no disc) in text-secondary — never the
+ *  field's own x-circle fill, so a row's delete never reads as the
+ *  field's clear; its SR label names the row it removes. */
 function RecentRow({
   text,
   onPress,
@@ -513,10 +573,10 @@ function RecentRow({
         <button
           type="button"
           className="mds-context-bar-recent-remove"
-          aria-label={t('sr.clearSearch')}
+          aria-label={t('sr.removeRecent', { text })}
           {...removePress}
         >
-          <ClearIcon size={20} />
+          <CloseIcon size={20} />
         </button>
       ) : null}
     </div>

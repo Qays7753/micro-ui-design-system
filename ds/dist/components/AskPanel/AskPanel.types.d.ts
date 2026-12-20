@@ -14,6 +14,38 @@ export interface AskPanelProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onC
     /** The conversation: AskUserMessage / AskThinking / AskAnswer /
      *  AskLimit nodes — the app composes them. */
     children?: ReactNode;
+    /** R4-9 (العين الجديدة): the conversation holds NO messages yet —
+     *  the first open's welcome + suggestions DISTRIBUTE (auto margins
+     *  center them, and the cluster starts from the top when it
+     *  overflows) instead of gluing to the bottom above the writing
+     *  box. The first message flips it off and the bottom glue (K2.3's
+     *  own chat behaviour) returns. The app owns the truth of the flag
+     *  (its turns list) — the welcome content stays its own. */
+    empty?: boolean;
+    /** القرار 75(ز1): the EMPTY conversation's greeting — rendered at the
+     *  conversation's CENTER (auto margins) as the Micro symbol 48
+     *  (size.empty-mark, aria-hidden) then the text in title-section.
+     *  Only painted while `empty` holds; the first message returns the
+     *  bottom glue. The app owns the words («كيف أساعدك في {المشروع}
+     *  اليوم؟»). */
+    welcome?: ReactNode;
+    /** القرار 79د (MICRO-POLISH-R2 §6): the suggestions — ONE
+     *  horizontal scrolling row of chips above the writing capsule, up
+     *  to 6, each a NEUTRAL chip (surface-well, no border, radius.full)
+     *  with a small 16 icon in text-secondary then the label in
+     *  type.label — NEVER terracotta. A plain string paints no icon
+     *  (the host's own quick asks); an object names its icon from the
+     *  23.23 vocabulary by semantic name (calendar/chart/debt/fund-cash/
+     *  note). The suggestions stay per-time (79د) the host's own logic.
+     *  Post-answer suggestions stay with their AskAnswer (74هـ) — this
+     *  slot serves the empty greeting and the answer-follow-ups alike. */
+    suggestions?: (string | {
+        text: string;
+        icon?: 'calendar' | 'chart' | 'debt' | 'fund-cash' | 'note';
+    })[];
+    /** The empty-state suggestion press — the ONLY send path (the chip
+     *  sends directly, K2.4's own behaviour in its new home). */
+    onSuggestion?: (text: string) => void;
     /** Reports the field's text as it changes. */
     onChange?: (value: string) => void;
     /** The send press («أرسل») — the ONLY send path (no auto-send). */

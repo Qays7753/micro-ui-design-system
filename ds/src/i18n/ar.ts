@@ -53,6 +53,9 @@ export const arBase = {
   'button.recordPayment': { kind: 'button', text: 'سجّل دفعة' },
   'button.deleteMovement': { kind: 'button', text: 'احذف الحركة' },
   'button.back': { kind: 'button', text: 'رجوع' },
+  /* 79ج (MICRO-POLISH-R2 §7): نص زر الإلغاء في بحث الشريط — يحل محل
+     سهم الرجوع داخل المربع. */
+  'button.cancel': { kind: 'button', text: 'إلغاء' },
   'button.retry': { kind: 'button', text: 'أعد المحاولة' },
   'button.recordMovement': { kind: 'button', text: 'سجّل حركة' },
   'button.reviewAndSave': { kind: 'button', text: 'راجع واحفظ' },
@@ -513,8 +516,14 @@ export const arBase = {
   'l.age_months': { kind: 'help', text: 'منذ {n} أشهر' },
   'l.age_months_many': { kind: 'help', text: 'منذ {n} شهراً' },
   // MA3 lab labels (the manage options' garden).
-  'lab.modeDetailed': { kind: 'badge', text: 'تفصيلي' },
-  'lab.modeCompact': { kind: 'badge', text: 'مختصر' },
+  'lab.money79zTitle': { kind: 'title', text: '79ز: الشكل الواحد' },
+  'lab.money79zSep': { kind: 'badge', text: '—' },
+  'lab.tileContentHeight': { kind: 'title', text: 'ارتفاع المحتوى 79أ' },
+  'lab.chipsKinds': { kind: 'title', text: 'الأنواع الثلاثة ف12' },
+  'lab.filtersCounter': { kind: 'button', text: 'الفلاتر' },
+  'lab.chipsOneLine': { kind: 'title', text: 'سطر واحد ف20' },
+  'lab.tileAtCustomers': { kind: 'caption', text: 'عند 3 عملاء' },
+  'lab.tileAtSuppliers': { kind: 'caption', text: 'عند 4 موردين' },
   'lab.muted': { kind: 'badge', text: 'مكتوم' },
   'lab.balance': { kind: 'badge', text: 'الرصيد' },
   'lab.fractionalQty': { kind: 'badge', text: 'كمية كسرية' },
@@ -879,6 +888,12 @@ export const arBase = {
   'monthGrid.plainOrders': { kind: 'badge', text: 'طلبات سادة' },
   'monthGrid.plainView': { kind: 'badge', text: 'عرض سادة' },
   'monthGrid.collapsible': { kind: 'badge', text: 'قابل للطيّ' },
+  // البند 157 (القرار 73أ): الطي المتتبع بالإصبع — درجات السلم المثبتة
+  // والاكتساح الحي (المضيف يمرر التقدّم والمكتبة ترسمه فقط).
+  'monthGrid.collapseP0': { kind: 'badge', text: 'تقدّم 0' },
+  'monthGrid.collapsePHalf': { kind: 'badge', text: 'تقدّم ½' },
+  'monthGrid.collapseP1': { kind: 'badge', text: 'تقدّم 1' },
+  'monthGrid.collapseSweep': { kind: 'badge', text: 'اكتساح حي' },
   'state.monthTitle': { kind: 'badge', text: 'عنوان الشهر' },
   'lab.periodDayRow': { kind: 'badge', text: 'تنقّل يومي' },
   'lab.periodMonthOnlyRow': { kind: 'badge', text: 'شهر فقط' },
@@ -1115,6 +1130,9 @@ export const arBase = {
   'ask.stateLabeled': { kind: 'badge', text: 'بلاطة بتسمية' },
   'ask.foldAfterOpen': { kind: 'button', text: 'أوقف التسمية' },
   'ask.showLabelAgain': { kind: 'button', text: 'أعد التسمية' },
+  /* القرار 74(هـ): أفعال الجواب — «انسخ» تحت آخر جواب مكتمل وحده. */
+  'ask.actions': { kind: 'title', text: 'أفعال الجواب' },
+  'ask.copyAnswer': { kind: 'button', text: 'انسخ' },
   'ask.stateInvite': { kind: 'badge', text: 'الدعوة (ح41)' },
   'ask.armInvite': { kind: 'button', text: 'سلّح الدعوة' },
   'ask.inviteTip': { kind: 'sentence', text: 'اسأل مايكرو' },
@@ -1200,9 +1218,19 @@ export const arBase = {
   'search.searching': { kind: 'help', text: 'جارٍ البحث…' },
   'search.empty': { kind: 'empty', text: 'لا نتائج لـ«{query}» في {screen}.' },
   'search.emptyHint': { kind: 'help', text: 'جرّب كلمة أقصر أو تحقق من الإملاء.' },
+  /* R4-3 (العين الجديدة): the first open with nothing to show — a light
+     guidance line instead of a wordless dark scrim (one line, the field's
+     own placeholder tone). */
+  // search.idleHint حُذف: ف18 (79ج/R2 §7) حذف السطر الإرشادي من الشاشة — المفتاح مات بلا مستخدم.
   'search.error': { kind: 'error', text: 'تعذّر البحث.' },
   'search.applied': { kind: 'badge', text: 'بحث: {query}' },
   'search.resultsCount': { kind: 'screen-reader', text: '{count} نتائج في {screen}' },
+  /* R2-S5 (العين الجديدة): the recents block's own section header — the
+     rows floated nameless under the bar (a «سلمى» row read as a result,
+     not a record), and the row's own remove names WHAT it removes (the
+     old label «امسح البحث» is the field's action, not the row's). */
+  'search.recentTitle': { kind: 'title', text: 'عمليات البحث الأخيرة' },
+  'sr.removeRecent': { kind: 'screen-reader', text: 'إزالة «{text}» من عمليات البحث الأخيرة' },
   'search.in': { kind: 'placeholder', text: 'ابحث في {area}' },
   'lab.h.searchField': { kind: 'title', text: 'بحث داخل قسم' },
   'lab.h.textArea': { kind: 'title', text: 'نص متعدد الأسطر' },

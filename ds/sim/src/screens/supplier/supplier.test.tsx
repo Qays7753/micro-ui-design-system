@@ -57,7 +57,9 @@ describe('SA7ج — المورد في مواصفة السوق (S-01)', () => {
     // (أكّد التوفر، وعدّل وأعد الإرسال، وأعد النشر) وسبب الإدارة بلا حد.
     expect(screen.getAllByText('أكّد التوفر').length).toBeGreaterThan(0);
     expect(screen.getAllByText('عدّل وأعد الإرسال').length).toBeGreaterThan(0);
-    expect(screen.getByText(/غير واضحة/)).toBeTruthy();
+    // هـ.4: الافتراضي «الكل» — «تحتاج إجراء» في مقدمته، وسبب الإدارة في
+    // سطر الصف الواحد (قد يظهر في أكثر من صف فالكلية تعرض الكل).
+    expect(screen.getAllByText(/غير واضحة/).length).toBeGreaterThan(0);
     // تبويب «منشورة»: زر «منشور» الوحيد هو «تحديث سريع» (قرار 11)،
     // ومعه «تعديل قيد المراجعة» الشارة الثانية (3.1 — 20941).
     await press(screen.getByText(/منشورة \(/).closest('button') ?? screen.getByText(/منشورة \(/));

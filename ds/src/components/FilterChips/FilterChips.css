@@ -13,16 +13,19 @@
   box-sizing: border-box;
   width: 100%;
   min-height: var(--mds-size-touch-min);
-  /* #84 (الملحق ب، P4 + الفحص 44): لا صف فلاتر يتمرر أفقياً — «الحركات:
-     ثلاث رقائق تتسع في صف بلا تمرير». عند الضيق (320، أو خط 200%)
-     الرقاقات تلتف لسطرين بدل الفيض: wrap يمنع scrollWidth > clientWidth
-     من الأساس، وصف التمرير القديم (9.1) حلّ محلّه قرار الملحق ب. */
-  flex-wrap: wrap;
+  /* 79(…) / القسم 3 + ف20 (MICRO-POLISH-R2-1.0): سطر واحد يتحرك
+     أفقياً — «بلا لفّ على سطرين. الأحجام المختلفة طبيعية في شريط
+     واحد». التفاف القرار 65/#84 لصفوف الفلاتر ملغى هنا؛ صف
+     الاختصارات (75و) كان أول المستثنين واليوم الصف كله بالاستثناء
+     نفسه: حافة ظاهرة ≥ scroll-peek-min (ضمان المكوّن نفسه، أسفل)
+     وشريط تمرير مخفي (ف1). الخلايا layout="cells" تظل كما هي
+     (ملحق ب: أربع خلايا بلا تمرير). */
+  flex-wrap: nowrap;
   /* أ17 (#24): the row's own block padding would stack on the chip's
      touch box and grow the row past 48 — it stays 0. */
   padding-block: 0;
   padding-inline: 0;
-  overflow-x: visible;
+  overflow-x: auto;
   /* iOS Safari (16.4+, a target) ignores scrollbar-width — the WebKit rule
      below hides the bar there; documented deviation like TextField's
      ::selection (REPORT S4-3). */
@@ -39,6 +42,34 @@
    the content it belongs to. */
 .mds-filter-chips > .mds-filter-chip:last-child {
   margin-inline-end: var(--mds-layout-chip-padding);
+}
+
+/* DECISION 75(و) — the quick-LINKS strip (layout="links"): the same
+   chips in ONE row that scrolls horizontally, the first owner-granted
+   scoped exception to decision 65's wrap (for the STATELESS shortcut
+   row alone: a hidden filter is a result the user can't see; a hidden
+   shortcut is just a shortcut). 79(…) / القسم 3 + ف20 widened the
+   ONE-LINE rule to the filter strip itself, so the base now carries
+   it; the class stays as the hosts' own hook and for the ≤-6 guard
+   (throw) — it changes nothing by itself anymore. NO snap (L9: chips
+   never snap), the next edge peeks ≥ layout.scroll-peek-min whenever
+   the row overflows — the component GUARANTEES it (below) on both
+   layouts now. */
+.mds-filter-chips--links {
+  /* 79(…)/ف20: القاعدة الأساسية تحمل عقد السطر الواحد كاملاً — هذا
+     الصنف يبقى علامة DOM للمضيفين وحارس الستة (throw في المكوّن) ولا
+     يضيف شيئاً بنفسه. */
+}
+
+/* The peek-LEAD pad (75و): when the strip nudges its initial scroll to
+   guarantee the ≥24 peek, the FIRST chip absorbs the nudge in its own
+   start padding — a calc of tokens (chip-padding + scroll-peek-min +
+   chip-gap = 48 of capacity vs the 28 the math ever needs), never a
+   raw value — so its label never clips: the pill rides wider, the
+   nudge cuts only the pad, and the visible padding stays ≥ the
+   chip's own 16. */
+.mds-filter-chips--links > .mds-filter-chip--peek-lead {
+  padding-inline-start: calc(var(--mds-space-12) + var(--mds-layout-scroll-peek-min) + var(--mds-layout-chip-gap));
 }
 
 /* The chip (9.1): full radius, 16 inline padding, label typography;
@@ -69,7 +100,11 @@
   box-sizing: border-box;
   min-height: var(--mds-size-touch-min);
   padding-block: calc((var(--mds-size-touch-min) - var(--mds-size-chip)) / 2);
-  padding-inline: var(--mds-layout-chip-padding);
+  /* 79(…) / القسم 3: الحشوة الجانبية space.12 (كانت 16 من 9.1) —
+     وspace.8 من جهة الأيقونة عبر الـgap نفسه؛ الرمز المشترك
+     layout.chip-padding يبقى 16 لمستخدميه الآخرين (AmountField
+     وLinkedObjects وVoiceInput). */
+  padding-inline: var(--mds-space-12);
   border: none;
   border-radius: var(--mds-radius-full);
   background-color: transparent;
@@ -148,6 +183,39 @@
 .mds-filter-chip-label {
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* ف12 (79/…) — the select chip's caret: on-anchor on the selected
+   chip, rotating 180° while the host's list is open (§3 motion:
+   motion.duration.xs), and reduced motion drops the spin alone (the
+   chip itself keeps its instant states). */
+.mds-filter-chip-caret {
+  position: relative;
+  z-index: var(--mds-layer-sticky);
+  color: var(--mds-color-text-secondary);
+  transition: transform var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+  flex-shrink: 0;
+}
+
+.mds-filter-chip--selected .mds-filter-chip-caret {
+  color: var(--mds-color-on-anchor);
+}
+
+.mds-filter-chip--open .mds-filter-chip-caret {
+  transform: rotate(180deg);
+}
+
+/* The counter chip's filters icon 16 (§3: «الفلاتر» مع أيقونة) —
+   on-anchor with the selected shape, text-secondary when clean. */
+.mds-filter-chip-counter-icon {
+  position: relative;
+  z-index: var(--mds-layer-sticky);
+  color: var(--mds-color-text-secondary);
+  flex-shrink: 0;
+}
+
+.mds-filter-chip--selected .mds-filter-chip-counter-icon {
+  color: var(--mds-color-on-anchor);
 }
 
 /* Pressed: surface-pressed background — no scale, no ripple (23.2). Both
@@ -455,6 +523,12 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   border-radius: var(--mds-radius-sm);
+    /* 79/ف1 (MICRO-POLISH-R2-1.0): لا شريط تمرير ظاهر في أي عنصر يتمرر —
+       iOS Safari (16.4+, a target) ignores scrollbar-width, so the WebKit
+       rule below hides the bar there too; documented deviation like
+       FilterChips and TextField's ::selection (REPORT S4-3). */
+    /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+    scrollbar-width: none;
 }
 
 .mds-filter-menu-option {
@@ -573,4 +647,15 @@
   .mds-filter-menu--sheet {
     transform: none;
   }
+}
+
+/* Reduced motion (79/…): the caret and counter spin/transition drop —
+   the swap is instant (the chips' own reduced-motion rules above). */
+@media (prefers-reduced-motion: reduce) {
+  .mds-filter-chip-caret {
+    transition: none;
+  }
+}
+.mds-filter-menu-list::-webkit-scrollbar {
+  display: none;
 }

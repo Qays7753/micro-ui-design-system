@@ -79,6 +79,14 @@ const ICONS = [
   { semantic: 'edit', phosphor: 'pencil-simple', weights: ['regular'], size: 20, flip: false },
   { semantic: 'delta-up', phosphor: 'arrow-up', weights: ['bold'], size: 14, flip: false },
   { semantic: 'delta-down', phosphor: 'arrow-down', weights: ['bold'], size: 14, flip: false },
+  // القرار 79 (MICRO-POLISH-R2 §1, المالية): the debt direction arrows —
+  // «لك» (ArrowDownLeft, the money coming to you) and «عليك»
+  // (ArrowUpRight, the money you owe) — 20 in the fund tiles' name lines.
+  // NOT flipped: the reference's own RTL wireframe draws ↙ for «لك» and
+  // ↗ for «عليك» as-is (the direction is the DEBT's, not the
+  // reading order's).
+  { semantic: 'arrow-down-left', phosphor: 'arrow-down-left', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'arrow-up-right', phosphor: 'arrow-up-right', weights: ['regular'], size: 24, flip: false },
   { semantic: 'tone-done', phosphor: 'check', weights: ['bold'], size: 14, flip: false },
   { semantic: 'tone-waiting', phosphor: 'clock', weights: ['bold'], size: 14, flip: false },
   { semantic: 'tone-problem', phosphor: 'warning-circle', weights: ['bold'], size: 14, flip: false },
@@ -387,7 +395,9 @@ function askSymbolComponent() {
 // (viewBox 0 0 224 224). The three module colors map 1:1 to brand tokens
 // (brand-logo / brand-signal / brand-data — same hex values as tokens.json).
 // Used at 24 inside AskButton's bar tile (MAIN-SCREENS-1.1 §1.2 — the tile
-// form), 28 standalone, and 16 before an Ask answer. Never flipped.
+// form), 28 standalone, 16 before an Ask answer, and 48 in the empty
+// conversation's centered welcome (القرار 75ز1, size.empty-mark). Never
+// flipped.
 import type { SVGProps } from 'react';
 
 const SYMBOL = (
@@ -395,8 +405,8 @@ ${jsx}
 );
 
 export interface AskSymbolIconProps extends Omit<SVGProps<SVGSVGElement>, 'children' | 'width' | 'height'> {
-  /** 24 = AskButton's bar tile (size.icon-24, MAIN-SCREENS-1.1 §1.2) · 28 = standalone (size.ask-symbol) · 16 = inline before answers (size.ask-symbol-inline). */
-  size?: 16 | 24 | 28;
+  /** 24 = AskButton's bar tile (size.icon-24, MAIN-SCREENS-1.1 §1.2) · 28 = standalone (size.ask-symbol) · 16 = inline before answers (size.ask-symbol-inline) · 48 = the empty conversation's centered welcome (size.empty-mark, القرار 75ز1). */
+  size?: 16 | 24 | 28 | 48;
 }
 
 export function AskSymbolIcon({ size = 28, className, ...rest }: AskSymbolIconProps) {

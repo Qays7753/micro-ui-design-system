@@ -18,20 +18,22 @@ import {
   Button,
   ContextBar,
   IconButton,
-  KeyValueList,
   Money,
   ObjectRow,
+  SelectedIcon,
   Sheet,
   StatusBadge,
   Surface,
   TextField,
+  Toast,
   Well,
 } from '@micro/ds';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { moneyText } from '../parts';
 import { SimActionBar } from '../../shell/SimActionBar';
 import { liveDriver } from '../../delivery/parts';
+import { useToastExit } from '../../motion/toastMotion';
 import { SIM_DRIVER_ID } from '../../delivery/reducer';
 import { APPLY_VEHICLES } from './DriverApplyScreens';
 import type { DriverPriceBook } from '../../delivery/types';
@@ -46,6 +48,16 @@ export function DriverPricesScreen() {
   const [rows, setRows] = useState(saved.rows);
   const [inside, setInside] = useState<number | null>(saved.inside);
   const [addOpen, setAddOpen] = useState(false);
+  // R4-17 (HIG — الأفعال المدمرة ليست فعل الضغط الأول): حذف صف السعر
+  // صار زرًّا صريحًا بنغمة المشكلة في طرف الصف، والحذف يوقظ Toast
+  // «تراجع» (5000 كما في 23.12 — النمط المعتمد في «حذف من المتتبّع»
+  // في الطلبات) يعيد الصف إلى مكانه حتى «احفظ الأسعار». لمسة الصف
+  // نفسها لم تعد تحذف — الحذف قرار معلن لا فعل خفي.
+  const [deletedToast, setDeletedToast] = useState<string | null>(null);
+  const deletedExit = useToastExit(deletedToast !== null ? 5000 : Infinity);
+  // الصف المحذوف الأخير — يمسكه ref لا state حتى لا يُعاد رسم التوست
+  // عند تحديث قيمته أثناء دورة حياة التوست نفسها.
+  const deletedRowRef = useRef<DriverPriceBook['rows'][number] | null>(null);
   const governorate = driver?.home.governorate ?? 'محافظتك';
   const dirty =
     inside !== saved.inside || JSON.stringify(rows) !== JSON.stringify(saved.rows);
@@ -94,8 +106,24 @@ export function DriverPricesScreen() {
                 <ObjectRow
                   key={`${r.from}-${r.to}-${i}`}
                   label={`${r.from} ← ${r.to}`}
-                  value={<Money value={moneyText(r.amount)} mode="compact" />}
-                  onPress={() => setRows(rows.filter((_, x) => x !== i))}
+                  value={<Money value={moneyText(r.amount)} />}
+                  trailing={
+                    <Button
+                      variant="danger"
+                      size="sm"
+                      aria-label={`احذف سعر ${r.from} ← ${r.to}`}
+                      onPress={() => {
+                        const removed = rows[i]!;
+                        setRows(rows.filter((_, x) => x !== i));
+                        setDeletedToast(`${r.from} ← ${r.to}`);
+                        // «تراجع» يعيد الصف نفسه إلى موضعه (الأعمدة لا
+                        // تُرتَّب، فالإلحاق كافٍ) حتى «احفظ الأسعار».
+                        deletedRowRef.current = removed;
+                      }}
+                    >
+                      حذف
+                    </Button>
+                  }
                 />
               ))}
             </div>
@@ -103,7 +131,6 @@ export function DriverPricesScreen() {
         ) : (
           <p className="sim-apply-line">لا أسعار لطرق بعد.</p>
         )}
-        <p className="sim-form-section__caption">اضغط سعراً في القائمة لحذفه.</p>
         <Button variant="secondary" onPress={() => setAddOpen(true)}>
           أضف سعراً
         </Button>
@@ -120,6 +147,26 @@ export function DriverPricesScreen() {
         </SimActionBar>
       ) : null}
       {addOpen ? <AddPriceSheet rows={rows} onAdd={(row) => setRows([...rows, row])} onDismiss={() => setAddOpen(false)} /> : null}
+      {deletedToast !== null && deletedExit.visible ? (
+        <Toast
+          label={`حُذف سعر ${deletedToast}.`}
+          onDismiss={deletedExit.dismiss}
+          trailing={
+            <button
+              type="button"
+              className="sim-toast-undo"
+              onClick={() => {
+                const back = deletedRowRef.current;
+                if (back) setRows((rs) => [...rs, back]);
+                setDeletedToast(null);
+              }}
+            >
+              تراجع
+            </button>
+          }
+          className={deletedExit.closing ? 'sim-toast--closing' : undefined}
+        />
+      ) : null}
     </>
   );
 }
@@ -235,30 +282,39 @@ export function DriverEditScreen() {
           onChange={setPhone}
           caption={phone !== driver?.phone ? 'يصير الرقم الجديد رقم حسابك بعد القبول.' : undefined}
         />
-        <KeyValueList
-          items={[
-            { label: 'نوع السيارة', value: vehicleKind || '—' },
-            { label: 'رقم اللوحة', value: plate || '—' },
-          ]}
-        />
+        {/* R4-22: قائمة السيارات وحدها تعرض «نوع السيارة» — KeyValueList
+            المكرر (نوع السيارة ورقم اللوحة مرتين في الشاشة) حُذف؛ حقل
+            اللوحة الواحد تحته هو العرض الوحيد لقيمتها. */}
         <div className="sim-rows">
           {APPLY_VEHICLES.map((v) => (
             <button
               key={v.value}
               type="button"
               className="sim-apply-doc"
+              aria-pressed={vehicleKind === v.value}
               onClick={() => setVehicleKind(v.value)}
             >
               <span>{v.label}</span>
-              {vehicleKind === v.value ? <StatusBadge label="تغيّر" tone="info" /> : null}
+              {/* R4-22: مؤشر الاختيار الحقيقي (SelectedIcon كما في
+                  «مشاريعي») على المختار، وشارة «تغيّر» فقط حين اختار
+                  نوعًا يخالف المسجّل — لا على المختار لمجرد كونه مختارًا. */}
+              {vehicleKind === v.value ? <SelectedIcon size={16} /> : null}
+              {vehicleKind === v.value && v.value !== (driver?.vehicle.kind ?? '') ? (
+                <StatusBadge label="تغيّر" tone="info" />
+              ) : null}
             </button>
           ))}
         </div>
         <TextField label="رقم اللوحة" value={plate} onChange={setPlate} />
+        {/* R4-18: سبب تعطيل «أرسل للمراجعة» معلن بجواره (describedBy —
+            نمط «اقبل السائق») لا زر صامت يبدو مفعّلًا. */}
+        {!changed ? <p id="driver-edit-note" className="sim-form-section__caption">غيّر حقلاً لتفعيل الإرسال.</p> : null}
       </div>
       <SimActionBar>
         <ActionBar
           label="أرسل للمراجعة"
+          disabled={!changed}
+          describedBy="driver-edit-note"
           onPress={() => {
             if (!changed) return;
             dispatch({ type: 'driver/profileEdit', patch: { name, phone, vehicleKind, plate } });

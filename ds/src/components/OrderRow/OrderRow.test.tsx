@@ -259,3 +259,68 @@ describe('OrderRow — MARKET 2.1.9 options (B3, S-01)', () => {
     expect(container.querySelector('.mds-order-row-extra-status')).toBeNull();
   });
 });
+
+describe('R2-B1 (العين الجديدة): انضباط التفاف السطر الأول — الاسم بكامل عرضه والشارة تلتف دونه قصّ', () => {
+  it('the first line WRAPS (the badge yields by wrapping), and the name ellipsizes only as the LAST resort', () => {
+    const css = readFileSync(join(__dirname, 'OrderRow.css'), 'utf8');
+    // the reviewer measured it live (driver orders 390): «ورشة الياسمين
+    // للخياطة» was cut 141→130px so the 154px badge «بانتظار موافقته على
+    // السعر» kept its line — a dead truncation while the badge never
+    // yielded; at 200% the name was cut to 124 of its 286px. The wrap
+    // discipline: the name keeps its full content width first, the badge
+    // wraps below when they cannot share the line, and the name truncates
+    // only when it ALONE overflows the line.
+    expect(css).toMatch(/\.mds-order-row-first\s*\{[^}]*flex-wrap:\s*wrap/s);
+    expect(css).toMatch(/\.mds-order-row-name\s*\{[^}]*flex:\s*1 1 auto/s);
+    expect(css).not.toMatch(/\.mds-order-row-name\s*\{[^}]*flex:\s*0 1 auto/s);
+  });
+});
+
+describe('OrderRow market هـ.4 options — عنوان بسطرين وشارة في النهاية', () => {
+  it('labelLines={2}: العنوان ينكسر سطرين مقصوصاً — لا سطر واحد أفقياً', () => {
+    const { container } = render(<OrderRow label="عنوان طويل جداً" caption={['ب']} labelLines={2} />);
+    const row = container.querySelector('.mds-order-row') as HTMLElement;
+    expect(row.className).toContain('mds-order-row--label-2');
+    const css = readFileSync(join(__dirname, 'OrderRow.css'), 'utf8');
+    // السطران: قص الصندوق بخطين لا ellipsis أفقياً (الاسم الافتراضي).
+    expect(css).toMatch(/\.mds-order-row--label-2 \.mds-order-row-name\s*\{[^}]*-webkit-line-clamp:\s*2/s);
+  });
+
+  it('الافتراضي يبقى سطراً واحداً كما كان — لا صنف السطرين', () => {
+    const { container } = render(<OrderRow label="أ" caption={['ب']} />);
+    expect(container.querySelector('.mds-order-row')?.className).not.toContain('mds-order-row--label-2');
+  });
+
+  it('statusAtEnd: الشارة (والثانية) في نهاية الصف لا بجوار الاسم', () => {
+    const { container } = render(
+      <OrderRow
+        label="كراتين شحن"
+        caption={['منذ 3 ساعات', 'شوهد 320 مرة']}
+        statusAtEnd
+        status={{ label: 'منشور', tone: 'done' }}
+        extraStatus={{ label: 'تعديل قيد المراجعة', tone: 'info' }}
+      />,
+    );
+    const row = container.querySelector('.mds-order-row') as HTMLElement;
+    expect(row.className).toContain('mds-order-row--status-end');
+    const end = row.querySelector('.mds-order-row-end');
+    expect(end).toBeTruthy();
+    expect(end!.querySelectorAll('.mds-status-badge').length).toBe(2);
+    // وبجوار الاسم لا شارة إطلاقاً.
+    expect(row.querySelector('.mds-order-row-first')?.querySelector('.mds-status-badge')).toBeNull();
+    // والشارة بعد عمود النص في ترتيب القراءة (في النهاية).
+    const text = row.querySelector('.mds-order-row-text')!;
+    const follows = (text.compareDocumentPosition(end!) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+    expect(follows).toBe(true);
+  });
+
+  it('بلا statusAtEnd: الشارة بجوار الاسم كما كانت — لا حاوية نهاية', () => {
+    const { container } = render(
+      <OrderRow label="أ" caption={['ب']} status={{ label: 'مجدول', tone: 'neutral' }} />,
+    );
+    const row = container.querySelector('.mds-order-row') as HTMLElement;
+    expect(row.className).not.toContain('mds-order-row--status-end');
+    expect(row.querySelector('.mds-order-row-end')).toBeNull();
+    expect(row.querySelector('.mds-order-row-first')?.querySelector('.mds-status-badge')).toBeTruthy();
+  });
+});

@@ -29,6 +29,14 @@
 /* The panel: canvas background, rounded top corners (the Surface family
    radius on the top pair), elevation-float shadow; full width on phone,
    560 max on tablet (width table). */
+/* R2-A2 (العين الجديدة؛ قرار المنسّق التنفيذي): the full sheet's focus
+   lands on its CONTAINER — the same contract as SidePanel; the container
+   is never a Tab target (tabIndex=-1), so it paints no ring while the
+   keyboard rings stay on the real focusables inside. */
+.mds-sheet-panel:focus-visible {
+  outline: none;
+}
+
 .mds-sheet-panel {
   position: relative;
   display: flex;
@@ -122,6 +130,7 @@
 .mds-sheet--size-full .mds-sheet-body {
   padding-block-start: var(--mds-layout-sheet-padding);
 }
+
 
 .mds-sheet--dragging .mds-sheet-panel {
   /* The drag is 1:1 and interruptible: no transition while the finger
@@ -220,6 +229,12 @@
   display: flex;
   flex-direction: column;
   gap: var(--mds-layout-surface-to-surface);
+  /* 79/ف1 (MICRO-POLISH-R2-1.0): لا شريط تمرير ظاهر في أي عنصر يتمرر —
+     iOS Safari (16.4+, a target) ignores scrollbar-width, so the WebKit
+     rule below hides the bar there too; documented deviation like
+     FilterChips and TextField's ::selection (REPORT S4-3). */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
 }
 
 /* ت6: the sheet's ActionBar rides at the panel's bottom edge (its own
@@ -302,4 +317,9 @@
   position: absolute;
   inset-inline-start: var(--mds-space-8);
   z-index: var(--mds-layer-content);
+}
+
+
+.mds-sheet-body::-webkit-scrollbar {
+  display: none;
 }

@@ -4,20 +4,28 @@
  * طريقتا عرض لنفس الشاشة (بند 1: الترويسة ثابتة ولا رجوع، ورجوع أندرويد
  * يعود من التقويم إلى القائمة — ت6 جسر التاريخ).
  * فوقهما معًا (K3.3 من الأعلى):
- * 1. سطر «اليوم» (L6، والقرار 3): `Surface` بـdensity القائمة فيه
- *    `ObjectRow` واحد — نقطة «الآن» بالتراكوتا، وتسمية «طلبات اليوم»،
- *    والعدد قيمة، وشارة المتأخرين في نهايته. لا HeroSurface في هذه
- *    الشاشة (القرار 3).
+ * 1. رأس قسم اليوم المختار تحت التقويم — القرار 75(د) دمج فيه سطر
+ *    «طلبات اليوم» (L6 والقرار 3 بمعناهما الجديد): النقطة وكلمة «اليوم»
+ *    والعدد بالتراكوتا وشارة المتأخرين في نهايته حين اليوم المحدد هو
+ *    اليوم، و«الخميس 24/12 · طلبان» بلا تراكوتا لغيره. لا سطر منفصل
+ *    فوق التقويم، ولا HeroSurface في هذه الشاشة (القرار 3).
  * 2. صف الأفعال (P6.1، والقراران 4 و5): زرّا Button على الأرضية —
  *    «أضف طلباً ليوم {اليوم المحدد}» أساسي بأيقونة plus، و«المنتجات»
  *    ثانوي في نهاية الصف. بلا QuickActions pair (مهجور — N4).
  * - **التقويم (الافتراضي):** `PeriodSwitcher` بوضع الشهر وحده وفي نهايته
- *   بلاطة التبديل، ثم `MonthGrid` `mode="single"` `cellShape="square"`،
- *   ثم طلبات اليوم المحدد تحته بعنوانه رقماً وعدده.
+ *   بلاطة التبديل، ثم `MonthGrid` `mode="single"` `cellShape="square"`
+ *   ← **القرار 73أ (العين الجديدة):** الشهر المضغوط (خلايا plain على
+ *   درجة weekstrip-cell-44 في المكتبة) `cellShape="plain"`، وطيّه
+ *   محكوم من الشاشة ومخزّن مع العرض (`micro-sim:orders-collapse`)،
+ *   والسحب لأعلى على منطقة قائمة اليوم المحدد يطويه إلى صف أسبوع
+ *   ثابت والسحب لأسفل يعيده (قذفة عمودية — حركة K3.2 من رموز الحركة)،
+ *   ثم طلبات اليوم المحدد تحت الشبكة مباشرة فوق الطية.
  * - **قرار المالك 2026-12-08 «التقويم بلا خط ساعات»:** لا DayTimeline في
  *   «الطلبات» أبدًا.
- * - **القائمة:** بلاطة التبديل وحدها ثم `AgendaList` من اليوم فصاعدًا،
- *   و«الطلبات المتأخرة» قسم مثبّت فوقها إن وُجدت (مانج 3.11 ن-خ27).
+ * - **القائمة:** بلاطة التبديل في نهاية صف الأفعال (لا صف يتيم — R4-5
+ *   وR2-A13: صف واحد يحمل الفعلين والتبديل معاً)، ثم `AgendaList` من
+ *   اليوم فصاعدًا، و«الطلبات المتأخرة» قسم مثبّت فوقها إن وُجدت (مانج
+ *   3.11 ن-خ27).
  * - **رابط «طلب جديد لهذا اليوم» تحت اليوم الفارغ حُذف** (L3 بند 2:
  *   الفعل نفسه في مكانين) — صف الأفعال يفتح النموذج بتاريخ اليوم
  *   المحدد (K3.3).
@@ -27,10 +35,10 @@ import {
   AgendaList,
   Button,
   CalendarIcon,
+  CategoryStoreIcon,
   ConfirmSheet,
   IconButton,
   MonthGrid,
-  ObjectRow,
   OrderRow,
   PeriodSwitcher,
   PlusIcon,
@@ -55,7 +63,8 @@ import { useToastExit } from '../../motion/toastMotion';
 import { scrollToTopOf } from '../../motion/scrollRestore';
 import { SIM_TODAY, orderStatusOf } from '../../data';
 import { nextDayIso } from '../../delivery/parts';
-import { dateDisplay, time12 } from '../../format';
+import { dateDisplay, time12, weekdayAr } from '../../format';
+import { arabicCount } from '../../lib/arabicCount';
 import type { Order, OrderStatus } from '../../data/types';
 import { orderSearchText } from '../barSearch';
 
@@ -71,6 +80,126 @@ const STATUS: Record<OrderStatus, { tone: Tone; label: string }> = {
 
 function statusOf(o: Order) {
   return STATUS[orderStatusOf(o)];
+}
+
+/** القرار 73أ: السحب لأعلى يطوي الشهر إلى صف أسبوع ثابت، ولأسفل يعيده.
+ *  الكشف «قذفة» عمودية: مسافة عمودية غالبة (لا يسرق سحب OrderRow
+ *  الأفقي) وبسرعة (dt ≤ 500 وdy ≥ 32) — فتمرير الصفحة البطيء لا يطوي
+ *  شيئاً. المصير: المتصفح يسرق السحب العمودي للتمرير (pointercancel)،
+ *  فالتقييم يقرأ آخر موضع تتبّعته الحركة عند الرفع أو الإلغاء معاً —
+ *  وعلى الشريط نفسه touch-action: pan-x يحجز الإيماءة للمكوّن (نمط
+ *  One UI: السحب على التقويم يطويه) بينما صفحة المحتوى تتمرر بحرية.
+ *  الحركة انتقال K3.2 من رموز الحركة، والشاشة تملك الحالة فتشترك فيها
+ *  القذفة والمقبض معاً. */
+function useCollapseSwipe(onSetCollapsed: (next: boolean) => void) {
+  const start = useRef<{ x: number; y: number; lastY: number; t: number; vertical: boolean } | null>(null);
+  const settle = () => {
+    const s = start.current;
+    start.current = null;
+    if (!s) return;
+    const dy = s.y - s.lastY; /* موجب = لأعلى */
+    const dt = performance.now() - s.t;
+    if (!s.vertical || dt > 500 || Math.abs(dy) < 32) return;
+    if (dy > 0) onSetCollapsed(true);
+    else onSetCollapsed(false);
+  };
+  return {
+    onPointerDown: (e: React.PointerEvent) => {
+      start.current = { x: e.clientX, y: e.clientY, lastY: e.clientY, t: performance.now(), vertical: false };
+    },
+    onPointerMove: (e: React.PointerEvent) => {
+      const s = start.current;
+      if (!s) return;
+      s.lastY = e.clientY;
+      if (!s.vertical) {
+        const dy = Math.abs(e.clientY - s.y);
+        const dx = Math.abs(e.clientX - s.x);
+        if (dy > 10 && dy > dx) s.vertical = true;
+      }
+    },
+    onPointerUp: () => {
+      settle();
+    },
+    onPointerCancel: () => {
+      settle();
+    },
+  };
+}
+
+/** إيماءات شريط الشهر (مرجع Samsung — أمر المالك 19/12): قفل محور
+ *  واحد لكل سحبة — عمودي يطوي/يفتح، وأفقي ينقل شهراً باتجاه RTL
+ *  الصحيح: السحب لليسار = الشهر التالي (ولليمين = السابق).
+ *  البند 157 (القرار 73أ + أمر المالك): الطي يتتبع الإصبع صفًّا صفًّا —
+ *  الشاشة تملك التقدم (onProgress 0..1) وتمرره لخيار collapseProgress
+ *  الرسمي في MonthGrid (الأول)، والالتقاط عند النهايتين عند الإفلات:
+ *  فوق منتصف المسافة يستكمل إلى الطي الكامل وتحته يعود مفتوحًا،
+ *  والانطلاق من الحالة الحالية (المطوي يبدأ سحبه من 1). Pointer
+ *  Events وحدها (لا مكتبة إيماءات)، وtouch-action: pan-x على الشريط
+ *  يحجز العمودي للمكوّن. عتبة الشهر 48 لمسةً صادقة، والقفل عند أول
+ *  10px يمنع تنفيذ الإيماءتين معاً. */
+const COLLAPSE_DRAG_RANGE = 160; /* بكسل سحب للطي الكامل — مسافة إصبع مريحة (المقياس بالرمز عند الحاجة) */
+function useStripGestures(
+  onSetCollapsed: (next: boolean) => void,
+  onMonthStep: (delta: 1 | -1) => void,
+  onProgress: (p: number | undefined) => void,
+  isCollapsed: () => boolean,
+) {
+  const start = useRef<{ x: number; y: number; lastX: number; lastY: number; t: number; axis: 'v' | 'h' | null; base: number } | null>(null);
+  const settle = () => {
+    const s = start.current;
+    start.current = null;
+    if (!s) return;
+    if (!s.axis) {
+      onProgress(undefined);
+      return;
+    }
+    const dt = performance.now() - s.t;
+    if (s.axis === 'v') {
+      /* الالتقاط عند النهايتين: التقدم الحالي يقرر — فوق نصفه يطوي
+         كاملاً وتحته يعود مفتوحًا (بلا قفزة على الإفلات: المكوّن
+         يرسم النهاية نفسها التي تحت إصبع المستخدم). */
+      const dy = s.y - s.lastY; /* موجب = لأعلى = طي */
+      const target = dy > 0 ? s.base + dy / COLLAPSE_DRAG_RANGE : s.base + dy / COLLAPSE_DRAG_RANGE;
+      const next = Math.min(1, Math.max(0, target)) >= 0.5;
+      onProgress(undefined);
+      onSetCollapsed(next);
+      return;
+    }
+    onProgress(undefined);
+    if (dt > 600) return;
+    const dx = s.x - s.lastX; /* موجب = انتهى يسار البداية = التالي (RTL) */
+    if (Math.abs(dx) < 48) return;
+    onMonthStep(dx > 0 ? 1 : -1);
+  };
+  return {
+    onPointerDown: (e: React.PointerEvent) => {
+      start.current = { x: e.clientX, y: e.clientY, lastX: e.clientX, lastY: e.clientY, t: performance.now(), axis: null, base: isCollapsed() ? 1 : 0 };
+    },
+    onPointerMove: (e: React.PointerEvent) => {
+      const s = start.current;
+      if (!s) return;
+      s.lastX = e.clientX;
+      s.lastY = e.clientY;
+      if (!s.axis) {
+        const dy = Math.abs(e.clientY - s.y);
+        const dx = Math.abs(e.clientX - s.x);
+        if (dy > 10 && dy > dx) s.axis = 'v';
+        else if (dx > 10 && dx > dy) s.axis = 'h';
+      }
+      if (s.axis === 'v') {
+        /* التتبع الحي: كل حركة إصبع تحدّث التقدم من نقطة البداية —
+           الشبكة تنطوي صفًّا صفًّا مع الإصبع (خيار الأول 157). */
+        const dy = s.y - e.clientY; /* موجب = لأعلى = اتجاه الطي */
+        onProgress(Math.min(1, Math.max(0, s.base + dy / COLLAPSE_DRAG_RANGE)));
+      }
+    },
+    onPointerUp: () => {
+      settle();
+    },
+    onPointerCancel: () => {
+      settle();
+    },
+  };
 }
 
 /** ISO 'YYYY-MM-DD' → 'D/M/YYYY' (PeriodSwitcher's date words). */
@@ -157,12 +286,79 @@ export function OrdersScreen() {
   // وزر «هذا الشهر» يسلكان التاريخ الحقيقي) — عيب ج6 الموثّق في
   // DIAGNOSIS-PHONE #36، لا يُتحايل عليه.
   const [monthStartIso, setMonthStartIso] = useState(`${SIM_TODAY.slice(0, 7)}-01`);
+  /* خطوة شهر بإيماءة السحب الأفقي (مرجع Samsung — أمر المالك 19/12):
+     بداية الشهر ± شهر واحد بصيغة ISO، مثل مبدّل المالية تماماً. */
+  const stepMonth = (delta: 1 | -1) => {
+    setMonthStartIso((cur) => {
+      const [y, m] = cur.split('-').map(Number);
+      const total = y * 12 + (m - 1) + delta;
+      const ny = Math.floor(total / 12);
+      const nm = (total % 12) + 1;
+      return `${ny}-${String(nm).padStart(2, '0')}-01`;
+    });
+  };
+
+  // القرار 73أ + R2-S6: حالة طي الشهر — الشاشة تملكها وتخزّنها مع
+  // العرض (micro-sim:orders-collapse) فيبقى قرار المستخدم بين الزيارات؛
+  // القذفة والمقبض معاً عبرها (MonthGrid مضبوط بها)، والافتراضي الشهر
+  // المضغوط كاملاً (القرار: «شهر مضغوط… والسحب لأعلى يطوي»).
+  const [monthCollapsed, setMonthCollapsed] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem('micro-sim:orders-collapse') === 'week';
+    } catch {
+      return false;
+    }
+  });
+  /* البند 157: تقدم الطي الحي أثناء السحب (undefined خارج السحب —
+     العقد الثنائي K3.2 كما هو للمقبض والقذفة). */
+  const [collapseProgress, setCollapseProgress] = useState<number | undefined>(undefined);
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('micro-sim:orders-collapse', monthCollapsed ? 'week' : 'month');
+    } catch {
+      // بيئة بلا تخزين: لا حفظ.
+    }
+  }, [monthCollapsed]);
+  const collapseSwipe = useCollapseSwipe(setMonthCollapsed);
+  /* الشريط: الإيماءتان معاً (طي عمودي 73أ + نقل شهري أفقي RTL) —
+     منطقة القائمة تحته تبقى على الطي العمودي وحده (المقبض بديل).
+     البند 157: التقدم الحي يمرر لخيار collapseProgress في MonthGrid. */
+  const stripGestures = useStripGestures(
+    setMonthCollapsed,
+    stepMonth,
+    setCollapseProgress,
+    () => monthCollapsed,
+  );
+  /* القرار 75(د) — مقاس الصف الأسبوعي المطوي بالقياس الحي: عند الطي
+   * يعلق الشريط الأسبوعي ورأس اليوم تحته فوق القائمة، ورأس اليوم يحتاج
+   * ارتفاع الشريط نفسه (متغير — الشبكة تُخفي الأسابيع بالقص). يُقاس
+   * بـResizeObserver على جذر الشبكة ويكتب --sim-orders-strip-h على جسم
+   * الشاشة (نمط --sim-tabbar-h نفسه). بيئة بلا مراقب (jsdom) تكتب صفراً
+   * فتبقى القيمة المثبتة القيمة الساكنة والاختبارات بلا تخطيط. */
+  const monthStripRef = useRef<HTMLDivElement | null>(null);
+  const screenBodyRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    const strip = monthStripRef.current;
+    const body = screenBodyRef.current;
+    if (!strip || !body) return undefined;
+    const apply = () => {
+      body.style.setProperty('--sim-orders-strip-h', monthCollapsed ? `${strip.offsetHeight}px` : '0px');
+    };
+    apply();
+    if (typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver(apply);
+    ro.observe(strip);
+    return () => ro.disconnect();
+  }, [monthCollapsed]);
 
   const orders = projectView(state).orders;
 
-  // MAIN-SCREENS 2.3 (P-20): عددا البطل — طلبات اليوم، والمتأخرة منها.
-  const todayCount = orders.filter((o) => o.dueDate === SIM_TODAY).length;
+  // MAIN-SCREENS 2.3 (P-20) بعد القرار 75(د): عددا اليوم انتقلا إلى رأس
+  // قسم اليوم — المتأخرون وحدهم يبقى عدداً منفصلاً (شارة الرأس).
   const lateCount = orders.filter((o) => orderStatusOf(o) === 'overdue').length;
+  // القرار 75(د): صياغة العدد بالعربية («طلب واحد»/«طلبان»/«N طلبات»/«11
+  // طلباً»/«لا طلبات») — دالة العدد المشتركة.
+  const ORDERS_NOUN = { one: 'طلب', two: 'طلبان', few: 'طلبات', many: 'طلبًا' } as const;
 
   // §4.2: خريطة الشهر — كل يوم ذي طلبات يحمل حضوره؛ attention ليوم
   // فيه طلبات متأخرة (مضى ولم تُسلَّم) فيرسم نقطة الانتباه.
@@ -179,6 +375,7 @@ export function OrdersScreen() {
   const selectedOrders = orders
     .filter((o) => o.dueDate === selected)
     .sort((a, b) => (a.time ?? 'zz:zz').localeCompare(b.time ?? 'zz:zz'));
+  const selectedCountText = arabicCount(selectedOrders.length, ORDERS_NOUN);
   // M8 — ح14/ح15: قائمة متتبّع اليوم المحدد تعيش داخل usePresence فالخارج
   // يُلفح 120 exit ثم يسقط، والداخل entering — والتراجع يعيد المكان نفسه
   // (ت20: بعد سقوط الخارج يتركّز التالي في القائمة نفسها).
@@ -317,55 +514,44 @@ export function OrdersScreen() {
       {/* MAIN-SCREENS 1.2/2.1 (ج-محاكاة 1): الشريط الرئيسي ولا PageHeader —
           اسم الشاشة في مربع الشريط (القرار 39) وهو h1 الوحيد. */}
       <ContextBarShell variant="main" />
-      <div className="sim-screen__body" {...staggerRootAttrs(stagger)}>
-      {/* L6 (والقرار 3): سطر «اليوم» بدل البطل — Surface بdensity القائمة
-          فيه ObjectRow واحد: نقطة «الآن» (dot-signal بالتراكوتا)، وتسمية
-          «طلبات اليوم»، والعدد قيمة amount-row، وشارة المتأخرين (waiting)
-          أو «لا متأخرة» في النهاية. ارتفاعه row-plain (صف الأيقونة)،
-          ورقمه لا يتكرر في ملخص آخر. */}
-      <Surface density="list" data-section-kind="now">
-        {/* القرار 71: العلامة الثابتة لسطر L6 — الفحص 34 يحسب السطر
-            وحدة إشارة واحدة بمواضع تراكوتا الثلاثة (النقطة والكلمة والمجموع). */}
-        <ObjectRow
-          leading={<span className="sim-today-dot" aria-hidden="true" />}
-          label="طلبات اليوم"
-          highlight="اليوم"
-          value={String(todayCount)}
-          data-ds-signal-line="l6-today"
-          trailing={
-            lateCount ? (
-              <StatusBadge tone="waiting" label={`${lateCount} متأخر`} />
-            ) : (
-              <StatusBadge tone="neutral" label="لا متأخرة" />
-            )
-          }
-        />
-      </Surface>
-      {/* P6.1 (والقراران 4 و5): صف الأفعال — الأول أساسي بأيقونة plus،
-          والثاني وجهة ثانوية في نهاية الصف. على الأرضية مباشرة، يتمرر
-          مع المحتوى، ويلتف عند خط 200% (الأول فوق). فعل إنشاء الطلب في
-          هذا الصف وحده (L3 بند 2) — رابط اليوم الفارغ حُذف. */}
-      <div className="sim-actions-row" role="group" aria-label="إجراءات الطلبات">
-        <Button
-          variant="primary"
-          size="sm"
-          mode="canvas"
-          leading={<PlusIcon size={20} />}
-          aria-label={addOrderAria}
-          onPress={() => dispatch({ type: 'ui/openSheet', id: 'newOrder' })}
-        >
-          {addOrderLabel}
-        </Button>
-        <Button
-          variant="secondary"
-          size="sm"
-          mode="canvas"
-          className="sim-actions-row__end"
-          onPress={() => dispatch({ type: 'ui/openSheet', id: 'products' })}
-        >
-          المنتجات
-        </Button>
-      </div>
+      <div
+        className="sim-screen__body"
+        ref={screenBodyRef}
+        /* القرار 75(د): العرض والطي على جسم الشاشة نفسه — التباعد 12 بين
+           الأفعال والتقويم في عرض التقويم وحده، ووسم التعليق عند الطي. */
+        data-orders-view={view}
+        data-month-collapsed={monthCollapsed || undefined}
+        {...staggerRootAttrs(stagger)}
+      >
+      {/* القرار 77 (19/12/2026): في «الطلبات» صف الأفعال يُدمج في سطر
+          مبدّل الشهر — «أضف طلباً لليوم» زر + بأيقونة (aria-label بالنص
+          الكامل) و«المنتجات» أيقونة، استثناءً من جدول صفوف الأفعال لهذه
+          الشاشة. في القائمة (حيث لا مبدّل شهر) يبقى صف الأفعال كما هو
+          (R4-5 + R2-A13: زر التبديل في نهايته). */}
+      {view === 'list' ? (
+        <div className="sim-actions-row" role="group" aria-label="إجراءات الطلبات">
+          <Button
+            variant="primary"
+            size="sm"
+            mode="canvas"
+            leading={<PlusIcon size={20} />}
+            aria-label={addOrderAria}
+            onPress={() => dispatch({ type: 'ui/openSheet', id: 'newOrder' })}
+          >
+            {addOrderLabel}
+          </Button>
+          <Button
+            variant="secondary"
+            size="sm"
+            mode="canvas"
+            className="sim-actions-row__end"
+            onPress={() => dispatch({ type: 'ui/openSheet', id: 'products' })}
+          >
+            المنتجات
+          </Button>
+          {switchToCalendar}
+        </div>
+      ) : null}
       <OrdersViewFade
         activeKey={view}
         bodies={{
@@ -379,7 +565,28 @@ export function OrdersScreen() {
             weekStart={0}
             max={MAX_DMY}
             today={SIM_TODAY}
-            trailing={switchToList}
+            /* القرار 77: الفعلان على سطر المبدّل نفسه — زر + (aria-label
+               بالنص الكامل المتتبع لليوم المحدد K3.3) وأيقونة المنتجات،
+               ثم بلطة التبديل (ج6 كما هي). أهداف لمس 48 (IconButton). */
+            trailing={
+              <>
+                <IconButton
+                  variant="secondary"
+                  label={addOrderAria}
+                  onPress={() => dispatch({ type: 'ui/openSheet', id: 'newOrder' })}
+                >
+                  <PlusIcon size={20} />
+                </IconButton>
+                <IconButton
+                  variant="secondary"
+                  label="المنتجات"
+                  onPress={() => dispatch({ type: 'ui/openSheet', id: 'products' })}
+                >
+                  <CategoryStoreIcon size={20} />
+                </IconButton>
+                {switchToList}
+              </>
+            }
             onChange={(v) => setMonthStartIso(dmyToIso(v.start))}
           />
           {/* K3.3 سطر 4 + K3.1: الشبكة cellShape="plain" (خلايا بلا
@@ -389,7 +596,12 @@ export function OrdersScreen() {
               بتشريح WeekStrip نفسه) وtoday مثبت على ساعة المحاكاة
               (SIM_TODAY) فتظهر حلقة اليوم في شهر المحاكاة المجمد لا بساعة
               الجهاز (عيب ج6 الموثق — وهنا المضيف يملك الحل). */}
+          {/* القرار 73أ (نمط One UI): السحب على الشريط نفسه يطوي ويعيد —
+              touch-action: pan-x يحجز الإيماءة العمودية للمكوّن (الصفحة
+              تتمرر من المحتوى تحته)، فالقذفة تصل كاملة على اللمس الحقيقي
+              لا يسرقها تمرير المتصفح. */}
           <MonthGrid
+            ref={monthStripRef}
             className="sim-month-strip"
             month={isoToDmy(monthStartIso).slice(3)}
             mode="single"
@@ -399,25 +611,72 @@ export function OrdersScreen() {
             value={isoToDmy(selected)}
             items={monthItems}
             weekStart={0}
+            style={{ touchAction: 'pan-x' }}
+            {...stripGestures}
+            /* القرار 73أ: الشاشة تملك حالة الطي (تخزين R2-S6) — المقبض
+                والقذفة معاً من نفس البوابة، والحركة انتقال K3.2. */
+            collapsed={monthCollapsed}
+            onCollapsedChange={setMonthCollapsed}
+            collapseProgress={collapseProgress}
             onChange={(v) => {
               // بلا تمرير تلقائي عند ضغط يوم (§4.2) — تحديث القائمة
               // تحته ح04 (التلاشي على الطبقة نفسها).
               if (typeof v === 'string') dispatch({ type: 'ui/selectDate', date: dmyToIso(v) });
             }}
           />
+          {/* القرار 73أ: منطقة قائمة اليوم المحدد — القذفة لأعلى هنا تطوي
+              الشهر إلى صف أسبوع ثابت، والقذفة لأسفل تعيده (الكشف
+              useCollapseSwipe فوق). */}
+          <div className="sim-ord-day-region" {...collapseSwipe}>
           {/* §4.1/K3.3 عنصر 5: طلبات اليوم المحدد — عنوانه بالتاريخ رقماً
               (قرار 36: أسماء الأيام في رؤوس أعمدة التقويم وساعات العمل
-              وحدها) والعدد في caption رقماً وحده. التاريخ معزول LTR
-              (الفحص 21) — برأس محلي role=heading كسابقة رؤوس الحركات
-              (sim-mov-head): Section يرسم تسميته نصًا خامًا بلا عزل
-              (فجوة مكتبة موثقة للوكيل الأول في DIAGNOSIS) — «عنصري
-              أنا» حتى يعزل هو. */}
+              وحدها). التاريخ معزول LTR (الفحص 21) — برأس محلي
+              role=heading كسابقة رؤوس الحركات (sim-mov-head): Section
+              يرسم تسميته نصًا خامًا بلا عزل (فجوة مكتبة موثقة للوكيل
+              الأول في DIAGNOSIS) — «عنصري أنا» حتى يعزل هو. */}
           {/* (رابط «طلب جديد لهذا اليوم» حُذف — L3 بند 2: صف الأفعال فوق
               الشبكة يفتح النموذج بتاريخ اليوم المحدد نفسه، فلا فعل في
               مكانين.) */}
-          <div className="sim-ord-day-head" role="heading" aria-level={2}>
-            <span className="sim-ord-day-head__date"><IsolatedText text={dateDisplay(selected)?.split('/').slice(0, 2).join('/') ?? ''} /></span>
-            <span className="sim-ord-day-head__count mds-type-caption">{selectedOrders.length}</span>
+          {/* R4-6 (العين الجديدة): العدد لا يتكرر — يوم «اليوم» المحدد
+              يقرأ عدده من سطر L6 فوق الشبكة، فرأس اليوم تسمية التاريخ
+              وحدها؛ ويوم آخر مختار يبقى عدده هنا (L6 عدد اليوم وحده
+              فلا تكرار). */}
+          {/* القرار 75(د): سطر «طلبات اليوم» يُدمج في رأس قسم اليوم
+              المختار تحت التقويم — التراكوتا الثلاثة تنتقل معه (القرار 71
+              بمعناه في مكانه الجديد: النقطة وكلمة «اليوم» والمجموع،
+              والعلامة الثابتة على الرأس نفسه)، ويمس القرار 3 وL6. الرأس
+              يتبع اليوم المختار: اليوم يحمل النقطة والكلمة والعدد وشارة
+              المتأخرين، ويوم آخر «الخميس 24/12 · طلبان» بلا تراكوتا ولا
+              شارة. العدد يظهر هنا وحده في الشاشة فلا تكرار (R2-6). */}
+          <div
+            className="sim-ord-day-head"
+            role="heading"
+            aria-level={2}
+            data-ds-signal-line={selected === SIM_TODAY ? 'l6-today' : undefined}
+          >
+            {selected === SIM_TODAY ? (
+              <>
+                <span className="sim-today-dot" aria-hidden="true" />
+                <span className="sim-ord-day-head__date sim-ord-day-head__today">اليوم</span>
+                <span className="sim-ord-day-head__sep" aria-hidden="true">·</span>
+                <span className="sim-ord-day-head__date sim-ord-day-head__hl">{selectedCountText}</span>
+                <span className="sim-ord-day-head__badge">
+                  {lateCount ? (
+                    <StatusBadge tone="waiting" label={`${lateCount} متأخرة`} />
+                  ) : (
+                    <StatusBadge tone="neutral" label="لا متأخرة" />
+                  )}
+                </span>
+              </>
+            ) : (
+              <>
+                <span className="sim-ord-day-head__date">
+                  <IsolatedText text={`${weekdayAr(selected)} ${dateDisplay(selected)?.split('/').slice(0, 2).join('/') ?? ''}`} />
+                </span>
+                <span className="sim-ord-day-head__sep" aria-hidden="true">·</span>
+                <span className="sim-ord-day-head__date sim-ord-day-head__count">{selectedCountText}</span>
+              </>
+            )}
           </div>
           <div className="sim-ord-day">
             {heldSelected.length ? (
@@ -439,7 +698,6 @@ export function OrdersScreen() {
                       }}
                     >
                       <OrderRow
-                        mode="compact"
                         label={o.customer}
                         caption={[o.content, `طلب ${o.id}`, o.time ? time12(o.time) ?? '' : ''].filter(Boolean)}
                         swipeAction={{ label: 'إخفاء من المتتبّع', onPress: () => setDetrackId(o.id) }}
@@ -455,14 +713,15 @@ export function OrdersScreen() {
               <p className="sim-orders-empty">لا طلبات في هذا اليوم.</p>
             )}
           </div>
+          </div>
 
             </>
           ),
           list: (
             <>
-          {/* §4.1: بلاطة التبديل وحدها في نهاية سطر القائمة (المواصفة
-              تذكر بلاطتي الحالتين معًا — في التقويم داخل المبدّل). */}
-          <div className="sim-view-toggle-row">{switchToCalendar}</div>
+          {/* R4-5 + R2-A13 (العين الجديدة): حُذف صف التبديل اليتيم —
+              زر «اعرض كتقويم» يجلس في نهاية صف الأفعال فوق (مثل نظيره
+              في نهاية سطر المبدّل في التقويم). */}
           <AgendaList
           mark={false}
             items={agendaDays}
@@ -478,7 +737,6 @@ export function OrdersScreen() {
                       {overdueRows.map((o) => (
                         <OrderRow
                           key={o.id}
-                          mode="compact"
                           label={o.customer}
                           caption={[o.content, `طلب ${o.id}`, dateDisplay(o.dueDate) ?? ''].filter(Boolean)}
                           status={{ label: 'متأخر', tone: 'problem' }}

@@ -19,12 +19,13 @@
  *   هي الحكم. والزائر استثناء القرار 40: بحثه SearchField في المحتوى
  *   تحت GuestShell (يبقى في MarketBody)، لا مربع له أصلاً.
  */
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { Button, ObjectRow } from '@micro/ds';
 import { useSim, useSimDispatch } from '../state/store';
 import type { SimAction, SimState } from '../state/types';
 import type { Screen } from '../state/types';
 import { bookingNumber } from '../data/bookings';
+import { HOME_CATEGORY_ORDER, MARKET_CATEGORIES, marketCategoryById } from '../data/marketCategories';
 import type { ReviewItem } from '../data/types';
 import { PROJECTS, REEF, FUNDS } from '../data/workspace';
 import { codNetOf, liveDriver, projectNameOf } from '../delivery/parts';
@@ -580,22 +581,68 @@ export function useBarSearch(getItems: (state: SimState) => BarSearchItem[] | nu
   const [draft, setDraft] = useState('');
   const [recents, setRecents] = useState<string[]>(() => loadRecentSearches(screen));
 
-  // مغادرة الشاشة: قائمة جديدة (لكل شاشة سجلّها) ومسح المسودة.
-  useEffect(() => {
+  // مغادرة الشاشة: قائمة جديدة (لكل شاشة سجلّها) ومسح المسودة — بالنمط
+  // الرسمي «إعداد الحالة أثناء الرسم عند تغيّر المدخل» (react.dev:
+  // You Might Not Need an Effect) لا بأثر داخل useEffect: مقارنة الشاشة
+  // السابقة ثم الضبط في الرسم نفسه — بلا أثر جانبي غير مسموح وبلا
+  // إعادة رسم متسلسلة (React يتخلص من الرسم الحالي ويعيد فوراً).
+  const [prevScreen, setPrevScreen] = useState(screen);
+  if (prevScreen !== screen) {
+    setPrevScreen(screen);
     setDraft('');
     setRecents(loadRecentSearches(screen));
-  }, [screen]);
+  }
+
+  // الجزء 1أ (تدقيق R2): المطابقة بخطاف مذكّر — كانت تُحسب في كل رسم
+  // (matches.filter حي)، فكل رسم للمضيف (المخزن المشترك يرسم
+  // ContextBarShell مع كل تغيير حالة في الشاشة) يعيد الترشيح كاملاً.
+  // الخطاف هنا قبل أي return كي يبقى ترتيب الخطافات ثابتًا بين
+  // الشاشات (ببحثها وبلا بحثها) — React تشترط ذلك.
+  const q = useMemo(() => draft.trim(), [draft]);
+  const matches = useMemo(
+    () => (items && q ? items.filter((it) => it.text.includes(q)) : []),
+    [q, items],
+  );
 
   if (items === null) return null;
 
-  const q = draft.trim();
-  const matches = q ? items.filter((it) => it.text.includes(q)) : [];
   const commit = (text: string) => {
     const clean = text.trim();
     if (!clean) return;
     dispatch({ type: 'ui/searchApply', query: clean });
     setRecents(pushRecentSearch(screen, clean));
   };
+
+  /* 79ج (MICRO-POLISH-R2 §7 «مركّز وفارغ» و«لا نتائج»): في السوق
+     وحده، «الأقسام» شريط اختصارات أفقي من روابط الأقسام (القسم 3
+     نمط «رابط اختصار»: رقاقة surface بحد surface-edge، بلا سهم —
+     تفتح نتائج القسم المفلترة، ولا تحمل حالة). بلا عمليات أخيرة
+     يبدأ الشريط أول الشاشة (لا يظهر عنوان «الأقسام» في الحقل
+     الفارغ — الرقائق نفسها هي القسم). */
+  const categoriesStrip: ReactNode =
+    state.ui.screen === 'market' ? (
+      <div className="sim-barsearch-cats" aria-label="الأقسام">
+        {[...HOME_CATEGORY_ORDER, ...MARKET_CATEGORIES.filter((c) => !HOME_CATEGORY_ORDER.includes(c.id)).map((c) => c.id)]
+          .slice(0, 12)
+          .map((id: string) => {
+            const cat = marketCategoryById(id);
+            if (!cat) return null;
+            return (
+              <button
+                key={id}
+                type="button"
+                className="sim-barsearch-cat"
+                onClick={() => {
+                  dispatch({ type: 'ui/searchClear' });
+                  dispatch({ type: 'ui/navigate', screen: 'marketAllCats', kind: 'forward' });
+                }}
+              >
+                {cat.short}
+              </button>
+            );
+          })}
+      </div>
+    ) : null;
 
   const results: ReactNode = q ? (
     matches.length ? (
@@ -626,13 +673,24 @@ export function useBarSearch(getItems: (state: SimState) => BarSearchItem[] | nu
           </Button>
         ) : null}
       </div>
-    ) : null
+) : (
+      /* §7 «لا نتائج»: يبقى شريط «الأقسام» تحت النص الفارغ حتى لا
+         تكون الشاشة نهاية طريق (السوق وحده). */
+      categoriesStrip
+    )
   ) : recents.length ? (
-    // «امسح الكل» (قرار المالك 62) — تحت القائمة حتى يبني المكوّن رأسها.
-    <Button variant="text" size="sm" onPress={() => setRecents(clearRecentSearches(screen))}>
-      امسح الكل
-    </Button>
-  ) : null;
+    <>
+      {/* «امسح الكل» (قرار المالك 62) — تحت قائمة العمليات الأخيرة */}
+      <Button variant="text" size="sm" onPress={() => setRecents(clearRecentSearches(screen))}>
+        امسح الكل
+      </Button>
+      {categoriesStrip}
+    </>
+  ) : (
+    /* §7 «بلا عمليات أخيرة»: تبدأ الشاشة بـ«الأقسام» — الشريط
+       وحده (بلا عنوان إضافي؛ ف18: لا سطر إرشادي). */
+    categoriesStrip
+  );
 
   return {
     search: {

@@ -20,24 +20,24 @@ describe('Money (BRIEF 8)', () => {
     expect(container.querySelector('.mds-money-unit')?.textContent).toBe(getMoneyTexts().unit);
   });
 
-  it('keeps three fils digits when present and none when zero (BRIEF 8)', () => {
+  it('keeps three fils digits ALWAYS — zero fils included (79ز)', () => {
     const withFils = render(<Money value="12.500" />);
     expect(withFils.container.querySelector('.mds-money-fraction')?.textContent).toBe('.500');
     const whole = render(<Money value="150" />);
-    expect(whole.container.querySelector('.mds-money-fraction')).toBeNull();
-    expect(digitsOf(whole.container)).toBe('150');
+    expect(whole.container.querySelector('.mds-money-fraction')?.textContent).toBe('.000');
+    expect(digitsOf(whole.container)).toBe('150.000');
   });
 
   it('signs out with the real minus and never colors it (BRIEF 8)', () => {
     const { container } = render(<Money value="-35" />);
-    expect(digitsOf(container)).toBe('−35');
+    expect(digitsOf(container)).toBe('−35.000');
   });
 
   it('signs in with + and transfers without a sign', () => {
     const incoming = render(<Money value="35" flow="in" />);
-    expect(digitsOf(incoming.container)).toBe('+35');
+    expect(digitsOf(incoming.container)).toBe('+35.000');
     const moved = render(<Money value="1280" flow="transfer" />);
-    expect(digitsOf(moved.container)).toBe('1,280');
+    expect(digitsOf(moved.container)).toBe('1,280.000');
   });
 
   it('A2: the sign is the FIRST character inside the LTR isolation, adjacent to the integer', () => {
@@ -58,7 +58,7 @@ describe('Money (BRIEF 8)', () => {
   it('renders the debt forms without a sign (BRIEF 8)', () => {
     const forYou = render(<Money value={45} debt="forYou" />);
     expect(forYou.container.querySelector('.mds-money-debt')?.textContent).toBe(getMoneyTexts().forYou);
-    expect(digitsOf(forYou.container)).toBe('45');
+    expect(digitsOf(forYou.container)).toBe('45.000');
     // Independently assembled from dictionary parts, not from formatMoney.
     expect(screen.getByText(`${getMoneyTexts().forYou} 45 ${getMoneyTexts().dinar}`)).not.toBeNull();
     const againstYou = render(<Money value={20} debt="againstYou" />);
@@ -185,7 +185,7 @@ describe('Money — hidden amounts (BRIEF 23.22)', () => {
         <Money value="45" />
       </AmountVisibilityProvider>,
     );
-    expect(digitsOf(container)).toBe('45');
+    expect(digitsOf(container)).toBe('45.000');
   });
 });
 
@@ -203,29 +203,25 @@ describe('Money.states (BRIEF 9.0)', () => {
 describe('Money MANAGE options (MANAGE-COMPONENTS-SPECS §3.1, PLAN-MANAGE MA3)', () => {
   afterEach(() => cleanup());
 
-  it('criterion 3: detailed renders 0 as «0.000 د» (ق3)', () => {
-    const { container } = render(<Money value="0" mode="detailed" />);
+  it('criterion 3 (79ز): 0 renders as «0.000 د» — the ONE shape (ق3)', () => {
+    const { container } = render(<Money value="0" />);
     expect(container.querySelector('.mds-money-integer')?.textContent).toBe('0');
     expect(container.querySelector('.mds-money-fraction')?.textContent).toBe('.000');
     expect(container.querySelector('.mds-money-unit')?.textContent).toBe('د');
   });
 
-  it('compact stays the brief behaviour: 0 carries no fraction', () => {
-    const { container } = render(<Money value="0" />);
-    expect(container.querySelector('.mds-money-fraction')).toBeNull();
-    const { container: c2 } = render(<Money value="12.35" mode="compact" />);
+  it('79ز repeals the old compact: whole amounts carry their .000 now', () => {
+    const { container } = render(<Money value="4" />);
+    expect(container.querySelector('.mds-money-fraction')?.textContent).toBe('.000');
+    const { container: c2 } = render(<Money value="12.35" />);
     expect(c2.querySelector('.mds-money-fraction')?.textContent).toBe('.350');
   });
 
-  it('compact keeps its fraction digits as stored (A13، القرار 25: معيار مال واحد)', () => {
-    // الافتراضي (compact بلا الخيار المهجور): الفلوس كما خُزنت — «.350» لا «.35»
-    const { container } = render(<Money value="12.35" mode="compact" />);
+  it('the fraction rides as stored (A13) and the reader keeps the full words', () => {
+    const { container } = render(<Money value="12.35" />);
     expect(container.querySelector('.mds-money-fraction')?.textContent).toBe('.350');
-    // والعدد الصحيح يبقى بلا كسر
-    const { container: c4 } = render(<Money value="4" mode="compact" />);
-    expect(c4.querySelector('.mds-money-fraction')).toBeNull();
     // وقارئ الشاشة يحتفظ بالكلمات الكاملة
-    const { container: c6 } = render(<Money value="3.500" mode="compact" />);
+    const { container: c6 } = render(<Money value="3.500" />);
     expect(c6.querySelector('.mds-visually-hidden')?.textContent).toBe('3 دينار و500 فلس');
   });
 
@@ -380,5 +376,38 @@ describe('Money ح17 — the value swap (A10, the addendum §5-ب)', () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+});
+
+describe('Money 79(ز)/ف2 — three decimals and grouping ALWAYS (MICRO-POLISH-R2-1.0)', () => {
+  afterEach(() => cleanup());
+
+  it('the default renders «9.000 د» — the fraction exists even at zero fils', () => {
+    const { container } = render(<Money value="9" />);
+    expect(container.querySelector('.mds-money-fraction')?.textContent).toBe('.000');
+    expect(container.querySelector('.mds-money-value')?.textContent).toBe('9.000');
+    expect(container.querySelector('.mds-money-unit')?.textContent).toBe('د');
+  });
+
+  it('«1,472.000 د»: grouping and three decimals together (عليك التي رآها المالك)', () => {
+    const { container } = render(<Money value="1472" />);
+    expect(container.querySelector('.mds-money-value')?.textContent).toBe('1,472.000');
+  });
+
+  it('«0.000 د» — the zero balance is a real balance with full digits', () => {
+    const { container } = render(<Money value="0" />);
+    expect(container.querySelector('.mds-money-fraction')?.textContent).toBe('.000');
+  });
+
+  it('a stored fraction keeps exactly three digits («12.500» stays, «12.35» → «.350»)', () => {
+    const a = render(<Money value="12.500" />);
+    expect(a.container.querySelector('.mds-money-fraction')?.textContent).toBe('.500');
+    const b = render(<Money value="12.35" />);
+    expect(b.container.querySelector('.mds-money-fraction')?.textContent).toBe('.350');
+  });
+
+  it('the negative keeps the real minus with the full digits («−3.000 د»)', () => {
+    const { container } = render(<Money value={-3} />);
+    expect(container.querySelector('.mds-money-value')?.textContent).toBe('−3.000');
   });
 });

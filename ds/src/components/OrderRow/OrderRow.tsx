@@ -44,13 +44,14 @@ export function OrderRow({
   route,
   attention = false,
   status,
+  statusAtEnd = false,
+  labelLines = 1,
   leading,
   meta,
   more,
   extraStatus,
   action,
   swipeAction,
-  mode = 'compact',
   onPress,
   className,
   id,
@@ -133,10 +134,24 @@ export function OrderRow({
       ref={ref}
       id={id}
       style={style}
-      className={['mds-order-row', isPressed ? 'mds-order-row--pressed' : '', className]
+      className={[
+        'mds-order-row',
+        /* القرار 75(أ): the cover lead (64 EntityMark, MARKET 2.1.9 B3)
+           rides its own class so the list divider's lead can follow it
+           in CSS; the bare text-start row stays the default. */
+        leading ? 'mds-order-row--cover' : '',
+        /* هـ.4: الشارة في نهاية الصف، والعنوان بسطرين — خيارا سوق
+           «إعلاناتي» (الافتراض كما كان بلا الصنفين). */
+        statusAtEnd ? 'mds-order-row--status-end' : '',
+        labelLines === 2 ? 'mds-order-row--label-2' : '',
+        isPressed ? 'mds-order-row--pressed' : '',
+        className,
+      ]
         .filter(Boolean)
         .join(' ')}
       data-ds-check="order-row"
+      /* القرار 75(أ): the list-row marker for the Surface list hairline. */
+      data-ds-row=""
       {...rest}
     >
       {attention ? (
@@ -169,10 +184,10 @@ export function OrderRow({
         <span className="mds-order-row-text">
           <span className="mds-order-row-first">
             <span className="mds-order-row-name mds-type-body-strong">{label}</span>
-            {status ? (
+            {statusAtEnd ? null : status ? (
               <StatusBadge tone={status.tone} label={status.label} icon={status.icon} />
             ) : null}
-            {extraStatus ? (
+            {statusAtEnd ? null : extraStatus ? (
               /* 2.1.9: the second badge beside the first, chip-gap apart */
               <span className="mds-order-row-extra-status">
                 <StatusBadge tone={extraStatus.tone} label={extraStatus.label} icon={extraStatus.icon} />
@@ -189,7 +204,7 @@ export function OrderRow({
                     a no-break space glues the dot to what follows it, so
                     no rendered line starts with «· » (check 9). */}
                 {i > 0 ? <span aria-hidden="true">{'\u00A0· '}</span> : null}
-                {partToNode(part, mode)}
+                {partToNode(part)}
               </span>
             ))}
           </span>
@@ -204,6 +219,18 @@ export function OrderRow({
             </span>
           ) : null}
         </span>
+        {statusAtEnd && (status || extraStatus) ? (
+          /* هـ.4: شارة الحالة (ومعها الثانية) في نهاية الصف — بعد عمود
+             النص — فالعنوان يملك سطره والشارة تقرأ حكم الصف في آخره. */
+          <span className="mds-order-row-end">
+            {status ? (
+              <StatusBadge tone={status.tone} label={status.label} icon={status.icon} />
+            ) : null}
+            {extraStatus ? (
+              <StatusBadge tone={extraStatus.tone} label={extraStatus.label} icon={extraStatus.icon} />
+            ) : null}
+          </span>
+        ) : null}
         {action || more ? (
           /* An ISOLATING wrapper (q1, 2.6 item 5): the action's own
              press events stop HERE, never reaching the row's pressProps
@@ -274,14 +301,16 @@ export function OrderRow({
 }
 
 /** One caption part as a node (ن-خ5). */
-function partToNode(part: string | OrderCaptionPart, mode: 'compact' | 'detailed'): React.ReactNode {
+function partToNode(part: string | OrderCaptionPart): React.ReactNode {
   // R3 (check 21): a string part's date/time digits («الجلب 11:30 ص»)
   // ride the shared LTR isolation; node parts own their own spans.
   if (typeof part === 'string') return IsolatedText({ text: part });
+  // 79(ز): Money's shape is ONE — the caption's amount carries its
+  // three decimals and grouping through formatMoney alone.
   return (
     <>
       {part.label ? `${part.label} ` : ''}
-      <Money value={part.money} size="md" state={mode === 'detailed' ? 'idle' : undefined} />
+      <Money value={part.money} size="md" />
     </>
   );
 }

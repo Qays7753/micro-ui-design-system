@@ -21,6 +21,7 @@ import {
   ContextBar,
   ContactBar,
   EntityMark,
+  Gallery,
   IconButton,
   InlineBanner,
   KeyValueList,
@@ -41,7 +42,7 @@ import { useSim, useSimDispatch } from '../../state/store';
 import { DRIVER_REVIEWS, driverNumber } from '../../data/bookings';
 import { moneyText } from '../parts';
 import type { BookingDriver } from '../../data/bookings';
-import { driverPhoto } from '../../delivery/parts';
+import { driverPhoto, driverVehiclePhotoUrls } from '../../delivery/parts';
 import { initialDraftFor } from '../../delivery/drafts';
 import { SCREEN_NAMES } from '../../texts';
 import { SimActionBar } from '../../shell/SimActionBar';
@@ -117,7 +118,7 @@ export function DriverFileScreen() {
               onPress={() => {
                 setMoreOpen(false);
                 void (async () => {
-                  const text = `ملف السائق ${driver.name} (${driverNumber(driver.id)}) على Micro.`;
+                  const text = `ملف السائق ${driver.name} (${driverNumber(driver.id)}) على مايكرو.`;
                   try {
                     if (navigator.share) await navigator.share({ text });
                     else await navigator.clipboard.writeText(text);
@@ -133,9 +134,11 @@ export function DriverFileScreen() {
       <div className="sim-screen__body">
         {/* ل7/القرار 28: لا `PageHeader` — رأس الكيان يحمل الاسم وحده. */}
         {unavailable ? (
-          // «غير متاح» (قرار 14): الصورة والاسم فقط، بلا سبب.
+          // «غير متاح» (قرار 14): الصورة والاسم فقط، بلا سبب. DELIVERY-PHOTOS-R4:
+          // الصندوق 1:1 محجوز دائماً والصورة إن وُجدت، والحرف بديل عند
+          // الغياب أو الفشل (2.1.6 — الصورة الحقيقية، لا SVG بيانات).
           <div className="sim-delivery-empty">
-            <img className="sim-driverfile-photo" src={driverPhoto(driver)} alt="" />
+            <UnavailableDriverPhoto driver={driver} />
             <p>هذا السائق غير متاح الآن.</p>
             <Button variant="secondary" onPress={() => dispatch({ type: 'ui/back' })}>
               اعرض سائقين آخرين
@@ -154,6 +157,11 @@ export function DriverFileBody({ driver, guest = false }: { driver: BookingDrive
   const state = useSim();
   const dispatch = useSimDispatch();
   const paused = driver.status === 'paused';
+  // القرار 76: صور المركبة (فارغة للسائق بلا صورة سيارة — لا معرض).
+  const vehiclePhotos = driverVehiclePhotoUrls(driver).map((value) => ({
+    value,
+    caption: `سيارة ${driver.name}`,
+  }));
   // محافظة المشروع لترتيب الأسعار — من موقعه المحفوظ (O-06).
   const projectGov = state.delivery.projectLocations[state.project]?.governorate ?? '';
   const rating = 'isNew' in driver.rating ? null : driver.rating;
@@ -187,6 +195,15 @@ export function DriverFileBody({ driver, guest = false }: { driver: BookingDrive
           </p>
         </div>
       </div>
+
+      {/* القرار 76: صورة السيارة بعد هوية السائق — Gallery بنسبة 4:3
+          فيها صورة السيارة أو صورتاه إن وُجدتا (نسبة المعرض محجوزة قبل
+          وصول الصورة فلا يقفز التخطيط)، وبلا صورة سيارة لا معرض. */}
+      {vehiclePhotos.length ? (
+        <div className="sim-driverfile-vehicle">
+          <Gallery items={vehiclePhotos} />
+        </div>
+      ) : null}
 
       {/* كتلة السمعة (2.2.9) داخل سطح واحد (ب3 — الخطة 1.2). */}
       <div className="sim-driverfile-reputation">
@@ -245,7 +262,7 @@ export function DriverFileBody({ driver, guest = false }: { driver: BookingDrive
                 )
                 .map((r) => ({
                   label: `${r.fromGovernorate} ← ${r.toGovernorates}`,
-                  value: <Money value={moneyText(r.price!)} mode="compact" />,
+                  value: <Money value={moneyText(r.price!)} />,
                 })),
             ]}
           />
@@ -319,5 +336,33 @@ export function DriverFileBody({ driver, guest = false }: { driver: BookingDrive
         </SimActionBar>
       )}
     </>
+  );
+}
+
+/** صورة «غير متاح الآن» (V-02/O-04، والجرد DELIVERY-PHOTOS-R4 الموضع 5):
+ *  الصندوق 1:1 بعرض المحتوى وأقصاه 320 محجوز بالنسبة قبل وصول الصورة
+ *  فلا يقفز التخطيط، وداخله الصورة الحقيقية إن وُجدت، وعند الغياب
+ *  (الحالة المقصودة «بلا صورة») أو فشل تحميلها الحرف البديل بلون
+ *  entity-fg على entity-bg وحجم type.entity-initial.size-by-mark.photo
+ *  (2.1.6) — مثل مكوّني المكتبة تماماً (EntityMark/DriverCard). */
+function UnavailableDriverPhoto({ driver }: { driver: BookingDriver }) {
+  const src = driverPhoto(driver);
+  const [failed, setFailed] = useState(false);
+  return (
+    <div className="sim-driverfile-photo">
+      {src && !failed ? (
+        <img
+          className="sim-driverfile-photo__img"
+          src={src}
+          alt=""
+          draggable={false}
+          onError={() => setFailed(true)}
+        />
+      ) : (
+        <span className="sim-driverfile-photo__initial" aria-hidden="true">
+          {driver.name.trim().replace(/^ال/, '').charAt(0)}
+        </span>
+      )}
+    </div>
   );
 }

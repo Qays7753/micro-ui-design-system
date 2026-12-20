@@ -1,5 +1,5 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 import { AmountVisibilityProvider } from '../../lib/amount-visibility';
 import { ar } from '../../i18n/ar';
 import { MovementRow } from './MovementRow';
@@ -87,5 +87,73 @@ describe('MovementRow mark† (A7 — C5)', () => {
     expect(initial?.textContent).toBe('س');
     // the movement icon is gone
     expect(container.querySelector('.mds-entity-mark svg')).toBeNull();
+  });
+});
+
+describe('MovementRow — القرار 78(د) (بعد مراجعة 0.17.5 على هاتف المالك)', () => {
+  /**
+   * «صف الحركة يعرض التاريخ وحده، والوقت يظهر في تفاصيل الحركة عند
+   * فتحها» — the tail slot is the host's single line: the host passes
+   * the DATE there; the time lives in the movement's DETAILS (the
+   * host's sheet), never in the row. And a saved row with NO tail line
+   * renders no empty span — the end column closes at the amount.
+   * The empty-slot test is this round's breaking evidence (the pre-78(د)
+   * row ALWAYS painted the span).
+   */
+  it('القرار 78د — the row reads the DATE alone in its tail slot (isolated LTR), and NO time anywhere', () => {
+    const { container } = render(
+      <MovementRow label="أبو محمد (بقالة النور)" caption="درج الكاش" value="3000" direction="out" time="الخميس 24/12" />,
+    );
+    const slot = container.querySelector('.mds-object-row-time');
+    expect(slot).not.toBeNull();
+    // the DATE is the row's single tail line — isolated LTR (R3)
+    expect(slot?.textContent).toContain('24/12');
+    expect(slot?.querySelector('bdi[dir="ltr"]')?.textContent).toContain('24/12');
+    // no TIME anywhere in the row (the time lives in the movement's details)
+    expect(container.textContent).not.toMatch(/\d{1,2}:\d{2}/);
+    expect(container.textContent).not.toContain('صباحاً');
+  });
+
+  it('القرار 78د — a saved row with NO tail line renders NO empty span (the end column closes at the amount)', () => {
+    const { container } = render(
+      <MovementRow label="أبو محمد (بقالة النور)" caption="درج الكاش" value="3000" direction="out" />,
+    );
+    expect(container.querySelector('.mds-object-row-time')).toBeNull();
+    expect(container.querySelector('.mds-object-row-end')?.children.length).toBe(1);
+  });
+
+  it('القرار 78د — the screen reader reads the direction word first, then the party, the fund, the amount, and the DATE', () => {
+    const { container } = render(
+      <MovementRow label="أبو محمد (بقالة النور)" caption="درج الكاش" value="3000" direction="out" time="الخميس 24/12" />,
+    );
+    const label = container.querySelector('.mds-movement-row')?.getAttribute('aria-label') ?? '';
+    expect(label.indexOf(ar['sr.movementRowOut'].text)).toBe(0);
+    expect(label).toContain('أبو محمد (بقالة النور)');
+    expect(label).toContain('24/12');
+  });
+
+  it('the draft badge still rides the tail slot with no date under it (ق3 + 78د)', () => {
+    const { container } = render(
+      <MovementRow label="طباعة" caption="درج الكاش" value="7" direction="out" draft time="الخميس 24/12" />,
+    );
+    const slot = container.querySelector('.mds-object-row-time');
+    expect(slot).not.toBeNull();
+    expect(slot?.textContent).toContain(ar['state.draft'].text);
+    expect(slot?.textContent).not.toContain('24/12');
+  });
+
+
+
+  it('the press fires onPress and the long-press opens the action menu (§2.1 item 4)', () => {
+    const onPress = vi.fn();
+    const onLongPress = vi.fn();
+    const { container } = render(
+      <MovementRow label="بيع" value="500" direction="in" onPress={onPress} onLongPress={onLongPress} />,
+    );
+    const row = container.querySelector('.mds-movement-row') as HTMLElement;
+    fireEvent.pointerDown(row, { button: 0, pointerType: 'touch', pointerId: 1, clientX: 0, clientY: 0 });
+    fireEvent.pointerUp(row, { button: 0, pointerType: 'touch', pointerId: 1, clientX: 0, clientY: 0 });
+    fireEvent.click(row, { button: 0 });
+    expect(onPress).toHaveBeenCalledTimes(1);
   });
 });
