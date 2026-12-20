@@ -161,13 +161,16 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     expect(screen.getByText('الإجمالي')).toBeTruthy();
     // R4-14: بلاطة العمليات صارت «تحصيل» أيضاً — نعيين زر الورقة بتحديد
     //  الأقرب إلى لوحها حتى لا تتطابق البلاطة خلفها.
+    // فلاش-أودِت 1 (سلسلة الأوراق): الورقة العليا آخر .mds-sheet-panel في
+    //  DOM — التحتية (ورقة الدين) تبقى مركّبة تحتها فالتعيين عليها.
+    const topPanel = () => [...document.querySelectorAll('.mds-sheet-panel')].at(-1)!;
     const collectBtn = screen.getAllByText('تحصيل')
-      .find((el) => el.closest('.mds-sheet-panel'))!;
+      .find((el) => el.closest('.mds-sheet-panel') === topPanel())!;
     await press(collectBtn);
     type(/المبلغ/, '50');
     expect(screen.getByText('اكتب مبلغاً حتى 45.000 د.')).toBeTruthy();
     const save = screen.getAllByText('تحصيل')
-      .find((el) => el.closest('.mds-sheet-panel'))!
+      .find((el) => el.closest('.mds-sheet-panel') === topPanel())!
       .closest('button')!;
     expect(save.hasAttribute('disabled')).toBe(true);
     type(/المبلغ/, '35');

@@ -1343,3 +1343,65 @@ html[data-ds-motion-reduced='true'] .mds-skeleton {
   animation: ds-fade-sm calc(var(--ds-motion-duration-sm) * var(--ds-motion-scale))
     var(--ds-motion-ease-micro);
 }
+
+/* ── FLASH-AUDIT-1 (الوكيل الثالث — طبقة الانتقالات) ──
+   عناصر الموضع الثابت (شريط الأفعال mds-action-bar «احجز/اتصل/تحصيل»)
+   داخل الطبقة المتحركة تفقد position:fixed تحت transform الطبقة (أي
+   تحويل على سلف يجعله مطلقًا وفق مواصفات CSS) فتقفز إلى أسفل محتوى
+   الشاشة (خارج المنظر: قياس حي top:1975) طوال انزلاق الدخول، ثم تظهر
+   دفعة واحدة لحظة استقرار الشاشة (top:703 عند نهاية 280ms) — قفزة
+   ظاهرة بعد الظهور. العلاج هنا: يُخفى الشريط أثناء حركة الطبقة ويُظهر
+   بتلاشٍ sm يبدأ مع اكتمال الانزلاق فيقرأ وصولاً هادئًا لا قفزة، وعلى
+   الخروج يتلاشى مبكرًا (xs) بدل القص المفاجئ. تقليل الحركة والخفيف:
+   طبقة الدخول idle أو fade — الشريط ظاهر من أول إطار (لا قاعدة تُطبق
+   إلا على انزلاق enter- و exit-). */
+@keyframes sim-action-bar-settle {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sim-action-bar-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.sim-screen-layer[data-ds-screen='enter-forward'] .mds-action-bar {
+  opacity: 0;
+  animation: sim-action-bar-settle
+    calc(var(--ds-motion-duration-sm) * var(--ds-motion-scale)) var(--ds-motion-ease-micro)
+    calc(var(--ds-motion-screen-forward) * var(--ds-motion-scale)) forwards;
+}
+
+.sim-screen-layer[data-ds-screen='enter-back'] .mds-action-bar {
+  opacity: 0;
+  animation: sim-action-bar-settle
+    calc(var(--ds-motion-duration-sm) * var(--ds-motion-scale)) var(--ds-motion-ease-micro)
+    calc(var(--ds-motion-screen-back) * var(--ds-motion-scale)) forwards;
+}
+
+.sim-screen-layer[data-ds-screen^='exit-'] .mds-action-bar {
+  animation: sim-action-bar-out
+    calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale)) var(--ds-motion-ease-exit)
+    forwards;
+}
+
+/* وضع السائق (ت3): تأخير الظهور يتبع مدة انزلاقه ×0.75. */
+[data-ds-motion-profile='driver'] .sim-screen-layer[data-ds-screen='enter-forward'] .mds-action-bar {
+  animation-delay: calc(
+    var(--ds-motion-screen-forward) * var(--ds-motion-scale) * var(--ds-motion-driver-factor)
+  );
+}
+
+[data-ds-motion-profile='driver'] .sim-screen-layer[data-ds-screen='enter-back'] .mds-action-bar {
+  animation-delay: calc(
+    var(--ds-motion-screen-back) * var(--ds-motion-scale) * var(--ds-motion-driver-factor)
+  );
+}

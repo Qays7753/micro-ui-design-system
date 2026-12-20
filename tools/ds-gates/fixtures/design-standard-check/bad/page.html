@@ -85,6 +85,10 @@
   .tile-outer-start-end { border-start-end-radius: 28px; }
   .tile-outer-end { border-end-end-radius: 28px; }
   .bad-inner-28 { border-start-start-radius: 28px; border-end-end-radius: 28px; }
+  /* الفحص 49 (ف3 + C1): عائلات القراءة — البطل والمقاييس ورؤوس الأقسام */
+  .mds-metric-small { display: flex; flex-direction: column; min-width: 64px; padding: 8px; background: #fff; border-radius: 8px; }
+  .mds-metric-label { font-size: 12px; color: #5A666C; }
+  .mds-metric-amount { margin: 0; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -107,14 +111,20 @@
     <button type="button" class="mds-segmented-segment mds-segmented-segment--selected">السائقون</button>
     <button type="button" class="mds-segmented-segment">حجوزاتي</button>
   </div>
-  <!-- الملحق ب — الفحص 44: صف فلاتر يتمرر أفقياً -->
-  <div class="mds-filter-chips" role="group" aria-label="فلاتر" data-ds-check="bad-scrolling-filters">
-    <button type="button" class="mds-filter-chip">الكل</button>
-    <button type="button" class="mds-filter-chip">عمّان</button>
-    <button type="button" class="mds-filter-chip">الزرقاء</button>
-    <button type="button" class="mds-filter-chip">إربد</button>
-    <button type="button" class="mds-filter-chip">العقبة</button>
-    <button type="button" class="mds-filter-chip">الكرك</button>
+  <!-- الملحق ب — الفحص 44 (بعد R2 §3): (1) خلايا تتمرر = مخالفة
+       قائمة (P4: الخلايا ثابتة لا تتمرر أبداً)، و(2) شريط فلاتر يتمرر
+       بلا إطلالة ≥ scroll-peek-min للرقاقة التالية (ف20) — الرقاقة
+       الثالثة المقطوعة ظاهر منها 20px فقط -->
+  <div class="mds-filter-cells" role="group" aria-label="فلاتر الدليل" data-ds-check="bad-scrolling-cells" style="max-width:180px; overflow-x:auto">
+    <button type="button" class="mds-filter-cell" style="min-width:100px">الكل</button>
+    <button type="button" class="mds-filter-cell" style="min-width:100px">عمّان</button>
+    <button type="button" class="mds-filter-cell" style="min-width:100px">الزرقاء</button>
+  </div>
+  <div class="mds-filter-chips" role="group" aria-label="فلاتر" data-ds-check="bad-scrolling-filters" style="max-width:236px">
+    <button type="button" class="mds-filter-chip" style="min-width:100px">الكل</button>
+    <button type="button" class="mds-filter-chip" style="min-width:100px">عمّان</button>
+    <button type="button" class="mds-filter-chip" style="min-width:100px">الزرقاء</button>
+    <button type="button" class="mds-filter-chip" style="min-width:100px">إربد</button>
   </div>
   <!-- الملحق ب — الفحص 46: خلية تفتح ورقة فيها كل الفلاتر (لا فلترها وحده) -->
   <div class="mds-filter-cells" role="group" aria-label="فلاتر الدليل">
@@ -321,6 +331,26 @@
       <div class="mds-tile">لك</div>
       <div class="mds-tile tile-outer-end">عليك</div>
     </div>
+
+    <!-- الفحص 49 (ف3 + C1): البطل «أكمل 12» يكرر مقياس «التوصيلات 12»
+         من غير أن يسمّي كيانه (ف3 — رقم مكرر بلا وظيفة)، ورأس
+         «المتأخرة (12)» يكرر مقياس «المتأخرة 12» بالملصق والقيمة
+         معاً (C1) -->
+    <div class="mds-hero-surface">
+      <span class="mds-hero-label">أكمل</span>
+      <span class="mds-hero-value">12</span>
+    </div>
+    <div style="display:flex; gap:8px">
+      <div class="mds-metric-small">
+        <span class="mds-metric-label">التوصيلات</span>
+        <p class="mds-metric-amount">12</p>
+      </div>
+      <div class="mds-metric-small">
+        <span class="mds-metric-label">المتأخرة</span>
+        <p class="mds-metric-amount">12</p>
+      </div>
+    </div>
+    <div class="mds-section-header"><h2 class="mds-section-title">المتأخرة</h2><span>(12)</span></div>
   </main>
 </body>
 </html>
