@@ -334,6 +334,9 @@ export const MK = {
     quick: { complete: 'أكمل الإعلان', resend: 'عدّل وأعد الإرسال', quickUpdate: 'تحديث سريع', confirm: 'أكّد التوفر', republish: 'أعد النشر', resume: 'أعد الإظهار' },
     editPendingReview: 'تعديل قيد المراجعة',
     actionsLabel: 'إجراءات إعلاناتي',
+    /* البند 164: خيارا ورقة «خيارات أخرى» لإعلان المورد نفسه — تفتحان
+     * ورقة التأكيد المكتوبة (S-09). */
+    moreRows: { pause: 'أوقف الإعلان', delete: 'احذف نهائياً' },
     startRows: { listings: 'إعلاناتك', contact: 'التواصل', views: 'المشاهدات' },
   },
   vendor: {

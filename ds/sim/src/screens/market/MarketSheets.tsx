@@ -31,7 +31,7 @@ import {
 } from '@micro/ds';
 import { useEffect, useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
-import { MK, applyMarketFilters, categoryIcon, locationSearchText, normalizeMarketText, unitOfForm } from './marketParts';
+import { MK, LISTING_STATUS_META, applyMarketFilters, categoryIcon, locationSearchText, normalizeMarketText, unitOfForm } from './marketParts';
 import { formatMoney, getMoneyTexts } from '@micro/ds';
 import { MARKET_CATEGORIES, marketCategoryById } from '../../data/marketCategories';
 import { MARKET_CITIES, MARKET_CITY_NAMES } from '../../data/marketLocations';
@@ -770,12 +770,28 @@ function MoreSheet({ id, onDismiss }: { id?: string; onDismiss: () => void }) {
   // (نمط QuickUpdateSheet نفسه — كان يتجاهل رقم الصف فيشارك لا شيء).
   const targetId = id && id.includes(':') ? id.slice('market-more:'.length) : state.ui.openListing;
   const reported = targetId ? state.market.reported.includes(targetId) : false;
+  const listing = targetId ? state.market.listings.find((l) => l.id === targetId) : undefined;
+  const mine = state.role === 'supplier' && listing?.supplierId === 'aseel';
+  const mineMeta = listing ? LISTING_STATUS_META[listing.status] : undefined;
   return (
     <Sheet label={MK.more.options} onDismiss={onDismiss}>
       <div className="sim-sheet-rows">
         <button type="button" className="sim-sheet-row" onClick={() => { onDismiss(); window.alert(shareTextOf(targetId, state.market.listings)); }}>
           <span className="sim-sheet-row__label">{MK.more.share}</span>
         </button>
+        {/* البند 164 (FLASH-AUDIT-1): إعلان المورد نفسه — تُضاف خيارا
+             «أوقف الإعلان» و«احذف نهائياً» فورقة التأكيد المكتوبة (S-09)
+             تعيش بمدخل حقيقي — كانت كوداً ميتاً بلا فاتح. حسب أفعال حالته. */}
+        {mine && mineMeta?.more.includes('pause') ? (
+          <button type="button" className="sim-sheet-row" onClick={() => { dispatch({ type: 'ui/openSheet', id: `market-confirm:pause:${targetId}` }); }}>
+            <span className="sim-sheet-row__label">{MK.mine.moreRows.pause}</span>
+          </button>
+        ) : null}
+        {mine && mineMeta?.more.includes('delete') ? (
+          <button type="button" className="sim-sheet-row" onClick={() => { dispatch({ type: 'ui/openSheet', id: `market-confirm:delete:${targetId}` }); }}>
+            <span className="sim-sheet-row__label">{MK.mine.moreRows.delete}</span>
+          </button>
+        ) : null}
         {reported ? (
           <p className="sim-market-reported">
             <SelectedIcon size={14} /> {MK.details.more.reported}

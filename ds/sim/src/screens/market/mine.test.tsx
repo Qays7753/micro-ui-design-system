@@ -238,6 +238,49 @@ describe('§5 — «إعلاناتي» قائمة مجمّعة بلا رقائق
     expect(document.querySelector('.mds-context-bar-box')).toBeNull();
     expect(document.querySelector('.mds-search-field')).toBeNull();
   });
+
+  test('البند 164: «خيارات أخرى» لإعلاني فيها الإيقاف والحذف بتأكيدهما — لا كوداً ميتاً', async () => {
+    await enterSupplierMine();
+    // ⋯ على أول صف منشور (كراتين الشحن — 20931).
+    const publishedGroup = [...document.querySelectorAll('.sim-market-group')].find(
+      (g) => (g.querySelector('.sim-market-group__title')?.textContent ?? '').includes('منشورة'),
+    ) as HTMLElement;
+    const row = publishedGroup.querySelector('.mds-order-row') as HTMLElement;
+    await press(row.querySelector('.mds-order-row-more')!);
+    await waitFor(() => {
+      expect(document.querySelector('.mds-sheet')).toBeTruthy();
+    });
+    // الورقة: المشاركة باقية — ومعها «أوقف الإعلان» و«احذف نهائياً»
+    // (البند 164: التأكيد المكتوب يعيش بمدخل حقيقي).
+    expect([...document.querySelectorAll('.mds-sheet .sim-sheet-row__label')].map((r) => r.textContent)).toContain('شارك');
+    const pauseRow = [...document.querySelectorAll('.mds-sheet .sim-sheet-row')].find(
+      (r) => r.textContent?.includes('أوقف الإعلان'),
+    ) as HTMLElement;
+    expect(pauseRow).toBeTruthy();
+    expect(
+      [...document.querySelectorAll('.mds-sheet .sim-sheet-row')].some((r) => r.textContent?.includes('احذف نهائياً')),
+    ).toBe(true);
+    // «أوقف الإعلان» يفتح ورقة التأكيد (S-09) — ثم «أوقف» ينقل الإعلان
+    // إلى مجموعة «موقوفة». (أزرار الورقة onClick أصلي لا أحداث مؤشر.)
+    fireEvent.click(pauseRow);
+    await waitFor(() => {
+      expect(screen.getAllByText('أوقف الإعلان؟').length).toBeGreaterThan(0);
+    });
+    const confirmBtn = [...document.querySelectorAll('.mds-sheet button')].find(
+      (b) => b.textContent === 'أوقف',
+    ) as HTMLElement;
+    expect(confirmBtn).toBeTruthy();
+    await press(confirmBtn);
+    await waitFor(() => {
+      expect(groupTitles()).toEqual([
+        'تحتاج إجراء (4)',
+        'قيد المراجعة (1)',
+        'منشورة (3)',
+        'موقوفة (3)',
+        'مسودات (1)',
+      ]);
+    });
+  });
 });
 
 describe('R4-37 — ترتيب «منشورة» زمني لا أبجدي', () => {
