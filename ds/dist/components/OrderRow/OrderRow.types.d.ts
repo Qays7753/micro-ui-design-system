@@ -79,6 +79,17 @@ export interface OrderRowProps extends Omit<HTMLAttributes<HTMLDivElement>, 'lab
      *  the row's verdict at its end. Default keeps the badge beside the
      *  name exactly as it was. */
     statusAtEnd?: boolean;
+    /** MARKET R2 §5 (MICRO-POLISH-R2-1.0 §5 — «إعلاناتي» المجمّعة):
+     *  `statusInline` rides the status badge (and `extraStatus`) INLINE
+     *  at the START of the caption line — «StatusBadge · price» — and the
+     *  caption line takes the `type.label` metrics (§5: «السعر
+     *  type.label»); the action line renders INSIDE the text column (the
+     *  action button at the line's start, `more`† at its end); the reason
+     *  `meta` lines clamp at two (§5: «حتى سطرين»); and a leading
+     *  EntityMark renders at 56 (space-56) with radius.entity-44 (§5's
+     *  «الصورة المصغرة 56») — the list divider's lead follows it (78ج).
+     *  Default keeps the هـ.4/manage looks exactly as they were. */
+    statusInline?: boolean;
     /** MARKET هـ.4: `labelLines={2}` lets the name break TWO lines
      *  (clamped) instead of the manage row's one ellipsized line — the
      *  listing title carries its own words. Default `1` keeps the manage

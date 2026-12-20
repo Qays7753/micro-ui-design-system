@@ -590,12 +590,38 @@ export function reducer(state: SimState, action: SimAction): SimState {
       // عبر جسر التاريخ).
       if (state.ui.accountPanel === action.open) return state;
       return { ...state, ui: { ...state.ui, accountPanel: action.open } };
-    case 'ui/openSheet':
+    case 'ui/openSheet': {
       // ت17/4.2 — فتح ورقة Ask يقرأ الجواب فيمحو نقطة غير المقروء.
+      // FLASH-AUDIT-1 (الوكيل الثالث — طبقة الأوراق): ورقة فوق ورقة تُدفع
+      // سابقتها على sheetStack بدل استبدالها فورًا (القياس الحي: الورقة
+      // التحتية تُحذف من DOM في أول عينة بعد اللمسة، وإغلاق العليا كان
+      // يمحو الكل). أوراق السوق وحدها تبقى استبدالًا: أوراقها الحية في
+      // MarketSheets تقرأ ui.sheet مباشرة فلا تحمل سلسلة.
+      const market = (s: string | null) => s !== null && s.startsWith('market-');
+      if (action.id === null) {
+        const stack = state.ui.sheetStack;
+        const under = stack.length ? stack[stack.length - 1]! : null;
+        return {
+          ...state,
+          ui: { ...state.ui, sheet: under, sheetStack: stack.slice(0, -1) },
+        };
+      }
+      if (market(action.id) || market(state.ui.sheet)) {
+        return {
+          ...state,
+          ui: { ...state.ui, sheet: action.id, sheetStack: [], ...(action.id === 'ask' ? { askUnread: false } : {}) },
+        };
+      }
       return {
         ...state,
-        ui: { ...state.ui, sheet: action.id, ...(action.id === 'ask' ? { askUnread: false } : {}) },
+        ui: {
+          ...state.ui,
+          sheet: action.id,
+          sheetStack: state.ui.sheet !== null ? [...state.ui.sheetStack, state.ui.sheet] : state.ui.sheetStack,
+          ...(action.id === 'ask' ? { askUnread: false } : {}),
+        },
       };
+    }
     case 'ui/askSubmit':
       return { ...state, ui: { ...state.ui, askPending: action.question, askResult: null } };
     case 'ui/askAnswered':

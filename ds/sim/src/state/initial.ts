@@ -21,7 +21,7 @@ export function initialUi(): UiState {
   } catch {
     // بيئة بلا تخزين: الافتراضي التقويم.
   }
-  return { screen: 'today', navKind: 'tab', prevScreen: null, navStack: [], selectedDate: null, ordersView: savedView, openListing: null, sheet: null,
+  return { screen: 'today', navKind: 'tab', prevScreen: null, navStack: [], selectedDate: null, ordersView: savedView, openListing: null, sheet: null, sheetStack: [],
     accountPanel: false, landPending: null, land: null, lastDetrack: null, heldNew: [], askPending: null, askResult: null, askUnread: false,
     driverRatingsUnread: false, askPrefill: null, inviteArmed: false, responsibilitySeen: false, search: '',
     settingsEdits: { nameOverrides: {}, projectLogo: null, personPhoto: null, personName: null } };
@@ -177,9 +177,6 @@ export function initialMarket(): MarketState {
     savedPrices: { '20932': 26500 } as Record<string, number>,
     seenIds: [...SEEN_RECENT],
     myArea: { city: 'عمان', area: null },
-    // هـ.4: الافتراضي «الكل» — و«تحتاج إجراء» في مقدمته (كان
-    // «تحتاج إجراء» وحده — جلبه «الكل» بالترتيب نفسه).
-    supplierTab: 'all',
     // بيانات المورد (S-03) — الاسم من القرار 56، والنوع من بياناته،
     // والشروط موافق عليها (محاكاة مورد مكتمل)، والتوثيق موثّق (شارة
     // «موثّق» على إعلاناته في بيانات الشبكة).

@@ -71,20 +71,18 @@ describe('R4-49 — أنبوب سعر السوق: الفلس لم يعد يصل 
     expect(priceLine?.textContent).not.toContain('18,900');
   });
 
-  test('«18.900 د» بعد التحديث السريع في صفحة الإعلان (السعر بMoney — R4-50 وهـ.4: سطر الصف وقت ومشاهدات)', async () => {
+  test('«18.900 د» بعد التحديث السريع في صفحة الإعلان (§5: سطر الصف شارة وسعر ومشاهدات)', async () => {
     renderApp();
     await press(screen.getByText('مخبز الأصيل للجملة'));
     await press(screen.getByRole('tab', { name: /إعلاناتي/ }));
-    // تبويب «منشورة» ثم صف 20937 «صواني تغليف» — ثابت 9.6 د بلا خيارات.
-    await press(screen.getByText(/منشورة \(/).closest('button')!);
-    await waitFor(() => {
-      expect(screen.getAllByText('تحديث سريع').length).toBeGreaterThan(0);
-    });
+    // §5: بلا تبويبات — صف 20937 «صواني تغليف» في مجموعة «منشورة»
+    // مباشرة (ثابت 9.6 د بلا خيارات).
     const trayRow = [...document.querySelectorAll('.mds-order-row')].find((r) => r.textContent?.includes('صواني تغليف'));
     expect(trayRow).toBeTruthy();
-    // هـ.4: سطر الصف الواحد وقت الحالة ومشاهداته — لا سعر فيه (السعر في
-    // صفحة الإعلان) فنتحقق من أنبوب السعر هناك: اضغط الصف ← التفاصيل.
-    expect(trayRow!.textContent).toMatch(/شوهد \d+ مرة/);
+    // §5: سطر الصف «StatusBadge · السعر» ثم «N مشاهدة · N تواصل» —
+    // والسعر الكبير في صفحة الإعلان: اضغط الصف ← التفاصيل.
+    expect(trayRow!.textContent).toMatch(/مشاهدة/);
+    expect(trayRow!.textContent).toMatch(/3 تواصل/);
     // المعالجات على عمود المحتوى (نمط editor.test) — اضغط الصف يفتح
     // تفاصيل الإعلان.
     await press(trayRow!.querySelector('.mds-order-row-content')!);

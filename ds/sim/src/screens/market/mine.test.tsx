@@ -1,9 +1,12 @@
 /**
- * دفعة «إعلاناتي» — R4-37: ترتيب الصفوف زمني برتبة الوقت نفسها التي
- * ترتب بها شبكة «أحدث الإعلانات» (كان فرزاً أبجدياً على النص العربي).
- * R4-41: بحث القائمة بتطبيع السوق (بحث «اكواب» يجد «أكواب»). R4-39:
- * نصوص البدء الصادقة (زر «ابدأ البيع» يفتح بيانات المورد، وسياق
- * «قبل أول إعلان» في الورقة أول مرة).
+ * §5 (MICRO-POLISH-R2-1.0) — «إعلاناتي» قائمة مجمّعة بالحالة بلا فلاتر:
+ * تبويبات هـ.4 حُذفت وحلّت محلها المجموعات الثابتة
+ * (تحتاج إجراء، ثم قيد المراجعة، ثم منشورة، ثم موقوفة، ثم مسودات)،
+ * و«أضف» أيقونة في الشريط العلوي، وبيانات المورد في أسفل الصفحة،
+ * والأعداد بformatCount والمبالغ بformatMoney.
+ *
+ * R4-37: ترتيب المجموعات زمني برتبة الوقت نفسها (postedRank).
+ * R4-39: نصوص البدء الصادقة. R2-D4: فاصل صف المورد غير قابل للكسر.
  */
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
@@ -13,7 +16,7 @@ import { MK, postedRank } from './marketParts';
 
 afterEach(cleanup);
 // حالة السوق تُحفظ في localStorage للجهاز (قرار المالك 2) — كل اختبار
-// يبدأ من البذرة (نمط m15-reached) وإلا ورث تبويب إعلاناتي من سابقه.
+// يبدأ من البذرة (نمط m15-reached) وإلا ورث وضع إعلاناتي من سابقه.
 beforeEach(() => window.localStorage.clear());
 
 async function press(el: Element) {
@@ -39,21 +42,215 @@ async function enterSupplierMine() {
   await press(screen.getByRole('tab', { name: /إعلاناتي/ }));
 }
 
-describe('R4-37 — ترتيب «إعلاناتي» زمني لا أبجدي', () => {
-  test('تبويب «منشورة» بالأحدث أولاً (3 ساعات ثم يومين ثم 4 أيام ثم 12 يوماً)', async () => {
-    // رتبة الوقت نفسها: «منذ 12 يوماً» (22) أكبر من «منذ 3 ساعات» (5).
+/** عناوين المجموعات الظاهرة بترتيبها. */
+function groupTitles(): string[] {
+  return [...document.querySelectorAll('.sim-market-group__title')].map((t) => t.textContent ?? '');
+}
+
+describe('§5 — «إعلاناتي» قائمة مجمّعة بلا رقائق ولا تبويبات', () => {
+  test('لا رقائق ولا تبويبات: المجموعات بعناوينها وبأعدادها وبالترتيب الثابت — والفارغة لا تظهر', async () => {
+    await enterSupplierMine();
+    // بلا رقائق (ف20: هـ.4 حُذفت) — لا FilterChips في الشاشة.
+    expect(document.querySelectorAll('.sim-market-tabs .mds-filter-chip').length).toBe(0);
+    expect(document.querySelector('.sim-market-tabs')).toBeNull();
+    // المجموعات الخمس بأعداد البذرة بالترتيب الثابت.
+    expect(groupTitles()).toEqual([
+      'تحتاج إجراء (4)',
+      'قيد المراجعة (1)',
+      'منشورة (4)',
+      'موقوفة (2)',
+      'مسودات (1)',
+    ]);
+    // عنوان المجموعة type.title-card والعدد بين قوسين بلون ثانوي.
+    const title = document.querySelector('.sim-market-group__title') as HTMLElement;
+    expect(title.className).toContain('sim-market-group__title');
+    const count = title.querySelector('.sim-market-group__count') as HTMLElement;
+    expect(count.textContent).toContain('(4)');
+    expect(count.className).toContain('sim-market-group__count');
+  });
+
+  test('داخل «تحتاج إجراء» الترتيب ثابت: مرفوض ثم يحتاج تعديلاً ثم يحتاج تأكيد التوفر ثم مخفي', async () => {
+    await enterSupplierMine();
+    const group = [...document.querySelectorAll('.sim-market-group')].find(
+      (g) => g.querySelector('.sim-market-group__title')?.textContent?.includes('تحتاج إجراء'),
+    ) as HTMLElement;
+    expect(group).toBeTruthy();
+    const rows = [...group.querySelectorAll('.mds-order-row')].map((r) => r.textContent ?? '');
+    expect(rows[0]).toContain('أكواب ورقية');
+    expect(rows[0]).toContain('مرفوض');
+    expect(rows[1]).toContain('سكر ناعم');
+    expect(rows[1]).toContain('يحتاج تعديلاً');
+    expect(rows[2]).toContain('بسكويت شاي');
+    expect(rows[2]).toContain('يحتاج تأكيد التوفر');
+    expect(rows[3]).toContain('مربى تمر');
+  });
+
+  test('«أضف إعلاناً» أيقونة في الشريط العلوي — لا زر عريض في المحتوى', async () => {
+    await enterSupplierMine();
+    // IconButton بأسم «أضف إعلاناً» لقارئ الشاشة في الشريط.
+    const add = screen.getByRole('button', { name: 'أضف إعلاناً' });
+    expect(add.closest('.mds-context-bar')).toBeTruthy();
+    // ولا صف أفعال بعرض المحتوى بعد اليوم (يُحذف «زر بعرض الشاشة»).
+    expect(document.querySelector('.sim-market-mine .sim-actions-row')).toBeNull();
+    // والضغط يفتح المحرر شاشة (S-05).
+    await press(add);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 100));
+    });
+    expect(document.querySelector('[data-sim-screen-body="listingEditor"]')).toBeTruthy();
+  });
+
+  test('الإحصاءات: «آخر 30 يوماً» بثلاث خلايا — منشورة 4 ومشاهدات 1,554 وتواصل 47 (formatCount)', async () => {
+    await enterSupplierMine();
+    expect(screen.getByText('آخر 30 يوماً')).toBeTruthy();
+    const stats = document.querySelector('.sim-market-stats') as HTMLElement;
+    expect(stats).toBeTruthy();
+    // 1,554 بفاصل آلاف (ف2/159: formatCount) لا «1554».
+    expect(stats.textContent).toContain('1,554');
+    expect(stats.textContent).not.toContain('1554');
+    expect(stats.textContent).toContain('منشورة');
+    expect(stats.textContent).toContain('مشاهدات');
+    expect(stats.textContent).toContain('تواصل');
+    // لا ضغط عليها: الخلايا ليست أزراراً.
+    expect(stats.querySelectorAll('button').length).toBe(0);
+  });
+
+  test('بيانات المورد في أسفل الصفحة تحت «حسابك كمورد» — لا في أعلاها', async () => {
+    await enterSupplierMine();
+    const heading = screen.getByText('حسابك كمورد');
+    const body = document.querySelector('[data-sim-screen-body="myListings"]') as HTMLElement;
+    // العنوان بعد المجموعات في ترتيب القراءة (أسفل الصفحة).
+    const groups = [...body.querySelectorAll('.sim-market-group')];
+    const last = groups[groups.length - 1]!;
+    const headingAfterGroups =
+      (last.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+    expect(headingAfterGroups).toBe(true);
+    // الصفان باقيان.
+    expect(screen.getByText('بيانات المورد')).toBeTruthy();
+    expect(screen.getByText('التوثيق')).toBeTruthy();
+  });
+
+  test('تشريح الصف: صورة مصغرة 56 والشارة مع السعر في سطر واحد والسبب بلا «السبب:» — والسعر formatMoney', async () => {
+    await enterSupplierMine();
+    const group = [...document.querySelectorAll('.sim-market-group')].find(
+      (g) => g.querySelector('.sim-market-group__title')?.textContent?.includes('تحتاج إجراء'),
+    ) as HTMLElement;
+    const rejected = [...group.querySelectorAll('.mds-order-row')].find((r) =>
+      r.textContent?.includes('أكواب ورقية'),
+    ) as HTMLElement;
+    expect(rejected).toBeTruthy();
+    expect(rejected.className).toContain('mds-order-row--status-inline');
+    // الشارة داخل سطر السعر لا في نهاية الصف ولا بجوار الاسم.
+    const caption = rejected.querySelector('.mds-order-row-caption') as HTMLElement;
+    expect(caption.querySelector('.mds-status-badge')).toBeTruthy();
+    expect(caption.textContent).toContain('مرفوض');
+    // السعر بثلاث خانات عبر المنسّق: «11.500 د».
+    expect(caption.textContent).toContain('11.500 د');
+    // السبب نص السطر نفسه — كلمة «السبب:» حُذفت (§5 «ما يُحذف»).
+    const meta = rejected.querySelector('.mds-order-row-meta-line')?.textContent ?? '';
+    expect(meta).toContain('الصور من كتالوج المصنع');
+    expect(meta).not.toContain('السبب:');
+    // رقم الإعلان خرج من الصف إلى التفاصيل (ف6).
+    expect(rejected.textContent).not.toMatch(/20936/);
+    // الزر السريع «عدّل وأعد الإرسال» و«⋯» في السطر نفسه.
+    expect(rejected.querySelector('.mds-order-row-action')?.textContent).toBe('عدّل وأعد الإرسال');
+    expect(rejected.querySelector('.mds-order-row-more')).toBeTruthy();
+  });
+
+  test('صفوف المنشورة بلا زر: ضغط الصف يفتح الإعلان، والسطر الثالث «مشاهدة · تواصل»', async () => {
+    await enterSupplierMine();
+    const group = [...document.querySelectorAll('.sim-market-group')].find(
+      (g) => g.querySelector('.sim-market-group__title')?.textContent?.includes('منشورة'),
+    ) as HTMLElement;
+    const rows = [...group.querySelectorAll('.mds-order-row')];
+    // الأحدث أولاً داخل المجموعة (R4-37: كراتين الشحن منذ 3 ساعات).
+    expect(rows[0]!.textContent).toContain('كراتين شحن');
+    // بلا زر فعل في الصفوف المنشورة (§5: «صفوف المنشورة بلا زر»).
+    for (const r of rows) {
+      expect(r.querySelector('.mds-order-row-action')).toBeNull();
+    }
+    // السطر الثالث «N مشاهدة · N تواصل» — كراتين الشحن 320 مشاهدة و14 تواصلاً.
+    const firstMeta = rows[0]!.querySelector('.mds-order-row-meta-line')?.textContent ?? '';
+    expect(firstMeta).toContain('320');
+    expect(firstMeta).toMatch(/مشاهدة/);
+    expect(firstMeta).toMatch(/14 تواصل/);
+    // «⋯» باقٍ للخيارات.
+    expect(rows[0]!.querySelector('.mds-order-row-more')).toBeTruthy();
+    // ضغط الصف يفتح الإعلان.
+    await press(rows[0]!.querySelector('.mds-order-row-content')!);
+    await waitFor(() => {
+      expect(document.querySelector('[data-sim-screen-body="marketListing"]')).toBeTruthy();
+    });
+  });
+
+  test('الأفعال السريعة الباقية: «أكّد التوفر» و«أعد النشر» و«أعد الإظهار» — وبعد «أكّد التوفر» ينتقل للمجموعة المنشورة', async () => {
+    await enterSupplierMine();
+    const confirmBtn = [...document.querySelectorAll('.mds-order-row')].find((r) =>
+      r.textContent?.includes('بسكويت شاي'),
+    ) as HTMLElement;
+    await press(confirmBtn.querySelector('.mds-order-row-action')!);
+    await waitFor(() => {
+      // انتقل من «تحتاج إجراء» (صارت 3) إلى «منشورة» (صارت 5).
+      expect(groupTitles()).toEqual([
+        'تحتاج إجراء (3)',
+        'قيد المراجعة (1)',
+        'منشورة (5)',
+        'موقوفة (2)',
+        'مسودات (1)',
+      ]);
+    });
+    // وToast «أُكّد التوفر.» ظهر (§5 الحركة).
+    await waitFor(() => {
+      expect(document.querySelector('.mds-toast')?.textContent).toContain('أُكّد التوفر');
+    });
+    // موقوفة: «أعد الإظهار» — ومخفي: «أعد النشر».
+    const pausedGroup = [...document.querySelectorAll('.sim-market-group')].find(
+      (g) => g.querySelector('.sim-market-group__title')?.textContent?.includes('موقوفة'),
+    ) as HTMLElement;
+    const pausedRow = [...pausedGroup.querySelectorAll('.mds-order-row')].find((r) =>
+      r.textContent?.includes('خميرة فورية'),
+    ) as HTMLElement;
+    expect(pausedRow.querySelector('.mds-order-row-action')?.textContent).toBe('أعد الإظهار');
+    const hiddenRow = [...document.querySelectorAll('.mds-order-row')].find((r) =>
+      r.textContent?.includes('مربى تمر'),
+    ) as HTMLElement;
+    expect(hiddenRow.querySelector('.mds-order-row-action')?.textContent).toBe('أعد النشر');
+  });
+
+  test('المسودة: زر «أكمل الإعلان» وضغط الصف يفتح المحرر لا التفاصيل', async () => {
+    await enterSupplierMine();
+    const draftGroup = [...document.querySelectorAll('.sim-market-group')].find(
+      (g) => g.querySelector('.sim-market-group__title')?.textContent?.includes('مسودات'),
+    ) as HTMLElement;
+    const draftRow = draftGroup.querySelector('.mds-order-row') as HTMLElement;
+    expect(draftRow.textContent).toContain('كعك سمسم');
+    expect(draftRow.querySelector('.mds-order-row-action')?.textContent).toBe('أكمل الإعلان');
+    await press(draftRow.querySelector('.mds-order-row-content')!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 100));
+    });
+    expect(document.querySelector('[data-sim-screen-body="listingEditor"]')).toBeTruthy();
+  });
+
+  test('البحث عند أكثر من 30 إعلاناً فقط: لا مربع بحث في الشريط بـ12 إعلاناً (§5)', async () => {
+    await enterSupplierMine();
+    // 12 إعلاناً: لا مربع بحث في الشريط — المجموعات تكفي.
+    expect(document.querySelector('.mds-context-bar-box')).toBeNull();
+    expect(document.querySelector('.mds-search-field')).toBeNull();
+  });
+});
+
+describe('R4-37 — ترتيب «منشورة» زمني لا أبجدي', () => {
+  test('رتبة الوقت نفسها: الأحدث أولاً (3 ساعات ثم يومين ثم 4 أيام ثم 12 يوماً)', async () => {
     expect(postedRank('منذ 3 ساعات')).toBeLessThan(postedRank('منذ يومين'));
     expect(postedRank('منذ يومين')).toBeLessThan(postedRank('منذ 4 أيام'));
     expect(postedRank('منذ 4 أيام')).toBeLessThan(postedRank('منذ 12 يوماً'));
 
     await enterSupplierMine();
-    await press(screen.getByText(/منشورة \(/).closest('button')!);
-    await waitFor(() => {
-      expect(screen.getAllByText(/كراتين شحن/).length).toBeGreaterThan(0);
-    });
-    const titles = [...document.querySelectorAll('.mds-order-row')]
-      .map((r) => r.textContent ?? '')
-      .filter((t) => t.includes('كراتين شحن') || t.includes('طحين فاخر') || t.includes('صواني تغليف') || t.includes('سعة دقيق'));
+    const group = [...document.querySelectorAll('.sim-market-group')].find(
+      (g) => g.querySelector('.sim-market-group__title')?.textContent?.includes('منشورة'),
+    ) as HTMLElement;
+    const titles = [...group.querySelectorAll('.mds-order-row')].map((r) => r.textContent ?? '');
     // الفرز القديم الأبجدي كان يبدأ بـ«منذ 12 يوماً» (سعة دقيق) — الزمني
     // يبدأ بالأحدث: كراتين شحن (منذ 3 ساعات).
     expect(titles[0]).toContain('كراتين شحن');
@@ -63,114 +260,24 @@ describe('R4-37 — ترتيب «إعلاناتي» زمني لا أبجدي', (
   });
 });
 
-describe('R4-41 — بحث «إعلاناتي» بتطبيع السوق', () => {
-  test('«اكواب» بلا همزة تجد «أكواب ورقية» (كانت لا تُرى)', async () => {
-    await enterSupplierMine();
-    // الافتراضي «الكل» — والبحث يفلتر القائمة كلها. عقد البحث بعد 79ج:
-    // المربع يتمدد في مكانه وصفحة البحث تحته تعرض النتائج مباشرة.
-    const box = document.querySelector('.mds-context-bar-box') as HTMLButtonElement;
-    await press(box);
-    await act(async () => {
-      await new Promise((r) => setTimeout(r, 100));
-    });
-    const input = screen.getByPlaceholderText('ابحث في إعلاناتي') as HTMLInputElement;
-    fireEvent.change(input, { target: { value: 'اكواب' } });
-    // اعتماد البحث (Enter): النتائج الحية تحت الشريط — التطبيع وحده
-    // الذي رآه (سلوك الخروج والسطر المعتمد عقد 79ج واختباراته).
-    fireEvent.keyDown(input, { key: 'Enter' });
-    await act(async () => {
-      await new Promise((r) => setTimeout(r, 150));
-    });
-    const rows = [...document.querySelectorAll('.mds-order-row')].filter((r) => r.textContent?.includes('أكواب'));
-    expect(rows.length).toBe(1);
-    expect(rows[0]!.textContent).toContain('أكواب ورقية');
-  });
-});
-
 describe('R4-39 — نصوص البدء الصادقة', () => {
   test('زر بطاقة البدء «ابدأ البيع» (يفتح بيانات المورد) وسياق الورقة أول مرة', () => {
-    // التسمية الصادقة: الزر يعد ببدء البيع — وبيانات المورد خطوته
-    // الأولى — لا «أضف إعلاناً» الذي يعد بمحرر النشر.
     expect(MK.mine.startCta).toBe('ابدأ البيع');
     expect(MK.mine.startCta).not.toBe(MK.actions.add);
-    // سياق أول مرة في ورقة بيانات المورد: لماذا تُطلب البيانات.
     expect(MK.vendor.bodyFirst).toContain('قبل أول إعلان');
-    // والنص الدائم يبقى للتعديل بعد أول إعلان.
     expect(MK.vendor.body).toBe('تظهر على كل إعلاناتك.');
   });
 });
 
 describe('R2-D4 — فاصل المقاطع في صفوف بيانات المورد', () => {
-  test('وصف صف «بيانات المورد» مفصول بـ« · » — «مخبز الأصيل للجملة · منتج محلي» — والفاصل غير قابل لكسر السطر (13.9)', async () => {
+  test('وصف صف «بيانات المورد» مفصول بـ« · » — والفاصل غير قابل لكسر السطر (13.9)', async () => {
     await enterSupplierMine();
     const vendorRow = [...document.querySelectorAll('.mds-object-row')].find((r) => r.textContent?.includes('بيانات المورد'));
     expect(vendorRow).toBeTruthy();
     const caption = vendorRow!.querySelector('.mds-object-row-caption')?.textContent ?? '';
     // nbsp حول «·» (فحص 13.9): الفاصل ملتصق بجيرتيه فلا ينهي سطراً عند 200%.
     expect(caption).toContain('مخبز الأصيل للجملة\u00A0·\u00A0منتج محلي');
-    // الالتصاق القديم «للجملةمنتج محلي» لم يبقَ.
     expect(caption).not.toContain('للجملةمنتج');
-    // ولا فاصل بفراغ قابل للكسر يبقى في هذا الصف.
     expect(caption).not.toContain(' · ');
-  });
-});
-
-describe('هـ.4 (MICRO-VISUAL-POLISH-1.0) — «إعلاناتي» ترتيب احترافي', () => {
-  test('تبويب «الكل» أولاً وافتراضياً بأعداده، و«تحتاج إجراء» في مقدمته', async () => {
-    await enterSupplierMine();
-    // «الكل (12)» أول رقاقة والافتراضي المفتوح.
-    const tabs = [...document.querySelectorAll('.sim-market-tabs .mds-filter-chip')].map((c) => c.textContent ?? '');
-    expect(tabs.length).toBe(6);
-    expect(tabs[0]).toContain('الكل');
-    expect(tabs[0]).toContain('(');
-    // القائمة المفتوحة: «تحتاج إجراء» أولاً (الصفوف الأولى إجراءاتها
-    // معلقة: يحتاج تعديلاً/مرفوض/يحتاج تأكيداً) ثم البقية بالأحدث.
-    const rows = [...document.querySelectorAll('.mds-order-row')];
-    expect(rows.length).toBeGreaterThan(4);
-    const firstText = rows[0]!.textContent ?? '';
-    expect(/يحتاج تعديلاً|مرفوض|يؤكد توفره/.test(firstText)).toBe(true);
-    // وبعدها إعلان منشور حديث (كراتين الشحن — الأحدث).
-    expect(rows[4]!.textContent ?? rows[rows.length - 1]!.textContent).toBeTruthy();
-  });
-
-  test('تشريح الصف: عنوان بسطرين وسطر واحد «… · شوهد N مرة» والشارة في النهاية — والسعر والرقم في صفحة الإعلان والزر السريع باقٍ', async () => {
-    await enterSupplierMine();
-    await press(screen.getByText(/منشورة \(/).closest('button')!);
-    await waitFor(() => {
-      expect(screen.getAllByText(/كراتين شحن/).length).toBeGreaterThan(0);
-    });
-    const row = document.querySelector('.mds-order-row') as HTMLElement;
-    // العنوان بسطرين (خيار المكوّن) — والسطر الواحد تحته بفاصل «·»
-    // وفيه المشاهدات.
-    expect(row.className).toContain('mds-order-row--label-2');
-    const caption = row.querySelector('.mds-order-row-caption')?.textContent ?? '';
-    expect(caption).toContain('\u00A0· ');
-    expect(caption).toMatch(/شوهد \d+ مرة/);
-    // الشارة في نهاية عمود النص لا بجوار الاسم.
-    expect(row.className).toContain('mds-order-row--status-end');
-    expect(row.querySelector('.mds-order-row-end .mds-status-badge')).toBeTruthy();
-    expect(row.querySelector('.mds-order-row-first .mds-status-badge')).toBeNull();
-    // ولا سعر ولا رقم إعلان في السطر — السطر الواحد وقت الحالة ومشاهداته
-    // (السعر في صفحة الإعلان، والرقم في ورقة ⋮) — والزر السريع و«⋯»
-    // باقيان (قرار 11: «منشور» زره «تحديث سريع»).
-    expect(caption).not.toMatch(/الإعلان \d/);
-    expect(caption).not.toMatch(/\d\.\d{3}/);
-    expect(row.querySelector('.mds-order-row-action')).toBeTruthy();
-    expect(row.querySelector('.mds-order-row-more')).toBeTruthy();
-  });
-
-  test('تبويبات الحالة بأعدادها كما كانت — و«الكل» يجمعها', async () => {
-    await enterSupplierMine();
-    const tabs = [...document.querySelectorAll('.sim-market-tabs .mds-filter-chip')].map((c) => c.textContent ?? '');
-    expect(tabs[1]).toContain('منشورة');
-    expect(tabs[2]).toContain('تحتاج إجراء');
-    expect(tabs[3]).toContain('قيد المراجعة');
-    expect(tabs[4]).toContain('مسودات');
-    expect(tabs[5]).toContain('موقوفة');
-    // وكل تبويب يفتح قائمته (مثلاً «مسودات»).
-    await press([...document.querySelectorAll('.sim-market-tabs .mds-filter-chip')][4]);
-    await waitFor(() => {
-      expect([...document.querySelectorAll('.mds-order-row')].length).toBeGreaterThan(0);
-    });
   });
 });
