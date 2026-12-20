@@ -76,11 +76,32 @@
    the answer completes, never during the stream; reduce (either
    channel) stops the fade and shows them at once. */
 .mds-ask-suggestions {
+  /* 162 (ف38 + 8): شريط أفقي واحد يُتمرر — لا لفّ على أسطر
+     (كانت wrap)، والتوقف والمحاذاة وهامش الشاشة والإطلالة
+     بعقد L9 نفسه: proximity على الشريط وstart على الرقاقات
+     وscroll-padding بهامش الشاشة وpadding-inline-end يترك
+     قطعة ≥ scroll-peek-min من آخر رقاقة عند الحافة. */
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: var(--mds-layout-chip-gap);
   margin-block-start: var(--mds-space-8);
+  overflow-x: auto;
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--mds-layout-screen-margin-phone);
+  padding-inline-end: calc(var(--mds-layout-chip-gap) + var(--mds-layout-scroll-peek-min));
   animation: mds-ask-suggestions-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro) 1 both;
+}
+
+.mds-ask-suggestions::-webkit-scrollbar {
+  display: none;
+}
+
+/* 162 (ف38): الرقاقة هدف التوقف — حافتها تقف على خط هامش المحتوى. */
+.mds-ask-suggestions > * {
+  scroll-snap-align: start;
 }
 
 @keyframes mds-ask-suggestions-in {

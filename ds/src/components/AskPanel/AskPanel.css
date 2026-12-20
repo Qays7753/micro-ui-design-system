@@ -266,6 +266,16 @@
      TextField's ::selection (REPORT S4-3). */
   /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
   scrollbar-width: none;
+  /* 162 (ف38 — القوائم الأفقية): التوقف والمحاذاة وهامش الشاشة
+     والإطلالة. proximity لا mandatory — سحبة خفيفة لا تقفز
+     (نمط DataTable)، والمحاذاة على الرقاقات نفسها أدناه، و
+     scroll-padding يجعل حافة الرقاقة تقف على خط هامش المحتوى،
+     وpadding-inline-end يترك قطعة ≥ scroll-peek-min من آخر
+     رقاقة مرئية عند الحافة (8: الصف واحد يُتمرر). */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--mds-layout-screen-margin-phone);
+  padding-inline-end: calc(var(--mds-layout-chip-gap) + var(--mds-layout-scroll-peek-min));
   animation: mds-ask-panel-suggestions-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro) both;
 }
 
@@ -277,6 +287,8 @@
    إطار، radius.full، ارتفاع size.chip 40، أيقونة 16 بلون
    text-secondary، نص type.label بلون text-primary. لمس 48. */
 .mds-ask-suggestion {
+  /* 162 (ف38): الرقاقة هدف التوقف — حافتها تقف على خط هامش المحتوى (scroll-padding أعلاه). */
+  scroll-snap-align: start;
   flex: none;
   display: inline-flex;
   align-items: center;

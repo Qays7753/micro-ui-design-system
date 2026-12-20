@@ -140,3 +140,40 @@ describe('AskPanel polish (القرار 75 ح + ز1–ز5)', () => {
     expect(container.querySelector('.mds-ask-answer')).not.toBeNull();
   });
 });
+
+describe('AskPanel البند 162 (ف38 — القوائم الأفقية: توقف ومحاذاة وحافة ظاهرة)', () => {
+  /* 162: اقتراحات «اسأل» شريط أفقي — عقد L9 (ف38) على الشريط:
+     scroll-snap-type (توقف) وscroll-snap-align على رقاقاته (محاذاة)
+     وscroll-padding-inline (هامش الشاشة) وإطلالة (last chip peeks —
+     نصف chip-gap من scroll-peek). jsdom لا يطبق CSS فالعقد يُفحص نصياً
+     على ملفات CSS بالمكوّن، كما تفعل اختبارات 75ح قبله. */
+  it('ف38/162: الشريط فيه التوقف والمحاذاة وهامش الشاشة والإطلالة', () => {
+    const panelCss = css('./AskPanel.css');
+    const strip = panelCss.slice(panelCss.indexOf('.mds-ask-panel-suggestions {'));
+    const block = strip.slice(0, strip.indexOf('}') + 1);
+    expect(/scroll-snap-type:\s*x\s+proximity/.test(block)).toBe(true);
+    expect(/scroll-padding-inline:\s*var\(--mds-layout-screen-margin-phone\)/.test(block)).toBe(true);
+    const chip = panelCss.slice(panelCss.indexOf('.mds-ask-suggestion {'));
+    const chipBlock = chip.slice(0, chip.indexOf('}') + 1);
+    expect(/scroll-snap-align:\s*start/.test(chipBlock)).toBe(true);
+    /* الإطلالة: آخر رقاقة تظهر عند الحافة — padding-inline-end يوازن
+       هامش الشاشة ويترك قطعة من الرقاقة التالية مرئية. */
+    /* الإطلالة (162): padding-inline-end بقيم رموز — يترك قطعة
+       ≥ scroll-peek-min من آخر رقاقة عند الحافة (calc من رمزين). */
+    expect(
+      /padding-inline-end:\s*(?:var\(--mds-layout-scroll-peek[^)]*\)|calc\([^;]*scroll-peek-min[^;]*\))/.test(strip),
+    ).toBe(true);
+  });
+
+  it('ف38/162: اقتراحات الجواب (AskAnswer) شريط واحد بلا لفّ بنفس العقد', () => {
+    const answerCss = readFileSync(join(__dirname, '../AskAnswer/AskAnswer.css'), 'utf-8');
+    /* 162: كانت flex-wrap: wrap (تلفّ) — الشريط الأفقي عند الجواب
+       يلتزم ف38 و8 (صف واحد يتمرر). */
+    const strip = answerCss.slice(answerCss.indexOf('.mds-ask-suggestions {'));
+    const block = strip.slice(0, strip.indexOf('}') + 1);
+    expect(/flex-wrap:\s*nowrap/.test(block)).toBe(true);
+    expect(/scroll-snap-type:\s*x\s+proximity/.test(block)).toBe(true);
+    expect(/scroll-padding-inline:\s*var\(--mds-layout-screen-margin-phone\)/.test(block)).toBe(true);
+    expect(/scroll-snap-align:\s*start/.test(strip)).toBe(true);
+  });
+});
