@@ -204,8 +204,6 @@ export function marketReducer(state: SimState, action: MarketAction): SimState {
     case 'market/setMyArea':
       return withMarket(state, { myArea: { city: action.city, area: action.area ?? null } });
     /* ── إعلاناتي (S-01) ── */
-    case 'market/supplierTab':
-      return withMarket(state, { supplierTab: action.tab });
     case 'market/vendorSet': {
       // 3.5: تغيير الاسم لمورد موثّق يعيد التوثيق إلى المراجعة.
       const renameVerified = action.patch.name !== undefined && action.patch.name !== state.market.vendor.name && state.market.vendor.verification === 'verified';
@@ -326,7 +324,7 @@ export function marketReducer(state: SimState, action: MarketAction): SimState {
     case 'market/editorDraftSave': {
       if (state.market.editor === null) return backTo(state, 'myListings');
       const listings = upsertDraft(state, 'draft', 'منذ دقيقة');
-      const next = withMarket(state, { listings, supplierTab: 'drafts' as const });
+      const next = withMarket(state, { listings });
       return backTo(next, 'myListings');
     }
     case 'market/editorDiscard':
@@ -348,7 +346,7 @@ export function marketReducer(state: SimState, action: MarketAction): SimState {
           : 'inReview';
       const editPending = editing != null && editing.status === 'published' && !trusted;
       const listings = upsertDraft(state, status, trusted ? 'الآن' : 'منذ دقيقة', editPending);
-      const next = withMarket(state, { listings, supplierTab: trusted ? 'published' : 'inReview' });
+      const next = withMarket(state, { listings });
       return backTo(next, 'myListings');
     }
     /* ── التواصل والبلاغ ── */
