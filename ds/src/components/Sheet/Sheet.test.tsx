@@ -453,8 +453,12 @@ describe('Sheet size="full" (MANAGE §3.5, ن-خ20 — PLAN-MANAGE MA3.5)', () =
     expect(css).toContain('.mds-sheet--size-full .mds-sheet-panel');
     expect(css).toContain('height: 100%');
     expect(css).toContain('env(safe-area-inset-top)');
-    expect(css).toContain('border-top-left-radius: 0');
-    expect(css).toContain('border-top-right-radius: 0');
+    // 13.20 (ف9 — R2 §8ب): الزاويتان العلويتان مسطحتان بالتهجئة
+    // المنطقية وحدها — والفيزيائية (border-top-left-radius…) محظورة
+    // من أنماط المكتبة كلها فلا تعود تُكتب.
+    expect(css).toContain('border-start-start-radius: 0');
+    expect(css).toContain('border-start-end-radius: 0');
+    expect(css).not.toMatch(/border-(top|bottom)-(left|right)[^:]*:/);
     expect(css).toContain('background-color: var(--mds-color-surface)');
     // the context-bar header at the token height, title truncated
     expect(css).toContain('height: var(--mds-size-context-bar)');

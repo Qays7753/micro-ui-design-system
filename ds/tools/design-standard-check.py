@@ -402,6 +402,13 @@ PHYSICAL_PROPS_RE = re.compile(
     r"(margin|padding|border)-(left|right)(-(width|style|color))?\s*:"
     r"|left\s*:|right\s*:"
     r"|inset-inline[^:]*left|text-align\s*:\s*(left|right)"
+    # 13.20 (R2 §8ب/ف9 — جولة متابعة 79): الزوايا المكتوبة فيزيائياً هي
+    # عائلة العيب نفسها التي شخّصها المرجع §7 («الزوايا مكتوبة بخصائص
+    # فيزيائية (border-top-left-radius…)») — كل زوايا الأركان الفيزيائية
+    # (radius/color/width/style) وحشوات وهوامش التمرير الفيزيائية
+    # تُكتب منطقية: border-start-start-radius… وscroll-padding-inline.
+    r"|border-(top|bottom)-(left|right)(-(radius|width|style|color))?\s*:"
+    r"|scroll-(padding|margin)-(left|right)\s*:"
     r")"
 )
 
