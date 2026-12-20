@@ -97,7 +97,13 @@ export function AskPanel({
       const visible = rtl ? cross.right - r.left : r.right - cross.left;
       if (visible >= peek - 0.5) return;
       const nudge = Math.ceil(peek - visible);
-      row.scrollLeft = row.scrollLeft + (rtl ? -nudge : nudge);
+      const apply = () => { row.scrollLeft = row.scrollLeft + (rtl ? -nudge : nudge); };
+      apply();
+      /* snap proximity قد يلتقط الكتابة الأولى إلى نقطة قائمة
+       * (0) — إعادة كتابة داخل إطارين تنجو من الالتقاط على
+       * المحركين (قيس على كروميوم: كتابة -1 رُفضت عند نقطة 0
+       * ونُفذت بعد إطار). */
+      requestAnimationFrame(() => requestAnimationFrame(apply));
     } else {
       const inside = rects.filter((ri) => (rtl ? ri.left >= r.left && ri.right <= r.right
                                                : ri.left >= r.left && ri.right <= r.right));
@@ -475,7 +481,7 @@ export function AskPanel({
                     onClick={() => onSuggestion?.(text)}
                   >
                     {icon ? <span className="mds-ask-suggestion-icon" aria-hidden="true">{icon}</span> : null}
-                    {text}
+                    <span className="mds-ask-suggestion-label">{text}</span>
                   </button>
                 );
               })}

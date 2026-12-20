@@ -296,6 +296,11 @@
   /* 162 (ف38): الرقاقة هدف التوقف — حافتها تقف على خط هامش المحتوى (scroll-padding أعلاه). */
   scroll-snap-align: start;
   flex: none;
+  /* 162 (ف38): سقف الرقاقة (23.20 — الرمز نفسه في FilterChips):
+     الرقاقة الأولى ≤ chip-max-width على أي محرك وأي خط، فتفيض
+     الثانية بقطع ≥ scroll-peek-min دائمًا (بلا معايرة بكسلية
+     هشّة بين المحركين — WebKit بخط 200% يرسمها أعرض من كروميوم). */
+  max-width: var(--mds-size-chip-max-width);
   display: inline-flex;
   align-items: center;
   gap: var(--mds-space-8);
@@ -315,17 +320,14 @@
   animation: mds-ask-panel-suggestions-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro) both;
 }
 
-/* 162 (ف38 — الحافة الظاهرة): الرقاقة الأولى تمتص سعة الإطلالة
-   في حشوتها الافتتاحية (نمط FilterChips peek-lead — بلا كتابة
-   scrollLeft يرتد إليها snap عند 0): الحشوة تجعل الرقاقة
-   الثانية مقطوعة ≥ scroll-peek-min عند كل مقاس بما فيه خط
-   200% (قيس: 23 من 24). */
-.mds-ask-suggestion:first-child {
-  padding-inline-start: calc(var(--mds-space-12) + var(--mds-layout-scroll-peek-min));
-}
-
 .mds-ask-suggestion:active {
   background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-ask-suggestion-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .mds-ask-suggestion-icon {
