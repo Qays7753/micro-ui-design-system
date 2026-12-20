@@ -157,6 +157,10 @@ export interface UiState {
   openListing: string | null;
   /** The open object/form sheet id, or null. */
   sheet: string | null;
+  /** FLASH-AUDIT-1 (الوكيل الثالث): سلسلة الأوراق — ورقة فوق ورقة تُدفع
+   *  سابقتها هنا بدل استبدالها، وإغلاق العليا يكشف التحتية (عقد أوراق
+   *  السوق وحده يبقى استبدالًا: أوراقه الحية تقرأ ui.sheet مباشرة). */
+  sheetStack: string[];
   /** المجموعة 3 (MAIN-SCREENS §5): لوحة الحساب الجانبية مفتوحة — مدخلها
    *  مربع الحساب وحده، ولها مدخلها الخاص في التاريخ (ت6). */
   accountPanel: boolean;

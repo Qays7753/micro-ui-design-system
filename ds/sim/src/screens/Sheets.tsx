@@ -62,6 +62,7 @@ import {
 } from '@micro/ds';
 import type { SegmentOption } from '@micro/ds';
 import { useEffect, useRef, useState } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { useSim, useSimDispatch } from '../state/store';
 import { DEBT_KIND_WORDS, FUNDS, MOVEMENT_OP_WORDS, OTHER_PARTIES, PROJECTS, SIM_TODAY, fundBalance, orderStatusOf } from '../data';
 import { bookingNumber } from '../data/bookings';
@@ -1467,21 +1468,14 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
   const state = useSim();
   const dispatch = useSimDispatch();
   const close = () => dispatch({ type: 'ui/openSheet', id: null });
-  const sheet = state.ui.sheet;
-  const listing = state.listings.find((l) => l.id === state.ui.openListing) ?? null;
 
-  // O-02 (خطة 1.2): ورقة الفلاتر الموحدة — ChoiceGrid وCheckbox و«اعرض
-  //  {N} سائقاً»؛ الرقاقة التي فتحتها تحدد القسم المقصود فقط (الورقة
-  //  واحدة تتناولها كلها).
-  if (listing) {
-    return (
-      <ListingSheet listing={listing} onDismiss={() => dispatch({ type: 'ui/openListing', id: null })} />
-    );
-  }
-  /* S-سوق: أوراق السوق كلها (M-05..M-08 وM-12..M-15 وS-02..S-10) —
-     موزعها الخاص في شاشات السوق. */
-  if (sheet !== null && sheet.startsWith('market-')) return <MarketSheets />;
-  if (!sheet) return null;
+  /* FLASH-AUDIT-1 (الوكيل الثالث — طبقة الأوراق): كل ورقة تُرسم بمفتاحها
+     من سلسلة الأوراق، فالتحتية تبقى مركّبة تحت العليا (مستويات المكتبة
+     23.15 ترتّبها) وإغلاق العليا يكشفها بلا إعادة تركيب ولا إعادة تشغيل
+     حركة الدخول. أوراق السوق وورقة الإعلان المفتوح خرج عن السلسلة لأن
+     عقودها الحية تقرأ ui.sheet مباشرة. */
+  const renderSheet = (sheet: string): ReactNode => {
+
   /* S4 (خطة 1.8): «اسأل مايكرو» شاشة كاملة — الشاشة في ds/sim/src/ask
      (AskScreen) تركّب هنا على المسار الموجود نفسه (زر «اسأل» في الشريط
      يفتح ui/openSheet 'ask'). الورقة القديمة (AskSheet) وصف استماعها
@@ -1722,6 +1716,25 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
     );
   }
   return null;
+  };
+  // O-02 (خطة 1.2): ورقة الفلاتر الموحدة — تركيبها الخاص بلا سلسلة.
+  const listing = state.listings.find((l) => l.id === state.ui.openListing) ?? null;
+  if (listing) {
+    return (
+      <ListingSheet listing={listing} onDismiss={() => dispatch({ type: 'ui/openListing', id: null })} />
+    );
+  }
+  /* S-سوق: أوراق السوق كلها (M-05..M-08 وM-12..M-15 وS-02..S-10) —
+     موزعها الخاص في شاشات السوق، ويقرأ ui.sheet بنفسه (بلا سلسلة). */
+  if (state.ui.sheet !== null && state.ui.sheet.startsWith('market-')) return <MarketSheets />;
+  const ids = [...new Set([...state.ui.sheetStack, ...(state.ui.sheet ? [state.ui.sheet] : [])])];
+  return (
+    <>
+      {ids.map((id) => (
+        <Fragment key={id}>{renderSheet(id)}</Fragment>
+      ))}
+    </>
+  );
 }
 
 /* ── S-سائق (خطة 1.3) ────────────────────────────────────────────────── */
