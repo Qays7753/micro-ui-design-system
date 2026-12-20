@@ -131,6 +131,7 @@
   padding-block-start: var(--mds-layout-sheet-padding);
 }
 
+
 .mds-sheet--dragging .mds-sheet-panel {
   /* The drag is 1:1 and interruptible: no transition while the finger
      is down (23.11). */
@@ -228,6 +229,12 @@
   display: flex;
   flex-direction: column;
   gap: var(--mds-layout-surface-to-surface);
+  /* 79/ف1 (MICRO-POLISH-R2-1.0): لا شريط تمرير ظاهر في أي عنصر يتمرر —
+     iOS Safari (16.4+, a target) ignores scrollbar-width, so the WebKit
+     rule below hides the bar there too; documented deviation like
+     FilterChips and TextField's ::selection (REPORT S4-3). */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
 }
 
 /* ت6: the sheet's ActionBar rides at the panel's bottom edge (its own
@@ -310,4 +317,9 @@
   position: absolute;
   inset-inline-start: var(--mds-space-8);
   z-index: var(--mds-layer-content);
+}
+
+
+.mds-sheet-body::-webkit-scrollbar {
+  display: none;
 }

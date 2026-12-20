@@ -55,6 +55,14 @@ const TOP5 = [
   { label: 'مكتبة الياسمين', value: 300 },
 ];
 
+/* 79/ف21: سبعة عملاء (بقية عدد > 0) يُظهرون رابط «عرض الكل» —
+   الرابط النصي بلا خط تحت النص وبلون brand-text وحده (R2 §6). */
+const TOP7 = [
+  ...TOP5,
+  { label: 'مقهى الحصن', value: 240 },
+  { label: 'بقالة النور', value: 180 },
+];
+
 const YEAR = Array.from({ length: 12 }, (_, i) => ({
   /* A real chronological year ending at the current month (12/2026):
      i=0 → 1/2026 (the oldest, which the RTL axis places at the right) …
@@ -131,9 +139,12 @@ function ChartBarsGarden() {
 
 function ChartRankedGarden() {
   return (
-    <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+    <div className="lab-row lab-row--full" data-ds-check="chart-ranked-all"><span className="lab-label">{t('state.normal')}</span>
       <ChartCard label="أعلى 5 عملاء بالقيمة هذا الشهر" caption="أعلى العملاء" onPress={() => {}}>
         <ChartRanked items={TOP5} onPress={() => {}} />
+      </ChartCard>
+      <ChartCard label="أعلى العملاء هذا الشهر" caption="أعلى العملاء" onPress={() => {}}>
+        <ChartRanked items={TOP7} onPress={() => {}} />
       </ChartCard>
     </div>
   );

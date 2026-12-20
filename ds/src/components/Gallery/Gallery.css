@@ -22,7 +22,14 @@
   display: flex;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  /* 79/ف1 (MICRO-POLISH-R2-1.0): لا شريط تمرير ظاهر في أي عنصر يتمرر —
+     iOS Safari (16.4+, a target) ignores scrollbar-width, so the WebKit
+     rule below hides the bar there too; documented deviation like
+     FilterChips and TextField's ::selection (REPORT S4-3). */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
 }
+
 
 .mds-gallery-strip::-webkit-scrollbar {
   display: none;
@@ -402,3 +409,4 @@
 .mds-gallery-overlay > *:disabled:active::before {
   transform: none;
 }
+

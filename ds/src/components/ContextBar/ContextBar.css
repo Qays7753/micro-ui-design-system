@@ -397,6 +397,12 @@
   height: 100vh;
   overflow-y: auto;
   overscroll-behavior: contain;
+  /* 79/ف1 (MICRO-POLISH-R2-1.0): لا شريط تمرير ظاهر في أي عنصر يتمرر —
+     iOS Safari (16.4+, a target) ignores scrollbar-width, so the WebKit
+     rule below hides the bar there too; documented deviation like
+     FilterChips and TextField's ::selection (REPORT S4-3). */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
   background-color: var(--mds-color-canvas);
   z-index: var(--mds-layer-bars);
   display: flex;
@@ -726,4 +732,8 @@
   .mds-context-bar--main {
     padding-inline: var(--mds-layout-screen-margin-tablet);
   }
+}
+
+.mds-context-bar-below::-webkit-scrollbar {
+  display: none;
 }

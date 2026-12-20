@@ -306,12 +306,13 @@
   outline-offset: var(--mds-border-focus-ring-offset);
 }
 
-/* القرار 79(أ) / ف8 (MICRO-POLISH-R2-1.0 §1) — height="content": the
-   fixed 152 floor (size.tile-height) is DROPPED for this use; the
-   height follows the content (two lines and the 16 padding — no
-   imposed blank), and the row's squares take the tallest through the
-   grid's written align-items: stretch. The token itself stays for
-   every other fixed use — this class is the escape, not the default. */
+/* القرار 79(أ) / ف8 (MICRO-POLISH-R2-1.0 §1) — `contentHeight` (boolean,
+   23.18-compatible): the fixed 152 floor (size.tile-height) is DROPPED
+   for this use; the height follows the content (two lines and the 16
+   padding — no imposed blank), and the row's squares take the tallest
+   through the grid's written align-items: stretch. The token itself
+   stays for every other fixed use — this class is the escape, not the
+   default. */
 .mds-tile--height-content {
   min-height: 0;
 }
