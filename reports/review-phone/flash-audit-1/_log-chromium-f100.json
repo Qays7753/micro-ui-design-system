@@ -1,0 +1,28 @@
+{
+ "dialog-over-sheet": {
+  "error": null,
+  "console": [],
+  "trans": [
+   {
+    "trans": "role-enter",
+    "frames": 5
+   },
+   {
+    "trans": "d1-requests",
+    "frames": 9
+   },
+   {
+    "trans": "d2-review",
+    "frames": 9
+   },
+   {
+    "trans": "d-confirm-open",
+    "frames": 4
+   },
+   {
+    "trans": "d-confirm-close",
+    "frames": 4
+   }
+  ]
+ }
+}
