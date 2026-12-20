@@ -421,6 +421,27 @@ describe('R2 §2 — بطاقة إعلان السوق: سعر أولاً وثل�
     expect(container.querySelector('.mds-listing-card-meta-verified')).toBeNull();
   });
 
+  it('البند 163/فحص 21: التاريخ في سطر الميتا معزول — «08/12/2026» داخل bdi dir="ltr" لا نصاً سائباً', () => {
+    const { container } = render(
+      <ListingCard {...MARKET} lines={['عمان', '08/12/2026']} />,
+    );
+    const meta = container.querySelector('.mds-listing-card-meta') as HTMLElement;
+    expect(meta.textContent).toContain('08/12/2026');
+    // الفاصل nbsp يبقى ملتصقاً بجيرتيه — والتاريخ داخل عزل LTR (R3).
+    const part = [...meta.querySelectorAll('.mds-listing-card-meta-part')].find(
+      (p) => (p.textContent ?? '').includes('08/12/2026'),
+    ) as HTMLElement;
+    expect(part).toBeTruthy();
+    const bdi = part.querySelector('bdi[dir="ltr"]');
+    expect(bdi).not.toBeNull();
+    expect(bdi!.textContent).toBe('08/12/2026');
+    // والمدينة (نص عربي بلا أرقام) بلا عزل غبي — نص خام كما هو.
+    const cityPart = [...meta.querySelectorAll('.mds-listing-card-meta-part')].find(
+      (p) => (p.textContent ?? '').includes('عمان'),
+    ) as HTMLElement;
+    expect(cityPart.querySelector('bdi')).toBeNull();
+  });
+
   it('موثّق: أيقونة SealCheck (VerifiedIcon fill) فوق الصورة في دائرة سطحية 24 بجهة البداية — وكلمة «موثّق» للقارئ فقط', () => {
     const { container } = render(<ListingCard {...MARKET} verified />);
     const overPhoto = container.querySelector('.mds-listing-card-figure .mds-listing-card-verified') as HTMLElement;
