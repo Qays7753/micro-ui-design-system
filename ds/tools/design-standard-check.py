@@ -354,6 +354,7 @@ PART13_COVERAGE = [
     # 49 (قراءة معروضة مرتين — C1). إعادة الترقيم تكسر سجل أدلة 47 فلم
     # تُمسّ.
     (48, "سطحان متتاليان أو أكثر كل منهما فيه صف واحد من المكوّن نفسه (OrderRow/BalanceRow/MovementRow/ObjectRow): فشل", "here", "ط.1، وP1، والقرار 75"),
+    (50, "زوايا شبكة البلاط (.mds-tile-grid): كل زاوية بلاطة عند زاوية مستطيل الشبكة = radius.signature-outer، وكل زاوية داخلية بين البلاطات = radius.sm (قياس هندسي محسوس، RTL وLTR سواء)", "here", "R2 §1، وف9، والقراران 78ب و79أ"),
 ]
 
 
@@ -401,6 +402,13 @@ PHYSICAL_PROPS_RE = re.compile(
     r"(margin|padding|border)-(left|right)(-(width|style|color))?\s*:"
     r"|left\s*:|right\s*:"
     r"|inset-inline[^:]*left|text-align\s*:\s*(left|right)"
+    # 13.20 (R2 §8ب/ف9 — جولة متابعة 79): الزوايا المكتوبة فيزيائياً هي
+    # عائلة العيب نفسها التي شخّصها المرجع §7 («الزوايا مكتوبة بخصائص
+    # فيزيائية (border-top-left-radius…)») — كل زوايا الأركان الفيزيائية
+    # (radius/color/width/style) وحشوات وهوامش التمرير الفيزيائية
+    # تُكتب منطقية: border-start-start-radius… وscroll-padding-inline.
+    r"|border-(top|bottom)-(left|right)(-(radius|width|style|color))?\s*:"
+    r"|scroll-(padding|margin)-(left|right)\s*:"
     r")"
 )
 
@@ -1454,6 +1462,54 @@ PROBE_JS = r"""
     }
   });
 
+  // ── الفحص 50 (R2 §1 + ف9، القرار 78ب/79أ): زوايا شبكة البلاط —
+  // الشبكة قطعة واحدة كالشعار: كل زاوية بلاطة تلتقي بزاوية المستطيل
+  // الخارجي للشبكة (النقاط الأربع) = radius.signature-outer (28)، وكل
+  // زاوية داخلية بين البلاطات = radius.sm (8). القياس هندسي لا ترتيبي:
+  // لا فرق بين RTL وLTR ولا بين عمودين وعمود واحد — القاعدة نفسها
+  // «الأول زاويتاه العلويتان والأخير السفليتان» في العمود الواحد هي
+  // «زاوية البلاطة عند زاوية الشبكة» بعينها. قراءة الزوايا المحسوبة
+  // تمر بالخصائص المنطقية فتُحل إلى الطويلة الفيزيائية عند الحساب
+  // (ف9: الكتابة منطقية، والقياس هندسي).
+  out.tileCorners = [];
+  {
+    const sigOuter = T.radiusSignatureOuter;
+    const innerSm = T.radiusSm;
+    const near = (a, b) => Math.abs(a - b) <= 1.5;
+    for (const grid of scope.querySelectorAll('.mds-tile-grid')) {
+      if (!vis(grid)) continue;
+      const tiles = [...grid.querySelectorAll(':scope > .mds-tile')].filter(vis);
+      if (tiles.length === 0) continue;
+      const gr = grid.getBoundingClientRect();
+      const gridPts = [[gr.left, gr.top], [gr.right, gr.top], [gr.right, gr.bottom], [gr.left, gr.bottom]];
+      const ptNames = [['top-left', 0], ['top-right', 1], ['bottom-right', 2], ['bottom-left', 3]];
+      for (const tile of tiles) {
+        const tr = tile.getBoundingClientRect();
+        const cs = getComputedStyle(tile);
+        const rad = (v) => { const m = /^([\d.]+)px/.exec(v || ''); return m ? parseFloat(m[1]) : null; };
+        const corners = {
+          'top-left': [tr.left, tr.top, rad(cs.borderTopLeftRadius)],
+          'top-right': [tr.right, tr.top, rad(cs.borderTopRightRadius)],
+          'bottom-right': [tr.right, tr.bottom, rad(cs.borderBottomRightRadius)],
+          'bottom-left': [tr.left, tr.bottom, rad(cs.borderBottomLeftRadius)],
+        };
+        for (const pt of ptNames) {
+          const name = pt[0];
+          const c = corners[name];
+          if (c[2] === null) continue;
+          const atGridCorner = gridPts.some((gp) => near(gp[0], c[0]) && near(gp[1], c[1]));
+          const expected = atGridCorner ? sigOuter : innerSm;
+          if (Math.abs(c[2] - expected) > 0.75) {
+            out.tileCorners.push(
+              desc(tile) + ' زاوية ' + name + ' محسوبة ' + c[2] + ' والمطلوب '
+              + expected + ' (' + (atGridCorner ? 'خارجية عند زاوية الشبكة — signature-outer' : 'داخلية بين البلاطات — radius.sm') + ')'
+              + ' [78ب/79أ: الشبكة قطعة واحدة كالشعار]');
+          }
+        }
+      }
+    }
+  }
+
   // ── الفحص 45 الجزء الثابت (الملحق ب، P4): صف أدوات واحد فوق المحتوى،
   // وعدد أجزاء المبدّل من 2 إلى quality.max-segments. مبدّل الزائر في
   // GuestShell استثناء مكتوب بالاسم (ب4) فلا يُحسب هنا.
@@ -1716,6 +1772,8 @@ def probe_args(tokens, classes, sim=False, guest=False, no_invite=False, expecte
             "contentMax": tokens["breakpoint"]["content-max"],
             "scrollPeekMin": tokens["layout"]["scroll-peek-min"],
             "touchMin": tokens["size"]["touch-min"],
+            "radiusSignatureOuter": tokens["radius"]["signature-outer"],
+            "radiusSm": tokens["radius"]["sm"],
         },
         "operationalRows": ["." + c for c in OPERATIONAL_ROWS],
         "rowClasses": ["." + c for c in OPERATIONAL_ROWS],
@@ -1802,6 +1860,10 @@ def record_findings(gate, data, engine, scope, tokens, screen_keys=None, sim_rol
     # الفحص 48 (ط.1/القرار 75): أسطح متتالية صف واحد في كل منها
     record(gate, 48, engine, scope, data.get("singleRowSurfaces", []),
            "لا أسطح متتالية بصف واحد (P1)")
+
+    # الفحص 50 (R2 §1 + ف9): زوايا شبكة البلاط — الخارجية signature والداخلية sm
+    record(gate, 50, engine, scope, data.get("tileCorners", []),
+           "زوايا الشبكة: الخارجية signature-outer والثلاث الداخلية sm")
 
 
 
@@ -2390,12 +2452,13 @@ def _goto_screen(page, role, screen):
         return wait_screen(page, screen)
     if screen == "listingEditor":
         # المورد وحده: «أضف إعلاناً» من إعلاناتي يفتح المحرر (عمق S-05) —
-        # زر المكتبة usePress فلمسة حقيقية (لا click صناعي).
+        # زر المكتبة usePress فلمسة حقيقية (لا click صناعي). §5
+        # (MICRO-POLISH-R2): زر أيقونة في الشريط باسمه لقارئ الشاشة.
         if not _goto_screen(page, role, "myListings"):
             return False
         page.wait_for_timeout(600)
-        tap(page, '[data-sim-screen] button:has-text("أضف إعلاناً")',
-            "زر «أضف إعلاناً»")
+        tap(page, '[data-sim-screen] button[aria-label="أضف إعلاناً"]',
+            "زر «أضف إعلاناً» (أيقونة الشريط — §5)")
         page.wait_for_timeout(900)
         return wait_screen(page, screen)
 

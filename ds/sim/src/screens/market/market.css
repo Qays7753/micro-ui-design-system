@@ -254,12 +254,51 @@
   font-size: 14px;
   color: var(--mds-color-text-secondary);
 }
-.sim-market-tabempty {
-  padding: var(--mds-space-16);
+/* ── §5 (MICRO-POLISH-R2-1.0) — «إعلاناتي» قائمة مجمّعة ── */
+
+/* المجموعة: عنوان title-card ثم سطح القائمة — المسافة بين المجموعات
+   من إيقاع جسم الشاشة (section-to-section). */
+.sim-market-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-section-title-to-surface);
+}
+
+/* عنوان المجموعة: type.title-card (§5) — والعدد بين قوسين بلون
+   text-secondary على السطر نفسه. */
+.sim-market-group__title {
+  margin: 0;
+  font-family: var(--mds-type-title-card-font);
+  font-size: var(--mds-type-title-card-size);
+  line-height: var(--mds-type-title-card-line);
+  font-weight: var(--mds-type-title-card-weight);
+  color: var(--mds-color-text-primary);
+}
+.sim-market-group__count {
   color: var(--mds-color-text-secondary);
 }
-.sim-market-tabs {
-  margin-block: var(--mds-space-12);
+
+/* الحالة الفارغة (§5): جملة واحدة في وسط المساحة — بلا إحصاءات. */
+.sim-market-mine__empty {
+  margin: 0;
+  padding-block: var(--mds-space-16);
+  color: var(--mds-color-text-secondary);
+}
+
+/* خط 200% (§5): الإحصاءات ثلاثة صفوف — صف واحد لكل خلية. */
+[data-sim-font='200'] .sim-market-mine .sim-market-stats {
+  grid-template-columns: 1fr;
+}
+
+/* خط 200% (§5): الصورة المصغرة تنتقل فوق النص (الصف عمودياً) —
+   والزر بعرض الصف. */
+[data-sim-font='200'] .sim-market-mine .mds-order-row-content {
+  flex-direction: column;
+  align-items: stretch;
+}
+[data-sim-font='200'] .sim-market-mine .mds-order-row-action {
+  inline-size: 100%;
+  max-inline-size: none;
 }
 
 /* بطاقة البدء (S-01 للمبتدئ). */

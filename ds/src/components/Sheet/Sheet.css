@@ -81,8 +81,10 @@
   min-height: 0;
   max-height: none;
   padding-block-start: env(safe-area-inset-top);
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
+  /* 13.20 (ف9 — R2 §8ب): الخصائص المنطقية وحدها — زاويتا الأعلى
+     بالتهجئة المنطقية (block-start)، لا بالفيزيائية. */
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
   background-color: var(--mds-color-surface);
 }
 

@@ -172,7 +172,7 @@ export function ScreenDate() {
  * والضغط خارجه يعيده كما كان، والصفحة التي لا بحث فيها لا بحث في
  * شريطها (سجلّ simBarSearchItems هو الحكم). البحث المعتمد (ui.search)
  * يفلتر الشاشة ويعرض سطره تحت الشريط حتى المسح أو مغادرة الشاشة. */
-export function ContextBarShell({ backTo, variant = 'sub', title, onMore }: { backTo?: string; variant?: 'main' | 'sub'; title?: string; onMore?: () => void } = {}) {
+export function ContextBarShell({ backTo, variant = 'sub', title, onMore, barAction }: { backTo?: string; variant?: 'main' | 'sub'; title?: string; onMore?: () => void; barAction?: { label: string; icon: ReactNode; onPress: () => void } } = {}) {
   const dispatch = useSimDispatch();
   const { notifications, role, ui } = useSim();
   // S3: ربط البحث — null حين الشاشة الحالية بلا بحث (K1.3).
@@ -278,6 +278,15 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore }: { ba
         }
         trailing={
           <>
+            {/* R2 §5 («إعلاناتي»): فعل الشاشة أيقونة في الشريط — قبل
+                الإشعارات و«اسأل» (يبقى اسأل في الزاوية — عقدها المؤكد)،
+                وباسمه لقارئ الشاشة. الفرع الرئيسي بلا فعل (أفعاله
+                في المحتوى). */}
+            {variant !== 'main' && barAction ? (
+              <IconButton variant="secondary" label={barAction.label} onPress={barAction.onPress}>
+                {barAction.icon}
+              </IconButton>
+            ) : null}
             {variant === 'main' ? (
               /* MAIN-SCREENS 1.2.2: الجرس على البلاطة الثانوية (ج2) مع
                  نقطة غير المقروء على زاوية البلاطة العليا عند البداية. */

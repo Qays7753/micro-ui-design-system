@@ -29,15 +29,12 @@ function renderApp() {
   );
 }
 
-/** المورد ← إعلاناتي ← منشورة ← تفاصيل «طحين فاخر» (20932 — إعلانه). */
+/** المورد ← إعلاناتي (§5: مجموعة «منشورة») ← تفاصيل «طحين فاخر» (20932 — إعلانه). */
 async function openOwnListingDetails() {
   renderApp();
   await press(screen.getByText('مخبز الأصيل للجملة'));
   await press(screen.getByRole('tab', { name: /إعلاناتي/ }));
-  await press(screen.getByText(/منشورة \(/).closest('button')!);
-  await waitFor(() => {
-    expect(screen.getAllByText('تحديث سريع').length).toBeGreaterThan(0);
-  });
+  // §5: بلا تبويبات — صف «طحين فاخر» في مجموعة «منشورة» مباشرة.
   const row = [...document.querySelectorAll('.mds-order-row')].find((r) => r.textContent?.includes('طحين فاخر'));
   expect(row).toBeTruthy();
   // ضغطة الصف على طبقة محتواه (حيث معالجات المؤشر) لا على جذره.

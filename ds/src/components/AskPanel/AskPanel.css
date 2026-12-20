@@ -452,8 +452,10 @@
   height: 100%;
   min-height: 0;
   max-height: none;
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
+  /* 13.20 (ف9 — R2 §8ب): الخصائص المنطقية وحدها — زاويتا الأعلى
+     بالتهجئة المنطقية، لا بالفيزيائية (نمط Sheet نفسه). */
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
   padding-block-start: var(--mds-safe-top);
   /* القرار 75(ح/ز2): the screen rides the SURFACE floor (white) — the
      long-reading chat floor of real messaging apps, replacing K2.3's

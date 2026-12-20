@@ -39,7 +39,7 @@ import './market.css';
 import { MARKET_CATEGORIES, marketCategoryById, type MarketCategory } from '../../data/marketCategories';
 import { MARKET_CITIES, MARKET_CITY_NAMES } from '../../data/marketLocations';
 import { marketSupplierById, marketUnitById, MARKET_SUPPLIERS } from '../../data/marketData';
-import type { MarketFilters, MarketState, MarketSupplierTab } from '../../state/types';
+import type { MarketFilters, MarketState } from '../../state/types';
 
 /* ── كتالوج نصوص السوق (0.4.7: كل نص برمزه mk.*) ── */
 export const MK = {
@@ -300,28 +300,33 @@ export const MK = {
     start3: 'ترى كم شخصاً شاهد إعلانك وتواصل معك.',
     vendorRow: 'بيانات المورد',
     verifyRow: 'التوثيق',
+    /* §5: «حسابك كمورد» — آخر الشاشة P5 بصفين. */
+    accountHeading: 'حسابك كمورد',
     verifyRows: { none: 'وثّق نشاطك لتظهر شارة "موثّق" على إعلاناتك.', inReview: 'نراجع الوثيقة.', rejected: 'السبب' },
     verifyStates: { none: 'غير موثّق', inReview: 'قيد المراجعة', verified: 'موثّق', rejected: 'لم يُقبل' },
     stats30: 'آخر 30 يوماً',
     stats: { published: 'منشورة', views: 'مشاهدات', contacts: 'تواصل' },
-    tabs: { all: (n: number) => `الكل (${n})`, published: (n: number) => `منشورة (${n})`, needsAction: (n: number) => `تحتاج إجراء (${n})`, inReview: (n: number) => `قيد المراجعة (${n})`, drafts: (n: number) => `مسودات (${n})`, paused: (n: number) => `موقوفة (${n})` },
-    tabsEmpty: { all: 'لا إعلانات بعد.', published: 'لا إعلانات منشورة.', needsAction: 'لا شيء يحتاج إجراء.', inReview: 'لا إعلانات قيد المراجعة.', drafts: 'لا مسودات.', paused: 'لا إعلانات موقوفة.' },
+    /* §5: المجموعات الثابتة بالترتيب — بلا رقائق ولا تبويبات. */
+    groups: { needsAction: 'تحتاج إجراء', inReview: 'قيد المراجعة', published: 'منشورة', paused: 'موقوفة', drafts: 'مسودات' },
+    /* §5 الحالة الفارغة (بعد قبول البيانات وبلا إعلانات). */
+    empty: 'لم تنشر إعلاناً بعد.',
     noMatch: (q: string) => `لا إعلانات تطابق "${q}".`,
     meta: {
       needsAvailability: (days: number) => `يُخفى بعد ${days} أيام إن لم تؤكد توفره.`,
-      /* هـ.4: السطر الواحد تحت العنوان — إشارة الوقت للحالة ثم المشاهدات،
-       * الفاصلة « · » من عمود الصف نفسه (OrderRow caption). */
       hidden: (date: string) => `أُخفي ${date}.`,
-      reason: (r: string) => `السبب: ${r}`,
+      /* §5 «ما يُحذف»: كلمة «السبب:» — السطر نفسه سبب. */
       lastEdit: (t: string) => `آخر تعديل ${t}.`,
-      stats: (v: number, c: number) => `المشاهدات ${v} · التواصل ${c}`,
+      /* §5: السطر الثالث للمنشورة — «88 مشاهدة · 2 تواصل». */
+      publishedLine: (v: string, c: string) => `${v} مشاهدة\u00A0·\u00A0${c} تواصل`,
       rowTime: {
-        published: (t: string) => t,
         needsAvailability: (days: number) => `يُخفى بعد ${days} أيام إن لم تؤكد توفره`,
         hidden: (date: string) => `أُخفي ${date}`,
-        reason: (r: string) => `السبب: ${r}`,
         lastEdit: (t: string) => `آخر تعديل ${t}`,
       },
+      /* §5 الحركة: Toast بعد كل فعل ينقل إعلاناً بين المجموعات. */
+      confirmed: 'أُكّد التوفر.',
+      republished: 'أُعيد نشره.',
+      resumed: 'أُعيد إظهاره.',
     },
     searchPlaceholder: 'ابحث في إعلاناتك',
     options: 'خيارات أخرى',
@@ -329,7 +334,6 @@ export const MK = {
     quick: { complete: 'أكمل الإعلان', resend: 'عدّل وأعد الإرسال', quickUpdate: 'تحديث سريع', confirm: 'أكّد التوفر', republish: 'أعد النشر', resume: 'أعد الإظهار' },
     editPendingReview: 'تعديل قيد المراجعة',
     actionsLabel: 'إجراءات إعلاناتي',
-    tabsLabel: 'تبويبات إعلاناتي',
     startRows: { listings: 'إعلاناتك', contact: 'التواصل', views: 'المشاهدات' },
   },
   vendor: {
@@ -645,21 +649,23 @@ export interface ListingStatusMeta {
   label: string;
   tone: 'neutral' | 'info' | 'waiting' | 'problem' | 'done';
   icon: string;
-  tab: MarketSupplierTab | null;
+  /* §5: «تحتاج إجراء» تجمع هذه الحالات الأربع (مرفوض، يحتاج تعديلاً،
+   * يحتاج تأكيد التوفر، مخفي) — المجموعة مكان التبويب المحذوف. */
+  needsAction?: boolean;
   quick: 'complete' | 'resend' | 'quickUpdate' | 'confirm' | 'republish' | 'resume' | null;
   more: readonly string[];
 }
 
 export const LISTING_STATUS_META: Record<string, ListingStatusMeta> = {
-  draft: { label: 'مسودة', tone: 'neutral', icon: 'draft', tab: 'drafts', quick: 'complete', more: ['delete'] },
-  inReview: { label: 'قيد المراجعة', tone: 'info', icon: 'inReview', tab: 'inReview', quick: null, more: ['edit', 'toDrafts', 'delete'] },
-  needsEdits: { label: 'يحتاج تعديلاً', tone: 'waiting', icon: 'needsEdits', tab: 'needsAction', quick: 'resend', more: ['delete'] },
-  rejected: { label: 'مرفوض', tone: 'problem', icon: 'rejected', tab: 'needsAction', quick: 'resend', more: ['delete'] },
-  published: { label: 'منشور', tone: 'done', icon: 'published', tab: 'published', quick: 'quickUpdate', more: ['confirm', 'edit', 'share', 'pause', 'delete'] },
-  needsAvailability: { label: 'يحتاج تأكيد التوفر', tone: 'waiting', icon: 'needsAvailability', tab: 'needsAction', quick: 'confirm', more: ['quickUpdate', 'edit', 'pause', 'delete'] },
-  hidden: { label: 'مخفي لعدم التأكيد', tone: 'waiting', icon: 'hidden', tab: 'needsAction', quick: 'republish', more: ['edit', 'delete'] },
-  paused: { label: 'موقوف', tone: 'neutral', icon: 'paused', tab: 'paused', quick: 'resume', more: ['edit', 'delete'] },
-  pausedByAdmin: { label: 'موقوف من الإدارة', tone: 'problem', icon: 'pausedAdmin', tab: 'paused', quick: null, more: [] },
+  draft: { label: 'مسودة', tone: 'neutral', icon: 'draft', quick: 'complete', more: ['delete'] },
+  inReview: { label: 'قيد المراجعة', tone: 'info', icon: 'inReview', quick: null, more: ['edit', 'toDrafts', 'delete'] },
+  needsEdits: { label: 'يحتاج تعديلاً', tone: 'waiting', icon: 'needsEdits', needsAction: true, quick: 'resend', more: ['delete'] },
+  rejected: { label: 'مرفوض', tone: 'problem', icon: 'rejected', needsAction: true, quick: 'resend', more: ['delete'] },
+  published: { label: 'منشور', tone: 'done', icon: 'published', quick: 'quickUpdate', more: ['confirm', 'edit', 'share', 'pause', 'delete'] },
+  needsAvailability: { label: 'يحتاج تأكيد التوفر', tone: 'waiting', icon: 'needsAvailability', needsAction: true, quick: 'confirm', more: ['quickUpdate', 'edit', 'pause', 'delete'] },
+  hidden: { label: 'مخفي لعدم التأكيد', tone: 'waiting', icon: 'hidden', needsAction: true, quick: 'republish', more: ['edit', 'delete'] },
+  paused: { label: 'موقوف', tone: 'neutral', icon: 'paused', quick: 'resume', more: ['edit', 'delete'] },
+  pausedByAdmin: { label: 'موقوف من الإدارة', tone: 'problem', icon: 'pausedAdmin', quick: null, more: [] },
 };
 
 /** أفعال قائمة «⋯» بأسمائها (S-01). */
