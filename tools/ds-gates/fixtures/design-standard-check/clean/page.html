@@ -67,6 +67,13 @@
   .tile-outer-start-end { border-start-end-radius: 28px; }
   .tile-outer-end-start { border-end-start-radius: 28px; }
   .tile-outer-end { border-end-end-radius: 28px; }
+  /* الفحص 49 (ف3 + C1): عائلات القراءة — البطل والمقاييس سليمة */
+  .mds-hero-surface { display: flex; flex-direction: column; padding: 16px; background: #fff; border-radius: 16px; }
+  .mds-hero-label { font-size: 14px; color: #5A666C; }
+  .mds-hero-value { font-size: 28px; font-weight: 700; }
+  .mds-metric-small { display: flex; flex-direction: column; min-width: 64px; padding: 8px; background: #fff; border-radius: 8px; }
+  .mds-metric-label { font-size: 12px; color: #5A666C; }
+  .mds-metric-amount { margin: 0; font-weight: 600; }
   .screen-pad { margin: 0 16px; }
   .gap12 { margin-block: 12px; }
   .gap32 { margin-block: 32px; }
@@ -315,6 +322,28 @@
       <div class="mds-tile tile-outer-start-end">الحساب</div>
       <div class="mds-tile tile-outer-end-start">لك</div>
       <div class="mds-tile tile-outer-end">عليك</div>
+    </div>
+
+    <!-- الفحص 49 (ف3 + C1) — قاعدة التمييز سليمة: القيم المتشابهة
+         لحاجتين مختلفتين ليست تكراراً (كل قراءة تحمل سياقها بملصقها)،
+         والبطل بقيمة لا يكررها مقياس -->
+    <div class="mds-hero-surface">
+      <span class="mds-hero-label">فلوسك</span>
+      <span class="mds-hero-value">4</span>
+    </div>
+    <div style="display:flex; gap:8px">
+      <div class="mds-metric-small">
+        <span class="mds-metric-label">الطلبات</span>
+        <p class="mds-metric-amount">12</p>
+      </div>
+      <div class="mds-metric-small">
+        <span class="mds-metric-label">المورّدون</span>
+        <p class="mds-metric-amount">12</p>
+      </div>
+      <div class="mds-metric-small">
+        <span class="mds-metric-label">الإكمال</span>
+        <p class="mds-metric-amount">100%</p>
+      </div>
     </div>
   </main>
 </body>
