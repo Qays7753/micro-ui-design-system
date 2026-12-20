@@ -58,6 +58,15 @@
   .l6-word, .l6-value { color: #AF4928; font-weight: 600; }
   /* عمود المحتوى (V2): بعرض content-max في الوسط على التابلت */
   .content-col { max-width: 720px; margin-inline: auto; }
+  /* الفحص 50 (R2 §1 + ف9) — شبكة البلاط السليمة: الشبكة قطعة واحدة
+     كالشعار، زواياها الأربع عند زوايا المستطيل 28 (بخصائص منطقية)
+     ودرزاتها الداخلية 8 */
+  .mds-tile-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 16px; }
+  .mds-tile { background: #fff; border-radius: 8px; min-height: 84px; display: flex; align-items: center; justify-content: center; font-weight: 600; }
+  .tile-outer-start { border-start-start-radius: 28px; }
+  .tile-outer-start-end { border-start-end-radius: 28px; }
+  .tile-outer-end-start { border-end-start-radius: 28px; }
+  .tile-outer-end { border-end-end-radius: 28px; }
   .screen-pad { margin: 0 16px; }
   .gap12 { margin-block: 12px; }
   .gap32 { margin-block: 32px; }
@@ -297,6 +306,15 @@
           <div class="mds-quick-actions-tile" style="display:flex;flex-direction:column;align-items:center;gap:8px;min-height:96px;padding:12px 4px;background:#fff;border:1px solid #C9D2D6;border-radius:12px"><span class="mds-quick-actions-tile-label" style="font-size:14px">كل الأقسام</span></div>
         </div>
       </div>
+    </div>
+
+    <!-- الفحص 50 (R2 §1 + ف9) — الشبكة السليمة 2×2: زوايا المستطيل
+         الخارجية 28 (خصائص منطقية) والدرزات الداخلية 8 -->
+    <div class="mds-tile-grid">
+      <div class="mds-tile tile-outer-start">درج الكاش</div>
+      <div class="mds-tile tile-outer-start-end">الحساب</div>
+      <div class="mds-tile tile-outer-end-start">لك</div>
+      <div class="mds-tile tile-outer-end">عليك</div>
     </div>
   </main>
 </body>

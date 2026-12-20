@@ -1532,10 +1532,13 @@ export function App() {
                   (today/next), التوصيل (attention dot), السوق (offers) —
                   each tile goes to its tab (خ7: tab order ب). */}
               <div className="mds-tile-grid">
-                <Tile tone="start" label={t('nav.finance')} leading={<NavFinanceIcon size={20} />} draft={[8.2, 7.6, 8.9, 8.1, 9.4]} value={<Money value="595.500" size="lg" />} trailing={t('tile.fundsNow')} onPress={() => setTab(0)} />
-                <Tile label={t('nav.orders')} leading={<NavOrdersIcon size={20} />} value="2" trailing={t('tile.todayNext')} onPress={() => setTab(1)} />
-                <Tile label={t('nav.delivery')} leading={<NavDeliveryIcon size={20} />} state value="1" trailing={t('tile.running')} onPress={() => setTab(3)} />
-                <Tile tone="end" label={t('nav.market')} leading={<NavMarketIcon size={20} />} value="5" trailing={t('tile.offers')} onPress={() => setTab(4)} />
+                {/* 78ب/79أ: الشبكة قطعة واحدة كالشعار — corner="auto"
+                    يقرأ الموضع فيزوّي زوايا المستطيل الخارجية للشبكة
+                    (الفحص 50 يقيسها هندسياً) */}
+                <Tile corner="auto" label={t('nav.finance')} leading={<NavFinanceIcon size={20} />} draft={[8.2, 7.6, 8.9, 8.1, 9.4]} value={<Money value="595.500" size="lg" />} trailing={t('tile.fundsNow')} onPress={() => setTab(0)} />
+                <Tile corner="auto" label={t('nav.orders')} leading={<NavOrdersIcon size={20} />} value="2" trailing={t('tile.todayNext')} onPress={() => setTab(1)} />
+                <Tile corner="auto" label={t('nav.delivery')} leading={<NavDeliveryIcon size={20} />} state value="1" trailing={t('tile.running')} onPress={() => setTab(3)} />
+                <Tile corner="auto" label={t('nav.market')} leading={<NavMarketIcon size={20} />} value="5" trailing={t('tile.offers')} onPress={() => setTab(4)} />
               </div>
               </>
               )}

@@ -555,10 +555,12 @@ function Decision75DividerGarden() {
           valueTone="problem" (status-problem-fg text, NO background). */}
       <div className="lab-row lab-row--full"><span className="lab-label">بلطات الصناديق 2× (خيار 75ج للثالث) — الرصيد بـamount-row والسالب بـproblem</span>
         <div className="mds-tile-grid">
-          <Tile label="درج الكاش" value={<Money value={412500} />} valueVariant="amount-row" onPress={() => {}} />
-          <Tile label="الحساب البنكي" value={<Money value={210000} />} valueVariant="amount-row" onPress={() => {}} />
-          <Tile label="المحفظة" value={<Money value={-27000} />} valueVariant="amount-row" valueTone="problem" onPress={() => {}} />
-          <Tile label="الصندوق الرابع" value={<Money value={88000} />} valueVariant="amount-row" onPress={() => {}} />
+          {/* 78ب/79أ: corner="auto" — زوايا الشبكة الخارجية من موضع
+              البلاطة (الفحص 50 يقيسها هندسياً) */}
+          <Tile corner="auto" label="درج الكاش" value={<Money value={412500} />} valueVariant="amount-row" onPress={() => {}} />
+          <Tile corner="auto" label="الحساب البنكي" value={<Money value={210000} />} valueVariant="amount-row" onPress={() => {}} />
+          <Tile corner="auto" label="المحفظة" value={<Money value={-27000} />} valueVariant="amount-row" valueTone="problem" onPress={() => {}} />
+          <Tile corner="auto" label="الصندوق الرابع" value={<Money value={88000} />} valueVariant="amount-row" onPress={() => {}} />
         </div>
       </div>
     </div>
@@ -588,11 +590,11 @@ function BoxesGridGarden() {
         </div>
       </div>
       <div className="lab-row lab-row--full">
-        <span className="lab-label">ضوء «وصل هنا» (ح26) — عقد FundCard رجع للبلطات: اضغط لتعيد الضوء</span>
+        <span className="lab-label">ضوء «وصل هنا» (ح26) — عقد FundCard رجع للبلطات: اضغط لتعيد الضوء (الشبكة 2×2 بزوايا 78ب — الفحص 50)</span>
         <div className="mds-tile-grid">
           <Tile
+            corner="auto"
             label="درج الكاش"
-            tone="start"
             value={<Money value={412500} />}
             valueVariant="amount-row"
             landed={landedOn ? 'frequent' : false}
@@ -602,7 +604,9 @@ function BoxesGridGarden() {
               window.setTimeout(() => setLandedOn(true), 60);
             }}
           />
-          <Tile label="الحساب البنكي" tone="end" value={<Money value={210000} />} valueVariant="amount-row" onPress={() => {}} />
+          <Tile corner="auto" label="الحساب البنكي" value={<Money value={210000} />} valueVariant="amount-row" onPress={() => {}} />
+          <Tile corner="auto" label="لك" value={<Money value={82500} />} valueVariant="amount-row" onPress={() => {}} />
+          <Tile corner="auto" label="عليك" value={<Money value={1472000} />} valueVariant="amount-row" valueTone="problem" onPress={() => {}} />
         </div>
       </div>
     </div>
