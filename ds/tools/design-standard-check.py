@@ -346,7 +346,7 @@ PART13_COVERAGE = [
     (41, "كل مكوّن له حالة يُرسم بحالتين بتباين 3:1", "here", "Y7، والقرار 49"),
     (42, "هامش الأمان لا يدخل ارتفاع الشريط", "here", "L11، والقرار 49"),
     (43, "كل تبويب فيه أيقونة والنشط Fill", "here", "K7، والقرار 49"),
-    (44, "صفوف الفلاتر لا تتمرر أفقياً وكل خلية ظاهرة كاملة", "here", "P4.1 (الملحق ب)"),
+    (44, "خلايا الفلاتر (.mds-filter-cells) لا تتمرر أبداً وكل خلية ظاهرة كاملة، وشريط الفلاتر (.mds-filter-chips) سطر واحد يتمرر بعقد الحافة المقيسة: طرف الرقاقة التالية ≥ scroll-peek-min (75و للروابط وR2 §3/ف20 لصف الفلاتر)", "here", "P4.1 (الملحق ب)، و75و، وR2 §3"),
     (45, "صف أدوات واحد فوق المحتوى، والمبدّل للعروض وحدها، والزائر في GuestShell استثناء بالاسم (ب4)", "here", "P4، وب4 (الملحق ب)"),
     (46, "كل خلية قائمة: haspopup، وفتح فلترها وحده، وإغلاق صادق، وخياراتها ≤ 15", "here", "P4.1 (الملحق ب)"),
     # 47 «أعمدة الشبكات» محجوز لفحص جولة الهاتف (البند 136/137) — الفحصان
@@ -355,6 +355,7 @@ PART13_COVERAGE = [
     # تُمسّ.
     (48, "سطحان متتاليان أو أكثر كل منهما فيه صف واحد من المكوّن نفسه (OrderRow/BalanceRow/MovementRow/ObjectRow): فشل", "here", "ط.1، وP1، والقرار 75"),
     (50, "زوايا شبكة البلاط (.mds-tile-grid): كل زاوية بلاطة عند زاوية مستطيل الشبكة = radius.signature-outer، وكل زاوية داخلية بين البلاطات = radius.sm (قياس هندسي محسوس، RTL وLTR سواء)", "here", "R2 §1، وف9، والقراران 78ب و79أ"),
+    (49, "قراءة معروضة مرتين في الشاشة نفسها: وحدة القراءة (الملصق الدلالي + القيمة المنقطة) — تطابقهما معاً في قراءتين = فشل (C1)، ورقم البطل يكرر رقم مقياس بلا تسمية كيانه = فشل (ف3 «أكمل 12» فوق «التوصيلات 12»)؛ مبلغان متشابهان لحاجتين مختلفتين ليسا تكراراً", "here", "R2 §8أ/§8ب، وف3، والقرار 75 C1"),
 ]
 
 
@@ -1346,18 +1347,20 @@ PROBE_JS = r"""
     };
   }
 
-  // ── الفحص 44 (الملحق ب، P4/P4.1): صفوف الفلاتر لا تتمرر أفقياً،
-  // وكل خلية ظاهرة كاملة على 360 و320.
-  // استثناء واحد (القرار 75و): شريط الاختصارات layout="links" — روابط
-  // بلا حالة لا تحمل نتيجة يجب أن تُرى، فالتمرير مباح له وحده، لكن
-  // بطرف ظاهر مقيس: طرف الرقاقة التالية ≥ layout.scroll-peek-min عند
-  // حافة الشريط، وإلا فشل. صفوف الفلاتر ذات الحالة تبقى ملتفة (65).
+  // ── الفحص 44 (الملحق ب، P4/P4.1 + R2 §3): صفوف الفلاتر —
+  // الخلايا (.mds-filter-cells) ثابتة لا تتمرر أبداً وكل خلية ظاهرة
+  // كاملة على 360 و320 (P4)، والشريط (.mds-filter-chips) سطر واحد
+  // يتحرك أفقياً بلا التفاف (R2 §3/ف20 — قرار المالك المعتمد ينسخ
+  // حظر P4 للتمرير على الشريط كما نسخه قبله على شريط الاختصارات)
+  // لكن بعقد الحافة المقيسة: طرف الرقاقة التالية عند حافة الشريط
+  // ≥ layout.scroll-peek-min وإلا فشل — 75و للروابط وR2 §3 لصف
+  // الفلاتر، القياس واحد لا إعفاء بالاسم.
   out.filterRowProblems = [];
   for (const row of scope.querySelectorAll('.mds-filter-chips, .mds-filter-cells')) {
     if (!vis(row)) continue;
     const over = row.scrollWidth - row.clientWidth;
-    const links = row.classList.contains('mds-filter-chips--links');
-    if (over > 1 && links) {
+    const strip = row.classList.contains('mds-filter-chips');
+    if (over > 1 && strip) {
       const r = row.getBoundingClientRect();
       const chips = [...row.querySelectorAll('.mds-filter-chip')].filter(vis);
       const peek = chips.some((c) => {
@@ -1367,12 +1370,12 @@ PROBE_JS = r"""
         return cutLeft || cutRight;
       });
       if (!peek) {
-        out.filterRowProblems.push(desc(row) + ' شريط الاختصارات يتمرر بلا طرف ظاهر للرقاقة التالية (75و: scroll-peek-min)');
+        out.filterRowProblems.push(desc(row) + ' شريط يتمرر بلا طرف ظاهر للرقاقة التالية (75و/R2 §3-ف20: scroll-peek-min)');
       }
       continue;
     }
     if (over > 1) {
-      out.filterRowProblems.push(desc(row) + ' يتمرر أفقياً (' + over + 'px) — لا صف فلاتر يتمرر (P4)');
+      out.filterRowProblems.push(desc(row) + ' يتمرر أفقياً (' + over + 'px) — الخلايا الثابتة لا تتمرر (P4)');
       continue;
     }
     for (const c of row.querySelectorAll('.mds-filter-cell, .mds-filter-chip')) {
@@ -1504,6 +1507,103 @@ PROBE_JS = r"""
               desc(tile) + ' زاوية ' + name + ' محسوبة ' + c[2] + ' والمطلوب '
               + expected + ' (' + (atGridCorner ? 'خارجية عند زاوية الشبكة — signature-outer' : 'داخلية بين البلاطات — radius.sm') + ')'
               + ' [78ب/79أ: الشبكة قطعة واحدة كالشعار]');
+          }
+        }
+      }
+    }
+  }
+
+  // ── الفحص 49 (ف3 + C1 — R2 §8أ/§8ب، القرار 75): قراءة معروضة
+  // مرتين في الشاشة نفسها. وحدة القراءة (ملصق دلالي + قيمة منقّطة)
+  // تُجمع من أربع عائلات: البطل (mds-hero-surface) والمقاييس
+  // (mds-metric-small) والسطر الموسوم (data-ds-signal-line) ورؤوس
+  // الأقسام ذات عددية (mds-section-header). قاعدتان:
+  // (1) C1 الموثقة: تطابق الملصق والقيمة معاً في قراءتين = تكرار —
+  //     مبلغان متشابهان رقمًا لحاجتين مختلفتين ليسا تكراراً (كل قراءة
+  //     تحمل سياقها بملصقها)، فمقاييس «الطلبات 12» و«المورّدون 12»
+  //     سليمة.
+  // (2) ف3 (الرقم المكرر بلا وظيفة — تقوية جولة متابعة 79): رقم في
+  //     البطل يكرر رقم مقياس في الشاشة نفسها والبطل لا يسمّي كيان
+  //     المقياس في نصه — نمط «أكمل 12» فوق «التوصيلات 12» بعينه:
+  //     الرقم الثاني بلا وظيفة لأنه يقرأ الشيء نفسه بلا ملصق يخصه.
+  //     البطل×الرؤوس مستثنى من هذه القاعدة عمداً: «في 3 صناديق» فوق
+  //     رأس «عند 3 عملاء» حاجتان مختلفتان تحملان سياقيهما في الرأس
+  //     نفسه (قرارات 75ج/79أ).
+  out.repeatedReadings = [];
+  {
+    const AR = '٠١٢٣٤٥٦٧٨٩';
+    const normDigits = (s) => (s || '').replace(/[٠-٩]/g, (d) => String(AR.indexOf(d)));
+    // القيمة المنقّطة: رقم بعلامته وفاصلة آلافه وكسره وعلامة % إن حملها —
+    // بلا وحدات ولا كلمات. الفاصلة العربية والغربية و«٬» كلها فواصل آلاف.
+    const valueTokens = (text) => {
+      const s = normDigits(text);
+      const out2 = [];
+      const re = /[-−+]?[\d][\d,٬]*(?:\.[\d]+)?%?/g;
+      let m;
+      while ((m = re.exec(s)) !== null) {
+        let t = m[0];
+        const pct = t.endsWith('%');
+        if (pct) t = t.slice(0, -1);
+        const num = parseFloat(t.replace(/[,٬]/g, ''));
+        if (Number.isNaN(num)) continue;
+        out2.push({ canon: pct ? num + '%' : String(num), num, pct });
+      }
+      return out2;
+    };
+    const normLabel = (s) => (s || '').replace(/[«»()\[\]{}:،,·.؟!\s]+/g, '').trim();
+    // كلمة الكيان: تحمل حرفاً واحداً على الأقل ليس رقماً ولا علامة — القيمة
+    // الرقمية نفسها («12») ليست كياناً وإلا استوفى البطل الشرط برقمه هو.
+    const words = (s) => (s || '').split(/\s+/).filter((w) => /[^\d٠-٩.,()%«»:،]/.test(w) && w.replace(/[«»():،,.]/g, '').length >= 2);
+    const readings = [];
+    for (const hero of scope.querySelectorAll('.mds-hero-surface')) {
+      if (!vis(hero)) continue;
+      const label = hero.querySelector('.mds-hero-label');
+      readings.push({ family: 'hero', label: normLabel(label ? label.textContent : ''), text: hero.textContent || '', vals: valueTokens(hero.textContent) });
+    }
+    for (const met of scope.querySelectorAll('.mds-metric-small')) {
+      if (!vis(met)) continue;
+      const lab = met.querySelector('.mds-metric-label');
+      const amt = met.querySelector('.mds-metric-amount');
+      readings.push({ family: 'metrics', label: normLabel(lab ? lab.textContent : ''), text: met.textContent || '', vals: valueTokens(amt ? amt.textContent : met.textContent) });
+    }
+    for (const l6 of scope.querySelectorAll('[data-ds-signal-line]')) {
+      if (!vis(l6)) continue;
+      readings.push({ family: 'l6', label: normLabel(l6.textContent), text: l6.textContent || '', vals: valueTokens(l6.textContent) });
+    }
+    for (const head of scope.querySelectorAll('.mds-section-header')) {
+      if (!vis(head)) continue;
+      const t = head.textContent || '';
+      if (!/\d/.test(normDigits(t))) continue;   // الرؤوس ذات عددية وحدها
+      readings.push({ family: 'header', label: normLabel(head.querySelector('.mds-section-title') ? head.querySelector('.mds-section-title').textContent : t), text: t, vals: valueTokens(t) });
+    }
+    // (1) C1: تطابق الملصق والقيمة في قراءتين
+    const seen = new Map();
+    for (const r of readings) {
+      if (!r.label) continue;
+      for (const v of r.vals) {
+        const key = r.label + '|' + v.canon;
+        const first = seen.get(key);
+        if (first) {
+          out.repeatedReadings.push('قراءة معروضة مرتين (' + first.family + ' و' + r.family + '): «'
+            + r.label + '» بقيمة «' + v.canon + '» — C1: وحدة القراءة (الملصق + القيمة) واحدة فالثانية بلا وظيفة');
+        } else {
+          seen.set(key, r);
+        }
+      }
+    }
+    // (2) ف3: رقم البطل يكرر رقم مقياس والبطل لا يسمّي كيانه
+    const heroes = readings.filter((r) => r.family === 'hero');
+    const metrics = readings.filter((r) => r.family === 'metrics');
+    for (const h of heroes) {
+      for (const hv of h.vals) {
+        for (const mt of metrics) {
+          if (!mt.label) continue;
+          if (!mt.vals.some((mv) => mv.canon === hv.canon)) continue;
+          const heroText = normDigits(h.text || '');
+          const namesEntity = words(mt.text).some((w) => heroText.indexOf(w) >= 0);
+          if (!namesEntity) {
+            out.repeatedReadings.push('رقم مكرر بلا وظيفة (ف3): البطل يحمل «' + hv.canon
+              + '» والمقياس «' + mt.text.trim().slice(0, 24) + '» يقرأه بالفعل — ورقم البطل لا يسمّي كيانه («أكمل 12» فوق «التوصيلات 12» نمطه)');
           }
         }
       }
@@ -1864,6 +1964,10 @@ def record_findings(gate, data, engine, scope, tokens, screen_keys=None, sim_rol
     # الفحص 50 (R2 §1 + ف9): زوايا شبكة البلاط — الخارجية signature والداخلية sm
     record(gate, 50, engine, scope, data.get("tileCorners", []),
            "زوايا الشبكة: الخارجية signature-outer والثلاث الداخلية sm")
+
+    # الفحص 49 (ف3 + C1 — R2 §8ب): قراءة معروضة مرتين في الشاشة نفسها
+    record(gate, 49, engine, scope, data.get("repeatedReadings", []),
+           "لا قراءة معروضة مرتين: وحدة القراءة (الملصق + القيمة)")
 
 
 
