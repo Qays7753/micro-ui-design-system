@@ -1,0 +1,1110 @@
+{
+ "chromium": {
+  "360x780@100%": {
+   "viewport": 360,
+   "grid": {
+    "left": 0,
+    "right": 360,
+    "width": 360,
+    "top": 172,
+    "bottom": 474,
+    "height": 302
+   },
+   "cellCount": 35,
+   "colWidths": [
+    51.4,
+    51.4,
+    51.4,
+    51.4,
+    51.4,
+    51.4,
+    51.4
+   ],
+   "gridWidth": 360,
+   "gapsInParent": {
+    "right": 0,
+    "left": 0,
+    "parentWidth": 360
+   },
+   "barBottom": 56,
+   "betweenBarAndGrid": [
+    {
+     "tag": "div",
+     "cls": "sim-screen__body",
+     "text": "أضف طلباً لليومالمنتجات11/2026",
+     "top": 56,
+     "h": 759
+    },
+    {
+     "tag": "div",
+     "cls": "sim-actions-row",
+     "text": "أضف طلباً لليومالمنتجات",
+     "top": 64,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "mds-button mds-button--primary mds-button--sm mds-button--on",
+     "text": "أضف طلباً لليوم",
+     "top": 64,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "mds-button mds-button--secondary mds-button--sm mds-button--",
+     "text": "المنتجات",
+     "top": 64,
+     "h": 48
+    },
+    {
+     "tag": "span",
+     "cls": "mds-button-icon",
+     "text": "",
+     "top": 78,
+     "h": 20
+    },
+    {
+     "tag": "span",
+     "cls": "mds-button-label",
+     "text": "أضف طلباً لليوم",
+     "top": 78,
+     "h": 20
+    },
+    {
+     "tag": "span",
+     "cls": "mds-button-label",
+     "text": "المنتجات",
+     "top": 78,
+     "h": 20
+    },
+    {
+     "tag": "div",
+     "cls": "sim-view-host",
+     "text": "11/2026تشرين الثاني 2026أحداثن",
+     "top": 124,
+     "h": 610
+    },
+    {
+     "tag": "div",
+     "cls": "sim-view-layer",
+     "text": "11/2026تشرين الثاني 2026أحداثن",
+     "top": 124,
+     "h": 610
+    },
+    {
+     "tag": "button",
+     "cls": "mds-icon-button",
+     "text": "",
+     "top": 124,
+     "h": 48
+    },
+    {
+     "tag": "span",
+     "cls": "mds-period-label",
+     "text": "11/2026",
+     "top": 124,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "mds-icon-button",
+     "text": "",
+     "top": 124,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "mds-icon-button mds-icon-button--secondary",
+     "text": "",
+     "top": 124,
+     "h": 48
+    },
+    {
+     "tag": "span",
+     "cls": "mds-icon-button-tile",
+     "text": "",
+     "top": 128,
+     "h": 40
+    }
+   ],
+   "firstOrderTop": 561,
+   "dayHeadTop": 506,
+   "actionsRow": {
+    "top": 64,
+    "h": 48
+   },
+   "periodSwitcher": {
+    "top": 124,
+    "h": 48
+   }
+  },
+  "360x780@200%": {
+   "viewport": 360,
+   "grid": {
+    "left": 0,
+    "right": 360,
+    "width": 360,
+    "top": 235,
+    "bottom": 585,
+    "height": 350
+   },
+   "cellCount": 35,
+   "colWidths": [
+    51.4,
+    51.4,
+    51.4,
+    51.4,
+    51.4,
+    51.4,
+    51.4
+   ],
+   "gridWidth": 360,
+   "gapsInParent": {
+    "right": 0,
+    "left": 0,
+    "parentWidth": 360
+   },
+   "barBottom": 63,
+   "betweenBarAndGrid": [
+    {
+     "tag": "div",
+     "cls": "sim-screen__body",
+     "text": "أضف طلباً لليومالمنتجات11/2026",
+     "top": 63,
+     "h": 1029
+    },
+    {
+     "tag": "div",
+     "cls": "sim-actions-row",
+     "text": "أضف طلباً لليومالمنتجات",
+     "top": 71,
+     "h": 104
+    },
+    {
+     "tag": "button",
+     "cls": "mds-button mds-button--primary mds-button--sm mds-button--on",
+     "text": "أضف طلباً لليوم",
+     "top": 71,
+     "h": 48
+    },
+    {
+     "tag": "span",
+     "cls": "mds-button-label",
+     "text": "أضف طلباً لليوم",
+     "top": 75,
+     "h": 40
+    },
+    {
+     "tag": "span",
+     "cls": "mds-button-icon",
+     "text": "",
+     "top": 85,
+     "h": 20
+    },
+    {
+     "tag": "button",
+     "cls": "mds-button mds-button--secondary mds-button--sm mds-button--",
+     "text": "المنتجات",
+     "top": 127,
+     "h": 48
+    },
+    {
+     "tag": "span",
+     "cls": "mds-button-label",
+     "text": "المنتجات",
+     "top": 131,
+     "h": 40
+    },
+    {
+     "tag": "div",
+     "cls": "sim-view-host",
+     "text": "11/2026تشرين الثاني 2026أحداثن",
+     "top": 187,
+     "h": 776
+    },
+    {
+     "tag": "div",
+     "cls": "sim-view-layer",
+     "text": "11/2026تشرين الثاني 2026أحداثن",
+     "top": 187,
+     "h": 776
+    },
+    {
+     "tag": "button",
+     "cls": "mds-icon-button",
+     "text": "",
+     "top": 187,
+     "h": 48
+    },
+    {
+     "tag": "span",
+     "cls": "mds-period-label",
+     "text": "11/2026",
+     "top": 187,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "mds-icon-button",
+     "text": "",
+     "top": 187,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "mds-icon-button mds-icon-button--secondary",
+     "text": "",
+     "top": 187,
+     "h": 48
+    },
+    {
+     "tag": "bdi",
+     "cls": "mds-isolated-value",
+     "text": "11/2026",
+     "top": 190,
+     "h": 42
+    }
+   ],
+   "firstOrderTop": 702,
+   "dayHeadTop": 617,
+   "actionsRow": {
+    "top": 71,
+    "h": 104
+   },
+   "periodSwitcher": {
+    "top": 187,
+    "h": 48
+   }
+  },
+  "390x844@100%": {
+   "viewport": 390,
+   "grid": {
+    "left": 0,
+    "right": 390,
+    "width": 390,
+    "top": 172,
+    "bottom": 474,
+    "height": 302
+   },
+   "cellCount": 35,
+   "colWidths": [
+    55.7,
+    55.7,
+    55.7,
+    55.7,
+    55.7,
+    55.7,
+    55.7
+   ],
+   "gridWidth": 390,
+   "gapsInParent": {
+    "right": 0,
+    "left": 0,
+    "parentWidth": 390
+   },
+   "barBottom": 56,
+   "betweenBarAndGrid": [
+    {
+     "tag": "div",
+     "cls": "sim-screen__body",
+     "text": "أضف طلباً لليومالمنتجات11/2026",
+     "top": 56,
+     "h": 788
+    },
+    {
+     "tag": "div",
+     "cls": "sim-actions-row",
+     "text": "أضف طلباً لليومالمنتجات",
+     "top": 64,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "mds-button mds-button--primary mds-button--sm mds-button--on",
+     "text": "أضف طلباً لليوم",
+     "top": 64,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "mds-button mds-button--secondary mds-button--sm mds-button--",
+     "text": "المنتجات",
+     "top": 64,
+     "h": 48
+    },
+    {
+     "tag": "span",
+     "cls": "mds-button-icon",
+     "text": "",
+     "top": 78,
+     "h": 20
+    },
+    {
+     "tag": "span",
+     "cls": "mds-button-label",
+     "text": "أضف طلباً لليوم",
+     "top": 78,
+     "h": 20
+    },
+    {
+     "tag": "span",
+     "cls": "mds-button-label",
+     "text": "المنتجات",
+     "top": 78,
+     "h": 20
+    },
+    {
+     "tag": "div",
+     "cls": "sim-view-host",
+     "text": "11/2026تشرين الثاني 2026أحداثن",
+     "top": 124,
+     "h": 610
+    },
+    {
+     "tag": "div",
+     "cls": "sim-view-layer",
+     "text": "11/2026تشرين الثاني 2026أحداثن",
+     "top": 124,
+     "h": 610
+    },
+    {
+     "tag": "button",
+     "cls": "mds-icon-button",
+     "text": "",
+     "top": 124,
+     "h": 48
+    },
+    {
+     "tag": "span",
+     "cls": "mds-period-label",
+     "text": "11/2026",
+     "top": 124,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "mds-icon-button",
+     "text": "",
+     "top": 124,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "mds-icon-button mds-icon-button--secondary",
+     "text": "",
+     "top": 124,
+     "h": 48
+    },
+    {
+     "tag": "span",
+     "cls": "mds-icon-button-tile",
+     "text": "",
+     "top": 128,
+     "h": 40
+    }
+   ],
+   "firstOrderTop": 561,
+   "dayHeadTop": 506,
+   "actionsRow": {
+    "top": 64,
+    "h": 48
+   },
+   "periodSwitcher": {
+    "top": 124,
+    "h": 48
+   }
+  },
+  "390x844@200%": {
+   "viewport": 390,
+   "grid": {
+    "left": 0,
+    "right": 390,
+    "width": 390,
+    "top": 235,
+    "bottom": 585,
+    "height": 350
+   },
+   "cellCount": 35,
+   "colWidths": [
+    55.7,
+    55.7,
+    55.7,
+    55.7,
+    55.7,
+    55.7,
+    55.7
+   ],
+   "gridWidth": 390,
+   "gapsInParent": {
+    "right": 0,
+    "left": 0,
+    "parentWidth": 390
+   },
+   "barBottom": 63,
+   "betweenBarAndGrid": [
+    {
+     "tag": "div",
+     "cls": "sim-screen__body",
+     "text": "أضف طلباً لليومالمنتجات11/2026",
+     "top": 63,
+     "h": 1029
+    },
+    {
+     "tag": "div",
+     "cls": "sim-actions-row",
+     "text": "أضف طلباً لليومالمنتجات",
+     "top": 71,
+     "h": 104
+    },
+    {
+     "tag": "button",
+     "cls": "mds-button mds-button--primary mds-button--sm mds-button--on",
+     "text": "أضف طلباً لليوم",
+     "top": 71,
+     "h": 48
+    },
+    {
+     "tag": "span",
+     "cls": "mds-button-label",
+     "text": "أضف طلباً لليوم",
+     "top": 75,
+     "h": 40
+    },
+    {
+     "tag": "span",
+     "cls": "mds-button-icon",
+     "text": "",
+     "top": 85,
+     "h": 20
+    },
+    {
+     "tag": "button",
+     "cls": "mds-button mds-button--secondary mds-button--sm mds-button--",
+     "text": "المنتجات",
+     "top": 127,
+     "h": 48
+    },
+    {
+     "tag": "span",
+     "cls": "mds-button-label",
+     "text": "المنتجات",
+     "top": 131,
+     "h": 40
+    },
+    {
+     "tag": "div",
+     "cls": "sim-view-host",
+     "text": "11/2026تشرين الثاني 2026أحداثن",
+     "top": 187,
+     "h": 776
+    },
+    {
+     "tag": "div",
+     "cls": "sim-view-layer",
+     "text": "11/2026تشرين الثاني 2026أحداثن",
+     "top": 187,
+     "h": 776
+    },
+    {
+     "tag": "button",
+     "cls": "mds-icon-button",
+     "text": "",
+     "top": 187,
+     "h": 48
+    },
+    {
+     "tag": "span",
+     "cls": "mds-period-label",
+     "text": "11/2026",
+     "top": 187,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "mds-icon-button",
+     "text": "",
+     "top": 187,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "mds-icon-button mds-icon-button--secondary",
+     "text": "",
+     "top": 187,
+     "h": 48
+    },
+    {
+     "tag": "bdi",
+     "cls": "mds-isolated-value",
+     "text": "11/2026",
+     "top": 190,
+     "h": 42
+    }
+   ],
+   "firstOrderTop": 702,
+   "dayHeadTop": 617,
+   "actionsRow": {
+    "top": 71,
+    "h": 104
+   },
+   "periodSwitcher": {
+    "top": 187,
+    "h": 48
+   }
+  }
+ },
+ "webkit": {
+  "360x780@100%": {
+   "viewport": 360,
+   "grid": {
+    "left": 0,
+    "right": 360,
+    "width": 360,
+    "top": 172,
+    "bottom": 474,
+    "height": 302
+   },
+   "cellCount": 35,
+   "colWidths": [
+    51.4,
+    51.4,
+    51.4,
+    51.4,
+    51.4,
+    51.4,
+    51.4
+   ],
+   "gridWidth": 360,
+   "gapsInParent": {
+    "right": 0,
+    "left": 0,
+    "parentWidth": 360
+   },
+   "barBottom": 56,
+   "betweenBarAndGrid": [
+    {
+     "tag": "div",
+     "cls": "sim-screen__body",
+     "text": "أضف طلباً لليومالمنتجات11/2026",
+     "top": 56,
+     "h": 759.5
+    },
+    {
+     "tag": "div",
+     "cls": "sim-actions-row",
+     "text": "أضف طلباً لليومالمنتجات",
+     "top": 64,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "mds-button mds-button--primary mds-button--sm mds-button--on",
+     "text": "أضف طلباً لليوم",
+     "top": 64,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "mds-button mds-button--secondary mds-button--sm mds-button--",
+     "text": "المنتجات",
+     "top": 64,
+     "h": 48
+    },
+    {
+     "tag": "span",
+     "cls": "mds-button-icon",
+     "text": "",
+     "top": 78,
+     "h": 20
+    },
+    {
+     "tag": "span",
+     "cls": "mds-button-label",
+     "text": "أضف طلباً لليوم",
+     "top": 78,
+     "h": 20
+    },
+    {
+     "tag": "span",
+     "cls": "mds-button-label",
+     "text": "المنتجات",
+     "top": 78,
+     "h": 20
+    },
+    {
+     "tag": "div",
+     "cls": "sim-view-host",
+     "text": "11/2026تشرين الثاني 2026أحداثن",
+     "top": 124,
+     "h": 610.5
+    },
+    {
+     "tag": "div",
+     "cls": "sim-view-layer",
+     "text": "11/2026تشرين الثاني 2026أحداثن",
+     "top": 124,
+     "h": 610.5
+    },
+    {
+     "tag": "button",
+     "cls": "mds-icon-button",
+     "text": "",
+     "top": 124,
+     "h": 48
+    },
+    {
+     "tag": "span",
+     "cls": "mds-period-label",
+     "text": "11/2026",
+     "top": 124,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "mds-icon-button",
+     "text": "",
+     "top": 124,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "mds-icon-button mds-icon-button--secondary",
+     "text": "",
+     "top": 124,
+     "h": 48
+    },
+    {
+     "tag": "span",
+     "cls": "mds-icon-button-tile",
+     "text": "",
+     "top": 128,
+     "h": 40
+    }
+   ],
+   "firstOrderTop": 561.5,
+   "dayHeadTop": 506,
+   "actionsRow": {
+    "top": 64,
+    "h": 48
+   },
+   "periodSwitcher": {
+    "top": 124,
+    "h": 48
+   }
+  },
+  "360x780@200%": {
+   "viewport": 360,
+   "grid": {
+    "left": 0,
+    "right": 360,
+    "width": 360,
+    "top": 235,
+    "bottom": 585,
+    "height": 350
+   },
+   "cellCount": 35,
+   "colWidths": [
+    51.4,
+    51.4,
+    51.4,
+    51.4,
+    51.4,
+    51.4,
+    51.4
+   ],
+   "gridWidth": 360,
+   "gapsInParent": {
+    "right": 0,
+    "left": 0,
+    "parentWidth": 360
+   },
+   "barBottom": 63,
+   "betweenBarAndGrid": [
+    {
+     "tag": "div",
+     "cls": "sim-screen__body",
+     "text": "أضف طلباً لليومالمنتجات11/2026",
+     "top": 63,
+     "h": 1029
+    },
+    {
+     "tag": "div",
+     "cls": "sim-actions-row",
+     "text": "أضف طلباً لليومالمنتجات",
+     "top": 71,
+     "h": 104
+    },
+    {
+     "tag": "button",
+     "cls": "mds-button mds-button--primary mds-button--sm mds-button--on",
+     "text": "أضف طلباً لليوم",
+     "top": 71,
+     "h": 48
+    },
+    {
+     "tag": "span",
+     "cls": "mds-button-label",
+     "text": "أضف طلباً لليوم",
+     "top": 75,
+     "h": 40
+    },
+    {
+     "tag": "span",
+     "cls": "mds-button-icon",
+     "text": "",
+     "top": 85,
+     "h": 20
+    },
+    {
+     "tag": "button",
+     "cls": "mds-button mds-button--secondary mds-button--sm mds-button--",
+     "text": "المنتجات",
+     "top": 127,
+     "h": 48
+    },
+    {
+     "tag": "span",
+     "cls": "mds-button-label",
+     "text": "المنتجات",
+     "top": 131,
+     "h": 40
+    },
+    {
+     "tag": "div",
+     "cls": "sim-view-host",
+     "text": "11/2026تشرين الثاني 2026أحداثن",
+     "top": 187,
+     "h": 776
+    },
+    {
+     "tag": "div",
+     "cls": "sim-view-layer",
+     "text": "11/2026تشرين الثاني 2026أحداثن",
+     "top": 187,
+     "h": 776
+    },
+    {
+     "tag": "button",
+     "cls": "mds-icon-button",
+     "text": "",
+     "top": 187,
+     "h": 48
+    },
+    {
+     "tag": "span",
+     "cls": "mds-period-label",
+     "text": "11/2026",
+     "top": 187,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "mds-icon-button",
+     "text": "",
+     "top": 187,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "mds-icon-button mds-icon-button--secondary",
+     "text": "",
+     "top": 187,
+     "h": 48
+    },
+    {
+     "tag": "bdi",
+     "cls": "mds-isolated-value",
+     "text": "11/2026",
+     "top": 190,
+     "h": 42
+    }
+   ],
+   "firstOrderTop": 702,
+   "dayHeadTop": 617,
+   "actionsRow": {
+    "top": 71,
+    "h": 104
+   },
+   "periodSwitcher": {
+    "top": 187,
+    "h": 48
+   }
+  },
+  "390x844@100%": {
+   "viewport": 390,
+   "grid": {
+    "left": 0,
+    "right": 390,
+    "width": 390,
+    "top": 172,
+    "bottom": 474,
+    "height": 302
+   },
+   "cellCount": 35,
+   "colWidths": [
+    55.7,
+    55.7,
+    55.7,
+    55.7,
+    55.7,
+    55.7,
+    55.7
+   ],
+   "gridWidth": 390,
+   "gapsInParent": {
+    "right": 0,
+    "left": 0,
+    "parentWidth": 390
+   },
+   "barBottom": 56,
+   "betweenBarAndGrid": [
+    {
+     "tag": "div",
+     "cls": "sim-screen__body",
+     "text": "أضف طلباً لليومالمنتجات11/2026",
+     "top": 56,
+     "h": 788
+    },
+    {
+     "tag": "div",
+     "cls": "sim-actions-row",
+     "text": "أضف طلباً لليومالمنتجات",
+     "top": 64,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "mds-button mds-button--primary mds-button--sm mds-button--on",
+     "text": "أضف طلباً لليوم",
+     "top": 64,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "mds-button mds-button--secondary mds-button--sm mds-button--",
+     "text": "المنتجات",
+     "top": 64,
+     "h": 48
+    },
+    {
+     "tag": "span",
+     "cls": "mds-button-icon",
+     "text": "",
+     "top": 78,
+     "h": 20
+    },
+    {
+     "tag": "span",
+     "cls": "mds-button-label",
+     "text": "أضف طلباً لليوم",
+     "top": 78,
+     "h": 20
+    },
+    {
+     "tag": "span",
+     "cls": "mds-button-label",
+     "text": "المنتجات",
+     "top": 78,
+     "h": 20
+    },
+    {
+     "tag": "div",
+     "cls": "sim-view-host",
+     "text": "11/2026تشرين الثاني 2026أحداثن",
+     "top": 124,
+     "h": 610.5
+    },
+    {
+     "tag": "div",
+     "cls": "sim-view-layer",
+     "text": "11/2026تشرين الثاني 2026أحداثن",
+     "top": 124,
+     "h": 610.5
+    },
+    {
+     "tag": "button",
+     "cls": "mds-icon-button",
+     "text": "",
+     "top": 124,
+     "h": 48
+    },
+    {
+     "tag": "span",
+     "cls": "mds-period-label",
+     "text": "11/2026",
+     "top": 124,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "mds-icon-button",
+     "text": "",
+     "top": 124,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "mds-icon-button mds-icon-button--secondary",
+     "text": "",
+     "top": 124,
+     "h": 48
+    },
+    {
+     "tag": "span",
+     "cls": "mds-icon-button-tile",
+     "text": "",
+     "top": 128,
+     "h": 40
+    }
+   ],
+   "firstOrderTop": 561.5,
+   "dayHeadTop": 506,
+   "actionsRow": {
+    "top": 64,
+    "h": 48
+   },
+   "periodSwitcher": {
+    "top": 124,
+    "h": 48
+   }
+  },
+  "390x844@200%": {
+   "viewport": 390,
+   "grid": {
+    "left": 0,
+    "right": 390,
+    "width": 390,
+    "top": 235,
+    "bottom": 585,
+    "height": 350
+   },
+   "cellCount": 35,
+   "colWidths": [
+    55.7,
+    55.7,
+    55.7,
+    55.7,
+    55.7,
+    55.7,
+    55.7
+   ],
+   "gridWidth": 390,
+   "gapsInParent": {
+    "right": 0,
+    "left": 0,
+    "parentWidth": 390
+   },
+   "barBottom": 63,
+   "betweenBarAndGrid": [
+    {
+     "tag": "div",
+     "cls": "sim-screen__body",
+     "text": "أضف طلباً لليومالمنتجات11/2026",
+     "top": 63,
+     "h": 1029
+    },
+    {
+     "tag": "div",
+     "cls": "sim-actions-row",
+     "text": "أضف طلباً لليومالمنتجات",
+     "top": 71,
+     "h": 104
+    },
+    {
+     "tag": "button",
+     "cls": "mds-button mds-button--primary mds-button--sm mds-button--on",
+     "text": "أضف طلباً لليوم",
+     "top": 71,
+     "h": 48
+    },
+    {
+     "tag": "span",
+     "cls": "mds-button-label",
+     "text": "أضف طلباً لليوم",
+     "top": 75,
+     "h": 40
+    },
+    {
+     "tag": "span",
+     "cls": "mds-button-icon",
+     "text": "",
+     "top": 85,
+     "h": 20
+    },
+    {
+     "tag": "button",
+     "cls": "mds-button mds-button--secondary mds-button--sm mds-button--",
+     "text": "المنتجات",
+     "top": 127,
+     "h": 48
+    },
+    {
+     "tag": "span",
+     "cls": "mds-button-label",
+     "text": "المنتجات",
+     "top": 131,
+     "h": 40
+    },
+    {
+     "tag": "div",
+     "cls": "sim-view-host",
+     "text": "11/2026تشرين الثاني 2026أحداثن",
+     "top": 187,
+     "h": 776
+    },
+    {
+     "tag": "div",
+     "cls": "sim-view-layer",
+     "text": "11/2026تشرين الثاني 2026أحداثن",
+     "top": 187,
+     "h": 776
+    },
+    {
+     "tag": "button",
+     "cls": "mds-icon-button",
+     "text": "",
+     "top": 187,
+     "h": 48
+    },
+    {
+     "tag": "span",
+     "cls": "mds-period-label",
+     "text": "11/2026",
+     "top": 187,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "mds-icon-button",
+     "text": "",
+     "top": 187,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "mds-icon-button mds-icon-button--secondary",
+     "text": "",
+     "top": 187,
+     "h": 48
+    },
+    {
+     "tag": "bdi",
+     "cls": "mds-isolated-value",
+     "text": "11/2026",
+     "top": 190,
+     "h": 42
+    }
+   ],
+   "firstOrderTop": 702,
+   "dayHeadTop": 617,
+   "actionsRow": {
+    "top": 71,
+    "h": 104
+   },
+   "periodSwitcher": {
+    "top": 187,
+    "h": 48
+   }
+  }
+ }
+}

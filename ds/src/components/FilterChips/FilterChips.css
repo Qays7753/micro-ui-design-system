@@ -56,9 +56,8 @@
    the row overflows — the component GUARANTEES it (below) on both
    layouts now. */
 .mds-filter-chips--links {
-  /* 79(…)/ف20: القاعدة الأساسية تحمل عقد السطر الواحد كاملاً — هذا
-     الصنف يبقى علامة DOM للمضيفين وحارس الستة (throw في المكوّن) ولا
-     يضيف شيئاً بنفسه. */
+  flex-wrap: nowrap;
+  overflow-x: auto;
 }
 
 /* The peek-LEAD pad (75و): when the strip nudges its initial scroll to
@@ -523,12 +522,6 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   border-radius: var(--mds-radius-sm);
-    /* 79/ف1 (MICRO-POLISH-R2-1.0): لا شريط تمرير ظاهر في أي عنصر يتمرر —
-       iOS Safari (16.4+, a target) ignores scrollbar-width, so the WebKit
-       rule below hides the bar there too; documented deviation like
-       FilterChips and TextField's ::selection (REPORT S4-3). */
-    /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
-    scrollbar-width: none;
 }
 
 .mds-filter-menu-option {
@@ -655,7 +648,4 @@
   .mds-filter-chip-caret {
     transition: none;
   }
-}
-.mds-filter-menu-list::-webkit-scrollbar {
-  display: none;
 }

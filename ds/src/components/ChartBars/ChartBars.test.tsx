@@ -28,6 +28,20 @@ describe('ChartBars (BATCH2-SPECS §8.1/8.2 + MANAGE 3.12)', () => {
     expect(bars[0].className).not.toContain('mds-chart-bars-bar--latest');
   });
 
+  it('the app designates the latest point (Part 3, the owner\'s phone review): a week chart marks TODAY even mid-array; an out-of-range designation falls back to the last item', () => {
+    // TODAY = Friday (index 5) inside the seven-day week: the terracotta
+    // must sit on ITS name, never blindly on the week's final slot.
+    const { container } = render(<ChartBars items={DAYS} latest={5} />);
+    const bars = container.querySelectorAll('.mds-chart-bars-bar');
+    expect(bars[5].className).toContain('mds-chart-bars-bar--latest');
+    expect(bars[6].className).not.toContain('mds-chart-bars-bar--latest');
+    // a malformed designation never crashes the chart: the closed series'
+    // own last item stays the latest.
+    const fb = render(<ChartBars items={DAYS} latest={99} />);
+    const fbBars = fb.container.querySelectorAll('.mds-chart-bars-bar');
+    expect(fbBars[6].className).toContain('mds-chart-bars-bar--latest');
+  });
+
   it('§8.2: negatives draw BELOW the zero line in problem color with «−»', () => {
     const { container } = render(
       <ChartBars

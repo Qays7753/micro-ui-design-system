@@ -119,3 +119,26 @@ describe('KeyValueList market variant (A9 — السوق 2.1.5)', () => {
     expect(container.querySelector('dt')?.textContent).toBe('الهاتف');
   });
 });
+
+describe('KeyValueList columns (هـ.3 — MICRO-VISUAL-POLISH-1.0)', () => {
+  it('columns={2}: خلايا بعمودين — قواعد الشبكة على الجذر نفسه وعدد الأعمدة 2', () => {
+    const { container } = render(
+      <KeyValueList
+        variant="icon"
+        columns={2}
+        items={[
+          { label: 'التوصيل', value: 'كل الأردن', icon: <span className="i" /> },
+          { label: 'طرق الدفع', value: 'نقداً · CliQ', icon: <span className="i" /> },
+          { label: 'أقل طلب', value: '10 كراتين', icon: <span className="i" /> },
+        ]}
+      />,
+    );
+    const dl = container.querySelector('dl');
+    expect(dl?.className).toContain('mds-key-value--cols-2');
+  });
+
+  it('الافتراضي يبقى عموداً واحداً كما كان — لا صنف عمودين', () => {
+    const { container } = render(<KeyValueList items={[{ label: 'الهاتف', value: '079' }]} />);
+    expect(container.querySelector('dl')?.className).not.toContain('mds-key-value--cols-2');
+  });
+});

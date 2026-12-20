@@ -91,4 +91,48 @@ describe('VoiceInput (§1.12 + ADDENDUM §2.13)', () => {
     press(screen.getByRole('button', { name: ar['voice.stop'].text }));
     expect(live.textContent).toBe(ar['voice.ended'].text);
   });
+
+  it('Decision 74(هـ) inline: idle renders the mic ALONE (the host\'s field is the review seat — no bar review row)', () => {
+    const { container } = render(<VoiceInput presentation="inline" value={undefined} />);
+    expect(container.querySelector('.mds-voice-input--inline')).not.toBeNull();
+    expect(container.querySelector('.mds-icon-button')).not.toBeNull();
+    // the review TextArea + send belong to the BAR presentation alone
+    expect(container.querySelector('.mds-voice-review')).toBeNull();
+    const css = readFileSync(join(__dirname, 'VoiceInput.css'), 'utf8');
+    // the inline recording row: ONE flat row on the host's box floor —
+    // the cluster then the trailing stop, never a bar floor of its own
+    expect(css).toMatch(/\.mds-voice-input--inline\.mds-voice-input--recording\s*\{[^}]*flex-direction:\s*row/s);
+    expect(css).toMatch(/\.mds-voice-inline\s*\{[^}]*flex:\s*1 1 auto/s);
+    expect(css).not.toMatch(/\.mds-voice-input--inline[^{]*\.mds-voice-bar/s);
+  });
+
+  it('Decision 74(هـ) inline: the recording is the flat cluster (wave + «يسجّل» + clock) with the trailing stop — NO bar', () => {
+    const { container } = render(<VoiceInput presentation="inline" value={undefined} />);
+    press(screen.getByRole('button', { name: ar['voice.start'].text }));
+    expect(container.querySelector('.mds-voice-bar')).toBeNull();
+    const cluster = container.querySelector('.mds-voice-inline') as HTMLElement;
+    expect(cluster).not.toBeNull();
+    expect(cluster.getAttribute('role')).toBe('status');
+    expect(cluster.querySelectorAll('.mds-voice-wave-bar').length).toBe(5);
+    expect(cluster.querySelector('.mds-voice-live')?.textContent).toBe(ar['voice.recordingWord'].text);
+    expect(cluster.querySelector('.mds-voice-clock')).not.toBeNull();
+    // the stop rides at the cluster's side (the trailing flip, K2.5)
+    expect(screen.getByRole('button', { name: ar['voice.stop'].text })).not.toBeNull();
+    // the bar presentation keeps its own floor (regression)
+    const bar = render(<VoiceInput value={undefined} />);
+    press(screen.getByRole('button', { name: ar['voice.start'].text }));
+    expect(bar.container.querySelector('.mds-voice-bar')).not.toBeNull();
+    expect(bar.container.querySelector('.mds-voice-inline')).toBeNull();
+  });
+
+  it('Decision 74(هـ) inline: onRecordingChange reports every transition (false at mount, true on start, false on end)', () => {
+    const seen: boolean[] = [];
+    const spy = vi.fn((r: boolean) => seen.push(r));
+    render(<VoiceInput presentation="inline" value={undefined} onRecordingChange={spy} />);
+    expect(seen[seen.length - 1]).toBe(false);
+    press(screen.getByRole('button', { name: ar['voice.start'].text }));
+    expect(seen[seen.length - 1]).toBe(true);
+    press(screen.getByRole('button', { name: ar['voice.stop'].text }));
+    expect(seen[seen.length - 1]).toBe(false);
+  });
 });

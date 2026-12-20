@@ -18,6 +18,12 @@ export interface ChartBarItem {
 export interface ChartBarsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
   /** The bars, 2–12 (more is the app's aggregation — 8.1 item 2). */
   items: readonly ChartBarItem[];
+  /** §8.0 «الأحدث»: the LATEST point's index — the APP designates it (a
+   *  week chart marks TODAY, which is not always the last slot: the
+   *  owner's phone review, 18/12 — the terracotta must sit above
+   *  TODAY's name). The default stays the last item (a closed series'
+   *  own latest). */
+  latest?: number;
   /** Hidden amounts: the written values and the touch badge hide; the
    *  bars stay (§8.0 المخفية). */
   hidden?: boolean;

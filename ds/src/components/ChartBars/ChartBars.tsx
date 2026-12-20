@@ -39,6 +39,7 @@ function barHeight(value: number, min: number, max: number): string {
 
 export function ChartBars({
   items,
+  latest: latestProp,
   hidden = false,
   className,
   id,
@@ -59,7 +60,13 @@ export function ChartBars({
   // The zero line's real offset from the plot's top (§8.2).
   const zeroOffset = min < 0 ? `${((max - 0) / span) * 100}%` : '100%';
   const anyNegative = min < 0;
-  const latest = items.length - 1;
+  // §8.0 «الأحدث»: the app designates the latest point (a week chart's
+  // TODAY is not always the last slot — the owner's phone review); a
+  // closed series keeps the last item as its own latest.
+  const latest =
+    typeof latestProp === 'number' && latestProp >= 0 && latestProp < items.length
+      ? latestProp
+      : items.length - 1;
   const anyIncomplete = items.some((d) => d.incomplete);
 
   // 3.12: a week label too long for its slot — only the FIRST and LAST

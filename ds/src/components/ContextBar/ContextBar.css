@@ -387,7 +387,11 @@
    الشريط يُستبدل بمحتوى البحث على canvas معتم بالكامل. القطعة
    تُثبَّت إلى أسفل الشاشة كاملة فلا تُرى الشاشة الأصلية خلفها أبدًا. */
 .mds-context-bar-below {
-  position: fixed;
+  /* 79ج (ف19): المربع يتمدد في مكانه — المحتوى تحته يُستبدل بصفحة
+     البحث على canvas معتم. absolute تحت الشريط (الموضع النسبي
+     للحاوي — fixed يتجاهله فيقفز إلى حافة الشاشة)، ويمتد حتى
+     أسفل الشاشة فيغطي المحتوى الأصلي كله فلا يُرى خلفه. */
+  position: absolute;
   inset-inline: 0;
   top: 100%;
   height: 100vh;
@@ -398,14 +402,7 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  /* 79/ف1 (MICRO-POLISH-R2-1.0): لا شريط تمرير ظاهر في أي عنصر يتمرر —
-     iOS Safari (16.4+, a target) ignores scrollbar-width, so the WebKit
-     rule below hides the bar there too; documented deviation like
-     FilterChips and TextField's ::selection (REPORT S4-3). */
-  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
-  scrollbar-width: none;
 }
-
 
 /* 121 (K1.3): one canvas column under the bar — the recents first
    (K1.3: «قبل الكتابة: عمليات البحث الأخيرة…»), then the panel with
@@ -729,8 +726,4 @@
   .mds-context-bar--main {
     padding-inline: var(--mds-layout-screen-margin-tablet);
   }
-}
-
-.mds-context-bar-below::-webkit-scrollbar {
-  display: none;
 }

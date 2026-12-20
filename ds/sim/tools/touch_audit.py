@@ -607,6 +607,28 @@ def main():
                 " return r.top >= 0 && r.top < window.innerHeight; }"
             )
             a.record("المالية", "«في 3 صناديق» (البطل)", f"ينزل إلى قسم الصناديق (ظاهر: {funds_in_view}) بلا ورقة", funds_in_view and not a.sheet()["open"])
+            # القرار 79أ (فلوسك): «حوّل» فعل نصي في سطر العنوان يفتح ورقة
+            # الحركة بنوع التحويل جاهزاً (مفتاح الأفعال نفسه — كان مربعاً
+            # رابعاً في الشبكة يقرأ «—»).
+            a.tap('.mds-section-see-all:has-text("حوّل")', "«حوّل» في سطر «فلوسك»")
+            s2 = a.wait_sheet()
+            a.record("المالية", "«حوّل» ← ورقة الحركة (79أ)", f"ورقة «{s2['label'] if s2 else '—'}»", s2 and s2["label"] == "سجّل حركة")
+            a.close_by_scrim("إغلاق ورقة التحويل")
+            # مربع «لك» ينزل إلى قسم «مين عليه لك» بلا ورقة (المربع كله
+            # يُضغط — ف13: القسمان من مربعيهما).
+            a.tap('.mds-tile-grid .mds-tile:has(.mds-tile-header-label:text-is("لك"))', "مربع «لك» في الشبكة")
+            time.sleep(0.8)  # smooth scroll settles
+            list_in_view = page.evaluate(
+                "() => { const el = document.getElementById('finance-for-you');"
+                " if (!el) return false; const r = el.getBoundingClientRect();"
+                " return r.top >= 0 && r.top < window.innerHeight; }"
+            )
+            a.record("المالية", "مربع «لك» ← «مين عليه لك» (79أ)", f"القسم ظاهر ({list_in_view}) بلا ورقة", list_in_view and not a.sheet()["open"])
+            # صف المحفظة تحت الشبكة يفتح ورقة الصندوق (كان بلطة رابعة).
+            a.tap('.sim-funds-wallet .mds-object-row', "صف «المحفظة» تحت الشبكة")
+            s3 = a.wait_sheet()
+            a.record("المالية", "صف «المحفظة» ← ورقة الصندوق (79أ)", f"ورقة «{s3['label'] if s3 else '—'}»", s3 and s3["label"] == "المحفظة")
+            a.close_by_scrim("إغلاق ورقة المحفظة")
             a.tap('.mds-section:has-text("الحركات") .mds-section-see-all', "«الكل» في «الحركات»")
             a.record("المالية", "ترويسة «الحركات»", f"الشاشة {a.body()}", a.body() == "movements")
             a.tap('[aria-label="رجوع إلى المالية"]', "رجوع إلى المالية")
@@ -626,7 +648,7 @@ def main():
                      mv_hits >= 1)
             page.keyboard.press("Enter")
             time.sleep(0.4)
-            a.tap('.mds-context-bar-back', "طي الحقل (اعتماد البحث)")
+            a.tap('.mds-context-bar-cancel', "طي الحقل (اعتماد البحث)")
             time.sleep(0.6)
             # MovementRow/TransferRow الحقيقية (MB5): كل صف يحمل mds-object-row
             # — القرار 75(أ.4): الصفوف أبناء سطح القائمة مباشرة (density=list
@@ -884,8 +906,13 @@ def main():
               " return { titles: t.length, name }; })()"
             )
             a.record("التوصيل", "ملف السائق (O-04)",
-                     f"الشاشة {a.body()} · رأس كيان ({entity_header['present']}، علامته {entity_header['mark64']}) · خطوطه وأسعارته وتقييماته · PageHeader عناوينه {no_pageheader_dup['titles']}",
-                     a.body() == "driverFile" and a.has("خطوطه الثابتة") and a.has("أسعاره") and a.has("التقييمات")
+                     f"الشاشة {a.body()} · رأس كيان ({entity_header['present']}، علامته {entity_header['mark64']}) · سيارته ووثائقه وأين ومتى وأسعاره وتقييماته · PageHeader عناوينه {no_pageheader_dup['titles']}",
+                     # O-04 (12a6f830) ف14: قسم «خطوطه الثابتة» المنفصل
+                     # حُذف بقرار، وأقسام الصفحة: السيارة والوثائق ومتى
+                     # وأين والأسعار (صفوف ObjectRow) والتقييمات — الرحلة
+                     # تفحص الأربعة الجديدة بلا إرخاء (لا تنتظر القديم).
+                     a.body() == "driverFile" and a.has("السيارة") and a.has("الوثائق")
+                     and a.has("متى وأين") and a.has("الأسعار") and a.has("التقييمات")
                      and entity_header["present"] and entity_header["mark64"] and no_pageheader_dup["titles"] == 0)
             # «احجز توصيلاً» يفتح نموذج الحجز (O-05) — قياس موضع الشريط
             # أولًا: عيب #38 (useVisualViewport) قد يثبّت الشريط خارج
@@ -1279,7 +1306,7 @@ def main():
                      mk_hits >= 1)
             page.keyboard.press("Enter")
             time.sleep(0.4)
-            a.tap('.mds-context-bar-back', "طي الحقل (اعتماد البحث)")
+            a.tap('.mds-context-bar-cancel', "طي الحقل (اعتماد البحث)")
             time.sleep(0.8)
             cells = a.count(".sim-market-grid2 .mds-listing-card")
             a.record("السوق", "البحث المعتمد «طحين» يفلتر الشبكة",
@@ -1467,7 +1494,14 @@ def main():
             a.record("الطلبات", "نتائج حية بالمستلم «سلمى» في اللوحة (21.1)",
                      f"{dord_hits} نتيجة (فتحها يفتح الحجز)",
                      dord_hits >= 1)
-            a.tap('.sim-barsearch-results .mds-object-row >> nth=0', "أول نتيجة (فتح الحجز نفسه)")
+            # 79ج: النتائج داخل mds-context-bar-below (fixed) —
+            # انتظار اكتمال fade ظهورها (duration-sm) ثم لمسة إحداثية
+            # مباشرة على مركز الصف الأول (اللمس الحقيقي).
+            time.sleep(0.5)
+            row = page.locator('.mds-context-bar-below .sim-barsearch-results .mds-object-row').first
+            row.wait_for(state='visible', timeout=6000)
+            bb = row.bounding_box()
+            a.tap_xy(bb['x'] + bb['width'] / 2, bb['y'] + bb['height'] / 2, "أول نتيجة (فتح الحجز نفسه)")
             time.sleep(0.9)
             a.record("الطلبات", "فتح النتيجة يفتح الحجز نفسه",
                      f"الشاشة {a.body()}",
@@ -1481,7 +1515,7 @@ def main():
             a.fill('.mds-context-bar-input', "20931")
             page.keyboard.press("Enter")
             time.sleep(0.4)
-            a.tap('.mds-context-bar-back', "طي الحقل (اعتماد البحث)")
+            a.tap('.mds-context-bar-cancel', "طي الحقل (اعتماد البحث)")
             time.sleep(0.6)
             a.record("الطلبات", "البحث المعتمد «20931» يفلتر القائمة",
                      f"سطر البحث المعتمد ({a.count('.mds-context-bar-applied')}) ورقم الحجز في القائمة ({a.has('20931')})",
@@ -1512,7 +1546,7 @@ def main():
             a.record("الطلبات", "«امسح الكل» تفرغ القائمة",
                      f"بقي {a.count('.mds-context-bar-recent-row')}",
                      a.count(".mds-context-bar-recent-row") == 0)
-            a.tap('.mds-context-bar-back', "طي الحقل")
+            a.tap('.mds-context-bar-cancel', "طي الحقل")
             time.sleep(0.4)
             # المجموعة 4 (0.10.0) — G-08 من طرف السائق: البند في ⋯ يفتح
             # الورقة نفسها، والاقتراح يسجَّل باسمه (دور الجلسة) فيرى
@@ -1552,14 +1586,17 @@ def main():
             time.sleep(0.7)
             a.tap('.mds-tab-bar button:has-text("ملفي")', "تبويب «ملفي» (شاشات 1.3)")
             time.sleep(0.6)
-            a.tap('button:has-text("اعرض كل الأسعار وعدّلها")', "«اعرض كل الأسعار وعدّلها» (D-14)")
+            # 151 (75و): «أسعاري» صارت صف ObjectRow في مجموعة «عملي» — الرحلة تضغط الصف نفسه.
+            a.tap('[data-sim-screen] .mds-object-row:has-text("أسعاري")', "صف «أسعاري» (D-14)")
             time.sleep(0.8)
             a.record("S-سائق", "D-14 أسعاري", f"الشاشة {a.body()} · كتاب الأسعار",
                      a.body() == "driverPrices" and a.has("داخل"))
             a.shot("driver-prices")
             a.tap('button[aria-label*="رجوع"]', "رجوع من أسعاري")
             time.sleep(0.6)
-            a.tap('button:has-text("أضف خطًا")', "«أضف خطًا» (D-15)")
+            # 151 (75و): زر «أضف خطًا» حُذف — صف «خطوطي الثابتة» في
+            # مجموعة «عملي» يفتح الورقة نفسها (D-15).
+            a.tap('[data-sim-screen] .mds-object-row:has-text("خطوطي الثابتة")', "صف «خطوطي الثابتة» (D-15)")
             time.sleep(0.8)
             s = a.wait_sheet()
             a.record("S-سائق", "D-15 خط ثابت (ورقة كاملة)",
@@ -1765,7 +1802,7 @@ def main():
             a.fill('.mds-context-bar-input', "سائد")
             page.keyboard.press("Enter")
             time.sleep(0.4)
-            a.tap('.mds-context-bar-back', "طي الحقل (اعتماد البحث)")
+            a.tap('.mds-context-bar-cancel', "طي الحقل (اعتماد البحث)")
             time.sleep(0.6)
             a.record("A-05", "البحث المعتمد بالاسم يفلتر الدليل",
                      f"سائد وحده في القائمة ({a.has('سائد الحوراني')}) والسطر المعتمد ظاهر",
@@ -1812,7 +1849,7 @@ def main():
             a.fill('.mds-context-bar-input', "99999")
             time.sleep(0.6)
             a.record("A-01", "بلا نتائج", f"«لا نتائج لـ…» ({a.has('لا نتائج لـ')})", a.has("لا نتائج لـ"))
-            a.tap('.mds-context-bar-back', "طي الحقل الفارغ")
+            a.tap('.mds-context-bar-cancel', "طي الحقل الفارغ")
             time.sleep(0.4)
 
             # ── S-مراجع (خطة 1.5): شاشات الإدارة — من مهام A-01 ──────────
@@ -2410,9 +2447,14 @@ def main():
             a.shot("guest-directory")
             a.tap('.mds-driver-card:has-text("عمر الزعبي")', "بطاقة عمر الزعبي (V-02)")
             time.sleep(0.8)
-            v02 = a.has("احجز توصيلاً") and a.has("سجّل الدخول لترى الرقم")
+            # 79و (12a6f830): صفحة الزائر بلا هاتف خاماً ولا رابط رقم —
+            # «سجّل الدخول لترى الرقم» زال معه، والصفحة تعرض «احجز توصيلاً»
+            # وحده (بوابة الدخول V-03). الرحلة تفحص العقد الجديد بلا
+            # إرخاء: الزر حاضر، ورقم عمر الخام (0784409127) غير موجود
+            # نصاً في الصفحة كلها.
+            v02 = a.has("احجز توصيلاً") and not a.has("0784409127")
             a.record("V-02", "ملف السائق للزائر",
-                     f"الرقم لا يُرسل — رابط «سجّل الدخول لترى الرقم» وزر «احجز توصيلاً» ({v02})",
+                     f"الرقم لا يُرسل ولا يظهر خاماً — زر «احجز توصيلاً» وحده ({v02})",
                      v02)
             a.tap('button:has-text("احجز توصيلاً")', "«احجز توصيلاً» (V-03)")
             time.sleep(0.8)

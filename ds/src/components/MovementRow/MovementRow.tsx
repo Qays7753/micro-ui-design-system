@@ -10,12 +10,21 @@
  * - The end column: Money md with the sign from the direction («+» /
  *   «−» U+2212), ALWAYS text-primary (ق2 — an outgoing amount is not
  *   red, BRIEF 8).
- * - Draft: the «مسودة» waiting StatusBadge in place of the time (ق3: no
+ * - القرار 78(د) (19/12/2026، بعد مراجعة 0.17.5 على هاتف المالك):
+ *   the row reads the DATE ALONE — «صف الحركة يعرض التاريخ وحده،
+ *   والوقت يظهر في تفاصيل الحركة عند فتحها». The slot under the
+ *   amount is the host's single line: the host passes the DATE there
+ *   («الخميس 24/12»); the time lives in the movement's DETAILS (the
+ *   host's sheet), never in the row. No option was needed — `time`
+ *   already carries any host text — but the empty slot now renders
+ *   NOTHING (no bare span when there is no line to read).
+ * - Draft: the «مسودة» waiting StatusBadge in place of the date (ق3: no
  *   badge on a normal saved row).
  * - Hidden amounts (§2.1 item 6): «•••• د» with NO sign — the sign rides
  *   on Money, which drops it when hidden.
  * - Screen reader: «خارج، أبو محمد (بقالة النور)، درج الكاش، سالب 3
- *   دنانير، 10:42 صباحاً» — the direction word first (§2.1 item 7).
+ *   دنانير، 10:42 صباحاً» — the direction word first (§2.1 item 7);
+ *   78د: the tail reads whatever the host passes (the DATE).
  * - Loading: the Skeleton row in the row's own shape (§0.2 item 1).
  */
 import { t } from '../../i18n/ar';
@@ -93,6 +102,10 @@ export function MovementRow({
     isPressed ? 'mds-object-row--pressed' : '',
     disabled ? 'mds-object-row--disabled' : '',
     'mds-movement-row--' + direction,
+    /* القرار 75(أ): the mark lead rides its own class so the list
+       divider's lead (44 + gap) can follow it in CSS; the bare icon
+       lead is the default. */
+    mark !== undefined ? 'mds-movement-row--with-mark' : '',
     className,
   ]
     .filter(Boolean)
@@ -118,6 +131,8 @@ export function MovementRow({
       disabled={disabled}
       aria-label={ariaLabel}
       data-ds-check="movement-row"
+      /* القرار 75(أ): the list-row marker for the Surface list hairline. */
+      data-ds-row=""
       {...pressProps}
       {...rowMotionAttrs({ id, landed, presence })}
       onAnimationEnd={rowMotionAnimationEnd(onPresenceEnd)}
@@ -145,16 +160,23 @@ export function MovementRow({
         <span className="mds-object-row-value mds-type-amount-row">
           <Money value={value} flow={direction} />
         </span>
-        <span className="mds-object-row-time mds-type-caption">
-          {/* R3 (check 21): the row's time digits isolated LTR («11:05 ص»). */}
-          {draft ? (
-            <StatusBadge tone="waiting" label={t('state.draft')} />
-          ) : typeof (trailing ?? time) === 'string' ? (
-            IsolatedText({ text: (trailing ?? time) as string })
-          ) : (
-            (trailing ?? time)
-          )}
-        </span>
+        {/* القرار 78(د): the row's single tail line — the host passes the
+            DATE (the time lives in the movement's details); the slot
+            renders ONLY when it has a line to read (the draft badge, the
+            date, or a trailing node) — a saved row with no tail leaves
+            no empty span (the end column closes at the amount). */}
+        {draft || typeof (trailing ?? time) === 'string' || (trailing ?? time) ? (
+          <span className="mds-object-row-time mds-type-caption">
+            {/* R3 (check 21): the date digits isolated LTR («24/12»). */}
+            {draft ? (
+              <StatusBadge tone="waiting" label={t('state.draft')} />
+            ) : typeof (trailing ?? time) === 'string' ? (
+              IsolatedText({ text: (trailing ?? time) as string })
+            ) : (
+              (trailing ?? time)
+            )}
+          </span>
+        ) : null}
       </span>
     </button>
   );

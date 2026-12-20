@@ -8,6 +8,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { App } from '../../App';
 import { SimProvider } from '../../state/store';
+import { DATA_VERSION } from '../../state/storage';
 
 afterEach(cleanup);
 beforeEach(() => window.localStorage.clear());
@@ -43,7 +44,7 @@ describe('S-مراجع — الشاشات المشتركة (خطة 1.4)', () => 
       await press(bookBtn);
       // V-03 فُتحت — «أنشئ حسابًا» يفتح G-01.
       await press(screen.getByText(/أنشئ حسابًا/));
-      expect(screen.getByText('كيف تريد استعمال Micro؟')).toBeTruthy();
+      expect(screen.getByText('كيف تريد استعمال مايكرو؟')).toBeTruthy();
       expect(screen.getByText('يمكنك تغيير هذا الاختيار لاحقاً من الإعدادات.')).toBeTruthy();
       // «متابعة» موجود قبل الاختيار (ومعطّل حتى يُختار — مواصفة G-01).
       expect(screen.getAllByRole('button', { name: 'متابعة' }).length).toBeGreaterThanOrEqual(1);
@@ -84,7 +85,7 @@ describe('S-مراجع — الشاشات المشتركة (خطة 1.4)', () => 
       await new Promise((r) => setTimeout(r, 60));
     });
     await press(screen.getByText('عمر الزعبي'));
-    await press(screen.getByText('احجز عمر الزعبي'));
+    await press(screen.getByText('احجز'));
     const type = (label: RegExp, value: string) => {
       const field = screen.getByLabelText(label) as HTMLInputElement;
       fireEvent.change(field, { target: { value } });
@@ -99,12 +100,12 @@ describe('S-مراجع — الشاشات المشتركة (خطة 1.4)', () => 
     await press(screen.getByRole('button', { name: 'التالي' }));
     await press(screen.getByRole('button', { name: 'أرسل الطلب' }));
     // G-02 أول مرة: النص والقرار داخل O-07 قبل الإرسال.
-    expect(screen.getByText(/Micro وسيط يوصل/)).toBeTruthy();
+    expect(screen.getByText(/مايكرو وسيط يوصل/)).toBeTruthy();
     await press(screen.getByText('أوافق وأتابع'));
     // وافق ثم أرسل (زر O-07 هو الثاني) — والنص لا يتكرر.
     const sendButtons = screen.getAllByRole('button', { name: 'أرسل الطلب' });
     await press(sendButtons[sendButtons.length - 1]!);
-    expect(screen.queryByText(/Micro وسيط يوصل/)).toBeNull();
+    expect(screen.queryByText(/مايكرو وسيط يوصل/)).toBeNull();
   });
 
   test('G-05: من لوحة الحساب إلى «جرّب الإشعار» بإشعار حقيقي يصل المركز', async () => {
@@ -127,7 +128,7 @@ describe('S-مراجع — الشاشات المشتركة (خطة 1.4)', () => 
 
   test('G-06/G-07: البلاغ يسجل لدى الإدارة — وبلا اتصال يفشل ويبقى بأعد المحاولة', async () => {
     // حقن حالة محفوظة فيها الانقطال (نفس شكل التخزين الحقيقي).
-    window.localStorage.setItem('micro-sim:v2', JSON.stringify({ version: 2, state: { toggles: { offline: true } } }));
+    window.localStorage.setItem(`micro-sim:v${DATA_VERSION}`, JSON.stringify({ version: DATA_VERSION, state: { toggles: { offline: true } } }));
     render(
       <SimProvider>
         <App />

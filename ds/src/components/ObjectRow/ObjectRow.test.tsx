@@ -330,3 +330,44 @@ describe('ObjectRow highlight (القرار 21، DIAGNOSIS #51)', () => {
     expect(plain.container.querySelector('.mds-object-row-value')?.className).not.toContain('--hl');
   });
 });
+
+describe('144 (مراجعة الهاتف): the end column\'s explicit floor — the value\'s line never clipped by the 50% cap', () => {
+  it('the end rule carries min-inline-size: min-content (an explicit floor the cap cannot clamp)', () => {
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    // at 320@200% the 50% cap clamped the column's own automatic minimum
+    // («+145.750 د», 163px nowrap, sat in a 111px slot and 3px escaped the
+    // viewport's origin edge — no scroll could reach it in RTL). The
+    // explicit min-content floor restores the rule's own words («the
+    // VALUE's own line is the floor»); the cap stays for the pathological
+    // long trailing line (its min-content stays small).
+    expect(css).toMatch(/\.mds-object-row-end\s*\{[^}]*min-inline-size:\s*min-content/s);
+    expect(css).toMatch(/\.mds-object-row-end\s*\{[^}]*max-inline-size:\s*50%/s);
+  });
+});
+
+describe('R2-C5 = R4-30 (العين الجديدة): الصف غير القابل للفتح بلا هيئة ضغط — الشكل يعد بالسلوك', () => {
+  it('the press face EXCLUDES the passive row: :active/[data-pressed]/--pressed all skip :not(--passive)', () => {
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    // The component already emitted mds-object-row--passive for rows with
+    // no onPress (a div, no pressProps, no arrow by construction), but the
+    // :active rule still painted the pressed surface on a dead row — the
+    // driver record measured identical-looking rows where only «لدى
+    // الإدارة» opens. The rule now skips the passive row entirely.
+    expect(css).toMatch(
+      /\.mds-object-row:not\(\.mds-object-row--passive\):active,\s*\n\.mds-object-row:not\(\.mds-object-row--passive\)\[data-pressed\],/s,
+    );
+    expect(css).toMatch(/\.mds-object-row:not\(\.mds-object-row--passive\)\.mds-object-row--pressed\s*\{/s);
+    expect(css).not.toMatch(/^\.mds-object-row:active,/m);
+  });
+
+  it('the passive row carries the passive class on a div — the interactive twin is a button', () => {
+    const passive = render(<ObjectRow label="الحجز 20931" caption="بانتظار السائق" />);
+    const passiveRow = passive.container.querySelector('.mds-object-row') as HTMLElement;
+    expect(passiveRow.className).toContain('mds-object-row--passive');
+    expect(passiveRow.tagName).toBe('DIV');
+    const live = render(<ObjectRow label="الحجز 20925" caption="لدى الإدارة" onPress={() => {}} />);
+    const liveRow = live.container.querySelector('.mds-object-row') as HTMLElement;
+    expect(liveRow.className).not.toContain('mds-object-row--passive');
+    expect(liveRow.tagName).toBe('BUTTON');
+  });
+});

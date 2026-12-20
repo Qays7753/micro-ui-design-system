@@ -2505,6 +2505,71 @@ button.sim-later--tap {
   background-color: var(--mds-color-surface-pressed);
 }
 
+/* ── 79و/§4: صفحة السائق O-04 ─────────────────────────────── */
+
+/* ف16: نجمة واحدة في رأس الكيان — RatingIcon Fill 16 بلون
+   text-primary، بلا خمس نجوم مرسومة. */
+.sim-driverfile-star {
+  display: inline-flex;
+  color: var(--mds-color-text-primary);
+}
+
+/* §4 «الحقائق»: ثلاث خلايا متساوية بلا فواصل عمودية — الاسم
+   caption فوق القيمة body-strong (لا number-lg: حقائق لا أرصدة).
+   خط 200%: الخلايا تصير ثلاثة صفوف P5 (flex-wrap). */
+.sim-driverfile-facts {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.sim-driverfile-fact {
+  flex: 1 1 0;
+  min-width: 40%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-4);
+  padding: var(--mds-space-12);
+  text-align: center;
+}
+
+.sim-driverfile-fact-label {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-driverfile-fact-value {
+  font-family: var(--mds-type-body-strong-font);
+  font-size: var(--mds-type-body-strong-size);
+  line-height: var(--mds-type-body-strong-line);
+  font-weight: var(--mds-type-body-strong-weight);
+  color: var(--mds-color-text-primary);
+}
+
+/* §4: السطر الشارح تحت صندوق الأسعار — caption ثانوي. */
+.sim-driverfile-prices-note {
+  margin: 0;
+  margin-block-start: var(--mds-space-8);
+  padding-inline: var(--mds-layout-screen-margin-phone);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+/* §4 «الوثائق»: علامة الموافقة EntityApproved 20 بلون brand-text
+   حين تُوثّق، وساعة حين تنتظر. */
+.sim-driverfile-doc {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  color: var(--mds-color-brand-text);
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+}
+
 /* ── 79 (MICRO-POLISH-R2 §6): جدول «اسأل» ومسودته ───────────── */
 
 /* ف8: الجدول بلا صندوق — الرأس caption ثانوي، والصفوف بحشوة space.8

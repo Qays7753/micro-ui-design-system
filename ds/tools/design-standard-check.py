@@ -229,10 +229,12 @@ SIM_JOURNEYS = {
     "driver": {
         "driverBooking": ('.mds-tab-bar button:has-text("عملي")',
                           '[data-sim-screen] .mds-order-row'),
-        # S-سائق (خطة 1.3): أسعاري وعدّل معلوماتي من «ملفي»، والإشعارات
-        # من صفّها في اللوحة (G-05 — خطة 1.4).
+        # S-سائق (خطة 1.3، والقرار 75 و): أسعاري صارت صفًّا في مجموعة
+        # «عملي» (الأزرار داخل المحتوى صارت صفوفًا تفتح) وعدّل معلوماتي
+        # زر تحت «معلوماتي»، والإشعارات من صفّها في اللوحة (G-05 —
+        # خطة 1.4).
         "driverPrices": ('.mds-tab-bar button:has-text("ملفي")',
-                         'button:has-text("اعرض كل الأسعار وعدّلها")'),
+                         '[data-sim-screen] .mds-object-row:has-text("أسعاري")'),
         "driverEdit": ('.mds-tab-bar button:has-text("ملفي")',
                        'button:has-text("عدّل معلوماتي")'),
         "notificationsSetup": ('button[aria-label="القائمة"]',
@@ -347,6 +349,11 @@ PART13_COVERAGE = [
     (44, "صفوف الفلاتر لا تتمرر أفقياً وكل خلية ظاهرة كاملة", "here", "P4.1 (الملحق ب)"),
     (45, "صف أدوات واحد فوق المحتوى، والمبدّل للعروض وحدها، والزائر في GuestShell استثناء بالاسم (ب4)", "here", "P4، وب4 (الملحق ب)"),
     (46, "كل خلية قائمة: haspopup، وفتح فلترها وحده، وإغلاق صادق، وخياراتها ≤ 15", "here", "P4.1 (الملحق ب)"),
+    # 47 «أعمدة الشبكات» محجوز لفحص جولة الهاتف (البند 136/137) — الفحصان
+    # الجديدان من القرار 75 يَليانه: 48 (أسطح متتالية بصف واحد — ط.1) و
+    # 49 (قراءة معروضة مرتين — C1). إعادة الترقيم تكسر سجل أدلة 47 فلم
+    # تُمسّ.
+    (48, "سطحان متتاليان أو أكثر كل منهما فيه صف واحد من المكوّن نفسه (OrderRow/BalanceRow/MovementRow/ObjectRow): فشل", "here", "ط.1، وP1، والقرار 75"),
 ]
 
 
@@ -558,13 +565,18 @@ PROBE_JS = r"""
   // القرار 71 (استثناء بسطر L6 وحده): سطر «طلبات اليوم» يُحسب وحدة
   // إشارة واحدة بمواضع التراكوتا الثلاثة (النقطة، وكلمة «اليوم»،
   // والمجموع). العلامة ثابتة يضعها مكوّنه أو المحاكاة على جذره:
-  // data-ds-signal-line="l6-today" — ولا تُكرَّم إلا على ObjectRow،
-  // فأي صف آخر بمواضع متعددة يبقى يُحسبها كلها ويفشل.
-  const L6_TODAY = '.mds-object-row[data-ds-signal-line="l6-today"]';
+  // data-ds-signal-line="l6-today" — ولا تُكرَّم إلا على موضعيها
+  // المعلنين (ObjectRow سطر L6 الأصلي، ورأس قسم اليوم المدموج بعد
+  // القرار 75(د): النقطة والكلمة والمجموع انتقلت إلى الرأس)، فأي صف
+  // آخر بمواضع متعددة يبقى يُحسبها كلها ويفشل.
+  const L6_TODAY = '.mds-object-row[data-ds-signal-line="l6-today"], .sim-ord-day-head[data-ds-signal-line="l6-today"]';
   // K2.4 (القرار 17): صف اقتراحات «اسأل مايكرو» موضع إشارة واحداً —
   // الأزرار الثلاثة/الأربعة كلها brand-signal-tint كقناة واحدة تحت
   // آخر جواب، لا أربعة مواضع (نمط تجميع الرسوم وعلامة الفراغ نفسه).
-  const ASK_SUGGESTIONS = '.mds-ask-suggestions';
+  // القرار 75(ز1): مركز الاقتراحات الثاني فوق مربع الكتابة في المنطقة
+  // العائمة (المحادثة الفارغة) — القناة نفسها بقلمها نفسه، فالتجميع
+  // نفسه: حتى 4 أزرار tint موضع واحد.
+  const ASK_SUGGESTIONS = '.mds-ask-suggestions, .mds-ask-panel-suggestions';
   const UNIT_GROUP = CHART_ROOTS + ', .mds-empty-state-mark, ' + L6_TODAY + ', ' + ASK_SUGGESTIONS;
 
   const out = {};
@@ -636,6 +648,60 @@ PROBE_JS = r"""
         if (gap > 0 && gap < minGap) out.closeSurfaces.push(desc(a) + ' ↔ ' + desc(b) + ' (' + gap.toFixed(1) + 'px)');
       }
     }
+  }
+
+  // ── الفحص 48 (ط.1 من POLISH-1.0 — القرار 75): سطحان متتاليان أو
+  // أكثر، كل منهما فيه صف واحد من المكوّن نفسه (OrderRow أو
+  // BalanceRow أو MovementRow أو ObjectRow): فشل — P1: الصفوف من نوع
+  // واحد تُقرأ بالتتابع فتُجمع داخل سطح واحد لكل مجموعة. «المتتالية»:
+  // سطحان مفردان أشقاء في الحاوية نفسها بلا سطح غير مفرد ولا رأس
+  // قسم بينهما (رأس القسم يفصل المجموعات — المسافة وحدها لا تفصل).
+  out.singleRowSurfaces = [];
+  {
+    const ROW_SELS = '.mds-order-row, .mds-balance-row, .mds-movement-row, .mds-object-row';
+    const rowHost = (r) => r.closest('.mds-surface');
+    const flat = [...scope.querySelectorAll('.mds-surface')].filter(vis)
+      .filter((s, i, arr) => arr.indexOf(s) === i);
+    const singlesOf = (s) => [...s.querySelectorAll(ROW_SELS)].filter(vis);
+    let run = [];
+    const flush = () => {
+      if (run.length >= 2) {
+        out.singleRowSurfaces.push(
+          'أسطح متتالية (' + run.length + ') صفٌّ واحد في كل منها: '
+          + run.map((s) => { const r = singlesOf(s)[0]; return desc(s) + ' [' + (r ? (r.textContent || '').trim().slice(0, 18) : '') + ']'; }).join(' ثم '));
+      }
+      run = [];
+    };
+    for (const s of flat) {
+      // السطح المفرد: صف تشغيلي واحد يستضيفه السطح نفسه (لا صف داخل
+      // سطح ابن — ذلك تركيب أعمق لا يُحسب)، والصف بلا أشقاء من فئات
+      // الصفوف في السطح نفسه.
+      const rows = singlesOf(s);
+      let isSingle = false;
+      if (rows.length === 1) {
+        const r = rows[0];
+        if (rowHost(r) === s) {
+          const sibs = [...s.children].filter((c) => c.contains(r) || r.contains(c) || c.querySelector(ROW_SELS));
+          isSingle = sibs.filter((c) => c !== r && c.querySelector && c.querySelector(ROW_SELS) === r).length > 0
+            || s.children.length === 1;
+        }
+      }
+      if (isSingle) {
+        const prev = run[run.length - 1];
+        if (prev && prev.parentElement === s.parentElement
+            && [...prev.parentElement.children].indexOf(prev) === [...prev.parentElement.children].indexOf(s) - 1) {
+          run.push(s);
+        } else if (prev && prev.parentElement === s.parentElement) {
+          run.push(s);
+        } else {
+          flush();
+          run = [s];
+        }
+      } else {
+        flush();
+      }
+    }
+    flush();
   }
 
   // ── الفحص 7: مسافة بين متتاليين أكبر من الحد ────────────────────────
@@ -1274,10 +1340,29 @@ PROBE_JS = r"""
 
   // ── الفحص 44 (الملحق ب، P4/P4.1): صفوف الفلاتر لا تتمرر أفقياً،
   // وكل خلية ظاهرة كاملة على 360 و320.
+  // استثناء واحد (القرار 75و): شريط الاختصارات layout="links" — روابط
+  // بلا حالة لا تحمل نتيجة يجب أن تُرى، فالتمرير مباح له وحده، لكن
+  // بطرف ظاهر مقيس: طرف الرقاقة التالية ≥ layout.scroll-peek-min عند
+  // حافة الشريط، وإلا فشل. صفوف الفلاتر ذات الحالة تبقى ملتفة (65).
   out.filterRowProblems = [];
   for (const row of scope.querySelectorAll('.mds-filter-chips, .mds-filter-cells')) {
     if (!vis(row)) continue;
     const over = row.scrollWidth - row.clientWidth;
+    const links = row.classList.contains('mds-filter-chips--links');
+    if (over > 1 && links) {
+      const r = row.getBoundingClientRect();
+      const chips = [...row.querySelectorAll('.mds-filter-chip')].filter(vis);
+      const peek = chips.some((c) => {
+        const ri = c.getBoundingClientRect();
+        const cutLeft = ri.left < r.left - 1 && (ri.right - r.left) >= T.scrollPeekMin;
+        const cutRight = (r.right - ri.left) >= T.scrollPeekMin && ri.right > r.right + 1;
+        return cutLeft || cutRight;
+      });
+      if (!peek) {
+        out.filterRowProblems.push(desc(row) + ' شريط الاختصارات يتمرر بلا طرف ظاهر للرقاقة التالية (75و: scroll-peek-min)');
+      }
+      continue;
+    }
     if (over > 1) {
       out.filterRowProblems.push(desc(row) + ' يتمرر أفقياً (' + over + 'px) — لا صف فلاتر يتمرر (P4)');
       continue;
@@ -1291,6 +1376,83 @@ PROBE_JS = r"""
       }
     }
   }
+
+  // ── الفحص 47 (مراجعة الهاتف، البند 136): أعمدة الشبكات مقابل
+  // مواصفتها. شبكة الأقسام (rows=2): الحالة المستقرة صفان × ceil(n/2)
+  // (2.1.2: صفّان من 4) والانهيار إلى عمودين فقط حين لا يتسع أعرض
+  // اسم مختصر فعلاً بسطرين في بلاطة الصف أو حين يكسر العمود أرضية
+  // اللمس — والقياس حي من الصفحة نفسها (الحاوية والخط وعرض الأسماء)
+  // فيعمل في الكتالوج والشاشات وشواهد الإثبات سواء. شبكة العمليات
+  // (rows=1): كل المرئي في صف واحد أو انهيار 2×2 — لا بينية (3.3).
+  out.gridColumns = [];
+  scope.querySelectorAll('[data-ds-check="quick-actions"]').forEach((grid, gi) => {
+    const track = grid.querySelector('.mds-quick-actions-grid-track');
+    if (!track) return;
+    const tiles = [...grid.querySelectorAll('.mds-quick-actions-tile')];
+    if (tiles.length <= 2) return; // بلا انهيار أصلاً
+    const container = (track.parentElement && track.parentElement.clientWidth) || track.clientWidth;
+    const xs = [...new Set(tiles.map((t) => Math.round(t.getBoundingClientRect().x)))].length;
+    if (!grid.classList.contains('mds-quick-actions-grid--rows-2')) {
+      if (xs !== tiles.length && xs !== 2) {
+        out.gridColumns.push('شبكة العمليات ' + (gi + 1) + ': ' + xs
+          + ' أعمدة لـ' + tiles.length + ' بلاطات — إما صف واحد وإما انهيار 2×2 (3.3)');
+      }
+      return;
+    }
+    // عقد rows=2 كما في المكوّن نفسه: العرض والخط والفجوة والحشوة
+    // والأرضية من الصفحة، وأعرض اسم بلا لفّ باستنساخ nowrap.
+    const GAP = 8, PAD = 4, TOUCH = 48;
+    const labelEl = grid.querySelector('.mds-quick-actions-tile-label');
+    const font = parseFloat(getComputedStyle(labelEl || track).fontSize) || 14;
+    const perRow = Math.max(1, Math.ceil(tiles.length / 2));
+    const colW = (container - (perRow - 1) * GAP) / perRow;
+    let widest = 0;
+    tiles.forEach((t2) => {
+      const l = t2.querySelector('.mds-quick-actions-tile-label');
+      if (!l || !l.parentElement) return;
+      const c2 = l.cloneNode(true);
+      const cs2 = c2.style;
+      cs2.position = 'absolute'; cs2.visibility = 'hidden';
+      cs2.whiteSpace = 'nowrap'; cs2.width = 'auto'; cs2.maxWidth = 'none';
+      cs2.overflow = 'visible';
+      l.parentElement.appendChild(c2);
+      const w = c2.getBoundingClientRect().width;
+      c2.remove();
+      if (w > widest) widest = w;
+    });
+    let expected = perRow;
+    if (colW < TOUCH) expected = 2;
+    else if (widest > 2 * (colW - 2 * PAD)) expected = 2;
+    if (out.qaObserved === undefined) out.qaObserved = xs;
+    if (xs !== expected) {
+      out.gridColumns.push('شبكة الأقسام (rows=2، حاوية ' + container + 'px، خط '
+        + Math.round(font * 10) / 10 + 'px): ' + xs + ' أعمدة مرسومة والمواصفة (2.1.2) تقول '
+        + expected + (expected !== 2 ? ' (صفان من ' + perRow + ')' : ' (الاسم لا يتسع بسطرين)'));
+    }
+  });
+  // شبكة بطاقات السوق (2.1.1): عمودان، وعمود واحد فقط حين تعجز الشبكة
+  // عن عمودين (حد أدنى 6em+24 للبطاقة — قرار auto-fill) فتصير البطاقة
+  // بعرض المحتوى. القرار 72أ (17/12/2026): بطاقة الشبكة تبقى عمودية
+  // عند أي خط — القلب الأفقي نمط القوائم خارج الشبكة وحدها (opt-in
+  // عبر الصنف mds-listing-card--flip) فوجوده داخل شبكة السوق خطأ.
+  scope.querySelectorAll('.sim-market-grid2').forEach((grid, gi) => {
+    const cards = [...grid.children];
+    if (cards.length === 0) return;
+    const flipped = cards.filter((c) => c.classList.contains('mds-listing-card--flip')).length;
+    if (flipped > 0) {
+      out.gridColumns.push('شبكة بطاقات السوق ' + (gi + 1) + ': ' + flipped
+        + ' بطاقة تحمل صنف القلب الأفقي (flip) داخل الشبكة — القرار 72أ: بطاقة الشبكة عمودية دائماً');
+    }
+    const xs = [...new Set(cards.map((c) => Math.round(c.getBoundingClientRect().x)))].length;
+    // R2 §2 (خط 200%): «البطاقة تبقى عمودية في عمودين (القرار 72)» —
+    // عمودان دائماً أيّاً كان الخط؛ الالتقاء القديم بعمود واحد عند
+    // 6em+24 (auto-fill) سقط بقرار R2 §2 الأحدث.
+    const expected = 2;
+    if (xs !== expected) {
+      out.gridColumns.push('شبكة بطاقات السوق ' + (gi + 1) + ': ' + xs
+        + ' أعمدة وR2 §2 يقول عمودين (البطاقة عمودية في عمودين عند أي خط — القرار 72 + R2 §2)');
+    }
+  });
 
   // ── الفحص 45 الجزء الثابت (الملحق ب، P4): صف أدوات واحد فوق المحتوى،
   // وعدد أجزاء المبدّل من 2 إلى quality.max-segments. مبدّل الزائر في
@@ -1606,6 +1768,10 @@ def record_page_findings(gate, data, engine, scope, tokens):
     # الملحق ب: صفوف الفلاتر بلا تمرير — في الحدائق أيضاً
     record(gate, 44, engine, scope, data.get("filterRowProblems", []),
            "صفوف الفلاتر كلها ظاهرة بلا تمرير")
+    # مراجعة الهاتف (البند 136): أعمدة الشبكات مقابل المواصفة — صفحة
+    # (يعمل في الشواهد والحدائق أيضاً فُُثبت بـ--prove)
+    record(gate, 47, engine, scope, data.get("gridColumns", []),
+           "أعمدة الشبكات مطابقة لمواصفتها")
 
 
 def record_findings(gate, data, engine, scope, tokens, screen_keys=None, sim_role=None, idata=None):
@@ -1633,11 +1799,21 @@ def record_findings(gate, data, engine, scope, tokens, screen_keys=None, sim_rol
     # الفحص 4 — سطحان متجاوران
     record(gate, 4, engine, scope, data.get("closeSurfaces", []))
 
+    # الفحص 48 (ط.1/القرار 75): أسطح متتالية صف واحد في كل منها
+    record(gate, 48, engine, scope, data.get("singleRowSurfaces", []),
+           "لا أسطح متتالية بصف واحد (P1)")
+
+
+
     # الفحص 5 — Surface داخل Surface وبطاقة داخل بطاقة
     record(gate, 5, engine, scope, data.get("nestedSurfaces", []) + data.get("nestedCards", []))
 
     # الفحص 6 — صف خارج Surface
     record(gate, 6, engine, scope, data.get("orphanRows", []))
+
+    # الفحص 47 (مراجعة الهاتف): أعمدة الشبكات مقابل المواصفة على الشاشة
+    record(gate, 47, engine, scope, data.get("gridColumns", []),
+           "أعمدة الشبكات مطابقة لمواصفتها")
 
     # الفحص 7 — مسافة أكبر من الحد
     record(gate, 7, engine, scope, data.get("bigGaps", []))
@@ -1914,16 +2090,31 @@ def wait_screen(page, key, ms=6000):
     return False
 
 
+def sim_data_version():
+    """إصدار بيانات المحاكاة (مفتاح التخزين micro-sim:vN) — يُقرأ من مصدر
+    المحاكاة نفسه (DATA_VERSION في storage.ts) فلا تنكسر كتابة خط 200%
+    عند قفز الإصدار (قفزت من 2 إلى 3 بالقرار 75ج: ثلاثة صناديق)."""
+    try:
+        src = ROOT / "ds" / "sim" / "src" / "state" / "storage.ts"
+        m = re.search(r"DATA_VERSION\s*=\s*(\d+)", src.read_text(encoding="utf-8"))
+        if m:
+            return int(m.group(1))
+    except Exception:
+        pass
+    return 2  # آخر إصدار معروف (السلوك القديم) إن غاب المصدر
+
+
 def enter_role(page, role, font=100):
     page.evaluate("() => window.localStorage.clear()")
     if font == 200:
         page.evaluate(
-            """(font) => { const key = 'micro-sim:v2';
+            """(args) => { const key = args.key;
                  const raw = localStorage.getItem(key);
-                 let env = { version: 2, state: {} };
+                 let env = { version: args.version, state: {} };
                  try { env = JSON.parse(raw) || env; } catch { }
-                 env.state = { ...env.state, identity: { ...(env.state?.identity ?? {}), fontScale: font } };
-                 localStorage.setItem(key, JSON.stringify(env)); }""", font)
+                 env.state = { ...env.state, identity: { ...(env.state?.identity ?? {}), fontScale: 200 } };
+                 localStorage.setItem(key, JSON.stringify(env)); }""",
+            {"key": f"micro-sim:v{sim_data_version()}", "version": sim_data_version()})
     page.reload(wait_until="load")
     page.wait_for_selector("[data-sim-role-screen]", timeout=15000)
     page.wait_for_timeout(600)
@@ -1958,6 +2149,23 @@ def hard_reset(page, role, font):
         " for (const r of regs) await r.unregister();"
         " const keys = await caches.keys(); for (const k of keys) await caches.delete(k); } catch {} }")
     enter_role(page, role, font)
+
+
+def enter_role_any_font(page, role, font):
+    """مراجعة الهاتف (الجزء 4): دخول الدور بأي خط نظام (115 و130
+    وغيرهما) — يكتب fontScale في هوية التخزين قبل الدخول كما يفعل
+    enter_role لخط 200 وحده، ثم يسلك المسار نفسه (إعادة التحميل
+    تحمل الهوية المكتوبة فخط الجذر يركبها)."""
+    page.evaluate("() => window.localStorage.clear()")
+    page.evaluate(
+        """(args) => { const key = args.key;
+             let env = { version: args.version, state: {} };
+             try { env = JSON.parse(localStorage.getItem(key)) || env; } catch { }
+             env.state = { ...env.state, identity: { ...(env.state?.identity ?? {}), fontScale: args.font } };
+             localStorage.setItem(key, JSON.stringify(env)); }""",
+        {"key": f"micro-sim:v{sim_data_version()}", "version": sim_data_version(), "font": font})
+    enter_role(page, role, 100)  # فرع 100 لا يكتب شيئاً في التخزين
+    # فيبقى المكتوب أعلاه هو خط الجلسة
 
 
 def run_sim(gate, page, tokens, classes, args, engine):
@@ -2046,6 +2254,38 @@ def run_sim(gate, page, tokens, classes, args, engine):
                     else:
                         gate.ok(f"13.walk/{engine}@{role}",
                                 f"{len(screens)} شاشة، كلها وصلتها الجولة (خط {font}%)")
+                # ── مراجعة الهاتف (الجزء 4): الرحلة المثبتة للفحص 47 —
+                # أعمدة شبكتَي السوق على هاتفي المالك الحقيقيين (390
+                # iPhone 13 و384 Galaxy S25) بخطي 100% و130% حيث كانت كل
+                # الفحوص خضراء وخطأ عين المالك حياً (البند 136). الفحص
+                # نفسه (47) يعمل في كل جولة فوق ذلك — هذه تثبيتات على
+                # الظروف التي فاتت الجولات.
+                for (pin_w, pin_h, pin_name) in ((390, 844, "v390"), (384, 832, "v384")):
+                    # صفحة جديدة من السياق نفسه (لمس وDSF على مستوى السياق)
+                    # — run_sim يستلم page لا session فتُفحص العروض الأوسع
+                    # من صفحات السياق ذاته.
+                    pin_page = page.context.new_page()
+                    pin_page.set_viewport_size({"width": pin_w, "height": pin_h})
+                    pin_page.goto(url, wait_until="load")
+                    pin_page.evaluate(
+                        "async () => { try { const regs = await navigator.serviceWorker.getRegistrations();"
+                        " for (const r of await regs) await r.unregister();"
+                        " const keys = await caches.keys(); for (const k of keys) await caches.delete(k); } catch {} }")
+                    for pin_font in (100, 130):
+                        enter_role_any_font(pin_page, "owner", pin_font)
+                        _goto_screen(pin_page, "owner", "market")
+                        pin_pargs = probe_args(
+                            tokens, classes, sim=True, guest=False, no_invite=False,
+                            expected_tabs=None, sub_screen=False,
+                            scope_selector=".sim-screen-layer:not(.sim-screen-layer--leaving) main, [data-sim-screen]",
+                        )
+                        pin_data = pin_page.evaluate(PROBE_JS, pin_pargs)
+                        pin_ok_detail = (f"هاتف المالك {pin_name} خط {pin_font}%: "
+                                         + (f"الأقسام {pin_data.get('qaObserved', '?')} أعمدة"
+                                            if pin_data.get("qaObserved") is not None else ""))
+                        record(gate, 47, engine, f"pin-{pin_name}-f{pin_font}",
+                               pin_data.get("gridColumns", []), pin_ok_detail)
+                    pin_page.close()
         finally:
             server.stop()
     finally:
