@@ -77,6 +77,14 @@
      اختياراً واحداً فورياً (2.2.5) ولا ورقة فلتر: مخالفة قائمة */
   .bad-sheet-2 { position: fixed; inset: 0; background: #fff; z-index: 55; padding: 16px; }
   .bad-sheet-2 .mds-object-row { height: 56px; display: flex; align-items: center; }
+  /* الفحص 50 (R2 §1 + ف9) — أساس الشبكة نفسه، والانحراف في مركّبها:
+     الخصائص منطقية (ف9) والقيما الواحدة خارجية تُركت 8 (البلاطة
+     الثالثة) ودرز داخلي نُفّخ إلى 28 (سفلية الأولى) */
+  .mds-tile-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 16px; }
+  .mds-tile { background: #fff; border-radius: 8px; min-height: 84px; display: flex; align-items: center; justify-content: center; font-weight: 600; }
+  .tile-outer-start-end { border-start-end-radius: 28px; }
+  .tile-outer-end { border-end-end-radius: 28px; }
+  .bad-inner-28 { border-start-start-radius: 28px; border-end-end-radius: 28px; }
 </style>
 </head>
 <body>
@@ -302,6 +310,16 @@
           <div class="mds-quick-actions-tile" style="display:flex;flex-direction:column;align-items:center;gap:8px;min-height:96px;padding:12px 4px;background:#fff;border:1px solid #C9D2D6;border-radius:12px"><span class="mds-quick-actions-tile-label" style="font-size:14px">كل الأقسام</span></div>
         </div>
       </div>
+    </div>
+
+    <!-- الفحص 50 (R2 §1 + ف9) — شبكة مكسورة: الثالثة بلا زاويتها
+         الخارجية (8 بدل 28)، والأولى درزها الداخلي السفلي 28 (الدرز
+         الداخلي لا يكون 28 أبداً) -->
+    <div class="mds-tile-grid">
+      <div class="mds-tile bad-inner-28">درج الكاش</div>
+      <div class="mds-tile tile-outer-start-end">الحساب</div>
+      <div class="mds-tile">لك</div>
+      <div class="mds-tile tile-outer-end">عليك</div>
     </div>
   </main>
 </body>
