@@ -478,7 +478,6 @@ export type SimAction =
   | { type: 'market/unsave'; id: string }
   | { type: 'market/seen'; id: string }
   | { type: 'market/setMyArea'; city: string; area?: string | null }
-  | { type: 'market/supplierTab'; tab: MarketSupplierTab }
   | { type: 'market/vendorSet'; patch: Partial<MarketVendorProfile> }
   | { type: 'market/vendorVerify'; docKind: 'registry' | 'license' }
   | { type: 'market/quickUpdate'; id: string; patch: { price?: number; minOrderQty?: number; multiple?: number; availability?: MarketAvailability; tierPrices?: Readonly<Record<number, number>> } }
@@ -531,9 +530,6 @@ export interface MarketFilters {
 
 /** مصدر شاشة النتائج (M-04 — الجدول). */
 export type MarketResultsScope = 'latest' | 'all' | 'search' | 'supplier';
-
-/** تبويبات إعلاناتي الخمسة (S-01). */
-export type MarketSupplierTab = 'all' | 'published' | 'needsAction' | 'inReview' | 'drafts' | 'paused';
 
 /** بيانات المورد (S-03) — تظهر على كل الإعلانات. */
 export interface MarketVendorProfile {
@@ -601,7 +597,6 @@ export interface MarketState {
   seenIds: string[];
   /** منطقتي (3.8) — تُعرف من محافظة الحساب. */
   myArea: { city: string | null; area: string | null };
-  supplierTab: MarketSupplierTab;
   vendor: MarketVendorProfile;
   editor: ListingDraft | null;
   editorStep: 1 | 2 | 3 | 'preview';

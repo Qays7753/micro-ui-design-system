@@ -2452,12 +2452,13 @@ def _goto_screen(page, role, screen):
         return wait_screen(page, screen)
     if screen == "listingEditor":
         # المورد وحده: «أضف إعلاناً» من إعلاناتي يفتح المحرر (عمق S-05) —
-        # زر المكتبة usePress فلمسة حقيقية (لا click صناعي).
+        # زر المكتبة usePress فلمسة حقيقية (لا click صناعي). §5
+        # (MICRO-POLISH-R2): زر أيقونة في الشريط باسمه لقارئ الشاشة.
         if not _goto_screen(page, role, "myListings"):
             return False
         page.wait_for_timeout(600)
-        tap(page, '[data-sim-screen] button:has-text("أضف إعلاناً")',
-            "زر «أضف إعلاناً»")
+        tap(page, '[data-sim-screen] button[aria-label="أضف إعلاناً"]',
+            "زر «أضف إعلاناً» (أيقونة الشريط — §5)")
         page.wait_for_timeout(900)
         return wait_screen(page, screen)
 

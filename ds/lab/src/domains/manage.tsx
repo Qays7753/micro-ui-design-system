@@ -98,6 +98,33 @@ function OrderRowGarden() {
           />
         </Surface>
       </div>
+      {/* MARKET R2 §5 («إعلاناتي» المجمّعة): the grouped-list row — the
+          badge INLINE at the price line's start, the 56 thumbnail with
+          radius.entity-44, the reason clamped at two, and the action
+          line INSIDE the text column (button at start, «⋯» at end). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">سوق R2 §5 — صف إعلاناتي المجمّع</span>
+        <Surface>
+          <OrderRow
+            label="أكواب ورقية 7 أونصة — رول 1000 كوب"
+            caption={['11.500 د']}
+            statusInline
+            labelLines={2}
+            status={{ label: 'مرفوض', tone: 'problem' }}
+            meta={['الصور من كتالوج المصنع لا من المنتج المجهز']}
+            action={{ label: 'عدّل وأعد الإرسال', onPress: () => setDone((d) => [...d, 'أكواب']) }}
+            more={{ label: 'خيارات أخرى', onPress: () => setDone((d) => [...d, 'خيارات أكواب']) }}
+          />
+          <OrderRow
+            label="كراتين شحن مضلعة 40×30 سم — كرتون خمس طبقات"
+            caption={['من 0.450 د']}
+            statusInline
+            labelLines={2}
+            status={{ label: 'منشور', tone: 'done' }}
+            meta={['320 مشاهدة\u00A0·\u00A014 تواصل']}
+            more={{ label: 'خيارات أخرى', onPress: () => setDone((d) => [...d, 'خيارات كراتين']) }}
+          />
+        </Surface>
+      </div>
       {done.length ? <div className="lab-row lab-row--full"><span className="lab-label">{done.join(' ، ')}</span></div> : null}
     </div>
   );

@@ -324,3 +324,120 @@ describe('OrderRow market هـ.4 options — عنوان بسطرين وشارة 
     expect(row.querySelector('.mds-order-row-first')?.querySelector('.mds-status-badge')).toBeTruthy();
   });
 });
+
+describe('OrderRow market R2 §5 — صف «إعلاناتي» المجمّعة: الشارة داخل سطر السعر', () => {
+  it('statusInline: الشارة (والثانية) أول سطر السعر لا بجوار الاسم ولا في النهاية — وسطر السعر بخط label', () => {
+    const { container } = render(
+      <OrderRow
+        label="أكواب ورقية 7 أونصة — رول 1000 كوب"
+        caption={['11.500 د']}
+        statusInline
+        labelLines={2}
+        status={{ label: 'مرفوض', tone: 'problem' }}
+        extraStatus={{ label: 'تعديل قيد المراجعة', tone: 'info' }}
+      />,
+    );
+    const row = container.querySelector('.mds-order-row') as HTMLElement;
+    expect(row.className).toContain('mds-order-row--status-inline');
+    // الشارة داخل سطر السعر (caption) — لا بجوار الاسم ولا في نهاية الصف.
+    const caption = row.querySelector('.mds-order-row-caption') as HTMLElement;
+    expect(caption.querySelectorAll('.mds-status-badge').length).toBe(2);
+    expect(row.querySelector('.mds-order-row-first')?.querySelector('.mds-status-badge')).toBeNull();
+    expect(row.querySelector('.mds-order-row-end')).toBeNull();
+    // سطر السعر بخط label (§5: «السعر type.label») لا caption.
+    expect(caption.className).toContain('mds-type-label');
+    expect(caption.className).not.toContain('mds-type-caption');
+    // «·» بعد الشارة قبل السعر — فاصل واحد بين الشارة والسعر.
+    expect(caption.textContent).toContain('·');
+    expect(caption.textContent).toContain('11.500 د');
+  });
+
+  it('statusInline: سطر الفعل داخل عمود النص — الزر أولاً و«⋯» في نهاية السطر نفسه', () => {
+    const { container } = render(
+      <OrderRow
+        label="أكواب ورقية"
+        caption={['11.500 د']}
+        statusInline
+        status={{ label: 'مرفوض', tone: 'problem' }}
+        meta={['الصور من كتالوج المصنع لا من المنتج المجهز']}
+        action={{ label: 'عدّل وأعد الإرسال', onPress: () => {} }}
+        more={{ label: 'خيارات أخرى', onPress: () => {} }}
+      />,
+    );
+    const row = container.querySelector('.mds-order-row') as HTMLElement;
+    // الفعل داخل عمود النص (آخر عنصر فيه) لا شارداً بعد العمود.
+    const text = row.querySelector('.mds-order-row-text') as HTMLElement;
+    const wrap = row.querySelector('.mds-order-row-action-wrap') as HTMLElement;
+    expect(wrap).toBeTruthy();
+    expect(text.contains(wrap)).toBe(true);
+    // «⋯» في نهاية السطر (margin-inline-start: auto يدفعها للنهاية).
+    const more = wrap.querySelector('.mds-order-row-more') as HTMLElement;
+    const action = wrap.querySelector('.mds-order-row-action') as HTMLElement;
+    expect(more).toBeTruthy();
+    expect(action).toBeTruthy();
+    // الزر قبل «⋯» في ترتيب القراءة.
+    const actionFirst = (action.compareDocumentPosition(more) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+    expect(actionFirst).toBe(true);
+    const css = readFileSync(join(__dirname, 'OrderRow.css'), 'utf8');
+    expect(css).toMatch(/\.mds-order-row--status-inline \.mds-order-row-more\s*\{[^}]*margin-inline-start:\s*auto/s);
+  });
+
+  it('statusInline: الصورة المصغرة 56 بradius.entity-44 — والفاصل يبدأ بعدها (78ج)', () => {
+    const { container } = render(
+      <OrderRow
+        label="أكواب ورقية"
+        caption={['11.500 د']}
+        statusInline
+        status={{ label: 'مرفوض', tone: 'problem' }}
+        leading={<span className="mds-entity-mark mds-entity-mark--lg" />}
+      />,
+    );
+    const row = container.querySelector('.mds-order-row') as HTMLElement;
+    expect(row.className).toContain('mds-order-row--cover');
+    const css = readFileSync(join(__dirname, 'OrderRow.css'), 'utf8');
+    // 56 (space-56) وradius.entity-44 — من الرموز وحدها.
+    expect(css).toMatch(
+      /\.mds-order-row--status-inline \.mds-order-row-leading \.mds-entity-mark\s*\{[^}]*inline-size:\s*var\(--mds-space-56\)/s,
+    );
+    expect(css).toMatch(
+      /\.mds-order-row--status-inline \.mds-order-row-leading \.mds-entity-mark\s*\{[^}]*border-radius:\s*var\(--mds-radius-entity-44\)/s,
+    );
+    // خط الفاصل يبدأ بعد الصورة المصغرة (56 + الفجوة) لا بعد 64.
+    expect(css).toMatch(
+      /\.mds-order-row--status-inline\.mds-order-row--cover\s*\{[^}]*--mds-row-divider-lead:\s*calc\(var\(--mds-space-56\) \+ var\(--mds-layout-row-gap\)\)/s,
+    );
+  });
+
+  it('statusInline: سطر السبب مقصوص سطرين حداً (§5 «حتى سطرين»)', () => {
+    const { container } = render(
+      <OrderRow
+        label="أكواب ورقية"
+        caption={['11.500 د']}
+        statusInline
+        status={{ label: 'مرفوض', tone: 'problem' }}
+        meta={['سبب طويل جداً يشرح بالتفصيل ما جرى في مراجعة الإعلان ويستمر']}
+      />,
+    );
+    const line = container.querySelector('.mds-order-row-meta-line') as HTMLElement;
+    expect(line).toBeTruthy();
+    const css = readFileSync(join(__dirname, 'OrderRow.css'), 'utf8');
+    expect(css).toMatch(
+      /\.mds-order-row--status-inline \.mds-order-row-meta-line\s*\{[^}]*-webkit-line-clamp:\s*2/s,
+    );
+  });
+
+  it('بلا statusInline: لا صنف الوضع ولا شارة في سطر السعر — الشكل كما كان', () => {
+    const { container } = render(
+      <OrderRow label="أ" caption={['ب']} status={{ label: 'مجدول', tone: 'neutral' }} action={{ label: 'فعل', onPress: () => {} }} />,
+    );
+    const row = container.querySelector('.mds-order-row') as HTMLElement;
+    expect(row.className).not.toContain('mds-order-row--status-inline');
+    const caption = row.querySelector('.mds-order-row-caption') as HTMLElement;
+    expect(caption.className).toContain('mds-type-caption');
+    expect(caption.querySelector('.mds-status-badge')).toBeNull();
+    // الفعل خارج عمود النص كما كان (شارداً بعد العمود).
+    const text = row.querySelector('.mds-order-row-text') as HTMLElement;
+    const wrap = row.querySelector('.mds-order-row-action-wrap') as HTMLElement;
+    expect(text.contains(wrap)).toBe(false);
+  });
+});

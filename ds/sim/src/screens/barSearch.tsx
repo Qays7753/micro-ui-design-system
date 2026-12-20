@@ -366,18 +366,24 @@ function driverLogItems(state: SimState): BarSearchItem[] {
  *  مصادرها هناك): (الدور، الشاشة) → العناصر. الشاشة الغائبة لا بحث في
  *  شريطها (K1.3). ملاحظة السوق: للمالك وحده (عمود المورد في 21.1 لا
  *  يذكر السوق)، والزائر استثناء القرار 40 أصلاً. */
-function myListingsItems(state: SimState): BarSearchItem[] {
+/** §5 (MICRO-POLISH-R2-1.0): مربع البحث في إعلاناتي يظهر عند أكثر من
+ * 30 إعلاناً فقط — «12 إعلاناً لا تحتاج فلتراً تحتاج ترتيباً»؛ المجموعات
+ * تكفي حتى 30. الحد في الرمز المصدري للرسم والمسبر. */
+export const MY_LISTINGS_SEARCH_MIN = 31;
+
+function myListingsItems(state: SimState): BarSearchItem[] | null {
   // إعلاناتي (21.1 عمود المورد): العنوان أو رقم الإعلان — إعلاناته
   // وحده. S-سوق: مصدرها إعلانات السوق الحية للمورد (aseel).
-  return state.market.listings
-    .filter((l) => l.supplierId === 'aseel')
-    .map((l) => ({
-      key: `mylisting:${l.id}`,
-      text: listingSearchText(l),
-      label: l.title,
-      caption: l.id,
-      open: { type: 'market/openListing', id: l.id } as SimAction,
-    }));
+  // §5: المربع فقط فوق حد الثلاثين — وإلا لا بحث في الشريط.
+  const mine = state.market.listings.filter((l) => l.supplierId === 'aseel');
+  if (mine.length < MY_LISTINGS_SEARCH_MIN) return null;
+  return mine.map((l) => ({
+    key: `mylisting:${l.id}`,
+    text: listingSearchText(l),
+    label: l.title,
+    caption: l.id,
+    open: { type: 'market/openListing', id: l.id } as SimAction,
+  }));
 }
 
 /* ── المراجع والإدارة (21.1): المراجعة والبلاغات والسائقون والتوصيل ── */
