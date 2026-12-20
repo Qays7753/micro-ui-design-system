@@ -49,6 +49,7 @@
 import { useState } from 'react';
 import { t, getMoneyTexts } from '../../i18n/ar';
 import { AmountVisibilityProvider } from '../../lib/amount-visibility';
+import { IsolatedText } from '../../lib/isolate';
 import { Money } from '../Money/index';
 import { formatMoney } from '../../lib/format-money';
 import { usePress } from '../../lib/use-press';
@@ -330,7 +331,12 @@ export function ListingCard({
                 <span className="mds-listing-card-meta mds-type-caption">
                   {lines.map((line, i) => (
                     <span className="mds-listing-card-meta-part" key={i}>
-                      {`${i > 0 ? '\u00A0·\u00A0' : ''}${line}`}
+                      {/* البند 163/فحص 21: التاريخ في سطر الميتا (نصاً خاماً
+                          مثل «· 08/12/2026») كان بلا عزل LTR — الأجزاء
+                          تمرّ بالعزل المشترك نفسه (bdi dir="ltr" على كل
+                          تشغيلة أرقام، R3)، والنص العربي يبقى خاماً. */}
+                      {`${i > 0 ? '\u00A0·\u00A0' : ''}`}
+                      {IsolatedText({ text: line })}
                     </span>
                   ))}
                 </span>

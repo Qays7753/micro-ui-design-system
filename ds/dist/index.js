@@ -16253,7 +16253,10 @@ function Sh({
                   f.unit ? /* @__PURE__ */ t("span", { className: "mds-listing-card-price-unit mds-type-caption", children: l("listing.perUnit", { unit: f.unit }) }) : null
                 ] }) }) : null,
                 /* @__PURE__ */ t("span", { className: "mds-listing-card-title", children: e }),
-                N?.length ? /* @__PURE__ */ t("span", { className: "mds-listing-card-meta mds-type-caption", children: N.map((he, q) => /* @__PURE__ */ t("span", { className: "mds-listing-card-meta-part", children: `${q > 0 ? " · " : ""}${he}` }, q)) }) : null,
+                N?.length ? /* @__PURE__ */ t("span", { className: "mds-listing-card-meta mds-type-caption", children: N.map((he, q) => /* @__PURE__ */ c("span", { className: "mds-listing-card-meta-part", children: [
+                  `${q > 0 ? " · " : ""}`,
+                  ue({ text: he })
+                ] }, q)) }) : null,
                 j && M ? (
                   /* «أزل» فعل البطاقة غير المتاحة في المحفوظة (concept
                      §13.1) — تحت السطرين، والبطاقة تبقى قابلة للفتح
