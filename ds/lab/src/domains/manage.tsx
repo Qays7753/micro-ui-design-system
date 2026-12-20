@@ -55,7 +55,7 @@ function OrderRowGarden() {
         <Surface>
           <OrderRow
             label="أبو محمد"
-            caption={['منذ يومين · طقم صلاة']}
+            caption={['منذ يومين · طقم صلاة']}
             status={{ label: 'متأخر', tone: 'waiting' }}
             action={{ label: 'تم التسليم', onPress: () => setDone((d) => [...d, 'أبو محمد']) }}
           />
@@ -377,7 +377,7 @@ function ManageFinanceCompose() {
         <BalanceRow label="مؤسسة الخطيب" caption="التزام مورد" amount={40} ageDays={2} />
       </Surface>
       <Surface label="الحركات">
-        <LedgerRow label="بيع أو طلب" caption={['سلمى · نقد']} amount={{ value: 25, direction: 'in' }} />
+        <LedgerRow label="بيع أو طلب" caption={['سلمى · نقد']} amount={{ value: 25, direction: 'in' }} />
         <LedgerRow label="إيجار" caption={['حساب']} amount={{ value: 150, direction: 'out' }} />
       </Surface>
       <Statement
@@ -440,7 +440,7 @@ function ManageFinanceCompose() {
           first surface on ONE start line). */}
       <Section label="العودة بعد الانقطاع">
         <ReviewCard
-            label="أبو محمد · طقم صلاة"
+            label="أبو محمد · طقم صلاة"
             caption="مراجعة حالة الطلب"
             amount={{ value: 18 }}
             choices={[

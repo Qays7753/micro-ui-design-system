@@ -1971,6 +1971,7 @@ def record_findings(gate, data, engine, scope, tokens, screen_keys=None, sim_rol
 
 
 
+
     # الفحص 5 — Surface داخل Surface وبطاقة داخل بطاقة
     record(gate, 5, engine, scope, data.get("nestedSurfaces", []) + data.get("nestedCards", []))
 
@@ -2136,9 +2137,24 @@ def run_lab(gate, page, url_fn, tokens, classes, args, engine, fixture=False):
             url = url_fn(view, width)
             page.goto(url, wait_until="load")
             wait_lab_ready(page)
+            # استرجاع التمرير: إعادة تحميل الرابط نفسه تعيد المتصفح إلى
+            # موضع الجولة السابقة (منتصف الصفحة)، وحينها يفوت المكوّن
+            # إعادة ضمان إطلالة ف20 على الأشرطة خارج الشاشة (مراقبات
+            # القياس لا تصلها والصفحة مثبتة هناك) — القراءة القانونية
+            # من الأعلى كما يفتح المستخدم الصفحة، والضمان يعمل وقت
+            # التحميل في التطبيق الحقيقي دائماً.
+            page.evaluate("() => { window.scrollTo(0, 0); }")
             page.evaluate("() => { document.documentElement.style.fontSize = '100%'; }")
             if font == 200:
                 page.evaluate("() => { document.documentElement.style.fontSize = '200%'; }")
+            # مهلة استقرار بعد كبر الخط: عقود الحافة والتوقف في المكوّنات
+            # (إطلالة ف20 بجولات الدلتا والتوقف ف38) تُضمنها مراقبات
+            # القياس داخل المكوّن وهي تعمل إطاراً غير متزامن بعد تغيّر
+            # المقاس — فالقياس بعد الاستقرار لا في عابرة التخطيط الأولى
+            # (دقة قياس لا إرخاء قاعدة). 1500ms لأن سلسلة رصد ويبكِت
+            # (مراقبة → إطار → React → إعادة قياس) أبطأ من كروميوم
+            # ولوحت عابراتها على خط 200% في فحص 13.44.
+            page.wait_for_timeout(1500)
             scope_name = f"{view}-{width}-f{font}"
             if fixture:
                 _run_fixture_pass(gate, page, tokens, classes, engine, scope_name, tablet)
