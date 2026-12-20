@@ -353,6 +353,9 @@ export const arDomains = {
   'listing.priceOnRequest': { kind: 'help', text: 'السعر عند التواصل' },
   'listing.staleHint': { kind: 'help', text: 'قد لا يكون محدّثاً' },
   'listing.noLonger': { kind: 'help', text: 'لم يعد متاحاً' },
+  /* R2 §2 («غير متاح»): كلمة السعر في البطاقة غير المتاحة — بلون ثانوي
+   * بلا خط السعر العريض، مثل «السعر عند التواصل» لا «—». */
+  'listing.unavailablePrice': { kind: 'help', text: 'غير متاح' },
   'listing.remove': { kind: 'button', text: 'أزل' },
   'listing.saveOf': { kind: 'screen-reader', text: 'احفظ الإعلان، {name}' },
   'listing.verifiedWord': { kind: 'screen-reader', text: 'موثّق' },

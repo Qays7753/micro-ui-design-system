@@ -830,11 +830,11 @@ export function marketCardProps(
   const unavailable = l.availability === 'temporarilyUnavailable' || l.availability === 'busy';
   const props: ListingCardProps = {
     label: l.title,
-    /* 75هـ.2: الصورة 4:3 (كانت مربعة) — التشريح الثابت من الأعلى. */
-    aspect: '4:3',
+    /* R2 §2: الصورة 1:1 حتى الحواف — نمط السوق مربع دائماً في
+     * المكتبة (خيار aspect يبقى لعقد نمط الدفعة الثانية). */
     image: marketCoverUrl(l),
     icon: categoryIcon(l.category, 24),
-    supplier: marketSupplierById(l.supplierId)?.name,
+    /* R2 §2: اسم المورد في M-09 — لا في البطاقة. */
     onPress: opts.preview ? undefined : opts.onOpen,
     state: opts.preview ? 'preview' : unavailable ? 'unavailable' : 'idle',
   };
@@ -847,9 +847,11 @@ export function marketCardProps(
   if (price.byRequest) props.price = { byRequest: true };
   else props.price = { prefix: price.prefix, amount: price.amount, unit: unit || undefined };
   if (!unavailable) {
-    /* 75هـ.2: سطر المدينة وحده في سطر الميتا — «أقل طلب» انتقل إلى M-09
-     * مع صف الوقت (التشريح الثابت: صورة، عنوان، سعر، مورد·مدينة). */
-    props.lines = [`${l.area}، ${l.city}`];
+    /* R2 §2: سطر الميتا الواحد «{المدينة} · {منذ}» — المدينة وحدها
+     * (الحي في M-09 مع الموقع)، والوقت من بيانات الإعلان، والفاصل
+     * بفراغين غير قابلين للكسر (C2.4). «أقل طلب» انتقل إلى M-09
+     * مع صف الوقت (التشريح الثابت: صورة، سعر، عنوان، ميتا). */
+    props.lines = [l.city, l.postedAt];
   }
   /* 75هـ.2: الوسم الوظيفي وحده يبقى على الصورة (غير متوفر/مشغول/إعلانك)
    * — ووسما المعلومات (مستعمل وصنع في الأردن) في M-09 وحده. */

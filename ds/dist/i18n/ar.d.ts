@@ -5562,6 +5562,10 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "لم يعد متاحاً";
     };
+    'listing.unavailablePrice': {
+        readonly kind: "help";
+        readonly text: "غير متاح";
+    };
     'listing.remove': {
         readonly kind: "button";
         readonly text: "أزل";

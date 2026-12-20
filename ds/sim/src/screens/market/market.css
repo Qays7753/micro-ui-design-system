@@ -19,7 +19,10 @@
    الأفقي نمط القوائم خارج الشبكة وحدها ولا يُمرَّر هنا أبداً). */
 .sim-market-grid2 {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(6em + 24px)), 1fr));
+  /* R2 §2 (خط 200%): البطاقة تبقى عمودية في عمودين (القرار 72) —
+     عمودان دائماً على الهاتف أيّاً كان الخط (كان auto-fill بحد
+     6em+24 يطوي الشبكة إلى عمود واحد عند الخط الكبير). */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--mds-space-12);
 }
 

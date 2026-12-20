@@ -1444,13 +1444,13 @@ PROBE_JS = r"""
         + ' بطاقة تحمل صنف القلب الأفقي (flip) داخل الشبكة — القرار 72أ: بطاقة الشبكة عمودية دائماً');
     }
     const xs = [...new Set(cards.map((c) => Math.round(c.getBoundingClientRect().x)))].length;
-    const font = parseFloat(getComputedStyle(grid).fontSize) || 16;
-    const contentW = (grid.parentElement && grid.parentElement.clientWidth) || grid.clientWidth;
-    const expected = (contentW - 12) / 2 < 6 * font + 24 ? 1 : 2;
+    // R2 §2 (خط 200%): «البطاقة تبقى عمودية في عمودين (القرار 72)» —
+    // عمودان دائماً أيّاً كان الخط؛ الالتقاء القديم بعمود واحد عند
+    // 6em+24 (auto-fill) سقط بقرار R2 §2 الأحدث.
+    const expected = 2;
     if (xs !== expected) {
       out.gridColumns.push('شبكة بطاقات السوق ' + (gi + 1) + ': ' + xs
-        + ' أعمدة والمواصفة (2.1.1) تقول ' + expected
-        + (expected === 1 ? ' (بطاقة عمودية بعرض المحتوى — القرار 72أ)' : ' (عمودان)'));
+        + ' أعمدة وR2 §2 يقول عمودين (البطاقة عمودية في عمودين عند أي خط — القرار 72 + R2 §2)');
     }
   });
 
