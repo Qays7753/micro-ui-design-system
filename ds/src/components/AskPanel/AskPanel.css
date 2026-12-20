@@ -147,6 +147,12 @@
      fully visible ABOVE the zone, never hidden behind it — K2.3's
      bottom glue holds with the float. */
   padding-block-end: calc(var(--mds-ask-writing-size, 0px) + var(--mds-space-16));
+  /* 79/ف1 (MICRO-POLISH-R2-1.0): لا شريط تمرير ظاهر في أي عنصر يتمرر —
+     iOS Safari (16.4+, a target) ignores scrollbar-width, so the WebKit
+     rule below hides the bar there too; documented deviation like
+     FilterChips and TextField's ::selection (REPORT S4-3). */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
 }
 
 /* القرار 74 (د) — the turn rhythm, from the tokens: every question
@@ -368,6 +374,12 @@
      anyway (K2.5 growth is internal), so the value is a no-op there and
      prevents the grip where honored — TextArea's own ratified pattern. */
   resize: none;
+  /* 79/ف1 (MICRO-POLISH-R2-1.0): لا شريط تمرير ظاهر في أي عنصر يتمرر —
+     iOS Safari (16.4+, a target) ignores scrollbar-width, so the WebKit
+     rule below hides the bar there too; documented deviation like
+     FilterChips and TextField's ::selection (REPORT S4-3). */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
 }
 
 .mds-ask-panel-actions {
@@ -470,4 +482,12 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+.mds-ask-panel-conversation::-webkit-scrollbar {
+  display: none;
+}
+
+.mds-ask-panel-field::-webkit-scrollbar {
+  display: none;
 }
