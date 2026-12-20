@@ -309,6 +309,15 @@
   animation: mds-ask-panel-suggestions-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro) both;
 }
 
+/* 162 (ف38 — الحافة الظاهرة): الرقاقة الأولى تمتص سعة الإطلالة
+   في حشوتها الافتتاحية (نمط FilterChips peek-lead — بلا كتابة
+   scrollLeft يرتد إليها snap عند 0): الحشوة تجعل الرقاقة
+   الثانية مقطوعة ≥ scroll-peek-min عند كل مقاس بما فيه خط
+   200% (قيس: 23 من 24). */
+.mds-ask-suggestion:first-child {
+  padding-inline-start: calc(var(--mds-space-12) + var(--mds-layout-scroll-peek-min));
+}
+
 .mds-ask-suggestion:active {
   background-color: var(--mds-color-surface-pressed);
 }

@@ -34,7 +34,7 @@ import { t } from '../../i18n/ar';
 import { AskSymbolIcon, CalendarIcon, ChartIcon, CloseIcon, DebtIcon, FundCashIcon, HistoryIcon, NoteIcon, SendIcon, StopIcon } from '../../icons';
 import { motionReduced } from '../../motion/motion-level';
 import { useVisualViewport } from '../../lib/use-visual-viewport';
-import { getToken } from '../../tokens/tokens';
+import { getToken, tokens } from '../../tokens/tokens';
 import { AskContextChip } from '../AskContextChip/index';
 import { IconButton } from '../IconButton/index';
 import { InlineBanner } from '../InlineBanner/index';
@@ -73,6 +73,58 @@ export function AskPanel({
   ...rest
 }: AskPanelProps) {
   const [text, setText] = useState(value ?? '');
+  /* 162 (ف38 — الحافة الظاهرة): الإطلالة مضمونة بالقياس لا بالاسم
+   * — نفس آلة FilterChips (79/القسم 3): لو الرقاقة العابرة عند حافة
+   * الفيض تُظهر أقل من scroll-peek-min تُزحزح scrollLeft بقدرها
+   * (دلتا لا مطلق) — خط 200% يجعل الرقاقة الثانية 23 من 24 (كشفه
+   * فحص 13.38 محركًا). يُعاد الضمان عند كل تغيير اقتراحات ومقاس. */
+  const suggestionsRow = useRef<HTMLDivElement>(null);
+  const guaranteePeek = () => {
+    const row = suggestionsRow.current;
+    if (!row || row.scrollWidth <= row.clientWidth + 1) return;
+    const peek = tokens.layout['scroll-peek-min'];
+    const gap = tokens.layout['chip-gap'];
+    const r = row.getBoundingClientRect();
+    const rtl = getComputedStyle(row).direction === 'rtl';
+    const rects = [...row.querySelectorAll<HTMLElement>(':scope > .mds-ask-suggestion')]
+      .map((c) => c.getBoundingClientRect());
+    const cross = rects.filter((ri) => (rtl ? ri.left < r.left - 1 && ri.right > r.left
+                                           : ri.right > r.right + 1 && ri.left < r.right))[0];
+    /* نفس دلتا FilterChips (79/القسم 3): الحافة المحققة تُترك
+     * (visible ≥ peek) — وإلا يُزحزح الموضع الحالي بفارق صغير،
+     * وبلا رقاقة عابرة تُزحزح آخر الداخل بالقدر نفسه. */
+    if (cross) {
+      const visible = rtl ? cross.right - r.left : r.right - cross.left;
+      if (visible >= peek - 0.5) return;
+      const nudge = Math.ceil(peek - visible);
+      row.scrollLeft = row.scrollLeft + (rtl ? -nudge : nudge);
+    } else {
+      const inside = rects.filter((ri) => (rtl ? ri.left >= r.left && ri.right <= r.right
+                                               : ri.left >= r.left && ri.right <= r.right));
+      const last = inside[inside.length - 1];
+      const s = last ? (rtl ? last.left - r.left : r.right - last.right) : 0;
+      const nudge = Math.ceil(Math.min(peek + s, peek + gap));
+      row.scrollLeft = row.scrollLeft + (rtl ? -nudge : nudge);
+    }
+  };
+
+  useLayoutEffect(guaranteePeek, [suggestions]);
+  useEffect(() => {
+    /* 162: نفس مراقبة FilterChips — الصندوق وحده لا يتغير حين يكبر
+     * الخط (رقاقاته تتغير)، فالرقاقات نفسها تُراقَب، وخط 200% عبر
+     * مرآة المحاكاة يعيد الضمان بعد كل تغيير مقاس. */
+    const row = suggestionsRow.current;
+    if (!row || typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver(() => requestAnimationFrame(guaranteePeek));
+    ro.observe(row);
+    for (const chip of row.querySelectorAll(':scope > .mds-ask-suggestion')) {
+      ro.observe(chip);
+    }
+    const fonts = (document as Document & { fonts?: { ready: Promise<unknown> } }).fonts;
+    if (fonts) void fonts.ready.then(() => guaranteePeek());
+    return () => ro.disconnect();
+  }, []);
+
   const lastProp = useRef(value ?? '');
   const field = useRef<HTMLTextAreaElement>(null);
   /* Decision 74(هـ): the inline voice recording's flag — while the mic
@@ -400,7 +452,7 @@ export function AskPanel({
                40 (size.chip): خلفية surface-well، بلا إطار، وradius.full،
                وأيقونة 16 بلون text-secondary، ونص type.label بلون
                text-primary — لا تراكوتا (ف11). حتى 6 (§6). */
-            <div className="mds-ask-panel-suggestions" role="group" aria-label={t('ask.suggestions')}>
+            <div className="mds-ask-panel-suggestions" role="group" aria-label={t('ask.suggestions')} ref={suggestionsRow}>
               {suggestions.slice(0, 6).map((s) => {
                 const text = typeof s === 'string' ? s : s.text;
                 const icon =
