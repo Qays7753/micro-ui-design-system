@@ -16,12 +16,31 @@
  * - Screen reader (§7.5 item 7): «<label>، <value>» and the link reads
  *   «كيف حُسبت <label>».
  */
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { t } from '../../i18n/ar';
 import { Sheet } from '../Sheet/index';
 import { Surface } from '../Surface/index';
 import type { AskComputedResultProps } from './AskComputedResult.types';
 import './AskComputedResult.css';
+
+/* 167 (ف21 — عزل التواريخ في سطر السياق): caption نص عار يستقبل
+ * تواريخ من المضيف («من 23/11 إلى 29/11») — المضيف لا يستطيع حمل
+ * JSX في string، فالمكوّن نفسه يعزل مقاطع التاريخ/الوقت داخل
+ * bdi dir="ltr" (نفس قرار الفحص 21: أي تاريخ/وقت داخل عزل) — عزل
+ * بيانات أي مضيف مستقبلي، لا إصلاح عرض واحد. النص العربي حولها
+ * يبقى نصًّا واحدًا متصلًا. */
+const DATE_OR_TIME_RE = /(\d{1,2}\/\d{1,2}(?:\/\d{2,4})?|\d{1,2}:\d{2})/g;
+
+function isolateCaption(caption: string) {
+  const parts = caption.split(DATE_OR_TIME_RE);
+  return parts.map((part, i) =>
+    DATE_OR_TIME_RE.test(part) ? (
+      <bdi key={i} dir="ltr">{part}</bdi>
+    ) : (
+      <Fragment key={i}>{part}</Fragment>
+    ),
+  );
+}
 
 export function AskComputedResult({
   label,
@@ -56,7 +75,7 @@ export function AskComputedResult({
           {trailing ? ` ${trailing}` : ''}
         </bdi>
         {items.caption ? (
-          <p className="mds-ask-computed-context mds-type-caption">{items.caption}</p>
+          <p className="mds-ask-computed-context mds-type-caption">{isolateCaption(items.caption)}</p>
         ) : null}
         <button
           type="button"
@@ -70,7 +89,7 @@ export function AskComputedResult({
       {open ? (
         <Sheet label={t('ask.numberSource')} onDismiss={() => setOpen(false)}>
           <div className="mds-sheet-body">
-            <span className="mds-ask-computed-way mds-type-caption">{items.caption}</span>
+            <span className="mds-ask-computed-way mds-type-caption">{isolateCaption(items.caption)}</span>
             <Surface>{items.rows}</Surface>
           </div>
         </Sheet>

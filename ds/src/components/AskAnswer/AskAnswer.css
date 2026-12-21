@@ -124,6 +124,11 @@
 /* 79د (ف11: لا تراكوتا): الرقاقة المحايدة — نفس عقد AskPanel:
    surface-well بلا إطار، radius.full، size.chip 40، type.label. */
 .mds-ask-suggestion {
+  /* 167 (ف38): سقف الرقاقة (23.20 — الرمز نفسه في FilterChips
+     وAskPanel بعد 162): رقاقة طويلة تدفع قطع التالية تحت
+     scroll-peek-min (قيس: قطع 15 من 24) — السقف يضمن القطع ≥ الحد
+     على أي عرض وأي خط، والنص يُبتر داخل السقف (أدناه). */
+  max-width: var(--mds-size-chip-max-width);
   flex: none;
   display: inline-flex;
   align-items: center;
@@ -141,6 +146,12 @@
   font-weight: var(--mds-type-label-weight);
   color: var(--mds-color-text-primary);
   -webkit-tap-highlight-color: transparent;
+}
+
+.mds-ask-suggestion > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .mds-ask-suggestion:active,

@@ -50,7 +50,11 @@ describe('AskComputedResult (BATCH2-SPECS §7.5)', () => {
     );
     press(screen.getByRole('button', { name: ar['sr.howCalculated'].text.replace('{label}', 'مبيعات الأسبوع') }));
     expect(screen.getByText(ar['ask.numberSource'].text)).not.toBeNull();
-    expect(screen.getAllByText(SOURCE.caption).length).toBeGreaterThan(0);
+    /* 167: caption صار معزول المقاطع (bdi للتواريخ) فالمطابقة
+       تقرأ نص سطر الطريقة كاملًا بدل getByText المجزأ. */
+    const ways = [...container.querySelectorAll('.mds-ask-computed-way')]
+      .map((el) => el.textContent);
+    expect(ways.some((w) => w === SOURCE.caption)).toBe(true);
     expect(container.querySelectorAll('.mds-movement-row').length).toBe(2);
   });
 
@@ -59,5 +63,41 @@ describe('AskComputedResult (BATCH2-SPECS §7.5)', () => {
     expect(container.querySelector('.mds-ask-computed-value.mds-type-number-lg')).not.toBeNull();
     expect(screen.getByText('1,280')).not.toBeNull();
     expect(container.querySelector('.mds-ask-computed-context')).not.toBeNull();
+  });
+});
+
+describe('AskComputedResult البند 167 (ف21 — عزل التاريخ في سطر السياق)', () => {
+  /* 167: سطر السياق caption نص عار — التاريخ «23/11» يبثوث في RTL
+   * بلا عزل فيفشل 13.21 في كتالوج المختبر (والمحاكاة تمرر النص
+   * نفسه). المكوّن يعزل مقاطع التاريخ تلقائيًا بbdi dir="ltr" —
+   * عزل بيانات أي مضيف مستقبلي لا إصلاح عرض واحد. */
+  it('ف21/167: التاريخ داخل caption يُعرض داخل bdi dir=ltr', () => {
+    const { container } = render(
+      <AskComputedResult
+        label="مبيعات الأسبوع"
+        value="1,280"
+        items={{ caption: 'مجموع حركات «داخل» من 23/11 إلى 29/11', rows: [] }}
+      />,
+    );
+    const ctx = container.querySelector('.mds-ask-computed-context');
+    expect(ctx).not.toBeNull();
+    const dates = ctx!.querySelectorAll('bdi[dir="ltr"]');
+    expect(dates.length).toBe(2);
+    expect(dates[0]!.textContent).toBe('23/11');
+    expect(dates[1]!.textContent).toBe('29/11');
+    /* النص العربي حول العزل يبقى كما هو */
+    expect(ctx!.textContent).toBe('مجموع حركات «داخل» من 23/11 إلى 29/11');
+  });
+
+  it('ف21/167: caption بلا تاريخ يبقى نصًّا واحدًا بلا bdi', () => {
+    const { container } = render(
+      <AskComputedResult
+        label="مبيعات الأسبوع"
+        value="1,280"
+        items={{ caption: 'مجموع حركات «داخل» هذا الشهر', rows: [] }}
+      />,
+    );
+    const ctx = container.querySelector('.mds-ask-computed-context');
+    expect(ctx!.querySelectorAll('bdi').length).toBe(0);
   });
 });

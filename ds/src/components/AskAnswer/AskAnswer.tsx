@@ -107,7 +107,7 @@ export function AskAnswer({
                 className="mds-ask-suggestion"
                 onClick={() => onSuggestion?.(text)}
               >
-                {text}
+                <span className="mds-ask-suggestion-label">{text}</span>
               </button>
             );
           })}
