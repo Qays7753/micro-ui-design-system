@@ -97,7 +97,7 @@ export const SHEETS = {
   newOrder: 'طلب جديد',
   newDelivery: 'اطلب توصيلاً',
   newListing: 'أضف إعلاناً',
-  report: 'أبلغ عن العرض',
+  report: 'أبلغ عن الإعلان',
 } as const;
 
 /**

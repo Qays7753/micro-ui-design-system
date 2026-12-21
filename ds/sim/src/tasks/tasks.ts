@@ -212,7 +212,7 @@ export const TASKS: readonly TaskDef[] = [
     role: 'supplier',
     sentence: 'انشر عرض طحين بثلاث شرائح',
     startScreen: 'myListings',
-    steps: ['«عرض جديد»', '3 صور', 'الاسم والعبوة', '«شرائح» × 3', '«أرسل للمراجعة»'],
+    steps: ['«إعلان جديد»', '3 صور', 'الاسم والعبوة', '«شرائح» × 3', '«أرسل للمراجعة»'],
     expectedErrors: ['شريحة «فما فوق» قبل الأخيرة', 'إرسال بلا صورة'],
     condition: (s) =>
       s.listings.some(
@@ -225,7 +225,7 @@ export const TASKS: readonly TaskDef[] = [
     sentence: 'أبلغ عن عرض بسعر مضلل',
     startScreen: 'market',
     // عيب جولة التصليح 7و: «more» الإنجليزية حُذفت من سطر البلاغ.
-    steps: ['تفاصيل عرض ع6', '«أبلغ عن العرض»', 'السبب: «معلومات مضللة»', '«أرسل البلاغ»'],
+    steps: ['تفاصيل إعلان ع6', '«أبلغ عن الإعلان»', 'السبب: «معلومات مضللة»', '«أرسل البلاغ»'],
     condition: (s) => {
       const l = s.listings.find((x) => x.id === 'ع6');
       return (l?.reports?.length ?? 0) === 4 && l?.reports?.[l.reports.length - 1] === 'معلومات مضللة';

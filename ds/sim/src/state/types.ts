@@ -77,6 +77,27 @@ export type Screen =
   | 'quickProject' // مشروع جديد بسرعة (V-04 — مستخدم بلا مشروع)
   | 'drivers'; // السائقون (المراجع)
 
+/**
+ * قرار 21 (سوق v1 — الجزء 5): شاشات تصفح السوق التي يبقى فيها شريط
+ * التبويبات (هذه القاعدة في السوق تُقدَّم على قرار 30 في المعيار).
+ * M-09 (شريط التواصل مكانه) وS-01 وS-05 خارجها — ولا شريطان سفليان.
+ */
+export const MARKET_BROWSE_SCREENS: readonly Screen[] = [
+  'market', // M-01
+  'marketAllCats', // M-02
+  'marketCategory', // M-03
+  'marketResults', // M-04
+  'savedListings', // M-11
+];
+
+/** كل شاشات السوق (تصفح وقراءة ونشر) — لضغط تبويب السوق «من داخل السوق». */
+export const MARKET_SCREENS: readonly Screen[] = [
+  ...MARKET_BROWSE_SCREENS,
+  'marketListing', // M-09
+  'myListings', // S-01
+  'listingEditor', // S-05
+];
+
 /** HOW the current screen arrived (M5 ح08/ح10: forward أو تبويب). */
 export type NavKind = 'tab' | 'forward' | 'back';
 
@@ -180,6 +201,14 @@ export interface UiState {
    *  «البحث المعتمد يبقى حتى clear في سطره، أو مغادرة الشاشة». الشاشة
    *  تقرؤه وتفلتر قوائمها به، والشريط يعرضه في سطر «بحث: {النص}». */
   search: string;
+  /** قرار 21 (سوق v1): المربع الموسّع يخفي شريط التبويبات (البحث صفحة
+   *  فوق الشاشة — K1.3). يفتح بui/searchOpen ويطوى بui/searchClose،
+   *  وكل انتقال يطويه. */
+  searchOpen: boolean;
+  /** قرار 21 (سوق v1 — سلوك TabBar): آخر شاشة تصفح سوق (M-01..M-04
+   *  وM-11) كان فيها — يرجع إليها تبويب السوق من تبويب آخر، كما
+   *  تُركت بفلاترها وترتيبها وموضع تمريرها. */
+  lastMarketScreen: Screen | null;
   /** M11/ت17 — طلب Ask جارٍ: السؤال حتى يحسمه AskWatcher — يعبر إغلاق
    *  اللوحة فتُظهر AskButton أن التفكير ما زال جاريًا (ت17). */
   askPending: string | null;
@@ -458,6 +487,8 @@ export type SimAction =
   | { type: 'ui/back' }
   | { type: 'ui/searchApply'; query: string } // S3 (K1.3): البحث المعتمد في الشاشة الحالية
   | { type: 'ui/searchClear' }
+  | { type: 'ui/searchOpen' } // قرار 21: مربع البحث الموسّع يخفي شريط التبويبات
+  | { type: 'ui/searchClose' }
   | { type: 'ui/selectDate'; date: string | null }
   | { type: 'ui/ordersView'; view: 'list' | 'calendar' } // بند 1: طريقة عرض نفس الشاشة
   | { type: 'ui/askPrefill'; question: string | null } // §7.10: السؤال المعدّ من AskAboutThis
@@ -487,6 +518,7 @@ export type SimAction =
      وحفظ ومشاهدة (M-09/M-11)، وتنقل الشاشات، وإعلاناتي (S-01)،
      والمحرر (S-05/S-06)، والتواصل (M-09/M-13/M-15)، والبلاغ (M-14). ── */
   | { type: 'market/openHome' }
+  | { type: 'market/pressTab' } // قرار 21 (سوق v1): ضغط تبويب السوق — سلوكه كامل هنا
   | { type: 'market/openCategory'; categoryId: string }
   | { type: 'market/openResults'; scope: MarketResultsScope; supplierId?: string; title?: string; seed?: Partial<MarketFilters> }
   | { type: 'market/openListing'; id: string }

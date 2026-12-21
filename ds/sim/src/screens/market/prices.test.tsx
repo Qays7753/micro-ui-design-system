@@ -115,9 +115,11 @@ describe('R4-49 — أنبوب سعر السوق: الفلس لم يعد يصل 
     });
   });
 
-  test('R4-38: تبويبا المورد بلا سهم رجوع — وR4-51: عدّ المحفوظة صادق', async () => {
-    // المورد: إعلاناتي والمحفوظة تبويبان أصيلان في شريطه — البلاطة تبدّل
-    // التبويب فلا سهم «رجوع إلى السوق» في رأس الشاشة، وشريط التبويبات باقٍ.
+  test('قرار 21: S-01 فرعية بسهم رجوع بلا شريط — والمحفوظة تصفح بشريط — وR4-51: عدّ المحفوظة صادق', async () => {
+    // قرار 21 (سوق v1 — الجزء 5): «إعلاناتي» (S-01) شاشة فرعية برأسها
+    // بلا شريط تبويبات (لا شريطين سفليين معاً) — سهم الرجوع حيّ مهما كان
+    // طريق الوصول (البلاطة أو التبويب من شاشات التصفح)؛ و«المحفوظة»
+    // (M-11) شاشة تصفح يبقى فيها الشريط وتبويب «السوق» مختار.
     renderApp();
     await press(screen.getByText('مخبز الأصيل للجملة'));
     await press(screen.getByRole('tab', { name: /السوق/ }));
@@ -127,18 +129,26 @@ describe('R4-49 — أنبوب سعر السوق: الفلس لم يعد يصل 
     await waitFor(() => {
       expect(document.querySelector('[data-sim-screen-body="myListings"]')).toBeTruthy();
     });
-    // تبويب المورد: لا سهم «رجوع إلى السوق» في رأسه.
-    expect(document.querySelector('[aria-label="رجوع إلى السوق"]')).toBeNull();
-    expect(screen.getByRole('tablist')).toBeTruthy();
-    // المحفوظة كذلك — مع شريط التبويبات (تبويبه الثالث).
-    await press(screen.getByRole('tab', { name: /السوق/ }));
+    // S-01: سهم الرجوع ظاهر (فرعية) — ولا شريط تبويبات تحتها.
+    expect(document.querySelector('[aria-label="رجوع إلى السوق"]')).toBeTruthy();
+    expect(document.querySelector('[data-sim-tabbar]')).toBeNull();
+    // سهم الرجوع يعود إلى السوق (لا انحصار بلا شريط ولا سهم).
+    await press(document.querySelector('[aria-label="رجوع إلى السوق"]')!);
+    await waitFor(() => {
+      expect(document.querySelector('[data-sim-screen-body="market"]')).toBeTruthy();
+    });
+    // المحفوظة (M-11): تصفح — الشريط باقٍ وتبويب «السوق» مختار.
     const savedTile = [...document.querySelectorAll('.mds-quick-actions-tile')].find((t) => t.textContent?.includes('المحفوظة'))!;
     fireEvent.click(savedTile.querySelector('button') ?? savedTile);
     await waitFor(() => {
       expect(document.querySelector('[data-sim-screen-body="savedListings"]')).toBeTruthy();
     });
+    // وصولها بالبلاطة للمورد تبديل تبويب (tab): بلا سهم رجوع — والشريط
+    // باقٍ فيها (قرار 21: M-11 من شاشات التصفح) وتبويب «المحفوظة» —
+    // تبويب المورد الأصيل — هو المختار فيها.
     expect(document.querySelector('[aria-label="رجوع إلى السوق"]')).toBeNull();
-    expect(screen.getByRole('tablist')).toBeTruthy();
+    expect(document.querySelector('[data-sim-tabbar]')).toBeTruthy();
+    expect(screen.getByRole('tab', { name: 'المحفوظة' }).getAttribute('aria-selected')).toBe('true');
 
     // R4-51: سطر العد يطابق البطاقات المعروضة كلها — أربع بطاقات
     // (منها فرن كهربائي غير المتاح) فالسطر «4 إعلانات» لا «3 إعلانات».
@@ -147,7 +157,8 @@ describe('R4-49 — أنبوب سعر السوق: الفلس لم يعد يصل 
     expect(screen.getByText('4 إعلانات')).toBeTruthy();
     expect(screen.queryByText('3 إعلانات')).toBeNull();
 
-    // المالك: ليست تبويبات شريطه فتبقى عمقاً بسهم رجوع (لا انحشار).
+    // المالك: عمق حقيقي بسهم رجوع (لا انحشار) — وشريطه ظاهر في M-11
+    // (قرار 21: شاشة تصفح للجميع).
     cleanup();
     renderApp();
     await press(screen.getByText('ورشة الياسمين للخياطة'));

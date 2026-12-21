@@ -37,7 +37,7 @@ export function ReviewScreen() {
       return { ref: r.ref, since: r.since, line: queueLine(driver?.name ?? r.ref, 'سائق جديد', '', r.since) };
     }
     const listing = state.listings.find((l) => l.id === r.ref);
-    const kind = r.kind === 'listingEdit' ? 'تعديل عرض' : 'عرض جديد';
+    const kind = r.kind === 'listingEdit' ? 'تعديل إعلان' : 'إعلان جديد';
     // سعر طابور المراجعة من بذرة market.ts بالفلس — عبر moneyText وحده
     // (نظام المال: R4-49 «لا قسمة يدوية» — القسمة /1000 نص خام يهرب من
     // فاصل الآلاف والعزل LTR وكل قواعد المال، ويكذب إن تغيّرت الوحدة).

@@ -12,6 +12,7 @@ import { TASKS } from '../tasks/tasks';
 import type { SimAction, SimState } from './types';
 import { cancelSaleEffect, returnEffect, writeoffEffect } from './manageOps';
 import type { OpEffect, RefundChoice } from './manageOps';
+import { MARKET_BROWSE_SCREENS } from './types';
 import { deliveryReducer } from '../delivery/reducer';
 import { marketReducer } from './marketReducer';
 
@@ -711,6 +712,10 @@ export function reducer(state: SimState, action: SimAction): SimState {
             navStack: [],
             ...seenLog,
             search: '',
+            // قرار 21 (سوق v1): المربع الموسّع يُطوى مع كل انتقال،
+            // وآخر شاشة تصفح سوق تُحدَّث إن كانت الوجهة سوقاً.
+            searchOpen: false,
+            ...(MARKET_BROWSE_SCREENS.includes(action.screen) ? { lastMarketScreen: action.screen } : {}),
             sheet: null,
             sheetStack: [],
           },
@@ -728,6 +733,9 @@ export function reducer(state: SimState, action: SimAction): SimState {
           navStack: [...state.ui.navStack, from],
           ...seenLog,
           search: '',
+          // قرار 21 (سوق v1): طيّ البحث الموسّع وتحديث آخر شاشة تصفح سوق.
+          searchOpen: false,
+          ...(MARKET_BROWSE_SCREENS.includes(action.screen) ? { lastMarketScreen: action.screen } : {}),
           // البند 166 (مسار العلّة O-14 ← O-05): الانتقال الأمامي من ورقة
           // إلى شاشة كان يترك الورقة التحتية مركّبة فوق الشاشة الجديدة
           // (طلب 1192 فوق نموذج الحجز تحجب «التالي») — الشاشة الجديدة لا
@@ -755,6 +763,10 @@ export function reducer(state: SimState, action: SimAction): SimState {
           navStack,
           // S3 (K1.3): مغادرة الشاشة تمسح البحث المعتمد.
           search: '',
+          // قرار 21 (سوق v1): الرجوع يطوي البحث الموسّع ويحدّث آخر
+          // شاشة تصفح سوق إن كانت الوجهة سوقاً.
+          searchOpen: false,
+          ...(MARKET_BROWSE_SCREENS.includes(state.ui.prevScreen) ? { lastMarketScreen: state.ui.prevScreen } : {}),
           // البند 166: الرجوع مخرج إلى شاشة — السلسلة تُفرّغ كلها.
           sheet: null,
           sheetStack: [],
@@ -767,6 +779,12 @@ export function reducer(state: SimState, action: SimAction): SimState {
       return { ...state, ui: { ...state.ui, search: action.query } };
     case 'ui/searchClear':
       return state.ui.search ? { ...state, ui: { ...state.ui, search: '' } } : state;
+    case 'ui/searchOpen':
+      // قرار 21 (سوق v1): المربع الموسّع صفحة فوق الشاشة — شريط التبويبات
+      // يخفي طوال البحث (K1.3).
+      return state.ui.searchOpen ? state : { ...state, ui: { ...state.ui, searchOpen: true } };
+    case 'ui/searchClose':
+      return state.ui.searchOpen ? { ...state, ui: { ...state.ui, searchOpen: false } } : state;
     case 'ui/askPrefill':
       return { ...state, ui: { ...state.ui, askPrefill: action.question } };
     case 'settings/apply':
