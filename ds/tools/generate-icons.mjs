@@ -235,6 +235,19 @@ const ICONS = [
   { semantic: 'listing-hidden', phosphor: 'eye-slash', weights: ['bold'], size: 14, flip: false },
   { semantic: 'listing-paused', phosphor: 'pause-circle', weights: ['bold'], size: 14, flip: false },
   { semantic: 'listing-paused-admin', phosphor: 'prohibit', weights: ['bold'], size: 14, flip: false },
+  // --- MICRO-TOOLS-1.0 §1.2 item 3 + §2.1/§2.3 (أدواتي): the six tool
+  //     icons, Phosphor Regular, never flipped (the owner decision
+  //     2026-12-22: «tools» is Calculator — the account panel's own
+  //     «أدواتي» row and the sales card's second button; the five rows
+  //     of §2.3 carry their own semantic names so no host ever guesses
+  //     a Phosphor name). Sizes: 24 in the list rows (§2.2), 20 via
+  //     the size prop on the card buttons (dashboard §2.1). ---
+  { semantic: 'tools', phosphor: 'calculator', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'tool-pricing', phosphor: 'tag', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'tool-target', phosphor: 'target', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'tool-hour', phosphor: 'timer', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'tool-share', phosphor: 'chart-pie-slice', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'tool-idea', phosphor: 'lightbulb', weights: ['regular'], size: 24, flip: false },
 ];
 
 const RTL_FLIP_ICONS = ICONS.filter((i) => i.flip).map((i) => i.semantic);

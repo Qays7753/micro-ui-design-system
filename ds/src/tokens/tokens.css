@@ -610,6 +610,7 @@
   --mds-quality-voice-max-seconds: 60;
   --mds-quality-voice-warning-seconds: 50;
   --mds-quality-search-debounce-ms: 250;
+  --mds-quality-live-result-ms: 250;
   --mds-quality-recent-searches-max: 5;
   --mds-quality-invite-tip-per-week: 2;
   --mds-quality-invite-tip-dismiss-limit: 2;

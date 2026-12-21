@@ -750,6 +750,7 @@ export const tokens = {
     "voice-max-seconds": 60,
     "voice-warning-seconds": 50,
     "search-debounce-ms": 250,
+    "live-result-ms": 250,
     "recent-searches-max": 5,
     "invite-tip-per-week": 2,
     "invite-tip-dismiss-limit": 2,

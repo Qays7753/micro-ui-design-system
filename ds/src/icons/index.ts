@@ -299,6 +299,18 @@ export { ListingPausedIcon } from './ListingPausedIcon';
 export type { ListingPausedIconProps } from './ListingPausedIcon';
 export { ListingPausedAdminIcon } from './ListingPausedAdminIcon';
 export type { ListingPausedAdminIconProps } from './ListingPausedAdminIcon';
+export { ToolsIcon } from './ToolsIcon';
+export type { ToolsIconProps } from './ToolsIcon';
+export { ToolPricingIcon } from './ToolPricingIcon';
+export type { ToolPricingIconProps } from './ToolPricingIcon';
+export { ToolTargetIcon } from './ToolTargetIcon';
+export type { ToolTargetIconProps } from './ToolTargetIcon';
+export { ToolHourIcon } from './ToolHourIcon';
+export type { ToolHourIconProps } from './ToolHourIcon';
+export { ToolShareIcon } from './ToolShareIcon';
+export type { ToolShareIconProps } from './ToolShareIcon';
+export { ToolIdeaIcon } from './ToolIdeaIcon';
+export type { ToolIdeaIconProps } from './ToolIdeaIcon';
 
 /** Semantic names that flip horizontally in RTL (BRIEF 23.23 + 5.5 transfer). */
 export const RTL_FLIP_ICONS: readonly string[] = ["nav-delivery","back","forward","transfer","movement-in","movement-out","send","tasks","delivery","category-transport"];
