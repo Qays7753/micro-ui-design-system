@@ -190,6 +190,19 @@ ROLE_TAB_SCREENS = {
     "guest": {},
 }
 
+# قرار 21 (سوق v1 — الجزء 5): شاشات تصفح السوق الفرعية يبقى فيها شريط
+# التبويبات (تفوق قرار 30 في السوق) — الفحص 33 يطالب به فيها، والفحص 40
+# لا يحرمها منه. والشريط يخفى في S-01 (إعلاناتي) للمورد رغم أنه وجهة
+# تبويبه (TAB_BAR_HIDDEN_ON) — دخوله forward بسهم رجوع في رأسها، فالفحص
+# 40 يطالب بغيابه هناك تشديداً.
+MARKET_BROWSE_TABS = {
+    "owner": ("marketAllCats", "marketCategory", "marketResults", "savedListings"),
+    "supplier": ("marketAllCats", "marketCategory", "marketResults", "savedListings"),
+}
+TAB_BAR_HIDDEN_ON = {
+    "supplier": ("myListings",),
+}
+
 # رحلات الوصول إلى الشاشات غير التبويبية بلمسات نصية (محددات Playwright).
 # كل خطوة: محدد زر/صف قابل للضغط داخل الشاشة الحالية. التبويبات تُفتح
 # بالضغط على نص التبويب في TabBar مباشرة (اكتشاف تلقائي).
@@ -2407,15 +2420,24 @@ def run_sim(gate, page, tokens, classes, args, engine):
                             continue
                         tab_keys = list(ROLE_TAB_SCREENS.get(role, {}).keys())
                         is_ask = screen == "ask"
+                        # قرار 21 (سوق v1): الشريط ظاهر في شاشات تبويب الدور
+                        # (لا S-01 للمورد — تخفى فيه رغم أنه وجهة تبويبه)
+                        # وفي شاشات تصفح السوق الفرعية كذلك (تشديد: 33
+                        # يطالب به فيها، و40 يظل يحرم الشريط في بقية
+                        # الفرعية وفي S-01 نفسها).
+                        bar_visible = (
+                            (screen in tab_keys and screen not in TAB_BAR_HIDDEN_ON.get(role, ()))
+                            or screen in MARKET_BROWSE_TABS.get(role, ())
+                        )
                         pargs = probe_args(
                             tokens, classes, sim=True,
                             guest=(role == "guest"),
                             no_invite=(role in ("driver", "reviewer", "supplier")),
-                            expected_tabs=(ROLE_TABS.get(role) if screen in tab_keys else None),
+                            expected_tabs=(ROLE_TABS.get(role) if bar_visible else None),
                             # S4: العمق (L1.1) يغطي TabBar ولا يرفعه من الشجرة —
                             # الفحص 40 للشاشات الفرعية وحدها (بلا TabBar أصلاً)،
                             # والعمق ليس فرعية.
-                            sub_screen=(screen not in tab_keys) and not is_ask,
+                            sub_screen=(not bar_visible) and not is_ask,
                             scope_selector=('[data-ds-check="ask-panel"]' if is_ask
                                             else ".sim-screen-layer:not(.sim-screen-layer--leaving) main, [data-sim-screen]"),
                         )
