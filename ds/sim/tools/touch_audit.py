@@ -1663,7 +1663,14 @@ def main():
             a.record("إعلاناتي", "المجموعات الثابتة بأعدادها (§5)",
                      f"{groups} مجموعات (تحتاج إجراء، قيد المراجعة، منشورة، موقوفة، مسودات)",
                      groups == 5 and a.has("تحتاج إجراء"))
-            needs_rows = a.count('.sim-market-group:has(.sim-market-group__title:has-text("تحتاج إجراء")) .mds-order-row')
+            # «:has-text» محرك Playwright وحده لا querySelectorAll —
+            # العدّ داخل مجموعة «تحتاج إجراء» بجافاسكربت خام بالمطابقة
+            # نفسها (عنوان المجموعة يحمل النص)، والتوقع كما هو: 4 صفوف.
+            needs_rows = page.evaluate(
+                "() => { const g = [...document.querySelectorAll('.sim-market-group')]"
+                ".find((x) => (x.querySelector('.sim-market-group__title')?.textContent ?? '').includes('تحتاج إجراء'));"
+                " return g ? g.querySelectorAll('.mds-order-row').length : -1; }"
+            )
             a.record("إعلاناتي", "مجموعة «تحتاج إجراء» — ترتيبها الثابت (§5)",
                      f"{needs_rows} صفوف (مرفوض ثم يحتاج تعديلاً ثم يحتاج تأكيد التوفر ثم مخفي)",
                      needs_rows == 4)
