@@ -391,6 +391,8 @@ export interface MovementInput {
   party: string | null;
   note: string;
   date?: string;
+  /** القرار 80ب: الدفعة المقدمة من ورقة الطلب تربط به (Q4/Q15 يقرآنها). */
+  linkedOrderId?: string;
 }
 
 /** What a new order's save carries (ر3.1 — أ2: بداية الطلب «مجدول» دائمًا؛
@@ -438,6 +440,20 @@ export type SimAction =
   | { type: 'order/save'; input: OrderInput }
   | { type: 'order/deliver'; id: string }
   | { type: 'order/status'; id: string } // جولة المستخدم: اعتماد طلب «يحتاج مراجعة» — يرفع العلم فقط
+  // القرار 80ب (الدفعة الأولى) — القيود من manageOps (Q15/Q16/Q17):
+  | {
+      type: 'order/cancelSale';
+      id: string;
+      kept: number;
+      refund: { mode: 'now'; fund: FundId } | { mode: 'later' };
+    }
+  | {
+      type: 'order/return';
+      id: string;
+      amount: number;
+      refund: { mode: 'now'; fund: FundId } | { mode: 'later' };
+    }
+  | { type: 'debt/writeoff'; debtId: string; amount: number } // Q17 «لن يُحصَّل».
   | { type: 'debt/pay'; debtId: string; amount: number; fund: FundId }
   | { type: 'delivery/create'; input: DeliveryInput }
   | { type: 'quote/submit'; deliveryId: string; amount: number }

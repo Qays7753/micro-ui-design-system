@@ -81,7 +81,11 @@ describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', 
     //  (رابط onClick — نقرة توافقية، لا لمس usePress)
     fireEvent.click(screen.getByRole('button', { name: /كيف حُسبت/ }));
     await act(async () => { await vi.advanceTimersByTimeAsync(60); });
-    expect(screen.getAllByText('7 حركات «داخل» من 22/11 إلى 27/11').length).toBeGreaterThan(0); // 79: جملة السياق ظاهرة تحت الرقم
+    /* 167: سطر السياق يعزل تاريخه داخل bdi (13.21) فالمطابقة
+       تقرأ نص السطر كاملًا من عنصر السياق بدل getByText المجزأ. */
+    const ctxLines = [...document.querySelectorAll('.mds-ask-computed-context')]
+      .map((el) => el.textContent);
+    expect(ctxLines.filter((t) => t === '7 حركات «داخل» من 22/11 إلى 27/11').length).toBeGreaterThanOrEqual(1);
   });
 
   test('س3: المستحقات تجيب بأبو محمد المتأخر وصف يفتح المتبقٍ عليه', async () => {
