@@ -8,6 +8,7 @@
  */
 import type { MarketListing } from '../data/marketTypes';
 import type { ListingDraft, MarketState, SimAction, SimState } from './types';
+import { MARKET_BROWSE_SCREENS, MARKET_SCREENS } from './types';
 import { emptyListingDraft } from './initial';
 import { MARKET_CITY_NAMES } from '../data/marketLocations';
 
@@ -32,12 +33,14 @@ function backTo(state: SimState, fallback: SimState['ui']['screen']): SimState {
   };
 }
 
-/** انتقال forward من الشاشة الحالية (نفس قواعد #56). */
-function forwardTo(state: SimState, screen: SimState['ui']['screen']): SimState {
+/** انتقال forward من الشاشة الحالية (نفس قواعد #56). وقرار 21 (سوق
+ *  v1): يطوي البحث الموسّع، وbrowseKey (إن مُرّر) يحدّث آخر شاشة
+ *  تصفح سوق — فلا يُحدّثها M-09 ولا المحرر (ليستا تصفحاً). */
+function forwardTo(state: SimState, screen: SimState['ui']['screen'], browseKey?: SimState['ui']['screen']): SimState {
   const from = state.ui.screen;
   return {
     ...state,
-    ui: { ...state.ui, screen, navKind: 'forward', prevScreen: from, navStack: [...state.ui.navStack, from], search: '' },
+    ui: { ...state.ui, screen, navKind: 'forward', prevScreen: from, navStack: [...state.ui.navStack, from], search: '', searchOpen: false, ...(browseKey ? { lastMarketScreen: browseKey } : {}) },
   };
 }
 
@@ -123,15 +126,78 @@ function withMarket(state: SimState, patch: Partial<MarketState>): SimState {
   return { ...state, market: { ...state.market, ...patch } };
 }
 
+/** قرار 21 (سوق v1 — سلوك TabBar): الفلاتر كلها تُمسح عند العودة إلى
+ *  M-01 بالتبويب — القسم أيضاً (خلافاً ب«امسح الكل» في M-03 الذي يبقي
+ *  سياق الشاشة) — فالعودة إلى الرئيسية تصفير تام. */
+function clearedFilters(filters: MarketState['filters']): MarketState['filters'] {
+  return {
+    ...filters,
+    category: null,
+    sub: null,
+    locations: [],
+    delivers: [],
+    payments: [],
+    pricing: [],
+    condition: [],
+    availability: [],
+    postedWithin: null,
+    verifiedOnly: false,
+    madeInJordan: false,
+  };
+}
+
 export function marketReducer(state: SimState, action: MarketAction): SimState {
   switch (action.type) {
     /* ── التنقل ── */
     case 'market/openHome':
-      return { ...state, ui: { ...state.ui, screen: 'market', navKind: 'tab', prevScreen: null, navStack: [], search: '' } };
+      return { ...state, ui: { ...state.ui, screen: 'market', navKind: 'tab', prevScreen: null, navStack: [], search: '', searchOpen: false, lastMarketScreen: 'market' } };
+    case 'market/pressTab': {
+      /* قرار 21 (سوق v1 — سلوك TabBar): ضغط تبويب السوق.
+       * - من داخل السوق (أي شاشة سوق غير M-01): العودة إلى M-01
+       *   وتُمسح الفلاتر («العودة إلى الرئيسية تصفير»). في M-01 نفسه
+       *   لا يصل هنا (المكوّن يكتفي بإعادة التمرير إلى الأعلى).
+       * - من تبويب آخر: العودة إلى آخر شاشة سوق كما تُركت بفلاترها
+       *   وترتيبها وموضع تمريرها (ت9 يعيد الموضع بkind=tab).
+       */
+      if (MARKET_SCREENS.includes(state.ui.screen) && state.ui.screen !== 'market') {
+        return {
+          ...withMarket(state, { filters: clearedFilters(state.market.filters) }),
+          ui: {
+            ...state.ui,
+            screen: 'market',
+            navKind: 'tab',
+            prevScreen: null,
+            navStack: [],
+            search: '',
+            searchOpen: false,
+            lastMarketScreen: 'market',
+            sheet: null,
+            sheetStack: [],
+          },
+        };
+      }
+      const dest = state.ui.lastMarketScreen ?? 'market';
+      return {
+        ...state,
+        ui: {
+          ...state.ui,
+          screen: dest,
+          navKind: 'tab',
+          prevScreen: null,
+          navStack: [],
+          search: '',
+          searchOpen: false,
+          ...(MARKET_BROWSE_SCREENS.includes(dest) ? { lastMarketScreen: dest } : {}),
+          sheet: null,
+          sheetStack: [],
+        },
+      };
+    }
     case 'market/openCategory':
       // M-03 يفتح بفلاتر القسم نفسها: قسم محدد وبلا فرع وبلا فلاتر أخرى.
       return forwardTo(
         withMarket(state, { filters: { ...state.market.filters, category: action.categoryId, sub: null, locations: [], delivers: [], payments: [], pricing: [], condition: [], availability: [], postedWithin: null, verifiedOnly: false, madeInJordan: false } }),
+        'marketCategory',
         'marketCategory',
       );
     case 'market/openResults': {
@@ -145,6 +211,7 @@ export function marketReducer(state: SimState, action: MarketAction): SimState {
           // الفلتر السريع (M-01) يزرع شرطه فوق فلاتر نظيفة.
           filters: { ...state.market.filters, locations: [], delivers: [], payments: [], pricing: [], condition: [], availability: [], postedWithin: null, verifiedOnly: false, madeInJordan: false, category: null, ...seed },
         }),
+        'marketResults',
         'marketResults',
       );
     }

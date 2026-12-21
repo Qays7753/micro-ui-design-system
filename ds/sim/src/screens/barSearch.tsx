@@ -700,10 +700,19 @@ export function useBarSearch(getItems: (state: SimState) => BarSearchItem[] | nu
 
   return {
     search: {
-      onOpen: () => setDraft(state.ui.search),
+      onOpen: () => {
+        setDraft(state.ui.search);
+        // قرار 21 (سوق v1 — الجزء 5): البحث الموسّع صفحة فوق الشاشة
+        // (K1.3) فشريط التبويبات يخفي ما دام مفتوحاً.
+        dispatch({ type: 'ui/searchOpen' });
+      },
       onQueryChange: (next) => setDraft(next),
       onSubmit: commit,
-      onCancel: () => setDraft(''),
+      onCancel: () => {
+        setDraft('');
+        // طيّ المربع (إلغاء/Escape): الشريط يعود.
+        dispatch({ type: 'ui/searchClose' });
+      },
     },
     query: state.ui.search,
     results,
