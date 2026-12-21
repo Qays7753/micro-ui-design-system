@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { ar } from '../../i18n/ar';
@@ -56,8 +57,103 @@ describe('ChartBars (BATCH2-SPECS §8.1/8.2 + MANAGE 3.12)', () => {
     expect(container.querySelector('.mds-chart-bars-zero')).not.toBeNull();
     const bars = container.querySelectorAll('.mds-chart-bars-bar');
     expect(bars[2].className).toContain('mds-chart-bars-bar--negative');
-    expect(screen.getByText('−35')).not.toBeNull();
+    /* خ4 (لوحة §3.8): القيمة المكتوبة من دالة المكتبة (79ز) — «−35.000 د»
+       بثلاث خانات وفاصل، لا الرقم الخام «−35». */
+    const negValue = container.querySelector('.mds-chart-bars-negative-value') as HTMLElement;
+    expect(negValue).not.toBeNull();
+    expect(negValue.textContent).toContain('35.000');
+    expect(negValue.textContent).not.toBe('−35');
     expect(bars[3].className).toContain('mds-chart-bars-bar--latest-negative');
+  });
+
+  it('خ4: العمود السالب الناقص حدّ بلا تعبئة كما الموجب (المواصفة §3.8)', () => {
+    const { container } = render(
+      <ChartBars
+        items={[
+          { label: 'أ', value: 40 },
+          { label: 'ب', value: -35, incomplete: true },
+        ]}
+      />,
+    );
+    const negBar = container.querySelector('.mds-chart-bars-bar--negative') as HTMLElement;
+    expect(negBar.className).toContain('mds-chart-bars-bar--incomplete');
+  });
+
+  it('البند 6 من 1.2: القيمة السالبة لا تُكتب فوق العمود حين يزيد العدد على 6 — وتُكتب عند 6 فأقل', () => {
+    const six = render(
+      <ChartBars
+        items={[
+          { label: '1', value: 10 },
+          { label: '2', value: 10 },
+          { label: '3', value: 10 },
+          { label: '4', value: 10 },
+          { label: '5', value: 10 },
+          { label: '6', value: -35 },
+        ]}
+      />,
+    );
+    expect(six.container.querySelector('.mds-chart-bars-negative-value')).not.toBeNull();
+    six.unmount();
+    const seven = render(
+      <ChartBars
+        items={[
+          { label: '1', value: 10 },
+          { label: '2', value: 10 },
+          { label: '3', value: 10 },
+          { label: '4', value: 10 },
+          { label: '5', value: 10 },
+          { label: '6', value: 10 },
+          { label: '7', value: -35 },
+        ]}
+      />,
+    );
+    expect(seven.container.querySelector('.mds-chart-bars-negative-value')).toBeNull();
+  });
+
+  it('خ5: مع إخفاء المبالغ لا رقم في اسم قارئ الشاشة — الأسماء وحدها', () => {
+    const { container } = render(
+      <ChartBars
+        hidden
+        items={[
+          { label: 'أسبوع الأول', value: 40 },
+          { label: 'أسبوع الثاني', value: -35, incomplete: true },
+        ]}
+      />,
+    );
+    const root = container.querySelector('[role="img"]') as HTMLElement;
+    expect(root.getAttribute('aria-label')).not.toMatch(/\d/);
+    expect(root.getAttribute('aria-label')).toContain('أسبوع الأول');
+    expect(root.getAttribute('aria-label')).toContain('أسبوع الثاني');
+  });
+
+  it('خ2/خ3: خط الصفر داخل غلاف منطقة الرسم، والتسميات تحت منطقة الرسم لا داخله', () => {
+    const css = readFileSync(join(__dirname, 'ChartBars.css'), 'utf8');
+    // غلاف منطقة الرسم: ارتفاع الأعمدة بلا حزام التسميات
+    const areaBlock = css.split('.mds-chart-bars-area {')[1]?.split('}')[0] ?? '';
+    expect(areaBlock).toContain('calc(var(--mds-size-chart-height) - var(--mds-size-chart-label-height))');
+    // الخانة بارتفاع منطقة الرسم نفسها
+    const slotBlock = css.split('.mds-chart-bars-slot {')[1]?.split('\n}')[0] ?? '';
+    expect(slotBlock).toContain('calc(var(--mds-size-chart-height) - var(--mds-size-chart-label-height))');
+    // التسمية تحت منطقة الرسم (أعلى التسمية = أسفل المنطقة)
+    const labelBlock = css.split('.mds-chart-bars-label {')[1]?.split('}')[0] ?? '';
+    expect(labelBlock).toContain('inset-block-start: 100%');
+    // الأولى والأخيرة تمتدان إلى داخل الرسم فلا تقص عند الإطار
+    expect(css).toContain('.mds-chart-bars-slot:first-child .mds-chart-bars-label');
+    expect(css).toContain('.mds-chart-bars-slot:last-child .mds-chart-bars-label');
+    const { container } = render(
+      <ChartBars items={[{ label: 'أ', value: 40 }, { label: 'ب', value: -35 }]} />,
+    );
+    const area = container.querySelector('.mds-chart-bars-area') as HTMLElement;
+    expect(area.querySelector('.mds-chart-bars-zero')).not.toBeNull();
+  });
+
+  it('خ1: عرض العمود من نسبة الرمز (bar-width-ratio) بسقف bar-max-width، لا رمز مفقود', () => {
+    const css = readFileSync(join(__dirname, 'ChartBars.css'), 'utf8');
+    const barBlock = css.split('.mds-chart-bars-bar {')[1]?.split('\n}')[0] ?? '';
+    expect(barBlock).toContain('calc(var(--mds-quality-bar-width-ratio) * 100%)');
+    expect(barBlock).toContain('max-inline-size: var(--mds-size-bar-max-width)');
+    // الرمز المفقود الذي كان يقرؤه المكوّن لم يعد موجوداً
+    expect(css).not.toContain('size-chart-bar-max');
   });
 
   it('q1 of 8.2: no brand-signal color with negative data', () => {

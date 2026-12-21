@@ -31,12 +31,22 @@
 }
 
 /* The text column takes the remaining space and gives its overflow to
-   the title's ellipsis (23.4 item 3). */
+   the title's ellipsis (23.4 item 3).
+   خ9 (لوحة المؤشرات §3.8 / C2): عمود النص يُعرَض بعرض محتواه كاملاً
+   (max-content) ولا ينكمش — فإذا لم يتّسع العنوان مع عمود النهاية
+   على السطر نفسه نزلت النهاية تحته (flex-wrap على الصف) وأخذ
+   العنوان سطره كاملاً بلا قص، كما في C2: «المبلغ ينزل تحت
+   التسمية». القص بـ«…» يبقى ملاذاً أخيراً وحده: عنوان أطول من
+   الصف كله (سقف 100%) فيُقص داخل عرضه الكامل. الأرضية (min-width)
+   تبقى للعناوين القصيرة. */
 .mds-object-row-text {
   display: flex;
   flex-direction: column;
   gap: var(--mds-layout-row-line-gap);
-  flex: 1;
+  flex-grow: 1;
+  flex-shrink: 0;
+  flex-basis: max-content;
+  max-inline-size: 100%;
   /* C2.2: the text column never shrinks under the row-text floor; the end
      column wraps below instead (flex-wrap on the row). The title's
      ellipsis keeps working above the floor. */

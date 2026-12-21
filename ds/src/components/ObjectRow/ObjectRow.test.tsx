@@ -370,4 +370,18 @@ describe('R2-C5 = R4-30 (العين الجديدة): الصف غير القاب�
     expect(liveRow.className).not.toContain('mds-object-row--passive');
     expect(liveRow.tagName).toBe('BUTTON');
   });
+
+  it('خ9 (لوحة §3.8 / C2): عمود النص بعرض محتواه ولا ينكمش — فالنهاية تنزل تحت العنوان حين لا يتّسعان، ولا يُقص العنوان بجانب المبلغ', () => {
+    // القياس بالمسبار probe-k89 على المحركين أثبت الكسر قبل الإصلاح
+    // (عنوان 175px في خانة 120px والمبلغ بجانبه على 200%) — العقد هنا
+    // في CSS: أساس عمود النص محتواه كاملاً، لا انكماش، وسقف الصف.
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    const textBlock = css.split('.mds-object-row-text {')[1]?.split('\n}')[0] ?? '';
+    expect(textBlock).toContain('flex-basis: max-content');
+    expect(textBlock).toContain('flex-shrink: 0');
+    expect(textBlock).toContain('max-inline-size: 100%');
+    // والصف يلف فتنزل النهاية تحت النص (C2.2 البند 104 باقية)
+    const rowBlock = css.split('.mds-object-row {')[1]?.split('\n}')[0] ?? '';
+    expect(rowBlock).toContain('flex-wrap: wrap');
+  });
 });

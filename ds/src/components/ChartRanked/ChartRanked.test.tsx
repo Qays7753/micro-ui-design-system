@@ -57,4 +57,18 @@ describe('ChartRanked (BATCH2-SPECS §8.3 + MANAGE 3.12)', () => {
     expect(container.querySelector('.mds-chart-ranked-value')).toBeNull();
     expect(container.querySelectorAll('.mds-chart-ranked-bar').length).toBe(5);
   });
+
+  it('خ5: مع إخفاء المبالغ لا يبقى رقم في اسم قارئ الشاشة (لوحة §3.8)', () => {
+    const { container } = render(
+      <ChartRanked items={[{ label: 'مخبز الأصيل', value: 1840 }, { label: 'مطعم الديوان', value: 860 }]} hidden />,
+    );
+    const root = container.querySelector('[role="img"]') as HTMLElement;
+    expect(root.getAttribute('aria-label')).not.toMatch(/\d/);
+    expect(root.getAttribute('aria-label')).toContain('مخبز الأصيل');
+    // ظاهرة: القيم باقية في الاسم
+    const { container: shown } = render(
+      <ChartRanked items={[{ label: 'مخبز الأصيل', value: 1840 }, { label: 'مطعم الديوان', value: 860 }]} />,
+    );
+    expect((shown.querySelector('[role="img"]') as HTMLElement).getAttribute('aria-label')).toContain('1840');
+  });
 });

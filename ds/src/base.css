@@ -139,6 +139,17 @@ button,
   font-weight: var(--mds-type-title-section-weight);
 }
 
+/* خ6 (لوحة المؤشرات §3.8): رباعية عنوان البطاقة — الفئة كانت تُستعمل
+   في InsightCard وStatement وChartCard وProjectSwitcher بلا تعريف لها
+   في المكتبة، فالعناوين والمجاميع تظهر بحجم الجسم العادي 16 بلا وزن.
+   التعريف كما في رموزها: 18/26 بوزن 600. */
+.mds-type-title-card {
+  font-family: var(--mds-type-title-card-font);
+  font-size: var(--mds-type-title-card-size);
+  line-height: var(--mds-type-title-card-line);
+  font-weight: var(--mds-type-title-card-weight);
+}
+
 /* The body-strong quartet (BRIEF 23.x): shared by ObjectRow titles and
    ProjectSwitcher names (ds-dup). */
 .mds-type-body-strong {
