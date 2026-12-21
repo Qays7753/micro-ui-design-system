@@ -102,7 +102,10 @@ describe('المجموعة 4 — واجهة السائق (الجزء 9)', () => 
     expect(screen.getAllByText('الحالة').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('تستقبل الطلبات')).toBeTruthy();
     expect(screen.getByText('أوقف الاستقبال')).toBeTruthy();
-    expect(screen.getByText('خطوطي الثابتة')).toBeTruthy();
+    /* 165 (D-15 §2719): القائمة صارت صفًّا لكل خط وزر «أضف خطاً» —
+       العنوان الواحد بقي لحالة «لا خطوط ثابتة» فقط. */
+    expect(screen.getByText('عمّان ← الزرقاء')).toBeTruthy();
+    expect(screen.getByText('أضف خطاً')).toBeTruthy();
     expect(screen.getByText('أسعاري')).toBeTruthy();
     expect(screen.getByText('معلوماتي')).toBeTruthy();
   });
