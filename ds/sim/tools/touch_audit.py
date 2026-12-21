@@ -158,9 +158,16 @@ class Audit:
 
     # ── probes ───────────────────────────────────────────────────────────
     def sheet(self):
+        # البند 166 (الوكيل الثالث): بعد سلسلة الأوراق (2a251561) قد تكون
+        # التحتية مركّبة تحت العليا، والقراءة الأولى كانت ترجع التحتية
+        # فتفشل الخطوة مهما سلمت المحاكاة (ورقة O-14 فوق «طلب 1192»).
+        # «الورقة الحية» هي العليا — آخر .mds-sheet في الترتيب، وهو العرف
+        # نفسه الذي عليه close_by_scrim أعلاه واختبارا المالية والإشعارات
+        # في 2a251561 (عُيّنا على العليا عقدا لا إرخاء).
         return self.page.evaluate(
             """(() => {
-              const s = document.querySelector('.mds-sheet');
+              const all = document.querySelectorAll('.mds-sheet');
+              const s = all.length ? all[all.length - 1] : null;
               if (!s) return { open: false };
               return { open: true, label: s.getAttribute('aria-label'),
                        closing: s.className.includes('mds-sheet--closing') };
