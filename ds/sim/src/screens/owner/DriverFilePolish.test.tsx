@@ -61,7 +61,15 @@ describe('O-04 صفحة السائق (MICRO-POLISH-R2 §4، القرار 79و)',
       document.querySelectorAll('.sim-entity-header .mds-rating-stars').length,
     ).toBe(0);
     expect(document.querySelectorAll('.sim-entity-header .sim-driverfile-star').length).toBe(1);
-    expect(screen.getByText('4.1')).toBeTruthy();
+    /* ف16 يقيس رأس الملف: نجمته ورقمه — لا يبحث في الصفحة كلها، فالدليل
+       خلف الملف يبقى مركّباً لحظة خروجه (ds-motion) وبطاقاته تحمل 4.1
+       أيضاً (سقوط متقلب موثق: الشجرة نفسها عند 12a6f830 و31b797df
+       أعطت 613/614 مرة و614/614 أخرى بسباق انفصال الشاشة لا بعيب
+       شاشة). القياس على عنصر الرأس نفسه أضيق لا أضعف: النجمة الواحدة
+       والرقم 4.1 و(6 تقييمات) كلها ف16. */
+    const ratingNum = document.querySelector('.sim-entity-header__ratingnum') as HTMLElement;
+    expect(ratingNum).not.toBeNull();
+    expect(ratingNum.textContent).toBe('4.1');
     expect(screen.getByText(/\(6 تقييمات\)/)).toBeTruthy();
   });
 

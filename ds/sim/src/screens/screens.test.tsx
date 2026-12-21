@@ -92,7 +92,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     // R4-14: تسمية البلاطة سطر واحد — «تحصيل» — والاسم الكامل يبقى
     //  للقارئ (aria-label البلاطة) كما في المكتبة.
     expect(screen.getByText('تحصيل')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'تحصيل وسداد' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'تحصيل أو سداد' })).toBeTruthy();
     expect(screen.getByText('مصروف')).toBeTruthy();
     expect(screen.getByText('إيداع وسحب')).toBeTruthy();
     expect(screen.queryByText('بيع أو طلب')).toBeNull(); // تسمية الصف القديمة رحلت

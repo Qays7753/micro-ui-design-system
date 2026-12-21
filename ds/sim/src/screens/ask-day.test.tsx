@@ -81,7 +81,15 @@ describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', 
     //  (رابط onClick — نقرة توافقية، لا لمس usePress)
     fireEvent.click(screen.getByRole('button', { name: /كيف حُسبت/ }));
     await act(async () => { await vi.advanceTimersByTimeAsync(60); });
-    expect(screen.getAllByText('7 حركات «داخل» من 22/11 إلى 27/11').length).toBeGreaterThan(0); // 79: جملة السياق ظاهرة تحت الرقم
+    // ف21 (إصلاح 167): جملة السياق تعزل مقاطع التاريخ/الوقت داخل bdi
+    // dir=ltr — فتفكّك النص على عناصر متعددة ولا يجده محوّد النص البسيط.
+    // الجملة المرسومة تُقاس على نص السطر كاملاً (textContent) كما رُسمت.
+    const sourceLines = Array.from(
+      document.querySelectorAll('.mds-ask-computed-way, .mds-ask-computed-context'),
+    ).map((el) => (el as HTMLElement).textContent);
+    expect(
+      sourceLines.filter((t) => t === '7 حركات «داخل» من 22/11 إلى 27/11').length,
+    ).toBeGreaterThan(0); // 79: جملة السياق ظاهرة تحت الرقم
   });
 
   test('س3: المستحقات تجيب بأبو محمد المتأخر وصف يفتح المتبقٍ عليه', async () => {
