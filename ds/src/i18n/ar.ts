@@ -694,7 +694,7 @@ export const arBase = {
   'op.transfer': { kind: 'badge', text: 'تحويل' },
   'op.withdraw': { kind: 'badge', text: 'سحب' },
   'other': { kind: 'badge', text: 'أخرى' },
-  'qa.collect_pay': { kind: 'button', text: 'تحصيل وسداد' },
+  'qa.collect_pay': { kind: 'button', text: 'تحصيل أو سداد' },
   'qa.expense': { kind: 'button', text: 'مصروف' },
   'qa.owner': { kind: 'button', text: 'إيداع وسحب' },
   'qa.sale': { kind: 'button', text: 'بيع' },

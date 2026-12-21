@@ -686,6 +686,7 @@ export declare const tokens: {
         readonly "voice-max-seconds": 60;
         readonly "voice-warning-seconds": 50;
         readonly "search-debounce-ms": 250;
+        readonly "live-result-ms": 250;
         readonly "recent-searches-max": 5;
         readonly "invite-tip-per-week": 2;
         readonly "invite-tip-dismiss-limit": 2;
