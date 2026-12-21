@@ -1,5 +1,5 @@
 {
-  "AGENTS.md": "cd9851f2911108cbc485f6f7f0d133dbecff1df955e2ecbc3901b26f5b3c04ed",
+  "AGENTS.md": "c70078a89bf36c6c6cf4b311059ab9d0d3deeff2d45f604f60cf9617b5182ada",
   "CHANGELOG.md": "8e08601bc953f85ec50fb8fe2788c8dade72acfa63cf46dad4dc5c8351910c1b",
   "DESIGN.md": "9bf64de78547131343145daa45a806e90da5d45499e17f9b77ab4a479dce9988",
   "README.md": "91a78a501f983ac3ef4fcaa1b0e07fd4a54608debe5b6a52a7a3220bcb730584",
@@ -365,7 +365,7 @@
   "docs/design-system/COMPONENT-TEMPLATE.md": "d1bfb348b377d0cd40ccfd98f5e5dac43e22772c5f70b9782caea4bfba6b2221",
   "docs/design-system/COMPOSITION-SOP-CHANGELOG.md": "2a1fe91d539154d1c8af43433d62e72b4499e07fc35f3fb2013e3b3ba3a45c6f",
   "docs/design-system/COMPOSITION-SOP.md": "cfb755bf7df8e811260c598fdd3e07dfbd4a70fa8978d7e347ceeb0989bc2e4e",
-  "docs/design-system/DESIGN-STANDARD-4.0-ADDENDUM-A.md": "917914e92a23a798831581e952e775c8e741bb359345e73acb027d4b6653bb17",
+  "docs/design-system/DESIGN-STANDARD-4.0-ADDENDUM-A.md": "607bace615dec717dd68b0115776c46c75ca588f0082af4fe491f1039da51e1f",
   "docs/design-system/DESIGN-STANDARD-4.0-ADDENDUM-B.md": "a4be332ec4180e4f829a335584303c4e64fed39271fea764de0818de73568834",
   "docs/design-system/DESIGN-STANDARD-4.0.md": "4237018badb02adb4bc54732f2fb51f17f4f0dbb30003ccbab390c28ba322c51",
   "docs/design-system/DESIGN-STANDARD-CHANGELOG.md": "c05f5dc1e8c2103eaed33dccdf6f2b4442c4629f7229ca2a412b0b82de412951",
