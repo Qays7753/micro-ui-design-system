@@ -158,9 +158,16 @@ class Audit:
 
     # ── probes ───────────────────────────────────────────────────────────
     def sheet(self):
+        # البند 166 (الوكيل الثالث): بعد سلسلة الأوراق (2a251561) قد تكون
+        # التحتية مركّبة تحت العليا، والقراءة الأولى كانت ترجع التحتية
+        # فتفشل الخطوة مهما سلمت المحاكاة (ورقة O-14 فوق «طلب 1192»).
+        # «الورقة الحية» هي العليا — آخر .mds-sheet في الترتيب، وهو العرف
+        # نفسه الذي عليه close_by_scrim أعلاه واختبارا المالية والإشعارات
+        # في 2a251561 (عُيّنا على العليا عقدا لا إرخاء).
         return self.page.evaluate(
             """(() => {
-              const s = document.querySelector('.mds-sheet');
+              const all = document.querySelectorAll('.mds-sheet');
+              const s = all.length ? all[all.length - 1] : null;
               if (!s) return { open: false };
               return { open: true, label: s.getAttribute('aria-label'),
                        closing: s.className.includes('mds-sheet--closing') };
@@ -1656,7 +1663,14 @@ def main():
             a.record("إعلاناتي", "المجموعات الثابتة بأعدادها (§5)",
                      f"{groups} مجموعات (تحتاج إجراء، قيد المراجعة، منشورة، موقوفة، مسودات)",
                      groups == 5 and a.has("تحتاج إجراء"))
-            needs_rows = a.count('.sim-market-group:has(.sim-market-group__title:has-text("تحتاج إجراء")) .mds-order-row')
+            # «:has-text» محرك Playwright وحده لا querySelectorAll —
+            # العدّ داخل مجموعة «تحتاج إجراء» بجافاسكربت خام بالمطابقة
+            # نفسها (عنوان المجموعة يحمل النص)، والتوقع كما هو: 4 صفوف.
+            needs_rows = page.evaluate(
+                "() => { const g = [...document.querySelectorAll('.sim-market-group')]"
+                ".find((x) => (x.querySelector('.sim-market-group__title')?.textContent ?? '').includes('تحتاج إجراء'));"
+                " return g ? g.querySelectorAll('.mds-order-row').length : -1; }"
+            )
             a.record("إعلاناتي", "مجموعة «تحتاج إجراء» — ترتيبها الثابت (§5)",
                      f"{needs_rows} صفوف (مرفوض ثم يحتاج تعديلاً ثم يحتاج تأكيد التوفر ثم مخفي)",
                      needs_rows == 4)

@@ -1573,3 +1573,22 @@ button.lab-pending:disabled {
   flex: 1 1 auto;
   min-width: fit-content;
 }
+
+/* البند 168 (جولة متابعة 79) — بطاقات داخل سطح واحد (P1: مجموعة
+   واحدة تُدمج في سطح واحد): العمود بفجوة space-12، نفس تركيب الصفوف
+   داخل أسطح المحاكاة (sim-rows/sim-cards) — فلا فجوة 8 بين سطحين
+   متجاورين (13.4: على الأقل layout.surface-to-surface). */
+.lab-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-12);
+}
+
+/* البند 168 (جولة متابعة 79) — سطحان مجموعتان لا واحدة: فجوة العرض
+   بين آخر مجموعات الأجندة وسطح صفوف الحجز بعدها ترتقي من فجوة العمود
+   (layout.section-title-to-surface) إلى layout.surface-to-surface:
+   الهامش هو الفرق بين الرمزين، فمجموع الفجوة والهامش هو الرمز نفسه
+   بالضبط — بالرموز وحدها بلا قيم خام، ويتبع الرمزين لو تغيّر أيّ منهما. */
+.lab-surface-after-agenda {
+  margin-block-start: calc(var(--mds-layout-surface-to-surface) - var(--mds-layout-section-title-to-surface));
+}
