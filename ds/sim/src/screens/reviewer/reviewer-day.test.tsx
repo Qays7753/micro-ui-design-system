@@ -96,12 +96,12 @@ describe('جولة المستخدم — المراجع يبتّ في كل شيء
     expect(screen.queryByText(/كعك بالسمسم/)).toBeNull();
   });
 
-  test('البلاغات: أبقِ العرض يمحو البلاغات، وأوقف العرض يخفيه من السوق', async () => {
+  test('البلاغات: أبقِ الإعلان يمحو البلاغات، وأوقف الإعلان يخفيه من السوق', async () => {
     await reviewer('البلاغات');
     expect(screen.getAllByText(/3 بلاغات/).length).toBeGreaterThanOrEqual(1);
     await clickEl(screen.getAllByText(/قماش ساتان/)[0]!);
     await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
-    await press(screen.getByText('أبقِ العرض'));
+    await press(screen.getByText('أبقِ الإعلان'));
     expect(screen.getByText('لا بلاغات.')).toBeTruthy();
   });
 

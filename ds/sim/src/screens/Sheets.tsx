@@ -788,7 +788,7 @@ export function ListingSheet({ listing, onDismiss }: { listing: Listing; onDismi
         <ContactBar value="" label={listing.supplier} market locked={locked} />
         {ownApproved ? (
           <ObjectRow
-            label="عدّل العرض"
+            label="عدّل الإعلان"
             caption="السعر الجديد يذهب للمراجعة كما في ع4"
             onPress={() => {
               dispatch({ type: 'ui/openListing', id: null });
@@ -797,7 +797,7 @@ export function ListingSheet({ listing, onDismiss }: { listing: Listing; onDismi
           />
         ) : null}
         <ObjectRow
-          label="أبلغ عن العرض"
+          label="أبلغ عن الإعلان"
           // عيب جولة التصليح 7و: caption كانت «more» الإنجليزية المتروكة —
           // سطر ثانٍ عربي صادق يشرح أثر البلاغ.
           caption="يصل البلاغ إلى المنصة لمراجعته"

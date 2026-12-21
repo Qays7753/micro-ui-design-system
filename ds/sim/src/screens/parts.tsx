@@ -49,6 +49,7 @@ import type { Debt, Delivery, Movement, Order } from '../data/types';
 import { dateDisplay, filsToMoneyString, time12 } from '../format';
 import { useSim, useSimDispatch } from '../state/store';
 import type { SimState } from '../state/types';
+import { MARKET_BROWSE_SCREENS } from '../state/types';
 import type { Screen } from '../state/types';
 import { useLiveExpiry } from '../motion/useLiveExpiry';
 import { SIM_OPENED_AT } from '../clock';
@@ -358,22 +359,36 @@ export function OwnerTabBar() {
   const order = tabOrder === 'a' ? [items[2]!, items[0]!, items[1]!, items[3]!, items[4]!] : items;
   // بند 1 — القائمة والتقويم طريقتا عرض لنفس شاشة الطلبات: ui.screen يبقى orders.
   const index = order.findIndex((i) => i.key === ui.screen);
-  // ر-17: الضغط على التبويب النشط يعيد إلى الأعلى (ويمسح موضع الشاشة).
+  // قرار 21 (سوق v1 — الجزء 5): في شاشات تصفح السوق الفرعية يبقى الشريط
+  // وتبويب «السوق» مختاراً (السوق آخر التبويبات في الترتيبين).
+  const fallback = MARKET_BROWSE_SCREENS.includes(ui.screen) ? order.length - 1 : 2;
   const active = (key: Screen) => () => {
+    if (key === 'market') {
+      /* قرار 21 (سوق v1 — سلوك TabBar): في M-01 إعادة التمرير إلى
+       * الأعلى، ومن أي شاشة سوق أخرى العودة إلى M-01 بمسح الفلاتر،
+       * ومن تبويب آخر آخر شاشة سوق كما تُركت. */
+      if (ui.screen === 'market') scrollToTopOf('market');
+      else dispatch({ type: 'market/pressTab' });
+      return;
+    }
+    // ر-17: الضغط على التبويب النشط يعيد إلى الأعلى (ويمسح موضع الشاشة).
     if (key === ui.screen) scrollToTopOf(key);
     else dispatch({ type: 'ui/navigate', screen: key });
   };
   return (
     <TabBar
-      value={index < 0 ? 2 : index}
-      onChange={(i) => dispatch({ type: 'ui/navigate', screen: order[i]!.key })}
+      value={index < 0 ? fallback : index}
+      /* قرار 21 (سوق v1): المعالجة كلها في onPress — onChange يُطلق
+       * من المكتبة بعده مباشرة (23.18) فلا يعيد التنقل الأعمى فوق
+       * سلوك التبويب (pressTab/الوجهة). */
+      onChange={() => undefined}
     >
       {order.map((item, i) => (
         <TabBarTab
           key={item.key}
           label={item.label}
           icon={item.icon}
-          selected={i === (index < 0 ? 2 : index)}
+          selected={i === (index < 0 ? fallback : index)}
           onPress={active(item.key)}
         />
       ))}

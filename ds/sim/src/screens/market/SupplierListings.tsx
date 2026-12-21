@@ -256,12 +256,16 @@ export function SupplierListingsScreen() {
    * بعد.» وزر primary «أضف إعلاناً» و«حسابك كمورد» في الأسفل كما هو. */
   const empty = allMine.length === 0;
 
+  /* قرار 21: تسمية سهم الرجوع صادقة مع الشاشة التي جاء منها — التبويب
+   * يفتحها من أي شاشة تصفح سوق (السوق أو المحفوظة). */
+  const backName = state.ui.prevScreen === 'savedListings' ? 'المحفوظة' : 'السوق';
+
   return (
     <div className="sim-screen sim-screen--sub" data-sim-screen-body="myListings">
       {/* §5: «أضف» IconButton في نهاية الشريط العلوي باسمه لقارئ
           الشاشة — لا زر بعرض الشاشة يدفع القائمة للأسفل كل يوم. */}
       <ContextBarShell
-        backTo="السوق"
+        backTo={backName}
         title={MK.mine.title}
         barAction={{ label: MK.actions.add, icon: <PlusIcon size={20} />, onPress: addListing }}
       />

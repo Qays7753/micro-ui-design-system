@@ -41,6 +41,15 @@ async function openYusufFile() {
   await press(await screen.findByRole('button', { name: 'دليل السائقين' }));
   const yusuf = await screen.findByText('يوسف الخطيب');
   await press(yusuf);
+  /* 5ب (بند 165 تاريخيًا): طبقة الخروج (screenPresence) تبقى مركّبة
+     حتى نهاية مؤقت الحركة، وRTL لا يرشّح aria-hidden في getByText،
+     فبطاقة الدليل خلف الملف تُرى للاستعلامات في نافذة الانتقال
+     (ورحلة الاختبار كانت تفحص داخلها: «4.1» مرتين). الانتظار
+     الصادق: حتى تزول طبقة الخروج — عندها رأس الملف وحده في DOM.
+     هذا إصلاح توقيت، والفحص نفسه باقٍ كاملًا. */
+  await waitFor(() => {
+    expect(document.querySelector('.sim-screen-layer--leaving')).toBeNull();
+  });
   await waitFor(() => {
     expect(screen.getAllByText('يوسف الخطيب').length).toBeGreaterThan(0);
   });
