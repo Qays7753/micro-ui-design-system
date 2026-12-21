@@ -1478,7 +1478,7 @@ def main():
             time.sleep(0.5)
             a.record("التوصيل", "تبويب «ملفي» (D-13)",
                      f"الشاشة {a.body()} · الحالة والاستقبال",
-                     a.body() == "driverMine" and a.has("تستقبل الطلبات") and a.has("خطوطي الثابتة"))
+                     a.body() == "driverMine" and a.has("تستقبل الطلبات") and a.has("عمّان ← الزرقاء") and a.has("أضف خطاً"))
             a.tap('.mds-tab-bar button:has-text("الطلبات")', "تبويب «الطلبات» (D-05)")
             time.sleep(0.5)
             a.record("التوصيل", "تبويب «الطلبات» (D-05)",
@@ -1601,15 +1601,23 @@ def main():
             a.shot("driver-prices")
             a.tap('button[aria-label*="رجوع"]', "رجوع من أسعاري")
             time.sleep(0.6)
-            # 151 (75و): زر «أضف خطًا» حُذف — صف «خطوطي الثابتة» في
-            # مجموعة «عملي» يفتح الورقة نفسها (D-15).
-            a.tap('[data-sim-screen] .mds-object-row:has-text("خطوطي الثابتة")', "صف «خطوطي الثابتة» (D-15)")
+            # 165 (D-15 §2719): صف لكل خط يفتح ورقة تعديله
+            # (driverRoute:{index}) وفيها «احذف الخط»، و«أضف خطاً»
+            # للإضافة — بعد أن كان الصف الواحد يفتح الإضافة وحدها.
+            a.tap('[data-sim-screen] .mds-object-row:has-text("عمّان ← الزرقاء")', "صف الخط الثابت (D-15 تعديل)")
             time.sleep(0.8)
             s = a.wait_sheet()
-            a.record("S-سائق", "D-15 خط ثابت (ورقة كاملة)",
+            a.record("S-سائق", "D-15 عدّل الخط (ورقة كاملة)",
+                     f"ورقة «{s['label'] if s else '—'}» · حذف الخط {a.has('احذف الخط')}",
+                     bool(s and "عدّل الخط" in s["label"] and a.has("احذف الخط")))
+            a.close_by_scrim("إغلاق ورقة تعديل الخط")
+            a.tap('[data-sim-screen] .mds-object-row:has-text("أضف خطاً")', "صف «أضف خطاً» (D-15 إضافة)")
+            time.sleep(0.8)
+            s = a.wait_sheet()
+            a.record("S-سائق", "D-15 خط جديد (ورقة كاملة)",
                      f"ورقة «{s['label'] if s else '—'}»",
-                     bool(s and "خط" in s["label"]))
-            a.close_by_scrim("إغلاق ورقة الخط")
+                     bool(s and "خط جديد" in s["label"]))
+            a.close_by_scrim("إغلاق ورقة الخط الجديد")
             a.tap('button:has-text("عدّل معلوماتي")', "«عدّل معلوماتي» (D-16)")
             time.sleep(0.8)
             a.record("S-سائق", "D-16 عدّل معلوماتي", f"الشاشة {a.body()} · تعليق المراجعة",
