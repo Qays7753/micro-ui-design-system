@@ -35,6 +35,7 @@ import {
   Money,
   ObjectRow,
   PriceTierIcon,
+  PlusIcon,
   RouteIcon,
   Section,
   SegmentedControl,
@@ -788,14 +789,31 @@ export function DriverMineScreen() {
             }
             onPress={() => dispatch({ type: 'ui/navigate', screen: 'driverPrices', kind: 'forward' })}
           />
+          {/* 165 (D-15 §2719): سطح لكل خط — الضغط عليه يفتح ورقة
+              التعديل (driverRoute:{index}) وفيها «احذف الخط» بتأكيده،
+              و«أضف خطاً» تبقى متاحة. قبل 165 كان الصف الواحد يفتح
+              ورقة الإضافة وحدها فلا سبيل للتعديل ولا للحذف. */}
+          {driver.routes.map((r, i) => (
+            <ObjectRow
+              key={`${r.days}-${r.fromGovernorate}-${r.toGovernorates}-${i}`}
+              leading={<RouteIcon />}
+              label={`${r.fromGovernorate} ← ${r.toGovernorates}`}
+              caption={`${r.days} · ${r.pickupTime}`}
+              onPress={() => dispatch({ type: 'ui/openSheet', id: `driverRoute:${i}` })}
+            />
+          ))}
+          {!driver.routes.length ? (
+            <ObjectRow
+              leading={<RouteIcon />}
+              label="خطوطي الثابتة"
+              caption="لا خطوط ثابتة"
+              onPress={() => dispatch({ type: 'ui/openSheet', id: 'driverRoute' })}
+            />
+          ) : null}
           <ObjectRow
-            leading={<RouteIcon />}
-            label="خطوطي الثابتة"
-            caption={
-              driver.routes.length
-                ? driver.routes.map((r) => `${r.fromGovernorate} ← ${r.toGovernorates}`).join('؛ ')
-                : 'لا خطوط ثابتة'
-            }
+            leading={<PlusIcon />}
+            label="أضف خطاً"
+            caption="خط ثابت جديد يظهر في البحث على طرقه في أيامه"
             onPress={() => dispatch({ type: 'ui/openSheet', id: 'driverRoute' })}
           />
         </Surface>

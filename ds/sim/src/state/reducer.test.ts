@@ -483,3 +483,112 @@ describe('S-توصيل · سلسلة الرجوع الحقيقية (DIAGNOSIS #5
     expect(b.ui.prevScreen).toBeNull();
   });
 });
+
+/* ── البند 166 (DIAGNOSIS-PHONE): سلسلة الأوراق تبقى فوق الشاشة ────────
+   مسار العلّة (رحلة حجز المالك O-14 ← O-05): ورقة «طلب 1192» فوق شاشة
+   الطلبات، ثم ورقة «من يوصّل الطلب؟» فوقها، ثم اختيار السائق يغلق العليا
+   ويفتح شاشة النموذج — كان الانتقال إلى الشاشة يترك الورقة التحتية
+   مركّبة فوق الشاشة الجديدة تحجب زر «التالي» (subtree intercepts pointer
+   events). العقد بعد الإصلاح: كل مخرج إلى شاشة يفرّغ السلسلة كلها —
+   «الشاشة الجديدة لا يعلوها شيء» — ويبقى «ورقة فوق ورقة» كما هو:
+   إغلاق العليا يعيد التحتية. */
+describe('البند 166 · مخارج الأوراق إلى الشاشات تفرّغ السلسلة كلها', () => {
+  // السلسلة الحية نفسها لكل الاختبارات: الطلب 1192 ثم «من يوصّل؟» فوقه.
+  const chain = () =>
+    run(
+      S(),
+      { type: 'role/enter', role: 'owner' },
+      { type: 'ui/navigate', screen: 'orders', kind: 'tab' },
+      { type: 'ui/openSheet', id: 'object:1192' },
+      { type: 'ui/openSheet', id: 'driverPick:1192' },
+    );
+
+  it('مسار العلّة: اختيار السائق يفتح النموذج بلا ورقة فوقه (O-14 ← O-05)', () => {
+    const s = run(
+      chain(),
+      // PickRow: إغلاق العليا يعيد التحتية، ثم الانتقال إلى الشاشة.
+      { type: 'ui/openSheet', id: null },
+      { type: 'ui/navigate', screen: 'bookingForm', kind: 'forward' },
+    );
+    expect(s.ui.screen).toBe('bookingForm');
+    expect(s.ui.navStack).toEqual(['orders']);
+    // كان هنا: sheet='object:1192' تبقى مركّبة فوق شاشة الحجز.
+    expect(s.ui.sheet).toBeNull();
+    expect(s.ui.sheetStack).toEqual([]);
+  });
+
+  it('التبويب أثناء السلسلة يفرّغها — لا تبقى فوق شاشة التبويب الجديدة', () => {
+    const s = run(chain(), { type: 'ui/navigate', screen: 'today', kind: 'tab' });
+    expect(s.ui.screen).toBe('today');
+    expect(s.ui.navStack).toEqual([]);
+    expect(s.ui.sheet).toBeNull();
+    expect(s.ui.sheetStack).toEqual([]);
+  });
+
+  it('ui/back من شاشة فرعية أثناء السلسلة يفرّغها مع رجوع الشاشة خطوة', () => {
+    // سلسلة فوق شاشة فرعية (ملف السائق): الرجوع مخرج إلى شاشة أيضاً.
+    const s = run(
+      S(),
+      { type: 'role/enter', role: 'owner' },
+      { type: 'ui/navigate', screen: 'delivery', kind: 'tab' },
+      { type: 'ui/navigate', screen: 'driverFile', kind: 'forward' },
+      { type: 'ui/openSheet', id: 'object:1192' },
+      { type: 'ui/openSheet', id: 'driverPick:1192' },
+      { type: 'ui/back' },
+    );
+    expect(s.ui.screen).toBe('delivery');
+    expect(s.ui.prevScreen).toBeNull();
+    expect(s.ui.navStack).toEqual([]);
+    expect(s.ui.sheet).toBeNull();
+    expect(s.ui.sheetStack).toEqual([]);
+  });
+
+  it('رجوع شاشة التبويب (لا ما فوقها) لا يفعل شيئاً — السلسلة لا تمسه', () => {
+    // M5: ui/back بلا prevScreen لا-عملية أصلاً؛ لا يفرّغ سلسلة مفتوحة
+    // فوق تبويب (رجوع أندرويد يغلق الورقة العليا أولاً — ليس هذا طريقه).
+    const before = chain();
+    const s = run(before, { type: 'ui/back' });
+    expect(s).toBe(before); // لا-عملية: نفس الكائن بلا نسخة جديدة
+    expect(s.ui.sheet).toBe('driverPick:1192');
+  });
+
+  it('فتح قصة العرض يفرّغ السلسلة، وإغلاقها لا يعيد أوراقاً ميتة', () => {
+    const s = run(chain(), { type: 'ui/openListing', id: 'M-05' });
+    expect(s.ui.openListing).toBe('M-05');
+    expect(s.ui.sheet).toBeNull();
+    // كان هنا: sheetStack=['object:1192'] تبقى فتعود ورقة الطلب بعد
+    // إغلاق القصة فوق الشاشة.
+    expect(s.ui.sheetStack).toEqual([]);
+    const s2 = run(s, { type: 'ui/openListing', id: null });
+    expect(s2.ui.openListing).toBeNull();
+    expect(s2.ui.sheet).toBeNull();
+    expect(s2.ui.sheetStack).toEqual([]);
+  });
+
+  it('تبديل الدور أثناء السلسلة يفرّغها (لوحة التجربة فوق أي غطاء)', () => {
+    const s = run(chain(), { type: 'role/change', role: 'driver' });
+    expect(s.role).toBe('driver');
+    expect(s.ui.sheet).toBeNull();
+    expect(s.ui.sheetStack).toEqual([]);
+    expect(s.ui.openListing).toBeNull();
+  });
+
+  it('يبقى «ورقة فوق ورقة» كما هو: إغلاق العليا يعيد التحتية (عقد 2a251561)', () => {
+    const s = run(chain(), { type: 'ui/openSheet', id: null });
+    expect(s.ui.sheet).toBe('object:1192');
+    expect(s.ui.sheetStack).toEqual([]);
+    const s2 = run(s, { type: 'ui/openSheet', id: null });
+    expect(s2.ui.sheet).toBeNull();
+    expect(s2.ui.sheetStack).toEqual([]);
+  });
+
+  it('أوراق السوق تبقى استبدالاً: لا سلسلة فوقها ولا تحتها (عقد 2a251561)', () => {
+    const s = run(chain(), { type: 'ui/openSheet', id: 'market-filters' });
+    expect(s.ui.sheet).toBe('market-filters');
+    expect(s.ui.sheetStack).toEqual([]);
+    // وإغلاقها لا يعيد شيئاً من سلسلة ما قبلها.
+    const s2 = run(s, { type: 'ui/openSheet', id: null });
+    expect(s2.ui.sheet).toBeNull();
+    expect(s2.ui.sheetStack).toEqual([]);
+  });
+});
