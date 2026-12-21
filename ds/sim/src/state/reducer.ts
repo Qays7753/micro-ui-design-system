@@ -63,7 +63,14 @@ export function reducer(state: SimState, action: SimAction): SimState {
     case 'role/change':
       // From the sim panel: switch the role WITHOUT touching the data (§5.7 item 5).
       // S3 (K1.3): تبديل الدور مغادرة للشاشة — البحث المعتمد يُمسح.
-      return { ...state, role: action.role, ui: { ...state.ui, search: '' } };
+      // البند 166: وهو مخرج إلى شاشة أيضاً (لوحة التجربة تُلمس فوق أي غطاء):
+      // السلسلة تُفرّغ كلها — لا تبقى ورقة فوق شاشة الدور الجديد، والقصة
+      // المفتوحة تُغلق معها (مخرج الأوراق إلى الشاشات عقد موحّد).
+      return {
+        ...state,
+        role: action.role,
+        ui: { ...state.ui, search: '', sheet: null, sheetStack: [], openListing: null },
+      };
     case 'role/exit':
       // «غيّر الدور» (§5.7 item 5): the role screen opens, the data STAYS.
       return { ...state, role: null, ui: initialUi() };
@@ -526,7 +533,19 @@ export function reducer(state: SimState, action: SimAction): SimState {
       if (kind === 'tab') {
         return {
           ...state,
-          ui: { ...state.ui, screen: action.screen, navKind: 'tab', prevScreen: null, navStack: [], ...seenLog, search: '' },
+          // البند 166: كل مخرج إلى شاشة يفرّغ سلسلة الأوراق كلها —
+          // لا تبقى ورقة مركّبة فوق شاشة التبويب الجديدة.
+          ui: {
+            ...state.ui,
+            screen: action.screen,
+            navKind: 'tab',
+            prevScreen: null,
+            navStack: [],
+            ...seenLog,
+            search: '',
+            sheet: null,
+            sheetStack: [],
+          },
         };
       }
       // forward — دفع الشاشة المغادَرة (أو from الصريح) على السلسلة.
@@ -541,6 +560,13 @@ export function reducer(state: SimState, action: SimAction): SimState {
           navStack: [...state.ui.navStack, from],
           ...seenLog,
           search: '',
+          // البند 166 (مسار العلّة O-14 ← O-05): الانتقال الأمامي من ورقة
+          // إلى شاشة كان يترك الورقة التحتية مركّبة فوق الشاشة الجديدة
+          // (طلب 1192 فوق نموذج الحجز تحجب «التالي») — الشاشة الجديدة لا
+          // يعلوها شيء. «ورقة فوق ورقة» نفسها لا يمسّها هذا: إغلاق العليا
+          // يعيد التحتية (عقد 2a251561 في ui/openSheet فوق).
+          sheet: null,
+          sheetStack: [],
         },
       };
     }
@@ -561,6 +587,9 @@ export function reducer(state: SimState, action: SimAction): SimState {
           navStack,
           // S3 (K1.3): مغادرة الشاشة تمسح البحث المعتمد.
           search: '',
+          // البند 166: الرجوع مخرج إلى شاشة — السلسلة تُفرّغ كلها.
+          sheet: null,
+          sheetStack: [],
         },
       };
     }
@@ -583,7 +612,10 @@ export function reducer(state: SimState, action: SimAction): SimState {
       if (state.ui.ordersView === action.view) return state;
       return { ...state, ui: { ...state.ui, ordersView: action.view } };
     case 'ui/openListing':
-      return { ...state, ui: { ...state.ui, openListing: action.id, sheet: null } };
+      // البند 166: كان يصفّر sheet وحده ويترك sheetStack — فتعود ورقة
+      // ميتة فوق الشاشة بعد إغلاق القصة. القصة تركيب بلا سلسلة: فتحها
+      // يفرّغ السلسلة كلها مع الورقة الحية.
+      return { ...state, ui: { ...state.ui, openListing: action.id, sheet: null, sheetStack: [] } };
     case 'ui/accountPanel':
       // المجموعة 3 (MAIN-SCREENS §5): فتح لوحة الحساب من مربع الحساب
       // وإغلاقها من كل طريق (الستار/السحب/Escape/زر الإغلاق/رجوع أندرويد
