@@ -1347,6 +1347,24 @@ def main():
                 a.tap('button[aria-label="رجوع إلى السوق"]', "رجوع شاشة القسم إلى السوق (تجاوز النقرة الشبحية)")
                 time.sleep(0.7)
 
+            # قرار 21 (سوق v1 — الجزء 5): الشريط يبقى في تصفح السوق
+            # للمالك أيضاً — M-02 بشريطه وتبويب السوق مختار، وضغطه من
+            # داخل السوق يعود إلى M-01.
+            a.tap('button:has-text("كل الأقسام")', "بلاطة «كل الأقسام» (M-02 — قرار 21 للمالك)")
+            time.sleep(0.9)
+            owner_m02_bar = a.count('.mds-tab-bar')
+            owner_m02_sel = page.evaluate(
+                "() => { const b = [...document.querySelectorAll('.mds-tab-bar button')]"
+                ".find((x) => (x.textContent ?? '').trim() === 'السوق');"
+                " return b ? b.getAttribute('aria-selected') : null; }")
+            a.record("قرار 21 (المالك)", "M-02 بشريطه وتبويب السوق مختار",
+                     f"الشاشة {a.body()} — شريط ({owner_m02_bar}) والسوق مختار ({owner_m02_sel})",
+                     a.body() == "marketAllCats" and owner_m02_bar == 1 and owner_m02_sel == "true")
+            a.tap('.mds-tab-bar button:has-text("السوق")', "تبويب «السوق» من M-02 (قرار 21)")
+            time.sleep(0.8)
+            a.record("قرار 21 (المالك)", "تبويب السوق من M-02 يعود إلى M-01",
+                     f"الشاشة {a.body()}", a.body() == "market")
+
             #.persistence (owner decision 2): the DATA saves on the device;
             # the role screen opens at every open (§5.8). Leave a real trace:
             # switch the project to الريف and hide the amounts, reload,
@@ -1711,41 +1729,53 @@ def main():
             a.record("إعلاناتي", "رجوع المحرر بلا تغييرات (لا S-07 — لا شيء متغير)",
                      f"الشاشة {a.body()}",
                      a.body() == "myListings")
-            a.tap('.mds-tab-bar button:has-text("السوق")', "تبويب «السوق» (قرار 50)")
-            a.record("إعلاناتي", "تبويب «السوق»", f"الشاشة {a.body()}", a.body() == "market")
+            # قرار 21 (سوق v1): S-01 شاشة فرعية برأسها — لا شريط تحتها
+            # (لا شريطين سفليين) — الرجوع من سهم «رجوع إلى السوق» في رأسها.
+            a.tap('button[aria-label="رجوع إلى السوق"]', "رجوع من إعلاناتي (S-01 فرعية — قرار 21)")
+            time.sleep(0.8)
+            a.record("إعلاناتي", "سهم الرجوع من S-01 إلى السوق",
+                     f"الشاشة {a.body()}", a.body() == "market")
             # ── شاشات السوق الجديدة: رحلة لكل شاشة (M-02/M-03/M-04/M-09/M-10) ──
             a.tap('button:has-text("كل الأقسام")', "بلاطة «كل الأقسام» (M-02)")
             time.sleep(0.9)
             m02_rows = a.count('.sim-rows .mds-object-row')
-            a.record("M-02", "كل الأقسام",
-                     f"الشاشة {a.body()} — {m02_rows} قسماً بقائمة صفوف",
-                     a.body() == "marketAllCats" and m02_rows >= 20)
-            a.tap('button[aria-label="رجوع إلى السوق"]', "رجوع من كل الأقسام")
-            time.sleep(0.7)
+            # قرار 21: الشريط يبقى في شاشات تصفح السوق — M-02.
+            m02_bar = a.count('.mds-tab-bar')
+            a.record("M-02", "كل الأقسام — والشريط ظاهر (قرار 21)",
+                     f"الشاشة {a.body()} — {m02_rows} قسماً بشريط ({m02_bar})",
+                     a.body() == "marketAllCats" and m02_rows >= 20 and m02_bar == 1)
+            # قرار 21: تبويب السوق من داخل السوق يعود إلى M-01.
+            a.tap('.mds-tab-bar button:has-text("السوق")', "تبويب «السوق» من M-02 (قرار 21)")
+            time.sleep(0.8)
+            a.record("قرار 21", "تبويب السوق من M-02 يعود إلى M-01",
+                     f"الشاشة {a.body()}", a.body() == "market")
             a.tap('button:has-text("التغليف")', "بلاطة قسم «التغليف» (M-03)")
             time.sleep(0.9)
             m03_cells = a.count('.sim-market-filters .mds-filter-cell')
             m03_cards = a.count('.sim-market-grid2 .mds-listing-card')
-            a.record("M-03", "شاشة القسم",
-                     f"الشاشة {a.body()} — {m03_cells} خلايا فلاتر و{m03_cards} بطاقات",
-                     a.body() == "marketCategory" and m03_cells >= 2 and m03_cards >= 1)
+            m03_bar = a.count('.mds-tab-bar')
+            a.record("M-03", "شاشة القسم — والشريط ظاهر (قرار 21)",
+                     f"الشاشة {a.body()} — {m03_cells} خلايا و{m03_cards} بطاقات وشريط ({m03_bar})",
+                     a.body() == "marketCategory" and m03_cells >= 2 and m03_cards >= 1 and m03_bar == 1)
             a.tap('button[aria-label="رجوع إلى السوق"]', "رجوع من القسم")
             time.sleep(0.7)
             # M-04 من فلتر سريع (ب3: الروابط تنقل إلى النتائج).
             a.tap('.sim-market-quick .mds-filter-chip:has-text("موثّق")', "فلتر «موثّق» السريع (M-04)")
             time.sleep(0.9)
             m04_cells = a.count('.sim-market-filters .mds-filter-cell')
-            a.record("M-04", "شاشة النتائج من الفلتر السريع",
-                     f"الشاشة {a.body()} — {m04_cells} خلايا فلاتر",
-                     a.body() == "marketResults" and m04_cells >= 3)
+            m04_bar = a.count('.mds-tab-bar')
+            a.record("M-04", "شاشة النتائج من الفلتر السريع — والشريط ظاهر (قرار 21)",
+                     f"الشاشة {a.body()} — {m04_cells} خلايا وشريط ({m04_bar})",
+                     a.body() == "marketResults" and m04_cells >= 3 and m04_bar == 1)
             a.tap('button[aria-label="رجوع إلى السوق"]', "رجوع من النتائج")
             time.sleep(0.7)
             # M-09 من أول بطاقة، ثم M-10 العارض من المعرض.
             a.tap('.sim-market-grid2 .mds-listing-card >> nth=0', "أول بطاقة (M-09)")
             time.sleep(0.9)
-            a.record("M-09", "تفاصيل الإعلان",
-                     f"الشاشة {a.body()}",
-                     a.body() == "marketListing")
+            m09_bar = a.count('.mds-tab-bar')
+            a.record("M-09", "تفاصيل الإعلان — بلا شريط (قرار 21: شريط التواصل مكانه)",
+                     f"الشاشة {a.body()} — شريط ({m09_bar})",
+                     a.body() == "marketListing" and m09_bar == 0)
             a.tap('.sim-market-gallery', "صورة المعرض (M-10 العارض)")
             time.sleep(0.8)
             viewer = a.count('.mds-gallery-viewer')
@@ -1764,15 +1794,26 @@ def main():
             a.tap('button[aria-label="رجوع إلى السوق"]', "رجوع من التفاصيل")
             time.sleep(0.7)
             a.record("M-09/M-10", "الرجوع إلى السوق", f"الشاشة {a.body()}", a.body() == "market")
-            a.tap('.mds-tab-bar button:has-text("إعلاناتي")', "عودة «إعلاناتي»")
-            a.record("إعلاناتي", "تبويب «إعلاناتي»", f"الشاشة {a.body()}", a.body() == "myListings")
+            # قرار 21: S-01 وجهة تبويبه من شاشات التصفح — الشريط ظاهر في
+            # market فالضغط ممكن، ويخفى بعد الدخول (فرعية برأسها).
+            a.tap('.mds-tab-bar button:has-text("إعلاناتي")', "تبويب «إعلاناتي» من السوق")
+            time.sleep(0.8)
+            s01_bar = a.count('.mds-tab-bar')
+            a.record("إعلاناتي", "S-01 بلا شريط تبويبات (قرار 21)",
+                     f"الشاشة {a.body()} — شريط ({s01_bar})",
+                     a.body() == "myListings" and s01_bar == 0)
+            # الرجوع بسهمه ثم «المحفوظة» من السوق (الشريط ظاهر فيهما).
+            a.tap('button[aria-label="رجوع إلى السوق"]', "رجوع من إعلاناتي إلى السوق")
+            time.sleep(0.8)
+            a.record("إعلاناتي", "الرجوع إلى السوق", f"الشاشة {a.body()}", a.body() == "market")
             a.tap('.mds-tab-bar button:has-text("المحفوظة")', "تبويب «المحفوظة» (قرار 50)")
             # S-سوق: المحفوظة حقيقية الآن (بطاقات محفوظة المورد — كانت
-            # علامة قبل البناء).
+            # علامة قبل البناء) — وقرار 21: M-11 تصفح فالشريط باقٍ فيها.
             saved_cards = a.count(".mds-listing-card")
-            a.record("المحفوظة (M-11)", "المحفوظة الحقيقية (S-سوق)",
-                     f"الشاشة {a.body()} و{saved_cards} بطاقات محفوظة",
-                     a.body() == "savedListings" and saved_cards >= 1)
+            saved_bar = a.count('.mds-tab-bar')
+            a.record("المحفوظة (M-11)", "المحفوظة الحقيقية بشريطها (قرار 21)",
+                     f"الشاشة {a.body()} و{saved_cards} بطاقات وشريط ({saved_bar})",
+                     a.body() == "savedListings" and saved_cards >= 1 and saved_bar == 1)
             a.shot("supplier-listings")
 
         # ═══ المراجع ══════════════════════════════════════════════════════
