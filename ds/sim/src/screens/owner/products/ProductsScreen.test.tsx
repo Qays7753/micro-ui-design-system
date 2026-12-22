@@ -88,6 +88,23 @@ describe('P-22 — قائمة منتجاتي', () => {
     expect(shirt.textContent).toContain('قطعة');
     expect(shirt.textContent).toContain('12.000');
     expect(shirt.textContent).toContain('9.250');
+    // الجزء 2 (ترتيب «منتجاتي»): السعر أهم رقم — في جهة القيمة من الصف.
+    expect(shirt.querySelector('.mds-object-row-value')!.textContent).toContain('12.000');
+    // والسطر الثاني «التكلفة {المبلغ}» وحده (لا «سعر البيع للوحدة» فيه —
+    // قصير فلا يلتف؛ «9 دينار و250 فلس» نص القارئ المخفي داخل Money).
+    expect(shirt.querySelector('.mds-object-row-caption')!.textContent).toContain('التكلفة 9.250');
+    expect(shirt.querySelector('.mds-object-row-caption')!.textContent).not.toContain('سعر البيع للوحدة');
+    // والوحدة لا تُكرر ما في الاسم («طقم عرس · طقم» — الوحدة داخل الاسم):
+    // طقم عرس بلا «· طقم»، وقميص رسمي بوحدته «قطعة».
+    const suit = [...body.querySelectorAll('.mds-object-row')].find((r) => r.textContent?.includes('طقم عرس'))!;
+    expect(suit.querySelector('.mds-object-row-title')!.textContent).toBe('طقم عرس');
+    expect(shirt.querySelector('.mds-object-row-title')!.textContent).toBe('قميص رسمي · قطعة');
+    // والعنوان غير مكرر: الشريط وحده (لا Section ثانٍ تحت الشريط).
+    expect(body.querySelectorAll('.mds-section-title').length).toBe(0);
+    // والصفوف النشطة كلها داخل سطح واحد.
+    const surfaces = [...body.querySelectorAll('.mds-surface')];
+    const activeSurface = surfaces.find((s) => s.querySelector('.mds-object-row')?.textContent?.includes('قميص رسمي'));
+    expect(activeSurface).toBeTruthy();
     // جلسة قياس: بلا مكونات — «غير معروفة».
     const measure = [...body.querySelectorAll('.mds-object-row')].find((r) => r.textContent?.includes('جلسة قياس'))!;
     expect(measure.textContent).toContain('غير معروفة');
