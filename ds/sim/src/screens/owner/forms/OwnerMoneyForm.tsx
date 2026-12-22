@@ -19,7 +19,8 @@ import {
 } from '@micro/ds';
 import { SIM_TODAY } from '../../../data/types';
 import type { FundId } from '../../../data/types';
-import { useSimDispatch } from '../../../state/store';
+import { lastUsedFund } from '../../../data';
+import { useSim, useSimDispatch } from '../../../state/store';
 import { ownerMoney } from '../../../state/ownerForms';
 import { fieldToFils, filsToField, FORM_ERRORS, FormBody, FundChoice, ShowMore } from './shared';
 import type { ReconMode } from './shared';
@@ -30,6 +31,7 @@ type Kind = 'personal' | 'borrowed' | 'loan';
 
 export function OwnerMoneyForm({ onDismiss, recon }: { onDismiss: () => void; recon: ReconMode | null }) {
   const dispatch = useSimDispatch();
+  const state = useSim();
   // وضع المطابقة: lock = "withdraw-personal" / "withdraw-loan" /
   // "deposit-personal" / "deposit-borrowed" (P-52 → القفل حسب السؤال).
   const locked = recon?.lock;
@@ -50,7 +52,9 @@ export function OwnerMoneyForm({ onDismiss, recon }: { onDismiss: () => void; re
   // النوع مقفول حسب السؤال (G-21).
   const [kind, setKind] = useState<Kind>(lockedKind ?? 'personal');
   const [amount, setAmount] = useState(recon ? filsToField(recon.amount) : '');
-  const [fund, setFund] = useState<FundId | undefined>(recon ? recon.fund : undefined);
+  /** فحص المنسق البند 1 — الافتراضي «آخر صندوق استُخدم» (الكونسبت §6)،
+   *  وبالمطابقة صندوق الفرق مقفولًا. */
+  const [fund, setFund] = useState<FundId | undefined>(recon ? recon.fund : lastUsedFund(state.movements));
   const [name, setName] = useState('');
   const [day, setDay] = useState(SIM_TODAY);
   const [note, setNote] = useState('');
@@ -148,8 +152,11 @@ export function OwnerMoneyForm({ onDismiss, recon }: { onDismiss: () => void; re
         </ShowMore>
         {logicError && amountFils > 0 ? <InlineBanner tone="problem" label={logicError} /> : null}
         <SaveState saveState="draft" />
+        {/* §4.1-3 (فحص المنسق البند 2): «حفظ» a.save في شريط الإجراءات —
+            مثبّت أسفل الورقة فوق لوحة المفاتيح، لا زر داخل الجسم. */}
         <SaveButton
-          label={direction === 'deposit' ? 'إيداع' : 'سحب'}
+          label="حفظ"
+          bar
           disabled={!complete}
           save={() => {
             if (!complete || !fund) return;
