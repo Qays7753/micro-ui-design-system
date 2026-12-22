@@ -29,6 +29,7 @@ import { useSim, useSimDispatch } from '../../../state/store';
 import { collectPay, openLinesFor } from '../../../state/ownerForms';
 import { fieldToFils, filsToField, FORM_ERRORS, FormBody, FundChoice, ShowMore } from './shared';
 import type { ReconMode } from './shared';
+import { ShortfallChoice } from './ShortfallChoice';
 import { SaveButton } from '../../../motion/saveButton';
 
 export function CollectPayForm({ onDismiss, recon }: { onDismiss: () => void; recon: ReconMode | null }) {
@@ -47,6 +48,9 @@ export function CollectPayForm({ onDismiss, recon }: { onDismiss: () => void; re
   // P-72 المخطط: تُضبط داخل الحفظ نفسه (لا قراءة مرجع في العرض — قاعدة
   // الـrefs): إن وُجدت زيادة محصّلة يبقى النموذج مفتوحًا ليعرض رسالتها.
   const [overpayPlanned, setOverpayPlanned] = useState(0);
+  // P-71 (مكوّن الوكيل الثاني — يُستدعى ولا يُبنى بديل): تحصيل أقل من
+  // المتبقي على خط «لك» واحد ← «يبقى مستحقاً» أو «لن يُحصَّل» (Q17).
+  const [shortfall, setShortfall] = useState<{ debtId: string; remaining: number } | null>(null);
 
   // الاقتراحات أولًا من الأسماء ذات الخطوط المفتوحة بنفس الاتجاه (P-63-2)
   // وكل سطر منها يحمل «بقي {amount}» إن كان له متبقٍ مفتوح.
@@ -75,6 +79,26 @@ export function CollectPayForm({ onDismiss, recon }: { onDismiss: () => void; re
   );
   const complete = party.trim() !== '' && amountFils > 0 && fund !== undefined && preview.ok;
   const logicError = preview.ok ? null : FORM_ERRORS[preview.error ?? 'E-AMOUNT'];
+
+  // P-71 — سؤال التحصيل الناقص (مكوّن الوكيل الثاني ShortfallChoice):
+  // بعد الحفظ على خط واحد وبقي فيه متبقٍ.
+  if (shortfall !== null) {
+    return (
+      <Sheet label="تحصيل أو سداد" variant="form" onDismiss={onDismiss}>
+        <FormBody>
+          <ShortfallChoice
+            remaining={shortfall.remaining}
+            onChoose={(choice) => {
+              if (choice === 'writeoff') {
+                dispatch({ type: 'debt/writeoff', debtId: shortfall.debtId, amount: shortfall.remaining });
+              }
+              onDismiss();
+            }}
+          />
+        </FormBody>
+      </Sheet>
+    );
+  }
 
   // P-72 — الزيادة المحصَّلة على طلب: «تم احتساب الزيادة {amount} لصالحك».
   if (overpay !== null) {
@@ -147,8 +171,14 @@ export function CollectPayForm({ onDismiss, recon }: { onDismiss: () => void; re
             dispatch({ type: 'form/collectPay', input: { ...input, fund } });
             // P-72: الزيادة المحصّلة تُعرض بعد ✓ بلا إغلاق.
             setOverpayPlanned(preview.overpayKept);
+            // P-71: الناقص على خط واحد يعرض سؤاله بعد ✓ (يبقى
+            // مستحقاً / لن يُحصَّل) — المتبقي بعد هذا التحصيل.
+            const lines = openLinesFor(state.debts, party, 'forYou');
+            if (direction === 'collect' && !prior && lines.length === 1 && amountFils < lines[0]!.remaining) {
+              setShortfall({ debtId: lines[0]!.id, remaining: lines[0]!.remaining - amountFils });
+            }
           }}
-          closeSheetOnShown={overpayPlanned === 0}
+          closeSheetOnShown={overpayPlanned === 0 && shortfall === null}
           onSaveShown={() => {
             if (overpayPlanned > 0) setOverpay(overpayPlanned);
           }}
