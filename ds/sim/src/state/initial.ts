@@ -222,6 +222,8 @@ export function initialState(): SimState {
     project: 'yasmine',
     buyer: false,
     amountsHidden: false,
+    // §3.1: أول فتح «شهر» (معيار 8: الاختيار محفوظ بين الزيارات).
+    dashboardPeriod: 'month',
     movements: MOVEMENTS.map((m) => ({ ...m })),
     debts: DEBTS.map((d) => ({ ...d })),
     // جولة المستخدم ا-12: طلبا حلويات بيت الريف (2041 مؤكد، 2042 مسودة) عاشا

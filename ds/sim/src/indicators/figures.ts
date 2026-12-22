@@ -181,6 +181,8 @@ export interface RankedProduct {
   value: number;
   /** Σ الكمية. */
   qty: number;
+  /** وحدة البند («قطعة»، «طقم») — لجملة الكمية «40 صحناً». */
+  unit: string;
   /** الربح المتوقع (فلس) — null حين التكلفة مجهولة (الأعلى ربحاً فقط). */
   profit: number | null;
   /** تكلفة الوحدة (فلس) — للجملة «للوحدة». */
@@ -223,6 +225,7 @@ export function topSellersAndProfit(
         product: l.product,
         value: 0,
         qty: 0,
+        unit: l.unit,
         profit: 0,
         unitCost,
         lines: 0,
@@ -335,7 +338,7 @@ export interface NetWorthFigures {
   netWorth: number | null;
   /** المصادر (§4.4) — null components حين الافتتاحي غير معروف. */
   sources: {
-    opening: number | null;
+    opening: number;
     personalDeposits: number;
     personalWithdrawals: number;
     /** صافي الربح منذ البداية. */
