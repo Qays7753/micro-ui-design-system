@@ -78,27 +78,54 @@ body {
   display: block;
   width: 100%;
 }
-/* M5 — طبقات انتقال الشاشات (screenPresence): الخارجة مطلقة فوق الصفحة
-   لا تعترض اللمس (3.5-1)، والداخلة في التدفق الطبيعي فالتمرير سليم. */
+/* M5 — طبقات انتقال الشاشات (screenPresence): الخارجة فوق الصفحة لا
+   تعترض اللمس (3.5-1)، والداخلة في التدفق الطبيعي فالتمرير سليم. */
 .sim-screen-host {
   position: relative;
   display: flex;
   flex-direction: column;
   min-height: 100%;
 }
+/* الجزء 1 (خيال الصفحة السابقة — بلاغ المالك 22/12/2026): الداخلة تحمل
+   خلفية canvas فلا تظهر الصفحة القديمة من فراغاتها (كانت بلا خلفية
+   والقديمة تحتها تُرى من هوامشها الفارغة). */
 .sim-screen-layer {
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
   min-height: 0;
+  background: var(--mds-color-canvas);
 }
+/* الجزء 1-2 (القرار 81و وSCREEN-TRANSITION-GHOST): ما دامت طبقة خارجة
+   موجودة فقط — في الفتح الأمامي الداخلة فوقها (relative;z-index:1) فلا
+   تقفز الخارجة فوقها بعد انتهاء حركة الدخول حين يزول transform ويفتقد
+   الداخلة سياق التكديس (~100ms حتى مهلة +80). لا z-index دائم على
+   الطبقة الحالية بعد حذف الخارجة — يحبس Toast ورسائل الأسفل تحت مضيف
+   شريط التبويبات (z 20 على مستوى الهيكل). */
+.sim-screen-layer--over-exit {
+  position: relative;
+  z-index: 1;
+}
+/* الجزء 1-4: الخارجة ثابتة (position: fixed لا absolute على المضيف)
+   وبهندسة المضيف الملتقطة لحظة المغادرة (top/height inline من
+   screenPresence) — فالنافذة تُصفَّر للداخلة (ت9) ولا تتأثر بها الطبقة
+   الثابتة: يُضبط scrollTop لها بمقدار التمرير فتتجمد الصفحة القديمة
+   كما رآها — اللاصق لاصق في مكانه والشريط الثابت أسفلها والمحتوى
+   الممرَّر في موضعه، بلا قفزة. وفي الرجوع (z-index: 2 —
+   --leaving--above أدناه) تنزلق خارجاً فوق الراجعة فتُكشف تحتها بدل
+   أن تختلطا. */
 .sim-screen-layer--leaving {
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   background: var(--mds-color-canvas);
   overflow: hidden;
+}
+/* الجزء 1-3: الرجوع — الخارجة فوق الراجعة (كانت الراجعة تُرسم فوقها
+   وهي نصف شفافة 0.6 فتختلطان طوال حركة الرجوع). */
+.sim-screen-layer--leaving--above {
+  z-index: 2;
 }
 /* M5 ح09 — طبقات السحب من الحافة: الطبقة السابقة تُكشف تحت الحالية
    (حقيقية من ScreenRouter بمفتاح مثبّت)، والحالية فوقها تتبع الإصبع.

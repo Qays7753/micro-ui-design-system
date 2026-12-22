@@ -6,8 +6,9 @@
  * the app owns (BATCH2-SPECS §8: the chart is a PATTERN the app draws inside
  * a library Surface, not a library component).
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { scrollToTopOf } from '../motion/scrollRestore';
+import { useScreenKey, useScreenPinned } from '../motion/screenPresence';
 import type { ComponentType, ReactNode } from 'react';
 import {
   AskAboutThis,
@@ -67,9 +68,11 @@ import type { SimAction, SimState as SimStateT } from '../state/types';
 /** S3 (K1.3، 21.1): سجلّ بحث الشريط الكامل — عناصر «مشروعي الآن»
  *  مصادرها هنا (todayNeedsYouList وprojectView)، والباقي من
  *  baseBarSearchItems في barSearch.tsx (بلا استيراد دائري). الشاشة
- *  الغائبة لا بحث في شريطها. */
-function simBarSearchItems(state: SimStateT): BarSearchItem[] | null {
-  if (state.role === 'owner' && state.ui.screen === 'today') {
+ *  الغائبة لا بحث في شريطها. الجزء 1: الشاشة تُمرَّر من الشريط
+ *  (بمفتاح التثبيت في طبقة الخروج) لا من المخزن — فلا يتبدّل سجلّ
+ *  بحث الصفحة المغادَرة إلى سجلّ الجديدة أثناء خروجها. */
+function simBarSearchItems(state: SimStateT, screen: string): BarSearchItem[] | null {
+  if (state.role === 'owner' && screen === 'today') {
     const needs = todayNeedsYouList(state);
     const soon = projectView(state)
       .orders.filter((o) => o.dueDate === '2026-11-27' || o.dueDate === '2026-11-28')
@@ -92,7 +95,7 @@ function simBarSearchItems(state: SimStateT): BarSearchItem[] | null {
     ];
     return todayItems;
   }
-  return baseBarSearchItems(state, []);
+  return baseBarSearchItems(state, [], screen);
 }
 
 /** The internal marker at an unbuilt component's place (SA7's rule).
@@ -176,14 +179,22 @@ export function ScreenDate() {
 export function ContextBarShell({ backTo, variant = 'sub', title, onMore, barAction }: { backTo?: string; variant?: 'main' | 'sub'; title?: string; onMore?: () => void; barAction?: { label: string; icon: ReactNode; onPress: () => void } } = {}) {
   const dispatch = useSimDispatch();
   const { notifications, role, ui } = useSim();
+  /* الجزء 1 (خيال الصفحة السابقة، بلاغ المالك 22/12/2026): الشاشة
+     تُقرأ بمفتاح التثبيت لا من المخزن مباشرة — طبقة الخروج في
+     screenPresence تعيد رسم الصفحة المغادَرة أثناء حركتها، وكان
+     شريطها يقلب عنوانه إلى اسم الشاشة الجديدة ويفقد بحثه (قيس:
+     «السوق» صارت «تفاصيل الإعلان» واختلف ارتفاع الشريط 59px في أول
+     إطار) فتتحرك الصفحة القديمة وهي تخرج. بالمفتاح المثبّت يبقى
+     الشريط كما رآه المستخدم. */
+  const screenKey = useScreenKey(ui.screen);
   // S3: ربط البحث — null حين الشاشة الحالية بلا بحث (K1.3).
-  const barSearch = useBarSearch(simBarSearchItems);
+  const barSearch = useBarSearch(simBarSearchItems, screenKey);
   // اسم الشاشة الحالية للمربع (القرار 39) — احتياط «مايكرو» (القرار 73و)
   //  إن خرج المفتاح.
   // S-سوق (M-03/M-04/S-05): اسم الشاشة الحالي — التجاوز من الشاشة نفسها
   // حين يكون الاسم سياقاً (اسم القسم، أو عنوان النتائج، أو خطوة المحرر).
   const barName =
-    title ?? SCREEN_NAMES[ui.screen as keyof typeof SCREEN_NAMES] ?? 'مايكرو';
+    title ?? SCREEN_NAMES[screenKey as keyof typeof SCREEN_NAMES] ?? 'مايكرو';
   // المجموعة 3 (§5.1): مربع الحساب يفتح لوحة الحساب لكل الأدوار (كان
   // تلميح القفل ا-11 للدور الواحد — رجعت الإجابة لوحةً حقيقية بأقسامها).
   // §5.2.9: the notifications carry their own role — the bell shows the
@@ -200,9 +211,20 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore, barAct
   const isGuest = role === 'guest';
 
   // 23.16: the bottom hairline shows ONLY while content scrolled under.
+  // الجزء 1: داخل طبقة الخروج (مثبّتة) يتجمّد الحد عند آخر قيمة عاشها —
+  // النافذة تُصفّر للشاشة الداخلة (ت9) فيصل حدث تمرير لا يعني الصفحة
+  // الخارجة، فلا يومض حدُّ شريطها أثناء خروجها.
   const [scrolled, setScrolled] = useState(false);
+  const pinned = useScreenPinned();
+  const pinnedRef = useRef(false);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 0);
+    pinnedRef.current = pinned;
+  }, [pinned]);
+  useEffect(() => {
+    const onScroll = () => {
+      if (pinnedRef.current) return;
+      setScrolled(window.scrollY > 0);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
