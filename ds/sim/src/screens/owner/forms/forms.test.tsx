@@ -69,9 +69,11 @@ describe('نماذج العمليات (P-63/P-64/P-65/P-66) — السلك من 
     expect(screen.getByText('من مالي الشخصي')).toBeTruthy();
   });
 
-  it('«بيع أو طلب» يبقى على ورقة الحركة العامة (P-60 للوكيل الثاني)', async () => {
+  it('«بيع» يفتح نموذج P-60 «بيع أو طلب» (وصل من الوكيل الثاني)', async () => {
     await openByQuickAction('بيع'); // البلاطة: بيع (مميز)
-    await waitFor(() => expect(document.querySelector('.mds-sheet-title')?.textContent).toBe('سجّل حركة'));
+    await waitFor(() =>
+      expect(document.querySelector('[role=dialog][aria-label="بيع أو طلب"]')).toBeTruthy(),
+    );
   });
 
   it('وضع المطابقة: ورقة المطابقة تفتح من زرها في شاشة اليوم وتعرض المسجّل وخياراته', async () => {

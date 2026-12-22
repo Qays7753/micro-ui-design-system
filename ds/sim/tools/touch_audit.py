@@ -570,10 +570,14 @@ def main():
             # «نقد» و«حساب» لا ثلاثة)، والتنقّل للشاشات عبر التبويبات فوق.
             # QuickActions الحقيقية (grid المجموعة 1): البلاطات
             # mds-quick-actions-tile (كانت رقاقات chip قبل grid 3.3).
-            a.tap('.mds-quick-actions-tile >> nth=0', "الزر السريع الأول")
-            s = a.wait_sheet()
-            a.record("مشروعي الآن", "الزر السريع", f"ورقة الحركة «{s['label'] if s else '—'}»", s is not None)
-            a.close_by_scrim("إغلاق ورقة الزر السريع")
+            # 0.18.0: البلاطة الأولى «بيع» تفتح نموذج P-60 (ملء الشاشة،
+            # حوار بالاسم — ليس mds-sheet).
+            a.tap('.mds-quick-actions-tile >> nth=0', "الزر السريع الأول (بيع)")
+            time.sleep(1.0)
+            sale_today = page.evaluate("Boolean(document.querySelector('[role=dialog][aria-label=\"بيع أو طلب\"]'))")
+            a.record("مشروعي الآن", "الزر السريع «بيع» ← نموذج P-60", f"نموذج البيع مفتوح ({sale_today})", sale_today)
+            a.tap('[role=dialog][aria-label="بيع أو طلب"] button:has-text("رجوع")', "إغلاق نموذج البيع (اليوم)")
+            time.sleep(0.8)
             # القرار 75 (ج.1): قسم «رصيدك» خليتا P3 — «في الصناديق» و«لك
             #  وعليك» بسطرَي عدّ (أزرار مصدر) تفتح «المالية» (المرجع:
             #  «والسطح كله يفتح المالية» — بند DIAGNOSIS مفتوح للسطح
@@ -611,13 +615,18 @@ def main():
             a.record("المالية", "لا زر «سجّل حركة» في الترويسة (بند 4)", f"أزرار العملية في المالية ({no_op_btn})", no_op_btn == 0)
             # 0.18.0 — نموذج لكل عملية: «بيع» (الأول) يبقى على ورقة الحركة
             # (P-60 للوكيل الثاني)، والثلاثة الباقية تفتح نماذجها (P-63/64/65).
+            # P-60 «بيع أو طلب» (وصل من الوكيل الثاني): نموذج ملء الشاشة
+            # (sim-form-sheet وليس mds-sheet) — يُتحقق من حواره بالاسم.
             a.tap('.mds-quick-actions-tile >> nth=0', "الزر السريع الأول (بيع — المالية)")
-            s = a.wait_sheet()
-            a.record("المالية", "الزر السريع «بيع» ← ورقة الحركة (P-60 للثاني)", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "سجّل حركة")
-            a.shot("owner-movement-form")
-            # The AmountField really types.
-            a.fill('.mds-sheet input[inputmode="decimal"]', "45")
-            a.close_by_scrim("إغلاق ورقة الحركة")
+            time.sleep(1.0)
+            sale_open = page.evaluate("(() => { const d = document.querySelector('[role=dialog][aria-label=\"بيع أو طلب\"]'); return Boolean(d && d.getBoundingClientRect().height > 400); })()")
+            a.record("المالية", "الزر السريع «بيع» ← نموذج P-60 (الثاني)", f"نموذج «بيع أو طلب» مفتوح ({sale_open})", sale_open)
+            a.shot("owner-sale-form")
+            a.tap('[role=dialog][aria-label="بيع أو طلب"] button:has-text("رجوع")', "إغلاق نموذج البيع (رجوع)")
+            time.sleep(0.8)
+            ghost_sale = page.evaluate("Boolean(document.querySelector('[role=dialog][aria-label=\"بيع أو طلب\"]'))")
+            if ghost_sale:
+                a.close_by_scrim("إغلاق نموذج البيع بالستار")
             # P-63 «تحصيل أو سداد»: البلاطة الثانية.
             a.tap('.mds-quick-actions-tile >> nth=1', "الزر السريع الثاني (تحصيل — المالية)")
             s = a.wait_sheet()
@@ -750,10 +759,12 @@ def main():
                      f"صف مستقل {orders_row_buttons} زر، بلاطات السطر {strip_tiles} (سهمان و+ والمنتجات والتبديل)",
                      strip_tiles == 5 and orders_row_buttons == 0)
             a.tap('button[aria-label*="أضف طلباً"]', "زر + «أضف طلباً لليوم» (اليوم المحدد — القرار 77)")
-            s = a.wait_sheet()
-            a.record("الطلبات", "«أضف طلباً لليوم»", f"ورقة «{s['label'] if s else '—'}» بتاريخ اليوم معبأً",
-                     s and s["label"] == "طلب جديد")
-            a.close_by_scrim("إغلاق طلب جديد")
+            time.sleep(1.0)
+            # P-60 (الثاني): نموذج ملء الشاشة — التاريخ المحدد مسبقًا فيه.
+            order_today = page.evaluate("(() => { const d = document.querySelector('[role=dialog][aria-label=\"بيع أو طلب\"]'); if (!d) return false; const chips = [...d.querySelectorAll('button')].map((b) => b.textContent); return chips.some((t) => t && t.includes(\"اليوم\")); })()")
+            a.record("الطلبات", "«أضف طلباً لليوم»", f"نموذج «بيع أو طلب» بتاريخ اليوم معبأً ({order_today})", order_today)
+            a.tap('[role=dialog][aria-label="بيع أو طلب"] button:has-text("رجوع")', "إغلاق نموذج الطلب")
+            time.sleep(0.8)
             # بند 1 + §4.3: التقويم هو الافتراضي — شبكة المربعات الحقيقية
             # ولا WeekStrip (لا يُستعمل في الطلبات)، ولا رجوع (نفس الشاشة)،
             # والتبويب منتحل.

@@ -2751,3 +2751,28 @@ button.sim-later--tap {
 .sim-recon-questions > .mds-surface + .mds-surface {
   margin-top: var(--mds-space-4);
 }
+
+/* ── استضافة نموذج ملء الشاشة (P-60/P-61/P-62 — استضافة أدنى 0.18.0) ──
+   نموذج «بيع أو طلب» يركّبه SharedSheets بصفته div.sim-form-sheet بلا
+   ورقة المكتبة، فوصل بلا تموضع (static تحت المحتوى فلا يُرى أصلاً).
+   هذه الاستضافة الأدنى تجعله فوق كل شيء في طبقة الأوراق حتى يبنيه
+   صاحبه على ورقة المكتبة الحقيقية (3.5 Sheet size=full — DIAGNOSIS). */
+.sim-form-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: var(--mds-layer-sheet, 40);
+  background: var(--mds-color-surface, #fff);
+  overflow-y: auto;
+  padding: var(--mds-space-4, 16px);
+  padding-top: max(var(--mds-space-4, 16px), env(safe-area-inset-top));
+}
+
+.sim-form-sheet__title {
+  margin: 0 0 var(--mds-space-4, 16px);
+}
+
+.sim-form-sheet__actions {
+  display: flex;
+  gap: var(--mds-space-2, 8px);
+  margin-top: var(--mds-space-4, 16px);
+}

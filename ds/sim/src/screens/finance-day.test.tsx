@@ -102,34 +102,31 @@ describe('جولة المستخدم — المالية تعمل من أولها 
 
   test('ر2.2: تحويل 45 من درج الكاش إلى الحساب من مدخل «حوّل»', async () => {
     await ownerFinance();
-    // مدخل التحويل الصريح في المالية (ليس من بلاطة البيع).
+    // 0.18.0: مدخل «حوّل» يفتح نموذج التحويل P-66 (من/إلى بالرصيد تحت
+    // كل صندوق وزر تبديل — لا ورقة الحركة العامة).
     await press(screen.getByText('حوّل'));
     await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
+    expect(document.querySelector('.mds-sheet-title')?.textContent).toBe('تحويل');
+    // الافتراضي من النقد (درج الكاش) إلى الحساب — اكتب المبلغ واحفظ.
     type(/المبلغ/, '45');
-    await pickFund(/^درج الكاش/, 0);
-    await pickFund(/^الحساب/, 1);
-    // الصندوق نفسه في «إلى»: خطأ ظاهر والحفظ معطّل
-    await pickFund(/^درج الكاش/, 1);
-    expect(screen.getByText('من وإلى لا يكونان الصندوق نفسه.')).toBeTruthy();
-    const save = screen.getByText('احفظ الحركة').closest('button')!;
-    expect(save.hasAttribute('disabled')).toBe(true);
-    // صحّح «إلى» إلى الحساب واحفظ
-    await pickFund(/^الحساب/, 1);
+    const save = document.querySelector('.sim-save-btn')!;
     await press(save);
+    await act(async () => { await new Promise((r) => setTimeout(r, 500)); });
     const bankTile = [...document.querySelectorAll('.mds-tile')]
       .find((el) => el.textContent?.includes('الحساب'));
     expect(bankTile?.textContent).toContain('372.25');
   });
 
-  test('الحفظ معطّل بلا مبلغ في ورقة التحويل، والسبب مكتوب', async () => {
+  test('الحفظ معطّل بلا مبلغ في نموذج التحويل P-66، والصندوقان نفسهما مرفوضان', async () => {
     await ownerFinance();
     await press(screen.getByText('حوّل'));
     await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
-    const save = screen.getByText('احفظ الحركة').closest('button')!;
+    const save = document.querySelector('.sim-save-btn')!;
     expect(save.hasAttribute('disabled')).toBe(true);
-    expect(screen.getByText('اكتب المبلغ.')).toBeTruthy();
     type(/المبلغ/, '45');
-    await pickFund(/^درج الكاش/, 0);
+    // الصندوقان نفسهما (الافتراضيان مختلفان — اجعل «إلى» كـ«من»)
+    await pickFund(/^درج الكاش/, 1);
+    expect(screen.getByText('من وإلى لا يكونان الصندوق نفسه.')).toBeTruthy();
     await pickFund(/^الحساب/, 1);
     expect(screen.queryByText('من وإلى لا يكونان الصندوق نفسه.')).toBeNull();
   });
