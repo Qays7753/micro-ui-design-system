@@ -6,7 +6,7 @@
  * بتاريخ المرتجع ثم من المتبقي، والزائد يُرد). الشكل: MANAGE 4.3
  * — حقول المبلغ وخيارا الرد وتاريخ المرتجع، ثم «تأكيد» و«رجوع».
  */
-import { AmountField, Button, DateLine, FundPicker, SaveState, SegmentedControl } from '@micro/ds';
+import { ActionBar, AmountField, DateLine, FundPicker, SaveState, SegmentedControl, Sheet } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../../state/store';
 import { FUNDS, SIM_TODAY, fundBalance } from '../../../data';
@@ -51,10 +51,7 @@ export function ReturnSheet({ orderId, onDone }: { orderId: string; onDone: () =
   if (!order || done) return null;
 
   return (
-    <div className="mds-sheet-stack mds-sheet-stack--top" role="dialog" aria-label="مرتجع">
-      <div className="sim-form-sheet">
-        <h2 className="mds-type-title-section sim-form-sheet__title">مرتجع</h2>
-        <div className="sim-sheet__body">
+    <Sheet label="مرتجع" variant="form" onDismiss={onDone}>
           <AmountField
             label="المبلغ"
             value={amountText}
@@ -96,36 +93,29 @@ export function ReturnSheet({ orderId, onDone }: { orderId: string; onDone: () =
           {error ? <p className="sim-form-help sim-form-help--error">{error}</p> : null}
           <DateLine value={SIM_TODAY} today={SIM_TODAY} />
           <SaveState saveState="draft" />
-          <div className="sim-form-sheet__actions">
-            <Button variant="secondary" onPress={onDone}>رجوع</Button>
-            <Button
-              variant="primary"
-              disabled={!complete}
-              onPress={() => {
-                if (!complete) return;
-                if (amount > netRevenue) {
-                  setError('مبلغ المرتجع أكبر من قيمة الطلب'); // E-RETURN-AMOUNT
-                  return;
-                }
-                if (amount <= 0) {
-                  setError('المبلغ يجب أن يكون أكبر من صفر'); // E-AMOUNT
-                  return;
-                }
-                dispatch({
-                  type: 'order/return',
-                  id: orderId,
-                  amount,
-                  refund: refundable > 0 && refundMode === 'now' ? { mode: 'now', fund } : { mode: 'later' },
-                });
-                setDone(true);
-                onDone();
-              }}
-            >
-              تأكيد
-            </Button>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+        <ActionBar
+          label="تأكيد"
+          disabled={!complete}
+          onPress={() => {
+            if (!complete) return;
+            if (amount > netRevenue) {
+              setError('مبلغ المرتجع أكبر من قيمة الطلب'); // E-RETURN-AMOUNT
+              return;
+            }
+            if (amount <= 0) {
+              setError('المبلغ يجب أن يكون أكبر من صفر'); // E-AMOUNT
+              return;
+            }
+            dispatch({
+              type: 'order/return',
+              id: orderId,
+              amount,
+              refund: refundable > 0 && refundMode === 'now' ? { mode: 'now', fund } : { mode: 'later' },
+            });
+            setDone(true);
+            onDone();
+          }}
+        />
+      </Sheet>
+    );
 }

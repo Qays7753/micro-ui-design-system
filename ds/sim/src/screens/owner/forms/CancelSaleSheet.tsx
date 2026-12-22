@@ -9,7 +9,7 @@
  * المجدول أصلًا — الحالة تتأكد قبل الفتح)، وE-OVERPAY إذا جاوز
  * المحتفَظ به الدفعات.
  */
-import { AmountField, Button, DateLine, FundPicker, SaveState, SegmentedControl, TextField } from '@micro/ds';
+import { ActionBar, AmountField, DateLine, FundPicker, SaveState, SegmentedControl, Sheet } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../../state/store';
 import { FUNDS, SIM_TODAY, fundBalance, orderPaid } from '../../../data';
@@ -45,11 +45,8 @@ export function CancelSaleSheet({ orderId, onDone }: { orderId: string; onDone: 
   if (!order || order.status === 'cancelled' || done) return null;
 
   return (
-    <div className="mds-sheet-stack mds-sheet-stack--top" role="dialog" aria-label="إلغاء الطلب">
-      <div className="sim-form-sheet">
-        <h2 className="mds-type-title-section sim-form-sheet__title">إلغاء الطلب</h2>
-        <p className="sim-form-help">سيُلغى الطلب.</p>
-        <div className="sim-sheet__body">
+    <Sheet label="إلغاء الطلب" variant="form" onDismiss={onDone}>
+      <p className="sim-form-help">سيُلغى الطلب.</p>
           {hasPrepaid ? (
             <>
               <AmountField
@@ -92,47 +89,29 @@ export function CancelSaleSheet({ orderId, onDone }: { orderId: string; onDone: 
           )}
           <DateLine value={SIM_TODAY} today={SIM_TODAY} />
           <SaveState saveState="draft" />
-          <div className="sim-form-sheet__actions">
-            <Button variant="secondary" onPress={onDone}>رجوع</Button>
-            <Button
-              variant="primary"
-              disabled={!complete}
-              onPress={() => {
-                if (!complete) return;
-                if (hasPrepaid && (!Number.isFinite(keep) || keep < 0 || keep > prepaid)) {
-                  setError('المبلغ أكبر من المتبقي'); // E-OVERPAY
-                  return;
-                }
-                dispatch({
-                  type: 'order/cancelSale',
-                  id: orderId,
-                  kept: hasPrepaid ? Math.min(keep, prepaid) : 0,
-                  refund:
-                    hasPrepaid && remaining > 0 && refundMode === 'now'
-                      ? { mode: 'now', fund }
-                      : { mode: 'later' },
-                });
-                setDone(true);
-                onDone();
-              }}
-            >
-              تأكيد
-            </Button>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+        <ActionBar
+          label="تأكيد"
+          disabled={!complete}
+          onPress={() => {
+            if (!complete) return;
+            if (hasPrepaid && (!Number.isFinite(keep) || keep < 0 || keep > prepaid)) {
+              setError('المبلغ أكبر من المتبقي'); // E-OVERPAY
+              return;
+            }
+            dispatch({
+              type: 'order/cancelSale',
+              id: orderId,
+              kept: hasPrepaid ? Math.min(keep, prepaid) : 0,
+              refund:
+                hasPrepaid && remaining > 0 && refundMode === 'now'
+                  ? { mode: 'now', fund }
+                  : { mode: 'later' },
+            });
+            setDone(true);
+            onDone();
+          }}
+        />
+      </Sheet>
+    );
 }
 
-/** حقل العميل النصي (يستعمله P-60 لاحقًا — نتركه محليًا هنا). */
-export function CustomerNameField(props: { label: string; value: string; onChange: (v: string) => void; error?: string }) {
-  return (
-    <TextField
-      label={props.label}
-      value={props.value}
-      onChange={props.onChange}
-      {...(props.error ? { error: true } : {})}
-    />
-  );
-}

@@ -1597,5 +1597,5 @@
 
 - **الدليل:** قياس DOM قبل/بعد (static y=1962 ← fixed y=0 z=40)، و`logs/touch-owner-{chromium,webkit}-0180.log` بعد الإصلاح.
 
-- **الحالة:** مفتوح — للوكيل الثاني (الاستضافة المؤقتة على main تجعل الزر قابلًا للاستعمال في 0.18.0).
+- **الحالة:** مُغلق (الوكيل الثاني، جولة 0.18.0+) — P-60 على ورقة المكتبة الحقيقية (Sheet variant=form size=full): رأس context-bar وزر رجوع وActionBar مثبت أسفل. الدليل: logs/probe-171/report.json (chromium وwebkit × 360 و320 وخط 200%: title='بيع أو طلب'، backInside=true، actionPinned=0)، واللقطات logs/probe-171/171-*.png، وأداة القياس tools/ds-gates/probe-171-p60-sheet.py. عنوان التاريخ ظاهر (23.1)، وبلا min — أي تاريخ من التقويم، والحالات الثلاث (قبل اليوم/اليوم/بعده) مغطاة في اختبارات النموذج.
 
