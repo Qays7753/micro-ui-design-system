@@ -1,0 +1,661 @@
+/*
+ * FilterChips.css — BRIEF 9.1 + 23.2 + 23.16 + owner amendment to 23.1(4).
+ * Every value is a token reference; no raw hex/px/ms in this file
+ * (ds-raw-values).
+ */
+
+/* The scroll row: 48-high touch zone, horizontal scroll, no arrows, no edge
+   fades (gradients banned), hidden scrollbar; end padding 16 (23.16). */
+.mds-filter-chips {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-chip-gap);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--mds-size-touch-min);
+  /* 79(…) / القسم 3 + ف20 (MICRO-POLISH-R2-1.0): سطر واحد يتحرك
+     أفقياً — «بلا لفّ على سطرين. الأحجام المختلفة طبيعية في شريط
+     واحد». التفاف القرار 65/#84 لصفوف الفلاتر ملغى هنا؛ صف
+     الاختصارات (75و) كان أول المستثنين واليوم الصف كله بالاستثناء
+     نفسه: حافة ظاهرة ≥ scroll-peek-min (ضمان المكوّن نفسه، أسفل)
+     وشريط تمرير مخفي (ف1). الخلايا layout="cells" تظل كما هي
+     (ملحق ب: أربع خلايا بلا تمرير). */
+  flex-wrap: nowrap;
+  /* أ17 (#24): the row's own block padding would stack on the chip's
+     touch box and grow the row past 48 — it stays 0. */
+  padding-block: 0;
+  padding-inline: 0;
+  overflow-x: auto;
+  /* iOS Safari (16.4+, a target) ignores scrollbar-width — the WebKit rule
+     below hides the bar there; documented deviation like TextField's
+     ::selection (REPORT S4-3). */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
+}
+
+.mds-filter-chips::-webkit-scrollbar {
+  display: none;
+}
+
+/* The last chip keeps the 16 end padding (23.16: الحشوة في نهاية القائمة
+   16) via the row's inline end padding below; the start side is flush with
+   the content it belongs to. */
+.mds-filter-chips > .mds-filter-chip:last-child {
+  margin-inline-end: var(--mds-layout-chip-padding);
+}
+
+/* DECISION 75(و) — the quick-LINKS strip (layout="links"): the same
+   chips in ONE row that scrolls horizontally, the first owner-granted
+   scoped exception to decision 65's wrap (for the STATELESS shortcut
+   row alone: a hidden filter is a result the user can't see; a hidden
+   shortcut is just a shortcut). 79(…) / القسم 3 + ف20 widened the
+   ONE-LINE rule to the filter strip itself, so the base now carries
+   it; the class stays as the hosts' own hook and for the ≤-6 guard
+   (throw) — it changes nothing by itself anymore. NO snap (L9: chips
+   never snap), the next edge peeks ≥ layout.scroll-peek-min whenever
+   the row overflows — the component GUARANTEES it (below) on both
+   layouts now. */
+.mds-filter-chips--links {
+  /* 79(…)/ف20: القاعدة الأساسية تحمل عقد السطر الواحد كاملاً — هذا
+     الصنف يبقى علامة DOM للمضيفين وحارس الستة (throw في المكوّن) ولا
+     يضيف شيئاً بنفسه. */
+}
+
+/* The peek-LEAD pad (75و): when the strip nudges its initial scroll to
+   guarantee the ≥24 peek, the FIRST chip absorbs the nudge in its own
+   start padding — a calc of tokens (chip-padding + scroll-peek-min +
+   chip-gap = 48 of capacity vs the 28 the math ever needs), never a
+   raw value — so its label never clips: the pill rides wider, the
+   nudge cuts only the pad, and the visible padding stays ≥ the
+   chip's own 16. */
+.mds-filter-chips--links > .mds-filter-chip--peek-lead {
+  padding-inline-start: calc(var(--mds-space-12) + var(--mds-layout-scroll-peek-min) + var(--mds-layout-chip-gap));
+}
+
+/* The chip (9.1): full radius, 16 inline padding, label typography;
+   capped at 200 wide (23.20).
+   أ17 (DIAGNOSIS-PHONE #24 — the owner's ruling: judge by the ACTUAL
+   touch region): the old «40 visual inside the 48 touch row» was the
+   ROW's 48, not the chip's — the diagnosis's live measurement caught
+   the chip's own region at 40. Now the chip's BOX is the touch region
+   (size.touch-min, the AskButton precedent the owner ratified: «the
+   component that grows its touch region to 48 succeeds») and the
+   DRAWN 40 pill rides an ::after inset inside that box — the drawn size
+   never changes. The padding trick (a plain hit-pseudo) does not
+   survive the row: the row is the 23.16 horizontal scroller, and its
+   overflow clip ate the out-of-flow hit box.
+   The closure round's measured repairs to #24's own restructure (the
+   drawn pill had grown to the clipped 48 and the radius had dropped
+   from the box): the box keeps its full radius — the focus ring
+   follows the chip's full radius (23.2) — and the ::after inset reads
+   the drawn 40 back inside (see the after rule). */
+.mds-filter-chip {
+  display: inline-flex;
+  flex: 0 0 auto;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mds-layout-chip-gap);
+  max-width: var(--mds-size-chip-max-width);
+  box-sizing: border-box;
+  min-height: var(--mds-size-touch-min);
+  padding-block: calc((var(--mds-size-touch-min) - var(--mds-size-chip)) / 2);
+  /* 79(…) / القسم 3: الحشوة الجانبية space.12 (كانت 16 من 9.1) —
+     وspace.8 من جهة الأيقونة عبر الـgap نفسه؛ الرمز المشترك
+     layout.chip-padding يبقى 16 لمستخدميه الآخرين (AmountField
+     وLinkedObjects وVoiceInput). */
+  padding-inline: var(--mds-space-12);
+  border: none;
+  border-radius: var(--mds-radius-full);
+  background-color: transparent;
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: var(--mds-type-label-weight);
+  color: var(--mds-color-text-primary);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* The drawn pill: size.chip 40 — the visual exactly as before, on an
+   ::after inset INSIDE the touch box (the closure round: the negative
+   inset had pushed the pill out to 56 — clipped by the row's scroller
+   to the full 48, so the pills rendered 48-high with no breathing;
+   inset by the same padding the box carries, the pill draws 40 centered,
+   pixel-verified). The state rules below repaint THIS box, never the
+   chip's own (now transparent) box. */
+.mds-filter-chip::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block: calc((var(--mds-size-touch-min) - var(--mds-size-chip)) / 2);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-surface);
+  transition: background-color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro),
+              border-color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+}
+
+/* The selected chip (A14, Decision 49 / Y7): the anchor FILL with
+   on-anchor text and the ✓ 16 — «مختار» = brand-anchor background
+   everywhere in the library (SlotPicker, WeekStrip, MonthGrid — and
+   now the chips), pressed with brand-anchor-pressed, NO border on
+   the selected pill («بلا حد»). Two channels at least (Y7): the fill
+   change AND the ✓ glyph. */
+.mds-filter-chip--selected {
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  color: var(--mds-color-on-anchor);
+}
+
+.mds-filter-chip--selected::after {
+  border-color: var(--mds-color-brand-anchor);
+  background-color: var(--mds-color-brand-anchor);
+}
+
+.mds-filter-chip-check {
+  color: var(--mds-color-on-anchor);
+}
+
+/* The label and the ✓ paint ABOVE the drawn pill (the repair round):
+   the ::after is a positioned layer painted AFTER the in-flow content
+   (tree order — the pseudo is the element's last child), so the static
+   label sat under the pill's surface fill and every chip rendered an
+   EMPTY pill in the lab and the simulation. IconButton's tile pattern
+   (position: relative on a later sibling winning by tree order) cannot
+   apply here — the ::after is later than every real child — so the
+   content takes an explicit z-index above the z-auto pill. The press
+   states below repaint the SAME box, never the label's layer. */
+.mds-filter-chip-check,
+.mds-filter-chip-label {
+  position: relative;
+  /* 28/F12 (check 28, after 427a3c84's ContextBar precedent): the raw 1
+     rode no token. The drawn pill is a ::after — a LATER sibling in
+     paint order — so a content (0) rung would let the fill draw OVER
+     the label; the sticky rung keeps the content on top exactly as
+     raw 1 did, by name. */
+  z-index: var(--mds-layer-sticky);
+}
+
+/* The label truncates inside the 200 cap (23.20). */
+.mds-filter-chip-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ف12 (79/…) — the select chip's caret: on-anchor on the selected
+   chip, rotating 180° while the host's list is open (§3 motion:
+   motion.duration.xs), and reduced motion drops the spin alone (the
+   chip itself keeps its instant states). */
+.mds-filter-chip-caret {
+  position: relative;
+  z-index: var(--mds-layer-sticky);
+  color: var(--mds-color-text-secondary);
+  transition: transform var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+  flex-shrink: 0;
+}
+
+.mds-filter-chip--selected .mds-filter-chip-caret {
+  color: var(--mds-color-on-anchor);
+}
+
+.mds-filter-chip--open .mds-filter-chip-caret {
+  transform: rotate(180deg);
+}
+
+/* The counter chip's filters icon 16 (§3: «الفلاتر» مع أيقونة) —
+   on-anchor with the selected shape, text-secondary when clean. */
+.mds-filter-chip-counter-icon {
+  position: relative;
+  z-index: var(--mds-layer-sticky);
+  color: var(--mds-color-text-secondary);
+  flex-shrink: 0;
+}
+
+.mds-filter-chip--selected .mds-filter-chip-counter-icon {
+  color: var(--mds-color-on-anchor);
+}
+
+/* Pressed: surface-pressed background — no scale, no ripple (23.2). Both
+   the hook state (data-pressed, with the 8px move cancel) and the native
+   :active drive the same styles.
+   The closure round's repair (measured by ds-states on both engines):
+   #24's restructure had moved EVERY press paint onto the ::after, so the
+   chip's OWN box never changed a computed style while held — a silent
+   element is 23.2's violation even when the drawn pill dims underneath.
+   The box now paints the press itself (the owner-ratified AskButton
+   pattern for exactly this 48-box-with-a-40-visual anatomy): the touch
+   zone fills with the state's pressed color, the drawn pill rides on
+   top with the same value. */
+.mds-filter-chip:active,
+.mds-filter-chip[data-pressed],
+.mds-filter-chip--pressed {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-filter-chip--selected:active,
+.mds-filter-chip--selected[data-pressed],
+.mds-filter-chip--pressed.mds-filter-chip--selected {
+  background-color: var(--mds-color-brand-anchor-pressed);
+}
+
+.mds-filter-chip:active::after,
+.mds-filter-chip[data-pressed]::after,
+.mds-filter-chip--pressed::after {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-filter-chip--selected:active::after,
+.mds-filter-chip--selected[data-pressed]::after,
+.mds-filter-chip--pressed.mds-filter-chip--selected::after {
+  border-color: var(--mds-color-brand-anchor-pressed);
+  background-color: var(--mds-color-brand-anchor-pressed);
+}
+
+/* Hover only on fine pointers, same color as the press (23.2). */
+@media (hover: hover) and (pointer: fine) {
+  .mds-filter-chip:not(:disabled):hover::after {
+    background-color: var(--mds-color-surface-pressed);
+  }
+
+  .mds-filter-chip--selected:not(:disabled):hover::after {
+    border-color: var(--mds-color-brand-selected-pressed);
+    background-color: var(--mds-color-brand-selected-pressed);
+  }
+}
+
+/* Focus ring: 2px brand-text, offset 2, keyboard only (23.2); the ring
+   follows the chip's full radius. */
+.mds-filter-chip:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+/* Disabled: text dims, the fill keeps the selected tint at rest (23.2,
+   23.24(15)). */
+.mds-filter-chip:disabled {
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
+.mds-filter-chip--selected:disabled::after {
+  border-color: var(--mds-color-disabled-bg);
+  background-color: var(--mds-color-disabled-bg);
+}
+
+.mds-filter-chip--selected:disabled {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-filter-chip--selected:disabled .mds-filter-chip-check {
+  color: var(--mds-color-disabled-fg);
+}
+
+/* Reduced motion: the xs background/border fade stops (23.14). */
+@media (prefers-reduced-motion: reduce) {
+  .mds-filter-chip::after {
+    transition: none;
+  }
+}
+
+/* ==================================================================
+   layout="cells"† + menu† — DESIGN-STANDARD-4.0 ADDENDUM-B (owner
+   decisions 2026-12-13: ب1/ب5/ب6). Every value is a token reference.
+   ================================================================== */
+
+/* The cells row (1أ): four content-width cells in ONE row, gap 8, no
+   horizontal scroll. The row is 56-high cells (size.filter-cell). */
+.mds-filter-cells {
+  display: flex;
+  align-items: stretch;
+  gap: var(--mds-layout-chip-gap);
+  box-sizing: border-box;
+  width: 100%;
+  /* أ24 (#63, my share): no raw z-index anywhere in this file — the
+     dropdown rides the layer token. */
+  overflow: visible;
+}
+
+/* 200% text scale: when a cell can no longer hold its name, two
+   columns in two rows (1أ — ListingCard's container check pattern). */
+.mds-filter-cells[data-text-scale='200'] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--mds-layout-chip-gap);
+}
+
+/* The cell (1أ): content width, 56 high (size.filter-cell), 8 inline
+   padding (layout.filter-cell-padding); two lines — name + caret over
+   value. Press paints the state colors of the whole cell (23.2). */
+.mds-filter-cell {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: var(--mds-space-2);
+  box-sizing: border-box;
+  min-height: var(--mds-size-filter-cell);
+  padding-inline: var(--mds-layout-filter-cell-padding);
+  border: none;
+  border-radius: var(--mds-radius-sm);
+  background-color: transparent;
+  color: var(--mds-color-text-secondary);
+  cursor: pointer;
+  transition: background-color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+}
+
+/* Line 1: the filter name in caption + the caret at the end. The caret
+   hides when the cell's inner width drops below 56 (K1.2's hide
+   pattern — the 320 case): the name line min-width carries 56 and the
+   caret rides the same container query the name fits within. */
+.mds-filter-cell-name {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-chip-gap);
+  min-width: 0;
+}
+
+.mds-filter-cell-name-text {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  font-weight: var(--mds-type-caption-weight);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: start;
+}
+
+.mds-filter-cell-caret {
+  flex: 0 0 auto;
+  color: inherit;
+  transition: transform var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+}
+
+.mds-filter-cell--open .mds-filter-cell-caret {
+  transform: rotate(180deg);
+}
+
+/* Line 2: the value in label-strong, or «الكل» when empty (1أ). One
+   line then «…» (Y7). */
+.mds-filter-cell-value {
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  color: var(--mds-color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: start;
+}
+
+/* The chosen cell (1أ): brand-anchor fill, BOTH lines on-anchor; NO
+   «✕» — clearing rides the menu's first option «أي…» (1ج). The fill
+   AND the value-line change are the two channels (Y7). */
+.mds-filter-cell--selected {
+  background-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+}
+
+.mds-filter-cell--selected .mds-filter-cell-value,
+.mds-filter-cell--selected .mds-filter-cell-name-text {
+  color: var(--mds-color-on-anchor);
+}
+
+/* Pressed (23.2): the hook state + native :active paint the cell box. */
+.mds-filter-cell:active,
+.mds-filter-cell[data-pressed],
+.mds-filter-cell--pressed {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-filter-cell--selected:active,
+.mds-filter-cell--selected[data-pressed],
+.mds-filter-cell--pressed.mds-filter-cell--selected {
+  background-color: var(--mds-color-brand-anchor-pressed);
+}
+
+/* Focus ring: 2px brand-text, offset 2, keyboard only (23.2). */
+.mds-filter-cell:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+/* Disabled (23.2, 23.24(15)): the native pseudo paints the dim — the
+   23.2 native channel the ds-states gate flips el.disabled to read. */
+.mds-filter-cell:disabled {
+  background-color: var(--mds-color-disabled-bg);
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
+.mds-filter-cell:disabled .mds-filter-cell-value,
+.mds-filter-cell:disabled .mds-filter-cell-name-text {
+  color: var(--mds-color-disabled-fg);
+}
+
+/* Hover only on fine pointers, same color as the press (23.2). */
+@media (hover: hover) and (pointer: fine) {
+  .mds-filter-cell:not(:disabled):hover {
+    background-color: var(--mds-color-surface-pressed);
+  }
+
+  .mds-filter-cell--selected:not(:disabled):hover {
+    background-color: var(--mds-color-brand-anchor-pressed);
+  }
+}
+
+/* Reduced motion: the press fade stops (23.14); the dropdown's
+   open/close motion below drops its scale too. */
+@media (prefers-reduced-motion: reduce) {
+  .mds-filter-cell,
+  .mds-filter-cell-caret {
+    transition: none;
+  }
+}
+
+/* The dropdown (1ج): fixed, below the cell +8 (chip-gap), aligned to
+   the cell's start; surface fill, hairline surface-edge border,
+   elevation.float, radius.md, layer.sheet (#63: the layer token, no
+   raw z-index). */
+/* The outside-press catcher (1ج، البند 87): transparent, screen-wide,
+   BEHIND the menu box — a press anywhere outside the menu lands HERE,
+   closes the menu, and never reaches the page under it. */
+.mds-filter-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--mds-layer-sheet);
+  background: transparent;
+  /* the layer is invisible chrome, not content */
+  touch-action: none;
+}
+
+.mds-filter-menu {
+  position: fixed;
+  z-index: var(--mds-layer-sheet);
+  box-sizing: border-box;
+  min-width: var(--mds-size-menu-min-width);
+  max-width: calc(100vw - 2 * var(--mds-layout-screen-margin-phone));
+  padding: var(--mds-space-2) 0;
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-surface);
+  box-shadow: var(--mds-elevation-float);
+  cursor: default;
+  transform-origin: top right;
+  /* ABOVE the backdrop layer (both ride layer.sheet; the box wins by
+     stacking order — same layer, later sibling). */
+  animation: mds-filter-menu-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro);
+}
+
+.mds-filter-menu--above {
+  transform-origin: bottom right;
+}
+
+.mds-filter-menu--placing {
+  visibility: hidden;
+}
+
+@keyframes mds-filter-menu-in {
+  from {
+    opacity: 0;
+    /* 0.96 → 1 from the cell's corner (1ج); reduced motion below
+       keeps opacity only. */
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* The options list: rows 56 high (size.row-plain); 8 rows visible,
+   the rest scrolls inside, half the 9th row peeks (1ج). */
+.mds-filter-menu-list {
+  max-height: calc(var(--mds-quality-menu-visible-rows) * var(--mds-size-row-plain) + var(--mds-size-row-plain) / 2);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--mds-radius-sm);
+    /* 79/ف1 (MICRO-POLISH-R2-1.0): لا شريط تمرير ظاهر في أي عنصر يتمرر —
+       iOS Safari (16.4+, a target) ignores scrollbar-width, so the WebKit
+       rule below hides the bar there too; documented deviation like
+       FilterChips and TextField's ::selection (REPORT S4-3). */
+    /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+    scrollbar-width: none;
+}
+
+.mds-filter-menu-option {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-chip-gap);
+  box-sizing: border-box;
+  min-height: var(--mds-size-row-plain);
+  padding-inline: var(--mds-layout-row-padding-inline);
+  cursor: pointer;
+}
+
+.mds-filter-menu-option-value {
+  flex: 1 1 0;
+  min-width: 0;
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  font-weight: var(--mds-type-body-weight);
+  color: var(--mds-color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: start;
+}
+
+.mds-filter-menu-option-caption {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  font-weight: var(--mds-type-caption-weight);
+  color: var(--mds-color-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: start;
+}
+
+/* The chosen option (1ج): body-strong + selected 20 at the end — the
+   bold AND the mark are the two channels (Y7). The body-strong type
+   rides the shared class `mds-strong-line` on the value node
+   (ds/src/strong-line.css — #89-ب: صنف مشترك، لا نسخ); this file
+   keeps only the selected mark's own rules. */
+
+.mds-filter-menu-option-check {
+  flex: 0 0 auto;
+  color: var(--mds-color-brand-anchor);
+}
+
+.mds-filter-menu-option:active,
+.mds-filter-menu-option[data-pressed],
+.mds-filter-menu-option--pressed {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-filter-menu-option[aria-disabled='true'] {
+  cursor: default;
+}
+
+.mds-filter-menu-option[aria-disabled='true'] .mds-filter-menu-option-value,
+.mds-filter-menu-option[aria-disabled='true'] .mds-filter-menu-option-caption {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-filter-menu-option:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: calc(-1 * var(--mds-border-focus-ring-offset));
+}
+
+/* 200% text scale: taller than 70% of the screen → the same content
+   in a bottom sheet (1ج). The sheet rides the same fixed layer with a
+   safe-area bottom padding; NO scrim interaction of its own — the
+   same outside-press contract closes it. */
+.mds-filter-menu--sheet {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  min-width: 0;
+  max-width: none;
+  border-start-start-radius: var(--mds-radius-lg);
+  border-start-end-radius: var(--mds-radius-lg);
+  border-block-end: none;
+  border-inline: none;
+  border-block-start: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  box-shadow: var(--mds-elevation-float);
+  padding-block-end: var(--mds-safe-bottom);
+  animation: mds-filter-menu-sheet-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro);
+  transform-origin: bottom center;
+}
+
+@keyframes mds-filter-menu-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mds-filter-menu-sheet-surface {
+  padding-block: var(--mds-space-2);
+}
+
+/* Reduced motion: opacity only (1ج) — the scale and slide stop. */
+@media (prefers-reduced-motion: reduce) {
+  .mds-filter-menu,
+  .mds-filter-menu--sheet {
+    animation: none;
+    transition: none;
+  }
+
+  .mds-filter-menu--sheet {
+    transform: none;
+  }
+}
+
+/* Reduced motion (79/…): the caret and counter spin/transition drop —
+   the swap is instant (the chips' own reduced-motion rules above). */
+@media (prefers-reduced-motion: reduce) {
+  .mds-filter-chip-caret {
+    transition: none;
+  }
+}
+.mds-filter-menu-list::-webkit-scrollbar {
+  display: none;
+}

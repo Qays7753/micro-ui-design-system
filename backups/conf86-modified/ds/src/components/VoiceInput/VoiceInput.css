@@ -1,0 +1,148 @@
+/*
+ * VoiceInput.css — BATCH2-SPECS §1.12 + ADDENDUM §2.13. The buttons ride
+ * IconButton's/Button's own anatomy, the field TextArea's. Every value
+ * rides a token; no raw hex/px/ms (ds-raw-values).
+ */
+
+.mds-voice-input {
+  display: flex;
+  flex-direction: column;
+}
+
+.mds-voice-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--mds-space-8);
+}
+
+/* The recording bar: size.field on surface (criterion 2). */
+.mds-voice-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  width: 100%;
+  min-height: var(--mds-size-field);
+  box-sizing: border-box;
+  padding-inline: var(--mds-layout-chip-padding);
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-field) solid var(--mds-color-border-field);
+  border-radius: var(--mds-radius-md);
+}
+
+/* The wave: 5 bars, transform: scaleY animates the level (§1.12-5). */
+.mds-voice-wave {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  height: var(--mds-size-voice-bar-max);
+}
+
+.mds-voice-wave-bar {
+  inline-size: var(--mds-size-voice-bar-width);
+  block-size: var(--mds-size-voice-bar-max);
+  min-block-size: var(--mds-size-voice-bar-min);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-role-voice-wave);
+  transform-origin: center;
+  /* A8/F5.6 (ح36): the wave's update rides brand.listen.update (80) on
+     linear — the audio-follow rate, not the xs step. */
+  animation: mds-voice-wave var(--mds-motion-brand-listen-update) var(--mds-motion-ease-linear) infinite alternate;
+}
+
+/* A8/F5.5: the bars stagger on the ladder's step (motion.stagger.step —
+   30, was the old flat 20). */
+.mds-voice-wave-bar:nth-child(1) { animation-delay: calc(var(--mds-motion-stagger-step) * 0); }
+.mds-voice-wave-bar:nth-child(2) { animation-delay: calc(var(--mds-motion-stagger-step) * 2); }
+.mds-voice-wave-bar:nth-child(3) { animation-delay: calc(var(--mds-motion-stagger-step) * 1); }
+.mds-voice-wave-bar:nth-child(4) { animation-delay: calc(var(--mds-motion-stagger-step) * 3); }
+.mds-voice-wave-bar:nth-child(5) { animation-delay: calc(var(--mds-motion-stagger-step) * 0.5); }
+
+@keyframes mds-voice-wave {
+  from { transform: scaleY(0.35); }
+  to { transform: scaleY(1); }
+}
+
+/* The live text: one line truncated from the start (§1.12-6). */
+.mds-voice-live {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-voice-clock {
+  font-variant-numeric: tabular-nums;
+  flex: 0 0 auto;
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-voice-clock--warning {
+  color: var(--mds-color-status-waiting-fg);
+}
+
+/* The review field with its send button (criterion 1). */
+.mds-voice-review {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-label-to-field);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* القرار 74(هـ) — the ask panel's inline presentation: while recording
+   the component turns into ONE row — the flat cluster (the wave, then
+   «يسجّل», then the clock) filling the HOST's field place, and the
+   trailing stop glued to the row's end. No bar floor of its own: the
+   host's box is the surface (AskPanel hides its textarea and seats
+   this row where the placeholder sat). Idle keeps the column so the
+   mic and any note stack as before. */
+.mds-voice-input--inline.mds-voice-input--recording {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--mds-space-8);
+  width: 100%;
+  min-block-size: var(--mds-type-body-line);
+}
+
+/* The inline cluster itself: the wave at the row's start (exactly where
+   the placeholder text began), then the live word, then the clock. */
+.mds-voice-inline {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.mds-voice-note {
+  color: var(--mds-color-status-problem-fg);
+  margin-block-start: var(--mds-layout-field-to-help);
+}
+
+/* Disabled (23.2, DIAGNOSIS-PHONE #77): the component's OWN native
+   :disabled channel. The buttons inside (mic, stop, send) ride their
+   components' :disabled rules; what the COMPONENT itself draws — the
+   bar, the live word, the clock, the notes — must answer the native
+   pseudo on the disabled control set, not the --disabled class alone
+   (the class stays for the wrapper's non-button anatomy). */
+.mds-voice-input--disabled .mds-voice-bar,
+.mds-voice-input--disabled .mds-voice-live,
+.mds-voice-input--disabled .mds-voice-clock,
+.mds-voice-input--disabled .mds-voice-note {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-voice-input--disabled .mds-voice-bar {
+  border-color: var(--mds-color-disabled-bg);
+}
+
+/* BRIEF 23.14: reduced motion — the bars rest mid-length, the word says
+   «يسجّل». */
+@media (prefers-reduced-motion: reduce) {
+  .mds-voice-wave-bar {
+    animation: none;
+    transform: scaleY(0.5);
+  }
+}

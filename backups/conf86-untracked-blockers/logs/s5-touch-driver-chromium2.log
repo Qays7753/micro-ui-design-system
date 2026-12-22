@@ -1,0 +1,45 @@
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+  [سليم] اختيار الدور · صف «عمر الزعبي» (سائق) — دخل driverOrders
+  [سليم] التوصيل · لوحة الحساب للسائق — مفتوحة (True) · بلا مشاريعي (True) · إعدادات التطبيق (True) · بلا إعدادات المشروع (True) · الخروج (True)
+  [سليم] G-05 · صف «الإشعارات» في اللوحة — شاشة الإشعارات دخلت (notificationsSetup) بخطوتها «جرّب الإشعار» واللوحة أُغلقت معاً
+  [سليم] G-05 · إشعار التجربة يصل المركز — «هل وصلك الإشعار؟» بجوابيها (True)
+!! tap[«نعم، وصل» (G-05)] failed - {"screen": "notificationsSetup", "body": "notificationsSetup", "layers": ["enter-forward"], "sheets": [], "tabbar": 0, "seg": []}
+Traceback (most recent call last):
+  File "/home/z/my-project/ds/sim/tools/run_gate.py", line 26, in <module>
+    runpy.run_path(os.path.join(TOOLS, f"{tool}.py"), run_name="__main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/z/my-project/ds/sim/tools/touch_audit.py", line 2429, in <module>
+    main()
+  File "/home/z/my-project/ds/sim/tools/touch_audit.py", line 1335, in main
+    a.tap('label[data-ds-check="checkbox"]:has-text("نعم، وصل")', "«نعم، وصل» (G-05)")
+  File "/home/z/my-project/ds/sim/tools/touch_audit.py", line 74, in tap
+    box = el.bounding_box(timeout=4000)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/my-project/.venv/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 17867, in bounding_box
+    self._sync(self._impl_obj.bounding_box(timeout=to_milliseconds(timeout)))
+  File "/home/z/my-project/.venv/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/home/z/my-project/.venv/lib/python3.12/site-packages/playwright/_impl/_locator.py", line 133, in bounding_box
+    return await self._with_element(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/my-project/.venv/lib/python3.12/site-packages/playwright/_impl/_locator.py", line 114, in _with_element
+    handle = await self.element_handle(timeout=timeout)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/my-project/.venv/lib/python3.12/site-packages/playwright/_impl/_locator.py", line 325, in element_handle
+    handle = await self._frame.wait_for_selector(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/my-project/.venv/lib/python3.12/site-packages/playwright/_impl/_frame.py", line 395, in wait_for_selector
+    await self._channel.send(
+  File "/home/z/my-project/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/my-project/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Locator.bounding_box: Timeout 4000ms exceeded.
+Call log:
+  - waiting for locator("label[data-ds-check=\"checkbox\"]:has-text(\"نعم، وصل\")").first
+

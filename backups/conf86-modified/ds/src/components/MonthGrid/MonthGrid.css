@@ -1,0 +1,710 @@
+/*
+ * MonthGrid.css — BATCH2-SPECS §3.5. A full-width white strip: surface
+ * background, hairline surface-edge top/bottom borders only, no radius,
+ * no side borders on the phone (criterion 4). Every value rides a token
+ * by name; no raw hex/px/ms (ds-raw-values).
+ */
+
+.mds-month-grid {
+  display: block;
+  width: 100%;
+  background-color: var(--mds-color-surface);
+  border-block: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  /* The selection swap fades in quickly (§3.5-5) — the remount replays
+     this entry fade. */
+  animation: mds-month-select var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+}
+
+@keyframes mds-month-select {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* The mode classes on the root: single (the selectable days), range
+   (the band rules below scope to it), and view (nothing selectable). */
+.mds-month-grid--single .mds-month-cell-button {
+  cursor: pointer;
+}
+
+/* View mode: no buttons at all — the static cell keeps the same anatomy. */
+.mds-month-grid--view .mds-month-cell-static {
+  cursor: default;
+}
+
+/* The day-names row: height 24 (space), micro in text-secondary centered
+   per column.
+
+   The repair round, item 7 (font 200%): the 24 is a MINIMUM, not a cap
+   (the batch text-scale rule — «الارتفاعات حد أدنى تكبر مع النص»): the
+   names grow to 36px at 200% and a FIXED 24 painted their glyphs 6px
+   into the week rows below (the owner's overlap). The columns are
+   minmax(0, 1fr) — equal, the cells' own geometry — so every name stays
+   over ITS days: an unguarded 1fr let a wide name («خميس» 64px at 200%)
+   reshuffle the row's columns to its own min-content and drift off its
+   column. A name wider than its column WRAPS inside it
+   (overflow-wrap: anywhere — the ObjectRow caption's own 200%
+   mechanism) instead of painting into its neighbor. */
+.mds-month-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  min-height: var(--mds-space-24);
+}
+
+.mds-month-day-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mds-color-text-secondary);
+  /* 200% (the repair round, item 7): inherited by the anonymous text —
+     a name wider than its equal column wraps INSIDE it (see the row's
+     own note), never reshuffles the columns nor paints into a
+     neighbor. The block padding breathes with the ink: micro's line
+     height runs tighter than the font's own ascender (2px per line),
+     so the wrapped two-line name's glyphs would bleed past the row
+     otherwise — the same 24 at 100% (16 + 2 × 4), growth only at
+     200%. */
+  overflow-wrap: anywhere;
+  padding-block: var(--mds-space-4);
+}
+
+/* A week row: 7 equal columns — the cell width = the strip ÷ 7
+   (criterion 1). */
+.mds-month-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+/* The gridcell wrapper: layout only — the state classes ride the button
+   (the live gate reads the pressed element's own class). */
+.mds-month-cell {
+  display: block;
+  min-height: var(--mds-size-touch-min);
+}
+
+.mds-month-cell-button,
+.mds-month-cell-static {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mds-space-4);
+  padding: 0;
+  width: 100%;
+  min-height: var(--mds-size-touch-min);
+  box-sizing: border-box;
+  border: none;
+  background: none;
+  color: var(--mds-color-text-primary);
+  font-family: inherit;
+  cursor: pointer;
+  border-radius: var(--mds-radius-xs);
+}
+
+.mds-month-cell-button:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: calc(-1 * var(--mds-border-focus-ring-offset));
+}
+
+.mds-month-cell-button:disabled {
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
+.mds-month-cell-button:disabled .mds-month-mark {
+  border-color: transparent;
+}
+
+.mds-month-cell-button--pressed,
+.mds-month-cell-button:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* The day's circle (size.day-mark) with the number inside — no leading
+   zero (criterion 3), r-full. The dot row under it keeps its height even
+   when empty, so the circle never shifts when the dots arrive. */
+.mds-month-mark {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--mds-size-day-mark);
+  block-size: var(--mds-size-day-mark);
+  border-radius: var(--mds-radius-full);
+  border: var(--mds-border-hairline) solid transparent;
+  font-variant-numeric: tabular-nums;
+}
+
+.mds-month-dots {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  block-size: var(--mds-size-dot-event);
+}
+
+.mds-month-dot {
+  inline-size: var(--mds-size-dot-event);
+  block-size: var(--mds-size-dot-event);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-text-secondary);
+}
+
+/* Today: the today-ring — a signal-line ring in the today-ring role. */
+.mds-month-cell-button--today .mds-month-mark {
+  border-color: var(--mds-role-today-ring);
+  border-width: var(--mds-border-signal-line);
+}
+
+/* Selected: the circle fills brand-anchor, the number goes on-anchor —
+   and the today ring stays when the selected day IS today (§3.5-2). */
+.mds-month-cell-button--selected .mds-month-mark {
+  background-color: var(--mds-color-brand-anchor);
+  border-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+}
+
+/* Range mode: the brand-selected-bg band at the circle's height joins
+   the start and end circles through the in-range cells (§3.5-2). The
+   band rides the button's own ::before, behind its content. */
+.mds-month-cell-button--in-range {
+  position: relative;
+}
+
+.mds-month-cell-button--in-range::before {
+  content: '';
+  position: absolute;
+  inset-block: calc((var(--mds-size-touch-min) - var(--mds-size-day-mark) - var(--mds-size-dot-event) - var(--mds-space-4)) / 2) auto;
+  block-size: var(--mds-size-day-mark);
+  background-color: var(--mds-color-brand-selected-bg);
+}
+
+/* The start cell: the band runs from its circle's center to the cell's
+   END edge (toward the range's body). */
+.mds-month-cell-button--range-start::before {
+  inset-inline-start: 50%;
+  inset-inline-end: 0;
+}
+
+/* The end cell: the band arrives from the cell's START edge to its
+   circle's center. */
+.mds-month-cell-button--range-end::before {
+  inset-inline-start: 0;
+  inset-inline-end: 50%;
+}
+
+/* The plain in-range cells: the band spans the full cell. */
+.mds-month-grid--range .mds-month-cell-button--in-range:not(.mds-month-cell-button--range-start):not(.mds-month-cell-button--range-end)::before {
+  inset-inline: 0;
+}
+
+/* The band sits BEHIND the circle (the content paints over it). */
+.mds-month-cell-button--in-range > * {
+  position: relative;
+}
+
+/* The tablet: the strip narrows to the content max inside a regular
+   surface — side borders and a radius appear (§3.5-2). The TILE grid
+   (MICRO-ORDERS-CALENDAR) stays full-bleed everywhere: the orders
+   calendar's own anatomy — a canvas floor, no strip, no side borders
+   (أ1/أ2). */
+@media (min-width: 46.5rem) {
+  .mds-month-grid:not(.mds-month-grid--tile) {
+    max-inline-size: var(--mds-breakpoint-content-max);
+    margin-inline: auto;
+    border-inline: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+    border-start-start-radius: var(--mds-radius-sm);
+    border-start-end-radius: var(--mds-radius-sm);
+    border-end-start-radius: var(--mds-radius-sm);
+    border-end-end-radius: var(--mds-radius-sm);
+  }
+}
+
+/* BRIEF 23.14: reduced motion turns every movement into a fade — here, off. */
+@media (prefers-reduced-motion: reduce) {
+  .mds-month-grid {
+    animation: none;
+  }
+}
+
+/* ============================================================
+ * MAIN-SCREENS-1.1 §4.2 (ج6) — cellShape="square": the ORDERS
+ * strip's squares. The strip, the day-names row, the cell (width =
+ * the strip ÷ 7, height size.touch-min 48, the documented 320
+ * exception: the cell 45.7 and the square 41.7) all stay as they
+ * are; the VISIBLE square is its own anatomy: centered in the cell,
+ * side size.day-square (44) or the cell's width − 4 when narrower,
+ * radius.md, surface-well, the number body at its TOP, then 4, then
+ * ONE presence dot (never a count) — attention days in
+ * role.dot-attention, plain days in text-secondary; today rides the
+ * today-ring around the square and body-strong; selected fills
+ * brand-anchor with the number and the dot on-anchor. Font 200%:
+ * the square grows with the number, the dot stays. The default
+ * circle keeps everything above exactly as it is.
+ * ========================================================== */
+.mds-month-grid--square .mds-month-square {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--mds-space-4);
+  /* §4.2: the SIDE is size.day-square, or the cell − 4 when narrower (320:
+     45.7 − 4 = 41.7 — the documented under-48 exception) — a SQUARE on both
+     axes (aspect-ratio rides the inline size), the number at its very top
+     (the body line 26 + the 4 gap + the 6 dot + the ring pair ≤ 41.7 at
+     rest, so the aspect holds the side; at 200% the number's growth wins
+     and the side grows — «المربع يطول مع الرقم»). */
+  inline-size: min(var(--mds-size-day-square), calc(100% - var(--mds-space-4)));
+  aspect-ratio: 1;
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-surface-well);
+  border: var(--mds-border-hairline) solid transparent;
+}
+
+/* Today (§4.2): the today-ring around the square; body-strong. */
+.mds-month-grid--square .mds-month-cell-button--today .mds-month-square,
+.mds-month-grid--square .mds-month-cell-static--today .mds-month-square {
+  border-color: var(--mds-role-today-ring);
+  border-width: var(--mds-border-signal-line);
+}
+
+/* Today's number turns body-strong (§4.2): the type rides the shared
+   class `mds-strong-line` on the number node (ds/src/strong-line.css —
+   #89-ب: صنف مشترك، لا نسخ; MonthGrid.tsx swaps mds-type-body for it
+   when the square cell is today). */
+.mds-month-grid--square .mds-month-cell-button--today .mds-month-mark-number {
+  /* #89-ب: block deduplicated — the four body-strong declarations live
+     in the shared class now; nothing component-specific remains here. */
+}
+
+/* Selected (§4.2): the square fills brand-anchor, the number and
+   the dot go on-anchor. */
+.mds-month-grid--square .mds-month-cell-button--selected .mds-month-square {
+  background-color: var(--mds-color-brand-anchor);
+  border-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+}
+
+.mds-month-grid--square .mds-month-cell-button--selected .mds-month-dot {
+  background-color: var(--mds-color-on-anchor);
+}
+
+/* The square's number sits at its top with the dot 4 under (the
+   flex column + the gap carry it); the attention dot's own color. */
+.mds-month-grid--square .mds-month-dots--attention .mds-month-dot {
+  background-color: var(--mds-role-dot-attention);
+}
+
+/* ============================================================
+ * K3.1 — cellShape="plain": the orders calendar's plain cells.
+ * No fill and no border for ANY day; the number sits in its
+ * size.day-mark SPACE; today rides the today-ring role exactly as
+ * the circle's; selected fills brand-anchor with the number
+ * on-anchor; the dots (size.dot-event) ONLY on days with items —
+ * a day with no items carries no dot row at all (the component
+ * renders no dot node for it). The grid stays exactly the strip,
+ * the day-names row and the cell geometry the circle keeps.
+ *
+ * القرار 73أ (العين الجديدة، 2026-12-18) — الشهر المضغوط: on the
+ * orders strip the month is COMPACT — the plain rows ride
+ * size.weekstrip-cell-44 (44, WeekStrip's own compact rung — the
+ * SAME height the collapsed week strip uses, so the strip reads
+ * one calendar system from month to week). Measured before (390×844,
+ * the orders screen): the month block 314 for names 24 + 5×48 rows +
+ * the 48 handle — the selected day's first order ended 760 of an
+ * 779 fold (19px of luck). At 44 the block is 292 and the first
+ * order sits ~39 clear of the fold; the number line 26 + the 4 gap
+ * + the 6 dot = 36 still fits inside 44 at 100–130%.
+ * The 320 guard: BELOW 360 the cell is 41 wide — under 48 in BOTH
+ * axes with the 44 height, so the plain strip keeps the
+ * size.touch-min 48 row there exactly as before (the probe's own
+ * both-dimensions floor; the ≥22.5rem gate mirrors the strip's
+ * existing tablet rem query).
+ * ========================================================== */
+@media (min-width: 22.5rem) {
+  .mds-month-grid--plain .mds-month-cell,
+  .mds-month-grid--plain .mds-month-cell-button,
+  .mds-month-grid--plain .mds-month-cell-static {
+    min-height: var(--mds-size-weekstrip-cell-44);
+  }
+}
+
+.mds-month-grid--plain .mds-month-mark--plain {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--mds-size-day-mark);
+  block-size: var(--mds-size-day-mark);
+  border-radius: var(--mds-radius-full);
+  /* K3.1: no fill and no border for any day — the space only. The
+     transparent hairline keeps the today ring's border-width slot so
+     the ring itself (below) paints alone without shifting glyphs. */
+  border: var(--mds-border-hairline) solid transparent;
+  background: none;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Today: the today-ring role, exactly as the circle's ring. */
+.mds-month-grid--plain .mds-month-cell-button--today .mds-month-mark--plain,
+.mds-month-grid--plain .mds-month-cell-static--today .mds-month-mark--plain {
+  border-color: var(--mds-role-today-ring);
+  border-width: var(--mds-border-signal-line);
+}
+
+/* Selected: the fill brand-anchor with the number on-anchor —
+   as the circle's selected. */
+.mds-month-grid--plain .mds-month-cell-button--selected .mds-month-mark--plain {
+  background-color: var(--mds-color-brand-anchor);
+  border-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+}
+
+/* ============================================================
+ * MICRO-ORDERS-CALENDAR-1.0 — cellShape="tile" (أ2/أ3) and the
+ * FOLD BY CLIPPING (ب2/ب3). The orders calendar's approved month:
+ * a white tile per day on ONE canvas floor (no white strip), the
+ * selected day fills its tile, today rides the terracotta ring
+ * OUTSIDE its tile, and the month FOLDS by the page's own scroll:
+ * the body clips from its bottom (--mds-month-clip), every week
+ * row rides the one shared shift (--mds-month-shift), the handle
+ * rides its own (--mds-month-handle-shift), and the adjacent-month
+ * days of the selected day's week appear at the fold's own opacity
+ * (--mds-month-p). The grid keeps its FULL height in the page in
+ * every frame (ب3-2) — no height, no margin, no top ever changes;
+ * the horizontal axis belongs to us (ب5: touch-action pan-y).
+ * ========================================================== */
+.mds-month-grid--tile {
+  position: relative;
+  background-color: var(--mds-color-canvas);
+  border-block: none;
+  /* أ1-5: the handle zone (24) under the weeks — part of the grid's
+     reserved height, hosting the absolutely-placed fold handle. */
+  padding-block-end: var(--mds-space-24);
+  /* ب5: the vertical scrolls the page (the fold's fuel); the
+     horizontal is ours (the month/week swipe). */
+  touch-action: pan-y;
+}
+
+/* ب3-4: the day names ride an opaque floor of their own, over the
+   rows rising under them at the fold. */
+.mds-month-grid--tile .mds-month-days {
+  position: relative;
+  z-index: 2;
+  background-color: var(--mds-color-canvas);
+}
+
+/* أ2: the cell's touch zone — the column wide × 44 (the calendar's
+   own documented under-48 exception: seven columns, and the gutter
+   between tiles is part of the touch zone — no dead spot). */
+.mds-month-grid--tile .mds-month-cell,
+.mds-month-grid--tile .mds-month-cell-button,
+.mds-month-grid--tile .mds-month-cell-static {
+  min-height: var(--mds-size-weekstrip-cell-44);
+}
+
+/* ب3-2: the fold's clip element — the weeks' wrapper clips c px
+   from its own bottom; the transform rides the week rows (a clip on
+   a translated element would travel with it — the clip stays on the
+   static wrapper). At rest both vars are absent: the open month's
+   exact anatomy. */
+.mds-month-grid--tile .mds-month-body--fold {
+  clip-path: inset(0 0 var(--mds-month-clip, 0) 0);
+}
+
+.mds-month-grid--tile .mds-month-week {
+  transform: translateY(var(--mds-month-shift, 0));
+  will-change: transform;
+}
+
+/* أ2: the VISIBLE tile — the cell minus 2 on every side (a 4 gutter
+   between tiles), radius.sm, color.surface, no border and no shadow.
+   In flow (never absolutely placed): the number's growth at 200%
+   grows the cell and the tile with it (ش9 — no clipped number), and
+   the tile keeps its own floor under the root's canvas. */
+.mds-month-grid--tile .mds-month-tile {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--mds-space-4);
+  margin: var(--mds-space-2);
+  padding-block-start: var(--mds-space-4);
+  border-radius: var(--mds-radius-sm);
+  background-color: var(--mds-color-surface);
+  font-variant-numeric: tabular-nums;
+}
+
+/* أ3 state 4 — selected: the tile fills brand-anchor, the number and
+   the dot go on-anchor. */
+.mds-month-grid--tile .mds-month-cell-button--selected .mds-month-tile {
+  background-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+}
+
+.mds-month-grid--tile .mds-month-cell-button--selected .mds-month-dot {
+  background-color: var(--mds-color-on-anchor);
+}
+
+/* أ3 state 5 — today: the terracotta ring OUTSIDE the tile, hugging
+   it — a box-shadow spread, so nothing ever shifts; the fill, number
+   and dot stay by their own state, and the ring STAYS when today is
+   selected (state 6). */
+.mds-month-grid--tile .mds-month-cell-button--today .mds-month-tile {
+  box-shadow: 0 0 0 var(--mds-border-signal-line) var(--mds-role-today-ring);
+}
+
+/* أ3 state 9 — press: surface-pressed, and brand-anchor-pressed for
+   the selected tile. */
+.mds-month-grid--tile .mds-month-cell-button--pressed .mds-month-tile,
+.mds-month-grid--tile .mds-month-cell-button:active .mds-month-tile {
+  background-color: var(--mds-role-pressed-on-surface);
+}
+
+.mds-month-grid--tile .mds-month-cell-button--selected.mds-month-cell-button--pressed .mds-month-tile,
+.mds-month-grid--tile .mds-month-cell-button--selected:active .mds-month-tile {
+  background-color: var(--mds-role-pressed-on-anchor);
+}
+
+/* أ3 state 10 — keyboard focus: the ring INSIDE the tile, so it
+   never mixes with today's outside ring. */
+.mds-month-grid--tile .mds-month-cell-button:focus-visible .mds-month-tile {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: calc(-1 * var(--mds-border-focus-ring-offset));
+  border-radius: var(--mds-radius-sm);
+}
+
+/* أ3 state 7 — the adjacent-month day inside the selected day's
+   week: the SAME tile, the number text-secondary, at the fold's own
+   opacity (ب2) — and not touchable except at the full fold. */
+.mds-month-grid--tile .mds-month-cell-button--adjacent {
+  color: var(--mds-color-text-secondary);
+  opacity: var(--mds-month-p, 0);
+  pointer-events: none;
+}
+
+.mds-month-grid--tile[data-fold-week] .mds-month-cell-button--adjacent {
+  pointer-events: auto;
+}
+
+/* State 7's own line: the adjacent day carries no today ring — its
+   grays alone mark it a guest of the displayed month. */
+.mds-month-grid--tile .mds-month-cell-button--adjacent.mds-month-cell-button--today .mds-month-tile {
+  box-shadow: none;
+}
+
+/* أ1-5/ب1 — the fold's handle: the 24-high zone under the grid that
+   rises with the fold (--mds-month-handle-shift), carrying the
+   screen's dividing hairline on its bottom. The visible bar rides
+   size.handle-width × size.handle-height in color.handle; the touch
+   floor is the zone plus an invisible 24 continuation BELOW it (48
+   in all) — outside the clip element, so the fold's clipping never
+   eats it. NO transition rides the transform: the fold's draw
+   tracks the finger frame by frame (ب3-6). */
+.mds-month-grid--tile .mds-month-collapse {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  block-size: var(--mds-space-24);
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-block-end: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  background-color: var(--mds-color-canvas);
+  cursor: pointer;
+  transform: translateY(var(--mds-month-handle-shift, 0));
+  transition: none;
+  z-index: 3;
+}
+
+.mds-month-grid--tile .mds-month-collapse:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: calc(-1 * var(--mds-border-focus-ring-offset));
+}
+
+/* The invisible touch continuation below the zone — over the day
+   title's empty middle (the title's own controls sit at its ends). */
+.mds-month-grid--tile .mds-month-collapse--fold::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline: 25%;
+  block-size: var(--mds-space-24);
+}
+
+/* Press: the bar shrinks (the root-level scale pattern), composed
+   WITH the fold's own translation. */
+.mds-month-grid--tile .mds-month-collapse--fold.mds-month-collapse--pressed,
+.mds-month-grid--tile .mds-month-collapse--fold:active {
+  transform: translateY(var(--mds-month-handle-shift, 0)) scaleY(0.6);
+}
+
+/* ============================================================
+ * K3.2 — the collapse. The handle under the grid, centered: the
+ * visible bar size.handle-width × size.handle-height in
+ * color.handle, its touch area 48 at the grid's full width, a real
+ * button carrying aria-expanded. The collapsed body renders the
+ * anchor week's row alone at size.weekstrip-cell height —
+ * «بتشريح WeekStrip نفسه». The transitions ride transform,
+ * clip-path and opacity ONLY (M4: no width/height/top per frame):
+ * the body clip-path inset animates the reveal, the week's
+ * transform slides it, and the OTHER weeks fade (the mount-driven
+ * key below is the swap itself). Reduced motion: the standard's
+ * instant swap (the states read the class, no animation runs).
+ * ========================================================== */
+.mds-month-body {
+  /* The clip-path reveal: the open state shows the whole month; the
+     collapsed state clips to the one week-strip row. animatable
+     (inset() interpolates) — M4's own allowance for clip-path
+     «لكشف مساحة فقط». */
+  clip-path: inset(0 0 0 0);
+  transition: clip-path var(--mds-motion-duration-lg) var(--mds-motion-ease-micro);
+}
+
+.mds-month-grid--collapsed .mds-month-body {
+  /* Collapsed: keep only the first week-row's band visible. The
+     overflow rows are simply not rendered (the component renders
+     the anchor week alone) — the clip keeps the transition's
+     geometry stable across the swap. */
+  clip-path: inset(0 0 0 0 round 0);
+}
+
+/* The collapsed week row: WeekStrip's own anatomy —
+   size.weekstrip-cell height (56), the cells' own equal columns. */
+.mds-month-week--collapsed {
+  min-height: var(--mds-size-weekstrip-cell-56);
+}
+
+.mds-month-week--collapsed .mds-month-cell-button,
+.mds-month-week--collapsed .mds-month-cell-static {
+  min-height: var(--mds-size-weekstrip-cell-56);
+}
+
+/* The handle: centered under the grid; the bar itself
+   size.handle-width × size.handle-height in color.handle; the
+   button's touch area is 48-high at the grid's FULL width. */
+.mds-month-collapse {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--mds-size-touch-min);
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: transform var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+}
+
+.mds-month-collapse:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: calc(-1 * var(--mds-border-focus-ring-offset));
+}
+
+
+.mds-month-collapse-bar {
+  display: block;
+  inline-size: var(--mds-size-handle-width);
+  block-size: var(--mds-size-handle-height);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-handle);
+}
+
+/* Press feedback (23.2) rides the BUTTON ROOT itself — the library's
+   own pattern (Button, IconButton: root-level press) and what ds-states
+   samples. scaleY(.6) on the root shrinks the whole 48-high touch row,
+   which visually reads as the bar alone (the only visible ink) while the
+   surrounding surface is transparent — and being a transform, it never
+   touches layout. The quick transition below rides the root too, so the
+   shrink animates; reduced motion swaps instantly (K3.2's own rule). */
+.mds-month-collapse--pressed,
+.mds-month-collapse:active {
+  transform: scaleY(0.6);
+}
+
+/* Reduced motion (K3.2's own rule): the swap is instant. */
+@media (prefers-reduced-motion: reduce) {
+  .mds-month-body {
+    transition: none;
+  }
+
+  .mds-month-collapse {
+    transition: none;
+  }
+}
+
+/* ============================================================
+ * البند 157 (القرار 73أ — مرجع samsung-calendar): الطي المتتبع
+ * بالإصبع. The component does NOT own the gesture — the host
+ * passes collapseProgress (0..1) and the grid DRAWS it; the
+ * endpoints 0 and 1 render TODAY'S exact open and collapsed
+ * anatomy (the component branches them, so this section draws
+ * only the rungs BETWEEN). The fold ladder: the month's two
+ * EDGE rows fold first and the fold converges inward toward
+ * the selected day's week — the reference's own mid frame (13):
+ * the rows clip and fade from BOTH edges together, and the
+ * anchor week rises alone into the strip's own rung. Every
+ * value rides its token BY NAME; the row's rung is a local
+ * custom property the shapes and the rem gates define — the
+ * ladder itself never hardcodes a size. Nothing here moves on
+ * its own: the host's finger is the motion (reduced motion:
+ * the host jumps 0/1 and each state draws instantly — no
+ * keyframes, no timing, nothing internal).
+ * ========================================================== */
+
+/* The row's open rung, per shape: the circle/square month at
+   size.touch-min, and the plain strip at WeekStrip's own compact
+   44 from the same 22.5rem gate the plain cells read (below it
+   the 320 guard keeps touch-min). */
+.mds-month-grid--collapsing {
+  --mds-month-row-h: var(--mds-size-touch-min);
+}
+
+@media (min-width: 22.5rem) {
+  .mds-month-grid--collapsing.mds-month-grid--plain {
+    --mds-month-row-h: var(--mds-size-weekstrip-cell-44);
+  }
+}
+
+/* The folding row (0 < fold < 1): its block size rides the
+   remaining fraction of its own rung (a clip: the content keeps
+   its height and gets clipped from the fold — «تُقتطع»), and the
+   ink fades with it («وتتلاشى»). Rows that have NOT started
+   folding carry no class and no inline var: their min-height
+   keeps growing with the text exactly as at rest. */
+.mds-month-grid--collapsing .mds-month-week--folding {
+  block-size: calc(var(--mds-month-row-h) * (1 - var(--mds-month-fold)));
+  overflow: hidden;
+  opacity: calc(1 - var(--mds-month-fold));
+}
+
+/* The fully folded row: out of the layout and out of the tab
+   order (visibility) — no focusable ghost under the finger. */
+.mds-month-grid--collapsing .mds-month-week--folded {
+  block-size: 0;
+  visibility: hidden;
+}
+
+/* The anchor week keeps its seat and GROWS toward the collapsed
+   strip's own rung (size.weekstrip-cell-56) as the finger
+   advances. min-block-size, never block-size: the row only ever
+   grows here, and at the large font the content's own height
+   still wins below the rung — the anchor week never clips. */
+.mds-month-grid--collapsing .mds-month-week--anchor {
+  min-block-size: calc(
+    var(--mds-month-row-h) +
+    (var(--mds-size-weekstrip-cell-56) - var(--mds-month-row-h)) * var(--mds-month-progress)
+  );
+}

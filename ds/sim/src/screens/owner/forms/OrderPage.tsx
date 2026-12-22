@@ -66,6 +66,7 @@ type OrderAction =
 export function orderActions(
   order: Order,
   viewStatus: string,
+  movements: readonly import('../../../data/types').Movement[] = [],
 ): { primary: OrderAction | null; more: OrderAction[]; visible: OrderAction[] } {
   if (viewStatus === 'cancelled') {
     // ملغى: بلا أزرار مالية ولا قائمة — سطر الحالة وحده.
@@ -80,8 +81,9 @@ export function orderActions(
       visible: [],
     };
   }
-  // مُسلّم – بانتظار الدفع أو مكتمل
-  const remaining = (order.price ?? 0) - orderPaid(order, []);
+  // مُسلّم – بانتظار الدفع أو مكتمل — ج1-3: المتبقي من الحركات
+  // الحقيقية (كان [] فحسب 1180 المدفوع «متبقٍ» وظهر زر تحصيل).
+  const remaining = (order.price ?? 0) - orderPaid(order, movements);
   const primary: OrderAction | null = remaining > 0 ? { kind: 'collect' } : null;
   const more: OrderAction[] = [{ kind: 'return' }];
   if (viewStatus === 'deliveredUnpaid') {
@@ -131,17 +133,26 @@ export function OrderPage({ order, onDismiss }: { order: Order; onDismiss: () =>
   const paid = orderPaid(order, state.movements);
   const price = order.price ?? 0;
   const movements = state.movements.filter((m) => m.saved && m.linkedOrderId === order.id);
-  const { primary, more } = orderActions(order, viewStatus);
+  const { primary, more } = orderActions(order, viewStatus, state.movements);
   const delivered = order.status === 'completed' || order.status === 'deliveredUnpaid';
   const actualDate = delivered ? deliveredOn(state, order) : null;
   const remainderLine = state.debts.find(
     (d) => d.linkedOrderId === order.id && d.kind === 'saleRemainder' && !d.settled,
   );
-  const registeredOn = movements.length > 0 ? movements[0]!.date : SIM_TODAY;
+  // ج1-4/S-REFUND-DUE: «مستحق للعميل» خط ردّ مفتوح على العميل
+  // (customerRefund) وحده — لا صف «متبقٍ» معكوس بإشارة +.
+  const refundDue = state.debts.find(
+    (d) => d.linkedOrderId === order.id && d.kind === 'customerRefund' && !d.settled,
+  );
+  // ج1-7: التاريخ المحفوظ (أول حركة للطلب) أو «—» — لا يُختلق
+  // تاريخ اليوم لطلب بلا حركات.
+  const registeredOn = movements.length > 0 ? movements[0]!.date : null;
   // النقطة 5: المتتبّع حسب حضور الطلب في القائمة (tracked) —
   // detrack يزيل الطلب فالحاضر مُتتبَّع، والملغى المحذوف يُعاد
   // بorder/track. كلمة واحدة في مكان واحد (جسم الصفحة).
-  const tracked = state.orders.some((o) => o.id === order.id);
+  // ج1-5/T31: tracked = غير مخفي (العلامة على الطلب نفسه —
+  // detrack يخفيه وtrack يعيده؛ orders يبقى كما هو).
+  const tracked = !order.hiddenFromTracker;
   const bookable =
     (viewStatus === 'scheduled' || viewStatus === 'overdue') &&
     Boolean(order.location) &&
@@ -153,17 +164,22 @@ export function OrderPage({ order, onDismiss }: { order: Order; onDismiss: () =>
       label={order.customer || 'بدون اسم'}
       leading={<EntityMark size="lg" value={order.customer || 'بدون اسم'} />}
       value={<span className="sim-order-number">طلب {order.id}</span>}
-      trailing={
-        <>
-          <StatusBadge tone={meta.tone} label={meta.word} />
-          {/* النقطة 6: «⋯» في رأس الورقة — headerActions، لا آخر
-              الصفحة. */}
-          {more.length ? (
-            <IconButton label="إجراءات" onPress={() => setMenuOpen(true)}>
-              <span aria-hidden="true">⋯</span>
-            </IconButton>
-          ) : null}
-        </>
+      trailing={<StatusBadge tone={meta.tone} label={meta.word} />}
+      // conf90 ج1-1: «⋯» في headerActions — خارج منطقة سحب الورقة
+      // (mds-sheet-grab) التي تلتقط المؤشر فلا يفتح شيء. زر حقيقي
+      // focusable: Enter من لوحة المفاتيح يفتحه أيضًا.
+      headerActions={
+        more.length ? (
+          <IconButton
+            label="إجراءات"
+            onPress={() => setMenuOpen(true)}
+            // ج1-1: use-press لا يستمع للوحة المفاتيح — onClick
+            // هنا يجعل Enter/Space يفتح القائمة أيضًا (29.1).
+            onClick={() => setMenuOpen(true)}
+          >
+            <span aria-hidden="true">⋯</span>
+          </IconButton>
+        ) : undefined
       }
       onDismiss={onDismiss}
     >
@@ -186,10 +202,10 @@ export function OrderPage({ order, onDismiss }: { order: Order; onDismiss: () =>
                   leading={false}
                 />
               ) : null}
-              {remainderLine ? (
+              {refundDue ? (
                 <ObjectRow
                   label="مستحق للعميل"
-                  value={<Money value={fmt(remainderLine.remaining)} flow="in" />}
+                  value={<Money value={fmt(refundDue.remaining)} flow="out" />}
                   leading={false}
                 />
               ) : null}
@@ -213,7 +229,7 @@ export function OrderPage({ order, onDismiss }: { order: Order; onDismiss: () =>
             ) : null}
             <ObjectRow
               label="تاريخ التسجيل"
-              value={<span>{dateDisplay(registeredOn) ?? '—'}</span>}
+              value={<span>{registeredOn ? (dateDisplay(registeredOn) ?? '—') : '—'}</span>}
               leading={false}
             />
           </Surface>
@@ -234,10 +250,12 @@ export function OrderPage({ order, onDismiss }: { order: Order; onDismiss: () =>
           </Section>
         ) : null}
 
-        {order.content ? (
+        {/* ج1-8: «ملاحظة» للملاحظة الحقيقية وحدها — content هو
+            عنوان الطلب؛ لا يُعرض قسم ملاحظة يكرره. */}
+        {order.note && order.note !== order.content ? (
           <Section label="ملاحظة">
             <Surface>
-              <ObjectRow label={order.content} leading={false} />
+              <ObjectRow label={order.note} leading={false} />
             </Surface>
           </Section>
         ) : null}
@@ -258,22 +276,20 @@ export function OrderPage({ order, onDismiss }: { order: Order; onDismiss: () =>
           </Section>
         ) : null}
 
-        {/* النقطة 5: زر المتتبّع الوحيد — حسب tracked والإخفاء
-            (جدول P-21): الحاضر يُحذف من المتتبّع (ح38) والملغى
-            المحذوف يُعاد إليه (OP-TRACKER-ADD). */}
-        {tracked || order.status === 'cancelled' ? (
-          <div className="sim-order-tracker-row">
-            <Button
-              variant="text"
-              onPress={() => {
-                if (tracked) dispatch({ type: 'order/detrack', id: order.id });
-                else dispatch({ type: 'order/track', id: order.id });
-              }}
-            >
-              {tracked ? 'حذف من المتتبّع' : 'إضافة إلى متتبّع الطلبات'}
-            </Button>
-          </div>
-        ) : null}
+        {/* ج1-5/T31: زر المتتبّع الوحيد (جدول P-21) — الظاهر
+            «حذف من المتتبّع» (ح38: إخفاء فقط) والمخفي «إضافة
+            إلى متتبّع الطلبات» (OP-TRACKER-ADD: يزيل العلامة). */}
+        <div className="sim-order-tracker-row">
+          <Button
+            variant="text"
+            onPress={() => {
+              if (tracked) dispatch({ type: 'order/detrack', id: order.id });
+              else dispatch({ type: 'order/track', id: order.id });
+            }}
+          >
+            {tracked ? 'حذف من المتتبّع' : 'إضافة إلى متتبّع الطلبات'}
+          </Button>
+        </div>
 
         {/* «احجز توصيلاً» وحده ظاهر ثانويًا (O-14). */}
         {bookable ? (
@@ -456,7 +472,7 @@ function OrderActionSheet({
           label="حفظ"
           disabled={!Number.isFinite(filsOf(amountText)) || filsOf(amountText) <= 0}
           onPress={() => {
-            dispatch({ type: 'order/edit', id: order.id, patch: { price: filsOf(amountText) } });
+            dispatch({ type: 'order/priceFix', id: order.id, price: filsOf(amountText) });
             onDismiss();
           }}
         />
@@ -480,18 +496,24 @@ function OrderActionSheet({
   }
 
   if (action.kind === 'edit') {
-    dispatch({ type: 'ui/openSheet', id: `editOrder:${order.id}` });
+    // الإغلاق أولًا كي لا يصفّر إغلاقُ الورقة الحالية
+    // (openSheet null) الورقةَ الجديدة (نفس عطل O-14).
     onDismiss();
+    dispatch({ type: 'ui/openSheet', id: `editOrder:${order.id}` });
     return null;
   }
   if (action.kind === 'cancel') {
-    dispatch({ type: 'ui/openSheet', id: `cancelSale:${order.id}` });
+    // الإغلاق أولًا كي لا يصفّر إغلاقُ الورقة الحالية
+    // (openSheet null) الورقةَ الجديدة (نفس عطل O-14).
     onDismiss();
+    dispatch({ type: 'ui/openSheet', id: `cancelSale:${order.id}` });
     return null;
   }
   if (action.kind === 'return') {
-    dispatch({ type: 'ui/openSheet', id: `returnOrder:${order.id}` });
+    // الإغلاق أولًا كي لا يصفّر إغلاقُ الورقة الحالية
+    // (openSheet null) الورقةَ الجديدة (نفس عطل O-14).
     onDismiss();
+    dispatch({ type: 'ui/openSheet', id: `returnOrder:${order.id}` });
     return null;
   }
   if (action.kind === 'deliver') {

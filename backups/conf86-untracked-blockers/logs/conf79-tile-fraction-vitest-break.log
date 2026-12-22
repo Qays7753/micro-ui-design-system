@@ -1,0 +1,31 @@
+   ✓ Tile (BRIEF 23.9) (14)
+     ✓ renders header label and the bottom-anchored number 21ms
+     ✓ shows «—» in the SAME number typography when the value is missing (owner decision) 3ms
+     ✓ renders the attention dot with its screen-reader label (23.9, 23.17) 3ms
+     ✓ renders the sparkline above the number when provided (23.25: line + endpoint dot) 5ms
+     ✓ draws the endpoint dot ALONE for a single value (no line) 3ms
+     ✓ hides the number but keeps the sparkline slot WITHOUT values when amounts are hidden (23.22) 3ms
+     ✓ a Money-node value renders itself with its unit and hides through Money (5.1 finance tile) 6ms
+     ✓ keeps the missing em dash over hidden (like Money and the hero) 2ms
+     ✓ keeps a NON-financial counter visible while amounts are hidden (23.22) 2ms
+     ✓ applies the outer-corner tone classes (28 outer / 8 rest) 2ms
+     ✓ fires onPress through the press model (opens the filtered domain) 45ms
+     ✓ ignores presses when disabled (23.24(15)) 3ms
+     ✓ carries the leading icon without a container (23.9) 2ms
+     ✓ renders the non-interactive leading icon BESIDE the label text, never alone (rule 27: icon with sibling text, size owned by the app <= 20) 2ms
+   ✓ Tile fund-balance option (القرار 75ج) (3)
+     ✓ valueVariant="amount-row" rides the Money line quartet class (16/24/600) 2ms
+     ✓ valueTone="problem" paints the negative balance text with NO background 3ms
+     ✓ the default tile stays untouched (no variant classes) 2ms
+     ✓ valueSlot="none" draws NO value slot — an action cell reads nothing, not «—» 3ms
+     ✓ the 2×2 block carries FOUR outer corners — tone start/start-end/end-start/end (23.9) 4ms
+     ✓ القرار 78ب — corner="auto" overrides the manual tone and rides the grid position rules 4ms
+     ✓ القرار 78ب — the single column reads the owner letter: الأولى أعلى اليمين، الأخيرة أسفل اليسار، وما بينهما بلا زاوية 0ms
+     ✓ القرار 78ب — the explicit corner values carry the physical corner alone, and none drops it 3ms
+     ✓ the grid clamps its tracks and owns the big-font stack (no host accommodation) 1ms
+     ✓ landed rides data-ds-landed and the ladder timer owns onLandedEnd (ح26) 4ms
+     × القرار 79 (§1): خانات الرقم العشرية في بلطات «فلوسك» بلون text-secondary — كما سطر الميتريك اليوم (23.8) 5ms
+/* The 2×2 grid: tile width = (content − 12) / 2 comes from the grid itself;
+   gap 12 (23.9). On tablet the block stays 2×2 inside the 720 content.
+/* The outer corner of the 2×2 block is 28 (23.9: كما في وحدات الرمز
+   pair, so a 2×2 grid draws all four outer corners exactly (23.9:

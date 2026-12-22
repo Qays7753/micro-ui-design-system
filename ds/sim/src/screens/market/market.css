@@ -475,6 +475,27 @@
   display: flex;
   flex-direction: column;
 }
+
+/* تراجع صفوف الأوراق (قبل 0.19.0): حاوية صفوف ObjectRow المكتبية في
+   الأوراق — السالب على الحاوية لا على الصف (قاعدة 2): حاشية الصف
+   الأفقية (16) تُستعاد من حاشية جسم الورقة (20) فيبدأ نص الصف على
+   حافة عنوان الورقة نفسها، وإحاطة الضغط الثمانية تعمل داخلها بلا
+   تحرك المحتوى (لو كانت على الصف لزاح نصه 16 عند الضغط). */
+.sim-sheet-object-rows {
+  display: flex;
+  flex-direction: column;
+  margin-inline: calc(-1 * var(--mds-layout-row-padding-inline));
+}
+
+/* نهاية الصف الواحدة (قاعدة 3): القيمة الثانوية/العدد ثم السهم أو
+   علامة المختار على سطر واحد داخل خانة trailing (أسلوب caption ولون
+   secondary من خانة الوقت في الصف) — المسافة بينهما فجوة الصف القديمة
+   نفسها (12) لا قيمة خام. */
+.sim-sheet-row-end {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-12);
+}
 .sim-allfilters {
   display: flex;
   flex-direction: column;

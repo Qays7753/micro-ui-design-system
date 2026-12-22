@@ -203,6 +203,13 @@ export interface Order {
   missing?: readonly string[];
   /** سبب التأجيل (1205). */
   reason?: string;
+  /** ملاحظة حقيقية على الطلب (f.note — P-21 قسم 8) — مستقلة
+   *  عن content الذي هو عنوان الطلب؛ لا تُعرض قسمًا يكرر
+   *  العنوان (conf90 ج1-8). */
+  note?: string;
+  /** ح38/T31 — إخفاء من المتتبّع فقط: يبقى الطلب وحركاته
+   *  وأرقامه المالية كما هي، ويختفي من قوائم المتتبّع. */
+  hiddenFromTracker?: boolean;
   linkedDebtId?: string;
   linkedMovementId?: string;
   linkedDeliveryId?: string;

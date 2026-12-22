@@ -516,7 +516,9 @@ export interface OrderInput {
   time: string | null;
   durationMinutes: number | null;
   /** أ9: بنود الطلب (من LineItemRow في النموذج) — اختيارية. */
-  lines?: readonly { product: string; qty: number; unit: string; price: number }[];
+  lines?: readonly { product: string; qty: number; unit: string; price: number | null }[];
+  /** ملاحظة حقيقية على الطلب (f.note) — مستقلة عن العنوان. */
+  note?: string;
 }
 
 /** What a new delivery request carries (ر4.1). */
@@ -573,6 +575,7 @@ export type SimAction =
   | { type: 'order/save'; input: OrderInput }
   | { type: 'order/edit'; id: string; patch: Partial<{ customer: string | null; content: string | null; price: number | null; dueDate: string | null; lines: OrderInput['lines'] }> }
   | { type: 'order/deliver'; id: string }
+  | { type: 'order/priceFix'; id: string; price: number } // P-76 — تصحيح السعر بعد التسليم
   // القرار 80ب (الدفعة الأولى) — القيود من manageOps (Q15/Q16/Q17):
   | {
       type: 'order/cancelSale';
