@@ -8,15 +8,18 @@
 import { DEBTS, FUNDS, MOVEMENTS, ORDERS, OTHER_PARTIES, PROJECTS, REEF } from './workspace';
 import { DELIVERIES, DRIVERS, QUOTE_EXPIRY_MINUTES } from './delivery';
 import { LISTINGS, NOTIFICATIONS, REVIEW_QUEUE, DRIVERS_QUEUE, REPORTS_QUEUE } from './market';
+import { PRODUCTS } from './products';
 import type { Debt, DebtKind, FundId, Listing, Movement, MovementOp, Order, OrderStatus } from './types';
 import { SIM_TODAY, WEEK_END, WEEK_START } from './types';
 
-export { PROJECTS, FUNDS, MOVEMENTS, DEBTS, ORDERS, REEF, DELIVERIES, DRIVERS, QUOTE_EXPIRY_MINUTES, LISTINGS, REVIEW_QUEUE, DRIVERS_QUEUE, REPORTS_QUEUE, NOTIFICATIONS, OTHER_PARTIES };
+export { PROJECTS, FUNDS, MOVEMENTS, DEBTS, ORDERS, REEF, DELIVERIES, DRIVERS, QUOTE_EXPIRY_MINUTES, LISTINGS, REVIEW_QUEUE, DRIVERS_QUEUE, REPORTS_QUEUE, NOTIFICATIONS, OTHER_PARTIES, PRODUCTS };
 // طبقة بيانات التوصيل 3.3 (bookings.ts) — بيانات محاكاة بلا شاشات؛
 // الشاشات تنتظر ds-v0.7.0 (PLAN-DELIVERY 4ج) والمكوّنات (أ5–أ10) بعده.
 export * from './bookings';
 export { SIM_TODAY, WEEK_START, WEEK_END };
 export type * from './types';
+export type { Product, ProductComponent } from './products';
+export { productUnitCost } from './products';
 
 /** The movement's signed effect on a fund (fils). Transfers touch two funds. */
 export function movementEffectOnFund(m: Movement, fund: FundId): number {

@@ -96,12 +96,14 @@ export function SaleOrderForm({
   // وضع المطابقة: كله مقفل على قيم G-21.
   const reconMode = recon != null;
 
-  // أوصاف البنود السابقة (اقتراحات P-61): من طلبات المحاكاة.
+  // أوصاف البنود السابقة (اقتراحات P-61): من طلبات المحاكاة — ما عدا
+  // أسماء المنتجات النشطة (لها صفوفها الأولى في P-61 بالسعر والتكلفة).
+  const activeProducts = useMemo(() => state.products.filter((p) => !p.archived), [state.products]);
   const knownDescs = useMemo(() => {
     const set = new Set<string>();
     for (const o of state.orders) for (const l of o.lines ?? []) set.add(l.product);
-    return [...set];
-  }, [state.orders]);
+    return [...set].filter((d) => !activeProducts.some((p) => p.name === d));
+  }, [state.orders, activeProducts]);
 
   const [lines, setLines] = useState<SaleLine[]>(() =>
     editOrder?.lines?.map((l, i) => ({ key: `E${i}`, desc: l.product, qty: l.qty, unit: l.unit, unitPrice: l.price ?? 0 })) ?? [],
@@ -165,6 +167,10 @@ export function SaleOrderForm({
     // ── P-61: اختيار بند — بحث، والأوصاف السابقة، وصف «وصف نصي» للنص الحر.
     const q = pickQuery.trim();
     const matches = knownDescs.filter((d) => d.includes(q));
+    // P-61-2: المنتجات النشطة المطابقة أولاً — الاسم + سعر البيع للوحدة.
+    // المؤرشفة ما بتنقترح (ux-final P-61).
+    const productMatches = activeProducts.filter((p) => p.name.includes(q));
+    const productNames = new Set(productMatches.map((p) => p.name));
     return (
       <Sheet
         label="إضافة منتج"
@@ -177,10 +183,30 @@ export function SaleOrderForm({
             value={pickQuery}
             onChange={(v) => setPickQuery(v)}
           />
-          {knownDescs.length === 0 ? (
-            <p className="sim-form-help">لا توجد منتجات بعد. أضف منتجاً ليُقترح هنا.</p>
+          {/* «ما في منتجات»: تلميح e.empty_products تحت البحث بلا زر —
+              إضافة المنتجات من منتجاتي (P-22) وحدها (قرار المكان الواحد). */}
+          {activeProducts.length === 0 ? (
+            <p className="sim-form-help">لا توجد منتجات بعد. أضف منتجاً ليُقترح عليك عند البيع</p>
           ) : null}
-          {matches.map((d) => (
+          {productMatches.map((p) => (
+            <Button
+              key={p.id}
+              variant="secondary"
+              onPress={() => {
+                // بند من منتجاتي — نسخة (P-61: الاسم والسعر والتكلفة)؛
+                // بلا مكونات = تكلفة غير معروفة فلا ربح متوقع (§5.1).
+                const cost = p.components.length > 0 ? p.components.reduce((sum, c) => sum + Math.max(0, c.cost), 0) : undefined;
+                const line: SaleLine = { ...newLine(p.name, p.unitPrice), unit: p.unit || 'قطعة', ...(cost !== undefined ? { unitCost: cost } : {}) };
+                setLines((ls) => [...ls, line]);
+                setPicking(false);
+                setPickQuery('');
+                setEditingLine(line);
+              }}
+            >
+              {`${p.name} · ${fmt(p.unitPrice)} د`}
+            </Button>
+          ))}
+          {matches.filter((d) => !productNames.has(d)).map((d) => (
             <Button
               key={d}
               variant="secondary"
@@ -195,7 +221,7 @@ export function SaleOrderForm({
               {d}
             </Button>
           ))}
-          {q && !matches.includes(q) ? (
+          {q && !matches.includes(q) && !productNames.has(q) ? (
             <Button
               variant="secondary"
               onPress={() => {

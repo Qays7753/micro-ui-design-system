@@ -2809,7 +2809,54 @@ button.sim-later--tap {
   display: inline;
 }
 
+/* §4.5: صف «لوحة المؤشرات» تحت رسم «دخل هذا الأسبوع» بـ12 — جسم
+   الشاشة يجمع أولاده بمسافة قسم (32) فيُعوَّض الفرق بهامش سالب من
+   الرمزين لا رقم خام (نمط القرار 75د نفسه). */
+.sim-finance-indicators-row {
+  margin-block-start: calc(
+    -1 * (var(--mds-layout-section-to-section) - var(--mds-layout-surface-to-surface))
+  );
+}
+
 /* §4.5: أيقونة صف «لوحة المؤشرات» في «المالية» بلون ثانوي. */
 .sim-finance-indicators-icon {
   color: var(--mds-color-text-secondary);
+}
+
+/* ── «منتجاتي» (P-22/P-23 — الكونسبت §9) ─────────────────────────────── */
+
+/* P-23 صف المكوّن: «المكوّن» يأخذ الباقي و«التكلفة» بعرض 120 وزر الحذف
+   بعدها (§4.10-2)؛ بخط 200% يلتف السطر عمودياً (المكوّن ثم التكلفة ثم
+   الحذف — عمودًا واحدًا). */
+.sim-product-component {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.sim-product-component .mds-text-field {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.sim-product-component .mds-amount-field {
+  flex: 0 0 120px;
+}
+.sim-product-component .mds-icon-button {
+  flex: 0 0 auto;
+  margin-top: 22px; /* تحت تسمية الحقل لا على سطر الاسم */
+}
+@media (max-width: 360px), (max-height: 640px) {
+  .sim-product-component {
+    flex-direction: column;
+  }
+  .sim-product-component .mds-amount-field {
+    flex-basis: auto;
+  }
+  .sim-product-component .mds-icon-button {
+    margin-top: 0;
+  }
+}
+
+/* P-22 الحالة الفارغة داخل جسم الشاشة. */
+.sim-products-empty {
+  padding-block: 8px 16px;
 }

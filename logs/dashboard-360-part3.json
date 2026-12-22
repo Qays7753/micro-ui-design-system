@@ -1,0 +1,1159 @@
+{
+ "tag": "part3",
+ "chromium/f100:cards": [
+  {
+   "label": "لوحة المؤشرات"
+  },
+  {
+   "label": "أدواتي"
+  }
+ ],
+ "chromium/f100:dashboard": {
+  "segTop": 64,
+  "heroTop": 144,
+  "heroLabel": "صافي ربحك",
+  "heroValue": "254.750",
+  "heroDirection": "من كل 10 دنانير مبيعات يتبقى لك 3.6 ربحاً",
+  "periodAboveHero": true,
+  "stacked": {
+   "found": true,
+   "top": 769,
+   "parts": [
+    "المواد والتغليف373,500.000د373500 دينار · 83",
+    "أدوات45,000.000د45000 دينار · 9%",
+    "تنقّل26,000.000د26000 دينار · 5%",
+    "غير ذلك15,500.000د15500 دينار · 3%"
+   ],
+   "swatches": 4
+  },
+  "aboveStacked": "من أصل 460.000د460 دينار مصاريف",
+  "rankedRows": [
+   "طقم عرس — 7 قطع450,000.000د450000 دينارطقم و",
+   "تقصير بدلة85,000.000د85000 دينارقطعة واحدة"
+  ],
+  "barsTop": 1037,
+  "sections": [
+   "من أين تأتي مبيعاتك",
+   "أين يذهب مالك",
+   "ربحك شهراً بشهر",
+   "وضعك الآن"
+  ],
+  "insightCards": [
+   "صافي قيمة المشروعحتى اليوم، ولا يتغير مع الفترة.إذا حصّلت مس"
+  ],
+  "withdrawalsRow": null,
+  "sectionActions": [
+   "الكل",
+   "قائمة الدخل"
+  ],
+  "hiddenDirection": null,
+  "hiddenValue": "••••",
+  "ratioHidesWithAmounts": true
+ },
+ "chromium/f100:periodPersist": "شهر",
+ "chromium/f100:incomeList": {
+  "titles": [
+   "شهر 11/2026"
+  ],
+  "rows": [
+   {
+    "cls": "mds-statement-row--item",
+    "text": "المبيعات714.750د714 دينار و750 فلس",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "المرتجعات والخصومات0.000د0 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--subtotal",
+    "text": "صافي المبيعات714.750د714 دينار و750 فلس",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "المصاريف−460.000دسالب 460 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item mds-statement-row--indent",
+    "text": "مواد وتغليف−373.500دسالب 373 دينار و500 فلس",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item mds-statement-row--indent",
+    "text": "أدوات−45.000دسالب 45 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item mds-statement-row--indent",
+    "text": "تنقّل−26.000دسالب 26 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item mds-statement-row--indent",
+    "text": "كهرباء ومياه−12.500دسالب 12 دينار و500 فلس",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item mds-statement-row--indent",
+    "text": "توصيل طلب−3.000دسالب 3 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--total",
+    "text": "المجموعصافي الربح254.750د254 دينار و750 فلس",
+    "borderTop": true
+   }
+  ],
+  "caption": null
+ },
+ "chromium/f100:financialPosition": {
+  "titles": [
+   "ما لديك",
+   "ما عليك"
+  ],
+  "rows": [
+   {
+    "cls": "mds-statement-row--item",
+    "text": "درج الكاش271.250د271 دينار و250 فلس",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "الحساب327.250د327 دينار و250 فلس",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "المحفظة−3.000دسالب 3 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "المستحقات لك82.500د82 دينار و500 فلس",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--subtotal",
+    "text": "المجموع678.000د678 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "الموردون1,280.000د1280 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "مبالغ مستدانة150.000د150 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "ردود للعملاء12.000د12 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "التزامات سابقة30.000د30 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "دفعات مقدمة لطلبات قادمة275.750د275 دينار و7",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--subtotal",
+    "text": "المجموع1,747.750د1747 دينار و750 فلس",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--total",
+    "text": "المجموعصافي قيمة المشروع−1,069.750دسالب 1069",
+    "borderTop": false
+   }
+  ],
+  "caption": "حتى اليوم."
+ },
+ "chromium/f100:netWorthSources": {
+  "titles": [],
+  "rows": [
+   {
+    "cls": "mds-statement-row--item",
+    "text": "الرصيد الافتتاحي−2,301.500دسالب 2301 دينار و",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "الإيداعات الشخصية0.000د0 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "السحوبات الشخصية−370.000دسالب 370 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "صافي الربح منذ البداية1,601.750د1601 دينار و",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--total",
+    "text": "المجموعصافي قيمة المشروع−1,069.750دسالب 1069",
+    "borderTop": true
+   }
+  ],
+  "caption": null
+ },
+ "chromium/f100:backFromSources": "financialPosition",
+ "chromium/f100:backFromPosition": "indicators",
+ "chromium/f100:criteria9": {
+  "heroBottom": 296,
+  "firstRankedBottom": 549,
+  "expensesTitleBottom": 701,
+  "barGaps": [
+   -24,
+   -24,
+   -24,
+   -24,
+   -24
+  ],
+  "axisLabels": [
+   {
+    "text": "12",
+    "clipped": false
+   },
+   {
+    "text": "1",
+    "clipped": false
+   },
+   {
+    "text": "2",
+    "clipped": false
+   },
+   {
+    "text": "3",
+    "clipped": false
+   },
+   {
+    "text": "4",
+    "clipped": false
+   },
+   {
+    "text": "5",
+    "clipped": false
+   },
+   {
+    "text": "6",
+    "clipped": false
+   },
+   {
+    "text": "7",
+    "clipped": false
+   },
+   {
+    "text": "8",
+    "clipped": false
+   },
+   {
+    "text": "9",
+    "clipped": false
+   },
+   {
+    "text": "10",
+    "clipped": false
+   },
+   {
+    "text": "11",
+    "clipped": false
+   }
+  ],
+  "tabbar": false,
+  "actionbar": false,
+  "registerButtons": [],
+  "oldToolsName": false,
+  "hScroll": false,
+  "arrows": false
+ },
+ "chromium/f100:backFromDashboard": "today",
+ "chromium/f100:financeRow": {
+  "financeRow": "لوحة المؤشراتربحك، ومن أين تأتي مبيعاتك، وأين يذهب مالك",
+  "weekChartBottom": 563,
+  "rowTop": 797,
+  "needsYouTop": 910,
+  "rowBeforeNeedsYou": true,
+  "gapAfterWeekChart": 234
+ },
+ "chromium/f100:financeRowBack": "finance",
+ "chromium/f200:cards": [
+  {
+   "label": "لوحة المؤشرات"
+  },
+  {
+   "label": "أدواتي"
+  }
+ ],
+ "chromium/f200:dashboard": {
+  "segTop": 68,
+  "heroTop": 190,
+  "heroLabel": "صافي ربحك",
+  "heroValue": "254.750",
+  "heroDirection": "من كل 10 دنانير مبيعات يتبقى لك 3.6 ربحاً",
+  "periodAboveHero": true,
+  "stacked": {
+   "found": true,
+   "top": 1427,
+   "parts": [
+    "المواد والتغليف373,500.000د373500 دينار · 83",
+    "أدوات45,000.000د45000 دينار · 9%",
+    "تنقّل26,000.000د26000 دينار · 5%",
+    "غير ذلك15,500.000د15500 دينار · 3%"
+   ],
+   "swatches": 4
+  },
+  "aboveStacked": "من أصل 460.000د460 دينار مصاريف",
+  "rankedRows": [
+   "طقم عرس — 7 قطع450,000.000د450000 دينارطقم و",
+   "تقصير بدلة85,000.000د85000 دينارقطعة واحدة"
+  ],
+  "barsTop": 1913,
+  "sections": [
+   "من أين تأتي مبيعاتك",
+   "أين يذهب مالك",
+   "ربحك شهراً بشهر",
+   "وضعك الآن"
+  ],
+  "insightCards": [
+   "صافي قيمة المشروعحتى اليوم، ولا يتغير مع الفترة.إذا حصّلت مس"
+  ],
+  "withdrawalsRow": null,
+  "sectionActions": [
+   "الكل",
+   "قائمة الدخل"
+  ],
+  "hiddenDirection": null,
+  "hiddenValue": "••••",
+  "ratioHidesWithAmounts": true
+ },
+ "chromium/f200:periodPersist": "شهر",
+ "chromium/f200:incomeList": {
+  "titles": [
+   "شهر 11/2026"
+  ],
+  "rows": [
+   {
+    "cls": "mds-statement-row--item",
+    "text": "المبيعات714.750د714 دينار و750 فلس",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "المرتجعات والخصومات0.000د0 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--subtotal",
+    "text": "صافي المبيعات714.750د714 دينار و750 فلس",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "المصاريف−460.000دسالب 460 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item mds-statement-row--indent",
+    "text": "مواد وتغليف−373.500دسالب 373 دينار و500 فلس",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item mds-statement-row--indent",
+    "text": "أدوات−45.000دسالب 45 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item mds-statement-row--indent",
+    "text": "تنقّل−26.000دسالب 26 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item mds-statement-row--indent",
+    "text": "كهرباء ومياه−12.500دسالب 12 دينار و500 فلس",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item mds-statement-row--indent",
+    "text": "توصيل طلب−3.000دسالب 3 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--total",
+    "text": "المجموعصافي الربح254.750د254 دينار و750 فلس",
+    "borderTop": true
+   }
+  ],
+  "caption": null
+ },
+ "chromium/f200:financialPosition": {
+  "titles": [
+   "ما لديك",
+   "ما عليك"
+  ],
+  "rows": [
+   {
+    "cls": "mds-statement-row--item",
+    "text": "درج الكاش271.250د271 دينار و250 فلس",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "الحساب327.250د327 دينار و250 فلس",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "المحفظة−3.000دسالب 3 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "المستحقات لك82.500د82 دينار و500 فلس",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--subtotal",
+    "text": "المجموع678.000د678 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "الموردون1,280.000د1280 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "مبالغ مستدانة150.000د150 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "ردود للعملاء12.000د12 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "التزامات سابقة30.000د30 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "دفعات مقدمة لطلبات قادمة275.750د275 دينار و7",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--subtotal",
+    "text": "المجموع1,747.750د1747 دينار و750 فلس",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--total",
+    "text": "المجموعصافي قيمة المشروع−1,069.750دسالب 1069",
+    "borderTop": false
+   }
+  ],
+  "caption": "حتى اليوم."
+ },
+ "chromium/f200:netWorthSources": {
+  "titles": [],
+  "rows": [
+   {
+    "cls": "mds-statement-row--item",
+    "text": "الرصيد الافتتاحي−2,301.500دسالب 2301 دينار و",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "الإيداعات الشخصية0.000د0 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "السحوبات الشخصية−370.000دسالب 370 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "صافي الربح منذ البداية1,601.750د1601 دينار و",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--total",
+    "text": "المجموعصافي قيمة المشروع−1,069.750دسالب 1069",
+    "borderTop": true
+   }
+  ],
+  "caption": null
+ },
+ "chromium/f200:backFromSources": "financialPosition",
+ "chromium/f200:backFromPosition": "indicators",
+ "chromium/f200:criteria9": {
+  "heroBottom": 438,
+  "firstRankedBottom": 993,
+  "expensesTitleBottom": 1266,
+  "barGaps": [
+   -24,
+   -24,
+   -24,
+   -24,
+   -24
+  ],
+  "axisLabels": [
+   {
+    "text": "12",
+    "clipped": false
+   },
+   {
+    "text": "",
+    "clipped": false
+   },
+   {
+    "text": "",
+    "clipped": false
+   },
+   {
+    "text": "",
+    "clipped": false
+   },
+   {
+    "text": "",
+    "clipped": false
+   },
+   {
+    "text": "",
+    "clipped": false
+   },
+   {
+    "text": "",
+    "clipped": false
+   },
+   {
+    "text": "",
+    "clipped": false
+   },
+   {
+    "text": "",
+    "clipped": false
+   },
+   {
+    "text": "",
+    "clipped": false
+   },
+   {
+    "text": "",
+    "clipped": false
+   },
+   {
+    "text": "11",
+    "clipped": false
+   }
+  ],
+  "tabbar": false,
+  "actionbar": false,
+  "registerButtons": [],
+  "oldToolsName": false,
+  "hScroll": true,
+  "arrows": false
+ },
+ "chromium/f200:backFromDashboard": "today",
+ "chromium/f200:financeRow": {
+  "financeRow": "لوحة المؤشراتربحك، ومن أين تأتي مبيعاتك، وأين يذهب مالك",
+  "weekChartBottom": 944,
+  "rowTop": 1178,
+  "needsYouTop": 1459,
+  "rowBeforeNeedsYou": true,
+  "gapAfterWeekChart": 234
+ },
+ "chromium/f200:financeRowBack": "finance",
+ "webkit/f100:cards": [
+  {
+   "label": "لوحة المؤشرات"
+  },
+  {
+   "label": "أدواتي"
+  }
+ ],
+ "webkit/f100:dashboard": {
+  "segTop": 64,
+  "heroTop": 144,
+  "heroLabel": "صافي ربحك",
+  "heroValue": "254.750",
+  "heroDirection": "من كل 10 دنانير مبيعات يتبقى لك 3.6 ربحاً",
+  "periodAboveHero": true,
+  "stacked": {
+   "found": true,
+   "top": 769,
+   "parts": [
+    "المواد والتغليف373,500.000د373500 دينار · 83",
+    "أدوات45,000.000د45000 دينار · 9%",
+    "تنقّل26,000.000د26000 دينار · 5%",
+    "غير ذلك15,500.000د15500 دينار · 3%"
+   ],
+   "swatches": 4
+  },
+  "aboveStacked": "من أصل 460.000د460 دينار مصاريف",
+  "rankedRows": [
+   "طقم عرس — 7 قطع450,000.000د450000 دينارطقم و",
+   "تقصير بدلة85,000.000د85000 دينارقطعة واحدة"
+  ],
+  "barsTop": 1037,
+  "sections": [
+   "من أين تأتي مبيعاتك",
+   "أين يذهب مالك",
+   "ربحك شهراً بشهر",
+   "وضعك الآن"
+  ],
+  "insightCards": [
+   "صافي قيمة المشروعحتى اليوم، ولا يتغير مع الفترة.إذا حصّلت مس"
+  ],
+  "withdrawalsRow": null,
+  "sectionActions": [
+   "الكل",
+   "قائمة الدخل"
+  ],
+  "hiddenDirection": null,
+  "hiddenValue": "••••",
+  "ratioHidesWithAmounts": true
+ },
+ "webkit/f100:periodPersist": "شهر",
+ "webkit/f100:incomeList": {
+  "titles": [
+   "شهر 11/2026"
+  ],
+  "rows": [
+   {
+    "cls": "mds-statement-row--item",
+    "text": "المبيعات714.750د714 دينار و750 فلس",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "المرتجعات والخصومات0.000د0 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--subtotal",
+    "text": "صافي المبيعات714.750د714 دينار و750 فلس",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "المصاريف−460.000دسالب 460 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item mds-statement-row--indent",
+    "text": "مواد وتغليف−373.500دسالب 373 دينار و500 فلس",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item mds-statement-row--indent",
+    "text": "أدوات−45.000دسالب 45 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item mds-statement-row--indent",
+    "text": "تنقّل−26.000دسالب 26 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item mds-statement-row--indent",
+    "text": "كهرباء ومياه−12.500دسالب 12 دينار و500 فلس",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item mds-statement-row--indent",
+    "text": "توصيل طلب−3.000دسالب 3 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--total",
+    "text": "المجموعصافي الربح254.750د254 دينار و750 فلس",
+    "borderTop": true
+   }
+  ],
+  "caption": null
+ },
+ "webkit/f100:financialPosition": {
+  "titles": [
+   "ما لديك",
+   "ما عليك"
+  ],
+  "rows": [
+   {
+    "cls": "mds-statement-row--item",
+    "text": "درج الكاش271.250د271 دينار و250 فلس",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "الحساب327.250د327 دينار و250 فلس",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "المحفظة−3.000دسالب 3 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "المستحقات لك82.500د82 دينار و500 فلس",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--subtotal",
+    "text": "المجموع678.000د678 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "الموردون1,280.000د1280 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "مبالغ مستدانة150.000د150 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "ردود للعملاء12.000د12 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "التزامات سابقة30.000د30 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "دفعات مقدمة لطلبات قادمة275.750د275 دينار و7",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--subtotal",
+    "text": "المجموع1,747.750د1747 دينار و750 فلس",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--total",
+    "text": "المجموعصافي قيمة المشروع−1,069.750دسالب 1069",
+    "borderTop": false
+   }
+  ],
+  "caption": "حتى اليوم."
+ },
+ "webkit/f100:netWorthSources": {
+  "titles": [],
+  "rows": [
+   {
+    "cls": "mds-statement-row--item",
+    "text": "الرصيد الافتتاحي−2,301.500دسالب 2301 دينار و",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "الإيداعات الشخصية0.000د0 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "السحوبات الشخصية−370.000دسالب 370 دينار",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "صافي الربح منذ البداية1,601.750د1601 دينار و",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--total",
+    "text": "المجموعصافي قيمة المشروع−1,069.750دسالب 1069",
+    "borderTop": true
+   }
+  ],
+  "caption": null
+ },
+ "webkit/f100:backFromSources": "financialPosition",
+ "webkit/f100:backFromPosition": "indicators",
+ "webkit/f100:criteria9": {
+  "heroBottom": 296,
+  "firstRankedBottom": 549,
+  "expensesTitleBottom": 701,
+  "barGaps": [
+   -24,
+   -24,
+   -24,
+   -24,
+   -24
+  ],
+  "axisLabels": [
+   {
+    "text": "12",
+    "clipped": false
+   },
+   {
+    "text": "1",
+    "clipped": false
+   },
+   {
+    "text": "2",
+    "clipped": false
+   },
+   {
+    "text": "3",
+    "clipped": false
+   },
+   {
+    "text": "4",
+    "clipped": false
+   },
+   {
+    "text": "5",
+    "clipped": false
+   },
+   {
+    "text": "6",
+    "clipped": false
+   },
+   {
+    "text": "7",
+    "clipped": false
+   },
+   {
+    "text": "8",
+    "clipped": false
+   },
+   {
+    "text": "9",
+    "clipped": false
+   },
+   {
+    "text": "10",
+    "clipped": false
+   },
+   {
+    "text": "11",
+    "clipped": false
+   }
+  ],
+  "tabbar": false,
+  "actionbar": false,
+  "registerButtons": [],
+  "oldToolsName": false,
+  "hScroll": false,
+  "arrows": false
+ },
+ "webkit/f100:backFromDashboard": "today",
+ "webkit/f100:financeRow": {
+  "financeRow": "لوحة المؤشراتربحك، ومن أين تأتي مبيعاتك، وأين يذهب مالك",
+  "weekChartBottom": 563,
+  "rowTop": 797,
+  "needsYouTop": 910,
+  "rowBeforeNeedsYou": true,
+  "gapAfterWeekChart": 234
+ },
+ "webkit/f100:financeRowBack": "finance",
+ "webkit/f200:cards": [
+  {
+   "label": "لوحة المؤشرات"
+  },
+  {
+   "label": "أدواتي"
+  }
+ ],
+ "webkit/f200:dashboard": {
+  "segTop": 68,
+  "heroTop": 190,
+  "heroLabel": "صافي ربحك",
+  "heroValue": "254.750",
+  "heroDirection": "من كل 10 دنانير مبيعات يتبقى لك 3.6 ربحاً",
+  "periodAboveHero": true,
+  "stacked": {
+   "found": true,
+   "top": 1427,
+   "parts": [
+    "المواد والتغليف373,500.000د373500 دينار · 83",
+    "أدوات45,000.000د45000 دينار · 9%",
+    "تنقّل26,000.000د26000 دينار · 5%",
+    "غير ذلك15,500.000د15500 دينار · 3%"
+   ],
+   "swatches": 4
+  },
+  "aboveStacked": "من أصل 460.000د460 دينار مصاريف",
+  "rankedRows": [
+   "طقم عرس — 7 قطع450,000.000د450000 دينارطقم و",
+   "تقصير بدلة85,000.000د85000 دينارقطعة واحدة"
+  ],
+  "barsTop": 1913,
+  "sections": [
+   "من أين تأتي مبيعاتك",
+   "أين يذهب مالك",
+   "ربحك شهراً بشهر",
+   "وضعك الآن"
+  ],
+  "insightCards": [
+   "صافي قيمة المشروعحتى اليوم، ولا يتغير مع الفترة.إذا حصّلت مس"
+  ],
+  "withdrawalsRow": null,
+  "sectionActions": [
+   "الكل",
+   "قائمة الدخل"
+  ],
+  "hiddenDirection": null,
+  "hiddenValue": "••••",
+  "ratioHidesWithAmounts": true
+ },
+ "webkit/f200:periodPersist": "سنة",
+ "webkit/f200:incomeList": {
+  "titles": [
+   "شهر 11/2026"
+  ],
+  "rows": [
+   {
+    "cls": "mds-statement-row--item",
+    "text": "المبيعات••••دالمبلغ مخفي",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "المرتجعات والخصومات••••دالمبلغ مخفي",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--subtotal",
+    "text": "صافي المبيعات••••دالمبلغ مخفي",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "المصاريف••••دالمبلغ مخفي",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item mds-statement-row--indent",
+    "text": "مواد وتغليف••••دالمبلغ مخفي",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item mds-statement-row--indent",
+    "text": "أدوات••••دالمبلغ مخفي",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item mds-statement-row--indent",
+    "text": "تنقّل••••دالمبلغ مخفي",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item mds-statement-row--indent",
+    "text": "كهرباء ومياه••••دالمبلغ مخفي",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item mds-statement-row--indent",
+    "text": "توصيل طلب••••دالمبلغ مخفي",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--total",
+    "text": "المجموعصافي الربح••••دالمبلغ مخفي",
+    "borderTop": true
+   }
+  ],
+  "caption": null
+ },
+ "webkit/f200:financialPosition": {
+  "titles": [
+   "ما لديك",
+   "ما عليك"
+  ],
+  "rows": [
+   {
+    "cls": "mds-statement-row--item",
+    "text": "درج الكاش••••دالمبلغ مخفي",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "الحساب••••دالمبلغ مخفي",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "المحفظة••••دالمبلغ مخفي",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "المستحقات لك••••دالمبلغ مخفي",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--subtotal",
+    "text": "المجموع••••دالمبلغ مخفي",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "الموردون••••دالمبلغ مخفي",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "مبالغ مستدانة••••دالمبلغ مخفي",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "ردود للعملاء••••دالمبلغ مخفي",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "التزامات سابقة••••دالمبلغ مخفي",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "دفعات مقدمة لطلبات قادمة••••دالمبلغ مخفي",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--subtotal",
+    "text": "المجموع••••دالمبلغ مخفي",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--total",
+    "text": "المجموعصافي قيمة المشروع••••دالمبلغ مخفي",
+    "borderTop": false
+   }
+  ],
+  "caption": "حتى اليوم."
+ },
+ "webkit/f200:netWorthSources": {
+  "titles": [],
+  "rows": [
+   {
+    "cls": "mds-statement-row--item",
+    "text": "الرصيد الافتتاحي••••دالمبلغ مخفي",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "الإيداعات الشخصية••••دالمبلغ مخفي",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "السحوبات الشخصية••••دالمبلغ مخفي",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--item",
+    "text": "صافي الربح منذ البداية••••دالمبلغ مخفي",
+    "borderTop": false
+   },
+   {
+    "cls": "mds-statement-row--total",
+    "text": "المجموعصافي قيمة المشروع••••دالمبلغ مخفي",
+    "borderTop": true
+   }
+  ],
+  "caption": null
+ },
+ "webkit/f200:backFromSources": "financialPosition",
+ "webkit/f200:backFromPosition": "indicators",
+ "webkit/f200:criteria9": {
+  "heroBottom": 374,
+  "firstRankedBottom": 873,
+  "expensesTitleBottom": 1090,
+  "barGaps": [
+   -24,
+   -24,
+   -24,
+   -24,
+   -24
+  ],
+  "axisLabels": [
+   {
+    "text": "12",
+    "clipped": false
+   },
+   {
+    "text": "",
+    "clipped": false
+   },
+   {
+    "text": "",
+    "clipped": false
+   },
+   {
+    "text": "",
+    "clipped": false
+   },
+   {
+    "text": "",
+    "clipped": false
+   },
+   {
+    "text": "",
+    "clipped": false
+   },
+   {
+    "text": "",
+    "clipped": false
+   },
+   {
+    "text": "",
+    "clipped": false
+   },
+   {
+    "text": "",
+    "clipped": false
+   },
+   {
+    "text": "",
+    "clipped": false
+   },
+   {
+    "text": "",
+    "clipped": false
+   },
+   {
+    "text": "11",
+    "clipped": false
+   }
+  ],
+  "tabbar": false,
+  "actionbar": false,
+  "registerButtons": [],
+  "oldToolsName": false,
+  "hScroll": false,
+  "arrows": false
+ },
+ "webkit/f200:backFromDashboard": "today",
+ "webkit/f200:financeRow": {
+  "financeRow": "لوحة المؤشراتربحك، ومن أين تأتي مبيعاتك، وأين يذهب مالك",
+  "weekChartBottom": 875,
+  "rowTop": 1109,
+  "needsYouTop": 1390,
+  "rowBeforeNeedsYou": true,
+  "gapAfterWeekChart": 234
+ },
+ "webkit/f200:financeRowBack": "finance"
+}

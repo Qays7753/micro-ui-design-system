@@ -7,6 +7,7 @@ import type { SimState, TasksState, UiState } from './types';
 import type { DeliveryUiState, DriverApplyState, DriverPriceBook } from '../delivery/types';
 import type { AdminState, MarketState, ListingDraft } from './types';
 import { SEED_SAVED, SEEN_RECENT, MARKET_LISTINGS } from '../data/marketData';
+import { PRODUCTS } from '../data/products';
 import type { MarketListing } from '../data/marketTypes';
 import { todayISO } from './clock';
 
@@ -271,6 +272,9 @@ export function initialState(): SimState {
     },
     ui: initialUi(),
   pricing: initialPricing(),
+    // «منتجاتي» (الكونسبت §9): نسخ حية من البذرة — اللقطات القديمة تنقصها
+    // فيملؤها hydrate من الأساس (بلا لغة ترحيل — إضافة شريحة فقط).
+    products: PRODUCTS.map((p) => ({ ...p, components: p.components.map((c) => ({ ...c })) })),
     tasks: initialTasks(),
     // ح41 (ملحق 1.1 §3) — سجلّ الأهلية: التثبيت اليوم عند أول تشغيل،
     // واللقطات المحفوظة تحفظها عبرها (hydrate يملأ الناقص من الأساس).
