@@ -1,0 +1,7 @@
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+  مفتاح v2 الميت بخط 200 مزعوم: خط الجذر = 16px (المتوقع 16px)
+  enter_role_font المصلَح بخط 200: خط الجذر = 32px (المتوقع 32px)
+  attempt 0: وصلنا — رؤوس مجموعات=12 خانات نهاية=12 رؤوس أقسام=0 hscrollDoc=0 خط الجذر=32px
+JSON updated: 72 -> 72 rows
+VERDICT: {"140_cases": 24, "140_bad": [], "141_cases": 24, "141_bad": [], "142_bad": [], "142_heads": 160, "143a_bad": [], "143a_heads": 96, "143b_bad": [], "143b_cases": 8, "144_bad": [], "144_ends": 96}
+EVIDENCE: deadKeyRootFont=16px liveRootFont=32px caseRootFont=32px

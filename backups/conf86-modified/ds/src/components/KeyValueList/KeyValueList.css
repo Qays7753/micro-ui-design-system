@@ -1,0 +1,105 @@
+/*
+ * KeyValueList.css — BATCH2-SPECS §1.15. Every value is a token
+ * reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* The description list: pairs separated by layout.row-gap. */
+.mds-key-value {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-row-gap);
+  margin: 0;
+}
+
+/* Each pair stacks VERTICALLY: the term, row-line-gap, the value. */
+.mds-key-value-pair {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-row-line-gap);
+}
+
+.mds-key-value-term {
+  color: var(--mds-color-text-secondary);
+  text-align: start;
+}
+
+.mds-key-value-value {
+  color: var(--mds-color-text-primary);
+  text-align: start;
+  min-width: 0;
+  /* 200% (§1.15-6): the value breaks without a line ceiling — it IS
+     the content. */
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
+/* The missing value «—» (BRIEF 8): the quiet secondary tone. */
+.mds-key-value-value--missing {
+  color: var(--mds-color-text-secondary);
+}
+
+/* Loading (§1.15-4): the pairs rest on skeleton lines. */
+.mds-key-value--loading .mds-key-value-term,
+.mds-key-value--loading .mds-key-value-value {
+  color: transparent;
+}
+
+.mds-key-value dt,
+.mds-key-value dd {
+  margin: 0;
+}
+
+/* A9 (market §2.1.5): the icon variant — the icon rides in place of the
+   visible term (20, text-secondary, aria-hidden); the term itself stays
+   the screen reader's word. The trailing badge follows the value on the
+   same line, or drops under it when the line cannot host it. */
+.mds-key-value--icon .mds-key-value-pair {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas: 'icon value';
+  gap: 0 var(--mds-space-12);
+  align-items: start;
+}
+
+.mds-key-value--icon .mds-key-value-term {
+  grid-area: icon;
+}
+
+.mds-key-value-icon {
+  grid-area: icon;
+  display: inline-flex;
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-key-value-icon svg {
+  width: var(--mds-size-icon-20);
+  height: var(--mds-size-icon-20);
+}
+
+.mds-key-value--icon .mds-key-value-value {
+  grid-area: value;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--mds-space-8);
+}
+
+.mds-key-value--icon .mds-key-value-value--missing {
+  display: flex;
+}
+
+.mds-key-value-trailing {
+  display: inline-flex;
+}
+
+/* هـ.3 (MICRO-VISUAL-POLISH-1.0): the two-column cell arrangement — the
+   pairs as P3-like CELLS in a two-column grid (the market's dealing-info
+   short values: التوصيل والدفع والحد الأدنى). The grid rides the root;
+   each pair keeps its own anatomy (the icon variant's icon + value cell,
+   the default's term-over-value cell). Row gap keeps the list's own
+   pair rhythm; the column gap is the surface's own 12. */
+.mds-key-value--cols-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--mds-layout-row-gap) var(--mds-space-12);
+}

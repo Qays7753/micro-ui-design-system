@@ -1,0 +1,138 @@
+{
+  "chromium": {
+    "360": {
+      "beforeSheetInDom": false,
+      "open": true,
+      "panel": {
+        "top": 0,
+        "left": 0,
+        "width": 360,
+        "height": 780,
+        "bottom": 0
+      },
+      "header": true,
+      "back": true,
+      "actionBar": true,
+      "title": "بيع أو طلب",
+      "actionPinned": 0,
+      "backInside": true,
+      "viewport": {
+        "w": 360,
+        "h": 780
+      },
+      "shot": "logs/probe-171/171-chromium-360.png"
+    },
+    "320": {
+      "beforeSheetInDom": false,
+      "open": true,
+      "panel": {
+        "top": 0,
+        "left": 0,
+        "width": 320,
+        "height": 780,
+        "bottom": 0
+      },
+      "header": true,
+      "back": true,
+      "actionBar": true,
+      "title": "بيع أو طلب",
+      "actionPinned": 0,
+      "backInside": true,
+      "viewport": {
+        "w": 320,
+        "h": 780
+      },
+      "shot": "logs/probe-171/171-chromium-320.png"
+    },
+    "360-200": {
+      "beforeSheetInDom": false,
+      "open": true,
+      "panel": {
+        "top": 0,
+        "left": 0,
+        "width": 360,
+        "height": 780,
+        "bottom": 0
+      },
+      "header": true,
+      "back": true,
+      "actionBar": true,
+      "title": "بيع أو طلب",
+      "actionPinned": 0,
+      "backInside": true,
+      "viewport": {
+        "w": 360,
+        "h": 780
+      },
+      "shot": "logs/probe-171/171-chromium-360-200.png"
+    }
+  },
+  "webkit": {
+    "360": {
+      "beforeSheetInDom": false,
+      "open": true,
+      "panel": {
+        "top": 0,
+        "left": 0,
+        "width": 360,
+        "height": 780,
+        "bottom": 0
+      },
+      "header": true,
+      "back": true,
+      "actionBar": true,
+      "title": "بيع أو طلب",
+      "actionPinned": 0,
+      "backInside": true,
+      "viewport": {
+        "w": 360,
+        "h": 780
+      },
+      "shot": "logs/probe-171/171-webkit-360.png"
+    },
+    "320": {
+      "beforeSheetInDom": false,
+      "open": true,
+      "panel": {
+        "top": 0,
+        "left": 0,
+        "width": 320,
+        "height": 780,
+        "bottom": 0
+      },
+      "header": true,
+      "back": true,
+      "actionBar": true,
+      "title": "بيع أو طلب",
+      "actionPinned": 0,
+      "backInside": true,
+      "viewport": {
+        "w": 320,
+        "h": 780
+      },
+      "shot": "logs/probe-171/171-webkit-320.png"
+    },
+    "360-200": {
+      "beforeSheetInDom": false,
+      "open": true,
+      "panel": {
+        "top": 0,
+        "left": 0,
+        "width": 360,
+        "height": 780,
+        "bottom": 0
+      },
+      "header": true,
+      "back": true,
+      "actionBar": true,
+      "title": "بيع أو طلب",
+      "actionPinned": 0,
+      "backInside": true,
+      "viewport": {
+        "w": 360,
+        "h": 780
+      },
+      "shot": "logs/probe-171/171-webkit-360-200.png"
+    }
+  }
+}
