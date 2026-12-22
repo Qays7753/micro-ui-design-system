@@ -29,7 +29,7 @@ export interface OpEffect {
   /** دلتا السحب الشخصي (OWN_OUT) — سلفة فقط (Q17). */
   withdrawalDelta?: number;
   /** خط «عليك» جديد يولّده القيد (رد لعميل)، أو null. */
-  newDebt: { kind: DebtKind; total: number; side: 'againstYou' } | null;
+  newDebt: { kind: DebtKind; total: number; side: 'forYou' | 'againstYou' } | null;
   /** حركات القيد جاهزة للإلحاق بالسجل (بلا id — الملحق يعيّنها). */
   movements: Omit<Movement, 'id'>[];
 }
@@ -203,4 +203,37 @@ export function writeoffEffect(input: {
 /** لقطة صناديق للاختبارات (المبالغ بالفلس). */
 export interface FundSnapshot {
   funds: Record<string, number>;
+}
+
+/* ── Q5 — التسليم (o, P) ─────────────────────────────────────
+ * concept §13.4: 1. REV += P بتاريخ التسليم الفعلي (حركة deliver).
+ * 2. p = PRE[o]، وPRE[o] −= p (دفعات الطلب كلها تُستهلك).
+ * 3. إذا P > p: خط «لك» نوع متبقٍ على طلب بقيمة P − p.
+ * 4. إذا p > P: خط «عليك» نوع رد لعميل بقيمة p − P.
+ */
+export function deliverEffect(input: {
+  orderId: string;
+  customer: string | null;
+  price: number;
+  prepaid: number;
+  date: string;
+}): OpEffect {
+  const P = Math.max(0, input.price);
+  const p = Math.max(0, input.prepaid);
+  const fx: OpEffect = {
+    fundDeltas: {},
+    revenueDelta: P,
+    prepaidDelta: -p,
+    newDebt: null,
+    movements: [],
+  };
+  fx.movements.push(
+    mv('deliver', 'in', P, input.date, input.customer, 'تسليم — إيراد', {
+      linkedOrderId: input.orderId,
+    }),
+  );
+  if (P > p) {
+    fx.newDebt = { kind: 'saleRemainder', total: P - p, side: 'forYou' };
+  }
+  return fx;
 }
