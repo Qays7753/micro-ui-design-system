@@ -88,3 +88,19 @@ describe('نماذج العمليات (P-63/P-64/P-65/P-66) — السلك من 
     expect(screen.getAllByText('مطابق').length).toBe(3); // راديو لكل صندوق معروف
   });
 });
+
+describe('فكّ معرّف ورقة النموذج بوضع المطابقة (round-trip الأسئلة → النموذج)', () => {
+  it('كل سؤال يفتح نموذجه بالمبلغ والصندوق والقفل الصحيحين', async () => {
+    const { parseFormSheetId } = await import('./shared');
+    // الأسئلة كما تبنيها ReconSheet.questionSheet
+    const expense = parseFormSheetId('form:expense:recon:full:account:15000');
+    expect(expense).toMatchObject({ name: 'expense', recon: { lock: 'full', fund: 'account', amount: 15000 } });
+    const pay = parseFormSheetId('form:collect:recon:pay:cash:5000');
+    expect(pay).toMatchObject({ name: 'collect', recon: { lock: 'pay', fund: 'cash', amount: 5000 } });
+    const loan = parseFormSheetId('form:owner:recon:withdraw-loan:cash:10000');
+    expect(loan).toMatchObject({ name: 'owner', recon: { lock: 'withdraw-loan', fund: 'cash', amount: 10000 } });
+    const borrow = parseFormSheetId('form:owner:recon:deposit-borrowed:account:7000');
+    expect(borrow).toMatchObject({ name: 'owner', recon: { lock: 'deposit-borrowed', fund: 'account', amount: 7000 } });
+    expect(parseFormSheetId('form:expense')?.recon).toBeNull();
+  });
+});

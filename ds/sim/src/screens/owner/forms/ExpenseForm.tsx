@@ -53,6 +53,9 @@ export function ExpenseForm({ onDismiss, recon }: { onDismiss: () => void; recon
   // التطبيق الحقيقي، والمحاكاة تطلب الاختيار الصريح كورقة الحركة).
   const needsSource = showPaySource && (payKind === 'full' || paidFils > 0);
 
+  // G-21: بالمطابقة الدفع «مدفوع بالكامل» من صندوق الفرق — المصدر
+  // مقفول عليه ومخفي (لا يُرسم اختيار المصدر أصلًا في هذا الوضع).
+  const effectiveSource = recon ? recon.fund : (source ?? 'cash');
   const input = useMemo(
     () => ({
       amount: amountFils,
@@ -60,12 +63,12 @@ export function ExpenseForm({ onDismiss, recon }: { onDismiss: () => void; recon
       deliveryCost: deliveryFils,
       payKind,
       paidAmount: paidFils,
-      source: source ?? 'cash',
+      source: effectiveSource,
       supplier,
       date: day,
       note,
     }),
-    [amountFils, category, deliveryFils, payKind, paidFils, source, supplier, day, note],
+    [amountFils, category, deliveryFils, payKind, paidFils, effectiveSource, supplier, day, note],
   );
   const preview = useMemo(() => expense(input, SIM_TODAY), [input]);
   const complete =

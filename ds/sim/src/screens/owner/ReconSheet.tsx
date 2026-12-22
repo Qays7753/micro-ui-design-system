@@ -56,7 +56,8 @@ const QUESTION_TEXT: Record<ReconQuestionKind, string> = {
 function questionSheet(kind: ReconQuestionKind, fund: FundId, amount: number): string {
   switch (kind) {
     case 'expense':
-      return `form:expense:recon:${fund}:${amount}`;
+      // lock = full: الدفع مقفول «مدفوع بالكامل» من صندوق الفرق (G-21).
+      return `form:expense:recon:full:${fund}:${amount}`;
     case 'withdraw':
       return `form:owner:recon:withdraw-personal:${fund}:${amount}`;
     case 'lend':
