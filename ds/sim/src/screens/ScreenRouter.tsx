@@ -44,6 +44,7 @@ import { PricingScreen } from './tools/PricingScreen';
 import { PricingSavedScreen } from './tools/PricingSaved';
 import { HourScreen } from './tools/HourScreen';
 import { QuantityScreen } from './tools/QuantityScreen';
+import { ShareScreen } from './tools/ShareScreen';
 import { GuestMarket } from './market/GuestMarket';
 import { ProjectSettingsScreen, AppSettingsScreen, AccountSettingsScreen } from './settings/SettingsScreens';
 
@@ -103,6 +104,9 @@ export function ScreenRouter() {
     case 'quantityTool':
       // أدواتي-3 (§4.2): «كم أحتاج أن أبيع؟» — المالك وحده.
       return <QuantityScreen />;
+    case 'shareTool':
+      // أدواتي-4 (§4.3): «نصيب المشروع من فاتورة» — المالك وحده.
+      return <ShareScreen />;
     case 'savedListings':
       // S-سوق (M-11): المحفوظة.
       return <MarketSavedScreen />;
