@@ -1594,8 +1594,10 @@ button.sim-later--tap {
 
 /* أ4 — صف الشهر والأزرار: لاصق تحت الشريط، بعرض الجهاز (هامش الشكل
    الظاهر: السهم الأول يبرز 12 داخل هامش 16 فيجلس على 4، والزر الأخير
-   4 فيجلس على 12)، والصف 56: لمس الأزرار 48 و4 فوقها وتحتها. الالتفاف
-   بين المجموعتين فقط (المكوّن يملكه). */
+   4 فيجلس على 12)، والصف 56 (أ1: اللمس 48 و4 فوقه و4 تحته — الحاشيتان
+   معاً؛ كانت السفلية 0 فالصف 52 والقياس الحي يكتب 52 فلا يطابق أ1 ولا
+   البديل الرمزي calc(48+8)). الالتفاف بين المجموعتين فقط (المكوّن
+   يملكه). */
 .sim-ordcal-tools {
   position: sticky;
   top: var(--sim-ordcal-bar-h);
@@ -1603,7 +1605,7 @@ button.sim-later--tap {
   background-color: var(--mds-color-canvas);
   margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
   padding-inline: var(--mds-space-4) var(--mds-space-12);
-  padding-block: var(--mds-space-4) 0;
+  padding-block: var(--mds-space-4);
 }
 
 /* ب3 — التقويم لاصق تحت صف الشهر، والأرضية canvas واحدة خلف الكل
