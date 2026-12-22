@@ -194,18 +194,11 @@ function AddPriceSheet({
   return (
     <Sheet label="أضف سعراً" onDismiss={onDismiss}>
       <div className="sim-sheet__body">
-        <div className="sim-apply-doc">
-          <span>السعر</span>
-          <input
-            className="sim-apply-price"
-            inputMode="numeric"
-            aria-label="السعر"
-            placeholder="0.000"
-            value={amount}
-            onChange={(e) => setAmount(e.target.value)}
-          />
-          <span>د</span>
-        </div>
+        {/* الجرد (الوكيل الخامس): حقل «السعر» الخام صار AmountField —
+            ت8 (السعر أولاً) يبقى، والاسم المقروء «السعر» نفسه يصبح
+            تسميته الظاهرة، وعقد المكوّن يقرأ ديناراً خاماً (كانت أرقام
+            المدخل تُفهم فلساً — انظر التزام شاشة أسعاري). */}
+        <AmountField label="السعر" value={amount} onChange={setAmount} />
         <TextField label="من" value={from} onChange={setFrom} caption="من محافظاتك." />
         <TextField label="إلى" value={to} onChange={setTo} caption="إلى محافظة تسوق إليها." />
         {error ? <p className="sim-form-section__caption">{error}</p> : null}
@@ -213,7 +206,7 @@ function AddPriceSheet({
       <ActionBar
         label="احفظ السعر"
         onPress={() => {
-          const n = Number(amount.replace(/[^\d]/g, ''));
+          const n = Math.round(Number(amount.replace(/[^\d.]/g, '')) * 1000);
           if (!n) {
             setError('حدد السعر.');
             return;
