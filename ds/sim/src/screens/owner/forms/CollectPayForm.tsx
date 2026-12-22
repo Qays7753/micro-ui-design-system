@@ -1,0 +1,159 @@
+/**
+ * CollectPayForm.tsx — P-63 «تحصيل أو سداد» (ux-final P-63 وconcept §5.2):
+ * مفتاح الاتجاه، والاسم مع «بقي {amount}»، ومستحق/التزام سابق، والمبلغ،
+ * والصندوق، والتاريخ. التوزيع من الأقدم، والزيادة على طلب Q18 برسالة
+ * «تم احتساب الزيادة {amount} لصالحك» (P-72)، والناقص على خط واحد يبقى
+ * مستحقًا بلا سؤال (سؤال P-71 يبنيه الوكيل الثاني — إن وصل استُدعي من
+ * هنا ولا يُبنى بديل). وضع المطابقة (G-21): الاتجاه مقفول حسب السؤال،
+ * والصندوق مقفول على صندوق الفرق ومخفي، والتاريخ مقفول ومخفي، والمبلغ
+ * معبّى بـ|Δ| — وخيار «مستحق سابق» باقٍ في التحصيل (P-52: «فيه مستحق
+ * سابق») وفي السداد («سداد التزام سابق»: Q3 ثم Q7).
+ */
+import { useMemo, useState } from 'react';
+import {
+  AmountField,
+  Button,
+  Checkbox,
+  DateLine,
+  InlineBanner,
+  NameField,
+  SaveState,
+  SegmentedControl,
+  Sheet,
+  TextArea,
+} from '@micro/ds';
+import { SIM_TODAY } from '../../../data/types';
+import type { FundId } from '../../../data/types';
+import { moneyText } from '../../parts';
+import { useSim, useSimDispatch } from '../../../state/store';
+import { collectPay, openLinesFor } from '../../../state/ownerForms';
+import { fieldToFils, filsToField, FORM_ERRORS, FormBody, FundChoice, ShowMore } from './shared';
+import type { ReconMode } from './shared';
+import { SaveButton } from '../../../motion/saveButton';
+
+export function CollectPayForm({ onDismiss, recon }: { onDismiss: () => void; recon: ReconMode | null }) {
+  const dispatch = useSimDispatch();
+  const state = useSim();
+  // وضع المطابقة: الاتجاه مقفول حسب السؤال (pay = سداد، والافتراضي تحصيل).
+  const lockedDirection = recon ? (recon.lock === 'pay' ? 'pay' : 'collect') : null;
+  const [direction, setDirection] = useState<'collect' | 'pay'>(lockedDirection ?? 'collect');
+  const [party, setParty] = useState('');
+  const [prior, setPrior] = useState(false);
+  const [amount, setAmount] = useState(recon ? filsToField(recon.amount) : '');
+  const [fund, setFund] = useState<FundId | undefined>(recon ? recon.fund : undefined);
+  const [day, setDay] = useState(SIM_TODAY);
+  const [note, setNote] = useState('');
+  const [overpay, setOverpay] = useState<number | null>(null);
+  // P-72 المخطط: تُضبط داخل الحفظ نفسه (لا قراءة مرجع في العرض — قاعدة
+  // الـrefs): إن وُجدت زيادة محصّلة يبقى النموذج مفتوحًا ليعرض رسالتها.
+  const [overpayPlanned, setOverpayPlanned] = useState(0);
+
+  // الاقتراحات أولًا من الأسماء ذات الخطوط المفتوحة بنفس الاتجاه (P-63-2)
+  // وكل سطر منها يحمل «بقي {amount}» إن كان له متبقٍ مفتوح.
+  const openSide = direction === 'collect' ? 'forYou' : 'againstYou';
+  const suggestions = [
+    ...new Set(
+      state.debts.filter((d) => d.side === openSide && !d.settled && d.remaining > 0).map((d) => d.party),
+    ),
+    ...new Set(state.debts.filter((d) => d.side !== openSide).map((d) => d.party)),
+  ].map((p) => {
+    const remaining = openLinesFor(state.debts, p, openSide).reduce((s, d) => s + d.remaining, 0);
+    return remaining > 0 ? { value: p, caption: `بقي ${moneyText(remaining)} د` } : { value: p };
+  });
+  const partyRemaining = openLinesFor(state.debts, party, openSide).reduce((s, d) => s + d.remaining, 0);
+  const amountFils = fieldToFils(amount);
+
+  // تحقق حي بالدالة النقيّة نفسها: الحفظ معطّل حتى يكتمل النموذج، وخطأ
+  // المنطق يظهر تحت حقله لحظة كتابته (لا فشل حفظ مفاجئ).
+  const input = useMemo(
+    () => ({ direction, party, prior, amount: amountFils, fund: fund as never, date: day, note }),
+    [direction, party, prior, amountFils, fund, day, note],
+  );
+  const preview = useMemo(
+    () => collectPay(input, state.debts, SIM_TODAY),
+    [input, state.debts],
+  );
+  const complete = party.trim() !== '' && amountFils > 0 && fund !== undefined && preview.ok;
+  const logicError = preview.ok ? null : FORM_ERRORS[preview.error ?? 'E-AMOUNT'];
+
+  // P-72 — الزيادة المحصَّلة على طلب: «تم احتساب الزيادة {amount} لصالحك».
+  if (overpay !== null) {
+    return (
+      <Sheet label="تحصيل أو سداد" variant="form" onDismiss={onDismiss}>
+        <FormBody>
+          <InlineBanner tone="info" label={`تم احتساب الزيادة ${moneyText(overpay)} لصالحك`} />
+          <Button variant="primary" onPress={onDismiss}>
+            حسناً
+          </Button>
+        </FormBody>
+      </Sheet>
+    );
+  }
+
+  return (
+    <Sheet label="تحصيل أو سداد" variant="form" onDismiss={onDismiss} onClosed={() => dispatch({ type: 'ui/land/activate' })}>
+      <FormBody>
+        {/* مفتاح الاتجاه — مخفي إذا النموذج مقفول (وضع المطابقة G-21). */}
+        {!lockedDirection ? (
+          <SegmentedControl
+            label="العملية"
+            leading={[
+              { value: 'collect', label: 'تحصيل' },
+              { value: 'pay', label: 'سداد' },
+            ]}
+            value={direction}
+            onChange={(v) => setDirection(v as 'collect' | 'pay')}
+          />
+        ) : null}
+        <NameField
+          label="الاسم"
+          value={party}
+          onChange={setParty}
+          suggestions={suggestions}
+          error={!party.trim() && amountFils > 0 ? FORM_ERRORS['E-NAME-REQUIRED'] : undefined}
+        />
+        {partyRemaining > 0 ? <p className="sim-form-help">بقي {moneyText(partyRemaining)} د</p> : null}
+        <Checkbox
+          label={direction === 'collect' ? 'مستحق سابق' : 'التزام سابق'}
+          caption="لا يؤثر على ربح الفترة"
+          selected={prior}
+          onChange={setPrior}
+        />
+        <AmountField
+          label="المبلغ"
+          value={amount}
+          onChange={setAmount}
+          caption={partyRemaining > 0 && !prior ? `المتبقي ${moneyText(partyRemaining)} د` : undefined}
+          state={amountFils <= 0 && amount.trim() !== '' ? 'error' : 'idle'}
+        />
+        {/* C-02 الصندوق — مقفول على صندوق الفرق ومخفي بالمطابقة. */}
+        {!recon ? <FundChoice value={fund} onChange={setFund} /> : null}
+        {/* C-04 التاريخ — مقفول على تاريخ المطابقة ومخفي بالمطابقة. */}
+        {!recon ? <DateLine value={day} today={SIM_TODAY} onChange={setDay} /> : null}
+        <ShowMore>
+          <TextArea label="ملاحظة" value={note} onChange={setNote} caption="اختياري" />
+        </ShowMore>
+        {/* أخطاء المنطق (E-NO-OPEN-BALANCE وE-OVERPAY وE-FUTURE-DATE):
+            بانر مشكلة أعلى المحتوى — النص §11 حرفيًا والمدخلات لا تُمسح. */}
+        {complete || (!party.trim() && amountFils <= 0) ? null : logicError ? (
+          <InlineBanner tone="problem" label={logicError} />
+        ) : null}
+        <SaveState saveState="draft" />
+        <SaveButton
+          label={direction === 'collect' ? 'تحصيل' : 'سداد'}
+          disabled={!complete}
+          save={() => {
+            if (!complete || !fund) return;
+            dispatch({ type: 'form/collectPay', input: { ...input, fund } });
+            // P-72: الزيادة المحصّلة تُعرض بعد ✓ بلا إغلاق.
+            setOverpayPlanned(preview.overpayKept);
+          }}
+          closeSheetOnShown={overpayPlanned === 0}
+          onSaveShown={() => {
+            if (overpayPlanned > 0) setOverpay(overpayPlanned);
+          }}
+        />
+      </FormBody>
+    </Sheet>
+  );
+}

@@ -2721,3 +2721,33 @@ button.sim-later--tap {
 .sim-nowrap-seg {
   white-space: nowrap;
 }
+
+/* ── المطابقة (P-50–P-53، 0.18.0 — §4.9 من مواصفة التراكيب) ────────── */
+
+/* رأس الفرق اللاصق (§4.9-2): سطح لاصق تحت رأس الورقة في layer.sticky —
+   يتبدل مبلغه بعد كل سؤال (ح17) فبقاؤه أمام العين شرط الأسئلة. */
+.sim-recon-diff-head {
+  position: sticky;
+  top: 0;
+  z-index: var(--mds-layer-sticky);
+}
+
+/* اسم الصندوق في الرأس اللاصق: label بلون text-secondary (§4.9-2). */
+.sim-recon-diff-fund {
+  color: var(--mds-color-text-secondary);
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+}
+
+/* جملة الفرق: title-card (§4.9-2) — «يوجد نقص/توجد زيادة {amount}». */
+.sim-recon-diff-line {
+  font-family: var(--mds-type-title-card-font);
+  font-size: var(--mds-type-title-card-size);
+  line-height: var(--mds-type-title-card-line);
+}
+
+/* إيقاع أسئلة المطابقة: السطحان (الرأس والقائمة) بمسافة المجموعات. */
+.sim-recon-questions > .mds-surface + .mds-surface {
+  margin-top: var(--mds-space-4);
+}

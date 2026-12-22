@@ -23,6 +23,7 @@ import type { Booking, BookingDriver } from '../data/bookings';
 import type { DeliveryAction, DeliveryUiState, DriverApplyState, DriverProfileEdit, DriverPriceBook } from '../delivery/types';
 import type { MarketAvailability, MarketCondition, MarketListing, MarketOption, MarketPayment, MarketPricing, MarketTier } from '../data/marketTypes';
 import type { PricingInput } from '../tools/pricing';
+import type { CollectPayInput, ExpenseInput, OwnerMoneyInput, TransferInput } from './ownerForms';
 
 /** أدواتي-1 «التكلفة والسعر» (5.7): حساب محفوظ على الجهاز. */
 export interface PricingSavedAccount {
@@ -267,6 +268,30 @@ export interface UiState {
     /** اسم الحساب المحرَّر. */
     personName: string | null;
   };
+  /** المطابقة (P-50–P-53): جولة مطابقة جارية بمدخلات الموجود — عابر في
+   *  الجلسة (الإجابات المحفوظة حركات حقيقية تبقى؛ والخروج بالنص «لاحقاً»
+   *  يترك المطابقة نفسها غير محفوظة — §7.2). */
+  recon: ReconSession | null;
+}
+
+/** المطابقة (P-50–P-53) — جولة جارية: ما أدخله المستخدم لكل صندوق
+ *  (المسجّل يُحسب حيًّا من الحركات كل عرض)، والخطوة الحالية، والفرق
+ *  المتبقي للافتتاحي غير المعروف بعد أول «التالي» (§7.3). */
+export interface ReconSession {
+  /** خطوات التدفق: 50 الأرصدة ← 51 اقتراح التحويل ← 52 أسئلة الفرق ← 53 النتيجة. */
+  step: 50 | 51 | 52 | 53;
+  /** مدخلات الموجود لكل صندوق (null = «مطابق») — النقد أولًا. */
+  countings: { fund: FundId; counted: number | null }[];
+  /** اقتراح التحويل المعلّق في الخطوة 51 (بعد احتسابه من الفروق). */
+  proposal: { amount: number; from: FundId; to: FundId } | null;
+  /** الصندوق الجاري أسئلته في الخطوة 52 (النقد أولًا)، أو null بعد الفراغ. */
+  questionFund: FundId | null;
+  /** نتيجة الافتتاحي غير المعروف المحسوبة عند «التالي» (§7.3) — الفرق
+   *  السالب المتبقي لأسئلة «أقل». */
+  unknownRemaining: number;
+  /** سطور النتيجة (P-53): «يوجد نقص/توجد زيادة … غير مفسَّر/ة» لكل
+   *  صندوق بقي فيه فرق عند «إنهاء» (Q19). */
+  resultLines?: string[];
 }
 
 /** ح26 — صفوف تُضاء مرساةً واحدة بعد إغلاق ورقة الحفظ. */
@@ -321,6 +346,10 @@ export interface SimToggles {
    * ما ينتقل إلى المكتبة.
    */
   evaluation: boolean;
+  /** المطابقة (P-50–P-53، أمر المالك 0.18.0): رصيد درج الكاش الافتتاحي
+   *  «غير معروف» — يعرض «غير معروف حتى المطابقة» في المطابقة وينطفئ
+   *  بعد أول مطابقة تُتم (§7.3: بعدها يصير الصندوق معروفًا). */
+  unknownOpening: boolean;
 }
 
 /** The identity panel's live overrides (§5.6) — applied in memory only. */
@@ -465,6 +494,18 @@ export type SimAction =
   | { type: 'project/switch'; project: ProjectId }
   | { type: 'amountsHidden/set'; hidden: boolean }
   | { type: 'movement/save'; input: MovementInput }
+  /* ── نماذج العمليات (P-63/P-64/P-65/P-66 — الوكيل الثالث 0.18.0):
+   *  المنطق النقي في ownerForms.ts والتنفيذ بأسطر قليلة في reducer.ts. ── */
+  | { type: 'form/collectPay'; input: CollectPayInput }
+  | { type: 'form/expense'; input: ExpenseInput }
+  | { type: 'form/ownerMoney'; input: OwnerMoneyInput }
+  | { type: 'form/transfer'; input: TransferInput }
+  /* ── المطابقة (P-50–P-53): الجولة عابرة في الجلسة، والتطبيق حركات
+   *  حقيقية (Q1 الافتتاحي وQ19 الفرق غير المفسَّر). ── */
+  | { type: 'recon/start'; countings: { fund: FundId; counted: number | null }[] }
+  | { type: 'recon/step'; patch: Partial<ReconSession> }
+  | { type: 'recon/apply'; opening: Omit<Movement, 'id'> | null; unexplained: Omit<Movement, 'id'>[]; knownFund?: FundId }
+  | { type: 'recon/end' }
   | { type: 'draft/save' }
   | { type: 'draft/discard' }
   | { type: 'order/save'; input: OrderInput }

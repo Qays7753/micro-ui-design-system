@@ -12,6 +12,8 @@ import { TASKS } from '../tasks/tasks';
 import type { SimAction, SimState } from './types';
 import { cancelSaleEffect, returnEffect, writeoffEffect } from './manageOps';
 import type { OpEffect, RefundChoice } from './manageOps';
+import { collectPay, expense, ownerMoney, transfer } from './ownerForms';
+import type { CollectPayInput, ExpenseInput, NewDebt, OwnerMoneyInput, TransferInput } from './ownerForms';
 import { MARKET_BROWSE_SCREENS } from './types';
 import { deliveryReducer } from '../delivery/reducer';
 import { marketReducer } from './marketReducer';
@@ -83,6 +85,65 @@ function applyOpEffect(
   return next;
 }
 
+/** 0.18.0 — تطبيق نتيجة نموذج عملية (ownerForms.ts) على الحالة: الحركات
+ *  بأرقامها، والخطوط الجديدة بمعرّفاتها (المورد والمستدان والسلفة
+ *  والمستحق/الالتزام السابق)، والدفعات على الخطوط القائمة من الأقدم،
+ *  والوصل المعلّق ح26 على كل ما لامسه الحفظ. النتيجة فاشلة (تحقق
+ *  الشاشة حيًّا قبل الحفظ) = لا تغيير. */
+function applyOwnerResult(
+  state: SimState,
+  res: {
+    ok: boolean;
+    movements: Omit<Movement, 'id'>[];
+    newDebt?: NewDebt | null;
+    newDebts?: NewDebt[];
+    payments?: { debtId: string; amount: number }[];
+    debtPaid?: number;
+  },
+  payments: { debtId: string; amount: number }[] = [],
+): SimState {
+  if (!res.ok) return state;
+  let next = state;
+  const landIds: string[] = [];
+  // 1) الحركات بأرقامها.
+  const withIds: Movement[] = [];
+  for (const m of res.movements) withIds.push({ ...m, id: nextMovementId([...next.movements, ...withIds]) } as Movement);
+  // 2) الخطوط الجديدة بمعرّفاتها — وربط حركة الدفع/التحصيل بها إن وُجدت.
+  const bornDebts: Debt[] = [];
+  for (const d of [...(res.newDebts ?? []), ...(res.newDebt ? [res.newDebt] : [])]) {
+    bornDebts.push({ ...d, id: nextDebtId([...next.debts, ...bornDebts]) } as Debt);
+  }
+  const linked = withIds.map((m) =>
+    bornDebts.length > 0 && (m.op === 'pay' || m.op === 'collect') && !m.linkedDebtId
+      ? { ...m, linkedDebtId: bornDebts[bornDebts.length - 1]!.id }
+      : m,
+  );
+  next = { ...next, movements: [...next.movements, ...linked], debts: [...next.debts, ...bornDebts] };
+  landIds.push(...linked.map((m) => m.id), ...bornDebts.map((d) => d.id));
+  // 3) الدفعات على الخطوط القائمة (تحصيل/سداد بالاسم من الأقدم).
+  const firstMv = linked[0];
+  for (const p of payments) {
+    next = {
+      ...next,
+      debts: next.debts.map((d) =>
+        d.id === p.debtId
+          ? {
+              ...d,
+              paid: d.paid + p.amount,
+              remaining: d.remaining - p.amount,
+              settled: d.remaining - p.amount === 0,
+              ...(firstMv ? { paidByMovement: firstMv.id } : {}),
+            }
+          : d,
+      ),
+    };
+    landIds.push(p.debtId);
+  }
+  // 4) الصندوق الملموس (ح26: الصف والصندوق يضيئان بعد الإغلاق).
+  for (const m of linked) if (m.type !== 'transfer' && m.fund) landIds.push(m.fund);
+  return { ...next, ui: { ...next.ui, landPending: { ids: landIds, kind: 'frequent' } } };
+}
+
 /** Next order id for the active project (1210 → 1211). */
 export function nextOrderId(orders: readonly Order[], project: SimState['project']): string {
   const max = orders.reduce((m, o) => {
@@ -138,6 +199,44 @@ export function reducer(state: SimState, action: SimAction): SimState {
     // ── Amount visibility (ر2.4) ─────────────────────────────────────────
     case 'amountsHidden/set':
       return { ...state, amountsHidden: action.hidden };
+
+    // ── نماذج العمليات الأربعة (P-63/P-64/P-65/P-66 — 0.18.0): المنطق
+    //    النقي في ownerForms.ts والتنفيذ هنا بأسطر قليلة — الحركات
+    //    بأرقامها، والخط الجديد بمعرّفه، والدفعات الموزَّعة على خطوطها
+    //    (r1: لا رقم يتغير بلا حركة). ─────────────────────────────────
+    case 'form/collectPay': {
+      const res = collectPay(action.input as CollectPayInput, state.debts, SIM_TODAY);
+      return applyOwnerResult(state, res, res.payments);
+    }
+    case 'form/expense':
+      return applyOwnerResult(state, expense(action.input as ExpenseInput, SIM_TODAY));
+    case 'form/ownerMoney':
+      return applyOwnerResult(state, ownerMoney(action.input as OwnerMoneyInput, SIM_TODAY));
+    case 'form/transfer':
+      return applyOwnerResult(state, transfer(action.input as TransferInput, SIM_TODAY));
+
+    // ── المطابقة (P-50–P-53): الجولة عابرة في ui.recon، والتطبيق حركات
+    //    حقيقية — Q1 الافتتاحي بتاريخ إنشاء الصندوق وQ19 الفرق غير
+    //    المفسَّر الموسوم unexplained (عقد لوحة المؤشرات). ──────────────
+    case 'recon/start':
+      return { ...state, ui: { ...state.ui, recon: { step: 50, countings: action.countings, proposal: null, questionFund: null, unknownRemaining: 0 } } };
+    case 'recon/step':
+      return state.ui.recon ? { ...state, ui: { ...state.ui, recon: { ...state.ui.recon, ...action.patch } } } : state;
+    case 'recon/apply': {
+      const all: Movement[] = [];
+      for (const m of [...(action.opening ? [action.opening] : []), ...action.unexplained]) {
+        all.push({ ...m, id: nextMovementId([...state.movements, ...all]) });
+      }
+      return {
+        ...state,
+        movements: [...state.movements, ...all],
+        // §7.3: بعدها يصبح الصندوق معروفًا — المفتاح ينطفئ.
+        ...(action.knownFund ? { toggles: { ...state.toggles, unknownOpening: false } } : {}),
+        ui: { ...state.ui, landPending: { ids: all.map((m) => m.id), kind: 'frequent' } },
+      };
+    }
+    case 'recon/end':
+      return { ...state, ui: { ...state.ui, recon: null } };
 
     // ── Movements (ر2.1 / ر2.2; the Ask drafts س6/س7 save here too) ───────
     case 'movement/save': {
