@@ -34,6 +34,7 @@ import { useSim, useSimDispatch } from '../../state/store';
 import { FUNDS, SIM_TODAY } from '../../data';
 import {
   expensesByCategory,
+  largestRemainderPercents,
   netWorthFigures,
   periodFigures,
   periodRange,
@@ -41,7 +42,9 @@ import {
   topSellersAndProfit,
   type FiguresInput,
 } from '../../indicators';
+import { SCREEN_NAMES } from '../../texts';
 import { ContextBarShell, moneyText } from '../parts';
+import { gapsResolvedUntil, unresolvedAbsenceGap } from '../../state/review';
 import { periodTitleOf } from './IndicatorPages';
 
 const PERIODS = [
@@ -52,12 +55,22 @@ const PERIODS = [
 ] as const;
 
 /** كلمة الكمية للجملة «40 صحناً» — وحدات البذرة بصيغها، والباقي بالوحدة
- *  نفسها (تسجيل حد البيانات: لا صيغ جماع مخترعة لوحدات غير مستعملة). */
-function qtyWord(qty: number, unit: string): string {
+ *  نفسها (تسجيل حد البيانات: لا صيغ جماع مخترعة لوحدات غير مستعملة).
+ *  الإفراد بجنس الوحدة (فحص المنسق 23/12: «طقم واحدة» خطأ — الطقم مذكر):
+ *  «قطعة واحدة» و«جلسة واحدة» و«صينية واحدة» مؤنثة، و«طقم واحد»
+ *  و«متر واحد» مذكر. */
+const ONE_WORDS: Record<string, string> = {
+  قطعة: 'قطعة واحدة',
+  طقم: 'طقم واحد',
+  جلسة: 'جلسة واحدة',
+  متر: 'متر واحد',
+  صينية: 'صينية واحدة',
+};
+export function qtyWord(qty: number, unit: string): string {
   const dual: Record<string, string> = { قطعة: 'قطعتان', طقم: 'طقمان', جلسة: 'جلستان', متر: 'متران', صينية: 'صينيتان' };
   const plural: Record<string, string> = { قطعة: 'قطع', طقم: 'أطقم', جلسة: 'جلسات', متر: 'أمتار', صينية: 'صوانٍ' };
   if (!Number.isInteger(qty)) return `${qty} ${unit}`;
-  if (qty === 1) return `وحدة واحدة`.replace('وحدة', unit);
+  if (qty === 1) return ONE_WORDS[unit] ?? `${unit} واحدة`;
   if (qty === 2) return dual[unit] ?? `2 ${unit}`;
   return `${qty} ${plural[unit] ?? unit}`;
 }
@@ -100,10 +113,20 @@ export function IndicatorDashboardScreen() {
     }),
     [state.movements, state.debts, state.orders],
   );
+  // فحص المنسق (البند 1): لا زر رجوع — المطلوب الرجوع إلى الشاشة التي
+  // فُتحت منها (من «مشروعي الآن» أو من «المالية») وبموضع التمرير نفسه
+  // (ت9 يستعاده على ui/back من وحدة الجلسة). اسم الوجهة من خريطة الأسماء.
+  const prevName =
+    SCREEN_NAMES[(state.ui.prevScreen ?? 'today') as keyof typeof SCREEN_NAMES] ?? 'مشروعي الآن';
   const first = input.movements[0]?.date ?? SIM_TODAY;
   const period = state.dashboardPeriod;
   const range = periodRange(period, SIM_TODAY, first);
-  const f = periodFigures(input, range, { unknownOpening: state.toggles.unknownOpening });
+  const resolvedUntil = gapsResolvedUntil(state);
+  const f = periodFigures(input, range, {
+    unknownOpening: state.toggles.unknownOpening,
+    // الجزء 3 (§8): فجوة انقطاع غير محسومة داخل الفترة.
+    absenceGap: unresolvedAbsenceGap(input.movements, range, resolvedUntil),
+  });
   const { topSellers, topProfit } = topSellersAndProfit(input, range);
   const byCat = expensesByCategory(input, range);
   const nw = netWorthFigures(input, { unknownOpening: state.toggles.unknownOpening });
@@ -116,10 +139,14 @@ export function IndicatorDashboardScreen() {
       // على ألف هي جسر الوحدات نفسه الذي تستعمله شاشات أدواتي.
       value: periodFigures(input, b.range, { unknownOpening: false }).netProfit / 1000,
       // «غير المكتمل» في المحاكي: الفترة الجارية (المستقبل بعد اليوم فارغ
-      // لا ناقص) — والافتتاحي غير المعروف يعلم كل الأعمدة (§8).
-      incomplete: state.toggles.unknownOpening || b.range.end >= SIM_TODAY,
+      // لا ناقص) — والافتتاحي غير المعروف يعلم كل الأعمدة (§8) — وفجوة
+      // انقطاع غير محسومة (الجزء 3).
+      incomplete:
+        state.toggles.unknownOpening
+        || b.range.end >= SIM_TODAY
+        || unresolvedAbsenceGap(input.movements, b.range, resolvedUntil),
     }));
-  }, [period, input, first, state.toggles.unknownOpening]);
+  }, [period, input, first, state.toggles.unknownOpening, resolvedUntil]);
 
   // §3.7 «مستخدم جديد»: لا عملية بعد الافتتاح — EmptyState ثم «وضعك الآن».
   const newUser = input.movements.every((m) => !m.saved || m.op === 'opening');
@@ -154,22 +181,19 @@ export function IndicatorDashboardScreen() {
     if (rest.length > 0) {
       rows.push({ label: 'غير ذلك', fils: rest.reduce((s, c) => s + c.amount, 0) });
     }
-    // الأعداد الصحيحة: النسبة مقربة والباقي الأكبر يأخذ الفرق.
-    const floors = rows.map((r) => Math.floor((r.fils * 100) / total));
-    const leftover = 100 - floors.reduce((s, p) => s + p, 0);
-    if (leftover > 0 && rows.length > 0) {
-      let maxI = 0;
-      rows.forEach((r, i) => {
-        if (r.fils > rows[maxI]!.fils) maxI = i;
-      });
-      floors[maxI] += leftover;
-    }
+    // الأعداد الصحيحة بطريقة الباقي الأكبر (فحص المنسق: «الأكبر يأخذ
+    // الفرق» أعطى 83/9/5/3 من أصل 460.000 — الصحيح 81/10/6/3):
+    // الواحدات المتساقطة للكسور الأعلى أولاً، لا للصف الأكبر قيمةً.
+    const floors = largestRemainderPercents(
+      rows.map((r) => r.fils),
+      total,
+    );
     return rows.map((r, i) => ({ label: r.label, value: r.fils / 1000, percent: floors[i] }));
   })();
 
   return (
     <div className="sim-screen" data-sim-screen-body="indicators">
-      <ContextBarShell variant="sub" title="لوحة المؤشرات" />
+      <ContextBarShell variant="sub" title="لوحة المؤشرات" backTo={prevName} />
       <div className="sim-screen__body">
         {/* §3.1: الفترة فوق البطل — تتمرر مع الصفحة، والاختيار محفوظ
             (معيار 8) في الحالة المخزنة. */}
@@ -197,7 +221,7 @@ export function IndicatorDashboardScreen() {
                 sentence={
                   nw.netWorth === null
                     ? ['إذا حصّلت مستحقاتك وسددت التزاماتك، يتبقى لك غير معروف حتى المطابقة']
-                    : ['إذا حصّلت مستحقاتك وسددت التزاماتك، يتبقى لك ', { money: moneyText(nw.netWorth), label: 'د' }]
+                    : ['إذا حصّلت مستحقاتك وسددت التزاماتك، يتبقى لك ', { money: moneyText(nw.netWorth) }]
                 }
               />
             </Section>
@@ -245,9 +269,11 @@ export function IndicatorDashboardScreen() {
                     ) : null}
                     {f.materialsAlert ? (
                       <p className="mds-type-caption sim-indicator-line">
-                        مشتريات المواد في هذه الفترة{'\u00a0'}
-                        {/* §3.4: المبلغ والفاصلة بعده وحدة لا تنكسر — فلا يبدأ
-                            سطر بـ«،» (C4). */}
+                        مشتريات المواد في هذه الفترة{' '}
+                        {/* §3.4 + فحص المنسق (البند 4): جملة واحدة تلتف
+                            طبيعياً — المبلغ والفاصلة بعده وحدة لا تنكسر
+                            (C4: لا يبدأ سطر بـ«،») وحدها داخل span، وبقية
+                            الجملة نص عادي يلتف عند الكلمات. */}
                         <span className="sim-amount-comma">
                           <Money value={moneyText(byCat.find((c) => c.category === 'materials_packaging')?.amount ?? 0)} />
                           {'،'}
@@ -307,7 +333,10 @@ export function IndicatorDashboardScreen() {
                   </Section>
                 ) : null}
 
-                {/* §3.3-8: «الأعلى ربحاً» — المعروفة التكلفة وحدها (معيار 15). */}
+                {/* §3.3-8: «الأعلى ربحاً» — المعروفة التكلفة وحدها (معيار 15).
+                    فحص المنسق (البند 3): label جملة InsightCard يُرسم قبل
+                    المبلغ — ف«د ربح متوقع» كانت تسبق الرقم وتكرر الوحدة —
+                    المبلغ أولاً ووحدته من Money نفسها، ثم « ربح متوقع» نصاً. */}
                 {topProfit.length > 0 ? (
                   <InsightCard
                     title="الأعلى ربحاً"
@@ -316,7 +345,8 @@ export function IndicatorDashboardScreen() {
                     onNavigate={() => setSheet('profit')}
                     sentence={[
                       `${topProfit[0]!.product}: `,
-                      { money: moneyText(topProfit[0]!.profit!), label: 'د ربح متوقع' },
+                      { money: moneyText(topProfit[0]!.profit!) },
+                      ' ربح متوقع',
                       hidden ? '' : ` (${moneyText(topProfit[0]!.unitCost!)} د ${perUnitWord(topProfit[0]!.unit)})`,
                     ]}
                   />
@@ -371,7 +401,7 @@ export function IndicatorDashboardScreen() {
                     ? ['إذا حصّلت مستحقاتك وسددت التزاماتك، يتبقى لك غير معروف حتى المطابقة']
                     : [
                         'إذا حصّلت مستحقاتك وسددت التزاماتك، يتبقى لك ',
-                        { money: moneyText(nw.netWorth), label: 'د' },
+                        { money: moneyText(nw.netWorth) },
                       ]
                 }
               />

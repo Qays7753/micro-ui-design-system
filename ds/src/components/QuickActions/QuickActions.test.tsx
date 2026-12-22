@@ -423,3 +423,62 @@ describe('QuickActions category mark (decision 55 — M-01/M-02)', () => {
     expect(css).not.toMatch(/^\.mds-quick-actions-tile-icon\s*\{[^}]*brand-signal-tint/m);
   });
 });
+
+describe('QuickActions drawer (القرار 81ب — MICRO-FINANCE-UI-1.1 §2.3)', () => {
+  const EIGHT: QuickActionItem[] = [
+    { value: 'sale', label: 'بيع', featured: true },
+    { value: 'collect', label: 'تحصيل' },
+    { value: 'expense', label: 'مصروف' },
+    { value: 'order', label: 'طلب' },
+    { value: 'pay', label: 'سداد' },
+    { value: 'withdraw', label: 'سحب' },
+    { value: 'deposit', label: 'إيداع' },
+    { value: 'transfer', label: 'تحويل' },
+  ];
+
+  it('ثمانية أزرار مباشرة في قائمة واحدة — لا «المزيد» ولا ورقة مهما كثرت العناصر', () => {
+    render(<QuickActions layout="drawer" label="العمليات السريعة" items={EIGHT} onPress={() => {}} />);
+    const list = screen.getByRole('list', { name: 'العمليات السريعة' });
+    const items = list.querySelectorAll('[role="listitem"]');
+    expect(items.length).toBe(8);
+    // كل عنصر زر مباشر باسمه — لا بلاطة «المزيد» أصلاً (maxVisible لا يدخل الدرج).
+    const buttons = list.querySelectorAll('button.mds-quick-actions-tile');
+    expect(buttons.length).toBe(8);
+    expect(list.querySelector('.mds-quick-actions-tile--more')).toBeNull();
+    // والورقة لا تُفتح: لا Sheet في الشجرة بعد الضغط على زر.
+    fireEvent.click(buttons[1]!);
+    expect(document.querySelector('[data-ds-check="sheet"]')).toBeNull();
+  });
+
+  it('«بيع» المميزة أولًا دائماً مهما كان ترتيب المصفوفة، وثاني مميزة تُهمل', () => {
+    const shuffled = [
+      { value: 'collect', label: 'تحصيل' },
+      { value: 'sale', label: 'بيع', featured: true },
+      { value: 'expense', label: 'مصروف', featured: true },
+      ...EIGHT.slice(3),
+    ];
+    render(<QuickActions layout="drawer" items={shuffled} onPress={() => {}} />);
+    const tiles = document.querySelectorAll('.mds-quick-actions-tile');
+    expect(tiles[0].getAttribute('aria-label')).toBe('بيع');
+    expect(tiles[0].className).toContain('mds-quick-actions-tile--featured');
+    // الثانية المميزة هُملت: بقية الأزرار بلا تمييز.
+    const featured = document.querySelectorAll('.mds-quick-actions-tile--featured');
+    expect(featured.length).toBe(1);
+  });
+
+  it('الضغط يسلّم قيمة الزر وحده — والزر المعطّل لا يضغط', () => {
+    const onPress = vi.fn();
+    const withDisabled = EIGHT.map((i) => (i.value === 'pay' ? { ...i, disabled: true } : i));
+    render(<QuickActions layout="drawer" items={withDisabled} onPress={onPress} />);
+    const buttons = document.querySelectorAll('button.mds-quick-actions-tile');
+    fireEvent.click(buttons[0]!);
+    expect(onPress).toHaveBeenCalledWith('sale');
+    fireEvent.click(buttons[4]!);
+    expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it('الدرج بلا عناصر لا يرسم شيئاً (§2.1 item 4 — عقد المكوّن نفسه)', () => {
+    render(<QuickActions layout="drawer" items={[]} />);
+    expect(document.querySelector('.mds-quick-actions-drawer')).toBeNull();
+  });
+});

@@ -99,6 +99,7 @@ export type Screen =
   | 'myListings' // عروضي (المورد)
   | 'savedListings' // المحفوظة (قرار 50 — المورد)
   | 'products' // منتجاتي (P-22 — المالك، الكونسبت §9: تُقترح عند البيع)
+  | 'moneyReview' // «راجع فلوسك» (الجزء 3 — القرار 81ج: المالك، تجمع أسئلة الطلبات والديون والعدّ)
   | 'review' // المراجعة (المراجع)
   | 'reports' // البلاغات (المراجع)
   | 'driverPrices' // أسعاري (D-14 — السائق، خطة 1.3)
@@ -312,6 +313,9 @@ export interface ReconSession {
   /** سطور النتيجة (P-53): «يوجد نقص/توجد زيادة … غير مفسَّر/ة» لكل
    *  صندوق بقي فيه فرق عند «إنهاء» (Q19). */
   resultLines?: string[];
+  /** الجزء 3 (§8): عدد نماذج أسئلة الفرق المفتوحة في الجلسة — مراجعة
+   *  العودة «نظيفة» فقط إن انتهت بلا فرق غير مفسَّر وبلا أي منها. */
+  questionsAsked?: number;
 }
 
 /** ح26 — صفوف تُضاء مرساةً واحدة بعد إغلاق ورقة الحفظ. */
@@ -399,7 +403,24 @@ export interface SimState {
   /** «مواعيد الدفع» (0.20.0 — القرار 81ج): جدولا payment_schedule
    *  وpayment_occurrence (بيانات عادية R-17، تذكير لا قيد — PS-2). */
   paymentSchedules: import('./paymentSchedule').PaymentSchedule[];
-  paymentOccurrences: import('./paymentSchedule').PaymentOccurrence[];  /** Ephemeral — the guest pressed «دخول تجريبي» → a registered buyer with no project (§5.1/§5.8). */
+  paymentOccurrences: import('./paymentSchedule').PaymentOccurrence[];
+  /** «راجع فلوسك» (الجزء 3 — القرار 81ج): أجوبة الخطوات تُحفظ فوراً
+   *  بعمليتها (L15)، و«آخر مراجعة» عند «إنهاء» وحده (§3.4). */
+  reviews: {
+    /** جواب كل طلب متأخر (يُحفظ فوراً مع عمليته). */
+    orders: Record<string, 'delivered' | 'cancelled' | 'stillOpen'>;
+    /** جواب كل دين مفتوح. */
+    debts: Record<string, 'settled' | 'stillOpen'>;
+    /** تاريخ آخر مراجعة مكتملة (عدّ وصل «إنهاء») — ISO أو null. */
+    lastDone: string | null;
+    /** آخر مراجعة نظيفة: بلا فرق غير مفسَّر وبلا أسئلة فرق (§8). */
+    lastClean: boolean;
+    /** أسطر الفرق غير المفسَّر من آخر عدّ (نصوصها القائمة). */
+    lastResult: string[];
+    /** محاكاة الانقطاع (مفتاح اللوحة): > 0 = مرّ هذا العدد من الأيام
+     *  على آخر تسجيل بدل حسابه من آخر حركة. */
+    simAbsenceDays: number;
+  };  /** Ephemeral — the guest pressed «دخول تجريبي» → a registered buyer with no project (§5.1/§5.8). */
   buyer: boolean;
   /** Amounts hidden (ر2.4) — persists across sections and reopens. */
   amountsHidden: boolean;
@@ -528,6 +549,10 @@ export type SimAction =
   | { type: 'movement/save'; input: MovementInput }
   /* ── نماذج العمليات (P-63/P-64/P-65/P-66 — الوكيل الثالث 0.18.0):
    *  المنطق النقي في ownerForms.ts والتنفيذ بأسطر قليلة في reducer.ts. ── */
+  /* ── «راجع فلوسك» (الجزء 3 — القرار 81ج) ─────────────────────────── */
+  | { type: 'review/answerOrder'; id: string; value: 'delivered' | 'cancelled' | 'stillOpen' }
+  | { type: 'review/answerDebt'; id: string; value: 'settled' | 'stillOpen' }
+  | { type: 'review/setSimAbsence'; days: number }
   | { type: 'form/collectPay'; input: CollectPayInput }
   | { type: 'form/expense'; input: ExpenseInput }
   | { type: 'form/ownerMoney'; input: OwnerMoneyInput }

@@ -208,6 +208,61 @@ export function reducer(state: SimState, action: SimAction): SimState {
     //    النقي في ownerForms.ts والتنفيذ هنا بأسطر قليلة — الحركات
     //    بأرقامها، والخط الجديد بمعرّفه، والدفعات الموزَّعة على خطوطها
     //    (r1: لا رقم يتغير بلا حركة). ─────────────────────────────────
+    // ── «راجع فلوسك» (الجزء 3 — القرار 81ج): كل جواب يُحفظ فوراً بعمليته
+    //    (L15) — التسليم والإلغاء والتحصيل/السداد أفعال قائمة نفسها، و«ما
+    //    زال قائماً» جواب محفوظ بلا عملية (المتخطى يبقى مفتوحاً §3.2). ──
+    case 'review/answerOrder': {
+      const order = state.orders.find((o) => o.id === action.id);
+      if (!order) return state;
+      // بلا سعر لا تسليم مباشراً (يُطلب السعر أولاً — الواجهة ترسل إلى
+      // صفحة الطلب ليكمل هناك، فلا يسجَّل جواب بلا عملية).
+      if (action.value === 'delivered' && order.price === null) return state;
+      let next = state;
+      if (action.value === 'delivered') {
+        next = reducer(state, { type: 'order/deliver', id: action.id });
+      } else if (action.value === 'cancelled') {
+        const prepaid = orderPaid(order, state.movements);
+        if (prepaid > 0) {
+          // طلب عليه دفعة: الإلغاء يحتاج قرار الرد (P-73) — يسجَّل الجواب
+          // فقط والمالك يكمل الإلغاء من صفحة الطلب.
+          return { ...state, reviews: { ...state.reviews, orders: { ...state.reviews.orders, [action.id]: action.value } } };
+        }
+        next = reducer(state, { type: 'order/cancelSale', id: action.id, kept: 0, refund: { mode: 'later' } });
+      }
+      return {
+        ...next,
+        reviews: { ...next.reviews, orders: { ...next.reviews.orders, [action.id]: action.value } },
+      };
+    }
+    case 'review/answerDebt': {
+      const debt = state.debts.find((d) => d.id === action.id);
+      if (!debt || debt.settled || debt.remaining <= 0) return state;
+      if (action.value === 'stillOpen') {
+        return { ...state, reviews: { ...state.reviews, debts: { ...state.reviews.debts, [action.id]: 'stillOpen' } } };
+      }
+      // «حُصِّل أو سُدِّد»: كامل المتبقي فوراً (ux 3.9) على النقد — محرك
+      // collectPay القائم بقفل الخط (Q6/Q7).
+      return reducer(
+        { ...state, reviews: { ...state.reviews, debts: { ...state.reviews.debts, [action.id]: 'settled' } } },
+        {
+          type: 'form/collectPay',
+          input: {
+            direction: debt.side === 'forYou' ? 'collect' : 'pay',
+            party: debt.party,
+            prior: false,
+            amount: debt.remaining,
+            fund: 'cash',
+            date: SIM_TODAY,
+            note: debt.side === 'forYou' ? 'تحصيل' : 'سداد',
+            lockedDebtId: debt.id,
+          },
+        },
+      );
+    }
+    case 'review/setSimAbsence':
+      // مفتاح لوحة المحاكاة: يشغّل حالة الانقطاع ليجربها المالك.
+      return { ...state, reviews: { ...state.reviews, simAbsenceDays: Math.max(0, Math.round(action.days)) } };
+
     case 'form/collectPay': {
       const res = collectPay(action.input as CollectPayInput, state.debts, SIM_TODAY);
       return applyOwnerResult(state, res, res.payments);
@@ -256,8 +311,27 @@ export function reducer(state: SimState, action: SimAction): SimState {
         ui: { ...state.ui, landPending: { ids: all.map((m) => m.id), kind: 'frequent' } },
       };
     }
-    case 'recon/end':
-      return { ...state, ui: { ...state.ui, recon: null } };
+    case 'recon/end': {
+      // الجزء 3 (§3.4): «آخر مراجعة» يُسجَّل عند «إنهاء» وحده — لا عند
+      // خروج «لاحقاً» من منتصف الجولة. والنظافة (§8): بلا فرق غير مفسَّر
+      // وبلا أسئلة فرق مفتوحة.
+      const finished = state.ui.recon?.step === 53;
+      const clean = finished && (state.ui.recon?.resultLines ?? []).length === 0 && (state.ui.recon?.questionsAsked ?? 0) === 0;
+      return {
+        ...state,
+        ...(finished
+          ? {
+              reviews: {
+                ...state.reviews,
+                lastDone: SIM_TODAY,
+                lastClean: clean,
+                lastResult: [...(state.ui.recon?.resultLines ?? [])],
+              },
+            }
+          : {}),
+        ui: { ...state.ui, recon: null },
+      };
+    }
 
     // ── Movements (ر2.1 / ر2.2; the Ask drafts س6/س7 save here too) ───────
     case 'movement/save': {
@@ -1116,6 +1190,9 @@ export function reducer(state: SimState, action: SimAction): SimState {
           ui: { ...state.ui, sheet: action.id, sheetStack: [], ...(action.id === 'ask' ? { askUnread: false } : {}) },
         };
       }
+      // الجزء 3 (§8): فتح نموذج سؤال فرق في جلسة مطابقة يُسجَّل — مراجعة
+      // العودة «نظيفة» فقط بلا فرق غير مفسَّر وبلا أي سؤال منها.
+      const askedDiffForm = state.ui.recon !== null && action.id !== null && action.id.includes(':recon:');
       return {
         ...state,
         ui: {
@@ -1123,6 +1200,9 @@ export function reducer(state: SimState, action: SimAction): SimState {
           sheet: action.id,
           sheetStack: state.ui.sheet !== null ? [...state.ui.sheetStack, state.ui.sheet] : state.ui.sheetStack,
           ...(action.id === 'ask' ? { askUnread: false } : {}),
+          ...(askedDiffForm
+            ? { recon: { ...state.ui.recon!, questionsAsked: (state.ui.recon!.questionsAsked ?? 0) + 1 } }
+            : {}),
         },
       };
     }

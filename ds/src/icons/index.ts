@@ -313,6 +313,16 @@ export { ToolIdeaIcon } from './ToolIdeaIcon';
 export type { ToolIdeaIconProps } from './ToolIdeaIcon';
 export { InsightsIcon } from './InsightsIcon';
 export type { InsightsIconProps } from './InsightsIcon';
+export { CalendarPlusIcon } from './CalendarPlusIcon';
+export type { CalendarPlusIconProps } from './CalendarPlusIcon';
+export { UserCircleMinusIcon } from './UserCircleMinusIcon';
+export type { UserCircleMinusIconProps } from './UserCircleMinusIcon';
+export { UserCirclePlusIcon } from './UserCirclePlusIcon';
+export type { UserCirclePlusIconProps } from './UserCirclePlusIcon';
+export { PaymentDatesIcon } from './PaymentDatesIcon';
+export type { PaymentDatesIconProps } from './PaymentDatesIcon';
+export { MoneyReviewIcon } from './MoneyReviewIcon';
+export type { MoneyReviewIconProps } from './MoneyReviewIcon';
 
 /** Semantic names that flip horizontally in RTL (BRIEF 23.23 + 5.5 transfer). */
-export const RTL_FLIP_ICONS: readonly string[] = ["nav-delivery","back","forward","transfer","movement-in","movement-out","send","tasks","delivery","category-transport"];
+export const RTL_FLIP_ICONS: readonly string[] = ["nav-delivery","back","forward","transfer","movement-in","movement-out","send","tasks","delivery","category-transport","money-review"];

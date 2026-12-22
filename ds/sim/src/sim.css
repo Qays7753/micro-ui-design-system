@@ -151,6 +151,53 @@ body {
   overflow: hidden;
 }
 
+/* ── «راجع فلوسك» (الجزء 3 — القرار 81ج) ───────────────────────────── */
+
+/* رؤوس الخطوط من المكتبة (ObjectRow بلا علامة + Button نصي sm «ابدأ»
+   يصير StatusBadge done «تمّ» — بلا زر خام وق4: بلا ألوان تحذير ولا
+   شارات على الأجوبة المتخطاة). المسافات من الرموز وحدها: */
+.sim-review-steps [data-review-step-cards] {
+  margin-top: var(--mds-space-12);
+}
+
+/* بطاقات المراجعة داخل سطح الخطوة: بين كل بطاقة والتي تليها 12. */
+.sim-review-steps .mds-review-card + .mds-review-card {
+  margin-top: var(--mds-space-12);
+}
+
+/* جمل الشاشة: caption فوق، جملة الانقطاع المحايدة، النتيجة، والختام. */
+.sim-review-last {
+  margin: 0;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-review-absence {
+  margin: 0;
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  color: var(--mds-color-text-primary);
+}
+
+.sim-review-result {
+  margin: 0;
+  padding: var(--mds-space-4) var(--mds-layout-row-padding-inline) var(--mds-space-12);
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  color: var(--mds-color-text-primary);
+}
+
+.sim-review-footer {
+  margin: 0;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
 /* ── The tasks sheet (§5.4.2) ─────────────────────────────────────────── */
 
 .sim-tasks-sheet__body {
@@ -1629,6 +1676,161 @@ button.sim-later--tap {
   gap: var(--mds-layout-section-title-to-surface);
 }
 
+/* ══ MICRO-ORDERS-CALENDAR-1.0 (القرار 81أ): شاشة «الطلبات» الجديدة ═══
+   المكدس اللاصق في تمرير الصفحة نفسه (ب3-1: لا منطقة تمرير داخلية):
+   الشريط، فصف الشهر، فالتقويم، فعنوان اليوم — وكل الارتفاعات مقيسة حيّاً
+   (ب3-7: متغيرات تكتبها الشاشة من عناصرها فتصح بخط 200%؛ البدائل
+   الرمزية أدناه للإطار الأول قبل القياس). التقويم يحتفظ بارتفاعه
+   الكامل في الصفحة دائماً (ب3-2: القص والإزاحة وحدهما — طول الصفحة
+   رقم واحد، ح6). */
+.sim-ordcal {
+  --sim-ordcal-bar-h: calc(var(--mds-size-context-bar) + var(--mds-safe-top));
+  --sim-ordcal-tools-h: calc(var(--mds-size-touch-min) + 2 * var(--mds-space-4));
+  --sim-ordcal-band-h: calc(
+    var(--mds-space-24) + var(--mds-size-weekstrip-cell-44) + var(--mds-space-24)
+  );
+}
+
+/* أ1: الشريط العلوي ثابت في هذه الشاشة (وحدها — صف الشهر لا يمر تحته
+   عند أي تمرير، ش8). المكتبة تملك خلفيته وطبقته (layer.bars). */
+.sim-screen[data-ordcal-view='calendar'] > .mds-context-bar {
+  position: sticky;
+  top: 0;
+}
+
+/* عرض التقويم: بلا فجوات الأقسام — العناصر متلاصقة كما في أ1 (الصف
+   56 ثم الأسماء 24 فالأسابيع)؛ والقائمة الكاملة تبقى على فجوة الجسم. */
+.sim-ordcal[data-orders-view='calendar'] {
+  gap: 0;
+  padding-block-start: 0;
+}
+
+/* أ4 — صف الشهر والأزرار: لاصق تحت الشريط، بعرض الجهاز (هامش الشكل
+   الظاهر: السهم الأول يبرز 12 داخل هامش 16 فيجلس على 4، والزر الأخير
+   4 فيجلس على 12)، والصف 56: لمس الأزرار 48 و4 فوقها وتحتها. الالتفاف
+   بين المجموعتين فقط (المكوّن يملكه). */
+.sim-ordcal-tools {
+  position: sticky;
+  top: var(--sim-ordcal-bar-h);
+  z-index: var(--mds-layer-sticky);
+  background-color: var(--mds-color-canvas);
+  margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
+  padding-inline: var(--mds-space-4) var(--mds-space-12);
+  padding-block: var(--mds-space-4) 0;
+}
+
+/* ب3 — التقويم لاصق تحت صف الشهر، والأرضية canvas واحدة خلف الكل
+   (لا شريط أبيض خلف الشبكة). أ2: عرض الشبكة = الشاشة − 14 من كل جهة
+   (الجسم بحاشية 16 والشبكة تمتد 2 = inset المربع) فتقع حافة المربع
+   الأول على هامش 16 بالضبط، مع حافة بطاقة الطلبات (ش1). */
+.sim-ordcal-cal {
+  position: sticky;
+  top: calc(var(--sim-ordcal-bar-h) + var(--sim-ordcal-tools-h));
+  z-index: var(--mds-layer-sticky);
+  background-color: var(--mds-color-canvas);
+}
+
+.sim-ordcal-cal .mds-month-grid {
+  margin-inline: calc(-1 * var(--mds-space-2));
+}
+
+/* أ1-6/ب3-5 — منطقة اليوم: الفراغ 8 فوق العنوان يختفي عند تثبيته
+   (العنوان يلتصق تحت الطيّ: أسماء + صف واحد + مقبض — ب3-3)، والمنطقة
+   لها ارتفاع أدنى = الشاشة − الثابت فوقها − شريط التبويبات، حتى
+   ينطوي يوم فيه طلبان ويوم بلا طلبات. */
+.sim-ordcal-day {
+  margin-block-start: var(--mds-space-8);
+  min-block-size: calc(
+    100dvh -
+      (var(--sim-ordcal-bar-h) + var(--sim-ordcal-tools-h) + var(--sim-ordcal-band-h)) -
+      var(--sim-tabbar-h, var(--mds-size-tab-bar))
+  );
+}
+
+/* أ5 — عنوان اليوم: 48 دائماً (ظهور الزر لا يحرّك شيئاً)، العنوان
+   title-section والعدد caption ثانوي في الحالتين. */
+.sim-ordcal-hd {
+  position: sticky;
+  top: calc(var(--sim-ordcal-bar-h) + var(--sim-ordcal-tools-h) + var(--sim-ordcal-band-h));
+  z-index: calc(var(--mds-layer-sticky, 3) - 1);
+  background-color: var(--mds-color-canvas);
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  min-block-size: var(--mds-size-touch-min);
+  padding-block: var(--mds-space-4);
+}
+
+.sim-ordcal-hd__main {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--mds-space-8);
+  font-family: var(--mds-type-title-section-font);
+  font-size: var(--mds-type-title-section-size);
+  line-height: var(--mds-type-title-section-line);
+  font-weight: var(--mds-type-title-section-weight);
+  color: var(--mds-color-text-primary);
+}
+
+/* التراكوتا (أ5): نقطة «اليوم» وكلمتها — وحدة إشارة واحدة بعلامة
+   l6-today على الجذر (الفحص 34). العدد ثانوي في الحالتين. */
+.sim-ordcal-hd__today {
+  color: var(--mds-color-brand-signal-text);
+}
+
+.sim-ordcal-hd__count {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-ordcal-hd__sep {
+  color: var(--mds-color-text-secondary);
+}
+
+/* أ5 — «N متأخرة» في نهاية سطر اليوم: رابط يفتح القائمة على
+   المتأخرة، لمسه 48. */
+.sim-ordcal-late {
+  margin-inline-start: auto;
+  min-block-size: var(--mds-size-touch-min);
+  padding-inline: var(--mds-space-8);
+  border: none;
+  background: none;
+  font-family: var(--mds-type-caption-strong-font);
+  font-size: var(--mds-type-caption-strong-size);
+  line-height: var(--mds-type-caption-strong-line);
+  color: var(--mds-color-brand-text);
+  cursor: pointer;
+}
+
+/* أ5 — «ارجع لليوم» زر نصي، لمسه 48. */
+.sim-ordcal-back {
+  margin-inline-start: auto;
+  min-block-size: var(--mds-size-touch-min);
+}
+
+/* أ6 — قائمة اليوم: البطاقة على هامش الجسم (16) وبين الصفين حد
+   شعري بلا فراغ (المكوّن يملكه)، والوقت caption ثانوي في نهاية
+   السطر الأول. */
+.sim-orow-time {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+/* أ6 — يوم بلا طلبات: نص المرجع e.empty_orders_day بلا بطاقة ولا رسم. */
+.sim-ordcal-empty {
+  margin: 0;
+  padding-block: var(--mds-space-12);
+  color: var(--mds-color-text-secondary);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+}
+
+
 /* ── S2: صف الأفعال (P6.1) وسطر «اليوم» (L6) ──────────────────────── */
 
 /* P6.1: زرّا Button على الأرضية مباشرة — الأول (الفعل) في البداية،
@@ -2723,15 +2925,20 @@ button.sim-later--tap {
 }
 
 .sim-indicator-line {
-  display: flex;
-  align-items: center;
-  gap: var(--mds-space-4);
+  /* فحص المنسق (البند 4): جملة واحدة تلتف طبيعياً — flex كان يجعل مقاطع
+     النص أعمدةً ثلاثةً لا تلتف. السطر الوحيد الذي يحتاج المحاذاة
+     (الساعة والنص) له القاعدة الخاصة أدناه. */
+  display: block;
   margin: 0;
   color: var(--mds-color-text-secondary);
 }
 
-/* «بيانات غير مكتملة» أولاً — لون الانتظار وساعته 14 (§3.4). */
+/* «بيانات غير مكتملة» أولاً — لون الانتظار وساعته 14 (§3.4)، وسطر
+   واحد بمحاذاة مركزية للساعة والنص (عنصران فقط — بلا التفاف مطلوب). */
 .sim-indicator-line--incomplete {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-4);
   color: var(--mds-color-status-waiting-fg);
 }
 

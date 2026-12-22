@@ -2,6 +2,7 @@
   "360": {
     "list": {
       "shot": "list-360.png",
+      "fontsReady": true,
       "viewport": {
         "w": 360,
         "h": 780
@@ -81,53 +82,6 @@
       "shot": "empty-320.png",
       "viewport": {
         "w": 320,
-        "h": 780
-      },
-      "horizontalScroll": false,
-      "wideElements": [],
-      "screen": "products"
-    },
-    "tool": {
-      "screen": "pricingTool",
-      "firstInput": "",
-      "backTo": "products"
-    }
-  },
-  "360-200": {
-    "list": {
-      "shot": "list-360-200.png",
-      "viewport": {
-        "w": 360,
-        "h": 780
-      },
-      "horizontalScroll": false,
-      "wideElements": [],
-      "screen": "products"
-    },
-    "add": {
-      "shot": "add-360-200.png",
-      "viewport": {
-        "w": 360,
-        "h": 780
-      },
-      "horizontalScroll": false,
-      "wideElements": [],
-      "screen": "products"
-    },
-    "archive": {
-      "shot": "archive-360-200.png",
-      "viewport": {
-        "w": 360,
-        "h": 780
-      },
-      "horizontalScroll": false,
-      "wideElements": [],
-      "screen": "products"
-    },
-    "empty": {
-      "shot": "empty-360-200.png",
-      "viewport": {
-        "w": 360,
         "h": 780
       },
       "horizontalScroll": false,

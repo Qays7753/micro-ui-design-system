@@ -241,6 +241,17 @@ export function initialState(): SimState {
       { id: 'PS4', name: 'دين مورّد الأقمشة', amount: 250_000, firstDueOn: '2026-11-25', repeat: 'none', category: 'مشتريات', stoppedOn: null, source: 'debt', linkedDebtId: 'د3' },
     ] as { id: string; name: string; amount: number; firstDueOn: string; repeat: 'none' | 'monthly'; category: string; stoppedOn: string | null; source: 'user' | 'debt'; linkedDebtId?: string }[]).map((p) => ({ ...p })),
     paymentOccurrences: [],
+    /* «راجع فلوسك» (الجزء 3): بذرة واقعية — آخر مراجعة قبل يومين نظيفة
+       (لا تذكير أسبوعي افتراضياً؛ البطاقة والتذكير يظهران بشرطهما)،
+       ولا محاكاة انقطاع. */
+    reviews: {
+      orders: {},
+      debts: {},
+      lastDone: '2026-11-25',
+      lastClean: true,
+      lastResult: [],
+      simAbsenceDays: 0,
+    },
     // جولة المستخدم ا-12: طلبا حلويات بيت الريف (2041 مؤكد، 2042 مسودة) عاشا
     // في ثابت REEF.orders ولا يقرأهما أحد — شاشة الطلبات بعد التبديل كانت
     // فارغة رغم وجود البيانات. الطلبات كلها تعيش في الحالة، وprojectView
