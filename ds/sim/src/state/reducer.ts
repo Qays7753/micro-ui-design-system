@@ -10,7 +10,7 @@ import type { Delivery, Debt, Listing, Movement, Order, OrderStatus } from '../d
 import { initialState, initialTasks, initialUi } from './initial';
 import { TASKS } from '../tasks/tasks';
 import type { SimAction, SimState } from './types';
-import { cancelSaleEffect, returnEffect, writeoffEffect } from './manageOps';
+import { cancelSaleEffect, deliverEffect, returnEffect, writeoffEffect } from './manageOps';
 import type { OpEffect, RefundChoice } from './manageOps';
 import { collectPay, expense, ownerMoney, transfer } from './ownerForms';
 import type { CollectPayInput, ExpenseInput, NewDebt, OwnerMoneyInput, TransferInput } from './ownerForms';
@@ -262,9 +262,25 @@ export function reducer(state: SimState, action: SimAction): SimState {
         saved: true,
         ...(input.linkedOrderId ? { linkedOrderId: input.linkedOrderId } : {}),
       };
+      // القرار 80ب — Q6: التحصيل المرتبط بطلب يخصم من خط «متبقٍ على
+      // طلب» (concept §13.4): الحركات وحدها تحرك الصناديق، والخط
+      // يقرأ خصمه من حركة التحصيل نفسها.
+      let debtsAfter = state.debts;
+      if (m.type === 'in' && m.op === 'collect' && m.linkedOrderId) {
+        debtsAfter = state.debts.map((d) =>
+          d.linkedOrderId === m.linkedOrderId && d.kind === 'saleRemainder' && !d.settled
+            ? {
+                ...d,
+                paid: Math.min(d.total, d.paid + m.amount),
+                remaining: Math.max(0, d.total - d.paid - m.amount),
+              }
+            : d,
+        );
+      }
       return {
         ...state,
         movements: [...state.movements, m],
+        debts: debtsAfter,
         // ح26/ت11: الوصل المعلّق — يفعّله LandedWatcher بعد إغلاق ورقة الحفظ.
         // الصف الجديد + الصندوق (أو الجهتان في التحويل) هي ما أثّر عليه الحفظ.
         ui: {
@@ -341,15 +357,36 @@ export function reducer(state: SimState, action: SimAction): SimState {
     }
     case 'order/deliver': {
       // ر3.3 — double fast taps are recorded once. §4.1: سُلّم وبقي مبلغ ←
-      // «مُسلّم – بانتظار الدفع»، وسُلّم ولا متبقٍ ← «مكتمل»؛ وبلا سعر لا
+      // «مُسلّم – بانتظار الدفع»، وسُلّم ولا متبقٍ ← «مكتمل».
       // تسليم (E-PRICE-REQUIRED).
       const order = state.orders.find((o) => o.id === action.id);
       if (!order || order.status !== 'scheduled' || order.price === null) return state;
       const paid = orderPaid(order, state.movements);
       const status: OrderStatus = paid >= order.price ? 'completed' : 'deliveredUnpaid';
+      // القرار 80ب — Q5: التسليم قيد: إيراد P بتاريخ اليوم (حركة
+      // deliver)، واستهلاك الدفعات المقدمة، وخط «متبقٍ على طلب»
+      // للفارق (concept §13.4). لا رقم مالي بلا حركة تفسره.
+      const fx = deliverEffect({
+        orderId: order.id,
+        customer: order.customer,
+        price: order.price,
+        prepaid: paid,
+        date: SIM_TODAY,
+      });
+      let next = applyOpEffect(state, fx, order.customer);
+      if (fx.newDebt) {
+        // ربط خط المتبق بالطلب (يقرأه المرتجع وورقة الطلب).
+        const id = next.debts[next.debts.length - 1]!.id;
+        next = {
+          ...next,
+          debts: next.debts.map((d) =>
+            d.id === id ? { ...d, linkedOrderId: order.id, note: `متبقٍ على ${order.id}` } : d,
+          ),
+        };
+      }
       return {
-        ...state,
-        orders: state.orders.map((o) => (o.id === action.id ? { ...o, status } : o)),
+        ...next,
+        orders: next.orders.map((o) => (o.id === action.id ? { ...o, status } : o)),
       };
     }
     case 'order/status': {

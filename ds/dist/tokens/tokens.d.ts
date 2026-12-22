@@ -82,6 +82,8 @@ export declare const tokens: {
         readonly "selected-pressed": "brand-selected-pressed";
         readonly "selected-ink": "brand-anchor";
         readonly error: "status-problem-fg";
+        readonly "hero-action-bg": "value-flash-on-anchor";
+        readonly "hero-divider": "value-flash-on-anchor";
     };
     readonly font: {
         readonly display: "'Rubik', 'IBM Plex Sans Arabic', sans-serif";
@@ -357,7 +359,7 @@ export declare const tokens: {
         readonly "dot-unread": 8;
         readonly "dot-unread-ring": 2;
         readonly "dot-attention": 8;
-        readonly "dot-gallery": 6;
+        readonly "dot-gallery": 8;
         readonly "tile-height": 152;
         readonly "hero-min-height": 152;
         readonly "horizontal-card-width": 260;
@@ -440,6 +442,7 @@ export declare const tokens: {
             readonly sm: 28;
             readonly lg: 96;
         };
+        readonly "hero-headline-min-height": 192;
     };
     readonly motion: {
         readonly duration: {

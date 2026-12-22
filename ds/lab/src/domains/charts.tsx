@@ -123,6 +123,21 @@ function ChartBarsGarden() {
           <ChartBars items={DAYS} />
         </ChartCard>
       </div>
+      {/* لوحة المؤشرات §1.2 البند 5: التسمية القصيرة تحت المحور حين لا
+          يتسع الاسم الكامل — 12 خانة شهر، «11» قصيرة و«11/2026» كاملة
+          لقارئ الشاشة ولشارة اللمس (المس أي عمود). */}
+      <div className="lab-row lab-row--full" data-ds-check="chart-bars-short"><span className="lab-label">التسمية القصيرة تحت المحور (لوحة المؤشرات)</span>
+        <ChartCard label={<>ربح 12 شهراً: <Money value="1,900" /></>} caption="ربح شهراً بشهر" onPress={() => {}}>
+          <ChartBars
+            items={Array.from({ length: 12 }, (_, i) => ({
+              label: `${i + 1}/2026`,
+              shortLabel: String(i + 1),
+              value: 40 + i * 12 + (i % 3) * 8,
+            }))}
+            latest={11}
+          />
+        </ChartCard>
+      </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['lab.h.chartNegative'].text}</span>
         <ChartCard label="صافي 6 أسابيع: أسبوع خاسر واحد" caption="صافي الأسابيع" onPress={() => {}}>
           <ChartBars items={NET_WEEKS} />
