@@ -2723,15 +2723,20 @@ button.sim-later--tap {
 }
 
 .sim-indicator-line {
-  display: flex;
-  align-items: center;
-  gap: var(--mds-space-4);
+  /* فحص المنسق (البند 4): جملة واحدة تلتف طبيعياً — flex كان يجعل مقاطع
+     النص أعمدةً ثلاثةً لا تلتف. السطر الوحيد الذي يحتاج المحاذاة
+     (الساعة والنص) له القاعدة الخاصة أدناه. */
+  display: block;
   margin: 0;
   color: var(--mds-color-text-secondary);
 }
 
-/* «بيانات غير مكتملة» أولاً — لون الانتظار وساعته 14 (§3.4). */
+/* «بيانات غير مكتملة» أولاً — لون الانتظار وساعته 14 (§3.4)، وسطر
+   واحد بمحاذاة مركزية للساعة والنص (عنصران فقط — بلا التفاف مطلوب). */
 .sim-indicator-line--incomplete {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-4);
   color: var(--mds-color-status-waiting-fg);
 }
 

@@ -27,7 +27,7 @@ import {
   periodRange,
   type FiguresInput,
 } from '../../indicators';
-import { EXPENSE_CATEGORIES } from '../../texts';
+import { EXPENSE_CATEGORIES, SCREEN_NAMES } from '../../texts';
 import { ContextBarShell, moneyText } from '../parts';
 
 /** كلمة التصنيف كما في «المالية» (§4.2: أسماء التصنيفات نفسها). */
@@ -48,6 +48,16 @@ function useFiguresInput(): FiguresInput {
       today: SIM_TODAY,
     }),
     [state.movements, state.debts, state.orders],
+  );
+}
+
+/** فحص المنسق (البند 1): اسم الشاشة التي فُتحت منها الصفحة
+ *  (اللوحة عادةًً، و«المركز المالي» من اللوحة و«مصادر صافي القيمة»
+ *  من المركز) — وui/back يرجع إليها بموضع تمريرها (ت9). */
+function backNameOf(state: ReturnType<typeof useSim>): string {
+  return (
+    SCREEN_NAMES[(state.ui.prevScreen ?? 'indicators') as keyof typeof SCREEN_NAMES]
+    ?? 'لوحة المؤشرات'
   );
 }
 
@@ -102,7 +112,7 @@ export function IncomeListScreen() {
 
   return (
     <div className="sim-screen" data-sim-screen-body="incomeList">
-      <ContextBarShell variant="sub" title="قائمة الدخل" />
+      <ContextBarShell variant="sub" title="قائمة الدخل" backTo={backNameOf(state)} />
       <div className="sim-screen__body">
         {/* البند 17: «بيانات غير مكتملة» تظهر هنا أيضاً — السطر نفسه من
             §3.4 في سطح فوق القائمة (أولاً، لأنه يغيّر الثقة بالرقم). */}
@@ -162,7 +172,7 @@ export function FinancialPositionScreen() {
 
   return (
     <div className="sim-screen" data-sim-screen-body="financialPosition">
-      <ContextBarShell variant="sub" title="المركز المالي" />
+      <ContextBarShell variant="sub" title="المركز المالي" backTo={backNameOf(state)} />
       <div className="sim-screen__body">
         <p className="mds-type-caption sim-position-caption">حتى اليوم.</p>
         <Statement
@@ -224,7 +234,7 @@ export function NetWorthSourcesScreen() {
   }
   return (
     <div className="sim-screen" data-sim-screen-body="netWorthSources">
-      <ContextBarShell variant="sub" title="مصادر صافي القيمة" />
+      <ContextBarShell variant="sub" title="مصادر صافي القيمة" backTo={backNameOf(state)} />
       <div className="sim-screen__body">
         <Statement items={[{ rows }]} />
       </div>
