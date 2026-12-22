@@ -493,9 +493,12 @@ export function deliveryAdminItems(state: SimState): BarSearchItem[] {
   return out;
 }
 
-export function baseBarSearchItems(state: SimState, todayItems: BarSearchItem[]): BarSearchItem[] | null {
+/** الجزء 1 (خيال الصفحة السابقة): الشاشة تُمرَّر بارامتراً (بمفتاح
+ *  التثبيت من طبقة الخروج في parts) لا تُقرأ من المخزن — فلا يتبدّل
+ *  سجلّ بحث الصفحة المغادَرة إلى سجلّ الجديدة أثناء خروجها. */
+export function baseBarSearchItems(state: SimState, todayItems: BarSearchItem[], screen: string): BarSearchItem[] | null {
   if (state.role === 'owner') {
-    switch (state.ui.screen) {
+    switch (screen) {
       case 'today':
         return todayItems;
       case 'finance':
@@ -515,11 +518,11 @@ export function baseBarSearchItems(state: SimState, todayItems: BarSearchItem[])
     }
   }
   if (state.role === 'supplier') {
-    return state.ui.screen === 'myListings' ? myListingsItems(state) : null;
+    return screen === 'myListings' ? myListingsItems(state) : null;
   }
   if (state.role === 'driver') {
     // 21.1 عمود السائق: «الطلبات» و«عملي» و«سجلّي» — «ملفي» بلا بحث.
-    switch (state.ui.screen) {
+    switch (screen) {
       case 'driverOrders':
         return driverOrdersItems(state);
       case 'myJobs':
@@ -532,7 +535,7 @@ export function baseBarSearchItems(state: SimState, todayItems: BarSearchItem[])
   }
   if (state.role === 'reviewer') {
     // 21.1 عمود المراجع: «المراجعة» و«البلاغات» و«السائقون» و«التوصيل».
-    switch (state.ui.screen) {
+    switch (screen) {
       case 'review':
         return reviewQueueItems(state);
       case 'reports':
@@ -576,14 +579,19 @@ export interface BarSearchProps {
   onClearApplied: () => void;
 }
 
-/** الخطاف المشترك: يقرأ الشاشة الحالية من المخزن ويربط البحث كله.
+/** الخطاف المشترك: يقرأ الشاشة الحالية ويربط البحث كله.
  *  `getItems` من parts (سجلّ البحث الكامل — عناصر «مشروعي الآن» مصادرها
- *  هناك فلا استيراد دائري). */
-export function useBarSearch(getItems: (state: SimState) => BarSearchItem[] | null): BarSearchProps | null {
+ *  هناك فلا استيراد دائري). الجزء 1: `screenOverride` يمرَّر من
+ *  ContextBarShell بمفتاح التثبيت — طبقة الخروج تعيد رسم الصفحة
+ *  المغادَرة فيظل بحث شريطها سجلّها هي لا سجلّ الشاشة الجديدة. */
+export function useBarSearch(
+  getItems: (state: SimState, screen: string) => BarSearchItem[] | null,
+  screenOverride?: string,
+): BarSearchProps | null {
   const state = useSim();
   const dispatch = useSimDispatch();
-  const screen = state.ui.screen;
-  const items = useMemo(() => getItems(state), [state, getItems]);
+  const screen = (screenOverride ?? state.ui.screen) as Screen;
+  const items = useMemo(() => getItems(state, screen), [state, getItems, screen]);
   const [draft, setDraft] = useState('');
   const [recents, setRecents] = useState<string[]>(() => loadRecentSearches(screen));
 
@@ -626,7 +634,7 @@ export function useBarSearch(getItems: (state: SimState) => BarSearchItem[] | nu
      يبدأ الشريط أول الشاشة (لا يظهر عنوان «الأقسام» في الحقل
      الفارغ — الرقائق نفسها هي القسم). */
   const categoriesStrip: ReactNode =
-    state.ui.screen === 'market' ? (
+    screen === 'market' ? (
       <div className="sim-barsearch-cats" aria-label="الأقسام">
         {[...HOME_CATEGORY_ORDER, ...MARKET_CATEGORIES.filter((c) => !HOME_CATEGORY_ORDER.includes(c.id)).map((c) => c.id)]
           .slice(0, 12)

@@ -12,6 +12,15 @@
  * القديمة الخارجة. الاختبارات أدناه تكسر إن عاد العنصر نفسه عبر تنقلين
  * (لا حركة معاد تشغيلها)، أو ركدت طبقة الخروج في تعمّق سريع متالٍ، أو
  * ظهرت طبقة خارجة أصلاً تحت تقليل الحركة (التبديل الفوري).
+ *
+ * «خيال الصفحة السابقة» (بلاغ المالك 22/12/2026 — القرار 81و): أربعة
+ * اختبارات كاسرة للإصلاح: (1) التبويب لا يركّب طبقة خارجة أصلاً حتى في
+ * بيئة متصفح (القديمة تختفي من أول إطار — قرار 81و). (2) في الفتح
+ * الأمامي طبقة الدخلة تحمل --over-exit (relative;z-index:1) ما دامت
+ * الخارجة موجودة ثم يزول الصنف بعدها — فلا تقفز الخارجة فوقها بعد
+ * انتهاء الحركة. (3) في الرجوع الخارجة تحمل --leaving--above (z:2)
+ * فتُكشف الراجعة تحتها بدل أن تختلطا. (4) الخارجة تُمرَّر إلى موضع
+ * رؤية المستخدم (freezeY) فتتجمد الصفحة الممرَّرة بلا قفزة.
  */
 import { act, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -62,25 +71,40 @@ describe('M5 — screenPresence (ح08/ح10)', () => {
     expect(screen.getByTestId('probe').textContent).toBe('finance:المالية');
   });
 
-  it('في بيئة متصفح محاكاة: الطبقة الخارجة exit-tab بمفتاحها القديم نافذة الخروج ثم تُحذف', async () => {
-    vi.useFakeTimers();
+  it('قرار 81و: التبويب لا يركّب طبقة خارجة أصلاً حتى في بيئة متصفح — القديمة تختفي من أول إطار', () => {
     (window as { AnimationEvent?: unknown }).AnimationEvent = FakeAnimationEvent;
     const { rerender } = render(<Harness screenKey="today" navKind="tab" label="اليوم" />);
     act(() => {
       rerender(<Harness screenKey="finance" navKind="tab" label="المالية" />);
     });
-    const leaving = document.querySelector('[data-ds-screen="exit-tab"]');
-    expect(leaving).toBeTruthy();
-    // السياق المثبّت: الطبقة الخارجة تحمل مفتاح الشاشة القديم (today) مع
-    // محتوى الرسم الحالي — المفتاح هو المثبَّت لا التسمية.
-    const probes = screen.getAllByTestId('probe');
-    expect(probes.some((p) => p.textContent === 'today:المالية')).toBe(true);
-    expect(probes.some((p) => p.textContent === 'finance:المالية')).toBe(true);
-    // نافذة الخروج = tab.out 120 + 80 هامش — بعدها تُحذف.
-    act(() => {
-      vi.advanceTimersByTime(MOTION.tab.out + 100);
-    });
+    // لا تلاشٍ متقاطع: الداخلة وحدها من أول إطار، ولا exit-tab في DOM.
     expect(document.querySelector('[data-ds-screen="exit-tab"]')).toBeNull();
+    expect(document.querySelector('.sim-screen-layer--leaving')).toBeNull();
+    expect(document.querySelectorAll('.sim-screen-layer').length).toBe(1);
+    expect(document.querySelector('[data-ds-screen="enter-tab"]')).toBeTruthy();
+    expect(screen.getAllByTestId('probe').length).toBe(1);
+    expect(screen.getByTestId('probe').textContent).toBe('finance:المالية');
+  });
+
+  it('في بيئة متصفح محاكاة: الشاشة الخارجة exit-forward بمفتاحها القديم نافذة الخروج ثم تُحذف', async () => {
+    vi.useFakeTimers();
+    (window as { AnimationEvent?: unknown }).AnimationEvent = FakeAnimationEvent;
+    const { rerender } = render(<Harness screenKey="finance" navKind="forward" label="المالية" />);
+    act(() => {
+      rerender(<Harness screenKey="movements" navKind="forward" label="الحركات" />);
+    });
+    const leaving = document.querySelector('[data-ds-screen="exit-forward"]');
+    expect(leaving).toBeTruthy();
+    // السياق المثبّت: الطبقة الخارجة تحمل مفتاح الشاشة القديم (finance)
+    // مع محتوى الرسم الحالي — المفتاح هو المثبَّت لا التسمية.
+    const probes = screen.getAllByTestId('probe');
+    expect(probes.some((p) => p.textContent === 'finance:الحركات')).toBe(true);
+    expect(probes.some((p) => p.textContent === 'movements:الحركات')).toBe(true);
+    // نافذة الخروج = screen.forward 280 + 80 هامش — بعدها تُحذف.
+    act(() => {
+      vi.advanceTimersByTime(MOTION.screen.forward + 200);
+    });
+    expect(document.querySelector('[data-ds-screen="exit-forward"]')).toBeNull();
     expect(screen.getAllByTestId('probe').length).toBe(1);
     vi.useRealTimers();
   });
@@ -99,6 +123,108 @@ describe('M5 — screenPresence (ح08/ح10)', () => {
     });
     expect(document.querySelector('[data-ds-screen="enter-back"]')).toBeTruthy();
     expect(screen.getByTestId('probe').textContent).toBe('finance:أ');
+  });
+});
+
+describe('«خيال الصفحة السابقة» — التكديس والخلفية (بلاغ المالك 22/12/2026)', () => {
+  it('الفتح الأمامي: الداخلة --over-exit فوق الخارجة ما دامت موجودة، ثم يزول الصنف', async () => {
+    vi.useFakeTimers();
+    (window as { AnimationEvent?: unknown }).AnimationEvent = FakeAnimationEvent;
+    const { rerender } = render(<Harness screenKey="market" navKind="forward" label="السوق" />);
+    act(() => {
+      rerender(<Harness screenKey="marketListing" navKind="forward" label="التفاصيل" />);
+    });
+    const entering = document.querySelector('[data-ds-screen="enter-forward"]') as HTMLElement;
+    const leaving = document.querySelector('[data-ds-screen="exit-forward"]') as HTMLElement;
+    expect(entering).toBeTruthy();
+    expect(leaving).toBeTruthy();
+    // الداخلة فوق الخارجة طول النافذة (relative;z-index:1 ضد z:0).
+    expect(entering.classList.contains('sim-screen-layer--over-exit')).toBe(true);
+    expect(leaving.classList.contains('sim-screen-layer--leaving--above')).toBe(false);
+    act(() => {
+      vi.advanceTimersByTime(MOTION.screen.forward + 200);
+    });
+    // بعد حذف الخارجة يزول الصنف — لا z-index دائم على الطبقة الحالية
+    // (يحبس Toast تحت شريط التبويبات).
+    const after = document.querySelector('.sim-screen-layer') as HTMLElement;
+    expect(document.querySelectorAll('.sim-screen-layer').length).toBe(1);
+    expect(after.classList.contains('sim-screen-layer--over-exit')).toBe(false);
+    vi.useRealTimers();
+  });
+
+  it('شريط فوق الشاشة (شريط المطوّر): قمة المضيف تحت قمة المنفذ — الطبقة تنزل عند قمة المضيف لا قمة المنفذ', () => {
+    vi.useFakeTimers();
+    (window as { AnimationEvent?: unknown }).AnimationEvent = FakeAnimationEvent;
+    const rectSpy = vi
+      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+      .mockReturnValue({ top: 48, right: 360, bottom: 828, left: 0, width: 360, height: 780, x: 0, y: 48, toJSON: () => ({}) } as DOMRect);
+    try {
+      const { rerender } = render(<Harness screenKey="market" navKind="forward" label="السوق" />);
+      act(() => {
+        rerender(<Harness screenKey="marketListing" navKind="forward" label="التفاصيل" />);
+      });
+      const leaving = document.querySelector('[data-ds-screen="exit-forward"]') as HTMLElement;
+      expect(leaving).toBeTruthy();
+      // الطبقة عند قمة المضيف (48 تحت الشريط) بارتفاع المنفذ الباقي،
+      // وبلا تمرير — فلا تصعد الصفحة القديمة فوق الشريط.
+      expect(leaving.style.top).toBe('48px');
+      expect(leaving.scrollTop).toBe(0);
+      act(() => {
+        vi.advanceTimersByTime(MOTION.screen.forward + 200);
+      });
+      expect(document.querySelector('[data-ds-screen="exit-forward"]')).toBeNull();
+    } finally {
+      rectSpy.mockRestore();
+      vi.useRealTimers();
+    }
+  });
+
+  it('الرجوع: الخارجة --leaving--above فوق الداخلة، والداخلة بلا صنف تكديس', async () => {
+    vi.useFakeTimers();
+    (window as { AnimationEvent?: unknown }).AnimationEvent = FakeAnimationEvent;
+    const { rerender } = render(<Harness screenKey="driverFile" navKind="forward" label="أ" />);
+    act(() => {
+      rerender(<Harness screenKey="driverDirectory" navKind="back" label="ب" />);
+    });
+    const leaving = document.querySelector('[data-ds-screen="exit-back"]') as HTMLElement;
+    const entering = document.querySelector('[data-ds-screen="enter-back"]') as HTMLElement;
+    expect(leaving).toBeTruthy();
+    expect(leaving.classList.contains('sim-screen-layer--leaving--above')).toBe(true);
+    // الراجعة تحت الخارجة — بلا z-index يقذفها فوقها.
+    expect(entering.classList.contains('sim-screen-layer--over-exit')).toBe(false);
+    act(() => {
+      vi.advanceTimersByTime(MOTION.screen.back + 200);
+    });
+    expect(document.querySelector('[data-ds-screen="exit-back"]')).toBeNull();
+    vi.useRealTimers();
+  });
+
+  it('الخروج من صفحة ممرَّرة: الخارجة تُمرَّر إلى موضع رؤية المستخدم (freezeY) فلا قفزة', () => {
+    vi.useFakeTimers();
+    (window as { AnimationEvent?: unknown }).AnimationEvent = FakeAnimationEvent;
+    // قمة المضيف فوق منفذ العرض بـ520px — المستخدم ممرِّر إلى هذا الموضع.
+    const rectSpy = vi
+      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+      .mockReturnValue({ top: -520, right: 360, bottom: 260, left: 0, width: 360, height: 1300, x: 0, y: -520, toJSON: () => ({}) } as DOMRect);
+    try {
+      const { rerender } = render(<Harness screenKey="market" navKind="forward" label="السوق" />);
+      act(() => {
+        rerender(<Harness screenKey="marketListing" navKind="forward" label="التفاصيل" />);
+      });
+      const leaving = document.querySelector('[data-ds-screen="exit-forward"]') as HTMLElement;
+      expect(leaving).toBeTruthy();
+      // الحاوية المقصوصة تُمرَّر إلى 520 (مقدار التمرير) — الصفحة القديمة
+      // مجمدة كما رآها، وقمتها عند قمة المنفذ (قمة المضيف سالبة).
+      expect(leaving.scrollTop).toBe(520);
+      expect(leaving.style.top).toBe('0px');
+      act(() => {
+        vi.advanceTimersByTime(MOTION.screen.forward + 200);
+      });
+      expect(document.querySelector('[data-ds-screen="exit-forward"]')).toBeNull();
+    } finally {
+      rectSpy.mockRestore();
+      vi.useRealTimers();
+    }
   });
 });
 
