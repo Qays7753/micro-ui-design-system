@@ -636,13 +636,13 @@
     },
     {
       "id": "13.21/chromium@sim:owner:orders:f100",
-      "ok": true,
-      "detail": ""
+      "ok": false,
+      "detail": "span.sim-orow-time «11:00 ص»؛ span.sim-orow-time «4:00 م»"
     },
     {
       "id": "13.34/chromium@sim:owner:orders:f100",
       "ok": true,
-      "detail": "1 مواضع"
+      "detail": "2 مواضع"
     },
     {
       "id": "13.37/chromium@sim:owner:orders:f100",
@@ -11090,5 +11090,5 @@
       "detail": "هاتف المالك v384 خط 130%: الأقسام 4 أعمدة"
     }
   ],
-  "failed": 1
+  "failed": 2
 }
