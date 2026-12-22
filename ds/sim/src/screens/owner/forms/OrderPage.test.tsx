@@ -76,7 +76,8 @@ async function makeOrder(opts?: {
       type: 'order/save',
       input: {
         customer: 'سلمى الحوراني',
-        content: 'ملاحظة التسليم مساءً',
+        content: 'طقم عرس — تجهيز مسائي',
+        note: 'التسليم مساءً بعد السادسة',
         price,
         dueDate: '2026-11-27',
         time: null,
@@ -121,8 +122,8 @@ describe('P-21 — صفحة الطلب: الأقسام بترتيب المرجع
     expect(document.querySelector('.mds-sheet-panel')?.textContent ?? '').toContain('طقم عرس — 7 قطع');
     // 6. السعر النهائي
     expect(document.querySelector('.mds-sheet-panel')?.textContent ?? '').toContain('45.000');
-    // 8. الملاحظة
-    expect(document.querySelector('.mds-sheet-panel')?.textContent ?? '').toContain('ملاحظة التسليم مساءً');
+    // 8. الملاحظة الحقيقية (note) — عنوان الطلب لا يُعاد قسمًا
+    expect(document.querySelector('.mds-sheet-panel')?.textContent ?? '').toContain('التسليم مساءً بعد السادسة');
     // 9. السجل المالي: حركة الدفعة
     expect(document.querySelector('.mds-sheet-panel')?.textContent ?? '').toContain('دفعة');
     // 10. المتتبّع: زر «إضافة إلى متتبّع الطلبات»

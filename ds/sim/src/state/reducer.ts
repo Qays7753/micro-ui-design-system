@@ -448,6 +448,7 @@ export function reducer(state: SimState, action: SimAction): SimState {
         durationMinutes: input.durationMinutes,
         ...(input.lines?.length ? { lines: input.lines } : {}),
         status: 'scheduled', // أ2: بداية الطلب «مجدول» دائمًا — الناقص بعلم missing
+        ...(input.note ? { note: input.note } : {}),
         ...(missing.length > 0 ? { missing } : {}),
       };
       return { ...state, orders: [...state.orders, order] };
@@ -533,11 +534,15 @@ export function reducer(state: SimState, action: SimAction): SimState {
     }
 
     case 'order/track': {
-      // P-21: OP-TRACKER-ADD — إعادة الطلب المحذوف إلى المتتبّع
-      // (عكس order/detrack ح38 — من trashback إن وجد).
-      const back = state.orders.find((o) => o.id === action.id);
-      if (!back) return state;
-      return state;
+      // P-21: OP-TRACKER-ADD — إعادة الطلب المخفي إلى المتتبّع
+      // (عكس order/detrack ح38: يزيل علامة الإخفاء وحدها).
+      if (!state.orders.some((o) => o.id === action.id)) return state;
+      return {
+        ...state,
+        orders: state.orders.map((o) =>
+          o.id === action.id ? { ...o, hiddenFromTracker: undefined } : o,
+        ),
+      };
     }
     case 'order/undoDelivery': {
       // P-75 — إلغاء التسليم: يُلغى إيراد التسليم بحركة عكسية
@@ -555,24 +560,36 @@ export function reducer(state: SimState, action: SimAction): SimState {
         amount: deliverMove.amount,
         note: 'إلغاء التسليم — حركة عكسية',
       };
+      // OP-UNDO-DELIVERY: Q20 من كل قيد فعّال مرتبط بالتسليم —
+      // خط «متبقٍ على طلب» يُغلق معه (لا دين مفتوحًا على طلب رجع
+      // مجدولًا)؛ الدفعات المقدمة تبقى في الصندوق كما هي (المال
+      // يبقى دفعة مقدمة — spec-final OP-UNDO-DELIVERY).
+      const debtsAfterUndo = state.debts.map((d) =>
+        d.linkedOrderId === order.id && d.kind === 'saleRemainder' && !d.settled
+          ? { ...d, settled: true, remaining: 0, paid: d.total }
+          : d,
+      );
       return {
         ...state,
         movements: [...state.movements, reverse],
+        debts: debtsAfterUndo,
         orders: state.orders.map((o) =>
           o.id === order.id ? { ...o, status: 'scheduled' as const } : o,
         ),
       };
     }
     case 'order/detrack': {
-      // ح38 — «حذف من المتتبّع»: يزيل الطلب من القائمة، ويحفظ الطلب
-      // وموضعه للتراجع (ح15 الخروج ثم ح14 الإعادة إلى المكان نفسه).
+      // ح38/مانج T31 (concept-final «الحذف من المتتبّع»: إخفاء
+      // فقط، لا يتغير أي رقم مالي) — علامة على الطلب: يختفي من
+      // المتتبّع وتبقى حركاته وسجل المبيعات وأرقامه كما هي.
+      // القوائم (OrdersScreen/TodayScreen) تقرأ العلامة وتصفّي.
       const idx = state.orders.findIndex((o) => o.id === action.id);
       if (idx < 0) return state;
-      const removed = state.orders[idx]!;
       return {
         ...state,
-        orders: state.orders.filter((o) => o.id !== action.id),
-        ui: { ...state.ui, lastDetrack: { order: removed, index: idx } },
+        orders: state.orders.map((o) =>
+          o.id === action.id ? { ...o, hiddenFromTracker: true } : o,
+        ),
       };
     }
     case 'order/retrack': {
@@ -583,7 +600,58 @@ export function reducer(state: SimState, action: SimAction): SimState {
       orders.splice(Math.min(last.index, orders.length), 0, last.order);
       return { ...state, orders, ui: { ...state.ui, lastDetrack: null } };
     }
-    case 'order/deliver': {
+    case 'order/priceFix': {
+      // P-76 (OP-PRICE-CORRECTION — بعد التسليم، تسجيل خطأ فقط):
+      // Q20 من قيد التسليم القديم وقيد Q5 جديد بالسعر الجديد
+      // بنفس تاريخ التسليم الأصلي (spec-final)، وخط «متبقٍ على
+      // طلب» يعاد فتحه بالفرق الجديد (أو يُغلق إن كفى المدفوع).
+      const order = state.orders.find((o) => o.id === action.id);
+      if (!order || order.price == null || action.price <= 0) return state;
+      if (order.status !== 'deliveredUnpaid' && order.status !== 'completed') return state;
+      const deliverMove = [...state.movements]
+        .reverse()
+        .find((m) => m.saved && m.linkedOrderId === order.id && m.op === 'deliver' && m.type === 'in');
+      if (!deliverMove) return state;
+      const paid = orderPaid(order, state.movements);
+      const reverse = {
+        ...deliverMove,
+        id: nextMovementId(state.movements),
+        type: 'out' as const,
+        amount: deliverMove.amount,
+        note: 'تصحيح السعر — عكس الإيراد السابق',
+      };
+      const correct = {
+        ...deliverMove,
+        id: nextMovementId([...state.movements, reverse]),
+        type: 'in' as const,
+        amount: action.price,
+        op: 'priceCorrection' as const,
+        note: 'تصحيح السعر — الإيراد الجديد',
+      };
+      // خط المتبقي: يعاد حسابه بالسعر الجديد (paid ثابت — القبض
+      // لا يتغير بتصحيح السعر).
+      const debts = state.debts.map((d) => {
+        if (d.linkedOrderId !== order.id || d.kind !== 'saleRemainder' || d.settled) return d;
+        const total = Math.max(0, action.price - paid);
+        return {
+          ...d,
+          total,
+          remaining: Math.max(0, total - d.paid),
+          settled: total <= d.paid,
+        };
+      });
+      const newStatus: OrderStatus =
+        paid >= action.price ? 'completed' : 'deliveredUnpaid';
+      return {
+        ...state,
+        movements: [...state.movements, reverse, correct],
+        debts,
+        orders: state.orders.map((o) =>
+          o.id === order.id ? { ...o, price: action.price, status: newStatus } : o,
+        ),
+      };
+    }
+        case 'order/deliver': {
       // ر3.3 — double fast taps are recorded once. §4.1: سُلّم وبقي مبلغ ←
       // «مُسلّم – بانتظار الدفع»، وسُلّم ولا متبقٍ ← «مكتمل».
       // تسليم (E-PRICE-REQUIRED).

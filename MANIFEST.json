@@ -1096,6 +1096,7 @@
   "tools/ds-gates/probe-j-diag-active.py": "c1deeb10e072e8bd8672848913a1519949dd17678c6a17d4f0cd2005504b1655",
   "tools/ds-gates/probe-j-diag-stuck.py": "f8c35d3906041e6d8a4bdaeb2a59ce2345094d6047e1269e116975217b240ddc",
   "tools/ds-gates/probe-j1-bar-tokens.py": "6dbbb8f2ea5647482739a82421b9d4fc285fc9c5e8ff8aac7413dbea88ac30a0",
+  "tools/ds-gates/probe-j1-browser-proof.py": "5e8ae139ae74918a48bc9f6c0a4741de47cd3d52412073d1901c5378503e156c",
   "tools/ds-gates/probe-j17-value-swap.py": "afc6b865d3d4c968116a3b75312aa59e45879213422086d55de16b2626c9f1a9",
   "tools/ds-gates/probe-j2-orderpage-metrics.py": "cfda53d6896afb32f2874582e6ab95e602e385b828e4dcc39df2e5c8adf4125b",
   "tools/ds-gates/probe-j3-bar-box.py": "847aa796c570f84754573d11e59ecd308ec367c604a59e234bedcfb8f3af05b4",
