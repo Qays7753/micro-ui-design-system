@@ -2,14 +2,14 @@ import { render, cleanup } from '@testing-library/react';
 import { describe, expect, it, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { AgendaList } from './components/AgendaList';
-import { BalanceRow } from './components/BalanceRow';
-import { LedgerRow } from './components/LedgerRow';
-import { LineItemRow } from './components/LineItemRow';
-import { MovementRow } from './components/MovementRow';
-import { ObjectRow } from './components/ObjectRow';
-import { OrderRow } from './components/OrderRow';
-import { TransferRow } from './components/TransferRow';
+import { AgendaList } from './components/AgendaList/index';
+import { BalanceRow } from './components/BalanceRow/index';
+import { LedgerRow } from './components/LedgerRow/index';
+import { LineItemRow } from './components/LineItemRow/index';
+import { MovementRow } from './components/MovementRow/index';
+import { ObjectRow } from './components/ObjectRow/index';
+import { OrderRow } from './components/OrderRow/index';
+import { TransferRow } from './components/TransferRow/index';
 
 afterEach(cleanup);
 

@@ -11,9 +11,9 @@ import { readFileSync } from 'node:fs';
 import { fireEvent, render } from '@testing-library/react';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { AskAnswer } from '../AskAnswer';
-import { AskContextChip } from '../AskContextChip';
-import { AskUserMessage } from '../AskUserMessage';
+import { AskAnswer } from '../AskAnswer/index';
+import { AskContextChip } from '../AskContextChip/index';
+import { AskUserMessage } from '../AskUserMessage/index';
 import { AskPanel } from './AskPanel';
 
 const css = (rel: string) => readFileSync(join(__dirname, rel), 'utf-8');

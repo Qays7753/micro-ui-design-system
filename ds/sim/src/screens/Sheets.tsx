@@ -1446,6 +1446,14 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
     // «مصروف أو شراء» و«إيداع أو سحب» تفتح نماذجها (P-63/P-64/P-65)،
     // و«بيع أو طلب» يبقى على ورقة الحركة حتى يبني الوكيل الثاني P-60.
     const quick = sheet.slice('movement:'.length);
+    // القرار 81ب: الدرج يفتح كل نموذج على
+    // الخيار الصحيح مباشرةً — الاتجاه
+    // مقفول من الزر (وسؤال التحصيل/السداد
+    // أو الإيداع/السحب لا يظهر).
+    if (quick === 'collect') return <CollectPayForm onDismiss={close} recon={null} initialDirection="collect" />;
+    if (quick === 'pay') return <CollectPayForm onDismiss={close} recon={null} initialDirection="pay" />;
+    if (quick === 'withdraw') return <OwnerMoneyForm onDismiss={close} recon={null} initialDirection="withdraw" />;
+    if (quick === 'deposit') return <OwnerMoneyForm onDismiss={close} recon={null} initialDirection="deposit" />;
     if (quick === 'collect_pay') return <CollectPayForm onDismiss={close} recon={null} />;
     if (quick === 'expense') return <ExpenseForm onDismiss={close} recon={null} />;
     if (quick === 'owner') return <OwnerMoneyForm onDismiss={close} recon={null} />;

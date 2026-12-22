@@ -1,14 +1,14 @@
 /**
- * OrdersScreenNext — اختبار شاشة «الطلبات» الجديدة (MICRO-ORDERS-CALENDAR-1.0
- * + القرار 81): تركيب مباشر من المخزن (الشاشة لم تُبدَّل بعد — ملف جانبي).
- * يغطي ج1 (المصدر الواحد واشتقاق الشهر) وج3 (الانتقالات القابلة
- * للقياس في jsdom) وأ5 (العنوان وعدده) وأ6 (الصفوف وترتيبها ونهايتها)
- * وج2 (الظهور والعدد) والحذف الكامل لآليات الطيّ القديمة.
+ * OrdersScreen — اختبار تركيب مباشر من المخزن (MICRO-ORDERS-CALENDAR-1.0
+ * + القرار 81): يغطي ج1 (المصدر الواحد واشتقاق الشهر) وج3 (الانتقالات
+ * القابلة للقياس في jsdom) وأ5 (العنوان وعدده) وأ6 (الصفوف وترتيبها
+ * ونهايتها) وج2 (الظهور والعدد) ومانج P-78 (نص التأكيد) — ورحلة
+ * التطبيق الكاملة في orders-day.test.tsx.
  */
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { SimProvider } from '../state/store';
-import { OrdersScreenNext } from './owner/OrdersScreenNext';
+import { OrdersScreen } from './owner/OrdersScreen';
 import { useSim, useSimDispatch } from '../state/store';
 
 afterEach(cleanup);
@@ -22,7 +22,7 @@ beforeEach(() => {
 function mount() {
   return render(
     <SimProvider>
-      <OrdersScreenNext />
+      <OrdersScreen />
       <Probe />
     </SimProvider>,
   );
@@ -49,7 +49,7 @@ async function press(el: Element) {
   });
 }
 
-describe('شاشة «الطلبات» الجديدة (القرار 81أ)', () => {
+describe('شاشة «الطلبات» (القرار 81أ) — تركيب مباشر', () => {
   test('ج1/أ2: المصدر الواحد — الشبكة tile واليوم مختار والعنوان يقرأ منه وحده', async () => {
     mount();
     // الشبكة الجديدة tile

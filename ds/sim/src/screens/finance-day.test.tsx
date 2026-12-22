@@ -100,11 +100,13 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     expect(bankTile?.textContent).toContain('473');
   });
 
-  test('ر2.2: تحويل 45 من درج الكاش إلى الحساب من مدخل «حوّل»', async () => {
+  test('ر2.2: تحويل 45 من درج الكاش إلى الحساب من زر «تحويل» في الدرج (81ب)', async () => {
     await ownerFinance();
-    // 0.18.0: مدخل «حوّل» يفتح نموذج التحويل P-66 (من/إلى بالرصيد تحت
-    // كل صندوق وزر تبديل — لا ورقة الحركة العامة).
-    await press(screen.getByText('حوّل'));
+    // القرار 81ب: «حوّل» حُذف من عنوان «فلوسك» — «تحويل» زر في الدرج
+    // وحده (فعل واحد في مكان واحد) ويفتح نموذج التحويل P-66 (من/إلى
+    // بالرصيد تحت كل صندوق وزر تبديل — لا ورقة الحركة العامة).
+    // البلاطة تُفعّل بـonClick الأصلي فالنقرة صريحة.
+    await clickEl(screen.getByRole('button', { name: 'تحويل بين الصناديق' }));
     await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
     expect(document.querySelector('.mds-sheet-title')?.textContent).toBe('تحويل');
     // الافتراضي من النقد (درج الكاش) إلى الحساب — اكتب المبلغ واحفظ.
@@ -119,7 +121,8 @@ describe('جولة المستخدم — المالية تعمل من أولها 
 
   test('الحفظ معطّل بلا مبلغ في نموذج التحويل P-66، والصندوقان نفسهما مرفوضان', async () => {
     await ownerFinance();
-    await press(screen.getByText('حوّل'));
+    // القرار 81ب: مدخل التحويل زر «تحويل» في الدرج.
+    await clickEl(screen.getByRole('button', { name: 'تحويل بين الصناديق' }));
     await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
     const save = document.querySelector('.mds-sheet .mds-action-bar button')!; // §4.1-3: الحفظ في شريط إجراءات الورقة
     expect(save.hasAttribute('disabled')).toBe(true);
