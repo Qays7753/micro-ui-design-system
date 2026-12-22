@@ -438,20 +438,26 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
 
 [data-sim-value-swap='up'] .sim-value-swap__old {
   animation: sim-value-out-up calc(var(--ds-motion-value-out) * var(--ds-motion-scale)) var(--ds-motion-ease-exit);
+  /* غباش الأرقام (فحص المنسق 0.18.0): القديم يبقى مخفياً بعد حركته. */
+  animation-fill-mode: forwards;
 }
 
 [data-sim-value-swap='up'] .sim-value-swap__new {
   animation: sim-value-in-up calc(var(--ds-motion-value-in) * var(--ds-motion-scale)) var(--ds-motion-ease-micro);
   animation-delay: calc(var(--ds-motion-value-overlap) * var(--ds-motion-scale));
+  /* الجديد مخفي خلال تأخير overlap — وإلا ظهر الرقمان معاً من أول إطار. */
+  animation-fill-mode: backwards;
 }
 
 [data-sim-value-swap='down'] .sim-value-swap__old {
   animation: sim-value-out-down calc(var(--ds-motion-value-out) * var(--ds-motion-scale)) var(--ds-motion-ease-exit);
+  animation-fill-mode: forwards;
 }
 
 [data-sim-value-swap='down'] .sim-value-swap__new {
   animation: sim-value-in-down calc(var(--ds-motion-value-in) * var(--ds-motion-scale)) var(--ds-motion-ease-micro);
   animation-delay: calc(var(--ds-motion-value-overlap) * var(--ds-motion-scale));
+  animation-fill-mode: backwards;
 }
 
 [data-sim-value-swap] .sim-value-swap__flash {
@@ -473,7 +479,10 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
   }
 }
 
-/* تقليل الحركة (ح17 المستويات): تلاشٍ متقاطع xs 120 بلا انزياح ولا إضاءة. */
+/* تقليل الحركة (ح17 المستويات): تلاشٍ متقاطع xs 120 بلا انزياح ولا إضاءة
+   — والقديم reverse+forwards: reverse ينهي عند from (opacity 0)
+   وforwards يبقيه مخفياً؛ بلا fill يعود القديم لـ1 بعد التلاشي
+   فيعود الغباش من القناة المخففة نفسها. */
 [data-ds-motion-reduced='true'] [data-sim-value-swap] .sim-value-swap__old,
 [data-ds-motion-reduced='true'] [data-sim-value-swap] .sim-value-swap__new {
   animation: sim-value-fade calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale))
@@ -484,6 +493,7 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
 
 [data-ds-motion-reduced='true'] [data-sim-value-swap] .sim-value-swap__old {
   animation-direction: reverse;
+  animation-fill-mode: forwards;
 }
 
 [data-ds-motion-reduced='true'] [data-sim-value-swap] .sim-value-swap__flash {

@@ -341,12 +341,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mds-ask-panel-suggestions {
+  .mds-ask-panel-suggestions,
+  .mds-ask-suggestion {
     animation: none;
   }
 }
 
-[data-ds-motion-reduced='true'] .mds-ask-panel-suggestions {
+[data-ds-motion-reduced='true'] .mds-ask-panel-suggestions,
+[data-ds-motion-reduced='true'] .mds-ask-suggestion {
   animation: none;
 }
 
