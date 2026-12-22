@@ -177,10 +177,9 @@ export function SimPanel({
               <span>مختبر الحركة</span>
               <span className="sim-panel__row-end">ح01–ح41</span>
             </button>
-            {/* أدواتي-1 (اختبار حتى مدخل «أدواتي» الظاهر): لوحة المطوّر —
-                لا جزء من التجربة — تفتح أداة «التكلفة والسعر» لجولات
-                الأداة 13 واللمس قبل بناء شاشة «أدواتي» (لا مدخل ظاهر
-                قبل أن تعمل الشاشة). */}
+            {/* أدواتي (اختبار حتى مدخل «أدواتي» الظاهر): لوحة المطوّر —
+                لا جزء من التجربة — تفتح الأدوات لجولات الأداة 13 واللمس
+                قبل بناء شاشة «أدواتي» (لا مدخل ظاهر قبل أن تعمل الشاشة). */}
             <button
               type="button"
               className="sim-panel__row"
@@ -192,6 +191,18 @@ export function SimPanel({
             >
               <span>أداة «التكلفة والسعر»</span>
               <span className="sim-panel__row-end">أدواتي 1</span>
+            </button>
+            <button
+              type="button"
+              className="sim-panel__row"
+              data-sim-open-hour-tool=""
+              onClick={() => {
+                dispatch({ type: 'ui/navigate', screen: 'hourTool', kind: 'forward' });
+                onDismiss();
+              }}
+            >
+              <span>أداة «قيمة ساعة عملك»</span>
+              <span className="sim-panel__row-end">أدواتي 2</span>
             </button>
             {/* عيب جولة التصليح 9: جملة أداة قياس الميكروفون انتقلت من
                 ورقة «اسأل» (خطاب مستخدم) إلى هنا — لوحة المطوّر مكانها

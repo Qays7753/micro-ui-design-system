@@ -1,0 +1,58 @@
+/* tools/tools.css — القالب المشترك للأدوات 2-5 و«أدواتي» (MICRO-TOOLS-1.0
+ * §2/§3): الحقول على الأرضية بلا سطح حولها (3.1)، والمسافات من سلّم
+ * الرموز وحده (ف1/ف19: لا شريط تمرير مرئي ولا تمرير أفقي). */
+
+.sim-tool {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-20);
+}
+
+/* المسافة بين الحقل والمساعدة 4 وبين الحقول 20 (3.1) — داخل المكوّنات:
+   label-to-field 8 من المكتبة، وcaption تتبع الحقل — فالسلم يكفي هنا. */
+.sim-tool__result {
+  margin-block-start: var(--mds-space-32); /* section-to-section 32 (3.3) */
+}
+
+.sim-tool__result:focus {
+  outline: none;
+}
+
+/* إعلال قارئ الشاشة — مسموع لا مرئي. */
+.sim-tool__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* السطر الأول في الأداة 5 (4.4): caption بلون ثانوي. */
+.sim-tool__hint-line {
+  margin: 0;
+  color: var(--mds-color-text-secondary);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+}
+
+/* جملة «خطوتك التالية» (4.4): type.title-card داخل سطح واحد. */
+.sim-tool__step {
+  margin: 0;
+  font-family: var(--mds-type-title-card-font);
+  font-size: var(--mds-type-title-card-size);
+  line-height: var(--mds-type-title-card-line);
+  color: var(--mds-color-text-primary);
+}
+
+/* خيارات حساب النصيب (4.3): الراديو في سطح قصير كطريقة التكلفة. */
+.sim-tool__basis {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+}
+
+.sim-tool__restart {
+  align-self: flex-start;
+}

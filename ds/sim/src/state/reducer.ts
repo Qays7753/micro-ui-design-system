@@ -1173,11 +1173,12 @@ export function reducer(state: SimState, action: SimAction): SimState {
     case 'project/quickCreate':
       return deliveryReducer(state, action);
 
-    default:
+    default: {
       // S-سوق (مواصفة السوق): كل أفعال السوق في مخفّضها الخاص؛ وما تبقى
       // (أفعال التوصيل غير المذكورة أعلاه مثل delivery/projectLocation)
       // يبقى كما كان — لا فعل.
       return action.type.startsWith('market/') ? marketReducer(state, action as Parameters<typeof marketReducer>[1]) : action.type.startsWith('pricing/') ? pricingReducer(state, action as Parameters<typeof pricingReducer>[1]) : state;
+    }
   }
 }
 

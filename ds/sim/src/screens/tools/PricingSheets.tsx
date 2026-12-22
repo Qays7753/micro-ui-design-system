@@ -19,6 +19,7 @@ import {
   StatusBadge,
   Surface,
   TextField,
+  normalizeAmount,
 } from '@micro/ds';
 import { moneyText } from '../parts';
 import {
@@ -36,6 +37,12 @@ import {
 const m = (fils: number) => moneyText(fils);
 const filsOf = (raw: string): number | null => (raw === '' ? null : Math.round(Number(raw) * 1000));
 const dinarsOf = (fils: number | null): string => (fils != null ? String(fils / 1000) : '');
+/** التطبيع في TextField الرقمية كما يفعل AmountField (3.1): «٧٫٥» تصير
+ * «7.5» — دالة المكتبة نفسها. */
+const numericOf = (raw: string): number | null => {
+  const n = normalizeAmount(raw);
+  return n === '' ? null : Number(n);
+};
 
 /* ── 5.3: طريقة التكلفة ─────────────────────────────────────────── */
 
@@ -102,12 +109,15 @@ export function ComponentList({ product, onEdit, onAdd }: {
   );
 }
 
-/** ورقة المكوّن (5.3): إضافة وتعديل — وأربعة مكونات بفتح واحد. */
-export function ComponentSheet({ open, initial, onApply, onClose }: {
+/** ورقة المكوّن (5.3): إضافة وتعديل — وأربعة مكونات بفتح واحد
+ *  («أضف مكوّناً آخر» يضيف الحالي ويفرّغ الحقول والورقة مفتوحة). */
+export function ComponentSheet({ open, initial, onApply, onAddAnother, onClose }: {
   open: boolean;
   initial: PricingComponent | null;
   /** null = احذف المكوّن (عند التعديل وحده). */
   onApply: (c: PricingComponent | null) => void;
+  /** أضف مكوّناً آخر (5.3-6): يضيف الحالي ويفرّغ — والورقة تبقى مفتوحة. */
+  onAddAnother?: (c: PricingComponent) => void;
   onClose: () => void;
 }) {
   const [name, setName] = useState(initial?.name ?? '');
@@ -115,28 +125,32 @@ export function ComponentSheet({ open, initial, onApply, onClose }: {
   const [unit, setUnit] = useState(initial?.unit ?? '');
   const [cost, setCost] = useState(dinarsOf(initial?.unitCost ?? null));
   if (!open) return null;
+  // الكمية تطبّع «٧٫٥» إلى «7.5» كما يفعل AmountField (3.1).
+  const setQtyNormalized = (raw: string) => setQty(normalizeAmount(raw));
   const sum = qty !== '' && cost !== '' ? Math.round(Number(qty) * Number(cost) * 1000) : null;
+  const build = (): PricingComponent => ({
+    id: initial?.id ?? `c-${new Date().getTime()}`,
+    name,
+    qty: qty === '' ? null : Number(qty),
+    unit,
+    unitCost: filsOf(cost),
+  });
   const save = () => {
-    onApply({
-      id: initial?.id ?? `c-${new Date().getTime()}`,
-      name,
-      qty: qty === '' ? null : Number(qty),
-      unit,
-      unitCost: filsOf(cost),
-    });
+    onApply(build());
   };
   return (
     <Sheet label={initial ? 'عدّل المكوّن' : 'أضف مكوّناً'} variant="form" onDismiss={onClose}>
       <div className="sim-sheet__body">
         <TextField label="الاسم" value={name} onChange={setName} />
-        <TextField label="الكمية للوحدة الواحدة" dir="ltr" inputMode="decimal" value={qty} onChange={setQty} />
+        <TextField label="الكمية للوحدة الواحدة" dir="ltr" inputMode="decimal" value={qty} onChange={setQtyNormalized} />
         <TextField label="وحدة القياس" optional dir="rtl" placeholder="قطعة، كغ، متر" value={unit} onChange={setUnit} />
         <AmountField label="تكلفة الواحدة" allowZero value={cost} onChange={setCost} />
         {initial ? (
           <Button variant="text" className="sim-pricing__danger" onPress={() => onApply(null)}>احذف المكوّن</Button>
         ) : (
-          /* فتح واحد للورقة يضيف أربعة مكونات: يضيف الحالي ويفرّغ وهي مفتوحة. */
-          <Button variant="text" onPress={() => { save(); setName(''); setQty(''); setUnit(''); setCost(''); }}>أضف مكوّناً آخر</Button>
+          /* فتح واحد للورقة يضيف أربعة مكونات: يضيف الحالي ويفرّغ وهي
+           * مفتوحة — لا يغلقها (معيار 28). */
+          <Button variant="text" onPress={() => { onAddAnother?.(build()); setName(''); setQty(''); setUnit(''); setCost(''); }}>أضف مكوّناً آخر</Button>
         )}
       </div>
       <ActionBar
@@ -184,15 +198,23 @@ export function ProductList({ products, onOpen, onAdd }: {
   );
 }
 
-/** ورقة المنتج (5.4): الحقول نفسها ثم حفظ. */
-export function ProductEditor({ mode, editId, draft, onApply, onClose }: {
+/** ورقة المنتج (5.4): البنود 1–7 من 5.1 كما هي — ومنها طريقة التكلفة
+ *  ومكوناتها. صف «وقت العمل» لا يدخلها بقرار المالك (البند 11): يبقى في
+ *  «عند الحاجة» مرة واحدة للحساب كله. وفي التعديل: «انسخ وعدّل» ثم
+ *  «احذف المنتج» بلون المشكلة (الحذف بتوست وتراجع من الشاشة). */
+export function ProductEditor({ mode, editId, draft, onApply, onCopy, onDelete, onClose }: {
   mode: null | 'new' | 'copy';
   editId: string | null;
   draft: PricingInput;
   onApply: (products: PricingProduct[]) => void;
+  /** يضيف نسخة معبّأة ويبقي الورقة مفتوحة عليها (5.4 «انسخ وعدّل»). */
+  onCopy: (copy: PricingProduct) => void;
+  /** حذف من هذا المنتج (5.4): توست «حُذف المنتج.» و«تراجع» من الشاشة. */
+  onDelete: (id: string) => void;
   onClose: () => void;
 }) {
-  const base = editId && editId !== 'new' && editId !== 'more' && !editId.startsWith('c:')
+  const closed = editId === 'more' || editId === 'confirmDelete' || (editId != null && editId.startsWith('c:'));
+  const base = editId && !closed && editId !== 'new'
     ? draft.products.find((p) => p.id === editId)
     : null;
   const source = mode === 'copy' ? draft.products[0] : base;
@@ -200,26 +222,35 @@ export function ProductEditor({ mode, editId, draft, onApply, onClose }: {
     source ?? { id: 'p-new', name: '', kind: 'product', qty: 1,
       costMethod: 'direct', directCost: null, totalCost: null, components: [], price: null },
   );
+  // طريقة التكلفة والمكونات داخل الورقة (5.4) — ورقتان كحد أقصى (F12).
+  const [methodOpen, setMethodOpen] = useState(false);
+  const [componentEdit, setComponentEdit] = useState<string | null>(null);
   // المعرف عند الإضافة يولد عند الضغط (بلا دالة غير نقية في الرسم).
   const persistId = () => (p.id === 'p-new' ? `p-${Date.now()}` : p.id);
-  if ((mode == null && editId == null) || (editId && (editId === 'more' || editId.startsWith('c:')))) {
-    // ورقة المكوّن تُفتح فوق ورقة المنتج (F12) — تُدار من PricingScreen.
-    if (editId && editId.startsWith('c:')) return null;
-    if (editId === 'more') return null;
-    if (mode == null && editId == null) return null;
-  }
-  const open = mode != null || (editId != null && !editId.startsWith('c:') && editId !== 'more' && editId !== 'new');
+  if (mode == null && editId == null) return null;
+  if (closed) return null;
+  const open = mode != null || base != null;
   if (!open) return null;
   const u = unitCostOf(p);
+  const costLabel = p.costMethod === 'direct' ? 'تكلفة الوحدة' : 'تكلفة الكمية كاملة';
   return (
     <Sheet label={base || mode === 'copy' ? 'عدّل المنتج' : p.kind === 'service' ? 'أضف خدمة' : 'أضف منتجاً'} variant="form" onDismiss={onClose}>
       <div className="sim-sheet__body">
-        <AmountField
-          label={p.costMethod === 'direct' ? 'تكلفة الوحدة' : p.costMethod === 'total' ? 'تكلفة الكمية كاملة' : 'تكلفة الوحدة'}
-          value={dinarsOf(p.costMethod === 'direct' ? p.directCost : p.totalCost)}
-          onChange={(v) => setP({ ...p, directCost: p.costMethod === 'direct' ? filsOf(v) : p.directCost, totalCost: p.costMethod === 'total' ? filsOf(v) : p.totalCost })}
-          caption={p.costMethod === 'total' && p.totalCost != null && u.unitCost != null ? `للوحدة ${m(u.unitCost)} د.` : undefined}
-        />
+        {p.costMethod === 'components' ? (
+          <ComponentList
+            product={p}
+            onEdit={(id) => setComponentEdit(`c:${id}`)}
+            onAdd={() => setComponentEdit('c:new')}
+          />
+        ) : (
+          <AmountField
+            label={costLabel}
+            value={dinarsOf(p.costMethod === 'direct' ? p.directCost : p.totalCost)}
+            onChange={(v) => setP({ ...p, directCost: p.costMethod === 'direct' ? filsOf(v) : p.directCost, totalCost: p.costMethod === 'total' ? filsOf(v) : p.totalCost })}
+            caption={p.costMethod === 'total' && p.totalCost != null && u.unitCost != null ? `للوحدة ${m(u.unitCost)} د.` : undefined}
+          />
+        )}
+        <Button variant="text" mode="canvas" onPress={() => setMethodOpen(true)}>طريقة أخرى للتكلفة</Button>
         <AmountField label="سعر بيع الوحدة" value={dinarsOf(p.price)} onChange={(v) => setP({ ...p, price: filsOf(v) })} />
         <QuantityRow value={p.qty} onChange={(q) => setP({ ...p, qty: q })} />
         <TextField label="الاسم" optional dir="auto" value={p.name} onChange={(v) => setP({ ...p, name: v })} />
@@ -229,6 +260,12 @@ export function ProductEditor({ mode, editId, draft, onApply, onClose }: {
           value={p.kind}
           onChange={(v) => setP({ ...p, kind: v as 'product' | 'service' })}
         />
+        {base ? (
+          <>
+            <Button variant="text" onPress={() => onCopy({ ...p, id: `p-${Date.now()}` })}>انسخ وعدّل</Button>
+            <Button variant="text" className="sim-pricing__danger" onPress={() => onDelete(base.id)}>احذف المنتج</Button>
+          </>
+        ) : null}
       </div>
       <ActionBar
         label={base ? 'احفظ المنتج' : 'أضف المنتج'}
@@ -240,6 +277,29 @@ export function ProductEditor({ mode, editId, draft, onApply, onClose }: {
           </div>
         ) : undefined}
       />
+      <CostMethodSheet
+        open={methodOpen}
+        method={p.costMethod}
+        onApply={(method) => { setP({ ...p, costMethod: method }); setMethodOpen(false); }}
+        onClose={() => setMethodOpen(false)}
+      />
+      {componentEdit != null ? (
+        <ComponentSheet
+          open
+          initial={componentEdit === 'c:new' ? null : p.components.find((x) => x.id === componentEdit!.slice(2)) ?? null}
+          onAddAnother={(c) => setP({ ...p, components: [...p.components, c] })}
+          onApply={(c) => {
+            if (c == null) {
+              setP({ ...p, components: p.components.filter((x) => x.id !== componentEdit!.slice(2)) });
+            } else {
+              const exists = p.components.some((x) => x.id === c.id);
+              setP({ ...p, components: exists ? p.components.map((x) => (x.id === c.id ? c : x)) : [...p.components, c] });
+            }
+            setComponentEdit(null);
+          }}
+          onClose={() => setComponentEdit(null)}
+        />
+      ) : null}
     </Sheet>
   );
 }
@@ -281,7 +341,7 @@ export function DemandSheet({ kind, draft, onWork, onExtras, onApply, onClose }:
           <>
             {/* قرار المالك (البند 11): «دقائق العمل للكمية كلها» — مرة
                 واحدة للحساب كله، والصف يبقى في «عند الحاجة». */}
-            <TextField label="دقائق العمل للكمية كلها" dir="ltr" inputMode="numeric" value={draft.workTime.minutes != null ? String(draft.workTime.minutes) : ''} onChange={(v) => onWork({ minutes: v === '' ? null : Number(v) })} />
+            <TextField label="دقائق العمل للكمية كلها" dir="ltr" inputMode="numeric" value={draft.workTime.minutes != null ? String(draft.workTime.minutes) : ''} onChange={(v) => onWork({ minutes: numericOf(v) })} />
             <AmountField label="أجر الساعة" allowZero value={dinarsOf(draft.workTime.hourlyRate)} onChange={(v) => onWork({ hourlyRate: filsOf(v) })} />
             <ChoiceGrid
               label="الرقم"
@@ -360,7 +420,7 @@ function ExperimentEditor({ extras, onExtras }: {
         <AmountField label="مبلغ الخصم" allowZero value={dinarsOf(exp.discountValue)} onChange={(v) => patch({ discountValue: filsOf(v) })} />
       ) : null}
       {exp.discountKind === 'percent' ? (
-        <TextField label="نسبة الخصم (%)" dir="ltr" inputMode="decimal" value={exp.discountValue != null ? String(exp.discountValue) : ''} onChange={(v) => patch({ discountValue: v === '' ? null : Number(v) })} />
+        <TextField label="نسبة الخصم (%)" dir="ltr" inputMode="decimal" value={exp.discountValue != null ? String(exp.discountValue) : ''} onChange={(v) => patch({ discountValue: numericOf(v) })} />
       ) : null}
       <p className="sim-pricing__field-label">العمولة</p>
       <ChoiceGrid
@@ -374,7 +434,7 @@ function ExperimentEditor({ extras, onExtras }: {
       ) : null}
       {exp.commissionKind === 'percent' ? (
         <>
-          <TextField label="نسبة العمولة (%)" dir="ltr" inputMode="decimal" value={exp.commissionValue != null ? String(exp.commissionValue) : ''} onChange={(v) => patch({ commissionValue: v === '' ? null : Number(v) })} />
+          <TextField label="نسبة العمولة (%)" dir="ltr" inputMode="decimal" value={exp.commissionValue != null ? String(exp.commissionValue) : ''} onChange={(v) => patch({ commissionValue: numericOf(v) })} />
           <Radio
             label="أساس النسبة"
             items={[
@@ -403,6 +463,8 @@ export function PriceHelpSheet({ open, unitCost, onClose, onUse }: {
   const [error, setError] = useState<string | null>(null);
   // بلا تكلفة مكتملة: لا تُفتح (5.6) — تُدار عند الفتح في الشاشة.
   if (!open || unitCost == null) return null;
+  // التطبيع «٧٫٥» → «7.5» في حقل الهامش والزيادة (3.1).
+  const setValueNormalized = (raw: string) => setValue(normalizeAmount(raw));
   const suggested = method != null
     ? suggestSellingPrice(unitCost, method, value === '' ? null : Number(value))
     : null;
@@ -432,8 +494,8 @@ export function PriceHelpSheet({ open, unitCost, onClose, onUse }: {
           onChange={(v) => { setMethod(v as 'amount' | 'margin' | 'markup'); setError(null); }}
         />
         {method === 'amount' ? <AmountField label="المبلغ" allowZero value={value} onChange={setValue} caption={error ?? undefined} state={error ? 'error' : undefined} /> : null}
-        {method === 'margin' ? <TextField label="الهامش (%)" dir="ltr" inputMode="decimal" value={value} onChange={setValue} caption={error ?? undefined} state={error ? 'error' : undefined} /> : null}
-        {method === 'markup' ? <TextField label="الزيادة (%)" dir="ltr" inputMode="decimal" value={value} onChange={setValue} caption={error ?? undefined} state={error ? 'error' : undefined} /> : null}
+        {method === 'margin' ? <TextField label="الهامش (%)" dir="ltr" inputMode="decimal" value={value} onChange={setValueNormalized} caption={error ?? undefined} state={error ? 'error' : undefined} /> : null}
+        {method === 'markup' ? <TextField label="الزيادة (%)" dir="ltr" inputMode="decimal" value={value} onChange={setValueNormalized} caption={error ?? undefined} state={error ? 'error' : undefined} /> : null}
       </div>
       <ActionBar
         label="استخدم هذا السعر"
