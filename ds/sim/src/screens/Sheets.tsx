@@ -85,7 +85,7 @@ import { ObjectionDecisionSheet } from './reviewer/AdminScreens';
 import { AdminAlertSheet, DriverInvitesSheet } from './reviewer/AdminTasks';
 import { liveDriver } from '../delivery/parts';
 import { CollectPayForm, ExpenseForm, OwnerMoneyForm, TransferForm, parseFormSheetId } from './owner/forms';
-import { ReconSheet, ReconSaleMiniForm } from './owner/ReconSheet';
+import { ReconSheet } from './owner/ReconSheet';
 import { dateDisplay, minutesToClock, displayToIso, isoToDisplay, time12, filsToMoneyString } from '../format';
 
 /** The sheet's own body rhythm. م2-أ: كان هذا الغلاف يقيس ارتفاع آخر
@@ -1524,11 +1524,18 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
   // ── المطابقة P-50–P-53 (0.18.0): التدفق كله في ReconSheet، ومداخله
   //    كلها (تذكير المطابقة، وتنبيه الرصيد السالب، والصناديق) تفتحه. ──
   if (sheet === 'recon') return <ReconSheet onDismiss={close} />;
-  // سؤال «هل بعت شيئاً لم تسجّله؟» — النموذج المصغّر المؤقت (وصف ومبلغ)
-  // حتى يصل P-60 من الوكيل الثاني.
+  // سؤال «هل بعت شيئاً لم تسجّله؟» — P-60 بوضع المطابقة (G-21):
+  // التاريخ مقفل على اليوم، والزر الوحيد «حفظ وتم التسليم»،
+  // والتحصيل «المبلغ كاملاً» على صندوق الفرق. حلّ محل النموذج
+  // المصغّر المؤقت (البند 171/القرار 80).
   if (sheet.startsWith('recon:sale:')) {
     const [, , fund, amount] = sheet.split(':');
-    return <ReconSaleMiniForm onDismiss={close} fund={fund as FundId} amount={Number.parseInt(amount ?? '0', 10)} />;
+    return (
+      <SaleOrderForm
+        onDone={close}
+        recon={{ fund: fund as FundId, amount: Number.parseInt(amount, 10) }}
+      />
+    );
   }
   // ── نماذج العمليات الأربعة (P-63/P-64/P-65/P-66 — 0.18.0): معرّف
   //    form:<اسم>[:recon:…] يفكّه parseFormSheetId، وورقة الحركة العامة
