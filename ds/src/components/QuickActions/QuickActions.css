@@ -214,6 +214,76 @@ a.mds-quick-actions-tile {
   height: var(--mds-size-category-icon);
 }
 
+/* ── القرار 81ب (22/12/2026): درج الأزرار السريعة (MICRO-FINANCE-UI-1.1 §2.3) ──
+   صف أفقي بثمانية أزرار: أول أربعة كاملة وظهور scroll-peek-min
+   من الخامس — طرفه الظاهر هو الإشارة إلى الحركة (لا سهم ولا
+   نقاط ولا تدرّج ولا شريط تمرير). الصف بعرض الجهاز نزيفاً كصف الرقائق، وأول زر على
+   هامش المحتوى 16، والقف على أول زر (proximity) بمحاذية على كلة
+   الحافتين. السحب الأفقي يمرّل الدرج وحده (overscroll-x contain)، والعمودي يسلّم
+   للصفحة (touch-action: pan-y — لا قفل تمرير تحت الإصبع). container-type يجعل
+   الصف حاوي استعلام فيميا عرض الزر يُحسب من رموز التخطيط وحدها. */
+.mds-quick-actions-drawer-scroller {
+  margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
+  padding-inline-start: var(--mds-layout-screen-margin-phone);
+  overflow-x: auto;
+  overflow-y: hidden;
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--mds-layout-screen-margin-phone);
+  touch-action: pan-y;
+  container-type: inline-size;
+}
+
+/* iOS Safari ignores scrollbar-width — the WebKit rule hides it too. */
+.mds-quick-actions-drawer-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.mds-quick-actions-drawer-track {
+  display: flex;
+  gap: var(--mds-layout-chip-gap);
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* زر الدرج: العرض يُحسب من الرموز — (عرض الصف − هامش
+   البداية 16 بالحشوة الموجودة أصلاً — أربع فجوات
+   chip-gap − إطالة الخامس scroll-peek-min) ÷ 4: أربعة كاملة و24
+   من الخامس على كل مقاس (62 على 320 و72 على 360). cqw يقيس
+   مربع محتوى الحاوي (بعد حشوة 16) وهو عرض الجهاز نقص
+   الهامش — فالهامش يُطرح مرة واحدة. الارتفاع حد أدنى
+   size.quick-drawer (64) ويقاس 68 بالخط المعتاد؛ الحشوة العمودية 8؛ الأيقونة 24 ثم
+   فجوة 4 ثم تسمية سطر واحد كلمة واحدة. التمييز والعضط والعطل من
+   قواعد البلاطة المشتركة دون تعديل. */
+.mds-quick-actions-drawer .mds-quick-actions-tile {
+  flex: none;
+  scroll-snap-align: start;
+  width: calc(
+    (100cqw - 4 * var(--mds-layout-chip-gap) - var(--mds-layout-scroll-peek-min)) / 4
+  );
+  min-height: var(--mds-size-quick-drawer);
+  padding-block: var(--mds-space-8);
+  justify-content: center;
+  gap: var(--mds-space-4);
+}
+
+/* التسمية سطر واحد كلمة واحدة: بخط 200% يعرض الزر بقدر
+   تسميته ويظهر منها ما يتسع — لا قصًا (لا «…»)
+   ولا سطر ثانياً (§2.3) — الدرج وحده؛ شبكة العمليات تحتفظ
+   بميزانية السطرين. */
+.mds-quick-actions-drawer .mds-quick-actions-tile-label {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: clip;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+}
+
 /* The operations grid (rows=1) keeps its plain icon — the circle is
    the CATEGORIES' own mark, never the operations'. */
 

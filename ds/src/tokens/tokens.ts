@@ -361,6 +361,7 @@ export const tokens = {
     "overlay-button": 32,
     "quick-action": 80,
     "quick-action-min": "4.5em",
+    "quick-drawer": 64,
     "field": 56,
     "amount-field": 72,
     "search": 52,
