@@ -75,6 +75,7 @@ import type { MovementInput, OrderInput, DeliveryInput, SimState } from '../stat
 import { LaterMark, moneyText, simPhotoDataUrl, todayNeedsYouList } from './parts';
 import { PanelLaterSheet, PanelPhotoSheet } from './AccountPanel';
 import { SaveButton } from '../motion/saveButton';
+import { ShortfallChoice } from './owner/forms/ShortfallChoice';
 import { useExpandInPlace } from '../motion/expandInPlace';
 import { minutesSinceOpen } from '../clock';
 import { AskScreen } from '../ask/AskScreen';
@@ -739,6 +740,21 @@ export function PaymentSheet({ debtId, onDismiss }: { debtId: string; onDismiss:
           onChange={(v) => setForm((f) => ({ ...f, fund: v as FundId }))}
         />
         <SaveState saveState="draft" />
+        {/* القرار 80ب — P-71: التحصيل الأقل من المتبقي يسأل
+            «يبقى مستحقاً» أو «لن يُحصَّل» (يستدعي الثالث هذا المكوّن
+            نفسه من P-63). المكوّن ظاهر حين التحصيل دون المتبقي،
+            و«لن يُحصَّل» يشطب الباقي (Q17). */}
+        {complete && amount > 0 && amount < debt.remaining ? (
+          <ShortfallChoice
+            remaining={debt.remaining - amount}
+            onChoose={(choice) => {
+              dispatch({ type: 'debt/pay', debtId: debt.id, amount, fund: form.fund! });
+              if (choice === 'writeoff') {
+                dispatch({ type: 'debt/writeoff', debtId: debt.id, amount: debt.remaining - amount });
+              }
+            }}
+          />
+        ) : null}
         <SaveButton
           label="تحصيل"
           disabled={!complete}

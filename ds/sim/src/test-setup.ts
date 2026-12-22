@@ -14,6 +14,9 @@
  */
 import { afterEach } from 'vitest';
 import { cleanup } from '@testing-library/react';
+// نصوص المكتبة المستبدَلة من المضيف (3ج.1) — الاختبارات ترى ما يراه
+// التطبيق عند إقلاعه: main.tsx يستورد hostTexts نفسه قبل أول رسم.
+import './hostTexts';
 
 afterEach(() => {
   cleanup();
