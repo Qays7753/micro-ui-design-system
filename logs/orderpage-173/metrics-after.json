@@ -1,0 +1,1986 @@
+{
+ "chromium": {
+  "360": {
+   "scheduled": {
+    "sections": [
+     {
+      "t": "الدفع",
+      "l": 20,
+      "t0": 278.4
+     },
+     {
+      "t": "التواريخ",
+      "l": 20,
+      "t0": 414.4
+     },
+     {
+      "t": "البنود",
+      "l": 20,
+      "t0": 658.4
+     },
+     {
+      "t": "ملاحظة",
+      "l": 20,
+      "t0": 846.4
+     }
+    ],
+    "rows": [
+     {
+      "t": "تاريخ التسليم المخطط27/11/",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسجيل27/11/2026",
+      "l": 37
+     },
+     {
+      "t": "جلسة قياس — 1 جلسة10.000د1",
+      "l": 37
+     },
+     {
+      "t": "جلسة قياس",
+      "l": 37
+     }
+    ],
+    "gaps": [
+     {
+      "from": "الدفع",
+      "to": "التواريخ",
+      "gap": 32
+     },
+     {
+      "from": "التواريخ",
+      "to": "البنود",
+      "gap": 32
+     },
+     {
+      "from": "البنود",
+      "to": "ملاحظة",
+      "gap": 32
+     }
+    ],
+    "edgeTitle": 20,
+    "edgeRow": 37,
+    "edgeSurface": 20,
+    "edgeSurfaceEnd": 340,
+    "edgeTitleEnd": 340,
+    "progEdge": 37,
+    "trackerCount": 1,
+    "trackerInMenu": 0,
+    "menuBtnTop": 210.4,
+    "closeTop": 79.4,
+    "actionBarBottom": 780,
+    "tightPairs": [],
+    "customerRowInBody": false,
+    "priceSection": false,
+    "profitSection": false,
+    "shot": "logs/orderpage-173/after-chromium-360-scheduled.png"
+   },
+   "overdue": {
+    "sections": [
+     {
+      "t": "الدفع",
+      "l": 20,
+      "t0": 278.4
+     },
+     {
+      "t": "التواريخ",
+      "l": 20,
+      "t0": 470.4
+     },
+     {
+      "t": "البنود",
+      "l": 20,
+      "t0": 714.4
+     },
+     {
+      "t": "ملاحظة",
+      "l": 20,
+      "t0": 902.4
+     }
+    ],
+    "rows": [
+     {
+      "t": "الربح المتوقع+80.000دداخل ",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسليم المخطط28/11/",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسجيل27/11/2026",
+      "l": 37
+     },
+     {
+      "t": "فستان خطوبة — 1 قطعة120.00",
+      "l": 37
+     },
+     {
+      "t": "فستان خطوبة مقاس 38",
+      "l": 37
+     }
+    ],
+    "gaps": [
+     {
+      "from": "الدفع",
+      "to": "التواريخ",
+      "gap": 32
+     },
+     {
+      "from": "التواريخ",
+      "to": "البنود",
+      "gap": 32
+     },
+     {
+      "from": "البنود",
+      "to": "ملاحظة",
+      "gap": 32
+     }
+    ],
+    "edgeTitle": 20,
+    "edgeRow": 37,
+    "edgeSurface": 20,
+    "edgeSurfaceEnd": 340,
+    "edgeTitleEnd": 340,
+    "progEdge": 37,
+    "trackerCount": 1,
+    "trackerInMenu": 0,
+    "menuBtnTop": 210.4,
+    "closeTop": 79.4,
+    "actionBarBottom": 780,
+    "tightPairs": [],
+    "customerRowInBody": false,
+    "priceSection": false,
+    "profitSection": false,
+    "shot": "logs/orderpage-173/after-chromium-360-overdue.png"
+   },
+   "deliveredUnpaid": {
+    "sections": [
+     {
+      "t": "الدفع",
+      "l": 20,
+      "t0": 278.4
+     },
+     {
+      "t": "التواريخ",
+      "l": 20,
+      "t0": 470.4
+     },
+     {
+      "t": "البنود",
+      "l": 20,
+      "t0": 714.4
+     },
+     {
+      "t": "ملاحظة",
+      "l": 20,
+      "t0": 902.4
+     },
+     {
+      "t": "السجل المالي",
+      "l": 20,
+      "t0": 1062.4
+     }
+    ],
+    "rows": [
+     {
+      "t": "مستحق للعميل+45.000دداخل 4",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسليم المخطط20/11/",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسجيل25/11/2026",
+      "l": 37
+     },
+     {
+      "t": "عباءة مطرزة — 1 قطعة80.000",
+      "l": 37
+     },
+     {
+      "t": "عباءة مطرزة — خيط ذهبي",
+      "l": 37
+     },
+     {
+      "t": "تحصيل · 25/11/2026درج الكا",
+      "l": 37
+     }
+    ],
+    "gaps": [
+     {
+      "from": "الدفع",
+      "to": "التواريخ",
+      "gap": 32
+     },
+     {
+      "from": "التواريخ",
+      "to": "البنود",
+      "gap": 32
+     },
+     {
+      "from": "البنود",
+      "to": "ملاحظة",
+      "gap": 32
+     },
+     {
+      "from": "ملاحظة",
+      "to": "السجل المالي",
+      "gap": 32
+     }
+    ],
+    "edgeTitle": 20,
+    "edgeRow": 37,
+    "edgeSurface": 20,
+    "edgeSurfaceEnd": 340,
+    "edgeTitleEnd": 340,
+    "progEdge": 37,
+    "trackerCount": 1,
+    "trackerInMenu": 0,
+    "menuBtnTop": 210.4,
+    "closeTop": 79.4,
+    "actionBarBottom": 780,
+    "tightPairs": [],
+    "customerRowInBody": false,
+    "priceSection": false,
+    "profitSection": false,
+    "shot": "logs/orderpage-173/after-chromium-360-deliveredUnpaid.png"
+   },
+   "cancelled": {
+    "openError": true
+   },
+   "completed": {
+    "sections": [
+     {
+      "t": "الدفع",
+      "l": 20,
+      "t0": 278.4
+     },
+     {
+      "t": "التواريخ",
+      "l": 20,
+      "t0": 414.4
+     },
+     {
+      "t": "البنود",
+      "l": 20,
+      "t0": 714.4
+     },
+     {
+      "t": "ملاحظة",
+      "l": 20,
+      "t0": 902.4
+     },
+     {
+      "t": "السجل المالي",
+      "l": 20,
+      "t0": 1062.4
+     }
+    ],
+    "rows": [
+     {
+      "t": "تاريخ التسليم المخطط14/11/",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسليم الفعلي14/11/",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسجيل14/11/2026",
+      "l": 37
+     },
+     {
+      "t": "طقم عرس — 7 قطع — 1 طقم450",
+      "l": 37
+     },
+     {
+      "t": "طقم عرس كامل — 7 قطع",
+      "l": 37
+     },
+     {
+      "t": "تسليم · 14/11/2026الحساب+4",
+      "l": 37
+     }
+    ],
+    "gaps": [
+     {
+      "from": "الدفع",
+      "to": "التواريخ",
+      "gap": 32
+     },
+     {
+      "from": "التواريخ",
+      "to": "البنود",
+      "gap": 32
+     },
+     {
+      "from": "البنود",
+      "to": "ملاحظة",
+      "gap": 32
+     },
+     {
+      "from": "ملاحظة",
+      "to": "السجل المالي",
+      "gap": 32
+     }
+    ],
+    "edgeTitle": 20,
+    "edgeRow": 37,
+    "edgeSurface": 20,
+    "edgeSurfaceEnd": 340,
+    "edgeTitleEnd": 340,
+    "progEdge": 37,
+    "trackerCount": 1,
+    "trackerInMenu": 0,
+    "menuBtnTop": 210.4,
+    "closeTop": 79.4,
+    "actionBarBottom": 780,
+    "tightPairs": [],
+    "customerRowInBody": false,
+    "priceSection": false,
+    "profitSection": false,
+    "shot": "logs/orderpage-173/after-chromium-360-completed.png"
+   }
+  },
+  "320": {
+   "scheduled": {
+    "sections": [
+     {
+      "t": "الدفع",
+      "l": 20,
+      "t0": 278.4
+     },
+     {
+      "t": "التواريخ",
+      "l": 20,
+      "t0": 414.4
+     },
+     {
+      "t": "البنود",
+      "l": 20,
+      "t0": 658.4
+     },
+     {
+      "t": "ملاحظة",
+      "l": 20,
+      "t0": 846.4
+     }
+    ],
+    "rows": [
+     {
+      "t": "تاريخ التسليم المخطط27/11/",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسجيل27/11/2026",
+      "l": 37
+     },
+     {
+      "t": "جلسة قياس — 1 جلسة10.000د1",
+      "l": 37
+     },
+     {
+      "t": "جلسة قياس",
+      "l": 37
+     }
+    ],
+    "gaps": [
+     {
+      "from": "الدفع",
+      "to": "التواريخ",
+      "gap": 32
+     },
+     {
+      "from": "التواريخ",
+      "to": "البنود",
+      "gap": 32
+     },
+     {
+      "from": "البنود",
+      "to": "ملاحظة",
+      "gap": 32
+     }
+    ],
+    "edgeTitle": 20,
+    "edgeRow": 37,
+    "edgeSurface": 20,
+    "edgeSurfaceEnd": 300,
+    "edgeTitleEnd": 300,
+    "progEdge": 37,
+    "trackerCount": 1,
+    "trackerInMenu": 0,
+    "menuBtnTop": 210.4,
+    "closeTop": 79.4,
+    "actionBarBottom": 780,
+    "tightPairs": [],
+    "customerRowInBody": false,
+    "priceSection": false,
+    "profitSection": false,
+    "shot": "logs/orderpage-173/after-chromium-320-scheduled.png"
+   },
+   "overdue": {
+    "sections": [
+     {
+      "t": "الدفع",
+      "l": 20,
+      "t0": 278.4
+     },
+     {
+      "t": "التواريخ",
+      "l": 20,
+      "t0": 470.4
+     },
+     {
+      "t": "البنود",
+      "l": 20,
+      "t0": 714.4
+     },
+     {
+      "t": "ملاحظة",
+      "l": 20,
+      "t0": 902.4
+     }
+    ],
+    "rows": [
+     {
+      "t": "الربح المتوقع+80.000دداخل ",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسليم المخطط28/11/",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسجيل27/11/2026",
+      "l": 37
+     },
+     {
+      "t": "فستان خطوبة — 1 قطعة120.00",
+      "l": 37
+     },
+     {
+      "t": "فستان خطوبة مقاس 38",
+      "l": 37
+     }
+    ],
+    "gaps": [
+     {
+      "from": "الدفع",
+      "to": "التواريخ",
+      "gap": 32
+     },
+     {
+      "from": "التواريخ",
+      "to": "البنود",
+      "gap": 32
+     },
+     {
+      "from": "البنود",
+      "to": "ملاحظة",
+      "gap": 32
+     }
+    ],
+    "edgeTitle": 20,
+    "edgeRow": 37,
+    "edgeSurface": 20,
+    "edgeSurfaceEnd": 300,
+    "edgeTitleEnd": 300,
+    "progEdge": 37,
+    "trackerCount": 1,
+    "trackerInMenu": 0,
+    "menuBtnTop": 210.4,
+    "closeTop": 79.4,
+    "actionBarBottom": 780,
+    "tightPairs": [],
+    "customerRowInBody": false,
+    "priceSection": false,
+    "profitSection": false,
+    "shot": "logs/orderpage-173/after-chromium-320-overdue.png"
+   },
+   "deliveredUnpaid": {
+    "sections": [
+     {
+      "t": "الدفع",
+      "l": 20,
+      "t0": 312.4
+     },
+     {
+      "t": "التواريخ",
+      "l": 20,
+      "t0": 504.4
+     },
+     {
+      "t": "البنود",
+      "l": 20,
+      "t0": 748.4
+     },
+     {
+      "t": "ملاحظة",
+      "l": 20,
+      "t0": 936.4
+     },
+     {
+      "t": "السجل المالي",
+      "l": 20,
+      "t0": 1096.4
+     }
+    ],
+    "rows": [
+     {
+      "t": "مستحق للعميل+45.000دداخل 4",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسليم المخطط20/11/",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسجيل25/11/2026",
+      "l": 37
+     },
+     {
+      "t": "عباءة مطرزة — 1 قطعة80.000",
+      "l": 37
+     },
+     {
+      "t": "عباءة مطرزة — خيط ذهبي",
+      "l": 37
+     },
+     {
+      "t": "تحصيل · 25/11/2026درج الكا",
+      "l": 37
+     }
+    ],
+    "gaps": [
+     {
+      "from": "الدفع",
+      "to": "التواريخ",
+      "gap": 32
+     },
+     {
+      "from": "التواريخ",
+      "to": "البنود",
+      "gap": 32
+     },
+     {
+      "from": "البنود",
+      "to": "ملاحظة",
+      "gap": 32
+     },
+     {
+      "from": "ملاحظة",
+      "to": "السجل المالي",
+      "gap": 32
+     }
+    ],
+    "edgeTitle": 20,
+    "edgeRow": 37,
+    "edgeSurface": 20,
+    "edgeSurfaceEnd": 300,
+    "edgeTitleEnd": 300,
+    "progEdge": 37,
+    "trackerCount": 1,
+    "trackerInMenu": 0,
+    "menuBtnTop": 244.4,
+    "closeTop": 79.4,
+    "actionBarBottom": 780,
+    "tightPairs": [],
+    "customerRowInBody": false,
+    "priceSection": false,
+    "profitSection": false,
+    "shot": "logs/orderpage-173/after-chromium-320-deliveredUnpaid.png"
+   },
+   "cancelled": {
+    "openError": true
+   },
+   "completed": {
+    "openError": true
+   }
+  },
+  "360-200": {
+   "scheduled": {
+    "sections": [
+     {
+      "t": "الدفع",
+      "l": 20,
+      "t0": 278.4
+     },
+     {
+      "t": "التواريخ",
+      "l": 20,
+      "t0": 414.4
+     },
+     {
+      "t": "البنود",
+      "l": 20,
+      "t0": 658.4
+     },
+     {
+      "t": "ملاحظة",
+      "l": 20,
+      "t0": 846.4
+     }
+    ],
+    "rows": [
+     {
+      "t": "تاريخ التسليم المخطط27/11/",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسجيل27/11/2026",
+      "l": 37
+     },
+     {
+      "t": "جلسة قياس — 1 جلسة10.000د1",
+      "l": 37
+     },
+     {
+      "t": "جلسة قياس",
+      "l": 37
+     }
+    ],
+    "gaps": [
+     {
+      "from": "الدفع",
+      "to": "التواريخ",
+      "gap": 32
+     },
+     {
+      "from": "التواريخ",
+      "to": "البنود",
+      "gap": 32
+     },
+     {
+      "from": "البنود",
+      "to": "ملاحظة",
+      "gap": 32
+     }
+    ],
+    "edgeTitle": 20,
+    "edgeRow": 37,
+    "edgeSurface": 20,
+    "edgeSurfaceEnd": 340,
+    "edgeTitleEnd": 340,
+    "progEdge": 37,
+    "trackerCount": 1,
+    "trackerInMenu": 0,
+    "menuBtnTop": 210.4,
+    "closeTop": 79.4,
+    "actionBarBottom": 780,
+    "tightPairs": [],
+    "customerRowInBody": false,
+    "priceSection": false,
+    "profitSection": false,
+    "shot": "logs/orderpage-173/after-chromium-360-200-scheduled.png"
+   },
+   "overdue": {
+    "sections": [
+     {
+      "t": "الدفع",
+      "l": 20,
+      "t0": 278.4
+     },
+     {
+      "t": "التواريخ",
+      "l": 20,
+      "t0": 470.4
+     },
+     {
+      "t": "البنود",
+      "l": 20,
+      "t0": 714.4
+     },
+     {
+      "t": "ملاحظة",
+      "l": 20,
+      "t0": 902.4
+     }
+    ],
+    "rows": [
+     {
+      "t": "الربح المتوقع+80.000دداخل ",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسليم المخطط28/11/",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسجيل27/11/2026",
+      "l": 37
+     },
+     {
+      "t": "فستان خطوبة — 1 قطعة120.00",
+      "l": 37
+     },
+     {
+      "t": "فستان خطوبة مقاس 38",
+      "l": 37
+     }
+    ],
+    "gaps": [
+     {
+      "from": "الدفع",
+      "to": "التواريخ",
+      "gap": 32
+     },
+     {
+      "from": "التواريخ",
+      "to": "البنود",
+      "gap": 32
+     },
+     {
+      "from": "البنود",
+      "to": "ملاحظة",
+      "gap": 32
+     }
+    ],
+    "edgeTitle": 20,
+    "edgeRow": 37,
+    "edgeSurface": 20,
+    "edgeSurfaceEnd": 340,
+    "edgeTitleEnd": 340,
+    "progEdge": 37,
+    "trackerCount": 1,
+    "trackerInMenu": 0,
+    "menuBtnTop": 210.4,
+    "closeTop": 79.4,
+    "actionBarBottom": 780,
+    "tightPairs": [],
+    "customerRowInBody": false,
+    "priceSection": false,
+    "profitSection": false,
+    "shot": "logs/orderpage-173/after-chromium-360-200-overdue.png"
+   },
+   "deliveredUnpaid": {
+    "sections": [
+     {
+      "t": "الدفع",
+      "l": 20,
+      "t0": 278.4
+     },
+     {
+      "t": "التواريخ",
+      "l": 20,
+      "t0": 470.4
+     },
+     {
+      "t": "البنود",
+      "l": 20,
+      "t0": 714.4
+     },
+     {
+      "t": "ملاحظة",
+      "l": 20,
+      "t0": 902.4
+     },
+     {
+      "t": "السجل المالي",
+      "l": 20,
+      "t0": 1062.4
+     }
+    ],
+    "rows": [
+     {
+      "t": "مستحق للعميل+45.000دداخل 4",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسليم المخطط20/11/",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسجيل25/11/2026",
+      "l": 37
+     },
+     {
+      "t": "عباءة مطرزة — 1 قطعة80.000",
+      "l": 37
+     },
+     {
+      "t": "عباءة مطرزة — خيط ذهبي",
+      "l": 37
+     },
+     {
+      "t": "تحصيل · 25/11/2026درج الكا",
+      "l": 37
+     }
+    ],
+    "gaps": [
+     {
+      "from": "الدفع",
+      "to": "التواريخ",
+      "gap": 32
+     },
+     {
+      "from": "التواريخ",
+      "to": "البنود",
+      "gap": 32
+     },
+     {
+      "from": "البنود",
+      "to": "ملاحظة",
+      "gap": 32
+     },
+     {
+      "from": "ملاحظة",
+      "to": "السجل المالي",
+      "gap": 32
+     }
+    ],
+    "edgeTitle": 20,
+    "edgeRow": 37,
+    "edgeSurface": 20,
+    "edgeSurfaceEnd": 340,
+    "edgeTitleEnd": 340,
+    "progEdge": 37,
+    "trackerCount": 1,
+    "trackerInMenu": 0,
+    "menuBtnTop": 210.4,
+    "closeTop": 79.4,
+    "actionBarBottom": 780,
+    "tightPairs": [],
+    "customerRowInBody": false,
+    "priceSection": false,
+    "profitSection": false,
+    "shot": "logs/orderpage-173/after-chromium-360-200-deliveredUnpaid.png"
+   },
+   "cancelled": {
+    "openError": true
+   },
+   "completed": {
+    "sections": [
+     {
+      "t": "الدفع",
+      "l": 20,
+      "t0": 278.4
+     },
+     {
+      "t": "التواريخ",
+      "l": 20,
+      "t0": 414.4
+     },
+     {
+      "t": "البنود",
+      "l": 20,
+      "t0": 714.4
+     },
+     {
+      "t": "ملاحظة",
+      "l": 20,
+      "t0": 902.4
+     },
+     {
+      "t": "السجل المالي",
+      "l": 20,
+      "t0": 1062.4
+     }
+    ],
+    "rows": [
+     {
+      "t": "تاريخ التسليم المخطط14/11/",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسليم الفعلي14/11/",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسجيل14/11/2026",
+      "l": 37
+     },
+     {
+      "t": "طقم عرس — 7 قطع — 1 طقم450",
+      "l": 37
+     },
+     {
+      "t": "طقم عرس كامل — 7 قطع",
+      "l": 37
+     },
+     {
+      "t": "تسليم · 14/11/2026الحساب+4",
+      "l": 37
+     }
+    ],
+    "gaps": [
+     {
+      "from": "الدفع",
+      "to": "التواريخ",
+      "gap": 32
+     },
+     {
+      "from": "التواريخ",
+      "to": "البنود",
+      "gap": 32
+     },
+     {
+      "from": "البنود",
+      "to": "ملاحظة",
+      "gap": 32
+     },
+     {
+      "from": "ملاحظة",
+      "to": "السجل المالي",
+      "gap": 32
+     }
+    ],
+    "edgeTitle": 20,
+    "edgeRow": 37,
+    "edgeSurface": 20,
+    "edgeSurfaceEnd": 340,
+    "edgeTitleEnd": 340,
+    "progEdge": 37,
+    "trackerCount": 1,
+    "trackerInMenu": 0,
+    "menuBtnTop": 210.4,
+    "closeTop": 79.4,
+    "actionBarBottom": 780,
+    "tightPairs": [],
+    "customerRowInBody": false,
+    "priceSection": false,
+    "profitSection": false,
+    "shot": "logs/orderpage-173/after-chromium-360-200-completed.png"
+   }
+  }
+ },
+ "webkit": {
+  "360": {
+   "scheduled": {
+    "sections": [
+     {
+      "t": "الدفع",
+      "l": 20,
+      "t0": 278.4
+     },
+     {
+      "t": "التواريخ",
+      "l": 20,
+      "t0": 414.4
+     },
+     {
+      "t": "البنود",
+      "l": 20,
+      "t0": 658.4
+     },
+     {
+      "t": "ملاحظة",
+      "l": 20,
+      "t0": 846.4
+     }
+    ],
+    "rows": [
+     {
+      "t": "تاريخ التسليم المخطط27/11/",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسجيل27/11/2026",
+      "l": 37
+     },
+     {
+      "t": "جلسة قياس — 1 جلسة10.000د1",
+      "l": 37
+     },
+     {
+      "t": "جلسة قياس",
+      "l": 37
+     }
+    ],
+    "gaps": [
+     {
+      "from": "الدفع",
+      "to": "التواريخ",
+      "gap": 32
+     },
+     {
+      "from": "التواريخ",
+      "to": "البنود",
+      "gap": 32
+     },
+     {
+      "from": "البنود",
+      "to": "ملاحظة",
+      "gap": 32
+     }
+    ],
+    "edgeTitle": 20,
+    "edgeRow": 37,
+    "edgeSurface": 20,
+    "edgeSurfaceEnd": 340,
+    "edgeTitleEnd": 340,
+    "progEdge": 37,
+    "trackerCount": 1,
+    "trackerInMenu": 0,
+    "menuBtnTop": 210.4,
+    "closeTop": 79.4,
+    "actionBarBottom": 780,
+    "tightPairs": [],
+    "customerRowInBody": false,
+    "priceSection": false,
+    "profitSection": false,
+    "shot": "logs/orderpage-173/after-webkit-360-scheduled.png"
+   },
+   "overdue": {
+    "sections": [
+     {
+      "t": "الدفع",
+      "l": 20,
+      "t0": 278.4
+     },
+     {
+      "t": "التواريخ",
+      "l": 20,
+      "t0": 470.4
+     },
+     {
+      "t": "البنود",
+      "l": 20,
+      "t0": 714.4
+     },
+     {
+      "t": "ملاحظة",
+      "l": 20,
+      "t0": 902.4
+     }
+    ],
+    "rows": [
+     {
+      "t": "الربح المتوقع+80.000دداخل ",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسليم المخطط28/11/",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسجيل27/11/2026",
+      "l": 37
+     },
+     {
+      "t": "فستان خطوبة — 1 قطعة120.00",
+      "l": 37
+     },
+     {
+      "t": "فستان خطوبة مقاس 38",
+      "l": 37
+     }
+    ],
+    "gaps": [
+     {
+      "from": "الدفع",
+      "to": "التواريخ",
+      "gap": 32
+     },
+     {
+      "from": "التواريخ",
+      "to": "البنود",
+      "gap": 32
+     },
+     {
+      "from": "البنود",
+      "to": "ملاحظة",
+      "gap": 32
+     }
+    ],
+    "edgeTitle": 20,
+    "edgeRow": 37,
+    "edgeSurface": 20,
+    "edgeSurfaceEnd": 340,
+    "edgeTitleEnd": 340,
+    "progEdge": 37,
+    "trackerCount": 1,
+    "trackerInMenu": 0,
+    "menuBtnTop": 210.4,
+    "closeTop": 79.4,
+    "actionBarBottom": 780,
+    "tightPairs": [],
+    "customerRowInBody": false,
+    "priceSection": false,
+    "profitSection": false,
+    "shot": "logs/orderpage-173/after-webkit-360-overdue.png"
+   },
+   "deliveredUnpaid": {
+    "sections": [
+     {
+      "t": "الدفع",
+      "l": 20,
+      "t0": 278.4
+     },
+     {
+      "t": "التواريخ",
+      "l": 20,
+      "t0": 470.4
+     },
+     {
+      "t": "البنود",
+      "l": 20,
+      "t0": 714.4
+     },
+     {
+      "t": "ملاحظة",
+      "l": 20,
+      "t0": 902.4
+     },
+     {
+      "t": "السجل المالي",
+      "l": 20,
+      "t0": 1062.4
+     }
+    ],
+    "rows": [
+     {
+      "t": "مستحق للعميل+45.000دداخل 4",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسليم المخطط20/11/",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسجيل25/11/2026",
+      "l": 37
+     },
+     {
+      "t": "عباءة مطرزة — 1 قطعة80.000",
+      "l": 37
+     },
+     {
+      "t": "عباءة مطرزة — خيط ذهبي",
+      "l": 37
+     },
+     {
+      "t": "تحصيل · 25/11/2026درج الكا",
+      "l": 37
+     }
+    ],
+    "gaps": [
+     {
+      "from": "الدفع",
+      "to": "التواريخ",
+      "gap": 32
+     },
+     {
+      "from": "التواريخ",
+      "to": "البنود",
+      "gap": 32
+     },
+     {
+      "from": "البنود",
+      "to": "ملاحظة",
+      "gap": 32
+     },
+     {
+      "from": "ملاحظة",
+      "to": "السجل المالي",
+      "gap": 32
+     }
+    ],
+    "edgeTitle": 20,
+    "edgeRow": 37,
+    "edgeSurface": 20,
+    "edgeSurfaceEnd": 340,
+    "edgeTitleEnd": 340,
+    "progEdge": 37,
+    "trackerCount": 1,
+    "trackerInMenu": 0,
+    "menuBtnTop": 210.4,
+    "closeTop": 79.4,
+    "actionBarBottom": 780,
+    "tightPairs": [],
+    "customerRowInBody": false,
+    "priceSection": false,
+    "profitSection": false,
+    "shot": "logs/orderpage-173/after-webkit-360-deliveredUnpaid.png"
+   },
+   "cancelled": {
+    "openError": true
+   },
+   "completed": {
+    "sections": [
+     {
+      "t": "الدفع",
+      "l": 20,
+      "t0": 278.4
+     },
+     {
+      "t": "التواريخ",
+      "l": 20,
+      "t0": 414.4
+     },
+     {
+      "t": "البنود",
+      "l": 20,
+      "t0": 742.4
+     },
+     {
+      "t": "ملاحظة",
+      "l": 20,
+      "t0": 930.4
+     },
+     {
+      "t": "السجل المالي",
+      "l": 20,
+      "t0": 1090.4
+     }
+    ],
+    "rows": [
+     {
+      "t": "تاريخ التسليم المخطط14/11/",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسليم الفعلي14/11/",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسجيل14/11/2026",
+      "l": 37
+     },
+     {
+      "t": "طقم عرس — 7 قطع — 1 طقم450",
+      "l": 37
+     },
+     {
+      "t": "طقم عرس كامل — 7 قطع",
+      "l": 37
+     },
+     {
+      "t": "تسليم · 14/11/2026الحساب+4",
+      "l": 37
+     }
+    ],
+    "gaps": [
+     {
+      "from": "الدفع",
+      "to": "التواريخ",
+      "gap": 32
+     },
+     {
+      "from": "التواريخ",
+      "to": "البنود",
+      "gap": 32
+     },
+     {
+      "from": "البنود",
+      "to": "ملاحظة",
+      "gap": 32
+     },
+     {
+      "from": "ملاحظة",
+      "to": "السجل المالي",
+      "gap": 32
+     }
+    ],
+    "edgeTitle": 20,
+    "edgeRow": 37,
+    "edgeSurface": 20,
+    "edgeSurfaceEnd": 340,
+    "edgeTitleEnd": 340,
+    "progEdge": 37,
+    "trackerCount": 1,
+    "trackerInMenu": 0,
+    "menuBtnTop": 210.4,
+    "closeTop": 79.4,
+    "actionBarBottom": 780,
+    "tightPairs": [],
+    "customerRowInBody": false,
+    "priceSection": false,
+    "profitSection": false,
+    "shot": "logs/orderpage-173/after-webkit-360-completed.png"
+   }
+  },
+  "320": {
+   "scheduled": {
+    "sections": [
+     {
+      "t": "الدفع",
+      "l": 20,
+      "t0": 278.4
+     },
+     {
+      "t": "التواريخ",
+      "l": 20,
+      "t0": 414.4
+     },
+     {
+      "t": "البنود",
+      "l": 20,
+      "t0": 686.4
+     },
+     {
+      "t": "ملاحظة",
+      "l": 20,
+      "t0": 874.4
+     }
+    ],
+    "rows": [
+     {
+      "t": "تاريخ التسليم المخطط27/11/",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسجيل27/11/2026",
+      "l": 37
+     },
+     {
+      "t": "جلسة قياس — 1 جلسة10.000د1",
+      "l": 37
+     },
+     {
+      "t": "جلسة قياس",
+      "l": 37
+     }
+    ],
+    "gaps": [
+     {
+      "from": "الدفع",
+      "to": "التواريخ",
+      "gap": 32
+     },
+     {
+      "from": "التواريخ",
+      "to": "البنود",
+      "gap": 32
+     },
+     {
+      "from": "البنود",
+      "to": "ملاحظة",
+      "gap": 32
+     }
+    ],
+    "edgeTitle": 20,
+    "edgeRow": 37,
+    "edgeSurface": 20,
+    "edgeSurfaceEnd": 300,
+    "edgeTitleEnd": 300,
+    "progEdge": 37,
+    "trackerCount": 1,
+    "trackerInMenu": 0,
+    "menuBtnTop": 210.4,
+    "closeTop": 79.4,
+    "actionBarBottom": 780,
+    "tightPairs": [],
+    "customerRowInBody": false,
+    "priceSection": false,
+    "profitSection": false,
+    "shot": "logs/orderpage-173/after-webkit-320-scheduled.png"
+   },
+   "overdue": {
+    "sections": [
+     {
+      "t": "الدفع",
+      "l": 20,
+      "t0": 278.4
+     },
+     {
+      "t": "التواريخ",
+      "l": 20,
+      "t0": 470.4
+     },
+     {
+      "t": "البنود",
+      "l": 20,
+      "t0": 742.4
+     },
+     {
+      "t": "ملاحظة",
+      "l": 20,
+      "t0": 930.4
+     }
+    ],
+    "rows": [
+     {
+      "t": "الربح المتوقع+80.000دداخل ",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسليم المخطط28/11/",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسجيل27/11/2026",
+      "l": 37
+     },
+     {
+      "t": "فستان خطوبة — 1 قطعة120.00",
+      "l": 37
+     },
+     {
+      "t": "فستان خطوبة مقاس 38",
+      "l": 37
+     }
+    ],
+    "gaps": [
+     {
+      "from": "الدفع",
+      "to": "التواريخ",
+      "gap": 32
+     },
+     {
+      "from": "التواريخ",
+      "to": "البنود",
+      "gap": 32
+     },
+     {
+      "from": "البنود",
+      "to": "ملاحظة",
+      "gap": 32
+     }
+    ],
+    "edgeTitle": 20,
+    "edgeRow": 37,
+    "edgeSurface": 20,
+    "edgeSurfaceEnd": 300,
+    "edgeTitleEnd": 300,
+    "progEdge": 37,
+    "trackerCount": 1,
+    "trackerInMenu": 0,
+    "menuBtnTop": 210.4,
+    "closeTop": 79.4,
+    "actionBarBottom": 780,
+    "tightPairs": [],
+    "customerRowInBody": false,
+    "priceSection": false,
+    "profitSection": false,
+    "shot": "logs/orderpage-173/after-webkit-320-overdue.png"
+   },
+   "deliveredUnpaid": {
+    "sections": [
+     {
+      "t": "الدفع",
+      "l": 20,
+      "t0": 312.4
+     },
+     {
+      "t": "التواريخ",
+      "l": 20,
+      "t0": 504.4
+     },
+     {
+      "t": "البنود",
+      "l": 20,
+      "t0": 776.4
+     },
+     {
+      "t": "ملاحظة",
+      "l": 20,
+      "t0": 964.4
+     },
+     {
+      "t": "السجل المالي",
+      "l": 20,
+      "t0": 1124.4
+     }
+    ],
+    "rows": [
+     {
+      "t": "مستحق للعميل+45.000دداخل 4",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسليم المخطط20/11/",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسجيل25/11/2026",
+      "l": 37
+     },
+     {
+      "t": "عباءة مطرزة — 1 قطعة80.000",
+      "l": 37
+     },
+     {
+      "t": "عباءة مطرزة — خيط ذهبي",
+      "l": 37
+     },
+     {
+      "t": "تحصيل · 25/11/2026درج الكا",
+      "l": 37
+     }
+    ],
+    "gaps": [
+     {
+      "from": "الدفع",
+      "to": "التواريخ",
+      "gap": 32
+     },
+     {
+      "from": "التواريخ",
+      "to": "البنود",
+      "gap": 32
+     },
+     {
+      "from": "البنود",
+      "to": "ملاحظة",
+      "gap": 32
+     },
+     {
+      "from": "ملاحظة",
+      "to": "السجل المالي",
+      "gap": 32
+     }
+    ],
+    "edgeTitle": 20,
+    "edgeRow": 37,
+    "edgeSurface": 20,
+    "edgeSurfaceEnd": 300,
+    "edgeTitleEnd": 300,
+    "progEdge": 37,
+    "trackerCount": 1,
+    "trackerInMenu": 0,
+    "menuBtnTop": 244.4,
+    "closeTop": 79.4,
+    "actionBarBottom": 780,
+    "tightPairs": [],
+    "customerRowInBody": false,
+    "priceSection": false,
+    "profitSection": false,
+    "shot": "logs/orderpage-173/after-webkit-320-deliveredUnpaid.png"
+   },
+   "cancelled": {
+    "openError": true
+   },
+   "completed": {
+    "sections": [
+     {
+      "t": "الدفع",
+      "l": 20,
+      "t0": 278.4
+     },
+     {
+      "t": "التواريخ",
+      "l": 20,
+      "t0": 414.4
+     },
+     {
+      "t": "البنود",
+      "l": 20,
+      "t0": 770.4
+     },
+     {
+      "t": "ملاحظة",
+      "l": 20,
+      "t0": 958.4
+     },
+     {
+      "t": "السجل المالي",
+      "l": 20,
+      "t0": 1118.4
+     }
+    ],
+    "rows": [
+     {
+      "t": "تاريخ التسليم المخطط14/11/",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسليم الفعلي14/11/",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسجيل14/11/2026",
+      "l": 37
+     },
+     {
+      "t": "طقم عرس — 7 قطع — 1 طقم450",
+      "l": 37
+     },
+     {
+      "t": "طقم عرس كامل — 7 قطع",
+      "l": 37
+     },
+     {
+      "t": "تسليم · 14/11/2026الحساب+4",
+      "l": 37
+     }
+    ],
+    "gaps": [
+     {
+      "from": "الدفع",
+      "to": "التواريخ",
+      "gap": 32
+     },
+     {
+      "from": "التواريخ",
+      "to": "البنود",
+      "gap": 32
+     },
+     {
+      "from": "البنود",
+      "to": "ملاحظة",
+      "gap": 32
+     },
+     {
+      "from": "ملاحظة",
+      "to": "السجل المالي",
+      "gap": 32
+     }
+    ],
+    "edgeTitle": 20,
+    "edgeRow": 37,
+    "edgeSurface": 20,
+    "edgeSurfaceEnd": 300,
+    "edgeTitleEnd": 300,
+    "progEdge": 37,
+    "trackerCount": 1,
+    "trackerInMenu": 0,
+    "menuBtnTop": 210.4,
+    "closeTop": 79.4,
+    "actionBarBottom": 780,
+    "tightPairs": [],
+    "customerRowInBody": false,
+    "priceSection": false,
+    "profitSection": false,
+    "shot": "logs/orderpage-173/after-webkit-320-completed.png"
+   }
+  },
+  "360-200": {
+   "scheduled": {
+    "sections": [
+     {
+      "t": "الدفع",
+      "l": 20,
+      "t0": 278.4
+     },
+     {
+      "t": "التواريخ",
+      "l": 20,
+      "t0": 414.4
+     },
+     {
+      "t": "البنود",
+      "l": 20,
+      "t0": 658.4
+     },
+     {
+      "t": "ملاحظة",
+      "l": 20,
+      "t0": 846.4
+     }
+    ],
+    "rows": [
+     {
+      "t": "تاريخ التسليم المخطط27/11/",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسجيل27/11/2026",
+      "l": 37
+     },
+     {
+      "t": "جلسة قياس — 1 جلسة10.000د1",
+      "l": 37
+     },
+     {
+      "t": "جلسة قياس",
+      "l": 37
+     }
+    ],
+    "gaps": [
+     {
+      "from": "الدفع",
+      "to": "التواريخ",
+      "gap": 32
+     },
+     {
+      "from": "التواريخ",
+      "to": "البنود",
+      "gap": 32
+     },
+     {
+      "from": "البنود",
+      "to": "ملاحظة",
+      "gap": 32
+     }
+    ],
+    "edgeTitle": 20,
+    "edgeRow": 37,
+    "edgeSurface": 20,
+    "edgeSurfaceEnd": 340,
+    "edgeTitleEnd": 340,
+    "progEdge": 37,
+    "trackerCount": 1,
+    "trackerInMenu": 0,
+    "menuBtnTop": 210.4,
+    "closeTop": 79.4,
+    "actionBarBottom": 780,
+    "tightPairs": [],
+    "customerRowInBody": false,
+    "priceSection": false,
+    "profitSection": false,
+    "shot": "logs/orderpage-173/after-webkit-360-200-scheduled.png"
+   },
+   "overdue": {
+    "sections": [
+     {
+      "t": "الدفع",
+      "l": 20,
+      "t0": 278.4
+     },
+     {
+      "t": "التواريخ",
+      "l": 20,
+      "t0": 470.4
+     },
+     {
+      "t": "البنود",
+      "l": 20,
+      "t0": 714.4
+     },
+     {
+      "t": "ملاحظة",
+      "l": 20,
+      "t0": 902.4
+     }
+    ],
+    "rows": [
+     {
+      "t": "الربح المتوقع+80.000دداخل ",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسليم المخطط28/11/",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسجيل27/11/2026",
+      "l": 37
+     },
+     {
+      "t": "فستان خطوبة — 1 قطعة120.00",
+      "l": 37
+     },
+     {
+      "t": "فستان خطوبة مقاس 38",
+      "l": 37
+     }
+    ],
+    "gaps": [
+     {
+      "from": "الدفع",
+      "to": "التواريخ",
+      "gap": 32
+     },
+     {
+      "from": "التواريخ",
+      "to": "البنود",
+      "gap": 32
+     },
+     {
+      "from": "البنود",
+      "to": "ملاحظة",
+      "gap": 32
+     }
+    ],
+    "edgeTitle": 20,
+    "edgeRow": 37,
+    "edgeSurface": 20,
+    "edgeSurfaceEnd": 340,
+    "edgeTitleEnd": 340,
+    "progEdge": 37,
+    "trackerCount": 1,
+    "trackerInMenu": 0,
+    "menuBtnTop": 210.4,
+    "closeTop": 79.4,
+    "actionBarBottom": 780,
+    "tightPairs": [],
+    "customerRowInBody": false,
+    "priceSection": false,
+    "profitSection": false,
+    "shot": "logs/orderpage-173/after-webkit-360-200-overdue.png"
+   },
+   "deliveredUnpaid": {
+    "sections": [
+     {
+      "t": "الدفع",
+      "l": 20,
+      "t0": 278.4
+     },
+     {
+      "t": "التواريخ",
+      "l": 20,
+      "t0": 470.4
+     },
+     {
+      "t": "البنود",
+      "l": 20,
+      "t0": 714.4
+     },
+     {
+      "t": "ملاحظة",
+      "l": 20,
+      "t0": 902.4
+     },
+     {
+      "t": "السجل المالي",
+      "l": 20,
+      "t0": 1062.4
+     }
+    ],
+    "rows": [
+     {
+      "t": "مستحق للعميل+45.000دداخل 4",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسليم المخطط20/11/",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسجيل25/11/2026",
+      "l": 37
+     },
+     {
+      "t": "عباءة مطرزة — 1 قطعة80.000",
+      "l": 37
+     },
+     {
+      "t": "عباءة مطرزة — خيط ذهبي",
+      "l": 37
+     },
+     {
+      "t": "تحصيل · 25/11/2026درج الكا",
+      "l": 37
+     }
+    ],
+    "gaps": [
+     {
+      "from": "الدفع",
+      "to": "التواريخ",
+      "gap": 32
+     },
+     {
+      "from": "التواريخ",
+      "to": "البنود",
+      "gap": 32
+     },
+     {
+      "from": "البنود",
+      "to": "ملاحظة",
+      "gap": 32
+     },
+     {
+      "from": "ملاحظة",
+      "to": "السجل المالي",
+      "gap": 32
+     }
+    ],
+    "edgeTitle": 20,
+    "edgeRow": 37,
+    "edgeSurface": 20,
+    "edgeSurfaceEnd": 340,
+    "edgeTitleEnd": 340,
+    "progEdge": 37,
+    "trackerCount": 1,
+    "trackerInMenu": 0,
+    "menuBtnTop": 210.4,
+    "closeTop": 79.4,
+    "actionBarBottom": 780,
+    "tightPairs": [],
+    "customerRowInBody": false,
+    "priceSection": false,
+    "profitSection": false,
+    "shot": "logs/orderpage-173/after-webkit-360-200-deliveredUnpaid.png"
+   },
+   "cancelled": {
+    "openError": true
+   },
+   "completed": {
+    "sections": [
+     {
+      "t": "الدفع",
+      "l": 20,
+      "t0": 278.4
+     },
+     {
+      "t": "التواريخ",
+      "l": 20,
+      "t0": 414.4
+     },
+     {
+      "t": "البنود",
+      "l": 20,
+      "t0": 742.4
+     },
+     {
+      "t": "ملاحظة",
+      "l": 20,
+      "t0": 930.4
+     },
+     {
+      "t": "السجل المالي",
+      "l": 20,
+      "t0": 1090.4
+     }
+    ],
+    "rows": [
+     {
+      "t": "تاريخ التسليم المخطط14/11/",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسليم الفعلي14/11/",
+      "l": 37
+     },
+     {
+      "t": "تاريخ التسجيل14/11/2026",
+      "l": 37
+     },
+     {
+      "t": "طقم عرس — 7 قطع — 1 طقم450",
+      "l": 37
+     },
+     {
+      "t": "طقم عرس كامل — 7 قطع",
+      "l": 37
+     },
+     {
+      "t": "تسليم · 14/11/2026الحساب+4",
+      "l": 37
+     }
+    ],
+    "gaps": [
+     {
+      "from": "الدفع",
+      "to": "التواريخ",
+      "gap": 32
+     },
+     {
+      "from": "التواريخ",
+      "to": "البنود",
+      "gap": 32
+     },
+     {
+      "from": "البنود",
+      "to": "ملاحظة",
+      "gap": 32
+     },
+     {
+      "from": "ملاحظة",
+      "to": "السجل المالي",
+      "gap": 32
+     }
+    ],
+    "edgeTitle": 20,
+    "edgeRow": 37,
+    "edgeSurface": 20,
+    "edgeSurfaceEnd": 340,
+    "edgeTitleEnd": 340,
+    "progEdge": 37,
+    "trackerCount": 1,
+    "trackerInMenu": 0,
+    "menuBtnTop": 210.4,
+    "closeTop": 79.4,
+    "actionBarBottom": 780,
+    "tightPairs": [],
+    "customerRowInBody": false,
+    "priceSection": false,
+    "profitSection": false,
+    "shot": "logs/orderpage-173/after-webkit-360-200-completed.png"
+   }
+  }
+ }
+}

@@ -2815,3 +2815,28 @@ button.sim-later--tap {
 .sim-products-empty {
   padding-block: 8px 16px;
 }
+
+/* ── P-21 صفحة الطلب (conf86 الجزء 2): مسافات الرموز ──
+   الأقسام بمسافة section-to-section بين كل قسمين، ومحتوى كل
+   قسم (Surface) تحت عنوانه بمسافة title-to-surface التي يطبقها
+   مكوّن Section نفسه. الصفوف داخل Surface بحواف موحدة. */
+.sim-order-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-section-to-section);
+}
+
+/* زر المتتبّع (الوحيد في الصفحة) وزر الحجز الظاهر — بمسافة
+   المجموعة عن آخر قسم، محاذاة لبداية السطر. */
+.sim-order-tracker-row,
+.sim-order-book-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: calc(var(--mds-layout-section-to-section) * -1 + var(--mds-layout-surface-to-surface));
+}
+
+.sim-order-number {
+  font-variant-numeric: tabular-nums;
+  color: var(--mds-color-text-secondary);
+}
