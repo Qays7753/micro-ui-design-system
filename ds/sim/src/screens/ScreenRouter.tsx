@@ -42,6 +42,7 @@ import { ListingEditorScreen } from './market/ListingEditorScreen';
 import { SupplierListingsScreen } from './market/SupplierListings';
 import { PricingScreen } from './tools/PricingScreen';
 import { ProductsScreen } from './owner/products/ProductsScreen';
+import { MoneyReviewScreen } from './owner/MoneyReviewScreen';
 import { PricingSavedScreen } from './tools/PricingSaved';
 import { IndicatorDashboardScreen } from './indicators/DashboardScreen';
 import { FinancialPositionScreen, IncomeListScreen, NetWorthSourcesScreen } from './indicators/IndicatorPages';
@@ -129,6 +130,10 @@ export function ScreenRouter() {
     case 'products':
       // «منتجاتي» (الكونسبت §9 — P-22): المنتجات التي تُقترح عند البيع.
       return <ProductsScreen />;
+    case 'moneyReview':
+      // «راجع فلوسك» (الجزء 3 — القرار 81ج): أسئلة الطلبات والديون ثم
+      // العدّ والفرق في ورقة المطابقة القائمة.
+      return <MoneyReviewScreen />;
     // لوحة المؤشرات (MICRO-DASHBOARD-1.0): اللوحة (§3) وصفحاتها الثلاث (§4).
     case 'indicators':
       return <IndicatorDashboardScreen />;

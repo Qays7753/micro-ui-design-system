@@ -44,6 +44,7 @@ import {
 } from '../../indicators';
 import { SCREEN_NAMES } from '../../texts';
 import { ContextBarShell, moneyText } from '../parts';
+import { gapsResolvedUntil, unresolvedAbsenceGap } from '../../state/review';
 import { periodTitleOf } from './IndicatorPages';
 
 const PERIODS = [
@@ -120,7 +121,12 @@ export function IndicatorDashboardScreen() {
   const first = input.movements[0]?.date ?? SIM_TODAY;
   const period = state.dashboardPeriod;
   const range = periodRange(period, SIM_TODAY, first);
-  const f = periodFigures(input, range, { unknownOpening: state.toggles.unknownOpening });
+  const resolvedUntil = gapsResolvedUntil(state);
+  const f = periodFigures(input, range, {
+    unknownOpening: state.toggles.unknownOpening,
+    // الجزء 3 (§8): فجوة انقطاع غير محسومة داخل الفترة.
+    absenceGap: unresolvedAbsenceGap(input.movements, range, resolvedUntil),
+  });
   const { topSellers, topProfit } = topSellersAndProfit(input, range);
   const byCat = expensesByCategory(input, range);
   const nw = netWorthFigures(input, { unknownOpening: state.toggles.unknownOpening });
@@ -133,10 +139,14 @@ export function IndicatorDashboardScreen() {
       // على ألف هي جسر الوحدات نفسه الذي تستعمله شاشات أدواتي.
       value: periodFigures(input, b.range, { unknownOpening: false }).netProfit / 1000,
       // «غير المكتمل» في المحاكي: الفترة الجارية (المستقبل بعد اليوم فارغ
-      // لا ناقص) — والافتتاحي غير المعروف يعلم كل الأعمدة (§8).
-      incomplete: state.toggles.unknownOpening || b.range.end >= SIM_TODAY,
+      // لا ناقص) — والافتتاحي غير المعروف يعلم كل الأعمدة (§8) — وفجوة
+      // انقطاع غير محسومة (الجزء 3).
+      incomplete:
+        state.toggles.unknownOpening
+        || b.range.end >= SIM_TODAY
+        || unresolvedAbsenceGap(input.movements, b.range, resolvedUntil),
     }));
-  }, [period, input, first, state.toggles.unknownOpening]);
+  }, [period, input, first, state.toggles.unknownOpening, resolvedUntil]);
 
   // §3.7 «مستخدم جديد»: لا عملية بعد الافتتاح — EmptyState ثم «وضعك الآن».
   const newUser = input.movements.every((m) => !m.saved || m.op === 'opening');

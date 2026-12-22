@@ -29,6 +29,7 @@ import {
 } from '../../indicators';
 import { EXPENSE_CATEGORIES, SCREEN_NAMES } from '../../texts';
 import { ContextBarShell, moneyText } from '../parts';
+import { gapsResolvedUntil, unresolvedAbsenceGap } from '../../state/review';
 
 /** كلمة التصنيف كما في «المالية» (§4.2: أسماء التصنيفات نفسها). */
 const CATEGORY_WORDS: Record<string, string> = Object.fromEntries([
@@ -76,7 +77,11 @@ export function IncomeListScreen() {
   const state = useSim();
   const input = useFiguresInput();
   const range = periodRange(state.dashboardPeriod, SIM_TODAY, input.movements[0]?.date ?? SIM_TODAY);
-  const f = periodFigures(input, range, { unknownOpening: state.toggles.unknownOpening });
+  const f = periodFigures(input, range, {
+    unknownOpening: state.toggles.unknownOpening,
+    // الجزء 3 (§8): فجوة انقطاع غير محسومة داخل الفترة.
+    absenceGap: unresolvedAbsenceGap(input.movements, range, gapsResolvedUntil(state)),
+  });
   const byCat = expensesByCategory(input, range);
   const empty = f.sales === 0 && f.returnsAndDiscounts === 0 && f.expenses === 0;
 

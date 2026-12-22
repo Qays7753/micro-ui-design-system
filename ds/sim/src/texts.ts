@@ -32,6 +32,7 @@ export const SCREEN_NAMES = {
   driverDirectory: 'دليل السائقين',
   savedListings: 'المحفوظة',
   products: 'منتجاتي',
+  moneyReview: 'راجع فلوسك',
   pricingTool: 'التكلفة والسعر',
   pricingSaved: 'حساباتي المحفوظة',
   hourTool: 'قيمة ساعة عملك',
