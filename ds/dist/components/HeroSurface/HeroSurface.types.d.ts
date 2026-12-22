@@ -25,6 +25,22 @@
  * as it is.
  */
 import type { ReactNode, Ref } from 'react';
+/** البند 1 من 1.2 (لوحة المؤشرات، معتمد): زر اختصار البطل —
+ *  أيقونة وكلمة، بتعبئة role.hero-action-bg، ارتفاع مرئي
+ *  size.control-xs (40) داخل منطقة لمس size.touch-min (48). زران
+ *  كحد أقصى، وهذان الزران لبطاقة «مبيعات اليوم» وحدها (§2.3).
+ */
+export interface HeroSurfaceAction {
+    /** The visible label — «المؤشرات» / «أدواتي». */
+    label: string;
+    /** The screen-reader name when it differs from the painted label
+     *  (§2.1: «المؤشرات» يُقرأ «لوحة المؤشرات»). */
+    srLabel?: string;
+    /** The 20 icon at the text's start (§2.1: layout.button-icon-gap 8). */
+    icon: ReactNode;
+    /** Fires when the button is pressed (ح02، وrole.pressed-on-anchor). */
+    onPress: () => void;
+}
 export interface HeroSurfaceProps {
     /** The label (14/20/500, on-anchor-secondary). */
     label: string;
@@ -70,6 +86,16 @@ export interface HeroSurfaceProps {
      *  at the label line's end inside the hero). The app applies it to the
      *  AmountVisibilityProvider — the library owns no state. */
     onChange?: (visible: boolean) => void;
+    /** البند 1 من 1.2 (لوحة المؤشرات، معتمد): ترتيب القسم 2 من
+     *  MICRO-DASHBOARD-1.0 — اسم البطل (22/600) والفرق في صف واحد
+     *  والرقم تحته والمصدر في نهاية صف الرقم وخط التراكوتا والفاصل.
+     *  `stack` (الافتراضي) يبقي كل بطل قائم كما هو حرفياً. */
+    layout?: 'stack' | 'headline';
+    /** البند 1 من 1.2: زرا الاختصار (اثنان كحد أقصى — §2.3: لبطاقة
+     *  «مبيعات اليوم» وحدها). البطاقة نفسها لا تُضغط (§2.1)،
+     *  والزران يعملان من أول لحظة وحتى في التحميل والخطأ (§2.2).
+     *  مع layout=stack لا يُرسمان (الخيار للبطل الجديد وحده). */
+    actions?: readonly HeroSurfaceAction[];
     /** React 19 ref-as-prop on the root element. */
     ref?: Ref<HTMLElement>;
     /** Standard pass-throughs. */

@@ -21,7 +21,7 @@ import { useEffect, useRef, useState } from 'react';
 import { GOVERNORATE_OPTIONS, DAY_OPTIONS, CAR_OPTIONS } from './filter-options';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
-import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, SidePanel, AppointmentIcon, ViewListIcon, t, overrideTexts, resetTextOverrides } from '@micro/ds';
+import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, t, overrideTexts, resetTextOverrides } from '@micro/ds';
 import { formatDateParts, weekStartOf, fromEpochDays, epochDays, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, SidePanelHandle } from '@micro/ds';
 import { pluralAr, pluralNouns } from '@micro/ds';
@@ -2563,6 +2563,65 @@ export function App() {
               onChange={(visible) => setHidden(!visible)}
             />
           </div>
+          {/* لوحة المؤشرات §2.1/§2.3 (البند 1 من 1.2): بطاقة «مبيعات
+              اليوم» الجديدة — الاسم (22/600) والفرق في صف، والرقم
+              والمصدر، وخط التراكوتا يأخذ ما يبقى من 192، فالفاصل، فزرا
+              «المؤشرات» (يُقرأ «لوحة المؤشرات») و«أدواتي» بأيقونتي
+              insights وtools. اللمس حي: الزران يفتحان Toast. */}
+          <div className="lab-row lab-row--full" data-ds-check="hero-headline">
+            <span className="lab-label">مبيعات اليوم — 192 بالزرين (لوحة المؤشرات)</span>
+            <HeroSurface
+              layout="headline"
+              label="مبيعات اليوم"
+              value="12.500"
+              trailing={t('money.unit')}
+              direction={
+                <>
+                  <DeltaUpIcon />
+                  <span>{hidden ? 'أعلى من أمس' : '18% أعلى من أمس'}</span>
+                </>
+              }
+              debt="من 10 حركات"
+              draft={[9.1, 8.4, 9.6, 8.8, 10.1, 9.4, 11.2]}
+              actions={[
+                {
+                  label: 'المؤشرات',
+                  srLabel: 'لوحة المؤشرات',
+                  icon: <InsightsIcon size={20} />,
+                  onPress: () => setToastText('فتحت لوحة المؤشرات'),
+                },
+                {
+                  label: 'أدواتي',
+                  icon: <ToolsIcon size={20} />,
+                  onPress: () => setToastText('فتحت أدواتي'),
+                },
+              ]}
+              onDismiss={() => setSourceOpen(true)}
+              onChange={(visible) => setHidden(!visible)}
+            />
+          </div>
+          {/* لوحة المؤشرات §2.4: بطاقة «رصيدك» — الصفوف 1–4 نفسها بلا
+              زرين: التراكوتا يأخذ مكان الزرين (65) والحشوة السفلى 20
+              — البطاقتان بالارتفاع نفسه 192. */}
+          <div className="lab-row lab-row--full" data-ds-check="hero-headline-balance">
+            <span className="lab-label">رصيدك — 192 بلا زرين (لوحة المؤشرات)</span>
+            <HeroSurface
+              layout="headline"
+              label="رصيدك"
+              value="595.500"
+              trailing={t('money.unit')}
+              direction={
+                <>
+                  <DeltaUpIcon />
+                  <span>{hidden ? 'أعلى من أمس' : '5% أعلى من أمس'}</span>
+                </>
+              }
+              debt="في 3 صناديق"
+              draft={[9.1, 9.4, 8.8, 9.2, 9.6, 9.4, 9.8]}
+              onDismiss={() => setSourceOpen(true)}
+              onChange={(visible) => setHidden(!visible)}
+            />
+          </div>
           {/* ج5 (MAIN-SCREENS-1.1 §2.2/§2.3 — D-13): the status hero — the
               value is WORDS at title-screen in on-anchor, no toggle
               (§2.2.1: amounts only), and the third line is the fact + the
@@ -2810,6 +2869,27 @@ export function App() {
             <span className="lab-label">{t('state.scrolledToEnd')}</span>
             <div className="lab-bar-stage">
               <ActionBar label={t('button.saveMovement')} onPress={() => setToastText(t('toast.movementSaved'))} leading={false} />
+            </div>
+          </div>
+          {/* أدواتي §1.2 البند 1: emphasis="secondary" — زر الشريط الواحد
+              بوزن الزر الثانوي (تعبئة brand-selected-bg وحبر brand-anchor)
+              لأن النتيجة الحية في الخانة الأمامية هي بطل الشريط، لا
+              «احفظ الحساب». لمس حي: الزر يفتح Toast والخانة معلومات. */}
+          <div className="lab-row lab-row--full" data-ds-check="action-bar-secondary">
+            <span className="lab-label">ثانوي — النتيجة الحية هي البطل (أدواتي)</span>
+            <div className="lab-bar-stage">
+              <ActionBar
+                label="احفظ الحساب"
+                emphasis="secondary"
+                onPress={() => setToastText(t('toast.movementSaved'))}
+                leading
+                leadingContent={
+                  <>
+                    <span className="mds-type-caption">الربح المتوقع</span>
+                    <Money value={2.5} />
+                  </>
+                }
+              />
             </div>
           </div>
         </section>
@@ -3468,6 +3548,30 @@ export function App() {
                   setConfirmSampleKey(k => k + 1);
                 }}
                 onDismiss={() => setConfirmSampleKey(k => k + 1)}
+              />
+            </div>
+          </div>
+          {/* أدواتي §1.2 البند 2: dismissLabel — «رجوع» تُقرأ بالمقلوب في
+              تأكيد الخروج من نموذج غير محفوظ (U3 بند 4 يطلب «تابع
+              التعديل»)؛ كلمات المضيف تحل محل الافتراض بلا تغيير آخر
+              (التركيز الأولي على الرفض كما كان). */}
+          <div className="lab-row lab-row--full" data-ds-check="confirm-sheet-dismiss-label">
+            <span className="lab-label">كلمات رفض المضيف — «تابع التعديل» (أدواتي)</span>
+            <div className="lab-sheet-stage">
+              <ConfirmSheet
+                key={`edit-${confirmSampleKey}`}
+                label="الخروج من الحساب؟"
+                caption="لم يُحفظ الحساب بعد."
+                value="اخرج وأهمل التغييرات"
+                dismissLabel="تابع التعديل"
+                onPress={() => {
+                  setToastText('خرجت وأهملت التغييرات');
+                  setConfirmSampleKey(k => k + 1);
+                }}
+                onDismiss={() => {
+                  setToastText('تابعت التعديل');
+                  setConfirmSampleKey(k => k + 1);
+                }}
               />
             </div>
           </div>

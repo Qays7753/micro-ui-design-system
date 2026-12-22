@@ -2270,7 +2270,7 @@ export declare const arBase: {
     };
     readonly 'qa.collect_pay': {
         readonly kind: "button";
-        readonly text: "تحصيل وسداد";
+        readonly text: "تحصيل أو سداد";
     };
     readonly 'qa.expense': {
         readonly kind: "button";
@@ -3255,6 +3255,10 @@ export declare const arBase: {
     readonly 'hero.retry': {
         readonly kind: "button";
         readonly text: "حاول مرة أخرى";
+    };
+    readonly 'hero.shortcutsSr': {
+        readonly kind: "screen-reader";
+        readonly text: "اختصارات";
     };
     readonly 'orders.showAsList': {
         readonly kind: "button";
@@ -4868,11 +4872,11 @@ export declare const ar: {
     };
     'rating.w3': {
         readonly kind: "help";
-        readonly text: "جيد";
+        readonly text: "مقبول";
     };
     'rating.w4': {
         readonly kind: "help";
-        readonly text: "جيد جداً";
+        readonly text: "جيد";
     };
     'rating.w5': {
         readonly kind: "help";
@@ -6144,11 +6148,11 @@ export declare const ar: {
     };
     'manage.aCollectNow': {
         readonly kind: "button";
-        readonly text: "حصّل الآن";
+        readonly text: "تحصيل";
     };
     'manage.aHideTracker': {
         readonly kind: "button";
-        readonly text: "إخفاء من المتتبّع";
+        readonly text: "حذف من المتتبّع";
     };
     'manage.stCancelled': {
         readonly kind: "badge";
@@ -6332,7 +6336,7 @@ export declare const ar: {
     };
     'manage.qaCollectPay': {
         readonly kind: "button";
-        readonly text: "تحصيل وسداد";
+        readonly text: "تحصيل أو سداد";
     };
     'manage.qaExpense': {
         readonly kind: "button";
@@ -6348,7 +6352,7 @@ export declare const ar: {
     };
     'manage.opCollectPay': {
         readonly kind: "help";
-        readonly text: "تحصيل وسداد";
+        readonly text: "تحصيل أو سداد";
     };
     'manage.opExpense': {
         readonly kind: "help";
@@ -8740,7 +8744,7 @@ export declare const ar: {
     };
     'qa.collect_pay': {
         readonly kind: "button";
-        readonly text: "تحصيل وسداد";
+        readonly text: "تحصيل أو سداد";
     };
     'qa.expense': {
         readonly kind: "button";
@@ -9641,6 +9645,10 @@ export declare const ar: {
     'hero.retry': {
         readonly kind: "button";
         readonly text: "حاول مرة أخرى";
+    };
+    'hero.shortcutsSr': {
+        readonly kind: "screen-reader";
+        readonly text: "اختصارات";
     };
     'orders.showAsList': {
         readonly kind: "button";

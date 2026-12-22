@@ -8,6 +8,11 @@ import type { HTMLAttributes, Ref } from 'react';
 export interface ChartBarItem {
     /** The axis label — from the app via formatPeriod (3.12 item 1). */
     readonly label: string;
+    /** البند 5 من 1.2 (لوحة المؤشرات، معتمد): القصير تحت المحور —
+     *  «22/11» — حين لا يتسع الاسم الكامل («22/11/2026 – 28/11/2026»)
+     *  في خانة عرضها 24. الاسم الكامل يبقى للّمس (شارة القراءة) ولقارئ
+     *  الشاشة؛ الغياب = الاسم الكامل كما كان. */
+    readonly shortLabel?: string;
     /** The bar's value; a negative one draws BELOW the zero line (§8.2). */
     readonly value: number;
     /** MANAGE 3.12 (ن-خ28): incomplete data — no fill, an outline alone. */
