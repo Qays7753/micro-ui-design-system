@@ -399,7 +399,7 @@ export const tokens = {
     "dot-unread": 8,
     "dot-unread-ring": 2,
     "dot-attention": 8,
-    "dot-gallery": 6,
+    "dot-gallery": 8,
     "tile-height": 152,
     "hero-min-height": 152,
     "horizontal-card-width": 260,

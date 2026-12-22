@@ -71,13 +71,13 @@
   inline-size: var(--mds-size-dot-event);
   block-size: var(--mds-size-dot-event);
   border-radius: var(--mds-radius-full);
-  /* R2-D2 (العين الجديدة): --mds-color-surface-track was a DEAD
-     reference (the ladder's name is --mds-color-track) — an invalid
-     computed value left the inactive dots fully transparent, so a
-     4-photo listing showed ONE dot and the user never knew swiping
-     had more. The real token paints them #DDE2E6 on canvas #E8ECEF —
-     visible, and still a whisper next to the active brand-data dot. */
-  background-color: var(--mds-color-track);
+  /* نقطة 8 ومنطقة لمس 48 شفافة (أمر المالك 12/2026، ب-7 من مراجعة
+     الوكيل الخامس): الزر نفسه هو منطقة اللمس 48 فيبقى شفافاً —
+     الرسم القديم كان يدهن --mds-color-track على الزر كله فظهرت
+     دوائر رمادية 48 تحت الصورة بدل نقاط. المرئي هو ::after وحده
+     (نقطة 8 بـ--mds-size-dot-gallery)؛ واللمس 48 باقٍ عبر
+     min-inline/min-block-size أدناه. */
+  background-color: transparent;
   border: none;
   padding: 0;
   /* 23.16: the dot's touch target is the 48 row it sits in. */
@@ -91,8 +91,8 @@
 
 .mds-gallery-dot::after {
   content: '';
-  inline-size: var(--mds-size-dot-event);
-  block-size: var(--mds-size-dot-event);
+  inline-size: var(--mds-size-dot-gallery);
+  block-size: var(--mds-size-dot-gallery);
   border-radius: var(--mds-radius-full);
   background-color: var(--mds-color-track);
 }
