@@ -50,7 +50,7 @@ describe('PeriodSwitcher (BATCH2-SPECS §1.27)', () => {
     expect((container.querySelector('.mds-period-label-text') as HTMLElement).textContent).toBe('10/2026');
   });
 
-  it('the week label «22/11 – 28/11» and the week starts at weekStart (criterion 4)', () => {
+  it('the week label «22/11/2026 – 28/11/2026» (السنة كاملة) and the week starts at weekStart (criterion 4)', () => {
     pinToday();
     // 27/11/2026 is a FRIDAY; weekStart 0 (Sunday, the owner's decision
     // 1.1) → the week 22/11–28/11. The spec's «23/11 – 29/11» is the
@@ -59,12 +59,12 @@ describe('PeriodSwitcher (BATCH2-SPECS §1.27)', () => {
     const { container } = render(
       <PeriodSwitcher value={{ size: 'week', start: '27/11/2026' }} weekStart={0} />,
     );
-    expect((container.querySelector('.mds-period-label-text') as HTMLElement).textContent).toBe('22/11 – 28/11');
+    expect((container.querySelector('.mds-period-label-text') as HTMLElement).textContent).toBe('22/11/2026 – 28/11/2026');
     const { container: c2 } = render(
       <PeriodSwitcher value={{ size: 'week', start: '27/11/2026' }} weekStart={6} />,
     );
     // weekStart 6 (Saturday): the week containing Friday 27/11 starts Saturday 21/11
-    expect((c2.querySelector('.mds-period-label-text') as HTMLElement).textContent).toBe('21/11 – 27/11');
+    expect((c2.querySelector('.mds-period-label-text') as HTMLElement).textContent).toBe('21/11/2026 – 27/11/2026');
     expect(weekStartOf({ year: 2026, month: 11, day: 27 }, 0)).toEqual({ year: 2026, month: 11, day: 22 });
   });
 
@@ -204,7 +204,7 @@ describe('PeriodSwitcher (BATCH2-SPECS §1.27)', () => {
     pinToday();
     const week = formatPeriod({ size: 'week', start: '23/11/2026' }, 0);
     // 23/11 is a Monday — the grid snaps the week to its Sunday 22/11
-    expect(week.text).toBe('22/11 – 28/11');
+    expect(week.text).toBe('22/11/2026 – 28/11/2026');
     expect(week.spoken).toBe('22 تشرين الثاني إلى 28 تشرين الثاني 2026');
     const custom = formatPeriod({ size: 'custom', start: '01/11/2026', end: '15/11/2026' }, 0);
     expect(custom.spoken).toBe('1 تشرين الثاني إلى 15 تشرين الثاني 2026');
