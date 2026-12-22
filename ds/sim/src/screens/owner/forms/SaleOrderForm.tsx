@@ -65,17 +65,36 @@ export function SaleOrderForm({
   onDone,
   editOrderId,
   initialDate,
+  recon,
+  onDispatch,
 }: {
   onDone: () => void;
   /** وضع التعديل (من P-21): R-17 — تحديث مباشر بلا حركة. */
   editOrderId?: string;
   /** K3.3: «أضف طلباً ليوم X» يفتح النموذج بتاريخ X نفسه. */
   initialDate?: string;
+  /** وضع المطابقة (من P-52): الفرق المكتشَف — التاريخ مقفل على
+   *  اليوم، والزر الوحيد «حفظ وتم التسليم»، والتحصيل «المبلغ
+   *  كاملاً» على صندوق الفرق (حُسم: G-21). */
+  recon?: { fund: FundId; amount: number } | null;
+  /** عدّاد الرصد في الاختبارات: كل dispatch يمر من هنا. */
+  onDispatch?: () => void;
 }) {
   const state = useSim();
-  const dispatch = useSimDispatch();
+  const dispatchRaw = useSimDispatch();
+  const dispatch: typeof dispatchRaw = (action) => {
+    onDispatch?.();
+    return dispatchRaw(action);
+  };
   const editOrder = editOrderId ? state.orders.find((o) => o.id === editOrderId) : undefined;
-  const editingDelivered = editOrder ? editOrder.status === 'completed' || editOrder.status === 'deliveredUnpaid' : false;
+  const editingDelivered = editOrder
+    ? editOrder.status === 'completed' || editOrder.status === 'deliveredUnpaid'
+    : false;
+  // وضع التعديل — الملغى: الحقول المتاحة اسم العميل وتاريخ
+  // التسجيل والملاحظة فقط (R-17).
+  const editingCancelled = editOrder ? editOrder.status === 'cancelled' : false;
+  // وضع المطابقة: كله مقفل على قيم G-21.
+  const reconMode = recon != null;
 
   // أوصاف البنود السابقة (اقتراحات P-61): من طلبات المحاكاة.
   const knownDescs = useMemo(() => {
@@ -93,9 +112,11 @@ export function SaleOrderForm({
   const [dateIso, setDateIso] = useState<string>(editOrder?.dueDate ?? initialDate ?? SIM_TODAY);
   const [customer, setCustomer] = useState(editOrder?.customer ?? '');
   const [manualTotal, setManualTotal] = useState<string | null>(null);
-  const [moneyAnswer, setMoneyAnswer] = useState<'none' | 'full' | 'part'>('full');
+  const [moneyAnswer, setMoneyAnswer] = useState<'none' | 'full' | 'part'>(
+    reconMode ? 'full' : editOrderId ? 'none' : 'full',
+  );
   const [partAmount, setPartAmount] = useState('');
-  const [fund, setFund] = useState<FundId>('cash');
+  const [fund, setFund] = useState<FundId>(recon?.fund ?? 'cash');
   const [showMore, setShowMore] = useState(false);
   const [deliveryCost, setDeliveryCost] = useState('');
   const [deliveryFromPersonal, setDeliveryFromPersonal] = useState(false);
@@ -103,6 +124,18 @@ export function SaleOrderForm({
   const [error, setError] = useState<string | null>(null);
 
   const isFuture = dateIso > SIM_TODAY;
+  // ── الأوضاع ──
+  // المطابقة: التاريخ مقفل على اليوم، والزر الوحيد «حفظ وتم
+  // التسليم»، والتحصيل كامل على صندوق الفرق، والسعر يطابق الفرق.
+  // التعديل قبل التسليم: البنود والسعر والتاريخ تُعدّل (R-17 —
+  // الحفظ تحديث مباشر بلا حركة). بعده: للقراءة. الملغى: العميل
+  // وتاريخ التسجيل والملاحظة فقط.
+  // G-21: المطابقة تقفل التاريخ والتحصيل وحدهما — البنود
+  // والسعر يدخلان (المستخدم يسجّل ما باعه بالفرق المكتشَف).
+  const linesEditable = !editingCancelled && !editingDelivered;
+  const priceEditable = !editingCancelled && !editingDelivered;
+  const dateEditable = !editingCancelled && !reconMode && !editingDelivered;
+  const moneyLocked = reconMode || editingDelivered || editingCancelled;
   const computedTotal = lines.reduce((s, l) => s + Math.round(l.qty * l.unitPrice), 0);
   const total = manualTotal !== null ? fils(manualTotal) : computedTotal;
   const totalValid = Number.isFinite(total) && total > 0;
@@ -246,6 +279,26 @@ export function SaleOrderForm({
     // — الـreducer يعيّن الرقم نفسه؛ نوقّع رقم الطلب في الخطوة
     // التالية بقراءة أحدث طلب بعد الحفظ عبر تمريره من خطوة للتي
     // بعدها (الحركات مع order/deliver تُرسل في نفس النقرة).
+    if (orderId) {
+      // وضع التعديل — R-17: تحديث مباشر بلا أي حركة مالية.
+      const patch: Parameters<typeof dispatch>[0] extends never ? never : {
+        customer?: string | null;
+        content?: string | null;
+        price?: number | null;
+        dueDate?: string | null;
+        lines?: SaleLine[] extends never ? never : { product: string; qty: number; unit: string; price: number }[];
+      } = {};
+      patch.customer = customer.trim() || null;
+      patch.content = note;
+      if (!editingCancelled) {
+        if (totalValid) patch.price = total;
+        if (dateEditable) patch.dueDate = dateIso;
+        patch.lines = lines.map((l) => ({ product: l.desc, qty: l.qty, unit: l.unit, price: Math.round(l.unitPrice) }));
+      }
+      dispatch({ type: 'order/edit', id: orderId, patch });
+      onDone();
+      return;
+    }
     if (!orderId) {
       dispatch({
         type: 'order/save',
@@ -290,51 +343,79 @@ export function SaleOrderForm({
       variant="form"
       size="full"
       onDismiss={onDone}
-    >        {/* 2. البنود */}
-        <span className="mds-amount-field-label mds-type-label">البنود</span>
-        {lines.length === 0 ? <p className="sim-form-help">أضف بنداً واحداً على الأقل.</p> : null}
-        {lines.map((l) => (
-          <button
-            key={l.key}
-            type="button"
-            className="sim-sale-line"
-            aria-label={`تعديل، ${l.desc}`}
-            onClick={() => setEditingLine(l)}
-          >
-            <span className="sim-sale-line__desc">{l.desc}</span>
-            <span className="sim-sale-line__meta">{`${l.qty} ${l.unit} · ${fmt(Math.round(l.qty * l.unitPrice))} د`}</span>
-          </button>
-        ))}
-        <Button variant="secondary" onPress={() => { setPicking(true); }}>إضافة منتج</Button>
+    >        {/* 2. البنود — R-17: للقراءة بعد التسليم وفي الملغى والمطابقة */}
+        {lines.length > 0 || !editingCancelled ? (
+          <span className="mds-amount-field-label mds-type-label">البنود</span>
+        ) : null}
+        {lines.length === 0 && linesEditable ? <p className="sim-form-help">أضف بنداً واحداً على الأقل.</p> : null}
+        {lines.map((l) =>
+          linesEditable ? (
+            <button
+              key={l.key}
+              type="button"
+              className="sim-sale-line"
+              aria-label={`تعديل، ${l.desc}`}
+              onClick={() => setEditingLine(l)}
+            >
+              <span className="sim-sale-line__desc">{l.desc}</span>
+              <span className="sim-sale-line__meta">{`${l.qty} ${l.unit} · ${fmt(Math.round(l.qty * l.unitPrice))} د`}</span>
+            </button>
+          ) : (
+            <div key={l.key} className="sim-sale-line sim-sale-line--locked">
+              <span className="sim-sale-line__desc">{l.desc}</span>
+              <span className="sim-sale-line__meta">{`${l.qty} ${l.unit} · ${fmt(Math.round(l.qty * l.unitPrice))} د`}</span>
+            </div>
+          ),
+        )}
+        {linesEditable ? (
+          <Button variant="secondary" onPress={() => { setPicking(true); }}>إضافة منتج</Button>
+        ) : null}
 
-        {/* 3. السعر النهائي */}
-        <AmountField
-          label="السعر النهائي"
-          value={manualTotal ?? fmt(computedTotal)}
-          onChange={(v) => setManualTotal(v)}
-          caption={expectedProfit !== null ? `الربح المتوقع ${fmt(expectedProfit)} د` : undefined}
-        />
+        {/* 3. السعر النهائي — قبل التسليم بس فقط (R-17) */}
+        {!editingCancelled ? (
+          priceEditable ? (
+            <AmountField
+              label="السعر النهائي"
+              value={manualTotal ?? fmt(computedTotal)}
+              onChange={(v) => setManualTotal(v)}
+              caption={expectedProfit !== null ? `الربح المتوقع ${fmt(expectedProfit)} د` : undefined}
+            />
+          ) : (
+            <AmountField
+              label="السعر النهائي"
+              value={manualTotal ?? fmt(computedTotal)}
+              disabled
+              caption={expectedProfit !== null ? `الربح المتوقع ${fmt(expectedProfit)} د` : undefined}
+            />
+          )
+        ) : null}
 
         {/* 4. تاريخ التسليم المخطط — البند 171.3: سطر التسمية
             الظاهر فوق الرقاقات (23.1 — label الخاصية اسم وصول فقط)،
             و171.4: بلا min — المرجع يسمح بأي تاريخ من التقويم،
             و«اليوم أو قبله» بيع مباشر. */}
         <span className="mds-amount-field-label mds-type-label">تاريخ التسليم المخطط</span>
-        <DateQuickChips
-          label="تاريخ التسليم المخطط"
-          items={[
-            { value: isoToDisplay(SIM_TODAY), label: 'اليوم' },
-            { value: isoToDisplay(nextDay(SIM_TODAY)), label: 'غداً' },
-          ]}
-          value={isoToDisplay(dateIso)}
-          onChange={(v) => {
-            const iso = displayToIso(v);
-            setDateIso(iso);
-          }}
-        />
+        {dateEditable ? (
+          <DateQuickChips
+            label="تاريخ التسليم المخطط"
+            items={[
+              { value: isoToDisplay(SIM_TODAY), label: 'اليوم' },
+              { value: isoToDisplay(nextDay(SIM_TODAY)), label: 'غداً' },
+            ]}
+            value={isoToDisplay(dateIso)}
+            onChange={(v) => {
+              const iso = displayToIso(v);
+              setDateIso(iso);
+            }}
+          />
+        ) : (
+          // R-17 / G-21: مقفول — التاريخ بالأرقام للقراءة
+          // (المطابقة: مقفول على تاريخ المطابقة = اليوم).
+          <p className="sim-form-help">{`تاريخ التسليم المخطط: ${isoToDisplay(dateIso)}`}</p>
+        )}
 
-        {/* 5. اسم العميل */}
-        {needsCustomer || needsCustomerDirect || showMore ? (
+        {/* 5. اسم العميل — الملغى: متاح دائمًا (R-17). */}
+        {editingCancelled || needsCustomer || needsCustomerDirect || showMore ? (
           <TextField
             label="اسم العميل"
             value={customer}
@@ -343,20 +424,28 @@ export function SaleOrderForm({
           />
         ) : null}
 
-        {/* 6. سؤال الفلوس حسب التاريخ */}
-        <span className="mds-amount-field-label mds-type-label">
-          {isFuture ? 'هل استلمت دفعة؟' : 'هل حصّلت مبلغاً الآن؟'}
-        </span>
-        <SegmentedControl
-          label={isFuture ? 'هل استلمت دفعة؟' : 'هل حصّلت مبلغاً الآن؟'}
-          value={moneyAnswer}
-          onChange={(v) => setMoneyAnswer(v as 'none' | 'full' | 'part')}
-          leading={
-            isFuture
-              ? [{ value: 'none', label: 'لا' }, { value: 'full', label: 'المبلغ كاملاً' }, { value: 'part', label: 'جزء' }]
-              : [{ value: 'none', label: 'لا' }, { value: 'full', label: 'المبلغ كاملاً' }, { value: 'part', label: 'جزء' }]
-          }
-        />
+        {/* 6. سؤال الفلوس حسب التاريخ — المطابقة: مقفل على
+            «المبلغ كاملاً» بصندوق الفرق (G-21)؛ الملغى: بلا سؤال. */}
+        {editingCancelled ? null : (
+          <span className="mds-amount-field-label mds-type-label">
+            {isFuture ? 'هل استلمت دفعة؟' : 'هل حصّلت مبلغاً الآن؟'}
+          </span>
+        )}
+        {editingCancelled ? null : moneyLocked ? (
+          // G-21: التحصيل مقفل كاملًا — سطر للمستخدم لا يتغير.
+          <p className="sim-form-help">{`المبلغ كاملاً — ${FUNDS.find((f) => f.id === fund)?.name ?? 'نقد'}`}</p>
+        ) : (
+          <SegmentedControl
+            label={isFuture ? 'هل استلمت دفعة؟' : 'هل حصّلت مبلغاً الآن؟'}
+            value={moneyAnswer}
+            onChange={(v) => setMoneyAnswer(v as 'none' | 'full' | 'part')}
+            leading={
+              isFuture
+                ? [{ value: 'none', label: 'لا' }, { value: 'full', label: 'المبلغ كاملاً' }, { value: 'part', label: 'جزء' }]
+                : [{ value: 'none', label: 'لا' }, { value: 'full', label: 'المبلغ كاملاً' }, { value: 'part', label: 'جزء' }]
+            }
+          />
+        )}
         {moneyAnswer === 'part' ? (
           <AmountField label="مبلغ الجزء" value={partAmount} onChange={(v) => setPartAmount(v)} />
         ) : null}
@@ -371,11 +460,11 @@ export function SaleOrderForm({
         ) : null}
 
         {/* 7. إظهار المزيد */}
-        {!showMore ? (
+        {!showMore && !editingCancelled ? (
           <Button variant="text" onPress={() => setShowMore(true)}>إظهار المزيد</Button>
         ) : (
           <>
-            {!needsCustomer && !needsCustomerDirect ? (
+            {!needsCustomer && !needsCustomerDirect && !editingCancelled ? (
               <TextField label="اسم العميل" value={customer} onChange={(v) => setCustomer(v)} />
             ) : null}
             <AmountField
@@ -399,17 +488,27 @@ export function SaleOrderForm({
         {error ? <p className="sim-form-help sim-form-help--error">{error}</p> : null}
         <SaveState saveState="draft" />
         {/* 8. شريط الحفظ حسب التاريخ */}
-        {/* «حفظ فقط» (a.save_only): للطلب المستقبلي — قبل شريط
-            الحفظ لأن ActionBar يحمل الزر الأساسي وحده (ت6). */}
-        {isFuture ? (
+        {/* «حفظ فقط» (a.save_only): للطلب المستقبلي فقط — ليس في
+            المطابقة (زرها الوحيد «حفظ وتم التسليم» — G-21) ولا
+            في التعديل (R-17: تحديث مباشر) ولا الملغى. */}
+        {isFuture && !reconMode && !editOrder ? (
           <Button variant="secondary" disabled={!complete} onPress={() => save(false)}>حفظ فقط</Button>
         ) : null}
-        {/* شريط الحفظ حسب التاريخ — ActionBar مثبت أسفل الورقة (ت6). */}
-        <ActionBar
-          label={isFuture || editingDelivered ? 'حفظ' : 'حفظ وتم التسليم'}
-          disabled={!complete}
-          onPress={() => save(isFuture || editingDelivered ? false : true)}
-        />
+        {/* شريط الحفظ حسب الوضع — ActionBar مثبت أسفل الورقة (ت6).
+            بعد التسليم: نموذج قراءة بلا شريط حفظ أصلًا (R-17). */}
+        {editingDelivered && !reconMode ? null : (
+          <ActionBar
+            label={
+              reconMode || (!isFuture && !editingDelivered)
+                ? 'حفظ وتم التسليم'
+                : 'حفظ'
+            }
+            disabled={!complete}
+            onPress={() =>
+              save(reconMode || (!isFuture && !editingDelivered) ? true : false)
+            }
+          />
+        )}
       </Sheet>
     );
 }

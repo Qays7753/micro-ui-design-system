@@ -78,6 +78,7 @@ export type Screen =
   | 'hourTool' // أدواتي-2: «قيمة ساعة عملك» (MICRO-TOOLS-1.0 §4.1 — المالك)
   | 'quantityTool' // أدواتي-3: «كم أحتاج أن أبيع؟» (§4.2 — المالك)
   | 'shareTool' // أدواتي-4: «نصيب المشروع من فاتورة» (§4.3 — المالك)
+  | 'ideaTool' // أدواتي-5: «راجع فكرتك» (§4.4 — المالك)
   | 'indicators' // لوحة المؤشرات (MICRO-DASHBOARD-1.0 §3) — الوكيل الأول
   | 'incomeList' // قائمة الدخل (§4.2 — تتبع فترة اللوحة)
   | 'financialPosition' // المركز المالي (§4.3)
@@ -529,6 +530,7 @@ export type SimAction =
   | { type: 'draft/save' }
   | { type: 'draft/discard' }
   | { type: 'order/save'; input: OrderInput }
+  | { type: 'order/edit'; id: string; patch: Partial<{ customer: string | null; content: string | null; price: number | null; dueDate: string | null; lines: OrderInput['lines'] }> }
   | { type: 'order/deliver'; id: string }
   | { type: 'order/status'; id: string } // جولة المستخدم: اعتماد طلب «يحتاج مراجعة» — يرفع العلم فقط
   // القرار 80ب (الدفعة الأولى) — القيود من manageOps (Q15/Q16/Q17):
