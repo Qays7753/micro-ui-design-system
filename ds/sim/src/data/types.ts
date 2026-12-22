@@ -102,6 +102,15 @@ export interface Movement {
   linkedDeliveryId?: string;
   /** false = the unsaved draft (never counted in any balance or sum). */
   saved: boolean;
+  /**
+   * Q19 — تسوية مطابقة بفرق غير مفسَّر (P-53): حركة op 'reconcile'
+   * موسومة بهذا العلم يصحّح رصيد الصندوق ولا تدخل الربح أبدًا (الثابت
+   * I5)، وتُعرض في لوحة المؤشرات بجانب الربح بصيغة «يوجد نقص/توجد زيادة
+   * {amount} غير مفسَّر/ة» (§13.8). عقد البيانات للوحة المؤشرات (الوكيل
+   * الأول يقرؤه من هنا): مجموع إشارات هذه الحركات وحدها = الفرق غير
+   * المفسَّر للفترة.
+   */
+  unexplained?: boolean;
 }
 
 export type DebtSide = 'forYou' | 'againstYou';

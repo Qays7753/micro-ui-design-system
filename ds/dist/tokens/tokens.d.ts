@@ -82,6 +82,8 @@ export declare const tokens: {
         readonly "selected-pressed": "brand-selected-pressed";
         readonly "selected-ink": "brand-anchor";
         readonly error: "status-problem-fg";
+        readonly "hero-action-bg": "value-flash-on-anchor";
+        readonly "hero-divider": "value-flash-on-anchor";
     };
     readonly font: {
         readonly display: "'Rubik', 'IBM Plex Sans Arabic', sans-serif";
@@ -440,6 +442,7 @@ export declare const tokens: {
             readonly sm: 28;
             readonly lg: 96;
         };
+        readonly "hero-headline-min-height": 192;
     };
     readonly motion: {
         readonly duration: {
