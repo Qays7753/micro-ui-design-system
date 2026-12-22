@@ -19,6 +19,10 @@
  *   بقي فيه فرق (Q19 — يصحح الرصيد ولا يدخل الربح).
  */
 import { useState } from 'react';
+/* إصلاح ميكانيكي من الوكيل الأول (22/12/2026): سطرا InlineBanner
+   وNameField بقيا مستوردين بلا استعمال من رفعة 3bdfd4c0 فكسرا
+   typecheck ‏ds/sim على main لكل الوكلاء — حُذفا وحدهما وبلا أي مس
+   آخر بملف الوكيل الثالث. */
 import {
   ActionBar,
   AmountField,
