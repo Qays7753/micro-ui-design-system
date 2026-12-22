@@ -313,9 +313,7 @@ function NeedsYouCard({ item }: { item: ReturnType<typeof todayNeedsYouList>[num
       caption={`${o?.content ?? ''} · طلب ${item.ref}`}
       value={o?.price !== null && o?.price !== undefined ? moneyText(o.price) : undefined}
       badge={
-        item.kind === 'needsReview' ? (
-          <StatusBadge tone="waiting" label="يحتاج مراجعة" />
-        ) : item.kind === 'incomplete' ? (
+        item.kind === 'incomplete' ? (
           <StatusBadge tone="waiting" label="بيانات غير مكتملة" />
         ) : (
           <StatusBadge tone="waiting" label="مُسلّم – بانتظار الدفع" />

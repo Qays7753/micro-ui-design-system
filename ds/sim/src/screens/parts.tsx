@@ -518,7 +518,7 @@ export function projectView(s: SimState): ProjectView {
 // ── The live «يحتاجك» selectors (§5.1's fixed order, from the live state) ─
 
 export interface NeedsItem {
-  kind: 'quote' | 'needsReview' | 'overdueReceivable' | 'negativeFund' | 'incomplete' | 'deliveredUnpaid' | 'proposal' | 'draft';
+  kind: 'quote' | 'overdueReceivable' | 'negativeFund' | 'incomplete' | 'deliveredUnpaid' | 'proposal' | 'draft';
   ref: string;
   /** The object's display line (e.g. «ت1 · عرض سعر ساري 3 د»). */
   line: string;
@@ -538,9 +538,6 @@ export function todayNeedsYouList(s: SimState): NeedsItem[] {
       ref: quote.id,
       line: `عرض سعر ساري من ${quote.driver ?? 'السائق'} ${valid ? moneyText(valid.amount) : ''} د`,
     });
-  }
-  for (const o of view.orders.filter((o) => o.needsReview)) {
-    out.push({ kind: 'needsReview', ref: o.id, line: `طلب ${o.id} · ${o.content}` });
   }
   for (const d of view.debts.filter((d) => d.side === 'forYou' && d.overdue && !d.settled)) {
     out.push({ kind: 'overdueReceivable', ref: d.id, line: `${d.party}: ${moneyText(d.remaining)} د · ${debtAgeWord(d.since)}` });
@@ -662,7 +659,6 @@ export function needsCard(kind: NeedsItem['kind']): string {
       return 'FundCard';
     case 'proposal':
       return 'IssueProposalCard';
-    case 'needsReview':
     case 'incomplete':
     case 'deliveredUnpaid':
       return 'OrderCard';

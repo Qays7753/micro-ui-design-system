@@ -267,7 +267,6 @@ export function visibleListings(listings: readonly Listing[]): Listing[] {
 export function todayNeedsYou(): { kind: string; ref: string; reason: string }[] {
   return [
     { kind: 'quote', ref: 'ت1', reason: 'عروض أسعار سارية' },
-    { kind: 'needsReview', ref: '1203', reason: 'طلبات «يحتاج مراجعة»' },
     { kind: 'overdueReceivable', ref: 'د2', reason: 'المستحقات المتأخرة' },
     { kind: 'incomplete', ref: '1190', reason: 'بيانات غير مكتملة' },
     { kind: 'deliveredUnpaid', ref: '1172', reason: 'طلبات بانتظار التحصيل' },

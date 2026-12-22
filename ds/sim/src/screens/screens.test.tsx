@@ -118,10 +118,12 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.queryByText('عروض')).toBeNull();
     // «يحتاجك» حتى 3 بالترتيب الثابت — بالبطاقات الحقيقية:
     // بطاقة العرض caption «عرض سعر ساري» من عمر الزعبي (بزر القبول
-    // الثانوي §4.2-2)، وOrderCard لطلب 1203، و1190.
+    // الثانوي §4.2-2)، وOrderCard لطلب 1190 (1203 خرج بإلغاء needsReview — القرار 80).
     // عيب جولة التصليح 7هـ: لا رمز ت1 الداخلي في العنوان.
     expect(screen.getAllByText('عرض سعر ساري').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText(/طلب 1203/).length).toBeGreaterThanOrEqual(1);
+    // 1203 خرج من «يحتاجك» بإلغاء needsReview (القرار 80) —
+    // يصير مجدولًا بتاريخه المستقبلي 30/11 فلا يظهر هنا.
+    expect(screen.queryByText(/طلب 1203/)).toBeNull();
     expect(screen.getAllByText(/طلب 1190/).length).toBeGreaterThanOrEqual(1);
     // ق3 + ف-ت4: المتأخرة قبل «طلبات اليوم والغد»، والطلب المتأخر معلَّم.
     const body = document.querySelector('[data-sim-screen-body="today"]')!;
@@ -577,16 +579,16 @@ describe('SA7أ — the owner screens (§5.1)', () => {
   });
 
   test('the needs-you selectors: the fixed order from the live data (كلمات مانج)', () => {
-    // The static trial data order: ت1 (quote), 1203 (needsReview flag), د2
-    // (overdue receivable), حساب سالب (synthetic), 1190 (incomplete),
-    // 1172 (deliveredUnpaid), ت3 (proposal), draft.
+    // The static trial data order: ت1 (quote), د2 (overdue receivable),
+    // حساب سالب (synthetic), 1190 (incomplete), 1172 (deliveredUnpaid),
+    // ت3 (proposal), draft. (needsReview أُلغي — القرار 80.)
     const state = {
       deliveries: [
         { id: 'ت1', status: 'quoteArrived', quotes: [{ amount: 3000, state: 'valid', time: '10:40' }] },
         { id: 'ت3', status: 'failed', issueClosed: false },
       ],
       orders: [
-        { id: '1203', project: 'yasmine', status: 'scheduled', needsReview: true, content: 'بدلة كاملة', customer: 'خالد الزعبي' },
+        { id: '1203', project: 'yasmine', status: 'scheduled', content: 'بدلة كاملة', customer: 'خالد الزعبي' },
         { id: '1190', project: 'yasmine', status: 'scheduled', missing: ['السعر'], content: 'تعديل فستان', customer: 'سلمى الحوراني' },
         { id: '1172', project: 'yasmine', status: 'deliveredUnpaid', content: 'عباءة مطرزة', customer: 'سلمى الحوراني' },
       ],
@@ -602,7 +604,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
       listings: [],
     } as unknown as Parameters<typeof todayNeedsYouList>[0];
     const needs = todayNeedsYouList(state).map((n) => n.kind);
-    expect(needs).toEqual(['quote', 'needsReview', 'overdueReceivable', 'negativeFund', 'incomplete', 'deliveredUnpaid', 'proposal', 'draft']);
+    expect(needs).toEqual(['quote', 'overdueReceivable', 'negativeFund', 'incomplete', 'deliveredUnpaid', 'proposal', 'draft']);
     // مانج P-10's س.overdue_receivable: «{name}: {amount} منذ {age}».
     const line = todayNeedsYouList(state).find((n) => n.kind === 'overdueReceivable')!.line;
     expect(line).toContain('أبو محمد (بقالة النور): 12.500 د · منذ يومين');

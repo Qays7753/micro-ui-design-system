@@ -543,7 +543,6 @@ export type SimAction =
   | { type: 'order/save'; input: OrderInput }
   | { type: 'order/edit'; id: string; patch: Partial<{ customer: string | null; content: string | null; price: number | null; dueDate: string | null; lines: OrderInput['lines'] }> }
   | { type: 'order/deliver'; id: string }
-  | { type: 'order/status'; id: string } // جولة المستخدم: اعتماد طلب «يحتاج مراجعة» — يرفع العلم فقط
   // القرار 80ب (الدفعة الأولى) — القيود من manageOps (Q15/Q16/Q17):
   | {
       type: 'order/cancelSale';
