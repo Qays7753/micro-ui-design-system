@@ -228,6 +228,18 @@ export function SimPanel({
               <span>أداة «نصيب المشروع من فاتورة»</span>
               <span className="sim-panel__row-end">أدواتي 4</span>
             </button>
+            <button
+              type="button"
+              className="sim-panel__row"
+              data-sim-open-idea-tool=""
+              onClick={() => {
+                dispatch({ type: 'ui/navigate', screen: 'ideaTool', kind: 'forward' });
+                onDismiss();
+              }}
+            >
+              <span>أداة «راجع فكرتك»</span>
+              <span className="sim-panel__row-end">أدواتي 5</span>
+            </button>
             {/* عيب جولة التصليح 9: جملة أداة قياس الميكروفون انتقلت من
                 ورقة «اسأل» (خطاب مستخدم) إلى هنا — لوحة المطوّر مكانها
                 الطبيعي (ت16/ح36). */}

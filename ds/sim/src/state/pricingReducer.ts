@@ -34,12 +34,19 @@ export function pricingReducer(state: SimState, action: PricingAction): SimState
     case 'pricing/exitAsk':
       return withPricing(state, { exitAsk: action.ask });
     case 'pricing/exitDiscard':
-      // «تجاهل»: الخروج — المسودة تُفرغ والعودة للشاشة التي فُتحت منها.
-      return {
-        ...state,
-        ui: { ...state.ui, screen: state.ui.prevScreen ?? 'today', navKind: 'back', prevScreen: null, navStack: [] },
-        pricing: { ...state.pricing, draft: null, dirty: false, exitAsk: false, openSavedId: null },
-      };
+      // «تجاهل»: الخروج — المسودة تُفرغ والعودة للشاشة التي فُتحت منها
+      // الأداة. فرقعة السلسلة كما في ui/back نفسه (لا تصفيرها): الأداة 1
+      // تُفتح من «راجع فكرتك» (زر «افتح التكلفة والسعر» — §4.4) ومن
+      // «حساباتي المحفوظة» ومن «أدواتي»، والرجوع الثاني بعدها يعمل.
+      {
+        const navStack = state.ui.navStack.slice(0, -1);
+        const prevScreen = navStack.length ? navStack[navStack.length - 1]! : null;
+        return {
+          ...state,
+          ui: { ...state.ui, screen: state.ui.prevScreen ?? 'today', navKind: 'back', prevScreen, navStack },
+          pricing: { ...state.pricing, draft: null, dirty: false, exitAsk: false, openSavedId: null },
+        };
+      }
     case 'pricing/newAccount':
       // «ابدأ من جديد» في حساب محفوظ: حساب جديد فارغ والمحفوظ كما هو.
       return withPricing(state, { openSavedId: null, draft: null, dirty: false, exitAsk: false });
