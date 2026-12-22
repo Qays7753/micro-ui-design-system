@@ -192,7 +192,13 @@ export function OrdersScreen() {
   /* ── ب3-7: القياس الحي لللاصق — كل ارتفاع من عنصره لا من رقم ──
    * الشريط، وصف الشهر، وطيات الطيّ (أسماء + صف واحد + مقبض). تُكتب
    * متغيرات CSS على جسم الشاشة فتصح الإزاحات بخط 200% (ResizeObserver
-   * يعيد القراءة حين تنمو الأسطر)، وقيم jsdom الصفرية لا تُكتب. */
+   * يعيد القراءة حين تنمو الأسطر)، وقيم jsdom الصفرية لا تُكتب.
+   * عناصر الشبكة تُسأل من DOM المكدس نفسه لا من gridRef: تأثيرات
+   * الابن (التي تسند foldRef) تجري بعد تأثيرات الأب كله، فالقراءة
+   * عبر الجذر في أول تركيب — أو عند أي إعادة تركيب للتقويم (العودة
+   * من «القائمة») — تجد قيمة فارغة فلا يُكتب نطاق الطيّ أبداً ويبقى
+   * البديل الرمزي وحده (يصح عند 100% ويكذب عند 200%): 56/56/92 حية
+   * الآن في كل تركيب. */
   const stackRef = useRef<HTMLDivElement | null>(null);
   const toolsRef = useRef<HTMLDivElement | null>(null);
   useLayoutEffect(() => {
@@ -201,10 +207,9 @@ export function OrdersScreen() {
     if (!stack) return undefined;
     const bar = stack.closest('.sim-screen')?.querySelector<HTMLElement>('.mds-context-bar') ?? null;
     const tools = toolsRef.current;
-    const gridRoot = gridRef.current?.root() ?? null;
-    const names = gridRoot?.querySelector<HTMLElement>('.mds-month-days') ?? null;
-    const row = gridRoot?.querySelector<HTMLElement>('.mds-month-week') ?? null;
-    const hz = gridRoot?.querySelector<HTMLElement>('.mds-month-collapse') ?? null;
+    const names = stack.querySelector<HTMLElement>('.mds-month-days') ?? null;
+    const row = stack.querySelector<HTMLElement>('.mds-month-week') ?? null;
+    const hz = stack.querySelector<HTMLElement>('.mds-month-collapse') ?? null;
     const write = () => {
       const barH = bar?.offsetHeight ?? 0;
       const toolsH = tools?.offsetHeight ?? 0;
@@ -218,7 +223,9 @@ export function OrdersScreen() {
     const ro = new ResizeObserver(write);
     if (bar) ro.observe(bar);
     if (tools) ro.observe(tools);
-    if (gridRoot) ro.observe(gridRoot);
+    if (names) ro.observe(names);
+    if (row) ro.observe(row);
+    if (hz) ro.observe(hz);
     return () => ro.disconnect();
   }, [view]);
 
