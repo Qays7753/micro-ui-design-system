@@ -5921,8 +5921,11 @@ function LabTileFoldGarden() {
           }}
         />
       </div>
+      {/* بند 180: التاريخ المختار بصيغة العرض المعتمدة — أرقام dd/mm
+          داخل عزل LTR كما في كل تاريخ مرئي (13.21)، وكلمة «اليوم»
+          خارج العزل كما هي. */}
       <div className="lab-tile-fold__title" role="heading" aria-level={3}>
-        {selected === '22/12/2026' ? 'اليوم' : selected}
+        {selected === '22/12/2026' ? 'اليوم' : IsolatedText({ text: selected })}
       </div>
       <div className="lab-tile-fold__list">
         <Surface>
