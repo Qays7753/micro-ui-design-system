@@ -183,7 +183,12 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
    screenPresence (جزء التطبيق — يبقى مثالًا عند النقل)، وCSS القواعد
    انتقل إلى motion.css كما هو. الجديدة تدخل والخارجة تخرج؛ الخارجة
    pointer-events:none (3.5-1) وfill forwards تمسك حالتها الأخيرة حتى
-   يحذفها screenPresence. */
+   يحذفها screenPresence.
+   ح10 بعد قرار المالك 81و (22/12/2026 — SCREEN-TRANSITION-GHOST): لا
+   تلاشٍ متقاطع بين التبويبات — القديمة تُحذف من أول إطار والداخلة
+   تدخل وحدها (enter-tab أدناه)؛ قواعد exit-tab حُذفت من المحاكاة
+   كلها (المستويات والسائق معها) ولا تُركّب طبقة خارغة أصلاً في
+   screenPresence عند التبويب. */
 @keyframes ds-screen-in-forward {
   from {
     transform: translateX(-100%);
@@ -212,15 +217,6 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
   to {
     opacity: 1;
     transform: none;
-  }
-}
-
-@keyframes ds-screen-out-tab {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
   }
 }
 
@@ -278,10 +274,7 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
     calc(var(--ds-motion-tab-in) * var(--ds-motion-scale)) var(--ds-motion-ease-micro);
 }
 
-[data-ds-motion-tier] [data-ds-screen='exit-tab'] {
-  animation: ds-screen-out-tab
-    calc(var(--ds-motion-tab-out) * var(--ds-motion-scale)) var(--ds-motion-ease-exit) forwards;
-}
+/* exit-tab لا وجود له بعد قرار 81و: القديمة تُحذف من أول إطار. */
 
 [data-ds-motion-tier] [data-ds-screen='enter-back'] {
   animation: ds-screen-in-back
@@ -305,12 +298,6 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
 [data-ds-motion-profile='driver'] [data-ds-screen='enter-tab'] {
   animation-duration: calc(
     var(--ds-motion-tab-in) * var(--ds-motion-scale) * var(--ds-motion-driver-factor)
-  );
-}
-
-[data-ds-motion-profile='driver'] [data-ds-screen='exit-tab'] {
-  animation-duration: calc(
-    var(--ds-motion-tab-out) * var(--ds-motion-scale) * var(--ds-motion-driver-factor)
   );
 }
 

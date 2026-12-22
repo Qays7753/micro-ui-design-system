@@ -16,6 +16,7 @@ import {
   Button,
   Checkbox,
   Disclosure,
+  IconButton,
   PhotoUploader,
   PriceTierBuilder,
   Radio,
@@ -178,10 +179,12 @@ export function ListingEditorScreen() {
   return (
     <div className="sim-screen sim-screen--editor" data-sim-screen-body="listingEditor">
       <div className="sim-editor-bar">
-        <button
-          type="button"
-          className="sim-editor-bar__back"
-          onClick={() => {
+        {/* الجرد (الوكيل الخامس): زرا الرأس الخامان صارا مكوّني
+            المكتبة — «رجوع» Button نصي (16/24/600 بمنطقة لمس المكتبة)
+            و«✕» IconButton (دائرة 48). */}
+        <Button
+          variant="text"
+          onPress={() => {
             if (step === 1) exit();
             else if (step === 'preview') dispatch({ type: 'market/editorStep', step: 3 });
             else if (step === 2) dispatch({ type: 'market/editorStep', step: 1 });
@@ -189,14 +192,14 @@ export function ListingEditorScreen() {
           }}
         >
           {MK.editor.back}
-        </button>
+        </Button>
         {/* L7/Y3: عنوان الشاشة هو h1 الوحيد فيها — المحرر عمق بلا
             ContextBar فرعي، فرأسه الخاص يحمل h1. */}
         <h1 className="sim-editor-bar__title">{title}</h1>
-        <button type="button" className="sim-editor-bar__close" onClick={exit} aria-label={MK.editor.close}>
-          {/* R4-44: أيقونة Phosphor X بدل الحرف النصي «✕». */}
-          <CloseIcon size={20} />
-        </button>
+        <IconButton label={MK.editor.close} onPress={exit}>
+          {/* R4-44: أيقونة Phosphor X — والحجم من IconButton (24، 23.3). */}
+          <CloseIcon />
+        </IconButton>
       </div>
       {/* R4-45: شريط التقدم ثلاثة أجزاء كما يقول النص «الخطوة N من 3» —
           تُتّم كلها عند دخول المعاينة (المعاينة خاتمة لا خطوة رابعة). */}
@@ -380,9 +383,11 @@ export function ListingEditorScreen() {
                       <span className="sim-market-option__name">{o.name}</span>
                       {/* R4-49: سعر الخيار بالدينار العشري عبر Money — لا قسمة يدوية. */}
                       <Money value={o.price} />
-                      <button type="button" onClick={() => setOptionSheet(i)}>
+                      {/* الجرد: زر «عدّل» الخام (بلا صنف أصلاً) صار Button
+                          نصياً sm — الزر الوحيد في المكتبة (23.18). */}
+                      <Button variant="text" size="sm" onPress={() => setOptionSheet(i)}>
                         عدّل
-                      </button>
+                      </Button>
                     </p>
                   ))}
                 </div>

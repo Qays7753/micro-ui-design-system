@@ -84,6 +84,7 @@ export type Screen =
   | 'incomeList' // قائمة الدخل (§4.2 — تتبع فترة اللوحة)
   | 'financialPosition' // المركز المالي (§4.3)
   | 'netWorthSources' // مصادر صافي القيمة (§4.4)
+  | 'paymentSchedules' // «مواعيد الدفع» (0.20.0) — بلا مدخل هذه الجولة
   | 'tools' // شاشة «أدواتي» (MICRO-TOOLS-1.0 §2.2) — مفتاح مؤقت حتى تسجيل صاحبها (الوكيل الثالث)؛ زر البطل مخفي قبلها
   | 'bookingDetail' // تفاصيل الحجز (O-10 — المالك)
   | 'bookingForm' // نموذج الحجز بخطواته (O-05 — المالك، عمق: L1.1/خطة 1.2)
@@ -394,7 +395,11 @@ export interface SimState {
   role: SimRole | null;
   /** The owner's active project (switching projects §04). */
   project: ProjectId;
-  /** Ephemeral — the guest pressed «دخول تجريبي» → a registered buyer with no project (§5.1/§5.8). */
+
+  /** «مواعيد الدفع» (0.20.0 — القرار 81ج): جدولا payment_schedule
+   *  وpayment_occurrence (بيانات عادية R-17، تذكير لا قيد — PS-2). */
+  paymentSchedules: import('./paymentSchedule').PaymentSchedule[];
+  paymentOccurrences: import('./paymentSchedule').PaymentOccurrence[];  /** Ephemeral — the guest pressed «دخول تجريبي» → a registered buyer with no project (§5.1/§5.8). */
   buyer: boolean;
   /** Amounts hidden (ر2.4) — persists across sections and reopens. */
   amountsHidden: boolean;
@@ -611,6 +616,12 @@ export type SimAction =
   | { type: 'invite/arm' } // ح41: InviteGate يسلّح الدعوة عند دخول «مشروعي الآن»
   | { type: 'invite/end'; day: string } // ح41: onInviteEnd — آخر يوم للدعوة (مرة في اليوم)
   | { type: 'order/track'; id: string } // P-21: OP-TRACKER-ADD
+  | { type: 'paymentSchedule/add'; input: import('./paymentSchedule').PaymentSchedule }
+  | { type: 'paymentSchedule/stop'; id: string; stoppedOn: string }
+  | { type: 'paymentSchedule/edit'; id: string; patch: Partial<import('./paymentSchedule').PaymentSchedule> }
+  | { type: 'paymentOccurrence/markPaid'; scheduleId: string; dueOn: string; movementId: string }
+  | { type: 'paymentOccurrence/skip'; scheduleId: string; dueOn: string }
+  | { type: 'paymentOccurrence/reopen'; scheduleId: string; dueOn: string }
   | { type: 'order/undoDelivery'; id: string } // P-75: إلغاء التسليم
   | { type: 'order/detrack'; id: string } // ح38: حذف من المتتبّع
   | { type: 'order/retrack'; id: string } // التراجع عن ح38
