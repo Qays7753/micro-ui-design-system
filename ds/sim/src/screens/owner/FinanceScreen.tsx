@@ -30,7 +30,6 @@ import {
   Section,
   Surface,
   Tile,
-  TransferIcon,
   TransferRow,
   pluralAr,
 } from '@micro/ds';
@@ -39,7 +38,7 @@ import { useSim, useSimDispatch } from '../../state/store';
 import { staggerRootAttrs, useStaggerOnce } from '../../motion/stagger';
 import {
   ContextBarShell,
-  QuickActionsGrid,
+  QuickActionsDrawer,
   WeekBars,
   moneyText,
   whenLine,
@@ -147,8 +146,6 @@ export function FinanceScreen() {
   const overdue = view.debts.filter(
     (d) => d.side === 'forYou' && d.overdue && !d.settled && (!searchQuery || d.party.includes(searchQuery)),
   );
-  // الأزرار السريعة تفتح ورقة الحركة بمفتاح العملية (C-07 بأ7).
-  const quick = (value: string) => dispatch({ type: 'ui/openSheet', id: value === 'sale' ? 'saleOrder' : `movement:${value}` });
   // مانج s.receivables / s.payables — الأرقام حية من المحددات لا ثابتة.
   const summary = debtsSummary(view.debts);
 
@@ -230,7 +227,12 @@ export function FinanceScreen() {
       />
       {/* MAIN-SCREENS 2.1/§3.3: البطل ثم الإجراءات (الشبكة بالأربع و«بيع»
           مميزة) ثم المحتوى — جزء من الصفحة وتصعد معها. */}
-      <QuickActionsGrid onPress={quick} />
+      {/* القرار 81ب: درج أفقي بثمانية أزرار بدل
+          الشبكة (و«تحويل» فيه فانحذف
+          «حوّل» من عنوان «فلوسك» —
+          81ب-4: فعل واحد في مكان
+          واحد). */}
+      <QuickActionsDrawer />
       <PeriodSwitcher
         value={{ size: 'week', start: isoToDmy(weekStartIso) }}
         items={['week']}
@@ -302,16 +304,10 @@ export function FinanceScreen() {
           label="فلوسك"
           id="finance-funds"
           data-section-kind="data"
-          /* القرار 79أ: «حوّل» فعل على الصناديق بجانب اسمها (زر نصي
-             بأيقونة ArrowsLeftRight 20 في نهاية سطر العنوان) — يفتح
-             ورقة الحركة بنوع التحويل جاهزاً (مفتاح الأفعال نفسه)، بدل
-             مربع رابع في الشبكة كان يقرأ «—» كأنه صندوق رصيده لا شيء
-             («تحويل ليس صندوقاً» — المرجع §1). */
-          action={{
-            label: 'حوّل',
-            icon: <TransferIcon size={20} />,
-            onPress: () => dispatch({ type: 'ui/openSheet', id: 'movement:transfer' }),
-          }}
+          /* القرار 81ب-4 (22/12/2026): «حوّل» حُذف من
+             عنوان «فلوسك» مع ظهور الدرج — «تحويل»
+             زرًا في الدرج أصبح، وفعل واحد في
+             مكان واحد (79أ يُحال إلى 81ب). */
         >
         {/* القرار 79أ: الشبكة 2×2 — درج الكاش والحساب فوق و«لك»
             (ArrowDownLeft) و«عليك» (ArrowUpRight) تحت: أربعة أرقام في

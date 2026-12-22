@@ -14,6 +14,7 @@ import {
   AskAboutThis,
   AskButton,
   BackIcon,
+  CalendarPlusIcon,
   ChartIcon,
   ContextBar,
   DataTable,
@@ -23,11 +24,16 @@ import {
   NotificationsButton,
   MenuIcon,
   NotificationsIcon,
+  MovementInIcon,
+  MovementOutIcon,
   OpCollectPayIcon,
   OpExpenseIcon,
   OpOwnerIcon,
   OpSaleIcon,
   QuickActions,
+  TransferIcon,
+  UserCircleMinusIcon,
+  UserCirclePlusIcon,
   ReportIcon,
   ReviewIcon,
   Surface,
@@ -56,7 +62,7 @@ import { MARKET_BROWSE_SCREENS } from '../state/types';
 import type { Screen } from '../state/types';
 import { useLiveExpiry } from '../motion/useLiveExpiry';
 import { SIM_OPENED_AT } from '../clock';
-import { QUICK_ACTIONS, SCREEN_NAMES, TODAY_LINE } from '../texts';
+import { QUICK_ACTIONS, QUICK_DRAWER, SCREEN_NAMES, TODAY_LINE } from '../texts';
 // AskButton من المكتبة كما هو (ملحق 1.1 §2/§3 — الدفعة الثانية، البند 8):
 // النموذج المؤقت ds/sim/src/motion/askButton حُذف بعد دخول المكوّن
 // ds/src/components/AskButton — الغلاف يبقى هنا للجسور المحاكاة فقط
@@ -610,6 +616,80 @@ export function QuickActionsRow({ onPress }: { onPress: (value: string) => void 
           ),
       }))}
       onPress={onPress}
+    />
+  );
+}
+
+/** القرار 81ب (22/12/2026 — MICRO-FINANCE-UI-1.1 §2): درج
+ *  الأزرار السريعة للشاشتين («مشروعي الآن» و«المالية»)
+ *  — ثمانية بالترتيب الثابت والتسمية كلمة واحدة،
+ *  و«بيع» المميزة أولًا بأيقونة وزن Fill (القرار
+ *  12/2026). كل زر يفتح نموذجه القائم على الخيار الصحيح
+ *  مباشرةً: «طلب» نموذج البيع بتاريخ الغد (الطلب
+ *  بموعد ما بعد اليوم — P-60)، و«تحصيل»/«سداد»
+ *  نموذج التحصيل مقفولاً على اتجاهه،
+ *  و«سحب»/«إيداع» نموذج المالك على
+ *  اتجاهه، و«تحويل» نموذج التحويل. «تحويل»
+ *  يظهر بصندوقين فأكثر (بصندوق واحد:
+ *  سبعة بلا «تحويل»). */
+const QUICK_DRAWER_ICONS: Record<string, ReactNode> = {
+  sale: <OpSaleIcon weight="fill" />,
+  collect: <MovementInIcon />,
+  expense: <OpExpenseIcon />,
+  order: <CalendarPlusIcon />,
+  pay: <MovementOutIcon />,
+  withdraw: <UserCircleMinusIcon />,
+  deposit: <UserCirclePlusIcon />,
+  transfer: <TransferIcon />,
+};
+
+/** أيام المحاكاة بالعد المحلي لا UTC — toISOString
+ *  يزحف يومًا عند إزاحة المنطقة الزمنية. */
+function localIso(d: Date): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+/** مفتاح ورقة كل زر من الدرج — دالة نقية
+ *  للاختبار: «طلب» يفتح نموذج البيع بتاريخ
+ *  الغد (الطلب = ما بعد اليوم — P-60) و«بيع» على
+ *  اليوم النفسه، والباقي على مفتاح الحركة
+ *  المطلق. */
+export function quickDrawerSheetOf(value: string, today = SIM_TODAY): string {
+  if (value === 'sale') return 'saleOrder';
+  if (value === 'order') {
+    const d = new Date(`${today}T00:00:00`);
+    d.setDate(d.getDate() + 1);
+    return `newOrder:${localIso(d)}`;
+  }
+  return `movement:${value}`;
+}
+
+/** عناصر الدرج لعدد صناديق معطى: «تحويل»
+ *  بصندقين فأكثر، وبصندق واحد سبعة
+ *  بلا تحويل (ق2). دالة نقية للاختبار مع
+ *  مجموعات صناديق مختلفة. */
+export function drawerItemsFor(fundsCount: number): (typeof QUICK_DRAWER)[number][] {
+  return QUICK_DRAWER.filter((a) => a.value !== 'transfer' || fundsCount >= 2);
+}
+
+/** الدرج المركّب: الدرج من المكتبة ثمانية
+ *  أزرار، والضغط يفتح نموذجه على خياره
+ *  مباشرةً. ثمانية مجاميعات في§2.2 بدون
+ *  فرق بين الشاشتين. */
+export function QuickActionsDrawer() {
+  const dispatch = useSimDispatch();
+  return (
+    <QuickActions
+      layout="drawer"
+      label="العمليات السريعة"
+      items={drawerItemsFor(FUNDS.length).map((a) => ({
+        value: a.value,
+        label: a.label,
+        fullLabel: a.fullLabel,
+        featured: a.value === 'sale',
+        icon: QUICK_DRAWER_ICONS[a.value],
+      }))}
+      onPress={(value) => dispatch({ type: 'ui/openSheet', id: quickDrawerSheetOf(value) })}
     />
   );
 }

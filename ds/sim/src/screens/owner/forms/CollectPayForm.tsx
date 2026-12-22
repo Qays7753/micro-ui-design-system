@@ -33,11 +33,14 @@ import type { ReconMode } from './shared';
 import { ShortfallChoice } from './ShortfallChoice';
 import { SaveButton } from '../../../motion/saveButton';
 
-export function CollectPayForm({ onDismiss, recon }: { onDismiss: () => void; recon: ReconMode | null }) {
+export function CollectPayForm({ onDismiss, recon, initialDirection }: { onDismiss: () => void; recon: ReconMode | null; initialDirection?: 'collect' | 'pay' }) {
   const dispatch = useSimDispatch();
   const state = useSim();
   // وضع المطابقة: الاتجاه مقفول حسب السؤال (pay = سداد، والافتراضي تحصيل).
-  const lockedDirection = recon ? (recon.lock === 'pay' ? 'pay' : 'collect') : null;
+  // القرار 81ب: زر الدرج يقفل الاتجاه مباشرةً —
+  // وبلا مطابقة لا يملأ شيئًا. السؤال يختفي
+  // والاتجاه قفل الخيار المستلم.
+  const lockedDirection = recon ? (recon.lock === 'pay' ? 'pay' : 'collect') : initialDirection ?? null;
   const [direction, setDirection] = useState<'collect' | 'pay'>(lockedDirection ?? 'collect');
   const [party, setParty] = useState('');
   const [prior, setPrior] = useState(false);

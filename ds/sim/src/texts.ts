@@ -140,6 +140,26 @@ export const QUICK_ACTIONS = [
   { value: 'owner', label: 'إيداع أو سحب', fullLabel: 'إيداع أو سحب شخصي', op: 'deposit', type: 'in' },
 ] as const;
 
+/** القرار 81ب (MICRO-FINANCE-UI-1.1 §2.2): درج الأزرار
+ *  السريعة — ثمانية بالترتيب الثابت واحد في «مشروعي الآن»
+ *  و«المالية» معاً (اليد تحفظ المكان): «إيداع وسحب»
+ *  و«تحصيل أو سداد» صار كل منهما زرين
+ *  (كل اسم كلمة واحدة، وكل زر يفتح نموذجه على
+ *  الخيار الصحيح مباشرةً) و«طلب» دخل
+ *  الأربعة الأولى، و«تحويل» يظهر بصندوقين
+ *  فأكثر (بصندوق واحد: سبعة). التسمية الكاملة
+ *  (للقارئ) من عمود «للقارئ» في الجدول حرفيًا. */
+export const QUICK_DRAWER = [
+  { value: 'sale', label: 'بيع', fullLabel: 'بيع مباشر' },
+  { value: 'collect', label: 'تحصيل', fullLabel: 'تحصيل من زبون' },
+  { value: 'expense', label: 'مصروف', fullLabel: 'مصروف أو شراء' },
+  { value: 'order', label: 'طلب', fullLabel: 'طلب جديد بموعد' },
+  { value: 'pay', label: 'سداد', fullLabel: 'سداد دين عليك' },
+  { value: 'withdraw', label: 'سحب', fullLabel: 'سحب لنفسك' },
+  { value: 'deposit', label: 'إيداع', fullLabel: 'إيداع من مالك' },
+  { value: 'transfer', label: 'تحويل', fullLabel: 'تحويل بين الصناديق' },
+] as const;
+
 /** أقسام «مشروعي الآن» بمانج (P-10 / 4.13) — كلمات العناوين حرفيًا. */
 export const NOW_SECTIONS = {
   balance: 'رصيدك',

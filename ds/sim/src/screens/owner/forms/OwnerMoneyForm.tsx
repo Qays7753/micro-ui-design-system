@@ -29,17 +29,21 @@ import { SaveButton } from '../../../motion/saveButton';
 type Direction = 'deposit' | 'withdraw';
 type Kind = 'personal' | 'borrowed' | 'loan';
 
-export function OwnerMoneyForm({ onDismiss, recon }: { onDismiss: () => void; recon: ReconMode | null }) {
+export function OwnerMoneyForm({ onDismiss, recon, initialDirection }: { onDismiss: () => void; recon: ReconMode | null; initialDirection?: Direction }) {
   const dispatch = useSimDispatch();
   const state = useSim();
   // وضع المطابقة: lock = "withdraw-personal" / "withdraw-loan" /
   // "deposit-personal" / "deposit-borrowed" (P-52 → القفل حسب السؤال).
   const locked = recon?.lock;
+  // القرار 81ب: زر الدرج يقفل الاتجاه (النوع
+  // شخصي/مستدان يبقى سؤالًا حراً داخل
+  // النموذج) — وبلا مطابقة لا يملأ
+  // شيئًا.
   const lockedDirection: Direction | null = locked
     ? locked.startsWith('withdraw')
       ? 'withdraw'
       : 'deposit'
-    : null;
+    : initialDirection ?? null;
   const lockedKind: Kind | null = locked
     ? locked.endsWith('loan')
       ? 'loan'

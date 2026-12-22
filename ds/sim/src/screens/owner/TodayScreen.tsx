@@ -29,7 +29,7 @@ import { useSim, useSimDispatch } from '../../state/store';
 import {
   ContextBarShell,
   QuoteExpiry,
-  QuickActionsGrid,
+  QuickActionsDrawer,
   moneyText,
   todayNeedsAfterManag,
   projectView,
@@ -93,12 +93,6 @@ export function TodayScreen() {
 
   const view = projectView(state);
   const viewOrders = view.orders;
-
-  // الأزرار السريعة تفتح ورقة الحركة بمفتاح العملية (C-07 بأ7).
-  // القرار 80ب — «بيع» في الأفعال السريعة يفتح نموذج «بيع أو طلب»
-  // P-60 (لا ورقة الحركة العامة — ملاحظة المالك). البقية كما كانت.
-  const quick = (value: string) =>
-    dispatch({ type: 'ui/openSheet', id: value === 'sale' ? 'saleOrder' : `movement:${value}` });
 
   // MAIN-SCREENS 2.3 (P-10) — بطل «مبيعات اليوم»: مبيعات اليوم الحية
   // (حركات البيع المسجّلة اليوم)، وفرقها عن أمس، وسطر المصدر يعدّ حركات
@@ -250,7 +244,11 @@ export function TodayScreen() {
         />
         {/* §6.3 بند 10 + §3.3: الإجراءات جزء من الصفحة تحت البطل —
             شبكة العمليات الأربع و«بيع» مميزة (تفتح ورقة الحركة). */}
-        <QuickActionsGrid onPress={quick} />
+        {/* القرار 81ب: الأفعال السريعة درج أفقي بثمانية
+          أزرار بدل الشبكة («إيداع وسحب»
+          و«تحصيل أو سداد» زرين بعد
+          اليوم). */}
+      <QuickActionsDrawer />
         {/* و-1: بطاقة الموقف الوحيدة إن وُجدت — Surface focus: جملة body +
             زر ثانوي (mode=focus داخل سطح التركيز، أ14) — هي سطح تركيز
             الشاشة حين تُرى، فلا يأخذه قسم المتأخرة تحتها. */}
