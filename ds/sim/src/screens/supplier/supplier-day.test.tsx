@@ -79,7 +79,11 @@ describe('جولة المورد — محرر S-05 ونشره', () => {
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
-    fireEvent.click(screen.getByText('طقم').closest('button')!);
+    /* الجزء 4: صف الوحدة في ورقة الوحدات صار ObjectRow (usePress) فلا
+       يستجيب لـfireEvent.click وحدها — ضغط أحداث المؤشر كباقي صفوف
+       الورقة (تحقق حي في المتصفح: اختيار «طقم» يغيّر التسمية إلى
+       «سعر الطقم» فالشاشة سليمة). */
+    await press(screen.getByText('طقم').closest('button')!);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
@@ -163,7 +167,11 @@ describe('جولة المورد — محرر S-05 ونشره', () => {
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
-    fireEvent.click(screen.getByText('طقم').closest('button')!);
+    /* الجزء 4: صف الوحدة في ورقة الوحدات صار ObjectRow (usePress) فلا
+       يستجيب لـfireEvent.click وحدها — ضغط أحداث المؤشر كباقي صفوف
+       الورقة (تحقق حي في المتصفح: اختيار «طقم» يغيّر التسمية إلى
+       «سعر الطقم» فالشاشة سليمة). */
+    await press(screen.getByText('طقم').closest('button')!);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
@@ -181,14 +189,16 @@ describe('جولة المورد — محرر S-05 ونشره', () => {
       await new Promise((r) => setTimeout(r, 120));
     });
     // الصفحة الأولى: المدن — «إربد» تنقل إلى مناطقها.
-    fireEvent.click(screen.getByText('إربد').closest('button')!);
+    /* الجزء 4: صفوف المدن والمناطق في M-08 صارت ObjectRow (usePress)
+       كصف الوحدة — ضغط أحداث المؤشر كباقي الرحلة. */
+    await press(screen.getByText('إربد').closest('button')!);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
     // بلا صف «كل إربد»: منطقة موقع الإعلان إلزامية (المواصفة M-08/4.1).
     expect(screen.queryByText(/كل إربد/)).toBeNull();
     // الضغط على منطقة يختار ويغلق الورقة فوراً ويكتب المسودة.
-    fireEvent.click(screen.getByText('ابان').closest('button')!);
+    await press(screen.getByText('ابان').closest('button')!);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
