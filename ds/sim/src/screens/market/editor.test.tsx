@@ -86,8 +86,9 @@ describe('R4-36 — ساعات التواصل بتحليل رقمي في الم�
     expect(document.querySelector('.sim-editor-preview')).toBeTruthy();
 
     // تراجع وجرّب صيغة غير رقمية: الرسالة تقول اكتب وقتاً بالأرقام.
-    // (زر رجوع المحرر أصلي بـonClick.)
-    fireEvent.click(screen.getByText('رجوع'));
+    // (زر رجوع المحرر صار Button المكتبة — يعمل بأحداث المؤشر عبر
+    // usePress — فالضغطة الكاملة لا click وحده. جرد الوكيل الخامس.)
+    await press(screen.getByText('رجوع'));
     fireEvent.change(screen.getByLabelText('إلى'), { target: { value: 'خمسة مساءً' } });
     await press(screen.getByText('التالي'));
     expect(screen.getAllByText('اكتب وقتاً بالأرقام، مثل 9:00 ص.').length).toBeGreaterThan(0);
@@ -143,8 +144,9 @@ describe('دفعة المحرر — R4-43/R4-44/R4-45/R2-D14', () => {
     const parts = bar.querySelectorAll('.sim-editor-progress__part');
     expect(parts.length).toBe(3);
     expect(bar.querySelectorAll('.is-done').length).toBe(1);
-    // R4-44: زر الإغلاق يحمل أيقونة (svg) لا الحرف النصي «✕».
-    const close = document.querySelector<HTMLButtonElement>('.sim-editor-bar__close')!;
+    // R4-44: زر الإغلاق يحمل أيقونة (svg) لا الحرف النصي «✕» —
+    // وهو الآن IconButton المكتبة باسمه المقروء «إغلاق» (جرد الوكيل الخامس).
+    const close = document.querySelector<HTMLButtonElement>('button[aria-label="إغلاق"]')!;
     expect(close.querySelector('svg')).toBeTruthy();
     expect(close.textContent).not.toContain('✕');
   });
@@ -170,7 +172,7 @@ describe('دفعة المحرر — R4-43/R4-44/R4-45/R2-D14', () => {
     });
     // تعديل يجعل المسودة «متسخة» فيفتح «✕» حوار الخروج.
     fireEvent.change(screen.getByLabelText('العنوان'), { target: { value: 'طحين فاخر مخصص للمخابز — كيس 50 كغ + جودة أعلى' } });
-    fireEvent.click(document.querySelector('.sim-editor-bar__close')!);
+    await press(document.querySelector('button[aria-label="إغلاق"]')!);
     await waitFor(() => {
       expect(document.querySelector('.sim-editor-exit')).toBeTruthy();
     });
