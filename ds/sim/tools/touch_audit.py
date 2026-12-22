@@ -1132,7 +1132,10 @@ def main():
             a.record("S-توصيل", "ورقة طلب مانج (الطلب 1192)",
                      f"ورقة «{s['label'] if s else '—'}» بفعلها الأساسي و«احجز توصيلاً» ثانوي النص ({pick_open})",
                      bool(s) and pick_open and a.has("تم التسليم"))
-            a.tap('.sim-order-more button:has-text("احجز توصيلاً")', "«احجز توصيلاً» → O-14")
+            # الجزء 3-2 (717e19ea) أعاد بناء صفحة الطلب: زر الحجز صار
+            # ثانوياً ظاهرًا في جسم الورقة (لا داخل قائمة .sim-order-more
+            # بعد الآن) — المحدد تبع الزر الحالي، والفحص نفسه بعده.
+            a.tap('.mds-sheet button:has-text("احجز توصيلاً")', "«احجز توصيلاً» → O-14")
             time.sleep(0.7)
             s = a.wait_sheet()
             pick_ok = bool(s) and s.get("label") == "من يوصّل الطلب؟" and a.has("المفضلون") and a.has("استعملتهم مؤخراً")
@@ -1420,7 +1423,8 @@ def main():
             a.tap('.mds-context-bar button[aria-label*="المزيد"]', "قائمة ⋮ (شارك وأبلغ)")
             s2 = a.wait_sheet()
             time.sleep(0.5)
-            a.tap('.mds-sheet .sim-sheet-row:has-text("أبلغ")', "«أبلغ عن الإعلان» في القائمة")
+            # جرد الوكيل الخامس: صفوف ورقة ⋮ صارت ObjectRow — المحدد تبعها.
+            a.tap('.mds-sheet .mds-object-row:has-text("أبلغ")', "«أبلغ عن الإعلان» في القائمة")
             s3 = a.wait_sheet()
             a.record("السوق", "«أبلغ عن الإعلان»", f"ورقة البلاغ «{s3['label'] if s3 else '—'}»", bool(s3 and s3["label"] == "أبلغ عن الإعلان"))
             a.close_by_scrim("إغلاق ورقة البلاغ")
@@ -1814,7 +1818,9 @@ def main():
                      f"الشاشة {a.body()}",
                      a.body() == "listingEditor")
             a.shot("supplier-editor")
-            a.tap('.sim-editor-bar__back', "رجوع المحرر (الخطوة 1 بلا تغيير)")
+            # جرد الوكيل الخامس: زر رجوع المحرر صار Button المكتبة
+            # (نصه «رجوع») — المحدد تبع النص لا الصنف الميت.
+            a.tap('.sim-editor-bar button:has-text("رجوع")', "رجوع المحرر (الخطوة 1 بلا تغيير)")
             time.sleep(0.8)
             a.record("إعلاناتي", "رجوع المحرر بلا تغييرات (لا S-07 — لا شيء متغير)",
                      f"الشاشة {a.body()}",

@@ -1801,8 +1801,14 @@ async (args) => {
           let choseNow = false;
           for (let attempt = 0; attempt < 3 && !choseNow; attempt++) {
             /* الصفوف تُقرأ طازجة كل مرة: القسم ذو الفروع ينقل إلى صفحته
-               الداخلية فيعيد الورقة تركيب صفوفها — والمرجع القديم مات */
-            const rows = [...sheet.querySelectorAll('.mds-object-row')].filter(vis);
+               الداخلية فيعيد الورقة تركيب صفوفها — والمرجع القديم مات.
+               صفوف الرجوع الداخلية (رأس الصفحة الثانية، بادئتها «←»)
+               تُتخطى في اختيار الضغطة: هي تنقل للخلف فتدوّر المسيرة
+               (قسم←رجوع←قسم) ولا تختار شيئاً — جرد الوكيل الخامس جعل
+               رأس الرجوع صف ObjectRow كبقية الصفوف (2.1.12/2.2.5) بعد
+               أن كان زراً خاماً، فصار على الفحص أن يمشي الصفوف الحقيقية. */
+            const rows = [...sheet.querySelectorAll('.mds-object-row')].filter(vis)
+              .filter((r) => !(r.textContent || '').trim().startsWith('←'));
             if (!rows.length) break;
             const rowBtn = rows[0].closest('button') || rows[0].querySelector('button');
             if (!rowBtn) break;

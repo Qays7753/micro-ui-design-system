@@ -239,6 +239,10 @@ describe('S-توصيل — O-14 ووضع الاختيار في الدليل', ()
     await enterRole('ورشة الياسمين للخياطة');
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'الطلبات')!;
     await press(tab);
+    // انتقال التبويب (ح10): jsdom تحتاج دورتي act حتى تفك
+    // طبقة الخروج ويستقر جسم «الطلبات» — انتظار قصير قبل
+    // قراءة الرأس (75(د): كلمة «اليوم» فيه).
+    await act(async () => { await new Promise((r) => setTimeout(r, 250)); });
     // القرار 75(د): جاهزية «الطلبات» كلمة «اليوم» في رأس قسمها المدمج.
     await screen.findByText('اليوم', { selector: '.sim-ord-day-head__today' });
     await press(await screen.findByRole('button', { name: 'اعرض كقائمة' }));

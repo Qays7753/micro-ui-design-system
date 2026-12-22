@@ -79,10 +79,7 @@ describe('جولة المورد — محرر S-05 ونشره', () => {
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
-    /* الجزء 4: صف الوحدة في ورقة الوحدات صار ObjectRow (usePress) فلا
-       يستجيب لـfireEvent.click وحدها — ضغط أحداث المؤشر كباقي صفوف
-       الورقة (تحقق حي في المتصفح: اختيار «طقم» يغيّر التسمية إلى
-       «سعر الطقم» فالشاشة سليمة). */
+    // صف الوحدة صار ObjectRow (usePress) — ضغط أحداث المؤشر (جرد الوكيل الخامس).
     await press(screen.getByText('طقم').closest('button')!);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
@@ -167,10 +164,7 @@ describe('جولة المورد — محرر S-05 ونشره', () => {
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
-    /* الجزء 4: صف الوحدة في ورقة الوحدات صار ObjectRow (usePress) فلا
-       يستجيب لـfireEvent.click وحدها — ضغط أحداث المؤشر كباقي صفوف
-       الورقة (تحقق حي في المتصفح: اختيار «طقم» يغيّر التسمية إلى
-       «سعر الطقم» فالشاشة سليمة). */
+    // صف الوحدة صار ObjectRow (usePress) — ضغط أحداث المؤشر (جرد الوكيل الخامس).
     await press(screen.getByText('طقم').closest('button')!);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
@@ -188,9 +182,7 @@ describe('جولة المورد — محرر S-05 ونشره', () => {
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
-    // الصفحة الأولى: المدن — «إربد» تنقل إلى مناطقها.
-    /* الجزء 4: صفوف المدن والمناطق في M-08 صارت ObjectRow (usePress)
-       كصف الوحدة — ضغط أحداث المؤشر كباقي الرحلة. */
+    // الصفحة الأولى: المدن — «إربد» تنقل إلى مناطقها (ObjectRow — usePress).
     await press(screen.getByText('إربد').closest('button')!);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
