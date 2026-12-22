@@ -13,6 +13,7 @@
  */
 import {
   ActionBar,
+  AmountField,
   AskButton,
   BackIcon,
   Button,
@@ -31,6 +32,7 @@ import {
 import { useRef, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { moneyText } from '../parts';
+import { filsToMoneyString } from '../../format';
 import { SimActionBar } from '../../shell/SimActionBar';
 import { liveDriver } from '../../delivery/parts';
 import { useToastExit } from '../../motion/toastMotion';
@@ -84,18 +86,16 @@ export function DriverPricesScreen() {
         <p className="sim-form-section__caption">كل سعر للاتجاهين.</p>
         <Surface>
           <div className="sim-rows">
-            <div className="sim-apply-doc">
-              <span>{`داخل ${governorate}`}</span>
-              <input
-                className="sim-apply-price"
-                inputMode="numeric"
-                aria-label={`سعر داخل ${governorate}`}
-                placeholder="حدد سعرك"
-                value={inside != null ? moneyText(inside) : ''}
-                onChange={(e) => setInside(Number(e.target.value.replace(/[^\d]/g, '')) || null)}
-              />
-              <span>د</span>
-            </div>
+            {/* الجرد (الوكيل الخامس): حقل «داخل {المحافظة}» الخام
+                (sim-apply-price) صار AmountField من المكتبة — التسمية
+                المقروءة نفسها «سعر داخل {المحافظة}» تصبح تسميته الظاهرة
+                فوق الحقل، وعقد المبلغ من المكتبة (دينار خام غربي،
+                والتطبيع والوحدة «د») — القيمة تُحوّل من/إلى الفلس. */}
+            <AmountField
+              label={`سعر داخل ${governorate}`}
+              value={inside != null ? filsToMoneyString(inside) : ''}
+              onChange={(v) => setInside(v === '' ? null : Math.round(Number(v.replace(/[^\d.]/g, '')) * 1000))}
+            />
           </div>
         </Surface>
         {rows.length ? (
@@ -151,10 +151,12 @@ export function DriverPricesScreen() {
         <Toast
           label={`حُذف سعر ${deletedToast}.`}
           onDismiss={deletedExit.dismiss}
+          /* الجرد: زر «تراجع» الخام صار Button نصياً sm — والتوست
+             يملك معالجة on-dark لأي زر في خانته (.mds-toast-action). */
           trailing={
-            <button
-              type="button"
-              className="sim-toast-undo"
+            <Button
+              variant="text"
+              size="sm"
               onClick={() => {
                 const back = deletedRowRef.current;
                 if (back) setRows((rs) => [...rs, back]);
@@ -162,7 +164,7 @@ export function DriverPricesScreen() {
               }}
             >
               تراجع
-            </button>
+            </Button>
           }
           className={deletedExit.closing ? 'sim-toast--closing' : undefined}
         />
