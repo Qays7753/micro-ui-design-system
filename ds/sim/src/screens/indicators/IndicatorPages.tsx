@@ -27,8 +27,9 @@ import {
   periodRange,
   type FiguresInput,
 } from '../../indicators';
-import { EXPENSE_CATEGORIES } from '../../texts';
+import { EXPENSE_CATEGORIES, SCREEN_NAMES } from '../../texts';
 import { ContextBarShell, moneyText } from '../parts';
+import { gapsResolvedUntil, unresolvedAbsenceGap } from '../../state/review';
 
 /** كلمة التصنيف كما في «المالية» (§4.2: أسماء التصنيفات نفسها). */
 const CATEGORY_WORDS: Record<string, string> = Object.fromEntries([
@@ -51,6 +52,16 @@ function useFiguresInput(): FiguresInput {
   );
 }
 
+/** فحص المنسق (البند 1): اسم الشاشة التي فُتحت منها الصفحة
+ *  (اللوحة عادةًً، و«المركز المالي» من اللوحة و«مصادر صافي القيمة»
+ *  من المركز) — وui/back يرجع إليها بموضع تمريرها (ت9). */
+function backNameOf(state: ReturnType<typeof useSim>): string {
+  return (
+    SCREEN_NAMES[(state.ui.prevScreen ?? 'indicators') as keyof typeof SCREEN_NAMES]
+    ?? 'لوحة المؤشرات'
+  );
+}
+
 /** عنوان فترة قائمة الدخل (§4.2: عنوان القسم هو الفترة). */
 export function periodTitleOf(period: 'week' | 'month' | 'year' | 'sinceStart', today: string): string {
   if (period === 'sinceStart') return 'منذ البداية';
@@ -66,7 +77,11 @@ export function IncomeListScreen() {
   const state = useSim();
   const input = useFiguresInput();
   const range = periodRange(state.dashboardPeriod, SIM_TODAY, input.movements[0]?.date ?? SIM_TODAY);
-  const f = periodFigures(input, range, { unknownOpening: state.toggles.unknownOpening });
+  const f = periodFigures(input, range, {
+    unknownOpening: state.toggles.unknownOpening,
+    // الجزء 3 (§8): فجوة انقطاع غير محسومة داخل الفترة.
+    absenceGap: unresolvedAbsenceGap(input.movements, range, gapsResolvedUntil(state)),
+  });
   const byCat = expensesByCategory(input, range);
   const empty = f.sales === 0 && f.returnsAndDiscounts === 0 && f.expenses === 0;
 
@@ -102,7 +117,7 @@ export function IncomeListScreen() {
 
   return (
     <div className="sim-screen" data-sim-screen-body="incomeList">
-      <ContextBarShell variant="sub" title="قائمة الدخل" />
+      <ContextBarShell variant="sub" title="قائمة الدخل" backTo={backNameOf(state)} />
       <div className="sim-screen__body">
         {/* البند 17: «بيانات غير مكتملة» تظهر هنا أيضاً — السطر نفسه من
             §3.4 في سطح فوق القائمة (أولاً، لأنه يغيّر الثقة بالرقم). */}
@@ -162,7 +177,7 @@ export function FinancialPositionScreen() {
 
   return (
     <div className="sim-screen" data-sim-screen-body="financialPosition">
-      <ContextBarShell variant="sub" title="المركز المالي" />
+      <ContextBarShell variant="sub" title="المركز المالي" backTo={backNameOf(state)} />
       <div className="sim-screen__body">
         <p className="mds-type-caption sim-position-caption">حتى اليوم.</p>
         <Statement
@@ -224,7 +239,7 @@ export function NetWorthSourcesScreen() {
   }
   return (
     <div className="sim-screen" data-sim-screen-body="netWorthSources">
-      <ContextBarShell variant="sub" title="مصادر صافي القيمة" />
+      <ContextBarShell variant="sub" title="مصادر صافي القيمة" backTo={backNameOf(state)} />
       <div className="sim-screen__body">
         <Statement items={[{ rows }]} />
       </div>

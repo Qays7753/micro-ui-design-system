@@ -79,7 +79,8 @@ describe('جولة المورد — محرر S-05 ونشره', () => {
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
-    fireEvent.click(screen.getByText('طقم').closest('button')!);
+    // صف الوحدة صار ObjectRow (usePress) — ضغط أحداث المؤشر (جرد الوكيل الخامس).
+    await press(screen.getByText('طقم').closest('button')!);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
@@ -163,7 +164,8 @@ describe('جولة المورد — محرر S-05 ونشره', () => {
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
-    fireEvent.click(screen.getByText('طقم').closest('button')!);
+    // صف الوحدة صار ObjectRow (usePress) — ضغط أحداث المؤشر (جرد الوكيل الخامس).
+    await press(screen.getByText('طقم').closest('button')!);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
@@ -180,15 +182,15 @@ describe('جولة المورد — محرر S-05 ونشره', () => {
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
-    // الصفحة الأولى: المدن — «إربد» تنقل إلى مناطقها.
-    fireEvent.click(screen.getByText('إربد').closest('button')!);
+    // الصفحة الأولى: المدن — «إربد» تنقل إلى مناطقها (ObjectRow — usePress).
+    await press(screen.getByText('إربد').closest('button')!);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
     // بلا صف «كل إربد»: منطقة موقع الإعلان إلزامية (المواصفة M-08/4.1).
     expect(screen.queryByText(/كل إربد/)).toBeNull();
     // الضغط على منطقة يختار ويغلق الورقة فوراً ويكتب المسودة.
-    fireEvent.click(screen.getByText('ابان').closest('button')!);
+    await press(screen.getByText('ابان').closest('button')!);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });

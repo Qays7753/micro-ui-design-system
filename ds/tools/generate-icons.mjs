@@ -254,7 +254,34 @@ const ICONS = [
   //     20 icon; the EmptyState of a brand-new user carries it too). The
   //     fallback it replaces would have been the generic chart-bar. ---
   { semantic: 'insights', phosphor: 'gauge', weights: ['regular'], size: 24, flip: false },
+  // --- MICRO-FINANCE-UI-1.1 §2/§5 (القرار 81ب — درج الأزرار السريعة
+  //     وزرا بطاقة «رصيدك», approved 22/12/2026): the five approved new
+  //     icons, and the second NAMES for meanings that already have a
+  //     drawing (a name for the meaning, never a second drawing — §5's
+  //     own rule). calendar-plus rides «طلب» (a dated order), and the
+  //     user-circle pair splits «سحب»/«إيداع» (personal money out/in);
+  //     payment-dates rides the «مواعيد الدفع» card button (calendar
+  //     checked), money-review the «راجع فلوسك» one (the tasks shape);
+  //     movement-in/out and تحويل need no new names — the three already
+  //     exist (BRIEF 23.23: لك/عليك arrows with their RTL flip, and
+  //     transfer arrows-left-right). ---
+  { semantic: 'calendar-plus', phosphor: 'calendar-plus', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'user-circle-minus', phosphor: 'user-circle-minus', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'user-circle-plus', phosphor: 'user-circle-plus', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'payment-dates', phosphor: 'calendar-check', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'money-review', aliasOf: 'tasks', size: 24 },
 ];
+
+// Aliases resolve from their source: the flip rides the source's own
+// directionality (a second name never re-decides it), and weights stay the
+// source's — the re-exported props type enforces them without a second file
+// of paths.
+for (const a of ICONS) {
+  if (!a.aliasOf) continue;
+  const src = ICONS.find((i) => i.semantic === a.aliasOf);
+  if (!src) throw new Error(`alias source not found: ${a.aliasOf}`);
+  a.flip = src.flip;
+}
 
 const RTL_FLIP_ICONS = ICONS.filter((i) => i.flip).map((i) => i.semantic);
 
@@ -497,10 +524,25 @@ function indexTs() {
 mkdirSync(assetsDir, { recursive: true });
 
 /** All generated files: [relative path, content]. */
+/** A second NAME for a meaning whose drawing already exists (§5): the
+ *  alias file re-exports the source component under its own name — one
+ *  drawing, no second copy of the paths, the source's weights and flip. */
+function aliasComponent(icon) {
+  const name = `${pascal(icon.semantic)}Icon`;
+  const src = `${pascal(icon.aliasOf)}Icon`;
+  const source = ICONS.find((i) => i.semantic === icon.aliasOf);
+  return `${HEADER}// Semantic: ${icon.semantic} · Phosphor: ${source.phosphor} (via ${icon.aliasOf}) · alias, not a second drawing.
+// A second NAME for the meaning (MICRO-FINANCE-UI-1.1 §5): re-exports the
+// ${icon.aliasOf} component — one drawing, the source's weights and RTL flip.
+export { ${src} as ${name} } from './${src}';
+export type { ${src}Props as ${name}Props } from './${src}';
+`;
+}
+
 function outputs() {
   const files = ICONS.map((icon) => {
     const name = `${pascal(icon.semantic)}Icon`;
-    return [join(iconsDir, `${name}.tsx`), iconComponent(icon)];
+    return [join(iconsDir, `${name}.tsx`), icon.aliasOf ? aliasComponent(icon) : iconComponent(icon)];
   });
   files.push([join(iconsDir, 'AskSymbolIcon.tsx'), askSymbolComponent()]);
   files.push([join(iconsDir, 'types.ts'), typesTs()]);

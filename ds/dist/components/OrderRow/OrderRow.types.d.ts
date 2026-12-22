@@ -109,6 +109,13 @@ export interface OrderRowProps extends Omit<HTMLAttributes<HTMLDivElement>, 'lab
     more?: OrderRowMoreAction;
     /** MARKET 2.1.9: a SECOND badge beside the first, chip-gap apart. */
     extraStatus?: OrderRowExtraStatus;
+    /** MICRO-ORDERS-CALENDAR أ6 (the orders screen's day rows): the row's
+     *  own END column — a free stack the host composes. The tracker's day
+     *  row rides the TIME on the title's line and the status badge on the
+     *  caption's line («السطر الأول: اسم الزبون، وفي نهايته الوقت.
+     *  السطر الثاني: المحتوى ورقم الطلب، وفي نهايته الحالة»). Absent:
+     *  the row exactly as before — no other host changes. */
+    trailing?: ReactNode;
     /** The trailing action (2.6 item 3) — omitted in cancelled orders. */
     action?: OrderRowAction;
     /** The tracker-only swipe action (ح38) — the app enables it there. */

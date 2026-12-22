@@ -109,7 +109,7 @@ export interface PeriodFigures {
 export function periodFigures(
   input: FiguresInput,
   range: PeriodRange,
-  opts: { unknownOpening: boolean },
+  opts: { unknownOpening: boolean; /** الجزء 3 (§8): فجوة انقطاع غير محسومة في الفترة. */ absenceGap?: boolean },
 ): PeriodFigures {
   const inPeriod = (m: Movement) => m.saved && inRange(m.date, range);
   let sales = 0;
@@ -169,8 +169,9 @@ export function periodFigures(
     biggestExpense: biggest,
     materialsAlert: netSales > 0 && materials > netSales / 2,
     unexplained,
-    // المحاكي بلا أحداث غياب — العلم الوحيد: افتتاحي غير معروف (§8).
-    incomplete: opts.unknownOpening,
+    // §8: افتتاحي غير معروف، أو (الجزء 3 — راجع فلوسك) فجوة انقطاع
+    // (14 يوماً بلا تسجيل) داخل الفترة لم تُحسم بمراجعة عودة نظيفة.
+    incomplete: opts.unknownOpening || opts.absenceGap === true,
   };
 }
 

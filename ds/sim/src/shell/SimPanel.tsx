@@ -22,7 +22,7 @@ export function SimPanel({
   onOpenTasks: () => void;
   onOpenLab: () => void;
 }) {
-  const { toggles, amountsHidden, tabOrder, tasks, identity } = useSim();
+  const { toggles, amountsHidden, tabOrder, tasks, identity, reviews } = useSim();
   const { driverApply: apply, bookings } = useSim();
   /* S-سائق: أول اعتراض تقييم معلّق (إن وُجد) — عليه يعمل مفتاح قرار الإدارة. */
   const objectionBooking = bookings.find((b) => b.events.rating?.objection === 'pending')?.id ?? '';
@@ -120,6 +120,14 @@ export function SimPanel({
               label="إظهار شريط المطوّر"
               selected={toggles.devBar}
               onChange={(v) => dispatch({ type: 'toggles/set', patch: { devBar: v } })}
+            />
+            {/* الجزء 3 (راجع فلوسك): مفتاح يشغّل حالة الانقطاع (20 يوماً
+                بلا تسجيل) ليجربها المالك — تظهر بطاقة العودة في «مشروعي
+                الآن» وتفتح شاشة المراجعة. */}
+            <Toggle
+              label="حالة الانقطاع (20 يوماً)"
+              selected={reviews.simAbsenceDays > 0}
+              onChange={(v) => dispatch({ type: 'review/setSimAbsence', days: v ? 20 : 0 })}
             />
             {/* المطابقة (P-50–P-53، 0.18.0): رصيد درج الكاش الافتتاحي غير
                 معروف (§7.3) — «غير معروف حتى المطابقة» في المطابقة، وأول
