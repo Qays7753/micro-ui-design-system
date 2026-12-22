@@ -1563,19 +1563,8 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
     return <SaleOrderForm onDone={close} initialDate={dateInSheet} />;
   }
   if (sheet === 'newDelivery') return <NewDeliverySheet onDismiss={close} />;
-  if (sheet === 'products') {
-    // MAIN-SCREENS 3.4/3.5: زوج «الطلبات» — الثانوي «المنتجات» (P-21).
-    // صفحة المنتجات ليست شاشة في المحاكاة بعد — R2-A10: ورقة EmptyState
-    // بكلمات المستخدم لا بلغة المواصفات، فلا «P-21» ولا «مانج» تصل
-    // الشاشة (الرقم هنا في التعليق وحده).
-    return (
-      <Sheet label="المنتجات" size="auto" onDismiss={close}>
-        {/* R2-A10: لغة المواصفات الداخلية («P-21» و«مانج») لم تعد تصل
-            المستخدم — EmptyState بكلماته، والرقم في التعليق وحده. */}
-        <EmptyState label="منتجاتك قادمة قريباً — ستعرض هنا كل منتجات مشروعك مع أسعارها." />
-      </Sheet>
-    );
-  }
+  // «منتجاتي» (P-22 — الكونسبت §9): صارت شاشة كاملة (screen 'products')
+  // من شاشة الطلبات — لا ورقة مؤقتة بعد الآن (0.19.0).
   if (sheet.startsWith('report:')) {
     const target = state.listings.find((l) => l.id === sheet.slice('report:'.length)) ?? state.listings[0]!;
     // §5.5-5: توست النجاح «أُرسل البلاغ» يعرضه التطبيق (Shell) لا الورقة.

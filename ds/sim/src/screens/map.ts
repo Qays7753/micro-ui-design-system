@@ -29,6 +29,21 @@ export interface ScreenSpec {
 
 export const SCREEN_SPECS: readonly ScreenSpec[] = [
   // ── الإعدادات (ACCOUNT-PANEL-1.0 §6 — جولة 2026-12-06) ────────────────
+  // ── «منتجاتي» (الكونسبت §9 — P-22/P-23/P-24، 0.19.0) ──────────────────
+  {
+    key: 'products',
+    name: 'منتجاتي',
+    roles: ['owner'],
+    pattern: 'P-22',
+    parts: [
+      { component: 'ContextBarShell', note: 'شاشة فرعية بسهم رجوع من الطلبات + زر «إضافة منتج» (a.add_product)' },
+      { component: 'Section', note: '«منتجاتي» بصفوف ObjectRow: الاسم والوحدة وسطر «سعر البيع للوحدة · تكلفة الوحدة» أو «غير معروفة» (G-03)' },
+      { component: 'Disclosure', note: '«المنتجات المؤرشفة» مطوي في الآخر، صفوفه بوسم «مؤرشفة»' },
+      { component: 'EmptyState', note: 'فارغة: e.empty_products + زر «إضافة منتج» — لا فلوس ولا صناديق هنا (§9)' },
+      { component: 'Button(text)', note: '«احسب التكلفة والسعر» آخر القائمة يفتح الأداة 1 (قرار المالك — لا نقل بيانات)' },
+      { component: 'ProductEditorSheet', note: 'P-23 محرر Sheet size=full: الاسم/الوحدة/السعر/المكونات بتكلفتها وتكلفة الوحدة حية، وحفظ R-17 لا يمسّ طلباً سابقاً (INV-7)، وأرشفة بتأكيد P-24' },
+    ],
+  },
   {
     key: 'settingsProject',
     name: 'إعدادات المشروع',

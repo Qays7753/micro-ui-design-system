@@ -545,7 +545,7 @@ export function OrdersScreen() {
             size="sm"
             mode="canvas"
             className="sim-actions-row__end"
-            onPress={() => dispatch({ type: 'ui/openSheet', id: 'products' })}
+            onPress={() => dispatch({ type: 'ui/navigate', screen: 'products', kind: 'forward' })}
           >
             المنتجات
           </Button>
@@ -580,7 +580,7 @@ export function OrdersScreen() {
                 <IconButton
                   variant="secondary"
                   label="المنتجات"
-                  onPress={() => dispatch({ type: 'ui/openSheet', id: 'products' })}
+                  onPress={() => dispatch({ type: 'ui/navigate', screen: 'products', kind: 'forward' })}
                 >
                   <CategoryStoreIcon size={20} />
                 </IconButton>
