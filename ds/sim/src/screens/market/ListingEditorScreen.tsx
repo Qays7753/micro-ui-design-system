@@ -180,10 +180,12 @@ export function ListingEditorScreen() {
     <div className="sim-screen sim-screen--editor" data-sim-screen-body="listingEditor">
       <div className="sim-editor-bar">
         {/* الجرد (الوكيل الخامس): زرا الرأس الخامان صارا مكوّني
-            المكتبة — «رجوع» Button نصي (16/24/600 بمنطقة لمس المكتبة)
-            و«✕» IconButton (دائرة 48). */}
+            المكتبة — «رجوع» Button نصي sm (اللمس 48 بلا حد أدنى للعرض:
+            حجم md بmin-width ‏96 ضيّق العنوان فالتف لسطرين — قيس في
+            لقطات القبل/البعد فرُدّ إلى sm) و«✕» IconButton (دائرة 48). */}
         <Button
           variant="text"
+          size="sm"
           onPress={() => {
             if (step === 1) exit();
             else if (step === 'preview') dispatch({ type: 'market/editorStep', step: 3 });
