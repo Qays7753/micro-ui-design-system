@@ -1106,6 +1106,7 @@
   "tools/ds-gates/probe-sheet480.py": "4ce25c750426744186288f9f370359d8bb789dd4eae75db6f0f5d02c6cdbc382",
   "tools/ds-gates/probe-side-panel-orphan.py": "acbaea876913852c4f2012b08a4af90fc4afa997545379fcab212eaae869c823",
   "tools/ds-gates/probe-tabbar-200.py": "45ee5b47ff89d4b4bbc79474f30969b4f47fe321a364159e8f43ddea250ed514",
+  "tools/ds-gates/probe-tools-shots.py": "2315709a13097fc2bbf5df482cc3002833d516b82836dc40ccd3aa9a8cfad8df",
   "tools/ds-gates/run-ds-gates.py": "f863c6bc0461f3cd0e5a43f48f710168455abaf356cc5e300e8988ff3df24b03",
   "tools/extract-identity-baselines.py": "57254646e9e7fe7ae13a8dd3931b6145b9daf123bc0cc57c0b3aa072e4c6171d",
   "tools/hardcoded-text-check.py": "297040bdb379442dc478cce805b471f20aec66066e70793a11bf3313087e6860",
