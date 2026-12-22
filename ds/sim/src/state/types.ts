@@ -45,6 +45,14 @@ export interface PricingToolsState {
   dirty: boolean;
   /** سؤال الخروج قائم (زر/نظام/حافة — 5.8). */
   exitAsk: boolean;
+  /** فشل آخر وصول للتخزين ولم يُعرض توسته بعد (35). */
+  saveFailed: boolean;
+  /** «حُذف الحساب.» يرافق وجهة الحذف (5.7) — عابر ولا يُخزن. */
+  deletedNotice: boolean;
+  /** لقطة التسعير قبل آخر «حفظ» في الطريق — تُستعمل مرة واحدة لو فشل
+   *  الوصول للجهاز فيسحب الحفظ (الزر كما كان والمدخلات باقية)، وتُمسح
+   *  بأي فعل غيره. عابرة للجلسة ولا يُخزن. */
+  rollback: PricingToolsState | null;
 }
 
 /** A screen key (§5.1's map; navigation is plain internal state). */
@@ -558,8 +566,14 @@ export type SimAction =
   | { type: 'pricing/exitDiscard' } // «تجاهل»: الخروج فعلاً
   | { type: 'pricing/newAccount' } // «ابدأ من جديد» في محفوظ: حساب جديد فارغ والمحفوظ كما هو
   | { type: 'pricing/save'; account: PricingSavedAccount } // حفظ أو تحديث المفتوح
+  | { type: 'pricing/saveCopy'; account: PricingSavedAccount } // «احفظ نسخة»: حساب جديد بقيم الظاهرة والأصل لا يتغير
+  | { type: 'pricing/saveDone' } // وصول الحفظ للتخزين نجح: لقطة ما قبل الحفظ تُسقط
+  | { type: 'pricing/saveFailed' } // فشل الوصول للتخزين (35): يسحب الحفظ ويرفع علم التوست
+  | { type: 'pricing/saveFailedSeen' } // توست فشل الحفظ عُرض — العلم ينزل
+  | { type: 'pricing/saveFailedSeen' } // توست فشل الحفظ عُرض — العلم ينزل
   | { type: 'pricing/openSaved'; id: string }
   | { type: 'pricing/delete'; id: string }
+  | { type: 'pricing/deleteNoticeSeen' } // توست «حُذف الحساب.» عُرض — العلم ينزل
   | { type: 'market/openCategory'; categoryId: string }
   | { type: 'market/openResults'; scope: MarketResultsScope; supplierId?: string; title?: string; seed?: Partial<MarketFilters> }
   | { type: 'market/openListing'; id: string }

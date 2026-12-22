@@ -12,17 +12,22 @@ import {
   Button,
   ChoiceGrid,
   ConfirmSheet,
+  ForwardIcon,
   KeyValueList,
   Money,
+  ObjectRow,
   QuantityStepper,
   Section,
+  Sheet,
   StatusBadge,
   Surface,
   TextField,
 } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell, moneyText } from '../parts';
+import { SimEdgeBack } from '../../motion/edgeBack';
 import {
+  accountDisplayName,
   calculatePricing,
   formatMarginPercent,
   unitCostOf,
@@ -148,6 +153,22 @@ export function PricingScreen() {
     });
   };
 
+  // توست فشل الحفظ (35): النص المحدد والمدخلات باقية — يظهر مرة لكل فشل
+  // ثم ينزل العلم بعد مهلة التوست (بلا حالة محلية: العلم في الشريحة).
+  useEffect(() => {
+    if (!pricing.saveFailed) return;
+    const t = window.setTimeout(() => dispatch({ type: 'pricing/saveFailedSeen' }), 4500);
+    return () => window.clearTimeout(t);
+  }, [pricing.saveFailed, dispatch]);
+
+  // توست «حُذف الحساب.» بلا تراجع (5.7) — في وجهة الحذف: القائمة أو الأداة
+  // نفسها إن كان المحذوف آخر حساب (بلا حالة محلية: العلم في الشريحة).
+  useEffect(() => {
+    if (!pricing.deletedNotice) return;
+    const t = window.setTimeout(() => dispatch({ type: 'pricing/deleteNoticeSeen' }), 3000);
+    return () => window.clearTimeout(t);
+  }, [pricing.deletedNotice, dispatch]);
+
   // «التفصيل» (5.2): حين يضيف شيئاً — ولا يكرر الربح ولا الهامش.
   const showDetail = result.profit != null && (
     result.discount > 0 || result.otherRevenues > 0 || result.commission > 0
@@ -184,6 +205,7 @@ export function PricingScreen() {
   };
 
   return (
+    <SimEdgeBack>
     <div className="sim-screen sim-screen--sub" data-sim-screen-body="pricingTool">
       <ContextBarShell
         backTo={state.ui.prevScreen === 'pricingSaved' ? 'حساباتي المحفوظة' : 'مشروعي الآن'}
@@ -192,6 +214,20 @@ export function PricingScreen() {
       />
       <div className="sim-screen__body sim-pricing">
         {savedOpen ? <p className="sim-pricing__old">حساب سابق؛ راجع الأسعار قبل استخدامه.</p> : null}
+
+        {/* «حساباتي المحفوظة» (5.7): بعد أول حفظ وأول المحتوى — يختفي حين
+            لا يبقى محفوظ، وحين يكون المفتوح حساباً محفوظاً. */}
+        {pricing.saved.length > 0 && !savedOpen ? (
+          <Surface density="list">
+            <ObjectRow
+              leading={false}
+              label="حساباتي المحفوظة"
+              value={`${pricing.saved.length}`}
+              trailing={<ForwardIcon size={16} />}
+              onPress={() => dispatch({ type: 'ui/navigate', screen: 'pricingSaved', kind: 'forward' })}
+            />
+          </Surface>
+        ) : null}
 
         {single ? (
           <>
@@ -300,6 +336,15 @@ export function PricingScreen() {
         </div>
       ) : null}
 
+      {/* فشل الحفظ (35): التوست النصي المحدد — والمدخلات باقية. */}
+      {pricing.saveFailed ? (
+        <div className="sim-pricing__toast" role="status">لم يُحفظ الحساب. حاول مرة أخرى.</div>
+      ) : null}
+      {/* «حُذف الحساب.» بلا تراجع (5.7). */}
+      {pricing.deletedNotice ? (
+        <div className="sim-pricing__toast" role="status">حُذف الحساب.</div>
+      ) : null}
+
       <CostMethodSheet
         open={sheets.method}
         method={p0.costMethod}
@@ -321,10 +366,25 @@ export function PricingScreen() {
         onClose={() => setSheets((s) => ({ ...s, demand: null }))}
       />
       <ProductEditor
+        key={sheets.productEdit ?? sheets.product ?? 'x'}
         mode={sheets.product}
         editId={sheets.productEdit}
         draft={live}
         onApply={(products) => { set({ ...live, products }); setSheets((s) => ({ ...s, product: null, productEdit: null })); }}
+        /* «انسخ وعدّل» في ورقة التعديل (5.4): تضيف النسخة وتبقى الورقة
+           مفتوحة عليها معبّأة بكل قيمها. */
+        onCopy={(copy) => {
+          set({ ...live, products: [...live.products, copy] });
+          setSheets((s) => ({ ...s, product: null, productEdit: copy.id }));
+        }}
+        /* حذف منتج (5.4): Toast «حُذف المنتج.» مع «تراجع» — وحذف أحد
+           منتجين يعيد حقول الباقي إلى الشاشة بقيمها (معيار 29). */
+        onDelete={(id) => {
+          setToast({ text: 'حُذف المنتج.', undo: live });
+          set({ ...live, products: live.products.filter((p) => p.id !== id) });
+          setSheets((s) => ({ ...s, product: null, productEdit: null }));
+          window.setTimeout(() => setToast(null), 4500);
+        }}
         onClose={() => setSheets((s) => ({ ...s, product: null, productEdit: null }))}
       />
       {/* ورقة المكوّن (5.3): فوق قائمة المكونات — والفتح الواحد يضيف
@@ -334,6 +394,9 @@ export function PricingScreen() {
           open
           initial={sheets.productEdit === 'c:new' ? null
             : p0.components.find((x) => x.id === sheets.productEdit!.slice(2)) ?? null}
+          /* «أضف مكوّناً آخر» (5.3): يضيف الحالي والورقة مفتوحة — أربعة
+             مكونات بفتح واحد (معيار 28). */
+          onAddAnother={(c) => patchFirst({ components: [...p0.components, c] })}
           onApply={(c) => {
             if (c == null) {
               // الحذف (5.3): يزيل المكوّن ويغلق.
@@ -351,20 +414,62 @@ export function PricingScreen() {
           onClose={() => setSheets((s) => ({ ...s, productEdit: null }))}
         />
       ) : null}
-      {/* «⋯» للحساب المحفوظ (5.7): احفظ نسخة — والأصل لا يتغير. */}
+      {/* «⋯» للحساب المحفوظ (5.7): صفان — «احفظ نسخة»، ثم «احذف
+          الحساب» بلون المشكلة يؤكّد قبل الحذف. */}
       {sheets.productEdit === 'more' && savedOpen ? (
+        <Sheet label="خيارات الحساب" onDismiss={() => setSheets((s) => ({ ...s, productEdit: null }))}>
+          <div className="sim-sheet__body">
+            <ObjectRow
+              leading={false}
+              label="احفظ نسخة"
+              caption="نسخة جديدة بقيم هذا الحساب — والأصل لا يتغير."
+              onPress={() => {
+                // النسخة حساب جديد يُفتح هو (5.7) واسمه «نسخة من …» — والأصل
+                // لا يتغير (saveCopy يضيف ولا يستبدل).
+                dispatch({
+                  type: 'pricing/saveCopy',
+                  account: {
+                    id: `حساب-${Date.now()}`,
+                    savedAt: new Date().toISOString(),
+                    input: { ...live, extras: { ...live.extras, title: `نسخة من ${accountDisplayName(live, new Date().toISOString())}` } },
+                  },
+                });
+                setToast({ text: 'حُفظت النسخة.' });
+                setSheets((s) => ({ ...s, productEdit: null }));
+                window.setTimeout(() => setToast(null), 3000);
+              }}
+            />
+            <ObjectRow
+              className="sim-pricing__danger-row"
+              leading={false}
+              label="احذف الحساب"
+              caption="لن يُحذف أي طلب أو منتج."
+              onPress={() => setSheets((s) => ({ ...s, productEdit: 'confirmDelete' }))}
+            />
+          </div>
+        </Sheet>
+      ) : null}
+      {/* تأكيد حذف الحساب (5.7): ثم يعود إلى القائمة، ومعه Toast
+          «حُذف الحساب.» بلا تراجع — وحذف آخر حساب يعيد إلى الأداة والمدخل
+          مختفٍ (معيار 31). */}
+      {sheets.productEdit === 'confirmDelete' && savedOpen ? (
         <ConfirmSheet
-          label="خيارات الحساب"
-          caption="نسخة جديدة بقيم هذا الحساب — والأصل لا يتغير."
-          value="احفظ نسخة"
+          label="حذف هذا الحساب؟"
+          caption="لن يُحذف أي طلب أو منتج."
+          value="احذف الحساب"
           dismissLabel="رجوع"
           onPress={() => {
-            dispatch({ type: 'pricing/save', account: { id: `حساب-${Date.now()}`, savedAt: new Date().toISOString(), input: liveDraftFrom(pricing, live) } });
-            setToast({ text: 'حُفظت النسخة.' });
+            const id = pricing.openSavedId!;
+            const remaining = pricing.saved.filter((a) => a.id !== id).length;
+            dispatch({ type: 'pricing/delete', id });
             setSheets((s) => ({ ...s, productEdit: null }));
-            window.setTimeout(() => setToast(null), 3000);
+            if (remaining > 0) {
+              dispatch({ type: 'ui/navigate', screen: 'pricingSaved', kind: 'forward' });
+            } else {
+              dispatch({ type: 'pricing/openTool' });
+            }
           }}
-          onDismiss={() => setSheets((s) => ({ ...s, productEdit: null }))}
+          onDismiss={() => setSheets((s) => ({ ...s, productEdit: 'more' }))}
         />
       ) : null}
 
@@ -381,11 +486,8 @@ export function PricingScreen() {
         />
       ) : null}
     </div>
+    </SimEdgeBack>
   );
-}
-
-function liveDraftFrom(pricing: { draft: PricingInput | null }, live: PricingInput): PricingInput {
-  return pricing.draft != null ? live : live;
 }
 
 function DemandRow({ label, hint, onPress }: { label: string; hint?: string; onPress: () => void }) {

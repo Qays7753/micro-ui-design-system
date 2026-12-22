@@ -132,3 +132,8 @@
 .sim-pricing__danger {
   color: var(--mds-color-status-problem-fg);
 }
+
+/* صف «احذف الحساب» في ورقة خيارات الحساب (5.7): عنوانه بلون المشكلة. */
+.sim-pricing__danger-row .mds-object-row-title {
+  color: var(--mds-color-status-problem-fg);
+}

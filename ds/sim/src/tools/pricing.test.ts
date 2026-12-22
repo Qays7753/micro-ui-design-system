@@ -13,6 +13,7 @@
  */
 import { afterEach, describe, expect, test } from 'vitest';
 import {
+  accountDisplayName,
   calculatePricing,
   formatMarginPercent,
   suggestSellingPrice,
@@ -217,5 +218,39 @@ describe('الأداة 1 — الدوال النقية (أمثلة القسم 7 
     expect(formatMarginPercent(28.571428)).toBe('28.57%');
     expect(formatMarginPercent(0)).toBe('0%');
     expect(formatMarginPercent(-12.5)).toBe('−12.5%');
+  });
+
+  test('أسطر متعددة في «إيرادات أخرى» و«مصاريف أخرى» تُجمع كلها (تصحيح المنسّق)', () => {
+    const input = baseInput(7_000, 10_000, 10); // قيمة المنتجات 100.000
+    input.extras.otherRevenues = [
+      { amount: 3_000, description: 'تغليف هدية' },
+      { amount: 2_000, description: 'بطاقة' },
+    ];
+    input.extras.otherExpenses = [
+      { amount: 1_500, description: 'لاصق' },
+      { amount: 500, description: 'شريط' },
+    ];
+    const r = calculatePricing(input);
+    expect(r.otherRevenues).toBe(5_000); // 3.000 + 2.000
+    expect(r.total).toBe(105_000);
+    // المصاريف الأخرى تُجمع داخل إجمالي التكاليف: 70 + 2 = 72.
+    expect(r.totalCosts).toBe(72_000);
+    expect(r.profit).toBe(33_000);
+  });
+
+  test('اسم الحساب (5.7 ومعيار 32): العنوان، ثم اسم المنتج، ثم التاريخ والوقت', () => {
+    const withTitle = baseInput(7_000, 10_000);
+    withTitle.extras.title = 'ورشة العيد';
+    expect(accountDisplayName(withTitle, '2026-12-24T10:42:00.000Z')).toBe('ورشة العيد');
+    const withName = baseInput(7_000, 10_000);
+    withName.products[0]!.name = 'صندوق هدايا';
+    expect(accountDisplayName(withName, '2026-12-24T10:42:00.000Z')).toBe('صندوق هدايا');
+    // بلا أي اسم: «حساب 24/12/2026، 12:42 م» (بالتوقيت المحلي، وصباحاً ص).
+    const bare = baseInput(7_000, 10_000);
+    bare.products[0]!.name = ''; // القالب يحمل اسماً — الحساب بلا اسم فعلاً
+    const morning = accountDisplayName(bare, '2026-12-24T08:05:00.000Z');
+    expect(morning).toMatch(/^حساب \d{1,2}\/\d{1,2}\/\d{4}، \d{1,2}:\d{2} ص$/);
+    const evening = accountDisplayName(bare, '2026-12-24T20:05:00.000Z');
+    expect(evening).toMatch(/^حساب \d{1,2}\/\d{1,2}\/\d{4}، \d{1,2}:\d{2} م$/);
   });
 });

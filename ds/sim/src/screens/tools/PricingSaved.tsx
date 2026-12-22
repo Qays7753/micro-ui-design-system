@@ -5,10 +5,11 @@
  * فارغة: حذف آخر حساب يعيد إلى الأداة والمدخل يختفي. الفتح يعيد
  * المدخلات كاملة (معيار 33) — ومنها المكونات وطريقة التكلفة.
  */
+import { useEffect } from 'react';
 import { Button, KeyValueList, ObjectRow, Section, StatusBadge, Surface } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell, moneyText } from '../parts';
-import { calculatePricing, unitCostOf } from '../../tools/pricing';
+import { accountDisplayName, calculatePricing, unitCostOf } from '../../tools/pricing';
 
 const m = (fils: number) => moneyText(fils);
 
@@ -16,6 +17,14 @@ export function PricingSavedScreen() {
   const state = useSim();
   const dispatch = useSimDispatch();
   const saved = [...state.pricing.saved].sort((a, b) => (a.savedAt < b.savedAt ? 1 : -1));
+
+  // توست «حُذف الحساب.» (5.7): القائمة وجهة الحذف الأولى — والعلم ينزل
+  // بعد مهلة التوست.
+  useEffect(() => {
+    if (!state.pricing.deletedNotice) return;
+    const t = window.setTimeout(() => dispatch({ type: 'pricing/deleteNoticeSeen' }), 3000);
+    return () => window.clearTimeout(t);
+  }, [state.pricing.deletedNotice, dispatch]);
 
   const open = (id: string) => {
     dispatch({ type: 'pricing/openSaved', id });
@@ -33,9 +42,9 @@ export function PricingSavedScreen() {
             ) : saved.map((a) => {
               const r = calculatePricing(a.input);
               const p0 = a.input.products[0]!;
-              const name = a.input.extras.title?.trim()
-                || p0.name.trim()
-                || (p0.kind === 'service' ? 'خدمة' : 'منتج');
+              // الاسم (5.7 ومعيار 32): العنوان، ثم اسم المنتج، ثم التاريخ
+              // والوقت — دالة نقية واحدة تُشاركها شاشة الأداة.
+              const name = accountDisplayName(a.input, a.savedAt);
               const complete = r.profit != null;
               const date = new Date(a.savedAt);
               const dateText = `${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()}`;
@@ -60,6 +69,9 @@ export function PricingSavedScreen() {
         <KeyValueList items={[{ label: 'المحفوظة على هذا الجهاز وحده', value: `${saved.length} حساباً` }]} />
         <Button variant="text" mode="canvas" onPress={() => dispatch({ type: 'ui/back' })}>رجوع إلى الأداة</Button>
       </div>
+      {state.pricing.deletedNotice ? (
+        <div className="sim-pricing__toast" role="status">حُذف الحساب.</div>
+      ) : null}
     </div>
   );
 }

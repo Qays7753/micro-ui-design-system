@@ -33,7 +33,7 @@ export function initialTasks(): TasksState {
 
 /** أدواتي-1 «التكلفة والسعر» (5.7): المحفوظة فارغة والجلسة نظيفة. */
 export function initialPricing(): SimState['pricing'] {
-  return { saved: [], openSavedId: null, draft: null, dirty: false, exitAsk: false };
+  return { saved: [], openSavedId: null, draft: null, dirty: false, exitAsk: false, saveFailed: false, deletedNotice: false, rollback: null };
 }
 
 /** S-سائق (ر-س1): مسودة التقديم فارغة، والصورة والوثائق غير مرفوعة. */

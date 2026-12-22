@@ -46,7 +46,7 @@ export function saveState(state: SimState): void {
   // م4 — شريط المطوّر أداة وليس جزءًا التجربة: لا يُحفظ — يبدأ مخفيًا عند
   // كل فتح ويظهر فقط بمفتاح لوحة المحاكاة.
   const toggles = { ...rest.toggles, devBar: false };
-  const snap: Snapshot = { version: DATA_VERSION, state: { ...rest, toggles, pricing: { saved: pricingSaved, openSavedId: null, draft: null, dirty: false, exitAsk: false } } };
+  const snap: Snapshot = { version: DATA_VERSION, state: { ...rest, toggles, pricing: { saved: pricingSaved, openSavedId: null, draft: null, dirty: false, exitAsk: false, saveFailed: false, deletedNotice: false, rollback: null } } };
   window.localStorage.setItem(keyFor(DATA_VERSION), JSON.stringify(snap));
 }
 
@@ -77,6 +77,9 @@ function hydrate(state: unknown): SimState {
     tasks: base.tasks,
     toggles: { ...base.toggles, ...(s.toggles ?? {}) },
     identity: { ...base.identity, ...(s.identity ?? {}) },
+    // أدواتي-1: اللقطات القديمة قد تنقص حقول التسعير العابرة الجديدة —
+    // تُدمج على الافتراضي كي تبقى المحفوظات القديمة مقروءة (معيار 33).
+    pricing: { ...base.pricing, ...(s.pricing ?? {}) },
   };
 }
 

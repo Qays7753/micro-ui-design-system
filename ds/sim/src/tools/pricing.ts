@@ -202,6 +202,25 @@ export function suggestSellingPrice(
   return roundFils(unitCost * (1 + value / 100));
 }
 
+/** اسم الحساب الظاهر (5.7): العنوان، ثم اسم أول منتج، ثم «حساب
+ * 24/10/2026، 10:42 ص» بالتاريخ والوقت (بند 8: شكل واحد للتاريخ في
+ * التطبيق كله). حفظ بلا أي اسم ينجح باسم التاريخ والوقت (معيار 32). */
+export function accountDisplayName(input: PricingInput, savedAt: string): string {
+  const title = input.extras.title?.trim();
+  if (title) return title;
+  const name = input.products[0]?.name.trim();
+  if (name) return name;
+  const d = new Date(savedAt);
+  const day = d.getDate();
+  const month = d.getMonth() + 1;
+  const year = d.getFullYear();
+  const hours = d.getHours();
+  const h12 = hours % 12 === 0 ? 12 : hours % 12;
+  const mm = String(d.getMinutes()).padStart(2, '0');
+  const ampm = hours < 12 ? 'ص' : 'م';
+  return `حساب ${day}/${month}/${year}، ${h12}:${mm} ${ampm}`;
+}
+
 /** الحساب كله — نقاء تام: لا تلمس DOM ولا تخزيناً. */
 export function calculatePricing(input: PricingInput): PricingResult {
   const invalid: string[] = [];
