@@ -54,7 +54,8 @@ type OrderAction =
   | { kind: 'undoDelivery' }
   | { kind: 'edit' }
   | { kind: 'trackerAdd' }
-  | { kind: 'trackerRemove' };
+  | { kind: 'trackerRemove' }
+  | { kind: 'bookDelivery' };
 
 /** جدول أزرار P-21 حرفيًا: الأساسي حسب الحالة، والباقي في ⋯. */
 export function orderActions(order: Order, viewStatus: string): { primary: OrderAction | null; more: OrderAction[] } {
@@ -67,15 +68,22 @@ export function orderActions(order: Order, viewStatus: string): { primary: Order
     };
   }
   if (viewStatus === 'scheduled' || viewStatus === 'overdue') {
+    // O-14 (توصيل 3.3): «احجز توصيلاً» على طلب مانج — مجدول
+    // وله عنوان (site) وبلا نقص ولم يُحجز توصيله بعد؛ ينقل
+    // الاسم والعنوان فقط، لا أي مبلغ (البند 173 — الزر الوحيد
+    // الذي يجوز أن يبقى ظاهرًا ثانويًا في P-21).
+    const bookable = Boolean(order.location) && !order.missing?.length && !order.linkedDeliveryId;
+    const more: OrderAction[] = [
+      { kind: 'prepay' },
+      { kind: 'cancel' },
+      { kind: 'edit' },
+      { kind: 'trackerAdd' },
+      { kind: 'trackerRemove' },
+    ];
+    if (bookable) more.unshift({ kind: 'bookDelivery' });
     return {
       primary: { kind: 'deliver' },
-      more: [
-        { kind: 'prepay' },
-        { kind: 'cancel' },
-        { kind: 'edit' },
-        { kind: 'trackerAdd' },
-        { kind: 'trackerRemove' },
-      ],
+      more,
     };
   }
   // مُسلّم – بانتظار الدفع أو مكتمل
@@ -102,6 +110,7 @@ const ACTION_WORDS: Record<OrderAction['kind'], string> = {
   edit: 'تعديل',
   trackerAdd: 'إضافة إلى متتبّع الطلبات',
   trackerRemove: 'حذف من المتتبّع',
+  bookDelivery: 'احجز توصيلاً',
 };
 
 /** صفحة الطلب — تركيبها ObjectSheetShell مكان فرع الطلب القديم. */
@@ -365,6 +374,13 @@ function OrderActionSheet({
     return null;
   }
 
+  if (action.kind === 'bookDelivery') {
+    // O-14: ورقة اختيار السائق (المفضلون ثم كل السائقين) —
+    // تنقل الاسم والعنوان فقط إلى O-05 (لا أي مبلغ — §0.6).
+    openParentSheet(dispatch, `driverPick:${order.id}`);
+    onDismiss();
+    return null;
+  }
   if (action.kind === 'cancel') {
     openParentSheet(dispatch, `cancelSale:${order.id}`);
     onDismiss();
