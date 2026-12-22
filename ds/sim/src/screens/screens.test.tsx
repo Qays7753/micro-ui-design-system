@@ -226,10 +226,13 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(document.querySelector('#finance-for-you .mds-surface--list')).toBeTruthy();
     expect(document.querySelector('#finance-against-you .mds-surface--list .mds-balance-row + .mds-balance-row')).toBeTruthy();
     expect(document.querySelector('.mds-movement-row, .mds-transfer-row')).toBeTruthy();
-    // «حوّل» يفتح ورقة الحركة بنوع التحويل جاهزاً (مفتاح الأفعال نفسه).
+    // «حوّل» يفتح نموذج التحويل P-66 (0.18.0: نموذج لكل عملية — من وإلى
+    // بالرصيد تحت كل صندوق وزر التبديل، لا ورقة الحركة العامة).
     await press(convertBtn);
     expect(document.querySelector('.mds-sheet')).toBeTruthy();
-    expect(screen.getByText('احفظ الحركة')).toBeTruthy();
+    expect(document.querySelector('.mds-sheet-title')?.textContent).toBe('تحويل');
+    expect(screen.getAllByText('من').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('إلى').length).toBeGreaterThan(0);
     // أغلق الورقة (زر الإغلاق في رأسها) ثم «الكل» (the movements
     // section's link) opens the movements sub-screen.
     const closer = [...document.querySelectorAll<HTMLButtonElement>('.mds-sheet button')]

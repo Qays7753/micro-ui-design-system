@@ -24,7 +24,7 @@ export function initialUi(): UiState {
   return { screen: 'today', navKind: 'tab', prevScreen: null, navStack: [], selectedDate: null, ordersView: savedView, openListing: null, sheet: null, sheetStack: [],
     accountPanel: false, landPending: null, land: null, lastDetrack: null, heldNew: [], askPending: null, askResult: null, askUnread: false,
     driverRatingsUnread: false, askPrefill: null, inviteArmed: false, responsibilitySeen: false, search: '', searchOpen: false, lastMarketScreen: null,
-    settingsEdits: { nameOverrides: {}, projectLogo: null, personPhoto: null, personName: null } };
+    settingsEdits: { nameOverrides: {}, projectLogo: null, personPhoto: null, personName: null }, recon: null };
 }
 
 export function initialTasks(): TasksState {
@@ -256,7 +256,7 @@ export function initialState(): SimState {
     tabOrder: 'b',
     // وضع التقييم (ملحق الحركة 1.1 — أمر المالك، البند 9): حركات الهوية في
     // كل فتح — الافتراضي مفعّل، والقواعد الحقيقية بإطفائه.
-    toggles: { offline: false, slow: false, saveError: false, driverMode: false, deliverySuspended: false, font200: false, devBar: false, evaluation: true },
+    toggles: { offline: false, slow: false, saveError: false, driverMode: false, deliverySuspended: false, font200: false, devBar: false, evaluation: true, unknownOpening: false },
     identity: {
       brandAnchor: null,
       brandText: null,

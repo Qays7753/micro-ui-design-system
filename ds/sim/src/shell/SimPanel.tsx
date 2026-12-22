@@ -83,6 +83,14 @@ export function SimPanel({
               selected={toggles.deliverySuspended}
               onChange={(v) => dispatch({ type: 'toggles/set', patch: { deliverySuspended: v } })}
             />
+            {/* المطابقة (P-50–P-53، 0.18.0): رصيد درج الكاش الافتتاحي غير
+                معروف (§7.3) — «غير معروف حتى المطابقة» في المطابقة، وأول
+                مطابقة تُتم تحسب الافتتاحي وينطفئ المفتاح بعدها. */}
+            <Toggle
+              label="افتتاحي غير معروف (النقد)"
+              selected={toggles.unknownOpening}
+              onChange={(v) => dispatch({ type: 'toggles/set', patch: { unknownOpening: v } })}
+            />
             {/* S-سائق (خطة 1.3): قرار الإدارة في تقديم السائق واعتراضه —
                 يصلان إشعاراً في التطبيق الحقيقي؛ هنا مفتاحا محاكاة. */}
             <Toggle
