@@ -252,10 +252,16 @@ export function useMonthFold(options: UseMonthFoldOptions): UseMonthFoldResult {
   /* ── ب5: the horizontal swipe on the calendar itself. The axis locks
    *    at the first 10px (the vertical stays the browser's scroll); the
    *    horizontal completes past 48 when it beats the vertical by 2×.
-   *    RIGHT = the next period (the approved decision 6). ── */
+   *    RIGHT = the next period (the approved decision 6).
+   *    COORDINATOR POINT 1: the binding rides the LIVE root — re-read
+   *    after EVERY host render, because the root element is REPLACED
+   *    when the host swaps to the «قائمة» and back (the calendar
+   *    remounts) and the old binding would ride a detached element
+   *    while the new grid never hears a swipe. The scroll path never
+   *    re-renders (refs only), so the rebind rides the sparse renders
+   *    alone — a pick, a step, the week flip. ── */
   useEffect(() => {
-    const handle = grid.current;
-    const root = handle?.root();
+    const root = grid.current?.root() ?? null;
     if (!root) return undefined;
     let start: { x: number; y: number } | null = null;
     let locked: 'h' | 'v' | null = null;
@@ -297,13 +303,16 @@ export function useMonthFold(options: UseMonthFoldOptions): UseMonthFoldResult {
       root.removeEventListener('touchmove', onTouchMove);
       root.removeEventListener('touchend', onTouchEnd);
     };
-  }, [grid, onMonthStep, onWeekStep]);
+  });
 
-  /** The handle's toggle (ب1): the page scrolls to the other end. */
-  const toggle = useCallback((): void => {
-    const handle = grid.current;
-    if (!handle) return;
-    const target = handle.isFolded() ? 0 : handle.foldDistance();
+  /** The page's own completion animation to an EXPLICIT target — the
+   *    one engine behind both the handle's toggle (ب1: the other end)
+   *    and scrollTo('animated') (the REQUESTED end, whatever the
+   *    current one is — COORDINATOR POINT 2: the old code routed the
+   *    animated snap through toggle(), so a page already sitting at
+   *    the requested end flipped to the OPPOSITE end instead of
+   *    holding it). reduced motion jumps (ب4). */
+  const animateTo = useCallback((target: number): void => {
     if (prefersReducedMotion()) {
       scrollTopTo(target);
       apply();
@@ -329,22 +338,31 @@ export function useMonthFold(options: UseMonthFoldOptions): UseMonthFoldResult {
       animCancelRef.current = null;
     };
     animFrameRef.current = requestAnimationFrame(step);
-  }, [grid, scrollTop, scrollTopTo, cancelAnimation, apply]);
+  }, [scrollTop, scrollTopTo, cancelAnimation, apply]);
+
+  /** The handle's toggle (ب1): the page scrolls to the other end. */
+  const toggle = useCallback((): void => {
+    const handle = grid.current;
+    if (!handle) return;
+    animateTo(handle.isFolded() ? 0 : handle.foldDistance());
+  }, [grid, animateTo]);
 
   /** ج3's snaps: 'auto' jumps the page (a pick in the week state sets
-   *  the scroll to the NEW D in the same frame — no half fold). */
+   *  the scroll to the NEW D in the same frame — no half fold);
+   *  'animated' rides the SAME explicit-target animation — the
+   *  requested end, not the toggle's other end. */
   const scrollTo = useCallback((end: 'week' | 'month', behavior: 'auto' | 'animated' = 'auto'): void => {
     const handle = grid.current;
     if (!handle) return;
     const target = end === 'week' ? handle.foldDistance() : 0;
     if (behavior === 'animated') {
-      toggle();
+      animateTo(target);
       return;
     }
     cancelAnimation();
     scrollTopTo(target);
     apply();
-  }, [grid, scrollTopTo, apply, cancelAnimation, toggle]);
+  }, [grid, scrollTopTo, apply, cancelAnimation, animateTo]);
 
   return { isWeek, toggle, scrollTo };
 }
