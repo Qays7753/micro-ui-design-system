@@ -152,7 +152,14 @@ describe('R4-49 — أنبوب سعر السوق: الفلس لم يعد يصل 
 
     // R4-51: سطر العد يطابق البطاقات المعروضة كلها — أربع بطاقات
     // (منها فرن كهربائي غير المتاح) فالسطر «4 إعلانات» لا «3 إعلانات».
-    const cards = document.querySelectorAll('.sim-market-grid2 .mds-listing-card');
+    // التذبذب (1 من 4): العدّ كان شاملاً كل الـDOM وشاشة السوق الخارجة
+    // (19 بطاقة) تبقى مركّبة حتى تتم حركتها بعد تبديل التبويب، فتُحسب مع
+    // بطاقات المحفوظة (19+4=23) متى سبق العدّ اكتمال الخروج. النطاق
+    // الصحيح لـR4-51 هو شاشة المحفوظة نفسها: أربع بطاقات فيها (منها غير
+    // المتاح) وسطرها «4 إعلانات» — التوقع نفسه بلا إرخاء، والاستعلام
+    // على جسمها لا على الـDOM كله.
+    const savedBody = document.querySelector('[data-sim-screen-body="savedListings"]')!;
+    const cards = savedBody.querySelectorAll('.sim-market-grid2 .mds-listing-card');
     expect(cards.length).toBe(4);
     expect(screen.getByText('4 إعلانات')).toBeTruthy();
     expect(screen.queryByText('3 إعلانات')).toBeNull();

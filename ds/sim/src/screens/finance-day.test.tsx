@@ -109,7 +109,7 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     expect(document.querySelector('.mds-sheet-title')?.textContent).toBe('تحويل');
     // الافتراضي من النقد (درج الكاش) إلى الحساب — اكتب المبلغ واحفظ.
     type(/المبلغ/, '45');
-    const save = document.querySelector('.sim-save-btn')!;
+    const save = document.querySelector('.mds-sheet .mds-action-bar button')!; // §4.1-3: الحفظ في شريط إجراءات الورقة
     await press(save);
     await act(async () => { await new Promise((r) => setTimeout(r, 500)); });
     const bankTile = [...document.querySelectorAll('.mds-tile')]
@@ -121,7 +121,7 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     await ownerFinance();
     await press(screen.getByText('حوّل'));
     await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
-    const save = document.querySelector('.sim-save-btn')!;
+    const save = document.querySelector('.mds-sheet .mds-action-bar button')!; // §4.1-3: الحفظ في شريط إجراءات الورقة
     expect(save.hasAttribute('disabled')).toBe(true);
     type(/المبلغ/, '45');
     // الصندوقان نفسهما (الافتراضيان مختلفان — اجعل «إلى» كـ«من»)
