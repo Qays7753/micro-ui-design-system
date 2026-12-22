@@ -39,6 +39,22 @@ describe('formatMoney', () => {
     expect(formatMoney('-35', { flow: 'out', texts: getMoneyTexts() }).display).toBe('−35.000 د');
   });
 
+  it('keeps the negative of a U+2212 string — moneyText re-entry (لوحة المؤشرات: parse reads the real minus like the ASCII one)', () => {
+    // المحاكاة يعيد تركيب أجزاء formatMoney في moneyText: `${r.sign}${r.int}${r.frac}`
+    // بعلامة الطرح الحقيقية U+2212، وتمرير سلسلته ثانية إلى Statement/Money
+    // (صفوف «المرتجعات والخصومات» و«المصاريف» و«السحوبات») يجب أن يحفظ السالب
+    // — لا أن تبتلعه filter أرقام parseFils.
+    const result = formatMoney('−1,069.750', { texts: getMoneyTexts() });
+    expect(result.sign).toBe('−'); // U+2212 — لم يعد يسقط
+    expect(result.sign.charCodeAt(0)).toBe(0x2212);
+    expect(result.display).toBe('−1,069.750 د');
+    expect(result.aria).toBe('سالب 1069 دينار و750 فلس');
+    // كلا حاملي السالبية (ASCII '-' والطرح الحقيقية '−') يوصلان النتيجة نفسها.
+    expect(formatMoney('−35.000', { texts: getMoneyTexts() }).display).toBe(
+      formatMoney('-35.000', { texts: getMoneyTexts() }).display,
+    );
+  });
+
   it('formats debts as لك / عليك with no sign', () => {
     const forYou = formatMoney(45, { debt: 'forYou', texts: getMoneyTexts() });
     const againstYou = formatMoney(20, { debt: 'againstYou', texts: getMoneyTexts() });

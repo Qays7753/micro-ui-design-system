@@ -110,7 +110,12 @@ const FRACTION_DIGITS = 3; // Fils are always 3 digits when present (BRIEF 8)
 /** Parse a decimal string/number into exact integer fils (BigInt math). */
 function parseFils(input: string | number): { negative: boolean; fils: bigint } {
   const raw = String(input).trim();
-  const negative = raw.startsWith('-');
+  // السالب يحمله الحرفان معاً: '-' ‏ASCII و'−' (U+2212) الطرح الحقيقية —
+  // moneyText يعيد تركيب أجزاء formatMoney (`${r.sign}${r.int}${r.frac}`)
+  // بعلامة U+2212، وإعادة إدخال سلسلته في Money/Statement (صفحات لوحة
+  // المؤشرات) كانت تبتلع إشارته هنا فيقرأ المبلغ موجباً — formatCount
+  // قبله كان يقبل الحرفين أصلاً.
+  const negative = raw.startsWith('-') || raw.startsWith(MINUS);
   const unsigned = negative ? raw.slice(1) : raw;
   const [intPart = '0', fracPart = ''] = unsigned.split('.');
   const intDigits = intPart.replace(/[^0-9]/g, '') || '0';

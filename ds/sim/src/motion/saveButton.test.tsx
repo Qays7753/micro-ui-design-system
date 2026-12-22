@@ -122,4 +122,33 @@ describe('ح40 — SaveButton على حفظ Button الحقيقي', () => {
     expect(button.getAttribute('aria-busy')).toBeNull();
     expect(failed.length).toBe(1);
   });
+
+  it('فحص المنسق البند 2 — bar: الزر داخل ActionBar المكتبة (شريط الورقة السفلي) بنفس دورة ح40', async () => {
+    const { getByRole, getByTestId } = render(
+      <div>
+        <SaveButton
+          label="احفظ"
+          bar
+          save={() => Promise.resolve()}
+          onSaveShown={() => {
+            document.querySelector('[data-testid="log"]')!.textContent += 'shown;';
+          }}
+        />
+        <div data-testid="log" />
+      </div>,
+    );
+    // الشريط نفسه group باسم الزر، والزر الأساسي فيه بدوره واسمه.
+    expect(document.querySelector('.mds-action-bar')).not.toBeNull();
+    expect(document.querySelector('.mds-action-bar')?.getAttribute('aria-label')).toBe('احفظ');
+    const button = getByRole('button', { name: 'احفظ' });
+    pressSave(getByRole);
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(button.querySelector('.mds-button-check')).not.toBeNull();
+    act(() => {
+      vi.advanceTimersByTime(500);
+    });
+    expect(getByTestId('log').textContent).toBe('shown;');
+  });
 });

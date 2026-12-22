@@ -8,6 +8,14 @@
  * الصغيرة فقط: الضغط → sending → نتيجة الحفظ → saved/failed — بلا شيم
  * CSS ولا ActionBar معدّل (شيمات .sim-save-bar في motion.css حُذفت).
  *
+ * **فحص المنسق (0.19.0) — البند 2:** `bar` يركّب الزر في `ActionBar`
+ * المكتبة داخل الورقة (مواصفة التركيب §4.1-3: زر أساسي واحد «حفظ»
+ * بحالة saveState): الشريط مثبّت في حافة لوحة الورقة السفلى (عقد Sheet
+ * نفسه: `.mds-sheet-body:has(.mds-action-bar)` يحجز الجسم مساحته)، ويتبع
+ * المنظر المرئي فيبقى فوق لوحة المفاتيح (ح12/27.4)، فلا ينزل زر الحفظ
+ * تحت حد الشاشة مع نمو النموذج أو بخط 200%. بلا `bar` يبقى الزر داخل
+ * الجسم كما كان (مواضع المعمل والإعدادات القائمة).
+ *
  * **الدمج الأخير (bfb3b71a):** onSaveShown يقع عند 500 من هبوط saved
  * (قصّ 300 يكتمل أولًا ثم ثبات 200 — §6.1)، ومؤقّت الظهور يبقى حيًا حتى
  * لو فُكّ الزر (#12: التزام إغلاق الورقة لا يُيتم). لذا التزام الإغلاق
@@ -17,7 +25,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Button } from '@micro/ds';
+import { ActionBar, Button } from '@micro/ds';
 
 export type SavePhase = 'idle' | 'sending' | 'saved' | 'failed';
 
@@ -45,6 +53,10 @@ export interface SaveButtonProps {
    *  يمسّ ورقة أخرى فُتحت بعده. المزود بلا مكتبة/بلا ورقة: إزالة مباشرة
    *  عبر onDismiss العادي. */
   closeSheetOnShown?: boolean;
+  /** §4.1-3 (فحص المنسق البند 2): يركّب الزر في ActionBar المكتبة داخل
+   *  الورقة — شريط مثبّت في حافة اللوحة السفلى يبقى فوق لوحة المفاتيح
+   *  (ح12) — بدل زر داخل الجسم المتحرّك. */
+  bar?: boolean;
   className?: string;
 }
 
@@ -56,11 +68,13 @@ export function SaveButton({
   onFailed,
   resetOnShown = false,
   closeSheetOnShown = false,
+  bar = false,
   className,
 }: SaveButtonProps) {
   const [phase, setPhase] = useState<SavePhase>('idle');
   const alive = useRef(true);
   const btnRef = useRef<HTMLButtonElement | null>(null);
+  const barRef = useRef<HTMLDivElement | null>(null);
   // مرساة التزام الإغلاق: الورقة الحاضنة لحظة الضغط (close() على عقدتها).
   const sheetAtPress = useRef<(HTMLElement & { close?: () => void }) | null>(null);
 
@@ -74,7 +88,7 @@ export function SaveButton({
   const press = useCallback(() => {
     if (phase !== 'idle' || disabled) return;
     sheetAtPress.current =
-      (btnRef.current?.closest('.mds-sheet') as (HTMLElement & { close?: () => void }) | null) ?? null;
+      ((bar ? barRef.current : btnRef.current)?.closest('.mds-sheet') as (HTMLElement & { close?: () => void }) | null) ?? null;
     setPhase('sending');
     try {
       const result = save();
@@ -95,7 +109,31 @@ export function SaveButton({
       setPhase('failed');
       onFailed?.(error);
     }
-  }, [phase, disabled, save, onFailed]);
+  }, [phase, disabled, save, onFailed, bar]);
+
+  // ح40 + §4.1-3 (فحص المنسق البند 2): آلة الحالة نفسها فوق الحاملَين —
+  // الزر المفرد داخل الجسم كما كان، أو ActionBar المكتبة الذي يحمل الزر
+  // نفسه في شريط الورقة السفلي (ثابت فوق لوحة المفاتيح، وجسم الورقة يحجز
+  // مساحته بعقد :has في المكتبة — فلا زر تحت حد الشاشة مهما طال النموذج).
+  if (bar) {
+    return (
+      <ActionBar
+        ref={barRef}
+        label={label}
+        className={className ? `sim-save-bar ${className}` : 'sim-save-bar'}
+        disabled={disabled || phase === 'sending' || phase === 'saved'}
+        saveState={phase === 'idle' ? undefined : phase}
+        onPress={press}
+        onSaveShown={() => {
+          onSaveShown?.();
+          // التزام الإغلاق: الورقة الحاضنة نفسها (المرساة الملتقطة عند
+          // الضغط) — close() البرمجي يشغّل خروج المكتبة نفسه.
+          if (closeSheetOnShown) sheetAtPress.current?.close?.();
+          if (resetOnShown) setPhase('idle');
+        }}
+      />
+    );
+  }
 
   return (
     <Button
