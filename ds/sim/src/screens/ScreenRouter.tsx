@@ -40,6 +40,8 @@ import { MarketAllCategoriesScreen, MarketCategoryScreen, MarketResultsScreen, M
 import { ListingDetailScreen } from './market/ListingDetailScreen';
 import { ListingEditorScreen } from './market/ListingEditorScreen';
 import { SupplierListingsScreen } from './market/SupplierListings';
+import { PricingScreen } from './tools/PricingScreen';
+import { PricingSavedScreen } from './tools/PricingSaved';
 import { GuestMarket } from './market/GuestMarket';
 import { ProjectSettingsScreen, AppSettingsScreen, AccountSettingsScreen } from './settings/SettingsScreens';
 
@@ -87,6 +89,12 @@ export function ScreenRouter() {
     case 'myListings':
       // S-سوق (S-01): إعلاناتي بشاشتها الجديدة.
       return <SupplierListingsScreen />;
+    case 'pricingTool':
+      // أدواتي-1 (MICRO-TOOLS-1.0 §5): «التكلفة والسعر» — المالك وحده.
+      return <PricingScreen />;
+    case 'pricingSaved':
+      // أدواتي-1 (5.7): حساباتي المحفوظة.
+      return <PricingSavedScreen />;
     case 'savedListings':
       // S-سوق (M-11): المحفوظة.
       return <MarketSavedScreen />;

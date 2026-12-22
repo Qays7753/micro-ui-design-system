@@ -31,6 +31,11 @@ export function initialTasks(): TasksState {
   return { current: null, statuses: Array(17).fill(null), startedAt: null, taps: 0, errors: 0 };
 }
 
+/** أدواتي-1 «التكلفة والسعر» (5.7): المحفوظة فارغة والجلسة نظيفة. */
+export function initialPricing(): SimState['pricing'] {
+  return { saved: [], openSavedId: null, draft: null, dirty: false, exitAsk: false };
+}
+
 /** S-سائق (ر-س1): مسودة التقديم فارغة، والصورة والوثائق غير مرفوعة. */
 export function initialDriverApply(): DriverApplyState {
   return {
@@ -263,6 +268,7 @@ export function initialState(): SimState {
       fontScale: 100,
     },
     ui: initialUi(),
+  pricing: initialPricing(),
     tasks: initialTasks(),
     // ح41 (ملحق 1.1 §3) — سجلّ الأهلية: التثبيت اليوم عند أول تشغيل،
     // واللقطات المحفوظة تحفظها عبرها (hydrate يملأ الناقص من الأساس).

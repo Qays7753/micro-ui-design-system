@@ -15,6 +15,7 @@ import type { OpEffect, RefundChoice } from './manageOps';
 import { MARKET_BROWSE_SCREENS } from './types';
 import { deliveryReducer } from '../delivery/reducer';
 import { marketReducer } from './marketReducer';
+import { pricingReducer } from './pricingReducer';
 
 const nowTime = (): string => '12:30';
 
@@ -751,6 +752,12 @@ export function reducer(state: SimState, action: SimAction): SimState {
       // وما تحتها يبقى فيصلح الرجوع الثاني (كان M5 ح09 يعيّن null فيتوقف
       // الرجوع بعد مستوى واحد). prevScreen يظل رأس السلسلة الصحيح.
       if (state.ui.prevScreen === null) return state;
+      // أدواتي-1 (MICRO-TOOLS-1.0 §5.8): الخروج من أداة التسعير بتغيير
+      // لم يُحفظ يسأل أولاً — يسري على زر الرجوع ورجوع النظام وسحب
+      // الحافة (كلها تمر من هنا) — والتجاهل يمر بpricing/exitDiscard.
+      if (state.ui.screen === 'pricingTool' && state.pricing.dirty) {
+        return { ...state, pricing: { ...state.pricing, exitAsk: true } };
+      }
       const navStack = state.ui.navStack.slice(0, -1);
       const prevScreen = navStack.length ? navStack[navStack.length - 1] : null;
       return {
@@ -1034,7 +1041,7 @@ export function reducer(state: SimState, action: SimAction): SimState {
       // S-سوق (مواصفة السوق): كل أفعال السوق في مخفّضها الخاص؛ وما تبقى
       // (أفعال التوصيل غير المذكورة أعلاه مثل delivery/projectLocation)
       // يبقى كما كان — لا فعل.
-      return action.type.startsWith('market/') ? marketReducer(state, action as Parameters<typeof marketReducer>[1]) : state;
+      return action.type.startsWith('market/') ? marketReducer(state, action as Parameters<typeof marketReducer>[1]) : action.type.startsWith('pricing/') ? pricingReducer(state, action as Parameters<typeof pricingReducer>[1]) : state;
   }
 }
 

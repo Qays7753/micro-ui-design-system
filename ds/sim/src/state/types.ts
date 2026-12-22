@@ -22,6 +22,30 @@ import type { AskResult } from '../ask/types';
 import type { Booking, BookingDriver } from '../data/bookings';
 import type { DeliveryAction, DeliveryUiState, DriverApplyState, DriverProfileEdit, DriverPriceBook } from '../delivery/types';
 import type { MarketAvailability, MarketCondition, MarketListing, MarketOption, MarketPayment, MarketPricing, MarketTier } from '../data/marketTypes';
+import type { PricingInput } from '../tools/pricing';
+
+/** أدواتي-1 «التكلفة والسعر» (5.7): حساب محفوظ على الجهاز. */
+export interface PricingSavedAccount {
+  id: string;
+  /** وقت الحفظ للترتيب والعرض (الأحدث تعديلاً أولاً). */
+  savedAt: string;
+  /** مدخلات الحساب كاملة — منها المكونات وطريقة التكلفة (معيار 33). */
+  input: PricingInput;
+}
+
+/** شريحة أدوات التسعير: المحفوظات دائمة، والجلسة عابرة. */
+export interface PricingToolsState {
+  /** المحفوظة على الجهاز (قرار المالك: المحاكي وحده يخزن). */
+  saved: PricingSavedAccount[];
+  /** الحساب المحفوظ المفتوح الآن — null = حساب جديد. */
+  openSavedId: string | null;
+  /** المسودة الجارية (عابرة للجلسة: تُسقط عند الحفظ على الجهاز). */
+  draft: PricingInput | null;
+  /** تغيير لم يُحفظ منذ الفتح أو آخر حفظ (5.8: الخروج يسأل). */
+  dirty: boolean;
+  /** سؤال الخروج قائم (زر/نظام/حافة — 5.8). */
+  exitAsk: boolean;
+}
 
 /** A screen key (§5.1's map; navigation is plain internal state). */
 export type Screen =
@@ -40,6 +64,8 @@ export type Screen =
   | 'driverBooking' // تفاصيل الحجز للسائق (D-06/D-09)
   | 'driverFile' // ملف السائق (O-04 — المالك)
   | 'driverDirectory' // دليل السائقين (ب2 — شاشة فرعية بلا TabBar)
+  | 'pricingTool' // أدواتي-1: «التكلفة والسعر» (المالك — MICRO-TOOLS-1.0 §5)
+  | 'pricingSaved' // أدواتي-1: حساباتي المحفوظة (5.7 — المالك)
   | 'bookingDetail' // تفاصيل الحجز (O-10 — المالك)
   | 'bookingForm' // نموذج الحجز بخطواته (O-05 — المالك، عمق: L1.1/خطة 1.2)
   | 'balances' // مبالغ لدى السائقين (O-15 — المالك)
@@ -351,6 +377,10 @@ export interface SimState {
      والمشاهدة ومنطقتي وإعلاناتي وبيانات المورد والمحرر والأرقام
      المكشوفة والتواصل. ── */
   market: MarketState;
+  /** أدواتي (MICRO-TOOLS-1.0): الأداة 1 «التكلفة والسعر» — المحفوظات
+   *  على الجهاز (المحاكي وحده يخزن)، والمسودة الجارية عابرة للجلسة
+   *  وحدها (تُسقط عند الحفظ على الجهاز — 5.7). */
+  pricing: PricingToolsState;
   /** التبويبات (§5.7 item 4): أ = اليوم أولاً، ب = مشروع اليوم في الوسط (default). */
   tabOrder: 'a' | 'b';
   toggles: SimToggles;
@@ -519,6 +549,17 @@ export type SimAction =
      والمحرر (S-05/S-06)، والتواصل (M-09/M-13/M-15)، والبلاغ (M-14). ── */
   | { type: 'market/openHome' }
   | { type: 'market/pressTab' } // قرار 21 (سوق v1): ضغط تبويب السوق — سلوكه كامل هنا
+  /* ── أدواتي-1 «التكلفة والسعر» (MICRO-TOOLS-1.0 §5): المسودة
+     الجارية والمحفوظات والخروج — الشاشة تقرأ ولا تحسب (الحساب
+     في tools/pricing.ts دوال نقية). ── */
+  | { type: 'pricing/openTool' } // فتح الأداة: مسودة فارغة أو حساب محفوظ مفتوح
+  | { type: 'pricing/setDraft'; draft: PricingInput } // المسودة كلها بعد أي تعديل (والوسم dirty)
+  | { type: 'pricing/exitAsk'; ask: boolean } // سؤال الخروج (5.8)
+  | { type: 'pricing/exitDiscard' } // «تجاهل»: الخروج فعلاً
+  | { type: 'pricing/newAccount' } // «ابدأ من جديد» في محفوظ: حساب جديد فارغ والمحفوظ كما هو
+  | { type: 'pricing/save'; account: PricingSavedAccount } // حفظ أو تحديث المفتوح
+  | { type: 'pricing/openSaved'; id: string }
+  | { type: 'pricing/delete'; id: string }
   | { type: 'market/openCategory'; categoryId: string }
   | { type: 'market/openResults'; scope: MarketResultsScope; supplierId?: string; title?: string; seed?: Partial<MarketFilters> }
   | { type: 'market/openListing'; id: string }

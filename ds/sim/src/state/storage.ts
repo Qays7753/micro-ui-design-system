@@ -39,10 +39,14 @@ interface Snapshot {
 /** The stored envelope: { version, state } with the ephemeral slices stripped. */
 export function saveState(state: SimState): void {
   const { version: _version, role: _role, buyer: _buyer, ui: _ui, tasks: _tasks, ...rest } = state;
+  // أدواتي-1 (5.7): من شريحة التسعير يُخزن المحفوظ وحده — المسودة
+  //  الجارية ووسمها وسؤال الخروج عابرة للجلسة (وتُقرأ محفوظات النسخ
+  //  السابقة بلا هذه الحقول بلا شرط).
+  const pricingSaved = state.pricing?.saved ?? [];
   // م4 — شريط المطوّر أداة وليس جزءًا التجربة: لا يُحفظ — يبدأ مخفيًا عند
   // كل فتح ويظهر فقط بمفتاح لوحة المحاكاة.
   const toggles = { ...rest.toggles, devBar: false };
-  const snap: Snapshot = { version: DATA_VERSION, state: { ...rest, toggles } };
+  const snap: Snapshot = { version: DATA_VERSION, state: { ...rest, toggles, pricing: { saved: pricingSaved, openSavedId: null, draft: null, dirty: false, exitAsk: false } } };
   window.localStorage.setItem(keyFor(DATA_VERSION), JSON.stringify(snap));
 }
 
