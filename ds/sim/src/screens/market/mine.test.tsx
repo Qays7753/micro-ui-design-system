@@ -251,18 +251,20 @@ describe('§5 — «إعلاناتي» قائمة مجمّعة بلا رقائق
       expect(document.querySelector('.mds-sheet')).toBeTruthy();
     });
     // الورقة: المشاركة باقية — ومعها «أوقف الإعلان» و«احذف نهائياً»
-    // (البند 164: التأكيد المكتوب يعيش بمدخل حقيقي).
-    expect([...document.querySelectorAll('.mds-sheet .sim-sheet-row__label')].map((r) => r.textContent)).toContain('شارك');
-    const pauseRow = [...document.querySelectorAll('.mds-sheet .sim-sheet-row')].find(
+    // (البند 164: التأكيد المكتوب يعيش بمدخل حقيقي). صفوف الورقة
+    // ObjectRow من المكتبة (جرد الوكيل الخامس — كان زراً خاماً sim-sheet-row).
+    expect([...document.querySelectorAll('.mds-sheet .mds-object-row')].map((r) => r.textContent)).toContain('شارك');
+    const pauseRow = [...document.querySelectorAll('.mds-sheet .mds-object-row')].find(
       (r) => r.textContent?.includes('أوقف الإعلان'),
     ) as HTMLElement;
     expect(pauseRow).toBeTruthy();
     expect(
-      [...document.querySelectorAll('.mds-sheet .sim-sheet-row')].some((r) => r.textContent?.includes('احذف نهائياً')),
+      [...document.querySelectorAll('.mds-sheet .mds-object-row')].some((r) => r.textContent?.includes('احذف نهائياً')),
     ).toBe(true);
     // «أوقف الإعلان» يفتح ورقة التأكيد (S-09) — ثم «أوقف» ينقل الإعلان
-    // إلى مجموعة «موقوفة». (أزرار الورقة onClick أصلي لا أحداث مؤشر.)
-    fireEvent.click(pauseRow);
+    // إلى مجموعة «موقوفة». (صف ObjectRow يعمل بأحداث المؤشر عبر usePress
+    // — الضغطة الكاملة pointerDown/pointerUp كما في بقية العدة.)
+    await press(pauseRow);
     await waitFor(() => {
       expect(screen.getAllByText('أوقف الإعلان؟').length).toBeGreaterThan(0);
     });

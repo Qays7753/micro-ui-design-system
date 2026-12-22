@@ -287,12 +287,15 @@ function AllFiltersSheet({ onDismiss }: { onDismiss: () => void }) {
           value={sort}
           onChange={(v) => setSort(v as typeof sort)}
         />
-        {/* الموقع: صف بلا Disclosure يفتح M-08 ورقة ثانية فوق هذه (M-06). */}
-        <button type="button" className="sim-sheet-row" onClick={() => dispatch({ type: 'ui/openSheet', id: 'market-location:filter' })}>
-          <span className="sim-sheet-row__label">{MK.filter.location}</span>
-          <span className="sim-sheet-row__value">{f.locations.length ? f.locations.map((l) => l.replace(':', '، ')).join('، ') : MK.sub.all}</span>
-          <ForwardIcon size={20} />
-        </button>
+        {/* الموقع: صف بلا Disclosure يفتح M-08 ورقة ثانية فوق هذه (M-06).
+            الجرد (الوكيل الخامس): الزر الخام صفُّ ورقةٍ صار ObjectRow —
+            نمط 2.2.5 نفسه المعتمد في SortSheet وCategoryPickerSheet. */}
+        <ObjectRow
+          label={MK.filter.location}
+          value={f.locations.length ? f.locations.map((l) => l.replace(':', '، ')).join('، ') : MK.sub.all}
+          trailing={<ForwardIcon size={20} />}
+          onPress={() => dispatch({ type: 'ui/openSheet', id: 'market-location:filter' })}
+        />
         {/* المجمعات بترتيب الصف (3.9): يوصّل إلى ثم طرق الدفع ثم وقت
             النشر ثم البقية بترتيب الجدول. */}
         {group('delivers', MK.filter.delivers)}
@@ -564,22 +567,24 @@ function LocationSheet({ id, onDismiss }: { id: string; onDismiss: () => void })
             ))}
           </div>
         ) : null}
-        {/* الصفحة الثانية داخلية: زر رجوع الصفحة ثم اسمها (2.1.12). */}
+        {/* الصفحة الثانية داخلية: زر رجوع الصفحة ثم اسمها (2.1.12) —
+            ObjectRow كصف الرجوع (الجرد: نمط صفوف الأوراق 2.2.5). */}
         {city && !results ? (
-          <button type="button" className="sim-sheet-row" onClick={() => setCity(null)}>
-            <span className="sim-sheet-row__label">{`← ${city}`}</span>
-          </button>
+          <ObjectRow label={`← ${city}`} onPress={() => setCity(null)} />
         ) : null}
         <div className="sim-sheet-rows">
           {results ? (
             <>
               {results.length === 0 ? <p className="sim-market-count-line">{MK.location.noResults}</p> : null}
               {results.map((r) => (
-                <button key={r.area ? `${r.city}:${r.area}` : r.city} type="button" className="sim-sheet-row" onClick={() => toggle(r.city, r.area)}>
-                  <span className="sim-sheet-row__label">{r.area ?? r.city}</span>
-                  {r.area ? <span className="sim-sheet-row__value">{r.city}</span> : <span className="sim-sheet-row__value">{MK.location.cityLabel}</span>}
-                  {selected.includes(r.area ? `${r.city}:${r.area}` : r.city) ? <SelectedIcon size={16} /> : null}
-                </button>
+                <ObjectRow
+                  key={r.area ? `${r.city}:${r.area}` : r.city}
+                  label={r.area ?? r.city}
+                  caption={r.area ? r.city : MK.location.cityLabel}
+                  selected={selected.includes(r.area ? `${r.city}:${r.area}` : r.city)}
+                  trailing={selected.includes(r.area ? `${r.city}:${r.area}` : r.city) ? <SelectedIcon size={16} /> : undefined}
+                  onPress={() => toggle(r.city, r.area)}
+                />
               ))}
             </>
           ) : city ? (
@@ -593,21 +598,28 @@ function LocationSheet({ id, onDismiss }: { id: string; onDismiss: () => void })
                     <Checkbox label={MK.location.wholeCity(city)} selected={selected.includes(city)} onChange={() => toggle(city)} />
                   </div>
                 ) : (
-                  <button type="button" className="sim-sheet-row" onClick={() => toggle(city)}>
-                    <span className={`sim-check${selected.includes(city) ? ' is-on' : ''}`} aria-hidden="true" />
-                    <span className="sim-sheet-row__label">{MK.location.wholeCity(city)}</span>
-                  </button>
+                  /* الجرد: فرع ميت في البناء الحالي (وضع cities لا يصل إلى
+                      صفحة مدينة أبداً — M-08: cities بلا مناطق)؛ حُوّل مع
+                      ذلك إلى Checkbox كصورة صفحته الأولى توحيداً للنمط. */
+                  <div className="sim-filter-row">
+                    <Checkbox label={MK.location.wholeCity(city)} selected={selected.includes(city)} onChange={() => toggle(city)} />
+                  </div>
                 )
               ) : null}
               {mode === 'filter' ? (
                 <CityAreaRows city={city} counts={counts ?? { byArea: new Map() }} selected={selected} onToggle={pickValue} />
               ) : (
                 (MARKET_CITIES.find((c) => c.name === city)?.areas ?? []).map((a) => (
-                  <button key={a} type="button" className="sim-sheet-row" onClick={() => toggle(city, a)}>
-                    <span className={`sim-check${selected.includes(`${city}:${a}`) ? ' is-on' : ''}`} aria-hidden="true" />
-                    <span className="sim-sheet-row__label">{a}</span>
-                    {mode === 'picker' && selected.includes(`${city}:${a}`) ? <SelectedIcon size={16} /> : null}
-                  </button>
+                  /* الجرد: صفوف مناطق picker صارت ObjectRow — المختار عليه
+                      selected وعلامة SelectedIcon (نمط SortSheet، والمواصفة
+                      M-08/4: «في picker الاسم، والمختار عليه selected»). */
+                  <ObjectRow
+                    key={a}
+                    label={a}
+                    selected={selected.includes(`${city}:${a}`)}
+                    trailing={mode === 'picker' && selected.includes(`${city}:${a}`) ? <SelectedIcon size={16} /> : undefined}
+                    onPress={() => toggle(city, a)}
+                  />
                 ))
               )}
             </>
@@ -623,20 +635,22 @@ function LocationSheet({ id, onDismiss }: { id: string; onDismiss: () => void })
               ))}
             </>
           ) : firstPageCities ? (
+            /* الجرد: صف المدينة (M-08/3 حرفياً: «الاسم، وتحته caption
+                بالمختار منها، والعدد (84)، وforward») — ObjectRow. */
             firstPageCities.map(({ city: c, n }) => (
-              <button key={c} type="button" className="sim-sheet-row" disabled={n === 0} onClick={() => setCity(c)}>
-                <span className="sim-sheet-row__label">{c}</span>
-                {citySelectedSummary(c, selected) ? <span className="sim-sheet-row__value">{citySelectedSummary(c, selected)}</span> : null}
-                <span className="sim-filter-row__count mds-type-caption">({n})</span>
-                <ForwardIcon size={20} />
-              </button>
+              <ObjectRow
+                key={c}
+                label={c}
+                caption={citySelectedSummary(c, selected)}
+                value={`(${n})`}
+                trailing={<ForwardIcon size={20} />}
+                disabled={n === 0}
+                onPress={() => setCity(c)}
+              />
             ))
           ) : (
             MARKET_CITY_NAMES.map((c) => (
-              <button key={c} type="button" className="sim-sheet-row" onClick={() => setCity(c)}>
-                <span className="sim-sheet-row__label">{c}</span>
-                <ForwardIcon size={20} />
-              </button>
+              <ObjectRow key={c} label={c} trailing={<ForwardIcon size={20} />} onPress={() => setCity(c)} />
             ))
           )}
         </div>
@@ -728,11 +742,16 @@ function ReachedSheet({ onDismiss }: { onDismiss: () => void }) {
           <>
             <p className="sim-allfilters__group-label">{MK.reached.whatHappened}</p>
             <div className="sim-sheet-rows">
+              {/* الجرد: صفوف الأسباب صارت ObjectRow — نمط SortSheet نفسه
+                  (اختيار واحد بعلامة المختار). */}
               {MK.reached.reasons.map((r) => (
-                <button key={r} type="button" className="sim-sheet-row" onClick={() => setReason(r)}>
-                  <span className="sim-sheet-row__label">{r}</span>
-                  {reason === r ? <SelectedIcon size={16} /> : null}
-                </button>
+                <ObjectRow
+                  key={r}
+                  label={r}
+                  selected={reason === r}
+                  trailing={reason === r ? <SelectedIcon size={16} /> : undefined}
+                  onPress={() => setReason(r)}
+                />
               ))}
             </div>
           </>
@@ -776,30 +795,36 @@ function MoreSheet({ id, onDismiss }: { id?: string; onDismiss: () => void }) {
   return (
     <Sheet label={MK.more.options} onDismiss={onDismiss}>
       <div className="sim-sheet-rows">
-        <button type="button" className="sim-sheet-row" onClick={() => { onDismiss(); window.alert(shareTextOf(targetId, state.market.listings)); }}>
-          <span className="sim-sheet-row__label">{MK.more.share}</span>
-        </button>
+        {/* الجرد: صفوف ورقة ⋮ صارت ObjectRow (صفوف قائمة الإجراءات —
+            23.4/23.24(7)). */}
+        <ObjectRow
+          label={MK.more.share}
+          onPress={() => { onDismiss(); window.alert(shareTextOf(targetId, state.market.listings)); }}
+        />
         {/* البند 164 (FLASH-AUDIT-1): إعلان المورد نفسه — تُضاف خيارا
              «أوقف الإعلان» و«احذف نهائياً» فورقة التأكيد المكتوبة (S-09)
              تعيش بمدخل حقيقي — كانت كوداً ميتاً بلا فاتح. حسب أفعال حالته. */}
         {mine && mineMeta?.more.includes('pause') ? (
-          <button type="button" className="sim-sheet-row" onClick={() => { dispatch({ type: 'ui/openSheet', id: `market-confirm:pause:${targetId}` }); }}>
-            <span className="sim-sheet-row__label">{MK.mine.moreRows.pause}</span>
-          </button>
+          <ObjectRow
+            label={MK.mine.moreRows.pause}
+            onPress={() => { dispatch({ type: 'ui/openSheet', id: `market-confirm:pause:${targetId}` }); }}
+          />
         ) : null}
         {mine && mineMeta?.more.includes('delete') ? (
-          <button type="button" className="sim-sheet-row" onClick={() => { dispatch({ type: 'ui/openSheet', id: `market-confirm:delete:${targetId}` }); }}>
-            <span className="sim-sheet-row__label">{MK.mine.moreRows.delete}</span>
-          </button>
+          <ObjectRow
+            label={MK.mine.moreRows.delete}
+            onPress={() => { dispatch({ type: 'ui/openSheet', id: `market-confirm:delete:${targetId}` }); }}
+          />
         ) : null}
         {reported ? (
           <p className="sim-market-reported">
             <SelectedIcon size={14} /> {MK.details.more.reported}
           </p>
         ) : (
-          <button type="button" className="sim-sheet-row" onClick={() => { dispatch({ type: 'ui/openSheet', id: 'market-report' }); }}>
-            <span className="sim-sheet-row__label">{MK.report.title}</span>
-          </button>
+          <ObjectRow
+            label={MK.report.title}
+            onPress={() => { dispatch({ type: 'ui/openSheet', id: 'market-report' }); }}
+          />
         )}
       </div>
     </Sheet>
@@ -1101,11 +1126,10 @@ function CategoryPickerSheet({ onDismiss }: { onDismiss: () => void }) {
   return (
     <Sheet label={MK.filter.category} onDismiss={onDismiss} variant="full">
       <div className="sim-location">
-        {/* الصفحة الثانية داخلية: زر رجوع الصفحة ثم اسمها (2.1.12). */}
+        {/* الصفحة الثانية داخلية: زر رجوع الصفحة ثم اسمها (2.1.12) —
+            ObjectRow (الجرد: نمط صفوف الأوراق). */}
         {current ? (
-          <button type="button" className="sim-sheet-row" onClick={() => setParent(null)}>
-            <span className="sim-sheet-row__label">{`← ${current.name}`}</span>
-          </button>
+          <ObjectRow label={`← ${current.name}`} onPress={() => setParent(null)} />
         ) : null}
         <div className="sim-sheet-rows">
           {current ? (
@@ -1149,31 +1173,26 @@ function UnitPickerSheet({ onDismiss }: { onDismiss: () => void }) {
   return (
     <Sheet label={MK.editor.unitField} onDismiss={onDismiss}>
       <div className="sim-sheet-rows">
+        {/* الجرد: صفوف اختيار الوحدة صارت ObjectRow (2.2.5). */}
         {MARKET_UNITS.map((u) => (
-          <button
+          <ObjectRow
             key={u.id}
-            type="button"
-            className="sim-sheet-row"
-            onClick={() => {
+            label={u.one}
+            onPress={() => {
               dispatch({ type: 'market/editorField', patch: { unit: u.id, unitOther: '' } });
               onDismiss();
             }}
-          >
-            <span className="sim-sheet-row__label">{u.one}</span>
-          </button>
+          />
         ))}
-        <button
-          type="button"
-          className="sim-sheet-row"
-          onClick={() => {
+        <ObjectRow
+          label={MK.editor.unitOtherRow(other)}
+          onPress={() => {
             if (other.trim()) {
               dispatch({ type: 'market/editorField', patch: { unit: 'other', unitOther: other.trim() } });
               onDismiss();
             }
           }}
-        >
-          <span className="sim-sheet-row__label">{MK.editor.unitOtherRow(other)}</span>
-        </button>
+        />
       </div>
       <TextField label={MK.editor.unitNameField} value={other} onChange={setOther} caption={MK.editor.unitCharsLimit} />
     </Sheet>
