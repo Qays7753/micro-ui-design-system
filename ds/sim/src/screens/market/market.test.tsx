@@ -11,6 +11,7 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, test } from 'vitest';
 import { App } from '../../App';
 import { SimProvider } from '../../state/store';
+import { AllFiltersSheet } from './MarketSheets';
 
 afterEach(cleanup);
 
@@ -100,5 +101,50 @@ describe('R2 §2 — بطاقة إعلان السوق (شبكة M-01): صورة 
     expect(card!.querySelector('.mds-listing-card-figure .mds-listing-card-verified svg')).toBeTruthy();
     // «أقل طلب» ليس في البطاقة (قرأ في M-09)
     expect(card!.textContent).not.toContain('أقل طلب');
+  });
+});
+
+/* ── تراجع صفوف الأوراق (قبل 0.19.0): قواعد المنسق الخمس على صفوف
+ * ObjectRow التي حوّلها جرد الوكيل الخامس في MarketSheets. الأوراق
+ * المفتوحة من الواجهة (M-08 و⋮ والوحدة والقسم وM-15) يقيسها المسبار
+ * الحي probe-sheet-rows.py (حافة 340=340 وارتفاع 56 وعدد وسهم على
+ * سطر واحد)؛ وهنا صف M-06 «الموقع» تحديداً لأن مدخله الوحيد (خلية
+ * «كل الفلاتر» في صف فلاتر M-03/M-04) لا يظهر إلا بخلايا أكثر من
+ * أربعة وصف الفلاتر الحالي ثلاث خلايا (إعادة البند 112) — فتُركّب
+ * الورقة مباشرة (تصدير AllFiltersSheet للاختبار وحده) حتى لا تبقى
+ * بلا فحص حتى يعود مدخلها. */
+describe('تراجع صفوف الأوراق — قواعد المنسق الخمس (صف M-06 «الموقع»)', () => {
+  test('صف الموقع في M-06: بلا علامة (سطح --icon/56)، داخل حاوية الحافة السالبة، والملخص مع السهم في trailing لا value', () => {
+    // تُركّب الورقة مباشرة (بلا مدخل واجهة الآن — انظر رأس المجموعة)؛
+    // App يملك SimProvider خاصاً فلا يُفتح من خارجه.
+    render(
+      <SimProvider>
+        <AllFiltersSheet onDismiss={() => {}} />
+      </SimProvider>,
+    );
+    const row = [...document.querySelectorAll('.mds-sheet .mds-object-row')].find((r) =>
+      r.textContent?.startsWith('الموقع'),
+    ) as HTMLElement;
+    expect(row).toBeTruthy();
+    // القاعدة 1: صف بلا علامة — leading={false} يعطيه صنف --icon
+    // (ارتفاع row-plain 56 في CSS) ولا يرسم علامة 44.
+    expect(row.classList.contains('mds-object-row--icon')).toBe(true);
+    expect(row.classList.contains('mds-object-row--mark')).toBe(false);
+    expect(row.querySelector('.mds-entity-mark')).toBeNull();
+    // القاعدة 2: داخل حاوية sim-sheet-object-rows (الهامش السالب الذي
+    // يضع نص الصف على حافة عنوان الورقة — السالب على الحاوية لا على
+    // الصف كي لا يزاح النص عند الضغط).
+    expect(row.closest('.sim-sheet-object-rows')).toBeTruthy();
+    // القاعدة 3: الملخص («الكل») مع السهم على سطر واحد في trailing —
+    // لا في خانة value التي كان السهم ينزل تحتها.
+    expect(row.querySelector('.mds-object-row-value')).toBeNull();
+    const end = row.querySelector('.mds-object-row-end')!;
+    expect(end.querySelector('.mds-object-row-time')?.textContent).toContain('الكل');
+    expect(end.querySelector('svg')).toBeTruthy();
+    expect(row.querySelector('.sim-sheet-row-end')).toBeTruthy();
+    // القاعدة 4: الاختيار وحالة الضغط باقيان — الصف زر تفاعلي قابل
+    // للفتح (opens M-08) وليس سلبياً.
+    expect(row.classList.contains('mds-object-row--passive')).toBe(false);
+    expect(row.tagName).toBe('BUTTON');
   });
 });
