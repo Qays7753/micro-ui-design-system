@@ -151,6 +151,53 @@ body {
   overflow: hidden;
 }
 
+/* ── «راجع فلوسك» (الجزء 3 — القرار 81ج) ───────────────────────────── */
+
+/* رؤوس الخطوط من المكتبة (ObjectRow بلا علامة + Button نصي sm «ابدأ»
+   يصير StatusBadge done «تمّ» — بلا زر خام وق4: بلا ألوان تحذير ولا
+   شارات على الأجوبة المتخطاة). المسافات من الرموز وحدها: */
+.sim-review-steps [data-review-step-cards] {
+  margin-top: var(--mds-space-12);
+}
+
+/* بطاقات المراجعة داخل سطح الخطوة: بين كل بطاقة والتي تليها 12. */
+.sim-review-steps .mds-review-card + .mds-review-card {
+  margin-top: var(--mds-space-12);
+}
+
+/* جمل الشاشة: caption فوق، جملة الانقطاع المحايدة، النتيجة، والختام. */
+.sim-review-last {
+  margin: 0;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-review-absence {
+  margin: 0;
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  color: var(--mds-color-text-primary);
+}
+
+.sim-review-result {
+  margin: 0;
+  padding: var(--mds-space-4) var(--mds-layout-row-padding-inline) var(--mds-space-12);
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  color: var(--mds-color-text-primary);
+}
+
+.sim-review-footer {
+  margin: 0;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
 /* ── The tasks sheet (§5.4.2) ─────────────────────────────────────────── */
 
 .sim-tasks-sheet__body {
@@ -2878,15 +2925,20 @@ button.sim-later--tap {
 }
 
 .sim-indicator-line {
-  display: flex;
-  align-items: center;
-  gap: var(--mds-space-4);
+  /* فحص المنسق (البند 4): جملة واحدة تلتف طبيعياً — flex كان يجعل مقاطع
+     النص أعمدةً ثلاثةً لا تلتف. السطر الوحيد الذي يحتاج المحاذاة
+     (الساعة والنص) له القاعدة الخاصة أدناه. */
+  display: block;
   margin: 0;
   color: var(--mds-color-text-secondary);
 }
 
-/* «بيانات غير مكتملة» أولاً — لون الانتظار وساعته 14 (§3.4). */
+/* «بيانات غير مكتملة» أولاً — لون الانتظار وساعته 14 (§3.4)، وسطر
+   واحد بمحاذاة مركزية للساعة والنص (عنصران فقط — بلا التفاف مطلوب). */
 .sim-indicator-line--incomplete {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-4);
   color: var(--mds-color-status-waiting-fg);
 }
 

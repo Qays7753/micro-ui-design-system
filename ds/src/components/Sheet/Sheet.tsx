@@ -247,8 +247,16 @@ export function Sheet({
     return liveSheets.size >= 2 || sidePanelsOnScreen() > 0 ? 2 : 1;
   });
   useEffect(
-    () => () => {
-      liveSheets.delete(token);
+    () => {
+      // DIAGNOSIS 175 (بناء التطوير): دورة StrictMode المزدوجة تشغّل
+      // التنظيف المحاكى فيمسح الرمز من liveSheets ولا يعيد المُهيّئ
+      // إضافته (يعمل مرة واحدة) فلا يجيب Escape — الإضافة هنا
+      // idempotent فتُعيد الرمز في الركب الثاني وتبقى الورقة حية في
+      // السجل؛ بناء الإنتاج بلا دورة مزدوجة فلا يتغير شيء.
+      liveSheets.add(token);
+      return () => {
+        liveSheets.delete(token);
+      };
     },
     [token],
   );

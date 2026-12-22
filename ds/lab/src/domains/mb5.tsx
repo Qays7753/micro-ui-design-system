@@ -10,10 +10,12 @@
  */
 import { useState } from 'react';
 import {
+  CalendarPlusIcon,
   CatAdsIcon, CatEquipmentIcon, CatGasIcon, CatMaterialsIcon, CatOtherIcon,
   CatRentIcon, CatToolsIcon, CatTransportIcon, CatUtilitiesIcon, ChoiceGrid,
-  DateLine, LineItemRow, Money, NameField, OpCollectPayIcon, OpExpenseIcon,
-  OpOwnerIcon, OpSaleIcon, QuickActions, ReviewCard, Surface, t,
+  DateLine, LineItemRow, Money, MovementInIcon, MovementOutIcon, NameField,
+  OpCollectPayIcon, OpExpenseIcon, OpOwnerIcon, OpSaleIcon, QuickActions,
+  ReviewCard, Surface, t, TransferIcon, UserCircleMinusIcon, UserCirclePlusIcon,
 } from '@micro/ds';
 import type { DomainSection } from './index';
 
@@ -39,6 +41,29 @@ function QuickActionsGarden() {
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('lab.h.qaList')}</span>
         <QuickActions items={items} layout="list" onPress={(v) => { setLast(`اختيار سريع: ${v}`); setPresses((n) => n + 1); }} />
+      </div>
+      {/* القرار 81ب (MICRO-FINANCE-UI-1.1 §2.3): درج الأزرار السريعة — ثمانية
+          بالترتيب الثابت، أول أربعة كاملة و24 من الخامس،
+          و«بيع» المميزة أولاً بأيقونة وزن Fill —
+          وأيقونات §5: الطلب calendar-plus والسحب user-circle-minus
+          والإيداع user-circle-plus، والتحصيل/السداد movement-in/out
+          والتحويل transfer (الربط من التطبيق — §8.2). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">الدرج (القرار 81ب)</span>
+        <QuickActions
+          layout="drawer"
+          label="العمليات السريعة"
+          items={[
+            { value: 'sale', label: 'بيع', fullLabel: 'بيع مباشر', featured: true, icon: <OpSaleIcon weight="fill" /> },
+            { value: 'collect', label: 'تحصيل', fullLabel: 'تحصيل من زبون', icon: <MovementInIcon /> },
+            { value: 'expense', label: 'مصروف', fullLabel: 'مصصروف أو شراء', icon: <OpExpenseIcon /> },
+            { value: 'order', label: 'طلب', fullLabel: 'طلب جديد بموعد', icon: <CalendarPlusIcon /> },
+            { value: 'pay', label: 'سداد', fullLabel: 'سداد دين عليك', icon: <MovementOutIcon /> },
+            { value: 'withdraw', label: 'سحب', fullLabel: 'سحب لنفسك', icon: <UserCircleMinusIcon /> },
+            { value: 'deposit', label: 'إيداع', fullLabel: 'إيداع من مالك', icon: <UserCirclePlusIcon /> },
+            { value: 'transfer', label: 'تحويل', fullLabel: 'تحول بين الصناديق', icon: <TransferIcon /> },
+          ]}
+          onPress={(v) => { setLast(`درج: ${v}`); setPresses((n) => n + 1); }}
+        />
       </div>
       <div className="lab-row lab-row--full" role="status"><span className="lab-label">{last ? `${last} (${presses})` : 'لم يُختر بعد'}</span></div>
     </div>

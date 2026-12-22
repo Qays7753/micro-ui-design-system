@@ -330,6 +330,7 @@ export declare const tokens: {
         readonly "overlay-button": 32;
         readonly "quick-action": 80;
         readonly "quick-action-min": "4.5em";
+        readonly "quick-drawer": 64;
         readonly field: 56;
         readonly "amount-field": 72;
         readonly search: 52;

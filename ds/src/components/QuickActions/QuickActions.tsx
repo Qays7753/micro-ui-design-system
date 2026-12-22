@@ -412,6 +412,81 @@ function GridActions({
   );
 }
 
+/**
+ * القرار 81ب (22/12/2026 — MICRO-FINANCE-UI-1.1 §2.3): درج الأزرار
+ * السريعة — صف أفقي بثمانية أزرار، أول أربعة كاملة وظهور
+ * scroll-peek-min من الخامس. طرف الخامس الظاهر هو الإشارة إلى الحركة:
+ * لا سهم ولا نقاط ولا تدرّج ولا شريط تمرير. كل عنصر زر مباشر — لا
+ * «المزيد» ولا ورقة «كل العمليات» ولا maxVisible هنا (أدوات الشبكة تبقى في
+ * المكتبة، لا تُحذف). العرض يُحسب من الرموز (CSS calc على cqw
+ * في QuickActions.css) فتظهر أربعة كاملة على كل مقاس. يقف على أول زر
+ * (proximity)؛ الرجوع إلى الشاشة يعيده إلى أوله (إعادة تركيبه
+ * تصفّر التمرير)؛ ولا حركة تعريف تلقائية. القارئ: قائمة
+ * من 8، والتركيز يظهر الزر كاملاً (nearest). السحب الأفقي
+ * يمرّل الدرج وحده (overscroll-x contain) ولا يفعّل زراً (التفعيل بالنقرة
+ * وحدها في usePress)، والعمودي يمرّل الصفحة (touch-action: pan-y).
+ */
+function DrawerActions({
+  items,
+  groupName,
+  onPress,
+  className,
+  id,
+  style,
+  ref,
+}: {
+  items: QuickActionItem[];
+  groupName: string;
+  onPress?: (value: string) => void;
+  className?: string;
+  id?: string;
+  style?: React.CSSProperties;
+  ref?: React.Ref<HTMLDivElement>;
+}) {
+  // واحد مميز وأول دائماً — قاعدة الشبكة نفسها (§3.3): ترتيب المصفوفة لا
+  // يحركه؛ ثاني مميز يُهمل.
+  const featuredIndex = items.findIndex((i) => i.featured);
+  const ordered =
+    featuredIndex >= 0
+      ? [
+          items[featuredIndex],
+          ...items
+            .filter((_, i) => i !== featuredIndex)
+            .map((i) => ({ ...i, featured: false })),
+        ]
+      : items;
+  return (
+    <div
+      data-ds-check="quick-actions"
+      id={id}
+      style={style}
+      ref={ref}
+      className={['mds-quick-actions-drawer', className].filter(Boolean).join(' ')}
+    >
+      {/* التركيز يظهر الزر كاملاً: nearest لا يحرك الصفحة عمودياً إلاحجة،
+          والأفقي يجلب الزر داخل المنظر — مع قرب
+          المحاذية يقف على أوله. */}
+      <div
+        className="mds-quick-actions-drawer-scroller"
+        onFocusCapture={(e) => {
+          const el = e.target;
+          if (el instanceof HTMLElement && typeof el.scrollIntoView === 'function') {
+            el.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+          }
+        }}
+      >
+        <ul className="mds-quick-actions-drawer-track" role="list" aria-label={groupName}>
+          {ordered.map((item) => (
+            <li role="listitem" key={item.value}>
+              <GridTile item={item} onPress={onPress} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
 function ListRow({ item, onPress }: { item: QuickActionItem; onPress?: (value: string) => void }) {
   const { pressProps } = usePress({ disabled: item.disabled });
   return (
@@ -454,6 +529,19 @@ export function QuickActions({
     return null;
   }
   const groupName = label ?? t('s.quick_actions');
+  if (layout === 'drawer') {
+    return (
+      <DrawerActions
+        items={items}
+        groupName={groupName}
+        onPress={onPress}
+        className={className}
+        id={id}
+        style={style}
+        ref={ref}
+      />
+    );
+  }
   if (layout === 'grid') {
     return (
       <GridActions

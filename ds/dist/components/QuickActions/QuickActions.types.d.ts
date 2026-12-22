@@ -27,11 +27,14 @@ export interface QuickActionItem {
      */
     featured?: boolean;
 }
-export type QuickActionsLayout = 'row' | 'list' | 'grid';
+export type QuickActionsLayout = 'row' | 'list' | 'grid' | 'drawer';
 export interface QuickActionsProps {
     items: QuickActionItem[];
     /** `row` under the page header; `list` inside the new-operation sheet;
-     *  `grid` on the main screens (MAIN-SCREENS 3.3). The former `pair`
+     *  `grid` on the main screens (MAIN-SCREENS 3.3); `drawer` the horizontal
+     *  quick-actions drawer (القرار 81ب — MICRO-FINANCE-UI-1.1 §2.3): eight buttons,
+     *  the first four fully visible and scroll-peek-min of the fifth — every
+     *  item a direct button (no «المزيد», no sheet, no maxVisible). The former `pair`
      *  value was deleted in B4 (القرار 47, after check 30 proved nothing
      *  uses it): two big tiles for two actions are the host-composed
      *  action row (P6.1 — two `Button` size="sm" in a wrapping flex row). */
