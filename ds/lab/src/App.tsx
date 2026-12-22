@@ -4217,8 +4217,10 @@ export function App() {
               rides the today-ring role; selected fills brand-anchor; the
               dots ONLY on days with items (a day with no items carries no
               dot row at all). Every interactive garden really works. */}
-          <div className="lab-row lab-row--full" data-ds-check="month-grid-plain">
+          <div className="lab-row lab-row--full">
             <span className="lab-label">{t('monthGrid.plainOrders')}</span>
+            {/* البند 172: مدخل قياس خاص بتشريح plain (250) — انظر
+                measure-spec.json */}
             <MonthGrid
               className="lab-month-full"
               month="11/2026"
@@ -4227,6 +4229,7 @@ export function App() {
               value={plainDay}
               today="2026-11-27"
               items={monthItems}
+              data-ds-check="month-grid-plain"
               onChange={(next) => setPlainDay(typeof next === 'string' ? next : plainDay)}
             />
           </div>
@@ -4240,6 +4243,7 @@ export function App() {
               mode="view"
               cellShape="plain"
               items={{ '05/12/2026': 2, '20/12/2026': 3 }}
+              data-ds-check="month-grid-plain"
             />
           </div>
           {/* K3.2 (A5): the collapse — the handle under the grid, the
@@ -4356,7 +4360,7 @@ export function App() {
         </section>
 
         {/* ---- MICRO-ORDERS-CALENDAR-1.0: the orders calendar's TILE ---- */}
-        <div className="lab-row lab-row--full" data-ds-check="month-grid-tile">
+        <div className="lab-row lab-row--full">
           <span className="lab-label">{t('monthGrid.tileStates')}</span>
           {/* أ2/أ3 — the approved anatomy: the white tile per day (the cell
               minus 2 a side), the number at its top with the ALWAYS-reserved
@@ -4378,10 +4382,11 @@ export function App() {
               '18/12/2026': { attention: true },
               '24/12/2026': { count: 2 },
             }}
+            data-ds-check="month-grid-tile"
             onChange={(next) => setTileDay(typeof next === 'string' ? next : tileDay)}
           />
         </div>
-        <div className="lab-row lab-row--full" data-ds-check="month-grid-tile">
+        <div className="lab-row lab-row--full">
           <span className="lab-label">{t('monthGrid.tileTodaySelected')}</span>
           {/* أ3 state 6 — today AND selected together: the fill and the ring
               both draw (the ring hugs the filled tile from outside). */}
@@ -4393,6 +4398,7 @@ export function App() {
             value="22/12/2026"
             today="2026-12-22"
             items={{ '24/12/2026': { count: 3 } }}
+            data-ds-check="month-grid-tile"
             onChange={(next) => setTileDay(typeof next === 'string' ? next : '22/12/2026')}
           />
         </div>
@@ -5892,6 +5898,7 @@ function LabTileFoldGarden() {
           month={month}
           mode="single"
           cellShape="tile"
+          data-ds-check="month-grid-tile"
           foldRef={gridRef}
           onFoldToggle={fold.toggle}
           today="2026-12-22"
