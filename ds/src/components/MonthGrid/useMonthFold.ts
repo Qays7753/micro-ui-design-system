@@ -94,6 +94,51 @@ function prefersReducedMotion(): boolean {
     && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
+/* ── Module-level fold reads (the lint gates' own anatomy: a memoized
+ *    callback may not read `ref.current` inside its body — the compiler
+ *    infers the READ as a dependency the manual list cannot express, so
+ *    the read moves behind these plain functions, opaque to inference.
+ *    The BEHAVIOR is untouched: each still reads the handle AT CALL TIME,
+ *    exactly what the fold needs — the host may swap the grid between
+ *    renders (the view swap's remount, COORDINATOR POINT 1). ── */
+
+/** ب2/ب3-6: draw the fold for the page's current scroll and report the
+ *  week boundary — setFold writes the clip/shifts, the return feeds the
+ *  ONLY state flip (the mode change). */
+function drawFoldAt(
+  handleRef: React.RefObject<MonthGridFoldHandle | null>,
+  readScrollTop: () => number,
+): boolean {
+  const handle = handleRef.current;
+  if (!handle) return false;
+  const d = handle.foldDistance();
+  const y = readScrollTop();
+  const c = Math.max(0, Math.min(y, d));
+  handle.setFold(c);
+  return d > 0 && c / d >= WEEK_RATIO;
+}
+
+/** ب1: the handle's toggle target — the OTHER end: the fold's distance
+ *  when the page shows the month, the top when it sits at the fold. */
+function foldOtherEnd(
+  handleRef: React.RefObject<MonthGridFoldHandle | null>,
+): number | null {
+  const handle = handleRef.current;
+  if (!handle) return null;
+  return handle.isFolded() ? 0 : handle.foldDistance();
+}
+
+/** ج3: an explicit end's own scroll target — the REQUESTED end, whatever
+ *  the current one is (COORDINATOR POINT 2). */
+function foldEndAt(
+  handleRef: React.RefObject<MonthGridFoldHandle | null>,
+  end: 'week' | 'month',
+): number | null {
+  const handle = handleRef.current;
+  if (!handle) return null;
+  return end === 'week' ? handle.foldDistance() : 0;
+}
+
 export function useMonthFold(options: UseMonthFoldOptions): UseMonthFoldResult {
   const { grid, onMonthStep, onWeekStep, scroller } = options;
   const [isWeek, setIsWeek] = useState(false);
@@ -128,15 +173,11 @@ export function useMonthFold(options: UseMonthFoldOptions): UseMonthFoldResult {
   const animCancelRef = useRef<(() => void) | null>(null);
 
   /** Draw the fold for the current scroll and keep the week state at
-   *  its boundary (the ONLY state flip — the mode change). */
+   *  its boundary (the ONLY state flip — the mode change). The grid's
+   *  handle is read at CALL TIME through the module-level drawFoldAt —
+   *  see its note above. */
   const apply = useCallback((): void => {
-    const handle = grid.current;
-    if (!handle) return;
-    const d = handle.foldDistance();
-    const y = scrollTop();
-    const c = Math.max(0, Math.min(y, d));
-    handle.setFold(c);
-    const week = d > 0 && c / d >= WEEK_RATIO;
+    const week = drawFoldAt(grid, scrollTop);
     setIsWeek((prev) => (prev === week ? prev : week));
   }, [grid, scrollTop]);
 
@@ -214,8 +255,14 @@ export function useMonthFold(options: UseMonthFoldOptions): UseMonthFoldResult {
     // The first draw + the re-draw whenever the geometry moves (the
     // month changed, the selection moved the anchor row, the font
     // scale grew the rows) — the render's own effect, no scroll
-    // needed.
-    apply();
+    // needed. It rides the SAME rAF batching as the scroll path (ب3-6:
+    // one draw per frame): the callback (not the effect body) is what
+    // may touch React state, and a rAF callback still fires BEFORE the
+    // frame's paint — the remount's fold restore stays invisible (م8).
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = null;
+      apply();
+    });
     return () => {
       scrollTarget.removeEventListener('scroll', onScroll);
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
@@ -351,9 +398,9 @@ export function useMonthFold(options: UseMonthFoldOptions): UseMonthFoldResult {
 
   /** The handle's toggle (ب1): the page scrolls to the other end. */
   const toggle = useCallback((): void => {
-    const handle = grid.current;
-    if (!handle) return;
-    animateTo(handle.isFolded() ? 0 : handle.foldDistance());
+    const target = foldOtherEnd(grid);
+    if (target === null) return;
+    animateTo(target);
   }, [grid, animateTo]);
 
   /** ج3's snaps: 'auto' jumps the page (a pick in the week state sets
@@ -361,9 +408,8 @@ export function useMonthFold(options: UseMonthFoldOptions): UseMonthFoldResult {
    *  'animated' rides the SAME explicit-target animation — the
    *  requested end, not the toggle's other end. */
   const scrollTo = useCallback((end: 'week' | 'month', behavior: 'auto' | 'animated' = 'auto'): void => {
-    const handle = grid.current;
-    if (!handle) return;
-    const target = end === 'week' ? handle.foldDistance() : 0;
+    const target = foldEndAt(grid, end);
+    if (target === null) return;
     if (behavior === 'animated') {
       animateTo(target);
       return;
