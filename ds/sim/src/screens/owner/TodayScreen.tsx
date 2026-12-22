@@ -14,12 +14,14 @@ import {
   DeltaDownIcon,
   DeltaUpIcon,
   HeroSurface,
+  InsightsIcon,
   MetricSmall,
   NextActionCard,
   ObjectRow,
   OrderRow,
   Section,
   Surface,
+  ToolsIcon,
   pluralAr,
   useAmountVisibility,
 } from '@micro/ds';
@@ -177,6 +179,15 @@ export function TodayScreen() {
 
   const total = totalBalance(view.movements);
 
+  /* لوحة المؤشرات §2.1/§2.3 (الأمر 12/2026): بطاقة «مبيعات اليوم»
+   * الجديدة بالتصميم المعتمد — الترتيب headline (الاسم 22/600 والفرق في
+   * صف، فالرقم والمصدر، فخط التراكوتا من الصفر «قاعدة المقارنة
+   * الصادقة»، فالفاصل، فالزران). الزران يظهران معاً فقط ولا يُظهران
+   * قبل شاشة «أدواتي» (الوكيل الثالث) ولوحة المؤشرات (الجزء 4) معاً —
+   * يُبنيان الآن مخفيين: قلب SHORTCUTS_READY حين تصلان معاً، وتحقق
+   * أولاً من مفتاح شاشة أدواتي في types.ts (سجله صاحبه). */
+  const SHORTCUTS_READY = false;
+
   return (
     <div className="sim-screen" data-sim-screen-body="today">
       {/* MAIN-SCREENS 1.2/2.1: الشريط الرئيسي (مربع الحساب يملأ البداية)،
@@ -184,20 +195,26 @@ export function TodayScreen() {
           الوحيد. */}
       <ContextBarShell variant="main" />
       <div className="sim-screen__body">
-        {/* 2.3 (P-10): بطل «مبيعات اليوم» — الفرق عن أمس ثم « · » ثم رابط
-            المصدر (الحركات)، والخط الصغير مبيعات آخر 14 يومًا. */}
+        {/* 2.3 (P-10) + لوحة المؤشرات §2.1: بطل «مبيعات اليوم» الجديد
+            بترتيب headline — الاسم والفرق في صف، فالرقم والمصدر، فخط
+            التراكوتا من صفر (قاعدة مقارنة صادقة)، فالفاصل، فزرا
+            «المؤشرات» و«أدواتي» (مخفيان حتى تصل الشاشة واللوحة). */}
         <HeroSurface
           data-section-kind="now"
           data-primary=""
+          layout="headline"
           label="مبيعات اليوم"
           value={hidden ? '••••' : moneyText(todaySales)}
           trailing="د"
           draft={salesSpark}
+          draftScale="zero"
           direction={
             <span className="sim-hero-delta">
               {salesUp ? <DeltaUpIcon /> : <DeltaDownIcon />}
               <span>
-                {salesPercent === null
+                {/* §2.2/قرار 14: مع إخفاء المبالغ يختفي الفرق النسبي —
+                    «أعلى من أمس» بلا نسبة، فلا يُعرف هامش الربح. */}
+                {hidden || salesPercent === null
                   ? salesDiff === 0
                     ? 'مثل أمس'
                     : salesUp
@@ -213,6 +230,22 @@ export function TodayScreen() {
              يخرج من التطبيق (ui/navigate: sub يتطلب kind:'forward'). */
           onDismiss={() => dispatch({ type: 'ui/navigate', screen: 'movements', kind: 'forward' })}
           onChange={(visible) => dispatch({ type: 'amountsHidden/set', hidden: !visible })}
+          actions={SHORTCUTS_READY ? [
+            {
+              /* §2.1: الزر الأول — يُقرأ «لوحة المؤشرات» ويفتحها. */
+              label: 'المؤشرات',
+              srLabel: 'لوحة المؤشرات',
+              icon: <InsightsIcon size={20} />,
+              onPress: () => dispatch({ type: 'ui/navigate', screen: 'indicators', kind: 'forward' }),
+            },
+            {
+              /* §2.1 + قرارات أدواتي: الزر الثاني — «أدواتي» (الاسم المعتمد
+               * في كل مكان) ويفتح شاشة أدواتي. */
+              label: 'أدواتي',
+              icon: <ToolsIcon size={20} />,
+              onPress: () => dispatch({ type: 'ui/navigate', screen: 'tools', kind: 'forward' }),
+            },
+          ] : undefined}
         />
         {/* §6.3 بند 10 + §3.3: الإجراءات جزء من الصفحة تحت البطل —
             شبكة العمليات الأربع و«بيع» مميزة (تفتح ورقة الحركة). */}

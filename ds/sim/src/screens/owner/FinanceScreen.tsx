@@ -198,6 +198,8 @@ export function FinanceScreen() {
       <HeroSurface
         data-section-kind="now"
         data-primary=""
+        layout="headline"
+        draftScale="period"
         label={FINANCE_HERO.balanceLabel}
         value={moneyText(total)}
         trailing="د"

@@ -475,6 +475,42 @@ describe('HeroSurface layout="headline" + actions (لوحة المؤشرات §2
     expect(container.querySelector('.mds-hero-headline-spark')).not.toBeNull();
   });
 
+  it('draftScale (§2.1/§2.4): zero يُمرَّر للخط — نقطة الصفر تلامس القاعدة، وperiod (الافتراضي) يبقى أدنى الفترة', () => {
+    const { container: zero } = render(
+      <HeroSurface
+        layout="headline"
+        label="مبيعات اليوم"
+        value="12.500"
+        draft={[0, 10, 6, 0]}
+        draftScale="zero"
+      />,
+    );
+    const { container: period } = render(
+      <HeroSurface
+        layout="headline"
+        label="رصيدك"
+        value="595.500"
+        draft={[10, 11, 10.5, 12]}
+      />,
+    );
+    const h = 32; // size.hero-sparkline-height في jsdom قبل القياس الحي
+    const pad = 3 + 1; // dot-signal 6/2 + signal-line 2/2
+    const yOf = (root: HTMLElement, i: number) =>
+      Number(
+        (root.querySelector('.mds-hero-sparkline-line') as SVGPolylineElement)
+          .getAttribute('points')!
+          .split(' ')[i]
+          .split(',')[1],
+      );
+    // zero: أول نقطة (قيمتها 0) على القاعدة
+    expect(yOf(zero as unknown as HTMLElement, 0)).toBeCloseTo(h - pad, 1);
+    // period: أدنى الفترة (10) هو الذي يلامس القاعدة، لا الصفر — والمحور
+    // معكوس (y يكبر نزولاً)، فالقاعدة أكبر y لا أصغره، والقمة أصغره.
+    const ys = [0, 1, 2, 3].map((i) => yOf(period as unknown as HTMLElement, i));
+    expect(Math.max(...ys)).toBeCloseTo(h - pad, 1);
+    expect(Math.min(...ys)).toBeCloseTo(pad, 1); // القمة (12) عند الحشوة العليا
+  });
+
   it('the CSS contracts: 192 min-height, the divider role token, the action fill, and the 48 touch extension', () => {
     const css = readFileSync(join(__dirname, 'HeroSurface.css'), 'utf8');
     expect(css).toContain('min-height: var(--mds-size-hero-headline-min-height)');
@@ -484,8 +520,10 @@ describe('HeroSurface layout="headline" + actions (لوحة المؤشرات §2
     expect(css).toContain('min-height: var(--mds-size-control-xs)');
     // 48 = 40 مرئي + 4 فوق و4 تحت بامتداد غير مرئي
     expect(css).toMatch(/\.mds-hero-action::before[\s\S]*?inset-block: calc\(-1 \* var\(--mds-space-4\)\)/);
-    // 320 مع نسبة: الاسم ينزل إلى title-card
-    expect(css).toContain('@container (max-width: 20rem)');
+    // 320 مع نسبة: الاسم ينزل إلى title-card — والحاوية تقيس صندوق محتوى
+    // البطاقة (288 على 360 و248 على 320) فكانت 20rem تطال 360 أيضاً؛
+    // 16rem=256 هي التي تفصل (248 يطابق و288 لا).
+    expect(css).toContain('@container (max-width: 16rem)');
     // الخط الكبير: الفرق سطراً كاملاً والعين مع الاسم
     expect(css).toContain("data-diff-below='on']");
   });

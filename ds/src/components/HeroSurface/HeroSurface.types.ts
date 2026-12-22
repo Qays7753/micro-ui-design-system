@@ -25,6 +25,7 @@
  * as it is.
  */
 import type { ReactNode, Ref } from 'react';
+import type { SparkBaseline } from '../../lib/sparkline';
 
 /** البند 1 من 1.2 (لوحة المؤشرات، معتمد): زر اختصار البطل —
  *  أيقونة وكلمة، بتعبئة role.hero-action-bg، ارتفاع مرئي
@@ -73,6 +74,11 @@ export interface HeroSurfaceProps {
    *  the diff line, one line max. With hidden amounts the line STAYS but
    *  carries no values (23.22). Not rendered while `loading`. */
   draft?: readonly number[];
+  /** لوحة المؤشرات §2.1/§2.4 — مقياس خط التراكوتا العمودي: 'period'
+   *  (الافتراضي: من أدنى قيمة في الفترة إلى أعلاها — «رصيدك» §2.4)
+   *  أو 'zero' (من الصفر: «قاعدة المقارنة الصادقة» في «مبيعات اليوم»
+   *  §2.1 — فيوم بلا مبيعات يلامس القاعدة). */
+  draftScale?: SparkBaseline;
   /** ج5 (MAIN-SCREENS §2.2's states): true while the number is loading —
    *  the SAME surface with a skeleton for the value (size.skeleton-hero)
    *  and for one line (the caption skeleton), the real value hidden from
