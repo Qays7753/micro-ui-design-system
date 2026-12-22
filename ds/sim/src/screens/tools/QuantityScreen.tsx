@@ -16,6 +16,7 @@ import {
   Sheet,
 } from '@micro/ds';
 import { ContextBarShell, moneyText } from '../parts';
+import { SimActionBar } from '../../shell/SimActionBar';
 import {
   PERIOD_LABELS,
   computeSalesQuantity,
@@ -171,7 +172,9 @@ export function QuantityScreen() {
           <Button variant="text" mode="canvas" className="sim-tool__restart" onPress={restart}>ابدأ من جديد</Button>
         ) : null}
       </div>
-      <ActionBar label="احسب" onPress={calculate} />
+      <SimActionBar>
+        <ActionBar label="احسب" onPress={calculate} />
+      </SimActionBar>
       {toast}
       {periodOpen ? (
         <Sheet label="الفترة" onDismiss={() => setPeriodOpen(false)}>

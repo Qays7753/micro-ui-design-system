@@ -7,6 +7,7 @@
 import { useRef, useState } from 'react';
 import { ActionBar, AmountField, Button, TextField, normalizeAmount } from '@micro/ds';
 import { ContextBarShell, moneyText } from '../parts';
+import { SimActionBar } from '../../shell/SimActionBar';
 import { computeHourValue, countText, hourValueErrors, type HourValueInput } from '../../tools/planning';
 import { ToolResultSurface, focusResultName, isOldResult, toolEnterKey, useRestart, useToolSession } from './ToolShared';
 import './tools.css';
@@ -119,7 +120,11 @@ export function HourScreen() {
           <Button variant="text" mode="canvas" className="sim-tool__restart" onPress={restart}>ابدأ من جديد</Button>
         ) : null}
       </div>
-      <ActionBar label="احسب" onPress={calculate} />
+      {/* م2-ب: SimActionBar يقيس ارتفاع الشريط فيحجز آخر المحتوى فوقه
+          (scroll-end-padding) — بلا قياس يبقى آخر عنصر تحت الشريط الثابت. */}
+      <SimActionBar>
+        <ActionBar label="احسب" onPress={calculate} />
+      </SimActionBar>
       {toast}
     </div>
   );

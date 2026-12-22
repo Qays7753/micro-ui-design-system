@@ -8,6 +8,7 @@
 import { useRef, useState } from 'react';
 import { ActionBar, AmountField, Button, Radio, TextField, normalizeAmount } from '@micro/ds';
 import { ContextBarShell, moneyText } from '../parts';
+import { SimActionBar } from '../../shell/SimActionBar';
 import {
   computeInvoiceShare,
   invoiceShareErrors,
@@ -186,7 +187,9 @@ export function ShareScreen() {
           <Button variant="text" mode="canvas" className="sim-tool__restart" onPress={restart}>ابدأ من جديد</Button>
         ) : null}
       </div>
-      <ActionBar label="احسب" onPress={calculate} />
+      <SimActionBar>
+        <ActionBar label="احسب" onPress={calculate} />
+      </SimActionBar>
       {toast}
     </div>
   );

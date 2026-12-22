@@ -27,6 +27,7 @@ import {
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell, moneyText } from '../parts';
 import { SimEdgeBack } from '../../motion/edgeBack';
+import { SimActionBar } from '../../shell/SimActionBar';
 import {
   accountDisplayName,
   calculatePricing,
@@ -322,6 +323,9 @@ export function PricingScreen() {
         ) : null}
       </div>
 
+      {/* م2-ب: قياس الشريط يحجز آخر المحتوى فوقه — الملخص الحي نفسه
+          داخل الشريط فلا يظهر إلا كله. */}
+      <SimActionBar>
       <ActionBar
         emphasis="secondary"
         label={savedOpen ? 'احفظ التعديلات' : 'احفظ الحساب'}
@@ -337,6 +341,7 @@ export function PricingScreen() {
           </div>
         }
       />
+      </SimActionBar>
 
       {toast ? (
         <div className="sim-pricing__toast" role="status">

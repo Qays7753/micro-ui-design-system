@@ -17,6 +17,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ActionBar, Button, ForwardIcon, ObjectRow, Section, StatusBadge, Surface, TextArea } from '@micro/ds';
 import { ContextBarShell } from '../parts';
+import { SimActionBar } from '../../shell/SimActionBar';
 import { useSimDispatch } from '../../state/store';
 import {
   IDEA_QUESTIONS,
@@ -173,7 +174,9 @@ export function IdeaScreen() {
           <Button variant="text" mode="canvas" className="sim-tool__restart" onPress={restart}>ابدأ من جديد</Button>
         ) : null}
       </div>
-      <ActionBar label="راجع الإجابات" onPress={reviewAnswers} />
+      <SimActionBar>
+        <ActionBar label="راجع الإجابات" onPress={reviewAnswers} />
+      </SimActionBar>
       {toast}
     </div>
   );
