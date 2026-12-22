@@ -153,16 +153,26 @@ body {
 
 /* ── «راجع فلوسك» (الجزء 3 — القرار 81ج) ───────────────────────────── */
 
-/* رؤوس الخطوط من المكتبة (ObjectRow بلا علامة + Button نصي sm «ابدأ»
-   يصير StatusBadge done «تمّ» — بلا زر خام وق4: بلا ألوان تحذير ولا
-   شارات على الأجوبة المتخطاة). المسافات من الرموز وحدها: */
-.sim-review-steps [data-review-step-cards] {
+/* ق6 (جولة 0.19.1): رأس كل خطوة على الخلفية وبطاقاتها تحته بلا Surface
+   يلفها (لا بطاقة داخل بطاقة) — والمسافات بين الخطوات من إيقاع أقسام
+   الشاشة نفسه (gap: section-to-section على .sim-screen__body). رؤوس
+   الخطوط من المكتبة (ObjectRow بلا علامة + Button نصي sm «ابدأ» يصير
+   StatusBadge done «تمّ» — بلا زر خام وق4: بلا ألوان تحذير ولا شارات
+   على الأجوبة المتخطاة). المسافات داخل الخطوة من الرموز وحدها: */
+.sim-review-step [data-review-step-cards] {
   margin-top: var(--mds-space-12);
 }
 
-/* بطاقات المراجعة داخل سطح الخطوة: بين كل بطاقة والتي تليها 12. */
-.sim-review-steps .mds-review-card + .mds-review-card {
+/* بطاقات المراجعة تحت رأس خطوتها: بين كل بطاقة والتي تليها 12. */
+.sim-review-step .mds-review-card + .mds-review-card {
   margin-top: var(--mds-space-12);
+}
+
+/* سطور الدخول (آخر مراجعة وجملة الانقطاع المحايدة) معاً — 8 بينها. */
+.sim-review-intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
 }
 
 /* جمل الشاشة: caption فوق، جملة الانقطاع المحايدة، النتيجة، والختام. */
@@ -183,8 +193,7 @@ body {
 }
 
 .sim-review-result {
-  margin: 0;
-  padding: var(--mds-space-4) var(--mds-layout-row-padding-inline) var(--mds-space-12);
+  margin: var(--mds-space-12) 0 0;
   font-family: var(--mds-type-body-font);
   font-size: var(--mds-type-body-size);
   color: var(--mds-color-text-primary);

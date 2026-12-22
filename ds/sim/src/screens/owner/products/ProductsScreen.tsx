@@ -40,12 +40,13 @@ import { productUnitCost } from '../../../data';
 import type { Product, ProductComponent } from '../../../data/products';
 import { ContextBarShell } from '../../parts';
 import { SaveButton } from '../../../motion/saveButton';
+import { filsToMoneyString } from '../../../format';
 
 /** نص السطر الثاني للصف: «التكلفة {المبلغ}» أو «التكلفة غير معروفة» —
  *  قصير فلا يلتف؛ سعر البيع نفسه في جهة القيمة (هو أهم رقم). */
 function ProductRowCaption({ p }: { p: Product }) {
   const cost = productUnitCost(p);
-  return <>التكلفة {cost === null ? 'غير معروفة' : <Money value={cost / 1000} />}</>;
+  return <>التكلفة {cost === null ? 'غير معروفة' : <Money value={filsToMoneyString(cost)} />}</>;
 }
 
 /** سطر الصف: الاسم، والوحدة بعده إن وُجدت ولم تكرر ما في الاسم
@@ -104,7 +105,7 @@ export function ProductsScreen() {
                 leading={p.name}
                 label={rowLabel(p)}
                 caption={<ProductRowCaption p={p} />}
-                value={<Money value={p.unitPrice / 1000} />}
+                value={<Money value={filsToMoneyString(p.unitPrice)} />}
                 onPress={() => setEditing(p)}
               />
             ))}
@@ -129,7 +130,7 @@ export function ProductsScreen() {
                       <ProductRowCaption p={p} /> · مؤرشفة
                     </>
                   }
-                  value={<Money value={p.unitPrice / 1000} />}
+                  value={<Money value={filsToMoneyString(p.unitPrice)} />}
                   onPress={() => setEditing(p)}
                 />
               ))}
@@ -280,7 +281,7 @@ export function ProductEditorSheet({
         {/* تكلفة الوحدة (N-14): تتحدث مع الكتابة — مجموع المكونات أو
             «غير معروفة» بلا مكونات (G-03). */}
         <p className="sim-form-help" role="status">
-          تكلفة الوحدة: {hasCost ? <Money value={costFils / 1000} /> : 'غير معروفة'}
+          تكلفة الوحدة: {hasCost ? <Money value={filsToMoneyString(costFils)} /> : 'غير معروفة'}
         </p>
         {/* الشريط: «حفظ» أساسي و«أرشفة»/«إلغاء الأرشفة» نصي بجانبه (§4.10-2). */}
         <SaveButton

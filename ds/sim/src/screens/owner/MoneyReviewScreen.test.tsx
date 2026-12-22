@@ -98,8 +98,7 @@ describe('L13 — غياب 10 أيام وطلب ودفعة فات موعدهما
         <MoneyReviewScreen />
       </SimProvider>,
     );
-    expect(screen.getByText('طلبات فات موعدها')).toBeTruthy();
-    expect(screen.getByText('(1)')).toBeTruthy();
+    expect(screen.getByText('طلبات فات موعدها (1)')).toBeTruthy();
     expect(screen.getByText('عدّ فلوسك')).toBeTruthy();
     expect(screen.queryByText('ديون مفتوحة')).toBeNull();
     // خطوة «دفعات فات موعدها» (دفعة إيجار المحل مفتوحة فات موعدها في
@@ -160,7 +159,7 @@ describe('L15 — خروج بعد الخطوة 1 ثم رجوع: الخطوة 1 �
     expect(screen.getByText(/آخر مراجعة/).textContent).not.toContain('27/11/2026');
   });
 
-  it('«تم التسليم» يسجّل التسليم فعلاً (حركة إيراد) ويخرج الطلب من المتأخرة', async () => {
+  it('«تم التسليم» يسجّل التسليم فعلاً (حركة إيراد) والبطاقة تبقى منطوية والخطوة «تمّ» (ق2)', async () => {
     seed({ ...absence(20), ...withOverdueOrder() });
     const base = initialState();
     const beforeCash = fundBalance(base.movements, 'cash');
@@ -170,8 +169,16 @@ describe('L15 — خروج بعد الخطوة 1 ثم رجوع: الخطوة 1 �
       </SimProvider>,
     );
     await press(screen.getByText('تم التسليم'));
-    // البطاقة منطوية بجوابها والطلب غادر قائمة المتأخرة (خطوة مكتملة).
-    await waitFor(() => expect(screen.queryByText('طلبات فات موعدها')).toBeNull());
+    // §3.4/§4.1-2: ما أُجيب في هذه المراجعة يبقى في مكانه منطوياً بجوابه،
+    // والعدد ثابت، والخطوة تصير «تمّ» بعد آخر جواب — لا تختفي.
+    await waitFor(() => expect(screen.getByText('تمّ')).toBeTruthy());
+    expect(screen.getByText('طلبات فات موعدها (1)')).toBeTruthy();
+    await waitFor(() => {
+      const collapsedResult = [...document.querySelectorAll('.mds-review-card-collapsed-result')].find(
+        (el) => el.textContent === 'تم التسليم',
+      );
+      expect(collapsedResult).toBeTruthy();
+    });
     // وبعمليتها: حركة تسليم واحدة 45.000 (1175 بلا دفعات) — قيد إيراد
     // بلا صندوق (القرار 80ب: المال عبر الدفعات أو تحصيل المتبقي)، فالرصيد
     // المسجَّل كما هو، وخط «متبقٍ على 1175» ديناً لك بمبلغه.
@@ -207,40 +214,55 @@ describe('L16 — لا سؤال عن مبيعات أو مصاريف تقديري
 });
 
 describe('الديون بعد 14 يوماً — تُسدَّد بعمليتها فوراً', () => {
-  it('«حُصِّل أو سُدِّد» يسدد كامل المتبقي (حركة تحصيل على النقد) ويطوي البطاقة', async () => {
+  it('«حُصِّل أو سُدِّد» بثلاثة صناديق يفتح ورقة اختيار الصندوق (P-14): الاسم والمبلغ غير قابل للتعديل و«تأكيد» يسجل على المختار', async () => {
     seed(absence(20));
     const base = initialState();
-    const beforeCash = fundBalance(base.movements, 'cash');
+    const beforeAccount = fundBalance(base.movements, 'account');
     render(
       <SimProvider>
         <MoneyReviewScreen />
       </SimProvider>,
     );
-    expect(screen.getByText('ديون مفتوحة')).toBeTruthy();
-    // دين «لك» من البذرة: سلمى الحوراني 45.000 متبقياً — أول بطاقة دين.
-    expect(screen.getByText(/سلمى الحوراني/)).toBeTruthy();
+    // سبعة ديون مفتوحة في البذرة — والعدد في اسم الخطوة نفسه (ق6).
+    expect(screen.getByText('ديون مفتوحة (7)')).toBeTruthy();
     const settleButtons = screen.getAllByText('حُصِّل أو سُدِّد');
     const before = document.querySelectorAll('.mds-review-card').length;
     await press(settleButtons[0]!);
-    // الدَّين سُدِّد بعمليته (كامل المتبقي فوراً) فغادر قائمة المفتوحة —
-    // بطاقة تحمل المبلغ نفسها والاسم نفسه لا تعود، والعدد نقص.
+    // ورقة P-14 (ux §3.9/P-14): العنوان والاسم والمبلغ — كامل المتبقي
+    // غير قابل للتعديل (بلا حقل مبلغ أصلاً) — واختيار الصندوق.
+    const sheet = document.querySelector('.mds-sheet')!;
+    expect(sheet).toBeTruthy();
+    expect(sheet.textContent).toContain('سلمى الحوراني');
+    expect(sheet.textContent).toContain('45.000');
+    expect(sheet.querySelector('input')).toBeNull();
+    // «رجوع» يعيد بلا حركة ولا جواب.
+    await press(screen.getByText('رجوع'));
+    expect(savedState().movements.length).toBe(base.movements.length);
+    // أعد الفتح واختر «الحساب» ثم «تأكيد».
+    await press(screen.getAllByText('حُصِّل أو سُدِّد')[0]!);
+    await press(screen.getByText('الحساب'));
+    await press(screen.getByText('تأكيد'));
+    // البطاقة تبقى منطوية بجوابها والعدد ثابت (ق2 — كان ينزل من 7 إلى 6).
+    expect(document.querySelectorAll('.mds-review-card').length).toBe(before);
     await waitFor(() => {
-      expect(document.querySelectorAll('.mds-review-card').length).toBeLessThan(before);
+      const collapsed = [...document.querySelectorAll('.mds-review-card-collapsed-result')].find(
+        (el) => el.textContent === 'حُصِّل أو سُدِّد',
+      );
+      expect(collapsed).toBeTruthy();
     });
-    expect(screen.queryByText('12,500.000')).toBeNull();
-    // وبعمليتها: حركة تحصيل واحدة 45.000 على النقد (د1 سلمى الحوراني)،
-    // والدين مسدد بالكامل، والرصيد زاد بمتبقيه.
+    // وبعمليتها: حركة تحصيل واحدة 45.000 على الصندوق المختار (د1 سلمى
+    // الحوراني)، والدين مسدد بالكامل، ورصيد الصندوق زاد بمتبقيه.
     const s = savedState();
     expect(s.movements.length).toBe(base.movements.length + 1);
     const last = s.movements[s.movements.length - 1]!;
     expect(last.op).toBe('collect');
     expect(last.type).toBe('in');
-    expect(last.fund).toBe('cash');
+    expect(last.fund).toBe('account');
     expect(last.amount).toBe(45000);
     const d1 = s.debts.find((d) => d.id === 'د1')!;
     expect(d1.settled).toBe(true);
     expect(d1.remaining).toBe(0);
-    expect(fundBalance(s.movements, 'cash')).toBe(beforeCash + 45000);
+    expect(fundBalance(s.movements, 'account')).toBe(beforeAccount + 45000);
   });
 
   it('قبل 14 يوماً لا تظهر خطوة الديون أصلاً', () => {
@@ -362,5 +384,318 @@ describe('المدخلان — بطاقة العودة والتذكير الأس
     // وخطوة العدّ في الشاشة صارت «تم» بنتيجتها.
     expect(screen.getByText('تمّ')).toBeTruthy();
     expect(screen.getByText('فلوسك مطابقة.')).toBeTruthy();
+  });
+});
+
+/* ══════════════════════════════════════════════════════════════════════
+ * الجزء 2 (جولة 0.19.1) — أعطال «راجع فلوسك» السبعة: المبالغ بالفلس
+ * الخام (×1000)، ثبات البطاقات والعدد و«تمّ»، «تراجع» بنمط Toast،
+ * الصندوق والمبلغ وفق P-14/§7.2، صفحة الطلب لطلب بلا سعر أو ملغى عليه
+ * دفعة، الشكل (الرأس على الخلفية والعدد بجانب الاسم)، والمنتج أولاً
+ * (القرار 83).
+ * ══════════════════════════════════════════════════════════════════════ */
+
+describe('ق1 — المبالغ بالدينار لا بالفلس الخام (كانت مضروبة بألف)', () => {
+  it('دين 45.000 يظهر «45.000» لا «45,000.000»، و1,280.000 كذلك — والاختبار يقرأ النص الظاهر', () => {
+    seed(absence(20));
+    render(
+      <SimProvider>
+        <MoneyReviewScreen />
+      </SimProvider>,
+    );
+    const text = pageText();
+    expect(text).toContain('45.000');
+    expect(text).not.toContain('45,000.000');
+    expect(text).toContain('1,280.000');
+    expect(text).not.toContain('1,280,000.000');
+    // وطاقة الطلب كذلك: 1175 سعره 45.000 (فستان سهرة).
+    const amounts = [...document.querySelectorAll('.mds-review-card-amount')].map((el) => el.textContent);
+    expect(amounts.some((a) => (a ?? '').startsWith('45.000'))).toBe(true);
+  });
+
+  it('طلب بلا سعر: لا مبلغ على بطاقته (لا صفر ولا فلس خام)', async () => {
+    const base = initialState();
+    seed({
+      ...absence(20),
+      orders: base.orders.map((o) => (o.id === '1175' ? { ...o, dueDate: '2026-11-25', price: null } : o)),
+    });
+    render(
+      <SimProvider>
+        <MoneyReviewScreen />
+      </SimProvider>,
+    );
+    const card = screen.getByText(/فستان سهرة/).closest('.mds-review-card')!;
+    expect(card.querySelector('.mds-review-card-amount')).toBeNull();
+  });
+});
+
+describe('ق2 — ثبات الجلسة: ما أُجيب يبقى والعدد ثابت و«تمّ» ومراجعة جديدة نظيفة', () => {
+  it('بعد إجابة كل البطاقات: الخطوتان «تمّ» والبطاقات منطوية، وبعد الخروج والرجوع كما هي', async () => {
+    seed({ ...absence(20), ...withOverdueOrder() });
+    render(
+      <SimProvider>
+        <App />
+      </SimProvider>,
+    );
+    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('today'));
+    await press(screen.getByText('ابدأ'));
+    await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('moneyReview'));
+    // الطلب: «ما زال قائماً» (بطاقة الطلب — بطاقات الديون تحمل الزر بالاسم نفسه).
+    const orderCard = screen.getByText(/فستان سهرة/).closest('.mds-review-card')!;
+    await press([...orderCard.querySelectorAll('button')].find((b) => b.textContent === 'ما زال قائماً')!);
+    // الديون السبعة: أولها «حُصِّل أو سُدِّد» (بورقة الصندوق) والباقي «ما زال قائماً».
+    await press(screen.getAllByText('حُصِّل أو سُدِّد')[0]!);
+    await press(screen.getByText('الحساب'));
+    await press(screen.getByText('تأكيد'));
+    let guard = 0;
+    let stillOpenBtn = [...document.querySelectorAll('.mds-review-card-buttons button')].find(
+      (b) => b.textContent === 'ما زال قائماً',
+    );
+    while (stillOpenBtn && guard++ < 14) {
+      await press(stillOpenBtn);
+      await act(async () => {
+        await new Promise((r) => setTimeout(r, 150));
+      });
+      stillOpenBtn = [...document.querySelectorAll('.mds-review-card-buttons button')].find(
+        (b) => b.textContent === 'ما زال قائماً',
+      );
+    }
+    expect(stillOpenBtn).toBeUndefined();
+    // الخطوتان «تمّ» والعدد ثابت في الاسمين: (1) و(7).
+    await waitFor(() => expect(screen.getAllByText('تمّ').length).toBe(2));
+    expect(screen.getByText('طلبات فات موعدها (1)')).toBeTruthy();
+    expect(screen.getByText('ديون مفتوحة (7)')).toBeTruthy();
+    // ثماني بطاقات كلها منطوية بأجوبتها.
+    expect(document.querySelectorAll('.mds-review-card').length).toBe(8);
+    // الخروج والرجوع: كما هي (L15) — أجوبة الجلسة محفوظة والخطوتان «تمّ».
+    await press(screen.getByRole('button', { name: /رجوع إلى/ }));
+    await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('today'));
+    await press(screen.getByText('ابدأ'));
+    await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('moneyReview'));
+    expect(screen.getAllByText('تمّ').length).toBe(2);
+    expect(document.querySelectorAll('.mds-review-card').length).toBe(8);
+  });
+
+  it('بعد «إنهاء» العدّ تبدأ مراجعة جديدة نظيفة: الأجوبة تُمسح والخطوات تعود بلا أجوبة', async () => {
+    seed({ ...absence(20), ...withOverdueOrder() });
+    render(
+      <SimProvider>
+        <App />
+      </SimProvider>,
+    );
+    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('today'));
+    await press(screen.getByText('ابدأ'));
+    await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('moneyReview'));
+    // أجب الطلب «ما زال قائماً».
+    const orderCard = screen.getByText(/فستان سهرة/).closest('.mds-review-card')!;
+    await press([...orderCard.querySelectorAll('button')].find((b) => b.textContent === 'ما زال قائماً')!);
+    // أكمل العدّ: مطابق × 3 ثم «التالي» ثم «حسناً».
+    await press(document.querySelector('.sim-review-count button')!);
+    await waitFor(() => expect(screen.getByText(/رصيدك المسجَّل/)).toBeTruthy());
+    const matches = screen
+      .getAllByRole('radio', { name: 'مطابق' })
+      .map((r) => r.closest('label')?.querySelector('input') ?? r);
+    for (const m of matches) await press(m);
+    await press(screen.getByText('التالي'));
+    await waitFor(() => expect(screen.getByText('اكتملت المطابقة')).toBeTruthy());
+    await press(screen.getByText('حسناً'));
+    // مراجعة جديدة نظيفة (§3.4): الأجوبة مُسحت — الطلب عاد بلا جواب
+    // (ما زال فات موعده) والديون كذلك، والجلسة الجديدة تبدأ من الصفر.
+    await waitFor(() => {
+      const s = savedState();
+      expect(Object.keys(s.reviews.orders)).toHaveLength(0);
+      expect(Object.keys(s.reviews.debts)).toHaveLength(0);
+    });
+    expect(screen.getByText('طلبات فات موعدها (1)')).toBeTruthy();
+    expect(screen.getByText('ديون مفتوحة (7)')).toBeTruthy();
+    // وبطاقات الخطوتين مفتوحة من جديد — لا منطوية بجواب قديم (خطوة
+    // العدّ وحدها تبقى «تمّ» بعدد اليوم).
+    expect(document.querySelectorAll('.mds-review-card-collapsed-result').length).toBe(0);
+    expect(document.querySelector('[data-review-step="orders"]')!.querySelector('button')).toBeTruthy();
+  });
+});
+
+describe('ق3 — «تراجع» بنمط Toast بعد كل جواب يسجل عملية', () => {
+  it('تسديد دين: «تراجع» يعكس العملية ويعيد البطاقة بلا جواب والرصيد وعدد العمليات كما كانا', async () => {
+    seed(absence(20));
+    const base = initialState();
+    render(
+      <SimProvider>
+        <MoneyReviewScreen />
+      </SimProvider>,
+    );
+    await press(screen.getAllByText('حُصِّل أو سُدِّد')[0]!);
+    await press(screen.getByText('الحساب'));
+    await press(screen.getByText('تأكيد'));
+    await waitFor(() => expect(screen.getByText('تراجع')).toBeTruthy());
+    // العملية سُجلت: حركة واحدة والدين مسدد.
+    let s = savedState();
+    expect(s.movements.length).toBe(base.movements.length + 1);
+    expect(s.debts.find((d) => d.id === 'د1')!.settled).toBe(true);
+    // «تراجع»: يعكسها ويعيد البطاقة بلا جواب معاً.
+    await press(screen.getByText('تراجع'));
+    s = savedState();
+    expect(s.movements.length).toBe(base.movements.length);
+    expect(s.debts.find((d) => d.id === 'د1')!.settled).toBe(false);
+    expect(s.debts.find((d) => d.id === 'د1')!.remaining).toBe(45000);
+    expect(s.reviews.debts['د1']).toBeUndefined();
+    expect(screen.getAllByText('حُصِّل أو سُدِّد').length).toBe(7);
+  });
+
+  it('تسليم طلب: «تراجع» يلغي حركة الإيراد ويعيد الطلب مجدولاً والبطاقة بلا جواب', async () => {
+    seed({ ...absence(20), ...withOverdueOrder() });
+    const base = initialState();
+    render(
+      <SimProvider>
+        <MoneyReviewScreen />
+      </SimProvider>,
+    );
+    await press(screen.getByText('تم التسليم'));
+    await waitFor(() => expect(screen.getByText('تراجع')).toBeTruthy());
+    expect(savedState().movements.length).toBe(base.movements.length + 1);
+    await press(screen.getByText('تراجع'));
+    const s = savedState();
+    expect(s.movements.length).toBe(base.movements.length);
+    expect(s.orders.find((o) => o.id === '1175')!.status).toBe('scheduled');
+    expect(s.reviews.orders['1175']).toBeUndefined();
+    // البطاقة مفتوحة بأسئلتها من جديد.
+    expect(screen.getByText('تم التسليم')).toBeTruthy();
+  });
+
+  it('إلغاء طلب بلا دفعة: «تراجع» يعكس الإلغاء', async () => {
+    seed({ ...absence(20), ...withOverdueOrder() });
+    render(
+      <SimProvider>
+        <MoneyReviewScreen />
+      </SimProvider>,
+    );
+    await press(screen.getByText('أُلغي'));
+    await waitFor(() => expect(screen.getByText('تراجع')).toBeTruthy());
+    expect(savedState().orders.find((o) => o.id === '1175')!.status).toBe('cancelled');
+    await press(screen.getByText('تراجع'));
+    const s = savedState();
+    expect(s.orders.find((o) => o.id === '1175')!.status).toBe('scheduled');
+    expect(s.reviews.orders['1175']).toBeUndefined();
+  });
+});
+
+describe('ق5 — طلب بلا سعر أو ملغى عليه دفعة: صفحة الطلب نفسها لا التبويب', () => {
+  it('«تم التسليم» على طلب بلا سعر يفتح صفحة الطلب فوق المراجعة — والرجوع يعيد إليها، ولا يسجل جواباً', async () => {
+    const base = initialState();
+    seed({
+      ...absence(20),
+      orders: base.orders.map((o) => (o.id === '1175' ? { ...o, dueDate: '2026-11-25', price: null } : o)),
+    });
+    render(
+      <SimProvider>
+        <App />
+      </SimProvider>,
+    );
+    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('today'));
+    await press(screen.getByText('ابدأ'));
+    await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('moneyReview'));
+    await press(screen.getByText('تم التسليم'));
+    // ورقة صفحة الطلب فوق المراجعة — لا انتقال إلى تبويب «الطلبات».
+    await waitFor(() => expect(document.querySelector('.mds-sheet')).toBeTruthy());
+    expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('moneyReview');
+    // ولا جواب قبل أن تتم العملية.
+    expect(savedState().reviews.orders['1175']).toBeUndefined();
+    // الرجوع منها يعيد إلى المراجعة في مكانها.
+    await press(document.querySelector('.mds-sheet-close button')!);
+    await waitFor(() => {
+      const sheets = [...document.querySelectorAll('.mds-sheet')].filter(
+        (s) => !s.className.includes('mds-sheet--leaving'),
+      );
+      expect(sheets.length).toBe(0);
+    });
+    expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('moneyReview');
+    expect(screen.getByText('تم التسليم')).toBeTruthy();
+  });
+
+  it('«أُلغي» على طلب عليه دفعة يفتح صفحة الطلب ولا يكتب جواب cancelled قبل الإلغاء', async () => {
+    const base = initialState();
+    seed({
+      ...absence(20),
+      orders: base.orders.map((o) => (o.id === '1175' ? { ...o, dueDate: '2026-11-25', prepaid: 20000 } : o)),
+    });
+    render(
+      <SimProvider>
+        <App />
+      </SimProvider>,
+    );
+    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('today'));
+    await press(screen.getByText('ابدأ'));
+    await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('moneyReview'));
+    await press(screen.getByText('أُلغي'));
+    await waitFor(() => expect(document.querySelector('.mds-sheet')).toBeTruthy());
+    expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('moneyReview');
+    // لا 'cancelled' يُكتب لطلب عليه دفعة بلا إلغاء فعلي (ق5).
+    expect(savedState().reviews.orders['1175']).toBeUndefined();
+    expect(savedState().orders.find((o) => o.id === '1175')!.status).toBe('scheduled');
+  });
+});
+
+describe('ق6 — الشكل: الرأس على الخلفية والعدد بجانب الاسم و«ابدأ» وحده في النهاية', () => {
+  it('لا Surface يلف رؤوس الخطوات وبطاقاتها، والعدد في اسم الخطوة نفسه', () => {
+    seed({ ...absence(20), ...withOverdueOrder() });
+    render(
+      <SimProvider>
+        <MoneyReviewScreen />
+      </SimProvider>,
+    );
+    // العدد بجانب اسم الخطوة في السطر نفسه (لا فوق «ابدأ»).
+    expect(screen.getByText('ديون مفتوحة (7)')).toBeTruthy();
+    expect(screen.getByText('طلبات فات موعدها (1)')).toBeTruthy();
+    // لا سطح يلف البطاقات (كانت بطاقات داخل بطاقة).
+    const ordersCards = document.querySelector('[data-review-step-cards="orders"]')!;
+    expect(ordersCards.closest('.mds-surface')).toBeNull();
+    const debtsCards = document.querySelector('[data-review-step-cards="debts"]')!;
+    expect(debtsCards.closest('.mds-surface')).toBeNull();
+    // ولا سطح يلف رأس الخطوة — «ابدأ» وحده في نهاية الرأس بلا قيمة فوقه.
+    const head = screen.getByText('طلبات فات موعدها (1)').closest('.mds-object-row')!;
+    expect(head.closest('.mds-surface')).toBeNull();
+    expect(head.querySelector('.mds-object-row-value')).toBeNull();
+    expect(head.querySelectorAll('button')).toHaveLength(1);
+  });
+});
+
+describe('ق7 — المنتج أولاً (القرار 83)', () => {
+  it('بطاقة الطلب عنوانها المنتج والعميل مع الرقم والموعد في السطر الثاني', () => {
+    seed({ ...absence(20), ...withOverdueOrder() });
+    render(
+      <SimProvider>
+        <MoneyReviewScreen />
+      </SimProvider>,
+    );
+    const card = screen.getByText('فستان سهرة — بتالة كتف').closest('.mds-review-card')!;
+    expect(card).toBeTruthy();
+    const caption = card.querySelector('.mds-review-card-caption')?.textContent ?? '';
+    expect(caption).toContain('سلمى الحوراني');
+    expect(caption).toContain('الطلب 1175');
+    expect(caption).toContain('25/11/2026');
+  });
+
+  it('بطاقة الدين: الاسم عنواناً والسبب ثم «لك» أو «عليك» تحته', () => {
+    seed(absence(20));
+    render(
+      <SimProvider>
+        <MoneyReviewScreen />
+      </SimProvider>,
+    );
+    const card = screen.getByText('سلمى الحوراني').closest('.mds-review-card')!;
+    const caption = card.querySelector('.mds-review-card-caption')?.textContent ?? '';
+    expect(caption).toContain('متبقٍ على طلب');
+    expect(caption).toContain('لك');
+    // دين «عليك»: مؤسسة الخطيب — مورد · عليك.
+    const supplier = screen.getByText('مؤسسة الخطيب للأقمشة والأستك').closest('.mds-review-card')!;
+    const supplierCaption = supplier.querySelector('.mds-review-card-caption')?.textContent ?? '';
+    expect(supplierCaption).toContain('مورد');
+    expect(supplierCaption).toContain('عليك');
+    // ولا «بدون اسم» في الشاشة كلها.
+    expect(pageText()).not.toContain('بدون اسم');
   });
 });
