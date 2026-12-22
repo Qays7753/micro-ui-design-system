@@ -43,10 +43,11 @@ async function ownerPanel() {
   await screen.findByText('مشاريعي');
 }
 
-/** الدخول من صف اللوحة إلى شاشة «أدواتي». */
+/** الدخول من صف اللوحة إلى شاشة «أدواتي» — الصف داخل اللوحة تحديداً
+ *  (زر البطاقة «أدواتي» ظاهر خلفها على «مشروعي الآن»). */
 async function openToolsFromPanel() {
   await ownerPanel();
-  await press(screen.getByText('أدواتي'));
+  await press(document.querySelector('[data-sim-account-tools] .mds-object-row')!);
   await act(async () => {
     await new Promise((r) => setTimeout(r, 200));
   });
@@ -121,5 +122,38 @@ describe('شاشة «أدواتي» ومدخلاها (MICRO-TOOLS-1.0 §2)', () 
       expect(screen.queryByText('أدواتي')).toBeNull();
       cleanup();
     }
+  }, 20000);
+
+  test('زرا بطاقة «مبيعات اليوم»: «أدواتي» يفتح الشاشة و«المؤشرات» يفتح اللوحة — والرجوع من كليهما يعيد إلى «مشروعي الآن»', async () => {
+    renderApp();
+    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    // الزران يظهران معاً بعد وصول الشاشتين معاً (قرار المالك في الصورة)
+    // — زر البطاقة تحديداً (بلا التباس: لا صف لوحة مفتوحاً هنا).
+    const cardBtn = [...document.querySelectorAll('[data-section-kind="now"] button')].find((b) => b.textContent?.includes('أدواتي'))!;
+    await press(cardBtn);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 200));
+    });
+    expect(document.querySelector('[data-sim-screen-body="tools"]')).toBeTruthy();
+    await press(screen.getByRole('button', { name: 'رجوع إلى مشروعي الآن' }));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 200));
+    });
+    expect(document.querySelector('[data-sim-screen-body="today"]')).toBeTruthy();
+    // زر «المؤشرات» يُقرأ للقارئ باسم اللوحة (srLabel في TodayScreen).
+    await press(screen.getByRole('button', { name: 'لوحة المؤشرات' }));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 200));
+    });
+    // المسار الثاني يفتح اللوحة — رجوعها الظاهر على شاشة الأول حين
+    // يصل مدخلها عنده (شريطها بلا backTo بعد — ج4 وصلت بلا مدخل).
+    expect(document.querySelector('[data-sim-screen-body="indicators"]')).toBeTruthy();
+    // ورجوع النظام يعود إلى «مشروعي الآن» (ui/back يخرج سلسلة الدخول).
+    await act(async () => {
+      window.history.pushState({ t: 2 }, '');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+      await new Promise((r) => setTimeout(r, 300));
+    });
+    expect(document.querySelector('[data-sim-screen-body="today"]')).toBeTruthy();
   }, 20000);
 });
