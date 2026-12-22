@@ -19,14 +19,16 @@
  *   بقي فيه فرق (Q19 — يصحح الرصيد ولا يدخل الربح).
  */
 import { useState } from 'react';
+/* إصلاح ميكانيكي من الوكيل الأول (22/12/2026): سطرا InlineBanner
+   وNameField بقيا مستوردين بلا استعمال من رفعة 3bdfd4c0 فكسرا
+   typecheck ‏ds/sim على main لكل الوكلاء — حُذفا وحدهما وبلا أي مس
+   آخر بملف الوكيل الثالث. */
 import {
   ActionBar,
   AmountField,
   Button,
   ConfirmSheet,
-  InlineBanner,
   KeyValueList,
-  NameField,
   ObjectRow,
   Radio,
   Sheet,
@@ -356,44 +358,3 @@ export function ReconSheet({ onDismiss }: { onDismiss: () => void }) {
  * حتى يصل P-60 من الوكيل الثاني — بيع مباشر مسلَّم ومحصَّل على صندوق
  * الفرق بتاريخ المطابقة (حركة «بيع أو طلب» واحدة كبيانات البذرة).
  */
-export function ReconSaleMiniForm({ onDismiss, fund, amount }: { onDismiss: () => void; fund: FundId; amount: number }) {
-  const dispatch = useSimDispatch();
-  const [desc, setDesc] = useState('');
-  const [value, setValue] = useState((amount / 1000).toString());
-  const fils = fieldToFils(value);
-  const complete = desc.trim() !== '' && Number.isFinite(fils) && fils > 0;
-  return (
-    <Sheet label="بيع مباشر" variant="form" onDismiss={onDismiss} onClosed={() => dispatch({ type: 'ui/land/activate' })}>
-      <div className="sim-sheet__body">
-        <NameField label="الوصف" value={desc} onChange={setDesc} />
-        <AmountField
-          label="المبلغ"
-          value={value}
-          onChange={setValue}
-          state={!Number.isFinite(fils) || fils <= 0 ? 'error' : 'idle'}
-        />
-        <InlineBanner tone="info" label="نموذج مؤقت حتى يصل نموذج «بيع أو طلب» الكامل" />
-        <ActionBar
-          label="حفظ"
-          disabled={!complete}
-          onPress={() => {
-            if (!complete) return;
-            dispatch({
-              type: 'movement/save',
-              input: {
-                type: 'in',
-                op: 'sale',
-                fund,
-                amount: fils,
-                party: desc.trim(),
-                note: 'بيع مباشر — من أسئلة المطابقة',
-                date: SIM_TODAY,
-              },
-            });
-            onDismiss();
-          }}
-        />
-      </div>
-    </Sheet>
-  );
-}

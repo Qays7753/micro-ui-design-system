@@ -38,6 +38,18 @@ describe('Toggle (ADDENDUM §1.7)', () => {
     expect(css).toContain('--mds-color-brand-anchor');
   });
 
+  it('the label starts at the row padding — the shared control-text margin is the leading-control gap, not Toggle\'s (§1.7, ملاصقة 0.18.0)', () => {
+    // الفجوة الاثنتا عشرة (base.css .mds-control-text) لصفوف تقودها دائرة
+    // أو مربع؛ تشريح Toggle تسمية أولاً عند حشوة الصف والمفتاح في النهاية
+    // — فالإزاحة هنا صفر صراحةً كي لا يرث المفتاح فجوة الدائرة.
+    const css = readFileSync(join(__dirname, 'Toggle.css'), 'utf8');
+    expect(css).toContain('.mds-toggle-text {\n  margin-inline-start: 0;\n}');
+    // والفجوة المشتركة نفسها في base.css على الرمز الحقيقي 12 لا الرمز الميت.
+    const base = readFileSync(join(__dirname, '../../base.css'), 'utf8');
+    const block = base.slice(base.indexOf('.mds-control-text'), base.indexOf('}', base.indexOf('.mds-control-text')));
+    expect(block).toContain('var(--mds-space-12)');
+  });
+
   it('the label is a SETTING NAME, and the grayscale state rides the thumb + check (ق3, §1.7-8)', () => {
     const { container } = render(<Toggle label={ar['button.hideAmounts'].text} selected />);
     expect(container.textContent).toContain(ar['button.hideAmounts'].text);

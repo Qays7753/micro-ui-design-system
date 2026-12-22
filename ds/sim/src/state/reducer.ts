@@ -336,6 +336,28 @@ export function reducer(state: SimState, action: SimAction): SimState {
 
     // ── Orders (ر3.1 with §2.2.5: complete → مؤكد default or اتفاق مبدئي;
     //    missing price → مسودة) ───────────────────────────────────────────
+    case 'order/edit': {
+      // R-17 (مانج): تعديل الطلب تحديث مباشر بلا حركة مالية.
+      // الحقول المتاحة حسب الحالة (قبل التسليم: البنود والسعر
+      // والتاريخ؛ ملغى: العميل والملاحظة) — القرار عند النموذج.
+      const o = state.orders.find((x) => x.id === action.id);
+      if (!o) return state;
+      return {
+        ...state,
+        orders: state.orders.map((x) =>
+          x.id === action.id
+            ? {
+                ...x,
+                ...('customer' in action.patch ? { customer: action.patch.customer! } : {}),
+                ...('content' in action.patch ? { content: action.patch.content ?? '' } : {}),
+                ...('price' in action.patch && action.patch.price != null ? { price: action.patch.price } : {}),
+                ...('dueDate' in action.patch && action.patch.dueDate ? { dueDate: action.patch.dueDate } : {}),
+                ...('lines' in action.patch && action.patch.lines ? { lines: action.patch.lines } : {}),
+              }
+            : x,
+        ),
+      };
+    }
     case 'order/save': {
       const input = action.input;
       if (!input.customer.trim() || !input.dueDate) return state; // بلا عميل أو بلا موعد: خطأ الحقل، لا حفظ

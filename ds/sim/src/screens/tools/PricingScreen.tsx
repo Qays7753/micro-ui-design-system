@@ -208,7 +208,11 @@ export function PricingScreen() {
     <SimEdgeBack>
     <div className="sim-screen sim-screen--sub" data-sim-screen-body="pricingTool">
       <ContextBarShell
-        backTo={state.ui.prevScreen === 'pricingSaved' ? 'حساباتي المحفوظة' : 'مشروعي الآن'}
+        backTo={
+          state.ui.prevScreen === 'pricingSaved' ? 'حساباتي المحفوظة'
+            : state.ui.prevScreen === 'ideaTool' ? 'راجع فكرتك'
+              : 'مشروعي الآن'
+        }
         title="التكلفة والسعر"
         onMore={savedOpen ? () => setSheets((s) => ({ ...s, demand: null, product: null, method: false, help: false, productEdit: 'more' })) : undefined}
       />

@@ -48,6 +48,7 @@ import { FinancialPositionScreen, IncomeListScreen, NetWorthSourcesScreen } from
 import { HourScreen } from './tools/HourScreen';
 import { QuantityScreen } from './tools/QuantityScreen';
 import { ShareScreen } from './tools/ShareScreen';
+import { IdeaScreen } from './tools/IdeaScreen';
 import { GuestMarket } from './market/GuestMarket';
 import { ProjectSettingsScreen, AppSettingsScreen, AccountSettingsScreen } from './settings/SettingsScreens';
 
@@ -110,6 +111,9 @@ export function ScreenRouter() {
     case 'shareTool':
       // أدواتي-4 (§4.3): «نصيب المشروع من فاتورة» — المالك وحده.
       return <ShareScreen />;
+    case 'ideaTool':
+      // أدواتي-5 (§4.4): «راجع فكرتك» — المالك وحده.
+      return <IdeaScreen />;
     case 'savedListings':
       // S-سوق (M-11): المحفوظة.
       return <MarketSavedScreen />;
