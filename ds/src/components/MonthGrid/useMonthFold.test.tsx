@@ -156,6 +156,75 @@ describe('useMonthFold — the fold engine (ب1–ب5)', () => {
     root.remove();
   });
 
+  /** Coordinator point 1: the swipe listeners bind the grid's root at
+   *  mount. When the host swaps to the «قائمة» and back, the calendar
+   *  REMOUNTS — the fold handle reports a NEW root element, and the
+   *  engine must follow it or the swipe rides a detached element. */
+  it('the swipe re-binds when the grid root changes (the view swap remounts the calendar)', async () => {
+    const onMonthStep = vi.fn();
+    const rootA = document.createElement('div');
+    document.body.appendChild(rootA);
+    let root: HTMLDivElement = rootA;
+    const { handle } = makeHandle({ root: () => root });
+    const ref = { current: handle };
+    const { rerender } = renderHook(() => useMonthFold({ grid: ref, onMonthStep }));
+    const touch = (target: HTMLElement, type: string, coords: { x: number; y: number }, key: 'touches' | 'changedTouches'): void => {
+      const event = new Event(type, { bubbles: true });
+      Object.defineProperty(event, key, { value: [{ clientX: coords.x, clientY: coords.y }] });
+      target.dispatchEvent(event);
+    };
+    const swipe = (target: HTMLElement): void => {
+      touch(target, 'touchstart', { x: 100, y: 200 }, 'touches');
+      touch(target, 'touchmove', { x: 150, y: 204 }, 'touches');
+      touch(target, 'touchend', { x: 172, y: 205 }, 'changedTouches');
+    };
+    await act(async () => swipe(rootA));
+    expect(onMonthStep).toHaveBeenCalledTimes(1);
+    // the host swaps to the list and back: the calendar remounts and the
+    // handle reports a NEW root — the screen re-renders (the view flip)
+    const rootB = document.createElement('div');
+    document.body.appendChild(rootB);
+    root = rootB;
+    rerender();
+    await act(async () => swipe(rootB));
+    expect(onMonthStep).toHaveBeenCalledTimes(2);
+    // the OLD root is detached: nothing reaches it anymore
+    await act(async () => swipe(rootA));
+    expect(onMonthStep).toHaveBeenCalledTimes(2);
+    rootA.remove();
+    rootB.remove();
+  });
+
+  /** Coordinator point 2: scrollTo(end, 'animated') called toggle — an
+   *  already-at-end page flipped to the OPPOSITE end. The requested end
+   *  is the destination, whatever the current one is. */
+  it('scrollTo(animated) goes to the REQUESTED end — already there stays put (no flip to the opposite end)', async () => {
+    const originalMatchMedia = window.matchMedia;
+    window.matchMedia = (() => ({
+      matches: true,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+    } as unknown as MediaQueryList)) as unknown as typeof window.matchMedia;
+    try {
+      const { handle } = makeHandle({ isFolded: () => true });
+      const ref = { current: handle };
+      const { result } = renderHook(() => useMonthFold({ grid: ref }));
+      // at the week end already: 'animated' to week STAYS at week
+      document.documentElement.scrollTop = 176;
+      act(() => result.current.scrollTo('week', 'animated'));
+      expect(document.documentElement.scrollTop).toBe(176);
+      // from the month end to week — the requested end, not the toggle
+      document.documentElement.scrollTop = 0;
+      act(() => result.current.scrollTo('week', 'animated'));
+      expect(document.documentElement.scrollTop).toBe(176);
+      // and the month end holds its own too
+      act(() => result.current.scrollTo('month', 'animated'));
+      expect(document.documentElement.scrollTop).toBe(0);
+    } finally {
+      window.matchMedia = originalMatchMedia;
+    }
+  });
+
   it('the horizontal swipe steps the WEEK at the full fold (ج3: ±7 days)', async () => {
     const onWeekStep = vi.fn();
     const onMonthStep = vi.fn();
