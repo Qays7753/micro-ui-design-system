@@ -48,7 +48,7 @@
  * height, no margin, no top ever changes), and every size is measured
  * from the live DOM (ب3-7) so 200% holds.
  */
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
 import type { ArKey } from '../../i18n/ar';
 import { pluralAr } from '../../i18n/plural';
@@ -284,7 +284,14 @@ export function MonthGrid({
       handleEl.setAttribute('aria-label', week ? t('month.expandToMonth') : t('month.collapseToWeek'));
     }
   };
-  drawFoldRef.current = drawFold;
+  /** The latest-draw ref for the ResizeObserver's re-read: assigned in
+   *  a layout effect (every render, after the commit — never during
+   *  render: refs are not written in the render body), so a resize
+   *  (the 200% font growing the rows) re-draws the last fold against
+   *  the fresh geometry (م3). */
+  useLayoutEffect(() => {
+    drawFoldRef.current = drawFold;
+  });
   /** The same-commit re-draw (م3): the layout effect runs before the
    *  paint, so the new D is drawn in the very frame the new month
    *  commits — clamped to the last drawn px (the visual state the user
@@ -305,15 +312,11 @@ export function MonthGrid({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }), [weeks.length, anchorWeekIndex]);
 
-  useEffect(() => {
-    if (foldRef === undefined) return;
-    (foldRef as { current: MonthGridFoldHandle | null }).current = foldApi;
-    return () => {
-      if ((foldRef as { current: MonthGridFoldHandle | null }).current === foldApi) {
-        (foldRef as { current: MonthGridFoldHandle | null }).current = null;
-      }
-    };
-  }, [foldRef, foldApi]);
+  /** The host's foldRef rides React's own imperative-ref plumbing
+   *  (layout-effect timing — even earlier than the old passive effect:
+   *  the host's own layout effects already see the fresh handle), and
+   *  React nulls it on unmount by itself. */
+  useImperativeHandle(foldRef, () => foldApi, [foldApi]);
 
   /** البند 157: the fold ladder — rank = depth − |row − anchor|: the
    *  month's two EDGE rows fold first and the fold converges inward
@@ -514,9 +517,11 @@ export function MonthGrid({
 /** MICRO-ORDERS-CALENDAR أ1-5: the fold handle — the visible bar
  * (size.handle-width × size.handle-height in color.handle) centered in a
  * 24-high zone that carries the grid's own dividing hairline (أ1: the
- * hairline under the handle zone, the device's width). The touch floor
- * rides the zone plus an invisible 24 continuation BELOW it (48 in all)
- * — outside the clip element, so the fold's clipping never eats it. */
+ * hairline under the handle zone, the device's width). The touch floor is
+ * the zone itself (24 — أ1's own number): the ROOT's clip (ب3-2) cuts at
+ * the handle's translated hairline, so no continuation may ride below
+ * the fold edge over the day title's middle — the title keeps its own
+ * hits (the owner's elementFromPoint ruling). */
 function FoldHandle({ onPress }: { onPress: () => void }) {
   const { isPressed, pressProps } = usePress({ onPress });
   return (

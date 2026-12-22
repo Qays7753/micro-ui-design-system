@@ -263,6 +263,28 @@ describe('لوحة المؤشرات §8 — البيع المباشر والمر
     expect(nw.netWorth).toBeNull();
     expect(nw.sources).toBeNull();
   });
+
+  it('فجوة الانقطاع absenceGap (الجزء 3 §8 — إقفال اللوحة): العلامة وحدها، لا رقم يتغير', () => {
+    // بلا فجوة (كما كان كل نداء قائم قبل 187ce987 — undefined)
+    const clean = periodFigures(input, month(), { unknownOpening: false });
+    // بفجوة انقطاع غير محسومة في الفترة
+    const gapped = periodFigures(input, month(), { unknownOpening: false, absenceGap: true });
+    // كل الأرقام كما هي حرفياً — العلم لا يمس أي معادلة
+    expect(gapped.sales).toBe(clean.sales);
+    expect(gapped.returnsAndDiscounts).toBe(clean.returnsAndDiscounts);
+    expect(gapped.netSales).toBe(clean.netSales);
+    expect(gapped.expenses).toBe(clean.expenses);
+    expect(gapped.netProfit).toBe(clean.netProfit);
+    expect(gapped.per10).toBe(clean.per10);
+    expect(gapped.withdrawals).toBe(clean.withdrawals);
+    expect(gapped.equipment).toBe(clean.equipment);
+    expect(gapped.biggestExpense).toEqual(clean.biggestExpense);
+    expect(gapped.materialsAlert).toBe(clean.materialsAlert);
+    expect(gapped.unexplained).toBe(clean.unexplained);
+    // والفرق الوحيد: تعليم الفترة غير مكتملة
+    expect(clean.incomplete).toBe(false);
+    expect(gapped.incomplete).toBe(true);
+  });
 });
 
 describe('لوحة المؤشرات §8 — الأعلى مبيعاً والأعلى ربحاً', () => {
