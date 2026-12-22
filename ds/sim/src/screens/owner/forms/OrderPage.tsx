@@ -1,48 +1,52 @@
 /**
- * OrderPage.tsx — صفحة الطلب P-21: كل شي عن الطلب، وكل إجراء متاح
- * عليه حسب حالته. المرجع: micro-final/manage/ux-final.md P-21
- * (الأقسام 1–11 بترتيبه وجدول الأزرار حسب انتقالات §6)،
- * وtext-reference-final للنصوص، وMANAGE-COMPONENTS-SPECS 4.3
- * (نوافذ التأكيد). القرار 80: لا «اعتمد الطلب» ولا needsReview في
- * شاشات المالك — الزر الأساسي للمجدول «تم التسليم».
+ * OrderPage.tsx — صفحة الطلب P-21 (الشكل بعد جولة الجزء 3):
+ * الأقسام الإحدى عشر بترتيب المرجع، بمكوّنات المكتبة وحدها
+ * (Section وObjectRow وMoney وStatusBadge وPaymentProgress).
+ * المنطق: ux-final P-21 وجدول أزراره حسب انتقالات §6. الشكل:
+ * MANAGE-COMPONENTS-SPECS-1.0 (4.3 تشريح الورقة). القرار 80:
+ * لا «اعتمد الطلب» ولا needsReview في شاشات المالك.
  *
- * الأقسام: الرأس (العميل + الحالة) · «المدفوع X من Y» بمكوّن
- * PaymentProgress · الربح المتوقع (فقط إذا عُرفت التكلفة — §8) ·
- * التواريخ (المخطط والفعلي بعد التسليم) · البنود (كمية + وحدة) ·
- * السعر النهائي · تكلفة التوصيل · الملاحظة · السجل المالي (صفوف
- * الحركات المرتبطة) · المتتبّع · شريط الإجراءات (زر أساسي واحد
- * حسب الحالة والباقي في قائمة ⋯).
+ * النقاط الثماني: (1) الحالة StatusBadge منفصلة في رأس الورقة،
+ * (2) زر أساسي واحد والباقي في قائمة ⋯ في الرأس («احجز توصيلاً»
+ * وحده يبقى ظاهرًا ثانويًا)، (3) زر متتبّع واحد حسب الحالة،
+ * (4) «المدفوع X من Y» في PaymentProgress وحده، (5) الأقسام
+ * Section وصفوف التفاصيل وMoney بمسافات الرموز، (6) تاريخ
+ * التسليم الفعلي الحقيقي من حركة التسليم، (7) السجل المالي
+ * بتاريخ العرض وكلمات المرجع، (8) الربح المتوقع مشروط
+ * بالتكلفة، وتاريخ التسجيل، و«بدون اسم»، و«مستحق للعميل»،
+ * وحالة الملغى.
  */
 import {
   ActionBar,
   AmountField,
   Button,
+  EntityMark,
   FundPicker,
+  Money,
+  ObjectRow,
+  ObjectSheet,
   PaymentProgress,
+  Section,
   Sheet,
+  StatusBadge,
 } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../../state/store';
-import { FUNDS, SIM_TODAY, fundBalance, orderPaid } from '../../../data';
+import { FUNDS, MOVEMENT_OP_WORDS, SIM_TODAY, fundBalance, orderPaid } from '../../../data';
 import { moneyText, moneyText as fmt } from '../../parts';
 import { dateDisplay } from '../../../format';
-import type { FundId } from '../../../data/types';
-import type { Order } from '../../../data/types';
+import type { FundId, Order } from '../../../data/types';
 
-const STATUS_WORDS: Record<string, string> = {
-  scheduled: 'مجدول',
-  overdue: 'متأخر',
-  deliveredUnpaid: 'مُسلّم – بانتظار الدفع',
-  completed: 'مكتمل',
-  cancelled: 'ملغى',
+/** كلمات الحالة ونبرتها لشارة StatusBadge (ن-خ23). */
+const STATUS_META: Record<string, { tone: 'neutral' | 'info' | 'done' | 'waiting' | 'problem'; word: string }> = {
+  scheduled: { tone: 'neutral', word: 'مجدول' },
+  overdue: { tone: 'waiting', word: 'متأخر' },
+  deliveredUnpaid: { tone: 'waiting', word: 'مُسلّم – بانتظار الدفع' },
+  completed: { tone: 'done', word: 'مكتمل' },
+  cancelled: { tone: 'problem', word: 'ملغى' },
 };
 
-/** حركات الطلب المرتبطة (السجل المالي — N-17). */
-function orderMovements(state: ReturnType<typeof useSim>, id: string) {
-  return state.movements.filter((m) => m.saved && m.linkedOrderId === id);
-}
-
-/** إجراء مرتبط بقائمة ⋯ أو بشريط الأساسي. */
+/** إجراء مرتبط بشريط الأساسي أو بقائمة ⋯ في الرأس. */
 type OrderAction =
   | { kind: 'deliver' }
   | { kind: 'collect' }
@@ -53,37 +57,30 @@ type OrderAction =
   | { kind: 'priceFix' }
   | { kind: 'undoDelivery' }
   | { kind: 'edit' }
-  | { kind: 'trackerAdd' }
-  | { kind: 'trackerRemove' }
+  | { kind: 'tracker' }
   | { kind: 'bookDelivery' };
 
-/** جدول أزرار P-21 حرفيًا: الأساسي حسب الحالة، والباقي في ⋯. */
-export function orderActions(order: Order, viewStatus: string): { primary: OrderAction | null; more: OrderAction[] } {
+/** جدول أزرار P-21 حرفيًا: الأساسي حسب الحالة، والباقي في ⋯.
+ *  «احجز توصيلاً» وحده يبقى ظاهرًا ثانويًا (الجزء 3-2). */
+export function orderActions(
+  order: Order,
+  viewStatus: string,
+): { primary: OrderAction | null; more: OrderAction[]; visible: OrderAction[] } {
+  const tracker: OrderAction = { kind: 'tracker' };
   if (viewStatus === 'cancelled') {
-    // ملغى: بلا أزرار مالية (سطر الحالة وحده — و«سداد» لخط الرد
+    // ملغى: بلا أزرار مالية (سطر الحالة وحده — «سداد» لخط الرد
     // إذا وُجد يظهر من صفوف المستحقات لا من هنا).
-    return {
-      primary: null,
-      more: [{ kind: 'trackerAdd' }, { kind: 'trackerRemove' }],
-    };
+    return { primary: null, more: [], visible: [tracker] };
   }
   if (viewStatus === 'scheduled' || viewStatus === 'overdue') {
-    // O-14 (توصيل 3.3): «احجز توصيلاً» على طلب مانج — مجدول
-    // وله عنوان (site) وبلا نقص ولم يُحجز توصيله بعد؛ ينقل
-    // الاسم والعنوان فقط، لا أي مبلغ (البند 173 — الزر الوحيد
-    // الذي يجوز أن يبقى ظاهرًا ثانويًا في P-21).
+    // O-14 (توصيل 3.3): الحجز لمجدول/متأخر له عنوان وبلا نقص
+    // وبلا حجز سابق — ينقل الاسم والعنوان فقط لا أي مبلغ.
     const bookable = Boolean(order.location) && !order.missing?.length && !order.linkedDeliveryId;
-    const more: OrderAction[] = [
-      { kind: 'prepay' },
-      { kind: 'cancel' },
-      { kind: 'edit' },
-      { kind: 'trackerAdd' },
-      { kind: 'trackerRemove' },
-    ];
-    if (bookable) more.unshift({ kind: 'bookDelivery' });
+    const visible: OrderAction[] = bookable ? [{ kind: 'bookDelivery' }] : [];
     return {
       primary: { kind: 'deliver' },
-      more,
+      more: [{ kind: 'prepay' }, { kind: 'cancel' }, { kind: 'edit' }, tracker],
+      visible,
     };
   }
   // مُسلّم – بانتظار الدفع أو مكتمل
@@ -94,8 +91,8 @@ export function orderActions(order: Order, viewStatus: string): { primary: Order
     more.push({ kind: 'priceFix' }, { kind: 'undoDelivery' });
     if (remaining > 0) more.push({ kind: 'writeoff' });
   }
-  more.push({ kind: 'edit' }, { kind: 'trackerAdd' }, { kind: 'trackerRemove' });
-  return { primary, more };
+  more.push({ kind: 'edit' }, tracker);
+  return { primary, more, visible: [] };
 }
 
 const ACTION_WORDS: Record<OrderAction['kind'], string> = {
@@ -108,120 +105,212 @@ const ACTION_WORDS: Record<OrderAction['kind'], string> = {
   priceFix: 'تصحيح السعر',
   undoDelivery: 'إلغاء التسليم',
   edit: 'تعديل',
-  trackerAdd: 'إضافة إلى متتبّع الطلبات',
-  trackerRemove: 'حذف من المتتبّع',
+  tracker: 'حذف من المتتبّع',
   bookDelivery: 'احجز توصيلاً',
 };
 
-/** صفحة الطلب — تركيبها ObjectSheetShell مكان فرع الطلب القديم. */
+/** تاريخ التسليم الفعلي الحقيقي: من أول حركة deliver محفوظة
+ *  مرتبطة بالطلب (لا نصًا ثابتًا — الجزء 3-6). */
+function deliveredOn(state: ReturnType<typeof useSim>, order: Order): string | null {
+  const move = state.movements.find(
+    (m) => m.saved && m.linkedOrderId === order.id && m.op === 'deliver',
+  );
+  return move ? move.date : null;
+}
+
+/** صفحة الطلب — تركبها ObjectSheetShell مكان فرع الطلب القديم. */
 export function OrderPage({ order, onDismiss }: { order: Order; onDismiss: () => void }) {
   const state = useSim();
   const [open, setOpen] = useState<OrderAction | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
   const viewStatus =
     order.status === 'scheduled'
-      ? (order.dueDate && order.dueDate < SIM_TODAY ? 'overdue' : 'scheduled')
+      ? order.dueDate && order.dueDate < SIM_TODAY
+        ? 'overdue'
+        : 'scheduled'
       : order.status;
+  const meta = STATUS_META[viewStatus] ?? STATUS_META.scheduled!;
   const paid = orderPaid(order, state.movements);
   const price = order.price ?? 0;
-  const movements = orderMovements(state, order.id);
-  const { primary, more } = orderActions(order, viewStatus);
+  const movements = state.movements.filter((m) => m.saved && m.linkedOrderId === order.id);
+  const { primary, more, visible } = orderActions(order, viewStatus);
   const delivered = order.status === 'completed' || order.status === 'deliveredUnpaid';
-  const remainderLine = state.debts.find((d) => d.linkedOrderId === order.id && d.kind === 'saleRemainder' && !d.settled);
+  const actualDate = delivered ? deliveredOn(state, order) : null;
+  // «مستحق للعميل» (الجزء 3-8): خط المتبقي المرتبط غير المسدد.
+  const remainderLine = state.debts.find(
+    (d) => d.linkedOrderId === order.id && d.kind === 'saleRemainder' && !d.settled,
+  );
+  // تاريخ التسجيل (الجزء 3-8): أول حركة مرتبطة بالطلب إن
+  // وُجدت، وإلا اليوم — الطلب الجديد يُسجَّل يوم فتحه.
+  const registeredOn =
+    movements.length > 0 ? (movements[0]!.date) : SIM_TODAY;
 
   return (
-    <Sheet
+    <ObjectSheet
       label={`طلب ${order.id}`}
-      variant="detail"
+      leading={<EntityMark size="lg" value={order.customer || 'بدون اسم'} />}
+      value={price > 0 ? <Money value={fmt(price)} /> : undefined}
+      trailing={<StatusBadge tone={meta.tone} label={meta.word} />}
       onDismiss={onDismiss}
     >
       <div className="sim-sheet-rows">
-        {/* 1. الرأس: العميل + الحالة */}
-        <div className="sim-order-head">
-          <span className="sim-order-head__name">{order.customer || 'بدون اسم'}</span>
-          <span className="sim-order-head__status">{STATUS_WORDS[viewStatus] ?? viewStatus}</span>
-        </div>
+        {/* 1. الرأس: العميل (أو «بدون اسم») — والحالة شارة
+            منفصلة في رأس الورقة (الجزء 3-1). */}
+        <ObjectRow label={order.customer || 'بدون اسم'} caption="العميل" leading={false} />
 
-        {/* 2. الدفع: «المدفوع X من Y» بمكوّن PaymentProgress */}
+        {/* 2. الدفع: «المدفوع X من Y» — PaymentProgress وحده
+            (الجزء 3-4: بلا سطر نصي مكرر). */}
         {price > 0 ? (
-          <div className="sim-order-section">
-            <p className="sim-form-help">{`المدفوع ${fmt(paid)} من ${fmt(price)}`}</p>
+          <Section label="الدفع">
             <PaymentProgress value={moneyText(paid)} total={moneyText(price)} />
-          </div>
+            {remainderLine ? (
+              <ObjectRow
+                label="مستحق للعميل"
+                value={<Money value={fmt(remainderLine.remaining)} flow="in" />}
+                leading={false}
+              />
+            ) : null}
+          </Section>
         ) : null}
 
-        {/* 4. التواريخ: المخطط والفعلي بعد التسليم */}
-        <div className="sim-order-section">
-          <p className="sim-form-help">{`تاريخ التسليم المخطط: ${order.dueDate ? (dateDisplay(order.dueDate) ?? '—') : '—'}`}</p>
-          {delivered ? <p className="sim-form-help">تاريخ التسليم الفعلي: اليوم</p> : null}
-        </div>
+        {/* 3. الربح المتوقع: يظهر فقط إذا عُرفت التكلفة (§8). */}
+        {order.cost != null && price > 0 ? (
+          <Section label="الربح المتوقع">
+            <ObjectRow
+              label="الربح المتوقع"
+              value={<Money value={fmt(price - order.cost)} flow="in" />}
+              leading={false}
+            />
+          </Section>
+        ) : null}
 
-        {/* 5. البنود */}
+        {/* 4. التواريخ: المخطط، والفعلي الحقيقي بعد التسليم
+            (الجزء 3-6)، وتاريخ التسجيل (الجزء 3-8). */}
+        <Section label="التواريخ">
+          <ObjectRow
+            label="تاريخ التسليم المخطط"
+            value={<span>{order.dueDate ? (dateDisplay(order.dueDate) ?? '—') : '—'}</span>}
+            leading={false}
+          />
+          {actualDate ? (
+            <ObjectRow
+              label="تاريخ التسليم الفعلي"
+              value={<span>{dateDisplay(actualDate) ?? '—'}</span>}
+              leading={false}
+            />
+          ) : null}
+          <ObjectRow
+            label="تاريخ التسجيل"
+            value={<span>{dateDisplay(registeredOn) ?? '—'}</span>}
+            leading={false}
+          />
+        </Section>
+
+        {/* 5. البنود — الوصف والكمية والوحدة والسعر (MANAGE 2.5). */}
         {order.lines?.length ? (
-          <div className="sim-order-section">
-            <p className="mds-amount-field-label mds-type-label">البنود</p>
+          <Section label="البنود" caption={order.lines.length}>
             {order.lines.map((l, i) => (
-              <p key={i} className="sim-form-help">{`${l.product} — ${l.qty} ${l.unit}`}</p>
+              <ObjectRow
+                key={i}
+                label={`${l.product} — ${l.qty} ${l.unit}`}
+                value={l.price != null ? <Money value={fmt(l.price * l.qty)} /> : <span>—</span>}
+                leading={false}
+              />
             ))}
-          </div>
+          </Section>
         ) : null}
 
         {/* 6. السعر النهائي */}
-        <div className="sim-order-section">
-          <p className="sim-form-help">{`السعر النهائي: ${price > 0 ? `${fmt(price)} د` : '—'}`}</p>
-        </div>
+        <Section label="السعر النهائي">
+          <ObjectRow
+            label="السعر النهائي"
+            value={price > 0 ? <Money value={fmt(price)} /> : <span>—</span>}
+            leading={false}
+          />
+        </Section>
 
-        {/* 8. الملاحظة */}
+        {/* 8. الملاحظة (إذا وُجدت) */}
         {order.content ? (
-          <div className="sim-order-section">
-            <p className="mds-amount-field-label mds-type-label">ملاحظة</p>
-            <p className="sim-form-help">{order.content}</p>
-          </div>
+          <Section label="ملاحظة">
+            <ObjectRow label={order.content} leading={false} />
+          </Section>
         ) : null}
 
-        {/* 9. السجل المالي — صفوف الحركات المرتبطة */}
+        {/* 9. السجل المالي — بتاريخ العرض وكلمات المرجع
+            (الجزء 3-7: لا «داخل/خارج» ولا تاريخ ISO). */}
         {movements.length ? (
-          <div className="sim-order-section">
-            <p className="mds-amount-field-label mds-type-label">السجل المالي</p>
+          <Section label="السجل المالي" caption={movements.length}>
             {movements.map((m) => (
-              <p key={m.id} className="sim-form-help">{`${m.date} — ${m.type === 'in' ? 'داخل' : 'خارج'} ${fmt(m.amount)} د${m.fund ? ` · ${FUNDS.find((f) => f.id === m.fund)?.name}` : ''}`}</p>
+              <ObjectRow
+                key={m.id}
+                label={`${MOVEMENT_OP_WORDS[m.op] ?? m.op} · ${dateDisplay(m.date) ?? '—'}`}
+                value={<Money value={fmt(m.amount)} flow={m.type === 'in' ? 'in' : 'out'} />}
+                caption={m.fund ? FUNDS.find((f) => f.id === m.fund)?.name : undefined}
+                leading={false}
+              />
             ))}
-          </div>
+          </Section>
         ) : null}
 
-        {/* 10. المتتبّع: الطلب حاضر في المتتبّع ← «حذف من
-            المتتبّع» (a.hide_tracker → P-78 confirm خارجيًا)،
-            والمحذوف ← «إضافة إلى متتبّع الطلبات» (مباشر). */}
-        <div className="sim-order-section">
-          <Button variant="text" onPress={() => setOpen({ kind: 'trackerRemove' })}>
-            حذف من المتتبّع
-          </Button>
-        </div>
-      </div>
+        {/* 10. المتتبّع — زر واحد حسب الحالة (الجزء 3-3). */}
+        <Button variant="text" onPress={() => setOpen({ kind: 'tracker' })}>
+          {viewStatus === 'cancelled' ? 'إضافة إلى متتبّع الطلبات' : 'حذف من المتتبّع'}
+        </Button>
 
-      {/* 11. شريط الإجراءات: زر أساسي واحد حسب الحالة (ت6)،
-          والباقي في قائمة ⋯ (أزرارها تحت الشريط حسب جدول P-21). */}
-      {primary ? (
-        <ActionBar label={ACTION_WORDS[primary.kind]} onPress={() => setOpen(primary)} />
-      ) : null}
-
-      {/* قائمة ⋯ — أزرار الأفعال الثانوية حسب الحالة */}
-      <div className="sim-order-more" aria-label="إجراءات">
-        {more.map((a) => (
+        {/* «احجز توصيلاً» وحده ظاهر ثانويًا (الجزء 3-2). */}
+        {visible.map((a) => (
           <Button key={a.kind} variant="secondary" onPress={() => setOpen(a)}>
             {ACTION_WORDS[a.kind]}
           </Button>
         ))}
       </div>
 
-      {open ? <OrderActionSheet order={order} action={open} remainder={remainderLine?.remaining ?? Math.max(0, price - paid)} onDismiss={() => setOpen(null)} /> : null}
-    </Sheet>
+      {/* 11. شريط الإجراءات: أساسي واحد حسب الحالة (ت6). */}
+      {primary ? <ActionBar label={ACTION_WORDS[primary.kind]} onPress={() => setOpen(primary)} /> : null}
+
+      {/* قائمة ⋯ — زر نصي بعد صف العميل، يفتح ورقة الأفعال
+          الثانوية كاملة (الجزء 3-2: لا تكديس ظاهر). */}
+      {more.length ? (
+        <Button variant="text" onPress={() => setMenuOpen(true)} aria-label="إجراءات">
+          ⋯ إجراءات أخرى
+        </Button>
+      ) : null}
+
+      {menuOpen ? (
+        <Sheet label="إجراءات" onDismiss={() => setMenuOpen(false)} variant="form">
+          <div className="sim-sheet-rows">
+            {more.map((a) => (
+              <Button
+                key={a.kind}
+                variant="secondary"
+                onPress={() => {
+                  setMenuOpen(false);
+                  setOpen(a);
+                }}
+              >
+                {ACTION_WORDS[a.kind]}
+              </Button>
+            ))}
+          </div>
+        </Sheet>
+      ) : null}
+
+      {open ? (
+        <OrderActionSheet
+          order={order}
+          action={open}
+          remainder={remainderLine?.remaining ?? Math.max(0, price - paid)}
+          onDismiss={() => setOpen(null)}
+        />
+      ) : null}
+    </ObjectSheet>
   );
 }
 
-/** نوافذ الأفعال: P-68 دفعة مقدمة، وP-73/P-74 جاهزتان خارجيًا
- *  (تُفتحان من صفحة الطلب هنا عبر placement)، وP-77 لن يُحصَّل،
- *  وP-76 تصحيح السعر، وP-75 إلغاء التسليم، وP-63 تحصيل مقفول
- *  على متبقي الطلب. */
+/** نوافذ الأفعال: P-68 دفعة مقدمة، وP-63 تحصيل مقفول على متبقي
+ *  الطلب، وP-77 لن يُحصَّل، وP-76 تصحيح السعر، وP-75 إلغاء
+ *  التسليم؛ والإلغاء والمرتجع والتعديل والحجز تفتح أوراقها
+ *  (cancelSale: وreturnOrder: وeditOrder: وdriverPick:). */
 function OrderActionSheet({
   order,
   action,
@@ -245,7 +334,6 @@ function OrderActionSheet({
   };
 
   if (action.kind === 'prepay') {
-    // P-68 — دفعة مقدمة على طلب مجدول/متأخر.
     const amount = filsOf(amountText);
     const complete = Number.isFinite(amount) && amount > 0;
     return (
@@ -255,7 +343,11 @@ function OrderActionSheet({
           <FundPicker
             label="الصندوق"
             direction="in"
-            items={FUNDS.map((f) => ({ value: f.id, label: f.name, balance: fmt(fundBalance(state.movements, f.id)) }))}
+            items={FUNDS.map((f) => ({
+              value: f.id,
+              label: f.name,
+              balance: fmt(fundBalance(state.movements, f.id)),
+            }))}
             value={fund}
             onChange={(v) => setFund(v as FundId)}
           />
@@ -264,7 +356,10 @@ function OrderActionSheet({
           label="حفظ"
           disabled={!complete}
           onPress={() => {
-            dispatch({ type: 'movement/save', input: { type: 'in', op: 'prepayment', fund, amount, party: order.customer, note: 'دفعة مقدمة', linkedOrderId: order.id } });
+            dispatch({
+              type: 'movement/save',
+              input: { type: 'in', op: 'prepayment', fund, amount, party: order.customer, note: 'دفعة مقدمة', linkedOrderId: order.id },
+            });
             onDismiss();
           }}
         />
@@ -273,7 +368,6 @@ function OrderActionSheet({
   }
 
   if (action.kind === 'collect') {
-    // P-63 مقفولًا على متبقي الطلب (تحصيل أساسي بعد التسليم).
     const amount = filsOf(amountText);
     const complete = Number.isFinite(amount) && amount > 0 && amount <= remainder;
     return (
@@ -288,7 +382,11 @@ function OrderActionSheet({
           <FundPicker
             label="الصندوق"
             direction="in"
-            items={FUNDS.map((f) => ({ value: f.id, label: f.name, balance: fmt(fundBalance(state.movements, f.id)) }))}
+            items={FUNDS.map((f) => ({
+              value: f.id,
+              label: f.name,
+              balance: fmt(fundBalance(state.movements, f.id)),
+            }))}
             value={fund}
             onChange={(v) => setFund(v as FundId)}
           />
@@ -297,7 +395,10 @@ function OrderActionSheet({
           label="تحصيل"
           disabled={!complete}
           onPress={() => {
-            dispatch({ type: 'movement/save', input: { type: 'in', op: 'collect', fund, amount, party: order.customer, note: 'تحصيل', linkedOrderId: order.id } });
+            dispatch({
+              type: 'movement/save',
+              input: { type: 'in', op: 'collect', fund, amount, party: order.customer, note: 'تحصيل', linkedOrderId: order.id },
+            });
             onDismiss();
           }}
         />
@@ -306,16 +407,16 @@ function OrderActionSheet({
   }
 
   if (action.kind === 'writeoff') {
-    // P-77 — لن يُحصَّل: خصم المتبقي من الإيراد (Q17).
     return (
       <Sheet label="لن يُحصَّل" variant="form" onDismiss={onDismiss}>
-        <p className="sim-form-help">{`سيُخصم ${fmt(remainder)} د من إيراد الطلب.`}</p>
+        <ObjectRow label={`سيُخصم ${fmt(remainder)} د من إيراد الطلب`} leading={false} />
         <ActionBar
           label="تأكيد"
           onPress={() => {
-            if (remainderLineId(order.id, state)) {
-              dispatch({ type: 'debt/writeoff', debtId: remainderLineId(order.id, state)!, amount: remainder });
-            }
+            const line = state.debts.find(
+              (d) => d.linkedOrderId === order.id && d.kind === 'saleRemainder' && !d.settled,
+            );
+            if (line) dispatch({ type: 'debt/writeoff', debtId: line.id, amount: remainder });
             onDismiss();
           }}
         />
@@ -324,7 +425,6 @@ function OrderActionSheet({
   }
 
   if (action.kind === 'priceFix') {
-    // P-76 — تصحيح السعر.
     return (
       <Sheet label="تصحيح السعر" variant="form" onDismiss={onDismiss}>
         <AmountField label="السعر النهائي" value={amountText} onChange={setAmountText} />
@@ -341,10 +441,9 @@ function OrderActionSheet({
   }
 
   if (action.kind === 'undoDelivery') {
-    // P-75 — إلغاء التسليم: يعود «مجدولًا» ويُلغى الإيراد.
     return (
       <Sheet label="إلغاء التسليم" variant="form" onDismiss={onDismiss}>
-        <p className="sim-form-help">سيُلغى الإيراد ويعود الطلب «مجدولاً».</p>
+        <ObjectRow label="سيُلغى الإيراد ويعود الطلب «مجدولاً»" leading={false} />
         <ActionBar
           label="تأكيد"
           onPress={() => {
@@ -356,38 +455,36 @@ function OrderActionSheet({
     );
   }
 
-  if (action.kind === 'edit') {
-    // P-60 بوضع التعديل — تفتحه الصفحة الأم بمعرف الورقة.
-    openParentSheet(dispatch, `editOrder:${order.id}`);
-    onDismiss();
-    return null;
-  }
-
-  if (action.kind === 'trackerAdd') {
-    dispatch({ type: 'order/track', id: order.id });
-    onDismiss();
-    return null;
-  }
-  if (action.kind === 'trackerRemove') {
-    dispatch({ type: 'order/detrack', id: order.id });
+  if (action.kind === 'tracker') {
+    // متتبّع واحد حسب الحالة (الجزء 3-3): الحاضر يُحذف والملغى يُعاد.
+    if (order.status === 'cancelled') {
+      dispatch({ type: 'order/track', id: order.id });
+    } else {
+      dispatch({ type: 'order/detrack', id: order.id });
+    }
     onDismiss();
     return null;
   }
 
   if (action.kind === 'bookDelivery') {
-    // O-14: ورقة اختيار السائق (المفضلون ثم كل السائقين) —
-    // تنقل الاسم والعنوان فقط إلى O-05 (لا أي مبلغ — §0.6).
-    openParentSheet(dispatch, `driverPick:${order.id}`);
+    // O-14: ورقة اختيار السائق — الاسم والعنوان فقط بلا أي مبلغ.
+    dispatch({ type: 'ui/openSheet', id: `driverPick:${order.id}` });
+    onDismiss();
+    return null;
+  }
+
+  if (action.kind === 'edit') {
+    dispatch({ type: 'ui/openSheet', id: `editOrder:${order.id}` });
     onDismiss();
     return null;
   }
   if (action.kind === 'cancel') {
-    openParentSheet(dispatch, `cancelSale:${order.id}`);
+    dispatch({ type: 'ui/openSheet', id: `cancelSale:${order.id}` });
     onDismiss();
     return null;
   }
   if (action.kind === 'return') {
-    openParentSheet(dispatch, `returnOrder:${order.id}`);
+    dispatch({ type: 'ui/openSheet', id: `returnOrder:${order.id}` });
     onDismiss();
     return null;
   }
@@ -399,16 +496,7 @@ function OrderActionSheet({
   return null;
 }
 
-/** فتح ورقة الصفحة الأم (نمط المحاكاة القائم: ui/openSheet). */
-function openParentSheet(dispatch: ReturnType<typeof useSimDispatch>, id: string) {
-  dispatch({ type: 'ui/openSheet', id });
-}
-
-/** معرف خط المتبقي للطلب. */
-function remainderLineId(orderId: string, state: ReturnType<typeof useSim>): string | null {
-  const d = state.debts.find((x) => x.linkedOrderId === orderId && x.kind === 'saleRemainder' && !x.settled);
-  return d ? d.id : null;
-}
-
 /** نصوص الحالة للصفحة (تصدير للاختبارات والواجهات الأخرى). */
-export const ORDER_STATUS_WORDS = STATUS_WORDS;
+export const ORDER_STATUS_WORDS: Record<string, string> = Object.fromEntries(
+  Object.entries(STATUS_META).map(([k, v]) => [k, v.word]),
+);

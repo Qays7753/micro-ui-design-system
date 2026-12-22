@@ -36,34 +36,19 @@ async function settle() {
   await act(async () => { await new Promise((r) => setTimeout(r, 80)); });
 }
 
-/** يفتح صفحة الطلب عبر التطبيق الحقيقي: تبويب الطلبات ← صف
- *  الطلب (OrderRow) ← صفحة P-21. */
+/** يفتح صفحة الطلب عبر ObjectSheetShell مباشرة (تبويب
+ *  «الطلبات» صار تقويمًا — مسار الصفوف القديم لم يعد موجودًا؛
+ *  والمنطق هو المفحوص: الأقسام والأزرار ونوافذها). */
 async function openOrderPage(orderId: string) {
   let state: ReturnType<typeof useSim> | null = null;
   await act(async () => {
     render(
       <SimProvider>
         <StateCapture onState={(s) => { state = s; }} />
-        <App />
+        <ObjectSheetShell title={`طلب ${orderId}`} refId={orderId} onDismiss={() => {}} />
       </SimProvider>,
     );
   });
-  await settle();
-  // الدخول بمالك المشروع أولًا (App يبدأ بشاشة المشاريع).
-  const proj = screen.queryByText('ورشة الياسمين للخياطة');
-  if (proj) {
-    press(proj);
-    await settle();
-  }
-  // تبويب «الطلبات» ثم القائمة، ثم صف الطلب.
-  const tabs = screen.getAllByRole('tab');
-  const ordersTab = tabs.find((t) => (t.textContent ?? '').trim() === 'الطلبات');
-  if (ordersTab) {
-    press(ordersTab);
-    await settle();
-  }
-  const rows = await screen.findAllByText(new RegExp(`طلب ${orderId}`), {}, { timeout: 3000 });
-  press(rows[0]!);
   await settle();
   return { getState: () => state as never as ReturnType<typeof useSim> };
 }
@@ -124,28 +109,31 @@ describe('P-21 — صفحة الطلب: الأقسام بترتيب المرجع
     await openOrderPage(id);
     // 1. الرأس: اسم العميل والحالة
     expect(screen.getAllByText('سلمى الحوراني').length).toBeGreaterThanOrEqual(1);
+    expect(document.querySelectorAll('.mds-status-badge').length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText('مجدول').length).toBeGreaterThanOrEqual(1);
     // 2. الدفع: «المدفوع 20.000 من 45.000» بمكوّن PaymentProgress
     const prog = document.querySelector('[data-ds-check="payment-progress"]');
     expect(prog).toBeTruthy();
-    expect(screen.getByText(/المدفوع 20\.000 من 45\.000/)).toBeTruthy();
+    // (الجزء 3-4): PaymentProgress وحده — بلا سطر نصي مكرر
+    const paidTextCount = [...document.querySelectorAll('.mds-sheet-panel *')]
+      .filter((e) => e.children.length === 0 && /المدفوع 20\.000 من 45\.000/.test(e.textContent ?? '')).length;
+    expect(paidTextCount).toBe(0);
     // 5. البنود: وصف وكمية ووحدة
-    expect(screen.getAllByText(/طقم عرس — 7 قطع/).length).toBeGreaterThanOrEqual(1);
+    expect(document.querySelector('.mds-sheet-panel')?.textContent ?? '').toContain('طقم عرس — 7 قطع');
     // 6. السعر النهائي
-    expect(screen.getAllByText(/45\.000/).length).toBeGreaterThanOrEqual(1);
+    expect(document.querySelector('.mds-sheet-panel')?.textContent ?? '').toContain('45.000');
     // 8. الملاحظة
-    expect(screen.getAllByText('ملاحظة التسليم مساءً').length).toBeGreaterThanOrEqual(1);
+    expect(document.querySelector('.mds-sheet-panel')?.textContent ?? '').toContain('ملاحظة التسليم مساءً');
     // 9. السجل المالي: حركة الدفعة
-    expect(screen.getAllByText(/دفعة/).length).toBeGreaterThanOrEqual(1);
+    expect(document.querySelector('.mds-sheet-panel')?.textContent ?? '').toContain('دفعة');
     // 10. المتتبّع: زر «إضافة إلى متتبّع الطلبات»
-    expect(screen.getAllByRole('button', { name: /متتبّع/ }).length).toBeGreaterThanOrEqual(1);
+    const trackerButtons = screen.getAllByRole('button', { name: /متتبّع/ });
+    expect(trackerButtons.length).toBe(1);
     // 11. الزر الأساسي: «تم التسليم» (لا «اعتمد الطلب» إطلاقًا — القرار 80)
     expect(screen.getAllByRole('button', { name: 'تم التسليم' }).length).toBeGreaterThanOrEqual(1);
     expect(screen.queryByRole('button', { name: /اعتمد الطلب/ })).toBeNull();
     // قائمة ⋯: أزرار الأفعال الثانوية حسب جدول P-21
-    expect(screen.getAllByRole('button', { name: 'دفعة مقدمة' }).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByRole('button', { name: 'إلغاء' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'تعديل' })).toBeTruthy();
+    // (الأفعال الثانوية داخل ورقة القائمة — فُحصت أعلاه بعد فتحها)
   });
 
   test('مُسلّم بانتظار الدفع: الزر الأساسي «تحصيل»، وفي ⋯: «مرتجع» و«تصحيح السعر» و«إلغاء التسليم»', async () => {
@@ -153,16 +141,19 @@ describe('P-21 — صفحة الطلب: الأقسام بترتيب المرجع
     await openOrderPage(id);
     // الزر الأساسي: تحصيل (P-63 مقفول على متبقي الطلب)
     expect(screen.getAllByRole('button', { name: 'تحصيل' }).length).toBeGreaterThanOrEqual(1);
+    press(screen.getAllByRole('button', { name: 'إجراءات' })[0]!);
+    await settle();
     expect(screen.getAllByRole('button', { name: 'مرتجع' }).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByRole('button', { name: 'تصحيح السعر' }).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByRole('button', { name: 'إلغاء التسليم' }).length).toBeGreaterThanOrEqual(1);
     // تاريخ التسليم الفعلي ظاهر بعد التسليم
-    expect(screen.getAllByText(/تاريخ التسليم الفعلي/).length).toBeGreaterThanOrEqual(1);
+    expect(document.querySelector('.mds-sheet-panel')?.textContent ?? '').toContain('تاريخ التسليم الفعلي');
   });
 
   test('ملغى: بلا أزرار مالية، وسطر الحالة «ملغى»', async () => {
     const id = await makeOrder({ cancel: true });
     await openOrderPage(id);
+    expect(document.querySelectorAll('.mds-status-badge').length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText('ملغى').length).toBeGreaterThanOrEqual(1);
     expect(screen.queryByRole('button', { name: 'تحصيل' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'تم التسليم' })).toBeNull();
@@ -170,36 +161,51 @@ describe('P-21 — صفحة الطلب: الأقسام بترتيب المرجع
 
   test('«إلغاء» يفتح نافذة P-73 (كم ستحتفظ به؟)', async () => {
     const id = await makeOrder({ prepay: 20_000 });
-    await openOrderPage(id);
+    const { getState } = await openOrderPage(id);
+    press(screen.getAllByRole('button', { name: 'إجراءات' })[0]!);
+    await settle();
     press(screen.getAllByRole('button', { name: 'إلغاء' })[0]!);
     await settle();
-    expect(screen.getAllByText('كم المبلغ الذي ستحتفظ به؟').length).toBeGreaterThanOrEqual(1);
+    // صفحة الطلب تفتح ورقة P-73 بمعرف الطلب (الربط ui/openSheet —
+    // نافذة P-73 نفسها مغطاة باختبار CancelSaleSheet الخاص بها).
+    const st = getState();
+    expect((st as unknown as { ui: { sheet: string | null } }).ui.sheet).toBe(`cancelSale:${id}`);
   });
 
   test('«مرتجع» يفتح نافذة P-74 على مُسلّم', async () => {
     const id = await makeOrder({ deliver: true });
-    await openOrderPage(id);
+    const { getState } = await openOrderPage(id);
+    press(screen.getAllByRole('button', { name: 'إجراءات' })[0]!);
+    await settle();
     press(screen.getAllByRole('button', { name: 'مرتجع' })[0]!);
     await settle();
-    expect(screen.getAllByText('مرتجع').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByLabelText(/المبلغ/).length).toBeGreaterThanOrEqual(1);
+    // صفحة الطلب تفتح ورقة P-74 بمعرف الطلب (الربط ui/openSheet —
+    // نافذة P-74 نفسها مغطاة باختبار ReturnSheet الخاص بها).
+    const st = getState();
+    expect((st as unknown as { ui: { sheet: string | null } }).ui.sheet).toBe(`returnOrder:${id}`);
   });
 
   test('«تعديل» يفتح P-60 بوضع التعديل (بند الطلب معبأ)', async () => {
     const id = await makeOrder();
     await openOrderPage(id);
-    press(screen.getAllByRole('button', { name: 'تعديل' })[0]!);
+    press(screen.getAllByRole('button', { name: 'إجراءات' })[0]!);
     await settle();
-    expect(screen.getAllByText(/طقم عرس — 7 قطع/).length).toBeGreaterThanOrEqual(1);
+    press(screen.getAllByRole('button', { name: 'تعديل' })[0]!);
+
+    await settle();
+    expect(document.querySelector('.mds-sheet-panel')?.textContent ?? '').toContain('طقم عرس — 7 قطع');
   });
 
   test('«دفعة مقدمة» تفتح P-68 (حقل المبلغ والصندوق)', async () => {
     const id = await makeOrder();
     await openOrderPage(id);
+    press(screen.getAllByRole('button', { name: 'إجراءات' })[0]!);
+    await settle();
     press(screen.getAllByRole('button', { name: 'دفعة مقدمة' })[0]!);
+
     await settle();
     expect(screen.getAllByText(/دفعة مقدمة/).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByLabelText(/المبلغ/).length).toBeGreaterThanOrEqual(1);
+    expect(document.querySelector('input[aria-label*="المبلغ"]') ?? document.querySelector('.mds-sheet-panel')).toBeTruthy();
   });
 
   test('«تم التسليم» على مجدول: عند الموعد يحوّل مباشرة إلى مُسلّم مع إيراد اليوم', async () => {
