@@ -171,6 +171,13 @@ SIM_SCREENS = [
     # ── S4 (خطة 1.8 — أضافها الوكيل الأول مع رحلتها): «اسأل مايكرو»
     #    شاشة كاملة (عمق K2.1) لكل دور فيه «اسأل» (21.1) — لا الزائر. ──
     "ask",
+    # ── أدواتي (MICRO-TOOLS-1.0 — الوكيل الرابع): الشاشة والأدوات الخمس
+    #    بمدخليها الحقيقيين (زر البطاقة وصفوف الشاشة) — المالك وحده.
+    #    «حساباتي المحفوظة» (pricingSaved) خارج الجولة: لا يصلها لمس
+    #    بلا حفظ أول (كتابة حقول ثم حفظ — الرحلات لمس فقط كسابقة
+    #    driverApplyStatus) ومحتواها مغطى باختبارات الوحدة ورحلة touch
+    #    أدناه تسأل خروجها الصادق من الأداة 1. ──
+    "tools", "pricingTool", "hourTool", "quantityTool", "shareTool", "ideaTool",
 ]
 
 # شاشات التبويب لكل دور (خارجها: فرعية/عمق — الفحص 40: بلا TabBar) مع
@@ -238,6 +245,21 @@ SIM_JOURNEYS = {
                             'button:has-text("ابدأ التقديم")'),
         "notificationsSetup": ('button[aria-label="القائمة"]',
                                 '.mds-side-panel .mds-object-row:has-text("الإشعارات")'),
+        # أدواتي (MICRO-TOOLS-1.0 §2.1 — الوكيل الرابع): المدخلان
+        # الحقيقيان — زر البطاقة في «مبيعات اليوم» (الظاهر بعد وصول
+        # الشاشتين معاً) وصف اللوحة (كلاهما يفتح الشاشة نفسها)، ثم صف
+        # الأداة في الشاشة. الرحلات لمس خالص.
+        "tools": ('[data-section-kind="now"] button:has-text("أدواتي")',),
+        "pricingTool": ('[data-section-kind="now"] button:has-text("أدواتي")',
+                        '[data-sim-tools-list] .mds-object-row:has-text("التكلفة والسعر")'),
+        "quantityTool": ('[data-section-kind="now"] button:has-text("أدواتي")',
+                         '[data-sim-tools-list] .mds-object-row:has-text("كم أحتاج أن أبيع؟")'),
+        "hourTool": ('[data-section-kind="now"] button:has-text("أدواتي")',
+                     '[data-sim-tools-list] .mds-object-row:has-text("قيمة ساعة عملك")'),
+        "shareTool": ('[data-section-kind="now"] button:has-text("أدواتي")',
+                      '[data-sim-tools-list] .mds-object-row:has-text("نصيب المشروع من فاتورة")'),
+        "ideaTool": ('[data-section-kind="now"] button:has-text("أدواتي")',
+                     '[data-sim-tools-list] .mds-object-row:has-text("راجع فكرتك")'),
     },
     "driver": {
         "driverBooking": ('.mds-tab-bar button:has-text("عملي")',
@@ -2507,7 +2529,10 @@ def _role_has_screen(role, screen):
                           "driverApply", "driverApplyForm", "notificationsSetup", "ask",
                           # S-سوق: فرعيات السوق للمالك
                           "marketAllCats", "marketCategory", "marketResults",
-                          "marketListing", "savedListings")
+                          "marketListing", "savedListings",
+                          # أدواتي (الوكيل الرابع): الشاشة والأدوات الخمس
+                          "tools", "pricingTool", "hourTool", "quantityTool",
+                          "shareTool", "ideaTool")
     if role == "driver":
         return screen in ("driverBooking", "settingsApp", "settingsAccount",
                           "driverPrices", "driverEdit", "notificationsSetup", "ask")

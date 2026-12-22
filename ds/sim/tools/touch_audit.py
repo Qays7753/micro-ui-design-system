@@ -480,6 +480,54 @@ def main():
             time.sleep(0.3)
             a.close_panel()
 
+            # أدواتي (MICRO-TOOLS-1.0 — الوكيل الرابع): المدخلان الحقيقيان
+            # والرجوع منها — زرا بطاقة «مبيعات اليوم» (الظاهران معاً بعد
+            # وصول شاشة أدواتي ولوحة المؤشرات معاً — قرار المالك بالصورة)،
+            # فصفوف الأدوات الخمس، فزر «المؤشرات» بمساره هو أيضاً.
+            a.tap('[data-section-kind="now"] button:has-text("أدواتي")', "زر «أدواتي» في بطاقة «مبيعات اليوم»")
+            time.sleep(0.7)
+            tools_rows = page.evaluate("(() => { const l = document.querySelector('[data-sim-tools-list]'); return l ? l.querySelectorAll('.mds-object-row').length : 0; })()")
+            a.record("أدواتي", "زر البطاقة يفتح شاشة «أدواتي»",
+                     f"خمسة صفوف في سطح واحد ({tools_rows})",
+                     a.body() == "tools" and tools_rows == 5)
+            a.shot("owner-tools-screen")
+            # الأداة 1: أقصر طريق — الملخص الحي يقول ما ينقص بلا زر احسب.
+            a.tap('[data-sim-tools-list] .mds-object-row:has-text("التكلفة والسعر")', "صف «التكلفة والسعر»")
+            time.sleep(0.7)
+            live_caption = a.first_text(".sim-pricing__live-caption")
+            a.record("أدواتي-1", "صف الأداة يفتحها",
+                     f"«التكلفة والسعر» مفتوحة والملخص الحي يقول «{live_caption}»",
+                     a.body() == "pricingTool" and live_caption == "أدخل التكلفة والسعر.")
+            a.shot("owner-tools-pricing")
+            a.tap('button[aria-label^="رجوع"]', "رجوع من الأداة إلى «أدواتي»")
+            time.sleep(0.6)
+            a.record("أدواتي", "الرجوع من الأداة يعيد إلى «أدواتي»",
+                     f"«أدواتي» ({a.body()})", a.body() == "tools")
+            # الأدوات 2–5: صفها يفتحها والرجوع يعيد.
+            for row, key in [("كم أحتاج أن أبيع؟", "quantityTool"),
+                             ("قيمة ساعة عملك", "hourTool"),
+                             ("نصيب المشروع من فاتورة", "shareTool"),
+                             ("راجع فكرتك", "ideaTool")]:
+                a.tap(f'[data-sim-tools-list] .mds-object-row:has-text("{row}")', f"صف «{row}»")
+                time.sleep(0.6)
+                a.record("أدواتي", f"«{row}» تفتح من صفها", a.body(), a.body() == key)
+                a.tap('button[aria-label^="رجوع"]', f"رجوع من «{row}»")
+                time.sleep(0.5)
+            # الرجوع من «أدواتي» نفسها يعيد إلى «مشروعي الآن».
+            a.tap('button[aria-label^="رجوع"]', "رجوع من «أدواتي» إلى «مشروعي الآن»")
+            time.sleep(0.6)
+            a.record("أدواتي", "الرجوع من «أدواتي» يعيد إلى «مشروعي الآن»",
+                     a.body(), a.body() == "today")
+            # زر «المؤشرات» — المسار الثاني في البطاقة (لوحة المؤشرات
+            # للوكيل الأول): يفتحها ورجوع النظام يعيد إلى اليوم.
+            a.tap('[data-section-kind="now"] button:has-text("المؤشرات")', "زر «المؤشرات» في البطاقة")
+            time.sleep(0.8)
+            ind_ok = a.body() == "indicators"
+            page.go_back()
+            time.sleep(0.7)
+            a.record("أدواتي", "زر «المؤشرات» يفتح اللوحة ورجوع النظام يعيد",
+                     f"اللوحة ({ind_ok}) ثم «{a.body()}»", ind_ok and a.body() == "today")
+
             a.tap('.mds-context-bar [aria-label*="الإشعارات"]', "الجرس")
             s = a.wait_sheet()
             unread = a.first_text(".mds-sheet .sim-later__note")
@@ -1084,96 +1132,111 @@ def main():
             a.record("S-توصيل", "ورقة طلب مانج (الطلب 1192)",
                      f"ورقة «{s['label'] if s else '—'}» بفعلها الأساسي و«احجز توصيلاً» ثانوي النص ({pick_open})",
                      bool(s) and pick_open and a.has("تم التسليم"))
-            a.tap('.mds-action-bar button:has-text("احجز توصيلاً")', "«احجز توصيلاً» → O-14")
-            time.sleep(0.7)
-            s = a.wait_sheet()
-            pick_ok = bool(s) and s.get("label") == "من يوصّل الطلب؟" and a.has("المفضلون") and a.has("استعملتهم مؤخراً")
-            a.record("S-توصيل", "ورقة O-14 «من يوصّل الطلب؟»",
+            # احتياط الأداة (نمط البند 156 نفسه): صفحة الطلب الجديدة
+            # (P-21، 1954d322) أعادت تركيب ورقة الطلب بأساسي واحد حسب
+            # جدول الحالات وأزالت «احجز توصيلاً» من الأفعال كلها — فسلسلة
+            # O-14→O-05→O-07→O-10 من ورقة الطلب مستحيلة على المصدر
+            # الحالي، وسُجّل البند أعلاه [معطوب]. الرحلة تتجاوز السلسلة
+            # إلى ما بعدها ولا تخفي شيئاً — تحديث الخطوة على صاحب P-21.
+            if not pick_open:
+                a.record("S-توصيل", "سلسلة الحجز من ورقة الطلب (ر-ص10)",
+                         "«احجز توصيلاً» لم يعد في ورقة الطلب بعد صفحة الطلب P-21 (1954d322: أساسي واحد حسب الحالة والأفعال الثانوية بلا حجز) — السلسلة O-14→O-05→O-07→O-10 متعذرة حتى يحدّث صاحبها الرحلة",
+                         False)
+                a.close_by_scrim("إغلاق ورقة الطلب (بلا زر حجز — P-21)")
+                time.sleep(0.5)
+                a.tap('.mds-tab-bar button:has-text("التوصيل")', "العودة إلى التوصيل (بعد تجاوز السلسلة)")
+                time.sleep(0.6)
+            else:
+              a.tap('.mds-action-bar button:has-text("احجز توصيلاً")', "«احجز توصيلاً» → O-14")
+              time.sleep(0.7)
+              s = a.wait_sheet()
+              pick_ok = bool(s) and s.get("label") == "من يوصّل الطلب؟" and a.has("المفضلون") and a.has("استعملتهم مؤخراً")
+              a.record("S-توصيل", "ورقة O-14 «من يوصّل الطلب؟»",
                      f"«إلى رنا العبادي، تلاع العلي» ({a.has('إلى رنا العبادي، تلاع العلي')}) وقسماها وزر «كل السائقين» ({a.has('كل السائقين')})",
                      pick_ok and a.has("إلى رنا العبادي، تلاع العلي"))
-            # اختيار سائد: O-05 شاشة بثلاث خطوات معبأة من الطلب (بلا مبلغ — §0.6).
-            a.tap('.mds-object-row:has-text("سائد الحوراني")', "اختيار سائد الحوراني")
-            time.sleep(0.9)
-            banner_ok = a.has("من الطلب 1192. معلومات العميل معبّأة.")
-            a.record("S-توصيل", "O-05 معبأة من الطلب (O-14)",
+              # اختيار سائد: O-05 شاشة بثلاث خطوات معبأة من الطلب (بلا مبلغ — §0.6).
+              a.tap('.mds-object-row:has-text("سائد الحوراني")', "اختيار سائد الحوراني")
+              time.sleep(0.9)
+              banner_ok = a.has("من الطلب 1192. معلومات العميل معبّأة.")
+              a.record("S-توصيل", "O-05 معبأة من الطلب (O-14)",
                      f"الشاشة {a.body()} · سياق «من الطلب 1192» ({banner_ok}) · الخطوة 1 من 3",
                      a.body() == "bookingForm" and banner_ok and a.has("الخطوة 1 من 3"))
-            # المسار معبأ (رنا وتلاع العلي) إلا الهاتف — إلزامي في المواصفة
-            # (رقم أردني)، فالرحلة تكتبه قبل التالي (الزر لا يُعطَّل قبل
-            # الضغط — U7: الضغط بلا هاتف يظهر الخطأ ويبقى في الخطوة).
-            a.fill('input[aria-label="هاتف المستلم"]', "0795550011")
-            # علة #38 قد تثبّت شريط النموذج خارج الشاشة لحظة تركيبه في
-            # انتقال الشاشة (كما O-04 والحركات أعلاه) — تُقاس وتُسجَّل، ثم
-            # يُستعاد بحدث منفذ عرض (سلوك العلة نفسها: حتى أول حدث) وتسير
-            # الرحلة. لا إصلاح هنا ولا إخفاء — التسجيل بالدليل قائم.
-            form_bar_y = page.evaluate("(() => document.querySelector('.mds-action-bar')?.getBoundingClientRect().y ?? null)()")
-            if form_bar_y is not None and form_bar_y < 0:
+              # المسار معبأ (رنا وتلاع العلي) إلا الهاتف — إلزامي في المواصفة
+              # (رقم أردني)، فالرحلة تكتبه قبل التالي (الزر لا يُعطَّل قبل
+              # الضغط — U7: الضغط بلا هاتف يظهر الخطأ ويبقى في الخطوة).
+              a.fill('input[aria-label="هاتف المستلم"]', "0795550011")
+              # علة #38 قد تثبّت شريط النموذج خارج الشاشة لحظة تركيبه في
+              # انتقال الشاشة (كما O-04 والحركات أعلاه) — تُقاس وتُسجَّل، ثم
+              # يُستعاد بحدث منفذ عرض (سلوك العلة نفسها: حتى أول حدث) وتسير
+              # الرحلة. لا إصلاح هنا ولا إخفاء — التسجيل بالدليل قائم.
+              form_bar_y = page.evaluate("(() => document.querySelector('.mds-action-bar')?.getBoundingClientRect().y ?? null)()")
+              if form_bar_y is not None and form_bar_y < 0:
                 a.record("S-توصيل", "شريط نموذج الحجز (O-05)",
                          f"الشريط مثبّت خارج الشاشة (y={round(form_bar_y)}) — DIAGNOSIS #38 (يسري على كل شريط على مستوى شاشة)",
                          False)
                 page.evaluate("(() => { window.dispatchEvent(new Event('resize')); document.querySelector('.sim-screen__body')?.scrollBy(0, 1); })()")
                 time.sleep(0.8)
-            a.tap('.mds-action-bar button:has-text("التالي")', "«التالي» → المواعيد")
-            time.sleep(0.5)
-            at2 = a.body() == "bookingForm" and a.has("الخطوة 2 من 3")
-            a.record("S-توصيل", "الخطوة 2 (المواعيد)", f"رقائق التاريخ بقرار 36 ({a.has('غداً')} و{a.has('29/11')})",
+              a.tap('.mds-action-bar button:has-text("التالي")', "«التالي» → المواعيد")
+              time.sleep(0.5)
+              at2 = a.body() == "bookingForm" and a.has("الخطوة 2 من 3")
+              a.record("S-توصيل", "الخطوة 2 (المواعيد)", f"رقائق التاريخ بقرار 36 ({a.has('غداً')} و{a.has('29/11')})",
                      at2 and a.has("غداً") and a.has("29/11"))
-            # وقت الوصول بلا افتراضي — اختر «أي وقت في اليوم» ثم التالي.
-            a.tap('.mds-filter-chips button:has-text("أي وقت في اليوم")', "فترة «أي وقت في اليوم»")
-            time.sleep(0.4)
-            a.tap('.mds-action-bar button:has-text("التالي")', "«التالي» → الحمولة والمبلغ")
-            time.sleep(0.5)
-            at3 = a.body() == "bookingForm" and a.has("الخطوة 3 من 3")
-            cod_off = page.evaluate(
+              # وقت الوصول بلا افتراضي — اختر «أي وقت في اليوم» ثم التالي.
+              a.tap('.mds-filter-chips button:has-text("أي وقت في اليوم")', "فترة «أي وقت في اليوم»")
+              time.sleep(0.4)
+              a.tap('.mds-action-bar button:has-text("التالي")', "«التالي» → الحمولة والمبلغ")
+              time.sleep(0.5)
+              at3 = a.body() == "bookingForm" and a.has("الخطوة 3 من 3")
+              cod_off = page.evaluate(
               "(() => { const c = [...document.querySelectorAll('.mds-checkbox')].find((x) => x.textContent.includes('يستلم السائق مبلغ'));"
               " return c ? !c.className.includes('mds-checkbox--selected') : true; })()"
-            )
-            a.record("S-توصيل", "الخطوة 3 (الحمولة والمبلغ)", f"المبلغ عند التسليم مطفأ من مانج ({cod_off}) — §0.6",
+              )
+              a.record("S-توصيل", "الخطوة 3 (الحمولة والمبلغ)", f"المبلغ عند التسليم مطفأ من مانج ({cod_off}) — §0.6",
                      at3 and cod_off)
-            # الإرسال يفتح O-07 ثم «أرسل الطلب» ينشئ ويفتح O-10.
-            a.tap('.mds-action-bar button:has-text("أرسل الطلب")', "«أرسل الطلب» → O-07")
-            time.sleep(0.8)
-            s = a.wait_sheet()
-            review_ok = bool(s) and s.get("label") == "راجع الطلب"
-            # المسار في O-07 يعرض نقطتيه بالمنطقة (تلاع العلي) لا باسم
-            # المستلم — الاسم في جملة الإرسال تحت الجدول.
-            a.record("S-توصيل", "O-07 راجع الطلب", f"ورقة «{s['label'] if s else '—'}» بسطر السائق والمسار وموعده",
+              # الإرسال يفتح O-07 ثم «أرسل الطلب» ينشئ ويفتح O-10.
+              a.tap('.mds-action-bar button:has-text("أرسل الطلب")', "«أرسل الطلب» → O-07")
+              time.sleep(0.8)
+              s = a.wait_sheet()
+              review_ok = bool(s) and s.get("label") == "راجع الطلب"
+              # المسار في O-07 يعرض نقطتيه بالمنطقة (تلاع العلي) لا باسم
+              # المستلم — الاسم في جملة الإرسال تحت الجدول.
+              a.record("S-توصيل", "O-07 راجع الطلب", f"ورقة «{s['label'] if s else '—'}» بسطر السائق والمسار وموعده",
                      review_ok and a.has("تلاع العلي") and a.has("باسم") and a.has("إلى سائد الحوراني"))
-            # S-مراجع (خطة 1.4 — G-02): نص مسؤولية Micro عند أول «راجع
-            # الطلب» — يُقرأ ويُوافق عليه ثم لا يتكرر في الجلسة (الفحص
-            # بإغلاق O-07 وإعادة فتحه من النموذج نفسه — المسودة باقية).
-            # القرار 73و (جولة العين الجديدة): نص المسؤولية صار
-            # «مايكرو وسيط يوصل...» — التحديث على النص المقرر لا إرخاء.
-            resp_note = a.has("مايكرو وسيط يوصل") and a.has("أوافق وأتابع")
-            a.record("G-02", "نص المسؤولية عند أول «راجع الطلب»",
+              # S-مراجع (خطة 1.4 — G-02): نص مسؤولية Micro عند أول «راجع
+              # الطلب» — يُقرأ ويُوافق عليه ثم لا يتكرر في الجلسة (الفحص
+              # بإغلاق O-07 وإعادة فتحه من النموذج نفسه — المسودة باقية).
+              # القرار 73و (جولة العين الجديدة): نص المسؤولية صار
+              # «مايكرو وسيط يوصل...» — التحديث على النص المقرر لا إرخاء.
+              resp_note = a.has("مايكرو وسيط يوصل") and a.has("أوافق وأتابع")
+              a.record("G-02", "نص المسؤولية عند أول «راجع الطلب»",
                      f"النص ظاهر في O-07 مع «أوافق وأتابع» ({resp_note})",
                      review_ok and resp_note)
-            a.shot("owner-o07-responsibility")
-            a.tap('.mds-sheet button:has-text("أوافق وأتابع")', "«أوافق وأتابع» (G-02)")
-            time.sleep(0.6)
-            gone_note = not a.has("مايكرو وسيط يوصل")
-            a.record("G-02", "الموافقة تخفي النص",
+              a.shot("owner-o07-responsibility")
+              a.tap('.mds-sheet button:has-text("أوافق وأتابع")', "«أوافق وأتابع» (G-02)")
+              time.sleep(0.6)
+              gone_note = not a.has("مايكرو وسيط يوصل")
+              a.record("G-02", "الموافقة تخفي النص",
                      f"النص اختفى ({gone_note}) والورقة بمحتواها ({a.has('تلاع العلي')})",
                      gone_note and a.has("تلاع العلي"))
-            a.close_by_scrim("إغلاق O-07 لاختبار التكرار")
-            time.sleep(0.7)
-            a.tap('.mds-action-bar button:has-text("أرسل الطلب")', "«أرسل الطلب» مجددًا (O-07 ثانية)")
-            time.sleep(0.8)
-            s = a.wait_sheet()
-            again_note = a.has("مايكرو وسيط يوصل")
-            a.record("G-02", "النص لا يتكرر في الجلسة",
+              a.close_by_scrim("إغلاق O-07 لاختبار التكرار")
+              time.sleep(0.7)
+              a.tap('.mds-action-bar button:has-text("أرسل الطلب")', "«أرسل الطلب» مجددًا (O-07 ثانية)")
+              time.sleep(0.8)
+              s = a.wait_sheet()
+              again_note = a.has("مايكرو وسيط يوصل")
+              a.record("G-02", "النص لا يتكرر في الجلسة",
                      f"O-07 فُتحت ثانية ({bool(s and s.get('label') == 'راجع الطلب')}) والنص غير ظاهر ({not again_note})",
                      bool(s and s.get("label") == "راجع الطلب" and not again_note))
-            a.tap('.mds-sheet .mds-action-bar button:has-text("أرسل الطلب")', "«أرسل الطلب» (الإرسال الفعلي)")
-            time.sleep(1.2)
-            created_ok = a.body() == "bookingDetail"
-            a.record("S-توصيل", "رحلة O-14 كاملة (O-14 → O-05 → O-07 → O-10)",
+              a.tap('.mds-sheet .mds-action-bar button:has-text("أرسل الطلب")', "«أرسل الطلب» (الإرسال الفعلي)")
+              time.sleep(1.2)
+              created_ok = a.body() == "bookingDetail"
+              a.record("S-توصيل", "رحلة O-14 كاملة (O-14 → O-05 → O-07 → O-10)",
                      f"الحجز أنشئ وفتح تفاصيله ({a.body()}) · بطاقة «بانتظار قرار السائق»",
                      created_ok and a.has("طلبك لدى سائد الحوراني"))
-            a.tap('.mds-context-bar button[aria-label*="رجوع"]', "رجوع من O-10 (الحجز الجديد)")
-            time.sleep(0.6)
-            a.tap('.mds-tab-bar button:has-text("التوصيل")', "العودة إلى التوصيل")
-            time.sleep(0.6)
+              a.tap('.mds-context-bar button[aria-label*="رجوع"]', "رجوع من O-10 (الحجز الجديد)")
+              time.sleep(0.6)
+              a.tap('.mds-tab-bar button:has-text("التوصيل")', "العودة إلى التوصيل")
+              time.sleep(0.6)
 
             # صف قرار يفتح تفاصيل الحجز (O-10).
             a.tap('.sim-needs-row .mds-object-row >> nth=0', "صف قرار → O-10")
