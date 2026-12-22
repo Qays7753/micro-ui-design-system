@@ -4,14 +4,14 @@
  * والتاريخ في النهاية. الناقص شارة «ناقص» والمكتمل بلا شارة. لا حالة
  * فارغة: حذف آخر حساب يعيد إلى الأداة والمدخل يختفي. الفتح يعيد
  * المدخلات كاملة (معيار 33) — ومنها المكونات وطريقة التكلفة.
+ * قرارات المالك (البند 7): المبالغ هنا تخفى بخلفية الصفحة — الفئة
+ * القائمة قد تُفتح أمام الناس، فالمبالغ بعقد Money لا نصاً خاماً.
  */
 import { useEffect } from 'react';
-import { Button, KeyValueList, ObjectRow, Section, StatusBadge, Surface } from '@micro/ds';
+import { Button, KeyValueList, Money, ObjectRow, Section, StatusBadge, Surface } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
-import { ContextBarShell, moneyText } from '../parts';
+import { ContextBarShell } from '../parts';
 import { accountDisplayName, calculatePricing, unitCostOf } from '../../tools/pricing';
-
-const m = (fils: number) => moneyText(fils);
 
 export function PricingSavedScreen() {
   const state = useSim();
@@ -56,8 +56,8 @@ export function PricingSavedScreen() {
                   leading={false}
                   label={name}
                   caption={multi
-                    ? `البيع ${m(r.total ?? 0)} د · التكلفة ${m(r.totalCosts ?? 0)} د`
-                    : `السعر ${p0.price != null ? `${m(p0.price)} د` : '—'} · التكلفة ${u.unitCost != null ? `${m(u.unitCost)} د` : '—'}`}
+                    ? <>البيع <Money value={(r.total ?? 0) / 1000} /> · التكلفة <Money value={(r.totalCosts ?? 0) / 1000} /></>
+                    : <>السعر {p0.price != null ? <Money value={p0.price / 1000} /> : '—'} · التكلفة {u.unitCost != null ? <Money value={u.unitCost / 1000} /> : '—'}</>}
                   value={complete ? undefined : <StatusBadge tone="waiting" label="ناقص" />}
                   onPress={() => open(a.id)}
                   trailing={dateText}

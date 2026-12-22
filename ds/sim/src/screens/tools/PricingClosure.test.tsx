@@ -487,8 +487,10 @@ describe('أدواتي-1 — إقفال معايير القسم 7', () => {
     const box = document.querySelector('[data-sim-screen-body="pricingSaved"]')!.textContent ?? '';
     expect(box).toContain('صندوق هدايا');
     expect(box).toContain('نسخة من صندوق هدايا');
-    expect(box).toContain('التكلفة 9.000 د');
-    expect(box).toContain('التكلفة 5.000 د');
+    // المبالغ بعقد Money داخل الجملة (قرار 7: تخفى بخلفية الصفحة) —
+    // الرقم الظاهر في نص الصف، والكاملة للقارئ تحمله معه.
+    expect(box).toContain('التكلفة 9.000');
+    expect(box).toContain('التكلفة 5.000');
   }, 20000);
 
   test('35: فشل الحفظ ⇒ التوست النصي المحدد وكل المدخلات باقية والزر كما كان', async () => {
@@ -566,5 +568,54 @@ describe('أدواتي-1 — إقفال معايير القسم 7', () => {
     });
     expect(document.querySelector('[data-sim-screen-body="today"]')).toBeTruthy();
     delete (window.navigator as unknown as { standalone?: boolean }).standalone;
+  }, 20000);
+
+  test('قرار المالك (البند 7): مع إخفاء المبالغ — الأرقام ظاهرة داخل الأداة، ومخفية في «حساباتي المحفوظة»', async () => {
+    // الدخول من المدخل الحقيقي: لوحة الحساب → «أدواتي» → الأداة 1.
+    cleanup();
+    renderApp();
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 60));
+    });
+    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByRole('button', { name: 'القائمة' }));
+    await screen.findByText('مشاريعي');
+    // إخفاء المبالغ شغّال (المفتاح هو الصف نفسه).
+    await press(screen.getByText('إخفاء المبالغ'));
+    await press(document.querySelector('[data-sim-account-tools] .mds-object-row')!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 200));
+    });
+    await press(screen.getByText('التكلفة والسعر'));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 200));
+    });
+    expect(document.querySelector('[data-sim-screen-body="pricingTool"]')).toBeTruthy();
+    await typeAmount('تكلفة الوحدة', '7');
+    await typeAmount('سعر بيع الوحدة', '10');
+    // داخل الأداة: الرقم ظاهر دائماً — لا «••••» في أي مكان منها.
+    const tool = document.querySelector('[data-sim-screen-body="pricingTool"]')!;
+    expect(tool.textContent).toContain('3.000');
+    expect(tool.textContent).not.toContain('••••');
+    // الحفظ ثم «حساباتي المحفوظة»: المبالغ مخفية هناك (قد تُفتح أمام
+    // الناس). المدخل يظهر بعد «ابدأ من جديد» — المفتوح بعد الحفظ هو
+    // المحفوظ نفسه فيختفي مدخل القائمة (معيار 31).
+    await press(screen.getByRole('button', { name: 'احفظ الحساب' }));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 200));
+    });
+    await press(screen.getByText('ابدأ من جديد'));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 200));
+    });
+    await press(screen.getByText('حساباتي المحفوظة'));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 200));
+    });
+    const saved = document.querySelector('[data-sim-screen-body="pricingSaved"]')!;
+    expect(saved.textContent).toContain('••••');
+    // لا رقم حقيقي في DOM القائمة المخفية — ولا في نص قارئ الشاشة.
+    expect(saved.textContent).not.toContain('7.000');
+    expect(saved.textContent).not.toContain('10.000');
   }, 20000);
 });

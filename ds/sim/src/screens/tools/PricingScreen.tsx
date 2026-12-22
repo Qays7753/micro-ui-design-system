@@ -9,6 +9,7 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   ActionBar,
   AmountField,
+  AmountVisibilityProvider,
   Button,
   ChoiceGrid,
   ConfirmSheet,
@@ -206,6 +207,11 @@ export function PricingScreen() {
 
   return (
     <SimEdgeBack>
+    {/* قرارات المالك (البند 7): داخل الأداة الأرقام ظاهرة دائماً — حاسبة
+        نتيجتها «••••» لا فائدة منها، فالأداة تتجاوز إخفاء المبالغ
+        العام وتغلق السياق على الظهور. «حساباتي المحفوظة» شاشة أخرى
+        ولا تدخل هنا. */}
+    <AmountVisibilityProvider hidden={false}>
     <div className="sim-screen sim-screen--sub" data-sim-screen-body="pricingTool">
       <ContextBarShell
         backTo={
@@ -491,6 +497,7 @@ export function PricingScreen() {
         />
       ) : null}
     </div>
+    </AmountVisibilityProvider>
     </SimEdgeBack>
   );
 }
