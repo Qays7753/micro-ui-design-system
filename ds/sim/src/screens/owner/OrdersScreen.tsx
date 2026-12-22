@@ -536,7 +536,7 @@ export function OrdersScreen() {
             mode="canvas"
             leading={<PlusIcon size={20} />}
             aria-label={addOrderAria}
-            onPress={() => dispatch({ type: 'ui/openSheet', id: 'newOrder' })}
+            onPress={() => dispatch({ type: 'ui/openSheet', id: `newOrder:${selected}` })}
           >
             {addOrderLabel}
           </Button>
@@ -573,7 +573,7 @@ export function OrdersScreen() {
                 <IconButton
                   variant="secondary"
                   label={addOrderAria}
-                  onPress={() => dispatch({ type: 'ui/openSheet', id: 'newOrder' })}
+                  onPress={() => dispatch({ type: 'ui/openSheet', id: `newOrder:${selected}` })}
                 >
                   <PlusIcon size={20} />
                 </IconButton>

@@ -33,6 +33,11 @@ export const SCREEN_NAMES = {
   savedListings: 'المحفوظة',
   pricingTool: 'التكلفة والسعر',
   pricingSaved: 'حساباتي المحفوظة',
+  // لوحة المؤشرات (MICRO-DASHBOARD-1.0 §3) + شاشة «أدواتي» (MICRO-TOOLS-1.0
+  // §2.2 باسمه المعتمد «أدواتي» في كل مكان — قرارات أدواتي) — الشاشة
+  // نفسها تُبنى في الجزء 4 / عند صاحبها.
+  indicators: 'لوحة المؤشرات',
+  tools: 'أدواتي',
   bookingDetail: 'تفاصيل الحجز',
   bookingForm: 'احجز توصيلاً',
   balances: 'مبالغ لدى السائقين',
