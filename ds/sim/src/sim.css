@@ -153,52 +153,16 @@ body {
 
 /* ── «راجع فلوسك» (الجزء 3 — القرار 81ج) ───────────────────────────── */
 
-/* رأس الخطوة: التسمية والعدد وزر «ابدأ»/«تم» — منطقة لمس كاملة (48)
-   كصف قائمة، بلا ألوان تحذير ولا شارات (ق4: «ما زال قائماً» جواب مساوٍ
-   بالوزن، والانقطاع جملة محايدة وحيدة). */
-.sim-review-step__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--mds-space-12);
-  width: 100%;
-  min-height: var(--mds-size-touch-min);
-  border: none;
-  background: none;
-  padding: var(--mds-layout-row-padding-block) var(--mds-layout-row-padding-inline);
-  text-align: start;
-  cursor: pointer;
-  color: inherit;
+/* رؤوس الخطوط من المكتبة (ObjectRow بلا علامة + Button نصي sm «ابدأ»
+   يصير StatusBadge done «تمّ» — بلا زر خام وق4: بلا ألوان تحذير ولا
+   شارات على الأجوبة المتخطاة). المسافات من الرموز وحدها: */
+.sim-review-steps [data-review-step-cards] {
+  margin-top: var(--mds-space-12);
 }
 
-.sim-review-step__label {
-  font-family: var(--mds-type-body-strong-font);
-  font-size: var(--mds-type-body-strong-size);
-  line-height: var(--mds-type-body-strong-line);
-  font-weight: var(--mds-type-body-strong-weight);
-  color: var(--mds-color-text-primary);
-}
-
-.sim-review-step__count {
-  margin-inline-start: var(--mds-space-8);
-  font-family: var(--mds-type-caption-font);
-  font-size: var(--mds-type-caption-size);
-  color: var(--mds-color-text-secondary);
-}
-
-.sim-review-step__start {
-  color: var(--mds-color-action-default);
-  font-family: var(--mds-type-label-strong-font);
-  font-size: var(--mds-type-label-strong-size);
-}
-
-.sim-review-step__done {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--mds-space-4);
-  color: var(--mds-color-text-secondary);
-  font-family: var(--mds-type-label-strong-font);
-  font-size: var(--mds-type-label-strong-size);
+/* بطاقات المراجعة داخل سطح الخطوة: بين كل بطاقة والتي تليها 12. */
+.sim-review-steps .mds-review-card + .mds-review-card {
+  margin-top: var(--mds-space-12);
 }
 
 /* جمل الشاشة: caption فوق، جملة الانقطاع المحايدة، النتيجة، والختام. */
@@ -232,12 +196,6 @@ body {
   font-size: var(--mds-type-caption-size);
   line-height: var(--mds-type-caption-line);
   color: var(--mds-color-text-secondary);
-}
-
-/* بطاقات المراجعة داخل سطح الخطوة: بين كل بطاقة والخطوة 12. */
-.sim-review-steps .mds-review-card + .mds-review-card,
-.sim-review-steps .sim-review-step__head + .mds-review-card {
-  margin-top: var(--mds-space-12);
 }
 
 /* ── The tasks sheet (§5.4.2) ─────────────────────────────────────────── */

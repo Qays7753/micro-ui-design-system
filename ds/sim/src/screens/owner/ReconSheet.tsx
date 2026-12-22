@@ -37,7 +37,7 @@ import {
 } from '@micro/ds';
 import { FUNDS, SIM_TODAY, fundBalance } from '../../data';
 import type { FundId, Movement } from '../../data/types';
-import { moneyNode, moneyText } from '../parts';
+import { moneyNode, moneyText, projectView } from '../parts';
 import { useSim, useSimDispatch } from '../../state/store';
 import { computeDiffs, questionsFor, transferProposal, unknownOpening, unexplainedMovement } from '../../state/recon';
 import type { ReconQuestionKind } from '../../state/recon';
@@ -98,7 +98,11 @@ export function ReconSheet({ onDismiss }: { onDismiss: () => void }) {
   const [choice, setChoice] = useState<Record<string, 'match' | 'mismatch' | undefined>>({});
   const [counted, setCounted] = useState<Record<string, string>>({});
 
-  const funds = FUNDS.map((f) => f.id);
+  // الجزء 1 («راجع فلوسك»): نطاق المشروع الحالي وحده — «نفس النطاق
+  // للديون والحركات والصناديق»: الريف مشروع تبديل بنقده وحده وبلا
+  // ديون (projectView)، والياسمين بصناديقه الثلاثة وحركاته وديونه.
+  const view = projectView(state);
+  const funds = (state.project === 'reef' ? FUNDS.filter((f) => f.id === 'cash') : FUNDS).map((f) => f.id);
   /** الفروق الحيّة — المسجَّل من الحركات كل عرض (كل إجابة حركة تغيّره). */
   const liveCountings = funds.map((fund) => ({
     fund,
@@ -108,9 +112,9 @@ export function ReconSheet({ onDismiss }: { onDismiss: () => void }) {
         ? fieldToFils(counted[fund] ?? '')
         : null,
   }));
-  const diffs = computeDiffs(state.movements, liveCountings);
+  const diffs = computeDiffs(view.movements, liveCountings);
   const proposal = transferProposal(diffs);
-  const hasOpenPayables = state.debts.some((d) => d.side === 'againstYou' && !d.settled && d.remaining > 0);
+  const hasOpenPayables = view.debts.some((d) => d.side === 'againstYou' && !d.settled && d.remaining > 0);
 
   /** الخروج (لاحقاً/الحافة): الجولة لا تُحفظ، والإجابات المحفوظة تبقى (§7.2). */
   const leave = () => {
@@ -128,14 +132,14 @@ export function ReconSheet({ onDismiss }: { onDismiss: () => void }) {
     // الافتتاحي غير المعروف (§7.3): يُحسب عند «التالي» — ≥ 0: Q1 فورًا
     // (بتاريخ إنشاء الصندوق) ويصير الصندوق معروفًا؛ < 0: الفرق السالب
     // لأسئلة «أقل» ثم Q19 عند «إنهاء».
-    let movementsAfter = state.movements;
+    let movementsAfter = view.movements;
     if (unknownFund) {
       const c = countings.find((x) => x.fund === unknownFund);
       if (c && c.counted !== null) {
-        const r = unknownOpening(state.movements, unknownFund, c.counted, SIM_TODAY, nowTime());
+        const r = unknownOpening(view.movements, unknownFund, c.counted, SIM_TODAY, nowTime());
         if (r.opening) {
           dispatch({ type: 'recon/apply', opening: r.opening, unexplained: [], knownFund: unknownFund });
-          movementsAfter = [...state.movements, { ...r.opening, id: 'ق' } as Movement];
+          movementsAfter = [...view.movements, { ...r.opening, id: 'ق' } as Movement];
         } else if (r.remainingNegative === 0) {
           dispatch({ type: 'recon/apply', opening: null, unexplained: [], knownFund: unknownFund });
         } else {
@@ -276,9 +280,9 @@ export function ReconSheet({ onDismiss }: { onDismiss: () => void }) {
   }
 
   // ── P-50 — الأرصدة (الخطوة 1). ─────────────────────────────────────
-  const total = funds.reduce((s, f) => s + fundBalance(state.movements, f), 0);
+  const total = funds.reduce((s, f) => s + fundBalance(view.movements, f), 0);
   const breakdown = funds
-    .map((f) => `${FUNDS.find((x) => x.id === f)!.name} ${moneyText(fundBalance(state.movements, f))}`)
+    .map((f) => `${FUNDS.find((x) => x.id === f)!.name} ${moneyText(fundBalance(view.movements, f))}`)
     .join(' + ');
   const allAnswered = funds.every((fund) => {
     if (fund === unknownFund) {
@@ -307,7 +311,7 @@ export function ReconSheet({ onDismiss }: { onDismiss: () => void }) {
         )}
         {funds.map((fund) => {
           const name = FUNDS.find((f) => f.id === fund)!.name;
-          const recorded = fundBalance(state.movements, fund);
+          const recorded = fundBalance(view.movements, fund);
           const isUnknown = fund === unknownFund;
           return (
             <Surface key={fund}>
