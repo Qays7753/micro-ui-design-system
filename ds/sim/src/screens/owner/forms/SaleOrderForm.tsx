@@ -13,6 +13,7 @@
  * بحسب التاريخ). يحل محل NewOrderSheet.
  */
 import {
+  ActionBar,
   AmountField,
   Button,
   Checkbox,
@@ -21,6 +22,7 @@ import {
   FundPicker,
   SaveState,
   SegmentedControl,
+  Sheet,
   TextField,
 } from '@micro/ds';
 import { useMemo, useState } from 'react';
@@ -131,10 +133,12 @@ export function SaleOrderForm({
     const q = pickQuery.trim();
     const matches = knownDescs.filter((d) => d.includes(q));
     return (
-      <div className="sim-form-sheet" role="dialog" aria-label="اختيار بند">
-        <h2 className="mds-type-title-section sim-form-sheet__title">إضافة منتج</h2>
-        <div className="sim-sheet__body">
-          <TextField
+      <Sheet
+        label="إضافة منتج"
+        variant="form"
+        onDismiss={() => { setPicking(false); setPickQuery(''); }}
+      >
+        <TextField
             label="البحث"
             placeholder="اكتب اسم المنتج أو الوصف"
             value={pickQuery}
@@ -174,19 +178,19 @@ export function SaleOrderForm({
               {`${q} — وصف نصي`}
             </Button>
           ) : null}
-          <Button variant="text" onPress={() => { setPicking(false); setPickQuery(''); }}>رجوع</Button>
-        </div>
-      </div>
+      </Sheet>
     );
   }
 
   if (editingLine) {
     // ── P-62: تعديل البند — لهذا الطلب فقط (INV-7).
     return (
-      <div className="sim-form-sheet" role="dialog" aria-label="تعديل البند">
-        <h2 className="mds-type-title-section sim-form-sheet__title">تعديل البند</h2>
-        <div className="sim-sheet__body">
-          <p className="sim-form-help">التعديل لهذا الطلب فقط</p>
+      <Sheet
+        label="تعديل البند"
+        variant="form"
+        onDismiss={() => setEditingLine(null)}
+      >
+        <p className="sim-form-help">التعديل لهذا الطلب فقط</p>
           <TextField label="الوصف" value={editingLine.desc} onChange={(v) => setEditingLine({ ...editingLine, desc: v })} />
           <AmountField
             label="الكمية"
@@ -204,39 +208,34 @@ export function SaleOrderForm({
               if (Number.isFinite(p)) setEditingLine({ ...editingLine, unitPrice: p });
             }}
           />
-          {error ? <p className="sim-form-help sim-form-help--error">{error}</p> : null}
-          <div className="sim-form-sheet__actions">
-            <Button
-              variant="secondary"
-              onPress={() => {
-                // «حذف البند» N-15 — الحذف هنا في P-62 لا في الصف (قرار المالك).
-                setLines((ls) => ls.filter((l) => l.key !== editingLine.key));
-                setEditingLine(null);
-              }}
-            >
-              حذف البند
-            </Button>
-            <Button
-              variant="primary"
-              onPress={() => {
-                if (!(editingLine.qty > 0)) {
-                  setError('الكمية يجب أن تكون أكبر من صفر'); // E-QTY
-                  return;
-                }
-                if (!(editingLine.unitPrice > 0)) {
-                  setError('أدخل سعر البيع للوحدة'); // E-UNIT-PRICE-REQUIRED
-                  return;
-                }
-                setLines((ls) => ls.map((l) => (l.key === editingLine.key ? editingLine : l)));
-                setEditingLine(null);
-                setManualTotal(null); // السعر يُحسب من جديد
-              }}
-            >
-              حفظ
-            </Button>
-          </div>
-        </div>
-      </div>
+        {error ? <p className="sim-form-help sim-form-help--error">{error}</p> : null}
+        <Button
+          variant="text"
+          onPress={() => {
+            // «حذف البند» N-15 — الحذف هنا في P-62 لا في الصف (قرار المالك).
+            setLines((ls) => ls.filter((l) => l.key !== editingLine.key));
+            setEditingLine(null);
+          }}
+        >
+          حذف البند
+        </Button>
+        <ActionBar
+          label="حفظ"
+          onPress={() => {
+            if (!(editingLine.qty > 0)) {
+              setError('الكمية يجب أن تكون أكبر من صفر'); // E-QTY
+              return;
+            }
+            if (!(editingLine.unitPrice > 0)) {
+              setError('أدخل سعر البيع للوحدة'); // E-UNIT-PRICE-REQUIRED
+              return;
+            }
+            setLines((ls) => ls.map((l) => (l.key === editingLine.key ? editingLine : l)));
+            setEditingLine(null);
+            setManualTotal(null); // السعر يُحسب من جديد
+          }}
+        />
+      </Sheet>
     );
   }
 
@@ -286,10 +285,12 @@ export function SaleOrderForm({
   };
 
   return (
-    <div className="sim-form-sheet" role="dialog" aria-label="بيع أو طلب">
-      <h2 className="mds-type-title-section sim-form-sheet__title">بيع أو طلب</h2>
-      <div className="sim-sheet__body">
-        {/* 2. البنود */}
+    <Sheet
+      label="بيع أو طلب"
+      variant="form"
+      size="full"
+      onDismiss={onDone}
+    >        {/* 2. البنود */}
         <span className="mds-amount-field-label mds-type-label">البنود</span>
         {lines.length === 0 ? <p className="sim-form-help">أضف بنداً واحداً على الأقل.</p> : null}
         {lines.map((l) => (
@@ -314,14 +315,17 @@ export function SaleOrderForm({
           caption={expectedProfit !== null ? `الربح المتوقع ${fmt(expectedProfit)} د` : undefined}
         />
 
-        {/* 4. تاريخ التسليم المخطط */}
+        {/* 4. تاريخ التسليم المخطط — البند 171.3: سطر التسمية
+            الظاهر فوق الرقاقات (23.1 — label الخاصية اسم وصول فقط)،
+            و171.4: بلا min — المرجع يسمح بأي تاريخ من التقويم،
+            و«اليوم أو قبله» بيع مباشر. */}
+        <span className="mds-amount-field-label mds-type-label">تاريخ التسليم المخطط</span>
         <DateQuickChips
           label="تاريخ التسليم المخطط"
           items={[
             { value: isoToDisplay(SIM_TODAY), label: 'اليوم' },
             { value: isoToDisplay(nextDay(SIM_TODAY)), label: 'غداً' },
           ]}
-          min={isoToDisplay(SIM_TODAY)}
           value={isoToDisplay(dateIso)}
           onChange={(v) => {
             const iso = displayToIso(v);
@@ -395,18 +399,17 @@ export function SaleOrderForm({
         {error ? <p className="sim-form-help sim-form-help--error">{error}</p> : null}
         <SaveState saveState="draft" />
         {/* 8. شريط الحفظ حسب التاريخ */}
-        <div className="sim-form-sheet__actions">
-          <Button variant="secondary" onPress={onDone}>رجوع</Button>
-          {!isFuture && !editingDelivered ? (
-            <Button variant="primary" disabled={!complete} onPress={() => save(true)}>حفظ وتم التسليم</Button>
-          ) : (
-            <Button variant="primary" disabled={!complete} onPress={() => save(false)}>حفظ</Button>
-          )}
-          {isFuture && complete ? (
-            <Button variant="secondary" onPress={() => save(false)}>حفظ فقط</Button>
-          ) : null}
-        </div>
-      </div>
-    </div>
-  );
+        {/* «حفظ فقط» (a.save_only): للطلب المستقبلي — قبل شريط
+            الحفظ لأن ActionBar يحمل الزر الأساسي وحده (ت6). */}
+        {isFuture ? (
+          <Button variant="secondary" disabled={!complete} onPress={() => save(false)}>حفظ فقط</Button>
+        ) : null}
+        {/* شريط الحفظ حسب التاريخ — ActionBar مثبت أسفل الورقة (ت6). */}
+        <ActionBar
+          label={isFuture || editingDelivered ? 'حفظ' : 'حفظ وتم التسليم'}
+          disabled={!complete}
+          onPress={() => save(isFuture || editingDelivered ? false : true)}
+        />
+      </Sheet>
+    );
 }

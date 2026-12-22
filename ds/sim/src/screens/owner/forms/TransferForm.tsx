@@ -1,8 +1,11 @@
 /**
  * TransferForm.tsx — P-66 «تحويل» (ux-final P-66 وconcept §6): من وإلى
- * مع زر التبديل والرصيد تحت كل صندوق، والمبلغ، والتاريخ. لا مفتاح داخل
- * أو خارج (Q14: BOX[k1] −= a وBOX[k2] += a — لا أثر على الإجمالي ولا
- * على الربح). الافتراضي من النقد إلى الحساب.
+ * مع زر التبديل ورصيد كل صندوق تحت اختياره، والمبلغ، والتاريخ. لا مفتاح
+ * داخل أو خارج (Q14: BOX[k1] −= a وBOX[k2] += a — لا أثر على الإجمالي
+ * ولا على الربح). الافتراضي من نقد إلى حساب. فحص المنسق 0.19.0 البند 3:
+ * الأرصدة مع الصناديق نفسها («تحت كل صندوق رصيده الحالي» — FundPicker
+ * يعرض رصيد المختار) لا Well منفصل بعد المبلغ، ولا سطر اتجاه مكرر فوق
+ * المختارين؛ وزر الحفظ «حفظ» a.save في شريط إجراءات الورقة (§4.1-3).
  */
 import { useMemo, useState } from 'react';
 import {
@@ -10,10 +13,8 @@ import {
   DateLine,
   FundPicker,
   IconButton,
-  KeyValueList,
   SaveState,
   Sheet,
-  Well,
   TransferIcon,
   InlineBanner,
 } from '@micro/ds';
@@ -34,7 +35,8 @@ export function TransferForm({ onDismiss }: { onDismiss: () => void }) {
   const [day, setDay] = useState(SIM_TODAY);
   const amountFils = fieldToFils(amount);
 
-  const fundName = (id: FundId) => FUNDS.find((f) => f.id === id)!.name;
+  // الرصيد الحالي تحت كل صندوق (P-66-2): خيار كل مختار يحمل رصيد صندوقه
+  // من الحركات نفسها، فيُعرض في صف المختار لحظة اختياره.
   const fundOptions = FUNDS.map((f) => ({
     value: f.id,
     label: f.name,
@@ -49,44 +51,43 @@ export function TransferForm({ onDismiss }: { onDismiss: () => void }) {
   return (
     <Sheet label="تحويل" variant="form" onDismiss={onDismiss} onClosed={() => dispatch({ type: 'ui/land/activate' })}>
       <FormBody>
-        {/* N-20 — سطر الاتجاه: «من {from} إلى {to}». */}
-        <KeyValueList
-          items={[
-            { label: 'من', value: fundName(from) },
-            { label: 'إلى', value: fundName(to) },
-          ]}
-        />
-        {/* زر التبديل يقلب الاتجاه فورًا (P-66). */}
-        <IconButton label="تبديل الصندوقين" onPress={() => {
-          const f = from;
-          setFrom(to);
-          setTo(f);
-        }}>
+        {/* 2. الاتجاه: المختاران + أيقونة التبديل بينهما تقلب فورًا (P-66). */}
+        <FundPicker label="من" direction="transfer" items={fundOptions} value={from} onChange={(v) => setFrom(v as FundId)} />
+        <IconButton
+          label="تبديل الصندوقين"
+          onPress={() => {
+            const f = from;
+            setFrom(to);
+            setTo(f);
+          }}
+        >
           <TransferIcon size={24} />
         </IconButton>
-        <FundPicker label="من" direction="transfer" items={fundOptions} value={from} onChange={(v) => setFrom(v as FundId)} />
-        <FundPicker label="إلى" direction="transfer" items={fundOptions} value={to} state={from === to ? 'error' : 'idle'} onChange={(v) => setTo(v as FundId)} />
+        <FundPicker
+          label="إلى"
+          direction="transfer"
+          items={fundOptions}
+          value={to}
+          state={from === to ? 'error' : 'idle'}
+          onChange={(v) => setTo(v as FundId)}
+        />
         {from === to ? <p className="sim-form-help sim-form-help--error">{FORM_ERRORS['E-SAME-BOX']}</p> : null}
+        {/* 3. المبلغ. */}
         <AmountField
           label="المبلغ"
           value={amount}
           onChange={setAmount}
           state={amountFils <= 0 && amount.trim() !== '' ? 'error' : 'idle'}
         />
-        {/* الرصيد الحالي تحت كل صندوق (P-66-2). */}
-        <Well>
-          <KeyValueList
-            items={[
-              { label: `رصيد ${fundName(from)}`, value: moneyText(fundBalance(state.movements, from)) },
-              { label: `رصيد ${fundName(to)}`, value: moneyText(fundBalance(state.movements, to)) },
-            ]}
-          />
-        </Well>
+        {/* 4. التاريخ (الافتراضي اليوم). */}
         <DateLine value={day} today={SIM_TODAY} onChange={setDay} />
         {logicError && amountFils > 0 && from !== to ? <InlineBanner tone="problem" label={logicError} /> : null}
         <SaveState saveState="draft" />
+        {/* §4.1-3 (فحص المنسق البند 2): «حفظ» a.save في شريط الإجراءات —
+            مثبّت أسفل الورقة فوق لوحة المفاتيح، لا زر داخل الجسم. */}
         <SaveButton
-          label="تحويل"
+          label="حفظ"
+          bar
           disabled={!complete}
           save={() => {
             if (!complete) return;

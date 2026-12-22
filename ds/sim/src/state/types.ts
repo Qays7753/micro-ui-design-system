@@ -79,7 +79,10 @@ export type Screen =
   | 'quantityTool' // أدواتي-3: «كم أحتاج أن أبيع؟» (§4.2 — المالك)
   | 'shareTool' // أدواتي-4: «نصيب المشروع من فاتورة» (§4.3 — المالك)
   | 'ideaTool' // أدواتي-5: «راجع فكرتك» (§4.4 — المالك)
-  | 'indicators' // لوحة المؤشرات (MICRO-DASHBOARD-1.0 §3) — الوكيل الأول؛ الشاشة تُبنى في الجزء 4
+  | 'indicators' // لوحة المؤشرات (MICRO-DASHBOARD-1.0 §3) — الوكيل الأول
+  | 'incomeList' // قائمة الدخل (§4.2 — تتبع فترة اللوحة)
+  | 'financialPosition' // المركز المالي (§4.3)
+  | 'netWorthSources' // مصادر صافي القيمة (§4.4)
   | 'tools' // شاشة «أدواتي» (MICRO-TOOLS-1.0 §2.2) — مفتاح مؤقت حتى تسجيل صاحبها (الوكيل الثالث)؛ زر البطل مخفي قبلها
   | 'bookingDetail' // تفاصيل الحجز (O-10 — المالك)
   | 'bookingForm' // نموذج الحجز بخطواته (O-05 — المالك، عمق: L1.1/خطة 1.2)
@@ -393,6 +396,9 @@ export interface SimState {
   buyer: boolean;
   /** Amounts hidden (ر2.4) — persists across sections and reopens. */
   amountsHidden: boolean;
+  /** فترة لوحة المؤشرات المختارة (§3.1: محفوظة بين الزيارات عند المضيف
+   *  — معيار 8: بعد «سنة» وإغلاق التطبيق وفتحه تبقى «سنة»). */
+  dashboardPeriod: 'week' | 'month' | 'year' | 'sinceStart';
   movements: Movement[];
   debts: Debt[];
   orders: Order[];
@@ -507,6 +513,7 @@ export type SimAction =
   | { type: 'role/exit' }
   | { type: 'project/switch'; project: ProjectId }
   | { type: 'amountsHidden/set'; hidden: boolean }
+  | { type: 'dashboard/period'; period: 'week' | 'month' | 'year' | 'sinceStart' }
   | { type: 'movement/save'; input: MovementInput }
   /* ── نماذج العمليات (P-63/P-64/P-65/P-66 — الوكيل الثالث 0.18.0):
    *  المنطق النقي في ownerForms.ts والتنفيذ بأسطر قليلة في reducer.ts. ── */

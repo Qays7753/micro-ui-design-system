@@ -9,7 +9,7 @@
  * معبّى بـ|Δ| — وخيار «مستحق سابق» باقٍ في التحصيل (P-52: «فيه مستحق
  * سابق») وفي السداد («سداد التزام سابق»: Q3 ثم Q7).
  */
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AmountField,
   Button,
@@ -24,6 +24,7 @@ import {
 } from '@micro/ds';
 import { SIM_TODAY } from '../../../data/types';
 import type { FundId } from '../../../data/types';
+import { lastUsedFund } from '../../../data';
 import { moneyText } from '../../parts';
 import { useSim, useSimDispatch } from '../../../state/store';
 import { collectPay, openLinesFor } from '../../../state/ownerForms';
@@ -41,7 +42,9 @@ export function CollectPayForm({ onDismiss, recon }: { onDismiss: () => void; re
   const [party, setParty] = useState('');
   const [prior, setPrior] = useState(false);
   const [amount, setAmount] = useState(recon ? filsToField(recon.amount) : '');
-  const [fund, setFund] = useState<FundId | undefined>(recon ? recon.fund : undefined);
+  /** فحص المنسق البند 1 — الافتراضي «آخر صندوق استُخدم» (الكونسبت §6)،
+   *  وبالمطابقة صندوق الفرق مقفولًا. */
+  const [fund, setFund] = useState<FundId | undefined>(recon ? recon.fund : lastUsedFund(state.movements));
   const [day, setDay] = useState(SIM_TODAY);
   const [note, setNote] = useState('');
   const [overpay, setOverpay] = useState<number | null>(null);
@@ -66,6 +69,27 @@ export function CollectPayForm({ onDismiss, recon }: { onDismiss: () => void; re
   });
   const partyRemaining = openLinesFor(state.debts, party, openSide).reduce((s, d) => s + d.remaining, 0);
   const amountFils = fieldToFils(amount);
+
+  // جدول حقول P-63 — القيمة الافتراضية للمبلغ: «اسم إله خطوط: كامل
+  // المتبقي». تُطبّق ما دام المستخدم لم يكتب المبلغ بنفسه: اختيار اسم له
+  // خطوط مفتوحة (بنفس الاتجاه) يعبّئ كامل متبقيه، وتغيّر الاسم/الاتجاه
+  // أو «مستحق سابق» يعيد حساب الافتراضي (بلا خطوط أو سابق ← فارغ).
+  // المطابقة تعبّى |Δ| ولا تُمسّ.
+  const amountTouched = useRef(false);
+  useEffect(() => {
+    if (recon || amountTouched.current) return;
+    const rem = prior
+      ? 0
+      : openLinesFor(state.debts, party, direction === 'collect' ? 'forYou' : 'againstYou').reduce((s, d) => s + d.remaining, 0);
+    setAmount(rem > 0 ? filsToField(rem) : '');
+    // الاتجاه والاسم والسابق وحدها تعيد الافتراضي — كتابة المستخدم لا تُداس.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [party, direction, prior, recon]);
+
+  const onAmountChange = (v: string) => {
+    amountTouched.current = true;
+    setAmount(v);
+  };
 
   // تحقق حي بالدالة النقيّة نفسها: الحفظ معطّل حتى يكتمل النموذج، وخطأ
   // المنطق يظهر تحت حقله لحظة كتابته (لا فشل حفظ مفاجئ).
@@ -146,7 +170,7 @@ export function CollectPayForm({ onDismiss, recon }: { onDismiss: () => void; re
         <AmountField
           label="المبلغ"
           value={amount}
-          onChange={setAmount}
+          onChange={onAmountChange}
           caption={partyRemaining > 0 && !prior ? `المتبقي ${moneyText(partyRemaining)} د` : undefined}
           state={amountFils <= 0 && amount.trim() !== '' ? 'error' : 'idle'}
         />
@@ -163,8 +187,11 @@ export function CollectPayForm({ onDismiss, recon }: { onDismiss: () => void; re
           <InlineBanner tone="problem" label={logicError} />
         ) : null}
         <SaveState saveState="draft" />
+        {/* §4.1-3 (فحص المنسق البند 2): «حفظ» a.save في شريط الإجراءات —
+            مثبّت أسفل الورقة فوق لوحة المفاتيح، لا زر داخل الجسم. */}
         <SaveButton
-          label={direction === 'collect' ? 'تحصيل' : 'سداد'}
+          label="حفظ"
+          bar
           disabled={!complete}
           save={() => {
             if (!complete || !fund) return;

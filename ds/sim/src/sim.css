@@ -2752,27 +2752,64 @@ button.sim-later--tap {
   margin-top: var(--mds-space-4);
 }
 
-/* ── استضافة نموذج ملء الشاشة (P-60/P-61/P-62 — استضافة أدنى 0.18.0) ──
-   نموذج «بيع أو طلب» يركّبه SharedSheets بصفته div.sim-form-sheet بلا
-   ورقة المكتبة، فوصل بلا تموضع (static تحت المحتوى فلا يُرى أصلاً).
-   هذه الاستضافة الأدنى تجعله فوق كل شيء في طبقة الأوراق حتى يبنيه
-   صاحبه على ورقة المكتبة الحقيقية (3.5 Sheet size=full — DIAGNOSIS). */
-.sim-form-sheet {
-  position: fixed;
-  inset: 0;
-  z-index: var(--mds-layer-sheet, 40);
-  background: var(--mds-color-surface, #fff);
-  overflow-y: auto;
-  padding: var(--mds-space-4, 16px);
-  padding-top: max(var(--mds-space-4, 16px), env(safe-area-inset-top));
+
+/* ── لوحة المؤشرات (MICRO-DASHBOARD-1.0 §3/§4 — الوكيل الأول) ── */
+
+/* §4.3: سطر «حتى اليوم.» — caption بلون ثانوي، لا سطح له. */
+.sim-position-caption {
+  margin: 0;
+  color: var(--mds-color-text-secondary);
 }
 
-.sim-form-sheet__title {
-  margin: 0 0 var(--mds-space-4, 16px);
+/* §3.4: الأسطر الشرطية في سطح واحد — caption ثانوي وبينها 4. */
+.sim-indicator-lines {
+  display: grid;
+  gap: var(--mds-space-4);
 }
 
-.sim-form-sheet__actions {
+.sim-indicator-line {
   display: flex;
-  gap: var(--mds-space-2, 8px);
-  margin-top: var(--mds-space-4, 16px);
+  align-items: center;
+  gap: var(--mds-space-4);
+  margin: 0;
+  color: var(--mds-color-text-secondary);
+}
+
+/* «بيانات غير مكتملة» أولاً — لون الانتظار وساعته 14 (§3.4). */
+.sim-indicator-line--incomplete {
+  color: var(--mds-color-status-waiting-fg);
+}
+
+/* §3.3-6: سطر «من أصل … د مصاريف» فوق الشريط المقسوم بـ12. */
+.sim-expenses-total {
+  margin: 0 0 var(--mds-space-12);
+  color: var(--mds-color-text-secondary);
+}
+
+/* §3.7: فترة فارغة — Surface بجملة body ثانوية. */
+.sim-indicators-empty-period p {
+  margin: 0;
+  color: var(--mds-color-text-secondary);
+}
+
+/* §3.6: الفترة داخل الورقة تحت العنوان، والجملة تحتها مرة واحدة. */
+.sim-sheet-period {
+  margin: 0 0 var(--mds-space-8);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-sheet-note {
+  margin: 0 0 var(--mds-space-8);
+  color: var(--mds-color-text-secondary);
+}
+
+/* §3.4: المبلغ والفاصلة بعده وحدة لا تنكسر — فلا يبدأ سطر بـ«،» (C4). */
+.sim-amount-comma {
+  white-space: nowrap;
+  display: inline;
+}
+
+/* §4.5: أيقونة صف «لوحة المؤشرات» في «المالية» بلون ثانوي. */
+.sim-finance-indicators-icon {
+  color: var(--mds-color-text-secondary);
 }

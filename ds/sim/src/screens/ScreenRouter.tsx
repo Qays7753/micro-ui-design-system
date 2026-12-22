@@ -42,6 +42,8 @@ import { ListingEditorScreen } from './market/ListingEditorScreen';
 import { SupplierListingsScreen } from './market/SupplierListings';
 import { PricingScreen } from './tools/PricingScreen';
 import { PricingSavedScreen } from './tools/PricingSaved';
+import { IndicatorDashboardScreen } from './indicators/DashboardScreen';
+import { FinancialPositionScreen, IncomeListScreen, NetWorthSourcesScreen } from './indicators/IndicatorPages';
 import { HourScreen } from './tools/HourScreen';
 import { QuantityScreen } from './tools/QuantityScreen';
 import { ShareScreen } from './tools/ShareScreen';
@@ -114,6 +116,15 @@ export function ScreenRouter() {
     case 'savedListings':
       // S-سوق (M-11): المحفوظة.
       return <MarketSavedScreen />;
+    // لوحة المؤشرات (MICRO-DASHBOARD-1.0): اللوحة (§3) وصفحاتها الثلاث (§4).
+    case 'indicators':
+      return <IndicatorDashboardScreen />;
+    case 'incomeList':
+      return <IncomeListScreen />;
+    case 'financialPosition':
+      return <FinancialPositionScreen />;
+    case 'netWorthSources':
+      return <NetWorthSourcesScreen />;
     case 'marketAllCats':
       // S-سوق (M-02): كل الأقسام.
       return <MarketAllCategoriesScreen />;

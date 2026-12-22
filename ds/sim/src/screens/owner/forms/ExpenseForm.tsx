@@ -7,7 +7,7 @@
  * وضع المطابقة: مدفوع بالكامل من صندوق الفرق، والحقول 4 و5 و7 مخفية
  * (G-21)، والمبلغ معبّى بـ|Δ|.
  */
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AmountField,
   ChoiceGrid,
@@ -21,7 +21,8 @@ import {
 } from '@micro/ds';
 import { SIM_TODAY } from '../../../data/types';
 import { EXPENSE_CATEGORIES } from '../../../texts';
-import { useSimDispatch } from '../../../state/store';
+import { lastUsedFund } from '../../../data';
+import { useSim, useSimDispatch } from '../../../state/store';
 import { expense } from '../../../state/ownerForms';
 import type { ExpenseCategory } from '../../../data/types';
 import { fieldToFils, filsToField, FORM_ERRORS, FormBody, PaySourceChoice, ShowMore } from './shared';
@@ -32,12 +33,17 @@ type PayKind = 'full' | 'credit' | 'partial';
 
 export function ExpenseForm({ onDismiss, recon }: { onDismiss: () => void; recon: ReconMode | null }) {
   const dispatch = useSimDispatch();
+  const state = useSim();
   const [amount, setAmount] = useState(recon ? filsToField(recon.amount) : '');
   const [category, setCategory] = useState<string | null>(null);
   const [deliveryCost, setDeliveryCost] = useState('');
   const [payKind, setPayKind] = useState<PayKind>(recon ? 'full' : 'full');
   const [paidAmount, setPaidAmount] = useState('');
-  const [source, setSource] = useState<'cash' | 'account' | 'wallet' | 'personal' | undefined>(undefined);
+  /** فحص المنسق البند 1 — C-03 مصدر الدفع: الافتراضي «آخر صندوق استُخدم»
+   *  (الكونسبت §6). المطابقة تقفل على صندوق الفرق (لا يُرسم الاختيار). */
+  const [source, setSource] = useState<'cash' | 'account' | 'wallet' | 'personal' | undefined>(
+    recon ? undefined : lastUsedFund(state.movements),
+  );
   const [supplier, setSupplier] = useState('');
   const [day, setDay] = useState(SIM_TODAY);
   const [note, setNote] = useState('');
@@ -75,10 +81,18 @@ export function ExpenseForm({ onDismiss, recon }: { onDismiss: () => void; recon
     amountFils > 0 && category !== null && preview.ok && (!needsSource || source !== undefined);
   const logicError = preview.ok ? null : FORM_ERRORS[preview.error ?? 'E-AMOUNT'];
 
+  // P-64-1: «التركيز على المبلغ تلقائياً» — أول حقل يستقبله المستخدم لحظة
+  // فتح الورقة (بلا انتظار لمسة أولى).
+  const amountRef = useRef<HTMLInputElement | null>(null);
+  useEffect(() => {
+    amountRef.current?.focus();
+  }, []);
+
   return (
     <Sheet label="مصروف أو شراء" variant="form" onDismiss={onDismiss} onClosed={() => dispatch({ type: 'ui/land/activate' })}>
       <FormBody>
         <AmountField
+          ref={amountRef}
           label="المبلغ"
           value={amount}
           onChange={setAmount}
@@ -133,8 +147,11 @@ export function ExpenseForm({ onDismiss, recon }: { onDismiss: () => void; recon
         </ShowMore>
         {logicError && (amountFils > 0 || supplier.trim() !== '') ? <InlineBanner tone="problem" label={logicError} /> : null}
         <SaveState saveState="draft" />
+        {/* §4.1-3 (فحص المنسق البند 2): «حفظ» a.save في شريط الإجراءات —
+            مثبّت أسفل الورقة فوق لوحة المفاتيح، لا زر داخل الجسم. */}
         <SaveButton
           label="حفظ"
+          bar
           disabled={!complete}
           save={() => {
             if (!complete) return;

@@ -246,6 +246,44 @@ export const SCREEN_SPECS: readonly ScreenSpec[] = [
       { component: 'GoogleSignInSlot', roles: ['guest'], note: 'مكان «دخول تجريبي» (الزر ثانوي، ليس شكل Google)' },
     ],
   },
+  {
+    key: 'indicators',
+    name: 'لوحة المؤشرات',
+    roles: ['owner'],
+    pattern: 'فترة فوق البطل ثم الأسطر الشرطية ثم من أين تأتي مبيعاتك وأين يذهب مالك والأعلى ربحاً وأعمدة الربح ووضعك الآن',
+    parts: [
+      { component: 'ContextBar (sub)', note: '«لوحة المؤشرات» — بلا بحث ولا more' },
+      { component: 'SegmentedControl', note: 'أسبوع/شهر/سنة/منذ البداية — الاختيار محفوظ' },
+      { component: 'HeroSurface', note: '«صافي ربحك» بجملة النسبة — استثناء مكتوب من L1/45' },
+      { component: 'Surface (أسطر شرطية)', note: '§3.4 بشرطها' },
+      { component: 'ChartRanked', note: 'من أين تأتي مبيعاتك — أول ثلاثة' },
+      { component: 'ChartStacked', note: 'أين يذهب مالك — قرار المالك: شريط مقسوم' },
+      { component: 'ObjectRow', note: 'سحوباتك الشخصية خارج سطح المصاريف' },
+      { component: 'InsightCard', note: 'الأعلى ربحاً وصافي قيمة المشروع' },
+      { component: 'ChartBars', note: 'أعمدة الربح حسب الفترة' },
+    ],
+  },
+  {
+    key: 'incomeList',
+    name: 'قائمة الدخل',
+    roles: ['owner'],
+    pattern: 'Statement بأرقام الفترة المختارة في اللوحة',
+    parts: [{ component: 'Statement', note: 'المبيعات والمرتجعات وصافي المبيعات والمصاريف بتصنيفاتها وصافي الربح' }],
+  },
+  {
+    key: 'financialPosition',
+    name: 'المركز المالي',
+    roles: ['owner'],
+    pattern: 'حتى اليوم ثم ما لديك وما عليك وصافي القيمة',
+    parts: [{ component: 'Statement', note: 'ثلاثة أسطح + صف مصادر صافي القيمة' }],
+  },
+  {
+    key: 'netWorthSources',
+    name: 'مصادر صافي القيمة',
+    roles: ['owner'],
+    pattern: 'سطح واحد: الافتتاحي والإيداعات والسحوبات وصافي الربح والفرق غير المفسَّر',
+    parts: [{ component: 'Statement', note: 'الرقم الأخير = المركز المالي دائماً' }],
+  },
 ];
 
 /** The screens of one role in tab/visit order. */

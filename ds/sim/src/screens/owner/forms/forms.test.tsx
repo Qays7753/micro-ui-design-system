@@ -3,6 +3,8 @@
  * P-66): كل زر سريع يفتح نموذجه بالاسم الكامل (لا ورقة الحركة العامة)،
  * و«حوّل» يفتح نموذج التحويل، وورقة الحركة تبقى للـ«بيع أو طلب» وحده،
  * وسؤال المطابقة يفتح النموذج بوضع المطابقة (المبلغ معبّى بـ|Δ|).
+ * فحص المنسق 0.19.0: آخر صندوق مستخدم افتراضيًا، والمبلغ يُعبّى بكامل
+ * المتبقي لاسم له خطوط، والحفظ في شريط إجراءات الورقة (§4.1-3).
  */
 import { describe, expect, it } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
@@ -63,10 +65,13 @@ describe('نماذج العمليات (P-63/P-64/P-65/P-66) — السلك من 
   it('«إيداع أو سحب» يفتح نموذج P-65 بمفتاح اتجاهه ومصدره', async () => {
     await openByQuickAction('إيداع وسحب'); // البلاطة: إيداع وسحب
     await waitFor(() => expect(document.querySelector('.mds-sheet-title')?.textContent).toBe('إيداع أو سحب شخصي'));
-    // «إيداع» يظهر في مفتاح الاتجاه وفي زر الحفظ معًا — تعدد مقصود.
+    // «إيداع» و«سحب» في مفتاح الاتجاه؛ وزر الحفظ «حفظ» في شريط الإجراءات.
     expect(screen.getAllByText('إيداع').length).toBeGreaterThan(0);
     expect(screen.getAllByText('سحب').length).toBeGreaterThan(0);
     expect(screen.getByText('من مالي الشخصي')).toBeTruthy();
+    // فحص المنسق البند 2: الحفظ في شريط إجراءات الورقة (§4.1-3).
+    expect(document.querySelector('.mds-sheet .mds-action-bar')).not.toBeNull();
+    expect(document.querySelector('.mds-action-bar button')?.textContent).toBe('حفظ');
   });
 
   it('«بيع» يفتح نموذج P-60 «بيع أو طلب» (وصل من الوكيل الثاني)', async () => {
@@ -102,5 +107,87 @@ describe('فكّ معرّف ورقة النموذج بوضع المطابقة (r
     const borrow = parseFormSheetId('form:owner:recon:deposit-borrowed:account:7000');
     expect(borrow).toMatchObject({ name: 'owner', recon: { lock: 'deposit-borrowed', fund: 'account', amount: 7000 } });
     expect(parseFormSheetId('form:expense')?.recon).toBeNull();
+  });
+});
+
+describe('فحص المنسق 0.19.0 — النماذج الأربعة (الافتراضيات وشريط الحفظ)', () => {
+  /** الجزء المضغوط من مجموعة «الصندوق»: زرها المضغوط اسمه صندوقه. */
+  function pressedFundIn(groupLabel: string): string | null {
+    const group = document.querySelector(`[role="group"][aria-label="${groupLabel}"]`);
+    return group?.querySelector<HTMLButtonElement>('button[aria-pressed="true"]')?.textContent ?? null;
+  }
+
+  it('البند 1: «تحصيل أو سداد» يفتح و«الحساب» مختار — آخر صندوق استُخدم (ح20 من الحساب)', async () => {
+    await openByQuickAction('تحصيل');
+    await waitFor(() => expect(document.querySelector('.mds-sheet-title')?.textContent).toBe('تحصيل أو سداد'));
+    expect(pressedFundIn('الصندوق')).toBe('الحساب');
+  });
+
+  it('البند 1: «إيداع أو سحب شخصي» يفتح و«الحساب» مختار — آخر صندوق استُخدم', async () => {
+    await openByQuickAction('إيداع وسحب');
+    await waitFor(() => expect(document.querySelector('.mds-sheet-title')?.textContent).toBe('إيداع أو سحب شخصي'));
+    expect(pressedFundIn('الصندوق')).toBe('الحساب');
+  });
+
+  it('جدول حقول P-63: اسم له خطوط مفتوحة ← المبلغ يُعبّى بكامل المتبقي (سلمى الحوراني 45.000 د)', async () => {
+    await openByQuickAction('تحصيل');
+    await waitFor(() => expect(document.querySelector('.mds-sheet-title')?.textContent).toBe('تحصيل أو سداد'));
+    const input = document.querySelector<HTMLInputElement>('.mds-name-field input');
+    expect(input).not.toBeNull();
+    fireEvent.change(input!, { target: { value: 'سلمى الحوراني' } });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 60));
+    });
+    // د1: متبقي 45000 فلس = 45 د — كامل المتبقي معبّى (عرض الحقل بثلاث
+    // خانات: 45.000) قابلًا للتعديل.
+    const amount = screen.getByLabelText('المبلغ') as HTMLInputElement;
+    expect(amount.value).toBe('45.000');
+    // وكتابة المستخدم تُحترم: تعديل المبلغ لا يُداس بتغيير الاسم بعده.
+    fireEvent.change(amount, { target: { value: '20' } });
+    fireEvent.change(input!, { target: { value: 'أبو محمد (بقالة النور)' } });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 60));
+    });
+    expect((screen.getByLabelText('المبلغ') as HTMLInputElement).value).toBe('20.000');
+  });
+
+  it('البند 2: «مصروف أو شراء» زره «حفظ» داخل شريط إجراءات الورقة ومصدر الدفع «الحساب» افتراضيًا', async () => {
+    await openByQuickAction('مصروف');
+    await waitFor(() => expect(document.querySelector('.mds-sheet-title')?.textContent).toBe('مصروف أو شراء'));
+    const bar = document.querySelector('.mds-sheet .mds-action-bar');
+    expect(bar).not.toBeNull();
+    expect(bar?.querySelector('button')?.textContent).toBe('حفظ');
+    // مصدر الدفع C-03: «الحساب» مختار (آخر صندوق) — يظهر مع «مدفوع بالكامل».
+    expect(pressedFundIn('مصدر الدفع')).toBe('الحساب');
+  });
+
+  it('P-66 «تحويل»: مختاران برصيد كل صندوق، وزر «حفظ» في الشريط، والتبديل يقلب الصندوقين', async () => {
+    await enterOwner();
+    await press(screen.getAllByText('المالية')[0]!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 350));
+    });
+    await press(screen.getAllByText('حوّل')[0]!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 400));
+    });
+    await waitFor(() => expect(document.querySelector('.mds-sheet-title')?.textContent).toBe('تحويل'));
+    // مختاران (من/إلى): كل صندوق رقاقة برصيده تحتها («تحت كل صندوق رصيده
+    // الحالي») — لا سطر اتجاه مكرر ولا Well أرصدة منفصل بعد المبلغ.
+    const pickers = document.querySelectorAll('.mds-fund-picker');
+    expect(pickers.length).toBeGreaterThanOrEqual(2);
+    const selectedIn = (root: Element | null | undefined) =>
+      root?.querySelector('[role="radio"][aria-checked="true"]')?.textContent ?? '';
+    // الافتراضي: من درج الكاش (رصيده 271.250) إلى الحساب (رصيده 327.250).
+    expect(selectedIn(pickers[0])).toContain('درج الكاش');
+    expect(selectedIn(pickers[0])).toMatch(/271/);
+    expect(selectedIn(pickers[1])).toContain('الحساب');
+    expect(selectedIn(pickers[1])).toMatch(/327/);
+    expect(document.querySelector('.mds-sheet .mds-action-bar button')?.textContent).toBe('حفظ');
+    // زر التبديل يقلب الصندوقين فورًا (زر المكتبة يعمل باللمس لا click).
+    await press(screen.getByRole('button', { name: 'تبديل الصندوقين' }));
+    const flipped = document.querySelectorAll('.mds-fund-picker');
+    expect(selectedIn(flipped[0])).toContain('الحساب');
+    expect(selectedIn(flipped[1])).toContain('درج الكاش');
   });
 });
