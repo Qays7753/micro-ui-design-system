@@ -25,13 +25,13 @@ import {
   ConfirmSheet,
   Disclosure,
   EmptyState,
-  EntityMark,
   IconButton,
   Money,
   ObjectRow,
   PlusIcon,
   Section,
   Sheet,
+  Surface,
   TextField,
   TrashIcon,
 } from '@micro/ds';
@@ -41,21 +41,18 @@ import type { Product, ProductComponent } from '../../../data/products';
 import { ContextBarShell } from '../../parts';
 import { SaveButton } from '../../../motion/saveButton';
 
-/** نص السطر الثاني للصف (§4.10): «سعر البيع للوحدة <Money> · تكلفة
- *  الوحدة <Money أو غير معروفة>». */
+/** نص السطر الثاني للصف: «التكلفة {المبلغ}» أو «التكلفة غير معروفة» —
+ *  قصير فلا يلتف؛ سعر البيع نفسه في جهة القيمة (هو أهم رقم). */
 function ProductRowCaption({ p }: { p: Product }) {
   const cost = productUnitCost(p);
-  return (
-    <>
-      سعر البيع للوحدة <Money value={p.unitPrice / 1000} /> · تكلفة الوحدة{' '}
-      {cost === null ? 'غير معروفة' : <Money value={cost / 1000} />}
-    </>
-  );
+  return <>التكلفة {cost === null ? 'غير معروفة' : <Money value={cost / 1000} />}</>;
 }
 
-/** سطر الصف: الاسم، والوحدة بعده إن وُجدت. */
+/** سطر الصف: الاسم، والوحدة بعده إن وُجدت ولم تكرر ما في الاسم
+ *  («طقم عرس · طقم» — الوحدة داخل الاسم فلا تُكتب مرتين). */
 function rowLabel(p: Product): string {
-  return p.unit ? `${p.name} · ${p.unit}` : p.name;
+  if (!p.unit || p.name.includes(p.unit)) return p.name;
+  return `${p.name} · ${p.unit}`;
 }
 
 /** المعرّف التالي للمنتج الجديد (م5، م6…). */
@@ -100,19 +97,20 @@ export function ProductsScreen() {
             />
           </div>
         ) : (
-          <Section label="منتجاتي">
+          <Surface>
             {active.map((p) => (
               <ObjectRow
                 key={p.id}
-                leading={<EntityMark value={p.name} />}
+                leading={p.name}
                 label={rowLabel(p)}
                 caption={<ProductRowCaption p={p} />}
+                value={<Money value={p.unitPrice / 1000} />}
                 onPress={() => setEditing(p)}
               />
             ))}
-          </Section>
+          </Surface>
         )}
-        {/* المؤرشفة — قسم مطوي في الآخر، صفوفها نفسها مع «مؤرشفة». */}
+        {/* المؤرشفة — قسم مطوي في الآخر، صفوفه في سطح واحد كالقائمة. */}
         {archived.length > 0 ? (
           <Disclosure
             label="المنتجات المؤرشفة"
@@ -120,19 +118,22 @@ export function ProductsScreen() {
             selected={archivedOpen}
             onChange={setArchivedOpen}
           >
-            {archived.map((p) => (
-              <ObjectRow
-                key={p.id}
-                leading={<EntityMark value={p.name} />}
-                label={rowLabel(p)}
-                caption={
-                  <>
-                    <ProductRowCaption p={p} /> · مؤرشفة
-                  </>
-                }
-                onPress={() => setEditing(p)}
-              />
-            ))}
+            <Surface>
+              {archived.map((p) => (
+                <ObjectRow
+                  key={p.id}
+                  leading={p.name}
+                  label={rowLabel(p)}
+                  caption={
+                    <>
+                      <ProductRowCaption p={p} /> · مؤرشفة
+                    </>
+                  }
+                  value={<Money value={p.unitPrice / 1000} />}
+                  onPress={() => setEditing(p)}
+                />
+              ))}
+            </Surface>
           </Disclosure>
         ) : null}
         {/* قرار المالك: زر «احسب التكلفة والسعر» آخر القائمة يفتح الأداة 1 —

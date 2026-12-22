@@ -26,6 +26,7 @@ import {
   useAmountVisibility,
 } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
+import { absenceDaysOf, isAbsence, weeklyReminderDue } from '../../state/review';
 import {
   ContextBarShell,
   QuoteExpiry,
@@ -157,6 +158,17 @@ export function TodayScreen() {
 
   // و-1/أ14: بطاقة الموقف (الرصيد السالب) هي سطح التركيز حين تُرى —
   // وإلا فأول قسمَي المتأخرة يأخذه (سطح تركيز واحد في الشاشة، ف-ل2).
+  /* الجزء 3 (راجع فلوسك): بطاقة العودة بعد 14 يوماً بلا تسجيل (R-6)
+     أعلى «مشروعي الآن» — وعندها يختفي التذكير الأسبوعي، ولا شيء يُفتح
+     تلقائياً. وتبقى حتى إكمال المراجعة (عدّ مكتمل اليوم). */
+  const absenceDays = absenceDaysOf(state);
+  const returnCard = isAbsence(absenceDays) && state.reviews.lastDone !== SIM_TODAY;
+  const weeklyReminder = !returnCard && weeklyReminderDue(state);
+  // الجزء 1 («نفس النطاق للحركات والصناديق»): رصيد المشروع الحالي وحده —
+  // الريف بنقده وحده (projectView)، والياسمين بصناديقه الثلاثة.
+  const reminderFunds = state.project === 'reef' ? FUNDS.filter((f) => f.id === 'cash') : FUNDS;
+  const reconTotal = totalBalance(view.movements);
+  const reconBreakdown = reminderFunds.map((f) => `${f.name} ${moneyText(fundBalance(view.movements, f.id))}`).join(' + ');
   const situation = view.movements.some((m) => m.saved)
     && FUNDS.some((f) => fundBalance(view.movements, f.id) < 0);
   const focusFirstOverdue = !situation;
@@ -190,6 +202,38 @@ export function TodayScreen() {
           الوحيد. */}
       <ContextBarShell variant="main" />
       <div className="sim-screen__body">
+        {/* الجزء 3 — بطاقة العودة بعد الانقطاع (R-6): أول الصفحة، جملة
+            المحايدة الوحيدة عن الغياب (r.absence_intro) وزر «ابدأ» يفتح
+            «راجع فلوسك». عند ظهورها يختفي التذكير الأسبوعي تحتها. */}
+        {returnCard ? (
+          <Surface focus className="sim-situation-card">
+            <p className="sim-situation-line">مرّ {absenceDays} يوماً على آخر تسجيل. لنبدأ من وضعك الحالي.</p>
+            <Button
+              size="sm"
+              variant="secondary"
+              mode="focus"
+              onPress={() => dispatch({ type: 'ui/navigate', screen: 'moneyReview', kind: 'forward' })}
+            >
+              ابدأ
+            </Button>
+          </Surface>
+        ) : weeklyReminder ? (
+          /* التذكير الأسبوعي (R-8): مرّت 7 أيام على آخر مطابقة وفيها حركة
+             مال — نص r.prompt نفسه وزر يفتح «راجع فلوسك» (المدخل الثاني). */
+          <Surface focus className="sim-situation-card">
+            <p className="sim-situation-line">
+              رصيدك المسجَّل {moneyText(reconTotal)} ({reconBreakdown}). هل يطابق الموجود فعلاً؟
+            </p>
+            <Button
+              size="sm"
+              variant="secondary"
+              mode="focus"
+              onPress={() => dispatch({ type: 'ui/navigate', screen: 'moneyReview', kind: 'forward' })}
+            >
+              راجع فلوسك
+            </Button>
+          </Surface>
+        ) : null}
         {/* 2.3 (P-10) + لوحة المؤشرات §2.1: بطل «مبيعات اليوم» الجديد
             بترتيب headline — الاسم والفرق في صف، فالرقم والمصدر، فخط
             التراكوتا من صفر (قاعدة مقارنة صادقة)، فالفاصل، فزرا

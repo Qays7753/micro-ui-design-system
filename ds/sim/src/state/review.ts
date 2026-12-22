@@ -21,18 +21,25 @@
  * «إنهاء» وحده.
  */
 
-import { SIM_TODAY } from '../data';
+import { REEF, SIM_TODAY } from '../data';
 import { orderStatusOf } from '../data';
 import type { Debt, Movement, Order } from '../data/types';
 import type { SimState } from './types';
 
+/** حركات المشروع النشط وحده (الجزء 1: «نفس النطاق للديون والحركات
+ *  والصناديق»): الريف مشروع تبديل ببياناته في REEF وبلا ديون،
+ *  والياسمين في الحالة — نفس قرار projectView في الشاشات. */
+export function projectMovementsOf(state: Pick<SimState, 'movements' | 'project'>): readonly Movement[] {
+  return state.project === 'reef' ? REEF.movements : state.movements;
+}
+
 /** أيام الانقطاع: مفتاح المحاكاة أولاً (يشغّل حالة الانقطاع ليجربها
  *  المالك)، وإلا فالأيام الفعلية منذ آخر حركة محفوظة (concept §8:
- *  «14 يوماً أو أكثر دون أي حركة»). */
-export function absenceDaysOf(state: Pick<SimState, 'reviews' | 'movements'>): number {
+ *  «14 يوماً أو أكثر دون أي حركة») — في مشروع المستخدم الحالي وحده. */
+export function absenceDaysOf(state: Pick<SimState, 'reviews' | 'movements' | 'project'>): number {
   if (state.reviews.simAbsenceDays > 0) return state.reviews.simAbsenceDays;
   let last = '';
-  for (const m of state.movements) {
+  for (const m of projectMovementsOf(state)) {
     if (m.saved && m.date > last) last = m.date;
   }
   if (!last) return 0;
@@ -53,9 +60,11 @@ export function overdueOrdersOf(state: Pick<SimState, 'orders' | 'project'>): Or
 }
 
 /** الديون المفتوحة للمراجعة (§3.2-3): لك وعليك، غير مسددة — تظهر بعد
- *  انقطاع 14 يوماً فأكثر فقط. دين ظهر في خطوة الدفعات (0.20.0) لن
- *  يتكرر هنا — الربط عند وصلها. */
-export function openDebtsOf(state: Pick<SimState, 'debts'>): Debt[] {
+ *  انقطاع 14 يوماً فأكثر فقط، وفي مشروع المستخدم الحالي وحده (الريف
+ *  مشروع تبديل بلا ديون — projectView). دين ظهر في خطوة الدفعات (0.20.0)
+ *  لن يتكرر هنا — الربط عند وصلها. */
+export function openDebtsOf(state: Pick<SimState, 'debts' | 'project'>): Debt[] {
+  if (state.project === 'reef') return [];
   return state.debts.filter((d) => !d.settled && d.remaining > 0);
 }
 
@@ -67,14 +76,15 @@ export function isAbsence(absenceDays: number): boolean {
 /** التذكير الأسبوعي (R-8): مرّت 7 أيام على آخر مطابقة، وفيها حركة مال.
  *  عند ظهور بطاقة العودة (14 يوماً بلا حركة) يختفي التذكير — البطاقة
  *  أقوى وتفتح الخطوات نفسها. */
-export function weeklyReminderDue(state: Pick<SimState, 'reviews' | 'movements'>): boolean {
+export function weeklyReminderDue(state: Pick<SimState, 'reviews' | 'movements' | 'project'>): boolean {
   const days = absenceDaysOf(state);
   if (isAbsence(days)) return false;
   const lastDone = state.reviews.lastDone;
-  if (!lastDone) return state.movements.some((m) => m.saved);
+  const movements = projectMovementsOf(state);
+  if (!lastDone) return movements.some((m) => m.saved);
   if (daysBetween(lastDone, SIM_TODAY) < 7) return false;
   // «وفيها حركة مال»: حركة محفوظة واحدة على الأقل منذ آخر مطابقة.
-  return state.movements.some((m) => m.saved && m.date > lastDone);
+  return movements.some((m) => m.saved && m.date > lastDone);
 }
 
 /** فجوة انقطاع داخل فترة (§8 «بيانات غير مكتملة»): 14 يوماً فأكثر بلا

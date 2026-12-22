@@ -94,6 +94,21 @@
   -webkit-line-clamp: 2;
 }
 
+/* MICRO-ORDERS-CALENDAR أ6: the row's own END column — a free stack the
+   host composes (the tracker's day row: the TIME on the title's line and
+   the status badge on the caption's line). The text column owns the
+   line grid; this column keeps its end alignment and never truncates
+   the text (flex: none, the title ellipsizes first). */
+.mds-order-row-trailing {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--mds-layout-row-line-gap);
+  max-inline-size: 40%;
+}
+
 /* The status badge at the ROW'S END: after the text column, centered
    on the row — the title owns its line and the badge reads the row's
    verdict at the end (the extra badge rides beside it, chip-gap). */

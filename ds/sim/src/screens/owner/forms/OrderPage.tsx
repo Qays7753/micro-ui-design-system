@@ -1,20 +1,20 @@
 /**
- * OrderPage.tsx — صفحة الطلب P-21 (الشكل بعد جولة الجزء 3):
- * الأقسام الإحدى عشر بترتيب المرجع، بمكوّنات المكتبة وحدها
- * (Section وObjectRow وMoney وStatusBadge وPaymentProgress).
- * المنطق: ux-final P-21 وجدول أزراره حسب انتقالات §6. الشكل:
- * MANAGE-COMPONENTS-SPECS-1.0 (4.3 تشريح الورقة). القرار 80:
- * لا «اعتمد الطلب» ولا needsReview في شاشات المالك.
+ * OrderPage.tsx — صفحة الطلب P-21 (جولة conf86 الجزء 2 — الشكل
+ * بالقياس). المنطق: ux-final P-21 وجدول أزراره حسب انتقالات §6.
+ * الشكل: MANAGE-COMPONENTS-SPECS-1.0 (4.3) ورموز المسافات:
+ * --mds-layout-section-to-section بين الأقسام، و
+ * --mds-layout-section-title-to-surface تحت العنوان، وكل مجموعة
+ * صفوف داخل Surface فتتوحد حافة العنوان والسطح والشريط.
  *
- * النقاط الثماني: (1) الحالة StatusBadge منفصلة في رأس الورقة،
- * (2) زر أساسي واحد والباقي في قائمة ⋯ في الرأس («احجز توصيلاً»
- * وحده يبقى ظاهرًا ثانويًا)، (3) زر متتبّع واحد حسب الحالة،
- * (4) «المدفوع X من Y» في PaymentProgress وحده، (5) الأقسام
- * Section وصفوف التفاصيل وMoney بمسافات الرموز، (6) تاريخ
- * التسليم الفعلي الحقيقي من حركة التسليم، (7) السجل المالي
- * بتاريخ العرض وكلمات المرجع، (8) الربح المتوقع مشروط
- * بالتكلفة، وتاريخ التسجيل، و«بدون اسم»، و«مستحق للعميل»،
- * وحالة الملغى.
+ * النقاط الثماني (قياس getBoundingClientRect لا حضور النص):
+ * (1) مسافات الأقسام من الرموز، (2) الصفوف داخل Surface بحواف
+ * موحدة، (3) PaymentProgress على هامش المحتوى نفسه، (4) السعر
+ * والربح صفان داخل قسم الدفع، (5) زر متتبّع واحد في الصفحة
+ * وحده حسب حضور الطلب (tracked)، (6) «⋯» في رأس الورقة
+ * (headerActions) وأزرار القائمة صفوف ObjectRow، (7) لا صف
+ * «العميل» — الرأس هو الاسم والحالة ورقم الطلب تحته،
+ * (8) اختبار المتصفح يقيس كل ذلك على 360 و320 وبخط 200%
+ * للحالات الخمس.
  */
 import {
   ActionBar,
@@ -22,6 +22,7 @@ import {
   Button,
   EntityMark,
   FundPicker,
+  IconButton,
   Money,
   ObjectRow,
   ObjectSheet,
@@ -29,11 +30,12 @@ import {
   Section,
   Sheet,
   StatusBadge,
+  Surface,
 } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../../state/store';
 import { FUNDS, MOVEMENT_OP_WORDS, SIM_TODAY, fundBalance, orderPaid } from '../../../data';
-import { moneyText, moneyText as fmt } from '../../parts';
+import { moneyText as fmt, moneyText } from '../../parts';
 import { dateDisplay } from '../../../format';
 import type { FundId, Order } from '../../../data/types';
 
@@ -56,31 +58,26 @@ type OrderAction =
   | { kind: 'writeoff' }
   | { kind: 'priceFix' }
   | { kind: 'undoDelivery' }
-  | { kind: 'edit' }
-  | { kind: 'tracker' }
-  | { kind: 'bookDelivery' };
+  | { kind: 'edit' };
 
-/** جدول أزرار P-21 حرفيًا: الأساسي حسب الحالة، والباقي في ⋯.
- *  «احجز توصيلاً» وحده يبقى ظاهرًا ثانويًا (الجزء 3-2). */
+/** جدول أزرار P-21: الأساسي حسب الحالة، والثانوية في ⋯.
+ *  زر المتتبّع ليس هنا — مكانه الوحيد جسم الصفحة (النقطة 5).
+ *  «احجز توصيلاً» وحده يبقى ظاهرًا ثانويًا في الجسم. */
 export function orderActions(
   order: Order,
   viewStatus: string,
 ): { primary: OrderAction | null; more: OrderAction[]; visible: OrderAction[] } {
-  const tracker: OrderAction = { kind: 'tracker' };
   if (viewStatus === 'cancelled') {
-    // ملغى: بلا أزرار مالية (سطر الحالة وحده — «سداد» لخط الرد
-    // إذا وُجد يظهر من صفوف المستحقات لا من هنا).
-    return { primary: null, more: [], visible: [tracker] };
+    // ملغى: بلا أزرار مالية ولا قائمة — سطر الحالة وحده.
+    return { primary: null, more: [], visible: [] };
   }
   if (viewStatus === 'scheduled' || viewStatus === 'overdue') {
-    // O-14 (توصيل 3.3): الحجز لمجدول/متأخر له عنوان وبلا نقص
-    // وبلا حجز سابق — ينقل الاسم والعنوان فقط لا أي مبلغ.
-    const bookable = Boolean(order.location) && !order.missing?.length && !order.linkedDeliveryId;
-    const visible: OrderAction[] = bookable ? [{ kind: 'bookDelivery' }] : [];
+    // «احجز توصيلاً» ليس في الجدول — زر ظاهر ثانوي في الجسم
+    // بشروط O-14 (يقرأها الجسم مباشرة).
     return {
       primary: { kind: 'deliver' },
-      more: [{ kind: 'prepay' }, { kind: 'cancel' }, { kind: 'edit' }, tracker],
-      visible,
+      more: [{ kind: 'prepay' }, { kind: 'cancel' }, { kind: 'edit' }],
+      visible: [],
     };
   }
   // مُسلّم – بانتظار الدفع أو مكتمل
@@ -91,10 +88,11 @@ export function orderActions(
     more.push({ kind: 'priceFix' }, { kind: 'undoDelivery' });
     if (remaining > 0) more.push({ kind: 'writeoff' });
   }
-  more.push({ kind: 'edit' }, tracker);
+  more.push({ kind: 'edit' });
   return { primary, more, visible: [] };
 }
 
+/** كلمات أفعال القائمة (بلا المتتبّع — النقطة 5). */
 const ACTION_WORDS: Record<OrderAction['kind'], string> = {
   deliver: 'تم التسليم',
   collect: 'تحصيل',
@@ -105,12 +103,11 @@ const ACTION_WORDS: Record<OrderAction['kind'], string> = {
   priceFix: 'تصحيح السعر',
   undoDelivery: 'إلغاء التسليم',
   edit: 'تعديل',
-  tracker: 'حذف من المتتبّع',
-  bookDelivery: 'احجز توصيلاً',
 };
 
-/** تاريخ التسليم الفعلي الحقيقي: من أول حركة deliver محفوظة
- *  مرتبطة بالطلب (لا نصًا ثابتًا — الجزء 3-6). */
+const BOOK_WORD = 'احجز توصيلاً';
+
+/** تاريخ التسليم الفعلي الحقيقي: من أول حركة deliver محفوظة. */
 function deliveredOn(state: ReturnType<typeof useSim>, order: Order): string | null {
   const move = state.movements.find(
     (m) => m.saved && m.linkedOrderId === order.id && m.op === 'deliver',
@@ -118,9 +115,10 @@ function deliveredOn(state: ReturnType<typeof useSim>, order: Order): string | n
   return move ? move.date : null;
 }
 
-/** صفحة الطلب — تركبها ObjectSheetShell مكان فرع الطلب القديم. */
+/** صفحة الطلب — تركبها ObjectSheetShell. */
 export function OrderPage({ order, onDismiss }: { order: Order; onDismiss: () => void }) {
   const state = useSim();
+  const dispatch = useSimDispatch();
   const [open, setOpen] = useState<OrderAction | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const viewStatus =
@@ -133,167 +131,194 @@ export function OrderPage({ order, onDismiss }: { order: Order; onDismiss: () =>
   const paid = orderPaid(order, state.movements);
   const price = order.price ?? 0;
   const movements = state.movements.filter((m) => m.saved && m.linkedOrderId === order.id);
-  const { primary, more, visible } = orderActions(order, viewStatus);
+  const { primary, more } = orderActions(order, viewStatus);
   const delivered = order.status === 'completed' || order.status === 'deliveredUnpaid';
   const actualDate = delivered ? deliveredOn(state, order) : null;
-  // «مستحق للعميل» (الجزء 3-8): خط المتبقي المرتبط غير المسدد.
   const remainderLine = state.debts.find(
     (d) => d.linkedOrderId === order.id && d.kind === 'saleRemainder' && !d.settled,
   );
-  // تاريخ التسجيل (الجزء 3-8): أول حركة مرتبطة بالطلب إن
-  // وُجدت، وإلا اليوم — الطلب الجديد يُسجَّل يوم فتحه.
-  const registeredOn =
-    movements.length > 0 ? (movements[0]!.date) : SIM_TODAY;
+  const registeredOn = movements.length > 0 ? movements[0]!.date : SIM_TODAY;
+  // النقطة 5: المتتبّع حسب حضور الطلب في القائمة (tracked) —
+  // detrack يزيل الطلب فالحاضر مُتتبَّع، والملغى المحذوف يُعاد
+  // بorder/track. كلمة واحدة في مكان واحد (جسم الصفحة).
+  const tracked = state.orders.some((o) => o.id === order.id);
+  const bookable =
+    (viewStatus === 'scheduled' || viewStatus === 'overdue') &&
+    Boolean(order.location) &&
+    !order.missing?.length &&
+    !order.linkedDeliveryId;
 
   return (
     <ObjectSheet
-      label={`طلب ${order.id}`}
+      label={order.customer || 'بدون اسم'}
       leading={<EntityMark size="lg" value={order.customer || 'بدون اسم'} />}
-      value={price > 0 ? <Money value={fmt(price)} /> : undefined}
-      trailing={<StatusBadge tone={meta.tone} label={meta.word} />}
+      value={<span className="sim-order-number">طلب {order.id}</span>}
+      trailing={
+        <>
+          <StatusBadge tone={meta.tone} label={meta.word} />
+          {/* النقطة 6: «⋯» في رأس الورقة — headerActions، لا آخر
+              الصفحة. */}
+          {more.length ? (
+            <IconButton label="إجراءات" onPress={() => setMenuOpen(true)}>
+              <span aria-hidden="true">⋯</span>
+            </IconButton>
+          ) : null}
+        </>
+      }
       onDismiss={onDismiss}
     >
-      <div className="sim-sheet-rows">
-        {/* 1. الرأس: العميل (أو «بدون اسم») — والحالة شارة
-            منفصلة في رأس الورقة (الجزء 3-1). */}
-        <ObjectRow label={order.customer || 'بدون اسم'} caption="العميل" leading={false} />
-
-        {/* 2. الدفع: «المدفوع X من Y» — PaymentProgress وحده
-            (الجزء 3-4: بلا سطر نصي مكرر). */}
-        {price > 0 ? (
+      <div className="sim-order-page">
+        {/* النقطة 1 و2: كل مجموعة صفوف داخل Surface — العنوان
+            عند هامش الشاشة والسطح تحته بمسافة title-to-surface،
+            وبين الأقسام section-to-section (رموز المكتبة). */}
+        {/* النقطة 4: السعر النهائي والربح المتوقع صفان داخل قسم
+            الدفع (لا قسمان بعنوان وصف بنفس الاسم). */}
+        {price > 0 || remainderLine || order.cost != null ? (
           <Section label="الدفع">
-            <PaymentProgress value={moneyText(paid)} total={moneyText(price)} />
-            {remainderLine ? (
+            <Surface>
+              {price > 0 ? (
+                <PaymentProgress value={moneyText(paid)} total={moneyText(price)} />
+              ) : null}
+              {order.cost != null && price > 0 ? (
+                <ObjectRow
+                  label="الربح المتوقع"
+                  value={<Money value={fmt(price - order.cost)} flow="in" />}
+                  leading={false}
+                />
+              ) : null}
+              {remainderLine ? (
+                <ObjectRow
+                  label="مستحق للعميل"
+                  value={<Money value={fmt(remainderLine.remaining)} flow="in" />}
+                  leading={false}
+                />
+              ) : null}
+            </Surface>
+          </Section>
+        ) : null}
+
+        <Section label="التواريخ">
+          <Surface>
+            <ObjectRow
+              label="تاريخ التسليم المخطط"
+              value={<span>{order.dueDate ? (dateDisplay(order.dueDate) ?? '—') : '—'}</span>}
+              leading={false}
+            />
+            {actualDate ? (
               <ObjectRow
-                label="مستحق للعميل"
-                value={<Money value={fmt(remainderLine.remaining)} flow="in" />}
+                label="تاريخ التسليم الفعلي"
+                value={<span>{dateDisplay(actualDate) ?? '—'}</span>}
                 leading={false}
               />
             ) : null}
-          </Section>
-        ) : null}
-
-        {/* 3. الربح المتوقع: يظهر فقط إذا عُرفت التكلفة (§8). */}
-        {order.cost != null && price > 0 ? (
-          <Section label="الربح المتوقع">
             <ObjectRow
-              label="الربح المتوقع"
-              value={<Money value={fmt(price - order.cost)} flow="in" />}
+              label="تاريخ التسجيل"
+              value={<span>{dateDisplay(registeredOn) ?? '—'}</span>}
               leading={false}
             />
-          </Section>
-        ) : null}
-
-        {/* 4. التواريخ: المخطط، والفعلي الحقيقي بعد التسليم
-            (الجزء 3-6)، وتاريخ التسجيل (الجزء 3-8). */}
-        <Section label="التواريخ">
-          <ObjectRow
-            label="تاريخ التسليم المخطط"
-            value={<span>{order.dueDate ? (dateDisplay(order.dueDate) ?? '—') : '—'}</span>}
-            leading={false}
-          />
-          {actualDate ? (
-            <ObjectRow
-              label="تاريخ التسليم الفعلي"
-              value={<span>{dateDisplay(actualDate) ?? '—'}</span>}
-              leading={false}
-            />
-          ) : null}
-          <ObjectRow
-            label="تاريخ التسجيل"
-            value={<span>{dateDisplay(registeredOn) ?? '—'}</span>}
-            leading={false}
-          />
+          </Surface>
         </Section>
 
-        {/* 5. البنود — الوصف والكمية والوحدة والسعر (MANAGE 2.5). */}
         {order.lines?.length ? (
           <Section label="البنود" caption={order.lines.length}>
-            {order.lines.map((l, i) => (
-              <ObjectRow
-                key={i}
-                label={`${l.product} — ${l.qty} ${l.unit}`}
-                value={l.price != null ? <Money value={fmt(l.price * l.qty)} /> : <span>—</span>}
-                leading={false}
-              />
-            ))}
+            <Surface>
+              {order.lines.map((l, i) => (
+                <ObjectRow
+                  key={i}
+                  label={`${l.product} — ${l.qty} ${l.unit}`}
+                  value={l.price != null ? <Money value={fmt(l.price * l.qty)} /> : <span>—</span>}
+                  leading={false}
+                />
+              ))}
+            </Surface>
           </Section>
         ) : null}
 
-        {/* 6. السعر النهائي */}
-        <Section label="السعر النهائي">
-          <ObjectRow
-            label="السعر النهائي"
-            value={price > 0 ? <Money value={fmt(price)} /> : <span>—</span>}
-            leading={false}
-          />
-        </Section>
-
-        {/* 8. الملاحظة (إذا وُجدت) */}
         {order.content ? (
           <Section label="ملاحظة">
-            <ObjectRow label={order.content} leading={false} />
+            <Surface>
+              <ObjectRow label={order.content} leading={false} />
+            </Surface>
           </Section>
         ) : null}
 
-        {/* 9. السجل المالي — بتاريخ العرض وكلمات المرجع
-            (الجزء 3-7: لا «داخل/خارج» ولا تاريخ ISO). */}
         {movements.length ? (
           <Section label="السجل المالي" caption={movements.length}>
-            {movements.map((m) => (
-              <ObjectRow
-                key={m.id}
-                label={`${MOVEMENT_OP_WORDS[m.op] ?? m.op} · ${dateDisplay(m.date) ?? '—'}`}
-                value={<Money value={fmt(m.amount)} flow={m.type === 'in' ? 'in' : 'out'} />}
-                caption={m.fund ? FUNDS.find((f) => f.id === m.fund)?.name : undefined}
-                leading={false}
-              />
-            ))}
+            <Surface>
+              {movements.map((m) => (
+                <ObjectRow
+                  key={m.id}
+                  label={`${MOVEMENT_OP_WORDS[m.op] ?? m.op} · ${dateDisplay(m.date) ?? '—'}`}
+                  value={<Money value={fmt(m.amount)} flow={m.type === 'in' ? 'in' : 'out'} />}
+                  caption={m.fund ? FUNDS.find((f) => f.id === m.fund)?.name : undefined}
+                  leading={false}
+                />
+              ))}
+            </Surface>
           </Section>
         ) : null}
 
-        {/* 10. المتتبّع — زر واحد حسب الحالة (الجزء 3-3). */}
-        <Button variant="text" onPress={() => setOpen({ kind: 'tracker' })}>
-          {viewStatus === 'cancelled' ? 'إضافة إلى متتبّع الطلبات' : 'حذف من المتتبّع'}
-        </Button>
+        {/* النقطة 5: زر المتتبّع الوحيد — حسب tracked والإخفاء
+            (جدول P-21): الحاضر يُحذف من المتتبّع (ح38) والملغى
+            المحذوف يُعاد إليه (OP-TRACKER-ADD). */}
+        {tracked || order.status === 'cancelled' ? (
+          <div className="sim-order-tracker-row">
+            <Button
+              variant="text"
+              onPress={() => {
+                if (tracked) dispatch({ type: 'order/detrack', id: order.id });
+                else dispatch({ type: 'order/track', id: order.id });
+              }}
+            >
+              {tracked ? 'حذف من المتتبّع' : 'إضافة إلى متتبّع الطلبات'}
+            </Button>
+          </div>
+        ) : null}
 
-        {/* «احجز توصيلاً» وحده ظاهر ثانويًا (الجزء 3-2). */}
-        {visible.map((a) => (
-          <Button key={a.kind} variant="secondary" onPress={() => setOpen(a)}>
-            {ACTION_WORDS[a.kind]}
-          </Button>
-        ))}
+        {/* «احجز توصيلاً» وحده ظاهر ثانويًا (O-14). */}
+        {bookable ? (
+          <div className="sim-order-book-row">
+            <Button
+              variant="secondary"
+              onPress={() => {
+                // O-14: ورقة اختيار السائق (driverPick:) — الاسم
+                // والعنوان فقط بلا أي مبلغ (§0.6). الإغلاق أولًا
+                // كي لا يصفّر إغلاق الورقةُ الحالية الورقةَ الجديدة.
+                onDismiss();
+                dispatch({ type: 'ui/openSheet', id: `driverPick:${order.id}` });
+              }}
+            >
+              {BOOK_WORD}
+            </Button>
+          </div>
+        ) : null}
       </div>
 
-      {/* 11. شريط الإجراءات: أساسي واحد حسب الحالة (ت6). */}
       {primary ? <ActionBar label={ACTION_WORDS[primary.kind]} onPress={() => setOpen(primary)} /> : null}
 
-      {/* قائمة ⋯ — زر نصي بعد صف العميل، يفتح ورقة الأفعال
-          الثانوية كاملة (الجزء 3-2: لا تكديس ظاهر). */}
-      {more.length ? (
-        <Button variant="text" onPress={() => setMenuOpen(true)} aria-label="إجراءات">
-          ⋯ إجراءات أخرى
-        </Button>
-      ) : null}
-
+      {/* النقطة 6: ورقة «إجراءات» — صفوف ObjectRow بمسافات
+          الرموز (لا أزرارًا متلاصقة). */}
       {menuOpen ? (
         <Sheet label="إجراءات" onDismiss={() => setMenuOpen(false)} variant="form">
           <div className="sim-sheet-rows">
-            {more.map((a) => (
-              <Button
-                key={a.kind}
-                variant="secondary"
-                onPress={() => {
-                  setMenuOpen(false);
-                  setOpen(a);
-                }}
-              >
-                {ACTION_WORDS[a.kind]}
-              </Button>
-            ))}
+            <Surface>
+              {more.map((a) => (
+                <ObjectRow
+                  key={a.kind}
+                  label={ACTION_WORDS[a.kind]}
+                  leading={false}
+                  onPress={() => {
+                    setMenuOpen(false);
+                    setOpen(a);
+                  }}
+                />
+              ))}
+            </Surface>
           </div>
         </Sheet>
       ) : null}
+
+
 
       {open ? (
         <OrderActionSheet
@@ -309,8 +334,7 @@ export function OrderPage({ order, onDismiss }: { order: Order; onDismiss: () =>
 
 /** نوافذ الأفعال: P-68 دفعة مقدمة، وP-63 تحصيل مقفول على متبقي
  *  الطلب، وP-77 لن يُحصَّل، وP-76 تصحيح السعر، وP-75 إلغاء
- *  التسليم؛ والإلغاء والمرتجع والتعديل والحجز تفتح أوراقها
- *  (cancelSale: وreturnOrder: وeditOrder: وdriverPick:). */
+ *  التسليم؛ والإلغاء والمرتجع والتعديل والحجز تفتح أوراقها. */
 function OrderActionSheet({
   order,
   action,
@@ -455,24 +479,6 @@ function OrderActionSheet({
     );
   }
 
-  if (action.kind === 'tracker') {
-    // متتبّع واحد حسب الحالة (الجزء 3-3): الحاضر يُحذف والملغى يُعاد.
-    if (order.status === 'cancelled') {
-      dispatch({ type: 'order/track', id: order.id });
-    } else {
-      dispatch({ type: 'order/detrack', id: order.id });
-    }
-    onDismiss();
-    return null;
-  }
-
-  if (action.kind === 'bookDelivery') {
-    // O-14: ورقة اختيار السائق — الاسم والعنوان فقط بلا أي مبلغ.
-    dispatch({ type: 'ui/openSheet', id: `driverPick:${order.id}` });
-    onDismiss();
-    return null;
-  }
-
   if (action.kind === 'edit') {
     dispatch({ type: 'ui/openSheet', id: `editOrder:${order.id}` });
     onDismiss();
@@ -496,7 +502,7 @@ function OrderActionSheet({
   return null;
 }
 
-/** نصوص الحالة للصفحة (تصدير للاختبارات والواجهات الأخرى). */
+/** نصوص الحالة للصفحة (تصدير للاختبارات). */
 export const ORDER_STATUS_WORDS: Record<string, string> = Object.fromEntries(
   Object.entries(STATUS_META).map(([k, v]) => [k, v.word]),
 );

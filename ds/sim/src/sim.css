@@ -153,52 +153,16 @@ body {
 
 /* ── «راجع فلوسك» (الجزء 3 — القرار 81ج) ───────────────────────────── */
 
-/* رأس الخطوة: التسمية والعدد وزر «ابدأ»/«تم» — منطقة لمس كاملة (48)
-   كصف قائمة، بلا ألوان تحذير ولا شارات (ق4: «ما زال قائماً» جواب مساوٍ
-   بالوزن، والانقطاع جملة محايدة وحيدة). */
-.sim-review-step__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--mds-space-12);
-  width: 100%;
-  min-height: var(--mds-size-touch-min);
-  border: none;
-  background: none;
-  padding: var(--mds-layout-row-padding-block) var(--mds-layout-row-padding-inline);
-  text-align: start;
-  cursor: pointer;
-  color: inherit;
+/* رؤوس الخطوط من المكتبة (ObjectRow بلا علامة + Button نصي sm «ابدأ»
+   يصير StatusBadge done «تمّ» — بلا زر خام وق4: بلا ألوان تحذير ولا
+   شارات على الأجوبة المتخطاة). المسافات من الرموز وحدها: */
+.sim-review-steps [data-review-step-cards] {
+  margin-top: var(--mds-space-12);
 }
 
-.sim-review-step__label {
-  font-family: var(--mds-type-body-strong-font);
-  font-size: var(--mds-type-body-strong-size);
-  line-height: var(--mds-type-body-strong-line);
-  font-weight: var(--mds-type-body-strong-weight);
-  color: var(--mds-color-text-primary);
-}
-
-.sim-review-step__count {
-  margin-inline-start: var(--mds-space-8);
-  font-family: var(--mds-type-caption-font);
-  font-size: var(--mds-type-caption-size);
-  color: var(--mds-color-text-secondary);
-}
-
-.sim-review-step__start {
-  color: var(--mds-color-action-default);
-  font-family: var(--mds-type-label-strong-font);
-  font-size: var(--mds-type-label-strong-size);
-}
-
-.sim-review-step__done {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--mds-space-4);
-  color: var(--mds-color-text-secondary);
-  font-family: var(--mds-type-label-strong-font);
-  font-size: var(--mds-type-label-strong-size);
+/* بطاقات المراجعة داخل سطح الخطوة: بين كل بطاقة والتي تليها 12. */
+.sim-review-steps .mds-review-card + .mds-review-card {
+  margin-top: var(--mds-space-12);
 }
 
 /* جمل الشاشة: caption فوق، جملة الانقطاع المحايدة، النتيجة، والختام. */
@@ -232,12 +196,6 @@ body {
   font-size: var(--mds-type-caption-size);
   line-height: var(--mds-type-caption-line);
   color: var(--mds-color-text-secondary);
-}
-
-/* بطاقات المراجعة داخل سطح الخطوة: بين كل بطاقة والخطوة 12. */
-.sim-review-steps .mds-review-card + .mds-review-card,
-.sim-review-steps .sim-review-step__head + .mds-review-card {
-  margin-top: var(--mds-space-12);
 }
 
 /* ── The tasks sheet (§5.4.2) ─────────────────────────────────────────── */
@@ -1594,129 +1552,171 @@ button.sim-later--tap {
   pointer-events: none;
 }
 
-/* MAIN-SCREENS 4.1 (المجموعة 2) + K3.3 — سطر بلاطة تبديل العرض في
-   القائمة (في التقويم البلاطة داخل PeriodSwitcher نفسه)، وسطر اليوم
-   الفارغ تحته (رابط «طلب جديد لهذا اليوم» حُذف — L3 بند 2: صف الأفعال
-   فوقه يفتح النموذج بتاريخ اليوم المحدد). */
-.sim-view-toggle-row {
-  display: flex;
-  justify-content: flex-end;
-  margin-block: 0 var(--mds-space-16);
+
+
+
+
+
+
+
+
+
+
+
+/* ══ MICRO-ORDERS-CALENDAR-1.0 (القرار 81أ): شاشة «الطلبات» الجديدة ═══
+   المكدس اللاصق في تمرير الصفحة نفسه (ب3-1: لا منطقة تمرير داخلية):
+   الشريط، فصف الشهر، فالتقويم، فعنوان اليوم — وكل الارتفاعات مقيسة حيّاً
+   (ب3-7: متغيرات تكتبها الشاشة من عناصرها فتصح بخط 200%؛ البدائل
+   الرمزية أدناه للإطار الأول قبل القياس). التقويم يحتفظ بارتفاعه
+   الكامل في الصفحة دائماً (ب3-2: القص والإزاحة وحدهما — طول الصفحة
+   رقم واحد، ح6). */
+.sim-ordcal {
+  --sim-ordcal-bar-h: calc(var(--mds-size-context-bar) + var(--mds-safe-top));
+  --sim-ordcal-tools-h: calc(var(--mds-size-touch-min) + 2 * var(--mds-space-4));
+  --sim-ordcal-band-h: calc(
+    var(--mds-space-24) + var(--mds-size-weekstrip-cell-44) + var(--mds-space-24)
+  );
 }
 
-.sim-orders-empty {
-  margin: 0;
-  padding: var(--mds-space-8) var(--mds-space-16);
-  color: var(--mds-color-text-secondary);
-  font: var(--mds-type-caption);
+/* أ1: الشريط العلوي ثابت في هذه الشاشة (وحدها — صف الشهر لا يمر تحته
+   عند أي تمرير، ش8). المكتبة تملك خلفيته وطبقته (layer.bars). */
+.sim-screen[data-ordcal-view='calendar'] > .mds-context-bar {
+  position: sticky;
+  top: 0;
 }
 
-/* ── S5: رأس اليوم المحدد في «الطلبات» (K3.3 عنصر 5) ──────────────────
-   رأس محلي role=heading كسابقة رؤوس الحركات (sim-mov-head): عنوان
-   Section نفسه نص خام بلا عزل LTR (فجوة مكتبة — بند للوكيل الأول)،
-   والتاريخ رقماً يجب أن يكون معزولاً (الفحص 21). أنماط Section نفسها:
-   title-section والتاريخ، والعدد caption-strong بلون ثانوي على خط
-   أساس واحد، ومسافة القسم section-to-section فوق السطح. */
-/* القرار 75(د) — رأس قسم اليوم المختار: دمج سطر «طلبات اليوم» فيه.
- * مسافة التقويم إليه 32 (section-to-section: قسم جديد)، والعدد صيغة
- * عربية مشتركة («طلبان»)، واليوم المختار غير اليوم بلا نقطة ولا
- * تراكوتا. */
-.sim-ord-day-head {
+/* عرض التقويم: بلا فجوات الأقسام — العناصر متلاصقة كما في أ1 (الصف
+   56 ثم الأسماء 24 فالأسابيع)؛ والقائمة الكاملة تبقى على فجوة الجسم. */
+.sim-ordcal[data-sim-orders-view='calendar'] {
+  gap: 0;
+  padding-block-start: 0;
+}
+
+/* أ4 — صف الشهر والأزرار: لاصق تحت الشريط، بعرض الجهاز (هامش الشكل
+   الظاهر: السهم الأول يبرز 12 داخل هامش 16 فيجلس على 4، والزر الأخير
+   4 فيجلس على 12)، والصف 56: لمس الأزرار 48 و4 فوقها وتحتها. الالتفاف
+   بين المجموعتين فقط (المكوّن يملكه). */
+.sim-ordcal-tools {
+  position: sticky;
+  top: var(--sim-ordcal-bar-h);
+  z-index: var(--mds-layer-sticky);
+  background-color: var(--mds-color-canvas);
+  margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
+  padding-inline: var(--mds-space-4) var(--mds-space-12);
+  padding-block: var(--mds-space-4) 0;
+}
+
+/* ب3 — التقويم لاصق تحت صف الشهر، والأرضية canvas واحدة خلف الكل
+   (لا شريط أبيض خلف الشبكة). أ2: عرض الشبكة = الشاشة − 14 من كل جهة
+   (الجسم بحاشية 16 والشبكة تمتد 2 = inset المربع) فتقع حافة المربع
+   الأول على هامش 16 بالضبط، مع حافة بطاقة الطلبات (ش1). */
+.sim-ordcal-cal {
+  position: sticky;
+  top: calc(var(--sim-ordcal-bar-h) + var(--sim-ordcal-tools-h));
+  z-index: var(--mds-layer-sticky);
+  background-color: var(--mds-color-canvas);
+}
+
+.sim-ordcal-cal .mds-month-grid {
+  margin-inline: calc(-1 * var(--mds-space-2));
+}
+
+/* أ1-6/ب3-5 — منطقة اليوم: الفراغ 8 فوق العنوان يختفي عند تثبيته
+   (العنوان يلتصق تحت الطيّ: أسماء + صف واحد + مقبض — ب3-3)، والمنطقة
+   لها ارتفاع أدنى = الشاشة − الثابت فوقها − شريط التبويبات، حتى
+   ينطوي يوم فيه طلبان ويوم بلا طلبات. */
+.sim-ordcal-day {
+  margin-block-start: var(--mds-space-8);
+  min-block-size: calc(
+    100dvh -
+      (var(--sim-ordcal-bar-h) + var(--sim-ordcal-tools-h) + var(--sim-ordcal-band-h)) -
+      var(--sim-tabbar-h, var(--mds-size-tab-bar))
+  );
+}
+
+/* أ5 — عنوان اليوم: 48 دائماً (ظهور الزر لا يحرّك شيئاً)، العنوان
+   title-section والعدد caption ثانوي في الحالتين. */
+.sim-ordcal-hd {
+  position: sticky;
+  top: calc(var(--sim-ordcal-bar-h) + var(--sim-ordcal-tools-h) + var(--sim-ordcal-band-h));
+  z-index: calc(var(--mds-layer-sticky, 3) - 1);
+  background-color: var(--mds-color-canvas);
   display: flex;
-  /* قاعدة الخط الكبير الموثقة (الدفعة «بخط 200% تنكسر لسطرين ويزيد
-     الارتفاع»): عند 200% لا يسع الرأس الواحد النقطة والكلمة والعدد
-     والشارة معاً، فينكسر الصف بدل أن يفيض خارج الشاشة (كانت الشارة
-     تصل إلى −10px وتوسّع الصفحة 370 من 360 — فحص 13.1). */
-  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mds-space-8);
+  min-block-size: var(--mds-size-touch-min);
+  padding-block: var(--mds-space-4);
+}
+
+.sim-ordcal-hd__main {
+  display: inline-flex;
   align-items: baseline;
   gap: var(--mds-space-8);
-  padding-block: var(--mds-space-4);
-  margin-block-start: var(--mds-layout-section-to-section);
-}
-
-/* النقطة لا تنكمش (كانت تُعصر إلى صفر عرض كعنصر flex في الصف الممتلئ) */
-.sim-ord-day-head .sim-today-dot {
-  flex: none;
-}
-
-.sim-ord-day-head__date {
   font-family: var(--mds-type-title-section-font);
   font-size: var(--mds-type-title-section-size);
   line-height: var(--mds-type-title-section-line);
   font-weight: var(--mds-type-title-section-weight);
+  color: var(--mds-color-text-primary);
 }
 
-/* التراكوتا الثلاثة (القرار 71 بمعناه في مكانه الجديد): كلمة «اليوم»
-   والمجموع — النقطة sim-today-dot نفسها. وحدة إشارة واحدة بعلامة
-   data-ds-signal-line على الرأس (الفحص 34 يعرّف الموضعين معاً). */
-.sim-ord-day-head__today,
-.sim-ord-day-head__hl {
+/* التراكوتا (أ5): نقطة «اليوم» وكلمتها — وحدة إشارة واحدة بعلامة
+   l6-today على الجذر (الفحص 34). العدد ثانوي في الحالتين. */
+.sim-ordcal-hd__today {
   color: var(--mds-color-brand-signal-text);
 }
 
-.sim-ord-day-head__sep {
+.sim-ordcal-hd__count {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
   color: var(--mds-color-text-secondary);
 }
 
-/* الشارة في نهاية سطر الرأس — المسافة الحرة تدفعها إلى الطرف. */
-.sim-ord-day-head__badge {
+.sim-ordcal-hd__sep {
+  color: var(--mds-color-text-secondary);
+}
+
+/* أ5 — «N متأخرة» في نهاية سطر اليوم: رابط يفتح القائمة على
+   المتأخرة، لمسه 48. */
+.sim-ordcal-late {
   margin-inline-start: auto;
+  min-block-size: var(--mds-size-touch-min);
+  padding-inline: var(--mds-space-8);
+  border: none;
+  background: none;
+  font-family: var(--mds-type-caption-strong-font);
+  font-size: var(--mds-type-caption-strong-size);
+  line-height: var(--mds-type-caption-strong-line);
+  color: var(--mds-color-brand-text);
+  cursor: pointer;
 }
 
-.sim-ord-day-head__count {
+/* أ5 — «ارجع لليوم» زر نصي، لمسه 48. */
+.sim-ordcal-back {
+  margin-inline-start: auto;
+  min-block-size: var(--mds-size-touch-min);
+}
+
+/* أ6 — قائمة اليوم: البطاقة على هامش الجسم (16) وبين الصفين حد
+   شعري بلا فراغ (المكوّن يملكه)، والوقت caption ثانوي في نهاية
+   السطر الأول. */
+.sim-orow-time {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
   color: var(--mds-color-text-secondary);
 }
 
-/* القرار 75(د): بين الأفعال والتقويم 12 — في عرض التقويم وحده (القائمة
-   الكاملة تبقى على 32: مسافة قسم). جسم الشاشة يجمع أولاده بمسافة 32
-   فيُعوَّض الفرق بهامش سالب محسوب من الرمزين لا رقم خام. */
-.sim-screen__body[data-orders-view='calendar'] > .sim-view-host {
-  margin-block-start: calc(
-    -1 * (var(--mds-layout-section-to-section) - var(--mds-layout-surface-to-surface))
-  );
+/* أ6 — يوم بلا طلبات: نص المرجع e.empty_orders_day بلا بطاقة ولا رسم. */
+.sim-ordcal-empty {
+  margin: 0;
+  padding-block: var(--mds-space-12);
+  color: var(--mds-color-text-secondary);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
 }
 
-/* MAIN-SCREENS §4.2 (المالك 19/12 — «التقويم منزاح وفي الجهة الأخرى
-   فراغ»): مضيف عرض التقويم يوسّع حشوة جسم الشاشة من الجهتين —
-   calc(100% + هامشان) بهامش سالب من الرمز نفسه لا رقم خام — فيصير
-   بعرض الجهاز [0..360]، والشبكة داخله تمتلئ عرضه كاملًا فتقسم
-   الأعمدةُ السبعة الجهازَ كله: الفراغان الجانبيان صفر والخلايا
-   فوق 48 لمسًا (51.4 على 360). لا يُلمس MonthGrid المكتبة. */
-.sim-screen__body[data-orders-view='calendar'] > .sim-view-host {
-  margin-block-start: calc(
-    -1 * (var(--mds-layout-section-to-section) - var(--mds-layout-surface-to-surface))
-  );
-  margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
-  width: calc(100% + 2 * var(--mds-layout-screen-margin-phone));
-}
-
-/* القرار 75(د): عند طي التقويم إلى أسبوع يلتصق رأس اليوم تحت صف الأسبوع —
-   الشريط المطوي يعلق تحت شريط السياق (ارتفاعه الصيغة نفسها التي يرسم بها
-   الشريط حدّه الأدنى)، والرأس يعلق تحت الشريط بمقاسه المقيس حياً
-   (--sim-orders-strip-h من ResizeObserver على جذر الشبكة — نمط
-   --sim-tabbar-h). أرضية canvas تحجب الصفوف المارة تحتهما، وطبقة
-   layer.sticky تحت layer.bars. */
-.sim-screen__body[data-month-collapsed='true'] .sim-month-strip {
-  position: sticky;
-  top: calc(var(--mds-size-touch-min) + env(safe-area-inset-top));
-  z-index: var(--mds-layer-sticky);
-  background-color: var(--mds-color-canvas);
-}
-
-.sim-screen__body[data-month-collapsed='true'] .sim-ord-day-head {
-  position: sticky;
-  top: calc(
-    var(--mds-size-touch-min) + env(safe-area-inset-top) + var(--sim-orders-strip-h, 0px)
-  );
-  z-index: var(--mds-layer-sticky);
-  background-color: var(--mds-color-canvas);
-}
-
-.sim-ord-day {
-  display: flex;
-  flex-direction: column;
-  gap: var(--mds-layout-section-title-to-surface);
-}
 
 /* ── S2: صف الأفعال (P6.1) وسطر «اليوم» (L6) ──────────────────────── */
 
@@ -1900,18 +1900,6 @@ button.sim-later--tap {
 
 [data-sim-font="200"] .sim-delivery-grid {
   grid-template-columns: minmax(0, 1fr);
-}
-
-/* ── عيب جولة التصليح 3: شريط التقويم بعرض الشاشة كاملة ────────────────
-   MAIN-SCREENS §4.2: «لا يدخل داخل هامش الشاشة، لأن 7 خلايا داخل 328
-   تنزل تحت 48». كان الشريط ابن جسم الشاشة المبطّن (16×2) فصارت الخلية
-   328÷7 ≈ 47 تحت 48 (لمس) — هامش سالب بهامش الشاشة نفسه يخرجه إلى عرض
-   الجهاز فتصبح الخلية 360÷7 ≈ 51 فوق 48. */
-/* عيب ج3 (المالك 19/12): توسعة المضيف إلى عرض الجهاز (قاعدة
-   sim-view-host أعلاه) جعلت هامش الشريط السالب انزياحًا — الأصل
-   الآن بعرض الجهاز فيمَلؤه الشريط بلا أي هامش: الفراغان صفر. */
-.sim-month-strip {
-  max-width: none;
 }
 
 /* سطر النتيجة (البند 5) — caption بلون ثانوي. */
@@ -2908,4 +2896,29 @@ button.sim-later--tap {
 /* P-22 الحالة الفارغة داخل جسم الشاشة. */
 .sim-products-empty {
   padding-block: 8px 16px;
+}
+
+/* ── P-21 صفحة الطلب (conf86 الجزء 2): مسافات الرموز ──
+   الأقسام بمسافة section-to-section بين كل قسمين، ومحتوى كل
+   قسم (Surface) تحت عنوانه بمسافة title-to-surface التي يطبقها
+   مكوّن Section نفسه. الصفوف داخل Surface بحواف موحدة. */
+.sim-order-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-section-to-section);
+}
+
+/* زر المتتبّع (الوحيد في الصفحة) وزر الحجز الظاهر — بمسافة
+   المجموعة عن آخر قسم، محاذاة لبداية السطر. */
+.sim-order-tracker-row,
+.sim-order-book-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: calc(var(--mds-layout-section-to-section) * -1 + var(--mds-layout-surface-to-surface));
+}
+
+.sim-order-number {
+  font-variant-numeric: tabular-nums;
+  color: var(--mds-color-text-secondary);
 }

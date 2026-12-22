@@ -259,9 +259,18 @@ export function useMonthFold(options: UseMonthFoldOptions): UseMonthFoldResult {
    *    remounts) and the old binding would ride a detached element
    *    while the new grid never hears a swipe. The scroll path never
    *    re-renders (refs only), so the rebind rides the sparse renders
-   *    alone — a pick, a step, the week flip. ── */
+   *    alone — a pick, a step, the week flip.
+   *    م8: the same re-read redraws the fold when the calendar REMOUNTS
+   *    (the view swap back): a fresh grid draws the OPEN month while
+   *    the page sits at the fold's end — apply() in this very commit
+   *    restores the drawn fold before the paint, so the returning user
+   *    finds the exact place he left (no jump). ── */
+  const swipeRootSeenRef = useRef<HTMLElement | null>(null);
   useEffect(() => {
     const root = grid.current?.root() ?? null;
+    const rootChanged = root !== swipeRootSeenRef.current;
+    swipeRootSeenRef.current = root;
+    if (rootChanged && root) apply();
     if (!root) return undefined;
     let start: { x: number; y: number } | null = null;
     let locked: 'h' | 'v' | null = null;

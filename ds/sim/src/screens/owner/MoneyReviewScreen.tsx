@@ -25,8 +25,7 @@
  *   (لا يسجَّل جواب بلا عملية). وإلغاء طلب عليه دفعة يحتاج قرار الرد
  *   (P-73) — كذلك إلى صفحة الطلب.
  */
-import { useState } from 'react';
-import { ReviewCard, Surface, ToneDoneIcon } from '@micro/ds';
+import { Button, ObjectRow, ReviewCard, StatusBadge, Surface } from '@micro/ds';
 import { ContextBarShell } from '../parts';
 import { useSim, useSimDispatch } from '../../state/store';
 import { SIM_TODAY, orderPaid } from '../../data';
@@ -39,35 +38,39 @@ function isoToDmy(iso: string): string {
   return `${d}/${m}/${y}`;
 }
 
-/** رأس خطوة واحدة: التسمية وعددها وزر «ابدأ» أو «تم» بعلامته (§4.1-2). */
+/** رأس خطوة واحدة (§4.1-2): صف قائمة من المكتبة (ObjectRow بلا علامة)
+ *  بالتسمية وعددها في جهة القيمة، وزرّ «ابدأ» (Button نصي sm — سابقة
+ *  «غيّر الرقم» M-08/3.3) يصير «تم» مع علامته (StatusBadge done —
+ *  كلمة القاموس) — بلا زر خام وبلا صنف .mds- معدّل في CSS المحاكاة.
+ *  بطاقات الخطوة تحتها دائماً: غير المُجابة مفتوحة بأسئلتها، والمُجابة
+ *  منطوية على جوابها (طيّ ReviewCard نفسه)، فالرجوع بعد خروج يعرض ما
+ *  بقي مفتوحاً وما أُجيب معاً (L15). */
 function StepHead({
   label,
   count,
   done,
-  open,
-  onToggle,
+  onStart,
 }: {
   label: string;
   count: number;
   done: boolean;
-  open: boolean;
-  onToggle: () => void;
+  onStart: () => void;
 }) {
   return (
-    <button type="button" className="sim-review-step__head" onClick={onToggle} aria-expanded={open}>
-      <span className="sim-review-step__label">
-        {label}
-        <span className="sim-review-step__count">({count})</span>
-      </span>
-      {done ? (
-        <span className="sim-review-step__done">
-          <ToneDoneIcon size={14} />
-          تم
-        </span>
-      ) : (
-        <span className="sim-review-step__start">ابدأ</span>
-      )}
-    </button>
+    <ObjectRow
+      leading={false}
+      label={label}
+      value={count > 0 ? `(${count})` : undefined}
+      trailing={
+        done ? (
+          <StatusBadge tone="done" />
+        ) : (
+          <Button variant="text" size="sm" onPress={onStart}>
+            ابدأ
+          </Button>
+        )
+      }
+    />
   );
 }
 
@@ -79,24 +82,18 @@ export function MoneyReviewScreen() {
    *  الانقطاع بعده — عولجت §3.4). */
   const countedToday = state.reviews.lastDone === SIM_TODAY;
   const absent = isAbsence(absenceDays);
-  /** الخطوات المفتوحة (بطاقاتها تحتها) — ر-محلي: الإجابات كلها في المخزن. */
-  const [openSteps, setOpenSteps] = useState<Set<string>>(new Set());
-  const toggleStep = (key: string) =>
-    setOpenSteps((s) => {
-      const n = new Set(s);
-      if (n.has(key)) n.delete(key);
-      else n.add(key);
-      return n;
-    });
 
   // ── الخطوة 1: طلبات فات موعدها (§3.2-1). ─────────────────────────────
   const overdue = overdueOrdersOf(state);
   const ordersAnswered = overdue.filter((o) => state.reviews.orders[o.id] !== undefined);
   const ordersDone = overdue.length > 0 && ordersAnswered.length === overdue.length;
 
-  // ── الخطوة 2: دفعات فات موعدها — مكانها محجوز فقط (§3.2-2): منطقها
-  //    عند الوكيل الثاني وتُربط في 0.20.0 — لا تُرسم في هذه النسخة حتى
-  //    لا تعدّ الشاشة ما لا يعمل؛ موضعها هنا بين الطلبات والديون. ──────
+  // ── الخطوة 2: دفعات فات موعدها (§3.2-2) — خلف مفتاح واحد مطفأ ────
+  //    منطق حساب المواعيد عند الوكيل الثاني (يُصلح «دفعت» وتراجعه في
+  //    جدولي payment_schedule وpayment_occurrence) وتُفعَّل في 0.20.0:
+  //    يُقلب المفتاح فتُرسم الخطوة في موضعها بين الطلبات والديون بعددها
+  //    وأجوبتها. مطفأة الآن حتى لا تعدّ الشاشة ما لا يعمل.
+  const LATE_PAYMENTS_STEP = false;
 
   // ── الخطوة 3: ديون مفتوحة (§3.2-3) — بعد انقطاع 14 يوماً فأكثر فقط. ──
   const openDebts = absent ? openDebtsOf(state) : [];
@@ -164,6 +161,19 @@ export function MoneyReviewScreen() {
     );
   };
 
+  /** «ابدأ» خطوة الطلبات/الديون (§4.1-2): يمرّ إلى أول بطاقة بلا جواب
+   *  فيها (المفتوحة أولى من المنطوية) — في المتصفح فقط؛ jsdom بلا تمرير
+   *  فلا يتعطل الاختبار. */
+  const scrollFirstUnansweredTo = (step: 'orders' | 'debts') => {
+    const container = document.querySelector(`[data-review-step-cards="${step}"]`);
+    const target =
+      container?.querySelector('.mds-review-card-buttons')?.closest('.mds-review-card')
+      ?? container?.querySelector('.mds-review-card');
+    if (target && typeof target.scrollIntoView === 'function') {
+      target.scrollIntoView({ block: 'start' });
+    }
+  };
+
   return (
     <div className="sim-screen sim-screen--sub" data-sim-screen-body="moneyReview">
       <ContextBarShell backTo="مشروعي الآن" title="راجع فلوسك" />
@@ -188,23 +198,26 @@ export function MoneyReviewScreen() {
                   label="طلبات فات موعدها"
                   count={overdue.length}
                   done={ordersDone}
-                  open={openSteps.has('orders') || !ordersDone}
-                  onToggle={() => toggleStep('orders')}
+                  onStart={() => scrollFirstUnansweredTo('orders')}
                 />
-                {(openSteps.has('orders') || !ordersDone) && overdue.map(orderCard)}
+                <div data-review-step-cards="orders">{overdue.map(orderCard)}</div>
               </>
             ) : null}
-            {/* مكان «دفعات فات موعدها» محجوز هنا — 0.20.0 (أعلاه). */}
+            {/* الخطوة 2 (§3.2-2): «دفعات فات موعدها» خلف مفتاح واحد
+                مطفأ — تُقلب في 0.20.0 مع منطقها (أعلاه). موضعها محجوز
+                هنا بين الطلبات والديون. */}
+            {LATE_PAYMENTS_STEP ? (
+              <StepHead label="دفعات فات موعدها" count={0} done={false} onStart={() => {}} />
+            ) : null}
             {openDebts.length > 0 ? (
               <>
                 <StepHead
                   label="ديون مفتوحة"
                   count={openDebts.length}
                   done={debtsDone}
-                  open={openSteps.has('debts') || !debtsDone}
-                  onToggle={() => toggleStep('debts')}
+                  onStart={() => scrollFirstUnansweredTo('debts')}
                 />
-                {(openSteps.has('debts') || !debtsDone) && openDebts.map(debtCard)}
+                <div data-review-step-cards="debts">{openDebts.map(debtCard)}</div>
               </>
             ) : null}
           </Surface>
@@ -219,20 +232,13 @@ export function MoneyReviewScreen() {
             label="عدّ فلوسك"
             count={0}
             done={countedToday}
-            open={openSteps.has('count')}
-            onToggle={() => {
-              if (countedToday) {
-                toggleStep('count');
-                return;
-              }
-              dispatch({ type: 'ui/openSheet', id: 'recon' });
-            }}
+            onStart={() => dispatch({ type: 'ui/openSheet', id: 'recon' })}
           />
-          {/* النتيجة (§4.1-5): بعد عدّ مكتمل — «اكتملت المطابقة» أو أسطر
+          {/* النتيجة (§4.1-5): بعد عدّ مكتمل — «فلوسك مطابقة.» أو أسطر
               الفرق غير المفسَّر بنصوصها القائمة. */}
           {countedToday ? (
             <p className="sim-review-result">
-              {state.reviews.lastResult.length === 0 ? 'اكتملت المطابقة' : state.reviews.lastResult.join(' ')}
+              {state.reviews.lastResult.length === 0 ? 'فلوسك مطابقة.' : state.reviews.lastResult.join(' ')}
             </p>
           ) : null}
         </Surface>
