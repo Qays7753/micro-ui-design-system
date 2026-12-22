@@ -15,3 +15,9 @@ export function rememberTool(key: string, value: unknown): void {
 export function recallTool<T>(key: string): T | undefined {
   return memory.get(key) as T | undefined;
 }
+
+/** اختبارات وحدها: تصفير الذاكرة بين الاختبارات — التجربة الحقيقية
+ * تموت بإغلاق الصفحة وهذا بديلها في ملف الاختبار. */
+export function resetToolMemory(): void {
+  memory.clear();
+}
