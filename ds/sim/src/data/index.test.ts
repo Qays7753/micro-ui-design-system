@@ -25,6 +25,7 @@ import {
   fundBalance,
   incomeBetween,
   incomeByDay,
+  lastUsedFund,
   monthStats,
   orderExpectedProfit,
   orderPaid,
@@ -84,6 +85,17 @@ describe('SA2 · الصناديق الثلاثة: الرصيد = المجموع 
       { id: 'س2', op: 'expense', date: '2026-11-27', time: '10:00', type: 'out', fund: 'account', amount: 15_000, party: null, note: '', saved: true },
     ] as const;
     expect(fundBalance(synthetic, 'account')).toBe(-5_000);
+  });
+  it('C-02/C-03 «آخر صندوق استُخدم»: أحدث حركة محفوظة، والتحويل بوجهته، والمسودة تُتجاوز، ولا شيء ← نقد', () => {
+    expect(lastUsedFund(MOVEMENTS)).toBe('account'); // ح20 (أخيرة البذرة) من الحساب
+    // تحويل أخير ← صندوق الوجهة (إليه استقر المال)
+    const withTransferLast = [...MOVEMENTS.filter((m) => m.saved), { id: 'س9', op: 'transfer', date: '2026-11-28', time: '09:00', type: 'transfer', from: 'account', to: 'cash', amount: 5_000, party: null, note: '', saved: true }] as const;
+    expect(lastUsedFund(withTransferLast)).toBe('cash');
+    // مسودة غير محفوظة في الآخر تُتجاوز — الافتراضي يبقى آخر محفوظة
+    const withDraftLast = [...withTransferLast, { id: 'س10', op: 'sale', date: '2026-11-28', time: '10:00', type: 'in', fund: 'wallet', amount: 1_000, party: null, note: '', saved: false }] as const;
+    expect(lastUsedFund(withDraftLast)).toBe('cash'); // المسودة (محفظة) لا تُحتسب
+    // لا حركات أصلًا ← نقد
+    expect(lastUsedFund([])).toBe('cash');
   });
 });
 

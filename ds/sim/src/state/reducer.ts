@@ -199,6 +199,10 @@ export function reducer(state: SimState, action: SimAction): SimState {
     // ── Amount visibility (ر2.4) ─────────────────────────────────────────
     case 'amountsHidden/set':
       return { ...state, amountsHidden: action.hidden };
+    // §3.1 (معيار 8): فترة اللوحة محفوظة في الحالة — تخزين الجهاز يبقيها
+    // بعد إغلاق التطبيق وفتحه.
+    case 'dashboard/period':
+      return { ...state, dashboardPeriod: action.period };
 
     // ── نماذج العمليات الأربعة (P-63/P-64/P-65/P-66 — 0.18.0): المنطق
     //    النقي في ownerForms.ts والتنفيذ هنا بأسطر قليلة — الحركات

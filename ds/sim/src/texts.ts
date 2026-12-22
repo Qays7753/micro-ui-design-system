@@ -40,6 +40,9 @@ export const SCREEN_NAMES = {
   // §2.2 باسمه المعتمد «أدواتي» في كل مكان — قرارات أدواتي) — الشاشة
   // نفسها تُبنى في الجزء 4 / عند صاحبها.
   indicators: 'لوحة المؤشرات',
+  incomeList: 'قائمة الدخل',
+  financialPosition: 'المركز المالي',
+  netWorthSources: 'مصادر صافي القيمة',
   tools: 'أدواتي',
   bookingDetail: 'تفاصيل الحجز',
   bookingForm: 'احجز توصيلاً',
