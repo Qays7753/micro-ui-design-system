@@ -338,3 +338,56 @@ describe('PeriodSwitcher 200% starvation guard (the repair round, item 7)', () =
     );
   });
 });
+
+describe('PeriodSwitcher MICRO-ORDERS-CALENDAR options (أ4/ج5)', () => {
+  it('hideJump stops the jump-to-current-period button — «ارجع لليوم» lives elsewhere (decision 3)', () => {
+    pinToday();
+    const away: PeriodValue = { size: 'month', start: '01/12/2026' };
+    const { container, rerender } = render(
+      <PeriodSwitcher value={away} items={['month']} today="2026-11-27" />,
+    );
+    // away from today's month the jump normally shows
+    expect(container.querySelector('.mds-period-jump')).not.toBeNull();
+    rerender(<PeriodSwitcher value={away} items={['month']} today="2026-11-27" hideJump />);
+    expect(container.querySelector('.mds-period-jump')).toBeNull();
+  });
+
+  it('weekArrows: the arrows carry the WEEK words and report ±1 steps — the label keeps the month form (ج5)', () => {
+    pinToday();
+    const onStep = vi.fn();
+    const { container } = render(
+      <PeriodSwitcher
+        value={{ size: 'month', start: '01/12/2026' }}
+        items={['month']}
+        today="2026-12-22"
+        hideJump
+        weekArrows={{ from: '2026-12-29', onStep }}
+      />,
+    );
+    const buttons = container.querySelectorAll<HTMLButtonElement>('.mds-icon-button');
+    expect(buttons[0]!.getAttribute('aria-label')).toBe('الأسبوع السابق');
+    expect(buttons[1]!.getAttribute('aria-label')).toBe('الأسبوع التالي');
+    // the label keeps the month's own form
+    expect(container.querySelector('.mds-period-label-text')?.textContent).toContain('12/2026');
+    press(buttons[1]!);
+    expect(onStep).toHaveBeenCalledWith(1);
+    press(buttons[0]!);
+    expect(onStep).toHaveBeenCalledWith(-1);
+  });
+
+  it('weekArrows: «التالي» disables when from + 7 days would pass max (ج3)', () => {
+    pinToday();
+    const onStep = vi.fn();
+    const { container } = render(
+      <PeriodSwitcher
+        value={{ size: 'month', start: '01/12/2027' }}
+        items={['month']}
+        max="31/12/2027"
+        today="2026-12-22"
+        weekArrows={{ from: '2027-12-29', onStep }}
+      />,
+    );
+    const buttons = container.querySelectorAll('.mds-icon-button');
+    expect(buttons[1]!.hasAttribute('disabled')).toBe(true);
+  });
+});

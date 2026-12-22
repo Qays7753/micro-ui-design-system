@@ -403,6 +403,20 @@
       "_comment": "ج6 (MAIN-SCREENS 4.2): the ORDERS strip's visible square = size.day-square (44) at 360 (min(44, cell−4): the cell is 51.4) — radius.md on surface-well with the number at its top and the ONE presence dot inside."
     },
     {
+      "id": "month-grid-plain",
+      "height": {
+        "px": 250
+      },
+      "_note": "البند 172 (DIAGNOSIS-PHONE، مغلق): تشريح plain المعتمد نفسه — القرار 73أ «خلايا plain على درجة size.weekstrip-cell-44» وK3.1 «النقاط size.dot-event فقط في أيام لها بنود»، وMICRO-ORDERS-CALENDAR أ7 «لا تُعدَّل circle ولا plain». حديقتا 11/2026 (single بنودها في الصفين الأخيرين) و12/2026 (view بنودها في الصفين الأول والرابع): أسماء 24 + صفوف بلا نقاط على درجة 44 وصفوف النقاط على 46 (علامة day-mark 36 + فجوة 4 + نقطة 6) — 3×44 + 2×46 + حدّا الشريط 2 = 250 بالضبط، وهو المقيس على المحركين منذ b7e0d61b. مدخل 266 خاص بتشريح الدوائر (صفوف touch-min 48) — لا تعارض."
+    },
+    {
+      "id": "month-grid-tile",
+      "height": {
+        "px": 268
+      },
+      "_note": "MICRO-ORDERS-CALENDAR-1.0 أ1/أ2 (القرار 81): تقويم الطلبات بالمربعات — أسماء الأيام 24 + صفوف أسبوعية على درجة size.weekstrip-cell-44 (44، ومسار النقطة محجوز دوماً فلا ينمو صف) + منطقة المقبض 24 = 24 + 5×44 + 24 = 268 لشهر من خمسة أسابيع (12/2026 و11/2026). لا حد للشريط ولا تعبئة بيضاء خلف الشبكة."
+    },
+    {
       "id": "radio",
       "gap": {
         "from": ".mds-radio-circle",

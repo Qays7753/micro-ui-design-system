@@ -64,6 +64,8 @@ export function PeriodSwitcher({
   max,
   weekStart = 0,
   today: todayKey,
+  hideJump = false,
+  weekArrows,
   trailing,
   onChange,
   className,
@@ -87,27 +89,41 @@ export function PeriodSwitcher({
   }, [todayKey]);
   const formatted = formatPeriod(normalized, weekStart, today);
 
-  /** «التالي» disables when the next period would pass `max` (§1.27-4). */
+  /** «التالي» disables when the next period would pass `max` (§1.27-4).
+   *  MICRO-ORDERS-CALENDAR ج3/ج5: in the week-arrows mode the same rule
+   *  reads `from` + 7 days — the week step rides the same button. */
   const nextPeriod = stepPeriod(normalized, weekStart, 1);
   const maxDate = parseDateParts(max);
-  const nextDisabled =
-    maxDate !== undefined && epochDays(periodEnd(nextPeriod)) > epochDays(maxDate);
+  const weekNextDisabled = (() => {
+    if (!weekArrows || maxDate === undefined) return false;
+    const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(weekArrows.from);
+    if (!iso) return false;
+    return epochDays({ year: Number.parseInt(iso[1] ?? '0', 10), month: Number.parseInt(iso[2] ?? '0', 10), day: Number.parseInt(iso[3] ?? '0', 10) }) + 7 > epochDays(maxDate);
+  })();
+  const nextDisabled = weekArrows
+    ? weekNextDisabled
+    : maxDate !== undefined && epochDays(periodEnd(nextPeriod)) > epochDays(maxDate);
 
   /** The jump button: the period of the same size that contains today —
-   * a custom range has no defined «الفترة الحالية», so no jump row. */
+   * a custom range has no defined «الفترة الحالية», so no jump row.
+   * MICRO-ORDERS-CALENDAR أ4 (hideJump): the orders calendar stops the
+   * jump — «ارجع لليوم» lives in its day-title row (decision 3). */
   const jumpTarget =
     normalized.size === 'day' || normalized.size === 'week' || normalized.size === 'month'
       ? currentPeriod(normalized.size, weekStart, today)
       : undefined;
-  const showJump = jumpTarget !== undefined && !isSamePeriod(normalized, jumpTarget);
+  const showJump = !hideJump && jumpTarget !== undefined && !isSamePeriod(normalized, jumpTarget);
 
   const classes = ['mds-period-switcher', className].filter(Boolean).join(' ');
 
   return (
     <div ref={ref} id={id} style={style} className={classes} data-size={normalized.size} data-ds-check="period-switcher" {...rest}>
       <IconButton
-        label={t(stepWord(normalized.size, -1))}
-        onPress={() => onChange?.(stepPeriod(normalized, weekStart, -1))}
+        label={t(weekArrows ? 'period.srWeekPrev' : stepWord(normalized.size, -1))}
+        onPress={() => {
+          if (weekArrows) weekArrows.onStep(-1);
+          else onChange?.(stepPeriod(normalized, weekStart, -1));
+        }}
       >
         <BackIcon />
       </IconButton>
@@ -121,8 +137,11 @@ export function PeriodSwitcher({
         />
       )}
       <IconButton
-        label={t(stepWord(normalized.size, 1))}
-        onPress={() => onChange?.(nextPeriod)}
+        label={t(weekArrows ? 'period.srWeekNext' : stepWord(normalized.size, 1))}
+        onPress={() => {
+          if (weekArrows) weekArrows.onStep(1);
+          else onChange?.(nextPeriod);
+        }}
         disabled={nextDisabled}
       >
         <ForwardIcon size={24} />

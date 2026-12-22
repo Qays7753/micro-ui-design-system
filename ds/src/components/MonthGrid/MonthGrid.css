@@ -207,9 +207,12 @@
 }
 
 /* The tablet: the strip narrows to the content max inside a regular
-   surface — side borders and a radius appear (§3.5-2). */
+   surface — side borders and a radius appear (§3.5-2). The TILE grid
+   (MICRO-ORDERS-CALENDAR) stays full-bleed everywhere: the orders
+   calendar's own anatomy — a canvas floor, no strip, no side borders
+   (أ1/أ2). */
 @media (min-width: 46.5rem) {
-  .mds-month-grid {
+  .mds-month-grid:not(.mds-month-grid--tile) {
     max-inline-size: var(--mds-breakpoint-content-max);
     margin-inline: auto;
     border-inline: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
@@ -359,6 +362,192 @@
   background-color: var(--mds-color-brand-anchor);
   border-color: var(--mds-color-brand-anchor);
   color: var(--mds-color-on-anchor);
+}
+
+/* ============================================================
+ * MICRO-ORDERS-CALENDAR-1.0 — cellShape="tile" (أ2/أ3) and the
+ * FOLD BY CLIPPING (ب2/ب3). The orders calendar's approved month:
+ * a white tile per day on ONE canvas floor (no white strip), the
+ * selected day fills its tile, today rides the terracotta ring
+ * OUTSIDE its tile, and the month FOLDS by the page's own scroll:
+ * the body clips from its bottom (--mds-month-clip), every week
+ * row rides the one shared shift (--mds-month-shift), the handle
+ * rides its own (--mds-month-handle-shift), and the adjacent-month
+ * days of the selected day's week appear at the fold's own opacity
+ * (--mds-month-p). The grid keeps its FULL height in the page in
+ * every frame (ب3-2) — no height, no margin, no top ever changes;
+ * the horizontal axis belongs to us (ب5: touch-action pan-y).
+ * ========================================================== */
+.mds-month-grid--tile {
+  position: relative;
+  background-color: var(--mds-color-canvas);
+  border-block: none;
+  /* أ1-5: the handle zone (24) under the weeks — part of the grid's
+     reserved height, hosting the absolutely-placed fold handle. */
+  padding-block-end: var(--mds-space-24);
+  /* ب5: the vertical scrolls the page (the fold's fuel); the
+     horizontal is ours (the month/week swipe). */
+  touch-action: pan-y;
+}
+
+/* ب3-4: the day names ride an opaque floor of their own, over the
+   rows rising under them at the fold. */
+.mds-month-grid--tile .mds-month-days {
+  position: relative;
+  z-index: 2;
+  background-color: var(--mds-color-canvas);
+}
+
+/* أ2: the cell's touch zone — the column wide × 44 (the calendar's
+   own documented under-48 exception: seven columns, and the gutter
+   between tiles is part of the touch zone — no dead spot). */
+.mds-month-grid--tile .mds-month-cell,
+.mds-month-grid--tile .mds-month-cell-button,
+.mds-month-grid--tile .mds-month-cell-static {
+  min-height: var(--mds-size-weekstrip-cell-44);
+}
+
+/* ب3-2: the fold's clip element — the weeks' wrapper clips c px
+   from its own bottom; the transform rides the week rows (a clip on
+   a translated element would travel with it — the clip stays on the
+   static wrapper). At rest both vars are absent: the open month's
+   exact anatomy. */
+.mds-month-grid--tile .mds-month-body--fold {
+  clip-path: inset(0 0 var(--mds-month-clip, 0) 0);
+}
+
+.mds-month-grid--tile .mds-month-week {
+  transform: translateY(var(--mds-month-shift, 0));
+  will-change: transform;
+}
+
+/* أ2: the VISIBLE tile — the cell minus 2 on every side (a 4 gutter
+   between tiles), radius.sm, color.surface, no border and no shadow.
+   In flow (never absolutely placed): the number's growth at 200%
+   grows the cell and the tile with it (ش9 — no clipped number), and
+   the tile keeps its own floor under the root's canvas. */
+.mds-month-grid--tile .mds-month-tile {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--mds-space-4);
+  margin: var(--mds-space-2);
+  padding-block-start: var(--mds-space-4);
+  border-radius: var(--mds-radius-sm);
+  background-color: var(--mds-color-surface);
+  font-variant-numeric: tabular-nums;
+}
+
+/* أ3 state 4 — selected: the tile fills brand-anchor, the number and
+   the dot go on-anchor. */
+.mds-month-grid--tile .mds-month-cell-button--selected .mds-month-tile {
+  background-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+}
+
+.mds-month-grid--tile .mds-month-cell-button--selected .mds-month-dot {
+  background-color: var(--mds-color-on-anchor);
+}
+
+/* أ3 state 5 — today: the terracotta ring OUTSIDE the tile, hugging
+   it — a box-shadow spread, so nothing ever shifts; the fill, number
+   and dot stay by their own state, and the ring STAYS when today is
+   selected (state 6). */
+.mds-month-grid--tile .mds-month-cell-button--today .mds-month-tile {
+  box-shadow: 0 0 0 var(--mds-border-signal-line) var(--mds-role-today-ring);
+}
+
+/* أ3 state 9 — press: surface-pressed, and brand-anchor-pressed for
+   the selected tile. */
+.mds-month-grid--tile .mds-month-cell-button--pressed .mds-month-tile,
+.mds-month-grid--tile .mds-month-cell-button:active .mds-month-tile {
+  background-color: var(--mds-role-pressed-on-surface);
+}
+
+.mds-month-grid--tile .mds-month-cell-button--selected.mds-month-cell-button--pressed .mds-month-tile,
+.mds-month-grid--tile .mds-month-cell-button--selected:active .mds-month-tile {
+  background-color: var(--mds-role-pressed-on-anchor);
+}
+
+/* أ3 state 10 — keyboard focus: the ring INSIDE the tile, so it
+   never mixes with today's outside ring. */
+.mds-month-grid--tile .mds-month-cell-button:focus-visible .mds-month-tile {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: calc(-1 * var(--mds-border-focus-ring-offset));
+  border-radius: var(--mds-radius-sm);
+}
+
+/* أ3 state 7 — the adjacent-month day inside the selected day's
+   week: the SAME tile, the number text-secondary, at the fold's own
+   opacity (ب2) — and not touchable except at the full fold. */
+.mds-month-grid--tile .mds-month-cell-button--adjacent {
+  color: var(--mds-color-text-secondary);
+  opacity: var(--mds-month-p, 0);
+  pointer-events: none;
+}
+
+.mds-month-grid--tile[data-fold-week] .mds-month-cell-button--adjacent {
+  pointer-events: auto;
+}
+
+/* State 7's own line: the adjacent day carries no today ring — its
+   grays alone mark it a guest of the displayed month. */
+.mds-month-grid--tile .mds-month-cell-button--adjacent.mds-month-cell-button--today .mds-month-tile {
+  box-shadow: none;
+}
+
+/* أ1-5/ب1 — the fold's handle: the 24-high zone under the grid that
+   rises with the fold (--mds-month-handle-shift), carrying the
+   screen's dividing hairline on its bottom. The visible bar rides
+   size.handle-width × size.handle-height in color.handle; the touch
+   floor is the zone plus an invisible 24 continuation BELOW it (48
+   in all) — outside the clip element, so the fold's clipping never
+   eats it. NO transition rides the transform: the fold's draw
+   tracks the finger frame by frame (ب3-6). */
+.mds-month-grid--tile .mds-month-collapse {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  block-size: var(--mds-space-24);
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-block-end: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  background-color: var(--mds-color-canvas);
+  cursor: pointer;
+  transform: translateY(var(--mds-month-handle-shift, 0));
+  transition: none;
+  z-index: 3;
+}
+
+.mds-month-grid--tile .mds-month-collapse:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: calc(-1 * var(--mds-border-focus-ring-offset));
+}
+
+/* The invisible touch continuation below the zone — over the day
+   title's empty middle (the title's own controls sit at its ends). */
+.mds-month-grid--tile .mds-month-collapse--fold::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline: 25%;
+  block-size: var(--mds-space-24);
+}
+
+/* Press: the bar shrinks (the root-level scale pattern), composed
+   WITH the fold's own translation. */
+.mds-month-grid--tile .mds-month-collapse--fold.mds-month-collapse--pressed,
+.mds-month-grid--tile .mds-month-collapse--fold:active {
+  transform: translateY(var(--mds-month-handle-shift, 0)) scaleY(0.6);
 }
 
 /* ============================================================
