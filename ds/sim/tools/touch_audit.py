@@ -590,18 +590,49 @@ def main():
             a.record("اليوم", "ترويسة «يحتاجك» (الكل)", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "كل ما يحتاجك")
             a.close_by_scrim("إغلاق كل ما يحتاجك")
 
+            # 0.18.0 — المطابقة P-50: زر «ابدأ المطابقة» من بطاقة الرصيد
+            # السالب يفتح ورقة المطابقة (الأرصدة: المسجَّل وراديو مطابق/
+            # غير مطابق لكل صندوق).
+            a.tap('button:has-text("ابدأ المطابقة")', "زر «ابدأ المطابقة» (بطاقة السالب)")
+            s = a.wait_sheet()
+            recon_ok = bool(s and s["label"] == "المطابقة")
+            a.record("اليوم", "«ابدأ المطابقة» ← ورقة المطابقة (P-50)", f"ورقة «{s['label'] if s else '—'}»", recon_ok)
+            if recon_ok:
+                recorded_rows = a.count('.mds-sheet .mds-key-value-list, .mds-sheet .mds-well')
+                a.record("اليوم", "P-50 صفوف الأرصدة", f"سطور المسجَّل للصناديق ({recorded_rows})", recorded_rows >= 3)
+                match_radios = a.count('.mds-sheet [role="radiogroup"]')
+                a.record("اليوم", "P-50 راديو مطابق/غير مطابق لكل صندوق", f"مجموعات الراديو ({match_radios})", match_radios >= 3)
+                a.close_by_scrim("إغلاق ورقة المطابقة (لاحقاً)")
+
             # المالية — بند 4 (قرار المالك): أزرار سريعة بلا زر عملية،
             # والزر السريع يفتح ورقة الحركة بمفتاحها.
             a.tap('.mds-tab-bar button:has-text("المالية")', "تبويب المالية")
             no_op_btn = page.locator('button:has-text("سجّل حركة")').count()
             a.record("المالية", "لا زر «سجّل حركة» في الترويسة (بند 4)", f"أزرار العملية في المالية ({no_op_btn})", no_op_btn == 0)
-            a.tap('.mds-quick-actions-tile >> nth=0', "الزر السريع الأول (المالية)")
+            # 0.18.0 — نموذج لكل عملية: «بيع» (الأول) يبقى على ورقة الحركة
+            # (P-60 للوكيل الثاني)، والثلاثة الباقية تفتح نماذجها (P-63/64/65).
+            a.tap('.mds-quick-actions-tile >> nth=0', "الزر السريع الأول (بيع — المالية)")
             s = a.wait_sheet()
-            a.record("المالية", "الزر السريع ← ورقة الحركة", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "سجّل حركة")
+            a.record("المالية", "الزر السريع «بيع» ← ورقة الحركة (P-60 للثاني)", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "سجّل حركة")
             a.shot("owner-movement-form")
             # The AmountField really types.
             a.fill('.mds-sheet input[inputmode="decimal"]', "45")
             a.close_by_scrim("إغلاق ورقة الحركة")
+            # P-63 «تحصيل أو سداد»: البلاطة الثانية.
+            a.tap('.mds-quick-actions-tile >> nth=1', "الزر السريع الثاني (تحصيل — المالية)")
+            s = a.wait_sheet()
+            a.record("المالية", "«تحصيل» ← نموذج P-63", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "تحصيل أو سداد")
+            a.close_by_scrim("إغلاق نموذج التحصيل")
+            # P-64 «مصروف أو شراء»: البلاطة الثالثة.
+            a.tap('.mds-quick-actions-tile >> nth=2', "الزر السريع الثالث (مصروف — المالية)")
+            s = a.wait_sheet()
+            a.record("المالية", "«مصروف» ← نموذج P-64", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "مصروف أو شراء")
+            a.close_by_scrim("إغلاق نموذج المصروف")
+            # P-65 «إيداع أو سحب شخصي»: البلاطة الرابعة.
+            a.tap('.mds-quick-actions-tile >> nth=3', "الزر السريع الرابع (إيداع وسحب — المالية)")
+            s = a.wait_sheet()
+            a.record("المالية", "«إيداع وسحب» ← نموذج P-65", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "إيداع أو سحب شخصي")
+            a.close_by_scrim("إغلاق نموذج الإيداع والسحب")
             # MAIN-SCREENS 2.3 (P-30): السطر الثالث في البطل — «في 3
             # صناديق» رابط داخل الصفحة ينزل إلى قسم الصناديق (P-37 ليس
             # شاشة مستقلة في المحاكاة) فلا ورقة تُفتح؛ كان يفتح ورقة «مصدر
@@ -614,13 +645,13 @@ def main():
                 " return r.top >= 0 && r.top < window.innerHeight; }"
             )
             a.record("المالية", "«في 3 صناديق» (البطل)", f"ينزل إلى قسم الصناديق (ظاهر: {funds_in_view}) بلا ورقة", funds_in_view and not a.sheet()["open"])
-            # القرار 79أ (فلوسك): «حوّل» فعل نصي في سطر العنوان يفتح ورقة
-            # الحركة بنوع التحويل جاهزاً (مفتاح الأفعال نفسه — كان مربعاً
-            # رابعاً في الشبكة يقرأ «—»).
+            # القرار 79أ (فلوسك): «حوّل» فعل نصي في سطر العنوان يفتح نموذج
+            # التحويل P-66 (0.18.0: من وإلى بزر تبديل والرصيد تحت كل
+            # صندوق — كان يفتح ورقة الحركة العامة).
             a.tap('.mds-section-see-all:has-text("حوّل")', "«حوّل» في سطر «فلوسك»")
             s2 = a.wait_sheet()
-            a.record("المالية", "«حوّل» ← ورقة الحركة (79أ)", f"ورقة «{s2['label'] if s2 else '—'}»", s2 and s2["label"] == "سجّل حركة")
-            a.close_by_scrim("إغلاق ورقة التحويل")
+            a.record("المالية", "«حوّل» ← نموذج التحويل P-66 (79أ)", f"ورقة «{s2['label'] if s2 else '—'}»", s2 and s2["label"] == "تحويل")
+            a.close_by_scrim("إغلاق نموذج التحويل")
             # مربع «لك» ينزل إلى قسم «مين عليه لك» بلا ورقة (المربع كله
             # يُضغط — ف13: القسمان من مربعيهما).
             a.tap('.mds-tile-grid .mds-tile:has(.mds-tile-header-label:text-is("لك"))', "مربع «لك» في الشبكة")
@@ -1332,7 +1363,7 @@ def main():
             time.sleep(0.5)
             a.tap('.mds-sheet .sim-sheet-row:has-text("أبلغ")', "«أبلغ عن الإعلان» في القائمة")
             s3 = a.wait_sheet()
-            a.record("السوق", "«أبلغ عن الإعلان»", f"ورقة البلاغ «{s3['label'] if s3 else '—'}»", bool(s3 and s3["label"] == "أبلغ عن العرض"))
+            a.record("السوق", "«أبلغ عن الإعلان»", f"ورقة البلاغ «{s3['label'] if s3 else '—'}»", bool(s3 and s3["label"] == "أبلغ عن الإعلان"))
             a.close_by_scrim("إغلاق ورقة البلاغ")
             a.tap('button[aria-label="رجوع إلى السوق"]', "رجوع إلى تبويب السوق")
             time.sleep(0.7)
