@@ -46,6 +46,22 @@ export function totalBalance(movements: readonly Movement[]): number {
 }
 
 /**
+ * C-02/C-03 — «آخر صندوق استُخدم» (الكونسبت §6): الافتراضي لاختيار
+ * الصندوق ومصدر الدفع في النماذج. أحدث حركة محفوظة تمسّ صندوقًا: للوارد/
+ * الصادر صندوقها نفسه، وللتحويل صندوق الوجهة (إليه استقر المال آخر مرة).
+ * المسودات لا تُحتسب، ولا حركات أصلًا ← «نقد».
+ */
+export function lastUsedFund(movements: readonly Movement[]): FundId {
+  for (let i = movements.length - 1; i >= 0; i--) {
+    const m = movements[i]!;
+    if (!m.saved) continue;
+    if (m.fund) return m.fund;
+    if (m.to) return m.to; // تحويل: الصندوق الذي انتهى إليه المبلغ
+  }
+  return 'cash';
+}
+
+/**
  * §4.1 — حالة الطلب المعروضة من الخمس: «متأخر» لا يُخزّن أبدًا — هو مجدول
  * تاريخه المخطط مضى (بمعزل اليوم المثبت للمحاكاة).
  */
