@@ -36,13 +36,46 @@ async function enterOwner() {
   });
 }
 
-/** بلاطات QuickActions تعمل بـonClick (نمط screens.test نفسه). */
+/** بلاطات QuickActions تعمل بـonClick (نمط screens.test نفسه) — وبعد
+ *  القرار 81ب أزرار الدرج في الشاشتين الرئيسيتين (والاتجاه فيها مقفول
+ *  من الزر)، فدخول الوضع الحر بمفتاح الاتجاه الكامل من «عملية جديدة»
+ *  في شاشة الحركات (القائمة القديمة كما هي — ليست من نطاق 81ب). */
 async function openByQuickAction(label: string) {
   await enterOwner();
   fireEvent.click(screen.getByText(label).closest('button')!);
   await act(async () => {
     await new Promise((r) => setTimeout(r, 400));
   });
+}
+
+/** «عملية جديدة» (شريط فعل شاشة الحركات) — النماذج بمفتاح اتجاهها
+ *  الحر: «تحصيل أو سداد» و«إيداع أو سحب» و«مصروف أو شراء» و«بيع أو
+ *  طلب» كما في C-07. */
+async function openByNewOperation(label: string) {
+  await enterOwner();
+  const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'المالية')!;
+  await press(tab);
+  await act(async () => {
+    await new Promise((r) => setTimeout(r, 350));
+  });
+  await press(screen.getAllByText('الكل')[0]!); // رابط الحركات
+  await act(async () => {
+    await new Promise((r) => setTimeout(r, 350));
+  });
+  await press(screen.getByRole('button', { name: 'عملية جديدة' }));
+  await act(async () => {
+    await new Promise((r) => setTimeout(r, 350));
+  });
+  fireEvent.click(screen.getByText(label).closest('button')!);
+  await act(async () => {
+    await new Promise((r) => setTimeout(r, 400));
+  });
+}
+
+/** عنوان الورقة العليا — فلاش-أودِت 1: الورقات تتكدس في DOM
+ *  (التحتية تبقى مرکبة تحت العليا) فالعنوان المطلوب آخرها. */
+function topSheetTitle(): string | null {
+  return [...document.querySelectorAll('.mds-sheet-title')].pop()?.textContent ?? null;
 }
 
 describe('نماذج العمليات (P-63/P-64/P-65/P-66) — السلك من الأزرار السريعة', () => {
@@ -62,16 +95,18 @@ describe('نماذج العمليات (P-63/P-64/P-65/P-66) — السلك من 
     expect(screen.getByText('آجل')).toBeTruthy();
   });
 
-  it('«إيداع أو سحب» يفتح نموذج P-65 بمفتاح اتجاهه ومصدره', async () => {
-    await openByQuickAction('إيداع وسحب'); // البلاطة: إيداع وسحب
-    await waitFor(() => expect(document.querySelector('.mds-sheet-title')?.textContent).toBe('إيداع أو سحب شخصي'));
+  it('«إيداع أو سحب» يفتح نموذج P-65 بمفتاح اتجاهه ومصدره (من «عملية جديدة» — أزرار الدرج تقفل الاتجاه)', async () => {
+    await openByNewOperation('إيداع أو سحب شخصي'); // القائمة بالأسماء الكاملة (ListRow يعرض fullLabel)
+    await waitFor(() => expect(topSheetTitle()).toBe('إيداع أو سحب شخصي'));
     // «إيداع» و«سحب» في مفتاح الاتجاه؛ وزر الحفظ «حفظ» في شريط الإجراءات.
     expect(screen.getAllByText('إيداع').length).toBeGreaterThan(0);
     expect(screen.getAllByText('سحب').length).toBeGreaterThan(0);
     expect(screen.getByText('من مالي الشخصي')).toBeTruthy();
-    // فحص المنسق البند 2: الحفظ في شريط إجراءات الورقة (§4.1-3).
-    expect(document.querySelector('.mds-sheet .mds-action-bar')).not.toBeNull();
-    expect(document.querySelector('.mds-action-bar button')?.textContent).toBe('حفظ');
+    // فحص المنسق البند 2: الحفظ في شريط إجراءات الورقة (§4.1-3) —
+    // داخل الورقة العليا (شريط «عملية جديدة» في شاشة الحركات خلفها).
+    const topSheet = [...document.querySelectorAll('.mds-sheet')].pop()!;
+    expect(topSheet.querySelector('.mds-action-bar')).not.toBeNull();
+    expect(topSheet.querySelector('.mds-action-bar button')?.textContent).toBe('حفظ');
   });
 
   it('«بيع» يفتح نموذج P-60 «بيع أو طلب» (وصل من الوكيل الثاني)', async () => {
@@ -124,8 +159,8 @@ describe('فحص المنسق 0.19.0 — النماذج الأربعة (الاف
   });
 
   it('البند 1: «إيداع أو سحب شخصي» يفتح و«الحساب» مختار — آخر صندوق استُخدم', async () => {
-    await openByQuickAction('إيداع وسحب');
-    await waitFor(() => expect(document.querySelector('.mds-sheet-title')?.textContent).toBe('إيداع أو سحب شخصي'));
+    await openByNewOperation('إيداع أو سحب شخصي');
+    await waitFor(() => expect(topSheetTitle()).toBe('إيداع أو سحب شخصي'));
     expect(pressedFundIn('الصندوق')).toBe('الحساب');
   });
 
@@ -167,7 +202,9 @@ describe('فحص المنسق 0.19.0 — النماذج الأربعة (الاف
     await act(async () => {
       await new Promise((r) => setTimeout(r, 350));
     });
-    await press(screen.getAllByText('حوّل')[0]!);
+    // القرار 81ب: «تحويل» زر في الدرج (حُذف «حوّل» من عنوان «فلوسك» —
+    // فعل واحد في مكان واحد) — والبلاطة تُفعّل بـonClick الأصلي.
+    fireEvent.click(screen.getByRole('button', { name: 'تحويل بين الصناديق' }));
     await act(async () => {
       await new Promise((r) => setTimeout(r, 400));
     });

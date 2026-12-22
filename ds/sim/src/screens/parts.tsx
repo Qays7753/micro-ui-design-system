@@ -694,53 +694,11 @@ export function QuickActionsDrawer() {
   );
 }
 
-/** MAIN-SCREENS 3.3/3.5 (ج9) — شبكة العمليات للشاشتين الرئيسيتين
- *  (مشروعي الآن والمالية): الأربع بالترتيب نفسه دائمًا، و«بيع» مميزة
- *  واحدة أولًا (حد وحبر بتروليان من المكوّن). التسميات القصيرة من
- *  MAIN-SCREENS 3.5 («بيع» و«تحصيل» و«مصروف» و«إيداع وسحب»)،
- *  والتسمية الكاملة (fullLabel — للورقة وقارئ الشاشة) من قاموس مانج.
- *  ملاحظة الأيقونة المميزة: 3.3 يطلب Fill لسلة البيع، وOpSaleIcon في
- *  المكتبة بوزن regular فقط (DIAGNOSIS-PHONE #34 للوكيل الأول) —
- *  تُركت Regular حتى يصل وزن Fill فتُستبدل خاصية واحدة. */
-const GRID_ACTION_LABELS: Record<string, { label: string; fullLabel: string }> = {
-  sale: { label: 'بيع', fullLabel: 'بيع أو طلب' },
-  // R4-14: التسمية على البلاطة سطر واحد — «تحصيل» — والكاملة «تحصيل أو سداد»
-  //  تبقى للقارئ والورقة (كانت «تحصيل وسداد» تلتف سطرين وتكسر إيقاع الشبكة).
-  //  كلمات الكتالوج (الجزء 1ب): op.collect_pay = «تحصيل أو سداد» — الكلمة
-  //  نفسها في كل مكان (C-07 وar.ts وar-domains.ts).
-  collect_pay: { label: 'تحصيل', fullLabel: 'تحصيل أو سداد' },
-  expense: { label: 'مصروف', fullLabel: 'مصروف أو شراء' },
-  owner: { label: 'إيداع وسحب', fullLabel: 'إيداع أو سحب شخصي' },
-};
-
-export function QuickActionsGrid({ onPress }: { onPress: (value: string) => void }) {
-  return (
-    <QuickActions
-      layout="grid"
-      label="العمليات السريعة"
-      items={QUICK_ACTIONS.map((a) => ({
-        value: a.value,
-        label: GRID_ACTION_LABELS[a.value]?.label ?? a.label,
-        fullLabel: GRID_ACTION_LABELS[a.value]?.fullLabel ?? a.fullLabel,
-        featured: a.value === 'sale',
-        icon:
-          a.value === 'sale' ? (
-            /* MAIN-SCREENS 3.3: البلاطة المميزة بوزن Fill (القرار 12/2026 —
-               كان Regular حتى يولد وزن Fill، فولد الآن فتُستبدل خاصية واحدة
-               كما وعد التعليق القديم). */
-            <OpSaleIcon weight="fill" />
-          ) : a.value === 'collect_pay' ? (
-            <OpCollectPayIcon />
-          ) : a.value === 'expense' ? (
-            <OpExpenseIcon />
-          ) : (
-            <OpOwnerIcon />
-          ),
-      }))}
-      onPress={onPress}
-    />
-  );
-}
+/* القرار 81ب (22/12/2026): شبكة العمليات الأربع (QuickActionsGrid
+ *  وGRID_ACTION_LABELS) حُذفت من هنا — الشاشتان الرئيسيتان صارتا
+ *  بالدرج (QuickActionsDrawer أعلاه)، فلم يبقَ مستهلك لها في
+ *  المحاكاة. شبكة المكتبة نفسها (layout="grid" وmaxVisible و«المزيد»)
+ *  باقية في ds/src كما أمر §2.3 — لا تُحذف. */
 
 /** MC3 — «يحتاجك» في «مشروعي الآن»: كل الأنواع ما عدا ما صار له قسم مانج
  *  خاص (المستحقات المتأخرة لها قسمها، والسالب له بطاقته) — بقيت الرحلات:

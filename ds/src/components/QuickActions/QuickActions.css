@@ -232,7 +232,11 @@ a.mds-quick-actions-tile {
   overscroll-behavior-x: contain;
   scroll-snap-type: x proximity;
   scroll-padding-inline: var(--mds-layout-screen-margin-phone);
-  touch-action: pan-y;
+  /* القياس الحي (جولة تركيب المحاكاة): pan-y وحدها تمنع المتصفح من
+     تمرير الدرج أفقياً باللمس أصلاً (المسبار: السحب لا يحرك scrollLeft)
+     — pan-x pan-y كلاهما: الأفقي يمرّر الدرج وحده (overscroll-x contain
+     فلا يسلّم الشاشة) والعمودي يسلّم الصفحة (§2.3). */
+  touch-action: pan-x pan-y;
   container-type: inline-size;
 }
 
@@ -248,6 +252,14 @@ a.mds-quick-actions-tile {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* 13.38 (جولة تركيب المحاكاة): هدف التوقف يُقرأ أبناء الممر المباشرين
+   (الغلاف ul ثم li واحدة تحت) — فالمحاذاة على li نفسها كما هي على
+   الزر داخلها (حافتا البداية واحدة)، وإلا قرأ الفحص li بلا محاذاة
+   (نمط إصلاح 92 نفسه: المحاذاة على الرقاقة داخل الغلاف). */
+.mds-quick-actions-drawer-track > li {
+  scroll-snap-align: start;
 }
 
 /* زر الدرج: العرض يُحسب من الرموز — (عرض الصف − هامش
@@ -274,14 +286,15 @@ a.mds-quick-actions-tile {
 /* التسمية سطر واحد كلمة واحدة: بخط 200% يعرض الزر بقدر
    تسميته ويظهر منها ما يتسع — لا قصًا (لا «…»)
    ولا سطر ثانياً (§2.3) — الدرج وحده؛ شبكة العمليات تحتفظ
-   بميزانية السطرين. */
+   بميزانية السطرين. display: block يحلّ التثبيث -webkit-box
+   فلا حصر، وnowrap يمنع اللف أصلاً — وunset القياسية رحلت
+   مع قصّة ds-dup (القاعدة لم تعد تضعها). */
 .mds-quick-actions-drawer .mds-quick-actions-tile-label {
   display: block;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: clip;
   -webkit-line-clamp: unset;
-  line-clamp: unset;
 }
 
 /* The operations grid (rows=1) keeps its plain icon — the circle is
@@ -326,11 +339,15 @@ a.mds-quick-actions-tile {
 
 .mds-quick-actions-tile-label {
   /* Two lines then «…» (3.3): the clamp holds the two-line budget,
-     the ellipsis the rest; 200% grows it — never a third line. */
+     the ellipsis the rest; 200% grows it — never a third line.
+     قصّة ds-dup (جولة تركيب المحاكاة): مثلث -webkit وحده (نمط
+     الأغلبية: Toast وChartCard وPageHeader...) — القياس الحي
+     محركين أثبت أنه يقصّ سطرين بالضبط كالخمسة كاملة، فقصّت
+     line-clamp القياسية (ومعها unset نظيرة في الدرج) وحلّ
+     التكرار مع OrderRow.css بلا أي فرق مرسوم. */
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-  line-clamp: 2;
   overflow: hidden;
 }
 

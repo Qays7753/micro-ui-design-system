@@ -3,21 +3,26 @@
  * MICRO-FINANCE-UI-1.1 §2): الثمانية بالترتيب الثابت في «مشروعي الآن»
  * و«المالية» معاً، ق2 (الصندوق الواحد: سبعة بلا «تحويل»)، وكل زر يفتح
  * نموذجه القائم على الخيار الصحيح مباشرة («طلب» بتاريخ الغد، والاتجاه
- * مقفول من الزر فلا يظهر سؤال التحصيل/السداد ولا سؤال الإيداع/السحب).
+ * مقفول من الزر فلا يظهر سؤال التحصيل/السداد ولا سؤال الإيداع/السحب)
+ * ثم يُحفظ ويُتحقق من الرصيد.
+ *
+ * ملاحظة بنية (درس الجلسة السابقة): App يلف نفسه بـSimProvider داخلي،
+ * فأي مسبار خارج «App» يقرأ مخزناً آخر لا تستهلكه الواجهة — لذلك كل
+ * التحقق هنا عبر DOM الحي (عنوان الورقة وخياراتها والرصيد المعروض)
+ * لا عبر قراءة الحالة مباشرة.
  */
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { App } from '../App';
-import { SimProvider, useSim } from '../state/store';
+import { SimProvider } from '../state/store';
 import { FUNDS, SIM_TODAY } from '../data';
 import { drawerItemsFor, quickDrawerSheetOf } from './parts';
 import { QUICK_DRAWER } from '../texts';
 
 afterEach(cleanup);
-beforeEach(async () => {
+beforeEach(() => {
   window.localStorage.clear();
   window.history.replaceState({}, '');
-  await new Promise((r) => setTimeout(r, 25));
 });
 
 async function press(el: Element) {
@@ -30,6 +35,16 @@ async function press(el: Element) {
   });
 }
 
+/** قيم البداية (§5.2.2): الكاش 271.250 والحساب 327.250 والمحفظة −3.000
+ *  والإجمالي 595.500 — كل تدفق يبدأ من بذرة نظيفة فتُحسب أرقامه حرفياً. */
+const TOTAL0 = '595.500';
+
+async function settle(ms = 300) {
+  await act(async () => {
+    await new Promise((r) => setTimeout(r, ms));
+  });
+}
+
 function renderApp() {
   return render(
     <SimProvider>
@@ -38,25 +53,230 @@ function renderApp() {
   );
 }
 
-let simState: ReturnType<typeof useSim> | null = null;
-function StateProbe() {
-  simState = useSim();
-  return null;
+/** دخول المالك (شاشة الأدوار أولاً) ثم «مشروعي الآن». */
+async function enterOwner() {
+  renderApp();
+  await waitFor(() => expect(document.querySelector('[data-sim-role-screen]')).toBeTruthy(), { timeout: 2500 });
+  await press(screen.getByText('ورشة الياسمين للخياطة'));
+  await settle(300);
 }
 
-function renderAppWithProbe() {
-  return render(
-    <SimProvider>
-      <StateProbe />
-      <App />
-    </SimProvider>,
+/** إلى «المالية» بالتبويب (نمط finance-day نفسه). */
+async function goFinance() {
+  const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'المالية')!;
+  await press(tab);
+  await settle(300);
+}
+
+/** أزرار الدرج في شاشة معطاة (أو الأعلى إن لم تُحدد). */
+function drawerButtons(body?: Element | null): HTMLButtonElement[] {
+  const root = body ?? document;
+  return [...root.querySelectorAll<HTMLButtonElement>('.mds-quick-actions-drawer button.mds-quick-actions-tile')];
+}
+
+function drawerButton(label: string, body?: Element | null): HTMLButtonElement {
+  const b = drawerButtons(body).find((x) => (x.textContent ?? '').trim() === label);
+  expect(b, `زر «${label}» في الدرج`).toBeTruthy();
+  return b!;
+}
+
+/** عنوان الورقة العليا — نموذج «بيع أو طلب» بsize="full" فعنوانه
+ *  رأس شريطي (mds-sheet-title-full) والبقية mds-sheet-title. */
+function sheetTitle(): string | null {
+  return (
+    document.querySelector('.mds-sheet-title')?.textContent ??
+    document.querySelector('.mds-sheet-title-full')?.textContent ??
+    null
   );
 }
 
-async function ownerOnToday() {
-  renderAppWithProbe();
-  await press(screen.getByText('ورشة الياسمين للخياطة'));
+/** الإجمالي المعروض: «في الصناديق» في مشروعي الآن، وبطل «رصيدك» في
+ *  المالية — والبطل يرسم ذراع التبديل القديمة والجديدة معاً أثناء
+ *  الحركة فتُقرأ الجديدة وحدها (.mds-value-swap-new). */
+function totalText(): string {
+  const cell = [...document.querySelectorAll('[data-ds-check="metric-small"]')].find((m) =>
+    m.textContent?.includes('في الصناديق'),
+  );
+  if (cell) return cell.querySelector('.mds-value-swap-new')?.textContent ?? '';
+  const heroNew = document.querySelector('.mds-hero-visual .mds-value-swap-new');
+  return heroNew?.textContent ?? '';
 }
+
+/** بلغة صندوق من شبكة «فلوسك» في المالية. */
+function fundTile(name: string): string {
+  const tile = [...document.querySelectorAll('.mds-tile-grid .mds-tile')].find((el) =>
+    el.textContent?.includes(name),
+  );
+  return tile?.querySelector('.mds-tile-value')?.textContent ?? tile?.textContent ?? '';
+}
+
+/** زر «حفظ» شريط إجراءات الورقة العليا (§4.1-3). */
+async function saveBar(label = 'حفظ') {
+  const bars = [...document.querySelectorAll('.mds-sheet .mds-action-bar button')].filter(
+    (b) => (b.textContent ?? '').trim() === label,
+  );
+  expect(bars.length).toBeGreaterThan(0);
+  await press(bars[bars.length - 1]!);
+  await settle(500);
+}
+
+/** الراديو المختار داخل مجموعة مسماة — رقاقات التاريخ role="radio"
+ *  بأسماء عربية، وخيارات راديو المكتبة input حقيقي داخل label. */
+function checkedRadioIn(groupLabel: string): string {
+  const group = document.querySelector(`[role="radiogroup"][aria-label="${groupLabel}"]`);
+  if (!group) return '';
+  const byRole = group.querySelector('[role="radio"][aria-checked="true"]');
+  if (byRole) return byRole.textContent ?? '';
+  const input = group.querySelector<HTMLInputElement>('input[type="radio"]:checked');
+  return input?.closest('label')?.textContent ?? '';
+}
+
+/** كتابة في حقل بالتسمية. */
+function type(label: RegExp, value: string) {
+  const field = screen.getByLabelText(label) as HTMLInputElement;
+  fireEvent.change(field, { target: { value } });
+}
+
+/** إضافة بند حر بسعر في نموذج «بيع أو طلب» (نمط finance-day نفسه). */
+async function addLine(desc: string, price: string) {
+  await press(screen.getByRole('button', { name: 'إضافة منتج' }));
+  const search = (await screen.findByPlaceholderText('اكتب اسم المنتج أو الوصف')) as HTMLInputElement;
+  fireEvent.change(search, { target: { value: desc } });
+  await settle(60);
+  await press(screen.getByRole('button', { name: new RegExp(desc) }));
+  const priceField = screen.getByLabelText(/سعر البيع للوحدة/) as HTMLInputElement;
+  fireEvent.change(priceField, { target: { value: price } });
+  await press(screen.getByRole('button', { name: 'حفظ' }));
+  await settle(60);
+}
+
+/** تدفق زر واحد من شاشة واحدة: يضغط، ويتحقق من عنوان النموذج وخياره،
+ *  ثم يحفظ ويتحقق من الرصيد. */
+const FLOWS: { value: string; label: string; run: (screen9: 'today' | 'finance') => Promise<void> }[] = [
+  {
+    value: 'sale',
+    label: 'بيع',
+    run: async () => {
+      expect(sheetTitle()).toBe('بيع أو طلب');
+      // الوضع «بيع»: رقاقة «اليوم» مختارة، وسؤال الفلوس بصيغة البيع.
+      expect(checkedRadioIn('تاريخ التسليم المخطط')).toContain('اليوم');
+      expect(screen.getByText('هل حصّلت مبلغاً الآن؟')).toBeTruthy();
+      await addLine('صينية كنافة', '10.000');
+      await saveBar('حفظ وتم التسليم');
+      expect(totalText()).toBe('605.500'); // +10.000
+    },
+  },
+  {
+    value: 'collect',
+    label: 'تحصيل',
+    run: async () => {
+      expect(sheetTitle()).toBe('تحصيل أو سداد');
+      // الاتجاه مقفول على التحصيل: لا سؤال «العملية»، وخيار التحصيل ظاهر.
+      expect(screen.queryByRole('radiogroup', { name: 'العملية' })).toBeNull();
+      expect(screen.getByText('مستحق سابق')).toBeTruthy();
+      type(/الاسم/, 'زياد العمري');
+      const prior = screen.getByRole('checkbox', { name: /مستحق سابق/ });
+      await press(prior);
+      type(/المبلغ/, '5.000');
+      await saveBar();
+      expect(totalText()).toBe('600.500'); // +5.000
+    },
+  },
+  {
+    value: 'expense',
+    label: 'مصروف',
+    run: async () => {
+      expect(sheetTitle()).toBe('مصروف أو شراء');
+      expect(screen.getByText('مدفوع بالكامل')).toBeTruthy();
+      type(/المبلغ/, '3.000');
+      await press(screen.getByText('مواد وتغليف'));
+      await saveBar();
+      expect(totalText()).toBe('592.500'); // −3.000
+    },
+  },
+  {
+    value: 'order',
+    label: 'طلب',
+    run: async (which) => {
+      expect(sheetTitle()).toBe('بيع أو طلب');
+      // الوضع «طلب»: رقاقة «غداً» مختارة، وسؤال الفلوس بصيغة الدفعة.
+      expect(checkedRadioIn('تاريخ التسليم المخطط')).toContain('غداً');
+      expect(screen.getByText('هل استلمت دفعة؟')).toBeTruthy();
+      await addLine('عباية سهرة', '10.000');
+      type(/اسم العميل/, 'ليلى نصر');
+      // الدفعة الافتراضية «المبلغ كاملاً» — دفعة مقدمة على طلب الغد.
+      await saveBar('حفظ');
+      expect(totalText()).toBe('605.500'); // دفعة مقدمة +10.000
+      if (which === 'today') {
+        // والطلب نفسه في مجموعة «غداً» من «طلبات اليوم والغد» (صفه
+        // باسم عميلته — البند في ورقته).
+        const groups = document.querySelector('.sim-day-group--today')?.parentElement;
+        const ghada = [...(groups?.querySelectorAll('.sim-day-group') ?? [])].find(
+          (g) => g.textContent === 'غداً',
+        );
+        expect(ghada?.parentElement?.textContent).toContain('ليلى نصر');
+      }
+    },
+  },
+  {
+    value: 'pay',
+    label: 'سداد',
+    run: async () => {
+      expect(sheetTitle()).toBe('تحصيل أو سداد');
+      // الاتجاه مقفول على السداد: لا سؤال «العملية»، وخيار السداد ظاهر.
+      expect(screen.queryByRole('radiogroup', { name: 'العملية' })).toBeNull();
+      expect(screen.getByText('التزام سابق')).toBeTruthy();
+      type(/الاسم/, 'مؤسسة النور');
+      await press(screen.getByRole('checkbox', { name: /التزام سابق/ }));
+      type(/المبلغ/, '4.000');
+      await saveBar();
+      expect(totalText()).toBe('591.500'); // −4.000
+    },
+  },
+  {
+    value: 'withdraw',
+    label: 'سحب',
+    run: async () => {
+      expect(sheetTitle()).toBe('إيداع أو سحب شخصي');
+      // الاتجاه مقفول على السحب: لا مفتاح «العملية»، والنوع «سحب شخصي».
+      expect(screen.queryByRole('radiogroup', { name: 'العملية' })).toBeNull();
+      expect(checkedRadioIn('النوع')).toContain('سحب شخصي');
+      type(/المبلغ/, '4.000');
+      await saveBar();
+      expect(totalText()).toBe('591.500'); // −4.000
+    },
+  },
+  {
+    value: 'deposit',
+    label: 'إيداع',
+    run: async () => {
+      expect(sheetTitle()).toBe('إيداع أو سحب شخصي');
+      // الاتجاه مقفول على الإيداع: المصدر «من مالي الشخصي».
+      expect(screen.queryByRole('radiogroup', { name: 'العملية' })).toBeNull();
+      expect(checkedRadioIn('المصدر')).toContain('من مالي الشخصي');
+      type(/المبلغ/, '6.000');
+      await saveBar();
+      expect(totalText()).toBe('601.500'); // +6.000
+    },
+  },
+  {
+    value: 'transfer',
+    label: 'تحويل',
+    run: async (which) => {
+      expect(sheetTitle()).toBe('تحويل');
+      type(/المبلغ/, '45');
+      await saveBar();
+      // التحويل لا يمس الإجمالي — يبدّل الصندوقين (الافتراضيان:
+      // من درج الكاش إلى الحساب — نمط finance-day نفسه).
+      if (which === 'today') {
+        expect(totalText()).toBe(TOTAL0); // الإجمالي كما هو
+        await goFinance();
+      }
+      expect(fundTile('درج الكاش')).toContain('226.250'); // 271.250 − 45
+      expect(fundTile('الحساب')).toContain('372.250'); // 327.250 + 45
+    },
+  },
+];
 
 describe('درج الأزرار السريعة (القرار 81ب — §2)', () => {
   test('مفاتيح الأوراق: «بيع» نموذج اليوم، و«طلب» نموذج الغد (الطلب بموعد — P-60)، والبقية مفتاح الحركة', () => {
@@ -87,78 +307,26 @@ describe('درج الأزرار السريعة (القرار 81ب — §2)', () 
   });
 
   test('الثمانية بالترتيب الثابت في «مشروعي الآن» — «بيع» المميزة أولًا — وفي «المالية» كذلك', async () => {
-    await ownerOnToday();
-    const drawer = document.querySelector('.mds-quick-actions-drawer');
-    expect(drawer).toBeTruthy();
-    const buttons = [...drawer!.querySelectorAll('button.mds-quick-actions-tile')];
+    await enterOwner();
+    const buttons = drawerButtons(document.querySelector('[data-sim-screen-body="today"]'));
     expect(buttons.map((b) => b.textContent)).toEqual([
       'بيع', 'تحصيل', 'مصروف', 'طلب', 'سداد', 'سحب', 'إيداع', 'تحويل',
     ]);
-    expect(buttons[0].className).toContain('mds-quick-actions-tile--featured');
+    expect(buttons[0]!.className).toContain('mds-quick-actions-tile--featured');
     // أسماء القارئ من عمود «للقارئ» §2.2.
-    expect(buttons[3].getAttribute('aria-label')).toBe('طلب جديد بموعد');
+    expect(buttons[3]!.getAttribute('aria-label')).toBe('طلب جديد بموعد');
 
     // والمالية: الدرج نفسه (الترتيب واحد في الشاشتين — اليد تحفظ المكان).
-    await press(screen.getAllByText('المالية')[0]!);
-    await act(async () => {
-      await new Promise((r) => setTimeout(r, 200));
-    });
-    const financeDrawer = document.querySelector('[data-sim-screen-body="finance"] .mds-quick-actions-drawer');
-    expect(financeDrawer).toBeTruthy();
-    const financeButtons = [...financeDrawer!.querySelectorAll('button.mds-quick-actions-tile')];
+    await goFinance();
+    const financeButtons = drawerButtons(document.querySelector('[data-sim-screen-body="finance"]'));
     expect(financeButtons.map((b) => b.textContent)).toEqual([
       'بيع', 'تحصيل', 'مصروف', 'طلب', 'سداد', 'سحب', 'إيداع', 'تحويل',
     ]);
   }, 30000);
 
-  test('«سداد» يفتح نموذج التحصيل مقفولًا على السداد — سؤال «العملية» لا يظهر', async () => {
-    await ownerOnToday();
-    const drawer = document.querySelector('.mds-quick-actions-drawer')!;
-    const pay = [...drawer.querySelectorAll('button.mds-quick-actions-tile')].find((b) =>
-      (b.textContent ?? '').includes('سداد'),
-    )!;
-    await press(pay);
-    expect(simState!.ui.sheet).toBe('movement:pay');
-    // الاتجاه من الزر مباشرة: لا سؤال (مفتاح «العملية» مخفي)، وخيار
-    // «التزام سابق» هو نص السداد.
-    expect(screen.queryByRole('radiogroup', { name: 'العملية' })).toBeNull();
-    expect(screen.getByText('التزام سابق')).toBeTruthy();
-  }, 30000);
-
-  test('«سحب» يفتح نموذج المالك مقفولًا على السحب — و«طلب» نموذج البيع بتاريخ الغد', async () => {
-    await ownerOnToday();
-    const drawer = document.querySelector('.mds-quick-actions-drawer')!;
-    const withdraw = [...drawer.querySelectorAll('button.mds-quick-actions-tile')].find((b) =>
-      (b.textContent ?? '').includes('سحب'),
-    )!;
-    await press(withdraw);
-    expect(simState!.ui.sheet).toBe('movement:withdraw');
-    expect(screen.getByText('سحب شخصي')).toBeTruthy();
-
-    // «طلب»: نموذج البيع بتاريخ الغد — بعد اليوم = طلب (P-60).
-    const close = document.querySelector('[data-ds-check="sheet"] .mds-icon-button');
-    await press(close!);
-    await act(async () => {
-      await new Promise((r) => setTimeout(r, 200));
-    });
-    const order = [...drawer.querySelectorAll('button.mds-quick-actions-tile')].find((b) =>
-      (b.textContent ?? '').includes('طلب'),
-    )!;
-    await press(order);
-    const tomorrow = (() => {
-      const d = new Date(`${SIM_TODAY}T00:00:00`);
-      d.setDate(d.getDate() + 1);
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    })();
-    expect(simState!.ui.sheet).toBe(`newOrder:${tomorrow}`);
-  }, 30000);
-
   test('«حوّل» حُذف من عنوان «فلوسك» في «المالية» (81ب-4: فعل واحد في مكان واحد)', async () => {
-    await ownerOnToday();
-    await press(screen.getAllByText('المالية')[0]!);
-    await act(async () => {
-      await new Promise((r) => setTimeout(r, 200));
-    });
+    await enterOwner();
+    await goFinance();
     const finance = document.querySelector('[data-sim-screen-body="finance"]');
     expect(finance).toBeTruthy();
     // لا زر «حوّل» في الشاشة كلها — الفعل صار زر «تحويل» في الدرج وحده.
@@ -167,9 +335,25 @@ describe('درج الأزرار السريعة (القرار 81ب — §2)', () 
     );
     expect(hawwal.length).toBe(0);
     // وزر «تحويل» موجود في الدرج.
-    const transfer = [...finance!.querySelectorAll('button.mds-quick-actions-tile')].find((b) =>
-      (b.textContent ?? '').includes('تحويل'),
-    );
-    expect(transfer).toBeTruthy();
+    expect(drawerButtons(finance).some((b) => (b.textContent ?? '').includes('تحويل'))).toBe(true);
   }, 30000);
+
+  // ── التدفقات الثمانية من الشاشتين: يضغط، ويتحقق من عنوان النموذج
+  //    وخياره، ثم يحفظ ويتحقق من الرصيد (بند الاختبار 3 من الجزء 1). ──
+  for (const flow of FLOWS) {
+    test(`من «مشروعي الآن»: «${flow.label}» يفتح نموذجه على خياره ويحفظ ويتحقق من الرصيد`, async () => {
+      await enterOwner();
+      await press(drawerButton(flow.label, document.querySelector('[data-sim-screen-body="today"]')));
+      await settle(400);
+      await flow.run('today');
+    }, 30000);
+
+    test(`من «المالية»: «${flow.label}» يفتح نموذجه على خياره ويحفظ ويتحقق من الرصيد`, async () => {
+      await enterOwner();
+      await goFinance();
+      await press(drawerButton(flow.label, document.querySelector('[data-sim-screen-body="finance"]')));
+      await settle(400);
+      await flow.run('finance');
+    }, 30000);
+  }
 });
