@@ -440,4 +440,36 @@ describe('OrderRow market R2 §5 — صف «إعلاناتي» المجمّعة:
     const wrap = row.querySelector('.mds-order-row-action-wrap') as HTMLElement;
     expect(text.contains(wrap)).toBe(false);
   });
+
+  it('MICRO-ORDERS-CALENDAR أ6: عمود النهاية الحر — عقدة المضيف بعد عمود النص، وبلا خاصية لا شيء يتغير', () => {
+    const { container } = render(
+      <OrderRow
+        label="سلمى الحوراني"
+        caption={['جلسة قياس · طلب 1210']}
+        trailing={
+          <>
+            <span>11:00 ص</span>
+            <span className="mds-status-badge">بانتظار الدفع</span>
+          </>
+        }
+      />,
+    );
+    const row = container.querySelector('.mds-order-row') as HTMLElement;
+    const trailing = row.querySelector('.mds-order-row-trailing') as HTMLElement;
+    expect(trailing).not.toBeNull();
+    // العمود بعد عمود النص (نهاية الصف) ويحمل عقدة المضيف كما هي
+    const text = row.querySelector('.mds-order-row-text') as HTMLElement;
+    expect(text.contains(trailing)).toBe(false);
+    expect(trailing.textContent).toContain('11:00 ص');
+    expect(trailing.textContent).toContain('بانتظار الدفع');
+    // والعقد: عمود مستقل لا ينكمش بمحاذاة النهاية وفواصل الأسطر
+    const css = readFileSync(join(__dirname, 'OrderRow.css'), 'utf8');
+    expect(css).toMatch(
+      /\.mds-order-row-trailing \{[^}]*flex: none[^}]*flex-direction: column[^}]*align-items: flex-end/s,
+    );
+    expect(css).toMatch(/\.mds-order-row-trailing \{[^}]*gap: var\(--mds-layout-row-line-gap\)/s);
+    // بلا الخاصية: لا عمود أصلاً — لا يتغير مضيف آخر
+    const plain = render(<OrderRow label="أ" caption={['ب']} />);
+    expect(plain.container.querySelector('.mds-order-row-trailing')).toBeNull();
+  });
 });

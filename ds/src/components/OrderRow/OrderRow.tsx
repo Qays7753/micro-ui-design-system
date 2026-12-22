@@ -51,6 +51,7 @@ export function OrderRow({
   meta,
   more,
   extraStatus,
+  trailing,
   action,
   swipeAction,
   onPress,
@@ -294,6 +295,13 @@ export function OrderRow({
               العنوان. */}
           {statusInline ? rowActionWrap : null}
         </span>
+        {trailing ? (
+          /* MICRO-ORDERS-CALENDAR أ6: the row's own end column — the
+           * host's stack (the tracker's day row: the time on the title's
+           * line, the status badge on the caption's line). The text
+           * column owns the row's line grid; this rides its end. */
+          <span className="mds-order-row-trailing">{trailing}</span>
+        ) : null}
         {statusAtEnd && (status || extraStatus) ? (
           /* هـ.4: شارة الحالة (ومعها الثانية) في نهاية الصف — بعد عمود
              النص — فالعنوان يملك سطره والشارة تقرأ حكم الصف في آخره. */
