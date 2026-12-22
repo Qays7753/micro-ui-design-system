@@ -896,6 +896,10 @@ export declare const arBase: {
         readonly kind: "screen-reader";
         readonly text: "{name}، فيه طلبات متأخرة";
     };
+    readonly 'month.srCellSelected': {
+        readonly kind: "screen-reader";
+        readonly text: "{name}، مختار";
+    };
     readonly 'month.collapseToWeek': {
         readonly kind: "button";
         readonly text: "اطوِ إلى أسبوع";
@@ -3015,6 +3019,22 @@ export declare const arBase: {
     readonly 'monthGrid.collapseSweep': {
         readonly kind: "badge";
         readonly text: "اكتساح حي";
+    };
+    readonly 'monthGrid.tileStates': {
+        readonly kind: "badge";
+        readonly text: "طلبات بالمربعات البيضاء";
+    };
+    readonly 'monthGrid.tileTodaySelected': {
+        readonly kind: "badge";
+        readonly text: "اليوم ومختاره معاً";
+    };
+    readonly 'monthGrid.tileFold': {
+        readonly kind: "badge";
+        readonly text: "الشهر ينطوي بالتمرير";
+    };
+    readonly 'monthGrid.tileFoldHint': {
+        readonly kind: "help";
+        readonly text: "مرّر داخل الصندوق: الشهر ينطوي مع الإصبع إلى أسبوع اليوم المختار، والمقبض والسهمان يحملان سلوك القرار 81، والسحب لليمين يأتي بالتالي.";
     };
     readonly 'state.monthTitle': {
         readonly kind: "badge";
@@ -7378,6 +7398,10 @@ export declare const ar: {
         readonly kind: "screen-reader";
         readonly text: "{name}، فيه طلبات متأخرة";
     };
+    'month.srCellSelected': {
+        readonly kind: "screen-reader";
+        readonly text: "{name}، مختار";
+    };
     'month.collapseToWeek': {
         readonly kind: "button";
         readonly text: "اطوِ إلى أسبوع";
@@ -9406,6 +9430,22 @@ export declare const ar: {
         readonly kind: "badge";
         readonly text: "اكتساح حي";
     };
+    'monthGrid.tileStates': {
+        readonly kind: "badge";
+        readonly text: "طلبات بالمربعات البيضاء";
+    };
+    'monthGrid.tileTodaySelected': {
+        readonly kind: "badge";
+        readonly text: "اليوم ومختاره معاً";
+    };
+    'monthGrid.tileFold': {
+        readonly kind: "badge";
+        readonly text: "الشهر ينطوي بالتمرير";
+    };
+    'monthGrid.tileFoldHint': {
+        readonly kind: "help";
+        readonly text: "مرّر داخل الصندوق: الشهر ينطوي مع الإصبع إلى أسبوع اليوم المختار، والمقبض والسهمان يحملان سلوك القرار 81، والسحب لليمين يأتي بالتالي.";
+    };
     'state.monthTitle': {
         readonly kind: "badge";
         readonly text: "عنوان الشهر";
@@ -10746,6 +10786,13 @@ export declare const pluralNouns: {
         readonly two: "عنصران";
         readonly few: "عناصر";
         readonly many: "عنصر";
+    };
+    readonly dayOrders: {
+        readonly zero: "لا طلبات";
+        readonly one: "طلب واحد";
+        readonly two: "طلبان";
+        readonly few: "طلبات";
+        readonly many: "طلبًا";
     };
     readonly tiers: {
         readonly zero: "شريحة";
