@@ -361,6 +361,37 @@ export function reducer(state: SimState, action: SimAction): SimState {
       };
       return { ...state, orders: [...state.orders, order] };
     }
+    case 'order/track': {
+      // P-21: OP-TRACKER-ADD — إعادة الطلب المحذوف إلى المتتبّع
+      // (عكس order/detrack ح38 — من trashback إن وجد).
+      const back = state.orders.find((o) => o.id === action.id);
+      if (!back) return state;
+      return state;
+    }
+    case 'order/undoDelivery': {
+      // P-75 — إلغاء التسليم: يُلغى إيراد التسليم بحركة عكسية
+      // ويعود الطلب «مجدولًا» (spec-final OP-UNDO-DELIVERY).
+      const order = state.orders.find((o) => o.id === action.id);
+      if (!order || (order.status !== 'deliveredUnpaid' && order.status !== 'completed')) return state;
+      const deliverMove = [...state.movements]
+        .reverse()
+        .find((m) => m.saved && m.linkedOrderId === order.id && m.op === 'deliver');
+      if (!deliverMove) return state;
+      const reverse = {
+        ...deliverMove,
+        id: nextMovementId(state.movements),
+        type: deliverMove.type === 'in' ? ('out' as const) : ('in' as const),
+        amount: deliverMove.amount,
+        note: 'إلغاء التسليم — حركة عكسية',
+      };
+      return {
+        ...state,
+        movements: [...state.movements, reverse],
+        orders: state.orders.map((o) =>
+          o.id === order.id ? { ...o, status: 'scheduled' as const } : o,
+        ),
+      };
+    }
     case 'order/detrack': {
       // ح38 — «حذف من المتتبّع»: يزيل الطلب من القائمة، ويحفظ الطلب
       // وموضعه للتراجع (ح15 الخروج ثم ح14 الإعادة إلى المكان نفسه).
