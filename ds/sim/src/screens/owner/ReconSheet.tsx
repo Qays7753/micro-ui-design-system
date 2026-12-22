@@ -24,7 +24,6 @@ import {
   AmountField,
   Button,
   ConfirmSheet,
-  InlineBanner,
   KeyValueList,
   ObjectRow,
   Radio,
