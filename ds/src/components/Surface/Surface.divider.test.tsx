@@ -19,14 +19,14 @@ import { join } from 'node:path';
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { ar } from '../../i18n/ar';
-import { BalanceRow } from '../BalanceRow';
-import { LedgerRow } from '../LedgerRow';
-import { LineItemRow } from '../LineItemRow';
-import { MovementRow } from '../MovementRow';
-import { ObjectRow } from '../ObjectRow';
-import { OrderRow } from '../OrderRow';
+import { BalanceRow } from '../BalanceRow/index';
+import { LedgerRow } from '../LedgerRow/index';
+import { LineItemRow } from '../LineItemRow/index';
+import { MovementRow } from '../MovementRow/index';
+import { ObjectRow } from '../ObjectRow/index';
+import { OrderRow } from '../OrderRow/index';
 import { Surface } from '../Surface';
-import { TransferRow } from '../TransferRow';
+import { TransferRow } from '../TransferRow/index';
 
 const css = (rel: string) =>
   readFileSync(join(__dirname, rel), { encoding: 'utf-8' });

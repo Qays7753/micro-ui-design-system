@@ -41,7 +41,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from
 import { flushSync } from '../../lib/flush-sync';
 import { usePress } from '../../lib/use-press';
 import { ClearIcon, CloseIcon, HistoryIcon, MoreIcon, SearchIcon } from '../../icons';
-import { Skeleton } from '../Skeleton/Skeleton';
+import { Skeleton } from '../Skeleton/index';
 import { t } from '../../i18n/ar';
 import { getToken } from '../../tokens/tokens';
 import type { ContextBarProps } from './ContextBar.types';
