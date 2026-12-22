@@ -293,14 +293,13 @@ describe('P-61 — المنتجات في اختيار البند، والربح 
     await act(async () => {
       await new Promise((r) => setTimeout(r, 300));
     });
-    // عند فتح النموذج لبيع جديد تنفتح P-61 مباشرة؛ وإن لم تفتح فزرها.
-    if (!document.querySelector('[aria-label="اختيار بند"]')) {
-      await press(screen.getByRole('button', { name: 'إضافة منتج' }));
-      await act(async () => {
-        await new Promise((r) => setTimeout(r, 300));
-      });
-    }
-    await waitFor(() => expect(document.querySelector('[aria-label="اختيار بند"]')).toBeTruthy());
+    // الورقة المدمجة (الثاني — P-60 على Sheet المكتبة): P-61 تفتح بزرها
+    // «إضافة منتج» داخل النموذج.
+    await press(screen.getByRole('button', { name: 'إضافة منتج' }));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 350));
+    });
+    await waitFor(() => expect(document.querySelector('[aria-label="إضافة منتج"]')).toBeTruthy(), { timeout: 2500 });
   }
 
   it('المنتجات النشطة أولاً بالسعر، والضغط يضيف بنداً بتكلفته (ربح متوقع)، والمؤرشفة لا تُقترح', async () => {
@@ -308,7 +307,7 @@ describe('P-61 — المنتجات في اختيار البند، والربح 
     // المؤرشفة (مرايل عمل) لا تُقترح منتجًا — صف المنتج يحمل سعره
     // («مرايل عمل · 3.500 د»)؛ أما وصفها في أوصاف الطلبات السابقة فباقٍ
     // (P-61-3: الأوصاف النصية السابقة المطابقة — ليست منتجات).
-    const picker = document.querySelector('[aria-label="اختيار بند"]')!;
+    const picker = document.querySelector('[aria-label="إضافة منتج"]')!;
     expect(
       [...picker.querySelectorAll('button')].some((b) => /مرايل عمل · [\d.]+ د/.test(b.textContent ?? '')),
     ).toBe(false);
@@ -425,13 +424,11 @@ async function openPickerForOrder() {
   await act(async () => {
     await new Promise((r) => setTimeout(r, 300));
   });
-  if (!document.querySelector('[aria-label="اختيار بند"]')) {
-    await press(screen.getByRole('button', { name: 'إضافة منتج' }));
-    await act(async () => {
-      await new Promise((r) => setTimeout(r, 300));
-    });
-  }
-  await waitFor(() => expect(document.querySelector('[aria-label="اختيار بند"]')).toBeTruthy());
+  await press(screen.getByRole('button', { name: 'إضافة منتج' }));
+  await act(async () => {
+    await new Promise((r) => setTimeout(r, 350));
+  });
+  await waitFor(() => expect(document.querySelector('[aria-label="إضافة منتج"]')).toBeTruthy(), { timeout: 2500 });
 }
 
 describe('زر الأداة 1 — قرار المالك', () => {
