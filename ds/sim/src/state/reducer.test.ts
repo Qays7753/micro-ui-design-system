@@ -169,12 +169,8 @@ describe('SA3 · التسليم بحالات مانج (ر3.3 / §4.1)', () => {
     const s = run(S(), { type: 'order/deliver', id: '1190' });
     expect(s.orders.find((o) => o.id === '1190')!.status).toBe('scheduled');
   });
-  it('order/status clears the needsReview flag and the مانج status stays مجدول', () => {
-    const s = run(S(), { type: 'order/status', id: '1203' });
-    const o = s.orders.find((x) => x.id === '1203')!;
-    expect(o.needsReview).toBeUndefined();
-    expect(o.status).toBe('scheduled');
-  });
+  // «اعتماد طلب يحتاج مراجعة» حُذف: القرار 80 ألغى needsReview
+  // و«اعتمد الطلب» — 1203 يبقى مجدولًا بتاريخه (30/11 مستقبل).
 });
 
 describe('SA3 · تحصيل مستحق (ر2.3)', () => {

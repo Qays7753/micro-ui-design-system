@@ -10,7 +10,6 @@
 import { afterEach, describe, expect, test } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { SimProvider, useSim, useSimDispatch } from '../../../state/store';
-import { App } from '../../../App';
 import { ObjectSheetShell } from '../../Sheets';
 
 afterEach(cleanup);
