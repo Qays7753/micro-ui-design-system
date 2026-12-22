@@ -33,8 +33,10 @@ import {
   TabBar,
   TabBarTab,
   TableIcon,
+  ChartBars,
   formatMoney,
   getMoneyTexts,
+  useAmountVisibility,
 } from '@micro/ds';
 import {
   NavDeliveryIcon,
@@ -576,7 +578,10 @@ export function QuickActionsRow({ onPress }: { onPress: (value: string) => void 
         fullLabel: a.fullLabel,
         icon:
           a.value === 'sale' ? (
-            <OpSaleIcon />
+            /* MAIN-SCREENS 3.3: البلاطة المميزة بوزن Fill (القرار 12/2026 —
+               كان Regular حتى يولد وزن Fill، فولد الآن فتُستبدل خاصية واحدة
+               كما وعد التعليق القديم). */
+            <OpSaleIcon weight="fill" />
           ) : a.value === 'collect_pay' ? (
             <OpCollectPayIcon />
           ) : a.value === 'expense' ? (
@@ -621,7 +626,10 @@ export function QuickActionsGrid({ onPress }: { onPress: (value: string) => void
         featured: a.value === 'sale',
         icon:
           a.value === 'sale' ? (
-            <OpSaleIcon />
+            /* MAIN-SCREENS 3.3: البلاطة المميزة بوزن Fill (القرار 12/2026 —
+               كان Regular حتى يولد وزن Fill، فولد الآن فتُستبدل خاصية واحدة
+               كما وعد التعليق القديم). */
+            <OpSaleIcon weight="fill" />
           ) : a.value === 'collect_pay' ? (
             <OpCollectPayIcon />
           ) : a.value === 'expense' ? (
@@ -764,8 +772,7 @@ export interface WeekBarsProps {
  */
 export function WeekBars({ values, label, ariaLabel, onAskAbout, todayIndex }: WeekBarsProps) {
   const [table, setTable] = useState(false);
-  const [scrub, setScrub] = useState<number | null>(null);
-  const max = Math.max(...values, 1);
+  const { hidden } = useAmountVisibility();
   // الجزء 3: الإضاءة الجذرية — اليوم إن كان في الأسبوع الظاهر؛ وإلا
   // فأحدث يوم فيه دخل فعلاً (لا آخر فتحة بلا دخل فتختفي التراكوتا).
   const todayIdx = typeof todayIndex === 'number' ? todayIndex : -1;
@@ -776,17 +783,6 @@ export function WeekBars({ values, label, ariaLabel, onAskAbout, todayIndex }: W
     return -1;
   })();
   const highlightIdx = todayIdx >= 0 ? todayIdx : lastDataIdx;
-  // م3 — القصّ الأفقي (مواصفة §8.0: «السحب يبرز العنصر تحت الإصبع
-  // وشارة القيمة» — قصّ أفقي): خريطة x→عمود، والعنصر يلتقط المؤشر فتستمر
-  // السحبة الأفقية ولو خرجت عن الرسم. `touch-action: pan-y` في sim.css
-  // يسلّم العمودي للمتصفح فيمرر الصفحة، والإلغاء (pointercancel) يصفّر
-  // القصّ — لا قفل للتمرير تحت الإصبع.
-  const scrubAt = (el: HTMLElement, clientX: number) => {
-    const rect = el.getBoundingClientRect();
-    const x = clientX - rect.left;
-    const cell = rect.width / values.length;
-    setScrub(Math.min(values.length - 1, Math.max(0, Math.floor((rect.width - x) / cell))));
-  };
   return (
     <Surface>
       <div className="sim-chart">
@@ -816,48 +812,21 @@ export function WeekBars({ values, label, ariaLabel, onAskAbout, todayIndex }: W
             />
           </div>
         ) : (
-          <div
-            className="sim-bars"
-            role="img"
+          /* تحسينات 12/2026 (الوكيل الأول): الرسم كله من ChartBars
+             المكتبة — الشارة اللمسية والمحور والسالب وخط الصفر عندها
+             (§8.0/§8.2)، وأرضيات الـ٦٪ المحلية رحلت مع رسم sim-bars:
+             صفرُ الدخل صادق بلا عمود عند المكتبة، والإضاءة توقُف فوق
+             اسم اليوم بlatest. القيم بالدينار (عقد Money رقماً). */
+          <ChartBars
+            className="sim-week-bars"
             aria-label={ariaLabel}
-            onPointerDown={(e) => {
-              e.currentTarget.setPointerCapture?.(e.pointerId);
-              scrubAt(e.currentTarget, e.clientX);
-            }}
-            onPointerMove={(e) => {
-              if (e.buttons === 0) return;
-              scrubAt(e.currentTarget, e.clientX);
-            }}
-            onPointerUp={() => setScrub(null)}
-            onPointerCancel={() => setScrub(null)}
-            onPointerLeave={() => setScrub(null)}
-          >
-            {values.map((v, i) => {
-              const latest = i === highlightIdx;
-              const active = scrub === i;
-              const ratio = v / max;
-              // الجزء 3: اليوم يُرسم دائماً — ولو صفراً دخلُه — فلا يقف اسم
-              // يو م بلا عمود فوقه؛ بقية الأيام الصفرية تبقى صادقة (لا دخل
-              // فلا عمود)، والصغير غير الصفري يحتفظ بأرضه ٦٪.
-              const floor = v === 0 ? (i === todayIdx ? 6 : 0) : 6;
-              return (
-                <div key={i} className="sim-bars__cell">
-                  <span className="sim-bars__stack">
-                    {active ? (
-                      <span className="sim-bars__badge">
-                        <Money value={moneyText(v)} size="md" />
-                      </span>
-                    ) : null}
-                    <div
-                      className={`sim-bars__bar${latest ? ' sim-bars__bar--latest' : ''}${active ? ' sim-bars__bar--active' : ''}`}
-                      style={{ height: `${Math.max(ratio * 100, floor)}%` }}
-                    />
-                  </span>
-                  <span className="sim-bars__day">{DAY_LABELS[i]}</span>
-                </div>
-              );
-            })}
-          </div>
+            items={values.map((v, i) => ({
+              label: DAY_LABELS[i] ?? String(i + 1),
+              value: (v ?? 0) / 1000,
+            }))}
+            latest={highlightIdx}
+            hidden={hidden}
+          />
         )}
       </div>
     </Surface>

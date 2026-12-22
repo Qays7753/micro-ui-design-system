@@ -62,7 +62,7 @@ const ICONS = [
   // MB5 (agent-2, MANAGE-COMPONENTS-SPECS §8.2): quick actions, categories,
   // the scheduled badge, and the line edit — the library renders them by
   // semantic name; the app binds operation/category to icon.
-  { semantic: 'op-sale', phosphor: 'shopping-bag-open', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'op-sale', phosphor: 'shopping-bag-open', weights: ['regular', 'fill'], size: 24, flip: false },
   { semantic: 'op-collect-pay', phosphor: 'arrows-left-right', weights: ['regular'], size: 24, flip: false },
   { semantic: 'op-expense', phosphor: 'receipt', weights: ['regular'], size: 24, flip: false },
   { semantic: 'op-owner', phosphor: 'user-circle', weights: ['regular'], size: 24, flip: false },
