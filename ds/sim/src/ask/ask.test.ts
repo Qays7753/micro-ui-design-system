@@ -267,7 +267,7 @@ describe('SA4 · every later answer computes from the NEW data', () => {
     const s8 = askOwner(changed, 'مين أكثر عميل دفع هالشهر؟');
     expect(amountsOf((s8 as { parts: AskPart[] }).parts)).toEqual([655_000, 655_000, 655_000, 242_500, 180_750]);
     expect((s8 as { parts: AskPart[] }).parts.find((p) => p.kind === 'computed')).toMatchObject({
-      source: 'ح1، ح7، ح10، ح16، ح22',
+      source: 'ح1، ح7، ح10، ح16، ح63' // بعد تاريخ اللوحة صار المفتاح التالي ح63,
     });
   });
   it('after paying 35 of د1, س3 recomputes to 47.500 من 3 عملاء', () => {

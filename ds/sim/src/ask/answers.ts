@@ -24,14 +24,12 @@ function incomeBetween(s: SimStateLike, from: string, to: string): { total: numb
   return { total: rows.reduce((t, m) => t + m.amount, 0), count: rows.length };
 }
 
-/** Total balance across the funds = total of all saved movement effects. */
+/** Total balance across the funds = Σ the three boxes alone. الحركات بلا
+ *  صندوق قيودُ إيرادٍ لا نقدٌ (ترميز Q5 في manageOps: رجل الإيراد بلا
+ *  صندوق والتحصيل وحده صندوقي) فلا تدخل الأرصدة — وإلا كتب «كم في
+ *  الصناديق؟» إيرادَ الفترة نقداً. */
 function totalOf(s: SimStateLike): number {
-  return s.movements.reduce((t, m) => {
-    if (!m.saved) return t;
-    if (m.type === 'in') return t + m.amount;
-    if (m.type === 'out') return t - m.amount;
-    return t; // a transfer nets zero
-  }, 0);
+  return (['cash', 'account', 'wallet'] as const).reduce((t, id) => t + fundOf(s, id), 0);
 }
 
 /** One fund's live balance (fils) — a transfer leaves it and enters the other. */

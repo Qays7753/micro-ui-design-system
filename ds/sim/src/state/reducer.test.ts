@@ -33,7 +33,7 @@ describe('SA3 · role and project', () => {
       { type: 'role/change', role: 'driver' },
     );
     expect(s.role).toBe('driver');
-    expect(s.movements).toHaveLength(23); // 21 saved + draft + the new one
+    expect(s.movements).toHaveLength(64); // 62 saved (بذرة 21 + تاريخ اللوحة 41) + draft + the new one
   });
   it('switching the project keeps the balance untouched (04)', () => {
     const s = run(S(), { type: 'project/switch', project: 'reef' });
@@ -46,7 +46,7 @@ describe('SA3 · amounts hidden (ر2.4)', () => {
   it('hiding persists in the state the screens read', () => {
     const s = run(S(), { type: 'amountsHidden/set', hidden: true });
     expect(s.amountsHidden).toBe(true);
-    expect(s.movements).toHaveLength(22); // untouched data
+    expect(s.movements).toHaveLength(63); // untouched data
   });
 });
 
@@ -61,7 +61,7 @@ describe('SA3 · سجّل حركة (ر2.1 / ر2.2)', () => {
     expect(fundBalance(s.movements, 'wallet')).toBe(-3_000);
     expect(totalBalance(s.movements)).toBe(595_500 + 145_750);
     const added = s.movements[s.movements.length - 1]!;
-    expect(added.id).toBe('ح22');
+    expect(added.id).toBe('ح63'); // بعد ح21 البذرة و history اللوحة حتى ح62
     expect(added.saved).toBe(true);
     expect(added.op).toBe('sale'); // الاحتياط الميكانيكي: داخل ← بيع أو طلب
   });
@@ -80,14 +80,14 @@ describe('SA3 · سجّل حركة (ر2.1 / ر2.2)', () => {
       type: 'movement/save',
       input: { type: 'transfer', from: 'cash', to: 'cash', amount: 10_000, party: null, note: '' },
     });
-    expect(s.movements).toHaveLength(22); // the initial 21 saved + the draft
+    expect(s.movements).toHaveLength(63); // the initial 62 saved + the draft
   });
   it('a zero or negative amount is refused', () => {
     const s = run(S(), {
       type: 'movement/save',
       input: { type: 'in', fund: 'cash', amount: 0, party: null, note: '' },
     });
-    expect(s.movements).toHaveLength(22);
+    expect(s.movements).toHaveLength(63); // 62 saved + draft (تاريخ اللوحة زاد البذرة)
   });
 });
 
@@ -199,7 +199,7 @@ describe('SA3 · تحصيل مستحق (ر2.3)', () => {
   it('an over-payment never lands («اكتب مبلغاً حتى 45 د»)', () => {
     const s = run(S(), { type: 'debt/pay', debtId: 'د1', amount: 46_000, fund: 'cash' });
     expect(s.debts.find((x) => x.id === 'د1')!.remaining).toBe(45_000);
-    expect(s.movements).toHaveLength(22);
+    expect(s.movements).toHaveLength(63); // 62 saved + draft (تاريخ اللوحة زاد البذرة)
   });
 });
 
