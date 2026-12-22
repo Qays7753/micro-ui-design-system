@@ -292,7 +292,6 @@ export function calculatePricing(input: PricingInput): PricingResult {
       incompleteHint = incompletePhrase(productLabel(input.products[i]!, i));
     }
   } else {
-    const p = input.products[0]!;
     if (costMissing && missingPrices.length) incompleteHint = 'أدخل التكلفة والسعر.';
     else if (costMissing) incompleteHint = MISSING_COST;
     else if (missingPrices.length) incompleteHint = MISSING_PRICE;
