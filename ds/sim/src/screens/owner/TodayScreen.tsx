@@ -93,7 +93,10 @@ export function TodayScreen() {
   const viewOrders = view.orders;
 
   // الأزرار السريعة تفتح ورقة الحركة بمفتاح العملية (C-07 بأ7).
-  const quick = (value: string) => dispatch({ type: 'ui/openSheet', id: `movement:${value}` });
+  // القرار 80ب — «بيع» في الأفعال السريعة يفتح نموذج «بيع أو طلب»
+  // P-60 (لا ورقة الحركة العامة — ملاحظة المالك). البقية كما كانت.
+  const quick = (value: string) =>
+    dispatch({ type: 'ui/openSheet', id: value === 'sale' ? 'saleOrder' : `movement:${value}` });
 
   // MAIN-SCREENS 2.3 (P-10) — بطل «مبيعات اليوم»: مبيعات اليوم الحية
   // (حركات البيع المسجّلة اليوم)، وفرقها عن أمس، وسطر المصدر يعدّ حركات

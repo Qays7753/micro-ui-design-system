@@ -76,6 +76,7 @@ import { LaterMark, moneyText, simPhotoDataUrl, todayNeedsYouList } from './part
 import { PanelLaterSheet, PanelPhotoSheet } from './AccountPanel';
 import { SaveButton } from '../motion/saveButton';
 import { ShortfallChoice } from './owner/forms/ShortfallChoice';
+import { SaleOrderForm } from './owner/forms/SaleOrderForm';
 import { useExpandInPlace } from '../motion/expandInPlace';
 import { minutesSinceOpen } from '../clock';
 import { AskScreen } from '../ask/AskScreen';
@@ -901,7 +902,10 @@ export function NewOperationSheet({ onDismiss }: { onDismiss: () => void }) {
                 <OpOwnerIcon />
               ),
           }))}
-          onPress={(value) => dispatch({ type: 'ui/openSheet', id: `movement:${value}` })}
+          onPress={(value) =>
+            // القرار 80ب: «بيع أو طلب» من «عملية جديدة» يفتح نموذج P-60.
+            dispatch({ type: 'ui/openSheet', id: value === 'sale' ? 'saleOrder' : `movement:${value}` })
+          }
         />
       </SheetBody>
     </Sheet>
@@ -1538,7 +1542,12 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
     const action = QUICK_ACTIONS.find((a) => a.value === sheet.slice('movement:'.length));
     if (action) return <MovementSheet onDismiss={close} preset={{ op: action.op, type: action.type }} />;
   }
-  if (sheet === 'newOrder') return <NewOrderSheet onDismiss={close} />;
+  // القرار 80ب — P-60 «بيع أو طلب»: نموذج واحد يحل محل NewOrderSheet
+  // (ملاحظة المالك: الزر العام كان يفتح ورقة حركة بيدخل وخارج وتحويل).
+  if (sheet === 'newOrder' || sheet === 'saleOrder' || sheet.startsWith('newOrder:')) {
+    const dateInSheet = sheet.startsWith('newOrder:') ? sheet.slice('newOrder:'.length) : undefined;
+    return <SaleOrderForm onDone={close} initialDate={dateInSheet} />;
+  }
   if (sheet === 'newDelivery') return <NewDeliverySheet onDismiss={close} />;
   if (sheet === 'products') {
     // MAIN-SCREENS 3.4/3.5: زوج «الطلبات» — الثانوي «المنتجات» (P-21).
