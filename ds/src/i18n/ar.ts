@@ -321,6 +321,9 @@ export const arBase = {
   'month.srCellToday': { kind: 'screen-reader', text: '{name}، {today}' },
   'month.srCellCount': { kind: 'screen-reader', text: '{name}، {counted}' },
   'month.srCellAttention': { kind: 'screen-reader', text: '{name}، فيه طلبات متأخرة' },
+  // MICRO-ORDERS-CALENDAR ج5 (tile): the selected word rides the tile's
+  // own cell name — «{name}، مختار».
+  'month.srCellSelected': { kind: 'screen-reader', text: '{name}، مختار' },
   // K3.2 (the collapse handle): the button's own names, exactly the
   // standard's words — «اطوِ إلى أسبوع» / «اعرض الشهر كاملاً».
   'month.collapseToWeek': { kind: 'button', text: 'اطوِ إلى أسبوع' },
@@ -1328,6 +1331,9 @@ export const pluralNouns = {
   unread: { zero: 'لا شيء غير مقروء', one: 'غير مقروء واحد', two: 'غير مقروءان', few: 'غير مقروءة', many: 'غير مقروءة' },
   // MonthGrid (§3.5-7): the counted items of a day in a cell's name.
   dayItems: { zero: 'لا عناصر', one: 'عنصر واحد', two: 'عنصران', few: 'عناصر', many: 'عنصر' },
+  // MICRO-ORDERS-CALENDAR أ5/ج5 (tile): the orders calendar's own count
+  // words — «لا طلبات»، «طلب واحد»، «طلبان»، «3 طلبات»، «11 طلبًا».
+  dayOrders: { zero: 'لا طلبات', one: 'طلب واحد', two: 'طلبان', few: 'طلبات', many: 'طلبًا' },
   // PriceTierBuilder (السوق 2.1.11): the counted tier of the minimum
   // hint «أضف {count} على الأقل» — the dual is the accusative after
   // «أضف» (like movements' genitive after «من», BRIEF 24.8's own note).
