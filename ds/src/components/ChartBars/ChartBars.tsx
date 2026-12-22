@@ -221,6 +221,13 @@ export function ChartBars({
             )}
             {scrub === i && !hidden ? (
               <span className="mds-chart-bars-badge">
+                {/* البند 5 من 1.2: حين يعرض المحور القصير تسمية الشارة
+                    اللمسية تعرض الاسم الكامل («22/11/2026 – 28/11/2026»)
+                    كما في §3.5: «اللمس يُظهر قيمة العمود» كاملة — وبلا
+                    قصير تبقى الشارة المبلغ وحده كما كانت. */}
+                {d.shortLabel ? (
+                  <span className="mds-chart-bars-badge-label">{d.label}</span>
+                ) : null}
                 <Money value={Math.abs(d.value)} flow={d.value < 0 ? 'out' : 'in'} size="md" />
               </span>
             ) : null}
@@ -239,8 +246,10 @@ export function ChartBars({
             <span className="mds-chart-bars-label">
               {labelMode === 'ends' && i !== 0 && i !== latest ? null : (
                 <span className="mds-chart-bars-label-text mds-type-caption">
-                  {/* R3 (check 21): the axis date («23/11») isolated LTR. */}
-                  {IsolatedText({ text: d.label })}
+                  {/* R3 (check 21): the axis date («23/11») isolated LTR.
+                      البند 5 من 1.2: القصير تحت المحور، والكامل لقارئ
+                      الشاشة (srName أعلاه) ولشارة اللمس. */}
+                  {IsolatedText({ text: d.shortLabel ?? d.label })}
                 </span>
               )}
             </span>

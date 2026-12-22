@@ -955,6 +955,9 @@ export const arBase = {
   'hero.resumeReceiving': { kind: 'button', text: 'استأنف الاستقبال' },
   'hero.updateFailed': { kind: 'error', text: 'تعذّر التحديث.' },
   'hero.retry': { kind: 'button', text: 'حاول مرة أخرى' },
+  /* لوحة المؤشرات §2.1 (البند 1 من 1.2): الزران في مجموعة باسم
+     «اختصارات» لقارئ الشاشة. */
+  'hero.shortcutsSr': { kind: 'screen-reader', text: 'اختصارات' },
   'orders.showAsList': { kind: 'button', text: 'اعرض كقائمة' },
   'orders.showAsCalendar': { kind: 'button', text: 'اعرض كتقويم' },
   'orders.ordersOfDay': { kind: 'title', text: 'طلبات {day}' },

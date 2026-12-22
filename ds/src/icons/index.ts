@@ -311,6 +311,8 @@ export { ToolShareIcon } from './ToolShareIcon';
 export type { ToolShareIconProps } from './ToolShareIcon';
 export { ToolIdeaIcon } from './ToolIdeaIcon';
 export type { ToolIdeaIconProps } from './ToolIdeaIcon';
+export { InsightsIcon } from './InsightsIcon';
+export type { InsightsIconProps } from './InsightsIcon';
 
 /** Semantic names that flip horizontally in RTL (BRIEF 23.23 + 5.5 transfer). */
 export const RTL_FLIP_ICONS: readonly string[] = ["nav-delivery","back","forward","transfer","movement-in","movement-out","send","tasks","delivery","category-transport"];

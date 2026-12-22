@@ -89,6 +89,8 @@
   --mds-role-selected-pressed: var(--mds-color-brand-selected-pressed);
   --mds-role-selected-ink: var(--mds-color-brand-anchor);
   --mds-role-error: var(--mds-color-status-problem-fg);
+  --mds-role-hero-action-bg: var(--mds-color-value-flash-on-anchor);
+  --mds-role-hero-divider: var(--mds-color-value-flash-on-anchor);
 
   /* Font stacks and font rules (BRIEF 5.3). */
   --mds-font-display: 'Rubik', 'IBM Plex Sans Arabic', sans-serif;
@@ -433,6 +435,7 @@
   --mds-size-ask-button-symbol: 24px;
   --mds-size-micro-symbol-sm: 28px;
   --mds-size-micro-symbol-lg: 96px;
+  --mds-size-hero-headline-min-height: 192px;
 
   /* Motion durations and parameters (BRIEF 7 / 23.14). */
   --mds-motion-duration-press: 80ms;

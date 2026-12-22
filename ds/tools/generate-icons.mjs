@@ -248,6 +248,12 @@ const ICONS = [
   { semantic: 'tool-hour', phosphor: 'timer', weights: ['regular'], size: 24, flip: false },
   { semantic: 'tool-share', phosphor: 'chart-pie-slice', weights: ['regular'], size: 24, flip: false },
   { semantic: 'tool-idea', phosphor: 'lightbulb', weights: ['regular'], size: 24, flip: false },
+  // --- MICRO-DASHBOARD-1.0 §1.2 item 3 (لوحة المؤشرات, approved):
+  //     `insights` — Phosphor Gauge, Regular, never flipped (the owner's
+  //     own image: the period switch above the hero and the finance row's
+  //     20 icon; the EmptyState of a brand-new user carries it too). The
+  //     fallback it replaces would have been the generic chart-bar. ---
+  { semantic: 'insights', phosphor: 'gauge', weights: ['regular'], size: 24, flip: false },
 ];
 
 const RTL_FLIP_ICONS = ICONS.filter((i) => i.flip).map((i) => i.semantic);

@@ -88,7 +88,9 @@ export const tokens = {
     "selected-bg": "brand-selected-bg",
     "selected-pressed": "brand-selected-pressed",
     "selected-ink": "brand-anchor",
-    "error": "status-problem-fg"
+    "error": "status-problem-fg",
+    "hero-action-bg": "value-flash-on-anchor",
+    "hero-divider": "value-flash-on-anchor"
   },
   "font": {
     "display": "'Rubik', 'IBM Plex Sans Arabic', sans-serif",
@@ -500,7 +502,8 @@ export const tokens = {
     "micro-symbol": {
       "sm": 28,
       "lg": 96
-    }
+    },
+    "hero-headline-min-height": 192
   },
   "motion": {
     "duration": {

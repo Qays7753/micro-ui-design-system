@@ -124,6 +124,9 @@
   inset-block-start: var(--mds-space-8);
   inset-inline: 0;
   display: flex;
+  /* البند 5 من 1.2: الاسم الكامل والمبلغ معا في الشارة — مسافة رمز
+     بينهما (المبلغ وحده حين لا قصير: المسافة لا تظهر). */
+  gap: var(--mds-space-4);
   justify-content: center;
   /* F12.4: no layer outside layer.* — the badge rides the content layer
      token over the bars (the Gallery precedent: an explicit content-layer
@@ -212,4 +215,14 @@
   .mds-chart-bars-barzone {
     animation: none;
   }
+}
+
+/* البند 5 من 1.2: شارة اللمس تعرض الاسم الكامل قبل المبلغ حين يعرض
+ * المحور القصير (§3.5: «الشارة تعرض الاسم الكامل والمبلغ بإشارته»). */
+.mds-chart-bars-badge-label {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+  white-space: nowrap;
 }

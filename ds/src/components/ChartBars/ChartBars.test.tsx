@@ -220,3 +220,54 @@ describe('ChartBars (BATCH2-SPECS §8.1/8.2 + MANAGE 3.12)', () => {
     expect(container.querySelector('.mds-chart-bars-negative-value')).toBeNull();
   });
 });
+
+describe('ChartBars shortLabel (لوحة المؤشرات §1.2 البند 5 / §3.5)', () => {
+  it('the axis shows the SHORT label while the screen reader and the touch badge keep the full one', () => {
+    const { container } = render(
+      <ChartBars
+        items={[
+          { label: '22/11/2026 – 28/11/2026', shortLabel: '22/11', value: 120 },
+          { label: '29/11/2026 – 05/12/2026', shortLabel: '29/11', value: 200 },
+        ]}
+      />,
+    );
+    // المحور يحمل القصير
+    const texts = Array.from(container.querySelectorAll('.mds-chart-bars-label-text'));
+    expect(texts.map((t) => t.textContent)).toEqual(['22/11', '29/11']);
+    // وقارئ الشاشة يحمل الكامل
+    const root = container.querySelector('[role="img"]') as HTMLElement;
+    expect(root.getAttribute('aria-label')).toContain('22/11/2026 – 28/11/2026');
+    expect(root.getAttribute('aria-label')).toContain('29/11/2026 – 05/12/2026');
+  });
+
+  it('the touch badge prepends the FULL label when the axis carries the short one', () => {
+    const { container } = render(
+      <ChartBars
+        items={[
+          { label: '22/11/2026 – 28/11/2026', shortLabel: '22/11', value: 120 },
+          { label: '29/11/2026 – 05/12/2026', shortLabel: '29/11', value: 200 },
+        ]}
+      />,
+    );
+    const plot = container.querySelector('.mds-chart-bars-plot') as HTMLElement;
+    plot.getBoundingClientRect = () => ({ left: 0, width: 100 }) as DOMRect;
+    fireEvent.pointerDown(plot, { clientX: 25, pointerId: 1 });
+    const badge = container.querySelector('.mds-chart-bars-badge') as HTMLElement;
+    expect(badge).not.toBeNull();
+    expect(badge.textContent).toContain('22/11/2026 – 28/11/2026');
+    expect(badge.textContent).toContain('120');
+  });
+
+  it('without shortLabel the axis and the badge keep the label as it was', () => {
+    const { container } = render(
+      <ChartBars items={[{ label: '23/11', value: 120 }, { label: '24/11', value: 200 }]} />,
+    );
+    const texts = Array.from(container.querySelectorAll('.mds-chart-bars-label-text'));
+    expect(texts.map((t) => t.textContent)).toEqual(['23/11', '24/11']);
+    const plot = container.querySelector('.mds-chart-bars-plot') as HTMLElement;
+    plot.getBoundingClientRect = () => ({ left: 0, width: 100 }) as DOMRect;
+    fireEvent.pointerDown(plot, { clientX: 25, pointerId: 1 });
+    const badge = container.querySelector('.mds-chart-bars-badge') as HTMLElement;
+    expect(badge.textContent).not.toContain('23/11'); // بلا قصير: المبلغ وحده
+  });
+});
