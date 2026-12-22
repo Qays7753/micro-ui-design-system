@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, StrictMode } from 'react';
 import { render, fireEvent, waitFor, cleanup, act } from '@testing-library/react';
 import { describe, expect, it, vi, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -92,6 +92,21 @@ describe('Sheet (BRIEF 23.11, 23.15)', () => {
       await waitFor(() => expect(onDismiss).toHaveBeenCalledTimes(1));
       unmount();
     }
+  });
+
+  it('DIAGNOSIS 175: Escape closes the sheet under StrictMode — the dev double-effect cycle must not unhook the live registry', async () => {
+    // البند 175: في بناء التطوير يمسح التنظيف المحاكى رمز الورقة من
+    // liveSheets ولا يعيده المُهيّئ (يعمل مرة واحدة) فلا يجيب Escape.
+    // الإضافة داخل جسم التأثير idempotent فتنجو من الدورة المزدوجة.
+    const onDismiss = vi.fn();
+    const { unmount } = render(
+      <StrictMode>
+        <Sheet label={TITLE} onDismiss={onDismiss} />
+      </StrictMode>,
+    );
+    fireEvent.keyDown(window, { key: 'Escape' });
+    await waitFor(() => expect(onDismiss).toHaveBeenCalledTimes(1));
+    unmount();
   });
 
   it('a second dismiss request while closing is a no-op (the exit runs once)', async () => {
