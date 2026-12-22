@@ -56,3 +56,38 @@
 .sim-tool__restart {
   align-self: flex-start;
 }
+
+/* صف «الفترة» (4.2): حقل للقراءة بسهم expand — نمط الحقول بلا شكل زائد. */
+.sim-tool__period {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  inline-size: 100%;
+  min-height: var(--mds-size-touch-min);
+  padding: var(--mds-space-8) 0;
+  background: none;
+  border: 0;
+  text-align: start;
+  cursor: pointer;
+}
+
+.sim-tool__period-label {
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  color: var(--mds-color-text-primary);
+  flex: 1 1 auto;
+  text-align: start;
+}
+
+.sim-tool__period-value {
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  color: var(--mds-color-text-primary);
+}
+
+/* البانر في مكان النتيجة (4.2 مساواة السعر بالتكلفة). */
+.sim-tool__result[data-sim-tool-result='banner']:focus {
+  outline: none;
+}

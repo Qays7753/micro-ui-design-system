@@ -12,9 +12,13 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { App } from '../../App';
 import { SimProvider } from '../../state/store';
+import { resetToolMemory } from '../../tools/toolsMemory';
 
 afterEach(cleanup);
-beforeEach(() => window.localStorage.clear());
+beforeEach(() => {
+  window.localStorage.clear();
+  resetToolMemory();
+});
 
 async function press(el: Element) {
   const target = el.closest('button') ?? el;

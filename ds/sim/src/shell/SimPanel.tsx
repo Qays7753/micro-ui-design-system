@@ -204,6 +204,18 @@ export function SimPanel({
               <span>أداة «قيمة ساعة عملك»</span>
               <span className="sim-panel__row-end">أدواتي 2</span>
             </button>
+            <button
+              type="button"
+              className="sim-panel__row"
+              data-sim-open-quantity-tool=""
+              onClick={() => {
+                dispatch({ type: 'ui/navigate', screen: 'quantityTool', kind: 'forward' });
+                onDismiss();
+              }}
+            >
+              <span>أداة «كم أحتاج أن أبيع؟»</span>
+              <span className="sim-panel__row-end">أدواتي 3</span>
+            </button>
             {/* عيب جولة التصليح 9: جملة أداة قياس الميكروفون انتقلت من
                 ورقة «اسأل» (خطاب مستخدم) إلى هنا — لوحة المطوّر مكانها
                 الطبيعي (ت16/ح36). */}
