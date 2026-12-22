@@ -191,8 +191,11 @@ export function useMonthFold(options: UseMonthFoldOptions): UseMonthFoldResult {
     }, SETTLE_AFTER_MS);
   }, [settle]);
 
-  /* ── The scroll path: one rAF-batched draw per frame (ب3-6). ── */
+  /* ── The scroll path: one rAF-batched draw per frame (ب3-6). The
+   *    listener rides the SCROLLER itself when the host injects one —
+   *    scroll events do not bubble to the window from an inner element. ── */
   useEffect(() => {
+    const scrollTarget: HTMLElement | Window = scroller?.() ?? window;
     const onScroll = (): void => {
       const y = scrollTop();
       if (y !== lastYRef.current) {
@@ -207,19 +210,19 @@ export function useMonthFold(options: UseMonthFoldOptions): UseMonthFoldResult {
       }
       scheduleSettle();
     };
-    window.addEventListener('scroll', onScroll, { passive: true });
+    scrollTarget.addEventListener('scroll', onScroll, { passive: true });
     // The first draw + the re-draw whenever the geometry moves (the
     // month changed, the selection moved the anchor row, the font
     // scale grew the rows) — the render's own effect, no scroll
     // needed.
     apply();
     return () => {
-      window.removeEventListener('scroll', onScroll);
+      scrollTarget.removeEventListener('scroll', onScroll);
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
       if (settleTimerRef.current !== null) window.clearTimeout(settleTimerRef.current);
       cancelAnimation();
     };
-  }, [apply, scheduleSettle, scrollTop, cancelAnimation]);
+  }, [apply, scheduleSettle, scrollTop, cancelAnimation, scroller]);
 
   /* ── The finger state: a touch holds the settle; the first touch
    *    also kills any running completion animation. ── */

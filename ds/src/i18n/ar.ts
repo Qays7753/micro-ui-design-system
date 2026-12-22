@@ -897,6 +897,12 @@ export const arBase = {
   'monthGrid.collapsePHalf': { kind: 'badge', text: 'تقدّم ½' },
   'monthGrid.collapseP1': { kind: 'badge', text: 'تقدّم 1' },
   'monthGrid.collapseSweep': { kind: 'badge', text: 'اكتساح حي' },
+  // MICRO-ORDERS-CALENDAR-1.0 (أ2/أ3): the tile gardens — the approved
+  // orders calendar's own anatomy, its ten states, and the live fold.
+  'monthGrid.tileStates': { kind: 'badge', text: 'طلبات بالمربعات البيضاء' },
+  'monthGrid.tileTodaySelected': { kind: 'badge', text: 'اليوم ومختاره معاً' },
+  'monthGrid.tileFold': { kind: 'badge', text: 'الشهر ينطوي بالتمرير' },
+  'monthGrid.tileFoldHint': { kind: 'help', text: 'مرّر داخل الصندوق: الشهر ينطوي مع الإصبع إلى أسبوع اليوم المختار، والمقبض والسهمان يحملان سلوك القرار 81، والسحب لليمين يأتي بالتالي.' },
   'state.monthTitle': { kind: 'badge', text: 'عنوان الشهر' },
   'lab.periodDayRow': { kind: 'badge', text: 'تنقّل يومي' },
   'lab.periodMonthOnlyRow': { kind: 'badge', text: 'شهر فقط' },
