@@ -57,6 +57,9 @@ export interface SaveButtonProps {
    *  الورقة — شريط مثبّت في حافة اللوحة السفلى يبقى فوق لوحة المفاتيح
    *  (ح12) — بدل زر داخل الجسم المتحرّك. */
   bar?: boolean;
+  /** الفعل النصي الثانوي في الشريط (بار mode وحده — §4.10: «أرشفة»
+   *  بجانب «حفظ»)؛ بلا bar يُتجاهل. */
+  secondary?: { label: string; onPress: () => void };
   className?: string;
 }
 
@@ -69,6 +72,7 @@ export function SaveButton({
   resetOnShown = false,
   closeSheetOnShown = false,
   bar = false,
+  secondary,
   className,
 }: SaveButtonProps) {
   const [phase, setPhase] = useState<SavePhase>('idle');
@@ -123,6 +127,10 @@ export function SaveButton({
         className={className ? `sim-save-bar ${className}` : 'sim-save-bar'}
         disabled={disabled || phase === 'sending' || phase === 'saved'}
         saveState={phase === 'idle' ? undefined : phase}
+        caption={secondary?.label}
+        onRetry={secondary ? () => {
+          if (phase === 'idle' && !disabled) secondary.onPress();
+        } : undefined}
         onPress={press}
         onSaveShown={() => {
           onSaveShown?.();

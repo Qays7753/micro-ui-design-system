@@ -20,6 +20,7 @@ import type {
 } from '../data/types';
 import type { AskResult } from '../ask/types';
 import type { Booking, BookingDriver } from '../data/bookings';
+import type { Product } from '../data/products';
 import type { DeliveryAction, DeliveryUiState, DriverApplyState, DriverProfileEdit, DriverPriceBook } from '../delivery/types';
 import type { MarketAvailability, MarketCondition, MarketListing, MarketOption, MarketPayment, MarketPricing, MarketTier } from '../data/marketTypes';
 import type { PricingInput } from '../tools/pricing';
@@ -95,6 +96,7 @@ export type Screen =
   | 'listingEditor' // محرر الإعلان (S-سوق S-05 — عمق بثلاث خطوات ومعاينة)
   | 'myListings' // عروضي (المورد)
   | 'savedListings' // المحفوظة (قرار 50 — المورد)
+  | 'products' // منتجاتي (P-22 — المالك، الكونسبت §9: تُقترح عند البيع)
   | 'review' // المراجعة (المراجع)
   | 'reports' // البلاغات (المراجع)
   | 'driverPrices' // أسعاري (D-14 — السائق، خطة 1.3)
@@ -429,6 +431,10 @@ export interface SimState {
    *  على الجهاز (المحاكي وحده يخزن)، والمسودة الجارية عابرة للجلسة
    *  وحدها (تُسقط عند الحفظ على الجهاز — 5.7). */
   pricing: PricingToolsState;
+  /** «منتجاتي» (الكونسبت §9 — P-22/P-23/P-24): نسخ حية من بذرة
+   *  المنتجات. لا تسجّل حركة مالية، وتُقترح في P-61؛ تعديل منتج لا
+   *  يغيّر طلباً سابقاً (كل طلب يحفظ نسخة بنوده — INV-7). */
+  products: Product[];
   /** التبويبات (§5.7 item 4): أ = اليوم أولاً، ب = مشروع اليوم في الوسط (default). */
   tabOrder: 'a' | 'b';
   toggles: SimToggles;
@@ -520,6 +526,11 @@ export type SimAction =
   | { type: 'form/expense'; input: ExpenseInput }
   | { type: 'form/ownerMoney'; input: OwnerMoneyInput }
   | { type: 'form/transfer'; input: TransferInput }
+  /* ── «منتجاتي» (الكونسبت §9 — P-22/P-23/P-24): حفظ منتج جديد أو
+   *  تعديله (R-17: لا يمسّ طلباً سابقاً — الطلب يملك نسخته)، وأرشفة
+   *  وإلغاء أرشفة. لا حركة مالية البتة. ── */
+  | { type: 'products/save'; product: Product }
+  | { type: 'products/archive'; id: string; archived: boolean }
   /* ── المطابقة (P-50–P-53): الجولة عابرة في الجلسة، والتطبيق حركات
    *  حقيقية (Q1 الافتتاحي وQ19 الفرق غير المفسَّر). ── */
   | { type: 'recon/start'; countings: { fund: FundId; counted: number | null }[] }

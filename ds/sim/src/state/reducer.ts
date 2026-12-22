@@ -219,6 +219,23 @@ export function reducer(state: SimState, action: SimAction): SimState {
     case 'form/transfer':
       return applyOwnerResult(state, transfer(action.input as TransferInput, SIM_TODAY));
 
+    // ── «منتجاتي» (الكونسبت §9 — P-22/P-23/P-24): لا حركة مالية البتة —
+    //    حفظ منتج جديد أو تعديل قائم (R-17/INV-7: الطلبات السابقة تحفظ
+    //    نسخها فلا تتأثر)، وأرشفة وإلغاء أرشفة بلا قيد مالي. ───────────
+    case 'products/save': {
+      const p = action.product;
+      const exists = state.products.some((x) => x.id === p.id);
+      return {
+        ...state,
+        products: exists ? state.products.map((x) => (x.id === p.id ? p : x)) : [...state.products, p],
+      };
+    }
+    case 'products/archive':
+      return {
+        ...state,
+        products: state.products.map((x) => (x.id === action.id ? { ...x, archived: action.archived } : x)),
+      };
+
     // ── المطابقة (P-50–P-53): الجولة عابرة في ui.recon، والتطبيق حركات
     //    حقيقية — Q1 الافتتاحي بتاريخ إنشاء الصندوق وQ19 الفرق غير
     //    المفسَّر الموسوم unexplained (عقد لوحة المؤشرات). ──────────────
