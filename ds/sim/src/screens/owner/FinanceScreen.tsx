@@ -146,7 +146,7 @@ export function FinanceScreen() {
     (d) => d.side === 'forYou' && d.overdue && !d.settled && (!searchQuery || d.party.includes(searchQuery)),
   );
   // الأزرار السريعة تفتح ورقة الحركة بمفتاح العملية (C-07 بأ7).
-  const quick = (value: string) => dispatch({ type: 'ui/openSheet', id: `movement:${value}` });
+  const quick = (value: string) => dispatch({ type: 'ui/openSheet', id: value === 'sale' ? 'saleOrder' : `movement:${value}` });
   // مانج s.receivables / s.payables — الأرقام حية من المحددات لا ثابتة.
   const summary = debtsSummary(view.debts);
 
@@ -198,6 +198,8 @@ export function FinanceScreen() {
       <HeroSurface
         data-section-kind="now"
         data-primary=""
+        layout="headline"
+        draftScale="period"
         label={FINANCE_HERO.balanceLabel}
         value={moneyText(total)}
         trailing="د"

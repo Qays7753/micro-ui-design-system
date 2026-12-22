@@ -526,9 +526,11 @@
 }
 
 /* §2.1 «حين يضيق المكان»: على 320 مع وجود فرقٍ (نسبة) ينزل الاسم
-   درجة واحدة إلى title-card (18) — استعلام الحاوية على عرض البطاقة
-   (288 على 320 و328 على 360). */
-@container (max-width: 20rem) {
+   درجة واحدة إلى title-card (18) — استعلام الحاوية على صندوق
+   محتوى البطاقة (288 على 360 و248 على 320 — الحاوية تقيس المحتوى
+   لا الإطار، فكانت 20rem=320 تطال 360 أيضاً؛ 16rem=256 يفصل بينهما
+   بالضبط: 248 يطابق و288 لا). */
+@container (max-width: 16rem) {
   .mds-hero-surface--with-diff .mds-hero-headline-name {
     font-family: var(--mds-type-title-card-font);
     font-size: var(--mds-type-title-card-size);

@@ -159,6 +159,7 @@
     "dismissLabel",
     "dots",
     "draft",
+    "draftScale",
     "driver",
     "editing",
     "emphasis",
@@ -794,7 +795,8 @@
     "moreHref": "QuickActions' «المزيد» navigation href (MARKET 2.1.2, B3: the tile becomes a link to a page — never the operations sheet)",
     "inviteTip": "AskButton's invite tip text (DESIGN-STANDARD-4.0 K1.5, A4: the host's own copy — ask.invite_tip «اسأل مايكرو»); rides the completed roll onInviteEnd(true) only",
     "inviteTipAllowed": "AskButton's tip gate (K1.5.2: the host's counts — per-day/week, the pause, first-open, install-total); checked once at the roll's end; the library stores NOTHING",
-    "onInviteTipEnd": "AskButton's tip end (K1.5: fires ONCE per bubble — timeout | dismissed | opened | blocked | interrupted; the host keeps its memory from it)"
+    "onInviteTipEnd": "AskButton's tip end (K1.5: fires ONCE per bubble — timeout | dismissed | opened | blocked | interrupted; the host keeps its memory from it)",
+    "draftScale": "HeroSurface's sparkline vertical scale (لوحة المؤشرات §2.1/§2.4: 'zero' — قاعدة المقارنة الصادقة في «مبيعات اليوم»; 'period' the default — §2.4 «رصيدك»)"
   },
   "raw_values_allowlist": {
     "ds/src/components/ListingCard/ListingCard.css": [

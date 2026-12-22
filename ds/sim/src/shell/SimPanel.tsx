@@ -121,6 +121,15 @@ export function SimPanel({
               selected={toggles.devBar}
               onChange={(v) => dispatch({ type: 'toggles/set', patch: { devBar: v } })}
             />
+            {/* المطابقة (P-50–P-53، 0.18.0): رصيد درج الكاش الافتتاحي غير
+                معروف (§7.3) — «غير معروف حتى المطابقة» في المطابقة، وأول
+                مطابقة تُتم تحسب الافتتاحي وينطفئ المفتاح بعدها. (آخر
+                المقطع: لا يزيح مفتاحًا قائمًا عن موضعه في الجولات.) */}
+            <Toggle
+              label="افتتاحي غير معروف (النقد)"
+              selected={toggles.unknownOpening}
+              onChange={(v) => dispatch({ type: 'toggles/set', patch: { unknownOpening: v } })}
+            />
           </Surface>
         </Section>
 

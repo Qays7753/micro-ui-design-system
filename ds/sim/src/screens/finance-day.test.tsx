@@ -66,11 +66,6 @@ function sheetButtons(name: RegExp): HTMLElement[] {
   );
 }
 
-async function pick(name: string, index = 0) {
-  // متحكم النوع الحقيقي: أجزاؤه أزرار داخل الورقة.
-  const el = sheetButtons(new RegExp(`^${name}$`))[index]!;
-  await press(el);
-}
 
 /** اختيار صندوق من FundPicker الحقيقي: ثلاثة صناديق (75ج) فيظل النمط
     رقاقات (radiogroup بأسماء بالأرصدة) — نعين بالنمط وموضع الحقل داخل الورقة. */
@@ -80,49 +75,40 @@ async function pickFund(name: RegExp, occurrence = 0) {
 }
 
 describe('جولة المستخدم — المالية تعمل من أولها لآخرها', () => {
-  test('ر2.1: تسجيل حركة داخل 145.750 في الحساب من سلمى الحوراني', async () => {
+  test('ر2.1: بيع مباشر 145.750 عبر P-60 — والحساب يرتفع بالتحصيل الفوري', async () => {
     await ownerFinance();
-    // ملاحظات المالك 0.3.14 — بلا «سجّل حركة» في المالية: الداخل من الأزرار السريعة.
-    await clickEl(screen.getByText('بيع')); // MAIN-SCREENS 3.3: بلاطة الشبكة المميزة — التسمية القصيرة
-    await pick('داخل');
-    type(/المبلغ/, '145.750');
-    // FundPicker الحقيقي: ثلاثة صناديق رقاقات بأسماء بالأرصدة — رقاقة «الحساب»
-    await pickFund(/^الحساب/);
-    // PartyPicker الحقيقي: الحقل ← الورقة ← كتابة الاسم ← صف الإضافة
-    await press(sheetButtons(/^الطرف/)[0]!);
+    // القرار 80ب: بلاطة «بيع» تفتح نموذج «بيع أو طلب» P-60 لا ورقة الحركة.
+    await clickEl(screen.getByText('بيع'));
+    await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
+    // بند نصي بسعر 145.750
+    await press(screen.getByRole('button', { name: 'إضافة منتج' }));
+    const search = (await screen.findByPlaceholderText('اكتب اسم المنتج أو الوصف')) as HTMLInputElement;
+    fireEvent.change(search, { target: { value: 'صينية كنافة' } });
     await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
-    // ورقة الطرف: حقل البحث بعنوان «الطرف» — سلمى من الأطراف المعروفين
-    //  فصفها يظهر مباشرة (والضغط يختارها ويغلق الورقة)
-    type(/الطرف/, 'سلمى الحوراني', 'input');
-    await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
-    // نص الصف يبدأ بعلامة الحرف (س) قبل الاسم — النمط بلا مرساة
-    await press(sheetButtons(/سلمى الحوراني/)[0]!);
-    await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
-    await press(screen.getByText('احفظ الحركة'));
-    // الحركة حُفظت: رصيد الحساب صار 327.250 + 145.750 = 473.000 — رصيد
-    //  بلطة Tile الحقيقية (Money بأرباعية amount-row داخل البلطة)
+    await press(screen.getByRole('button', { name: /^صينية كنافة/ }));
+    const priceField = screen.getByLabelText(/سعر البيع للوحدة/) as HTMLInputElement;
+    fireEvent.change(priceField, { target: { value: '145.750' } });
+    await press(screen.getByRole('button', { name: 'حفظ' }));
+    // اليوم: بيع مباشر — «حصّلت المبلغ كاملاً» (الافتراضي) من الحساب
+    const fundChips = screen.getAllByRole('radio').filter((r) => /الحساب/.test(r.textContent ?? ''));
+    await press(fundChips[fundChips.length - 1]!);
+    await press(screen.getByRole('button', { name: 'حفظ وتم التسليم' }));
+    await act(async () => { await new Promise((r) => setTimeout(r, 300)); });
+    // رصيد الحساب 327.250 + 145.750 = 473.000 — بلطة Tile
     const bankTile = [...document.querySelectorAll('.mds-tile')]
       .find((el) => el.textContent?.includes('الحساب'));
     expect(bankTile?.textContent).toContain('473');
-    // صف التحصيل الموجود (ح13): MovementRow الحقيقي — الطرف أولًا ثم ورد
-    //  مانج في سطره الثاني («تحصيل · حساب»).
-    const collectRow = [...document.querySelectorAll('.mds-movement-row')]
-      .find((el) => el.textContent?.includes('سلمى الحوراني') && el.textContent?.includes('تحصيل'));
-    expect(collectRow).toBeTruthy();
   });
 
-  test('ر2.2: تحويل 45 من درج الكاش إلى الحساب — ومن وإلى لا يكونان الصندوق نفسه', async () => {
+  test('ر2.2: تحويل 45 من درج الكاش إلى الحساب من مدخل «حوّل»', async () => {
     await ownerFinance();
-    // ملاحظات المالك 0.3.14 — التحويل ليس مفتاحًا سريعًا: المفتاح يفتح
-    // الورقة (preset داخل) ثم «تحويل» من نوع الحركة داخلها.
-    await clickEl(screen.getByText('بيع')); // MAIN-SCREENS 3.3: بلاطة الشبكة المميزة — التسمية القصيرة
-    await pick('تحويل');
+    // مدخل التحويل الصريح في المالية (ليس من بلاطة البيع).
+    await press(screen.getByText('حوّل'));
+    await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
     type(/المبلغ/, '45');
-    // FundPicker الحقيقيان: «من» = درج الكاش (الرقاقة الأولى) ثم «إلى» =
-    //  الحساب (الرقاقة الثانية — الأسماء مكررة بين المجموعتين فنعين بالموضع)
     await pickFund(/^درج الكاش/, 0);
     await pickFund(/^الحساب/, 1);
-    // جرّب الصندوق نفسه في «إلى»: خطأ ظاهر والحفظ معطّل
+    // الصندوق نفسه في «إلى»: خطأ ظاهر والحفظ معطّل
     await pickFund(/^درج الكاش/, 1);
     expect(screen.getByText('من وإلى لا يكونان الصندوق نفسه.')).toBeTruthy();
     const save = screen.getByText('احفظ الحركة').closest('button')!;
@@ -130,24 +116,22 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     // صحّح «إلى» إلى الحساب واحفظ
     await pickFund(/^الحساب/, 1);
     await press(save);
-    // الحساب صار 327.250 + 45 = 372.250 — بلطة Tile الحقيقية
     const bankTile = [...document.querySelectorAll('.mds-tile')]
       .find((el) => el.textContent?.includes('الحساب'));
     expect(bankTile?.textContent).toContain('372.25');
   });
 
-  test('الحفظ معطّل بلا نوع أو مبلغ، والسبب مكتوب للمستخدم', async () => {
+  test('الحفظ معطّل بلا مبلغ في ورقة التحويل، والسبب مكتوب', async () => {
     await ownerFinance();
-    // ملاحظات المالك 0.3.14 — الورقة تفتح من الأزرار السريعة (preset داخل
-    // ونوعه جاهز)، فالسبب المكتوب أولًا هو المبلغ؛ وتحويل النوع إلى «تحويل»
-    // يجعل السبب «اختر من وإلى».
-    await clickEl(screen.getByText('بيع')); // MAIN-SCREENS 3.3: بلاطة الشبكة المميزة — التسمية القصيرة
+    await press(screen.getByText('حوّل'));
+    await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
     const save = screen.getByText('احفظ الحركة').closest('button')!;
     expect(save.hasAttribute('disabled')).toBe(true);
     expect(screen.getByText('اكتب المبلغ.')).toBeTruthy();
-    await pick('تحويل');
     type(/المبلغ/, '45');
-    expect(screen.getByText('اختر من وإلى.')).toBeTruthy();
+    await pickFund(/^درج الكاش/, 0);
+    await pickFund(/^الحساب/, 1);
+    expect(screen.queryByText('من وإلى لا يكونان الصندوق نفسه.')).toBeNull();
   });
 
   test('ر2.3: تحصيل على د1 — المبلغ الأكبر يُرفض برسالة المواصفة، والصحيح يُحصّل', async () => {

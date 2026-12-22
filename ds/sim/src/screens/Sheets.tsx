@@ -76,6 +76,7 @@ import { LaterMark, moneyText, simPhotoDataUrl, todayNeedsYouList } from './part
 import { PanelLaterSheet, PanelPhotoSheet } from './AccountPanel';
 import { SaveButton } from '../motion/saveButton';
 import { ShortfallChoice } from './owner/forms/ShortfallChoice';
+import { SaleOrderForm } from './owner/forms/SaleOrderForm';
 import { useExpandInPlace } from '../motion/expandInPlace';
 import { minutesSinceOpen } from '../clock';
 import { AskScreen } from '../ask/AskScreen';
@@ -83,6 +84,8 @@ import { DecisionSheet, DriverDecisionSheet } from './reviewer/ReviewerSheets';
 import { ObjectionDecisionSheet } from './reviewer/AdminScreens';
 import { AdminAlertSheet, DriverInvitesSheet } from './reviewer/AdminTasks';
 import { liveDriver } from '../delivery/parts';
+import { CollectPayForm, ExpenseForm, OwnerMoneyForm, TransferForm, parseFormSheetId } from './owner/forms';
+import { ReconSheet, ReconSaleMiniForm } from './owner/ReconSheet';
 import { dateDisplay, minutesToClock, displayToIso, isoToDisplay, time12, filsToMoneyString } from '../format';
 
 /** The sheet's own body rhythm. م2-أ: كان هذا الغلاف يقيس ارتفاع آخر
@@ -901,7 +904,10 @@ export function NewOperationSheet({ onDismiss }: { onDismiss: () => void }) {
                 <OpOwnerIcon />
               ),
           }))}
-          onPress={(value) => dispatch({ type: 'ui/openSheet', id: `movement:${value}` })}
+          onPress={(value) =>
+            // القرار 80ب: «بيع أو طلب» من «عملية جديدة» يفتح نموذج P-60.
+            dispatch({ type: 'ui/openSheet', id: value === 'sale' ? 'saleOrder' : `movement:${value}` })
+          }
         />
       </SheetBody>
     </Sheet>
@@ -1515,30 +1521,47 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
   if (sheet === 'source') return <SourceSheet onDismiss={close} />;
   if (sheet === 'needsYouAll') return <NeedsYouAllSheet onDismiss={close} />;
   if (sheet === 'newOperation') return <NewOperationSheet onDismiss={close} />;
-  if (sheet === 'recon') {
-    // MC3 — زر «ابدأ المطابقة» من بطاقة الرصيد السالب: مسار المطابقة (P-50
-    // –P-53) كله يُركّب لاحقًا فمكانه ورقة موسومة، لا بدل مبتدع.
-    return (
-      <Sheet label="المطابقة" onDismiss={close}>
-        <SheetBody>
-          <LaterMark name="recon-flow" note="مسار المطابقة P-50–P-53 يُركّب لاحقًا" />
-        </SheetBody>
-      </Sheet>
-    );
+  // ── المطابقة P-50–P-53 (0.18.0): التدفق كله في ReconSheet، ومداخله
+  //    كلها (تذكير المطابقة، وتنبيه الرصيد السالب، والصناديق) تفتحه. ──
+  if (sheet === 'recon') return <ReconSheet onDismiss={close} />;
+  // سؤال «هل بعت شيئاً لم تسجّله؟» — النموذج المصغّر المؤقت (وصف ومبلغ)
+  // حتى يصل P-60 من الوكيل الثاني.
+  if (sheet.startsWith('recon:sale:')) {
+    const [, , fund, amount] = sheet.split(':');
+    return <ReconSaleMiniForm onDismiss={close} fund={fund as FundId} amount={Number.parseInt(amount ?? '0', 10)} />;
+  }
+  // ── نماذج العمليات الأربعة (P-63/P-64/P-65/P-66 — 0.18.0): معرّف
+  //    form:<اسم>[:recon:…] يفكّه parseFormSheetId، وورقة الحركة العامة
+  //    تبقى للـ«بيع أو طلب» (P-60 للوكيل الثاني) وللورقة نفسها. ──────────
+  {
+    const form = parseFormSheetId(sheet);
+    if (form?.name === 'collect') return <CollectPayForm onDismiss={close} recon={form.recon} />;
+    if (form?.name === 'expense') return <ExpenseForm onDismiss={close} recon={form.recon} />;
+    if (form?.name === 'owner') return <OwnerMoneyForm onDismiss={close} recon={form.recon} />;
+    if (form?.name === 'transfer') return <TransferForm onDismiss={close} />;
   }
   if (sheet === 'movement') return <MovementSheet onDismiss={close} />;
   if (sheet === 'movement:transfer') {
-    // القرار 75(ج): خلية «تحويل» الرابعة في شبكة الصناديق تفتح ورقة
-    // الحركة بنوع التحويل جاهزاً (نمط مفاتيح الأفعال السريعة نفسها).
-    return <MovementSheet onDismiss={close} preset={{ op: 'transfer', type: 'transfer' }} />;
+    // القرار 79أ: «حوّل» يفتح نموذج التحويل P-66 (كان يفتح ورقة الحركة).
+    return <TransferForm onDismiss={close} />;
   }
   if (sheet.startsWith('movement:')) {
-    // MC3 — الأزرار السريعة و«عملية جديدة» تفتح ورقة الحركة بمفتاح العملية:
-    // النوع وورد مانج جاهزان، والمستخدم يكمل الصندوق والمبلغ والطرف.
-    const action = QUICK_ACTIONS.find((a) => a.value === sheet.slice('movement:'.length));
+    // MC3 + 0.18.0: الأزرار السريعة و«عملية جديدة» — «تحصيل أو سداد» و
+    // «مصروف أو شراء» و«إيداع أو سحب» تفتح نماذجها (P-63/P-64/P-65)،
+    // و«بيع أو طلب» يبقى على ورقة الحركة حتى يبني الوكيل الثاني P-60.
+    const quick = sheet.slice('movement:'.length);
+    if (quick === 'collect_pay') return <CollectPayForm onDismiss={close} recon={null} />;
+    if (quick === 'expense') return <ExpenseForm onDismiss={close} recon={null} />;
+    if (quick === 'owner') return <OwnerMoneyForm onDismiss={close} recon={null} />;
+    const action = QUICK_ACTIONS.find((a) => a.value === quick);
     if (action) return <MovementSheet onDismiss={close} preset={{ op: action.op, type: action.type }} />;
   }
-  if (sheet === 'newOrder') return <NewOrderSheet onDismiss={close} />;
+  // القرار 80ب — P-60 «بيع أو طلب»: نموذج واحد يحل محل NewOrderSheet
+  // (ملاحظة المالك: الزر العام كان يفتح ورقة حركة بيدخل وخارج وتحويل).
+  if (sheet === 'newOrder' || sheet === 'saleOrder' || sheet.startsWith('newOrder:')) {
+    const dateInSheet = sheet.startsWith('newOrder:') ? sheet.slice('newOrder:'.length) : undefined;
+    return <SaleOrderForm onDone={close} initialDate={dateInSheet} />;
+  }
   if (sheet === 'newDelivery') return <NewDeliverySheet onDismiss={close} />;
   if (sheet === 'products') {
     // MAIN-SCREENS 3.4/3.5: زوج «الطلبات» — الثانوي «المنتجات» (P-21).

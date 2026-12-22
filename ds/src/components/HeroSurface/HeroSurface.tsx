@@ -40,7 +40,7 @@ import { usePress } from '../../lib/use-press';
 import { useAmountVisibility } from '../../lib/amount-visibility';
 import { getMoneyTexts, t } from '../../i18n/ar';
 import { tokens } from '../../tokens/tokens';
-import { SparklineSvg } from '../../lib/sparkline';
+import { SparklineSvg, type SparkBaseline } from '../../lib/sparkline';
 import { amountComparable, useValueSwap } from '../../motion/use-value-swap';
 import { AmountVisibilityToggle } from '../AmountVisibilityToggle/index';
 import { Skeleton } from '../Skeleton/index';
@@ -145,9 +145,11 @@ function HeroValue({ value }: { value?: string }) {
 function HeroSparkline({
   values,
   fill = false,
+  baseline,
 }: {
   values: readonly number[];
   fill?: boolean;
+  baseline?: SparkBaseline;
 }) {
   const { hidden } = useAmountVisibility();
   // «يبقى بلا قيم» (23.22 + 1.7 ت10): hidden amounts keep the 32-high
@@ -190,6 +192,7 @@ function HeroSparkline({
         hidden={hidden}
         height={fill ? liveHeight : tokens.size['hero-sparkline-height']}
         fullWidth
+        baseline={baseline}
         lineClassName="mds-hero-sparkline-line"
         dotClassName="mds-hero-sparkline-dot"
         dotSize={tokens.size['chart-now-point']}
@@ -230,6 +233,7 @@ export function HeroSurface({
   direction,
   debt,
   draft,
+  draftScale,
   layout = 'stack',
   actions,
   onDismiss,
@@ -274,19 +278,44 @@ export function HeroSurface({
     const el = headlineRow.current;
     if (!el) return;
     // «حين يضيق المكان» (§2.2، الخط الكبير): الصف يلف — الاسم والعين
-    // في سطر والفرق تحته. الكشف بارتفاع الصف نفسه: سطر التسمية 30،
-    // ولفّ الفرق يجعله ضعفها — قياس ChartBars نفسه (الاسم دائماً في
-    // سطره الأول فيقاس عليه) وإعادة الفحص مع تكبير الجذر.
+    // في سطر والفرق تحته. الكشف موضعي لا ارتفاعي: صندوق العين 48
+    // بحافة −16 يرفع ارتفاع الصف إلى 32 حتى في سطر واحد، فقياس
+    // الارتفاع (سطر التسمية × 1.5) كان يقلب «الفرق تحت» دائماً بلا
+    // ضيق فعلي — فالبطل 192 في المصمم و226 في المتصفح. القياس: هل
+    // الفرق في سطر الاسم نفسه؟ ولأن أساس 100% (data-diff-below) يفرض
+    // سطره، يُسقط الأساس لحظة القياس ثم يُستعاد — فلا يُغلق القياس
+    // على نفسه (قياس ChartBars نفسه: الاسم دائماً في سطره الأول)
+    // وإعادة الفحص مع تكبير الجذر.
     const check = () => {
       const live = headlineRow.current;
       if (!live) return;
-      const box = live.getBoundingClientRect();
-      setDiffBelow((was) => {
-        const below = box.height > tokens.size['chart-label-height'] * 1.5;
-        return was === below ? was : below;
-      });
+      const name = live.querySelector<HTMLElement>('.mds-hero-headline-name');
+      const diff = live.querySelector<HTMLElement>('.mds-hero-headline-diff');
+      if (!name || !diff) {
+        setDiffBelow((was) => (was === false ? was : false));
+        return;
+      }
+      const forced = diff.style.flexBasis;
+      diff.style.flexBasis = 'auto';
+      // عناصر السطر الواحد تتمركز عمودياً فتختلف قممها قليلاً (الاسم 30
+      // والفرق 23 في صندوق 32) — القياس تقاطع عمودي: الفرق في سطر الاسم
+      // إذا تداخلت بيوته، ولفّه يرميه تحته بلا تداخل.
+      const n = name.getBoundingClientRect();
+      const d = diff.getBoundingClientRect();
+      // jsdom بلا محرك تخطيط: كل البيوت صفرية فلا تُقاس — البطل كما هو.
+      const below = n.height === 0 && d.height === 0
+        ? false
+        : d.top >= n.bottom - 2 || d.bottom <= n.top + 2;
+      diff.style.flexBasis = forced;
+      setDiffBelow((was) => (was === below ? was : below));
     };
     check();
+    // خطوط الشبكة (روبيك/بلكس) تكتمل بعد أول تخطيط، وعروض النصوص العربية
+    // بالخط البديل أعرض — بلا إعادة القياس يعلق «الفرق تحت» من قياس
+    // البديل و360 تعرض 230 بدل 192. يعاد الفحص حين تكتمل الخطوط.
+    (document as Document & { fonts?: { ready?: Promise<void> } }).fonts?.ready
+      ?.then(() => check())
+      .catch(() => {});
     if (typeof ResizeObserver === 'undefined') return; // jsdom
     const ro = new ResizeObserver(check);
     ro.observe(el);
@@ -423,7 +452,7 @@ export function HeroSurface({
                 ) : null}
               </p>
               {draft ? (
-                <HeroSparkline values={draft} fill />
+                <HeroSparkline values={draft} fill baseline={draftScale} />
               ) : (
                 <span className="mds-hero-headline-spark" aria-hidden="true" />
               )}
@@ -560,7 +589,7 @@ export function HeroSurface({
                   ) : null}
                 </p>
               ) : null}
-              {draft ? <HeroSparkline values={draft} /> : null}
+              {draft ? <HeroSparkline values={draft} baseline={draftScale} /> : null}
             </>
           )}
         </>
