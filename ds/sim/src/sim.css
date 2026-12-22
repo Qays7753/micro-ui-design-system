@@ -1611,12 +1611,22 @@ button.sim-later--tap {
 /* ب3 — التقويم لاصق تحت صف الشهر، والأرضية canvas واحدة خلف الكل
    (لا شريط أبيض خلف الشبكة). أ2: عرض الشبكة = الشاشة − 14 من كل جهة
    (الجسم بحاشية 16 والشبكة تمتد 2 = inset المربع) فتقع حافة المربع
-   الأول على هامش 16 بالضبط، مع حافة بطاقة الطلبات (ش1). */
+   الأول على هامش 16 بالضبط، مع حافة بطاقة الطلبات (ش1).
+   وضع الأسبوع: الحاوية نفسها شفافة للرسم واللمس معاً — الخلفية
+   يرسمها جذر الشبكة المقصوص عند حافة الطيّ (ب3-2 في MonthGrid.css)
+   فلا يمتد فوق العنوان وأول الطلبات شيء، والحاوية (وهي أعرض من
+   المرسوم باملتلاء الشهر في الصفحة) لا تلتقط لمساً أيضاً:
+   pointer-events: none عليها وauto على الشبكة المقصوصة — فمركز
+   عنوان اليوم ومركز أول صف يصيبانهما لا الحاوية (elementFromPoint). */
 .sim-ordcal-cal {
   position: sticky;
   top: calc(var(--sim-ordcal-bar-h) + var(--sim-ordcal-tools-h));
   z-index: var(--mds-layer-sticky);
-  background-color: var(--mds-color-canvas);
+  pointer-events: none;
+}
+
+.sim-ordcal-cal > .mds-month-grid {
+  pointer-events: auto;
 }
 
 .sim-ordcal-cal .mds-month-grid {

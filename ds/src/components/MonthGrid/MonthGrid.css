@@ -385,6 +385,19 @@
   /* أ1-5: the handle zone (24) under the weeks — part of the grid's
      reserved height, hosting the absolutely-placed fold handle. */
   padding-block-end: var(--mds-space-24);
+  /* ب3-2 — THE FOLD CLIPS THE WHOLE CALENDAR, not its weeks alone:
+     what sits below the fold edge paints NOTHING and catches NO
+     touch, at every fold degree. The root's own clip is the SAME c
+     as the body's — the handle's natural bottom IS the root's
+     bottom, so after its −c shift the handle's translated bottom
+     lands exactly at (root height − c): the clip edge hugs the
+     handle's hairline at every degree, and the root's canvas floor
+     paints only the drawn band (names + the visible rows + the
+     handle). The page's length is untouched — the clip cuts paint
+     and hit-testing only, never layout (ح6). Without it the root's
+     opaque canvas spanned the whole month's height over the day
+     title and the first orders (the week mode's blank void). */
+  clip-path: inset(0 0 var(--mds-month-clip, 0) 0);
   /* ب5: the vertical scrolls the page (the fold's fuel); the
      horizontal is ours (the month/week swipe). */
   touch-action: pan-y;
@@ -502,11 +515,13 @@
 /* أ1-5/ب1 — the fold's handle: the 24-high zone under the grid that
    rises with the fold (--mds-month-handle-shift), carrying the
    screen's dividing hairline on its bottom. The visible bar rides
-   size.handle-width × size.handle-height in color.handle; the touch
-   floor is the zone plus an invisible 24 continuation BELOW it (48
-   in all) — outside the clip element, so the fold's clipping never
-   eats it. NO transition rides the transform: the fold's draw
-   tracks the finger frame by frame (ب3-6). */
+   size.handle-width × size.handle-height in color.handle. The touch
+   floor is the zone itself (24 — أ1's own number); the ROOT's clip
+   (ب3-2) cuts at the handle's translated hairline, so nothing of
+   the grid — and no continuation over the day title — reaches below
+   the fold edge: the title's middle stays the title's. NO
+   transition rides the transform: the fold's draw tracks the finger
+   frame by frame (ب3-6). */
 .mds-month-grid--tile .mds-month-collapse {
   position: absolute;
   inset-inline: 0;
@@ -531,16 +546,6 @@
 .mds-month-grid--tile .mds-month-collapse:focus-visible {
   outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
   outline-offset: calc(-1 * var(--mds-border-focus-ring-offset));
-}
-
-/* The invisible touch continuation below the zone — over the day
-   title's empty middle (the title's own controls sit at its ends). */
-.mds-month-grid--tile .mds-month-collapse--fold::after {
-  content: '';
-  position: absolute;
-  inset-block-start: 100%;
-  inset-inline: 25%;
-  block-size: var(--mds-space-24);
 }
 
 /* Press: the bar shrinks (the root-level scale pattern), composed

@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ar } from '../../i18n/ar';
 import { MonthGrid } from './MonthGrid';
 import { MonthGridStates } from './MonthGrid.states';
+import type { MonthGridFoldHandle } from './MonthGrid.types';
 
 afterEach(() => {
   cleanup();
@@ -839,7 +840,7 @@ describe('MonthGrid tile — MICRO-ORDERS-CALENDAR-1.0 (أ2/أ3)', () => {
       .toBe('27 تشرين الثاني، جمعة، اليوم، مختار، 9 طلبات، فيه طلبات متأخرة');
   });
 
-  it('the fold handle: a real button named by the standard, the 24 zone + the touch continuation below (أ1-5)', () => {
+  it('the fold handle: a real button named by the standard, the 24 zone — and NOTHING below the fold edge (أ1-5/ب3-2)', () => {
     pinToday();
     const onFoldToggle = vi.fn();
     const { container } = render(
@@ -853,7 +854,14 @@ describe('MonthGrid tile — MICRO-ORDERS-CALENDAR-1.0 (أ2/أ3)', () => {
     expect(onFoldToggle).toHaveBeenCalledTimes(1);
     const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
     expect(css).toMatch(/--tile \.mds-month-collapse \{[^}]*block-size: var\(--mds-space-24\)/s);
-    expect(css).toMatch(/collapse--fold::after \{[^}]*inset-block-start: 100%/s);
+    // ب3-2 — the ROOT clips at the fold edge (the handle's translated
+    // hairline = root height − c): what sits below paints nothing and
+    // catches no touch at every fold degree — the week mode's void fix.
+    expect(css).toMatch(/--tile \{[^}]*clip-path: inset\(0 0 var\(--mds-month-clip, 0\) 0\)/s);
+    // NO continuation below the fold edge: the owner's elementFromPoint
+    // ruling — the day title's middle stays the title's own hits, so the
+    // old invisible 24 extension under the handle is GONE by design.
+    expect(css).not.toMatch(/collapse--fold::after/s);
     // the root reserves the handle zone's height (ب3-2: the full month stays)
     expect(css).toMatch(/\.mds-month-grid--tile \{[^}]*padding-block-end: var\(--mds-space-24\)/s);
   });
@@ -862,7 +870,7 @@ describe('MonthGrid tile — MICRO-ORDERS-CALENDAR-1.0 (أ2/أ3)', () => {
     pinToday();
     const heightSpy = vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(44);
     try {
-      const foldRef: { current: import('./MonthGrid.types').MonthGridFoldHandle | null } = { current: null };
+      const foldRef: { current: MonthGridFoldHandle | null } = { current: null };
       const view = render(
         <MonthGrid
           month={NOVEMBER}
@@ -953,7 +961,7 @@ describe('MonthGrid tile — MICRO-ORDERS-CALENDAR-1.0 (أ2/أ3)', () => {
     pinToday();
     const heightSpy = vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(44);
     try {
-      const foldRef: { current: import('./MonthGrid.types').MonthGridFoldHandle | null } = { current: null };
+      const foldRef: { current: MonthGridFoldHandle | null } = { current: null };
       const { container } = render(
         <MonthGrid month="12/2026" mode="single" cellShape="tile" value="31/12/2026" today="2026-12-22" foldRef={foldRef} />,
       );

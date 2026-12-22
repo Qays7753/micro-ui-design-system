@@ -42,12 +42,16 @@ describe('Toggle (ADDENDUM §1.7)', () => {
     // الفجوة الاثنتا عشرة (base.css .mds-control-text) لصفوف تقودها دائرة
     // أو مربع؛ تشريح Toggle تسمية أولاً عند حشوة الصف والمفتاح في النهاية
     // — فالإزاحة هنا صفر صراحةً كي لا يرث المفتاح فجوة الدائرة.
+    // (دمجت القاعدتان في محدد واحد — stylelint no-duplicate-selectors؛
+    // التصريح نفسه بقي: margin-inline-start: 0 داخل .mds-toggle-text.)
     const css = readFileSync(join(__dirname, 'Toggle.css'), 'utf8');
-    expect(css).toContain('.mds-toggle-text {\n  margin-inline-start: 0;\n}');
+    const block = css.slice(css.indexOf('.mds-toggle-text'), css.indexOf('}', css.indexOf('.mds-toggle-text')));
+    expect(block).toContain('margin-inline-start: 0;');
+    expect(css.split('.mds-toggle-text {').length).toBe(2); // القاعدة نفسها مرة واحدة
     // والفجوة المشتركة نفسها في base.css على الرمز الحقيقي 12 لا الرمز الميت.
     const base = readFileSync(join(__dirname, '../../base.css'), 'utf8');
-    const block = base.slice(base.indexOf('.mds-control-text'), base.indexOf('}', base.indexOf('.mds-control-text')));
-    expect(block).toContain('var(--mds-space-12)');
+    const baseBlock = base.slice(base.indexOf('.mds-control-text'), base.indexOf('}', base.indexOf('.mds-control-text')));
+    expect(baseBlock).toContain('var(--mds-space-12)');
   });
 
   it('the label is a SETTING NAME, and the grayscale state rides the thumb + check (ق3, §1.7-8)', () => {
