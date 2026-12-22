@@ -6,7 +6,7 @@
  */
 import { afterEach, describe, expect, test } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { SimProvider, useSim, useSimDispatch } from '../../state/store';
+import { SimProvider, useSimDispatch } from '../../state/store';
 import { PaymentSchedulesScreen } from './PaymentSchedulesScreen';
 
 afterEach(cleanup);
@@ -96,6 +96,7 @@ describe('«أضف موعداً» — 3.2', () => {
 describe('تفاصيل الدفعة و«دفعت» — 3.3 وPS-3/ق5 وPS-4 وPS-11', () => {
   test('الصف يفتح التفاصيل، و«دفعت» يفتح النموذج معبّأً بلا تسجيل، وخيار PS-11 غير محدد', async () => {
     const { getDispatch } = await openScreen();
+    void getDispatch; // TS6133: نمط الملف نفسه (السطر 92) — فك البناء بلا استعمال
     // اضغط صف «كهرباء وماء»
     const row = [...document.querySelectorAll('button')].find((b) => (b.textContent ?? '').includes('كهرباء وماء'));
     expect(Boolean(row)).toBe(true);
