@@ -11,6 +11,7 @@ import { afterEach, describe, expect, test } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { SimProvider, useSim, useSimDispatch } from '../../../state/store';
 import { App } from '../../../App';
+import { ObjectSheetShell } from '../../Sheets';
 
 afterEach(cleanup);
 
@@ -203,12 +204,24 @@ describe('P-21 — صفحة الطلب: الأقسام بترتيب المرجع
 
   test('«تم التسليم» على مجدول: عند الموعد يحوّل مباشرة إلى مُسلّم مع إيراد اليوم', async () => {
     const id = await makeOrder();
-    const { getState } = await openOrderPage(id);
-    const before = getState();
+    // عبر ObjectSheetShell مباشرة (تبويب «الطلبات» صار تقويمًا في
+    // الجولة الرابعة — مسار الصفوف القديم لم يعد موجودًا، والمنطق
+    // هو المفحوص هنا: زر P-21 الأساسي ينشئ حركة التسليم فورًا).
+    let state: ReturnType<typeof useSim> | null = null;
+    await act(async () => {
+      render(
+        <SimProvider>
+          <StateCapture onState={(s) => { state = s; }} />
+          <ObjectSheetShell title={`طلب ${id}`} refId={id} onDismiss={() => {}} />
+        </SimProvider>,
+      );
+    });
+    await settle();
+    const before = state as never as ReturnType<typeof useSim>;
     const movesBefore = before.movements.length;
     press(screen.getAllByRole('button', { name: 'تم التسليم' })[0]!);
     await settle();
-    const after = getState();
+    const after = state as never as ReturnType<typeof useSim>;
     const added = after.movements.slice(movesBefore) as unknown as { op: string; linkedOrderId?: string }[];
     expect(added.some((m) => m.op === 'deliver' && m.linkedOrderId === id)).toBe(true);
     expect(after.orders.find((o) => o.id === id)?.status).not.toBe('scheduled');
