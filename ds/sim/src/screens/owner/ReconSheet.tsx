@@ -26,7 +26,6 @@ import {
   ConfirmSheet,
   InlineBanner,
   KeyValueList,
-  NameField,
   ObjectRow,
   Radio,
   Sheet,
