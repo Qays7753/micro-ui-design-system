@@ -1,0 +1,1642 @@
+[
+ {
+  "engine": "chromium",
+  "viewport": 320,
+  "font": 200,
+  "reached": true,
+  "found": {
+   "text": "+145.750دداخل 145 ",
+   "slotW": 163,
+   "valueW": 163,
+   "slotIn": true,
+   "valueIn": true,
+   "valueClip": 0,
+   "slotOver": 0,
+   "slotLeft": 124,
+   "slotRight": 287,
+   "valueLeft": 124,
+   "valueRight": 287,
+   "scrollY": 0
+  },
+  "ends": [
+   {
+    "text": "+12.500دداخل 12 دي",
+    "slotW": 144,
+    "valueW": 144,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−3دخارج 3 دينار",
+    "slotW": 110,
+    "valueW": 58,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+40دداخل 40 دينار",
+    "slotW": 110,
+    "valueW": 77,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−18.500دخارج 18 دي",
+    "slotW": 144,
+    "valueW": 144,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−3دخارج 3 دينار",
+    "slotW": 76,
+    "valueW": 58,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+85دداخل 85 دينار",
+    "slotW": 77,
+    "valueW": 77,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+90دداخل 90 دينار",
+    "slotW": 77,
+    "valueW": 77,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "45د45 دينار",
+    "slotW": 76,
+    "valueW": 58,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+35دداخل 35 دينار",
+    "slotW": 77,
+    "valueW": 77,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+2.250دداخل 2 دينا",
+    "slotW": 125,
+    "valueW": 125,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−45دخارج 45 دينار",
+    "slotW": 77,
+    "valueW": 77,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−23دخارج 23 دينار",
+    "slotW": 110,
+    "valueW": 77,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+30دداخل 30 دينار",
+    "slotW": 77,
+    "valueW": 77,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+60دداخل 60 دينار",
+    "slotW": 77,
+    "valueW": 77,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+20دداخل 20 دينار",
+    "slotW": 77,
+    "valueW": 77,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−35دخارج 35 دينار",
+    "slotW": 94,
+    "valueW": 77,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+145.750دداخل 145 ",
+    "slotW": 163,
+    "valueW": 163,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−12.500دخارج 12 دي",
+    "slotW": 144,
+    "valueW": 144,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−320دخارج 320 دينا",
+    "slotW": 96,
+    "valueW": 96,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+450دداخل 450 دينا",
+    "slotW": 110,
+    "valueW": 96,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   }
+  ],
+  "maxEscape": 0,
+  "clippedValues": 0,
+  "slotOvers": 0
+ },
+ {
+  "engine": "chromium",
+  "viewport": 320,
+  "font": 100,
+  "reached": true,
+  "found": {
+   "text": "+145.750دداخل 145 ",
+   "slotW": 87,
+   "valueW": 87,
+   "slotIn": true,
+   "valueIn": true,
+   "valueClip": 0,
+   "slotOver": 0,
+   "slotLeft": 33,
+   "slotRight": 120,
+   "valueLeft": 33,
+   "valueRight": 120,
+   "scrollY": 0
+  },
+  "ends": [
+   {
+    "text": "+12.500دداخل 12 دي",
+    "slotW": 77,
+    "valueW": 77,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−3دخارج 3 دينار",
+    "slotW": 55,
+    "valueW": 32,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+40دداخل 40 دينار",
+    "slotW": 55,
+    "valueW": 42,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−18.500دخارج 18 دي",
+    "slotW": 77,
+    "valueW": 77,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−3دخارج 3 دينار",
+    "slotW": 38,
+    "valueW": 32,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+85دداخل 85 دينار",
+    "slotW": 42,
+    "valueW": 42,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+90دداخل 90 دينار",
+    "slotW": 42,
+    "valueW": 42,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "45د45 دينار",
+    "slotW": 38,
+    "valueW": 32,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+35دداخل 35 دينار",
+    "slotW": 42,
+    "valueW": 42,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+2.250دداخل 2 دينا",
+    "slotW": 67,
+    "valueW": 67,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−45دخارج 45 دينار",
+    "slotW": 42,
+    "valueW": 42,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−23دخارج 23 دينار",
+    "slotW": 55,
+    "valueW": 42,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+30دداخل 30 دينار",
+    "slotW": 42,
+    "valueW": 42,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+60دداخل 60 دينار",
+    "slotW": 42,
+    "valueW": 42,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+20دداخل 20 دينار",
+    "slotW": 42,
+    "valueW": 42,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−35دخارج 35 دينار",
+    "slotW": 47,
+    "valueW": 42,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+145.750دداخل 145 ",
+    "slotW": 87,
+    "valueW": 87,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−12.500دخارج 12 دي",
+    "slotW": 77,
+    "valueW": 77,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−320دخارج 320 دينا",
+    "slotW": 52,
+    "valueW": 52,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+450دداخل 450 دينا",
+    "slotW": 55,
+    "valueW": 52,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   }
+  ],
+  "maxEscape": 0,
+  "clippedValues": 0,
+  "slotOvers": 0
+ },
+ {
+  "engine": "chromium",
+  "viewport": 360,
+  "font": 100,
+  "reached": true,
+  "found": {
+   "text": "+145.750دداخل 145 ",
+   "slotW": 87,
+   "valueW": 87,
+   "slotIn": true,
+   "valueIn": true,
+   "valueClip": 0,
+   "slotOver": 0,
+   "slotLeft": 33,
+   "slotRight": 120,
+   "valueLeft": 33,
+   "valueRight": 120,
+   "scrollY": 0
+  },
+  "ends": [
+   {
+    "text": "+12.500دداخل 12 دي",
+    "slotW": 77,
+    "valueW": 77,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−3دخارج 3 دينار",
+    "slotW": 55,
+    "valueW": 32,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+40دداخل 40 دينار",
+    "slotW": 55,
+    "valueW": 42,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−18.500دخارج 18 دي",
+    "slotW": 77,
+    "valueW": 77,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−3دخارج 3 دينار",
+    "slotW": 38,
+    "valueW": 32,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+85دداخل 85 دينار",
+    "slotW": 42,
+    "valueW": 42,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+90دداخل 90 دينار",
+    "slotW": 42,
+    "valueW": 42,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "45د45 دينار",
+    "slotW": 38,
+    "valueW": 32,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+35دداخل 35 دينار",
+    "slotW": 42,
+    "valueW": 42,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+2.250دداخل 2 دينا",
+    "slotW": 67,
+    "valueW": 67,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−45دخارج 45 دينار",
+    "slotW": 42,
+    "valueW": 42,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−23دخارج 23 دينار",
+    "slotW": 55,
+    "valueW": 42,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+30دداخل 30 دينار",
+    "slotW": 42,
+    "valueW": 42,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+60دداخل 60 دينار",
+    "slotW": 42,
+    "valueW": 42,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+20دداخل 20 دينار",
+    "slotW": 42,
+    "valueW": 42,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−35دخارج 35 دينار",
+    "slotW": 47,
+    "valueW": 42,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+145.750دداخل 145 ",
+    "slotW": 87,
+    "valueW": 87,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−12.500دخارج 12 دي",
+    "slotW": 77,
+    "valueW": 77,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−320دخارج 320 دينا",
+    "slotW": 52,
+    "valueW": 52,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+450دداخل 450 دينا",
+    "slotW": 55,
+    "valueW": 52,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   }
+  ],
+  "maxEscape": 0,
+  "clippedValues": 0,
+  "slotOvers": 0
+ },
+ {
+  "engine": "webkit",
+  "viewport": 320,
+  "font": 200,
+  "reached": true,
+  "found": {
+   "text": "+145.750دداخل 145 ",
+   "slotW": 163.9,
+   "valueW": 163.9,
+   "slotIn": true,
+   "valueIn": true,
+   "valueClip": 0,
+   "slotOver": 0,
+   "slotLeft": 123.1,
+   "slotRight": 287,
+   "valueLeft": 123.1,
+   "valueRight": 287,
+   "scrollY": 0
+  },
+  "ends": [
+   {
+    "text": "+12.500دداخل 12 دي",
+    "slotW": 144.7,
+    "valueW": 144.7,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−3دخارج 3 دينار",
+    "slotW": 108.6,
+    "valueW": 58.3,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+40دداخل 40 دينار",
+    "slotW": 108.6,
+    "valueW": 77.5,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−18.500دخارج 18 دي",
+    "slotW": 144.7,
+    "valueW": 144.7,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−3دخارج 3 دينار",
+    "slotW": 75,
+    "valueW": 58.3,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+85دداخل 85 دينار",
+    "slotW": 77.5,
+    "valueW": 77.5,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+90دداخل 90 دينار",
+    "slotW": 77.5,
+    "valueW": 77.5,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "45د45 دينار",
+    "slotW": 75,
+    "valueW": 58.3,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+35دداخل 35 دينار",
+    "slotW": 77.5,
+    "valueW": 77.5,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+2.250دداخل 2 دينا",
+    "slotW": 125.5,
+    "valueW": 125.5,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−45دخارج 45 دينار",
+    "slotW": 77.5,
+    "valueW": 77.5,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−23دخارج 23 دينار",
+    "slotW": 108.6,
+    "valueW": 77.5,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+30دداخل 30 دينار",
+    "slotW": 77.5,
+    "valueW": 77.5,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+60دداخل 60 دينار",
+    "slotW": 77.5,
+    "valueW": 77.5,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+20دداخل 20 دينار",
+    "slotW": 77.5,
+    "valueW": 77.5,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−35دخارج 35 دينار",
+    "slotW": 93,
+    "valueW": 77.5,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+145.750دداخل 145 ",
+    "slotW": 163.9,
+    "valueW": 163.9,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−12.500دخارج 12 دي",
+    "slotW": 144.7,
+    "valueW": 144.7,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−320دخارج 320 دينا",
+    "slotW": 96.8,
+    "valueW": 96.8,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+450دداخل 450 دينا",
+    "slotW": 108.6,
+    "valueW": 96.8,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   }
+  ],
+  "maxEscape": 0,
+  "clippedValues": 0,
+  "slotOvers": 0
+ },
+ {
+  "engine": "webkit",
+  "viewport": 360,
+  "font": 200,
+  "reached": true,
+  "found": {
+   "text": "+145.750دداخل 145 ",
+   "slotW": 163.9,
+   "valueW": 163.9,
+   "slotIn": true,
+   "valueIn": true,
+   "valueClip": 0,
+   "slotOver": 0,
+   "slotLeft": 163.1,
+   "slotRight": 327,
+   "valueLeft": 163.1,
+   "valueRight": 327,
+   "scrollY": 0
+  },
+  "ends": [
+   {
+    "text": "+12.500دداخل 12 دي",
+    "slotW": 144.7,
+    "valueW": 144.7,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−3دخارج 3 دينار",
+    "slotW": 108.6,
+    "valueW": 58.3,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+40دداخل 40 دينار",
+    "slotW": 108.6,
+    "valueW": 77.5,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−18.500دخارج 18 دي",
+    "slotW": 144.7,
+    "valueW": 144.7,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−3دخارج 3 دينار",
+    "slotW": 75,
+    "valueW": 58.3,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+85دداخل 85 دينار",
+    "slotW": 77.5,
+    "valueW": 77.5,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+90دداخل 90 دينار",
+    "slotW": 77.5,
+    "valueW": 77.5,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "45د45 دينار",
+    "slotW": 75,
+    "valueW": 58.3,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+35دداخل 35 دينار",
+    "slotW": 77.5,
+    "valueW": 77.5,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+2.250دداخل 2 دينا",
+    "slotW": 125.5,
+    "valueW": 125.5,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−45دخارج 45 دينار",
+    "slotW": 77.5,
+    "valueW": 77.5,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−23دخارج 23 دينار",
+    "slotW": 108.6,
+    "valueW": 77.5,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+30دداخل 30 دينار",
+    "slotW": 77.5,
+    "valueW": 77.5,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+60دداخل 60 دينار",
+    "slotW": 77.5,
+    "valueW": 77.5,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+20دداخل 20 دينار",
+    "slotW": 77.5,
+    "valueW": 77.5,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−35دخارج 35 دينار",
+    "slotW": 93,
+    "valueW": 77.5,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+145.750دداخل 145 ",
+    "slotW": 163.9,
+    "valueW": 163.9,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−12.500دخارج 12 دي",
+    "slotW": 144.7,
+    "valueW": 144.7,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−320دخارج 320 دينا",
+    "slotW": 96.8,
+    "valueW": 96.8,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+450دداخل 450 دينا",
+    "slotW": 108.6,
+    "valueW": 96.8,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   }
+  ],
+  "maxEscape": 0,
+  "clippedValues": 0,
+  "slotOvers": 0
+ },
+ {
+  "engine": "webkit",
+  "viewport": 320,
+  "font": 100,
+  "reached": true,
+  "found": {
+   "text": "+145.750دداخل 145 ",
+   "slotW": 83.9,
+   "valueW": 83.9,
+   "slotIn": true,
+   "valueIn": true,
+   "valueClip": 0,
+   "slotOver": 0,
+   "slotLeft": 33,
+   "slotRight": 116.9,
+   "valueLeft": 33,
+   "valueRight": 116.9,
+   "scrollY": 0
+  },
+  "ends": [
+   {
+    "text": "+12.500دداخل 12 دي",
+    "slotW": 74.3,
+    "valueW": 74.3,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−3دخارج 3 دينار",
+    "slotW": 54.3,
+    "valueW": 31.2,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+40دداخل 40 دينار",
+    "slotW": 54.3,
+    "valueW": 40.8,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−18.500دخارج 18 دي",
+    "slotW": 74.3,
+    "valueW": 74.3,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−3دخارج 3 دينار",
+    "slotW": 37.5,
+    "valueW": 31.2,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+85دداخل 85 دينار",
+    "slotW": 40.8,
+    "valueW": 40.8,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+90دداخل 90 دينار",
+    "slotW": 40.8,
+    "valueW": 40.8,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "45د45 دينار",
+    "slotW": 37.5,
+    "valueW": 31.2,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+35دداخل 35 دينار",
+    "slotW": 40.8,
+    "valueW": 40.8,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+2.250دداخل 2 دينا",
+    "slotW": 64.8,
+    "valueW": 64.8,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−45دخارج 45 دينار",
+    "slotW": 40.8,
+    "valueW": 40.8,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−23دخارج 23 دينار",
+    "slotW": 54.3,
+    "valueW": 40.8,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+30دداخل 30 دينار",
+    "slotW": 40.8,
+    "valueW": 40.8,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+60دداخل 60 دينار",
+    "slotW": 40.8,
+    "valueW": 40.8,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+20دداخل 20 دينار",
+    "slotW": 40.8,
+    "valueW": 40.8,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−35دخارج 35 دينار",
+    "slotW": 46.5,
+    "valueW": 40.8,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+145.750دداخل 145 ",
+    "slotW": 83.9,
+    "valueW": 83.9,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−12.500دخارج 12 دي",
+    "slotW": 74.3,
+    "valueW": 74.3,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−320دخارج 320 دينا",
+    "slotW": 50.4,
+    "valueW": 50.4,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+450دداخل 450 دينا",
+    "slotW": 54.3,
+    "valueW": 50.4,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   }
+  ],
+  "maxEscape": 0,
+  "clippedValues": 0,
+  "slotOvers": 0
+ },
+ {
+  "engine": "webkit",
+  "viewport": 360,
+  "font": 100,
+  "reached": true,
+  "found": {
+   "text": "+145.750دداخل 145 ",
+   "slotW": 83.9,
+   "valueW": 83.9,
+   "slotIn": true,
+   "valueIn": true,
+   "valueClip": 0,
+   "slotOver": 0,
+   "slotLeft": 33,
+   "slotRight": 116.9,
+   "valueLeft": 33,
+   "valueRight": 116.9,
+   "scrollY": 0
+  },
+  "ends": [
+   {
+    "text": "+12.500دداخل 12 دي",
+    "slotW": 74.3,
+    "valueW": 74.3,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−3دخارج 3 دينار",
+    "slotW": 54.3,
+    "valueW": 31.2,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+40دداخل 40 دينار",
+    "slotW": 54.3,
+    "valueW": 40.8,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−18.500دخارج 18 دي",
+    "slotW": 74.3,
+    "valueW": 74.3,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−3دخارج 3 دينار",
+    "slotW": 37.5,
+    "valueW": 31.2,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+85دداخل 85 دينار",
+    "slotW": 40.8,
+    "valueW": 40.8,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+90دداخل 90 دينار",
+    "slotW": 40.8,
+    "valueW": 40.8,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "45د45 دينار",
+    "slotW": 37.5,
+    "valueW": 31.2,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+35دداخل 35 دينار",
+    "slotW": 40.8,
+    "valueW": 40.8,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+2.250دداخل 2 دينا",
+    "slotW": 64.8,
+    "valueW": 64.8,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−45دخارج 45 دينار",
+    "slotW": 40.8,
+    "valueW": 40.8,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−23دخارج 23 دينار",
+    "slotW": 54.3,
+    "valueW": 40.8,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+30دداخل 30 دينار",
+    "slotW": 40.8,
+    "valueW": 40.8,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+60دداخل 60 دينار",
+    "slotW": 40.8,
+    "valueW": 40.8,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+20دداخل 20 دينار",
+    "slotW": 40.8,
+    "valueW": 40.8,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−35دخارج 35 دينار",
+    "slotW": 46.5,
+    "valueW": 40.8,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+145.750دداخل 145 ",
+    "slotW": 83.9,
+    "valueW": 83.9,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−12.500دخارج 12 دي",
+    "slotW": 74.3,
+    "valueW": 74.3,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−320دخارج 320 دينا",
+    "slotW": 50.4,
+    "valueW": 50.4,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+450دداخل 450 دينا",
+    "slotW": 54.3,
+    "valueW": 50.4,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   }
+  ],
+  "maxEscape": 0,
+  "clippedValues": 0,
+  "slotOvers": 0
+ },
+ {
+  "engine": "chromium",
+  "viewport": 360,
+  "font": 200,
+  "reached": true,
+  "found": {
+   "text": "+145.750دداخل 145 ",
+   "slotW": 163,
+   "valueW": 163,
+   "slotIn": true,
+   "valueIn": true,
+   "valueClip": 0,
+   "slotOver": 0,
+   "slotLeft": 164,
+   "slotRight": 327,
+   "valueLeft": 164,
+   "valueRight": 327,
+   "scrollY": 0
+  },
+  "ends": [
+   {
+    "text": "+12.500دداخل 12 دي",
+    "slotW": 144,
+    "valueW": 144,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−3دخارج 3 دينار",
+    "slotW": 110,
+    "valueW": 58,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+40دداخل 40 دينار",
+    "slotW": 110,
+    "valueW": 77,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−18.500دخارج 18 دي",
+    "slotW": 144,
+    "valueW": 144,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−3دخارج 3 دينار",
+    "slotW": 76,
+    "valueW": 58,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+85دداخل 85 دينار",
+    "slotW": 77,
+    "valueW": 77,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+90دداخل 90 دينار",
+    "slotW": 77,
+    "valueW": 77,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "45د45 دينار",
+    "slotW": 76,
+    "valueW": 58,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+35دداخل 35 دينار",
+    "slotW": 77,
+    "valueW": 77,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+2.250دداخل 2 دينا",
+    "slotW": 125,
+    "valueW": 125,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−45دخارج 45 دينار",
+    "slotW": 77,
+    "valueW": 77,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−23دخارج 23 دينار",
+    "slotW": 110,
+    "valueW": 77,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+30دداخل 30 دينار",
+    "slotW": 77,
+    "valueW": 77,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+60دداخل 60 دينار",
+    "slotW": 77,
+    "valueW": 77,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+20دداخل 20 دينار",
+    "slotW": 77,
+    "valueW": 77,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−35دخارج 35 دينار",
+    "slotW": 94,
+    "valueW": 77,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+145.750دداخل 145 ",
+    "slotW": 163,
+    "valueW": 163,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−12.500دخارج 12 دي",
+    "slotW": 144,
+    "valueW": 144,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "−320دخارج 320 دينا",
+    "slotW": 96,
+    "valueW": 96,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   },
+   {
+    "text": "+450دداخل 450 دينا",
+    "slotW": 110,
+    "valueW": 96,
+    "slotIn": true,
+    "valueIn": true,
+    "valueClip": 0,
+    "slotOver": 0
+   }
+  ],
+  "maxEscape": 0.0,
+  "clippedValues": 0,
+  "slotOvers": 0
+ }
+]

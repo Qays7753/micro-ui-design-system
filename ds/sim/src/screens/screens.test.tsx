@@ -87,15 +87,21 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     // الرئيسي مربع الحساب (الاسم والدور) ثم الجرس و«اسأل».
     expect(screen.getAllByText('مشروعي الآن').length).toBeGreaterThanOrEqual(2); // h1 + center tab (ب)
     expect(screen.getByText('مبيعات اليوم')).toBeTruthy(); // 2.3 (P-10)
-    // MAIN-SCREENS 3.3/3.5: شبكة العمليات الأربع بترتيبها و«بيع» أولًا.
+    // MAIN-SCREENS 3.3/3.5 → القرار 81ب (MICRO-FINANCE-UI-1.1 §2.2): درج
+    // الأزرار الثمانية بالترتيب الثابت بدل شبكة الأربع.
     expect(screen.getByText('بيع')).toBeTruthy();
-    // R4-14: تسمية البلاطة سطر واحد — «تحصيل» — والاسم الكامل يبقى
-    //  للقارئ (aria-label البلاطة) كما في المكتبة.
+    // R4-14 ثم 81ب: تسمية كل زر كلمة واحدة — والاسم الكامل يبقى
+    //  للقارئ (aria-label الزر) من عمود «للقارئ» في الجدول.
     expect(screen.getByText('تحصيل')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'تحصيل أو سداد' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'تحصيل من زبون' })).toBeTruthy();
     expect(screen.getByText('مصروف')).toBeTruthy();
-    expect(screen.getByText('إيداع وسحب')).toBeTruthy();
+    expect(screen.getByText('طلب')).toBeTruthy();
+    expect(screen.getByText('سداد')).toBeTruthy();
+    expect(screen.getByText('سحب')).toBeTruthy();
+    expect(screen.getByText('إيداع')).toBeTruthy();
+    expect(screen.getByText('تحويل')).toBeTruthy();
     expect(screen.queryByText('بيع أو طلب')).toBeNull(); // تسمية الصف القديمة رحلت
+    expect(screen.queryByText('إيداع وسحب')).toBeNull(); // زرا «إيداع» و«سحب» مكانه (81ب)
     // القرار 75 (ج.1): «رصيدك» خليتا P3 — «في الصناديق» (الإجمالي مع
     //  سطر «3 صناديق») و«لك وعليك» (مستحقاتك مع سطر «متأخر واحد») —
     //  المقياس يفصل الكسور، وبلا صفوف مستحقات (حُذفت — ما يحتاج قراراً
@@ -179,12 +185,14 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByText(/أعلى من أمس/)).toBeTruthy();
     // The draft row is a REAL ObjectRow (the map names it so).
     expect(screen.getByText('مسودة · طباعة ملصق أسعار')).toBeTruthy();
-    // القرار 79أ: «فلوسك» — العنوان، و«حوّل» فعل نصي بأيقونة في نهاية
-    // سطره (action في Section)، والشبكة 2×2: درج الكاش والحساب فوق
-    // و«لك» و«عليك» تحت — بلا مربع «تحويل» (حُذف: «تحويل ليس صندوقاً»).
+    // القرار 79أ ثم 81ب-4 (22/12/2026): «حوّل» حُذف من عنوان «فلوسك» —
+    // «تحويل» زر في الدرج وحده (فعل واحد في مكان واحد)، والشبكة 2×2:
+    // درج الكاش والحساب فوق و«لك» و«عليك» تحت — بلا مربع «تحويل»
+    // (حُذف: «تحويل ليس صندوقاً»).
     expect(screen.getByRole('heading', { level: 2, name: 'فلوسك' })).toBeTruthy();
-    const convertBtn = screen.getByRole('button', { name: 'حوّل' });
-    expect(convertBtn.querySelector('svg')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'حوّل' })).toBeNull(); // 81ب-4
+    const convertBtn = screen.getByRole('button', { name: 'تحويل بين الصناديق' });
+    expect(convertBtn.querySelector('svg')).toBeTruthy(); // أيقونة الدرج §2.2
     const tiles = [...document.querySelectorAll('.mds-tile-grid .mds-tile')];
     expect(tiles.length).toBe(4);
     // ف8 (79أ): بلا size.tile-height — المربعات الأربعة بارتفاع المحتوى
@@ -228,9 +236,14 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(document.querySelector('#finance-for-you .mds-surface--list')).toBeTruthy();
     expect(document.querySelector('#finance-against-you .mds-surface--list .mds-balance-row + .mds-balance-row')).toBeTruthy();
     expect(document.querySelector('.mds-movement-row, .mds-transfer-row')).toBeTruthy();
-    // «حوّل» يفتح نموذج التحويل P-66 (0.18.0: نموذج لكل عملية — من وإلى
-    // بالرصيد تحت كل صندوق وزر التبديل، لا ورقة الحركة العامة).
-    await press(convertBtn);
+    // «تحويل» من الدرج يفتح نموذج التحويل P-66 (0.18.0: نموذج لكل عملية
+    // — من وإلى بالرصيد تحت كل صندوق وزر التبديل، لا ورقة الحركة
+    // العامة) — القرار 81ب نقل الفعل إلى الدرج. بلاطة الدرج تُفعّل
+    // بـonClick الأصلي (usePress فيها للطلاء وحده) فالنقرة صريحة.
+    fireEvent.click(convertBtn);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 400));
+    });
     expect(document.querySelector('.mds-sheet')).toBeTruthy();
     expect(document.querySelector('.mds-sheet-title')?.textContent).toBe('تحويل');
     expect(screen.getAllByText('من').length).toBeGreaterThan(0);
@@ -367,11 +380,12 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     await press(tab);
     await settleTransition();
     // القرار 75(د): سطر «اليوم» مدموج في رأس قسم اليوم المختار تحت
-    // التقويم — كلمة «اليوم» بالتراكوتا والعدد العربي وشارة المتأخرين،
-    // وP6.1: صف الأفعال زرّاه «أضف طلباً لليوم» (اليوم المحدد) و«المنتجات».
-    expect(screen.getByText('اليوم', { selector: '.sim-ord-day-head__today' })).toBeTruthy();
-    expect(screen.getByText('طلبان', { selector: '.sim-ord-day-head__hl' })).toBeTruthy();
-    expect(screen.getAllByText(/متأخرة/).length).toBeGreaterThan(0);
+    // التقويم (القرار 81أ) — كلمة «اليوم» بالتراكوتا والعدد العربي،
+    // و«N متأخرة» إن وُجدت وحدها (لا شارة «لا متأخرة» — 81أ/4)، والأزرار
+    // الثلاثة على سطر المبدّل.
+    expect(screen.getByText('اليوم', { selector: '.sim-ordcal-hd__today' })).toBeTruthy();
+    expect(screen.getByText('طلبان', { selector: '.sim-ordcal-hd__count' })).toBeTruthy();
+    expect(screen.queryByText(/متأخرة/)).toBeNull();
     expect(screen.getByRole('button', { name: 'أضف طلباً ليوم 27/11/2026' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'المنتجات' })).toBeTruthy();
     // MAIN-SCREENS 4.1/4.3: التقويم هو الافتراضي — مبدّل الشهر وحده

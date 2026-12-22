@@ -1,0 +1,11 @@
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+  chromium v320 f200: ends=20 found=True maxEscape=0.0 clipped=0 slotOvers=0
+  chromium v360 f200: ends=20 found=True maxEscape=0.0 clipped=0 slotOvers=0
+  chromium v320 f100: ends=20 found=True maxEscape=0.0 clipped=0 slotOvers=0
+  chromium v360 f100: ends=20 found=True maxEscape=0.0 clipped=0 slotOvers=0
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+  webkit v320 f200: ends=20 found=True maxEscape=0.0 clipped=0 slotOvers=0
+  webkit v360 f200: ends=20 found=True maxEscape=0.0 clipped=0 slotOvers=0
+  webkit v320 f100: ends=20 found=True maxEscape=0.0 clipped=0 slotOvers=0
+  webkit v360 f100: ends=20 found=True maxEscape=0.0 clipped=0 slotOvers=0
+WROTE /home/z/my-project/reports/review-phone/probe-144-target.json

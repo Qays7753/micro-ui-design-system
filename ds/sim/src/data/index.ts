@@ -75,10 +75,23 @@ export function orderStatusOf(o: Pick<Order, 'status' | 'dueDate'>, today: strin
 
 /** أ9 — المدفوع على الطلب = الدفعة المقدمة + مجموع حركاته المرتبطة المحفوظة. */
 export function orderPaid(o: Pick<Order, 'id' | 'prepaid'>, movements: readonly Movement[]): number {
+  // conf90 ج1-2 — المدفوع هو القبض وحده (concept §13.4): الدفعات
+  // المقدمة والتحصيلات، ناقص ما رُدّ للعميل منها (مرتجع/إلغاء
+  // type out). حركة «تسليم» إيراد لا قبض (Q5) فلا تُعدّ مدفوعًا.
+  const PAID_OPS = new Set(['prepayment', 'collect']);
   const linked = movements
-    .filter((m) => m.saved && m.linkedOrderId === o.id && m.type === 'in')
-    .reduce((s, m) => s + m.amount, 0);
-  return (o.prepaid ?? 0) + linked;
+    .filter((m) => m.saved && m.linkedOrderId === o.id)
+    .reduce(
+      (sum, m) =>
+        sum +
+        (m.type === 'in' && PAID_OPS.has(m.op)
+          ? m.amount
+          : m.type === 'out' && (m.op === 'return' || m.op === 'cancelSale')
+            ? -m.amount
+            : 0),
+      0,
+    );
+  return Math.max(0, (o.prepaid ?? 0) + linked);
 }
 
 /** أ9 — الربح المتوقع حسب تكلفة منتجاتك (لا يدخل صافي الربح). */

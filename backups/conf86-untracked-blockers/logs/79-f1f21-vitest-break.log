@@ -1,0 +1,87 @@
+
+ RUN  v5.1.1 /home/z/my-project/ds
+
+ ❯ src/hidden-scrollbar.79.test.ts (3 tests | 3 failed) 34ms
+   ❯ 79/ف1 — no visible scrollbar in ANY scrolled library element (1)
+     × every CSS file with a scroll rule carries the hidden-scrollbar pair 18ms
+   ❯ 79/ف21 — no underline under text inside a fully clickable element (2)
+     × no text-decoration: underline anywhere in the library styles 13ms
+     × the link form is brand-text ALONE (no underline, no anchor color on links) 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/hidden-scrollbar.79.test.ts > 79/ف1 — no visible scrollbar in ANY scrolled library element > every CSS file with a scroll rule carries the hidden-scrollbar pair
+AssertionError: expected [ …(10) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "components/AgendaList/AgendaList.css (width: false, webkit: false)",
++   "components/ContextBar/ContextBar.css (width: false, webkit: false)",
++   "components/FundCard/FundCard.css (width: false, webkit: false)",
++   "components/FundPicker/FundPicker.css (width: false, webkit: false)",
++   "components/Gallery/Gallery.css (width: false, webkit: true)",
++   "components/GuestShell/GuestShell.css (width: false, webkit: false)",
++   "components/Sheet/Sheet.css (width: false, webkit: false)",
++   "components/SidePanel/SidePanel.css (width: false, webkit: false)",
++   "components/TextArea/TextArea.css (width: false, webkit: false)",
++   "components/WeekStrip/WeekStrip.css (width: false, webkit: false)",
++ ]
+
+ ❯ src/hidden-scrollbar.79.test.ts:59:23
+     57|     // وagenda days وtextarea وguest shell).
+     58|     expect(withScroll).toBeGreaterThanOrEqual(15);
+     59|     expect(offenders).toEqual([]);
+       |                       ^
+     60|   });
+     61| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/hidden-scrollbar.79.test.ts > 79/ف21 — no underline under text inside a fully clickable element > no text-decoration: underline anywhere in the library styles
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "components/ChartRanked/ChartRanked.css — text-decoration: underline",
++ ]
+
+ ❯ src/hidden-scrollbar.79.test.ts:72:23
+     70|       if (m) offenders.push(`${file.replace(/.*ds\/src\//, '')} — ${m[…
+     71|     }
+     72|     expect(offenders).toEqual([]);
+       |                       ^
+     73|   });
+     74|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/hidden-scrollbar.79.test.ts > 79/ف21 — no underline under text inside a fully clickable element > the link form is brand-text ALONE (no underline, no anchor color on links)
+AssertionError: expected '' to contain 'text-decoration: none'
+
+- Expected
++ Received
+
+- text-decoration: none
+
+ ❯ src/hidden-scrollbar.79.test.ts:78:18
+     76|     const css = readFileSync(join(__dirname, 'components/ChartRanked/C…
+     77|     const link = css.match(/\.mds-chart-ranked-link\s*\{[^}]*\}/s)?.[0…
+     78|     expect(link).toContain('text-decoration: none');
+       |                  ^
+     79|     expect(link).toContain('var(--mds-color-brand-text)');
+     80|     expect(link).not.toContain('underline');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  21:18:26
+   Duration  685ms (environment 74%, setup 12%, transform 6%, tests 6%, worker 1%, import 1%)
+

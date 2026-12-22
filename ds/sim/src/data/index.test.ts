@@ -237,13 +237,15 @@ describe('SA2 · المستحقات والالتزامات بأنواعها ال
 });
 
 describe('SA2 · المدفوع والربح المتوقع للطلبات (أ9)', () => {
-  it('المدفوع = الدفعة المقدمة + مجموع الحركات المرتبطة', () => {
+  it('المدفوع = القبض وحده: الدفعة المقدمة + التحصيلات − ما رُدّ (conf90 ج1-2 — حركة التسليم إيراد لا قبض)', () => {
     const o1172 = ORDERS.find((o) => o.id === '1172')!;
-    expect(orderPaid(o1172, MOVEMENTS)).toBe(35_000); // ح13
+    expect(orderPaid(o1172, MOVEMENTS)).toBe(35_000); // ح13 تحصيل
     const o1195 = ORDERS.find((o) => o.id === '1195')!;
     expect(orderPaid(o1195, MOVEMENTS)).toBe(40_000); // ح19 الدفعة المقدمة
     const o1186 = ORDERS.find((o) => o.id === '1186')!;
-    expect(orderPaid(o1186, MOVEMENTS)).toBe(85_000); // ح15 كاملاً
+    // ح15 «تسليم» إيراد (Q5) وح15-saleDeliveryCost مصروف — لا
+    // قبض على 1186 في البذرة: المدفوع 0 (وهو «مكتمل» بالتسليم).
+    expect(orderPaid(o1186, MOVEMENTS)).toBe(0);
   });
   it('الربح المتوقع = السعر − التكلفة حين يعرفان', () => {
     expect(orderExpectedProfit(ORDERS.find((o) => o.id === '1175')!)).toBe(20_000);
