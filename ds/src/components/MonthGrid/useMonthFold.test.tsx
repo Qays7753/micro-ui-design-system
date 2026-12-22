@@ -225,6 +225,43 @@ describe('useMonthFold — the fold engine (ب1–ب5)', () => {
     }
   });
 
+  /** م8: the calendar REMOUNTS when the host swaps to the «قائمة» and
+   *  back — a fresh grid draws the OPEN month while the page still sits
+   *  at the fold's end. The engine re-reads the root after every host
+   *  render and redraws the fold in the very commit the new root
+   *  appears (apply on the root change) — the returning user finds his
+   *  exact place, no jump. */
+  it('a remounted grid (the view swap back) redraws the fold in the same commit — no open-month jump (م8)', async () => {
+    const rootA = document.createElement('div');
+    document.body.appendChild(rootA);
+    const handleA = { ...makeHandle().handle, root: () => rootA } as MonthGridFoldHandle;
+    const ref = { current: handleA as MonthGridFoldHandle | null };
+    const { rerender } = renderHook(() => useMonthFold({ grid: ref }));
+    // the page sits at the fold's end (the week)
+    await act(async () => {
+      document.documentElement.scrollTop = 176;
+      window.dispatchEvent(new Event('scroll'));
+      await flushFrames();
+    });
+    // the host swaps to the list and back: the calendar remounts with a
+    // NEW root — the page's scroll never moved
+    const rootB = document.createElement('div');
+    document.body.appendChild(rootB);
+    const setFold = vi.fn();
+    ref.current = {
+      setFold,
+      foldDistance: () => 176,
+      isFolded: () => true,
+      root: () => rootB,
+    } as MonthGridFoldHandle;
+    rerender();
+    // the fresh grid's fold is drawn from the LIVE scroll in the very
+    // commit — not left open at the fold's end
+    expect(setFold).toHaveBeenCalledWith(176);
+    rootA.remove();
+    rootB.remove();
+  });
+
   it('the horizontal swipe steps the WEEK at the full fold (ج3: ±7 days)', async () => {
     const onWeekStep = vi.fn();
     const onMonthStep = vi.fn();
