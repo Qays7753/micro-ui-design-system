@@ -1552,129 +1552,16 @@ button.sim-later--tap {
   pointer-events: none;
 }
 
-/* MAIN-SCREENS 4.1 (المجموعة 2) + K3.3 — سطر بلاطة تبديل العرض في
-   القائمة (في التقويم البلاطة داخل PeriodSwitcher نفسه)، وسطر اليوم
-   الفارغ تحته (رابط «طلب جديد لهذا اليوم» حُذف — L3 بند 2: صف الأفعال
-   فوقه يفتح النموذج بتاريخ اليوم المحدد). */
-.sim-view-toggle-row {
-  display: flex;
-  justify-content: flex-end;
-  margin-block: 0 var(--mds-space-16);
-}
 
-.sim-orders-empty {
-  margin: 0;
-  padding: var(--mds-space-8) var(--mds-space-16);
-  color: var(--mds-color-text-secondary);
-  font: var(--mds-type-caption);
-}
 
-/* ── S5: رأس اليوم المحدد في «الطلبات» (K3.3 عنصر 5) ──────────────────
-   رأس محلي role=heading كسابقة رؤوس الحركات (sim-mov-head): عنوان
-   Section نفسه نص خام بلا عزل LTR (فجوة مكتبة — بند للوكيل الأول)،
-   والتاريخ رقماً يجب أن يكون معزولاً (الفحص 21). أنماط Section نفسها:
-   title-section والتاريخ، والعدد caption-strong بلون ثانوي على خط
-   أساس واحد، ومسافة القسم section-to-section فوق السطح. */
-/* القرار 75(د) — رأس قسم اليوم المختار: دمج سطر «طلبات اليوم» فيه.
- * مسافة التقويم إليه 32 (section-to-section: قسم جديد)، والعدد صيغة
- * عربية مشتركة («طلبان»)، واليوم المختار غير اليوم بلا نقطة ولا
- * تراكوتا. */
-.sim-ord-day-head {
-  display: flex;
-  /* قاعدة الخط الكبير الموثقة (الدفعة «بخط 200% تنكسر لسطرين ويزيد
-     الارتفاع»): عند 200% لا يسع الرأس الواحد النقطة والكلمة والعدد
-     والشارة معاً، فينكسر الصف بدل أن يفيض خارج الشاشة (كانت الشارة
-     تصل إلى −10px وتوسّع الصفحة 370 من 360 — فحص 13.1). */
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--mds-space-8);
-  padding-block: var(--mds-space-4);
-  margin-block-start: var(--mds-layout-section-to-section);
-}
 
-/* النقطة لا تنكمش (كانت تُعصر إلى صفر عرض كعنصر flex في الصف الممتلئ) */
-.sim-ord-day-head .sim-today-dot {
-  flex: none;
-}
 
-.sim-ord-day-head__date {
-  font-family: var(--mds-type-title-section-font);
-  font-size: var(--mds-type-title-section-size);
-  line-height: var(--mds-type-title-section-line);
-  font-weight: var(--mds-type-title-section-weight);
-}
 
-/* التراكوتا الثلاثة (القرار 71 بمعناه في مكانه الجديد): كلمة «اليوم»
-   والمجموع — النقطة sim-today-dot نفسها. وحدة إشارة واحدة بعلامة
-   data-ds-signal-line على الرأس (الفحص 34 يعرّف الموضعين معاً). */
-.sim-ord-day-head__today,
-.sim-ord-day-head__hl {
-  color: var(--mds-color-brand-signal-text);
-}
 
-.sim-ord-day-head__sep {
-  color: var(--mds-color-text-secondary);
-}
 
-/* الشارة في نهاية سطر الرأس — المسافة الحرة تدفعها إلى الطرف. */
-.sim-ord-day-head__badge {
-  margin-inline-start: auto;
-}
 
-.sim-ord-day-head__count {
-  color: var(--mds-color-text-secondary);
-}
 
-/* القرار 75(د): بين الأفعال والتقويم 12 — في عرض التقويم وحده (القائمة
-   الكاملة تبقى على 32: مسافة قسم). جسم الشاشة يجمع أولاده بمسافة 32
-   فيُعوَّض الفرق بهامش سالب محسوب من الرمزين لا رقم خام. */
-.sim-screen__body[data-orders-view='calendar'] > .sim-view-host {
-  margin-block-start: calc(
-    -1 * (var(--mds-layout-section-to-section) - var(--mds-layout-surface-to-surface))
-  );
-}
 
-/* MAIN-SCREENS §4.2 (المالك 19/12 — «التقويم منزاح وفي الجهة الأخرى
-   فراغ»): مضيف عرض التقويم يوسّع حشوة جسم الشاشة من الجهتين —
-   calc(100% + هامشان) بهامش سالب من الرمز نفسه لا رقم خام — فيصير
-   بعرض الجهاز [0..360]، والشبكة داخله تمتلئ عرضه كاملًا فتقسم
-   الأعمدةُ السبعة الجهازَ كله: الفراغان الجانبيان صفر والخلايا
-   فوق 48 لمسًا (51.4 على 360). لا يُلمس MonthGrid المكتبة. */
-.sim-screen__body[data-orders-view='calendar'] > .sim-view-host {
-  margin-block-start: calc(
-    -1 * (var(--mds-layout-section-to-section) - var(--mds-layout-surface-to-surface))
-  );
-  margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
-  width: calc(100% + 2 * var(--mds-layout-screen-margin-phone));
-}
-
-/* القرار 75(د): عند طي التقويم إلى أسبوع يلتصق رأس اليوم تحت صف الأسبوع —
-   الشريط المطوي يعلق تحت شريط السياق (ارتفاعه الصيغة نفسها التي يرسم بها
-   الشريط حدّه الأدنى)، والرأس يعلق تحت الشريط بمقاسه المقيس حياً
-   (--sim-orders-strip-h من ResizeObserver على جذر الشبكة — نمط
-   --sim-tabbar-h). أرضية canvas تحجب الصفوف المارة تحتهما، وطبقة
-   layer.sticky تحت layer.bars. */
-.sim-screen__body[data-month-collapsed='true'] .sim-month-strip {
-  position: sticky;
-  top: calc(var(--mds-size-touch-min) + env(safe-area-inset-top));
-  z-index: var(--mds-layer-sticky);
-  background-color: var(--mds-color-canvas);
-}
-
-.sim-screen__body[data-month-collapsed='true'] .sim-ord-day-head {
-  position: sticky;
-  top: calc(
-    var(--mds-size-touch-min) + env(safe-area-inset-top) + var(--sim-orders-strip-h, 0px)
-  );
-  z-index: var(--mds-layer-sticky);
-  background-color: var(--mds-color-canvas);
-}
-
-.sim-ord-day {
-  display: flex;
-  flex-direction: column;
-  gap: var(--mds-layout-section-title-to-surface);
-}
 
 /* ══ MICRO-ORDERS-CALENDAR-1.0 (القرار 81أ): شاشة «الطلبات» الجديدة ═══
    المكدس اللاصق في تمرير الصفحة نفسه (ب3-1: لا منطقة تمرير داخلية):
@@ -1700,7 +1587,7 @@ button.sim-later--tap {
 
 /* عرض التقويم: بلا فجوات الأقسام — العناصر متلاصقة كما في أ1 (الصف
    56 ثم الأسماء 24 فالأسابيع)؛ والقائمة الكاملة تبقى على فجوة الجسم. */
-.sim-ordcal[data-orders-view='calendar'] {
+.sim-ordcal[data-sim-orders-view='calendar'] {
   gap: 0;
   padding-block-start: 0;
 }
@@ -2013,18 +1900,6 @@ button.sim-later--tap {
 
 [data-sim-font="200"] .sim-delivery-grid {
   grid-template-columns: minmax(0, 1fr);
-}
-
-/* ── عيب جولة التصليح 3: شريط التقويم بعرض الشاشة كاملة ────────────────
-   MAIN-SCREENS §4.2: «لا يدخل داخل هامش الشاشة، لأن 7 خلايا داخل 328
-   تنزل تحت 48». كان الشريط ابن جسم الشاشة المبطّن (16×2) فصارت الخلية
-   328÷7 ≈ 47 تحت 48 (لمس) — هامش سالب بهامش الشاشة نفسه يخرجه إلى عرض
-   الجهاز فتصبح الخلية 360÷7 ≈ 51 فوق 48. */
-/* عيب ج3 (المالك 19/12): توسعة المضيف إلى عرض الجهاز (قاعدة
-   sim-view-host أعلاه) جعلت هامش الشريط السالب انزياحًا — الأصل
-   الآن بعرض الجهاز فيمَلؤه الشريط بلا أي هامش: الفراغان صفر. */
-.sim-month-strip {
-  max-width: none;
 }
 
 /* سطر النتيجة (البند 5) — caption بلون ثانوي. */
