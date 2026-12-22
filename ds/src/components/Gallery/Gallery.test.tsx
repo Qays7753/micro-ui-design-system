@@ -238,18 +238,28 @@ describe('Gallery market options (A9 — السوق 2.1.3)', () => {
 });
 
 describe('العين الجديدة — Gallery: النقاط المرئية ومنحنى الدخول وفجوة 104 (R2-D2/R2-D8/R2-D12)', () => {
-  it('R2-D2: the inactive dots paint on the REAL token — --mds-color-track, never the dead surface-track reference', () => {
+  it('R2-D2 + أمر المالك 12/2026: النقطة المرئية 8 وحدها، ومنطقة اللمس 48 شفافة — لا دوائر رمادية 48 (ب-7)', () => {
     const css = readFileSync(join(__dirname, 'Gallery.css'), 'utf8');
     // the reviewer measured: --mds-color-surface-track is UNDEFINED (the
     // ladder's name is --mds-color-track) — an invalid computed value left
     // the inactive dots fully transparent, so a 4-photo listing showed one
-    // dot only and swiping was a secret.
-    expect(css).toMatch(/\.mds-gallery-dot\s*\{[^}]*background-color:\s*var\(--mds-color-track\)/s);
+    // dot only and swiping was a secret. R2-D2 repainted them — but on
+    // the BUTTON too, so every dot became a gray 48px circle (ب-7).
+    // The owner's fix (12/2026): the 48 touch area is TRANSPARENT; the
+    // visible dot is ::after alone, 8px on --mds-size-dot-gallery.
+    expect(css).toMatch(/\.mds-gallery-dot\s*\{[^}]*background-color:\s*transparent/s);
+    expect(css).toMatch(/\.mds-gallery-dot\s*\{[^}]*min-inline-size:\s*var\(--mds-size-touch-min\)/s);
     expect(css).toMatch(/\.mds-gallery-dot::after\s*\{[^}]*background-color:\s*var\(--mds-color-track\)/s);
+    expect(css).toMatch(/\.mds-gallery-dot::after\s*\{[^}]*inline-size:\s*var\(--mds-size-dot-gallery\)/s);
     // no RULE paints the dead reference (the comment naming the old bug is fine)
     expect(css).not.toMatch(/background-color:\s*var\(--mds-color-surface-track\)/);
     // the active dot keeps its brand-data paint
     expect(css).toMatch(/\.mds-gallery-dot--active::after\s*\{[^}]*background-color:\s*var\(--mds-color-brand-data\)/s);
+  });
+
+  it('نقطة المعرض 8: توكن dot-gallery يساوي 8 (أمر المالك 12/2026 — 6 كانت قيمة الدفعة الأولى)', () => {
+    const tokens = readFileSync(join(__dirname, '../../tokens/tokens.ts'), 'utf8');
+    expect(tokens).toMatch(/["']dot-gallery["']:\s*8/);
   });
 
   it('R2-D8: the viewer enters on the library\'s micro curve — the same motion ladder as its exit', () => {

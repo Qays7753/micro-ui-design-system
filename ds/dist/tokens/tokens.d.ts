@@ -359,7 +359,7 @@ export declare const tokens: {
         readonly "dot-unread": 8;
         readonly "dot-unread-ring": 2;
         readonly "dot-attention": 8;
-        readonly "dot-gallery": 6;
+        readonly "dot-gallery": 8;
         readonly "tile-height": 152;
         readonly "hero-min-height": 152;
         readonly "horizontal-card-width": 260;
