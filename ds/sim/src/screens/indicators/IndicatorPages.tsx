@@ -90,6 +90,11 @@ export function IncomeListScreen() {
   if (f.equipment !== null) {
     rows.push({ mode: 'item', indent: 1, label: 'منها معدات', amount: { value: moneyText(f.equipment) } });
   }
+  // نقص في المواصفة (قرارات اللوحة): سطر الفرق غير المفسَّر يظهر هنا
+  // أيضاً، تحت «صافي الربح» وليس جزءاً منه، إن لم يكن صفراً (P-31 بند 8).
+  if (f.unexplained !== 0) {
+    rows.push({ mode: 'item', label: 'الفرق غير المفسَّر', amount: { value: moneyText(f.unexplained) } });
+  }
 
   const sections: StatementSection[] = empty
     ? [{ rows: [{ mode: 'note', label: 'لا توجد بيانات لهذه الفترة' }] }]

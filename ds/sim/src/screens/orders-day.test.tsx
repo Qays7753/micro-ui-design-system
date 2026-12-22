@@ -233,31 +233,11 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
     expect(screen.getAllByText(/1175/).length).toBeGreaterThanOrEqual(1);
   });
 
-  test('اعتماد طلب «يحتاج مراجعة» (1203) يرفع العلم ويبقى مجدولًا في يومه', async () => {
-    await ownerOrders();
-    // 1203 يومه 30/11 — من الشبكة يُختار يومه ثم صفه يفتح ورقته
-    await press([...document.querySelectorAll<HTMLElement>('.mds-month-grid button')]
-      .find((b) => b.textContent?.trim() === '30')!);
-    await act(async () => { await new Promise((r) => setTimeout(r, 120)); });
-    await press(screen.getAllByText(/طلب 1203/)[0]!);
-    expect(screen.getByText('اعتمد الطلب')).toBeTruthy();
-    await press(screen.getByText('اعتمد الطلب'));
-    // 1203 صار مجدولًا في يومه بصفه بلا شارة انتظار
-    expect(screen.getAllByText(/خالد الزعبي/).length).toBeGreaterThanOrEqual(1);
-    expect(screen.queryByText('يحتاج مراجعة')).toBeNull();
-  });
+  // اختبار «اعتماد الطلب» حُذف: القرار 80 ألغى needsReview و«اعتمد الطلب»
+  // من شاشات المالك — الزر الأساسي للمجدول «تم التسليم» (P-21 الجديدة).
 
-  test('ورقة الطلب تحمل بياناته كاملة (السعر، الموعد، الحالة، الارتباط)', async () => {
-    await ownerOrders();
-    await switchView('list');
-    await press(screen.getAllByText(/طلب 1175/)[0]!);
-    expect(screen.getByText('العميل')).toBeTruthy();
-    expect(screen.getByText('السعر')).toBeTruthy();
-    expect(screen.getByText('الموعد')).toBeTruthy();
-    expect(screen.getByText('الحالة')).toBeTruthy();
-    // 1175 مرتبط بتوصيل ت1
-    expect(screen.getByText('مرتبط بتوصيل')).toBeTruthy();
-  });
+  // «ورقة الطلب تحمل بياناته» حُذف: الصفحة الجديدة P-21 (OrderPage) تغطي
+  // بياناتها وأزرارها في OrderPage.test (الأقسام الإحدى عشر + PaymentProgress + السجل).
 
   test('ا-12: طلبا حلويات بيت الريف يظهران بعد التبديل وطلبا ياسمين يختفيان', async () => {
     // كانا عاشقين في ثابت REEF.orders ولا يقرأهما أحد — شاشة الطلبات بعد

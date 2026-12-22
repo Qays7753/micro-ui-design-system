@@ -211,7 +211,8 @@ export function PricingScreen() {
         backTo={
           state.ui.prevScreen === 'pricingSaved' ? 'حساباتي المحفوظة'
             : state.ui.prevScreen === 'ideaTool' ? 'راجع فكرتك'
-              : 'مشروعي الآن'
+              : state.ui.prevScreen === 'tools' ? 'أدواتي'
+                : 'مشروعي الآن'
         }
         title="التكلفة والسعر"
         onMore={savedOpen ? () => setSheets((s) => ({ ...s, demand: null, product: null, method: false, help: false, productEdit: 'more' })) : undefined}

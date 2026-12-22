@@ -64,7 +64,7 @@ import type { SegmentOption } from '@micro/ds';
 import { useEffect, useRef, useState } from 'react';
 import { Fragment, type ReactNode } from 'react';
 import { useSim, useSimDispatch } from '../state/store';
-import { DEBT_KIND_WORDS, FUNDS, MOVEMENT_OP_WORDS, OTHER_PARTIES, PROJECTS, SIM_TODAY, fundBalance, orderStatusOf } from '../data';
+import { DEBT_KIND_WORDS, FUNDS, MOVEMENT_OP_WORDS, OTHER_PARTIES, PROJECTS, SIM_TODAY, fundBalance } from '../data';
 import { bookingNumber } from '../data/bookings';
 import { SIM_DRIVER_ID } from '../delivery/reducer';
 import { WEEK_DAYS } from '../delivery/types';
@@ -76,7 +76,10 @@ import { LaterMark, moneyText, simPhotoDataUrl, todayNeedsYouList } from './part
 import { PanelLaterSheet, PanelPhotoSheet } from './AccountPanel';
 import { SaveButton } from '../motion/saveButton';
 import { ShortfallChoice } from './owner/forms/ShortfallChoice';
+import { OrderPage } from './owner/forms/OrderPage';
 import { SaleOrderForm } from './owner/forms/SaleOrderForm';
+import { CancelSaleSheet } from './owner/forms/CancelSaleSheet';
+import { ReturnSheet } from './owner/forms/ReturnSheet';
 import { useExpandInPlace } from '../motion/expandInPlace';
 import { minutesSinceOpen } from '../clock';
 import { AskScreen } from '../ask/AskScreen';
@@ -365,7 +368,6 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
   // R2-A12 (حكم المنسّق: الإجراء الأساسي هو الحالة التالية مباشرة فقط):
   // التسليم قبل موعده يمرّ بورقة تأكيد — المالك المسافر بإصبعه كان يسجّل
   // تسليماً لطلب لم يُنفّذ (قفزة بلا حرز). عند الموعد وبعده: مباشرة.
-  const [confirmDeliver, setConfirmDeliver] = useState<string | null>(null);
   const movement = state.movements.find((m) => m.id === refId);
   const debt = state.debts.find((d) => d.id === refId);
   const fund = FUNDS.find((f) => f.id === refId);
@@ -472,123 +474,12 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
 
   const order = state.orders.find((o) => o.id === refId);
   if (order) {
-    const viewStatus = orderStatusOf(order);
-    const STATUS_WORDS: Record<string, string> = {
-      scheduled: 'مجدول', overdue: 'متأخر', deliveredUnpaid: 'مُسلّم – بانتظار الدفع',
-      completed: 'مكتمل', cancelled: 'ملغى',
-    };
-    // مانج §4.1: التسليم من «مجدول» فقط وبسعر معروف (E-PRICE-REQUIRED)،
-    // و«تحصيل» في المُسلّم بانتظار الدفع فقط.
-    const deliverable = viewStatus === 'scheduled' && order.price !== null;
-    // S-توصيل (ر-ص10): «احجز توصيلاً» على طلب مانج — مجدول وله موقع
-    // عميل وبلا نقص ولم يُحجز توصيله بعد؛ يفتح O-14 (الاسم والعنوان
-    // فقط — لا مبلغ، §0.6).
-    const canBookDelivery =
-      viewStatus === 'scheduled' && Boolean(order.location) && !order.missing?.length && !order.linkedDeliveryId;
-    const openPick = () => {
-      // القسمان فارغان في O-14 (لا مفضلين ولا مستعملين حديثاً): لا
-      // ورقة — الدليل بوضع الاختيار مباشرة (مواصفة O-14).
-      const sections = pickSectionsFor(state, order);
-      if (sections.favorites.length === 0 && sections.recent.length === 0) {
-        openOrderSelection(dispatch, order, state.delivery.projectLocations[state.project]?.governorate ?? '');
-        dispatch({ type: 'ui/openSheet', id: null });
-      } else {
-        dispatch({ type: 'ui/openSheet', id: `driverPick:${order.id}` });
-      }
-    };
-    // R2-A12: هل الموعد لم يحن بعد؟ (تاريخ قادم، أو اليوم ووقت الساعة لم
-    //  يصل) — بالساعة الحقيقية كما في صفوف «يحتاجك».
-    const beforeAppointment = (() => {
-      if (!order.dueDate) return false;
-      const today = SIM_TODAY;
-      if (order.dueDate > today) return true;
-      if (order.dueDate === today && order.time) {
-        const now = new Date();
-        const nowMinutes = now.getHours() * 60 + now.getMinutes();
-        const [h, m] = order.time.split(':').map((x) => Number.parseInt(x, 10));
-        if (Number.isFinite(h) && Number.isFinite(m) && h * 60 + m > nowMinutes) return true;
-      }
-      return false;
-    })();
-    return (
-      <ObjectSheet
-        label={title}
-        leading={<EntityMark size="lg" value={order.customer} />}
-        value={order.price !== null ? <Money size="lg" value={moneyText(order.price)} /> : undefined}
-        trailing={<StatusBadge tone={viewStatus === 'overdue' ? 'problem' : viewStatus === 'deliveredUnpaid' ? 'waiting' : viewStatus === 'completed' ? 'done' : viewStatus === 'cancelled' ? 'neutral' : 'info'} label={STATUS_WORDS[viewStatus] ?? viewStatus} />}
-        onDismiss={onDismiss}
-      >
-        <SheetBody>
-          <Surface>
-            <ObjectRow label={order.customer} caption="العميل" />
-            <ObjectRow label={order.content || '—'} caption={order.content ? 'المحتوى' : 'المحتوى: —'} />
-            <ObjectRow label="السعر" value={order.price !== null ? <Money value={moneyText(order.price)} /> : <span>—</span>} />
-            <ObjectRow
-              label="الموعد"
-              value={<span>{order.dueDate ? `${dateDisplay(order.dueDate)}${order.time ? ` · ${time12(order.time)}` : ''}` : '—'}</span>}
-            />
-            {order.durationMinutes ? <ObjectRow label="المدة" value={<span>{`${order.durationMinutes} دقيقة`}</span>} /> : null}
-            <ObjectRow label="الحالة" value={<span>{STATUS_WORDS[viewStatus] ?? viewStatus}</span>} />
-            {order.reason ? <ObjectRow label={order.reason} caption="سبب التأجيل" /> : null}
-            {order.linkedDebtId ? <ObjectRow label={order.linkedDebtId} caption="مرتبط بمستحق" /> : null}
-            {order.linkedMovementId ? <ObjectRow label={`حركة ${order.linkedMovementId}`} caption="مرتبط بحركة" /> : null}
-            {order.linkedDeliveryId ? <ObjectRow label={order.linkedDeliveryId} caption="مرتبط بتوصيل" /> : null}
-          </Surface>
-          {order.needsReview ? (
-            <>
-              <ActionBar
-                label="اعتمد الطلب"
-                onPress={() => {
-                  dispatch({ type: 'order/status', id: order.id });
-                  dispatch({ type: 'ui/openSheet', id: null });
-                }}
-              />
-            </>
-          ) : deliverable ? (
-            <>
-              {/* شريط الفعل الواحد: فعل الطلب نفسه أساسي، وحجز التوصيل
-                  فعل النص الثانوي (9.2) — لا مكان فعلين ثابتين.
-                  R2-A12: قبل الموعد يمرّ التسليم بتأكيد يري الموعد نفسه. */}
-              <ActionBar
-                label="تم التسليم"
-                caption={canBookDelivery ? 'احجز توصيلاً' : undefined}
-                onRetry={canBookDelivery ? openPick : undefined}
-                onPress={() => {
-                  if (beforeAppointment) {
-                    setConfirmDeliver(order.id);
-                    return;
-                  }
-                  dispatch({ type: 'order/deliver', id: order.id });
-                  dispatch({ type: 'ui/openSheet', id: null });
-                }}
-              />
-              {confirmDeliver === order.id ? (
-                <ConfirmSheet
-                  label="تسجيل التسليم قبل موعده؟"
-                  caption={`موعد التسليم ${dateDisplay(order.dueDate)}${order.time ? ` الساعة ${time12(order.time)}` : ''} لم يحن بعد — سجّل التسليم الآن فقط إذا سُلّم فعلاً.`}
-                  value="نعم، سُلّم فعلاً"
-                  onPress={() => {
-                    dispatch({ type: 'order/deliver', id: order.id });
-                    dispatch({ type: 'ui/openSheet', id: null });
-                  }}
-                  onDismiss={() => setConfirmDeliver(null)}
-                />
-              ) : null}
-            </>
-          ) : canBookDelivery ? (
-            <>
-              <ActionBar label="احجز توصيلاً" onPress={openPick} />
-            </>
-          ) : order.missing?.length ? (
-            <p className="sim-form-help">{`بيانات غير مكتملة — الناقص: ${order.missing.join(' و')}.`}</p>
-          ) : viewStatus === 'deliveredUnpaid' ? (
-            <p className="sim-form-help">بانتظار التحصيل — حصّل المتبقي من المستحقات.</p>
-          ) : null}
-        </SheetBody>
-      </ObjectSheet>
-    );
+    // P-21 (القرار 80): صفحة الطلب الكاملة — الأقسام الإحدى عشر
+    // وأزرارها حسب جدول المرجع، ولا «اعتمد الطلب» (أُلغي مع
+    // needsReview). نوافذ الإلغاء والمرتجع والتعديل تفتحها
+    // OrderPage بمعرفات أوراق أدناه (cancelSale:/returnOrder:/editOrder:).
+    return <OrderPage order={order} onDismiss={onDismiss} />;
   }
-
   const delivery = state.deliveries.find((d) => d.id === refId);
   if (delivery) {
     const driverView = state.role === 'driver';
@@ -1444,7 +1335,7 @@ function IssueSheet({ deliveryId, onDismiss }: { deliveryId: string; onDismiss: 
 // المجموعة 4 — أوراق التوصيل (O-02/O-03/O-05/O-07/O-11/O-12/G-06/G-09)
 // وورقة «مبالغ لدى السائقين» المؤقتة حتى تُبنى O-15 في خطوة لاحقة.
 import { SameDriverSheet } from './owner/BookingFormScreen';
-import { DriverPickSheet, openOrderSelection, pickSectionsFor } from './owner/DriverPickSheet';
+import { DriverPickSheet } from './owner/DriverPickSheet';
 import { GuestLoginSheet } from './market/GuestDelivery';
 import { MarketSheets } from './market/MarketSheets';
 import { ReturnFeeSheet, SuggestSheet } from './owner/SuggestSheet';
@@ -1563,7 +1454,20 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
     const action = QUICK_ACTIONS.find((a) => a.value === quick);
     if (action) return <MovementSheet onDismiss={close} preset={{ op: action.op, type: action.type }} />;
   }
+  // P-21: نوافذ صفحة الطلب — إلغاء P-73 ومرتجع P-74 (جاهزتان)
+  // وتعديل P-60 بوضع التعديل.
+  if (sheet.startsWith('cancelSale:')) {
+    return <CancelSaleSheet orderId={sheet.slice('cancelSale:'.length)} onDone={close} />;
+  }
+  if (sheet.startsWith('returnOrder:')) {
+    return <ReturnSheet orderId={sheet.slice('returnOrder:'.length)} onDone={close} />;
+  }
+  if (sheet.startsWith('editOrder:')) {
+    return <SaleOrderForm onDone={close} editOrderId={sheet.slice('editOrder:'.length)} />;
+  }
+
   // القرار 80ب — P-60 «بيع أو طلب»: نموذج واحد يحل محل NewOrderSheet
+  // (ملاحظة المالك: الزر العام كان يفتح ورقة حركة بيدخل وخارج وتحويل).  // القرار 80ب — P-60 «بيع أو طلب»: نموذج واحد يحل محل NewOrderSheet
   // (ملاحظة المالك: الزر العام كان يفتح ورقة حركة بيدخل وخارج وتحويل).
   if (sheet === 'newOrder' || sheet === 'saleOrder' || sheet.startsWith('newOrder:')) {
     const dateInSheet = sheet.startsWith('newOrder:') ? sheet.slice('newOrder:'.length) : undefined;

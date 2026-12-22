@@ -49,6 +49,7 @@ import { HourScreen } from './tools/HourScreen';
 import { QuantityScreen } from './tools/QuantityScreen';
 import { ShareScreen } from './tools/ShareScreen';
 import { IdeaScreen } from './tools/IdeaScreen';
+import { ToolsScreen } from './tools/ToolsScreen';
 import { GuestMarket } from './market/GuestMarket';
 import { ProjectSettingsScreen, AppSettingsScreen, AccountSettingsScreen } from './settings/SettingsScreens';
 
@@ -114,6 +115,9 @@ export function ScreenRouter() {
     case 'ideaTool':
       // أدواتي-5 (§4.4): «راجع فكرتك» — المالك وحده.
       return <IdeaScreen />;
+    case 'tools':
+      // شاشة «أدواتي» (MICRO-TOOLS-1.0 §2.2): الأدوات الخمس — المالك وحده.
+      return <ToolsScreen />;
     case 'savedListings':
       // S-سوق (M-11): المحفوظة.
       return <MarketSavedScreen />;

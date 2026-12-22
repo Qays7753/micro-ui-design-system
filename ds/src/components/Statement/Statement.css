@@ -44,6 +44,12 @@
   padding-block: var(--mds-space-12);
 }
 
+/* 4.3 (لوحة المؤشرات): «total» وحده في سطح — بلا خط فوقه؛ يُخفى الحد
+   حين يكون أول صف في قسمه (الحد يفصل ما فوقه، وأول صف لا شيء فوقه). */
+.mds-statement .mds-statement-row--total:first-child {
+  border-block-start: none;
+}
+
 /* indent 1 — the start indent. */
 .mds-statement-row--indent {
   padding-inline-start: var(--mds-layout-statement-indent);

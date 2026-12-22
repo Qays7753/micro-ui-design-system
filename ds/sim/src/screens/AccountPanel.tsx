@@ -50,6 +50,7 @@ import {
   StatusBadge,
   Surface,
   Toggle,
+  ToolsIcon,
 } from '@micro/ds';
 import { useState, type ReactNode } from 'react';
 import { useSim, useSimDispatch } from '../state/store';
@@ -267,6 +268,26 @@ export function AccountPanel() {
               onPress={() => {
                 dispatch({ type: 'ui/accountPanel', open: false });
                 dispatch({ type: 'ui/navigate', screen: 'quickProject', kind: 'forward' });
+              }}
+            />
+          </Surface>
+        ) : null}
+
+        {/* أدواتي (MICRO-TOOLS-1.0 §2.1 باسمه المعتمد): صف المالك وحده —
+            سطح قائمة واحد بين «إخفاء المبالغ والإشعارات» والإعدادات، بأيقونة
+            الآلة الحاسبة (tools) 24 بلا سطر ثانٍ. الضغط يغلق اللوحة ويدخل
+            الشاشة معاً، والرجوع من الشاشة يعيد إلى الشاشة التي فُتحت منها
+            اللوحة لا إلى اللوحة (ACCOUNT-PANEL §5 — ui/navigate يخرج
+            سلسلة الدخول نفسها). لا يظهر للسائق ولا المورد ولا المراجع. */}
+        {isOwner ? (
+          <Surface density="list" data-sim-account-tools="">
+            <ObjectRow
+              label="أدواتي"
+              leading={<ToolsIcon size={24} />}
+              trailing={<ForwardIcon size={16} />}
+              onPress={() => {
+                dispatch({ type: 'ui/accountPanel', open: false });
+                dispatch({ type: 'ui/navigate', screen: 'tools', kind: 'forward' });
               }}
             />
           </Surface>
