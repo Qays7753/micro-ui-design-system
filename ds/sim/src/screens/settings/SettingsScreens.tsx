@@ -340,10 +340,13 @@ export function AccountSettingsScreen() {
       </Section>
       <Section label="رقم الهاتف" data-section-kind="data">
         <Surface>
+          {/* الجرد (الوكيل الخامس): زر «غيّر الرقم» الخام صار Button
+              نصياً sm — نص المواصفة M-08/3.3 حرفياً («وفي نهايته Button
+              variant="text" size="sm"»)، والسابقة ResultsLine نفسها. */}
           <ObjectRow
             label={<bdi className="mds-isolated-value" dir="ltr">{ACCOUNT_PHONE}</bdi>}
             caption="للتواصل — للقراءة"
-            trailing={<button type="button" className="sim-settings-link" onClick={() => setPhoneSheet(true)}>غيّر الرقم</button>}
+            trailing={<Button variant="text" size="sm" onPress={() => setPhoneSheet(true)}>غيّر الرقم</Button>}
           />
         </Surface>
       </Section>
