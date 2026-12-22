@@ -78,7 +78,7 @@ describe('شاشة «مواعيد الدفع» — 3.1 التركيب', () => {
 
 describe('«أضف موعداً» — 3.2', () => {
   test('الورقة: الاسم والمبلغ والتاريخ والتكرار المغلق والتصنيف — والحفظ يضيفه', async () => {
-    const { getDispatch } = await openScreen();
+    await openScreen();
     press(screen.getAllByRole('button', { name: 'أضف موعداً' })[0]!);
     await settle();
     expect(has('أضف موعداً')).toBe(true);
@@ -89,14 +89,12 @@ describe('«أضف موعداً» — 3.2', () => {
     press(screen.getAllByRole('button', { name: 'حفظ' })[0]!);
     await settle();
     expect(has('صيانة الماكينة')).toBe(true);
-    void getDispatch;
   });
 });
 
 describe('تفاصيل الدفعة و«دفعت» — 3.3 وPS-3/ق5 وPS-4 وPS-11', () => {
   test('الصف يفتح التفاصيل، و«دفعت» يفتح النموذج معبّأً بلا تسجيل، وخيار PS-11 غير محدد', async () => {
-    const { getDispatch } = await openScreen();
-    void getDispatch; // TS6133: نمط الملف نفسه (السطر 92) — فك البناء بلا استعمال
+    await openScreen();
     // اضغط صف «كهرباء وماء»
     const row = [...document.querySelectorAll('button')].find((b) => (b.textContent ?? '').includes('كهرباء وماء'));
     expect(Boolean(row)).toBe(true);
