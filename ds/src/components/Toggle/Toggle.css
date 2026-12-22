@@ -21,6 +21,14 @@
   margin-block-start: var(--mds-space-4);
 }
 
+/* Addendum §1.7: the label starts at the row's own padding (no inset) —
+   the shared .mds-control-text margin belongs to rows with a leading
+   control visual (Radio circle / Checkbox box), not to Toggle's
+   label-first anatomy. */
+.mds-toggle-text {
+  margin-inline-start: 0;
+}
+
 /* The switch: the track 52×32 r-full; OFF = border-field, ON = brand-anchor. */
 .mds-toggle-switch {
   flex: none;

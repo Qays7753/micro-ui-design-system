@@ -3577,7 +3577,12 @@ export function App() {
           </div>
         </section>
 
-        {/* ---- Checkbox (ADDENDUM §3.1): independent tickable items ---- */}
+        {/* ---- Checkbox (ADDENDUM §3.1): independent tickable items ----
+            The control→text gap is 12 (the box, «ثم 12 ثم التسمية»): the
+            shared .mds-control-text anatomy in base.css rides
+            --mds-space-12 — the 0.18.0 glued text came from a dead
+            ‎--mds-space-3 reference that never existed on the ladder.
+            ds-measure guards the gap on this page at font 100% and 200%. ---- */}
         <section className="lab-section" id="checkbox">
           <h2 className="lab-title">{t('lab.h.checkbox')}<span className="lab-tech">{t('title.checkbox')}</span></h2>
           <div className="lab-row lab-row--full">
@@ -3621,7 +3626,12 @@ export function App() {
           </div>
         </section>
 
-        {/* ---- Radio (ADDENDUM §3.2): single choice, long labels ---- */}
+        {/* ---- Radio (ADDENDUM §3.2): single choice, long labels ----
+            The control→text gap is 12 (the circle, «ثم 12 ثم التسمية»):
+            the shared .mds-control-text anatomy in base.css rides
+            --mds-space-12 — the 0.18.0 glued text came from a dead
+            ‎--mds-space-3 reference that never existed on the ladder.
+            ds-measure guards the gap on this page at font 100% and 200%. ---- */}
         <section className="lab-section" id="radio">
           <h2 className="lab-title">{t('lab.h.radio')}<span className="lab-tech">{t('title.radio')}</span></h2>
           <div className="lab-row lab-row--full">
