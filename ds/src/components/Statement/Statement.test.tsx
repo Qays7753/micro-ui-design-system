@@ -73,6 +73,13 @@ describe('Statement (MANAGE-SPECS 2.11)', () => {
     expect(monies[2].textContent).toContain('−370.000');
   });
 
+  it('a lone total opens its surface with no line above it (لوحة المؤشرات 4.3)', () => {
+    // «صافي قيمة المشروع» وحده في سطح: الحد يُخفى حين يكون أول صف في قسمه.
+    const css = readFileSync('src/components/Statement/Statement.css', 'utf8');
+    expect(css).toContain('.mds-statement .mds-statement-row--total:first-child');
+    expect(css).toContain('border-block-start: none');
+  });
+
   it('the unknown amount renders the caption words, not a number', () => {
     render(
       <Statement items={[{ rows: [{ mode: 'item', label: 'المبيعات', amount: { value: 0, unknown: true } }] }]} />,

@@ -2809,6 +2809,15 @@ button.sim-later--tap {
   display: inline;
 }
 
+/* §4.5: صف «لوحة المؤشرات» تحت رسم «دخل هذا الأسبوع» بـ12 — جسم
+   الشاشة يجمع أولاده بمسافة قسم (32) فيُعوَّض الفرق بهامش سالب من
+   الرمزين لا رقم خام (نمط القرار 75د نفسه). */
+.sim-finance-indicators-row {
+  margin-block-start: calc(
+    -1 * (var(--mds-layout-section-to-section) - var(--mds-layout-surface-to-surface))
+  );
+}
+
 /* §4.5: أيقونة صف «لوحة المؤشرات» في «المالية» بلون ثانوي. */
 .sim-finance-indicators-icon {
   color: var(--mds-color-text-secondary);

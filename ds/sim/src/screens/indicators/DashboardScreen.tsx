@@ -54,12 +54,18 @@ const PERIODS = [
 /** كلمة الكمية للجملة «40 صحناً» — وحدات البذرة بصيغها، والباقي بالوحدة
  *  نفسها (تسجيل حد البيانات: لا صيغ جماع مخترعة لوحدات غير مستعملة). */
 function qtyWord(qty: number, unit: string): string {
-  const dual: Record<string, string> = { قطعة: 'قطعتان', طقم: 'طقمان', جلسة: 'جلستان', متر: 'متران' };
-  const plural: Record<string, string> = { قطعة: 'قطع', طقم: 'أطقم', جلسة: 'جلسات', متر: 'أمتار' };
+  const dual: Record<string, string> = { قطعة: 'قطعتان', طقم: 'طقمان', جلسة: 'جلستان', متر: 'متران', صينية: 'صينيتان' };
+  const plural: Record<string, string> = { قطعة: 'قطع', طقم: 'أطقم', جلسة: 'جلسات', متر: 'أمتار', صينية: 'صوانٍ' };
   if (!Number.isInteger(qty)) return `${qty} ${unit}`;
   if (qty === 1) return `وحدة واحدة`.replace('وحدة', unit);
   if (qty === 2) return dual[unit] ?? `2 ${unit}`;
   return `${qty} ${plural[unit] ?? unit}`;
+}
+
+/** كلمة الوحدة بجنس المنتج نفسه — «5.000 د للصحن» و«للقطعة» و«للصينية»
+ * (مثال 3.6/3.8: تسمية جملة الوحدة بوحدة المنتج لا بلفظ عام). */
+function perUnitWord(unit: string): string {
+  return `لل${unit}`;
 }
 
 /** كلمة التصنيف — نفس أسماء «المالية» (البند 16 من القرارات). */
@@ -106,7 +112,9 @@ export function IndicatorDashboardScreen() {
     return all.map((b) => ({
       label: b.fullLabel,
       shortLabel: b.shortLabel,
-      value: periodFigures(input, b.range, { unknownOpening: false }).netProfit,
+      // المكتبة تقبل الدينار رقماً (Money) — والمعادلات بالفلس، فالقسمة
+      // على ألف هي جسر الوحدات نفسه الذي تستعمله شاشات أدواتي.
+      value: periodFigures(input, b.range, { unknownOpening: false }).netProfit / 1000,
       // «غير المكتمل» في المحاكي: الفترة الجارية (المستقبل بعد اليوم فارغ
       // لا ناقص) — والافتتاحي غير المعروف يعلم كل الأعمدة (§8).
       incomplete: state.toggles.unknownOpening || b.range.end >= SIM_TODAY,
@@ -137,23 +145,26 @@ export function IndicatorDashboardScreen() {
   const stackedParts = (() => {
     const top3 = byCat.slice(0, 3);
     const rest = byCat.slice(3);
+    // النسب تُحسب بالفلس (وحدة المعادلات) والقيم تعرض بالدينار (عقد
+    // المكتبة: Money رقماً = دينار — القسمة على ألف هي جسر الوحدات نفسه
+    // الذي تستعمله شاشات أدواتي).
     const total = f.expenses;
     if (total <= 0) return [];
-    const rows = top3.map((c) => ({ label: CATEGORY_WORDS[c.category] ?? c.category, value: c.amount }));
+    const rows = top3.map((c) => ({ label: CATEGORY_WORDS[c.category] ?? c.category, fils: c.amount }));
     if (rest.length > 0) {
-      rows.push({ label: 'غير ذلك', value: rest.reduce((s, c) => s + c.amount, 0) });
+      rows.push({ label: 'غير ذلك', fils: rest.reduce((s, c) => s + c.amount, 0) });
     }
     // الأعداد الصحيحة: النسبة مقربة والباقي الأكبر يأخذ الفرق.
-    const floors = rows.map((r) => Math.floor((r.value * 100) / total));
+    const floors = rows.map((r) => Math.floor((r.fils * 100) / total));
     const leftover = 100 - floors.reduce((s, p) => s + p, 0);
     if (leftover > 0 && rows.length > 0) {
       let maxI = 0;
       rows.forEach((r, i) => {
-        if (r.value > rows[maxI]!.value) maxI = i;
+        if (r.fils > rows[maxI]!.fils) maxI = i;
       });
       floors[maxI] += leftover;
     }
-    return rows.map((r, i) => ({ ...r, percent: floors[i] }));
+    return rows.map((r, i) => ({ label: r.label, value: r.fils / 1000, percent: floors[i] }));
   })();
 
   return (
@@ -175,7 +186,7 @@ export function IndicatorDashboardScreen() {
             <EmptyState
               label="سجّل أول عملية بيع، وستظهر مؤشراتك هنا"
               icon={<InsightsIcon size={24} />}
-              trailing={<Button onPress={() => dispatch({ type: 'ui/openSheet', id: 'movement:sale' })}>سجّل بيعاً</Button>}
+              trailing={<Button onPress={() => dispatch({ type: 'ui/openSheet', id: 'saleOrder' })}>سجّل بيعاً</Button>}
             />
             <Section label="وضعك الآن">
               <InsightCard
@@ -258,7 +269,7 @@ export function IndicatorDashboardScreen() {
                         hidden={hidden}
                         items={topSellers.slice(0, 3).map((t) => ({
                           label: t.product,
-                          value: t.value,
+                          value: t.value / 1000,
                           caption: qtyWord(t.qty, t.unit),
                         }))}
                       />
@@ -306,7 +317,7 @@ export function IndicatorDashboardScreen() {
                     sentence={[
                       `${topProfit[0]!.product}: `,
                       { money: moneyText(topProfit[0]!.profit!), label: 'د ربح متوقع' },
-                      hidden ? '' : ` (${moneyText(topProfit[0]!.unitCost!)} د للوحدة)`,
+                      hidden ? '' : ` (${moneyText(topProfit[0]!.unitCost!)} د ${perUnitWord(topProfit[0]!.unit)})`,
                     ]}
                   />
                 ) : null}
@@ -381,7 +392,7 @@ export function IndicatorDashboardScreen() {
             hidden={hidden}
             items={topSellers.slice(0, 5).map((t) => ({
               label: t.product,
-              value: t.value,
+              value: t.value / 1000,
               caption: qtyWord(t.qty, t.unit),
             }))}
           />
@@ -406,7 +417,7 @@ export function IndicatorDashboardScreen() {
             hidden={hidden}
             items={byCat.slice(0, 5).map((c) => ({
               label: CATEGORY_WORDS[c.category] ?? c.category,
-              value: c.amount,
+              value: c.amount / 1000,
             }))}
           />
           {byCat.length > 5 ? (
@@ -430,9 +441,9 @@ export function IndicatorDashboardScreen() {
             hidden={hidden}
             items={topProfit.slice(0, 5).map((t) => ({
               label: t.product,
-              value: t.profit!,
+              value: t.profit! / 1000,
               // «5.000 د للصحن» لا تُمرَّر مع إخفاء المبالغ (§3.7).
-              caption: hidden ? undefined : `${moneyText(t.unitCost!)} د للوحدة`,
+              caption: hidden ? undefined : `${moneyText(t.unitCost!)} د ${perUnitWord(t.unit)}`,
             }))}
           />
           {topProfit.length > 5 ? (
@@ -440,7 +451,8 @@ export function IndicatorDashboardScreen() {
               rows={topProfit.slice(5).map((t) => ({
                 label: t.product,
                 amount: moneyText(t.profit!),
-                caption: `${moneyText(t.unitCost!)} د للوحدة`,
+                // §3.7: جملة الوحدة نص عادي لا يُخفى وحده — لا تُمرَّر والمبالغ مخفية.
+                caption: hidden ? undefined : `${moneyText(t.unitCost!)} د ${perUnitWord(t.unit)}`,
               }))}
             />
           ) : null}
