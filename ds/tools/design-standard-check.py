@@ -1801,8 +1801,14 @@ async (args) => {
           let choseNow = false;
           for (let attempt = 0; attempt < 3 && !choseNow; attempt++) {
             /* الصفوف تُقرأ طازجة كل مرة: القسم ذو الفروع ينقل إلى صفحته
-               الداخلية فيعيد الورقة تركيب صفوفها — والمرجع القديم مات */
-            const rows = [...sheet.querySelectorAll('.mds-object-row')].filter(vis);
+               الداخلية فيعيد الورقة تركيب صفوفها — والمرجع القديم مات.
+               صفوف الرجوع الداخلية (رأس الصفحة الثانية، بادئتها «←»)
+               تُتخطى في اختيار الضغطة: هي تنقل للخلف فتدوّر المسيرة
+               (قسم←رجوع←قسم) ولا تختار شيئاً — جرد الوكيل الخامس جعل
+               رأس الرجوع صف ObjectRow كبقية الصفوف (2.1.12/2.2.5) بعد
+               أن كان زراً خاماً، فصار على الفحص أن يمشي الصفوف الحقيقية. */
+            const rows = [...sheet.querySelectorAll('.mds-object-row')].filter(vis)
+              .filter((r) => !(r.textContent || '').trim().startsWith('←'));
             if (!rows.length) break;
             const rowBtn = rows[0].closest('button') || rows[0].querySelector('button');
             if (!rowBtn) break;
@@ -2410,7 +2416,9 @@ def run_sim(gate, page, tokens, classes, args, engine):
             " const keys = await caches.keys(); for (const k of keys) await caches.delete(k); } catch {} }")
         try:
             for role in args.roles:
-                for font in (100, 200):
+                # القرار 82: كل شاشة بخط 100 ثم 200 دائماً (كما كان) —
+                # --fonts يحصر المقاييس أثناء العمل (بلا تغيير أي فحص).
+                for font in (tuple(args.fonts) if args.fonts else (100, 200)):
                     enter_role(page, role, font)
                     screens = [s for s in SIM_SCREENS if _role_has_screen(role, s)]
                     if args.screens:
@@ -2773,6 +2781,10 @@ def _parse_args(argv):
                         help="حصر عروض التابلت (مثال: 744,1024)")
     parser.add_argument("--roles", default=SIM_ROLES, nargs="+", choices=SIM_ROLES)
     parser.add_argument("--screens", default=None, type=str)
+    parser.add_argument("--fonts", default=None, type=str,
+                        help="مقاييس خط وضع sim مفصولة بفواصل (مثال: 100) — "
+                             "الافتراضي 100,200 كما هو (القرار 82: أثناء العمل "
+                             "قد تُحصر في 100؛ بلا تغيير أي فحص)")
     parser.add_argument("--sim-dist", default=str(ROOT / "ds" / "sim" / "dist"))
     parser.add_argument("--list", action="store_true", help="اطبع خريطة الجزء 13 واخرج")
     args = parser.parse_args(argv)
@@ -2781,6 +2793,16 @@ def _parse_args(argv):
         args.widths = [int(w) for w in args.widths.split(",")]
     if args.screens:
         args.screens = [s.strip() for s in args.screens.split(",")]
+    # القرار 82: الافتراضي كما كان (100 ثم 200 على كل شاشة)؛ ‏--fonts يحصر
+    # المقاييس أثناء العمل — لا يتغير أي فحص، فقط أي جولات خط تُؤدى.
+    if args.fonts:
+        try:
+            args.fonts = sorted({int(f) for f in args.fonts.split(",")})
+        except ValueError:
+            parser.error("--fonts: أرقام مفصولة بفواصل (مثال: 100,200)")
+        bad = [f for f in args.fonts if f not in (100, 200)]
+        if bad:
+            parser.error(f"--fonts: المقاييس المقبولة 100 و200 فقط (ورد: {bad})")
     return args
 
 
