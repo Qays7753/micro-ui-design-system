@@ -321,6 +321,9 @@ export const arBase = {
   'month.srCellToday': { kind: 'screen-reader', text: '{name}، {today}' },
   'month.srCellCount': { kind: 'screen-reader', text: '{name}، {counted}' },
   'month.srCellAttention': { kind: 'screen-reader', text: '{name}، فيه طلبات متأخرة' },
+  // MICRO-ORDERS-CALENDAR ج5 (tile): the selected word rides the tile's
+  // own cell name — «{name}، مختار».
+  'month.srCellSelected': { kind: 'screen-reader', text: '{name}، مختار' },
   // K3.2 (the collapse handle): the button's own names, exactly the
   // standard's words — «اطوِ إلى أسبوع» / «اعرض الشهر كاملاً».
   'month.collapseToWeek': { kind: 'button', text: 'اطوِ إلى أسبوع' },
@@ -894,6 +897,12 @@ export const arBase = {
   'monthGrid.collapsePHalf': { kind: 'badge', text: 'تقدّم ½' },
   'monthGrid.collapseP1': { kind: 'badge', text: 'تقدّم 1' },
   'monthGrid.collapseSweep': { kind: 'badge', text: 'اكتساح حي' },
+  // MICRO-ORDERS-CALENDAR-1.0 (أ2/أ3): the tile gardens — the approved
+  // orders calendar's own anatomy, its ten states, and the live fold.
+  'monthGrid.tileStates': { kind: 'badge', text: 'طلبات بالمربعات البيضاء' },
+  'monthGrid.tileTodaySelected': { kind: 'badge', text: 'اليوم ومختاره معاً' },
+  'monthGrid.tileFold': { kind: 'badge', text: 'الشهر ينطوي بالتمرير' },
+  'monthGrid.tileFoldHint': { kind: 'help', text: 'مرّر داخل الصندوق: الشهر ينطوي مع الإصبع إلى أسبوع اليوم المختار، والمقبض والسهمان يحملان سلوك القرار 81، والسحب لليمين يأتي بالتالي.' },
   'state.monthTitle': { kind: 'badge', text: 'عنوان الشهر' },
   'lab.periodDayRow': { kind: 'badge', text: 'تنقّل يومي' },
   'lab.periodMonthOnlyRow': { kind: 'badge', text: 'شهر فقط' },
@@ -1328,6 +1337,9 @@ export const pluralNouns = {
   unread: { zero: 'لا شيء غير مقروء', one: 'غير مقروء واحد', two: 'غير مقروءان', few: 'غير مقروءة', many: 'غير مقروءة' },
   // MonthGrid (§3.5-7): the counted items of a day in a cell's name.
   dayItems: { zero: 'لا عناصر', one: 'عنصر واحد', two: 'عنصران', few: 'عناصر', many: 'عنصر' },
+  // MICRO-ORDERS-CALENDAR أ5/ج5 (tile): the orders calendar's own count
+  // words — «لا طلبات»، «طلب واحد»، «طلبان»، «3 طلبات»، «11 طلبًا».
+  dayOrders: { zero: 'لا طلبات', one: 'طلب واحد', two: 'طلبان', few: 'طلبات', many: 'طلبًا' },
   // PriceTierBuilder (السوق 2.1.11): the counted tier of the minimum
   // hint «أضف {count} على الأقل» — the dual is the accusative after
   // «أضف» (like movements' genitive after «من», BRIEF 24.8's own note).

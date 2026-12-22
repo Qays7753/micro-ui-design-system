@@ -882,81 +882,9 @@ body {
   display: flex;
 }
 
-.sim-bars {
-  display: flex;
-  align-items: stretch;
-  gap: var(--mds-space-8);
-  height: var(--mds-size-chart-height);
-  direction: rtl; /* الأحد at the start (right) */
-  /* م3 (تشخيص الهاتف 0.3.13): كانت `none` فقفلت التمرير العمودي تحت
-     الإصبع (سحبة فوق الرسم delta 0). المواصفة §8.0 تطلب القصّ الأفقي
-     بشار القيمة ولا تطلب قفل العمودي — pan-y يمرر الصفحة عموديًا ويترك
-     الأفقي للقصّ (المتعقب في WeekBars). */
-  touch-action: pan-y;
-}
-
-.sim-bars__cell {
-  /* الجزء 3 (مراجعة الهاتف 18/12): نطاق اسم اليوم محجوز ثابتاً
-     (بنمط مكتبة الرسم نفسه — النطاق داخل القالب): المكدس ينتهي عند
-     خط واحد لكل خلية، فالتفاف اسم أو خط جهاز أعرض لا يرفع عموده عن
-     السطر الأساسي المشترك أبداً. */
-  position: relative;
-  flex: 1 1 0;
-  min-width: 0;
-}
-
-.sim-bars__stack {
-  position: absolute;
-  inset-block: 0;
-  inset-inline: 0;
-  /* فوق نطاق التسمية المحجوز — قاع الأعمدة كله على هذا الخط. */
-  block-size: calc(100% - var(--mds-size-chart-label-height));
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
-}
-
-.sim-bars__bar {
-  width: 100%;
-  border-radius: var(--mds-radius-xs) var(--mds-radius-xs) 0 0;
-  background-color: var(--mds-role-chart-series);
-}
-
-.sim-bars__bar--latest {
-  background-color: var(--mds-role-chart-highlight);
-}
-
-.sim-bars__bar--active {
-  background-color: var(--mds-role-chart-scrub);
-}
-
-.sim-bars__day {
-  /* الجزء 3: الاسم داخل نطاقه المحجوز، مطلق التموضع فلا يمدّ طول
-     الخلية بسطره — كاسم الرسم في المكتبة: سطر واحد، توسّط، قص. */
-  position: absolute;
-  inset-block-end: 0;
-  inset-inline: 0;
-  block-size: var(--mds-size-chart-label-height);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  font-family: var(--mds-type-caption-font);
-  font-size: var(--mds-type-caption-size);
-  line-height: var(--mds-type-caption-line);
-  color: var(--mds-color-text-secondary);
-}
-
-.sim-bars__badge {
-  position: absolute;
-  inset-block-end: calc(100% + var(--mds-space-4));
-  inset-inline-start: 50%;
-  transform: translateX(50%); /* RTL: half the badge width toward the visual right */
-  white-space: nowrap;
-}
+/* تحسينات 12/2026 (الوكيل الأول): رسم أسابيع «المالية» صار من
+   ChartBars المكتبة — قواعد .sim-bars المحلية رحلت معه (المحور والشارة
+   اللمسية وخط الصفر وعمود اليوم المضيء كلها عند المكتبة §8.0/§8.2). */
 
 /* ── The market grid (10.2 (8)): two columns on the phone ────────────── */
 

@@ -32,8 +32,23 @@
  * - Motion: the selection rides motion.quick; the month swap from the
  *   parent's PeriodSwitcher fades (motion.fade — the composition's own
  *   wiring at 4.15).
+ *
+ * MICRO-ORDERS-CALENDAR-1.0 (أ2/أ3/أ7/ب2/ب3) — cellShape="tile": the
+ * orders calendar's approved anatomy (the white tile per day, the
+ * selected fills its tile, today's terracotta ring) and the FOLD BY
+ * CLIPPING: the page owns the scroll, the host drives it through the
+ * imperative fold handle (foldRef — ideally via the library's own
+ * useMonthFold engine), and the grid only DRAWS: the body clips from
+ * its bottom (--mds-month-clip), the week rows ride one shared shift
+ * (--mds-month-shift, the anchor row's rise), the handle rides its own
+ * (--mds-month-handle-shift), and the adjacent-month days of the
+ * selected day's week appear at the fold's own opacity
+ * (--mds-month-p) — touchable only at the full fold (data-fold-week).
+ * The grid keeps its full height in the page in every frame (ب3-2: no
+ * height, no margin, no top ever changes), and every size is measured
+ * from the live DOM (ب3-7) so 200% holds.
  */
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
 import type { ArKey } from '../../i18n/ar';
 import { pluralAr } from '../../i18n/plural';
@@ -50,6 +65,7 @@ import { usePress } from '../../lib/use-press';
 import type { SimpleDate } from '../../lib/format-period';
 import type {
   MonthGridDayItems,
+  MonthGridFoldHandle,
   MonthGridMode,
   MonthGridProps,
   MonthGridRange,
@@ -83,7 +99,11 @@ const MONTH_KEYS: Readonly<Record<number, ArKey>> = {
   12: 'month.12',
 };
 
-/** The date a cell carries. */
+/** One day of the Gregorian calendar — a REAL date for every cell of the
+ *  grid: MICRO-ORDERS-CALENDAR أ7-3 (the adjacent month's days of the
+ *  selected day's week) needs their own numbers; the circle/square/plain
+ *  shapes still render their out-of-month cells EMPTY, exactly as
+ *  before. */
 interface CellDay {
   year: number;
   month: number;
@@ -94,11 +114,12 @@ interface CellDay {
 
 /** ج6 (MAIN-SCREENS-1.1 §4.2): read one day's items — a plain number is
  *  the count (the default anatomy); the presence object's attention flag
- *  is the late-orders day. */
+ *  is the late-orders day, and MICRO-ORDERS-CALENDAR ج5 carries the day's
+ *  real count for the screen reader (the tile draws ONE dot regardless). */
 function dayItems(entry: MonthGridDayItems | undefined): { count: number; attention: boolean } {
   if (entry === undefined) return { count: 0, attention: false };
   if (typeof entry === 'number') return { count: entry, attention: false };
-  return { count: 1, attention: entry.attention === true };
+  return { count: entry.count ?? 1, attention: entry.attention === true };
 }
 
 export function MonthGrid({
@@ -115,6 +136,8 @@ export function MonthGrid({
   collapsed: collapsedProp,
   onCollapsedChange,
   collapseProgress,
+  foldRef,
+  onFoldToggle,
   onChange,
   className,
   id,
@@ -147,9 +170,10 @@ export function MonthGrid({
     return { year: today.year, month: today.month };
   }, [month, today.year, today.month]);
 
-  /** The weeks of the displayed month: rows × 7 columns, the out-of-month
-   *  days as null (empty cells, §3.5-2), the first row aligned to
-   *  weekStart. */
+  /** The weeks of the displayed month: rows × 7 columns of REAL dates —
+   *  the first row aligned to weekStart, the out-of-month cells carrying
+   *  the adjacent months' own days (the tile's anchor week reads them;
+   *  every other shape renders them empty as it always did). */
   const weeks = useMemo(
     () => buildWeeks(anchor.year, anchor.month, weekStart),
     [anchor.year, anchor.month, weekStart],
@@ -161,9 +185,9 @@ export function MonthGrid({
     ? (value as MonthGridRange)
     : undefined;
 
-  /** K3.2: the collapse state — the HOST owns and persists it when it
-   *  passes the prop (controlled); the grid holds it itself otherwise
-   *  (uncontrolled, the default false). */
+  // K3.2: the collapse state — the HOST owns and persists it when it
+  // passes the prop (controlled); the grid holds it itself otherwise
+  // (uncontrolled, the default false).
   const [collapsedInternal, setCollapsedInternal] = useState(false);
   const collapsed = collapsedProp ?? collapsedInternal;
   const setCollapsed = (next: boolean): void => {
@@ -190,12 +214,79 @@ export function MonthGrid({
 
   /** K3.2: the collapsed strip renders the SELECTED day's week alone —
    *  «بتشريح WeekStrip نفسه» (size.weekstrip-cell): the week row the
-   *  selection (or today, when nothing is selected) sits in. */
+   *  selection (or today, when nothing is selected) sits in. The TILE
+   *  fold (ب2) reads the very same row as its ANCHOR — the week the
+   *  rows rise toward. */
   const selectedDate = single ?? range?.start ?? undefined;
-  const collapsedWeekIndex = useMemo(() => {
+  const anchorWeekIndex = useMemo(() => {
     const anchorKey = selectedDate ?? formatDateParts(today);
-    return weeks.findIndex((week) => week.some((day) => day !== null && day.date === anchorKey));
+    return weeks.findIndex((week) => week.some((day) => day.date === anchorKey));
   }, [weeks, selectedDate, today]);
+
+  /** MICRO-ORDERS-CALENDAR أ7-3/ب2: the tile's FOLD machinery. Measured
+   *  row height (ب3-7: from the live DOM — the ResizeObserver re-reads it
+   *  when the font scale grows the rows), the imperative handle writing
+   *  clip-path / transforms / opacity alone (ب3-2/ب3-6), and the handle's
+   *  aria (ج5) flipped at the ends. */
+  const tile = cellShape === 'tile';
+  const foldRootRef = useRef<HTMLDivElement | null>(null);
+  const rowHeightRef = useRef(0);
+  useEffect(() => {
+    if (!tile) return undefined;
+    const root = foldRootRef.current;
+    if (!root) return undefined;
+    const measure = () => {
+      const first = root.querySelector<HTMLElement>('.mds-month-week');
+      if (first) rowHeightRef.current = first.offsetHeight;
+    };
+    measure();
+    if (typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver(measure);
+    ro.observe(root);
+    return () => ro.disconnect();
+  }, [tile, weeks.length]);
+
+  const foldDistance = (): number => Math.max(0, weeks.length - 1) * rowHeightRef.current;
+  const drawFold = (px: number): void => {
+    const rootEl = foldRootRef.current;
+    if (!rootEl) return;
+    const distance = foldDistance();
+    const c = Math.max(0, Math.min(px, distance));
+    const p = distance > 0 ? c / distance : 0;
+    const week = p >= 0.99;
+    const shift = p * Math.max(0, anchorWeekIndex) * rowHeightRef.current;
+    rootEl.style.setProperty('--mds-month-clip', `${Math.round(c * 100) / 100}px`);
+    rootEl.style.setProperty('--mds-month-p', String(Math.round(p * 1e4) / 1e4));
+    rootEl.style.setProperty('--mds-month-shift', `${-Math.round(shift * 100) / 100}px`);
+    rootEl.style.setProperty('--mds-month-handle-shift', `${-Math.round(c * 100) / 100}px`);
+    if (week) rootEl.setAttribute('data-fold-week', '1');
+    else rootEl.removeAttribute('data-fold-week');
+    const handleEl = rootEl.querySelector<HTMLElement>('.mds-month-collapse');
+    if (handleEl) {
+      handleEl.setAttribute('aria-expanded', String(!week));
+      handleEl.setAttribute('aria-label', week ? t('month.expandToMonth') : t('month.collapseToWeek'));
+    }
+  };
+
+  /** The fold's imperative handle (ب2/ب3) — useImperativeHandle keeps it
+   *  fresh across renders (the anchor row moves with the selection). */
+  const foldApi = useMemo<MonthGridFoldHandle>(() => ({
+    setFold: (px: number) => drawFold(px),
+    foldDistance,
+    isFolded: () => foldRootRef.current?.hasAttribute('data-fold-week') === true,
+    root: () => foldRootRef.current,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }), [weeks.length, anchorWeekIndex]);
+
+  useEffect(() => {
+    if (foldRef === undefined) return;
+    (foldRef as { current: MonthGridFoldHandle | null }).current = foldApi;
+    return () => {
+      if ((foldRef as { current: MonthGridFoldHandle | null }).current === foldApi) {
+        (foldRef as { current: MonthGridFoldHandle | null }).current = null;
+      }
+    };
+  }, [foldRef, foldApi]);
 
   /** البند 157: the fold ladder — rank = depth − |row − anchor|: the
    *  month's two EDGE rows fold first and the fold converges inward
@@ -206,7 +297,7 @@ export function MonthGrid({
    *  a full row (size.touch-min) while the anchor gains at most its
    *  56-rung remainder, so the grid height never rises on the way
    *  down. */
-  const anchorRow = collapsing ? (collapsedWeekIndex >= 0 ? collapsedWeekIndex : 0) : -1;
+  const anchorRow = collapsing ? (anchorWeekIndex >= 0 ? anchorWeekIndex : 0) : -1;
   const foldDepth = collapsing ? Math.max(anchorRow, weeks.length - 1 - anchorRow) : 0;
   const foldOf = (rowIndex: number): number => {
     if (!collapsing || rowIndex === anchorRow) return 0;
@@ -217,8 +308,11 @@ export function MonthGrid({
    *  number for CSS calc, free of float dust (0.1×3 artifacts). */
   const foldText = (fold: number): string => String(Math.round(fold * 1e6) / 1e6);
 
-  /** The first day-carrying cell's date — the tab stop (roving tabindex). */
-  const firstDay = weeks.flat().find((day) => day !== null)?.date;
+  /** The first day-carrying cell's date — the tab stop (roving tabindex).
+   *  MICRO-ORDERS-CALENDAR: the adjacent days join the grid, but the
+   *  FIRST IN-MONTH day keeps the seat (the adjacent cells sit at
+   *  tabIndex −1 — the arrows reach them at the week fold, ج5). */
+  const firstDay = weeks.flat().find((day) => day.month === anchor.month)?.date;
 
   const classes = [
     'mds-month-grid',
@@ -236,7 +330,7 @@ export function MonthGrid({
    *  the progress from the root (one var, one source) and the probe
    *  reads the drawn rung off data-collapse-progress. Both are
    *  layout-neutral attributes — the endpoint branches keep TODAY'S
-   * exact DOM plus the one data attribute. */
+   *  exact DOM plus the one data attribute. */
   const rootStyle = collapsing
     ? ({ ...(style as Record<string, string | undefined>), '--mds-month-progress': foldText(progress ?? 0) } as React.CSSProperties)
     : style;
@@ -264,7 +358,11 @@ export function MonthGrid({
 
   return (
     <div
-      ref={ref}
+      ref={(node: HTMLDivElement | null) => {
+        foldRootRef.current = node;
+        if (typeof ref === 'function') ref(node);
+        else if (ref) (ref as { current: HTMLDivElement | null }).current = node;
+      }}
       id={id}
       style={rootStyle}
       className={classes}
@@ -287,12 +385,15 @@ export function MonthGrid({
           alone in WeekStrip's own anatomy when collapsed). The transition
           rides transform + clip-path + opacity only (M4: no height in any
           frame). The collapsed strip renders ONLY the anchor week's row,
-          at size.weekstrip-cell height — «بتشريح WeekStrip نفسه». */}
+          at size.weekstrip-cell height — «بتشريح WeekStrip نفسه».
+          MICRO-ORDERS-CALENDAR ب2/ب3 (tile): this same body is the FOLD's
+          clip element — inset(0 0 c 0) from the page's own scroll — and
+          every week row rides the one shared --mds-month-shift. */}
       <div
-        className="mds-month-body"
-        {...(drawnCollapsed ? { 'data-collapsed-week': collapsedWeekIndex } : {})}
+        className={['mds-month-body', tile ? 'mds-month-body--fold' : ''].filter(Boolean).join(' ')}
+        {...(drawnCollapsed ? { 'data-collapsed-week': anchorWeekIndex } : {})}
       >
-        {(drawnCollapsed ? [weeks[collapsedWeekIndex >= 0 ? collapsedWeekIndex : 0]] : weeks).map(
+        {(drawnCollapsed ? [weeks[anchorWeekIndex >= 0 ? anchorWeekIndex : 0]] : weeks).map(
           (week, rowIndex) => {
             /* البند 157: the mid ladder's per-row drawing — the folding
              *  row carries its fraction (CSS clips and fades it), the
@@ -311,7 +412,7 @@ export function MonthGrid({
             ].filter(Boolean).join(' ');
             const rowStyle = collapsing && fold > 0 && fold < 1
               ? ({ '--mds-month-fold': foldText(fold) } as React.CSSProperties)
-              : (drawnCollapsed && rowIndex === 0 && collapsedWeekIndex > 0
+              : (drawnCollapsed && rowIndex === 0 && anchorWeekIndex > 0
                   ? { transform: 'translateY(0)' }
                   : undefined);
             return (
@@ -322,7 +423,14 @@ export function MonthGrid({
               style={rowStyle}
             >
               {week.map((day, dayIndex) => {
-                if (!day) {
+                const outOfMonth = day.month !== anchor.month;
+                /* MICRO-ORDERS-CALENDAR أ3 state 8: an out-of-month cell
+                 *  OUTSIDE the selected day's week renders nothing at all
+                 *  — no tile, no number, no touch (the circle/square/
+                 *  plain shapes keep today's EMPTY cells for every
+                 *  out-of-month day). State 7: inside the anchor week
+                 *  the tile draws the ADJACENT month's own day. */
+                if (outOfMonth && (!tile || rowIndex !== anchorWeekIndex)) {
                   return (
                     <span className="mds-month-cell mds-month-cell--empty" role="gridcell" key={dayIndex} />
                   );
@@ -344,6 +452,7 @@ export function MonthGrid({
                     count={dayItems(items?.[day.date]).count}
                     attention={dayItems(items?.[day.date]).attention}
                     cellShape={cellShape}
+                    adjacent={tile && outOfMonth}
                     collapsed={drawnCollapsed}
                     disabled={
                       (min !== undefined && dateKey(day.date) < dateKey(min))
@@ -361,10 +470,45 @@ export function MonthGrid({
           },
         )}
       </div>
-      {collapsible ? (
+      {/* MICRO-ORDERS-CALENDAR أ1-5/ب1 (tile): the fold's handle — the
+          24-high zone under the grid that rises with the fold, a real
+          button (ج5's names and aria-expanded, drawn imperatively by
+          setFold) whose press reports to the host (the page scrolls to
+          the other end). */}
+      {tile ? (
+        <FoldHandle onPress={() => onFoldToggle?.()} />
+      ) : collapsible ? (
         <CollapseHandle collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)} />
       ) : null}
     </div>
+  );
+}
+
+/** MICRO-ORDERS-CALENDAR أ1-5: the fold handle — the visible bar
+ * (size.handle-width × size.handle-height in color.handle) centered in a
+ * 24-high zone that carries the grid's own dividing hairline (أ1: the
+ * hairline under the handle zone, the device's width). The touch floor
+ * rides the zone plus an invisible 24 continuation BELOW it (48 in all)
+ * — outside the clip element, so the fold's clipping never eats it. */
+function FoldHandle({ onPress }: { onPress: () => void }) {
+  const { isPressed, pressProps } = usePress({ onPress });
+  return (
+    <button
+      type="button"
+      className={[
+        'mds-month-collapse',
+        'mds-month-collapse--fold',
+        isPressed ? 'mds-month-collapse--pressed' : '',
+      ]
+        .filter(Boolean)
+        .join(' ')}
+      aria-expanded
+      aria-label={t('month.collapseToWeek')}
+      data-ds-check="month-grid-collapse"
+      {...pressProps}
+    >
+      <span className="mds-month-collapse-bar" aria-hidden="true" />
+    </button>
   );
 }
 
@@ -404,6 +548,7 @@ function DayCell({
   count,
   attention,
   cellShape,
+  adjacent,
   collapsed,
   disabled,
   focusable,
@@ -418,7 +563,11 @@ function DayCell({
   inRange: boolean;
   count: number;
   attention: boolean;
-  cellShape: 'circle' | 'square' | 'plain';
+  cellShape: 'circle' | 'square' | 'plain' | 'tile';
+  /** MICRO-ORDERS-CALENDAR أ3 state 7: an adjacent-month day inside the
+   *  selected day's week — text-secondary at the fold's own opacity,
+   *  touchable only at the full fold (ب2). */
+  adjacent: boolean;
   collapsed?: boolean;
   disabled: boolean;
   focusable: boolean;
@@ -439,13 +588,21 @@ function DayCell({
   // items — a day with no items carries NO dot row at all (the plain
   // anatomy has no reserved dot track).
   const plain = cellShape === 'plain';
+  // MICRO-ORDERS-CALENDAR أ2 (tile): the VISIBLE tile — the cell minus 2
+  // on every side (a 4 gutter), radius.sm, color.surface, no border, no
+  // shadow; the number body at its top with the dot track ALWAYS
+  // reserved under it (every number on one line), ONE dot whatever the
+  // count, fully inside the tile.
+  const tile = cellShape === 'tile';
   // §4.2 (ج6): the square's ONE presence dot (never a count) — attention
   // days in role.dot-attention, the plain days in text-secondary; the
-  // circle keeps its up-to-three count dots exactly as before.
-  const dotCount = square ? 1 : count;
-  const name = cellName(day, isToday, count, attention, square);
+  // circle keeps its up-to-three count dots exactly as before. The TILE
+  // (أ2) draws ONE dot too — its track always reserved.
+  const dotCount = square ? 1 : tile ? (count > 0 ? 1 : 0) : count;
+  const name = cellName(day, isToday, count, attention, square, selected, tile);
   const classes = [
     'mds-month-cell-button',
+    adjacent ? 'mds-month-cell-button--adjacent' : '',
     collapsed ? 'mds-month-cell-button--weekstrip' : '',
     selected || rangeStart || rangeEnd ? 'mds-month-cell-button--selected' : '',
     inRange ? 'mds-month-cell-button--in-range' : '',
@@ -461,7 +618,7 @@ function DayCell({
       className={[
         'mds-month-dots',
         dotCount >= 1 ? '' : 'mds-month-dots--empty',
-        square && attention ? 'mds-month-dots--attention' : '',
+        (square || tile) && attention ? 'mds-month-dots--attention' : '',
       ]
         .filter(Boolean)
         .join(' ')}
@@ -476,8 +633,16 @@ function DayCell({
      the ONE dot INSIDE it (4 under the number); the circle keeps the
      number-in-circle + dots-below anatomy exactly as before.
      K3.1 (plain): the mark is the number alone in its day-mark SPACE —
-     no drawn circle, no fill, no border. */
-  const mark = square ? (
+     no drawn circle, no fill, no border.
+     MICRO-ORDERS-CALENDAR أ2 (tile): the TILE is the visible cell — the
+     number at its top, the ALWAYS-reserved dot track inside it; the
+     adjacent day reads the same anatomy at its own opacity. */
+  const mark = tile ? (
+    <span className="mds-month-tile">
+      <span className="mds-month-mark-number mds-type-body">{day.day}</span>
+      {dots}
+    </span>
+  ) : square ? (
     <span className="mds-month-square" data-ds-check="month-grid-day-square">
       {/* #89-ب: today's number rides the shared body-strong class
           (ds/src/strong-line.css — صنف مشترك، لا نسخ); other days
@@ -507,7 +672,7 @@ function DayCell({
       {mode === 'view' ? (
         <span className="mds-month-cell-static" data-day={day.date}>
           {mark}
-          {square ? null : dots}
+          {square || tile ? null : dots}
         </span>
       ) : (
         <button
@@ -520,35 +685,54 @@ function DayCell({
           {...(interactive ? pressProps : {})}
         >
           {mark}
-          {square ? null : dots}
+          {square || tile ? null : dots}
         </button>
       )}
     </span>
   );
 }
 
-/** Build the month's weeks: rows × 7, nulls for the out-of-month cells,
- *  the first row aligned to weekStart (criterion-4 alignment through the
- *  parent's PeriodSwitcher pairing). */
-function buildWeeks(year: number, month: number, weekStart: number): (CellDay | null)[][] {
+/** Build the month's weeks: rows × 7 REAL dates (the grid is the
+ *  contiguous calendar — the first row aligned to weekStart), so the
+ *  tile's anchor week reads the ADJACENT months' own days (أ7-3). The
+ *  circle/square/plain renderers keep their out-of-month cells EMPTY
+ *  exactly as before. */
+function buildWeeks(year: number, month: number, weekStart: number): CellDay[][] {
   const total = daysInMonth(year, month);
   /** The weekday of the 1st, shifted into weekStart columns. */
   const lead = (new Date(Date.UTC(year, month - 1, 1)).getUTCDay() - weekStart + 7) % 7;
-  const cells: (CellDay | null)[] = [];
-  for (let i = 0; i < lead; i += 1) cells.push(null);
-  for (let day = 1; day <= total; day += 1) {
-    cells.push({ year, month, day, date: formatDateParts({ year, month, day }) });
+  /** The Sunday-before-the-1st (on weekStart's grid) — a REAL date even
+   *  before the month begins. */
+  const startEpoch = Date.UTC(year, month - 1, 1 - lead);
+  const cells = Math.ceil((lead + total) / 7) * 7;
+  const weeks: CellDay[][] = [];
+  for (let i = 0; i < cells; i += 7) {
+    weeks.push(
+      Array.from({ length: 7 }, (_, k): CellDay => {
+        const d = new Date(startEpoch + (i + k) * 86400000);
+        const parts = { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate() };
+        return { ...parts, date: formatDateParts(parts) };
+      }),
+    );
   }
-  while (cells.length % 7 !== 0) cells.push(null);
-  const weeks: (CellDay | null)[][] = [];
-  for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7));
   return weeks;
 }
 
 /** The cell's accessible name: «27 تشرين الثاني، خميس، اليوم، 3 عناصر» —
  *  and in the square shape (§4.2 ج6) the attention day reads «فيه طلبات
- *  متأخرة» and the plain presence day stays at its counted name. */
-function cellName(day: CellDay, today: boolean, count: number, attention = false, square = false): string {
+ *  متأخرة» and the plain presence day stays at its counted name.
+ *  MICRO-ORDERS-CALENDAR ج5 (tile): «التاريخ، واسم اليوم، و«اليوم» إن
+ *  كان، و«مختار»، وعدد الطلبات، و«فيه طلبات متأخرة» إن وُجدت» — the
+ *  selected word and the ORDERS count ride the tile's own name. */
+function cellName(
+  day: CellDay,
+  today: boolean,
+  count: number,
+  attention = false,
+  square = false,
+  selected = false,
+  tile = false,
+): string {
   let name = t('month.srCell', {
     day: day.day,
     month: t(MONTH_KEYS[day.month]),
@@ -556,6 +740,18 @@ function cellName(day: CellDay, today: boolean, count: number, attention = false
   });
   if (today) {
     name = t('month.srCellToday', { name, today: t('dateWord.today') });
+  }
+  if (tile) {
+    if (selected) {
+      name = t('month.srCellSelected', { name });
+    }
+    if (count > 0) {
+      name = t('month.srCellCount', { name, counted: pluralAr(count, pluralNouns.dayOrders) });
+    }
+    if (attention) {
+      name = t('month.srCellAttention', { name });
+    }
+    return name;
   }
   if (square && attention) {
     return t('month.srCellAttention', { name });
@@ -573,7 +769,10 @@ function weekdayOf(day: CellDay): number {
 
 /** The arrow walk (§3.5-7): right = the earlier day (RTL's reading
  *  direction), left = the next day, up/down = a week. Disabled cells are
- *  skipped by the walk's own rule — focus never lands on a dead day. */
+ *  skipped by the walk's own rule — focus never lands on a dead day.
+ *  MICRO-ORDERS-CALENDAR ج5: the fully clipped rows and the adjacent
+ *  days OUTSIDE the week fold sit outside the focus too — the walk
+ *  reads the live fold state off the root. */
 function walkArrows(event: React.KeyboardEvent<HTMLDivElement>): void {
   if (!['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
   const active = document.activeElement as HTMLElement | null;
@@ -586,10 +785,33 @@ function walkArrows(event: React.KeyboardEvent<HTMLDivElement>): void {
       : event.key === 'ArrowUp' ? -7
         : 7;
   const next = formatDateParts(fromEpochDays(epochDays(current) + shift));
-  const cell = event.currentTarget.querySelector(`button[data-day="${next}"]`) as HTMLElement | null;
-  if (cell && !(cell as HTMLButtonElement).disabled) {
+  const root = event.currentTarget;
+  const cell = root.querySelector(`button[data-day="${next}"]`) as HTMLElement | null;
+  if (cell && !(cell as HTMLButtonElement).disabled && focusableInFold(cell, root)) {
     cell.focus();
   }
+}
+
+/** ج5: a day button is focusable in the fold only when its tile paints:
+ *  the adjacent days only at the full fold, and no row fully clipped by
+ *  the fold's own clip (ب2's c) — measured from the live geometry, so
+ *  every font scale holds. A zero-rect host (jsdom) carries no
+ *  geometry: the walk falls back to the DOM's own contract. */
+function focusableInFold(cell: HTMLElement, root: HTMLElement): boolean {
+  if (cell.classList.contains('mds-month-cell-button--adjacent')
+    && !root.hasAttribute('data-fold-week')) {
+    return false;
+  }
+  const body = cell.closest('.mds-month-body');
+  if (!body) return true;
+  const bodyRect = body.getBoundingClientRect();
+  if (bodyRect.top === 0 && bodyRect.bottom === 0) return true;
+  const clip = Number.parseFloat(
+    root.style.getPropertyValue('--mds-month-clip') || '0',
+  ) || 0;
+  const visibleBottom = bodyRect.bottom - clip;
+  const cellRect = cell.getBoundingClientRect();
+  return cellRect.top < visibleBottom && cellRect.bottom > bodyRect.top;
 }
 
 function parseDay(value: string): { year: number; month: number; day: number } | undefined {

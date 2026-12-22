@@ -463,17 +463,6 @@ export function reducer(state: SimState, action: SimAction): SimState {
         orders: next.orders.map((o) => (o.id === action.id ? { ...o, status } : o)),
       };
     }
-    case 'order/status': {
-      // جولة المستخدم: اعتماد طلب «يحتاج مراجعة» يرفع العلم فقط — حالة
-      // مانج تبقى «مجدول» (أ1: خمس حالات لا سادسة).
-      const order = state.orders.find((o) => o.id === action.id);
-      if (!order || !order.needsReview) return state;
-      return {
-        ...state,
-        orders: state.orders.map((o) => (o.id === action.id ? { ...o, needsReview: undefined } : o)),
-      };
-    }
-
     // ── القرار 80ب — القيود الثلاثة (Q15/Q16/Q17) ────────────
     case 'order/cancelSale': {
       // OP-CANCEL-SALE: قبل التسليم فقط (E-CANCEL-DELIVERED)، والإلغاء

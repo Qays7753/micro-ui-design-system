@@ -17,13 +17,13 @@
  * - Only component/state names are shown (K32); all words come from the
  *   package dictionary, lab data comes from ./data (BRIEF 25).
  */
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { GOVERNORATE_OPTIONS, DAY_OPTIONS, CAR_OPTIONS } from './filter-options';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
 import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, t, overrideTexts, resetTextOverrides } from '@micro/ds';
-import { formatDateParts, weekStartOf, fromEpochDays, epochDays, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList } from '@micro/ds';
-import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, SidePanelHandle } from '@micro/ds';
+import { formatDateParts, weekStartOf, fromEpochDays, epochDays, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList, useMonthFold } from '@micro/ds';
+import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, SidePanelHandle, MonthGridFoldHandle } from '@micro/ds';
 import { pluralAr, pluralNouns } from '@micro/ds';
 import { amounts, drivers, edgeCases, funds, parties, projects, suppliers } from './data';
 /* أ4 — inline data-URI SVG portraits for the EntityMark src and the driver
@@ -541,6 +541,10 @@ export function App() {
   // the progress (the host owns the gesture on the real phone) and the
   // grid draws it: the probe steps this value for its monotonic ladder.
   const [foldSweep, setFoldSweep] = useState(0.5);
+  // MICRO-ORDERS-CALENDAR-1.0 (أ2/أ3): the tile gardens' own day — the
+  // approved orders calendar's white tiles, today's ring, the selected
+  // fill, and the adjacent-month days of the selected week.
+  const [tileDay, setTileDay] = useState<string | undefined>('29/12/2026');
   // MA3.10 — the month title garden: where the title appears it reads
   // the formatPeriod month form («11/2026»-shaped, MANAGE §3.10) and the
   // NAME stays with the screen reader. It starts at the CURRENT month
@@ -4213,8 +4217,10 @@ export function App() {
               rides the today-ring role; selected fills brand-anchor; the
               dots ONLY on days with items (a day with no items carries no
               dot row at all). Every interactive garden really works. */}
-          <div className="lab-row lab-row--full" data-ds-check="month-grid-plain">
+          <div className="lab-row lab-row--full">
             <span className="lab-label">{t('monthGrid.plainOrders')}</span>
+            {/* البند 172: مدخل قياس خاص بتشريح plain (250) — انظر
+                measure-spec.json */}
             <MonthGrid
               className="lab-month-full"
               month="11/2026"
@@ -4223,6 +4229,7 @@ export function App() {
               value={plainDay}
               today="2026-11-27"
               items={monthItems}
+              data-ds-check="month-grid-plain"
               onChange={(next) => setPlainDay(typeof next === 'string' ? next : plainDay)}
             />
           </div>
@@ -4236,6 +4243,7 @@ export function App() {
               mode="view"
               cellShape="plain"
               items={{ '05/12/2026': 2, '20/12/2026': 3 }}
+              data-ds-check="month-grid-plain"
             />
           </div>
           {/* K3.2 (A5): the collapse — the handle under the grid, the
@@ -4350,6 +4358,63 @@ export function App() {
             />
           </div>
         </section>
+
+        {/* ---- MICRO-ORDERS-CALENDAR-1.0: the orders calendar's TILE ---- */}
+        <div className="lab-row lab-row--full">
+          <span className="lab-label">{t('monthGrid.tileStates')}</span>
+          {/* أ2/أ3 — the approved anatomy: the white tile per day (the cell
+              minus 2 a side), the number at its top with the ALWAYS-reserved
+              dot track, ONE dot whatever the count, the selected day fills
+              its tile (29/12), today rides the terracotta ring OUTSIDE its
+              tile (22/12), and a late day's dot rides role.dot-attention
+              (18/12). Press a tile (state 9) and tab through (state 10) —
+              both live. The out-of-month cells render nothing (state 8)
+              except the selected week's own adjacent days (state 7 — they
+              appear at the fold's opacity, zero at the open month). */}
+          <MonthGrid
+            className="lab-month-full"
+            month="12/2026"
+            mode="single"
+            cellShape="tile"
+            value={tileDay}
+            today="2026-12-22"
+            items={{
+              '18/12/2026': { attention: true },
+              '24/12/2026': { count: 2 },
+            }}
+            data-ds-check="month-grid-tile"
+            onChange={(next) => setTileDay(typeof next === 'string' ? next : tileDay)}
+          />
+        </div>
+        <div className="lab-row lab-row--full">
+          <span className="lab-label">{t('monthGrid.tileTodaySelected')}</span>
+          {/* أ3 state 6 — today AND selected together: the fill and the ring
+              both draw (the ring hugs the filled tile from outside). */}
+          <MonthGrid
+            className="lab-month-full"
+            month="12/2026"
+            mode="single"
+            cellShape="tile"
+            value="22/12/2026"
+            today="2026-12-22"
+            items={{ '24/12/2026': { count: 3 } }}
+            data-ds-check="month-grid-tile"
+            onChange={(next) => setTileDay(typeof next === 'string' ? next : '22/12/2026')}
+          />
+        </div>
+        <div className="lab-row lab-row--full" data-ds-exempt>
+          <span className="lab-label">{t('monthGrid.tileFold')}</span>
+          <p className="lab-note">{t('monthGrid.tileFoldHint')}</p>
+          {/* Part B LIVE — the page-scroll fold inside a scroller of the
+              lab's own: the month folds with the finger, the completion
+              rides the last direction, the handle toggles, the horizontal
+              swipe steps the month (right = next — decision 6) and the week
+              when folded, and the adjacent days of the selected week appear
+              at the full fold (م4). The gates' own exemption: the scroller
+              is the lab's own composition, not the at-rest anatomy the
+              measure spec reads. */}
+          <LabTileFoldGarden />
+        </div>
 
         {/* ---- DatePicker (addendum §3.4): the form date, a composition ---- */}
         <section className="lab-section" id="date-picker">
@@ -5783,5 +5848,93 @@ export function App() {
       </>
       )}
     </AmountVisibilityProvider>
+  );
+}
+
+
+/**
+ * LabTileFoldGarden — MICRO-ORDERS-CALENDAR-1.0 Part B, LIVE (ب1–ب5): the
+ * page-scroll fold inside a scroller of the lab's own. The grid stays
+ * sticky under the month row; the day title sticks under the folded band;
+ * the page's own scroll (the scroller here) drives the fold through the
+ * library's useMonthFold engine — the same wiring the orders screen
+ * rides. The month step follows ج3 (the 1st of the target month, or today
+ * when the target IS the current month), and the week step rides ±7 days.
+ */
+function LabTileFoldGarden() {
+  const gridRef = useRef<MonthGridFoldHandle | null>(null);
+  const scrollerRef = useRef<HTMLDivElement | null>(null);
+  const [selected, setSelected] = useState('29/12/2026');
+  // a STABLE getter — the engine's scroll listener re-attaches when the
+  // identity changes, and this garden re-renders on every pick.
+  const scrollerOf = useCallback(() => scrollerRef.current, []);
+  const fold = useMonthFold({
+    grid: gridRef,
+    scroller: scrollerOf,
+    onMonthStep: (delta) => {
+      setSelected((cur) => {
+        const [, m, y] = cur.split('/').map(Number);
+        const total = y * 12 + (m - 1) + delta;
+        const ny = Math.floor(total / 12);
+        const nm = (total % 12) + 1;
+        // ج3: the target month's 1st — or TODAY when it IS the current
+        // month (the pinned lab clock: 22/12/2026).
+        return nm === 12 && ny === 2026 ? '22/12/2026' : `01/${String(nm).padStart(2, '0')}/${ny}`;
+      });
+    },
+    onWeekStep: (delta) => {
+      setSelected((cur) => {
+        const [d, m, y] = cur.split('/').map(Number);
+        return formatDateParts(fromEpochDays(epochDays({ year: y, month: m, day: d }) + delta * 7));
+      });
+    },
+  });
+  const month = `${selected.slice(3, 5)}/${selected.slice(6)}`;
+  return (
+    <div className="lab-tile-fold" ref={scrollerRef}>
+      <div className="lab-tile-fold__grid">
+        <MonthGrid
+          className="lab-month-full lab-tile-fold__month"
+          month={month}
+          mode="single"
+          cellShape="tile"
+          data-ds-check="month-grid-tile"
+          foldRef={gridRef}
+          onFoldToggle={fold.toggle}
+          today="2026-12-22"
+          value={selected}
+          items={{
+            '18/12/2026': { attention: true },
+            '24/12/2026': { count: 2 },
+            [selected]: { count: 2 },
+          }}
+          onChange={(next) => {
+            if (typeof next === 'string') {
+              const wasWeek = fold.isWeek;
+              setSelected(next);
+              // ج3: a pick in the week state snaps to the NEW D in the
+              // same frame — no half fold.
+              window.requestAnimationFrame(() => {
+                if (wasWeek) fold.scrollTo('week');
+              });
+            }
+          }}
+        />
+      </div>
+      <div className="lab-tile-fold__title" role="heading" aria-level={3}>
+        {selected === '22/12/2026' ? 'اليوم' : selected}
+      </div>
+      <div className="lab-tile-fold__list">
+        <Surface>
+          <div className="lab-tile-fold__rows">
+            <ObjectRow label="سلمى الحوراني" caption="جلسة قياس · طلب 1210" trailing="11:00 ص" />
+            <ObjectRow label="رنا العبادي" caption="فستان خطوبة · طلب 1192" trailing="10:00 ص" />
+            <ObjectRow label="خالد الزعبي" caption="قميص رسمي · طلب 1195" trailing="12:00 م" />
+            <ObjectRow label="ديما القضاة" caption="تقصير بنطال · طلب 1201" />
+            <ObjectRow label="نور عبيدات" caption="عباءة كحلي · طلب 1188" trailing="4:00 م" />
+          </div>
+        </Surface>
+      </div>
+    </div>
   );
 }

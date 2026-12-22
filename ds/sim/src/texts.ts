@@ -190,7 +190,6 @@ export const FINANCE_HERO = {
  *  كلماتها (ما ليس في مانج يبقى على المراجع السابقة). */
 export const NEEDS_YOU_REASONS = {
   quote: 'عروض أسعار سارية',
-  needsReview: 'طلبات «يحتاج مراجعة»',
   overdueReceivable: 'المستحقات المتأخرة',
   negativeFund: 'صناديق برصيد سالب',
   incomplete: 'بيانات غير مكتملة',

@@ -334,9 +334,7 @@ export function TodayScreen() {
                     return <ObjectRow key={item.ref} label={item.line} onPress={open} />;
                   }
                   const o = viewOrders.find((x) => x.id === item.ref);
-                  const badge = item.kind === 'needsReview'
-                    ? { label: 'يحتاج مراجعة', tone: 'waiting' as const }
-                    : item.kind === 'incomplete'
+                  const badge = item.kind === 'incomplete'
                       ? { label: 'بيانات غير مكتملة', tone: 'waiting' as const }
                       : item.kind === 'deliveredUnpaid'
                         ? { label: 'مُسلّم – بانتظار الدفع', tone: 'waiting' as const }

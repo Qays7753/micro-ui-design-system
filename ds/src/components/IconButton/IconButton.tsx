@@ -50,6 +50,7 @@ export function IconButton({
     'mds-icon-button',
     effectiveDensity === 'large' ? 'mds-icon-button--large' : '',
     variant === 'secondary' ? 'mds-icon-button--secondary' : '',
+    variant === 'primary' ? 'mds-icon-button--primary' : '',
     isPressed ? 'mds-icon-button--pressed' : '',
     className,
   ]
@@ -69,7 +70,7 @@ export function IconButton({
       aria-label={label}
       disabled={disabled}
     >
-      {variant === 'secondary' ? (
+      {variant === 'secondary' || variant === 'primary' ? (
         <span className="mds-icon-button-tile" aria-hidden="true" data-ds-check="icon-button-secondary" />
       ) : null}
       {children}
