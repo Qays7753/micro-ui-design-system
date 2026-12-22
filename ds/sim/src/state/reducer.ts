@@ -378,6 +378,86 @@ export function reducer(state: SimState, action: SimAction): SimState {
       };
       return { ...state, orders: [...state.orders, order] };
     }
+    // ── «مواعيد الدفع» (0.20.0 — القرار 81ج) ── تذكير لا
+    // قيد (PS-2): الجدولان بيانات عادية R-17. «دفعت» وحفظ
+    // العملية يغلقان الدفعة (PS-4) بمعرّف الربط.
+    case 'paymentSchedule/add': {
+      return { ...state, paymentSchedules: [...state.paymentSchedules, action.input] };
+    }
+    case 'paymentSchedule/stop': {
+      // PS-10: «أوقف الموعد» لا يحذف ما دُفع.
+      return {
+        ...state,
+        paymentSchedules: state.paymentSchedules.map((p) =>
+          p.id === action.id ? { ...p, stoppedOn: action.stoppedOn } : p,
+        ),
+      };
+    }
+    case 'paymentSchedule/edit': {
+      // PS-9: تعديل موعد شهري يسري على الدفعات المفتوحة
+      // القادمة وحدها (المولد يقرأ الجدول فورًا).
+      return {
+        ...state,
+        paymentSchedules: state.paymentSchedules.map((p) =>
+          p.id === action.id ? { ...p, ...action.patch } : p,
+        ),
+      };
+    }
+    case 'paymentOccurrence/markPaid': {
+      // PS-4: إغلاق الدفعة بمعرّف العملية — وPS-7: عكسها أو
+      // حذفها يعيدها open (paymentOccurrence/reopen).
+      const existing = state.paymentOccurrences.find(
+        (o) => o.scheduleId === action.scheduleId && o.dueOn === action.dueOn,
+      );
+      const rec: import('./paymentSchedule').PaymentOccurrence = existing
+        ? { ...existing, state: 'paid', linkedMovementId: action.movementId }
+        : {
+            id: `${action.scheduleId}:${action.dueOn}`,
+            scheduleId: action.scheduleId,
+            dueOn: action.dueOn,
+            amount: state.paymentSchedules.find((p) => p.id === action.scheduleId)?.amount ?? 0,
+            state: 'paid',
+            linkedMovementId: action.movementId,
+          };
+      return {
+        ...state,
+        paymentOccurrences: existing
+          ? state.paymentOccurrences.map((o) => (o.id === rec.id ? rec : o))
+          : [...state.paymentOccurrences, rec],
+      };
+    }
+    case 'paymentOccurrence/skip': {
+      // PS-8: «لن أدفعه هذه المرة» skipped — لا أثر مالي.
+      const existing = state.paymentOccurrences.find(
+        (o) => o.scheduleId === action.scheduleId && o.dueOn === action.dueOn,
+      );
+      const rec: import('./paymentSchedule').PaymentOccurrence = existing
+        ? { ...existing, state: 'skipped' }
+        : {
+            id: `${action.scheduleId}:${action.dueOn}`,
+            scheduleId: action.scheduleId,
+            dueOn: action.dueOn,
+            amount: state.paymentSchedules.find((p) => p.id === action.scheduleId)?.amount ?? 0,
+            state: 'skipped',
+          };
+      return {
+        ...state,
+        paymentOccurrences: existing
+          ? state.paymentOccurrences.map((o) => (o.id === rec.id ? rec : o))
+          : [...state.paymentOccurrences, rec],
+      };
+    }
+    case 'paymentOccurrence/reopen': {
+      return {
+        ...state,
+        paymentOccurrences: state.paymentOccurrences.map((o) =>
+          o.scheduleId === action.scheduleId && o.dueOn === action.dueOn
+            ? { ...o, state: 'open', linkedMovementId: undefined }
+            : o,
+        ),
+      };
+    }
+
     case 'order/track': {
       // P-21: OP-TRACKER-ADD — إعادة الطلب المحذوف إلى المتتبّع
       // (عكس order/detrack ح38 — من trashback إن وجد).

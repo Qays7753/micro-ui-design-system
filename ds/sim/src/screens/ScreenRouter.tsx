@@ -50,6 +50,7 @@ import { QuantityScreen } from './tools/QuantityScreen';
 import { ShareScreen } from './tools/ShareScreen';
 import { IdeaScreen } from './tools/IdeaScreen';
 import { ToolsScreen } from './tools/ToolsScreen';
+import { PaymentSchedulesScreen } from './owner/PaymentSchedulesScreen';
 import { GuestMarket } from './market/GuestMarket';
 import { ProjectSettingsScreen, AppSettingsScreen, AccountSettingsScreen } from './settings/SettingsScreens';
 
@@ -115,6 +116,10 @@ export function ScreenRouter() {
     case 'ideaTool':
       // أدواتي-5 (§4.4): «راجع فكرتك» — المالك وحده.
       return <IdeaScreen />;
+    case 'paymentSchedules':
+      // «مواعيد الدفع» (0.20.0 — القرار 81ج): لا مدخل هذه
+      // الجولة (تُفتح المداخل في 0.20.0) — تُفتح من الاختبار.
+      return <PaymentSchedulesScreen />;
     case 'tools':
       // شاشة «أدواتي» (MICRO-TOOLS-1.0 §2.2): الأدوات الخمس — المالك وحده.
       return <ToolsScreen />;

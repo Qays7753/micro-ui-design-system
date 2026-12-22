@@ -227,6 +227,20 @@ export function initialState(): SimState {
     dashboardPeriod: 'month',
     movements: MOVEMENTS.map((m) => ({ ...m })),
     debts: DEBTS.map((d) => ({ ...d })),
+    /* «مواعيد الدفع» (0.20.0 — القرار 81ج): بذرة واقعية —
+       إيجار المحل (شهري، أول الشهر)، وكهرباء وماء (15 الشهر)،
+       واشتراك منصة (مرة واحدة)، ودين مورّد بِتاريخ استحقاق
+       (2.2 المصدر الثاني). الجدول الثاني يبدأ فارغًا — الدفعات
+       تولد من الموعد (occurrencesOf) ولا تُخزن إلا المدفوعة
+       أو المتجاوزة. */
+    paymentSchedules: ([
+
+      { id: 'PS1', name: 'إيجار المحل', amount: 45_000, firstDueOn: '2026-10-01', repeat: 'monthly', category: 'إيجار', stoppedOn: null, source: 'user' },
+      { id: 'PS2', name: 'كهرباء وماء', amount: 205_000, firstDueOn: '2026-11-15', repeat: 'monthly', category: 'كهرباء وماء', stoppedOn: null, source: 'user' },
+      { id: 'PS3', name: 'اشتراك منصة المتجر', amount: 7_500, firstDueOn: '2026-12-20', repeat: 'none', category: 'اشتراكات', stoppedOn: null, source: 'user' },
+      { id: 'PS4', name: 'دين مورّد الأقمشة', amount: 250_000, firstDueOn: '2026-11-25', repeat: 'none', category: 'مشتريات', stoppedOn: null, source: 'debt', linkedDebtId: 'د3' },
+    ] as { id: string; name: string; amount: number; firstDueOn: string; repeat: 'none' | 'monthly'; category: string; stoppedOn: string | null; source: 'user' | 'debt'; linkedDebtId?: string }[]).map((p) => ({ ...p })),
+    paymentOccurrences: [],
     // جولة المستخدم ا-12: طلبا حلويات بيت الريف (2041 مؤكد، 2042 مسودة) عاشا
     // في ثابت REEF.orders ولا يقرأهما أحد — شاشة الطلبات بعد التبديل كانت
     // فارغة رغم وجود البيانات. الطلبات كلها تعيش في الحالة، وprojectView
