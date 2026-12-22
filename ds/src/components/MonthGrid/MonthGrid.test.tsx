@@ -863,7 +863,7 @@ describe('MonthGrid tile — MICRO-ORDERS-CALENDAR-1.0 (أ2/أ3)', () => {
     const heightSpy = vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(44);
     try {
       const foldRef: { current: import('./MonthGrid.types').MonthGridFoldHandle | null } = { current: null };
-      const { container } = render(
+      const view = render(
         <MonthGrid
           month={NOVEMBER}
           mode="single"
@@ -873,6 +873,7 @@ describe('MonthGrid tile — MICRO-ORDERS-CALENDAR-1.0 (أ2/أ3)', () => {
           foldRef={foldRef}
         />,
       );
+      const container = view.container;
       const root = container.querySelector('.mds-month-grid') as HTMLElement;
       const handle = foldRef.current!;
       // November 2026: 5 weeks → D = 4 × 44 = 176; the selected 27/11 sits in row 3
@@ -897,6 +898,52 @@ describe('MonthGrid tile — MICRO-ORDERS-CALENDAR-1.0 (أ2/أ3)', () => {
       handle.setFold(-10);
       expect(root.style.getPropertyValue('--mds-month-clip')).toBe('0px');
       expect(handle.root()).toBe(root);
+
+      /* Coordinator point 3: the month changes while the fold holds —
+       * 12/2026 (5 weeks, D 176) folded to the week, then 2/2026 (4
+       * weeks, D 132). The grid re-renders with the new geometry and the
+       * LAST drawn fold re-draws CLAMPED to the new D in the same
+       * commit (م3: no half fold) — not the stale clip of the month
+       * that just left. */
+      handle.setFold(176);
+      expect(root.style.getPropertyValue('--mds-month-clip')).toBe('176px');
+      view.rerender(
+        <MonthGrid
+          month="02/2026"
+          mode="single"
+          cellShape="tile"
+          value="01/02/2026"
+          today="2026-11-27"
+          foldRef={foldRef}
+        />,
+      );
+      const rootAfter = foldRef.current!.root() as HTMLElement;
+      expect(foldRef.current!.foldDistance()).toBe(132);
+      expect(rootAfter.style.getPropertyValue('--mds-month-clip')).toBe('132px');
+      // still the week fold — data-fold-week holds (no half fold)
+      expect(foldRef.current!.isFolded()).toBe(true);
+      // and the growth the other way: 1/2027 (6 weeks, D 220) — the
+      // drawn clip re-clamps to the last drawn px (132 → mid fold of
+      // the taller month), the drawn state consistent with what was
+      // last on screen
+      view.rerender(
+        <MonthGrid
+          month="01/2027"
+          mode="single"
+          cellShape="tile"
+          value="15/01/2027"
+          today="2026-11-27"
+          foldRef={foldRef}
+        />,
+      );
+      expect(foldRef.current!.foldDistance()).toBe(220);
+      const rootJan = foldRef.current!.root() as HTMLElement;
+      expect(rootJan.style.getPropertyValue('--mds-month-clip')).toBe('132px');
+      expect(foldRef.current!.isFolded()).toBe(false);
+      // the anchor row change (the selection moved to 15/1's row 2)
+      // re-draws the shared shift with the new anchor:
+      // 132/220 = 0.6 → −0.6 × 2 × 44 = −52.8
+      expect(rootJan.style.getPropertyValue('--mds-month-shift')).toBe('-52.8px');
     } finally {
       heightSpy.mockRestore();
     }

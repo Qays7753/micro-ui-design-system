@@ -48,7 +48,7 @@
  * height, no margin, no top ever changes), and every size is measured
  * from the live DOM (ب3-7) so 200% holds.
  */
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
 import type { ArKey } from '../../i18n/ar';
 import { pluralAr } from '../../i18n/plural';
@@ -225,19 +225,29 @@ export function MonthGrid({
 
   /** MICRO-ORDERS-CALENDAR أ7-3/ب2: the tile's FOLD machinery. Measured
    *  row height (ب3-7: from the live DOM — the ResizeObserver re-reads it
-   *  when the font scale grows the rows), the imperative handle writing
+   *  when the font scale grows the rows, and the grown height re-draws
+   *  the last fold clamped to the taller D: no scroll event rides a
+   *  font-scale change), the imperative handle writing
    *  clip-path / transforms / opacity alone (ب3-2/ب3-6), and the handle's
    *  aria (ج5) flipped at the ends. */
   const tile = cellShape === 'tile';
   const foldRootRef = useRef<HTMLDivElement | null>(null);
   const rowHeightRef = useRef(0);
+  const lastFoldPxRef = useRef(0);
+  const drawFoldRef = useRef<((px: number) => void) | null>(null);
   useEffect(() => {
     if (!tile) return undefined;
     const root = foldRootRef.current;
     if (!root) return undefined;
     const measure = () => {
       const first = root.querySelector<HTMLElement>('.mds-month-week');
-      if (first) rowHeightRef.current = first.offsetHeight;
+      if (!first) return;
+      const height = first.offsetHeight;
+      if (height === rowHeightRef.current) return;
+      rowHeightRef.current = height;
+      // the grown rows re-draw the last fold against the new D — the
+      // geometry changed with no scroll to carry it (م3)
+      drawFoldRef.current?.(lastFoldPxRef.current);
     };
     measure();
     if (typeof ResizeObserver === 'undefined') return undefined;
@@ -247,11 +257,18 @@ export function MonthGrid({
   }, [tile, weeks.length]);
 
   const foldDistance = (): number => Math.max(0, weeks.length - 1) * rowHeightRef.current;
+  /** COORDINATOR POINT 3: the last drawn fold, in px — the geometry
+   *  changes (the month steps, the selection moves the anchor row, the
+   *  font scale grows the rows) with NO scroll event, and the drawn
+   *  clip/shift must follow in the SAME commit or the grid shows the
+   *  departed month's stale fold (م3: a half fold — or a fully clipped
+   *  grid when the new month has fewer weeks). */
   const drawFold = (px: number): void => {
     const rootEl = foldRootRef.current;
     if (!rootEl) return;
     const distance = foldDistance();
     const c = Math.max(0, Math.min(px, distance));
+    lastFoldPxRef.current = c;
     const p = distance > 0 ? c / distance : 0;
     const week = p >= 0.99;
     const shift = p * Math.max(0, anchorWeekIndex) * rowHeightRef.current;
@@ -267,6 +284,16 @@ export function MonthGrid({
       handleEl.setAttribute('aria-label', week ? t('month.expandToMonth') : t('month.collapseToWeek'));
     }
   };
+  drawFoldRef.current = drawFold;
+  /** The same-commit re-draw (م3): the layout effect runs before the
+   *  paint, so the new D is drawn in the very frame the new month
+   *  commits — clamped to the last drawn px (the visual state the user
+   *  was in), never the departed geometry's stale values. */
+  useLayoutEffect(() => {
+    if (!tile) return;
+    drawFold(lastFoldPxRef.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tile, weeks.length, anchorWeekIndex]);
 
   /** The fold's imperative handle (ب2/ب3) — useImperativeHandle keeps it
    *  fresh across renders (the anchor row moves with the selection). */

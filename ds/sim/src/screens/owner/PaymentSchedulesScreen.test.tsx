@@ -4,12 +4,18 @@
  * المداخل في 0.20.0) فتُفتح من الاختبار عبر ui/navigate.
  * الشكل: MICRO-FINANCE-UI-1.1 §3، والمنطق: PS-1 إلى PS-11.
  */
-import { afterEach, describe, expect, test } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { SimProvider, useSimDispatch } from '../../state/store';
 import { PaymentSchedulesScreen } from './PaymentSchedulesScreen';
 
 afterEach(cleanup);
+beforeEach(() => {
+  // التخزين مشترك بين اختبارات الملف (loadState/saveState على
+  // jsdom localStorage) — يُمسح قبل كل اختبار حتى لا تتسرب
+  // حركات الاختبار السابق إلى التالي (نمط screens.test.tsx).
+  window.localStorage.clear();
+});
 
 function Harness({ onReady }: { onReady: (d: ReturnType<typeof useSimDispatch>) => void }) {
   onReady(useSimDispatch());
@@ -128,12 +134,15 @@ describe('تفاصيل الدفعة و«دفعت» — 3.3 وPS-3/ق5 وPS-4 وP
     await settle();
     press(screen.getAllByRole('button', { name: 'حفظ' })[0]!);
     await settle();
-    // الدفعة صارت مدفوعة — «دفعت كل مواعيد هذا الشهر» لا تظهر
-    // (إيجار أكتوبر ما زال مفتوحًا)، والصف يعود بلا دفعة كهرباء مفتوحة
-    const electricityRows = [...document.querySelectorAll('button')].filter((b) =>
-      (b.textContent ?? '').includes('كهرباء وماء') && (b.textContent ?? '').includes('15/11'),
+    // الدفعة صارت مدفوعة: لا صف كهرباء مفتوح في المجموعات
+    // (صفوف المجموعات أزرار ObjectRow تحمل التاريخ مع الاسم).
+    // دفعة هذا العام 15/11/2026 تحديدًا لم تعد مفتوحة (المجموعات
+    // تعرض أيضًا دفعات الأشهر القادمة المولدة — الفحص على
+    // الدفعة المستحقة التي دُفعت، بتاريخها الكامل).
+    const openRows = [...document.querySelectorAll('.mds-section button')].filter((b) =>
+      (b.textContent ?? '').includes('كهرباء وماء') && (b.textContent ?? '').includes('15/11/2026'),
     );
-    expect(electricityRows).toHaveLength(0);
+    expect(openRows).toHaveLength(0);
   });
 });
 
