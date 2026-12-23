@@ -24,8 +24,8 @@ import {
   NotificationsButton,
   MenuIcon,
   NotificationsIcon,
-  MovementInIcon,
-  MovementOutIcon,
+  HandArrowDownIcon,
+  HandArrowUpIcon,
   OpCollectPayIcon,
   OpExpenseIcon,
   OpOwnerIcon,
@@ -636,10 +636,13 @@ export function QuickActionsRow({ onPress }: { onPress: (value: string) => void 
  *  سبعة بلا «تحويل»). */
 const QUICK_DRAWER_ICONS: Record<string, ReactNode> = {
   sale: <OpSaleIcon weight="fill" />,
-  collect: <MovementInIcon />,
+  /* القرار 85 §4: الزر يقول العملية لا الاتجاه — «تحصيل» اليدَين
+     إلى اليد (hand-arrow-down) و«سداد» من اليد (hand-arrow-up)،
+     ولا تنعكسان مع RTL. «تحويل» كما هي (سهمان متقابلان). */
+  collect: <HandArrowDownIcon />,
   expense: <OpExpenseIcon />,
   order: <CalendarPlusIcon />,
-  pay: <MovementOutIcon />,
+  pay: <HandArrowUpIcon />,
   withdraw: <UserCircleMinusIcon />,
   deposit: <UserCirclePlusIcon />,
   transfer: <TransferIcon />,

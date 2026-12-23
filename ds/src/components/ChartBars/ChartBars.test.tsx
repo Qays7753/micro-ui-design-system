@@ -271,3 +271,20 @@ describe('ChartBars shortLabel (لوحة المؤشرات §1.2 البند 5 / �
     expect(badge.textContent).not.toContain('23/11'); // بلا قصير: المبلغ وحده
   });
 });
+
+
+describe('ChartBars القرار 85 (§2.7/§8)', () => {
+  it('the WRITTEN below-zero value rides the loss red, unsigned (§2.7)', () => {
+    const { container } = render(
+      <ChartBars items={[{ label: 'أ', value: 3 }, { label: 'ب', value: -2 }]} />,
+    );
+    const neg = container.querySelector('.mds-chart-bars-negative-value .mds-money--loss');
+    expect(neg).not.toBeNull();
+    expect(neg?.textContent).not.toContain('−');
+    // jsdom's zero-width plot cannot light the touch badge (the scrub ratio
+    // divides by the rect) — the touch value's meaning mapping is asserted
+    // at the source: §2.7 «لونه من الجدول بلا إشارة» — loss red / in green.
+    const src = readFileSync(join(__dirname, 'ChartBars.tsx'), 'utf8');
+    expect(src).toContain("direction={d.value < 0 ? 'loss' : 'in'}");
+  });
+});

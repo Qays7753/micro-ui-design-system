@@ -70,3 +70,18 @@ describe('FundCard tabular digits (DIAGNOSIS-PHONE #47 — ل10.3)', () => {
     expect(block.slice(0, 800)).toContain('font-variant-numeric: var(--mds-font-numeric)');
   });
 });
+
+
+describe('FundCard القرار 85 (§2.2/§5)', () => {
+  it('a below-zero balance shows the «تحت الصفر» badge automatically — gone when hidden', () => {
+    const { container } = render(<FundCard label="المحفظة" variant="wallet" value="-3" />);
+    expect(container.querySelector('.mds-money--below')).not.toBeNull();
+    expect(container.querySelector('.mds-status-badge--problem')?.textContent).toContain(ar['money.badgeBelowZero'].text);
+    const { container: hidden } = render(
+      <AmountVisibilityProvider hidden>
+        <FundCard label="المحفظة" variant="wallet" value="-3" />
+      </AmountVisibilityProvider>,
+    );
+    expect(hidden.querySelector('.mds-status-badge--problem')).toBeNull();
+  });
+});

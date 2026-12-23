@@ -228,7 +228,10 @@ export function ChartBars({
                 {d.shortLabel ? (
                   <span className="mds-chart-bars-badge-label">{d.label}</span>
                 ) : null}
-                <Money value={Math.abs(d.value)} flow={d.value < 0 ? 'out' : 'in'} size="md" />
+                {/* القرار 85 §2.7: the touched/beside value takes its color from
+                    the §2.4 table with NO sign — a loss bar reads red
+                    (the label beside it names it), a profit bar green. */}
+                <Money value={Math.abs(d.value)} direction={d.value < 0 ? 'loss' : 'in'} size="md" />
               </span>
             ) : null}
             {/* خ4 (لوحة §3.8) + البند 6 من 1.2: القيمة المكتوبة من
@@ -240,7 +243,9 @@ export function ChartBars({
                 className="mds-chart-bars-negative-value"
                 style={{ insetBlockEnd: `calc(100% - ${zeroOffset} + var(--mds-space-4))` }}
               >
-                <Money value={Math.abs(d.value)} flow="out" size="md" />
+                {/* §2.7: «الخسارة تحت الخط وبالأحمر» — the written value
+                    above a below-zero bar rides the loss red, unsigned. */}
+                <Money value={Math.abs(d.value)} direction="loss" size="md" />
               </span>
             ) : null}
             <span className="mds-chart-bars-label">

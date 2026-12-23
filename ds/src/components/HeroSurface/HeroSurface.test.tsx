@@ -544,3 +544,30 @@ describe('HeroSurface layout="headline" + actions (لوحة المؤشرات §2
     expect(container.querySelector('.mds-hero-header')).not.toBeNull();
   });
 });
+
+
+describe('HeroSurface القرار 85 (§2.6/§5/ف11)', () => {
+  it('a below-zero total shows «تحت الصفر» in the label line before the toggle — the digits stay white', () => {
+    const { container } = render(
+      <HeroSurface label="رصيدك" value="−3.000" trailing="د" />,
+    );
+    const header = container.querySelector('.mds-hero-header');
+    expect(header?.querySelector('.mds-status-badge--problem')?.textContent).toContain(ar['money.badgeBelowZero'].text);
+    // the always-white rule lives in Money.css (§2.6); the badge's place
+    // in the header lives here.
+    const moneyCss = readFileSync(join(__dirname, '../Money/Money.css'), 'utf8');
+    expect(moneyCss).toMatch(/\.mds-hero-surface \.mds-money\s*\{[^}]*color: inherit/s);
+    const css = readFileSync(join(__dirname, 'HeroSurface.css'), 'utf8');
+    expect(css).toMatch(/\.mds-hero-header \.mds-status-badge\s*\{[^}]*margin-inline-start/s);
+  });
+  it('a positive total carries no badge; hidden drops it with the color', () => {
+    const { container } = render(<HeroSurface label="رصيدك" value="595.500" trailing="د" />);
+    expect(container.querySelector('.mds-status-badge--problem')).toBeNull();
+    const { container: hidden } = render(
+      <AmountVisibilityProvider hidden>
+        <HeroSurface label="رصيدك" value="−3.000" trailing="د" />
+      </AmountVisibilityProvider>,
+    );
+    expect(hidden.querySelector('.mds-status-badge--problem')).toBeNull();
+  });
+});
