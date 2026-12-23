@@ -28,7 +28,9 @@ export declare const tokens: {
         readonly "brand-signal-tint": "#F6DDD5";
         readonly "on-anchor": "#FFFFFF";
         readonly "on-anchor-secondary": "#A8C4C9";
-        readonly "status-done-fg": "#166B3A";
+        readonly "money-out": "#1A5A66";
+        readonly "money-transfer": "#B85B19";
+        readonly "status-done-fg": "#0E7550";
         readonly "status-done-bg": "#E7F4EA";
         readonly "status-waiting-fg": "#8A5200";
         readonly "status-waiting-bg": "#FFF3D6";
@@ -72,6 +74,9 @@ export declare const tokens: {
         readonly placeholder: "text-secondary";
         readonly "theme-color": "canvas";
         readonly "money-in": "status-done-fg";
+        readonly "money-out": "money-out";
+        readonly "money-transfer": "money-transfer";
+        readonly "money-below": "status-problem-fg";
         readonly "surface-focus": "brand-selected-bg";
         readonly "surface-focus-pressed": "brand-selected-pressed";
         readonly "chart-now-point": "brand-signal";
@@ -225,7 +230,7 @@ export declare const tokens: {
         readonly "row-padding-block": 12;
         readonly "row-gap": 12;
         readonly "row-line-gap": 4;
-        readonly "row-divider-inset": readonly [44, 20];
+        readonly "row-divider-inset": readonly [44, 28, 20];
         readonly "hero-padding-phone": 20;
         readonly "hero-padding-tablet": 24;
         readonly "well-padding": 12;
@@ -353,6 +358,7 @@ export declare const tokens: {
         readonly "row-text-min-width": 96;
         readonly badge: 24;
         readonly "badge-max-width": 160;
+        readonly "icon-movement": 28;
         readonly icon: readonly [14, 16, 20, 24];
         readonly entity: readonly [32, 44, 64];
         readonly "ask-symbol": 28;

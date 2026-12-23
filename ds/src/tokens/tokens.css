@@ -35,7 +35,9 @@
   --mds-color-brand-signal-tint: #F6DDD5;
   --mds-color-on-anchor: #FFFFFF;
   --mds-color-on-anchor-secondary: #A8C4C9;
-  --mds-color-status-done-fg: #166B3A;
+  --mds-color-money-out: #1A5A66;
+  --mds-color-money-transfer: #B85B19;
+  --mds-color-status-done-fg: #0E7550;
   --mds-color-status-done-bg: #E7F4EA;
   --mds-color-status-waiting-fg: #8A5200;
   --mds-color-status-waiting-bg: #FFF3D6;
@@ -79,6 +81,9 @@
   --mds-role-placeholder: var(--mds-color-text-secondary);
   --mds-role-theme-color: var(--mds-color-canvas);
   --mds-role-money-in: var(--mds-color-status-done-fg);
+  --mds-role-money-out: var(--mds-color-money-out);
+  --mds-role-money-transfer: var(--mds-color-money-transfer);
+  --mds-role-money-below: var(--mds-color-status-problem-fg);
   --mds-role-surface-focus: var(--mds-color-brand-selected-bg);
   --mds-role-surface-focus-pressed: var(--mds-color-brand-selected-pressed);
   --mds-role-chart-now-point: var(--mds-color-brand-signal);
@@ -210,6 +215,7 @@
   --mds-layout-row-gap: 12px;
   --mds-layout-row-line-gap: 4px;
   --mds-layout-row-divider-inset-44: 44px;
+  --mds-layout-row-divider-inset-28: 28px;
   --mds-layout-row-divider-inset-20: 20px;
   --mds-layout-hero-padding-phone: 20px;
   --mds-layout-hero-padding-tablet: 24px;
@@ -338,6 +344,7 @@
   --mds-size-row-text-min-width: 96px;
   --mds-size-badge: 24px;
   --mds-size-badge-max-width: 160px;
+  --mds-size-icon-movement: 28px;
   --mds-size-icon-14: 14px;
   --mds-size-icon-16: 16px;
   --mds-size-icon-20: 20px;

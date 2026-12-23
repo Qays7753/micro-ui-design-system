@@ -323,5 +323,17 @@ export { RecordingDoneIcon } from './RecordingDoneIcon';
 export type { RecordingDoneIconProps } from './RecordingDoneIcon';
 export { KeyboardIcon } from './KeyboardIcon';
 export type { KeyboardIconProps } from './KeyboardIcon';
+export { MoneyInIcon } from './MoneyInIcon';
+export type { MoneyInIconProps } from './MoneyInIcon';
+export { MoneyOutIcon } from './MoneyOutIcon';
+export type { MoneyOutIconProps } from './MoneyOutIcon';
+export { MoneyBetweenIcon } from './MoneyBetweenIcon';
+export type { MoneyBetweenIconProps } from './MoneyBetweenIcon';
+export { HandArrowDownIcon } from './HandArrowDownIcon';
+export type { HandArrowDownIconProps } from './HandArrowDownIcon';
+export { HandArrowUpIcon } from './HandArrowUpIcon';
+export type { HandArrowUpIconProps } from './HandArrowUpIcon';
+export { SwapFundsIcon } from './SwapFundsIcon';
+export type { SwapFundsIconProps } from './SwapFundsIcon';
 /** Semantic names that flip horizontally in RTL (BRIEF 23.23 + 5.5 transfer). */
 export declare const RTL_FLIP_ICONS: readonly string[];

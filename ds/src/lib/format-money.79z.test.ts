@@ -38,9 +38,9 @@ describe('79(ز)/ف2 — three decimals and grouping ALWAYS, one function', () =
     expect(formatMoney('12450', { texts: getMoneyTexts() }).display).toBe('12,450.000 د');
   });
 
-  it('signs and debts ride the same rule («+9.000 د»، «−9.000 د»، «لك 45.000 د»)', () => {
-    expect(formatMoney(9, { flow: 'in', texts: getMoneyTexts() }).display).toBe('+9.000 د');
-    expect(formatMoney(9, { flow: 'out', texts: getMoneyTexts() }).display).toBe('−9.000 د');
+  it('the shape is ONE for directions and debts — «−» for below zero alone (القرار 85 §1 rule 5)', () => {
+    expect(formatMoney(9, { flow: 'in', texts: getMoneyTexts() }).display).toBe('9.000 د');
+    expect(formatMoney(9, { flow: 'out', texts: getMoneyTexts() }).display).toBe('9.000 د');
     expect(formatMoney(45, { debt: 'forYou', texts: getMoneyTexts() }).display).toBe('لك 45.000 د');
     expect(formatMoney(-3, { texts: getMoneyTexts() }).display).toBe('−3.000 د');
   });

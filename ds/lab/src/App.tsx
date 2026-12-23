@@ -21,7 +21,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { GOVERNORATE_OPTIONS, DAY_OPTIONS, CAR_OPTIONS } from './filter-options';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
-import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, t, overrideTexts, resetTextOverrides } from '@micro/ds';
+import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, t, overrideTexts, resetTextOverrides } from '@micro/ds';
 import { formatDateParts, weekStartOf, fromEpochDays, epochDays, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList, useMonthFold } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, SidePanelHandle, MonthGridFoldHandle } from '@micro/ds';
 import { pluralAr, pluralNouns } from '@micro/ds';
@@ -1756,6 +1756,46 @@ export function App() {
             <Money value={amounts[3]} size="lg" data-ds-check="money-lg" />
             <Money value="111.111" size="lg" />
             <Money value="888.888" size="lg" />
+          </div>
+          {/* القرار 85 (MICRO-MONEY-3.0، §1/§2.2/§5/§7): المعنى الواحد
+              direction — الأخضر للداخل والبترولي للخارج والتراكوتا
+              للتحويل والأحمر للخسارة ولما تحت الصفر، بلا أي إشارة إلا
+              «−» لما تحت الصفر وحده، والصفر عادي دائماً، والفلسات أخف
+              للرقم العادي وحده، و«د» لا تتلون أبداً. */}
+          <div className="lab-row">
+            <span className="lab-label">{t('lab.money85Title')}</span>
+            <Money value="275.750" direction="in" data-ds-check="money85-in" />
+            <Money value="595.500" direction="out" data-ds-check="money85-out" />
+            <Money value="82.500" direction="transfer" data-ds-check="money85-transfer" />
+            <span className="lab-label">{t('lab.money85Loss')}</span>
+            <Money value="140" direction="loss" data-ds-check="money85-loss" />
+            <span className="lab-label">{t('lab.money85Below')}</span>
+            <Money value="-3" data-ds-check="money85-below" />
+            <span className="lab-label">{t('lab.money85Zero')}</span>
+            <Money value="0" direction="out" data-ds-check="money85-zero" />
+          </div>
+          {/* §3: الدوائر الثلاث — ممتلئة للداخل ومفرّغة للخارج ومركّبة
+              للتحويل — مقاساتها 28 و24 و20 ولا تنعكس مع RTL. */}
+          <div className="lab-row">
+            <span className="lab-label">{t('lab.money85Circles')}</span>
+            <MoneyInIcon data-ds-check="circle-money-in" />
+            <MoneyOutIcon data-ds-check="circle-money-out" />
+            <MoneyBetweenIcon data-ds-check="circle-money-between" />
+            <MoneyInIcon size={24} />
+            <MoneyOutIcon size={24} />
+            <MoneyBetweenIcon size={24} />
+            <MoneyInIcon size={20} />
+            <MoneyOutIcon size={20} />
+            <MoneyBetweenIcon size={20} />
+          </div>
+          {/* §8: مقاس display-hero 40 لبطاقة «اسأل» (§5.1) والرقم فوق
+              7 خانات يصغر درجة ولا يخرج من البلاطة. */}
+          <div className="lab-row">
+            <span className="lab-label">{t('lab.money85Hero')}</span>
+            <Money value="275.750" size="hero" data-ds-check="money-hero" />
+            <span className="lab-label">{t('lab.money85Long')}</span>
+            <Money value="1472000" size="lg" data-ds-check="money-shrunk" />
+            <Money value="10697500" size="hero" data-ds-check="money-hero-shrunk" />
           </div>
         </section>
 
