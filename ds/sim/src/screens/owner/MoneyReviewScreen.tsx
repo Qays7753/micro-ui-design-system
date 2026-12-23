@@ -559,7 +559,7 @@ export function MoneyReviewScreen() {
               تراجع
             </button>
           }
-          className={toastExit.closing ? 'sim-toast--closing' : undefined}
+          className={toastExit.closing ? 'mds-toast--closing' : undefined}
         />
       ) : null}
     </div>

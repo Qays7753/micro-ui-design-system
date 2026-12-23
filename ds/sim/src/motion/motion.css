@@ -253,18 +253,10 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
     calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale)) var(--ds-motion-ease-micro);
 }
 
-/* ح11 — حد الأشرطة: المكتبة تظهر/تخفي الـborder نفسه فتغيّر التخطيط 1px
-   (تعارض 10)؛ النطاق يبقيه دائمًا شفافًا وينقل اللون فقط — xs 120 ميكرو
-   بلا تغيير تخطيط. عند النقل تدخل القاعدة ContextBar.css نفسها. */
-[data-ds-motion-tier] .mds-context-bar {
-  border-bottom: var(--mds-border-hairline) solid transparent;
-  transition: border-color calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale))
-    var(--ds-motion-ease-micro);
-}
-
-[data-ds-motion-tier] .mds-context-bar--scrolled {
-  border-bottom-color: var(--mds-color-surface-edge);
-}
+/* ح11 — حد الأشرطة: النقل (الجزء 2): القاعدة في ContextBar.css من
+   المكتبة — الحد موجود دائماً وشفاف في الراحة، واللون وحده ينتقل في
+   xs 120 ميكرو بلا تغيير تخطيط (تعارض 10 مغلق بإثبات host-check:
+   التطبيق الفارغ كان يركّب الحد بلا انتقال). */
 
 
 /* === M6 — الأرقام والإخفاء (ح17/ح18) === */
@@ -421,13 +413,10 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
   animation: none;
 }
 
-/* ح18 — إظهار المبالغ: خريطة 8.2 تحذف quick 160 وتحل محله xs 120 —
-   شيم المدة داخل نطاق الحركة (المنحنى شيمه تعارض 2 من M1)، فالتلاشي
-   المتقاطع للمكتبة يجري 120 ميكرو بلا انزياح ولا تغيير ارتفاع. عند
-   النقل: القيم تتحدث في tokens وتُحذف الشيم. */
-[data-ds-motion-tier] .mds-money-visual {
-  animation-duration: calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale));
-}
+/* ح18 — إظهار المبالغ: الشيم ميتة وحُذفت (النقل، الجزء 2): المكتبة
+   نفسها تجري تلاشي الإظهار في xs 120 ميكرو في Money.css
+   (mds-money-swap بvar(--mds-motion-duration-xs)) والتقصير عندها —
+   فالقيمة نفسها من المصدر الواحد ولا تعيش القاعدة في مكانين. */
 
 /* === M7 — الحالات (ح24–ح29، ح31) والحفظ داخل الزر (ح40، §6.1 مانج) === */
 
@@ -494,42 +483,17 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
       calc(var(--ds-motion-landed-reduced-hold) * var(--ds-motion-scale)) both;
 }
 
-/* ح27 — Toast: الدخول opacity + translateY(16) في toast.in 200 ميكرو
-   (تعارض 13: المكتبة بلا حركة أصلًا)، والخروج بـtoast.out 120 exit عبر
-   صنف طور الإغلاق من useToastExit. تقليل الحركة: بلا انزياح. */
-[data-ds-motion-tier] .mds-toast {
-  animation: sim-toast-in calc(var(--ds-motion-toast-in) * var(--ds-motion-scale))
-    var(--ds-motion-ease-micro);
-}
+/* ح27 — Toast: النقل (الجزء 2، بعد الورقة): الدخول (opacity+رفع 16 في
+   toast.in 200 ميكرو) والخروج (تلاشٍ toast.out 120 exit على صنف طور
+   الإغلاق mds-toast--closing الذي يضيفه useToastExit) والتقصير (بلا
+   انزياح) — كلها في Toast.css من المكتبة (تعارض 13 مغلق بإثبات
+   host-check: التطبيق الفارغ كان يركّب التوست بلا حركة). القيم نفسها
+   من رموز motion، والمحاكاة بدّلت صنفها sim-toast--closing إلى صنف
+   المكتبة mds-toast--closing فلا تعيش القاعدة في مكانين. */
 
-@keyframes sim-toast-in {
-  from {
-    opacity: 0;
-    transform: translateY(calc(var(--ds-motion-toast-shift) * -1px));
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.sim-toast--closing {
-  opacity: 0;
-  transition: opacity calc(var(--ds-motion-toast-out) * var(--ds-motion-scale))
-    var(--ds-motion-ease-exit);
-}
-
-[data-ds-motion-reduced='true'] .mds-toast {
-  animation-name: sim-fade-in;
-}
-
-/* ح31 — نقاط غير المقروء: الظهور والاختفاء opacity فقط في dot 120 ميكرو
-   بلا transform (شيم إن كانت النقطة بلا انتقال). عند النقل تدخل
-   NotificationsButton.css نفسها. */
-[data-ds-motion-tier] .mds-notifications-dot {
-  transition: opacity calc(var(--ds-motion-dot) * var(--ds-motion-scale))
-    var(--ds-motion-ease-micro);
-}
+/* ح31 — نقاط غير المقروء: النقل (الجزء 2): انتقال opacity للنقطة في
+   dot 120 ميكرو داخل NotificationsButton.css من المكتبة — القيمة نفسها
+   من الرموز ولا قاعدة في مكانين. */
 
 /* ح28 — بوابة الهيكل: الصنف التنازلي على الحاوي (المحتوى يحل محل الهيكل
    بتلاشٍ to-content 200 ميكرو). */
