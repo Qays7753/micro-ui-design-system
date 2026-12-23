@@ -240,6 +240,8 @@ export function PaymentSchedulesScreen() {
             dueOn: payingOcc.dueOn,
             amount: payingOcc.amount,
             name: sched?.name ?? nameOf(payingOcc),
+            /* conf94 ب1-2 (PS-3): تصنيف الموعد يفتح به النموذج. */
+            scheduleCategory: sched?.category,
           };
           /* conf93 ج1: بعد إغلاق النموذج نقرأ الحالة — إن
            *  صارت الدفعة مدفوعة عرضنا Toast «سُجّل الدفع»
