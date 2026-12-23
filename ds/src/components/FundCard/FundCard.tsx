@@ -23,6 +23,7 @@ import { usePress } from '../../lib/use-press';
 import { FundBankIcon, FundCashIcon, FundWalletIcon } from '../../icons';
 import { EntityMark } from '../EntityMark/index';
 import { Money } from '../Money/index';
+import { StatusBadge } from '../StatusBadge/index';
 import { Skeleton } from '../Skeleton/index';
 import { rowMotionAnimationEnd, rowMotionAttrs, useRowLandedEnd } from '../../motion/row-motion';
 import type { FundCardProps, FundType } from './FundCard.types';
@@ -53,6 +54,16 @@ export function FundCard({
   ...rest
 }: FundCardProps) {
   const { hidden: contextHidden } = useAmountVisibility();
+  // §2.2/توضيح 8 (القرار 85): any balance below zero carries its
+  // «تحت الصفر» badge — automatic from the VALUE, gone with the hiding
+  // (§6); Money paints the amount red with no direction needed.
+  const belowZero =
+    !contextHidden &&
+    (typeof value === 'number'
+      ? value < 0
+      : typeof value === 'string'
+        ? value.trim().startsWith('-') || value.trim().startsWith('−')
+        : false);
   const loading = state === 'loading';
   const Icon = FUND_ICONS[variant];
   const { isPressed, pressProps } = usePress({ onPress, disabled: loading });
@@ -111,7 +122,13 @@ export function FundCard({
         ) : (
           <>
             <Money value={value} size="lg" />
-            {caption ? <span className="mds-fund-card-last mds-type-caption">{caption}</span> : null}
+            {/* §5 (القرار 85): the badge is the LAST thing on the caption
+                line — after the last-movement text, one badge, never
+                truncated. */}
+            <span className="mds-fund-card-last mds-type-caption">
+              {caption}
+              {belowZero ? <StatusBadge tone="problem" label={t('money.badgeBelowZero')} /> : null}
+            </span>
           </>
         )}
       </span>

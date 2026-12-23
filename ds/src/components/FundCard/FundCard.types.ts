@@ -23,8 +23,12 @@ export interface FundCardProps
   label: string;
   /** The fund type; picks the mark's icon. */
   variant?: FundType;
-  /** The balance; Money lg (number-lg 28/36). A negative keeps its «−»
-   *  with no extra colour (§2.3 item 4). */
+  /** The balance; Money lg (number-lg 28/36). A below-zero balance
+   *  renders «−» RED (القرار 85 §2.2 — Money paints it with no
+   *  direction) and the card shows the «تحت الصفر» problem badge at the
+   *  end of its caption line AUTOMATICALLY (توضيح 8: the badges follow
+   *  the value, never a seed constant); hidden amounts drop the badge
+   *  with the color (§6). */
   value: MoneyInput;
   /** The last movement line: «آخر حركة: −3.000 د · أمس» — passed whole
    *  from the app (it may contain an amount the app formats via Money

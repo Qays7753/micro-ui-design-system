@@ -92,6 +92,12 @@
 /* The horizontal list the card rides in (§2.3 item 2, 23.16): the strip
    scrolls sideways INSIDE itself — the page never gets a horizontal
    scrollbar from it. */
+/* القرار 85 §5: the badge rides the caption line's END — a breath
+   before it, wrapping as one unit, never truncated. */
+.mds-fund-card-last .mds-status-badge {
+  margin-inline-start: var(--mds-space-2xs);
+}
+
 .mds-fund-card-list {
   display: flex;
   gap: var(--mds-space-12);

@@ -648,6 +648,10 @@ export function App() {
   const [linkedItems, setLinkedItems] = useState<readonly LinkedObject[]>([
     { value: 'd1', mode: 'delivery', leading: <NavDeliveryIcon size={16} />, label: 'توصيل · عرض سعر وصل', trailing: <StatusBadge tone="waiting" label="بانتظارك" /> },
     { value: 'debt1', mode: 'debt', leading: <DebtIcon size={16} />, label: <>دين · لك <Money value="45" /></>, trailing: <StatusBadge tone="info" label="مؤكد" /> },
+    // القرار 85 §3: حركة مرتبطة — الدائرة في «مرتبط بـ» بمقاس 20 لا
+    // أصغر، ولونها من معناها (direction)، ورمادية الشكل عند الإخفاء.
+    { value: 'm1', mode: 'movement', leading: <MoneyInIcon size={20} />, direction: 'in' as const, label: <>حركة · تحصيل <Money value="35" /></> },
+    { value: 'm2', mode: 'movement', leading: <MoneyOutIcon size={20} />, direction: 'out' as const, label: <>حركة · سداد <Money value="20" /></> },
   ]);
   const [linkedOpen, setLinkedOpen] = useState<LinkedObject | null>(null);
 
@@ -2577,6 +2581,21 @@ export function App() {
             <HeroSurface
               label={t('nav.finance')}
               value="1,250,000.125"
+              trailing={t('money.unit')}
+              debt={t('metric.sourceFrom', { counted: t('movement.counted') })}
+              onDismiss={() => setSourceOpen(true)}
+              onChange={(visible) => setHidden(!visible)}
+            />
+          </div>
+          {/* القرار 85 §2.2/§5 (ف11): الرقم الكلي تحت الصفر — الشارة في
+              سطر «رصيدك» قبل زر الإخفاء تلقائياً من القيمة (توضيح 8)،
+              والرقم فوق البطاقة الغامقة يبقى أبيض (§2.6) — الشارة تتكلم
+              ولا يتلوّن هناك رقم. */}
+          <div className="lab-row lab-row--full" data-ds-check="hero-below-zero">
+            <span className="lab-label">رصيد تحت الصفر (ف11)</span>
+            <HeroSurface
+              label="رصيدك"
+              value="−3.000"
               trailing={t('money.unit')}
               debt={t('metric.sourceFrom', { counted: t('movement.counted') })}
               onDismiss={() => setSourceOpen(true)}

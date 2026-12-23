@@ -30,6 +30,7 @@ import { Section } from '../Section/index';
 import { SegmentedControl } from '../SegmentedControl/index';
 import { Sheet } from '../Sheet/index';
 import { Surface } from '../Surface/index';
+import { useAmountVisibility } from '../../lib/amount-visibility';
 import { usePress } from '../../lib/use-press';
 import { t } from '../../i18n/ar';
 import type { LinkedObject, LinkedObjectsProps } from './LinkedObjects.types';
@@ -59,7 +60,14 @@ function Chip({
   probe?: boolean;
 }) {
   const { isPressed, pressProps } = usePress({ onPress: () => onPress?.(item), disabled });
-  const classes = ['mds-linked-chip', isPressed ? 'mds-linked-chip--pressed' : '']
+  // §6 (القرار 85): with the amounts hidden the circles keep their gray
+  // shape — the meaning's color waits for the showing.
+  const { hidden } = useAmountVisibility();
+  const classes = [
+    'mds-linked-chip',
+    !hidden && item.direction !== undefined ? `mds-linked-chip--${item.direction}` : '',
+    isPressed ? 'mds-linked-chip--pressed' : '',
+  ]
     .filter(Boolean)
     .join(' ');
   return (
@@ -99,7 +107,12 @@ function Row({
     onLongPress: () => onLongPress?.(item),
     disabled,
   });
-  const classes = ['mds-linked-row', isPressed ? 'mds-linked-row--pressed' : '']
+  const { hidden } = useAmountVisibility();
+  const classes = [
+    'mds-linked-row',
+    !hidden && item.direction !== undefined ? `mds-linked-row--${item.direction}` : '',
+    isPressed ? 'mds-linked-row--pressed' : '',
+  ]
     .filter(Boolean)
     .join(' ');
   return (
