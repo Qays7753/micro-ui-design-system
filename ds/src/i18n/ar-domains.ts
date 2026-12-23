@@ -43,6 +43,14 @@ export const arDomains = {
   'state.opened': { kind: 'badge', text: 'فُتح:' },
   'state.pressed': { kind: 'badge', text: 'مرات الضغط:' },
   'lab.h.movementRow': { kind: 'title', text: 'صف حركة مالية' },
+  // القرار 85 §2.1: شارات صف الحركة — «لم يُحفظ» للمسودة (كانت
+  // «مسودة»)، و«ملغاة» للملغاة، و«صارت تحت الصفر» للحركة التي
+  // عبّرت الصندوق (تعرضها الشاشة عبر خانة الشارة وحدها).
+  'movement.badgeUnsaved': { kind: 'badge', text: 'لم يُحفظ' },
+  'movement.badgeCancelled': { kind: 'badge', text: 'ملغاة' },
+  'movement.badgeBelowZero': { kind: 'badge', text: 'صارت تحت الصفر' },
+  // §6: القارئ يسمع «ملغاة، كان المبلغ 7 دنانير».
+  'movement.wasAmount': { kind: 'screen-reader', text: 'كان المبلغ' },
   'lab.h.transferRow': { kind: 'title', text: 'صف تحويل صندوقين' },
   'lab.h.fundCard': { kind: 'title', text: 'بطاقة صندوق ورصيده' },
   'lab.h.debtCard': { kind: 'title', text: 'بطاقة دين ودفعاته' },

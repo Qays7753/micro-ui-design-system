@@ -35,6 +35,8 @@
   --color-brand-signal-tint: var(--mds-color-brand-signal-tint);
   --color-on-anchor: var(--mds-color-on-anchor);
   --color-on-anchor-secondary: var(--mds-color-on-anchor-secondary);
+  --color-money-out: var(--mds-color-money-out);
+  --color-money-transfer: var(--mds-color-money-transfer);
   --color-status-done-fg: var(--mds-color-status-done-fg);
   --color-status-done-bg: var(--mds-color-status-done-bg);
   --color-status-waiting-fg: var(--mds-color-status-waiting-fg);

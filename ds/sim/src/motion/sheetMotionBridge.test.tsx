@@ -71,7 +71,7 @@ describe('جسر الأوراق (M4)', () => {
     const title = panel.querySelector('.mds-sheet-title') as HTMLElement;
     expect(document.activeElement).not.toBe(title);
     act(() => {
-      panel.dispatchEvent(animEnd('ds-sheet-in'));
+      panel.dispatchEvent(animEnd('mds-sheet-in'));
     });
     expect(document.activeElement).toBe(title);
     expect(title.getAttribute('tabindex')).toBe('-1');
@@ -82,7 +82,7 @@ describe('جسر الأوراق (M4)', () => {
     const panel = document.querySelector('.mds-sheet-panel') as HTMLElement;
     const title = panel.querySelector('.mds-sheet-title') as HTMLElement;
     act(() => {
-      panel.dispatchEvent(animEnd('ds-sheet-in-reduced'));
+      panel.dispatchEvent(animEnd('mds-sheet-in-reduced'));
     });
     expect(document.activeElement).toBe(title);
     first.unmount();
@@ -192,7 +192,7 @@ describe('جسر الأوراق (M4)', () => {
     cleanupBridge?.();
     cleanupBridge = null;
     act(() => {
-      panel.dispatchEvent(animEnd('ds-sheet-in'));
+      panel.dispatchEvent(animEnd('mds-sheet-in'));
     });
     expect(document.activeElement).not.toBe(title);
   });

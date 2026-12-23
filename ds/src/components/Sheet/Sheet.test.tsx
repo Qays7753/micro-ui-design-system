@@ -35,6 +35,28 @@ describe('Sheet (BRIEF 23.11, 23.15)', () => {
     expect(SheetStates).toContain('open');
   });
 
+  it('entry motion lives in the package (ح05 — the host-check proof)', () => {
+    // النقل (الجزء 2): دخول الورقة وخروجها ودرجاتهما المقصّرة في Sheet.css
+    // نفسها — التطبيق الفارغ يرى الحركة نفسها التي تراها المحاكاة، بلا
+    // MotionProvider ولا CSS تطبيق. الأسماء عقد: جسر التركيز بعد الفتح
+    // (sheetMotionBridge في التطبيق) يستمع إليها على animationend.
+    const css = readFileSync(join(__dirname, 'Sheet.css'), 'utf8');
+    // ح05: اللوحة تصعد من أسفل الشاشة والستار يتلاشى معها — lg 360 ميكرو.
+    expect(css).toContain('@keyframes mds-sheet-in');
+    expect(css).toContain('@keyframes mds-sheet-scrim-in');
+    expect(css).toMatch(/\.mds-sheet \.mds-sheet-panel\s*\{[\s\S]*?animation: mds-sheet-in var\(--mds-motion-duration-lg\) var\(--mds-motion-ease-micro\)/);
+    expect(css).toMatch(/\.mds-sheet \.mds-sheet-scrim\s*\{[\s\S]*?animation: mds-sheet-scrim-in var\(--mds-motion-duration-lg\) var\(--mds-motion-ease-micro\)/);
+    // السحب أثناء الدخول يلغي الحركة فورًا (لا شيء يمنع اللمس 3.5-1).
+    expect(css).toMatch(/\.mds-sheet--dragging \.mds-sheet-panel\s*\{[\s\S]*?animation: none/);
+    // القناتان المقصّرتان: xs 120 بلا انزلاق، والإغلاق exit.xs 80.
+    expect(css).toContain('@keyframes mds-sheet-in-reduced');
+    expect(css).toContain("[data-ds-motion-reduced='true'] .mds-sheet .mds-sheet-panel");
+    expect(css).toContain('@media (prefers-reduced-motion: reduce)');
+    expect(css).toContain('var(--mds-motion-exit-xs) linear');
+    // لا قيمة خام: كل مدة ومنحنى من رموز motion.
+    expect(css).not.toMatch(/animation[^;]*\b\d{3,}ms/);
+  });
+
   it('carries the layer of its level (23.15)', () => {
     const { container } = render(<Sheet label={TITLE} onDismiss={() => {}} />);
     expect((container.querySelector('.mds-sheet') as HTMLElement).style.zIndex).toBe('');

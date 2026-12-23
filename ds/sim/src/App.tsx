@@ -217,7 +217,7 @@ function TaskToast({ label, onGone }: { label: string; onGone: () => void }) {
     if (!t.visible) goneRef.current();
   }, [t.visible]);
   if (!t.visible) return null;
-  return <Toast label={label} className={t.closing ? 'sim-toast--closing' : undefined} />;
+  return <Toast label={label} className={t.closing ? 'mds-toast--closing' : undefined} />;
 }
 
 /**
