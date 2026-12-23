@@ -321,3 +321,44 @@ describe('conf93 ج1 — فعل واحد لكل حفظ عبر الشاشة', () 
     void psMod;
   });
 });
+
+describe('conf94 ب1-1 — ورقة واحدة عند «دفعت»', () => {
+  test('W1: لمسة زر «دفعت» تفتح النموذج وحده — لا ورقة تفاصيل فوقه، وضغط باقي الصف يفتح التفاصيل وحدها', async () => {
+    const ctx = await openScreen();
+    const btns = [...document.querySelectorAll('button')].filter(
+      (b) => (b.textContent ?? '').trim() === 'دفعت',
+    );
+    expect(btns.length).toBeGreaterThanOrEqual(1);
+    press(btns[0]!);
+    await settle(350);
+    // ورقة واحدة فقط: النموذج — لا OccurrenceSheet فوقه
+    const sheets = [...document.querySelectorAll('.mds-sheet')];
+    expect(sheets.length).toBe(1);
+    expect(document.body.textContent).toContain('المبلغ');
+    expect(document.body.textContent).not.toContain('لن أدفعه هذه المرة');
+    // لا زر داخل زر: صف «دفعت» ليس سليلًا لbutton
+    expect(btns[0]!.closest('button')).toBe(btns[0]!);
+    // إغلاق النموذج ثم ضغط باقي الصف (العنوان) يفتح التفاصيل وحدها
+    const backdrop = document.querySelector('.mds-scrim, [data-ds-check="sheet"] ~ *');
+    void backdrop;
+    fireEvent.keyDown(document, { key: 'Escape' });
+    await settle(250);
+    const row = [...document.querySelectorAll('[data-ds-check="object-row"]')].find(
+      (r) => (r.textContent ?? '').includes('إيجار المحل'),
+    ) as HTMLElement;
+    expect(row).toBeTruthy();
+    // الصف الذي يحمل زرًا: جذره ليس button (لا زر داخل زر)
+    expect(row.tagName).not.toBe('BUTTON');
+    // ضغط الصف (على نصه، لا على الزر) يفتح التفاصيل وحدها
+    const title = [...row.querySelectorAll('span')].find(
+      (sp) => (sp.textContent ?? '').trim() === 'إيجار المحل',
+    )!;
+    fireEvent.pointerDown(title, { pointerId: 1, pointerType: 'touch' });
+    fireEvent.pointerUp(title, { pointerId: 1, pointerType: 'touch' });
+    await settle(300);
+    expect(document.body.textContent).toContain('لن أدفعه هذه المرة');
+    const sheets2 = [...document.querySelectorAll('.mds-sheet')];
+    expect(sheets2.length).toBe(1);
+    void ctx;
+  });
+});

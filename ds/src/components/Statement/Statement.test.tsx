@@ -119,3 +119,29 @@ describe('Statement (MANAGE-SPECS 2.11)', () => {
     expect(container.querySelector('.mds-statement-row--indent')).not.toBeNull();
   });
 });
+
+
+describe('Statement القرار 85 (§2.4)', () => {
+  it('row directions color the amounts — in green, out petrol, loss red, none ordinary', () => {
+    const { container } = render(
+      <Statement
+        items={[
+          {
+            title: 'قائمة الدخل',
+            rows: [
+              { mode: 'item', label: 'المبيعات', amount: { value: '720.000', direction: 'in' } },
+              { mode: 'item', label: 'المصاريف', amount: { value: '445.250', direction: 'out' } },
+              { mode: 'total', label: 'خسارتك', amount: { value: '140.000', direction: 'loss' } },
+              { mode: 'total', label: 'المركز المالي', amount: { value: '678.000' } },
+            ],
+          },
+        ]}
+      />,
+    );
+    const moneys = container.querySelectorAll('.mds-statement-row-amount .mds-money');
+    expect(moneys[0]?.classList.contains('mds-money--in')).toBe(true);
+    expect(moneys[1]?.classList.contains('mds-money--out')).toBe(true);
+    expect(moneys[2]?.classList.contains('mds-money--loss')).toBe(true);
+    expect(moneys[3]?.classList.contains('mds-money--in')).toBe(false);
+  });
+});

@@ -16,6 +16,7 @@
  *   P3-like cells in a two-column grid (the market's dealing-info short
  *   values). Default `1` keeps the vertical stack exactly as it was.
  */
+import { Money } from '../Money/index';
 import { Skeleton } from '../Skeleton/index';
 import type { KeyValueItem, KeyValueListProps } from './KeyValueList.types';
 import './KeyValueList.css';
@@ -34,6 +35,11 @@ function Value({ item }: { item: KeyValueItem }) {
     );
   }
   const value =
+    item.direction !== undefined && (typeof item.value === 'string' || typeof item.value === 'number') ? (
+      // القرار 85 §2.5: a direction declares the string an amount —
+      // Money owns its shape, color and reader text.
+      <Money value={item.value} direction={item.direction} />
+    ) :
     typeof item.value === 'string' || typeof item.value === 'number' ? (
       // §1.15-2: the TEXT rides dir="auto" inside a bdi — the block keeps
       // the container's start alignment (a left-hugging phone broke the
