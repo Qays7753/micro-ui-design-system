@@ -65,16 +65,6 @@
   min-inline-size: 0;
 }
 
-.mds-movement-row--money-text .mds-object-row-title {
-  white-space: normal;
-  overflow-wrap: anywhere;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  overflow: hidden;
-}
-
 /* Loading end block (VISUAL-REVIEW-B item 6): the % skeleton inside the
    content-sized end span collapsed to 0 (only the 44 mark rendered).
    The block sizes to the real amount shape (23.10) — a percentage of

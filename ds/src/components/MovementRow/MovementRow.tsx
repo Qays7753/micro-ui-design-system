@@ -192,7 +192,7 @@ export function MovementRow({
         </span>
       )}
       <span className="mds-object-row-text">
-        <span className="mds-object-row-title mds-type-body-strong">{label}</span>
+        <span className="mds-object-row-title mds-type-body-strong mds-clamp-2">{label}</span>
         {(caption ?? '') || draft || cancelled || badge ? (
           /* §5 (القرار 85): the badge is the LAST thing on the SECOND
              line — after the caption, dropping to its own line when it

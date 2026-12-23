@@ -46,22 +46,13 @@
   color: var(--mds-color-disabled-fg);
 }
 
-/* §8 fix 2 (القرار 85): the long route breaks to TWO lines and the
-   amount keeps its column — same inversion as MovementRow. */
+/* §8 fix 2 (القرار 85): the long route keeps its ONE-LINE end-ellipsis
+   (§2.2 item 6: the first fund name stays whole) — the shrink here keeps
+   the AMOUNT in its column instead of dropping it below the route. */
 .mds-transfer-row--money-text .mds-object-row-text {
   flex-basis: auto;
   flex-shrink: 1;
   min-inline-size: 0;
-}
-
-.mds-transfer-row--money-text .mds-object-row-title {
-  white-space: normal;
-  overflow-wrap: anywhere;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  overflow: hidden;
 }
 
 /* القرار 75(أ) + 85 §8 — the divider lead this row hands its list
