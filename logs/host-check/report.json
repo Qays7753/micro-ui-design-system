@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23 17:59",
+ "generated": "2026-12-23 18:19",
  "viewport": {
   "width": 360,
   "height": 740
@@ -1250,7 +1250,7 @@
      "hasTrigger": true,
      "root": {
       "w": 360,
-      "h": 56,
+      "h": 57,
       "font-family": "\"IBM Plex Sans Arabic\", \"MDS Fallback Text\", sans-serif",
       "font-size": "16px",
       "font-weight": "400",
@@ -1271,7 +1271,7 @@
      "kids": [
       {
        "w": 360,
-       "h": 56,
+       "h": 57,
        "font-family": "\"IBM Plex Sans Arabic\", \"MDS Fallback Text\", sans-serif",
        "font-size": "16px",
        "font-weight": "400",
@@ -1279,8 +1279,8 @@
        "color": "rgb(16, 23, 25)",
        "background-color": "rgb(232, 236, 239)",
        "border-top-color": "rgb(16, 23, 25)",
-       "border-bottom-color": "rgb(16, 23, 25)",
-       "border-bottom-width": "0px",
+       "border-bottom-color": "rgba(0, 0, 0, 0)",
+       "border-bottom-width": "1px",
        "border-radius": "0px",
        "padding-top": "0px",
        "padding-bottom": "0px",
@@ -7600,7 +7600,7 @@
       "gap": "normal",
       "letter-spacing": "normal",
       "text-transform": "none",
-      "opacity": "0.592304"
+      "opacity": "0.592358"
      },
      "kids": [],
      "text": ""
@@ -9365,7 +9365,7 @@
        "gap": "normal",
        "letter-spacing": "normal",
        "text-transform": "none",
-       "opacity": "0.592322"
+       "opacity": "0.583215"
       }
      ],
      "text": ""
@@ -10735,13 +10735,13 @@
     "found": true,
     "frames": 43,
     "moving": true,
-    "settle_ms": 366,
+    "settle_ms": 362,
     "first": [
-     "matrix(1, 0, 0, 1, 0, 296.221)",
+     "matrix(1, 0, 0, 1, 0, 295.877)",
      "1",
      "rgb(16, 23, 25)",
      "0px",
-     666.2
+     665.9
     ],
     "last": [
      "none",
@@ -10764,11 +10764,11 @@
     "moving": true,
     "settle_ms": 366,
     "first": [
-     "matrix(1, 0, 0, 1, 0, 296.212)",
+     "matrix(1, 0, 0, 1, 0, 296.007)",
      "1",
      "rgb(16, 23, 25)",
      "0px",
-     666.2
+     666
     ],
     "last": [
      "none",
@@ -10789,10 +10789,10 @@
     "found": true,
     "frames": 43,
     "moving": true,
-    "settle_ms": 129,
+    "settle_ms": 133,
     "first": [
      "none",
-     "0.521885",
+     "0.523249",
      "rgb(16, 23, 25)",
      "0px",
      370
@@ -10806,7 +10806,7 @@
     ]
    },
    "exit": {
-    "found": true,
+    "found": false,
     "moving": false,
     "frames": 0
    }
@@ -10833,7 +10833,7 @@
     ]
    },
    "exit": {
-    "found": true,
+    "found": false,
     "moving": false,
     "frames": 0
    }
@@ -10843,13 +10843,13 @@
     "found": true,
     "frames": 43,
     "moving": true,
-    "settle_ms": 364,
+    "settle_ms": 360,
     "first": [
-     "matrix(1, 0, 0, 1, 0, 544.327)",
+     "matrix(1, 0, 0, 1, 0, 544.227)",
      "1",
      "rgb(16, 23, 25)",
      "0px",
-     603.5
+     603.4
     ],
     "last": [
      "none",
@@ -10860,7 +10860,7 @@
     ]
    },
    "exit": {
-    "found": false,
+    "found": true,
     "moving": false,
     "frames": 0
    }
@@ -10870,13 +10870,13 @@
     "found": true,
     "frames": 43,
     "moving": true,
-    "settle_ms": 366,
+    "settle_ms": 358,
     "first": [
-     "matrix(1, 0, 0, 1, 0, 433.537)",
+     "matrix(1, 0, 0, 1, 0, 433.653)",
      "1",
      "rgb(16, 23, 25)",
      "0px",
-     631.5
+     631.7
     ],
     "last": [
      "none",
@@ -10897,10 +10897,10 @@
     "found": true,
     "frames": 43,
     "moving": true,
-    "settle_ms": 199,
+    "settle_ms": 216,
     "first": [
-     "matrix(1, 0, 0, 1, 0, -10.522)",
-     "0.342372",
+     "matrix(1, 0, 0, 1, 0, -10.4911)",
+     "0.344306",
      "rgb(255, 255, 255)",
      "0px",
      645.5
@@ -10917,7 +10917,7 @@
   "StatusTrack": {
    "entry": {
     "found": true,
-    "frames": 42,
+    "frames": 43,
     "moving": false,
     "settle_ms": 0,
     "first": [
@@ -10939,7 +10939,7 @@
   "SaveState": {
    "entry": {
     "found": true,
-    "frames": 42,
+    "frames": 43,
     "moving": false,
     "settle_ms": 0,
     "first": [
@@ -10968,7 +10968,7 @@
   "NotificationsButton": {
    "entry": {
     "found": true,
-    "frames": 42,
+    "frames": 43,
     "moving": false,
     "settle_ms": 0,
     "first": [
@@ -10991,12 +10991,12 @@
    "entry": {
     "found": true,
     "frames": 43,
-    "moving": false,
-    "settle_ms": 0,
+    "moving": true,
+    "settle_ms": 153,
     "first": [
      "none",
      "1",
-     "rgb(213, 220, 224)",
+     "rgba(0, 0, 0, 0)",
      "1px",
      360
     ],
@@ -11013,85 +11013,43 @@
  "touch": {
   "ask": {
    "reachable": true,
-   "pressed_changed": false,
-   "during": null
+   "pressed_changed": true
   },
   "bars": {
    "reachable": true,
-   "pressed_changed": false,
-   "during": {
-    "transform": "none",
-    "bg": "rgba(0, 0, 0, 0)",
-    "color": "rgb(255, 255, 255)"
-   }
+   "pressed_changed": false
   },
   "cards": {
    "reachable": true,
-   "pressed_changed": false,
-   "during": {
-    "transform": "none",
-    "bg": "rgba(16, 23, 25, 0.4)",
-    "color": "rgb(16, 23, 25)"
-   }
+   "pressed_changed": false
   },
   "charts": {
    "reachable": true,
-   "pressed_changed": false,
-   "during": {
-    "transform": "none",
-    "bg": "rgba(0, 0, 0, 0)",
-    "color": "rgb(16, 23, 25)"
-   }
+   "pressed_changed": false
   },
   "controls": {
    "reachable": true,
-   "pressed_changed": false,
-   "during": {
-    "transform": "none",
-    "bg": "rgba(0, 0, 0, 0)",
-    "color": "rgb(255, 255, 255)"
-   }
+   "pressed_changed": true
   },
   "dates": {
    "reachable": true,
-   "pressed_changed": false,
-   "during": {
-    "transform": "none",
-    "bg": "rgba(0, 0, 0, 0)",
-    "color": "rgb(16, 23, 25)"
-   }
+   "pressed_changed": false
   },
   "feedback": {
    "reachable": true,
-   "pressed_changed": false,
-   "during": {
-    "transform": "none",
-    "bg": "rgba(0, 0, 0, 0)",
-    "color": "rgb(140, 207, 214)"
-   }
+   "pressed_changed": false
   },
   "money": {
    "reachable": true,
-   "pressed_changed": false,
-   "during": {
-    "transform": "none",
-    "bg": "rgba(0, 0, 0, 0)",
-    "color": "rgb(91, 102, 108)"
-   }
+   "pressed_changed": true
   },
   "overlays": {
    "reachable": true,
-   "pressed_changed": false,
-   "during": null
+   "pressed_changed": false
   },
   "rows": {
    "reachable": true,
-   "pressed_changed": false,
-   "during": {
-    "transform": "none",
-    "bg": "rgba(0, 0, 0, 0)",
-    "color": "rgb(16, 23, 25)"
-   }
+   "pressed_changed": true
   }
  },
  "sim": {
@@ -11101,13 +11059,13 @@
     "found": true,
     "frames": 43,
     "moving": true,
-    "settle_ms": 361,
+    "settle_ms": 360,
     "first": [
-     "matrix(1, 0, 0, 1, 0, 592.223)",
+     "matrix(1, 0, 0, 1, 0, 592.391)",
      "1",
      "rgb(16, 23, 25)",
      "0px",
-     592.2
+     592.4
     ],
     "last": [
      "none",
@@ -11119,9 +11077,9 @@
    },
    "exit": {
     "found": true,
-    "frames": 17,
+    "frames": 16,
     "moving": true,
-    "settle_ms": 284,
+    "settle_ms": 261,
     "first": [
      "none",
      "1",
@@ -11142,7 +11100,7 @@
    "desc": "زر «القائمة» في شريط اليوم: لوحة الحساب الجانبية",
    "entry": {
     "found": true,
-    "frames": 31,
+    "frames": 30,
     "moving": false,
     "settle_ms": 0,
     "first": [
@@ -11162,7 +11120,7 @@
    },
    "exit": {
     "found": true,
-    "frames": 16,
+    "frames": 17,
     "moving": false,
     "settle_ms": 0,
     "first": [
@@ -11189,8 +11147,8 @@
     "moving": true,
     "settle_ms": 217,
     "first": [
-     "matrix(1, 0, 0, 1, 0, -10.5197)",
-     "0.342517",
+     "matrix(1, 0, 0, 1, 0, -10.4969)",
+     "0.343945",
      "rgb(255, 255, 255)",
      "0px",
      667.5
@@ -11207,7 +11165,7 @@
   },
   "ContextBar": {
    "found": true,
-   "frames": 24,
+   "frames": 25,
    "moving": true,
    "settle_ms": 150,
    "first": [
@@ -11378,11 +11336,7 @@
    "market.css"
   ],
   ".mds-context-bar": [
-   "motion.css",
    "sim.css"
-  ],
-  ".mds-context-bar--scrolled": [
-   "motion.css"
   ],
   ".mds-icon-button": [
    "sim.css"
@@ -11390,14 +11344,8 @@
   ".mds-inline-banner": [
    "sim.css"
   ],
-  ".mds-money-visual": [
-   "motion.css"
-  ],
   ".mds-month-grid": [
    "sim.css"
-  ],
-  ".mds-notifications-dot": [
-   "motion.css"
   ],
   ".mds-object-row": [
    "sim.css"
@@ -11456,6 +11404,6 @@
   "sheet": "مطابق",
   "sidepanel": "مطابق (ساكنان)",
   "toast": "مطابق",
-  "ContextBar": "مختلف: الحزمة بلا حركة (150ms في المحاكاة)"
+  "ContextBar": "مطابق"
  }
 }
