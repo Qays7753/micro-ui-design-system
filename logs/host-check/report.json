@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23 17:37",
+ "generated": "2026-12-23 17:47",
  "viewport": {
   "width": 360,
   "height": 740
@@ -7600,7 +7600,7 @@
       "gap": "normal",
       "letter-spacing": "normal",
       "text-transform": "none",
-      "opacity": "0.592321"
+      "opacity": "0.592294"
      },
      "kids": [],
      "text": ""
@@ -9365,7 +9365,7 @@
        "gap": "normal",
        "letter-spacing": "normal",
        "text-transform": "none",
-       "opacity": "0.592293"
+       "opacity": "0.58325"
       }
      ],
      "text": ""
@@ -10734,14 +10734,14 @@
    "entry": {
     "found": true,
     "frames": 43,
-    "moving": false,
-    "settle_ms": 0,
+    "moving": true,
+    "settle_ms": 366,
     "first": [
-     "none",
+     "matrix(1, 0, 0, 1, 0, 296.145)",
      "1",
      "rgb(16, 23, 25)",
      "0px",
-     370
+     666.1
     ],
     "last": [
      "none",
@@ -10761,14 +10761,14 @@
    "entry": {
     "found": true,
     "frames": 43,
-    "moving": false,
-    "settle_ms": 0,
+    "moving": true,
+    "settle_ms": 362,
     "first": [
-     "none",
+     "matrix(1, 0, 0, 1, 0, 295.772)",
      "1",
      "rgb(16, 23, 25)",
      "0px",
-     370
+     665.8
     ],
     "last": [
      "none",
@@ -10789,10 +10789,10 @@
     "found": true,
     "frames": 43,
     "moving": true,
-    "settle_ms": 125,
+    "settle_ms": 132,
     "first": [
      "none",
-     "0.524466",
+     "0.52387",
      "rgb(16, 23, 25)",
      "0px",
      370
@@ -10842,14 +10842,14 @@
    "entry": {
     "found": true,
     "frames": 43,
-    "moving": false,
-    "settle_ms": 0,
+    "moving": true,
+    "settle_ms": 366,
     "first": [
-     "none",
+     "matrix(1, 0, 0, 1, 0, 544.866)",
      "1",
      "rgb(16, 23, 25)",
      "0px",
-     59.2
+     604.1
     ],
     "last": [
      "none",
@@ -10869,14 +10869,14 @@
    "entry": {
     "found": true,
     "frames": 43,
-    "moving": false,
-    "settle_ms": 0,
+    "moving": true,
+    "settle_ms": 366,
     "first": [
-     "none",
+     "matrix(1, 0, 0, 1, 0, 433.764)",
      "1",
      "rgb(16, 23, 25)",
      "0px",
-     198
+     631.8
     ],
     "last": [
      "none",
@@ -10887,7 +10887,7 @@
     ]
    },
    "exit": {
-    "found": true,
+    "found": false,
     "moving": false,
     "frames": 0
    }
@@ -10895,23 +10895,8 @@
   "Toast": {
    "entry": {
     "found": true,
-    "frames": 43,
     "moving": false,
-    "settle_ms": 0,
-    "first": [
-     "none",
-     "1",
-     "rgb(255, 255, 255)",
-     "0px",
-     656
-    ],
-    "last": [
-     "none",
-     "1",
-     "rgb(255, 255, 255)",
-     "0px",
-     656
-    ]
+    "frames": 0
    }
   },
   "StatusTrack": {
@@ -10939,7 +10924,7 @@
   "SaveState": {
    "entry": {
     "found": true,
-    "frames": 43,
+    "frames": 42,
     "moving": false,
     "settle_ms": 0,
     "first": [
@@ -10968,7 +10953,7 @@
   "NotificationsButton": {
    "entry": {
     "found": true,
-    "frames": 43,
+    "frames": 42,
     "moving": false,
     "settle_ms": 0,
     "first": [
@@ -11101,13 +11086,13 @@
     "found": true,
     "frames": 43,
     "moving": true,
-    "settle_ms": 365,
+    "settle_ms": 366,
     "first": [
-     "matrix(1, 0, 0, 1, 0, 591.411)",
+     "matrix(1, 0, 0, 1, 0, 592.416)",
      "1",
      "rgb(16, 23, 25)",
      "0px",
-     591.4
+     592.4
     ],
     "last": [
      "none",
@@ -11121,7 +11106,7 @@
     "found": true,
     "frames": 16,
     "moving": true,
-    "settle_ms": 268,
+    "settle_ms": 267,
     "first": [
      "none",
      "1",
@@ -11162,7 +11147,7 @@
    },
    "exit": {
     "found": true,
-    "frames": 18,
+    "frames": 17,
     "moving": false,
     "settle_ms": 0,
     "first": [
@@ -11185,12 +11170,12 @@
    "desc": "القائمة ← إعدادات التطبيق ← سطر «الإشعارات»: توست",
    "entry": {
     "found": true,
-    "frames": 27,
+    "frames": 28,
     "moving": true,
     "settle_ms": 200,
     "first": [
      "none",
-     "0.343095",
+     "0.342227",
      "rgb(255, 255, 255)",
      "0px",
      678
@@ -11209,7 +11194,7 @@
    "found": true,
    "frames": 25,
    "moving": true,
-   "settle_ms": 167,
+   "settle_ms": 150,
    "first": [
     "none",
     "1",
@@ -11433,9 +11418,6 @@
   ".mds-sheet--closing": [
    "motion.css"
   ],
-  ".mds-sheet--dragging": [
-   "motion.css"
-  ],
   ".mds-sheet-panel": [
    "motion.css"
   ],
@@ -11459,9 +11441,9 @@
   ]
  },
  "verdicts": {
-  "sheet": "مختلف: الحزمة بلا حركة (365ms في المحاكاة)",
+  "sheet": "مطابق",
   "sidepanel": "مطابق (ساكنان)",
   "toast": "مختلف: الحزمة بلا حركة (200ms في المحاكاة)",
-  "ContextBar": "مختلف: الحزمة بلا حركة (167ms في المحاكاة)"
+  "ContextBar": "مختلف: الحزمة بلا حركة (150ms في المحاكاة)"
  }
 }

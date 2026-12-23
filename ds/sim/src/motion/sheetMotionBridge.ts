@@ -3,8 +3,9 @@
  * تعيش في التطبيق حتى يقرر المالك نقلها إلى Sheet نفسه في ds/src. كلها
  * على المستند لأن أوراق المكتبة تُركَّب عبر portal إلى body:
  *
- * 1. ح05 التركيز بعد الحركة: `animationend` لدخول اللوحة (ds-sheet-in أو
- *    النسخة المخفّضة ds-sheet-in-reduced) → التركيز على عنوان الورقة —
+ * 1. ح05 التركيز بعد الحركة: `animationend` لدخول اللوحة (mds-sheet-in أو
+ *    النسخة المخفّضة mds-sheet-in-reduced — اسما المكتبة منذ نقل حركة
+ *    الورقة إلى Sheet.css) → التركيز على عنوان الورقة —
  *    قبول ح05 ق2: بعد انتهاء الحركة لا قبلها.
  * 2. ح06 إشارة onClosed — **انتقلت إلى المكتبة** (bfb3b71a: خاصية
  *    onClosed على Sheet نفسها بضمان «لا ورقة يتيمة» داخليًا: settle على
@@ -30,7 +31,7 @@ import { releaseDuration } from '@micro/ds'; // قاعدة الإفلات: مك�
 import { MOTION } from './tokens';
 
 /** أسماء حركات الدخول التي تعدها motion.css (الملفقة والمخفّضة). */
-const ENTRY_ANIMATIONS = new Set(['ds-sheet-in', 'ds-sheet-in-reduced']);
+const ENTRY_ANIMATIONS = new Set(['mds-sheet-in', 'mds-sheet-in-reduced']);
 
 /** قراءة إزاحة السحب الحالية من inline transform (السحب يكتبه المكوّن). */
 function inlineDragY(panel: HTMLElement): number {

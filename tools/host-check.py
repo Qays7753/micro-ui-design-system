@@ -151,10 +151,19 @@ def ensure_host_build():
     if newer_than_any(DS / "src", tgz, ("*.ts", "*.tsx", "*.css")):
         log("npm pack للحزمة…")
         sh(["npm", "pack", "--pack-destination", "."], DS)
-    installed = HOST / "node_modules" / "@micro" / "ds"
-    if not installed.is_dir() or installed.stat().st_mtime < tgz.stat().st_mtime:
-        log("npm install في host-check…")
+    # npm يفضّل النسخة المخبّأة عند تغيّر المحتوى مع ثبات الإصدار
+    # (integrity القفل القديم مفتاح الخبئة) — إزالة الحزمة والقفل قبل
+    # التركيب تضمن أن التطبيق الفارغ يستهلك آخر tgz فعلاً.
+    marker = HOST / "node_modules" / "@micro" / "ds" / ".hc-installed"
+    tgz_hash = __import__("hashlib").sha256(tgz.read_bytes()).hexdigest()[:16] if tgz.is_file() else ""
+    fresh = marker.is_file() and marker.read_text(encoding="utf-8").strip() == tgz_hash
+    if not fresh:
+        log("npm install في host-check (بعد إزالة الحزمة والقفل)…")
+        sh(["rm", "-rf", "node_modules/@micro", "package-lock.json"], HOST)
         sh(["npm", "install"], HOST)
+        if tgz_hash:
+            marker.parent.mkdir(parents=True, exist_ok=True)
+            marker.write_text(tgz_hash, encoding="utf-8")
     dist = HOST / "dist" / "index.html"
     if newer_than_any(HOST / "src", dist, ("*.ts", "*.tsx", "*.css", "*.html")):
         log("بناء host-check…")
