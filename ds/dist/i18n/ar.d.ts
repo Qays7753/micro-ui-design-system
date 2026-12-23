@@ -6214,6 +6214,10 @@ export declare const ar: {
         readonly kind: "title";
         readonly text: "رقاقة سياق السؤال";
     };
+    'lab.h.askContextChipCaption': {
+        readonly kind: "title";
+        readonly text: "سطران: المشروع والتعليق";
+    };
     'lab.h.askUserMessage': {
         readonly kind: "title";
         readonly text: "رسالة المستخدم";

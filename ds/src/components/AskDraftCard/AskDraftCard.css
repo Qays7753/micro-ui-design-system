@@ -56,9 +56,11 @@
   color: var(--mds-color-text-primary);
 }
 
-/* The ONE prominent value (§5.1): the amount through Money (size lg),
-   or the text in title-section up to two lines. §5.7: a value changed
-   after an edit flashes (motion.value.flash) on the value ALONE. */
+/* The ONE prominent value (§5.1): the amount through Money (size lg —
+   the hero 40 of §5.1 awaits Money's own cascade fix, DIAGNOSIS item
+   193; the switch is one line in the tsx), or the text in
+   title-section up to two lines. §5.7: a value changed after an edit
+   flashes (motion.value.flash) on the value ALONE. */
 .mds-ask-draft-value--text {
   max-inline-size: 100%;
   display: -webkit-box;

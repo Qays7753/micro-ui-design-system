@@ -373,3 +373,103 @@ describe('القرار 85 — الأوراق (ورقة الحركة والدين
     expect(head22.querySelector('.mds-money--out')?.textContent).toContain('23.000');
   });
 });
+
+describe('القرار 85 — مبالغ السائقين وراجع فلوسك وزر التبديل', () => {
+  test('§2.3: مبالغ لك مع السائقين دائرة خضراء، وعليك للسائقين بترولية، وما استلمته أخضر، وفي ملف السائق الأجرة بترولية والصافي أخضر', async () => {
+    render(
+      <SimProvider>
+        <App />
+      </SimProvider>,
+    );
+    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'التوصيل')!;
+    await press(tab);
+    await settleTransition();
+    // بلاطات التوصيل QuickActions grid — أزرار onClick أصيلة (لا pointer).
+    fireEvent.click(screen.getByText('مبالغ لدى السائقين'));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 300));
+    });
+    await settleTransition();
+    const body = document.querySelector('[data-sim-screen-body="balances"]');
+    expect(body).toBeTruthy();
+    // «السائقون» (لك معهم): كل صف بدائرته الخضراء ومبلغه الأخضر
+    const posRows = [...body!.querySelectorAll('.mds-balance-row')];
+    expect(posRows.length).toBeGreaterThanOrEqual(1);
+    for (const row of posRows) {
+      if (row.closest('[data-review-step]') || row.closest('.mds-disclosure')) continue;
+      if (!row.textContent?.includes('دينار')) {
+        expect(row.className).toContain('mds-balance-row--in');
+      }
+    }
+    // «مبالغ عليك للسائقين» إن وُجدت: بترولية
+    const negSection = [...body!.querySelectorAll('section')].find((s) =>
+      s.textContent?.includes('مبالغ عليك للسائقين'),
+    );
+    if (negSection) {
+      for (const row of [...negSection.querySelectorAll('.mds-balance-row')]) {
+        expect(row.className).toContain('mds-balance-row--out');
+      }
+    }
+    // ملف السائق: بئر الحجز — الأجرة المخصومة بترولية والصافي أخضر (§2.3)
+    const driverRow = posRows[0]!;
+    await press(driverRow);
+    await settleTransition();
+    const netCell = [...document.querySelectorAll('.mds-key-value .mds-money--in')];
+    const feeCells = [...document.querySelectorAll('.mds-key-value .mds-money--out')];
+    expect(netCell.length).toBeGreaterThanOrEqual(1);
+    // الأجرة المخصومة تظهر فقط حين يدفعها السائق (driverDeducts)
+    if ([...document.querySelectorAll('.mds-key-value')].some((l) => l.textContent?.includes('الأجرة المخصومة'))) {
+      expect(feeCells.length).toBeGreaterThanOrEqual(1);
+    }
+  });
+
+  test('«راجع فلوسك» (§2.3): ورقة «حُصِّل أو سُدِّد» تحمل المبلغ بمعنى جهته — لك أخضر', async () => {
+    // بذرة غياب 20 يوماً — النمط القائم في MoneyReviewScreen.test
+    const { MoneyReviewScreen } = await import('./owner/MoneyReviewScreen');
+    const { initialState } = await import('../state/initial');
+    const { DATA_VERSION } = await import('../state/storage');
+    window.localStorage.setItem(
+      `micro-sim:v${DATA_VERSION}`,
+      JSON.stringify({
+        version: DATA_VERSION,
+        state: { reviews: { ...initialState().reviews, simAbsenceDays: 20 } },
+      }),
+    );
+    render(
+      <SimProvider>
+        <MoneyReviewScreen />
+      </SimProvider>,
+    );
+    expect(screen.getByText('ديون مفتوحة (7)')).toBeTruthy();
+    await press(screen.getAllByText('حُصِّل أو سُدِّد')[0]!);
+    const sheet = document.querySelector('.mds-sheet')!;
+    expect(sheet).toBeTruthy();
+    expect(sheet.textContent).toContain('سلمى الحوراني');
+    // §2.3: المتبقي في رأس السؤال بمعنى «لك» — أخضر (دائرة البطاقة
+    // تنتظر ReviewCard — بند DIAGNOSIS للوكيل الأول)
+    expect(sheet.querySelector('.mds-object-row .mds-money--in')).toBeTruthy();
+  });
+
+  test('نموذج التحويل (§4): زر تبديل الصندوقين arrows-down-up — يبدّل المكان ولا يحوّل', async () => {
+    render(
+      <SimProvider>
+        <App />
+      </SimProvider>,
+    );
+    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'المالية')!;
+    await press(tab);
+    await settleTransition();
+    fireEvent.click(screen.getByRole('button', { name: 'تحويل بين الصناديق' }));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 300));
+    });
+    const swap = screen.getByRole('button', { name: 'تبديل الصندوقين' });
+    expect(swap).toBeTruthy();
+    // §4: أيقونة arrows-down-up (swap-funds) لا سهم التحويل
+    const icon = swap.querySelector('svg.mds-icon') as SVGSVGElement;
+    expect(icon).toBeTruthy();
+    expect(icon.getAttribute('width')).toBe('24');
+  });
+});

@@ -57,6 +57,7 @@ import './AskPanel.css';
 
 export function AskPanel({
   label,
+  caption,
   value,
   state = 'idle',
   busy = false,
@@ -455,7 +456,10 @@ export function AskPanel({
                   <AskSymbolIcon size={28} />
                 </span>
               ) : null}
-            <AskContextChip label={label} />
+            {/* §2.1 (decision 84's option): a non-empty caption rides the
+                chip's TWO-LINE header — the app owns whether the header
+                carries the second line at all. */}
+            <AskContextChip label={label} caption={caption} />
           </div>
           <div className="mds-ask-panel-header-trail">
             {onHistory ? (
