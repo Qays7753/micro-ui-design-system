@@ -475,6 +475,48 @@ export const arDomains = {
   // زر keyboard والمبلغ فارغ: «يرجع إلى الكتابة العادية، لمن يريد «مش
   // متذكر»» — الوضع ملك التطبيق فيبلّغه onModeChange.
   'ask.backToWriting': { kind: 'button', text: 'رجوع إلى الكتابة' },
+  // AskDraftCard (MICRO-ASK-CHAT-1.0 §5، القرار 84): الشارات كلمتان
+  // (خطة 8-و) والأزرار ثلاث والأزرار ذات العدد بنمط {count}.
+  // AskReplies (MICRO-ASK-CHAT-1.0 §4.1، القرار 84): اسم المجموعة للقارئ.
+  'askReplies.group': { kind: 'screen-reader', text: 'اختر جوابك' },
+  'lab.h.askReplies': { kind: 'title', text: 'أزرار جواب مايكرو' },
+  'askDraft.badgeUnsaved': { kind: 'badge', text: 'لم يُحفظ' },
+  'askDraft.badgeSaved': { kind: 'badge', text: 'خُفظ' },
+  'askDraft.badgeMissing': { kind: 'badge', text: 'ناقص' },
+  'askDraft.badgeEditing': { kind: 'badge', text: 'تعديل' },
+  'askDraft.badgeUnknown': { kind: 'badge', text: 'لم نتأكد' },
+  'askDraft.badgeNotDone': { kind: 'badge', text: 'لم يُنفَّذ' },
+  'askDraft.confirm': { kind: 'button', text: 'تأكيد' },
+  'askDraft.confirmAll': { kind: 'button', text: 'تأكيد الكل ({count})' },
+  'askDraft.completeMissing': { kind: 'button', text: 'أكمل الناقص' },
+  'askDraft.done': { kind: 'button', text: 'تم' },
+  'askDraft.saving': { kind: 'button', text: 'يحفظ…' },
+  'askDraft.retryRest': { kind: 'button', text: 'أعد محاولة الباقي' },
+  'askDraft.verify': { kind: 'button', text: 'تحقّق' },
+  'askDraft.prepare': { kind: 'button', text: 'جهّزها' },
+  'askDraft.open': { kind: 'button', text: 'افتحها' },
+  'askDraft.undo': { kind: 'button', text: 'تراجع' },
+  'askDraft.edit': { kind: 'button', text: 'تعديل' },
+  'askDraft.cancel': { kind: 'button', text: 'إلغاء' },
+  'askDraft.back': { kind: 'button', text: 'لا، ارجع' },
+  'askDraft.undoEdit': { kind: 'button', text: 'تراجع عن التعديل' },
+  'askDraft.choose': { kind: 'button', text: 'اختر' },
+  'askDraft.allDetails': { kind: 'button', text: 'كل التفاصيل ({count})' },
+  'askDraft.allThings': { kind: 'button', text: 'كل الأشياء ({count})' },
+  // §5.2: الكلمة مع اللون دائماً — «تأكّد منه» تحت قيمة غير مؤكدة.
+  'askDraft.confirmIt': { kind: 'help', text: 'تأكّد منه' },
+  // §5.5: سطر التحذير للفعل الذي لا تراجع عنه (القرار 6).
+  'askDraft.warningIrreversible': { kind: 'help', text: 'لا يمكن التراجع بعد التنفيذ.' },
+  // §5.3: «نتيجة غير معروفة» — لا تُعرض «لم يُحفظ» قبل التحقق أبداً.
+  'askDraft.unknownLine': { kind: 'help', text: 'انقطع الاتصال. نتحقق هل حُفظت.' },
+  'askDraft.offlineLine': { kind: 'help', text: 'لا يوجد اتصال. البطاقة تنتظرك، وتؤكّدها حين يرجع.' },
+  'askDraft.failedLine': { kind: 'error', text: 'لم يكتمل الحفظ. لم يتغير شيء في أرقامك.' },
+  // §5.4: أسطر الإيصال الخمسة (note من التطبيق يغطيها عند الحاجة).
+  'askDraft.receiptSaved': { kind: 'help', text: 'حُفظ' },
+  'askDraft.receiptCancelled': { kind: 'help', text: 'أُلغي. لم يُحفظ شيء' },
+  'askDraft.receiptUndone': { kind: 'help', text: 'تراجعت عنه' },
+  'askDraft.receiptHeld': { kind: 'help', text: 'لم يُحفظ. ينتظر تأكيدك' },
+  'askDraft.receiptExpired': { kind: 'help', text: 'لم يُؤكَّد في وقته' },
   'ask.stopAnswer': { kind: 'button', text: 'أوقف الإجابة' },
   'ask.stateBusy': { kind: 'badge', text: 'مايكرو يعمل' },
   'ask.stateScreen': { kind: 'badge', text: 'الشاشة الكاملة' },
