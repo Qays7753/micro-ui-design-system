@@ -5,9 +5,24 @@
 
 /* The Surface with the surface-edge border (on the panel's white
    background): the metric then 8 then the source link. */
+/* MICRO-ASK-CHAT-1.0 §2.3 (0.20.0): «خط شعري فوقه وتحته، بلا بطاقة» —
+   hairlines above and below (line-table), padding-block space.12; the
+   number and «كيف حُسبت؟» share ONE row (the link at the END side),
+   the context caption stays under. */
 .mds-ask-computed {
   display: flex;
   flex-direction: column;
+  gap: var(--mds-space-8);
+  border-block: var(--mds-border-hairline) solid var(--mds-color-line-table);
+  padding-block: var(--mds-space-12);
+}
+
+/* §2.3: the number at the start, the source link at the end — one
+   reading row between the hairlines. */
+.mds-ask-computed-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
   gap: var(--mds-space-8);
 }
 
@@ -40,11 +55,11 @@
 }
 
 /* 79 (§6، ف21): «كيف حُسبت؟» زر نصي بلون brand-text بلا خط تحته —
-   العنصر كله يُضغط. لمس 48 بحشوة سفلية مع هامش معاكس فلا يزحف
-   السطر (م3 نفسها). */
+   العنصر كله يُضغط. §2.3: على سطر الرقم نفسه في النهاية — لمس 48
+   بحشوة سفلية مع هامش معاكس فلا يزحف السطر (م3 نفسها). */
 .mds-ask-computed-link {
   display: inline-grid;
-  justify-self: start;
+  justify-self: end;
   border: none;
   background: transparent;
   padding-block: var(--mds-space-12);
