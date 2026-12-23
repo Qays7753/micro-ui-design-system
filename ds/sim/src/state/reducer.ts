@@ -91,6 +91,57 @@ function applyOpEffect(
  *  والمستحق/الالتزام السابق)، والدفعات على الخطوط القائمة من الأقدم،
  *  والوصل المعلّق ح26 على كل ما لامسه الحفظ. النتيجة فاشلة (تحقق
  *  الشاشة حيًّا قبل الحفظ) = لا تغيير. */
+/** conf93 ج1 — الفعل الواحد: بعد إنشاء حركات النموذج، إن كان
+ *  الحفظ من «دفعت» (action.occurrence) تُغلق الدفعة المرجعة
+ *  بمعرّف حركة الدفع المناسبة في المعاملة نفسها. منع التكرار
+ *  من حالة الدفعة نفسها: مدفوعة لا تُدفع ثانية (الحارس). */
+/** conf93 ج1 — الحارس: هل الدفعة مدفوعة أصلًا في الحالة؟
+ *  (المخزنة، أو المولدة حية من الجدول). منع التكرار من الحالة
+ *  نفسها لا من مفتاح جلسة. */
+function isOccurrencePaid(
+  state: SimState,
+  occurrence: { scheduleId: string; dueOn: string },
+): boolean {
+  const stored = state.paymentOccurrences.find(
+    (o) => o.scheduleId === occurrence.scheduleId && o.dueOn === occurrence.dueOn,
+  );
+  return stored?.state === 'paid';
+}
+
+function withClosedOccurrence(
+  state: SimState,
+  occurrence: { scheduleId: string; dueOn: string } | undefined,
+  movementIds: string[],
+  /** المصروف: أول حركة expense هي دفع الدفعة. السداد: حركة pay
+   *  الوحيدة. undefined = لا حركة دفع (آجل) — لا إغلاق. */
+  payMovementId: string | undefined,
+): SimState {
+  if (!occurrence || !payMovementId) return state;
+  const sched = state.paymentSchedules.find((x) => x.id === occurrence.scheduleId);
+  const existing = state.paymentOccurrences.find(
+    (o) => o.scheduleId === occurrence.scheduleId && o.dueOn === occurrence.dueOn,
+  );
+  // الحارس: دفعة مدفوعة لا تُدفع ثانية (منع التكرار من الحالة).
+  if (existing?.state === 'paid') return state;
+  void movementIds;
+  const rec: import('./paymentSchedule').PaymentOccurrence = existing
+    ? { ...existing, state: 'paid', linkedMovementId: payMovementId }
+    : {
+        id: `${occurrence.scheduleId}:${occurrence.dueOn}`,
+        scheduleId: occurrence.scheduleId,
+        dueOn: occurrence.dueOn,
+        amount: sched?.amount ?? 0,
+        state: 'paid',
+        linkedMovementId: payMovementId,
+      };
+  return {
+    ...state,
+    paymentOccurrences: existing
+      ? state.paymentOccurrences.map((o) => (o.id === rec.id ? rec : o))
+      : [...state.paymentOccurrences, rec],
+  };
+}
+
 function applyOwnerResult(
   state: SimState,
   res: {
@@ -304,11 +355,41 @@ export function reducer(state: SimState, action: SimAction): SimState {
       return { ...state, reviews: { ...state.reviews, simAbsenceDays: Math.max(0, Math.round(action.days)) } };
 
     case 'form/collectPay': {
+      /* conf93 ج1-2: الحارس قبل إنشاء العملية (مدفوعة لا ثانية). */
+      if (action.occurrence && isOccurrencePaid(state, action.occurrence)) return state;
       const res = collectPay(action.input as CollectPayInput, state.debts, SIM_TODAY);
-      return applyOwnerResult(state, res, res.payments);
+      const applied = applyOwnerResult(state, res, res.payments);
+      if (!action.occurrence) return applied;
+      // conf93 ج1-4: سداد دفعة دين — حركة السداد الجديدة
+      // الأخيرة هي دفع الدفعة (في المعاملة نفسها). الدفعة على
+      // خط الدين نفسه عبر lockedDebtId في collectPay؛ والجزئي
+      // يترك باقي الخط مفتوحًا بتاريخه.
+      const added = applied.movements.slice(state.movements.length);
+      const payMv = added[added.length - 1];
+      if (!payMv) return applied;
+      return withClosedOccurrence(applied, action.occurrence, [], payMv.id);
     }
-    case 'form/expense':
-      return applyOwnerResult(state, expense(action.input as ExpenseInput, SIM_TODAY));
+    case 'form/expense': {
+      /* conf93 ج1-2: منع التكرار من حالة الدفعة نفسها — دفعة
+       * مدفوعة لا تُدفع ثانية. الحارس قبل إنشاء العملية. */
+      if (action.occurrence && isOccurrencePaid(state, action.occurrence)) return state;
+      const res = expense(action.input as ExpenseInput, SIM_TODAY);
+      const applied = applyOwnerResult(state, res);
+      if (!action.occurrence) return applied;
+      // conf93 ج1-5: «آجل» ليس دفعًا — لا حركة خروج من صندوق
+      // (خط المورد فقط) فلا إغلاق. full: حركة expense تخصم
+      // الصندوق فتغلق الدفعة بمعرّفها. partial: كذلك — المدفوع
+      // الآن بمعرّف حركة pay. الحركة من الجديدة وحدها — أول
+      // حركة قديمة في الكاش لا تُعد دفع هذه الدفعة.
+      const payKind = (action.input as ExpenseInput).payKind;
+      if (payKind === 'credit') return applied;
+      const added = applied.movements.slice(state.movements.length);
+      const payMv =
+        payKind === 'partial'
+          ? added.find((m) => m.op === 'pay')
+          : added.find((m) => m.op === 'expense');
+      return withClosedOccurrence(applied, action.occurrence, [], payMv?.id);
+    }
     case 'form/ownerMoney':
       return applyOwnerResult(state, ownerMoney(action.input as OwnerMoneyInput, SIM_TODAY));
     case 'form/transfer':
@@ -560,50 +641,7 @@ export function reducer(state: SimState, action: SimAction): SimState {
           : [...state.paymentOccurrences, rec],
       };
     }
-    case 'payment/pay': {
-      // conf91 ج3 — PS-4: العملية وإغلاق الدفعة في معاملة واحدة،
-      // بمعرّف ينتجه reducer (لا الواجهة)، ومفتاح dedupeKey يجعل
-      // الحفظ مرتين عملية واحدة (L4). مصروف الموعد أو سداد الدين.
-      if (action.input.amount <= 0) return state;
-      if (action.dedupeKey && state.ui.lastPayDedupe === action.dedupeKey) return state;
-      const sched = state.paymentSchedules.find((x) => x.id === action.input.scheduleId);
-      const existing = state.paymentOccurrences.find(
-        (o) => o.scheduleId === action.input.scheduleId && o.dueOn === action.input.dueOn,
-      );
-      const m: import('../data/types').Movement = {
-        id: nextMovementId(state.movements),
-        date: SIM_TODAY,
-        time: nowTime(),
-        type: 'out',
-        op: action.input.op,
-        ...(action.input.op === 'expense'
-          ? { category: (action.input.category ?? 'other') as import('../data/types').ExpenseCategory }
-          : {}),
-        fund: action.input.fund,
-        amount: action.input.amount,
-        party: action.input.party,
-        note: action.input.note ?? `دفعت · ${sched?.name ?? ''} (${action.input.dueOn})`,
-        saved: true,
-      };
-      const rec: import('./paymentSchedule').PaymentOccurrence = existing
-        ? { ...existing, state: 'paid', linkedMovementId: m.id }
-        : {
-            id: `${action.input.scheduleId}:${action.input.dueOn}`,
-            scheduleId: action.input.scheduleId,
-            dueOn: action.input.dueOn,
-            amount: action.input.amount,
-            state: 'paid',
-            linkedMovementId: m.id,
-          };
-      return {
-        ...state,
-        movements: [...state.movements, m],
-        paymentOccurrences: existing
-          ? state.paymentOccurrences.map((o) => (o.id === rec.id ? rec : o))
-          : [...state.paymentOccurrences, rec],
-        ui: { ...state.ui, lastPayDedupe: action.dedupeKey ?? null },
-      };
-    }
+
     case 'movement/delete': {
       // conf92 ج1-6 — PS-7 وحدوده: حذف العملية يعيد الدفعة
       // المرتبطة open والرصيد يعود. حركات الطلب (تسليم وقبض
