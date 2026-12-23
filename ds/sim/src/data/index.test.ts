@@ -170,12 +170,12 @@ describe('SA2 · §5.2.3 reference values', () => {
     expect(m.out).toBe(FILS.monthOut);
     expect(m.outCount).toBe(FILS.monthOutCount);
   });
-  it('top payer: رنا العبادي 630 د from ح1 ح7 ح10 ح16', () => {
+  it('top payer: رنا العبادي 1080 د from ح1 ح1ب ح7 ح10 ح16 (conf91 ج2: قبضا 1180/1186 المكتملين)', () => {
     const top = partyIncomeTotals(MOVEMENTS)[0];
     expect(top.party).toBe('رنا العبادي');
-    expect(top.total).toBe(630_000);
-    expect(top.movements).toEqual(['ح1', 'ح7', 'ح10', 'ح16']);
-    expect(partyIncomeTotals(MOVEMENTS).map((p) => p.total)).toEqual([630_000, 242_500, 180_750]);
+    expect(top.total).toBe(1_080_000);
+    expect(top.movements).toEqual(['ح1', 'ح1ب', 'ح7', 'ح10', 'ح16']);
+    expect(partyIncomeTotals(MOVEMENTS).map((p) => p.total)).toEqual([1_080_000, 327_500, 180_750]);
   });
 });
 
@@ -243,9 +243,9 @@ describe('SA2 · المدفوع والربح المتوقع للطلبات (أ9)
     const o1195 = ORDERS.find((o) => o.id === '1195')!;
     expect(orderPaid(o1195, MOVEMENTS)).toBe(40_000); // ح19 الدفعة المقدمة
     const o1186 = ORDERS.find((o) => o.id === '1186')!;
-    // ح15 «تسليم» إيراد (Q5) وح15-saleDeliveryCost مصروف — لا
-    // قبض على 1186 في البذرة: المدفوع 0 (وهو «مكتمل» بالتسليم).
-    expect(orderPaid(o1186, MOVEMENTS)).toBe(0);
+    // conf91 ج2: 1186 «مكتمل» وله قبض تاريخي كامل (ح15ب، أكتوبر)
+    // فالمدفوع = السعر (تسليم ح15 إيراد لا يُحسب قبضًا).
+    expect(orderPaid(o1186, MOVEMENTS)).toBe(85_000);
   });
   it('الربح المتوقع = السعر − التكلفة حين يعرفان', () => {
     expect(orderExpectedProfit(ORDERS.find((o) => o.id === '1175')!)).toBe(20_000);
