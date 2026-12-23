@@ -28,6 +28,7 @@ import {
   EmptyState,
   ChoiceGrid,
   DateLine,
+  Disclosure,
   EntityMark,
   FundCard,
   FundPicker,
@@ -61,7 +62,7 @@ import {
   TimePicker,
 } from '@micro/ds';
 import type { SegmentOption } from '@micro/ds';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Fragment, type ReactNode } from 'react';
 import { useSim, useSimDispatch } from '../state/store';
 import { DEBT_KIND_WORDS, FUNDS, MOVEMENT_OP_WORDS, OTHER_PARTIES, PROJECTS, SIM_TODAY, fundBalance } from '../data';
@@ -80,7 +81,6 @@ import { OrderPage } from './owner/forms/OrderPage';
 import { SaleOrderForm } from './owner/forms/SaleOrderForm';
 import { CancelSaleSheet } from './owner/forms/CancelSaleSheet';
 import { ReturnSheet } from './owner/forms/ReturnSheet';
-import { useExpandInPlace } from '../motion/expandInPlace';
 import { minutesSinceOpen } from '../clock';
 import { AskScreen } from '../ask/AskScreen';
 import { DecisionSheet, DriverDecisionSheet } from './reviewer/ReviewerSheets';
@@ -995,10 +995,11 @@ export function MovementSheet({ onDismiss, preset }: { onDismiss: () => void; pr
  *  بـTimePicker (ساعة ودقائق وص/م في ورقته). بلا سعر تُحفظ بيانات غير
  *  مكتملة (أ2: بداية الطلب «مجدول»). */
 export function NewOrderSheet({ onDismiss }: { onDismiss: () => void }) {
-  // ح39 — «إظهار المزيد»: الملاحظة الاختيارية تُطوى وتتوسع في
-  // المكان بالقصّ (الاستعمال الحقيقي للأداة في المحاكاة).
-  const expandRef = useRef<HTMLDivElement | null>(null);
-  const expand = useExpandInPlace(expandRef);
+  /* التنظيف (الجدول 1ج في TRANSFER-CLEANUP — «مفتاح إظهار المزيد/أطوِ
+   * اليدوي sim-expand__toggle يصير Disclosure»): ح39 بنصه وسهمه وحركته
+   * من المكتبة (بلا حركة ارتفاع — §1.26-5)، والمفتاح اليدوي حُذف من
+   * هنا (أداة useExpandInPlace بقيت لمختبر الحركة وحده). */
+  const [noteOpen, setNoteOpen] = useState(false);
   const dispatch = useSimDispatch();
   const state = useSim();
   // K3.3 «الضغط يفتح نموذج الطلب بتاريخ اليوم المحدد»: صف الأفعال فوق
@@ -1067,25 +1068,22 @@ export function NewOrderSheet({ onDismiss }: { onDismiss: () => void }) {
           value={form.minutes}
           onChange={(v) => setForm((f) => ({ ...f, minutes: v }))}
         />
-        <div className="sim-expand" ref={expandRef} style={expand.clipStyle} data-sim-expand={expand.expanded ? 'open' : 'closed'}>
+        {/* الجدول 1ج: Disclosure المكتبة — رأسه «إظهار المزيد/أطوِ»
+            وسهمه يدور من عندها، والمحتوى يظهر بتلاشٍها (بلا حركة
+            ارتفاع §1.26-5). */}
+        <Disclosure
+          label={noteOpen ? 'أطوِ' : 'إظهار المزيد'}
+          selected={noteOpen}
+          onChange={setNoteOpen}
+        >
           <TextArea
             label="ملاحظة"
             value={form.note}
             onChange={(note) => setForm((f) => ({ ...f, note }))}
             caption="اختياري"
             placeholder="مثال: الباب الخلفي"
-            style={expand.contentStyle}
           />
-        </div>
-        <button
-          type="button"
-          className="sim-expand__toggle"
-          data-sim-expand-toggle={expand.expanded ? 'open' : 'closed'}
-          onClick={expand.toggle}
-        >
-          <span className="sim-expand__arrow" style={expand.arrowStyle} aria-hidden="true">▾</span>
-          {expand.expanded ? 'أطوِ' : 'إظهار المزيد'}
-        </button>
+        </Disclosure>
         {blocked && blockedReason ? <p className="sim-form-help">{blockedReason}</p> : null}
         {!blocked && priceValue === null ? (
           <p className="sim-form-help">بلا سعر تُحفظ بيانات الطلب غير مكتملة، ويظهر في «يحتاجك» بخطوة أكمل السعر.</p>

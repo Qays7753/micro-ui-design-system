@@ -22,10 +22,13 @@
  *   «تأكيد» primary md at the card's full width; «تعديل» + «إلغاء» text
  *   buttons, 48, equal widths under it.
  * - §5.2: the missing row paints the whole row status-waiting-bg edge to
- *   edge with «اختر» + the arrow and blocks the confirm (the button
- *   becomes «أكمل الناقص» and opens the first missing); the uncertain
- *   row shows its value with «تأكّد منه» in status-waiting-fg under it
- *   and never blocks. The color is never alone — a word always rides it.
+ *   edge (no rounding of its own — the flat band runs into the card's
+ *   walls) with «اختر» + the arrow, and the card's BADGE reads «ناقص»
+ *   (never «لم يُحفظ» while a row is missing); it blocks the confirm
+ *   (the button becomes «أكمل الناقص» and opens the first missing); the
+ *   uncertain row shows its value with «تأكّد منه» in status-waiting-fg
+ *   under it and never blocks. The color is never alone — a word
+ *   always rides it.
  * - §5.3 states: pending («لم يُحفظ») · editing (the value becomes an
  *   AmountField, every row opens its tool, «تم» + «تراجع عن التعديل») ·
  *   sending («يحفظ…», nothing pressable, the spinner rides Button's own
@@ -203,9 +206,11 @@ export function AskDraftCard({
     onPress?.();
   };
 
-  /* §5.3/§5.6: the badge by state — the partial save carries the
-   * problem-tone «لم يُحفظ» (a word always rides the color). The unknown
-   * NEVER shows «لم يُحفظ» before the check — «لم نتأكد» alone. */
+  /* §5.3/§5.2/§5.6: the badge by state — a MISSING row carries «ناقص»
+ *   (§5.2: the word rides the waiting tone, never «لم يُحفظ» while
+ *   something is missing); the partial save carries the problem-tone
+ *   «لم يُحفظ» (a word always rides the color). The unknown NEVER shows
+ *   «لم يُحفظ» before the check — «لم نتأكد» alone. */
   const badge = (() => {
     if (partial) {
       return { tone: 'problem' as const, label: t('askDraft.badgeUnsaved') };
@@ -217,7 +222,9 @@ export function AskDraftCard({
       case 'pending':
       case 'sending':
       case 'offline':
-        return { tone: 'waiting' as const, label: t('askDraft.badgeUnsaved') };
+        return hasMissing
+          ? { tone: 'waiting' as const, label: t('askDraft.badgeMissing') }
+          : { tone: 'waiting' as const, label: t('askDraft.badgeUnsaved') };
       case 'editing':
         return { tone: 'info' as const, label: t('askDraft.badgeEditing') };
       case 'failed':
