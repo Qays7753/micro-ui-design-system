@@ -39,6 +39,7 @@ function filsOf(input: MoneyInput): number | null {
 export function PaymentProgress({
   value,
   total,
+  direction,
   state = 'idle',
   className,
   id,
@@ -127,12 +128,12 @@ export function PaymentProgress({
           <span className="mds-payment-progress-line">
             {t('payment.paid')}{' '}
             <span className="mds-payment-progress-amount">
-              <Money value={paidCapped / 1000} />
+              <Money value={paidCapped / 1000} direction={direction} />
             </span>
             {' · '}
             {t('payment.remaining')}{' '}
             <span className="mds-payment-progress-amount">
-              <Money value={remaining / 1000} />
+              <Money value={remaining / 1000} direction={direction} />
             </span>
           </span>
         </>
