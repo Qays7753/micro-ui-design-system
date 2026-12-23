@@ -273,9 +273,11 @@ function ordersItems(state: SimState): BarSearchItem[] {
   // الطلبات: العميل والمحتوى والرقم (طريقتا العرض تريان القائمة نفسها).
   return ordersOf(state).map((o) => ({
     key: `order:${o.id}`,
+    // القرار 83 (المنتج أولاً): العنوان المنتج والاسم سطر ثانوي إن وُجد.
+    // text يبقى يحصد اسم العميل — البحث يجد الطلب باسمه أيضاً.
     text: orderSearchText(o),
-    label: o.customer,
-    caption: o.content,
+    label: o.content,
+    caption: o.customer || undefined,
     open: { type: 'ui/navigate', screen: 'orders' } as SimAction,
   }));
 }

@@ -24,6 +24,12 @@
   .shifted .mds-object-row-label:last-child { margin-inline-start: 30px; }  /* الفحص 37 — نص على خطين */
   .mds-status-badge { display: inline-flex; gap: 4px; padding: 4px 8px; background: #E7F0F0; color: #0E5A5A; border-radius: 6px; font-size: 12px; }
   .sticky-head { position: sticky; top: 0; background: transparent; } /* الفحص 12 — شفاف */
+  /* البند 182 — تغطية جزئية: حاوية لاصقة شفافة نصها يرسم خارج ما
+     يغطيه ابنها المعتم (السند لا يغطي كل المرسوم) — تبقى مخالفة
+     بالقياس الفعلي: عيّنة تصيب النص بلا أرضية معتمة فوق اللاصق */
+  .sticky-partial { position: sticky; top: 0; display: flex; }
+  .sticky-partial .cover { background: #E8ECEF; width: 90px; height: 40px; flex: none; }
+  .sticky-partial .cover ~ span { margin: 0 8px; }
   .mds-button--sm { min-height: 48px; padding: 0 16px; border-radius: 12px; border: 0; }
   .mds-button--primary { background: #0E3E46; color: #fff; }
   .mds-button--secondary { background: #fff; color: #0E3E46; border: 1px solid #C9D2D6; }
@@ -207,6 +213,10 @@
     <div class="mds-search-field" role="search">بحث داخل المحتوى</div> <!-- الفحص 13 -->
 
     <div class="sticky-head">رأس ملتصق شفاف</div>                  <!-- الفحص 12 -->
+
+    <!-- البند 182 — الفحص 12 بالقياس: رأس عاري شفاف يفشل، وتغطية
+         جزئية (نص يرسم خارج ابن معتم) تفشل أيضاً -->
+    <div class="sticky-partial"><div class="cover"></div><span>نص يرسم بلا سند معتم</span></div>  <!-- الفحص 12/182 -->
 
     <!-- الفحص 4 — سطحان بفاصل 4px -->
     <div class="mds-surface" style="margin:0 16px">سطح أول</div>

@@ -173,9 +173,13 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
     fireEvent.pointerUp(screen.getByRole('radio', { name: /غداً/ }));
     type(/اسم العميل/, 'سلمى الحوراني');
     await press(screen.getByRole('button', { name: 'حفظ' }));
-    // الطلب الجديد في أجندة القائمة (مجدول — أ2).
+    // الطلب الجديد في أجندة القائمة (مجدول — أ2). القرار 83 (المنتج
+    // أولاً): السطر الأول عنوان الطلب المشتق من البنود (اشتقاق النموذج
+    // نفسه — بند 183: «1 قطعة فستان سهرة») والسطر الثاني اسم العميل
+    // ثم رقم الطلب. البحث يجده باسم العميل كما كان.
     await switchView('list');
-    expect(screen.getAllByText('سلمى الحوراني').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('1 قطعة فستان سهرة').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/سلمى الحوراني · طلب/).length).toBeGreaterThanOrEqual(1);
   });
 
   test('نموذج P-60 بلا وقت تسليم (مانج: التاريخ يكفي — لا حقل وقت)', async () => {

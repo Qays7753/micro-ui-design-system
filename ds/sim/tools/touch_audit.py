@@ -10,6 +10,7 @@ Usage: uv run python touch_audit.py [chromium|webkit] [--only ROLE]
 import glob
 import json
 import os
+import re
 import sys
 import tempfile
 import time
@@ -145,6 +146,7 @@ class Audit:
         self.page.mouse.move(x, y0 + dy, steps=3)
         self.page.mouse.up()
         time.sleep(0.25)
+
 
     def drawer_swipe(self, tile_sel, label, dx=150):
         """البند 181: إحضار بلاطة الدرج (القرار 81ب) بمسار إدخال حقيقي —
@@ -708,6 +710,9 @@ def main():
             a.tap('.mds-tab-bar button:has-text("المالية")', "تبويب المالية")
             no_op_btn = page.locator('button:has-text("سجّل حركة")').count()
             a.record("المالية", "لا زر «سجّل حركة» في الترويسة (بند 4)", f"أزرار العملية في المالية ({no_op_btn})", no_op_btn == 0)
+            # 0.18.0 — نموذج لكل عملية: «بيع» (الأول) يبقى على ورقة الحركة
+            # (P-60 للوكيل الثاني)، والثلاثة الباقية تفتح نماذجها (P-63/64/65).
+            # P-60 «بيع أو طلب» (وصل من الوكيل الثاني): نموذج ملء الشاشة
             # القرار 81ب (22/12/2026): درج الأزرار الثمانية بالترتيب الثابت —
             # بيع، تحصيل، مصروف، طلب، سداد، سحب، إيداع، تحويل — وكل زر يفتح
             # نموذجه القائم على خياره (نموذجا البيع ملء الشاشة يُغلقان
@@ -724,6 +729,10 @@ def main():
             ghost_sale = page.evaluate("Boolean(document.querySelector('[role=dialog][aria-label=\"بيع أو طلب\"]'))")
             if ghost_sale:
                 a.close_by_scrim("إغلاق نموذج البيع بالستار")
+            # P-63 «تحصيل أو سداد»: البلاطة الثانية.
+            a.tap('.mds-quick-actions-tile >> nth=1', "الزر السريع الثاني (تحصيل — المالية)")
+            s = a.wait_sheet()
+            a.record("المالية", "«تحصيل» ← نموذج P-63", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "تحصيل أو سداد")
             # P-63 «تحصيل أو سداد» مقفولاً على التحصيل: البلاطة الثانية.
             a.tap('.mds-quick-actions-tile >> nth=1', "الزر السريع الثاني (تحصيل — المالية)")
             s = a.wait_sheet()
@@ -735,6 +744,9 @@ def main():
             a.record("المالية", "«مصروف» ← نموذج P-64", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "مصروف أو شراء")
             a.close_by_scrim("إغلاق نموذج المصروف")
             # «طلب» (81ب): نموذج P-60 بوضع الطلب (تاريخ الغد) — ملء الشاشة.
+            # (خطوة «إيداع وسحب» القديمة على البلاطة الرابعة أعادها دمج
+            # ec675119 خطأً — انقسمت زرين سحب/إيداع (nth=5/6) أدناه بعد
+            # قرار 81ب — فأُزيلت كما كانت بعد 1aba1e0d.)
             a.tap('.mds-quick-actions-tile >> nth=3', "الزر السريع الرابع (طلب — المالية)")
             time.sleep(1.0)
             order_open = page.evaluate("(() => { const d = document.querySelector('[role=dialog][aria-label=\"بيع أو طلب\"]'); return Boolean(d && d.getBoundingClientRect().height > 400); })()")
@@ -778,7 +790,9 @@ def main():
             )
             a.record("المالية", "«في 3 صناديق» (البطل)", f"ينزل إلى قسم الصناديق (ظاهر: {funds_in_view}) بلا ورقة", funds_in_view and not a.sheet()["open"])
             # (القرار 81ب-4: «حوّل» حُذف من سطر «فلوسك» — نموذج التحويل
-            # فُحص من زر «تحويل» في الدرج أعلاه، فعل واحد في مكان واحد.)
+            # فُحص من زر «تحويل» في الدرج أعلاه، فعل واحد في مكان واحد.
+            # خطوة «حوّل» في سطر «فلوسك» القديمة أعادها دمج ec675119 خطأً
+            # فتعطل الجولة على عنصر محذوف — أُزيلت كما كانت بعد 1aba1e0d.)
             # مربع «لك» ينزل إلى قسم «مين عليه لك» بلا ورقة (المربع كله
             # يُضغط — ف13: القسمان من مربعيهما).
             a.tap('.mds-tile-grid .mds-tile:has(.mds-tile-header-label:text-is("لك"))', "مربع «لك» في الشبكة")
@@ -853,16 +867,18 @@ def main():
             # اليوم فصاعدًا.
             a.tap('.mds-tab-bar button:has-text("الطلبات")', "تبويب الطلبات")
             time.sleep(0.5)  # الطبقة الخارجة (المالية وبطلها) تُرفع بعد 120
-            # القرار 75(د): سطر «اليوم» مدموج في رأس قسم اليوم المختار تحت
-            # التقويم — النقطة وكلمة «اليوم» والعدد وشارة المتأخرين في
-            # الرأس، بلا سطر منفصل فوق التقويم وبلا بطاقة داكنة (القرار
-            # 3). العد في الطبقة الحية وحدها (الخارجة تُرفع بعد اللفح).
+            # القرار 75(د) على واجهة 81أ الجديدة (أ5): سطر «اليوم» مدموج
+            # في رأس قسم اليوم المختار تحت التقويم — النقطة وكلمة «اليوم»
+            # والعدد وشارة المتأخرين في الرأس (‎.sim-ordcal-hd — لا
+            # ‎.sim-ord-day-head القديم)، بلا سطر منفصل فوق التقويم وبلا
+            # بطاقة داكنة (القرار 3). العد في الطبقة الحية وحدها (الخارجة
+            # تُرفع بعد اللفح).
             live = ".sim-screen-layer:not(.sim-screen-layer--leaving) "
             a.record("الطلبات", "رأس قسم اليوم المدمج (L6)",
                      f"الرأس: نقطة + «اليوم» + العدد ({page.locator(live + '.sim-today-dot').count()}) وبلا سطر منفصل",
-                     page.locator(live + '.sim-ord-day-head[data-ds-signal-line="l6-today"]').count() == 1
+                     page.locator(live + '.sim-ordcal-hd[data-ds-signal-line="l6-today"]').count() == 1
                      and page.locator(live + ".sim-today-dot").count() == 1
-                     and page.locator(live + '.sim-ord-day-head__today:has-text("اليوم")').count() == 1
+                     and page.locator(live + '.sim-ordcal-hd__today:has-text("اليوم")').count() == 1
                      and page.locator(live + ".mds-hero-surface").count() == 0)
             # القرار 77 (19/12/2026): صف الأفعال مدمج في سطر مبدّل الشهر —
             # زر + أيقوني (aria-label بالنص الكامل) وأيقونة المنتجات وبلطة
@@ -899,10 +915,11 @@ def main():
                 a.body() == "orders" and cal_grid >= 1 and no_weekstrip == 0 and no_back == 0 and tab_cur == "page",
             )
             # §4.1: اختيار يوم من الشبكة يعرض طلباته تحته بلا تمرير تلقائي
-            # (الأحد 29/11 فيه طلب 1195).
+            # (الأحد 29/11 فيه طلب 1195) — واجهة 81أ: قائمة اليوم في
+            # ‎.sim-ordcal-list تحت التقويم (بلا ‎.sim-view-layer القديم).
             a.tap('.mds-month-grid button:has-text("29")', "يوم 29/11 من الشبكة")
             time.sleep(0.5)
-            day_rows = a.count('.sim-view-layer[data-sim-orders-view="calendar"]:not(.sim-view-layer--leaving) .sim-rows .mds-order-row')
+            day_rows = a.count('.sim-ordcal-list .mds-order-row')
             a.record("الطلبات", "يوم محدد من الشبكة", f"طلبات اليوم المحدد تحته بصف OrderRow ({day_rows})", a.body() == "orders" and day_rows >= 1)
             # قرار المالك 2026-12-08 «التقويم بلا خط ساعات»: اليوم المثبّت
             # 27/11 فيه موعد بمدة (جلسة القياس 45 دقيقة) — ومع ذلك طلباته
@@ -910,7 +927,7 @@ def main():
             # في «الطلبات» أبدًا.
             a.tap('.mds-month-grid button:has-text("27")', "اليوم المثبّت 27/11 من الشبكة")
             time.sleep(0.5)
-            today_rows = a.count('.sim-view-layer[data-sim-orders-view="calendar"]:not(.sim-view-layer--leaving) .sim-rows .mds-order-row')
+            today_rows = a.count('.sim-ordcal-list .mds-order-row')
             no_timeline = a.count('.mds-day-timeline, [data-ds-check="day-timeline"]')
             a.record(
                 "الطلبات",
@@ -918,44 +935,122 @@ def main():
                 f"طلبات 27/11 صفوف OrderRow تحته ({today_rows}) · لا DayTimeline ({no_timeline})",
                 today_rows >= 1 and no_timeline == 0,
             )
-            # القرار 73أ (العين الجديدة، 2026-12-18): السحب لأعلى على منطقة
-            # قائمة اليوم المحدد يطوي الشهر إلى صف أسبوع ثابت (أسبوع اليوم
-            # المحدد)، والسحب لأسفل يعيده — بحركة من رموز الحركة.
-            # البند 157: الالتقاط عند النهايتين عند الإفلات — القذفة
-            # تسحب فوق نصف مسار الطي (88px من 160) فتلتقط مطويًا؛ -70
-            # القديمة كانت عتبة السرعة التي ألغاها عقد التتبع.
-            # (إعادة 81أ من الوكيل الرابع — 963a2ae5 — حذفت شريط الشهر
-            # القديم كلياً من الشاشة: الطي صار من تمرير الصفحة وحده
-            # بمحرك useMonthFold والشريط صارت MonthGrid المكتبية. خطتا
-            # القذفة على الصنف المحذوف تُحَاطان بحارس وجود — تحديث فحوص
-            # شاشة الطلبات لواجهتها الجديدة مسؤولية جولة الرابع.)
-            if a.count(".sim-month-strip") > 0:
-                a.flick_y('.sim-month-strip', "قذفة لأعلى على شريط الشهر — طي الشهر (73أ)", -120)
-                collapsed_grid = a.count('.mds-month-grid--collapsed')
-                collapsed_weeks = a.count('.mds-month-grid--collapsed .mds-month-week')
-                a.record(
-                    "الطلبات",
-                    "قذفة لأعلى تطوي الشهر إلى صف أسبوع (القرار 73أ)",
-                    f"الشبكة مطوية ({collapsed_grid}) · أسبوع واحد ظاهر ({collapsed_weeks})",
-                    collapsed_grid == 1 and collapsed_weeks == 1,
-                )
-                # البند 157: الالتقاط عند النهايتين — القذفة الهابطة أيضًا فوق
-                # نصف المسار (88px من 160) فتلتقط الفتح من المطوي.
-                a.flick_y('.sim-month-strip', "قذفة لأسفل على الشريط المطوي — إعادة الشهر (73أ)", 120)
-                open_weeks = a.count('.mds-month-grid:not(.mds-month-grid--collapsed) .mds-month-week')
-                a.record(
-                    "الطلبات",
-                    "قذفة لأسفل تعيد الشهر كاملاً (القرار 73أ)",
-                    f"أسابيع الشهر ظاهرة ({open_weeks})",
-                    open_weeks == 5,
-                )
-            else:
-                a.record(
-                    "الطلبات",
-                    "شريط الشهر القديم (73أ) حُذف بإعادة 81أ",
-                    "الصنف .sim-month-strip معدوم — الطي من تمرير الصفحة بمحرك useMonthFold",
-                    True,
-                )
+            # (كتلتا قذفة شريط الشهر القديمتان — غير المحروسة والمحروسة — أعادهما دمج ec675119 فوق خطوات المقبض الجديدة؛
+            # الصنف محذوف منذ 963a2ae5 فتُحطمان الجولة — أُزيلتا كما بعد 1aba1e0d، والطيّ يُفحص بالمقبض أدناه.)
+            # القرار 73أ على واجهة 81أ الجديدة (تحديث الخطوات بأمر
+            # المنسق، 23/12/2026): شريط الشهر القديم حُذف (963a2ae5)
+            # والطيّ صار من تمرير الصفحة بمحرك useMonthFold — ومقضبه
+            # الحقيقي زر المكتبة «اطوِ إلى أسبوع» تحت الشبكة (أ1-5)
+            # يقلب الطيّ بين طرفيه. الخطوة تلمس المقبض نفسه لمساً
+            # حقيقياً (نمط probe-week-fold) وتفحص الاكتمال: data-fold-week
+            # على جذر الشبكة وصنف المطوي وسهمَي الأسبوع (ج5)، ثم فتح
+            # طلب من وضع الأسبوع، ثم الإعادة من المقبض نفسه (البند 157:
+            # الالتقاط عند النهايتين).
+            FOLD_READ = (
+                "(() => { const g = document.querySelector('.mds-month-grid');"
+                " const h = document.querySelector('.mds-month-collapse');"
+                " return { week: g ? g.hasAttribute('data-fold-week') : null,"
+                " collapsed: document.querySelectorAll('.mds-month-grid--collapsed').length,"
+                " handle: h ? h.getAttribute('aria-label') : null,"
+                " weekPrev: document.querySelectorAll('button[aria-label=\"الأسبوع السابق\"]').length,"
+                " weeks: document.querySelectorAll('.mds-month-week').length }; })()"
+            )
+            a.tap('.mds-month-collapse', "مقبض الطيّ «اطوِ إلى أسبوع» (73أ/أ1-5)")
+            fold_state = {}
+            for _ in range(14):
+                time.sleep(0.2)
+                fold_state = page.evaluate(FOLD_READ)
+                if fold_state.get("week") is True:
+                    break
+            a.record(
+                "الطلبات",
+                "مقبض الطيّ يطوي الشهر إلى أسبوع (القرار 73أ)",
+                f"data-fold-week ({fold_state.get('week')}) · المقبض «{fold_state.get('handle')}» · سهم الأسبوع ({fold_state.get('weekPrev')})",
+                fold_state.get("week") is True
+                and fold_state.get("handle") == "اعرض الشهر كاملاً" and fold_state.get("weekPrev") == 1,
+            )
+            a.shot("owner-ordcal-week")
+            # فتح طلب من وضع الأسبوع: أول صف في قائمة اليوم تحت الشريط
+            # المطوي يفتح صفحة الطلب نفسها (P-21) — الورقة رأسها اسم
+            # العميل وقيمتها تحمل رقم الطلب.
+            week_oid = page.evaluate("(() => document.querySelector('.sim-orow')?.getAttribute('data-flip-key') ?? null)()")
+            a.tap('.sim-orow >> nth=0', "أول طلب من وضع الأسبوع")
+            s = a.wait_sheet()
+            a.record(
+                "الطلبات",
+                "فتح طلب من وضع الأسبوع",
+                f"ورقة «{s['label'] if s else '—'}» تحمل «طلب {week_oid}» (عقد P-21: الرأس الاسم)",
+                bool(s) and bool(week_oid) and a.has(f"طلب {week_oid}"),
+            )
+            a.close_by_scrim("إغلاق صفحة الطلب (من وضع الأسبوع)")
+            time.sleep(0.5)
+            # إعادة الشهر: المقبض نفسه من الطرف الآخر — العودة إلى الشهر
+            # الكامل (تشرين الثاني 2026 خمسة أسابيع) والمقبض باسمه الأول.
+            a.tap('.mds-month-collapse', "مقبض الطيّ «اعرض الشهر كاملاً» — إعادة الشهر (73أ)")
+            unfold_state = {}
+            for _ in range(14):
+                time.sleep(0.2)
+                unfold_state = page.evaluate(FOLD_READ)
+                if unfold_state.get("week") is False:
+                    break
+            a.record(
+                "الطلبات",
+                "المقبض يعيد الشهر كاملاً (القرار 73أ)",
+                f"data-fold-week ({unfold_state.get('week')}) · أسابيع الشهر ({unfold_state.get('weeks')}) · المقبض «{unfold_state.get('handle')}»",
+                unfold_state.get("week") is False
+                and unfold_state.get("weeks") == 5 and unfold_state.get("handle") == "اطوِ إلى أسبوع",
+            )
+            # «⋯» في رأس صفحة الطلب (conf90 ج1-1) حتى نافذة الإلغاء
+            # ونافذة المرتجع — بلا تنفيذ: الفحص أن كل نافذة تفتح
+            # بمحتواها ثم تُغلق بلا تغيير في حالة الطلب.
+            a.tap('.sim-orow >> nth=0', "فتح طلب اليوم 27/11 (مجدول) لقائمة «⋯»")
+            s = a.wait_sheet()
+            a.tap('.mds-sheet button[aria-label="إجراءات"]', "«⋯» في رأس صفحة الطلب")
+            s2 = a.wait_sheet()
+            menu_rows = page.locator('[role=dialog][aria-label="إجراءات"] .mds-object-row').count()
+            a.record(
+                "الطلبات",
+                "«⋯» يفتح قائمة إجراءات الطلب",
+                f"ورقة «{s2['label'] if s2 else '—'}» بصفوفها ({menu_rows}) — دفعة مقدمة وإلغاء وتعديل",
+                bool(s2 and s2.get("label") == "إجراءات") and menu_rows >= 3,
+            )
+            a.tap('[role=dialog][aria-label="إجراءات"] .mds-object-row:has-text("إلغاء")', "صف «إلغاء» من القائمة")
+            time.sleep(0.8)
+            s3 = a.wait_sheet()
+            cancel_open = bool(s3 and s3.get("label") == "إلغاء الطلب") and page.locator('[role=dialog][aria-label="إلغاء الطلب"]').count() == 1
+            a.record(
+                "الطلبات",
+                "«إلغاء» يفتح نافذة إلغاء الطلب",
+                f"ورقة «{s3['label'] if s3 else '—'}» بسطرها ({a.has('سيُلغى الطلب')}) — أُغلقت بلا تنفيذ",
+                cancel_open and a.has("سيُلغى الطلب"),
+            )
+            a.close_by_scrim("إغلاق نافذة الإلغاء بلا تنفيذ")
+            time.sleep(0.7)
+            a.close_by_scrim("إغلاق صفحة الطلب بعد نافذة الإلغاء")
+            time.sleep(0.4)
+            # المرتجع من طلب مكتمل (1180 في 14/11 — دُفع كاملاً): «⋯»
+            # فصف «مرتجع» فنافذته بحقل المبلغ، ثم إغلاق بلا تنفيذ.
+            a.tap('.mds-month-grid button:has-text("14")', "يوم 14/11 من الشبكة (الطلب المكتمل 1180)")
+            time.sleep(0.5)
+            a.tap('.sim-orow >> nth=0', "طلب 1180 المكتمل")
+            s = a.wait_sheet()
+            a.tap('.mds-sheet button[aria-label="إجراءات"]', "«⋯» في رأس الطلب المكتمل")
+            s2 = a.wait_sheet()
+            a.tap('[role=dialog][aria-label="إجراءات"] .mds-object-row:has-text("مرتجع")', "صف «مرتجع» من القائمة")
+            time.sleep(0.8)
+            s3 = a.wait_sheet()
+            ret_open = bool(s3 and s3.get("label") == "مرتجع") and page.locator('[role=dialog][aria-label="مرتجع"]', has_text="المبلغ").count() == 1
+            a.record(
+                "الطلبات",
+                "«مرتجع» يفتح نافذة المرتجع",
+                f"ورقة «{s3['label'] if s3 else '—'}» بحقل المبلغ — أُغلقت بلا تنفيذ",
+                ret_open,
+            )
+            a.shot("owner-ordcal-return-sheet")
+            a.close_by_scrim("إغلاق نافذة المرتجع بلا تنفيذ")
+            time.sleep(0.7)
+            a.close_by_scrim("إغلاق صفحة الطلب المكتمل")
+            time.sleep(0.4)
             # بلاطة «اعرض كقائمة» في نهاية المبدّل: القائمة أجندة من اليوم.
             a.tap('[aria-label="اعرض كقائمة"]', "بلاطة «اعرض كقائمة»")
             time.sleep(0.5)
@@ -966,9 +1061,20 @@ def main():
                 f"الشاشة {a.body()} · أجندة من اليوم فصاعدًا ظاهرة ({agenda})",
                 a.body() == "orders" and agenda >= 1,
             )
+            # البند 181 (أُغلق وأعيد ترقيمه 183 — القرار 83 في صفحة
+            # الطلب 96ffbff8): ورقة كائن الطلب اسم وصولها «{عنوان الطلب}،
+            # طلب {N}» — الفحص: الورقة تفتح، واسمها يحمل رقم الطلب،
+            # ورقمها في قيمة الرأس (‎.sim-order-number) هو رقم الصف
+            # الملموس نفسه.
+            agenda_txt = a.first_text(".mds-agenda-list .mds-object-row") or ""
             a.tap(".mds-agenda-list .mds-object-row >> nth=0", "صف طلب من الأجندة")
             s = a.wait_sheet()
-            a.record("الطلبات", "صف طلب من الأجندة", f"ورقة الكائن «{s['label'] if s else '—'}»", s and "طلب" in (s["label"] or ""))
+            sheet_num = page.evaluate("(() => document.querySelector('.mds-sheet .sim-order-number')?.textContent ?? null)()")
+            m_oid = re.search(r"طلب (\d+)", (s or {}).get("label") or "")
+            a.record("الطلبات", "صف طلب من الأجندة",
+                     f"ورقة «{s['label'] if s else '—'}» (القرار 83: عنوان الطلب ورقمه في الاسم) ورقمها «{sheet_num}» من الصف الملموس",
+                     bool(s and s["label"]) and bool(m_oid) and bool(sheet_num)
+                     and sheet_num in agenda_txt and f"طلب {m_oid.group(1)}" in (s["label"] or ""))
             a.close_by_scrim("إغلاق ورقة الطلب")
 
             # التوصيل (المجموعة 4 — ب2/ب1 من الملحق ب على مواصفة 3.3).

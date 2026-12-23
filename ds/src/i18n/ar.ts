@@ -94,6 +94,9 @@ export const arBase = {
   'movement.in': { kind: 'badge', text: 'داخل' },
   'movement.counted': { kind: 'badge', text: '32 حركة' },
   'row.sampleTitle': { kind: 'title', text: 'سلمى الحوراني' },
+  // القرار 83 (المنتج أولاً): عنوان الطلب ما يبيعه المشروع — للعينات
+  // التي كان عنوانها اسم العميل.
+  'row.sampleProduct': { kind: 'title', text: 'فستان سهرة' },
   'sheet.sampleTitle': { kind: 'title', text: 'تفاصيل الحركة' },
   // Lab demo sheets (2.1): every pressable opens its real sample sheet
   'sheet.projectTitle': { kind: 'title', text: 'تبديل المشروع' },

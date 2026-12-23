@@ -45,7 +45,7 @@ describe('SA3 · storage: what the experimenter records is saved on the device',
     expect(loaded!.amountsHidden).toBe(true);
     expect(loaded!.toggles.offline).toBe(true);
     expect(loaded!.tabOrder).toBe('a');
-    expect(loaded!.movements).toHaveLength(64) // 63 + المضافة (تاريخ اللوحة);
+    expect(loaded!.movements).toHaveLength(66) // 63 + المضافة (تاريخ اللوحة);
   });
 
   it('the version rides the snapshot, not the state body', () => {

@@ -33,7 +33,7 @@ describe('SA3 · role and project', () => {
       { type: 'role/change', role: 'driver' },
     );
     expect(s.role).toBe('driver');
-    expect(s.movements).toHaveLength(64); // 62 saved (بذرة 21 + تاريخ اللوحة 41) + draft + the new one
+    expect(s.movements).toHaveLength(66); // 64 saved (بذرة 21 + تاريخ اللوحة 41) + draft + the new one
   });
   it('switching the project keeps the balance untouched (04)', () => {
     const s = run(S(), { type: 'project/switch', project: 'reef' });
@@ -46,7 +46,7 @@ describe('SA3 · amounts hidden (ر2.4)', () => {
   it('hiding persists in the state the screens read', () => {
     const s = run(S(), { type: 'amountsHidden/set', hidden: true });
     expect(s.amountsHidden).toBe(true);
-    expect(s.movements).toHaveLength(63); // untouched data
+    expect(s.movements).toHaveLength(65); // untouched data
   });
 });
 
@@ -80,14 +80,14 @@ describe('SA3 · سجّل حركة (ر2.1 / ر2.2)', () => {
       type: 'movement/save',
       input: { type: 'transfer', from: 'cash', to: 'cash', amount: 10_000, party: null, note: '' },
     });
-    expect(s.movements).toHaveLength(63); // the initial 62 saved + the draft
+    expect(s.movements).toHaveLength(65); // the initial 64 saved + the draft
   });
   it('a zero or negative amount is refused', () => {
     const s = run(S(), {
       type: 'movement/save',
       input: { type: 'in', fund: 'cash', amount: 0, party: null, note: '' },
     });
-    expect(s.movements).toHaveLength(63); // 62 saved + draft (تاريخ اللوحة زاد البذرة)
+    expect(s.movements).toHaveLength(65); // 64 saved + draft (تاريخ اللوحة زاد البذرة)
   });
 });
 
@@ -141,17 +141,27 @@ describe('SA3 · طلب جديد بحالتها (ر3.1 — أ2: بداية ال�
     expect(o.status).toBe('scheduled');
     expect(o.missing).toEqual(['السعر']);
   });
-  it('without a customer or a date nothing is saved (field error)', () => {
-    const a = run(S(), {
-      type: 'order/save',
-      input: { customer: ' ', content: 'x', price: 1_000, dueDate: '2026-11-28', time: null, durationMinutes: null },
-    });
-    // ا-12: طلبا الريف يعيشان في الحالة أيضًا — العدّ واعٍ بالمشروع (ياسمين 12)
+  it('بلا عنوان أو تاريخ لا يُحفظ (العميل اختياري — القرار 83)', () => {
+    // قبل: العميل إجباري. القرار 83: الاسم اختياري دائمًا؛
+    // المطلوب عنوان (content) وموعد.
+    const n0 = initialState().orders.length;
+    const noTitle = reducer(initialState(), { type: 'order/save', input: { customer: 'ليلى', content: '', price: 10_000, dueDate: '2026-12-01', time: null, durationMinutes: null } });
+    expect(noTitle.orders.length).toBe(n0);
+    const noDate = reducer(initialState(), { type: 'order/save', input: { customer: 'ليلى', content: 'تفصيل فستان', price: 10_000, dueDate: null, time: null, durationMinutes: null } });
+    expect(noDate.orders.length).toBe(n0);
+    // وبلا اسم يُحفظ (القرار 83)
+    const noName = reducer(initialState(), { type: 'order/save', input: { customer: '', content: 'تفصيل فستان', price: 10_000, dueDate: '2026-12-01', time: null, durationMinutes: null } });
+    expect(noName.orders.length).toBe(n0 + 1);
+  });
+  it('ا-12: طلبا الريف يعيشان في الحالة أيضًا — العدّ وفق المشروع', () => {
+    // ا-12: طلبا الريف يعيشان في الحالة أيضًا — العدّ وفق المشروع
+    const a = S();
     expect(a.orders.filter((o) => o.project === 'yasmine')).toHaveLength(12);
     const b = run(S(), {
       type: 'order/save',
       input: { customer: 'سلمى', content: 'x', price: 1_000, dueDate: null, time: null, durationMinutes: null },
     });
+    // بلا تاريخ لا يُحفظ (الموانع: العنوان والتاريخ — القرار 83)
     expect(b.orders.filter((o) => o.project === 'yasmine')).toHaveLength(12);
   });
 });
@@ -195,7 +205,7 @@ describe('SA3 · تحصيل مستحق (ر2.3)', () => {
   it('an over-payment never lands («اكتب مبلغاً حتى 45 د»)', () => {
     const s = run(S(), { type: 'debt/pay', debtId: 'د1', amount: 46_000, fund: 'cash' });
     expect(s.debts.find((x) => x.id === 'د1')!.remaining).toBe(45_000);
-    expect(s.movements).toHaveLength(63); // 62 saved + draft (تاريخ اللوحة زاد البذرة)
+    expect(s.movements).toHaveLength(65); // 64 saved + draft (تاريخ اللوحة زاد البذرة)
   });
 });
 

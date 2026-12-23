@@ -567,6 +567,9 @@ export declare const tokens: {
             readonly tick: 60000;
         };
         readonly keyboard: 280;
+        readonly ask: {
+            readonly "receipt-hold": 420;
+        };
         readonly brand: {
             readonly "offset-max": 32;
             readonly welcome: {
