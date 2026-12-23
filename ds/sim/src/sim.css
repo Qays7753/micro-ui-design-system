@@ -1255,18 +1255,6 @@ button.sim-later--tap {
   margin-block-end: var(--mds-layout-row-line-gap);
 }
 
-/* ح27 — زر «تراجع» داخل Toast: نص أبيض بلا خلفية، منطقة لمس 48. */
-.sim-toast-undo {
-  background: none;
-  border: none;
-  color: inherit;
-  font: inherit;
-  font-weight: 600;
-  padding: 0 var(--mds-layout-row-padding-inline);
-  min-height: 48px;
-  cursor: pointer;
-}
-
 /* M9 — الرسم التجريبي في المختبر (أعمدة بأصل خط الصفر) والمسار والدفع
    والانتهاء — أحجام موضعية للمختبر فقط. */
 .sim-chart__bars {
@@ -1904,32 +1892,6 @@ button.sim-later--tap {
 /* رقاقة «المفضلون» تبديلاً (التشغيل والإطفاء ليس خلية — الملحق ب):
    شكل رقاقة الفلر بمساحة لمس touch-min، والمشغّلة بلون المرساة
    كالمحدد من الرقائق (aria-pressed). */
-.sim-fav-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--mds-layout-chip-gap);
-  box-sizing: border-box;
-  min-height: var(--mds-size-touch-min);
-  padding-block: calc((var(--mds-size-touch-min) - var(--mds-size-chip)) / 2);
-  padding-inline: 14px;
-  border: 0;
-  border-radius: 999px;
-  background-color: var(--mds-color-surface);
-  box-shadow: inset 0 0 0 var(--mds-border-hairline) var(--mds-color-surface-edge);
-  font-family: var(--mds-type-label-strong-font);
-  font-size: var(--mds-type-label-strong-size);
-  line-height: var(--mds-type-label-strong-line);
-  font-weight: var(--mds-type-label-strong-weight);
-  color: var(--mds-color-text-primary);
-}
-
-.sim-fav-toggle--on {
-  color: var(--mds-color-on-anchor);
-  background-color: var(--mds-color-brand-anchor);
-  box-shadow: none;
-}
-
 /* الشبكة: عمودان على الهاتف (2.1.1) وواحد بخط 200%.
    الحد الأدنى للعمود من الرموز (--mds-size-tile-min-width = 158):
    عند 360 بهامش شاشة 16×2 يبقى 328 للمحتوى، وعمودا 158 مع فجوة

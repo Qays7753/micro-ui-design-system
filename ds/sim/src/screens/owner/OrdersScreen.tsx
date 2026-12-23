@@ -685,16 +685,18 @@ export function OrdersScreen() {
           label="حُذف من المتتبّع"
           onDismiss={toastExit.dismiss}
           trailing={
-            <button
-              type="button"
-              className="sim-toast-undo"
-              onClick={() => {
+            /* 1ج (الجزء 3، بند 1): زر التراجع من المكتبة (text/sm) —
+             * مقعد التوست يملك on-dark فالشكل كما هو. */
+            <Button
+              variant="text"
+              size="sm"
+              onPress={() => {
                 dispatch({ type: 'order/retrack', id: detrackToast });
                 setDetrackToast(null);
               }}
             >
               تراجع
-            </button>
+            </Button>
           }
           className={toastExit.closing ? 'mds-toast--closing' : undefined}
         />
