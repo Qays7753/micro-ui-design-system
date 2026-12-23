@@ -5,10 +5,16 @@
 
 /* ت7 — الارتداد (الملحق قسم 9): لا ارتداد للتطبيق كله ولا سحب للتحديث.
    التمرير في حاويٍ واحد للشاشة (النافذة — ت9 يقرأ منها) فالمنع هنا يغطي
-   html/body معًا، و`contain` الخاصة بحاوي المختبر عند 746. */
+   html/body معًا، و`contain` الخاصة بحاوي المختبر عند 746.
+   ش9 (خط 200%): لا تمرير أفقي للصفحة — أياً كان مصدر الفيض (عمود نهاية
+   عريض، أو عنصراً ركب أوسع من شاشته) فالصفحة نفسها لا تُدفَع قُطراً
+   أبداً: clip يقص ما جاوز الحافة ولا ينشئ منطقة تمرير (خلافاً لhidden
+   الذي ينشئ حاوية تمرير برمجية). المقصود عمودياً فقط: التمرير الرأسي
+   للنافذة (ت9) يعمل كما هو — المحتوى الرأسي هو الصفحة نفسها. */
 html,
 body {
   overscroll-behavior: none;
+  overflow-x: clip;
 }
 
 .sim-app {
@@ -1597,7 +1603,12 @@ button.sim-later--tap {
    4 فيجلس على 12)، والصف 56 (أ1: اللمس 48 و4 فوقه و4 تحته — الحاشيتان
    معاً؛ كانت السفلية 0 فالصف 52 والقياس الحي يكتب 52 فلا يطابق أ1 ولا
    البديل الرمزي calc(48+8)). الالتفاف بين المجموعتين فقط (المكوّن
-   يملكه). */
+   يملكه).
+   ش9 (بخط 200%): «وإن تجاوز الثابت نصف الشاشة يتمرر صف الشهر ويبقى
+   الأسبوع والعنوان» — تسمية الشهر الطويلة (تشرين الثاني 2026 بخط
+   200% تجعل مجموعة السهمين والاسم أعرض من الجهاز) فالصف نفسه يتمرر
+   أفقياً (بلا شريط ظاهر — عرف المكتبة في المساحات المتمررة) ولا
+   تتمرر الصفحة كلها قطراً. عند 100% لا فيض فلا سلوك جديد. */
 .sim-ordcal-tools {
   position: sticky;
   top: var(--sim-ordcal-bar-h);
@@ -1606,6 +1617,13 @@ button.sim-later--tap {
   margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
   padding-inline: var(--mds-space-4) var(--mds-space-12);
   padding-block: var(--mds-space-4);
+  overflow-x: auto;
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
+}
+
+.sim-ordcal-tools::-webkit-scrollbar {
+  display: none;
 }
 
 /* ب3 — التقويم لاصق تحت صف الشهر، والأرضية canvas واحدة خلف الكل
@@ -1681,10 +1699,6 @@ button.sim-later--tap {
   font-family: var(--mds-type-caption-font);
   font-size: var(--mds-type-caption-size);
   line-height: var(--mds-type-caption-line);
-  color: var(--mds-color-text-secondary);
-}
-
-.sim-ordcal-hd__sep {
   color: var(--mds-color-text-secondary);
 }
 

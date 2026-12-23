@@ -73,10 +73,16 @@
 }
 
 /* A week row: 7 equal columns — the cell width = the strip ÷ 7
-   (criterion 1). */
+   (criterion 1). The columns are minmax(0, 1fr) — the day-names row's
+   own 200% pattern: an unguarded 1fr lets a two-digit tile's
+   min-content (48 at 200%, tabular digits) GROW its track, the row
+   overflows the grid sideways and the page scrolls horizontally (ش9's
+   own «ولا تمرير أفقي»); with the equal-floor tracks the number
+   paints inside its own column's air (never clipped) and every column
+   stays over its day exactly. */
 .mds-month-week {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
 }
 
 /* The gridcell wrapper: layout only — the state classes ride the button
@@ -438,7 +444,12 @@
    between tiles), radius.sm, color.surface, no border and no shadow.
    In flow (never absolutely placed): the number's growth at 200%
    grows the cell and the tile with it (ش9 — no clipped number), and
-   the tile keeps its own floor under the root's canvas. */
+   the tile keeps its own floor under the root's canvas.
+   المطابقة مع الصورة (قياس بكسل الصورة 3 على مقياس 1.63×): النقطة
+   لا تلاصق الحافة السفلية — بينهما نحو سدس ارتفاع المربع (5.5-6 من
+   40 عند 100%): قاع حبر النقطة عند 34 من أصل 40 (كان 40 ملاصقاً).
+   الوزن: حشوة سفلية 4 + فضاء السطر الرخو 2 = 6؛ وبخط 200% تبقى
+   الحشوة 4 فلا تلاصق أبداً (كانت 0 ملصوقة). */
 .mds-month-grid--tile .mds-month-tile {
   box-sizing: border-box;
   flex: 1 1 auto;
@@ -449,9 +460,21 @@
   gap: var(--mds-space-4);
   margin: var(--mds-space-2);
   padding-block-start: var(--mds-space-4);
+  padding-block-end: var(--mds-space-4);
   border-radius: var(--mds-radius-sm);
   background-color: var(--mds-color-surface);
   font-variant-numeric: tabular-nums;
+}
+
+/* أ2 — the number's own line: the tile's 40 (cell 44 − 2×2) cannot host
+   the body's 26-line plus the dot AND the bottom's sixth, so the number
+   rides its size + 4 (20 at 100%, 36 at 200% — it scales with the font,
+   never clipping the digits): the image's own anatomy — ink-top 8.5,
+   dot's ink at 28..34, bottom 6. The 26 body line stays the standard
+   for TEXT; the tile's cell is its own layout box (ب3-7: measured, and
+   the cell keeps its 44: 4+20+4+6+4 = 38 ≤ 40). */
+.mds-month-grid--tile .mds-month-mark-number {
+  line-height: calc(var(--mds-type-body-size) + var(--mds-space-4));
 }
 
 /* أ3 state 4 — selected: the tile fills brand-anchor, the number and

@@ -90,3 +90,16 @@
 .mds-agenda-list-scroll::-webkit-scrollbar {
   display: none;
 }
+
+/* أ6 (MICRO-ORDERS-CALENDAR، المطابقة مع الصورة): وقت الصف في نهاية
+   السطر الأول — نفس صيغة ووزن صفوف التقويم (caption ثانوي 13/400):
+   كان يركب فتحة القيمة المالية (16/600) بعزل ltr يقلب «ص 10:00».
+   الأرقام معزولة داخل العنصر (IsolatedText/R3) والصاد/الميم خارجهما. */
+.mds-agenda-list-time {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  font-weight: var(--mds-type-caption-weight);
+  color: var(--mds-color-text-secondary);
+  white-space: nowrap;
+}

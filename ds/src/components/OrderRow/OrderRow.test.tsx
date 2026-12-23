@@ -468,6 +468,13 @@ describe('OrderRow market R2 §5 — صف «إعلاناتي» المجمّعة:
       /\.mds-order-row-trailing \{[^}]*flex: none[^}]*flex-direction: column[^}]*align-items: flex-end/s,
     );
     expect(css).toMatch(/\.mds-order-row-trailing \{[^}]*gap: var\(--mds-layout-row-line-gap\)/s);
+    // المطابقة مع الصورة (أ6): العمود يلتصق بأعلى الصف فأوله (الوقت)
+    // يجالس سطر العنوان — لا توسيط العمود الذي كان ينزل الوقت بين
+    // السطرين — ومع عمود النهاية لا يلتف النص تحته بل يقصر (الطلب 1192)
+    expect(css).toMatch(/\.mds-order-row-trailing \{[^}]*align-self: flex-start/s);
+    expect(css).toMatch(/\.mds-order-row-trailing \{[^}]*justify-content: flex-start/s);
+    expect(row.className).toContain('mds-order-row--trailing');
+    expect(css).toMatch(/--trailing \.mds-order-row-text \{[^}]*flex-basis: 0/s);
     // بلا الخاصية: لا عمود أصلاً — لا يتغير مضيف آخر
     const plain = render(<OrderRow label="أ" caption={['ب']} />);
     expect(plain.container.querySelector('.mds-order-row-trailing')).toBeNull();

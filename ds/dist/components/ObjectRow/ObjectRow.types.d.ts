@@ -59,6 +59,16 @@ export interface ObjectRowProps extends RowMotionProps {
      *  trailing itself stays the caller's (ACCOUNT-PANEL 1.0: «selected
      *  (Check Bold 16) بلون brand-anchor على الحالي»). */
     selected?: boolean;
+    /** The row's arrangement under width pressure (C2.2 #104 stays the
+     *  default): `wrap` — the end column keeps its content width and the
+     *  ROW wraps it below the text («تنزل النهاية تحت النص»); `share` —
+     *  the end column SHARES the first line: the text column yields
+     *  (basis 0) so the title ellipsizes and the caption wraps INSIDE the
+     *  column, and the end's first line (the time) never falls under the
+     *  text — MICRO-ORDERS-CALENDAR أ6's day rows: «السطر الأول: اسم
+     *  الزبون، وفي نهايته الوقت». Default `wrap` keeps every existing
+     *  host exactly as before. */
+    layout?: 'wrap' | 'share';
     /** Fires when the row is pressed. */
     onPress?: () => void;
     /** Disables the row (23.24(15)). */

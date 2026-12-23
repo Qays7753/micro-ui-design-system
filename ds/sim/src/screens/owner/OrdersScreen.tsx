@@ -478,7 +478,10 @@ export function OrdersScreen() {
                     <>
                       <span className="sim-today-dot" aria-hidden="true" />
                       <span className="sim-ordcal-hd__today">اليوم</span>
-                      <span className="sim-ordcal-hd__sep" aria-hidden="true">·</span>
+                      {/* المطابقة مع الصورة: «اليوم» ثم العدد بلا فاصل «•»
+                          بينهما — وحدة الإشارة هي نقطة التراكوتا قبل
+                          الكلمة وحدها (أ5)، والفاصل المحذوف كان يشوش
+                          الوحدة. */}
                       <span className="sim-ordcal-hd__count">{selectedCountText}</span>
                     </>
                   ) : (
@@ -486,7 +489,6 @@ export function OrdersScreen() {
                       <IsolatedText
                         text={`${weekdayAr(selected)} ${dateDisplay(selected)?.split('/').slice(0, 2).join('/') ?? ''}`}
                       />
-                      <span className="sim-ordcal-hd__sep" aria-hidden="true">·</span>
                       <span className="sim-ordcal-hd__count">{selectedCountText}</span>
                     </>
                   )}

@@ -59,6 +59,7 @@ export function ObjectRow({
   highlight,
   trailing,
   selected = false,
+  layout = 'wrap',
   onPress,
   landed = false,
   onLandedEnd,
@@ -90,6 +91,7 @@ export function ObjectRow({
     selected ? 'mds-object-row--current' : '',
     disabled ? 'mds-object-row--disabled' : '',
     interactive ? '' : 'mds-object-row--passive',
+    layout === 'share' ? 'mds-object-row--share' : '',
     className,
   ]
     .filter(Boolean)

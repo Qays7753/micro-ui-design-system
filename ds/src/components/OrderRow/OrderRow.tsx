@@ -194,6 +194,11 @@ export function OrderRow({
         statusAtEnd ? 'mds-order-row--status-end' : '',
         /* R2 §5: الشارة داخل سطر السعر — صفوف «إعلاناتي» المجمّعة. */
         statusInline ? 'mds-order-row--status-inline' : '',
+        /* أ6 (MICRO-ORDERS-CALENDAR): مع عمود النهاية الحر (وقت الطلب
+           في سطر العنوان والشارة تحته) يقتسم النصُّ السطرَ الأول
+           معه بدل إسقاطه تحت النص: الطلب 1192 كان وقته ينزل سطراً
+           تحت النص (سلوك C2.2 للزر — والعمود الحر ليس زراً). */
+        trailing ? 'mds-order-row--trailing' : '',
         labelLines === 2 ? 'mds-order-row--label-2' : '',
         isPressed ? 'mds-order-row--pressed' : '',
         className,

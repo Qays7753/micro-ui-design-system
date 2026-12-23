@@ -257,3 +257,25 @@
 .mds-object-row-value--hl {
   color: var(--mds-color-brand-signal-text);
 }
+
+/* أ6 (MICRO-ORDERS-CALENDAR) — layout="share": the end column SHARES the
+   first line instead of wrapping below the text (C2.2's default `wrap`
+   keeps ruling every other row). The text column's basis drops to 0 —
+   it no longer demands its max-content (a long caption used to push the
+   end column under the text: order 1192's time fell a line below), so
+   the end's first line (the row's time) stays at the TITLE line's end
+   and the text yields instead: the title ellipsizes (its own contract)
+   and the caption wraps INSIDE the column (the #13 story). The floor
+   (row-text-min-width) stays: the column never collapses under it, and
+   the end column keeps its own cap (50%) and floor (min-content). */
+.mds-object-row--share .mds-object-row-text {
+  flex-basis: 0;
+}
+
+/* أ6 نفسه لصفوف الأجندة (layout="share"): عمود النهاية يلتصق بأعلى
+   الصف فالوقت (أول سطر فيه) يجالس سطر العنوان كما في صفوف التقويم،
+   والشارة تحته تجالس سطر الوصف — التوسيط كان ينزل الوقت بين
+   السطرين خلافاً للصورة. بقية الصفوف (المالية) كما هي موسّطة. */
+.mds-object-row--share .mds-object-row-end {
+  align-self: flex-start;
+}
