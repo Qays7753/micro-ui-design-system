@@ -31,12 +31,6 @@ async function settle(ms = 200) {
     await new Promise((r) => setTimeout(r, ms));
   });
 }
-function press(el: Element) {
-  const target = el.closest('button') ?? el;
-  fireEvent.pointerDown(target, { pointerId: 1, pointerType: 'touch' });
-  fireEvent.pointerUp(target, { pointerId: 1, pointerType: 'touch' });
-  fireEvent.click(target);
-}
 
 describe('conf93 ج3 — شكل مواعيد الدفع (§3)', () => {
   test('P1: رأس فرعي بـContextBar وزر «رجوع»', async () => {

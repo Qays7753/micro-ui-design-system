@@ -128,4 +128,23 @@ describe('فحوص المنسق على لوحة المؤشرات (23/12/2026)', 
     expect(qtyWord(2, 'طقم')).toBe('طقمان');
     expect(qtyWord(3, 'طقم')).toBe('3 أطقم');
   });
+
+  test('مدخل اللوحة الباقي (24/12/2026): زر «المؤشرات» في «مبيعات اليوم» وحده — ولا صف لها في «المالية»', async () => {
+    // زر البطاقة يفتح اللوحة كما كان (المدخل الذي بقي بعد حذف الصف).
+    await openDashboardFromToday();
+    expect(document.querySelector('[data-sim-screen-body="indicators"]')).toBeTruthy();
+    // «المالية» بلا صف «لوحة المؤشرات» — حُذف بطلب المالك، وأيقونتا
+    // الصف وأنماطه حُذفت معه (لا معلومة بلا مستعمل).
+    await press(screen.getByRole('button', { name: 'رجوع إلى مشروعي الآن' }));
+    const financeTab = [...document.querySelectorAll('.mds-tab-bar button')].find(
+      (b) => b.textContent === 'المالية',
+    )!;
+    await press(financeTab);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 200));
+    });
+    expect(document.querySelector('[data-sim-screen-body="finance"]')).toBeTruthy();
+    expect(document.querySelector('.sim-finance-indicators-row')).toBeNull();
+    expect(screen.queryByText('لوحة المؤشرات')).toBeNull();
+  }, 30000);
 });
