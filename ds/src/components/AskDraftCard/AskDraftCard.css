@@ -179,12 +179,20 @@ button.mds-ask-draft-row[data-pressed] {
 }
 
 /* §5.2 — the MISSING row: the whole row status-waiting-bg from edge to
-   edge with «اختر» + the arrow; the word always rides the color. */
+   edge with «اختر» + the arrow; the word always rides the color.
+   187 (الوكيل الخامس، أمر الجزء 1 البند 2): edge to edge means the
+   CARD's edges — the row's own 100% width plus these two negative
+   margins shifts the box toward the start side (RTL: it reaches the
+   card's start edge but stops 32 short at the end edge), so the
+   missing row stretches instead (width auto — the flex row's stretch
+   PLUS the negative margins spans exactly edge to edge), and the
+   color carries NO rounding of its own (بلا استدارة، §5.2/SPEC F2):
+   the flat band runs into the card's own walls. */
 .mds-ask-draft-row--missing {
   background-color: var(--mds-color-status-waiting-bg);
   margin-inline: calc(-1 * var(--mds-space-16));
+  width: auto;
   padding-inline: var(--mds-space-16);
-  border-radius: var(--mds-radius-md);
 }
 
 .mds-ask-draft-row--missing .mds-ask-draft-row-label {
