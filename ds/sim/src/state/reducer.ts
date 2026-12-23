@@ -258,7 +258,6 @@ export function reducer(state: SimState, action: SimAction): SimState {
             party: debt.party,
             prior: false,
             amount: debt.remaining,
-            fund: 'cash',
             fund: action.fund ?? 'cash',
             date: SIM_TODAY,
             note: debt.side === 'forYou' ? 'تحصيل' : 'سداد',
@@ -713,7 +712,6 @@ export function reducer(state: SimState, action: SimAction): SimState {
         date: SIM_TODAY,
       });
       let next = applyOpEffect(state, fx, debtParty);
-      let next = applyOpEffect(state, fx, order.customer);
       if (fx.newDebt) {
         // ربط خط المتبق بالطلب (يقرأه المرتجع وورقة الطلب).
         const id = next.debts[next.debts.length - 1]!.id;

@@ -562,7 +562,8 @@ export type SimAction =
    *  المنطق النقي في ownerForms.ts والتنفيذ بأسطر قليلة في reducer.ts. ── */
   /* ── «راجع فلوسك» (الجزء 3 — القرار 81ج) ─────────────────────────── */
   | { type: 'review/answerOrder'; id: string; value: 'delivered' | 'cancelled' | 'stillOpen' }
-  | { type: 'review/answerDebt'; id: string; value: 'settled' | 'stillOpen' }
+  | { type: 'review/answerDebt'; id: string; value: 'settled' | 'stillOpen'; fund?: FundId }
+  | { type: 'review/undo'; kind: 'order' | 'debt'; id: string; snapshot: ReviewSnapshot }
   | { type: 'review/setSimAbsence'; days: number }
   | { type: 'form/collectPay'; input: CollectPayInput }
   | { type: 'form/expense'; input: ExpenseInput }

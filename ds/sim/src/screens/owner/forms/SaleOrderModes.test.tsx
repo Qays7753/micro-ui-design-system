@@ -51,7 +51,7 @@ async function makeScheduledOrder(): Promise<{ id: string; getState: () => Retur
   await act(async () => {
     d({
       type: 'order/save',
-      input: { customer: 'سلمى الحوراني', content: '', price: 45_000, dueDate: '2026-11-27', time: null, durationMinutes: null, lines: [{ product: 'طقم عرس — 7 قطع', qty: 1, unit: 'قطعة', price: 45_000 }] },
+      input: { customer: 'سلمى الحوراني', content: 'طقم عرس كامل', price: 45_000, dueDate: '2026-11-27', time: null, durationMinutes: null, lines: [{ product: 'طقم عرس — 7 قطع', qty: 1, unit: 'قطعة', price: 45_000 }] },
     });
   });
   const st = state as never as ReturnType<typeof useSim>;
@@ -75,7 +75,7 @@ describe('P-60 وضع التعديل (R-17)', () => {
     await act(async () => {
       dispatch!({
         type: 'order/save',
-        input: { customer: 'سلمى الحوراني', content: '', price: 45_000, dueDate: '2026-11-27', time: null, durationMinutes: null, lines: [{ product: 'طقم عرس — 7 قطع', qty: 1, unit: 'قطعة', price: 45_000 }] },
+        input: { customer: 'سلمى الحوراني', content: 'طقم عرس كامل', price: 45_000, dueDate: '2026-11-27', time: null, durationMinutes: null, lines: [{ product: 'طقم عرس — 7 قطع', qty: 1, unit: 'قطعة', price: 45_000 }] },
       });
     });
     const st0 = state as never as ReturnType<typeof useSim>;

@@ -1007,7 +1007,7 @@ def main():
             )
             a.tap(".mds-agenda-list .mds-object-row >> nth=0", "صف طلب من الأجندة")
             s = a.wait_sheet()
-            a.record("الطلبات", "صف طلب من الأجندة", f"ورقة الكائن «{s['label'] if s else '—'}»", s and "طلب" in (s["label"] or ""))
+            a.record("الطلبات", "صف طلب من الأجندة", f"ورقة الكائن «{s['label'] if s else '—'}»", s and bool(__import__("re").search(r"طلب \d", s["label"] or "")))
             a.close_by_scrim("إغلاق ورقة الطلب")
 
             # التوصيل (المجموعة 4 — ب2/ب1 من الملحق ب على مواصفة 3.3).
