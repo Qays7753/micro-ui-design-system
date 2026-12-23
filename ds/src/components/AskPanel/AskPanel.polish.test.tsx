@@ -114,10 +114,15 @@ describe('AskPanel polish (القرار 75 ح + ز1–ز5)', () => {
     expect(writing).toContain('position: absolute');
     expect(writing).toContain('inset-block-end: 0');
     const conversation = panelCss.match(/\.mds-ask-panel-conversation \{[^}]*\}/s)?.[0] ?? '';
-    // The resting bottom rides the measured zone size + the fade band.
+    // 187 (م22): the reading port ENDS at the zone's top — the measured
+    // zone size rides the port's block-end MARGIN (passing content clips
+    // at the zone's top where the fade completes it, so no interactive
+    // content ever lands near the composer's buttons), and the
+    // content-end padding is the resting clearance above the veil.
     expect(conversation).toContain(
-      'padding-block-end: calc(var(--mds-ask-writing-size, 0px) + var(--mds-space-16))',
+      'margin-block-end: var(--mds-ask-writing-size, 0px)',
     );
+    expect(conversation).toContain('padding-block-end: var(--mds-space-16)');
     const box = panelCss.match(/\.mds-ask-panel-box \{[^}]*\}/s)?.[0] ?? '';
     expect(box).toContain('box-shadow: var(--mds-elevation-float)');
     // The SHORT fade: a surface veil over space-16 riding the zone's top.
