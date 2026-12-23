@@ -134,3 +134,22 @@ describe('P-60 — بيع أو طلب (نموذج واحد)', () => {
     expect(screen.queryByText(/ربح متوقع/)).toBeNull();
   });
 });
+
+describe('conf94 ب3 — سطر البند ObjectRow (جدول 1ج)', () => {
+  test('L1: البند المضاف صف ObjectRow بمبلغ Money — لا عنصر خام sim-sale-line، وضغطه يفتح التعديل', async () => {
+    await open();
+    await addTextLine('معطف صوف', '25');
+    // صف ObjectRow فعلي بdata-ds-check — لا صنف sim-sale-line الخام
+    const row = document.querySelector('[data-ds-check="object-row"]');
+    expect(row).toBeTruthy();
+    expect(row!.textContent).toContain('معطف صوف');
+    expect(document.querySelectorAll('.sim-sale-line').length).toBe(0);
+    // المجموع مبلغ Money (3 خانات وفاصل آلاف) في السطر
+    expect(row!.textContent).toContain('25.000');
+    // الضغط يفتح التعديل (قبل التسليم)
+    fireEvent.pointerDown(row!, { pointerId: 1, pointerType: 'touch' });
+    fireEvent.pointerUp(row!, { pointerId: 1, pointerType: 'touch' });
+    await act(async () => { await Promise.resolve(); });
+    expect(document.body.textContent).toContain('تعديل البند');
+  });
+});

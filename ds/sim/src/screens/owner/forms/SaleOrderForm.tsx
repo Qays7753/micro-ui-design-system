@@ -20,6 +20,8 @@ import {
   DateLine,
   DateQuickChips,
   FundPicker,
+  Money,
+  ObjectRow,
   SaveState,
   SegmentedControl,
   Sheet,
@@ -398,25 +400,30 @@ function linesTitle(lines: readonly SaleLine[]): string {
           <span className="mds-amount-field-label mds-type-label">البنود</span>
         ) : null}
         {lines.length === 0 && linesEditable ? <p className="sim-form-help">أضف بنداً واحداً على الأقل.</p> : null}
-        {lines.map((l) =>
-          linesEditable ? (
-            <button
+        {lines.map((l) => {
+          /* conf94 ب3 (جدول 1ج): سطر البند القابل للتعديل
+             يصير ObjectRow — الوصف في label، والكمية والوحدة
+             والمجموع في caption عقدة بمبلغ Money (و-2 بند 8)،
+             والمجموع كذلك في value. الضغط يفتح التعديل قبل
+             التسليم، وبعده صف قراءة بلا ضغط. */
+          const lineTotal = Math.round(l.qty * l.unitPrice);
+          const row = (
+            <ObjectRow
               key={l.key}
-              type="button"
-              className="sim-sale-line"
-              aria-label={`تعديل، ${l.desc}`}
-              onClick={() => setEditingLine(l)}
-            >
-              <span className="sim-sale-line__desc">{l.desc}</span>
-              <span className="sim-sale-line__meta">{`${l.qty} ${l.unit} · ${fmt(Math.round(l.qty * l.unitPrice))} د`}</span>
-            </button>
-          ) : (
-            <div key={l.key} className="sim-sale-line sim-sale-line--locked">
-              <span className="sim-sale-line__desc">{l.desc}</span>
-              <span className="sim-sale-line__meta">{`${l.qty} ${l.unit} · ${fmt(Math.round(l.qty * l.unitPrice))} د`}</span>
-            </div>
-          ),
-        )}
+              label={l.desc}
+              caption={
+                <span>
+                  {`${l.qty} ${l.unit} · `}
+                  <Money value={fmt(lineTotal)} />
+                </span>
+              }
+              value={<Money value={fmt(lineTotal)} />}
+              leading={false}
+              onPress={linesEditable ? () => setEditingLine(l) : undefined}
+            />
+          );
+          return row;
+        })}
         {linesEditable ? (
           <Button variant="secondary" onPress={() => { setPicking(true); }}>إضافة منتج</Button>
         ) : null}
