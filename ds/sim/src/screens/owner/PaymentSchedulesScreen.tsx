@@ -93,8 +93,14 @@ export function PaymentSchedulesScreen() {
     [active, state.paymentOccurrences, debtOccs],
   );
   const open = all.filter((o) => o.state === 'open');
-  // «يبقى بعدها» (2.5): من رصيد الصناديق مجتمعة (صندوق معروف).
-  const balanceNow = FUNDS.reduce((s, f) => s + fundBalance(state.movements, f.id), 0);
+  // «يبقى بعدها» (2.5): من رصيد الصناديق مجتمعة. صندوق غير
+  // معروف الافتتاحية (toggles.unknownOpening — الكاش) يجعل
+  // الرصيد مجهولًا فتخفى «رصيدك» و«يبقى بعدها» ويبقى
+  // «عليك حتى …» وحده (L10 — 2.5 «صندوق غير معروف الرصيد»).
+  const balanceKnown = !state.toggles.unknownOpening;
+  const balanceNow = balanceKnown
+    ? FUNDS.reduce((s, f) => s + fundBalance(state.movements, f.id), 0)
+    : null;
   const remains = remainsAfterwards(balanceNow, open, SIM_TODAY);
   const owing = open
     .filter((o) => o.dueOn <= `${SIM_TODAY.slice(0, 7)}-31`)
@@ -108,22 +114,30 @@ export function PaymentSchedulesScreen() {
       {/* 3.1-2: ثلاثة أسطر في Surface — «رصيدك» و«عليك حتى آخر
           الشهر» و«يبقى بعدها». السالب «ينقصك» بنغمة waiting. */}
       <Surface>
-        <KeyValueList
-          items={[
-            { label: 'رصيدك', value: <Money value={fmt(balanceNow)} /> },
-            { label: 'عليك حتى آخر الشهر', value: <Money value={fmt(owing)} flow="out" /> },
-            {
-              label: remains !== null && remains < 0 ? 'ينقصك' : 'يبقى بعدها',
-              value:
-                remains !== null ? (
-                  <span className={remains < 0 ? 'sim-remain--negative' : undefined}>
-                    <Money value={fmt(Math.abs(remains))} />
-                  </span>
-                ) : (
-                  <span>—</span>
-                ),
-            },
-          ]}
+<KeyValueList
+          items={
+            balanceKnown
+              ? [
+                  { label: 'رصيدك', value: <Money value={fmt(balanceNow!)} /> },
+                  { label: 'عليك حتى آخر الشهر', value: <Money value={fmt(owing)} /> },
+                  {
+                    label: remains !== null && remains < 0 ? 'ينقصك' : 'يبقى بعدها',
+                    value:
+                      remains !== null ? (
+                        <span className={remains < 0 ? 'sim-remain--negative' : undefined}>
+                          <Money value={fmt(Math.abs(remains))} />
+                        </span>
+                      ) : (
+                        <span>—</span>
+                      ),
+                  },
+                ]
+              : [
+                  /* L10 (conf92): صندوق غير معروف الرصيد — سطر
+                     «عليك حتى …» وحده، لا «رصيدك» ولا «يبقى بعدها». */
+                  { label: 'عليك حتى آخر الشهر', value: <Money value={fmt(owing)} /> },
+                ]
+          }
         />
       </Surface>
 
