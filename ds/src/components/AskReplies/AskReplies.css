@@ -73,6 +73,15 @@
   background-color: var(--mds-color-surface-pressed);
 }
 
+.mds-ask-reply:disabled {
+  /* 23.2 (ds-states): the disabled pair answers in the checked channels
+     too — the surface floor + border-field dim to the disabled tokens
+     (the app disables a reply only when the answer is spent). */
+  background-color: var(--mds-color-disabled-bg);
+  border-color: var(--mds-color-disabled-bg);
+  color: var(--mds-color-disabled-fg);
+}
+
 .mds-ask-reply-label {
   color: var(--mds-color-text-primary);
 }

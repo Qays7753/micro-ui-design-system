@@ -237,6 +237,16 @@ function InsightCardGarden() {
           onNavigate={() => setOpen('nav')}
         />
       </div>
+      {/* القرار 85 §2.6 exception: the card's NUMBER is its title and may
+          carry the meaning — «ينقصك 1,069.750» red, with the prepayments
+          line under it (§2.8). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">ينقصك — استثناء الجمل (القرار 85)</span>
+        <InsightCard
+          title="صافي قيمة المشروع"
+          sentence={['إذا حصّلت ما لك ودفعت ما عليك، ينقصك ', { money: '1,069.750', direction: 'loss' }, ' د.']}
+          lines={[{ parts: ['منها ', { money: '275.750', direction: 'out' }, ' د دفعها زبائن لطلبات لم تُسلَّم'] }]}
+        />
+      </div>
       {open === 'nav' ? <div className="lab-row lab-row--full"><span className="lab-label">تنقّل</span></div> : null}
     </div>
   );

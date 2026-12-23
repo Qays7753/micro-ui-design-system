@@ -50,6 +50,19 @@ function isIconLead(leading: ReactNode): leading is ReactNode {
 import type { ObjectRowProps } from './ObjectRow.types';
 import './ObjectRow.css';
 
+const stopProp = (e: { stopPropagation(): void }) => {
+  e.stopPropagation();
+};
+
+/** conf94 ب1-1: هل عقدة الـtrailing عنصر React تفاعلي (يحمل
+ *  onPress/onClick)؟ نص وشارة StatusBadge ليسا كذلك. */
+function isReactElementWithPress(node: unknown): boolean {
+  if (node == null || typeof node !== 'object' || !('props' in node)) return false;
+  const props = (node as { props?: Record<string, unknown> }).props;
+  if (!props) return false;
+  return 'onPress' in props || 'onClick' in props;
+}
+
 export function ObjectRow({
   leading,
   tone,
@@ -74,6 +87,18 @@ export function ObjectRow({
 }: ObjectRowProps) {
   const { isPressed, pressProps } = usePress({ onPress: () => onPress?.(), disabled });
   const interactive = onPress !== undefined;
+  /* conf94 ب1-1 (تعديل صغير واحد بتفويض المنسق): صف تفاعلي
+   *  يحمل trailing تفاعليًا (زر «دفعت») لا يجوز أن يرسم زرًا
+   *  داخل زر — DOM غير صالح، ولمسة الزر تعبر إلى usePress الصف
+   *  فتفتح الشاشة ورقتين. الحل: (أ) الجذر يصير div بنفس دور
+   *  الزر (role + tabIndex) عندما يحمل trailing تفاعليًا، و(ب)
+   *  أحداث المؤشر والنقر داخل العمود الأخير تُوقف انتشارها
+   *  فتخدم الزر الداخلي وحده. */
+  const hasInteractiveTrailing =
+    trailing !== undefined && trailing !== null && typeof trailing === 'object'
+    && (Array.isArray(trailing)
+      ? trailing.some(isReactElementWithPress)
+      : isReactElementWithPress(trailing));
   // ح26 (A10): the ladder's landing light — the timer IS the onLandedEnd
   // channel (ت11): landedTotalMs = hold + fade exactly (ق1: 800/1200 ±32),
   // it fires ONCE per landing round on every engine and needs no CSS
@@ -97,17 +122,22 @@ export function ObjectRow({
     .filter(Boolean)
     .join(' ');
 
-  const Root = interactive ? 'button' : 'div';
+  /* conf94 ب1-1: زر داخل زر DOM غير صالح — الجذر عنصر نقر
+   *  (role=button + tabIndex) عندما يحمل trailing تفاعليًا. */
+  const Root = interactive && !hasInteractiveTrailing ? 'button' : 'div';
 
   return (
     <Root
       ref={ref as never}
       id={id}
       style={style}
-      type={interactive ? 'button' : undefined}
+      type={Root === 'button' ? 'button' : undefined}
       className={classes}
-      disabled={interactive ? disabled : undefined}
+      disabled={Root === 'button' ? disabled : undefined}
       {...(interactive ? pressProps : {})}
+      role={Root === 'button' ? undefined : interactive ? 'button' : undefined}
+      tabIndex={interactive && !disabled ? 0 : undefined}
+      aria-disabled={interactive && disabled ? 'true' : undefined}
       aria-current={selected ? 'true' : undefined}
       data-ds-check="object-row"
       /* القرار 75(أ): the list-row marker — Surface density="list"
@@ -155,7 +185,18 @@ export function ObjectRow({
         ) : null}
       </span>
       {value !== undefined || trailing ? (
-        <span className="mds-object-row-end">
+        <span
+          className="mds-object-row-end"
+          {...(hasInteractiveTrailing
+            ? {
+                onPointerDown: stopProp,
+                onPointerUp: stopProp,
+                onPointerMove: stopProp,
+                onPointerCancel: stopProp,
+                onClick: stopProp,
+              }
+            : {})}
+        >
           {value !== undefined ? (
             <span
               className={[

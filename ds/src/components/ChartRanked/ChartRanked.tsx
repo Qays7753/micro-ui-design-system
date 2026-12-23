@@ -58,7 +58,7 @@ export function ChartRanked({
             <span className="mds-chart-ranked-name mds-type-label">{IsolatedText({ text: d.label })}</span>
             {hidden ? null : (
               <span className="mds-chart-ranked-value mds-type-amount-row">
-                <Money value={d.value} />
+                <Money value={d.value} direction={d.direction} />
               </span>
             )}
           </span>

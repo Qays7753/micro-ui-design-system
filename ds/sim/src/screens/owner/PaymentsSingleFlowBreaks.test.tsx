@@ -321,3 +321,111 @@ describe('conf93 ج1 — فعل واحد لكل حفظ عبر الشاشة', () 
     void psMod;
   });
 });
+
+describe('conf94 ب1-1 — ورقة واحدة عند «دفعت»', () => {
+  test('W1: لمسة زر «دفعت» تفتح النموذج وحده — لا ورقة تفاصيل فوقه، وضغط باقي الصف يفتح التفاصيل وحدها', async () => {
+    const ctx = await openScreen();
+    const btns = [...document.querySelectorAll('button')].filter(
+      (b) => (b.textContent ?? '').trim() === 'دفعت',
+    );
+    expect(btns.length).toBeGreaterThanOrEqual(1);
+    press(btns[0]!);
+    await settle(350);
+    // ورقة واحدة فقط: النموذج — لا OccurrenceSheet فوقه
+    const sheets = [...document.querySelectorAll('.mds-sheet')];
+    expect(sheets.length).toBe(1);
+    expect(document.body.textContent).toContain('المبلغ');
+    expect(document.body.textContent).not.toContain('لن أدفعه هذه المرة');
+    // لا زر داخل زر: صف «دفعت» ليس سليلًا لbutton
+    expect(btns[0]!.closest('button')).toBe(btns[0]!);
+    // إغلاق النموذج ثم ضغط باقي الصف (العنوان) يفتح التفاصيل وحدها
+    const backdrop = document.querySelector('.mds-scrim, [data-ds-check="sheet"] ~ *');
+    void backdrop;
+    fireEvent.keyDown(document, { key: 'Escape' });
+    await settle(250);
+    const row = [...document.querySelectorAll('[data-ds-check="object-row"]')].find(
+      (r) => (r.textContent ?? '').includes('إيجار المحل'),
+    ) as HTMLElement;
+    expect(row).toBeTruthy();
+    // الصف الذي يحمل زرًا: جذره ليس button (لا زر داخل زر)
+    expect(row.tagName).not.toBe('BUTTON');
+    // ضغط الصف (على نصه، لا على الزر) يفتح التفاصيل وحدها
+    const title = [...row.querySelectorAll('span')].find(
+      (sp) => (sp.textContent ?? '').trim() === 'إيجار المحل',
+    )!;
+    fireEvent.pointerDown(title, { pointerId: 1, pointerType: 'touch' });
+    fireEvent.pointerUp(title, { pointerId: 1, pointerType: 'touch' });
+    await settle(300);
+    expect(document.body.textContent).toContain('لن أدفعه هذه المرة');
+    const sheets2 = [...document.querySelectorAll('.mds-sheet')];
+    expect(sheets2.length).toBe(1);
+    void ctx;
+  });
+});
+
+describe('conf94 ب1-2 — التصنيف من الموعد (PS-3)', () => {
+  test('C1: «دفعت» على موعد إيجار يفتح النموذج بتصنيف «إيجار» محددًا و«حفظ» ممكنًا', async () => {
+    await openScreen();
+    const btns = [...document.querySelectorAll('button')].filter(
+      (b) => (b.textContent ?? '').trim() === 'دفعت',
+    );
+    expect(btns.length).toBeGreaterThanOrEqual(1);
+    press(btns[0]!);
+    await settle(350);
+    // التصنيف محدد من الموعد: خيار «إيجار» يحمل aria-checked
+    const rentChoice = [...document.querySelectorAll('[data-ds-check="choice-grid"]')]
+      .find((c) => (c.textContent ?? '').trim() === 'إيجار') as HTMLElement;
+    expect(rentChoice).toBeTruthy();
+    expect(rentChoice.getAttribute('aria-checked')).toBe('true');
+  });
+
+  test('C2: موعد «اشتراكات» (بلا مقابل) يفتح بلا تصنيف و«حفظ» معطل حتى يختار المستخدم', async () => {
+    let dispatch: ReturnType<typeof useSimDispatch> | null = null;
+    await act(async () => {
+      render(
+        <SimProvider>
+          <Harness onReady={(d) => { dispatch = d; }} />
+          <PaymentSchedulesScreen />
+        </SimProvider>,
+      );
+    });
+    await settle(300);
+    // موعد «اشتراكات» لا مقابل له في تصنيفات المصروف
+    const subRow = [...document.querySelectorAll('[data-ds-check="object-row"]')].find(
+      (r) => (r.textContent ?? '').includes('اشتراك'),
+    );
+    if (!subRow) {
+      // البذرة بلا موعد اشتراكات مفتوح — نضيفه ثم نفتح نموذجه
+      await act(async () => {
+        dispatch!({
+          type: 'paymentSchedule/add',
+          input: {
+            id: 'ps-sub', name: 'اشتراك الشهر', amount: 8_000,
+            firstDueOn: '2026-12-05', repeat: 'none', category: 'اشتراكات',
+            stoppedOn: null, source: 'user',
+          },
+        } as never);
+      });
+      await settle(250);
+    }
+    const payBtns = [...document.querySelectorAll('button')].filter(
+      (b) => (b.textContent ?? '').trim() === 'دفعت',
+    );
+    // آخر «دفعت» = صف الاشتراكات (ضمن هذا الشهر)
+    const subBtn = payBtns.find((b) =>
+      (b.closest('[data-ds-check="object-row"]')?.textContent ?? '').includes('اشتراك'),
+    );
+    expect(subBtn).toBeTruthy();
+    press(subBtn!);
+    await settle(350);
+    // لا خيار محدد — التصنيف فارغ والاختيار على المستخدم
+    const checked = [...document.querySelectorAll('[data-ds-check="choice-grid"]')]
+      .filter((c) => c.getAttribute('aria-checked') === 'true');
+    expect(checked.length).toBe(0);
+    // «حفظ» معطل ما لم يختر المستخدم تصنيفًا
+    const save = [...document.querySelectorAll('button')].find(
+      (b) => (b.textContent ?? '').trim() === 'حفظ',
+    );
+    expect((save as HTMLButtonElement | null)?.disabled).toBe(true);
+  });
+});

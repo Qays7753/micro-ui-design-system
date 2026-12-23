@@ -153,7 +153,7 @@ export function DebtCard({
       </span>
       {!contextHidden && paid !== undefined && total !== undefined && tone !== 'done' ? (
         <span className="mds-debt-card-progress">
-          <PaymentProgress value={paid} total={total} />
+          <PaymentProgress value={paid} total={total} direction={debtDirection} />
         </span>
       ) : null}
       {tone !== 'done' && action ? <span className="mds-debt-card-action">{action}</span> : null}

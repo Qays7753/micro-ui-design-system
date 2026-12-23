@@ -72,3 +72,20 @@ describe('ChartRanked (BATCH2-SPECS §8.3 + MANAGE 3.12)', () => {
     expect((shown.querySelector('[role="img"]') as HTMLElement).getAttribute('aria-label')).toContain('1840');
   });
 });
+
+
+describe('ChartRanked القرار 85 (§2.4)', () => {
+  it('direction colors the WRITTEN value alone; the bars keep the identity colors', () => {
+    const { container } = render(
+      <ChartRanked
+        items={[
+          { label: 'فستان سهرة', value: 480, direction: 'in' },
+          { label: 'تقصير بنطال', value: 100 },
+        ]}
+      />,
+    );
+    const values = container.querySelectorAll('.mds-chart-ranked-value .mds-money');
+    expect(values[0]?.classList.contains('mds-money--in')).toBe(true);
+    expect(values[1]?.classList.contains('mds-money--in')).toBe(false);
+  });
+});

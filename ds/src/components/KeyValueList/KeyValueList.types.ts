@@ -7,6 +7,7 @@
  * (Well's 23.21 allow-list names KeyValueList as a child).
  */
 import type { HTMLAttributes, ReactNode, Ref } from 'react';
+import type { MoneyDirection } from '../../lib/format-money';
 
 /** One detail pair: the app's term and its value. */
 export interface KeyValueItem {
@@ -22,6 +23,12 @@ export interface KeyValueItem {
    *  app composes it; it drops to its own line when the value's line
    *  cannot host it. */
   trailing?: ReactNode;
+  /** The value's money meaning (القرار 85 §2.5): with a STRING value it
+   *  declares that string an amount and renders it through Money in the
+   *  meaning's color (in green / out petrol / transfer terracotta / loss
+   *  red); a NODE value composes its own Money and the direction is
+   *  ignored there. */
+  direction?: MoneyDirection;
   /** The value: a plain string renders with dir="auto" (text, phone
    *  numbers, and dates all read correctly); a node renders composed
    *  (Money for amounts, an isolated span for forced LTR). Omitted or

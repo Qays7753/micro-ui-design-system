@@ -45,6 +45,7 @@ function isolateCaption(caption: string) {
 export function AskComputedResult({
   label,
   value,
+  direction,
   items,
   trailing,
   className,
@@ -70,7 +71,16 @@ export function AskComputedResult({
         data-ds-check="ask-computed-result"
         {...rest}
       >
-        <bdi className="mds-ask-computed-value mds-type-number-lg" dir="ltr">
+        <bdi
+          className={[
+            'mds-ask-computed-value',
+            'mds-type-number-lg',
+            direction !== undefined ? `mds-ask-computed-value--${direction}` : '',
+          ]
+            .filter(Boolean)
+            .join(' ')}
+          dir="ltr"
+        >
           {value}
           {trailing ? ` ${trailing}` : ''}
         </bdi>

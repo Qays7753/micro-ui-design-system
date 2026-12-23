@@ -401,6 +401,9 @@ export interface ReviewSnapshot {
   orders: readonly Order[];
   debts: readonly Debt[];
   movements: readonly Movement[];
+  /** أمر 24/12 (ج1): تراجع جواب الدفعات يعيد سجلاتها مع الحركات
+   *  — تعود الدفعات مفتوحة بعد التراجع (لا سجل مدفوع بلا حركته). */
+  paymentOccurrences: readonly import('./paymentSchedule').PaymentOccurrence[];
 }
 
 export interface SimState {
@@ -571,7 +574,7 @@ export type SimAction =
   | { type: 'review/answerOrder'; id: string; value: 'delivered' | 'cancelled' | 'stillOpen' }
   | { type: 'review/answerDebt'; id: string; value: 'settled' | 'stillOpen'; fund?: FundId }
   | { type: 'review/answerPayment'; groupId: string; value: 'paidAll' | 'somePaid' | 'notPaid' | 'paid' | 'skipped' }
-  | { type: 'review/undo'; kind: 'order' | 'debt'; id: string; snapshot: ReviewSnapshot }
+  | { type: 'review/undo'; kind: 'order' | 'debt' | 'payment'; id: string; snapshot: ReviewSnapshot }
   | { type: 'review/setSimAbsence'; days: number }
   | {
       type: 'form/collectPay';
@@ -677,15 +680,9 @@ export type SimAction =
   | { type: 'paymentSchedule/add'; input: import('./paymentSchedule').PaymentSchedule }
   | { type: 'paymentSchedule/stop'; id: string; stoppedOn: string }
   | { type: 'paymentSchedule/edit'; id: string; patch: Partial<import('./paymentSchedule').PaymentSchedule> }
-  | { type: 'paymentOccurrence/markPaid'; scheduleId: string; dueOn: string; movementId: string }
   | { type: 'paymentOccurrence/skip'; scheduleId: string; dueOn: string }
   | { type: 'paymentOccurrence/reopen'; scheduleId: string; dueOn: string }
   /* ── conf91 ج3: الحساب الذري والفائتات (PS-4/PS-7) ── */
-  | { type: 'payment/pay'; input: {
-      scheduleId: string; dueOn: string; fund: FundId; amount: number;
-      op: 'expense' | 'pay'; category?: import('../data/types').ExpenseCategory; party: string | null;
-      note?: string;
-    } }
   | { type: 'movement/delete'; id: string }
   | { type: 'order/undoDelivery'; id: string } // P-75: إلغاء التسليم
   | { type: 'order/detrack'; id: string } // ح38: حذف من المتتبّع
