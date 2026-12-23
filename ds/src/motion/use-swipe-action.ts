@@ -23,7 +23,8 @@
  *   الإكمال فوري بلا انتقال (§6.2-7) — و«بدون» يصفّر كل الانتقالات
  *   أصلاً عبر motion.css.
  *
- * عند النقل: الأداة تنتقل كما هي إلى `ds/src/motion/use-swipe-action.ts`.
+ * منقول كما هو من المحاكاة (جرد النقل ح38 — TRANSFER-CLEANUP):
+ * كانت `ds/sim/src/motion/useSwipeAction.ts` قبل الجزء 5ج.
  */
 
 import { useCallback, useRef, useState } from 'react';
@@ -70,7 +71,7 @@ export interface SwipeBindings {
 }
 
 /** قاعدة الإفلات §3.5 (3) — نفس أداة الورقة (motionMath). */
-import { releaseDuration } from './motionMath';
+import { releaseDuration } from './motion-math';
 
 export function useSwipeAction({ onAction, openId, setOpenId, id, disabled = false }: SwipeActionOptions): SwipeBindings {
   const [dx, setDx] = useState(0);

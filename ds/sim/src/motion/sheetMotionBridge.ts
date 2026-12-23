@@ -25,7 +25,8 @@
  * الجسر كله من المحاكاة (سجل النقل).
  */
 
-import { currentTranslateY, releaseDuration } from './motionMath';
+import { currentTranslateY } from './motionMath';
+import { releaseDuration } from '@micro/ds'; // قاعدة الإفلات: مكتبية منذ الجزء 5ج
 import { MOTION } from './tokens';
 
 /** أسماء حركات الدخول التي تعدها motion.css (الملفقة والمخفّضة). */
