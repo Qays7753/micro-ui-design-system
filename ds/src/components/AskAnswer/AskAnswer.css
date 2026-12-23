@@ -158,3 +158,11 @@
 .mds-ask-suggestion[data-pressed] {
   background-color: var(--mds-color-surface-pressed);
 }
+
+.mds-ask-suggestion:disabled {
+  /* 23.2 (ds-states): the pill rides the disabled pair — the well floor
+     dims to disabled-bg and the label to disabled-fg (a suggestion the
+     app turned off is not a pressed-tint away). */
+  background-color: var(--mds-color-disabled-bg);
+  color: var(--mds-color-disabled-fg);
+}

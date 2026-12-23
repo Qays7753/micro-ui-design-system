@@ -337,6 +337,14 @@
   background-color: var(--mds-color-surface-pressed);
 }
 
+.mds-ask-suggestion:disabled {
+  /* 23.2 (ds-states): the empty state's own pills answer the disabled
+     pair too — same contract as AskAnswer's chips (the app may retire a
+     suggestion; the pill says so in the checked channels). */
+  background-color: var(--mds-color-disabled-bg);
+  color: var(--mds-color-disabled-fg);
+}
+
 /* البند 185 (DIAGNOSIS، 13.38/L9): سقف مجموع أول رقاقتين حين توجد
    ثالثة — سقف الرقاقة الواحدة (79د أعلاه) يضمن إطلالة الثانية حين
    تكون الأولى وحدها قرب السقف، لكن طقم الصباح (135+165 = 312 ≤ ممر
