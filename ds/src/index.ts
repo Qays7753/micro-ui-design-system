@@ -104,3 +104,12 @@ export type { PresenceState, PresenceApi, PresenceOpts } from './motion/use-pres
  * الطاشة الداخلة فتفتح ما تحتها. الدرع يبتلع كل نقرة بلا زوج هبوطها
  * على طبقتها (نمط شواهد Sheet #17 محصوراً بالطبقة). */
 export { useGhostClickShield } from './motion/use-ghost-click-shield';
+/* ح38 (جرد النقل — الجزء 5ج): خطاف سحب صف الإجراء المكشوف — انقل كما هو
+ * من المحاكاة (كان ds/sim/src/motion/useSwipeAction.ts)؛ قاعدة الإفلات
+ * §3.5-3 معه في motion/motion-math لأنه اعتماده الوحيد في المكتبة.
+ * عقد الواجهة نفسه: translateX وactionOpacity وsettle وactionPress
+ * وrowPress — المستدعي يكتب transition بقاعدة الإفلات (micro). */
+export { useSwipeAction, swipeTransitionStyle } from './motion/use-swipe-action';
+export type { SwipeActionOptions, SwipeBindings } from './motion/use-swipe-action';
+export { releaseDuration } from './motion/motion-math';
+export type { ReleaseInput } from './motion/motion-math';

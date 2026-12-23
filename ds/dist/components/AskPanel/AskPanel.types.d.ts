@@ -1,8 +1,10 @@
 /**
- * AskPanel.types.ts — props of the Ask Micro panel (BATCH2-SPECS §7.1).
+ * AskPanel.types.ts — props of the Ask Micro panel (BATCH2-SPECS §7.1,
+ * and the 0.20.0 ask rework's default-off options: MICRO-ASK-CHAT-1.0
+ * §3.3/§4.2 + MICRO-ASK-VOICE-1.0 — decisions 84/86).
  */
 import type { HTMLAttributes, ReactNode, Ref } from 'react';
-export interface AskPanelProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'value'> {
+export interface AskPanelProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'value' | 'inputMode'> {
     /** The context words the header chip carries («المالية · ورشة الياسمين · مالك»). */
     label: string;
     /** The prepared question (from AskAboutThis) — lands in the field
@@ -38,7 +40,8 @@ export interface AskPanelProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onC
      *  23.23 vocabulary by semantic name (calendar/chart/debt/fund-cash/
      *  note). The suggestions stay per-time (79د) the host's own logic.
      *  Post-answer suggestions stay with their AskAnswer (74هـ) — this
-     *  slot serves the empty greeting and the answer-follow-ups alike. */
+     *  slot serves the empty greeting and the answer-follow-ups alike.
+     *  DECISIONS.md treatment 2: they HIDE while a recording runs. */
     suggestions?: (string | {
         text: string;
         icon?: 'calendar' | 'chart' | 'debt' | 'fund-cash' | 'note';
@@ -46,9 +49,51 @@ export interface AskPanelProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onC
     /** The empty-state suggestion press — the ONLY send path (the chip
      *  sends directly, K2.4's own behaviour in its new home). */
     onSuggestion?: (text: string) => void;
+    /** §3.3 (decision 9): the field's hint text. The app owns WHICH of
+     *  the three situations holds — the normal «اسأل أو اطلب…» (only
+     *  when the actions truly work), a Micro question waiting («أو اكتب
+     *  جوابك…») or a card waiting («أو اكتب ما تريد تغييره…»). Absent:
+     *  today's default («اكتب سؤالك…») — no option, no change. */
+    placeholder?: string;
+    /** §4.2 (decision 84): the AMOUNT mode — the amount is written in
+     *  the composer's own box: the number in type.number-lg with the
+     *  unit at the end in text-secondary, the ds AmountKeypad under the
+     *  box (opened by the field's press alone — never by itself,
+     *  DECISIONS treatment 4), Arabic digits and the comma accepted and
+     *  displayed western (normalizeAmount), and zero NEVER sent. While
+     *  the box is empty the mic STAYS with keyboard beside it
+     *  (DECISIONS treatment 1) — the voice fills the amount FOR REVIEW
+     *  and never sends; the keyboard press returns to normal writing
+     *  through onModeChange. Default 'text': today's box, unchanged. */
+    inputMode?: 'text' | 'amount';
+    /** §4.2: the keyboard button's press in the empty-amount mode — the
+     *  user wants normal writing back («مش متذكر»). The mode is the
+     *  APP's, so the exit reports and the app flips inputMode. */
+    onModeChange?: (mode: 'text' | 'amount') => void;
+    /** Decision 86: forwarded to the box's VoiceInput — the host asks
+     *  the recording to start WITHOUT A PRESS (the logo's long press
+     *  opens the panel recording); while the capture is unreported the
+     *  box shows the arming state («ألغِ» + «لحظة…»). */
+    recording?: boolean;
+    /** Decision 86 step 4: forwarded — the host reports the microphone
+     *  actually captures; the wave, the clock and ✓ begin. */
+    capture?: boolean;
+    /** Decision 86: forwarded — the host-fed live speech text (the
+     *  library is shape only). On ✓ the composed text joins the field
+     *  (a space between) in the text mode, or fills the amount for
+     *  review in the amount mode — never sent. */
+    transcript?: string;
+    /** Decision 86 §7: forwarded from the box's VoiceInput — the visual
+     *  flag plus the three reports (started at the capture, ended at ✓
+     *  and the minute, cancelled at «ألغِ» and a host stop). On `ended`
+     *  the panel moves the focus to its SEND button — never the field
+     *  (VOICE §6: the field's focus would open the keyboard). */
+    onRecordingChange?: (recording: boolean, reason?: 'started' | 'ended' | 'cancelled') => void;
     /** Reports the field's text as it changes. */
     onChange?: (value: string) => void;
-    /** The send press («أرسل») — the ONLY send path (no auto-send). */
+    /** The send press («أرسل») — the ONLY send path (no auto-send). In
+     *  the amount mode the payload is the formatted money display
+     *  («7.000 د», §4.2's three-part message). */
     onSend?: (value: string) => void;
     /** K2.1: Micro is working right now — the header symbol plays the
      *  quarter-turn think rotation (motion.brand.think; reduced motion:

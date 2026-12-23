@@ -485,4 +485,165 @@ describe('R4-9 (العين الجديدة): المحادثة الفارغة مو
       });
     }
   });
+
+  it('§3.3: the placeholder option carries the app\'s own situation words; absent = today\'s default', () => {
+    const { rerender } = render(
+      <AskPanel label="المالية" placeholder="أو اكتب جوابك…" onDismiss={() => {}} />,
+    );
+    expect((screen.getByLabelText(ar['ask.askMicro'].text) as HTMLTextAreaElement).placeholder).toBe('أو اكتب جوابك…');
+    rerender(<AskPanel label="المالية" onDismiss={() => {}} />);
+    expect((screen.getByLabelText(ar['ask.askMicro'].text) as HTMLTextAreaElement).placeholder).toBe(
+      ar['ask.fieldPlaceholder'].text,
+    );
+  });
+
+  it('§4.2: the amount mode — the number grows in number-lg, the unit rides at the end, the keypad opens on the field\'s press alone', () => {
+    const { container } = render(
+      <AskPanel label="المالية" inputMode="amount" onDismiss={() => {}} onSend={() => {}} />,
+    );
+    const input = screen.getByLabelText(ar['ask.amountEntry'].text) as HTMLInputElement;
+    expect(input.placeholder).toBe(ar['ask.amountPlaceholder'].text);
+    // the keypad never opens by itself (DECISIONS treatment 4)
+    expect(container.querySelector('.mds-ask-panel-keypad')).toBeNull();
+    fireEvent.click(input);
+    const pad = container.querySelector('.mds-ask-panel-keypad');
+    expect(pad).not.toBeNull();
+    // a key lands: 7 → the one money shape «7.000» + the unit «د»
+    const seven = Array.from(pad!.querySelectorAll('button')).find((k) => k.textContent === '7')!;
+    press(seven);
+    expect(input.value).toBe('7.000');
+    expect(container.querySelector('.mds-ask-panel-amount-unit')?.textContent).toBe(
+      ar['money.unit'].text,
+    );
+  });
+
+  it('§4.2: the empty-amount box keeps the mic with keyboard beside it (treatment 1); the send appears only above zero', () => {
+    const { container } = render(
+      <AskPanel label="المالية" inputMode="amount" onDismiss={() => {}} onSend={() => {}} />,
+    );
+    // empty: the mic (VoiceInput) + the keyboard button — no send
+    expect(container.querySelector('.mds-ask-panel-keyboard')).not.toBeNull();
+    expect(screen.getByRole('button', { name: ar['voice.start'].text })).not.toBeNull();
+    expect(container.querySelector('.mds-ask-panel-send')).toBeNull();
+  });
+
+  it('§4.2: zero is never sent — the send button appears only when the parsed amount is > 0', () => {
+    const onSend = vi.fn();
+    const { container } = render(
+      <AskPanel label="المالية" inputMode="amount" onDismiss={() => {}} onSend={onSend} />,
+    );
+    const input = screen.getByLabelText(ar['ask.amountEntry'].text);
+    fireEvent.click(input);
+    const pad = container.querySelector('.mds-ask-panel-keypad')!;
+    const zero = Array.from(pad.querySelectorAll('button')).find((k) => k.textContent === '0')!;
+    press(zero);
+    // the display keeps the one money shape (79ز: three decimals ALWAYS)
+    expect((input as HTMLInputElement).value).toBe('0.000');
+    expect(container.querySelector('.mds-ask-panel-send')).toBeNull();
+  });
+
+  it('§4.2: the send carries the formatted three-part message («7.000 د»)', () => {
+    const onSend = vi.fn();
+    const { container } = render(
+      <AskPanel label="المالية" inputMode="amount" onDismiss={() => {}} onSend={onSend} />,
+    );
+    const input = screen.getByLabelText(ar['ask.amountEntry'].text);
+    fireEvent.click(input);
+    const pad = container.querySelector('.mds-ask-panel-keypad')!;
+    const keys = Array.from(pad.querySelectorAll('button'));
+    const seven = keys.find((k) => k.textContent === '7')!;
+    press(seven);
+    const send = container.querySelector('.mds-ask-panel-send') as HTMLElement;
+    expect(send).not.toBeNull();
+    press(send);
+    expect(onSend).toHaveBeenCalledWith('7.000 د');
+  });
+
+  it('§4.2: the keyboard button reports the exit to the app (the mode is the app\'s)', () => {
+    const onModeChange = vi.fn();
+    render(
+      <AskPanel
+        label="المالية"
+        inputMode="amount"
+        onModeChange={onModeChange}
+        onDismiss={() => {}}
+      />,
+    );
+    press(screen.getByRole('button', { name: ar['ask.backToWriting'].text }));
+    expect(onModeChange).toHaveBeenCalledWith('text');
+  });
+
+  it('§4.2 + القرار 86: the voice fills the AMOUNT for review — normalized, never sent', () => {
+    const onSend = vi.fn();
+    render(
+      <AskPanel
+        label="المالية"
+        inputMode="amount"
+        transcript="7"
+        onDismiss={() => {}}
+        onSend={onSend}
+      />,
+    );
+    // the mic press (the internal path) then ✓ — the amount lands for review
+    press(screen.getByRole('button', { name: ar['voice.start'].text }));
+    press(screen.getByRole('button', { name: ar['voice.stop'].text }));
+    const input = screen.getByLabelText(ar['ask.amountEntry'].text) as HTMLInputElement;
+    expect(input.value).toBe('7.000');
+    expect(onSend).not.toHaveBeenCalled();
+  });
+
+  it('DECISIONS treatment 2: the suggestions HIDE while a recording runs', () => {
+    const { container } = render(
+      <AskPanel
+        label="المالية"
+        suggestions={['كم دخل هذا الأسبوع؟', 'كم في الصناديق؟']}
+        onDismiss={() => {}}
+      />,
+    );
+    expect(container.querySelectorAll('.mds-ask-suggestion').length).toBe(2);
+    press(screen.getByRole('button', { name: ar['voice.start'].text }));
+    expect(container.querySelectorAll('.mds-ask-suggestion').length).toBe(0);
+    // «ألغِ» brings them back
+    press(screen.getByRole('button', { name: ar['voice.cancel'].text }));
+    expect(container.querySelectorAll('.mds-ask-suggestion').length).toBe(2);
+  });
+
+  it('القرار 86 §6: the panel that opens RECORDING never focuses the field (the keyboard must not open by itself)', () => {
+    const { container } = render(
+      <AskPanel label="المالية" recording onDismiss={() => {}} />,
+    );
+    const field = container.querySelector('.mds-ask-panel-field') as HTMLTextAreaElement;
+    expect(document.activeElement).not.toBe(field);
+    // the arming cluster took the field's place: «ألغِ» + «لحظة…»
+    expect(screen.getByRole('button', { name: ar['voice.cancel'].text })).not.toBeNull();
+    expect(screen.getByText(ar['voice.moment'].text)).not.toBeNull();
+  });
+
+  it('القرار 86: the reports ride the panel up — started at the capture, ended at ✓, cancelled at «ألغِ»', () => {
+    const seen: [boolean, string | undefined][] = [];
+    const { rerender } = render(
+      <AskPanel
+        label="المالية"
+        recording
+        onDismiss={() => {}}
+        onRecordingChange={(on, reason) => seen.push([on, reason])}
+      />,
+    );
+    rerender(
+      <AskPanel
+        label="المالية"
+        recording
+        capture
+        transcript="دفعت سبعة دنانير مواصلات"
+        onDismiss={() => {}}
+        onRecordingChange={(on, reason) => seen.push([on, reason])}
+      />,
+    );
+    expect(seen[seen.length - 1]).toEqual([true, 'started']);
+    press(screen.getByRole('button', { name: ar['voice.stop'].text }));
+    expect(seen[seen.length - 1]).toEqual([false, 'ended']);
+    // the composed text sits in the field for review — never sent
+    const field = document.querySelector('.mds-ask-panel-field') as HTMLTextAreaElement;
+    expect(field.value).toBe('دفعت سبعة دنانير مواصلات');
+  });
 });

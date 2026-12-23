@@ -35,7 +35,7 @@ import {
 import { setMotionPrefs, useMotionPrefs } from '../motionPrefs';
 import { landedTotalMs, useLandedTimer } from '../landed';
 import { PRESENCE_ENTER_TOTAL, PRESENCE_LEAVE_MS, usePresence } from '@micro/ds';
-import { swipeTransitionStyle, useSwipeAction } from '../useSwipeAction';
+import { swipeTransitionStyle, useSwipeAction } from '@micro/ds'; // ح38: مكتبية منذ الجزء 5ج
 import { staggerRootAttrs, useStaggerOnce } from '../stagger';
 import { useChartMorph, type BarDatum } from '../chartMorph';
 import { useExpandInPlace } from '../expandInPlace';

@@ -389,12 +389,23 @@ export const arBase = {
   'voice.review': { kind: 'badge', text: 'راجع النص' },
   'voice.recording': { kind: 'badge', text: 'يسجّل' },
   'voice.recordingWord': { kind: 'badge', text: 'يسجّل' },
+  // §6 (البند 7 كما عُدّل بحسب القرار 86): بعد ✓ يُعن النص نفسه ثم هذه
+  // الجملة، والتركيز على زر الإرسال لا في الحقل. {text} يحمل النص
+  // المؤلّف — نمط الاستبدال المعتمد نفسه (ask.contextPrefix).
+  'voice.reviewAnnouncement': { kind: 'screen-reader', text: '{text}، راجع النص قبل الإرسال.' },
   'voice.tenLeft': { kind: 'help', text: 'بقي 10 ثوانٍ' },
   'voice.endedAtMinute': { kind: 'help', text: 'انتهى التسجيل بعد دقيقة.' },
   'voice.heardNothing': { kind: 'error', text: 'لم يُسمع كلام. حاول مرة أخرى.' },
   'voice.permission': { kind: 'error', text: 'الميكروفون غير مسموح لـMicro. فعّله من إعدادات المتصفح.' },
   'voice.started': { kind: 'screen-reader', text: 'بدأ التسجيل' },
   'voice.ended': { kind: 'screen-reader', text: 'انتهى التسجيل. راجع النص قبل الإرسال.' },
+  // MICRO-ASK-VOICE-1.0 (القرار 86، §3 الخطوة 3): حالة «لحظة…» قبل أن
+  // يلتقط الميكروفون فعلاً — بلا موجة ولا وقت ولا ✓ (القاعدة 4: لا موجة
+  // قبل الالتقاط فلا يضيع أول الكلام). مسالمة كسلتها «يسجّل».
+  'voice.moment': { kind: 'badge', text: 'لحظة…' },
+  // «ألغِ» داخل المربع (3.2): يحذف التسجيل وحده — لا محادثة ولا بطاقة
+  // ولا نصاً كان مكتوباً — ويُعالَج كإلغاء في تقارير بدأ/انتهى/أُلغي.
+  'voice.cancel': { kind: 'button', text: 'ألغِ التسجيل' },
   'title.voiceInput': { kind: 'title', text: 'الإدخال الصوتي' },
   'lab.h.voiceInput': { kind: 'title', text: 'تسجيل صوتي' },
   'lab.voiceInputHint': { kind: 'help', text: 'اضغط الميكروفون للتسجيل، ثم راجع النص.' },

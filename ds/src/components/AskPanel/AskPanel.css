@@ -324,6 +324,26 @@
   background-color: var(--mds-color-surface-pressed);
 }
 
+/* البند 185 (DIAGNOSIS، 13.38/L9): سقف مجموع أول رقاقتين حين توجد
+   ثالثة — سقف الرقاقة الواحدة (79د أعلاه) يضمن إطلالة الثانية حين
+   تكون الأولى وحدها قرب السقف، لكن طقم الصباح (135+165 = 312 ≤ ممر
+   320) يتسع أولاه كاملتين فتخرج الثالثة من الحافة كلها فلا إطلالة
+   لأحد. القاعدة الجديدة: الرقاقتان الأوليان ≤ نصف (الممر − الإطلالة
+   − الفجوتين − احتياط تقريب 4) فتُقطع الثالثة بقطعة ≥ scroll-peek-min
+   دائماً — بالنِسب بلا معايرة بكسلية، فتسري على كل عرض وخط ومحرك.
+   الصفوف بلا ثالثة تبقى على سقف الرقاقة الواحدة (لا قطع مطلوب
+   منها: ثانية 79د تكفيها). */
+.mds-ask-panel-suggestions:has(> .mds-ask-suggestion:nth-child(3))
+  > .mds-ask-suggestion:nth-child(-n + 2) {
+  max-width: min(
+    var(--mds-size-chip-max-width),
+    calc(
+      (100% - var(--mds-layout-scroll-peek-min) - 2 * var(--mds-space-12) - var(--mds-space-4))
+      / 2
+    )
+  );
+}
+
 .mds-ask-suggestion-label {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -393,6 +413,57 @@
      FilterChips and TextField's ::selection (REPORT S4-3). */
   /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
   scrollbar-width: none;
+}
+
+/* §4.2 (القرار 84) — the AMOUNT mode's own row in the composer's box:
+   the number alone in type.number-lg («فيكبر الرقم»), the unit at the
+   row's END in text-secondary. The input is the DISPLAY (readOnly,
+   inputmode="none" — the ds AmountKeypad under the box is the entry);
+   the field's press toggles the pad, never opening anything by
+   itself (DECISIONS treatment 4). */
+.mds-ask-panel-amount {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: baseline;
+  gap: var(--mds-space-4);
+  min-inline-size: 0;
+}
+
+.mds-ask-panel-amount-input {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  /* م3: the field's press opens the keypad — an interactive control, so
+     its own box carries the 48 touch floor (the number-lg line is 36;
+     the padding centers the glyphs inside the floor). */
+  min-block-size: var(--mds-size-touch-min);
+  box-sizing: border-box;
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: var(--mds-color-text-primary);
+  text-align: start;
+}
+
+.mds-ask-panel-amount-input::placeholder {
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-ask-panel-amount-unit {
+  flex: none;
+  color: var(--mds-color-text-secondary);
+}
+
+/* §4.2: the decimal keypad sits under the box inside the writing
+   zone — the box's own floor stays the surface above it. */
+.mds-ask-panel-keypad {
+  margin-block-start: var(--mds-space-8);
+}
+
+/* The recording cluster takes the AMOUNT row's place too (74هـ's own
+   hiding rule covers the text field; the amount display answers the
+   same data attribute). */
+.mds-ask-panel-box[data-ask-recording] .mds-ask-panel-amount {
+  display: none;
 }
 
 .mds-ask-panel-actions {
