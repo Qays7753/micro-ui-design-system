@@ -481,6 +481,37 @@ function OccurrenceSheet({
  *  لا شيء يُفترض مدفوعًا؛ «دفعتها كلها» عمليات بِتاريخ اليوم
  *  في سياق العرض (تستعملها «راجع فلوسك» أيضًا — دالة
  *  lapsedWindow مشتركة). */
+
+/** أمر 24/12 (ج1 — دالة مشتركة واحدة): دفع دفعة فائتة واحدة
+ *  من موعد مستخدم — الفعل الواحد نفسه في كل مستعمل (هذه الورقة
+ *  وخطوة «دفعات فات موعدها» في «راجع فلوسك»، أمر المنسق: لا حل
+ *  ثانٍ): عملية واحدة لكل دفعة بِتاريخ اليوم (form/expense يحمل
+ *  occurrence فيغلقها الـreducer مع العملية في المعاملة نفسها)
+ *  — لا فعل ثانٍ من الواجهة (فعل markPaid ونوعه حُذفا: لم يبقَ
+ *  لهما مستعمل). */
+export function payLapsedOccurrence(
+  dispatch: ReturnType<typeof useSimDispatch>,
+  scheduleId: string,
+  name: string,
+  o: { dueOn: string; amount: number },
+): void {
+  dispatch({
+    type: 'form/expense',
+    input: {
+      amount: o.amount,
+      category: 'rent',
+      deliveryCost: 0,
+      payKind: 'full',
+      paidAmount: o.amount,
+      source: 'cash',
+      supplier: name,
+      date: SIM_TODAY,
+      note: `دفعت · ${name} (${o.dueOn})`,
+    },
+    occurrence: { scheduleId, dueOn: o.dueOn },
+  });
+}
+
 function LapsedAskSheet({ schedule, onDone }: { schedule: PaymentSchedule; onDone: () => void }) {
   const state = useSim();
   const dispatch = useSimDispatch();
@@ -517,26 +548,12 @@ function LapsedAskSheet({ schedule, onDone }: { schedule: PaymentSchedule; onDon
         <ActionBar
           label="حفظ"
           onPress={() => {
-            /* conf93 ج1-6: عملية واحدة لكل دفعة مختارة —
-             *  form/expense بoccurrence (المبلغ من الدفعة
-             *  والتاريخ اليوم). لا فعل ثانٍ من الواجهة. */
+            /* conf93 ج1-6 (أمر 24/12): عملية واحدة لكل دفعة مختارة —
+             *  الدالة المشتركة نفسها (المبلغ من الدفعة والتاريخ اليوم).
+             *  لا فعل ثانٍ من الواجهة. */
             for (const o of past) {
               if (!chosen.has(o.id)) continue;
-              dispatch({
-                type: 'form/expense',
-                input: {
-                  amount: o.amount,
-                  category: 'rent',
-                  deliveryCost: 0,
-                  payKind: 'full',
-                  paidAmount: o.amount,
-                  source: 'cash',
-                  supplier: schedule.name,
-                  date: SIM_TODAY,
-                  note: `دفعت · ${schedule.name} (${o.dueOn})`,
-                },
-                occurrence: { scheduleId: schedule.id, dueOn: o.dueOn },
-              });
+              payLapsedOccurrence(dispatch, schedule.id, schedule.name, o);
             }
             onDone();
           }}
@@ -552,28 +569,14 @@ function LapsedAskSheet({ schedule, onDone }: { schedule: PaymentSchedule; onDon
         onPress={() => {
           // «دفعتها كلها»: إغلاق الدفعات الماضية (عملياتها بِتاريخ
           // اليوم تُسجَّل من نموذج الدفع — هنا الإغلاق المرتبط).
-          /* conf93 ج1-6 (2.6): عملية واحدة لكل دفعة فائتة
-           *  بتاريخ اليوم — form/expense بoccurrence (لا
-           *  markPaid بلا قيد ولا فعل ثانٍ من الواجهة). */
+          /* conf93 ج1-6 (2.6 — أمر 24/12): عملية واحدة لكل دفعة فائتة
+           *  بتاريخ اليوم — الدالة المشتركة نفسها (form/expense
+           *  بoccurrence) ولا فعل ثانٍ من الواجهة. */
           const past = occurrencesOf(schedule, state.paymentOccurrences, SIM_TODAY).filter(
             (o) => o.state === 'open' && o.dueOn < SIM_TODAY,
           );
           for (const o of past) {
-            dispatch({
-              type: 'form/expense',
-              input: {
-                amount: o.amount,
-                category: 'rent',
-                deliveryCost: 0,
-                payKind: 'full',
-                paidAmount: o.amount,
-                source: 'cash',
-                supplier: schedule.name,
-                date: SIM_TODAY,
-                note: `دفعت · ${schedule.name} (${o.dueOn})`,
-              },
-              occurrence: { scheduleId: schedule.id, dueOn: o.dueOn },
-            });
+            payLapsedOccurrence(dispatch, schedule.id, schedule.name, o);
           }
           onDone();
         }}

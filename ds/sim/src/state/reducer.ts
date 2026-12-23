@@ -317,10 +317,10 @@ export function reducer(state: SimState, action: SimAction): SimState {
     }
     case 'review/answerPayment': {
       // §3.2-2 (خلف مفتاح 0.20.0): جواب سؤال الدفعات المجمّع (2.6) أو
-      // الفردي — يُحفظ وحده بلا عملية هنا؛ «دفعتها كلها»/«لن أدفعه هذه
-      // المرة» تُرسل الواجهة قبلها عملها (paymentOccurrence/markPaid أو
-      // skip) فيخرج ما دُفع من المفتوح، والجواب يثبت البطاقة منطوية
-      // (ق2) حتى العدّ التالي.
+      // الفردي — يُحفظ وحده بلا عملية هنا؛ «دفعتها كلها»/«دفعت» تُرسل
+      // الواجهة عملها معه (الدالة المشتركة payLapsedOccurrence أو
+      // النموذج القائم) فيخرج ما دُفع من المفتوح، والجواب يثبت البطاقة
+      // منطوية (ق2) حتى العدّ التالي.
       return {
         ...state,
         reviews: { ...state.reviews, payments: { ...state.reviews.payments, [action.groupId]: action.value } },
@@ -331,7 +331,10 @@ export function reducer(state: SimState, action: SimAction): SimState {
       // بلا جواب معاً، والرصيد وعدد العمليات كما كانا — لقطة الأعمدة
       // الثلاثة قبل الجواب تُستعاد كما هي، وإضاءة الوصل إن بقيت معلقة
       // على حركة رُدّت تُطفأ معها.
-      const { orders: ordersAnswers, debts: debtsAnswers, ...reviewsRest } = state.reviews;
+      // أمر 24/12 (ج1): جواب الدفعات كغيره — الحركات وسجلات الدفع
+      // تعودان معًا (لا سجل مدفوع بلا حركته)، وجواب الدفعات يُمسح
+      // كجواب الطلب والدين.
+      const { orders: ordersAnswers, debts: debtsAnswers, payments: paymentsAnswers, ...reviewsRest } = state.reviews;
       const clearAnswer = (map: Record<string, unknown>, id: string) => {
         const copy: Record<string, unknown> = { ...map };
         delete copy[id];
@@ -342,10 +345,12 @@ export function reducer(state: SimState, action: SimAction): SimState {
         orders: action.snapshot.orders as typeof state.orders,
         debts: action.snapshot.debts as typeof state.debts,
         movements: action.snapshot.movements as typeof state.movements,
+        paymentOccurrences: action.snapshot.paymentOccurrences as typeof state.paymentOccurrences,
         reviews: {
           ...reviewsRest,
           orders: (action.kind === 'order' ? clearAnswer(ordersAnswers, action.id) : ordersAnswers) as typeof ordersAnswers,
           debts: (action.kind === 'debt' ? clearAnswer(debtsAnswers, action.id) : debtsAnswers) as typeof debtsAnswers,
+          payments: (action.kind === 'payment' ? clearAnswer(paymentsAnswers, action.id) : paymentsAnswers) as typeof paymentsAnswers,
         },
         ui: { ...state.ui, landPending: null, land: null },
       };
@@ -618,30 +623,6 @@ export function reducer(state: SimState, action: SimAction): SimState {
         ),
       };
     }
-    case 'paymentOccurrence/markPaid': {
-      // PS-4: إغلاق الدفعة بمعرّف العملية — وPS-7: عكسها أو
-      // حذفها يعيدها open (paymentOccurrence/reopen).
-      const existing = state.paymentOccurrences.find(
-        (o) => o.scheduleId === action.scheduleId && o.dueOn === action.dueOn,
-      );
-      const rec: import('./paymentSchedule').PaymentOccurrence = existing
-        ? { ...existing, state: 'paid', linkedMovementId: action.movementId }
-        : {
-            id: `${action.scheduleId}:${action.dueOn}`,
-            scheduleId: action.scheduleId,
-            dueOn: action.dueOn,
-            amount: state.paymentSchedules.find((p) => p.id === action.scheduleId)?.amount ?? 0,
-            state: 'paid',
-            linkedMovementId: action.movementId,
-          };
-      return {
-        ...state,
-        paymentOccurrences: existing
-          ? state.paymentOccurrences.map((o) => (o.id === rec.id ? rec : o))
-          : [...state.paymentOccurrences, rec],
-      };
-    }
-
     case 'movement/delete': {
       // conf92 ج1-6 — PS-7 وحدوده: حذف العملية يعيد الدفعة
       // المرتبطة open والرصيد يعود. حركات الطلب (تسليم وقبض
