@@ -151,14 +151,24 @@ export function SaleOrderForm({
     const p = fils(partAmount);
     return Number.isFinite(p) ? p : 0;
   }
+/** القرار 83 (تفسير المنسق): عنوان الطلب من بنوده حين لم
+ * يكتب المالك عنوانًا — بند وحيد بنصه، وأكثر: الأول و«N غيره». */
+function linesTitle(lines: readonly SaleLine[]): string {
+  if (!lines.length) return '';
+  const first = lines[0]!;
+  const base = `${first.qty} ${first.unit} ${first.desc}`.trim();
+  return lines.length === 1 ? base : `${base} و${lines.length - 1} غيره`;
+}
+
   const needsCustomerDirect = !isFuture && remainder > 0;
   const collected = collectedNow();
   const boxes = FUNDS.length;
   const complete =
     lines.length > 0 &&
     totalValid &&
-    (isFuture ? customer.trim().length > 0 : true) &&
-    (!needsCustomerDirect || customer.trim().length > 0) &&
+    // القرار 83: اسم العميل اختياري دائمًا — حتى لطلب بموعد وبقي
+    // مبلغ (أُلغي E-NAME-REQUIRED-FOR-DEBT وإجبار isFuture).
+    (isFuture ? true : true) &&
     (isFuture ? moneyAnswer === 'none' || collected === 0 || collected <= total : collected <= total) &&
     (moneyAnswer !== 'part' || collected > 0) &&
     (!editingDelivered || true);
@@ -329,8 +339,10 @@ export function SaleOrderForm({
       dispatch({
         type: 'order/save',
         input: {
-          customer: customer.trim() || (needsCustomerDirect || isFuture ? '' : 'عميل نقدي'),
-          content: note,
+          customer: customer.trim(),
+          // القرار 83: عنوان لم يكتبه المالك يُعرض من بنوده —
+          // «2 كغ منسف»، ومع أكثر من بند «2 كغ منسف وN غيره».
+          content: note.trim() || linesTitle(lines),
           price: total,
           dueDate: dateIso,
           time: null,

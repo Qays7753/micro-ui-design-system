@@ -2957,3 +2957,12 @@ button.sim-later--tap {
   font-variant-numeric: tabular-nums;
   color: var(--mds-color-text-secondary);
 }
+
+/* ── القرار 83 (المنتج أولاً) — سطر العميل الثانوي في صفحة
+   الطلب: تحت العنوان (المنتج) وبخط caption، لا رأسًا. */
+.sim-order-customer-line {
+  font: var(--mds-text-label);
+  color: var(--mds-fg-secondary);
+  padding-inline: var(--mds-layout-sheet-padding);
+  margin-block: calc(var(--mds-space-2xs) * -1) var(--mds-space-xs);
+}

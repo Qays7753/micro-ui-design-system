@@ -21,6 +21,7 @@ import {
   AmountField,
   Button,
   EntityMark,
+  DraftIcon,
   FundPicker,
   IconButton,
   Money,
@@ -161,8 +162,16 @@ export function OrderPage({ order, onDismiss }: { order: Order; onDismiss: () =>
 
   return (
     <ObjectSheet
-      label={order.customer || 'بدون اسم'}
-      leading={<EntityMark size="lg" value={order.customer || 'بدون اسم'} />}
+      // القرار 83 (المنتج أولاً): العنوان ما يبيعه المشروع —
+      // content — لا اسم العميل؛ والعلامة أيقونة طلب لا حرفًا
+      // من اسم شخص؛ ولا «بدون اسم» أبدًا. اسم الوصول المقروء
+      // (DIAGNOSIS-183): «{عنوان الطلب}، طلب {الرقم}».
+      label={`${order.content || ''}، طلب ${order.id}`.replace(/^،/, '')}
+      leading={
+        <EntityMark size="lg">
+          <DraftIcon size={28} />
+        </EntityMark>
+      }
       value={<span className="sim-order-number">طلب {order.id}</span>}
       trailing={<StatusBadge tone={meta.tone} label={meta.word} />}
       // conf90 ج1-1: «⋯» في headerActions — خارج منطقة سحب الورقة
@@ -183,6 +192,11 @@ export function OrderPage({ order, onDismiss }: { order: Order; onDismiss: () =>
       onDismiss={onDismiss}
     >
       <div className="sim-order-page">
+        {/* القرار 83: اسم العميل سطر ثانوي في الجسم إن وُجد. */}
+        {order.customer ? (
+          <div className="sim-order-customer-line">{order.customer}</div>
+        ) : null}
+
         {/* النقطة 1 و2: كل مجموعة صفوف داخل Surface — العنوان
             عند هامش الشاشة والسطح تحته بمسافة title-to-surface،
             وبين الأقسام section-to-section (رموز المكتبة). */}

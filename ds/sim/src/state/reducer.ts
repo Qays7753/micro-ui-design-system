@@ -225,6 +225,12 @@ export function reducer(state: SimState, action: SimAction): SimState {
       if (action.value === 'delivered') {
         next = reducer(state, { type: 'order/deliver', id: action.id });
       } else if (action.value === 'cancelled') {
+        const prepaid = orderPaid(order, state.movements);
+        if (prepaid > 0) {
+          // طلب عليه دفعة: الإلغاء يحتاج قرار الرد (P-73) — يسجَّل الجواب
+          // فقط والمالك يكمل الإلغاء من صفحة الطلب.
+          return { ...state, reviews: { ...state.reviews, orders: { ...state.reviews.orders, [action.id]: action.value } } };
+        }
         next = reducer(state, { type: 'order/cancelSale', id: action.id, kept: 0, refund: { mode: 'later' } });
       }
       return {
@@ -238,6 +244,7 @@ export function reducer(state: SimState, action: SimAction): SimState {
       if (action.value === 'stillOpen') {
         return { ...state, reviews: { ...state.reviews, debts: { ...state.reviews.debts, [action.id]: 'stillOpen' } } };
       }
+      // «حُصِّل أو سُدِّد»: كامل المتبقي فوراً (ux 3.9) على النقد — محرك
       // «حُصِّل أو سُدِّد» (ق4 — P-13/P-14 و§7.2): كامل المتبقي فوراً على
       // الصندوق الوحيد، وبصندوقين فأكثر تختار الواجهة الصندوق في ورقة
       // P-14 وتمرره هنا (المبلغ كامل المتبقي غير قابل للتعديل) — محرك
@@ -338,6 +345,7 @@ export function reducer(state: SimState, action: SimAction): SimState {
     case 'recon/end': {
       // الجزء 3 (§3.4): «آخر مراجعة» يُسجَّل عند «إنهاء» وحده — لا عند
       // خروج «لاحقاً» من منتصف الجولة. والنظافة (§8): بلا فرق غير مفسَّر
+      // وبلا أسئلة فرق مفتوحة.
       // وبلا أسئلة فرق مفتوحة. ومراجعة جديدة تبدأ نظيفة (ق2): أجوبة
       // الطلبات والديون تُمسح بعد الإنهاء — ما بقي مفتوحاً يعود بلا
       // جواب في الجلسة التالية.
@@ -462,7 +470,10 @@ export function reducer(state: SimState, action: SimAction): SimState {
     }
     case 'order/save': {
       const input = action.input;
-      if (!input.customer.trim() || !input.dueDate) return state; // بلا عميل أو بلا موعد: خطأ الحقل، لا حفظ
+      // القرار 83: اسم العميل اختياري دائمًا (أُلغي E-NAME-REQUIRED-
+      // FOR-DEBT وإجبار concept 107) — المطلوب عنوان (content)
+      // وموعد أو سعر.
+      if (!input.content.trim() || !input.dueDate) return state; // القرار 83: العميل اختياري
       const missing: string[] = [];
       if (input.price === null) missing.push('السعر');
       const order: SimState['orders'][number] = {
@@ -690,14 +701,17 @@ export function reducer(state: SimState, action: SimAction): SimState {
       // القرار 80ب — Q5: التسليم قيد: إيراد P بتاريخ اليوم (حركة
       // deliver)، واستهلاك الدفعات المقدمة، وخط «متبقٍ على طلب»
       // للفارق (concept §13.4). لا رقم مالي بلا حركة تفسره.
+      // القرار 83: الديون بسببها (عنوان الطلب) حين لا اسم —
+      // «تفصيل فستان، باقٍ 20.000».
+      const debtParty = order.customer?.trim() ? order.customer : order.content;
       const fx = deliverEffect({
         orderId: order.id,
-        customer: order.customer,
+        customer: order.customer?.trim() || null,
         price: order.price,
         prepaid: paid,
         date: SIM_TODAY,
       });
-      let next = applyOpEffect(state, fx, order.customer);
+      let next = applyOpEffect(state, fx, debtParty);
       if (fx.newDebt) {
         // ربط خط المتبق بالطلب (يقرأه المرتجع وورقة الطلب).
         const id = next.debts[next.debts.length - 1]!.id;
