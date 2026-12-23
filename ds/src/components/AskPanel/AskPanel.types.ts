@@ -8,6 +8,12 @@ import type { HTMLAttributes, ReactNode, Ref } from 'react';
 export interface AskPanelProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'value' | 'inputMode'> {
   /** The context words the header chip carries («المالية · ورشة الياسمين · مالك»). */
   label: string;
+  /** MICRO-ASK-CHAT-1.0 §2.1/§7 (decision 84's option): the header's
+   *  SECOND line — «من: مشروعي الآن» — forwarded to AskContextChip;
+   *  a non-empty value switches the header to its TWO-LINE shape (the
+   *  project in label-strong with caret 16 above, this line in micro's
+   *  size at weight 400 below). Absent: today's one-line header. */
+  caption?: string;
   /** The prepared question (from AskAboutThis) — lands in the field
    *  EDITABLE, never sent (ق1 of §7.10). */
   value?: string;

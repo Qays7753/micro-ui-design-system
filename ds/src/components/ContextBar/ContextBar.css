@@ -26,16 +26,17 @@
      bottom edge and spans its full width. The HOST owns stickiness
      (sticky/fixed) — the bar never imposes it. */
   position: relative;
-}
-
-/* 23.16 + ح11 (النقل، الجزء 2): the bottom hairline appears ONLY while
-   content scrolled under the bar — host signal (`caption`) — and the
-   COLOR rides a xs 120 micro transition (the motion tokens), never the
-   layout: the hairline is ALWAYS present but transparent at rest, so
-   scrolling changes the color alone with NO 1px shift (conflict 10,
-   closed with the host-check proof: the empty app snapped the border
-   in while the simulation faded it). The component moves ALONE. */
-.mds-context-bar {
+  /* 23.16 + ح11 (النقل، الجزء 2) + البند 190 (مغلق): the bottom
+     hairline appears ONLY while content scrolled under the bar — host
+     signal (`caption`) — and the COLOR rides a xs 120 micro transition
+     (the motion tokens), never the layout: the hairline is ALWAYS
+     present but transparent at rest, so scrolling changes the color
+     alone with NO 1px shift (conflict 10, closed with the host-check
+     proof: the empty app snapped the border in while the simulation
+     faded it). The declarations merged UP into this first block —
+     the second «.mds-context-bar» rule (line 38) duplicated the
+     selector and broke stylelint/no-duplicate-selectors with no
+     behavioral change here: same properties, same cascade. */
   border-bottom: var(--mds-border-hairline) solid transparent;
   transition: border-color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
 }

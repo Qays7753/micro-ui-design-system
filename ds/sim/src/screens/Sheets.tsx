@@ -23,7 +23,6 @@ import {
   ContactBar,
   DateQuickChips,
   DebtCard,
-  DraftIcon,
   EmptyState,
   ChoiceGrid,
   DateLine,
@@ -32,6 +31,10 @@ import {
   FundPicker,
   Gallery,
   Money,
+  MoneyBetweenIcon,
+  MoneyInIcon,
+  MoneyOutIcon,
+  MovementRow,
   MovementTypeControl,
   OrderCard,
   PartyPicker,
@@ -57,6 +60,7 @@ import {
   TextArea,
   TextField,
   TimePicker,
+  TransferRow,
 } from '@micro/ds';
 import type { SegmentOption } from '@micro/ds';
 import { useEffect, useState } from 'react';
@@ -86,6 +90,7 @@ import { AdminAlertSheet, DriverInvitesSheet } from './reviewer/AdminTasks';
 import { liveDriver } from '../delivery/parts';
 import { CollectPayForm, ExpenseForm, OwnerMoneyForm, TransferForm, parseFormSheetId } from './owner/forms';
 import { fieldToFils } from './owner/forms/shared';
+import { crossedZeroIds } from './owner/MovementsScreen';
 import { ReconSheet } from './owner/ReconSheet';
 import { dateDisplay, minutesToClock, displayToIso, isoToDisplay, time12, filsToMoneyString } from '../format';
 
@@ -373,11 +378,17 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
     // C2.4/البند 104 (الفحص 9): فاصلا سطر النوع ملحومان بما حولهما nbsp
     // (فشل movements f200: «مصروف أو شراء ·» ينهي سطراً و«·» يبدأ آخر).
     const kindLine = movement.type === 'transfer' ? `${MOVEMENT_OP_WORDS[movement.op]}\u00A0·\u00A0${FUNDS.find((f) => f.id === movement.from)?.name} ← ${FUNDS.find((f) => f.id === movement.to)?.name}` : `${MOVEMENT_OP_WORDS[movement.op]}\u00A0·\u00A0${movement.type === 'in' ? 'داخل' : 'خارج'}\u00A0·\u00A0${FUNDS.find((f) => f.id === movement.fund)?.name}`;
+    /* القرار 85 §3/§8: الدائرة بدل القلم — قلم المسودة كان لكل حركة ولو
+       لم تكن مسودة. الدائرة 28 (size.icon-movement) هي العلامة الوحيدة
+       التي يحملها مبلغ: ممتلئة خضراء للداخل، مفرّغة بترولية للخارج،
+       مركّبة تراكوتا للتحويل — بلا EntityMark حولها (§3)، والشاشة تمرر
+       الاتجاه فتختار الدائرة واللون من المصدر الواحد. */
+    const Circle = movement.type === 'transfer' ? MoneyBetweenIcon : movement.type === 'in' ? MoneyInIcon : MoneyOutIcon;
     return (
       <ObjectSheet
         label={title}
-        leading={<EntityMark size="lg"><DraftIcon size={28} /></EntityMark>}
-        value={<Money size="lg" value={moneyText(movement.amount)} flow={movement.type} />}
+        leading={<Circle aria-hidden="true" />}
+        value={<Money size="lg" value={moneyText(movement.amount)} direction={movement.type === 'transfer' ? 'transfer' : movement.type} />}
         trailing={isDraft ? <StatusBadge tone="waiting" label="مسودة" /> : undefined}
         onDismiss={onDismiss}
         {...landedOnClosed(dispatch)}
@@ -387,8 +398,9 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
             {/* 78د (قرار المالك بعد مراجعة 0.17.5): التاريخ وحده في
                 الصف، والوقت تفصيل مكانه هذه الورقة — صفان صريحان
                 أحدهما للتاريخ والآخر للوقت (كانا ملحمين في سطر واحد
-                مع سطر النوع). */}
-            <ObjectRow label={kindLine} caption="النوع" value={<Money value={moneyText(movement.amount)} />} />
+                مع سطر النوع). ف4: المبلغ بلون اتجاهه في ورقته كما في
+                «الحركات» ورأس اليوم وقائمة الدخل. */}
+            <ObjectRow label={kindLine} caption="النوع" value={<Money value={moneyText(movement.amount)} direction={movement.type === 'transfer' ? 'transfer' : movement.type} />} />
             <ObjectRow label={dateDisplay(movement.date) ?? '—'} caption="التاريخ" />
             <ObjectRow label={time12(movement.time) ?? '—'} caption="الوقت" />
             <ObjectRow label={movement.party ?? '—'} caption={movement.party ? 'الطرف' : 'الطرف: —'} />
@@ -428,21 +440,30 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
 
   if (debt) {
     const settled = !sticky.payable && debt.settled;
+    /* القرار 85 §2.3/ف5: الدين نفسه بلونه الواحد في البلاطة والصف
+       والورقة — جهته هي المعنى: «لك» أخضر و«عليك» بترولي من
+       direction، والقارئ يسمع كلمة الدين («لك 45 ديناراً») من srDebt
+       لأن المرئي رقم مجرد. */
+    const debtDirection = debt.side === 'forYou' ? 'in' : 'out';
     return (
       <ObjectSheet
         label={title}
         leading={<EntityMark size="lg" value={debt.party} />}
-        value={<Money size="lg" value={moneyText(debt.remaining)} debt={debt.side} />}
-        trailing={settled ? <StatusBadge tone="done" label="سُدّد" /> : debt.overdue ? <StatusBadge tone="problem" label="متأخر" /> : undefined}
+        value={<Money size="lg" value={moneyText(debt.remaining)} direction={debtDirection} srDebt={debt.side} />}
+        /* §5: «متأخر» شارة انتظار كهرمانية (كانت problem — الكهرماني
+           للشارات وحدها ولا رقم كهرماني). */
+        trailing={settled ? <StatusBadge tone="done" label="سُدّد" /> : debt.overdue ? <StatusBadge tone="waiting" label="متأخر" /> : undefined}
         onDismiss={onDismiss}
       >
         <SheetBody>
           <Surface>
             <ObjectRow label={debt.party} caption={debt.side === 'forYou' ? 'مستحق لك' : 'التزام عليك'} />
             <ObjectRow label={DEBT_KIND_WORDS[debt.kind]} caption="النوع" />
+            {/* §2.3: الإجمالي عادي، والمدفوع والمتبقي بلون الجهة (لك
+                أخضر / عليك بترولي) — في الورقة كما في البطاقة والصف. */}
             <ObjectRow label="الإجمالي" value={<Money value={moneyText(debt.total)} />} />
-            <ObjectRow label="المدفوع" value={<Money value={moneyText(debt.paid)} />} />
-            <ObjectRow label="المتبقي" value={<Money value={moneyText(debt.remaining)} />} />
+            <ObjectRow label="المدفوع" value={<Money value={moneyText(debt.paid)} direction={debtDirection} srDebt={debt.side} />} />
+            <ObjectRow label="المتبقي" value={<Money value={moneyText(debt.remaining)} direction={debtDirection} srDebt={debt.side} />} />
             <ObjectRow label="الاستحقاق" value={<span>{debt.dueDate ? dateDisplay(debt.dueDate) : '—'}</span>} />
             <ObjectRow
               label={settled ? 'سُدّد' : debt.overdue ? 'متأخر' : '—'}
@@ -555,29 +576,81 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
   if (fund) {
     const draft = state.movements.find((m) => !m.saved && (m.fund === fund.id || m.from === fund.id));
     const fundMovements = state.movements.filter((m) => m.saved && (m.fund === fund.id || m.from === fund.id || m.to === fund.id)).slice(-6).reverse();
+    /* القرار 85 §2.2: صندوق تحت الصفر — رصيد «−» أحمر من Money نفسها،
+       وشارة «تحت الصفر» (problem) في رأس الورقة وصف «الرصيد الآن»،
+       وتختفي مع الإخفاء (§6/ف17). شارة واحدة في الرأس: المشكلة قبل
+       الانتظار (§5) — «تحت الصفر» تغلب شارة المسودة. */
+    const balance = fundBalance(state.movements, fund.id);
+    const belowZero = balance < 0 && !state.amountsHidden;
+    /* §2.1: شارة «صارت تحت الصفر» على حركة العبور في ورقة الصندوق
+       أيضاً — المحدّد المشترك نفسه (ح9 المحفظة)، وتختفي مع الإخفاء. */
+    const crossed = crossedZeroIds(state.movements);
     return (
       <ObjectSheet
         label={title}
         leading={<EntityMark size="lg" value={fund.name} />}
         value={<Money size="lg" value={moneyText(fundBalance(state.movements, fund.id))} />}
-        trailing={draft ? <StatusBadge tone="waiting" label="مسودة" /> : undefined}
+        trailing={
+          belowZero ? (
+            <StatusBadge tone="problem" label="تحت الصفر" />
+          ) : draft ? (
+            <StatusBadge tone="waiting" label="مسودة" />
+          ) : undefined
+        }
         onDismiss={onDismiss}
       >
         <SheetBody>
           <Surface>
-            <ObjectRow label="الرصيد الآن" value={<Money value={moneyText(fundBalance(state.movements, fund.id))} />} />
-            {draft ? <ObjectRow label={<><Money value={moneyText(draft.amount)} /> مسودة</>} caption="حركة لم تُحفظ على هذا الصندوق" leading={<DraftIcon size={24} />} onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${draft.id}` })} /> : null}
-            {fundMovements.map((m) => (
-              <ObjectRow
-                key={m.id}
-                label={`${m.type === 'in' ? 'داخل' : m.type === 'out' ? 'خارج' : 'تحويل'} · ${m.party ?? m.note ?? '—'}`}
-                /* 78د: التاريخ وحده في الصف — الوقت في ورقة الحركة
-                    نفسها عند الضغط عليها (كان whenLine يلحمهما). */
-                caption={`${m.id} · ${dateDisplay(m.date) ?? '—'}`}
-                value={<Money value={moneyText(m.amount)} />}
-                onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
+            <ObjectRow
+              label="الرصيد الآن"
+              value={<Money value={moneyText(fundBalance(state.movements, fund.id))} />}
+              trailing={belowZero ? <StatusBadge tone="problem" label="تحت الصفر" /> : undefined}
+            />
+            {/* §2.1: مسودة الصندوق صفّها MovementRow — دائرة اتجاهها
+                ولونه وشارة «لم يُحفظ» (كانت ObjectRow بقلم وكلمة
+                ملحومة). */}
+            {draft ? (
+              <MovementRow
+                label={draft.note || MOVEMENT_OP_WORDS[draft.op]}
+                caption={`${MOVEMENT_OP_WORDS[draft.op]} · ${FUNDS.find((f) => f.id === draft.fund)?.name ?? FUNDS.find((f) => f.id === draft.from)?.name}`}
+                value={filsToMoneyString(draft.amount)}
+                direction={draft.type === 'in' ? 'in' : 'out'}
+                draft
+                onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${draft.id}` })}
               />
-            ))}
+            ) : null}
+            {/* §8 (ورقة الصندوق ← 2.1): حركاته بالصف نفسه الذي ترسم به
+                «الحركات» — الدائرة واللون من direction/TransferRow،
+                والتاريخ وحده تحت المبلغ (78د)، وشارة العبور على
+                صاحبها. */}
+            {fundMovements.map((m) =>
+              m.type === 'transfer' ? (
+                <TransferRow
+                  key={m.id}
+                  from={FUNDS.find((f) => f.id === m.from)?.name ?? '—'}
+                  to={FUNDS.find((f) => f.id === m.to)?.name ?? '—'}
+                  caption={m.note || MOVEMENT_OP_WORDS[m.op]}
+                  value={filsToMoneyString(m.amount)}
+                  time={dateDisplay(m.date) ?? undefined}
+                  onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
+                />
+              ) : (
+                <MovementRow
+                  key={m.id}
+                  label={m.party ?? m.note ?? MOVEMENT_OP_WORDS[m.op]}
+                  caption={m.party ? `${MOVEMENT_OP_WORDS[m.op]} · ${FUNDS.find((f) => f.id === m.fund)?.name}` : FUNDS.find((f) => f.id === m.fund)?.name}
+                  value={filsToMoneyString(m.amount)}
+                  direction={m.type === 'in' ? 'in' : 'out'}
+                  time={dateDisplay(m.date) ?? undefined}
+                  badge={
+                    crossed.has(m.id) && !state.amountsHidden
+                      ? { label: 'صارت تحت الصفر', tone: 'problem' }
+                      : undefined
+                  }
+                  onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
+                />
+              ),
+            )}
           </Surface>
         </SheetBody>
       </ObjectSheet>

@@ -535,6 +535,9 @@ export const arDomains = {
   'sr.askAbout': { kind: 'screen-reader', text: 'اسأل مايكرو عن {label}' },
   'lab.h.askPanel': { kind: 'title', text: 'لوحة المساعد Ask' },
   'lab.h.askContextChip': { kind: 'title', text: 'رقاقة سياق السؤال' },
+  // MICRO-ASK-CHAT-1.0 §2.1 — the caption sample's row label (the
+  //  two-line header mode).
+  'lab.h.askContextChipCaption': { kind: 'title', text: 'سطران: المشروع والتعليق' },
   'lab.h.askUserMessage': { kind: 'title', text: 'رسالة المستخدم' },
   'lab.h.askAnswer': { kind: 'title', text: 'جواب Micro النصي' },
   'lab.h.askComputedResult': { kind: 'title', text: 'رقم محسوب ومصدره' },

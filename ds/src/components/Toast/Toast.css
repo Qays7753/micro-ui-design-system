@@ -22,6 +22,12 @@
   z-index: var(--mds-layer-toast);
   max-width: var(--mds-size-toast-tablet-max-width);
   margin-inline: auto;
+  /* البند 190 (مغلق): حركة الدخول صعدت إلى الكتلة الأولى — كانت
+     قاعدة «.mds-toast» ثانية عند السطر 84 (6c6596c3، نقل حركة
+     التوست) فكسرت stylelint/no-duplicate-selectors. الدمج بلا أي
+     تغيير سلوكي: المعرّف نفسه والخصائص لا تتقاطع مع ما بينهما،
+     وتفضيل الحركة تحت reduce يبقى أعلى خصوصية فلا يمسه الترتيب. */
+  animation: mds-toast-in var(--mds-motion-toast-in) var(--mds-motion-ease-micro);
 }
 
 .mds-toast-text {
@@ -79,10 +85,6 @@
   to {
     opacity: 1;
   }
-}
-
-.mds-toast {
-  animation: mds-toast-in var(--mds-motion-toast-in) var(--mds-motion-ease-micro);
 }
 
 .mds-toast--closing {

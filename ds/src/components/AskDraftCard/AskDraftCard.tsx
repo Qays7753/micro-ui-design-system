@@ -14,7 +14,9 @@
  *   app: the card writes no color and no sign of its own.
  * - §5.1 anatomy: surface + border.field + radius.lg + padding 16, no
  *   shadow; the header (icon 20, title label-strong, StatusBadge at the
- *   end); the ONE prominent value (Money lg for a number, or
+ *   end); the ONE prominent value (Money lg for a number — the hero 40
+ *   of §5.1 is prepared but blocked by Money's own cascade bug, item
+ *   193 in DIAGNOSIS-PHONE; the switch is one line when it lands — or
  *   title-section up to two lines for a string); the rows (label
  *   text-secondary at the start, value body-strong at the end, wrapping,
  *   40 high — 48 while pressed, line-table between; the first four when
@@ -281,6 +283,13 @@ export function AskDraftCard({
       }
       return (
         <div className={['mds-ask-draft-value mds-ask-draft-value--amount', flashClass].filter(Boolean).join(' ')} key={valueKey}>
+          {/* §5.1: المبلغ بارز بـdisplay-hero 40 — المقاس وصل في Money باسم
+              size="hero" (القرار 85 §8) لكنه لا يُطبق بعد: قاعدة أساس
+              Money ‏`.mds-money:not(.mds-number-lg)` بخصوصية 0,2,0 تتغلب
+              على `.mds-money--hero` ‏0,1,0 فيُعرض 16px (البند 193 في
+              DIAGNOSIS-PHONE — قياس حي بالمحركين). حتى إصلاح صاحب Money
+              تبقى البطاقة على lg (number-lg 28 يعمل)، والتبديل سطر
+              واحد هنا بعد الإصلاح. */}
           <Money value={value} size="lg" direction={direction} muted={state === 'cancelled' || state === 'undone' || state === 'expired'} />
         </div>
       );

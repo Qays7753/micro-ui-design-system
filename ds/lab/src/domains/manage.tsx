@@ -260,11 +260,23 @@ function StatementGarden() {
           {
             title: 'قائمة الدخل',
             rows: [
-              { mode: 'item', label: 'المبيعات', amount: { value: 1420 } },
-              { mode: 'item', label: 'المرتجعات والخصومات', amount: { value: -35 } },
-              { mode: 'subtotal', label: 'صافي المبيعات', amount: { value: 1385 } },
-              { mode: 'item', label: 'المصاريف', amount: { value: -1073 } },
-              { mode: 'total', label: 'صافي الربح', amount: { value: 312 } },
+              // القرار 85 §2.4: قائمة الدخل كاملة — المبيعات والمردودات
+              // خضراء والمصاريف بترولية بلا «−» و«خسارتك» حمراء بلا
+              // إشارة والصفر والمجاميع العادية عادية.
+              { mode: 'item', label: 'المبيعات', amount: { value: '720.000', direction: 'in' } },
+              { mode: 'item', label: 'المرتجعات والخصومات', amount: { value: '20.000', direction: 'out' } },
+              { mode: 'subtotal', label: 'صافي المبيعات', amount: { value: '700.000', direction: 'in' } },
+              { mode: 'item', label: 'المصاريف', amount: { value: '445.250', direction: 'out' } },
+              { mode: 'item', label: 'نفقات صفر', amount: { value: '0.000', direction: 'out' } },
+              { mode: 'total', label: 'صافي الربح', amount: { value: '254.750', direction: 'in' } },
+            ],
+          },
+          {
+            title: 'شهر فيه خسارة',
+            rows: [
+              { mode: 'item', label: 'صافي المبيعات', amount: { value: '300.000', direction: 'in' } },
+              { mode: 'item', label: 'المصاريف', amount: { value: '440.000', direction: 'out' } },
+              { mode: 'total', label: 'خسارتك', amount: { value: '140.000', direction: 'loss' } },
             ],
           },
         ]}
@@ -373,7 +385,10 @@ function ManageFinanceCompose() {
             { value: 'collect', label: ar['manage.qaCollectPay'].text, fullLabel: ar['manage.opCollectPay'].text, icon: <OpCollectPayIcon /> },
             { value: 'expense', label: ar['manage.qaExpense'].text, fullLabel: ar['manage.opExpense'].text, icon: <OpExpenseIcon /> },
             { value: 'owner', label: ar['manage.qaOwner'].text, fullLabel: ar['manage.opOwner'].text, icon: <OpOwnerIcon /> },
-            { value: 'transfer', label: 'تحويل', fullLabel: 'تحويل بين الحسابات', icon: <OpCollectPayIcon /> },
+            /* القرار 85 §4: «تحويل» تبقى بسهميها المتقابلين — بعد أن صارت
+               OpCollectPayIcon يدَين بعملة (hand-coins) لصاحبيها،
+               أصبح سهم التحويل من TransferIcon وحده. */
+            { value: 'transfer', label: 'تحويل', fullLabel: 'تحويل بين الحسابات', icon: <TransferIcon /> },
             { value: 'withdraw', label: 'سحب', fullLabel: 'سحب نقدي', icon: <OpOwnerIcon /> },
           ]}
           onPress={(v) => setGridMsg(v)}

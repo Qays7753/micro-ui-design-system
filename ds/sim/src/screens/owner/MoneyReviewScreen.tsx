@@ -125,7 +125,15 @@ function SettleFundSheet({
           leading={false}
           label={debt.party}
           caption={`${DEBT_KIND_WORDS[debt.kind]} · ${debt.side === 'forYou' ? 'لك' : 'عليك'}`}
-          trailing={<Money value={filsToMoneyString(debt.remaining)} />}
+          /* القرار 85 §2.3: المبلغ بمعنى جهته (لك أخضر/عليك بترولي)
+             والقارئ يسمع كلمة الدين من srDebt. */
+          trailing={
+            <Money
+              value={filsToMoneyString(debt.remaining)}
+              direction={debt.side === 'forYou' ? 'in' : 'out'}
+              srDebt={debt.side}
+            />
+          }
         />
         <FundPicker
           label="الصندوق"
