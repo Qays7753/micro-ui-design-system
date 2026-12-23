@@ -1,15 +1,19 @@
-/** 
+/**
  * FinanceScreen — «المالية» (م1 §2.7): the header (no operation button —
  * ملاحظات المالك 0.3.14: the quick actions are the only entry here), the hero
  * with the live total / diff / source (real HeroSurface, live §5.2 numbers),
  * the REAL PeriodSwitcher (the visible week drives the chart), the real 8.1
- * weekly bars, the needs-you rows (drafts real ObjectRow، المتأخرة DebtCard
- * الحقيقية)، و«فلوسك» (القرار 79أ): شبكة 2×2 — درج الكاش والحساب فوق
- * و«لك» و«عليك» تحت (الرقم number-lg والمجاميع هنا وحدها)، و«حوّل» فعل
- * نصي في سطر العنوان، والمحفظة صف واحد تحتها حين رصيدها غير صفر، وقسما
- * القائمتين «مين عليه لك» و«لمين عليك» (قسم «لك وعليك» المستقل حُذف —
- * ف13)، والحركات MovementRow/TransferRow بالتاريخ وحده (78د) — وكل مبلغ
- * في الشاشة بثلاث خانات عشرية وفاصل آلاف (79ز — الشكل الواحد).
+ * weekly bars, the needs-you rows (المتأخرة BalanceRow الحقيقية والمسودة
+ * MovementRow بشارة «لم يُحفظ»)، و«فلوسك» (القرار 79أ): شبكة 2×2 — درج
+ * الكاش والحساب فوق و«لك» و«عليك» تحت (الرقم number-lg والمجاميع هنا
+ * وحدها)، و«حوّل» فعل نصي في سطر العنوان، والمحفظة صف واحد تحتها حين
+ * رصيدها غير صفر، وقسما القائمتين «مين عليه لك» و«لمين عليك» (قسم «لك
+ * وعليك» المستقل حُذف — ف13)، والحركات MovementRow/TransferRow بالتاريخ
+ * وحده (78د) — وكل مبلغ في الشاشة بثلاث خانات عشرية وفاصل آلاف (79ز —
+ * الشكل الواحد). القرار 85 (جولة 0.20.0): كل مبلغ بمعناه من direction —
+ * «لك» أخضر و«عليك» بترولي في البلاطة والصف (ف5)، والمحفظة تحت الصفر
+ * حمراء بـ«−» وشارة «تحت الصفر» (§2.2)، والمسودة دائرة اتجاهها وشارة
+ * «لم يُحفظ» (§2.1)، وشارة «صارت تحت الصفر» على حركة عبور الصفر (§2.1).
  */
 import {
   ArrowDownLeftIcon,
@@ -28,6 +32,7 @@ import {
   ObjectRow,
   PeriodSwitcher,
   Section,
+  StatusBadge,
   Surface,
   Tile,
   TransferRow,
@@ -51,6 +56,7 @@ import type { Debt } from '../../data/types';
 import { useOpenedMark } from '../../motion/useOpenedMark';
 import { movementSearchText } from '../barSearch';
 import { dateDisplay, filsToMoneyString } from '../../format';
+import { crossedZeroIds } from './MovementsScreen';
 
 /** ISO 'YYYY-MM-DD' → 'D/M/YYYY' (PeriodSwitcher's date words). */
 function isoToDmy(iso: string): string {
@@ -144,6 +150,9 @@ export function FinanceScreen() {
   const movementMatches = (m: { id: string; party: string | null; note: string }) =>
     !searchQuery || movementSearchText(m).includes(searchQuery);
   const drafts = view.movements.filter((m) => !m.saved).filter(movementMatches);
+  // القرار 85 §2.1: شارة «صارت تحت الصفر» على الحركة التي عبرت الصفر
+  // وحدها — المحدّد المشترك نفسه الذي ترسم به «الحركات» (ح9 المحفظة).
+  const crossed = crossedZeroIds(view.movements);
   const overdue = view.debts.filter(
     (d) => d.side === 'forYou' && d.overdue && !d.settled && (!searchQuery || d.party.includes(searchQuery)),
   );
@@ -290,13 +299,17 @@ export function FinanceScreen() {
             {/* الفحص 37 (خلط أيقونة/بلا أيقونة في سطح واحد): أيقونة المسودة
                 حُذفت — التسمية تحمل «مسودة» أصلاً (C1/C5: لا معلومة مرتين
                 وما لا يحمل معلومة لا يأخذ مساحة)، وصف المتأخرة بلا علامة
-                فتوحّد الصفان. */}
+                فتوحّد الصفان. القرار 85 §2.1: المسودة MovementRow — دائرة
+                اتجاهها ولون اتجاهها وشارة «لم يُحفظ» (الكلمة من الشارة
+                الآن فصار label الوصف نفسه بلا لحام «مسودة ·»). */}
             {drafts.map((m) => (
-              <ObjectRow
+              <MovementRow
                 key={m.id}
-                label={`مسودة\u00A0·\u00A0${m.note}`}
+                label={m.note || MOVEMENT_OP_WORDS[m.op]}
                 caption={`${m.type === 'in' ? 'داخل' : 'خارج'}\u00A0·\u00A0${FUNDS.find((f) => f.id === m.fund)?.name} ${whenLine(m.date, m.time)}`}
-                value={<Money value={filsToMoneyString(m.amount)} flow={m.type} />}
+                value={filsToMoneyString(m.amount)}
+                direction={m.type === 'in' ? 'in' : 'out'}
+                draft
                 {...openedMark(`object:${m.id}`)}
                 onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
               />
@@ -306,6 +319,7 @@ export function FinanceScreen() {
                 label="المستحقات المتأخرة"
                 caption={pluralAr(overdue.length, { zero: 'لا عملاء', one: 'من عميل واحد', two: 'من عميلين', few: `من ${overdue.length} عملاء`, many: `من ${overdue.length} عميل` })}
                 amount={filsToMoneyString(overdue.reduce((sum, d) => sum + d.remaining, 0))}
+                direction="in"
                 onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${overdue[0]!.id}` })}
               />
             ) : null}
@@ -369,7 +383,11 @@ export function FinanceScreen() {
             contentHeight
             label="لك"
             leading={<ArrowDownLeftIcon size={20} />}
-            value={<Money size="lg" value={filsToMoneyString(summary.forYou)} />}
+            /* القرار 85 §2.3: بلاطة «لك» أخضر — المعنى من Money/direction
+               (دائرة البلاطة 24 تنتظر شكل البلاطات من Claude Design —
+               البلاطة لا تقبل معنى بعد)، والقارئ يسمع «لك 82 ديناراً…»
+               من srDebt لا كلمة الدخل. */
+            value={<Money size="lg" value={filsToMoneyString(summary.forYou)} direction="in" srDebt="forYou" />}
             trailing={forYouCounted}
             onPress={() => document.getElementById('finance-for-you')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
           />
@@ -378,24 +396,30 @@ export function FinanceScreen() {
             contentHeight
             label="عليك"
             leading={<ArrowUpRightIcon size={20} />}
-            value={<Money size="lg" value={filsToMoneyString(summary.againstYou)} />}
+            value={<Money size="lg" value={filsToMoneyString(summary.againstYou)} direction="out" srDebt="againstYou" />}
             trailing={againstYouCounted}
             onPress={() => document.getElementById('finance-against-you')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
           />
         </div>
         {/* القرار 79أ: المحفظة صف واحد تحت الشبكة مباشرة في القسم نفسه —
             أيقونة Wallet 20 و«المحفظة» والرصيد في النهاية (صف عادي
-            row-plain بأيقونة، ليس بلطة). الرصيد السالب بإشارته الحقيقية
-            U+2212 وباللون نفسه — لا أقواس ولا أحمر (79أ: السالب باللون
-            نفسه). المسافة عن الشبكة layout.surface-to-surface من Section
-            نفسه (gap العنوان-إلى-السطح لا يسري بين أبناء — السطح بعد
-            الشبكة بفجوة السطح من الشبكة عبر sim-funds-row-gap). */}
+            row-plain بأيقونة، ليس بلطة). القرار 85 §2.2: أي رصيد تحت
+            الصفر أحمر بإشارته «−» (من Money نفسها) ومعه شارة «تحت الصفر»
+            (problem — §5)، وتختفي الشارة مع الإخفاء (§6/ف17: لا يُعرف
+            صندوق تحت الصفر). المسافة عن الشبكة layout.surface-to-surface
+            من Section نفسه (gap العنوان-إلى-السطح لا يسري بين أبناء —
+            السطح بعد الشبكة بفجوة السطح من الشبكة عبر sim-funds-row-gap). */}
         {walletVisible ? (
           <Surface density="list" className="sim-funds-wallet">
             <ObjectRow
               leading={<FundWalletIcon size={20} />}
               label="المحفظة"
               value={<Money value={filsToMoneyString(walletBalance)} />}
+              trailing={
+                walletBalance < 0 && !amountsHidden ? (
+                  <StatusBadge tone="problem" label="تحت الصفر" />
+                ) : undefined
+              }
               {...openedMark('object:wallet')}
               onPress={() => dispatch({ type: 'ui/openSheet', id: 'object:wallet' })}
             />
@@ -414,7 +438,10 @@ export function FinanceScreen() {
               (مقرر: «لا بطاقة لكل طرف»)، والفاصل الرفيع بين الصفوف من
               المكتبة (75أ — density="list"). بلا علامة كيان حرفية (فحص
               13.10/C5/القرار 33)، وأ.3: خط الدفع يظهر في الدفع الجزئي
-              وحده بنصه «دُفع X من Y د» و«متأخر» في الوصف للمتأخر. */}
+              وحده بنصه «دُفع X من Y د» و«متأخر» في الوصف للمتأخر.
+              القرار 85 §2.3: الصف نفسه بالمعنى — لك دائرة خضراء ومبلغ
+              أخضر، وعليك دائرة بترولية ومبلغ بترولي (direction — الدين
+              نفسه بلونه الواحد في البلاطة والصف والورقة، ف5). */}
           {forYouDebts.length ? (
             <Section label="مين عليه لك" id="finance-for-you" data-section-kind="data">
               <Surface density="list">
@@ -424,6 +451,7 @@ export function FinanceScreen() {
                     label={d.party}
                     caption={debtCaption(d, amountsHidden)}
                     amount={filsToMoneyString(d.remaining)}
+                    direction="in"
                     {...openedMark(`object:${d.id}`)}
                     onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
                   />
@@ -440,6 +468,7 @@ export function FinanceScreen() {
                     label={d.party}
                     caption={debtCaption(d, amountsHidden)}
                     amount={filsToMoneyString(d.remaining)}
+                    direction="out"
                     {...openedMark(`object:${d.id}`)}
                     onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
                   />
@@ -484,6 +513,14 @@ export function FinanceScreen() {
                     الحركة عند الضغط (كان whenLine يلحمهما معاً). */
                 time={dateDisplay(m.date) ?? undefined}
                 landed={landedIds.includes(m.id) ? 'frequent' : undefined}
+                /* القرار 85 §2.1: شارة «صارت تحت الصفر» على الحركة التي
+                    عبرت الصفر وحدها — المحدّد المشترك نفسه (ح9 المحفظة
+                    20.000 ← −3.000)، وتختفي مع الإخفاء (§6). */
+                badge={
+                  crossed.has(m.id) && !amountsHidden
+                    ? { label: 'صارت تحت الصفر', tone: 'problem' }
+                    : undefined
+                }
                 {...openedMark(`object:${m.id}`)}
                 onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
               />

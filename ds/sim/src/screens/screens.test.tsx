@@ -183,8 +183,13 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByText('رصيدك')).toBeTruthy();
     expect(screen.getByText(/في 3 صناديق/)).toBeTruthy();
     expect(screen.getByText(/أعلى من أمس/)).toBeTruthy();
-    // The draft row is a REAL ObjectRow (the map names it so).
-    expect(screen.getByText('مسودة · طباعة ملصق أسعار')).toBeTruthy();
+    // القرار 85 §2.1: صف المسودة صار MovementRow — دائرة اتجاهه ولونه
+    // وشارة «لم يُحفظ» (كان ObjectRow بتسمية «مسودة · …» ملحومة).
+    const draftRow = [...document.querySelectorAll('.mds-movement-row')].find((el) =>
+      el.textContent?.includes('طباعة ملصق أسعار'),
+    );
+    expect(draftRow).toBeTruthy();
+    expect(draftRow!.textContent).toContain('لم يُحفظ');
     // القرار 79أ ثم 81ب-4 (22/12/2026): «حوّل» حُذف من عنوان «فلوسك» —
     // «تحويل» زر في الدرج وحده (فعل واحد في مكان واحد)، والشبكة 2×2:
     // درج الكاش والحساب فوق و«لك» و«عليك» تحت — بلا مربع «تحويل»

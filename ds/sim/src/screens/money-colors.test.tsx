@@ -146,3 +146,94 @@ describe('القرار 85 — الحركات (§2.1)', () => {
     expect([...body!.querySelectorAll('.mds-status-badge')].every((b) => b.textContent !== 'صارت تحت الصفر')).toBe(true);
   });
 });
+
+describe('القرار 85 — المالية (§2.2/§2.3)', () => {
+  test('بلاطتا «لك» و«عليك» بلون معناهما، وصفوف الديون بدائرتها، والمحفظة تحت الصفر حمراء بشارتها، والمسودة بشارة «لم يُحفظ»', async () => {
+    render(
+      <SimProvider>
+        <App />
+      </SimProvider>,
+    );
+    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'المالية')!;
+    await press(tab);
+    await settleTransition();
+    const body = document.querySelector('[data-sim-screen-body="finance"]');
+    expect(body).toBeTruthy();
+
+    // §2.3: بلاطة «لك» أخضر و«عليك» بترولي — المعنى من Money/direction
+    // (دائرة البلاطتين تنتظر شكل البلاطات من Claude Design).
+    const forTile = [...body!.querySelectorAll('.mds-tile')].find((t) => t.textContent?.startsWith('لك'));
+    const againstTile = [...body!.querySelectorAll('.mds-tile')].find((t) => t.textContent?.startsWith('عليك'));
+    expect(forTile?.querySelector('.mds-money--in')).toBeTruthy();
+    expect(againstTile?.querySelector('.mds-money--out')).toBeTruthy();
+    // ف5 (نصفها الظاهر هنا): الدين نفسه بلونه في البلاطة وفي صفه
+    const forRow = [...body!.querySelectorAll('#finance-for-you .mds-balance-row')].find((r) =>
+      r.textContent?.includes('سلمى الحوراني'),
+    );
+    expect(forRow?.className).toContain('mds-balance-row--in');
+    expect(forRow?.querySelector('.mds-money--in')).toBeTruthy();
+    const againstRow = [...body!.querySelectorAll('#finance-against-you .mds-balance-row')].find((r) =>
+      r.textContent?.includes('مؤسسة الخطيب'),
+    );
+    expect(againstRow?.className).toContain('mds-balance-row--out');
+    expect(againstRow?.querySelector('.mds-money--out')).toBeTruthy();
+
+    // §2.2: المحفظة تحت الصفر — «−3.000» حمراء بشارة «تحت الصفر»
+    const walletRow = [...body!.querySelectorAll('.sim-funds-wallet .mds-object-row')].find((r) =>
+      r.textContent?.includes('المحفظة'),
+    );
+    expect(walletRow).toBeTruthy();
+    expect(walletRow!.querySelector('.mds-money--below')).toBeTruthy();
+    expect(walletRow!.textContent).toContain('−3.000');
+    const walletBadge = [...walletRow!.querySelectorAll('.mds-status-badge')].find(
+      (b) => b.textContent === 'تحت الصفر',
+    );
+    expect(walletBadge).toBeTruthy();
+
+    // §2.1: مسودة «يحتاجك» MovementRow — دائرة اتجاهها وشارة «لم يُحفظ»
+    const draftRow = [...body!.querySelectorAll('.mds-movement-row')].find((r) =>
+      r.textContent?.includes('طباعة ملصق أسعار'),
+    );
+    expect(draftRow).toBeTruthy();
+    expect(draftRow!.className).toContain('mds-movement-row--out');
+    expect(draftRow!.textContent).toContain('لم يُحفظ');
+  });
+
+  test('§6/ف17: مع الإخفاء تختفي شارة «تحت الصفر» عن المحفظة ويبقى مبلغها «•••• د» بلا إشارة', async () => {
+    render(
+      <SimProvider>
+        <App />
+      </SimProvider>,
+    );
+    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByRole('button', { name: 'القائمة' }));
+    await screen.findByText('مشاريعي');
+    const toggle = document.querySelector('.mds-side-panel .mds-toggle-input') as HTMLInputElement;
+    if (!toggle.checked) {
+      fireEvent.click(toggle);
+      await act(async () => {
+        await new Promise((r) => setTimeout(r, 80));
+      });
+    }
+    await waitFor(() => {
+      expect((document.querySelector('.mds-side-panel .mds-toggle-input') as HTMLInputElement).checked).toBe(true);
+    });
+    fireEvent.keyDown(document, { key: 'Escape' });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 120));
+    });
+    const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'المالية')!;
+    await press(tab);
+    await settleTransition();
+    const body = document.querySelector('[data-sim-screen-body="finance"]');
+    const walletRow = [...body!.querySelectorAll('.sim-funds-wallet .mds-object-row')].find((r) =>
+      r.textContent?.includes('المحفظة'),
+    );
+    expect(walletRow).toBeTruthy();
+    // §6: كل مبلغ «•••• د» بلا إشارة — ولا شارة «تحت الصفر» (ف17)
+    expect(walletRow!.textContent).toContain('••••');
+    expect(walletRow!.textContent).not.toContain('−');
+    expect([...walletRow!.querySelectorAll('.mds-status-badge')].every((b) => b.textContent !== 'تحت الصفر')).toBe(true);
+  });
+});
