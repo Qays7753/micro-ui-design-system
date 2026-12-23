@@ -22,8 +22,10 @@ import type { DataState } from '../../lib/types';
  * Money sizes (BRIEF 23.18 + القرار 85 §8): md = amount-row 16/24/600
  * (rows, debts), lg = number-lg 28/36/500 with digit tracking (large
  * figures outside Metric), hero = display-hero 40/48/500 (the «اسأل»
- * card's prominent value, MICRO-ASK-CHAT-1.0 §5.1 — one per card, and
- * the one step down when the number exceeds 7 خانات is number-lg).
+ * card's prominent value, MICRO-ASK-CHAT-1.0 §5.1 — one per card).
+ * §8-1: when the number exceeds 7 خانات («1,472.000») EVERY size steps
+ * down one step: md 16→14 (label-strong), lg 28→22 (title-section),
+ * hero 40→28 (number-lg).
  */
 export type MoneySize = 'md' | 'lg' | 'hero';
 

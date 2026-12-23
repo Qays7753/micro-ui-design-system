@@ -134,14 +134,6 @@ function clockTime(): string {
   );
 }
 
-const ROLE_WORD: Record<string, string> = {
-  owner: 'مالك',
-  driver: 'سائق',
-  supplier: 'مورد',
-  reviewer: 'مراجعة المنصة',
-  guest: 'زائر',
-};
-
 /** القرار 74(هـ): نص «انسخ» — الجواب كله نصاً واحداً كما تعرضه
  *  الشاشة: جُمله، ونتيجته المحسوبة، وجدوله، وبطاقة نقله (بلا عناصر
  *  الواجهة — لا «اضغط لفتح الكائن» ولا أزرار المسودة)، والمبالغ تخفى
@@ -300,17 +292,20 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
   }, [storeResult, session]);
 
   const role = askRoleOf(state);
-  const roleWord = ROLE_WORD[state.role ?? 'owner'] ?? 'مالك';
-  // R4-42: المورد بلا مشروع (القرار 50) — اسم عمله في رقاقة السياق لا
-  //  احتياط لاتيني يقرأ كأنه اسم مشروع، وترحيبه بصيغة سوقه. وقرار 73و:
-  //  الاحتياط «مايكرو» بالعربية حيث يقع.
+  // R4-42: المورد بلا مشروع (القرار 50) — اسم عمله في سطر الرأس الأول
+  // لا احتياط لاتيني يقرأ كأنه اسم مشروع. وقرار 73و: الاحتياط «مايكرو»
+  // بالعربية حيث يقع.
   const SUPPLIER_BUSINESS_NAME = 'مخبز الأصيل للجملة';
   const projectName =
     role === 'supplier'
       ? SUPPLIER_BUSINESS_NAME
       : PROJECTS.find((pr) => pr.id === state.project)?.name ?? 'مايكرو';
-  // رقاقة السياق (K2.1/§7.2): الشاشة · المشروع · الدور — من الحالة الحية.
-  const contextLabel = `${SCREEN_NAMES[state.ui.screen as keyof typeof SCREEN_NAMES] ?? projectName} · ${projectName} · ${roleWord}`;
+  /* §2.1 (MICRO-ASK-CHAT-1.0): الرأس سطران — المشروع (label-strong) في
+   * الأول، وتحته «من: {الشاشة التي فُتحت منها المحادثة}». الدور لم يعد
+   * في الرأس (الكلمة واحدة زائدة عن سطرَي القرار). */
+  const screenName = SCREEN_NAMES[state.ui.screen as keyof typeof SCREEN_NAMES] ?? projectName;
+  const contextLabel = projectName;
+  const contextCaption = `من: ${screenName}`;
   const hidden = state.amountsHidden;
 
   const send = (text: string) => {
@@ -510,6 +505,7 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
     <>
       <AskPanel
         label={contextLabel}
+        caption={contextCaption}
         value={question}
         state={state.toggles.offline ? 'offline' : 'idle'}
         onChange={setQuestion}
@@ -523,14 +519,11 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
            فوق مربع الكتابة في المنطقة العائمة، ومع أول رسالة يعود
            الالتصاق بالأسفل. R4-42: المورد بلا مشروع — ترحيب بصيغة
            سوقه لا «في {مشروع}». */
+        /* §2.2 (MICRO-ASK-CHAT-1.0): الترحيب «كيف أساعدك اليوم؟» — اسم
+           المشروع صار في سطر الرأس الأول فلم يبق له موضع هنا (§1:
+           «الترحيب باسم المشروع في سطرين» ← سطر واحد بلا اسم). */
         empty={turns.length === 0}
-        welcome={
-          turns.length === 0
-            ? role === 'supplier'
-              ? 'كيف أساعدك في سوقك اليوم؟'
-              : `كيف أساعدك في ${projectName} اليوم؟`
-            : undefined
-        }
+        welcome={turns.length === 0 ? 'كيف أساعدك اليوم؟' : undefined}
         suggestions={turns.length === 0 ? suggestionPool(role, asked).slice(0, 6) : undefined}
         onSuggestion={onSuggestion}
         // ح26 — مسودة Ask تُحفظ داخل الشاشة فتمرر onClosed (يصل Sheet عبر

@@ -111,7 +111,12 @@ describe('MovementRow (BATCH2-SPECS §2.1)', () => {
     // ds-dup) and the text column shrinks so the end column stays inline.
     expect(container.querySelector('.mds-object-row-title')?.classList.contains('mds-clamp-2')).toBe(true);
     const css = readFileSync(join(__dirname, 'MovementRow.css'), 'utf8');
+    // the corrected §8-2 (the coordinator's 08ccf493 measurement: 132px row
+    // at 360): basis 0 keeps the END column on its line — basis AUTO let the
+    // row's flex-wrap relieve the pressure before the text ever squeezed.
+    expect(css).toMatch(/--money-text \.mds-object-row-text\s*\{[^}]*flex-basis: 0/s);
     expect(css).toMatch(/--money-text \.mds-object-row-text\s*\{[^}]*flex-shrink: 1/s);
+    expect(css).not.toMatch(/--money-text \.mds-object-row-text\s*\{[^}]*flex-basis: auto/s);
     const baseCss = readFileSync(join(__dirname, '../../base.css'), 'utf8');
     expect(baseCss).toMatch(/\.mds-clamp-2\s*\{[^}]*line-clamp: 2/s);
   });

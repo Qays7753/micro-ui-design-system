@@ -53,17 +53,33 @@
   margin-inline-start: var(--mds-space-2xs);
 }
 
-/* §8 fix 2 (القرار 85): the long name breaks to TWO lines and the
-   amount keeps its column. The shared anatomy grows the text column to
-   max-content and never shrinks it, so a long title drops the END
-   column below (flex-wrap); the money rows invert that — the text
-   column shrinks, the title clamps to two lines (the OrderRow clamp
-   pair both engines honor), and the amount never leaves its row. */
+/* §8 fix 2 (القرار 85)، مصحّح بعد قياس المنسق عند 08ccf493 (360: الصف
+   الطويل 132 والصفوف السليمة 72): flex-basis:auto جعلت flex-wrap
+   الصف تُفرّغ الضغط قبل أن ينكمش النص — عمود النهاية التف تحت
+   الصف بعرض محتواه والاسم بقى سطراً واحداً مقصوصاً «…». الإصلاح:
+   أساس الصف تشريحي يبقى 0 (عمود النهاية لا يغادر سطره أبداً —
+   يضيف معه دائماً في السطر الأول)، والعمود النصي ينكمش تحت
+   الضغط بلا أرضية، والاسم ينكسر إلى سطرين داخل عموده (زوج
+   الحجز الذي يكرمه المحركان — نمط OrderRow نفسه). */
 .mds-movement-row--money-text .mds-object-row-text {
-  flex-basis: auto;
+  flex-basis: 0;
   flex-shrink: 1;
-  min-inline-size: 0;
+  /* The floor is BACK but RESPONSIVE (C2.2/البند 104): without any
+     floor the end column's min-content (a >7-khanat amount at 200%)
+     crushed the name into a 20px tower; with the FULL 96 floor even a
+     6-khanat amount pushed the end below at 320/100 (a regression the
+     probe caught). min(96, 34%) keeps the readable floor on wide rows
+     and yields on narrow ones: the crush is impossible, and when
+     floor+end cannot share the line the END wraps below the text (the
+     documented 104 behavior — the row grows a line, nothing is cut);
+     when they fit (every 100% case, «1,472.000» included) the amount
+     stays beside the name. */
+  min-inline-size: min(var(--mds-size-row-text-min-width), 34%);
 }
+
+/* §8-2: the title's own two-line clamp rides the SHARED .mds-clamp-2
+   (base.css — the one owner, applied on the title node in MovementRow.tsx);
+   nothing here duplicates it (ds-dup). */
 
 /* Loading end block (VISUAL-REVIEW-B item 6): the % skeleton inside the
    content-sized end span collapsed to 0 (only the 44 mark rendered).

@@ -187,6 +187,30 @@
   line-height: var(--mds-type-number-lg-line);
 }
 
+/* §8-1 (القرار 85) — الصفوف والبلاطات: the md amount (amount-row
+   16/24/600) steps to label-strong's 14/20 when the number exceeds
+   7 خانات («1,472.000 د» — the tile measurement): the weight stays
+   the amount's own 600 and the family stays text, the digits alone
+   lose one step so the value never leaves its tile and never pushes
+   the end column below the name (§8-2's 200% row measurement). */
+.mds-money--md.mds-money--shrunk {
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+}
+
+/* §8-1 (القرار 85) + ف18 — الدرجة الثانية داخل بلاطات 2×2 وحدها: على
+   الشاشات الضيقة (بلاطة «عليك» ‏≈136 على عرض 320) الرقم فوق 7 خانات
+   («1,472.000 د») لا يستقر في البلاطة حتى بعد درجته الأولى (lg→22 ≈
+   122px > منطقة القيمة 104px) — قياس المسبار tile-money-escapes. داخل
+   البلاطة وحدها يأخذ درجة ثانية إلى amount-row 16 (≈89px) فلا يخرج؛
+   المال خارج البلاطات لا يمسّه هذا التخصيص أبداً. */
+@media (max-width: 350px) {
+  .mds-tile .mds-money--lg.mds-money--shrunk {
+    font-size: var(--mds-type-amount-row-size);
+    line-height: var(--mds-type-amount-row-line);
+  }
+}
+
 /* MICRO-ASK-CHAT-1.0 §5.1: the «اسأل» card's prominent value —
    type.display-hero 40/48/500 (القرار 85 §8: one per card). */
 .mds-money--hero {

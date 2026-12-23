@@ -107,7 +107,10 @@ export function Money({
     effectiveDirection === 'loss' && !zero ? 'mds-money--loss' : '',
     result.sign === '−' ? 'mds-money--below' : '',
     hidden ? 'mds-money--hidden' : '',
-    longNumber && (size === 'lg' || size === 'hero') ? 'mds-money--shrunk' : '',
+    /* §8-1: the step-down rides EVERY size now — md 16→14 (label-strong)
+       joins lg 28→22 and hero 40→28: «1,472.000 د» never leaves its tile
+       nor drops below the name (the §8-2 200% row measurement). */
+    longNumber ? 'mds-money--shrunk' : '',
     muted ? 'mds-money--muted' : '',
     unknown ? 'mds-money--unknown' : '',
     disabled ? 'mds-money--disabled' : '',
