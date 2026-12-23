@@ -66,11 +66,12 @@ describe('conf93 ج3 — شكل مواعيد الدفع (§3)', () => {
       );
     });
     await settle(300);
-    const row = [...document.querySelectorAll('button')].find(
-      (b) => (b.textContent ?? '').includes('إيجار المحل') && (b.textContent ?? '').includes('1/10/2026'),
-    );
+    const row = [...document.querySelectorAll('[data-ds-check="object-row"]')].find(
+      (r) => (r.textContent ?? '').includes('إيجار المحل') && (r.textContent ?? '').includes('1/10/2026'),
+    ) as HTMLElement;
     expect(row).toBeTruthy();
-    press(row!);
+    fireEvent.pointerDown(row!, { pointerId: 1, pointerType: 'touch' });
+    fireEvent.pointerUp(row!, { pointerId: 1, pointerType: 'touch' });
     await settle(300);
     expect(document.body.textContent).toContain('لن أدفعه هذه المرة');
     const edit = [...document.querySelectorAll('button')].find(

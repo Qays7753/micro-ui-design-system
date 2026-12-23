@@ -42,8 +42,9 @@ export function CollectPayForm({
   onDismiss: () => void;
   recon: ReconMode | null;
   initialDirection?: 'collect' | 'pay';
-  /** conf92 ج1-2: «دفعت» على دفعة دين «عليك» — تعبئة السداد
-   *  والحفظ يمر بـpayment/pay الذري فيغلق الدفعة مع العملية. */
+  /** conf93 ج1: «دفعت» على دفعة دين «عليك» — تعبئة السداد
+   *  والحفظ يمر بـform/collectPay بoccurrence: السداد وإغلاق
+   *  الدفعة في معاملة reducer واحدة. */
   scheduleOcc?: import('./ExpenseForm').ScheduleOcc | null;
 }) {
   const dispatch = useSimDispatch();

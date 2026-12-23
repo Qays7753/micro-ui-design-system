@@ -40,6 +40,10 @@ export interface ScheduleOcc {
   dueOn: string;
   amount: number; // فلس
   name: string;
+  /** conf94 ب1-2 (PS-3): تصنيف الموعد المحفوظ — النموذج يفتح به
+   *  إن كان له مقابل في تصنيفات المصروف (إيجار/كهرباء وماء)،
+   *  وبلا مقابل يفتح فارغًا فيختار المستخدم — لا تخمين من الاسم. */
+  scheduleCategory?: string;
 }
 export function ExpenseForm({
   onDismiss,
@@ -49,13 +53,23 @@ export function ExpenseForm({
   onDismiss: () => void;
   recon: ReconMode | null;
   /** conf92 ج1-2: «دفعت» من مواعيد الدفع — تعبئة النموذج
-   *  والحفظ يمر بـpayment/pay الذري فيغلق الدفعة مع العملية. */
+   *  وoccurrence مع form/expense: الحفظ والإغلاق في معاملة واحدة. */
   scheduleOcc?: ScheduleOcc | null;
 }) {
   const dispatch = useSimDispatch();
   const state = useSim();
   const [amount, setAmount] = useState(recon ? filsToField(recon.amount) : scheduleOcc ? filsToField(scheduleOcc.amount) : '');
-  const [category, setCategory] = useState<string | null>(null);
+  /* conf94 ب1-2 (PS-3): النموذج المفتوح من «دفعت» يستهل
+   *  بتصنيف الموعد المحفوظ إذا كان له مقابل في تصنيفات المصروف —
+   *  إيجار → rent، وكهرباء وماء → utilities. لا مقابل ⇒ فارغ
+   *  فيختاره المستخدم — لا تخمين من الاسم أبدًا. */
+  const [category, setCategory] = useState<string | null>(() =>
+    scheduleOcc?.scheduleCategory === 'إيجار'
+      ? 'rent'
+      : scheduleOcc?.scheduleCategory === 'كهرباء وماء'
+        ? 'utilities'
+        : null,
+  );
   const [deliveryCost, setDeliveryCost] = useState('');
   const [payKind, setPayKind] = useState<PayKind>(recon ? 'full' : 'full');
   const [paidAmount, setPaidAmount] = useState('');
@@ -72,7 +86,7 @@ export function ExpenseForm({
    *  الأزرار السريعة وحدها (بلا تعبئة دفعة ولا مطابقة): إن
    *  وُجدت دفعة مفتوحة بالتصنيف نفسه (الإيجار↔إيجار) ضمن
    *  10 أيام، يظهر خيار غير محدد «هذا هو موعد: {الاسم}
-   *  {التاريخ}». تحديده مع الحفظ يغلق الدفعة (payment/pay)
+   *  {التاريخ}». تحديده مع الحفظ يغلق الدفعة بoccurrence على الفعل نفسه
    *  — لا إغلاق تلقائي (L11). */
   const ps11Occ = useMemo(() => {
     if (recon || scheduleOcc) return null;

@@ -104,9 +104,14 @@ describe('تفاصيل الدفعة و«دفعت» — 3.3 وPS-3/ق5 وPS-4 وP
   test('الصف يفتح التفاصيل، و«دفعت» يفتح النموذج معبّأً بلا تسجيل، وخيار PS-11 غير محدد', async () => {
     await openScreen();
     // اضغط صف «كهرباء وماء»
-    const row = [...document.querySelectorAll('button')].find((b) => (b.textContent ?? '').includes('كهرباء وماء'));
+    /* conf94 ب1-1: الصف الذي يحمل زر «دفعت» جذره role=button
+       لا <button> — نضغط جذر الصف نفسه. */
+    const row = [...document.querySelectorAll('[data-ds-check="object-row"]')].find(
+      (r) => (r.textContent ?? '').includes('كهرباء وماء'),
+    ) as HTMLElement;
     expect(Boolean(row)).toBe(true);
-    press(row!);
+    fireEvent.pointerDown(row, { pointerId: 1, pointerType: 'touch' });
+    fireEvent.pointerUp(row, { pointerId: 1, pointerType: 'touch' });
     await settle();
     // تفاصيل الدفعة
     expect(screen.getAllByRole('button', { name: 'دفعت' }).length).toBeGreaterThanOrEqual(1);
@@ -133,9 +138,10 @@ describe('سؤال الانقطاع — 2.6', () => {
     // السؤال (2.6) يفتح عند آخر دفعة فائتة وحدها (1/11) —
     // الصفان الفائتان (1/10 و1/11) كلاهما لإيجار المحل، والثاني
     // هو الذي يحمل شرط o.dueOn === w.lastDueOn.
-    const rows = [...document.querySelectorAll('button')].filter((b) => (b.textContent ?? '').includes('إيجار المحل'));
+    const rows = [...document.querySelectorAll('[data-ds-check="object-row"]')].filter((b) => (b.textContent ?? '').includes('إيجار المحل'));
     expect(rows.length).toBeGreaterThanOrEqual(2);
-    press(rows[1]!);
+    fireEvent.pointerDown(rows[1]!, { pointerId: 1, pointerType: 'touch' });
+    fireEvent.pointerUp(rows[1]!, { pointerType: 'touch' });
     await settle();
     expect(document.body.textContent).toContain('فاتت منه');
     expect(document.body.textContent).toContain('دفعتها كلها');

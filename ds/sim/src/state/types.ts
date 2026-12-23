@@ -683,11 +683,6 @@ export type SimAction =
   | { type: 'paymentOccurrence/skip'; scheduleId: string; dueOn: string }
   | { type: 'paymentOccurrence/reopen'; scheduleId: string; dueOn: string }
   /* ── conf91 ج3: الحساب الذري والفائتات (PS-4/PS-7) ── */
-  | { type: 'payment/pay'; input: {
-      scheduleId: string; dueOn: string; fund: FundId; amount: number;
-      op: 'expense' | 'pay'; category?: import('../data/types').ExpenseCategory; party: string | null;
-      note?: string;
-    } }
   | { type: 'movement/delete'; id: string }
   | { type: 'order/undoDelivery'; id: string } // P-75: إلغاء التسليم
   | { type: 'order/detrack'; id: string } // ح38: حذف من المتتبّع
