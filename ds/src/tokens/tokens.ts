@@ -628,6 +628,9 @@ export const tokens = {
       "tick": 60000
     },
     "keyboard": 280,
+    "ask": {
+      "receipt-hold": 420
+    },
     "brand": {
       "offset-max": 32,
       "welcome": {
