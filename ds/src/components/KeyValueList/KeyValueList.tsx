@@ -12,6 +12,9 @@
  * - Screen reader (§1.15-7): a real description list — dl, dt, dd.
  * - Motion: none (§1.15-5). 200%: the value breaks without a line
  *   ceiling (it is the content). 320: the well's width.
+ * - هـ.3 (MICRO-VISUAL-POLISH-1.0): `columns={2}` lays the pairs as
+ *   P3-like cells in a two-column grid (the market's dealing-info short
+ *   values). Default `1` keeps the vertical stack exactly as it was.
  */
 import { Skeleton } from '../Skeleton/index';
 import type { KeyValueItem, KeyValueListProps } from './KeyValueList.types';
@@ -50,6 +53,7 @@ function Value({ item }: { item: KeyValueItem }) {
 export function KeyValueList({
   items,
   variant = 'default',
+  columns = 1,
   state = 'idle',
   className,
   id,
@@ -60,6 +64,9 @@ export function KeyValueList({
   const classes = [
     'mds-key-value',
     variant === 'icon' ? 'mds-key-value--icon' : '',
+    /* هـ.3: العمودان يرسمان الأزواج خلايا P3 — الشبكة على الجذر
+     * نفسه فتصل كل حالات variant كما هي. */
+    columns === 2 ? 'mds-key-value--cols-2' : '',
     /* The state modifier rides the non-idle states only (its CSS rules
      * are real; idle is the unmodified base — the registry's rule). */
     state !== 'idle' ? `mds-key-value--${state}` : '',

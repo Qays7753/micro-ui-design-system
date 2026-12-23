@@ -104,7 +104,12 @@
   flex: none;
   flex-direction: column;
   align-items: flex-end;
-  justify-content: center;
+  /* أ6 (والمطابقة مع الصورة: الاسم والوقت على السطر نفسه — قياس الصورة
+     y 959..979 لكليهما): العمود يلتصق بأعلى الصف فأوله (الوقت) يجالس
+     سطر العنوان، وما تحته (الشارة) يجالس سطر الوصف — لا توسيط العمود
+     الذي كان ينزل الوقت بين السطرين. */
+  align-self: flex-start;
+  justify-content: flex-start;
   gap: var(--mds-layout-row-line-gap);
   max-inline-size: 40%;
 }
@@ -327,4 +332,16 @@
    the line. */
 .mds-order-row--cover {
   --mds-row-divider-lead: calc(var(--mds-size-entity-64) + var(--mds-layout-row-gap));
+}
+
+/* أ6 (MICRO-ORDERS-CALENDAR) — مع عمود النهاية الحر (--trailing): عمود
+   النص يقتسم السطر الأول معه بدل أن يُسقطه تحته. أساس عمود النص يهبط
+   إلى 0 فلا يطلب عرض محتواه الأقصى (كان الوصف الطويل يدفعه سطراً
+   كاملاً فينزل عمود النهاية — وقت الطلب 1192 هبط تحت النص)، والعنوان
+   يقصّ بـ«…» عقده هو، والوصف يلتف داخل العمود. أرضية row-text-min
+   باقية فلا ينكمش العمود دونها، وعمود النهاية كما هو (لا يُقص).
+   الزر (action) وسلوكه C2.2 «تنزل النهاية تحت النص» لم يمس — هذا
+   الصنف مع عمود النهاية الحر وحده. */
+.mds-order-row--trailing .mds-order-row-text {
+  flex-basis: 0;
 }

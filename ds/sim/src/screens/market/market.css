@@ -13,12 +13,16 @@
    الصفحة — 13.1). الحد الأدنى للعمود هو العتبة نفسها (6em + قشرة 8+8
    وحشوة 4+4 = 6em + 24px، حرفية بلا var كما في قاعدة المكتبة):
    ما دام العمودان يتسعان تنطبق البطاقتان عمودياً، وحين تضيق الشبكة
-   دونهما تنطبّ الشبكة إلى عمود واحد بالضبط عند نقطة انقلاب البطاقة
+   دونهما تنطبّ الشبكة إلى عمود واحد بالضبط عند نقطة عتبة البطاقة
    (المعيار: المعيار 4.0 — لا سطحين متجاورين تحت surface-to-surface،
-   والمواصفة: البطاقة الأفقية عند الخط الكبير). */
+   والقرار 72أ: البطاقة تبقى عمودية بعرض المحتوى عند أي خط — القلب
+   الأفقي نمط القوائم خارج الشبكة وحدها ولا يُمرَّر هنا أبداً). */
 .sim-market-grid2 {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(6em + 24px)), 1fr));
+  /* R2 §2 (خط 200%): البطاقة تبقى عمودية في عمودين (القرار 72) —
+     عمودان دائماً على الهاتف أيّاً كان الخط (كان auto-fill بحد
+     6em+24 يطوي الشبكة إلى عمود واحد عند الخط الكبير). */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--mds-space-12);
 }
 
@@ -42,6 +46,17 @@
   /* حارس الفيض الأيسر RTL (K21): الاحتواء يبقي المحتوى المتمرر خارج
      منطقة تمرير المستند. */
   contain: layout;
+  /* ملاحظة المالك بعد 0.17.5 (شريط السوق الأفقي): عند التمرير يميناً
+     ويساراً يظهر شريط تمرير يتحرك تحت البطاقات على الهاتف — القاعدة
+     نفسها التي في FilterChips: إخفاء المقبض بالمحركين، والتمرير باللمس
+     ولوحة المفاتيح باقٍ كما هو. iOS Safari (16.4+) يتجاهل
+     scrollbar-width فقاعدة WebKit تحجبه هناك. */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
+}
+
+.sim-market-strip::-webkit-scrollbar {
+  display: none;
 }
 
 .sim-market-strip > * {
@@ -54,9 +69,19 @@
   margin-block: var(--mds-space-8);
 }
 
-/* الفلاتر السريعة (ب3: روابط تلتف في صفين). */
+/* ب3: الفلاتر السريعة (روابط تلتف في صفين). M-01 §3–4 (MARKET-POLISH-R4
+   الجزء 2ب — الوكيل الرابع): الموضعان 3 (الأفعال) و4 (الفلاتر) في تسلسل
+   M-01 يفصل بينهما space-16، بينما بقية الأقسام (§5 وما بعده) تفصلها
+   فجوة الجسم الموحدة layout.section-to-section (32) — والفجوة نفسها تبقى
+   كما هي لكل الأقسام الأخرى. الفرق يُخصم من فوق الفلاتر وحدها بالرمزين
+   فلا تتأثر فجوة أي قسم آخر. الزائر: فوق الفلاتر بحثه لا الأفعال (القرار
+   73ب نزل بالأفعال آخر الجسم) فلا يدخل هذا الموضع — إقفال الخصم عنه
+   يبقي إيقاعه كما كان. */
 .sim-market-quick {
-  margin-block: var(--mds-space-16) var(--mds-space-12);
+  margin-block: calc(var(--mds-space-16) - var(--mds-layout-section-to-section)) 0;
+}
+.sim-market-guest-search + .sim-market-quick {
+  margin-block-start: 0;
 }
 
 /* الفراغ: جملة وزر الخطوة التالية (0.7). */
@@ -73,7 +98,7 @@
   flex-wrap: wrap;
 }
 
-/* الوسوم فوق العنوان في التفاصيل. */
+/* الوسوم فوق سطح الأساسيات في التفاصيل. */
 .sim-market-tags {
   display: flex;
   flex-wrap: wrap;
@@ -81,30 +106,45 @@
   margin-block: var(--mds-space-16) var(--mds-space-12);
 }
 
-/* التفاصيل. */
+/* التفاصيل — سطح الأساسيات (هـ.3): العنوان داخل السطح فلا هامش
+   علوي فوقه (حشوة السطح تكفي)، والسطر الزمني يرث إيقاع الأسطر.
+   الجرد (الوكيل الخامس): القيم الخام صارت رموزاً بالاسم من tokens.json
+   — واسم رمز عنوان القسم كان محرفاً (--mds-font-* لا يوجد أصلاً
+   فكان الـ 22px الاحتياطي هو الساري) وصار --mds-type-title-section-*. */
 .sim-market-detail__title {
-  font-size: var(--mds-font-title-section-size, 22px);
-  line-height: 30px;
-  font-weight: 600;
+  font-size: var(--mds-type-title-section-size);
+  line-height: var(--mds-type-title-section-line);
+  font-weight: var(--mds-type-title-section-weight);
   margin: 0;
 }
 .sim-market-detail__meta,
 .sim-market-detail__note,
 .sim-market-count-line,
 .sim-market-detail__desc {
-  font-size: 14px;
-  line-height: 20px;
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
   color: var(--mds-color-text-secondary);
   margin: var(--mds-space-4) 0 0;
 }
+.sim-market-detail__meta {
+  margin-block-start: var(--mds-space-8);
+}
 .sim-market-detail__desc {
   color: var(--mds-color-text-primary);
+}
+
+/* هـ.3: معلومات التعامل في سطح واحد — خلايا القيم القصيرة بعمودين
+   ثم الصفوف الطويلة؛ الإيقاع بين القائمتين رمز فجوة الصف نفسه. */
+.sim-market-dealing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-row-gap);
 }
 .sim-market-detail__fixed {
   display: flex;
   align-items: center;
   gap: var(--mds-space-4);
-  font-size: 14px;
+  font-size: var(--mds-type-label-size);
   color: var(--mds-color-text-secondary);
   margin-block: var(--mds-space-8);
 }
@@ -122,7 +162,7 @@
 }
 .sim-market-price__unit,
 .sim-market-price__prefix {
-  font-size: 14px;
+  font-size: var(--mds-type-label-size);
   color: var(--mds-color-text-secondary);
 }
 .sim-market-price__label {
@@ -140,7 +180,7 @@
   margin: 0;
 }
 .sim-market-calc__hint {
-  font-size: 14px;
+  font-size: var(--mds-type-label-size);
   color: var(--mds-color-text-secondary);
   margin: 0;
 }
@@ -179,7 +219,7 @@
   gap: var(--mds-space-8);
   padding: var(--mds-space-12) var(--mds-space-16) calc(var(--mds-space-12) + var(--mds-safe-bottom));
   background: var(--mds-color-surface);
-  border-top: 1px solid var(--mds-color-surface-edge);
+  border-top: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
 }
 .sim-market-gate-bar > * {
   flex: 1;
@@ -187,8 +227,10 @@
 .sim-market-supplier-bar > * {
   flex: 1;
 }
-.sim-market-supplier-link {
-  margin-top: var(--mds-space-8);
+/* هـ.3: صف المورد داخل سطحه يملأ عرض السطح (المكوّن نفسه مسؤول عن
+   الإيقاع الداخلي والمساس). */
+.sim-market-detail .mds-supplier-header {
+  width: 100%;
 }
 .sim-market-unavailable {
   color: var(--mds-color-text-secondary);
@@ -212,15 +254,54 @@
   display: flex;
   align-items: center;
   gap: var(--mds-space-8);
-  font-size: 14px;
+  font-size: var(--mds-type-label-size);
   color: var(--mds-color-text-secondary);
 }
-.sim-market-tabempty {
-  padding: var(--mds-space-16);
+/* ── §5 (MICRO-POLISH-R2-1.0) — «إعلاناتي» قائمة مجمّعة ── */
+
+/* المجموعة: عنوان title-card ثم سطح القائمة — المسافة بين المجموعات
+   من إيقاع جسم الشاشة (section-to-section). */
+.sim-market-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-section-title-to-surface);
+}
+
+/* عنوان المجموعة: type.title-card (§5) — والعدد بين قوسين بلون
+   text-secondary على السطر نفسه. */
+.sim-market-group__title {
+  margin: 0;
+  font-family: var(--mds-type-title-card-font);
+  font-size: var(--mds-type-title-card-size);
+  line-height: var(--mds-type-title-card-line);
+  font-weight: var(--mds-type-title-card-weight);
+  color: var(--mds-color-text-primary);
+}
+.sim-market-group__count {
   color: var(--mds-color-text-secondary);
 }
-.sim-market-tabs {
-  margin-block: var(--mds-space-12);
+
+/* الحالة الفارغة (§5): جملة واحدة في وسط المساحة — بلا إحصاءات. */
+.sim-market-mine__empty {
+  margin: 0;
+  padding-block: var(--mds-space-16);
+  color: var(--mds-color-text-secondary);
+}
+
+/* خط 200% (§5): الإحصاءات ثلاثة صفوف — صف واحد لكل خلية. */
+[data-sim-font='200'] .sim-market-mine .sim-market-stats {
+  grid-template-columns: 1fr;
+}
+
+/* خط 200% (§5): الصورة المصغرة تنتقل فوق النص (الصف عمودياً) —
+   والزر بعرض الصف. */
+[data-sim-font='200'] .sim-market-mine .mds-order-row-content {
+  flex-direction: column;
+  align-items: stretch;
+}
+[data-sim-font='200'] .sim-market-mine .mds-order-row-action {
+  inline-size: 100%;
+  max-inline-size: none;
 }
 
 /* بطاقة البدء (S-01 للمبتدئ). */
@@ -230,10 +311,16 @@
   gap: var(--mds-space-16);
 }
 .sim-market-start__title {
-  font-size: 22px;
-  line-height: 30px;
-  font-weight: 600;
+  font-size: var(--mds-type-title-section-size);
+  line-height: var(--mds-type-title-section-line);
+  font-weight: var(--mds-type-title-section-weight);
   margin: 0;
+}
+/* R4-16: الفعل الوحيد في صف أفعال إعلاناتي يُمدد بعرض الصف (P6.1 —
+   «الفرد الوحيد يتمدد»)، فلا يجلس وحده بثلثي الصف شارداً. */
+.sim-market-mine .sim-actions-row > .mds-button:only-child,
+.sim-market-start .sim-actions-row > .mds-button:only-child {
+  flex: 1;
 }
 .sim-market-verify-badge {
   display: inline-flex;
@@ -246,10 +333,12 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 56px;
+  /* الجرد: ارتفاع الشريط رمز شريط السياق (56) — وزرا الرأس صارا
+      Button/IconButton من المكتبة فقواعد الأزرار الخام ماتت وحُذفت. */
+  height: var(--mds-size-context-bar);
   padding-inline: var(--mds-space-16);
   background: var(--mds-color-canvas);
-  border-bottom: 1px solid var(--mds-color-surface-edge);
+  border-bottom: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
   position: sticky;
   top: 0;
   z-index: 5;
@@ -258,26 +347,18 @@
   font-weight: 600;
   margin: 0;
 }
-.sim-editor-bar__back,
-.sim-editor-bar__close {
-  border: none;
-  background: none;
-  font-size: 16px;
-  color: var(--mds-color-text-primary);
-  min-width: 48px;
-  min-height: 48px;
-  cursor: pointer;
-}
+/* R2-D7: شريط تقدم المحرر بثلاثة أجزاء — فجوة وارتفاع واستدارة من
+   السلّم (كانت 4/4/2 خاماً). */
 .sim-editor-progress {
   display: flex;
-  gap: 4px;
+  gap: var(--mds-space-2);
   padding: var(--mds-space-8) var(--mds-space-16);
   background: var(--mds-color-canvas);
 }
 .sim-editor-progress__part {
   flex: 1;
-  height: 4px;
-  border-radius: 2px;
+  height: var(--mds-space-4);
+  border-radius: var(--mds-radius-full);
   background: var(--mds-color-surface-edge);
 }
 .sim-editor-progress__part.is-done {
@@ -287,7 +368,9 @@
   display: flex;
   flex-direction: column;
   gap: var(--mds-space-16);
-  padding-bottom: 120px;
+  /* R2-D7: حجز شريط فعل المحرر بصيغة M-09 نفسها (calc بالرمزين)
+     بدل 120px ثابتة تختلف عن حجز شريط التواصل بـ8. */
+  padding-bottom: calc(112px + var(--mds-safe-bottom));
 }
 .sim-editor-photos__tools {
   display: flex;
@@ -296,12 +379,12 @@
   margin-top: var(--mds-space-8);
 }
 .sim-editor-error {
-  color: var(--mds-color-status-problem-fg, #a3352a);
-  font-size: 14px;
+  color: var(--mds-color-status-problem-fg);
+  font-size: var(--mds-type-label-size);
   margin: 0;
 }
 .sim-editor-help {
-  font-size: 14px;
+  font-size: var(--mds-type-label-size);
   color: var(--mds-color-text-secondary);
   margin: 0;
 }
@@ -309,7 +392,7 @@
   display: flex;
   gap: var(--mds-space-4);
   align-items: flex-start;
-  font-size: 14px;
+  font-size: var(--mds-type-label-size);
   color: var(--mds-color-text-secondary);
   padding: var(--mds-space-8) var(--mds-space-16);
   background: var(--mds-color-canvas);
@@ -333,7 +416,7 @@
   margin: var(--mds-space-12) 0 0;
 }
 .sim-editor-summary__value {
-  font-size: 14px;
+  font-size: var(--mds-type-label-size);
   color: var(--mds-color-text-secondary);
   margin: var(--mds-space-4) 0 0;
   padding-inline: var(--mds-space-12);
@@ -342,17 +425,18 @@
   font-weight: 600;
   margin: 0;
 }
-.sim-editor-preview__card {
-  max-width: 354px;
-}
+/* R2-D7: بطاقة المعاينة تملأ عمود المحتوى (المقيد بbreakpoint-content-max
+   من الجسم) — بلا رقم سحري 354px. */
 .sim-editor-preview__line {
-  font-size: 14px;
+  font-size: var(--mds-type-label-size);
   color: var(--mds-color-text-secondary);
 }
+/* R2-D14: ورقة الخروج من المحرر تدخل بتلاشٍ (ستارة xs بمنحنى micro)
+   وتخرج به (exit-xs) — وصفة الأوراق نفسها، كانت تظهر وتختفي قفزةً. */
 .sim-editor-exit {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.4);
+  background: var(--mds-color-scrim);
   display: flex;
   flex-direction: column;
   gap: var(--mds-space-8);
@@ -360,6 +444,20 @@
   align-items: stretch;
   justify-content: center;
   z-index: 80;
+  animation: sim-editor-exit-in var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+}
+.sim-editor-exit.is-leaving {
+  animation: sim-editor-exit-out var(--mds-motion-exit-xs) var(--mds-motion-ease-exit);
+}
+@keyframes sim-editor-exit-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sim-editor-exit-out {
+  to {
+    opacity: 0;
+  }
 }
 .sim-editor-exit__title {
   background: var(--mds-color-surface);
@@ -370,43 +468,33 @@
   margin: 0 0 var(--mds-space-8);
 }
 
-/* أوراق السوق: صفوف القيم والمربعات. */
+/* أوراق السوق: حاوية الصفوف فقط — صفوف الخيارات نفسها ObjectRow
+   من المكتبة (جرد الوكيل الخامس) فقواعد الزر الخام وصندوق المحاكاة
+   حُذفت مع آخر مستخدم لها. */
 .sim-sheet-rows {
   display: flex;
   flex-direction: column;
 }
-.sim-sheet-row {
+
+/* تراجع صفوف الأوراق (قبل 0.19.0): حاوية صفوف ObjectRow المكتبية في
+   الأوراق — السالب على الحاوية لا على الصف (قاعدة 2): حاشية الصف
+   الأفقية (16) تُستعاد من حاشية جسم الورقة (20) فيبدأ نص الصف على
+   حافة عنوان الورقة نفسها، وإحاطة الضغط الثمانية تعمل داخلها بلا
+   تحرك المحتوى (لو كانت على الصف لزاح نصه 16 عند الضغط). */
+.sim-sheet-object-rows {
   display: flex;
+  flex-direction: column;
+  margin-inline: calc(-1 * var(--mds-layout-row-padding-inline));
+}
+
+/* نهاية الصف الواحدة (قاعدة 3): القيمة الثانوية/العدد ثم السهم أو
+   علامة المختار على سطر واحد داخل خانة trailing (أسلوب caption ولون
+   secondary من خانة الوقت في الصف) — المسافة بينهما فجوة الصف القديمة
+   نفسها (12) لا قيمة خام. */
+.sim-sheet-row-end {
+  display: inline-flex;
   align-items: center;
   gap: var(--mds-space-12);
-  padding: 14px 0;
-  min-height: 48px;
-  border: none;
-  background: none;
-  text-align: start;
-  cursor: pointer;
-  font: inherit;
-  color: var(--mds-color-text-primary);
-}
-.sim-sheet-row__label {
-  font-size: 16px;
-  flex: 1;
-}
-.sim-sheet-row__value {
-  font-size: 14px;
-  color: var(--mds-color-text-secondary);
-}
-.sim-check {
-  width: 20px;
-  height: 20px;
-  border: 2px solid var(--mds-color-surface-edge);
-  border-radius: 4px;
-  display: inline-block;
-  flex: none;
-}
-.sim-check.is-on {
-  background: var(--mds-color-brand-anchor);
-  border-color: var(--mds-color-brand-anchor);
 }
 .sim-allfilters {
   display: flex;
@@ -425,12 +513,12 @@
   padding: var(--mds-space-8) 0;
 }
 .sim-login-sheet__title {
-  font-size: 22px;
-  font-weight: 600;
+  font-size: var(--mds-type-title-section-size);
+  font-weight: var(--mds-type-title-section-weight);
   margin: 0;
 }
 .sim-login-sheet__body {
-  font-size: 16px;
+  font-size: var(--mds-type-body-size);
   color: var(--mds-color-text-secondary);
   margin: 0;
 }
@@ -444,7 +532,7 @@
   align-items: center;
   gap: var(--mds-space-4);
   color: var(--mds-color-text-secondary);
-  font-size: 14px;
+  font-size: var(--mds-type-label-size);
   padding: var(--mds-space-12) 0;
 }
 .sim-location {
@@ -464,6 +552,28 @@
 /* سطر النتائج بعد قرار 28: حاوية منطقة معلنة حول PageHeader ‏h2. */
 .sim-market-result-head {
   margin-block: var(--mds-space-4) var(--mds-space-8);
+}
+
+/* R2-D11 (الوكيل الرابع): مخرج ظاهر أعلى «كيف تريد استعمال مايكرو؟»
+   (G-01) — زر إغلاق ثابت بمنطقة لمس 48 يعيد الزائر من حيث جاء. الشاشة
+   بلا شريط أصلاً وزرها الوحيد «متابعة» معطلاً قبل الاختيار. الجرد:
+   القيم الخام صارت رموزاً (48=touch-min و1=hairline) — والزر نفسه
+   يُحوّل IconButton عند صاحب ScreenRouter (موثق في الجرد). */
+.sim-usage-exit {
+  position: fixed;
+  top: calc(var(--mds-space-16) + env(safe-area-inset-top, 0px));
+  inset-inline-end: var(--mds-space-16);
+  width: var(--mds-size-touch-min);
+  height: var(--mds-size-touch-min);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-full);
+  background: var(--mds-color-surface);
+  color: var(--mds-color-text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: var(--mds-layer-bars, 20);
 }
 
 /* صفوف قيم الفلتر (M-05): المربع في البداية والقيمة ثم العدد في
@@ -495,11 +605,11 @@
   margin-block: var(--mds-space-8);
 }
 .sim-location-chip {
-  border: 1px solid var(--mds-color-surface-edge);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
   background: var(--mds-color-surface);
   border-radius: var(--mds-radius-full);
   padding: var(--mds-space-4) var(--mds-space-12);
-  font-size: 14px;
+  font-size: var(--mds-type-label-size);
   min-height: var(--mds-size-touch-min);
   display: inline-flex;
   align-items: center;
@@ -513,6 +623,6 @@
   background: var(--mds-color-canvas);
   color: var(--mds-color-text-secondary);
   padding: var(--mds-space-4) 0;
-  border-bottom: 1px solid var(--mds-color-surface-edge);
+  border-bottom: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
   margin-block: var(--mds-space-4);
 }

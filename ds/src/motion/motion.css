@@ -177,7 +177,12 @@
    value.overlap 60; the flash behind the number from brand-selected-bg
    to transparent in value.flash 800 ease-out (on the anchor: the
    symbols-8.3 color). The paint keeps the NEW width from the first
-   frame. Reduced (§3.9): a cross-fade xs with no shift and no flash. */
+   frame. Reduced (§3.9): a cross-fade xs with no shift and no flash.
+   الغباش (فحص المنسق على 0.18.0): بلا fill-mode يعود القديم لشفافيته
+   الطبيعية (1) بعد حركة الخروج ويظهر الرقمان معاً نحو 0.9 ثانية حتى
+   نهاية الإضاءة — فالقديم forwards (يبقى مخفياً بعد حركته) والجديد
+   backwards (مخفي حتى تبدأ حركته بعد التأخير)، في الزيادة والنقص
+   وفي القناتين المخففتين (reverse بلا forwards يعيد الخلل نفسه). */
 .mds-value-swap {
   position: relative;
   display: inline-flex;
@@ -280,20 +285,26 @@
 
 [data-ds-value-swap='up'] .mds-value-swap-old {
   animation: mds-value-out-up var(--mds-motion-value-out) var(--mds-motion-ease-exit);
+  /* القديم يبقى مخفياً بعد حركته — وإلا عاد فوق الجديد حتى نهاية الإضاءة. */
+  animation-fill-mode: forwards;
 }
 
 [data-ds-value-swap='up'] .mds-value-swap-new {
   animation: mds-value-in-up var(--mds-motion-value-in) var(--mds-motion-ease-micro);
   animation-delay: var(--mds-motion-value-overlap);
+  /* الجديد مخفي خلال تأخير overlap — وإلا ظهر الرقمان معاً من أول إطار. */
+  animation-fill-mode: backwards;
 }
 
 [data-ds-value-swap='down'] .mds-value-swap-old {
   animation: mds-value-out-down var(--mds-motion-value-out) var(--mds-motion-ease-exit);
+  animation-fill-mode: forwards;
 }
 
 [data-ds-value-swap='down'] .mds-value-swap-new {
   animation: mds-value-in-down var(--mds-motion-value-in) var(--mds-motion-ease-micro);
   animation-delay: var(--mds-motion-value-overlap);
+  animation-fill-mode: backwards;
 }
 
 [data-ds-value-swap] .mds-value-swap-flash {
@@ -316,6 +327,9 @@
 
 [data-ds-motion-reduced='true'] [data-ds-value-swap] .mds-value-swap-old {
   animation-direction: reverse;
+  /* reverse ينهي عند from (opacity 0) — forwards يبقيه مخفياً؛ بلاه يعود
+     القديم ل 1 بعد التلاشي فيعود الغباش من القناة المخففة نفسها. */
+  animation-fill-mode: forwards;
 }
 
 [data-ds-motion-reduced='true'] [data-ds-value-swap] .mds-value-swap-flash {
@@ -332,6 +346,7 @@
 
   [data-ds-value-swap] .mds-value-swap-old {
     animation-direction: reverse;
+    animation-fill-mode: forwards;
   }
 
   [data-ds-value-swap] .mds-value-swap-flash {

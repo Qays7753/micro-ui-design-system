@@ -4,11 +4,43 @@
  */
 
 /* The 2×2 grid: tile width = (content − 12) / 2 comes from the grid itself;
-   gap 12 (23.9). On tablet the block stays 2×2 inside the 720 content. */
+   gap 12 (23.9). On tablet the block stays 2×2 inside the 720 content.
+   البند 152: minmax(0,1fr) — a bare 1fr track's auto minimum is the
+   tile's min-content, so the money value pushed the grid 65px past the
+   viewport at 200%; the clamp lets the tracks shrink and the container
+   query below owns the real big-font behavior. container-type makes
+   the grid its own query container (the ChoiceGrid frame pattern with
+   no wrapper to add for hosts). */
 .mds-tile-grid {
+  container-type: inline-size;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* القرار 79(أ) / ف8 (MICRO-POLISH-R2-1.0 §1): the row's squares take
+     the TALLEST tile's height — written here as the contract, not left
+     to the default (grid's stretch default; an align-self elsewhere
+     must not cancel it — the he-strip lesson). */
+  align-items: stretch;
   gap: var(--mds-layout-tile-gap);
+}
+
+/* البند 152 — the library's own big-font tile behavior (replaces the
+   sim's temporary 200% accommodation 1d5980b4): the tile's min-content
+   rides the root font (the Money line at type.amount-row), so the
+   threshold is rem ON PURPOSE — the grid reads the SAME viewport
+   narrower as the font grows. 13rem is the measured fit boundary
+   (مسبار 152: قيمة 144px عند 200% فتحتاج العمودان 368px): two columns
+   hold at 100/115/130% on every phone width and the grid stacks from
+   200% wherever half the width cannot hold the value; the value keeps
+   its full line inside the one wide column.
+   NOTE (engine, قيس مباشرة): var() DOES NOT resolve inside @container
+   conditions on the supported engines (Chromium 153 وWebKit 26 —
+   اختبار أ/ب في سجل المسبار) so the threshold is the LITERAL the
+   token size.tile-grid-stack-max documents — the ListingCard
+   calc(6em + 2 * 4px) precedent; the token stays for docs/TS. */
+@container (max-width: 13rem) {
+  .mds-tile-grid > .mds-tile {
+    grid-column: 1 / -1;
+  }
 }
 
 .mds-tile {
@@ -29,13 +61,119 @@
 
 /* The outer corner of the 2×2 block is 28 (23.9: كما في وحدات الرمز
    تماماً). tone=start: the top-start corner (first tile in RTL = top
-   right); tone=end: the bottom-end corner (fourth tile). */
+   right); tone=end: the bottom-end corner (fourth tile).
+   البند 152: the block has FOUR outer corners — start-end = top-end
+   (second tile) and end-start = bottom-start (third tile) join the
+   pair, so a 2×2 grid draws all four outer corners exactly (23.9:
+   «لكل بلاطة زاوية واحدة كبيرة — الزاوية الخارجية للشبكة التي تقع
+   فيها»); the internal seam corners stay 8. */
 .mds-tile--start {
   border-start-start-radius: var(--mds-radius-signature-outer);
 }
 
 .mds-tile--end {
   border-end-end-radius: var(--mds-radius-signature-outer);
+}
+
+.mds-tile--start-end {
+  border-start-end-radius: var(--mds-radius-signature-outer);
+}
+
+.mds-tile--end-start {
+  border-end-start-radius: var(--mds-radius-signature-outer);
+}
+
+/* ============================================================
+ * القرار 78(ب) (19/12/2026، بعد مراجعة 0.17.5 على هاتف المالك) —
+ * the distinctive corner BY POSITION: the whole grid reads as ONE big
+ * square with four OUTER rounded corners like the logo; the inner
+ * seam corners stay ordinary (8). The `corner` prop overrides the
+ * manual tone whenever passed.
+ * ========================================================== */
+
+/* The explicit physical corners — the escape for grids the library
+   cannot read (a host grid that is not .mds-tile-grid): same semantics
+   as the tone values, carried by the attribute alone. */
+.mds-tile[data-ds-corner='start'] {
+  border-start-start-radius: var(--mds-radius-signature-outer);
+}
+
+.mds-tile[data-ds-corner='start-end'] {
+  border-start-end-radius: var(--mds-radius-signature-outer);
+}
+
+.mds-tile[data-ds-corner='end-start'] {
+  border-end-start-radius: var(--mds-radius-signature-outer);
+}
+
+.mds-tile[data-ds-corner='end'] {
+  border-end-end-radius: var(--mds-radius-signature-outer);
+}
+
+/* 'auto' — the position rules of the LIBRARY grid (.mds-tile-grid,
+   2 columns). The reading order is RTL: column 1 = start (right),
+   column 2 = end (left); odd children sit in column 1, even in
+   column 2.
+   - the FIRST tile: the top-start corner (أعلى اليمين in RTL).
+   - the SECOND tile: the top-end corner — when it is not also the
+     last (a two-tile row keeps 23.9's own start/end pair).
+   - the LAST row: its true outer corners by the count's parity —
+     an even count's last tile sits in column 2 → bottom-end; an
+     odd count's last tile sits in column 1 → bottom-start, and the
+     tile before it (even count: column 1) takes the bottom-start
+     corner of that same last row.
+   Interior rows carry NO distinctive corner. */
+.mds-tile-grid > .mds-tile[data-ds-corner='auto']:first-child {
+  border-start-start-radius: var(--mds-radius-signature-outer);
+}
+
+.mds-tile-grid > .mds-tile[data-ds-corner='auto']:nth-child(2):not(:last-child) {
+  border-start-end-radius: var(--mds-radius-signature-outer);
+}
+
+.mds-tile-grid > .mds-tile[data-ds-corner='auto']:last-child:nth-child(even):not(:first-child) {
+  border-end-end-radius: var(--mds-radius-signature-outer);
+}
+
+.mds-tile-grid > .mds-tile[data-ds-corner='auto']:last-child:nth-child(odd):not(:first-child) {
+  border-end-start-radius: var(--mds-radius-signature-outer);
+}
+
+.mds-tile-grid > .mds-tile[data-ds-corner='auto']:nth-last-child(2):nth-child(odd):not(:first-child) {
+  border-end-start-radius: var(--mds-radius-signature-outer);
+}
+
+/* 'auto' in the single column (the big-font stack below) — the
+   2-column parity rules above misread the stacked column, so this
+   block (AFTER them in source order, matching-or-higher specificity)
+   corrects it to the approved letter (القرار 79(أ) / R2 §1، وهو تفصيل
+   أدق من صياغة 78ب): «عمود واحد (خط 200%): الأول زاويتاه العلويتان
+   28، والأخير زاويتاه السفليتان 28، وما بينهما كل زواياه 8» — the
+   stack reads as ONE tall square with FOUR outer corners like the logo,
+   and the column's parity means nothing (it is one column, not two). */
+@container (max-width: 13rem) {
+  /* the middle tiles: no distinctive corner at all */
+  .mds-tile-grid > .mds-tile[data-ds-corner='auto']:nth-child(n + 2):not(:last-child):not(:first-child) {
+    border-start-start-radius: var(--mds-radius-sm);
+    border-start-end-radius: var(--mds-radius-sm);
+    border-end-start-radius: var(--mds-radius-sm);
+    border-end-end-radius: var(--mds-radius-sm);
+  }
+  /* الأول: زاويتاه العلويتان — start-start rides the wide first-child
+     rule above; its top-end corner joins HERE so the stack's top reads
+     a complete rounded square top (2-column's «second tile» corner
+     never belongs to the column's middle). */
+  .mds-tile-grid > .mds-tile[data-ds-corner='auto']:first-child {
+    border-start-end-radius: var(--mds-radius-signature-outer);
+  }
+  /* الأخير: زاويتاه السفليتان معاً — whatever the 2-column parity
+     wanted (even → bottom-end, odd → bottom-start), the column's last
+     takes BOTH bottom corners; a single-tile grid is the whole square:
+     first AND last together give it all four corners. */
+  .mds-tile-grid > .mds-tile[data-ds-corner='auto']:last-child {
+    border-end-start-radius: var(--mds-radius-signature-outer);
+    border-end-end-radius: var(--mds-radius-signature-outer);
+  }
 }
 
 /* Header (top): icon 20 text-secondary bare, 8, label 14/20/500. */
@@ -92,6 +230,31 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* القرار 75(ج) — the fund-balance variant: the slot renders the Money
+   line at type.amount-row (16/24/600) instead of number-lg — the
+   «المالية» fund tiles' own anatomy (أ.1: «الرصيد Money
+   type.amount-row»). */
+.mds-tile-value--amount-row {
+  font-family: var(--mds-type-amount-row-font);
+  font-size: var(--mds-type-amount-row-size);
+  line-height: var(--mds-type-amount-row-line);
+  font-weight: var(--mds-type-amount-row-weight);
+}
+
+/* القرار 75(ج) — the negative balance: the text rides
+   status-problem-fg with NO background (أ.1: «بلا خلفية») — the sign
+   itself comes from the Money line as C3 draws it. */
+.mds-tile-value--problem {
+  color: var(--mds-color-status-problem-fg);
+}
+
+/* القرار 79 (MICRO-POLISH-R2 §1 — «فلوسك»): the number's DECIMALS ride
+   text-secondary in the four squares — the same cents rule the Metric
+   line carries today (23.8) — scoped to the tile's own value slot. */
+.mds-tile-value .mds-money-fraction {
+  color: var(--mds-color-text-secondary);
+}
+
 /* One 13/20 text-secondary line under the number. */
 .mds-tile-line {
   /* type trio shared via .mds-type-caption (base.css, ds-dup) */
@@ -141,6 +304,17 @@
 .mds-tile:focus-visible {
   outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
   outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+/* القرار 79(أ) / ف8 (MICRO-POLISH-R2-1.0 §1) — `contentHeight` (boolean,
+   23.18-compatible): the fixed 152 floor (size.tile-height) is DROPPED
+   for this use; the height follows the content (two lines and the 16
+   padding — no imposed blank), and the row's squares take the tallest
+   through the grid's written align-items: stretch. The token itself
+   stays for every other fixed use — this class is the escape, not the
+   default. */
+.mds-tile--height-content {
+  min-height: 0;
 }
 
 /* Disabled (23.24(15)): dims, no press motion. */

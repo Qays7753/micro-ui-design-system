@@ -1,0 +1,156 @@
+
+> micro-ds-sim@0.1.0 lint
+> eslint src
+
+
+/home/z/my-project/micro-ui-design-system/ds/sim/src/ask/AskScreen.test.tsx
+  36:8  warning  React Hook useEffect has a missing dependency: 'dispatch'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/home/z/my-project/micro-ui-design-system/ds/sim/src/ask/AskScreen.tsx
+  133:5   error  Error: This value cannot be modified
+
+Modifying a variable defined outside a component or hook is not allowed. Consider using an effect.
+
+/home/z/my-project/micro-ui-design-system/ds/sim/src/ask/AskScreen.tsx:133:5
+  131 |    *  of the conversation it belongs to (K2.6's resume reads the turns). */
+  132 |   const commit = (next: AskTurn[]) => {
+> 133 |     session.open = next;
+      |     ^^^^^^^ value cannot be modified
+  134 |     if (session.active) session.active.turns = next;
+  135 |     setTurns(next);
+  136 |   };                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          react-hooks/immutability
+  134:25  error  Error: This value cannot be modified
+
+Modifying a variable defined outside a component or hook is not allowed. Consider using an effect.
+
+/home/z/my-project/micro-ui-design-system/ds/sim/src/ask/AskScreen.tsx:134:25
+  132 |   const commit = (next: AskTurn[]) => {
+  133 |     session.open = next;
+> 134 |     if (session.active) session.active.turns = next;
+      |                         ^^^^^^^^^^^^^^ value cannot be modified
+  135 |     setTurns(next);
+  136 |   };
+  137 |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          react-hooks/immutability
+  190:9   error  Error: This value cannot be modified
+
+Modifying a value returned from 'useState()', which should not be modified directly. Use the setter function to update instead.
+
+/home/z/my-project/micro-ui-design-system/ds/sim/src/ask/AskScreen.tsx:190:9
+  188 |       const record = resumed ?? { first: q, at: clockTime(), turns: next };
+  189 |       if (resumed) {
+> 190 |         record.at = clockTime();
+      |         ^^^^^^ `resumed` cannot be modified
+  191 |       }
+  192 |       session.active = record;
+  193 |       if (!session.history.includes(record)) {                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         react-hooks/immutability
+  192:7   error  Error: This value cannot be modified
+
+Modifying a variable defined outside a component or hook is not allowed. Consider using an effect.
+
+/home/z/my-project/micro-ui-design-system/ds/sim/src/ask/AskScreen.tsx:192:7
+  190 |         record.at = clockTime();
+  191 |       }
+> 192 |       session.active = record;
+      |       ^^^^^^^ value cannot be modified
+  193 |       if (!session.history.includes(record)) {
+  194 |         session.history = [...session.history, record];
+  195 |       }                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            react-hooks/immutability
+  194:9   error  Error: This value cannot be modified
+
+Modifying a variable defined outside a component or hook is not allowed. Consider using an effect.
+
+/home/z/my-project/micro-ui-design-system/ds/sim/src/ask/AskScreen.tsx:194:9
+  192 |       session.active = record;
+  193 |       if (!session.history.includes(record)) {
+> 194 |         session.history = [...session.history, record];
+      |         ^^^^^^^ value cannot be modified
+  195 |       }
+  196 |     }
+  197 |     answeredRef.current = { q, done: false };                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               react-hooks/immutability
+  227:5   error  Error: This value cannot be modified
+
+Modifying a variable defined outside a component or hook is not allowed. Consider using an effect.
+
+/home/z/my-project/micro-ui-design-system/ds/sim/src/ask/AskScreen.tsx:227:5
+  225 |   // K2.6: «محادثة جديدة» تبدأ محادثة فارغة، وصف محادثة سابقة يستعيدها.
+  226 |   const startNewConversation = () => {
+> 227 |     session.active = null;
+      |     ^^^^^^^ value cannot be modified
+  228 |     commit([]);
+  229 |     setResumed(null);
+  230 |     setHistoryOpen(false);                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          react-hooks/immutability
+  234:5   error  Error: This value cannot be modified
+
+Modifying a variable defined outside a component or hook is not allowed. Consider using an effect.
+
+/home/z/my-project/micro-ui-design-system/ds/sim/src/ask/AskScreen.tsx:234:5
+  232 |   };
+  233 |   const resumeConversation = (record: AskConversationRecord) => {
+> 234 |     session.active = record;
+      |     ^^^^^^^ value cannot be modified
+  235 |     commit([...record.turns]);
+  236 |     setResumed(record);
+  237 |     setHistoryOpen(false);                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               react-hooks/immutability
+  345:17  error  Error: Cannot modify local variables after render completes
+
+This argument is a function which may reassign or mutate `resumed` after render, which can cause inconsistent behavior on subsequent renders. Consider using state instead.
+
+/home/z/my-project/micro-ui-design-system/ds/sim/src/ask/AskScreen.tsx:345:17
+  343 |         state={state.toggles.offline ? 'offline' : 'idle'}
+  344 |         onChange={setQuestion}
+> 345 |         onSend={send}
+      |                 ^^^^ This function may (indirectly) reassign or modify `resumed` after render
+  346 |         onDismiss={onDismiss}
+  347 |         busy={thinking}
+  348 |         onStop={thinking ? stopAnswer : undefined}
+
+/home/z/my-project/micro-ui-design-system/ds/sim/src/ask/AskScreen.tsx:190:9
+  188 |       const record = resumed ?? { first: q, at: clockTime(), turns: next };
+  189 |       if (resumed) {
+> 190 |         record.at = clockTime();
+      |         ^^^^^^ This modifies `resumed`
+  191 |       }
+  192 |       session.active = record;
+  193 |       if (!session.history.includes(record)) {                                                                                                             react-hooks/immutability
+  356:62  error  Error: Cannot modify local variables after render completes
+
+This argument is a function which may reassign or mutate `resumed` after render, which can cause inconsistent behavior on subsequent renders. Consider using state instead.
+
+/home/z/my-project/micro-ui-design-system/ds/sim/src/ask/AskScreen.tsx:356:62
+  354 |         {/* K2.4 — المحادثة الفارغة: الترحيب ثم الاقتراحات بحسب الدور. */}
+  355 |         {turns.length === 0 ? (
+> 356 |           <AskAnswer suggestions={suggestions} onSuggestion={onSuggestion}>
+      |                                                              ^^^^^^^^^^^^ This function may (indirectly) reassign or modify `resumed` after render
+  357 |             كيف أساعدك في {projectName} اليوم؟
+  358 |           </AskAnswer>
+  359 |         ) : null}
+
+/home/z/my-project/micro-ui-design-system/ds/sim/src/ask/AskScreen.tsx:190:9
+  188 |       const record = resumed ?? { first: q, at: clockTime(), turns: next };
+  189 |       if (resumed) {
+> 190 |         record.at = clockTime();
+      |         ^^^^^^ This modifies `resumed`
+  191 |       }
+  192 |       session.active = record;
+  193 |       if (!session.history.includes(record)) {  react-hooks/immutability
+
+/home/z/my-project/micro-ui-design-system/ds/sim/src/screens/barSearch.tsx
+  585:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/z/my-project/micro-ui-design-system/ds/sim/src/screens/barSearch.tsx:585:5
+  583 |   // مغادرة الشاشة: قائمة جديدة (لكل شاشة سجلّها) ومسح المسودة.
+  584 |   useEffect(() => {
+> 585 |     setDraft('');
+      |     ^^^^^^^^ Avoid calling setState() directly within an effect
+  586 |     setRecents(loadRecentSearches(screen));
+  587 |   }, [screen]);
+  588 |  react-hooks/set-state-in-effect
+
+✖ 11 problems (10 errors, 1 warning)
+

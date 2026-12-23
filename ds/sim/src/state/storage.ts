@@ -12,8 +12,11 @@ import type { SimState } from './types';
 /** The trial data version — bump when the §5.2 data shape changes.
  *  v2 (MC2): صندوقان «نقد»/«حساب»، حالات الطلب الخمس، أنواع العمليات،
  *  أنواع الرصيد السبعة وعمرها، وطلبات ببنود. لا سلسلة ترحيل من v1 —
- *  أي لقطة قديمة تبدأ من بيانات التجربة الجديدة (السلوك الموثق تحت). */
-export const DATA_VERSION = 2;
+ *  أي لقطة قديمة تبدأ من بيانات التجربة الجديدة (السلوك الموثق تحت).
+ *  v3 (القرار 75ج، 19/12/2026): ثلاثة صناديق §5.2.2 — درج الكاش والحساب
+ *  والمحفظة (ح8/ح9 صارتا على المحفظة، فأرصدة اللقطات القديمة لا تصح) —
+ *  بلا ترحيل كذلك: أي لقطة v2 تبدأ من البذرة الجديدة. */
+export const DATA_VERSION = 3;
 
 const PREFIX = 'micro-sim';
 
@@ -36,10 +39,14 @@ interface Snapshot {
 /** The stored envelope: { version, state } with the ephemeral slices stripped. */
 export function saveState(state: SimState): void {
   const { version: _version, role: _role, buyer: _buyer, ui: _ui, tasks: _tasks, ...rest } = state;
+  // أدواتي-1 (5.7): من شريحة التسعير يُخزن المحفوظ وحده — المسودة
+  //  الجارية ووسمها وسؤال الخروج عابرة للجلسة (وتُقرأ محفوظات النسخ
+  //  السابقة بلا هذه الحقول بلا شرط).
+  const pricingSaved = state.pricing?.saved ?? [];
   // م4 — شريط المطوّر أداة وليس جزءًا التجربة: لا يُحفظ — يبدأ مخفيًا عند
   // كل فتح ويظهر فقط بمفتاح لوحة المحاكاة.
   const toggles = { ...rest.toggles, devBar: false };
-  const snap: Snapshot = { version: DATA_VERSION, state: { ...rest, toggles } };
+  const snap: Snapshot = { version: DATA_VERSION, state: { ...rest, toggles, pricing: { saved: pricingSaved, openSavedId: null, draft: null, dirty: false, exitAsk: false, saveFailed: false, deletedNotice: false, rollback: null } } };
   window.localStorage.setItem(keyFor(DATA_VERSION), JSON.stringify(snap));
 }
 
@@ -70,6 +77,9 @@ function hydrate(state: unknown): SimState {
     tasks: base.tasks,
     toggles: { ...base.toggles, ...(s.toggles ?? {}) },
     identity: { ...base.identity, ...(s.identity ?? {}) },
+    // أدواتي-1: اللقطات القديمة قد تنقص حقول التسعير العابرة الجديدة —
+    // تُدمج على الافتراضي كي تبقى المحفوظات القديمة مقروءة (معيار 33).
+    pricing: { ...base.pricing, ...(s.pricing ?? {}) },
   };
 }
 

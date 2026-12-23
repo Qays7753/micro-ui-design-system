@@ -5,10 +5,16 @@
 
 /* ت7 — الارتداد (الملحق قسم 9): لا ارتداد للتطبيق كله ولا سحب للتحديث.
    التمرير في حاويٍ واحد للشاشة (النافذة — ت9 يقرأ منها) فالمنع هنا يغطي
-   html/body معًا، و`contain` الخاصة بحاوي المختبر عند 746. */
+   html/body معًا، و`contain` الخاصة بحاوي المختبر عند 746.
+   ش9 (خط 200%): لا تمرير أفقي للصفحة — أياً كان مصدر الفيض (عمود نهاية
+   عريض، أو عنصراً ركب أوسع من شاشته) فالصفحة نفسها لا تُدفَع قُطراً
+   أبداً: clip يقص ما جاوز الحافة ولا ينشئ منطقة تمرير (خلافاً لhidden
+   الذي ينشئ حاوية تمرير برمجية). المقصود عمودياً فقط: التمرير الرأسي
+   للنافذة (ت9) يعمل كما هو — المحتوى الرأسي هو الصفحة نفسها. */
 html,
 body {
   overscroll-behavior: none;
+  overflow-x: clip;
 }
 
 .sim-app {
@@ -153,16 +159,26 @@ body {
 
 /* ── «راجع فلوسك» (الجزء 3 — القرار 81ج) ───────────────────────────── */
 
-/* رؤوس الخطوط من المكتبة (ObjectRow بلا علامة + Button نصي sm «ابدأ»
-   يصير StatusBadge done «تمّ» — بلا زر خام وق4: بلا ألوان تحذير ولا
-   شارات على الأجوبة المتخطاة). المسافات من الرموز وحدها: */
-.sim-review-steps [data-review-step-cards] {
+/* ق6 (جولة 0.19.1): رأس كل خطوة على الخلفية وبطاقاتها تحته بلا Surface
+   يلفها (لا بطاقة داخل بطاقة) — والمسافات بين الخطوات من إيقاع أقسام
+   الشاشة نفسه (gap: section-to-section على .sim-screen__body). رؤوس
+   الخطوط من المكتبة (ObjectRow بلا علامة + Button نصي sm «ابدأ» يصير
+   StatusBadge done «تمّ» — بلا زر خام وق4: بلا ألوان تحذير ولا شارات
+   على الأجوبة المتخطاة). المسافات داخل الخطوة من الرموز وحدها: */
+.sim-review-step [data-review-step-cards] {
   margin-top: var(--mds-space-12);
 }
 
-/* بطاقات المراجعة داخل سطح الخطوة: بين كل بطاقة والتي تليها 12. */
-.sim-review-steps .mds-review-card + .mds-review-card {
+/* بطاقات المراجعة تحت رأس خطوتها: بين كل بطاقة والتي تليها 12. */
+.sim-review-step .mds-review-card + .mds-review-card {
   margin-top: var(--mds-space-12);
+}
+
+/* سطور الدخول (آخر مراجعة وجملة الانقطاع المحايدة) معاً — 8 بينها. */
+.sim-review-intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
 }
 
 /* جمل الشاشة: caption فوق، جملة الانقطاع المحايدة، النتيجة، والختام. */
@@ -183,8 +199,7 @@ body {
 }
 
 .sim-review-result {
-  margin: 0;
-  padding: var(--mds-space-4) var(--mds-layout-row-padding-inline) var(--mds-space-12);
+  margin: var(--mds-space-12) 0 0;
   font-family: var(--mds-type-body-font);
   font-size: var(--mds-type-body-size);
   color: var(--mds-color-text-primary);
@@ -1594,8 +1609,15 @@ button.sim-later--tap {
 
 /* أ4 — صف الشهر والأزرار: لاصق تحت الشريط، بعرض الجهاز (هامش الشكل
    الظاهر: السهم الأول يبرز 12 داخل هامش 16 فيجلس على 4، والزر الأخير
-   4 فيجلس على 12)، والصف 56: لمس الأزرار 48 و4 فوقها وتحتها. الالتفاف
-   بين المجموعتين فقط (المكوّن يملكه). */
+   4 فيجلس على 12)، والصف 56 (أ1: اللمس 48 و4 فوقه و4 تحته — الحاشيتان
+   معاً؛ كانت السفلية 0 فالصف 52 والقياس الحي يكتب 52 فلا يطابق أ1 ولا
+   البديل الرمزي calc(48+8)). الالتفاف بين المجموعتين فقط (المكوّن
+   يملكه).
+   ش9 (بخط 200%): «وإن تجاوز الثابت نصف الشاشة يتمرر صف الشهر ويبقى
+   الأسبوع والعنوان» — تسمية الشهر الطويلة (تشرين الثاني 2026 بخط
+   200% تجعل مجموعة السهمين والاسم أعرض من الجهاز) فالصف نفسه يتمرر
+   أفقياً (بلا شريط ظاهر — عرف المكتبة في المساحات المتمررة) ولا
+   تتمرر الصفحة كلها قطراً. عند 100% لا فيض فلا سلوك جديد. */
 .sim-ordcal-tools {
   position: sticky;
   top: var(--sim-ordcal-bar-h);
@@ -1603,18 +1625,35 @@ button.sim-later--tap {
   background-color: var(--mds-color-canvas);
   margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
   padding-inline: var(--mds-space-4) var(--mds-space-12);
-  padding-block: var(--mds-space-4) 0;
+  padding-block: var(--mds-space-4);
+  overflow-x: auto;
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
+}
+
+.sim-ordcal-tools::-webkit-scrollbar {
+  display: none;
 }
 
 /* ب3 — التقويم لاصق تحت صف الشهر، والأرضية canvas واحدة خلف الكل
    (لا شريط أبيض خلف الشبكة). أ2: عرض الشبكة = الشاشة − 14 من كل جهة
    (الجسم بحاشية 16 والشبكة تمتد 2 = inset المربع) فتقع حافة المربع
-   الأول على هامش 16 بالضبط، مع حافة بطاقة الطلبات (ش1). */
+   الأول على هامش 16 بالضبط، مع حافة بطاقة الطلبات (ش1).
+   وضع الأسبوع: الحاوية نفسها شفافة للرسم واللمس معاً — الخلفية
+   يرسمها جذر الشبكة المقصوص عند حافة الطيّ (ب3-2 في MonthGrid.css)
+   فلا يمتد فوق العنوان وأول الطلبات شيء، والحاوية (وهي أعرض من
+   المرسوم باملتلاء الشهر في الصفحة) لا تلتقط لمساً أيضاً:
+   pointer-events: none عليها وauto على الشبكة المقصوصة — فمركز
+   عنوان اليوم ومركز أول صف يصيبانهما لا الحاوية (elementFromPoint). */
 .sim-ordcal-cal {
   position: sticky;
   top: calc(var(--sim-ordcal-bar-h) + var(--sim-ordcal-tools-h));
   z-index: var(--mds-layer-sticky);
-  background-color: var(--mds-color-canvas);
+  pointer-events: none;
+}
+
+.sim-ordcal-cal > .mds-month-grid {
+  pointer-events: auto;
 }
 
 .sim-ordcal-cal .mds-month-grid {
@@ -1669,10 +1708,6 @@ button.sim-later--tap {
   font-family: var(--mds-type-caption-font);
   font-size: var(--mds-type-caption-size);
   line-height: var(--mds-type-caption-line);
-  color: var(--mds-color-text-secondary);
-}
-
-.sim-ordcal-hd__sep {
   color: var(--mds-color-text-secondary);
 }
 

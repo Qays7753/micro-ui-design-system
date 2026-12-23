@@ -28,6 +28,14 @@ export interface ConfirmSheetProps {
    *  head carries NO danger icon («زر primary وعنوان بلا أيقونة خطر»).
    *  Default `true` — the destructive shape is unchanged. */
   destructive?: boolean;
+  /** «أدواتي» (MICRO-TOOLS-1.0 §1.2 item 2): the dismiss button's own
+   *  words, for the hosts where «رجوع» reads backwards — the standard
+   *  (U3 item 4) asks for «تابع التعديل» on the unsaved-exit confirm,
+   *  and a bare «رجوع» there is understood as the opposite (go back to
+   *  editing, or back out?). Host-owned dictionary text; omitted = the
+   *  default «رجوع» (t('button.back')) — every existing confirm stays
+   *  word-identical. */
+  dismissLabel?: string;
   /** Fires when the destructive button is pressed. */
   onPress: () => void;
   /** Fires when «رجوع» (or dismissal: scrim/Escape) is chosen. */

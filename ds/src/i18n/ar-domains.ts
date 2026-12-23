@@ -166,8 +166,8 @@ export const arDomains = {
   'rating.displayOf': { kind: 'screen-reader', text: '{value} من 5' },
   'rating.w1': { kind: 'help', text: 'سيئ جداً' },
   'rating.w2': { kind: 'help', text: 'سيئ' },
-  'rating.w3': { kind: 'help', text: 'جيد' },
-  'rating.w4': { kind: 'help', text: 'جيد جداً' },
+  'rating.w3': { kind: 'help', text: 'مقبول' },
+  'rating.w4': { kind: 'help', text: 'جيد' },
   'rating.w5': { kind: 'help', text: 'ممتاز' },
   'common.comma': { kind: 'screen-reader', text: '،' },
   'rating.a7Title': { kind: 'title', text: 'النجوم — التقييم (أ7)' },
@@ -353,6 +353,9 @@ export const arDomains = {
   'listing.priceOnRequest': { kind: 'help', text: 'السعر عند التواصل' },
   'listing.staleHint': { kind: 'help', text: 'قد لا يكون محدّثاً' },
   'listing.noLonger': { kind: 'help', text: 'لم يعد متاحاً' },
+  /* R2 §2 («غير متاح»): كلمة السعر في البطاقة غير المتاحة — بلون ثانوي
+   * بلا خط السعر العريض، مثل «السعر عند التواصل» لا «—». */
+  'listing.unavailablePrice': { kind: 'help', text: 'غير متاح' },
   'listing.remove': { kind: 'button', text: 'أزل' },
   'listing.saveOf': { kind: 'screen-reader', text: 'احفظ الإعلان، {name}' },
   'listing.verifiedWord': { kind: 'screen-reader', text: 'موثّق' },
@@ -442,7 +445,10 @@ export const arDomains = {
 
   // ------------------------------------------------------------------ B6 Ask
   'ask.title': { kind: 'title', text: 'اسأل مايكرو' },
-  'ask.askMicro': { kind: 'badge', text: 'اكتب سؤالك لمايكرو' },
+  // screen-reader لا badge: مدخل القارئ هو aria-label لمربع الكتابة (AskPanel.tsx)،
+  // قناة القارئ الحقيقية كجيرانه ask.you وask.microPrefix — بلا سقف كلمات
+  // لأنه ليس شارة مرسومة أصلاً (بقي التصنيف القديم من عهد «اسأل Micro»).
+  'ask.askMicro': { kind: 'screen-reader', text: 'اكتب سؤالك لمايكرو' },
   'ask.contextPrefix': { kind: 'help', text: 'تسأل عن: {context}' },
   'ask.you': { kind: 'screen-reader', text: 'أنت:' },
   'ask.notSent': { kind: 'error', text: 'لم يُرسل' },
@@ -515,8 +521,8 @@ export const arDomains = {
   'manage.reversalOf': { kind: 'help', text: 'تلغي حركة {date}' },
   'manage.cancelledOn': { kind: 'badge', text: 'أُلغيت {date}' },
   'manage.aDeliver': { kind: 'button', text: 'تم التسليم' },
-  'manage.aCollectNow': { kind: 'button', text: 'حصّل الآن' },
-  'manage.aHideTracker': { kind: 'button', text: 'إخفاء من المتتبّع' },
+  'manage.aCollectNow': { kind: 'button', text: 'تحصيل' },
+  'manage.aHideTracker': { kind: 'button', text: 'حذف من المتتبّع' },
   'manage.stCancelled': { kind: 'badge', text: 'ملغى' },
   'manage.stScheduled': { kind: 'badge', text: 'مجدول' },
   'manage.stLate': { kind: 'badge', text: 'متأخر' },
@@ -571,11 +577,11 @@ export const arDomains = {
   // Lab-side labels for the MB5 gardens (the §5.1 quick-action literals
   // and the §2.x specimen words).
   'manage.qaSale': { kind: 'button', text: 'بيع' },
-  'manage.qaCollectPay': { kind: 'button', text: 'تحصيل وسداد' },
+  'manage.qaCollectPay': { kind: 'button', text: 'تحصيل أو سداد' },
   'manage.qaExpense': { kind: 'button', text: 'مصروف' },
   'manage.qaOwner': { kind: 'button', text: 'إيداع وسحب' },
   'manage.opSale': { kind: 'help', text: 'بيع أو طلب' },
-  'manage.opCollectPay': { kind: 'help', text: 'تحصيل وسداد' },
+  'manage.opCollectPay': { kind: 'help', text: 'تحصيل أو سداد' },
   'manage.opExpense': { kind: 'help', text: 'مصروف أو شراء' },
   'manage.opOwner': { kind: 'help', text: 'إيداع وسحب' },
   'manage.aNewOperation': { kind: 'button', text: 'عملية جديدة' },

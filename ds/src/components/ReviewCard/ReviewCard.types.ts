@@ -6,6 +6,8 @@
  * r.still_open, r.settled) and the completion rules: `value` arrives
  * only after the choice's sheet (if any) completes.
  */
+import type { MoneyInput } from '../../lib/format-money';
+
 export interface ReviewChoice {
   value: string;
   /** The ready button label («تم التسليم»، «أُلغي»، «ما زال قائماً»). */
@@ -19,8 +21,10 @@ export interface ReviewCardProps {
   label: string;
   /** The caption under the title, text-secondary. */
   caption?: string;
-  /** The optional amount — rides Money at the header's end. */
-  amount?: { value: number | null };
+  /** The optional amount — rides Money at the header's end. 79(ز) (البند
+   * 159): MoneyInput (the canonical money string or a number) — the hosts
+   * pass filsToMoneyString's output, never a manual /1000 division. */
+  amount?: { value: MoneyInput };
   /** 2 or 3 choices, equal weight (ن-خ9). */
   choices: ReviewChoice[];
   /** `null` (the default) = the card stands open. */

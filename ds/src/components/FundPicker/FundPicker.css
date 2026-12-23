@@ -82,7 +82,14 @@
   padding-inline: 0;
   overflow-x: auto;
   contain: layout;
+  /* 79/ف1 (MICRO-POLISH-R2-1.0): لا شريط تمرير ظاهر في أي عنصر يتمرر —
+     iOS Safari (16.4+, a target) ignores scrollbar-width, so the WebKit
+     rule below hides the bar there too; documented deviation like
+     FilterChips and TextField's ::selection (REPORT S4-3). */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
 }
+
 
 /* The chip caps at chip-max-width; the NAME truncates before the balance
    (criterion 3). */
@@ -145,4 +152,8 @@
 /* The selected row's trailing icon in the sheet. */
 .mds-fund-row-selected {
   color: var(--mds-color-brand-anchor);
+}
+
+.mds-fund-chips::-webkit-scrollbar {
+  display: none;
 }

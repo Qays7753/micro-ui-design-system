@@ -32,6 +32,7 @@ import { bookingNumber, moneyD, dayDisplay } from '../../data/bookings';
 import type { Booking } from '../../data/bookings';
 import { codNetOf, liveDriver } from '../../delivery/parts';
 import { moneyText } from '../parts';
+import { arabicCount } from '../../lib/arabicCount';
 import { SimActionBar } from '../../shell/SimActionBar';
 
 /** صافي مبلغ حجز عند السائق (لم يسلّمه أو سلّمه ولم يؤكده المالك). */
@@ -75,7 +76,7 @@ export function BalancesScreen() {
     const net = driverList.reduce((s, b) => s + (pendingCod(b) ?? 0), 0);
     const waNumbers = driverList.map((b) => bookingNumber(b.id)).join('، ');
     // 13.4.3: رسالة المبالغ.
-    const waMessage = `مرحبا ${driverName}، معك صاحب مشروع ${state.project === 'yasmine' ? 'ورشة الياسمين للخياطة' : 'حلويات بيت الريف'}. بخصوص المبالغ اللي معك من توصيلاتنا على Micro: ${moneyD(net)} دينار، من الطلبات رقم ${waNumbers}.\n`;
+    const waMessage = `مرحبا ${driverName}، معك صاحب مشروع ${state.project === 'yasmine' ? 'ورشة الياسمين للخياطة' : 'حلويات بيت الريف'}. بخصوص المبالغ اللي معك من توصيلاتنا على مايكرو: ${moneyD(net)} دينار، من الطلبات رقم ${waNumbers}.\n`;
     return (
       <div className="sim-screen" data-sim-screen-body="balances">
         <ContextBar
@@ -101,9 +102,9 @@ export function BalancesScreen() {
                       { label: 'الحجز', value: `${bookingNumber(b.id)} · ${dayDisplay(b.events.deliveredAt ?? b.deliveryDate)}` },
                       { label: 'المستلم', value: b.to?.contact?.name ?? '—' },
                       ...(b.cod!.feePayer === 'driverDeducts'
-                        ? [{ label: 'الأجرة المخصومة', value: <Money value={moneyText(b.offeredPrice ?? b.expectedPrice ?? 0)} mode="compact" /> }]
+                        ? [{ label: 'الأجرة المخصومة', value: <Money value={moneyText(b.offeredPrice ?? b.expectedPrice ?? 0)} /> }]
                         : []),
-                      { label: 'الصافي', value: <Money value={moneyText(Math.max(pendingCod(b) ?? 0, 0))} mode="compact" /> },
+                      { label: 'الصافي', value: <Money value={moneyText(Math.max(pendingCod(b) ?? 0, 0))} /> },
                       {
                         label: 'الحالة',
                         value: b.cod!.driverHandedToOwner ? 'سجّل أنه سلّمه' : 'لم يسلّمه بعد',
@@ -172,7 +173,7 @@ export function BalancesScreen() {
                   <BalanceRow
                     key={r.driverId}
                     label={d?.name ?? r.driverId}
-                    caption={`من ${r.list.length} حجوزات`}
+                    caption={`من ${arabicCount(r.list.length, { one: 'حجز', two: 'حجوزتين', few: 'حجوزات', many: 'حجزاً' })}`}
                     amount={moneyText(r.net)}
                     mode="compact"
                     onPress={() => setOpenDriver(r.driverId)}
@@ -192,7 +193,7 @@ export function BalancesScreen() {
                     <BalanceRow
                       key={r.driverId}
                       label={`عليك لـ${d?.name ?? r.driverId}`}
-                      caption={`من ${r.list.length} حجوزات`}
+                      caption={`من ${arabicCount(r.list.length, { one: 'حجز', two: 'حجوزتين', few: 'حجوزات', many: 'حجزاً' })}`}
                       amount={moneyText(Math.abs(r.net))}
                       mode="compact"
                       onPress={() => setOpenDriver(r.driverId)}
@@ -222,6 +223,11 @@ export function BalancesScreen() {
             ) : null}
           </Disclosure>
         ) : null}
+        {/* R4-7: نصف الشاشة السفلي كان فراغاً صامتاً — سطر يشرح ما هذه
+            المبالغ ومصيرها، بلا فراغ ميت أسفل آخر قسم. */}
+        <p className="sim-form-help">
+          هذه المبالغ لدى السائقين لحجوزاتك — تُسوّى عند التسليم، وما استلمته يظهر في «ما استلمته» أسفلها.
+        </p>
       </div>
     </div>
   );

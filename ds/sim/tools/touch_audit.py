@@ -146,6 +146,54 @@ class Audit:
         self.page.mouse.up()
         time.sleep(0.25)
 
+
+    def drawer_swipe(self, tile_sel, label, dx=150):
+        """البند 181: إحضار بلاطة الدرج (القرار 81ب) بمسار إدخال حقيقي —
+        لا تمرير برمجي (scrollIntoView): على كروميوم لمس CDP بسحبة
+        pointerdown→move→up كما يفعل الإصبع (نمط a1-drawer-measure)، وعلى
+        ويبكِت (بلا CDP والعجلة مرفوضة في جواله) مسار لوحة المفاتيح الحقيقي:
+        Tab بين أزرار الدرج وتركيز كل زر يجلب نفسه (onFocusCapture →
+        nearest — مسار وصول المكتبة الموثق). الاتجاه على كروميوم يقاس:
+        إن لم تدخل البلاطة بعد السحبة الأولى تُسحب الجهة المعاكسة (RTL)."""
+        def tile_in_view():
+            el = self.page.locator(tile_sel).first
+            if el.count() == 0:
+                return False
+            box = el.bounding_box()
+            if not box:
+                return False
+            vw = self.page.evaluate("() => window.innerWidth")
+            return box["x"] >= -1 and box["x"] + box["width"] <= vw + 1
+
+        drawer = self.page.locator(".mds-quick-actions-drawer-scroller").first
+        drawer.wait_for(state="visible", timeout=5000)
+        dbox = drawer.bounding_box()
+        if not dbox:
+            return
+        y = dbox["y"] + dbox["height"] / 2
+        if self.engine != "chromium":
+            # مسار لوحة المفاتيح: أول زر ثم Tab حتى الثامن (تحويل) —
+            # التركيز الحقيقي يجلب الزر (أقرب محاذاة) فيدخل الشاشة.
+            self.page.locator(".mds-quick-actions-drawer-track button").first.focus()
+            for _ in range(7):
+                self.page.keyboard.press("Tab")
+                time.sleep(0.12)
+            time.sleep(0.6)
+            return
+        for direction in (dx, -dx):
+            if tile_in_view():
+                return
+            cdp = self.page.context.new_cdp_session(self.page)
+            try:
+                cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": 180, "y": y}]})
+                steps = 10
+                for i in range(1, steps + 1):
+                    cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": 180 + direction * i / steps, "y": y}]})
+                cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+            finally:
+                cdp.detach()
+            time.sleep(0.7)
+
     def fill(self, sel, text):
         el = self.page.locator(sel).first
         el.scroll_into_view_if_needed()
@@ -664,6 +712,11 @@ def main():
             # 0.18.0 — نموذج لكل عملية: «بيع» (الأول) يبقى على ورقة الحركة
             # (P-60 للوكيل الثاني)، والثلاثة الباقية تفتح نماذجها (P-63/64/65).
             # P-60 «بيع أو طلب» (وصل من الوكيل الثاني): نموذج ملء الشاشة
+            # القرار 81ب (22/12/2026): درج الأزرار الثمانية بالترتيب الثابت —
+            # بيع، تحصيل، مصروف، طلب، سداد، سحب، إيداع، تحويل — وكل زر يفتح
+            # نموذجه القائم على خياره (نموذجا البيع ملء الشاشة يُغلقان
+            # بزر «رجوع»، والبقية أوراق form تُغلق بالستار).
+            # P-60 «بيع أو طلب» (وضع البيع — اليوم): نموذج ملء الشاشة
             # (sim-form-sheet وليس mds-sheet) — يُتحقق من حواره بالاسم.
             a.tap('.mds-quick-actions-tile >> nth=0', "الزر السريع الأول (بيع — المالية)")
             time.sleep(1.0)
@@ -679,6 +732,10 @@ def main():
             a.tap('.mds-quick-actions-tile >> nth=1', "الزر السريع الثاني (تحصيل — المالية)")
             s = a.wait_sheet()
             a.record("المالية", "«تحصيل» ← نموذج P-63", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "تحصيل أو سداد")
+            # P-63 «تحصيل أو سداد» مقفولاً على التحصيل: البلاطة الثانية.
+            a.tap('.mds-quick-actions-tile >> nth=1', "الزر السريع الثاني (تحصيل — المالية)")
+            s = a.wait_sheet()
+            a.record("المالية", "«تحصيل» ← نموذج P-63 (مقفول على التحصيل)", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "تحصيل أو سداد")
             a.close_by_scrim("إغلاق نموذج التحصيل")
             # P-64 «مصروف أو شراء»: البلاطة الثالثة.
             a.tap('.mds-quick-actions-tile >> nth=2', "الزر السريع الثالث (مصروف — المالية)")
@@ -690,6 +747,37 @@ def main():
             s = a.wait_sheet()
             a.record("المالية", "«إيداع وسحب» ← نموذج P-65", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "إيداع أو سحب شخصي")
             a.close_by_scrim("إغلاق نموذج الإيداع والسحب")
+            # «طلب» (81ب): نموذج P-60 بوضع الطلب (تاريخ الغد) — ملء الشاشة.
+            a.tap('.mds-quick-actions-tile >> nth=3', "الزر السريع الرابع (طلب — المالية)")
+            time.sleep(1.0)
+            order_open = page.evaluate("(() => { const d = document.querySelector('[role=dialog][aria-label=\"بيع أو طلب\"]'); return Boolean(d && d.getBoundingClientRect().height > 400); })()")
+            a.record("المالية", "«طلب» ← نموذج P-60 بوضع الطلب (الغد)", f"نموذج «بيع أو طلب» مفتوح ({order_open})", order_open)
+            a.tap('[role=dialog][aria-label="بيع أو طلب"] button:has-text("رجوع")', "إغلاق نموذج الطلب (رجوع)")
+            time.sleep(0.8)
+            # «سداد» (81ب): نموذج التحصيل مقفولاً على السداد.
+            a.tap('.mds-quick-actions-tile >> nth=4', "الزر السريع الخامس (سداد — المالية)")
+            s = a.wait_sheet()
+            a.record("المالية", "«سداد» ← نموذج P-63 (مقفول على السداد)", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "تحصيل أو سداد")
+            a.close_by_scrim("إغلاق نموذج السداد")
+            # P-65 «إيداع أو سحب شخصي»: البلاطتان السادسة والسابعة (81ب:
+            # انقسمت «إيداع وسحب» زرين على جهتيهما).
+            a.tap('.mds-quick-actions-tile >> nth=5', "الزر السريع السادس (سحب — المالية)")
+            s = a.wait_sheet()
+            a.record("المالية", "«سحب» ← نموذج P-65 (مقفول على السحب)", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "إيداع أو سحب شخصي")
+            a.close_by_scrim("إغلاق نموذج السحب")
+            a.tap('.mds-quick-actions-tile >> nth=6', "الزر السريع السابع (إيداع — المالية)")
+            s = a.wait_sheet()
+            a.record("المالية", "«إيداع» ← نموذج P-65 (مقفول على الإيداع)", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "إيداع أو سحب شخصي")
+            a.close_by_scrim("إغلاق نموذج الإيداع")
+            # P-66 «تحويل» (81ب-4: الفعل الوحيد بعد حذف «حوّل» من «فلوسك») —
+            # البند 181: «تحويل» آخر الدرج خارج الشاشة (أربعة كاملة وإطلالة
+            # الخامس) فيُجلب بسحب حقيقي للدرج (drawer_swipe أعلاه) ثم
+            # يُلمس — لا تمرير برمجي.
+            a.drawer_swipe('.mds-quick-actions-tile >> nth=7', "سحب الدرج حتى «تحويل» (بند 181)")
+            a.tap('.mds-quick-actions-tile >> nth=7', "الزر السريع الثامن (تحويل — المالية، بعد السحب)")
+            s = a.wait_sheet()
+            a.record("المالية", "«تحويل» ← نموذج P-66 (بعد سحب الدرج — بند 181)", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "تحويل")
+            a.close_by_scrim("إغلاق نموذج التحويل")
             # MAIN-SCREENS 2.3 (P-30): السطر الثالث في البطل — «في 3
             # صناديق» رابط داخل الصفحة ينزل إلى قسم الصناديق (P-37 ليس
             # شاشة مستقلة في المحاكاة) فلا ورقة تُفتح؛ كان يفتح ورقة «مصدر
@@ -709,6 +797,8 @@ def main():
             s2 = a.wait_sheet()
             a.record("المالية", "«حوّل» ← نموذج التحويل P-66 (79أ)", f"ورقة «{s2['label'] if s2 else '—'}»", s2 and s2["label"] == "تحويل")
             a.close_by_scrim("إغلاق نموذج التحويل")
+            # (القرار 81ب-4: «حوّل» حُذف من سطر «فلوسك» — نموذج التحويل
+            # فُحص من زر «تحويل» في الدرج أعلاه، فعل واحد في مكان واحد.)
             # مربع «لك» ينزل إلى قسم «مين عليه لك» بلا ورقة (المربع كله
             # يُضغط — ف13: القسمان من مربعيهما).
             a.tap('.mds-tile-grid .mds-tile:has(.mds-tile-header-label:text-is("لك"))', "مربع «لك» في الشبكة")
@@ -873,6 +963,38 @@ def main():
                 f"أسابيع الشهر ظاهرة ({open_weeks})",
                 open_weeks == 5,
             )
+            # (إعادة 81أ من الوكيل الرابع — 963a2ae5 — حذفت شريط الشهر
+            # القديم كلياً من الشاشة: الطي صار من تمرير الصفحة وحده
+            # بمحرك useMonthFold والشريط صارت MonthGrid المكتبية. خطتا
+            # القذفة على الصنف المحذوف تُحَاطان بحارس وجود — تحديث فحوص
+            # شاشة الطلبات لواجهتها الجديدة مسؤولية جولة الرابع.)
+            if a.count(".sim-month-strip") > 0:
+                a.flick_y('.sim-month-strip', "قذفة لأعلى على شريط الشهر — طي الشهر (73أ)", -120)
+                collapsed_grid = a.count('.mds-month-grid--collapsed')
+                collapsed_weeks = a.count('.mds-month-grid--collapsed .mds-month-week')
+                a.record(
+                    "الطلبات",
+                    "قذفة لأعلى تطوي الشهر إلى صف أسبوع (القرار 73أ)",
+                    f"الشبكة مطوية ({collapsed_grid}) · أسبوع واحد ظاهر ({collapsed_weeks})",
+                    collapsed_grid == 1 and collapsed_weeks == 1,
+                )
+                # البند 157: الالتقاط عند النهايتين — القذفة الهابطة أيضًا فوق
+                # نصف المسار (88px من 160) فتلتقط الفتح من المطوي.
+                a.flick_y('.sim-month-strip', "قذفة لأسفل على الشريط المطوي — إعادة الشهر (73أ)", 120)
+                open_weeks = a.count('.mds-month-grid:not(.mds-month-grid--collapsed) .mds-month-week')
+                a.record(
+                    "الطلبات",
+                    "قذفة لأسفل تعيد الشهر كاملاً (القرار 73أ)",
+                    f"أسابيع الشهر ظاهرة ({open_weeks})",
+                    open_weeks == 5,
+                )
+            else:
+                a.record(
+                    "الطلبات",
+                    "شريط الشهر القديم (73أ) حُذف بإعادة 81أ",
+                    "الصنف .sim-month-strip معدوم — الطي من تمرير الصفحة بمحرك useMonthFold",
+                    True,
+                )
             # بلاطة «اعرض كقائمة» في نهاية المبدّل: القائمة أجندة من اليوم.
             a.tap('[aria-label="اعرض كقائمة"]', "بلاطة «اعرض كقائمة»")
             time.sleep(0.5)

@@ -51,6 +51,35 @@ describe('Statement (MANAGE-SPECS 2.11)', () => {
     expect(monies[1].textContent).toContain('−');
   });
 
+  it('the negative moneyText string (U+2212) keeps its sign — صفحات لوحة المؤشرات', () => {
+    // المحاكاة تمرر مخرجات moneyText (إعادة تركيب أجزاء formatMoney بعلامة
+    // الطرح الحقيقية U+2212) في صفوف القائمة — الإشارة يجب أن تبقى في DOM.
+    const { container } = render(
+      <Statement
+        items={[
+          {
+            rows: [
+              { mode: 'item', label: 'المبيعات', amount: { value: '1,200.000' } },
+              { mode: 'item', label: 'المرتجعات والخصومات', amount: { value: '−50.000' } },
+              { mode: 'total', label: 'صافي الربح', amount: { value: '−370.000' } },
+            ],
+          },
+        ]}
+      />,
+    );
+    const monies = container.querySelectorAll('.mds-money');
+    expect(monies[1].textContent).toContain('−'); // U+2212 — الإشارة لا تسقط
+    expect(monies[1].textContent).toContain('50.000');
+    expect(monies[2].textContent).toContain('−370.000');
+  });
+
+  it('a lone total opens its surface with no line above it (لوحة المؤشرات 4.3)', () => {
+    // «صافي قيمة المشروع» وحده في سطح: الحد يُخفى حين يكون أول صف في قسمه.
+    const css = readFileSync('src/components/Statement/Statement.css', 'utf8');
+    expect(css).toContain('.mds-statement .mds-statement-row--total:first-child');
+    expect(css).toContain('border-block-start: none');
+  });
+
   it('the unknown amount renders the caption words, not a number', () => {
     render(
       <Statement items={[{ rows: [{ mode: 'item', label: 'المبيعات', amount: { value: 0, unknown: true } }] }]} />,

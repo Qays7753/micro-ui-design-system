@@ -115,6 +115,26 @@ describe('useGhostClickShield (البند 120 — نمط #34 على طبقات �
     expect(onTile).toHaveBeenCalledTimes(2);
   });
 
+  it('سلسلة المتصفح الحقيقية (كروميوم، المسبار dbg): mousedown يسلّح والمصنّعة بمعرف زوجها تُبتلع', () => {
+    // القياس 4/4 (probe-120-ghost-shielded-dbg): السلسلة المصنّعة داخل
+    // الـ48ms هي mousedown→mouseup→click على بلاطة الشاشة الداخلة،
+    // والنقرة بمعرف لمسة الرجوع نفسها (pid=5) لا زوج له على الطبقة —
+    // mousedown يسلّح (المحيط حي) ثم النقرة تُبتلع قبل معالجات التطبيق.
+    const onTile = vi.fn();
+    render(<Host onTile={onTile} />);
+    const tile = screen.getByRole('button', { name: 'بلاطة قسم' });
+    fireEvent.mouseDown(tile);
+    fireEvent.mouseUp(tile);
+    const click = new MouseEvent('click', { bubbles: true, cancelable: true });
+    Object.defineProperty(click, 'pointerId', { value: 5 });
+    tile.dispatchEvent(click);
+    expect(onTile).not.toHaveBeenCalled();
+    // والتسليح باقٍ: نقرة أخرى بلا معرف بعد سلسلة حية بلا هبوط مؤشر
+    // موصول (لا زوج) تُبتلع أيضاً — لا عودة إلى الخالص بعد أول هبوط حي
+    fireEvent.click(tile);
+    expect(onTile).not.toHaveBeenCalled();
+  });
+
   it('محرك بلا ختم معرف: نقرة بلا معرف بعد هبوط فُكِّك عنصره — تُبتلع (نظير ويبكِت)', () => {
     // هبوط الزوج على الشاشة الخارجة ثم فُكّك معها — والنقرة المصنّعة بلا
     // معرف تسقط على الشاشة الداخلة: قناع «الهبوط الحديث الموصول» يرفضها

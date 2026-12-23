@@ -63,7 +63,7 @@ export function SuggestSheet({ bookingId, onDismiss }: { bookingId: string; onDi
         {wantPrice ? (
           <>
             <KeyValueList
-              items={[{ label: 'السعر الحالي', value: currentFee != null ? <Money value={moneyText(currentFee)} mode="compact" /> : '—' }]}
+              items={[{ label: 'السعر الحالي', value: currentFee != null ? <Money value={moneyText(currentFee)} /> : '—' }]}
             />
             <AmountField
               label="السعر الجديد"

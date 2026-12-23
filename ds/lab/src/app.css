@@ -332,6 +332,16 @@
   min-height: 0;
 }
 
+/* K2.3 + القرار 74(ب) — the ask screen's own rule (height:100%,
+   max-height:none) would strip the stage's clamp and let the specimen
+   grow past it; the ask panel NEEDS the bounded stage exactly like the
+   app's bounded window (the conversation alone scrolls — the pass's
+   seat). The stage's clamp wins for every ask specimen too. */
+.lab-sheet-stage .mds-ask-panel-sheet--screen.mds-sheet .mds-sheet-panel {
+  block-size: 480px;
+  max-block-size: 480px;
+}
+
 /* Lab-only: the specimen's honest close flow (exit motion THEN remount)
    is compressed — the remount is immediate on dismiss, so the next
    press scan never races a mid-flight enter transition. The component's
@@ -1262,9 +1272,12 @@ button.lab-pending:disabled {
 /* A9 (السوق 2.1.1): the market grid — two columns at tile-gap 12
    (the spec's own geometry: 158-wide cards on 360, 138 on 320). The
    200% collapse reads the GRID's container: two cards that just fit
-   are 2×(6em+24)+12 — under that the grid is one column and the cards
-   answer with their horizontal shape (their own query). The em tracks
-   the inherited font, so the two decisions always agree. */
+   are 2×(6em+24)+12 — under that the grid is one column and the card
+   STAYS VERTICAL at content width (القرار 72أ, 17/12/2026: بطاقة
+   الشبكة لا تنقلب أبداً — the horizontal shape is the LIST pattern
+   outside the grid, opt-in via the flip† class, which the grid never
+   passes). The em tracks the inherited font, so the grid's own
+   collapse decision keeps its exact boundary. */
 .lab-grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1517,4 +1530,120 @@ button.lab-pending:disabled {
   display: flex;
   flex-direction: column;
   gap: var(--mds-space-8);
+}
+
+/* القرار 75(أ) — the sub-header specimen INSIDE a list surface: a
+   plain non-row element between two row groups. The divider never
+   draws around it (only consecutive rows pair up), so the group's
+   first row carries no line above it. type.label in text-secondary —
+   the composition the screens' grouped lists use. */
+.lab-divider-group-label {
+  margin: 0;
+  padding-inline: var(--mds-layout-row-padding-inline);
+  padding-block: var(--mds-space-8);
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: var(--mds-type-label-weight);
+  color: var(--mds-color-text-secondary);
+}
+
+/* القرار 75(ز4) — عينة القياس العريضة: قياس القراءة (layout.ask-measure
+   328) لا يُرى على المسرح الهاتفي (320): هذه العينة تفتح المسرح لعرض
+   الحاوية كله، فتُقاس الرسائل محدودة عند 328 على عرض التابلت (744)
+   بينما يعتم عمودها الطبيعي على الهاتف. */
+.lab-sheet-stage--wide {
+  max-width: none;
+}
+
+/* البند 154 — خلايا P3 في المختبر (نفس قاعدة المحاكاة للقرار
+   75 أ.2/ج.1): عمودان بفجوة layout.tile-gap داخل السطح، والتواء إلى
+   صفوف حين لا يتسع الرقم مع أرضية fit-content (سابقة ق1 — الرقم
+   لا يُقص أبداً). */
+.lab-p3-cells {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--mds-layout-tile-gap);
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.lab-p3-cells > * {
+  flex: 1 1 auto;
+  min-width: fit-content;
+}
+
+/* البند 168 (جولة متابعة 79) — بطاقات داخل سطح واحد (P1: مجموعة
+   واحدة تُدمج في سطح واحد): العمود بفجوة space-12، نفس تركيب الصفوف
+   داخل أسطح المحاكاة (sim-rows/sim-cards) — فلا فجوة 8 بين سطحين
+   متجاورين (13.4: على الأقل layout.surface-to-surface). */
+.lab-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-12);
+}
+
+/* البند 168 (جولة متابعة 79) — سطحان مجموعتان لا واحدة: فجوة العرض
+   بين آخر مجموعات الأجندة وسطح صفوف الحجز بعدها ترتقي من فجوة العمود
+   (layout.section-title-to-surface) إلى layout.surface-to-surface:
+   الهامش هو الفرق بين الرمزين، فمجموع الفجوة والهامش هو الرمز نفسه
+   بالضبط — بالرموز وحدها بلا قيم خام، ويتبع الرمزين لو تغيّر أيّ منهما. */
+.lab-surface-after-agenda {
+  margin-block-start: calc(var(--mds-layout-surface-to-surface) - var(--mds-layout-section-title-to-surface));
+}
+
+/* ============================================================
+ * MICRO-ORDERS-CALENDAR-1.0 — the LIVE fold garden (Part B):
+ * the lab's own scroller hosts the page's scroll: the grid sticks
+ * to the scroller's top, the day title sticks under the folded
+ * band (names + one row + the handle zone), and the list scrolls
+ * under both. The library's useMonthFold engine drives the draw —
+ * the same wiring the orders screen rides.
+ * ========================================================== */
+.lab-tile-fold {
+  height: calc(10 * var(--mds-space-56));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-sm);
+  background-color: var(--mds-color-canvas);
+}
+
+/* The sticky stack: the grid over the title (ب3-1 — both sticky in the
+   page's own scroll, no inner scroll zone). */
+.lab-tile-fold .lab-tile-fold__grid {
+  position: sticky;
+  top: 0;
+  z-index: var(--mds-layer-sticky);
+}
+
+/* The title sticks at the folded band's own bottom (ب3-3: bar + month
+   row + names + one row + the handle — this garden's band has no bar or
+   month row of its own, so its top is names + row + handle). */
+.lab-tile-fold .lab-tile-fold__title {
+  position: sticky;
+  top: calc(var(--mds-space-24) + var(--mds-size-weekstrip-cell-44) + var(--mds-space-24));
+  z-index: calc(var(--mds-layer-sticky) - 1);
+  background-color: var(--mds-color-canvas);
+  display: flex;
+  align-items: center;
+  min-height: calc(2 * var(--mds-space-24));
+  padding-inline: var(--mds-layout-screen-margin-phone);
+  font-family: var(--mds-type-title-section-font);
+  font-size: var(--mds-type-title-section-size);
+  line-height: var(--mds-type-title-section-line);
+  font-weight: var(--mds-type-title-section-weight);
+}
+
+/* The list: enough height to scroll both ways (ب3-5) on the card's own
+   margins, the rows tight inside their surface (أ6). */
+.lab-tile-fold .lab-tile-fold__list {
+  min-height: calc(100% - var(--mds-space-8));
+  padding: var(--mds-space-8) var(--mds-layout-screen-margin-phone) calc(6 * var(--mds-space-24));
+}
+
+.lab-tile-fold .lab-tile-fold__rows {
+  display: flex;
+  flex-direction: column;
 }

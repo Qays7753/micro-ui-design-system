@@ -7,8 +7,10 @@
  * party as the title (or the description when no party), the second line
  * «<الصندوق> · <الوصف>», and at the end Money signed by the direction —
  * the amount is ALWAYS text-primary, in or out (BRIEF 8). A draft shows
- * the «مسودة» badge in place of the time. The transfer between funds is
- * NOT this row (TransferRow).
+ * the «مسودة» badge in place of the date. القرار 78(د): the row reads
+ * the DATE ALONE (the time lives in the movement's details when opened),
+ * and a row with no tail line renders no empty slot. The transfer
+ * between funds is NOT this row (TransferRow).
  */
 import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react';
 import type { MoneyInput } from '../../lib/format-money';
@@ -36,10 +38,15 @@ export interface MovementRowProps
    *  operational money rows carry no entity mark; the host opts in where
    *  the screen's context needs the party's face. */
   mark?: string;
-  /** A draft movement: the «مسودة» waiting badge replaces the time. */
+  /** A draft movement: the «مسودة» waiting badge replaces the date. */
   draft?: boolean;
-  /** The time text under the amount («10:42 صباحاً») — replaced by the
-   *  draft badge when `draft` is set. */
+  /** The row's single tail line under the amount — القرار 78(د): the
+   *  host passes the DATE alone («الخميس 24/12» — «صف الحركة يعرض
+   *  التاريخ وحده، والوقت يظهر في تفاصيل الحركة عند فتحها»); the
+   *  time itself lives in the movement's DETAILS (the host's sheet),
+   *  never in the row. The digits ride LTR isolation (R3, check 21).
+   *  Absent (with no `trailing` and no draft) the slot renders NOTHING —
+   *  the end column closes at the amount, no empty span. */
   time?: string;
   /** Fires when the row is pressed (opens the movement's sheet). */
   onPress?: () => void;

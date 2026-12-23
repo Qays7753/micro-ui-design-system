@@ -17,13 +17,13 @@
  * - Only component/state names are shown (K32); all words come from the
  *   package dictionary, lab data comes from ./data (BRIEF 25).
  */
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { GOVERNORATE_OPTIONS, DAY_OPTIONS, CAR_OPTIONS } from './filter-options';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
-import { IsolatedText, AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, SidePanel, AppointmentIcon, ViewListIcon, t, overrideTexts, resetTextOverrides } from '@micro/ds';
-import { formatDateParts, weekStartOf, fromEpochDays, epochDays, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList } from '@micro/ds';
-import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, SidePanelHandle } from '@micro/ds';
+import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, t, overrideTexts, resetTextOverrides } from '@micro/ds';
+import { formatDateParts, weekStartOf, fromEpochDays, epochDays, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList, useMonthFold } from '@micro/ds';
+import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, SidePanelHandle, MonthGridFoldHandle } from '@micro/ds';
 import { pluralAr, pluralNouns } from '@micro/ds';
 import { amounts, drivers, edgeCases, funds, parties, projects, suppliers } from './data';
 /* أ4 — inline data-URI SVG portraits for the EntityMark src and the driver
@@ -198,7 +198,7 @@ function ContextBarSearchGarden({ onMenu, onAsk }: { onMenu: () => void; onAsk: 
   return (
     <div>
       <div className="lab-row lab-row--full">
-        <span className="lab-label">مربع العنوان والبحث (K1) — مع نتائج (121: القائمة ثم اللوحة مكدستين) — النتائج {withResults ? 'معروضة' : 'مخفية'}</span>
+        <span className="lab-label">مربع العنوان والبحث (K1) — مع نتائج (121: القائمة ثم اللوحة مكدستين)، والعمليات الأخيرة برأس قسمها «عمليات البحث الأخيرة» وزر حذفها الهادئ بلا دائرة (R2-S5) — النتائج {withResults ? 'معروضة' : 'مخفية'}</span>
         <div className="lab-bar-stage" data-ds-check="context-bar-search">
           <ContextBar
             variant="main"
@@ -239,6 +239,25 @@ function ContextBarSearchGarden({ onMenu, onAsk }: { onMenu: () => void; onAsk: 
             leading={<IconButton label="رجوع" onPress={() => {}}><BackIcon /></IconButton>}
             onMore={() => {}}
             trailing={<AskButton onPress={onAsk} />}
+          />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full">
+        <span className="lab-label">أول فتح للبحث بلا سجل — سطر الإرشاد (R4-3: العين الجديدة)، والعدسة دائمة والستارة تتلاشى</span>
+        <div className="lab-bar-stage" data-ds-check="context-bar-search-idle">
+          {/* بلا recents وبلا نتائج: أول ما يُفتح يظهر سطر «اكتب للبحث…»
+              بدل شاشة معتمة صامتة — عدسة مربع الشريط دائمة (R2-S1) */}
+          <ContextBar
+            variant="main"
+            label="المالية"
+            leading={<IconButton label="القائمة" onPress={() => {}}><MenuIcon /></IconButton>}
+            search={{
+              onQueryChange: () => {},
+              onSubmit: () => {},
+              onCancel: () => {},
+            }}
+            searchState="idle"
+            trailing={<IconButton label="اسأل" onPress={() => {}}><AskSymbolIcon /></IconButton>}
           />
         </div>
       </div>
@@ -409,9 +428,10 @@ export function App() {
   const marketListings = ['طحين أبيض 50 كغ', 'خبز عربي 10 أرغفة', 'سميد ناعم 25 كغ'];
   const [askOpen, setAskOpen] = useState(false);
   const [askText, setAskText] = useState('');
-  /* The repair round, item 8: the labeled capsule's own memory (§2-2 —
-     showLabel until the first Ask open) and the invite's arm (§3) — both
-     are the APP's state, exactly as the host owns them in production. */
+  /* Decision 74(أ): the app never arms the label anymore — icon alone
+     from day one. askLabelShown stays the FOLD MOTION's own stage lever
+     (§2-3's capability specimen, its row says so), and the invite's arm
+     (§3) stays the app's state exactly as the host owns it. */
   const [askLabelShown, setAskLabelShown] = useState(true);
   const [askInviteArmed, setAskInviteArmed] = useState(false);
   /* K1.5 (A4): the tip's reason log — the host-side memory the rule
@@ -517,6 +537,14 @@ export function App() {
   // left it (the standard's own contract).
   const [plainDay, setPlainDay] = useState<string | undefined>('27/11/2026');
   const [monthCollapsed, setMonthCollapsed] = useState(false);
+  // البند 157 (القرار 73أ): the tracked fold's LIVE sweep — the lab owns
+  // the progress (the host owns the gesture on the real phone) and the
+  // grid draws it: the probe steps this value for its monotonic ladder.
+  const [foldSweep, setFoldSweep] = useState(0.5);
+  // MICRO-ORDERS-CALENDAR-1.0 (أ2/أ3): the tile gardens' own day — the
+  // approved orders calendar's white tiles, today's ring, the selected
+  // fill, and the adjacent-month days of the selected week.
+  const [tileDay, setTileDay] = useState<string | undefined>('29/12/2026');
   // MA3.10 — the month title garden: where the title appears it reads
   // the formatPeriod month form («11/2026»-shaped, MANAGE §3.10) and the
   // NAME stays with the screen reader. It starts at the CURRENT month
@@ -876,28 +904,16 @@ export function App() {
                   {accountUnread ? <span className="lab-bell-dot" aria-hidden="true" /> : null}
                 </IconButton>                <NotificationsButton value={notifUnread} onPress={() => setNotifOpen(true)} />
               </ContextBar>
-              {/* 81 (DIAGNOSIS): the sub bar's own account-box row — the
-                  settings screens' shape: the back IconButton and the box
-                  share the START slot, the screen's name owns the center.
-                  At 200% the slot runs under the box's 23.20 symbol-min;
-                  the box now floors at the touch minimum and ellipsizes
-                  (23.20's narrow column) so it never overflows its slot —
-                  the touch reaches the box and opens the SAME panel.
-                  probe-81-account-200 measures this row on both engines. */}
+              {/* 72ب (17/12/2026، البند 145-ب): نمط الشريط الفرعي بعد
+                  القرار — زر الرجوع وحده في خانة البداية والاسم يملأ
+                  المركز؛ لا مدخل لوحة حساب في الشريط الفرعي لأي دور
+                  (البند 81 التاريخي: كان المربع/زر القائمة هنا — سقط
+                  بالقرار؛ مدخل اللوحة عرض الشريط الرئيسي أعلاه).
+                  probe-81-account-200 التاريخي وثّق نمط المربع الذي
+                  أحالته 72ب إلى التقاعد. */}
               <ContextBar label={t('account.settingsApp')} data-ds-check="context-bar-sub-account">
                 <IconButton label={t('sr.back')} onPress={() => setToastText(t('button.back'))}>
                   <BackIcon />
-                </IconButton>
-                <IconButton
-                  variant="secondary"
-                  label="القائمة"
-                  aria-haspopup="dialog"
-                  aria-expanded={accountOpen}
-                  onPress={() => setAccountOpen(true)}
-                  data-ds-check="side-panel-entry"
-                >
-                  <MenuIcon />
-                  {accountUnread ? <span className="lab-bell-dot" aria-hidden="true" /> : null}
                 </IconButton>              </ContextBar>
               <div className="lab-account-behind">
                 <Surface>
@@ -1520,10 +1536,13 @@ export function App() {
                   (today/next), التوصيل (attention dot), السوق (offers) —
                   each tile goes to its tab (خ7: tab order ب). */}
               <div className="mds-tile-grid">
-                <Tile tone="start" label={t('nav.finance')} leading={<NavFinanceIcon size={20} />} draft={[8.2, 7.6, 8.9, 8.1, 9.4]} value={<Money value="595.500" size="lg" />} trailing={t('tile.fundsNow')} onPress={() => setTab(0)} />
-                <Tile label={t('nav.orders')} leading={<NavOrdersIcon size={20} />} value="2" trailing={t('tile.todayNext')} onPress={() => setTab(1)} />
-                <Tile label={t('nav.delivery')} leading={<NavDeliveryIcon size={20} />} state value="1" trailing={t('tile.running')} onPress={() => setTab(3)} />
-                <Tile tone="end" label={t('nav.market')} leading={<NavMarketIcon size={20} />} value="5" trailing={t('tile.offers')} onPress={() => setTab(4)} />
+                {/* 78ب/79أ: الشبكة قطعة واحدة كالشعار — corner="auto"
+                    يقرأ الموضع فيزوّي زوايا المستطيل الخارجية للشبكة
+                    (الفحص 50 يقيسها هندسياً) */}
+                <Tile corner="auto" label={t('nav.finance')} leading={<NavFinanceIcon size={20} />} draft={[8.2, 7.6, 8.9, 8.1, 9.4]} value={<Money value="595.500" size="lg" />} trailing={t('tile.fundsNow')} onPress={() => setTab(0)} />
+                <Tile corner="auto" label={t('nav.orders')} leading={<NavOrdersIcon size={20} />} value="2" trailing={t('tile.todayNext')} onPress={() => setTab(1)} />
+                <Tile corner="auto" label={t('nav.delivery')} leading={<NavDeliveryIcon size={20} />} state value="1" trailing={t('tile.running')} onPress={() => setTab(3)} />
+                <Tile corner="auto" label={t('nav.market')} leading={<NavMarketIcon size={20} />} value="5" trailing={t('tile.offers')} onPress={() => setTab(4)} />
               </div>
               </>
               )}
@@ -1676,14 +1695,19 @@ export function App() {
             <Money value={amounts[2]} debt="forYou" data-ds-check="money-md" />
             <Money value={amounts[2]} debt="againstYou" />
           </div>
-          {/* MA3 (§3.1) — the manage options: the two modes (ب1), the
-              direction with its colors (د4: in green, out plain), muted,
-              and the unknown balance (ب2). Manage's own data. */}
+          {/* 79(ز) / ف2 (MICRO-POLISH-R2-1.0): the shape is ONE — every
+              amount carries three decimals and the western grouping
+              ALWAYS («9.000 د»، «1,472.000 د»، «0.000 د») — the old
+              compact/detailed modes are repealed. */}
           <div className="lab-row">
-            <span className="lab-label">{t('lab.modeDetailed')}</span>
-            <Money value="1250" mode="detailed" data-ds-check="money-detailed" />
-            <span className="lab-label">{t('lab.modeCompact')}</span>
-            <Money value="1250" mode="compact" data-ds-check="money-compact" />
+            <span className="lab-label">{t('lab.money79zTitle')}</span>
+            <Money value="9" data-ds-check="money-79z-nine" />
+            <span className="lab-label">{t('lab.money79zSep')}</span>
+            <Money value="1472" data-ds-check="money-79z-grouped" />
+            <span className="lab-label">{t('lab.money79zSep')}</span>
+            <Money value="0" data-ds-check="money-79z-zero" />
+            <span className="lab-label">{t('lab.money79zSep')}</span>
+            <Money value={-3} data-ds-check="money-79z-negative" />
           </div>
           <div className="lab-row">
             <span className="lab-label">{t('op.collect')}</span>
@@ -2124,10 +2148,52 @@ export function App() {
               onChange={setChipsMulti}
             />
           </div>
-          {/* #84 (الملحق ب، P4): عينة «قابل للتمرير» حُذفت — لا صف فلاتر
-              يتمرر أفقياً؛ الصف المتمرر نمط محظور (الفحص 44)، والاختيار
-              المتعدد أعلاه يعرض الوضع الافتراضي كاملاً. حالات الخلية
-              والقائمة (cells + menu†) في قسم filter-cells تحته. */}
+          {/* 79(…) / القسم 3 (MICRO-POLISH-R2-1.0): الأنواع الثلاثة
+              بثلاثة أشكال لا رابع — رقاقة القيمة بسهمها في النهاية
+              (يفتح قائمة/ورقة وحده — ف12)، ورقاقة التشغيل بلا سهم
+              (✓ في البداية حين تُشغّل)، ورقاقة العدّاد «الفلاتر · N»
+              بشكل المختار؛ وكلها في السطر الواحد الذي يتمرر (ف20). */}
+          <div className="lab-row lab-row--full" data-ds-check="filter-chips-kinds">
+            <span className="lab-label">{t('lab.chipsKinds')}</span>
+            <FilterChips
+              label={t('filter.groupName')}
+              leading={[
+                { value: 'from', label: t('filter.from'), variant: 'select', selectedLabel: 'عمّان', open: false },
+                { value: 'day', label: t('filter.day'), variant: 'select' },
+                { value: 'verified', label: 'موثّق' },
+                { value: 'all', label: t('button.all') },
+              ]}
+              value={['verified']}
+              onChange={() => {}}
+              onChipOpen={() => setToastText(t('filter.from'))}
+              counter={{ label: t('lab.filtersCounter') }}
+              appliedCount={2}
+              onAllFilters={() => setToastText(t('filter.allFilters'))}
+            />
+          </div>
+          {/* 79/ف20: السطر الواحد الذي يتمرر — ثمان رقاقات متنوعة
+              الأحجام على سطر واحد بلا لفّ، والحافة الظاهرة ≥ 24؛
+              على 320 وعلى خط 200% كذلك (المسبار يقيس الصف نفسه). */}
+          <div className="lab-row lab-row--full" data-ds-check="filter-chips-oneline">
+            <span className="lab-label">{t('lab.chipsOneLine')}</span>
+            <FilterChips
+              label={t('filter.groupName')}
+              leading={[
+                { value: 'from', label: t('filter.from'), variant: 'select', selectedLabel: 'عمّان' },
+                { value: 'day', label: t('filter.day'), variant: 'select' },
+                { value: 'in', label: t('movement.in') },
+                { value: 'out', label: t('movement.out') },
+                { value: 'transfer', label: t('movement.transfer') },
+                { value: 'all', label: t('button.all') },
+                { value: 'in2', label: t('movement.in') },
+                { value: 'out2', label: t('movement.out') },
+              ]}
+              value={['in']}
+              onChange={() => {}}
+              counter={{ label: t('lab.filtersCounter') }}
+              appliedCount={1}
+            />
+          </div>
         </section>
 
         {/* ---- FilterChips layout="cells" (ADDENDUM-B 1أ/1ج, ب1/ب5/ب6): the
@@ -2501,6 +2567,65 @@ export function App() {
               onChange={(visible) => setHidden(!visible)}
             />
           </div>
+          {/* لوحة المؤشرات §2.1/§2.3 (البند 1 من 1.2): بطاقة «مبيعات
+              اليوم» الجديدة — الاسم (22/600) والفرق في صف، والرقم
+              والمصدر، وخط التراكوتا يأخذ ما يبقى من 192، فالفاصل، فزرا
+              «المؤشرات» (يُقرأ «لوحة المؤشرات») و«أدواتي» بأيقونتي
+              insights وtools. اللمس حي: الزران يفتحان Toast. */}
+          <div className="lab-row lab-row--full" data-ds-check="hero-headline">
+            <span className="lab-label">مبيعات اليوم — 192 بالزرين (لوحة المؤشرات)</span>
+            <HeroSurface
+              layout="headline"
+              label="مبيعات اليوم"
+              value="12.500"
+              trailing={t('money.unit')}
+              direction={
+                <>
+                  <DeltaUpIcon />
+                  <span>{hidden ? 'أعلى من أمس' : '18% أعلى من أمس'}</span>
+                </>
+              }
+              debt="من 10 حركات"
+              draft={[9.1, 8.4, 9.6, 8.8, 10.1, 9.4, 11.2]}
+              actions={[
+                {
+                  label: 'المؤشرات',
+                  srLabel: 'لوحة المؤشرات',
+                  icon: <InsightsIcon size={20} />,
+                  onPress: () => setToastText('فتحت لوحة المؤشرات'),
+                },
+                {
+                  label: 'أدواتي',
+                  icon: <ToolsIcon size={20} />,
+                  onPress: () => setToastText('فتحت أدواتي'),
+                },
+              ]}
+              onDismiss={() => setSourceOpen(true)}
+              onChange={(visible) => setHidden(!visible)}
+            />
+          </div>
+          {/* لوحة المؤشرات §2.4: بطاقة «رصيدك» — الصفوف 1–4 نفسها بلا
+              زرين: التراكوتا يأخذ مكان الزرين (65) والحشوة السفلى 20
+              — البطاقتان بالارتفاع نفسه 192. */}
+          <div className="lab-row lab-row--full" data-ds-check="hero-headline-balance">
+            <span className="lab-label">رصيدك — 192 بلا زرين (لوحة المؤشرات)</span>
+            <HeroSurface
+              layout="headline"
+              label="رصيدك"
+              value="595.500"
+              trailing={t('money.unit')}
+              direction={
+                <>
+                  <DeltaUpIcon />
+                  <span>{hidden ? 'أعلى من أمس' : '5% أعلى من أمس'}</span>
+                </>
+              }
+              debt="في 3 صناديق"
+              draft={[9.1, 9.4, 8.8, 9.2, 9.6, 9.4, 9.8]}
+              onDismiss={() => setSourceOpen(true)}
+              onChange={(visible) => setHidden(!visible)}
+            />
+          </div>
           {/* ج5 (MAIN-SCREENS-1.1 §2.2/§2.3 — D-13): the status hero — the
               value is WORDS at title-screen in on-anchor, no toggle
               (§2.2.1: amounts only), and the third line is the fact + the
@@ -2748,6 +2873,27 @@ export function App() {
             <span className="lab-label">{t('state.scrolledToEnd')}</span>
             <div className="lab-bar-stage">
               <ActionBar label={t('button.saveMovement')} onPress={() => setToastText(t('toast.movementSaved'))} leading={false} />
+            </div>
+          </div>
+          {/* أدواتي §1.2 البند 1: emphasis="secondary" — زر الشريط الواحد
+              بوزن الزر الثانوي (تعبئة brand-selected-bg وحبر brand-anchor)
+              لأن النتيجة الحية في الخانة الأمامية هي بطل الشريط، لا
+              «احفظ الحساب». لمس حي: الزر يفتح Toast والخانة معلومات. */}
+          <div className="lab-row lab-row--full" data-ds-check="action-bar-secondary">
+            <span className="lab-label">ثانوي — النتيجة الحية هي البطل (أدواتي)</span>
+            <div className="lab-bar-stage">
+              <ActionBar
+                label="احفظ الحساب"
+                emphasis="secondary"
+                onPress={() => setToastText(t('toast.movementSaved'))}
+                leading
+                leadingContent={
+                  <>
+                    <span className="mds-type-caption">الربح المتوقع</span>
+                    <Money value={2.5} />
+                  </>
+                }
+              />
             </div>
           </div>
         </section>
@@ -3281,11 +3427,39 @@ export function App() {
             <span className="lab-label">{t('state.unread')}</span>
             <AskButton selected onPress={() => setAskOpen(true)} />
           </div>
-          {/* the repair round, item 8: the labeled capsule (§2-2) — the
-              app stops showLabel after the first Ask open; the fold rides
-              the transition itself (§2-3). */}
+          {/* القرار 78(أ) (19/12/2026، بعد مراجعة 0.17.5 على هاتف المالك):
+              الشعار وحده بلا مربع ولا خلفية ولا حد، يملأ مربع زر
+              الإشعارات المجاور نفسه (size.bar-button 40 ±1px بالمحركين)
+              ولمس الجذر 48 كما كان. حديقة القياس تركّب الشريط الرئيسي
+              الحي كما تركبه الشاشات: جرس البلاطة (IconButton secondary
+              ببلاطة 40) إلى جوار زر «اسأل»، والبحث في مربعه (K1.2) —
+              المسبار يقيس الصندوقين وcomputed style للوجه ولمس الجذر
+              وعرض مربع البحث، بخطي 100 و200% على المحركين. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">القرار 78أ — الشعار وحده يملأ مربع الجرس المجاور (شريط رئيسي حي)</span>
+            <div className="lab-bar-stage" data-ds-check="ask-bare">
+              <ContextBar
+                variant="main"
+                label="الطلبات"
+                leading={<IconButton label="القائمة" onPress={() => {}}><MenuIcon /></IconButton>}
+                search={{ onQueryChange: () => {}, onSubmit: () => {}, onCancel: () => {} }}
+                trailing={
+                  <>
+                    <IconButton variant="secondary" label="الإشعارات" onPress={() => {}}><NotificationsIcon /></IconButton>
+                    <AskButton onPress={() => setAskOpen(true)} />
+                  </>
+                }
+              />
+            </div>
+          </div>
+          {/* Decision 74(أ) (18/12): the tile rides the SYMBOL ALONE from
+              day one — showLabel=false ALWAYS, the K1.5 tip alone
+              identifies it — replacing «label until the first open»
+              (MOTION-ADDENDUM 1.1 §2). The staged specimen below keeps the
+              label's fold MOTION inspectable (a library capability with
+              its own states); no host flow arms it anymore. */}
           <div className="lab-row">
-            <span className="lab-label">{t('ask.stateLabeled')}</span>
+            <span className="lab-label">{t('ask.stateLabeled')} — {t('ask.foldAfterOpen')}</span>
             <AskButton
               showLabel={askLabelShown}
               onPress={() => {
@@ -3381,9 +3555,38 @@ export function App() {
               />
             </div>
           </div>
+          {/* أدواتي §1.2 البند 2: dismissLabel — «رجوع» تُقرأ بالمقلوب في
+              تأكيد الخروج من نموذج غير محفوظ (U3 بند 4 يطلب «تابع
+              التعديل»)؛ كلمات المضيف تحل محل الافتراض بلا تغيير آخر
+              (التركيز الأولي على الرفض كما كان). */}
+          <div className="lab-row lab-row--full" data-ds-check="confirm-sheet-dismiss-label">
+            <span className="lab-label">كلمات رفض المضيف — «تابع التعديل» (أدواتي)</span>
+            <div className="lab-sheet-stage">
+              <ConfirmSheet
+                key={`edit-${confirmSampleKey}`}
+                label="الخروج من الحساب؟"
+                caption="لم يُحفظ الحساب بعد."
+                value="اخرج وأهمل التغييرات"
+                dismissLabel="تابع التعديل"
+                onPress={() => {
+                  setToastText('خرجت وأهملت التغييرات');
+                  setConfirmSampleKey(k => k + 1);
+                }}
+                onDismiss={() => {
+                  setToastText('تابعت التعديل');
+                  setConfirmSampleKey(k => k + 1);
+                }}
+              />
+            </div>
+          </div>
         </section>
 
-        {/* ---- Checkbox (ADDENDUM §3.1): independent tickable items ---- */}
+        {/* ---- Checkbox (ADDENDUM §3.1): independent tickable items ----
+            The control→text gap is 12 (the box, «ثم 12 ثم التسمية»): the
+            shared .mds-control-text anatomy in base.css rides
+            --mds-space-12 — the 0.18.0 glued text came from a dead
+            ‎--mds-space-3 reference that never existed on the ladder.
+            ds-measure guards the gap on this page at font 100% and 200%. ---- */}
         <section className="lab-section" id="checkbox">
           <h2 className="lab-title">{t('lab.h.checkbox')}<span className="lab-tech">{t('title.checkbox')}</span></h2>
           <div className="lab-row lab-row--full">
@@ -3427,7 +3630,12 @@ export function App() {
           </div>
         </section>
 
-        {/* ---- Radio (ADDENDUM §3.2): single choice, long labels ---- */}
+        {/* ---- Radio (ADDENDUM §3.2): single choice, long labels ----
+            The control→text gap is 12 (the circle, «ثم 12 ثم التسمية»):
+            the shared .mds-control-text anatomy in base.css rides
+            --mds-space-12 — the 0.18.0 glued text came from a dead
+            ‎--mds-space-3 reference that never existed on the ladder.
+            ds-measure guards the gap on this page at font 100% and 200%. ---- */}
         <section className="lab-section" id="radio">
           <h2 className="lab-title">{t('lab.h.radio')}<span className="lab-tech">{t('title.radio')}</span></h2>
           <div className="lab-row lab-row--full">
@@ -4009,8 +4217,10 @@ export function App() {
               rides the today-ring role; selected fills brand-anchor; the
               dots ONLY on days with items (a day with no items carries no
               dot row at all). Every interactive garden really works. */}
-          <div className="lab-row lab-row--full" data-ds-check="month-grid-plain">
+          <div className="lab-row lab-row--full">
             <span className="lab-label">{t('monthGrid.plainOrders')}</span>
+            {/* البند 172: مدخل قياس خاص بتشريح plain (250) — انظر
+                measure-spec.json */}
             <MonthGrid
               className="lab-month-full"
               month="11/2026"
@@ -4019,6 +4229,7 @@ export function App() {
               value={plainDay}
               today="2026-11-27"
               items={monthItems}
+              data-ds-check="month-grid-plain"
               onChange={(next) => setPlainDay(typeof next === 'string' ? next : plainDay)}
             />
           </div>
@@ -4032,6 +4243,7 @@ export function App() {
               mode="view"
               cellShape="plain"
               items={{ '05/12/2026': 2, '20/12/2026': 3 }}
+              data-ds-check="month-grid-plain"
             />
           </div>
           {/* K3.2 (A5): the collapse — the handle under the grid, the
@@ -4061,7 +4273,148 @@ export function App() {
               onChange={(next) => setPlainDay(typeof next === 'string' ? next : plainDay)}
             />
           </div>
+          {/* البند 157 (القرار 73أ — مرجع samsung-calendar): الطي المتتبع
+              بالإصبع. Three PINNED rungs of the fold ladder (0 the open
+              month, 0.5 the half fold — the far edge rows clipped and
+              faded, the selected week growing toward the strip — 1 the
+              strip) the probe measures at BOTH font scales, and a LIVE
+              sweep garden: the lab owns the progress exactly as the
+              orders screen will own the gesture — the grid only draws
+              (the component owns no motion; reduced motion on the real
+              host jumps 0/1). All exempt: the mid-ladder heights are the
+              fold's own geometry, not the at-rest 266 spec the measure
+              gate reads (the K3.2 garden's own convention). */}
+          <div className="lab-row lab-row--full" data-ds-check="month-grid-collapse-progress" data-ds-exempt>
+            <span className="lab-label">{t('monthGrid.collapseP0')}</span>
+            <MonthGrid
+              className="lab-month-full"
+              month="11/2026"
+              mode="single"
+              cellShape="plain"
+              collapsible
+              collapseProgress={0}
+              value={plainDay}
+              today="2026-11-27"
+              items={monthItems}
+              onChange={(next) => setPlainDay(typeof next === 'string' ? next : plainDay)}
+            />
+          </div>
+          <div className="lab-row lab-row--full" data-ds-check="month-grid-collapse-progress" data-ds-exempt data-progress="0.5">
+            <span className="lab-label">{t('monthGrid.collapsePHalf')}</span>
+            <MonthGrid
+              className="lab-month-full"
+              month="11/2026"
+              mode="single"
+              cellShape="plain"
+              collapsible
+              collapseProgress={0.5}
+              value={plainDay}
+              today="2026-11-27"
+              items={monthItems}
+              onChange={(next) => setPlainDay(typeof next === 'string' ? next : plainDay)}
+            />
+          </div>
+          <div className="lab-row lab-row--full" data-ds-check="month-grid-collapse-progress" data-ds-exempt data-progress="1">
+            <span className="lab-label">{t('monthGrid.collapseP1')}</span>
+            <MonthGrid
+              className="lab-month-full"
+              month="11/2026"
+              mode="single"
+              cellShape="plain"
+              collapsible
+              collapseProgress={1}
+              value={plainDay}
+              today="2026-11-27"
+              items={monthItems}
+              onChange={(next) => setPlainDay(typeof next === 'string' ? next : plainDay)}
+            />
+          </div>
+          <div className="lab-row lab-row--full" data-ds-check="month-grid-collapse-sweep" data-ds-exempt>
+            <span className="lab-label">{t('monthGrid.collapseSweep')}</span>
+            {/* the LIVE ladder — a native range input (the lab's own
+                control, not a library component): dragging it feeds the
+                grid the progress the finger will feed it on the phone. */}
+            <input
+              type="range"
+              min={0}
+              max={1}
+              step={0.01}
+              value={foldSweep}
+              aria-label={t('monthGrid.collapseSweep')}
+              onChange={(event) => setFoldSweep(event.currentTarget.valueAsNumber)}
+              data-ds-exempt=""
+            />
+            <MonthGrid
+              className="lab-month-full"
+              month="11/2026"
+              mode="single"
+              cellShape="plain"
+              collapsible
+              collapseProgress={foldSweep}
+              value={plainDay}
+              today="2026-11-27"
+              items={monthItems}
+              onChange={(next) => setPlainDay(typeof next === 'string' ? next : plainDay)}
+            />
+          </div>
         </section>
+
+        {/* ---- MICRO-ORDERS-CALENDAR-1.0: the orders calendar's TILE ---- */}
+        <div className="lab-row lab-row--full">
+          <span className="lab-label">{t('monthGrid.tileStates')}</span>
+          {/* أ2/أ3 — the approved anatomy: the white tile per day (the cell
+              minus 2 a side), the number at its top with the ALWAYS-reserved
+              dot track, ONE dot whatever the count, the selected day fills
+              its tile (29/12), today rides the terracotta ring OUTSIDE its
+              tile (22/12), and a late day's dot rides role.dot-attention
+              (18/12). Press a tile (state 9) and tab through (state 10) —
+              both live. The out-of-month cells render nothing (state 8)
+              except the selected week's own adjacent days (state 7 — they
+              appear at the fold's opacity, zero at the open month). */}
+          <MonthGrid
+            className="lab-month-full"
+            month="12/2026"
+            mode="single"
+            cellShape="tile"
+            value={tileDay}
+            today="2026-12-22"
+            items={{
+              '18/12/2026': { attention: true },
+              '24/12/2026': { count: 2 },
+            }}
+            data-ds-check="month-grid-tile"
+            onChange={(next) => setTileDay(typeof next === 'string' ? next : tileDay)}
+          />
+        </div>
+        <div className="lab-row lab-row--full">
+          <span className="lab-label">{t('monthGrid.tileTodaySelected')}</span>
+          {/* أ3 state 6 — today AND selected together: the fill and the ring
+              both draw (the ring hugs the filled tile from outside). */}
+          <MonthGrid
+            className="lab-month-full"
+            month="12/2026"
+            mode="single"
+            cellShape="tile"
+            value="22/12/2026"
+            today="2026-12-22"
+            items={{ '24/12/2026': { count: 3 } }}
+            data-ds-check="month-grid-tile"
+            onChange={(next) => setTileDay(typeof next === 'string' ? next : '22/12/2026')}
+          />
+        </div>
+        <div className="lab-row lab-row--full" data-ds-exempt>
+          <span className="lab-label">{t('monthGrid.tileFold')}</span>
+          <p className="lab-note">{t('monthGrid.tileFoldHint')}</p>
+          {/* Part B LIVE — the page-scroll fold inside a scroller of the
+              lab's own: the month folds with the finger, the completion
+              rides the last direction, the handle toggles, the horizontal
+              swipe steps the month (right = next — decision 6) and the week
+              when folded, and the adjacent days of the selected week appear
+              at the full fold (م4). The gates' own exemption: the scroller
+              is the lab's own composition, not the at-rest anatomy the
+              measure spec reads. */}
+          <LabTileFoldGarden />
+        </div>
 
         {/* ---- DatePicker (addendum §3.4): the form date, a composition ---- */}
         <section className="lab-section" id="date-picker">
@@ -4763,6 +5116,87 @@ export function App() {
               />
             </Surface>
           </div>
+          {/* القرار 78(ج) (19/12/2026، بعد مراجعة 0.17.5 على هاتف المالك):
+              الخط الشعري بين الصفوف في كل قوائم المكتبة — لا في
+              Surface density="list" وحده. حديقة القياس قائمة عارية بلا
+              سطح أصلاً: صفان بعلامة EntityMark (الخط يبدأ بعد العلامة
+              عند بداية النص: 16 + 44 + 12) ثم صف ثالث أجرد (بلا علامة —
+              الخط يبدأ عند نصه هو: 16) — لا خط فوق الأول ولا خط بعد
+              الأخير. المسبار يقيس ::before محركين بخطي 100/200%. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">القرار 78ج — الخط الرفيع في قائمة بلا سطح (يبدأ بعد علامة الصف، ولا خط بعد آخر صف)</span>
+            <div data-ds-check="list-divider-78">
+              <ObjectRow
+                label={t('row.sampleTitle')}
+                caption={t('row.sampleCaption')}
+                leading={<EntityMark value={t('row.sampleTitle')} />}
+                value={<Money value="1,245.750" />}
+                onPress={() => setObjectOpen(true)}
+              />
+              <ObjectRow
+                label={t('row.sampleTitle')}
+                caption={t('row.sampleCaption')}
+                leading={<EntityMark value={t('row.sampleTitle')} />}
+                value={<Money value="980" />}
+                onPress={() => setObjectOpen(true)}
+              />
+              <ObjectRow
+                label={t('row.sampleTitle')}
+                caption={t('row.sampleCaption')}
+                value="1,250"
+                onPress={() => setObjectOpen(true)}
+              />
+            </div>
+          </div>
+          {/* (ج) تابع — نمط «القادمة» نفسه: صفوف ObjectRow داخل Surface
+              عادية (بلا density="list") كما تلفها AgendaList — القاعدة
+              المشتركة الجديدة هي التي ترسم لها الخط، لا قاعدة السطح. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">القرار 78ج — نفس الصفوف داخل Surface عادية (نمط «القادمة»)</span>
+            <Surface data-ds-check="list-divider-78-surface">
+              <ObjectRow
+                label={t('row.sampleTitle')}
+                caption={t('row.sampleCaption')}
+                leading={<EntityMark value={t('row.sampleTitle')} />}
+                value={<Money value="1,245.750" />}
+                onPress={() => setObjectOpen(true)}
+              />
+              <ObjectRow
+                label={t('row.sampleTitle')}
+                caption={t('row.sampleCaption')}
+                leading={<EntityMark value={t('row.sampleTitle')} />}
+                value={<Money value="980" />}
+                onPress={() => setObjectOpen(true)}
+              />
+            </Surface>
+          </div>
+          {/* القرار 78(د) (19/12/2026، بعد مراجعة 0.17.5 على هاتف
+              المالك): صف الحركة يعرض التاريخ وحده — «والوقت يظهر في
+              تفاصيل الحركة عند فتحها». حديقة القياس: صف بعلامة
+              وتاريخ معزول في خانة الذيل (لا شيء من الوقت في الصف
+              أصلاً)، وصف محفوظ بلا خط ذيل (لا خانة فارغة — عمود
+              النهاية ينتهي عند المبلغ). المسبار يقيس النص والخانات
+              محركين بخطي 100/200%. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">القرار 78د — صف الحركة بالتاريخ وحده (والوقت في التفاصيل عند الفتح)</span>
+            <Surface data-ds-check="movement-row-78d">
+              <MovementRow
+                label="أبو محمد (بقالة النور)"
+                caption="درج الكاش"
+                value="3.000"
+                direction="out"
+                time="الخميس 24/12"
+                onPress={() => {}}
+              />
+              <MovementRow
+                label="بيع لرنا العبادي"
+                caption="الحساب"
+                value="25.000"
+                direction="in"
+                onPress={() => {}}
+              />
+            </Surface>
+          </div>
           <div className="lab-row lab-row--full">
             <span className="lab-label">أطول تعليق — عيّنة 200%</span>
             <Surface>
@@ -4980,6 +5414,99 @@ export function App() {
               />
             </div>
           </div>
+          {/* القرار 78(ب) (19/12/2026، بعد مراجعة 0.17.5 على هاتف المالك):
+              الزاوية المميزة بموضع البلاط من الشبكة نفسها —
+              corner="auto" يقرأ الموضع من mds-tile-grid: كل بلاطة
+              زاويتها الخارجية فتقرأ الشبكة كلها مربعاً واحداً كبيراً
+              بأربع زوايا خارجية مثل الشعار، والزوايا الداخلية عادية؛
+              وفي عمود واحد (خط 200% عبر استعلام الحاوية: الأولى أعلى
+              اليمين والأخيرة أسفل اليسار وما بينهما بلا زاوية مميزة).
+              المسبار يقيس الأربع زوايا محركين على الخطين من هذه
+              الحديقة نفسها (100% شبكة 2×2 و200% عمود واحد). */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">القرار 78ب — corner="auto": الزاوية من موضع البلاط (2×2 على 100% وعمود واحد على 200%)</span>
+            <div className="mds-tile-grid" data-ds-check="tile-auto-corners">
+              <Tile
+                corner="auto"
+                label={t('nav.finance')}
+                leading={<NavFinanceIcon size={20} />}
+                draft={[8.2, 7.6, 8.9, 8.1, 9.4]}
+                value="1,250"
+                trailing={t('movement.in')}
+                onPress={() => setToastText(t('nav.finance'))}
+              />
+              <Tile
+                corner="auto"
+                label={t('nav.orders')}
+                leading={<NavOrdersIcon size={20} />}
+                state
+                value="4"
+                trailing={t('badge.waiting')}
+                onPress={() => setToastText(t('nav.orders'))}
+              />
+              <Tile
+                corner="auto"
+                label={t('nav.delivery')}
+                leading={<NavDeliveryIcon size={20} />}
+                value="2"
+                trailing={t('movement.out')}
+                onPress={() => setToastText(t('nav.delivery'))}
+              />
+              <Tile
+                corner="auto"
+                label={t('nav.market')}
+                leading={<NavMarketIcon size={20} />}
+                value="72%"
+                trailing={t('badge.done')}
+                onPress={() => setToastText(t('nav.market'))}
+              />
+            </div>
+          </div>
+          {/* القرار 79(أ)/ف8 (MICRO-POLISH-R2-1.0 §1): ارتفاع المحتوى —
+              contentHeight يسقط الأرضية الثابتة 152 فلا فراغ مفروض،
+              ومربعا الصف الواحد يأخذان ارتفاع الأطول (align-items:
+              stretch مكتوبة في عقد الشبكة). بلطتان بلا وصف (سطران)
+              وبلطتان بسطر وصف (ثلاثة) — كلها ارتفاع واحد في الصف،
+              وأقصر من البلاطة الثابتة. القيم بالمبلغ الواحد 79ز. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('lab.tileContentHeight')}</span>
+            <div className="mds-tile-grid" data-ds-check="tile-height-content">
+              <Tile
+                corner="auto"
+                contentHeight
+                label={t('fund.cashDrawer')}
+                leading={<FundCashIcon size={20} />}
+                value={<Money value="271.250" size="lg" />}
+                onPress={() => setToastText(t('fund.cashDrawer'))}
+              />
+              <Tile
+                corner="auto"
+                contentHeight
+                label={getMoneyTexts().forYou}
+                leading={<ArrowDownLeftIcon size={20} />}
+                value={<Money value="82.500" size="lg" />}
+                trailing={t('lab.tileAtCustomers')}
+                onPress={() => setToastText(getMoneyTexts().forYou)}
+              />
+              <Tile
+                corner="auto"
+                contentHeight
+                label={t('fund.bankAccount')}
+                leading={<FundBankIcon size={20} />}
+                value={<Money value="327.250" size="lg" />}
+                onPress={() => setToastText(t('fund.bankAccount'))}
+              />
+              <Tile
+                corner="auto"
+                contentHeight
+                label={getMoneyTexts().againstYou}
+                leading={<ArrowUpRightIcon size={20} />}
+                value={<Money value="1472" size="lg" />}
+                trailing={t('lab.tileAtSuppliers')}
+                onPress={() => setToastText(getMoneyTexts().againstYou)}
+              />
+            </div>
+          </div>
         </section>
 {/* ---- MA5 (PLAN-MANAGE): تركيب مانج — §4.1–4.12 من مكوّنات المرحلة 0–4 ---- */}
         <section className="lab-section" id="manage-operations">
@@ -5082,7 +5609,7 @@ export function App() {
             <Surface>
               <span className="lab-name">{t('f.cash')}</span>
               <Well>
-                <KeyValueList items={[{ label: t('r.recorded'), value: <Money value="271.250" mode="detailed" /> }]} />
+                <KeyValueList items={[{ label: t('r.recorded'), value: <Money value="271.250" /> }]} />
               </Well>
               <Radio
                 label={t('f.box')}
@@ -5098,7 +5625,7 @@ export function App() {
               <span className="lab-name">{t('f.cash')}</span>
               <span className="lab-note">
                 {mangRecon === 'mismatch' ? (
-                  <>{t('r.diff_less').split('{amount}')[0]}<Money value="3.500" mode="detailed" /></>
+                  <>{t('r.diff_less').split('{amount}')[0]}<Money value="3.500" /></>
                 ) : (
                   t('r.match')
                 )}
@@ -5321,5 +5848,96 @@ export function App() {
       </>
       )}
     </AmountVisibilityProvider>
+  );
+}
+
+
+/**
+ * LabTileFoldGarden — MICRO-ORDERS-CALENDAR-1.0 Part B, LIVE (ب1–ب5): the
+ * page-scroll fold inside a scroller of the lab's own. The grid stays
+ * sticky under the month row; the day title sticks under the folded band;
+ * the page's own scroll (the scroller here) drives the fold through the
+ * library's useMonthFold engine — the same wiring the orders screen
+ * rides. The month step follows ج3 (the 1st of the target month, or today
+ * when the target IS the current month), and the week step rides ±7 days.
+ */
+function LabTileFoldGarden() {
+  const gridRef = useRef<MonthGridFoldHandle | null>(null);
+  const scrollerRef = useRef<HTMLDivElement | null>(null);
+  const [selected, setSelected] = useState('29/12/2026');
+  // a STABLE getter — the engine's scroll listener re-attaches when the
+  // identity changes, and this garden re-renders on every pick.
+  const scrollerOf = useCallback(() => scrollerRef.current, []);
+  const fold = useMonthFold({
+    grid: gridRef,
+    scroller: scrollerOf,
+    onMonthStep: (delta) => {
+      setSelected((cur) => {
+        const [, m, y] = cur.split('/').map(Number);
+        const total = y * 12 + (m - 1) + delta;
+        const ny = Math.floor(total / 12);
+        const nm = (total % 12) + 1;
+        // ج3: the target month's 1st — or TODAY when it IS the current
+        // month (the pinned lab clock: 22/12/2026).
+        return nm === 12 && ny === 2026 ? '22/12/2026' : `01/${String(nm).padStart(2, '0')}/${ny}`;
+      });
+    },
+    onWeekStep: (delta) => {
+      setSelected((cur) => {
+        const [d, m, y] = cur.split('/').map(Number);
+        return formatDateParts(fromEpochDays(epochDays({ year: y, month: m, day: d }) + delta * 7));
+      });
+    },
+  });
+  const month = `${selected.slice(3, 5)}/${selected.slice(6)}`;
+  return (
+    <div className="lab-tile-fold" ref={scrollerRef}>
+      <div className="lab-tile-fold__grid">
+        <MonthGrid
+          className="lab-month-full lab-tile-fold__month"
+          month={month}
+          mode="single"
+          cellShape="tile"
+          data-ds-check="month-grid-tile"
+          foldRef={gridRef}
+          onToggle={fold.toggle}
+          today="2026-12-22"
+          value={selected}
+          items={{
+            '18/12/2026': { attention: true },
+            '24/12/2026': { count: 2 },
+            [selected]: { count: 2 },
+          }}
+          onChange={(next) => {
+            if (typeof next === 'string') {
+              const wasWeek = fold.isWeek;
+              setSelected(next);
+              // ج3: a pick in the week state snaps to the NEW D in the
+              // same frame — no half fold.
+              window.requestAnimationFrame(() => {
+                if (wasWeek) fold.scrollTo('week');
+              });
+            }
+          }}
+        />
+      </div>
+      {/* بند 180: التاريخ المختار بصيغة العرض المعتمدة — أرقام dd/mm
+          داخل عزل LTR كما في كل تاريخ مرئي (13.21)، وكلمة «اليوم»
+          خارج العزل كما هي. */}
+      <div className="lab-tile-fold__title" role="heading" aria-level={3}>
+        {selected === '22/12/2026' ? 'اليوم' : IsolatedText({ text: selected })}
+      </div>
+      <div className="lab-tile-fold__list">
+        <Surface>
+          <div className="lab-tile-fold__rows">
+            <ObjectRow label="سلمى الحوراني" caption="جلسة قياس · طلب 1210" trailing="11:00 ص" />
+            <ObjectRow label="رنا العبادي" caption="فستان خطوبة · طلب 1192" trailing="10:00 ص" />
+            <ObjectRow label="خالد الزعبي" caption="قميص رسمي · طلب 1195" trailing="12:00 م" />
+            <ObjectRow label="ديما القضاة" caption="تقصير بنطال · طلب 1201" />
+            <ObjectRow label="نور عبيدات" caption="عباءة كحلي · طلب 1188" trailing="4:00 م" />
+          </div>
+        </Surface>
+      </div>
+    </div>
   );
 }

@@ -8,6 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SimProvider, useSim, useSimDispatch } from '../state/store';
 import { InviteGate } from './inviteGate';
 import { arrivalKindForLaunch } from './arrivalGate';
+import { DATA_VERSION } from '../state/storage';
 
 afterEach(() => {
   cleanup();
@@ -99,7 +100,7 @@ describe('وضع التقييم (البند 9) — الافتراضي والسل
   it('وضع التقييم يُحفظ على الجهاز (تثبيت القرار)', () => {
     const a = boot();
     fireEvent.click(screen.getByText('eval-off'));
-    const saved = JSON.parse(window.localStorage.getItem('micro-sim:v2') ?? '{}');
+    const saved = JSON.parse(window.localStorage.getItem(`micro-sim:v${DATA_VERSION}`) ?? '{}');
     expect(saved.state?.toggles?.evaluation).toBe(false);
     a.unmount();
   });

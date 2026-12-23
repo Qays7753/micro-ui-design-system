@@ -58,13 +58,18 @@ async function askQuestion(q: string) {
 }
 
 describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', () => {
-  test('K2.4: المحادثة الفارغة — الترحيب واقتراحات الدور', async () => {
+  test('75ز1/K2.4: المحادثة الفارغة — التحية في الوسط واقتراحات الدور فوق مربع الكتابة', async () => {
     await openAsk('ورشة الياسمين للخياطة');
+    // القرار 75(ز1): التحية عنقود اللوحة في المحادثة الفارغة (الرمز 48
+    // ثم السؤال بنمط title-section) لا جواب AskAnswer.
     expect(
-      (document.querySelector('.mds-ask-answer-body') as HTMLElement)?.textContent,
+      (document.querySelector('.mds-ask-panel-welcome-text') as HTMLElement)?.textContent,
     ).toContain('كيف أساعدك في ورشة الياسمين للخياطة اليوم؟');
-    // اقتراحات المحادثة الفارغة: حتى 4 (K2.4)
-    expect(document.querySelectorAll('.mds-ask-suggestion').length).toBe(4);
+    expect(document.querySelector('.mds-ask-answer')).toBeNull();
+    // اقتراحات المحادثة الفارغة: حتى 4، في المنطقة العائمة فوق المربع
+    const chips = document.querySelectorAll('.mds-ask-suggestion');
+    expect(chips.length).toBe(6); // §6: حتى 6 اقتراحات (79د)
+    expect(chips[0]?.closest('.mds-ask-panel-writing')).not.toBeNull();
   });
 
   test('س1: دخل هذا الأسبوع 294.750 د من 7 حركات + الجدول اليومي', async () => {
@@ -76,7 +81,11 @@ describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', 
     //  (رابط onClick — نقرة توافقية، لا لمس usePress)
     fireEvent.click(screen.getByRole('button', { name: /كيف حُسبت/ }));
     await act(async () => { await vi.advanceTimersByTimeAsync(60); });
-    expect(screen.getByText('7 حركات «داخل» من 22/11 إلى 27/11')).toBeTruthy();
+    /* 167: سطر السياق يعزل تاريخه داخل bdi (13.21) فالمطابقة
+       تقرأ نص السطر كاملًا من عنصر السياق بدل getByText المجزأ. */
+    const ctxLines = [...document.querySelectorAll('.mds-ask-computed-context')]
+      .map((el) => el.textContent);
+    expect(ctxLines.filter((t) => t === '7 حركات «داخل» من 22/11 إلى 27/11').length).toBeGreaterThanOrEqual(1);
   });
 
   test('س3: المستحقات تجيب بأبو محمد المتأخر وصف يفتح المتبقٍ عليه', async () => {
@@ -113,8 +122,11 @@ describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', 
     await openAsk('ورشة الياسمين للخياطة');
     await askQuestion('سجّل مصروف 7 دنانير طباعة من الدرج');
     expect(screen.getByText(/هذه مسودة/)).toBeTruthy();
-    expect(screen.getByText(/خارج · طباعة/)).toBeTruthy();
-    await press(screen.getByText('احفظ المسودة'));
+    /* 79 §6 (ف4): المسودة صفوف مفتاح وقيمة — «النوع: خارج»
+       و«البند: طباعة» (لا سطرًا سائبًا «خارج · طباعة»). */
+    expect(screen.getByText('خارج')).toBeTruthy();
+    expect(screen.getAllByText(/طباعة/).length).toBeGreaterThan(0); // البند نصه أطول من كلمة
+    await press(screen.getByText('احفظ')); // 79 §6: «احفظ» بلا عرض الشاشة
     // ح40: ✓ 300 + ثبات 200 فـonSaveShown يغلق الشاشة (ورقة المسودة)، ثم حركة الإغلاق.
     await act(async () => {
       await vi.advanceTimersByTimeAsync(1200);

@@ -1,0 +1,22 @@
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+LIVE_VERSION: 0.17.5 · 19/12/2026 — محققة
+FINANCE_GRID_F100: {'n': 4, 'cols': 2, 'sw': 360, 'clipped': False} — 2×2 وscrollWidth 360 محقق
+CALENDAR_FULLWIDTH: {'left': 0, 'right': 360, 'sw': 360, 'weeks': 5} — [0..360] محقق
+ASK_WHITE_FLOOR: {'found': True, 'bg': 'rgb(255, 255, 255)', 'welcome': 'كيف أساعدك في ورشة الياسمين للخياطة اليوم؟'} — أرضية بيضاء محقق
+ROLL_PRICE: صنع في الأردنصنع في الأردنشرنك تغليف شفاف 50 سم — رول 500 م18.900د18 دينار و900  — السعر الصحيح 18.900 د محقق
+O04_VEHICLE_GALLERY: {'imgs': 2, 'loaded': 2, 'srcs': ['vehicles/D-1042.webp', 'vehicles/D-1042-2.webp']} — صورة السيارة في الملف محمّلة محقق
+IMAGES_FETCH: drivers 9 ملفاً (كلها 200: True ) — vehicles 12 ملفاً (كلها 200: True ) — بلا 404 محقق
+D13_VEHICLE_MARK: {'found': True, 'imgs': 1, 'loaded': 1, 'src': 'vehicles/D-1042.webp'} — علامة «سيارتي» بصورة السيارة محقق
+FINANCE_GRID_F200: {'n': 4, 'cols': 1, 'sw': 360, 'clipped': False, 'rootFont': '32px'} — عمود واحد وscrollWidth 360 محقق
+CONSOLE_ERRORS: 0 — فشل طلبات: 0 محقق صفر
+=== SUMMARY chromium ===
+PASS version
+PASS finance_f100
+PASS calendar
+PASS ask_white
+PASS price
+PASS o04_gallery
+PASS images_fetch
+PASS d13_vehicle_mark
+PASS finance_f200
+PASS console

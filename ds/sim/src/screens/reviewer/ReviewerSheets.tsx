@@ -4,7 +4,7 @@
  * التحقق»، its own reject form, and the preview as the shopper sees it —
  * the app's ListingCard + PriceTierTable node), the REAL ObjectSheet for
  * the edit review (ع4's published vs edited price + «اعتمد التعديل») and
- * for the reports decision (بلاغات ع6 + «أبقِ العرض» / «أوقف العرض» — keep
+ * for the reports decision (بلاغات ع6 + «أبقِ الإعلان» / «أوقف الإعلان» — keep
  * and stop are the reports' own verbs, an app composition of real
  * components, not DecisionCard's fixed approve/reject vocabulary), and the
  * REAL DriverApprovalCard (§6.3) for the driver's approval with its data
@@ -101,14 +101,14 @@ export function DecisionSheet({ listing, mode, onDismiss }: { listing: Listing; 
             ))}
           </div>
           <ActionBar
-            label="أبقِ العرض"
+            label="أبقِ الإعلان"
             onPress={() => {
               dispatch({ type: 'listing/stop', listingId: listing.id, stop: false });
               dispatch({ type: 'ui/openSheet', id: null });
             }}
           />
           <Button variant="text" onPress={() => { dispatch({ type: 'listing/stop', listingId: listing.id, stop: true }); dispatch({ type: 'ui/openSheet', id: null }); }}>
-            أوقف العرض
+            أوقف الإعلان
           </Button>
         </div>
       </ObjectSheet>

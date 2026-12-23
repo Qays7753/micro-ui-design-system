@@ -37,6 +37,11 @@ export interface KeyValueListProps
    *  term; the term itself stays for the screen reader («الموقع: خلدا،
    *  عمان»). Default keeps the visible term exactly as it was. */
   variant?: 'default' | 'icon';
+  /** هـ.3 (MICRO-VISUAL-POLISH-1.0): `2` lays the pairs as P3-like cells
+   *  in a two-column grid — the market's dealing-info SHORT values
+   *  (التوصيل، والدفع، والحد الأدنى). Default `1` keeps the vertical
+   *  stack exactly as it was. */
+  columns?: 1 | 2;
   /** idle · loading — loading rests the pairs on skeletons. */
   state?: 'idle' | 'loading';
   /** React 19 ref-as-prop on the root dl. */

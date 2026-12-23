@@ -1,0 +1,141 @@
+{
+ "tab": {
+  "error": null,
+  "console": [],
+  "trans": [
+   {
+    "trans": "role-enter",
+    "frames": 4
+   },
+   {
+    "trans": "tab-finance",
+    "frames": 5
+   },
+   {
+    "trans": "tab-orders",
+    "frames": 5
+   },
+   {
+    "trans": "tab-today",
+    "frames": 5
+   },
+   {
+    "trans": "tab-finance#2",
+    "frames": 4
+   }
+  ]
+ },
+ "subpage": {
+  "error": null,
+  "console": [],
+  "trans": [
+   {
+    "trans": "role-enter",
+    "frames": 5
+   },
+   {
+    "trans": "m1-directory",
+    "frames": 8
+   },
+   {
+    "trans": "m2-driverFile",
+    "frames": 7
+   },
+   {
+    "trans": "back-driverFile",
+    "frames": 6
+   },
+   {
+    "trans": "m2-driverFile#2",
+    "frames": 7
+   },
+   {
+    "trans": "m3-bookingForm",
+    "frames": 7
+   },
+   {
+    "trans": "back-bookingForm",
+    "frames": 4
+   },
+   {
+    "trans": "bf-confirm-exit",
+    "frames": 5
+   },
+   {
+    "trans": "back-driverDirectory",
+    "frames": 5
+   }
+  ]
+ },
+ "sheet": {
+  "error": null,
+  "console": [],
+  "trans": [
+   {
+    "trans": "role-enter",
+    "frames": 5
+   },
+   {
+    "trans": "sheet-open",
+    "frames": 8
+   },
+   {
+    "trans": "sheet-close-button",
+    "frames": 5
+   },
+   {
+    "trans": "sheet-open#2",
+    "frames": 7
+   },
+   {
+    "trans": "sheet-drag",
+    "frames": 20,
+    "drag": true
+   },
+   {
+    "trans": "sheet-open#3",
+    "frames": 6
+   },
+   {
+    "trans": "sheet-close-scrim",
+    "frames": 5
+   }
+  ]
+ },
+ "search": {
+  "error": null,
+  "console": [],
+  "trans": [
+   {
+    "trans": "role-enter",
+    "frames": 4
+   },
+   {
+    "trans": "search-open",
+    "frames": 4
+   },
+   {
+    "trans": "search-cancel",
+    "frames": 4
+   }
+  ]
+ },
+ "ask": {
+  "error": null,
+  "console": [],
+  "trans": [
+   {
+    "trans": "role-enter",
+    "frames": 4
+   },
+   {
+    "trans": "ask-open",
+    "frames": 6
+   },
+   {
+    "trans": "ask-close",
+    "frames": 4
+   }
+  ]
+ }
+}

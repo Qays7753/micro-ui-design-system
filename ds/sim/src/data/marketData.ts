@@ -77,9 +77,31 @@ export function marketSupplierById(id: string): MarketSupplier | undefined {
   return MARKET_SUPPLIERS.find((s) => s.id === id);
 }
 
+/** هـ.3 (MICRO-VISUAL-POLISH-1.0): مدينة المورد مشتقة من بياناته
+ * الحقيقية نفسها لا مخترعة — أكثر مدينة تتكرر في إعلاناته المنشورة
+ * (وعند التساوي: الأولى ترتيباً في بياناته). لا حقل مدينة على
+ * المورد في المواصفة (S-03 بيانات قصيرة)، وسطر المورد في تفاصيل
+ * الإعلان يحتاج المدينة فتُستنتج من إعلاناته الموجودة فعلاً. */
+export function marketSupplierCity(supplierId: string, listings: readonly MarketListing[]): string {
+  const counts = new Map<string, number>();
+  for (const l of listings) {
+    if (l.supplierId !== supplierId || l.status !== 'published' || !l.city) continue;
+    counts.set(l.city, (counts.get(l.city) ?? 0) + 1);
+  }
+  let best = '';
+  let bestCount = 0;
+  for (const [city, count] of counts) {
+    if (count > bestCount) {
+      best = city;
+      bestCount = count;
+    }
+  }
+  return best;
+}
+
 /**
  * الإعلانات — نموذج المواصفة كاملاً. الأرقام (id) بصيغة «الإعلان
- * 20931» (0.4.1)، والأسعار بالفلس، والوقت النسبي جاهزاً (0.5.7)،
+ * 20931» (0.4.1)، والأسعار بالدينار العشري (وحدة نظام المال Money)، والوقت النسبي جاهزاً (0.5.7)،
  * والحالة من التسع (3.1). إعلانات الأصيل أولاً (تمسّ الحالات كلها)،
  * ثم شبكة الموردين الآخرين (المنشور وحده للعامة).
  */
@@ -93,9 +115,9 @@ export const MARKET_LISTINGS: readonly MarketListing[] = [
     description: 'كراتين شحن مضلعة بمقاس 40×30 سم من الكرتون الخماسي بطبقة داخلية، تتحمل 12 كغ دون تمزق. تجهيز 200 كرتون في يوم عمل. الصفقات الكبيرة تُسلّم من المستودع في خلدا.',
     pricing: 'tiered', unit: 'carton', minOrderQty: 10, multiple: 10,
     tiers: [
-      { from: 10, price: 550 },
-      { from: 50, price: 500 },
-      { from: 100, price: 450 },
+      { from: 10, price: 0.55 },
+      { from: 50, price: 0.5 },
+      { from: 100, price: 0.45 },
     ],
     availability: 'available',
     city: 'عمان', area: 'خلدا', delivers: 'all',
@@ -110,11 +132,11 @@ export const MARKET_LISTINGS: readonly MarketListing[] = [
     photos: 3, category: 'food', sub: 'مواد أساسية',
     condition: 'new', madeInJordan: true,
     description: 'طحين قمح فاخر بنسبة بروتين 12.5% مخصص لعجين المخابز، معبأ في أكياس 50 كغ. التصنيع بطحن حجري بارد يحفظ الرطوبة. الطلب المسبق بثلاثة أيام للمواد الكبيرة.',
-    pricing: 'fixed', unit: 'bag', minOrderQty: 5, multiple: 5, price: 27500,
+    pricing: 'fixed', unit: 'bag', minOrderQty: 5, multiple: 5, price: 27.5,
     availability: 'available',
     options: [
-      { name: 'كيس 25 كغ', minOrder: 10, price: 14500, availability: 'available' },
-      { name: 'كيس 10 كغ', minOrder: 20, price: 6200, availability: 'onDemand' },
+      { name: 'كيس 25 كغ', minOrder: 10, price: 14.5, availability: 'available' },
+      { name: 'كيس 10 كغ', minOrder: 20, price: 6.2, availability: 'onDemand' },
     ],
     city: 'عمان', area: 'خلدا', delivers: ['عمان', 'الزرقاء', 'إربد'],
     payments: ['cash', 'cliq', 'credit'],
@@ -143,7 +165,7 @@ export const MARKET_LISTINGS: readonly MarketListing[] = [
     photos: 1, category: 'packaging', sub: 'أكواب وأوعية',
     condition: 'new', madeInJordan: true,
     description: 'قوالب ألمنيوم لخبز الكيك بمقاس 8 إنش، طقم 100 قالب. المضلع منها يحفظ شكل القالب بعد الخبز.',
-    pricing: 'fixed', unit: 'set', minOrderQty: 2, multiple: 2, price: 4200,
+    pricing: 'fixed', unit: 'set', minOrderQty: 2, multiple: 2, price: 4.2,
     availability: 'available',
     city: 'عمان', area: 'خلدا', delivers: 'pickup',
     payments: ['cash', 'cliq'],
@@ -156,7 +178,7 @@ export const MARKET_LISTINGS: readonly MarketListing[] = [
     title: 'سكر ناعم للتزيين — كيس 10 كغ',
     photos: 2, category: 'food', sub: 'مواد أساسية',
     description: 'سكر ناعم مطحون للتزيين والحلويات، كيس 10 كغ. يُخزن في مكان جاف.',
-    unit: 'bag', minOrderQty: 2, multiple: 1, price: 7800,
+    unit: 'bag', minOrderQty: 2, multiple: 1, price: 7.8,
     pricing: 'fixed', condition: 'new',
     availability: 'available',
     city: 'عمان', area: 'خلدا', delivers: ['عمان', 'السلط'],
@@ -171,7 +193,7 @@ export const MARKET_LISTINGS: readonly MarketListing[] = [
     title: 'أكواب ورقية 7 أونصة — رول 1000 كوب',
     photos: 1, category: 'packaging', sub: 'أكواب وأوعية',
     description: 'أكواب ورقية للقهوة 7 أونصة، رول 1000 كوب. متوفرة بطبقة مفردة ومزدوجة.',
-    pricing: 'fixed', unit: 'roll', minOrderQty: 2, multiple: 2, price: 11500,
+    pricing: 'fixed', unit: 'roll', minOrderQty: 2, multiple: 2, price: 11.5,
     condition: 'new', availability: 'onDemand',
     city: 'عمان', area: 'خلدا', delivers: 'all',
     payments: ['cash', 'cliq'],
@@ -185,7 +207,7 @@ export const MARKET_LISTINGS: readonly MarketListing[] = [
     title: 'صواني تغليف مفرغة الهواء — علبة 50 صينية',
     photos: 2, category: 'packaging', sub: 'عبوات بلاستيك وزجاج',
     description: 'صواني بلاستيكية مفرغة الهواء للمعمول والحلويات، علبة 50 صينية. تصلح للتجميد حتى -18.',
-    pricing: 'fixed', unit: 'box', minOrderQty: 4, multiple: 4, price: 9600,
+    pricing: 'fixed', unit: 'box', minOrderQty: 4, multiple: 4, price: 9.6,
     condition: 'new', madeInJordan: true,
     availability: 'temporarilyUnavailable',
     city: 'عمان', area: 'خلدا', delivers: ['عمان'],
@@ -199,7 +221,7 @@ export const MARKET_LISTINGS: readonly MarketListing[] = [
     title: 'كعك سمسم — كرتونة 20 كيس',
     photos: 0, category: 'food', sub: 'مستلزمات الحلويات والمخابز',
     description: 'كعك بالسمسم المحمص بدهن السمسم، كيس 4 قطع.',
-    pricing: 'fixed', unit: 'carton', minOrderQty: 5, multiple: 5, price: 18000,
+    pricing: 'fixed', unit: 'carton', minOrderQty: 5, multiple: 5, price: 18,
     condition: 'new',
     availability: 'available',
     city: 'عمان', area: 'خلدا', delivers: ['عمان'],
@@ -213,7 +235,7 @@ export const MARKET_LISTINGS: readonly MarketListing[] = [
     title: 'خميرة فورية — كرتونة 20 كيس',
     photos: 2, category: 'food', sub: 'مواد أساسية',
     description: 'خميرة فورية للعجين، كيس 500 غ. تحفظ في البراد.',
-    pricing: 'fixed', unit: 'carton', minOrderQty: 3, multiple: 1, price: 13200,
+    pricing: 'fixed', unit: 'carton', minOrderQty: 3, multiple: 1, price: 13.2,
     condition: 'new',
     availability: 'available',
     city: 'عمان', area: 'خلدا', delivers: 'all',
@@ -227,7 +249,7 @@ export const MARKET_LISTINGS: readonly MarketListing[] = [
     title: 'مربى تمر بالسمسم — علبة 12 مرطبان',
     photos: 2, category: 'food', sub: 'تمور وعسل',
     description: 'مربى تمر بالسمسم المحمص، مرطبان 250 غ.',
-    pricing: 'fixed', unit: 'box', minOrderQty: 6, multiple: 6, price: 15900,
+    pricing: 'fixed', unit: 'box', minOrderQty: 6, multiple: 6, price: 15.9,
     condition: 'new', madeInJordan: true,
     availability: 'available',
     city: 'عمان', area: 'خلدا', delivers: ['عمان', 'الزرقاء'],
@@ -242,7 +264,7 @@ export const MARKET_LISTINGS: readonly MarketListing[] = [
     title: 'سعة دقيق معبأة — كيس 5 كغ',
     photos: 1, category: 'food', sub: 'مواد أساسية',
     description: 'دقيق معبأ جاهز للرف، كيس 5 كغ.',
-    pricing: 'fixed', unit: 'bag', minOrderQty: 10, multiple: 10, price: 3100,
+    pricing: 'fixed', unit: 'bag', minOrderQty: 10, multiple: 10, price: 3.1,
     condition: 'new',
     availability: 'available',
     city: 'عمان', area: 'خلدا', delivers: ['عمان'],
@@ -256,7 +278,7 @@ export const MARKET_LISTINGS: readonly MarketListing[] = [
     title: 'ورق كب كيك — رول 500 قطعة',
     photos: 1, category: 'packaging', sub: 'أكواب وأوعية',
     description: 'ورق كب كيك أبيض، رول 500 قطعة.',
-    pricing: 'fixed', unit: 'roll', minOrderQty: 4, multiple: 4, price: 2400,
+    pricing: 'fixed', unit: 'roll', minOrderQty: 4, multiple: 4, price: 2.4,
     condition: 'new',
     availability: 'available',
     city: 'عمان', area: 'خلدا', delivers: 'pickup',
@@ -273,7 +295,7 @@ export const MARKET_LISTINGS: readonly MarketListing[] = [
     photos: 3, category: 'packaging', sub: 'أكياس وشرنك',
     condition: 'new', madeInJordan: true,
     description: 'شرنك تغليف شفاف بعرض 50 سم لفحم الصناعة، رول 500 متر. يصلح لتغليف البالتات والصواني.',
-    pricing: 'fixed', unit: 'roll', minOrderQty: 1, multiple: 1, price: 18900,
+    pricing: 'fixed', unit: 'roll', minOrderQty: 1, multiple: 1, price: 18.9,
     availability: 'available',
     city: 'الزرقاء', area: 'حي النزهة', delivers: 'all',
     payments: ['cash', 'cliq'],
@@ -289,9 +311,9 @@ export const MARKET_LISTINGS: readonly MarketListing[] = [
     description: 'ملصقات لاصقة مطبوعة بباركود متجرك، رول 1000 ملصق. الطباعة مقاومة للماء.',
     pricing: 'tiered', unit: 'roll', minOrderQty: 2, multiple: 2,
     tiers: [
-      { from: 2, price: 8500 },
-      { from: 10, price: 7500 },
-      { from: 50, price: 6300 },
+      { from: 2, price: 8.5 },
+      { from: 10, price: 7.5 },
+      { from: 50, price: 6.3 },
     ],
     availability: 'onDemand',
     city: 'الزرقاء', area: 'حي النزهة', delivers: ['عمان', 'الزرقاء', 'إربد', 'المفرق'],
@@ -308,14 +330,14 @@ export const MARKET_LISTINGS: readonly MarketListing[] = [
     description: 'تمر مجهول ممتاز درجة أولى من غور الأردن، كرتونة 10 كغ مفروز. التصنيف يدوي.',
     pricing: 'tiered', unit: 'carton', minOrderQty: 2, multiple: 2,
     tiers: [
-      { from: 2, price: 42000 },
-      { from: 10, price: 39500 },
-      { from: 50, price: 37000 },
+      { from: 2, price: 42 },
+      { from: 10, price: 39.5 },
+      { from: 50, price: 37 },
     ],
     availability: 'available',
     options: [
-      { name: 'مجهول فاخر', minOrder: 2, price: 48000, availability: 'available' },
-      { name: 'برحي', minOrder: 2, price: 35000, availability: 'available' },
+      { name: 'مجهول فاخر', minOrder: 2, price: 48, availability: 'available' },
+      { name: 'برحي', minOrder: 2, price: 35, availability: 'available' },
     ],
     city: 'الغور', area: 'غور الكفرين', delivers: 'all',
     payments: ['cash', 'cheque'],
@@ -343,7 +365,7 @@ export const MARKET_LISTINGS: readonly MarketListing[] = [
     photos: 5, category: 'restaurant', sub: 'معدات الطبخ التجارية',
     condition: 'used',
     description: 'فرن كهربائي مزدوج بسعة 6 صواني 60×40، مستعمل سنتين بحالة جيدة. الفحص قبل الشراء متاح في المعرض.',
-    pricing: 'fixed', unit: 'piece', minOrderQty: 1, multiple: 1, price: 1450000,
+    pricing: 'fixed', unit: 'piece', minOrderQty: 1, multiple: 1, price: 1450,
     availability: 'temporarilyUnavailable',
     city: 'إربد', area: 'اربد مول', delivers: 'pickup',
     payments: ['cash', 'cheque'],
@@ -357,7 +379,7 @@ export const MARKET_LISTINGS: readonly MarketListing[] = [
     photos: 4, category: 'restaurant', sub: 'معدات قهوة ومشروبات',
     condition: 'new',
     description: 'مكنسة قهوة تجارية بطحن 3 كغ في الساعة مع مبخر حليب مدمج. الضمان سنة.',
-    pricing: 'fixed', unit: 'piece', minOrderQty: 1, multiple: 1, price: 680000,
+    pricing: 'fixed', unit: 'piece', minOrderQty: 1, multiple: 1, price: 680,
     availability: 'available',
     city: 'إربد', area: 'اربد مول', delivers: 'all',
     payments: ['cash', 'cliq', 'credit'],
@@ -370,7 +392,7 @@ export const MARKET_LISTINGS: readonly MarketListing[] = [
     title: 'مريول مطاعم قطن — دزينة قطع',
     photos: 2, category: 'textiles', sub: 'ملابس جاهزة بالجملة',
     description: 'مريول مطاعم قطن 65% مقاوم للبقع، دزينة قطع بألوان متعددة. التطريز بشعار مطعمك متاح.',
-    pricing: 'startsAt', price: 4200,
+    pricing: 'startsAt', price: 4.2,
     condition: 'new',
     availability: 'onDemand',
     city: 'عمان', area: 'وسط البلد', delivers: ['عمان', 'الزرقاء'],
@@ -384,7 +406,7 @@ export const MARKET_LISTINGS: readonly MarketListing[] = [
     title: 'أقمشة ساتان — لفة 25 م',
     photos: 3, category: 'textiles', sub: 'أقمشة',
     description: 'أقمشة ساتان مستوردة بعرض 150 سم، لفة 25 متراً. عشرة ألوان ثابتة.',
-    pricing: 'fixed', unit: 'roll', minOrderQty: 1, multiple: 1, price: 95000,
+    pricing: 'fixed', unit: 'roll', minOrderQty: 1, multiple: 1, price: 95,
     availability: 'available',
     city: 'عمان', area: 'وسط البلد', delivers: 'pickup',
     payments: ['cash', 'cliq'],
@@ -414,9 +436,9 @@ export const MARKET_LISTINGS: readonly MarketListing[] = [
     description: 'دهان داخلي مطاطي أبيض قابل للغسل، تنكة 18 لتراً. تغطية 12 م² للتر.',
     pricing: 'tiered', unit: 'gallon', minOrderQty: 1, multiple: 1,
     tiers: [
-      { from: 1, price: 34000 },
-      { from: 5, price: 31000 },
-      { from: 20, price: 28500 },
+      { from: 1, price: 34 },
+      { from: 5, price: 31 },
+      { from: 20, price: 28.5 },
     ],
     availability: 'available',
     city: 'الزرقاء', area: 'الهاشمية', delivers: ['عمان', 'الزرقاء', 'السلط', 'مادبا'],
@@ -430,7 +452,7 @@ export const MARKET_LISTINGS: readonly MarketListing[] = [
     title: 'صيانة أفران ومخابز — زيارة',
     photos: 2, category: 'maintenance', sub: 'صيانة معدات المطاعم والأفران',
     description: 'صيانة دورية لأفران المخابز: تنظيف العناصر، وضبط الحرارة، وفحص السلامة. الزيارة تشمل تقرير الحالة. قطع الغيار تُحاسب وحدها.',
-    pricing: 'startsAt', price: 15000,
+    pricing: 'startsAt', price: 15,
     availability: 'available',
     city: 'عمان', area: 'الجبيهة', delivers: 'all',
     payments: ['cash', 'cliq'],
@@ -458,8 +480,8 @@ export const MARKET_LISTINGS: readonly MarketListing[] = [
     description: 'مناديل ورقية بعلبتين (زجاجتين 250 منديلاً)، كرتونة 40 علبة. الورق من طبقتين.',
     pricing: 'tiered', unit: 'carton', minOrderQty: 1, multiple: 1,
     tiers: [
-      { from: 1, price: 12500 },
-      { from: 6, price: 11200 },
+      { from: 1, price: 12.5 },
+      { from: 6, price: 11.2 },
     ],
     availability: 'available',
     city: 'مادبا', area: 'وسط مادبا', delivers: ['عمان', 'مادبا', 'الكرك'],
@@ -473,7 +495,7 @@ export const MARKET_LISTINGS: readonly MarketListing[] = [
     title: 'قفازات نيتريل — كرتونة 100 زوج',
     photos: 1, category: 'cleaning', sub: 'قفازات ومستلزمات سلامة',
     description: 'قفازات نيتريل سوداء مقاس L، كرتونة 100 زوج. تصلح للمطابخ ومناطق التحضير.',
-    pricing: 'fixed', unit: 'carton', minOrderQty: 2, multiple: 2, price: 16900,
+    pricing: 'fixed', unit: 'carton', minOrderQty: 2, multiple: 2, price: 16.9,
     condition: 'new', madeInJordan: false,
     availability: 'onDemand',
     city: 'مادبا', area: 'وسط مادبا', delivers: 'all',
@@ -487,7 +509,7 @@ export const MARKET_LISTINGS: readonly MarketListing[] = [
     title: 'أكياس كرتون للمعمول — رزمة 500 كيس',
     photos: 2, category: 'packaging', sub: 'أكياس وشرنك',
     description: 'أكياس كرتون شفافة بأرضية ذهبية للمعمول، رزمة 500 كيس.',
-    pricing: 'fixed', unit: 'bundle', minOrderQty: 2, multiple: 2, price: 8900,
+    pricing: 'fixed', unit: 'bundle', minOrderQty: 2, multiple: 2, price: 8.9,
     condition: 'new', madeInJordan: true,
     availability: 'temporarilyUnavailable',
     city: 'الزرقاء', area: 'حي النزهة', delivers: 'pickup',

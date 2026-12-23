@@ -192,7 +192,13 @@ export function OrdersScreen() {
   /* ── ب3-7: القياس الحي لللاصق — كل ارتفاع من عنصره لا من رقم ──
    * الشريط، وصف الشهر، وطيات الطيّ (أسماء + صف واحد + مقبض). تُكتب
    * متغيرات CSS على جسم الشاشة فتصح الإزاحات بخط 200% (ResizeObserver
-   * يعيد القراءة حين تنمو الأسطر)، وقيم jsdom الصفرية لا تُكتب. */
+   * يعيد القراءة حين تنمو الأسطر)، وقيم jsdom الصفرية لا تُكتب.
+   * عناصر الشبكة تُسأل من DOM المكدس نفسه لا من gridRef: تأثيرات
+   * الابن (التي تسند foldRef) تجري بعد تأثيرات الأب كله، فالقراءة
+   * عبر الجذر في أول تركيب — أو عند أي إعادة تركيب للتقويم (العودة
+   * من «القائمة») — تجد قيمة فارغة فلا يُكتب نطاق الطيّ أبداً ويبقى
+   * البديل الرمزي وحده (يصح عند 100% ويكذب عند 200%): 56/56/92 حية
+   * الآن في كل تركيب. */
   const stackRef = useRef<HTMLDivElement | null>(null);
   const toolsRef = useRef<HTMLDivElement | null>(null);
   useLayoutEffect(() => {
@@ -201,10 +207,9 @@ export function OrdersScreen() {
     if (!stack) return undefined;
     const bar = stack.closest('.sim-screen')?.querySelector<HTMLElement>('.mds-context-bar') ?? null;
     const tools = toolsRef.current;
-    const gridRoot = gridRef.current?.root() ?? null;
-    const names = gridRoot?.querySelector<HTMLElement>('.mds-month-days') ?? null;
-    const row = gridRoot?.querySelector<HTMLElement>('.mds-month-week') ?? null;
-    const hz = gridRoot?.querySelector<HTMLElement>('.mds-month-collapse') ?? null;
+    const names = stack.querySelector<HTMLElement>('.mds-month-days') ?? null;
+    const row = stack.querySelector<HTMLElement>('.mds-month-week') ?? null;
+    const hz = stack.querySelector<HTMLElement>('.mds-month-collapse') ?? null;
     const write = () => {
       const barH = bar?.offsetHeight ?? 0;
       const toolsH = tools?.offsetHeight ?? 0;
@@ -218,7 +223,9 @@ export function OrdersScreen() {
     const ro = new ResizeObserver(write);
     if (bar) ro.observe(bar);
     if (tools) ro.observe(tools);
-    if (gridRoot) ro.observe(gridRoot);
+    if (names) ro.observe(names);
+    if (row) ro.observe(row);
+    if (hz) ro.observe(hz);
     return () => ro.disconnect();
   }, [view]);
 
@@ -436,7 +443,7 @@ export function OrdersScreen() {
                 mode="single"
                 cellShape="tile"
                 foldRef={gridRef}
-                onFoldToggle={fold.toggle}
+                onToggle={fold.toggle}
                 today={SIM_TODAY}
                 value={isoToDmy(selected)}
                 items={monthItems}
@@ -471,7 +478,10 @@ export function OrdersScreen() {
                     <>
                       <span className="sim-today-dot" aria-hidden="true" />
                       <span className="sim-ordcal-hd__today">اليوم</span>
-                      <span className="sim-ordcal-hd__sep" aria-hidden="true">·</span>
+                      {/* المطابقة مع الصورة: «اليوم» ثم العدد بلا فاصل «•»
+                          بينهما — وحدة الإشارة هي نقطة التراكوتا قبل
+                          الكلمة وحدها (أ5)، والفاصل المحذوف كان يشوش
+                          الوحدة. */}
                       <span className="sim-ordcal-hd__count">{selectedCountText}</span>
                     </>
                   ) : (
@@ -479,7 +489,6 @@ export function OrdersScreen() {
                       <IsolatedText
                         text={`${weekdayAr(selected)} ${dateDisplay(selected)?.split('/').slice(0, 2).join('/') ?? ''}`}
                       />
-                      <span className="sim-ordcal-hd__sep" aria-hidden="true">·</span>
                       <span className="sim-ordcal-hd__count">{selectedCountText}</span>
                     </>
                   )}
@@ -522,7 +531,16 @@ export function OrdersScreen() {
                             onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
                             trailing={
                               <>
-                                {o.time ? <span className="sim-orow-time">{time12(o.time)}</span> : null}
+                                {/* فحص 21 (R3) والمطابقة مع الصورة معاً: أرقام
+                                    الوقت داخل عزل bdi dir=ltr والصاد/الميم
+                                    خارجهما (نمط IsolatedText نفسه) — عزل
+                                    السطر كله بdir=ltr كان يجتاز الفاحص
+                                    لكنه يقلب الصيغة بصرياً «ص 11:00»
+                                    خلافاً للصورة (القياس: الأرقام أقصى
+                                    اليمين والصاد أقصى اليسار). */}
+                                {o.time ? (
+                                  <span className="sim-orow-time">{IsolatedText({ text: time12(o.time) ?? '' })}</span>
+                                ) : null}
                                 {(() => {
                                   const s = STATUS[orderStatusOf(o)];
                                   return s ? <StatusBadge tone={s.tone} label={s.label} /> : null;

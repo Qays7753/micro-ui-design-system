@@ -59,6 +59,7 @@ export function ObjectRow({
   highlight,
   trailing,
   selected = false,
+  layout = 'wrap',
   onPress,
   landed = false,
   onLandedEnd,
@@ -81,11 +82,16 @@ export function ObjectRow({
   const classes = [
     'mds-object-row',
     isIconLead(leading) ? 'mds-object-row--icon' : '',
+    /* القرار 75(أ): the mark-lead variant rides its own class so the
+       list divider's lead (44 + gap) can follow it in CSS — the icon
+       lead already had one (--icon). */
+    typeof leading === 'string' ? 'mds-object-row--mark' : '',
     isPressed ? 'mds-object-row--pressed' : '',
     landed ? 'mds-object-row--landed' : '',
     selected ? 'mds-object-row--current' : '',
     disabled ? 'mds-object-row--disabled' : '',
     interactive ? '' : 'mds-object-row--passive',
+    layout === 'share' ? 'mds-object-row--share' : '',
     className,
   ]
     .filter(Boolean)
@@ -104,6 +110,10 @@ export function ObjectRow({
       {...(interactive ? pressProps : {})}
       aria-current={selected ? 'true' : undefined}
       data-ds-check="object-row"
+      /* القرار 75(أ): the list-row marker — Surface density="list"
+       * draws the internal hairline between consecutive rows that carry
+       * it (and nothing else). */
+      data-ds-row=""
       {...rowMotionAttrs({ id, landed, presence })}
       onAnimationEnd={rowMotionAnimationEnd(onPresenceEnd)}
       {...rest}

@@ -6,10 +6,16 @@
 /* The row rides the shared .mds-control-row anatomy (base.css); the real
    switch input is visually hidden via the shared .mds-sr-input (base.css). */
 
+/* Addendum §1.7 (merged into the one selector — stylelint
+   no-duplicate-selectors): the label starts at the row's own padding
+   (no inset) — the shared .mds-control-text margin belongs to rows with
+   a leading control visual (Radio circle / Checkbox box), not to
+   Toggle's label-first anatomy. */
 .mds-toggle-text {
   /* The label column rides the shared .mds-control-text (base.css). */
   /* 320: the label takes the row minus the paddings, the track and 12 (§1.7-6). */
   flex: 1;
+  margin-inline-start: 0;
 }
 
 .mds-toggle-label {
@@ -20,6 +26,7 @@
   color: var(--mds-color-text-secondary);
   margin-block-start: var(--mds-space-4);
 }
+
 
 /* The switch: the track 52×32 r-full; OFF = border-field, ON = brand-anchor. */
 .mds-toggle-switch {

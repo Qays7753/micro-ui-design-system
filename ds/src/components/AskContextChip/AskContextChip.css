@@ -1,24 +1,37 @@
 /*
- * AskContextChip.css — BATCH2-SPECS §7.2. Every value is a token
- * reference; no raw hex/px/ms in this file (ds-raw-values).
+ * AskContextChip.css — BATCH2-SPECS §7.2 + القرار 75(ز3). Every value is a
+ * token reference; no raw hex/px/ms in this file (ds-raw-values).
  */
 
-/* Not interactive (ق1): a plain element, chip height, r-full,
-   surface-well, the chip padding; one line, clipped. */
+/* القرار 75(ز3): the chip is no longer a PILL — the header reads as the
+   Micro symbol and one quiet line, never a bead competing with the
+   conversation. The caption type quartet in text-secondary, NO
+   background (the white screen floor carries it), NO padding box, NO
+   frame — the same single-line ellipsis the pill had (K2.1: a wrapped
+   « · » separator starts/ends a drawn line — check 9). */
+/* 79د (MICRO-POLISH-R2 §6, ف10): رقاقة الرأس = اسم الشاشة وحده
+   بـtype.label بلا إطار ولا خلفية well، مع CaretDown 12 في
+   النهاية — لا «تسأل عن:» مرسومة ولا اسم مشروع (في التحية). */
 .mds-ask-context-chip {
   display: inline-flex;
   align-items: center;
-  block-size: var(--mds-size-chip);
+  gap: var(--mds-space-4);
   max-inline-size: 100%;
-  padding-inline: var(--mds-layout-chip-padding);
-  border-radius: var(--mds-radius-full);
-  background-color: var(--mds-color-surface-well);
-  color: var(--mds-color-text-secondary);
   min-inline-size: 0;
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: var(--mds-type-label-weight);
+  color: var(--mds-color-text-primary);
+}
+
+.mds-ask-context-chip-caret {
+  display: inline-flex;
+  color: var(--mds-color-text-secondary);
 }
 
 .mds-ask-context-chip-text {
-  color: var(--mds-color-text-secondary);
+  color: inherit;
   /* K2.1 (Decision 47's screen): the chip's text is ONE line — it
      ellipsizes whatever the zoom, never wrapping (a wrapped « · »
      separator starts/ends a drawn line — check 9, the sim's ask round

@@ -38,13 +38,13 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { usePress } from '../../lib/use-press';
 import { useAmountVisibility } from '../../lib/amount-visibility';
-import { getMoneyTexts } from '../../i18n/ar';
+import { getMoneyTexts, t } from '../../i18n/ar';
 import { tokens } from '../../tokens/tokens';
-import { SparklineSvg } from '../../lib/sparkline';
+import { SparklineSvg, type SparkBaseline } from '../../lib/sparkline';
 import { amountComparable, useValueSwap } from '../../motion/use-value-swap';
 import { AmountVisibilityToggle } from '../AmountVisibilityToggle/index';
 import { Skeleton } from '../Skeleton/index';
-import type { HeroSurfaceProps } from './HeroSurface.types';
+import type { HeroSurfaceAction, HeroSurfaceProps } from './HeroSurface.types';
 import './HeroSurface.css';
 
 /** Split «1,245.750» into the white part and the on-anchor-secondary part. */
@@ -59,7 +59,11 @@ function HeroValue({ value }: { value?: string }) {
   const missing = value === undefined;
   // 23.22 [مؤكد]: hidden = «••••» and the real value never renders; missing
   // = «—» alone (و-2 item 9). Both keep the value's own typography.
-  const glyph = missing ? getMoneyTexts().missingGlyph : hidden ? getMoneyTexts().hiddenGlyph : null;
+  const glyph = missing
+    ? getMoneyTexts().missingGlyph
+    : hidden
+      ? getMoneyTexts().hiddenGlyph
+      : null;
   const { whole, cents } = splitValue(value ?? getMoneyTexts().missingGlyph);
   // 23.8: «1,250,000.125 د» does not fit at 40 — drop to number-lg
   // 28/36 in ONE step, no gradual shrinking. 9 chars covers the quoted
@@ -112,7 +116,9 @@ function HeroValue({ value }: { value?: string }) {
     setWide((was) => (was === doesNotFit ? was : doesNotFit));
   });
   const dropped = long || wide;
-  const sizeClass = dropped ? 'mds-hero-value--lg mds-number-lg' : 'mds-hero-value--hero mds-type-display-hero';
+  const sizeClass = dropped
+    ? 'mds-hero-value--lg mds-number-lg'
+    : 'mds-hero-value--hero mds-type-display-hero';
   return (
     <span ref={hostRef} className={`mds-hero-value ${sizeClass}`}>
       {/* The transient measurer lives only inside the layout effect (see
@@ -126,7 +132,9 @@ function HeroValue({ value }: { value?: string }) {
         ) : (
           <>
             <span className="mds-hero-value-whole">{whole}</span>
-            {cents ? <span className="mds-hero-value-cents">{cents}</span> : null}
+            {cents ? (
+              <span className="mds-hero-value-cents">{cents}</span>
+            ) : null}
           </>
         )}
       </bdi>
@@ -134,23 +142,85 @@ function HeroValue({ value }: { value?: string }) {
   );
 }
 
-function HeroSparkline({ values }: { values: readonly number[] }) {
+function HeroSparkline({
+  values,
+  fill = false,
+  baseline,
+}: {
+  values: readonly number[];
+  fill?: boolean;
+  baseline?: SparkBaseline;
+}) {
   const { hidden } = useAmountVisibility();
   // «يبقى بلا قيم» (23.22 + 1.7 ت10): hidden amounts keep the 32-high
   // full-width slot but draw neither the line nor the endpoint dot — no
   // digit, no trend leak. The slot itself stays so the card never jumps.
+  //
+  // لوحة المؤشرات §2.1 (البند 12 من 1.2): في البطاقة الجديدة يأخذ
+  // خط التراكوتا ما يبقى من ارتفاع البطاقة (25 في مبيعات اليوم و65 في
+  // رصيدك) — fill يقيس ارتفاعه الحي (ResizeObserver) فيرسم المسار
+  // بنسب صحيحة داخل الصندوق المرن؛ ويبقى ارتفاع الرمز الثابت حين
+  // لا قياس (jsdom) — قياس ChartBars نفسه.
+  const span = useRef<HTMLSpanElement>(null);
+  const [liveHeight, setLiveHeight] = useState<number>(
+    tokens.size['hero-sparkline-height'],
+  );
+  useLayoutEffect(() => {
+    if (!fill) return;
+    const el = span.current;
+    if (!el) return;
+    const measure = () => {
+      const h = el.getBoundingClientRect().height;
+      if (h > 0) setLiveHeight((was) => (Math.abs(was - h) < 1 ? was : h));
+    };
+    measure();
+    if (typeof ResizeObserver === 'undefined') return; // jsdom
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [fill]);
   return (
-    <span className="mds-hero-sparkline" aria-hidden="true">
+    <span
+      ref={span}
+      className={
+        'mds-hero-sparkline' + (fill ? ' mds-hero-headline-spark' : '')
+      }
+      aria-hidden="true"
+    >
       <SparklineSvg
         values={values}
         hidden={hidden}
-        height={tokens.size['hero-sparkline-height']}
+        height={fill ? liveHeight : tokens.size['hero-sparkline-height']}
         fullWidth
+        baseline={baseline}
         lineClassName="mds-hero-sparkline-line"
         dotClassName="mds-hero-sparkline-dot"
         dotSize={tokens.size['chart-now-point']}
       />
     </span>
+  );
+}
+
+/* البند 1 من 1.2 (§2.1): زر الاختصار — أيقونة وكلمة في تعبئة
+ * role.hero-action-bg، المرئي 40 داخل لمس 48، وح02 عند الضغط. */
+function HeroActionButton({ action }: { action: HeroSurfaceAction }) {
+  const { isPressed, pressProps } = usePress({ onPress: action.onPress });
+  return (
+    <button
+      type="button"
+      className={[
+        'mds-hero-action',
+        isPressed ? 'mds-hero-action--pressed' : '',
+      ]
+        .filter(Boolean)
+        .join(' ')}
+      data-ds-exempt=""
+      aria-label={action.srLabel ?? action.label}
+      {...pressProps}
+    >
+      {action.icon}
+      <span>{action.label}</span>
+    </button>
   );
 }
 
@@ -163,6 +233,9 @@ export function HeroSurface({
   direction,
   debt,
   draft,
+  draftScale,
+  layout = 'stack',
+  actions,
   onDismiss,
   onChange,
   className,
@@ -192,9 +265,77 @@ export function HeroSurface({
     raw: value,
     onAnchor: true,
   });
+  /* البند 1 من 1.2 (لوحة المؤشرات): بطاقتا القسم 2 — stack (الكل
+   * الباقي) كما هو حرفياً؛ headline يجلب ترتيب القسم 2 و192 وزرين
+   * لبطاقة «مبيعات اليوم» وحدها (§2.3). الزران يعملان حتى في
+   * التحميل (§2.2) والبطاقة نفسها لا تُضغط. */
+  const headline = layout === 'headline';
+  const shownActions = headline ? (actions ?? []).slice(0, 2) : [];
+  const headlineRow = useRef<HTMLDivElement>(null);
+  const [diffBelow, setDiffBelow] = useState(false);
+  useLayoutEffect(() => {
+    if (!headline || !direction) return;
+    const el = headlineRow.current;
+    if (!el) return;
+    // «حين يضيق المكان» (§2.2، الخط الكبير): الصف يلف — الاسم والعين
+    // في سطر والفرق تحته. الكشف موضعي لا ارتفاعي: صندوق العين 48
+    // بحافة −16 يرفع ارتفاع الصف إلى 32 حتى في سطر واحد، فقياس
+    // الارتفاع (سطر التسمية × 1.5) كان يقلب «الفرق تحت» دائماً بلا
+    // ضيق فعلي — فالبطل 192 في المصمم و226 في المتصفح. القياس: هل
+    // الفرق في سطر الاسم نفسه؟ ولأن أساس 100% (data-diff-below) يفرض
+    // سطره، يُسقط الأساس لحظة القياس ثم يُستعاد — فلا يُغلق القياس
+    // على نفسه (قياس ChartBars نفسه: الاسم دائماً في سطره الأول)
+    // وإعادة الفحص مع تكبير الجذر.
+    const check = () => {
+      const live = headlineRow.current;
+      if (!live) return;
+      const name = live.querySelector<HTMLElement>('.mds-hero-headline-name');
+      const diff = live.querySelector<HTMLElement>('.mds-hero-headline-diff');
+      if (!name || !diff) {
+        setDiffBelow((was) => (was === false ? was : false));
+        return;
+      }
+      const forced = diff.style.flexBasis;
+      diff.style.flexBasis = 'auto';
+      // عناصر السطر الواحد تتمركز عمودياً فتختلف قممها قليلاً (الاسم 30
+      // والفرق 23 في صندوق 32) — القياس تقاطع عمودي: الفرق في سطر الاسم
+      // إذا تداخلت بيوته، ولفّه يرميه تحته بلا تداخل.
+      const n = name.getBoundingClientRect();
+      const d = diff.getBoundingClientRect();
+      // jsdom بلا محرك تخطيط: كل البيوت صفرية فلا تُقاس — البطل كما هو.
+      const below = n.height === 0 && d.height === 0
+        ? false
+        : d.top >= n.bottom - 2 || d.bottom <= n.top + 2;
+      diff.style.flexBasis = forced;
+      setDiffBelow((was) => (was === below ? was : below));
+    };
+    check();
+    // خطوط الشبكة (روبيك/بلكس) تكتمل بعد أول تخطيط، وعروض النصوص العربية
+    // بالخط البديل أعرض — بلا إعادة القياس يعلق «الفرق تحت» من قياس
+    // البديل و360 تعرض 230 بدل 192. يعاد الفحص حين تكتمل الخطوط.
+    (document as Document & { fonts?: { ready?: Promise<void> } }).fonts?.ready
+      ?.then(() => check())
+      .catch(() => {});
+    if (typeof ResizeObserver === 'undefined') return; // jsdom
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    if (typeof MutationObserver === 'undefined') return; // jsdom
+    const mo = new MutationObserver(check);
+    mo.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['style'],
+    });
+    return () => {
+      ro.disconnect();
+      mo.disconnect();
+    };
+  }, [headline, direction, label]);
   const classes = [
     'mds-hero-surface',
     status ? 'mds-hero-surface--status' : '',
+    headline ? 'mds-hero-surface--headline' : '',
+    headline && !shownActions.length ? 'mds-hero-surface--no-actions' : '',
+    headline && direction ? 'mds-hero-surface--with-diff' : '',
     className,
   ]
     .filter(Boolean)
@@ -210,87 +351,247 @@ export function HeroSurface({
       aria-busy={loading || undefined}
       {...rest}
     >
-      <header className="mds-hero-header">
-        <span className="mds-hero-label">{label}</span>
-        {/* §2.2.1 (ج5): the toggle rides AMOUNTS only — the status hero
-            (words) carries none. */}
-        {!status ? (
-          <AmountVisibilityToggle className="mds-hero-toggle" onChange={onChange} />
-        ) : null}
-      </header>
-      {loading ? (
-        /* §2.2's states (ج5): the SAME surface, with a skeleton for the
-            value (size.skeleton-hero) and for one line — the real value
-            never joins the page while loading, and the region is
-            aria-busy (23.17). */
+      {headline ? (
+        /* ============================================================
+         * لوحة المؤشرات §2.1/§2.4 — ترتيب القسم 2 حرفياً: الاسم والفرق
+         * والعين، فالرقم والمصدر، فخط التراكوتا (ما يبقى من الارتفاع)،
+         * فالفاصل، فالزران (إن وجدا). التحميل (§2.2): الاسم ظاهر
+         * والفرق والمصدر غائبان ومكان التراكوتا محجوز والفاصل ظاهر
+         * والزران يعملان — فلا شيء يتحرك.
+         * ========================================================== */
         <>
-          <p className="mds-hero-amount">
-            <Skeleton variant="hero" />
-          </p>
-          <p className="mds-hero-line">
-            <Skeleton variant="caption" />
-          </p>
+          <div
+            className="mds-hero-headline"
+            ref={headlineRow}
+            data-diff-below={diffBelow ? 'on' : undefined}
+          >
+            <span className="mds-hero-headline-name mds-type-title-section">{label}</span>
+            {loading || !direction ? null : (
+              <span className="mds-hero-headline-diff mds-type-caption">
+                {direction}
+              </span>
+            )}
+            {!status ? (
+              <AmountVisibilityToggle
+                className="mds-hero-toggle"
+                onChange={onChange}
+              />
+            ) : null}
+          </div>
+          {loading ? (
+            <>
+              <p className="mds-hero-amount mds-hero-amount--headline">
+                <Skeleton variant="hero" />
+              </p>
+              <span
+                className="mds-hero-headline-spark mds-hero-headline-spark--placeholder"
+                aria-hidden="true"
+              />
+            </>
+          ) : (
+            <>
+              <p className="mds-hero-amount mds-hero-amount--headline">
+                <span
+                  className="mds-hero-visual"
+                  key={swapped ? 'hidden' : 'shown'}
+                  aria-hidden={swapped || undefined}
+                >
+                  <span
+                    className={[
+                      'mds-hero-value-swap',
+                      valueSwap.n !== null ? 'mds-value-swap' : '',
+                    ]
+                      .filter(Boolean)
+                      .join(' ')}
+                    {...valueSwap.attrs}
+                  >
+                    {valueSwap.n !== null ? (
+                      <span
+                        className="mds-value-swap-old"
+                        key={`o${valueSwap.n}`}
+                      >
+                        <HeroValue value={valueSwap.from ?? undefined} />
+                      </span>
+                    ) : null}
+                    <span
+                      className="mds-value-swap-new"
+                      key={`n${valueSwap.n ?? 0}`}
+                    >
+                      <HeroValue value={value} />
+                    </span>
+                    {valueSwap.n !== null ? (
+                      <span
+                        className="mds-value-swap-flash"
+                        key={`f${valueSwap.n}`}
+                      />
+                    ) : null}
+                  </span>
+                  {trailing && value !== undefined ? (
+                    <span className="mds-hero-unit">{trailing}</span>
+                  ) : null}
+                </span>
+                {debt ? (
+                  <button
+                    type="button"
+                    className={[
+                      'mds-hero-source',
+                      isPressed ? 'mds-hero-source--pressed' : '',
+                    ]
+                      .filter(Boolean)
+                      .join(' ')}
+                    data-ds-exempt=""
+                    {...pressProps}
+                  >
+                    {debt}
+                  </button>
+                ) : null}
+                {swapped ? (
+                  <span className="mds-visually-hidden">
+                    {getMoneyTexts().hidden}
+                  </span>
+                ) : null}
+              </p>
+              {draft ? (
+                <HeroSparkline values={draft} fill baseline={draftScale} />
+              ) : (
+                <span className="mds-hero-headline-spark" aria-hidden="true" />
+              )}
+            </>
+          )}
+          <span className="mds-hero-divider" aria-hidden="true" />
+          {shownActions.length ? (
+            <div
+              className="mds-hero-actions"
+              role="group"
+              aria-label={t('hero.shortcutsSr')}
+            >
+              {shownActions.map((action) => (
+                <HeroActionButton key={action.label} action={action} />
+              ))}
+            </div>
+          ) : null}
         </>
       ) : (
         <>
-          <p className="mds-hero-amount">
-            {/* The key remounts the visual on every shown/hidden swap so the
+          <header className="mds-hero-header">
+            <span className="mds-hero-label">{label}</span>
+            {/* §2.2.1 (ج5): the toggle rides AMOUNTS only — the status hero
+                (words) carries none. */}
+            {!status ? (
+              <AmountVisibilityToggle
+                className="mds-hero-toggle"
+                onChange={onChange}
+              />
+            ) : null}
+          </header>
+          {loading ? (
+            /* §2.2's states (ج5): the SAME surface, with a skeleton for the
+                value (size.skeleton-hero) and for one line — the real value
+                never joins the page while loading, and the region is
+                aria-busy (23.17). */
+            <>
+              <p className="mds-hero-amount">
+                <Skeleton variant="hero" />
+              </p>
+              <p className="mds-hero-line">
+                <Skeleton variant="caption" />
+              </p>
+            </>
+          ) : (
+            <>
+              <p className="mds-hero-amount">
+                {/* The key remounts the visual on every shown/hidden swap so the
                 quick cross-fade of 23.22 replays (like Money); while hidden the
                 visual is silent and the screen reader gets the phrase. */}
-            {status ? (
-              /* ج5 (§2.2): the status words at title-screen (28/36/600) in
+                {status ? (
+                  /* ج5 (§2.2): the status words at title-screen (28/36/600) in
                   on-anchor — words, no cents split, no glyph, no drop. */
-              <span className="mds-hero-visual" key="status">
-                <span className="mds-hero-value mds-hero-value--status">
-                  {value}
-                </span>
-              </span>
-            ) : (
-              <span className="mds-hero-visual" key={swapped ? 'hidden' : 'shown'} aria-hidden={swapped || undefined}>
-                <span
-                  className={['mds-hero-value-swap', valueSwap.n !== null ? 'mds-value-swap' : '']
-                    .filter(Boolean)
-                    .join(' ')}
-                  {...valueSwap.attrs}
-                >
-                  {valueSwap.n !== null ? (
-                    <span className="mds-value-swap-old" key={`o${valueSwap.n}`}>
-                      <HeroValue value={valueSwap.from ?? undefined} />
+                  <span className="mds-hero-visual" key="status">
+                    <span className="mds-hero-value mds-hero-value--status">
+                      {value}
                     </span>
-                  ) : null}
-                  <span className="mds-value-swap-new" key={`n${valueSwap.n ?? 0}`}>
-                    <HeroValue value={value} />
                   </span>
-                  {valueSwap.n !== null ? <span className="mds-value-swap-flash" key={`f${valueSwap.n}`} /> : null}
-                </span>
-                {trailing && value !== undefined ? <span className="mds-hero-unit">{trailing}</span> : null}
-              </span>
-            )}
-            {swapped ? <span className="mds-visually-hidden">{getMoneyTexts().hidden}</span> : null}
-          </p>
-          {direction || debt ? (
-            /* 1.7 ت2.3 + §2.2.3 (ج5): ONE line — the diff (caption 13/20/400
+                ) : (
+                  <span
+                    className="mds-hero-visual"
+                    key={swapped ? 'hidden' : 'shown'}
+                    aria-hidden={swapped || undefined}
+                  >
+                    <span
+                      className={[
+                        'mds-hero-value-swap',
+                        valueSwap.n !== null ? 'mds-value-swap' : '',
+                      ]
+                        .filter(Boolean)
+                        .join(' ')}
+                      {...valueSwap.attrs}
+                    >
+                      {valueSwap.n !== null ? (
+                        <span
+                          className="mds-value-swap-old"
+                          key={`o${valueSwap.n}`}
+                        >
+                          <HeroValue value={valueSwap.from ?? undefined} />
+                        </span>
+                      ) : null}
+                      <span
+                        className="mds-value-swap-new"
+                        key={`n${valueSwap.n ?? 0}`}
+                      >
+                        <HeroValue value={value} />
+                      </span>
+                      {valueSwap.n !== null ? (
+                        <span
+                          className="mds-value-swap-flash"
+                          key={`f${valueSwap.n}`}
+                        />
+                      ) : null}
+                    </span>
+                    {trailing && value !== undefined ? (
+                      <span className="mds-hero-unit">{trailing}</span>
+                    ) : null}
+                  </span>
+                )}
+                {swapped ? (
+                  <span className="mds-visually-hidden">
+                    {getMoneyTexts().hidden}
+                  </span>
+                ) : null}
+              </p>
+              {direction || debt ? (
+                /* 1.7 ت2.3 + §2.2.3 (ج5): ONE line — the diff (caption 13/20/400
                 on-anchor-secondary), then « · », then the source link
                 (caption-strong 13/20/600 on-anchor, underline) at the line's
                 end. */
-            <p className="mds-hero-line">
-              {direction ? <span className="mds-hero-diff">{direction}</span> : null}
-              {direction && debt ? <span className="mds-hero-line-sep" aria-hidden="true">·</span> : null}
-              {debt ? (
-                <button
-                  type="button"
-                  className={['mds-hero-source', isPressed ? 'mds-hero-source--pressed' : '']
-                    .filter(Boolean)
-                    .join(' ')}
-                  data-ds-exempt=""
-                  {...pressProps}
-                >
-                  {debt}
-                </button>
+                <p className="mds-hero-line">
+                  {direction ? (
+                    <span className="mds-hero-diff">{direction}</span>
+                  ) : null}
+                  {direction && debt ? (
+                    <span className="mds-hero-line-sep" aria-hidden="true">
+                      ·
+                    </span>
+                  ) : null}
+                  {debt ? (
+                    <button
+                      type="button"
+                      className={[
+                        'mds-hero-source',
+                        isPressed ? 'mds-hero-source--pressed' : '',
+                      ]
+                        .filter(Boolean)
+                        .join(' ')}
+                      data-ds-exempt=""
+                      {...pressProps}
+                    >
+                      {debt}
+                    </button>
+                  ) : null}
+                </p>
               ) : null}
-            </p>
-          ) : null}
-          {draft ? <HeroSparkline values={draft} /> : null}
+              {draft ? <HeroSparkline values={draft} baseline={draftScale} /> : null}
+            </>
+          )}
         </>
       )}
     </section>

@@ -53,6 +53,9 @@ export const arBase = {
   'button.recordPayment': { kind: 'button', text: 'سجّل دفعة' },
   'button.deleteMovement': { kind: 'button', text: 'احذف الحركة' },
   'button.back': { kind: 'button', text: 'رجوع' },
+  /* 79ج (MICRO-POLISH-R2 §7): نص زر الإلغاء في بحث الشريط — يحل محل
+     سهم الرجوع داخل المربع. */
+  'button.cancel': { kind: 'button', text: 'إلغاء' },
   'button.retry': { kind: 'button', text: 'أعد المحاولة' },
   'button.recordMovement': { kind: 'button', text: 'سجّل حركة' },
   'button.reviewAndSave': { kind: 'button', text: 'راجع واحفظ' },
@@ -318,6 +321,9 @@ export const arBase = {
   'month.srCellToday': { kind: 'screen-reader', text: '{name}، {today}' },
   'month.srCellCount': { kind: 'screen-reader', text: '{name}، {counted}' },
   'month.srCellAttention': { kind: 'screen-reader', text: '{name}، فيه طلبات متأخرة' },
+  // MICRO-ORDERS-CALENDAR ج5 (tile): the selected word rides the tile's
+  // own cell name — «{name}، مختار».
+  'month.srCellSelected': { kind: 'screen-reader', text: '{name}، مختار' },
   // K3.2 (the collapse handle): the button's own names, exactly the
   // standard's words — «اطوِ إلى أسبوع» / «اعرض الشهر كاملاً».
   'month.collapseToWeek': { kind: 'button', text: 'اطوِ إلى أسبوع' },
@@ -513,8 +519,14 @@ export const arBase = {
   'l.age_months': { kind: 'help', text: 'منذ {n} أشهر' },
   'l.age_months_many': { kind: 'help', text: 'منذ {n} شهراً' },
   // MA3 lab labels (the manage options' garden).
-  'lab.modeDetailed': { kind: 'badge', text: 'تفصيلي' },
-  'lab.modeCompact': { kind: 'badge', text: 'مختصر' },
+  'lab.money79zTitle': { kind: 'title', text: '79ز: الشكل الواحد' },
+  'lab.money79zSep': { kind: 'badge', text: '—' },
+  'lab.tileContentHeight': { kind: 'title', text: 'ارتفاع المحتوى 79أ' },
+  'lab.chipsKinds': { kind: 'title', text: 'الأنواع الثلاثة ف12' },
+  'lab.filtersCounter': { kind: 'button', text: 'الفلاتر' },
+  'lab.chipsOneLine': { kind: 'title', text: 'سطر واحد ف20' },
+  'lab.tileAtCustomers': { kind: 'caption', text: 'عند 3 عملاء' },
+  'lab.tileAtSuppliers': { kind: 'caption', text: 'عند 4 موردين' },
   'lab.muted': { kind: 'badge', text: 'مكتوم' },
   'lab.balance': { kind: 'badge', text: 'الرصيد' },
   'lab.fractionalQty': { kind: 'badge', text: 'كمية كسرية' },
@@ -685,7 +697,7 @@ export const arBase = {
   'op.transfer': { kind: 'badge', text: 'تحويل' },
   'op.withdraw': { kind: 'badge', text: 'سحب' },
   'other': { kind: 'badge', text: 'أخرى' },
-  'qa.collect_pay': { kind: 'button', text: 'تحصيل وسداد' },
+  'qa.collect_pay': { kind: 'button', text: 'تحصيل أو سداد' },
   'qa.expense': { kind: 'button', text: 'مصروف' },
   'qa.owner': { kind: 'button', text: 'إيداع وسحب' },
   'qa.sale': { kind: 'button', text: 'بيع' },
@@ -879,6 +891,21 @@ export const arBase = {
   'monthGrid.plainOrders': { kind: 'badge', text: 'طلبات سادة' },
   'monthGrid.plainView': { kind: 'badge', text: 'عرض سادة' },
   'monthGrid.collapsible': { kind: 'badge', text: 'قابل للطيّ' },
+  // البند 157 (القرار 73أ): الطي المتتبع بالإصبع — درجات السلم المثبتة
+  // والاكتساح الحي (المضيف يمرر التقدّم والمكتبة ترسمه فقط).
+  'monthGrid.collapseP0': { kind: 'badge', text: 'تقدّم 0' },
+  'monthGrid.collapsePHalf': { kind: 'badge', text: 'تقدّم ½' },
+  'monthGrid.collapseP1': { kind: 'badge', text: 'تقدّم 1' },
+  'monthGrid.collapseSweep': { kind: 'badge', text: 'اكتساح حي' },
+  // MICRO-ORDERS-CALENDAR-1.0 (أ2/أ3): the tile gardens — the approved
+  // orders calendar's own anatomy, its ten states, and the live fold.
+  // (بند 180: سقف كلمات النوع — badge كلمتان وhelp ثمان — فاختُزلت
+  // النصوص إلى سقفها وتفاصيل الحديقة في تعليقها بApp.tsx، وغابت كلمة
+  // محظورة في مانج «قبض» من تلميح الطي.)
+  'monthGrid.tileStates': { kind: 'badge', text: 'مربعات الطلبات' },
+  'monthGrid.tileTodaySelected': { kind: 'badge', text: 'اليوم والمختار' },
+  'monthGrid.tileFold': { kind: 'badge', text: 'الشهر ينطوي' },
+  'monthGrid.tileFoldHint': { kind: 'help', text: 'مرّر داخل الصندوق فينطوي الشهر لأسبوع اليوم المختار' },
   'state.monthTitle': { kind: 'badge', text: 'عنوان الشهر' },
   'lab.periodDayRow': { kind: 'badge', text: 'تنقّل يومي' },
   'lab.periodMonthOnlyRow': { kind: 'badge', text: 'شهر فقط' },
@@ -940,6 +967,9 @@ export const arBase = {
   'hero.resumeReceiving': { kind: 'button', text: 'استأنف الاستقبال' },
   'hero.updateFailed': { kind: 'error', text: 'تعذّر التحديث.' },
   'hero.retry': { kind: 'button', text: 'حاول مرة أخرى' },
+  /* لوحة المؤشرات §2.1 (البند 1 من 1.2): الزران في مجموعة باسم
+     «اختصارات» لقارئ الشاشة. */
+  'hero.shortcutsSr': { kind: 'screen-reader', text: 'اختصارات' },
   'orders.showAsList': { kind: 'button', text: 'اعرض كقائمة' },
   'orders.showAsCalendar': { kind: 'button', text: 'اعرض كتقويم' },
   'orders.ordersOfDay': { kind: 'title', text: 'طلبات {day}' },
@@ -1115,6 +1145,9 @@ export const arBase = {
   'ask.stateLabeled': { kind: 'badge', text: 'بلاطة بتسمية' },
   'ask.foldAfterOpen': { kind: 'button', text: 'أوقف التسمية' },
   'ask.showLabelAgain': { kind: 'button', text: 'أعد التسمية' },
+  /* القرار 74(هـ): أفعال الجواب — «انسخ» تحت آخر جواب مكتمل وحده. */
+  'ask.actions': { kind: 'title', text: 'أفعال الجواب' },
+  'ask.copyAnswer': { kind: 'button', text: 'انسخ' },
   'ask.stateInvite': { kind: 'badge', text: 'الدعوة (ح41)' },
   'ask.armInvite': { kind: 'button', text: 'سلّح الدعوة' },
   'ask.inviteTip': { kind: 'sentence', text: 'اسأل مايكرو' },
@@ -1200,9 +1233,19 @@ export const arBase = {
   'search.searching': { kind: 'help', text: 'جارٍ البحث…' },
   'search.empty': { kind: 'empty', text: 'لا نتائج لـ«{query}» في {screen}.' },
   'search.emptyHint': { kind: 'help', text: 'جرّب كلمة أقصر أو تحقق من الإملاء.' },
+  /* R4-3 (العين الجديدة): the first open with nothing to show — a light
+     guidance line instead of a wordless dark scrim (one line, the field's
+     own placeholder tone). */
+  // search.idleHint حُذف: ف18 (79ج/R2 §7) حذف السطر الإرشادي من الشاشة — المفتاح مات بلا مستخدم.
   'search.error': { kind: 'error', text: 'تعذّر البحث.' },
   'search.applied': { kind: 'badge', text: 'بحث: {query}' },
   'search.resultsCount': { kind: 'screen-reader', text: '{count} نتائج في {screen}' },
+  /* R2-S5 (العين الجديدة): the recents block's own section header — the
+     rows floated nameless under the bar (a «سلمى» row read as a result,
+     not a record), and the row's own remove names WHAT it removes (the
+     old label «امسح البحث» is the field's action, not the row's). */
+  'search.recentTitle': { kind: 'title', text: 'عمليات البحث الأخيرة' },
+  'sr.removeRecent': { kind: 'screen-reader', text: 'إزالة «{text}» من عمليات البحث الأخيرة' },
   'search.in': { kind: 'placeholder', text: 'ابحث في {area}' },
   'lab.h.searchField': { kind: 'title', text: 'بحث داخل قسم' },
   'lab.h.textArea': { kind: 'title', text: 'نص متعدد الأسطر' },
@@ -1297,6 +1340,9 @@ export const pluralNouns = {
   unread: { zero: 'لا شيء غير مقروء', one: 'غير مقروء واحد', two: 'غير مقروءان', few: 'غير مقروءة', many: 'غير مقروءة' },
   // MonthGrid (§3.5-7): the counted items of a day in a cell's name.
   dayItems: { zero: 'لا عناصر', one: 'عنصر واحد', two: 'عنصران', few: 'عناصر', many: 'عنصر' },
+  // MICRO-ORDERS-CALENDAR أ5/ج5 (tile): the orders calendar's own count
+  // words — «لا طلبات»، «طلب واحد»، «طلبان»، «3 طلبات»، «11 طلبًا».
+  dayOrders: { zero: 'لا طلبات', one: 'طلب واحد', two: 'طلبان', few: 'طلبات', many: 'طلبًا' },
   // PriceTierBuilder (السوق 2.1.11): the counted tier of the minimum
   // hint «أضف {count} على الأقل» — the dual is the accusative after
   // «أضف» (like movements' genitive after «من», BRIEF 24.8's own note).

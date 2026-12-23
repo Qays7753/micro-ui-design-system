@@ -30,7 +30,7 @@
  * «اسأل» لكل دور في سياقه (21.1)؛ الزائر بلا «اسأل» أصلاً (P15/35) فلا
  * طريق إليها.
  */
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import {
   AskAnswer,
   AskComputedResult,
@@ -39,6 +39,8 @@ import {
   AskPanel,
   AskThinking,
   AskUserMessage,
+  Button,
+  CopyIcon,
   Money,
   ObjectRow,
   PlusIcon,
@@ -46,7 +48,6 @@ import {
   Sheet,
 } from '@micro/ds';
 import { useSim, useSimDispatch } from '../state/store';
-import { SaveButton } from '../motion/saveButton';
 import { todayISO } from '../state/clock';
 import { PROJECTS, FUNDS } from '../data';
 import { SCREEN_NAMES } from '../texts';
@@ -54,6 +55,7 @@ import { moneyText } from '../screens/parts';
 import type { FundId } from '../data/types';
 import { askRoleOf, availableQuestions } from './ask';
 import type { AskResult } from './types';
+import { time12 } from '../format';
 
 /** دورة واحدة في المحادثة المفتوحة: سؤال المستخدم وجوابه وحالة إيقافه. */
 export interface AskTurn {
@@ -70,26 +72,66 @@ export interface AskConversationRecord {
 }
 
 /**
- * جلسة «اسأل» خارج المركّب: المحادثة المفتوحة وسجل المحادثات يعيشان
- * إغلاق الشاشة وفتحها والنقلة والعودة (K2.3: «المحادثة محفوظة») —
+ * جلسة «اسأل» (K2.3): المحادثة المفتوحة وسجل المحادثات يعيشان إغلاق
+ * الشاشة وفتحها والنقلة والعودة («المحادثة محفوظة») — بالنمط الرسمي
+ * للمخزن الخارجي (useSyncExternalStore): كائن الجلسة على مستوى الوحدة
+ * يُستبدل كاملاً بكل تغيير (لا تعديل من داخل المكوّن — react-hooks
+ * immutability)، وكل استبدال يُبث للمشتركين فتُعاد قراءته في الرسم.
  * المحرك نفسه بلا حالات (ui.askResult متجر واحد) وكل دورة تحمل جوابها.
  */
-const session: {
+interface AskSession {
   open: AskTurn[];
   history: AskConversationRecord[];
   active: AskConversationRecord | null;
-} = { open: [], history: [], active: null };
+}
+
+let session: AskSession = { open: [], history: [], active: null };
+const listeners = new Set<() => void>();
+
+/** استبدال كائن الجلسة كاملاً — من خارج المكوّنات (النمط الرسمي للقيمة الخارجية). */
+function writeSession(next: AskSession) {
+  session = next;
+  for (const l of listeners) l();
+}
+
+function subscribeSession(listener: () => void) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+/** الجلسة الحالية كقيمة معلنة للمكوّن — تتحدث مع كل writeSession. */
+export function useAskSession(): AskSession {
+  return useSyncExternalStore(subscribeSession, () => session);
+}
 
 /** للاختبارات وحدها: جلسة الوحدة تعاد بين حالات الاختبار. */
 export function __resetAskSession() {
-  session.open = [];
-  session.history = [];
-  session.active = null;
+  writeSession({ open: [], history: [], active: null });
+}
+
+/** إلحاق جواب المخزن بدورته (من آخرها تنازلياً) — بنسخة جديدة بلا تعديل. */
+function attachResult(prev: AskSession, q: string, result: AskResult): AskSession {
+  const open = [...prev.open];
+  for (let i = open.length - 1; i >= 0; i -= 1) {
+    if (open[i]!.question === q && open[i]!.result === null) {
+      open[i] = { ...open[i]!, result };
+      break;
+    }
+  }
+  const active = prev.active ? { ...prev.active, turns: open } : null;
+  return {
+    open,
+    active,
+    history: active ? prev.history.map((r) => (r === prev.active ? active : r)) : prev.history,
+  };
 }
 
 function clockTime(): string {
+  // R4-35: صيغة ص/م ككل أوقات التطبيق (كانت 24 ساعة خاماً «14:35»).
   const d = new Date();
-  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  return (
+    time12(`${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`) ?? ''
+  );
 }
 
 const ROLE_WORD: Record<string, string> = {
@@ -100,14 +142,89 @@ const ROLE_WORD: Record<string, string> = {
   guest: 'زائر',
 };
 
+/** القرار 74(هـ): نص «انسخ» — الجواب كله نصاً واحداً كما تعرضه
+ *  الشاشة: جُمله، ونتيجته المحسوبة، وجدوله، وبطاقة نقله (بلا عناصر
+ *  الواجهة — لا «اضغط لفتح الكائن» ولا أزرار المسودة)، والمبالغ تخفى
+ *  مع «إخفاء المبالغ» كما تخفى في العرض نفسه (23.22). */
+function answerTextOf(
+  result: Extract<AskResult, { status: 'answer' }>,
+  hidden: boolean,
+): string {
+  const lines: string[] = [];
+  for (const part of result.parts) {
+    if (part.kind === 'answer') {
+      lines.push(
+        part.inline
+          .map((piece) =>
+            piece.t === 'word'
+              ? piece.text
+              : piece.t === 'amount'
+                ? `${hidden ? '—' : moneyText(piece.fils)} د`
+                : `${piece.signed > 0 ? `+${piece.signed}` : piece.signed}%`,
+          )
+          .join(''),
+      );
+    } else if (part.kind === 'computed') {
+      lines.push(`النتيجة: ${hidden ? '—' : moneyText(part.fils)} د`);
+      lines.push(part.source);
+    } else if (part.kind === 'table') {
+      lines.push(part.headers.join(' · '));
+      for (const row of part.rows) {
+        lines.push(
+          row
+            .map((cell) => ('amount' in cell ? `${hidden ? '—' : moneyText(cell.amount)} د` : cell.text))
+            .join(' · '),
+        );
+      }
+    } else if (part.kind === 'nav') {
+      lines.push(part.label);
+    } else if (part.kind === 'draft') {
+      lines.push(
+        `${part.type === 'in' ? 'داخل' : 'خارج'} · ${part.note || '—'} · ${part.party ?? '—'} · ${
+          hidden ? '—' : moneyText(part.amount)
+        } د`,
+      );
+    }
+  }
+  return lines.join('\n');
+}
+
 /** أسئلة الاقتراح (K2.4): دور المستخدم من محرك SA4، بلا ما سُئل.
  *  والزائر بلا اقتراحات على الشاشة أصلاً: P15/35 — دوره بلا «اسأل»،
  *  فالمحرك يعرف له س9 فقط ولا تُعرض له (لا يصل الشاشة أصلاً). */
-function suggestionPool(role: string, asked: Set<string>): string[] {
+/* 79د (MICRO-POLISH-R2 §6): الاقتراحات حسب الوقت — منطق في المحاكاة
+   وحده والواجهة لا تتغير: صباحاً (قبل 12) «شو عندي اليوم؟» أولًا
+   (أيقونة calendar)، ومساءً أسئلة الدخل أولًا (أيقونة chart). الأيقونة
+   الدلالية من مفردات 23.23 (calendar/chart/debt/fund-cash/note). */
+type AskSuggestion = { text: string; icon?: 'calendar' | 'chart' | 'debt' | 'fund-cash' | 'note' };
+
+const SUGGESTION_ICONS: Record<string, NonNullable<AskSuggestion['icon']>> = {
+  'شو عندي اليوم؟': 'calendar',
+  'شو مهامي اليوم؟': 'calendar',
+  'كم دخل هذا الأسبوع؟': 'chart',
+  'كم ربحت هالشهر؟': 'chart',
+  'مين عليه دين لي؟': 'debt',
+  'كم في الصناديق الآن؟': 'fund-cash',
+  'سجّل مصروف 7 دنانير طباعة من الدرج': 'note',
+  'سجّل بيع 25 دينار لرنا العبادي': 'note',
+};
+
+function suggestionPool(role: string, asked: Set<string>): AskSuggestion[] {
   if (role === 'guest') return [];
-  return availableQuestions(role as never)
+  const hour = new Date().getHours();
+  const morning = hour < 12;
+  const all = availableQuestions(role as never)
     .map((q) => q.question)
     .filter((q) => !asked.has(q));
+  // الترتيب حسب الوقت: النهار يبدأ «بماذا عندي اليوم»، والمساء بالدخل.
+  const morningFirst = ['شو عندي اليوم؟', 'شو مهامي اليوم؟'];
+  const eveningFirst = ['كم دخل هذا الأسبوع؟', 'كم ربحت هالشهر؟', 'كم في الصناديق الآن؟'];
+  const priority = morning ? morningFirst : eveningFirst;
+  const ordered = [
+    ...priority.filter((q) => all.includes(q)),
+    ...all.filter((q) => !priority.includes(q)),
+  ];
+  return ordered.map((text) => ({ text, icon: SUGGESTION_ICONS[text] }));
 }
 
 export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
@@ -121,18 +238,40 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
     if (prefill) dispatch({ type: 'ui/askPrefill', question: null });
     return prefill ?? '';
   });
-  const [turns, setTurns] = useState<AskTurn[]>(session.open);
   const [draftFund, setDraftFund] = useState<FundId | undefined>(undefined);
   // K2.6: ورقة المحادثات السابقة فوق الشاشة (sheet-2).
   const [historyOpen, setHistoryOpen] = useState(false);
   const [resumed, setResumed] = useState<AskConversationRecord | null>(null);
 
+  // القرار 74(هـ): «انسخ» تحت آخر جواب مكتمل وحده — والتأكيد «نُسخ»
+  // لثانيتين (نمط «نُسخ الرقم» في تفاصيل الحجز) ثم يعود اسمه.
+  const [copiedTurn, setCopiedTurn] = useState<number | null>(null);
+  const copiedTimer = useRef<number | null>(null);
+  useEffect(
+    () => () => {
+      if (copiedTimer.current !== null) window.clearTimeout(copiedTimer.current);
+    },
+    [],
+  );
+  const copyAnswer = (index: number, text: string) => {
+    navigator.clipboard?.writeText(text).catch(() => {});
+    setCopiedTurn(index);
+    if (copiedTimer.current !== null) window.clearTimeout(copiedTimer.current);
+    copiedTimer.current = window.setTimeout(() => setCopiedTurn(null), 2000);
+  };
+  const session = useAskSession();
+  const turns = session.open;
+
   /** Commit the open conversation once: the module session AND the record
-   *  of the conversation it belongs to (K2.6's resume reads the turns). */
+   *  of the conversation it belongs to (K2.6's resume reads the turns) —
+   *  بنسخ كاملة عبر writeSession (لا تعديل كائن خارج المكوّن). */
   const commit = (next: AskTurn[]) => {
-    session.open = next;
-    if (session.active) session.active.turns = next;
-    setTurns(next);
+    const active = session.active ? { ...session.active, turns: next } : null;
+    writeSession({
+      open: next,
+      active,
+      history: active ? session.history.map((r) => (r === session.active ? active : r)) : session.history,
+    });
   };
 
   // ح41 (ملحق 1.1 §3): فتح «اسأل» يسجّل يومه لأهلية الدعوة.
@@ -157,23 +296,19 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
     const entry = answeredRef.current;
     if (!entry || entry.done) return;
     entry.done = true;
-    setTurns((current) => {
-      const next = [...current];
-      for (let i = next.length - 1; i >= 0; i -= 1) {
-        if (next[i]!.question === entry.q && next[i]!.result === null) {
-          next[i] = { ...next[i]!, result: storeResult };
-          break;
-        }
-      }
-      session.open = next;
-      if (session.active) session.active.turns = next;
-      return next;
-    });
-  }, [storeResult]);
+    writeSession(attachResult(session, entry.q, storeResult));
+  }, [storeResult, session]);
 
   const role = askRoleOf(state);
   const roleWord = ROLE_WORD[state.role ?? 'owner'] ?? 'مالك';
-  const projectName = PROJECTS.find((pr) => pr.id === state.project)?.name ?? 'Micro';
+  // R4-42: المورد بلا مشروع (القرار 50) — اسم عمله في رقاقة السياق لا
+  //  احتياط لاتيني يقرأ كأنه اسم مشروع، وترحيبه بصيغة سوقه. وقرار 73و:
+  //  الاحتياط «مايكرو» بالعربية حيث يقع.
+  const SUPPLIER_BUSINESS_NAME = 'مخبز الأصيل للجملة';
+  const projectName =
+    role === 'supplier'
+      ? SUPPLIER_BUSINESS_NAME
+      : PROJECTS.find((pr) => pr.id === state.project)?.name ?? 'مايكرو';
   // رقاقة السياق (K2.1/§7.2): الشاشة · المشروع · الدور — من الحالة الحية.
   const contextLabel = `${SCREEN_NAMES[state.ui.screen as keyof typeof SCREEN_NAMES] ?? projectName} · ${projectName} · ${roleWord}`;
   const hidden = state.amountsHidden;
@@ -185,33 +320,36 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
     // K2.6: أول سؤال في محادثة جديدة يسجّلها — محادثة مستأنفة تسجل
     // مستأنفها (تُفتح دورة سؤالها الجديد فوق دوراتها المستعادة).
     if (turns.length === 0) {
-      const record = resumed ?? { first: q, at: clockTime(), turns: next };
-      if (resumed) {
-        record.at = clockTime();
-      }
-      session.active = record;
-      if (!session.history.includes(record)) {
-        session.history = [...session.history, record];
-      }
+      const record: AskConversationRecord = resumed
+        ? { ...resumed, at: clockTime(), turns: next }
+        : { first: q, at: clockTime(), turns: next };
+      writeSession({
+        open: next,
+        active: record,
+        history: resumed
+          ? session.history.map((r) => (r === resumed ? record : r))
+          : [...session.history, record],
+      });
+      setResumed(record);
+    } else {
+      commit(next);
     }
     answeredRef.current = { q, done: false };
-    commit(next);
     dispatch({ type: 'ui/askSubmit', question: q });
   };
 
   const amountNode = (fils: number): ReactNode => <Money value={moneyText(fils)} />;
 
-  // K2.4: أسئلة الاقتراح — المحادثة الفارغة حتى 4، وتحت آخر جواب حتى 3
-  // (بلا ما سُأل). الاقتراح يُرسل مباشرة، وأي إرسال يخفيها من مكانها.
+  // K2.4: أسئلة الاقتراح — تحت آخر جواب حتى 3 (بلا ما سُأل). الاقتراح
+  // يُرسل مباشرة، وأي إرسال يخفيها من مكانها. اقتراحات المحادثة الفارغة
+  // (حتى 4) صارت من منطقة الكتابة العائمة (75ز1) لا من هنا.
   const asked = new Set(turns.map((t) => t.question));
   const suggestions =
-    turns.length === 0
-      ? suggestionPool(role, asked).slice(0, 4)
-      : lastTurn && lastTurn.result !== null && lastTurn.result.status === 'unknown'
-        ? lastTurn.result.available.map((a) => a.question).slice(0, 3)
-        : lastTurn && lastTurn.result !== null && lastTurn.result.status === 'answer' && !thinking
-          ? suggestionPool(role, asked).slice(0, 3)
-          : [];
+    lastTurn && lastTurn.result !== null && lastTurn.result.status === 'unknown'
+      ? lastTurn.result.available.map((a) => a.question).slice(0, 3)
+      : lastTurn && lastTurn.result !== null && lastTurn.result.status === 'answer' && !thinking
+        ? suggestionPool(role, asked).slice(0, 3)
+        : [];
   const onSuggestion = (text: string) => send(text);
 
   // K2.5: الإيقاف يبقي ما كُتب ويضيف «أوقفت الإجابة.» و«أعد السؤال» —
@@ -224,15 +362,13 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
 
   // K2.6: «محادثة جديدة» تبدأ محادثة فارغة، وصف محادثة سابقة يستعيدها.
   const startNewConversation = () => {
-    session.active = null;
-    commit([]);
+    writeSession({ ...session, open: [], active: null });
     setResumed(null);
     setHistoryOpen(false);
     dispatch({ type: 'ui/askClear' });
   };
   const resumeConversation = (record: AskConversationRecord) => {
-    session.active = record;
-    commit([...record.turns]);
+    writeSession({ ...session, open: [...record.turns], active: record });
     setResumed(record);
     setHistoryOpen(false);
   };
@@ -266,69 +402,104 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
         );
       }
       if (part.kind === 'table') {
+        /* 79 (§6، ف8): الجدول بلا صندوق — سطر رأس type.caption بلون
+            text-secondary، ثم صفوف بحشوة space.8 عمودياً (نحو 40، لا
+            صف قابل للضغط 56)، والقيمة type.amount-row في النهاية،
+            وفاصل line-table بين الصفوف. حتى 7 صفوف (§6). */
         return (
           <div key={j} className="sim-ask-table">
-            <ObjectRow label={part.headers.join(' · ')} />
-            {part.rows.map((row, r) => (
-              <ObjectRow
-                key={r}
-                label={'text' in row[0]! ? row[0].text : ''}
-                value={row[1] ? ('amount' in row[1] ? amountNode(row[1].amount) : <span>{row[1].text}</span>) : undefined}
-              />
-            ))}
+            <p className="sim-ask-table-head">{part.headers.join(' · ')}</p>
+            <div className="sim-ask-table-rows">
+              {part.rows.slice(0, 7).map((row, r) => (
+                <div key={r} className="sim-ask-table-row">
+                  <span className="sim-ask-table-label">{'text' in row[0]! ? row[0].text : ''}</span>
+                  <span className="sim-ask-table-value">
+                    {row[1] ? ('amount' in row[1] ? amountNode(row[1].amount) : row[1].text) : undefined}
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
         );
       }
       if (part.kind === 'nav') {
+        /* 79 (§6، ف5): «اضغط لفتح الكائن» حُذفت — الصف نفسه يُفتح،
+            ولا كلمة تقنية في نص يراه المستخدم. */
         return (
           <AskNavResult
             key={j}
             label={part.label}
             onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${part.target}` })}
-          >
-            <span className="sim-form-help">اضغط لفتح الكائن</span>
-          </AskNavResult>
+          />
         );
       }
       if (part.kind === 'draft') {
+        /* 79 (§6، ف4/ف15): المسودة الشيء الوحيد في المحادثة الذي له
+            صندوق — شيء سيُحفظ لا كلام: صفوف مفتاح وقيمة (caption و
+            body): النوع، والبند، والمبلغ، والصندوق. أي قيمة مفقودة
+            «—» بجانب اسمها (ف4: لا «—» سائبة). أزرار primary sm
+            «احفظ» وsecondary sm «عدّل» — لا زر بعرض الشاشة (ف15). */
         return (
-          <div key={j}>
-            <ObjectRow
-              label={`${part.type === 'in' ? 'داخل' : 'خارج'} · ${part.note || '—'}`}
-              caption={part.party ?? '—'}
-              value={amountNode(part.amount)}
-            />
+          <div key={j} className="sim-ask-draft">
+            <div className="sim-ask-draft-row">
+              <span className="sim-ask-draft-key">النوع</span>
+              <span className="sim-ask-draft-val">{part.type === 'in' ? 'داخل' : 'خارج'}</span>
+            </div>
+            <div className="sim-ask-draft-row">
+              <span className="sim-ask-draft-key">البند</span>
+              <span className="sim-ask-draft-val">{part.note ?? '—'}</span>
+            </div>
+            <div className="sim-ask-draft-row">
+              <span className="sim-ask-draft-key">المبلغ</span>
+              <span className="sim-ask-draft-val">{amountNode(part.amount)}</span>
+            </div>
+            <div className="sim-ask-draft-row">
+              <span className="sim-ask-draft-key">الصندوق</span>
+              <span className="sim-ask-draft-val">{part.fund ?? '—'}</span>
+            </div>
             {part.fund === null ? (
-              <>
-                <p className="sim-form-help">الصندوق فارغ — اختر الصندوق ثم احفظ.</p>
-                <SegmentedControl
-                  leading={FUNDS.map((f) => ({ value: f.id, label: f.name }))}
-                  value={draftFund ?? ''}
-                  onChange={(v) => setDraftFund(v as FundId)}
-                  label="الصندوق"
-                />
-              </>
+              <div className="sim-ask-draft-row">
+                <span className="sim-ask-draft-key">اختر الصندوق</span>
+                <span className="sim-ask-draft-val">
+                  <SegmentedControl
+                    leading={FUNDS.map((f) => ({ value: f.id, label: f.name }))}
+                    value={draftFund ?? ''}
+                    onChange={(v) => setDraftFund(v as FundId)}
+                    label="الصندوق"
+                  />
+                </span>
+              </div>
             ) : null}
-            <SaveButton
-              label="احفظ المسودة"
-              disabled={part.fund === null && draftFund === undefined}
-              save={() => {
-                const fund =
-                  part.fund === null ? draftFund : (FUNDS.find((f) => f.name === part.fund)?.id ?? undefined);
-                if (part.fund === null && !fund) return;
-                dispatch({
-                  type: 'movement/save',
-                  input: {
-                    type: part.type,
-                    fund: fund as FundId | undefined,
-                    amount: part.amount,
-                    party: part.party,
-                    note: part.note,
-                  },
-                });
-              }}
-              closeSheetOnShown
-            />
+            <div className="sim-ask-draft-actions">
+              <Button
+                variant="primary"
+                size="sm"
+                disabled={part.fund === null && draftFund === undefined}
+                onPress={() => {
+                  const fund =
+                    part.fund === null ? draftFund : (FUNDS.find((f) => f.name === part.fund)?.id ?? undefined);
+                  if (part.fund === null && !fund) return;
+                  dispatch({
+                    type: 'movement/save',
+                    input: {
+                      type: part.type,
+                      fund: fund as FundId | undefined,
+                      amount: part.amount,
+                      party: part.party,
+                      note: part.note,
+                    },
+                  });
+                  /* ح40: الحفظ يغلق الشاشة (سلوك SaveButton السابق
+                     closeSheetOnShown) — اللمسة الأخيرة ثم الخروج. */
+                  onDismiss();
+                }}
+              >
+                احفظ
+              </Button>
+              <Button variant="secondary" size="sm" onPress={() => dispatch({ type: 'ui/openSheet', id: 'movementForm' })}>
+                عدّل
+              </Button>
+            </div>
           </div>
         );
       }
@@ -347,20 +518,46 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
         busy={thinking}
         onStop={thinking ? stopAnswer : undefined}
         onHistory={() => setHistoryOpen(true)}
+        /* القرار 75(ز1): المحادثة الفارغة — التحية في وسط المحادثة (الرمز
+           48 ثم السؤال بنمط title-section داخل المكتبة)، والاقتراحات
+           فوق مربع الكتابة في المنطقة العائمة، ومع أول رسالة يعود
+           الالتصاق بالأسفل. R4-42: المورد بلا مشروع — ترحيب بصيغة
+           سوقه لا «في {مشروع}». */
+        empty={turns.length === 0}
+        welcome={
+          turns.length === 0
+            ? role === 'supplier'
+              ? 'كيف أساعدك في سوقك اليوم؟'
+              : `كيف أساعدك في ${projectName} اليوم؟`
+            : undefined
+        }
+        suggestions={turns.length === 0 ? suggestionPool(role, asked).slice(0, 6) : undefined}
+        onSuggestion={onSuggestion}
         // ح26 — مسودة Ask تُحفظ داخل الشاشة فتمرر onClosed (يصل Sheet عبر
         // ما تنقله AskPanel في rest) لتفعيل الوصل المعلّق عند الخروج.
         onClosed={() => dispatch({ type: 'ui/land/activate' })}
       >
-        {/* K2.4 — المحادثة الفارغة: الترحيب ثم الاقتراحات بحسب الدور. */}
-        {turns.length === 0 ? (
-          <AskAnswer suggestions={suggestions} onSuggestion={onSuggestion}>
-            كيف أساعدك في {projectName} اليوم؟
-          </AskAnswer>
-        ) : null}
+        {/* K2.4 — اقتراحات ما بعد الجواب تبقى في مكانها المقرر: تحت آخر
+           جواب مكتمل (74هـ) عبر خيار AskAnswer لا هنا؛ اقتراحات الفراغ
+           انتقلت إلى المنطقة العائمة فوق مربع الكتابة (75ز1). */}
         {turns.map((turn, i) => {
           const last = i === turns.length - 1;
           const showSuggestions =
             last && !thinking && turn.result !== null && turn.result.status === 'answer' ? suggestions : undefined;
+          // القرار 74(هـ): صف الأفعال (خيار actions الرسمي في المكتبة)
+          // يركب آخر جواب مكتمل وحده — بعد اكتمال بثّه لا أثناءه، ولا
+          // شيء تحت الأجوبة القديمة ولا تحت الموقوف والرفض والمجهول.
+          const answer = !turn.stopped && turn.result?.status === 'answer' ? turn.result : null;
+          const showActions =
+            last && !thinking && answer
+              ? [
+                  {
+                    label: copiedTurn === i ? 'نُسخ' : 'انسخ',
+                    icon: <CopyIcon size={20} />,
+                    onPress: () => copyAnswer(i, answerTextOf(answer, hidden)),
+                  },
+                ]
+              : undefined;
           return (
             <div key={`${turn.question}-${i}`} className="sim-ask-turn">
               <AskUserMessage label={turn.question} />
@@ -373,13 +570,15 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
                 <AskLimit label={turn.result.text} />
               ) : turn.result?.status === 'unknown' ? (
                 <AskAnswer
-                  suggestions={turn.result.available.map((a) => a.question).slice(0, 3)}
+                  suggestions={turn.result.available
+                    .map((a) => SUGGESTION_ICONS[a.question] ? { text: a.question, icon: SUGGESTION_ICONS[a.question] } : a.question)
+                    .slice(0, 3)}
                   onSuggestion={onSuggestion}
                 >
                   {turn.result.text}
                 </AskAnswer>
               ) : turn.result?.status === 'answer' ? (
-                <AskAnswer suggestions={showSuggestions} onSuggestion={onSuggestion}>
+                <AskAnswer actions={showActions} suggestions={showSuggestions} onSuggestion={onSuggestion}>
                   {renderAnswerParts(turn.result)}
                 </AskAnswer>
               ) : null}

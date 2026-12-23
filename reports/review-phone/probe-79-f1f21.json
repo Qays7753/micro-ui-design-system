@@ -1,0 +1,1815 @@
+{
+  "verdict": "PASS",
+  "probe": "79-f1f21",
+  "rows": [
+    {
+      "engine": "chromium",
+      "font": 100,
+      "rootFont": "16px",
+      "measure": {
+        "scrollables": [
+          {
+            "cls": "mds-filter-chips",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-filter-chips",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-filter-chips",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-filter-chips",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-side-panel-panel",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-text-area-input mds-field-input",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-text-area-input mds-field-input",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-fund-chips",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-fund-chips",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-data-table-scroll",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-data-table-scroll",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-data-table-scroll",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-data-table-scroll",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-linked-scroll",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-guest-content",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-filter-chips",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-fund-card-list",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-fund-card-list",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-fund-card-list",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-fund-card-list",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-week-strip mds-week-strip--contained",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-week-strip mds-week-strip--contained",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-agenda-list-scroll",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-agenda-list-scroll",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-week-strip",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-agenda-list-scroll",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-gallery-strip",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-gallery-strip",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-text-area-input mds-field-input",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-gallery-strip",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation mds-ask-panel-conversation--empty",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-suggestions",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-week-strip mds-week-strip--manage mds-week-strip--contained",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-quick-actions-scroller",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "hidden"
+          },
+          {
+            "cls": "mds-quick-actions-scroller",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "hidden"
+          },
+          {
+            "cls": "mds-quick-actions-scroller",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "hidden"
+          }
+        ],
+        "f21": {
+          "decoration": "none",
+          "color": "rgb(11, 106, 117)"
+        },
+        "rootSbw": "auto"
+      }
+    },
+    {
+      "engine": "chromium",
+      "font": 200,
+      "rootFont": "32px",
+      "measure": {
+        "scrollables": [
+          {
+            "cls": "mds-filter-chips",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-filter-chips",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-filter-chips",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-filter-chips",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-side-panel-panel",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-text-area-input mds-field-input",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-text-area-input mds-field-input",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-fund-chips",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-fund-chips",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-data-table-scroll",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-data-table-scroll",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-data-table-scroll",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-data-table-scroll",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-linked-scroll",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-guest-content",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-filter-chips",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-fund-card-list",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-fund-card-list",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-fund-card-list",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-fund-card-list",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-week-strip mds-week-strip--contained",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-week-strip mds-week-strip--contained",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-agenda-list-scroll",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-agenda-list-scroll",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-week-strip",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-agenda-list-scroll",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-gallery-strip",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-gallery-strip",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-text-area-input mds-field-input",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-gallery-strip",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation mds-ask-panel-conversation--empty",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-suggestions",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-week-strip mds-week-strip--manage mds-week-strip--contained",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-quick-actions-scroller",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "hidden"
+          },
+          {
+            "cls": "mds-quick-actions-scroller",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "hidden"
+          },
+          {
+            "cls": "mds-quick-actions-scroller",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "hidden"
+          }
+        ],
+        "f21": {
+          "decoration": "none",
+          "color": "rgb(11, 106, 117)"
+        },
+        "rootSbw": "auto"
+      }
+    },
+    {
+      "engine": "webkit",
+      "font": 100,
+      "rootFont": "16px",
+      "measure": {
+        "scrollables": [
+          {
+            "cls": "mds-filter-chips",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-filter-chips",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-filter-chips",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-filter-chips",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-side-panel-panel",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-text-area-input mds-field-input",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-text-area-input mds-field-input",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-fund-chips",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-fund-chips",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-data-table-scroll",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-data-table-scroll",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-data-table-scroll",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-data-table-scroll",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-linked-scroll",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-guest-content",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-filter-chips",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-fund-card-list",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-fund-card-list",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-fund-card-list",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-fund-card-list",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-week-strip mds-week-strip--contained",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-week-strip mds-week-strip--contained",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-agenda-list-scroll",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-agenda-list-scroll",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-week-strip",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-agenda-list-scroll",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-gallery-strip",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-gallery-strip",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-text-area-input mds-field-input",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-gallery-strip",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation mds-ask-panel-conversation--empty",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-suggestions",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-week-strip mds-week-strip--manage mds-week-strip--contained",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-quick-actions-scroller",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "hidden"
+          },
+          {
+            "cls": "mds-quick-actions-scroller",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "hidden"
+          },
+          {
+            "cls": "mds-quick-actions-scroller",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "hidden"
+          }
+        ],
+        "f21": {
+          "decoration": "none",
+          "color": "rgb(11, 106, 117)"
+        },
+        "rootSbw": "auto"
+      }
+    },
+    {
+      "engine": "webkit",
+      "font": 200,
+      "rootFont": "32px",
+      "measure": {
+        "scrollables": [
+          {
+            "cls": "mds-filter-chips",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-filter-chips",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-filter-chips",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-filter-chips",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-side-panel-panel",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-text-area-input mds-field-input",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-text-area-input mds-field-input",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-fund-chips",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-fund-chips",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-data-table-scroll",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-data-table-scroll",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-data-table-scroll",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-data-table-scroll",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-linked-scroll",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-guest-content",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-filter-chips",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-fund-card-list",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-fund-card-list",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-fund-card-list",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-fund-card-list",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-week-strip mds-week-strip--contained",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-week-strip mds-week-strip--contained",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-agenda-list-scroll",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-agenda-list-scroll",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-week-strip",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-agenda-list-scroll",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-gallery-strip",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-gallery-strip",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-text-area-input mds-field-input",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-gallery-strip",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-sheet-body",
+            "sbw": "none",
+            "ox": "hidden",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation mds-ask-panel-conversation--empty",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-suggestions",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-conversation",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-ask-panel-field mds-text-field-input mds-type-body",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-week-strip mds-week-strip--manage mds-week-strip--contained",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "auto"
+          },
+          {
+            "cls": "mds-quick-actions-scroller",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "hidden"
+          },
+          {
+            "cls": "mds-quick-actions-scroller",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "hidden"
+          },
+          {
+            "cls": "mds-quick-actions-scroller",
+            "sbw": "none",
+            "ox": "auto",
+            "oy": "hidden"
+          }
+        ],
+        "f21": {
+          "decoration": "none",
+          "color": "rgb(11, 106, 117)"
+        },
+        "rootSbw": "auto"
+      }
+    }
+  ],
+  "bad": []
+}

@@ -79,6 +79,10 @@ export function TransferRow({
     'mds-object-row',
     isPressed ? 'mds-object-row--pressed' : '',
     disabled ? 'mds-object-row--disabled' : '',
+    /* القرار 75(أ): the mark lead rides its own class so the list
+       divider's lead (44 + gap) can follow it in CSS; the bare icon
+       lead is the default. */
+    mark !== undefined ? 'mds-transfer-row--with-mark' : '',
     className,
   ]
     .filter(Boolean)
@@ -103,6 +107,8 @@ export function TransferRow({
       disabled={disabled}
       aria-label={ariaLabel}
       data-ds-check="transfer-row"
+      /* القرار 75(أ): the list-row marker for the Surface list hairline. */
+      data-ds-row=""
       {...pressProps}
       {...rowMotionAttrs({ id, landed, presence })}
       onAnimationEnd={rowMotionAnimationEnd(onPresenceEnd)}

@@ -1,0 +1,142 @@
+{
+  "screen/chromium": {
+    "ok": true,
+    "detail": "شاشة الطلبات بالتقويم tile"
+  },
+  "strip/nov21-0/chromium": {
+    "ok": true,
+    "detail": "bar=56 tools=56 band=92"
+  },
+  "fold-completes/nov21-0/chromium": {
+    "ok": true,
+    "detail": "clip=176 scrollY=176 foldWeek=True"
+  },
+  "page-length/nov21-0/chromium": {
+    "ok": true,
+    "detail": "قبل=940 بعد=940"
+  },
+  "week-hits/nov21-0/chromium": {
+    "ok": true,
+    "detail": "العنوان→sim-ordcal-hd__count الصف→—"
+  },
+  "mid-hits/nov21-0/chromium": {
+    "ok": true,
+    "detail": "c=75/D=176 "
+  },
+  "strip/nov26-1/chromium": {
+    "ok": true,
+    "detail": "bar=56 tools=56 band=92"
+  },
+  "fold-completes/nov26-1/chromium": {
+    "ok": true,
+    "detail": "clip=176 scrollY=176 foldWeek=True"
+  },
+  "page-length/nov26-1/chromium": {
+    "ok": true,
+    "detail": "قبل=940 بعد=940"
+  },
+  "week-hits/nov26-1/chromium": {
+    "ok": true,
+    "detail": "العنوان→sim-ordcal-hd__count الصف→mds-order-row-caption-part"
+  },
+  "mid-hits/nov26-1/chromium": {
+    "ok": true,
+    "detail": "c=75/D=176 "
+  },
+  "first-order-tap/nov26-1/chromium": {
+    "ok": true,
+    "detail": "المطلوب طلب 1186: فتحت صفحته"
+  },
+  "strip/nov27-2/chromium": {
+    "ok": true,
+    "detail": "bar=56 tools=56 band=92"
+  },
+  "fold-completes/nov27-2/chromium": {
+    "ok": true,
+    "detail": "clip=176 scrollY=176 foldWeek=True"
+  },
+  "page-length/nov27-2/chromium": {
+    "ok": true,
+    "detail": "قبل=940 بعد=940"
+  },
+  "week-hits/nov27-2/chromium": {
+    "ok": true,
+    "detail": "العنوان→sim-ordcal-hd الصف→mds-order-row-text"
+  },
+  "mid-hits/nov27-2/chromium": {
+    "ok": true,
+    "detail": "c=75/D=176 "
+  },
+  "first-order-tap/nov27-2/chromium": {
+    "ok": true,
+    "detail": "المطلوب طلب 1210: فتحت صفحته"
+  },
+  "strip/feb10-0/chromium": {
+    "ok": true,
+    "detail": "bar=56 tools=56 band=92"
+  },
+  "fold-completes/feb10-0/chromium": {
+    "ok": true,
+    "detail": "clip=132 scrollY=132 foldWeek=True"
+  },
+  "page-length/feb10-0/chromium": {
+    "ok": true,
+    "detail": "قبل=896 بعد=896"
+  },
+  "week-hits/feb10-0/chromium": {
+    "ok": true,
+    "detail": "العنوان→sim-ordcal-hd__count الصف→—"
+  },
+  "mid-hits/feb10-0/chromium": {
+    "ok": true,
+    "detail": "c=55/D=132 "
+  },
+  "twenty-added/chromium": {
+    "ok": true,
+    "detail": "صفوف اليوم=20"
+  },
+  "strip/feb10-20/chromium": {
+    "ok": true,
+    "detail": "bar=56 tools=56 band=92"
+  },
+  "fold-completes/feb10-20/chromium": {
+    "ok": true,
+    "detail": "clip=132 scrollY=132 foldWeek=True"
+  },
+  "page-length/feb10-20/chromium": {
+    "ok": true,
+    "detail": "قبل=2187 بعد=2187"
+  },
+  "week-hits/feb10-20/chromium": {
+    "ok": true,
+    "detail": "العنوان→sim-ordcal-hd__count الصف→mds-order-row-text"
+  },
+  "mid-hits/feb10-20/chromium": {
+    "ok": true,
+    "detail": "c=55/D=132 "
+  },
+  "first-order-tap/feb10-20/chromium": {
+    "ok": true,
+    "detail": "المطلوب طلب 1211: فتحت صفحته"
+  },
+  "strip/jan15-0/chromium": {
+    "ok": true,
+    "detail": "bar=56 tools=56 band=92"
+  },
+  "fold-completes/jan15-0/chromium": {
+    "ok": true,
+    "detail": "clip=220 scrollY=220 foldWeek=True"
+  },
+  "page-length/jan15-0/chromium": {
+    "ok": true,
+    "detail": "قبل=984 بعد=984"
+  },
+  "week-hits/jan15-0/chromium": {
+    "ok": true,
+    "detail": "العنوان→sim-ordcal-hd__count الصف→—"
+  },
+  "mid-hits/jan15-0/chromium": {
+    "ok": true,
+    "detail": "c=105/D=220 "
+  }
+}

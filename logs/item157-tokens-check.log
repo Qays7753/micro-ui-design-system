@@ -1,0 +1,9 @@
+
+> @micro/ds@0.1.0 tokens:check
+> node tools/generate-tokens.mjs --check
+
+[tokens:check] OK: /home/z/my-project/ds/src/tokens/tokens.css
+[tokens:check] OK: /home/z/my-project/ds/src/tokens/tailwind-theme.css
+[tokens:check] OK: /home/z/my-project/ds/src/tokens/tokens.ts
+[tokens:check] OK: /home/z/my-project/ds/src/motion/tokens.ts
+[tokens:check] OK: /home/z/my-project/ds/sim/src/motion/tokens.ts

@@ -392,6 +392,15 @@ export interface IdentityOverrides {
 }
 
 /** The store. */
+/** لقطة أعمدة «راجع فلوسك» قبل الجواب (ق3 «تراجع»): الحالة غير قابلة
+ *  للتغيير فالمراجع إلى المصفوفات القديمة لقطة ثابتة — استرجاعها يعكس
+ *  العملية ويعيد الرصيد وعدد العمليات كما كانا. */
+export interface ReviewSnapshot {
+  orders: readonly Order[];
+  debts: readonly Debt[];
+  movements: readonly Movement[];
+}
+
 export interface SimState {
   /** The data version this snapshot was written by (storage migration gate). */
   version: number;

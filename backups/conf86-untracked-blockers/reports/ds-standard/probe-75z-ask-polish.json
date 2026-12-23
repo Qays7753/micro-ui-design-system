@@ -1,0 +1,394 @@
+{
+  "target": "ds-lab standalone / القرار 75 (ح+ز) جولة اسأل",
+  "engines": {
+    "chromium": {
+      "font-100%": {
+        "pass": true,
+        "problems": [],
+        "raw": {
+          "empty": {
+            "welcomeCenterX": 180,
+            "convCenterX": 180,
+            "welcomeCenterY": 74414.1,
+            "readingCenterY": 74414.1,
+            "topGap": 29,
+            "bottomGap": 29,
+            "overflows": false,
+            "markSize": "48",
+            "titleFont": "22px",
+            "chipFont": "13px",
+            "noAnswerNode": true
+          },
+          "chips": {
+            "count": 4,
+            "rowBottom": 74649.1,
+            "boxTop": 74649.1,
+            "rowAboveBox": true,
+            "insideWritingZone": true,
+            "insideConversation": false
+          },
+          "screenFloor": "rgb(255, 255, 255)",
+          "contextChip": {
+            "bg": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "padInline": "0px",
+            "font": "13px",
+            "color": "rgb(91, 102, 108)",
+            "borderW": "0px"
+          },
+          "questionWell": {
+            "bg": "rgb(232, 236, 239)",
+            "borderW": "0px"
+          },
+          "answerWidth": 288,
+          "questionWidth": 248,
+          "float": {
+            "writingPosition": "absolute",
+            "writingTop": 75171.1,
+            "panelBottom": 75269.1,
+            "boxShadow": "rgba(16, 23, 25, 0.12) 0px 12px 32px 0px",
+            "convPaddingBlockEnd": "114px",
+            "writingHeight": 98
+          },
+          "resting": {
+            "lastBottom": 75155.1,
+            "fadeTop": 75155.1
+          },
+          "fade": {
+            "height": 16,
+            "bottom": 75171.1,
+            "writingTop": 75171.1
+          },
+          "passUnder": {
+            "convBottom": 75269.1,
+            "writingTop": 75171.1,
+            "passes": true
+          }
+        }
+      },
+      "font-200%": {
+        "pass": true,
+        "problems": [],
+        "raw": {
+          "empty": {
+            "welcomeCenterX": 180,
+            "convCenterX": 180,
+            "welcomeCenterY": 115873.3,
+            "readingCenterY": 115726.3,
+            "topGap": 0,
+            "bottomGap": -294,
+            "overflows": true,
+            "markSize": "48",
+            "titleFont": "44px",
+            "chipFont": "26px",
+            "noAnswerNode": true
+          },
+          "chips": {
+            "count": 4,
+            "rowBottom": 116017.3,
+            "boxTop": 116017.3,
+            "rowAboveBox": true,
+            "insideWritingZone": true,
+            "insideConversation": false
+          },
+          "screenFloor": "rgb(255, 255, 255)",
+          "contextChip": {
+            "bg": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "padInline": "0px",
+            "font": "26px",
+            "color": "rgb(91, 102, 108)",
+            "borderW": "0px"
+          },
+          "questionWell": {
+            "bg": "rgb(232, 236, 239)",
+            "borderW": "0px"
+          },
+          "answerWidth": 288,
+          "questionWidth": 248,
+          "float": {
+            "writingPosition": "absolute",
+            "writingTop": 116659.3,
+            "panelBottom": 116757.3,
+            "boxShadow": "rgba(16, 23, 25, 0.12) 0px 12px 32px 0px",
+            "convPaddingBlockEnd": "114px",
+            "writingHeight": 98
+          },
+          "resting": {
+            "lastBottom": 116643.3,
+            "fadeTop": 116643.3
+          },
+          "fade": {
+            "height": 16,
+            "bottom": 116659.3,
+            "writingTop": 116659.3
+          },
+          "passUnder": {
+            "convBottom": 116757.3,
+            "writingTop": 116659.3,
+            "passes": true
+          }
+        }
+      },
+      "tablet-744": {
+        "pass": true,
+        "problems": [],
+        "raw": {
+          "empty": {
+            "welcomeCenterX": 372,
+            "convCenterX": 372,
+            "welcomeCenterY": 78880.1,
+            "readingCenterY": 78880.1,
+            "topGap": 29,
+            "bottomGap": 29,
+            "overflows": false,
+            "markSize": "48",
+            "titleFont": "22px",
+            "chipFont": "13px",
+            "noAnswerNode": true
+          },
+          "chips": {
+            "count": 4,
+            "rowBottom": 79115.1,
+            "boxTop": 79115.1,
+            "rowAboveBox": true,
+            "insideWritingZone": true,
+            "insideConversation": false
+          },
+          "screenFloor": "rgb(255, 255, 255)",
+          "contextChip": {
+            "bg": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "padInline": "0px",
+            "font": "13px",
+            "color": "rgb(91, 102, 108)",
+            "borderW": "0px"
+          },
+          "questionWell": {
+            "bg": "rgb(232, 236, 239)",
+            "borderW": "0px"
+          },
+          "answerWidth": 328,
+          "questionWidth": 328,
+          "float": {
+            "writingPosition": "absolute",
+            "writingTop": 79617.1,
+            "panelBottom": 79715.1,
+            "boxShadow": "rgba(16, 23, 25, 0.12) 0px 12px 32px 0px",
+            "convPaddingBlockEnd": "114px",
+            "writingHeight": 98
+          },
+          "resting": {
+            "lastBottom": 79601.1,
+            "fadeTop": 79601.1
+          },
+          "fade": {
+            "height": 16,
+            "bottom": 79617.1,
+            "writingTop": 79617.1
+          },
+          "passUnder": {
+            "convBottom": 79715.1,
+            "writingTop": 79617.1,
+            "passes": true
+          }
+        }
+      }
+    },
+    "webkit": {
+      "font-100%": {
+        "pass": true,
+        "problems": [],
+        "raw": {
+          "empty": {
+            "welcomeCenterX": 180,
+            "convCenterX": 180,
+            "welcomeCenterY": 74350.6,
+            "readingCenterY": 74350.6,
+            "topGap": 29,
+            "bottomGap": 29,
+            "overflows": false,
+            "markSize": "48",
+            "titleFont": "22px",
+            "chipFont": "13px",
+            "noAnswerNode": true
+          },
+          "chips": {
+            "count": 4,
+            "rowBottom": 74585.6,
+            "boxTop": 74585.6,
+            "rowAboveBox": true,
+            "insideWritingZone": true,
+            "insideConversation": false
+          },
+          "screenFloor": "rgb(255, 255, 255)",
+          "contextChip": {
+            "bg": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "padInline": "0px",
+            "font": "13px",
+            "color": "rgb(91, 102, 108)",
+            "borderW": "0px"
+          },
+          "questionWell": {
+            "bg": "rgb(232, 236, 239)",
+            "borderW": "0px"
+          },
+          "answerWidth": 288,
+          "questionWidth": 248,
+          "float": {
+            "writingPosition": "absolute",
+            "writingTop": 75107.6,
+            "panelBottom": 75205.6,
+            "boxShadow": "rgba(16, 23, 25, 0.12) 0px 12px 32px 0px",
+            "convPaddingBlockEnd": "114px",
+            "writingHeight": 98
+          },
+          "resting": {
+            "lastBottom": 75091.6,
+            "fadeTop": 75091.6
+          },
+          "fade": {
+            "height": 16,
+            "bottom": 75107.6,
+            "writingTop": 75107.6
+          },
+          "passUnder": {
+            "convBottom": 75205.6,
+            "writingTop": 75107.6,
+            "passes": true
+          }
+        }
+      },
+      "font-200%": {
+        "pass": true,
+        "problems": [],
+        "raw": {
+          "empty": {
+            "welcomeCenterX": 180,
+            "convCenterX": 180,
+            "welcomeCenterY": 115587.8,
+            "readingCenterY": 115440.8,
+            "topGap": 0,
+            "bottomGap": -294,
+            "overflows": true,
+            "markSize": "48",
+            "titleFont": "44px",
+            "chipFont": "26px",
+            "noAnswerNode": true
+          },
+          "chips": {
+            "count": 4,
+            "rowBottom": 115731.8,
+            "boxTop": 115731.8,
+            "rowAboveBox": true,
+            "insideWritingZone": true,
+            "insideConversation": false
+          },
+          "screenFloor": "rgb(255, 255, 255)",
+          "contextChip": {
+            "bg": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "padInline": "0px",
+            "font": "26px",
+            "color": "rgb(91, 102, 108)",
+            "borderW": "0px"
+          },
+          "questionWell": {
+            "bg": "rgb(232, 236, 239)",
+            "borderW": "0px"
+          },
+          "answerWidth": 288,
+          "questionWidth": 248,
+          "float": {
+            "writingPosition": "absolute",
+            "writingTop": 116373.8,
+            "panelBottom": 116471.8,
+            "boxShadow": "rgba(16, 23, 25, 0.12) 0px 12px 32px 0px",
+            "convPaddingBlockEnd": "114px",
+            "writingHeight": 98
+          },
+          "resting": {
+            "lastBottom": 116357.8,
+            "fadeTop": 116357.8
+          },
+          "fade": {
+            "height": 16,
+            "bottom": 116373.8,
+            "writingTop": 116373.8
+          },
+          "passUnder": {
+            "convBottom": 116471.8,
+            "writingTop": 116373.8,
+            "passes": true
+          }
+        }
+      },
+      "tablet-744": {
+        "pass": true,
+        "problems": [],
+        "raw": {
+          "empty": {
+            "welcomeCenterX": 372,
+            "convCenterX": 372,
+            "welcomeCenterY": 78876.1,
+            "readingCenterY": 78876.1,
+            "topGap": 29,
+            "bottomGap": 29,
+            "overflows": false,
+            "markSize": "48",
+            "titleFont": "22px",
+            "chipFont": "13px",
+            "noAnswerNode": true
+          },
+          "chips": {
+            "count": 4,
+            "rowBottom": 79111.1,
+            "boxTop": 79111.1,
+            "rowAboveBox": true,
+            "insideWritingZone": true,
+            "insideConversation": false
+          },
+          "screenFloor": "rgb(255, 255, 255)",
+          "contextChip": {
+            "bg": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "padInline": "0px",
+            "font": "13px",
+            "color": "rgb(91, 102, 108)",
+            "borderW": "0px"
+          },
+          "questionWell": {
+            "bg": "rgb(232, 236, 239)",
+            "borderW": "0px"
+          },
+          "answerWidth": 328,
+          "questionWidth": 328,
+          "float": {
+            "writingPosition": "absolute",
+            "writingTop": 79613.1,
+            "panelBottom": 79711.1,
+            "boxShadow": "rgba(16, 23, 25, 0.12) 0px 12px 32px 0px",
+            "convPaddingBlockEnd": "114px",
+            "writingHeight": 98
+          },
+          "resting": {
+            "lastBottom": 79597.1,
+            "fadeTop": 79597.1
+          },
+          "fade": {
+            "height": 16,
+            "bottom": 79613.1,
+            "writingTop": 79613.1
+          },
+          "passUnder": {
+            "convBottom": 79711.1,
+            "writingTop": 79613.1,
+            "passes": true
+          }
+        }
+      }
+    }
+  },
+  "pass": true
+}

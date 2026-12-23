@@ -80,3 +80,18 @@ export function isoToDisplay(iso: string): string {
   const [y, m, d] = iso.split('-');
   return `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y}`;
 }
+
+/**
+ * القرار 75(د): اسم اليوم العربي الكامل لرأس قسم اليوم في «الطلبات» حين
+ * يُختار يوماً غير اليوم («الخميس 24/12 · طلبان») — خريطة ثابتة بلا Intl
+ * (المحاكي يبقى حتمياً في كل بيئة). أسماء الأيام خارج رؤوس الأعمدة كانت
+ * محصورة بالقرار 36، وقرار 75(د) نفسه فتح هذا الرأس وحده.
+ */
+const WEEKDAYS_AR = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'] as const;
+
+export function weekdayAr(iso: string | null | undefined): string {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  return WEEKDAYS_AR[d.getDay()] ?? '';
+}

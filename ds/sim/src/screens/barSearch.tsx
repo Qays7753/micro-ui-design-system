@@ -19,12 +19,13 @@
  *   هي الحكم. والزائر استثناء القرار 40: بحثه SearchField في المحتوى
  *   تحت GuestShell (يبقى في MarketBody)، لا مربع له أصلاً.
  */
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { Button, ObjectRow } from '@micro/ds';
 import { useSim, useSimDispatch } from '../state/store';
 import type { SimAction, SimState } from '../state/types';
 import type { Screen } from '../state/types';
 import { bookingNumber } from '../data/bookings';
+import { HOME_CATEGORY_ORDER, MARKET_CATEGORIES, marketCategoryById } from '../data/marketCategories';
 import type { ReviewItem } from '../data/types';
 import { PROJECTS, REEF, FUNDS } from '../data/workspace';
 import { codNetOf, liveDriver, projectNameOf } from '../delivery/parts';
@@ -365,18 +366,24 @@ function driverLogItems(state: SimState): BarSearchItem[] {
  *  مصادرها هناك): (الدور، الشاشة) → العناصر. الشاشة الغائبة لا بحث في
  *  شريطها (K1.3). ملاحظة السوق: للمالك وحده (عمود المورد في 21.1 لا
  *  يذكر السوق)، والزائر استثناء القرار 40 أصلاً. */
-function myListingsItems(state: SimState): BarSearchItem[] {
+/** §5 (MICRO-POLISH-R2-1.0): مربع البحث في إعلاناتي يظهر عند أكثر من
+ * 30 إعلاناً فقط — «12 إعلاناً لا تحتاج فلتراً تحتاج ترتيباً»؛ المجموعات
+ * تكفي حتى 30. الحد في الرمز المصدري للرسم والمسبر. */
+export const MY_LISTINGS_SEARCH_MIN = 31;
+
+function myListingsItems(state: SimState): BarSearchItem[] | null {
   // إعلاناتي (21.1 عمود المورد): العنوان أو رقم الإعلان — إعلاناته
   // وحده. S-سوق: مصدرها إعلانات السوق الحية للمورد (aseel).
-  return state.market.listings
-    .filter((l) => l.supplierId === 'aseel')
-    .map((l) => ({
-      key: `mylisting:${l.id}`,
-      text: listingSearchText(l),
-      label: l.title,
-      caption: l.id,
-      open: { type: 'market/openListing', id: l.id } as SimAction,
-    }));
+  // §5: المربع فقط فوق حد الثلاثين — وإلا لا بحث في الشريط.
+  const mine = state.market.listings.filter((l) => l.supplierId === 'aseel');
+  if (mine.length < MY_LISTINGS_SEARCH_MIN) return null;
+  return mine.map((l) => ({
+    key: `mylisting:${l.id}`,
+    text: listingSearchText(l),
+    label: l.title,
+    caption: l.id,
+    open: { type: 'market/openListing', id: l.id } as SimAction,
+  }));
 }
 
 /* ── المراجع والإدارة (21.1): المراجعة والبلاغات والسائقون والتوصيل ── */
@@ -486,9 +493,12 @@ export function deliveryAdminItems(state: SimState): BarSearchItem[] {
   return out;
 }
 
-export function baseBarSearchItems(state: SimState, todayItems: BarSearchItem[]): BarSearchItem[] | null {
+/** الجزء 1 (خيال الصفحة السابقة): الشاشة تُمرَّر بارامتراً (بمفتاح
+ *  التثبيت من طبقة الخروج في parts) لا تُقرأ من المخزن — فلا يتبدّل
+ *  سجلّ بحث الصفحة المغادَرة إلى سجلّ الجديدة أثناء خروجها. */
+export function baseBarSearchItems(state: SimState, todayItems: BarSearchItem[], screen: string): BarSearchItem[] | null {
   if (state.role === 'owner') {
-    switch (state.ui.screen) {
+    switch (screen) {
       case 'today':
         return todayItems;
       case 'finance':
@@ -508,11 +518,11 @@ export function baseBarSearchItems(state: SimState, todayItems: BarSearchItem[])
     }
   }
   if (state.role === 'supplier') {
-    return state.ui.screen === 'myListings' ? myListingsItems(state) : null;
+    return screen === 'myListings' ? myListingsItems(state) : null;
   }
   if (state.role === 'driver') {
     // 21.1 عمود السائق: «الطلبات» و«عملي» و«سجلّي» — «ملفي» بلا بحث.
-    switch (state.ui.screen) {
+    switch (screen) {
       case 'driverOrders':
         return driverOrdersItems(state);
       case 'myJobs':
@@ -525,7 +535,7 @@ export function baseBarSearchItems(state: SimState, todayItems: BarSearchItem[])
   }
   if (state.role === 'reviewer') {
     // 21.1 عمود المراجع: «المراجعة» و«البلاغات» و«السائقون» و«التوصيل».
-    switch (state.ui.screen) {
+    switch (screen) {
       case 'review':
         return reviewQueueItems(state);
       case 'reports':
@@ -569,33 +579,84 @@ export interface BarSearchProps {
   onClearApplied: () => void;
 }
 
-/** الخطاف المشترك: يقرأ الشاشة الحالية من المخزن ويربط البحث كله.
+/** الخطاف المشترك: يقرأ الشاشة الحالية ويربط البحث كله.
  *  `getItems` من parts (سجلّ البحث الكامل — عناصر «مشروعي الآن» مصادرها
- *  هناك فلا استيراد دائري). */
-export function useBarSearch(getItems: (state: SimState) => BarSearchItem[] | null): BarSearchProps | null {
+ *  هناك فلا استيراد دائري). الجزء 1: `screenOverride` يمرَّر من
+ *  ContextBarShell بمفتاح التثبيت — طبقة الخروج تعيد رسم الصفحة
+ *  المغادَرة فيظل بحث شريطها سجلّها هي لا سجلّ الشاشة الجديدة. */
+export function useBarSearch(
+  getItems: (state: SimState, screen: string) => BarSearchItem[] | null,
+  screenOverride?: string,
+): BarSearchProps | null {
   const state = useSim();
   const dispatch = useSimDispatch();
-  const screen = state.ui.screen;
-  const items = useMemo(() => getItems(state), [state, getItems]);
+  const screen = (screenOverride ?? state.ui.screen) as Screen;
+  const items = useMemo(() => getItems(state, screen), [state, getItems, screen]);
   const [draft, setDraft] = useState('');
   const [recents, setRecents] = useState<string[]>(() => loadRecentSearches(screen));
 
-  // مغادرة الشاشة: قائمة جديدة (لكل شاشة سجلّها) ومسح المسودة.
-  useEffect(() => {
+  // مغادرة الشاشة: قائمة جديدة (لكل شاشة سجلّها) ومسح المسودة — بالنمط
+  // الرسمي «إعداد الحالة أثناء الرسم عند تغيّر المدخل» (react.dev:
+  // You Might Not Need an Effect) لا بأثر داخل useEffect: مقارنة الشاشة
+  // السابقة ثم الضبط في الرسم نفسه — بلا أثر جانبي غير مسموح وبلا
+  // إعادة رسم متسلسلة (React يتخلص من الرسم الحالي ويعيد فوراً).
+  const [prevScreen, setPrevScreen] = useState(screen);
+  if (prevScreen !== screen) {
+    setPrevScreen(screen);
     setDraft('');
     setRecents(loadRecentSearches(screen));
-  }, [screen]);
+  }
+
+  // الجزء 1أ (تدقيق R2): المطابقة بخطاف مذكّر — كانت تُحسب في كل رسم
+  // (matches.filter حي)، فكل رسم للمضيف (المخزن المشترك يرسم
+  // ContextBarShell مع كل تغيير حالة في الشاشة) يعيد الترشيح كاملاً.
+  // الخطاف هنا قبل أي return كي يبقى ترتيب الخطافات ثابتًا بين
+  // الشاشات (ببحثها وبلا بحثها) — React تشترط ذلك.
+  const q = useMemo(() => draft.trim(), [draft]);
+  const matches = useMemo(
+    () => (items && q ? items.filter((it) => it.text.includes(q)) : []),
+    [q, items],
+  );
 
   if (items === null) return null;
 
-  const q = draft.trim();
-  const matches = q ? items.filter((it) => it.text.includes(q)) : [];
   const commit = (text: string) => {
     const clean = text.trim();
     if (!clean) return;
     dispatch({ type: 'ui/searchApply', query: clean });
     setRecents(pushRecentSearch(screen, clean));
   };
+
+  /* 79ج (MICRO-POLISH-R2 §7 «مركّز وفارغ» و«لا نتائج»): في السوق
+     وحده، «الأقسام» شريط اختصارات أفقي من روابط الأقسام (القسم 3
+     نمط «رابط اختصار»: رقاقة surface بحد surface-edge، بلا سهم —
+     تفتح نتائج القسم المفلترة، ولا تحمل حالة). بلا عمليات أخيرة
+     يبدأ الشريط أول الشاشة (لا يظهر عنوان «الأقسام» في الحقل
+     الفارغ — الرقائق نفسها هي القسم). */
+  const categoriesStrip: ReactNode =
+    screen === 'market' ? (
+      <div className="sim-barsearch-cats" aria-label="الأقسام">
+        {[...HOME_CATEGORY_ORDER, ...MARKET_CATEGORIES.filter((c) => !HOME_CATEGORY_ORDER.includes(c.id)).map((c) => c.id)]
+          .slice(0, 12)
+          .map((id: string) => {
+            const cat = marketCategoryById(id);
+            if (!cat) return null;
+            return (
+              <button
+                key={id}
+                type="button"
+                className="sim-barsearch-cat"
+                onClick={() => {
+                  dispatch({ type: 'ui/searchClear' });
+                  dispatch({ type: 'ui/navigate', screen: 'marketAllCats', kind: 'forward' });
+                }}
+              >
+                {cat.short}
+              </button>
+            );
+          })}
+      </div>
+    ) : null;
 
   const results: ReactNode = q ? (
     matches.length ? (
@@ -626,20 +687,40 @@ export function useBarSearch(getItems: (state: SimState) => BarSearchItem[] | nu
           </Button>
         ) : null}
       </div>
-    ) : null
+) : (
+      /* §7 «لا نتائج»: يبقى شريط «الأقسام» تحت النص الفارغ حتى لا
+         تكون الشاشة نهاية طريق (السوق وحده). */
+      categoriesStrip
+    )
   ) : recents.length ? (
-    // «امسح الكل» (قرار المالك 62) — تحت القائمة حتى يبني المكوّن رأسها.
-    <Button variant="text" size="sm" onPress={() => setRecents(clearRecentSearches(screen))}>
-      امسح الكل
-    </Button>
-  ) : null;
+    <>
+      {/* «امسح الكل» (قرار المالك 62) — تحت قائمة العمليات الأخيرة */}
+      <Button variant="text" size="sm" onPress={() => setRecents(clearRecentSearches(screen))}>
+        امسح الكل
+      </Button>
+      {categoriesStrip}
+    </>
+  ) : (
+    /* §7 «بلا عمليات أخيرة»: تبدأ الشاشة بـ«الأقسام» — الشريط
+       وحده (بلا عنوان إضافي؛ ف18: لا سطر إرشادي). */
+    categoriesStrip
+  );
 
   return {
     search: {
-      onOpen: () => setDraft(state.ui.search),
+      onOpen: () => {
+        setDraft(state.ui.search);
+        // قرار 21 (سوق v1 — الجزء 5): البحث الموسّع صفحة فوق الشاشة
+        // (K1.3) فشريط التبويبات يخفي ما دام مفتوحاً.
+        dispatch({ type: 'ui/searchOpen' });
+      },
       onQueryChange: (next) => setDraft(next),
       onSubmit: commit,
-      onCancel: () => setDraft(''),
+      onCancel: () => {
+        setDraft('');
+        // طيّ المربع (إلغاء/Escape): الشريط يعود.
+        dispatch({ type: 'ui/searchClose' });
+      },
     },
     query: state.ui.search,
     results,

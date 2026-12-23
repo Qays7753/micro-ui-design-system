@@ -217,6 +217,10 @@ export function reducer(state: SimState, action: SimAction): SimState {
       // بلا سعر لا تسليم مباشراً (يُطلب السعر أولاً — الواجهة ترسل إلى
       // صفحة الطلب ليكمل هناك، فلا يسجَّل جواب بلا عملية).
       if (action.value === 'delivered' && order.price === null) return state;
+      // وإلغاء طلب عليه دفعة يحتاج قرار الرد (P-73) — لا يُكتب جواب
+      // 'cancelled' قبل أن تتم العملية (ق5): الواجهة ترسل إلى صفحة
+      // الطلب والمالك يكمل الإلغاء هناك.
+      if (action.value === 'cancelled' && orderPaid(order, state.movements) > 0) return state;
       let next = state;
       if (action.value === 'delivered') {
         next = reducer(state, { type: 'order/deliver', id: action.id });
@@ -241,6 +245,9 @@ export function reducer(state: SimState, action: SimAction): SimState {
         return { ...state, reviews: { ...state.reviews, debts: { ...state.reviews.debts, [action.id]: 'stillOpen' } } };
       }
       // «حُصِّل أو سُدِّد»: كامل المتبقي فوراً (ux 3.9) على النقد — محرك
+      // «حُصِّل أو سُدِّد» (ق4 — P-13/P-14 و§7.2): كامل المتبقي فوراً على
+      // الصندوق الوحيد، وبصندوقين فأكثر تختار الواجهة الصندوق في ورقة
+      // P-14 وتمرره هنا (المبلغ كامل المتبقي غير قابل للتعديل) — محرك
       // collectPay القائم بقفل الخط (Q6/Q7).
       return reducer(
         { ...state, reviews: { ...state.reviews, debts: { ...state.reviews.debts, [action.id]: 'settled' } } },
@@ -252,12 +259,37 @@ export function reducer(state: SimState, action: SimAction): SimState {
             prior: false,
             amount: debt.remaining,
             fund: 'cash',
+            fund: action.fund ?? 'cash',
             date: SIM_TODAY,
             note: debt.side === 'forYou' ? 'تحصيل' : 'سداد',
             lockedDebtId: debt.id,
           },
         },
       );
+    }
+    case 'review/undo': {
+      // ق3 — «تراجع» (نمط Toast القرار 34): يعكس العملية ويعيد البطاقة
+      // بلا جواب معاً، والرصيد وعدد العمليات كما كانا — لقطة الأعمدة
+      // الثلاثة قبل الجواب تُستعاد كما هي، وإضاءة الوصل إن بقيت معلقة
+      // على حركة رُدّت تُطفأ معها.
+      const { orders: ordersAnswers, debts: debtsAnswers, ...reviewsRest } = state.reviews;
+      const clearAnswer = (map: Record<string, unknown>, id: string) => {
+        const copy: Record<string, unknown> = { ...map };
+        delete copy[id];
+        return copy;
+      };
+      return {
+        ...state,
+        orders: action.snapshot.orders as typeof state.orders,
+        debts: action.snapshot.debts as typeof state.debts,
+        movements: action.snapshot.movements as typeof state.movements,
+        reviews: {
+          ...reviewsRest,
+          orders: (action.kind === 'order' ? clearAnswer(ordersAnswers, action.id) : ordersAnswers) as typeof ordersAnswers,
+          debts: (action.kind === 'debt' ? clearAnswer(debtsAnswers, action.id) : debtsAnswers) as typeof debtsAnswers,
+        },
+        ui: { ...state.ui, landPending: null, land: null },
+      };
     }
     case 'review/setSimAbsence':
       // مفتاح لوحة المحاكاة: يشغّل حالة الانقطاع ليجربها المالك.
@@ -315,6 +347,9 @@ export function reducer(state: SimState, action: SimAction): SimState {
       // الجزء 3 (§3.4): «آخر مراجعة» يُسجَّل عند «إنهاء» وحده — لا عند
       // خروج «لاحقاً» من منتصف الجولة. والنظافة (§8): بلا فرق غير مفسَّر
       // وبلا أسئلة فرق مفتوحة.
+      // وبلا أسئلة فرق مفتوحة. ومراجعة جديدة تبدأ نظيفة (ق2): أجوبة
+      // الطلبات والديون تُمسح بعد الإنهاء — ما بقي مفتوحاً يعود بلا
+      // جواب في الجلسة التالية.
       const finished = state.ui.recon?.step === 53;
       const clean = finished && (state.ui.recon?.resultLines ?? []).length === 0 && (state.ui.recon?.questionsAsked ?? 0) === 0;
       return {
@@ -326,6 +361,8 @@ export function reducer(state: SimState, action: SimAction): SimState {
                 lastDone: SIM_TODAY,
                 lastClean: clean,
                 lastResult: [...(state.ui.recon?.resultLines ?? [])],
+                orders: {},
+                debts: {},
               },
             }
           : {}),
@@ -676,6 +713,7 @@ export function reducer(state: SimState, action: SimAction): SimState {
         date: SIM_TODAY,
       });
       let next = applyOpEffect(state, fx, debtParty);
+      let next = applyOpEffect(state, fx, order.customer);
       if (fx.newDebt) {
         // ربط خط المتبق بالطلب (يقرأه المرتجع وورقة الطلب).
         const id = next.debts[next.debts.length - 1]!.id;
