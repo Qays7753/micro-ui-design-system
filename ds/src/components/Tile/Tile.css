@@ -248,12 +248,10 @@
   color: var(--mds-color-status-problem-fg);
 }
 
-/* القرار 79 (MICRO-POLISH-R2 §1 — «فلوسك»): the number's DECIMALS ride
-   text-secondary in the four squares — the same cents rule the Metric
-   line carries today (23.8) — scoped to the tile's own value slot. */
-.mds-tile-value .mds-money-fraction {
-  color: var(--mds-color-text-secondary);
-}
+/* القرار 79's cents rule moved INTO Money (القرار 85 §5: the fils ride
+   text-secondary for the ordinary number alone) — the tile's scoped copy
+   is gone so a COLORED tile number (the لك/عليك circles) keeps its one
+   color for the sign, the dinars and the fils together.
 
 /* One 13/20 text-secondary line under the number. */
 .mds-tile-line {

@@ -88,6 +88,7 @@ import { ObjectionDecisionSheet } from './reviewer/AdminScreens';
 import { AdminAlertSheet, DriverInvitesSheet } from './reviewer/AdminTasks';
 import { liveDriver } from '../delivery/parts';
 import { CollectPayForm, ExpenseForm, OwnerMoneyForm, TransferForm, parseFormSheetId } from './owner/forms';
+import { fieldToFils } from './owner/forms/shared';
 import { ReconSheet } from './owner/ReconSheet';
 import { dateDisplay, minutesToClock, displayToIso, isoToDisplay, time12, filsToMoneyString } from '../format';
 
@@ -1696,7 +1697,10 @@ function DriverRouteSheet({ editIndex, onDismiss }: { editIndex: number | null; 
   const [pickup, setPickup] = useState<number | undefined>(
     existing ? toMinutes(existing.pickupTime) : undefined,
   );
-  const [prices, setPrices] = useState<Record<string, number>>({});
+  /* التنظيف (الجدول ١ج — «حقل سعر خام لكل خط توصيل يصير AmountField»):
+   * القيمة نص الحقل (دينارات) وتُقرأ فلساً بfieldToFils عند الفحص —
+   * المُدخل يقرأ ديناراً بكلها، والوحدة «د» داخل الحقل من المكتبة. */
+  const [prices, setPrices] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
   /* «من محافظاته»: محافظته ومن يوصّل إليها (كتاب أسعاره وخطوطه). */
@@ -1712,7 +1716,7 @@ function DriverRouteSheet({ editIndex, onDismiss }: { editIndex: number | null; 
     if (!to.length) return setError('اختر وجهة واحدة على الأقل.');
     if (pickup == null) return setError('اختر وقت الجلب.');
     for (const t of toNoPrice) {
-      if (!prices[t]) return setError(`حدد سعر ${from} ← ${t}.`);
+      if (fieldToFils(prices[t] ?? '') <= 0) return setError(`حدد سعر ${from} ← ${t}.`);
     }
     const route = {
       days: days.join(' و'),
@@ -1746,19 +1750,16 @@ function DriverRouteSheet({ editIndex, onDismiss }: { editIndex: number | null; 
           onChange={setTo}
         />
         <TimePicker label="وقت الجلب" value={pickup} onChange={setPickup} />
+        {/* الجدول ١ج: AmountField المكتبة لكل وجهة بلا سعر — التسمية
+            فوق الحقل والوحدة «د» داخله، ومساعدة «لا سعر لها» تحتها. */}
         {toNoPrice.map((t) => (
-          <div key={t} className="sim-apply-doc">
-            <span>{`${from} ← ${t}: لا سعر لها`}</span>
-            <input
-              className="sim-apply-price"
-              inputMode="numeric"
-              aria-label={`سعر ${from} ← ${t}`}
-              placeholder="0.000"
-              value={prices[t] ? moneyText(prices[t]!) : ''}
-              onChange={(e) => setPrices((p) => ({ ...p, [t]: Number(e.target.value.replace(/[^\d]/g, '')) || 0 }))}
-            />
-            <span>د</span>
-          </div>
+          <AmountField
+            key={t}
+            label={`سعر ${from} ← ${t}`}
+            caption="لا سعر لها في كتاب أسعارك."
+            value={prices[t] ?? ''}
+            onChange={(v) => setPrices((p) => ({ ...p, [t]: v }))}
+          />
         ))}
         <p className="sim-form-section__caption">يمكن أن يكون لديك أكثر من خط في اليوم نفسه.</p>
         {error ? <p className="sim-form-section__caption">{error}</p> : null}

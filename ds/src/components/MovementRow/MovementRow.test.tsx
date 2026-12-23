@@ -5,21 +5,23 @@ import { ar } from '../../i18n/ar';
 import { MovementRow } from './MovementRow';
 
 describe('MovementRow (BATCH2-SPECS §2.1)', () => {
-  it('renders the sign from the direction, text-primary in both (ق1+ق2)', () => {
+  it('renders the direction unsigned — no «+» and no «−» (القرار 85 §1 rule 5)', () => {
     const { container } = render(
       <MovementRow label="أبو محمد (بقالة النور)" caption="درج الكاش · مستلزمات" value={35} direction="out" time="10:42 صباحاً" />,
     );
     const visual = container.querySelector('.mds-money-visual');
-    expect(visual?.textContent).toContain('−35');
+    expect(visual?.textContent).toContain('35.000');
     expect(visual?.textContent).not.toContain('+');
+    expect(visual?.textContent).not.toContain('−');
     expect(container.querySelector('.mds-movement-row--out')).not.toBeNull();
   });
 
-  it('in renders «+» with the movement-in mark', () => {
+  it('in renders unsigned too — the circle carries the meaning', () => {
     const { container } = render(
       <MovementRow label="سلمى الحوراني" caption="الحساب البنكي · فستان خطوبة" value="145.750" direction="in" time="12:30 م" />,
     );
-    expect(container.querySelector('.mds-money-visual')?.textContent).toContain('+145.750');
+    expect(container.querySelector('.mds-money-visual')?.textContent).toContain('145.750');
+    expect(container.querySelector('.mds-money-visual')?.textContent).not.toContain('+');
     expect(container.querySelector('.mds-movement-row--in')).not.toBeNull();
   });
 
