@@ -33,7 +33,19 @@ import type { ReconMode } from './shared';
 import { ShortfallChoice } from './ShortfallChoice';
 import { SaveButton } from '../../../motion/saveButton';
 
-export function CollectPayForm({ onDismiss, recon, initialDirection }: { onDismiss: () => void; recon: ReconMode | null; initialDirection?: 'collect' | 'pay' }) {
+export function CollectPayForm({
+  onDismiss,
+  recon,
+  initialDirection,
+  scheduleOcc,
+}: {
+  onDismiss: () => void;
+  recon: ReconMode | null;
+  initialDirection?: 'collect' | 'pay';
+  /** conf92 ج1-2: «دفعت» على دفعة دين «عليك» — تعبئة السداد
+   *  والحفظ يمر بـpayment/pay الذري فيغلق الدفعة مع العملية. */
+  scheduleOcc?: import('./ExpenseForm').ScheduleOcc | null;
+}) {
   const dispatch = useSimDispatch();
   const state = useSim();
   // وضع المطابقة: الاتجاه مقفول حسب السؤال (pay = سداد، والافتراضي تحصيل).
@@ -42,9 +54,9 @@ export function CollectPayForm({ onDismiss, recon, initialDirection }: { onDismi
   // والاتجاه قفل الخيار المستلم.
   const lockedDirection = recon ? (recon.lock === 'pay' ? 'pay' : 'collect') : initialDirection ?? null;
   const [direction, setDirection] = useState<'collect' | 'pay'>(lockedDirection ?? 'collect');
-  const [party, setParty] = useState('');
+  const [party, setParty] = useState(scheduleOcc?.name ?? '');
   const [prior, setPrior] = useState(false);
-  const [amount, setAmount] = useState(recon ? filsToField(recon.amount) : '');
+  const [amount, setAmount] = useState(recon ? filsToField(recon.amount) : scheduleOcc ? filsToField(scheduleOcc.amount) : '');
   /** فحص المنسق البند 1 — الافتراضي «آخر صندوق استُخدم» (الكونسبت §6)،
    *  وبالمطابقة صندوق الفرق مقفولًا. */
   const [fund, setFund] = useState<FundId | undefined>(recon ? recon.fund : lastUsedFund(state.movements));
@@ -199,6 +211,23 @@ export function CollectPayForm({ onDismiss, recon, initialDirection }: { onDismi
           save={() => {
             if (!complete || !fund) return;
             dispatch({ type: 'form/collectPay', input: { ...input, fund } });
+            // conf92 ج1-2: الحفظ من «دفعت» على دفعة دين يمر بـ
+            // payment/pay الذري — العملية وإغلاق الدفعة معًا (PS-4)
+            // وdedupeKey من معرف الدفعة (L4).
+            if (scheduleOcc && direction === 'pay') {
+              dispatch({
+                type: 'payment/pay',
+                input: {
+                  scheduleId: scheduleOcc.scheduleId,
+                  dueOn: scheduleOcc.dueOn,
+                  fund,
+                  amount: scheduleOcc.amount,
+                  op: 'pay',
+                  party: scheduleOcc.name,
+                },
+                dedupeKey: `${scheduleOcc.scheduleId}:${scheduleOcc.dueOn}`,
+              });
+            }
             // P-72: الزيادة المحصّلة تُعرض بعد ✓ بلا إغلاق.
             setOverpayPlanned(preview.overpayKept);
             // P-71: الناقص على خط واحد يعرض سؤاله بعد ✓ (يبقى

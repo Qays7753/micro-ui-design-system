@@ -241,6 +241,8 @@ export interface UiState {
   land: LandState | null;
   /** M8/ح38 — آخر «حذف من المتتبّع»: الطلب وموضعه للتراجع (ح27 «تراجع»). */
   lastDetrack: { order: Order; index: number } | null;
+  /** conf91 ج3 (PS-4): مفتاح منع التكرار لدفعة الموعد. */
+  lastPayDedupe?: string | null;
   /** M8/ح16 — ما وصل والمستخدم بعيد عن الأعلى: محجوز حتى يضغط الشريط
    *  أو يعود للأعلى بنفسه (ت12). */
   heldNew: string[];
@@ -660,6 +662,13 @@ export type SimAction =
   | { type: 'paymentOccurrence/markPaid'; scheduleId: string; dueOn: string; movementId: string }
   | { type: 'paymentOccurrence/skip'; scheduleId: string; dueOn: string }
   | { type: 'paymentOccurrence/reopen'; scheduleId: string; dueOn: string }
+  /* ── conf91 ج3: الحساب الذري والفائتات (PS-4/PS-7) ── */
+  | { type: 'payment/pay'; input: {
+      scheduleId: string; dueOn: string; fund: FundId; amount: number;
+      op: 'expense' | 'pay'; category?: import('../data/types').ExpenseCategory; party: string | null;
+      note?: string;
+    }; dedupeKey?: string }
+  | { type: 'movement/delete'; id: string }
   | { type: 'order/undoDelivery'; id: string } // P-75: إلغاء التسليم
   | { type: 'order/detrack'; id: string } // ح38: حذف من المتتبّع
   | { type: 'order/retrack'; id: string } // التراجع عن ح38

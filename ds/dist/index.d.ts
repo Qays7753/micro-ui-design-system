@@ -92,3 +92,7 @@ export * from './components/ReviewCard';
 export { usePresence, PRESENCE_ENTER_TOTAL, PRESENCE_LEAVE_MS } from './motion/use-presence';
 export type { PresenceState, PresenceApi, PresenceOpts } from './motion/use-presence';
 export { useGhostClickShield } from './motion/use-ghost-click-shield';
+export { useSwipeAction, swipeTransitionStyle } from './motion/use-swipe-action';
+export type { SwipeActionOptions, SwipeBindings } from './motion/use-swipe-action';
+export { releaseDuration } from './motion/motion-math';
+export type { ReleaseInput } from './motion/motion-math';

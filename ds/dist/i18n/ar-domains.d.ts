@@ -1656,6 +1656,18 @@ export declare const arDomains: {
         readonly kind: "placeholder";
         readonly text: "اكتب سؤالك…";
     };
+    readonly 'ask.amountEntry': {
+        readonly kind: "screen-reader";
+        readonly text: "اكتب المبلغ";
+    };
+    readonly 'ask.amountPlaceholder': {
+        readonly kind: "placeholder";
+        readonly text: "0.000";
+    };
+    readonly 'ask.backToWriting': {
+        readonly kind: "button";
+        readonly text: "رجوع إلى الكتابة";
+    };
     readonly 'ask.stopAnswer': {
         readonly kind: "button";
         readonly text: "أوقف الإجابة";

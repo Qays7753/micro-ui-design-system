@@ -32,16 +32,20 @@ import {
 } from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
+import type { SimState } from '../../state/types';
 import {
   SCHEDULE_CATEGORIES,
   groupOccurrences,
   lapsedWindow,
   occurrencesOf,
+  overdueDebtPayments,
   remainsAfterwards,
   type PaymentOccurrence,
   type PaymentSchedule,
 } from '../../state/paymentSchedule';
 import { FUNDS, SIM_TODAY, fundBalance } from '../../data';
+import { ExpenseForm } from './forms/ExpenseForm';
+import { CollectPayForm } from './forms/CollectPayForm';
 import { moneyText as fmt } from '../parts';
 import { dateDisplay, displayToIso, isoToDisplay } from '../../format';
 
@@ -57,13 +61,36 @@ export function PaymentSchedulesScreen() {
   const [adding, setAdding] = useState(false);
   const [openOcc, setOpenOcc] = useState<PaymentOccurrence | null>(null);
   const [lapsedAsk, setLapsedAsk] = useState<PaymentSchedule | null>(null);
+  // conf91 ج3 (البند 4): Toast «سُجّل الدفع» في مستوى الشاشة —
+  // كان يحمله OccurrenceSheet فيُغلق معه قبله فلا يظهر أبدًا.
+  const screenDispatch = useSimDispatch();
+  const [paidToast, setPaidToast] = useState<string | null>(null);
+  /** ج1-2: دفعة يريد دفعها الآن — تفتح النموذج القائم معبّأً. */
+  const [payingOcc, setPayingOcc] = useState<PaymentOccurrence | null>(null);
+  const [paidOcc, setPaidOcc] = useState<PaymentOccurrence | null>(null);
 
   // كل الدفعات من كل المواعيد النشطة (المصدران معًا: موعد
   // المستخدم ودين «عليك» بتاريخ استحقاق — 2.2).
   const active = state.paymentSchedules.filter((p) => p.stoppedOn === null);
+  // conf91 ج3 (2.2): ديون «عليك» ذات dueDate من state.debts حيًّا
+  // (لا source:'debt' في الجدول) — دفعة واحدة بمتبقي الدين.
+  const debtOccs = useMemo(
+    () =>
+      overdueDebtPayments(state.debts, SIM_TODAY).map((d) => ({
+        id: `debt:${d.scheduleId}:${d.dueOn}`,
+        scheduleId: d.scheduleId,
+        dueOn: d.dueOn,
+        amount: d.amount,
+        state: 'open' as const,
+      })),
+    [state.debts],
+  );
   const all = useMemo(
-    () => active.flatMap((p) => occurrencesOf(p, state.paymentOccurrences, SIM_TODAY)),
-    [active, state.paymentOccurrences],
+    () => [
+      ...active.flatMap((p) => occurrencesOf(p, state.paymentOccurrences, SIM_TODAY)),
+      ...debtOccs,
+    ],
+    [active, state.paymentOccurrences, debtOccs],
   );
   const open = all.filter((o) => o.state === 'open');
   // «يبقى بعدها» (2.5): من رصيد الصناديق مجتمعة (صندوق معروف).
@@ -125,6 +152,23 @@ export function PaymentSchedulesScreen() {
                 }
                 value={<Money value={fmt(o.amount)} flow="out" />}
                 leading={false}
+                trailing={
+                  o.state === 'open' ? (
+                    /* ج1-2/ج3-2: زر «دفعت» في نهاية كل صف مفتوح —
+                       يفتح نموذج المصروف/السداد القائم معبّأً. */
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      onPress={() => {
+                        const w = schedule ? lapsedWindow(schedule, state.paymentOccurrences, SIM_TODAY) : null;
+                        if (w && o.dueOn === w.lastDueOn) setLapsedAsk(schedule!);
+                        else setPayingOcc(o);
+                      }}
+                    >
+                      دفعت
+                    </Button>
+                  ) : undefined
+                }
                 onPress={() => {
                   // 3.1-4: ضغط الصف يفتح تفاصيله. سؤال الانقطاع
                   // (2.6) أولًا عند شهرين فاتا أو أكثر.
@@ -145,11 +189,67 @@ export function PaymentSchedulesScreen() {
       <ActionBar label="أضف موعداً" onPress={() => setAdding(true)} />
 
       {adding ? <AddScheduleSheet onDone={() => setAdding(false)} /> : null}
-      {openOcc ? <OccurrenceSheet occ={openOcc} onDone={() => setOpenOcc(null)} /> : null}
+      {payingOcc ? (
+        (() => {
+          /* ج1-2 (3.3): «دفعت» يفتح النموذج القائم معبّأً — مصروف
+           * لموعد المستخدم (op: expense) وسدادًا لدين «عليك»
+           * (op: pay). PayPrefillSheet حُذف. */
+          const sched = state.paymentSchedules.find((p) => p.id === payingOcc.scheduleId);
+          const isDebtRow = payingOcc.scheduleId.startsWith('debt:');
+          const occ2 = {
+            scheduleId: payingOcc.scheduleId,
+            dueOn: payingOcc.dueOn,
+            amount: payingOcc.amount,
+            name: sched?.name ?? nameOf(payingOcc),
+          };
+          return isDebtRow ? (
+            <CollectPayForm
+              onDismiss={() => setPayingOcc(null)}
+              recon={null}
+              initialDirection="pay"
+              scheduleOcc={occ2}
+            />
+          ) : (
+            <ExpenseForm onDismiss={() => setPayingOcc(null)} recon={null} scheduleOcc={occ2} />
+          );
+        })()
+      ) : null}
+      {openOcc ? (
+        <OccurrenceSheet
+          occ={openOcc}
+          onDone={() => setOpenOcc(null)}
+          onPayRequest={(occ) => { setOpenOcc(null); setPayingOcc(occ); }}
+        />
+      ) : null}
       {lapsedAsk ? (
         <LapsedAskSheet
           schedule={lapsedAsk}
           onDone={() => setLapsedAsk(null)}
+        />
+      ) : null}
+      {paidToast && paidOcc ? (
+        <Toast
+          label={paidToast}
+          trailing={
+            <Button
+              variant="text"
+              onPress={() => {
+                // PS-7 (conf91): «تراجع» يعكس العملية ويعيد الدفعة
+                // مفتوحة معًا — حذف الحركة المرتبطة (movement/delete
+                // يفتح الدفعة تلقائيًا) والرصيد يعود كما كان.
+                const occ = paidOcc;
+                if (occ.linkedMovementId) {
+                  screenDispatch({ type: 'movement/delete', id: occ.linkedMovementId });
+                } else {
+                  screenDispatch({ type: 'paymentOccurrence/reopen', scheduleId: occ.scheduleId, dueOn: occ.dueOn });
+                }
+                setPaidToast(null);
+                setPaidOcc(null);
+              }}
+            >
+              تراجع
+            </Button>
+          }
         />
       ) : null}
     </div>
@@ -221,26 +321,20 @@ function AddScheduleSheet({ onDone }: { onDone: () => void }) {
  *  «حفظ» (ق5)، ثم Toast مع «تراجع» (PS-7: الحذف يعيدها open)،
  *  و«لن أدفعه هذه المرة» (PS-8)، و«أوقف الموعد» (PS-10)،
  *  و«عدّل» (PS-9). */
-function OccurrenceSheet({ occ, onDone }: { occ: PaymentOccurrence; onDone: () => void }) {
+function OccurrenceSheet({
+  occ,
+  onDone,
+  onPayRequest,
+}: {
+  occ: PaymentOccurrence;
+  onDone: () => void;
+  /** ج1-2: طلب الدفع من التفاصيل — الشاشة تفتح النموذج القائم. */
+  onPayRequest: (occ: PaymentOccurrence) => void;
+}) {
   const state = useSim();
   const dispatch = useSimDispatch();
   const schedule = state.paymentSchedules.find((p) => p.id === occ.scheduleId);
-  const [paying, setPaying] = useState(false);
-  const [paidToast, setPaidToast] = useState(false);
   const [confirmStop, setConfirmStop] = useState(false);
-
-  if (paying && schedule) {
-    // 3.3: النموذج القائم معبّأً — مصروف لموعد المستخدم، وسداد
-    // دين لدين «عليك». PS-5/PS-6 في سطر التوضيح أدناه.
-    return (
-      <PayPrefillSheet
-        schedule={schedule}
-        occ={occ}
-        onDone={() => { setPaying(false); setPaidToast(true); onDone(); }}
-        onCancel={() => setPaying(false)}
-      />
-    );
-  }
 
   return (
     <Sheet label={schedule?.name ?? 'دفعة'} variant="form" onDismiss={onDone}>
@@ -266,7 +360,7 @@ function OccurrenceSheet({ occ, onDone }: { occ: PaymentOccurrence; onDone: () =
         </>
       ) : (
         <>
-          <Button variant="secondary" onPress={() => setPaying(true)}>دفعت</Button>
+          <Button variant="secondary" onPress={() => onPayRequest(occ)}>دفعت</Button>
           <Button
             variant="text"
             onPress={() => {
@@ -295,93 +389,7 @@ function OccurrenceSheet({ occ, onDone }: { occ: PaymentOccurrence; onDone: () =
           ) : null}
         </>
       )}
-      {paidToast ? (
-        <Toast
-          label={`سُجّل دفع ${schedule?.name ?? ''}`}
-          trailing={
-            <Button variant="text" onPress={() => {
-              // PS-7: التراجع يعيد الدفعة open.
-              dispatch({ type: 'paymentOccurrence/reopen', scheduleId: occ.scheduleId, dueOn: occ.dueOn });
-              setPaidToast(false);
-            }}>تراجع</Button>
-          }
-        />
-      ) : null}
-    </Sheet>
-  );
-}
 
-/** «دفعت» معبّأة (3.3): نموذج المصروف أو السداد القائم بمبلغ
- *  الدفعة والجهة والتصنيف — PS-11: خيار «هذا هو موعد: …» غير
- *  محدد افتراضيًا. لا تسجيل قبل «حفظ» (ق5). */
-function PayPrefillSheet({
-  schedule,
-  occ,
-  onDone,
-  onCancel,
-}: {
-  schedule: PaymentSchedule;
-  occ: PaymentOccurrence;
-  onDone: () => void;
-  onCancel: () => void;
-}) {
-  const state = useSim();
-  const dispatch = useSimDispatch();
-  const [amount, setAmount] = useState((occ.amount / 1000).toString());
-  const [linkToSchedule, setLinkToSchedule] = useState(false);
-  const [fund, setFund] = useState(FUNDS[0]!.id);
-  const fils = Number.isFinite(Number.parseFloat(amount)) ? Math.round(Number.parseFloat(amount) * 1000) : NaN;
-  const complete = Number.isFinite(fils) && fils > 0;
-  const isDebt = schedule.source === 'debt';
-  return (
-    <Sheet
-      label={isDebt ? 'سداد دين' : 'مصروف أو شراء'}
-      variant="form"
-      onDismiss={onCancel}
-    >
-      <AmountField label="المبلغ" value={amount} onChange={setAmount} />
-      <TextField label="الجهة" value={schedule.name} onChange={() => {}} disabled />
-      <TextField label="التصنيف" value={schedule.category} onChange={() => {}} disabled />
-      {FUNDS.length > 1 ? (
-        <SegmentedControl
-          label="الصندوق"
-          value={fund}
-          onChange={(v) => setFund(v as typeof fund)}
-          leading={FUNDS.map((f) => ({ value: f.id, label: f.name }))}
-        />
-      ) : null}
-      <Checkbox
-        label={`هذا هو موعد: ${schedule.name}`}
-        selected={linkToSchedule}
-        onChange={setLinkToSchedule}
-      />
-      <p className="sim-form-help">
-        {isDebt
-          ? 'مبلغ أقل: يبقى الباقي مفتوحًا بتاريخه (OP-PAY-PART).'
-          : 'مبلغ أقل: يُغلق الموعد بالمبلغ المدفوع.'}
-      </p>
-      <ActionBar
-        label="حفظ"
-        disabled={!complete}
-        onPress={() => {
-          // PS-4: العملية وإغلاق الدفعة معًا بمعرّف ربط.
-          const movementId = `ح${state.movements.length + 1}`;
-          // PS-4: العملية وإغلاق الدفعة معًا — معرّف الربط في
-          // الدفعة (linkedMovementId). العملية نفسها تحمل
-          // الجهة والملاحظة (سداد دين عند المصدر debt — حركة
-          // السداد القائمة op:'pay').
-          dispatch({
-            type: 'movement/save',
-            input: isDebt
-              ? { type: 'out', op: 'pay', fund, amount: fils, party: schedule.name, note: `سداد ${schedule.name}` }
-              : { type: 'out', op: 'expense', fund, amount: fils, party: schedule.name, note: `دفعة ${schedule.name}` },
-          });
-          if (linkToSchedule) {
-            dispatch({ type: 'paymentOccurrence/markPaid', scheduleId: schedule.id, dueOn: occ.dueOn, movementId });
-          }
-          onDone();
-        }}
-      />
     </Sheet>
   );
 }
@@ -445,4 +453,30 @@ function LapsedAskSheet({ schedule, onDone }: { schedule: PaymentSchedule; onDon
       </Button>
     </Sheet>
   );
+}
+
+
+/* ── conf91 ج3: دفعات فات موعدها (مواعيد المستخدم + ديون «عليك»
+ * ذات dueDate) — للثالث يربطها بـ«راجع فلوسك» (الخطوة 2 من
+ * §3.2)، وتستهلكها الشاشة نفسها. */
+export function overduePaymentOccurrences(
+  state: Pick<SimState, 'paymentSchedules' | 'paymentOccurrences' | 'debts'>,
+): Array<{ scheduleId: string; dueOn: string; amount: number; name: string }> {
+  const scheds = state.paymentSchedules
+    .filter((p) => p.stoppedOn === null)
+    .flatMap((p) => occurrencesOf(p, state.paymentOccurrences, SIM_TODAY))
+    .filter((o) => o.state === 'open' && o.dueOn < SIM_TODAY)
+    .map((o) => ({
+      scheduleId: o.scheduleId,
+      dueOn: o.dueOn,
+      amount: o.amount,
+      name: state.paymentSchedules.find((p) => p.id === o.scheduleId)?.name ?? '—',
+    }));
+  const debts = overdueDebtPayments(state.debts, SIM_TODAY).map((d) => ({
+    scheduleId: d.scheduleId,
+    dueOn: d.dueOn,
+    amount: d.amount,
+    name: d.name,
+  }));
+  return [...scheds, ...debts];
 }

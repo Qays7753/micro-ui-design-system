@@ -287,6 +287,15 @@ Button ‏loading + SaveState)، `toastMotion.ts` (خروج التوست فوق 
    (ز) عداد في نهاية Checkbox (يغني تركيب صف الفلتر)؛ (ح) 200% لصف OrderRow؛
    (ط) hook السحب useSwipeAction (ح38)؛ (ي) رابط on-dark على البطل؛ (ك) رفع سقف
    شريط روابط FilterChips أو مكوّن اختصارات؛ (ل) رمز «حجز شريط ثابت» بدل 112px.
+
+   **الجاهز من هذه القائمة (يحدَّث مع كل إنجاز):** (ط) useSwipeAction جاهزة —
+   انتقلت كما هي إلى `ds/src/motion/use-swipe-action.ts` مع قاعدة الإفلات
+   §3.5-3 في `ds/src/motion/motion-math.ts` وكلتاهما تصديران علنيان في
+   مدخل المكتبة (مع `swipeTransitionStyle`)؛ اختباراتها الأربعة وقاعدة
+   الإفلات الخمسة في `ds/src/motion/use-swipe-action.test.tsx`؛ المحاكاة
+   تحذف نسختها وتستورد من المكتبة (`MotionLab` عرض ح38 هو صفحة المختبر،
+   و`useEdgeBack` و`sheetMotionBridge` يستوردان قاعدة الإفلات من المدخل
+   العلني). الالتزام: الجزء 5ج من أمر الوكيل الأول.
 2. **استبدالات صغيرة متبقية على أصحاب الملفات** (كلها موثقة في 1ج): زرا العدّاد في
    PricingSheets، Disclosure في Sheets، IconButton لمخرج G-01، AmountFields
    (Sheets/DriverApply)، أزرار التوست الثلاثة (Orders/decisionToast)، FilterChips

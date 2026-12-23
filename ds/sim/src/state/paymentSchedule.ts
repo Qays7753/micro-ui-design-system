@@ -43,7 +43,7 @@ export interface PaymentOccurrence {
    *  و«فات موعده» تُحسب من التاريخ ولا تُخزن. */
   state: 'open' | 'paid' | 'skipped';
   /** معرّف العملية عند «دفعت» وحفظها (PS-4/PS-7). */
-  linkedMovementId?: string;
+  linkedMovementId?: string | null;
 }
 
 /** حالات العرض المحسوبة من التاريخ (2.3). */
@@ -196,4 +196,41 @@ export function isNearing(o: PaymentOccurrence, today: string): boolean {
   const in3 = new Date(Date.UTC(y!, m! - 1, d! + 3));
   const in3Iso = in3.toISOString().slice(0, 10);
   return o.dueOn >= today && o.dueOn <= in3Iso;
+}
+
+
+/* ── conf91 ج3 (2.2): دفعات «عليك» الفائتة — تُقرأ من state.debts
+ * حيًّا (دين بلا source:'debt' في الجدول): كل دين مفتوح عليك له
+ * dueDate يستحق دفعةً واحدة بمتبقيه بتاريخه (PS-6: السداد على
+ * خط الدين نفسه، والجزئي يترك الباقي مفتوحًا بتاريخه في
+ * المكانين). دين بلا تاريخ لا يظهر هنا (L8 — يبقى في «لمين
+ * عليك»). تستهلكها «مواعيد الدفع» و«راجع فلوسك» معًا. */
+export interface OverduePayment {
+  scheduleId: string;
+  dueOn: string;
+  amount: number;
+  name: string;
+  kind: 'debt';
+}
+
+export function overdueDebtPayments(
+  debts: readonly import('../data/types').Debt[],
+  today: string,
+): OverduePayment[] {
+  return debts
+    .filter(
+      (d) =>
+        !d.settled &&
+        d.side === 'againstYou' &&
+        d.dueDate !== null &&
+        d.dueDate <= today &&
+        d.kind !== 'customerRefund',
+    )
+    .map((d) => ({
+      scheduleId: `debt:${d.id}`,
+      dueOn: d.dueDate!,
+      amount: d.remaining,
+      name: d.party,
+      kind: 'debt' as const,
+    }));
 }

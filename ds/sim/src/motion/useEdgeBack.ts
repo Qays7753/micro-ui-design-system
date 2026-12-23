@@ -23,7 +23,7 @@
  */
 
 import { useEffect, useRef, useState, type RefObject } from 'react';
-import { releaseDuration } from './motionMath';
+import { releaseDuration } from '@micro/ds'; // قاعدة الإفلات: مكتبية منذ الجزء 5ج
 import { MOTION } from './tokens';
 
 export interface EdgeBackOptions {
