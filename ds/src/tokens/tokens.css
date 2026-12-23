@@ -522,6 +522,7 @@
   --mds-motion-opened-fade: 600ms;
   --mds-motion-time-tick: 60000ms;
   --mds-motion-keyboard: 280ms;
+  --mds-motion-ask-receipt-hold: 420;
   --mds-motion-brand-offset-max: 32;
   --mds-motion-brand-welcome-ms: 900ms;
   --mds-motion-brand-welcome-ease: cubic-bezier(.65,0,.35,1);

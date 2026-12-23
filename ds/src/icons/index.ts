@@ -323,6 +323,10 @@ export { PaymentDatesIcon } from './PaymentDatesIcon';
 export type { PaymentDatesIconProps } from './PaymentDatesIcon';
 export { MoneyReviewIcon } from './MoneyReviewIcon';
 export type { MoneyReviewIconProps } from './MoneyReviewIcon';
+export { RecordingDoneIcon } from './RecordingDoneIcon';
+export type { RecordingDoneIconProps } from './RecordingDoneIcon';
+export { KeyboardIcon } from './KeyboardIcon';
+export type { KeyboardIconProps } from './KeyboardIcon';
 
 /** Semantic names that flip horizontally in RTL (BRIEF 23.23 + 5.5 transfer). */
 export const RTL_FLIP_ICONS: readonly string[] = ["nav-delivery","back","forward","transfer","movement-in","movement-out","send","tasks","delivery","category-transport","money-review"];
