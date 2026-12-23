@@ -33,7 +33,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { getMoneyTexts, t } from '../../i18n/ar';
 import { formatMoney } from '../../lib/format-money';
 import { normalizeAmount } from '../../lib/normalize-amount';
-import { AskSymbolIcon, CalendarIcon, ChartIcon, CloseIcon, DebtIcon, ExpandIcon, FundCashIcon, HistoryIcon, KeyboardIcon, NoteIcon, SendIcon, StopIcon } from '../../icons';
+import { AskSymbolIcon, CalendarIcon, ChartIcon, CloseIcon, DebtIcon, FundCashIcon, HistoryIcon, KeyboardIcon, NoteIcon, SendIcon, StopIcon } from '../../icons';
 import { motionReduced } from '../../motion/motion-level';
 import { useVisualViewport } from '../../lib/use-visual-viewport';
 import { getToken, tokens } from '../../tokens/tokens';
@@ -54,11 +54,6 @@ import type { VoiceInputReportReason } from '../VoiceInput/index';
 import '../AskThinking/index';
 import type { AskPanelProps } from './AskPanel.types';
 import './AskPanel.css';
-
-/* The generated AskSymbolIcon's own geometry (icons/AskSymbolIcon.tsx —
- * viewBox="0 0 224 224"): the §2.2 assemble converts the token's
- * screen-space offset into the icon's user units against it. */
-const ASK_SYMBOL_VIEWBOX = 224;
 
 export function AskPanel({
   label,
@@ -226,46 +221,21 @@ export function AskPanel({
   }, [keyboardInset]);
 
   // K2.1 (A13): the screen depth is the panel's ONLY presentation.
-  /* 79د (ف22) + §2.1 (0.20.0): the header's symbol is GONE — the ONE
-   * remaining symbol is the landing's centered 64 (§2.2). The reduced
-   * channels still gate the panel's own passes (the seat scroll, the
-   * jump) — read from the conversation's own node once per mount. */
+  /* 79د (ف22): welcome الرأس حُذف مع رمزه — تركيب الرمز الوحيد
+   * المتبقي (وسط الشاشة الفارغة) ملك المحاكاة عبر مركز 75ز1،
+   * وحالة welcomeDone لم يبق لها مستخدم. */
   // Reduced motion honors BOTH channels (§3.6 — degrade on either
   // signal): motionReduced() reads the OS query + the ROOT attribute at
   // render; the FORCED channel can also reach this panel from any
   // ancestor (the sim's MotionProvider plants it on its root, a lab
   // stage on its wrapper) — read once per mount from inside the effect,
   // where refs are legal (never during render).
+  const symbolRef = useRef<HTMLSpanElement>(null);
   const [ancestorReduced, setAncestorReduced] = useState(false);
   useEffect(() => {
-    setAncestorReduced(!!conversationRef.current?.closest("[data-ds-motion-reduced='true']"));
+    setAncestorReduced(!!symbolRef.current?.closest("[data-ds-motion-reduced='true']"));
   }, []);
   const reduced = motionReduced() || ancestorReduced;
-
-  /* §2.3 (التمرير): the jump-to-latest arrow — «المستخدم بعيد عن الآخر
-   * بأكثر من 160: زر سهم 40 فوق المربع. لا نعيده بالقوة»: the flag
-   * flips ONLY on the threshold crossing (React bails on the same
-   * value, so the scroll never re-renders per pixel), and it refreshes
-   * with the layout too (content growth moves the distance without a
-   * scroll event — the same layout pass that refreshes atBottom). */
-  const [farFromEnd, setFarFromEnd] = useState(false);
-  const measureFarFromEnd = () => {
-    const conv = conversationRef.current;
-    if (!conv) return;
-    const dist = conv.scrollHeight - conv.scrollTop - conv.clientHeight;
-    setFarFromEnd(dist > getToken('layout.ask-scroll-jump-after'));
-  };
-  const updateFarFromEnd = () => measureFarFromEnd();
-  const jumpLatest = () => {
-    const conv = conversationRef.current;
-    if (!conv) return;
-    const target = Math.max(0, conv.scrollHeight - conv.clientHeight);
-    if (typeof conv.scrollTo === 'function') {
-      conv.scrollTo({ top: target, behavior: reduced ? 'auto' : 'smooth' });
-    } else {
-      conv.scrollTop = target;
-    }
-  };
 
   // Semi-controlled (§5.3 «الأسئلة الجاهزة تُكتب في الحقل»): the app writes
   // a ready question by changing `value` — the field follows. Manual
@@ -396,9 +366,6 @@ export function AskPanel({
     const conv = conversationRef.current;
     if (!conv) return;
     atBottom.current = conv.scrollTop + conv.clientHeight >= conv.scrollHeight - 1;
-    /* §2.3: content growth moves the distance without a scroll event —
-     * the same layout pass refreshes the jump arrow's flag. */
-    measureFarFromEnd();
   });
 
   /* (ج) — a tap on the conversation's INERT text never blurs the field
@@ -469,12 +436,26 @@ export function AskPanel({
       {...rest}
     >
       <div className="mds-ask-panel">
-        {/* §2.1 (0.20.0): the header's height is size.context-bar — the chip
-            (its two-line caption mode included) at the start, history then
-            close at the end, NO logo, NO title, NO line under it (the
-            thinking symbol lives in the conversation itself, §2.4). */}
-        <div className="mds-ask-panel-header">
+        <div className={['mds-ask-panel-header', busy ? 'mds-ask-panel-header--busy' : ''].filter(Boolean).join(' ')}>
+          {/* K2.1's two zones: the LEAD cluster at the start (the symbol
+              BESIDE the chip — never split by the row's spacing) and the
+              TRAIL group at the end (history then close in the corner).
+              space-between now spaces exactly the two zones, so the
+              anatomy holds at every width, not only packed phone rows. */}
           <div className="mds-ask-panel-header-lead">
+            {/* 79د (MICRO-POLISH-R2 §6، ف22): رمز مايكرو خرج من
+                  الرأس — يظهر في وسط الشاشة الفارغة (welcome) وأثناء
+                  التفكير فقط. هنا لا يُرسم إلا حين busy: سلوك دورانه
+                  من فئة AskThinking نفسها (K2.2 — نسخة واحدة). */}
+              {busy ? (
+                <span
+                  ref={symbolRef}
+                  className="mds-ask-thinking-symbol mds-ask-panel-symbol"
+                  aria-hidden="true"
+                >
+                  <AskSymbolIcon size={28} />
+                </span>
+              ) : null}
             {/* §2.1 (decision 84's option): a non-empty caption rides the
                 chip's TWO-LINE header — the app owns whether the header
                 carries the second line at all. */}
@@ -497,7 +478,6 @@ export function AskPanel({
           onPointerMove={onConversationPointerMove}
           onPointerUp={onConversationPointerUp}
           onPointerCancel={onConversationPointerUp}
-          onScroll={updateFarFromEnd}
           className={[
             'mds-ask-panel-conversation',
             /* R4-9 (العين الجديدة): the empty conversation distributes its
@@ -510,39 +490,17 @@ export function AskPanel({
           {state === 'offline' ? (
             <InlineBanner tone="offline" label={t('ask.offline')} />
           ) : null}
-          {/* §2.2 (0.20.0) — البداية: the landing at the conversation's
-           * center, slightly raised — the Micro symbol 64
-           * (size.ask-landing-symbol, decorative; its four units ASSEMBLE
-           * at the open, motion.brand.assemble, then rest forever) then
-           * the app's words in title-screen (one line on 360). The --empty
-           * auto margins hold the cluster in the middle; the first message
-           * returns the K2.3 bottom glue. */}
+          {/* القرار 75(ز1) — the empty conversation's greeting at its CENTER:
+           * the Micro symbol 48 (size.empty-mark, decorative) then the
+           * app's words in title-section. The --empty auto margins hold
+           * the cluster in the middle; the first message returns the
+           * K2.3 bottom glue. */}
           {empty && welcome !== undefined ? (
             <div className="mds-ask-panel-welcome" data-ds-exempt="">
-              {/* §2.2's assemble: the CSS `translate` property on an SVG
-               * <g> interprets px lengths in the ICON'S OWN user space
-               * (viewBox 224 rendered at 64 — every px weighs 64/224 on
-               * screen), so the token's screen-space offset is converted
-               * to the icon's units HERE, from the tokens alone: the
-               * flight covers exactly motion.brand.assemble.offset
-               * screen px whatever the rendered size. The property
-               * composes BEFORE the modules' own rotate attributes — no
-               * transform-origin, no reproduced rotations. */}
-              <span
-                className="mds-ask-panel-welcome-mark"
-                aria-hidden="true"
-                style={
-                  {
-                    '--mds-ask-landing-unit': String(
-                      (getToken('motion.brand.assemble.offset') * ASK_SYMBOL_VIEWBOX)
-                      / getToken('size.ask-landing-symbol'),
-                    ),
-                  } as React.CSSProperties
-                }
-              >
-                <AskSymbolIcon size={getToken('size.ask-landing-symbol')} />
+              <span className="mds-ask-panel-welcome-mark" aria-hidden="true">
+                <AskSymbolIcon size={getToken('size.empty-mark')} />
               </span>
-              <div className="mds-ask-panel-welcome-text mds-type-title-screen">{welcome}</div>
+              <div className="mds-ask-panel-welcome-text mds-type-title-section">{welcome}</div>
             </div>
           ) : null}
           {children}
@@ -764,15 +722,6 @@ export function AskPanel({
             going transparent over space-16, riding the zone's own top
             edge (the measured --mds-ask-writing-size below it). Inert. */}
         <div className="mds-ask-panel-fade" aria-hidden="true" />
-        {/* §2.3 (التمرير): the jump-to-latest arrow — only while the
-            reader sits farther than ask-scroll-jump-after from the
-            latest; ONE press scrolls back, nothing else ever forces
-            the scroll. 40 circle in the 48 touch pattern (ك13). */}
-        {farFromEnd ? (
-          <IconButton label={t('ask.jumpLatest')} onPress={jumpLatest} className="mds-ask-panel-jump">
-            <ExpandIcon size={20} />
-          </IconButton>
-        ) : null}
       </div>
     </Sheet>
   );

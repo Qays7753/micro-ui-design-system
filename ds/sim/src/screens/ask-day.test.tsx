@@ -58,13 +58,13 @@ async function askQuestion(q: string) {
 }
 
 describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', () => {
-  test('§2.2/K2.4: المحادثة الفارغة — البداية في الوسط (الرمز 64) واقتراحات الدور فوق مربع الكتابة', async () => {
+  test('75ز1/K2.4: المحادثة الفارغة — التحية في الوسط واقتراحات الدور فوق مربع الكتابة', async () => {
     await openAsk('ورشة الياسمين للخياطة');
-    // §2.2 (MICRO-ASK-CHAT-1.0): البداية — الرمز 64 ثم «كيف أساعدك اليوم؟»
-    // بنمط title-screen (المشروع صار في سطر الرأس الأول) لا جواب AskAnswer.
+    // القرار 75(ز1): التحية عنقود اللوحة في المحادثة الفارغة (الرمز 48
+    // ثم السؤال بنمط title-section) لا جواب AskAnswer.
     expect(
       (document.querySelector('.mds-ask-panel-welcome-text') as HTMLElement)?.textContent,
-    ).toBe('كيف أساعدك اليوم؟');
+    ).toContain('كيف أساعدك في ورشة الياسمين للخياطة اليوم؟');
     expect(document.querySelector('.mds-ask-answer')).toBeNull();
     // اقتراحات المحادثة الفارغة: حتى 4، في المنطقة العائمة فوق المربع
     const chips = document.querySelectorAll('.mds-ask-suggestion');

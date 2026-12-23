@@ -15,32 +15,28 @@
   position: relative;
 }
 
-/* Header: the LEAD cluster (the chip) at the start, the TRAIL group
+/* Header: the LEAD cluster (symbol + chip) at the start, the TRAIL group
    (history then close) at the end — K2.1's two zones. space-between now
-   spaces exactly the two zones, so the chip never drifts on a wide row.
-   MICRO-ASK-CHAT-1.0 §2.1 (0.20.0): the header's height is
-   size.context-bar (56) — NO logo, NO title, NO line under it. */
+   spaces exactly the two zones, so the symbol can never drift from the
+   chip on a wide row (the old flat 3-item spread did at free space). */
 .mds-ask-panel-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--mds-space-8);
-  /* §2.1: the 56 floor is the header's WHOLE box — border-box, NO block
-     padding (the 48 trail buttons and the two-line chip center inside
-     the floor: 4 and 10 above/below), the sheet padding carries the
-     INLINE rhythm alone. A 200% font still grows it (a floor, never a
-     ceiling — ك13). */
-  box-sizing: border-box;
-  min-block-size: var(--mds-size-context-bar);
-  padding-inline: var(--mds-layout-sheet-padding);
-  padding-block: 0;
+  padding: var(--mds-layout-sheet-padding);
+  padding-block-end: 0;
 }
 
-/* The lead cluster: the chip (its two-line caption mode included)
-   shrinks with its ellipsis when the row is tight. */
+/* The lead cluster: the chip shrinks with its ellipsis (its own
+   min-inline-size: 0) when the row is tight; the symbol never flexes.
+   The symbol-chip gap rides layout.chip-gap — the chip-row token (8),
+   the region's own semantic: it is a chip cluster beside the symbol,
+   not free spacing (ds-dup keeps one identity per component). */
 .mds-ask-panel-header-lead {
   display: flex;
   align-items: center;
+  gap: var(--mds-layout-chip-gap);
   min-inline-size: 0;
 }
 
@@ -51,15 +47,72 @@
   flex: none;
 }
 
-/* MICRO-ASK-CHAT-1.0 §2.1 (0.20.0): «لا شعار، ولا عنوان، ولا خط أسفله»
-   — the header's busy symbol is GONE (the thinking symbol lives in the
-   conversation itself, §2.4: 24 in the answer's first line place). The
-   old welcome rotation and the busy hooks below it retired with it;
-   the landing's own assemble (§2.2) animates the centered 64 alone. */
+/* K2.1 (117): the header's Micro symbol — the screen's FIRST item at the
+   start (rightmost in RTL), beside the chip. Solid body at
+   size.ask-symbol, decorative (aria-hidden; the reader's name stays
+   with the panel's own title, K2.7). */
+.mds-ask-panel-symbol {
+  display: inline-flex;
+  flex: none;
+}
+
+/* K2.2 (117) — the welcome: ONE full cycle on the panel's OPEN, then the
+   symbol rests. The class mounts with the panel («مرة لكل فتح، لا مع كل
+   رسالة» — a re-render never restarts a CSS animation that never
+   changed) and the component retires it on animationend. The welcome
+   pair (900ms) rides inside the symbol-moment budget
+   (motion.brand.first-launch.total = 1000). */
+.mds-ask-panel-symbol--welcome {
+  animation: mds-ask-symbol-welcome
+    var(--mds-motion-brand-welcome-ms) var(--mds-motion-brand-welcome-ease) 1 both;
+}
+
+@keyframes mds-ask-symbol-welcome {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* K2.2 (117) — busy rides the header's OWN hook (the busy class the
+   header already paints): its symbol then carries AskThinking's class —
+   the ONE think logic in the codebase (imported with AskThinking's
+   index): the quarter-turn steps at motion.brand.think, and reduced
+   motion the opacity pulse at motion.skeleton.pulse (AskThinking.css's
+   own media rule + the owner's §12-1 dim). The steps(1,end) quarters
+   land only on multiples of 90 at every instant, so busy ending never
+   cuts a step mid-flight: the 4-fold symmetric body rests looking
+   exactly like 0 (K2.2: «يُكمل الخطوة الجارية ثم يسكن. لا قفز»). */
+
+/* The FORCED reduce channel (§3.6 — degrade on either signal): the
+   provider plants data-ds-motion-reduced on an ancestor (the sim's
+   MotionProvider root); the OS channel is the media rule below and
+   AskThinking.css's own media rule for the busy pulse. The welcome
+   never plays under either. */
+[data-ds-motion-reduced='true'] .mds-ask-panel-symbol--welcome {
+  animation: none;
+}
+
+/* K2.2 (117) — reduced motion (the OS channel, BRIEF 23.14): NO
+   rotation — the welcome never starts. */
+@media (prefers-reduced-motion: reduce) {
+  .mds-ask-panel-symbol--welcome {
+    animation: none;
+  }
+}
+
+/* K2.2 (117) — busy under the FORCED reduce channel: AskThinking's own
+   media query covers the OS query; this rule carries the SAME dim
+   (AskThinking's keyframes — still one copy) when the APP forces reduce
+   without the OS. The 3-class selector outweighs the step rule in
+   AskThinking.css, so the busy rotation never survives a forced
+   reduce; the opacity pulse (motion.skeleton.pulse) rides instead. */
+[data-ds-motion-reduced='true'] .mds-ask-panel-header--busy .mds-ask-thinking-symbol {
+  animation: mds-ask-thinking-dim var(--mds-motion-skeleton-pulse) ease-in-out infinite;
+}
 
 .mds-ask-panel-close {
   flex: none;
 }
+
 /* The conversation: scrolls alone, contained (§7.1 item 2). K2.3: the
    conversation rides GLUED to the BOTTOM of its area while it FITS —
    and the القرار 74(ب) seat needs the honest DOCUMENT flow the moment
@@ -190,127 +243,28 @@
   pointer-events: none;
 }
 
-/* MICRO-ASK-CHAT-1.0 §2.2 (0.20.0) — البداية: the landing cluster (the
-   Micro symbol 64 then the app's words in title-screen), ONE column at
-   the conversation's center RAISED SLIGHTLY (§2.2's «وسط المنطقة،
-   مرفوعاً قليلاً» — the raise rides the space scale), the cluster
-   itself inert (the mark is decorative; the suggestions live in the
-   writing zone). The question fits ONE line on 360 (the app's words);
-   nothing clips at 200% — it wraps instead (ك13). */
+/* القرار 75(ز1) — the empty conversation's greeting cluster: the
+   Micro symbol 48 then the app's words in title-section, ONE column at
+   the center (--empty's auto margins seat it), the cluster itself
+   inert (the mark is decorative; the suggestions live in the writing
+   zone). */
 .mds-ask-panel-welcome {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--mds-space-20);
+  gap: var(--mds-space-16);
   padding-inline: var(--mds-layout-sheet-padding);
   text-align: center;
-  translate: 0 calc(-1 * var(--mds-space-24));
 }
 
-/* §2.2's OPEN moment — مرة واحدة عند الفتح، ثم سكون تام: the symbol's
-   FOUR UNITS ASSEMBLE (motion.brand.assemble: each unit flies in from
-   its own side at the token's per-unit delays, materializing at
-   opacity-end and landing whole). The units ride the CSS `translate`
-   PROPERTY — it composes BEFORE the SVG transform attribute's rotate,
-   so the generated icon's own rotations stay byte-untouched (no
-   transform-origin fights, no reproduced rotations): the assembled
-   orientation never changes, only each unit's position flies. The
-   distance is the token's SCREEN offset converted to the icon's user
-   units by the tsx (--mds-ask-landing-unit: px lengths inside an SVG
-   element weigh the viewBox scale, not screen px). */
 .mds-ask-panel-welcome-mark {
   display: inline-flex;
   color: var(--mds-color-text-primary);
 }
 
-.mds-ask-panel-welcome-mark [id='module-left'] {
-  --mds-ask-landing-dx: -1;
-  --mds-ask-landing-dy: 0;
-  animation: mds-ask-landing-assemble
-    var(--mds-motion-brand-assemble-ms) var(--mds-motion-brand-welcome-ease)
-    var(--mds-motion-brand-assemble-delay-left) both;
-}
-
-.mds-ask-panel-welcome-mark [id='module-top'] {
-  --mds-ask-landing-dx: 0;
-  --mds-ask-landing-dy: -1;
-  animation: mds-ask-landing-assemble
-    var(--mds-motion-brand-assemble-ms) var(--mds-motion-brand-welcome-ease)
-    var(--mds-motion-brand-assemble-delay-top) both;
-}
-
-.mds-ask-panel-welcome-mark [id='module-bottom'] {
-  --mds-ask-landing-dx: 0;
-  --mds-ask-landing-dy: 1;
-  animation: mds-ask-landing-assemble
-    var(--mds-motion-brand-assemble-ms) var(--mds-motion-brand-welcome-ease)
-    var(--mds-motion-brand-assemble-delay-bottom) both;
-}
-
-.mds-ask-panel-welcome-mark [id='module-right'] {
-  --mds-ask-landing-dx: 1;
-  --mds-ask-landing-dy: 0;
-  animation: mds-ask-landing-assemble
-    var(--mds-motion-brand-assemble-ms) var(--mds-motion-brand-welcome-ease)
-    var(--mds-motion-brand-assemble-delay-right) both;
-}
-
-@keyframes mds-ask-landing-assemble {
-  from {
-    translate:
-      calc(var(--mds-ask-landing-dx) * var(--mds-ask-landing-unit) * 1px)
-      calc(var(--mds-ask-landing-dy) * var(--mds-ask-landing-unit) * 1px);
-    opacity: var(--mds-motion-brand-assemble-opacity-end);
-  }
-  to {
-    translate: 0 0;
-    opacity: 1;
-  }
-}
-
-/* §2.2's moment 2: THEN the question appears (motion.duration.md) —
-   after the assemble's total. */
 .mds-ask-panel-welcome-text {
   margin: 0;
   color: var(--mds-color-text-primary);
-  animation: mds-ask-landing-question
-    var(--mds-motion-duration-md) var(--mds-motion-ease-micro)
-    var(--mds-motion-brand-assemble-total) both;
-}
-
-@keyframes mds-ask-landing-question {
-  from {
-    opacity: 0;
-    translate: 0 var(--mds-space-8);
-  }
-  to {
-    opacity: 1;
-    translate: 0 0;
-  }
-}
-
-/* ك14 (تقليل الحركة): «لا دوران، ولا طيران، ولا انزلاق» — the assemble
-   never flies and the question appears in place; the suggestions'
-   slide rests with the suggestion rules below (both channels already
-   cover them). The FORCED channel (data-ds-motion-reduced on an
-   ancestor — the sim's MotionProvider) and the OS channel both rest
-   the landing. */
-[data-ds-motion-reduced='true'] .mds-ask-panel-welcome-mark [id='module-left'],
-[data-ds-motion-reduced='true'] .mds-ask-panel-welcome-mark [id='module-top'],
-[data-ds-motion-reduced='true'] .mds-ask-panel-welcome-mark [id='module-bottom'],
-[data-ds-motion-reduced='true'] .mds-ask-panel-welcome-mark [id='module-right'],
-[data-ds-motion-reduced='true'] .mds-ask-panel-welcome-text {
-  animation: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mds-ask-panel-welcome-mark [id='module-left'],
-  .mds-ask-panel-welcome-mark [id='module-top'],
-  .mds-ask-panel-welcome-mark [id='module-bottom'],
-  .mds-ask-panel-welcome-mark [id='module-right'],
-  .mds-ask-panel-welcome-text {
-    animation: none;
-  }
 }
 
 /* القرار 75(ز1) — the empty state's suggestions, ABOVE the box inside
@@ -341,6 +295,7 @@
   scroll-snap-type: x proximity;
   scroll-padding-inline: var(--mds-layout-screen-margin-phone);
   padding-inline-end: calc(var(--mds-layout-chip-gap) + var(--mds-layout-scroll-peek-min));
+  animation: mds-ask-panel-suggestions-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro) both;
 }
 
 .mds-ask-panel-suggestions::-webkit-scrollbar {
@@ -375,17 +330,7 @@
   font-weight: var(--mds-type-label-weight);
   color: var(--mds-color-text-primary);
   -webkit-tap-highlight-color: transparent;
-  /* §2.2 moment 3 (0.20.0): «والاقتراحات تنزلق من جهة النهاية إلى
-     مكانها» (motion.duration.lg، وتأخير بين كل اثنين) — the chip slides
-     in from the inline-end side once at the open; the pair delays ride
-     the nth-child rules below. The distance rides the space scale. */
-  animation: mds-ask-suggestion-slide
-    var(--mds-motion-duration-lg) var(--mds-motion-ease-micro) both;
-  --mds-ask-sugg-from: calc(-1 * var(--mds-space-16));
-}
-
-[dir='ltr'] .mds-ask-suggestion {
-  --mds-ask-sugg-from: var(--mds-space-16);
+  animation: mds-ask-panel-suggestions-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro) both;
 }
 
 .mds-ask-suggestion:active {
@@ -431,62 +376,9 @@
   color: var(--mds-color-text-secondary);
 }
 
-/* §2.2 moment 3 — the PAIRS' stagger (a delay between every two): the
-   first pair at once, the second after half the xs duration, the third
-   after a whole xs. */
-.mds-ask-panel-suggestions > .mds-ask-suggestion:nth-child(3),
-.mds-ask-panel-suggestions > .mds-ask-suggestion:nth-child(4) {
-  animation-delay: calc(var(--mds-motion-duration-xs) / 2);
-}
-
-.mds-ask-panel-suggestions > .mds-ask-suggestion:nth-child(5),
-.mds-ask-panel-suggestions > .mds-ask-suggestion:nth-child(6) {
-  animation-delay: var(--mds-motion-duration-xs);
-}
-
-@keyframes mds-ask-suggestion-slide {
-  from {
-    opacity: 0;
-    translate: var(--mds-ask-sugg-from) 0;
-  }
-  to {
-    opacity: 1;
-    translate: 0 0;
-  }
-}
-
-/* §2.3 (التمرير) — the jump-to-latest arrow: «المستخدم بعيد عن الآخر
-   بأكثر من 160: زر سهم 40 فوق المربع. لا نعيده بالقوة» — a 40 circle
-   (size.bar-button) in the 48 touch pattern (أ17: the touch box stays
-   transparent, the drawn circle rides a positioned ::after, the icon
-   above it), floating at the end side above the writing zone: surface
-   fill + surface-edge hairline + elevation.float so it stands over the
-   passing content and the fade. Pressing scrolls ONE smooth pass to the
-   bottom; nothing else ever forces the scroll back. */
-.mds-ask-panel-jump {
-  position: absolute;
-  inset-block-end: calc(var(--mds-ask-writing-size, 0px) + var(--mds-space-8));
-  inset-inline-end: var(--mds-layout-screen-margin-phone);
-  z-index: 1;
-}
-
-.mds-ask-panel-jump.mds-icon-button {
-  position: relative;
-  color: var(--mds-color-text-primary);
-}
-
-.mds-ask-panel-jump.mds-icon-button::after {
-  content: '';
-  position: absolute;
-  inset: calc((var(--mds-size-touch-min) - var(--mds-size-bar-button)) / 2);
-  border-radius: var(--mds-radius-full);
-  background-color: var(--mds-color-surface);
-  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
-  box-shadow: var(--mds-elevation-float);
-}
-
-.mds-ask-panel-jump.mds-icon-button svg {
-  position: relative;
+@keyframes mds-ask-panel-suggestions-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {

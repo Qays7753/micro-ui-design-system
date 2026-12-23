@@ -6022,26 +6022,6 @@ export declare const ar: {
         readonly kind: "placeholder";
         readonly text: "اكتب سؤالك…";
     };
-    'ask.thinkingStill': {
-        readonly kind: "help";
-        readonly text: "ما زلت أبحث…";
-    };
-    'ask.jumpLatest': {
-        readonly kind: "screen-reader";
-        readonly text: "اذهب إلى آخر المحادثة";
-    };
-    'ask.hintNormal': {
-        readonly kind: "placeholder";
-        readonly text: "اسأل أو اطلب…";
-    };
-    'ask.hintQuestion': {
-        readonly kind: "placeholder";
-        readonly text: "أو اكتب جوابك…";
-    };
-    'ask.hintCard': {
-        readonly kind: "placeholder";
-        readonly text: "أو اكتب ما تريد تغييره…";
-    };
     'ask.amountEntry': {
         readonly kind: "screen-reader";
         readonly text: "اكتب المبلغ";

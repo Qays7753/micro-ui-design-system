@@ -263,13 +263,6 @@
   --mds-layout-tab-badge-padding: 4px;
   --mds-layout-ask-turn-gap: 24px;
   --mds-layout-ask-measure: 328px;
-  /* MICRO-ASK-CHAT-1.0 §2.3 (التمرير): المسافة التي يبعدها المستخدم عن
-     آخر المحادثة فتستحق زر السهم — «المستخدم بعيد عن الآخر بأكثر من
-     160: زر سهم 40 فوق المربع». */
-  --mds-layout-ask-scroll-jump-after: 160px;
-  /* MICRO-ASK-CHAT-1.0 §2.3: حشوة فقاعة رسالة المستخدم عمودياً (10) —
-     السلم لا يحمل 10 فقيمة خاصة، والأفقي space.16. */
-  --mds-layout-ask-bubble-padding-block: 10px;
 
   /* Corner radii (BRIEF 5.4). */
   --mds-radius-2xs: 4px;

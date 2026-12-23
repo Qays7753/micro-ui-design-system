@@ -476,17 +476,6 @@ export const arDomains = {
   'ask.historyTitle': { kind: 'button', text: 'المحادثات السابقة' },
   'ask.button_name': { kind: 'button', text: 'اسأل مايكرو' },
   'ask.fieldPlaceholder': { kind: 'placeholder', text: 'اكتب سؤالك…' },
-  // MICRO-ASK-CHAT-1.0 §2.4 (0.20.0): after caption-after the thinking
-  // line «ما زلت أبحث…» beside the symbol.
-  'ask.thinkingStill': { kind: 'help', text: 'ما زلت أبحث…' },
-  // §2.3 (التمرير): the scroll-to-latest arrow above the box — the
-  // reader hears where it goes.
-  'ask.jumpLatest': { kind: 'screen-reader', text: 'اذهب إلى آخر المحادثة' },
-  // §3.3 (decision 9): the field's hint by situation — the app owns WHICH
-  // holds (the normal text only while the actions truly work).
-  'ask.hintNormal': { kind: 'placeholder', text: 'اسأل أو اطلب…' },
-  'ask.hintQuestion': { kind: 'placeholder', text: 'أو اكتب جوابك…' },
-  'ask.hintCard': { kind: 'placeholder', text: 'أو اكتب ما تريد تغييره…' },
   // §4.2 (القرار 84) — وضع المبلغ في مربع الكتابة نفسه: الرقم number-lg
   // والوحدة في النهاية، ولوحة الأرقام تحت المربع. الصفر لا يُرسل أبداً.
   'ask.amountEntry': { kind: 'screen-reader', text: 'اكتب المبلغ' },

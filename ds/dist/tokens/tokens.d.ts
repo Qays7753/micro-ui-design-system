@@ -277,8 +277,6 @@ export declare const tokens: {
         readonly "tab-badge-padding": 4;
         readonly "ask-turn-gap": 24;
         readonly "ask-measure": 328;
-        readonly "ask-scroll-jump-after": 160;
-        readonly "ask-bubble-padding-block": 10;
     };
     readonly radius: {
         readonly "2xs": 4;

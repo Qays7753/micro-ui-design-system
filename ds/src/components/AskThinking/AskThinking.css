@@ -39,12 +39,3 @@
   0%, 100% { opacity: 1; }
   50% { opacity: 0.4; }
 }
-
-/* MICRO-ASK-CHAT-1.0 §2.4 (0.20.0): the late working line «ما زلت أبحث…»
-   BESIDE the symbol — text-secondary caption at the symbol's baseline;
-   it appears after caption-after and stays until the answer's first
-   word takes the symbol's place. */
-.mds-ask-thinking-late {
-  color: var(--mds-color-text-secondary);
-  margin-inline-start: var(--mds-space-8);
-}

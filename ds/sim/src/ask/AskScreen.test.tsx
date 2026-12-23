@@ -70,10 +70,8 @@ describe('AskScreen — K2 (S4، خطة 1.8)', () => {
   test('K2.1: شاشة كاملة برقاقة السياق، وبلا زر «ابدأ الاستماع» في المحتوى', () => {
     renderAskScreen('owner');
     expect(document.querySelector('.mds-ask-panel-sheet--screen')).not.toBeNull();
-    // §2.1 (MICRO-ASK-CHAT-1.0): رقاقة السياق سطران — المشروع، وتحته «من: الشاشة»
-    const chip = document.querySelector('.mds-ask-context-chip') as HTMLElement;
-    expect(chip.textContent).toContain('ورشة الياسمين للخياطة');
-    expect(chip.querySelector('.mds-ask-context-chip-caption')?.textContent).toMatch(/^من: /);
+    // رقاقة السياق: الشاشة · المشروع · الدور
+    expect(document.querySelector('.mds-ask-context-chip')?.textContent).toContain('مالك');
     // K2.5: الصوت له مكان واحد — لا زر استماع في المحتوى
     expect(screen.queryByRole('button', { name: 'ابدأ الاستماع' })).toBeNull();
     // أزرار الرأس: المحادثات السابقة + الإغلاق (K2.1)
@@ -83,15 +81,15 @@ describe('AskScreen — K2 (S4، خطة 1.8)', () => {
     expect(document.querySelector('.mds-sheet-title')?.textContent).toBe('اسأل مايكرو');
   });
 
-  test('§2.2/K2.4: المحادثة الفارغة — البداية في الوسط (الرمز 64 ثم السؤال) واقتراحات فوق مربع الكتابة، والاقتراح يُرسل مباشرة', async () => {
+  test('75ز1/K2.4: المحادثة الفارغة — التحية في الوسط (الرمز 48 ثم السؤال) و4 اقتراحات فوق مربع الكتابة، والاقتراح يُرسل مباشرة', async () => {
     renderAskScreen('owner');
-    // §2.2 (MICRO-ASK-CHAT-1.0): البداية — الرمز 64 (size.ask-landing-symbol)
-    // ثم «كيف أساعدك اليوم؟» بنمط title-screen (المشروع صار في الرأس).
+    // القرار 75(ز1): التحية صارت عنقود اللوحة في وسط المحادثة الفارغة
+    // (الرمز 48 ثم السؤال بنمط title-section) لا جواب AskAnswer.
     expect(
       (document.querySelector('.mds-ask-panel-welcome-text') as HTMLElement)?.textContent,
-    ).toBe('كيف أساعدك اليوم؟');
+    ).toContain('كيف أساعدك في ورشة الياسمين للخياطة اليوم؟');
     const mark = document.querySelector('.mds-ask-panel-welcome-mark svg') as SVGSVGElement;
-    expect(mark.getAttribute('width')).toBe('64');
+    expect(mark.getAttribute('width')).toBe('48');
     // لا جواب في المحادثة الفارغة (لم يعد الترحيب AskAnswer)
     expect(document.querySelector('.mds-ask-answer')).toBeNull();
     const chips = document.querySelectorAll('.mds-ask-suggestion');
@@ -180,7 +178,7 @@ describe('AskScreen — K2 (S4، خطة 1.8)', () => {
     renderAskScreen(null);
     expect(
       (document.querySelector('.mds-ask-panel-welcome-text') as HTMLElement)?.textContent,
-    ).toBe('كيف أساعدك اليوم؟');
+    ).toContain('كيف أساعدك في');
     expect(document.querySelectorAll('.mds-ask-suggestion').length).toBe(0);
   });
 

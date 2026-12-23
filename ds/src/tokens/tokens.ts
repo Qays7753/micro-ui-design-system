@@ -308,9 +308,7 @@ export const tokens = {
     "tab-padding-bottom": 8,
     "tab-badge-padding": 4,
     "ask-turn-gap": 24,
-    "ask-measure": 328,
-    "ask-scroll-jump-after": 160,
-    "ask-bubble-padding-block": 10
+    "ask-measure": 328
   },
   "radius": {
     "2xs": 4,

@@ -1664,26 +1664,6 @@ export declare const arDomains: {
         readonly kind: "placeholder";
         readonly text: "اكتب سؤالك…";
     };
-    readonly 'ask.thinkingStill': {
-        readonly kind: "help";
-        readonly text: "ما زلت أبحث…";
-    };
-    readonly 'ask.jumpLatest': {
-        readonly kind: "screen-reader";
-        readonly text: "اذهب إلى آخر المحادثة";
-    };
-    readonly 'ask.hintNormal': {
-        readonly kind: "placeholder";
-        readonly text: "اسأل أو اطلب…";
-    };
-    readonly 'ask.hintQuestion': {
-        readonly kind: "placeholder";
-        readonly text: "أو اكتب جوابك…";
-    };
-    readonly 'ask.hintCard': {
-        readonly kind: "placeholder";
-        readonly text: "أو اكتب ما تريد تغييره…";
-    };
     readonly 'ask.amountEntry': {
         readonly kind: "screen-reader";
         readonly text: "اكتب المبلغ";
