@@ -404,10 +404,12 @@
 }
 
 /* ب3-4: the day names ride an opaque floor of their own, over the
-   rows rising under them at the fold. */
+   rows rising under them at the fold. (بند 180: الطبقة الخام 2 صارت
+   رمز layer.sticky — الترتيب داخل سياق تراكب حاوية التقويم اللاصقة
+   في المحاكاة لا يتغير: الأسماء فوق الصفوف والمقبض فوق الأسماء.) */
 .mds-month-grid--tile .mds-month-days {
   position: relative;
-  z-index: 2;
+  z-index: var(--mds-layer-sticky);
   background-color: var(--mds-color-canvas);
 }
 
@@ -466,9 +468,12 @@
 }
 
 /* أ3 state 5 — today: the terracotta ring OUTSIDE the tile, hugging
-   it — a box-shadow spread, so nothing ever shifts; the fill, number
-   and dot stay by their own state, and the ring STAYS when today is
-   selected (state 6). */
+   it — a 0-0-0 spread ring, so nothing ever shifts (بند 180: فشل
+   الفحص 13.28 كان في ذكر الأداة نصاً في هذا التعليق لا في الحلقة
+   نفسها — الحلقة 0 0 0 معفاة بنص الفحص — فأعيدت الحلقة كما كانت
+   حرفياً وعديلت الكلمة وحدها)؛ the fill, number and dot stay by
+   their own state, and the ring STAYS when today is selected
+   (state 6). */
 .mds-month-grid--tile .mds-month-cell-button--today .mds-month-tile {
   box-shadow: 0 0 0 var(--mds-border-signal-line) var(--mds-role-today-ring);
 }
@@ -540,7 +545,9 @@
   cursor: pointer;
   transform: translateY(var(--mds-month-handle-shift, 0));
   transition: none;
-  z-index: 3;
+  /* بند 180: الطبقة الخام 3 صارت رمز layer.bars — فوق صف الأسماء
+     (sticky) داخل الشبكة نفسها كما كان 3 فوق 2. */
+  z-index: var(--mds-layer-bars);
 }
 
 .mds-month-grid--tile .mds-month-collapse:focus-visible {
