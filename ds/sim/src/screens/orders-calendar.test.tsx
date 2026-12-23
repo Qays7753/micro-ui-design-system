@@ -131,9 +131,17 @@ describe('شاشة «الطلبات» (القرار 81أ) — تركيب مبا�
     expect(stateRef?.selectedDate).toBe('2026-12-01');
     const grid = document.querySelector('.mds-month-grid') as HTMLElement;
     expect(grid.getAttribute('data-month')).toBe('12/2026');
-    // والمكتمل (فارغ الطلب) لا شارة له — تمرير سريع على يوم بلا طلبات
+    // 1/12 صار يوم الـ15 طلباً (الوكيل الرابع — بيانات ورشة الياسمين):
+    // السهم يختار أول الشهر والقائمة له — العنوان يوم الـ15 طلباً وصفوفه فيه
+    // (العدّ يستثني صفوف الخروج h15: طلبا 27/11 يظهران يلفحان 120 قبل السقوط)
     const hd = document.querySelector('.sim-ordcal-hd') as HTMLElement;
-    expect(hd.textContent).toContain('لا طلبات');
+    expect(hd.textContent).toContain('الثلاثاء 01/12');
+    expect(hd.textContent).toContain('15 طلب');
+    const staying = [...document.querySelectorAll('.mds-order-row')].filter(
+      (r) => (r.closest('[data-sim-presence]') as HTMLElement)?.dataset.simPresence !== 'leaving',
+    );
+    expect(staying.length).toBe(15);
+    expect(staying[0]!.textContent).toContain('فستان خطوبة');
     // والعودة إلى شهر اليوم: السهم يعيد اليوم نفسه (ج3: وإن كان الشهر
     // الحالي: اليوم)
     const prev = screen.getByRole('button', { name: 'الشهر السابق' });
