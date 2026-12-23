@@ -238,7 +238,9 @@ export function initialState(): SimState {
       { id: 'PS1', name: 'إيجار المحل', amount: 45_000, firstDueOn: '2026-10-01', repeat: 'monthly', category: 'إيجار', stoppedOn: null, source: 'user' },
       { id: 'PS2', name: 'كهرباء وماء', amount: 205_000, firstDueOn: '2026-11-15', repeat: 'monthly', category: 'كهرباء وماء', stoppedOn: null, source: 'user' },
       { id: 'PS3', name: 'اشتراك منصة المتجر', amount: 7_500, firstDueOn: '2026-12-20', repeat: 'none', category: 'اشتراكات', stoppedOn: null, source: 'user' },
-      { id: 'PS4', name: 'دين مورّد الأقمشة', amount: 250_000, firstDueOn: '2026-11-25', repeat: 'none', category: 'مشتريات', stoppedOn: null, source: 'debt', linkedDebtId: 'د3' },
+      /* conf91 ج3 (2.2): ديون «عليك» لم تعد source:'debt' في الجدول —
+         تُقرأ من state.debts بdueDate (overdueDebtPayments).
+         د3 بلا dueDate فلا يظهر (L8). */
     ] as { id: string; name: string; amount: number; firstDueOn: string; repeat: 'none' | 'monthly'; category: string; stoppedOn: string | null; source: 'user' | 'debt'; linkedDebtId?: string }[]).map((p) => ({ ...p })),
     paymentOccurrences: [],
     /* «راجع فلوسك» (الجزء 3): بذرة واقعية — آخر مراجعة قبل يومين نظيفة

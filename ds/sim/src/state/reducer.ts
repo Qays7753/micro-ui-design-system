@@ -17,6 +17,7 @@ import type { CollectPayInput, ExpenseInput, NewDebt, OwnerMoneyInput, TransferI
 import { MARKET_BROWSE_SCREENS } from './types';
 import { deliveryReducer } from '../delivery/reducer';
 import { marketReducer } from './marketReducer';
+import { occurrencesOf } from './paymentSchedule';
 import { pricingReducer } from './pricingReducer';
 
 const nowTime = (): string => '12:30';
@@ -508,10 +509,20 @@ export function reducer(state: SimState, action: SimAction): SimState {
       };
     }
     case 'paymentSchedule/edit': {
-      // PS-9: تعديل موعد شهري يسري على الدفعات المفتوحة
-      // القادمة وحدها (المولد يقرأ الجدول فورًا).
+      // PS-9 (conf92): تعديل الموعد يسري على الدفعات القادمة وحدها.
+      // كل دفعة ماضية (dueOn < اليوم) — مفتوحة أو مدفوعة أو متخطاة —
+      // تُخزَّن بمبلغها الحالي قبل الرقعة، فتقرأها occurrencesOf
+      // المخزنةَ فلا يعاد توليدها بالمبلغ الجديد.
+      const before = state.paymentSchedules.find((p) => p.id === action.id);
+      if (!before) return state;
+      const isPast = (dueOn: string) => dueOn < SIM_TODAY;
+      const existingIds = new Set(state.paymentOccurrences.map((o) => o.id));
+      const materialized = occurrencesOf(before, state.paymentOccurrences, SIM_TODAY)
+        .filter((o) => isPast(o.dueOn) && !existingIds.has(o.id))
+        .map((o) => ({ ...o }));
       return {
         ...state,
+        paymentOccurrences: [...state.paymentOccurrences, ...materialized],
         paymentSchedules: state.paymentSchedules.map((p) =>
           p.id === action.id ? { ...p, ...action.patch } : p,
         ),
@@ -538,6 +549,70 @@ export function reducer(state: SimState, action: SimAction): SimState {
         paymentOccurrences: existing
           ? state.paymentOccurrences.map((o) => (o.id === rec.id ? rec : o))
           : [...state.paymentOccurrences, rec],
+      };
+    }
+    case 'payment/pay': {
+      // conf91 ج3 — PS-4: العملية وإغلاق الدفعة في معاملة واحدة،
+      // بمعرّف ينتجه reducer (لا الواجهة)، ومفتاح dedupeKey يجعل
+      // الحفظ مرتين عملية واحدة (L4). مصروف الموعد أو سداد الدين.
+      if (action.input.amount <= 0) return state;
+      if (action.dedupeKey && state.ui.lastPayDedupe === action.dedupeKey) return state;
+      const sched = state.paymentSchedules.find((x) => x.id === action.input.scheduleId);
+      const existing = state.paymentOccurrences.find(
+        (o) => o.scheduleId === action.input.scheduleId && o.dueOn === action.input.dueOn,
+      );
+      const m: import('../data/types').Movement = {
+        id: nextMovementId(state.movements),
+        date: SIM_TODAY,
+        time: nowTime(),
+        type: 'out',
+        op: action.input.op,
+        ...(action.input.op === 'expense'
+          ? { category: (action.input.category ?? 'other') as import('../data/types').ExpenseCategory }
+          : {}),
+        fund: action.input.fund,
+        amount: action.input.amount,
+        party: action.input.party,
+        note: action.input.note ?? `دفعت · ${sched?.name ?? ''} (${action.input.dueOn})`,
+        saved: true,
+      };
+      const rec: import('./paymentSchedule').PaymentOccurrence = existing
+        ? { ...existing, state: 'paid', linkedMovementId: m.id }
+        : {
+            id: `${action.input.scheduleId}:${action.input.dueOn}`,
+            scheduleId: action.input.scheduleId,
+            dueOn: action.input.dueOn,
+            amount: action.input.amount,
+            state: 'paid',
+            linkedMovementId: m.id,
+          };
+      return {
+        ...state,
+        movements: [...state.movements, m],
+        paymentOccurrences: existing
+          ? state.paymentOccurrences.map((o) => (o.id === rec.id ? rec : o))
+          : [...state.paymentOccurrences, rec],
+        ui: { ...state.ui, lastPayDedupe: action.dedupeKey ?? null },
+      };
+    }
+    case 'movement/delete': {
+      // conf91 ج3 — PS-7: حذف العملية (أو عكسها) من أي مكان يعيد
+      // الدفعة المرتبطة بها إلى open والرصيد يعود (حذف لا عكس:
+      // العكس في حركات مانج للمبيعات والتحصيلات فقط).
+      const m = state.movements.find((x) => x.id === action.id);
+      if (!m) return state;
+      return {
+        ...state,
+        movements: state.movements.filter((x) => x.id !== action.id),
+        paymentOccurrences: state.paymentOccurrences.map((o) =>
+          o.linkedMovementId === action.id
+            ? ({
+                ...o,
+                state: 'open' as const,
+                linkedMovementId: null,
+              } as import('./paymentSchedule').PaymentOccurrence)
+            : o,
+        ),
       };
     }
     case 'paymentOccurrence/skip': {

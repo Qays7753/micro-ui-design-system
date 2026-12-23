@@ -66,19 +66,21 @@ describe('شاشة «مواعيد الدفع» — 3.1 التركيب', () => {
     expect(has('فات موعدها')).toBe(true);
     expect(has('إيجار المحل')).toBe(true);
     expect(has('كهرباء وماء')).toBe(true);
-    expect(has('دين مورّد الأقمشة')).toBe(true);
+    // conf91 ج3 (2.2): ديون «عليك» لم تعد source:'debt' في الجدول —
+    // تُقرأ من state.debts بdueDate، ود3 (مورّد الأقمشة) بلا تاريخ
+    // فلا يظهر هنا (L8) — يبقى في «لمين عليك».
     // «أضف موعداً» زر أساسي
     expect(screen.getAllByRole('button', { name: 'أضف موعداً' }).length).toBeGreaterThanOrEqual(1);
   });
 
-  test('«يبقى بعدها» من البذرة الحية: 595.500 − 545.000 = 50.500 موجبة', async () => {
+  test('«يبقى بعدها» من البذرة الحية: 595.500 − 295.000 = 300.500 (conf91 ج3: دين المورّد PS4 خرج من الجدول إلى state.debts) موجبة', async () => {
     await openScreen();
     // البذرة الحية: الرصيد 595.500 والمفتوح المستحق حتى آخر
-    // نوفمبر (إيجار شهرين + كهرباء + دين المورّد) 545.000
+    // نوفمبر (إيجار شهرين + كهرباء) 295.000 — دين المورّد د3 بلا dueDate فلا يدخل (L8)
     // ⇒ «يبقى بعدها» 50.500 موجبة. الحالة السالبة «ينقصك»
     // يغطيها كاسر المنطق L7 في paymentSchedule.test.
     expect(has('يبقى بعدها')).toBe(true);
-    expect(document.body.textContent).toContain('50.500');
+    expect(document.body.textContent).toContain('300.500');
   });
 });
 
