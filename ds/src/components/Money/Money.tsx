@@ -4,8 +4,10 @@
  * - The digits and the sign sit inside a LTR isolation (<bdi dir="ltr">); the
  *   unit «د» follows the number with the token unit gap, and the amount
  *   never wraps (white-space: nowrap).
- * - Signs: in «+», out «−» (U+2212), transfer none; the sign carries the
- *   number's own color — an outgoing amount is NOT red (BRIEF 8).
+ * - Signs (القرار 85 §1 rule 5): ONE sign in all of manage — «−» (U+2212)
+ *   — and it means BELOW ZERO alone; directions render unsigned magnitudes
+ *   and the circle/color carry the meaning. Below zero renders red; a
+ *   known zero stays ordinary everywhere (§2.2).
  * - Hidden amounts come from the app-owned context, never a prop (23.22):
  *   the component renders exactly «•••• د» (no sign, no fils, debt word
  *   kept) and keeps every digit out of the DOM — not even the screen-reader
@@ -21,7 +23,7 @@
 import { useEffect } from 'react';
 import { getMoneyTexts, t } from '../../i18n/ar';
 import { useAmountVisibility } from '../../lib/amount-visibility';
-import { formatMoney, type MoneyInput, type MoneyResult } from '../../lib/format-money';
+import { formatMoney, type MoneyDirection, type MoneyInput, type MoneyResult } from '../../lib/format-money';
 import { amountComparable, useValueSwap } from '../../motion/use-value-swap';
 import type { ReactNode } from 'react';
 import type { MoneyProps } from './Money.types';
@@ -46,28 +48,37 @@ export function Money({
   const { hidden: contextHidden } = useAmountVisibility();
   const hidden = contextHidden && value !== null && value !== undefined;
 
-  // §3.1 ن-خ13's constraint: with in/out the value must be ≥ 0 — a
-  // negative with a direction renders WITHOUT it (the value's own
-  // sign) and warns in development.
+  // The ≥ 0 constraint (القرار 85 keeps it): a negative value with a
+  // direction renders BELOW-ZERO red without it and warns in development.
   const negativeInput =
     typeof value === 'number' ? value < 0
     : typeof value === 'string' ? value.trim().startsWith('-') || value.trim().startsWith('−')
     : false;
-  let effectiveDirection = direction;
-  if (direction !== 'none' && (negativeInput || hidden)) {
+  let effectiveDirection: 'none' | MoneyDirection =
+    direction !== 'none' ? direction : flow ?? 'none';
+  if (effectiveDirection !== 'none' && (negativeInput || hidden)) {
     if (negativeInput && process.env.NODE_ENV !== 'production') {
-      // eslint-disable-next-line no-console -- the spec's own dev warning (§3.1)
-      console.warn('Money: a negative value with direction renders without it (spec 3.1: the value must be >= 0).');
+      // eslint-disable-next-line no-console -- the spec's own dev warning
+      console.warn('Money: a negative value with direction renders below-zero red without it (decision 85: the value must be >= 0).');
     }
     effectiveDirection = 'none';
   }
 
-  // direction (manage, §3.1) and flow (brief) are the same axis —
-  // manage's newer name wins when both are passed.
-  const flowForFormat =
-    effectiveDirection === 'in' ? 'in' : effectiveDirection === 'out' ? 'out' : flow;
+  // القرار 85 توضيح 2: `direction` is the unified name and `flow` its old
+  // alias with the SAME new behavior (the color included) — direction wins
+  // when both are passed.
+  const dirForFormat: MoneyDirection | undefined =
+    effectiveDirection !== 'none' ? effectiveDirection : undefined;
 
-  const result = formatMoney(value, { flow: flowForFormat, debt, hidden, texts: getMoneyTexts() });
+  const result = formatMoney(value, { direction: dirForFormat, debt, hidden, texts: getMoneyTexts() });
+  // §2.2: a KNOWN zero renders ordinary in every case («صفر معروف عادي،
+  // في كل مكان») — the direction classes never paint a zero.
+  const zero = !result.missing && !result.hidden && result.sign === '' && result.int === '0';
+  // §8 fix 1: a number above 7 خانات (the displayed integer with its
+  // separators + the fils) shrinks ONE step so it never leaves its tile —
+  // lg 28 → 22, hero 40 → 28 (the hidden bullets and «—» never shrink).
+  const longNumber =
+    !result.missing && !result.hidden && (result.int + result.frac).length > 7;
 
   // ح17 (A10): the swap trigger is a real value change after the first
   // paint WITH the amounts visible — the hidden crossfade (23.22) and the
@@ -82,7 +93,16 @@ export function Money({
     'mds-money',
     `mds-money--${size}`,
     size === 'lg' ? 'mds-number-lg' : '',
-    effectiveDirection === 'in' ? 'mds-money--in' : '',
+    // The meaning's color (§7) — dropped for a known zero, for hidden
+    // amounts («يختفي كل لون», §6) and for the below-zero red that
+    // needs no direction (its «−» is the one sign in all of manage).
+    effectiveDirection === 'in' && !zero ? 'mds-money--in' : '',
+    effectiveDirection === 'out' && !zero ? 'mds-money--out' : '',
+    effectiveDirection === 'transfer' && !zero ? 'mds-money--transfer' : '',
+    effectiveDirection === 'loss' && !zero ? 'mds-money--loss' : '',
+    result.sign === '−' ? 'mds-money--below' : '',
+    hidden ? 'mds-money--hidden' : '',
+    longNumber && (size === 'lg' || size === 'hero') ? 'mds-money--shrunk' : '',
     muted ? 'mds-money--muted' : '',
     unknown ? 'mds-money--unknown' : '',
     disabled ? 'mds-money--disabled' : '',
@@ -91,14 +111,16 @@ export function Money({
     .filter(Boolean)
     .join(' ');
 
-  // §3.1 ق2: direction="in" never reads on the hero's brand-anchor —
-  // the green is ignored there (warned once in development).
+  // §2.6 (القرار 85): on the dark card the number is ALWAYS white —
+  // no green, no red, no petrol reads on the anchor; the loss and the
+  // below-zero states speak through their badges, never the digits.
+  // Warned once in development for every direction.
   useEffect(() => {
-    if (effectiveDirection !== 'in' || !ref || typeof ref === 'function') return;
+    if (effectiveDirection === 'none' || !ref || typeof ref === 'function') return;
     const host = (ref as { current?: HTMLElement | null }).current;
     if (host?.closest('.mds-hero-surface') && process.env.NODE_ENV !== 'production') {
-      // eslint-disable-next-line no-console -- the spec's own dev warning (§3.1 ق2)
-      console.warn('Money: direction=in is ignored on HeroSurface - the green does not read on brand-anchor (spec 3.1, criterion 2).');
+      // eslint-disable-next-line no-console -- the spec's own dev warning
+      console.warn('Money: a direction color never reads on HeroSurface - the number is always white there (decision 85, section 2.6).');
     }
   }, [effectiveDirection, ref]);
 
@@ -116,7 +138,7 @@ export function Money({
   // flash and slides the new one in. The old layer renders the SAME visual
   // markup with the previous value (formatMoney owns the shape).
   const renderVisual = (v: MoneyInput): ReactNode => {
-    const r = v === value ? result : formatMoney(v, { flow: flowForFormat, debt, hidden, texts: getMoneyTexts() });
+    const r = v === value ? result : formatMoney(v, { direction: dirForFormat, debt, hidden, texts: getMoneyTexts() });
     return renderMoneyVisual(r, { hidden, unknown });
   };
 

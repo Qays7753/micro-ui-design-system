@@ -341,9 +341,14 @@ describe('Tile boxes-grid contracts (البند 152 — 75ج أ.1)', () => {
     vi.useRealTimers();
   });
 
-  it('القرار 79 (§1): خانات الرقم العشرية في بلطات «فلوسك» بلون text-secondary — كما سطر الميتريك اليوم (23.8)', () => {
+  it('القرار 85 (§5): خانات الرقم العشرية بلون text-secondary للرقم العادي وحده — القاعدة انتقلت إلى Money نفسها فلا نسخة مقصورة في البلطة', () => {
+    // القرار 79's scoped copy is GONE from Tile.css — a COLORED tile number
+    // (the لك/عليك circles) keeps one color for sign+dinars+fils together,
+    // and the ordinary number still rests its fils through Money's base rule.
     const css = readFileSync(join(__dirname, 'Tile.css'), 'utf8');
-    expect(css).toMatch(/\.mds-tile-value[^{]*\.mds-money-fraction\s*\{[^}]*--mds-color-text-secondary/s);
+    expect(css).not.toMatch(/\.mds-tile-value[^{]*\.mds-money-fraction\s*\{/s);
+    const moneyCss = readFileSync(join(__dirname, '../Money/Money.css'), 'utf8');
+    expect(moneyCss).toMatch(/\.mds-money \.mds-money-fraction\s*\{[^}]*--mds-color-text-secondary/s);
   });
 });
 

@@ -120,6 +120,22 @@ export declare const arDomains: {
         readonly kind: "title";
         readonly text: "صف حركة مالية";
     };
+    readonly 'movement.badgeUnsaved': {
+        readonly kind: "badge";
+        readonly text: "لم يُحفظ";
+    };
+    readonly 'movement.badgeCancelled': {
+        readonly kind: "badge";
+        readonly text: "ملغاة";
+    };
+    readonly 'movement.badgeBelowZero': {
+        readonly kind: "badge";
+        readonly text: "صارت تحت الصفر";
+    };
+    readonly 'movement.wasAmount': {
+        readonly kind: "screen-reader";
+        readonly text: "كان المبلغ";
+    };
     readonly 'lab.h.transferRow': {
         readonly kind: "title";
         readonly text: "صف تحويل صندوقين";
