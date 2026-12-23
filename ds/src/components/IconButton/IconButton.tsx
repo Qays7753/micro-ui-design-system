@@ -58,13 +58,15 @@ export function IconButton({
     .join(' ');
 
   return (
+    /* ف1: pressProps BEFORE rest — the caller's own onClick (if any) wins
+       over the hook's keyboard fallback (one press, one call). */
     <button
       ref={ref}
       id={id}
       style={style}
       data-ds-check="icon-button"
-      {...rest}
       {...pressProps}
+      {...rest}
       type="button"
       className={classes}
       aria-label={label}

@@ -1256,7 +1256,7 @@ export function App() {
           <ActionBar label={t('a.save')} onPress={saveFullSheet} loading={fullSheetSaving} leading />
         </Sheet>
       ) : null}
-      {toastText ? <Toast label={toastText} onDismiss={() => setToastText(null)} /> : null}
+      {toastText ? <Toast data-lab-live-toast="" label={toastText} onDismiss={() => setToastText(null)} /> : null}
       {linkedOpen ? (
         <Sheet label={t('lab.linkedDetail')} onDismiss={() => setLinkedOpen(null)}>
           <div className="lab-note">{linkedOpen.label}</div>
@@ -1878,7 +1878,9 @@ export function App() {
           <h2 className="lab-title">{t('lab.h.button')}<span className="lab-tech">{t('title.button')}</span></h2>
           <div className="lab-row">
             <span className="lab-label">{t('variant.primary')}</span>
-            <Button data-ds-check="button-md" onClick={() => setToastText(t('toast.movementSaved'))}>{t('button.recordMovement')}</Button>
+            {/* ف1: السطر المرجعي للضغط — onPress وحده (اللمس والماوس من
+                use-press، وEnter/Space من مسار لوحة المفاتيح فيه). */}
+            <Button data-ds-check="button-md" data-lab-press-only="" onPress={() => setToastText(t('toast.movementSaved'))}>{t('button.recordMovement')}</Button>
           </div>
           <div className="lab-row">
             <span className="lab-label">{t('variant.secondary')}</span>
@@ -4148,14 +4150,17 @@ export function App() {
                     {
                       label: t('orders.ordersOfDay', { day: '27/11' }),
                       rows: [
-                        { label: parties[0], caption: t('row.sampleCaption'), time: t('row.sampleTime'), tone: 'waiting' },
-                        { label: parties[2], caption: t('row.sampleCaption'), time: t('row.sampleTime') },
+                        // القرار 83 (المنتج أولاً): العنوان المنتج، واسم
+                        // المستفيد سطر ثانوي — والعلامة تُبنى من العنوان
+                        // لا من اسم الشخص.
+                        { label: t('row.sampleProduct'), caption: parties[0], time: t('row.sampleTime'), tone: 'waiting' },
+                        { label: t('row.sampleProduct'), caption: parties[2], time: t('row.sampleTime') },
                       ],
                     },
                     {
                       label: t('orders.ordersOfDay', { day: '30/11' }),
                       rows: [
-                        { label: parties[3], caption: t('row.sampleCaption'), time: t('row.sampleTime'), tone: 'done' },
+                        { label: t('row.sampleProduct'), caption: parties[3], time: t('row.sampleTime'), tone: 'done' },
                       ],
                     },
                   ]}

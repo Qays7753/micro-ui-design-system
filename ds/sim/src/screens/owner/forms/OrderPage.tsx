@@ -172,10 +172,9 @@ export function OrderPage({ order, onDismiss }: { order: Order; onDismiss: () =>
         more.length ? (
           <IconButton
             label="إجراءات"
+            // ف1: use-press يستمع للوحة المفاتيح الآن — onPress وحده
+            // يفتح بـEnter/Space أيضاً (29.1)، فحُذف onClick الج1-1.
             onPress={() => setMenuOpen(true)}
-            // ج1-1: use-press لا يستمع للوحة المفاتيح — onClick
-            // هنا يجعل Enter/Space يفتح القائمة أيضًا (29.1).
-            onClick={() => setMenuOpen(true)}
           >
             <span aria-hidden="true">⋯</span>
           </IconButton>
