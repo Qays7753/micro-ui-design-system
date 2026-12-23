@@ -12,7 +12,7 @@
  * The host passes the grid's fold handle (foldRef) and its own month
  * and week steppers; the hook returns the week state (a React state
  * that flips ONLY at the boundary — no re-render per frame) and the
- * handle's toggle for onFoldToggle. Nothing here touches React state
+ * handle's toggle for onToggle. Nothing here touches React state
  * on the scroll path: one rAF-batched setFold per frame (ب3-6), the
  * geometry measured from the grid itself (ب3-7), so 200% holds.
  */

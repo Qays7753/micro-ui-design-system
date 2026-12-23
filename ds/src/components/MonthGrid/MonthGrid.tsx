@@ -137,7 +137,7 @@ export function MonthGrid({
   onCollapsedChange,
   collapseProgress,
   foldRef,
-  onFoldToggle,
+  onToggle,
   onChange,
   className,
   id,
@@ -506,7 +506,7 @@ export function MonthGrid({
           setFold) whose press reports to the host (the page scrolls to
           the other end). */}
       {tile ? (
-        <FoldHandle onPress={() => onFoldToggle?.()} />
+        <FoldHandle onPress={() => onToggle?.()} />
       ) : collapsible ? (
         <CollapseHandle collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)} />
       ) : null}

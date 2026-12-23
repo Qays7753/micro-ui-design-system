@@ -443,7 +443,7 @@ export function OrdersScreen() {
                 mode="single"
                 cellShape="tile"
                 foldRef={gridRef}
-                onFoldToggle={fold.toggle}
+                onToggle={fold.toggle}
                 today={SIM_TODAY}
                 value={isoToDmy(selected)}
                 items={monthItems}
@@ -531,8 +531,16 @@ export function OrdersScreen() {
                             onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
                             trailing={
                               <>
-                                {/* فحص 21 (R3): الوقت «11:00 ص» داخل عزل الاتجاه — نمط الأداة نفسه (dir). */}
-                                {o.time ? <span className="sim-orow-time" dir="ltr">{time12(o.time)}</span> : null}
+                                {/* فحص 21 (R3) والمطابقة مع الصورة معاً: أرقام
+                                    الوقت داخل عزل bdi dir=ltr والصاد/الميم
+                                    خارجهما (نمط IsolatedText نفسه) — عزل
+                                    السطر كله بdir=ltr كان يجتاز الفاحص
+                                    لكنه يقلب الصيغة بصرياً «ص 11:00»
+                                    خلافاً للصورة (القياس: الأرقام أقصى
+                                    اليمين والصاد أقصى اليسار). */}
+                                {o.time ? (
+                                  <span className="sim-orow-time">{IsolatedText({ text: time12(o.time) ?? '' })}</span>
+                                ) : null}
                                 {(() => {
                                   const s = STATUS[orderStatusOf(o)];
                                   return s ? <StatusBadge tone={s.tone} label={s.label} /> : null;

@@ -5900,7 +5900,7 @@ function LabTileFoldGarden() {
           cellShape="tile"
           data-ds-check="month-grid-tile"
           foldRef={gridRef}
-          onFoldToggle={fold.toggle}
+          onToggle={fold.toggle}
           today="2026-12-22"
           value={selected}
           items={{

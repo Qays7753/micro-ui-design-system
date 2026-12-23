@@ -96,7 +96,7 @@ export interface MonthGridProps extends Omit<HTMLAttributes<HTMLDivElement>, 'on
   foldRef?: Ref<MonthGridFoldHandle>;
   /** Reports the collapse handle's press — the host scrolls the page
    *  to the other fold end (the engine's toggle). Tile only. */
-  onFoldToggle?: () => void;
+  onToggle?: () => void;
   /** K3.2: mount the collapse handle under the grid — a real button
    *  (48-high touch area at the grid's full width) with aria-expanded
    *  and the name «اطوِ إلى أسبوع» / «اعرض الشهر كاملاً». Pressing it

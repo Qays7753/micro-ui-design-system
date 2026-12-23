@@ -842,16 +842,16 @@ describe('MonthGrid tile — MICRO-ORDERS-CALENDAR-1.0 (أ2/أ3)', () => {
 
   it('the fold handle: a real button named by the standard, the 24 zone — and NOTHING below the fold edge (أ1-5/ب3-2)', () => {
     pinToday();
-    const onFoldToggle = vi.fn();
+    const onToggle = vi.fn();
     const { container } = render(
-      <MonthGrid month={NOVEMBER} mode="single" cellShape="tile" onFoldToggle={onFoldToggle} today="2026-11-27" />,
+      <MonthGrid month={NOVEMBER} mode="single" cellShape="tile" onToggle={onToggle} today="2026-11-27" />,
     );
     const handle = container.querySelector('.mds-month-collapse') as HTMLButtonElement;
     expect(handle.tagName).toBe('BUTTON');
     expect(handle.getAttribute('aria-label')).toBe('اطوِ إلى أسبوع');
     expect(handle.getAttribute('aria-expanded')).toBe('true');
     press(handle);
-    expect(onFoldToggle).toHaveBeenCalledTimes(1);
+    expect(onToggle).toHaveBeenCalledTimes(1);
     const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
     expect(css).toMatch(/--tile \.mds-month-collapse \{[^}]*block-size: var\(--mds-space-24\)/s);
     // ب3-2 — the ROOT clips at the fold edge (the handle's translated

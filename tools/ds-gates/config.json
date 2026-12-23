@@ -413,7 +413,22 @@
     "weight",
     "welcome",
     "whatsAppLabel",
-    "year"
+    "year",
+    "foldRef",
+    "setFold",
+    "foldDistance",
+    "isFolded",
+    "root",
+    "grid",
+    "onMonthStep",
+    "onWeekStep",
+    "scroller",
+    "isWeek",
+    "toggle",
+    "scrollTo",
+    "hideJump",
+    "weekArrows",
+    "onStep"
   ],
   "banned_props_jsx": [
     "onLongTap",

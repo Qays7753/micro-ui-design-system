@@ -8427,7 +8427,7 @@ function Ja({
   onCollapsedChange: p,
   collapseProgress: f,
   foldRef: g,
-  onFoldToggle: b,
+  onToggle: b,
   onChange: k,
   className: y,
   id: A,
