@@ -71,30 +71,34 @@ export function AskComputedResult({
         data-ds-check="ask-computed-result"
         {...rest}
       >
-        <bdi
-          className={[
-            'mds-ask-computed-value',
-            'mds-type-number-lg',
-            direction !== undefined ? `mds-ask-computed-value--${direction}` : '',
-          ]
-            .filter(Boolean)
-            .join(' ')}
-          dir="ltr"
-        >
-          {value}
-          {trailing ? ` ${trailing}` : ''}
-        </bdi>
+        <div className="mds-ask-computed-row">
+          <bdi
+            className={[
+              'mds-ask-computed-value',
+              'mds-type-number-lg',
+              direction !== undefined ? `mds-ask-computed-value--${direction}` : '',
+            ]
+              .filter(Boolean)
+              .join(' ')}
+            dir="ltr"
+          >
+            {value}
+            {trailing ? ` ${trailing}` : ''}
+          </bdi>
+          {/* §2.3: «كيف حُسبت؟» في النهاية — on the number's own row, at the
+              end side, between the hairlines. */}
+          <button
+            type="button"
+            className="mds-ask-computed-link mds-type-label"
+            aria-label={t('sr.howCalculated', { label })}
+            onClick={() => setOpen(true)}
+          >
+            {t('ask.howCalculated')}
+          </button>
+        </div>
         {items.caption ? (
           <p className="mds-ask-computed-context mds-type-caption">{isolateCaption(items.caption)}</p>
         ) : null}
-        <button
-          type="button"
-          className="mds-ask-computed-link mds-type-label"
-          aria-label={t('sr.howCalculated', { label })}
-          onClick={() => setOpen(true)}
-        >
-          {t('ask.howCalculated')}
-        </button>
       </div>
       {open ? (
         <Sheet label={t('ask.numberSource')} onDismiss={() => setOpen(false)}>

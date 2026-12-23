@@ -85,30 +85,42 @@ export function IncomeListScreen() {
   const byCat = expensesByCategory(input, range);
   const empty = f.sales === 0 && f.returnsAndDiscounts === 0 && f.expenses === 0;
 
+  /* القرار 85 §2.4: ألوان قائمة الدخل — المبيعات وصافيها أخضر،
+     والمردودات والمصاريف وبنودها بترولية بلا «−» (ف1)، وصافي الربح
+     أخضر، والخسارة «خسارتك» حمراء بلا إشارة (ف12)، والصفر «لا ربح ولا
+     خسارة» عادي. الشاشة تمرر المعنى وحده. */
   const rows: StatementRow[] = [
-    { mode: 'item', label: 'المبيعات', amount: { value: moneyText(f.sales) } },
-    // §4.2: المرتجعات بإشارتها — والمكوّن يرسم السالب بإشارته بلا لون.
-    { mode: 'item', label: 'المرتجعات والخصومات', amount: { value: moneyText(f.returnsAndDiscounts) } },
-    { mode: 'subtotal', label: 'صافي المبيعات', amount: { value: moneyText(f.netSales) } },
-    { mode: 'item', label: 'المصاريف', amount: { value: moneyText(-f.expenses) } },
+    { mode: 'item', label: 'المبيعات', amount: { value: moneyText(f.sales), direction: 'in' } },
+    { mode: 'item', label: 'المرتجعات والخصومات', amount: { value: moneyText(Math.abs(f.returnsAndDiscounts)), direction: 'out' } },
+    { mode: 'subtotal', label: 'صافي المبيعات', amount: { value: moneyText(f.netSales), direction: 'in' } },
+    { mode: 'item', label: 'المصاريف', amount: { value: moneyText(f.expenses), direction: 'out' } },
     ...byCat.map(
       (c): StatementRow => ({
         mode: 'item',
         indent: 1,
         label: CATEGORY_WORDS[c.category] ?? c.category,
-        amount: { value: moneyText(-c.amount) },
+        amount: { value: moneyText(c.amount), direction: 'out' },
       }),
     ),
     // معيار 23: 1,200 − 50 = 1,150 ثم −450 = 700 — وصافي الربح = بطل اللوحة.
-    { mode: 'total', label: 'صافي الربح', amount: { value: moneyText(f.netProfit) } },
+    f.netProfit > 0
+      ? { mode: 'total', label: 'صافي الربح', amount: { value: moneyText(f.netProfit), direction: 'in' } }
+      : f.netProfit < 0
+        ? { mode: 'total', label: 'خسارتك', amount: { value: moneyText(-f.netProfit), direction: 'loss' } }
+        : { mode: 'total', label: 'لا ربح ولا خسارة', amount: { value: moneyText(0) } },
   ];
   if (f.equipment !== null) {
-    rows.push({ mode: 'item', indent: 1, label: 'منها معدات', amount: { value: moneyText(f.equipment) } });
+    rows.push({ mode: 'item', indent: 1, label: 'منها معدات', amount: { value: moneyText(f.equipment), direction: 'out' } });
   }
   // نقص في المواصفة (قرارات اللوحة): سطر الفرق غير المفسَّر يظهر هنا
   // أيضاً، تحت «صافي الربح» وليس جزءاً منه، إن لم يكن صفراً (P-31 بند 8).
+  // القرار 85 §2.4: عادي، ومعه «نقص» أو «زيادة» — الكلمة تحل محل الإشارة.
   if (f.unexplained !== 0) {
-    rows.push({ mode: 'item', label: 'الفرق غير المفسَّر', amount: { value: moneyText(f.unexplained) } });
+    rows.push({
+      mode: 'item',
+      label: `الفرق غير المفسَّر — ${f.unexplained < 0 ? 'نقص' : 'زيادة'}`,
+      amount: { value: moneyText(Math.abs(f.unexplained)) },
+    });
   }
 
   const sections: StatementSection[] = empty
@@ -151,7 +163,7 @@ export function FinancialPositionScreen() {
         amount: { value: moneyText(b.balance), unknown: unknown || undefined },
       }),
     ),
-    { mode: 'item', label: 'المستحقات لك', amount: { value: moneyText(h.receivables), unknown: unknown || undefined } },
+    { mode: 'item', label: 'المستحقات لك', amount: { value: moneyText(h.receivables), unknown: unknown || undefined, direction: 'in' } },
     // البند 15: المجموعان يظهران — لا يُعرف الرقم الأخير بدونهما.
     { mode: 'subtotal', label: 'المجموع', amount: { value: moneyText(h.whatYouHave), unknown: unknown || undefined } },
   ];
@@ -163,16 +175,18 @@ export function FinancialPositionScreen() {
     ['التزامات سابقة', h.owed.priorPayables],
     ['دفعات مقدمة لطلبات قادمة', h.owed.prepayments],
   ];
+  /* القرار 85 §2.4: «ما عليك» كله بترولي — الموردون والمستدان وردود
+     العملاء والدفعات المقدمة والمجموع؛ القيم بلا إشارة أصلاً. */
   const oweParts: StatementRow[] = owe
     .filter(([, v]) => v !== 0)
-    .map(([label, v]): StatementRow => ({ mode: 'item', label, amount: { value: moneyText(v) } }));
+    .map(([label, v]): StatementRow => ({ mode: 'item', label, amount: { value: moneyText(v), direction: 'out' } }));
   const oweRows: StatementRow[] =
     oweParts.length === 0
       ? // كل «ما عليك» صفر: صف واحد «لا شيء عليك.» بلا مجموع.
         [{ mode: 'note', label: 'لا شيء عليك.' }]
       : [
           ...oweParts,
-          { mode: 'subtotal', label: 'المجموع', amount: { value: moneyText(h.owed.total + h.owed.prepayments) } },
+          { mode: 'subtotal', label: 'المجموع', amount: { value: moneyText(h.owed.total + h.owed.prepayments), direction: 'out' } },
         ];
 
   return (
@@ -190,7 +204,14 @@ export function FinancialPositionScreen() {
                 {
                   mode: 'total',
                   label: 'صافي قيمة المشروع',
-                  amount: { value: moneyText(nw.netWorth ?? 0), unknown: unknown || undefined },
+                  /* القرار 85 §2.4: موجب أخضر؛ وتحت الصفر يرسمه Money
+                     نفسه «−» أحمر (بلا اتجاه)، وف6 يكفيه بالعلامة هنا؛
+                     كلمة «ينقصك» في جملة اللوحة. */
+                  amount: {
+                    value: moneyText(nw.netWorth ?? 0),
+                    unknown: unknown || undefined,
+                    direction: (nw.netWorth ?? 0) > 0 ? 'in' : undefined,
+                  },
                 },
               ],
             },
@@ -225,17 +246,33 @@ export function NetWorthSourcesScreen() {
       { mode: 'total', label: 'صافي قيمة المشروع', amount: { value: 0, unknown: true } },
     );
   } else {
+    /* القرار 85 §2.4: الرصيد الافتتاحي عادي، والإيداعات أخضر، والسحوبات
+       بترولي بلا «−»، وصافي الربح أخضر — والخسارة «خسارتك منذ البداية»
+       حمراء بلا إشارة (ف12)، والفرق عادي مع «نقص» أو «زيادة». */
     rows.push(
       { mode: 'item', label: 'الرصيد الافتتاحي', amount: { value: moneyText(s.opening) } },
-      { mode: 'item', label: 'الإيداعات الشخصية', amount: { value: moneyText(s.personalDeposits) } },
-      { mode: 'item', label: 'السحوبات الشخصية', amount: { value: moneyText(-s.personalWithdrawals) } },
-      { mode: 'item', label: 'صافي الربح منذ البداية', amount: { value: moneyText(s.netProfitSinceStart) } },
+      { mode: 'item', label: 'الإيداعات الشخصية', amount: { value: moneyText(s.personalDeposits), direction: 'in' } },
+      { mode: 'item', label: 'السحوبات الشخصية', amount: { value: moneyText(s.personalWithdrawals), direction: 'out' } },
+      s.netProfitSinceStart < 0
+        ? { mode: 'item', label: 'خسارتك منذ البداية', amount: { value: moneyText(-s.netProfitSinceStart), direction: 'loss' } }
+        : { mode: 'item', label: 'صافي الربح منذ البداية', amount: { value: moneyText(s.netProfitSinceStart), direction: 'in' } },
     );
     if (s.unexplained !== 0) {
-      rows.push({ mode: 'item', label: 'الفرق غير المفسَّر', amount: { value: moneyText(s.unexplained) } });
+      rows.push({
+        mode: 'item',
+        label: `الفرق غير المفسَّر — ${s.unexplained < 0 ? 'نقص' : 'زيادة'}`,
+        amount: { value: moneyText(Math.abs(s.unexplained)) },
+      });
     }
     // المعيار 25: الرقم الأخير = رقم «المركز المالي» ورقم اللوحة دائماً.
-    rows.push({ mode: 'total', label: 'صافي قيمة المشروع', amount: { value: moneyText(nw.netWorth ?? 0) } });
+    rows.push({
+      mode: 'total',
+      label: 'صافي قيمة المشروع',
+      amount: {
+        value: moneyText(nw.netWorth ?? 0),
+        direction: (nw.netWorth ?? 0) > 0 ? 'in' : undefined,
+      },
+    });
   }
   return (
     <div className="sim-screen" data-sim-screen-body="netWorthSources">

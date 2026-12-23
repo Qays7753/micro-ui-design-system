@@ -14,6 +14,7 @@ import {
   InlineBanner,
   Radio,
   Sheet,
+  ObjectRow,
 } from '@micro/ds';
 import { ContextBarShell, moneyText } from '../parts';
 import { SimActionBar } from '../../shell/SimActionBar';
@@ -128,11 +129,16 @@ export function QuantityScreen() {
         </div>
         {/* الفترة (4.2): TextField للقراءة بسهم expand يفتح ورقة راديو —
             والاختيار يغلقها فوراً. */}
-        <button type="button" className="sim-tool__period" data-sim-period-field onClick={() => setPeriodOpen(true)}>
-          <span className="sim-tool__period-label">الفترة</span>
-          <span className="sim-tool__period-value">{PERIOD_LABELS[draft.period].name}</span>
-          <ExpandIcon size={16} />
-        </button>
+        {/* الفترة (4.2) — القرار 85 §2.5 (الجزء 2): الصف الخام صار
+            ObjectRow المكتبة: التسمية والقيمة وسهم التوسيع، والضغط يفتح
+            ورقة الراديو كما كان. */}
+        <ObjectRow
+          data-sim-period-field=""
+          label="الفترة"
+          trailing={<span className="mds-type-body-strong">{PERIOD_LABELS[draft.period].name}</span>}
+          onPress={() => setPeriodOpen(true)}
+          leading={<ExpandIcon size={16} />}
+        />
         <div onBlur={touch('expenses')} onKeyDown={(e) => toolEnterKey(e, false, calculate)}>
           <AmountField
             label={PERIOD_LABELS[draft.period].expenses}

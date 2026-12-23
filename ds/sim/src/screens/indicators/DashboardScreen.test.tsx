@@ -98,24 +98,31 @@ describe('فحوص المنسق على لوحة المؤشرات (23/12/2026)', 
     await back('المركز المالي', 'financialPosition');
   }, 30000);
 
-  test('البند 3: «يتبقى لك …» — الوحدة مرة واحدة بعد الرقم، لا «د» قبلها وبعدها', async () => {
+  test('البند 3 (القرار 85 §2.8): «ينقصك …» تحت الصفر بلا «−» — الوحدة مرة واحدة بعد الرقم', async () => {
     await openDashboardFromToday();
+    /* القرار 85 §2.8 (الجزء 2 من شاشاتي): «يتبقى لك −1,069.750» صارت
+       «ينقصك 1,069.750» بالحمراء — الكلمة تحل محل الإشارة (ف6/ف20)،
+       وتحتها سطر الدفعات المقدمة من owed.prepayments نفسه. */
     const sentence = [...document.querySelectorAll('.mds-insight-card-sentence')].find((el) =>
-      (el.textContent ?? '').includes('يتبقى لك'),
+      (el.textContent ?? '').includes('ينقصك'),
     );
     expect(sentence).toBeTruthy();
-    // نص الشاشة المرئي وحده: نص القارئ المخفي داخل Money («سالب … دينار
-    // وفلس») جزء من textContent في jsdom وهو محجوب بصرياً في المتصفح.
+    // نص الشاشة المرئي وحده: نص القارئ المخفي داخل Money جزء من
+    // textContent في jsdom وهو محجوب بصرياً في المتصفح.
     const clone = sentence!.cloneNode(true) as HTMLElement;
     clone.querySelectorAll('.mds-visually-hidden').forEach((el) => el.remove());
     const text = (clone.textContent ?? '').trim();
-    // الرقم بوحدته مرة واحدة بعد الرقم — moneyText يحمل الإشارة الحقيقية
-    // U+2212 والوحدة من Money نفسها (الفجوة رسم CSS فلا مسافة في النص).
-    expect(text).toMatch(/يتبقى لك\s*−[\d,\.]+د$/u);
-    // ولا «د» سابقة للرقم (label القديم كان يُرسم قبل المبلغ).
+    // «ينقصك» بقيمة موجبة بلا «−» — الإشارة محذومة بالكلمة نفسها.
+    expect(text).toMatch(/ينقصك\s*[\d,\.]+د$/u);
+    expect(text).not.toContain('−');
+    // المبلغ نفسه بالفعل أحمر (loss من direction — ف6).
+    expect(sentence!.querySelector('.mds-money--loss')).toBeTruthy();
+    // ولا «د» سابقة للرقم، ولا «د د» متلاصقتين في الجملة المرئية.
     expect(text).not.toMatch(/لك\s*د\s*[−0-9]/u);
-    // وبلا «د د» متلاصقتين في أي مكان من الجملة المرئية.
     expect(text).not.toContain('د د');
+    // ف20: سطر الدفعات المقدمة تحت الجملة — من figures نفسها (275.750).
+    const card = sentence!.closest('.mds-insight-card');
+    expect((card?.textContent ?? '')).toContain('دفعها زبائن لطلبات لم تُسلَّم');
   }, 30000);
 
   test('البند 5: الإفراد بجنس الوحدة — «طقم واحد» لا «طقم واحدة»', () => {

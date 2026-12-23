@@ -37,6 +37,7 @@ import {
   largestRemainderPercents,
   netWorthFigures,
   periodFigures,
+  prepayments,
   periodRange,
   profitBars,
   topSellersAndProfit,
@@ -151,6 +152,10 @@ export function IndicatorDashboardScreen() {
   // §3.7 «مستخدم جديد»: لا عملية بعد الافتتاح — EmptyState ثم «وضعك الآن».
   const newUser = input.movements.every((m) => !m.saved || m.op === 'opening');
   // §3.7 «فترة فارغة»: 3–8 تختفي ويبقى 9 إن كان لغيرها بيانات و10.
+  /* §2.8/ف20: الدفعات المقدمة من figures نفسها (275.750) — سطر تحت
+     جملة صافي القيمة، ولا حساب جديد ولا تعديل في figures. بعد الـmemo
+     حتى لا يعطّل react-compiler حفظ التذكير. */
+  const prepay = prepayments(input);
   const periodEmpty = f.sales === 0 && f.returnsAndDiscounts === 0 && f.expenses === 0 && f.withdrawals === 0;
 
   // البطل (§3.3-3): لا سهم ولا خط صغير ولا مقارنة — جملة النسبة أو السالب.
@@ -221,7 +226,31 @@ export function IndicatorDashboardScreen() {
                 sentence={
                   nw.netWorth === null
                     ? ['إذا حصّلت مستحقاتك وسددت التزاماتك، يتبقى لك غير معروف حتى المطابقة']
-                    : ['إذا حصّلت مستحقاتك وسددت التزاماتك، يتبقى لك ', { money: moneyText(nw.netWorth) }]
+                    : nw.netWorth < 0
+                      ? [
+                          'إذا حصّلت مستحقاتك وسددت التزاماتك، ينقصك ',
+                          /* القرار 85 §2.8/ف6: «ينقصك» حمراء بلا «−» — الكلمة
+                             تحل محل الإشارة، والقيمة موجبة من figures نفسها
+                             ولا يُحسب شيء من جديد. */
+                          { money: moneyText(-nw.netWorth), direction: 'loss' },
+                        ]
+                      : ['إذا حصّلت مستحقاتك وسددت التزاماتك، يتبقى لك ', { money: moneyText(nw.netWorth) }]
+                }
+                lines={
+                  /* §2.8: سطر الدفعات المقدمة من owed.prepayments نفسه —
+                     «منها 275.750 د دفعها زبائن لطلبات لم تُسلَّم» (ف20)،
+                     ويختفي كله مع إخفاء المبالغ (§6/ف17). */
+                  !hidden && prepay !== 0
+                    ? [
+                        {
+                          parts: [
+                            'منها ',
+                            { money: moneyText(prepay), direction: 'out' },
+                            ' دفعها زبائن لطلبات لم تُسلَّم',
+                          ],
+                        },
+                      ]
+                    : undefined
                 }
               />
             </Section>
@@ -232,8 +261,10 @@ export function IndicatorDashboardScreen() {
             <HeroSurface
               data-section-kind="now"
               data-primary=""
-              label="صافي ربحك"
-              value={hidden ? '••••' : moneyText(f.netProfit)}
+              /* القرار 85 §5/ف12: على البطاقة الغامقة «خسارتك» مكان التسمية
+                 والرقم أبيض بلا «−» دائماً (§2.6) — الشارة تتكلم. */
+              label={f.netProfit < 0 ? 'خسارتك' : 'صافي ربحك'}
+              value={hidden ? '••••' : moneyText(Math.abs(f.netProfit))}
               trailing="د"
               direction={direction}
               onChange={(visible) => dispatch({ type: 'amountsHidden/set', hidden: !visible })}
@@ -297,6 +328,8 @@ export function IndicatorDashboardScreen() {
                           label: t.product,
                           value: t.value / 1000,
                           caption: qtyWord(t.qty, t.unit),
+                          /* القرار 85 §2.4: «الأكثر مبيعاً» أخضر. */
+                          direction: 'in' as const,
                         }))}
                       />
                     </Surface>
@@ -399,10 +432,31 @@ export function IndicatorDashboardScreen() {
                 sentence={
                   nw.netWorth === null
                     ? ['إذا حصّلت مستحقاتك وسددت التزاماتك، يتبقى لك غير معروف حتى المطابقة']
-                    : [
-                        'إذا حصّلت مستحقاتك وسددت التزاماتك، يتبقى لك ',
-                        { money: moneyText(nw.netWorth) },
+                    : nw.netWorth < 0
+                      ? [
+                          'إذا حصّلت مستحقاتك وسددت التزاماتك، ينقصك ',
+                          /* القرار 85 §2.8/ف6: «ينقصك» حمراء بلا «−» — الكلمة
+                             تحل محل الإشارة، والقيمة موجبة من figures نفسها
+                             ولا يُحسب شيء من جديد. */
+                          { money: moneyText(-nw.netWorth), direction: 'loss' },
+                        ]
+                      : ['إذا حصّلت مستحقاتك وسددت التزاماتك، يتبقى لك ', { money: moneyText(nw.netWorth) }]
+                }
+                lines={
+                  /* §2.8: سطر الدفعات المقدمة من owed.prepayments نفسه —
+                     «منها 275.750 د دفعها زبائن لطلبات لم تُسلَّم» (ف20)،
+                     ويختفي كله مع إخفاء المبالغ (§6/ف17). */
+                  !hidden && prepay !== 0
+                    ? [
+                        {
+                          parts: [
+                            'منها ',
+                            { money: moneyText(prepay), direction: 'out' },
+                            ' دفعها زبائن لطلبات لم تُسلَّم',
+                          ],
+                        },
                       ]
+                    : undefined
                 }
               />
             </Section>

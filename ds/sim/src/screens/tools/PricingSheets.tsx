@@ -13,6 +13,7 @@ import {
   Button,
   ChoiceGrid,
   Money,
+  QuantityStepper,
   ObjectRow,
   Radio,
   Sheet,
@@ -305,12 +306,10 @@ export function ProductEditor({ mode, editId, draft, onApply, onCopy, onDelete, 
 }
 
 function QuantityRow({ value, onChange }: { value: number; onChange: (v: number) => void }) {
+  /* القرار 85 §2.5 (الجزء 2): زرا «−» و«+» الخامان صارا QuantityStepper
+     المكتبة — التسمية من النصوص، والحد الأدنى 1 كما كان الشرط القديم. */
   return (
-    <div className="sim-pricing__qty">
-      <button type="button" aria-label="أنقص" onClick={() => onChange(Math.max(1, value - 1))}>−</button>
-      <span>{value}</span>
-      <button type="button" aria-label="زد" onClick={() => onChange(value + 1)}>+</button>
-    </div>
+    <QuantityStepper label="الكمية" value={value} min={1} onChange={onChange} />
   );
 }
 

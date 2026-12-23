@@ -336,7 +336,13 @@ export function PricingScreen() {
             {loss ? <StatusBadge tone="problem" label="خسارة متوقعة" /> : null}
             <p className="sim-pricing__live-caption" aria-live="polite">{caption}</p>
             {result.profit != null ? (
-              <Money value={Math.abs(result.profit) / 1000} size="lg" flow="out" />
+              /* القرار 85 §2.5: الربح المتوقع أخضر، والخسارة حمراء بلا
+                 «−» — شارة «خسارة متوقعة» فوقها تحمل الكلمة (ف6). */
+              <Money
+                value={Math.abs(result.profit) / 1000}
+                size="lg"
+                direction={loss ? 'loss' : 'in'}
+              />
             ) : null}
           </div>
         }
