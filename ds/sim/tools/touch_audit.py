@@ -146,6 +146,53 @@ class Audit:
         self.page.mouse.up()
         time.sleep(0.25)
 
+    def drawer_swipe(self, tile_sel, label, dx=150):
+        """البند 181: إحضار بلاطة الدرج (القرار 81ب) بمسار إدخال حقيقي —
+        لا تمرير برمجي (scrollIntoView): على كروميوم لمس CDP بسحبة
+        pointerdown→move→up كما يفعل الإصبع (نمط a1-drawer-measure)، وعلى
+        ويبكِت (بلا CDP والعجلة مرفوضة في جواله) مسار لوحة المفاتيح الحقيقي:
+        Tab بين أزرار الدرج وتركيز كل زر يجلب نفسه (onFocusCapture →
+        nearest — مسار وصول المكتبة الموثق). الاتجاه على كروميوم يقاس:
+        إن لم تدخل البلاطة بعد السحبة الأولى تُسحب الجهة المعاكسة (RTL)."""
+        def tile_in_view():
+            el = self.page.locator(tile_sel).first
+            if el.count() == 0:
+                return False
+            box = el.bounding_box()
+            if not box:
+                return False
+            vw = self.page.evaluate("() => window.innerWidth")
+            return box["x"] >= -1 and box["x"] + box["width"] <= vw + 1
+
+        drawer = self.page.locator(".mds-quick-actions-drawer-scroller").first
+        drawer.wait_for(state="visible", timeout=5000)
+        dbox = drawer.bounding_box()
+        if not dbox:
+            return
+        y = dbox["y"] + dbox["height"] / 2
+        if self.engine != "chromium":
+            # مسار لوحة المفاتيح: أول زر ثم Tab حتى الثامن (تحويل) —
+            # التركيز الحقيقي يجلب الزر (أقرب محاذاة) فيدخل الشاشة.
+            self.page.locator(".mds-quick-actions-drawer-track button").first.focus()
+            for _ in range(7):
+                self.page.keyboard.press("Tab")
+                time.sleep(0.12)
+            time.sleep(0.6)
+            return
+        for direction in (dx, -dx):
+            if tile_in_view():
+                return
+            cdp = self.page.context.new_cdp_session(self.page)
+            try:
+                cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": 180, "y": y}]})
+                steps = 10
+                for i in range(1, steps + 1):
+                    cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": 180 + direction * i / steps, "y": y}]})
+                cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+            finally:
+                cdp.detach()
+            time.sleep(0.7)
+
     def fill(self, sel, text):
         el = self.page.locator(sel).first
         el.scroll_into_view_if_needed()
@@ -709,10 +756,14 @@ def main():
             s = a.wait_sheet()
             a.record("المالية", "«إيداع» ← نموذج P-65 (مقفول على الإيداع)", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "إيداع أو سحب شخصي")
             a.close_by_scrim("إغلاق نموذج الإيداع")
-            # P-66 «تحويل» (81ب-4: الفعل الوحيد بعد حذف «حوّل» من «فلوسك»).
-            a.tap('.mds-quick-actions-tile >> nth=7', "الزر السريع الثامن (تحويل — المالية)")
+            # P-66 «تحويل» (81ب-4: الفعل الوحيد بعد حذف «حوّل» من «فلوسك») —
+            # البند 181: «تحويل» آخر الدرج خارج الشاشة (أربعة كاملة وإطلالة
+            # الخامس) فيُجلب بسحب حقيقي للدرج (drawer_swipe أعلاه) ثم
+            # يُلمس — لا تمرير برمجي.
+            a.drawer_swipe('.mds-quick-actions-tile >> nth=7', "سحب الدرج حتى «تحويل» (بند 181)")
+            a.tap('.mds-quick-actions-tile >> nth=7', "الزر السريع الثامن (تحويل — المالية، بعد السحب)")
             s = a.wait_sheet()
-            a.record("المالية", "«تحويل» ← نموذج P-66", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "تحويل")
+            a.record("المالية", "«تحويل» ← نموذج P-66 (بعد سحب الدرج — بند 181)", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "تحويل")
             a.close_by_scrim("إغلاق نموذج التحويل")
             # MAIN-SCREENS 2.3 (P-30): السطر الثالث في البطل — «في 3
             # صناديق» رابط داخل الصفحة ينزل إلى قسم الصناديق (P-37 ليس

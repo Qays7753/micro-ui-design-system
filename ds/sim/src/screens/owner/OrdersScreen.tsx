@@ -529,7 +529,8 @@ export function OrdersScreen() {
                             onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
                             trailing={
                               <>
-                                {o.time ? <span className="sim-orow-time">{time12(o.time)}</span> : null}
+                                {/* فحص 21 (R3): الوقت «11:00 ص» داخل عزل الاتجاه — نمط الأداة نفسه (dir). */}
+                                {o.time ? <span className="sim-orow-time" dir="ltr">{time12(o.time)}</span> : null}
                                 {(() => {
                                   const s = STATUS[orderStatusOf(o)];
                                   return s ? <StatusBadge tone={s.tone} label={s.label} /> : null;
