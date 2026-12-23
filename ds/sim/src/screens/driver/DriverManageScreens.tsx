@@ -166,7 +166,7 @@ export function DriverPricesScreen() {
               تراجع
             </Button>
           }
-          className={deletedExit.closing ? 'sim-toast--closing' : undefined}
+          className={deletedExit.closing ? 'mds-toast--closing' : undefined}
         />
       ) : null}
     </>

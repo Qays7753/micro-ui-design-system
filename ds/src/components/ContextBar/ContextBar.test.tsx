@@ -23,11 +23,17 @@ describe('ContextBar (BRIEF 9.1, 23.16)', () => {
     expect(ContextBarStates).toContain('default');
   });
 
-  it('the bottom hairline binds to the scrolled modifier only (23.16)', () => {
+  it('the bottom hairline: always present, the COLOR alone transitions (23.16 + ح11)', () => {
     const css = readFileSync(join(__dirname, 'ContextBar.css'), 'utf8');
     expect(css).toContain('.mds-context-bar--scrolled');
-    const baseBlock = css.slice(css.indexOf('.mds-context-bar {'), css.indexOf('/* 23.16'));
-    expect(baseBlock.includes('border-bottom')).toBe(false);
+    // ح11 (النقل): الحد شفاف دائمًا في الراحة واللون وحده ينتقل —
+    // بلا قفزة 1px في التخطيط (تعارض 10 مغلق).
+    expect(css).toMatch(
+      /\.mds-context-bar\s*\{[\s\S]*?border-bottom: var\(--mds-border-hairline\) solid transparent[\s\S]*?transition: border-color var\(--mds-motion-duration-xs\) var\(--mds-motion-ease-micro\)/,
+    );
+    expect(css).toMatch(/\.mds-context-bar--scrolled\s*\{[\s\S]*?border-bottom-color: var\(--mds-color-surface-edge\)/);
+    // القيمة من رموز motion لا خامًا.
+    expect(css).not.toMatch(/transition: border-color \d/);
     expect(ContextBarStates).toContain('scrolledHairline');
   });
 

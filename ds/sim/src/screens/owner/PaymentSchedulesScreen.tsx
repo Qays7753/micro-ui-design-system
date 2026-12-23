@@ -29,6 +29,9 @@ import {
   Surface,
   TextField,
   Toast,
+  ContextBar,
+  IconButton,
+  BackIcon,
 } from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
@@ -49,11 +52,12 @@ import { CollectPayForm } from './forms/CollectPayForm';
 import { moneyText as fmt } from '../parts';
 import { dateDisplay, displayToIso, isoToDisplay } from '../../format';
 
-const GROUP_LABELS: Record<'overdue' | 'thisWeek' | 'restOfMonth' | 'later', string> = {
+/* conf93 ج3-3: أربع مجموعات — ولا شيء بعد الشهر القادم. */
+const GROUP_LABELS: Record<'overdue' | 'thisWeek' | 'restOfMonth' | 'nextMonth', string> = {
   overdue: 'فات موعدها',
   thisWeek: 'هذا الأسبوع',
   restOfMonth: 'لاحقاً هذا الشهر',
-  later: 'لاحقاً',
+  nextMonth: 'الشهر القادم',
 };
 
 export function PaymentSchedulesScreen() {
@@ -98,6 +102,15 @@ export function PaymentSchedulesScreen() {
   // الرصيد مجهولًا فتخفى «رصيدك» و«يبقى بعدها» ويبقى
   // «عليك حتى …» وحده (L10 — 2.5 «صندوق غير معروف الرصيد»).
   const balanceKnown = !state.toggles.unknownOpening;
+  /* conf93 ج3-4: «عليك حتى {التاريخ}» — تاريخ آخر الشهر
+   *  الفعلي بصيغة العرض نفسها (ي/ش/سنة)، لا كلمة «آخر الشهر». */
+  const endOfMonthDisplay = (() => {
+    const [y, m] = SIM_TODAY.split('-').map((x) => Number.parseInt(x, 10));
+    const last = new Date(Date.UTC(y!, m!, 0));
+    const dd = String(last.getUTCDate()).padStart(2, '0');
+    const mm = String(m!).padStart(2, '0');
+    return `${dd}/${mm}/${y}`;
+  })();
   const balanceNow = balanceKnown
     ? FUNDS.reduce((s, f) => s + fundBalance(state.movements, f.id), 0)
     : null;
@@ -110,6 +123,18 @@ export function PaymentSchedulesScreen() {
 
   return (
     <div data-sim-screen-body="paymentSchedules">
+      {/* conf93 ج3-1: رأس صفحة فرعية برجوع كباقي الشاشات. */}
+      <ContextBar
+        label="مواعيد الدفع"
+        leading={
+          <IconButton
+            label="رجوع إلى الرئيسية"
+            onPress={() => screenDispatch({ type: 'ui/screen', id: 'home' } as never)}
+          >
+            <BackIcon size={20} />
+          </IconButton>
+        }
+      />
       <p className="mds-type-title-section">مواعيد الدفع</p>
       {/* 3.1-2: ثلاثة أسطر في Surface — «رصيدك» و«عليك حتى آخر
           الشهر» و«يبقى بعدها». السالب «ينقصك» بنغمة waiting. */}
@@ -119,7 +144,7 @@ export function PaymentSchedulesScreen() {
             balanceKnown
               ? [
                   { label: 'رصيدك', value: <Money value={fmt(balanceNow!)} /> },
-                  { label: 'عليك حتى آخر الشهر', value: <Money value={fmt(owing)} /> },
+                  { label: `عليك حتى ${endOfMonthDisplay}`, value: <Money value={fmt(owing)} /> },
                   {
                     label: remains !== null && remains < 0 ? 'ينقصك' : 'يبقى بعدها',
                     value:
@@ -135,7 +160,7 @@ export function PaymentSchedulesScreen() {
               : [
                   /* L10 (conf92): صندوق غير معروف الرصيد — سطر
                      «عليك حتى …» وحده، لا «رصيدك» ولا «يبقى بعدها». */
-                  { label: 'عليك حتى آخر الشهر', value: <Money value={fmt(owing)} /> },
+                  { label: `عليك حتى ${endOfMonthDisplay}`, value: <Money value={fmt(owing)} /> },
                 ]
           }
         />
@@ -143,7 +168,7 @@ export function PaymentSchedulesScreen() {
 
       {/* 3.4: الحالات الفارغة */}
       {all.length === 0 ? (
-        <p className="sim-form-help">لا مواعيد دفع. أضف الإيجار أو الكهرباء لتعرف ما ينتظرك.</p>
+        <p className="sim-form-help">لا مواعيد دفع. أضف الإيجار أو الكهرباء لتعرف كم يبقى معك بعدها.</p>
       ) : null}
       {all.length > 0 && open.length === 0 ? (
         <p className="sim-form-help">دفعت كل مواعيد هذا الشهر.</p>
@@ -286,19 +311,27 @@ export function PaymentSchedulesScreen() {
 
 /** 3.2: ورقة «أضف موعداً» — الاسم والمبلغ والتاريخ و«يتكرر كل
  *  شهر» (Toggle مغلق) والتصنيف من R-10. PS-2: لا قيد. */
-function AddScheduleSheet({ onDone }: { onDone: () => void }) {
+function AddScheduleSheet({
+  onDone,
+  edit,
+}: {
+  onDone: () => void;
+  /** conf93 ج3-2: تعديل موعد قائم من التفاصيل (PS-9) —
+   *  معبّأ من الجدول والحفظ يمر بـpaymentSchedule/edit. */
+  edit?: PaymentSchedule;
+}) {
   const dispatch = useSimDispatch();
-  const [name, setName] = useState('');
-  const [amount, setAmount] = useState('');
-  const [dateText, setDateText] = useState(isoToDisplay(SIM_TODAY));
-  const [repeat, setRepeat] = useState<'none' | 'monthly'>('none');
-  const [category, setCategory] = useState<string>('أخرى');
+  const [name, setName] = useState(edit?.name ?? '');
+  const [amount, setAmount] = useState(edit ? String(edit.amount / 1000) : '');
+  const [dateText, setDateText] = useState(isoToDisplay(edit?.firstDueOn ?? SIM_TODAY));
+  const [repeat, setRepeat] = useState<'none' | 'monthly'>(edit?.repeat === 'monthly' ? 'monthly' : 'none');
+  const [category, setCategory] = useState<string>(edit?.category ?? 'أخرى');
   const nameOk = name.trim().length > 0;
   const fils = Number.isFinite(Number.parseFloat(amount)) ? Math.round(Number.parseFloat(amount) * 1000) : NaN;
   const dateIso = displayToIso(dateText) ?? '';
   const complete = nameOk && Number.isFinite(fils) && fils > 0 && dateIso !== '';
   return (
-    <Sheet label="أضف موعداً" variant="form" onDismiss={onDone}>
+    <Sheet label={edit ? 'عدّل الموعد' : 'أضف موعداً'} variant="form" onDismiss={onDone}>
       <TextField label="الاسم" value={name} onChange={setName} placeholder="إيجار المحل" />
       <AmountField label="المبلغ" value={amount} onChange={setAmount} />
       <DateQuickChips
@@ -324,19 +357,33 @@ function AddScheduleSheet({ onDone }: { onDone: () => void }) {
         label="حفظ"
         disabled={!complete}
         onPress={() => {
-          dispatch({
-            type: 'paymentSchedule/add',
-            input: {
-              id: `PS${Date.now() % 100000}`,
-              name: name.trim(),
-              amount: fils,
-              firstDueOn: dateIso,
-              repeat,
-              category,
-              stoppedOn: null,
-              source: 'user',
-            },
-          });
+          if (edit) {
+            dispatch({
+              type: 'paymentSchedule/edit',
+              id: edit.id,
+              patch: {
+                name: name.trim(),
+                amount: fils,
+                firstDueOn: dateIso,
+                repeat,
+                category,
+              },
+            } as never);
+          } else {
+            dispatch({
+              type: 'paymentSchedule/add',
+              input: {
+                id: `PS${Date.now() % 100000}`,
+                name: name.trim(),
+                amount: fils,
+                firstDueOn: dateIso,
+                repeat,
+                category,
+                stoppedOn: null,
+                source: 'user',
+              },
+            });
+          }
           onDone();
         }}
       />
@@ -363,6 +410,12 @@ function OccurrenceSheet({
   const dispatch = useSimDispatch();
   const schedule = state.paymentSchedules.find((p) => p.id === occ.scheduleId);
   const [confirmStop, setConfirmStop] = useState(false);
+  /* conf93 ج3-2: «عدّل» في التفاصيل يفتح ورقة التعديل
+   *  معبّأة من الموعد (PS-9). */
+  const [editing, setEditing] = useState(false);
+  if (editing && schedule) {
+    return <AddScheduleSheet onDone={onDone} edit={schedule} />;
+  }
 
   return (
     <Sheet label={schedule?.name ?? 'دفعة'} variant="form" onDismiss={onDone}>
@@ -389,6 +442,7 @@ function OccurrenceSheet({
       ) : (
         <>
           <Button variant="secondary" onPress={() => onPayRequest(occ)}>دفعت</Button>
+          <Button variant="text" onPress={() => setEditing(true)}>عدّل</Button>
           <Button
             variant="text"
             onPress={() => {

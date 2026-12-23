@@ -543,10 +543,13 @@ export function MoneyReviewScreen() {
           label={undoToast.label}
           onDismiss={toastExit.dismiss}
           trailing={
-            <button
-              type="button"
-              className="sim-toast-undo"
-              onClick={() => {
+            /* الجدول 1ج (كنمط صفّي decisionToast وOrdersScreen): «تراجع»
+               زر نصي sm من المكتبة — مقعد التوست يملك معالجة on-dark
+               لأي زر فيه (Toast.css)، فالشكل كما هو. */
+            <Button
+              variant="text"
+              size="sm"
+              onPress={() => {
                 dispatch({
                   type: 'review/undo',
                   kind: undoToast.kind,
@@ -557,9 +560,9 @@ export function MoneyReviewScreen() {
               }}
             >
               تراجع
-            </button>
+            </Button>
           }
-          className={toastExit.closing ? 'sim-toast--closing' : undefined}
+          className={toastExit.closing ? 'mds-toast--closing' : undefined}
         />
       ) : null}
     </div>

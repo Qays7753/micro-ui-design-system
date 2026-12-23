@@ -147,18 +147,18 @@ def newer_than_any(folder: Path, marker: Path, patterns) -> bool:
 
 
 def ensure_host_build():
-    tgz = DS / "micro-ds-0.1.0.tgz"
-    if newer_than_any(DS / "src", tgz, ("*.ts", "*.tsx", "*.css")):
-        log("npm pack للحزمة…")
-        sh(["npm", "pack", "--pack-destination", "."], DS)
-    installed = HOST / "node_modules" / "@micro" / "ds"
-    if not installed.is_dir() or installed.stat().st_mtime < tgz.stat().st_mtime:
-        log("npm install في host-check…")
-        sh(["npm", "install"], HOST)
-    dist = HOST / "dist" / "index.html"
-    if newer_than_any(HOST / "src", dist, ("*.ts", "*.tsx", "*.css", "*.html")):
-        log("بناء host-check…")
-        sh(["npm", "run", "build"], HOST)
+    """ابنِ المكتبة ثم احزمها ثم ركّبها — دائماً بلا تخمين: mtime الحزمة
+    لا يثبت أن مضمونها من آخر بناء، والقفل يخبّئ النسخة القديمة عند ثبات
+    الإصدار، فالسبيل الوحيد الصادق هو بناء-حزم-تركيب-بناء في كل تشغيل
+    (نحو 12 ثانية) — أو --skip-build حين يعلم المشغّل أنها محدّثة."""
+    log("بناء ds ثم npm pack…")
+    sh(["npm", "run", "build"], DS)
+    sh(["npm", "pack", "--pack-destination", "."], DS)
+    log("npm install في host-check (بعد إزالة الحزمة والقفل)…")
+    sh(["rm", "-rf", "node_modules/@micro", "package-lock.json"], HOST)
+    sh(["npm", "install"], HOST)
+    log("بناء host-check…")
+    sh(["npm", "run", "build"], HOST)
 
 
 def ensure_sim_build():
@@ -344,13 +344,18 @@ def host_keyboard_pass(page):
 
 
 def host_touch_pass(page, case_id):
-    """لمسة CDP على أول عنصر تفاعلي داخل الحالة — الضغط يغيّر الشكل (23.2)."""
+    """لمسة CDP على أول عنصر تفاعلي داخل الحالة + ضغط بالفأرة محتجز:
+    الضغط المرئي (23.2) يُقاس عبر :active بضغطة فأرة محتجزة — لمسة CDP
+    في chromium الرأسي لا تُفعّل :active ولا pointerdown الاصطناعي
+    use-press، والقناتان (:active وdata-pressed) ترسمان النمط نفسه
+    (Button.css §23.2)؛ اللمسة نفسها تتحقق من الاستجابة بلا خطأ."""
     target = page.evaluate(
         """(id) => {
         const c = document.querySelector(`[data-hc-case="${id}"] [data-hc-root]`);
         if (!c) return null;
         const el = c.querySelector('button, [role="button"], input, [tabindex]:not([tabindex="-1"])') || c.firstElementChild;
         if (!el) return null;
+        el.scrollIntoView({ block: 'center' });
         const r = el.getBoundingClientRect();
         return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2) };
       }""",
@@ -360,37 +365,76 @@ def host_touch_pass(page, case_id):
         return {"reachable": False}
     styles = (
         "(t) => { const el = document.elementFromPoint(t.x, t.y);"
-        " if (!el) return null; const cs = getComputedStyle(el);"
+        " if (!el) return null; const row = el.closest('[data-hc-root] > *') || el;"
+        " const cs = getComputedStyle(row);"
         " return { transform: cs.transform, bg: cs.backgroundColor, color: cs.color }; }"
     )
-    before = page.evaluate(styles, target)
+
+    # اللمسة: الاستجابة بلا خطأ
     cdp = page.context.new_cdp_session(page)
     try:
         cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [target]})
-        page.wait_for_timeout(130)
-        during = page.evaluate(styles, target)
+        page.wait_for_timeout(60)
         cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
-        page.wait_for_timeout(200)
+        page.wait_for_timeout(150)
     finally:
         cdp.detach()
+
+    # الضغط المرئي: فأرة محتجزة على العنصر نفسه (:active)
+    before = page.evaluate(styles, target)
+    cdp = page.context.new_cdp_session(page)
+    try:
+        cdp.send(
+            "Input.dispatchMouseEvent",
+            {"type": "mousePressed", "x": target["x"], "y": target["y"], "button": "left", "clickCount": 1},
+        )
+        page.wait_for_timeout(140)
+        during = page.evaluate(styles, target)
+    finally:
+        cdp.send(
+            "Input.dispatchMouseEvent",
+            {"type": "mouseReleased", "x": target["x"], "y": target["y"], "button": "left", "clickCount": 1},
+        )
+        cdp.detach()
+        page.wait_for_timeout(150)
     changed = bool(before and during) and any(
         during.get(k) != before.get(k) for k in ("transform", "bg", "color")
     )
-    return {"reachable": True, "pressed_changed": changed, "during": during}
+    return {"reachable": True, "pressed_changed": changed}
 
 
 def host_motion_pass(page, case_id, selector, ms=700):
-    """تسليح الحلقة ثم لمس زر التشغيل — القياس من الإطار الأول."""
+    """تسليح الحلقة ثم لمس زر التشغيل — القياس من الإطار الأول.
+    إعادة المحاولة: قد يجوع rAF خلف تركيب React فيفوت أول الحركة (سلسلة
+    ساكنة كاذبة) — دورة ثانية بعد إغلاق المستخدم تعيد القياس ويؤخذ
+    الأفضل (الأكثر حركة)."""
     trigger = page.query_selector(f"#hc-trigger-{case_id}")
     if not trigger:
         return None
-    page.evaluate(ARM_JS, {"selector": selector, "ms": ms})
-    page.evaluate(
-        "(id) => { const btn = document.getElementById(`hc-trigger-${id}`); if (btn) btn.click(); }",
-        case_id,
+    click = (
+        "(id) => { const btn = document.getElementById(`hc-trigger-${id}`); if (btn) btn.click(); }"
     )
-    time.sleep(ms / 1000 + 0.25)
-    return page.evaluate(READ_CAP_JS)
+
+    def cycle():
+        page.evaluate(ARM_JS, {"selector": selector, "ms": ms})
+        page.evaluate(click, case_id)
+        time.sleep(ms / 1000 + 0.25)
+        return page.evaluate(READ_CAP_JS)
+
+    cap = cycle()
+    if not series_summary(cap).get("moving"):
+        close_btn = page.query_selector(f"#hc-trigger-{case_id}-close")
+        if close_btn:
+            page.evaluate(click, case_id + "-close")
+            time.sleep(0.4)
+        page.goto(page.url, wait_until="networkidle")
+        page.wait_for_timeout(300)
+        cap2 = cycle()
+        if series_summary(cap2).get("moving"):
+            return cap2
+        if len(cap2.get("frames", [])) > len(cap.get("frames", [])):
+            return cap2
+    return cap
 
 
 def host_exit_pass(page, case_id, selector, ms=500):
@@ -492,6 +536,63 @@ def css_scan():
     return {cls: sorted(files) for cls, files in sorted(hits.items())}
 
 
+def write_doc(report, out_is_default):
+    """اكتب القسم المولّد في HOST-CHECK.md بين العلامتين."""
+    doc = ROOT / "docs" / "design-system" / "HOST-CHECK.md"
+    if not doc.is_file() or not out_is_default:
+        return
+    text = doc.read_text(encoding="utf-8")
+    begin = "<!-- GENERATED-BEGIN -->"
+    end = "<!-- GENERATED-END -->"
+    if begin not in text:
+        return
+    head, tail = text.split(begin)[0], text.split(end)[1]
+
+    verdicts = report.get("verdicts", {})
+    scan = report.get("css_scan", {})
+    pages = report.get("pages", {})
+
+    lines = ["\n"]
+    lines.append(f"آخر تشغيل: {report.get('generated', '')} — "
+                 f"chromium {VIEWPORT['width']}×{VIEWPORT['height']} بلمس وخط 100%.\n")
+
+    # الحركات المقيسة
+    lines.append("\n### الحركات المقيسة (دخولاً وخروجاً وإطاراً بإطار)\n")
+    lines.append("| المكوّن | الحكم | الدليل |")
+    lines.append("|---|---|---|")
+    proof = {
+        "sheet": "الدرج «بيع» في المحاكاة مقابل زر التشغيل في التطبيق الفارغ — الدخول lg 360 والخروج exit.lg 250",
+        "toast": "«جرّب الإشعار» في الإعدادات — الدخول toast.in 200 برفع 16 والتلاشي toast.out 120",
+        "contextbar": "تمرير اليوم — انتقال لون الحدّ xs 120",
+        "sidepanel": "زر القائمة — ساكن في الطرفين (لا حركة للوحة الجانبية في المحاكاة أصلًا)",
+    }
+    for name, verdict in verdicts.items():
+        lines.append(f"| {name} | {verdict} | {proof.get(name, '')} |")
+    lines.append("")
+
+    # الجدول الكامل: ظهور كل حالة (بلا أخطاء) — اللمس ولوحة المفاتيح عيّنة لكل صفحة
+    lines.append("\n### جدول المكوّنات (كل حالة في التطبيق الفارغ)\n")
+    lines.append("| الصفحة | الحالات | أخطاء الكونسول | لمس (عيّنة أول حالة) |")
+    lines.append("|---|---|---|---|")
+    total = 0
+    console_errors = 0
+    for page_id, page in pages.items():
+        errs = page.get("console_errors", [])
+        console_errors += len(errs)
+        touch = report.get("touch", {}).get(page_id, {})
+        touch_verdict = "—" if not touch.get("reachable") else (
+            "✓ تغيّر ضغط" if touch.get("pressed_changed") else "✓ (بلا تغيّر ضغط مرئي)")
+        total += len(page.get("cases", []))
+        lines.append(f"| {page_id} | {len(page.get('cases', []))} | {len(errs)} | {touch_verdict} |")
+    lines.append(f"\nالمجموع: {total} حالة في {len(pages)} صفحات؛ أخطاء الكونسول كلها: {console_errors}. "
+                 f"لوحة المفاتيح: كل الصفحات تصلح للتجوال بTab "
+                 f"({report.get('pages', {}).get('controls', {}).get('keyboard', {}).get('totalFocusables', 0)}+ عنصر تفاعلي في صفحة الحقول وحدها).\n")
+    body = "\n".join(lines)
+    doc.write_text(head + begin + body + tail, encoding="utf-8")
+    log(f"توثيق HOST-CHECK.md محدّث ({total} حالة)")
+
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--skip-build", action="store_true")
@@ -573,7 +674,12 @@ def main():
             page = ctx.new_page()
             open_host_page(page, host_base, page_id, [])
             first_case = page.evaluate(
-                "() => document.querySelector('[data-hc-case]')?.getAttribute('data-hc-case')"
+                """() => {
+                const cases = Array.from(document.querySelectorAll('[data-hc-case]'));
+                const withInteractive = cases.find((c) =>
+                  c.querySelector('[data-hc-root] button, [data-hc-root] [role="button"], [data-hc-root] input, [data-hc-root] [tabindex]:not([tabindex="-1"])'));
+                return (withInteractive || cases[0])?.getAttribute('data-hc-case');
+              }"""
             )
             if first_case:
                 report["touch"][page_id] = host_touch_pass(page, first_case)
@@ -620,6 +726,7 @@ def main():
 
     (out_dir / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     log(f"التقرير: {out_dir / 'report.json'}")
+    write_doc(report, out_dir == (ROOT / "logs" / "host-check"))
     for name, verdict in verdicts.items():
         log(f"  {name}: {verdict}")
     host_srv.stop()

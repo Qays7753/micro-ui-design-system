@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23 17:37",
+ "generated": "2026-12-23 18:19",
  "viewport": {
   "width": 360,
   "height": 740
@@ -548,7 +548,7 @@
      "hasTrigger": true,
      "root": {
       "w": 360,
-      "h": 230,
+      "h": 224,
       "font-family": "\"IBM Plex Sans Arabic\", \"MDS Fallback Text\", sans-serif",
       "font-size": "16px",
       "font-weight": "400",
@@ -569,7 +569,7 @@
      "kids": [
       {
        "w": 326,
-       "h": 196,
+       "h": 190,
        "font-family": "\"IBM Plex Sans Arabic\", \"MDS Fallback Text\", sans-serif",
        "font-size": "16px",
        "font-weight": "400",
@@ -628,7 +628,7 @@
        "opacity": "1"
       }
      ],
-     "text": "بيع نقديلم يُحفظ+1,250.500دداخل 1250 دين"
+     "text": "بيع نقديلم يُحفظ1,250.500ددخل 1250 دينار"
     },
     {
      "id": "AskContextChip",
@@ -1250,7 +1250,7 @@
      "hasTrigger": true,
      "root": {
       "w": 360,
-      "h": 56,
+      "h": 57,
       "font-family": "\"IBM Plex Sans Arabic\", \"MDS Fallback Text\", sans-serif",
       "font-size": "16px",
       "font-weight": "400",
@@ -1271,7 +1271,7 @@
      "kids": [
       {
        "w": 360,
-       "h": 56,
+       "h": 57,
        "font-family": "\"IBM Plex Sans Arabic\", \"MDS Fallback Text\", sans-serif",
        "font-size": "16px",
        "font-weight": "400",
@@ -1279,8 +1279,8 @@
        "color": "rgb(16, 23, 25)",
        "background-color": "rgb(232, 236, 239)",
        "border-top-color": "rgb(16, 23, 25)",
-       "border-bottom-color": "rgb(16, 23, 25)",
-       "border-bottom-width": "0px",
+       "border-bottom-color": "rgba(0, 0, 0, 0)",
+       "border-bottom-width": "1px",
        "border-radius": "0px",
        "padding-top": "0px",
        "padding-bottom": "0px",
@@ -2292,7 +2292,7 @@
      "hasTrigger": false,
      "root": {
       "w": 260,
-      "h": 138,
+      "h": 132,
       "font-family": "\"IBM Plex Sans Arabic\", \"MDS Fallback Text\", sans-serif",
       "font-size": "16px",
       "font-weight": "400",
@@ -2528,7 +2528,7 @@
        "opacity": "1"
       },
       {
-       "w": 132.1,
+       "w": 131.1,
        "h": 36,
        "font-family": "Rubik, \"MDS Fallback Display\", \"IBM Plex Sans Arabic\", \"MDS Fallback Text\", sans-serif",
        "font-size": "28px",
@@ -2731,8 +2731,8 @@
      "title": "بطاقة إعلان",
      "hasTrigger": false,
      "root": {
-      "w": 172.3,
-      "h": 269.3,
+      "w": 171.3,
+      "h": 268.5,
       "font-family": "\"IBM Plex Sans Arabic\", \"MDS Fallback Text\", sans-serif",
       "font-size": "16px",
       "font-weight": "400",
@@ -2752,8 +2752,8 @@
      },
      "kids": [
       {
-       "w": 156.3,
-       "h": 117.3,
+       "w": 155.3,
+       "h": 116.5,
        "font-family": "\"IBM Plex Sans Arabic\", \"MDS Fallback Text\", sans-serif",
        "font-size": "16px",
        "font-weight": "400",
@@ -2846,10 +2846,10 @@
        "font-size": "16px",
        "font-weight": "400",
        "line-height": "26px",
-       "color": "rgb(22, 107, 58)",
+       "color": "rgb(14, 117, 80)",
        "background-color": "rgb(231, 244, 234)",
-       "border-top-color": "rgb(22, 107, 58)",
-       "border-bottom-color": "rgb(22, 107, 58)",
+       "border-top-color": "rgb(14, 117, 80)",
+       "border-bottom-color": "rgb(14, 117, 80)",
        "border-bottom-width": "0px",
        "border-radius": "6px",
        "padding-top": "0px",
@@ -2866,10 +2866,10 @@
        "font-size": "16px",
        "font-weight": "400",
        "line-height": "26px",
-       "color": "rgb(22, 107, 58)",
+       "color": "rgb(14, 117, 80)",
        "background-color": "rgba(0, 0, 0, 0)",
-       "border-top-color": "rgb(22, 107, 58)",
-       "border-bottom-color": "rgb(22, 107, 58)",
+       "border-top-color": "rgb(14, 117, 80)",
+       "border-bottom-color": "rgb(14, 117, 80)",
        "border-bottom-width": "0px",
        "border-radius": "0px",
        "padding-top": "0px",
@@ -2886,10 +2886,10 @@
        "font-size": "16px",
        "font-weight": "400",
        "line-height": "26px",
-       "color": "rgb(22, 107, 58)",
+       "color": "rgb(14, 117, 80)",
        "background-color": "rgba(0, 0, 0, 0)",
-       "border-top-color": "rgb(22, 107, 58)",
-       "border-bottom-color": "rgb(22, 107, 58)",
+       "border-top-color": "rgb(14, 117, 80)",
+       "border-bottom-color": "rgb(14, 117, 80)",
        "border-bottom-width": "0px",
        "border-radius": "0px",
        "padding-top": "0px",
@@ -7365,10 +7365,10 @@
       "font-size": "16px",
       "font-weight": "400",
       "line-height": "26px",
-      "color": "rgb(22, 107, 58)",
+      "color": "rgb(14, 117, 80)",
       "background-color": "rgb(231, 244, 234)",
-      "border-top-color": "rgb(22, 107, 58)",
-      "border-bottom-color": "rgb(22, 107, 58)",
+      "border-top-color": "rgb(14, 117, 80)",
+      "border-bottom-color": "rgb(14, 117, 80)",
       "border-bottom-width": "0px",
       "border-radius": "6px",
       "padding-top": "0px",
@@ -7386,10 +7386,10 @@
        "font-size": "16px",
        "font-weight": "400",
        "line-height": "26px",
-       "color": "rgb(22, 107, 58)",
+       "color": "rgb(14, 117, 80)",
        "background-color": "rgba(0, 0, 0, 0)",
-       "border-top-color": "rgb(22, 107, 58)",
-       "border-bottom-color": "rgb(22, 107, 58)",
+       "border-top-color": "rgb(14, 117, 80)",
+       "border-bottom-color": "rgb(14, 117, 80)",
        "border-bottom-width": "0px",
        "border-radius": "0px",
        "padding-top": "0px",
@@ -7406,10 +7406,10 @@
        "font-size": "16px",
        "font-weight": "400",
        "line-height": "26px",
-       "color": "rgb(22, 107, 58)",
+       "color": "rgb(14, 117, 80)",
        "background-color": "rgba(0, 0, 0, 0)",
-       "border-top-color": "rgb(22, 107, 58)",
-       "border-bottom-color": "rgb(22, 107, 58)",
+       "border-top-color": "rgb(14, 117, 80)",
+       "border-bottom-color": "rgb(14, 117, 80)",
        "border-bottom-width": "0px",
        "border-radius": "0px",
        "padding-top": "0px",
@@ -7426,10 +7426,10 @@
        "font-size": "16px",
        "font-weight": "400",
        "line-height": "26px",
-       "color": "rgb(22, 107, 58)",
+       "color": "rgb(14, 117, 80)",
        "background-color": "rgba(0, 0, 0, 0)",
-       "border-top-color": "rgb(22, 107, 58)",
-       "border-bottom-color": "rgb(22, 107, 58)",
+       "border-top-color": "rgb(14, 117, 80)",
+       "border-bottom-color": "rgb(14, 117, 80)",
        "border-bottom-width": "0px",
        "border-radius": "0px",
        "padding-top": "0px",
@@ -7501,10 +7501,10 @@
       "font-size": "16px",
       "font-weight": "400",
       "line-height": "26px",
-      "color": "rgb(22, 107, 58)",
+      "color": "rgb(14, 117, 80)",
       "background-color": "rgba(0, 0, 0, 0)",
-      "border-top-color": "rgb(22, 107, 58)",
-      "border-bottom-color": "rgb(22, 107, 58)",
+      "border-top-color": "rgb(14, 117, 80)",
+      "border-bottom-color": "rgb(14, 117, 80)",
       "border-bottom-width": "0px",
       "border-radius": "0px",
       "padding-top": "0px",
@@ -7522,10 +7522,10 @@
        "font-size": "16px",
        "font-weight": "400",
        "line-height": "26px",
-       "color": "rgb(22, 107, 58)",
+       "color": "rgb(14, 117, 80)",
        "background-color": "rgba(0, 0, 0, 0)",
-       "border-top-color": "rgb(22, 107, 58)",
-       "border-bottom-color": "rgb(22, 107, 58)",
+       "border-top-color": "rgb(14, 117, 80)",
+       "border-bottom-color": "rgb(14, 117, 80)",
        "border-bottom-width": "0px",
        "border-radius": "0px",
        "padding-top": "0px",
@@ -7542,10 +7542,10 @@
        "font-size": "16px",
        "font-weight": "400",
        "line-height": "26px",
-       "color": "rgb(22, 107, 58)",
+       "color": "rgb(14, 117, 80)",
        "background-color": "rgba(0, 0, 0, 0)",
-       "border-top-color": "rgb(22, 107, 58)",
-       "border-bottom-color": "rgb(22, 107, 58)",
+       "border-top-color": "rgb(14, 117, 80)",
+       "border-bottom-color": "rgb(14, 117, 80)",
        "border-bottom-width": "0px",
        "border-radius": "0px",
        "padding-top": "0px",
@@ -7562,10 +7562,10 @@
        "font-size": "16px",
        "font-weight": "400",
        "line-height": "26px",
-       "color": "rgb(22, 107, 58)",
+       "color": "rgb(14, 117, 80)",
        "background-color": "rgba(0, 0, 0, 0)",
-       "border-top-color": "rgb(22, 107, 58)",
-       "border-bottom-color": "rgb(22, 107, 58)",
+       "border-top-color": "rgb(14, 117, 80)",
+       "border-bottom-color": "rgb(14, 117, 80)",
        "border-bottom-width": "0px",
        "border-radius": "0px",
        "padding-top": "0px",
@@ -7600,7 +7600,7 @@
       "gap": "normal",
       "letter-spacing": "normal",
       "text-transform": "none",
-      "opacity": "0.592321"
+      "opacity": "0.592358"
      },
      "kids": [],
      "text": ""
@@ -7840,16 +7840,16 @@
      "title": "مبلغ",
      "hasTrigger": true,
      "root": {
-      "w": 40,
+      "w": 39,
       "h": 24,
       "font-family": "\"IBM Plex Sans Arabic\", \"MDS Fallback Text\", sans-serif",
       "font-size": "16px",
       "font-weight": "600",
       "line-height": "24px",
-      "color": "rgb(16, 23, 25)",
+      "color": "rgb(91, 102, 108)",
       "background-color": "rgba(0, 0, 0, 0)",
-      "border-top-color": "rgb(16, 23, 25)",
-      "border-bottom-color": "rgb(16, 23, 25)",
+      "border-top-color": "rgb(91, 102, 108)",
+      "border-bottom-color": "rgb(91, 102, 108)",
       "border-bottom-width": "0px",
       "border-radius": "0px",
       "padding-top": "0px",
@@ -7861,16 +7861,16 @@
      },
      "kids": [
       {
-       "w": 40,
+       "w": 39,
        "h": 24,
        "font-family": "\"IBM Plex Sans Arabic\", \"MDS Fallback Text\", sans-serif",
        "font-size": "16px",
        "font-weight": "600",
        "line-height": "24px",
-       "color": "rgb(16, 23, 25)",
+       "color": "rgb(91, 102, 108)",
        "background-color": "rgba(0, 0, 0, 0)",
-       "border-top-color": "rgb(16, 23, 25)",
-       "border-bottom-color": "rgb(16, 23, 25)",
+       "border-top-color": "rgb(91, 102, 108)",
+       "border-bottom-color": "rgb(91, 102, 108)",
        "border-bottom-width": "0px",
        "border-radius": "0px",
        "padding-top": "0px",
@@ -7881,16 +7881,16 @@
        "opacity": "1"
       },
       {
-       "w": 40,
+       "w": 39,
        "h": 24,
        "font-family": "\"IBM Plex Sans Arabic\", \"MDS Fallback Text\", sans-serif",
        "font-size": "16px",
        "font-weight": "600",
        "line-height": "24px",
-       "color": "rgb(16, 23, 25)",
+       "color": "rgb(91, 102, 108)",
        "background-color": "rgba(0, 0, 0, 0)",
-       "border-top-color": "rgb(16, 23, 25)",
-       "border-bottom-color": "rgb(16, 23, 25)",
+       "border-top-color": "rgb(91, 102, 108)",
+       "border-bottom-color": "rgb(91, 102, 108)",
        "border-bottom-width": "0px",
        "border-radius": "0px",
        "padding-top": "0px",
@@ -7907,10 +7907,10 @@
        "font-size": "16px",
        "font-weight": "600",
        "line-height": "24px",
-       "color": "rgb(16, 23, 25)",
+       "color": "rgb(91, 102, 108)",
        "background-color": "rgba(0, 0, 0, 0)",
-       "border-top-color": "rgb(16, 23, 25)",
-       "border-bottom-color": "rgb(16, 23, 25)",
+       "border-top-color": "rgb(91, 102, 108)",
+       "border-bottom-color": "rgb(91, 102, 108)",
        "border-bottom-width": "0px",
        "border-radius": "0px",
        "padding-top": "0px",
@@ -9365,7 +9365,7 @@
        "gap": "normal",
        "letter-spacing": "normal",
        "text-transform": "none",
-       "opacity": "0.592293"
+       "opacity": "0.583215"
       }
      ],
      "text": ""
@@ -10222,7 +10222,7 @@
        "opacity": "1"
       }
      ],
-     "text": "بيع نقديالصندوق+1,250.500دداخل 1250 دينا"
+     "text": "بيع نقديالصندوق1,250.500ددخل 1250 دينار "
     },
     {
      "id": "TransferRow",
@@ -10310,7 +10310,7 @@
        "opacity": "1"
       }
      ],
-     "text": "الصندوق←المصرفإيداع500.000د500 دينار"
+     "text": "الصندوق←المصرفإيداع500.000دتحويل 500 دين"
     },
     {
      "id": "LedgerRow",
@@ -10338,7 +10338,7 @@
      },
      "kids": [
       {
-       "w": 239,
+       "w": 250,
        "h": 48,
        "font-family": "\"IBM Plex Sans Arabic\", \"MDS Fallback Text\", sans-serif",
        "font-size": "16px",
@@ -10358,7 +10358,7 @@
        "opacity": "1"
       },
       {
-       "w": 239,
+       "w": 250,
        "h": 24,
        "font-family": "\"IBM Plex Sans Arabic\", \"MDS Fallback Text\", sans-serif",
        "font-size": "16px",
@@ -10398,7 +10398,7 @@
        "opacity": "1"
       }
      ],
-     "text": "عباءة مطرزة12/02/2026+90.000دداخل 90 دين"
+     "text": "عباءة مطرزة12/02/202690.000ددخل 90 دينار"
     },
     {
      "id": "BalanceRow",
@@ -10426,7 +10426,7 @@
      },
      "kids": [
       {
-       "w": 239,
+       "w": 240,
        "h": 48,
        "font-family": "\"IBM Plex Sans Arabic\", \"MDS Fallback Text\", sans-serif",
        "font-size": "16px",
@@ -10466,7 +10466,7 @@
        "opacity": "1"
       },
       {
-       "w": 239,
+       "w": 240,
        "h": 20,
        "font-family": "\"IBM Plex Sans Arabic\", \"MDS Fallback Text\", sans-serif",
        "font-size": "13px",
@@ -10486,7 +10486,7 @@
        "opacity": "1"
       }
      ],
-     "text": "سامي الخطيبآخر تعامل 12/02/2026−40.000دس"
+     "text": "سامي الخطيبآخر تعامل 12/02/2026−40.000دت"
     },
     {
      "id": "Statement",
@@ -10734,14 +10734,14 @@
    "entry": {
     "found": true,
     "frames": 43,
-    "moving": false,
-    "settle_ms": 0,
+    "moving": true,
+    "settle_ms": 362,
     "first": [
-     "none",
+     "matrix(1, 0, 0, 1, 0, 295.877)",
      "1",
      "rgb(16, 23, 25)",
      "0px",
-     370
+     665.9
     ],
     "last": [
      "none",
@@ -10761,14 +10761,14 @@
    "entry": {
     "found": true,
     "frames": 43,
-    "moving": false,
-    "settle_ms": 0,
+    "moving": true,
+    "settle_ms": 366,
     "first": [
-     "none",
+     "matrix(1, 0, 0, 1, 0, 296.007)",
      "1",
      "rgb(16, 23, 25)",
      "0px",
-     370
+     666
     ],
     "last": [
      "none",
@@ -10789,10 +10789,10 @@
     "found": true,
     "frames": 43,
     "moving": true,
-    "settle_ms": 125,
+    "settle_ms": 133,
     "first": [
      "none",
-     "0.524466",
+     "0.523249",
      "rgb(16, 23, 25)",
      "0px",
      370
@@ -10842,14 +10842,14 @@
    "entry": {
     "found": true,
     "frames": 43,
-    "moving": false,
-    "settle_ms": 0,
+    "moving": true,
+    "settle_ms": 360,
     "first": [
-     "none",
+     "matrix(1, 0, 0, 1, 0, 544.227)",
      "1",
      "rgb(16, 23, 25)",
      "0px",
-     59.2
+     603.4
     ],
     "last": [
      "none",
@@ -10860,7 +10860,7 @@
     ]
    },
    "exit": {
-    "found": false,
+    "found": true,
     "moving": false,
     "frames": 0
    }
@@ -10869,14 +10869,14 @@
    "entry": {
     "found": true,
     "frames": 43,
-    "moving": false,
-    "settle_ms": 0,
+    "moving": true,
+    "settle_ms": 358,
     "first": [
-     "none",
+     "matrix(1, 0, 0, 1, 0, 433.653)",
      "1",
      "rgb(16, 23, 25)",
      "0px",
-     198
+     631.7
     ],
     "last": [
      "none",
@@ -10887,7 +10887,7 @@
     ]
    },
    "exit": {
-    "found": true,
+    "found": false,
     "moving": false,
     "frames": 0
    }
@@ -10896,14 +10896,14 @@
    "entry": {
     "found": true,
     "frames": 43,
-    "moving": false,
-    "settle_ms": 0,
+    "moving": true,
+    "settle_ms": 216,
     "first": [
-     "none",
-     "1",
+     "matrix(1, 0, 0, 1, 0, -10.4911)",
+     "0.344306",
      "rgb(255, 255, 255)",
      "0px",
-     656
+     645.5
     ],
     "last": [
      "none",
@@ -10991,12 +10991,12 @@
    "entry": {
     "found": true,
     "frames": 43,
-    "moving": false,
-    "settle_ms": 0,
+    "moving": true,
+    "settle_ms": 153,
     "first": [
      "none",
      "1",
-     "rgb(213, 220, 224)",
+     "rgba(0, 0, 0, 0)",
      "1px",
      360
     ],
@@ -11013,85 +11013,43 @@
  "touch": {
   "ask": {
    "reachable": true,
-   "pressed_changed": false,
-   "during": null
+   "pressed_changed": true
   },
   "bars": {
    "reachable": true,
-   "pressed_changed": false,
-   "during": {
-    "transform": "none",
-    "bg": "rgba(0, 0, 0, 0)",
-    "color": "rgb(255, 255, 255)"
-   }
+   "pressed_changed": false
   },
   "cards": {
    "reachable": true,
-   "pressed_changed": false,
-   "during": {
-    "transform": "none",
-    "bg": "rgba(16, 23, 25, 0.4)",
-    "color": "rgb(16, 23, 25)"
-   }
+   "pressed_changed": false
   },
   "charts": {
    "reachable": true,
-   "pressed_changed": false,
-   "during": {
-    "transform": "none",
-    "bg": "rgba(0, 0, 0, 0)",
-    "color": "rgb(16, 23, 25)"
-   }
+   "pressed_changed": false
   },
   "controls": {
    "reachable": true,
-   "pressed_changed": false,
-   "during": {
-    "transform": "none",
-    "bg": "rgba(0, 0, 0, 0)",
-    "color": "rgb(255, 255, 255)"
-   }
+   "pressed_changed": true
   },
   "dates": {
    "reachable": true,
-   "pressed_changed": false,
-   "during": {
-    "transform": "none",
-    "bg": "rgba(0, 0, 0, 0)",
-    "color": "rgb(16, 23, 25)"
-   }
+   "pressed_changed": false
   },
   "feedback": {
    "reachable": true,
-   "pressed_changed": false,
-   "during": {
-    "transform": "none",
-    "bg": "rgba(0, 0, 0, 0)",
-    "color": "rgb(140, 207, 214)"
-   }
+   "pressed_changed": false
   },
   "money": {
    "reachable": true,
-   "pressed_changed": false,
-   "during": {
-    "transform": "none",
-    "bg": "rgba(0, 0, 0, 0)",
-    "color": "rgb(16, 23, 25)"
-   }
+   "pressed_changed": true
   },
   "overlays": {
    "reachable": true,
-   "pressed_changed": false,
-   "during": null
+   "pressed_changed": false
   },
   "rows": {
    "reachable": true,
-   "pressed_changed": false,
-   "during": {
-    "transform": "none",
-    "bg": "rgba(0, 0, 0, 0)",
-    "color": "rgb(16, 23, 25)"
-   }
+   "pressed_changed": true
   }
  },
  "sim": {
@@ -11101,13 +11059,13 @@
     "found": true,
     "frames": 43,
     "moving": true,
-    "settle_ms": 365,
+    "settle_ms": 360,
     "first": [
-     "matrix(1, 0, 0, 1, 0, 591.411)",
+     "matrix(1, 0, 0, 1, 0, 592.391)",
      "1",
      "rgb(16, 23, 25)",
      "0px",
-     591.4
+     592.4
     ],
     "last": [
      "none",
@@ -11121,7 +11079,7 @@
     "found": true,
     "frames": 16,
     "moving": true,
-    "settle_ms": 268,
+    "settle_ms": 261,
     "first": [
      "none",
      "1",
@@ -11142,7 +11100,7 @@
    "desc": "زر «القائمة» في شريط اليوم: لوحة الحساب الجانبية",
    "entry": {
     "found": true,
-    "frames": 31,
+    "frames": 30,
     "moving": false,
     "settle_ms": 0,
     "first": [
@@ -11162,7 +11120,7 @@
    },
    "exit": {
     "found": true,
-    "frames": 18,
+    "frames": 17,
     "moving": false,
     "settle_ms": 0,
     "first": [
@@ -11187,13 +11145,13 @@
     "found": true,
     "frames": 27,
     "moving": true,
-    "settle_ms": 200,
+    "settle_ms": 217,
     "first": [
-     "none",
-     "0.343095",
+     "matrix(1, 0, 0, 1, 0, -10.4969)",
+     "0.343945",
      "rgb(255, 255, 255)",
      "0px",
-     678
+     667.5
     ],
     "last": [
      "none",
@@ -11209,7 +11167,7 @@
    "found": true,
    "frames": 25,
    "moving": true,
-   "settle_ms": 167,
+   "settle_ms": 150,
    "first": [
     "none",
     "1",
@@ -11288,7 +11246,7 @@
     "opacity": "1"
    },
    "Money": {
-    "w": 67,
+    "w": 66,
     "h": 24,
     "font-family": "\"IBM Plex Sans Arabic\", \"MDS Fallback Text\", sans-serif",
     "font-size": "16px",
@@ -11378,11 +11336,7 @@
    "market.css"
   ],
   ".mds-context-bar": [
-   "motion.css",
    "sim.css"
-  ],
-  ".mds-context-bar--scrolled": [
-   "motion.css"
   ],
   ".mds-icon-button": [
    "sim.css"
@@ -11390,14 +11344,8 @@
   ".mds-inline-banner": [
    "sim.css"
   ],
-  ".mds-money-visual": [
-   "motion.css"
-  ],
   ".mds-month-grid": [
    "sim.css"
-  ],
-  ".mds-notifications-dot": [
-   "motion.css"
   ],
   ".mds-object-row": [
    "sim.css"
@@ -11433,9 +11381,6 @@
   ".mds-sheet--closing": [
    "motion.css"
   ],
-  ".mds-sheet--dragging": [
-   "motion.css"
-  ],
   ".mds-sheet-panel": [
    "motion.css"
   ],
@@ -11453,15 +11398,12 @@
   ],
   ".mds-text-field": [
    "sim.css"
-  ],
-  ".mds-toast": [
-   "motion.css"
   ]
  },
  "verdicts": {
-  "sheet": "مختلف: الحزمة بلا حركة (365ms في المحاكاة)",
+  "sheet": "مطابق",
   "sidepanel": "مطابق (ساكنان)",
-  "toast": "مختلف: الحزمة بلا حركة (200ms في المحاكاة)",
-  "ContextBar": "مختلف: الحزمة بلا حركة (167ms في المحاكاة)"
+  "toast": "مطابق",
+  "ContextBar": "مطابق"
  }
 }
