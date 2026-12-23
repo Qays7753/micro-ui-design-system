@@ -1,3 +1,4 @@
+import type { MoneyDirection } from '../../lib/format-money';
 /**
  * ChartRanked.types.ts — props of the ranked horizontal bars
  * (BATCH2-SPECS §8.3 + MANAGE 3.12 item 2).
@@ -8,6 +9,10 @@ export interface ChartRankedItem {
     readonly label: string;
     /** The bar's value; the bar's length is its share of the top. */
     readonly value: number;
+    /** The value's money meaning (القرار 85 §2.4: الأكثر مبيعاً والأكثر
+     *  ربحاً أخضر) — colors the WRITTEN value alone through Money; the
+     *  bars keep the identity colors (§2.7: الحصص ألوان الهوية). */
+    readonly direction?: MoneyDirection;
     /** MANAGE 3.12 item 2: the optional second line (like «0.900 د للوحدة»). */
     readonly caption?: string;
 }

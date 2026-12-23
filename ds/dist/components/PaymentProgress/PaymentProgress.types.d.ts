@@ -17,6 +17,10 @@ export interface PaymentProgressProps extends HTMLAttributes<HTMLDivElement> {
     value: MoneyInput;
     /** The TOTAL the debt started at; the paid share is value/total. */
     total: MoneyInput;
+    /** The debt's meaning (القرار 85 §2.3): in = «لك» — the caption's two
+     *  amounts (دُفع/بقي) ride green; out = «عليك» — petrol. The BAR keeps
+     *  its own fill (a track, not a number). */
+    direction?: 'in' | 'out';
     /** loading renders the skeleton bar and hides the ratio from a11y. */
     state?: DataState;
     /** React 19 ref-as-prop on the root element. */

@@ -101,3 +101,17 @@ describe('AskComputedResult البند 167 (ف21 — عزل التاريخ في 
     expect(ctx!.querySelectorAll('bdi').length).toBe(0);
   });
 });
+
+
+describe('AskComputedResult القرار 85 (§2.6/§8)', () => {
+  it('direction colors the result number through the role tokens; omitted stays ordinary', () => {
+    const { container: cIn } = render(
+      <AskComputedResult label="مبيعات الأسبوع" value="1,472.000" direction="in" items={{ caption: 'كذا', rows: [] }} />,
+    );
+    expect(cIn.querySelector('.mds-ask-computed-value--in')).not.toBeNull();
+    const { container: cLoss } = render(
+      <AskComputedResult label="خسارتك" value="140.000" direction="loss" items={{ caption: 'كذا', rows: [] }} />,
+    );
+    expect(cLoss.querySelector('.mds-ask-computed-value--loss')).not.toBeNull();
+  });
+});
