@@ -43,6 +43,7 @@ import { tokens } from '../../tokens/tokens';
 import { SparklineSvg, type SparkBaseline } from '../../lib/sparkline';
 import { amountComparable, useValueSwap } from '../../motion/use-value-swap';
 import { AmountVisibilityToggle } from '../AmountVisibilityToggle/index';
+import { StatusBadge } from '../StatusBadge/index';
 import { Skeleton } from '../Skeleton/index';
 import type { HeroSurfaceAction, HeroSurfaceProps } from './HeroSurface.types';
 import './HeroSurface.css';
@@ -330,6 +331,14 @@ export function HeroSurface({
       mo.disconnect();
     };
   }, [headline, direction, label]);
+  // §2.2/§5 (القرار 85): the hero's own value below zero carries the
+  // badge (ف11: the TOTAL below zero shows «−» and the badge; a fund
+  // below zero while the total is positive leaves the dark card clean).
+  const heroBelowZero =
+    !status &&
+    !hidden &&
+    typeof value === 'string' &&
+    (value.trim().startsWith('-') || value.trim().startsWith('−'));
   const classes = [
     'mds-hero-surface',
     status ? 'mds-hero-surface--status' : '',
@@ -475,6 +484,14 @@ export function HeroSurface({
         <>
           <header className="mds-hero-header">
             <span className="mds-hero-label">{label}</span>
+            {/* §5 (القرار 85): «تحت الصفر» في سطر «رصيدك» قبل زر الإخفاء —
+                automatic from the VALUE (توضيح 8: the badge follows it,
+                never a seed constant) and gone with the hiding (§6). The
+                dark card's NUMBER stays white either way (§2.6): the badge
+                speaks, the digits never color there. */}
+            {heroBelowZero ? (
+              <StatusBadge tone="problem" label={t('money.badgeBelowZero')} />
+            ) : null}
             {/* §2.2.1 (ج5): the toggle rides AMOUNTS only — the status hero
                 (words) carries none. */}
             {!status ? (

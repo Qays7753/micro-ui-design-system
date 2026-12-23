@@ -32,6 +32,12 @@
    CENTERED on the line and bleeds into the 20 padding above and below
    (the container's fixed height keeps the line at 20; overflow is
    visible), so the touch target never raises the line. */
+/* القرار 85 §5: «تحت الصفر» قبل زر الإخفاء في سطر «رصيدك» — a breath
+   between the label, the badge and the toggle. */
+.mds-hero-header .mds-status-badge {
+  margin-inline-start: var(--mds-space-2xs);
+}
+
 .mds-hero-header {
   display: flex;
   align-items: center;

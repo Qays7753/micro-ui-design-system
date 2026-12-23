@@ -842,8 +842,39 @@ body {
   color: var(--mds-color-text-primary);
 }
 
+/* القرار 85 §2.1 (جولة 0.20.0): رأس اليوم «دخل» و«خرج» — الكلمتان
+   عاديتان (label-strong بلون text-primary) ومبلغ كلٍّ منهما بلون معناه
+   من Money/direction نفسها (أخضر/بترولي — الشاشة لا تختار لوناً)،
+   والمجموعان وحدة قراءة واحدة: إن لم يتسعا نزلا كاملين تحت التاريخ
+   (flex-wrap أعلاه يلف المجموعة كلها)، ومع إخفاء المبالغ يختفيان من
+   الشاشة أصلاً (§6) فلا قاعدة إخفاء هنا. */
+.sim-mov-head__sums {
+  display: flex;
+  align-items: baseline;
+  gap: var(--mds-space-12);
+  flex-wrap: wrap;
+}
+
 .sim-mov-head__sum {
-  color: var(--mds-color-text-secondary);
+  display: flex;
+  align-items: baseline;
+  gap: var(--mds-space-4);
+}
+
+.sim-mov-head__word {
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  color: var(--mds-color-text-primary);
+}
+
+/* §2.1: «رأس اليوم بلا د» — المجموعان رقمان مجردان بلا وحدة، فتُخفى
+   وحدة Money داخل رأس اليوم وحده (بقية المبالغ في الشاشة بوحدتها).
+   اللون والعزل والقارئ كلها من المكوّن — القاعدة هنا عرضية محضة
+   محصورة بهذا الرأس (بند DIAGNOSIS للوكيل الأول بخيار مكتبة أصلح). */
+.sim-mov-head .mds-money-unit {
+  display: none;
 }
 
 /* A form's markers sit between its real fields. */

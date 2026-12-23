@@ -95,6 +95,9 @@ function AskComputedResultGarden() {
   return (
     <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
       <AskComputedResult label="مبيعات الأسبوع" value="1,280" trailing="د" items={SOURCE} />
+      {/* القرار 85 §2.6/§8: رقم النتيجة يأخذ لون معناه — الخسارة حمراء
+          وبلا قيمة عادي. */}
+      <AskComputedResult label="خسارتك هذا الشهر" value="140.000" trailing="د" direction="loss" items={SOURCE} />
     </div>
   );
 }
