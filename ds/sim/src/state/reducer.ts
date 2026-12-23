@@ -267,6 +267,17 @@ export function reducer(state: SimState, action: SimAction): SimState {
         },
       );
     }
+    case 'review/answerPayment': {
+      // §3.2-2 (خلف مفتاح 0.20.0): جواب سؤال الدفعات المجمّع (2.6) أو
+      // الفردي — يُحفظ وحده بلا عملية هنا؛ «دفعتها كلها»/«لن أدفعه هذه
+      // المرة» تُرسل الواجهة قبلها عملها (paymentOccurrence/markPaid أو
+      // skip) فيخرج ما دُفع من المفتوح، والجواب يثبت البطاقة منطوية
+      // (ق2) حتى العدّ التالي.
+      return {
+        ...state,
+        reviews: { ...state.reviews, payments: { ...state.reviews.payments, [action.groupId]: action.value } },
+      };
+    }
     case 'review/undo': {
       // ق3 — «تراجع» (نمط Toast القرار 34): يعكس العملية ويعيد البطاقة
       // بلا جواب معاً، والرصيد وعدد العمليات كما كانا — لقطة الأعمدة
@@ -363,6 +374,7 @@ export function reducer(state: SimState, action: SimAction): SimState {
                 lastResult: [...(state.ui.recon?.resultLines ?? [])],
                 orders: {},
                 debts: {},
+                payments: {},
               },
             }
           : {}),

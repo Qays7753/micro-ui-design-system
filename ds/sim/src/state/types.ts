@@ -422,6 +422,11 @@ export interface SimState {
     orders: Record<string, 'delivered' | 'cancelled' | 'stillOpen'>;
     /** جواب كل دين مفتوح. */
     debts: Record<string, 'settled' | 'stillOpen'>;
+    /** جواب خطوة «دفعات فات موعدها» (§3.2-2 — خلف مفتاح 0.20.0):
+     *  المفتاح معرّف المجموعة (scheduleId)، والقيمة جواب السؤال
+     *  المجمّع (2.6) أو الفردي — الجواب يُحفظ والبطاقة تبقى منطوية
+     *  عليه (ق2) حتى إتمام العدّ فتبدأ مراجعة نظيفة. */
+    payments: Record<string, 'paidAll' | 'somePaid' | 'notPaid' | 'paid' | 'skipped'>;
     /** تاريخ آخر مراجعة مكتملة (عدّ وصل «إنهاء») — ISO أو null. */
     lastDone: string | null;
     /** آخر مراجعة نظيفة: بلا فرق غير مفسَّر وبلا أسئلة فرق (§8). */
@@ -565,6 +570,7 @@ export type SimAction =
   /* ── «راجع فلوسك» (الجزء 3 — القرار 81ج) ─────────────────────────── */
   | { type: 'review/answerOrder'; id: string; value: 'delivered' | 'cancelled' | 'stillOpen' }
   | { type: 'review/answerDebt'; id: string; value: 'settled' | 'stillOpen'; fund?: FundId }
+  | { type: 'review/answerPayment'; groupId: string; value: 'paidAll' | 'somePaid' | 'notPaid' | 'paid' | 'skipped' }
   | { type: 'review/undo'; kind: 'order' | 'debt'; id: string; snapshot: ReviewSnapshot }
   | { type: 'review/setSimAbsence'; days: number }
   | { type: 'form/collectPay'; input: CollectPayInput }

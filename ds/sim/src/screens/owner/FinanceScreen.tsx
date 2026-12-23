@@ -23,6 +23,8 @@ import {
   FundWalletIcon,
   HeroSurface,
   InsightsIcon,
+  MoneyReviewIcon,
+  PaymentDatesIcon,
   Money,
   MovementRow,
   ObjectRow,
@@ -35,6 +37,7 @@ import {
 } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
+import { PAYMENTS_REVIEW_READY } from '../../state/featureFlags';
 import { staggerRootAttrs, useStaggerOnce } from '../../motion/stagger';
 import {
   ContextBarShell,
@@ -218,6 +221,27 @@ export function FinanceScreen() {
           </span>
         }
         debt={FINANCE_HERO.fundsCount(FUNDS.length)}
+        /* §5 من MICRO-FINANCE-UI-1.1 + §2.4 من MICRO-DASHBOARD-1.0:
+           زرّا «مواعيد الدفع» و«راجع فلوسك» بتشريح زرّي «مبيعات اليوم»
+           نفسه (ارتفاع 40 ولمس 48 والعرضان متساويان) — يأخذ مكانهما
+           خط التراكوتا (65) فحين يظهران يعود الخط إلى 25 وتبقى
+           البطاقة 328×192. خلف مفتاح واحد مطفأ (featureFlags —
+           يُقلب في 0.20.0 مع خطوة الدفعات في المراجعة): يظهران معاً
+           أو لا يظهران (§6 من منطق المراجعة: لا زر يفتح صفحة فارغة). */
+        actions={PAYMENTS_REVIEW_READY ? [
+          {
+            label: 'مواعيد الدفع',
+            srLabel: 'مواعيد الدفع',
+            icon: <PaymentDatesIcon size={20} />,
+            onPress: () => dispatch({ type: 'ui/navigate', screen: 'paymentSchedules', kind: 'forward' }),
+          },
+          {
+            label: 'راجع فلوسك',
+            srLabel: 'راجع فلوسك',
+            icon: <MoneyReviewIcon size={20} />,
+            onPress: () => dispatch({ type: 'ui/navigate', screen: 'moneyReview', kind: 'forward' }),
+          },
+        ] : undefined}
         onDismiss={() => {
           // 2.3 (P-30): «في 3 صناديق» رابط إلى الصناديق — القسم نفسه في
           // الشاشة (P-37 ليس شاشة مستقلة في المحاكاة) فالرابط ينزل إليه.

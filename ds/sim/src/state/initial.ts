@@ -249,6 +249,8 @@ export function initialState(): SimState {
     reviews: {
       orders: {},
       debts: {},
+      // §3.2-2 — خلف مفتاح 0.20.0 (featureFlags): فارغة دوماً الآن.
+      payments: {},
       lastDone: '2026-11-25',
       lastClean: true,
       lastResult: [],

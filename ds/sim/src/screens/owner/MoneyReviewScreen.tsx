@@ -47,6 +47,8 @@ import { ContextBarShell } from '../parts';
 import { useSim, useSimDispatch } from '../../state/store';
 import { DEBT_KIND_WORDS, FUNDS, SIM_TODAY, fundBalance, orderPaid } from '../../data';
 import { absenceDaysOf, isAbsence, reviewDebtsOf, reviewOrdersOf } from '../../state/review';
+import { PAYMENTS_REVIEW_READY } from '../../state/featureFlags';
+import { overduePaymentOccurrences } from './PaymentSchedulesScreen';
 import { useToastExit } from '../../motion/toastMotion';
 import { filsToMoneyString } from '../../format';
 import type { ReviewSnapshot } from '../../state/types';
@@ -143,6 +145,48 @@ function SettleFundSheet({
   );
 }
 
+/** تجميع دفعات الخطوة الثانية (§3.2-2 — خلف مفتاح 0.20.0): كل
+ *  موعد (أو دين «عليك» ذي تاريخ استحقاق) مجموعته — أكثر من دفعة فاتت
+ *  منه = سؤال واحد مجمّع (2.6 وL14: «{الاسم}: {N} دفعات فات
+ *  موعدها»)، ودفعة واحدة = سؤالها الفردي (2.4). ديون هذه المجموعات
+ *  لا تتكرر في خطوة الديون (§3.2: «دين ظهر في الخطوة 2 لا يتكرر في
+ *  الخطوة 3»). */
+export interface LatePaymentGroup {
+  /** معرّف المجموعة: scheduleId للموعد أو `debt:{id}` للدين. */
+  id: string;
+  name: string;
+  /** دين «عليك» ذي تاريخ — يُستثنى معرّفه من خطوة الديون. */
+  debtId: string | null;
+  occurrences: { dueOn: string; amount: number }[];
+  total: number;
+  firstDueOn: string;
+  lastDueOn: string;
+}
+
+export function groupLatePayments(
+  occurrences: readonly { scheduleId: string; dueOn: string; amount: number; name: string }[],
+): LatePaymentGroup[] {
+  const byId = new Map<string, LatePaymentGroup>();
+  for (const o of occurrences) {
+    const g = byId.get(o.scheduleId) ?? {
+      id: o.scheduleId,
+      name: o.name,
+      debtId: o.scheduleId.startsWith('debt:') ? o.scheduleId.slice('debt:'.length) : null,
+      occurrences: [],
+      total: 0,
+      firstDueOn: o.dueOn,
+      lastDueOn: o.dueOn,
+    };
+    g.occurrences.push({ dueOn: o.dueOn, amount: o.amount });
+    g.total += o.amount;
+    if (o.dueOn < g.firstDueOn) g.firstDueOn = o.dueOn;
+    if (o.dueOn > g.lastDueOn) g.lastDueOn = o.dueOn;
+    byId.set(o.scheduleId, g);
+  }
+  // بترتيب أول دفعة فاتت — أقدمها أولاً كعادات قوائم المراجعة.
+  return [...byId.values()].sort((a, b) => a.firstDueOn.localeCompare(b.firstDueOn));
+}
+
 export function MoneyReviewScreen() {
   const state = useSim();
   const dispatch = useSimDispatch();
@@ -158,14 +202,17 @@ export function MoneyReviewScreen() {
   const ordersDone = overdue.length > 0 && ordersAnswered.length === overdue.length;
 
   // ── الخطوة 2: دفعات فات موعدها (§3.2-2) — خلف مفتاح واحد مطفأ ────
-  //    منطق حساب المواعيد عند الوكيل الثاني (يُصلح «دفعت» وتراجعه في
-  //    جدولي payment_schedule وpayment_occurrence) وتُفعَّل في 0.20.0:
-  //    يُقلب المفتاح فتُرسم الخطوة في موضعها بين الطلبات والديون بعددها
-  //    وأجوبتها. مطفأة الآن حتى لا تعدّ الشاشة ما لا يعمل.
-  const LATE_PAYMENTS_STEP = false;
+  //    (featureFlags.PAYMENTS_REVIEW_READY — يُقلب في 0.20.0): حساب
+  //    الوكيل الثاني وصل (overduePaymentOccurrences — مواعيد المستخدم
+  //    وديون «عليك» ذات تاريخ) فربطت المجموعات وسؤالها المجمّع، ودين
+  //    ظهر هنا لا يتكرر في خطوة الديون (§3.2). مطفأة الآن بأمر المنسق.
+  const lateGroups = PAYMENTS_REVIEW_READY ? groupLatePayments(overduePaymentOccurrences(state)) : [];
+  const lateDebtIds = new Set(lateGroups.flatMap((g) => (g.debtId ? [g.debtId] : [])));
+  const paymentsAnswered = lateGroups.filter((g) => state.reviews.payments[g.id] !== undefined);
+  const paymentsDone = lateGroups.length > 0 && paymentsAnswered.length === lateGroups.length;
 
   // ── الخطوة 3: ديون مفتوحة (§3.2-3) — بعد انقطاع 14 يوماً فأكثر فقط. ──
-  const openDebts = absent ? reviewDebtsOf(state) : [];
+  const openDebts = absent ? reviewDebtsOf(state).filter((d) => !lateDebtIds.has(d.id)) : [];
   const debtsAnswered = openDebts.filter((d) => state.reviews.debts[d.id] !== undefined);
   const debtsDone = openDebts.length > 0 && debtsAnswered.length === openDebts.length;
 
@@ -298,10 +345,87 @@ export function MoneyReviewScreen() {
     );
   };
 
+  /** بطاقة مجموعة الدفعات (§3.2-2 — خلف مفتاح 0.20.0): أكثر من دفعة
+   *  فاتت = السؤال المجمّع (2.6 وL14)، والواحدة سؤالها الفردي (2.4).
+   *  «دفعتها كلها» تُغلق الدفعات الماضية (نمط ورقة الثاني نفسها —
+   *  عملية كل دفعة بِتاريخ اليوم عند النموذج)، و«دفعت بعضها» و«دفعت»
+   *  يفتحان «مواعيد الدفع» حيث النموذج المعبّأ (PS-3: لا يُسجَّل شيء
+   *  قبل «حفظ»)، و«لم أدفعها» و«لن أدفعه هذه المرة» بلا افتراض مدفوع. */
+  const lateCard = (g: LatePaymentGroup) => {
+    const answer = state.reviews.payments[g.id] ?? null;
+    const multi = g.occurrences.length > 1;
+    const caption = multi
+      ? `${g.occurrences.length} دفعات فات موعدها (${isoToDmy(g.firstDueOn)} إلى ${isoToDmy(g.lastDueOn)})`
+      : `فات موعدها ${isoToDmy(g.firstDueOn)}`;
+    const resultWord: Record<string, string> = {
+      paidAll: 'دفعتها كلها',
+      somePaid: 'دفعت بعضها',
+      notPaid: 'لم أدفعها',
+      paid: 'دفعت',
+      skipped: 'لن أدفعه هذه المرة',
+    };
+    return (
+      <ReviewCard
+        key={g.id}
+        label={g.name}
+        caption={caption}
+        amount={{ value: filsToMoneyString(g.total) }}
+        choices={
+          multi
+            ? [
+                { value: 'paidAll', label: 'دفعتها كلها' },
+                { value: 'somePaid', label: 'دفعت بعضها' },
+                { value: 'notPaid', label: 'لم أدفعها' },
+              ]
+            : [
+                { value: 'paid', label: 'دفعت' },
+                { value: 'skipped', label: 'لن أدفعه هذه المرة' },
+              ]
+        }
+        value={answer}
+        resultLabel={answer ? resultWord[answer] : undefined}
+        onChoose={(v) => {
+          if (v === 'paidAll') {
+            // 2.6: إغلاق الدفعات الماضية كلها — عملية كل دفعة بِتاريخ
+            // اليوم تسجَّل من نموذج الدفع؛ هنا إغلاقها المرتبط (نمط
+            // ورقة الثاني LapsedAskSheet نفسها).
+            for (const o of g.occurrences) {
+              dispatch({
+                type: 'paymentOccurrence/markPaid',
+                scheduleId: g.id,
+                dueOn: o.dueOn,
+                movementId: `ح${state.movements.length + 1}`,
+              });
+            }
+            dispatch({ type: 'review/answerPayment', groupId: g.id, value: 'paidAll' });
+            return;
+          }
+          if (v === 'somePaid' || v === 'paid') {
+            // «دفعت بعضها»/«دفعت»: النموذج المعبّأ في «مواعيد الدفع»
+            // (PS-3) — الرجوع منها يعيد إلى المراجعة في مكانها.
+            dispatch({ type: 'review/answerPayment', groupId: g.id, value: v as 'somePaid' | 'paid' });
+            dispatch({ type: 'ui/navigate', screen: 'paymentSchedules', kind: 'forward' });
+            return;
+          }
+          if (v === 'skipped') {
+            // PS-8: «لن أدفعه هذه المرة» — لا أثر مالياً، والشهر
+            // التالي يبقى.
+            dispatch({ type: 'paymentOccurrence/skip', scheduleId: g.id, dueOn: g.occurrences[0]!.dueOn });
+            dispatch({ type: 'review/answerPayment', groupId: g.id, value: 'skipped' });
+            return;
+          }
+          // «لم أدفعها»: لا شيء يُفترض مدفوعاً — تبقى مفتوحة كما هي.
+          dispatch({ type: 'review/answerPayment', groupId: g.id, value: 'notPaid' });
+        }}
+        onReopen={undefined}
+      />
+    );
+  };
+
   /** «ابدأ» خطوة الطلبات/الديون (§4.1-2): يمرّ إلى أول بطاقة بلا جواب
    *  فيها (المفتوحة أولى من المنطوية) — في المتصفح فقط؛ jsdom بلا تمرير
    *  فلا يتعطل الاختبار. */
-  const scrollFirstUnansweredTo = (step: 'orders' | 'debts') => {
+  const scrollFirstUnansweredTo = (step: 'orders' | 'payments' | 'debts') => {
     const container = document.querySelector(`[data-review-step-cards="${step}"]`);
     const target =
       container?.querySelector('.mds-review-card-buttons')?.closest('.mds-review-card')
@@ -345,11 +469,21 @@ export function MoneyReviewScreen() {
           </section>
         ) : null}
         {/* الخطوة 2 (§3.2-2): «دفعات فات موعدها» خلف مفتاح واحد
-            مطفأ — تُقلب في 0.20.0 مع منطقها (أعلاه). موضعها محجوز
-            هنا بين الطلبات والديون. */}
-        {LATE_PAYMENTS_STEP ? (
-          <section className="sim-review-step">
-            <StepHead label="دفعات فات موعدها" count={0} done={false} onStart={() => {}} />
+            مطفأ (featureFlags.PAYMENTS_REVIEW_READY — يُقلب في 0.20.0
+            مع زرّي البطاقة معاً): حساب الوكيل الثاني وصل فربطت
+            المجموعات — أكثر من دفعة فاتت من موعد = سؤال واحد مجمّع
+            (2.6 وL14)، والدفعة الواحدة سؤالها الفردي (2.4)، وتظهر
+            بما هو مفتوح لا بعدد أيام الغياب (L13). ديونها مستثناة
+            من الخطوة 3 تحت. */}
+        {lateGroups.length > 0 ? (
+          <section className="sim-review-step" data-review-step="payments">
+            <StepHead
+              label="دفعات فات موعدها"
+              count={lateGroups.length}
+              done={paymentsDone}
+              onStart={() => scrollFirstUnansweredTo('payments')}
+            />
+            <div data-review-step-cards="payments">{lateGroups.map(lateCard)}</div>
           </section>
         ) : null}
         {openDebts.length > 0 ? (
