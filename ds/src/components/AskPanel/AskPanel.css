@@ -324,6 +324,26 @@
   background-color: var(--mds-color-surface-pressed);
 }
 
+/* البند 185 (DIAGNOSIS، 13.38/L9): سقف مجموع أول رقاقتين حين توجد
+   ثالثة — سقف الرقاقة الواحدة (79د أعلاه) يضمن إطلالة الثانية حين
+   تكون الأولى وحدها قرب السقف، لكن طقم الصباح (135+165 = 312 ≤ ممر
+   320) يتسع أولاه كاملتين فتخرج الثالثة من الحافة كلها فلا إطلالة
+   لأحد. القاعدة الجديدة: الرقاقتان الأوليان ≤ نصف (الممر − الإطلالة
+   − الفجوتين − احتياط تقريب 4) فتُقطع الثالثة بقطعة ≥ scroll-peek-min
+   دائماً — بالنِسب بلا معايرة بكسلية، فتسري على كل عرض وخط ومحرك.
+   الصفوف بلا ثالثة تبقى على سقف الرقاقة الواحدة (لا قطع مطلوب
+   منها: ثانية 79د تكفيها). */
+.mds-ask-panel-suggestions:has(> .mds-ask-suggestion:nth-child(3))
+  > .mds-ask-suggestion:nth-child(-n + 2) {
+  max-width: min(
+    var(--mds-size-chip-max-width),
+    calc(
+      (100% - var(--mds-layout-scroll-peek-min) - 2 * var(--mds-space-12) - var(--mds-space-4))
+      / 2
+    )
+  );
+}
+
 .mds-ask-suggestion-label {
   overflow: hidden;
   text-overflow: ellipsis;
