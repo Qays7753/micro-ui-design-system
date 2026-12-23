@@ -19080,7 +19080,7 @@ function Sp({
       case "pending":
       case "sending":
       case "offline":
-        return { tone: "waiting", label: l("askDraft.badgeUnsaved") };
+        return I ? { tone: "waiting", label: l("askDraft.badgeMissing") } : { tone: "waiting", label: l("askDraft.badgeUnsaved") };
       case "editing":
         return { tone: "info", label: l("askDraft.badgeEditing") };
       case "failed":
