@@ -33,7 +33,7 @@ describe('SA3 · role and project', () => {
       { type: 'role/change', role: 'driver' },
     );
     expect(s.role).toBe('driver');
-    expect(s.movements).toHaveLength(23); // 21 saved + draft + the new one
+    expect(s.movements).toHaveLength(64); // 62 saved (بذرة 21 + تاريخ اللوحة 41) + draft + the new one
   });
   it('switching the project keeps the balance untouched (04)', () => {
     const s = run(S(), { type: 'project/switch', project: 'reef' });
@@ -46,30 +46,33 @@ describe('SA3 · amounts hidden (ر2.4)', () => {
   it('hiding persists in the state the screens read', () => {
     const s = run(S(), { type: 'amountsHidden/set', hidden: true });
     expect(s.amountsHidden).toBe(true);
-    expect(s.movements).toHaveLength(22); // untouched data
+    expect(s.movements).toHaveLength(63); // untouched data
   });
 });
 
 describe('SA3 · سجّل حركة (ر2.1 / ر2.2)', () => {
-  it('an inside movement: حساب counts to 470.000 and the total to 741.250', () => {
+  it('an inside movement: الحساب counts to 473.000 and the total to 741.250', () => {
     const s = run(S(), {
       type: 'movement/save',
       input: { type: 'in', fund: 'account', amount: 145_750, party: 'سلمى الحوراني', note: 'طقم' },
     });
-    expect(fundBalance(s.movements, 'account')).toBe(324_250 + 145_750);
+    // 75ج: الحساب 327.250 (فُصلت المحفظة) — والمحفظة لا تمس
+    expect(fundBalance(s.movements, 'account')).toBe(327_250 + 145_750);
+    expect(fundBalance(s.movements, 'wallet')).toBe(-3_000);
     expect(totalBalance(s.movements)).toBe(595_500 + 145_750);
     const added = s.movements[s.movements.length - 1]!;
-    expect(added.id).toBe('ح22');
+    expect(added.id).toBe('ح63'); // بعد ح21 البذرة و history اللوحة حتى ح62
     expect(added.saved).toBe(true);
     expect(added.op).toBe('sale'); // الاحتياط الميكانيكي: داخل ← بيع أو طلب
   });
-  it('a transfer moves 45 between the two boxes and never changes the total (ر2.2)', () => {
+  it('a transfer moves 45 between درج الكاش and الحساب and never changes the total (ر2.2)', () => {
     const s = run(S(), {
       type: 'movement/save',
       input: { type: 'transfer', from: 'cash', to: 'account', amount: 45_000, party: null, note: 'تحويل' },
     });
     expect(fundBalance(s.movements, 'cash')).toBe(271_250 - 45_000);
-    expect(fundBalance(s.movements, 'account')).toBe(324_250 + 45_000);
+    expect(fundBalance(s.movements, 'account')).toBe(327_250 + 45_000);
+    expect(fundBalance(s.movements, 'wallet')).toBe(-3_000);
     expect(totalBalance(s.movements)).toBe(595_500);
   });
   it('a transfer between the same fund never happens (9.4)', () => {
@@ -77,14 +80,14 @@ describe('SA3 · سجّل حركة (ر2.1 / ر2.2)', () => {
       type: 'movement/save',
       input: { type: 'transfer', from: 'cash', to: 'cash', amount: 10_000, party: null, note: '' },
     });
-    expect(s.movements).toHaveLength(22); // the initial 21 saved + the draft
+    expect(s.movements).toHaveLength(63); // the initial 62 saved + the draft
   });
   it('a zero or negative amount is refused', () => {
     const s = run(S(), {
       type: 'movement/save',
       input: { type: 'in', fund: 'cash', amount: 0, party: null, note: '' },
     });
-    expect(s.movements).toHaveLength(22);
+    expect(s.movements).toHaveLength(63); // 62 saved + draft (تاريخ اللوحة زاد البذرة)
   });
 });
 
@@ -138,17 +141,27 @@ describe('SA3 · طلب جديد بحالتها (ر3.1 — أ2: بداية ال�
     expect(o.status).toBe('scheduled');
     expect(o.missing).toEqual(['السعر']);
   });
-  it('without a customer or a date nothing is saved (field error)', () => {
-    const a = run(S(), {
-      type: 'order/save',
-      input: { customer: ' ', content: 'x', price: 1_000, dueDate: '2026-11-28', time: null, durationMinutes: null },
-    });
-    // ا-12: طلبا الريف يعيشان في الحالة أيضًا — العدّ واعٍ بالمشروع (ياسمين 12)
+  it('بلا عنوان أو تاريخ لا يُحفظ (العميل اختياري — القرار 83)', () => {
+    // قبل: العميل إجباري. القرار 83: الاسم اختياري دائمًا؛
+    // المطلوب عنوان (content) وموعد.
+    const n0 = initialState().orders.length;
+    const noTitle = reducer(initialState(), { type: 'order/save', input: { customer: 'ليلى', content: '', price: 10_000, dueDate: '2026-12-01', time: null, durationMinutes: null } });
+    expect(noTitle.orders.length).toBe(n0);
+    const noDate = reducer(initialState(), { type: 'order/save', input: { customer: 'ليلى', content: 'تفصيل فستان', price: 10_000, dueDate: null, time: null, durationMinutes: null } });
+    expect(noDate.orders.length).toBe(n0);
+    // وبلا اسم يُحفظ (القرار 83)
+    const noName = reducer(initialState(), { type: 'order/save', input: { customer: '', content: 'تفصيل فستان', price: 10_000, dueDate: '2026-12-01', time: null, durationMinutes: null } });
+    expect(noName.orders.length).toBe(n0 + 1);
+  });
+  it('ا-12: طلبا الريف يعيشان في الحالة أيضًا — العدّ وفق المشروع', () => {
+    // ا-12: طلبا الريف يعيشان في الحالة أيضًا — العدّ وفق المشروع
+    const a = S();
     expect(a.orders.filter((o) => o.project === 'yasmine')).toHaveLength(12);
     const b = run(S(), {
       type: 'order/save',
       input: { customer: 'سلمى', content: 'x', price: 1_000, dueDate: null, time: null, durationMinutes: null },
     });
+    // بلا تاريخ لا يُحفظ (الموانع: العنوان والتاريخ — القرار 83)
     expect(b.orders.filter((o) => o.project === 'yasmine')).toHaveLength(12);
   });
 });
@@ -166,12 +179,8 @@ describe('SA3 · التسليم بحالات مانج (ر3.3 / §4.1)', () => {
     const s = run(S(), { type: 'order/deliver', id: '1190' });
     expect(s.orders.find((o) => o.id === '1190')!.status).toBe('scheduled');
   });
-  it('order/status clears the needsReview flag and the مانج status stays مجدول', () => {
-    const s = run(S(), { type: 'order/status', id: '1203' });
-    const o = s.orders.find((x) => x.id === '1203')!;
-    expect(o.needsReview).toBeUndefined();
-    expect(o.status).toBe('scheduled');
-  });
+  // «اعتماد طلب يحتاج مراجعة» حُذف: القرار 80 ألغى needsReview
+  // و«اعتمد الطلب» — 1203 يبقى مجدولًا بتاريخه (30/11 مستقبل).
 });
 
 describe('SA3 · تحصيل مستحق (ر2.3)', () => {
@@ -196,7 +205,7 @@ describe('SA3 · تحصيل مستحق (ر2.3)', () => {
   it('an over-payment never lands («اكتب مبلغاً حتى 45 د»)', () => {
     const s = run(S(), { type: 'debt/pay', debtId: 'د1', amount: 46_000, fund: 'cash' });
     expect(s.debts.find((x) => x.id === 'د1')!.remaining).toBe(45_000);
-    expect(s.movements).toHaveLength(22);
+    expect(s.movements).toHaveLength(63); // 62 saved + draft (تاريخ اللوحة زاد البذرة)
   });
 });
 
@@ -478,5 +487,114 @@ describe('S-توصيل · سلسلة الرجوع الحقيقية (DIAGNOSIS #5
     const b = run(s, { type: 'ui/back' });
     expect(b.ui.screen).toBe('finance');
     expect(b.ui.prevScreen).toBeNull();
+  });
+});
+
+/* ── البند 166 (DIAGNOSIS-PHONE): سلسلة الأوراق تبقى فوق الشاشة ────────
+   مسار العلّة (رحلة حجز المالك O-14 ← O-05): ورقة «طلب 1192» فوق شاشة
+   الطلبات، ثم ورقة «من يوصّل الطلب؟» فوقها، ثم اختيار السائق يغلق العليا
+   ويفتح شاشة النموذج — كان الانتقال إلى الشاشة يترك الورقة التحتية
+   مركّبة فوق الشاشة الجديدة تحجب زر «التالي» (subtree intercepts pointer
+   events). العقد بعد الإصلاح: كل مخرج إلى شاشة يفرّغ السلسلة كلها —
+   «الشاشة الجديدة لا يعلوها شيء» — ويبقى «ورقة فوق ورقة» كما هو:
+   إغلاق العليا يعيد التحتية. */
+describe('البند 166 · مخارج الأوراق إلى الشاشات تفرّغ السلسلة كلها', () => {
+  // السلسلة الحية نفسها لكل الاختبارات: الطلب 1192 ثم «من يوصّل؟» فوقه.
+  const chain = () =>
+    run(
+      S(),
+      { type: 'role/enter', role: 'owner' },
+      { type: 'ui/navigate', screen: 'orders', kind: 'tab' },
+      { type: 'ui/openSheet', id: 'object:1192' },
+      { type: 'ui/openSheet', id: 'driverPick:1192' },
+    );
+
+  it('مسار العلّة: اختيار السائق يفتح النموذج بلا ورقة فوقه (O-14 ← O-05)', () => {
+    const s = run(
+      chain(),
+      // PickRow: إغلاق العليا يعيد التحتية، ثم الانتقال إلى الشاشة.
+      { type: 'ui/openSheet', id: null },
+      { type: 'ui/navigate', screen: 'bookingForm', kind: 'forward' },
+    );
+    expect(s.ui.screen).toBe('bookingForm');
+    expect(s.ui.navStack).toEqual(['orders']);
+    // كان هنا: sheet='object:1192' تبقى مركّبة فوق شاشة الحجز.
+    expect(s.ui.sheet).toBeNull();
+    expect(s.ui.sheetStack).toEqual([]);
+  });
+
+  it('التبويب أثناء السلسلة يفرّغها — لا تبقى فوق شاشة التبويب الجديدة', () => {
+    const s = run(chain(), { type: 'ui/navigate', screen: 'today', kind: 'tab' });
+    expect(s.ui.screen).toBe('today');
+    expect(s.ui.navStack).toEqual([]);
+    expect(s.ui.sheet).toBeNull();
+    expect(s.ui.sheetStack).toEqual([]);
+  });
+
+  it('ui/back من شاشة فرعية أثناء السلسلة يفرّغها مع رجوع الشاشة خطوة', () => {
+    // سلسلة فوق شاشة فرعية (ملف السائق): الرجوع مخرج إلى شاشة أيضاً.
+    const s = run(
+      S(),
+      { type: 'role/enter', role: 'owner' },
+      { type: 'ui/navigate', screen: 'delivery', kind: 'tab' },
+      { type: 'ui/navigate', screen: 'driverFile', kind: 'forward' },
+      { type: 'ui/openSheet', id: 'object:1192' },
+      { type: 'ui/openSheet', id: 'driverPick:1192' },
+      { type: 'ui/back' },
+    );
+    expect(s.ui.screen).toBe('delivery');
+    expect(s.ui.prevScreen).toBeNull();
+    expect(s.ui.navStack).toEqual([]);
+    expect(s.ui.sheet).toBeNull();
+    expect(s.ui.sheetStack).toEqual([]);
+  });
+
+  it('رجوع شاشة التبويب (لا ما فوقها) لا يفعل شيئاً — السلسلة لا تمسه', () => {
+    // M5: ui/back بلا prevScreen لا-عملية أصلاً؛ لا يفرّغ سلسلة مفتوحة
+    // فوق تبويب (رجوع أندرويد يغلق الورقة العليا أولاً — ليس هذا طريقه).
+    const before = chain();
+    const s = run(before, { type: 'ui/back' });
+    expect(s).toBe(before); // لا-عملية: نفس الكائن بلا نسخة جديدة
+    expect(s.ui.sheet).toBe('driverPick:1192');
+  });
+
+  it('فتح قصة العرض يفرّغ السلسلة، وإغلاقها لا يعيد أوراقاً ميتة', () => {
+    const s = run(chain(), { type: 'ui/openListing', id: 'M-05' });
+    expect(s.ui.openListing).toBe('M-05');
+    expect(s.ui.sheet).toBeNull();
+    // كان هنا: sheetStack=['object:1192'] تبقى فتعود ورقة الطلب بعد
+    // إغلاق القصة فوق الشاشة.
+    expect(s.ui.sheetStack).toEqual([]);
+    const s2 = run(s, { type: 'ui/openListing', id: null });
+    expect(s2.ui.openListing).toBeNull();
+    expect(s2.ui.sheet).toBeNull();
+    expect(s2.ui.sheetStack).toEqual([]);
+  });
+
+  it('تبديل الدور أثناء السلسلة يفرّغها (لوحة التجربة فوق أي غطاء)', () => {
+    const s = run(chain(), { type: 'role/change', role: 'driver' });
+    expect(s.role).toBe('driver');
+    expect(s.ui.sheet).toBeNull();
+    expect(s.ui.sheetStack).toEqual([]);
+    expect(s.ui.openListing).toBeNull();
+  });
+
+  it('يبقى «ورقة فوق ورقة» كما هو: إغلاق العليا يعيد التحتية (عقد 2a251561)', () => {
+    const s = run(chain(), { type: 'ui/openSheet', id: null });
+    expect(s.ui.sheet).toBe('object:1192');
+    expect(s.ui.sheetStack).toEqual([]);
+    const s2 = run(s, { type: 'ui/openSheet', id: null });
+    expect(s2.ui.sheet).toBeNull();
+    expect(s2.ui.sheetStack).toEqual([]);
+  });
+
+  it('أوراق السوق تبقى استبدالاً: لا سلسلة فوقها ولا تحتها (عقد 2a251561)', () => {
+    const s = run(chain(), { type: 'ui/openSheet', id: 'market-filters' });
+    expect(s.ui.sheet).toBe('market-filters');
+    expect(s.ui.sheetStack).toEqual([]);
+    // وإغلاقها لا يعيد شيئاً من سلسلة ما قبلها.
+    const s2 = run(s, { type: 'ui/openSheet', id: null });
+    expect(s2.ui.sheet).toBeNull();
+    expect(s2.ui.sheetStack).toEqual([]);
   });
 });

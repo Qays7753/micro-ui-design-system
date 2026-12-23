@@ -25,6 +25,7 @@ import {
   fundBalance,
   incomeBetween,
   incomeByDay,
+  lastUsedFund,
   monthStats,
   orderExpectedProfit,
   orderPaid,
@@ -38,7 +39,8 @@ import { PREV_WEEK_END, PREV_WEEK_START, WEEK_END, WEEK_START } from './index';
 
 const FILS = {
   cash: 271_250,
-  account: 324_250,
+  account: 327_250,
+  wallet: -3_000,
   total: 595_500,
   weekIn: 294_750,
   weekInCount: 7,
@@ -52,17 +54,21 @@ const FILS = {
   againstYou: 1_472_000,
 } as const;
 
-describe('SA2 · الصندوقان: الرصيد = المجموع الدقيق لحركاته (أ4)', () => {
-  it('نقد is 271.250 د — كما في الملحق §5.2.2 نفسه', () => {
-    expect(FUNDS.find((f) => f.id === 'cash')!.name).toBe('نقد');
+describe('SA2 · الصناديق الثلاثة: الرصيد = المجموع الدقيق لحركاته (§5.2.2 — القرار 75ج)', () => {
+  it('درج الكاش is 271.250 د — كما في الملحق §5.2.2 نفسه', () => {
+    expect(FUNDS.find((f) => f.id === 'cash')!.name).toBe('درج الكاش');
     expect(fundBalance(MOVEMENTS, 'cash')).toBe(FILS.cash);
   });
-  it('حساب is 324.250 د — البنكي 327.250 + المحفظة −3 (المصطلحات: بنك أو محفظة إلكترونية = حساب)', () => {
-    expect(FUNDS.find((f) => f.id === 'account')!.name).toBe('حساب');
+  it('الحساب is 327.250 د والمحفظة is −3 د — أُعيد فصل المحفظة (75ج: ح8 داخل 20 − ح9 خارج 23)', () => {
+    expect(FUNDS.find((f) => f.id === 'account')!.name).toBe('الحساب');
     expect(fundBalance(MOVEMENTS, 'account')).toBe(FILS.account);
-    expect(FUNDS).toHaveLength(2); // أ4: صندوقان كحد أقصى
+    expect(FUNDS.find((f) => f.id === 'wallet')!.name).toBe('المحفظة');
+    expect(fundBalance(MOVEMENTS, 'wallet')).toBe(FILS.wallet);
+    expect(FUNDS).toHaveLength(3); // §5.2.2: ثلاثة صناديق
+    // المجموع كما في الملحق دائماً — فصل المحفظة لا يمسه
+    expect(FILS.cash + FILS.account + FILS.wallet).toBe(FILS.total);
   });
-  it('the transfer counts once out of نقد and once into حساب', () => {
+  it('the transfer counts once out of درج الكاش and once into الحساب', () => {
     const transfer = MOVEMENTS.find((m) => m.id === 'ح21')!;
     expect(transfer.type).toBe('transfer');
     const cashWith = fundBalance(MOVEMENTS, 'cash');
@@ -79,6 +85,17 @@ describe('SA2 · الصندوقان: الرصيد = المجموع الدقيق 
       { id: 'س2', op: 'expense', date: '2026-11-27', time: '10:00', type: 'out', fund: 'account', amount: 15_000, party: null, note: '', saved: true },
     ] as const;
     expect(fundBalance(synthetic, 'account')).toBe(-5_000);
+  });
+  it('C-02/C-03 «آخر صندوق استُخدم»: أحدث حركة محفوظة، والتحويل بوجهته، والمسودة تُتجاوز، ولا شيء ← نقد', () => {
+    expect(lastUsedFund(MOVEMENTS)).toBe('account'); // ح20 (أخيرة البذرة) من الحساب
+    // تحويل أخير ← صندوق الوجهة (إليه استقر المال)
+    const withTransferLast = [...MOVEMENTS.filter((m) => m.saved), { id: 'س9', op: 'transfer', date: '2026-11-28', time: '09:00', type: 'transfer', from: 'account', to: 'cash', amount: 5_000, party: null, note: '', saved: true }] as const;
+    expect(lastUsedFund(withTransferLast)).toBe('cash');
+    // مسودة غير محفوظة في الآخر تُتجاوز — الافتراضي يبقى آخر محفوظة
+    const withDraftLast = [...withTransferLast, { id: 'س10', op: 'sale', date: '2026-11-28', time: '10:00', type: 'in', fund: 'wallet', amount: 1_000, party: null, note: '', saved: false }] as const;
+    expect(lastUsedFund(withDraftLast)).toBe('cash'); // المسودة (محفظة) لا تُحتسب
+    // لا حركات أصلًا ← نقد
+    expect(lastUsedFund([])).toBe('cash');
   });
 });
 
@@ -220,13 +237,15 @@ describe('SA2 · المستحقات والالتزامات بأنواعها ال
 });
 
 describe('SA2 · المدفوع والربح المتوقع للطلبات (أ9)', () => {
-  it('المدفوع = الدفعة المقدمة + مجموع الحركات المرتبطة', () => {
+  it('المدفوع = القبض وحده: الدفعة المقدمة + التحصيلات − ما رُدّ (conf90 ج1-2 — حركة التسليم إيراد لا قبض)', () => {
     const o1172 = ORDERS.find((o) => o.id === '1172')!;
-    expect(orderPaid(o1172, MOVEMENTS)).toBe(35_000); // ح13
+    expect(orderPaid(o1172, MOVEMENTS)).toBe(35_000); // ح13 تحصيل
     const o1195 = ORDERS.find((o) => o.id === '1195')!;
     expect(orderPaid(o1195, MOVEMENTS)).toBe(40_000); // ح19 الدفعة المقدمة
     const o1186 = ORDERS.find((o) => o.id === '1186')!;
-    expect(orderPaid(o1186, MOVEMENTS)).toBe(85_000); // ح15 كاملاً
+    // ح15 «تسليم» إيراد (Q5) وح15-saleDeliveryCost مصروف — لا
+    // قبض على 1186 في البذرة: المدفوع 0 (وهو «مكتمل» بالتسليم).
+    expect(orderPaid(o1186, MOVEMENTS)).toBe(0);
   });
   it('الربح المتوقع = السعر − التكلفة حين يعرفان', () => {
     expect(orderExpectedProfit(ORDERS.find((o) => o.id === '1175')!)).toBe(20_000);

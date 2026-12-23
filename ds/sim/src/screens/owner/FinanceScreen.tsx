@@ -1,27 +1,35 @@
-/**
+/** 
  * FinanceScreen — «المالية» (م1 §2.7): the header (no operation button —
  * ملاحظات المالك 0.3.14: the quick actions are the only entry here), the hero
  * with the live total / diff / source (real HeroSurface, live §5.2 numbers),
  * the REAL PeriodSwitcher (the visible week drives the chart), the real 8.1
  * weekly bars, the needs-you rows (drafts real ObjectRow، المتأخرة DebtCard
- * الحقيقية)، والصناديق FundCard والحركات MovementRow/TransferRow والمستحقات
- * DebtSummary + DebtCard — كلها مكوّنات المكتبة الحقيقية الآن (المرحلة 3).
+ * الحقيقية)، و«فلوسك» (القرار 79أ): شبكة 2×2 — درج الكاش والحساب فوق
+ * و«لك» و«عليك» تحت (الرقم number-lg والمجاميع هنا وحدها)، و«حوّل» فعل
+ * نصي في سطر العنوان، والمحفظة صف واحد تحتها حين رصيدها غير صفر، وقسما
+ * القائمتين «مين عليه لك» و«لمين عليك» (قسم «لك وعليك» المستقل حُذف —
+ * ف13)، والحركات MovementRow/TransferRow بالتاريخ وحده (78د) — وكل مبلغ
+ * في الشاشة بثلاث خانات عشرية وفاصل آلاف (79ز — الشكل الواحد).
  */
 import {
+  ArrowDownLeftIcon,
+  ArrowUpRightIcon,
   BalanceRow,
-  DebtCard,
-  DebtSummary,
   DeltaDownIcon,
   DeltaUpIcon,
-  FundCard,
+  ForwardIcon,
+  FundBankIcon,
+  FundCashIcon,
+  FundWalletIcon,
   HeroSurface,
-  IsolatedText,
+  InsightsIcon,
   Money,
   MovementRow,
   ObjectRow,
   PeriodSwitcher,
   Section,
   Surface,
+  Tile,
   TransferRow,
   pluralAr,
 } from '@micro/ds';
@@ -30,17 +38,18 @@ import { useSim, useSimDispatch } from '../../state/store';
 import { staggerRootAttrs, useStaggerOnce } from '../../motion/stagger';
 import {
   ContextBarShell,
-  QuickActionsGrid,
+  QuickActionsDrawer,
   WeekBars,
   moneyText,
   whenLine,
   projectView,
 } from '../parts';
 import { FINANCE_HERO } from '../../texts';
-import { DEBT_KIND_WORDS, FUNDS, MOVEMENT_OP_WORDS, WEEK_START, endOfDayBalances, fundBalance, totalBalance, debtsSummary } from '../../data';
-import { dateDisplay } from '../../format';
+import { DEBT_KIND_WORDS, FUNDS, MOVEMENT_OP_WORDS, SIM_TODAY, WEEK_START, debtAgeWord, endOfDayBalances, fundBalance, totalBalance, debtsSummary } from '../../data';
+import type { Debt } from '../../data/types';
 import { useOpenedMark } from '../../motion/useOpenedMark';
 import { movementSearchText } from '../barSearch';
+import { dateDisplay, filsToMoneyString } from '../../format';
 
 /** ISO 'YYYY-MM-DD' → 'D/M/YYYY' (PeriodSwitcher's date words). */
 function isoToDmy(iso: string): string {
@@ -54,23 +63,31 @@ function dmyToIso(dmy: string): string {
   return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
 }
 
-/** نوع الصندوق بأيقونة FundCard (fund-cash/fund-account → cash/bank). */
-function fundVariant(kind: string): 'cash' | 'bank' | 'wallet' {
-  return kind === 'fund-cash' ? 'cash' : kind === 'fund-wallet' ? 'wallet' : 'bank';
+/** أيقونة الصندوق في رأس البلطة (Tile الحقيقي — 20 بلون text-secondary). */
+function fundIcon(kind: string) {
+  const Icon = kind === 'fund-cash' ? FundCashIcon : kind === 'fund-wallet' ? FundWalletIcon : FundBankIcon;
+  return <Icon size={20} />;
 }
 
-/** آخر حركة على الصندوق (سطر FundCard.caption). */
-function lastMovementLine(fundId: string, movements: readonly { id: string; date: string; time: string; amount: number; type: string; fund?: string; from?: string; to?: string }[]): string | null {
-  const on = movements
-    .filter((m) => m.fund === fundId || m.from === fundId || m.to === fundId)
-    .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
-  const last = on[on.length - 1];
-  if (!last) return null;
-  const word = last.type === 'in' ? '+' : last.type === 'out' ? '−' : '';
-  // البند 104/الفحص 9: بلا فاصل — زوج «د · التاريخ» الملحم (~150px على
-  // f200) لا يتسع عرض caption البطاقة (~130px) فيكسره anywhere عند الnbsp؛
-  // بالمسافة يلتف نظيفاً والمبلغ يتميز بإشارته ووحدته.
-  return `${word}${moneyText(Math.abs(last.amount))} د ${whenLine(last.date, last.time)}`;
+/** وصف صف الطرف في «لك»/«عليك» (أ.2/أ.3): ورد النوع ثم عمر الرصيد،
+ *  وخط الدفع الجزئي وحده بنصه «دُفع X من Y د» (الصفر يقول شيئاً فارغاً
+ *  فيُشال — أ.3 — والمبالغ المخفية تُخفيه كما أخفت DebtCard تقدمها)،
+ *  و«متأخر» للفائت. الفاصل مُلحم بلا فراغ مكسور (\u00A0·\u00A0 — سابقة
+ *  BalanceRow في المكتبة): «·» لا يبدأ سطراً مرسوماً بخط 200% (فحص
+ *  13.9/C2.4 — قيس: «· متأخر» كان يبدأ السطر الثاني في الوصف الطويل).
+ *  تاريخ الاستحقاق «يستحق 30/11» محجوز حتى يعرّف
+ *  BalanceRow عزل السلاسل داخلياً كسائر عائلة الصفوف (بند DIAGNOSIS
+ *  153 للوكيل الأول — الفحص 21 يوجب bdi للتواريخ في نص الصف). */
+function debtCaption(d: Debt, amountsHidden: boolean): string {
+  const partial = d.paid > 0 && d.remaining > 0 && !amountsHidden;
+  return [
+    DEBT_KIND_WORDS[d.kind],
+    debtAgeWord(d.since),
+    partial ? `دُفع ${moneyText(d.paid)} من ${moneyText(d.total)} د` : null,
+    d.overdue ? 'متأخر' : null,
+  ]
+    .filter(Boolean)
+    .join('\u00A0·\u00A0');
 }
 
 export function FinanceScreen() {
@@ -129,8 +146,6 @@ export function FinanceScreen() {
   const overdue = view.debts.filter(
     (d) => d.side === 'forYou' && d.overdue && !d.settled && (!searchQuery || d.party.includes(searchQuery)),
   );
-  // الأزرار السريعة تفتح ورقة الحركة بمفتاح العملية (C-07 بأ7).
-  const quick = (value: string) => dispatch({ type: 'ui/openSheet', id: `movement:${value}` });
   // مانج s.receivables / s.payables — الأرقام حية من المحددات لا ثابتة.
   const summary = debtsSummary(view.debts);
 
@@ -142,8 +157,35 @@ export function FinanceScreen() {
   const visibleMovements = periodMovements.slice(0, 5);
   // S3: الصناديق والمستحقات المفتوحة تُفلتر بالبحث المعتمد (قسم فارغ
   // يختفي كعادته — الأقسام تُبنى من بيانات حية).
-  const visibleFunds = FUNDS.filter((f) => !searchQuery || f.name.includes(searchQuery));
   const openDebts = view.debts.filter((d) => !d.settled && (!searchQuery || d.party.includes(searchQuery)));
+  // القرار 79أ: صناديق الشبكة الكاش والحساب (المحفظة صف تحتها)،
+  // والشبكة وحدة قراءة واحدة — تظهر كاملة أو تختفي تحت البحث (S3).
+  const gridFunds = FUNDS.filter((f) => f.kind !== 'fund-wallet');
+  const walletFund = FUNDS.find((f) => f.kind === 'fund-wallet');
+  const walletBalance = walletFund ? fundBalance(view.movements, walletFund.id) : 0;
+  // المحفظة تظهر فقط إن كانت مفعّلة للمشروع أو رصيدها غير صفر — بيانات
+  // المحاكاة بلا علم «مفعّلة» فيُحكم بالرصيد وحده (لا علم يُختلق).
+  const walletVisible = walletFund !== undefined && walletBalance !== 0;
+  const fundsSectionMatches =
+    !searchQuery ||
+    gridFunds.some((f) => f.name.includes(searchQuery)) ||
+    (walletVisible && (walletFund?.name.includes(searchQuery) ?? false)) ||
+    openDebts.some((d) => d.party.includes(searchQuery));
+  // القرار 75 (أ.2): مجموعتان — «لك» ثم «عليك»، كلٌّ بسطحه وصفوفه.
+  const forYouDebts = openDebts.filter((d) => d.side === 'forYou');
+  const againstYouDebts = openDebts.filter((d) => d.side === 'againstYou');
+  // سطر العدّ الثالث في الخليتين — صدق المبالغ (مراجعة الهاتف): صياغة
+  // سليمة بالعدد المعزول في الخليتين معاً على النمط نفسه: «عند 3 عملاء»
+  // و«عند 4 موردين» (كانت «لـ4 موردين» بلامٍ ملتصقة بالرقم تكسر عزله
+  // وتقرأ ملحوقة لا وصفاً مستقلاً — صياغة المرجع أ.2 القديمة نفسها).
+  // القرار 79أ (الحالات): المشروع الجديد بلا ديون — الرقم 0.000 د وسطر
+  // الوصف «لا أحد» في المربعين معاً.
+  const forYouCounted = summary.forYouParties === 0
+    ? 'لا أحد'
+    : `عند ${pluralAr(summary.forYouParties, { zero: 'عملاء', one: 'عميل واحد', two: 'عميلين', few: 'عملاء', many: 'عميل' })}`;
+  const againstYouCounted = summary.againstYouParties === 0
+    ? 'لا أحد'
+    : `عند ${pluralAr(summary.againstYouParties, { zero: 'موردين', one: 'مورد واحد', two: 'موردين', few: 'موردين', many: 'مورد' })}`;
 
   return (
     <div className="sim-screen" data-sim-screen-body="finance">
@@ -155,6 +197,8 @@ export function FinanceScreen() {
       <HeroSurface
         data-section-kind="now"
         data-primary=""
+        layout="headline"
+        draftScale="period"
         label={FINANCE_HERO.balanceLabel}
         value={moneyText(total)}
         trailing="د"
@@ -183,7 +227,12 @@ export function FinanceScreen() {
       />
       {/* MAIN-SCREENS 2.1/§3.3: البطل ثم الإجراءات (الشبكة بالأربع و«بيع»
           مميزة) ثم المحتوى — جزء من الصفحة وتصعد معها. */}
-      <QuickActionsGrid onPress={quick} />
+      {/* القرار 81ب: درج أفقي بثمانية أزرار بدل
+          الشبكة (و«تحويل» فيه فانحذف
+          «حوّل» من عنوان «فلوسك» —
+          81ب-4: فعل واحد في مكان
+          واحد). */}
+      <QuickActionsDrawer />
       <PeriodSwitcher
         value={{ size: 'week', start: isoToDmy(weekStartIso) }}
         items={['week']}
@@ -193,6 +242,10 @@ export function FinanceScreen() {
       />
       <WeekBars
         values={daily}
+        /* الجزء 3 (مراجعة الهاتف 18/12): التراكوتا فوق اسم اليوم نفسه —
+           فتحة SIM_TODAY في الأسبوع الظاهر (الجمعة في البذرة)، لا آخر
+           فتحة عمياء، فيرى المالك عموده المضيء فوق يومه. */
+        todayIndex={weekDays.indexOf(SIM_TODAY)}
         label="دخل هذا الأسبوع"
         ariaLabel="رسم دخل هذا الأسبوع اليومي من الأحد إلى الجمعة"
         onAskAbout={(metric) => {
@@ -201,6 +254,19 @@ export function FinanceScreen() {
           dispatch({ type: 'ui/openSheet', id: 'ask' });
         }}
       />
+      {/* لوحة المؤشرات §4.5: صف واحد تحت رسم «دخل هذا الأسبوع» بـ12 وقبل
+          «يحتاجك» — أيقونة insights 20 بلون ثانوي، والاسم، وتحته جملة
+          الأقسام، وفي النهاية forward 16. بلا أي رقم، ولا بطاقة مؤشر
+          أخرى في «المالية». */}
+      <Surface density="list" className="sim-finance-indicators-row">
+        <ObjectRow
+          leading={<InsightsIcon size={20} className="sim-finance-indicators-icon" />}
+          label="لوحة المؤشرات"
+          caption="ربحك، ومن أين تأتي مبيعاتك، وأين يذهب مالك"
+          trailing={<ForwardIcon size={16} />}
+          onPress={() => dispatch({ type: 'ui/navigate', screen: 'indicators', kind: 'forward' })}
+        />
+      </Surface>
       {drafts.length || overdue.length ? (
         <Section label="يحتاجك" caption={drafts.length + overdue.length || undefined} data-section-kind="needs-you">
           {/* أ14/ق1: سطح التركيز الواحد للشاشة — قسم needs-you بعد البطل
@@ -217,7 +283,7 @@ export function FinanceScreen() {
                 key={m.id}
                 label={`مسودة\u00A0·\u00A0${m.note}`}
                 caption={`${m.type === 'in' ? 'داخل' : 'خارج'}\u00A0·\u00A0${FUNDS.find((f) => f.id === m.fund)?.name} ${whenLine(m.date, m.time)}`}
-                value={<Money value={moneyText(m.amount)} flow={m.type} />}
+                value={<Money value={filsToMoneyString(m.amount)} flow={m.type} />}
                 {...openedMark(`object:${m.id}`)}
                 onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
               />
@@ -226,70 +292,149 @@ export function FinanceScreen() {
               <BalanceRow
                 label="المستحقات المتأخرة"
                 caption={pluralAr(overdue.length, { zero: 'لا عملاء', one: 'من عميل واحد', two: 'من عميلين', few: `من ${overdue.length} عملاء`, many: `من ${overdue.length} عميل` })}
-                amount={moneyText(overdue.reduce((sum, d) => sum + d.remaining, 0))}
+                amount={filsToMoneyString(overdue.reduce((sum, d) => sum + d.remaining, 0))}
                 onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${overdue[0]!.id}` })}
               />
             ) : null}
           </Surface>
         </Section>
       ) : null}
-      {visibleFunds.length ? (
-        <Section label="الصناديق" id="finance-funds" data-section-kind="data">
-        {/* ل4/ب2 (خطة 1.1): بطاقات مستقلة — كل بطاقة سطحها الخاص وبينها
-            layout.surface-to-surface (12) — لا بطاقات داخل سطح واحد
-            متلاصقة (كانت داخل Surface واحدة بفجوة 0). S3: تُفلتر بالبحث. */}
-        <div className="sim-cards">
-          {visibleFunds.map((fund) => (
-            /* R3/الفحص 21: caption في FundCard عقدة React ولا يعزل السلاسل
-               داخلياً (بخلاف ObjectRow/DebtCard) — فالعزل من جهة المضيف. */
-            <FundCard
-              key={fund.id}
-              label={fund.name}
-              variant={fundVariant(fund.kind)}
-              value={moneyText(fundBalance(view.movements, fund.id))}
-              caption={(() => {
-                const line = lastMovementLine(fund.id, view.movements);
-                return line ? <IsolatedText text={line} /> : undefined;
-              })()}
-              draft={view.movements.some((m) => !m.saved && (m.fund === fund.id || m.from === fund.id))}
-              landed={landedIds.includes(fund.id) ? 'frequent' : undefined}
-              {...openedMark(`object:${fund.id}`)}
-              onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${fund.id}` })}
-            />
-          ))}
+      {fundsSectionMatches ? (
+        <Section
+          label="فلوسك"
+          id="finance-funds"
+          data-section-kind="data"
+          /* القرار 81ب-4 (22/12/2026): «حوّل» حُذف من
+             عنوان «فلوسك» مع ظهور الدرج — «تحويل»
+             زرًا في الدرج أصبح، وفعل واحد في
+             مكان واحد (79أ يُحال إلى 81ب). */
+        >
+        {/* القرار 79أ: الشبكة 2×2 — درج الكاش والحساب فوق و«لك»
+            (ArrowDownLeft) و«عليك» (ArrowUpRight) تحت: أربعة أرقام في
+            مربع واحد تجيب بنظرة عن «كم معي، وكم لي، وكم علي؟». بلا أحمر
+            ولا أخضر (الفرق في الأيقونة والاسم — الدين ليس حالة خطأ)،
+            والرقم number-lg بخاناته العشرية بلون text-secondary (المرجع
+            §1: الرقم type.number-lg في المربعات الأربعة كلها)، والوصف
+            بلا خط تحته (ف21) والمربع كله يُضغط: «لك» ينزل إلى «مين
+            عليه لك» و«عليك» إلى «لمين عليك» — المجاميع هنا وحدها فلا
+            تكرار في رؤوس المجموعتين (ف3). فحص 13.1 (ق1): الشبكة من جهة
+            المضيف (sim-funds-grid) لأن صنف المكتبة mds-tile-grid ثابت
+            العمودين — بند 152 للوكيل الأول. زوايا 78ب بموضع الصف:
+            درج الكاش أعلى اليمين والحساب أعلى اليسار و«لك» أسفل
+            اليمين و«عليك» أسفل اليسار — الشبكة كلها مربع واحد كالشعار.
+            S3: الشبكة وحدة قراءة واحدة — تظهر كاملة أو تختفي.
+            البند 160 (تنسيق الأول): corner="auto" يقرأ الموضع من
+            .mds-tile-grid نفسها (شبكة المكتبة بعد إصلاح 152 للتكديد
+            بلا فيض) ويطبق حرف العمود الواحد عند 200% — الأول
+            زاويتاه العلويتان والأخير السفليتان وما بينهما 8. */}
+        <div className="mds-tile-grid">
+          {gridFunds.map((fund) => {
+            const balance = fundBalance(view.movements, fund.id);
+            const hasDraft = view.movements.some(
+              (m) => !m.saved && (m.fund === fund.id || m.from === fund.id),
+            );
+            return (
+              <Tile
+                key={fund.id}
+                corner="auto"
+                contentHeight
+                label={fund.name}
+                leading={fundIcon(fund.kind)}
+                value={<Money size="lg" value={filsToMoneyString(balance)} />}
+                /* النقطة على «درج الكاش» (والحساب): لها معنى مكتوب
+                   يُقرأ لقارئ الشاشة («على هذا الصندوق مسودة غير محفوظة»)
+                   فتبقى (79أ: تبقى فقط إن كان لها معنى مكتوب). */
+                state={hasDraft || undefined}
+                caption={hasDraft ? 'على هذا الصندوق مسودة غير محفوظة' : undefined}
+                {...openedMark(`object:${fund.id}`)}
+                onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${fund.id}` })}
+              />
+            );
+          })}
+          <Tile
+            corner="auto"
+            contentHeight
+            label="لك"
+            leading={<ArrowDownLeftIcon size={20} />}
+            value={<Money size="lg" value={filsToMoneyString(summary.forYou)} />}
+            trailing={forYouCounted}
+            onPress={() => document.getElementById('finance-for-you')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+          />
+          <Tile
+            corner="auto"
+            contentHeight
+            label="عليك"
+            leading={<ArrowUpRightIcon size={20} />}
+            value={<Money size="lg" value={filsToMoneyString(summary.againstYou)} />}
+            trailing={againstYouCounted}
+            onPress={() => document.getElementById('finance-against-you')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+          />
         </div>
+        {/* القرار 79أ: المحفظة صف واحد تحت الشبكة مباشرة في القسم نفسه —
+            أيقونة Wallet 20 و«المحفظة» والرصيد في النهاية (صف عادي
+            row-plain بأيقونة، ليس بلطة). الرصيد السالب بإشارته الحقيقية
+            U+2212 وباللون نفسه — لا أقواس ولا أحمر (79أ: السالب باللون
+            نفسه). المسافة عن الشبكة layout.surface-to-surface من Section
+            نفسه (gap العنوان-إلى-السطح لا يسري بين أبناء — السطح بعد
+            الشبكة بفجوة السطح من الشبكة عبر sim-funds-row-gap). */}
+        {walletVisible ? (
+          <Surface density="list" className="sim-funds-wallet">
+            <ObjectRow
+              leading={<FundWalletIcon size={20} />}
+              label="المحفظة"
+              value={<Money value={filsToMoneyString(walletBalance)} />}
+              {...openedMark('object:wallet')}
+              onPress={() => dispatch({ type: 'ui/openSheet', id: 'object:wallet' })}
+            />
+          </Surface>
+        ) : null}
       </Section>
       ) : null}
-      {/* S3: الملخص يختفي مع البحث المعتمد إن لم يطابق شيء — لا نظرة
-          عامة بلا صفوفها تحت بحث نشط. */}
+      {/* S3: القائمتان تختفيان مع البحث المعتمد إن لم يطابق شيء.
+          القرار 79أ: قسم «لك وعليك» المستقل حُذف — المجموعتان تفتحان
+          من مربعيهما في الشبكة (ف13: لا عنوانان بالكلمة نفسها في شاشة
+          واحدة): «مين عليه لك» و«لمين عليك»، والمجاميع في الشبكة وحدها
+          فلا تكرار في رؤوس المجموعتين (ف3). */}
       {openDebts.length || !searchQuery ? (
-      <Section label="المستحقات والالتزامات" data-section-kind="data">
-        {/* ل4/ب2: الملخص (ج3) ثم البطاقات مستقلة بفجوة 12 — لا سطح داخل سطح. */}
-        <div className="sim-cards">
-          <DebtSummary
-            forYou={{ value: moneyText(summary.forYou), counted: pluralAr(summary.forYouParties, { zero: 'لا عملاء', one: 'من عميل واحد', two: 'من عميلين', few: `من ${summary.forYouParties} عملاء`, many: `من ${summary.forYouParties} عميل` }) }}
-            againstYou={{ value: moneyText(summary.againstYou), counted: pluralAr(summary.againstYouParties, { zero: 'لا موردين', one: 'من مورد واحد', two: 'من موردين', few: `من ${summary.againstYouParties} موردين`, many: `من ${summary.againstYouParties} مورد` }) }}
-          />
-          {/* ف-ب6/ر-11: المُسدَّد خارج النظرة العامة — سجله في ورقة الكائن والحركات.
-              C2.4 في caption أدناه: الفاصل ملحم — «· يستحق» لا يبدأ سطراً؛
-              والتاريخ معزول داخل DebtCard نفسها (تعزل السلاسل داخلياً). */}
-          {openDebts.map((d) => (
-            <DebtCard
-              key={d.id}
-              label={d.party}
-              debt={d.side === 'forYou' ? 'owed-to-you' : 'you-owe'}
-              value={moneyText(d.remaining)}
-              caption={`${DEBT_KIND_WORDS[d.kind]}${d.dueDate ? `\u00A0·\u00A0يستحق ${dateDisplay(d.dueDate)}` : ''}`}
-              paid={moneyText(d.paid)}
-              total={moneyText(d.total)}
-              tone={d.settled ? 'done' : d.overdue ? 'overdue' : undefined}
-              landed={landedIds.includes(d.id) ? 'frequent' : undefined}
-              {...openedMark(`object:${d.id}`)}
-              onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
-            />
-          ))}
-        </div>
-      </Section>
+        <>
+          {/* أ.2: الأطراف صفوف BalanceRow في سطح واحد لكل مجموعة
+              (مقرر: «لا بطاقة لكل طرف»)، والفاصل الرفيع بين الصفوف من
+              المكتبة (75أ — density="list"). بلا علامة كيان حرفية (فحص
+              13.10/C5/القرار 33)، وأ.3: خط الدفع يظهر في الدفع الجزئي
+              وحده بنصه «دُفع X من Y د» و«متأخر» في الوصف للمتأخر. */}
+          {forYouDebts.length ? (
+            <Section label="مين عليه لك" id="finance-for-you" data-section-kind="data">
+              <Surface density="list">
+                {forYouDebts.map((d) => (
+                  <BalanceRow
+                    key={d.id}
+                    label={d.party}
+                    caption={debtCaption(d, amountsHidden)}
+                    amount={filsToMoneyString(d.remaining)}
+                    {...openedMark(`object:${d.id}`)}
+                    onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
+                  />
+                ))}
+              </Surface>
+            </Section>
+          ) : null}
+          {againstYouDebts.length ? (
+            <Section label="لمين عليك" id="finance-against-you" data-section-kind="data">
+              <Surface density="list">
+                {againstYouDebts.map((d) => (
+                  <BalanceRow
+                    key={d.id}
+                    label={d.party}
+                    caption={debtCaption(d, amountsHidden)}
+                    amount={filsToMoneyString(d.remaining)}
+                    {...openedMark(`object:${d.id}`)}
+                    onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
+                  />
+                ))}
+              </Surface>
+            </Section>
+          ) : null}
+        </>
       ) : null}
       <Section
         label="الحركات"
@@ -297,7 +442,9 @@ export function FinanceScreen() {
         caption={periodMovements.length}
         onPress={() => dispatch({ type: 'ui/navigate', screen: 'movements', kind: 'forward' })}
       >
-        <Surface>
+        {/* أ.4 (75أ): الصفوف داخل سطح قائمة — الخط الرفيع بين الصفوف
+            من المكتبة، يبدأ بعد أيقونة الاتجاه ولا يمتد تحتها. */}
+        <Surface density="list">
           {visibleMovements.map((m) =>
             m.type === 'transfer' ? (
               <TransferRow
@@ -305,8 +452,10 @@ export function FinanceScreen() {
                 from={FUNDS.find((f) => f.id === m.from)?.name ?? '—'}
                 to={FUNDS.find((f) => f.id === m.to)?.name ?? '—'}
                 caption={m.note || MOVEMENT_OP_WORDS[m.op]}
-                value={moneyText(m.amount)}
-                time={whenLine(m.date, m.time)}
+                value={filsToMoneyString(m.amount)}
+                /* 78د: التاريخ وحده في الصف — الوقت تفصيل في ورقة
+                    الحركة عند الضغط (كان whenLine يلحمهما معاً). */
+                time={dateDisplay(m.date) ?? undefined}
                 landed={landedIds.includes(m.id) ? 'frequent' : undefined}
                 {...openedMark(`object:${m.id}`)}
                 onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
@@ -316,9 +465,11 @@ export function FinanceScreen() {
                 key={m.id}
                 label={m.party ?? m.note ?? MOVEMENT_OP_WORDS[m.op]}
                 caption={m.party ? `${MOVEMENT_OP_WORDS[m.op]} · ${FUNDS.find((f) => f.id === m.fund)?.name}` : FUNDS.find((f) => f.id === m.fund)?.name}
-                value={moneyText(m.amount)}
+                value={filsToMoneyString(m.amount)}
                 direction={m.type === 'in' ? 'in' : 'out'}
-                time={whenLine(m.date, m.time)}
+                /* 78د: التاريخ وحده في الصف — الوقت تفصيل في ورقة
+                    الحركة عند الضغط (كان whenLine يلحمهما معاً). */
+                time={dateDisplay(m.date) ?? undefined}
                 landed={landedIds.includes(m.id) ? 'frequent' : undefined}
                 {...openedMark(`object:${m.id}`)}
                 onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}

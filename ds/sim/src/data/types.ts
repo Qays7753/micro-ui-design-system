@@ -23,14 +23,15 @@ export interface SimProject {
   role: string;
 }
 
-/** أ4 — صندوقان كحد أقصى: «نقد» و«حساب» (بنك أو محفظة إلكترونية = حساب). */
-export type FundId = 'cash' | 'account';
+/** القرار 75(ج) — ثلاثة صناديق (مواصفة البيانات §5.2.2 كما كانت قبل دمج
+ *  المحفظة في الحساب لأ4): درج الكاش، والحساب، والمحفظة. */
+export type FundId = 'cash' | 'account' | 'wallet';
 
 export interface Fund {
   id: FundId;
-  /** مانج حرفيًا: «نقد» / «حساب» — لا أسماء بنوك أو محافظ. */
+  /** أسماء مانج §5.2.2: «درج الكاش» / «الحساب» / «المحفظة». */
   name: string;
-  /** The catalog kind: fund-cash / fund-account. */
+  /** The catalog kind: fund-cash / fund-account / fund-wallet. */
   kind: string;
 }
 
@@ -101,6 +102,15 @@ export interface Movement {
   linkedDeliveryId?: string;
   /** false = the unsaved draft (never counted in any balance or sum). */
   saved: boolean;
+  /**
+   * Q19 — تسوية مطابقة بفرق غير مفسَّر (P-53): حركة op 'reconcile'
+   * موسومة بهذا العلم يصحّح رصيد الصندوق ولا تدخل الربح أبدًا (الثابت
+   * I5)، وتُعرض في لوحة المؤشرات بجانب الربح بصيغة «يوجد نقص/توجد زيادة
+   * {amount} غير مفسَّر/ة» (§13.8). عقد البيانات للوحة المؤشرات (الوكيل
+   * الأول يقرؤه من هنا): مجموع إشارات هذه الحركات وحدها = الفرق غير
+   * المفسَّر للفترة.
+   */
+  unexplained?: boolean;
 }
 
 export type DebtSide = 'forYou' | 'againstYou';
@@ -193,6 +203,13 @@ export interface Order {
   missing?: readonly string[];
   /** سبب التأجيل (1205). */
   reason?: string;
+  /** ملاحظة حقيقية على الطلب (f.note — P-21 قسم 8) — مستقلة
+   *  عن content الذي هو عنوان الطلب؛ لا تُعرض قسمًا يكرر
+   *  العنوان (conf90 ج1-8). */
+  note?: string;
+  /** ح38/T31 — إخفاء من المتتبّع فقط: يبقى الطلب وحركاته
+   *  وأرقامه المالية كما هي، ويختفي من قوائم المتتبّع. */
+  hiddenFromTracker?: boolean;
   linkedDebtId?: string;
   linkedMovementId?: string;
   linkedDeliveryId?: string;

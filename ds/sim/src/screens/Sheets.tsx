@@ -62,8 +62,9 @@ import {
 } from '@micro/ds';
 import type { SegmentOption } from '@micro/ds';
 import { useEffect, useRef, useState } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { useSim, useSimDispatch } from '../state/store';
-import { DEBT_KIND_WORDS, FUNDS, MOVEMENT_OP_WORDS, OTHER_PARTIES, PROJECTS, SIM_TODAY, fundBalance, orderStatusOf } from '../data';
+import { DEBT_KIND_WORDS, FUNDS, MOVEMENT_OP_WORDS, OTHER_PARTIES, PROJECTS, SIM_TODAY, fundBalance } from '../data';
 import { bookingNumber } from '../data/bookings';
 import { SIM_DRIVER_ID } from '../delivery/reducer';
 import { WEEK_DAYS } from '../delivery/types';
@@ -71,9 +72,14 @@ import type { Movement } from '../data/types';
 import { EXPENSE_CATEGORIES, QUICK_ACTIONS } from '../texts';
 import type { FundId, Listing } from '../data/types';
 import type { MovementInput, OrderInput, DeliveryInput, SimState } from '../state/types';
-import { LaterMark, moneyText, simPhotoDataUrl, todayNeedsYouList, whenLine } from './parts';
+import { LaterMark, moneyText, simPhotoDataUrl, todayNeedsYouList } from './parts';
 import { PanelLaterSheet, PanelPhotoSheet } from './AccountPanel';
 import { SaveButton } from '../motion/saveButton';
+import { ShortfallChoice } from './owner/forms/ShortfallChoice';
+import { OrderPage } from './owner/forms/OrderPage';
+import { SaleOrderForm } from './owner/forms/SaleOrderForm';
+import { CancelSaleSheet } from './owner/forms/CancelSaleSheet';
+import { ReturnSheet } from './owner/forms/ReturnSheet';
 import { useExpandInPlace } from '../motion/expandInPlace';
 import { minutesSinceOpen } from '../clock';
 import { AskScreen } from '../ask/AskScreen';
@@ -81,7 +87,9 @@ import { DecisionSheet, DriverDecisionSheet } from './reviewer/ReviewerSheets';
 import { ObjectionDecisionSheet } from './reviewer/AdminScreens';
 import { AdminAlertSheet, DriverInvitesSheet } from './reviewer/AdminTasks';
 import { liveDriver } from '../delivery/parts';
-import { dateDisplay, minutesToClock, displayToIso, isoToDisplay, time12 } from '../format';
+import { CollectPayForm, ExpenseForm, OwnerMoneyForm, TransferForm, parseFormSheetId } from './owner/forms';
+import { ReconSheet } from './owner/ReconSheet';
+import { dateDisplay, minutesToClock, displayToIso, isoToDisplay, time12, filsToMoneyString } from '../format';
 
 /** The sheet's own body rhythm. م2-أ: كان هذا الغلاف يقيس ارتفاع آخر
  * .mds-action-bar بـResizeObserver ويحجز بنفسه لأن عقد المكتبة القديم
@@ -112,6 +120,18 @@ const NOTIF_PHRASES: Record<string, string> = {
 /** جولة المستخدم: the notifications READ their §5.2.9 texts now — real rows
  *  with the unread dot and the time, tapping one marks it read and opens its
  *  object. The NotificationCenter's place rides the sheet as a marker. */
+
+/** R2-B6: رأس مجموعة الإشعار من وقته نفسه — «أمس 5:10 م» ← «أمس»،
+ *  و«24/11 10:00 ص» ← «24/11»، ووقت اليوم وحده («11:55 ص») ← «اليوم».
+ *  (نمط agendaDayLabel في delivery/parts لكن الإشعارات تحمل وقتها نصاً
+ *  معروضاً لا تاريخ ISO، فالتصنيف من نصها.) */
+function notificationDayWord(time: string): string {
+  if (time.startsWith('أمس')) return 'أمس';
+  const dateMatch = /^(\d{2}\/\d{2})/.exec(time);
+  if (dateMatch) return dateMatch[1]!;
+  return 'اليوم';
+}
+
 export function NotificationsSheet({ onDismiss }: { onDismiss: () => void }) {
   const state = useSim();
   const dispatch = useSimDispatch();
@@ -149,7 +169,10 @@ export function NotificationsSheet({ onDismiss }: { onDismiss: () => void }) {
         // رماديًا فارغًا؛ القراءة والمرورّ كلاهما بنفس الحرف الآن.
         leading: NOTIF_PHRASES[n.key],
         time: n.time,
-        group: 'اليوم',
+        // R2-B6: رأس المجموعة من وقت العنصر نفسه لا «اليوم» الثابتة —
+        //  إشعار 24/11 وسط إشعارات اليوم كان يكذب التجميع. «أمس 5:10 م»
+        //  ← «أمس»، و«24/11 10:00 ص» ← «24/11»، ووقت اليوم ← «اليوم».
+        group: notificationDayWord(n.time),
         unread: !n.read,
       }))}
       state={items.length ? 'idle' : 'empty'}
@@ -290,9 +313,7 @@ function NeedsYouCard({ item }: { item: ReturnType<typeof todayNeedsYouList>[num
       caption={`${o?.content ?? ''} · طلب ${item.ref}`}
       value={o?.price !== null && o?.price !== undefined ? moneyText(o.price) : undefined}
       badge={
-        item.kind === 'needsReview' ? (
-          <StatusBadge tone="waiting" label="يحتاج مراجعة" />
-        ) : item.kind === 'incomplete' ? (
+        item.kind === 'incomplete' ? (
           <StatusBadge tone="waiting" label="بيانات غير مكتملة" />
         ) : (
           <StatusBadge tone="waiting" label="مُسلّم – بانتظار الدفع" />
@@ -342,6 +363,9 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
     draft: state.movements.find((m) => m.id === refId)?.saved === false,
     payable: state.debts.find((d) => d.id === refId)?.settled === false,
   }));
+  // R2-A12 (حكم المنسّق: الإجراء الأساسي هو الحالة التالية مباشرة فقط):
+  // التسليم قبل موعده يمرّ بورقة تأكيد — المالك المسافر بإصبعه كان يسجّل
+  // تسليماً لطلب لم يُنفّذ (قفزة بلا حرز). عند الموعد وبعده: مباشرة.
   const movement = state.movements.find((m) => m.id === refId);
   const debt = state.debts.find((d) => d.id === refId);
   const fund = FUNDS.find((f) => f.id === refId);
@@ -362,7 +386,13 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
       >
         <SheetBody>
           <Surface>
-            <ObjectRow label={kindLine} caption={`التاريخ ${whenLine(movement.date, movement.time)}`} value={<Money value={moneyText(movement.amount)} />} />
+            {/* 78د (قرار المالك بعد مراجعة 0.17.5): التاريخ وحده في
+                الصف، والوقت تفصيل مكانه هذه الورقة — صفان صريحان
+                أحدهما للتاريخ والآخر للوقت (كانا ملحمين في سطر واحد
+                مع سطر النوع). */}
+            <ObjectRow label={kindLine} caption="النوع" value={<Money value={moneyText(movement.amount)} />} />
+            <ObjectRow label={dateDisplay(movement.date) ?? '—'} caption="التاريخ" />
+            <ObjectRow label={time12(movement.time) ?? '—'} caption="الوقت" />
             <ObjectRow label={movement.party ?? '—'} caption={movement.party ? 'الطرف' : 'الطرف: —'} />
             <ObjectRow label={movement.note || '—'} caption={movement.note ? 'الوصف' : 'الوصف: —'} />
             {movement.linkedOrderId ? <ObjectRow label={`طلب ${movement.linkedOrderId}`} caption="مرتبط بـ" /> : null}
@@ -442,92 +472,12 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
 
   const order = state.orders.find((o) => o.id === refId);
   if (order) {
-    const viewStatus = orderStatusOf(order);
-    const STATUS_WORDS: Record<string, string> = {
-      scheduled: 'مجدول', overdue: 'متأخر', deliveredUnpaid: 'مُسلّم – بانتظار الدفع',
-      completed: 'مكتمل', cancelled: 'ملغى',
-    };
-    // مانج §4.1: التسليم من «مجدول» فقط وبسعر معروف (E-PRICE-REQUIRED)،
-    // و«تحصيل» في المُسلّم بانتظار الدفع فقط.
-    const deliverable = viewStatus === 'scheduled' && order.price !== null;
-    // S-توصيل (ر-ص10): «احجز توصيلاً» على طلب مانج — مجدول وله موقع
-    // عميل وبلا نقص ولم يُحجز توصيله بعد؛ يفتح O-14 (الاسم والعنوان
-    // فقط — لا مبلغ، §0.6).
-    const canBookDelivery =
-      viewStatus === 'scheduled' && Boolean(order.location) && !order.missing?.length && !order.linkedDeliveryId;
-    const openPick = () => {
-      // القسمان فارغان في O-14 (لا مفضلين ولا مستعملين حديثاً): لا
-      // ورقة — الدليل بوضع الاختيار مباشرة (مواصفة O-14).
-      const sections = pickSectionsFor(state, order);
-      if (sections.favorites.length === 0 && sections.recent.length === 0) {
-        openOrderSelection(dispatch, order, state.delivery.projectLocations[state.project]?.governorate ?? '');
-        dispatch({ type: 'ui/openSheet', id: null });
-      } else {
-        dispatch({ type: 'ui/openSheet', id: `driverPick:${order.id}` });
-      }
-    };
-    return (
-      <ObjectSheet
-        label={title}
-        leading={<EntityMark size="lg" value={order.customer} />}
-        value={order.price !== null ? <Money size="lg" value={moneyText(order.price)} /> : undefined}
-        trailing={<StatusBadge tone={viewStatus === 'overdue' ? 'problem' : viewStatus === 'deliveredUnpaid' ? 'waiting' : viewStatus === 'completed' ? 'done' : viewStatus === 'cancelled' ? 'neutral' : 'info'} label={STATUS_WORDS[viewStatus] ?? viewStatus} />}
-        onDismiss={onDismiss}
-      >
-        <SheetBody>
-          <Surface>
-            <ObjectRow label={order.customer} caption="العميل" />
-            <ObjectRow label={order.content || '—'} caption={order.content ? 'المحتوى' : 'المحتوى: —'} />
-            <ObjectRow label="السعر" value={order.price !== null ? <Money value={moneyText(order.price)} /> : <span>—</span>} />
-            <ObjectRow
-              label="الموعد"
-              value={<span>{order.dueDate ? `${dateDisplay(order.dueDate)}${order.time ? ` · ${time12(order.time)}` : ''}` : '—'}</span>}
-            />
-            {order.durationMinutes ? <ObjectRow label="المدة" value={<span>{`${order.durationMinutes} دقيقة`}</span>} /> : null}
-            <ObjectRow label="الحالة" value={<span>{STATUS_WORDS[viewStatus] ?? viewStatus}</span>} />
-            {order.reason ? <ObjectRow label={order.reason} caption="سبب التأجيل" /> : null}
-            {order.linkedDebtId ? <ObjectRow label={order.linkedDebtId} caption="مرتبط بمستحق" /> : null}
-            {order.linkedMovementId ? <ObjectRow label={`حركة ${order.linkedMovementId}`} caption="مرتبط بحركة" /> : null}
-            {order.linkedDeliveryId ? <ObjectRow label={order.linkedDeliveryId} caption="مرتبط بتوصيل" /> : null}
-          </Surface>
-          {order.needsReview ? (
-            <>
-              <ActionBar
-                label="اعتمد الطلب"
-                onPress={() => {
-                  dispatch({ type: 'order/status', id: order.id });
-                  dispatch({ type: 'ui/openSheet', id: null });
-                }}
-              />
-            </>
-          ) : deliverable ? (
-            <>
-              {/* شريط الفعل الواحد: فعل الطلب نفسه أساسي، وحجز التوصيل
-                  فعل النص الثانوي (9.2) — لا مكان فعلين ثابتين. */}
-              <ActionBar
-                label="تم التسليم"
-                caption={canBookDelivery ? 'احجز توصيلاً' : undefined}
-                onRetry={canBookDelivery ? openPick : undefined}
-                onPress={() => {
-                  dispatch({ type: 'order/deliver', id: order.id });
-                  dispatch({ type: 'ui/openSheet', id: null });
-                }}
-              />
-            </>
-          ) : canBookDelivery ? (
-            <>
-              <ActionBar label="احجز توصيلاً" onPress={openPick} />
-            </>
-          ) : order.missing?.length ? (
-            <p className="sim-form-help">{`بيانات غير مكتملة — الناقص: ${order.missing.join(' و')}.`}</p>
-          ) : viewStatus === 'deliveredUnpaid' ? (
-            <p className="sim-form-help">بانتظار التحصيل — حصّل المتبقي من المستحقات.</p>
-          ) : null}
-        </SheetBody>
-      </ObjectSheet>
-    );
+    // P-21 (القرار 80): صفحة الطلب الكاملة — الأقسام الإحدى عشر
+    // وأزرارها حسب جدول المرجع، ولا «اعتمد الطلب» (أُلغي مع
+    // needsReview). نوافذ الإلغاء والمرتجع والتعديل تفتحها
+    // OrderPage بمعرفات أوراق أدناه (cancelSale:/returnOrder:/editOrder:).
+    return <OrderPage order={order} onDismiss={onDismiss} />;
   }
-
   const delivery = state.deliveries.find((d) => d.id === refId);
   if (delivery) {
     const driverView = state.role === 'driver';
@@ -623,7 +573,9 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
               <ObjectRow
                 key={m.id}
                 label={`${m.type === 'in' ? 'داخل' : m.type === 'out' ? 'خارج' : 'تحويل'} · ${m.party ?? m.note ?? '—'}`}
-                caption={`${m.id} · ${whenLine(m.date, m.time)}`}
+                /* 78د: التاريخ وحده في الصف — الوقت في ورقة الحركة
+                    نفسها عند الضغط عليها (كان whenLine يلحمهما). */
+                caption={`${m.id} · ${dateDisplay(m.date) ?? '—'}`}
                 value={<Money value={moneyText(m.amount)} />}
                 onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
               />
@@ -637,7 +589,7 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
   return (
     <ObjectSheet label={title} onDismiss={onDismiss}>
       <SheetBody>
-        <EmptyState label="لا تفاصيل لهذا الكائن في هذه النسخة." />
+        <EmptyState label="لا تفاصيل متاحة بعد." />
       </SheetBody>
     </ObjectSheet>
   );
@@ -680,6 +632,21 @@ export function PaymentSheet({ debtId, onDismiss }: { debtId: string; onDismiss:
           onChange={(v) => setForm((f) => ({ ...f, fund: v as FundId }))}
         />
         <SaveState saveState="draft" />
+        {/* القرار 80ب — P-71: التحصيل الأقل من المتبقي يسأل
+            «يبقى مستحقاً» أو «لن يُحصَّل» (يستدعي الثالث هذا المكوّن
+            نفسه من P-63). المكوّن ظاهر حين التحصيل دون المتبقي،
+            و«لن يُحصَّل» يشطب الباقي (Q17). */}
+        {complete && amount > 0 && amount < debt.remaining ? (
+          <ShortfallChoice
+            remaining={debt.remaining - amount}
+            onChoose={(choice) => {
+              dispatch({ type: 'debt/pay', debtId: debt.id, amount, fund: form.fund! });
+              if (choice === 'writeoff') {
+                dispatch({ type: 'debt/writeoff', debtId: debt.id, amount: debt.remaining - amount });
+              }
+            }}
+          />
+        ) : null}
         <SaveButton
           label="تحصيل"
           disabled={!complete}
@@ -729,7 +696,7 @@ export function ListingSheet({ listing, onDismiss }: { listing: Listing; onDismi
         <ContactBar value="" label={listing.supplier} market locked={locked} />
         {ownApproved ? (
           <ObjectRow
-            label="عدّل العرض"
+            label="عدّل الإعلان"
             caption="السعر الجديد يذهب للمراجعة كما في ع4"
             onPress={() => {
               dispatch({ type: 'ui/openListing', id: null });
@@ -738,7 +705,7 @@ export function ListingSheet({ listing, onDismiss }: { listing: Listing; onDismi
           />
         ) : null}
         <ObjectRow
-          label="أبلغ عن العرض"
+          label="أبلغ عن الإعلان"
           // عيب جولة التصليح 7و: caption كانت «more» الإنجليزية المتروكة —
           // سطر ثانٍ عربي صادق يشرح أثر البلاغ.
           caption="يصل البلاغ إلى المنصة لمراجعته"
@@ -795,7 +762,7 @@ export function NewOperationSheet({ onDismiss }: { onDismiss: () => void }) {
           <ReviewCard
             label={`مسودة ${draft.type === 'in' ? 'داخل' : draft.type === 'out' ? 'خارج' : 'تحويل'} · ${draft.note || 'بلا وصف'}`}
             caption="حركة لم تُحفظ — لا تدخل في أي رصيد"
-            amount={{ value: draft.amount / 1000 }}
+            amount={{ value: filsToMoneyString(draft.amount) }}
             choices={[
               { value: 'open', label: 'أكمل المسودة' },
               { value: 'discard', label: 'تجاهل المسودة' },
@@ -826,7 +793,10 @@ export function NewOperationSheet({ onDismiss }: { onDismiss: () => void }) {
                 <OpOwnerIcon />
               ),
           }))}
-          onPress={(value) => dispatch({ type: 'ui/openSheet', id: `movement:${value}` })}
+          onPress={(value) =>
+            // القرار 80ب: «بيع أو طلب» من «عملية جديدة» يفتح نموذج P-60.
+            dispatch({ type: 'ui/openSheet', id: value === 'sale' ? 'saleOrder' : `movement:${value}` })
+          }
         />
       </SheetBody>
     </Sheet>
@@ -840,7 +810,7 @@ export function NewOperationSheet({ onDismiss }: { onDismiss: () => void }) {
  *  REPORT-SIM as a temporary accommodation; the save stays disabled with its
  *  reason until the form is complete. MC3: الأزرار السريعة و«عملية جديدة»
  *  تفتحها بمفتاح العملية (preset) فيصير النوع وورد مانج جاهزين. */
-export function MovementSheet({ onDismiss, preset }: { onDismiss: () => void; preset?: { op: Movement['op']; type: 'in' | 'out' } }) {
+export function MovementSheet({ onDismiss, preset }: { onDismiss: () => void; preset?: { op: Movement['op']; type: 'in' | 'out' | 'transfer' } }) {
   const dispatch = useSimDispatch();
   const state = useSim();
   const [form, setForm] = useState<{
@@ -1079,6 +1049,7 @@ export function NewOrderSheet({ onDismiss }: { onDismiss: () => void }) {
           label="المحتوى"
           value={form.content}
           onChange={(content) => setForm((f) => ({ ...f, content }))}
+          placeholder="مثال: جلسة قياس"
         />
         <AmountField
           label="السعر"
@@ -1102,6 +1073,7 @@ export function NewOrderSheet({ onDismiss }: { onDismiss: () => void }) {
             value={form.note}
             onChange={(note) => setForm((f) => ({ ...f, note }))}
             caption="اختياري"
+            placeholder="مثال: الباب الخلفي"
             style={expand.contentStyle}
           />
         </div>
@@ -1361,7 +1333,7 @@ function IssueSheet({ deliveryId, onDismiss }: { deliveryId: string; onDismiss: 
 // المجموعة 4 — أوراق التوصيل (O-02/O-03/O-05/O-07/O-11/O-12/G-06/G-09)
 // وورقة «مبالغ لدى السائقين» المؤقتة حتى تُبنى O-15 في خطوة لاحقة.
 import { SameDriverSheet } from './owner/BookingFormScreen';
-import { DriverPickSheet, openOrderSelection, pickSectionsFor } from './owner/DriverPickSheet';
+import { DriverPickSheet } from './owner/DriverPickSheet';
 import { GuestLoginSheet } from './market/GuestDelivery';
 import { MarketSheets } from './market/MarketSheets';
 import { ReturnFeeSheet, SuggestSheet } from './owner/SuggestSheet';
@@ -1407,21 +1379,14 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
   const state = useSim();
   const dispatch = useSimDispatch();
   const close = () => dispatch({ type: 'ui/openSheet', id: null });
-  const sheet = state.ui.sheet;
-  const listing = state.listings.find((l) => l.id === state.ui.openListing) ?? null;
 
-  // O-02 (خطة 1.2): ورقة الفلاتر الموحدة — ChoiceGrid وCheckbox و«اعرض
-  //  {N} سائقاً»؛ الرقاقة التي فتحتها تحدد القسم المقصود فقط (الورقة
-  //  واحدة تتناولها كلها).
-  if (listing) {
-    return (
-      <ListingSheet listing={listing} onDismiss={() => dispatch({ type: 'ui/openListing', id: null })} />
-    );
-  }
-  /* S-سوق: أوراق السوق كلها (M-05..M-08 وM-12..M-15 وS-02..S-10) —
-     موزعها الخاص في شاشات السوق. */
-  if (sheet !== null && sheet.startsWith('market-')) return <MarketSheets />;
-  if (!sheet) return null;
+  /* FLASH-AUDIT-1 (الوكيل الثالث — طبقة الأوراق): كل ورقة تُرسم بمفتاحها
+     من سلسلة الأوراق، فالتحتية تبقى مركّبة تحت العليا (مستويات المكتبة
+     23.15 ترتّبها) وإغلاق العليا يكشفها بلا إعادة تركيب ولا إعادة تشغيل
+     حركة الدخول. أوراق السوق وورقة الإعلان المفتوح خرج عن السلسلة لأن
+     عقودها الحية تقرأ ui.sheet مباشرة. */
+  const renderSheet = (sheet: string): ReactNode => {
+
   /* S4 (خطة 1.8): «اسأل مايكرو» شاشة كاملة — الشاشة في ds/sim/src/ask
      (AskScreen) تركّب هنا على المسار الموجود نفسه (زر «اسأل» في الشريط
      يفتح ui/openSheet 'ask'). الورقة القديمة (AskSheet) وصف استماعها
@@ -1445,37 +1410,78 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
   if (sheet === 'source') return <SourceSheet onDismiss={close} />;
   if (sheet === 'needsYouAll') return <NeedsYouAllSheet onDismiss={close} />;
   if (sheet === 'newOperation') return <NewOperationSheet onDismiss={close} />;
-  if (sheet === 'recon') {
-    // MC3 — زر «ابدأ المطابقة» من بطاقة الرصيد السالب: مسار المطابقة (P-50
-    // –P-53) كله يُركّب لاحقًا فمكانه ورقة موسومة، لا بدل مبتدع.
+  // ── المطابقة P-50–P-53 (0.18.0): التدفق كله في ReconSheet، ومداخله
+  //    كلها (تذكير المطابقة، وتنبيه الرصيد السالب، والصناديق) تفتحه. ──
+  if (sheet === 'recon') return <ReconSheet onDismiss={close} />;
+  // سؤال «هل بعت شيئاً لم تسجّله؟» — P-60 بوضع المطابقة (G-21):
+  // التاريخ مقفل على اليوم، والزر الوحيد «حفظ وتم التسليم»،
+  // والتحصيل «المبلغ كاملاً» على صندوق الفرق. حلّ محل النموذج
+  // المصغّر المؤقت (البند 171/القرار 80).
+  if (sheet.startsWith('recon:sale:')) {
+    const [, , fund, amount] = sheet.split(':');
     return (
-      <Sheet label="المطابقة" onDismiss={close}>
-        <SheetBody>
-          <LaterMark name="recon-flow" note="مسار المطابقة P-50–P-53 يُركّب لاحقًا" />
-        </SheetBody>
-      </Sheet>
+      <SaleOrderForm
+        onDone={close}
+        recon={{ fund: fund as FundId, amount: Number.parseInt(amount, 10) }}
+      />
     );
+  }
+  // ── نماذج العمليات الأربعة (P-63/P-64/P-65/P-66 — 0.18.0): معرّف
+  //    form:<اسم>[:recon:…] يفكّه parseFormSheetId، وورقة الحركة العامة
+  //    تبقى للـ«بيع أو طلب» (P-60 للوكيل الثاني) وللورقة نفسها. ──────────
+  {
+    const form = parseFormSheetId(sheet);
+    if (form?.name === 'collect') return <CollectPayForm onDismiss={close} recon={form.recon} />;
+    if (form?.name === 'expense') return <ExpenseForm onDismiss={close} recon={form.recon} />;
+    if (form?.name === 'owner') return <OwnerMoneyForm onDismiss={close} recon={form.recon} />;
+    if (form?.name === 'transfer') return <TransferForm onDismiss={close} />;
   }
   if (sheet === 'movement') return <MovementSheet onDismiss={close} />;
+  if (sheet === 'movement:transfer') {
+    // القرار 79أ: «حوّل» يفتح نموذج التحويل P-66 (كان يفتح ورقة الحركة).
+    return <TransferForm onDismiss={close} />;
+  }
   if (sheet.startsWith('movement:')) {
-    // MC3 — الأزرار السريعة و«عملية جديدة» تفتح ورقة الحركة بمفتاح العملية:
-    // النوع وورد مانج جاهزان، والمستخدم يكمل الصندوق والمبلغ والطرف.
-    const action = QUICK_ACTIONS.find((a) => a.value === sheet.slice('movement:'.length));
+    // MC3 + 0.18.0: الأزرار السريعة و«عملية جديدة» — «تحصيل أو سداد» و
+    // «مصروف أو شراء» و«إيداع أو سحب» تفتح نماذجها (P-63/P-64/P-65)،
+    // و«بيع أو طلب» يبقى على ورقة الحركة حتى يبني الوكيل الثاني P-60.
+    const quick = sheet.slice('movement:'.length);
+    // القرار 81ب: الدرج يفتح كل نموذج على
+    // الخيار الصحيح مباشرةً — الاتجاه
+    // مقفول من الزر (وسؤال التحصيل/السداد
+    // أو الإيداع/السحب لا يظهر).
+    if (quick === 'collect') return <CollectPayForm onDismiss={close} recon={null} initialDirection="collect" />;
+    if (quick === 'pay') return <CollectPayForm onDismiss={close} recon={null} initialDirection="pay" />;
+    if (quick === 'withdraw') return <OwnerMoneyForm onDismiss={close} recon={null} initialDirection="withdraw" />;
+    if (quick === 'deposit') return <OwnerMoneyForm onDismiss={close} recon={null} initialDirection="deposit" />;
+    if (quick === 'collect_pay') return <CollectPayForm onDismiss={close} recon={null} />;
+    if (quick === 'expense') return <ExpenseForm onDismiss={close} recon={null} />;
+    if (quick === 'owner') return <OwnerMoneyForm onDismiss={close} recon={null} />;
+    const action = QUICK_ACTIONS.find((a) => a.value === quick);
     if (action) return <MovementSheet onDismiss={close} preset={{ op: action.op, type: action.type }} />;
   }
-  if (sheet === 'newOrder') return <NewOrderSheet onDismiss={close} />;
-  if (sheet === 'newDelivery') return <NewDeliverySheet onDismiss={close} />;
-  if (sheet === 'products') {
-    // MAIN-SCREENS 3.4/3.5: زوج «الطلبات» — الثانوي «المنتجات» (P-21).
-    // صفحة المنتجات ليست شاشة في المحاكاة، فالوجهة علامة «يُركَّب لاحقًا»
-    // الصادقة داخل ورقة (علامات الأوراق باقية — AskDraftCard وrecon-flow
-    // قبله) لا وجهة مبتدعة.
-    return (
-      <Sheet label="المنتجات" size="auto" onDismiss={close}>
-        <LaterMark name="P-21 المنتجات" note="صفحة منتجات المشروع من مانج — ليست في المحاكاة بعد" />
-      </Sheet>
-    );
+  // P-21: نوافذ صفحة الطلب — إلغاء P-73 ومرتجع P-74 (جاهزتان)
+  // وتعديل P-60 بوضع التعديل.
+  if (sheet.startsWith('cancelSale:')) {
+    return <CancelSaleSheet orderId={sheet.slice('cancelSale:'.length)} onDone={close} />;
   }
+  if (sheet.startsWith('returnOrder:')) {
+    return <ReturnSheet orderId={sheet.slice('returnOrder:'.length)} onDone={close} />;
+  }
+  if (sheet.startsWith('editOrder:')) {
+    return <SaleOrderForm onDone={close} editOrderId={sheet.slice('editOrder:'.length)} />;
+  }
+
+  // القرار 80ب — P-60 «بيع أو طلب»: نموذج واحد يحل محل NewOrderSheet
+  // (ملاحظة المالك: الزر العام كان يفتح ورقة حركة بيدخل وخارج وتحويل).  // القرار 80ب — P-60 «بيع أو طلب»: نموذج واحد يحل محل NewOrderSheet
+  // (ملاحظة المالك: الزر العام كان يفتح ورقة حركة بيدخل وخارج وتحويل).
+  if (sheet === 'newOrder' || sheet === 'saleOrder' || sheet.startsWith('newOrder:')) {
+    const dateInSheet = sheet.startsWith('newOrder:') ? sheet.slice('newOrder:'.length) : undefined;
+    return <SaleOrderForm onDone={close} initialDate={dateInSheet} />;
+  }
+  if (sheet === 'newDelivery') return <NewDeliverySheet onDismiss={close} />;
+  // «منتجاتي» (P-22 — الكونسبت §9): صارت شاشة كاملة (screen 'products')
+  // من شاشة الطلبات — لا ورقة مؤقتة بعد الآن (0.19.0).
   if (sheet.startsWith('report:')) {
     const target = state.listings.find((l) => l.id === sheet.slice('report:'.length)) ?? state.listings[0]!;
     // §5.5-5: توست النجاح «أُرسل البلاغ» يعرضه التطبيق (Shell) لا الورقة.
@@ -1629,7 +1635,7 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
   // D-13: شارك ملفي (13.3) — مشاركة الهاتف إن وُجدت وإلا نسخ الرابط.
   if (sheet === 'driverShare') {
     void (async () => {
-      const text = 'هاد ملفي كسائق على Micro. بتقدر تشوف أسعاري وخطوطي وتحجز معي من هون: /d/1042';
+      const text = 'هاد ملفي كسائق على مايكرو. بتقدر تشوف أسعاري وخطوطي وتحجز معي من هون: /d/1042';
       try {
         if (navigator.share) await navigator.share({ text });
         else await navigator.clipboard.writeText(text);
@@ -1655,6 +1661,25 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
     );
   }
   return null;
+  };
+  // O-02 (خطة 1.2): ورقة الفلاتر الموحدة — تركيبها الخاص بلا سلسلة.
+  const listing = state.listings.find((l) => l.id === state.ui.openListing) ?? null;
+  if (listing) {
+    return (
+      <ListingSheet listing={listing} onDismiss={() => dispatch({ type: 'ui/openListing', id: null })} />
+    );
+  }
+  /* S-سوق: أوراق السوق كلها (M-05..M-08 وM-12..M-15 وS-02..S-10) —
+     موزعها الخاص في شاشات السوق، ويقرأ ui.sheet بنفسه (بلا سلسلة). */
+  if (state.ui.sheet !== null && state.ui.sheet.startsWith('market-')) return <MarketSheets />;
+  const ids = [...new Set([...state.ui.sheetStack, ...(state.ui.sheet ? [state.ui.sheet] : [])])];
+  return (
+    <>
+      {ids.map((id) => (
+        <Fragment key={id}>{renderSheet(id)}</Fragment>
+      ))}
+    </>
+  );
 }
 
 /* ── S-سائق (خطة 1.3) ────────────────────────────────────────────────── */

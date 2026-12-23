@@ -7,6 +7,8 @@
  */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { App } from '../App';
 import { SimProvider } from '../state/store';
 
@@ -64,105 +66,99 @@ function sheetButtons(name: RegExp): HTMLElement[] {
   );
 }
 
-async function pick(name: string, index = 0) {
-  // متحكم النوع الحقيقي: أجزاؤه أزرار داخل الورقة.
-  const el = sheetButtons(new RegExp(`^${name}$`))[index]!;
-  await press(el);
-}
 
-/** اختيار صندوق من FundPicker الحقيقي: صندوقان فيجّان فالنمط رقاقات
-    (radiogroup بأسماء بالأرصدة) — نعين بالنمط وموضع الحقل داخل الورقة. */
+/** اختيار صندوق من FundPicker الحقيقي: ثلاثة صناديق (75ج) فيظل النمط
+    رقاقات (radiogroup بأسماء بالأرصدة) — نعين بالنمط وموضع الحقل داخل الورقة. */
 async function pickFund(name: RegExp, occurrence = 0) {
   await press(sheetButtons(name)[occurrence]!);
   await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
 }
 
 describe('جولة المستخدم — المالية تعمل من أولها لآخرها', () => {
-  test('ر2.1: تسجيل حركة داخل 145.750 في حساب من سلمى الحوراني', async () => {
+  test('ر2.1: بيع مباشر 145.750 عبر P-60 — والحساب يرتفع بالتحصيل الفوري', async () => {
     await ownerFinance();
-    // ملاحظات المالك 0.3.14 — بلا «سجّل حركة» في المالية: الداخل من الأزرار السريعة.
-    await clickEl(screen.getByText('بيع')); // MAIN-SCREENS 3.3: بلاطة الشبكة المميزة — التسمية القصيرة
-    await pick('داخل');
-    type(/المبلغ/, '145.750');
-    // FundPicker الحقيقي: صندوقان رقاقات بأسماء بالأرصدة — رقاقة «حساب»
-    await pickFund(/^حساب/);
-    // PartyPicker الحقيقي: الحقل ← الورقة ← كتابة الاسم ← صف الإضافة
-    await press(sheetButtons(/^الطرف/)[0]!);
+    // القرار 80ب: بلاطة «بيع» تفتح نموذج «بيع أو طلب» P-60 لا ورقة الحركة.
+    await clickEl(screen.getByText('بيع'));
+    await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
+    // بند نصي بسعر 145.750
+    await press(screen.getByRole('button', { name: 'إضافة منتج' }));
+    const search = (await screen.findByPlaceholderText('اكتب اسم المنتج أو الوصف')) as HTMLInputElement;
+    fireEvent.change(search, { target: { value: 'صينية كنافة' } });
     await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
-    // ورقة الطرف: حقل البحث بعنوان «الطرف» — سلمى من الأطراف المعروفين
-    //  فصفها يظهر مباشرة (والضغط يختارها ويغلق الورقة)
-    type(/الطرف/, 'سلمى الحوراني', 'input');
-    await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
-    // نص الصف يبدأ بعلامة الحرف (س) قبل الاسم — النمط بلا مرساة
-    await press(sheetButtons(/سلمى الحوراني/)[0]!);
-    await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
-    await press(screen.getByText('احفظ الحركة'));
-    // الحركة حُفظت: رصيد حساب صار 324.250 + 145.750 = 470.000 — رصيد بطاقة
-    //  FundCard الحقيقية (Money lg في البطاقة، لا سطر «الرصيد الآن»)
-    const bankCard = [...document.querySelectorAll('.mds-fund-card')]
-      .find((el) => el.textContent?.includes('حساب'));
-    expect(bankCard?.textContent).toContain('470');
-    // صف التحصيل الموجود (ح13): MovementRow الحقيقي — الطرف أولًا ثم ورد
-    //  مانج في سطره الثاني («تحصيل · حساب»).
-    const collectRow = [...document.querySelectorAll('.mds-movement-row')]
-      .find((el) => el.textContent?.includes('سلمى الحوراني') && el.textContent?.includes('تحصيل'));
-    expect(collectRow).toBeTruthy();
+    await press(screen.getByRole('button', { name: /^صينية كنافة/ }));
+    const priceField = screen.getByLabelText(/سعر البيع للوحدة/) as HTMLInputElement;
+    fireEvent.change(priceField, { target: { value: '145.750' } });
+    await press(screen.getByRole('button', { name: 'حفظ' }));
+    // اليوم: بيع مباشر — «حصّلت المبلغ كاملاً» (الافتراضي) من الحساب
+    const fundChips = screen.getAllByRole('radio').filter((r) => /الحساب/.test(r.textContent ?? ''));
+    await press(fundChips[fundChips.length - 1]!);
+    await press(screen.getByRole('button', { name: 'حفظ وتم التسليم' }));
+    await act(async () => { await new Promise((r) => setTimeout(r, 300)); });
+    // رصيد الحساب 327.250 + 145.750 = 473.000 — بلطة Tile
+    const bankTile = [...document.querySelectorAll('.mds-tile')]
+      .find((el) => el.textContent?.includes('الحساب'));
+    expect(bankTile?.textContent).toContain('473');
   });
 
-  test('ر2.2: تحويل 45 من نقد إلى حساب — ومن وإلى لا يكونان الصندوق نفسه', async () => {
+  test('ر2.2: تحويل 45 من درج الكاش إلى الحساب من زر «تحويل» في الدرج (81ب)', async () => {
     await ownerFinance();
-    // ملاحظات المالك 0.3.14 — التحويل ليس مفتاحًا سريعًا: المفتاح يفتح
-    // الورقة (preset داخل) ثم «تحويل» من نوع الحركة داخلها.
-    await clickEl(screen.getByText('بيع')); // MAIN-SCREENS 3.3: بلاطة الشبكة المميزة — التسمية القصيرة
-    await pick('تحويل');
+    // القرار 81ب: «حوّل» حُذف من عنوان «فلوسك» — «تحويل» زر في الدرج
+    // وحده (فعل واحد في مكان واحد) ويفتح نموذج التحويل P-66 (من/إلى
+    // بالرصيد تحت كل صندوق وزر تبديل — لا ورقة الحركة العامة).
+    // البلاطة تُفعّل بـonClick الأصلي فالنقرة صريحة.
+    await clickEl(screen.getByRole('button', { name: 'تحويل بين الصناديق' }));
+    await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
+    expect(document.querySelector('.mds-sheet-title')?.textContent).toBe('تحويل');
+    // الافتراضي من النقد (درج الكاش) إلى الحساب — اكتب المبلغ واحفظ.
     type(/المبلغ/, '45');
-    // FundPicker الحقيقيان: «من» = نقد (الرقاقة الأولى) ثم «إلى» = حساب
-    //  (الرقاقة الثانية — الأسماء مكررة بين المجموعتين فنعين بالموضع)
-    await pickFund(/^نقد/, 0);
-    await pickFund(/^حساب/, 1);
-    // جرّب الصندوق نفسه في «إلى»: خطأ ظاهر والحفظ معطّل
-    await pickFund(/^نقد/, 1);
-    expect(screen.getByText('من وإلى لا يكونان الصندوق نفسه.')).toBeTruthy();
-    const save = screen.getByText('احفظ الحركة').closest('button')!;
-    expect(save.hasAttribute('disabled')).toBe(true);
-    // صحّح «إلى» إلى حساب واحفظ
-    await pickFund(/^حساب/, 1);
+    const save = document.querySelector('.mds-sheet .mds-action-bar button')!; // §4.1-3: الحفظ في شريط إجراءات الورقة
     await press(save);
-    // حساب صار 324.250 + 45 = 369.250 — بطاقة FundCard الحقيقية
-    const bankCard = [...document.querySelectorAll('.mds-fund-card')]
-      .find((el) => el.textContent?.includes('حساب'));
-    expect(bankCard?.textContent).toContain('369.25');
+    await act(async () => { await new Promise((r) => setTimeout(r, 500)); });
+    const bankTile = [...document.querySelectorAll('.mds-tile')]
+      .find((el) => el.textContent?.includes('الحساب'));
+    expect(bankTile?.textContent).toContain('372.25');
   });
 
-  test('الحفظ معطّل بلا نوع أو مبلغ، والسبب مكتوب للمستخدم', async () => {
+  test('الحفظ معطّل بلا مبلغ في نموذج التحويل P-66، والصندوقان نفسهما مرفوضان', async () => {
     await ownerFinance();
-    // ملاحظات المالك 0.3.14 — الورقة تفتح من الأزرار السريعة (preset داخل
-    // ونوعه جاهز)، فالسبب المكتوب أولًا هو المبلغ؛ وتحويل النوع إلى «تحويل»
-    // يجعل السبب «اختر من وإلى».
-    await clickEl(screen.getByText('بيع')); // MAIN-SCREENS 3.3: بلاطة الشبكة المميزة — التسمية القصيرة
-    const save = screen.getByText('احفظ الحركة').closest('button')!;
+    // القرار 81ب: مدخل التحويل زر «تحويل» في الدرج.
+    await clickEl(screen.getByRole('button', { name: 'تحويل بين الصناديق' }));
+    await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
+    const save = document.querySelector('.mds-sheet .mds-action-bar button')!; // §4.1-3: الحفظ في شريط إجراءات الورقة
     expect(save.hasAttribute('disabled')).toBe(true);
-    expect(screen.getByText('اكتب المبلغ.')).toBeTruthy();
-    await pick('تحويل');
     type(/المبلغ/, '45');
-    expect(screen.getByText('اختر من وإلى.')).toBeTruthy();
+    // الصندوقان نفسهما (الافتراضيان مختلفان — اجعل «إلى» كـ«من»)
+    await pickFund(/^درج الكاش/, 1);
+    expect(screen.getByText('من وإلى لا يكونان الصندوق نفسه.')).toBeTruthy();
+    await pickFund(/^الحساب/, 1);
+    expect(screen.queryByText('من وإلى لا يكونان الصندوق نفسه.')).toBeNull();
   });
 
   test('ر2.3: تحصيل على د1 — المبلغ الأكبر يُرفض برسالة المواصفة، والصحيح يُحصّل', async () => {
     await ownerFinance();
-    // بطاقة د1 في المستحقات والالتزامات: DebtCard الحقيقية زر يفتح ورقة
-    //  الكائن — نعينها بـ«يستحق» (اسم سلمى تكرره صف الحركة ح5)
-    const row = screen.getAllByText('سلمى الحوراني').map((el) => el.closest('button'))
-      .find((b) => b?.textContent?.includes('يستحق'))!;
+    // القرار 75 (أ.2): ديون «لك» صف BalanceRow حقيقي في سطح القائمة —
+    //  نعيين صف سلمى بمجموعتها («لك»)؛ الصف قابل للضغط (أحداث المؤشر
+    //  عليه مباشرة — ليس زراً).
+    const row = [...document.querySelectorAll('#finance-for-you .mds-balance-row')]
+      .find((el) => el.textContent?.includes('سلمى الحوراني'))!;
     await press(row);
     expect(screen.getByText('الإجمالي')).toBeTruthy();
-    await press(screen.getByText('تحصيل'));
+    // R4-14: بلاطة العمليات صارت «تحصيل» أيضاً — نعيين زر الورقة بتحديد
+    //  الأقرب إلى لوحها حتى لا تتطابق البلاطة خلفها.
+    // فلاش-أودِت 1 (سلسلة الأوراق): الورقة العليا آخر .mds-sheet-panel في
+    //  DOM — التحتية (ورقة الدين) تبقى مركّبة تحتها فالتعيين عليها.
+    const topPanel = () => [...document.querySelectorAll('.mds-sheet-panel')].at(-1)!;
+    const collectBtn = screen.getAllByText('تحصيل')
+      .find((el) => el.closest('.mds-sheet-panel') === topPanel())!;
+    await press(collectBtn);
     type(/المبلغ/, '50');
-    expect(screen.getByText('اكتب مبلغاً حتى 45 د.')).toBeTruthy();
-    const save = screen.getByText('تحصيل').closest('button')!;
+    expect(screen.getByText('اكتب مبلغاً حتى 45.000 د.')).toBeTruthy();
+    const save = screen.getAllByText('تحصيل')
+      .find((el) => el.closest('.mds-sheet-panel') === topPanel())!
+      .closest('button')!;
     expect(save.hasAttribute('disabled')).toBe(true);
     type(/المبلغ/, '35');
-    await pickFund(/^نقد/);
+    await pickFund(/^درج الكاش/);
     await press(save);
     // المتبقي 10 د ظاهر في صف الدين
     expect(screen.getAllByText(/^10$/).length).toBeGreaterThanOrEqual(1);
@@ -170,8 +166,8 @@ describe('جولة المستخدم — المالية تعمل من أولها 
 
   test('ورقة الصندوق تحمل رصيده وحركاته، والمسودة تُجاهل من ورقتها', async () => {
     await ownerFinance();
-    await press(screen.getAllByText('نقد')[0]!);
-    // ورقة الصندوق تحمل رصيده (القسم خلفها FundCard الحقيقية بلا سطر رصيد)
+    await press(screen.getAllByText('درج الكاش')[0]!);
+    // ورقة الصندوق تحمل رصيده (القسم خلفها بلطات Tile الحقيقية بلا سطر رصيد)
     expect(screen.getAllByText('الرصيد الآن').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('حركة لم تُحفظ على هذا الصندوق')).toBeTruthy();
     // إصلاح سجل #5: المبلغ عبر Money داخل الصف («7 د مسودة»).
@@ -188,10 +184,30 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     // إعادة رسم الورقة عند الضغط تفكّ SaveButton فيلغي مؤقّت الظهور فلا
     // إغلاق أصلًا (جولة التحقق 0.3.17). الجولة الحقيقية تنتظر الإغلاق.
     await act(async () => { await new Promise((r) => setTimeout(r, 800)); });
-    // رصيد النقد بعد الخصم: 271.250 - 7 = 264.250 في FundCard الحقيقية
-    const cashCard = [...document.querySelectorAll('.mds-fund-card')]
-      .find((el) => el.textContent?.includes('نقد'));
-    expect(cashCard?.textContent).toContain('264.25');
+    // رصيد درج الكاش بعد الخصم: 271.250 - 7 = 264.250 في بلطة Tile الحقيقية
+    const cashTile = [...document.querySelectorAll('.mds-tile')]
+      .find((el) => el.textContent?.includes('درج الكاش'));
+    expect(cashTile?.textContent).toContain('264.25');
+  });
+
+  test('فحص 13.1 (ق1): شبكة المكتبة نفسها بعد إصلاح 152 — الرصيد يتكدّد بلا فيض عند الخط الكبير', async () => {
+    await ownerFinance();
+    // البند 160 (تنسيق الأول): عادت الشبكة إلى .mds-tile-grid نفسها —
+    // إصلاح 152 (minmax(0,1fr) واستعلام الحاوية 13rem الذي يقرأ rem
+    // فيتضايق مع كبر الخط) حمل تكديد 200% بلا فيض، فلم يبق للمضيف صنف
+    // خاص. أي عودة لصنف مضيف خاص هنا تعيد الازدواج فيكسر هذا الاختبار.
+    const grid = document.querySelector('#finance-funds .mds-tile-grid');
+    expect(grid).toBeTruthy();
+    expect(document.querySelector('#finance-funds .sim-funds-grid')).toBeNull();
+    // البلطات الأربع بلطات المكتبة الحقيقية بخيارَي 79أ: auto وcontent
+    expect(grid!.querySelectorAll('.mds-tile').length).toBe(4);
+    expect(grid!.querySelectorAll('.mds-tile[data-ds-corner="auto"]').length).toBe(4);
+    expect(grid!.querySelectorAll('.mds-tile--height-content').length).toBe(4);
+    // قاعدة المكتبة نفسها تحمل التكديد (Tile.css): minmax(0,1fr)
+    // واستعلام الحاوية بتكديس العمود الواحد.
+    const tileCss = readFileSync(join(__dirname, '../../../../ds/src/components/Tile/Tile.css'), 'utf8');
+    expect(tileCss).toMatch(/grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/s);
+    expect(tileCss).toMatch(/@container\s*\(max-width:\s*13rem\)/s);
   });
 
   test('بطاقات «يحتاجك» في اليوم تفتح ورقة الكائن (§5.1)', async () => {

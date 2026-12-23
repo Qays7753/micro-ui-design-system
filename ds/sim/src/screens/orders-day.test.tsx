@@ -9,7 +9,7 @@
  * من اليوم فصاعدًا؛ بلا رقاقات فلتر (أزيلت بقرار المواصفة 4.3 —
  * اختباراها القديمان رحلا معها)، واختيار الأيام من الشبكة أو من الأجندة.
  */
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { App } from '../App';
 import { SimProvider } from '../state/store';
@@ -41,25 +41,13 @@ async function press(el: Element) {
 
 
 /** صف حزب داخل ورقة منتقي العميل المفتوحة (الخلفية خلفها تكرر الأسماء). */
-function partyRow(name: RegExp): HTMLElement {
-  return [...document.querySelectorAll<HTMLElement>('.mds-party-sheet button')]
-    .find((b) => name.test(b.textContent ?? ''))!;
-}
 
 /** يوم من شبكة شهر داخل ورقة منتقي التاريخ (الشبكة في الشاشة نفسها
  *  خلف الورقة تحمل اليوم نفسه — فالاختيار محصور بورقة المنتقي). */
-function sheetDay(n: number): HTMLElement {
-  return [...document.querySelectorAll<HTMLElement>('.mds-sheet .mds-month-grid button')]
-    .find((b) => b.textContent?.trim() === String(n))!;
-}
 
 /** زر من ورقة مفتوحة بالاسم الظاهر — أزرار الشاشة خلفها تحمل النص
  *  نفسه (شبكة الشهر والخط الزمني يرقمان أيامها وساعاتها) فالاختيار
  *  محصور بالورقة العليا. */
-function sheetButton(text: string): HTMLElement {
-  return [...document.querySelectorAll<HTMLElement>('.mds-sheet button')]
-    .find((b) => b.textContent?.trim() === text)!;
-}
 
 function type(label: RegExp, value: string, selector?: string) {
   const field = screen.getByLabelText(label, selector ? { selector } : {}) as HTMLInputElement;
@@ -76,9 +64,9 @@ async function ownerOrders() {
   const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'الطلبات')!;
   await press(tab);
   // انتظار جاهزية الشاشة نفسها (انتقال التبويب يركّبها بعد اللمسة) —
-  // بطلها عنوانها الأول قبل أي فحص بعده.
-  await screen.findByText('طلبات');
-    await screen.findByText('اليوم', { selector: '.mds-object-row-hl' });
+  // القرار 81أ: جاهزية «الطلبات» كلمة «اليوم» في عنوان اليوم الجديد
+  // (العنوان 48 دائماً والعدد بجانبه).
+  await screen.findByText('اليوم', { selector: '.sim-ordcal-hd__today' });
 }
 
 /** بلاطة التبديل بين طريقتي العرض (4.1) — اسمها حسب الوجهة؛ تُنتظر
@@ -89,13 +77,13 @@ async function switchView(to: 'list' | 'calendar') {
 }
 
 describe('جولة المستخدم — الطلبات تعمل من أولها لآخرها', () => {
-test('بند 1 + المجموعة 2: التقويم الافتراضي بشبكة المربعات، وبلاطة التبديل نفس الشاشة، ورجوع أندرويد يعود للقائمة', async () => {
+test('بند 1 + المجموعة 2: التقويم الافتراضي بمربعات tile (القرار 81أ)، وبلاطة التبديل نفس الشاشة، ورجوع أندرويد يعود للقائمة', async () => {
   await ownerOrders();
-  // §4.3: التقويم هو الافتراضي — مبدّل الشهر وحده وشبكة المربعات تحته،
+  // §4.3: التقويم هو الافتراضي — مبدّل الشهر وحده وشبكة tile تحته،
   // وبلاطة «اعرض كقائمة» في نهاية المبدّل. لا WeekStrip هنا (4.3).
   expect(document.querySelector('[data-sim-orders-view="calendar"]')).toBeTruthy();
   expect(document.querySelector('.mds-period-switcher')).toBeTruthy();
-  expect(document.querySelector('.mds-month-grid')).toBeTruthy();
+  expect(document.querySelector('.mds-month-grid--tile')).toBeTruthy();
   expect(document.querySelector('.mds-week-strip')).toBeNull();
   expect(screen.getByRole('button', { name: 'اعرض كقائمة' })).toBeTruthy();
   // قرار المالك 2026-12-08 «التقويم بلا خط ساعات»: اليوم المثبّت (27/11)
@@ -110,7 +98,9 @@ test('بند 1 + المجموعة 2: التقويم الافتراضي بشبك�
   // تبويب «الطلبات» ما يزال منتحلًا في الشريط (نفس الشاشة)
   const ordersTab = screen.getAllByRole('tab').find((b) => b.textContent === 'الطلبات')!;
   expect(ordersTab.getAttribute('aria-current')).toBe('page');
-  // بلاطة القائمة: نفس الشاشة بلا انزلاق (تلاشٍ ح10) — أجندة من اليوم.
+  // بلاطة القائمة: نفس الشاشة — أجندة من اليوم (تبديل فوري بلا طبقات
+  // تلاشي: رسم الطيّ حتمي لا يعيش إعادة تركيب طبقة خارجة — موثق
+  // في رأس الشاشة).
   await switchView('list');
   expect(document.querySelector('[data-sim-orders-view="list"]')).toBeTruthy();
   expect(document.querySelector('.mds-agenda-list, [data-ds-check="agenda-list"]')).toBeTruthy();
@@ -137,7 +127,10 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
   expect(screen.getAllByText(/30\/11/).length).toBeGreaterThanOrEqual(1);
   // K3.3: تسمية زر الصف تتبع اليوم المحدد — 30/11 ليس اليوم ولا الغد
   // فتاريخه رقماً (قرار 36).
-  expect(screen.getByRole('button', { name: 'أضف طلباً ليوم 30/11/2026' }).textContent).toContain('أضف طلباً ليوم 30/11');
+  /* القرار 77: زر + أيقوني بلا نص مرئي — الاسم الكامل في label القارئ
+     وحده (يتبع اليوم المحدد K3.3)، ولا صف أفعال مستقل في التقويم. */
+  expect(screen.getByRole('button', { name: 'أضف طلباً ليوم 30/11/2026' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'أضف طلباً ليوم 30/11/2026' }).textContent).not.toContain('أضف طلباً');
   // 29/11 فيه 1195 — التاريخ رقماً (قرار 36) وصفوفه.
   await press([...document.querySelectorAll<HTMLElement>('.mds-month-grid button')]
     .find((b) => b.textContent?.trim() === '29')!);
@@ -151,91 +144,73 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
   // يُنتظر لا يقرأ فورًا.
   await press([...document.querySelectorAll<HTMLElement>('.mds-month-grid button')]
     .find((b) => b.textContent?.trim() === '24')!);
-  expect(await screen.findByText('لا طلبات في هذا اليوم.', {}, { timeout: 2000 })).toBeTruthy();
+  expect(await screen.findByText('لا توجد طلبات في هذا اليوم', {}, { timeout: 2000 })).toBeTruthy();
   expect(screen.queryByRole('button', { name: 'طلب جديد لهذا اليوم' })).toBeNull();
-  // K3.3: الضغط يفتح نموذج الطلب بتاريخ اليوم المحدد نفسه (24/11)
-  // معبأً في حقل الموعد.
+  // K3.3: الضغط يفتح نموذج P-60 بتاريخ اليوم المحدد نفسه — اليوم
+  // 24/11 قبل اليوم (27/11) فبيع مباشر: سؤال التحصيل بلفظه
+  // (t.collected_now)، والزر الأساسي «حفظ وتم التسليم».
   await press(screen.getByRole('button', { name: 'أضف طلباً ليوم 24/11/2026' }));
-  // اسم الزر المتاح يحمل التاريخ المنطوق (datePicker.srName) فالاستعلام
-  // بجزء الاسم، والقيمة المعروضة فيه هي المعنى.
-  expect((screen.getByRole('button', { name: /موعد التسليم/ }).textContent ?? '')).toContain('24/11/2026');
+  await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
+  expect(screen.getByText('بيع أو طلب')).toBeTruthy();
+  expect(screen.getByText('هل حصّلت مبلغاً الآن؟')).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'حفظ وتم التسليم' })).toBeTruthy();
 });
 
-  test('ر3.1: طلب جديد لسلمى 45 د غدًا 4:00 م بحالة مؤكد', async () => {
+  test('ر3.1: طلب جديد لسلمى 45 د غدًا (نموذج P-60)', async () => {
     await ownerOrders();
     await press(screen.getByRole('button', { name: 'أضف طلباً ليوم 27/11/2026' }));
-    // العميل — PartyPicker الحقيقي: حقل العميل ← سلمى من العملاء المعروفين.
-    await press(screen.getByRole('button', { name: /^العميل/ }));
-    await press(partyRow(/سلمى الحوراني/));
-    type(/المحتوى/, 'فستان سهرة');
-    type(/السعر/, '45');
-    // الموعد — DatePicker الحقيقي: غدًا 28 من شبكة شهر الورقة (شبكة
-    // الشاشة خلفها تحمل اليوم نفسه — فالاختيار من الورقة). الاسم
-    // المتاح يحمل التاريخ المنطوق (معبأ باليوم المحدد — K3.3).
-    await press(screen.getByRole('button', { name: /موعد التسليم/ }));
-    await press(sheetDay(28));
-    // الوقت — TimePicker الحقيقي: 4:00 م (م ← 4 ← 00 ← اعتمد) — أزرار
-    // الورقة بالاسم الظاهر (شبكة الشهر خلفها ترقم أيامها بالرقم نفسه).
-    await press(screen.getByRole('button', { name: 'وقت التسليم' }));
-    await press(sheetButton('م'));
-    await press(sheetButton('4'));
-    await press(sheetButton('00'));
-    await press(screen.getByText('اعتمد الوقت'));
-    await press(screen.getByText('احفظ الطلب'));
-    // الطلب الجديد في أجندة القائمة تحت يومه (28/11) بصفوفها الحقيقية
+    // نموذج «بيع أو طلب» P-60 (القرار 80ب — حل محل NewOrderSheet):
+    // بند نصي بسعر، ثم غداً، ثم اسم العميل، ثم «حفظ».
+    await press(screen.getByRole('button', { name: 'إضافة منتج' }));
+    const search = (await screen.findByPlaceholderText('اكتب اسم المنتج أو الوصف')) as HTMLInputElement;
+    fireEvent.change(search, { target: { value: 'فستان سهرة' } });
+    await press(screen.getByRole('button', { name: /^فستان سهرة/ }));
+    const priceField = screen.getByLabelText(/سعر البيع للوحدة/) as HTMLInputElement;
+    fireEvent.change(priceField, { target: { value: '45' } });
+    await press(screen.getByRole('button', { name: 'حفظ' }));
+    // غداً تاريخ مستقبلي ← طلب، والعميل إجباري (concept §5.1).
+    fireEvent.pointerDown(screen.getByRole('radio', { name: /غداً/ }));
+    fireEvent.pointerUp(screen.getByRole('radio', { name: /غداً/ }));
+    type(/اسم العميل/, 'سلمى الحوراني');
+    await press(screen.getByRole('button', { name: 'حفظ' }));
+    // الطلب الجديد في أجندة القائمة (مجدول — أ2).
     await switchView('list');
     expect(screen.getAllByText('سلمى الحوراني').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText(/فستان سهرة · طلب/).length).toBeGreaterThanOrEqual(1);
   });
 
-  test('الوقت منتقي لا كتابة: م + 4 + 00 تصير 16:00، ولا خطأ وقت ممكن', async () => {
+  test('نموذج P-60 بلا وقت تسليم (مانج: التاريخ يكفي — لا حقل وقت)', async () => {
     await ownerOrders();
     await press(screen.getByRole('button', { name: 'أضف طلباً ليوم 27/11/2026' }));
-    await press(screen.getByRole('button', { name: /^العميل/ }));
-    // ليست من العملاء المعروفين — اكتبها في بحث الورقة واختر صف الإضافة.
-    type(/العميل/, 'ندى الشوابكه', 'input');
-    await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
-    await press(partyRow(/ندى الشوابكه/));
-    type(/السعر/, '30');
-    await press(screen.getByRole('button', { name: /موعد التسليم/ }));
-    await press(sheetDay(28));
-    // م + 4 + 00 — لا نص حر فلا خطأ وقت أصلاً (منتقي لا كتابة حرة) —
-    // أزرار الورقة بالاسم الظاهر (الشبكة خلفها تحمل 4).
-    await press(screen.getByRole('button', { name: 'وقت التسليم' }));
-    await press(sheetButton('م'));
-    await press(sheetButton('4'));
-    await press(sheetButton('00'));
-    await press(screen.getByText('اعتمد الوقت'));
-    expect(screen.queryByText('اكتب الوقت مثل 4:00 م أو 16:00.')).toBeNull();
-    const save = screen.getByText('احفظ الطلب').closest('button')!;
-    expect(save.hasAttribute('disabled')).toBe(false);
+    await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
+    // P-60 لا يحمل وقتًا ولا «اعتمد الوقت» — التاريخ المخطط بخياراته
+    // وحده (اليوم/غداً/تقويم). الزر «حفظ وتم التسليم» جاهز عند الاكتمال.
+    expect(screen.queryByRole('button', { name: 'وقت التسليم' })).toBeNull();
+    expect(screen.queryByText('اعتمد الوقت')).toBeNull();
+    expect(screen.getByRole('radio', { name: /اليوم/ })).toBeTruthy();
   });
 
-  test('الحفظ معطّل بلا عميل، والموعد يصل معبأ باليوم المحدد (K3.3)، والسبب مكتوب', async () => {
+  test('P-60: الحفظ معطّل بلا بنود، والسعر النهائي مجموعها', async () => {
     await ownerOrders();
     await press(screen.getByRole('button', { name: 'أضف طلباً ليوم 27/11/2026' }));
-    const save = screen.getByText('احفظ الطلب').closest('button')!;
+    await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
+    // بلا بنود لا حفظ (concept §5.1: بند واحد على الأقل).
+    const save = screen.getByRole('button', { name: 'حفظ وتم التسليم' }).closest('button')!;
     expect(save.hasAttribute('disabled')).toBe(true);
-    expect(screen.getByText('اكتب اسم العميل.')).toBeTruthy();
-    // العميل — منتقي العميل الحقيقي: خالد من العملاء المعروفين.
-    await press(screen.getByRole('button', { name: /^العميل/ }));
-    await press(partyRow(/خالد الزعبي/));
-    // K3.3 (S2): نموذج الطلب يفتح بتاريخ اليوم المحدد معبأً — فلا سبب
-    // موعد بعد العميل، والحفظ جاهز.
-    expect((screen.getByRole('button', { name: /موعد التسليم/ }).textContent ?? '')).toContain('27/11/2026');
-    // السعر فارغ لا يمنع الحفظ — يُحفظ مسودة (ر3.1's expected error path)
-    const saveBtn = screen.getByText('احفظ الطلب').closest('button')!;
+    // بند نصي بسعر 30
+    await press(screen.getByRole('button', { name: 'إضافة منتج' }));
+    const search = (await screen.findByPlaceholderText('اكتب اسم المنتج أو الوصف')) as HTMLInputElement;
+    fireEvent.change(search, { target: { value: 'تقصير عباءة' } });
+    await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
+    await press(screen.getByRole('button', { name: /^تقصير عباءة/ }));
+    const priceField = screen.getByLabelText(/سعر البيع للوحدة/) as HTMLInputElement;
+    fireEvent.change(priceField, { target: { value: '30' } });
+    await press(screen.getByRole('button', { name: 'حفظ' }));
+    // السعر النهائي 30 (مجموع البنود) والحفظ جاهز (اليوم — بيع مباشر
+    // بلا عميل مع «المبلغ كاملاً»).
+    const total = screen.getByLabelText(/السعر النهائي/) as HTMLInputElement;
+    expect(total.value).toContain('30');
+    const saveBtn = screen.getByRole('button', { name: 'حفظ وتم التسليم' }).closest('button')!;
     expect(saveBtn.hasAttribute('disabled')).toBe(false);
-    expect(screen.getByText(/بلا سعر تُحفظ بيانات الطلب غير مكتملة/)).toBeTruthy();
-    await press(saveBtn);
-    // ح40: ✓ 300 + ثبات 200 فـonSaveShown يغلق الورقة، ثم حركة الإغلاق —
-    // مؤقتات حقيقية في هذا الملف فالانتظار الحقيقي 1300.
-    await act(async () => {
-      await new Promise((r) => setTimeout(r, 1300));
-    });
-    // الحفظ تم: ورقة «طلب جديد» أُغلقت (المسودة بلا موعد فلا تظهر في
-    // الأجندة ولا في شبكة الشهر — بيتها شاشة اليوم «يحتاجك»)
-    expect(document.querySelector('.mds-sheet')).toBeNull();
   });
 
   test('ر3.3: تسليم طلب 1175 من ورقته — حالته صارت «مُسلّم – بانتظار الدفع» وتظهر بأجندة يومها بشارة الحالة', async () => {
@@ -246,6 +221,13 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
     await press(screen.getAllByText(/طلب 1175/)[0]!);
     expect(screen.getByText('تم التسليم')).toBeTruthy();
     await press(screen.getByText('تم التسليم'));
+    // R2-A12: موعد 1175 اليوم 16:00 — قبل الساعة يمرّ التسليم بورقة
+    //  تأكيد («سجّل الآن فقط إذا سُلّم فعلاً») وبعدها مباشرة — نكمل
+    //  التأكيد إن ظهر فلا يتوقف الاختبار على ساعة الجهاز.
+    const confirmYes = screen.queryByText('نعم، سُلّم فعلاً');
+    if (confirmYes) {
+      await press(confirmYes);
+    }
     // الورقة أُغلقت، وصف الأجندة يحمل شارة الحالة الجديدة
     // (الطلب يظل يومه حتى يُحصَّل)
     expect(screen.getAllByText('مُسلّم – بانتظار الدفع').length).toBeGreaterThanOrEqual(1);
@@ -253,31 +235,11 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
     expect(screen.getAllByText(/1175/).length).toBeGreaterThanOrEqual(1);
   });
 
-  test('اعتماد طلب «يحتاج مراجعة» (1203) يرفع العلم ويبقى مجدولًا في يومه', async () => {
-    await ownerOrders();
-    // 1203 يومه 30/11 — من الشبكة يُختار يومه ثم صفه يفتح ورقته
-    await press([...document.querySelectorAll<HTMLElement>('.mds-month-grid button')]
-      .find((b) => b.textContent?.trim() === '30')!);
-    await act(async () => { await new Promise((r) => setTimeout(r, 120)); });
-    await press(screen.getAllByText(/طلب 1203/)[0]!);
-    expect(screen.getByText('اعتمد الطلب')).toBeTruthy();
-    await press(screen.getByText('اعتمد الطلب'));
-    // 1203 صار مجدولًا في يومه بصفه بلا شارة انتظار
-    expect(screen.getAllByText(/خالد الزعبي/).length).toBeGreaterThanOrEqual(1);
-    expect(screen.queryByText('يحتاج مراجعة')).toBeNull();
-  });
+  // اختبار «اعتماد الطلب» حُذف: القرار 80 ألغى needsReview و«اعتمد الطلب»
+  // من شاشات المالك — الزر الأساسي للمجدول «تم التسليم» (P-21 الجديدة).
 
-  test('ورقة الطلب تحمل بياناته كاملة (السعر، الموعد، الحالة، الارتباط)', async () => {
-    await ownerOrders();
-    await switchView('list');
-    await press(screen.getAllByText(/طلب 1175/)[0]!);
-    expect(screen.getByText('العميل')).toBeTruthy();
-    expect(screen.getByText('السعر')).toBeTruthy();
-    expect(screen.getByText('الموعد')).toBeTruthy();
-    expect(screen.getByText('الحالة')).toBeTruthy();
-    // 1175 مرتبط بتوصيل ت1
-    expect(screen.getByText('مرتبط بتوصيل')).toBeTruthy();
-  });
+  // «ورقة الطلب تحمل بياناته» حُذف: الصفحة الجديدة P-21 (OrderPage) تغطي
+  // بياناتها وأزرارها في OrderPage.test (الأقسام الإحدى عشر + PaymentProgress + السجل).
 
   test('ا-12: طلبا حلويات بيت الريف يظهران بعد التبديل وطلبا ياسمين يختفيان', async () => {
     // كانا عاشقين في ثابت REEF.orders ولا يقرأهما أحد — شاشة الطلبات بعد
@@ -295,8 +257,8 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'الطلبات')!;
     await press(tab);
     // انتظار جاهزية الشاشة بعد انتقال التبويب (بطلها أول عنوانها).
-    await screen.findByText('طلبات');
-    await screen.findByText('اليوم', { selector: '.mds-object-row-hl' });
+    // القرار 81أ: جاهزية «الطلبات» كلمة «اليوم» في عنوانها الجديد.
+    await screen.findByText('اليوم', { selector: '.sim-ordcal-hd__today' });
     // الأجندة من اليوم فصاعدًا تحمل طلبات الريف
     await switchView('list');
     const body = document.body.textContent ?? '';
@@ -309,5 +271,96 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
     await press(todayTab);
     await screen.findByText('يحتاجك');
     expect(document.body.textContent ?? '').toContain('2042');
+  });
+});
+
+describe('القرار 81أ (MICRO-ORDERS-CALENDAR): الطيّ من تمرير الصفحة وحده، والحذف الكامل للآلية القديمة', () => {
+  test('مقبض المكتبة زر بأسمائها، والآلية القديمة ميتة بلا كتابة أبداً', async () => {
+    await ownerOrders();
+    // المقبض زر المكتبة الحقيقي (ج5) — أسماؤه من قائمة نصوص المكتبة
+    const handle = document.querySelector('[data-ds-check="month-grid-collapse"]') as HTMLElement;
+    expect(handle.tagName).toBe('BUTTON');
+    expect(handle.getAttribute('aria-label')).toBe('اطوِ إلى أسبوع');
+    expect(handle.getAttribute('aria-expanded')).toBe('true');
+    // لا صنف مطوي ثنائي بعد اليوم (ج1: المطوي من التمرير لا متغير مستقل)
+    expect(document.querySelector('.mds-month-grid--collapsed')).toBeNull();
+    // مفتاح التخزين القديم لا يُكتب أبداً (حُذف حذفاً كاملاً لا تعطيلاً)
+    expect(window.localStorage.getItem('micro-sim:orders-collapse')).toBeNull();
+    // ولا منطقة القذفة القديمة ولا صفاتها ولا شريطها
+    expect(document.querySelector('.sim-ord-day-region')).toBeNull();
+    expect(document.querySelector('.sim-screen__body[data-month-collapsed]')).toBeNull();
+    expect(document.querySelector('.sim-month-strip')).toBeNull();
+  });
+
+  test('الطيّ يتبع تمرير الصفحة (ب2): الحدث يرسم القص مباشرة بلا قذفة مخصوصة', async () => {
+    await ownerOrders();
+    // jsdom بلا تخطيط (الصفوف صفرية الارتفاع) — الحساب الكامل في
+    // اختبارات المكتبة (useMonthFold) وفي المتصفح. هنا عقد الشاشة:
+    // الشبكة tile والقص مكتوب من التركيب الأول.
+    const grid = document.querySelector('.mds-month-grid') as HTMLElement;
+    expect(grid.className).toContain('mds-month-grid--tile');
+    expect(document.documentElement.scrollTop).toBe(0);
+    // والتمرير نفسه يرسم (مستمع المحرك على النافذة — ت7)
+    await act(async () => {
+      document.documentElement.scrollTop = 88;
+      window.dispatchEvent(new Event('scroll'));
+      await new Promise((r) => setTimeout(r, 90));
+    });
+    expect(grid.style.getPropertyValue('--mds-month-clip')).not.toBe('');
+    document.documentElement.scrollTop = 0;
+  });
+
+  test('R4-5 + R2-A13: لا صف يتيم للتبديل في القائمة — الزر في نهاية صف الأفعال نفسه', async () => {
+    await ownerOrders();
+    await switchView('list');
+    // الصف اليتيم حُذف
+    expect(document.querySelector('.sim-view-toggle-row')).toBeNull();
+    // والزر موجود داخل صف الأفعال
+    const actionsRow = document.querySelector('.sim-actions-row') as HTMLElement;
+    expect(actionsRow).toBeTruthy();
+    const toggle = screen.getByRole('button', { name: 'اعرض كتقويم' });
+    expect(actionsRow.contains(toggle)).toBe(true);
+  });
+
+  test('75د/R4-6 (بقرار 81أ): العدد مرة واحدة في عنوان اليوم — التراكوتا في العنوان وحده، و«N متأخرة» إن وُجدت وحدها', async () => {
+    await ownerOrders();
+    // لا سطر منفصل فوق التقويم: مساحة L6 القديمة حُذفت كلها
+    expect(document.querySelector('[data-section-kind="now"]')).toBeNull();
+    expect(document.querySelectorAll('.sim-today-dot').length).toBe(1);
+    const head = document.querySelector('.sim-ordcal-hd') as HTMLElement;
+    expect(head).toBeTruthy();
+    // العنوان = النقطة وكلمة «اليوم» بالتراكوتا والعدد العربي ثانوي
+    // (أ5) — وحدة إشارة واحدة بعلامة l6-today (الفحص 34)
+    expect(head.getAttribute('data-ds-signal-line')).toBe('l6-today');
+    expect(head.querySelector('.sim-today-dot')).toBeTruthy();
+    expect(head.querySelector('.sim-ordcal-hd__today')?.textContent).toBe('اليوم');
+    expect(head.querySelector('.sim-ordcal-hd__count')?.textContent).toContain('طلبان');
+    // القرار 4: شارة «لا متأخرة» حُذفت — لا كلمة «متأخرة» حين لا
+    // متأخر في البيانات (البذرة لا متأخر فيها)، ولا شارة إطلاقاً
+    expect(head.textContent).not.toContain('متأخرة');
+    // العدد لا يتكرر: لا قيمة عدد أخرى في الشاشة خارج العنوان
+    expect(document.querySelectorAll('.sim-ordcal-hd__count').length).toBe(1);
+  });
+
+  test('القرار 77: لا صف أفعال مستقل في التقويم — زر + وسمّه الكامل وأيقونة المنتجات على سطر المبدّل', async () => {
+    await ownerOrders();
+    // (1) صف الأفعال المستقل حُذف من عرض التقويم — وجوده كسر مباشر.
+    expect(document.querySelector(".sim-screen__body[data-sim-orders-view='calendar'] .sim-actions-row")).toBeNull();
+    // (2) زر + على سطر المبدّل باسم اليوم المحدد الكامل (K3.3) — فقدانه
+    //     أو فقد وسمه كسر مباشر. الاسم الافتراضي: اليوم 27/11/2026.
+    const plus = screen.getByRole('button', { name: /أضف طلباً ليوم 27\/11\/2026/ });
+    expect(plus.closest('.mds-period-switcher')).toBeTruthy();
+    // (3) أيقونة المنتجات على السطر نفسه باسمها.
+    const products = screen.getByRole('button', { name: 'المنتجات' });
+    expect(products.closest('.mds-period-switcher')).toBeTruthy();
+    // (4) البلطة الثالثة: التبديل إلى القائمة (ج6 كما هو).
+    expect(screen.getByRole('button', { name: /اعرض كقائمة/ }).closest('.mds-period-switcher')).toBeTruthy();
+    // (5) في القائمة يبقى صف الأفعال (R4-5: زر التبديل في نهايته) —
+    //     التبديل يظهر الصف ويزيل البلاطات عن سطر لا مبدّل فيه.
+    await switchView('list');
+    await waitFor(() => {
+      expect(document.querySelector(".sim-screen__body[data-sim-orders-view='list'] .sim-actions-row")).toBeTruthy();
+    });
+    expect(screen.getByRole('button', { name: /أضف طلباً ليوم 27\/11\/2026/ }).closest('.mds-period-switcher')).toBeNull();
   });
 });

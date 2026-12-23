@@ -89,6 +89,8 @@
   --mds-role-selected-pressed: var(--mds-color-brand-selected-pressed);
   --mds-role-selected-ink: var(--mds-color-brand-anchor);
   --mds-role-error: var(--mds-color-status-problem-fg);
+  --mds-role-hero-action-bg: var(--mds-color-value-flash-on-anchor);
+  --mds-role-hero-divider: var(--mds-color-value-flash-on-anchor);
 
   /* Font stacks and font rules (BRIEF 5.3). */
   --mds-font-display: 'Rubik', 'IBM Plex Sans Arabic', sans-serif;
@@ -207,13 +209,15 @@
   --mds-layout-row-padding-block: 12px;
   --mds-layout-row-gap: 12px;
   --mds-layout-row-line-gap: 4px;
+  --mds-layout-row-divider-inset-44: 44px;
+  --mds-layout-row-divider-inset-20: 20px;
   --mds-layout-hero-padding-phone: 20px;
   --mds-layout-hero-padding-tablet: 24px;
   --mds-layout-well-padding: 12px;
   --mds-layout-tile-padding: 16px;
   --mds-layout-card-media-padding: 12px;
   --mds-layout-sheet-padding: 20px;
-  --mds-layout-section-title-to-surface: 12px;
+  --mds-layout-section-title-to-surface: 8px;
   --mds-layout-surface-to-surface: 12px;
   --mds-layout-section-to-section: 32px;
   --mds-layout-label-to-field: 8px;
@@ -251,6 +255,8 @@
   --mds-layout-tab-label-gap: 2px;
   --mds-layout-tab-padding-bottom: 8px;
   --mds-layout-tab-badge-padding: 4px;
+  --mds-layout-ask-turn-gap: 24px;
+  --mds-layout-ask-measure: 328px;
 
   /* Corner radii (BRIEF 5.4). */
   --mds-radius-2xs: 4px;
@@ -309,6 +315,7 @@
   --mds-size-overlay-button: 32px;
   --mds-size-quick-action: 80px;
   --mds-size-quick-action-min: 4.5em;
+  --mds-size-quick-drawer: 64px;
   --mds-size-field: 56px;
   --mds-size-amount-field: 72px;
   --mds-size-search: 52px;
@@ -343,7 +350,7 @@
   --mds-size-dot-unread: 8px;
   --mds-size-dot-unread-ring: 2px;
   --mds-size-dot-attention: 8px;
-  --mds-size-dot-gallery: 6px;
+  --mds-size-dot-gallery: 8px;
   --mds-size-tile-height: 152px;
   --mds-size-hero-min-height: 152px;
   --mds-size-horizontal-card-width: 260px;
@@ -382,6 +389,7 @@
   --mds-size-row-min-width: 288px;
   --mds-size-tile-min-width: 158px;
   --mds-size-tile-max-width: 354px;
+  --mds-size-tile-grid-stack-max: 13rem;
   --mds-size-textfield-min-width: 160px;
   --mds-size-switcher-min-width: 120px;
   --mds-size-tab-item-max-width: 120px;
@@ -428,6 +436,7 @@
   --mds-size-ask-button-symbol: 24px;
   --mds-size-micro-symbol-sm: 28px;
   --mds-size-micro-symbol-lg: 96px;
+  --mds-size-hero-headline-min-height: 192px;
 
   /* Motion durations and parameters (BRIEF 7 / 23.14). */
   --mds-motion-duration-press: 80ms;
@@ -605,6 +614,7 @@
   --mds-quality-voice-max-seconds: 60;
   --mds-quality-voice-warning-seconds: 50;
   --mds-quality-search-debounce-ms: 250;
+  --mds-quality-live-result-ms: 250;
   --mds-quality-recent-searches-max: 5;
   --mds-quality-invite-tip-per-week: 2;
   --mds-quality-invite-tip-dismiss-limit: 2;

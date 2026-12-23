@@ -47,11 +47,20 @@
   align-self: stretch;
 }
 
-/* The first line: the name (one line, ellipsized — the badge never
-   clips) then 8 then the badge. */
+/* The first line: the name (one line, ellipsized ONLY after the wrap is
+   exhausted — R2-B1) then 8 then the badge. */
 .mds-order-row-first {
   display: flex;
   align-items: center;
+  /* R2-B1 (العين الجديدة): one coherent wrap — the name keeps its full
+     content width first and the BADGE wraps below when the two cannot
+     share the line; the name ellipsizes only when it ALONE overflows the
+     line («القصّ عند اكتمال السطر لا قبل الالتفاف»). Before: no wrap
+     here meant the name carried the whole squeeze alone (measured live:
+     driver orders 390×100% — «ورشة الياسمين للخياطة» cut 141→130 so the
+     154px badge «بانتظار موافقته على السعر» kept its line; at 200% the
+     name was cut 286→124, a dead truncation on a line the badge owned). */
+  flex-wrap: wrap;
   gap: var(--mds-space-8);
   min-inline-size: 0;
 }
@@ -62,11 +71,56 @@
   overflow: hidden;
   text-overflow: ellipsis;
   min-inline-size: 0;
-  flex: 0 1 auto;
+  /* R2-B1: grows into the free line, shrinks ONLY after the badge had
+     its chance to wrap — the truncation is the LAST resort, never the
+     first (the badge is flex: none below and yields by wrapping). */
+  flex: 1 1 auto;
 }
 
 .mds-order-row-first .mds-status-badge {
   flex: none;
+}
+
+/* MARKET هـ.4 (MICRO-VISUAL-POLISH-1.0) — «إعلاناتي»'s row options. */
+
+/* The two-line title: the listing's own words break a second line
+   (clamped at two) instead of the manage row's one ellipsized line. */
+.mds-order-row--label-2 .mds-order-row-name {
+  white-space: normal;
+  overflow: hidden;
+  text-overflow: clip;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* MICRO-ORDERS-CALENDAR أ6: the row's own END column — a free stack the
+   host composes (the tracker's day row: the TIME on the title's line and
+   the status badge on the caption's line). The text column owns the
+   line grid; this column keeps its end alignment and never truncates
+   the text (flex: none, the title ellipsizes first). */
+.mds-order-row-trailing {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--mds-layout-row-line-gap);
+  max-inline-size: 40%;
+}
+
+/* The status badge at the ROW'S END: after the text column, centered
+   on the row — the title owns its line and the badge reads the row's
+   verdict at the end (the extra badge rides beside it, chip-gap). */
+.mds-order-row-end {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0 var(--mds-layout-chip-gap);
+  align-self: center;
+  max-inline-size: 40%;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 .mds-order-row-caption {
@@ -114,7 +168,7 @@
   color: var(--mds-color-text-secondary);
 }
 
-/* The «⋯» options button at the action line's END (2.1.9): the row
+/* The «مقوفة» options button at the action line's END (2.1.9): the row
    is its 48 zone (the sm button's own documented exemption — the
    same note as the action's). */
 .mds-order-row-more {
@@ -124,6 +178,71 @@
   justify-content: center;
   padding: 0;
   min-inline-size: 0;
+}
+
+/* ---- MARKET R2 §5 (MICRO-POLISH-R2-1.0 §5 — «إعلاناتي» المجمّعة) ----
+   The badge rides INLINE at the caption line's start — «StatusBadge ·
+   price» — and the line takes the label metrics; the action line rides
+   INSIDE the text column; the reason clamps at two; the leading cover
+   is the 56 thumbnail with radius.entity-44. */
+
+/* The thumbnail (§5: «الصورة المصغرة 56 بradius.entity-44 في البداية
+   بجانب النص») — the EntityMark's own lg (64) resizes to 56 inside
+   this mode; the mark component itself stays untouched for everyone
+   else. */
+.mds-order-row--status-inline .mds-order-row-leading .mds-entity-mark {
+  inline-size: var(--mds-space-56);
+  block-size: var(--mds-space-56);
+  border-radius: var(--mds-radius-entity-44);
+}
+
+/* 78ج: the row divider starts AFTER the thumbnail — 56 + the row gap
+   (the 64 cover keeps its own lead below). */
+.mds-order-row--status-inline.mds-order-row--cover {
+  --mds-row-divider-lead: calc(var(--mds-space-56) + var(--mds-layout-row-gap));
+}
+
+/* The badge opens the price line — it never shrinks (the line keeps its
+   one-line ellipsis; the badge owns its fixed shape). The label trio's
+   weight rides explicitly here (base.css leaves it to the consumer —
+   §5's price is type.label 14/500). */
+.mds-order-row--status-inline .mds-order-row-caption .mds-status-badge {
+  flex: none;
+}
+
+.mds-order-row--status-inline .mds-order-row-caption {
+  font-weight: var(--mds-type-label-weight);
+}
+
+/* The reason/alert line: up to TWO lines (§5: «حتى سطرين») — the
+   working -webkit-box triangle beside the standard line-clamp (the
+   engines of this device define neither alone reliably — the ListingCard
+   R2 §2 discovery, cef2f2a2). */
+.mds-order-row--status-inline .mds-order-row-meta-line {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+/* The action line INSIDE the text column: spans the column's width (the
+   cap and the wrap-below behavior of the manage row do not apply here —
+   the line is always its own row under the reason; the button carries
+   its full §5 words with no 120 cap). */
+.mds-order-row--status-inline .mds-order-row-action-wrap {
+  max-inline-size: none;
+}
+
+.mds-order-row--status-inline .mds-order-row-action {
+  max-inline-size: none;
+}
+
+/* «⋯» at the ACTION LINE'S END (§5: «وIconButton more في نهاية السطر
+   نفسه») — pushed to the end wherever the action button leaves room,
+   and alone at the end on the buttonless rows. */
+.mds-order-row--status-inline .mds-order-row-more {
+  margin-inline-start: auto;
 }
 
 /* The trailing action: secondary sm, max 120 wide, one line. */
@@ -198,4 +317,14 @@
   height: var(--mds-size-dot-attention);
   border-radius: 50%;
   background-color: var(--mds-role-dot-attention);
+}
+
+/* القرار 75(أ) — the cover row's divider lead (MARKET 2.1.9 B3): the
+   line starts after the 64 cover EntityMark + its row-gap, at the
+   text's own start. The bare order row (ق2: no EntityMark) hands 0
+   (the Surface rule's fallback): its line starts at its own text — the
+   attention dot rides inside the row's start padding and never carries
+   the line. */
+.mds-order-row--cover {
+  --mds-row-divider-lead: calc(var(--mds-size-entity-64) + var(--mds-layout-row-gap));
 }
