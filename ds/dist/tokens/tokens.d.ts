@@ -451,6 +451,7 @@ export declare const tokens: {
             readonly lg: 96;
         };
         readonly "hero-headline-min-height": 192;
+        readonly "ask-landing-symbol": 64;
     };
     readonly motion: {
         readonly duration: {
