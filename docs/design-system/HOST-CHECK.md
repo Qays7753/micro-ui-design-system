@@ -99,11 +99,14 @@
 
 بقي (بأحكام الجدول المولّد أدناه — كل واحد بسببه وصاحبه):
 
-- **ObjectRow «وصل هنا» (ح26)**: المحاكاة تزيح حركة المكتبة
-  (`sim-landed-*` بدل `mds-landed-*` — motion.css:410) وتلوّنها
-  `brand-selected-pressed` (الملحق ح26) والمكتبة `brand-signal-tint`
-  (القرار 20) — بند الجزء 2ج2.
-- **OrderRow**: سلوك 200% (market.css:249/253) — بند الجزء 2ج3.
+- **ObjectRow «وصل هنا» (ح26) — أُغلق (الجزء 2ج2)**: حُسم بالتاريخ —
+  القرار 20 (2026-12-11: brand-signal-tint) أحدث من قيمة الملحق ح26
+  (2026-11-28: brand-selected-pressed). شيم المحاكاة الثلاث حُذفت
+  والإضاءة من قواعد المكتبة وحدها — القياس بعدها: متحرك في الطرفين،
+  أول إطار rgb(246,221,213) = brand-signal-tint في الحالتين.
+- **OrderRow 200% — أُغلق (الجزء 2ج3)**: قاعدتا market.css نُقلتا إلى
+  OrderRow.css بقاعدة `[data-text-scale='200']` (عقد FilterChips) —
+  الجذر يزرع الصفة والسلوك كما هو.
 - **خيار tone لـObjectRow** (3 قواعد) و**عدّاد Checkbox** (market.css:518)
   — خيارات مكتبة للوكيل الأول.
 - **حركات «اسأل»** (دخول البلاطة والعنوان ودوّار التفكير — 4 قواعد
@@ -123,9 +126,9 @@ uv run python tools/host-check.py --proof  # عيّنة الإثبات (قاعد
 
 <!-- GENERATED-BEGIN -->
 
-آخر تشغيل: 2026-12-23 19:52 — chromium 360×740 بلمس وخط 100%؛ الطريقة: الحالة نفسها مرتين (CSS الحزمة وحدها، ثم معها كل CSS المحاكاة محقوناً مع صفات قنوات الحركة).
+آخر تشغيل: 2026-12-23 20:14 — chromium 360×740 بلمس وخط 100%؛ الطريقة: الحالة نفسها مرتين (CSS الحزمة وحدها، ثم معها كل CSS المحاكاة محقوناً مع صفات قنوات الحركة).
 
-**مطابق 97 من 122، مختلف 4، غير مستعمل في المحاكاة 21.**
+**مطابق 98 من 122، مختلف 3، غير مستعمل في المحاكاة 21.**
 
 ### جدول المكوّنات (صف لكل مكوّن مصدَّر)
 | المكوّن | الشكل | الحركة | الضغط | الحكم | السبب |
@@ -138,7 +141,7 @@ uv run python tools/host-check.py --proof  # عيّنة الإثبات (قاعد
 | AmountVisibilityToggle | — | — | — | غير مستعمل في المحاكاة | لا تستهلكه المحاكاة — ظهوره وتفاعله مفحوصان في التطبيق الفارغ. |
 | AskAboutThis | مطابق | ساكن | مطابق | مطابق | بلا فرق محسوب بين الحزمة وحدها ومعها CSS المحاكاة. AskAboutThis: ضغط مطابق |
 | AskAnswer | مطابق | ساكن | مطابق | مطابق | بلا فرق محسوب بين الحزمة وحدها ومعها CSS المحاكاة. |
-| AskButton | مختلف | ساكن | مطابق | مختلف | قاعدة حاوية — motion.css:953 [data-sim-ask-tile][data-sim-ask-tile-in='hidden'] .mds-ask- (دخول بلاطة اسأل — لصاحب «اسأل» (الخامس).)؛ قاعدة حاوية — motion.css:957 [data-sim-ask-tile][data-sim-ask-tile-in='enter'] .mds-ask-b (دخول بلاطة اسأل — لصاحب «اسأل» (الخامس).)؛ قاعدة حاوية — motion.css:971 [data-sim-ask-tile][data-sim-ask-label-in='enter'] .mds-ask- (دخول بلاطة اسأل — لصاحب «اسأل» (الخامس).) |
+| AskButton | مختلف | ساكن | مطابق | مختلف | قاعدة حاوية — motion.css:915 [data-sim-ask-tile][data-sim-ask-tile-in='hidden'] .mds-ask- (دخول بلاطة اسأل — لصاحب «اسأل» (الخامس).)؛ قاعدة حاوية — motion.css:919 [data-sim-ask-tile][data-sim-ask-tile-in='enter'] .mds-ask-b (دخول بلاطة اسأل — لصاحب «اسأل» (الخامس).)؛ قاعدة حاوية — motion.css:933 [data-sim-ask-tile][data-sim-ask-label-in='enter'] .mds-ask- (دخول بلاطة اسأل — لصاحب «اسأل» (الخامس).) |
 | AskComputedResult | مطابق | ساكن | مطابق | مطابق | بلا فرق محسوب بين الحزمة وحدها ومعها CSS المحاكاة. AskComputedResult: ضغط مطابق |
 | AskContextChip | — | — | — | غير مستعمل في المحاكاة | لا تستهلكه المحاكاة — ظهوره وتفاعله مفحوصان في التطبيق الفارغ. |
 | AskDraftCard | — | — | — | غير مستعمل في المحاكاة | لا تستهلكه المحاكاة — ظهوره وتفاعله مفحوصان في التطبيق الفارغ. |
@@ -156,7 +159,7 @@ uv run python tools/host-check.py --proof  # عيّنة الإثبات (قاعد
 | ChartLine | — | — | — | غير مستعمل في المحاكاة | لا تستهلكه المحاكاة — ظهوره وتفاعله مفحوصان في التطبيق الفارغ. |
 | ChartRanked | مطابق | ساكن | مطابق | مطابق | بلا فرق محسوب بين الحزمة وحدها ومعها CSS المحاكاة. |
 | ChartStacked | مطابق | ساكن | مطابق | مطابق | بلا فرق محسوب بين الحزمة وحدها ومعها CSS المحاكاة. |
-| Checkbox | مختلف | ساكن | مطابق | مختلف | قاعدة حاوية — market.css:518 .sim-filter-row .mds-checkbox (تركيب «مربع+عداد» — عدّاد Checkbox خيار مكتبة (للأول).) |
+| Checkbox | مختلف | ساكن | مطابق | مختلف | قاعدة حاوية — market.css:510 .sim-filter-row .mds-checkbox (تركيب «مربع+عداد» — عدّاد Checkbox خيار مكتبة (للأول).) |
 | ChoiceGrid | مطابق | ساكن | مطابق | مطابق | بلا فرق محسوب بين الحزمة وحدها ومعها CSS المحاكاة. |
 | ConfirmSheet | مطابق | مطابق | مطابق | مطابق | بلا فرق محسوب بين الحزمة وحدها ومعها CSS المحاكاة. ConfirmSheet: حركة مقيسة مطابق |
 | ContactBar | مطابق | ساكن | مطابق | مطابق | بلا فرق محسوب بين الحزمة وحدها ومعها CSS المحاكاة. |
@@ -205,10 +208,10 @@ uv run python tools/host-check.py --proof  # عيّنة الإثبات (قاعد
 | NotificationCenter | مطابق | مطابق | مطابق | مطابق | بلا فرق محسوب بين الحزمة وحدها ومعها CSS المحاكاة. NotificationCenter: حركة مقيسة مطابق |
 | NotificationsButton | مطابق | ساكن | مطابق | مطابق | بلا فرق محسوب بين الحزمة وحدها ومعها CSS المحاكاة. NotificationsButton: ضغط مطابق |
 | ObjectCard | — | — | — | غير مستعمل في المحاكاة | لا تستهلكه المحاكاة — ظهوره وتفاعله مفحوصان في التطبيق الفارغ. |
-| ObjectRow | مختلف | مختلف | مطابق | مختلف | animation-name: mds-landed-hold, mds-landed- ≠ sim-landed-hold, sim-landed- — motion/motion.css:410 [data-ds-motion-tier] .mds-object-row--landed؛ قاعدة حاوية — pricing.css:135 .sim-pricing__danger-row .mds-object-row-title (نغمة danger لصف الكائن — خيار مكتبة (للأول).)؛ قاعدة حاوية — sim.css:1376 .sim-account-signout .mds-object-row-title (نغمة danger لصف الكائن — خيار مكتبة (للأول).) |
+| ObjectRow | مختلف | مطابق | مطابق | مختلف | قاعدة حاوية — pricing.css:135 .sim-pricing__danger-row .mds-object-row-title (نغمة danger لصف الكائن — خيار مكتبة (للأول).)؛ قاعدة حاوية — sim.css:1376 .sim-account-signout .mds-object-row-title (نغمة danger لصف الكائن — خيار مكتبة (للأول).)؛ قاعدة حاوية — sim.css:1665 .sim-account-driver-apply .mds-object-row-label (لون الحبر للتسمية — خيار مكتبة (للأول).) |
 | ObjectSheet | مطابق | مطابق | مطابق | مطابق | بلا فرق محسوب بين الحزمة وحدها ومعها CSS المحاكاة. ObjectSheet: حركة مقيسة مطابق |
 | OrderCard | مطابق | ساكن | مطابق | مطابق | بلا فرق محسوب بين الحزمة وحدها ومعها CSS المحاكاة. |
-| OrderRow | مختلف | ساكن | مطابق | مختلف | قاعدة حاوية — market.css:249 [data-sim-font='200'] .sim-market-mine .mds-order-row-conten (سلوك 200% لصف الطلب — ينتقل إلى OrderRow (الجزء 2ج3).)؛ قاعدة حاوية — market.css:253 [data-sim-font='200'] .sim-market-mine .mds-order-row-action (سلوك 200% لصف الطلب — ينتقل إلى OrderRow (الجزء 2ج3).) |
+| OrderRow | مطابق | ساكن | مطابق | مطابق | بلا فرق محسوب بين الحزمة وحدها ومعها CSS المحاكاة. |
 | PageHeader | مطابق | ساكن | مطابق | مطابق | بلا فرق محسوب بين الحزمة وحدها ومعها CSS المحاكاة. |
 | PartyPicker | مطابق | ساكن | مطابق | مطابق | بلا فرق محسوب بين الحزمة وحدها ومعها CSS المحاكاة. |
 | PaymentProgress | مطابق | ساكن | مطابق | مطابق | بلا فرق محسوب بين الحزمة وحدها ومعها CSS المحاكاة. |
@@ -253,11 +256,6 @@ uv run python tools/host-check.py --proof  # عيّنة الإثبات (قاعد
 | WeekStrip | — | — | — | غير مستعمل في المحاكاة | لا تستهلكه المحاكاة — ظهوره وتفاعله مفحوصان في التطبيق الفارغ. |
 | Well | مطابق | ساكن | مطابق | مطابق | بلا فرق محسوب بين الحزمة وحدها ومعها CSS المحاكاة. |
 
-### تفصيل فروق الشكل المسندة (قاعدة وملف وسطر)
-| الحالة | العنصر | الخاصية | الحزمة | بالمحقون | القاعدة |
-|---|---|---|---|---|---|
-| ObjectRowLanded | الجذر | animation-name | mds-landed-hold, mds-landed-fa | sim-landed-hold, sim-landed-fa | motion/motion.css:410 [data-ds-motion-tier] .mds-object-row--landed |
-
 ### قواعد الحاوية في CSS المحاكاة (لا يظهرها الحقن) وأحكامها
 | القاعدة | الحكم | المكوّن | السبب |
 |---|---|---|---|
@@ -266,24 +264,20 @@ uv run python tools/host-check.py --proof  # عيّنة الإثبات (قاعد
 | motion.css:56 [data-ds-motion-profile='driver'] .mds-sheet .mds-sheet-scrim | قناة/ملك المضيف | Sheet | قناة وضع السائق ×0.75 (ملك المضيف، تبقى مع MotionProvider). |
 | motion.css:62 [data-ds-motion-profile='driver'] .mds-sheet--closing .mds-sheet-panel | قناة/ملك المضيف | Sheet | قناة وضع السائق ×0.75 (ملك المضيف، تبقى مع MotionProvider). |
 | motion.css:68 [data-ds-motion-profile='driver'] .mds-sheet--closing .mds-sheet-scrim | قناة/ملك المضيف | Sheet | قناة وضع السائق ×0.75 (ملك المضيف، تبقى مع MotionProvider). |
-| motion.css:417 [data-ds-motion-tier][data-sim-landed='rare'] .mds-object-row--landed | قناة/ملك المضيف | ObjectRow | درجة rare للوصول — طبقة مراقب الوصول (الحسم في بند ObjectRow ح26). |
-| motion.css:424 [data-ds-motion-reduced='true'] .mds-object-row--landed | قناة/ملك المضيف | ObjectRow | قناة تقليل الحركة (المكتبة تملك prefers-reduced-motion). |
-| motion.css:953 [data-sim-ask-tile][data-sim-ask-tile-in='hidden'] .mds-ask-button | تغيير لشكل المكوّن | AskButton | دخول بلاطة اسأل — لصاحب «اسأل» (الخامس). |
-| motion.css:957 [data-sim-ask-tile][data-sim-ask-tile-in='enter'] .mds-ask-button | تغيير لشكل المكوّن | AskButton | دخول بلاطة اسأل — لصاحب «اسأل» (الخامس). |
-| motion.css:971 [data-sim-ask-tile][data-sim-ask-label-in='enter'] .mds-ask-label | تغيير لشكل المكوّن | AskButton | دخول بلاطة اسأل — لصاحب «اسأل» (الخامس). |
-| motion.css:1011 [data-sim-ask-loading] .mds-ask-button svg | تغيير لشكل المكوّن | AskButton | دوّار تفكير اسأل — لصاحب «اسأل» (الخامس). |
-| motion.css:1025 html[data-ds-motion-reduced='true'] [data-sim-ask-loading] .mds-ask-bu | أداة محاكاة | AskButton | قناة «بدون حركة» (أداة معاينة المحاكاة). |
-| motion.css:1041 html[data-ds-motion-reduced='true'] .mds-skeleton | قناة/ملك المضيف | Skeleton | قناة تقليل الحركة (المكتبة تملك prefers-reduced-motion). |
-| motion.css:1079 .sim-screen-layer[data-ds-screen='enter-forward'] .mds-action-bar | قناة/ملك المضيف | ActionBar | حركة شريط الأفعال مع انتقال الشاشات — طبقة المضيف (M5). |
-| motion.css:1086 .sim-screen-layer[data-ds-screen='enter-back'] .mds-action-bar | قناة/ملك المضيف | ActionBar | حركة شريط الأفعال مع انتقال الشاشات — طبقة المضيف (M5). |
-| motion.css:1093 .sim-screen-layer[data-ds-screen^='exit-'] .mds-action-bar | قناة/ملك المضيف | ActionBar | حركة شريط الأفعال مع انتقال الشاشات — طبقة المضيف (M5). |
-| motion.css:1100 [data-ds-motion-profile='driver'] .sim-screen-layer[data-ds-screen='en | قناة/ملك المضيف | ActionBar | قناة وضع السائق ×0.75 (ملك المضيف، تبقى مع MotionProvider). |
-| motion.css:1106 [data-ds-motion-profile='driver'] .sim-screen-layer[data-ds-screen='en | قناة/ملك المضيف | ActionBar | قناة وضع السائق ×0.75 (ملك المضيف، تبقى مع MotionProvider). |
+| motion.css:915 [data-sim-ask-tile][data-sim-ask-tile-in='hidden'] .mds-ask-button | تغيير لشكل المكوّن | AskButton | دخول بلاطة اسأل — لصاحب «اسأل» (الخامس). |
+| motion.css:919 [data-sim-ask-tile][data-sim-ask-tile-in='enter'] .mds-ask-button | تغيير لشكل المكوّن | AskButton | دخول بلاطة اسأل — لصاحب «اسأل» (الخامس). |
+| motion.css:933 [data-sim-ask-tile][data-sim-ask-label-in='enter'] .mds-ask-label | تغيير لشكل المكوّن | AskButton | دخول بلاطة اسأل — لصاحب «اسأل» (الخامس). |
+| motion.css:973 [data-sim-ask-loading] .mds-ask-button svg | تغيير لشكل المكوّن | AskButton | دوّار تفكير اسأل — لصاحب «اسأل» (الخامس). |
+| motion.css:987 html[data-ds-motion-reduced='true'] [data-sim-ask-loading] .mds-ask-bu | أداة محاكاة | AskButton | قناة «بدون حركة» (أداة معاينة المحاكاة). |
+| motion.css:1003 html[data-ds-motion-reduced='true'] .mds-skeleton | قناة/ملك المضيف | Skeleton | قناة تقليل الحركة (المكتبة تملك prefers-reduced-motion). |
+| motion.css:1041 .sim-screen-layer[data-ds-screen='enter-forward'] .mds-action-bar | قناة/ملك المضيف | ActionBar | حركة شريط الأفعال مع انتقال الشاشات — طبقة المضيف (M5). |
+| motion.css:1048 .sim-screen-layer[data-ds-screen='enter-back'] .mds-action-bar | قناة/ملك المضيف | ActionBar | حركة شريط الأفعال مع انتقال الشاشات — طبقة المضيف (M5). |
+| motion.css:1055 .sim-screen-layer[data-ds-screen^='exit-'] .mds-action-bar | قناة/ملك المضيف | ActionBar | حركة شريط الأفعال مع انتقال الشاشات — طبقة المضيف (M5). |
+| motion.css:1062 [data-ds-motion-profile='driver'] .sim-screen-layer[data-ds-screen='en | قناة/ملك المضيف | ActionBar | قناة وضع السائق ×0.75 (ملك المضيف، تبقى مع MotionProvider). |
+| motion.css:1068 [data-ds-motion-profile='driver'] .sim-screen-layer[data-ds-screen='en | قناة/ملك المضيف | ActionBar | قناة وضع السائق ×0.75 (ملك المضيف، تبقى مع MotionProvider). |
 | market.css:186 .sim-market-detail .mds-supplier-header | تركيب شاشة | SupplierHeader | صف المورد يملأ سطحه. |
-| market.css:249 [data-sim-font='200'] .sim-market-mine .mds-order-row-content | تغيير لشكل المكوّن | OrderRow | سلوك 200% لصف الطلب — ينتقل إلى OrderRow (الجزء 2ج3). |
-| market.css:253 [data-sim-font='200'] .sim-market-mine .mds-order-row-action | تغيير لشكل المكوّن | OrderRow | سلوك 200% لصف الطلب — ينتقل إلى OrderRow (الجزء 2ج3). |
-| market.css:271 .sim-market-mine .sim-actions-row > .mds-button:only-child,.sim-market | تركيب شاشة | Button | قاعدة الفرد الوحيد P6.1 على صف يركّبه التطبيق. |
-| market.css:518 .sim-filter-row .mds-checkbox | تغيير لشكل المكوّن | Checkbox | تركيب «مربع+عداد» — عدّاد Checkbox خيار مكتبة (للأول). |
+| market.css:263 .sim-market-mine .sim-actions-row > .mds-button:only-child,.sim-market | تركيب شاشة | Button | قاعدة الفرد الوحيد P6.1 على صف يركّبه التطبيق. |
+| market.css:510 .sim-filter-row .mds-checkbox | تغيير لشكل المكوّن | Checkbox | تركيب «مربع+عداد» — عدّاد Checkbox خيار مكتبة (للأول). |
 | pricing.css:135 .sim-pricing__danger-row .mds-object-row-title | تغيير لشكل المكوّن | ObjectRow | نغمة danger لصف الكائن — خيار مكتبة (للأول). |
 | sim.css:128 .sim-review-step .mds-review-card + .mds-review-card | تركيب شاشة | ReviewCard | إيقاع خطوات المراجعة. |
 | sim.css:501 .sim-app--shell[data-sim-dev-bar] .mds-context-bar | أداة محاكاة | ContextBar | إزاحة شريط التطوير (أداة المحاكاة). |
@@ -306,8 +300,8 @@ uv run python tools/host-check.py --proof  # عيّنة الإثبات (قاعد
 ### تثبت المحاكاة الحية
 | الوصفة | الدخول | الخروج |
 |---|---|---|
-| الدرج السريع في «اليوم» ← «بيع»: ورقة نموذج البيع | متحرك 365ms | متحرك 283ms |
-| القائمة ← إعدادات التطبيق ← سطر «الإشعارات»: توست | متحرك 200ms | — |
+| الدرج السريع في «اليوم» ← «بيع»: ورقة نموذج البيع | متحرك 364ms | متحرك 268ms |
+| القائمة ← إعدادات التطبيق ← سطر «الإشعارات»: توست | متحرك 217ms | — |
 
 أخطاء الكونسول في التطبيق الفارغ والمحاكاة: 0 (و0 في المحاكاة). بيئة الحركة المسحوبة من المحاكاة الحية: 123 متغير --ds-motion- وصفاتها {'data-ds-motion-tier': 'full', 'data-ds-motion-reduced': 'false', 'data-ds-motion-paused': 'false', 'data-ds-motion-profile': 'standard', 'data-ds-motion-scale': '1'}.
 <!-- GENERATED-END -->

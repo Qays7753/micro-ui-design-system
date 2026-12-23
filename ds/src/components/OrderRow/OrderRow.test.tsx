@@ -479,4 +479,21 @@ describe('OrderRow market R2 §5 — صف «إعلاناتي» المجمّعة:
     const plain = render(<OrderRow label="أ" caption={['ب']} />);
     expect(plain.container.querySelector('.mds-order-row-trailing')).toBeNull();
   });
+
+  it('200% text scale stacks the thumbnail over the text and widens the action (§5 MICRO-POLISH-R2 — نقل الجزء 2ج3)', () => {
+    // العقد: التطبيق يزرع data-text-scale='200' على أي سلف (جذر التطبيق)
+    // فيعرفه المكوّن — كما يعرف FilterChips صفته — بلا خيار جديد.
+    const css = readFileSync(join(__dirname, 'OrderRow.css'), 'utf8');
+    expect(css).toMatch(
+      /\[data-text-scale='200'\] \.mds-order-row-content \{[^}]*flex-direction: column[^}]*align-items: stretch/s,
+    );
+    // الغلاف المعزول يفقد سقف ال120 (كحالة status-inline) كي يمتد
+    expect(css).toMatch(
+      /\[data-text-scale='200'\] \.mds-order-row-action-wrap \{[^}]*max-inline-size: none[^}]*inline-size: 100%/s,
+    );
+    // والزر بعرض الصف (القيم المنقولة حرفياً من قاعدتي المحاكاة)
+    expect(css).toMatch(
+      /\[data-text-scale='200'\] \.mds-order-row-action \{[^}]*inline-size: 100%[^}]*max-inline-size: none/s,
+    );
+  });
 });
