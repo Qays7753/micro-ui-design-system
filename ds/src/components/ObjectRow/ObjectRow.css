@@ -105,6 +105,41 @@
    111px وخرجت عن حافة العرض بلا تمرير يسترجعها (RTL). الحد الصريح
    min-content يرجع للقاعدة أصلها: سطر القيمة هو الأرضية، والسقف
    يبقى للسطر الزائف الطويل وحده (حدّه الأدنى صغير). */
+/* conf95 ب1: منطقة الصف القابلة للضغط — زر حقيقي شفاف يغطي
+   كل الصف عدا الزر الجانبي. بلا حدود ولا خلفية ولا خط
+   سفلي، يرث الخط واللون، ويمتد (flex:1) على مساحة الصف كي
+   تظل منطقة اللمس كما كانت حين كان الجذر كله منطقة النقر.
+   الأصناف الداخلية (العلامة/النص/القيمة) تبقى على أنساقها
+   الأصلية — الزر مجرد غلاف تفاعل لا يغير الشكل. */
+.mds-object-row-area {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-row-gap);
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.mds-object-row-area:focus-visible {
+  /* الحلقة كالزر (23.2/23.3): 2px بلا расшир — الحلقة داخل
+     منطقة الصف كي لا تزحزح الجيران في قائمة متراصة. */
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: calc(-1 * var(--mds-border-focus-ring-width));
+}
+
+.mds-object-row-area:disabled {
+  cursor: default;
+}
+
 .mds-object-row-end {
   display: flex;
   flex-direction: column;

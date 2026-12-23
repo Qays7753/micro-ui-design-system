@@ -21,7 +21,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { GOVERNORATE_OPTIONS, DAY_OPTIONS, CAR_OPTIONS } from './filter-options';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
-import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, t, overrideTexts, resetTextOverrides } from '@micro/ds';
+import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, t, overrideTexts, resetTextOverrides } from '@micro/ds';
 import { formatDateParts, weekStartOf, fromEpochDays, epochDays, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList, useMonthFold } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, SidePanelHandle, MonthGridFoldHandle } from '@micro/ds';
 import { pluralAr, pluralNouns } from '@micro/ds';
@@ -5258,6 +5258,56 @@ export function App() {
                 value="25.000"
                 direction="in"
                 onPress={() => {}}
+              />
+            </Surface>
+          </div>
+          {/* القرار 85 §8-2 — عينة قياس المنسق (08ccf493، الصف الطويل
+              132 والسليمة 72): الاسم الطويل ينكسر إلى سطرين والمبلغ
+              والتاريخ يبقيان في عمودهما — لا نزول تحت النص. الصفوف
+              الأربعة التي تستعمل القاعدة أو مثلها: الحركة والتحويل
+              ورصيد الدين وبطاقة الدين. المسبار محركين بخطي 100/200%
+              على عرضي 320 و360 (probe-money-longname-85.py). */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">القرار 85 §8-2 — الاسم الطويل سطران والمبلغ في عموده (فحص المحركين)</span>
+            <Surface data-ds-check="money-longname-85">
+              <MovementRow
+                label="توصيل قماش للمتعاونة — من المحفظة"
+                caption="درج الكاش"
+                value="1,472.000"
+                direction="out"
+                time="الجمعة 27/11"
+                onPress={() => {}}
+              />
+              <TransferRow
+                from="درج الكاش"
+                to="الحساب البنكي الأردني"
+                value="275.750"
+                time="أمس 9:15 مساءً"
+                onPress={() => {}}
+              />
+              <BalanceRow
+                label="مؤسسة الخطيب للأقمشة والخيوط — فرع عبدون"
+                caption="يستحق 25/11 · طلب 1178"
+                amount="445.250"
+                direction="out"
+                onPress={() => {}}
+              />
+              <DebtCard
+                label="مؤسسة الخطيب للأقمشة والخيوط — عمان"
+                value="1,472.000"
+                debt="you-owe"
+                caption="يستحق 25/11/2026"
+              />
+              {/* البطاقة الواقعية (بيانات المحاكاة نفسها): المبلغ بجانب
+                  الاسم دائماً عند 100% — هذا هو الفحص الصارم؛ السابقة
+                  (مبلغ فوق 7 خانات) تُطبّق عليها قاعدة §2.4-6 الموثقة:
+                  اللف تحت عند ضيق المساحة، بلا قصّ وبلا انهيار عمود الاسم. */}
+              <DebtCard
+                label="أبو محمد (بقالة النور)"
+                value="12.500"
+                debt="owed-to-you"
+                caption="يستحق 25/11/2026"
+                tone="overdue"
               />
             </Surface>
           </div>

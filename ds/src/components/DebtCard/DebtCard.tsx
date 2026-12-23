@@ -125,7 +125,10 @@ export function DebtCard({
             it exactly (C5's operational opt-out for the host). */}
         {mark ? <EntityMark tone={markTone} value={label} /> : null}
         <span className="mds-debt-card-id">
-          <span className="mds-type-body-strong">{label}</span>
+          {/* §8-2 (القرار 85): the long name breaks to TWO lines through
+              the SHARED .mds-clamp-2 (base.css — the one owner; the
+              MovementRow/BalanceRow/LedgerRow family pattern). */}
+          <span className="mds-type-body-strong mds-clamp-2">{label}</span>
           {/* R3 (check 21): the due line («يستحق 30/11/2026») — the date
               isolated, the word outside. */}
           {caption ? (

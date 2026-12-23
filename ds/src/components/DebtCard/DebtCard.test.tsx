@@ -113,3 +113,17 @@ describe('DebtCard القرار 85 (§2.3/§3)', () => {
     expect(container.querySelector('.mds-money--out')).not.toBeNull();
   });
 });
+
+
+describe('DebtCard §8-2 (القرار 85)', () => {
+  it('the long name breaks to TWO lines through the shared mds-clamp-2', () => {
+    const { container } = render(
+      <DebtCard label="مؤسسة الخطيب للأقمشة والخيوط — عمان" value="1,472.000" debt="you-owe" caption="يستحق 25/11/2026" />,
+    );
+    const name = container.querySelector('.mds-debt-card-id .mds-clamp-2');
+    expect(name).not.toBeNull();
+    expect(name?.textContent).toContain('مؤسسة الخطيب');
+    const baseCss = readFileSync(join(__dirname, '../../base.css'), 'utf8');
+    expect(baseCss).toMatch(/\.mds-clamp-2\s*\{[^}]*line-clamp:\s*2/s);
+  });
+});

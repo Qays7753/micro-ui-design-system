@@ -1,4 +1,6 @@
 import { render, screen } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { AmountVisibilityProvider } from '../../lib/amount-visibility';
 import { ar } from '../../i18n/ar';
@@ -73,4 +75,16 @@ describe('TransferRow mark† (A7 — C5)', () => {
     expect(container.querySelector('.mds-entity-mark svg')).toBeNull();
   });
 
+});
+
+
+describe('TransferRow §8-2 المصحّح (قياس المنسق عند 08ccf493)', () => {
+  it('basis 0 keeps the amount column on the route\'s line — the one-line end-ellipsis finally engages', () => {
+    const css = readFileSync(join(__dirname, 'TransferRow.css'), 'utf8');
+    expect(css).toMatch(/--money-text \.mds-object-row-text\s*\{[^}]*flex-basis: 0/s);
+    expect(css).not.toMatch(/--money-text \.mds-object-row-text\s*\{[^}]*flex-basis: auto/s);
+    // §2.2 بند 6: the route keeps its ONE-LINE end-ellipsis (no clamp here —
+    // the movement rows' two-line clamp is MovementRow's alone).
+    expect(css).not.toMatch(/--money-text \.mds-object-row-title/s);
+  });
 });
