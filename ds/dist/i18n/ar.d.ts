@@ -3022,19 +3022,19 @@ export declare const arBase: {
     };
     readonly 'monthGrid.tileStates': {
         readonly kind: "badge";
-        readonly text: "طلبات بالمربعات البيضاء";
+        readonly text: "مربعات الطلبات";
     };
     readonly 'monthGrid.tileTodaySelected': {
         readonly kind: "badge";
-        readonly text: "اليوم ومختاره معاً";
+        readonly text: "اليوم والمختار";
     };
     readonly 'monthGrid.tileFold': {
         readonly kind: "badge";
-        readonly text: "الشهر ينطوي بالتمرير";
+        readonly text: "الشهر ينطوي";
     };
     readonly 'monthGrid.tileFoldHint': {
         readonly kind: "help";
-        readonly text: "مرّر داخل الصندوق: الشهر ينطوي مع الإصبع إلى أسبوع اليوم المختار، والمقبض والسهمان يحملان سلوك القرار 81، والسحب لليمين يأتي بالتالي.";
+        readonly text: "مرّر داخل الصندوق فينطوي الشهر لأسبوع اليوم المختار";
     };
     readonly 'state.monthTitle': {
         readonly kind: "badge";
@@ -9432,19 +9432,19 @@ export declare const ar: {
     };
     'monthGrid.tileStates': {
         readonly kind: "badge";
-        readonly text: "طلبات بالمربعات البيضاء";
+        readonly text: "مربعات الطلبات";
     };
     'monthGrid.tileTodaySelected': {
         readonly kind: "badge";
-        readonly text: "اليوم ومختاره معاً";
+        readonly text: "اليوم والمختار";
     };
     'monthGrid.tileFold': {
         readonly kind: "badge";
-        readonly text: "الشهر ينطوي بالتمرير";
+        readonly text: "الشهر ينطوي";
     };
     'monthGrid.tileFoldHint': {
         readonly kind: "help";
-        readonly text: "مرّر داخل الصندوق: الشهر ينطوي مع الإصبع إلى أسبوع اليوم المختار، والمقبض والسهمان يحملان سلوك القرار 81، والسحب لليمين يأتي بالتالي.";
+        readonly text: "مرّر داخل الصندوق فينطوي الشهر لأسبوع اليوم المختار";
     };
     'state.monthTitle': {
         readonly kind: "badge";

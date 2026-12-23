@@ -12,9 +12,12 @@ import time
 import urllib.request
 from pathlib import Path
 
-SIM = Path('/home/z/my-project/ds/sim')
+# مسارات نسبية لموقع الملف (البند: ds-banned للمسارات المطلقة) — الملف
+# في tools/ds-gates/ فالمستودع جده الأعلى.
+REPO = Path(__file__).resolve().parents[2]
+SIM = REPO / 'ds' / 'sim'
 PORT = 4193
-OUT = Path('/home/z/my-project/logs/orderpage-breaks')
+OUT = REPO / 'logs' / 'orderpage-breaks'
 OUT.mkdir(parents=True, exist_ok=True)
 
 

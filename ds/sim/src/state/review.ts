@@ -59,6 +59,32 @@ export function overdueOrdersOf(state: Pick<SimState, 'orders' | 'project'>): Or
   return state.orders.filter((o) => o.project === state.project && orderStatusOf(o) === 'overdue');
 }
 
+/** طلبات خطوة المراجعة (§3.4/§4.1-2 — جلسة ثابتة): المفتوحة الآن (فات
+ *  موعدها) ∪ المُجابة في هذه المراجعة — ما أُجيب يبقى في مكانه منطوياً
+ *  بجوابه والعدد ثابت (تسليمه أو إلغاؤه يخرجه من «المفتوحة» فتعيده
+ *  الإجابة)، والخطوة «تمّ» بعد آخر جواب — وتُمسح الأجوبة كلها عند
+ *  «إنهاء» العدّ فتبدأ مراجعة جديدة نظيفة. */
+export function reviewOrdersOf(
+  state: Pick<SimState, 'orders' | 'project' | 'reviews'>,
+): Order[] {
+  return state.orders.filter(
+    (o) =>
+      o.project === state.project
+      && (orderStatusOf(o) === 'overdue' || state.reviews.orders[o.id] !== undefined),
+  );
+}
+
+/** ديون خطوة المراجعة (§3.4): المفتوحة ∪ المُجابة في هذه المراجعة —
+ *  نفس ثبات الطلبات (سُدِّد الدين فغادر المفتوحة فتعيده الإجابة). */
+export function reviewDebtsOf(
+  state: Pick<SimState, 'debts' | 'project' | 'reviews'>,
+): Debt[] {
+  if (state.project === 'reef') return [];
+  return state.debts.filter(
+    (d) => (!d.settled && d.remaining > 0) || state.reviews.debts[d.id] !== undefined,
+  );
+}
+
 /** الديون المفتوحة للمراجعة (§3.2-3): لك وعليك، غير مسددة — تظهر بعد
  *  انقطاع 14 يوماً فأكثر فقط، وفي مشروع المستخدم الحالي وحده (الريف
  *  مشروع تبديل بلا ديون — projectView). دين ظهر في خطوة الدفعات (0.20.0)
