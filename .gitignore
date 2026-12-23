@@ -1,6 +1,8 @@
 node_modules/
 ds/consumer-test/node_modules/
 ds/consumer-test/dist/
+ds/host-check/node_modules/
+ds/host-check/dist/
 ds/consumer-test/pnpm-lock.yaml
 ds/micro-ds-*.tgz
 .venv/

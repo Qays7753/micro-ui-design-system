@@ -1301,21 +1301,9 @@ button.sim-later--tap {
 .sim-pay__fill { position: absolute; inset-block: 0; inset-inline-start: 0; background: var(--mds-color-brand-anchor); border-radius: 4px; }
 .sim-expiry { display: flex; gap: var(--mds-space-8); align-items: center; flex-wrap: wrap; }
 
-/* ح39 — زر «إظهار المزيد» في نماذج المحاكاة: صف نصي بلمس 48 والسهم
-   يدور بأداة expandInPlace. */
-.sim-expand__toggle {
-  display: flex;
-  align-items: center;
-  gap: var(--mds-space-8);
-  background: none;
-  border: none;
-  color: var(--mds-color-brand-anchor);
-  font: var(--mds-type-label-font);
-  font-size: var(--mds-type-label-size);
-  min-height: 48px;
-  padding: 0;
-  cursor: pointer;
-}
+/* ح39 — صنف زر «إظهار المزيد» اليدوي (.sim-expand__toggle) حُذف في
+   التنظيف (الجدول 1ج): ورقة الطلب صارت تؤلّف Disclosure المكتبة، وأداة
+   useExpandInPlace بقيت لمختبر الحركة وحده (أصنافه في motion.css). */
 
 /* M10 — فحص الرمز (§10.4): شبكة 192 مع حدود الإزاحة 32، وصفوف التفكير
    والاستماع والهدف التجريبي للوصول. */

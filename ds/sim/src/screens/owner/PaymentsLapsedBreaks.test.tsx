@@ -1,7 +1,7 @@
 /**
  * PaymentsLapsedBreaks.test.tsx — ج1-3 (conf92): سؤال الانقطاع
  * (2.6) — «دفعتها كلها» عملية لكل دفعة فائتة بتاريخ اليوم
- * (payment/pay الذري)، و«دفعت بعضها» اختيار الدفعات المدفوعة،
+ * (form/expense بoccurrence)، و«دفعت بعضها» اختيار الدفعات المدفوعة،
  * و«لم أدفعها» لا شيء يُفترض.
  *
  *  G1 «دفعتها كلها» (إيجار شهرين فائتين): حركتا مصروف بتاريخ
@@ -37,7 +37,7 @@ async function settle(ms = 150) {
 
 describe('ج1-3 — سؤال الانقطاع: عمليات بتاريخ اليوم (conf92)', () => {
   test('G1: «دفعتها كلها» — عملية لكل دفعة فائتة بتاريخ اليوم والدفعتان مدفوعتان', async () => {
-    // منطق الزر حرفيًا: حلقة على الدفعات الفائتة بpayment/pay
+    // منطق الزر حرفيًا: حلقة على الدفعات الفائتة بفعل واحد لكل دفعة
     // (كل واحدة عملية بتاريخ اليوم — 2.6). الحالة عبر الreducer.
     let dispatch: ReturnType<typeof useSimDispatch> | null = null;
     let state: ReturnType<typeof useSim> | null = null;
@@ -61,9 +61,13 @@ describe('ج1-3 — سؤال الانقطاع: عمليات بتاريخ الي�
     for (const o of past) {
       await act(async () => {
         dispatch!({
-          type: 'payment/pay',
-          input: { scheduleId: 'PS1', dueOn: o.dueOn, fund: 'cash', amount: o.amount, op: 'expense', party: schedule.name },
-          dedupeKey: `PS1:${o.dueOn}:lapsed-all`,
+          type: 'form/expense',
+          input: {
+            amount: o.amount, category: 'rent', deliveryCost: 0,
+            payKind: 'full', paidAmount: o.amount, source: 'cash',
+            supplier: schedule.name, date: SIM_TODAY, note: '',
+          },
+          occurrence: { scheduleId: 'PS1', dueOn: o.dueOn },
         });
       });
     }
@@ -96,9 +100,13 @@ describe('ج1-3 — سؤال الانقطاع: عمليات بتاريخ الي�
     // اختيار أكتوبر وحده (زر الحفظ في قائمة الاختيار يفعل هذا)
     await act(async () => {
       dispatch!({
-        type: 'payment/pay',
-        input: { scheduleId: 'PS1', dueOn: '2026-10-01', fund: 'cash', amount: 45_000, op: 'expense', party: 'إيجار المحل' },
-        dedupeKey: 'PS1:2026-10-01:lapsed-some',
+        type: 'form/expense',
+        input: {
+          amount: 45_000, category: 'rent', deliveryCost: 0,
+          payKind: 'full', paidAmount: 45_000, source: 'cash',
+          supplier: 'إيجار المحل', date: SIM_TODAY, note: '',
+        },
+        occurrence: { scheduleId: 'PS1', dueOn: '2026-10-01' },
       });
     });
     await settle();

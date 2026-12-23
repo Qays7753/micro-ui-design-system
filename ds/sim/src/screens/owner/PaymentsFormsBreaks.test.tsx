@@ -130,7 +130,8 @@ describe('ج1-2 — «دفعت» يفتح النموذج القائم معبّأ
   });
 
   test('F3: الحفظ مرتين من النموذج = عملية واحدة عبر dedupeKey (L4 عبر النموذج)', () => {
-    // النموذجان يمرران بمفتاح dedupeKey من معرف الدفعة
+    // conf93 ج1: فعل واحد — occurrence مع form/expense و
+    // form/collectPay أنفسهما، لا dedupeKey ولا فعل ثانٍ.
     const ef = require('fs').readFileSync(
       require('path').join(__dirname, 'forms/ExpenseForm.tsx'),
       'utf-8',
@@ -139,8 +140,10 @@ describe('ج1-2 — «دفعت» يفتح النموذج القائم معبّأ
       require('path').join(__dirname, 'forms/CollectPayForm.tsx'),
       'utf-8',
     );
-    expect(ef).toContain('dedupeKey');
-    expect(cf).toContain('dedupeKey');
+    expect(ef).toContain('occurrence:');
+    expect(cf).toContain('occurrence:');
+    expect(ef).not.toContain('dedupeKey');
+    expect(cf).not.toContain('dedupeKey');
   });
 
   test('F0: زر «دفعت» موجود في نهاية كل صف مفتوح', async () => {

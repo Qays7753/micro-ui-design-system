@@ -28,6 +28,7 @@ import {
   EmptyState,
   ChoiceGrid,
   DateLine,
+  Disclosure,
   EntityMark,
   FundCard,
   FundPicker,
@@ -61,7 +62,7 @@ import {
   TimePicker,
 } from '@micro/ds';
 import type { SegmentOption } from '@micro/ds';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Fragment, type ReactNode } from 'react';
 import { useSim, useSimDispatch } from '../state/store';
 import { DEBT_KIND_WORDS, FUNDS, MOVEMENT_OP_WORDS, OTHER_PARTIES, PROJECTS, SIM_TODAY, fundBalance } from '../data';
@@ -80,7 +81,6 @@ import { OrderPage } from './owner/forms/OrderPage';
 import { SaleOrderForm } from './owner/forms/SaleOrderForm';
 import { CancelSaleSheet } from './owner/forms/CancelSaleSheet';
 import { ReturnSheet } from './owner/forms/ReturnSheet';
-import { useExpandInPlace } from '../motion/expandInPlace';
 import { minutesSinceOpen } from '../clock';
 import { AskScreen } from '../ask/AskScreen';
 import { DecisionSheet, DriverDecisionSheet } from './reviewer/ReviewerSheets';
@@ -88,6 +88,7 @@ import { ObjectionDecisionSheet } from './reviewer/AdminScreens';
 import { AdminAlertSheet, DriverInvitesSheet } from './reviewer/AdminTasks';
 import { liveDriver } from '../delivery/parts';
 import { CollectPayForm, ExpenseForm, OwnerMoneyForm, TransferForm, parseFormSheetId } from './owner/forms';
+import { fieldToFils } from './owner/forms/shared';
 import { ReconSheet } from './owner/ReconSheet';
 import { dateDisplay, minutesToClock, displayToIso, isoToDisplay, time12, filsToMoneyString } from '../format';
 
@@ -995,10 +996,11 @@ export function MovementSheet({ onDismiss, preset }: { onDismiss: () => void; pr
  *  بـTimePicker (ساعة ودقائق وص/م في ورقته). بلا سعر تُحفظ بيانات غير
  *  مكتملة (أ2: بداية الطلب «مجدول»). */
 export function NewOrderSheet({ onDismiss }: { onDismiss: () => void }) {
-  // ح39 — «إظهار المزيد»: الملاحظة الاختيارية تُطوى وتتوسع في
-  // المكان بالقصّ (الاستعمال الحقيقي للأداة في المحاكاة).
-  const expandRef = useRef<HTMLDivElement | null>(null);
-  const expand = useExpandInPlace(expandRef);
+  /* التنظيف (الجدول 1ج في TRANSFER-CLEANUP — «مفتاح إظهار المزيد/أطوِ
+   * اليدوي sim-expand__toggle يصير Disclosure»): ح39 بنصه وسهمه وحركته
+   * من المكتبة (بلا حركة ارتفاع — §1.26-5)، والمفتاح اليدوي حُذف من
+   * هنا (أداة useExpandInPlace بقيت لمختبر الحركة وحده). */
+  const [noteOpen, setNoteOpen] = useState(false);
   const dispatch = useSimDispatch();
   const state = useSim();
   // K3.3 «الضغط يفتح نموذج الطلب بتاريخ اليوم المحدد»: صف الأفعال فوق
@@ -1067,25 +1069,22 @@ export function NewOrderSheet({ onDismiss }: { onDismiss: () => void }) {
           value={form.minutes}
           onChange={(v) => setForm((f) => ({ ...f, minutes: v }))}
         />
-        <div className="sim-expand" ref={expandRef} style={expand.clipStyle} data-sim-expand={expand.expanded ? 'open' : 'closed'}>
+        {/* الجدول 1ج: Disclosure المكتبة — رأسه «إظهار المزيد/أطوِ»
+            وسهمه يدور من عندها، والمحتوى يظهر بتلاشٍها (بلا حركة
+            ارتفاع §1.26-5). */}
+        <Disclosure
+          label={noteOpen ? 'أطوِ' : 'إظهار المزيد'}
+          selected={noteOpen}
+          onChange={setNoteOpen}
+        >
           <TextArea
             label="ملاحظة"
             value={form.note}
             onChange={(note) => setForm((f) => ({ ...f, note }))}
             caption="اختياري"
             placeholder="مثال: الباب الخلفي"
-            style={expand.contentStyle}
           />
-        </div>
-        <button
-          type="button"
-          className="sim-expand__toggle"
-          data-sim-expand-toggle={expand.expanded ? 'open' : 'closed'}
-          onClick={expand.toggle}
-        >
-          <span className="sim-expand__arrow" style={expand.arrowStyle} aria-hidden="true">▾</span>
-          {expand.expanded ? 'أطوِ' : 'إظهار المزيد'}
-        </button>
+        </Disclosure>
         {blocked && blockedReason ? <p className="sim-form-help">{blockedReason}</p> : null}
         {!blocked && priceValue === null ? (
           <p className="sim-form-help">بلا سعر تُحفظ بيانات الطلب غير مكتملة، ويظهر في «يحتاجك» بخطوة أكمل السعر.</p>
@@ -1698,7 +1697,10 @@ function DriverRouteSheet({ editIndex, onDismiss }: { editIndex: number | null; 
   const [pickup, setPickup] = useState<number | undefined>(
     existing ? toMinutes(existing.pickupTime) : undefined,
   );
-  const [prices, setPrices] = useState<Record<string, number>>({});
+  /* التنظيف (الجدول ١ج — «حقل سعر خام لكل خط توصيل يصير AmountField»):
+   * القيمة نص الحقل (دينارات) وتُقرأ فلساً بfieldToFils عند الفحص —
+   * المُدخل يقرأ ديناراً بكلها، والوحدة «د» داخل الحقل من المكتبة. */
+  const [prices, setPrices] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
   /* «من محافظاته»: محافظته ومن يوصّل إليها (كتاب أسعاره وخطوطه). */
@@ -1714,7 +1716,7 @@ function DriverRouteSheet({ editIndex, onDismiss }: { editIndex: number | null; 
     if (!to.length) return setError('اختر وجهة واحدة على الأقل.');
     if (pickup == null) return setError('اختر وقت الجلب.');
     for (const t of toNoPrice) {
-      if (!prices[t]) return setError(`حدد سعر ${from} ← ${t}.`);
+      if (fieldToFils(prices[t] ?? '') <= 0) return setError(`حدد سعر ${from} ← ${t}.`);
     }
     const route = {
       days: days.join(' و'),
@@ -1748,19 +1750,16 @@ function DriverRouteSheet({ editIndex, onDismiss }: { editIndex: number | null; 
           onChange={setTo}
         />
         <TimePicker label="وقت الجلب" value={pickup} onChange={setPickup} />
+        {/* الجدول ١ج: AmountField المكتبة لكل وجهة بلا سعر — التسمية
+            فوق الحقل والوحدة «د» داخله، ومساعدة «لا سعر لها» تحتها. */}
         {toNoPrice.map((t) => (
-          <div key={t} className="sim-apply-doc">
-            <span>{`${from} ← ${t}: لا سعر لها`}</span>
-            <input
-              className="sim-apply-price"
-              inputMode="numeric"
-              aria-label={`سعر ${from} ← ${t}`}
-              placeholder="0.000"
-              value={prices[t] ? moneyText(prices[t]!) : ''}
-              onChange={(e) => setPrices((p) => ({ ...p, [t]: Number(e.target.value.replace(/[^\d]/g, '')) || 0 }))}
-            />
-            <span>د</span>
-          </div>
+          <AmountField
+            key={t}
+            label={`سعر ${from} ← ${t}`}
+            caption="لا سعر لها في كتاب أسعارك."
+            value={prices[t] ?? ''}
+            onChange={(v) => setPrices((p) => ({ ...p, [t]: v }))}
+          />
         ))}
         <p className="sim-form-section__caption">يمكن أن يكون لديك أكثر من خط في اليوم نفسه.</p>
         {error ? <p className="sim-form-section__caption">{error}</p> : null}
