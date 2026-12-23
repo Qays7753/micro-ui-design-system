@@ -49,7 +49,7 @@ export const FUNDS: readonly Fund[] = [
  * ولا سدّاد — رصيدها من ح8/ح9 وحدهما كما كان. */
 export const MOVEMENTS: readonly Movement[] = [
   // ── السدّادتان الافتتاحيتان: صافي التاريخ على كل صندوق (بالفلس) ──
-  { id: 'ح22', op: 'opening', date: '2025-12-01', time: '09:00', type: 'in', fund: 'cash', amount: 1953000, party: null, note: 'الرصيد الافتتاحي — درج الكاش قبل استخدام النظام', saved: true },
+  { id: 'ح22', op: 'opening', date: '2025-12-01', time: '09:00', type: 'in', fund: 'cash', amount: 1418000, party: null, note: 'الرصيد الافتتاحي — درج الكاش قبل استخدام النظام', saved: true },
   { id: 'ح23', op: 'opening', date: '2025-12-01', time: '09:05', type: 'in', fund: 'account', amount: 1280000, party: null, note: 'الرصيد الافتتاحي — الحساب قبل استخدام النظام', saved: true },
   // ── 12/2025: ربح 170.000 د ──
   { id: 'ح24', op: 'deliver', date: '2025-12-08', time: '15:40', type: 'in', amount: 380000, party: null, note: 'تسليم — إيراد · معاطف شتوية دفعة أولى', saved: true },
@@ -102,6 +102,8 @@ export const MOVEMENTS: readonly Movement[] = [
   { id: 'ح61', op: 'expense', category: 'gas', date: '2026-10-18', time: '09:20', type: 'out', fund: 'cash', amount: 25000, party: null, note: 'اسطوانة غاز', saved: true },
   { id: 'ح62', op: 'withdraw', date: '2026-10-19', time: '16:10', type: 'out', fund: 'account', amount: 100000, party: null, note: 'سحب شخصي', saved: true },
   { id: 'ح1', op: 'deliver', date: '2026-11-14', time: '11:20', type: 'in', fund: 'account', amount: 450000, party: 'رنا العبادي', note: 'طقم عرس · طلب 1180', linkedOrderId: '1180', saved: true },
+  { id: 'ح1ب', op: 'collect', date: '2026-10-16', time: '10:00', type: 'in', fund: 'cash', amount: 450000, party: 'رنا العبادي', note: 'تحصيل كامل · طلب 1180', linkedOrderId: '1180', saved: true },
+  { id: 'ح15ب', op: 'collect', date: '2026-10-28', time: '09:30', type: 'in', fund: 'cash', amount: 85000, party: 'خالد الزعبي', note: 'تحصيل كامل · طلب 1186', linkedOrderId: '1186', saved: true },
   { id: 'ح2', op: 'expense', category: 'materials_packaging', date: '2026-11-15', time: '13:05', type: 'out', fund: 'account', amount: 320000, party: 'مؤسسة الخطيب للأقمشة والأستك', note: 'قماش ساتان أبيض — 8 لفات لفساتين الخطوبة', saved: true },
   { id: 'ح3', op: 'sale', date: '2026-11-17', time: '17:40', type: 'in', fund: 'cash', amount: 85000, party: 'خالد الزعبي', note: 'تقصير بدلة رجالية — قص وتشكيل', saved: true },
   { id: 'ح4', op: 'expense', category: 'utilities', date: '2026-11-18', time: '10:15', type: 'out', fund: 'cash', amount: 12500, party: null, note: 'فاتورة كهرباء تشرين الثاني', saved: true },

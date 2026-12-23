@@ -47,12 +47,12 @@ function Cell({
       aria-checked={selected}
       aria-label={item.label}
       disabled={disabled}
+      {...pressProps}
       onClick={disabled ? undefined : () => onSelect?.(item.value)}
       className={[
         'mds-choice-cell',
         selected ? 'mds-choice-cell--selected' : '',
       ].join(' ')}
-      {...pressProps}
     >
       <span className="mds-choice-cell-check" aria-hidden="true">
         <SelectedIcon size={14} weight="bold" />

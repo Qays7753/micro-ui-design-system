@@ -8,6 +8,14 @@
  * - Fires `onPress` on release (only if the press was not cancelled and no
  *   long-press fired), `onLongPress` after LONG_PRESS_MS.
  * - Works for touch and mouse via Pointer Events.
+ * - Keyboard (ف1, decision 82: one activation path per press): Enter and
+ *   Space on a focusable element fire the platform's own click with NO
+ *   pointer behind it — `pressProps.onClick` serves exactly those clicks
+ *   (detail === 0 and no pointer release just preceded), so `onPress` alone
+ *   works from the keyboard and from screen-reader activation without any
+ *   per-screen `onClick` workaround. Pointer presses keep firing on
+ *   pointerup; their own click lands inside CLICK_AFTER_POINTER_MS of the
+ *   release and is ignored — one press, one call, whichever input.
  *
  * Pointer capture: MOUSE AND PEN ONLY (K5, design standard 4.0 — the touch
  * fix, owner decision to tag `ds-v0.7.2`). Capturing a touch pointer made the
@@ -22,7 +30,7 @@
  * LONG_PRESS_MS = 500 is a platform-standard value; the brief does not fix
  * one (batch-1 report, section 0-9 decision).
  */
-import { type PointerEvent as ReactPointerEvent } from 'react';
+import { type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from 'react';
 /** Platform-standard long-press delay (see file docs — 0-9 decision). */
 export declare const LONG_PRESS_MS = 500;
 export interface UsePressOptions {
@@ -38,6 +46,8 @@ export interface PressProps {
     onPointerMove: (event: ReactPointerEvent<HTMLElement>) => void;
     onPointerUp: (event: ReactPointerEvent<HTMLElement>) => void;
     onPointerCancel: (event: ReactPointerEvent<HTMLElement>) => void;
+    /** Keyboard/screen-reader clicks (no pointer behind them) — see file docs. */
+    onClick: (event: ReactMouseEvent<HTMLElement>) => void;
 }
 export interface UsePressResult {
     /** True between pointerdown and release (while not cancelled). */
