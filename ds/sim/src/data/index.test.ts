@@ -262,8 +262,17 @@ describe('SA2 · المدفوع والربح المتوقع للطلبات (أ9)
 });
 
 describe('SA2 · الطلبات بحالاتها الخمس (أ1/§4.1)', () => {
-  it('12 workshop order؛ 1190 مجدول ببيانات غير مكتملة', () => {
-    expect(ORDERS.filter((o) => o.project === 'yasmine')).toHaveLength(12);
+  it('27 workshop order (12 أصل + 15 طلباً يوم 2026-12-01)؛ 1190 مجدول ببيانات غير مكتملة', () => {
+    expect(ORDERS.filter((o) => o.project === 'yasmine')).toHaveLength(27);
+    // يوم الـ15 طلباً (الوكيل الرابع، طلب المالك): الثلاثاء 2026-12-01،
+    // مستقبلي نسبة إلى SIM_TODAY فلا يكسر «لا يوجد متأخر» أدناه.
+    const day = ORDERS.filter((o) => o.project === 'yasmine' && o.dueDate === '2026-12-01');
+    expect(day).toHaveLength(15);
+    expect(day.every((o) => o.status === 'scheduled')).toBe(true);
+    // عناوين المنتج أولاً (القرار 83): العنوان هو ما يبيعه المشروع —
+    // اسم المنتج مع «× ن» عند تكرار القطع، ولا يحمل اسم المستفيد.
+    expect(day.every((o) => o.content.replace(/ × \d+/u, '') === o.lines![0]!.product)).toBe(true);
+    expect(day.every((o) => !o.content.includes(o.customer))).toBe(true);
     const incomplete = ORDERS.find((o) => o.id === '1190')!;
     expect(incomplete.status).toBe('scheduled');
     expect(incomplete.price).toBeNull();
