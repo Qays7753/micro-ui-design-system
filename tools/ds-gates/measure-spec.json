@@ -124,7 +124,10 @@
     {
       "id": "filter-chips",
       "height": {
-        "any_px": [48, 104]
+        "any_px": [
+          48,
+          104
+        ]
       },
       "_note": "بند 102 (تحديث قياس العينة — ارتفاع السطرين): بعد قرار #84/الملحق ب (لا صف فلاتر يتمرر أفقياً — الرقاقات تلتف عند الضيق) صار للصف ارتفاعان شرعيان: سطر واحد 48 (size.touch-min — نمط 9.1 «الحركات: ثلاث رقائق تتسع في صف بلا تمرير»)، وسطران 104 (2×48 + فجوة layout.chip-gap 8) حين تلتف الرقاقات في 360 (عينة الاختيار المتعدد بأربع رقائق بعد توسع الحديقة ec677cfc/1d8b511a). أي ارتفاع آخر — سطر بشطارة ناقصة أو ثلاثة أسطر في 360/100% — مخالفة تبقى حمراء. نمط any_px نفسه كسابقة الحقول (84/116). لا إعفاء ولا إضعاف."
     },
@@ -143,7 +146,12 @@
           58
         ]
       },
-      "_note": "rule 4-7 shared row anatomy; the label-only sample sits at row-plain | أ15 follow-up: the caption-bearing garden row grows the box to 58 (56 row + the caption line) — a legit state; the probe accepts the caption-grown heights."
+      "_note": "rule 4-7 shared row anatomy; the label-only sample sits at row-plain | أ15 follow-up: the caption-bearing garden row grows the box to 58 (56 row + the caption line) — a legit state; the probe accepts the caption-grown heights. | ملحق §3.1: المربع ثم 12 ثم التسمية — ملاصقة 0.18.0: ‎--mds-space-3 لم يوجد على السلم فحسبت 0، فالنص التصق بالمربع. الفجوة تقاس بخطي 100% و200%.",
+      "gap": {
+        "from": ".mds-checkbox-box",
+        "to": ".mds-checkbox-text",
+        "px": 12
+      }
     },
     {
       "id": "toggle",
@@ -354,23 +362,6 @@
       "_comment": "ACCOUNT-PANEL ب2: the scrim strip beside the specimen panel measures size.side-panel-gap — the width formula's own leftover, wider than size.touch-min (the closing press)."
     },
     {
-      "id": "project-switcher-bar",
-      "height": {
-        "token": "size.bar-button"
-      },
-      "_comment": "ج3 (MAIN-SCREENS 1.1/1.2): the account box's visible tile = size.bar-button (40), flexible width, riding the 48 touch button (the side-panel-entry entry measures the touch zone itself)."
-    },
-    {
-      "id": "project-switcher-bar-dot",
-      "width": {
-        "token": "size.dot-unread"
-      },
-      "height": {
-        "token": "size.dot-unread"
-      },
-      "_comment": "ج3 (MAIN-SCREENS 1.2): the other-interface dot = size.dot-unread (8) on the mark's top-END corner with its size.dot-unread-ring surface ring."
-    },
-    {
       "id": "context-bar-main",
       "height": {
         "token": "size.context-bar"
@@ -410,6 +401,29 @@
         "token": "size.day-square"
       },
       "_comment": "ج6 (MAIN-SCREENS 4.2): the ORDERS strip's visible square = size.day-square (44) at 360 (min(44, cell−4): the cell is 51.4) — radius.md on surface-well with the number at its top and the ONE presence dot inside."
+    },
+    {
+      "id": "month-grid-plain",
+      "height": {
+        "px": 250
+      },
+      "_note": "البند 172 (DIAGNOSIS-PHONE، مغلق): تشريح plain المعتمد نفسه — القرار 73أ «خلايا plain على درجة size.weekstrip-cell-44» وK3.1 «النقاط size.dot-event فقط في أيام لها بنود»، وMICRO-ORDERS-CALENDAR أ7 «لا تُعدَّل circle ولا plain». حديقتا 11/2026 (single بنودها في الصفين الأخيرين) و12/2026 (view بنودها في الصفين الأول والرابع): أسماء 24 + صفوف بلا نقاط على درجة 44 وصفوف النقاط على 46 (علامة day-mark 36 + فجوة 4 + نقطة 6) — 3×44 + 2×46 + حدّا الشريط 2 = 250 بالضبط، وهو المقيس على المحركين منذ b7e0d61b. مدخل 266 خاص بتشريح الدوائر (صفوف touch-min 48) — لا تعارض."
+    },
+    {
+      "id": "month-grid-tile",
+      "height": {
+        "px": 268
+      },
+      "_note": "MICRO-ORDERS-CALENDAR-1.0 أ1/أ2 (القرار 81): تقويم الطلبات بالمربعات — أسماء الأيام 24 + صفوف أسبوعية على درجة size.weekstrip-cell-44 (44، ومسار النقطة محجوز دوماً فلا ينمو صف) + منطقة المقبض 24 = 24 + 5×44 + 24 = 268 لشهر من خمسة أسابيع (12/2026 و11/2026). لا حد للشريط ولا تعبئة بيضاء خلف الشبكة."
+    },
+    {
+      "id": "radio",
+      "gap": {
+        "from": ".mds-radio-circle",
+        "to": ".mds-radio-text",
+        "px": 12
+      },
+      "_note": " | ملحق §3.2: الدائرة ثم 12 ثم التسمية — ملاصقة 0.18.0: ‎--mds-space-3 لم يوجد على السلم قط فحسبت 0، فالنص التصق بالدائرة. يقاس بخطي 100% و200%."
     }
   ],
   "views": {
