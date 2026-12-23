@@ -270,6 +270,16 @@ const ICONS = [
   { semantic: 'user-circle-plus', phosphor: 'user-circle-plus', weights: ['regular'], size: 24, flip: false },
   { semantic: 'payment-dates', phosphor: 'calendar-check', weights: ['regular'], size: 24, flip: false },
   { semantic: 'money-review', aliasOf: 'tasks', size: 24 },
+  // --- MICRO-ASK-CHAT-1.0 §3.2 + VOICE (القراران 84 و86، approved
+  //     22-23/12/2026, within 0.20.0): the ✓ that finishes the
+  //     recording (BOLD in the terracotta fill — the same weight as
+  //     'selected', the recording's end is a commit), and the keyboard
+  //     glyph for the amount mode's empty-field exit (4.2: «زر keyboard
+  //     وهو فارغ: يرجع إلى الكتابة العادية» — regular 24 beside the
+  //     mic). The recording-done check also rides the saved receipt's
+  //     32 mark (§5.4). ---
+  { semantic: 'recording-done', phosphor: 'check', weights: ['bold'], size: 24, flip: false },
+  { semantic: 'keyboard', phosphor: 'keyboard', weights: ['regular'], size: 24, flip: false },
 ];
 
 // Aliases resolve from their source: the flip rides the source's own
@@ -441,8 +451,10 @@ function askSymbolComponent() {
 // (viewBox 0 0 224 224). The three module colors map 1:1 to brand tokens
 // (brand-logo / brand-signal / brand-data — same hex values as tokens.json).
 // Used at 24 inside AskButton's bar tile (MAIN-SCREENS-1.1 §1.2 — the tile
-// form), 28 standalone, 16 before an Ask answer, and 48 in the empty
-// conversation's centered welcome (القرار 75ز1, size.empty-mark). Never
+// form), 28 standalone, 16 before an Ask answer, 48 in the empty
+// conversation's centered welcome (القرار 75ز1, size.empty-mark), and 64 in
+// the 0.20.0 ask landing (MICRO-ASK-CHAT-1.0 §2.2: «الرمز 64†، في الوسط» —
+// the open's assemble moment rides it). Never
 // flipped.
 import type { SVGProps } from 'react';
 
@@ -451,8 +463,8 @@ ${jsx}
 );
 
 export interface AskSymbolIconProps extends Omit<SVGProps<SVGSVGElement>, 'children' | 'width' | 'height'> {
-  /** 24 = AskButton's bar tile (size.icon-24, MAIN-SCREENS-1.1 §1.2) · 28 = standalone (size.ask-symbol) · 16 = inline before answers (size.ask-symbol-inline) · 48 = the empty conversation's centered welcome (size.empty-mark, القرار 75ز1). */
-  size?: 16 | 24 | 28 | 48;
+  /** 24 = AskButton's bar tile (size.icon-24, MAIN-SCREENS-1.1 §1.2) · 28 = standalone (size.ask-symbol) · 16 = inline before answers (size.ask-symbol-inline) · 48 = the empty conversation's centered welcome (size.empty-mark, القرار 75ز1) · 64 = the ask landing's centered symbol (MICRO-ASK-CHAT-1.0 §2.2, 0.20.0). */
+  size?: 16 | 24 | 28 | 48 | 64;
 }
 
 export function AskSymbolIcon({ size = 28, className, ...rest }: AskSymbolIconProps) {
