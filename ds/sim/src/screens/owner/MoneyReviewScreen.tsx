@@ -48,7 +48,9 @@ import { useSim, useSimDispatch } from '../../state/store';
 import { DEBT_KIND_WORDS, FUNDS, SIM_TODAY, fundBalance, orderPaid } from '../../data';
 import { absenceDaysOf, isAbsence, reviewDebtsOf, reviewOrdersOf } from '../../state/review';
 import { PAYMENTS_REVIEW_READY } from '../../state/featureFlags';
-import { overduePaymentOccurrences } from './PaymentSchedulesScreen';
+import { overduePaymentOccurrences, payLapsedOccurrence } from './PaymentSchedulesScreen';
+import { ExpenseForm } from './forms/ExpenseForm';
+import { CollectPayForm } from './forms/CollectPayForm';
 import { useToastExit } from '../../motion/toastMotion';
 import { filsToMoneyString } from '../../format';
 import type { ReviewSnapshot } from '../../state/types';
@@ -220,10 +222,11 @@ export function MoneyReviewScreen() {
 
   /* ق3 — Toast «تراجع»: خانة واحدة (كل جواب جديد يحل محل سابقه —
    * لقطة الأخير هي المرجع)، وبعد كل جواب يسجل عملية فقط (تسليم، إلغاء،
-   * تحصيل، سداد) — «ما زال قائماً» بلا عملية فلا Toast له. */
+   * تحصيل، سداد، دفعات) — «ما زال قائماً» بلا عملية فلا Toast له.
+   * أمر 24/12 (ج1): جواب الدفعات كغيره — الدفعات عمليات. */
   const [undoToast, setUndoToast] = useState<{
     label: string;
-    kind: 'order' | 'debt';
+    kind: 'order' | 'debt' | 'payment';
     id: string;
     snapshot: ReviewSnapshot;
   } | null>(null);
@@ -233,12 +236,21 @@ export function MoneyReviewScreen() {
    * صندوق — النقد أولاً). */
   const [settleSheet, setSettleSheet] = useState<{ debt: Debt; fund: FundId } | null>(null);
 
+  /* أمر 24/12 (ج1 البند 3): «دفعت» الفردي يفتح النموذج القائم معبّأً
+   *  فوق المراجعة نفسها (لا مغادرة) — الفعل الواحد نفسه من نموذج
+   *  الثاني (form/expense أو form/collectPay بoccurrence)، وبعد
+   *  الحفظ يُغلق ويعود إلى المراجعة والدفعة تختفي منها؛ الجواب
+   *  يُسجّل مع عملته لا قبلها (PS-3: لا يُسجَّل شيء قبل «حفظ»). */
+  const [payForm, setPayForm] = useState<{ group: LatePaymentGroup; snapshot: ReviewSnapshot } | null>(null);
+
   /** لقطة الأعمدة قبل الجواب (ق3): الحالة غير قابلة للتغيير فمراجع
-   *  المصفوفات الحالية لقطة ثابتة لما قبل العملية القادمة. */
+   *  المصفوفات الحالية لقطة ثابتة لما قبل العملية القادمة — وسجلات
+   *  الدفع معها (ج1: تراجع الدفعات يعيدها مفتوحة). */
   const snapshotOf = (): ReviewSnapshot => ({
     orders: state.orders,
     debts: state.debts,
     movements: state.movements,
+    paymentOccurrences: state.paymentOccurrences,
   });
 
   /** تسديد كامل المتبقي على صندوق (ق4): بعد الصندوق الوحيد فوراً، أو
@@ -347,10 +359,13 @@ export function MoneyReviewScreen() {
 
   /** بطاقة مجموعة الدفعات (§3.2-2 — خلف مفتاح 0.20.0): أكثر من دفعة
    *  فاتت = السؤال المجمّع (2.6 وL14)، والواحدة سؤالها الفردي (2.4).
-   *  «دفعتها كلها» تُغلق الدفعات الماضية (نمط ورقة الثاني نفسها —
-   *  عملية كل دفعة بِتاريخ اليوم عند النموذج)، و«دفعت بعضها» و«دفعت»
-   *  يفتحان «مواعيد الدفع» حيث النموذج المعبّأ (PS-3: لا يُسجَّل شيء
-   *  قبل «حفظ»)، و«لم أدفعها» و«لن أدفعه هذه المرة» بلا افتراض مدفوع. */
+   *  «دفعتها كلها» (أمر 24/12 ج1): الدالة المشتركة نفسها التي تستعملها
+   *  LapsedAskSheet في «مواعيد الدفع» — عملية واحدة لكل دفعة بِتاريخ
+   *  اليوم (form/expense بoccurrence) فلا فعل ثانٍ ولا معرّف مخترع
+   *  (البند 188)، و«تراجع» بعدها يعكس كل شيء؛ و«دفعت بعضها» يفتح
+   *  «مواعيد الدفع» حيث قائمة الدفعات (PS-3)، و«دفعت» الفردي يفتح
+   *  النموذج القائم معبّأً فوق المراجعة (ج1 البند 3)، و«لم أدفعها»
+   *  و«لن أدفعه هذه المرة» بلا افتراض مدفوع. */
   const lateCard = (g: LatePaymentGroup) => {
     const answer = state.reviews.payments[g.id] ?? null;
     const multi = g.occurrences.length > 1;
@@ -386,25 +401,37 @@ export function MoneyReviewScreen() {
         resultLabel={answer ? resultWord[answer] : undefined}
         onChoose={(v) => {
           if (v === 'paidAll') {
-            // 2.6: إغلاق الدفعات الماضية كلها — عملية كل دفعة بِتاريخ
-            // اليوم تسجَّل من نموذج الدفع؛ هنا إغلاقها المرتبط (نمط
-            // ورقة الثاني LapsedAskSheet نفسها).
+            // 2.6 (أمر 24/12 ج1 — إصلاح عطل البند 188): الدالة
+            // المشتركة نفسها التي تستعملها LapsedAskSheet — عملية
+            // واحدة لكل دفعة بِتاريخ اليوم يغلقها الـreducer مع
+            // العملية في المعاملة نفسها (لا markPaid بمعرّف مخترع:
+            // الرصيد ينقص والعمليات تزيد بِعددها)، و«تراجع» بعدها.
+            const snapshot = snapshotOf();
             for (const o of g.occurrences) {
-              dispatch({
-                type: 'paymentOccurrence/markPaid',
-                scheduleId: g.id,
-                dueOn: o.dueOn,
-                movementId: `ح${state.movements.length + 1}`,
-              });
+              payLapsedOccurrence(dispatch, g.id, g.name, o);
             }
             dispatch({ type: 'review/answerPayment', groupId: g.id, value: 'paidAll' });
+            setUndoToast({
+              label: 'سُجّل دفعها كلها.',
+              kind: 'payment',
+              id: g.id,
+              snapshot,
+            });
             return;
           }
-          if (v === 'somePaid' || v === 'paid') {
-            // «دفعت بعضها»/«دفعت»: النموذج المعبّأ في «مواعيد الدفع»
-            // (PS-3) — الرجوع منها يعيد إلى المراجعة في مكانها.
-            dispatch({ type: 'review/answerPayment', groupId: g.id, value: v as 'somePaid' | 'paid' });
+          if (v === 'somePaid') {
+            // «دفعت بعضها»: يفتح «مواعيد الدفع» حيث قائمة الدفعات
+            // والنموذج المعبّأ (PS-3) — والرجوع منها يعيد إلى
+            // المراجعة في مكانها.
+            dispatch({ type: 'review/answerPayment', groupId: g.id, value: 'somePaid' });
             dispatch({ type: 'ui/navigate', screen: 'paymentSchedules', kind: 'forward' });
+            return;
+          }
+          if (v === 'paid') {
+            // ج1 البند 3: النموذج القائم معبّأً فوق المراجعة نفسها —
+            // بعد الحفظ يُغلق ويعود إليها والدفعة تختفي منها، والجواب
+            // يُسجّل مع عملته (لا جواب بلا عملية — PS-3).
+            setPayForm({ group: g, snapshot: snapshotOf() });
             return;
           }
           if (v === 'skipped') {
@@ -534,6 +561,51 @@ export function MoneyReviewScreen() {
           }}
           onDismiss={() => setSettleSheet(null)}
         />
+      ) : null}
+
+      {/* ج1 البند 3 (أمر 24/12) — «دفعت» الفردي: النموذج القائم
+          معبّأً فوق المراجعة نفسها (لا مغادرة) — مصروف لموعد المستخدم
+          وسداد لدين «عليك» ذي تاريخ (نمط payingOcc في «مواعيد الدفع»
+          نفسه)، وبعد الحفظ يُغلق ويعود إلى المراجعة والدفعة تختفي
+          منها؛ إن بقيت مفتوحة (إلغاء أو آجل) فلا جواب ولا Toast. */}
+      {payForm !== null ? (
+        (() => {
+          const g = payForm.group;
+          const isDebtRow = g.id.startsWith('debt:');
+          const occ = g.occurrences[0]!;
+          /* بعد الإغلاق: إن صارت الدفعة مدفوعة سُجّل الجواب مع عملته
+           * وToast «تراجع» بلقطة ما قبل فتح النموذج — وإلا لا شيء
+           * (نمط afterPayDismiss في «مواعيد الدفع» نفسه). */
+          const afterPayDismiss = () => {
+            const stored = state.paymentOccurrences.find(
+              (o) => o.scheduleId === g.id && o.dueOn === occ.dueOn,
+            );
+            if (stored?.state === 'paid') {
+              dispatch({ type: 'review/answerPayment', groupId: g.id, value: 'paid' });
+              setUndoToast({
+                label: `سُجّل الدفع · ${g.name}`,
+                kind: 'payment',
+                id: g.id,
+                snapshot: payForm.snapshot,
+              });
+            }
+            setPayForm(null);
+          };
+          return isDebtRow ? (
+            <CollectPayForm
+              onDismiss={afterPayDismiss}
+              recon={null}
+              initialDirection="pay"
+              scheduleOcc={{ scheduleId: g.id, dueOn: occ.dueOn, amount: occ.amount, name: g.name }}
+            />
+          ) : (
+            <ExpenseForm
+              onDismiss={afterPayDismiss}
+              recon={null}
+              scheduleOcc={{ scheduleId: g.id, dueOn: occ.dueOn, amount: occ.amount, name: g.name }}
+            />
+          );
+        })()
       ) : null}
 
       {/* ق3 — Toast «تراجع» بعد كل جواب يسجل عملية (نمط القرار 34:

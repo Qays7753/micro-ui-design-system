@@ -555,16 +555,24 @@ function AskDecision74Garden() {
 function AskDecision75Garden() {
   const [sent75, setSent75] = useState<string | null>(null);
   const [filledKey, setFilledKey] = useState(0);
+  /* #79/DIAGNOSIS-PHONE (ds-states): the mic's own press honestly raises
+   * the recording cluster and the mic leaves with it — the host remounts
+   * the sample at once (the close loop's pattern) so the state the
+   * specimen exists to measure stays on stage and every button stays
+   * resolvable through the scan. */
+  const [emptyKey, setEmptyKey] = useState(0);
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">الفارغة — التحية في الوسط والاقتراحات فوق المربع</span>
         <div className="lab-sheet-stage">
           <AskPanel
+            key={emptyKey}
             label="المالية · ورشة الياسمين للخياطة · مالك"
             empty
             welcome="كيف أساعدك في ورشة الياسمين اليوم؟"
             suggestions={['والمصروف؟', 'كم صافي الشهر؟', 'أعلى يوم مبيعاً؟', 'قارن بالشهر الماضي', 'كم في الصناديق الآن؟', 'مين عليه دين لي؟']}
             onSuggestion={(s) => setSent75(s)}
+            onRecordingChange={(on) => { if (on) setEmptyKey((k) => k + 1); }}
             onDismiss={() => {}}
           />
         </div>
@@ -574,6 +582,7 @@ function AskDecision75Garden() {
           <AskPanel
             key={filledKey}
             label="المالية · ورشة الياسمين للخياطة · مالك"
+            onRecordingChange={(on) => { if (on) setFilledKey((k) => k + 1); }}
             onDismiss={() => setFilledKey((k) => k + 1)}
             onSend={(v) => setSent75(v)}
           >
@@ -725,7 +734,10 @@ function AskDraftCardGarden() {
             onUndo={() => setSavedCard('pending')}
             onPress={() => { }}
           />
-          {savedCard === 'pending' ? <Button variant="text" onPress={() => setSavedCard('saved')}>احفظها (محاكاة)</Button> : null}
+          {/* #79 (ds-states): the save simulation stays MOUNTED after its
+           * own press (disabled while the receipt shows) — the specimen
+           * measures the button, «تراجع» loops the demo honestly. */}
+          <Button variant="text" onPress={() => setSavedCard('saved')} disabled={savedCard === 'saved'}>احفظها (محاكاة)</Button>
           <AskDraftCard title="تسجيل مصروف" value={7} state="cancelled" onPress={() => { }} />
           <AskDraftCard title="تسجيل مصروف" value={7} state="undone" onPress={() => { }} />
           <AskDraftCard title="تسجيل مصروف" value={7} state="held" onPress={() => { }} />
@@ -842,7 +854,13 @@ function AskPanelOptionsGarden() {
             key={amountKey}
             label="المالية · ورشة الياسمين للخياطة · مالك"
             inputMode={mode}
-            onModeChange={setMode}
+            onModeChange={() => { setAmountKey((k) => k + 1); }}
+            /* #79/DIAGNOSIS-PHONE (ds-states): the specimen measures the
+             * AMOUNT mode — the mic's press honestly raises the recording
+             * cluster (the keyboard leaves with it), so the host remounts
+             * the sample at once (the close loop's pattern) and the state
+             * the specimen exists to show stays on stage and measurable. */
+            onRecordingChange={(on) => { if (on) setAmountKey((k) => k + 1); }}
             onDismiss={() => setAmountKey((k) => k + 1)}
             onSend={(v) => { setAmountSent(v); setMode('amount'); }}
           >
