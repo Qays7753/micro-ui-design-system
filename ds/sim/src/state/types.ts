@@ -25,6 +25,7 @@ import type { DeliveryAction, DeliveryUiState, DriverApplyState, DriverProfileEd
 import type { MarketAvailability, MarketCondition, MarketListing, MarketOption, MarketPayment, MarketPricing, MarketTier } from '../data/marketTypes';
 import type { PricingInput } from '../tools/pricing';
 import type { CollectPayInput, ExpenseInput, OwnerMoneyInput, TransferInput } from './ownerForms';
+import type { PaymentOccurrence } from './paymentSchedule';
 
 /** أدواتي-1 «التكلفة والسعر» (5.7): حساب محفوظ على الجهاز. */
 export interface PricingSavedAccount {
@@ -403,7 +404,7 @@ export interface ReviewSnapshot {
   movements: readonly Movement[];
   /** أمر 24/12 (ج1): تراجع جواب الدفعات يعيد سجلاتها مع الحركات
    *  — تعود الدفعات مفتوحة بعد التراجع (لا سجل مدفوع بلا حركته). */
-  paymentOccurrences: readonly import('./paymentSchedule').PaymentOccurrence[];
+  paymentOccurrences: readonly PaymentOccurrence[];
 }
 
 export interface SimState {
