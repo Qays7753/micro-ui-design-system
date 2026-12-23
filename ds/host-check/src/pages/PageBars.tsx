@@ -63,7 +63,7 @@ export function PageBars() {
         onTrigger={() => setBar(bar === 'idle' ? 'scrolled' : 'idle')}
       >
         <div data-hc-contextbar-wrap>
-          <ContextBar label="اليوم" leading={<BackIcon />} variant="sub" />
+          <ContextBar label="اليوم" leading={<BackIcon />} variant="sub" caption={bar === 'scrolled'} />
         </div>
       </Case>
       <Case id="PageHeader" title="رأس الصفحة">
