@@ -403,9 +403,58 @@ function LapsedAskSheet({ schedule, onDone }: { schedule: PaymentSchedule; onDon
   const state = useSim();
   const dispatch = useSimDispatch();
   const w = lapsedWindow(schedule, state.paymentOccurrences, SIM_TODAY);
+  const [picking, setPicking] = useState(false);
+  const [chosen, setChosen] = useState<Set<string>>(new Set());
   if (!w) {
     onDone();
     return null;
+  }
+  const past = occurrencesOf(schedule, state.paymentOccurrences, SIM_TODAY).filter(
+    (o) => o.state === 'open' && o.dueOn < SIM_TODAY,
+  );
+  if (picking) {
+    return (
+      <Sheet label="اختر ما دفعت" variant="form" onDismiss={() => setPicking(false)}>
+        {past.map((o) => (
+          <button
+            key={o.id}
+            type="button"
+            className={`mds-checkbox${chosen.has(o.id) ? ' mds-checkbox--selected' : ''}`}
+            role="checkbox"
+            aria-checked={chosen.has(o.id)}
+            onClick={() => {
+              const next = new Set(chosen);
+              if (next.has(o.id)) next.delete(o.id);
+              else next.add(o.id);
+              setChosen(next);
+            }}
+          >
+            {`${dateDisplay(o.dueOn) ?? '—'} · ${o.amount / 1000} د`}
+          </button>
+        ))}
+        <ActionBar
+          label="حفظ"
+          onPress={() => {
+            for (const o of past) {
+              if (!chosen.has(o.id)) continue;
+              dispatch({
+                type: 'payment/pay',
+                input: {
+                  scheduleId: schedule.id,
+                  dueOn: o.dueOn,
+                  fund: 'cash',
+                  amount: o.amount,
+                  op: 'expense',
+                  party: schedule.name,
+                },
+                dedupeKey: `${schedule.id}:${o.dueOn}:lapsed-some`,
+              });
+            }
+            onDone();
+          }}
+        />
+      </Sheet>
+    );
   }
   return (
     <Sheet label={schedule.name} variant="form" onDismiss={onDone}>
@@ -429,15 +478,10 @@ function LapsedAskSheet({ schedule, onDone }: { schedule: PaymentSchedule; onDon
       <Button
         variant="secondary"
         onPress={() => {
-          // «دفعت بعضها»: تُفتح أول دفعة مفتوحة في نموذج الدفع
-          // (الباقي يبقى مفتوحًا — لا شيء يُفترض).
-          const past = occurrencesOf(schedule, state.paymentOccurrences, SIM_TODAY).filter(
-            (o) => o.state === 'open' && o.dueOn < SIM_TODAY,
-          );
-          if (past[0]) {
-            dispatch({ type: 'ui/openSheet', id: null });
-            onDone();
-          }
+          // conf92 ج1-3: «دفعت بعضها» تفتح قائمة الدفعات الفائتة
+          // بمربعات اختيار — ما اختير دُفع بعملية بتاريخ اليوم
+          // (payment/pay)، وما لم يُختر يبقى مفتوحًا.
+          setPicking(true);
         }}
       >
         دفعت بعضها

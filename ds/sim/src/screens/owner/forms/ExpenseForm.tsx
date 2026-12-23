@@ -22,6 +22,8 @@ import {
 import { SIM_TODAY } from '../../../data/types';
 import { EXPENSE_CATEGORIES } from '../../../texts';
 import { lastUsedFund } from '../../../data';
+import { occurrencesOf } from '../../../state/paymentSchedule';
+import { dateDisplay } from '../../../format';
 import { useSim, useSimDispatch } from '../../../state/store';
 import { expense } from '../../../state/ownerForms';
 import type { ExpenseCategory } from '../../../data/types';
@@ -64,6 +66,34 @@ export function ExpenseForm({
   const [supplier, setSupplier] = useState(scheduleOcc?.name ?? '');
   const [day, setDay] = useState(SIM_TODAY);
   const [note, setNote] = useState('');
+
+  /* ── conf92 ج1-4 (PS-11): منع التكرار — في نموذج المصروف من
+   *  الأزرار السريعة وحدها (بلا تعبئة دفعة ولا مطابقة): إن
+   *  وُجدت دفعة مفتوحة بالتصنيف نفسه (الإيجار↔إيجار) ضمن
+   *  10 أيام، يظهر خيار غير محدد «هذا هو موعد: {الاسم}
+   *  {التاريخ}». تحديده مع الحفظ يغلق الدفعة (payment/pay)
+   *  — لا إغلاق تلقائي (L11). */
+  const ps11Occ = useMemo(() => {
+    if (recon || scheduleOcc) return null;
+    const in10 = new Date(`${SIM_TODAY}T00:00:00Z`);
+    in10.setUTCDate(in10.getUTCDate() + 10);
+    const horizon = in10.toISOString().slice(0, 10);
+    const past = new Date(`${SIM_TODAY}T00:00:00Z`);
+    past.setUTCDate(past.getUTCDate() - 10);
+    const floor = past.toISOString().slice(0, 10);
+    for (const sched of state.paymentSchedules) {
+      if (sched.stoppedOn !== null) continue;
+      // التصنيف نفسه: rent ↔ «إيجار» فقط في هذه النسخة —
+      // تصنيفات الموعد الأخرى لا مفاتيح R-10 تحملها.
+      if (category !== 'rent' || sched.category !== 'إيجار') continue;
+      const occ = occurrencesOf(sched, state.paymentOccurrences, SIM_TODAY).find(
+        (o) => o.state === 'open' && o.dueOn >= floor && o.dueOn <= horizon,
+      );
+      if (occ) return { sched, occ };
+    }
+    return null;
+  }, [recon, scheduleOcc, category, state.paymentSchedules, state.paymentOccurrences]);
+  const [ps11Checked, setPs11Checked] = useState(false);
 
   const amountFils = fieldToFils(amount);
   const deliveryFils = fieldToFils(deliveryCost);
@@ -166,6 +196,18 @@ export function ExpenseForm({
         <SaveState saveState="draft" />
         {/* §4.1-3 (فحص المنسق البند 2): «حفظ» a.save في شريط الإجراءات —
             مثبّت أسفل الورقة فوق لوحة المفاتيح، لا زر داخل الجسم. */}
+        {ps11Occ ? (
+          <button
+            type="button"
+            data-ds-check="ps11"
+            className={`mds-checkbox${ps11Checked ? ' mds-checkbox--selected' : ''}`}
+            role="checkbox"
+            aria-checked={ps11Checked}
+            onClick={() => setPs11Checked(!ps11Checked)}
+          >
+            {`هذا هو موعد: ${ps11Occ.sched.name} ${dateDisplay(ps11Occ.occ.dueOn) ?? ''}`}
+          </button>
+        ) : null}
         <SaveButton
           label="حفظ"
           bar
@@ -173,6 +215,23 @@ export function ExpenseForm({
           save={() => {
             if (!complete) return;
             dispatch({ type: 'form/expense', input: { ...input, category: category as ExpenseCategory } });
+            // conf92 ج1-4 (PS-11): تحديد «هذا هو موعد …» يغلق
+            // الدفعة المرتبطة بعملية المصروف نفسها (payment/pay
+            // الذري) — لا إغلاق تلقائي دون تحديد (L11).
+            if (ps11Occ && ps11Checked) {
+              dispatch({
+                type: 'payment/pay',
+                input: {
+                  scheduleId: ps11Occ.sched.id,
+                  dueOn: ps11Occ.occ.dueOn,
+                  fund: (input.source ?? 'cash') as never,
+                  amount: ps11Occ.occ.amount,
+                  op: 'expense',
+                  party: ps11Occ.sched.name,
+                },
+                dedupeKey: `${ps11Occ.sched.id}:${ps11Occ.occ.dueOn}:ps11`,
+              });
+            }
             // conf92 ج1-2: الحفظ من «دفعت» يمر بـpayment/pay الذري —
             // العملية وإغلاق الدفعة في معاملة reducer واحدة بمعرّف
             // ينتجه الـreducer، وdedupeKey من معرف الدفعة (L4).
