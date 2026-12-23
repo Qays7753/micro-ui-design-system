@@ -504,7 +504,8 @@ const $e = {
       sm: 28,
       lg: 96
     },
-    "hero-headline-min-height": 192
+    "hero-headline-min-height": 192,
+    "ask-landing-symbol": 64
   },
   motion: {
     duration: {
@@ -18778,7 +18779,7 @@ function pp({
                   "textarea",
                   {
                     ref: z,
-                    className: "mds-ask-panel-field mds-text-field-input mds-type-body",
+                    className: "mds-ask-panel-field mds-type-body",
                     "aria-label": l("ask.askMicro"),
                     placeholder: d ?? l("ask.fieldPlaceholder"),
                     value: Z,
