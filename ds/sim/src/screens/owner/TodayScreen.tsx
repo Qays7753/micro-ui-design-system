@@ -444,6 +444,10 @@ export function TodayScreen() {
                       label={d.party}
                       caption={`${DEBT_KIND_WORDS[d.kind]} · ${debtAgeWord(d.since)}`}
                       amount={moneyText(d.remaining)}
+                      /* القرار 85 §2.3: «لك» — الدائرة الخضراء الممتلئة
+                         والمبلغ أخضر من direction وحدها؛ «متأخر» كلمة
+                         القسم تقولها والورقة تعرض شارتها الكهرمانية. */
+                      direction="in"
                       onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
                     />
                   ))}
@@ -454,6 +458,8 @@ export function TodayScreen() {
                   label={overdueReceivables[0]!.party}
                   caption={`${DEBT_KIND_WORDS[overdueReceivables[0]!.kind]} · ${debtAgeWord(overdueReceivables[0]!.since)}`}
                   amount={moneyText(overdueReceivables[0]!.remaining)}
+                  /* القرار 85 §2.3: «لك» — الدائرة الخضراء والمبلغ أخضر. */
+                  direction="in"
                   onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${overdueReceivables[0]!.id}` })}
                 />
               </Surface>
