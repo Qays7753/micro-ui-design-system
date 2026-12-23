@@ -153,6 +153,8 @@ function DebtCardGarden() {
         />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['debt.againstYou'].text}</span>
+        {/* القرار 85 §2.3: جهة الدين هي المعنى — الدائرة بجوار المبلغ
+            (ممتلئة خضراء لك، مفرّغة بترولية عليك) والمبلغ بلونها. */}
         <DebtCard label="مؤسسة الخطيب للأقمشة" value="1,280" debt="you-owe" />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['debt.overdue'].text}</span>

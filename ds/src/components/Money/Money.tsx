@@ -33,6 +33,7 @@ export function Money({
   value,
   flow,
   debt,
+  srDebt,
   direction = 'none',
   muted = false,
   unknown = false,
@@ -71,6 +72,10 @@ export function Money({
     effectiveDirection !== 'none' ? effectiveDirection : undefined;
 
   const result = formatMoney(value, { direction: dirForFormat, debt, hidden, texts: getMoneyTexts() });
+  // §6 (القرار 85): the reader may carry the debt word the visual omits.
+  const srAria = srDebt
+    ? formatMoney(value, { debt: srDebt, hidden, texts: getMoneyTexts() }).aria
+    : result.aria;
   // §2.2: a KNOWN zero renders ordinary in every case («صفر معروف عادي،
   // في كل مكان») — the direction classes never paint a zero.
   const zero = !result.missing && !result.hidden && result.sign === '' && result.int === '0';
@@ -163,7 +168,7 @@ export function Money({
         </span>
         {swap.n !== null ? <span className="mds-value-swap-flash" key={`f${swap.n}`} /> : null}
       </span>
-      <span className="mds-visually-hidden">{hidden || !unknown ? result.aria : t('l.unknown_balance')}</span>
+      <span className="mds-visually-hidden">{hidden || !unknown ? srAria : t('l.unknown_balance')}</span>
     </span>
   );
 }

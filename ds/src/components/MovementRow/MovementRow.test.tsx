@@ -104,9 +104,16 @@ describe('MovementRow (BATCH2-SPECS §2.1)', () => {
   });
 
   it('§8 fix 2: the long name clamps to two lines and the amount keeps its column', () => {
+    const { container } = render(
+      <MovementRow label="توريد مواد ومعدات للمطبخ الرئيسي بفرع عبدون" caption="درج الكاش" value="1,472.000" direction="out" />,
+    );
+    // the title rides the SHARED two-line clamp (one owner in base.css,
+    // ds-dup) and the text column shrinks so the end column stays inline.
+    expect(container.querySelector('.mds-object-row-title')?.classList.contains('mds-clamp-2')).toBe(true);
     const css = readFileSync(join(__dirname, 'MovementRow.css'), 'utf8');
     expect(css).toMatch(/--money-text \.mds-object-row-text\s*\{[^}]*flex-shrink: 1/s);
-    expect(css).toMatch(/--money-text \.mds-object-row-title\s*\{[^}]*line-clamp: 2/s);
+    const baseCss = readFileSync(join(__dirname, '../../base.css'), 'utf8');
+    expect(baseCss).toMatch(/\.mds-clamp-2\s*\{[^}]*line-clamp: 2/s);
   });
 
   it('the screen-reader label leads with the amount in words — «خرج 35 دينار» once (القرار 85 §6/ف19)', () => {

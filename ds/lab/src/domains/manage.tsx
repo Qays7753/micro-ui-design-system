@@ -169,6 +169,15 @@ function BalanceRowGarden() {
           <BalanceRow label="سلمى الحوراني" caption="متبقٍ على طلب" amount={15} ageDays={5} />
         </Surface>
       </div>
+      {/* القرار 85 §2.3: صفوف الديون بالمعنى — دائرة ممتلئة خضراء «لك»
+          ومفرّغة بترولية «عليك»، والمبلغ بلون دائرته، والقارئ يسمع
+          كلمة الدين («لك 15 ديناراً»). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">لك / عليك بالدائرتين (القرار 85)</span>
+        <Surface>
+          <BalanceRow label="فستان سهرة" caption="متبقٍ على طلب" amount="45.000" direction="in" ageDays={7} />
+          <BalanceRow label="مورد الأقمشة" caption="يستحق 30/11/2026" amount="1,472.000" direction="out" ageDays={2} />
+        </Surface>
+      </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('lab.variant.sentence')}</span>
         <Surface>
           <BalanceRow label="سلمى الحوراني" amount={15} ageDays={5} layout="sentence" />

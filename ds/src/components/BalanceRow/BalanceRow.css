@@ -30,6 +30,29 @@
   );
 }
 
+/* القرار 85 §2.3/§3: the meaning's circle leads — same 3-track grid
+   as the A7 mark, its divider lead the circle 28 (the row-divider-inset
+   token's 28 value). */
+.mds-balance-row--with-circle {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  --mds-row-divider-lead: calc(
+    var(--mds-layout-row-divider-inset-28) + var(--mds-layout-row-gap)
+  );
+}
+
+.mds-balance-row-circle {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.mds-balance-row--in .mds-balance-row-circle {
+  color: var(--mds-role-money-in);
+}
+
+.mds-balance-row--out .mds-balance-row-circle {
+  color: var(--mds-role-money-out);
+}
+
 .mds-balance-row--pressed {
   background-color: var(--mds-color-surface-pressed);
 }

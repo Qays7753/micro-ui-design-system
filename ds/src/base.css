@@ -78,6 +78,20 @@ button,
   min-width: 0;
 }
 
+.mds-clamp-2 {
+  /* §8 fix 2 (القرار 85 / MICRO-MONEY-3.0): the money rows' long name
+     breaks to TWO lines and the amount keeps its column — the one owner
+     of the clamp pair both engines honor (the OrderRow/ListingCard
+     precedent: -webkit-line-clamp AND line-clamp together). */
+  white-space: normal;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
 .mds-number-lg {
   font-family: var(--mds-type-number-lg-font);
   font-size: var(--mds-type-number-lg-size);

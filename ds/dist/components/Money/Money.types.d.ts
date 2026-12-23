@@ -40,6 +40,11 @@ export interface MoneyProps extends HTMLAttributes<HTMLSpanElement> {
     flow?: MoneyFlow;
     /** Debt form: forYou → «لك …», againstYou → «عليك …» (BRIEF 8). */
     debt?: DebtSide;
+    /** §6 (القرار 85): the READER'S debt word alone — «لك 45 ديناراً» —
+     *  while the visual stays the bare direction-colored number (the لك
+     *  and عليك ROWS show no debt word; their section's title carries the
+     *  meaning, yet the reader must hear it). */
+    srDebt?: DebtSide;
     /** 79(ز) / ف2 (MICRO-POLISH-R2-1.0): the shape is ONE — every amount
     *  carries three decimal places and the western thousands separator
     *  ALWAYS («9.000 د», «1,472.000 د»). The old `mode` prop
