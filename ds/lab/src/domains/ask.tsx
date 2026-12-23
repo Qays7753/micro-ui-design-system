@@ -10,9 +10,9 @@
  */
 import { useEffect, useState } from 'react';
 import {
-  AskAnswer, AskAboutThis, AskButton, AskComputedResult, AskContextChip, AskLimit, AskNavResult,
-  AskPanel, AskUserMessage, Button, ContextBar, CopyIcon, Metric, Money, MovementRow,
-  NotificationsButton, ObjectCard, ProjectSwitcher, Surface, VoiceInput, ar, t,
+  AskAnswer, AskAboutThis, AskButton, AskComputedResult, AskContextChip, AskDraftCard, AskLimit, AskNavResult,
+  AskPanel, AskReplies, AskUserMessage, Button, CalendarIcon, ContextBar, CopyIcon, FundBankIcon, Metric, Money, MovementRow,
+  NotificationsButton, ObjectCard, OpExpenseIcon, OrderIcon, ProjectSwitcher, Surface, VoiceInput, ar, t,
 } from '@micro/ds';
 import type { DomainSection } from './index';
 
@@ -653,6 +653,164 @@ function VoiceInputGarden() {
   );
 }
 
+/* AskDraftCardGarden — بطاقة تأكيد الفعل (§5 كله، القرار 84): معرض
+ * الحالات الإحدى عشرة بحقيقتها — الناقص يفتح أول ناقص (زر يختار
+ * الصندوق محاكاةً)، وغير المؤكد لا يمنع، والتعديل يبدّل القيمة
+ * حقل مبلغ، والإيصالات الخمسة، وعدة أفعال بحفظ جزئي، والفعل الذي لا
+ * تراجع عنه شكلاً (القرار 6: ConfirmSheet قبل النداء). أمثلة القرار 83:
+ * «فستان سهرة» و«طباعة ملصقات» لا أسماء الأشخاص. */
+function AskDraftCardGarden() {
+  const rows = [
+    { label: 'البند', value: 'طباعة ملصقات' },
+    { label: 'الصندوق', value: 'درج الكاش' },
+    { label: 'التاريخ', value: '23/12/2026' },
+  ];
+  const [fund, setFund] = useState('درج الكاش');
+  const [draftValue, setDraftValue] = useState('7');
+  const [savedCard, setSavedCard] = useState<'pending' | 'saved'>('pending');
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">تنتظر — كاملة الصفوف</span>
+        <AskDraftCard
+          title="تسجيل مصروف"
+          icon={<OpExpenseIcon size={20} />}
+          value={7}
+          rows={rows}
+          onPress={() => { }}
+          onEdit={() => { }}
+          onCancel={() => { }}
+        />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">ناقص وغير مؤكد (§5.2) — «أكمل الناقص» يفتح أول ناقص</span>
+        <AskDraftCard
+          title="تسجيل مصروف"
+          icon={<OpExpenseIcon size={20} />}
+          value={7}
+          rows={[
+            { label: 'البند', value: 'طباعة ملصقات' },
+            { label: 'الصندوق', state: 'missing', onPress: () => setFund(fund === 'درج الكاش' ? 'الحساب' : 'درج الكاش') },
+            { label: 'التاريخ', value: '22/12/2026', state: 'uncertain' },
+          ]}
+          onPress={() => { }}
+        />
+        <span className="lab-label">الصندوق المختار: {fund}</span>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">قيد التعديل (§5.3) — القيمة حقل مبلغ</span>
+        <AskDraftCard
+          title="تسجيل مصروف"
+          icon={<OpExpenseIcon size={20} />}
+          value={Number(draftValue || 0)}
+          rows={rows}
+          state="editing"
+          onChange={setDraftValue}
+          onPress={() => { }}
+          onCancel={() => { }}
+        />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">قيد الحفظ · فشلت · نتيجة غير معروفة · بلا اتصال</span>
+        <div className="lab-voice-host">
+          <AskDraftCard title="تسجيل مصروف" value={7} rows={rows} state="sending" onPress={() => { }} />
+          <AskDraftCard title="تسجيل مصروف" value={7} rows={rows} state="failed" onPress={() => { }} onEdit={() => { }} onCancel={() => { }} />
+          <AskDraftCard title="تسجيل مصروف" value={7} rows={rows} state="unknown" onPress={() => { }} />
+          <AskDraftCard title="تسجيل مصروف" value={7} rows={rows} state="offline" onPress={() => { }} onEdit={() => { }} onCancel={() => { }} />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">الإيصالات الخمسة (§5.4) — «تراجع» يرجع البطاقة</span>
+        <div className="lab-voice-host">
+          <AskDraftCard
+            title="تسجيل مصروف"
+            value={7}
+            state={savedCard}
+            note="درج الكاش"
+            onUndo={() => setSavedCard('pending')}
+            onPress={() => { }}
+          />
+          {savedCard === 'pending' ? <Button variant="text" onPress={() => setSavedCard('saved')}>احفظها (محاكاة)</Button> : null}
+          <AskDraftCard title="تسجيل مصروف" value={7} state="cancelled" onPress={() => { }} />
+          <AskDraftCard title="تسجيل مصروف" value={7} state="undone" onPress={() => { }} />
+          <AskDraftCard title="تسجيل مصروف" value={7} state="held" onPress={() => { }} />
+          <AskDraftCard title="تسجيل مصروف" value={7} state="expired" onPress={() => { }} />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">عدة أفعال (§5.6) — حفظ جزئي و«تأكيد الكل» يقول العدد</span>
+        <div className="lab-voice-host">
+          <AskDraftCard
+            title="3 أشياء للتأكيد"
+            items={[
+              { icon: <OpExpenseIcon size={20} />, label: 'مصروف طباعة ملصقات', caption: 'درج الكاش · اليوم', value: <Money value={45} /> },
+              { icon: <OrderIcon size={20} />, label: 'فستان سهرة', caption: 'طلب 1175 · 28/12', value: <Money value={60} /> },
+              { icon: <FundBankIcon size={20} />, label: 'تحصيل دفعة', caption: 'الحساب · اليوم', value: <Money value={25} /> },
+            ]}
+            onPress={() => { }}
+          />
+          <AskDraftCard
+            title="حُفظ 2 من 3"
+            items={[
+              { icon: <OpExpenseIcon size={20} />, label: 'مصروف طباعة ملصقات', caption: 'درج الكاش · اليوم', value: <Money value={45} />, state: 'saved' },
+              { icon: <OrderIcon size={20} />, label: 'فستان سهرة', caption: 'طلب 1175 · 28/12', value: <Money value={60} />, state: 'failed' },
+              { icon: <FundBankIcon size={20} />, label: 'تحصيل دفعة', caption: 'الحساب · اليوم', value: <Money value={25} />, state: 'saved' },
+            ]}
+            onPress={() => { }}
+          />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">فعل لا تراجع عنه (§5.5، القرار 6) — شكلاً: ConfirmSheet قبل النداء</span>
+        <AskDraftCard
+          title="إلغاء طلب"
+          icon={<CalendarIcon size={20} />}
+          value="فستان سهرة — قماش ساتان"
+          irreversible
+          actionLabel="ألغِ الطلب"
+          rows={[
+            { label: 'الموعد', value: '28/12/2026' },
+            { label: 'دفعت لك', value: <Money value={20} /> },
+            { label: 'سترجع لها', value: <Money value={20} /> },
+          ]}
+          onPress={() => { }}
+          onCancel={() => { }}
+        />
+      </div>
+    </div>
+  );
+}
+
+/* AskRepliesGarden — أزرار الجواب (§4.1، القرار 84): الشكلان
+ * (القصير المتجاور والطويل قائمة) وحالة الاختيار بحقيقتها — الضغط
+ * يبدّل العينة إلى مجموعة محايدة ليعود قياس «تنتظر». أمثلة القرار 83:
+ * «فستان سهرة» لا أسماء الأشخاص. */
+function AskRepliesGarden() {
+  const [spentShort, setSpentShort] = useState(0);
+  const [spentLong, setSpentLong] = useState(0);
+  const [chosen, setChosen] = useState<string | null>(null);
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">قصير: كلها بلا وصف ولا تزيد على 16 حرفاً</span>
+        <AskReplies key={spentShort} options={['درج الكاش', 'الحساب', 'المخزنة']} onPress={setChosen} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">طويل: وصف لخيار واحد يكفي لتحويل المجموعة كلها</span>
+        <AskReplies
+          key={spentLong}
+          options={[
+            { label: 'فستان سهرة', caption: 'طلب 1175 · بقي 40.000 د' },
+            { label: 'تفصيل بنطال', caption: 'طلب 1168 · بقي 5.000 د' },
+            { label: 'دفعة عامة، بلا طلب', caption: 'تقضي من كل ما عليك' },
+          ]}
+          onPress={setChosen}
+        />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">لحظة الاختيار — المختار يعلّم والبقية تختفي</span>
+        <div className="lab-voice-host">
+          <AskReplies options={['غداً', 'الخميس 31/12', 'تاريخ آخر']} onPress={setChosen} />
+          <Button variant="text" onPress={() => { setSpentShort((k) => k + 1); setSpentLong((k) => k + 1); }}>
+            أعد مجموعة محايدة
+          </Button>
+          {chosen ? <span className="lab-label">اختير: {chosen}</span> : null}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /* AskPanelOptionsGarden — خيارات 0.20.0 (القراران 84 و86) وكلها
  * مطفأة: وضع المبلغ في مربع الكتابة نفسه (4.2) مع لوحة الأرقام وزر
  * keyboard، والنص الإرشادي من المضيف (3.3)، وطريق الضغطة الطويلة:
@@ -741,6 +899,8 @@ function AskPanelOptionsGarden() {
 export const askSections: DomainSection[] = [
   { id: 'voice-input', name: t('lab.h.voiceInput'), content: <VoiceInputGarden /> },
   { id: 'ask-panel-options', name: 'خيارات 0.20.0 — المبلغ والصوت والنص الإرشادي', content: <AskPanelOptionsGarden /> },
+  { id: 'ask-draft-card', name: t('lab.h.askDraftCard'), content: <AskDraftCardGarden /> },
+  { id: 'ask-replies', name: t('lab.h.askReplies'), content: <AskRepliesGarden /> },
   { id: 'ask-context-chip', name: t('lab.h.askContextChip'), content: <AskContextChipGarden /> },
   { id: 'ask-user-message', name: t('lab.h.askUserMessage'), content: <AskUserMessageGarden /> },
   { id: 'ask-answer', name: t('lab.h.askAnswer'), content: <AskAnswerGarden /> },
