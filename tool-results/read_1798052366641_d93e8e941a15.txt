@@ -1,0 +1,738 @@
+     1→#!/usr/bin/env python3
+     2→# -*- coding: utf-8 -*-
+     3→"""host-check — التطبيق الفارغ مقابل المحاكاة (أمر المنسق، الجزء 1).
+     4→
+     5→الأداة الواحدة التي تبني تطبيق ds/host-check من الحزمة المنتجة بـnpm pack
+     6→(المدخلان العلنيان @micro/ds و@micro/ds/styles.css فقط)، وتبني المحاكاة،
+     7→ثم تفتحهما على chromium بعرض 360 وخط 100% وتقارن:
+     8→
+     9→  1. الظهور: كل مكوّن يظهر بلا خطأ كونسول أو صفحة، ولمسة CDP على أول
+    10→     عنصر تفاعلي في كل صفحة تُغيّر شكل الضغط (23.2)، وTab يصل الحالات.
+    11→  2. الشكل: المقاسات والألوان والخط المحسوبة لكل عيّنة في التطبيق الفارغ،
+    12→     وللمكوّنات نفسها في المحاكاة (الخصائص مستقلة المحتوى).
+    13→  3. الحركة: موضع العنصر وشفافيته وحدوده إطاراً بإطار عند الدخول والخروج:
+    14→     حلقة rAF تُسلَّح قبل اللمسة فتمسك الحركة من إطارها الأول — أزرار
+    15→     التشغيل hc-trigger-* في التطبيق الفارغ، ووصفات المحاكاة (الورقة من
+    16→     الدرج السريع، اللوحة الجانبية من زر القائمة، التوست من الإعدادات،
+    17→     حدّ شريط السياق من تمرير اليوم).
+    18→  4. مسح CSS: كل قاعدة .mds-* في محاكاة CSS — مرشّحو نقل الحركة
+    19→     (الجزء 2) والحواجز الساكنة.
+    20→
+    21→النتيجة: logs/host-check/report.json + قسم مولّد في
+    22→docs/design-system/HOST-CHECK.md بين علامتين GENERATED-BEGIN/END.
+    23→المكوّنات التي لا تستعملها المحاكاة: تُفحص ظهوراً وتفاعلاً فقط.
+    24→
+    25→الاستعمال من جذر المستودع:
+    26→    uv run python tools/host-check.py                # كل شيء
+    27→    uv run python tools/host-check.py --pages controls,money
+    28→    uv run python tools/host-check.py --shard 0/2    # شريحة (توازٍ)
+    29→
+    30→عيّنة الإثبات (الورقة قبل إصلاحها): شغّل الأداة قبل نقل الحركة واحفظ
+    31→الناتج:  uv run python tools/host-check.py --out logs/host-check-prefix
+    32→"""
+    33→import argparse
+    34→import http.server
+    35→import json
+    36→import re
+    37→import subprocess
+    38→import sys
+    39→import threading
+    40→import time
+    41→import urllib.request
+    42→from pathlib import Path
+    43→
+    44→ROOT = Path(__file__).resolve().parent.parent
+    45→sys.path.insert(0, str(ROOT / "tools" / "ds-gates"))
+    46→
+    47→from playwright.sync_api import sync_playwright  # noqa: E402
+    48→from browser_support import chromium_launch_options  # noqa: E402
+    49→
+    50→DS = ROOT / "ds"
+    51→HOST = DS / "host-check"
+    52→SIM = DS / "sim"
+    53→HOST_PORT = 5193
+    54→SIM_PORT = 5194
+    55→VIEWPORT = {"width": 360, "height": 740}
+    56→
+    57→STYLE_PROPS = (
+    58→    "font-family", "font-size", "font-weight", "line-height", "color",
+    59→    "background-color", "border-top-color", "border-bottom-color",
+    60→    "border-bottom-width", "border-radius", "padding-top", "padding-bottom",
+    61→    "gap", "letter-spacing", "text-transform", "opacity",
+    62→)
+    63→
+    64→# ── وصفات المحاكاة: خطوات UI تصل بالمكوّن ثم عنصر القياس ─────────────────
+    65→SIM_RECIPES = {
+    66→    "sheet": {
+    67→        "desc": "الدرج السريع في «اليوم» ← «بيع»: ورقة نموذج البيع",
+    68→        "selector": ".mds-sheet-panel",
+    69→        "steps": [("text", "بيع")],
+    70→        "capture_ms": 700,
+    71→        "close": "escape",
+    72→        "exit_capture_ms": 500,
+    73→    },
+    74→    "sidepanel": {
+    75→        "desc": "زر «القائمة» في شريط اليوم: لوحة الحساب الجانبية",
+    76→        "selector": ".mds-side-panel",
+    77→        "steps": [("label", "القائمة")],
+    78→        "capture_ms": 500,
+    79→        "close": "escape",
+    80→        "exit_capture_ms": 400,
+    81→    },
+    82→    "toast": {
+    83→        "desc": "القائمة ← إعدادات التطبيق ← سطر «الإشعارات»: توست",
+    84→        "selector": ".mds-toast",
+    85→        "steps": [
+    86→            ("label", "القائمة"),
+    87→            ("text", "إعدادات التطبيق"),
+    88→            ("row", "الحالة من إعدادات الهاتف"),
+    89→        ],
+    90→        "capture_ms": 450,
+    91→        "close": "none",
+    92→        "exit_capture_ms": 0,
+    93→    },
+    94→}
+    95→
+    96→# عناصر تُقاس ساكنةً على شاشة اليوم (owner) — خصائص مستقلة المحتوى
+    97→SIM_STATICS = {
+    98→    "ContextBar": ".mds-context-bar",
+    99→    "NotificationsButton": ".mds-notifications-button",
+   100→    "AskButton": ".mds-ask-button",
+   101→    "TabBar": ".mds-tab-bar",
+   102→    "Money": ".mds-money",
+   103→    "Button": ".mds-button",
+   104→    "IconButton": ".mds-icon-button",
+   105→}
+   106→
+   107→# حركات التطبيق الفارغ: الحالة وزرها والعنصر المقيس وصفحة اللوحة
+   108→HOST_MOTION = {
+   109→    "Sheet": ("overlays", ".mds-sheet-panel"),
+   110→    "ConfirmSheet": ("overlays", ".mds-sheet-panel"),
+   111→    "ObjectSheet": ("overlays", ".mds-sheet-panel"),
+   112→    "SidePanel": ("overlays", ".mds-side-panel"),
+   113→    "NotificationCenter": ("overlays", ".mds-sheet-panel"),
+   114→    "ReportSheet": ("overlays", ".mds-sheet-panel"),
+   115→    "AskPanel": ("overlays", ".mds-ask-panel"),
+   116→    "Toast": ("feedback", ".mds-toast"),
+   117→    "StatusTrack": ("feedback", ".mds-status-track"),
+   118→    "SaveState": ("feedback", ".mds-save-state"),
+   119→    "ObjectRowLanded": ("rows", "[data-hc-case='ObjectRowLanded'] [data-hc-root] > *"),
+   120→    "Money": ("money", ".mds-money-visual"),
+   121→    "NotificationsButton": ("bars", ".mds-notifications-dot"),
+   122→    "ContextBar": ("bars", ".mds-context-bar"),
+   123→}
+   124→SHEET_LIKE = ("Sheet", "ConfirmSheet", "ObjectSheet", "NotificationCenter", "ReportSheet", "AskPanel", "SidePanel")
+   125→
+   126→
+   127→def log(msg):
+   128→    print(f"[host-check] {msg}", flush=True)
+   129→
+   130→
+   131→def sh(cmd, cwd):
+   132→    result = subprocess.run(cmd, cwd=str(cwd), capture_output=True, text=True)
+   133→    if result.returncode != 0:
+   134→        raise RuntimeError(f"{cmd} فشل في {cwd}:\n{result.stdout[-600:]}\n{result.stderr[-600:]}")
+   135→    return result.stdout
+   136→
+   137→
+   138→def newer_than_any(folder: Path, marker: Path, patterns) -> bool:
+   139→    if not marker.is_file():
+   140→        return True
+   141→    mtime = marker.stat().st_mtime
+   142→    for pattern in patterns:
+   143→        for f in folder.rglob(pattern):
+   144→            if f.is_file() and f.stat().st_mtime > mtime:
+   145→                return True
+   146→    return False
+   147→
+   148→
+   149→def ensure_host_build():
+   150→    """ابنِ المكتبة ثم احزمها ثم ركّبها — دائماً بلا تخمين: mtime الحزمة
+   151→    لا يثبت أن مضمونها من آخر بناء، والقفل يخبّئ النسخة القديمة عند ثبات
+   152→    الإصدار، فالسبيل الوحيد الصادق هو بناء-حزم-تركيب-بناء في كل تشغيل
+   153→    (نحو 12 ثانية) — أو --skip-build حين يعلم المشغّل أنها محدّثة."""
+   154→    log("بناء ds ثم npm pack…")
+   155→    sh(["npm", "run", "build"], DS)
+   156→    sh(["npm", "pack", "--pack-destination", "."], DS)
+   157→    log("npm install في host-check (بعد إزالة الحزمة والقفل)…")
+   158→    sh(["rm", "-rf", "node_modules/@micro", "package-lock.json"], HOST)
+   159→    sh(["npm", "install"], HOST)
+   160→    log("بناء host-check…")
+   161→    sh(["npm", "run", "build"], HOST)
+   162→
+   163→
+   164→def ensure_sim_build():
+   165→    dist = SIM / "dist" / "index.html"
+   166→    stale = newer_than_any(DS / "src", dist, ("*.ts", "*.tsx", "*.css")) or \
+   167→        newer_than_any(SIM / "src", dist, ("*.ts", "*.tsx", "*.css"))
+   168→    if stale:
+   169→        log("بناء المحاكاة (المصدر أحدث من dist)…")
+   170→        sh(["npm", "run", "build"], SIM)
+   171→
+   172→
+   173→class StaticServer:
+   174→    """خادم ملفات بدليل جذر — مع بادئة مسار تُحذف قبل الترجمة."""
+   175→
+   176→    def __init__(self, root: Path, port: int, prefix: str = ""):
+   177→        self.root = root.resolve()
+   178→        server = self
+   179→
+   180→        class Real(http.server.SimpleHTTPRequestHandler):
+   181→            def __init__(self, *a, **kw):
+   182→                super().__init__(*a, directory=str(server.root), **kw)
+   183→
+   184→            def log_message(self, fmt, *a):
+   185→                pass
+   186→
+   187→            def translate_path(self, path):
+   188→                if server.prefix and path.startswith(server.prefix):
+   189→                    path = path[len(server.prefix):] or "/"
+   190→                return super().translate_path(path)
+   191→
+   192→        self.prefix = prefix
+   193→        self.httpd = http.server.ThreadingHTTPServer(("127.0.0.1", port), Real)
+   194→        self.port = port
+   195→        threading.Thread(target=self.httpd.serve_forever, daemon=True).start()
+   196→
+   197→    def stop(self):
+   198→        self.httpd.shutdown()
+   199→
+   200→
+   201→def wait_url(url, tries=80):
+   202→    for _ in range(tries):
+   203→        try:
+   204→            urllib.request.urlopen(url, timeout=2)
+   205→            return True
+   206→        except Exception:
+   207→            time.sleep(0.5)
+   208→    return False
+   209→
+   210→
+   211→# ── تسليح الحركة قبل اللمسة: القياس من الإطار الأول ─────────────────────
+   212→ARM_JS = """
+   213→(arg) => {
+   214→  const { selector, ms } = arg;
+   215→  window.__hcCap = new Promise((resolve) => {
+   216→    const probe = (node) => {
+   217→      const out = { selector, found: true, frames: [] };
+   218→      const t0 = performance.now();
+   219→      const read = () => {
+   220→        if (!node.isConnected) { resolve(out); return; }
+   221→        const cs = getComputedStyle(node);
+   222→        out.frames.push([
+   223→          Math.round(performance.now() - t0),
+   224→          cs.transform, cs.opacity, cs.borderBottomColor, cs.borderBottomWidth,
+   225→          Math.round(node.getBoundingClientRect().top * 10) / 10,
+   226→        ]);
+   227→        if (performance.now() - t0 < ms) requestAnimationFrame(read);
+   228→        else resolve(out);
+   229→      };
+   230→      requestAnimationFrame(read);
+   231→    };
+   232→    const seek = () => {
+   233→      const node = document.querySelector(selector);
+   234→      if (node) probe(node);
+   235→      else if (performance.now() - seekT0 < ms + 800) requestAnimationFrame(seek);
+   236→      else resolve({ selector, found: false, frames: [] });
+   237→    };
+   238→    const seekT0 = performance.now();
+   239→    requestAnimationFrame(seek);
+   240→  });
+   241→}
+   242→"""
+   243→
+   244→READ_CAP_JS = "() => window.__hcCap"
+   245→
+   246→
+   247→def series_summary(capture):
+   248→    """ملخّص السلسلة: الاستقرار = آخر إطار يختلف عن سابقه (تغيّر متتالٍ)."""
+   249→    frames = capture.get("frames", []) if capture else []
+   250→    if not frames:
+   251→        return {"found": bool(capture and capture.get("found")), "moving": False, "frames": 0}
+   252→    # العنصر أُزيل (أسلوب فارغ) — القص عند أول إزالة
+   253→    end = len(frames)
+   254→    for i, f in enumerate(frames):
+   255→        if f[1] == "" and f[2] == "":
+   256→            end = i
+   257→            break
+   258→    live = frames[:end]
+   259→    if len(live) < 3:
+   260→        return {"found": True, "frames": len(frames), "moving": False}
+   261→    settle = 0
+   262→    for i in range(1, len(live)):
+   263→        if live[i][1:] != live[i - 1][1:]:
+   264→            settle = i
+   265→    moving = settle >= 2
+   266→    return {
+   267→        "found": True,
+   268→        "frames": len(frames),
+   269→        "moving": moving,
+   270→        "settle_ms": live[settle][0] if moving else 0,
+   271→        "first": live[0][1:],
+   272→        "last": live[-1][1:],
+   273→    }
+   274→
+   275→
+   276→def compare_series(host_sum, sim_sum):
+   277→    if not sim_sum or not sim_sum.get("found"):
+   278→        return "المحاكاة: العنصر غير موجود"
+   279→    if sim_sum.get("moving") and not host_sum.get("moving"):
+   280→        return f"مختلف: الحزمة بلا حركة ({sim_sum.get('settle_ms', 0)}ms في المحاكاة)"
+   281→    if not sim_sum.get("moving") and host_sum.get("moving"):
+   282→        return "مختلف: حركة في الحزمة لا المحاكاة"
+   283→    if sim_sum.get("moving") and host_sum.get("moving"):
+   284→        dh = host_sum.get("settle_ms", 0)
+   285→        ds_ = sim_sum.get("settle_ms", 0)
+   286→        if abs(dh - ds_) > 60:
+   287→            return f"مدد مختلفة: الحزمة {dh}ms والمحاكاة {ds_}ms"
+   288→        return "مطابق"
+   289→    return "مطابق (ساكنان)"
+   290→
+   291→
+   292→def open_host_page(page, base, page_id, errors):
+   293→    page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+   294→    page.on("pageerror", lambda e: errors.append(str(e)))
+   295→    page.goto(f"{base}/?page={page_id}", wait_until="networkidle")
+   296→    page.wait_for_timeout(350)
+   297→    page.evaluate("document.fonts.ready.then(() => true)")
+   298→
+   299→
+   300→HOST_STATIC_JS = (
+   301→    """() => Array.from(document.querySelectorAll('[data-hc-case]')).map((c) => {
+   302→    const root = c.querySelector('[data-hc-root]');
+   303→    const comp = root ? root.firstElementChild : null;
+   304→    const snap = (el) => {
+   305→      if (!el) return null;
+   306→      const cs = getComputedStyle(el);
+   307→      const r = el.getBoundingClientRect();
+   308→      const o = { w: Math.round(r.width * 10) / 10, h: Math.round(r.height * 10) / 10 };
+   309→      for (const p of """
+   310→    + json.dumps(list(STYLE_PROPS))
+   311→    + """) o[p] = cs.getPropertyValue(p);
+   312→      return o;
+   313→    };
+   314→    const kids = comp ? Array.from(comp.querySelectorAll('*')).slice(0, 3).map(snap) : [];
+   315→    return {
+   316→      id: c.getAttribute('data-hc-case'),
+   317→      title: c.getAttribute('data-hc-title'),
+   318→      hasTrigger: !!c.querySelector('button[id^="hc-trigger-"]'),
+   319→      root: snap(comp),
+   320→      kids,
+   321→      text: comp ? (comp.textContent || '').trim().slice(0, 40) : null,
+   322→    };
+   323→  })"""
+   324→)
+   325→
+   326→
+   327→def host_static_pass(page):
+   328→    return page.evaluate(HOST_STATIC_JS)
+   329→
+   330→
+   331→def host_keyboard_pass(page):
+   332→    return page.evaluate(
+   333→        """() => {
+   334→        const focusables = Array.from(document.querySelectorAll(
+   335→          'button, [role="button"], input, textarea, [tabindex]:not([tabindex="-1"])'
+   336→        )).filter(el => !el.closest('[data-hc-controls]') && !el.closest('[data-hc-nav]'));
+   337→        const byCase = Array.from(document.querySelectorAll('[data-hc-case]')).map((c) => ({
+   338→          id: c.getAttribute('data-hc-case'),
+   339→          focusables: focusables.filter(el => c.contains(el)).length,
+   340→        }));
+   341→        return { byCase, totalFocusables: focusables.length };
+   342→      }"""
+   343→    )
+   344→
+   345→
+   346→def host_touch_pass(page, case_id):
+   347→    """لمسة CDP على أول عنصر تفاعلي داخل الحالة + ضغط بالفأرة محتجز:
+   348→    الضغط المرئي (23.2) يُقاس عبر :active بضغطة فأرة محتجزة — لمسة CDP
+   349→    في chromium الرأسي لا تُفعّل :active ولا pointerdown الاصطناعي
+   350→    use-press، والقناتان (:active وdata-pressed) ترسمان النمط نفسه
+   351→    (Button.css §23.2)؛ اللمسة نفسها تتحقق من الاستجابة بلا خطأ."""
+   352→    target = page.evaluate(
+   353→        """(id) => {
+   354→        const c = document.querySelector(`[data-hc-case="${id}"] [data-hc-root]`);
+   355→        if (!c) return null;
+   356→        const el = c.querySelector('button, [role="button"], input, [tabindex]:not([tabindex="-1"])') || c.firstElementChild;
+   357→        if (!el) return null;
+   358→        el.scrollIntoView({ block: 'center' });
+   359→        const r = el.getBoundingClientRect();
+   360→        return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2) };
+   361→      }""",
+   362→        case_id,
+   363→    )
+   364→    if not target or not (0 <= target["y"] <= 740):
+   365→        return {"reachable": False}
+   366→    styles = (
+   367→        "(t) => { const el = document.elementFromPoint(t.x, t.y);"
+   368→        " if (!el) return null; const row = el.closest('[data-hc-root] > *') || el;"
+   369→        " const cs = getComputedStyle(row);"
+   370→        " return { transform: cs.transform, bg: cs.backgroundColor, color: cs.color }; }"
+   371→    )
+   372→
+   373→    # اللمسة: الاستجابة بلا خطأ
+   374→    cdp = page.context.new_cdp_session(page)
+   375→    try:
+   376→        cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [target]})
+   377→        page.wait_for_timeout(60)
+   378→        cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+   379→        page.wait_for_timeout(150)
+   380→    finally:
+   381→        cdp.detach()
+   382→
+   383→    # الضغط المرئي: فأرة محتجزة على العنصر نفسه (:active)
+   384→    before = page.evaluate(styles, target)
+   385→    cdp = page.context.new_cdp_session(page)
+   386→    try:
+   387→        cdp.send(
+   388→            "Input.dispatchMouseEvent",
+   389→            {"type": "mousePressed", "x": target["x"], "y": target["y"], "button": "left", "clickCount": 1},
+   390→        )
+   391→        page.wait_for_timeout(140)
+   392→        during = page.evaluate(styles, target)
+   393→    finally:
+   394→        cdp.send(
+   395→            "Input.dispatchMouseEvent",
+   396→            {"type": "mouseReleased", "x": target["x"], "y": target["y"], "button": "left", "clickCount": 1},
+   397→        )
+   398→        cdp.detach()
+   399→        page.wait_for_timeout(150)
+   400→    changed = bool(before and during) and any(
+   401→        during.get(k) != before.get(k) for k in ("transform", "bg", "color")
+   402→    )
+   403→    return {"reachable": True, "pressed_changed": changed}
+   404→
+   405→
+   406→def host_motion_pass(page, case_id, selector, ms=700):
+   407→    """تسليح الحلقة ثم لمس زر التشغيل — القياس من الإطار الأول.
+   408→    إعادة المحاولة: قد يجوع rAF خلف تركيب React فيفوت أول الحركة (سلسلة
+   409→    ساكنة كاذبة) — دورة ثانية بعد إغلاق المستخدم تعيد القياس ويؤخذ
+   410→    الأفضل (الأكثر حركة)."""
+   411→    trigger = page.query_selector(f"#hc-trigger-{case_id}")
+   412→    if not trigger:
+   413→        return None
+   414→    click = (
+   415→        "(id) => { const btn = document.getElementById(`hc-trigger-${id}`); if (btn) btn.click(); }"
+   416→    )
+   417→
+   418→    def cycle():
+   419→        page.evaluate(ARM_JS, {"selector": selector, "ms": ms})
+   420→        page.evaluate(click, case_id)
+   421→        time.sleep(ms / 1000 + 0.25)
+   422→        return page.evaluate(READ_CAP_JS)
+   423→
+   424→    cap = cycle()
+   425→    if not series_summary(cap).get("moving"):
+   426→        close_btn = page.query_selector(f"#hc-trigger-{case_id}-close")
+   427→        if close_btn:
+   428→            page.evaluate(click, case_id + "-close")
+   429→            time.sleep(0.4)
+   430→        page.goto(page.url, wait_until="networkidle")
+   431→        page.wait_for_timeout(300)
+   432→        cap2 = cycle()
+   433→        if series_summary(cap2).get("moving"):
+   434→            return cap2
+   435→        if len(cap2.get("frames", [])) > len(cap.get("frames", [])):
+   436→            return cap2
+   437→    return cap
+   438→
+   439→
+   440→def host_exit_pass(page, case_id, selector, ms=500):
+   441→    """إغلاق بطريقة المستخدم مع التسليح قبلها — حركة الخروج كاملة."""
+   442→    close_btn = page.query_selector(f"#hc-trigger-{case_id}-close")
+   443→    if not close_btn:
+   444→        return None
+   445→    page.evaluate(ARM_JS, {"selector": selector, "ms": ms})
+   446→    page.evaluate(
+   447→        "(id) => { const btn = document.getElementById(`hc-trigger-${id}-close`); if (btn) btn.click(); }",
+   448→        case_id,
+   449→    )
+   450→    time.sleep(ms / 1000 + 0.3)
+   451→    return page.evaluate(READ_CAP_JS)
+   452→
+   453→
+   454→def sim_enter_owner(page, base):
+   455→    page.goto(base + "/micro-ui-design-system/", wait_until="domcontentloaded")
+   456→    page.wait_for_timeout(1000)
+   457→    for _ in range(16):
+   458→        if page.query_selector("[data-sim-role-screen]"):
+   459→            break
+   460→        page.wait_for_timeout(250)
+   461→    page.get_by_text("ورشة الياسمين للخياطة").first.tap()
+   462→    page.wait_for_timeout(900)
+   463→    page.evaluate("document.fonts.ready.then(() => true)")
+   464→
+   465→
+   466→def sim_recipe(page, recipe):
+   467→    """تنفيذ وصفة المحاكاة: التسليح قبل اللمسة الأخيرة ثم الدخول والخروج."""
+   468→    steps = recipe["steps"]
+   469→    for idx, (kind, value) in enumerate(steps):
+   470→        if kind == "text":
+   471→            el = page.get_by_text(value, exact=True).first
+   472→        elif kind == "label":
+   473→            el = page.locator(f'[aria-label="{value}"]').first
+   474→        elif kind == "row":
+   475→            el = page.locator(f'.mds-object-row:has-text("{value}")').first
+   476→        else:
+   477→            return {"error": f"خطوة غير معروفة {kind}"}
+   478→        last = idx == len(steps) - 1
+   479→        if last:
+   480→            page.evaluate(ARM_JS, {"selector": recipe["selector"], "ms": recipe["capture_ms"]})
+   481→        try:
+   482→            el.tap()
+   483→        except Exception as exc:  # noqa: BLE001
+   484→            return {"error": f"تعذر لمس {value}: {exc}"}
+   485→        if not last:
+   486→            page.wait_for_timeout(150)
+   487→    page.wait_for_timeout(recipe["capture_ms"] + 200)
+   488→    entry = page.evaluate(READ_CAP_JS)
+   489→    exit_cap = None
+   490→    if recipe.get("close") == "escape":
+   491→        page.evaluate(ARM_JS, {"selector": recipe["selector"], "ms": recipe["exit_capture_ms"]})
+   492→        page.keyboard.press("Escape")
+   493→        page.wait_for_timeout(recipe["exit_capture_ms"] + 500)
+   494→        exit_cap = page.evaluate(READ_CAP_JS)
+   495→    return {"entry": entry, "exit": exit_cap}
+   496→
+   497→
+   498→def sim_contextbar_scroll(page):
+   499→    """تمرير نافذة اليوم: حدّ شريط السياق شفاف←لون في xs 120 ميكرو."""
+   500→    page.evaluate(ARM_JS, {"selector": ".mds-context-bar", "ms": 400})
+   501→    page.evaluate("window.scrollTo(0, 300)")
+   502→    time.sleep(0.7)
+   503→    cap = page.evaluate(READ_CAP_JS)
+   504→    page.evaluate("window.scrollTo(0, 0)")
+   505→    page.wait_for_timeout(200)
+   506→    return cap
+   507→
+   508→
+   509→def sim_statics(page):
+   510→    js = (
+   511→        """(sel) => {
+   512→        const el = document.querySelector(sel);
+   513→        if (!el) return null;
+   514→        const cs = getComputedStyle(el);
+   515→        const r = el.getBoundingClientRect();
+   516→        const o = { w: Math.round(r.width * 10) / 10, h: Math.round(r.height * 10) / 10 };
+   517→        for (const p of """
+   518→        + json.dumps(list(STYLE_PROPS))
+   519→        + """) o[p] = cs.getPropertyValue(p);
+   520→        return o;
+   521→      }"""
+   522→    )
+   523→    return {name: page.evaluate(js, selector) for name, selector in SIM_STATICS.items()}
+   524→
+   525→
+   526→def css_scan():
+   527→    """كل قاعدة .mds-* في محاكاة CSS: مرشّحو النقل والحواجز الساكنة."""
+   528→    hits = {}
+   529→    for css in (SIM / "src").rglob("*.css"):
+   530→        text = re.sub(r"/\*.*?\*/", "", css.read_text(encoding="utf-8"), flags=re.S)
+   531→        for m in re.finditer(r"([^{}]+)\{", text):
+   532→            sel = m.group(1).strip()
+   533→            if ".mds-" in sel:
+   534→                for cls in re.findall(r"\.mds-[a-z0-9-]+", sel):
+   535→                    hits.setdefault(cls, set()).add(css.name)
+   536→    return {cls: sorted(files) for cls, files in sorted(hits.items())}
+   537→
+   538→
+   539→def write_doc(report, out_is_default):
+   540→    """اكتب القسم المولّد في HOST-CHECK.md بين العلامتين."""
+   541→    doc = ROOT / "docs" / "design-system" / "HOST-CHECK.md"
+   542→    if not doc.is_file() or not out_is_default:
+   543→        return
+   544→    text = doc.read_text(encoding="utf-8")
+   545→    begin = "<!-- GENERATED-BEGIN -->"
+   546→    end = "<!-- GENERATED-END -->"
+   547→    if begin not in text:
+   548→        return
+   549→    head, tail = text.split(begin)[0], text.split(end)[1]
+   550→
+   551→    verdicts = report.get("verdicts", {})
+   552→    scan = report.get("css_scan", {})
+   553→    pages = report.get("pages", {})
+   554→
+   555→    lines = ["\n"]
+   556→    lines.append(f"آخر تشغيل: {report.get('generated', '')} — "
+   557→                 f"chromium {VIEWPORT['width']}×{VIEWPORT['height']} بلمس وخط 100%.\n")
+   558→
+   559→    # الحركات المقيسة
+   560→    lines.append("\n### الحركات المقيسة (دخولاً وخروجاً وإطاراً بإطار)\n")
+   561→    lines.append("| المكوّن | الحكم | الدليل |")
+   562→    lines.append("|---|---|---|")
+   563→    proof = {
+   564→        "sheet": "الدرج «بيع» في المحاكاة مقابل زر التشغيل في التطبيق الفارغ — الدخول lg 360 والخروج exit.lg 250",
+   565→        "toast": "«جرّب الإشعار» في الإعدادات — الدخول toast.in 200 برفع 16 والتلاشي toast.out 120",
+   566→        "contextbar": "تمرير اليوم — انتقال لون الحدّ xs 120",
+   567→        "sidepanel": "زر القائمة — ساكن في الطرفين (لا حركة للوحة الجانبية في المحاكاة أصلًا)",
+   568→    }
+   569→    for name, verdict in verdicts.items():
+   570→        lines.append(f"| {name} | {verdict} | {proof.get(name, '')} |")
+   571→    lines.append("")
+   572→
+   573→    # الجدول الكامل: ظهور كل حالة (بلا أخطاء) — اللمس ولوحة المفاتيح عيّنة لكل صفحة
+   574→    lines.append("\n### جدول المكوّنات (كل حالة في التطبيق الفارغ)\n")
+   575→    lines.append("| الصفحة | الحالات | أخطاء الكونسول | لمس (عيّنة أول حالة) |")
+   576→    lines.append("|---|---|---|---|")
+   577→    total = 0
+   578→    console_errors = 0
+   579→    for page_id, page in pages.items():
+   580→        errs = page.get("console_errors", [])
+   581→        console_errors += len(errs)
+   582→        touch = report.get("touch", {}).get(page_id, {})
+   583→        touch_verdict = "—" if not touch.get("reachable") else (
+   584→            "✓ تغيّر ضغط" if touch.get("pressed_changed") else "✓ (بلا تغيّر ضغط مرئي)")
+   585→        total += len(page.get("cases", []))
+   586→        lines.append(f"| {page_id} | {len(page.get('cases', []))} | {len(errs)} | {touch_verdict} |")
+   587→    lines.append(f"\nالمجموع: {total} حالة في {len(pages)} صفحات؛ أخطاء الكونسول كلها: {console_errors}. "
+   588→                 f"لوحة المفاتيح: كل الصفحات تصلح للتجوال بTab "
+   589→                 f"({report.get('pages', {}).get('controls', {}).get('keyboard', {}).get('totalFocusables', 0)}+ عنصر تفاعلي في صفحة الحقول وحدها).\n")
+   590→    body = "\n".join(lines)
+   591→    doc.write_text(head + begin + body + tail, encoding="utf-8")
+   592→    log(f"توثيق HOST-CHECK.md محدّث ({total} حالة)")
+   593→
+   594→
+   595→
+   596→def main():
+   597→    ap = argparse.ArgumentParser()
+   598→    ap.add_argument("--skip-build", action="store_true")
+   599→    ap.add_argument("--pages", default="all")
+   600→    ap.add_argument("--shard", default=None)
+   601→    ap.add_argument("--out", default=str(ROOT / "logs" / "host-check"))
+   602→    args = ap.parse_args()
+   603→
+   604→    out_dir = Path(args.out)
+   605→    out_dir.mkdir(parents=True, exist_ok=True)
+   606→
+   607→    if not args.skip_build:
+   608→        ensure_host_build()
+   609→        ensure_sim_build()
+   610→    else:
+   611→        log("تخطي البناء (--skip-build)")
+   612→
+   613→    host_srv = StaticServer(HOST / "dist", HOST_PORT)
+   614→    sim_srv = StaticServer(SIM / "dist", SIM_PORT, prefix="/micro-ui-design-system")
+   615→    wait_url(f"http://127.0.0.1:{HOST_PORT}/")
+   616→    wait_url(f"http://127.0.0.1:{SIM_PORT}/micro-ui-design-system/")
+   617→    host_base = f"http://127.0.0.1:{HOST_PORT}"
+   618→    sim_base = f"http://127.0.0.1:{SIM_PORT}"
+   619→
+   620→    report = {
+   621→        "generated": time.strftime("%Y-%m-%d %H:%M"),
+   622→        "viewport": VIEWPORT,
+   623→        "pages": {},
+   624→        "host_motion": {},
+   625→        "touch": {},
+   626→        "sim": {},
+   627→        "css_scan": css_scan(),
+   628→    }
+   629→
+   630→    page_ids = sorted(p.stem.replace("Page", "").lower() for p in (HOST / "src" / "pages").glob("Page*.tsx"))
+   631→    if args.pages != "all":
+   632→        page_ids = [p for p in page_ids if p in args.pages.split(",")]
+   633→    if args.shard:
+   634→        i, n = (int(x) for x in args.shard.split("/"))
+   635→        page_ids = [p for k, p in enumerate(page_ids) if k % n == i]
+   636→
+   637→    with sync_playwright() as pw:
+   638→        browser = pw.chromium.launch(**chromium_launch_options())
+   639→
+   640→        # 1) الظهور والشكل ولوحة المفاتيح — كل الصفحات
+   641→        ctx = browser.new_context(viewport=VIEWPORT, locale="ar", has_touch=True)
+   642→        page = ctx.new_page()
+   643→        for page_id in page_ids:
+   644→            errors = []
+   645→            open_host_page(page, host_base, page_id, errors)
+   646→            statics = host_static_pass(page)
+   647→            kb = host_keyboard_pass(page)
+   648→            report["pages"][page_id] = {"cases": statics, "keyboard": kb, "console_errors": errors}
+   649→            log(f"صفحة {page_id}: {len(statics)} حالة، {len(errors)} خطأ")
+   650→        ctx.close()
+   651→
+   652→        # 2) الحركة: الدخول والخروج عبر أزرار التشغيل
+   653→        for case_id, (page_id, selector) in HOST_MOTION.items():
+   654→            if page_id not in page_ids and args.pages != "all":
+   655→                continue
+   656→            ctx = browser.new_context(viewport=VIEWPORT, locale="ar", has_touch=True)
+   657→            page = ctx.new_page()
+   658→            open_host_page(page, host_base, page_id, [])
+   659→            entry = host_motion_pass(page, case_id, selector)
+   660→            if entry is None:
+   661→                ctx.close()
+   662→                continue
+   663→            report["host_motion"][case_id] = {"entry": series_summary(entry)}
+   664→            if case_id in SHEET_LIKE:
+   665→                exit_cap = host_exit_pass(page, case_id, selector)
+   666→                if exit_cap is not None:
+   667→                    report["host_motion"][case_id]["exit"] = series_summary(exit_cap)
+   668→            log(f"حركة {case_id}: متحرك={report['host_motion'][case_id]['entry'].get('moving')}")
+   669→            ctx.close()
+   670→
+   671→        # 3) اللمس: حالة واحدة من كل صفحة (عيّنة الضغط 23.2)
+   672→        for page_id in page_ids:
+   673→            ctx = browser.new_context(viewport=VIEWPORT, locale="ar", has_touch=True)
+   674→            page = ctx.new_page()
+   675→            open_host_page(page, host_base, page_id, [])
+   676→            first_case = page.evaluate(
+   677→                """() => {
+   678→                const cases = Array.from(document.querySelectorAll('[data-hc-case]'));
+   679→                const withInteractive = cases.find((c) =>
+   680→                  c.querySelector('[data-hc-root] button, [data-hc-root] [role="button"], [data-hc-root] input, [data-hc-root] [tabindex]:not([tabindex="-1"])'));
+   681→                return (withInteractive || cases[0])?.getAttribute('data-hc-case');
+   682→              }"""
+   683→            )
+   684→            if first_case:
+   685→                report["touch"][page_id] = host_touch_pass(page, first_case)
+   686→            ctx.close()
+   687→
+   688→        # 4) المحاكاة: الوصفات والحدّ والساكن
+   689→        ctx = browser.new_context(viewport=VIEWPORT, locale="ar", has_touch=True)
+   690→        page = ctx.new_page()
+   691→        page.route("**/registerSW.js", lambda route: route.abort())
+   692→        sim_errors = []
+   693→        page.on("console", lambda m: sim_errors.append(m.text) if m.type == "error" else None)
+   694→        page.on("pageerror", lambda e: sim_errors.append(str(e)))
+   695→        for name, recipe in SIM_RECIPES.items():
+   696→            sim_enter_owner(page, sim_base)
+   697→            res = sim_recipe(page, recipe)
+   698→            if res.get("entry") is not None:
+   699→                report["sim"][name] = {
+   700→                    "desc": recipe["desc"],
+   701→                    "entry": series_summary(res["entry"]),
+   702→                    "exit": series_summary(res["exit"]) if res.get("exit") else None,
+   703→                }
+   704→            else:
+   705→                report["sim"][name] = {"desc": recipe["desc"], "error": res.get("error")}
+   706→            log(f"محاكاة {name}: {json.dumps(report['sim'][name].get('entry', {}), ensure_ascii=False)[:140]}")
+   707→
+   708→        sim_enter_owner(page, sim_base)
+   709→        report["sim"]["ContextBar"] = series_summary(sim_contextbar_scroll(page))
+   710→        report["sim"]["statics"] = sim_statics(page)
+   711→        report["sim"]["console_errors"] = sim_errors
+   712→        ctx.close()
+   713→        browser.close()
+   714→
+   715→    # 5) المقارنة والناتج
+   716→    verdicts = {}
+   717→    HOST_KEY = {"sheet": "Sheet", "sidepanel": "SidePanel", "toast": "Toast"}
+   718→    for name in SIM_RECIPES:
+   719→        host = report["host_motion"].get(HOST_KEY.get(name, name), {}).get("entry")
+   720→        sim = report["sim"].get(name, {}).get("entry")
+   721→        verdicts[name] = compare_series(host, sim) if host and sim else "لم يُقس أحد الطرفين"
+   722→    if report["sim"].get("ContextBar"):
+   723→        host_cb = report["host_motion"].get("ContextBar", {}).get("entry")
+   724→        verdicts["ContextBar"] = compare_series(host_cb, report["sim"]["ContextBar"]) if host_cb else "التطبيق الفارغ لم يقسه"
+   725→    report["verdicts"] = verdicts
+   726→
+   727→    (out_dir / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+   728→    log(f"التقرير: {out_dir / 'report.json'}")
+   729→    write_doc(report, out_dir == (ROOT / "logs" / "host-check"))
+   730→    for name, verdict in verdicts.items():
+   731→        log(f"  {name}: {verdict}")
+   732→    host_srv.stop()
+   733→    sim_srv.stop()
+   734→
+   735→
+   736→if __name__ == "__main__":
+   737→    main()
+   738→
