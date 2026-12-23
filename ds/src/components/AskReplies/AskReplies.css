@@ -1,0 +1,111 @@
+/*
+ * AskReplies.css — MICRO-ASK-CHAT-1.0 §4.1 (decision 84's second new
+ * component). Every value rides a token; no raw hex/px/ms.
+ */
+
+.mds-ask-replies {
+  display: flex;
+  box-sizing: border-box;
+  inline-size: 100%;
+}
+
+/* §4.1 — the SHORT shape: adjacent buttons, height 48, padding 16,
+   radius.md, border.field/border-field, body-strong; the row breaks to
+   a second line when the width runs out. */
+.mds-ask-replies--short {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--mds-space-8);
+}
+
+/* §4.1 — the LONG shape: ONE list, a row per option, radius.lg, the
+   list's own border, line-table between the rows. */
+.mds-ask-replies--long {
+  flex-direction: column;
+  gap: 0;
+  border: var(--mds-border-field) solid var(--mds-color-border-field);
+  border-radius: var(--mds-radius-lg);
+  overflow: hidden;
+}
+
+.mds-ask-reply {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  border: var(--mds-border-field) solid var(--mds-color-border-field);
+  background-color: var(--mds-color-surface);
+  color: var(--mds-color-text-primary);
+  border-radius: var(--mds-radius-md);
+  padding: var(--mds-space-16);
+  min-block-size: var(--mds-size-touch-min);
+  box-sizing: border-box;
+  text-align: start;
+  font: inherit;
+}
+
+.mds-ask-replies--short .mds-ask-reply {
+  flex: 0 1 auto;
+}
+
+.mds-ask-replies--long .mds-ask-reply {
+  border: none;
+  border-radius: 0;
+  width: 100%;
+  min-block-size: var(--mds-size-row-plain);
+}
+
+.mds-ask-replies--long .mds-ask-reply + .mds-ask-reply {
+  border-block-start: var(--mds-border-hairline) solid var(--mds-color-line-table);
+}
+
+.mds-ask-reply-words {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-2);
+  min-inline-size: 0;
+  flex: 1 1 auto;
+}
+
+.mds-ask-reply:active,
+.mds-ask-reply[data-pressed] {
+  /* 23.2: the press answers in the checked channels — a neutral pressed
+     tint before the choice (the picked paint is its own state). */
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-ask-reply-label {
+  color: var(--mds-color-text-primary);
+}
+
+.mds-ask-reply-caption {
+  color: var(--mds-color-text-secondary);
+}
+
+/* §4.1 — the PRESSED state: the chosen one paints brand-selected-bg with
+   a brand-anchor border, and the REST leave through motion.exit.sm. No
+   option carries a special color before the choice — the likelier one
+   simply comes first. */
+.mds-ask-reply--picked {
+  background-color: var(--mds-color-brand-selected-bg);
+  border-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-text-primary);
+}
+
+.mds-ask-reply--gone {
+  animation: mds-ask-reply-exit var(--mds-motion-exit-sm) var(--mds-motion-ease-exit) forwards;
+  pointer-events: none;
+}
+
+@keyframes mds-ask-reply-exit {
+  to {
+    opacity: 0;
+  }
+}
+
+/* BRIEF 23.14: reduced motion — the exit is an instant hide. */
+@media (prefers-reduced-motion: reduce) {
+  .mds-ask-reply--gone {
+    animation: none;
+    opacity: 0;
+  }
+}
