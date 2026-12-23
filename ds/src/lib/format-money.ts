@@ -6,8 +6,11 @@
  * Rules implemented (BRIEF 8, amended by القرار 79(ز) / ف2 —
  * MICRO-POLISH-R2-1.0):
  * - Western digits only; thousands separator ',' and decimal '.'.
- * - Signs: in -> '+', out -> '−' (U+2212, the real minus), transfer -> none.
- *   Without a flow, a negative value renders '−'.
+ * - Signs (§1 rule 5): ONE sign in all of manage — '−' (U+2212, the
+ *   real minus) — and it means BELOW ZERO alone. NO '+' for in, no '−'
+ *   for out/transfer/loss: a direction renders its magnitude unsigned
+ *   and the circle and the color carry the meaning. `loss` is a
+ *   POSITIVE value rendered red with no sign («خسارتك 140.000»).
  * - Fils: ALWAYS exactly 3 decimals — whole amounts included
  *   («12.500 د», «150.000 د», «9.000 د», «0.000 د»). The old compact
  *   rule of the القرار 25 (fils only when non-zero) is REPEALED by
@@ -21,12 +24,24 @@
  * - Debts: «لك 45 د» / «عليك 20 د» (word + amount, no sign).
  * - Hidden: '•••• د' (4 × U+2022), no sign, no fils, debt word kept.
  * - Missing (null/undefined): '—', never a zero.
- * - Screen-reader text in full words: «سالب 35 دينار», «12 دينار و500 فلس»,
- *   «لك 45 دينار», «المبلغ مخفي».
+ * - Screen-reader text in full words (§6): «دخل 12 دينار و500 فلس»،
+ *   «خرج 3 دنانير»، «تحويل 20 ديناراً»، «تحت الصفر بـ3 دنانير» — ف19:
+ *   never «سالب» nor «ناقص» — «لك 45 ديناراً»، «المبلغ مخفي». `loss`
+ *   reads the bare amount: the adjacent label carries the meaning.
  */
 
-/** Money flow — decides the sign (BRIEF 8; prop renamed from direction per و-1 item 31). */
-export type MoneyFlow = 'in' | 'out' | 'transfer';
+/**
+ * The unified money meaning (القرار 85 توضيح 2): in → green, out →
+ * petrol, transfer → terracotta, loss → red with NO sign (a positive
+ * value the adjacent label names). Without a direction the amount is
+ * ordinary; below zero renders '−'.
+ */
+export type MoneyDirection = 'in' | 'out' | 'transfer' | 'loss';
+
+/** Money flow — the OLD name of the same axis (و-1 item 31), an alias
+ *  of `direction` with the SAME new behavior (القرار 85 توضيح 2: it
+ *  stays until its call sites are replaced, then it is deleted). */
+export type MoneyFlow = Extract<MoneyDirection, 'in' | 'out' | 'transfer'>;
 
 /** Debt side (BRIEF 8: لك / عليك). */
 export type DebtSide = 'forYou' | 'againstYou';
@@ -35,8 +50,6 @@ export type DebtSide = 'forYou' | 'againstYou';
 export interface MoneyAriaTexts {
   /** Display unit after the number, e.g. د */
   readonly unit: string;
-  /** Aria minus word, e.g. سالب */
-  readonly minus: string;
   /** Aria currency word, e.g. دينار */
   readonly dinar: string;
   /** Aria fils word, e.g. فلس */
@@ -49,10 +62,16 @@ export interface MoneyAriaTexts {
   readonly againstYou: string;
   /** Aria phrase for hidden amounts, e.g. المبلغ مخفي */
   readonly hidden: string;
-  /** The in-flow word for the screen reader, e.g. داخل (MANAGE §3.1-3) */
+  /** The in-flow word for the screen reader, e.g. دخل (القرار 85 §6) */
   readonly inWord: string;
-  /** The out-flow word for the screen reader, e.g. خارج (MANAGE §3.1-3) */
+  /** The out-flow word for the screen reader, e.g. خرج (القرار 85 §6) */
   readonly outWord: string;
+  /** The transfer word for the screen reader, e.g. تحويل (القرار 85 §6) */
+  readonly transferWord: string;
+  /** The below-zero phrase prefix, e.g. تحت الصفر بـ — concatenated
+   *  DIRECTLY onto the amount («تحت الصفر بـ3 دنانير»); ف19: never
+   *  «سالب» nor «ناقص» (القرار 85 §6). */
+  readonly belowZero: string;
   /** Aria phrase for missing values, e.g. القيمة غير متوفرة */
   readonly missing: string;
   /** Four U+2022 bullets for hidden display (BRIEF 23.22) */
@@ -65,9 +84,17 @@ export type MoneyInput = string | number | null | undefined;
 
 export interface MoneyFormatOptions {
   /**
-   * Money flow (و-1 item 31, renamed from direction). When given, the sign follows it and the magnitude is
-   * used ('out' + 35 -> '−35'). When omitted, the value's own sign is used.
+   * The unified money meaning (القرار 85 توضيح 2): 'in' | 'out' |
+   * 'transfer' | 'loss'. A direction renders the MAGNITUDE unsigned —
+   * no '+' and no '−' (§1 rule 5) — and picks the reader's word; `loss`
+   * reads the bare amount (the adjacent label carries it, توضيح 1).
+   * When omitted, the value's own sign is used (below zero → '−').
    */
+  readonly direction?: MoneyDirection;
+  /** The OLD name of the same axis — an alias of `direction` with the
+   *  SAME new behavior (القرار 85 توضيح 2); `direction` wins when both
+   *  are passed. It stays until its call sites are replaced, then it
+   *  is deleted. */
   readonly flow?: MoneyFlow;
   /** Renders «لك …» / «عليك …» (no +/− sign). */
   readonly debt?: DebtSide;
@@ -103,8 +130,7 @@ export interface MoneyResult {
   readonly aria: string;
 }
 
-const MINUS = '−'; // U+2212 — the real minus sign (BRIEF 8)
-const PLUS = '+';
+const MINUS = '−'; // U+2212 — the real minus sign: below zero ALONE (القرار 85 §1 rule 5)
 const FRACTION_DIGITS = 3; // Fils are always 3 digits when present (BRIEF 8)
 
 /** Parse a decimal string/number into exact integer fils (BigInt math). */
@@ -212,17 +238,13 @@ export function formatMoney(input: MoneyInput, opts: MoneyFormatOptions): MoneyR
   const magnitude = formatMagnitude(fils);
   const debtWord =
     opts.debt === 'forYou' ? texts.forYou : opts.debt === 'againstYou' ? texts.againstYou : '';
-  const sign: '' | '+' | '−' = debtWord
-    ? ''
-    : opts.flow === 'in'
-      ? PLUS
-      : opts.flow === 'out'
-        ? MINUS
-        : opts.flow === 'transfer'
-          ? ''
-          : negative
-            ? MINUS
-            : '';
+  // القرار 85 توضيح 2: `direction` is the unified name; the old `flow`
+  // stays its alias with the SAME new behavior — direction wins when both.
+  const dir: MoneyDirection | null = opts.direction ?? opts.flow ?? null;
+  // §1 rule 5: ONE sign in all of manage — '−' — and it means below zero
+  // ALONE. A direction (in/out/transfer/loss) renders its magnitude
+  // unsigned; the circle and the color carry the meaning.
+  const sign: '' | '+' | '−' = debtWord || dir ? '' : negative ? MINUS : '';
 
   const number = `${sign}${magnitude.int}${magnitude.frac}`;
   const display = debtWord
@@ -232,15 +254,23 @@ export function formatMoney(input: MoneyInput, opts: MoneyFormatOptions): MoneyR
   let aria: string;
   if (debtWord) {
     aria = `${debtWord} ${amountWords(fils, texts)}`;
-  } else if (opts.flow === 'in') {
-    // MANAGE §3.1-3: the in-flow announces its word — «داخل 35 دينار».
+  } else if (dir === 'in') {
+    // §6: «دخل 12 دينار و500 فلس».
     aria = `${texts.inWord} ${amountWords(fils, texts)}`;
-  } else if (opts.flow === 'out') {
-    // MANAGE §3.1-3: «خارج 35 دينار» — the flow word carries the
-    // direction; «سالب» belongs to the value's OWN negative sign only.
+  } else if (dir === 'out') {
+    // §6: «خرج 3 دنانير».
     aria = `${texts.outWord} ${amountWords(fils, texts)}`;
+  } else if (dir === 'transfer') {
+    // §6: «تحويل 20 ديناراً» — the from-to tail is the row's own caption.
+    aria = `${texts.transferWord} ${amountWords(fils, texts)}`;
+  } else if (dir === 'loss') {
+    // توضيح 1: the reader text comes from the ADJACENT label
+    // («خسارتك») — the amount reads its bare words.
+    aria = amountWords(fils, texts);
   } else if (sign === MINUS) {
-    aria = `${texts.minus} ${amountWords(fils, texts)}`;
+    // §6: «تحت الصفر بـ3 دنانير» — ف19: never «سالب» nor «ناقص»; the
+    // prefix concatenates DIRECTLY onto the amount.
+    aria = `${texts.belowZero}${amountWords(fils, texts)}`;
   } else {
     aria = amountWords(fils, texts);
   }

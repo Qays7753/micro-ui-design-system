@@ -5,7 +5,7 @@ hasTouch+isMobile على 390×844:
  2. لمس مطوّل على النسخة يفتح لوحة المحاكاة وقسم «الحركة» كاملًا.
  3. «مختبر الحركة» يفتح المختبر (§10): السرعة، مفاتيح الفرض، صفوف M4.
  4. «شغّل» يفتح ورقة تجريبية وعدّاد الإطارات يسجل (>0 إطار) ثم يُغلق.
-    M4: ح05 دخول ds-sheet-in 360 ±16 والتركيز على العنوان بعد الحركة،
+    M4: ح05 دخول mds-sheet-in 360 ±16 والتركيز على العنوان بعد الحركة،
     ح06 إغلاق 250 ±16 وonClosed بعده، ح07 الإفلات بقاعدة §3.5 (160–420
     وmicro)، ح12 الشريط فوق لوحة المفاتيح الوهمية 280 ±16.
  5. «بدون» يضع html[data-sim-motion="off"] و«خفيف» يرفع tier=light،
@@ -293,7 +293,7 @@ def main():
         page.evaluate("""(() => {
           window.__anim = null;
           document.addEventListener('animationstart', (e) => {
-            if (e.target.classList?.contains('mds-sheet-panel') && e.animationName === 'ds-sheet-in') {
+            if (e.target.classList?.contains('mds-sheet-panel') && e.animationName === 'mds-sheet-in') {
               const cs = getComputedStyle(e.target);
               const v = cs.animationDuration;
               window.__anim = { name: e.animationName, dur: v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000 };
@@ -318,9 +318,9 @@ def main():
         #    ح07 قاعدة الإفلات، ح12 لوحة المفاتيح ──
         # ح05: اسم الحركة ومدتها من animationstart (lg 360 ×scale).
         anim = page.evaluate("window.__anim")
-        results.append(check(page, anim is not None and anim["name"] == "ds-sheet-in"
+        results.append(check(page, anim is not None and anim["name"] == "mds-sheet-in"
                              and abs(anim["dur"] - 360) <= 16,
-                             "ح05: دخول اللوحة ds-sheet-in بمدة lg 360 ±16", json.dumps(anim, ensure_ascii=False)))
+                             "ح05: دخول اللوحة mds-sheet-in بمدة lg 360 ±16", json.dumps(anim, ensure_ascii=False)))
 
         # ح05 ق2: التركيز على العنوان بعد انتهاء الحركة لا قبلها.
         time.sleep(0.5)
@@ -1667,7 +1667,7 @@ def main():
         bell.tap()
         page.wait_for_selector('.mds-sheet[aria-label="الإشعارات"]', timeout=5000)
         sheet_red = page.evaluate("""(() => { const p = document.querySelector('.mds-sheet[aria-label="الإشعارات"] .mds-sheet-panel'); if (!p) return null; const cs = getComputedStyle(p); return { n: cs.animationName, d: Math.round(cs.animationDuration.endsWith('ms') ? parseFloat(cs.animationDuration) : parseFloat(cs.animationDuration) * 1000) }; })()""")
-        results.append(check(page, sheet_red is not None and sheet_red["n"] == "ds-sheet-in-reduced" and abs(sheet_red["d"] - MOTION_XS_MS) <= 16,
+        results.append(check(page, sheet_red is not None and sheet_red["n"] == "mds-sheet-in-reduced" and abs(sheet_red["d"] - MOTION_XS_MS) <= 16,
                              "تقليل الحركة/الورقة: تلاشٍ xs 120", json.dumps(sheet_red, ensure_ascii=False)))
         close_m12_sheets()
         # الشاشات: ds-screen-in-fade xs 120 (قراءة الطبقة الداخلة مباشرة)
@@ -1860,7 +1860,7 @@ def main():
         bell.tap()
         page.wait_for_selector('.mds-sheet[aria-label="الإشعارات"]', timeout=5000)
         sheet_drv = page.evaluate("""(() => { const p = document.querySelector('.mds-sheet[aria-label="الإشعارات"] .mds-sheet-panel'); if (!p) return null; const cs = getComputedStyle(p); return { n: cs.animationName, d: Math.round(cs.animationDuration.endsWith('ms') ? parseFloat(cs.animationDuration) : parseFloat(cs.animationDuration) * 1000) }; })()""")
-        results.append(check(page, sheet_drv is not None and sheet_drv["n"] == "ds-sheet-in" and abs(sheet_drv["d"] - 270) <= 8,
+        results.append(check(page, sheet_drv is not None and sheet_drv["n"] == "mds-sheet-in" and abs(sheet_drv["d"] - 270) <= 8,
                              "السائق/الورقة: lg 270 (360×0.75)", json.dumps(sheet_drv, ensure_ascii=False)))
         close_m12_sheets()
         # الشاشات: 210
@@ -1930,7 +1930,7 @@ def main():
         rev_row.tap()
         page.wait_for_selector('.mds-sheet', timeout=5000)
         sheet_rev = page.evaluate("""(() => { const p = document.querySelector('.mds-sheet-panel'); if (!p) return null; const cs = getComputedStyle(p); return { n: cs.animationName, d: Math.round(cs.animationDuration.endsWith('ms') ? parseFloat(cs.animationDuration) : parseFloat(cs.animationDuration) * 1000) }; })()""")
-        results.append(check(page, sheet_rev is not None and sheet_rev["n"] == "ds-sheet-in" and abs(sheet_rev["d"] - 360) <= 16,
+        results.append(check(page, sheet_rev is not None and sheet_rev["n"] == "mds-sheet-in" and abs(sheet_rev["d"] - 360) <= 16,
                              "المراجع: ورقة القرار بحركتها الكاملة", json.dumps(sheet_rev, ensure_ascii=False)))
         close_m12_sheets()
 

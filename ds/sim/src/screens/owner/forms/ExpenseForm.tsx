@@ -18,6 +18,7 @@ import {
   SaveState,
   Sheet,
   TextArea,
+  Checkbox,
 } from '@micro/ds';
 import { SIM_TODAY } from '../../../data/types';
 import { EXPENSE_CATEGORIES } from '../../../texts';
@@ -197,16 +198,15 @@ export function ExpenseForm({
         {/* §4.1-3 (فحص المنسق البند 2): «حفظ» a.save في شريط الإجراءات —
             مثبّت أسفل الورقة فوق لوحة المفاتيح، لا زر داخل الجسم. */}
         {ps11Occ ? (
-          <button
-            type="button"
-            data-ds-check="ps11"
-            className={`mds-checkbox${ps11Checked ? ' mds-checkbox--selected' : ''}`}
-            role="checkbox"
-            aria-checked={ps11Checked}
-            onClick={() => setPs11Checked(!ps11Checked)}
-          >
-            {`هذا هو موعد: ${ps11Occ.sched.name} ${dateDisplay(ps11Occ.occ.dueOn) ?? ''}`}
-          </button>
+          <div data-ds-check="ps11">
+            {/* conf93 ج1-8: خيار PS-11 بمكوّن Checkbox الحقيقي
+                (مربع وعلامة اختيار) لا button خام بنص بلا مربع. */}
+            <Checkbox
+              label={`هذا هو موعد: ${ps11Occ.sched.name} ${dateDisplay(ps11Occ.occ.dueOn) ?? ''}`}
+              selected={ps11Checked}
+              onChange={(v) => setPs11Checked(v)}
+            />
+          </div>
         ) : null}
         <SaveButton
           label="حفظ"
@@ -214,41 +214,26 @@ export function ExpenseForm({
           disabled={!complete}
           save={() => {
             if (!complete) return;
-            dispatch({ type: 'form/expense', input: { ...input, category: category as ExpenseCategory } });
-            // conf92 ج1-4 (PS-11): تحديد «هذا هو موعد …» يغلق
-            // الدفعة المرتبطة بعملية المصروف نفسها (payment/pay
-            // الذري) — لا إغلاق تلقائي دون تحديد (L11).
-            if (ps11Occ && ps11Checked) {
-              dispatch({
-                type: 'payment/pay',
-                input: {
-                  scheduleId: ps11Occ.sched.id,
-                  dueOn: ps11Occ.occ.dueOn,
-                  fund: (input.source ?? 'cash') as never,
-                  amount: ps11Occ.occ.amount,
-                  op: 'expense',
-                  party: ps11Occ.sched.name,
-                },
-                dedupeKey: `${ps11Occ.sched.id}:${ps11Occ.occ.dueOn}:ps11`,
-              });
-            }
-            // conf92 ج1-2: الحفظ من «دفعت» يمر بـpayment/pay الذري —
-            // العملية وإغلاق الدفعة في معاملة reducer واحدة بمعرّف
-            // ينتجه الـreducer، وdedupeKey من معرف الدفعة (L4).
-            if (scheduleOcc) {
-              dispatch({
-                type: 'payment/pay',
-                input: {
-                  scheduleId: scheduleOcc.scheduleId,
-                  dueOn: scheduleOcc.dueOn,
-                  fund: (input.source ?? 'cash') as never,
-                  amount: scheduleOcc.amount,
-                  op: 'expense',
-                  party: scheduleOcc.name,
-                },
-                dedupeKey: `${scheduleOcc.scheduleId}:${scheduleOcc.dueOn}`,
-              });
-            }
+            /* conf93 ج1 — فعل واحد لكل حفظ: form/expense يحمل
+             *  مرجع الدفعة (scheduleId وdueOn) وreducer يغلقها
+             *  مع العملية في المعاملة نفسها. لا فعل ثانٍ من
+             *  الواجهة. المبلغ والصندوق والتصنيف والتاريخ من
+             *  النموذج كما حفظه المستخدم. الآجل ليس دفعًا:
+             *  reducer لا يغلق بلا حركة دفع. */
+            /* occurrence واحد: من «دفعت» (scheduleOcc) أو من
+             *  تحديد PS-11 (الأزرار السريعة) — لا كلاهما معًا
+             *  (scheduleOcc يعطّل PS-11 أصلًا). فعل واحد فقط. */
+            const occ =
+              scheduleOcc
+                ? { scheduleId: scheduleOcc.scheduleId, dueOn: scheduleOcc.dueOn }
+                : ps11Occ && ps11Checked
+                  ? { scheduleId: ps11Occ.sched.id, dueOn: ps11Occ.occ.dueOn }
+                  : undefined;
+            dispatch({
+              type: 'form/expense',
+              input: { ...input, category: category as ExpenseCategory },
+              occurrence: occ,
+            });
           }}
           closeSheetOnShown
         />

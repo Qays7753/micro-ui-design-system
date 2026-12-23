@@ -13,6 +13,7 @@
  *  (formatAge's own Arabic forms — «اليوم»، «أمس»، «منذ 5 أيام»).
  */
 import { t } from '../../i18n/ar';
+import { MoneyInIcon, MoneyOutIcon } from '../../icons';
 import { IsolatedText } from '../../lib/isolate';
 import { usePress } from '../../lib/use-press';
 import { rowMotionAttrs, useRowLandedEnd } from '../../motion/row-motion';
@@ -44,6 +45,7 @@ export function BalanceRow({
   label,
   caption,
   amount,
+  direction,
   ageDays,
   mode = 'compact',
   layout = 'row',
@@ -93,6 +95,12 @@ export function BalanceRow({
       className={[
         'mds-balance-row',
         layout === 'row' && mark !== undefined ? 'mds-balance-row--with-mark' : '',
+        /* القرار 85 §2.3: the meaning's circle leads the row when the
+           host passes no A7 mark — the debt rows previously carried no
+           mark at all (القرار 75: «صارت معلومة لا زينة»). */
+        layout === 'row' && mark === undefined && direction !== undefined ? 'mds-balance-row--with-circle' : '',
+        direction === 'in' ? 'mds-balance-row--in' : '',
+        direction === 'out' ? 'mds-balance-row--out' : '',
         isPressed ? 'mds-balance-row--pressed' : '',
         className,
       ]
@@ -108,12 +116,20 @@ export function BalanceRow({
       {/* A7 (`mark`†): the party's EntityMark when the host opts in — the
           72 row-with-mark anatomy; NO mark stays the default (C5). */}
       {layout === 'row' && mark !== undefined ? <EntityMark value={mark} /> : null}
+      {layout === 'row' && mark === undefined && direction !== undefined ? (
+        /* القرار 85 §3: the debt circle at 28 — FILLED green for «لك»,
+           HOLLOW petrol for «عليك», never flipped, no EntityMark around
+           it. */
+        <span className="mds-balance-row-circle" aria-hidden="true">
+          {direction === 'in' ? <MoneyInIcon /> : <MoneyOutIcon />}
+        </span>
+      ) : null}
       <span className="mds-balance-row-text">
         {/* #139 (مراجعة الهاتف): الرباعية المشتركة mds-truncate (مالكها
             واحد في base.css — انضباط ds-dup) تحمل «…» مع القص، كما في
             توأم LedgerRow — قبلها كان القص صلباً بلا نقاط (43 خلية
             مقيسة). */}
-        <span className="mds-balance-row-name mds-type-body-strong mds-truncate">{label}</span>
+        <span className="mds-balance-row-name mds-type-body-strong mds-clamp-2">{label}</span>
         <span className="mds-balance-row-caption mds-type-caption">
           {/* البند 153: a STRING caption isolates its date/time/phone
               runs with the shared IsolatedText (the ObjectRow contract —
@@ -128,7 +144,15 @@ export function BalanceRow({
         </span>
       </span>
       <span className="mds-balance-row-amount mds-type-amount-row">
-        <Money value={amount} size={mode === 'detailed' ? 'lg' : 'md'} />
+        {/* §2.3: the amount takes the circle's color; the sentence
+            layout keeps the text color (§2.6). The reader hears the debt
+            word the visual omits (§6). */}
+        <Money
+          value={amount}
+          size={mode === 'detailed' ? 'lg' : 'md'}
+          direction={layout === 'row' ? direction : undefined}
+          srDebt={layout === 'row' && direction !== undefined ? (direction === 'in' ? 'forYou' : 'againstYou') : undefined}
+        />
       </span>
     </div>
   );

@@ -534,6 +534,14 @@ export const arBase = {
   'l.age_months_many': { kind: 'help', text: 'منذ {n} شهراً' },
   // MA3 lab labels (the manage options' garden).
   'lab.money79zTitle': { kind: 'title', text: '79ز: الشكل الواحد' },
+  // القرار 85 (MICRO-MONEY-3.0): عينات ألوان المال في صفحة المال.
+  'lab.money85Title': { kind: 'title', text: 'ألوان المال' },
+  'lab.money85Loss': { kind: 'badge', text: 'خسارة' },
+  'lab.money85Below': { kind: 'badge', text: 'تحت الصفر' },
+  'lab.money85Zero': { kind: 'badge', text: 'صفر باتجاه' },
+  'lab.money85Hero': { kind: 'badge', text: 'مقاس 40' },
+  'lab.money85Long': { kind: 'badge', text: 'رقم طويل' },
+  'lab.money85Circles': { kind: 'badge', text: 'الدوائر الثلاث' },
   'lab.money79zSep': { kind: 'badge', text: '—' },
   'lab.tileContentHeight': { kind: 'title', text: 'ارتفاع المحتوى 79أ' },
   'lab.chipsKinds': { kind: 'title', text: 'الأنواع الثلاثة ف12' },
@@ -793,8 +801,10 @@ export const arBase = {
   'sr.fils': { kind: 'screen-reader', text: 'فلس' },
   'sr.has_orders': { kind: 'screen-reader', text: 'فيه طلبات' },
   'sr.hidden_amount': { kind: 'screen-reader', text: 'المبلغ مخفي' },
-  'sr.in': { kind: 'screen-reader', text: 'داخل' },
-  'sr.minus': { kind: 'screen-reader', text: 'سالب' },
+  // القرار 85 §6: «تحويل 20 ديناراً، من درج الكاش إلى الحساب» — كلمة
+  // التحويل من المبلغ نفسه، والذيل من الصف.
+  'sr.transfer': { kind: 'screen-reader', text: 'تحويل' },
+  'sr.in': { kind: 'screen-reader', text: 'دخل' },
   'sr.month.1': { kind: 'screen-reader', text: 'كانون الثاني' },
   'sr.month.10': { kind: 'screen-reader', text: 'تشرين الأول' },
   'sr.month.11': { kind: 'screen-reader', text: 'تشرين الثاني' },
@@ -809,7 +819,7 @@ export const arBase = {
   'sr.month.9': { kind: 'screen-reader', text: 'أيلول' },
   'sr.next_month': { kind: 'screen-reader', text: 'الشهر التالي' },
   'sr.next_week': { kind: 'screen-reader', text: 'الأسبوع التالي' },
-  'sr.out': { kind: 'screen-reader', text: 'خارج' },
+  'sr.out': { kind: 'screen-reader', text: 'خرج' },
   'sr.prev_month': { kind: 'screen-reader', text: 'الشهر السابق' },
   'sr.prev_week': { kind: 'screen-reader', text: 'الأسبوع السابق' },
   'sr.read_only': { kind: 'screen-reader', text: 'للقراءة فقط' },
@@ -1138,12 +1148,17 @@ export const arBase = {
   'state.tabular': { kind: 'badge', text: 'أرقام جدولية' },
 
   // --- Money aria words (BRIEF 23.17; assembled in lib/format-money.ts) ---
-  'money.ariaMinus': { kind: 'screen-reader', text: 'سالب' },
   'money.ariaDinar': { kind: 'screen-reader', text: 'دينار' },
   'money.ariaFils': { kind: 'screen-reader', text: 'فلس' },
   'money.ariaAnd': { kind: 'screen-reader', text: 'و' },
   'money.ariaHidden': { kind: 'screen-reader', text: 'المبلغ مخفي' },
+  // القرار 85 §6: «تحت الصفر بـ3 دنانير» — ف19: لا «سالب» ولا «ناقص»؛
+  // البادئة تلتصق بالرقم مباشرة في lib/format-money.
+  'money.ariaBelowZero': { kind: 'screen-reader', text: 'تحت الصفر بـ' },
   'money.ariaMissing': { kind: 'screen-reader', text: 'القيمة غير متوفرة' },
+  // القرار 85 §2.2/§5: شارة أي رصيد تحت الصفر (FundCard وHeroSurface
+  // تعرضانها آلياً مع القيمة السالبة — توضيح 8: الشارات تتبع القيمة).
+  'money.badgeBelowZero': { kind: 'badge', text: 'تحت الصفر' },
 
   // --- Screen-reader announcements (BRIEF 23.17, verbatim where quoted) ---
   'sr.notifications': { kind: 'screen-reader', text: 'الإشعارات' },
@@ -1375,7 +1390,6 @@ export type PluralNoun = keyof typeof pluralNouns;
 export function getMoneyTexts(): MoneyAriaTexts {
   return {
     unit: t('money.unit'),
-    minus: t('money.ariaMinus'),
     dinar: t('money.ariaDinar'),
     fils: t('money.ariaFils'),
     and: t('money.ariaAnd'),
@@ -1385,6 +1399,8 @@ export function getMoneyTexts(): MoneyAriaTexts {
     missing: t('money.ariaMissing'),
     inWord: t('sr.in'),
     outWord: t('sr.out'),
+    transferWord: t('sr.transfer'),
+    belowZero: t('money.ariaBelowZero'),
     hiddenGlyph: t('money.hiddenGlyph'),
     missingGlyph: t('money.missing'),
   };

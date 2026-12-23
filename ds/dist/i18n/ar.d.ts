@@ -1600,6 +1600,34 @@ export declare const arBase: {
         readonly kind: "title";
         readonly text: "79ز: الشكل الواحد";
     };
+    readonly 'lab.money85Title': {
+        readonly kind: "title";
+        readonly text: "ألوان المال";
+    };
+    readonly 'lab.money85Loss': {
+        readonly kind: "badge";
+        readonly text: "خسارة";
+    };
+    readonly 'lab.money85Below': {
+        readonly kind: "badge";
+        readonly text: "تحت الصفر";
+    };
+    readonly 'lab.money85Zero': {
+        readonly kind: "badge";
+        readonly text: "صفر باتجاه";
+    };
+    readonly 'lab.money85Hero': {
+        readonly kind: "badge";
+        readonly text: "مقاس 40";
+    };
+    readonly 'lab.money85Long': {
+        readonly kind: "badge";
+        readonly text: "رقم طويل";
+    };
+    readonly 'lab.money85Circles': {
+        readonly kind: "badge";
+        readonly text: "الدوائر الثلاث";
+    };
     readonly 'lab.money79zSep': {
         readonly kind: "badge";
         readonly text: "—";
@@ -2608,13 +2636,13 @@ export declare const arBase: {
         readonly kind: "screen-reader";
         readonly text: "المبلغ مخفي";
     };
+    readonly 'sr.transfer': {
+        readonly kind: "screen-reader";
+        readonly text: "تحويل";
+    };
     readonly 'sr.in': {
         readonly kind: "screen-reader";
-        readonly text: "داخل";
-    };
-    readonly 'sr.minus': {
-        readonly kind: "screen-reader";
-        readonly text: "سالب";
+        readonly text: "دخل";
     };
     readonly 'sr.month.1': {
         readonly kind: "screen-reader";
@@ -2674,7 +2702,7 @@ export declare const arBase: {
     };
     readonly 'sr.out': {
         readonly kind: "screen-reader";
-        readonly text: "خارج";
+        readonly text: "خرج";
     };
     readonly 'sr.prev_month': {
         readonly kind: "screen-reader";
@@ -3880,10 +3908,6 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "أرقام جدولية";
     };
-    readonly 'money.ariaMinus': {
-        readonly kind: "screen-reader";
-        readonly text: "سالب";
-    };
     readonly 'money.ariaDinar': {
         readonly kind: "screen-reader";
         readonly text: "دينار";
@@ -3900,9 +3924,17 @@ export declare const arBase: {
         readonly kind: "screen-reader";
         readonly text: "المبلغ مخفي";
     };
+    readonly 'money.ariaBelowZero': {
+        readonly kind: "screen-reader";
+        readonly text: "تحت الصفر بـ";
+    };
     readonly 'money.ariaMissing': {
         readonly kind: "screen-reader";
         readonly text: "القيمة غير متوفرة";
+    };
+    readonly 'money.badgeBelowZero': {
+        readonly kind: "badge";
+        readonly text: "تحت الصفر";
     };
     readonly 'sr.notifications': {
         readonly kind: "screen-reader";
@@ -4398,21 +4430,13 @@ export declare const ar: {
         readonly kind: "screen-reader";
         readonly text: "، ";
     };
-    'sr.movementRowOut': {
-        readonly kind: "screen-reader";
-        readonly text: "خارج";
-    };
-    'sr.movementRowIn': {
-        readonly kind: "screen-reader";
-        readonly text: "داخل";
-    };
     'transfer.arrow': {
         readonly kind: "badge";
         readonly text: "←";
     };
-    'sr.transferFrom': {
+    'sr.transferRoute': {
         readonly kind: "screen-reader";
-        readonly text: "تحويل من {from} إلى {to}";
+        readonly text: "من {from} إلى {to}";
     };
     'sr.fundHasDraft': {
         readonly kind: "screen-reader";
@@ -4445,6 +4469,22 @@ export declare const ar: {
     'lab.h.movementRow': {
         readonly kind: "title";
         readonly text: "صف حركة مالية";
+    };
+    'movement.badgeUnsaved': {
+        readonly kind: "badge";
+        readonly text: "لم يُحفظ";
+    };
+    'movement.badgeCancelled': {
+        readonly kind: "badge";
+        readonly text: "ملغاة";
+    };
+    'movement.badgeBelowZero': {
+        readonly kind: "badge";
+        readonly text: "صارت تحت الصفر";
+    };
+    'movement.wasAmount': {
+        readonly kind: "screen-reader";
+        readonly text: "كان المبلغ";
     };
     'lab.h.transferRow': {
         readonly kind: "title";
@@ -8262,6 +8302,34 @@ export declare const ar: {
         readonly kind: "title";
         readonly text: "79ز: الشكل الواحد";
     };
+    'lab.money85Title': {
+        readonly kind: "title";
+        readonly text: "ألوان المال";
+    };
+    'lab.money85Loss': {
+        readonly kind: "badge";
+        readonly text: "خسارة";
+    };
+    'lab.money85Below': {
+        readonly kind: "badge";
+        readonly text: "تحت الصفر";
+    };
+    'lab.money85Zero': {
+        readonly kind: "badge";
+        readonly text: "صفر باتجاه";
+    };
+    'lab.money85Hero': {
+        readonly kind: "badge";
+        readonly text: "مقاس 40";
+    };
+    'lab.money85Long': {
+        readonly kind: "badge";
+        readonly text: "رقم طويل";
+    };
+    'lab.money85Circles': {
+        readonly kind: "badge";
+        readonly text: "الدوائر الثلاث";
+    };
     'lab.money79zSep': {
         readonly kind: "badge";
         readonly text: "—";
@@ -9258,13 +9326,13 @@ export declare const ar: {
         readonly kind: "screen-reader";
         readonly text: "المبلغ مخفي";
     };
+    'sr.transfer': {
+        readonly kind: "screen-reader";
+        readonly text: "تحويل";
+    };
     'sr.in': {
         readonly kind: "screen-reader";
-        readonly text: "داخل";
-    };
-    'sr.minus': {
-        readonly kind: "screen-reader";
-        readonly text: "سالب";
+        readonly text: "دخل";
     };
     'sr.next_week': {
         readonly kind: "screen-reader";
@@ -9272,7 +9340,7 @@ export declare const ar: {
     };
     'sr.out': {
         readonly kind: "screen-reader";
-        readonly text: "خارج";
+        readonly text: "خرج";
     };
     'sr.prev_week': {
         readonly kind: "screen-reader";
@@ -10454,10 +10522,6 @@ export declare const ar: {
         readonly kind: "badge";
         readonly text: "أرقام جدولية";
     };
-    'money.ariaMinus': {
-        readonly kind: "screen-reader";
-        readonly text: "سالب";
-    };
     'money.ariaDinar': {
         readonly kind: "screen-reader";
         readonly text: "دينار";
@@ -10474,9 +10538,17 @@ export declare const ar: {
         readonly kind: "screen-reader";
         readonly text: "المبلغ مخفي";
     };
+    'money.ariaBelowZero': {
+        readonly kind: "screen-reader";
+        readonly text: "تحت الصفر بـ";
+    };
     'money.ariaMissing': {
         readonly kind: "screen-reader";
         readonly text: "القيمة غير متوفرة";
+    };
+    'money.badgeBelowZero': {
+        readonly kind: "badge";
+        readonly text: "تحت الصفر";
     };
     'sr.notifications': {
         readonly kind: "screen-reader";

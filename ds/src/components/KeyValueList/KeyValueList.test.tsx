@@ -142,3 +142,22 @@ describe('KeyValueList columns (هـ.3 — MICRO-VISUAL-POLISH-1.0)', () => {
     expect(container.querySelector('dl')?.className).not.toContain('mds-key-value--cols-2');
   });
 });
+
+
+describe('KeyValueList القرار 85 (§2.5)', () => {
+  it('a direction declares a STRING value an amount — Money owns it in the meaning color', () => {
+    const { container } = render(
+      <KeyValueList
+        items={[
+          { label: 'المدفوع', value: '35.000', direction: 'in' },
+          { label: 'الباقي', value: '45.000', direction: 'out' },
+          { label: 'الهاتف', value: '0790000000' },
+        ]}
+      />,
+    );
+    const values = container.querySelectorAll('.mds-key-value-value');
+    expect(values[0]?.querySelector('.mds-money--in')).not.toBeNull();
+    expect(values[1]?.querySelector('.mds-money--out')).not.toBeNull();
+    expect(values[2]?.querySelector('.mds-money')).toBeNull();
+  });
+});

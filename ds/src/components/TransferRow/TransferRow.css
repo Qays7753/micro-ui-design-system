@@ -32,26 +32,36 @@
   inline-size: 30%;
 }
 
-/* C5 (owner decision 2026-12-13, DIAGNOSIS #62): the transfer icon is
-   information — bare, NO EntityMark, size 20 in text-secondary. */
+/* القرار 85 §3 (replacing C5's bare 20 gray arrows): the COMPOSITE
+   transfer circle at 28 (size.icon-movement) — a filled brand-signal
+   circle carrying the white Bold arrows-left-right (the icon's own
+   on-dark ink), never flipped, on a white surface alone (§7). */
 .mds-transfer-row-icon {
   display: inline-flex;
   flex-shrink: 0;
-  color: var(--mds-color-text-secondary);
+  color: var(--mds-color-brand-signal);
 }
 
 .mds-transfer-row--disabled .mds-transfer-row-icon {
   color: var(--mds-color-disabled-fg);
 }
 
-/* القرار 75(أ) — the divider lead this row hands its list surface: the
-   bare transfer icon lead (20 + its gap, the row-divider-inset token
-   pair's icon value) is the default; the mark lead composes the 44 half
-   below. The line starts at the text's own start, never under the
-   icon. */
+/* §8 fix 2 (القرار 85): the long route keeps its ONE-LINE end-ellipsis
+   (§2.2 item 6: the first fund name stays whole) — the shrink here keeps
+   the AMOUNT in its column instead of dropping it below the route. */
+.mds-transfer-row--money-text .mds-object-row-text {
+  flex-basis: auto;
+  flex-shrink: 1;
+  min-inline-size: 0;
+}
+
+/* القرار 75(أ) + 85 §8 — the divider lead this row hands its list
+   surface: the CIRCLE 28 lead is the default; the mark lead composes
+   the 44 half below. The line starts at the text's own start, never
+   under the circle. */
 .mds-transfer-row {
   --mds-row-divider-lead: calc(
-    var(--mds-layout-row-divider-inset-20) + var(--mds-layout-row-gap)
+    var(--mds-layout-row-divider-inset-28) + var(--mds-layout-row-gap)
   );
 }
 

@@ -3,13 +3,16 @@
  * §2.1).
  *
  * - The ObjectRow anatomy (row-with-mark 72, its own CSS classes) with
- *   the movement mark: movement-in / movement-out icon 24 on the entity
- *   surface (object mark, §2.1 item 2). Built directly on the row
- *   primitives (not through ObjectRow) because the long-press action
- *   menu (§2.1 item 4) needs usePress's own onLongPress hook.
- * - The end column: Money md with the sign from the direction («+» /
- *   «−» U+2212), ALWAYS text-primary (ق2 — an outgoing amount is not
- *   red, BRIEF 8).
+ *   the movement circle (القرار 85 §3): money-in — a FILLED
+ *   arrow-circle-down-left in role.money-in — or money-out — a HOLLOW
+ *   arrow-circle-up-right in role.money-out — at 28 (size.icon-movement),
+ *   the ONLY mark a money amount may carry (no EntityMark, no other
+ *   container; C5 + §3). Built directly on the row primitives (not
+ *   through ObjectRow) because the long-press action menu (§2.1 item 4)
+ *   needs usePress's own onLongPress hook.
+ * - The end column: Money md with `direction` — the amount takes the
+ *   circle's color and renders UNSIGNED (القرار 85 §1 rule 5: the one
+ *   sign in all of manage is «−» and it means below zero alone).
  * - القرار 78(د) (19/12/2026، بعد مراجعة 0.17.5 على هاتف المالك):
  *   the row reads the DATE ALONE — «صف الحركة يعرض التاريخ وحده،
  *   والوقت يظهر في تفاصيل الحركة عند فتحها». The slot under the
@@ -18,8 +21,14 @@
  *   host's sheet), never in the row. No option was needed — `time`
  *   already carries any host text — but the empty slot now renders
  *   NOTHING (no bare span when there is no line to read).
- * - Draft: the «مسودة» waiting StatusBadge in place of the date (ق3: no
- *   badge on a normal saved row).
+ * - Draft: the «لم يُحفظ» waiting StatusBadge at the END of the second
+ *   line (القرار 85 §2.1/§5); a cancelled row the «ملغاة» neutral badge,
+ *   a text-secondary circle and a struck-through amount (§2.1). One
+ *   badge per row (§5): the problem badge (the `badge` slot — «صارت تحت
+ *   الصفر») over the draft's waiting one.
+ * - §8 fix 2: the long name breaks to TWO lines and the amount keeps its
+ *   column — the money rows' text column shrinks with a 2-line clamped
+ *   title instead of dropping the end column below.
  * - Hidden amounts (§2.1 item 6): «•••• د» with NO sign — the sign rides
  *   on Money, which drops it when hidden.
  * - Screen reader: «خارج، أبو محمد (بقالة النور)، درج الكاش، سالب 3
@@ -27,10 +36,12 @@
  *   78د: the tail reads whatever the host passes (the DATE).
  * - Loading: the Skeleton row in the row's own shape (§0.2 item 1).
  */
-import { t } from '../../i18n/ar';
+import { formatMoney } from '../../lib/format-money';
+import { getMoneyTexts, t } from '../../i18n/ar';
 import { IsolatedText } from '../../lib/isolate';
+import { useAmountVisibility } from '../../lib/amount-visibility';
 import { usePress } from '../../lib/use-press';
-import { MovementInIcon, MovementOutIcon } from '../../icons';
+import { MoneyInIcon, MoneyOutIcon } from '../../icons';
 import { EntityMark } from '../EntityMark/index';
 import { Money } from '../Money/index';
 import { Skeleton } from '../Skeleton/index';
@@ -50,6 +61,8 @@ export function MovementRow({
   direction,
   mark,
   draft = false,
+  cancelled = false,
+  badge,
   time,
   onPress,
   onLongPress,
@@ -67,6 +80,9 @@ export function MovementRow({
   ...rest
 }: MovementRowProps) {
   const { isPressed, pressProps } = usePress({ onPress, onLongPress, disabled });
+  // 23.22: hidden amounts never reach the reader either — the row's own
+  // aria line composes formatMoney with the hidden flag.
+  const { hidden: hiddenForReader } = useAmountVisibility();
   // ح26 (A10): the ladder's landing light (the addendum §2.2) — the
   // timer owns onLandedEnd at hold+fade exactly (ق1).
   useRowLandedEnd(landed, onLandedEnd);
@@ -102,21 +118,40 @@ export function MovementRow({
     isPressed ? 'mds-object-row--pressed' : '',
     disabled ? 'mds-object-row--disabled' : '',
     'mds-movement-row--' + direction,
+    cancelled ? 'mds-movement-row--cancelled' : '',
+    /* §8 fix 2: the money rows' text column shrinks and the title clamps
+       to two lines so the amount never drops below the name. */
+    'mds-movement-row--money-text',
     /* القرار 75(أ): the mark lead rides its own class so the list
-       divider's lead (44 + gap) can follow it in CSS; the bare icon
-       lead is the default. */
+       divider's lead (44 + gap) can follow it in CSS; the circle 28
+       lead is the default (القرار 85 §3). */
     mark !== undefined ? 'mds-movement-row--with-mark' : '',
     className,
   ]
     .filter(Boolean)
     .join(' ');
 
+  // §6 (القرار 85): the reader hears the amount ONCE with its direction
+  // word — «دخل 12 ديناراً و500 فلس» / «خرج 3 دنانير» — from formatMoney
+  // itself; the row never repeats the word (ف19). A draft leads with its
+  // badge word («لم يُحفظ، خرج 8 دنانير») and a cancelled row reads
+  // «ملغاة، كان المبلغ 7 دنانير» — the past form, no direction word.
+  const amountReader = formatMoney(value, {
+    direction: cancelled ? undefined : direction,
+    hidden: hiddenForReader,
+    texts: getMoneyTexts(),
+  }).aria;
   const ariaLabel = [
-    direction === 'out' ? t('sr.movementRowOut') : t('sr.movementRowIn'),
+    ...(cancelled
+      ? [t('movement.badgeCancelled'), `${t('movement.wasAmount')} ${amountReader}`]
+      : [
+          draft && !badge ? t('movement.badgeUnsaved') : '',
+          amountReader,
+        ]),
     label,
     caption,
-    value === null || value === undefined ? t('money.ariaMissing') : '',
-    draft ? t('state.draft') : time ?? '',
+    !cancelled && badge ? badge.label : '',
+    time ?? '',
   ]
     .filter(Boolean)
     .join(t('sr.listSeparator'));
@@ -141,36 +176,58 @@ export function MovementRow({
       {mark !== undefined ? (
         /* A7 (`mark`†): the party's real entity mark when the host opts
            in — the operational exception the app decides, not the
-           default. */
+           default. Money rows lead with the CIRCLE (القرار 85 §3: the
+           circle is the only mark a money amount may carry); `mark`
+           stays the A7 exception the host decides. */
         <EntityMark value={mark} />
       ) : (
-        /* C5 (owner decision 2026-12-13, DIAGNOSIS #62): the movement
-           icon is INFORMATION — it rides bare, NO EntityMark around it,
-           size 20 in text-secondary. The 24-in-a-mark build was the
-           A7 default the owner's C5 ruling now replaces. */
+        /* القرار 85 §3 (replacing C5's bare 20 arrow — decision 58's
+           «سهم رمادي بلا حاوية» becomes «الدائرة بألوانها»): the
+           movement circle at 28 (size.icon-movement) — money-in FILLED
+           green for in, money-out HOLLOW petrol for out — never flipped
+           in RTL (↙ in / ↗ out stay fixed), and a cancelled row's circle
+           turns text-secondary with its amount (§2.1). */
         <span className="mds-movement-row-icon" aria-hidden="true">
-          {direction === 'in' ? <MovementInIcon size={20} /> : <MovementOutIcon size={20} />}
+          {direction === 'in' ? <MoneyInIcon /> : <MoneyOutIcon />}
         </span>
       )}
       <span className="mds-object-row-text">
-        <span className="mds-object-row-title mds-type-body-strong">{label}</span>
-        {caption ? <span className="mds-object-row-caption mds-type-caption">{caption}</span> : null}
+        <span className="mds-object-row-title mds-type-body-strong mds-clamp-2">{label}</span>
+        {(caption ?? '') || draft || cancelled || badge ? (
+          /* §5 (القرار 85): the badge is the LAST thing on the SECOND
+             line — after the caption, dropping to its own line when it
+             does not fit, never truncated. ONE badge per row: the
+             problem badge (the `badge` slot) over the draft's waiting
+             one; a cancelled row keeps «ملغاة» alone. */
+          <span className="mds-object-row-caption mds-type-caption">
+            {/* R3 (check 21): the caption's date digits isolated LTR. */}
+            {typeof caption === 'string' ? IsolatedText({ text: caption }) : caption}
+            {cancelled ? (
+              <StatusBadge tone="neutral" label={t('movement.badgeCancelled')} />
+            ) : !cancelled && badge ? (
+              <StatusBadge tone={badge.tone ?? 'problem'} label={badge.label} />
+            ) : draft ? (
+              <StatusBadge tone="waiting" label={t('movement.badgeUnsaved')} />
+            ) : null}
+          </span>
+        ) : null}
       </span>
       <span className="mds-object-row-end">
         <span className="mds-object-row-value mds-type-amount-row">
-          <Money value={value} flow={direction} />
+          {/* The amount takes the circle's color, unsigned (§1 rule 5).
+              A cancelled row strikes it through in text-secondary (§2.1)
+              — muted carries the color, the CSS the strike. */}
+          <Money value={value} direction={direction} muted={cancelled} />
         </span>
         {/* القرار 78(د): the row's single tail line — the host passes the
-            DATE (the time lives in the movement's details); the slot
-            renders ONLY when it has a line to read (the draft badge, the
-            date, or a trailing node) — a saved row with no tail leaves
-            no empty span (the end column closes at the amount). */}
-        {draft || typeof (trailing ?? time) === 'string' || (trailing ?? time) ? (
+            DATE (the time lives in the movement's details); the badges
+            moved to the second line (القرار 85 §5), so the slot renders
+            ONLY for the date or a trailing node — a row with no tail
+            leaves no empty span (the end column closes at the amount). */}
+        {typeof (trailing ?? time) === 'string' || (trailing ?? time) ? (
           <span className="mds-object-row-time mds-type-caption">
             {/* R3 (check 21): the date digits isolated LTR («24/12»). */}
-            {draft ? (
-              <StatusBadge tone="waiting" label={t('state.draft')} />
-            ) : typeof (trailing ?? time) === 'string' ? (
+            {typeof (trailing ?? time) === 'string' ? (
               IsolatedText({ text: (trailing ?? time) as string })
             ) : (
               (trailing ?? time)

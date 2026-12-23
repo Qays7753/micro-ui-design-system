@@ -169,6 +169,15 @@ function BalanceRowGarden() {
           <BalanceRow label="سلمى الحوراني" caption="متبقٍ على طلب" amount={15} ageDays={5} />
         </Surface>
       </div>
+      {/* القرار 85 §2.3: صفوف الديون بالمعنى — دائرة ممتلئة خضراء «لك»
+          ومفرّغة بترولية «عليك»، والمبلغ بلون دائرته، والقارئ يسمع
+          كلمة الدين («لك 15 ديناراً»). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">لك / عليك بالدائرتين (القرار 85)</span>
+        <Surface>
+          <BalanceRow label="فستان سهرة" caption="متبقٍ على طلب" amount="45.000" direction="in" ageDays={7} />
+          <BalanceRow label="مورد الأقمشة" caption="يستحق 30/11/2026" amount="1,472.000" direction="out" ageDays={2} />
+        </Surface>
+      </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('lab.variant.sentence')}</span>
         <Surface>
           <BalanceRow label="سلمى الحوراني" amount={15} ageDays={5} layout="sentence" />
@@ -226,6 +235,16 @@ function InsightCardGarden() {
           sentence={['قمة الأرباح ', { money: 400 }, ' د']}
           expandable="navigate"
           onNavigate={() => setOpen('nav')}
+        />
+      </div>
+      {/* القرار 85 §2.6 exception: the card's NUMBER is its title and may
+          carry the meaning — «ينقصك 1,069.750» red, with the prepayments
+          line under it (§2.8). */}
+      <div className="lab-row lab-row--full"><span className="lab-label">ينقصك — استثناء الجمل (القرار 85)</span>
+        <InsightCard
+          title="صافي قيمة المشروع"
+          sentence={['إذا حصّلت ما لك ودفعت ما عليك، ينقصك ', { money: '1,069.750', direction: 'loss' }, ' د.']}
+          lines={[{ parts: ['منها ', { money: '275.750', direction: 'out' }, ' د دفعها زبائن لطلبات لم تُسلَّم'] }]}
         />
       </div>
       {open === 'nav' ? <div className="lab-row lab-row--full"><span className="lab-label">تنقّل</span></div> : null}

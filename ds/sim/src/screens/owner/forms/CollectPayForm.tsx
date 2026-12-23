@@ -108,9 +108,19 @@ export function CollectPayForm({
 
   // تحقق حي بالدالة النقيّة نفسها: الحفظ معطّل حتى يكتمل النموذج، وخطأ
   // المنطق يظهر تحت حقله لحظة كتابته (لا فشل حفظ مفاجئ).
+  /* conf93 ج1-4: سداد دفعة دين «عليك» على خط الدين نفسه —
+   *  lockedDebtId من معرّف الدفعة (debt:{id})، فالسداد الكامل
+   *  يسدّد الخط والجزئي يترك الباقي مفتوحًا بتاريخه. */
+  const lockedDebtId =
+    scheduleOcc && direction === 'pay'
+      ? scheduleOcc.scheduleId.replace(/^debt:/, '')
+      : undefined;
   const input = useMemo(
-    () => ({ direction, party, prior, amount: amountFils, fund: fund as never, date: day, note }),
-    [direction, party, prior, amountFils, fund, day, note],
+    () => ({
+      direction, party, prior, amount: amountFils, fund: fund as never, date: day, note,
+      ...(lockedDebtId ? { lockedDebtId } : {}),
+    }),
+    [direction, party, prior, amountFils, fund, day, note, lockedDebtId],
   );
   const preview = useMemo(
     () => collectPay(input, state.debts, SIM_TODAY),
@@ -210,24 +220,19 @@ export function CollectPayForm({
           disabled={!complete}
           save={() => {
             if (!complete || !fund) return;
-            dispatch({ type: 'form/collectPay', input: { ...input, fund } });
-            // conf92 ج1-2: الحفظ من «دفعت» على دفعة دين يمر بـ
-            // payment/pay الذري — العملية وإغلاق الدفعة معًا (PS-4)
-            // وdedupeKey من معرف الدفعة (L4).
-            if (scheduleOcc && direction === 'pay') {
-              dispatch({
-                type: 'payment/pay',
-                input: {
-                  scheduleId: scheduleOcc.scheduleId,
-                  dueOn: scheduleOcc.dueOn,
-                  fund,
-                  amount: scheduleOcc.amount,
-                  op: 'pay',
-                  party: scheduleOcc.name,
-                },
-                dedupeKey: `${scheduleOcc.scheduleId}:${scheduleOcc.dueOn}`,
-              });
-            }
+            /* conf93 ج1 — فعل واحد: occurrence مع الفعل نفسه،
+             *  والمبلغ والصندوق والاسم والتاريخ من النموذج كما
+             *  حفظه المستخدم. لا فعل ثانٍ من الواجهة. */
+            dispatch({
+              type: 'form/collectPay',
+              input: { ...input, fund },
+              ...(scheduleOcc && direction === 'pay'
+                ? { occurrence: { scheduleId: scheduleOcc.scheduleId, dueOn: scheduleOcc.dueOn } }
+                : {}),
+            });
+            // conf93 ج1: فعل واحد — occurrence مع الفعل نفسه
+            // والحارس في reducer (دفعة مدفوعة لا تُدفع ثانية).
+            
             // P-72: الزيادة المحصّلة تُعرض بعد ✓ بلا إغلاق.
             setOverpayPlanned(preview.overpayKept);
             // P-71: الناقص على خط واحد يعرض سؤاله بعد ✓ (يبقى

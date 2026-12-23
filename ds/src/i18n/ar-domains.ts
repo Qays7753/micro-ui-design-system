@@ -31,10 +31,10 @@ export const arDomains = {
   'payment.paid': { kind: 'badge', text: 'دُفع' },
   'payment.remaining': { kind: 'badge', text: 'بقي' },
   'sr.listSeparator': { kind: 'screen-reader', text: '، ' },
-  'sr.movementRowOut': { kind: 'screen-reader', text: 'خارج' },
-  'sr.movementRowIn': { kind: 'screen-reader', text: 'داخل' },
   'transfer.arrow': { kind: 'badge', text: '←' },
-  'sr.transferFrom': { kind: 'screen-reader', text: 'تحويل من {from} إلى {to}' },
+  // القرار 85 §6/ف19: المبلغ نفسه يقرأ «تحويل 20 ديناراً» (من Money)،
+  // فالصف يقرأ الطريق بلا تكرار الكلمة: «من درج الكاش إلى الحساب».
+  'sr.transferRoute': { kind: 'screen-reader', text: 'من {from} إلى {to}' },
   'sr.fundHasDraft': { kind: 'screen-reader', text: 'فيه مسودة' },
   'sr.debtProgress': { kind: 'screen-reader', text: 'دُفع {paid} من {total}' },
   'title.funds': { kind: 'title', text: 'الصناديق' },
@@ -43,6 +43,14 @@ export const arDomains = {
   'state.opened': { kind: 'badge', text: 'فُتح:' },
   'state.pressed': { kind: 'badge', text: 'مرات الضغط:' },
   'lab.h.movementRow': { kind: 'title', text: 'صف حركة مالية' },
+  // القرار 85 §2.1: شارات صف الحركة — «لم يُحفظ» للمسودة (كانت
+  // «مسودة»)، و«ملغاة» للملغاة، و«صارت تحت الصفر» للحركة التي
+  // عبّرت الصندوق (تعرضها الشاشة عبر خانة الشارة وحدها).
+  'movement.badgeUnsaved': { kind: 'badge', text: 'لم يُحفظ' },
+  'movement.badgeCancelled': { kind: 'badge', text: 'ملغاة' },
+  'movement.badgeBelowZero': { kind: 'badge', text: 'صارت تحت الصفر' },
+  // §6: القارئ يسمع «ملغاة، كان المبلغ 7 دنانير».
+  'movement.wasAmount': { kind: 'screen-reader', text: 'كان المبلغ' },
   'lab.h.transferRow': { kind: 'title', text: 'صف تحويل صندوقين' },
   'lab.h.fundCard': { kind: 'title', text: 'بطاقة صندوق ورصيده' },
   'lab.h.debtCard': { kind: 'title', text: 'بطاقة دين ودفعاته' },

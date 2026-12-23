@@ -45,6 +45,27 @@
 }
 
 /* Progress and the action follow at 12 gaps. */
+/* القرار 85 §2.3/§3: the debt circle at 28 beside the amount — the
+   value line carries [circle][لك 45.000 د] with the meaning's color. */
+.mds-debt-card-value {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-2xs);
+}
+
+.mds-debt-card-circle {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.mds-debt-card-circle--in {
+  color: var(--mds-role-money-in);
+}
+
+.mds-debt-card-circle--out {
+  color: var(--mds-role-money-out);
+}
+
 .mds-debt-card-progress {
   margin-top: var(--mds-space-12);
 }

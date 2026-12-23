@@ -75,7 +75,7 @@ describe('الخط الرفيع بين الصفوف — القرار 78ج (كل 
     expect(css).toContain('calc(var(--mds-size-entity-64) + var(--mds-layout-row-gap))');
   });
 
-  it('MovementRow: the rows carry the marker and the icon/mark lead pair', () => {
+  it('MovementRow: the rows carry the marker and the circle-28/mark lead pair (القرار 85 §8)', () => {
     const { container } = render(
       <div>
         <MovementRow label="أبو محمد" value="2500" direction="in" time="10:42" />
@@ -84,7 +84,9 @@ describe('الخط الرفيع بين الصفوف — القرار 78ج (كل 
     );
     expect(container.querySelectorAll('[data-ds-row]')).toHaveLength(2);
     const css = cssOf('MovementRow/MovementRow.css');
-    expect(css).toContain('var(--mds-layout-row-divider-inset-20) + var(--mds-layout-row-gap)');
+    // the circle 28 (size.icon-movement) is the default lead; the A7 mark
+    // lead composes the 44 half as before.
+    expect(css).toContain('var(--mds-layout-row-divider-inset-28) + var(--mds-layout-row-gap)');
     expect(css).toContain('var(--mds-layout-row-divider-inset-44) + var(--mds-layout-row-gap)');
   });
 
@@ -111,7 +113,7 @@ describe('الخط الرفيع بين الصفوف — القرار 78ج (كل 
     expect(cssOf('LedgerRow/LedgerRow.css')).toContain('mds-row-divider-lead');
   });
 
-  it('TransferRow: the rows carry the marker and the icon/mark lead pair', () => {
+  it('TransferRow: the rows carry the marker and the circle-28/mark lead pair (القرار 85 §8)', () => {
     const { container } = render(
       <div>
         <TransferRow from="درج الكاش" to="الحساب" value="1200" caption="توريد" time="10:00" />
@@ -120,7 +122,7 @@ describe('الخط الرفيع بين الصفوف — القرار 78ج (كل 
     );
     expect(container.querySelectorAll('[data-ds-row]')).toHaveLength(2);
     const css = cssOf('TransferRow/TransferRow.css');
-    expect(css).toContain('var(--mds-layout-row-divider-inset-20) + var(--mds-layout-row-gap)');
+    expect(css).toContain('var(--mds-layout-row-divider-inset-28) + var(--mds-layout-row-gap)');
     expect(css).toContain('var(--mds-layout-row-divider-inset-44) + var(--mds-layout-row-gap)');
   });
 

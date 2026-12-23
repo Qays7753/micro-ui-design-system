@@ -13,19 +13,56 @@
   flex-shrink: 0;
 }
 
-/* C5 (owner decision 2026-12-13, DIAGNOSIS #62): the movement icon is
-   information — it rides bare, NO EntityMark around it, size 20 in
-   text-secondary. The icon carries no state of its own (the row's own
-   press paints); it only names the direction the text doesn't spell
-   out at a glance. */
+/* القرار 85 §3 (replacing C5's bare 20 gray arrow): the movement
+   circle at 28 (size.icon-movement) — FILLED green (role.money-in) for
+   in, HOLLOW petrol (role.money-out) for out. «الرقم الذي معه دائرة
+   يأخذ لونها» — the amount follows through Money's direction classes.
+   A cancelled row's circle turns text-secondary (§2.1); the disabled
+   row keeps the disabled ink. */
 .mds-movement-row-icon {
   display: inline-flex;
   flex-shrink: 0;
+}
+
+.mds-movement-row--in .mds-movement-row-icon {
+  color: var(--mds-role-money-in);
+}
+
+.mds-movement-row--out .mds-movement-row-icon {
+  color: var(--mds-role-money-out);
+}
+
+.mds-movement-row--cancelled .mds-movement-row-icon {
   color: var(--mds-color-text-secondary);
 }
 
 .mds-movement-row--disabled .mds-movement-row-icon {
   color: var(--mds-color-disabled-fg);
+}
+
+/* §2.1 (القرار 85): a cancelled movement strikes its amount through in
+   text-secondary — Money's muted carries the color, this the strike. */
+.mds-movement-row--cancelled .mds-money-value {
+  text-decoration: line-through;
+}
+
+/* §5 (القرار 85): the badge is the LAST thing on the second line — a
+   breath between the caption and the badge, wrapping as one unit when
+   the line does not fit it, never truncated. */
+.mds-movement-row .mds-object-row-caption .mds-status-badge {
+  margin-inline-start: var(--mds-space-2xs);
+}
+
+/* §8 fix 2 (القرار 85): the long name breaks to TWO lines and the
+   amount keeps its column. The shared anatomy grows the text column to
+   max-content and never shrinks it, so a long title drops the END
+   column below (flex-wrap); the money rows invert that — the text
+   column shrinks, the title clamps to two lines (the OrderRow clamp
+   pair both engines honor), and the amount never leaves its row. */
+.mds-movement-row--money-text .mds-object-row-text {
+  flex-basis: auto;
+  flex-shrink: 1;
+  min-inline-size: 0;
 }
 
 /* Loading end block (VISUAL-REVIEW-B item 6): the % skeleton inside the
@@ -36,13 +73,13 @@
   inline-size: 30%;
 }
 
-/* القرار 75(أ) — the divider lead this row hands its list surface: the
-   bare icon lead (20 + its gap, the row-divider-inset token pair's icon
-   value) is the default; the mark lead composes the 44 half below. The
-   line starts at the text's own start, never under the icon. */
+/* القرار 75(أ) + 85 §8 — the divider lead this row hands its list
+   surface: the CIRCLE 28 lead (the row-divider-inset token's 28 value)
+   is the default; the mark lead composes the 44 half below. The line
+   starts at the text's own start, never under the circle. */
 .mds-movement-row {
   --mds-row-divider-lead: calc(
-    var(--mds-layout-row-divider-inset-20) + var(--mds-layout-row-gap)
+    var(--mds-layout-row-divider-inset-28) + var(--mds-layout-row-gap)
   );
 }
 

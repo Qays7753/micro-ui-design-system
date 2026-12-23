@@ -142,3 +142,24 @@ describe('DataTable (BATCH2-SPECS §1.16)', () => {
     expect(bdi?.getAttribute('dir')).toBe('auto');
   });
 });
+
+
+describe('DataTable القرار 85 (§2.4)', () => {
+  it('the money cell object renders through Money in the meaning color — positives green, negatives red', () => {
+    const { container } = render(
+      <DataTable
+        label="أشهر"
+        items={[
+          ['الشهر', 'الربح'],
+          ['10/2026', { money: '320.000', direction: 'in' }],
+          // توضيح 1: the loss is a POSITIVE value — «خسارتك 140.000» red, no sign.
+          ['11/2026', { money: '140.000', direction: 'loss' }],
+        ]}
+      />,
+    );
+    const moneys = container.querySelectorAll('.mds-data-table-cell .mds-money');
+    expect(moneys).toHaveLength(2);
+    expect(moneys[0]?.classList.contains('mds-money--in')).toBe(true);
+    expect(moneys[1]?.classList.contains('mds-money--loss')).toBe(true);
+  });
+});

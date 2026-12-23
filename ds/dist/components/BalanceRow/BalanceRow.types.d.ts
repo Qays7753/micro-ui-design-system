@@ -15,8 +15,16 @@ export interface BalanceRowProps extends Omit<HTMLAttributes<HTMLDivElement>, 'l
      *  with «يستحق 30/11 · طلب 1175» inside), and a NODE caption passes
      *  through untouched (the host's own markup). */
     caption?: string | ReactNode;
-    /** The remaining amount — no sign, no direction color (ق2). */
+    /** The remaining amount — no sign (ق2); `direction` colors it. */
     amount: MoneyInput;
+    /** The unified money meaning (القرار 85 §2.3): in = «لك» — the FILLED
+     *  green circle (money-in) leads and the amount rides role.money-in;
+     *  out = «عليك» — the HOLLOW petrol circle (money-out) and
+     *  role.money-out. Row layout only: the sentence layout is a sentence
+     *  and its amount keeps the text color (§2.6). The reader hears the
+     *  debt word the visual omits — «لك 45 ديناراً» (§6, through Money's
+     *  srDebt). */
+    direction?: 'in' | 'out';
     /** The age in DAYS from the server — the row formats it through the
      *  shared age words (ق1: the same table for the same inputs). */
     ageDays?: number;

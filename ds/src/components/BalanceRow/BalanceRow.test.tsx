@@ -85,17 +85,18 @@ describe('BalanceRow mark† (A7 — C5)', () => {
   });
 });
 
-describe('139 (مراجعة الهاتف): the row name crops WITH the ellipsis — the shared truncate quartet', () => {
-  it('the name carries the shared mds-truncate class (the quartet\'s one owner lives in base.css)', () => {
+describe('139 → القرار 85 §8 fix 2: the row name breaks to TWO lines — the shared clamp septet', () => {
+  it('the name carries the shared mds-clamp-2 class (the two-line clamp\'s one owner lives in base.css)', () => {
     const { container } = render(
       <BalanceRow label="خالد الزعبي — مستحق طويل جداً للاختبار" amount={12.5} onPress={() => {}} />,
     );
     const name = container.querySelector('.mds-balance-row-name') as HTMLElement;
-    expect(name.classList.contains('mds-truncate')).toBe(true);
-    // and the shared quartet is the mds-truncate rule in base.css with the
-    // ellipsis — never a bespoke local crop block (ds-dup: one owner).
+    // القرار 85 §8 fix 2 supersedes #139's one-line ellipsis for the money
+    // rows: the long name breaks to two lines and the amount keeps its
+    // column — the clamp pair both engines honor, one owner (ds-dup).
+    expect(name.classList.contains('mds-clamp-2')).toBe(true);
     const baseCss = readFileSync(join(__dirname, '../../base.css'), 'utf8');
-    expect(baseCss).toMatch(/\.mds-truncate\s*\{[^}]*text-overflow:\s*ellipsis/s);
+    expect(baseCss).toMatch(/\.mds-clamp-2\s*\{[^}]*line-clamp:\s*2/s);
   });
 
   it('the local rule keeps ONLY place and ink — the crop trio moved to the shared owner', () => {
@@ -160,5 +161,36 @@ describe('BalanceRow boxes-grid contracts (البند 153 — 75أ.2/أ.3)', () 
     act(() => { vi.advanceTimersByTime(64); });
     expect(onLandedEnd).toHaveBeenCalledTimes(1);
     vi.useRealTimers();
+  });
+});
+
+
+describe('BalanceRow القرار 85 (MICRO-MONEY-3.0 §2.3)', () => {
+  it('direction in: the FILLED green circle leads and the amount rides role.money-in', () => {
+    const { container } = render(<BalanceRow label="فستان سهرة" caption="متبقٍ على طلب" amount="45.000" direction="in" />);
+    expect(container.querySelector('.mds-balance-row--with-circle')).not.toBeNull();
+    expect(container.querySelector('.mds-balance-row--in')).not.toBeNull();
+    expect(container.querySelector('.mds-balance-row-circle svg')?.getAttribute('width')).toBe('28');
+    expect(container.querySelector('.mds-money--in')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'BalanceRow.css'), 'utf8');
+    expect(css).toMatch(/--in \.mds-balance-row-circle\s*\{[^}]*--mds-role-money-in/s);
+    expect(css).toMatch(/--with-circle\s*\{[^}]*--mds-layout-row-divider-inset-28/s);
+  });
+
+  it('direction out: the HOLLOW petrol circle with a petrol amount', () => {
+    const { container } = render(<BalanceRow label="مورد الأقمشة" caption="يستحق 30/11" amount="1,472.000" direction="out" />);
+    expect(container.querySelector('.mds-balance-row--out')).not.toBeNull();
+    expect(container.querySelector('.mds-money--out')).not.toBeNull();
+  });
+
+  it('the reader hears the debt word the visual omits — «لك 45 ديناراً» (§6)', () => {
+    const { container } = render(<BalanceRow label="سلمى" amount={45} direction="in" />);
+    expect(container.querySelector('.mds-visually-hidden')?.textContent).toContain('لك 45');
+  });
+
+  it('the sentence layout ignores the direction — a sentence keeps the text color (§2.6)', () => {
+    const { container } = render(<BalanceRow label="سلمى" amount={45} direction="in" layout="sentence" />);
+    expect(container.querySelector('.mds-balance-row--with-circle')).toBeNull();
+    expect(container.querySelector('.mds-money--in')).toBeNull();
   });
 });

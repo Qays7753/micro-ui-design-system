@@ -72,21 +72,13 @@ export declare const arDomains: {
         readonly kind: "screen-reader";
         readonly text: "، ";
     };
-    readonly 'sr.movementRowOut': {
-        readonly kind: "screen-reader";
-        readonly text: "خارج";
-    };
-    readonly 'sr.movementRowIn': {
-        readonly kind: "screen-reader";
-        readonly text: "داخل";
-    };
     readonly 'transfer.arrow': {
         readonly kind: "badge";
         readonly text: "←";
     };
-    readonly 'sr.transferFrom': {
+    readonly 'sr.transferRoute': {
         readonly kind: "screen-reader";
-        readonly text: "تحويل من {from} إلى {to}";
+        readonly text: "من {from} إلى {to}";
     };
     readonly 'sr.fundHasDraft': {
         readonly kind: "screen-reader";
@@ -119,6 +111,22 @@ export declare const arDomains: {
     readonly 'lab.h.movementRow': {
         readonly kind: "title";
         readonly text: "صف حركة مالية";
+    };
+    readonly 'movement.badgeUnsaved': {
+        readonly kind: "badge";
+        readonly text: "لم يُحفظ";
+    };
+    readonly 'movement.badgeCancelled': {
+        readonly kind: "badge";
+        readonly text: "ملغاة";
+    };
+    readonly 'movement.badgeBelowZero': {
+        readonly kind: "badge";
+        readonly text: "صارت تحت الصفر";
+    };
+    readonly 'movement.wasAmount': {
+        readonly kind: "screen-reader";
+        readonly text: "كان المبلغ";
     };
     readonly 'lab.h.transferRow': {
         readonly kind: "title";

@@ -61,62 +61,17 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
 
 /* === M4 — الأوراق (ح05–ح07) === */
 
-/* تعارض 8 — المكتبة تُركِّب الورقة فورًا بلا حركة دخول (Sheet.css لا قاعدة
-   دخول أصلًا) وتُغلق بمدة exit العامة 200 بمنحنى exit؛ الملحق يطلب دخولًا
-   lg 360 بـmicro (ح05) وخروجًا exit.lg 250 (ح06). التجاوز داخل نطاق الحركة
-   بلا تعديل ds/src: الدخول keyframes تُركَّب مع اللوحة والستار معًا، والخروج
-   يعاد تعريفه بقيم الملحق. عند النقل تدخل القواعد Sheet.css نفسه وتُحذف
-   من هنا (REPORT-MOTION «تعارض مع المكتبة» 8). */
-
-/* ح05 — فتح الورقة: اللوحة translateY(100%)→0 والستار opacity 0→1 معًا،
-   lg 360 بـmicro. بلا fill: تنتهي إلى transform:none فلا تتعارض مع سحب
-   الإصبع (inline transform) ولا مع حركة الإغلاق بعدها. والسحب أثناء الدخول
-   يلغيها (قاعدة .mds-sheet--dragging أدناه) — لا شيء يمنع اللمس 3.5-1. */
-@keyframes ds-sheet-in {
-  from {
-    transform: translateY(100%);
-  }
-  to {
-    transform: none;
-  }
-}
-
-@keyframes ds-sheet-scrim-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-[data-ds-motion-tier] .mds-sheet .mds-sheet-panel {
-  animation: ds-sheet-in
-    calc(var(--ds-motion-duration-lg) * var(--ds-motion-scale)) var(--ds-motion-ease-micro);
-}
-
-[data-ds-motion-tier] .mds-sheet .mds-sheet-scrim {
-  animation: ds-sheet-scrim-in
-    calc(var(--ds-motion-duration-lg) * var(--ds-motion-scale)) var(--ds-motion-ease-micro);
-}
-
-/* الإصبع على منطقة القبض أثناء الدخول: الحركة تُلغى فورًا والورقة تتبعه. */
-[data-ds-motion-tier] .mds-sheet--dragging .mds-sheet-panel {
-  animation: none;
-}
-
-/* ح06 — إغلاق الورقة: exit.lg 250 بمنحنى exit (المكتبة exit العامة 200).
-   السائق ×0.75 (قاعدة 3.9) = 270 للدخول و187.5 للخروج (جدول الملحق يقرّبها
-   إلى 190). المدة نفسها للستار. */
-[data-ds-motion-tier] .mds-sheet--closing .mds-sheet-panel {
-  transition: transform
-    calc(var(--ds-motion-exit-lg) * var(--ds-motion-scale)) var(--ds-motion-ease-exit);
-}
-
-[data-ds-motion-tier] .mds-sheet--closing .mds-sheet-scrim {
-  transition: opacity
-    calc(var(--ds-motion-exit-lg) * var(--ds-motion-scale)) var(--ds-motion-ease-exit);
-}
+/* النقل (أمر المنسق، الجزء 2): حركة دخول الورقة وخروجها ودرجاتها المقصّرة
+   عاشت هنا وحدها (تعارض 8 — إثبات host-check: التطبيق الفارغ يركّب الورقة
+   في مكانها النهائي من أول إطار) فانتقلت إلى Sheet.css نفسها: المفاتيح
+   mds-sheet-in وmds-sheet-scrim-in وmds-sheet-in-reduced والقواعد
+   (الدخول بلا نطاق، والإلغاء عند السحب، والإغلاق، والقناتان المقصّرتان
+   data-ds-motion-reduced وprefers-reduced-motion) — القيم نفسها من رموز
+   motion في tokens (lg 360 ميكرو، exit.lg 250، xs 120، exit.xs 80).
+   بقي هنا قناة السائق وحدها (ت3: ×0.75) — القناة، لا القاعدة؛ والقاعدة
+   المنقولة لا تعيش في مكانين. اسم الحركة عقد: جسر الأوراق أدناه
+   (sheetMotionBridge) يستمع إلى animationend باسمي mds-sheet-in
+   وmds-sheet-in-reduced. */
 
 /* وضع السائق (ت3): مدد الأوراق ×0.75 من ح05/ح06. */
 [data-ds-motion-profile='driver'] .mds-sheet .mds-sheet-panel {
@@ -141,40 +96,6 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
   transition-duration: calc(
     var(--ds-motion-exit-lg) * var(--ds-motion-scale) * var(--ds-motion-driver-factor)
   );
-}
-
-/* تقليل الحركة (ح05/ح06 المستويات): الدخول بلا انزلاق — الورقة في مكانها
-   وتتلاشى xs 120، والإغلاق يخفت exit.xs 80. ملاحظة معلنة: عقد المكتبة
-   ينتظر transitionend على transform لاستدعاء onDismiss، فالتحويل يبقى
-   بمدة 80 هي نفسها — إزاحة 80ms لا تُدرَك ويخرج الحدث في وقته (تعارض 9). */
-@keyframes ds-sheet-in-reduced {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-[data-ds-motion-reduced='true'] .mds-sheet .mds-sheet-panel {
-  animation: ds-sheet-in-reduced
-    calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale)) var(--ds-motion-ease-micro);
-}
-
-[data-ds-motion-reduced='true'] .mds-sheet .mds-sheet-scrim {
-  animation: ds-sheet-scrim-in
-    calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale)) var(--ds-motion-ease-micro);
-}
-
-[data-ds-motion-reduced='true'] .mds-sheet--closing .mds-sheet-panel {
-  transition: transform calc(var(--ds-motion-exit-xs) * var(--ds-motion-scale)) linear,
-    opacity calc(var(--ds-motion-exit-xs) * var(--ds-motion-scale)) linear;
-  opacity: 0;
-}
-
-[data-ds-motion-reduced='true'] .mds-sheet--closing .mds-sheet-scrim {
-  transition: opacity calc(var(--ds-motion-exit-xs) * var(--ds-motion-scale)) linear;
-  opacity: 0;
 }
 
 /* === M5 — الشاشات (ح08–ح11) === */
@@ -332,18 +253,10 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
     calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale)) var(--ds-motion-ease-micro);
 }
 
-/* ح11 — حد الأشرطة: المكتبة تظهر/تخفي الـborder نفسه فتغيّر التخطيط 1px
-   (تعارض 10)؛ النطاق يبقيه دائمًا شفافًا وينقل اللون فقط — xs 120 ميكرو
-   بلا تغيير تخطيط. عند النقل تدخل القاعدة ContextBar.css نفسها. */
-[data-ds-motion-tier] .mds-context-bar {
-  border-bottom: var(--mds-border-hairline) solid transparent;
-  transition: border-color calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale))
-    var(--ds-motion-ease-micro);
-}
-
-[data-ds-motion-tier] .mds-context-bar--scrolled {
-  border-bottom-color: var(--mds-color-surface-edge);
-}
+/* ح11 — حد الأشرطة: النقل (الجزء 2): القاعدة في ContextBar.css من
+   المكتبة — الحد موجود دائماً وشفاف في الراحة، واللون وحده ينتقل في
+   xs 120 ميكرو بلا تغيير تخطيط (تعارض 10 مغلق بإثبات host-check:
+   التطبيق الفارغ كان يركّب الحد بلا انتقال). */
 
 
 /* === M6 — الأرقام والإخفاء (ح17/ح18) === */
@@ -500,13 +413,10 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
   animation: none;
 }
 
-/* ح18 — إظهار المبالغ: خريطة 8.2 تحذف quick 160 وتحل محله xs 120 —
-   شيم المدة داخل نطاق الحركة (المنحنى شيمه تعارض 2 من M1)، فالتلاشي
-   المتقاطع للمكتبة يجري 120 ميكرو بلا انزياح ولا تغيير ارتفاع. عند
-   النقل: القيم تتحدث في tokens وتُحذف الشيم. */
-[data-ds-motion-tier] .mds-money-visual {
-  animation-duration: calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale));
-}
+/* ح18 — إظهار المبالغ: الشيم ميتة وحُذفت (النقل، الجزء 2): المكتبة
+   نفسها تجري تلاشي الإظهار في xs 120 ميكرو في Money.css
+   (mds-money-swap بvar(--mds-motion-duration-xs)) والتقصير عندها —
+   فالقيمة نفسها من المصدر الواحد ولا تعيش القاعدة في مكانين. */
 
 /* === M7 — الحالات (ح24–ح29، ح31) والحفظ داخل الزر (ح40، §6.1 مانج) === */
 
@@ -573,42 +483,17 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
       calc(var(--ds-motion-landed-reduced-hold) * var(--ds-motion-scale)) both;
 }
 
-/* ح27 — Toast: الدخول opacity + translateY(16) في toast.in 200 ميكرو
-   (تعارض 13: المكتبة بلا حركة أصلًا)، والخروج بـtoast.out 120 exit عبر
-   صنف طور الإغلاق من useToastExit. تقليل الحركة: بلا انزياح. */
-[data-ds-motion-tier] .mds-toast {
-  animation: sim-toast-in calc(var(--ds-motion-toast-in) * var(--ds-motion-scale))
-    var(--ds-motion-ease-micro);
-}
+/* ح27 — Toast: النقل (الجزء 2، بعد الورقة): الدخول (opacity+رفع 16 في
+   toast.in 200 ميكرو) والخروج (تلاشٍ toast.out 120 exit على صنف طور
+   الإغلاق mds-toast--closing الذي يضيفه useToastExit) والتقصير (بلا
+   انزياح) — كلها في Toast.css من المكتبة (تعارض 13 مغلق بإثبات
+   host-check: التطبيق الفارغ كان يركّب التوست بلا حركة). القيم نفسها
+   من رموز motion، والمحاكاة بدّلت صنفها sim-toast--closing إلى صنف
+   المكتبة mds-toast--closing فلا تعيش القاعدة في مكانين. */
 
-@keyframes sim-toast-in {
-  from {
-    opacity: 0;
-    transform: translateY(calc(var(--ds-motion-toast-shift) * -1px));
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.sim-toast--closing {
-  opacity: 0;
-  transition: opacity calc(var(--ds-motion-toast-out) * var(--ds-motion-scale))
-    var(--ds-motion-ease-exit);
-}
-
-[data-ds-motion-reduced='true'] .mds-toast {
-  animation-name: sim-fade-in;
-}
-
-/* ح31 — نقاط غير المقروء: الظهور والاختفاء opacity فقط في dot 120 ميكرو
-   بلا transform (شيم إن كانت النقطة بلا انتقال). عند النقل تدخل
-   NotificationsButton.css نفسها. */
-[data-ds-motion-tier] .mds-notifications-dot {
-  transition: opacity calc(var(--ds-motion-dot) * var(--ds-motion-scale))
-    var(--ds-motion-ease-micro);
-}
+/* ح31 — نقاط غير المقروء: النقل (الجزء 2): انتقال opacity للنقطة في
+   dot 120 ميكرو داخل NotificationsButton.css من المكتبة — القيمة نفسها
+   من الرموز ولا قاعدة في مكانين. */
 
 /* ح28 — بوابة الهيكل: الصنف التنازلي على الحاوي (المحتوى يحل محل الهيكل
    بتلاشٍ to-content 200 ميكرو). */

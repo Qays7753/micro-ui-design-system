@@ -21,6 +21,7 @@ import { useAmountVisibility } from '../../lib/amount-visibility';
 import { IsolatedText } from '../../lib/isolate';
 import { usePress } from '../../lib/use-press';
 import { formatMoney } from '../../lib/format-money';
+import { MoneyInIcon, MoneyOutIcon } from '../../icons';
 import { EntityMark } from '../EntityMark/index';
 import { Money } from '../Money/index';
 import { PaymentProgress } from '../PaymentProgress/index';
@@ -61,6 +62,9 @@ export function DebtCard({
   useRowLandedEnd(landed, onLandedEnd);
 
   const debtFlow = debt === 'owed-to-you' ? 'forYou' : 'againstYou';
+  // القرار 85 §2.3: the debt side IS the meaning — لك = in (green),
+  // عليك = out (petrol); the circle beside the amount carries it.
+  const debtDirection = debt === 'owed-to-you' ? 'in' : 'out';
 
   if (loading) {
     return (
@@ -129,8 +133,15 @@ export function DebtCard({
           ) : null}
         </span>
         <span className="mds-debt-card-end">
-          <span className="mds-type-amount-row">
-            <Money value={value} debt={debtFlow} />
+          <span className="mds-type-amount-row mds-debt-card-value">
+            {/* القرار 85 §2.3/§3: the debt circle at 28 beside the
+                amount — FILLED green for «لك», HOLLOW petrol for
+                «عليك» — and the amount takes its color through the
+                unified direction. */}
+            <span className={`mds-debt-card-circle mds-debt-card-circle--${debtDirection}`} aria-hidden="true">
+              {debtDirection === 'in' ? <MoneyInIcon /> : <MoneyOutIcon />}
+            </span>
+            <Money value={value} debt={debtFlow} direction={debtDirection} />
           </span>
           {tone === 'overdue' ? (
             <StatusBadge tone="waiting" label={t('debt.overdue')} />
@@ -142,7 +153,7 @@ export function DebtCard({
       </span>
       {!contextHidden && paid !== undefined && total !== undefined && tone !== 'done' ? (
         <span className="mds-debt-card-progress">
-          <PaymentProgress value={paid} total={total} />
+          <PaymentProgress value={paid} total={total} direction={debtDirection} />
         </span>
       ) : null}
       {tone !== 'done' && action ? <span className="mds-debt-card-action">{action}</span> : null}

@@ -5,7 +5,7 @@
  * البيانات (booking/undoConfirmArrival وbooking/undoReceivedMoney).
  *
  * النموذج: سطر تراجع «حُذف من المتتبّع» في «الطلبات» نفسه (useToastExit
- * + sim-toast-undo + sim-toast--closing).
+ * + sim-toast-undo + mds-toast--closing).
  */
 import { useState } from 'react';
 import { Toast } from '@micro/ds';
@@ -63,7 +63,7 @@ export function useDecisionToast() {
             تراجع
           </button>
         }
-        className={toastExit.closing ? 'sim-toast--closing' : undefined}
+        className={toastExit.closing ? 'mds-toast--closing' : undefined}
       />
     ) : null;
 
