@@ -1856,6 +1856,10 @@ export declare const arDomains: {
         readonly kind: "title";
         readonly text: "رقاقة سياق السؤال";
     };
+    readonly 'lab.h.askContextChipCaption': {
+        readonly kind: "title";
+        readonly text: "سطران: المشروع والتعليق";
+    };
     readonly 'lab.h.askUserMessage': {
         readonly kind: "title";
         readonly text: "رسالة المستخدم";

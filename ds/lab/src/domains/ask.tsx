@@ -29,6 +29,9 @@ function AskContextChipGarden() {
   // content. The full-width row stretched it to 328px of mostly empty
   // bar; a plain lab-row (align-items: center) lets it take its content
   // width like it does in the app's panel header.
+  // MICRO-ASK-CHAT-1.0 §2.1 (decision 84's option): the caption sample —
+  // the header's TWO lines (project in label-strong + caret 16, and the
+  // «من: …» line in micro's size at weight 400).
   return (
     <div>
       <div className="lab-row"><span className="lab-label">{t('state.normal')}</span>
@@ -36,6 +39,9 @@ function AskContextChipGarden() {
       </div>
       <div className="lab-row"><span className="lab-label">{t('state.short')}</span>
         <AskContextChip label="المالية" />
+      </div>
+      <div className="lab-row"><span className="lab-label">{t('lab.h.askContextChipCaption')}</span>
+        <AskContextChip label="ورشة الياسمين للخياطة" caption="من: مشروعي الآن" />
       </div>
     </div>
   );
