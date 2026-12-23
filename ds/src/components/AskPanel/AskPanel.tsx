@@ -635,7 +635,13 @@ export function AskPanel({
               <>
                 <textarea
                   ref={field}
-                  className="mds-ask-panel-field mds-text-field-input mds-type-body"
+                  /* §3.1 (0.20.0): ONE border — the BOX's own. The field no
+                   * longer borrows the forms' text-field class (the «frame
+                   * in a frame» root: the forms class painted its own
+                   * border and 56 floor INSIDE the composer) — the field
+                   * carries its OWN anatomy in AskPanel.css, nothing
+                   * counter-ruled. */
+                  className="mds-ask-panel-field mds-type-body"
                   aria-label={t('ask.askMicro')}
                   placeholder={placeholder ?? t('ask.fieldPlaceholder')}
                   value={text}

@@ -512,7 +512,8 @@ export const tokens = {
       "sm": 28,
       "lg": 96
     },
-    "hero-headline-min-height": 192
+    "hero-headline-min-height": 192,
+    "ask-landing-symbol": 64
   },
   "motion": {
     "duration": {

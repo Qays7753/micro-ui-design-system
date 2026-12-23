@@ -49,6 +49,34 @@ describe('conf93 ج3 — شكل مواعيد الدفع (§3)', () => {
     );
     expect(back).toBeTruthy();
     expect(document.body.textContent).toContain('مواعيد الدفع');
+    /* conf94 ب2-1: الرأس وحده — عنوان section الكبير تحته
+       محذوف (لا تكرار). */
+    const titles = [...document.querySelectorAll('.mds-type-title-section, h2')]
+      .filter((t) => (t.textContent ?? '').trim() === 'مواعيد الدفع');
+    expect(titles.length).toBe(0);
+    /* ب2-2: الجسم بصنف الشاشات الفرعية (هامشها ومسافاتها). */
+    expect(document.querySelector('.sim-screen__body')).toBeTruthy();
+  });
+
+  test('P1ب: صفوف كل مجموعة داخل Surface واحدة بفواصل المكتبة', async () => {
+    await act(async () => {
+      render(
+        <SimProvider>
+          <PaymentSchedulesScreen />
+        </SimProvider>,
+      );
+    });
+    await settle(300);
+    /* conf94 ب2-3: كل Section يحوي Surface واحدة داخلها الصفوف
+       (بلا سطح لكل صف). */
+    const sections = [...document.querySelectorAll('section.mds-section')];
+    expect(sections.length).toBeGreaterThanOrEqual(1);
+    for (const sec of sections) {
+      const surfaces = sec.querySelectorAll('.mds-surface');
+      expect(surfaces.length).toBe(1);
+      expect(surfaces[0]!.querySelectorAll('[data-ds-check="object-row"]').length)
+        .toBeGreaterThanOrEqual(1);
+    }
   });
 
   test('P2: ضغط الصف يفتح التفاصيل وفيها «عدّل»', async () => {

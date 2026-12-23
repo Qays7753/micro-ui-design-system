@@ -393,35 +393,60 @@
   animation: none;
 }
 
-/* The box (K2.5 + 75(ز5)): surface floor, surface-edge hairline,
-   radius.xl, FLOATING — elevation.float over the conversation (it
-   passes under with the short fade); the screen's margins ride the
-   writing area's own padding (layout.sheet-padding = the screen
-   margin floor). One row: the field grows inside, the trailing
-   button glued to the box's bottom end. */
+/* The box (K2.5 + 75(ز5) + §3.1 of the 0.20.0 spec): ONE border —
+   border.field in border-field on the surface floor, radius.signature-
+   outer (28), FLOATING — elevation.float over the conversation (it
+   passes under with the short fade). §3.1's one-line height is
+   size.field (56): the touch row (48) between walls derived from the
+   tokens themselves — (56 − the two hairlines − 48) / 2 each side. The
+   focus answers on the SAME border (no second ring): it turns the
+   role's focus-ring color while the field is touched. */
 .mds-ask-panel-box {
+  --mds-ask-box-pad: calc(
+    (var(--mds-size-field) - 2 * var(--mds-border-field) - var(--mds-size-touch-min)) / 2
+  );
   display: flex;
   align-items: flex-end;
-  gap: var(--mds-space-8);
+  gap: var(--mds-space-4);
   background-color: var(--mds-color-surface);
-  border: var(--mds-border-field) solid var(--mds-color-surface-edge);
-  border-radius: var(--mds-radius-xl);
+  border: var(--mds-border-field) solid var(--mds-color-border-field);
+  border-radius: var(--mds-radius-signature-outer);
   /* القرار 75(ز5): the box FLOATS — elevation.float over the
      conversation that passes under it (K2.5's «بلا ظل» steps aside for
      the decision's own letter: العائم يحمل الظل). */
   box-shadow: var(--mds-elevation-float);
-  padding: var(--mds-space-8);
+  min-block-size: var(--mds-size-field);
+  box-sizing: border-box;
+  padding: var(--mds-ask-box-pad);
 }
 
-/* The composed field: 1 → quality.ask-input-max-lines lines, the
-   growth capped by the line-height token (no JS px math), NO resize
-   handle (the iOS Safari support lint). 16px floor rides type.body. */
+/* §3.1: the focus is the SAME border — role.focus-ring, no second
+   ring anywhere on the composer. */
+.mds-ask-panel-box:focus-within {
+  border-color: var(--mds-role-focus-ring);
+}
+
+/* The composed field (§3.1): ONE line at type.body's own line — the
+   reading margins center it in the touch row (48), so the helper text
+   rides the middle of the box's height (ك1: ±1); the words start at
+   the screen margin (layout.sheet-padding = 20) from the box's edge;
+   growth 1 → quality.ask-input-max-lines lines capped by the line
+   token, NO resize handle (the iOS Safari support lint), no scrollbar
+   painted. The field's own anatomy — the forms' text-field class is
+   NOT borrowed anymore (one border, no inner frame, nothing
+   counter-ruled). */
 .mds-ask-panel-field {
   flex: 1 1 auto;
-  inline-size: 100%;
+  min-inline-size: 0;
   box-sizing: border-box;
   min-block-size: var(--mds-type-body-line);
   max-block-size: calc(4 * var(--mds-type-body-line));
+  margin-block: calc((var(--mds-size-touch-min) - var(--mds-type-body-line)) / 2);
+  margin-inline-start: calc(var(--mds-layout-sheet-padding) - var(--mds-ask-box-pad));
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: var(--mds-color-text-primary);
   overflow-y: auto;
   /* stylelint-disable-next-line plugin/no-unsupported-browser-features --
      iOS Safari ignores `resize` (feature flagged): the grip is unwanted
@@ -448,6 +473,9 @@
   align-items: baseline;
   gap: var(--mds-space-4);
   min-inline-size: 0;
+  /* §3.1: the words start at the screen margin from the box's edge —
+     the same 20 the text field rides. */
+  padding-inline-start: calc(var(--mds-layout-sheet-padding) - var(--mds-ask-box-pad));
 }
 
 .mds-ask-panel-amount-input {
@@ -510,29 +538,42 @@
   justify-content: flex-end;
 }
 
-/* The K2.5 trailing buttons: mic and stop ride the SAME terracotta
-   fill (Decision 17); send fills brand-signal-text with an on-anchor
-   icon. The 48 touch stays the IconButton's own. */
+/* §3.1 (0.20.0): the composer's trailing action — touch 48, its DRAWN
+   circle size.bar-button (40) inside the box (the أ17/FilterChips
+   pattern: the touch box stays transparent, the drawn circle rides a
+   positioned ::after, the re-positioned icon paints above it) — the
+   circle lands 8 from the box's OUTER edge (the derived wall + the
+   inset). The FILL is the composer's three alone (the owner's Decision
+   2: الإرسال والإيقاف والإنهاء): send and stop here, the recording's ✓
+   in VoiceInput's own sheet — the mic and the keyboard stay
+   TRANSPARENT circles in text-primary (§3.2: «فارغ: mic، بلا تعبئة،
+   text-primary»). */
 .mds-ask-panel-send.mds-icon-button,
 .mds-ask-panel-stop.mds-icon-button {
-  background-color: var(--mds-color-brand-signal-text);
-  border-color: var(--mds-color-brand-signal-text);
+  position: relative;
 }
 
-.mds-ask-panel-send.mds-icon-button:active,
-.mds-ask-panel-stop.mds-icon-button:active,
-.mds-ask-panel-send.mds-icon-button[data-pressed],
-.mds-ask-panel-stop.mds-icon-button[data-pressed] {
-  /* The terracotta family carries no pressed step (its roles are marks,
-     not actions — F6); the press answers on the rim instead: the border
-     flashes the pressed-on-canvas token. 23.2: a computed change, honest
-     and token-pure. */
-  border-color: var(--mds-role-pressed-on-canvas);
+.mds-ask-panel-send.mds-icon-button::after,
+.mds-ask-panel-stop.mds-icon-button::after {
+  content: '';
+  position: absolute;
+  inset: calc((var(--mds-size-touch-min) - var(--mds-size-bar-button)) / 2);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-brand-signal-text);
 }
 
 .mds-ask-panel-send.mds-icon-button svg,
 .mds-ask-panel-stop.mds-icon-button svg {
+  position: relative;
   color: var(--mds-color-on-anchor);
+}
+
+/* §3.2: the empty composer's pair — the mic (inside VoiceInput's idle
+   row) and the amount mode's keyboard — transparent circles, the glyph
+   in text-primary. */
+.mds-ask-panel-actions .mds-voice-row > .mds-icon-button,
+.mds-ask-panel-keyboard.mds-icon-button {
+  color: var(--mds-color-text-primary);
 }
 
 /* K2.1 presentation="screen" (A6): the ask SHEET becomes the full-screen
