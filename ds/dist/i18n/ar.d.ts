@@ -1128,6 +1128,10 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "يسجّل";
     };
+    readonly 'voice.reviewAnnouncement': {
+        readonly kind: "screen-reader";
+        readonly text: "{text}، راجع النص قبل الإرسال.";
+    };
     readonly 'voice.tenLeft': {
         readonly kind: "help";
         readonly text: "بقي 10 ثوانٍ";
@@ -1151,6 +1155,14 @@ export declare const arBase: {
     readonly 'voice.ended': {
         readonly kind: "screen-reader";
         readonly text: "انتهى التسجيل. راجع النص قبل الإرسال.";
+    };
+    readonly 'voice.moment': {
+        readonly kind: "badge";
+        readonly text: "لحظة…";
+    };
+    readonly 'voice.cancel': {
+        readonly kind: "button";
+        readonly text: "ألغِ التسجيل";
     };
     readonly 'title.voiceInput': {
         readonly kind: "title";
@@ -5970,6 +5982,18 @@ export declare const ar: {
         readonly kind: "placeholder";
         readonly text: "اكتب سؤالك…";
     };
+    'ask.amountEntry': {
+        readonly kind: "screen-reader";
+        readonly text: "اكتب المبلغ";
+    };
+    'ask.amountPlaceholder': {
+        readonly kind: "placeholder";
+        readonly text: "0.000";
+    };
+    'ask.backToWriting': {
+        readonly kind: "button";
+        readonly text: "رجوع إلى الكتابة";
+    };
     'ask.stopAnswer': {
         readonly kind: "button";
         readonly text: "أوقف الإجابة";
@@ -7634,6 +7658,10 @@ export declare const ar: {
         readonly kind: "badge";
         readonly text: "يسجّل";
     };
+    'voice.reviewAnnouncement': {
+        readonly kind: "screen-reader";
+        readonly text: "{text}، راجع النص قبل الإرسال.";
+    };
     'voice.tenLeft': {
         readonly kind: "help";
         readonly text: "بقي 10 ثوانٍ";
@@ -7657,6 +7685,14 @@ export declare const ar: {
     'voice.ended': {
         readonly kind: "screen-reader";
         readonly text: "انتهى التسجيل. راجع النص قبل الإرسال.";
+    };
+    'voice.moment': {
+        readonly kind: "badge";
+        readonly text: "لحظة…";
+    };
+    'voice.cancel': {
+        readonly kind: "button";
+        readonly text: "ألغِ التسجيل";
     };
     'title.voiceInput': {
         readonly kind: "title";
