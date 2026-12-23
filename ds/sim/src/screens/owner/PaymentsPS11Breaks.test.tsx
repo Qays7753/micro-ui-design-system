@@ -13,7 +13,7 @@ import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { SimProvider, useSim, useSimDispatch } from '../../state/store';
 import { ExpenseForm } from './forms/ExpenseForm';
-import { SIM_TODAY } from '../../data';
+import { SIM_TODAY, fundBalance } from '../../data';
 
 afterEach(cleanup);
 beforeEach(() => {
@@ -104,9 +104,10 @@ describe('ج1-4 — PS-11: خيار الموعد في نموذج المصروف 
   });
 
   test('H3: تحديد الخيار مع الحفظ يغلق الدفعة (L11: دون تحديده تبقى مفتوحة)', async () => {
-    // منطق الحفظ حرفيًا: الخيار المحدد يمرر دفعة PS-11 إلى
-    // payment/pay الذري فتغلق مع عملية المصروف (PS-11). لا
-    // تحديد ⇒ لا payment/pay ⇒ الدفعة مفتوحة (لا إغلاق تلقائي).
+    // conf93 ج1-7: فعل واحد — الخيار المحدد يجعل occurrence
+    // على form/expense نفسها، فالمصروف الواحد يغلق الدفعة
+    // (لا حركة دفع ثانية). moves0 + 1 لا +2. لا تحديد ⇒ لا
+    // occurrence ⇒ الدفعة مفتوحة (لا إغلاق تلقائي).
     let dispatch: ReturnType<typeof useSimDispatch> | null = null;
     let state: ReturnType<typeof useSim> | null = null;
     await act(async () => {
@@ -124,26 +125,49 @@ describe('ج1-4 — PS-11: خيار الموعد في نموذج المصروف 
     await addSchedule(dispatch!, { id: 'ps11-b', name: 'إيجار المحل', amount: 45_000, firstDueOn: iso4, category: 'إيجار' });
     const st0 = state as never as ReturnType<typeof useSim>;
     const moves0 = st0.movements.length;
-    // الحفظ مع الخيار المحدد — كما يفعل save() في النموذج:
+    const cash0 = fundBalance(st0.movements, 'cash');
+    // الحفظ مع الخيار المحدد — كما يفعل save() في النموذج: فعل واحد
     await act(async () => {
-      dispatch!({ type: 'form/expense', input: {
-        amount: 45_000, category: 'rent', deliveryCost: 0,
-        payKind: 'full', paidAmount: 45_000, source: 'cash',
-        supplier: '', date: SIM_TODAY, note: '',
-      } as never });
       dispatch!({
-        type: 'payment/pay',
-        input: { scheduleId: 'ps11-b', dueOn: iso4, fund: 'cash', amount: 45_000, op: 'expense', party: 'إيجار المحل' },
-        dedupeKey: `ps11-b:${iso4}:ps11`,
+        type: 'form/expense',
+        input: {
+          amount: 45_000, category: 'rent', deliveryCost: 0,
+          payKind: 'full', paidAmount: 45_000, source: 'cash',
+          supplier: '', date: SIM_TODAY, note: '',
+        },
+        occurrence: { scheduleId: 'ps11-b', dueOn: iso4 },
       });
     });
     await settle();
     const st1 = state as never as ReturnType<typeof useSim>;
-    expect(st1.movements.length).toBe(moves0 + 2); // المصروف + دفعة PS-11
+    // فعل واحد: المصروف وحده — +1 لا +2، والرصيد نقص مرة واحدة
+    expect(st1.movements.length).toBe(moves0 + 1);
+    expect(fundBalance(st1.movements, 'cash')).toBe(cash0 - 45_000);
     const psMod = await import('../../state/paymentSchedule');
     const occ1 = psMod.occurrencesOf(
       st1.paymentSchedules.find((p) => p.id === 'ps11-b')!, st1.paymentOccurrences, SIM_TODAY,
     ).find((o) => o.dueOn === iso4);
     expect(occ1?.state).toBe('paid');
+    expect(occ1?.linkedMovementId).toBe(st1.movements[st1.movements.length - 1]!.id);
+    // L11: دون تحديد الخيار — دفعة ثانية تبقى مفتوحة (لا إغلاق تلقائي)
+    await addSchedule(dispatch!, { id: 'ps11-c', name: 'إيجار المحل', amount: 30_000, firstDueOn: iso4, category: 'إيجار' });
+    const moves1 = st1.movements.length;
+    await act(async () => {
+      dispatch!({
+        type: 'form/expense',
+        input: {
+          amount: 30_000, category: 'rent', deliveryCost: 0,
+          payKind: 'full', paidAmount: 30_000, source: 'cash',
+          supplier: '', date: SIM_TODAY, note: '',
+        },
+      });
+    });
+    await settle();
+    const st2 = state as never as ReturnType<typeof useSim>;
+    expect(st2.movements.length).toBe(moves1 + 1);
+    const occ2 = psMod.occurrencesOf(
+      st2.paymentSchedules.find((p) => p.id === 'ps11-c')!, st2.paymentOccurrences, SIM_TODAY,
+    ).find((o) => o.dueOn === iso4);
+    expect(occ2?.state).toBe('open');
   });
 });

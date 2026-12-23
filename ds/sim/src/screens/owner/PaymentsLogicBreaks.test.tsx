@@ -18,6 +18,7 @@ import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { act, cleanup, render } from '@testing-library/react';
 import { SimProvider, useSim, useSimDispatch } from '../../state/store';
 import { overduePaymentOccurrences } from './PaymentSchedulesScreen';
+import { SIM_TODAY } from '../../data';
 import { overdueDebtPayments } from '../../state/paymentSchedule';
 import { fundBalance } from '../../data';
 
@@ -93,7 +94,7 @@ describe('ج3 — حساب مواعيد الدفع (conf91)', () => {
     expect(fundBalance(st1.movements, 'cash')).toBe(before.cash);
   });
 
-  test('L3+L4: payment/pay ذري — الحفظ مرتين عملية واحدة، والدفعة مغلقة بمعرّف الحركة', async () => {
+  test('L3+L4: فعل واحد — الحفظ مرتين عملية واحدة، والدفعة مغلقة بمعرّف الحركة', async () => {
     let dispatch: ReturnType<typeof useSimDispatch> | null = null;
     let state: ReturnType<typeof useSim> | null = null;
     await act(async () => {
@@ -119,20 +120,23 @@ describe('ج3 — حساب مواعيد الدفع (conf91)', () => {
     const st0 = state as never as ReturnType<typeof useSim>;
     const moves0 = st0.movements.length;
     const cash0 = fundBalance(st0.movements, 'cash');
-    // الفعل الذري: العملية + إغلاق الدفعة في reducer واحد
-    await act(async () => {
-      dispatch!({
-        type: 'payment/pay',
-        input: {
-          scheduleId: 'sch-l3', dueOn: '2026-12-01', fund: 'cash',
-          amount: 250_000, op: 'expense', category: 'rent', party: 'إيجار المحل',
-        },
-        dedupeKey: 'l3-key',
+    // conf93 ج1: فعل واحد — form/expense يحمل مرجع الدفعة وreducer
+    // يغلقها في المعاملة نفسها.
+    const pay = () =>
+      act(async () => {
+        dispatch!({
+          type: 'form/expense',
+          input: {
+            amount: 250_000, category: 'rent', deliveryCost: 0,
+            payKind: 'full', paidAmount: 250_000, source: 'cash',
+            supplier: 'إيجار المحل', date: SIM_TODAY, note: '',
+          },
+          occurrence: { scheduleId: 'sch-l3', dueOn: '2026-12-01' },
+        });
       });
-    });
+    await pay();
     await settle();
     const st1 = state as never as ReturnType<typeof useSim>;
-    // مصروف واحد، الصندوق نقص 250، الدفعة paid بمعرّف الحركة
     const added = st1.movements.slice(moves0);
     expect(added.length).toBe(1);
     expect(added[0]!.op).toBe('expense');
@@ -140,17 +144,9 @@ describe('ج3 — حساب مواعيد الدفع (conf91)', () => {
     const occ = st1.paymentOccurrences.find((o) => o.scheduleId === 'sch-l3');
     expect(occ?.state).toBe('paid');
     expect(occ?.linkedMovementId).toBe(added[0]!.id);
-    // L4: الحفظ الثاني بالمفتاح نفسه = لا شيء جديد
-    await act(async () => {
-      dispatch!({
-        type: 'payment/pay',
-        input: {
-          scheduleId: 'sch-l3', dueOn: '2026-12-01', fund: 'cash',
-          amount: 250_000, op: 'expense', category: 'rent', party: 'إيجار المحل',
-        },
-        dedupeKey: 'l3-key',
-      });
-    });
+    // L4: الحفظ الثاني — الحارس (دفعة مدفوعة لا تُدفع ثانية)
+    // من حالة الدفعة نفسها: لا شيء جديد.
+    await pay();
     await settle();
     const st2 = state as never as ReturnType<typeof useSim>;
     expect(st2.movements.length).toBe(moves0 + 1);
@@ -183,12 +179,13 @@ describe('ج3 — حساب مواعيد الدفع (conf91)', () => {
     const cash0 = fundBalance(st0.movements, 'cash');
     await act(async () => {
       dispatch!({
-        type: 'payment/pay',
+        type: 'form/expense',
         input: {
-          scheduleId: 'sch-l5', dueOn: '2026-11-20', fund: 'cash',
-          amount: 20_000, op: 'expense', category: 'utilities', party: 'كهرباء',
+          amount: 20_000, category: 'utilities', deliveryCost: 0,
+          payKind: 'full', paidAmount: 20_000, source: 'cash',
+          supplier: 'كهرباء', date: SIM_TODAY, note: '',
         },
-        dedupeKey: 'l5-key',
+        occurrence: { scheduleId: 'sch-l5', dueOn: '2026-11-20' },
       });
     });
     await settle();

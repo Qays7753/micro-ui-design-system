@@ -216,15 +216,29 @@ export function PaymentSchedulesScreen() {
             amount: payingOcc.amount,
             name: sched?.name ?? nameOf(payingOcc),
           };
+          /* conf93 ج1: بعد إغلاق النموذج نقرأ الحالة — إن
+           *  صارت الدفعة مدفوعة عرضنا Toast «سُجّل الدفع»
+           *  بمعرّف حركتها و«تراجع» يعكس كل شيء (PS-7).
+           *  إن بقيت مفتوحة (إلغاء أو آجل) لا Toast. */
+          const afterPayDismiss = () => {
+            const stored = state.paymentOccurrences.find(
+              (o) => o.scheduleId === payingOcc.scheduleId && o.dueOn === payingOcc.dueOn,
+            );
+            if (stored?.state === 'paid') {
+              setPaidOcc(stored);
+              setPaidToast(`سُجّل الدفع · ${occ2.name}`);
+            }
+            setPayingOcc(null);
+          };
           return isDebtRow ? (
             <CollectPayForm
-              onDismiss={() => setPayingOcc(null)}
+              onDismiss={afterPayDismiss}
               recon={null}
               initialDirection="pay"
               scheduleOcc={occ2}
             />
           ) : (
-            <ExpenseForm onDismiss={() => setPayingOcc(null)} recon={null} scheduleOcc={occ2} />
+            <ExpenseForm onDismiss={afterPayDismiss} recon={null} scheduleOcc={occ2} />
           );
         })()
       ) : null}
@@ -449,19 +463,25 @@ function LapsedAskSheet({ schedule, onDone }: { schedule: PaymentSchedule; onDon
         <ActionBar
           label="حفظ"
           onPress={() => {
+            /* conf93 ج1-6: عملية واحدة لكل دفعة مختارة —
+             *  form/expense بoccurrence (المبلغ من الدفعة
+             *  والتاريخ اليوم). لا فعل ثانٍ من الواجهة. */
             for (const o of past) {
               if (!chosen.has(o.id)) continue;
               dispatch({
-                type: 'payment/pay',
+                type: 'form/expense',
                 input: {
-                  scheduleId: schedule.id,
-                  dueOn: o.dueOn,
-                  fund: 'cash',
                   amount: o.amount,
-                  op: 'expense',
-                  party: schedule.name,
+                  category: 'rent',
+                  deliveryCost: 0,
+                  payKind: 'full',
+                  paidAmount: o.amount,
+                  source: 'cash',
+                  supplier: schedule.name,
+                  date: SIM_TODAY,
+                  note: `دفعت · ${schedule.name} (${o.dueOn})`,
                 },
-                dedupeKey: `${schedule.id}:${o.dueOn}:lapsed-some`,
+                occurrence: { scheduleId: schedule.id, dueOn: o.dueOn },
               });
             }
             onDone();
@@ -478,11 +498,28 @@ function LapsedAskSheet({ schedule, onDone }: { schedule: PaymentSchedule; onDon
         onPress={() => {
           // «دفعتها كلها»: إغلاق الدفعات الماضية (عملياتها بِتاريخ
           // اليوم تُسجَّل من نموذج الدفع — هنا الإغلاق المرتبط).
+          /* conf93 ج1-6 (2.6): عملية واحدة لكل دفعة فائتة
+           *  بتاريخ اليوم — form/expense بoccurrence (لا
+           *  markPaid بلا قيد ولا فعل ثانٍ من الواجهة). */
           const past = occurrencesOf(schedule, state.paymentOccurrences, SIM_TODAY).filter(
             (o) => o.state === 'open' && o.dueOn < SIM_TODAY,
           );
           for (const o of past) {
-            dispatch({ type: 'paymentOccurrence/markPaid', scheduleId: schedule.id, dueOn: o.dueOn, movementId: `ح${state.movements.length + 1}` });
+            dispatch({
+              type: 'form/expense',
+              input: {
+                amount: o.amount,
+                category: 'rent',
+                deliveryCost: 0,
+                payKind: 'full',
+                paidAmount: o.amount,
+                source: 'cash',
+                supplier: schedule.name,
+                date: SIM_TODAY,
+                note: `دفعت · ${schedule.name} (${o.dueOn})`,
+              },
+              occurrence: { scheduleId: schedule.id, dueOn: o.dueOn },
+            });
           }
           onDone();
         }}
@@ -494,7 +531,7 @@ function LapsedAskSheet({ schedule, onDone }: { schedule: PaymentSchedule; onDon
         onPress={() => {
           // conf92 ج1-3: «دفعت بعضها» تفتح قائمة الدفعات الفائتة
           // بمربعات اختيار — ما اختير دُفع بعملية بتاريخ اليوم
-          // (payment/pay)، وما لم يُختر يبقى مفتوحًا.
+          // (form/expense بoccurrence)، وما لم يُختر يبقى مفتوحًا.
           setPicking(true);
         }}
       >

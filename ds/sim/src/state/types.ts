@@ -242,7 +242,7 @@ export interface UiState {
   /** M8/ح38 — آخر «حذف من المتتبّع»: الطلب وموضعه للتراجع (ح27 «تراجع»). */
   lastDetrack: { order: Order; index: number } | null;
   /** conf91 ج3 (PS-4): مفتاح منع التكرار لدفعة الموعد. */
-  lastPayDedupe?: string | null;
+
   /** M8/ح16 — ما وصل والمستخدم بعيد عن الأعلى: محجوز حتى يضغط الشريط
    *  أو يعود للأعلى بنفسه (ت12). */
   heldNew: string[];
@@ -573,8 +573,20 @@ export type SimAction =
   | { type: 'review/answerPayment'; groupId: string; value: 'paidAll' | 'somePaid' | 'notPaid' | 'paid' | 'skipped' }
   | { type: 'review/undo'; kind: 'order' | 'debt'; id: string; snapshot: ReviewSnapshot }
   | { type: 'review/setSimAbsence'; days: number }
-  | { type: 'form/collectPay'; input: CollectPayInput }
-  | { type: 'form/expense'; input: ExpenseInput }
+  | {
+      type: 'form/collectPay';
+      input: CollectPayInput;
+      /** conf93 ج1: سداد دفعة دين «عليك» ذات dueDate — على
+       *  خط الدين نفسه (lockedDebtId) وفي المعاملة نفسها. */
+      occurrence?: { scheduleId: string; dueOn: string };
+    }
+  | {
+      type: 'form/expense';
+      input: ExpenseInput;
+      /** conf93 ج1: «دفعت» من المواعيد — الدفعة تُغلق مع
+       *  العملية في المعاملة نفسها (فعل واحد، لا ثانٍ من الواجهة). */
+      occurrence?: { scheduleId: string; dueOn: string };
+    }
   | { type: 'form/ownerMoney'; input: OwnerMoneyInput }
   | { type: 'form/transfer'; input: TransferInput }
   /* ── «منتجاتي» (الكونسبت §9 — P-22/P-23/P-24): حفظ منتج جديد أو
@@ -673,7 +685,7 @@ export type SimAction =
       scheduleId: string; dueOn: string; fund: FundId; amount: number;
       op: 'expense' | 'pay'; category?: import('../data/types').ExpenseCategory; party: string | null;
       note?: string;
-    }; dedupeKey?: string }
+    } }
   | { type: 'movement/delete'; id: string }
   | { type: 'order/undoDelivery'; id: string } // P-75: إلغاء التسليم
   | { type: 'order/detrack'; id: string } // ح38: حذف من المتتبّع

@@ -435,7 +435,8 @@
     "inputMode",
     "onModeChange",
     "onUndo",
-    "irreversible"
+    "irreversible",
+    "accessibilityLabel"
   ],
   "banned_props_jsx": [
     "onLongTap",
@@ -828,7 +829,8 @@
     "inputMode": "MICRO-ASK-CHAT-1.0 §4.2 (decision 84): AskPanel's amount mode — `inputMode=\"amount\"` writes the amount in the composer's own box (type.number-lg, the unit at the end, the decimal keypad). The spec's own † name; no 23.18 equivalent exists.",
     "onModeChange": "MICRO-ASK-CHAT-1.0 §4.2: the keyboard button in the empty-amount mode returns to normal writing («يرجع إلى الكتابة العادية، لمن يريد «مش متذكر»») — the mode is the app's, so the exit reports to it. No 23.18 event name covers a mode exit.",
     "onUndo": "MICRO-ASK-CHAT-1.0 §5.4: the receipt's «تراجع» — after a save the card folds to a receipt whose trailing action reverts it («تراجع» stays while the conversation is open). `onCancel` is the BEFORE-save discard — a different meaning, so a second name is required.",
-    "irreversible": "MICRO-ASK-CHAT-1.0 §5.5 (decision 6): the card's option for the action with NO undo — five differences (the «لم يُنفَّذ» badge, the warning line, the action's own name on a danger button, «لا، ارجع», and ConfirmSheet). The spec's own † name; no 23.18 equivalent exists."
+    "irreversible": "MICRO-ASK-CHAT-1.0 §5.5 (decision 6): the card's option for the action with NO undo — five differences (the «لم يُنفَّذ» badge, the warning line, the action's own name on a danger button, «لا، ارجع», and ConfirmSheet). The spec's own † name; no 23.18 equivalent exists.",
+    "accessibilityLabel": "ObjectSheet/Sheet's reader-facing name when it differs from the visible title (owner-approved conf92 order page: «{title}، طلب {id}» — aria-label only, default behavior unchanged)"
   },
   "raw_values_allowlist": {
     "ds/src/components/ListingCard/ListingCard.css": [

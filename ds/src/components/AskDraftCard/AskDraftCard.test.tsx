@@ -80,6 +80,17 @@ describe('AskDraftCard (MICRO-ASK-CHAT-1.0 §5, القرار 84)', () => {
     const missing = container.querySelector('.mds-ask-draft-row--missing') as HTMLElement;
     expect(missing).not.toBeNull();
     expect(screen.getByText(ar['askDraft.choose'].text)).not.toBeNull();
+    // §5.2: while a row is missing the card's badge reads «ناقص», never «لم يُحفظ»
+    expect(screen.getByText(ar['askDraft.badgeMissing'].text)).not.toBeNull();
+    expect(screen.queryByText(ar['askDraft.badgeUnsaved'].text)).toBeNull();
+    // the CSS contract: edge to edge (stretch + the two negative margins,
+    // NOT the row's 100% width that stops 32 short at the end edge) and
+    // NO rounding of the band's own (بلا استدارة)
+    const css = readFileSync(join(__dirname, 'AskDraftCard.css'), 'utf8');
+    const missingRule = css.match(/\.mds-ask-draft-row--missing \{[^}]*\}/s)?.[0] ?? '';
+    expect(missingRule).toContain('margin-inline: calc(-1 * var(--mds-space-16))');
+    expect(missingRule).toContain('width: auto');
+    expect(missingRule).not.toContain('border-radius');
     const primary = container.querySelector('.mds-ask-draft-primary') as HTMLElement;
     expect(primary.textContent).toBe(ar['askDraft.completeMissing'].text);
     press(primary);

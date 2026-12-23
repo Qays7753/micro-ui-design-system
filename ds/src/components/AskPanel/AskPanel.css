@@ -138,15 +138,28 @@
   gap: 0;
   padding-inline: var(--mds-layout-sheet-padding);
   min-block-size: 0;
-  /* القرار 75(ز5): the conversation fills the WHOLE column — the
-     writing zone floats OVER it (its own rule below), so passing
-     content scrolls under the box and fades. The resting bottom rides
-     the zone's measured size (the panel's own effect writes
-     --mds-ask-writing-size: the writing area's offsetHeight + the
-     keyboard inset) plus the fade band: a resting last message sits
-     fully visible ABOVE the zone, never hidden behind it — K2.3's
-     bottom glue holds with the float. */
-  padding-block-end: calc(var(--mds-ask-writing-size, 0px) + var(--mds-space-16));
+  /* القرار 75(ز5) + البند 187 (م22): the reading port ENDS at the
+     floating zone's TOP edge — the measured zone size (the panel's own
+     effect writes --mds-ask-writing-size: the writing area's
+     offsetHeight + the keyboard inset) rides the port's own block-end
+     MARGIN, so passing content clips at the zone's top where the fade's
+     veil (surface, opaque at that very edge) completes it — the letter
+     of 75(ز5) («يمرّ تحت المنطقة العائمة بتلاشٍ») keeps its look with
+     nothing interactive measurable — or tappable — under the zone's
+     band: the seated answer's chips clip at the zone's top (29px from
+     the send's box here) instead of landing 3px from it, and the
+     zone's own box keeps anything under it untouchable. The measured
+     experiment (DIAGNOSIS 187): growing the padding alone moves
+     nothing at the 74(ب) seat — the seat fixes the content's place,
+     not the padding below it; the port's margin is the structural
+     guarantee in EVERY scroll state. */
+  margin-block-end: var(--mds-ask-writing-size, 0px);
+  /* The content-end padding: the RESTING clearance above the fade — a
+     resting last message ends exactly where the veil begins, fully
+     visible above the zone (K2.3's bottom glue holds with the float),
+     and the resting gap to the composer's buttons rides the zone's own
+     band on top of it. */
+  padding-block-end: var(--mds-space-16);
   /* 79/ف1 (MICRO-POLISH-R2-1.0): لا شريط تمرير ظاهر في أي عنصر يتمرر —
      iOS Safari (16.4+, a target) ignores scrollbar-width, so the WebKit
      rule below hides the bar there too; documented deviation like
