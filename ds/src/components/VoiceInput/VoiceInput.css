@@ -15,7 +15,9 @@
   gap: var(--mds-space-8);
 }
 
-/* The recording bar: size.field on surface (criterion 2). */
+/* The recording bar: size.field on surface (criterion 2). The §3.2
+   row rides it in the bar presentation: «ألغِ» at the start, the wave
+   + the live word + the clock, then ✓ at the end. */
 .mds-voice-bar {
   display: flex;
   align-items: center;
@@ -27,6 +29,37 @@
   background-color: var(--mds-color-surface);
   border: var(--mds-border-field) solid var(--mds-color-border-field);
   border-radius: var(--mds-radius-md);
+}
+
+/* The bar's middle body (the wave + the live word + the clock, or
+   «لحظة…» while arming) — the flat cluster's own row shares the
+   pattern through .mds-voice-inline below. */
+.mds-voice-bar-body {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+/* §3.2 (decision 2: the fill belongs to the send, the stop and
+   FINISHING the recording alone): ✓ fills brand-signal-text with an
+   on-anchor glyph — the same fill the ask panel's send/stop carry.
+   «ألغِ» stays BARE (IconButton's own quiet look). */
+.mds-voice-finish.mds-icon-button {
+  background-color: var(--mds-color-brand-signal-text);
+  border-color: var(--mds-color-brand-signal-text);
+}
+
+.mds-voice-finish.mds-icon-button:active,
+.mds-voice-finish.mds-icon-button[data-pressed] {
+  /* The terracotta family carries no pressed step (F6); the press
+     answers on the rim (23.2, token-pure). */
+  border-color: var(--mds-role-pressed-on-canvas);
+}
+
+.mds-voice-finish.mds-icon-button svg {
+  color: var(--mds-color-on-anchor);
 }
 
 /* The wave: 5 bars, transform: scaleY animates the level (§1.12-5). */
@@ -92,12 +125,13 @@
 }
 
 /* القرار 74(هـ) — the ask panel's inline presentation: while recording
-   the component turns into ONE row — the flat cluster (the wave, then
-   «يسجّل», then the clock) filling the HOST's field place, and the
-   trailing stop glued to the row's end. No bar floor of its own: the
-   host's box is the surface (AskPanel hides its textarea and seats
-   this row where the placeholder sat). Idle keeps the column so the
-   mic and any note stack as before. */
+   the component turns into ONE row — «ألغِ» at the start, the flat
+   cluster (the wave, «يسجّل»/the transcript, then the clock — or
+   «لحظة…» while arming) filling the HOST's field place, and ✓ at the
+   row's end. No bar floor of its own: the host's box is the surface
+   (AskPanel hides its textarea and seats this row where the
+   placeholder sat). Idle keeps the column so the mic and any note
+   stack as before. */
 .mds-voice-input--inline.mds-voice-input--recording {
   flex-direction: row;
   align-items: center;
@@ -136,6 +170,15 @@
 
 .mds-voice-input--disabled .mds-voice-bar {
   border-color: var(--mds-color-disabled-bg);
+}
+
+.mds-voice-input--disabled .mds-voice-finish.mds-icon-button {
+  background-color: var(--mds-color-disabled-bg);
+  border-color: var(--mds-color-disabled-bg);
+}
+
+.mds-voice-input--disabled .mds-voice-finish.mds-icon-button svg {
+  color: var(--mds-color-disabled-fg);
 }
 
 /* BRIEF 23.14: reduced motion — the bars rest mid-length, the word says

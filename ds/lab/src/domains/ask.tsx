@@ -12,7 +12,7 @@ import { useEffect, useState } from 'react';
 import {
   AskAnswer, AskAboutThis, AskButton, AskComputedResult, AskContextChip, AskLimit, AskNavResult,
   AskPanel, AskUserMessage, Button, ContextBar, CopyIcon, Metric, Money, MovementRow,
-  NotificationsButton, ObjectCard, ProjectSwitcher, Surface, ar, t,
+  NotificationsButton, ObjectCard, ProjectSwitcher, Surface, VoiceInput, ar, t,
 } from '@micro/ds';
 import type { DomainSection } from './index';
 
@@ -391,7 +391,7 @@ function AskDecision74Garden() {
   // contract the probe measures); the send rides the panel's real
   // onSend.
   const [turns74, setTurns74] = useState<Array<{ q: string; full: string; shown: number }>>([
-    { q: 'كم بعت هذا الأسبوع؟', full: 'بعت هذا الأسبوع 1,280 د من 32 حركة، وأعلى يوم كان الخميس بفارق واضح عن بقية أيام الأسبوع كلها.', shown: 99 },
+    { q: 'كم بعت هذا الأسبوع؟', full: 'بعت هذا الأسبوع 1,280 ديناراً من 32 حركة، وأعلى يوم كان الخميس بفارق واضح عن بقية أيام الأسبوع كلها.', shown: 99 },
     { q: 'وكم الخارج؟', full: 'الخارج طبيعي تماماً، والصافي أفضل من الأسبوع الماضي بفارق ملموس في كل الصناديق الرئيسية.', shown: 99 },
     { q: 'وما أعلى يوم؟', full: 'الخميس بفارق واضح، ويكاد يقارب مجموع عطلة نهاية الأسبوع كاملة في يوم واحد.', shown: 99 },
     { q: 'قارن بالشهر الماضي', full: 'الداخل أعلى بـ5%، والخارج مستقر تماماً، فالصافي تحسن بنسبة أوضح من الداخل وحده.', shown: 99 },
@@ -431,7 +431,7 @@ function AskDecision74Garden() {
           (layout.ask-turn-gap — the decision's new token), 16 under it
           to its answer, 12 inside the answer's body; no time on any
           message. Three flat turns: the probe reads the exact px. */}
-      <div className="lab-row lab-row--full"><span className="lab-label">74(د) المسافات: 24 بين دور ودور، 16 بين السؤال وجوابه، 12 داخل الجواب — بلا وقت على أي رسالة</span>
+      <div className="lab-row lab-row--full"><span className="lab-label">المسافات: 24 بين دور ودور، 16 بين السؤال وجوابه، 12 داخل الجواب — بلا وقت على أي رسالة</span>
         <div className="lab-sheet-stage">
           <AskPanel label="المالية · ورشة الياسمين · مالك" onDismiss={() => {}}>
             <AskUserMessage label="كم بعت هذا الأسبوع؟" />
@@ -579,7 +579,7 @@ function AskDecision75Garden() {
           >
             <AskUserMessage label="كم بعت هذا الأسبوع؟" />
             <AskAnswer>
-              <p>بعت هذا الأسبوع 1,280 د من 32 حركة، وأعلى يوم كان الخميس بفارق واضح عن بقية أيام الأسبوع كلها، والتحصيل القادم يغطي كل المستحقات القادمة في الشهر نفسه.</p>
+              <p>بعت هذا الأسبوع 1,280 ديناراً من 32 حركة، وأعلى يوم كان الخميس بفارق واضح عن بقية أيام الأسبوع كلها، والتحصيل القادم يغطي كل المستحقات القادمة في الشهر نفسه.</p>
               <p>والمصروفات مستقرة تماماً، فالصافي أفضل من الأسبوع الماضي بفارق ملموس في كل الصناديق الرئيسية دون استثناء واحد.</p>
             </AskAnswer>
             <AskUserMessage label="والمصروف؟" />
@@ -592,7 +592,155 @@ function AskDecision75Garden() {
   );
 }
 
+/* VoiceInputGarden — §1.12 + §2.13 + §3.2 + القرار 86: كل مثال يملك
+ * حالته الحقيقية. طريق الضغطة يسجّل فعلاً (الالتقاط المحاكى فوري)،
+ * وطريق الضغطة الطويلة هو مضيف المحاكاة نفسه: يجهّز (recording)،
+ * ثم يبلّغ الالتقاط (capture)، ثم يطعم الكلام (transcript) — و✓ يؤلّف
+ * للمراجعة و«ألغِ» يلغي وحده، والتقارير الثلاثة تُسجَّل في سطر الأحوال.
+ * أمثلة المختبر بحسب القرار 83: المنتج أولاً («طباعة ملصقات») لا أسماء
+ * الأشخاص. */
+function VoiceInputGarden() {
+  const [barValue, setBarValue] = useState<string | undefined>(undefined);
+  // مضيف المحاكاة لطريق الضغطة الطويلة (القرار 86): ثلاثة تقارير هي
+  // طريق المضيف الحقيقي كله — التجهيز ثم الالتقاط ثم الكلام.
+  const [armed, setArmed] = useState(false);
+  const [captured, setCaptured] = useState(false);
+  const [speech, setSpeech] = useState('');
+  const [field, setField] = useState('سجّل مصروف');
+  const [events, setEvents] = useState<string[]>([]);
+  const report = (on: boolean, reason?: string) =>
+    setEvents((l) => [...l.slice(-3), on ? 'التسجيل يعمل' : 'التسجيل سكن' + (reason ? ` — ${reason}` : '')]);
+  const resetHost = () => {
+    setArmed(false);
+    setCaptured(false);
+    setSpeech('');
+  };
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">عرض bar: الفارغ ثم التسجيل بالضغطة</span>
+        <VoiceInput value={barValue} onChange={setBarValue} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">طريق القرار 86: مضيف يجهّز ثم يلتقط ثم يطعم الكلام</span>
+        <div className="lab-voice-host">
+          <div className="lab-voice-host-controls">
+            <Button variant="secondary" onPress={() => { resetHost(); setArmed(true); }}>جهّز التسجيل بلا ضغطة</Button>
+            <Button variant="secondary" onPress={() => setCaptured(true)}>الميكروفون التقط</Button>
+            <Button variant="secondary" onPress={() => setSpeech('دفعت سبعة دنانير مواصلات من المحفظة')}>أطعم الكلام</Button>
+            <Button variant="text" onPress={resetHost}>أوقف المضيف</Button>
+          </div>
+          <div className="lab-voice-host-box">
+            <VoiceInput
+              presentation="inline"
+              recording={armed}
+              capture={captured}
+              transcript={speech}
+              value={field}
+              onChange={setField}
+              onRecordingChange={report}
+            />
+          </div>
+          <div className="lab-voice-host-field">الحقل بعد ✓: {field || '—'}</div>
+          <div className="lab-voice-host-events">{events.length ? events.join(' · ') : '—'}</div>
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">الإذن مرفوض</span>
+        <VoiceInput permissionDenied />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">متصفح بلا تعرف صوتي</span>
+        <VoiceInput supported={false} />
+      </div>
+    </div>
+  );
+}
+
+/* AskPanelOptionsGarden — خيارات 0.20.0 (القراران 84 و86) وكلها
+ * مطفأة: وضع المبلغ في مربع الكتابة نفسه (4.2) مع لوحة الأرقام وزر
+ * keyboard، والنص الإرشادي من المضيف (3.3)، وطريق الضغطة الطويلة:
+ * مضيف المحاكاة يجهّز (recording) ثم يلتقط (capture) ثم يطعم الكلام
+ * (transcript) — و«ألغِ» داخل المربع يلغي وحده. أمثلة القرار 83:
+ * المنتج أولاً («طباعة ملصقات») لا أسماء الأشخاص. */
+function AskPanelOptionsGarden() {
+  const [amountKey, setAmountKey] = useState(0);
+  const [amountSent, setAmountSent] = useState<string | null>(null);
+  const [mode, setMode] = useState<'text' | 'amount'>('amount');
+  const [placeholderKey, setPlaceholderKey] = useState(0);
+  const [voiceKey, setVoiceKey] = useState(0);
+  const [armed, setArmed] = useState(false);
+  const [captured, setCaptured] = useState(false);
+  const [speech, setSpeech] = useState('');
+  const [events, setEvents] = useState<string[]>([]);
+  const report = (on: boolean, reason?: string) =>
+    setEvents((l) => [...l.slice(-3), on ? 'التسجيل يعمل' : 'التسجيل سكن' + (reason ? ` — ${reason}` : '')]);
+  const resetHost = () => {
+    setArmed(false);
+    setCaptured(false);
+    setSpeech('');
+  };
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">وضع المبلغ (4.2): المبلغ في مربع الكتابة نفسه</span>
+        <div className="lab-sheet-stage">
+          <AskPanel
+            key={amountKey}
+            label="المالية · ورشة الياسمين للخياطة · مالك"
+            inputMode={mode}
+            onModeChange={setMode}
+            onDismiss={() => setAmountKey((k) => k + 1)}
+            onSend={(v) => { setAmountSent(v); setMode('amount'); }}
+          >
+            <AskUserMessage label="كم دفعت؟" />
+            <AskAnswer>
+              <p>اكتب المبلغ، أو سجّله صوتاً.</p>
+            </AskAnswer>
+          </AskPanel>
+        </div>
+        {amountSent ? <span className="lab-label">أُرسل: {amountSent}</span> : null}
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">النص الإرشادي من المضيف (3.3): «أو اكتب جوابك…»</span>
+        <div className="lab-sheet-stage">
+          <AskPanel
+            key={placeholderKey}
+            label="المالية · ورشة الياسمين للخياطة · مالك"
+            placeholder="أو اكتب جوابك…"
+            onDismiss={() => setPlaceholderKey((k) => k + 1)}
+          >
+            <AskUserMessage label="سجّل مصروف طباعة ملصقات" />
+            <AskAnswer>
+              <p>من أي صندوق دفعت؟</p>
+            </AskAnswer>
+          </AskPanel>
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">طريق الضغطة الطويلة (القرار 86): يجهّز ثم يلتقط ثم يطعم الكلام</span>
+        <div className="lab-voice-host">
+          <div className="lab-voice-host-controls">
+            <Button variant="secondary" onPress={() => { resetHost(); setArmed(true); }}>جهّز بلا ضغطة</Button>
+            <Button variant="secondary" onPress={() => setCaptured(true)}>الميكروفون التقط</Button>
+            <Button variant="secondary" onPress={() => setSpeech('سجّل مصروف طباعة ملصقات سبعة دنانير')}>أطعم الكلام</Button>
+            <Button variant="text" onPress={resetHost}>أوقف المضيف</Button>
+          </div>
+          <div className="lab-sheet-stage">
+            <AskPanel
+              key={voiceKey}
+              label="المالية · ورشة الياسمين للخياطة · مالك"
+              recording={armed}
+              capture={captured}
+              transcript={speech}
+              suggestions={['كم دخل هذا الأسبوع؟', 'كم في الصناديق؟']}
+              onRecordingChange={report}
+              onDismiss={() => { resetHost(); setVoiceKey((k) => k + 1); }}
+            />
+          </div>
+          <div className="lab-voice-host-events">{events.length ? events.join(' · ') : '—'}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export const askSections: DomainSection[] = [
+  { id: 'voice-input', name: t('lab.h.voiceInput'), content: <VoiceInputGarden /> },
+  { id: 'ask-panel-options', name: 'خيارات 0.20.0 — المبلغ والصوت والنص الإرشادي', content: <AskPanelOptionsGarden /> },
   { id: 'ask-context-chip', name: t('lab.h.askContextChip'), content: <AskContextChipGarden /> },
   { id: 'ask-user-message', name: t('lab.h.askUserMessage'), content: <AskUserMessageGarden /> },
   { id: 'ask-answer', name: t('lab.h.askAnswer'), content: <AskAnswerGarden /> },

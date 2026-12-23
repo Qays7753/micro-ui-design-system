@@ -428,7 +428,14 @@
     "scrollTo",
     "hideJump",
     "weekArrows",
-    "onStep"
+    "onStep",
+    "recording",
+    "capture",
+    "transcript",
+    "inputMode",
+    "onModeChange",
+    "onUndo",
+    "irreversible"
   ],
   "banned_props_jsx": [
     "onLongTap",
@@ -673,7 +680,8 @@
     "decision-75-divider": "Surface",
     "tiles-boxes-152": "Tile",
     "surface-press-154": "Surface",
-    "m09-detail": "ListingCard"
+    "m09-detail": "ListingCard",
+    "ask-panel-options": "AskPanel"
   },
   "_unified_props_notes": {
     "text": "ActivityLog's event line field (BATCH2-SPECS §1.18: the actor + the action — an item data field like from/to/price)",
@@ -811,7 +819,14 @@
     "inviteTip": "AskButton's invite tip text (DESIGN-STANDARD-4.0 K1.5, A4: the host's own copy — ask.invite_tip «اسأل مايكرو»); rides the completed roll onInviteEnd(true) only",
     "inviteTipAllowed": "AskButton's tip gate (K1.5.2: the host's counts — per-day/week, the pause, first-open, install-total); checked once at the roll's end; the library stores NOTHING",
     "onInviteTipEnd": "AskButton's tip end (K1.5: fires ONCE per bubble — timeout | dismissed | opened | blocked | interrupted; the host keeps its memory from it)",
-    "draftScale": "HeroSurface's sparkline vertical scale (لوحة المؤشرات §2.1/§2.4: 'zero' — قاعدة المقارنة الصادقة في «مبيعات اليوم»; 'period' the default — §2.4 «رصيدك»)"
+    "draftScale": "HeroSurface's sparkline vertical scale (لوحة المؤشرات §2.1/§2.4: 'zero' — قاعدة المقارنة الصادقة في «مبيعات اليوم»; 'period' the default — §2.4 «رصيدك»)",
+    "recording": "Decision 86 (MICRO-ASK-VOICE-1.0 §3/§7, 23/12/2026): the host's request that VoiceInput/AskPanel start the recording WITHOUT A PRESS — the logo's long press opens the conversation recording; the false→true edge arms the «لحظة…» state until `capture`. No 23.18 name exists for a recording request.",
+    "capture": "Decision 86 (MICRO-ASK-VOICE-1.0 §3 step 4): the host's report that the microphone actually picks up — the wave/clock/✓ begin and «بدأ التسجيل» is announced AT THIS MOMENT, never before (rule 4: no wave before real capture). No 23.18 name exists for the pickup report.",
+    "transcript": "Decision 86 (§7 «المكتبة شكل فقط»): the host-fed live speech text — the library opens no microphone and stores nothing; the speech service is the app's. On ✓ the composed text (the field's text + a space + the transcript) rides onChange for review, never sent. No 23.18 name exists for the speech text.",
+    "inputMode": "MICRO-ASK-CHAT-1.0 §4.2 (decision 84): AskPanel's amount mode — `inputMode=\"amount\"` writes the amount in the composer's own box (type.number-lg, the unit at the end, the decimal keypad). The spec's own † name; no 23.18 equivalent exists.",
+    "onModeChange": "MICRO-ASK-CHAT-1.0 §4.2: the keyboard button in the empty-amount mode returns to normal writing («يرجع إلى الكتابة العادية، لمن يريد «مش متذكر»») — the mode is the app's, so the exit reports to it. No 23.18 event name covers a mode exit.",
+    "onUndo": "MICRO-ASK-CHAT-1.0 §5.4: the receipt's «تراجع» — after a save the card folds to a receipt whose trailing action reverts it («تراجع» stays while the conversation is open). `onCancel` is the BEFORE-save discard — a different meaning, so a second name is required.",
+    "irreversible": "MICRO-ASK-CHAT-1.0 §5.5 (decision 6): the card's option for the action with NO undo — five differences (the «لم يُنفَّذ» badge, the warning line, the action's own name on a danger button, «لا، ارجع», and ConfirmSheet). The spec's own † name; no 23.18 equivalent exists."
   },
   "raw_values_allowlist": {
     "ds/src/components/ListingCard/ListingCard.css": [

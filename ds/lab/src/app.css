@@ -1647,3 +1647,38 @@ button.lab-pending:disabled {
   display: flex;
   flex-direction: column;
 }
+
+/* VoiceInputGarden (القرار 86): مضيف المحاكاة لطريق الضغطة الطويلة —
+   أزرار المضيف الثلاثة فوق صندوق يستعير شكل صندوق كتابة AskPanel
+   (سطح وأطراف فقط؛ الصندوق الحقيقي يقاس في قسم لوحة المساعد نفسه)،
+   ثم سطر الحقل بعد ✓ وسطر تقارير بدأ/انتهى/أُلغي. */
+.lab-voice-host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  inline-size: 100%;
+}
+
+.lab-voice-host-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-space-8);
+}
+
+.lab-voice-host-box {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--mds-size-field);
+  box-sizing: border-box;
+  padding-inline: var(--mds-space-12);
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-field) solid var(--mds-color-border-field);
+  border-radius: var(--mds-radius-md);
+}
+
+.lab-voice-host-field,
+.lab-voice-host-events {
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+}
