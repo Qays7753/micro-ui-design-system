@@ -596,14 +596,36 @@ export function reducer(state: SimState, action: SimAction): SimState {
       };
     }
     case 'movement/delete': {
-      // conf91 ج3 — PS-7: حذف العملية (أو عكسها) من أي مكان يعيد
-      // الدفعة المرتبطة بها إلى open والرصيد يعود (حذف لا عكس:
-      // العكس في حركات مانج للمبيعات والتحصيلات فقط).
+      // conf92 ج1-6 — PS-7 وحدوده: حذف العملية يعيد الدفعة
+      // المرتبطة open والرصيد يعود. حركات الطلب (تسليم وقبض
+      // ودفعة مقدمة ومرتجع) لا تُحذف أبدًا — تراجعها عبر
+      // أفعال الطلب نفسها وإلا بقي الطلب بحالته بلا حركاته.
+      // وسداد الدين يعيد المتبقي على خط الدين كما كان
+      // (كاملًا كان أو جزئيًا).
       const m = state.movements.find((x) => x.id === action.id);
       if (!m) return state;
+      // حركات الطلب مقيّدة بالطلب: تُرفض.
+      if (m.linkedOrderId && ['deliver', 'prepayment', 'collect', 'refund'].includes(m.op)) {
+        return state;
+      }
+      // سداد دين: إعادة المتبقي بمقدار السداد.
+      let debts = state.debts;
+      if (m.linkedDebtId && (m.op === 'pay' || m.op === 'collect')) {
+        const d = debts.find((x) => x.id === m.linkedDebtId);
+        if (d) {
+          const paid = Math.max(0, d.paid - m.amount);
+          const remaining = d.total - paid;
+          debts = debts.map((x) =>
+            x.id === d.id
+              ? { ...x, paid, remaining, settled: false }
+              : x,
+          );
+        }
+      }
       return {
         ...state,
         movements: state.movements.filter((x) => x.id !== action.id),
+        debts,
         paymentOccurrences: state.paymentOccurrences.map((o) =>
           o.linkedMovementId === action.id
             ? ({
