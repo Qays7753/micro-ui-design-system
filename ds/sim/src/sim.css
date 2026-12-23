@@ -1302,8 +1302,10 @@ button.sim-later--tap {
 .sim-expiry { display: flex; gap: var(--mds-space-8); align-items: center; flex-wrap: wrap; }
 
 /* ح39 — صنف زر «إظهار المزيد» اليدوي (.sim-expand__toggle) حُذف في
-   التنظيف (الجدول 1ج): ورقة الطلب صارت تؤلّف Disclosure المكتبة، وأداة
-   useExpandInPlace بقيت لمختبر الحركة وحده (أصنافه في motion.css). */
+   التنظيف (الجدول 1ج): أوراق المحاكاة تؤلّف Disclosure المكتبة (لا
+   حركة ارتفاع — §1.26-5)، وحُذفت ورقة الطلب التي كانت تحمله معه
+   (NewOrderSheet ميتة منذ 80ب — أمر 24/12)، وأداة useExpandInPlace
+   بقيت لمختبر الحركة وحده (أصنافه في motion.css). */
 
 /* M10 — فحص الرمز (§10.4): شبكة 192 مع حدود الإزاحة 32، وصفوف التفكير
    والاستماع والهدف التجريبي للوصول. */
@@ -2887,20 +2889,6 @@ button.sim-later--tap {
 .sim-amount-comma {
   white-space: nowrap;
   display: inline;
-}
-
-/* §4.5: صف «لوحة المؤشرات» تحت رسم «دخل هذا الأسبوع» بـ12 — جسم
-   الشاشة يجمع أولاده بمسافة قسم (32) فيُعوَّض الفرق بهامش سالب من
-   الرمزين لا رقم خام (نمط القرار 75د نفسه). */
-.sim-finance-indicators-row {
-  margin-block-start: calc(
-    -1 * (var(--mds-layout-section-to-section) - var(--mds-layout-surface-to-surface))
-  );
-}
-
-/* §4.5: أيقونة صف «لوحة المؤشرات» في «المالية» بلون ثانوي. */
-.sim-finance-indicators-icon {
-  color: var(--mds-color-text-secondary);
 }
 
 /* ── «منتجاتي» (P-22/P-23 — الكونسبت §9) ─────────────────────────────── */

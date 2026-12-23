@@ -17,12 +17,10 @@ import {
   BalanceRow,
   DeltaDownIcon,
   DeltaUpIcon,
-  ForwardIcon,
   FundBankIcon,
   FundCashIcon,
   FundWalletIcon,
   HeroSurface,
-  InsightsIcon,
   MoneyReviewIcon,
   PaymentDatesIcon,
   Money,
@@ -278,19 +276,10 @@ export function FinanceScreen() {
           dispatch({ type: 'ui/openSheet', id: 'ask' });
         }}
       />
-      {/* لوحة المؤشرات §4.5: صف واحد تحت رسم «دخل هذا الأسبوع» بـ12 وقبل
-          «يحتاجك» — أيقونة insights 20 بلون ثانوي، والاسم، وتحته جملة
-          الأقسام، وفي النهاية forward 16. بلا أي رقم، ولا بطاقة مؤشر
-          أخرى في «المالية». */}
-      <Surface density="list" className="sim-finance-indicators-row">
-        <ObjectRow
-          leading={<InsightsIcon size={20} className="sim-finance-indicators-icon" />}
-          label="لوحة المؤشرات"
-          caption="ربحك، ومن أين تأتي مبيعاتك، وأين يذهب مالك"
-          trailing={<ForwardIcon size={16} />}
-          onPress={() => dispatch({ type: 'ui/navigate', screen: 'indicators', kind: 'forward' })}
-        />
-      </Surface>
+      {/* لوحة المؤشرات: صف «المالية» حُذف بطلب المالك (24/12/2026،
+          وسُجّل في MICRO-DASHBOARD-DECISIONS.md) — مدخلها الباقي زر
+          «المؤشرات» في بطاقة «مبيعات اليوم» على «مشروعي الآن»؛ «المالية»
+          نفسها تفتح اللوحة بلا مدخل بعد اليوم. */}
       {drafts.length || overdue.length ? (
         <Section label="يحتاجك" caption={drafts.length + overdue.length || undefined} data-section-kind="needs-you">
           {/* أ14/ق1: سطح التركيز الواحد للشاشة — قسم needs-you بعد البطل

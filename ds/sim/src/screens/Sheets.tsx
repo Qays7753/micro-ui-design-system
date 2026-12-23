@@ -22,18 +22,15 @@ import {
   Button,
   ContactBar,
   DateQuickChips,
-  DatePicker,
   DebtCard,
   DraftIcon,
   EmptyState,
   ChoiceGrid,
   DateLine,
-  Disclosure,
   EntityMark,
   FundCard,
   FundPicker,
   Gallery,
-  LineItemRow,
   Money,
   MovementTypeControl,
   OrderCard,
@@ -72,7 +69,7 @@ import { WEEK_DAYS } from '../delivery/types';
 import type { Movement } from '../data/types';
 import { EXPENSE_CATEGORIES, QUICK_ACTIONS } from '../texts';
 import type { FundId, Listing } from '../data/types';
-import type { MovementInput, OrderInput, DeliveryInput, SimState } from '../state/types';
+import type { MovementInput, DeliveryInput, SimState } from '../state/types';
 import { LaterMark, moneyText, simPhotoDataUrl, todayNeedsYouList } from './parts';
 import { PanelLaterSheet, PanelPhotoSheet } from './AccountPanel';
 import { SaveButton } from '../motion/saveButton';
@@ -981,160 +978,6 @@ export function MovementSheet({ onDismiss, preset }: { onDismiss: () => void; pr
               date: form.day !== SIM_TODAY ? form.day : undefined,
             };
             dispatch({ type: 'movement/save', input });
-          }}
-          closeSheetOnShown
-        />
-      </SheetBody>
-    </Sheet>
-  );
-}
-
-/** The order form (مانج P-60's ورقة الطلب — أعادتها MC3) — جولة المستخدم:
- *  the form WORKS with the REAL pickers: العميل بـPartyPicker (وضع العميل:
- *  العملاء المعروفون من بيانات المحاكاة + صف الإضافة)، والموعد بـDatePicker
- *  (يوم من شبكة الشهر — أقرب يوم قابل للاختيار اليوم نفسه)، والوقت
- *  بـTimePicker (ساعة ودقائق وص/م في ورقته). بلا سعر تُحفظ بيانات غير
- *  مكتملة (أ2: بداية الطلب «مجدول»). */
-export function NewOrderSheet({ onDismiss }: { onDismiss: () => void }) {
-  /* التنظيف (الجدول 1ج في TRANSFER-CLEANUP — «مفتاح إظهار المزيد/أطوِ
-   * اليدوي sim-expand__toggle يصير Disclosure»): ح39 بنصه وسهمه وحركته
-   * من المكتبة (بلا حركة ارتفاع — §1.26-5)، والمفتاح اليدوي حُذف من
-   * هنا (أداة useExpandInPlace بقيت لمختبر الحركة وحده). */
-  const [noteOpen, setNoteOpen] = useState(false);
-  const dispatch = useSimDispatch();
-  const state = useSim();
-  // K3.3 «الضغط يفتح نموذج الطلب بتاريخ اليوم المحدد»: صف الأفعال فوق
-  // الشبكة يفتح الورقة بتاريخ اليوم المحدد في التقويم (وباليوم في
-  // القائمة — لا يوم محدد فيها). القيمة بصيغة حقل التاريخ DD/MM/YYYY.
-  // (رابط «طلب جديد لهذا اليوم» القديم حُذف — L3 بند 2 — وهذا مكانه.)
-  const prefillDate = dateDisplay(
-    state.ui.ordersView === 'calendar' ? (state.ui.selectedDate ?? SIM_TODAY) : SIM_TODAY,
-  ) ?? undefined;
-  const [form, setForm] = useState<{
-    customer: string;
-    content: string;
-    price: string;
-    /** DD/MM/YYYY — صيغة حقل التاريخ (الشبكة تعيده هكذا). */
-    dueDate: string | undefined;
-    /** دقائق من منتصف الليل — صيغة حقل الوقت. */
-    minutes: number | undefined;
-    note: string;
-    /** أ9: بنود الطلب — من LineItemRow (المنتج والكمية والسعر). */
-    lines: readonly { product: string; qty: number; unit: string; price: number }[];
-  }>({ customer: '', content: '', price: '', dueDate: prefillDate, minutes: undefined, note: '', lines: [] });
-  const customerOptions = [...new Set(state.orders.map((o) => o.customer))].map((c) => ({ value: c, label: c }));
-  const timeIso = form.minutes !== undefined ? minutesToClock(form.minutes) : null;
-  const missingCustomer = !form.customer.trim();
-  const missingDate = form.dueDate === undefined;
-  const priceValue = form.price.trim() === '' ? null : Math.round(Number.parseFloat(form.price) * 1000);
-  const priceInvalid = priceValue !== null && (!Number.isFinite(priceValue) || priceValue <= 0);
-  // ر3.1's expected error: بلا سعر تُحفظ بيانات غير مكتملة — النقص لا يمنع الحفظ.
-  const blocked = missingCustomer || missingDate || priceInvalid;
-  const blockedReason = missingCustomer
-    ? 'اكتب اسم العميل.'
-    : missingDate
-      ? 'اختر موعد التسليم.'
-      : priceInvalid
-        ? 'اكتب سعرًا صحيحًا — أو اتركه فارغًا ليُحفظ ببيانات غير مكتملة.'
-        : null;
-  return (
-    <Sheet label="طلب جديد" variant="form" onDismiss={onDismiss}>
-      <SheetBody>
-        <PartyPicker
-          label="العميل"
-          mode="client"
-          items={customerOptions}
-          value={form.customer ? { value: form.customer, label: form.customer } : undefined}
-          onChange={(p) => setForm((f) => ({ ...f, customer: p?.label ?? '' }))}
-        />
-        <TextArea
-          label="المحتوى"
-          value={form.content}
-          onChange={(content) => setForm((f) => ({ ...f, content }))}
-          placeholder="مثال: جلسة قياس"
-        />
-        <AmountField
-          label="السعر"
-          value={form.price}
-          onChange={(price) => setForm((f) => ({ ...f, price }))}
-        />
-        <DatePicker
-          label="موعد التسليم"
-          value={form.dueDate}
-          min={isoToDisplay(SIM_TODAY)}
-          onChange={(v) => setForm((f) => ({ ...f, dueDate: v }))}
-        />
-        <TimePicker
-          label="وقت التسليم"
-          value={form.minutes}
-          onChange={(v) => setForm((f) => ({ ...f, minutes: v }))}
-        />
-        {/* الجدول 1ج: Disclosure المكتبة — رأسه «إظهار المزيد/أطوِ»
-            وسهمه يدور من عندها، والمحتوى يظهر بتلاشٍها (بلا حركة
-            ارتفاع §1.26-5). */}
-        <Disclosure
-          label={noteOpen ? 'أطوِ' : 'إظهار المزيد'}
-          selected={noteOpen}
-          onChange={setNoteOpen}
-        >
-          <TextArea
-            label="ملاحظة"
-            value={form.note}
-            onChange={(note) => setForm((f) => ({ ...f, note }))}
-            caption="اختياري"
-            placeholder="مثال: الباب الخلفي"
-          />
-        </Disclosure>
-        {blocked && blockedReason ? <p className="sim-form-help">{blockedReason}</p> : null}
-        {!blocked && priceValue === null ? (
-          <p className="sim-form-help">بلا سعر تُحفظ بيانات الطلب غير مكتملة، ويظهر في «يحتاجك» بخطوة أكمل السعر.</p>
-        ) : null}
-        {/* أ9 — بنود الطلب: LineItemRow الحقيقية (السحب والتعديل من
-            ورقة P-62 لاحقًا؛ هنا الكمية بالعدّاد والسعر في نهايتها). */}
-        {form.lines.length ? (
-          <Surface label="البنود">
-            {form.lines.map((line, i) => (
-              <LineItemRow
-                key={i}
-                label={line.product || 'بند'}
-                quantity={line.qty}
-                onQuantityChange={(qty) =>
-                  setForm((f) => ({ ...f, lines: f.lines.map((l, j) => (j === i ? { ...l, qty } : l)) }))
-                }
-                unit={line.unit || 'قطعة'}
-                caption={line.price ? `${moneyText(line.price)} د` : undefined}
-                onEdit={() => setForm((f) => ({ ...f, lines: f.lines.filter((_, j) => j !== i) }))}
-              />
-            ))}
-          </Surface>
-        ) : null}
-        <Button
-          variant="text"
-          onPress={() =>
-            setForm((f) => ({
-              ...f,
-              lines: [...f.lines, { product: f.content || 'بند', qty: 1, unit: 'قطعة', price: f.price ? Math.round(Number.parseFloat(f.price) * 1000) : 0 }],
-            }))
-          }
-        >
-          أضف بندًا
-        </Button>
-        <SaveState saveState="draft" />
-        <SaveButton
-          label="احفظ الطلب"
-          disabled={blocked}
-          save={() => {
-            if (blocked || !form.dueDate) return;
-            const input: OrderInput = {
-              customer: form.customer.trim(),
-              content: form.content,
-              price: priceValue,
-              dueDate: displayToIso(form.dueDate),
-              time: timeIso,
-              durationMinutes: null,
-              ...(form.lines.length ? { lines: form.lines } : {}),
-            };
-            dispatch({ type: 'order/save', input });
           }}
           closeSheetOnShown
         />
