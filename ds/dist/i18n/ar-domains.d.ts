@@ -582,11 +582,11 @@ export declare const arDomains: {
     };
     readonly 'rating.w3': {
         readonly kind: "help";
-        readonly text: "جيد";
+        readonly text: "مقبول";
     };
     readonly 'rating.w4': {
         readonly kind: "help";
-        readonly text: "جيد جداً";
+        readonly text: "جيد";
     };
     readonly 'rating.w5': {
         readonly kind: "help";
@@ -1276,6 +1276,10 @@ export declare const arDomains: {
         readonly kind: "help";
         readonly text: "لم يعد متاحاً";
     };
+    readonly 'listing.unavailablePrice': {
+        readonly kind: "help";
+        readonly text: "غير متاح";
+    };
     readonly 'listing.remove': {
         readonly kind: "button";
         readonly text: "أزل";
@@ -1573,7 +1577,7 @@ export declare const arDomains: {
         readonly text: "اسأل مايكرو";
     };
     readonly 'ask.askMicro': {
-        readonly kind: "badge";
+        readonly kind: "screen-reader";
         readonly text: "اكتب سؤالك لمايكرو";
     };
     readonly 'ask.contextPrefix': {
@@ -1854,11 +1858,11 @@ export declare const arDomains: {
     };
     readonly 'manage.aCollectNow': {
         readonly kind: "button";
-        readonly text: "حصّل الآن";
+        readonly text: "تحصيل";
     };
     readonly 'manage.aHideTracker': {
         readonly kind: "button";
-        readonly text: "إخفاء من المتتبّع";
+        readonly text: "حذف من المتتبّع";
     };
     readonly 'manage.stCancelled': {
         readonly kind: "badge";
@@ -2042,7 +2046,7 @@ export declare const arDomains: {
     };
     readonly 'manage.qaCollectPay': {
         readonly kind: "button";
-        readonly text: "تحصيل وسداد";
+        readonly text: "تحصيل أو سداد";
     };
     readonly 'manage.qaExpense': {
         readonly kind: "button";
@@ -2058,7 +2062,7 @@ export declare const arDomains: {
     };
     readonly 'manage.opCollectPay': {
         readonly kind: "help";
-        readonly text: "تحصيل وسداد";
+        readonly text: "تحصيل أو سداد";
     };
     readonly 'manage.opExpense': {
         readonly kind: "help";

@@ -3,12 +3,18 @@
  * all words come from the `texts` argument, bound by callers to
  * src/i18n/ar.ts `getMoneyTexts()`).
  *
- * Rules implemented (BRIEF 8):
+ * Rules implemented (BRIEF 8, amended by القرار 79(ز) / ف2 —
+ * MICRO-POLISH-R2-1.0):
  * - Western digits only; thousands separator ',' and decimal '.'.
  * - Signs: in -> '+', out -> '−' (U+2212, the real minus), transfer -> none.
  *   Without a flow, a negative value renders '−'.
- * - Fils: exactly 3 decimals when non-zero, none when zero
- *   («12.500 د» and «2.250 د», but «150 د», never «150.000 د»).
+ * - Fils: ALWAYS exactly 3 decimals — whole amounts included
+ *   («12.500 د», «150.000 د», «9.000 د», «0.000 د»). The old compact
+ *   rule of the القرار 25 (fils only when non-zero) is REPEALED by
+ *   79(ز): every amount carries its three decimal places and the
+ *   thousands separator everywhere, through this one function.
+ * - Counts (not amounts) group through formatCount («1,554») — the
+ *   same western grouping rule, no decimals.
  * - Unit 'د' after the number; the component draws the 4px gap from
  *   --mds-layout-amount-unit-gap, this function returns parts (and a
  *   plain-space `display` assembly for tests and non-React callers).
@@ -62,16 +68,9 @@ export interface MoneyFormatOptions {
     readonly debt?: DebtSide;
     /** Hidden amounts: bullets + unit, no sign, no fils (BRIEF 23.22). */
     readonly hidden?: boolean;
-    /** MANAGE's two money modes (PLAN-MANAGE MA3, spec §3.1 ن-خ12):
-     *  `compact` is the brief's own behaviour and the default — fils shown
-     *  only when non-zero; `detailed` shows 3 decimals ALWAYS («1,250.000»).
-     *  The unit stays OUT of the assembled number (Money draws it). */
-    readonly mode?: 'compact' | 'detailed';
-    /** Spec 3.1 §2.3.2 (unit أ3): with `compact`, the fraction sheds its
-     *  trailing zeros — 3.500 → «3.5», 0.750 → «0.75», 2.125 stays «2.125».
-     *  NEVER rounds (the displayed value is the stored value); `detailed`
-     *  is untouched (3 decimals always); default false — compact without it
-     *  stays «12.350». The screen-reader words keep the full fils. */
+    /** 79(ز): the shape is ONE — three decimals and grouping ALWAYS.
+    *  The old `mode` ('compact' | 'detailed') is repealed; there is
+    *  nothing to choose anymore. */
     /** Required for display and aria strings. */
     readonly texts: MoneyAriaTexts;
 }
@@ -97,6 +96,11 @@ export interface MoneyResult {
     /** Full screen-reader sentence in words. */
     readonly aria: string;
 }
+/** 79(ز) / ف2: a plain COUNT with the same western grouping rule —
+ *  «1,554» (مشاهدات، تواصل، عدد…) — no decimals, no unit; amounts go
+ *  through formatMoney alone. A negative keeps the real minus (U+2212)
+ *  exactly like formatMoney's own signs. Pure: same input, same output. */
+export declare function formatCount(input: number | string): string;
 /**
  * Format one money value. Pure: same input, same output.
  *

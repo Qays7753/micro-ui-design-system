@@ -46,4 +46,15 @@ export interface SurfaceProps {
     className?: string;
     id?: string;
     style?: React.CSSProperties;
+    /** البند 154 (75ج.1 «رصيدك»): a pressable surface — the WHOLE body
+     *  follows the press to its destination («والسطح كله يفتح المالية»).
+     *  When set, the surface becomes role="button" with the 23.2 press
+     *  (scale .98 + the neutral surface-pressed fill), focusable with a
+     *  visible ring (check 22), keyboard Enter/Space activation, and the
+     *  press cancels on scroll (usePress's slop — the touch-safe K5
+     *  pattern). The accessible NAME is the host's own aria-label (never
+     *  the content — a name that swallows two cells and their readings is
+     *  unreadable), and finer entries inside (a source line's own button)
+     *  keep their own presses: a press STARTING inside them stops at them. */
+    onPress?: () => void;
 }
