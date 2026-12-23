@@ -107,7 +107,7 @@ function ToastDemo({ onGone }: { onGone: () => void }) {
       <Toast
         label="إشعار تجريبي — ح27"
         onDismiss={t.dismiss}
-        className={t.closing ? 'sim-toast--closing' : undefined}
+        className={t.closing ? 'mds-toast--closing' : undefined}
       />
     </span>
   );

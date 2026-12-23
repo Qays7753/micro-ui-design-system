@@ -147,27 +147,18 @@ def newer_than_any(folder: Path, marker: Path, patterns) -> bool:
 
 
 def ensure_host_build():
-    tgz = DS / "micro-ds-0.1.0.tgz"
-    if newer_than_any(DS / "src", tgz, ("*.ts", "*.tsx", "*.css")):
-        log("npm pack للحزمة…")
-        sh(["npm", "pack", "--pack-destination", "."], DS)
-    # npm يفضّل النسخة المخبّأة عند تغيّر المحتوى مع ثبات الإصدار
-    # (integrity القفل القديم مفتاح الخبئة) — إزالة الحزمة والقفل قبل
-    # التركيب تضمن أن التطبيق الفارغ يستهلك آخر tgz فعلاً.
-    marker = HOST / "node_modules" / "@micro" / "ds" / ".hc-installed"
-    tgz_hash = __import__("hashlib").sha256(tgz.read_bytes()).hexdigest()[:16] if tgz.is_file() else ""
-    fresh = marker.is_file() and marker.read_text(encoding="utf-8").strip() == tgz_hash
-    if not fresh:
-        log("npm install في host-check (بعد إزالة الحزمة والقفل)…")
-        sh(["rm", "-rf", "node_modules/@micro", "package-lock.json"], HOST)
-        sh(["npm", "install"], HOST)
-        if tgz_hash:
-            marker.parent.mkdir(parents=True, exist_ok=True)
-            marker.write_text(tgz_hash, encoding="utf-8")
-    dist = HOST / "dist" / "index.html"
-    if newer_than_any(HOST / "src", dist, ("*.ts", "*.tsx", "*.css", "*.html")):
-        log("بناء host-check…")
-        sh(["npm", "run", "build"], HOST)
+    """ابنِ المكتبة ثم احزمها ثم ركّبها — دائماً بلا تخمين: mtime الحزمة
+    لا يثبت أن مضمونها من آخر بناء، والقفل يخبّئ النسخة القديمة عند ثبات
+    الإصدار، فالسبيل الوحيد الصادق هو بناء-حزم-تركيب-بناء في كل تشغيل
+    (نحو 12 ثانية) — أو --skip-build حين يعلم المشغّل أنها محدّثة."""
+    log("بناء ds ثم npm pack…")
+    sh(["npm", "run", "build"], DS)
+    sh(["npm", "pack", "--pack-destination", "."], DS)
+    log("npm install في host-check (بعد إزالة الحزمة والقفل)…")
+    sh(["rm", "-rf", "node_modules/@micro", "package-lock.json"], HOST)
+    sh(["npm", "install"], HOST)
+    log("بناء host-check…")
+    sh(["npm", "run", "build"], HOST)
 
 
 def ensure_sim_build():
