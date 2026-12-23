@@ -31,10 +31,27 @@ import { SaveButton } from '../../../motion/saveButton';
 
 type PayKind = 'full' | 'credit' | 'partial';
 
-export function ExpenseForm({ onDismiss, recon }: { onDismiss: () => void; recon: ReconMode | null }) {
+export interface ScheduleOcc {
+  /** معرف الموعد (PS-x) أو «debt:{معرف الدين}» لدفعات الديون. */
+  scheduleId: string;
+  dueOn: string;
+  amount: number; // فلس
+  name: string;
+}
+export function ExpenseForm({
+  onDismiss,
+  recon,
+  scheduleOcc,
+}: {
+  onDismiss: () => void;
+  recon: ReconMode | null;
+  /** conf92 ج1-2: «دفعت» من مواعيد الدفع — تعبئة النموذج
+   *  والحفظ يمر بـpayment/pay الذري فيغلق الدفعة مع العملية. */
+  scheduleOcc?: ScheduleOcc | null;
+}) {
   const dispatch = useSimDispatch();
   const state = useSim();
-  const [amount, setAmount] = useState(recon ? filsToField(recon.amount) : '');
+  const [amount, setAmount] = useState(recon ? filsToField(recon.amount) : scheduleOcc ? filsToField(scheduleOcc.amount) : '');
   const [category, setCategory] = useState<string | null>(null);
   const [deliveryCost, setDeliveryCost] = useState('');
   const [payKind, setPayKind] = useState<PayKind>(recon ? 'full' : 'full');
@@ -44,7 +61,7 @@ export function ExpenseForm({ onDismiss, recon }: { onDismiss: () => void; recon
   const [source, setSource] = useState<'cash' | 'account' | 'wallet' | 'personal' | undefined>(
     recon ? undefined : lastUsedFund(state.movements),
   );
-  const [supplier, setSupplier] = useState('');
+  const [supplier, setSupplier] = useState(scheduleOcc?.name ?? '');
   const [day, setDay] = useState(SIM_TODAY);
   const [note, setNote] = useState('');
 
@@ -156,6 +173,23 @@ export function ExpenseForm({ onDismiss, recon }: { onDismiss: () => void; recon
           save={() => {
             if (!complete) return;
             dispatch({ type: 'form/expense', input: { ...input, category: category as ExpenseCategory } });
+            // conf92 ج1-2: الحفظ من «دفعت» يمر بـpayment/pay الذري —
+            // العملية وإغلاق الدفعة في معاملة reducer واحدة بمعرّف
+            // ينتجه الـreducer، وdedupeKey من معرف الدفعة (L4).
+            if (scheduleOcc) {
+              dispatch({
+                type: 'payment/pay',
+                input: {
+                  scheduleId: scheduleOcc.scheduleId,
+                  dueOn: scheduleOcc.dueOn,
+                  fund: (input.source ?? 'cash') as never,
+                  amount: scheduleOcc.amount,
+                  op: 'expense',
+                  party: scheduleOcc.name,
+                },
+                dedupeKey: `${scheduleOcc.scheduleId}:${scheduleOcc.dueOn}`,
+              });
+            }
           }}
           closeSheetOnShown
         />

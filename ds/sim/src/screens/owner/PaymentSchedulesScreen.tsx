@@ -44,6 +44,8 @@ import {
   type PaymentSchedule,
 } from '../../state/paymentSchedule';
 import { FUNDS, SIM_TODAY, fundBalance } from '../../data';
+import { ExpenseForm } from './forms/ExpenseForm';
+import { CollectPayForm } from './forms/CollectPayForm';
 import { moneyText as fmt } from '../parts';
 import { dateDisplay, displayToIso, isoToDisplay } from '../../format';
 
@@ -63,6 +65,8 @@ export function PaymentSchedulesScreen() {
   // كان يحمله OccurrenceSheet فيُغلق معه قبله فلا يظهر أبدًا.
   const screenDispatch = useSimDispatch();
   const [paidToast, setPaidToast] = useState<string | null>(null);
+  /** ج1-2: دفعة يريد دفعها الآن — تفتح النموذج القائم معبّأً. */
+  const [payingOcc, setPayingOcc] = useState<PaymentOccurrence | null>(null);
   const [paidOcc, setPaidOcc] = useState<PaymentOccurrence | null>(null);
 
   // كل الدفعات من كل المواعيد النشطة (المصدران معًا: موعد
@@ -148,6 +152,23 @@ export function PaymentSchedulesScreen() {
                 }
                 value={<Money value={fmt(o.amount)} flow="out" />}
                 leading={false}
+                trailing={
+                  o.state === 'open' ? (
+                    /* ج1-2/ج3-2: زر «دفعت» في نهاية كل صف مفتوح —
+                       يفتح نموذج المصروف/السداد القائم معبّأً. */
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      onPress={() => {
+                        const w = schedule ? lapsedWindow(schedule, state.paymentOccurrences, SIM_TODAY) : null;
+                        if (w && o.dueOn === w.lastDueOn) setLapsedAsk(schedule!);
+                        else setPayingOcc(o);
+                      }}
+                    >
+                      دفعت
+                    </Button>
+                  ) : undefined
+                }
                 onPress={() => {
                   // 3.1-4: ضغط الصف يفتح تفاصيله. سؤال الانقطاع
                   // (2.6) أولًا عند شهرين فاتا أو أكثر.
@@ -168,11 +189,36 @@ export function PaymentSchedulesScreen() {
       <ActionBar label="أضف موعداً" onPress={() => setAdding(true)} />
 
       {adding ? <AddScheduleSheet onDone={() => setAdding(false)} /> : null}
+      {payingOcc ? (
+        (() => {
+          /* ج1-2 (3.3): «دفعت» يفتح النموذج القائم معبّأً — مصروف
+           * لموعد المستخدم (op: expense) وسدادًا لدين «عليك»
+           * (op: pay). PayPrefillSheet حُذف. */
+          const sched = state.paymentSchedules.find((p) => p.id === payingOcc.scheduleId);
+          const isDebtRow = payingOcc.scheduleId.startsWith('debt:');
+          const occ2 = {
+            scheduleId: payingOcc.scheduleId,
+            dueOn: payingOcc.dueOn,
+            amount: payingOcc.amount,
+            name: sched?.name ?? nameOf(payingOcc),
+          };
+          return isDebtRow ? (
+            <CollectPayForm
+              onDismiss={() => setPayingOcc(null)}
+              recon={null}
+              initialDirection="pay"
+              scheduleOcc={occ2}
+            />
+          ) : (
+            <ExpenseForm onDismiss={() => setPayingOcc(null)} recon={null} scheduleOcc={occ2} />
+          );
+        })()
+      ) : null}
       {openOcc ? (
         <OccurrenceSheet
           occ={openOcc}
           onDone={() => setOpenOcc(null)}
-          onPaid={(msg, occ) => { setPaidToast(msg); setPaidOcc(occ); setOpenOcc(null); }}
+          onPayRequest={(occ) => { setOpenOcc(null); setPayingOcc(occ); }}
         />
       ) : null}
       {lapsedAsk ? (
@@ -278,31 +324,17 @@ function AddScheduleSheet({ onDone }: { onDone: () => void }) {
 function OccurrenceSheet({
   occ,
   onDone,
-  onPaid,
+  onPayRequest,
 }: {
   occ: PaymentOccurrence;
   onDone: () => void;
-  onPaid: (msg: string, occ: PaymentOccurrence) => void;
+  /** ج1-2: طلب الدفع من التفاصيل — الشاشة تفتح النموذج القائم. */
+  onPayRequest: (occ: PaymentOccurrence) => void;
 }) {
   const state = useSim();
   const dispatch = useSimDispatch();
   const schedule = state.paymentSchedules.find((p) => p.id === occ.scheduleId);
-  const [paying, setPaying] = useState(false);
   const [confirmStop, setConfirmStop] = useState(false);
-
-  if (paying && schedule) {
-    // 3.3: النموذج القائم معبّأً — مصروف لموعد المستخدم، وسداد
-    // دين لدين «عليك». PS-5/PS-6 في سطر التوضيح أدناه.
-    return (
-      <PayPrefillSheet
-        schedule={schedule}
-        occ={occ}
-        onDone={() => { setPaying(false); onDone(); }}
-        onPaid={onPaid}
-        onCancel={() => setPaying(false)}
-      />
-    );
-  }
 
   return (
     <Sheet label={schedule?.name ?? 'دفعة'} variant="form" onDismiss={onDone}>
@@ -328,7 +360,7 @@ function OccurrenceSheet({
         </>
       ) : (
         <>
-          <Button variant="secondary" onPress={() => setPaying(true)}>دفعت</Button>
+          <Button variant="secondary" onPress={() => onPayRequest(occ)}>دفعت</Button>
           <Button
             variant="text"
             onPress={() => {
@@ -358,91 +390,6 @@ function OccurrenceSheet({
         </>
       )}
 
-    </Sheet>
-  );
-}
-
-/** «دفعت» معبّأة (3.3): نموذج المصروف أو السداد القائم بمبلغ
- *  الدفعة والجهة والتصنيف — PS-11: خيار «هذا هو موعد: …» غير
- *  محدد افتراضيًا. لا تسجيل قبل «حفظ» (ق5). */
-function PayPrefillSheet({
-  schedule,
-  occ,
-  onDone,
-  onPaid,
-  onCancel,
-}: {
-  schedule: PaymentSchedule;
-  occ: PaymentOccurrence;
-  onDone: () => void;
-  onPaid: (msg: string, occ: PaymentOccurrence) => void;
-  onCancel: () => void;
-}) {
-  const dispatch = useSimDispatch();
-  const [amount, setAmount] = useState((occ.amount / 1000).toString());
-  const [linkToSchedule, setLinkToSchedule] = useState(false);
-  const [fund, setFund] = useState(FUNDS[0]!.id);
-  const fils = Number.isFinite(Number.parseFloat(amount)) ? Math.round(Number.parseFloat(amount) * 1000) : NaN;
-  const complete = Number.isFinite(fils) && fils > 0;
-  const isDebt = schedule.source === 'debt';
-  return (
-    <Sheet
-      label={isDebt ? 'سداد دين' : 'مصروف أو شراء'}
-      variant="form"
-      onDismiss={onCancel}
-    >
-      <AmountField label="المبلغ" value={amount} onChange={setAmount} />
-      <TextField label="الجهة" value={schedule.name} onChange={() => {}} disabled />
-      <TextField label="التصنيف" value={schedule.category} onChange={() => {}} disabled />
-      {FUNDS.length > 1 ? (
-        <SegmentedControl
-          label="الصندوق"
-          value={fund}
-          onChange={(v) => setFund(v as typeof fund)}
-          leading={FUNDS.map((f) => ({ value: f.id, label: f.name }))}
-        />
-      ) : null}
-      <Checkbox
-        label={`هذا هو موعد: ${schedule.name}`}
-        selected={linkToSchedule}
-        onChange={setLinkToSchedule}
-      />
-      <p className="sim-form-help">
-        {isDebt
-          ? 'مبلغ أقل: يبقى الباقي مفتوحًا بتاريخه (OP-PAY-PART).'
-          : 'مبلغ أقل: يُغلق الموعد بالمبلغ المدفوع.'}
-      </p>
-      <ActionBar
-        label="حفظ"
-        disabled={!complete}
-        onPress={() => {
-          // conf91 ج3 — PS-4: العملية وإغلاق الدفعة في معاملة
-          // واحدة في reducer (payment/pay) بمعرّف ينتجه الـreducer
-          // لا الواجهة (كان الحساب هنا ح\${length+1} فأفسد الربط)،
-          // ومفتاح dedupeKey يجعل الحفظ مرتين عملية واحدة (L4).
-          dispatch({
-            type: 'payment/pay',
-            input: {
-              scheduleId: schedule.id,
-              dueOn: occ.dueOn,
-              fund,
-              amount: fils,
-              op: isDebt ? 'pay' : 'expense',
-              // تصنيف الموعد قائمة عربية مستقلة (SCHEDULE_CATEGORIES)
-              // وحركة المصروف تأخذ مفتاح R-10 — الموعد لا يحمل
-              // مفتاح R-10 فحركته تُسجل «أخرى» حتى يقرر المرجع غير ذلك.
-              category: 'other',
-              party: schedule.name,
-            },
-            dedupeKey: `${schedule.id}:${occ.dueOn}`,
-          });
-          // Toast «سُجّل الدفع» في مستوى الشاشة (البند 4): الورقة
-          // التي كانت تحمله تُغلق قبله فلا يظهر — انتقل إلى الشاشة.
-          onPaid(`سُجّل الدفع · ${schedule.name}`, occ);
-          onDone();
-
-        }}
-      />
     </Sheet>
   );
 }
