@@ -346,6 +346,7 @@ export declare const tokens: {
         readonly "bar-button": 40;
         readonly "tab-bar": 64;
         readonly "row-with-mark": 72;
+        readonly "receipt-mark": 32;
         readonly "row-plain": 56;
         readonly "dot-signal": 6;
         readonly "chart-now-point": 6;
