@@ -123,7 +123,10 @@ export function PaymentSchedulesScreen() {
 
   return (
     <div data-sim-screen-body="paymentSchedules">
-      {/* conf93 ج3-1: رأس صفحة فرعية برجوع كباقي الشاشات. */}
+      {/* conf94 ب2-1: الرأس الفرعي (ContextBar) هو العنوان
+       *  الوحيد — عنوان section الكبير تحته كان مكررًا.
+       *  ب2-2: الجسم بsim-screen__body — هامش باقي الشاشات
+       *  الفرعية ومسافاتها، لا قيم جديدة. */}
       <ContextBar
         label="مواعيد الدفع"
         leading={
@@ -135,7 +138,7 @@ export function PaymentSchedulesScreen() {
           </IconButton>
         }
       />
-      <p className="mds-type-title-section">مواعيد الدفع</p>
+      <div className="sim-screen__body">
       {/* 3.1-2: ثلاثة أسطر في Surface — «رصيدك» و«عليك حتى آخر
           الشهر» و«يبقى بعدها». السالب «ينقصك» بنغمة waiting. */}
       <Surface>
@@ -174,58 +177,67 @@ export function PaymentSchedulesScreen() {
         <p className="sim-form-help">دفعت كل مواعيد هذا الشهر.</p>
       ) : null}
 
-      {/* 3.1-3: المجموعات — ما فات بنغمة waiting لا أحمر */}
+      {/* conf94 ب2-3: صفوف كل مجموعة داخل Surface واحدة
+          بفواصل المكتبة (كباقي قوائم المالية — BalancesScreen)،
+          وب2-4 مسافة المجموعات من gap الجسم القياسي
+          (--mds-layout-section-to-section). ما فات بنغمة
+          waiting لا أحمر (3.1-4). */}
       {groups.map((g) => (
         <Section key={g.kind} label={GROUP_LABELS[g.kind]} caption={g.items.length}>
-          {g.items.map((o) => {
-            const schedule = state.paymentSchedules.find((p) => p.id === o.scheduleId);
-            const overdue = o.dueOn < SIM_TODAY;
-            return (
-              <ObjectRow
-                key={o.id}
-                label={nameOf(o)}
-                caption={
-                  <span className={overdue ? 'sim-date--waiting' : undefined}>
-                    {`${dateDisplay(o.dueOn) ?? '—'}${schedule?.repeat === 'monthly' ? ' · كل شهر' : ''}${schedule?.source === 'debt' ? ' · دين مورّد' : ''}`}
-                  </span>
-                }
-                value={<Money value={fmt(o.amount)} flow="out" />}
-                leading={false}
-                trailing={
-                  o.state === 'open' ? (
-                    /* ج1-2/ج3-2: زر «دفعت» في نهاية كل صف مفتوح —
-                       يفتح نموذج المصروف/السداد القائم معبّأً. */
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      onPress={() => {
-                        const w = schedule ? lapsedWindow(schedule, state.paymentOccurrences, SIM_TODAY) : null;
-                        if (w && o.dueOn === w.lastDueOn) setLapsedAsk(schedule!);
-                        else setPayingOcc(o);
-                      }}
-                    >
-                      دفعت
-                    </Button>
-                  ) : undefined
-                }
-                onPress={() => {
-                  // 3.1-4: ضغط الصف يفتح تفاصيله. سؤال الانقطاع
-                  // (2.6) أولًا عند شهرين فاتا أو أكثر.
-                  const w = schedule ? lapsedWindow(schedule, state.paymentOccurrences, SIM_TODAY) : null;
-                  if (w && o.dueOn === w.lastDueOn) setLapsedAsk(schedule!);
-                  else setOpenOcc(o);
-                }}
-              />
-            );
-          })}
+          <Surface>
+            <div className="sim-rows">
+              {g.items.map((o) => {
+                const schedule = state.paymentSchedules.find((p) => p.id === o.scheduleId);
+                const overdue = o.dueOn < SIM_TODAY;
+                return (
+                  <ObjectRow
+                    key={o.id}
+                    label={nameOf(o)}
+                    caption={
+                      <span className={overdue ? 'sim-date--waiting' : undefined}>
+                        {`${dateDisplay(o.dueOn) ?? '—'}${schedule?.repeat === 'monthly' ? ' · كل شهر' : ''}${schedule?.source === 'debt' ? ' · دين مورّد' : ''}`}
+                      </span>
+                    }
+                    value={<Money value={fmt(o.amount)} flow="out" />}
+                    leading={false}
+                    trailing={
+                      o.state === 'open' ? (
+                        /* ج1-2/ج3-2: زر «دفعت» في نهاية كل صف مفتوح —
+                           يفتح نموذج المصروف/السداد القائم معبّأً. */
+                        <Button
+                          variant="secondary"
+                          size="sm"
+                          onPress={() => {
+                            const w = schedule ? lapsedWindow(schedule, state.paymentOccurrences, SIM_TODAY) : null;
+                            if (w && o.dueOn === w.lastDueOn) setLapsedAsk(schedule!);
+                            else setPayingOcc(o);
+                          }}
+                        >
+                          دفعت
+                        </Button>
+                      ) : undefined
+                    }
+                    onPress={() => {
+                      // 3.1-4: ضغط الصف يفتح تفاصيله. سؤال الانقطاع
+                      // (2.6) أولًا عند شهرين فاتا أو أكثر.
+                      const w = schedule ? lapsedWindow(schedule, state.paymentOccurrences, SIM_TODAY) : null;
+                      if (w && o.dueOn === w.lastDueOn) setLapsedAsk(schedule!);
+                      else setOpenOcc(o);
+                    }}
+                  />
+                );
+              })}
+            </div>
+          </Surface>
         </Section>
       ))}
 
       {/* التنبيه القريب (2.7): لا مدخل في «يحتاجك» هذه الجولة —
           تُفتح المداخل في 0.20.0. */}
 
-      {/* 3.1-5: «أضف موعداً» زر أساسي في ActionBar */}
-      <ActionBar label="أضف موعداً" onPress={() => setAdding(true)} />
+        {/* 3.1-5: «أضف موعداً» زر أساسي في ActionBar */}
+        <ActionBar label="أضف موعداً" onPress={() => setAdding(true)} />
+      </div>
 
       {adding ? <AddScheduleSheet onDone={() => setAdding(false)} /> : null}
       {payingOcc ? (
@@ -531,21 +543,19 @@ function LapsedAskSheet({ schedule, onDone }: { schedule: PaymentSchedule; onDon
     return (
       <Sheet label="اختر ما دفعت" variant="form" onDismiss={() => setPicking(false)}>
         {past.map((o) => (
-          <button
+          /* conf94 ب2-5: خيار الدفعة بمكوّن Checkbox الحقيقي —
+             لا صنف .mds- على عنصر خام. */
+          <Checkbox
             key={o.id}
-            type="button"
-            className={`mds-checkbox${chosen.has(o.id) ? ' mds-checkbox--selected' : ''}`}
-            role="checkbox"
-            aria-checked={chosen.has(o.id)}
-            onClick={() => {
+            label={`${dateDisplay(o.dueOn) ?? '—'} · ${o.amount / 1000} د`}
+            selected={chosen.has(o.id)}
+            onChange={(v) => {
               const next = new Set(chosen);
-              if (next.has(o.id)) next.delete(o.id);
-              else next.add(o.id);
+              if (v) next.add(o.id);
+              else next.delete(o.id);
               setChosen(next);
             }}
-          >
-            {`${dateDisplay(o.dueOn) ?? '—'} · ${o.amount / 1000} د`}
-          </button>
+          />
         ))}
         <ActionBar
           label="حفظ"
