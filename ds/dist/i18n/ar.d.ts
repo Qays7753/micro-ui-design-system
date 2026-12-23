@@ -5994,6 +5994,146 @@ export declare const ar: {
         readonly kind: "button";
         readonly text: "رجوع إلى الكتابة";
     };
+    'askReplies.group': {
+        readonly kind: "screen-reader";
+        readonly text: "اختر جوابك";
+    };
+    'lab.h.askReplies': {
+        readonly kind: "title";
+        readonly text: "أزرار جواب مايكرو";
+    };
+    'askDraft.badgeUnsaved': {
+        readonly kind: "badge";
+        readonly text: "لم يُحفظ";
+    };
+    'askDraft.badgeSaved': {
+        readonly kind: "badge";
+        readonly text: "خُفظ";
+    };
+    'askDraft.badgeMissing': {
+        readonly kind: "badge";
+        readonly text: "ناقص";
+    };
+    'askDraft.badgeEditing': {
+        readonly kind: "badge";
+        readonly text: "تعديل";
+    };
+    'askDraft.badgeUnknown': {
+        readonly kind: "badge";
+        readonly text: "لم نتأكد";
+    };
+    'askDraft.badgeNotDone': {
+        readonly kind: "badge";
+        readonly text: "لم يُنفَّذ";
+    };
+    'askDraft.confirm': {
+        readonly kind: "button";
+        readonly text: "تأكيد";
+    };
+    'askDraft.confirmAll': {
+        readonly kind: "button";
+        readonly text: "تأكيد الكل ({count})";
+    };
+    'askDraft.completeMissing': {
+        readonly kind: "button";
+        readonly text: "أكمل الناقص";
+    };
+    'askDraft.done': {
+        readonly kind: "button";
+        readonly text: "تم";
+    };
+    'askDraft.saving': {
+        readonly kind: "button";
+        readonly text: "يحفظ…";
+    };
+    'askDraft.retryRest': {
+        readonly kind: "button";
+        readonly text: "أعد محاولة الباقي";
+    };
+    'askDraft.verify': {
+        readonly kind: "button";
+        readonly text: "تحقّق";
+    };
+    'askDraft.prepare': {
+        readonly kind: "button";
+        readonly text: "جهّزها";
+    };
+    'askDraft.open': {
+        readonly kind: "button";
+        readonly text: "افتحها";
+    };
+    'askDraft.undo': {
+        readonly kind: "button";
+        readonly text: "تراجع";
+    };
+    'askDraft.edit': {
+        readonly kind: "button";
+        readonly text: "تعديل";
+    };
+    'askDraft.cancel': {
+        readonly kind: "button";
+        readonly text: "إلغاء";
+    };
+    'askDraft.back': {
+        readonly kind: "button";
+        readonly text: "لا، ارجع";
+    };
+    'askDraft.undoEdit': {
+        readonly kind: "button";
+        readonly text: "تراجع عن التعديل";
+    };
+    'askDraft.choose': {
+        readonly kind: "button";
+        readonly text: "اختر";
+    };
+    'askDraft.allDetails': {
+        readonly kind: "button";
+        readonly text: "كل التفاصيل ({count})";
+    };
+    'askDraft.allThings': {
+        readonly kind: "button";
+        readonly text: "كل الأشياء ({count})";
+    };
+    'askDraft.confirmIt': {
+        readonly kind: "help";
+        readonly text: "تأكّد منه";
+    };
+    'askDraft.warningIrreversible': {
+        readonly kind: "help";
+        readonly text: "لا يمكن التراجع بعد التنفيذ.";
+    };
+    'askDraft.unknownLine': {
+        readonly kind: "help";
+        readonly text: "انقطع الاتصال. نتحقق هل حُفظت.";
+    };
+    'askDraft.offlineLine': {
+        readonly kind: "help";
+        readonly text: "لا يوجد اتصال. البطاقة تنتظرك، وتؤكّدها حين يرجع.";
+    };
+    'askDraft.failedLine': {
+        readonly kind: "error";
+        readonly text: "لم يكتمل الحفظ. لم يتغير شيء في أرقامك.";
+    };
+    'askDraft.receiptSaved': {
+        readonly kind: "help";
+        readonly text: "حُفظ";
+    };
+    'askDraft.receiptCancelled': {
+        readonly kind: "help";
+        readonly text: "أُلغي. لم يُحفظ شيء";
+    };
+    'askDraft.receiptUndone': {
+        readonly kind: "help";
+        readonly text: "تراجعت عنه";
+    };
+    'askDraft.receiptHeld': {
+        readonly kind: "help";
+        readonly text: "لم يُحفظ. ينتظر تأكيدك";
+    };
+    'askDraft.receiptExpired': {
+        readonly kind: "help";
+        readonly text: "لم يُؤكَّد في وقته";
+    };
     'ask.stopAnswer': {
         readonly kind: "button";
         readonly text: "أوقف الإجابة";
