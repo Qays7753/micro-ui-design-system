@@ -226,12 +226,9 @@ export function reducer(state: SimState, action: SimAction): SimState {
       if (action.value === 'delivered') {
         next = reducer(state, { type: 'order/deliver', id: action.id });
       } else if (action.value === 'cancelled') {
-        const prepaid = orderPaid(order, state.movements);
-        if (prepaid > 0) {
-          // طلب عليه دفعة: الإلغاء يحتاج قرار الرد (P-73) — يسجَّل الجواب
-          // فقط والمالك يكمل الإلغاء من صفحة الطلب.
-          return { ...state, reviews: { ...state.reviews, orders: { ...state.reviews.orders, [action.id]: action.value } } };
-        }
+        /* conf92 ج2-7: حارس السطر أعلاه (cancelled مع قبض
+         * يُرفض) يجعل فرع prepaid>0 هنا غير قابل للوصول —
+         * حُذف مع تعليقيه المكررين. الإلغاء بلا قبض مباشر. */
         next = reducer(state, { type: 'order/cancelSale', id: action.id, kept: 0, refund: { mode: 'later' } });
       }
       return {

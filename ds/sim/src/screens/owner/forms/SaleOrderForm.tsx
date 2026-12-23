@@ -122,7 +122,14 @@ export function SaleOrderForm({
   const [showMore, setShowMore] = useState(false);
   const [deliveryCost, setDeliveryCost] = useState('');
   const [deliveryFromPersonal, setDeliveryFromPersonal] = useState(false);
-  const [note, setNote] = useState(editOrder?.content ?? '');
+  /* conf92 ج2-5: «عنوان الطلب» حقل ظاهر بعد البنود — ما يكتبه
+   *  المالك هو العنوان (ج2-6: إن كتبه لا يتغير بتعديل البنود)،
+   *  وإن تُرك فارغًا يُشتق من البنود عند الحفظ. «ملاحظة» حقل
+   *  منفصل تحت «إظهار المزيد» يُحفظ في order.note لا في العنوان. */
+  const [title, setTitle] = useState(editOrder?.content ?? '');
+  /** عنوان الطلب مكتوب بيد المالك؟ (لا يُعاد اشتقاقه عند التعديل) */
+  const [titleTouched, setTitleTouched] = useState(false);
+  const [note, setNote] = useState(editOrder?.note ?? '');
   const [error, setError] = useState<string | null>(null);
 
   const isFuture = dateIso > SIM_TODAY;
@@ -167,8 +174,8 @@ function linesTitle(lines: readonly SaleLine[]): string {
     lines.length > 0 &&
     totalValid &&
     // القرار 83: اسم العميل اختياري دائمًا — حتى لطلب بموعد وبقي
-    // مبلغ (أُلغي E-NAME-REQUIRED-FOR-DEBT وإجبار isFuture).
-    (isFuture ? true : true) &&
+    // مبلغ (أُلغي E-NAME-REQUIRED-FOR-DEBT).
+    true &&
     (isFuture ? moneyAnswer === 'none' || collected === 0 || collected <= total : collected <= total) &&
     (moneyAnswer !== 'part' || collected > 0) &&
     (!editingDelivered || true);
@@ -320,12 +327,14 @@ function linesTitle(lines: readonly SaleLine[]): string {
       const patch: Parameters<typeof dispatch>[0] extends never ? never : {
         customer?: string | null;
         content?: string | null;
+        note?: string;
         price?: number | null;
         dueDate?: string | null;
         lines?: SaleLine[] extends never ? never : { product: string; qty: number; unit: string; price: number }[];
       } = {};
       patch.customer = customer.trim() || null;
-      patch.content = note;
+      patch.content = titleTouched && title.trim() ? title.trim() : linesTitle(lines);
+      patch.note = note.trim() || undefined;
       if (!editingCancelled) {
         if (totalValid) patch.price = total;
         if (dateEditable) patch.dueDate = dateIso;
@@ -342,7 +351,10 @@ function linesTitle(lines: readonly SaleLine[]): string {
           customer: customer.trim(),
           // القرار 83: عنوان لم يكتبه المالك يُعرض من بنوده —
           // «2 كغ منسف»، ومع أكثر من بند «2 كغ منسف وN غيره».
-          content: note.trim() || linesTitle(lines),
+          /* conf92 ج2-6: عنوان كتبه المالك يبقى كما هو؛ عنوان
+           *  مشتق (لم يُلمس) والبنود تغيرت ⇒ يُشتق من البنود الجديدة. */
+          content: titleTouched && title.trim() ? title.trim() : linesTitle(lines),
+          note: note.trim() || undefined,
           price: total,
           dueDate: dateIso,
           time: null,
@@ -496,6 +508,14 @@ function linesTitle(lines: readonly SaleLine[]): string {
             onChange={(v) => setFund(v as FundId)}
           />
         ) : null}
+
+        {/* conf92 ج2-5: عنوان الطلب — حقل ظاهر بعد البنود. */}
+        <TextField
+          label="عنوان الطلب"
+          value={title}
+          onChange={(v) => { setTitle(v); setTitleTouched(true); }}
+        />
+        <p className="sim-form-help">اختياري. إن تركته فارغاً نكتبه من البنود.</p>
 
         {/* 7. إظهار المزيد */}
         {!showMore && !editingCancelled ? (

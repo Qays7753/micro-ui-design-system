@@ -155,6 +155,7 @@ if (typeof document !== 'undefined') {
 
 export function Sheet({
   label,
+  accessibilityLabel,
   variant = 'detail',
   size = 'auto',
   children,
@@ -572,7 +573,7 @@ export function Sheet({
       data-ds-sheet-level={String(level)}
       role="dialog"
       aria-modal="true"
-      aria-label={pagesActive ? pages![pageIndex]!.title : label}
+      aria-label={pagesActive ? pages![pageIndex]!.title : (accessibilityLabel ?? label)}
       data-ds-check="sheet"
       onPointerDownCapture={(e) => {
         // #34: a press that starts INSIDE this sheet's panel — the row

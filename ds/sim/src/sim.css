@@ -2980,9 +2980,14 @@ button.sim-later--tap {
 
 /* ── القرار 83 (المنتج أولاً) — سطر العميل الثانوي في صفحة
    الطلب: تحت العنوان (المنتج) وبخط caption، لا رأسًا. */
+/* conf92 ج2-3/ج2-4: سطر العميل الثانوي تحت سطر الرقم والحالة،
+   بدايته على حافة العنوان نفسها (بلا padding-inline إضافي —
+   الحاوية sim-order-page أصلا داخل sheet padding)، ورموزه
+   معرفة: نص caption ثانوي ومسافة 4 ثم 8 (لا 2xs/xs ولا
+   fg-secondary — غير موجودة في tokens). */
 .sim-order-customer-line {
-  font: var(--mds-text-label);
-  color: var(--mds-fg-secondary);
-  padding-inline: var(--mds-layout-sheet-padding);
-  margin-block: calc(var(--mds-space-2xs) * -1) var(--mds-space-xs);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  color: var(--mds-color-text-secondary);
+  margin-block: var(--mds-space-4) var(--mds-space-8);
 }

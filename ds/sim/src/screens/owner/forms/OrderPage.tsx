@@ -21,7 +21,7 @@ import {
   AmountField,
   Button,
   EntityMark,
-  DraftIcon,
+  OrderIcon,
   FundPicker,
   IconButton,
   Money,
@@ -162,14 +162,15 @@ export function OrderPage({ order, onDismiss }: { order: Order; onDismiss: () =>
 
   return (
     <ObjectSheet
-      // القرار 83 (المنتج أولاً): العنوان ما يبيعه المشروع —
-      // content — لا اسم العميل؛ والعلامة أيقونة طلب لا حرفًا
-      // من اسم شخص؛ ولا «بدون اسم» أبدًا. اسم الوصول المقروء
-      // (DIAGNOSIS-183): «{عنوان الطلب}، طلب {الرقم}».
-      label={`${order.content || ''}، طلب ${order.id}`.replace(/^،/, '')}
+      // القرار 83 (المنتج أولاً): العنوان الظاهر ما يبيعه
+      // المشروع — content — وحده بلا رقم مكرر (conf92 ج2-1)،
+      // والاسم المقروء للقارئ «{عنوان الطلب}، طلب {الرقم}»
+      // (DIAGNOSIS-183) عبر accessibilityLabel المنفصل.
+      label={order.content || `طلب ${order.id}`}
+      accessibilityLabel={`${order.content || ''}، طلب ${order.id}`.replace(/^،/, '')}
       leading={
         <EntityMark size="lg">
-          <DraftIcon size={28} />
+          <OrderIcon size={28} />
         </EntityMark>
       }
       value={<span className="sim-order-number">طلب {order.id}</span>}
