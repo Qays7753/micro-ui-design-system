@@ -202,20 +202,35 @@ describe('AskPanel A6 (K2.1 + K2.5)', () => {
     expect(container.querySelector('.mds-ask-panel-sheet--screen')).not.toBeNull();
   });
 
-  it('the box css: surface floor, field hairline, radius.xl, FLOATING (75ز5 elevation.float)', () => {
+  it('the box css (§3.1 0.20.0): ONE border-field on the surface floor, radius.signature-outer, size.field one line, FLOATING (75ز5 elevation.float)', () => {
     const css = readFileSync(join(__dirname, 'AskPanel.css'), 'utf8');
     expect(css).toContain('.mds-ask-panel-box {');
     const box = css.match(/\.mds-ask-panel-box \{[^}]*\}/s)?.[0] ?? '';
     expect(box).toContain('background-color: var(--mds-color-surface)');
-    expect(box).toContain('border: var(--mds-border-field) solid var(--mds-color-surface-edge)');
-    expect(box).toContain('border-radius: var(--mds-radius-xl)');
+    /* §3.1: ONE border — border.field in border-field (the forms'
+       borrowed frame is gone; nothing counter-ruled). */
+    expect(box).toContain('border: var(--mds-border-field) solid var(--mds-color-border-field)');
+    expect(box).toContain('border-radius: var(--mds-radius-signature-outer)');
+    expect(box).toContain('min-block-size: var(--mds-size-field)');
     /* القرار 75(ز5): the box FLOATS — elevation.float over the
        conversation that passes under it (K2.5's «no shadow» stepped
        aside for the decision's own letter). */
     expect(box).toContain('box-shadow: var(--mds-elevation-float)');
-    // send/stop: the terracotta fill with an on-anchor icon (Decision 17)
+    // §3.1: the focus is the SAME border — the role's ring, no second ring
+    expect(css).toMatch(/\.mds-ask-panel-box:focus-within \{[^}]*--mds-role-focus-ring/s);
+    // the field borrows NOTHING from the forms anymore — one border total
+    // (the className in the TSX is the contract; the CSS never mentions it)
+    const tsx = readFileSync(join(__dirname, 'AskPanel.tsx'), 'utf8');
+    expect(tsx).not.toContain('mds-text-field-input');
+    expect(css).not.toContain('mds-text-field-input');
+    // §3.1/Decision 2: the fill is send/stop's DRAWN 40 circle alone —
+    // the transparent touch box with the ::after circle (أ17 pattern)
+    expect(css).toMatch(/\.mds-ask-panel-send\.mds-icon-button::after[^}]*size-bar-button/s);
     expect(css).toContain('background-color: var(--mds-color-brand-signal-text)');
     expect(css).toContain('color: var(--mds-color-on-anchor)');
+    // §3.2: the empty pair — the mic and the keyboard in text-primary, no fill
+    expect(css).toMatch(/\.mds-ask-panel-actions \.mds-voice-row > \.mds-icon-button[^{]*\{[^}]*text-primary/s);
+    expect(css).toMatch(/\.mds-ask-panel-keyboard\.mds-icon-button[^{]*\{[^}]*text-primary/s);
   });
 });
 
