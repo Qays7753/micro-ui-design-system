@@ -468,6 +468,13 @@ export const arDomains = {
   'ask.historyTitle': { kind: 'button', text: 'المحادثات السابقة' },
   'ask.button_name': { kind: 'button', text: 'اسأل مايكرو' },
   'ask.fieldPlaceholder': { kind: 'placeholder', text: 'اكتب سؤالك…' },
+  // §4.2 (القرار 84) — وضع المبلغ في مربع الكتابة نفسه: الرقم number-lg
+  // والوحدة في النهاية، ولوحة الأرقام تحت المربع. الصفر لا يُرسل أبداً.
+  'ask.amountEntry': { kind: 'screen-reader', text: 'اكتب المبلغ' },
+  'ask.amountPlaceholder': { kind: 'placeholder', text: '0.000' },
+  // زر keyboard والمبلغ فارغ: «يرجع إلى الكتابة العادية، لمن يريد «مش
+  // متذكر»» — الوضع ملك التطبيق فيبلّغه onModeChange.
+  'ask.backToWriting': { kind: 'button', text: 'رجوع إلى الكتابة' },
   'ask.stopAnswer': { kind: 'button', text: 'أوقف الإجابة' },
   'ask.stateBusy': { kind: 'badge', text: 'مايكرو يعمل' },
   'ask.stateScreen': { kind: 'badge', text: 'الشاشة الكاملة' },

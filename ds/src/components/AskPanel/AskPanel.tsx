@@ -30,16 +30,21 @@
  *   field on the first open.
  */
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { t } from '../../i18n/ar';
-import { AskSymbolIcon, CalendarIcon, ChartIcon, CloseIcon, DebtIcon, FundCashIcon, HistoryIcon, NoteIcon, SendIcon, StopIcon } from '../../icons';
+import { getMoneyTexts, t } from '../../i18n/ar';
+import { formatMoney } from '../../lib/format-money';
+import { normalizeAmount } from '../../lib/normalize-amount';
+import { AskSymbolIcon, CalendarIcon, ChartIcon, CloseIcon, DebtIcon, FundCashIcon, HistoryIcon, KeyboardIcon, NoteIcon, SendIcon, StopIcon } from '../../icons';
 import { motionReduced } from '../../motion/motion-level';
 import { useVisualViewport } from '../../lib/use-visual-viewport';
 import { getToken, tokens } from '../../tokens/tokens';
+import { AmountKeypad } from '../AmountKeypad/index';
+import type { KeypadKey } from '../AmountKeypad/index';
 import { AskContextChip } from '../AskContextChip/index';
 import { IconButton } from '../IconButton/index';
 import { InlineBanner } from '../InlineBanner/index';
 import { Sheet } from '../Sheet/index';
 import { VoiceInput } from '../VoiceInput/index';
+import type { VoiceInputReportReason } from '../VoiceInput/index';
 // K2.2 (117): the busy rotation REUSES AskThinking's logic — one copy
 // in the codebase, never a second. The folder index is the sanctioned
 // door (ds-imports): it loads AskThinking's module and with it
@@ -58,6 +63,13 @@ export function AskPanel({
   empty = false,
   welcome,
   suggestions,
+  placeholder,
+  inputMode = 'text',
+  onModeChange,
+  recording,
+  capture,
+  transcript,
+  onRecordingChange,
   onSuggestion,
   onHistory,
   onStop,
@@ -73,6 +85,14 @@ export function AskPanel({
   ...rest
 }: AskPanelProps) {
   const [text, setText] = useState(value ?? '');
+  /* §4.2 (decision 84): the amount mode's OWN raw entry (western digits
+   * + '.', normalizeAmount's discipline) — the amount is written in the
+   * composer's own box, the ds AmountKeypad under it applies the keys,
+   * and the display is the one money shape (formatMoney: three decimals
+   * and grouping ALWAYS — 79ز). Zero is never sent. */
+  const [amount, setAmount] = useState('');
+  const [keypadOpen, setKeypadOpen] = useState(false);
+  const amountMode = inputMode === 'amount';
   /* 162 (ف38 — الحافة الظاهرة): الإطلالة مضمونة بالقياس لا بالاسم
    * — نفس آلة FilterChips (79/القسم 3): لو الرقاقة العابرة عند حافة
    * الفيض تُظهر أقل من scroll-peek-min تُزحزح scrollLeft بقدرها
@@ -134,10 +154,13 @@ export function AskPanel({
   const lastProp = useRef(value ?? '');
   const field = useRef<HTMLTextAreaElement>(null);
   /* Decision 74(هـ): the inline voice recording's flag — while the mic
-   *  records, the VoiceInput cluster (the wave + «يسجّل» + the clock +
-   *  the trailing stop) takes the FIELD's own place in the box and the
-   *  textarea (with its placeholder) steps out of the row. */
-  const [recording, setRecording] = useState(false);
+   *  records, the VoiceInput cluster (the §3.2 row: «ألغِ», the wave +
+   *  «يسجّل» + the clock, then ✓) takes the FIELD's own place in the box
+   *  and the textarea (with its placeholder) steps out of the row. The
+   *  HOST's `recording` prop stays the no-press REQUEST alone — the two
+   *  never feed each other (a session the mic button started must not
+   *  look like a second request). */
+  const [voiceLive, setVoiceLive] = useState(false);
   /* Decision 74(ب): the send moment's ONE pass. The conversation
    * container's ref + the last question the pass already carried — a
    * pass fires when a NEW question node arrives (the host's send or a
@@ -225,9 +248,14 @@ export function AskPanel({
     }
   }, [value]);
 
-  // The first open: the focus lands in the field (§7.1 item 4).
+  // The first open: the focus lands in the field (§7.1 item 4) — EXCEPT
+  // when the panel opens RECORDING (Decision 86: the field is hidden and
+  // its focus would open the keyboard by itself, VOICE §6; the cluster's
+  // own «ألغِ» takes the focus through VoiceInput).
   useEffect(() => {
+    if (recording) return;
     field.current?.focus();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const set = (v: string) => {
@@ -235,6 +263,49 @@ export function AskPanel({
     setText(v);
     onChange?.(v);
   };
+
+  /* Decision 86 §6/§7: the box's VoiceInput reports ride the panel up —
+   * the visual flag keeps the box's own data-ask-recording, and on
+   * `ended` (✓ or the minute) the focus moves to the SEND button, never
+   * the field (the field's focus opens the keyboard by itself). */
+  const sendRef = useRef<HTMLButtonElement | null>(null);
+  const handleRecordingChange = (on: boolean, reason?: VoiceInputReportReason) => {
+    setVoiceLive(on);
+    onRecordingChange?.(on, reason);
+    if (!on && reason === 'ended') {
+      requestAnimationFrame(() => sendRef.current?.focus());
+    }
+  };
+
+  /* §4.2: the keypad's key lands in the RAW amount (normalizeAmount's
+   * discipline — the fourth fraction digit refused, leading zeros
+   * collapsed, Arabic digits and the comma normalized). */
+  const applyKey = (key: KeypadKey) => {
+    setAmount((prev) => {
+      if (key === 'backspace') return prev.slice(0, -1);
+      if (key === '.') return prev.includes('.') ? prev : prev === '' ? '0.' : `${prev}.`;
+      return normalizeAmount(prev + key);
+    });
+  };
+
+  /* §4.2: zero is NEVER sent («لا يُقبل صفر») — the send button itself
+   * stays absent while the parsed amount is not > 0, and the handler
+   * guards the same condition. The payload is the formatted money
+   * display («7.000 د» — the three-part message). */
+  const amountReady = amountMode && Number(amount) > 0;
+  const sendAmount = () => {
+    if (!amountReady || state === 'offline') return;
+    const money = formatMoney(amount, { texts: getMoneyTexts() });
+    onSend?.(money.display);
+    setAmount('');
+    setKeypadOpen(false);
+  };
+
+  /* §4.2: the amount display — the one money shape (79ز), the number
+   * alone in the input (the unit rides its own text-secondary span at
+   * the end). Empty shows the 0.000 placeholder. */
+  const money = formatMoney(amount === '' ? null : amount, { texts: getMoneyTexts() });
+  const amountShown = amount === '' ? '' : `${money.int}${money.frac}`;
 
   /* Decision 74(ب) — the send moment's single pass: when a NEW question
    * node enters the conversation, ONE scroll seats it at the TOP of the
@@ -447,11 +518,9 @@ export function AskPanel({
           className="mds-ask-panel-writing"
           style={keyboardInset > 0 ? { marginBlockEnd: `${keyboardInset}px` } : undefined}
         >
-          {/* القرار 75(ز1) — the empty state's suggestions sit ABOVE the
-              box, inside the floating zone (the fade's top edge rides
-              the zone's own top): they arrive with the sm opacity, send
-              on press, and leave with the first message. */}
-          {suggestions && suggestions.length ? (
+          {/* DECISIONS.md treatment 2: the suggestions HIDE while a
+              recording runs. */}
+          {suggestions && suggestions.length && !voiceLive ? (
             /* 79د (MICRO-POLISH-R2 §6): صف واحد يتحرك أفقياً فوق كبسولة
                الكتابة بـ space.12، بلا شريط تمرير (ف1)، مع قطعة ظاهرة
                ≥ layout.scroll-peek-min من آخر رقاقة. كل اقتراح رقاقة
@@ -487,50 +556,156 @@ export function AskPanel({
               })}
             </div>
           ) : null}
-          <div className="mds-ask-panel-box" data-ask-recording={recording || undefined}>
-            <textarea
-              ref={field}
-              className="mds-ask-panel-field mds-text-field-input mds-type-body"
-              aria-label={t('ask.askMicro')}
-              placeholder={t('ask.fieldPlaceholder')}
-              value={text}
-              enterKeyHint="send"
-              rows={1}
-              onChange={(e) => set(e.target.value)}
-            />
-            <div className="mds-ask-panel-actions">
-              {busy && onStop ? (
-                <IconButton
-                  label={t('ask.stopAnswer')}
-                  onPress={onStop}
-                  className="mds-ask-panel-stop"
-                >
-                  <StopIcon size={24} />
-                </IconButton>
-              ) : text.trim() === '' ? (
-                /* Decision 74(هـ): the mic rides the INLINE presentation —
-                   its recording visual takes the field's own place (the
-                   wave sits where the placeholder sat), the cluster's
-                   own trailing stop at the row's end. */
-                <VoiceInput
-                  value={undefined}
-                  onChange={set}
-                  disabled={state === 'offline'}
-                  presentation="inline"
-                  onRecordingChange={setRecording}
+          <div className="mds-ask-panel-box" data-ask-recording={voiceLive || undefined}>
+            {amountMode ? (
+              /* §4.2 (decision 84): the amount is written in the composer's
+               * own box — the number in type.number-lg, the unit at the end
+               * in text-secondary, the ds AmountKeypad under the box
+               * (opened by the field's press alone, never by itself —
+               * DECISIONS treatment 4: the mode stays clear while it is
+               * closed). While the amount is empty the mic STAYS with the
+               * keyboard beside it (treatment 1): the voice fills the
+               * amount FOR REVIEW and never sends; the keyboard press
+               * returns to normal writing through onModeChange. Zero is
+               * never sent — the send button appears only when the parsed
+               * amount is > 0. */
+              <>
+                <div className="mds-ask-panel-amount">
+                  <input
+                    className="mds-ask-panel-amount-input mds-type-number-lg"
+                    inputMode="none"
+                    readOnly
+                    aria-label={t('ask.amountEntry')}
+                    placeholder={t('ask.amountPlaceholder')}
+                    value={amountShown}
+                    onFocus={() => setKeypadOpen(true)}
+                    onClick={() => setKeypadOpen((open) => !open)}
+                  />
+                  <span className="mds-ask-panel-amount-unit">{getMoneyTexts().unit}</span>
+                </div>
+                <div className="mds-ask-panel-actions">
+                  {/* ONE VoiceInput across the mic-idle/arming/live states —
+                     the branch conditions never swap it out from under a
+                     live session (the same slot, the same type, the same
+                     props: React keeps the instance). */}
+                  {voiceLive || recording ? (
+                    <VoiceInput
+                      presentation="inline"
+                      value=""
+                      recording={recording}
+                      capture={capture}
+                      transcript={transcript}
+                      onChange={(v) => setAmount(normalizeAmount(v))}
+                      onRecordingChange={handleRecordingChange}
+                      disabled={state === 'offline'}
+                    />
+                  ) : amountReady ? (
+                    <IconButton
+                      ref={sendRef}
+                      label={t('ask.send')}
+                      onPress={sendAmount}
+                      disabled={state === 'offline'}
+                      className="mds-ask-panel-send"
+                    >
+                      <SendIcon size={24} />
+                    </IconButton>
+                  ) : (
+                    <>
+                      <VoiceInput
+                        presentation="inline"
+                        value=""
+                        transcript={transcript}
+                        onChange={(v) => setAmount(normalizeAmount(v))}
+                        onRecordingChange={handleRecordingChange}
+                        disabled={state === 'offline'}
+                      />
+                      <IconButton
+                        label={t('ask.backToWriting')}
+                        onPress={() => onModeChange?.('text')}
+                        disabled={state === 'offline'}
+                        className="mds-ask-panel-keyboard"
+                      >
+                        <KeyboardIcon size={24} />
+                      </IconButton>
+                    </>
+                  )}
+                </div>
+              </>
+            ) : (
+              <>
+                <textarea
+                  ref={field}
+                  className="mds-ask-panel-field mds-text-field-input mds-type-body"
+                  aria-label={t('ask.askMicro')}
+                  placeholder={placeholder ?? t('ask.fieldPlaceholder')}
+                  value={text}
+                  enterKeyHint="send"
+                  rows={1}
+                  onChange={(e) => set(e.target.value)}
                 />
-              ) : (
-                <IconButton
-                  label={t('ask.send')}
-                  onPress={send}
-                  disabled={state === 'offline'}
-                  className="mds-ask-panel-send"
-                >
-                  <SendIcon size={24} />
-                </IconButton>
-              )}
-            </div>
+                <div className="mds-ask-panel-actions">
+                  {/* The session's owner is ONE VoiceInput in ONE slot: the
+                   * cluster shows while a session runs (its own press or
+                   * the host's no-press request — VOICE case 4 keeps the
+                   * recording alive while Micro answers, and ✓ returns the
+                   * stop button after), the mic while the field is empty,
+                   * and the send alone once it has words. */}
+                  {voiceLive || recording ? (
+                    <VoiceInput
+                      presentation="inline"
+                      value={text}
+                      onChange={set}
+                      disabled={state === 'offline'}
+                      recording={recording}
+                      capture={capture}
+                      transcript={transcript}
+                      onRecordingChange={handleRecordingChange}
+                    />
+                  ) : busy && onStop ? (
+                    <IconButton
+                      label={t('ask.stopAnswer')}
+                      onPress={onStop}
+                      className="mds-ask-panel-stop"
+                    >
+                      <StopIcon size={24} />
+                    </IconButton>
+                  ) : text.trim() === '' ? (
+                    <VoiceInput
+                      presentation="inline"
+                      value={text}
+                      onChange={set}
+                      disabled={state === 'offline'}
+                      recording={recording}
+                      capture={capture}
+                      transcript={transcript}
+                      onRecordingChange={handleRecordingChange}
+                    />
+                  ) : (
+                    <IconButton
+                      ref={sendRef}
+                      label={t('ask.send')}
+                      onPress={send}
+                      disabled={state === 'offline'}
+                      className="mds-ask-panel-send"
+                    >
+                      <SendIcon size={24} />
+                    </IconButton>
+                  )}
+                </div>
+              </>
+            )}
           </div>
+          {amountMode && keypadOpen ? (
+            /* §4.2: the decimal keypad under the box — the field's own
+             * press opens it (never by itself); the keys land in the raw
+             * amount and the pad reads it back for its impossible keys. */
+            <AmountKeypad
+              value={amount}
+              onChange={applyKey}
+              disabled={state === 'offline'}
+              className="mds-ask-panel-keypad"
+            />
+          ) : null}
         </div>
         {/* القرار 75(ز5) — the SHORT fade: the conversation's passing
             content fades out under the floating zone — surface color
