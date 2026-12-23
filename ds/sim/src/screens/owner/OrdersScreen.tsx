@@ -112,6 +112,23 @@ function dmyToIso(dmy: string): string {
   return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
 }
 
+/** القرار 83 (PRODUCT-FIRST-NAMING): عنوان الطلب المعروض — ما
+ *  يبيعه المشروع. ما كتبه المالك نصاً (content — عنوان الطلب بعقد
+ *  OrderPage ج1-8)، وإلا بنوده بالاشتقاق نفسه الذي يكتبه النموذج
+ *  عند الحفظ (linesTitle في SaleOrderForm — بند 183): بند وحيد
+ *  بنصه («2 كغ منسف»)، ومع أكثر من بند «الأول وN غيره» — حتى لا
+ *  يظهر صف فارغ (تفسير المنسق المرجعي في PRODUCT-FIRST-NAMING).
+ *  الاسم ليس عنواناً أبداً (هو سطر ثانٍ). */
+function orderTitle(o: Pick<Order, 'content' | 'lines'>): string {
+  const note = o.content.trim();
+  if (note) return note;
+  const lines = (o.lines ?? []).filter((l) => l.product.trim());
+  if (!lines.length) return 'طلب';
+  const first = lines[0]!;
+  const base = `${first.qty} ${first.unit} ${first.product}`.trim();
+  return lines.length === 1 ? base : `${base} و${lines.length - 1} غيره`;
+}
+
 /** ISO ± أيام (أسبوع ج3 بخطوة ±7) — UTC فلا تعتمد ساعة الجهاز (م9). */
 function isoPlusDays(iso: string, days: number): string {
   const [y, m, d] = iso.split('-').map(Number);
@@ -322,8 +339,13 @@ export function OrdersScreen() {
           .map((o) => {
             const s = STATUS[orderStatusOf(o)];
             return {
-              label: o.customer,
-              caption: `${o.content} · طلب ${o.id}`,
+              /* القرار 83 (المنتج أولاً): السطر الأول عنوان الطلب (ما
+                 يبيعه المشروع) والثاني اسم العميل إن وُجد ثم رقم
+                 الطلب — لا «بدون اسم» إن غاب. الاسم المقروء بالترتيب
+                 نفسه (عنوان ثم اسم ثم رقم)، والبحث يجد الطلب باسم
+                 العميل كما كان (orderSearchText). */
+              label: orderTitle(o),
+              caption: o.customer ? `${o.customer} · طلب ${o.id}` : `طلب ${o.id}`,
               time: time12(o.time) ?? '',
               // د3: الشارة بنغمة حالتها — مجدول ومكتمل بلا شارة
               badge: s ? <StatusBadge tone={s.tone} label={s.label} /> : undefined,
@@ -508,49 +530,63 @@ export function OrdersScreen() {
               <div className="sim-ordcal-list">
                 {heldSelected.length ? (
                   /* heldSelected لا selectedOrders: الخارج الأخير يظل
-                     مرسوماً يلفح 120 (ح15) قبل أن يسقط القسم. */
-                  <Surface flip>
-                    <div className="sim-rows" ref={selectedRowsRef}>
-                      {heldSelected.map((o) => (
-                        <div
-                          key={o.id}
-                          className="sim-orow"
-                          data-sim-presence={selectedPresence(o.id)}
-                          data-flip-key={o.id}
-                          onAnimationEnd={(e) => {
-                            if (selectedPresence(o.id) === 'leaving' && e.target === e.currentTarget) selectedPresenceEnd(o.id);
-                          }}
-                        >
-                          {/* أ6 — السطر الأول الاسم ونهايته الوقت، والثاني
-                              المحتوى ورقم الطلب ونهايته الحالة (لثلاثها
-                              وحدها — عمود النهاية الحر). */}
-                          <OrderRow
-                            label={o.customer}
-                            caption={[o.content, `طلب ${o.id}`]}
-                            swipeAction={{ label: 'إخفاء من المتتبّع', onPress: () => setDetrackId(o.id) }}
-                            onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
-                            trailing={
-                              <>
-                                {/* فحص 21 (R3) والمطابقة مع الصورة معاً: أرقام
-                                    الوقت داخل عزل bdi dir=ltr والصاد/الميم
-                                    خارجهما (نمط IsolatedText نفسه) — عزل
-                                    السطر كله بdir=ltr كان يجتاز الفاحص
-                                    لكنه يقلب الصيغة بصرياً «ص 11:00»
-                                    خلافاً للصورة (القياس: الأرقام أقصى
-                                    اليمين والصاد أقصى اليسار). */}
-                                {o.time ? (
-                                  <span className="sim-orow-time">{IsolatedText({ text: time12(o.time) ?? '' })}</span>
-                                ) : null}
-                                {(() => {
-                                  const s = STATUS[orderStatusOf(o)];
-                                  return s ? <StatusBadge tone={s.tone} label={s.label} /> : null;
-                                })()}
-                              </>
-                            }
-                          />
-                        </div>
-                      ))}
-                    </div>
+                     مرسوماً يلفح 120 (ح15) قبل أن يسقط القسم.
+                     القرار 78ج + المطابقة مع الصورة: الصفوف أبناء السطح
+                     مباشرة بلا غلاف sim-rows — الغلاف يفصل الصف عن السطح
+                     فينكسر مبدّل الأبناء المباشرين، وفاصل القوائم العام
+                     ([data-ds-row] + [data-ds-row] من list-divider.css)
+                     يرسم الخط الشعري بين كل صفين متلاصقين كما في الصورة
+                     المعتمدة وفي عرض القائمة: من نص إلى نص، لا شيء فوق
+                     الأول ولا بعد الأخير. حاوية التركيز نفسها صارت السطح
+                     (focusNextInList يقريء [data-flip-key] من أي حاوي). */
+                  <Surface flip ref={selectedRowsRef}>
+                    {heldSelected.map((o) => (
+                      <div
+                        key={o.id}
+                        className="sim-orow"
+                        data-ds-row=""
+                        data-sim-presence={selectedPresence(o.id)}
+                        data-flip-key={o.id}
+                        onAnimationEnd={(e) => {
+                          if (selectedPresence(o.id) === 'leaving' && e.target === e.currentTarget) selectedPresenceEnd(o.id);
+                        }}
+                      >
+                        {/* أ6 + القرار 83 (المنتج أولاً، PRODUCT-FIRST-
+                            NAMING): السطر الأول عنوان الطلب (ما يبيعه
+                            المشروع — o.content) ونهايته الوقت، والثاني
+                            اسم العميل إن وُجد ثم رقم الطلب ونهايته
+                            الحالة (لثلاثها وحدها — عمود النهاية الحر).
+                            لا «بدون اسم» إن غاب الاسم: السطر الثاني
+                            يبدأ برقم الطلب وحده. البحث يجد الطلب باسم
+                            العميل كما كان (orderSearchText يشمله)،
+                            والاسم المقروء بالترتيب المرسوم نفسه (label
+                            ثم caption — بناء sr في OrderRow). */}
+                        <OrderRow
+                          label={orderTitle(o)}
+                          caption={o.customer ? [o.customer, `طلب ${o.id}`] : [`طلب ${o.id}`]}
+                          swipeAction={{ label: 'إخفاء من المتتبّع', onPress: () => setDetrackId(o.id) }}
+                          onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
+                          trailing={
+                            <>
+                              {/* فحص 21 (R3) والمطابقة مع الصورة معاً: أرقام
+                                  الوقت داخل عزل bdi dir=ltr والصاد/الميم
+                                  خارجهما (نمط IsolatedText نفسه) — عزل
+                                  السطر كله بdir=ltr كان يجتاز الفاحص
+                                  لكنه يقلب الصيغة بصرياً «ص 11:00»
+                                  خلافاً للصورة (القياس: الأرقام أقصى
+                                  اليمين والصاد أقصى اليسار). */}
+                              {o.time ? (
+                                <span className="sim-orow-time">{IsolatedText({ text: time12(o.time) ?? '' })}</span>
+                              ) : null}
+                              {(() => {
+                                const s = STATUS[orderStatusOf(o)];
+                                return s ? <StatusBadge tone={s.tone} label={s.label} /> : null;
+                              })()}
+                            </>
+                          }
+                        />
+                      </div>
+                    ))}
                   </Surface>
                 ) : (
                   /* أ6 — يوم بلا طلبات: نص المرجع e.empty_orders_day
@@ -605,18 +641,22 @@ export function OrdersScreen() {
                   /* مانج 3.11 ن-خ27: القسم المثبّت فوق الأيام — وجهة
                      «N متأخرة» في العنوان. */
                   <Section label="الطلبات المتأخرة" caption={overdueRows.length}>
+                    {/* القرار 78ج: الصفوف أبناء السطح مباشرة (بلا غلاف
+                        sim-rows) فيرسم فاصل القوائم العام الخط الشعري
+                        بينها كما في بقية قوائم الطلبات. */}
                     <Surface>
-                      <div className="sim-rows">
-                        {overdueRows.map((o) => (
-                          <OrderRow
-                            key={o.id}
-                            label={o.customer}
-                            caption={[o.content, `طلب ${o.id}`, dateDisplay(o.dueDate) ?? ''].filter(Boolean)}
-                            status={{ label: 'متأخر', tone: 'problem' }}
-                            onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
-                          />
-                        ))}
-                      </div>
+                      {overdueRows.map((o) => (
+                        /* القرار 83: السطر الأول عنوان الطلب والثاني
+                            الاسم إن وُجد ثم رقم الطلب ثم تاريخه (من
+                            أيام مختلفة — التاريخ تفصيله في النهاية). */
+                        <OrderRow
+                          key={o.id}
+                          label={orderTitle(o)}
+                          caption={[o.customer, `طلب ${o.id}`, dateDisplay(o.dueDate) ?? ''].filter(Boolean)}
+                          status={{ label: 'متأخر', tone: 'problem' }}
+                          onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
+                        />
+                      ))}
                     </Surface>
                   </Section>
                 ) : undefined

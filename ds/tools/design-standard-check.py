@@ -634,9 +634,45 @@ PROBE_JS = r"""
     .map(desc);
 
   // ── الفحص 12: رأس ملتصق بخلفية شفافة ────────────────────────────────
+  // البند 182 (أمر المنسق 23/12/2026 — لا يكفي التوثيق وحده): الحالة
+  // الوحيدة المقبولة لشفافية عنصر لاصق هي أن يغطي ابنُه المعتم كل
+  // الجزء المرسوم منه — بقياس فعلي لا باسم صنف: عيّنات elementFromPoint
+  // على مستطيله داخل الشاشة (القصّ clip-path يقطع اللمس كما يقطع
+  // الرسم — عقد طيّ 496fbf98 — فالنقطة التي لا تصيب شجرته لا تُرسم
+  // أصلاً ولا تُحسب عليه، والتي تصيبها يجب أن تجد خلفية معتمة بين
+  // العنصر المصاب واللاصق نفسه). عنصر لاصق شفاف لا يرسم شيئاً البتة،
+  // أو يرسم نقطة بلا سند معتم، يبقى مخالفاً كما كان — الشاهد في
+  // --prove (bad) يثبت بقاء فشل الرأس اللاصق الشفاف العاري.
+  const opaqueUpToSticky = (el, sticky) => {
+    let n = el;
+    while (n && n !== sticky) {
+      const c = parse(getComputedStyle(n).backgroundColor);
+      if (c && c[3] >= 0.99) return true;
+      n = n.parentElement;
+    }
+    return false;
+  };
+  const coveredDrawnPart = (sticky) => {
+    const r = sticky.getBoundingClientRect();
+    const left = Math.max(r.left, 0), right = Math.min(r.right, vw);
+    const top = Math.max(r.top, 0), bottom = Math.min(r.bottom, document.documentElement.clientHeight);
+    if (right - left < 2 || bottom - top < 2) return false; // خارج الشاشة: لا قياس — مخالفة كما كانت
+    const step = 16;
+    let drawn = 0;
+    for (let y = top + step / 2; y < bottom; y += step) {
+      for (let x = left + step / 2; x < right; x += step) {
+        const hit = document.elementFromPoint(x, y);
+        if (!hit || !sticky.contains(hit)) continue; // لا رسم هنا — ليس على اللاصق
+        drawn++;
+        if (!opaqueUpToSticky(hit, sticky)) return false; // يرسم بلا سند معتم
+      }
+    }
+    return drawn > 0; // لم يرسم شيئاً → ليست الحالة المقبولة
+  };
   out.stickyTransparent = [...scope.querySelectorAll('*')]
     .filter((el) => vis(el) && getComputedStyle(el).position === 'sticky')
     .filter((el) => { const c = parse(getComputedStyle(el).backgroundColor); return !c || c[3] < 0.99; })
+    .filter((el) => !coveredDrawnPart(el))
     .map(desc);
 
   // ── الفحص 11: StatusBadge بنصه وأيقونته ──────────────────────────────

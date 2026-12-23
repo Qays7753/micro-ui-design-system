@@ -42,6 +42,9 @@ function onToolbarKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
 function RowChip({ item, onPress }: { item: QuickActionItem; onPress?: (value: string) => void }) {
   // The native click carries the activation (touch + Space + Enter through
   // one path); usePress only paints the pressed state (no double fire).
+  // ف1: pressProps must spread BEFORE the tile's own onClick so that onClick
+  // stays the single activation path — the hook's keyboard fallback would
+  // otherwise override it (one press, one call). Same order at all tiles.
   const { pressProps } = usePress({ disabled: item.disabled });
   return (
     <button
@@ -52,8 +55,8 @@ function RowChip({ item, onPress }: { item: QuickActionItem; onPress?: (value: s
       ].join(' ')}
       aria-label={item.fullLabel ?? item.label}
       disabled={item.disabled}
-      onClick={item.disabled ? undefined : () => onPress?.(item.value)}
       {...pressProps}
+      onClick={item.disabled ? undefined : () => onPress?.(item.value)}
     >
       {item.icon ? <span className="mds-quick-actions-chip-icon" aria-hidden="true">{item.icon}</span> : null}
       <span className="mds-quick-actions-chip-label mds-type-label-strong mds-truncate">{item.label}</span>
@@ -150,8 +153,8 @@ function GridTile({
       className={classes}
       aria-label={name}
       disabled={item.disabled}
-      onClick={item.disabled ? undefined : () => onPress?.(item.value)}
       {...pressProps}
+      onClick={item.disabled ? undefined : () => onPress?.(item.value)}
     >
       {content}
     </button>
@@ -499,8 +502,8 @@ function ListRow({ item, onPress }: { item: QuickActionItem; onPress?: (value: s
         ].join(' ')}
         aria-label={item.fullLabel ?? item.label}
         disabled={item.disabled}
-        onClick={item.disabled ? undefined : () => onPress?.(item.value)}
         {...pressProps}
+        onClick={item.disabled ? undefined : () => onPress?.(item.value)}
       >
         {item.icon ? <span className="mds-quick-actions-row-icon" aria-hidden="true">{item.icon}</span> : null}
         <span className="mds-quick-actions-row-label">{item.fullLabel ?? item.label}</span>

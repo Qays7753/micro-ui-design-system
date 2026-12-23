@@ -404,12 +404,14 @@ export function TodayScreen() {
               count={Math.min(overdueOrders.length, 3)}
               surface={
                 <Surface focus={focusFirstOverdue}>
+                  {/* القرار 83 (المنتج أولاً): العنوان ما يبيعه المشروع،
+                      واسم المستفيد سطر ثانوي إن وُجد — لا «بدون اسم». */}
                   {overdueOrders.slice(0, 3).map((o) => (
                     <OrderRow
                       key={o.id}
 
-                      label={o.customer}
-                      caption={[o.content, `طلب ${o.id}`, o.dueDate ? dateDisplay(o.dueDate)! : '—'].filter(Boolean)}
+                      label={o.content}
+                      caption={[o.customer, `طلب ${o.id}`, o.dueDate ? dateDisplay(o.dueDate)! : '—'].filter(Boolean)}
                       status={{ label: 'متأخر', tone: 'waiting' }}
                       onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
                     />
@@ -417,10 +419,11 @@ export function TodayScreen() {
                 </Surface>
               }
               bare={
+                /* القرار 83: المنتج أولاً — الاسم سطر ثانوي إن وُجد. */
                 <Surface><OrderRow
 
-                  label={overdueOrders[0]!.customer}
-                  caption={[overdueOrders[0]!.content, `طلب ${overdueOrders[0]!.id}`, overdueOrders[0]!.dueDate ? dateDisplay(overdueOrders[0]!.dueDate)! : '—'].filter(Boolean)}
+                  label={overdueOrders[0]!.content}
+                  caption={[overdueOrders[0]!.customer, `طلب ${overdueOrders[0]!.id}`, overdueOrders[0]!.dueDate ? dateDisplay(overdueOrders[0]!.dueDate)! : '—'].filter(Boolean)}
                   status={{ label: 'متأخر', tone: 'waiting' }}
                   onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${overdueOrders[0]!.id}` })}
                 />
@@ -512,12 +515,13 @@ export function TodayScreen() {
               {todayOrders.length ? (
                 <div className="mds-type-label sim-day-group sim-day-group--today" role="heading" aria-level={3}>اليوم</div>
               ) : null}
+              {/* القرار 83 (المنتج أولاً): العنوان المنتج والاسم ثانوي. */}
               {todayOrders.slice(0, 3).map((o) => (
                 <OrderRow
                   key={o.id}
 
-                  label={o.customer}
-                  caption={[o.content, `طلب ${o.id}`, o.time ? time12(o.time)! : '—'].filter(Boolean)}
+                  label={o.content}
+                  caption={[o.customer, `طلب ${o.id}`, o.time ? time12(o.time)! : '—'].filter(Boolean)}
                   status={{ label: 'مجدول', tone: 'info' }}
                   onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
                 />
@@ -525,12 +529,13 @@ export function TodayScreen() {
               {tomorrowOrders.length ? (
                 <div className="mds-type-label sim-day-group" role="heading" aria-level={3}>غداً</div>
               ) : null}
+              {/* القرار 83 (المنتج أولاً): العنوان المنتج والاسم ثانوي. */}
               {tomorrowOrders.slice(0, 3).map((o) => (
                 <OrderRow
                   key={o.id}
 
-                  label={o.customer}
-                  caption={[o.content, `طلب ${o.id}`, o.time ? time12(o.time)! : '—'].filter(Boolean)}
+                  label={o.content}
+                  caption={[o.customer, `طلب ${o.id}`, o.time ? time12(o.time)! : '—'].filter(Boolean)}
                   status={{ label: 'مجدول', tone: 'info' }}
                   onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
                 />

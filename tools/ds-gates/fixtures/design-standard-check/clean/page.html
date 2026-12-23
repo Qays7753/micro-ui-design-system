@@ -31,6 +31,16 @@
   .mds-object-row { display: flex; align-items: center; gap: 12px; height: 56px; }
   .mds-object-row-label { font-weight: 600; }
   .sticky-head { position: sticky; top: 0; background: #E8ECEF; opacity: 1; }  /* معتمة */
+  /* البند 182 — الحالة المقبولة الوحيدة للفحص 12: حاوية لاصقة شفافة
+     ابنها المعتم المقصوص يغطي كل ما يرسم منها (نمط طيّ تقويم الطلبات:
+     القصّ clip-path يقطع اللمس كما الرسم فعيّنات elementFromPoint لا
+     تصيب الشجرة إلا حيث ترسم، وهناك أرضية معتمة). الحاوية نفسها بلا
+     خلفية عمداً — ابنها المقصوص يملك الأرضية — وتترك اللمس يمرّ حيث
+     لا ترسم (pointer-events: none عليها وauto على ابنها)، وإلا
+     التقطت لمسات ما تحت حافة الطيّ — علة فراغ النشر نفسها — فالفحص
+     يُبقيها مخالفة.) */
+  .fold-like { position: sticky; top: 0; pointer-events: none; }
+  .fold-like-band { background: #E8ECEF; min-height: 80px; clip-path: inset(0 0 60% 0); pointer-events: auto; }
   .mds-button--sm { min-height: 48px; padding: 0 16px; border-radius: 12px; border: 0; font: inherit; }
   .mds-button--primary { background: #0E3E46; color: #fff; }
   .mds-button--secondary { background: #fff; color: #0E3E46; border: 1px solid #C9D2D6; }
@@ -101,6 +111,12 @@
   <main data-ds-check="fixture-screen" class="content-col" style="display:block">
     <h1>شاشة سليمة</h1>
     <button type="button" aria-label="رجوع">رجوع</button>
+
+    <!-- البند 182 — الحالة المقبولة: حاوية لاصقة شفافة ابنها المعتم
+         المقصوص يغطي كل الجزء المرسوم منها (يقبلها الفحص 12 بقياس
+         العيّنات الفعلي — والشاهد bad يثبت أن الرأس العاري الشفاف
+         والتغطية الجزئية يفشلان) -->
+    <div class="fold-like"><div class="fold-like-band">نطاق مرسوم معتم</div></div>
 
     <div class="mds-context-bar"><span>شاشة فيها شريط</span></div>
 

@@ -188,6 +188,10 @@ export declare const arBase: {
         readonly kind: "title";
         readonly text: "سلمى الحوراني";
     };
+    readonly 'row.sampleProduct': {
+        readonly kind: "title";
+        readonly text: "فستان سهرة";
+    };
     readonly 'sheet.sampleTitle': {
         readonly kind: "title";
         readonly text: "تفاصيل الحركة";
@@ -6689,6 +6693,10 @@ export declare const ar: {
     'row.sampleTitle': {
         readonly kind: "title";
         readonly text: "سلمى الحوراني";
+    };
+    'row.sampleProduct': {
+        readonly kind: "title";
+        readonly text: "فستان سهرة";
     };
     'sheet.sampleTitle': {
         readonly kind: "title";

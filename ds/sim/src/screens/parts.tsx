@@ -95,9 +95,11 @@ function simBarSearchItems(state: SimStateT, screen: string): BarSearchItem[] | 
       })),
       ...soon.map((o) => ({
         key: `order:${o.id}`,
+        // القرار 83 (المنتج أولاً): العنوان المنتج والاسم ثانوي إن وُجد؛
+        // text يبقى يحصد الاسم فالبحث يجد الطلب باسم العميل.
         text: `${o.customer} ${o.content} ${o.id}`,
-        label: o.customer,
-        caption: o.content,
+        label: o.content,
+        caption: o.customer || undefined,
         open: { type: 'ui/navigate', screen: 'orders' } as SimAction,
       })),
     ];
