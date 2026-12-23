@@ -166,23 +166,39 @@ export const SCHEDULE_CATEGORIES = ['إيجار', 'كهرباء وماء', 'اش
 export function groupOccurrences(
   occ: readonly PaymentOccurrence[],
   today: string,
-): { kind: 'overdue' | 'thisWeek' | 'restOfMonth' | 'later'; items: PaymentOccurrence[] }[] {
+): { kind: 'overdue' | 'thisWeek' | 'restOfMonth' | 'nextMonth'; items: PaymentOccurrence[] }[] {
   const [y, m, d] = today.split('-').map((x) => Number.parseInt(x, 10));
-  const weekEnd = new Date(Date.UTC(y!, m! - 1, d! + 7));
+  /* conf93 ج3-3: «هذا الأسبوع» ينتهي السبت (getUTCDay: 6
+   *  =السبت) — لا +7 أيام من اليوم. */
+  const todayDate = new Date(Date.UTC(y!, m! - 1, d!));
+  const daysToSaturday = (6 - todayDate.getUTCDay() + 7) % 7;
+  const weekEnd = new Date(Date.UTC(y!, m! - 1, d! + daysToSaturday));
   const weekEndIso = weekEnd.toISOString().slice(0, 10);
   const lastOfMonth = `${y!}-${String(m!).padStart(2, '0')}-${String(new Date(Date.UTC(y!, m!, 0)).getUTCDate()).padStart(2, '0')}`;
-  const groups: { kind: 'overdue' | 'thisWeek' | 'restOfMonth' | 'later'; items: PaymentOccurrence[] }[] = [
+  const groups: { kind: 'overdue' | 'thisWeek' | 'restOfMonth' | 'nextMonth'; items: PaymentOccurrence[] }[] = [
     { kind: 'overdue', items: [] },
     { kind: 'thisWeek', items: [] },
     { kind: 'restOfMonth', items: [] },
-    { kind: 'later', items: [] },
+    { kind: 'nextMonth', items: [] },
   ];
+  /* conf93 ج3-3: المجموعات أربع — فات موعدها، وهذا الأسبوع،
+   *  ولاحقاً هذا الشهر، والشهر القادم. لا شيء بعد الشهر
+   *  القادم (ما بعد نهايته لا يُعرض أصلًا). */
+  const [wy, wm] = lastOfMonth.split('-').map((x) => Number.parseInt(x, 10));
+  /* wm هنا رقم الشهر 1-based لآخر يوم من الشهر الحالي. آخر
+   * الشهر القادم = الشهر (wm 1-based) التالي: Date.UTC برقم
+   * شهر 1-based يحتاج wm (لأن UTC 0-based: شهر wm = الشهر
+   * القادم)، ويوم 0 = آخر يومه. مثال: ديسمبر wm=12 →
+   * Date.UTC(2026, 12, 0) خطأ يعطي 31/12؛ الصحيح يوم 0 مع
+   * الشهر التالي 1-based: Date.UTC(2026, 12+1, 0)=31/1. */
+  const lastOfNext = new Date(Date.UTC(wy!, wm! + 1, 0));
+  const lastOfNextIso = lastOfNext.toISOString().slice(0, 10);
   for (const o of occ) {
     if (o.state !== 'open') continue;
     if (o.dueOn < today) groups[0]!.items.push(o);
     else if (o.dueOn <= weekEndIso) groups[1]!.items.push(o);
     else if (o.dueOn <= lastOfMonth) groups[2]!.items.push(o);
-    else groups[3]!.items.push(o);
+    else if (o.dueOn <= lastOfNextIso) groups[3]!.items.push(o);
   }
   return groups.filter((g) => g.items.length > 0);
 }
