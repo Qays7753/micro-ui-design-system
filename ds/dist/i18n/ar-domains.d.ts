@@ -72,21 +72,13 @@ export declare const arDomains: {
         readonly kind: "screen-reader";
         readonly text: "، ";
     };
-    readonly 'sr.movementRowOut': {
-        readonly kind: "screen-reader";
-        readonly text: "خارج";
-    };
-    readonly 'sr.movementRowIn': {
-        readonly kind: "screen-reader";
-        readonly text: "داخل";
-    };
     readonly 'transfer.arrow': {
         readonly kind: "badge";
         readonly text: "←";
     };
-    readonly 'sr.transferFrom': {
+    readonly 'sr.transferRoute': {
         readonly kind: "screen-reader";
-        readonly text: "تحويل من {from} إلى {to}";
+        readonly text: "من {from} إلى {to}";
     };
     readonly 'sr.fundHasDraft': {
         readonly kind: "screen-reader";

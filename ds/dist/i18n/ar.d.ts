@@ -4430,21 +4430,13 @@ export declare const ar: {
         readonly kind: "screen-reader";
         readonly text: "، ";
     };
-    'sr.movementRowOut': {
-        readonly kind: "screen-reader";
-        readonly text: "خارج";
-    };
-    'sr.movementRowIn': {
-        readonly kind: "screen-reader";
-        readonly text: "داخل";
-    };
     'transfer.arrow': {
         readonly kind: "badge";
         readonly text: "←";
     };
-    'sr.transferFrom': {
+    'sr.transferRoute': {
         readonly kind: "screen-reader";
-        readonly text: "تحويل من {from} إلى {to}";
+        readonly text: "من {from} إلى {to}";
     };
     'sr.fundHasDraft': {
         readonly kind: "screen-reader";

@@ -89,12 +89,13 @@ describe('Surface list divider (القرار 75أ)', () => {
     expect(objectCss).toContain(
       '--mds-row-divider-lead: calc(\n    var(--mds-layout-row-divider-inset-20) + var(--mds-layout-row-gap)\n  );',
     );
-    // MovementRow / TransferRow: the icon lead is the default, the mark
-    // lead rides the with-mark variant.
+    // MovementRow / TransferRow (القرار 85 §8: the divider start follows
+    // the circle 28): the circle lead is the default, the mark lead
+    // rides the with-mark variant.
     for (const rel of ['../MovementRow/MovementRow.css', '../TransferRow/TransferRow.css']) {
       const rowCss = css(rel);
       expect(rowCss).toContain(
-        '--mds-row-divider-lead: calc(\n    var(--mds-layout-row-divider-inset-20) + var(--mds-layout-row-gap)\n  );',
+        '--mds-row-divider-lead: calc(\n    var(--mds-layout-row-divider-inset-28) + var(--mds-layout-row-gap)\n  );',
       );
       expect(rowCss).toContain(
         '--mds-row-divider-lead: calc(\n    var(--mds-layout-row-divider-inset-44) + var(--mds-layout-row-gap)\n  );',
