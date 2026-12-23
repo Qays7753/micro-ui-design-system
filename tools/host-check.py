@@ -355,6 +355,7 @@ ARM_JS = """
         out.frames.push([
           Math.round(performance.now() - t0),
           cs.transform, cs.opacity, cs.borderBottomColor, cs.borderBottomWidth,
+          cs.backgroundColor,
           Math.round(node.getBoundingClientRect().top * 10) / 10,
         ]);
         if (performance.now() - t0 < ms) requestAnimationFrame(read);
