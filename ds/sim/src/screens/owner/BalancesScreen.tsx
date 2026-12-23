@@ -102,9 +102,9 @@ export function BalancesScreen() {
                       { label: 'الحجز', value: `${bookingNumber(b.id)} · ${dayDisplay(b.events.deliveredAt ?? b.deliveryDate)}` },
                       { label: 'المستلم', value: b.to?.contact?.name ?? '—' },
                       ...(b.cod!.feePayer === 'driverDeducts'
-                        ? [{ label: 'الأجرة المخصومة', value: <Money value={moneyText(b.offeredPrice ?? b.expectedPrice ?? 0)} /> }]
+                        ? [{ label: 'الأجرة المخصومة', value: <Money value={moneyText(b.offeredPrice ?? b.expectedPrice ?? 0)} direction="out" /> }]
                         : []),
-                      { label: 'الصافي', value: <Money value={moneyText(Math.max(pendingCod(b) ?? 0, 0))} /> },
+                      { label: 'الصافي', value: <Money value={moneyText(Math.max(pendingCod(b) ?? 0, 0))} direction="in" /> },
                       {
                         label: 'الحالة',
                         value: b.cod!.driverHandedToOwner ? 'سجّل أنه سلّمه' : 'لم يسلّمه بعد',
@@ -175,6 +175,9 @@ export function BalancesScreen() {
                     label={d?.name ?? r.driverId}
                     caption={`من ${arabicCount(r.list.length, { one: 'حجز', two: 'حجوزتين', few: 'حجوزات', many: 'حجزاً' })}`}
                     amount={moneyText(r.net)}
+                    /* القرار 85 §2.3: مبالغ لك مع السائقين — دائرة خضراء
+                       ومبلغ أخضر (المعنى من direction لا لون من الشاشة). */
+                    direction="in"
                     mode="compact"
                     onPress={() => setOpenDriver(r.driverId)}
                   />
@@ -195,6 +198,8 @@ export function BalancesScreen() {
                       label={`عليك لـ${d?.name ?? r.driverId}`}
                       caption={`من ${arabicCount(r.list.length, { one: 'حجز', two: 'حجوزتين', few: 'حجوزات', many: 'حجزاً' })}`}
                       amount={moneyText(Math.abs(r.net))}
+                      /* §2.3: عليك للسائقين — دائرة بترولية ومبلغ بترولي. */
+                      direction="out"
                       mode="compact"
                       onPress={() => setOpenDriver(r.driverId)}
                     />
@@ -215,6 +220,8 @@ export function BalancesScreen() {
                       label={liveDriver(state.bookingDrivers, b.driverId)?.name ?? b.driverId}
                       caption={`الحجز ${bookingNumber(b.id)}`}
                       amount={moneyText(b.cod?.amount ?? 0)}
+                      /* §2.3: ما استلمته منهم — دائرة خضراء ومبلغ أخضر. */
+                      direction="in"
                       mode="compact"
                     />
                   ))}
