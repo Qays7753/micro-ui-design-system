@@ -169,14 +169,12 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     await press(screen.getAllByText('درج الكاش')[0]!);
     // ورقة الصندوق تحمل رصيده (القسم خلفها بلطات Tile الحقيقية بلا سطر رصيد)
     expect(screen.getAllByText('الرصيد الآن').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText('حركة لم تُحفظ على هذا الصندوق')).toBeTruthy();
-    // إصلاح سجل #5: المبلغ عبر Money داخل الصف («7 د مسودة») — القرار 85
-    // (ج1-ب): نعيين صف المسودة في الورقة بوصفه الصريح (كان أول /مسودة/
-    // span يصيب رأس الورقة الخلفي بعد أن صارت مسودة «يحتاجك» MovementRow
-    // بشارة «لم يُحفظ» لا بكلمة مسودة).
-    const sheetDraftRow = [...document.querySelectorAll('.mds-sheet .mds-object-row')].find((el) =>
-      el.textContent?.includes('حركة لم تُحفظ'),
+    // القرار 85 (ج1-ج): مسودة الورقة صف MovementRow بشارة «لم يُحفظ»
+    // (كانت ObjectRow بقلم وكلمة مسودة ملحومة) — نعيينه بوصفه الصريح.
+    const sheetDraftRow = [...document.querySelectorAll('.mds-sheet .mds-movement-row')].find((el) =>
+      el.textContent?.includes('طباعة ملصق أسعار'),
     )!;
+    expect(sheetDraftRow.textContent).toContain('لم يُحفظ');
     await press(sheetDraftRow);
     await press(screen.getByText('تجاهل المسودة'));
     expect(screen.queryByText(/طباعة/)).toBeNull();

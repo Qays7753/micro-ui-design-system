@@ -237,3 +237,139 @@ describe('القرار 85 — المالية (§2.2/§2.3)', () => {
     expect([...walletRow!.querySelectorAll('.mds-status-badge')].every((b) => b.textContent !== 'تحت الصفر')).toBe(true);
   });
 });
+
+describe('القرار 85 — الأوراق (ورقة الحركة والدين والصندوق)', () => {
+  /** كل أزرار الورقة المفتوحة (الأسماء تتكرر خلفها). */
+  function sheetButtons(name: RegExp): HTMLElement[] {
+    return screen.getAllByRole('button').filter((el) => name.test(el.textContent ?? '') && el.closest('.mds-sheet') !== null);
+  }
+
+  test('ف5: الدين نفسه بلونه الواحد في البلاطة والصف والورقة — الإجمالي عادي والمدفوع والمتبقي بمعنى الجهة، و«متأخر» كهرمانية (§5)', async () => {
+    render(
+      <SimProvider>
+        <App />
+      </SimProvider>,
+    );
+    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'المالية')!;
+    await press(tab);
+    await settleTransition();
+
+    // دين «لك» (سلمى الحوراني — د1): ورقته بالمبلغ الأخضر الكبير
+    const forRow = [...document.querySelectorAll('#finance-for-you .mds-balance-row')].find((r) =>
+      r.textContent?.includes('سلمى الحوراني'),
+    )!;
+    await press(forRow);
+    const forSheet = [...document.querySelectorAll('.mds-object-sheet')].at(-1)!;
+    expect(forSheet.querySelector('.mds-object-header-meta .mds-money--in')).toBeTruthy();
+    // §2.3: الإجمالي عادي، والمدفوع والمتبقي أخضر (لك)
+    const rows = [...forSheet.querySelectorAll('.mds-object-row')];
+    const totalRow = rows.find((r) => r.textContent?.startsWith('الإجمالي'))!;
+    const paidRow = rows.find((r) => r.textContent?.startsWith('المدفوع'))!;
+    const remainRow = rows.find((r) => r.textContent?.startsWith('المتبقي'))!;
+    expect(totalRow.querySelector('.mds-money--in, .mds-money--out')).toBeNull();
+    expect(paidRow.querySelector('.mds-money--in')).toBeTruthy();
+    expect(remainRow.querySelector('.mds-money--in')).toBeTruthy();
+    // أغلق الورقة ثم دين «عليك» (مؤسسة الخطيب — د3): بترولي
+    fireEvent.keyDown(document, { key: 'Escape' });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 300));
+    });
+    const againstRow = [...document.querySelectorAll('#finance-against-you .mds-balance-row')].find((r) =>
+      r.textContent?.includes('مؤسسة الخطيب'),
+    )!;
+    await press(againstRow);
+    const againstSheet = [...document.querySelectorAll('.mds-object-sheet')].at(-1)!;
+    expect(againstSheet.querySelector('.mds-object-header-meta .mds-money--out')).toBeTruthy();
+    const aRows = [...againstSheet.querySelectorAll('.mds-object-row')];
+    // §2.2: الصفر المعروف «0.000» عادي ولو مع اتجاه — مدفوع د3 صفر فلا
+    // لون عليه، والمتبقي 1,280.000 بترولي (عليك)
+    const aPaid = aRows.find((r) => r.textContent?.startsWith('المدفوع'))!;
+    expect(aPaid.querySelector('.mds-money--in, .mds-money--out')).toBeNull();
+    expect(aPaid.textContent).toContain('0.000');
+    expect(aRows.find((r) => r.textContent?.startsWith('المتبقي'))!.querySelector('.mds-money--out')).toBeTruthy();
+  });
+
+  test('ورقة الحركة (§8): الدائرة بدل القلم — لا EntityMark حولها — والمبلغ الكبير بلون اتجاهه', async () => {
+    const body = await enterMovements();
+    expect(body).toBeTruthy();
+    // يوم 17/11: ح3 بيع داخل (خالد الزعبي · درج الكاش · 85.000)
+    const head17 = [...body!.querySelectorAll('.sim-mov-head')].find((h) => h.textContent?.includes('17/11/2026'))!;
+    const row3 = [...head17.closest('.sim-mov-group')!.querySelectorAll('.mds-movement-row')].find((r) =>
+      r.textContent?.includes('خالد الزعبي'),
+    )!;
+    await press(row3);
+    const sheet = [...document.querySelectorAll('.mds-object-sheet')].at(-1)!;
+    expect(sheet).toBeTruthy();
+    // §3/§8: الدائرة 28 هي العلامة — القلم حُذف ولا EntityMark حولها
+    const mark = sheet.querySelector('.mds-object-header-mark')!;
+    const circle = mark.querySelector('svg.mds-icon') as SVGSVGElement;
+    expect(circle).toBeTruthy();
+    expect(circle.getAttribute('width')).toBe('28');
+    expect(mark.querySelector('.mds-entity-mark')).toBeNull();
+    // المبلغ الكبير أخضر (داخل) والقيمة في صف «النوع» بلونه كذلك (ف4)
+    expect(sheet.querySelector('.mds-object-header-meta .mds-money--in')).toBeTruthy();
+    expect([...sheet.querySelectorAll('.mds-object-row')].find((r) => r.textContent?.startsWith('مصروف أو شراء · داخل'))?.querySelector('.mds-money--in') ?? [...sheet.querySelectorAll('.mds-object-row')].find((r) => (r.textContent ?? '').includes('داخل'))?.querySelector('.mds-money--in')).toBeTruthy();
+  });
+
+  test('ورقة الصندوق (§2.1/§2.2) وف10: حركاتها صفوف بألوانها وشارة العبور، وإيداع بعده يعيد المحفظة فوق الصفر فتزول الشارة والحمرة', async () => {
+    render(
+      <SimProvider>
+        <App />
+      </SimProvider>,
+    );
+    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'المالية')!;
+    await press(tab);
+    await settleTransition();
+    // المحفظة تحت الصفر: رأس الورقة «−3.000» حمراء وشارة «تحت الصفر»
+    const walletRow = [...document.querySelectorAll('.sim-funds-wallet .mds-object-row')].find((r) =>
+      r.textContent?.includes('المحفظة'),
+    )!;
+    await press(walletRow);
+    let sheet = [...document.querySelectorAll('.mds-object-sheet')].at(-1)!;
+    expect(sheet.querySelector('.mds-object-header-meta .mds-money--below')).toBeTruthy();
+    expect([...sheet.querySelectorAll('.mds-status-badge')].some((b) => b.textContent === 'تحت الصفر')).toBeTruthy();
+    // §2.1: حركات الصندوق صفوف MovementRow — وح9 (العبور) بشارتها وحدها
+    const movRows = [...sheet.querySelectorAll('.mds-movement-row')];
+    expect(movRows.length).toBeGreaterThanOrEqual(2);
+    const crossed = movRows.filter((r) =>
+      [...r.querySelectorAll('.mds-status-badge')].some((b) => b.textContent === 'صارت تحت الصفر'),
+    );
+    expect(crossed.length).toBe(1);
+    expect(crossed[0]!.textContent).toContain('توصيل قماش للمتعاونة');
+
+    // ف10: إيداع 5.000 على المحفظة — تعود «2.000» عادية وتزول الشارة.
+    // أزرار الدرج الأصلي click (لا pointer — QuickActions onClick).
+    fireEvent.keyDown(document, { key: 'Escape' });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 300));
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'إيداع من مالك' }));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 300));
+    });
+    const amount = screen.getByLabelText(/المبلغ/) as HTMLInputElement;
+    fireEvent.change(amount, { target: { value: '5' } });
+    await press(sheetButtons(/^المحفظة/)[0]!);
+    const save = [...document.querySelectorAll('.mds-sheet .mds-action-bar button')].at(-1)!;
+    await press(save);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 900));
+    });
+    const walletAfter = [...document.querySelectorAll('.sim-funds-wallet .mds-object-row')].find((r) =>
+      r.textContent?.includes('المحفظة'),
+    )!;
+    expect(walletAfter.querySelector('.mds-money--below')).toBeNull();
+    expect(walletAfter.textContent).toContain('2.000');
+    expect([...walletAfter.querySelectorAll('.mds-status-badge')].every((b) => b.textContent !== 'تحت الصفر')).toBe(true);
+    // وفي «الحركات»: شارة ح9 زالت (رجع الصندوق — §2.1)
+    await press(screen.getAllByText('الكل')[0]!);
+    await settleTransition();
+    const movBody = document.querySelector('[data-sim-screen-body="movements"]')!;
+    expect([...movBody.querySelectorAll('.mds-status-badge')].every((b) => b.textContent !== 'صارت تحت الصفر')).toBe(true);
+    // ورأس يوم 22/11: الخرج بترولي كما هو (23.000) والمحفظة صارت عادية
+    const head22 = [...movBody.querySelectorAll('.sim-mov-head')].find((h) => h.textContent?.includes('22/11/2026'))!;
+    expect(head22.querySelector('.mds-money--out')?.textContent).toContain('23.000');
+  });
+});
