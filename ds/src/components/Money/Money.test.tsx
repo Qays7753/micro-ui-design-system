@@ -259,6 +259,16 @@ describe('Money القرار 85 (MICRO-MONEY-3.0 — ألوان المال)', ()
     expect(short.container.querySelector('.mds-money--shrunk')).toBeNull();
   });
 
+  it('§8-1 extended (rows/tiles): the md amount above 7 خانats steps to label-strong — «1,472.000 د» never leaves its tile', () => {
+    const { container } = render(<Money value="1472000" size="md" />);
+    expect(container.querySelector('.mds-money--md.mds-money--shrunk')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'Money.css'), 'utf8');
+    expect(css).toMatch(/\.mds-money--md\.mds-money--shrunk\s*\{[^}]*--mds-type-label-strong-size/s);
+    // the row's normal amounts (6-7 خانات: 445.250 و595.500) keep amount-row
+    const normal = render(<Money value="595.500" size="md" />);
+    expect(normal.container.querySelector('.mds-money--shrunk')).toBeNull();
+  });
+
   it('size hero renders display-hero — the «اسأل» card value (MICRO-ASK-CHAT-1.0 §5.1)', () => {
     const { container } = render(<Money value="275.750" size="hero" />);
     expect(container.querySelector('.mds-money--hero')).not.toBeNull();

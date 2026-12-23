@@ -7050,7 +7050,10 @@ function ye({
     v === "loss" && !H ? "mds-money--loss" : "",
     S.sign === "−" ? "mds-money--below" : "",
     y ? "mds-money--hidden" : "",
-    M && (d === "lg" || d === "hero") ? "mds-money--shrunk" : "",
+    /* §8-1: the step-down rides EVERY size now — md 16→14 (label-strong)
+       joins lg 28→22 and hero 40→28: «1,472.000 د» never leaves its tile
+       nor drops below the name (the §8-2 200% row measurement). */
+    M ? "mds-money--shrunk" : "",
     s ? "mds-money--muted" : "",
     o ? "mds-money--unknown" : "",
     m ? "mds-money--disabled" : "",
@@ -16278,7 +16281,7 @@ function M2({
         /* @__PURE__ */ c("span", { className: "mds-debt-card-head", children: [
           u ? /* @__PURE__ */ t(Ee, { tone: d, value: e }) : null,
           /* @__PURE__ */ c("span", { className: "mds-debt-card-id", children: [
-            /* @__PURE__ */ t("span", { className: "mds-type-body-strong", children: e }),
+            /* @__PURE__ */ t("span", { className: "mds-type-body-strong mds-clamp-2", children: e }),
             r ? /* @__PURE__ */ t("span", { className: "mds-type-caption", children: typeof r == "string" ? be({ text: r }) : r }) : null
           ] }),
           /* @__PURE__ */ c("span", { className: "mds-debt-card-end", children: [
