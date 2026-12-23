@@ -10,6 +10,7 @@ Usage: uv run python touch_audit.py [chromium|webkit] [--only ROLE]
 import glob
 import json
 import os
+import re
 import sys
 import tempfile
 import time
@@ -1122,18 +1123,20 @@ def main():
                 f"الشاشة {a.body()} · أجندة من اليوم فصاعدًا ظاهرة ({agenda})",
                 a.body() == "orders" and agenda >= 1,
             )
-            # البند 181 (الختم): ورقة كائن الطلب بعقد P-21 الجديد —
-            # الرأس اسم العميل وحده والرقم في قيمة الرأس داخل الورقة،
-            # فالفحص بالعقد: الورقة تفتح ورقم الطلب فيها هو رقم الصف
-            # الملموس نفسه (‎.sim-order-number في قيمة الرأس).
+            # البند 181 (أُغلق وأعيد ترقيمه 183 — القرار 83 في صفحة
+            # الطلب 96ffbff8): ورقة كائن الطلب اسم وصولها «{عنوان الطلب}،
+            # طلب {N}» — الفحص: الورقة تفتح، واسمها يحمل رقم الطلب،
+            # ورقمها في قيمة الرأس (‎.sim-order-number) هو رقم الصف
+            # الملموس نفسه.
             agenda_txt = a.first_text(".mds-agenda-list .mds-object-row") or ""
             a.tap(".mds-agenda-list .mds-object-row >> nth=0", "صف طلب من الأجندة")
             s = a.wait_sheet()
-            a.record("الطلبات", "صف طلب من الأجندة", f"ورقة الكائن «{s['label'] if s else '—'}»", s and bool(__import__("re").search(r"طلب \d", s["label"] or "")))
             sheet_num = page.evaluate("(() => document.querySelector('.mds-sheet .sim-order-number')?.textContent ?? null)()")
+            m_oid = re.search(r"طلب (\d+)", (s or {}).get("label") or "")
             a.record("الطلبات", "صف طلب من الأجندة",
-                     f"ورقة «{s['label'] if s else '—'}» (عقد P-21: الاسم رأسًا) ورقمها «{sheet_num}» من الصف الملموس",
-                     bool(s and s["label"]) and bool(sheet_num) and sheet_num in agenda_txt)
+                     f"ورقة «{s['label'] if s else '—'}» (القرار 83: عنوان الطلب ورقمه في الاسم) ورقمها «{sheet_num}» من الصف الملموس",
+                     bool(s and s["label"]) and bool(m_oid) and bool(sheet_num)
+                     and sheet_num in agenda_txt and f"طلب {m_oid.group(1)}" in (s["label"] or ""))
             a.close_by_scrim("إغلاق ورقة الطلب")
 
             # التوصيل (المجموعة 4 — ب2/ب1 من الملحق ب على مواصفة 3.3).
