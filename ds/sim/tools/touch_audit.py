@@ -1086,7 +1086,9 @@ def main():
             # («بانتظار قرارك» صار سطر ملخص L6 لا بطلاً فيسقط القرار 37).
             tiles = a.count('.mds-quick-actions-tile')
             featured = page.evaluate("(() => document.querySelectorAll('.mds-quick-actions-tile--featured').length)()")
-            needs0 = a.count('.sim-needs-row')
+            # فاصل قوائم التوصيل (الجزء 1 بند 2): صفوف القرار أبناء السطح
+            # مباشرة بلا غلاف sim-needs-row — الزر في عمود النهاية.
+            needs0 = a.count('[data-section-kind="needs-you"] .mds-object-row')
             a.record("التوصيل", "حجوزاتي أولًا وأفعالها الثلاثة (ب2)",
                      f"الشاشة {a.body()} · {tiles} بلاطات متساوية والمميزة {featured} · سطر بانتظار قرارك ({a.has('بانتظار قرارك')})",
                      a.body() == "delivery" and tiles == 3 and featured == 0 and needs0 >= 1)
@@ -1287,13 +1289,13 @@ def main():
             # الأولى بصفوف القرار والأجندة، وبلا مبدّل.
             a.tap('.mds-context-bar button[aria-label*="رجوع"]', "رجوع من الدليل إلى التبويب")
             time.sleep(0.6)
-            needs = a.count('.sim-needs-row')
+            needs = a.count('[data-section-kind="needs-you"] .mds-object-row')
             a.record("التوصيل", "حجوزاتي (O-09)",
                      f"الشاشة {a.body()} · بطل بانتظار قرارك و{needs} صف قرار وقادمة ومنتهية",
                      a.body() == "delivery" and needs >= 1 and a.has("القادمة") and a.has("المنتهية"))
             # S2 (القرار 34): «وافق» على السعر الجديد يفتح ورقة تأكيد تسمي
             # المبلغ — لا تنفيذاً مباشراً — وبها يقبل السعر.
-            a.tap('.sim-needs-row button:has-text("وافق")', "«وافق» في صف قرار السعر (O-09)")
+            a.tap('[data-section-kind="needs-you"] .mds-object-row button:has-text("وافق")', "«وافق» في صف قرار السعر (O-09)")
             time.sleep(0.7)
             s = a.wait_sheet()
             a.record("التوصيل", "ورقة تأكيد «وافق» (القرار 34)",
@@ -1301,7 +1303,7 @@ def main():
                      bool(s and s["label"] and "توافق على" in s["label"] and a.has("3.500")))
             a.tap('.mds-sheet button:has-text("وافق بـ")', "«وافق بـ 3.500 د» داخل الورقة")
             time.sleep(0.9)
-            left = a.count('.sim-needs-row')
+            left = a.count('[data-section-kind="needs-you"] .mds-object-row')
             a.record("التوصيل", "قبول السعر بالورقة", f"صف القرار خرج ({needs} ← {left})",
                      left < needs)
             # ── ر-ص10/O-14: رحلة الحجز من طلب مانج كاملة (S-توصيل) ──
@@ -1416,7 +1418,7 @@ def main():
             time.sleep(0.6)
 
             # صف قرار يفتح تفاصيل الحجز (O-10).
-            a.tap('.sim-needs-row .mds-object-row >> nth=0', "صف قرار → O-10")
+            a.tap('[data-section-kind="needs-you"] .mds-object-row >> nth=0', "صف قرار → O-10")
             time.sleep(0.6)
             a.record("التوصيل", "تفاصيل الحجز (O-10)",
                      f"الشاشة {a.body()} · بطاقة الخطوة التالية والسائق",
@@ -1510,10 +1512,11 @@ def main():
                      a.has("أُلغي الحجز") or a.has("أُلغي الطلب"))
             a.tap('.mds-context-bar button[aria-label*="رجوع"]', "رجوع إلى «حجوزاتي»")
             time.sleep(0.5)
-            # المنتهية استقبلت الملغى.
+            # المنتهية استقبلت الملغى. (فاصل قوائم التوصيل بند 2 من الجزء 1:
+            # الصفوف أبناء الإفصاح مباشرة بلا غلاف sim-rows بعد اليوم.)
             a.tap('.mds-section:has-text("المنتهية") .mds-disclosure, .mds-disclosure:has-text("المنتهية")', "إفصاح «المنتهية»")
             time.sleep(0.6)
-            in_finished = page.locator('.sim-rows .mds-order-row', has_text="20897").count() + page.locator('.sim-rows .mds-order-row', has_text="20931").count()
+            in_finished = page.locator('.mds-disclosure .mds-order-row', has_text="20897").count() + page.locator('.mds-disclosure .mds-order-row', has_text="20931").count()
             a.record("G-09", "الملغى في «المنتهية»", f"الحجزان 20897 و20931 بين المنتهية ({in_finished})", in_finished == 2)
             a.shot("owner-delivery-bookings-after-cancel")
 
