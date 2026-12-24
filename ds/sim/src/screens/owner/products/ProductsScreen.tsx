@@ -43,10 +43,31 @@ import { SaveButton } from '../../../motion/saveButton';
 import { filsToMoneyString } from '../../../format';
 
 /** نص السطر الثاني للصف: «التكلفة {المبلغ}» أو «التكلفة غير معروفة» —
- *  قصير فلا يلتف؛ سعر البيع نفسه في جهة القيمة (هو أهم رقم). */
+ *  قصير فلا يلتف؛ سعر البيع نفسه في جهة القيمة (هو أهم رقم).
+ *  القرار 85 §2.5: التكلفة وبنودها بترولي — direction وحدها
+ *  (لا صنف محاكاة ولا لون من الشاشة). */
 function ProductRowCaption({ p }: { p: Product }) {
   const cost = productUnitCost(p);
-  return <>التكلفة {cost === null ? 'غير معروفة' : <Money value={filsToMoneyString(cost)} />}</>;
+  return <>التكلفة {cost === null ? 'غير معروفة' : <Money value={filsToMoneyString(cost)} direction="out" />}</>;
+}
+
+/** القرار 85 §2.5: ربح القطعة أو خسارتها في السطر الثاني بعد
+ *  التكلفة — «ربحك X في القطعة» أخضر (in)، و«تخسر X في القطعة»
+ *  أحمر بلا «−» (loss). يظهر حين تُعرف التكلفة فقط. */
+function ProductRowProfit({ p }: { p: Product }) {
+  const cost = productUnitCost(p);
+  if (cost == null) return null;
+  const profit = p.unitPrice - cost;
+  if (profit === 0) return null;
+  const loss = profit < 0;
+  return (
+    <>
+      {' · '}
+      {loss ? 'تخسر ' : 'ربحك '}
+      <Money value={filsToMoneyString(Math.abs(profit))} direction={loss ? 'loss' : 'in'} />
+      {' في القطعة'}
+    </>
+  );
 }
 
 /** سطر الصف: الاسم، والوحدة بعده إن وُجدت ولم تكرر ما في الاسم
@@ -104,7 +125,13 @@ export function ProductsScreen() {
                 key={p.id}
                 leading={p.name}
                 label={rowLabel(p)}
-                caption={<ProductRowCaption p={p} />}
+                caption={
+                  <>
+                    <ProductRowCaption p={p} />
+                    <ProductRowProfit p={p} />
+                  </>
+                }
+                /* §2.5: سعر المنتج عادي — بلا direction. */
                 value={<Money value={filsToMoneyString(p.unitPrice)} />}
                 onPress={() => setEditing(p)}
               />
@@ -127,7 +154,8 @@ export function ProductsScreen() {
                   label={rowLabel(p)}
                   caption={
                     <>
-                      <ProductRowCaption p={p} /> · مؤرشفة
+                      <ProductRowCaption p={p} />
+                      <ProductRowProfit p={p} /> · مؤرشفة
                     </>
                   }
                   value={<Money value={filsToMoneyString(p.unitPrice)} />}
@@ -281,6 +309,8 @@ export function ProductEditorSheet({
         {/* تكلفة الوحدة (N-14): تتحدث مع الكتابة — مجموع المكونات أو
             «غير معروفة» بلا مكونات (G-03). */}
         <p className="sim-form-help" role="status">
+          {/* §2.6: داخل جملة — بلون النص، بلا direction
+              (الفعل «تكلفة الوحدة:» يقول المعنى). */}
           تكلفة الوحدة: {hasCost ? <Money value={filsToMoneyString(costFils)} /> : 'غير معروفة'}
         </p>
         {/* الشريط: «حفظ» أساسي و«أرشفة»/«إلغاء الأرشفة» نصي بجانبه (§4.10-2). */}

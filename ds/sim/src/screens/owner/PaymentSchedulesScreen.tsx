@@ -132,7 +132,13 @@ export function PaymentSchedulesScreen() {
         leading={
           <IconButton
             label="رجوع إلى الرئيسية"
-            onPress={() => screenDispatch({ type: 'ui/screen', id: 'home' } as never)}
+            /* conf95 ب1 (عطل مكتشف بالفحص): الفعل القديم
+             *  'ui/screen' غير معرّف في reducer فكان زر
+             *  الرجوع لا يعمل إطلاقًا — الفعل الصحيح
+             *  'ui/navigate' إلى الرئيسية كما في باقي
+             *  الشاشات الفرعية (ContextBarShell يستعمل
+             *  ui/back؛ هنا الهدف الرئيسية مباشرة). */
+            onPress={() => screenDispatch({ type: 'ui/navigate', screen: 'today' } as never)}
           >
             <BackIcon size={20} />
           </IconButton>
@@ -147,14 +153,20 @@ export function PaymentSchedulesScreen() {
             balanceKnown
               ? [
                   { label: 'رصيدك', value: <Money value={fmt(balanceNow!)} /> },
-                  { label: `عليك حتى ${endOfMonthDisplay}`, value: <Money value={fmt(owing)} /> },
+                  /* القرار 85 §2.3: «عليك حتى آخر الشهر» —
+                      كله عليك فبترولي (direction="out"). */
+                  { label: `عليك حتى ${endOfMonthDisplay}`, value: <Money value={fmt(owing)} direction="out" /> },
                   {
                     label: remains !== null && remains < 0 ? 'ينقصك' : 'يبقى بعدها',
                     value:
                       remains !== null ? (
-                        <span className={remains < 0 ? 'sim-remain--negative' : undefined}>
-                          <Money value={fmt(Math.abs(remains))} />
-                        </span>
+                        /* القرار 85 §2.3: «ينقصك» أحمر بلا
+                         * «−» (direction="loss") — كان
+                         * span بصنف محاكاة بلا قاعدة. */
+                        <Money
+                          value={fmt(Math.abs(remains))}
+                          direction={remains < 0 ? 'loss' : undefined}
+                        />
                       ) : (
                         <span>—</span>
                       ),
@@ -163,7 +175,7 @@ export function PaymentSchedulesScreen() {
               : [
                   /* L10 (conf92): صندوق غير معروف الرصيد — سطر
                      «عليك حتى …» وحده، لا «رصيدك» ولا «يبقى بعدها». */
-                  { label: `عليك حتى ${endOfMonthDisplay}`, value: <Money value={fmt(owing)} /> },
+                  { label: `عليك حتى ${endOfMonthDisplay}`, value: <Money value={fmt(owing)} direction="out" /> },
                 ]
           }
         />
@@ -194,27 +206,42 @@ export function PaymentSchedulesScreen() {
                     key={o.id}
                     label={nameOf(o)}
                     caption={
-                      <span className={overdue ? 'sim-date--waiting' : undefined}>
+                      /* القرار 85 §2.3: شارة «فات موعده»
+                       *  الكهرمانية على الصف الفائت (كان
+                       *  التاريخ نفسه ملوّنًا بWaiting). */
+                      <span>
                         {`${dateDisplay(o.dueOn) ?? '—'}${schedule?.repeat === 'monthly' ? ' · كل شهر' : ''}${schedule?.source === 'debt' ? ' · دين مورّد' : ''}`}
                       </span>
                     }
-                    value={<Money value={fmt(o.amount)} flow="out" />}
+                    /* القرار 85 §2.3: كل صف دفع «عليك» —
+                     *  دائرة بترولية ولونها عبر direction
+                     *  وحده، والشاشة لا تختار لونًا. */
+                    value={<Money value={fmt(o.amount)} direction="out" />}
                     leading={false}
                     trailing={
                       o.state === 'open' ? (
                         /* ج1-2/ج3-2: زر «دفعت» في نهاية كل صف مفتوح —
                            يفتح نموذج المصروف/السداد القائم معبّأً. */
-                        <Button
-                          variant="secondary"
-                          size="sm"
-                          onPress={() => {
-                            const w = schedule ? lapsedWindow(schedule, state.paymentOccurrences, SIM_TODAY) : null;
-                            if (w && o.dueOn === w.lastDueOn) setLapsedAsk(schedule!);
-                            else setPayingOcc(o);
-                          }}
-                        >
-                          دفعت
-                        </Button>
+                        <span className="sim-occ-trailing">
+                          {/* القرار 85 §2.3/§5: الشارة
+                           *  الكهرمانية للفائت — على السطر
+                           *  الثاني آخر العمود، لا تُقص
+                           *  (Badge من المكتبة وحده). */}
+                          {overdue ? (
+                            <StatusBadge tone="waiting" label="فات موعده" />
+                          ) : null}
+                          <Button
+                            variant="secondary"
+                            size="sm"
+                            onPress={() => {
+                              const w = schedule ? lapsedWindow(schedule, state.paymentOccurrences, SIM_TODAY) : null;
+                              if (w && o.dueOn === w.lastDueOn) setLapsedAsk(schedule!);
+                              else setPayingOcc(o);
+                            }}
+                          >
+                            دفعت
+                          </Button>
+                        </span>
                       ) : undefined
                     }
                     onPress={() => {
@@ -435,7 +462,9 @@ function OccurrenceSheet({
     <Sheet label={schedule?.name ?? 'دفعة'} variant="form" onDismiss={onDone}>
       <ObjectRow
         label={`${dateDisplay(occ.dueOn) ?? '—'}${schedule?.repeat === 'monthly' ? ' · كل شهر' : ''}`}
-        value={<Money value={fmt(occ.amount)} flow="out" />}
+        /* القرار 85 §2.3: الدين نفسه بلون واحد في
+         *  الصف والورقة (ف5) — direction وحده. */
+        value={<Money value={fmt(occ.amount)} direction="out" />}
         leading={false}
       />
       {occ.state === 'paid' ? (

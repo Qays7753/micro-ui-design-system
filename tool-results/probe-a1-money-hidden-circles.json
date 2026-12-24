@@ -1,0 +1,506 @@
+{
+  "chromium": {
+    "360@100": {
+      "shown": {
+        "movIn": {
+          "color": "rgb(14, 117, 80)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "movOut": {
+          "color": "rgb(26, 90, 102)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "transfer": {
+          "color": "rgb(217, 119, 87)",
+          "shape": {
+            "paths": 2,
+            "fills": [
+              "currentColor",
+              "var(--mds-color-on-dark)"
+            ]
+          }
+        },
+        "balIn": {
+          "color": "rgb(14, 117, 80)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "debtCardIn": {
+          "color": "rgb(14, 117, 80)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "debtCardOut": {
+          "color": "rgb(26, 90, 102)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "sumForYou": {
+          "color": "rgb(14, 117, 80)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "sumAgainst": {
+          "color": "rgb(26, 90, 102)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        }
+      },
+      "clicked": true,
+      "hidden": {
+        "movIn": {
+          "color": "rgb(91, 102, 108)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "movOut": {
+          "color": "rgb(91, 102, 108)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "transfer": {
+          "color": "rgb(91, 102, 108)",
+          "shape": {
+            "paths": 2,
+            "fills": [
+              "currentColor",
+              "var(--mds-color-on-dark)"
+            ]
+          }
+        },
+        "balIn": {
+          "color": "rgb(91, 102, 108)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "debtCardIn": {
+          "color": "rgb(91, 102, 108)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "debtCardOut": {
+          "color": "rgb(91, 102, 108)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "sumForYou": {
+          "color": "rgb(91, 102, 108)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "sumAgainst": {
+          "color": "rgb(91, 102, 108)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        }
+      }
+    },
+    "320@200": {
+      "shown": {
+        "movIn": {
+          "color": "rgb(14, 117, 80)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "movOut": {
+          "color": "rgb(26, 90, 102)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "transfer": {
+          "color": "rgb(217, 119, 87)",
+          "shape": {
+            "paths": 2,
+            "fills": [
+              "currentColor",
+              "var(--mds-color-on-dark)"
+            ]
+          }
+        },
+        "balIn": {
+          "color": "rgb(14, 117, 80)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "debtCardIn": {
+          "color": "rgb(14, 117, 80)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "debtCardOut": {
+          "color": "rgb(26, 90, 102)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "sumForYou": {
+          "color": "rgb(14, 117, 80)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "sumAgainst": {
+          "color": "rgb(26, 90, 102)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        }
+      },
+      "clicked": true,
+      "hidden": {
+        "movIn": {
+          "color": "rgb(91, 102, 108)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "movOut": {
+          "color": "rgb(91, 102, 108)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "transfer": {
+          "color": "rgb(91, 102, 108)",
+          "shape": {
+            "paths": 2,
+            "fills": [
+              "currentColor",
+              "var(--mds-color-on-dark)"
+            ]
+          }
+        },
+        "balIn": {
+          "color": "rgb(91, 102, 108)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "debtCardIn": {
+          "color": "rgb(91, 102, 108)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "debtCardOut": {
+          "color": "rgb(91, 102, 108)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "sumForYou": {
+          "color": "rgb(91, 102, 108)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "sumAgainst": {
+          "color": "rgb(91, 102, 108)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        }
+      }
+    }
+  },
+  "webkit": {
+    "360@100": {
+      "shown": {
+        "movIn": {
+          "color": "rgb(14, 117, 80)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "movOut": {
+          "color": "rgb(26, 90, 102)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "transfer": {
+          "color": "rgb(217, 119, 87)",
+          "shape": {
+            "paths": 2,
+            "fills": [
+              "currentColor",
+              "var(--mds-color-on-dark)"
+            ]
+          }
+        },
+        "balIn": {
+          "color": "rgb(14, 117, 80)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "debtCardIn": {
+          "color": "rgb(14, 117, 80)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "debtCardOut": {
+          "color": "rgb(26, 90, 102)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "sumForYou": {
+          "color": "rgb(14, 117, 80)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "sumAgainst": {
+          "color": "rgb(26, 90, 102)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        }
+      },
+      "clicked": true,
+      "hidden": {
+        "movIn": {
+          "color": "rgb(91, 102, 108)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "movOut": {
+          "color": "rgb(91, 102, 108)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "transfer": {
+          "color": "rgb(91, 102, 108)",
+          "shape": {
+            "paths": 2,
+            "fills": [
+              "currentColor",
+              "var(--mds-color-on-dark)"
+            ]
+          }
+        },
+        "balIn": {
+          "color": "rgb(91, 102, 108)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "debtCardIn": {
+          "color": "rgb(91, 102, 108)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "debtCardOut": {
+          "color": "rgb(91, 102, 108)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "sumForYou": {
+          "color": "rgb(91, 102, 108)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "sumAgainst": {
+          "color": "rgb(91, 102, 108)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        }
+      }
+    },
+    "320@200": {
+      "shown": {
+        "movIn": {
+          "color": "rgb(14, 117, 80)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "movOut": {
+          "color": "rgb(26, 90, 102)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "transfer": {
+          "color": "rgb(217, 119, 87)",
+          "shape": {
+            "paths": 2,
+            "fills": [
+              "currentColor",
+              "var(--mds-color-on-dark)"
+            ]
+          }
+        },
+        "balIn": {
+          "color": "rgb(14, 117, 80)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "debtCardIn": {
+          "color": "rgb(14, 117, 80)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "debtCardOut": {
+          "color": "rgb(26, 90, 102)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "sumForYou": {
+          "color": "rgb(14, 117, 80)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "sumAgainst": {
+          "color": "rgb(26, 90, 102)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        }
+      },
+      "clicked": true,
+      "hidden": {
+        "movIn": {
+          "color": "rgb(91, 102, 108)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "movOut": {
+          "color": "rgb(91, 102, 108)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "transfer": {
+          "color": "rgb(91, 102, 108)",
+          "shape": {
+            "paths": 2,
+            "fills": [
+              "currentColor",
+              "var(--mds-color-on-dark)"
+            ]
+          }
+        },
+        "balIn": {
+          "color": "rgb(91, 102, 108)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "debtCardIn": {
+          "color": "rgb(91, 102, 108)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "debtCardOut": {
+          "color": "rgb(91, 102, 108)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "sumForYou": {
+          "color": "rgb(91, 102, 108)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        },
+        "sumAgainst": {
+          "color": "rgb(91, 102, 108)",
+          "shape": {
+            "paths": 1,
+            "fills": []
+          }
+        }
+      }
+    }
+  }
+}

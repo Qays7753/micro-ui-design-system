@@ -126,6 +126,10 @@ export function MovementRow({
        divider's lead (44 + gap) can follow it in CSS; the circle 28
        lead is the default (القرار 85 §3). */
     mark !== undefined ? 'mds-movement-row--with-mark' : '',
+    /* §6 (القرار 85 — البند 192): with the amounts hidden the circle
+       keeps its SHAPE (filled/hollow) but rests gray — the meaning's
+       color disappears with the amount itself. */
+    hiddenForReader ? 'mds-movement-row--amounts-hidden' : '',
     className,
   ]
     .filter(Boolean)

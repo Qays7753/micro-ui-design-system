@@ -87,4 +87,19 @@ describe('TransferRow §8-2 المصحّح (قياس المنسق عند 08ccf49
     // the movement rows' two-line clamp is MovementRow's alone).
     expect(css).not.toMatch(/--money-text \.mds-object-row-title/s);
   });
+
+  it('§6 (البند 192): hidden amounts — the composite circle rests gray (the root modifier beats the brand-signal base)', () => {
+    const { container } = render(
+      <AmountVisibilityProvider hidden>
+        <TransferRow from="المحفظة" to="الصندوق" value="250" />
+      </AmountVisibilityProvider>,
+    );
+    expect(container.querySelector('.mds-transfer-row--amounts-hidden')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'TransferRow.css'), 'utf8');
+    const baseIdx = css.indexOf('.mds-transfer-row-icon {');
+    const hiddenIdx = css.indexOf('.mds-transfer-row--amounts-hidden .mds-transfer-row-icon');
+    expect(baseIdx).toBeGreaterThan(-1);
+    expect(hiddenIdx).toBeGreaterThan(baseIdx);
+    expect(css).toMatch(/\.mds-transfer-row--amounts-hidden \.mds-transfer-row-icon\s*\{[^}]*--mds-color-text-secondary/s);
+  });
 });
