@@ -13,7 +13,7 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { ObjectRow } from './ObjectRow';
-import { Button } from '../Button/Button';
+import { Button } from '../Button/index';
 
 afterEach(cleanup);
 

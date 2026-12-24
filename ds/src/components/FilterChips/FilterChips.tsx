@@ -631,7 +631,7 @@ function CellMenu({
 }) {
   const menuRef = useRef<HTMLDivElement | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
-  const [placement, setPlacement] = useState<{ inline: number; block: number; above: boolean } | null>(null);
+  const [placement, setPlacement] = useState<{ left: number; block: number; above: boolean } | null>(null);
   const [sheet, setSheet] = useState(false);
 
   // Position: below the cell +8 aligned to its start, at least
@@ -647,14 +647,36 @@ function CellMenu({
     const margin = tokens.layout['screen-margin-phone'];
     const minWidth = tokens.size['menu-min-width'];
     const gap = tokens.layout['chip-gap'];
-    let inline = cr.left;
-    const width = Math.max(cr.width, minWidth);
-    if (inline + width > vw - margin) inline = Math.max(margin, vw - margin - width);
+    /* The menu's OWN content width joins the calculation: the dropdown is
+     * content-sized (its captions can make it far wider than the 200
+     * minimum — the 200% font probe caught «من»'s menu overflowing the
+     * screen's far edge by 112px). The box is measured in this very
+     * layout pass — it already renders hidden (--placing) with its final
+     * natural width, and its CSS max-width caps it inside the screen. */
+    const width = Math.max(cr.width, minWidth, container.offsetWidth);
+    /* 1ج + أمر المنسق (الجزء 1 بند 3): القائمة تفتح تحت زرها ومن
+     * حافته — حافة البداية. الحساب القديم كان يجمع حسابًا فيزيائيًا
+     * على cr.left ثم يكتبه في insetInlineStart (خاصية منطقية تنعكس
+     * في RTL) فانعكست القائمة: قائمة «من» تفتح أقصى اليسار وزرها
+     * أقصى اليمين، و«السيارة» بالعكس. الآن: في RTL حافة القائمة
+     * اليمنى = حافة الخلية اليمنى وتمتد يسارًا محصورة في الهامش،
+     * وفي LTR كما كان (حافة يسرى إلى يسرى). والكتابة فيزيائية
+     * (left) لأن القيمة محسوبة باتجاه المستند نفسه. */
+    const rtl = (cell.ownerDocument.documentElement.dir || 'ltr') === 'rtl';
+    let left: number;
+    if (rtl) {
+      let right = Math.min(cr.right, vw - margin);
+      if (right - width < margin) right = Math.min(vw - margin, margin + width);
+      left = right - width;
+    } else {
+      left = cr.left;
+      if (left + width > vw - margin) left = Math.max(margin, vw - margin - width);
+    }
     const roomBelow = vh - cr.bottom;
     const height = container.offsetHeight;
     const above = roomBelow < height + gap && cr.top > height + gap;
     const block = above ? vh - cr.top + gap : cr.bottom + gap;
-    setPlacement({ inline, block, above });
+    setPlacement({ left, block, above });
     // 200% text scale: taller than 70% of the screen → the same
     // content in a bottom sheet (1ج).
     setSheet(height > vh * 0.7);
@@ -746,7 +768,7 @@ function CellMenu({
         role="presentation"
         style={
           placement
-            ? { insetInlineStart: placement.inline, insetBlockStart: placement.block }
+            ? { left: placement.left, insetBlockStart: placement.block }
             : undefined
         }
       >
