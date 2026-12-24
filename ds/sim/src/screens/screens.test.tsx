@@ -102,16 +102,29 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByText('تحويل')).toBeTruthy();
     expect(screen.queryByText('بيع أو طلب')).toBeNull(); // تسمية الصف القديمة رحلت
     expect(screen.queryByText('إيداع وسحب')).toBeNull(); // زرا «إيداع» و«سحب» مكانه (81ب)
-    // القرار 75 (ج.1): «رصيدك» خليتا P3 — «في الصناديق» (الإجمالي مع
-    //  سطر «3 صناديق») و«لك وعليك» (مستحقاتك مع سطر «متأخر واحد») —
-    //  المقياس يفصل الكسور، وبلا صفوف مستحقات (حُذفت — ما يحتاج قراراً
-    //  منها في «يحتاجك»)، وبلا أسماء صناديق بعد اليوم.
+    // القرار 88 (بطاقات المال §3/M02 — ضمن 0.20.0): «رصيدك» بطاقتان
+    //  مكان خليتي P3 — «معك الآن» (الإجمالي وسطر «في 3 صناديق» من
+    //  البيانات) و«لك» (المستحقات وشارة «متأخر واحد» مكان الكلمة)،
+    //  والمبلغان Money بفلس صغير ودائرة «لك» من direction.
     expect(screen.getAllByText(/^595$/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/\.500$/).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText('في الصناديق')).toBeTruthy();
-    expect(screen.getByText('لك وعليك')).toBeTruthy();
-    expect(screen.getByText('3 صناديق')).toBeTruthy();
+    expect(screen.getByText('معك الآن')).toBeTruthy();
+    expect(screen.getByText('في 3 صناديق')).toBeTruthy();
     expect(screen.getByText('متأخر واحد')).toBeTruthy();
+    expect(screen.queryByText('في الصناديق')).toBeNull(); // الخليتان القديمتان رحلتا
+    expect(screen.queryByText('لك وعليك')).toBeNull();
+    // §7: البطاقة القديمة ذات الخليتين لا تظهر في أي مكان.
+    expect(document.querySelectorAll('.sim-p3-cells').length).toBe(0);
+    // البطاقتان الحقيقيتان: دائرة «لك» الخضراء والشارة داخل سطر الكلمة
+    // المحجوز، و«معك الآن» بأيقونتها بلا دائرة (لا دائرة حول أيقونة).
+    const balanceTiles = [...document.querySelectorAll('.mds-tile-grid .mds-tile--center')];
+    expect(balanceTiles.length).toBe(2);
+    const withYouNowTile = balanceTiles.find((el) => el.querySelector('.mds-tile-header-label')?.textContent === 'معك الآن')!;
+    const forYouTile88 = balanceTiles.find((el) => el.querySelector('.mds-tile-header-label')?.textContent === 'لك')!;
+    expect(withYouNowTile.querySelector('.mds-tile-money-circle')).toBeNull();
+    expect(withYouNowTile.querySelector('.mds-tile-header-icon svg')).toBeTruthy();
+    expect(forYouTile88.querySelector('.mds-tile-money-circle--in')).toBeTruthy();
+    expect(forYouTile88.querySelector('.mds-tile-line .mds-status-badge')?.textContent).toBe('متأخر واحد');
     expect(screen.queryByText('المستحقات لك')).toBeNull();
     expect(screen.queryByText('الالتزامات عليك')).toBeNull();
     expect(screen.queryByText('إجمالي الصناديق')).toBeNull();
