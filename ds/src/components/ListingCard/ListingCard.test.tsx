@@ -326,7 +326,7 @@ describe('ListingCard market options (A9 — السوق 2.1.1)', () => {
 
   it('the market root keeps the press paint and the focus ring of the shared rules', () => {
     expect(CSS).toMatch(/\.mds-listing-card--market:active[^{]*\{[^}]*var\(--mds-motion-press-scale-surface\)/);
-    expect(CSS).toMatch(/\.mds-listing-card--market:focus-visible\s*\{[^}]*var\(--mds-color-role-focus-ring\)/);
+    expect(CSS).toMatch(/\.mds-listing-card--market:focus-visible\s*\{[^}]*var\(--mds-role-focus-ring\)/);
   });
 
   it('the save button presses and disables ON ITS ROOT (23.2 — the gate reads the element itself, never the ::before disc)', () => {
