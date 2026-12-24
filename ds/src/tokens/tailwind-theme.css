@@ -167,4 +167,7 @@
   /* type.money-fils-small-size: no single size (see --mds-type-money-fils-small-size-size-by-mark-*). */
   /* type.money-fils-small-weight: no single size (see --mds-type-money-fils-small-weight-size-by-mark-*). */
   /* type.money-fils-small-opacity: no single size (see --mds-type-money-fils-small-opacity-size-by-mark-*). */
+  --text-welcome-title: var(--mds-type-welcome-title-size);
+  --text-welcome-title--line-height: var(--mds-type-welcome-title-line);
+  --text-welcome-title--font-weight: var(--mds-type-welcome-title-weight);
 }

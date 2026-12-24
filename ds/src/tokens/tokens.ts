@@ -285,7 +285,13 @@ export const tokens = {
     },
     "money-fils-small-size": "68%",
     "money-fils-small-weight": "500",
-    "money-fils-small-opacity": "0.9"
+    "money-fils-small-opacity": "0.9",
+    "welcome-title": {
+      "font": "display",
+      "size": 32,
+      "line": 42,
+      "weight": 600
+    }
   },
   "space": [
     2,

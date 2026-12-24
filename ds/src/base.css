@@ -153,6 +153,16 @@ button,
   font-weight: var(--mds-type-title-section-weight);
 }
 
+/* conf97 ب2 (micro-final/2-start §11.1): رمز خط عنوان الترحيب
+   وحده — Rubik/display 32/42 بوزن 600، عبر متغيرات الرمز
+   الجديد welcome-title (الإضافة الوحيدة في tokens.json). */
+.mds-type-welcome-title {
+  font-family: var(--mds-type-welcome-title-font);
+  font-size: var(--mds-type-welcome-title-size);
+  line-height: var(--mds-type-welcome-title-line);
+  font-weight: var(--mds-type-welcome-title-weight);
+}
+
 /* خ6 (لوحة المؤشرات §3.8): رباعية عنوان البطاقة — الفئة كانت تُستعمل
    في InsightCard وStatement وChartCard وProjectSwitcher بلا تعريف لها
    في المكتبة، فالعناوين والمجاميع تظهر بحجم الجسم العادي 16 بلا وزن.

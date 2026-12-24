@@ -310,6 +310,15 @@ const ICONS = [
   { semantic: 'hand-arrow-down', phosphor: 'hand-arrow-down', weights: ['regular'], size: 24, flip: false },
   { semantic: 'hand-arrow-up', phosphor: 'hand-arrow-up', weights: ['regular'], size: 24, flip: false },
   { semantic: 'swap-funds', aliasOf: 'sort', size: 24 },
+  // --- conf97 ب2 (micro-final/2-start §11.1): أيقونات شاشات
+  //     الدخول الست — أسماء Phosphor من المواصفة عبر المولد
+  //     وحده (القرار 87)، بوزن regular و24 كما الأغلب.
+  { semantic: 'open-out', phosphor: 'arrow-square-out', weights: ['regular'], size: 24 },
+  { semantic: 'car', phosphor: 'car-profile', weights: ['regular'], size: 24 },
+  { semantic: 'id-card', phosphor: 'identification-card', weights: ['regular'], size: 24 },
+  { semantic: 'key', phosphor: 'key', weights: ['regular'], size: 24 },
+  { semantic: 'user-plus', phosphor: 'user-plus', weights: ['regular'], size: 24 },
+  { semantic: 'user-switch', phosphor: 'user-switch', weights: ['regular'], size: 24 },
 ];
 
 // Aliases resolve from their source: the flip rides the source's own

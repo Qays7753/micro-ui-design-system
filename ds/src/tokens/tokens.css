@@ -226,6 +226,10 @@
   --mds-type-money-fils-small-size: 68%;
   --mds-type-money-fils-small-weight: 500;
   --mds-type-money-fils-small-opacity: 0.9;
+  --mds-type-welcome-title-font: var(--mds-font-display);
+  --mds-type-welcome-title-size: 2rem;
+  --mds-type-welcome-title-line: 2.625rem;
+  --mds-type-welcome-title-weight: 600;
 
   /* Spacing scale (BRIEF 7) — the only allowed spacing values. */
   --mds-space-2: 2px;
