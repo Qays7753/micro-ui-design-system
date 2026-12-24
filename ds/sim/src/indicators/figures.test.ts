@@ -336,15 +336,32 @@ describe('لوحة المؤشرات §8 — الأعلى مبيعاً والأع
 });
 
 describe('لوحة المؤشرات §8.2 — ما لديك وما عليك وصافي القيمة ومصادره', () => {
-  it('الصناديق الثلاثة بأسمائها والمستحقات لك (البند 16: صف لكل صندوق مفعّل)', () => {
+  it('الصندوقان بأسمائهما والمستحقات لك (البند 16: صف لكل صندوق مفعّل — قرار المالك 24/12/2026: حُذفت المحفظة وح8/ح9 في الحساب)', () => {
     const h = holdings(input);
     expect(h.boxes.map((b) => [b.name, b.balance])).toEqual([
       ['درج الكاش', 271_250],
-      ['الحساب', 327_250],
-      ['المحفظة', -3_000],
+      ['الحساب', 324_250],
     ]);
     expect(h.receivables).toBe(82_500);
     expect(h.whatYouHave).toBe(678_000);
+  });
+
+  it('صندوق تحت الصفر يظهر رصيده السالب في «ما لديك» (قرار المالك: اختبارات تحت الصفر ببيانات اختبار فيها صندوق سالب)', () => {
+    // بيانات اختبار مركّبة: الكاش يدخل 10 ويخرج 30 — رصيده −20.000 د
+    // يظهر في الصناديق بالسالب ولا يُخفى ولا يُقلب موجباً.
+    const synthetic: FiguresInput = {
+      movements: [
+        { ...MOVEMENTS[0]!, id: 'سص1', op: 'sale', type: 'in', fund: 'cash', amount: 10_000, date: SIM_TODAY, party: null, note: '', saved: true },
+        { ...MOVEMENTS[0]!, id: 'سص2', op: 'expense', type: 'out', fund: 'cash', amount: 30_000, date: SIM_TODAY, party: null, note: '', saved: true },
+      ],
+      debts: [],
+      orders: [],
+      funds: FUNDS,
+      today: SIM_TODAY,
+    };
+    const h = holdings(synthetic);
+    const cash = h.boxes.find((b) => b.name === 'درج الكاش')!;
+    expect(cash.balance).toBe(-20_000);
   });
 
   it('ما عليك بتفصيل أنواعه ودفعات PRE مفصولة (P-30)', () => {

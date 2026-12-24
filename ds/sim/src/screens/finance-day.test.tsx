@@ -97,7 +97,7 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     // رصيد الحساب 327.250 + 145.750 = 473.000 — بلطة Tile
     const bankTile = [...document.querySelectorAll('.mds-tile')]
       .find((el) => el.textContent?.includes('الحساب'));
-    expect(bankTile?.textContent).toContain('473');
+    expect(bankTile?.textContent).toContain('470'); // 324.250 + 145.750 (قرار المالك: ح8/ح9 في الحساب)
   });
 
   test('ر2.2: تحويل 45 من درج الكاش إلى الحساب من زر «تحويل» في الدرج (81ب)', async () => {
@@ -116,7 +116,7 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     await act(async () => { await new Promise((r) => setTimeout(r, 500)); });
     const bankTile = [...document.querySelectorAll('.mds-tile')]
       .find((el) => el.textContent?.includes('الحساب'));
-    expect(bankTile?.textContent).toContain('372.25');
+    expect(bankTile?.textContent).toContain('369.25'); // 324.250 + 45 (قرار المالك: ح8/ح9 في الحساب)
   });
 
   test('الحفظ معطّل بلا مبلغ في نموذج التحويل P-66، والصندوقان نفسهما مرفوضان', async () => {

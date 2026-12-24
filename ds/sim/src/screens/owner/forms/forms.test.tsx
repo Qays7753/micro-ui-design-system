@@ -6,7 +6,7 @@
  * فحص المنسق 0.19.0: آخر صندوق مستخدم افتراضيًا، والمبلغ يُعبّى بكامل
  * المتبقي لاسم له خطوط، والحفظ في شريط إجراءات الورقة (§4.1-3).
  */
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { act } from 'react';
 import { App } from '../../../App';
@@ -78,6 +78,12 @@ function topSheetTitle(): string | null {
   return [...document.querySelectorAll('.mds-sheet-title')].pop()?.textContent ?? null;
 }
 
+/** جلسة نظيفة لكل اختبار: الحالة المحفوظة على الجهاز (وزرع بيانات
+ *  الاختبار في بعضها) لا تتسرب إلى غيره — الاستقلال أقوى للفحص. */
+beforeEach(() => {
+  window.localStorage.clear();
+});
+
 describe('نماذج العمليات (P-63/P-64/P-65/P-66) — السلك من الأزرار السريعة', () => {
   it('«تحصيل أو سداد» يفتح نموذج P-63 باسمه الكامل لا ورقة الحركة', async () => {
     await openByQuickAction('تحصيل'); // البلاطة: تحصيل (السطر الواحد R4-14)
@@ -117,15 +123,29 @@ describe('نماذج العمليات (P-63/P-64/P-65/P-66) — السلك من 
   });
 
   it('وضع المطابقة: ورقة المطابقة تفتح من زرها في شاشة اليوم وتعرض المسجّل وخياراته', async () => {
+    // قرار المالك 24/12/2026: حُذفت المحفظة (كانت الصندوق السالب في
+    //  البذرة) — بطاقة الموقف «تحت الصفر» تُحرَس ببيانات اختبار: تحويل
+    //  مزروع 300 د من الكاش يجعله سالباً والإجمالي كما هو (النمط القائم).
+    const base = (await import('../../../state/initial')).initialState();
+    const { DATA_VERSION } = await import('../../../state/storage');
+    window.localStorage.setItem(
+      `micro-sim:v${DATA_VERSION}`,
+      JSON.stringify({
+        version: DATA_VERSION,
+        state: {
+          movements: [...base.movements, { ...base.movements[0]!, id: 'اختبار-تحويل-سالب', op: 'transfer' as const, date: '2026-11-28', time: '08:00', type: 'transfer' as const, from: 'cash' as const, to: 'account' as const, amount: 300_000, party: null, note: 'اختبار', saved: true }],
+        },
+      }),
+    );
     await enterOwner();
     await press(screen.getByText('ابدأ المطابقة'));
     await act(async () => {
       await new Promise((r) => setTimeout(r, 350));
     });
     await waitFor(() => expect(document.querySelector('.mds-sheet-title')?.textContent).toBe('المطابقة'));
-    // «المسجَّل» سطر لكل صندوق فعّال (ثلاثة صناديق).
-    expect(screen.getAllByText('المسجَّل').length).toBe(3);
-    expect(screen.getAllByText('مطابق').length).toBe(3); // راديو لكل صندوق معروف
+    // «المسجَّل» سطر لكل صندوق فعّال (صندوقان — قرار المالك: لا محفظة).
+    expect(screen.getAllByText('المسجَّل').length).toBe(2);
+    expect(screen.getAllByText('مطابق').length).toBe(2); // راديو لكل صندوق معروف
   });
 });
 
@@ -219,7 +239,7 @@ describe('فحص المنسق 0.19.0 — النماذج الأربعة (الاف
     expect(selectedIn(pickers[0])).toContain('درج الكاش');
     expect(selectedIn(pickers[0])).toMatch(/271/);
     expect(selectedIn(pickers[1])).toContain('الحساب');
-    expect(selectedIn(pickers[1])).toMatch(/327/);
+    expect(selectedIn(pickers[1])).toMatch(/324/); // قرار المالك: ح8/ح9 في الحساب (324.250)
     expect(document.querySelector('.mds-sheet .mds-action-bar button')?.textContent).toBe('حفظ');
     // زر التبديل يقلب الصندوقين فورًا (زر المكتبة يعمل باللمس لا click).
     await press(screen.getByRole('button', { name: 'تبديل الصندوقين' }));

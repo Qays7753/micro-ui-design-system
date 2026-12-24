@@ -15,8 +15,15 @@ import type { SimState } from './types';
  *  أي لقطة قديمة تبدأ من بيانات التجربة الجديدة (السلوك الموثق تحت).
  *  v3 (القرار 75ج، 19/12/2026): ثلاثة صناديق §5.2.2 — درج الكاش والحساب
  *  والمحفظة (ح8/ح9 صارتا على المحفظة، فأرصدة اللقطات القديمة لا تصح) —
- *  بلا ترحيل كذلك: أي لقطة v2 تبدأ من البذرة الجديدة. */
-export const DATA_VERSION = 3;
+ *  بلا ترحيل كذلك: أي لقطة v2 تبدأ من البذرة الجديدة.
+ *  v4 (قرار المالك 24/12/2026): صندوقان فقط — حُذفت «المحفظة». أول
+ *  ترحيل حقيقي: حركات المحفظة في لقطة v3 القديمة تُقرأ حساباً عند
+ *  الفتح (المال في المحفظة كان في الحساب بمصطلحات الصندوقين) فلا
+ *  يضيع من بيانات المالك المحفوظة شيء — التحويل الذي صار من الحساب
+ *  إلى الحساب يبقى في السجل وأثره على الأرصدة صفر (الانتقال داخل
+ *  الصندوق الواحد)، وجلسة مطابقة قيد التقدم مسّت المحفظة تُلغى
+ *  (عابرة قابلة للإعادة لا بيانات مالك). */
+export const DATA_VERSION = 4;
 
 const PREFIX = 'micro-sim';
 
@@ -28,8 +35,30 @@ type Migration = (snapshot: unknown) => unknown;
 /**
  * The migration chain. Empty in part A (version 1 is the first shape);
  * part B appends steps when the data version moves.
+ *
+ * v3 → v4 (قرار المالك 24/12/2026 — حذف المحفظة): كل حركة على
+ * «المحفظة» تصير على «الحساب» — fund ومنه/إليه في التحويل. التحويل
+ * الذي صار من الحساب إلى نفسه يبقى كما هو في السجل (أثره صفر على
+ * الأرصدة والانتقال داخل الصندوق الواحد) فلا تضيع حركة. (جلسة
+ * المطابقة عابرة في ui لا تُحفظ أصلاً — saveState تسقطها — فلا
+ * شأن للترحيل بها.)
  */
-const MIGRATIONS: Record<number, Migration> = {};
+const MIGRATIONS: Record<number, Migration> = {
+  3: (snapshot) => {
+    const s = (snapshot ?? {}) as Record<string, unknown>;
+    const liftFund = (v: unknown): unknown => (v === 'wallet' ? 'account' : v);
+    if (Array.isArray(s.movements)) {
+      s.movements = s.movements.map((m) => {
+        const row = { ...(m as Record<string, unknown>) };
+        if ('fund' in row) row.fund = liftFund(row.fund);
+        if ('from' in row) row.from = liftFund(row.from);
+        if ('to' in row) row.to = liftFund(row.to);
+        return row;
+      });
+    }
+    return s;
+  },
+};
 
 interface Snapshot {
   version: number;

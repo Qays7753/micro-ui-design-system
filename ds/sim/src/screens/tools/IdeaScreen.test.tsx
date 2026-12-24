@@ -14,6 +14,7 @@ import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { App } from '../../App';
 import { SimProvider } from '../../state/store';
 import { resetToolMemory } from '../../tools/toolsMemory';
+import { DATA_VERSION } from '../../state/storage';
 
 afterEach(cleanup);
 beforeEach(() => {
@@ -177,7 +178,7 @@ describe('أدواتي-5 «راجع فكرتك»', () => {
     expect(toolEl.querySelector('svg[class*="done"]')).toBeNull();
     // لا شيء في تخزين الجهاز (بند 6: ذاكرة الجلسة وحدها) — المفاتيح
     // المحفوظة كلها للمحاكاة العامة، والشريحة لا تعرف الأداة أصلاً.
-    const snapshot = window.localStorage.getItem('micro-sim:v3');
+    const snapshot = window.localStorage.getItem(`micro-sim:v${DATA_VERSION}`);
     expect(snapshot).not.toContain('"tool-idea"');
     expect(snapshot).not.toContain('صناديق هدايا');
 

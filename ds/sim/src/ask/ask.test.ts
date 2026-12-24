@@ -82,15 +82,34 @@ describe('SA4 · س1: كم دخل هذا الأسبوع؟', () => {
 });
 
 describe('SA4 · س2: كم في الصناديق الآن؟', () => {
-  it('answers 595.500 with the three funds درج الكاش والحساب والمحفظة (75ج)', () => {
+  it('answers 595.500 with the two funds درج الكاش والحساب (قرار المالك 24/12/2026: حُذفت المحفظة وح8/ح9 في الحساب)', () => {
     const r = askOwner(S(), 'كم في الصناديق الآن؟');
     expect(r.status).toBe('answer');
     if (r.status !== 'answer') return;
-    expect(amountsOf(r.parts)).toEqual([595_500, 595_500, 271_250, 327_250, -3_000]);
+    expect(amountsOf(r.parts)).toEqual([595_500, 595_500, 271_250, 324_250]);
     const words = wordParts(r.parts).join(' ');
     expect(words).toContain('في الصناديق');
-    // المحفظة سالبة (§5.2.2) فالجواب يسمّيها — بيانات البذرة نفسها
-    expect(words).toContain('المحفظة رصيده سالب');
+    // صندوقان فقط فلا تسمية صندوق سالب في البذرة (كلاهما موجب) —
+    // والجملة السالبة تُحرَس بحالة اصطناعية أدناه.
+    expect(words).not.toContain('رصيده سالب');
+  });
+
+  it('صندوق سالب يُسمّي جوابه (قرار المالك: اختبارات تحت الصفر ببيانات اختبار فيها صندوق سالب)', () => {
+    // بيانات اختبار: الكاش داخل 10 وخارج 30 — رصيده −20.000 د سالب
+    // فجواب «كم في الصناديق؟» يسمّيه كما كانت المحفظة تفعل.
+    const synthetic = {
+      ...S(),
+      movements: [
+        ...S().movements.filter((m) => m.type !== 'in' && m.type !== 'out'),
+        { ...S().movements[0]!, id: 'اسأل-سالب-1', op: 'sale' as const, type: 'in' as const, fund: 'cash' as const, amount: 10_000, date: '2026-11-27', time: '09:00', party: null, note: '', saved: true },
+        { ...S().movements[0]!, id: 'اسأل-سالب-2', op: 'expense' as const, type: 'out' as const, fund: 'cash' as const, amount: 30_000, date: '2026-11-27', time: '10:00', party: null, note: '', saved: true },
+      ],
+    };
+    const r = askOwner(synthetic, 'كم في الصناديق الآن؟');
+    expect(r.status).toBe('answer');
+    if (r.status !== 'answer') return;
+    const words = wordParts(r.parts).join(' ');
+    expect(words).toContain('درج الكاش رصيده سالب');
   });
 });
 
@@ -263,7 +282,7 @@ describe('SA4 · every later answer computes from the NEW data', () => {
       input: { type: 'in', fund: 'cash', amount: 25_000, party: 'رنا العبادي', note: 'بيع' },
     });
     const s2 = askOwner(changed, 'كم في الصناديق الآن؟');
-    expect(amountsOf((s2 as { parts: AskPart[] }).parts)).toEqual([620_500, 620_500, 296_250, 327_250, -3_000]);
+    expect(amountsOf((s2 as { parts: AskPart[] }).parts)).toEqual([620_500, 620_500, 296_250, 324_250]);
     const s8 = askOwner(changed, 'مين أكثر عميل دفع هالشهر؟');
     expect(amountsOf((s8 as { parts: AskPart[] }).parts)).toEqual([655_000, 655_000, 655_000, 242_500, 180_750]);
     expect((s8 as { parts: AskPart[] }).parts.find((p) => p.kind === 'computed')).toMatchObject({

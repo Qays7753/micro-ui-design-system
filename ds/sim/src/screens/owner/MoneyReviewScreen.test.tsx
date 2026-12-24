@@ -138,6 +138,9 @@ describe('L15 — خروج بعد الخطوة 1 ثم رجوع: الخطوة 1 �
     // الخطوة 1: بطاقة الطلب المتأخر — «ما زال قائماً» (بطاقة الطلب نفسها؛
     // بطاقات الديون تحمل الزر بالاسم نفسه).
     const orderCard = screen.getByText(/فستان سهرة/).closest('.mds-review-card')!;
+    // البند 191 (7856fac06): سعر بطاقة الطلب بلا قيمة يبقى عادياً (§2.5)
+    // — لا direction له، وديون الخطوة الثانية بمعنى جهتها (فحصها أدناه).
+    expect(orderCard.querySelector('.mds-money--in, .mds-money--out')).toBeNull();
     const stillOpenBtn = [...orderCard.querySelectorAll('button')].find(
       (b) => b.textContent === 'ما زال قائماً',
     )!;
@@ -214,7 +217,7 @@ describe('L16 — لا سؤال عن مبيعات أو مصاريف تقديري
 });
 
 describe('الديون بعد 14 يوماً — تُسدَّد بعمليتها فوراً', () => {
-  it('«حُصِّل أو سُدِّد» بثلاثة صناديق يفتح ورقة اختيار الصندوق (P-14): الاسم والمبلغ غير قابل للتعديل و«تأكيد» يسجل على المختار', async () => {
+  it('«حُصِّل أو سُدِّد» بصندوقين (قرار المالك 24/12/2026) يفتح ورقة اختيار الصندوق (P-14): الاسم والمبلغ غير قابل للتعديل و«تأكيد» يسجل على المختار', async () => {
     seed(absence(20));
     const base = initialState();
     const beforeAccount = fundBalance(base.movements, 'account');
@@ -225,6 +228,14 @@ describe('الديون بعد 14 يوماً — تُسدَّد بعمليتها 
     );
     // سبعة ديون مفتوحة في البذرة — والعدد في اسم الخطوة نفسه (ق6).
     expect(screen.getByText('ديون مفتوحة (7)')).toBeTruthy();
+    // البند 191 (7856fac06): ألوان بطاقات المراجعة (§2.3/ف5) — ديون «لك»
+    // أخضر (in) و«عليك» بترولي (out): سلمى (د1 لك) و«مؤسسة الخطيب»
+    // (د3 عليك) من بذرة الديون نفسها.
+    const cards = [...document.querySelectorAll('.mds-review-card')];
+    const forYou = cards.find((c) => c.textContent?.includes('سلمى الحوراني'));
+    const against = cards.find((c) => c.textContent?.includes('مؤسسة الخطيب'));
+    expect(forYou?.querySelector('.mds-money--in')).toBeTruthy();
+    expect(against?.querySelector('.mds-money--out')).toBeTruthy();
     const settleButtons = screen.getAllByText('حُصِّل أو سُدِّد');
     const before = document.querySelectorAll('.mds-review-card').length;
     await press(settleButtons[0]!);
