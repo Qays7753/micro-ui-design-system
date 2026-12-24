@@ -281,15 +281,17 @@ function DriversDirectory() {
             امسح الكل
           </Button>
         ) : null}
-        <button
-          type="button"
-          className={`sim-fav-toggle${filters.favoritesOnly ? ' sim-fav-toggle--on' : ''}`}
-          aria-pressed={filters.favoritesOnly === true}
-          aria-label="المفضلون"
-          onClick={() => dispatch({ type: 'delivery/filters', patch: { favoritesOnly: !filters.favoritesOnly } })}
-        >
-          ♡ المفضلون
-        </button>
+        {/* 1ج (الجزء 3، بند 2): رقاقة «المفضلون» من المكتبة — رقاقة
+            تبديل واحدة (on/off بعلامة Check، القلب في نصها)؛ الصنف
+            الخام sim-fav-toggle حُذف. */}
+        <FilterChips
+          label="المفضلون"
+          leading={[{ value: 'favorites', label: '♡ المفضلون' }]}
+          value={filters.favoritesOnly ? ['favorites'] : []}
+          onChange={(values) =>
+            dispatch({ type: 'delivery/filters', patch: { favoritesOnly: values.includes('favorites') } })
+          }
+        />
       </div>
 
       {matched.length === 0 ? (

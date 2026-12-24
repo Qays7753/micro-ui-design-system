@@ -1047,7 +1047,7 @@ export function MotionLab() {
             <div className="sim-motion-lab__row-info">
               <b>ح26 «وصل هنا»</b>
               <span className="sim-motion-lab__meta">
-                فريكونت ثبات {ms(MOTION.landed.frequent.hold)} + تلاشٍ {ms(MOTION.landed.frequent.fade)} · رير {ms(MOTION.landed.rare.hold)} + {ms(MOTION.landed.rare.fade)} — بلون brand-selected-pressed (تعارض 12)
+                فريكونت ثبات {ms(MOTION.landed.frequent.hold)} + تلاشٍ {ms(MOTION.landed.frequent.fade)} · رير {ms(MOTION.landed.rare.hold)} + {ms(MOTION.landed.rare.fade)} — بلون brand-signal-tint (القرار 20، الأحدث)
               </span>
               <span className="sim-motion-lab__meta" data-lab-landed-end={landedEnd}>
                 {landedEnd} — تبدأ بعد onSaveShown ثم onClosed (ت11 الجديد)
@@ -1077,7 +1077,9 @@ export function MotionLab() {
             </div>
             <div className="sim-motion-lab__row-end">
               <div className="sim-motion-lab__landed-row" data-sim-landed={landedKind ?? 'none'}>
-                <span className={landedKind !== null ? 'mds-object-row mds-object-row--landed sim-motion-lab__fake-row' : 'mds-object-row sim-motion-lab__fake-row'}>
+                {/* ح26 بعد الحسم: الإضاءة من قواعد المكتبة (data-ds-landed)
+                    — صنف mds-object-row--landed وقواعد sim-landed حُذفت من هنا */}
+                <span className="mds-object-row sim-motion-lab__fake-row" data-ds-landed={landedKind ?? undefined}>
                   صف تجريبي يُضاء
                 </span>
               </div>

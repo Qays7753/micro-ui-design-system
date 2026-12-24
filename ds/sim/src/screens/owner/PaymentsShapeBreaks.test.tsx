@@ -92,8 +92,12 @@ describe('conf93 ج3 — شكل مواعيد الدفع (§3)', () => {
       (r) => (r.textContent ?? '').includes('إيجار المحل') && (r.textContent ?? '').includes('1/10/2026'),
     ) as HTMLElement;
     expect(row).toBeTruthy();
-    fireEvent.pointerDown(row!, { pointerId: 1, pointerType: 'touch' });
-    fireEvent.pointerUp(row!, { pointerId: 1, pointerType: 'touch' });
+    /* conf95 ب1 (2b3e3a03): مع trailing تفاعلي («دفعت») صار الضغط على
+       زر منطقة الصف الداخلي لا على الجذر — الجذر div بلا معالجات. */
+    const area = row!.querySelector('.mds-object-row-area') as HTMLElement;
+    const pressTarget = area ?? row!;
+    fireEvent.pointerDown(pressTarget, { pointerId: 1, pointerType: 'touch' });
+    fireEvent.pointerUp(pressTarget, { pointerId: 1, pointerType: 'touch' });
     await settle(300);
     expect(document.body.textContent).toContain('لن أدفعه هذه المرة');
     const edit = [...document.querySelectorAll('button')].find(

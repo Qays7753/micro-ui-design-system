@@ -53,7 +53,8 @@ describe('المجموعة 4 — يوم التوصيل على نموذج 3.3', (
     expect(screen.getByRole('button', { name: 'السيارة، الكل' })).toBeTruthy();
     // القرار 76: ثمانية مستقبِلين (الموقوف أحمد والجديد مهند خارج الدليل).
     expect(screen.getByText('8 سائقين يطابقون')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'المفضلون' })).toBeTruthy();
+    // 1ج (الجزء 3): «المفضلون» رقاقة مكتبة (FilterChips) — القلب في نصها
+    expect(screen.getByRole('button', { name: '♡ المفضلون' })).toBeTruthy();
     expect(screen.getByText('عمر الزعبي')).toBeTruthy();
     expect(screen.getByText('سائد الحوراني')).toBeTruthy();
     expect(screen.getByText('خالد الشوابكة')).toBeTruthy();
@@ -311,7 +312,7 @@ describe('S-توصيل — خلايا الفلاتر (الملحق ب: ب1/ب5/�
   test('«المفضلون» رقاقة تبديل في سطر النتيجة: تشغيلها يقصّ الدليل إلى المفضلين', async () => {
     await ownerDelivery();
     await press(screen.getByRole('button', { name: 'دليل السائقين' }));
-    const fav = screen.getByRole('button', { name: 'المفضلون' });
+    const fav = screen.getByRole('button', { name: '♡ المفضلون' });
     expect(fav.getAttribute('aria-pressed')).toBe('false');
     await press(fav);
     expect(fav.getAttribute('aria-pressed')).toBe('true');

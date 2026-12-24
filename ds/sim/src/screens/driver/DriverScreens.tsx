@@ -608,13 +608,14 @@ export function DriverLogScreen() {
                   ) : objection === 'kept' ? (
                     <span className="sim-rating-objection">أبقته الإدارة.</span>
                   ) : (
-                    <button
-                      type="button"
-                      className="sim-apply-link"
-                      onClick={() => dispatch({ type: 'ui/openSheet', id: `ratingObjection:${b.id}` })}
+                    /* 1ج (الجزء 3، بند 4): فعل نصي من المكتبة. */
+                    <Button
+                      variant="text"
+                      size="sm"
+                      onPress={() => dispatch({ type: 'ui/openSheet', id: `ratingObjection:${b.id}` })}
                     >
                       اعترض
-                    </button>
+                    </Button>
                   )}
                 </div>
               );

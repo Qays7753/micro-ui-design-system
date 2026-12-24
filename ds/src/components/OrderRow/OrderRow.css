@@ -345,3 +345,25 @@
 .mds-order-row--trailing .mds-order-row-text {
   flex-basis: 0;
 }
+
+/* خط 200% (§5 MICRO-POLISH-R2 — نقل الجزء 2ج3 من market.css في
+   المحاكاة، 24/12/2026): حين يضبط التطبيق سلم الخط على 200% بصفة
+   data-text-scale='200' على أي سلف (عقد المكتبة نفسه في FilterChips
+   بdata-text-scale) تصير الصورة المصغرة فوق النص (المحتوى عمودياً
+   ويمتد) والزر بعرض الصف — الغلاف المعزول للزر يفقد سقفه ال120
+   كحالة status-inline نفسها. القيم منقولة حرفياً من قاعدتي
+   المحاكاة (كانتا تحت [data-sim-font='200'] .sim-market-mine). */
+[data-text-scale='200'] .mds-order-row-content {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+[data-text-scale='200'] .mds-order-row-action-wrap {
+  max-inline-size: none;
+  inline-size: 100%;
+}
+
+[data-text-scale='200'] .mds-order-row-action {
+  inline-size: 100%;
+  max-inline-size: none;
+}
