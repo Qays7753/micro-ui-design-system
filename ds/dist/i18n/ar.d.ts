@@ -1672,6 +1672,50 @@ export declare const arBase: {
         readonly kind: "caption";
         readonly text: "عند 4 موردين";
     };
+    readonly 'lab.moneyTilesGrid': {
+        readonly kind: "help";
+        readonly text: "بطاقات المال 88 — «فلوسك» الأربع";
+    };
+    readonly 'lab.moneyTilesBalance': {
+        readonly kind: "help";
+        readonly text: "«رصيدك» — بلاطتان";
+    };
+    readonly 'lab.moneyTilesBelowZero': {
+        readonly kind: "help";
+        readonly text: "تحت الصفر — الشارة مكان الكلمة";
+    };
+    readonly 'lab.moneyTilesHidden': {
+        readonly kind: "help";
+        readonly text: "المبالغ مخفية — الدائرتان رماديتان بشكلهما";
+    };
+    readonly 'lab.moneyTilesUnknown': {
+        readonly kind: "help";
+        readonly text: "رصيد غير معروف — لا صفر";
+    };
+    readonly 'lab.moneyTilesZero': {
+        readonly kind: "help";
+        readonly text: "صفر معروف ولا أحد عليه لك";
+    };
+    readonly 'lab.moneyTilesLoading': {
+        readonly kind: "help";
+        readonly text: "تحميل — هيكل للمبلغ والاسم والأيقونة ظاهران";
+    };
+    readonly 'lab.moneyTilesBig': {
+        readonly kind: "help";
+        readonly text: "أرقام كبيرة — الشريط c";
+    };
+    readonly 'lab.moneyTilesNoOne': {
+        readonly kind: "caption";
+        readonly text: "لا أحد";
+    };
+    readonly 'lab.moneyTilesWriteBalance': {
+        readonly kind: "caption";
+        readonly text: "اكتب رصيدك";
+    };
+    readonly 'lab.moneyTilesUnsaved': {
+        readonly kind: "caption";
+        readonly text: "حركة لم تُحفظ";
+    };
     readonly 'lab.muted': {
         readonly kind: "badge";
         readonly text: "مكتوم";
@@ -4429,6 +4473,18 @@ export declare const ar: {
     'debt.settled': {
         readonly kind: "badge";
         readonly text: "سُدّد";
+    };
+    'balance.withYouNow': {
+        readonly kind: "badge";
+        readonly text: "معك الآن";
+    };
+    'balance.inFundsCounted': {
+        readonly kind: "caption";
+        readonly text: "في {counted} صناديق";
+    };
+    'debt.oneOverdue': {
+        readonly kind: "badge";
+        readonly text: "متأخر واحد";
     };
     'metric.weekIn': {
         readonly kind: "title";
@@ -8413,6 +8469,50 @@ export declare const ar: {
     'lab.tileAtSuppliers': {
         readonly kind: "caption";
         readonly text: "عند 4 موردين";
+    };
+    'lab.moneyTilesGrid': {
+        readonly kind: "help";
+        readonly text: "بطاقات المال 88 — «فلوسك» الأربع";
+    };
+    'lab.moneyTilesBalance': {
+        readonly kind: "help";
+        readonly text: "«رصيدك» — بلاطتان";
+    };
+    'lab.moneyTilesBelowZero': {
+        readonly kind: "help";
+        readonly text: "تحت الصفر — الشارة مكان الكلمة";
+    };
+    'lab.moneyTilesHidden': {
+        readonly kind: "help";
+        readonly text: "المبالغ مخفية — الدائرتان رماديتان بشكلهما";
+    };
+    'lab.moneyTilesUnknown': {
+        readonly kind: "help";
+        readonly text: "رصيد غير معروف — لا صفر";
+    };
+    'lab.moneyTilesZero': {
+        readonly kind: "help";
+        readonly text: "صفر معروف ولا أحد عليه لك";
+    };
+    'lab.moneyTilesLoading': {
+        readonly kind: "help";
+        readonly text: "تحميل — هيكل للمبلغ والاسم والأيقونة ظاهران";
+    };
+    'lab.moneyTilesBig': {
+        readonly kind: "help";
+        readonly text: "أرقام كبيرة — الشريط c";
+    };
+    'lab.moneyTilesNoOne': {
+        readonly kind: "caption";
+        readonly text: "لا أحد";
+    };
+    'lab.moneyTilesWriteBalance': {
+        readonly kind: "caption";
+        readonly text: "اكتب رصيدك";
+    };
+    'lab.moneyTilesUnsaved': {
+        readonly kind: "caption";
+        readonly text: "حركة لم تُحفظ";
     };
     'lab.muted': {
         readonly kind: "badge";

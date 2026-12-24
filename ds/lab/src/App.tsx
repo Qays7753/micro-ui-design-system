@@ -5645,6 +5645,231 @@ export function App() {
               />
             </div>
           </div>
+          {/* القرار 88 (بطاقات «فلوسك» و«رصيدك» — MICRO-MONEY-TILES-1.0،
+              اعتمده المالك 24/12 ضمن 0.20.0): حديقة البطاقات بحالات
+              القسم 5 كلها. المبلغ عقدة Money بمقاس inherit (الشريط يملك
+              الثلاثي §2) وفلس صغير §1، والدائرة من direction §6، وسطر
+              الكلمة محجوز دائماً §1. */}
+          <div className="lab-row lab-row--full" data-ds-check="money-tiles">
+            <span className="lab-label">{t('lab.moneyTilesGrid')}</span>
+            <div className="mds-tile-grid">
+              <Tile
+                align="center"
+                amountBand="a"
+                label={t('fund.cashDrawer')}
+                leading={<FundCashIcon />}
+                value={<Money size="inherit" fils="small" value="271.250" />}
+                trailing={t('lab.moneyTilesUnsaved')}
+                onPress={() => setToastText(t('fund.cashDrawer'))}
+              />
+              <Tile
+                align="center"
+                amountBand="a"
+                label={t('fund.bankAccount')}
+                leading={<FundBankIcon />}
+                value={<Money size="inherit" fils="small" value="327.250" />}
+                onPress={() => setToastText(t('fund.bankAccount'))}
+              />
+              <Tile
+                align="center"
+                amountBand="a"
+                direction="in"
+                label={getMoneyTexts().forYou}
+                value={<Money size="inherit" fils="small" value="82.500" direction="in" srDebt="forYou" />}
+                trailing={t('lab.tileAtCustomers')}
+                onPress={() => setToastText(getMoneyTexts().forYou)}
+              />
+              <Tile
+                align="center"
+                amountBand="a"
+                direction="out"
+                label={getMoneyTexts().againstYou}
+                value={<Money size="inherit" fils="small" value="1,472.000" direction="out" srDebt="againstYou" />}
+                trailing={t('lab.tileAtSuppliers')}
+                onPress={() => setToastText(getMoneyTexts().againstYou)}
+              />
+            </div>
+          </div>
+          {/* M02 «رصيدك» في «مشروعي الآن»: بلاطتان — «معك الآن» تفتح
+              «المالية» و«لك» بشارة «متأخر واحد» مكان الكلمة (§3). */}
+          <div className="lab-row lab-row--full" data-ds-check="money-tiles-balance">
+            <span className="lab-label">{t('lab.moneyTilesBalance')}</span>
+            <div className="mds-tile-grid">
+              <Tile
+                align="center"
+                amountBand="a"
+                label={t('balance.withYouNow')}
+                leading={<FundWalletIcon />}
+                value={<Money size="inherit" fils="small" value="595.500" />}
+                trailing={t('balance.inFundsCounted', { counted: 3 })}
+                onPress={() => setToastText(t('balance.withYouNow'))}
+              />
+              <Tile
+                align="center"
+                amountBand="a"
+                direction="in"
+                label={getMoneyTexts().forYou}
+                value={<Money size="inherit" fils="small" value="82.500" direction="in" srDebt="forYou" />}
+                status={<StatusBadge tone="waiting" label={t('debt.oneOverdue')} />}
+                onPress={() => setToastText(getMoneyTexts().forYou)}
+              />
+            </div>
+          </div>
+          {/* M03 تحت الصفر: الرقم أحمر بـ«−» والشارة مكان الكلمة (§5). */}
+          <div className="lab-row lab-row--full" data-ds-check="money-tiles-belowzero">
+            <span className="lab-label">{t('lab.moneyTilesBelowZero')}</span>
+            <div className="mds-tile-grid">
+              <Tile
+                align="center"
+                amountBand="a"
+                label={t('fund.bankAccount')}
+                leading={<FundBankIcon />}
+                value={<Money size="inherit" fils="small" value="-3.000" />}
+                status={<StatusBadge tone="problem" label={t('money.badgeBelowZero')} />}
+                onPress={() => setToastText(t('fund.bankAccount'))}
+              />
+              <Tile
+                align="center"
+                amountBand="a"
+                direction="out"
+                label={getMoneyTexts().againstYou}
+                value={<Money size="inherit" fils="small" value="1,472.000" direction="out" srDebt="againstYou" />}
+                trailing={t('lab.tileAtSuppliers')}
+                onPress={() => setToastText(getMoneyTexts().againstYou)}
+              />
+            </div>
+          </div>
+          {/* M04 المبالغ مخفية: «••••»، والدائرتان رماديتان بشكلهما،
+              وشارة «تحت الصفر» لا تُمرر أصلاً (§5 — مضيف الشارة يخطئ إن
+              مررها مع الإخفاء كما تفعل الشاشات بـ!hidden). */}
+          <div className="lab-row lab-row--full" data-ds-check="money-tiles-hidden">
+            <span className="lab-label">{t('lab.moneyTilesHidden')}</span>
+            <AmountVisibilityProvider hidden>
+              <div className="mds-tile-grid">
+                <Tile
+                  align="center"
+                  amountBand="a"
+                  direction="in"
+                  label={getMoneyTexts().forYou}
+                  value={<Money size="inherit" fils="small" value="82.500" direction="in" srDebt="forYou" />}
+                  trailing={t('lab.tileAtCustomers')}
+                  onPress={() => setToastText(getMoneyTexts().forYou)}
+                />
+                <Tile
+                  align="center"
+                  amountBand="a"
+                  direction="out"
+                  label={getMoneyTexts().againstYou}
+                  value={<Money size="inherit" fils="small" value="1,472.000" direction="out" srDebt="againstYou" />}
+                  trailing={t('lab.tileAtSuppliers')}
+                  onPress={() => setToastText(getMoneyTexts().againstYou)}
+                />
+              </div>
+            </AmountVisibilityProvider>
+          </div>
+          {/* M05 رصيد غير معروف: «غير معروف» 18 مكان المبلغ و«اكتب رصيدك»
+              تحته — لا صفر (§5). */}
+          <div className="lab-row lab-row--full" data-ds-check="money-tiles-unknown">
+            <span className="lab-label">{t('lab.moneyTilesUnknown')}</span>
+            <div className="mds-tile-grid">
+              <Tile
+                align="center"
+                amountBand="a"
+                label={t('fund.cashDrawer')}
+                leading={<FundCashIcon />}
+                value={<Money size="inherit" value={null} unknown />}
+                trailing={t('lab.moneyTilesWriteBalance')}
+                onPress={() => setToastText(t('fund.cashDrawer'))}
+              />
+              <Tile
+                align="center"
+                amountBand="a"
+                label={t('fund.bankAccount')}
+                leading={<FundBankIcon />}
+                value={<Money size="inherit" fils="small" value="327.250" />}
+                onPress={() => setToastText(t('fund.bankAccount'))}
+              />
+            </div>
+          </div>
+          {/* صفر معروف عادي، و«لا أحد عليه لك»: «0.000 د» بلا لون (§2.2/§5). */}
+          <div className="lab-row lab-row--full" data-ds-check="money-tiles-zero">
+            <span className="lab-label">{t('lab.moneyTilesZero')}</span>
+            <div className="mds-tile-grid">
+              <Tile
+                align="center"
+                amountBand="a"
+                label={t('fund.cashDrawer')}
+                leading={<FundCashIcon />}
+                value={<Money size="inherit" fils="small" value="0.000" />}
+                onPress={() => setToastText(t('fund.cashDrawer'))}
+              />
+              <Tile
+                align="center"
+                amountBand="a"
+                direction="in"
+                label={getMoneyTexts().forYou}
+                value={<Money size="inherit" fils="small" value="0.000" direction="in" srDebt="forYou" />}
+                trailing={t('lab.moneyTilesNoOne')}
+                onPress={() => setToastText(getMoneyTexts().forYou)}
+              />
+            </div>
+          </div>
+          {/* تحميل: هيكل للمبلغ وحده — الاسم والأيقونة ظاهران (§5). */}
+          <div className="lab-row lab-row--full" data-ds-check="money-tiles-loading">
+            <span className="lab-label">{t('lab.moneyTilesLoading')}</span>
+            <div className="mds-tile-grid">
+              <Tile
+                align="center"
+                amountBand="a"
+                label={t('fund.cashDrawer')}
+                leading={<FundCashIcon />}
+                value={<Money size="inherit" value={null} state="loading" />}
+                onPress={() => setToastText(t('fund.cashDrawer'))}
+              />
+            </div>
+          </div>
+          {/* M07 أرقام كبيرة: الشريط c — الأربعة بحجم واحد يحدده أطولها
+              («112,472.000 د» > 99,999)، والقبول «1,472.000 د» و«112,472.000
+              د» داخل البطاقة على 360 و320 (§2/§7). */}
+          <div className="lab-row lab-row--full" data-ds-check="money-tiles-big">
+            <span className="lab-label">{t('lab.moneyTilesBig')}</span>
+            <div className="mds-tile-grid">
+              <Tile
+                align="center"
+                amountBand="c"
+                label={t('fund.cashDrawer')}
+                leading={<FundCashIcon />}
+                value={<Money size="inherit" fils="small" value="12,472.000" />}
+                onPress={() => setToastText(t('fund.cashDrawer'))}
+              />
+              <Tile
+                align="center"
+                amountBand="c"
+                label={t('fund.bankAccount')}
+                leading={<FundBankIcon />}
+                value={<Money size="inherit" fils="small" value="98,327.250" />}
+                onPress={() => setToastText(t('fund.bankAccount'))}
+              />
+              <Tile
+                align="center"
+                amountBand="c"
+                direction="in"
+                label={getMoneyTexts().forYou}
+                value={<Money size="inherit" fils="small" value="11,472.000" direction="in" srDebt="forYou" />}
+                trailing={t('lab.tileAtCustomers')}
+                onPress={() => setToastText(getMoneyTexts().forYou)}
+              />
+              <Tile
+                align="center"
+                amountBand="c"
+                direction="out"
+                label={getMoneyTexts().againstYou}
+                value={<Money size="inherit" fils="small" value="112,472.000" direction="out" srDebt="againstYou" />}
+                trailing={t('lab.tileAtSuppliers')}
+                onPress={() => setToastText(getMoneyTexts().againstYou)}
+              />
+            </div>
+          </div>
         </section>
 {/* ---- MA5 (PLAN-MANAGE): تركيب مانج — §4.1–4.12 من مكوّنات المرحلة 0–4 ---- */}
         <section className="lab-section" id="manage-operations">

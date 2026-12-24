@@ -537,3 +537,42 @@ describe('Money unit option (البند 191 — §2.1 MICRO-MONEY-3.0)', () => {
     expect(container.querySelector('.mds-money-unit')).toBeNull();
   });
 });
+
+describe('Money — القرار 88 (بطاقات المال §6: fils="small" وsize="inherit")', () => {
+  it('fils="small" rides its own class on the fraction alone (§1: 68%، وزن 500، شفافية 90%)', () => {
+    const { container } = render(<Money value="271.250" fils="small" />);
+    expect(container.querySelector('.mds-money--fils-small')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'Money.css'), 'utf8');
+    const rule = css.match(/\.mds-money--fils-small \.mds-money-fraction \{[^}]*\}/s)?.[0] ?? '';
+    expect(rule).toContain('var(--mds-type-money-fils-small-size)');
+    expect(rule).toContain('var(--mds-type-money-fils-small-weight)');
+    expect(rule).toContain('var(--mds-type-money-fils-small-opacity)');
+    expect(rule).toContain('color: inherit');
+  });
+
+  it('the default keeps decision 85 §5 — the ordinary number\'s fils rest at text-secondary', () => {
+    const { container } = render(<Money value="271.250" />);
+    expect(container.querySelector('.mds-money--fils-small')).toBeNull();
+    expect(container.querySelector('.mds-money .mds-money-fraction')).not.toBeNull();
+  });
+
+  it('size="inherit" carries NO trio of its own — the host slot owns it (§6)', () => {
+    const { container } = render(<Money size="inherit" value="82.500" direction="in" />);
+    const money = container.querySelector('.mds-money')!;
+    expect(money.classList.contains('mds-money--inherit')).toBe(true);
+    // the colors still apply on top: in stays green
+    expect(money.classList.contains('mds-money--in')).toBe(true);
+    const css = readFileSync(join(__dirname, 'Money.css'), 'utf8');
+    const rule = css.match(/\.mds-money\.mds-money--inherit \{[^}]*\}/s)?.[0] ?? '';
+    expect(rule).toContain('font-size: inherit');
+    expect(rule).toContain('font-weight: inherit');
+  });
+
+  it('size="inherit" NEVER auto-shrinks — the tile BAND owns the fit (§2)', () => {
+    const { container } = render(<Money size="inherit" value="112,472.000" />);
+    expect(container.querySelector('.mds-money--shrunk')).toBeNull();
+    // the ladder sizes still shrink as before (§8-1 untouched)
+    const lg = render(<Money size="lg" value="112,472.000" />).container;
+    expect(lg.querySelector('.mds-money--shrunk')).not.toBeNull();
+  });
+});

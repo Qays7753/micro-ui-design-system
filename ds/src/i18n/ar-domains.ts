@@ -27,6 +27,12 @@ export const arDomains = {
   'debt.dueOn': { kind: 'help', text: 'يستحق {date}' },
   'debt.overdue': { kind: 'badge', text: 'متأخر' },
   'debt.settled': { kind: 'badge', text: 'سُدّد' },
+  // القرار 88 (بطاقات المال §3/M02 — كلمات المربعات معفية من دفعة
+  // الكلمات): «رصيدك» في «مشروعي الآن» بلاطتان — «معك الآن» تفتح
+  // «المالية» و«لك» تفتح «مين عليه لك»، والسطر تحت الرقم من البيانات.
+  'balance.withYouNow': { kind: 'badge', text: 'معك الآن' },
+  'balance.inFundsCounted': { kind: 'caption', text: 'في {counted} صناديق' },
+  'debt.oneOverdue': { kind: 'badge', text: 'متأخر واحد' },
   'metric.weekIn': { kind: 'title', text: 'الداخل هذا الأسبوع' },
   'payment.paid': { kind: 'badge', text: 'دُفع' },
   'payment.remaining': { kind: 'badge', text: 'بقي' },

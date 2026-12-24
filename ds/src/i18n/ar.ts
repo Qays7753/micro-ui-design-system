@@ -553,6 +553,22 @@ export const arBase = {
   'lab.chipsOneLine': { kind: 'title', text: 'سطر واحد ف20' },
   'lab.tileAtCustomers': { kind: 'caption', text: 'عند 3 عملاء' },
   'lab.tileAtSuppliers': { kind: 'caption', text: 'عند 4 موردين' },
+  // القرار 88 (بطاقات المال — MICRO-MONEY-TILES-1.0): حديقة البطاقات
+  // في صفحة Tile بحالات القسم 5 كلها. أسطر الوصف kind 'help' (سقف
+  // 8 كلمات — ليست عناوين أقسام)، وأسطر «عند …» من المفاتيح القائمة
+  // حتى دفعة الكلمات (القرار 88 §3.1: كلمة «زبون» تدخل مع دفعة
+  // 0.21.0 واحدة، وقائمة الممنوعات تحكم حتى حين).
+  'lab.moneyTilesGrid': { kind: 'help', text: 'بطاقات المال 88 — «فلوسك» الأربع' },
+  'lab.moneyTilesBalance': { kind: 'help', text: '«رصيدك» — بلاطتان' },
+  'lab.moneyTilesBelowZero': { kind: 'help', text: 'تحت الصفر — الشارة مكان الكلمة' },
+  'lab.moneyTilesHidden': { kind: 'help', text: 'المبالغ مخفية — الدائرتان رماديتان بشكلهما' },
+  'lab.moneyTilesUnknown': { kind: 'help', text: 'رصيد غير معروف — لا صفر' },
+  'lab.moneyTilesZero': { kind: 'help', text: 'صفر معروف ولا أحد عليه لك' },
+  'lab.moneyTilesLoading': { kind: 'help', text: 'تحميل — هيكل للمبلغ والاسم والأيقونة ظاهران' },
+  'lab.moneyTilesBig': { kind: 'help', text: 'أرقام كبيرة — الشريط c' },
+  'lab.moneyTilesNoOne': { kind: 'caption', text: 'لا أحد' },
+  'lab.moneyTilesWriteBalance': { kind: 'caption', text: 'اكتب رصيدك' },
+  'lab.moneyTilesUnsaved': { kind: 'caption', text: 'حركة لم تُحفظ' },
   'lab.muted': { kind: 'badge', text: 'مكتوم' },
   'lab.balance': { kind: 'badge', text: 'الرصيد' },
   'lab.fractionalQty': { kind: 'badge', text: 'كمية كسرية' },

@@ -102,7 +102,9 @@
     "allFiltersLabel",
     "allLabel",
     "allowZero",
+    "align",
     "amount",
+    "amountBand",
     "appearance",
     "applied",
     "appliedCount",
@@ -173,6 +175,7 @@
     "extraStatus",
     "favorite",
     "featured",
+    "fils",
     "firstFrom",
     "flip",
     "flow",
@@ -690,6 +693,9 @@
     "ask-panel-options": "AskPanel"
   },
   "_unified_props_notes": {
+    "align": "Tile's money-tile variant switch (القرار 88 — MICRO-MONEY-TILES-1.0 §6: 'center' is the tiles' own anatomy — name row on top, centered amount, the reserved word line)",
+    "amountBand": "Tile's amount size band (القرار 88 §2: ONE size for the whole row by its longest amount — a ≤9,999, b ≤99,999, c more; the ≤310px container swaps the compact sizes)",
+    "fils": "Money's small-fils option (القرار 88 §6: 68% of the amount's size, weight 500, opacity 0.9, one color with the amount — the money tiles and «هذا الأسبوع»'s card alone)",
     "text": "ActivityLog's event line field (BATCH2-SPECS §1.18: the actor + the action — an item data field like from/to/price)",
     "time": "ActivityLog's event time («10:42 ص» — an item data field)",
     "types": "LinkedObjects' allowed-kind segments for the link sheet (ADDENDUM §3.6-2: كما يمررها التطبيق)",
@@ -887,6 +893,13 @@
         "value": "350px",
         "reason": "The @media (max-width: 350px) CONDITION of the second shrink step — a VIEWPORT BREAKPOINT, not a design value: breakpoints are not on the token scale (tokens.json carries no breakpoints) and the container-query lesson (ListingCard ق5) does not apply to a viewport media query. The rule itself is scoped to .mds-tile .mds-money--lg.mds-money--shrunk ALONE — the 2×2 tile's own second step to amount-row 16 so «1,472.000 د» never leaves the «عليك» tile on narrow screens; money outside tiles never touches it.",
         "refs": "القرار 85 ف18 + §8-1 (MICRO-MONEY-3.0)؛ قياس المسبار tile-money-escapes (122px في منطقة قيمة 104px على عرض 320) في reports/money-longname-85؛ النمط: إعفاء ContextBar ‏240px بنفس السبب (شرط لا قيمة)"
+      }
+    ],
+    "ds/src/components/Tile/Tile.css": [
+      {
+        "value": "310px",
+        "reason": "The @container (max-width: 310px) CONDITION of the money-tile compact switch — a CONTAINER-WIDTH BREAKPOINT the spec names literally («حتى 310 (هاتف 320)», القرار 88 §2), not a design value: breakpoints are not on the token scale, and var() does not resolve inside @container conditions on the supported engines (the tile-grid-stack-max/13rem lesson, Tile.css's own note). The token size.money-tile-compact-max documents the literal for docs/TS. rem is WRONG here on purpose: the threshold keys on the GRID'S PHYSICAL width (it must NOT scale with the font), unlike the 13rem stack threshold that scales.",
+        "refs": "القرار 88 §1/§2 (MICRO-MONEY-TILES-1.0 — بطاقات المال، ضمن 0.20.0)؛ النمط: إعفاء Money ‏350px بنفس السبب (شرط لا قيمة)"
       }
     ]
   }

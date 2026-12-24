@@ -56,6 +56,18 @@ export declare const arDomains: {
         readonly kind: "badge";
         readonly text: "سُدّد";
     };
+    readonly 'balance.withYouNow': {
+        readonly kind: "badge";
+        readonly text: "معك الآن";
+    };
+    readonly 'balance.inFundsCounted': {
+        readonly kind: "caption";
+        readonly text: "في {counted} صناديق";
+    };
+    readonly 'debt.oneOverdue': {
+        readonly kind: "badge";
+        readonly text: "متأخر واحد";
+    };
     readonly 'metric.weekIn': {
         readonly kind: "title";
         readonly text: "الداخل هذا الأسبوع";
