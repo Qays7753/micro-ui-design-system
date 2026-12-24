@@ -6,7 +6,7 @@
  * r.still_open, r.settled) and the completion rules: `value` arrives
  * only after the choice's sheet (if any) completes.
  */
-import type { MoneyInput } from '../../lib/format-money';
+import type { MoneyDirection, MoneyInput } from '../../lib/format-money';
 
 export interface ReviewChoice {
   value: string;
@@ -23,8 +23,13 @@ export interface ReviewCardProps {
   caption?: string;
   /** The optional amount — rides Money at the header's end. 79(ز) (البند
    * 159): MoneyInput (the canonical money string or a number) — the hosts
-   * pass filsToMoneyString's output, never a manual /1000 division. */
-  amount?: { value: MoneyInput };
+   * pass filsToMoneyString's output, never a manual /1000 division.
+   * البند 191: `direction` is the meaning's color on the inner Money —
+   * «راجع فلوسك» debt cards read their remainder green (`in` for لك)
+   * and the payment schedules petrol (`out` for عليك) — §2.3; omitted
+   * keeps the ordinary number (the order cards' price stays plain,
+   * §2.5). The reader's word rides Money itself. */
+  amount?: { value: MoneyInput; direction?: 'none' | MoneyDirection };
   /** 2 or 3 choices, equal weight (ن-خ9). */
   choices: ReviewChoice[];
   /** `null` (the default) = the card stands open. */

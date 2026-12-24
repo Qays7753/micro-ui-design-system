@@ -152,4 +152,32 @@ describe('ReviewCard', () => {
     );
     expect(container.querySelector('.mds-money')?.textContent).toContain('7.000');
   });
+
+  it('البند 191: amount.direction reaches the inner Money — «لك» green and «عليك» petrol; omitted stays plain', () => {
+    const a = render(
+      <ReviewCard
+        label="مسودة · خارج"
+        amount={{ value: '275.750', direction: 'in' }}
+        choices={[{ value: 'a', label: 'أ' }]}
+      />,
+    );
+    expect(a.container.querySelector('.mds-money--in')).not.toBeNull();
+    const b = render(
+      <ReviewCard
+        label="مسودة · خارج"
+        amount={{ value: '275.750', direction: 'out' }}
+        choices={[{ value: 'a', label: 'أ' }]}
+      />,
+    );
+    expect(b.container.querySelector('.mds-money--out')).not.toBeNull();
+    const c = render(
+      <ReviewCard
+        label="مسودة · خارج"
+        amount={{ value: '275.750' }}
+        choices={[{ value: 'a', label: 'أ' }]}
+      />,
+    );
+    expect(c.container.querySelector('.mds-money--in')).toBeNull();
+    expect(c.container.querySelector('.mds-money--out')).toBeNull();
+  });
 });

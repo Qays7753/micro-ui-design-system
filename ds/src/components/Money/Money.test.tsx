@@ -503,3 +503,37 @@ describe('Money 79(ز)/ف2 — three decimals and grouping ALWAYS (MICRO-POLISH-
     expect(container.querySelector('.mds-money-value')?.textContent).toBe('−3.000');
   });
 });
+
+describe('Money unit option (البند 191 — §2.1 MICRO-MONEY-3.0)', () => {
+  afterEach(() => cleanup());
+
+  it('unit="none" drops the «د» span alone — the number and the reader keep their shape', () => {
+    const { container } = render(<Money value="275.750" unit="none" />);
+    expect(container.querySelector('.mds-money-integer')?.textContent).toBe('275');
+    expect(container.querySelector('.mds-money-fraction')?.textContent).toBe('.750');
+    expect(container.querySelector('.mds-money-unit')).toBeNull();
+    // the reader keeps the FULL words with the currency
+    expect(container.querySelector('.mds-visually-hidden')?.textContent).toContain('دينار');
+  });
+
+  it('the default still renders the unit («275.750 د»)', () => {
+    const { container } = render(<Money value="275.750" />);
+    expect(container.querySelector('.mds-money-unit')?.textContent).toBe('د');
+  });
+
+  it('unit="none" drops the unit in the hidden state too — «••••» alone (the day-header form)', () => {
+    const { container } = render(
+      <AmountVisibilityProvider hidden>
+        <Money value="275.750" unit="none" />
+      </AmountVisibilityProvider>,
+    );
+    expect(container.querySelector('.mds-money-visual')?.textContent).toBe('••••');
+    expect(container.querySelector('.mds-money-unit')).toBeNull();
+  });
+
+  it('unit="none" with a direction keeps the meaning\'s color — the header totals may be colored', () => {
+    const { container } = render(<Money value="275.750" direction="in" unit="none" />);
+    expect(container.querySelector('.mds-money--in')).not.toBeNull();
+    expect(container.querySelector('.mds-money-unit')).toBeNull();
+  });
+});
