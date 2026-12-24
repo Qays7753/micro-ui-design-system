@@ -25,6 +25,7 @@ import {
   FundPicker,
   IconButton,
   Money,
+  MovementRow,
   ObjectRow,
   ObjectSheet,
   PaymentProgress,
@@ -145,6 +146,10 @@ export function OrderPage({ order, onDismiss }: { order: Order; onDismiss: () =>
   const refundDue = state.debts.find(
     (d) => d.linkedOrderId === order.id && d.kind === 'customerRefund' && !d.settled,
   );
+  /* القرار 85 §2.5: «الزبون دفع أكثر» — المدفوع فوق
+   *  السعر النهائي ولا خط ردّ مفتوحًا: «له عندك
+   *  {المبلغ}» بترولي، بلا دائرة (ليس دينًا مسجّلًا). */
+  const overpaid = Math.max(0, paid - price);
   // ج1-7: التاريخ المحفوظ (أول حركة للطلب) أو «—» — لا يُختلق
   // تاريخ اليوم لطلب بلا حركات.
   const registeredOn = movements.length > 0 ? movements[0]!.date : null;
@@ -209,17 +214,49 @@ export function OrderPage({ order, onDismiss }: { order: Order; onDismiss: () =>
               {price > 0 ? (
                 <PaymentProgress value={moneyText(paid)} total={moneyText(price)} />
               ) : null}
+              {/* القرار 85 §2.5: المدفوع أخضر والباقي على
+               *  الزبون أخضر — الصفان الجديدان تحت الشريط،
+               *  والمعنى عبر direction وحده. */}
+              {price > 0 && paid > 0 ? (
+                <ObjectRow
+                  label="المدفوع"
+                  value={<Money value={fmt(paid)} direction="in" />}
+                  leading={false}
+                />
+              ) : null}
+              {price > 0 && price - paid > 0 ? (
+                <ObjectRow
+                  label="الباقي على الزبون"
+                  value={<Money value={fmt(price - paid)} direction="in" />}
+                  leading={false}
+                />
+              ) : null}
               {order.cost != null && price > 0 ? (
                 <ObjectRow
-                  label="الربح المتوقع"
-                  value={<Money value={fmt(price - order.cost)} flow="in" />}
+                  label={price - order.cost < 0 ? 'تخسر' : 'الربح المتوقع'}
+                  /* §2.5: الربح المتوقع أخضر، ومع الخسارة
+                   *  أحمر بلا «−» (loss) وكلمة «تخسر». */
+                  value={
+                    <Money
+                      value={fmt(Math.abs(price - order.cost))}
+                      direction={price - order.cost < 0 ? 'loss' : 'in'}
+                    />
+                  }
                   leading={false}
                 />
               ) : null}
               {refundDue ? (
                 <ObjectRow
                   label="مستحق للعميل"
-                  value={<Money value={fmt(refundDue.remaining)} flow="out" />}
+                  /* §2.5: مستحق للزبون ورُدّ للزبون بترولي. */
+                  value={<Money value={fmt(refundDue.remaining)} direction="out" />}
+                  leading={false}
+                />
+              ) : null}
+              {overpaid > 0 && !refundDue ? (
+                <ObjectRow
+                  label="له عندك"
+                  value={<Money value={fmt(overpaid)} direction="out" />}
                   leading={false}
                 />
               ) : null}
@@ -277,15 +314,26 @@ export function OrderPage({ order, onDismiss }: { order: Order; onDismiss: () =>
         {movements.length ? (
           <Section label="السجل المالي" caption={movements.length}>
             <Surface>
-              {movements.map((m) => (
-                <ObjectRow
-                  key={m.id}
-                  label={`${MOVEMENT_OP_WORDS[m.op] ?? m.op} · ${dateDisplay(m.date) ?? '—'}`}
-                  value={<Money value={fmt(m.amount)} flow={m.type === 'in' ? 'in' : 'out'} />}
-                  caption={m.fund ? FUNDS.find((f) => f.id === m.fund)?.name : undefined}
-                  leading={false}
-                />
-              ))}
+              {/* القرار 85 §2.5: السجل المالي مثل الحركات —
+               *  MovementRow بالدائرة واللون من direction
+               *  وحده (كانت صفوفًا نصية بلا دائرة). التاريخ
+               *  وحده تحت المبلغ (time)، والصندوق في
+               *  السطر الثاني مع نوع العملية. */}
+              {movements.map((m) => {
+                const opWord = MOVEMENT_OP_WORDS[m.op] ?? m.op;
+                const fundName = m.fund ? FUNDS.find((f) => f.id === m.fund)?.name : undefined;
+                return (
+                  <MovementRow
+                    key={m.id}
+                    label={m.party ?? opWord}
+                    caption={fundName ? `${opWord} · ${fundName}` : opWord}
+                    value={moneyText(m.amount)}
+                    direction={m.type === 'in' ? 'in' : 'out'}
+                    time={dateDisplay(m.date) ?? undefined}
+                    onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
+                  />
+                );
+              })}
             </Surface>
           </Section>
         ) : null}
