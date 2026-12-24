@@ -126,9 +126,9 @@ uv run python tools/host-check.py --proof  # عيّنة الإثبات (قاعد
 
 <!-- GENERATED-BEGIN -->
 
-آخر تشغيل: 2026-12-23 20:14 — chromium 360×740 بلمس وخط 100%؛ الطريقة: الحالة نفسها مرتين (CSS الحزمة وحدها، ثم معها كل CSS المحاكاة محقوناً مع صفات قنوات الحركة).
+آخر تشغيل: 2026-12-24 21:21 — chromium 360×740 بلمس وخط 100%؛ الطريقة: الحالة نفسها مرتين (CSS الحزمة وحدها، ثم معها كل CSS المحاكاة محقوناً مع صفات قنوات الحركة).
 
-**مطابق 98 من 122، مختلف 3، غير مستعمل في المحاكاة 21.**
+**مطابق 96 من 122، مختلف 3، غير مستعمل في المحاكاة 23.**
 
 ### جدول المكوّنات (صف لكل مكوّن مصدَّر)
 | المكوّن | الشكل | الحركة | الضغط | الحكم | السبب |
@@ -166,7 +166,7 @@ uv run python tools/host-check.py --proof  # عيّنة الإثبات (قاعد
 | ContextBar | مطابق | ساكن | مطابق | مطابق | بلا فرق محسوب بين الحزمة وحدها ومعها CSS المحاكاة. |
 | DataTable | مطابق | ساكن | مطابق | مطابق | بلا فرق محسوب بين الحزمة وحدها ومعها CSS المحاكاة. |
 | DateLine | مطابق | ساكن | مطابق | مطابق | بلا فرق محسوب بين الحزمة وحدها ومعها CSS المحاكاة. |
-| DatePicker | مطابق | ساكن | مطابق | مطابق | بلا فرق محسوب بين الحزمة وحدها ومعها CSS المحاكاة. DatePicker: ضغط مطابق |
+| DatePicker | — | — | — | غير مستعمل في المحاكاة | لا تستهلكه المحاكاة — ظهوره وتفاعله مفحوصان في التطبيق الفارغ. |
 | DateQuickChips | مطابق | ساكن | مطابق | مطابق | بلا فرق محسوب بين الحزمة وحدها ومعها CSS المحاكاة. |
 | DayTimeline | — | — | — | غير مستعمل في المحاكاة | لا تستهلكه المحاكاة — ظهوره وتفاعله مفحوصان في التطبيق الفارغ. |
 | DebtCard | مطابق | ساكن | مطابق | مطابق | بلا فرق محسوب بين الحزمة وحدها ومعها CSS المحاكاة. |
@@ -192,7 +192,7 @@ uv run python tools/host-check.py --proof  # عيّنة الإثبات (قاعد
 | InsightCard | مطابق | ساكن | مطابق | مطابق | بلا فرق محسوب بين الحزمة وحدها ومعها CSS المحاكاة. |
 | KeyValueList | مطابق | ساكن | مطابق | مطابق | بلا فرق محسوب بين الحزمة وحدها ومعها CSS المحاكاة. |
 | LedgerRow | — | — | — | غير مستعمل في المحاكاة | لا تستهلكه المحاكاة — ظهوره وتفاعله مفحوصان في التطبيق الفارغ. |
-| LineItemRow | مطابق | ساكن | مطابق | مطابق | بلا فرق محسوب بين الحزمة وحدها ومعها CSS المحاكاة. |
+| LineItemRow | — | — | — | غير مستعمل في المحاكاة | لا تستهلكه المحاكاة — ظهوره وتفاعله مفحوصان في التطبيق الفارغ. |
 | LinkedObjects | — | — | — | غير مستعمل في المحاكاة | لا تستهلكه المحاكاة — ظهوره وتفاعله مفحوصان في التطبيق الفارغ. |
 | ListingCard | مطابق | ساكن | مطابق | مطابق | بلا فرق محسوب بين الحزمة وحدها ومعها CSS المحاكاة. |
 | ListingStatusBadge | مطابق | ساكن | مطابق | مطابق | بلا فرق محسوب بين الحزمة وحدها ومعها CSS المحاكاة. |
@@ -208,7 +208,7 @@ uv run python tools/host-check.py --proof  # عيّنة الإثبات (قاعد
 | NotificationCenter | مطابق | مطابق | مطابق | مطابق | بلا فرق محسوب بين الحزمة وحدها ومعها CSS المحاكاة. NotificationCenter: حركة مقيسة مطابق |
 | NotificationsButton | مطابق | ساكن | مطابق | مطابق | بلا فرق محسوب بين الحزمة وحدها ومعها CSS المحاكاة. NotificationsButton: ضغط مطابق |
 | ObjectCard | — | — | — | غير مستعمل في المحاكاة | لا تستهلكه المحاكاة — ظهوره وتفاعله مفحوصان في التطبيق الفارغ. |
-| ObjectRow | مختلف | مطابق | مطابق | مختلف | قاعدة حاوية — pricing.css:135 .sim-pricing__danger-row .mds-object-row-title (نغمة danger لصف الكائن — خيار مكتبة (للأول).)؛ قاعدة حاوية — sim.css:1376 .sim-account-signout .mds-object-row-title (نغمة danger لصف الكائن — خيار مكتبة (للأول).)؛ قاعدة حاوية — sim.css:1665 .sim-account-driver-apply .mds-object-row-label (لون الحبر للتسمية — خيار مكتبة (للأول).) |
+| ObjectRow | مختلف | مطابق | مطابق | مختلف | قاعدة حاوية — pricing.css:135 .sim-pricing__danger-row .mds-object-row-title (نغمة danger لصف الكائن — خيار مكتبة (للأول).)؛ قاعدة حاوية — sim.css:1395 .sim-account-signout .mds-object-row-title (نغمة danger لصف الكائن — خيار مكتبة (للأول).)؛ قاعدة حاوية — sim.css:1684 .sim-account-driver-apply .mds-object-row-label (لون الحبر للتسمية — خيار مكتبة (للأول).) |
 | ObjectSheet | مطابق | مطابق | مطابق | مطابق | بلا فرق محسوب بين الحزمة وحدها ومعها CSS المحاكاة. ObjectSheet: حركة مقيسة مطابق |
 | OrderCard | مطابق | ساكن | مطابق | مطابق | بلا فرق محسوب بين الحزمة وحدها ومعها CSS المحاكاة. |
 | OrderRow | مطابق | ساكن | مطابق | مطابق | بلا فرق محسوب بين الحزمة وحدها ومعها CSS المحاكاة. |
@@ -256,6 +256,32 @@ uv run python tools/host-check.py --proof  # عيّنة الإثبات (قاعد
 | WeekStrip | — | — | — | غير مستعمل في المحاكاة | لا تستهلكه المحاكاة — ظهوره وتفاعله مفحوصان في التطبيق الفارغ. |
 | Well | مطابق | ساكن | مطابق | مطابق | بلا فرق محسوب بين الحزمة وحدها ومعها CSS المحاكاة. |
 
+### قائمة المكوّنات غير المستعملة في المحاكاة (23) — تصنيف نهائي بأمر المنسق 25/12/2026
+
+لكل واحد: يستعمله مكوّن آخر، أو يأتي مع عمل جارٍ، أو لا حاجة ظاهرة له. **لا يُحذف شيء — القرار للمالك.** (الفحص عند a4cdd0f02 — لا أحد منها مستعمل داخلياً بمكوّن آخر في المكتبة نفسها؛ وكلها تُفحص ظاهرةً وتفاعلاً في التطبيق الفارغ حتى لو لم ترها المحاكاة.)
+
+**يأتي مع عمل جارٍ (10):**
+
+| المكوّن | لمن |
+|---|---|
+| AskContextChip وAskDraftCard وAskReplies | الخامس — عائلة «اسأل» (خيار caption بالقرار 84 وعيناتها) — عيّنة مختبر حتى تصل شاشاتها. |
+| VoiceInput | الخامس — بُني مع مربع الكتابة بخيارات 0.20.0 مطفأة افتراضياً بقرار المالك — يفتح لاحقاً. |
+| LinkedObjects | الأول — مكوّنات المال (§3 دائرة «مرتبط بـ») — عيّنة مختبر حتى تصل شاشة تستهلكها. |
+| ChartCard وChartCompare وChartLine | الأول — الشاشات تستعمل ChartBars وحدها حتى الآن — مع عمل الرسوم واللوحات. |
+| DebtSummary | الأول/الثالث — تصميم بلاطات «فلوسك» و«رصيدك» الجديد مقرر بعد 0.20.0 بقرار المالك. |
+
+**لا حاجة ظاهرة له الآن (13):**
+
+| المكوّن | ما حل محله |
+|---|---|
+| AmountVisibilityToggle | صف «إخفاء المبالغ» في الإعدادات يستعمل Toggle ويقرأ الحالة نفسها (75ح/ر2.4) — المختبر وحده يستعمل هذا. |
+| WeekStrip | شبكة الشهر MonthGrid بالقرار 81أ حلّت محل تركيب K3.3 القديم — بقايا ذكر في الخريطة والاختبارات فقط. |
+| LineItemRow | بنود نماذج الطلب صارت صفوف ObjectRow بعقد conf94 ب3 — البيانات (types.ts) وحدها تحمل اسمها. |
+| ProjectSwitcher | مربع الحساب حُذف منه بالكلية (a13) ولا تستهلكه لوحة الحساب في المحاكاة. |
+| DatePicker وDurationPicker وSlotPicker وLedgerRow وObjectCard وPermissionNotice وSlideToConfirm وLockedDetails وDayTimeline وDriverApprovalStatus | لا شاشة محاكاة تستهلكها (عيّنات مختبر) — DayTimeline وSlotPicker من قرار 48، وLockedDetails بقيت له قاعدة CSS ميتة في sim.css:654 من جولة قديمة، وLedgerRow بُني لصفوف الدفتر ولم تصل شاشة دفتر تستعمله. |
+
+**لا تستعمله شاشة محاكاة لكن المكوّن نفسه يعمل داخلياً:** لا شيء — الفحص لم يجد استعمالاً داخلياً واحداً بين المكوّنات للمكوّنات الثلاثة والعشرين.
+
 ### قواعد الحاوية في CSS المحاكاة (لا يظهرها الحقن) وأحكامها
 | القاعدة | الحكم | المكوّن | السبب |
 |---|---|---|---|
@@ -281,27 +307,27 @@ uv run python tools/host-check.py --proof  # عيّنة الإثبات (قاعد
 | pricing.css:135 .sim-pricing__danger-row .mds-object-row-title | تغيير لشكل المكوّن | ObjectRow | نغمة danger لصف الكائن — خيار مكتبة (للأول). |
 | sim.css:128 .sim-review-step .mds-review-card + .mds-review-card | تركيب شاشة | ReviewCard | إيقاع خطوات المراجعة. |
 | sim.css:501 .sim-app--shell[data-sim-dev-bar] .mds-context-bar | أداة محاكاة | ContextBar | إزاحة شريط التطوير (أداة المحاكاة). |
-| sim.css:1376 .sim-account-signout .mds-object-row-title | تغيير لشكل المكوّن | ObjectRow | نغمة danger لصف الكائن — خيار مكتبة (للأول). |
-| sim.css:1435 .sim-screen[data-ordcal-view='calendar'] > .mds-context-bar | تركيب شاشة | ContextBar | تثبيت شريط السياق في تقويم الطلبات. |
-| sim.css:1472 .sim-ordcal-cal > .mds-month-grid | تركيب شاشة | MonthGrid | حاوية التقويم (المسافة والسحب). |
-| sim.css:1476 .sim-ordcal-cal .mds-month-grid | تركيب شاشة | MonthGrid | حاوية التقويم (المسافة والسحب). |
-| sim.css:1665 .sim-account-driver-apply .mds-object-row-label | تغيير لشكل المكوّن | ObjectRow | لون الحبر للتسمية — خيار مكتبة (للأول). |
-| sim.css:2060 .sim-needs-row > .mds-object-row | تركيب شاشة | ObjectRow | صفّان يتقاسمان السطر. |
-| sim.css:2095 .sim-screen[data-sim-screen-body='delivery'] > .sim-screen__body > .md | تركيب شاشة | QuickActions | إيقاع شاشة التوصيل (بي1). |
-| sim.css:2101 .sim-screen[data-sim-screen-body='delivery'] > .sim-screen__body > .md | تركيب شاشة | Section | إيقاع شاشة التوصيل (بي1). |
-| sim.css:2167 .sim-delivery-selection .mds-inline-banner | تركيب شاشة | InlineBanner | التفاف صف التحذير. |
-| sim.css:2560 .sim-recon-questions > .mds-surface + .mds-surface | تركيب شاشة | Surface | إيقاع مجموعات المطابقة. |
-| sim.css:2643 .sim-product-component .mds-text-field | تركيب شاشة | TextField | تركيب صف المنتج (قيم 120/22 خام موثقة). |
-| sim.css:2647 .sim-product-component .mds-amount-field | تركيب شاشة | AmountField | تركيب صف المنتج (قيم 120/22 خام موثقة). |
-| sim.css:2650 .sim-product-component .mds-icon-button | تركيب شاشة | IconButton | تركيب صف المنتج (قيم 120/22 خام موثقة). |
-| sim.css:2658 .sim-product-component .mds-amount-field | تركيب شاشة | AmountField | تركيب صف المنتج (قيم 120/22 خام موثقة). |
-| sim.css:2661 .sim-product-component .mds-icon-button | تركيب شاشة | IconButton | تركيب صف المنتج (قيم 120/22 خام موثقة). |
+| sim.css:777 .sim-mov-head .mds-money-unit | تركيب شاشة | Money | قيم تركيب فقط (مسافة/عرض) — تركيب شاشة. |
+| sim.css:1395 .sim-account-signout .mds-object-row-title | تغيير لشكل المكوّن | ObjectRow | نغمة danger لصف الكائن — خيار مكتبة (للأول). |
+| sim.css:1454 .sim-screen[data-ordcal-view='calendar'] > .mds-context-bar | تركيب شاشة | ContextBar | تثبيت شريط السياق في تقويم الطلبات. |
+| sim.css:1491 .sim-ordcal-cal > .mds-month-grid | تركيب شاشة | MonthGrid | حاوية التقويم (المسافة والسحب). |
+| sim.css:1495 .sim-ordcal-cal .mds-month-grid | تركيب شاشة | MonthGrid | حاوية التقويم (المسافة والسحب). |
+| sim.css:1684 .sim-account-driver-apply .mds-object-row-label | تغيير لشكل المكوّن | ObjectRow | لون الحبر للتسمية — خيار مكتبة (للأول). |
+| sim.css:2076 .sim-screen[data-sim-screen-body='delivery'] > .sim-screen__body > .md | تركيب شاشة | QuickActions | إيقاع شاشة التوصيل (بي1). |
+| sim.css:2082 .sim-screen[data-sim-screen-body='delivery'] > .sim-screen__body > .md | تركيب شاشة | Section | إيقاع شاشة التوصيل (بي1). |
+| sim.css:2148 .sim-delivery-selection .mds-inline-banner | تركيب شاشة | InlineBanner | التفاف صف التحذير. |
+| sim.css:2541 .sim-recon-questions > .mds-surface + .mds-surface | تركيب شاشة | Surface | إيقاع مجموعات المطابقة. |
+| sim.css:2612 .sim-product-component .mds-text-field | تركيب شاشة | TextField | تركيب صف المنتج (قيم 120/22 خام موثقة). |
+| sim.css:2616 .sim-product-component .mds-amount-field | تركيب شاشة | AmountField | تركيب صف المنتج (قيم 120/22 خام موثقة). |
+| sim.css:2619 .sim-product-component .mds-icon-button | تركيب شاشة | IconButton | تركيب صف المنتج (قيم 120/22 خام موثقة). |
+| sim.css:2627 .sim-product-component .mds-amount-field | تركيب شاشة | AmountField | تركيب صف المنتج (قيم 120/22 خام موثقة). |
+| sim.css:2630 .sim-product-component .mds-icon-button | تركيب شاشة | IconButton | تركيب صف المنتج (قيم 120/22 خام موثقة). |
 
 ### تثبت المحاكاة الحية
 | الوصفة | الدخول | الخروج |
 |---|---|---|
-| الدرج السريع في «اليوم» ← «بيع»: ورقة نموذج البيع | متحرك 364ms | متحرك 268ms |
-| القائمة ← إعدادات التطبيق ← سطر «الإشعارات»: توست | متحرك 217ms | — |
+| الدرج السريع في «اليوم» ← «بيع»: ورقة نموذج البيع | متحرك 364ms | متحرك 266ms |
+| القائمة ← إعدادات التطبيق ← سطر «الإشعارات»: توست | متحرك 200ms | — |
 
 أخطاء الكونسول في التطبيق الفارغ والمحاكاة: 0 (و0 في المحاكاة). بيئة الحركة المسحوبة من المحاكاة الحية: 123 متغير --ds-motion- وصفاتها {'data-ds-motion-tier': 'full', 'data-ds-motion-reduced': 'false', 'data-ds-motion-paused': 'false', 'data-ds-motion-profile': 'standard', 'data-ds-motion-scale': '1'}.
 <!-- GENERATED-END -->
