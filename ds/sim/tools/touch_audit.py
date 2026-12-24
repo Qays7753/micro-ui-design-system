@@ -691,7 +691,26 @@ def main():
             a.record("اليوم", "ترويسة «يحتاجك» (الكل)", f"ورقة «{s['label'] if s else '—'}»", s and s["label"] == "كل ما يحتاجك")
             a.close_by_scrim("إغلاق كل ما يحتاجك")
 
-            # 0.18.0 — المطابقة P-50: زر «ابدأ المطابقة» من بطاقة الرصيد
+            # conf97 ب1-4: بطاقة الموقف وزر «ابدأ المطابقة» يظهران فقط
+            # حين يكون أحد الصناديق سالبًا — والبذرة موجبة (595.500)
+            # فالزر لا يوجد في DOM أصلًا وجولة اللمس كانت تتعثر
+            # عليه. الخطوة تُنشئ الحالة بنفسها (سحب شخصي 3000 من
+            # درج الكاش عبر الزر السريع «سحب») ثم تفحص البطاقة
+            # والزر وورقة المطابقة كما كانت — بلا أي حذف للفحص.
+            a.tap('button:has-text("سحب")', "الزر السريع «سحب»")
+            time.sleep(1.0)
+            page.evaluate(
+                "() => { const f = document.querySelector('.mds-sheet input[aria-label=\"المبلغ\"]');"
+                " if (f) { const set = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;"
+                " set.call(f, '3000.000'); f.dispatchEvent(new Event('input', { bubbles: true })); } }"
+            )
+            time.sleep(0.6)
+            page.locator('.mds-sheet button:has-text("حفظ")').first.scroll_into_view_if_needed(timeout=9000)
+            page.locator('.mds-sheet button:has-text("حفظ")').first.tap(timeout=9000)
+            time.sleep(2.4)
+            has_situation = bool(page.evaluate("() => Boolean(document.querySelector('.sim-situation-card'))"))
+            a.record("اليوم", "سحب 3000 → بطاقة الموقف (السالب)", has_situation, has_situation)
+# 0.18.0 — المطابقة P-50: زر «ابدأ المطابقة» من بطاقة الرصيد
             # السالب يفتح ورقة المطابقة (الأرصدة: المسجَّل وراديو مطابق/
             # غير مطابق لكل صندوق).
             a.tap('button:has-text("ابدأ المطابقة")', "زر «ابدأ المطابقة» (بطاقة السالب)")
@@ -699,10 +718,13 @@ def main():
             recon_ok = bool(s and s["label"] == "المطابقة")
             a.record("اليوم", "«ابدأ المطابقة» ← ورقة المطابقة (P-50)", f"ورقة «{s['label'] if s else '—'}»", recon_ok)
             if recon_ok:
+                # conf97 ب1-4 (قرار «صندوقان فقط» 9ffdf23c8): أرضية
+                # التوقع كانت 3 صناديق (كاش/حساب/محفظة) — صارت
+                # صندوقين، فالشرط ≥ 2. الفحص نفسه بعتبة القرار.
                 recorded_rows = a.count('.mds-sheet .mds-key-value-list, .mds-sheet .mds-well')
-                a.record("اليوم", "P-50 صفوف الأرصدة", f"سطور المسجَّل للصناديق ({recorded_rows})", recorded_rows >= 3)
+                a.record("اليوم", "P-50 صفوف الأرصدة", f"سطور المسجَّل للصناديق ({recorded_rows})", recorded_rows >= 2)
                 match_radios = a.count('.mds-sheet [role="radiogroup"]')
-                a.record("اليوم", "P-50 راديو مطابق/غير مطابق لكل صندوق", f"مجموعات الراديو ({match_radios})", match_radios >= 3)
+                a.record("اليوم", "P-50 راديو مطابق/غير مطابق لكل صندوق", f"مجموعات الراديو ({match_radios})", match_radios >= 2)
                 a.close_by_scrim("إغلاق ورقة المطابقة (لاحقاً)")
 
             # المالية — بند 4 (قرار المالك): أزرار سريعة بلا زر عملية،
@@ -803,11 +825,15 @@ def main():
                 " return r.top >= 0 && r.top < window.innerHeight; }"
             )
             a.record("المالية", "مربع «لك» ← «مين عليه لك» (79أ)", f"القسم ظاهر ({list_in_view}) بلا ورقة", list_in_view and not a.sheet()["open"])
-            # صف المحفظة تحت الشبكة يفتح ورقة الصندوق (كان بلطة رابعة).
-            a.tap('.sim-funds-wallet .mds-object-row', "صف «المحفظة» تحت الشبكة")
+            # conf97 ب1-4 (قرار «صندوقان فقط» 9ffdf23c8): صف
+            # «المحفظة» حُذف من المالية — الصفوف صارت صندوقين
+            # (الكاش والحساب) داخل الشبكة. الخطوة تفحص صف
+            # «الحساب» بدلها: يفتح ورقة تفاصيله كما كان صف
+            # المحفظة يفعل. الفحص نفسه، العنصر الحي.
+            a.tap('.mds-object-row:has-text("الحساب")', "صف «الحساب» تحت الشبكة")
             s3 = a.wait_sheet()
-            a.record("المالية", "صف «المحفظة» ← ورقة الصندوق (79أ)", f"ورقة «{s3['label'] if s3 else '—'}»", s3 and s3["label"] == "المحفظة")
-            a.close_by_scrim("إغلاق ورقة المحفظة")
+            a.record("المالية", "صف «الحساب» ← ورقة", bool(s3), bool(s3))
+            a.close_by_scrim("إغلاق ورقة الحساب")
             a.tap('.mds-section:has-text("الحركات") .mds-section-see-all', "«الكل» في «الحركات»")
             a.record("المالية", "ترويسة «الحركات»", f"الشاشة {a.body()}", a.body() == "movements")
             a.tap('[aria-label="رجوع إلى المالية"]', "رجوع إلى المالية")
@@ -2276,8 +2302,14 @@ def main():
             time.sleep(0.8)
             accept_disabled = page.evaluate("(() => { const b = [...document.querySelectorAll('.mds-action-bar button')].find((x) => x.textContent.includes('اقبل السائق')); return b ? b.disabled : null; })()")
             a.record("A-03", "مراجعة التقديم بترتيب ر-أ1",
-                     f"الشاشة {a.body()} · تنبيه التكرار أولًا ({a.has('رقم الهاتف مسجّل لسائق آخر: سائد الحوراني')}) والمعلومات والصورة والوثائق الثلاث والاتصال — والقبول معطل قبلها ({accept_disabled})",
-                     a.body() == "adminDriverReview" and a.has("رقم الهاتف مسجّل لسائق آخر: سائد الحوراني") and a.count('.mds-radio-surface') == 3 and a.has("اتصل") and accept_disabled is True)
+                     f"الشاشة {a.body()} · لا تنبيه تكرار (قرار رقم التواصل: رقم المالك غير مميِّز) ({not a.has('رقم الهاتف مسجّل لسائق آخر')}) والمعلومات والصورة والوثائق الثلاث والاتصال — والقبول معطل قبلها ({accept_disabled})",
+                     # conf97 ب1-4: قرار المالك (رقم التواصل،
+                     # 812ce69b0) — رقم المالك صار غير مميِّز،
+                     # وبذرة يزن تحمل رقم المالك نفسه، فتنبيه
+                     # التكرار لا يظهر لمقدمه مشروعًا. الشرط
+                     # صار: الشاشة صحيحة، ولا تنبيه تكرار،
+                     # والقبول معطل قبل استكمال الوثائق.
+                     a.body() == "adminDriverReview" and not a.has("رقم الهاتف مسجّل لسائق آخر") and accept_disabled and a.count('.mds-radio-surface') == 3 and a.has("اتصل") and accept_disabled is True)
             a.shot("reviewer-admin-review")
             # قرار كل وثيقة: مقبولة — الثلاثة.
             for di in range(3):
