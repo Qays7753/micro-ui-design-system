@@ -136,6 +136,43 @@ describe('فحوص المنسق على لوحة المؤشرات (23/12/2026)', 
     expect(qtyWord(3, 'طقم')).toBe('3 أطقم');
   });
 
+  test('البند 194 (§6/ف17): مع إخفاء المبالغ لا «ينقصك» ولا «يتبقى لك» في الجملة — مكانهما «صافي قيمة المشروع»', async () => {
+    renderApp();
+    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    // الإخفاء من لوحة الحساب (Toggle هو الصف — النمط القائم في money-colors.test)
+    await press(screen.getByRole('button', { name: 'القائمة' }));
+    await screen.findByText('مشاريعي');
+    const toggle = document.querySelector('.mds-side-panel .mds-toggle-input') as HTMLInputElement;
+    if (!toggle.checked) {
+      fireEvent.click(toggle);
+      await act(async () => {
+        await new Promise((r) => setTimeout(r, 80));
+      });
+    }
+    // أغلق اللوحة ثم افتح لوحة المؤشرات من زر «مبيعات اليوم»
+    fireEvent.keyDown(document, { key: 'Escape' });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 120));
+    });
+    await press(screen.getByRole('button', { name: 'لوحة المؤشرات' }));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 200));
+    });
+    expect(document.querySelector('[data-sim-screen-body="indicators"]')).toBeTruthy();
+    // البذرة تحت الصفر — الجملة بلا كلمتي الجهة، والكلمة البديلة مكانها
+    const sentence = [...document.querySelectorAll('.mds-insight-card-sentence')].find((el) =>
+      (el.textContent ?? '').includes('صافي قيمة المشروع'),
+    );
+    expect(sentence).toBeTruthy();
+    const text = sentence!.textContent ?? '';
+    expect(text).not.toContain('ينقصك');
+    expect(text).not.toContain('يتبقى لك');
+    // المبلغ مخفي بدوائره الرمادية (البند 192) ولا لون معنى مع الإخفاء (§6)
+    expect(sentence!.querySelector('.mds-money--hidden')).toBeTruthy();
+    expect(sentence!.querySelector('.mds-money--loss')).toBeNull();
+    expect(sentence!.querySelector('.mds-money--in')).toBeNull();
+  }, 30000);
+
   test('مدخل اللوحة الباقي (24/12/2026): زر «المؤشرات» في «مبيعات اليوم» وحده — ولا صف لها في «المالية»', async () => {
     // زر البطاقة يفتح اللوحة كما كان (المدخل الذي بقي بعد حذف الصف).
     await openDashboardFromToday();

@@ -226,7 +226,7 @@ export function DriverRequestsScreen() {
         <Section label="بانتظار موافقتهم على السعر" caption={String(awaitingApproval.length)}>
           <Surface>
           {/* L4/P1 (الفحص 6): الصفوف داخل سطح. */}
-          <div className="sim-rows">
+          {/* فاصل قوائم التوصيل (الجزء 1 بند 2): الصفوف أبناء السطح مباشرة — فجوة sim-rows الـ12 تُبطل فاصل المكتبة (78ج) */}
             {awaitingApproval.map((b) => (
               <BookingRowView
                 key={b.id}
@@ -239,7 +239,6 @@ export function DriverRequestsScreen() {
                 }}
               />
             ))}
-          </div>
           </Surface>
         </Section>
       ) : null}
@@ -367,7 +366,7 @@ export function DriverWorkScreen() {
             <Section label="مضى وقتها" caption={String(needsUpdateCount)}>
               <Surface>
               {/* L4/P1 (الفحص 6): الصفوف داخل سطح. */}
-              <div className="sim-rows">
+              {/* فاصل قوائم التوصيل (الجزء 1 بند 2): الصفوف أبناء السطح مباشرة — فجوة sim-rows الـ12 تُبطل فاصل المكتبة (78ج) */}
                 {mine
                   .filter((b) => needsDriverUpdate(b))
                   .map((b) => (
@@ -384,7 +383,6 @@ export function DriverWorkScreen() {
                       }}
                     />
                   ))}
-              </div>
               </Surface>
             </Section>
           ) : null}
@@ -392,7 +390,7 @@ export function DriverWorkScreen() {
             <Section key={day} label={agendaDayLabel(day)}>
               <Surface>
               {/* L4/P1 (الفحص 6): الصفوف داخل سطح. */}
-              <div className="sim-rows">
+              {/* فاصل قوائم التوصيل (الجزء 1 بند 2): الصفوف أبناء السطح مباشرة — فجوة sim-rows الـ12 تُبطل فاصل المكتبة (78ج) */}
                 {rows.map((b) => (
                   <BookingRowView
                     key={`${b.id}-${day}`}
@@ -406,7 +404,6 @@ export function DriverWorkScreen() {
                     }}
                   />
                 ))}
-              </div>
               </Surface>
             </Section>
           ))}
@@ -562,7 +559,7 @@ export function DriverLogScreen() {
           ) : (
             <Surface>
             {/* L4/P1 (الفحص 6): الصفوف داخل سطح. */}
-            <div className="sim-rows">
+            {/* فاصل قوائم التوصيل (الجزء 1 بند 2): الصفوف أبناء السطح مباشرة — فجوة sim-rows الـ12 تُبطل فاصل المكتبة (78ج) */}
               {filtered.map((b) => (
                 <BookingRowView
                   key={b.id}
@@ -575,7 +572,6 @@ export function DriverLogScreen() {
                   }}
                 />
               ))}
-            </div>
             </Surface>
           )}
         </>
@@ -585,13 +581,20 @@ export function DriverLogScreen() {
         ) : (
           <Surface>
           {/* L4/P1 (الفحص 6): الصفوف داخل سطح. */}
-          <div className="sim-rows">
+          {/* فاصل قوائم التوصيل (الجزء 1 بند 2): الصفوف أبناء السطح مباشرة — فجوة sim-rows الـ12 تُبطل فاصل المكتبة (78ج) */}
             {rated.map((b) => {
               /* D-12 (خطة 1.3): زر نصي «اعترض» يفتح الورقة، وحالات
                  الاعتراض تحت التقييم (قرار 15: يبقى محسوباً حتى القرار). */
               const objection = b.events.rating?.objection;
               return (
-                <div key={b.id} className="sim-apply-doc">
+                <div
+                  key={b.id}
+                  className="sim-apply-doc"
+                  /* فاصل قوائم التوصيل (الجزء 1 بند 2): الغلاف يحمل علامة
+                     الصف فيرسم فاصل المكتبة بين الصفوف المتلاصقة (نمط
+                     غلاف sim-orow في شاشة الطلبات — القرار 78ج). */
+                  data-ds-row=""
+                >
                   <ObjectRow
                     label={PROJECTS.find((p) => p.id === b.project)?.name ?? b.project}
                     caption={`الحجز ${bookingNumber(b.id)}${b.events.rating?.note ? ` · ${b.events.rating.note}` : ''}`}
@@ -620,7 +623,6 @@ export function DriverLogScreen() {
                 </div>
               );
             })}
-          </div>
           </Surface>
         )
       ) : codPending.length === 0 ? (
@@ -632,7 +634,7 @@ export function DriverLogScreen() {
           <Surface>
           <Metric label="لدى أصحاب المشاريع" value={moneyText(codTotal)} trailing="د" />
           {/* L4/P1 (الفحص 6): الصفوف داخل سطح. */}
-          <div className="sim-rows">
+          {/* فاصل قوائم التوصيل (الجزء 1 بند 2): الصفوف أبناء السطح مباشرة — فجوة sim-rows الـ12 تُبطل فاصل المكتبة (78ج) */}
             {codPending.map((b) => (
               <ObjectRow
                 key={b.id}
@@ -645,7 +647,6 @@ export function DriverLogScreen() {
                 }}
               />
             ))}
-          </div>
           </Surface>
         </>
       )}

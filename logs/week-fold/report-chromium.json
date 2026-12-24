@@ -37,7 +37,7 @@
   },
   "week-hits/nov26-1/chromium": {
     "ok": true,
-    "detail": "العنوان→sim-ordcal-hd__count الصف→mds-order-row-caption-part"
+    "detail": "العنوان→sim-ordcal-hd__count الصف→mds-order-row-text"
   },
   "mid-hits/nov26-1/chromium": {
     "ok": true,
@@ -105,7 +105,7 @@
   },
   "page-length/feb10-20/chromium": {
     "ok": true,
-    "detail": "قبل=2187 بعد=2187"
+    "detail": "قبل=1959 بعد=1959"
   },
   "week-hits/feb10-20/chromium": {
     "ok": true,
@@ -117,7 +117,7 @@
   },
   "first-order-tap/feb10-20/chromium": {
     "ok": true,
-    "detail": "المطلوب طلب 1211: فتحت صفحته"
+    "detail": "المطلوب طلب 1226: فتحت صفحته"
   },
   "strip/jan15-0/chromium": {
     "ok": true,

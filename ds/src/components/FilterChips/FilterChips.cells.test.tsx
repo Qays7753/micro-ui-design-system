@@ -424,4 +424,71 @@ describe('FilterChips onCellOpen (P4.1 جدول 1ب, DIAGNOSIS #107)', () => {
     press(screen.getByRole('button', { name: `الموقع، ${ALL}` }));
     expect(screen.queryByRole('listbox')).toBeNull();
   });
+
+  it('RTL: the cell menu opens under its button from its own edge — never mirrored (1ج + أمر المنسق الجزء 1 بند 3)', () => {
+    // The live probe (the drivers directory on chromium 360) caught the
+    // mirror: the placement math read cr.left (physical) but wrote it to
+    // insetInlineStart (a LOGICAL offset — flips in RTL), so «من»'s menu
+    // opened at the far LEFT while its button sat at the far RIGHT, and
+    // «السيارة» the other way round. The placement now computes in the
+    // document's own direction and writes a physical `left`: in RTL the
+    // menu's right edge rides the button's own right edge and it grows
+    // leftward, clamped inside the screen margin.
+    const wasDir = document.documentElement.dir;
+    const wasInnerWidth = window.innerWidth;
+    document.documentElement.dir = 'rtl';
+    window.innerWidth = 1024;
+    try {
+      render(
+        <FilterChips
+          layout="cells"
+          leading={[]}
+          cells={[{ value: 'amman', label: FROM, menu: governorates() }]}
+          value={[]}
+          onChange={() => {}}
+          label={GROUP}
+          allLabel={ALL}
+        />,
+      );
+      const cell = screen.getByRole('button', { name: `${FROM}، ${ALL}` });
+      // A cell at the far RIGHT of a 1024 screen: 800..876.
+      cell.getBoundingClientRect = () => ({
+        x: 800, y: 72, left: 800, right: 876, top: 72, bottom: 120,
+        width: 76, height: 48, toJSON: () => ({}),
+      }) as DOMRect;
+      press(cell);
+      const menu = document.querySelector('.mds-filter-menu') as HTMLElement | null;
+      expect(menu).not.toBeNull();
+      // width = max(76, 200) = 200 → the menu's right edge rides the cell's
+      // own 876 → left = 676: under the button, from its edge. (The old
+      // code wrote 808 into insetInlineStart — in RTL that lands the menu
+      // at the far left, off its button entirely.)
+      expect(menu!.style.left).toBe('676px');
+
+      // A cell at the far LEFT edge (4..80): the 200-wide menu cannot ride
+      // that edge inside the margin, so it clamps to the margin — still
+      // under the button, never mirrored off it.
+      fireEvent.keyDown(window, { key: 'Escape' });
+      cell.getBoundingClientRect = () => ({
+        x: 4, y: 72, left: 4, right: 80, top: 72, bottom: 120,
+        width: 76, height: 48, toJSON: () => ({}),
+      }) as DOMRect;
+      press(cell);
+      const clamped = document.querySelector('.mds-filter-menu') as HTMLElement | null;
+      expect(clamped).not.toBeNull();
+      expect(clamped!.style.left).toBe('16px');
+
+      // LTR keeps its own edge: the menu's LEFT rides the cell's left.
+      fireEvent.keyDown(window, { key: 'Escape' });
+      document.documentElement.dir = 'ltr';
+      press(cell);
+      const ltr = document.querySelector('.mds-filter-menu') as HTMLElement | null;
+      expect(ltr).not.toBeNull();
+      expect(ltr!.style.left).toBe('4px');
+    } finally {
+      fireEvent.keyDown(window, { key: 'Escape' });
+      document.documentElement.dir = wasDir;
+      window.innerWidth = wasInnerWidth;
+    }
+  });
 });

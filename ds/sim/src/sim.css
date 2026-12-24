@@ -752,17 +752,6 @@ body {
 
 /* The marker stack (a section of markers). */
 .sim-cards,
-/* conf95 ب1 (القرار 85 §2.3/§5): العمود الأخير في صف
-   موعد دفع مفتوف — الشارة والزر عموديًا بمسافة الصف،
-   الشارة آخر السطر الأول لا تُقص (ObjectRow-time
-   يستقبلها). */
-.sim-occ-trailing {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: var(--mds-space-4);
-}
-
 .sim-rows {
   display: flex;
   flex-direction: column;
@@ -2283,19 +2272,6 @@ button.sim-later--tap {
 
 .sim-guest-seg {
   margin-block: var(--mds-space-8) 0;
-}
-
-/* صف قرار «بانتظار قرارك» (O-09): الصف وزره جنبًا إلى جنب — زر داخل زر
-   ممنوع في HTML فالزر خارج الصف القابل للضغط. */
-.sim-needs-row {
-  display: flex;
-  align-items: center;
-  gap: var(--mds-space-8);
-}
-
-.sim-needs-row > .mds-object-row {
-  flex: 1;
-  min-width: 0;
 }
 
 /* ── المجموعة 4: مبالغ السائقين (O-15) والإدارة (A-01) ─────────────── */

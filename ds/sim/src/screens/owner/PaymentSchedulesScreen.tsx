@@ -131,14 +131,13 @@ export function PaymentSchedulesScreen() {
         label="مواعيد الدفع"
         leading={
           <IconButton
-            label="رجوع إلى الرئيسية"
-            /* conf95 ب1 (عطل مكتشف بالفحص): الفعل القديم
-             *  'ui/screen' غير معرّف في reducer فكان زر
-             *  الرجوع لا يعمل إطلاقًا — الفعل الصحيح
-             *  'ui/navigate' إلى الرئيسية كما في باقي
-             *  الشاشات الفرعية (ContextBarShell يستعمل
-             *  ui/back؛ هنا الهدف الرئيسية مباشرة). */
-            onPress={() => screenDispatch({ type: 'ui/navigate', screen: 'today' } as never)}
+            label="رجوع"
+            /* conf96 ب1-3: زر الرجوع يعود إلى الشاشة التي
+             *  فُتحت منها مواعيد الدفع (المالية أو «راجع
+             *  فلوسك» أو الرئيسية) بـui/back كباقي الشاشات
+             *  الفرعية (ContextBarShell نفسها) — لا قفزًا
+             *  ثابتًا إلى الرئيسية. */
+            onPress={() => screenDispatch({ type: 'ui/back' } as never)}
           >
             <BackIcon size={20} />
           </IconButton>
@@ -196,8 +195,13 @@ export function PaymentSchedulesScreen() {
           waiting لا أحمر (3.1-4). */}
       {groups.map((g) => (
         <Section key={g.kind} label={GROUP_LABELS[g.kind]} caption={g.items.length}>
-          <Surface>
-            <div className="sim-rows">
+          {/* conf96 ب1-4: هامش الصفوف كـ«المالية» و«الأرصدة» —
+              density="list" (padding-inline: 0 والصف يحمل
+              16 نفسه) فيبدأ النص على 16 من حافة البطاقة،
+              والفاصل الشعري من المكتبة (.mds-surface--list)
+              بدل غلاف بلا قاعدة. */}
+          <Surface density="list">
+            <div>
               {g.items.map((o) => {
                 const schedule = state.paymentSchedules.find((p) => p.id === o.scheduleId);
                 const overdue = o.dueOn < SIM_TODAY;
@@ -220,17 +224,26 @@ export function PaymentSchedulesScreen() {
                     leading={false}
                     trailing={
                       o.state === 'open' ? (
-                        /* ج1-2/ج3-2: زر «دفعت» في نهاية كل صف مفتوح —
-                           يفتح نموذج المصروف/السداد القائم معبّأً. */
-                        <span className="sim-occ-trailing">
-                          {/* القرار 85 §2.3/§5: الشارة
-                           *  الكهرمانية للفائت — على السطر
-                           *  الثاني آخر العمود، لا تُقص
-                           *  (Badge من المكتبة وحده). */}
-                          {overdue ? (
+                        /* conf96 ب1-1 (عطل «دفعت» — المنسق 48953b60a):
+                         *  مصفوفة trailing — الشارة والزر عنصران
+                         *  مباشران لا span لافّ. كشف ObjectRow
+                         *  (isReactElementWithPress على عناصر
+                         *  المصفوفة) يرى زر «دفعت» فيصير الجذر div
+                         *  ومنطقة الصف button وحدها، والزر شقيق —
+                         *  لا زر داخل زر، ولمسة «دفعت» تفتح النموذج
+                         *  وحده. الترتيب الظاهر كما كان: الشارة فوق
+                         *  الزر (عمود md-object-row-end بgap
+                         *  الصف). ج1-2/ج3-2: الزر يفتح نموذج
+                         *  المصروف/السداد معبّأً. */
+                        [
+                          /* القرار 85 §2.3/§5: الشارة الكهرمانية
+                           *  للفائت — على السطر الثاني آخر العمود،
+                           *  لا تُقص (StatusBadge من المكتبة وحده). */
+                          overdue ? (
                             <StatusBadge tone="waiting" label="فات موعده" />
-                          ) : null}
+                          ) : null,
                           <Button
+                            key="pay"
                             variant="secondary"
                             size="sm"
                             onPress={() => {
@@ -240,8 +253,8 @@ export function PaymentSchedulesScreen() {
                             }}
                           >
                             دفعت
-                          </Button>
-                        </span>
+                          </Button>,
+                        ]
                       ) : undefined
                     }
                     onPress={() => {

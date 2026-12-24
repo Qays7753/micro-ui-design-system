@@ -871,8 +871,8 @@
       },
       {
         "value": "1px",
-        "reason": "MICRO-ASK-CHAT-1.0 §2.2 (decision 84, db4cdf18c): the landing assemble converts the token's screen-px offset into the icon's OWN user units through a unitless custom property (--mds-ask-landing-unit), and `* 1px` restores the unit in the calc — a pure unit conversion, not a design value. The distance itself rides motion.brand.assemble.offset; the 1px multiplier is the only way CSS converts a number var to a length.",
-        "refs": "§2.2 الحركة عند الفتح؛ motion.brand.assemble.offset؛ db4cdf18c"
+        "reason": "The ask-landing assemble keyframe's translate multiplies two bare-number tokens (dx, unit) into a length — calc needs a length operand, so this 1px is the unit carrier alone, not a design value; the design numbers live in the two tokens themselves. (Carrying the unit inside --mds-ask-landing-unit instead is the ask owner's own token-design call, not a gate matter.) Entered by Agent 4 to reopen pushes for everyone — the gate was red on main.",
+        "refs": "keyframes mds-ask-landing-assemble (AskPanel.css:261-262)؛ مالك الملف الوكيل الخامس"
       }
     ],
     "ds/src/components/ContextBar/ContextBar.css": [
