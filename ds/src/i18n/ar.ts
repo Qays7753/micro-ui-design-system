@@ -101,7 +101,7 @@ export const arBase = {
   // Lab demo sheets (2.1): every pressable opens its real sample sheet
   'sheet.projectTitle': { kind: 'title', text: 'تبديل المشروع' },
   'sheet.notificationsTitle': { kind: 'title', text: 'الإشعارات' },
-  'sheet.askTitle': { kind: 'title', text: 'Ask Micro' },
+  'sheet.askTitle': { kind: 'title', text: 'اسأل مايكرو' },
   'sheet.close': { kind: 'button', text: 'أغلق' },
   'sheet.sourceTitle': { kind: 'title', text: 'مصدر الرقم' },
   'sheet.allTitle': { kind: 'title', text: 'كل ما يحتاجك' },
@@ -116,7 +116,7 @@ export const arBase = {
   // and the empty sheet's one sentence (§1.23-8: اليوم، سابقاً).
   'notify.earlier': { kind: 'title', text: 'سابقاً' },
   'notify.empty': { kind: 'empty', text: 'الإشعارات تظهر هنا.' },
-  'ask.placeholder': { kind: 'placeholder', text: 'اسأل Micro' },
+  'ask.placeholder': { kind: 'placeholder', text: 'اسأل مايكرو' },
   'ask.amountLabel': { kind: 'badge', text: 'السؤال' },
   'button.askSend': { kind: 'button', text: 'أرسل' },
   'kv.orderTitle': { kind: 'badge', text: 'الطلب' },
@@ -396,7 +396,7 @@ export const arBase = {
   'voice.tenLeft': { kind: 'help', text: 'بقي 10 ثوانٍ' },
   'voice.endedAtMinute': { kind: 'help', text: 'انتهى التسجيل بعد دقيقة.' },
   'voice.heardNothing': { kind: 'error', text: 'لم يُسمع كلام. حاول مرة أخرى.' },
-  'voice.permission': { kind: 'error', text: 'الميكروفون غير مسموح لـMicro. فعّله من إعدادات المتصفح.' },
+  'voice.permission': { kind: 'error', text: 'الميكروفون غير مسموح لمايكرو. فعّله من إعدادات المتصفح.' },
   'voice.started': { kind: 'screen-reader', text: 'بدأ التسجيل' },
   'voice.ended': { kind: 'screen-reader', text: 'انتهى التسجيل. راجع النص قبل الإرسال.' },
   // MICRO-ASK-VOICE-1.0 (القرار 86، §3 الخطوة 3): حالة «لحظة…» قبل أن
@@ -961,7 +961,7 @@ export const arBase = {
   'lab.h.contextBar': { kind: 'title', text: 'الشريط العلوي الثابت' },
   'lab.h.projectSwitcher': { kind: 'title', text: 'مبدّل المشروع والدور' },
   'lab.h.notificationsButton': { kind: 'title', text: 'جرس الإشعارات' },
-  'lab.h.askButton': { kind: 'title', text: 'زر المساعد Micro' },
+  'lab.h.askButton': { kind: 'title', text: 'زر المساعد مايكرو' },
   'lab.h.confirmSheet': { kind: 'title', text: 'ورقة تأكيد الحذف' },
   // --- SidePanel / لوحة الحساب (ACCOUNT-PANEL-1.0، وحدة أ16) ---
   'title.sidePanel': { kind: 'title', text: 'اللوحة الجانبية' },
@@ -976,7 +976,7 @@ export const arBase = {
   'account.notificationsOn': { kind: 'badge', text: 'تعمل' },
   'account.notificationsClosed': { kind: 'badge', text: 'مغلقة' },
   'account.hideAmountsHint': { kind: 'help', text: 'لا تظهر الأرقام المالية في التطبيق.' },
-  'account.versionLine': { kind: 'help', text: 'Micro، الإصدار {version}' },
+  'account.versionLine': { kind: 'help', text: 'مايكرو، الإصدار {version}' },
   'account.driverLine': { kind: 'help', text: 'السائق {number}' },
   'account.changePhoto': { kind: 'badge', text: 'غيّر الصورة' },
   'account.addPhoto': { kind: 'badge', text: 'أضف صورة' },
@@ -1169,7 +1169,7 @@ export const arBase = {
   'sr.notificationsCount': { kind: 'screen-reader', text: 'الإشعارات، {counted}' },
   'sr.askUnread': { kind: 'screen-reader', text: 'اسأل مايكرو، فيه جواب جديد' },
   'sr.financeNeedsYou': { kind: 'screen-reader', text: 'المالية، يحتاجك' },
-  'sr.askThinking': { kind: 'screen-reader', text: 'يعمل Micro على الجواب' },
+  'sr.askThinking': { kind: 'screen-reader', text: 'يعمل مايكرو على الجواب' },
   'sr.askAnswered': { kind: 'screen-reader', text: 'وصل الجواب' },
   'sr.quoteArrived': { kind: 'screen-reader', text: 'وصل عرض سعر من {name}' },
   'sr.searchResults': { kind: 'screen-reader', text: '{counted}' },
