@@ -61,6 +61,7 @@ export * from './components/TextField';
 export * from './components/SegmentedControl';
 export * from './components/StepList';
 export * from './components/StartCard';
+export * from './components/StartArt';
 export * from './components/FilterChips';
 export * from './components/Surface';
 export * from './components/Well';

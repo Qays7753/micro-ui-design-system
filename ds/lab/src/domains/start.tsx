@@ -5,7 +5,7 @@
  * هنا (تُبنى في المحاكاة بعد نشر 0.20.0 بأمر الجزء 3).
  */
 import { useState } from 'react';
-import { StepList, StartCard, Surface } from '@micro/ds';
+import { StepList, StartCard, StartArt, Surface } from '@micro/ds';
 import type { DomainSection } from './index';
 /* الرسومات من art/ كما هي بلا تعديل (§11.1 «تُستعمل كما هي») —
    تُستورد نصًا وتُحقن داخل عنصر الرسم. */
@@ -14,6 +14,9 @@ import optionDriver from '../art/option-driver.svg?raw';
 import optionProject from '../art/option-project.svg?raw';
 import optionSupplier from '../art/option-supplier.svg?raw';
 import tileOrder from '../art/tile-order.svg?raw';
+import welcomeBox from '../art/welcome-box.svg?raw';
+import bandBrowser from '../art/band-browser.svg?raw';
+import bandNoGoogle from '../art/band-no-google.svg?raw';
 import { STEPLIST_STATE_ITEMS } from '@micro/ds';
 
 const STEP_LABELS: Record<string, string> = {
@@ -79,7 +82,31 @@ function StartCardGarden() {
   );
 }
 
+
+function StartArtGarden() {
+  const [paused, setPaused] = useState(false);
+  return (
+    <div>
+      <div className="lab-row">
+        <button className="lab-chip" data-active={paused} onClick={() => setPaused((p) => !p)}>
+          {paused ? 'استئناف الحركة' : 'أوقف الحركة (paused)'}
+        </button>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">welcome (J01) — 500</span>
+        <StartArt kind="welcome" art={<ArtOf raw={welcomeBox} />} label="لوحة الترحيب" paused={paused} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">band (J03/J16) — 236</span>
+        <StartArt kind="band" art={<ArtOf raw={bandBrowser} />} label="لوحة المتصفح" paused={paused} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">band-three-cards (J03 القصيرة) + keyboard (J06)</span>
+        <StartArt kind="band-three-cards" art={<ArtOf raw={bandNoGoogle} />} label="لوحة بلا حساب Google" paused={paused} />
+      </div>
+    </div>
+  );
+}
+
 export const startSections: DomainSection[] = [
   { id: 'step-list', name: 'StepList — الخطوات المرقّمة', content: <StepListGarden /> },
   { id: 'start-card', name: 'StartCard — بطاقتا البداية', content: <StartCardGarden /> },
+  { id: 'start-art', name: 'StartArt — لوحة الرسم', content: <StartArtGarden /> },
 ];
