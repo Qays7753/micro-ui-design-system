@@ -83,8 +83,11 @@ export interface AskDraftCardProps extends Omit<HTMLAttributes<HTMLElement>, 'ti
    *  up to two lines. Exactly one of the two forms. */
   value?: string | number;
   /** The amount's direction — passed STRAIGHT THROUGH to Money (the
-   *  app's meaning; the card never colors or signs by itself). */
-  direction?: 'none' | 'in' | 'out';
+   *  app's meaning; the card never colors or signs by itself). The
+   *  القرار 85 §2.6/§8 vocabulary: in green / out petrol / transfer
+   *  terracotta; none keeps the ordinary ink (§2.6 «إن لم يُعرف المعنى
+   *  فعادي»). */
+  direction?: 'none' | 'in' | 'out' | 'transfer';
   /** The label/value rows (§5.1/§5.2). More than five fold to the first
    *  four + «كل التفاصيل ({count})»; the missing and the uncertain rows
    *  stay visible ALWAYS. */

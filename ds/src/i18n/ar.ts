@@ -101,7 +101,7 @@ export const arBase = {
   // Lab demo sheets (2.1): every pressable opens its real sample sheet
   'sheet.projectTitle': { kind: 'title', text: 'تبديل المشروع' },
   'sheet.notificationsTitle': { kind: 'title', text: 'الإشعارات' },
-  'sheet.askTitle': { kind: 'title', text: 'Ask Micro' },
+  'sheet.askTitle': { kind: 'title', text: 'اسأل مايكرو' },
   'sheet.close': { kind: 'button', text: 'أغلق' },
   'sheet.sourceTitle': { kind: 'title', text: 'مصدر الرقم' },
   'sheet.allTitle': { kind: 'title', text: 'كل ما يحتاجك' },
@@ -116,7 +116,7 @@ export const arBase = {
   // and the empty sheet's one sentence (§1.23-8: اليوم، سابقاً).
   'notify.earlier': { kind: 'title', text: 'سابقاً' },
   'notify.empty': { kind: 'empty', text: 'الإشعارات تظهر هنا.' },
-  'ask.placeholder': { kind: 'placeholder', text: 'اسأل Micro' },
+  'ask.placeholder': { kind: 'placeholder', text: 'اسأل مايكرو' },
   'ask.amountLabel': { kind: 'badge', text: 'السؤال' },
   'button.askSend': { kind: 'button', text: 'أرسل' },
   'kv.orderTitle': { kind: 'badge', text: 'الطلب' },
@@ -396,7 +396,7 @@ export const arBase = {
   'voice.tenLeft': { kind: 'help', text: 'بقي 10 ثوانٍ' },
   'voice.endedAtMinute': { kind: 'help', text: 'انتهى التسجيل بعد دقيقة.' },
   'voice.heardNothing': { kind: 'error', text: 'لم يُسمع كلام. حاول مرة أخرى.' },
-  'voice.permission': { kind: 'error', text: 'الميكروفون غير مسموح لـMicro. فعّله من إعدادات المتصفح.' },
+  'voice.permission': { kind: 'error', text: 'الميكروفون غير مسموح لمايكرو. فعّله من إعدادات المتصفح.' },
   'voice.started': { kind: 'screen-reader', text: 'بدأ التسجيل' },
   'voice.ended': { kind: 'screen-reader', text: 'انتهى التسجيل. راجع النص قبل الإرسال.' },
   // MICRO-ASK-VOICE-1.0 (القرار 86، §3 الخطوة 3): حالة «لحظة…» قبل أن
@@ -538,11 +538,28 @@ export const arBase = {
   'lab.money85Title': { kind: 'title', text: 'ألوان المال' },
   'lab.money85Loss': { kind: 'badge', text: 'خسارة' },
   'lab.money85Below': { kind: 'badge', text: 'تحت الصفر' },
+  // القرار 89 (MICRO-R3-2 4-edit-movement §3 — BeforeAfter): جدول أثر
+  // التعديل تحت النموذج — سطر الخمول حين لم يتغير شيء، وشارة العبور
+  // تحت الصفر بجانب الرقم الآتي (V04). العنوان «بعد الحفظ»/«بعد
+  // الإلغاء» من التطبيق (heading).
+  'beforeAfter.idle': { kind: 'sentence', text: 'لم تغيّر شيئاً بعد.' },
+  'beforeAfter.belowZero': { kind: 'badge', text: 'تحت الصفر' },
   'lab.money85Zero': { kind: 'badge', text: 'صفر باتجاه' },
   'lab.money85Hero': { kind: 'badge', text: 'مقاس 40' },
   'lab.money85Long': { kind: 'badge', text: 'رقم طويل' },
   'lab.money85Circles': { kind: 'badge', text: 'الدوائر الثلاث' },
   'lab.moneyUnitNone': { kind: 'help', text: 'بلا «د» — رأس اليوم' },
+  // القرار 89 (MICRO-FINANCE-WEEK-1.0 §2.1): رأس البطاقة للمبدّل.
+  'lab.periodCardRow': { kind: 'help', text: 'رأس البطاقة — الأسبوع الحالي' },
+  'lab.periodCardFarRow': { kind: 'help', text: 'رأس البطاقة — قبل أسبوعين' },
+  'lab.periodCardFarRowSub': { kind: 'help', text: 'قبل أسبوعين' },
+  // القرار 89 (MICRO-EDIT-MOVEMENT-1.0 §3): جدول أثر التعديل.
+  'lab.h.beforeAfter': { kind: 'title', text: 'جدول «بعد الحفظ»' },
+  'lab.beforeAfterHint': { kind: 'help', text: 'ما الآن، ثم ما يصير بعد الحفظ.' },
+  'lab.beforeAfterChanges': { kind: 'help', text: 'تغيّر الصندوقان' },
+  'lab.beforeAfterBelow': { kind: 'help', text: 'عبور تحت الصفر' },
+  'lab.beforeAfterIdle': { kind: 'help', text: 'لم يتغير شيء' },
+  'lab.beforeAfterHidden': { kind: 'help', text: 'أرصدة مخفية' },
   'lab.metricMoneyNode': { kind: 'title', text: 'قيمة عقدة Money' },
   'lab.metricMoneyNodeLabel': { kind: 'caption', text: 'المجموع لديه' },
   'lab.reviewDirection': { kind: 'badge', text: 'مبلغ بمعنى' },
@@ -977,7 +994,7 @@ export const arBase = {
   'lab.h.contextBar': { kind: 'title', text: 'الشريط العلوي الثابت' },
   'lab.h.projectSwitcher': { kind: 'title', text: 'مبدّل المشروع والدور' },
   'lab.h.notificationsButton': { kind: 'title', text: 'جرس الإشعارات' },
-  'lab.h.askButton': { kind: 'title', text: 'زر المساعد Micro' },
+  'lab.h.askButton': { kind: 'title', text: 'زر المساعد مايكرو' },
   'lab.h.confirmSheet': { kind: 'title', text: 'ورقة تأكيد الحذف' },
   // --- SidePanel / لوحة الحساب (ACCOUNT-PANEL-1.0، وحدة أ16) ---
   'title.sidePanel': { kind: 'title', text: 'اللوحة الجانبية' },
@@ -992,7 +1009,7 @@ export const arBase = {
   'account.notificationsOn': { kind: 'badge', text: 'تعمل' },
   'account.notificationsClosed': { kind: 'badge', text: 'مغلقة' },
   'account.hideAmountsHint': { kind: 'help', text: 'لا تظهر الأرقام المالية في التطبيق.' },
-  'account.versionLine': { kind: 'help', text: 'Micro، الإصدار {version}' },
+  'account.versionLine': { kind: 'help', text: 'مايكرو، الإصدار {version}' },
   'account.driverLine': { kind: 'help', text: 'السائق {number}' },
   'account.changePhoto': { kind: 'badge', text: 'غيّر الصورة' },
   'account.addPhoto': { kind: 'badge', text: 'أضف صورة' },
@@ -1026,6 +1043,7 @@ export const arBase = {
   'lab.scale100': { kind: 'button', text: '100%' },
   'lab.scale200': { kind: 'button', text: '200%' },
   'title.money': { kind: 'title', text: 'المبلغ' },
+  'title.beforeAfter': { kind: 'title', text: 'BeforeAfter' },
   'title.amountToggle': { kind: 'title', text: 'إخفاء المبالغ وإظهارها' },
   'title.statusBadge': { kind: 'title', text: 'شارة الحالة' },
   'state.tones': { kind: 'badge', text: 'النغمات' },
@@ -1185,7 +1203,7 @@ export const arBase = {
   'sr.notificationsCount': { kind: 'screen-reader', text: 'الإشعارات، {counted}' },
   'sr.askUnread': { kind: 'screen-reader', text: 'اسأل مايكرو، فيه جواب جديد' },
   'sr.financeNeedsYou': { kind: 'screen-reader', text: 'المالية، يحتاجك' },
-  'sr.askThinking': { kind: 'screen-reader', text: 'يعمل Micro على الجواب' },
+  'sr.askThinking': { kind: 'screen-reader', text: 'يعمل مايكرو على الجواب' },
   'sr.askAnswered': { kind: 'screen-reader', text: 'وصل الجواب' },
   'sr.quoteArrived': { kind: 'screen-reader', text: 'وصل عرض سعر من {name}' },
   'sr.searchResults': { kind: 'screen-reader', text: '{counted}' },

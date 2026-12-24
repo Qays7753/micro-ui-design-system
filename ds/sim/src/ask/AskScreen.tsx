@@ -1,68 +1,115 @@
 /**
- * AskScreen — S4 (خطة التطبيق 1.8): «اسأل مايكرو» شاشة كاملة.
+ * AskScreen — «اسأل مايكرو» شاشة كاملة (S4، K2) + طبقة الرحلة (0.20.0).
  *
  * K2 كاملة (DESIGN-STANDARD-4.0 K2) بالتراكوتا (القرار 17) — زر الإرسال
  * والإيقاف والميكروفون brand-signal-text والاقتراحات على brand-signal-tint
- * كلها من مكوّنات المكتبة (AskPanel A6 وAskAnswer suggestions†):
- * - K2.1: AskPanel شاشةً كاملة (العرض الوحيد بعد A13) — عمق يغطي النافذة كلها ويخفي
- *   TabBar؛ الاسم «اسأل مايكرو» (القرار 22) يبقى للقارئ (K2.7) والرأس
- *   رقاقة السياق «{الشاشة} · {المشروع} · {الدور}» (21.1) بلا عنوان مكتوب.
- * - K2.3: المحادثة ملتصقة بأسفل منطقتها — رسالة المستخدم، ثم التفكير
- *   (busy من ui.askPending — AskWatcher يحسم)، ثم الجواب بمكوّناته
- *   (AskAnswer وAskComputedResult وAskNavResult وAskLimit والمسودة).
- *   النقلة (AskNavResult) تغادر والمحادثة محفوظة — الجلسة في الوحدة
- *   تعيش إغلاق الشاشة وفتحها.
- * - K2.4: الاقتراحات داخل المحادثة وحدها (أزرار brand-signal-tint) —
- *   4 في المحادثة الفارغة فوق ترحيب «كيف أساعدك في {المشروع} اليوم؟»،
- *   و3 تحت آخر جواب، والضغط يُرسل مباشرة، ولا قائمة أسئلة منفصلة
- *   (الموجز §1.8: «داخل اسأل مايكرو فقط»).
- * - K2.5: مربع الكتابة من المكتبة — زر واحد يتبدل mic/send/stop؛
- *   الصوت له مكان واحد (لا زر «ابدأ الاستماع» في المحتوى — صف الصوت
- *   القديم حُذف)، والإيقاف يبقي ما كُتب ويضيف «أوقفت الإجابة.» و«أعد
- *   السؤال».
- * - K2.6: onHistory يفتح ورقة «المحادثات السابقة» (variant="detail"):
- *   أول صف «محادثة جديدة» بأيقونة plus، ثم محادثات الجلسة (أول سؤال
- *   والوقت)، والضغط يستعيدها.
+ * كلها من مكوّنات المكتبة (AskPanel A6 وAskAnswer):
+ * - K2.1: AskPanel شاشةً كاملة — الرأس سطران (§2.1: المشروع ثم «من:
+ *   {الشاشة}») بلا شعار، والاسم «اسأل مايكرو» للقارئ (K2.7).
+ * - K2.3/K2.4: المحادثة دورات — رسالة المستخدم بجهة النهاية (القرار 1)،
+ *   والتفكير (ت17 من ui.askPending)، والجواب بمكوّناته، والاقتراحات فوق
+ *   مربع الكتابة في الفراغ (75ز1) وتحت آخر جواب (74هـ).
+ * - K2.5: الإيقاف يبقي ما كُتب ويضيف «أوقفت الإجابة.» و«أعد السؤال».
+ * - K2.6: ورقة «المحادثات السابقة» (variant detail) تستعيد محادثات الجلسة.
  *
- * المسار الموجود (S3/الثالث): زر «اسأل» في الشريط يفتح ui/openSheet
- * 'ask' — هذه الشاشة هي ما يُركّب في مكانه (mount في Sheets.tsx، سطر
- * واحد)، والدخول من AskAboutThis يصل الحقل معدّلاً بلا إرسال (§7.10 ق1).
- * «اسأل» لكل دور في سياقه (21.1)؛ الزائر بلا «اسأل» أصلاً (P15/35) فلا
- * طريق إليها.
+ * الرحلة (MICRO-ASK-CHAT-1.0 §4/§5/§6 — القرار 84، أمر المالك):
+ * - نوايا س6/س7 وحدها («سجّل مصروف…» و«سجّل بيع…»، المالك) تدخل طبقة
+ *   الرحلة (journey.ts) قبل المحرك: الناقص يُسأل (المبلغ §4.2 في مربع
+ *   الكتابة، ثم الطرف بـ«بدون اسم»، ثم الصندوق بأزرار AskReplies §4.1)،
+ *   ثم بطاقة AskDraftCard (§5) — ولا نسخة يدوية: sim-ask-draft حُذف
+ *   كله (ك15)، والمحرك (answers.ts) لم يُمسّ: لا سؤال جديد ولا فعل
+ *   جديد، وسؤال الرحلة الموقوف يبقى نصاً (§4.1).
+ * - ك7/ك8: لا يُحفظ شيء قبل «تأكيد»، والزر وحده يؤكد (ضغطتان = فعل
+ *   واحد)، والتأكيد فعل واحد في الموزّع: عملية واحدة والرصيم يتغير مرة.
+ * - §6 (بلا الصف 5 — القرار 8: لا مبلغ يطير): الإيصال أولاً، ثم نزول
+ *   المحادثة معتمة (خروج الورقة نفسه — exit.lg)، والرقم القديم ظاهر
+ *   حتى تكتمل (ك10: الحركة تُسجَّل في onClosed لا قبله)، ثم يتغيّر
+ *   المبلغ بوميض Money نفسه، ثم إضاءة الصف والصندوق (LandedWatcher)،
+ *   ثم Toast «سُجّل المصروف» وفيه «تراجع» (ك11: من Toast ومن الإيصال
+ *   النتيجة نفسها — movement/undo يعكس العملية الواحدة).
+ * - ك12: مفتاح saveError في لوحة المحاكاة يفشل الحفظ — المحادثة لا
+ *   تُغلق والبيانات كما هي والبطاقة «لم يكتمل الحفظ».
+ * - §3.3: النص الإرشادي بحسب الموقف — «اسأل أو اطلب…» (قرار 9: الأفعال
+ *   تعمل فعلاً)، و«أو اكتب جوابك…» لسؤال ينتظر (ومنه بعد زر keyboard)،
+ *   و«أو اكتب ما تريد تغييره…» لبطاقة تنتظر. والاقتراحات تختفي ما دام
+ *   سؤال أو بطاقة ينتظر (ك3) وأثناء التسجيل (DECISIONS 2 — داخل اللوحة).
  */
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode, type Ref } from 'react';
 import {
   AskAnswer,
   AskComputedResult,
+  AskDraftCard,
   AskLimit,
   AskNavResult,
   AskPanel,
+  AskReplies,
   AskThinking,
   AskUserMessage,
-  Button,
   CopyIcon,
   Money,
   ObjectRow,
+  OpExpenseIcon,
+  OpSaleIcon,
   PlusIcon,
-  SegmentedControl,
   Sheet,
+  Toast,
 } from '@micro/ds';
+import type { AskDraftRow, SheetHandle } from '@micro/ds';
 import { useSim, useSimDispatch } from '../state/store';
 import { todayISO } from '../state/clock';
-import { PROJECTS, FUNDS } from '../data';
+import { PROJECTS, FUNDS, SIM_TODAY } from '../data';
 import { SCREEN_NAMES } from '../texts';
 import { moneyText } from '../screens/parts';
 import type { FundId } from '../data/types';
+import type { MovementInput, SimAction } from '../state/types';
 import { askRoleOf, availableQuestions } from './ask';
 import type { AskResult } from './types';
-import { time12 } from '../format';
+import { dateDisplay, time12 } from '../format';
+import { useToastExit } from '../motion/toastMotion';
+import {
+  JOURNEY_RECEIPT_HOLD_MS,
+  JOURNEY_SAVE_MS,
+  JOURNEY_TEXTS,
+  JOURNEY_THINK_MS,
+  JOURNEY_TOAST_MS,
+  __resetAskJourney,
+  askJourneyLive,
+  fundIdFromText,
+  journeyAbort,
+  journeyAnswer,
+  journeyArmLanding,
+  journeyCardReopen,
+  journeyDraftPatch,
+  journeyEditByWriting,
+  journeyStart,
+  journeyTakeLanding,
+  journeyToastSet,
+  journeyThinkingDone,
+  looksLikeNewQuestion,
+  nextJourneyMovementId,
+  nextJourneyStep,
+  parseAmountFils,
+  parseJourneyIntent,
+  useAskJourney,
+  journeyQuestionText,
+  type AskJourneyCardState,
+  type AskJourneyDraft,
+  type AskJourneyKind,
+  type AskJourneyNode,
+  type AskJourneyToast,
+} from './journey';
 
-/** دورة واحدة في المحادثة المفتوحة: سؤال المستخدم وجوابه وحالة إيقافه. */
+/** دورة واحدة في المحادثة المفتوحة: سؤال المستخدم وجوابه وحالة إيقافه،
+ *  وعقدة الرحلة إن كانت دورة فعل (سؤال مايكرو أو البطاقة). */
 export interface AskTurn {
   question: string;
   result: AskResult | null;
   stopped: boolean;
+  journey?: AskJourneyNode;
 }
+
+/** عقدة البطاقة (الفرع الثاني من AskJourneyNode) — لقطة مسودتها معها. */
+type CardNode = Extract<AskJourneyNode, { kind: 'card' }>;
 
 /** محادثة من محادثات الجلسة (K2.6): أول سؤالها ووقتها ودوراتها. */
 export interface AskConversationRecord {
@@ -77,7 +124,6 @@ export interface AskConversationRecord {
  * للمخزن الخارجي (useSyncExternalStore): كائن الجلسة على مستوى الوحدة
  * يُستبدل كاملاً بكل تغيير (لا تعديل من داخل المكوّن — react-hooks
  * immutability)، وكل استبدال يُبث للمشتركين فتُعاد قراءته في الرسم.
- * المحرك نفسه بلا حالات (ui.askResult متجر واحد) وكل دورة تحمل جوابها.
  */
 interface AskSession {
   open: AskTurn[];
@@ -104,9 +150,48 @@ export function useAskSession(): AskSession {
   return useSyncExternalStore(subscribeSession, () => session);
 }
 
-/** للاختبارات وحدها: جلسة الوحدة تعاد بين حالات الاختبار. */
+/** للاختبارات وحدها: جلسة الوحدة والرحلة تُعادان بين حالات الاختبار. */
 export function __resetAskSession() {
   writeSession({ open: [], history: [], active: null });
+  __resetAskJourney();
+}
+
+/** الجلسة الحالية من خارج المكوّنات — مؤقتات الرحلة تقرأ الأحدث دائماً
+ *  لا لقطة الرسم الذي وُلدت فيه (المتغير المحلي في المكوّن يظلله اسم
+ *  الجلسة في الوحدة). */
+function currentSession(): AskSession {
+  return session;
+}
+
+/** تعديل دورة واحدة في الجلسة (نسخ كاملة عبر writeSession) — يقرأ جلسة
+ *  الوحدة نفسها فتصحّ من المؤقتات بعد الفك أيضاً. */
+function patchTurn(index: number, patch: (turn: AskTurn) => AskTurn) {
+  const base = session;
+  const open = base.open.map((t, i) => (i === index ? patch(t) : t));
+  const active = base.active ? { ...base.active, turns: open } : null;
+  writeSession({
+    open,
+    active,
+    history: active ? base.history.map((r) => (r === base.active ? active : r)) : base.history,
+  });
+}
+
+/** حالة بطاقة الرحلة في دورتها — والمحفوظ يعلّق معرّف حركته معه (ك11). */
+function setCardStateAt(index: number, card: AskJourneyCardState, savedId?: string) {
+  patchTurn(index, (t) => {
+    const node = t.journey;
+    if (node?.kind !== 'card') return t;
+    return { ...t, journey: { ...node, card, ...(savedId !== undefined ? { savedId } : {}) } };
+  });
+}
+
+/** تعديل مسودة بطاقة في دورتها (أدوات التعديل §5.3 «تم»/الصندوق). */
+function patchTurnCard(index: number, patch: (node: CardNode) => CardNode) {
+  patchTurn(index, (t) => {
+    const node = t.journey;
+    if (node?.kind !== 'card') return t;
+    return { ...t, journey: patch(node) };
+  });
 }
 
 /** إلحاق جواب المخزن بدورته (من آخرها تنازلياً) — بنسخة جديدة بلا تعديل. */
@@ -134,6 +219,21 @@ function clockTime(): string {
   );
 }
 
+/** ك11: «تراجع» — من Toast ومن الإيصال النتيجة نفسها: العملية الواحدة
+ *  تعكس بالفعل نفسه في الموزّع (movement/undo)، والإيصال يصير «تراجعت
+ *  عنه»، وToast بلا زر يؤكد التراجع. */
+function undoJourneySave(dispatch: (action: SimAction) => void, movementId: string, undoneLabel: string) {
+  dispatch({ type: 'movement/undo', id: movementId });
+  for (let i = session.open.length - 1; i >= 0; i -= 1) {
+    const node = session.open[i]!.journey;
+    if (node?.kind === 'card' && node.savedId === movementId) {
+      setCardStateAt(i, 'undone');
+      break;
+    }
+  }
+  journeyToastSet({ label: undoneLabel, movementId, action: false, undoneLabel });
+}
+
 /** القرار 74(هـ): نص «انسخ» — الجواب كله نصاً واحداً كما تعرضه
  *  الشاشة: جُمله، ونتيجته المحسوبة، وجدوله، وبطاقة نقله (بلا عناصر
  *  الواجهة — لا «اضغط لفتح الكائن» ولا أزرار المسودة)، والمبالغ تخفى
@@ -152,7 +252,7 @@ function answerTextOf(
               ? piece.text
               : piece.t === 'amount'
                 ? `${hidden ? '—' : moneyText(piece.fils)} د`
-                : `${piece.signed > 0 ? `+${piece.signed}` : piece.signed}%`,
+                : `${Math.abs(piece.signed)}`,
           )
           .join(''),
       );
@@ -170,24 +270,17 @@ function answerTextOf(
       }
     } else if (part.kind === 'nav') {
       lines.push(part.label);
-    } else if (part.kind === 'draft') {
-      lines.push(
-        `${part.type === 'in' ? 'داخل' : 'خارج'} · ${part.note || '—'} · ${part.party ?? '—'} · ${
-          hidden ? '—' : moneyText(part.amount)
-        } د`,
-      );
     }
+    /* draft لم يعد له طريق هنا (ك15): نوايا س6/س7 تعترضها طبقة الرحلة
+       قبل المحرك، فلا جزء مسودة خام يصل الجواب أبداً. */
   }
   return lines.join('\n');
 }
 
 /** أسئلة الاقتراح (K2.4): دور المستخدم من محرك SA4، بلا ما سُئل.
- *  والزائر بلا اقتراحات على الشاشة أصلاً: P15/35 — دوره بلا «اسأل»،
- *  فالمحرك يعرف له س9 فقط ولا تُعرض له (لا يصل الشاشة أصلاً). */
+ *  والزائر بلا اقتراحات على الشاشة أصلاً: P15/35 — دوره بلا «اسأل». */
 /* 79د (MICRO-POLISH-R2 §6): الاقتراحات حسب الوقت — منطق في المحاكاة
-   وحده والواجهة لا تتغير: صباحاً (قبل 12) «شو عندي اليوم؟» أولًا
-   (أيقونة calendar)، ومساءً أسئلة الدخل أولًا (أيقونة chart). الأيقونة
-   الدلالية من مفردات 23.23 (calendar/chart/debt/fund-cash/note). */
+   وحده والواجهة لا تتغير. */
 type AskSuggestion = { text: string; icon?: 'calendar' | 'chart' | 'debt' | 'fund-cash' | 'note' };
 
 const SUGGESTION_ICONS: Record<string, NonNullable<AskSuggestion['icon']>> = {
@@ -208,7 +301,6 @@ function suggestionPool(role: string, asked: Set<string>): AskSuggestion[] {
   const all = availableQuestions(role as never)
     .map((q) => q.question)
     .filter((q) => !asked.has(q));
-  // الترتيب حسب الوقت: النهار يبدأ «بماذا عندي اليوم»، والمساء بالدخل.
   const morningFirst = ['شو عندي اليوم؟', 'شو مهامي اليوم؟'];
   const eveningFirst = ['كم دخل هذا الأسبوع؟', 'كم ربحت هالشهر؟', 'كم في الصناديق الآن؟'];
   const priority = morning ? morningFirst : eveningFirst;
@@ -218,6 +310,34 @@ function suggestionPool(role: string, asked: Set<string>): AskSuggestion[] {
   ];
   return ordered.map((text) => ({ text, icon: SUGGESTION_ICONS[text] }));
 }
+
+/** القرار 85 §2.6 (اسأل): معنى النتيجة المحسوبة من سطر الطريق نفسه —
+ *  «حركات «داخل»» دخل، و«خارج» خرج، و«تحويل» تحويل؛ وما سوى ذلك
+ *  فعادي («إن لم يُعرف المعنى فعادي») — الجملة المكتوبة تبقى بلون
+ *  النص دائماً. */
+function computedDirectionOf(source: string): 'in' | 'out' | 'transfer' | undefined {
+  if (source.includes('داخل')) return 'in';
+  if (source.includes('خارج')) return 'out';
+  if (source.includes('تحويل')) return 'transfer';
+  return undefined;
+}
+
+/** القرار 85 §2.6: معنى أعمدة الجدول من رأسه — «الداخل» و«المدفوع»
+ *  دخل (و«المتبقي» مستحق لك)، و«الخارج» خرج؛ وأرصدة الصناديق وكل ما
+ *  سواها عادي. */
+function tableDirectionOf(headers: readonly string[]): 'in' | 'out' | undefined {
+  const head = headers.join('·');
+  if (head.includes('الداخل') || head.includes('المدفوع') || head.includes('المتبقي')) return 'in';
+  if (head.includes('الخارج')) return 'out';
+  return undefined;
+}
+
+/** عنوان البطاقة وسطر Toast بحسب الفعل (§5.1/§6). */
+const titleOf = (kind: AskJourneyKind) => (kind === 'out' ? JOURNEY_TEXTS.titleOut : JOURNEY_TEXTS.titleIn);
+const reviewTextOf = (kind: AskJourneyKind) => (kind === 'out' ? JOURNEY_TEXTS.reviewOut : JOURNEY_TEXTS.reviewIn);
+const toastLabelOf = (kind: AskJourneyKind) => (kind === 'out' ? JOURNEY_TEXTS.toastOut : JOURNEY_TEXTS.toastIn);
+const undoneLabelOf = (kind: AskJourneyKind) =>
+  kind === 'out' ? JOURNEY_TEXTS.toastUndoneOut : JOURNEY_TEXTS.toastUndoneIn;
 
 export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
   const state = useSim();
@@ -230,7 +350,6 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
     if (prefill) dispatch({ type: 'ui/askPrefill', question: null });
     return prefill ?? '';
   });
-  const [draftFund, setDraftFund] = useState<FundId | undefined>(undefined);
   // K2.6: ورقة المحادثات السابقة فوق الشاشة (sheet-2).
   const [historyOpen, setHistoryOpen] = useState(false);
   const [resumed, setResumed] = useState<AskConversationRecord | null>(null);
@@ -251,12 +370,48 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
     if (copiedTimer.current !== null) window.clearTimeout(copiedTimer.current);
     copiedTimer.current = window.setTimeout(() => setCopiedTurn(null), 2000);
   };
+
+  /* ══ الرحلة: الحالة الحية ومحرك الشاشة (§4/§5/§6) ═══════════════════ */
+
+  const journey = useAskJourney();
+  /** ك3: سؤال أو بطاقة تنتظر (أو تفكيرها) — لا اقتراحات في الصفحة. */
+  const journeyHolds = journey.step !== 'idle';
+
+  /* زر keyboard في وضع المبلغ (§4.2): الوضع ملك الشاشة — خروجه يبقى
+   *  حتى يتجاوز السؤال (ومنه يعود النص الإرشادي «أو اكتب جوابك…»). لا
+   *  مؤثر إعادة: كل انتقال للخطوة يصفره في مكانه (startJourney وجواب
+   *  المبلغ) فلا setState داخل effect. */
+  const [amountKeyboard, setAmountKeyboard] = useState(false);
+
+  /* §4.1: نبضة الجواب المختار — الشكل يعزف 200 ثم يصير الاختيار رسالة
+   *  المستخدم (المكوّن علّق أزراره بنفسه حتى التبديل). */
+  const replyBeat = useRef<number | null>(null);
+  useEffect(
+    () => () => {
+      if (replyBeat.current !== null) window.clearTimeout(replyBeat.current);
+    },
+    [],
+  );
+
+  /* §5.3 التعديل: قيمة المبلغ في المحرر (AmountField يقولها عبر onChange)
+   *  ولقطة «تراجع عن التعديل» — على المراجع لا الحالة. */
+  const editAmount = useRef<string | null>(null);
+  const editSnapshot = useRef<AskJourneyDraft | null>(null);
+
+  /* §5.3 ورقة الصندوق في وضع التعديل (كل صف يفتح أداته). */
+  const [fundSheetIndex, setFundSheetIndex] = useState<number | null>(null);
+
+  /* §6 (بلا الصف 5): خروج المحادثة في الهبوط يمرّ بمسار الورقة نفسه
+   *  (close() الحتمي — الخروج الحقيقي exit.lg: انزلاق الطبقة وتلاشي
+   *  الستار = «تنزل معتمة» 81و) لا بقفزة فوقه، فيصل onClosed بعد اكتمال
+   *  النزول فيهبط الفعل والرقم القديم ظاهر (ك10). */
+  const panelRef = useRef<SheetHandle | null>(null);
+
   const session = useAskSession();
   const turns = session.open;
 
   /** Commit the open conversation once: the module session AND the record
-   *  of the conversation it belongs to (K2.6's resume reads the turns) —
-   *  بنسخ كاملة عبر writeSession (لا تعديل كائن خارج المكوّن). */
+   *  of the conversation it belongs to (K2.6's resume reads the turns). */
   const commit = (next: AskTurn[]) => {
     const active = session.active ? { ...session.active, turns: next } : null;
     writeSession({
@@ -266,54 +421,10 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
     });
   };
 
-  // ح41 (ملحق 1.1 §3): فتح «اسأل» يسجّل يومه لأهلية الدعوة.
-  useEffect(() => {
-    dispatch({ type: 'ask/openedDay', day: todayISO() });
-  }, [dispatch]);
-
-  // ت17: التفكير من الطلب في المخزن (لا محلياً) — AskWatcher يحسمه بعد
-  // ASK_DELAY_MS حتى لو أُغلقت الشاشة، وطلب جديد يستبدل المعلّق.
-  const pending = state.ui.askPending;
-  const storeResult = state.ui.askResult;
-  const lastTurn = turns.length > 0 ? turns[turns.length - 1]! : null;
-  // K2.5: بعد الإيقاف لا busy — الزر يعود mic/send والحقل يبقي ما كُتب،
-  // وطلب الإيقاف القديم يظل في المخزن حتى يحسمه المراقب (ت17).
-  const thinking = pending !== null && !(lastTurn?.stopped && pending === lastTurn.question);
-
-  // الجواب يصل إلى المخزن مرة واحدة لكل طلب — يُلحق بدورته (من آخرها
-  // تنازلياً: سؤال الإيقاف القديم يلحق دوره لا دورة سؤال أحدث).
-  const answeredRef = useRef<{ q: string; done: boolean } | null>(null);
-  useEffect(() => {
-    if (storeResult === null) return;
-    const entry = answeredRef.current;
-    if (!entry || entry.done) return;
-    entry.done = true;
-    writeSession(attachResult(session, entry.q, storeResult));
-  }, [storeResult, session]);
-
-  const role = askRoleOf(state);
-  // R4-42: المورد بلا مشروع (القرار 50) — اسم عمله في سطر الرأس الأول
-  // لا احتياط لاتيني يقرأ كأنه اسم مشروع. وقرار 73و: الاحتياط «مايكرو»
-  // بالعربية حيث يقع.
-  const SUPPLIER_BUSINESS_NAME = 'مخبز الأصيل للجملة';
-  const projectName =
-    role === 'supplier'
-      ? SUPPLIER_BUSINESS_NAME
-      : PROJECTS.find((pr) => pr.id === state.project)?.name ?? 'مايكرو';
-  /* §2.1 (MICRO-ASK-CHAT-1.0): الرأس سطران — المشروع (label-strong) في
-   * الأول، وتحته «من: {الشاشة التي فُتحت منها المحادثة}». الدور لم يعد
-   * في الرأس (الكلمة واحدة زائدة عن سطرَي القرار). */
-  const screenName = SCREEN_NAMES[state.ui.screen as keyof typeof SCREEN_NAMES] ?? projectName;
-  const contextLabel = projectName;
-  const contextCaption = `من: ${screenName}`;
-  const hidden = state.amountsHidden;
-
-  const send = (text: string) => {
-    const q = text.trim();
-    if (!q || thinking) return;
-    const next = [...turns, { question: q, result: null, stopped: false }];
-    // K2.6: أول سؤال في محادثة جديدة يسجّلها — محادثة مستأنفة تسجل
-    // مستأنفها (تُفتح دورة سؤالها الجديد فوق دوراتها المستعادة).
+  /** إلحاق رسالة مستخدم دورةً جديدة — وتسجيل المحادثة الأولى (K2.6):
+   *  مسار المحرك والرحلة سواء. */
+  const appendUserTurn = (q: string): AskTurn[] => {
+    const next: AskTurn[] = [...turns, { question: q, result: null, stopped: false }];
     if (turns.length === 0) {
       const record: AskConversationRecord = resumed
         ? { ...resumed, at: clockTime(), turns: next }
@@ -329,27 +440,354 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
     } else {
       commit(next);
     }
+    return next;
+  };
+
+  // ح41 (ملحق 1.1 §3): فتح «اسأل» يسجّل يومه لأهلية الدعوة.
+  useEffect(() => {
+    dispatch({ type: 'ask/openedDay', day: todayISO() });
+  }, [dispatch]);
+
+  // ت17: التفكير من الطلب في المخزن (لا محلياً) — AskWatcher يحسمه بعد
+  // ASK_DELAY_MS حتى لو أُغلقت الشاشة، وطلب جديد يستبدل المعلّق.
+  const pending = state.ui.askPending;
+  const storeResult = state.ui.askResult;
+  const lastTurn = turns.length > 0 ? turns[turns.length - 1]! : null;
+  // K2.5: بعد الإيقاف لا busy — الزر يعود mic/send والحقل يبقي ما كُتب.
+  const thinking = pending !== null && !(lastTurn?.stopped && pending === lastTurn.question);
+
+  // الجواب يصل إلى المخزن مرة واحدة لكل طلب — يُلحق بدورته (من آخرها
+  // تنازلياً: سؤال الإيقاف القديم يلحق دوره لا دورة سؤال أحدث).
+  const answeredRef = useRef<{ q: string; done: boolean } | null>(null);
+  useEffect(() => {
+    if (storeResult === null) return;
+    const entry = answeredRef.current;
+    if (!entry || entry.done) return;
+    entry.done = true;
+    writeSession(attachResult(session, entry.q, storeResult));
+  }, [storeResult, session]);
+
+  const role = askRoleOf(state);
+  // R4-42: المورد بلا مشروع (القرار 50) — اسم عمله في سطر الرأس الأول.
+  const SUPPLIER_BUSINESS_NAME = 'مخبز الأصيل للجملة';
+  const projectName =
+    role === 'supplier'
+      ? SUPPLIER_BUSINESS_NAME
+      : PROJECTS.find((pr) => pr.id === state.project)?.name ?? 'مايكرو';
+  /* §2.1 (MICRO-ASK-CHAT-1.0): الرأس سطران — المشروع (label-strong) في
+   * الأول، وتحته «من: {الشاشة التي فُتحت منها المحادثة}». */
+  const screenName = SCREEN_NAMES[state.ui.screen as keyof typeof SCREEN_NAMES] ?? projectName;
+  const contextLabel = projectName;
+  const contextCaption = `من: ${screenName}`;
+  const hidden = state.amountsHidden;
+
+  /** تحويل رسالة إلى المحرك بعد مغادرة الرحلة — سؤال الرحلة يبقى نصاً
+   *  (§4.1 «غيّر الموضوع»)، والجواب يجيء كأي إرسال. */
+  const divertToEngine = (q: string) => {
     answeredRef.current = { q, done: false };
     dispatch({ type: 'ui/askSubmit', question: q });
   };
 
-  const amountNode = (fils: number): ReactNode => <Money value={moneyText(fils)} />;
+  /** وصل عقدة الرحلة إلى دورتها (آخر دورة) بعد مهلة التفكير — لا عقدة
+   *  لو أُوقفت الإجابة أو غادر المستخدم الرحلة (المخزن الحي هو الحكم).
+   *  المؤقت يقرأ جلسة الوحدة الحالية (currentSession) لا لقطة الرسم. */
+  const scheduleJourneyNode = (build: () => AskJourneyNode) => {
+    window.setTimeout(() => {
+      if (!askJourneyLive().thinking) return;
+      const open = currentSession().open;
+      const last = open[open.length - 1];
+      if (!last || last.stopped) {
+        journeyAbort();
+        return;
+      }
+      patchTurn(open.length - 1, (t) => ({ ...t, journey: build() }));
+      journeyThinkingDone();
+    }, JOURNEY_THINK_MS);
+  };
 
-  // K2.4: أسئلة الاقتراح — تحت آخر جواب حتى 3 (بلا ما سُأل). الاقتراح
-  // يُرسل مباشرة، وأي إرسال يخفيها من مكانها. اقتراحات المحادثة الفارغة
-  // (حتى 4) صارت من منطقة الكتابة العائمة (75ز1) لا من هنا.
+  /** أزرار جواب الخطوة (§4.1): الصناديق بأسمائها (2-5 خيارات قصيرة)،
+   *  والأشخاص بأسماء الحية + «بدون اسم» (أمر المالك — دائماً معها). */
+  const replyOptionsFor = (step: 'party' | 'fund'): string[] => {
+    if (step === 'fund') return FUNDS.map((f) => f.name);
+    const known = [...new Set(state.movements.filter((m) => m.party).map((m) => m.party!))].slice(0, 4);
+    return [...known, JOURNEY_TEXTS.noName];
+  };
+
+  /** ما يقوله مايكرو بعد جواب خطوة عمِل: السؤال التالي الناقص أو البطاقة
+   *  (لقطة المسودة الحية مع العقدة — العرض مستقل عن المخزن بعدها). */
+  const afterStepAnswer = () => {
+    const liveJourney = askJourneyLive();
+    const draft = liveJourney.draft;
+    if (draft === null) return;
+    const step = nextJourneyStep(draft);
+    if (step === null) {
+      scheduleJourneyNode(() => ({ kind: 'card', text: reviewTextOf(draft.kind), card: 'pending', draft }));
+    } else {
+      scheduleJourneyNode(() => ({
+        kind: 'question',
+        step,
+        text: journeyQuestionText(step, draft.kind),
+        ...(step === 'amount' ? {} : { options: replyOptionsFor(step) }),
+      }));
+    }
+  };
+
+  /** بداية الرحلة: نية س6/س7 من الرسالة — الناقص يُسأل بعد التفكير، أو
+   *  البطاقة مباشرة إن اكتملت من كلام المستخدم نفسه. */
+  const startJourney = (draft: AskJourneyDraft, message: string) => {
+    appendUserTurn(message);
+    journeyStart(draft);
+    setAmountKeyboard(false);
+    const step = nextJourneyStep(draft);
+    if (step === null) {
+      scheduleJourneyNode(() => ({ kind: 'card', text: reviewTextOf(draft.kind), card: 'pending', draft }));
+    } else {
+      scheduleJourneyNode(() => ({
+        kind: 'question',
+        step,
+        text: journeyQuestionText(step, draft.kind),
+        ...(step === 'amount' ? {} : { options: replyOptionsFor(step) }),
+      }));
+    }
+  };
+
+  /** جواب خطوة منتظرة — من زر أو كتابة: القيمة تُقرأ من الجواب، وسؤال
+   *  جديد يدير الرسالة إلى المحرك، وما لا يحمل قيمة يُعاد سؤاله (لا
+   *  بيانات مخترعة ولا قفز فوق ناقص). */
+  const answerJourneyStep = (answer: string) => {
+    const draft = journey.draft;
+    if (draft === null) return;
+    const divertIfQuestion = () => {
+      appendUserTurn(answer);
+      journeyAbort();
+      divertToEngine(answer);
+    };
+    if (journey.step === 'amount') {
+      const fils = parseAmountFils(answer);
+      if (fils !== null) {
+        appendUserTurn(answer);
+        setAmountKeyboard(false); // الخطوة تجاوزت المبلغ
+        journeyAnswer({ amount: fils });
+        afterStepAnswer();
+      } else if (looksLikeNewQuestion(answer)) {
+        divertIfQuestion();
+      } else {
+        appendUserTurn(answer);
+        journeyAnswer({});
+        scheduleJourneyNode(() => ({
+          kind: 'question',
+          step: 'amount',
+          text: journeyQuestionText('amount', draft.kind),
+        }));
+      }
+      return;
+    }
+    if (journey.step === 'fund') {
+      const fund = fundIdFromText(answer);
+      if (fund !== null) {
+        appendUserTurn(answer);
+        journeyAnswer({ fund });
+        afterStepAnswer();
+      } else if (looksLikeNewQuestion(answer)) {
+        divertIfQuestion();
+      } else {
+        appendUserTurn(answer);
+        journeyAnswer({});
+        scheduleJourneyNode(() => ({
+          kind: 'question',
+          step: 'fund',
+          text: journeyQuestionText('fund', draft.kind),
+          options: replyOptionsFor('fund'),
+        }));
+      }
+      return;
+    }
+    // party: كل جواب اسم («بدون اسم» → null — أمر المالك).
+    if (looksLikeNewQuestion(answer)) {
+      divertIfQuestion();
+      return;
+    }
+    appendUserTurn(answer);
+    journeyAnswer({ party: answer === JOURNEY_TEXTS.noName ? null : answer });
+    afterStepAnswer();
+  };
+
+  /** §4.1: الجواب من الأزرار — الشكل المختار يعزف 200 ثم يصير القيمة
+   *  رسالة المستخدم (النبضة ملك المكوّن حتى التبديل). */
+  const onReplyPress = (label: string) => {
+    if (replyBeat.current !== null) return;
+    replyBeat.current = window.setTimeout(() => {
+      replyBeat.current = null;
+      answerJourneyStep(label);
+    }, 200);
+  };
+
+  /** §5.3 التعديل بالكتابة: «خليها 8» / «من الحساب» — البطاقة نفسها
+   *  تنتقل إلى آخر المحادثة بقيمتها الجديدة (لا نسختان: العقدة القديمة
+   *  تُقصف). سؤال جديد يتركها «تُركت» (held) ويدير الرسالة للمحرك. */
+  const journeyWrittenEdit = (q: string) => {
+    const amount = parseAmountFils(q);
+    const fund = fundIdFromText(q);
+    let cardIndex = -1;
+    for (let i = turns.length - 1; i >= 0; i -= 1) {
+      const node = turns[i]!.journey;
+      if (node?.kind === 'card' && (node.card === 'pending' || node.card === 'failed' || node.card === 'offline')) {
+        cardIndex = i;
+        break;
+      }
+    }
+    if (amount === null && fund === null) {
+      appendUserTurn(q);
+      if (cardIndex >= 0) setCardStateAt(cardIndex, 'held');
+      journeyAbort();
+      divertToEngine(q);
+      return;
+    }
+    appendUserTurn(q);
+    journeyEditByWriting({ ...(amount !== null ? { amount } : {}), ...(fund !== null ? { fund } : {}) });
+    const draft = askJourneyLive().draft;
+    if (draft === null) return;
+    if (cardIndex >= 0) {
+      patchTurn(cardIndex, (t) => ({ ...t, journey: undefined }));
+    }
+    scheduleJourneyNode(() => ({ kind: 'card', text: JOURNEY_TEXTS.edited, card: 'pending', draft }));
+  };
+
+  /** §5.3/ك7/ك8: «تأكيد» — لا شيء قبله، والزر وحده يؤكد، وفعل واحد في
+   *  الموزّع (عملية واحدة والرصيم يتغير مرة). الفشل من مفتاح saveError
+   *  في لوحة المحاكاة (ك12): المحادثة لا تُغلق والبيانات كما هي. */
+  const confirmJourney = (turnIndex: number, draft: AskJourneyDraft) => {
+    if (draft.amount === null || draft.fund === null) return;
+    if (state.toggles.offline) return; // وضع offline يمنع الزر أصلاً (§5.3).
+    const amount: number = draft.amount;
+    const fund: FundId = draft.fund;
+    setCardStateAt(turnIndex, 'sending');
+    window.setTimeout(() => {
+      if (state.toggles.saveError) {
+        // ك12: «لم يكتمل الحفظ. لم يتغير شيء في أرقامك.»
+        setCardStateAt(turnIndex, 'failed');
+        return;
+      }
+      // §6 خطوة 1: الخادم أجاب — البطاقة تنطوي إلى الإيصال (خطوة 2).
+      const input: MovementInput = {
+        type: draft.kind,
+        fund,
+        amount,
+        party: draft.party ?? null,
+        note: draft.note,
+      };
+      const movementId = nextJourneyMovementId(state.movements);
+      setCardStateAt(turnIndex, 'saved', movementId);
+      journeyArmLanding({
+        input,
+        movementId,
+        title: titleOf(draft.kind),
+        label: toastLabelOf(draft.kind),
+        undoneLabel: undoneLabelOf(draft.kind),
+      });
+      journeyAbort(); // الرحلة انتهت — الإيصال يحمل بياناته بنفسه.
+      // §6 خطوة 2: ثبات الإيصال (receipt-hold) ثم الهبوط — المحادثة
+      // تنزل معتمة بخروج الورقة نفسه (exit.lg — 81و: لا تلاشٍ متقاطع).
+      window.setTimeout(() => panelRef.current?.close?.(), JOURNEY_RECEIPT_HOLD_MS);
+    }, JOURNEY_SAVE_MS);
+  };
+
+  /** زر البطاقة الأول بحسب حالتها: «تأكيد» (وأعد المحاولة) أو «تم» في
+   *  التعديل، و«افتحها» على إيصال «تُركت» (§5.3). */
+  const onCardPrimary = (turnIndex: number, node: CardNode) => {
+    if (node.card === 'editing') {
+      // «تم»: قيمة المحرر تهبط على المسودة (الحية والعقدة معاً).
+      const amount = editAmount.current !== null ? parseAmountFils(editAmount.current) : null;
+      journeyDraftPatch({ ...(amount !== null ? { amount } : {}) });
+      const liveDraft = askJourneyLive().draft;
+      if (liveDraft !== null) patchTurnCard(turnIndex, (n) => ({ ...n, card: 'pending', draft: liveDraft }));
+      editAmount.current = null;
+      editSnapshot.current = null;
+      return;
+    }
+    if (node.card === 'held') {
+      journeyCardReopen();
+      setCardStateAt(turnIndex, 'pending');
+      return;
+    }
+    confirmJourney(turnIndex, node.draft);
+  };
+
+  /** «تعديل» (§5.3): لقطة ما قبله للتراجع، وكل صف يفتح أداته. */
+  const onCardEdit = (turnIndex: number, node: CardNode) => {
+    editSnapshot.current = node.draft;
+    editAmount.current = null;
+    setCardStateAt(turnIndex, 'editing');
+  };
+
+  /** «إلغاء» — وفي التعديل «تراجع عن التعديل»: المسودة تعود كما كانت. */
+  const onCardCancel = (turnIndex: number, node: CardNode) => {
+    if (node.card === 'editing') {
+      const restore = editSnapshot.current ?? node.draft;
+      journeyDraftPatch(restore);
+      patchTurnCard(turnIndex, (n) => ({ ...n, card: 'pending', draft: restore }));
+      editSnapshot.current = null;
+      editAmount.current = null;
+      return;
+    }
+    setCardStateAt(turnIndex, 'cancelled');
+    journeyAbort();
+  };
+
+  /** «تراجع» الإيصال (§5.4) — ك11: من Toast ومن الإيصال سواء. */
+  const onCardUndo = (node: CardNode) => {
+    if (node.savedId === undefined) return;
+    undoJourneySave(dispatch, node.savedId, undoneLabelOf(node.draft.kind));
+  };
+
+  const send = (text: string) => {
+    const q = text.trim();
+    if (!q || thinking || journey.thinking) return;
+    // الرحلة أولاً: بطاقة تنتظر → تعديل بالكتابة؛ سؤال ينتظر → جوابه.
+    if (journey.step === 'card') {
+      journeyWrittenEdit(q);
+      return;
+    }
+    if (journey.step !== 'idle') {
+      answerJourneyStep(q);
+      return;
+    }
+    // نية س6/س7 (المالك وحده — بقية الأدوار يحفظ المحرك صلاحياتها).
+    if (role === 'owner') {
+      const intent = parseJourneyIntent(q);
+      if (intent) {
+        startJourney(intent, q);
+        return;
+      }
+    }
+    appendUserTurn(q);
+    answeredRef.current = { q, done: false };
+    dispatch({ type: 'ui/askSubmit', question: q });
+  };
+
+  const amountNode = (fils: number, direction?: 'in' | 'out'): ReactNode => (
+    <Money value={moneyText(fils)} direction={direction} />
+  );
+
+  // K2.4: أسئلة الاقتراح — تحت آخر جواب حتى 3 (بلا ما سُأل)، وتختفي
+  // ما دام سؤال أو بطاقة ينتظر (ك3 — وأثناء التسجيل داخل اللوحة).
   const asked = new Set(turns.map((t) => t.question));
   const suggestions =
-    lastTurn && lastTurn.result !== null && lastTurn.result.status === 'unknown'
+    !journeyHolds && lastTurn && lastTurn.result !== null && lastTurn.result.status === 'unknown'
       ? lastTurn.result.available.map((a) => a.question).slice(0, 3)
-      : lastTurn && lastTurn.result !== null && lastTurn.result.status === 'answer' && !thinking
+      : !journeyHolds && lastTurn && lastTurn.result !== null && lastTurn.result.status === 'answer' && !thinking
         ? suggestionPool(role, asked).slice(0, 3)
         : [];
   const onSuggestion = (text: string) => send(text);
 
-  // K2.5: الإيقاف يبقي ما كُتب ويضيف «أوقفت الإجابة.» و«أعد السؤال» —
-  // الطلب في المخزن يظل (ت17) والدورة تعرض الإيقاف بدل جوابه.
+  // K2.5: الإيقاف — جواب المحرك أو سؤال رحلة يفكر: ما كُتب يبقي،
+  // والدورة تعرض إيقافها («أعد السؤال» يعيد الرسالة نفسها).
   const stopAnswer = () => {
+    if (journey.thinking) {
+      patchTurn(turns.length - 1, (t) => ({ ...t, stopped: true }));
+      journeyAbort();
+      return;
+    }
     if (!lastTurn) return;
     commit([...turns.slice(0, -1), { ...lastTurn, stopped: true }]);
     dispatch({ type: 'ui/askClear' });
@@ -361,12 +799,24 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
     setResumed(null);
     setHistoryOpen(false);
     dispatch({ type: 'ui/askClear' });
+    journeyAbort();
   };
   const resumeConversation = (record: AskConversationRecord) => {
     writeSession({ ...session, open: [...record.turns], active: record });
     setResumed(record);
     setHistoryOpen(false);
+    journeyAbort();
   };
+
+  /* §3.3: النص الإرشادي بحسب الموقف — قرار 9: الأفعال تعمل فعلاً فالنص
+   *  العادي «اسأل أو اطلب…»، وسؤال مايكرو ينتظر «أو اكتب جوابك…» (ومنه
+   *  بعد زر keyboard في وضع المبلغ)، والبطاقة «أو اكتب ما تريد تغييره…». */
+  const placeholder =
+    journey.step === 'card'
+      ? JOURNEY_TEXTS.hintCard
+      : journey.step !== 'idle'
+        ? JOURNEY_TEXTS.hintQuestion
+        : JOURNEY_TEXTS.hintNormal;
 
   const renderAnswerParts = (result: Extract<AskResult, { status: 'answer' }>) =>
     result.parts.map((part, j) => {
@@ -377,9 +827,14 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
               piece.t === 'word' ? (
                 <span key={k}>{piece.text}</span>
               ) : piece.t === 'amount' ? (
+                /* §2.6 (القرار 85): المبلغ داخل الجملة بلون النص — الفعل
+                   يقول الاتجاه («دفعت 3.000»). */
                 <bdi key={k} dir="ltr">{hidden ? '—' : moneyText(piece.fils)} د</bdi>
               ) : (
-                <bdi key={k} dir="ltr">{piece.signed > 0 ? `+${piece.signed}` : piece.signed}%</bdi>
+                /* §2.6: النسبة ليست مبلغاً — رقم مجرد بلا «+» ولا إشارة
+                   («18% أعلى من أمس»): علامة % تأتي من كلمة المحرك
+                   المجاورة لا من هنا (رُصد حياً: إضافتها هنا تضاعفها). */
+                <bdi key={k} dir="ltr">{Math.abs(piece.signed)}</bdi>
               ),
             )}
           </p>
@@ -391,6 +846,9 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
             key={j}
             label="النتيجة"
             value={hidden ? '—' : moneyText(part.fils)}
+            /* §2.6: النتيجة وحدها تأخذ لونها — المبلغ ومعناه يُمرّران
+               معاً، والمجهول عادي. */
+            direction={computedDirectionOf(part.source)}
             trailing="د"
             items={{ caption: part.source, rows: [] }}
           />
@@ -398,9 +856,10 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
       }
       if (part.kind === 'table') {
         /* 79 (§6، ف8): الجدول بلا صندوق — سطر رأس type.caption بلون
-            text-secondary، ثم صفوف بحشوة space.8 عمودياً (نحو 40، لا
-            صف قابل للضغط 56)، والقيمة type.amount-row في النهاية،
-            وفاصل line-table بين الصفوف. حتى 7 صفوف (§6). */
+            text-secondary، ثم صفوف بحشوة space.8 عمودياً، والقيمة
+            type.amount-row في النهاية، وفاصل line-table بين الصفوف.
+            §2.6 (القرار 85): صفوف الجدول تأخذ ألوانها من معنى رأسها. */
+        const tableDirection = tableDirectionOf(part.headers);
         return (
           <div key={j} className="sim-ask-table">
             <p className="sim-ask-table-head">{part.headers.join(' · ')}</p>
@@ -409,7 +868,7 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
                 <div key={r} className="sim-ask-table-row">
                   <span className="sim-ask-table-label">{'text' in row[0]! ? row[0].text : ''}</span>
                   <span className="sim-ask-table-value">
-                    {row[1] ? ('amount' in row[1] ? amountNode(row[1].amount) : row[1].text) : undefined}
+                    {row[1] ? ('amount' in row[1] ? amountNode(row[1].amount, tableDirection) : row[1].text) : undefined}
                   </span>
                 </div>
               ))}
@@ -418,8 +877,7 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
         );
       }
       if (part.kind === 'nav') {
-        /* 79 (§6، ف5): «اضغط لفتح الكائن» حُذفت — الصف نفسه يُفتح،
-            ولا كلمة تقنية في نص يراه المستخدم. */
+        /* 79 (§6، ف5): «اضغط لفتح الكائن» حُذفت — الصف نفسه يُفتح. */
         return (
           <AskNavResult
             key={j}
@@ -428,82 +886,92 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
           />
         );
       }
-      if (part.kind === 'draft') {
-        /* 79 (§6، ف4/ف15): المسودة الشيء الوحيد في المحادثة الذي له
-            صندوق — شيء سيُحفظ لا كلام: صفوف مفتاح وقيمة (caption و
-            body): النوع، والبند، والمبلغ، والصندوق. أي قيمة مفقودة
-            «—» بجانب اسمها (ف4: لا «—» سائبة). أزرار primary sm
-            «احفظ» وsecondary sm «عدّل» — لا زر بعرض الشاشة (ف15). */
-        return (
-          <div key={j} className="sim-ask-draft">
-            <div className="sim-ask-draft-row">
-              <span className="sim-ask-draft-key">النوع</span>
-              <span className="sim-ask-draft-val">{part.type === 'in' ? 'داخل' : 'خارج'}</span>
-            </div>
-            <div className="sim-ask-draft-row">
-              <span className="sim-ask-draft-key">البند</span>
-              <span className="sim-ask-draft-val">{part.note ?? '—'}</span>
-            </div>
-            <div className="sim-ask-draft-row">
-              <span className="sim-ask-draft-key">المبلغ</span>
-              <span className="sim-ask-draft-val">{amountNode(part.amount)}</span>
-            </div>
-            <div className="sim-ask-draft-row">
-              <span className="sim-ask-draft-key">الصندوق</span>
-              <span className="sim-ask-draft-val">{part.fund ?? '—'}</span>
-            </div>
-            {part.fund === null ? (
-              <div className="sim-ask-draft-row">
-                <span className="sim-ask-draft-key">اختر الصندوق</span>
-                <span className="sim-ask-draft-val">
-                  <SegmentedControl
-                    leading={FUNDS.map((f) => ({ value: f.id, label: f.name }))}
-                    value={draftFund ?? ''}
-                    onChange={(v) => setDraftFund(v as FundId)}
-                    label="الصندوق"
-                  />
-                </span>
-              </div>
-            ) : null}
-            <div className="sim-ask-draft-actions">
-              <Button
-                variant="primary"
-                size="sm"
-                disabled={part.fund === null && draftFund === undefined}
-                onPress={() => {
-                  const fund =
-                    part.fund === null ? draftFund : (FUNDS.find((f) => f.name === part.fund)?.id ?? undefined);
-                  if (part.fund === null && !fund) return;
-                  dispatch({
-                    type: 'movement/save',
-                    input: {
-                      type: part.type,
-                      fund: fund as FundId | undefined,
-                      amount: part.amount,
-                      party: part.party,
-                      note: part.note,
-                    },
-                  });
-                  /* ح40: الحفظ يغلق الشاشة (سلوك SaveButton السابق
-                     closeSheetOnShown) — اللمسة الأخيرة ثم الخروج. */
-                  onDismiss();
-                }}
-              >
-                احفظ
-              </Button>
-              <Button variant="secondary" size="sm" onPress={() => dispatch({ type: 'ui/openSheet', id: 'movementForm' })}>
-                عدّل
-              </Button>
-            </div>
-          </div>
-        );
-      }
+      /* draft: ك15 — لا مسودة خام في المحاكي؛ نوايا س6/س7 تعترضها طبقة
+         الرحلة قبل المحرك فلا يصل هذا الفرع أبداً. */
       return null;
     });
+
+  /** صفوف البطاقة (§5.1): البند، والعميل (للداخل المسمّى)، والصندوق
+   *  (يفتح ورقته في التعديل — كل صف يفتح أداته §5.3)، والتاريخ. */
+  const cardRowsOf = (draft: AskJourneyDraft, turnIndex: number, shown: AskJourneyCardState): AskDraftRow[] => {
+    const rows: AskDraftRow[] = [{ label: JOURNEY_TEXTS.rowNote, value: draft.note }];
+    if (draft.kind === 'in' && draft.party) {
+      rows.push({ label: JOURNEY_TEXTS.rowParty, value: draft.party });
+    }
+    rows.push({
+      label: JOURNEY_TEXTS.rowFund,
+      value: FUNDS.find((f) => f.id === draft.fund)?.name,
+      ...(shown === 'editing' ? { onPress: () => setFundSheetIndex(turnIndex) } : {}),
+    });
+    rows.push({ label: JOURNEY_TEXTS.rowDate, value: dateDisplay(SIM_TODAY) ?? '' });
+    return rows;
+  };
+
+  /** الحالة المعروضة: مفتاح offline في اللوحة يجمّد التأكيد (§5.3:
+   *  «تأكيد معطّل… وتؤكّدها حين يرجع» — ولا يؤكد وحده أبداً). */
+  const cardStateShown = (node: CardNode): AskJourneyCardState =>
+    state.toggles.offline && (node.card === 'pending' || node.card === 'editing')
+      ? 'offline'
+      : node.card;
+
+  /** عقدة الرحلة في دورتها: سؤال مايكرو (وأزراره ما دامت خطوته تنتظر)
+   *  أو البطاقة بحالتها — كلها مكوّنات المكتبة نفسها (أولوية المالك). */
+  const renderJourneyNode = (node: AskJourneyNode, turnIndex: number, last: boolean) => {
+    if (node.kind === 'question') {
+      const waiting = last && journey.step === node.step && !journey.thinking;
+      return (
+        <>
+          <AskAnswer>{node.text}</AskAnswer>
+          {waiting && node.options ? (
+            <AskReplies options={[...node.options]} onPress={onReplyPress} data-sim-ask-replies="" />
+          ) : null}
+        </>
+      );
+    }
+    const draft = node.draft;
+    const shown = cardStateShown(node);
+    return (
+      <>
+        <AskAnswer>{node.text}</AskAnswer>
+        <AskDraftCard
+          title={titleOf(draft.kind)}
+          icon={draft.kind === 'out' ? <OpExpenseIcon /> : <OpSaleIcon />}
+          value={draft.amount === null ? undefined : draft.amount / 1000}
+          direction={draft.kind}
+          rows={cardRowsOf(draft, turnIndex, shown)}
+          state={shown}
+          /* §5.4: سطر الإيصال «حُفظ · درج الكاش» — مكان الفعل عندها وحدها. */
+          note={shown === 'saved' ? FUNDS.find((f) => f.id === draft.fund)?.name : undefined}
+          onChange={(v) => {
+            editAmount.current = v;
+          }}
+          onPress={
+            shown === 'saved'
+              ? node.savedId !== undefined
+                ? /* §5.4: ضغط الإيصال يفتح الحركة نفسها. */
+                  () => dispatch({ type: 'ui/openSheet', id: `object:${node.savedId}` })
+                : undefined
+              : shown === 'pending' || shown === 'failed' || shown === 'editing' || shown === 'held'
+                ? () => onCardPrimary(turnIndex, node)
+                : undefined
+          }
+          onEdit={
+            shown === 'pending' || shown === 'failed' || shown === 'offline'
+              ? () => onCardEdit(turnIndex, node)
+              : undefined
+          }
+          onCancel={() => onCardCancel(turnIndex, node)}
+          onUndo={shown === 'saved' ? () => onCardUndo(node) : undefined}
+          data-sim-ask-card=""
+        />
+      </>
+    );
+  };
 
   return (
     <>
       <AskPanel
+        ref={panelRef as unknown as Ref<HTMLDivElement>}
         label={contextLabel}
         caption={contextCaption}
         value={question}
@@ -511,38 +979,61 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
         onChange={setQuestion}
         onSend={send}
         onDismiss={onDismiss}
-        busy={thinking}
-        onStop={thinking ? stopAnswer : undefined}
+        busy={thinking || journey.thinking}
+        onStop={thinking || journey.thinking ? stopAnswer : undefined}
         onHistory={() => setHistoryOpen(true)}
-        /* القرار 75(ز1): المحادثة الفارغة — التحية في وسط المحادثة (الرمز
-           48 ثم السؤال بنمط title-section داخل المكتبة)، والاقتراحات
-           فوق مربع الكتابة في المنطقة العائمة، ومع أول رسالة يعود
-           الالتصاق بالأسفل. R4-42: المورد بلا مشروع — ترحيب بصيغة
-           سوقه لا «في {مشروع}». */
-        /* §2.2 (MICRO-ASK-CHAT-1.0): الترحيب «كيف أساعدك اليوم؟» — اسم
-           المشروع صار في سطر الرأس الأول فلم يبق له موضع هنا (§1:
-           «الترحيب باسم المشروع في سطرين» ← سطر واحد بلا اسم). */
+        /* §3.3: النص الإرشادي بحسب الموقف (أعلاه). */
+        placeholder={placeholder}
+        /* §4.2: وضع المبلغ — سؤال المبلغ يفتح وضع المبلغ في مربع الكتابة
+           (زر keyboard وهو فارغ يرجع للكتابة عبر onModeChange). */
+        inputMode={journey.step === 'amount' && !amountKeyboard ? 'amount' : 'text'}
+        onModeChange={(mode) => {
+          if (mode === 'text') setAmountKeyboard(true);
+        }}
+        /* القرار 75(ز1) + §2.2: البداية في وسط المحادثة الفارغة، والترحيب
+           «كيف أساعدك اليوم؟» (المشروع صار في الرأس). */
         empty={turns.length === 0}
         welcome={turns.length === 0 ? 'كيف أساعدك اليوم؟' : undefined}
-        suggestions={turns.length === 0 ? suggestionPool(role, asked).slice(0, 6) : undefined}
+        suggestions={turns.length === 0 && !journeyHolds ? suggestionPool(role, asked).slice(0, 6) : undefined}
         onSuggestion={onSuggestion}
-        // ح26 — مسودة Ask تُحفظ داخل الشاشة فتمرر onClosed (يصل Sheet عبر
-        // ما تنقله AskPanel في rest) لتفعيل الوصل المعلّق عند الخروج.
-        onClosed={() => dispatch({ type: 'ui/land/activate' })}
+        /* §6 (بلا الصف 5): الهبوط يستهلك هنا — الحركة تُسجَّل بعد اكتمال
+           خروج المحادثة كاملة (ك10: الرقم القديم حتى اختفائها)، بفعل
+           واحد، ثم Toast «سُجّل المصروف» فيه «تراجع». ما سواه: سلوك
+           الوصل المعلّق كما كان (ح26). */
+        onClosed={() => {
+          const landing = journeyTakeLanding();
+          if (landing) {
+            dispatch({ type: 'movement/save', input: landing.input });
+            // §6 خطوة 8: الصف والصندوق يضيئان بعد تغيّر الرقم (المؤقت
+            // الاحتياطي في LandedWatcher يفعّل الإضاءة)، والToast بعده.
+            window.setTimeout(
+              () =>
+                journeyToastSet({
+                  label: landing.label,
+                  movementId: landing.movementId,
+                  action: true,
+                  undoneLabel: landing.undoneLabel,
+                }),
+              300,
+            );
+          } else {
+            dispatch({ type: 'ui/land/activate' });
+          }
+        }}
       >
-        {/* K2.4 — اقتراحات ما بعد الجواب تبقى في مكانها المقرر: تحت آخر
-           جواب مكتمل (74هـ) عبر خيار AskAnswer لا هنا؛ اقتراحات الفراغ
-           انتقلت إلى المنطقة العائمة فوق مربع الكتابة (75ز1). */}
+        {/* K2.4 — اقتراحات ما بعد الجواب تحت آخر جواب مكتمل وحده (74هـ)،
+            وتختفي ما دام سؤال أو بطاقة ينتظر (ك3). */}
         {turns.map((turn, i) => {
           const last = i === turns.length - 1;
+          const node = turn.journey;
           const showSuggestions =
-            last && !thinking && turn.result !== null && turn.result.status === 'answer' ? suggestions : undefined;
-          // القرار 74(هـ): صف الأفعال (خيار actions الرسمي في المكتبة)
-          // يركب آخر جواب مكتمل وحده — بعد اكتمال بثّه لا أثناءه، ولا
-          // شيء تحت الأجوبة القديمة ولا تحت الموقوف والرفض والمجهول.
+            last && !thinking && !journeyHolds && turn.result !== null && turn.result.status === 'answer'
+              ? suggestions
+              : undefined;
+          // القرار 74(هـ): صف الأفعال يركب آخر جواب مكتمل وحده.
           const answer = !turn.stopped && turn.result?.status === 'answer' ? turn.result : null;
           const showActions =
-            last && !thinking && answer
+            last && !thinking && !journeyHolds && answer
               ? [
                   {
                     label: copiedTurn === i ? 'نُسخ' : 'انسخ',
@@ -555,17 +1046,24 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
             <div key={`${turn.question}-${i}`} className="sim-ask-turn">
               <AskUserMessage label={turn.question} />
               {last && thinking && turn.result === null && !turn.stopped ? <AskThinking /> : null}
+              {last && journey.thinking && node === undefined && !turn.stopped ? <AskThinking /> : null}
               {turn.stopped ? (
                 <AskAnswer suggestions={['أعد السؤال']} onSuggestion={() => send(turn.question)}>
                   أوقفت الإجابة.
                 </AskAnswer>
+              ) : node !== undefined ? (
+                renderJourneyNode(node, i, last)
               ) : turn.result?.status === 'limit' ? (
                 <AskLimit label={turn.result.text} />
               ) : turn.result?.status === 'unknown' ? (
                 <AskAnswer
-                  suggestions={turn.result.available
-                    .map((a) => SUGGESTION_ICONS[a.question] ? { text: a.question, icon: SUGGESTION_ICONS[a.question] } : a.question)
-                    .slice(0, 3)}
+                  suggestions={
+                    !journeyHolds
+                      ? turn.result.available
+                          .map((a) => SUGGESTION_ICONS[a.question] ? { text: a.question, icon: SUGGESTION_ICONS[a.question] } : a.question)
+                          .slice(0, 3)
+                      : undefined
+                  }
                   onSuggestion={onSuggestion}
                 >
                   {turn.result.text}
@@ -579,6 +1077,27 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
           );
         })}
       </AskPanel>
+      {/* §5.3 التعديل — ورقة الصندوق (كل صف يفتح أداته). */}
+      {fundSheetIndex !== null ? (
+        <Sheet variant="detail" label={JOURNEY_TEXTS.rowFund} onDismiss={() => setFundSheetIndex(null)}>
+          {FUNDS.map((f) => {
+            const node = turns[fundSheetIndex]?.journey;
+            const current = node?.kind === 'card' ? node.draft.fund : undefined;
+            return (
+              <ObjectRow
+                key={f.id}
+                label={f.name}
+                selected={current === f.id}
+                onPress={() => {
+                  journeyDraftPatch({ fund: f.id as FundId });
+                  patchTurnCard(fundSheetIndex, (n) => ({ ...n, draft: { ...n.draft, fund: f.id as FundId } }));
+                  setFundSheetIndex(null);
+                }}
+              />
+            );
+          })}
+        </Sheet>
+      ) : null}
       {/* K2.6 — المحادثات السابقة (ورقة detail فوق الشاشة، sheet-2). */}
       {historyOpen ? (
         <Sheet
@@ -603,5 +1122,39 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
         </Sheet>
       ) : null}
     </>
+  );
+}
+
+/** §6 خطوة 9: Toast الهبوط — يركب فوق الشاشات (App) لأن المحادثة نزلت:
+ *  «سُجّل المصروف» وفيه «تراجع» (with-action-ms)، وما بعد التراجع Toast
+ *  بلا زر (3000). مفتاح إعادة التركيب يجدد دخول كل Toast جديد (الخبزة
+ *  الواحدة — 23.12). */
+export function AskJourneyToast() {
+  const toast = useAskJourney().toast;
+  const key = toast === null ? 'none' : `${toast.label}·${toast.movementId}·${toast.action ? 'a' : 'n'}`;
+  return <AskJourneyToastHost key={key} toast={toast} />;
+}
+
+function AskJourneyToastHost({ toast }: { toast: AskJourneyToast | null }) {
+  const dispatch = useSimDispatch();
+  const exit = useToastExit(toast !== null && toast.action ? JOURNEY_TOAST_MS : 3000);
+  if (toast === null || !exit.visible) return null;
+  return (
+    <Toast
+      label={toast.label}
+      onDismiss={exit.dismiss}
+      className={exit.closing ? 'mds-toast--closing' : undefined}
+      trailing={
+        toast.action ? (
+          <button
+            type="button"
+            className="sim-toast-undo"
+            onClick={() => undoJourneySave(dispatch, toast.movementId, toast.undoneLabel)}
+          >
+            تراجع
+          </button>
+        ) : undefined
+      }
+    />
   );
 }

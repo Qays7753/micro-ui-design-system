@@ -116,7 +116,7 @@
 .sim-pricing__toast {
   position: fixed;
   inset-inline: var(--mds-layout-screen-margin-phone);
-  bottom: calc(var(--mds-size-action-bar) + var(--mds-space-12));
+  bottom: calc(var(--mds-size-bar-button) + 2 * var(--mds-layout-action-bar-padding-block) + var(--mds-space-12));
   z-index: var(--mds-layer-bars);
   display: flex;
   align-items: center;
@@ -125,7 +125,7 @@
   padding: var(--mds-space-12) var(--mds-space-16);
   background: var(--mds-color-surface);
   border: 1px solid var(--mds-color-surface-edge);
-  border-radius: var(--mds-radius-entity);
+  border-radius: var(--mds-radius-md);
   box-shadow: var(--mds-elevation-float);
 }
 

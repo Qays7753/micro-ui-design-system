@@ -23,16 +23,13 @@ import {
   DeltaUpIcon,
   FundBankIcon,
   FundCashIcon,
-  FundWalletIcon,
   HeroSurface,
   MoneyReviewIcon,
   PaymentDatesIcon,
   Money,
   MovementRow,
-  ObjectRow,
   PeriodSwitcher,
   Section,
-  StatusBadge,
   Surface,
   Tile,
   TransferRow,
@@ -70,9 +67,10 @@ function dmyToIso(dmy: string): string {
   return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
 }
 
-/** أيقونة الصندوق في رأس البلطة (Tile الحقيقي — 20 بلون text-secondary). */
+/** أيقونة الصندوق في رأس البلطة (Tile الحقيقي — 20 بلون text-secondary).
+ *  قرار المالك 24/12/2026: صندوقان فقط — الكاش والحساب. */
 function fundIcon(kind: string) {
-  const Icon = kind === 'fund-cash' ? FundCashIcon : kind === 'fund-wallet' ? FundWalletIcon : FundBankIcon;
+  const Icon = kind === 'fund-cash' ? FundCashIcon : FundBankIcon;
   return <Icon size={20} />;
 }
 
@@ -151,7 +149,7 @@ export function FinanceScreen() {
     !searchQuery || movementSearchText(m).includes(searchQuery);
   const drafts = view.movements.filter((m) => !m.saved).filter(movementMatches);
   // القرار 85 §2.1: شارة «صارت تحت الصفر» على الحركة التي عبرت الصفر
-  // وحدها — المحدّد المشترك نفسه الذي ترسم به «الحركات» (ح9 المحفظة).
+  // وحدها — المحدّد المشترك نفسه الذي ترسم به «الحركات» (ح9 — كانت المحفظة قبل حذفها، واليوم أي صندوق).
   const crossed = crossedZeroIds(view.movements);
   const overdue = view.debts.filter(
     (d) => d.side === 'forYou' && d.overdue && !d.settled && (!searchQuery || d.party.includes(searchQuery)),
@@ -168,18 +166,13 @@ export function FinanceScreen() {
   // S3: الصناديق والمستحقات المفتوحة تُفلتر بالبحث المعتمد (قسم فارغ
   // يختفي كعادته — الأقسام تُبنى من بيانات حية).
   const openDebts = view.debts.filter((d) => !d.settled && (!searchQuery || d.party.includes(searchQuery)));
-  // القرار 79أ: صناديق الشبكة الكاش والحساب (المحفظة صف تحتها)،
-  // والشبكة وحدة قراءة واحدة — تظهر كاملة أو تختفي تحت البحث (S3).
-  const gridFunds = FUNDS.filter((f) => f.kind !== 'fund-wallet');
-  const walletFund = FUNDS.find((f) => f.kind === 'fund-wallet');
-  const walletBalance = walletFund ? fundBalance(view.movements, walletFund.id) : 0;
-  // المحفظة تظهر فقط إن كانت مفعّلة للمشروع أو رصيدها غير صفر — بيانات
-  // المحاكاة بلا علم «مفعّلة» فيُحكم بالرصيد وحده (لا علم يُختلق).
-  const walletVisible = walletFund !== undefined && walletBalance !== 0;
+  // قرار المالك 24/12/2026: صندوقان فقط — شبكة القرار 79أ الكاش
+  // والحساب بلا صف المحفظة، والشبكة وحدة قراءة واحدة — تظهر كاملة أو
+  // تختفي تحت البحث (S3).
+  const gridFunds = FUNDS;
   const fundsSectionMatches =
     !searchQuery ||
     gridFunds.some((f) => f.name.includes(searchQuery)) ||
-    (walletVisible && (walletFund?.name.includes(searchQuery) ?? false)) ||
     openDebts.some((d) => d.party.includes(searchQuery));
   // القرار 75 (أ.2): مجموعتان — «لك» ثم «عليك»، كلٌّ بسطحه وصفوفه.
   const forYouDebts = openDebts.filter((d) => d.side === 'forYou');
@@ -401,30 +394,6 @@ export function FinanceScreen() {
             onPress={() => document.getElementById('finance-against-you')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
           />
         </div>
-        {/* القرار 79أ: المحفظة صف واحد تحت الشبكة مباشرة في القسم نفسه —
-            أيقونة Wallet 20 و«المحفظة» والرصيد في النهاية (صف عادي
-            row-plain بأيقونة، ليس بلطة). القرار 85 §2.2: أي رصيد تحت
-            الصفر أحمر بإشارته «−» (من Money نفسها) ومعه شارة «تحت الصفر»
-            (problem — §5)، وتختفي الشارة مع الإخفاء (§6/ف17: لا يُعرف
-            صندوق تحت الصفر). المسافة عن الشبكة layout.surface-to-surface
-            من Section نفسه (gap العنوان-إلى-السطح لا يسري بين أبناء —
-            السطح بعد الشبكة بفجوة السطح من الشبكة عبر sim-funds-row-gap). */}
-        {walletVisible ? (
-          <Surface density="list" className="sim-funds-wallet">
-            <ObjectRow
-              leading={<FundWalletIcon size={20} />}
-              label="المحفظة"
-              value={<Money value={filsToMoneyString(walletBalance)} />}
-              trailing={
-                walletBalance < 0 && !amountsHidden ? (
-                  <StatusBadge tone="problem" label="تحت الصفر" />
-                ) : undefined
-              }
-              {...openedMark('object:wallet')}
-              onPress={() => dispatch({ type: 'ui/openSheet', id: 'object:wallet' })}
-            />
-          </Surface>
-        ) : null}
       </Section>
       ) : null}
       {/* S3: القائمتان تختفيان مع البحث المعتمد إن لم يطابق شيء.
@@ -514,7 +483,7 @@ export function FinanceScreen() {
                 time={dateDisplay(m.date) ?? undefined}
                 landed={landedIds.includes(m.id) ? 'frequent' : undefined}
                 /* القرار 85 §2.1: شارة «صارت تحت الصفر» على الحركة التي
-                    عبرت الصفر وحدها — المحدّد المشترك نفسه (ح9 المحفظة
+                    عبرت الصفر وحدها — المحدّد المشترك نفسه (ح9 — كانت
                     20.000 ← −3.000)، وتختفي مع الإخفاء (§6). */
                 badge={
                   crossed.has(m.id) && !amountsHidden

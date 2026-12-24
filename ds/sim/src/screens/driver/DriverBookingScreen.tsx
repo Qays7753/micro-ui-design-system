@@ -58,7 +58,7 @@ export function DriverBookingScreen() {
   const driverName = driver?.name ?? driverNumber(b.driverId);
   const kindLabel = b.kind === 'toCustomer' ? 'توصيل لعميل' : b.kind === 'pickup' ? 'إحضار أغراض' : 'يوم كامل';
   // 13.4.2: رسالة السائق إلى صاحب المشروع.
-  const waMessage = `مرحبا صاحب مشروع ${project}، معك ${driverName}، السائق رقم ${driverNumber(b.driverId)} على Micro. بخصوص طلب التوصيل رقم ${bookingNumber(b.id)} من ${project}، من ${b.from.area} ${b.to ? `لـ${b.to.area} ` : ''}.\n`;
+  const waMessage = `مرحبا صاحب مشروع ${project}، معك ${driverName}، السائق رقم ${driverNumber(b.driverId)} على مايكرو. بخصوص طلب التوصيل رقم ${bookingNumber(b.id)} من ${project}، من ${b.from.area} ${b.to ? `لـ${b.to.area} ` : ''}.\n`;
 
   const actions: Record<string, () => void> = {
     وافق: () => dispatch({ type: 'ui/openSheet', id: `accept:${b.id}` }),

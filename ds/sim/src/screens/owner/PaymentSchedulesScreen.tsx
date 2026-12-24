@@ -131,14 +131,13 @@ export function PaymentSchedulesScreen() {
         label="مواعيد الدفع"
         leading={
           <IconButton
-            label="رجوع إلى الرئيسية"
-            /* conf95 ب1 (عطل مكتشف بالفحص): الفعل القديم
-             *  'ui/screen' غير معرّف في reducer فكان زر
-             *  الرجوع لا يعمل إطلاقًا — الفعل الصحيح
-             *  'ui/navigate' إلى الرئيسية كما في باقي
-             *  الشاشات الفرعية (ContextBarShell يستعمل
-             *  ui/back؛ هنا الهدف الرئيسية مباشرة). */
-            onPress={() => screenDispatch({ type: 'ui/navigate', screen: 'today' } as never)}
+            label="رجوع"
+            /* conf96 ب1-3: زر الرجوع يعود إلى الشاشة التي
+             *  فُتحت منها مواعيد الدفع (المالية أو «راجع
+             *  فلوسك» أو الرئيسية) بـui/back كباقي الشاشات
+             *  الفرعية (ContextBarShell نفسها) — لا قفزًا
+             *  ثابتًا إلى الرئيسية. */
+            onPress={() => screenDispatch({ type: 'ui/back' } as never)}
           >
             <BackIcon size={20} />
           </IconButton>
@@ -196,8 +195,13 @@ export function PaymentSchedulesScreen() {
           waiting لا أحمر (3.1-4). */}
       {groups.map((g) => (
         <Section key={g.kind} label={GROUP_LABELS[g.kind]} caption={g.items.length}>
-          <Surface>
-            <div className="sim-rows">
+          {/* conf96 ب1-4: هامش الصفوف كـ«المالية» و«الأرصدة» —
+              density="list" (padding-inline: 0 والصف يحمل
+              16 نفسه) فيبدأ النص على 16 من حافة البطاقة،
+              والفاصل الشعري من المكتبة (.mds-surface--list)
+              بدل غلاف بلا قاعدة. */}
+          <Surface density="list">
+            <div>
               {g.items.map((o) => {
                 const schedule = state.paymentSchedules.find((p) => p.id === o.scheduleId);
                 const overdue = o.dueOn < SIM_TODAY;
@@ -236,7 +240,10 @@ export function PaymentSchedulesScreen() {
                            *  للفائت — على السطر الثاني آخر العمود،
                            *  لا تُقص (StatusBadge من المكتبة وحده). */
                           overdue ? (
-                            <StatusBadge tone="waiting" label="فات موعده" />
+                            /* conf97 ب1-2: مفتاح للشارة — مصفوفة
+                             *  trailing تطلق تحذير React عن key
+                             *  ناقص للعنصر الشرطي الأول. */
+                            <StatusBadge key="overdue" tone="waiting" label="فات موعده" />
                           ) : null,
                           <Button
                             key="pay"

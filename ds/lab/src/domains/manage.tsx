@@ -106,7 +106,8 @@ function OrderRowGarden() {
         <Surface>
           <OrderRow
             label="أكواب ورقية 7 أونصة — رول 1000 كوب"
-            caption={['11.500 د']}
+            // البند 186: المبلغ عبر Money لا نصاً خاماً (ن-خ5 OrderCaptionPart).
+            caption={[{ money: 11.5 }]}
             statusInline
             labelLines={2}
             status={{ label: 'مرفوض', tone: 'problem' }}
@@ -116,7 +117,7 @@ function OrderRowGarden() {
           />
           <OrderRow
             label="كراتين شحن مضلعة 40×30 سم — كرتون خمس طبقات"
-            caption={['من 0.450 د']}
+            caption={[{ label: 'من', money: 0.45 }]}
             statusInline
             labelLines={2}
             status={{ label: 'منشور', tone: 'done' }}

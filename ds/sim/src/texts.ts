@@ -77,7 +77,7 @@ export const SCREEN_NAMES = {
   adminRoad: 'طلبات سائق لطريق',
   adminProject: 'المشروع',
   // S-مراجع (خطة 1.4): الشاشات المشتركة والزائر.
-  usageChoice: 'كيف تريد استعمال Micro؟',
+  usageChoice: 'كيف تريد استعمال مايكرو؟',
   notificationsSetup: 'الإشعارات',
   quickProject: 'مشروع جديد بسرعة',
   movements: 'الحركات',
@@ -107,7 +107,7 @@ export const SECTIONS = {
 export const SHEETS = {
   project: 'تبديل المشروع',
   notifications: 'الإشعارات',
-  ask: 'Ask Micro',
+  ask: 'اسأل مايكرو',
   needsYouAll: 'كل ما يحتاجك',
   movement: 'سجّل حركة',
   newOperation: 'عملية جديدة',

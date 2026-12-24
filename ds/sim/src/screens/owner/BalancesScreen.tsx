@@ -89,9 +89,14 @@ export function BalancesScreen() {
         />
         <div className="sim-screen__body">
           {/* ب3 (خطة 1.1 O-15): رأس القراءة داخل سطح واحد — لا رقم عائم
-              على الأرضية. */}
+              على الأرضية. البند 191 (7856fac06): قيمة Metric عقدة Money
+              فتحمل لون معناها — «المجموع لديه» لك مع السائقين أخضر
+              (§2.3)، والإخفاء يقرأه Money نفسه. */}
           <Surface>
-            <Metric label="المجموع لديه" value={moneyText(net)} trailing="د" />
+            <Metric
+              label="المجموع لديه"
+              value={<Money size="lg" value={moneyText(net)} direction="in" srDebt="forYou" />}
+            />
           </Surface>
           <Section label="الحجوزات">
             <div className="sim-rows">
@@ -162,7 +167,12 @@ export function BalancesScreen() {
             caption الخاص بـSection) لا فقرة عائمة ولا مكرر، والمال
             compact (قرار 25). */}
         <Surface>
-          <Metric label="المجموع" value={moneyText(total)} trailing="د" />
+          {/* البند 191 (7856fac06): قيمة Metric عقدة Money — مجموع
+              «السائقون» (لك معهم) أخضر (§2.3). */}
+          <Metric
+            label="المجموع"
+            value={<Money size="lg" value={moneyText(total)} direction="in" srDebt="forYou" />}
+          />
         </Surface>
         <Section label="السائقون" caption={positive.length}>
           <Surface>
