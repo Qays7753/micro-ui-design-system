@@ -1801,6 +1801,13 @@ export function App() {
             <Money value="1472000" size="lg" data-ds-check="money-shrunk" />
             <Money value="10697500" size="hero" data-ds-check="money-hero-shrunk" />
           </div>
+          {/* البند 191: unit="none" — رأس اليوم في «الحركات»: مجموع دخل
+              وخرج بلا «د» (القارئ يسمع الدينار كاملاً من formatMoney). */}
+          <div className="lab-row" data-ds-check="money-unit-none-row">
+            <span className="lab-label">{t('lab.moneyUnitNone')}</span>
+            <Money value="12.500" direction="in" unit="none" data-ds-check="money-unit-none" />
+            <Money value="3.250" direction="out" unit="none" />
+          </div>
         </section>
 
         {/* ---- StatusBadge (BRIEF 23.6): the five tones + tight space ---- */}
@@ -5430,6 +5437,19 @@ export function App() {
             <span className="lab-label">{t('state.loading')}</span>
             <Surface>
               <Metric label={t('nav.finance')} loading />
+            </Surface>
+          </div>
+          {/* البند 191: قيمة عقدة — «المجموع لديه» في مبالغ السائقين:
+              Money عقدة تحمل لونها ومعناها وإخفاءها بنفسها. */}
+          <div className="lab-row lab-row--full" data-ds-check="metric-money-node">
+            <span className="lab-label">{t('lab.metricMoneyNode')}</span>
+            <Surface>
+              <Metric
+                label={t('lab.metricMoneyNodeLabel')}
+                value={<Money value="980.000" direction="in" size="lg" />}
+                debt={t('metric.sourceFrom', { counted: t('movement.counted') })}
+                onDismiss={() => setSourceOpen(true)}
+              />
             </Surface>
           </div>
         </section>

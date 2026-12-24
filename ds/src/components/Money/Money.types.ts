@@ -84,6 +84,14 @@ export interface MoneyProps extends HTMLAttributes<HTMLSpanElement> {
    *  a number above 7 خانات shrinks ONE step (lg → 22, hero → 28) and
    *  never leaves its tile. */
   size?: MoneySize;
+  /** §2.1 (MICRO-MONEY-3.0 — البند 191): 'shown' (the default) renders
+   *  the unit «د» after the number; 'none' drops the VISUAL unit alone
+   *  — the day-header totals in «الحركات» read «دخل 12.500» with no «د»
+   *  — and it drops it in every visual state (the hidden bullets render
+   *  «••••» alone). The reader keeps the full words WITH the currency
+   *  from formatMoney (23.17 — the visual drop is not a reader drop);
+   *  the missing «—» never carried a unit anyway (§3.1). */
+  unit?: 'shown' | 'none';
   /** loading renders the skeleton block and sets aria-busy (BRIEF 8, 23.17). */
   state?: MoneyState;
   /** Disabled look: disabled-fg text (BRIEF 23.2). */

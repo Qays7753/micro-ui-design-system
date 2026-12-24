@@ -494,6 +494,20 @@ function ManageFinanceCompose() {
             onReopen={() => { setReviewValue(null); setReviewState('idle'); }}
         />
       </Section>
+      {/* البند 191: مبلغ بمعنى — «راجع فلوسك» الديون: الباقي «لك» أخضر
+          (in) ومواعيد الدفع «عليك» بترولية (out)؛ سعر بطاقة الطلب بلا
+          direction يبقى عادياً (§2.5). */}
+      <Section label={ar['lab.reviewDirection'].text}>
+        <ReviewCard
+            label="مؤسسة الخطيب · قماش"
+            caption="مراجعة الدين"
+            amount={{ value: 275.750, direction: 'in' }}
+            choices={[
+              { value: 'settled', label: 'سُدّد' },
+              { value: 'open', label: 'ما زال قائماً' },
+            ]}
+          />
+      </Section>
       <div className="lab-row lab-row--full" role="status"><span className="lab-label">{qaMsg ? `اختيار سريع: ${qaMsg} (${presses})` : 'لم يُختر بعد'}</span></div>
       <TabBar value={tab} onChange={setTab}>
         <TabBarTab label="مشروعي الآن" icon={NavTodayIcon} onPress={() => setTab(0)} selected={tab === 0} />

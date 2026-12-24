@@ -38,6 +38,7 @@ export function Money({
   muted = false,
   unknown = false,
   size = 'md',
+  unit = 'shown',
   state = 'idle',
   disabled = false,
   className,
@@ -147,7 +148,7 @@ export function Money({
   // markup with the previous value (formatMoney owns the shape).
   const renderVisual = (v: MoneyInput): ReactNode => {
     const r = v === value ? result : formatMoney(v, { direction: dirForFormat, debt, hidden, texts: getMoneyTexts() });
-    return renderMoneyVisual(r, { hidden, unknown });
+    return renderMoneyVisual(r, { hidden, unknown, unitShown: unit !== 'none' });
   };
 
   return (
@@ -180,8 +181,11 @@ export function Money({
  * The visual shape both ح17 layers share: debt word, then the unknown
  * sentence / the missing glyph / the isolated digits and the unit —
  * exactly the pre-swap markup (the priority order of §3.1 ن-خ15 kept).
+ * البند 191: unitShown=false drops the «د» span in every state (the
+ * day-header form — the reader keeps the full words).
  */
-function renderMoneyVisual(r: MoneyResult, o: { hidden: boolean; unknown?: boolean }): ReactNode {
+function renderMoneyVisual(r: MoneyResult, o: { hidden: boolean; unknown?: boolean; unitShown?: boolean }): ReactNode {
+  const unitShown = o.unitShown !== false;
   return (
     <>
       {r.debtWord ? <span className="mds-money-debt">{r.debtWord}</span> : null}
@@ -206,7 +210,7 @@ function renderMoneyVisual(r: MoneyResult, o: { hidden: boolean; unknown?: boole
               </>
             )}
           </bdi>
-          <span className="mds-money-unit">{r.unit}</span>
+          {unitShown ? <span className="mds-money-unit">{r.unit}</span> : null}
         </>
       )}
     </>

@@ -1628,6 +1628,22 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "الدوائر الثلاث";
     };
+    readonly 'lab.moneyUnitNone': {
+        readonly kind: "help";
+        readonly text: "بلا «د» — رأس اليوم";
+    };
+    readonly 'lab.metricMoneyNode': {
+        readonly kind: "title";
+        readonly text: "قيمة عقدة Money";
+    };
+    readonly 'lab.metricMoneyNodeLabel': {
+        readonly kind: "caption";
+        readonly text: "المجموع لديه";
+    };
+    readonly 'lab.reviewDirection': {
+        readonly kind: "badge";
+        readonly text: "مبلغ بمعنى";
+    };
     readonly 'lab.money79zSep': {
         readonly kind: "badge";
         readonly text: "—";
@@ -8353,6 +8369,22 @@ export declare const ar: {
     'lab.money85Circles': {
         readonly kind: "badge";
         readonly text: "الدوائر الثلاث";
+    };
+    'lab.moneyUnitNone': {
+        readonly kind: "help";
+        readonly text: "بلا «د» — رأس اليوم";
+    };
+    'lab.metricMoneyNode': {
+        readonly kind: "title";
+        readonly text: "قيمة عقدة Money";
+    };
+    'lab.metricMoneyNodeLabel': {
+        readonly kind: "caption";
+        readonly text: "المجموع لديه";
+    };
+    'lab.reviewDirection': {
+        readonly kind: "badge";
+        readonly text: "مبلغ بمعنى";
     };
     'lab.money79zSep': {
         readonly kind: "badge";
