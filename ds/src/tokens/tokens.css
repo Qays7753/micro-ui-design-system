@@ -499,6 +499,19 @@
   --mds-size-ask-landing-symbol: 64px;
   --mds-size-circle-step: 32px;
   --mds-size-step-state-circle: 28px;
+  --mds-size-start-choice-min-h: 104px;
+  --mds-size-start-tile-min-h: 172px;
+  --mds-size-start-card-art: 60px;
+  --mds-size-start-art-welcome-h: 500px;
+  --mds-size-start-art-h: 236px;
+  --mds-size-start-art-welcome-short-h: 316px;
+  --mds-size-start-art-welcome-banner-short-h: 304px;
+  --mds-size-start-art-short-h: 160px;
+  --mds-size-start-art-keyboard-short-h: 148px;
+  --mds-size-start-art-three-cards-short-h: 116px;
+  --mds-size-start-choice-short-h: 76px;
+  --mds-size-start-short-viewport: 700px;
+  --mds-size-start-short-viewport-floor: 600px;
 
   /* Motion durations and parameters (BRIEF 7 / 23.14). */
   --mds-motion-duration-press: 80ms;
