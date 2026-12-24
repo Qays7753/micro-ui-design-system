@@ -33,6 +33,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { MK, isJordanianPhone, marketCardProps, parseArabicTimeMinutes, unitOfForm, unitSingular, unitWithCount } from './marketParts';
 import { marketUnitById } from '../../data/marketData';
+import { OWNER_CONTACT_PHONE } from '../../data/contact';
 import { marketCategoryById } from '../../data/marketCategories';
 import type { ListingDraft } from '../../state/types';
 import { AddIcon, CloseIcon, InfoIcon, Money, ToneWaitingIcon } from '@micro/ds';
@@ -548,7 +549,7 @@ export function ListingEditorScreen() {
             <Button variant="secondary" onPress={() => dispatch({ type: 'ui/openSheet', id: 'market-preview' })}>
               {MK.editor.showFull}
             </Button>
-            <p className="sim-editor-preview__line">{trusted ? MK.editor.submitLineTrusted : MK.editor.submitLineVerify(d.phone || '0791234567')}</p>
+            <p className="sim-editor-preview__line">{trusted ? MK.editor.submitLineTrusted : MK.editor.submitLineVerify(d.phone || OWNER_CONTACT_PHONE)}</p>
           </div>
         ) : null}
       </div>
