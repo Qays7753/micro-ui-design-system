@@ -22,14 +22,16 @@ export type * from './types';
 export type { Product, ProductComponent } from './products';
 export { productUnitCost } from './products';
 
-/** The movement's signed effect on a fund (fils). Transfers touch two funds. */
+/** The movement's signed effect on a fund (fils). Transfers touch two funds.
+ *  قرار المالك 24/12/2026 (حذف المحفظة): الترحيل قد يترك تحويلاً كان
+ *  من المحفظة إلى الحساب فيصير من الحساب إلى نفسه — أثره صفر بالضبط
+ *  (يخرج ويدخل)، فالطرفان يُجمعان لا يُرجع الأول وحده. */
 export function movementEffectOnFund(m: Movement, fund: FundId): number {
   if (!m.saved) return 0;
   if (m.type === 'in' && m.fund === fund) return m.amount;
   if (m.type === 'out' && m.fund === fund) return -m.amount;
   if (m.type === 'transfer') {
-    if (m.from === fund) return -m.amount;
-    if (m.to === fund) return m.amount;
+    return (m.from === fund ? -m.amount : 0) + (m.to === fund ? m.amount : 0);
   }
   return 0;
 }

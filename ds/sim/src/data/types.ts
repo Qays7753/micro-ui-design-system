@@ -23,15 +23,16 @@ export interface SimProject {
   role: string;
 }
 
-/** القرار 75(ج) — ثلاثة صناديق (مواصفة البيانات §5.2.2 كما كانت قبل دمج
- *  المحفظة في الحساب لأ4): درج الكاش، والحساب، والمحفظة. */
-export type FundId = 'cash' | 'account' | 'wallet';
+/** قرار المالك 24/12/2026 — صندوقان فقط: درج الكاش والحساب (حُذفت
+ *  «المحفظة» من المحاكاة كلها). الرقم القديم المحفوظ يُقرأ حساباً عند
+ *  الفتح (storage.ts يهجره) فلا يضيع من بيانات المالك شيء. */
+export type FundId = 'cash' | 'account';
 
 export interface Fund {
   id: FundId;
-  /** أسماء مانج §5.2.2: «درج الكاش» / «الحساب» / «المحفظة». */
+  /** أسماء مانج §5.2.2: «درج الكاش» / «الحساب». */
   name: string;
-  /** The catalog kind: fund-cash / fund-account / fund-wallet. */
+  /** The catalog kind: fund-cash / fund-account. */
   kind: string;
 }
 

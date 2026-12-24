@@ -143,11 +143,15 @@ export function MovementsScreen() {
                       («دخل 52 ديناراً و500 فلس» — §6/ف19). */}
                   <span className="sim-mov-head__sum">
                     <span className="sim-mov-head__word" aria-hidden="true">دخل</span>
-                    <Money value={filsToMoneyString(inSum)} direction="in" />
+                    {/* البند 191 (جولته الأولى وصل 7856fac06): خيار
+                        المكتبة unit="none" يُسقط «د» وحدها بصرياً — والقارئ
+                        يسمع الدينار كاملاً — فحُذفت قاعدة الإخفاء المؤقتة
+                        من sim.css. */}
+                    <Money value={filsToMoneyString(inSum)} direction="in" unit="none" />
                   </span>
                   <span className="sim-mov-head__sum">
                     <span className="sim-mov-head__word" aria-hidden="true">خرج</span>
-                    <Money value={filsToMoneyString(outSum)} direction="out" />
+                    <Money value={filsToMoneyString(outSum)} direction="out" unit="none" />
                   </span>
                 </span>
               ) : null}

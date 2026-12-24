@@ -334,12 +334,15 @@ export function MoneyReviewScreen() {
     const sideWord = d.side === 'forYou' ? 'لك' : 'عليك';
     const label = d.party || DEBT_KIND_WORDS[d.kind];
     const caption = d.party ? `${DEBT_KIND_WORDS[d.kind]} · ${sideWord}` : sideWord;
+    // البند 191 (7856fac06): amount.direction في ReviewCard — دين «لك»
+    // أخضر (in) و«عليك» بترولي (out) (§2.3) — الدين نفسه بلونه الواحد
+    // في البطاقة والصف والورقة (ف5).
     return (
       <ReviewCard
         key={d.id}
         label={label}
         caption={caption}
-        amount={{ value: filsToMoneyString(d.remaining) }}
+        amount={{ value: filsToMoneyString(d.remaining), direction: d.side === 'forYou' ? 'in' : 'out' }}
         choices={[
           { value: 'settled', label: 'حُصِّل أو سُدِّد' },
           { value: 'stillOpen', label: 'ما زال قائماً' },
@@ -387,12 +390,14 @@ export function MoneyReviewScreen() {
       paid: 'دفعت',
       skipped: 'لن أدفعه هذه المرة',
     };
+    // البند 191 (7856fac06): دفعات فات موعدها عليك دفعها — بترولية
+    // (out) (§2.5 كما مواعيد الدفع عند الثاني).
     return (
       <ReviewCard
         key={g.id}
         label={g.name}
         caption={caption}
-        amount={{ value: filsToMoneyString(g.total) }}
+        amount={{ value: filsToMoneyString(g.total), direction: 'out' }}
         choices={
           multi
             ? [

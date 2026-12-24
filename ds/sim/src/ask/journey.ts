@@ -153,13 +153,15 @@ export function parseAmountFils(text: string): number | null {
   return Number.isFinite(fils) && fils > 0 ? fils : null;
 }
 
-/** صندوق الرسالة من كلماته (درج/كاش → cash، حساب → account، محفظة →
- *  wallet)، أو null. أسماء الصناديق نفسها تُقبل («درج الكاش»). */
+/** صندوق الرسالة من كلماته (درج/كاش → cash، حساب → account)، أو null.
+ *  أسماء الصناديق نفسها تُقبل («درج الكاش»). قرار المالك 24/12/2026:
+ *  صندوقان فقط — حُذفت «المحفظة» فكلمتها لم تعد تدل على صندوق (ترجع
+ *  null فتسأل الرحلة عن الصندوق — سطر الصندوق وحده عُدل في ملف
+ *  الخامس لأن النوع لم يعد يحمل المحفظة). */
 export function fundIdFromText(text: string): FundId | null {
   const t = normalizeArabic(text);
   if (t.includes('درج') || t.includes('كاش')) return 'cash';
   if (t.includes('حساب')) return 'account';
-  if (t.includes('محفظه')) return 'wallet'; // التوحيد: ة→ه (normalizeArabic).
   return null;
 }
 

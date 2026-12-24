@@ -780,12 +780,6 @@ body {
   max-width: 100%;
 }
 
-/* القرار 79أ: صف المحفظة تحت شبكة «فلوسك» — المسافة عن الشبكة
-   layout.surface-to-surface 12 (المرجع §1: جدول «صف المحفظة»). */
-.sim-funds-wallet {
-  margin-block-start: var(--mds-layout-surface-to-surface);
-}
-
 /* القرار 75 (ج.2): عنصرا «اليوم» و«غداً» داخل السطح — الرباعية
    type.label (الصنف المشترك من المكتبة) بلون text-secondary، و«اليوم»
    بالتراكوتا (القرار 21)؛ حشوته من رموز المسافات وحشوة الصف، والعنصر
@@ -867,14 +861,6 @@ body {
   line-height: var(--mds-type-label-strong-line);
   font-weight: var(--mds-type-label-strong-weight);
   color: var(--mds-color-text-primary);
-}
-
-/* §2.1: «رأس اليوم بلا د» — المجموعان رقمان مجردان بلا وحدة، فتُخفى
-   وحدة Money داخل رأس اليوم وحده (بقية المبالغ في الشاشة بوحدتها).
-   اللون والعزل والقارئ كلها من المكوّن — القاعدة هنا عرضية محضة
-   محصورة بهذا الرأس (بند DIAGNOSIS للوكيل الأول بخيار مكتبة أصلح). */
-.sim-mov-head .mds-money-unit {
-  display: none;
 }
 
 /* A form's markers sit between its real fields. */

@@ -13,6 +13,7 @@ import { App } from '../../../App';
 import { SimProvider } from '../../../state/store';
 import { productUnitCost, PRODUCTS } from '../../../data';
 import type { Product } from '../../../data/products';
+import { DATA_VERSION } from '../../../state/storage';
 
 afterEach(() => {
   cleanup();
@@ -72,7 +73,7 @@ function deviceSnapshot(): {
   products: { name: string; unitPrice: number; components: unknown[] }[];
 } | null {
   try {
-    const raw = window.localStorage.getItem('micro-sim:v3');
+    const raw = window.localStorage.getItem(`micro-sim:v${DATA_VERSION}`);
     return raw ? (JSON.parse(raw).state ?? null) : null;
   } catch {
     return null;

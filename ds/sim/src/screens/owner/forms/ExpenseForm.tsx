@@ -74,8 +74,9 @@ export function ExpenseForm({
   const [payKind, setPayKind] = useState<PayKind>(recon ? 'full' : 'full');
   const [paidAmount, setPaidAmount] = useState('');
   /** فحص المنسق البند 1 — C-03 مصدر الدفع: الافتراضي «آخر صندوق استُخدم»
-   *  (الكونسبت §6). المطابقة تقفل على صندوق الفرق (لا يُرسم الاختيار). */
-  const [source, setSource] = useState<'cash' | 'account' | 'wallet' | 'personal' | undefined>(
+   *  (الكونسبت §6). المطابقة تقفل على صندوق الفرق (لا يُرسم الاختيار).
+   *  قرار المالك 24/12/2026: صندوقان فقط — لا محفظة. */
+  const [source, setSource] = useState<'cash' | 'account' | 'personal' | undefined>(
     recon ? undefined : lastUsedFund(state.movements),
   );
   const [supplier, setSupplier] = useState(scheduleOcc?.name ?? '');

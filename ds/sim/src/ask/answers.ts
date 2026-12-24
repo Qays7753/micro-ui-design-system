@@ -24,16 +24,17 @@ function incomeBetween(s: SimStateLike, from: string, to: string): { total: numb
   return { total: rows.reduce((t, m) => t + m.amount, 0), count: rows.length };
 }
 
-/** Total balance across the funds = Σ the three boxes alone. الحركات بلا
+/** Total balance across the funds = Σ the boxes alone. الحركات بلا
  *  صندوق قيودُ إيرادٍ لا نقدٌ (ترميز Q5 في manageOps: رجل الإيراد بلا
  *  صندوق والتحصيل وحده صندوقي) فلا تدخل الأرصدة — وإلا كتب «كم في
- *  الصناديق؟» إيرادَ الفترة نقداً. */
+ *  الصناديق؟» إيرادَ الفترة نقداً. قرار المالك 24/12/2026: صندوقان
+ *  فقط — الكاش والحساب. */
 function totalOf(s: SimStateLike): number {
-  return (['cash', 'account', 'wallet'] as const).reduce((t, id) => t + fundOf(s, id), 0);
+  return (['cash', 'account'] as const).reduce((t, id) => t + fundOf(s, id), 0);
 }
 
 /** One fund's live balance (fils) — a transfer leaves it and enters the other. */
-function fundOf(s: SimStateLike, id: 'cash' | 'account' | 'wallet'): number {
+function fundOf(s: SimStateLike, id: 'cash' | 'account'): number {
   let bal = 0;
   for (const m of s.movements) {
     if (!m.saved) continue;
@@ -126,11 +127,11 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
     keys: ['صناديق'],
     build: (s) => {
       const total = totalOf(s);
-      // القرار 75(ج): ثلاثة صناديق — درج الكاش والحساب والمحفظة (§5.2.2).
-      const negativeFund = (['cash', 'account', 'wallet'] as const)
+      // قرار المالك 24/12/2026: صندوقان فقط — درج الكاش والحساب (§5.2.2).
+      const negativeFund = (['cash', 'account'] as const)
         .filter((id) => fundOf(s, id) < 0)
         .map((id) => FUNDS.find((f) => f.id === id)!.name);
-      const funds = (['cash', 'account', 'wallet'] as const).map((id) => [
+      const funds = (['cash', 'account'] as const).map((id) => [
         cell(FUNDS.find((f) => f.id === id)!.name),
         cellAmount(fundOf(s, id)),
       ] as const);

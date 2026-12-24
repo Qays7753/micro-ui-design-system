@@ -3,7 +3,7 @@
  * §9.أ journeys (with the §4 corrections) expressed against the reducer.
  */
 import { describe, expect, it } from 'vitest';
-import { fundBalance, totalBalance } from '../data';
+import { FUNDS, fundBalance, totalBalance } from '../data';
 import { initialState } from './initial';
 import { reducer } from './reducer';
 import type { SimAction, SimState } from './types';
@@ -56,9 +56,9 @@ describe('SA3 · سجّل حركة (ر2.1 / ر2.2)', () => {
       type: 'movement/save',
       input: { type: 'in', fund: 'account', amount: 145_750, party: 'سلمى الحوراني', note: 'طقم' },
     });
-    // 75ج: الحساب 327.250 (فُصلت المحفظة) — والمحفظة لا تمس
-    expect(fundBalance(s.movements, 'account')).toBe(327_250 + 145_750);
-    expect(fundBalance(s.movements, 'wallet')).toBe(-3_000);
+    // قرار المالك 24/12/2026: صندوقان — الحساب 324.250 (ح8/ح9 فيه بعد نقل المحفظة)
+    expect(fundBalance(s.movements, 'account')).toBe(324_250 + 145_750);
+    expect(FUNDS.map((f) => f.id)).toEqual(['cash', 'account']); // لا محفظة بعد اليوم
     expect(totalBalance(s.movements)).toBe(595_500 + 145_750);
     const added = s.movements[s.movements.length - 1]!;
     expect(added.id).toBe('ح63'); // بعد ح21 البذرة و history اللوحة حتى ح62
@@ -71,8 +71,7 @@ describe('SA3 · سجّل حركة (ر2.1 / ر2.2)', () => {
       input: { type: 'transfer', from: 'cash', to: 'account', amount: 45_000, party: null, note: 'تحويل' },
     });
     expect(fundBalance(s.movements, 'cash')).toBe(271_250 - 45_000);
-    expect(fundBalance(s.movements, 'account')).toBe(327_250 + 45_000);
-    expect(fundBalance(s.movements, 'wallet')).toBe(-3_000);
+    expect(fundBalance(s.movements, 'account')).toBe(324_250 + 45_000);
     expect(totalBalance(s.movements)).toBe(595_500);
   });
   it('a transfer between the same fund never happens (9.4)', () => {

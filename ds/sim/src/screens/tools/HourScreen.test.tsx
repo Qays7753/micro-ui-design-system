@@ -13,6 +13,7 @@ import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { App } from '../../App';
 import { SimProvider } from '../../state/store';
 import { resetToolMemory } from '../../tools/toolsMemory';
+import { DATA_VERSION } from '../../state/storage';
 
 afterEach(cleanup);
 beforeEach(() => {
@@ -186,7 +187,7 @@ describe('أدواتي-2 «قيمة ساعة عملك»', () => {
     await press(screen.getByRole('button', { name: 'احسب' }));
     // لا شيء من مدخلات الأداة في تخزين الجهاز (المفاتيح المحفوظة كلها
     // للمحاكاة العامة — الشريحة لا تعرف الأداة أصلاً).
-    const snapshot = window.localStorage.getItem('micro-sim:v3');
+    const snapshot = window.localStorage.getItem(`micro-sim:v${DATA_VERSION}`);
     expect(snapshot).not.toContain('"tool-hour"');
     // الخروج والعودة: المدخلات والنتيجة كما تُركا (ذاكرة الجلسة).
     await press(screen.getByRole('button', { name: 'رجوع إلى أدواتي' }));
