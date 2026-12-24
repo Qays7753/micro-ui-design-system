@@ -7,6 +7,7 @@
  * كل الأفعال هنا فقط، والشاشات تقرأ ولا تحسب.
  */
 import type { MarketListing } from '../data/marketTypes';
+import { OWNER_CONTACT_PHONE } from '../data/contact';
 import type { ListingDraft, MarketState, SimAction, SimState } from './types';
 import { MARKET_BROWSE_SCREENS, MARKET_SCREENS } from './types';
 import { emptyListingDraft } from './initial';
@@ -332,8 +333,9 @@ export function marketReducer(state: SimState, action: MarketAction): SimState {
       const existing = action.listingId != null ? state.market.listings.find((l) => l.id === action.listingId) : undefined;
       const draft = existing ? listingToDraft(existing) : emptyListingDraft();
       if (!existing) {
-        // رقم الاتصال معبأ من الحساب إن وجد (S-05.3).
-        draft.phone = '0791234567';
+        // رقم الاتصال معبأ من الحساب إن وجد (S-05.3) — رقم المالك
+        // المشترك للتواصل (قرار المالك: المحاكاة عامة).
+        draft.phone = OWNER_CONTACT_PHONE;
         draft.whatsappMode = 'same';
         // القرار 10: من له إعلان سابق تفتح خطوته الثالثة ملخصاً معبأ من
         // إعلانه السابق (8.5: بيانات التعامل تعبأ من آخر إعلان).

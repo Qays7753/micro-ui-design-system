@@ -38,12 +38,15 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell, simPhotoDataUrl } from '../parts';
 import { PROJECTS } from '../../data';
+import { OWNER_CONTACT_PHONE } from '../../data/contact';
 import { SIM_VERSION } from '../../version';
 import { SCREEN_NAMES } from '../../texts';
 import { SaveButton } from '../../motion/saveButton';
 
-/** رقم هاتف المحاكاة للحساب (للقراءة — «غيّر الرقم» إلى مسار التحقق). */
-const ACCOUNT_PHONE = '079 123 4567';
+/** رقم هاتف المحاكاة للحساب (للقراءة — «غيّر الرقم» إلى مسار التحقق) —
+ *  رقم المالك المشترك للتواصل (قرار المالك)، منسقاً بفارغات العرض
+ *  نفسها (0.5.8). */
+const ACCOUNT_PHONE = OWNER_CONTACT_PHONE.replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3');
 
 /** اسم الحساب للدور الحالي (الشخص حيث يُسمّى، والمشروع لدور المشروع).
  *  عيب جولة التصليح 10: المالك شخص (مها الفايز) لا اسم ورشته — يطابق
