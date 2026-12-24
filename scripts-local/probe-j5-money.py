@@ -23,7 +23,7 @@ sim_server.serve(str(ROOT / "ds/sim/dist"), 5086)
 SIM = "http://127.0.0.1:5086/micro-ui-design-system/"
 # المختبر يُخدم بعد فحوص المحاكاة (خادم المحاكاة يشارك الوصلة الرمزية
 # نفسها — إعادة الخدمة بعد الانتهاء من الشاشة لا تكسر شيئاً).
-LAB = "http://127.0.0.1:5086/micro-ui-design-system/standalone.html"
+LAB = "http://127.0.0.1:5088/micro-ui-design-system/standalone.html?view=catalog"
 
 from playwright.sync_api import sync_playwright  # noqa: E402
 
@@ -122,10 +122,19 @@ with sync_playwright() as pw:
     page.locator('textarea[aria-label="اكتب سؤالك لمايكرو"]').fill("كم في الصناديق الآن؟")
     page.locator('button[aria-label="أرسل"]').first.tap()
     page.wait_for_timeout(1500)
-    v2 = norm(color_of(page, ".mds-ask-panel-conversation .mds-ask-computed-value"))
-    t2 = norm(last_color_of(page, ".sim-ask-table .mds-money"))
+    v2 = norm(last_color_of(page, ".mds-ask-panel-conversation .mds-ask-computed-value"))
+    # §2.6: جدول الأرصدة بلا معنى — بلا أصناف داخل/خارج أصلاً؛ وما تحت
+    # الصفر يحمرّه Money بقاعدته الخاصة (§1 قاعدة 5) وهذا سلوك صحيح.
+    t2_classes = page.evaluate(
+        """() => {
+        const tables = [...document.querySelectorAll('.sim-ask-table')];
+        const last = tables[tables.length - 1];
+        const m = last ? last.querySelector('.mds-money') : null;
+        return m ? m.className : '';
+      }"""
+    )
     check("س2: النتيجة عادية (المعنى مجهول)", v2 == ink, f"{v2} مقابل {ink}")
-    check("س2: جدول الأرصدة عادي", t2 == ink, f"{t2}")
+    check("س2: جدول الأرصدة بلا معنى (لا أصناف داخل/خارج)", "mds-money--in" not in t2_classes and "mds-money--out" not in t2_classes, t2_classes)
     page.screenshot(path=str(OUT / "13-money-s2.png"))
     page.locator('button[aria-label="أغلق اسأل مايكرو"]').first.tap()
     page.wait_for_timeout(500)
