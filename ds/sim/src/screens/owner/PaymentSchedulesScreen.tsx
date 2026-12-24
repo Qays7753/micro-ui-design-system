@@ -131,14 +131,13 @@ export function PaymentSchedulesScreen() {
         label="مواعيد الدفع"
         leading={
           <IconButton
-            label="رجوع إلى الرئيسية"
-            /* conf95 ب1 (عطل مكتشف بالفحص): الفعل القديم
-             *  'ui/screen' غير معرّف في reducer فكان زر
-             *  الرجوع لا يعمل إطلاقًا — الفعل الصحيح
-             *  'ui/navigate' إلى الرئيسية كما في باقي
-             *  الشاشات الفرعية (ContextBarShell يستعمل
-             *  ui/back؛ هنا الهدف الرئيسية مباشرة). */
-            onPress={() => screenDispatch({ type: 'ui/navigate', screen: 'today' } as never)}
+            label="رجوع"
+            /* conf96 ب1-3: زر الرجوع يعود إلى الشاشة التي
+             *  فُتحت منها مواعيد الدفع (المالية أو «راجع
+             *  فلوسك» أو الرئيسية) بـui/back كباقي الشاشات
+             *  الفرعية (ContextBarShell نفسها) — لا قفزًا
+             *  ثابتًا إلى الرئيسية. */
+            onPress={() => screenDispatch({ type: 'ui/back' } as never)}
           >
             <BackIcon size={20} />
           </IconButton>

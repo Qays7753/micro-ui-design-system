@@ -73,7 +73,14 @@ describe('ج2 — الطلبات المكتملة مدفوعة القبض (conf9
     await act(async () => {
       await new Promise((r) => setTimeout(r, 150));
     });
-    const buttons = [...document.querySelectorAll('button')].map((b) => (b.textContent ?? '').trim());
+    /* conf96 ب1-2 (البند 195 — تضييق بلا إضعاف): السجل المالي صار
+       MovementRow (ألوان المال) فصارت صفوفه أزرارًا تحمل كلمة
+       العملية في نصها — «تحصيل» في صفوف السجل مشروعة (حركة قبض
+       تاريخية مدفوعة). نستثني صفوف السجل وحدها (.mds-movement-row)،
+       ويبقى النفي على كل زر آخر في الشاشة وعلى شريط الأفعال. */
+    const buttons = [...document.querySelectorAll('button')]
+      .filter((b) => !b.closest('.mds-movement-row'))
+      .map((b) => (b.textContent ?? '').trim());
     const bar = [...document.querySelectorAll('.mds-action-bar')].map((b) => b.textContent ?? '');
     const actionable = buttons.join('|') + '|' + bar.join('|');
     expect(actionable).not.toContain('تحصيل');
