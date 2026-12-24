@@ -88,10 +88,11 @@ function typeAndSend(q: string) {
   fireEvent.pointerUp(send, { pointerId: 1 });
 }
 
-/** كتابة مبلغ في وضع المبلغ: فتح اللوحة بالضغط ثم المفاتيح ثم الإرسال. */
+/** كتابة مبلغ في وضع المبلغ: بند ما قبل النشر 2 — لوحتنا لا لوحة الهاتف،
+ * فاللوحة تفتح مع السؤال نفسه (بلا ضغط الحقل)، والمفاتيح جاهزة. */
 function keypadAmount(digits: string[]) {
-  const input = screen.getByLabelText('اكتب المبلغ');
-  fireEvent.click(input); // §4.2: ضغط الحقل وحده يفتح اللوحة
+  // بند 2: اللوحة فُتحت مع السؤال — لمس الحقل ليس شرطًا بعد الآن
+  expect(document.querySelector('.mds-ask-panel-keypad')).not.toBeNull();
   for (const d of digits) {
     fireEvent.click(screen.getByRole('button', { name: d }));
   }

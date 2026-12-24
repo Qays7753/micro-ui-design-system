@@ -573,8 +573,8 @@
    the number alone in type.number-lg («فيكبر الرقم»), the unit at the
    row's END in text-secondary. The input is the DISPLAY (readOnly,
    inputmode="none" — the ds AmountKeypad under the box is the entry);
-   the field's press toggles the pad, never opening anything by
-   itself (DECISIONS treatment 4). */
+   pre-0.20.0 item 2: OUR pad opens WITH the amount question itself —
+   the field's touch re-opens it when closed. */
 .mds-ask-panel-amount {
   flex: 1 1 auto;
   display: flex;
@@ -606,6 +606,22 @@
 
 .mds-ask-panel-amount-input::placeholder {
   color: var(--mds-color-text-secondary);
+}
+
+/* Pre-0.20.0 item 3: the focus mark is the ROUNDED BOX's border ALONE.
+   Browsers treat an input's every focus (the touch included) as
+   :focus-visible, so the native outline painted a SHARP rectangle
+   inside the rounded box — a second ring §3.1 never allows. It goes;
+   the box's own :focus-within border (role.focus-ring above) stays the
+   one focus mark, and it REMAINS VISIBLE for the keyboard user too
+   (the flag pattern in the tsx keeps focus on the input). The text
+   field rides the same single-border rule — no second ring anywhere
+   on the composer. */
+.mds-ask-panel-amount-input:focus,
+.mds-ask-panel-amount-input:focus-visible,
+.mds-ask-panel-field:focus,
+.mds-ask-panel-field:focus-visible {
+  outline: none;
 }
 
 .mds-ask-panel-amount-unit {

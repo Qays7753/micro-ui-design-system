@@ -526,16 +526,20 @@ describe('R4-9 (العين الجديدة): المحادثة الفارغة مو
     );
   });
 
-  it('§4.2: the amount mode — the number grows in number-lg, the unit rides at the end, the keypad opens on the field\'s press alone', () => {
+  it('§4.2: the amount mode — the number grows in number-lg, the unit rides at the end, OUR keypad opens WITH the question (pre-0.20.0 item 2: the pad is ours, not the phone\'s)', () => {
     const { container } = render(
       <AskPanel label="المالية" inputMode="amount" onDismiss={() => {}} onSend={() => {}} />,
     );
     const input = screen.getByLabelText(ar['ask.amountEntry'].text) as HTMLInputElement;
     expect(input.placeholder).toBe(ar['ask.amountPlaceholder'].text);
-    // the keypad never opens by itself (DECISIONS treatment 4)
+    // pre-0.20.0 item 2: the pad opens BY ITSELF with the amount question
+    let pad = container.querySelector('.mds-ask-panel-keypad');
+    expect(pad).not.toBeNull();
+    // the field's touch closes it (the toggle), and re-opens it when closed
+    fireEvent.pointerDown(input, { pointerId: 1 });
     expect(container.querySelector('.mds-ask-panel-keypad')).toBeNull();
-    fireEvent.click(input);
-    const pad = container.querySelector('.mds-ask-panel-keypad');
+    fireEvent.pointerDown(input, { pointerId: 1 });
+    pad = container.querySelector('.mds-ask-panel-keypad');
     expect(pad).not.toBeNull();
     // a key lands: 7 → the one money shape «7.000» + the unit «د»
     const seven = Array.from(pad!.querySelectorAll('button')).find((k) => k.textContent === '7')!;
