@@ -28,7 +28,9 @@ export declare const tokens: {
         readonly "brand-signal-tint": "#F6DDD5";
         readonly "on-anchor": "#FFFFFF";
         readonly "on-anchor-secondary": "#A8C4C9";
-        readonly "status-done-fg": "#166B3A";
+        readonly "money-out": "#1A5A66";
+        readonly "money-transfer": "#B85B19";
+        readonly "status-done-fg": "#0E7550";
         readonly "status-done-bg": "#E7F4EA";
         readonly "status-waiting-fg": "#8A5200";
         readonly "status-waiting-bg": "#FFF3D6";
@@ -72,6 +74,9 @@ export declare const tokens: {
         readonly placeholder: "text-secondary";
         readonly "theme-color": "canvas";
         readonly "money-in": "status-done-fg";
+        readonly "money-out": "money-out";
+        readonly "money-transfer": "money-transfer";
+        readonly "money-below": "status-problem-fg";
         readonly "surface-focus": "brand-selected-bg";
         readonly "surface-focus-pressed": "brand-selected-pressed";
         readonly "chart-now-point": "brand-signal";
@@ -82,6 +87,8 @@ export declare const tokens: {
         readonly "selected-pressed": "brand-selected-pressed";
         readonly "selected-ink": "brand-anchor";
         readonly error: "status-problem-fg";
+        readonly "hero-action-bg": "value-flash-on-anchor";
+        readonly "hero-divider": "value-flash-on-anchor";
     };
     readonly font: {
         readonly display: "'Rubik', 'IBM Plex Sans Arabic', sans-serif";
@@ -223,13 +230,14 @@ export declare const tokens: {
         readonly "row-padding-block": 12;
         readonly "row-gap": 12;
         readonly "row-line-gap": 4;
+        readonly "row-divider-inset": readonly [44, 28, 20];
         readonly "hero-padding-phone": 20;
         readonly "hero-padding-tablet": 24;
         readonly "well-padding": 12;
         readonly "tile-padding": 16;
         readonly "card-media-padding": 12;
         readonly "sheet-padding": 20;
-        readonly "section-title-to-surface": 12;
+        readonly "section-title-to-surface": 8;
         readonly "surface-to-surface": 12;
         readonly "section-to-section": 32;
         readonly "label-to-field": 8;
@@ -267,6 +275,8 @@ export declare const tokens: {
         readonly "tab-label-gap": 2;
         readonly "tab-padding-bottom": 8;
         readonly "tab-badge-padding": 4;
+        readonly "ask-turn-gap": 24;
+        readonly "ask-measure": 328;
     };
     readonly radius: {
         readonly "2xs": 4;
@@ -325,6 +335,7 @@ export declare const tokens: {
         readonly "overlay-button": 32;
         readonly "quick-action": 80;
         readonly "quick-action-min": "4.5em";
+        readonly "quick-drawer": 64;
         readonly field: 56;
         readonly "amount-field": 72;
         readonly search: 52;
@@ -340,12 +351,14 @@ export declare const tokens: {
         readonly "bar-button": 40;
         readonly "tab-bar": 64;
         readonly "row-with-mark": 72;
+        readonly "receipt-mark": 32;
         readonly "row-plain": 56;
         readonly "dot-signal": 6;
         readonly "chart-now-point": 6;
         readonly "row-text-min-width": 96;
         readonly badge: 24;
         readonly "badge-max-width": 160;
+        readonly "icon-movement": 28;
         readonly icon: readonly [14, 16, 20, 24];
         readonly entity: readonly [32, 44, 64];
         readonly "ask-symbol": 28;
@@ -354,7 +367,7 @@ export declare const tokens: {
         readonly "dot-unread": 8;
         readonly "dot-unread-ring": 2;
         readonly "dot-attention": 8;
-        readonly "dot-gallery": 6;
+        readonly "dot-gallery": 8;
         readonly "tile-height": 152;
         readonly "hero-min-height": 152;
         readonly "horizontal-card-width": 260;
@@ -388,6 +401,7 @@ export declare const tokens: {
         readonly "row-min-width": 288;
         readonly "tile-min-width": 158;
         readonly "tile-max-width": 354;
+        readonly "tile-grid-stack-max": "13rem";
         readonly "textfield-min-width": 160;
         readonly "switcher-min-width": 120;
         readonly "tab-item-max-width": 120;
@@ -436,6 +450,7 @@ export declare const tokens: {
             readonly sm: 28;
             readonly lg: 96;
         };
+        readonly "hero-headline-min-height": 192;
     };
     readonly motion: {
         readonly duration: {
@@ -559,6 +574,9 @@ export declare const tokens: {
             readonly tick: 60000;
         };
         readonly keyboard: 280;
+        readonly ask: {
+            readonly "receipt-hold": 420;
+        };
         readonly brand: {
             readonly "offset-max": 32;
             readonly welcome: {
@@ -682,6 +700,7 @@ export declare const tokens: {
         readonly "voice-max-seconds": 60;
         readonly "voice-warning-seconds": 50;
         readonly "search-debounce-ms": 250;
+        readonly "live-result-ms": 250;
         readonly "recent-searches-max": 5;
         readonly "invite-tip-per-week": 2;
         readonly "invite-tip-dismiss-limit": 2;

@@ -32,3 +32,7 @@
 ## صف الأفعال (P6.1) بدل `pair`
 
 `QuickActions` لا يرسم صف الأفعال: هو تركيب من المضيف بزري `Button` (`primary` `sm` و`secondary` `sm`، وكلاهما `mode="canvas"`)، في `div` بـ`flex-wrap: wrap` وفجوة `layout.touch-gap-min`. صفحة `ds/lab` «صف الأفعال» تعرضه بكل حالاته.
+
+## ألوان المال (القرار 85 — في 0.20.0)
+
+§4: الزر يقول العملية لا الاتجاه — «تحصيل» hand-arrow-down (إلى اليد) و«سداد» hand-arrow-up (من اليد) و«تحصيل أو سداد» hand-coins، كلها بtext-primary ولا تنعكس مع RTL؛ الرموز من المكتبة والمضيف يمررها.

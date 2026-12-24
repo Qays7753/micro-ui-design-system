@@ -15,6 +15,7 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { t, getMoneyTexts } from '../../i18n/ar';
 import { formatMoney } from '../../lib/format-money';
+import { MoneyInIcon, MoneyOutIcon } from '../../icons';
 import { Money } from '../Money/index';
 import { Skeleton } from '../Skeleton/index';
 import type { DebtSummaryColumn, DebtSummaryProps } from './DebtSummary.types';
@@ -24,12 +25,16 @@ function Column({
   label,
   counted,
   value,
+  side,
   loading,
   compact,
   colRef,
 }: {
   label: string;
   counted: string;
+  /** القرار 85 §2.3: forYou = the FILLED green circle 24 (the two
+   *  tiles' size, §3) with a green total; againstYou = HOLLOW petrol. */
+  side: 'forYou' | 'againstYou';
   value: DebtSummaryColumn['value'];
   loading: boolean;
   compact: boolean;
@@ -37,14 +42,22 @@ function Column({
 }) {
   return (
     <span ref={colRef} className="mds-debt-summary-col">
-      <span className="mds-debt-summary-label mds-type-label">{label}</span>
+      <span className="mds-debt-summary-label mds-type-label">
+        {/* القرار 85 §3: the circle at 24 (البلاطتين) before the label —
+            FILLED green for «لك», HOLLOW petrol for «عليك». */}
+        <span className={`mds-debt-summary-circle mds-debt-summary-circle--${side === 'forYou' ? 'for-you' : 'against-you'}`} aria-hidden="true">
+          {side === 'forYou' ? <MoneyInIcon size={24} /> : <MoneyOutIcon size={24} />}
+        </span>
+        {label}
+      </span>
       {loading ? (
         <Skeleton variant="hero" />
       ) : (
         /* Owner decision (REPORT-B, fix round 2): a number that cannot fit
            the card drops ONE size step (money-lg → money-md) — the digits
-           themselves never break (§2.5 ق1). */
-        <Money value={value} size={compact ? 'md' : 'lg'} />
+           themselves never break (§2.5 ق1). §2.3: the total takes the
+           circle's color through the unified direction. */
+        <Money value={value} size={compact ? 'md' : 'lg'} direction={side === 'forYou' ? 'in' : 'out'} />
       )}
       {loading ? <Skeleton variant="caption" /> : (
         <span className="mds-debt-summary-count mds-type-caption">{counted}</span>
@@ -159,6 +172,7 @@ export function DebtSummary({
         label={t('debt.forYou')}
         counted={forYou.counted}
         value={forYou.value}
+        side="forYou"
         loading={loading}
         compact={compact[0]}
         colRef={(el) => { colRefs.current[0] = el; }}
@@ -167,6 +181,7 @@ export function DebtSummary({
         label={t('debt.againstYou')}
         counted={againstYou.counted}
         value={againstYou.value}
+        side="againstYou"
         loading={loading}
         compact={compact[1]}
         colRef={(el) => { colRefs.current[1] = el; }}

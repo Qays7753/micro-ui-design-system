@@ -36,9 +36,30 @@ function MovementRowGarden() {
           <MovementRow label="أبو محمد (بقالة النور)" caption={CASH} value={35} direction="out" time="10:42 صباحاً" onPress={press} />
         </Surface>
       </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">{ar['state.draft'].text}</span>
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['movement.badgeUnsaved'].text}</span>
         <Surface>
           <MovementRow label="طباعة" caption={CASH} value={7} direction="out" draft onPress={press} />
+        </Surface>
+      </div>
+      {/* القرار 85 §2.1: الحركة الملغاة — الدائرة رمادية والمبلغ مشطوب
+          بtext-secondary وشارة «ملغاة» آخر السطر الثاني، والقارئ يسمع
+          «ملغاة، كان المبلغ 7 دنانير». */}
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['movement.badgeCancelled'].text}</span>
+        <Surface>
+          <MovementRow label="طباعة ملصقات" caption={CASH} value={7} direction="out" cancelled time="الأربعاء 23/12" onPress={press} />
+        </Surface>
+      </div>
+      {/* §2.1: الحركة التي عبّرت الصندوق — شارة المشكلة «صارت تحت الصفر»
+          آخر السطر الثاني، والواحدة في الصف: المشكلة تتقدم الانتظار. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">{ar['movement.badgeBelowZero'].text}</span>
+        <Surface>
+          <MovementRow label="إيجار المحل" caption={WALLET} value={90} direction="out" badge={{ label: ar['movement.badgeBelowZero'].text }} time="الخميس 24/12" onPress={press} />
+        </Surface>
+      </div>
+      {/* §8 fix 2: الاسم الطويل ينكسر إلى سطرين والمبلغ يبقى في عموده. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">اسم طويل — المبلغ في عموده (§8)</span>
+        <Surface>
+          <MovementRow label="توريد مواد ومعدات للمطبخ الرئيسي لفرع عبدون" caption={`${CASH} · فاتورة شهرية`} value="1,472.000" direction="out" onPress={press} />
         </Surface>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.loading')}</span>
@@ -132,6 +153,8 @@ function DebtCardGarden() {
         />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['debt.againstYou'].text}</span>
+        {/* القرار 85 §2.3: جهة الدين هي المعنى — الدائرة بجوار المبلغ
+            (ممتلئة خضراء لك، مفرّغة بترولية عليك) والمبلغ بلونها. */}
         <DebtCard label="مؤسسة الخطيب للأقمشة" value="1,280" debt="you-owe" />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['debt.overdue'].text}</span>

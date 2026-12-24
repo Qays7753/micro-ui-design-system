@@ -61,62 +61,17 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
 
 /* === M4 — الأوراق (ح05–ح07) === */
 
-/* تعارض 8 — المكتبة تُركِّب الورقة فورًا بلا حركة دخول (Sheet.css لا قاعدة
-   دخول أصلًا) وتُغلق بمدة exit العامة 200 بمنحنى exit؛ الملحق يطلب دخولًا
-   lg 360 بـmicro (ح05) وخروجًا exit.lg 250 (ح06). التجاوز داخل نطاق الحركة
-   بلا تعديل ds/src: الدخول keyframes تُركَّب مع اللوحة والستار معًا، والخروج
-   يعاد تعريفه بقيم الملحق. عند النقل تدخل القواعد Sheet.css نفسه وتُحذف
-   من هنا (REPORT-MOTION «تعارض مع المكتبة» 8). */
-
-/* ح05 — فتح الورقة: اللوحة translateY(100%)→0 والستار opacity 0→1 معًا،
-   lg 360 بـmicro. بلا fill: تنتهي إلى transform:none فلا تتعارض مع سحب
-   الإصبع (inline transform) ولا مع حركة الإغلاق بعدها. والسحب أثناء الدخول
-   يلغيها (قاعدة .mds-sheet--dragging أدناه) — لا شيء يمنع اللمس 3.5-1. */
-@keyframes ds-sheet-in {
-  from {
-    transform: translateY(100%);
-  }
-  to {
-    transform: none;
-  }
-}
-
-@keyframes ds-sheet-scrim-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-[data-ds-motion-tier] .mds-sheet .mds-sheet-panel {
-  animation: ds-sheet-in
-    calc(var(--ds-motion-duration-lg) * var(--ds-motion-scale)) var(--ds-motion-ease-micro);
-}
-
-[data-ds-motion-tier] .mds-sheet .mds-sheet-scrim {
-  animation: ds-sheet-scrim-in
-    calc(var(--ds-motion-duration-lg) * var(--ds-motion-scale)) var(--ds-motion-ease-micro);
-}
-
-/* الإصبع على منطقة القبض أثناء الدخول: الحركة تُلغى فورًا والورقة تتبعه. */
-[data-ds-motion-tier] .mds-sheet--dragging .mds-sheet-panel {
-  animation: none;
-}
-
-/* ح06 — إغلاق الورقة: exit.lg 250 بمنحنى exit (المكتبة exit العامة 200).
-   السائق ×0.75 (قاعدة 3.9) = 270 للدخول و187.5 للخروج (جدول الملحق يقرّبها
-   إلى 190). المدة نفسها للستار. */
-[data-ds-motion-tier] .mds-sheet--closing .mds-sheet-panel {
-  transition: transform
-    calc(var(--ds-motion-exit-lg) * var(--ds-motion-scale)) var(--ds-motion-ease-exit);
-}
-
-[data-ds-motion-tier] .mds-sheet--closing .mds-sheet-scrim {
-  transition: opacity
-    calc(var(--ds-motion-exit-lg) * var(--ds-motion-scale)) var(--ds-motion-ease-exit);
-}
+/* النقل (أمر المنسق، الجزء 2): حركة دخول الورقة وخروجها ودرجاتها المقصّرة
+   عاشت هنا وحدها (تعارض 8 — إثبات host-check: التطبيق الفارغ يركّب الورقة
+   في مكانها النهائي من أول إطار) فانتقلت إلى Sheet.css نفسها: المفاتيح
+   mds-sheet-in وmds-sheet-scrim-in وmds-sheet-in-reduced والقواعد
+   (الدخول بلا نطاق، والإلغاء عند السحب، والإغلاق، والقناتان المقصّرتان
+   data-ds-motion-reduced وprefers-reduced-motion) — القيم نفسها من رموز
+   motion في tokens (lg 360 ميكرو، exit.lg 250، xs 120، exit.xs 80).
+   بقي هنا قناة السائق وحدها (ت3: ×0.75) — القناة، لا القاعدة؛ والقاعدة
+   المنقولة لا تعيش في مكانين. اسم الحركة عقد: جسر الأوراق أدناه
+   (sheetMotionBridge) يستمع إلى animationend باسمي mds-sheet-in
+   وmds-sheet-in-reduced. */
 
 /* وضع السائق (ت3): مدد الأوراق ×0.75 من ح05/ح06. */
 [data-ds-motion-profile='driver'] .mds-sheet .mds-sheet-panel {
@@ -143,47 +98,18 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
   );
 }
 
-/* تقليل الحركة (ح05/ح06 المستويات): الدخول بلا انزلاق — الورقة في مكانها
-   وتتلاشى xs 120، والإغلاق يخفت exit.xs 80. ملاحظة معلنة: عقد المكتبة
-   ينتظر transitionend على transform لاستدعاء onDismiss، فالتحويل يبقى
-   بمدة 80 هي نفسها — إزاحة 80ms لا تُدرَك ويخرج الحدث في وقته (تعارض 9). */
-@keyframes ds-sheet-in-reduced {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-[data-ds-motion-reduced='true'] .mds-sheet .mds-sheet-panel {
-  animation: ds-sheet-in-reduced
-    calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale)) var(--ds-motion-ease-micro);
-}
-
-[data-ds-motion-reduced='true'] .mds-sheet .mds-sheet-scrim {
-  animation: ds-sheet-scrim-in
-    calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale)) var(--ds-motion-ease-micro);
-}
-
-[data-ds-motion-reduced='true'] .mds-sheet--closing .mds-sheet-panel {
-  transition: transform calc(var(--ds-motion-exit-xs) * var(--ds-motion-scale)) linear,
-    opacity calc(var(--ds-motion-exit-xs) * var(--ds-motion-scale)) linear;
-  opacity: 0;
-}
-
-[data-ds-motion-reduced='true'] .mds-sheet--closing .mds-sheet-scrim {
-  transition: opacity calc(var(--ds-motion-exit-xs) * var(--ds-motion-scale)) linear;
-  opacity: 0;
-}
-
 /* === M5 — الشاشات (ح08–ح11) === */
 
 /* ح08/ح10/ح09 — انتقالات الشاشات: صفات البيانات من §2.3 يضعها
    screenPresence (جزء التطبيق — يبقى مثالًا عند النقل)، وCSS القواعد
    انتقل إلى motion.css كما هو. الجديدة تدخل والخارجة تخرج؛ الخارجة
    pointer-events:none (3.5-1) وfill forwards تمسك حالتها الأخيرة حتى
-   يحذفها screenPresence. */
+   يحذفها screenPresence.
+   ح10 بعد قرار المالك 81و (22/12/2026 — SCREEN-TRANSITION-GHOST): لا
+   تلاشٍ متقاطع بين التبويبات — القديمة تُحذف من أول إطار والداخلة
+   تدخل وحدها (enter-tab أدناه)؛ قواعد exit-tab حُذفت من المحاكاة
+   كلها (المستويات والسائق معها) ولا تُركّب طبقة خارغة أصلاً في
+   screenPresence عند التبويب. */
 @keyframes ds-screen-in-forward {
   from {
     transform: translateX(-100%);
@@ -212,15 +138,6 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
   to {
     opacity: 1;
     transform: none;
-  }
-}
-
-@keyframes ds-screen-out-tab {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
   }
 }
 
@@ -278,10 +195,7 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
     calc(var(--ds-motion-tab-in) * var(--ds-motion-scale)) var(--ds-motion-ease-micro);
 }
 
-[data-ds-motion-tier] [data-ds-screen='exit-tab'] {
-  animation: ds-screen-out-tab
-    calc(var(--ds-motion-tab-out) * var(--ds-motion-scale)) var(--ds-motion-ease-exit) forwards;
-}
+/* exit-tab لا وجود له بعد قرار 81و: القديمة تُحذف من أول إطار. */
 
 [data-ds-motion-tier] [data-ds-screen='enter-back'] {
   animation: ds-screen-in-back
@@ -305,12 +219,6 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
 [data-ds-motion-profile='driver'] [data-ds-screen='enter-tab'] {
   animation-duration: calc(
     var(--ds-motion-tab-in) * var(--ds-motion-scale) * var(--ds-motion-driver-factor)
-  );
-}
-
-[data-ds-motion-profile='driver'] [data-ds-screen='exit-tab'] {
-  animation-duration: calc(
-    var(--ds-motion-tab-out) * var(--ds-motion-scale) * var(--ds-motion-driver-factor)
   );
 }
 
@@ -345,18 +253,10 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
     calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale)) var(--ds-motion-ease-micro);
 }
 
-/* ح11 — حد الأشرطة: المكتبة تظهر/تخفي الـborder نفسه فتغيّر التخطيط 1px
-   (تعارض 10)؛ النطاق يبقيه دائمًا شفافًا وينقل اللون فقط — xs 120 ميكرو
-   بلا تغيير تخطيط. عند النقل تدخل القاعدة ContextBar.css نفسها. */
-[data-ds-motion-tier] .mds-context-bar {
-  border-bottom: var(--mds-border-hairline) solid transparent;
-  transition: border-color calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale))
-    var(--ds-motion-ease-micro);
-}
-
-[data-ds-motion-tier] .mds-context-bar--scrolled {
-  border-bottom-color: var(--mds-color-surface-edge);
-}
+/* ح11 — حد الأشرطة: النقل (الجزء 2): القاعدة في ContextBar.css من
+   المكتبة — الحد موجود دائماً وشفاف في الراحة، واللون وحده ينتقل في
+   xs 120 ميكرو بلا تغيير تخطيط (تعارض 10 مغلق بإثبات host-check:
+   التطبيق الفارغ كان يركّب الحد بلا انتقال). */
 
 
 /* === M6 — الأرقام والإخفاء (ح17/ح18) === */
@@ -451,20 +351,26 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
 
 [data-sim-value-swap='up'] .sim-value-swap__old {
   animation: sim-value-out-up calc(var(--ds-motion-value-out) * var(--ds-motion-scale)) var(--ds-motion-ease-exit);
+  /* غباش الأرقام (فحص المنسق 0.18.0): القديم يبقى مخفياً بعد حركته. */
+  animation-fill-mode: forwards;
 }
 
 [data-sim-value-swap='up'] .sim-value-swap__new {
   animation: sim-value-in-up calc(var(--ds-motion-value-in) * var(--ds-motion-scale)) var(--ds-motion-ease-micro);
   animation-delay: calc(var(--ds-motion-value-overlap) * var(--ds-motion-scale));
+  /* الجديد مخفي خلال تأخير overlap — وإلا ظهر الرقمان معاً من أول إطار. */
+  animation-fill-mode: backwards;
 }
 
 [data-sim-value-swap='down'] .sim-value-swap__old {
   animation: sim-value-out-down calc(var(--ds-motion-value-out) * var(--ds-motion-scale)) var(--ds-motion-ease-exit);
+  animation-fill-mode: forwards;
 }
 
 [data-sim-value-swap='down'] .sim-value-swap__new {
   animation: sim-value-in-down calc(var(--ds-motion-value-in) * var(--ds-motion-scale)) var(--ds-motion-ease-micro);
   animation-delay: calc(var(--ds-motion-value-overlap) * var(--ds-motion-scale));
+  animation-fill-mode: backwards;
 }
 
 [data-sim-value-swap] .sim-value-swap__flash {
@@ -486,7 +392,10 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
   }
 }
 
-/* تقليل الحركة (ح17 المستويات): تلاشٍ متقاطع xs 120 بلا انزياح ولا إضاءة. */
+/* تقليل الحركة (ح17 المستويات): تلاشٍ متقاطع xs 120 بلا انزياح ولا إضاءة
+   — والقديم reverse+forwards: reverse ينهي عند from (opacity 0)
+   وforwards يبقيه مخفياً؛ بلا fill يعود القديم لـ1 بعد التلاشي
+   فيعود الغباش من القناة المخففة نفسها. */
 [data-ds-motion-reduced='true'] [data-sim-value-swap] .sim-value-swap__old,
 [data-ds-motion-reduced='true'] [data-sim-value-swap] .sim-value-swap__new {
   animation: sim-value-fade calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale))
@@ -497,19 +406,17 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
 
 [data-ds-motion-reduced='true'] [data-sim-value-swap] .sim-value-swap__old {
   animation-direction: reverse;
+  animation-fill-mode: forwards;
 }
 
 [data-ds-motion-reduced='true'] [data-sim-value-swap] .sim-value-swap__flash {
   animation: none;
 }
 
-/* ح18 — إظهار المبالغ: خريطة 8.2 تحذف quick 160 وتحل محله xs 120 —
-   شيم المدة داخل نطاق الحركة (المنحنى شيمه تعارض 2 من M1)، فالتلاشي
-   المتقاطع للمكتبة يجري 120 ميكرو بلا انزياح ولا تغيير ارتفاع. عند
-   النقل: القيم تتحدث في tokens وتُحذف الشيم. */
-[data-ds-motion-tier] .mds-money-visual {
-  animation-duration: calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale));
-}
+/* ح18 — إظهار المبالغ: الشيم ميتة وحُذفت (النقل، الجزء 2): المكتبة
+   نفسها تجري تلاشي الإظهار في xs 120 ميكرو في Money.css
+   (mds-money-swap بvar(--mds-motion-duration-xs)) والتقصير عندها —
+   فالقيمة نفسها من المصدر الواحد ولا تعيش القاعدة في مكانين. */
 
 /* === M7 — الحالات (ح24–ح29، ح31) والحفظ داخل الزر (ح40، §6.1 مانج) === */
 
@@ -576,42 +483,17 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
       calc(var(--ds-motion-landed-reduced-hold) * var(--ds-motion-scale)) both;
 }
 
-/* ح27 — Toast: الدخول opacity + translateY(16) في toast.in 200 ميكرو
-   (تعارض 13: المكتبة بلا حركة أصلًا)، والخروج بـtoast.out 120 exit عبر
-   صنف طور الإغلاق من useToastExit. تقليل الحركة: بلا انزياح. */
-[data-ds-motion-tier] .mds-toast {
-  animation: sim-toast-in calc(var(--ds-motion-toast-in) * var(--ds-motion-scale))
-    var(--ds-motion-ease-micro);
-}
+/* ح27 — Toast: النقل (الجزء 2، بعد الورقة): الدخول (opacity+رفع 16 في
+   toast.in 200 ميكرو) والخروج (تلاشٍ toast.out 120 exit على صنف طور
+   الإغلاق mds-toast--closing الذي يضيفه useToastExit) والتقصير (بلا
+   انزياح) — كلها في Toast.css من المكتبة (تعارض 13 مغلق بإثبات
+   host-check: التطبيق الفارغ كان يركّب التوست بلا حركة). القيم نفسها
+   من رموز motion، والمحاكاة بدّلت صنفها sim-toast--closing إلى صنف
+   المكتبة mds-toast--closing فلا تعيش القاعدة في مكانين. */
 
-@keyframes sim-toast-in {
-  from {
-    opacity: 0;
-    transform: translateY(calc(var(--ds-motion-toast-shift) * -1px));
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.sim-toast--closing {
-  opacity: 0;
-  transition: opacity calc(var(--ds-motion-toast-out) * var(--ds-motion-scale))
-    var(--ds-motion-ease-exit);
-}
-
-[data-ds-motion-reduced='true'] .mds-toast {
-  animation-name: sim-fade-in;
-}
-
-/* ح31 — نقاط غير المقروء: الظهور والاختفاء opacity فقط في dot 120 ميكرو
-   بلا transform (شيم إن كانت النقطة بلا انتقال). عند النقل تدخل
-   NotificationsButton.css نفسها. */
-[data-ds-motion-tier] .mds-notifications-dot {
-  transition: opacity calc(var(--ds-motion-dot) * var(--ds-motion-scale))
-    var(--ds-motion-ease-micro);
-}
+/* ح31 — نقاط غير المقروء: النقل (الجزء 2): انتقال opacity للنقطة في
+   dot 120 ميكرو داخل NotificationsButton.css من المكتبة — القيمة نفسها
+   من الرموز ولا قاعدة في مكانين. */
 
 /* ح28 — بوابة الهيكل: الصنف التنازلي على الحاوي (المحتوى يحل محل الهيكل
    بتلاشٍ to-content 200 ميكرو). */
@@ -1223,48 +1105,11 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
   }
 }
 
-/* === بند 1 (ملاحظات المالك 0.3.14) — تلاشٍ بين طريقتي عرض الطلبات ===
-   «القائمة» و«التقويم» طريقتا عرض لنفس الشاشة: العنوان والمبدّل وشريط
-   التبويبات ثابتة، والمحتوى تحت المبدّل يتبدل بتلاشٍ ح10 **بلا انزياح**
-   (بلا انزلاق ولا إزاحة): الخارجة tab.out 120 بـexit، والداخلة tab.in 200
-   بـmicro، معًا. الخارجة pointer-events:none (قاعدة 3.5-1). */
-
-.sim-view-host {
-  position: relative;
-}
-
-.sim-view-layer--leaving {
-  pointer-events: none;
-}
-
-[data-ds-motion-tier] .sim-view-layer--leaving[data-ds-view='exit'] {
-  animation: ds-view-out
-    calc(var(--ds-motion-tab-out) * var(--ds-motion-scale)) var(--ds-motion-ease-exit)
-    forwards;
-}
-
-[data-ds-motion-tier] .sim-view-layer[data-ds-view='enter'] {
-  animation: ds-view-in
-    calc(var(--ds-motion-tab-in) * var(--ds-motion-scale)) var(--ds-motion-ease-micro);
-}
-
-@keyframes ds-view-out {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes ds-view-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
+/* بند 1 (ملاحظات المالك 0.3.14) — تلاشٍ طرائق عرض «الطلبات»: حُذف مع
+   طبقاته (sim-view-host/sim-view-layer) في القرار 81أ — رسم الطيّ حتمي
+   على جذر الشبكة لا يعيش إعادة تركيب طبقة خارجة (كانت ترسم الشهر
+   مفتوحاً على تمرير واقف عند طرف الطيّ)، فصار التبديل فورياً وجهة
+   تبدأ من الأعلى (موثق في رأس OrdersScreen). */
 
 /* ح37 — الجواب والمسودة: رسالة جديدة opacity + translateY(8)→0 في sm 200
    بـmicro — **بلا حركة على النص** (ق1: لا animation على عناصر النص). */
@@ -1342,4 +1187,66 @@ html[data-ds-motion-reduced='true'] .mds-skeleton {
 [data-ds-motion-reduced='true'] .sim-micro-symbol[data-sim-symbol-motion='assemble'] {
   animation: ds-fade-sm calc(var(--ds-motion-duration-sm) * var(--ds-motion-scale))
     var(--ds-motion-ease-micro);
+}
+
+/* ── FLASH-AUDIT-1 (الوكيل الثالث — طبقة الانتقالات) ──
+   عناصر الموضع الثابت (شريط الأفعال mds-action-bar «احجز/اتصل/تحصيل»)
+   داخل الطبقة المتحركة تفقد position:fixed تحت transform الطبقة (أي
+   تحويل على سلف يجعله مطلقًا وفق مواصفات CSS) فتقفز إلى أسفل محتوى
+   الشاشة (خارج المنظر: قياس حي top:1975) طوال انزلاق الدخول، ثم تظهر
+   دفعة واحدة لحظة استقرار الشاشة (top:703 عند نهاية 280ms) — قفزة
+   ظاهرة بعد الظهور. العلاج هنا: يُخفى الشريط أثناء حركة الطبقة ويُظهر
+   بتلاشٍ sm يبدأ مع اكتمال الانزلاق فيقرأ وصولاً هادئًا لا قفزة، وعلى
+   الخروج يتلاشى مبكرًا (xs) بدل القص المفاجئ. تقليل الحركة والخفيف:
+   طبقة الدخول idle أو fade — الشريط ظاهر من أول إطار (لا قاعدة تُطبق
+   إلا على انزلاق enter- و exit-). */
+@keyframes sim-action-bar-settle {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sim-action-bar-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.sim-screen-layer[data-ds-screen='enter-forward'] .mds-action-bar {
+  opacity: 0;
+  animation: sim-action-bar-settle
+    calc(var(--ds-motion-duration-sm) * var(--ds-motion-scale)) var(--ds-motion-ease-micro)
+    calc(var(--ds-motion-screen-forward) * var(--ds-motion-scale)) forwards;
+}
+
+.sim-screen-layer[data-ds-screen='enter-back'] .mds-action-bar {
+  opacity: 0;
+  animation: sim-action-bar-settle
+    calc(var(--ds-motion-duration-sm) * var(--ds-motion-scale)) var(--ds-motion-ease-micro)
+    calc(var(--ds-motion-screen-back) * var(--ds-motion-scale)) forwards;
+}
+
+.sim-screen-layer[data-ds-screen^='exit-'] .mds-action-bar {
+  animation: sim-action-bar-out
+    calc(var(--ds-motion-duration-xs) * var(--ds-motion-scale)) var(--ds-motion-ease-exit)
+    forwards;
+}
+
+/* وضع السائق (ت3): تأخير الظهور يتبع مدة انزلاقه ×0.75. */
+[data-ds-motion-profile='driver'] .sim-screen-layer[data-ds-screen='enter-forward'] .mds-action-bar {
+  animation-delay: calc(
+    var(--ds-motion-screen-forward) * var(--ds-motion-scale) * var(--ds-motion-driver-factor)
+  );
+}
+
+[data-ds-motion-profile='driver'] .sim-screen-layer[data-ds-screen='enter-back'] .mds-action-bar {
+  animation-delay: calc(
+    var(--ds-motion-screen-back) * var(--ds-motion-scale) * var(--ds-motion-driver-factor)
+  );
 }

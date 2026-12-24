@@ -22,6 +22,12 @@
   z-index: var(--mds-layer-toast);
   max-width: var(--mds-size-toast-tablet-max-width);
   margin-inline: auto;
+  /* البند 190 (مغلق): حركة الدخول صعدت إلى الكتلة الأولى — كانت
+     قاعدة «.mds-toast» ثانية عند السطر 84 (6c6596c3، نقل حركة
+     التوست) فكسرت stylelint/no-duplicate-selectors. الدمج بلا أي
+     تغيير سلوكي: المعرّف نفسه والخصائص لا تتقاطع مع ما بينهما،
+     وتفضيل الحركة تحت reduce يبقى أعلى خصوصية فلا يمسه الترتيب. */
+  animation: mds-toast-in var(--mds-motion-toast-in) var(--mds-motion-ease-micro);
 }
 
 .mds-toast-text {
@@ -50,4 +56,48 @@
   line-height: var(--mds-type-body-line);
   font-weight: var(--mds-type-body-strong-weight);
   color: var(--mds-color-on-dark-action);
+}
+
+/* ── Entry and exit (ح27) — the toast's motion lives HERE, in the
+   package (the host-check proof: the empty app showed a toast with no
+   entry at all while the simulation slid it in). Entry: opacity 0→1
+   and a 16px rise (toast.shift) in toast.in 200 on micro; exit: the
+   closing phase class the app applies (its useToastExit orchestration
+   — the timing, hold and removal stay the APP's) fades opacity out in
+   toast.out 120 on the exit curve. Reduced motion, BOTH channels (the
+   OS query and the app's data-ds-motion-reduced preview): no rise,
+   a plain fade. The component moves ALONE — no MotionProvider. */
+@keyframes mds-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--mds-motion-toast-shift) * -1));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mds-toast-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.mds-toast--closing {
+  opacity: 0;
+  transition: opacity var(--mds-motion-toast-out) var(--mds-motion-ease-exit);
+}
+
+[data-ds-motion-reduced='true'] .mds-toast {
+  animation-name: mds-toast-fade-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-toast {
+    animation-name: mds-toast-fade-in;
+  }
 }

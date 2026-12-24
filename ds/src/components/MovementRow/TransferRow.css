@@ -1,0 +1,87 @@
+/*
+ * TransferRow.css — BATCH2-SPECS §2.2 on the ObjectRow anatomy. Every
+ * value is a token reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* The route title: one line; overflow ellipsizes from the END so the
+   first fund name stays whole (§2.2 item 6). The arrow takes the token
+   gap on both sides and stays visually with the names. */
+.mds-transfer-row-route {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--mds-space-8);
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mds-transfer-row-arrow {
+  color: var(--mds-color-text-secondary);
+  flex-shrink: 0;
+}
+
+/* The loading state (§0.2 item 1) reuses the ObjectRow anatomy classes
+   (mds-object-row + -text/-end on the loading root) — ObjectRow.css
+   carries the whole layout once. */
+
+/* Loading end block (VISUAL-REVIEW-B item 6): same collapse as
+   MovementRow — the % skeleton inside the content-sized end span. */
+.mds-transfer-row--loading .mds-object-row-end {
+  inline-size: 30%;
+}
+
+/* القرار 85 §3 (replacing C5's bare 20 gray arrows): the COMPOSITE
+   transfer circle at 28 (size.icon-movement) — a filled brand-signal
+   circle carrying the white Bold arrows-left-right (the icon's own
+   on-dark ink), never flipped, on a white surface alone (§7). */
+.mds-transfer-row-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--mds-color-brand-signal);
+}
+
+.mds-transfer-row--disabled .mds-transfer-row-icon {
+  color: var(--mds-color-disabled-fg);
+}
+
+/* §8 fix 2 (القرار 85)، مصحّح بعد قياس المنسق: flex-basis:auto كانت
+   تُبطل التقلّص نفسه — flex-wrap الصف تُنزل عمود المبلغ تحت المسار
+   قبل أن يضغط العمود النصي، فيبقى المسار كاملاً بسطر واحد والمبلغ
+   تحته (القياس عند 08ccf493). مع الأساس 0 التشريحي يبقى المبلغ في
+   عموده دائماً، والتقلّص يصل النص فعلاً فتشتغل «…» نهاية السطر
+   الموثقة (§2.2 بند 6: المحطة الأولى تبقى كاملة). */
+.mds-transfer-row--money-text .mds-object-row-text {
+  flex-basis: 0;
+  flex-shrink: 1;
+  /* The floor is BACK but RESPONSIVE (C2.2/البند 104): without any
+     floor the end column's min-content (a >7-khanat amount at 200%)
+     crushed the name into a 20px tower; with the FULL 96 floor even a
+     6-khanat amount pushed the end below at 320/100 (a regression the
+     probe caught). min(96, 34%) keeps the readable floor on wide rows
+     and yields on narrow ones: the crush is impossible, and when
+     floor+end cannot share the line the END wraps below the text (the
+     documented 104 behavior — the row grows a line, nothing is cut);
+     when they fit (every 100% case, «1,472.000» included) the amount
+     stays beside the name. */
+  min-inline-size: min(var(--mds-size-row-text-min-width), 34%);
+}
+
+/* القرار 75(أ) + 85 §8 — the divider lead this row hands its list
+   surface: the CIRCLE 28 lead is the default; the mark lead composes
+   the 44 half below. The line starts at the text's own start, never
+   under the circle. */
+.mds-transfer-row {
+  --mds-row-divider-lead: calc(
+    var(--mds-layout-row-divider-inset-28) + var(--mds-layout-row-gap)
+  );
+}
+
+/* A7 (mark) + 75(أ): the party's EntityMark leads — the divider lead
+   follows the 44 mark + its gap. */
+.mds-transfer-row--with-mark {
+  --mds-row-divider-lead: calc(
+    var(--mds-layout-row-divider-inset-44) + var(--mds-layout-row-gap)
+  );
+}

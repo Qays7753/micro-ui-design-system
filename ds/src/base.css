@@ -78,6 +78,20 @@ button,
   min-width: 0;
 }
 
+.mds-clamp-2 {
+  /* §8 fix 2 (القرار 85 / MICRO-MONEY-3.0): the money rows' long name
+     breaks to TWO lines and the amount keeps its column — the one owner
+     of the clamp pair both engines honor (the OrderRow/ListingCard
+     precedent: -webkit-line-clamp AND line-clamp together). */
+  white-space: normal;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
 .mds-number-lg {
   font-family: var(--mds-type-number-lg-font);
   font-size: var(--mds-type-number-lg-size);
@@ -137,6 +151,17 @@ button,
   font-size: var(--mds-type-title-section-size);
   line-height: var(--mds-type-title-section-line);
   font-weight: var(--mds-type-title-section-weight);
+}
+
+/* خ6 (لوحة المؤشرات §3.8): رباعية عنوان البطاقة — الفئة كانت تُستعمل
+   في InsightCard وStatement وChartCard وProjectSwitcher بلا تعريف لها
+   في المكتبة، فالعناوين والمجاميع تظهر بحجم الجسم العادي 16 بلا وزن.
+   التعريف كما في رموزها: 18/26 بوزن 600. */
+.mds-type-title-card {
+  font-family: var(--mds-type-title-card-font);
+  font-size: var(--mds-type-title-card-size);
+  line-height: var(--mds-type-title-card-line);
+  font-weight: var(--mds-type-title-card-weight);
 }
 
 /* The body-strong quartet (BRIEF 23.x): shared by ObjectRow titles and
@@ -217,11 +242,16 @@ button,
 }
 
 /* The label column inside a control row: shared by Checkbox, Radio and
-   Toggle text blocks. */
+   Toggle text blocks. Radio/Checkbox addendum references: the circle /
+   the box, «then 12, then the label» — the control→text gap is
+   --mds-space-12 (the old --mds-space-3 never existed on the ladder, so
+   the margin computed 0 and the option text sat glued to the circle and
+   the square). Toggle overrides it to 0: its anatomy starts the label at
+   the row's own padding and puts the switch at the end (addendum §1.7). */
 .mds-control-text {
   display: flex;
   flex-direction: column;
-  margin-inline-start: var(--mds-space-3);
+  margin-inline-start: var(--mds-space-12);
   min-width: 0;
 }
 

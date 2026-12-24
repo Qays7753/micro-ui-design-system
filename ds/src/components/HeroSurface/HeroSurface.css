@@ -32,6 +32,12 @@
    CENTERED on the line and bleeds into the 20 padding above and below
    (the container's fixed height keeps the line at 20; overflow is
    visible), so the touch target never raises the line. */
+/* القرار 85 §5: «تحت الصفر» قبل زر الإخفاء في سطر «رصيدك» — a breath
+   between the label, the badge and the toggle. */
+.mds-hero-header .mds-status-badge {
+  margin-inline-start: var(--mds-space-2xs);
+}
+
 .mds-hero-header {
   display: flex;
   align-items: center;
@@ -353,4 +359,194 @@
   font-weight: var(--mds-type-title-screen-weight);
   color: var(--mds-color-on-anchor);
   font-variant-numeric: normal;
+}
+
+/* ============================================================
+ * خ7 (لوحة المؤشرات §3.8) — عين البطل على السطح الداكن:
+ * on-anchor-secondary (تباينه 6.35:1) لا text-secondary الذي
+ * كان يحمله المكوّن السطحي المحايد (1.98:1 على البطاقة —
+ * «غير مقروء» بكل المقاييس)، كما في الموجز §23.8 الذي يجعل
+ * سطر التسمية كله on-anchor-secondary. المكوّن نفسه يبقى
+ * محايد السطح (الرصفة الفاتحة كرصفة المشاريع تحتفظ بلونها)،
+ * والبطاقة الداكنة وحدها تعكسه عبر صنفها.
+ * ========================================================== */
+.mds-amount-visibility-toggle.mds-hero-toggle {
+  color: var(--mds-color-on-anchor-secondary);
+}
+
+/* ============================================================
+ * لوحة المؤشرات §2.1/§2.4 (البند 1 من 1.2، معتمد) —
+ * layout="headline": بطاقتا «مبيعات اليوم» و«رصيدك» بالتصميم نفسه:
+ * الاسم (22/600) والفرق في صف واحد والرقم تحته والمصدر في نهاية صف
+ * الرقم وخط التراكوتا يأخذ ما يبقى من الارتفاع، ثم الفاصل، ثم
+ * الزران (لمبيعات اليوم وحدها). الارتفاع size.hero-headline-min-height
+ * (192) للبطاقتين معاً — «أبعاد البطاقة تساوي بطاقة المالية تماماً»
+ * — فلا يتحرك ما تحتهما. بقية شاشات HeroSurface تبقى على stack.
+ * ========================================================== */
+.mds-hero-surface--headline {
+  container-type: inline-size;
+  /* §2.1: الجانبان 20 والأعلى 16 والأسفل 12 (مع الزرين)؛ بلا زرين
+     §2.4: الأسفل 20 لأن آخر عنصر خط. الحشوة الأفقية يبقيها الأصل. */
+  padding-block-start: var(--mds-space-16);
+  padding-block-end: var(--mds-space-12);
+  min-height: var(--mds-size-hero-headline-min-height);
+}
+
+.mds-hero-surface--headline.mds-hero-surface--no-actions {
+  padding-block-end: var(--mds-layout-hero-padding-phone);
+}
+
+/* الصف 1: الاسم والفرق والعين — 30 (title-section)، والعين في
+   النهاية على حافة المحتوى. عند الخط الكبير يلف الصف: الاسم
+   والعين في سطر والفرق تحته (§2.2) — أساس الفرق 100% عند الضيق
+   يدفعه وحده إلى سطر ثان، والعين تبقى مع الاسم (data-diff-below
+   من قياس المكوّن نفسه). */
+.mds-hero-headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mds-space-8);
+  min-height: var(--mds-type-title-section-line);
+}
+
+.mds-hero-headline-name {
+  font-family: var(--mds-type-title-section-font);
+  font-size: var(--mds-type-title-section-size);
+  line-height: var(--mds-type-title-section-line);
+  font-weight: var(--mds-type-title-section-weight);
+  color: var(--mds-color-on-anchor);
+}
+
+.mds-hero-headline-diff {
+  color: var(--mds-color-on-anchor-secondary);
+  min-inline-size: 0;
+}
+
+.mds-hero-headline[data-diff-below='on'] .mds-hero-headline-diff {
+  flex-basis: 100%;
+}
+
+/* العين في الصف الأول: منطقتها من حافة البطاقة العليا إلى 48 بلا
+   تداخل مع منطقة المصدر (§2.1: «من حافة البطاقة العليا إلى 48،
+   والمصدر من 50 إلى 98») — الرفع 16 = الحشوة العليا. */
+.mds-hero-surface--headline .mds-hero-toggle {
+  margin-inline-start: auto;
+  margin-block-start: calc(-1 * var(--mds-space-16));
+}
+
+/* الصف 2: الرقم والمصدر — 48، والمصدر في نهاية الصف في وسطه عمودياً؛
+   وعند الخط الكبير ينزل المصدر تحت الرقم (§2.2). */
+.mds-hero-amount--headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  /* gap: row ثم column — 4 بين الأسطر و12 بين الرقم والمصدر. */
+  gap: var(--mds-space-4) var(--mds-space-12);
+  margin-block-start: var(--mds-space-4);
+  margin-block-end: 0;
+  /* §2.1: ارتفاع صف الرقم 48 — سطر display-hero نفسه («ارتفاع الصف
+     يبقى 48 والبطاقة لا تكبر» عند نزول الرقم درجة). */
+  min-height: var(--mds-type-display-hero-line);
+}
+
+/* الصف 3: خط التراكوتا يأخذ ما يبقى من الارتفاع (§2.1) — ولا يقل
+   عن sparkline-height؛ القياس يحل ارتفاعه الحي للمسار الصحيح. */
+.mds-hero-headline-spark {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: stretch;
+  margin-block-start: var(--mds-space-4);
+  min-block-size: var(--mds-size-sparkline-height);
+}
+
+.mds-hero-headline-spark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* الصف 4: الخط الفاصل تحت التراكوتا بـ4 — له عملان (§2.1): يفصل
+   الزرين، وهو قاعدة المقارنة لخط التراكوتا («يبدأ من صفر» في
+   مبيعات اليوم). لون الرمز role.hero-divider (البند 2 من 1.2). */
+.mds-hero-divider {
+  display: block;
+  margin-block-start: var(--mds-space-4);
+  border-block-start: var(--mds-border-hairline) solid var(--mds-role-hero-divider);
+}
+
+/* الصف 5: الزران — بعد الفاصل بـ8، الفجوة tile-gap، العرضان
+   متساويان (flex 1 1 0)؛ حين لا يتسع نص الزر وأيقونته في نصف
+   العرض يلفان فوق بعض بعرض المحتوى (§2.2)، «المؤشرات» أولاً
+   (الترتيب في المصفوفة). */
+.mds-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-layout-tile-gap);
+  margin-block-start: var(--mds-space-8);
+}
+
+.mds-hero-action {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mds-layout-button-icon-gap);
+  flex: 1 1 0;
+  min-inline-size: max-content;
+  min-height: var(--mds-size-control-xs);
+  padding-inline: var(--mds-space-8);
+  border: none;
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-role-hero-action-bg);
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  color: var(--mds-color-on-anchor);
+  cursor: pointer;
+}
+
+/* منطقة اللمس 48: أربع فوق وأربع تحت بامتداد غير مرئي (§2.1) —
+   عرف الأجزاء نفسه: الضغط على الصندوق الوهمي يحل للمصدر. */
+.mds-hero-action::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block: calc(-1 * var(--mds-space-4));
+}
+
+.mds-hero-action:active,
+.mds-hero-action[data-pressed] {
+  /* ح02: الخلفية role.pressed-on-anchor (§2.1 «الضغط»). */
+  background-color: var(--mds-role-pressed-on-anchor);
+}
+
+.mds-hero-action:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+.mds-hero-action .mds-icon {
+  color: var(--mds-color-on-anchor-secondary);
+}
+
+/* §2.1 «حين يضيق المكان»: على 320 مع وجود فرقٍ (نسبة) ينزل الاسم
+   درجة واحدة إلى title-card (18) — استعلام الحاوية على صندوق
+   محتوى البطاقة (288 على 360 و248 على 320 — الحاوية تقيس المحتوى
+   لا الإطار، فكانت 20rem=320 تطال 360 أيضاً؛ 16rem=256 يفصل بينهما
+   بالضبط: 248 يطابق و288 لا). */
+@container (max-width: 16rem) {
+  .mds-hero-surface--with-diff .mds-hero-headline-name {
+    font-family: var(--mds-type-title-card-font);
+    font-size: var(--mds-type-title-card-size);
+    line-height: var(--mds-type-title-card-line);
+    font-weight: var(--mds-type-title-card-weight);
+  }
+}
+
+/* التحميل (§2.2): الزران ظاهران من أول لحظة ولا يتحركان، والفاصل
+   ظاهر، ومكان التراكوتا محجوزاً — السطح نفسه مع هيكل الرقم. */
+.mds-hero-surface--headline .mds-hero-headline-spark--placeholder {
+  flex: 1 1 auto;
 }

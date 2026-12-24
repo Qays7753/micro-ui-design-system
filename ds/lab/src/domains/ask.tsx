@@ -8,11 +8,11 @@
  * not on this branch: its place stays empty and is listed in REPORT-B
  * under «يُكمَّل بعد الدمج».
  */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
-  AskAnswer, AskAboutThis, AskButton, AskComputedResult, AskContextChip, AskLimit, AskNavResult,
-  AskPanel, AskUserMessage, Button, ContextBar, Metric, Money, MovementRow,
-  NotificationsButton, ObjectCard, ProjectSwitcher, Surface, ar, t,
+  AskAnswer, AskAboutThis, AskButton, AskComputedResult, AskContextChip, AskDraftCard, AskLimit, AskNavResult,
+  AskPanel, AskReplies, AskUserMessage, Button, CalendarIcon, ContextBar, CopyIcon, FundBankIcon, Metric, Money, MovementRow,
+  NotificationsButton, ObjectCard, OpExpenseIcon, OrderIcon, ProjectSwitcher, Surface, VoiceInput, ar, t,
 } from '@micro/ds';
 import type { DomainSection } from './index';
 
@@ -95,6 +95,9 @@ function AskComputedResultGarden() {
   return (
     <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
       <AskComputedResult label="مبيعات الأسبوع" value="1,280" trailing="د" items={SOURCE} />
+      {/* القرار 85 §2.6/§8: رقم النتيجة يأخذ لون معناه — الخسارة حمراء
+          وبلا قيمة عادي. */}
+      <AskComputedResult label="خسارتك هذا الشهر" value="140.000" trailing="د" direction="loss" items={SOURCE} />
     </div>
   );
 }
@@ -213,7 +216,7 @@ function AskPanelGarden() {
           >
             <AskUserMessage label="كم بعت هذا الأسبوع؟" />
             <AskAnswer
-              suggestions={['كم الداخل هذا الشهر؟', 'أعلى يوم مبيعًا؟']}
+              suggestions={['كم صافي الشهر؟', 'أعلى يوم مبيعًا؟', 'كم في الصناديق الآن؟', 'قارن بالأسبوع الماضي؟', 'كم مصروف هذا الشهر؟', 'مين عليه دين لي؟']}
               onSuggestion={(s) => setSent(s)}
             >
               <p>
@@ -252,7 +255,7 @@ function AskPanelGarden() {
           >
             <AskUserMessage label="كم بعت هذا الأسبوع؟" />
             <AskAnswer
-              suggestions={['كم الداخل هذا الشهر؟', 'أعلى يوم مبيعًا؟', 'قارن بالأسبوع الماضي']}
+              suggestions={['كم صافي الشهر؟', 'أعلى يوم مبيعًا؟', 'كم في الصناديق الآن؟', 'قارن بالأسبوع الماضي؟', 'كم مصروف هذا الشهر؟', 'مين عليه دين لي؟']}
               onSuggestion={(s) => setSent(s)}
             >
               <p>بعت <Money value={1280} /> هذا الأسبوع.</p>
@@ -375,7 +378,550 @@ function AskCompose() {
   );
 }
 
+/**
+ * Decision 74 (the owner, 18/12, after Claude Design's
+ * MICRO-CONCEPTS-ASK-TOOLS-1.0): the Ask conversation's own stage —
+ * each row stages one letter of the ruling so the numbers and the
+ * behaviors stay inspectable: (د) the 24/16/12 rhythm, (ب) the send
+ * pass and the frozen stream, (هـ) «انسخ» under the last completed
+ * answer and the suggestions' sm fade, (ج) the keyboard follow, and
+ * (أ) the icon-alone tile. 360×780 states at both font steps — the
+ * lab-sheet-stage keeps every specimen measurable inline.
+ */
+function AskDecision74Garden() {
+  // (ب) the streaming specimen's own clock: one word per tick so the
+  // answer visibly GROWS in its reserved place (the frozen-scroll
+  // contract the probe measures); the send rides the panel's real
+  // onSend.
+  const [turns74, setTurns74] = useState<Array<{ q: string; full: string; shown: number }>>([
+    { q: 'كم بعت هذا الأسبوع؟', full: 'بعت هذا الأسبوع 1,280 ديناراً من 32 حركة، وأعلى يوم كان الخميس بفارق واضح عن بقية أيام الأسبوع كلها.', shown: 99 },
+    { q: 'وكم الخارج؟', full: 'الخارج طبيعي تماماً، والصافي أفضل من الأسبوع الماضي بفارق ملموس في كل الصناديق الرئيسية.', shown: 99 },
+    { q: 'وما أعلى يوم؟', full: 'الخميس بفارق واضح، ويكاد يقارب مجموع عطلة نهاية الأسبوع كاملة في يوم واحد.', shown: 99 },
+    { q: 'قارن بالشهر الماضي', full: 'الداخل أعلى بـ5%، والخارج مستقر تماماً، فالصافي تحسن بنسبة أوضح من الداخل وحده.', shown: 99 },
+    { q: 'وكم الطلب قادم؟', full: 'أربعة طلبات في الطابور الآن، اثنان منهما جديدان والبقية قيد التوصيل منذ الصباح.', shown: 99 },
+    { q: 'وكم صندوق النقد؟', full: 'صندوق النقد في مستوى مريح، والتحصيلات المتوقعة هذا الأسبوع ستغطي كل المدفوعات المستحقة.', shown: 99 },
+    { q: 'وما مصروفات الجمعة؟', full: 'مصروفات الجمعة الماضية كانت أعلى بقليل من المعدل، بسبب صيانة الماكينة الرئيسية في المخبز.', shown: 99 },
+    { q: 'وكم دين السداد؟', full: 'دين السداد القادم بعد أسبوعين، وقيمته أقل من ربع الصافي المتوقع للشهر الجاري كاملاً.', shown: 99 },
+  ]);
+  const [draft74, setDraft74] = useState('');
+  const [streaming, setStreaming] = useState(false);
+  useEffect(() => {
+    if (!streaming) return undefined;
+    const timer = window.setInterval(() => {
+      setTurns74((prev) => {
+        const last = prev[prev.length - 1]!;
+        if (last.shown >= last.full.split(' ').length) {
+          setStreaming(false);
+          return prev;
+        }
+        return [...prev.slice(0, -1), { ...last, shown: last.shown + 1 }];
+      });
+    }, 260);
+    return () => window.clearInterval(timer);
+  }, [streaming]);
+  const send74 = (text: string) => {
+    const q = text.trim();
+    if (!q) return;
+    setTurns74((prev) => [...prev, { q, full: 'صافي هذا الأسبوع أفضل من سابقه بفارق واضح ومستقر في كل الصناديق الرئيسية دون استثناء، والخميس أعلى أيامه بلا منازع، والتحصيلات القادمة تكفي وحدها لتغطية كل المستحقات الشهرية كاملة، فالمصروفات المتوقعة محسوبة بدقة.', shown: 0 }]);
+    setDraft74('');
+    setStreaming(true);
+  };
+  const words74 = (turn: { full: string; shown: number }) =>
+    turn.shown >= turn.full.split(' ').length || turn.shown === 99;
+  return (
+    <div>
+      {/* (د) — the rhythm by the numbers: 24 above every question
+          (layout.ask-turn-gap — the decision's new token), 16 under it
+          to its answer, 12 inside the answer's body; no time on any
+          message. Three flat turns: the probe reads the exact px. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">المسافات: 24 بين دور ودور، 16 بين السؤال وجوابه، 12 داخل الجواب — بلا وقت على أي رسالة</span>
+        <div className="lab-sheet-stage">
+          <AskPanel label="المالية · ورشة الياسمين · مالك" onDismiss={() => {}}>
+            <AskUserMessage label="كم بعت هذا الأسبوع؟" />
+            <AskAnswer>
+              <p>بعت هذا الأسبوع <Money value={1280} /> من 32 حركة.</p>
+              <p>أعلى يوم كان الخميس.</p>
+            </AskAnswer>
+            <AskUserMessage label="وكم الخارج؟" />
+            <AskAnswer>
+              <p>الخارج طبيعي، والصافي أفضل من الأسبوع الماضي.</p>
+            </AskAnswer>
+            <AskUserMessage label="وما أعلى يوم؟" />
+            <AskAnswer>
+              <p>الخميس بفارق واضح.</p>
+            </AskAnswer>
+          </AskPanel>
+        </div>
+      </div>
+      {/* (ب) — the send moment: the question appears at once, ONE pass
+          carries it to the top of the conversation area with the
+          answer's place reserved under it, and DURING the stream the
+          answer grows downward with scrollTop frozen (no scroll at
+          all). Send from the field and watch the freeze. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">74(ب) لحظة الإرسال: السؤال في الأعلى بتمريرة واحدة، والبث يكبر للأسفل بلا أي تمرير</span>
+        <div className="lab-sheet-stage" data-ds-check="ask-74-stream">
+          <AskPanel
+            label="المالية · ورشة الياسمين · مالك"
+            value={draft74}
+            onChange={setDraft74}
+            onSend={send74}
+            busy={streaming}
+            onStop={() => {
+              setTurns74((prev) => [...prev.slice(0, -1), { ...prev[prev.length - 1]!, shown: prev[prev.length - 1]!.full.split(' ').length }]);
+              setStreaming(false);
+            }}
+            onDismiss={() => {}}
+          >
+            {turns74.map((turn, i) => {
+              const last74 = i === turns74.length - 1;
+              const complete74 = words74(turn);
+              /* 74(هـ) — the copy row rides the LAST COMPLETED answer
+                 ALONE and only AFTER its stream: while a newer turn
+                 plays, the previous answer is OLD (no actions anywhere);
+                 on completion «انسخ» appears with the sm-faded
+                 suggestions under the same completed answer. */
+              const actions74 = last74 && complete74 && !streaming
+                ? [{ label: ar['ask.copyAnswer'].text, icon: <CopyIcon size={20} />, onPress: () => {} }]
+                : undefined;
+              /* 167 (ف38): ستة اقتراحات (سقف المكوّن §6) فتفيض
+               * الشريط عند كل عرض ويظهر العنصر التالي عند الحافة. */
+              /* 167 (ف38): الأقصر أولًا — رقاقة أول قصيرة تجعل
+               * الثانية مقطوعة ≥ scroll-peek-min داخل stage 320
+               * (الشريط 280) في كل عرض؛ ستة (سقف القناة 4 يعرضها). */
+              const sugg74 = last74 && complete74 && !streaming
+                ? ['كم صافي الشهر؟', 'أعلى يوم مبيعًا؟', 'كم في الصناديق الآن؟',
+                   'قارن بالأسبوع الماضي؟', 'كم مصروف هذا الشهر؟', 'مين عليه دين لي؟']
+                : undefined;
+              return (
+                <div key={`${turn.q}-${i}`}>
+                  <AskUserMessage label={turn.q} />
+                  <AskAnswer actions={actions74} suggestions={sugg74} onSuggestion={() => {}}>
+                    <p>{turn.full.split(' ').slice(0, turn.shown === 99 ? undefined : turn.shown).join(' ')}</p>
+                  </AskAnswer>
+                </div>
+              );
+            })}
+          </AskPanel>
+          <span className="lab-label">{streaming ? 'البث جارٍ' : 'اكتمال'}</span>
+        </div>
+      </div>
+      {/* (هـ) — «انسخ» (IconButton copy) under the LAST completed answer
+          ALONE (nothing under the old answers), and the suggestions'
+          first appearance fades in on motion.duration.sm. The static
+          triple keeps both contracts measurable at a glance. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">74(هـ) «انسخ» تحت آخر جواب مكتمل وحده، والاقتراحات بشفافية sm بعد اكتماله</span>
+        <div className="lab-sheet-stage" data-ds-check="ask-74-actions">
+          <AskPanel label="المالية · ورشة الياسمين · مالك" onDismiss={() => {}}>
+            <AskUserMessage label="كم بعت هذا الأسبوع؟" />
+            <AskAnswer>
+              <p>بعت هذا الأسبوع <Money value={1280} /> من 32 حركة.</p>
+            </AskAnswer>
+            <AskUserMessage label="وكم الخارج؟" />
+            <AskAnswer>
+              <p>الخارج طبيعي.</p>
+            </AskAnswer>
+            <AskUserMessage label="وما أعلى يوم؟" />
+            <AskAnswer
+              actions={[{ label: ar['ask.copyAnswer'].text, icon: <CopyIcon size={20} />, onPress: () => {} }]}
+              suggestions={['كم صافي الشهر؟', 'أعلى يوم مبيعًا؟', 'كم في الصناديق الآن؟', 'قارن بالأسبوع الماضي؟', 'كم مصروف هذا الشهر؟', 'مين عليه دين لي؟']}
+              onSuggestion={() => {}}
+            >
+              <p>الخميس بفارق واضح.</p>
+            </AskAnswer>
+          </AskPanel>
+        </div>
+      </div>
+      {/* (هـ/ج) — the voice wave INSIDE the field itself: press the mic
+          and the recording cluster (the wave + «يسجّل» + the clock + the
+          trailing stop) takes the field's own place — the placeholder's
+          place — never a separate bar. The panel below is live: the
+          mic, the stop, the send are all real. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">74(هـ) موجة الصوت داخل الحقل نفسه مكان النص الإرشادي — و(ج) مربع الكتابة يتبع حافة لوحة المفاتيح عبر visualViewport (على جهاز حقيقي؛ «تنتظر عين المالك»)</span>
+        <div className="lab-sheet-stage" data-ds-check="ask-74-voice">
+          <AskPanel label="المالية · ورشة الياسمين · مالك" onDismiss={() => {}}>
+            <AskUserMessage label="كم الداخل هذا الأسبوع؟" />
+            <AskAnswer>
+              <p>الداخل مرتفع قليلاً.</p>
+            </AskAnswer>
+          </AskPanel>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* القرار 75 (ح + ز1–ز5) — عينتا الجولة الجمالية لاسأل:
+ * الفارغة: التحية في وسط المحادثة (الرمز 48 ثم السؤال بنمط
+ * title-section) والاقتراحات فوق مربع الكتابة في المنطقة العائمة.
+ * المليئة: الأرضية البيضاء، والسؤال على البئر بلا حد، والجواب نصاً
+ * حراً بقياس القراءة، والمربع العائم فوق محادثة تمر تحته بتلاشٍ. */
+function AskDecision75Garden() {
+  const [sent75, setSent75] = useState<string | null>(null);
+  const [filledKey, setFilledKey] = useState(0);
+  /* #79/DIAGNOSIS-PHONE (ds-states): the mic's own press honestly raises
+   * the recording cluster and the mic leaves with it — the host remounts
+   * the sample at once (the close loop's pattern) so the state the
+   * specimen exists to measure stays on stage and every button stays
+   * resolvable through the scan. */
+  const [emptyKey, setEmptyKey] = useState(0);
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">الفارغة — التحية في الوسط والاقتراحات فوق المربع</span>
+        <div className="lab-sheet-stage">
+          <AskPanel
+            key={emptyKey}
+            label="المالية · ورشة الياسمين للخياطة · مالك"
+            empty
+            welcome="كيف أساعدك في ورشة الياسمين اليوم؟"
+            suggestions={['والمصروف؟', 'كم صافي الشهر؟', 'أعلى يوم مبيعاً؟', 'قارن بالشهر الماضي', 'كم في الصناديق الآن؟', 'مين عليه دين لي؟']}
+            onSuggestion={(s) => setSent75(s)}
+            onRecordingChange={(on) => { if (on) setEmptyKey((k) => k + 1); }}
+            onDismiss={() => {}}
+          />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">المليئة — الأرضية البيضاء والسؤال على البئر والمربع العائم (المسرح العريض لقياس 328)</span>
+        <div className="lab-sheet-stage lab-sheet-stage--wide">
+          <AskPanel
+            key={filledKey}
+            label="المالية · ورشة الياسمين للخياطة · مالك"
+            onRecordingChange={(on) => { if (on) setFilledKey((k) => k + 1); }}
+            onDismiss={() => setFilledKey((k) => k + 1)}
+            onSend={(v) => setSent75(v)}
+          >
+            <AskUserMessage label="كم بعت هذا الأسبوع؟" />
+            <AskAnswer>
+              <p>بعت هذا الأسبوع 1,280 ديناراً من 32 حركة، وأعلى يوم كان الخميس بفارق واضح عن بقية أيام الأسبوع كلها، والتحصيل القادم يغطي كل المستحقات القادمة في الشهر نفسه.</p>
+              <p>والمصروفات مستقرة تماماً، فالصافي أفضل من الأسبوع الماضي بفارق ملموس في كل الصناديق الرئيسية دون استثناء واحد.</p>
+            </AskAnswer>
+            <AskUserMessage label="والمصروف؟" />
+            <AskAnswer>الخارج طبيعي تماماً، والصافي أفضل من الأسبوع الماضي بفارق واضح في كل الصناديق.</AskAnswer>
+          </AskPanel>
+        </div>
+      </div>
+      {sent75 ? <div className="lab-row lab-row--full"><span className="lab-label">أُرسل: {sent75}</span></div> : null}
+    </div>
+  );
+}
+
+/* VoiceInputGarden — §1.12 + §2.13 + §3.2 + القرار 86: كل مثال يملك
+ * حالته الحقيقية. طريق الضغطة يسجّل فعلاً (الالتقاط المحاكى فوري)،
+ * وطريق الضغطة الطويلة هو مضيف المحاكاة نفسه: يجهّز (recording)،
+ * ثم يبلّغ الالتقاط (capture)، ثم يطعم الكلام (transcript) — و✓ يؤلّف
+ * للمراجعة و«ألغِ» يلغي وحده، والتقارير الثلاثة تُسجَّل في سطر الأحوال.
+ * أمثلة المختبر بحسب القرار 83: المنتج أولاً («طباعة ملصقات») لا أسماء
+ * الأشخاص. */
+function VoiceInputGarden() {
+  const [barValue, setBarValue] = useState<string | undefined>(undefined);
+  // مضيف المحاكاة لطريق الضغطة الطويلة (القرار 86): ثلاثة تقارير هي
+  // طريق المضيف الحقيقي كله — التجهيز ثم الالتقاط ثم الكلام.
+  const [armed, setArmed] = useState(false);
+  const [captured, setCaptured] = useState(false);
+  const [speech, setSpeech] = useState('');
+  const [field, setField] = useState('سجّل مصروف');
+  const [events, setEvents] = useState<string[]>([]);
+  const report = (on: boolean, reason?: string) =>
+    setEvents((l) => [...l.slice(-3), on ? 'التسجيل يعمل' : 'التسجيل سكن' + (reason ? ` — ${reason}` : '')]);
+  const resetHost = () => {
+    setArmed(false);
+    setCaptured(false);
+    setSpeech('');
+  };
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">عرض bar: الفارغ ثم التسجيل بالضغطة</span>
+        <VoiceInput value={barValue} onChange={setBarValue} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">طريق القرار 86: مضيف يجهّز ثم يلتقط ثم يطعم الكلام</span>
+        <div className="lab-voice-host">
+          <div className="lab-voice-host-controls">
+            <Button variant="secondary" onPress={() => { resetHost(); setArmed(true); }}>جهّز التسجيل بلا ضغطة</Button>
+            <Button variant="secondary" onPress={() => setCaptured(true)}>الميكروفون التقط</Button>
+            <Button variant="secondary" onPress={() => setSpeech('دفعت سبعة دنانير مواصلات من المحفظة')}>أطعم الكلام</Button>
+            <Button variant="text" onPress={resetHost}>أوقف المضيف</Button>
+          </div>
+          <div className="lab-voice-host-box">
+            <VoiceInput
+              presentation="inline"
+              recording={armed}
+              capture={captured}
+              transcript={speech}
+              value={field}
+              onChange={setField}
+              onRecordingChange={report}
+            />
+          </div>
+          <div className="lab-voice-host-field">الحقل بعد ✓: {field || '—'}</div>
+          <div className="lab-voice-host-events">{events.length ? events.join(' · ') : '—'}</div>
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">الإذن مرفوض</span>
+        <VoiceInput permissionDenied />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">متصفح بلا تعرف صوتي</span>
+        <VoiceInput supported={false} />
+      </div>
+    </div>
+  );
+}
+
+/* AskDraftCardGarden — بطاقة تأكيد الفعل (§5 كله، القرار 84): معرض
+ * الحالات الإحدى عشرة بحقيقتها — الناقص يفتح أول ناقص (زر يختار
+ * الصندوق محاكاةً)، وغير المؤكد لا يمنع، والتعديل يبدّل القيمة
+ * حقل مبلغ، والإيصالات الخمسة، وعدة أفعال بحفظ جزئي، والفعل الذي لا
+ * تراجع عنه شكلاً (القرار 6: ConfirmSheet قبل النداء). أمثلة القرار 83:
+ * «فستان سهرة» و«طباعة ملصقات» لا أسماء الأشخاص. */
+function AskDraftCardGarden() {
+  const rows = [
+    { label: 'البند', value: 'طباعة ملصقات' },
+    { label: 'الصندوق', value: 'درج الكاش' },
+    { label: 'التاريخ', value: '23/12/2026' },
+  ];
+  const [fund, setFund] = useState('درج الكاش');
+  const [draftValue, setDraftValue] = useState('7');
+  const [savedCard, setSavedCard] = useState<'pending' | 'saved'>('pending');
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">تنتظر — كاملة الصفوف</span>
+        <AskDraftCard
+          title="تسجيل مصروف"
+          icon={<OpExpenseIcon size={20} />}
+          value={7}
+          rows={rows}
+          onPress={() => { }}
+          onEdit={() => { }}
+          onCancel={() => { }}
+        />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">ناقص وغير مؤكد (§5.2) — «أكمل الناقص» يفتح أول ناقص</span>
+        <AskDraftCard
+          title="تسجيل مصروف"
+          icon={<OpExpenseIcon size={20} />}
+          value={7}
+          rows={[
+            { label: 'البند', value: 'طباعة ملصقات' },
+            { label: 'الصندوق', state: 'missing', onPress: () => setFund(fund === 'درج الكاش' ? 'الحساب' : 'درج الكاش') },
+            { label: 'التاريخ', value: '22/12/2026', state: 'uncertain' },
+          ]}
+          onPress={() => { }}
+        />
+        <span className="lab-label">الصندوق المختار: {fund}</span>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">قيد التعديل (§5.3) — القيمة حقل مبلغ</span>
+        <AskDraftCard
+          title="تسجيل مصروف"
+          icon={<OpExpenseIcon size={20} />}
+          value={Number(draftValue || 0)}
+          rows={rows}
+          state="editing"
+          onChange={setDraftValue}
+          onPress={() => { }}
+          onCancel={() => { }}
+        />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">قيد الحفظ · فشلت · نتيجة غير معروفة · بلا اتصال</span>
+        <div className="lab-voice-host">
+          <AskDraftCard title="تسجيل مصروف" value={7} rows={rows} state="sending" onPress={() => { }} />
+          <AskDraftCard title="تسجيل مصروف" value={7} rows={rows} state="failed" onPress={() => { }} onEdit={() => { }} onCancel={() => { }} />
+          <AskDraftCard title="تسجيل مصروف" value={7} rows={rows} state="unknown" onPress={() => { }} />
+          <AskDraftCard title="تسجيل مصروف" value={7} rows={rows} state="offline" onPress={() => { }} onEdit={() => { }} onCancel={() => { }} />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">الإيصالات الخمسة (§5.4) — «تراجع» يرجع البطاقة</span>
+        <div className="lab-voice-host">
+          <AskDraftCard
+            title="تسجيل مصروف"
+            value={7}
+            state={savedCard}
+            note="درج الكاش"
+            onUndo={() => setSavedCard('pending')}
+            onPress={() => { }}
+          />
+          {/* #79 (ds-states): the save simulation stays MOUNTED after its
+           * own press (disabled while the receipt shows) — the specimen
+           * measures the button, «تراجع» loops the demo honestly. */}
+          <Button variant="text" onPress={() => setSavedCard('saved')} disabled={savedCard === 'saved'}>احفظها (محاكاة)</Button>
+          <AskDraftCard title="تسجيل مصروف" value={7} state="cancelled" onPress={() => { }} />
+          <AskDraftCard title="تسجيل مصروف" value={7} state="undone" onPress={() => { }} />
+          <AskDraftCard title="تسجيل مصروف" value={7} state="held" onPress={() => { }} />
+          <AskDraftCard title="تسجيل مصروف" value={7} state="expired" onPress={() => { }} />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">عدة أفعال (§5.6) — حفظ جزئي و«تأكيد الكل» يقول العدد</span>
+        <div className="lab-voice-host">
+          <AskDraftCard
+            title="3 أشياء للتأكيد"
+            items={[
+              { icon: <OpExpenseIcon size={20} />, label: 'مصروف طباعة ملصقات', caption: 'درج الكاش · اليوم', value: <Money value={45} /> },
+              { icon: <OrderIcon size={20} />, label: 'فستان سهرة', caption: 'طلب 1175 · 28/12', value: <Money value={60} /> },
+              { icon: <FundBankIcon size={20} />, label: 'تحصيل دفعة', caption: 'الحساب · اليوم', value: <Money value={25} /> },
+            ]}
+            onPress={() => { }}
+          />
+          <AskDraftCard
+            title="حُفظ 2 من 3"
+            items={[
+              { icon: <OpExpenseIcon size={20} />, label: 'مصروف طباعة ملصقات', caption: 'درج الكاش · اليوم', value: <Money value={45} />, state: 'saved' },
+              { icon: <OrderIcon size={20} />, label: 'فستان سهرة', caption: 'طلب 1175 · 28/12', value: <Money value={60} />, state: 'failed' },
+              { icon: <FundBankIcon size={20} />, label: 'تحصيل دفعة', caption: 'الحساب · اليوم', value: <Money value={25} />, state: 'saved' },
+            ]}
+            onPress={() => { }}
+          />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">فعل لا تراجع عنه (§5.5، القرار 6) — شكلاً: ConfirmSheet قبل النداء</span>
+        <AskDraftCard
+          title="إلغاء طلب"
+          icon={<CalendarIcon size={20} />}
+          value="فستان سهرة — قماش ساتان"
+          irreversible
+          actionLabel="ألغِ الطلب"
+          rows={[
+            { label: 'الموعد', value: '28/12/2026' },
+            { label: 'دفعت لك', value: <Money value={20} /> },
+            { label: 'سترجع لها', value: <Money value={20} /> },
+          ]}
+          onPress={() => { }}
+          onCancel={() => { }}
+        />
+      </div>
+    </div>
+  );
+}
+
+/* AskRepliesGarden — أزرار الجواب (§4.1، القرار 84): الشكلان
+ * (القصير المتجاور والطويل قائمة) وحالة الاختيار بحقيقتها — الضغط
+ * يبدّل العينة إلى مجموعة محايدة ليعود قياس «تنتظر». أمثلة القرار 83:
+ * «فستان سهرة» لا أسماء الأشخاص. */
+function AskRepliesGarden() {
+  const [spentShort, setSpentShort] = useState(0);
+  const [spentLong, setSpentLong] = useState(0);
+  const [chosen, setChosen] = useState<string | null>(null);
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">قصير: كلها بلا وصف ولا تزيد على 16 حرفاً</span>
+        <AskReplies key={spentShort} options={['درج الكاش', 'الحساب', 'المخزنة']} onPress={setChosen} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">طويل: وصف لخيار واحد يكفي لتحويل المجموعة كلها</span>
+        <AskReplies
+          key={spentLong}
+          options={[
+            { label: 'فستان سهرة', caption: 'طلب 1175 · بقي 40.000 د' },
+            { label: 'تفصيل بنطال', caption: 'طلب 1168 · بقي 5.000 د' },
+            { label: 'دفعة عامة، بلا طلب', caption: 'تقضي من كل ما عليك' },
+          ]}
+          onPress={setChosen}
+        />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">لحظة الاختيار — المختار يعلّم والبقية تختفي</span>
+        <div className="lab-voice-host">
+          <AskReplies options={['غداً', 'الخميس 31/12', 'تاريخ آخر']} onPress={setChosen} />
+          <Button variant="text" onPress={() => { setSpentShort((k) => k + 1); setSpentLong((k) => k + 1); }}>
+            أعد مجموعة محايدة
+          </Button>
+          {chosen ? <span className="lab-label">اختير: {chosen}</span> : null}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* AskPanelOptionsGarden — خيارات 0.20.0 (القراران 84 و86) وكلها
+ * مطفأة: وضع المبلغ في مربع الكتابة نفسه (4.2) مع لوحة الأرقام وزر
+ * keyboard، والنص الإرشادي من المضيف (3.3)، وطريق الضغطة الطويلة:
+ * مضيف المحاكاة يجهّز (recording) ثم يلتقط (capture) ثم يطعم الكلام
+ * (transcript) — و«ألغِ» داخل المربع يلغي وحده. أمثلة القرار 83:
+ * المنتج أولاً («طباعة ملصقات») لا أسماء الأشخاص. */
+function AskPanelOptionsGarden() {
+  const [amountKey, setAmountKey] = useState(0);
+  const [amountSent, setAmountSent] = useState<string | null>(null);
+  const [mode, setMode] = useState<'text' | 'amount'>('amount');
+  const [placeholderKey, setPlaceholderKey] = useState(0);
+  const [voiceKey, setVoiceKey] = useState(0);
+  const [armed, setArmed] = useState(false);
+  const [captured, setCaptured] = useState(false);
+  const [speech, setSpeech] = useState('');
+  const [events, setEvents] = useState<string[]>([]);
+  const report = (on: boolean, reason?: string) =>
+    setEvents((l) => [...l.slice(-3), on ? 'التسجيل يعمل' : 'التسجيل سكن' + (reason ? ` — ${reason}` : '')]);
+  const resetHost = () => {
+    setArmed(false);
+    setCaptured(false);
+    setSpeech('');
+  };
+  return (
+    <div>
+      <div className="lab-row lab-row--full"><span className="lab-label">وضع المبلغ (4.2): المبلغ في مربع الكتابة نفسه</span>
+        <div className="lab-sheet-stage">
+          <AskPanel
+            key={amountKey}
+            label="المالية · ورشة الياسمين للخياطة · مالك"
+            inputMode={mode}
+            onModeChange={() => { setAmountKey((k) => k + 1); }}
+            /* #79/DIAGNOSIS-PHONE (ds-states): the specimen measures the
+             * AMOUNT mode — the mic's press honestly raises the recording
+             * cluster (the keyboard leaves with it), so the host remounts
+             * the sample at once (the close loop's pattern) and the state
+             * the specimen exists to show stays on stage and measurable. */
+            onRecordingChange={(on) => { if (on) setAmountKey((k) => k + 1); }}
+            onDismiss={() => setAmountKey((k) => k + 1)}
+            onSend={(v) => { setAmountSent(v); setMode('amount'); }}
+          >
+            <AskUserMessage label="كم دفعت؟" />
+            <AskAnswer>
+              <p>اكتب المبلغ، أو سجّله صوتاً.</p>
+            </AskAnswer>
+          </AskPanel>
+        </div>
+        {amountSent ? <span className="lab-label">أُرسل: {amountSent}</span> : null}
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">النص الإرشادي من المضيف (3.3): «أو اكتب جوابك…»</span>
+        <div className="lab-sheet-stage">
+          <AskPanel
+            key={placeholderKey}
+            label="المالية · ورشة الياسمين للخياطة · مالك"
+            placeholder="أو اكتب جوابك…"
+            onDismiss={() => setPlaceholderKey((k) => k + 1)}
+          >
+            <AskUserMessage label="سجّل مصروف طباعة ملصقات" />
+            <AskAnswer>
+              <p>من أي صندوق دفعت؟</p>
+            </AskAnswer>
+          </AskPanel>
+        </div>
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">طريق الضغطة الطويلة (القرار 86): يجهّز ثم يلتقط ثم يطعم الكلام</span>
+        <div className="lab-voice-host">
+          <div className="lab-voice-host-controls">
+            <Button variant="secondary" onPress={() => { resetHost(); setArmed(true); }}>جهّز بلا ضغطة</Button>
+            <Button variant="secondary" onPress={() => setCaptured(true)}>الميكروفون التقط</Button>
+            <Button variant="secondary" onPress={() => setSpeech('سجّل مصروف طباعة ملصقات سبعة دنانير')}>أطعم الكلام</Button>
+            <Button variant="text" onPress={resetHost}>أوقف المضيف</Button>
+          </div>
+          <div className="lab-sheet-stage">
+            <AskPanel
+              key={voiceKey}
+              label="المالية · ورشة الياسمين للخياطة · مالك"
+              recording={armed}
+              capture={captured}
+              transcript={speech}
+              suggestions={['كم دخل هذا الأسبوع؟', 'كم في الصناديق؟']}
+              onRecordingChange={report}
+              onDismiss={() => { resetHost(); setVoiceKey((k) => k + 1); }}
+            />
+          </div>
+          <div className="lab-voice-host-events">{events.length ? events.join(' · ') : '—'}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export const askSections: DomainSection[] = [
+  { id: 'voice-input', name: t('lab.h.voiceInput'), content: <VoiceInputGarden /> },
+  { id: 'ask-panel-options', name: 'خيارات 0.20.0 — المبلغ والصوت والنص الإرشادي', content: <AskPanelOptionsGarden /> },
+  { id: 'ask-draft-card', name: t('lab.h.askDraftCard'), content: <AskDraftCardGarden /> },
+  { id: 'ask-replies', name: t('lab.h.askReplies'), content: <AskRepliesGarden /> },
   { id: 'ask-context-chip', name: t('lab.h.askContextChip'), content: <AskContextChipGarden /> },
   { id: 'ask-user-message', name: t('lab.h.askUserMessage'), content: <AskUserMessageGarden /> },
   { id: 'ask-answer', name: t('lab.h.askAnswer'), content: <AskAnswerGarden /> },
@@ -385,5 +931,7 @@ export const askSections: DomainSection[] = [
   { id: 'ask-thinking', name: t('lab.h.askThinking'), content: <AskThinkingGarden /> },
   { id: 'ask-about-this', name: t('lab.h.askAboutThis'), content: <AskAboutThisGarden /> },
   { id: 'ask-panel', name: t('lab.h.askPanel'), content: <AskPanelGarden /> },
+  { id: 'ask-decision-74', name: 'القرار 74 — إيقاع الإرسال والمسافات', content: <AskDecision74Garden /> },
+  { id: 'ask-decision-75', name: 'القرار 75 — التحية والقياس والمربع العائم', content: <AskDecision75Garden /> },
   { id: 'ask-compose', name: t('lab.h.askCompose'), content: <AskCompose /> },
 ];

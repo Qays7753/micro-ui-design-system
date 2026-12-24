@@ -29,6 +29,14 @@
 /* The panel: canvas background, rounded top corners (the Surface family
    radius on the top pair), elevation-float shadow; full width on phone,
    560 max on tablet (width table). */
+/* R2-A2 (العين الجديدة؛ قرار المنسّق التنفيذي): the full sheet's focus
+   lands on its CONTAINER — the same contract as SidePanel; the container
+   is never a Tab target (tabIndex=-1), so it paints no ring while the
+   keyboard rings stay on the real focusables inside. */
+.mds-sheet-panel:focus-visible {
+  outline: none;
+}
+
 .mds-sheet-panel {
   position: relative;
   display: flex;
@@ -73,8 +81,10 @@
   min-height: 0;
   max-height: none;
   padding-block-start: env(safe-area-inset-top);
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
+  /* 13.20 (ف9 — R2 §8ب): الخصائص المنطقية وحدها — زاويتا الأعلى
+     بالتهجئة المنطقية (block-start)، لا بالفيزيائية. */
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
   background-color: var(--mds-color-surface);
 }
 
@@ -123,10 +133,51 @@
   padding-block-start: var(--mds-layout-sheet-padding);
 }
 
+/* ── Entry (ح05) — the opening motion LIVES HERE, in the package (the
+   host-check proof: the sheet the owner sees in the simulation is the
+   same one Micro imports, motion included). The panel slides up from
+   below the fold and the scrim fades in WITH it — duration.lg 360 on
+   the micro curve, straight from the motion tokens, with NO fill mode:
+   the animation ends at transform:none so it never fights the drag's
+   inline transform nor the closing transition after it. The component
+   moves ALONE — no MotionProvider, no app CSS. The app's remaining
+   channels (driver ×0.75, the reduced preview, «بدون») override the
+   duration from outside; the names mds-sheet-in / mds-sheet-in-reduced
+   are the animationend contract the app's focus-after-open bridge
+   listens for (the sim's sheetMotionBridge is the reference). */
+@keyframes mds-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes mds-sheet-scrim-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.mds-sheet .mds-sheet-panel {
+  animation: mds-sheet-in var(--mds-motion-duration-lg) var(--mds-motion-ease-micro);
+}
+
+.mds-sheet .mds-sheet-scrim {
+  animation: mds-sheet-scrim-in var(--mds-motion-duration-lg) var(--mds-motion-ease-micro);
+}
+
 .mds-sheet--dragging .mds-sheet-panel {
   /* The drag is 1:1 and interruptible: no transition while the finger
-     is down (23.11). */
+     is down (23.11) — and no entry animation either: a finger on the
+     grab zone mid-entry cancels the motion at once and the sheet
+     follows the finger (ح05). */
   transition: none;
+  animation: none;
 }
 
 /* Closing (و-2 item 30): the panel plays its own exit — slides the rest
@@ -149,6 +200,62 @@
 .mds-sheet--closed {
   pointer-events: none;
   visibility: hidden;
+}
+
+/* ── Reduced motion (ح05/ح06 levels) — BOTH channels, the library's own
+   convention: the OS query (prefers-reduced-motion) and the app's
+   preview channel (data-ds-motion-reduced, planted by MotionProvider).
+   No slide: the sheet is already in place and fades in xs 120 on micro;
+   the close keeps the 80ms transform (the component's onDismiss rides
+   transitionend on ANY property — an 80ms slide is imperceptible and
+   the event still fires on time, conflict 9). */
+@keyframes mds-sheet-in-reduced {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+[data-ds-motion-reduced='true'] .mds-sheet .mds-sheet-panel {
+  animation: mds-sheet-in-reduced var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+}
+
+[data-ds-motion-reduced='true'] .mds-sheet .mds-sheet-scrim {
+  animation: mds-sheet-scrim-in var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+}
+
+[data-ds-motion-reduced='true'] .mds-sheet--closing .mds-sheet-panel {
+  transition: transform var(--mds-motion-exit-xs) linear,
+    opacity var(--mds-motion-exit-xs) linear;
+  opacity: 0;
+}
+
+[data-ds-motion-reduced='true'] .mds-sheet--closing .mds-sheet-scrim {
+  transition: opacity var(--mds-motion-exit-xs) linear;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-sheet .mds-sheet-panel {
+    animation: mds-sheet-in-reduced var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+  }
+
+  .mds-sheet .mds-sheet-scrim {
+    animation: mds-sheet-scrim-in var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+  }
+
+  .mds-sheet--closing .mds-sheet-panel {
+    transition: transform var(--mds-motion-exit-xs) linear,
+      opacity var(--mds-motion-exit-xs) linear;
+    opacity: 0;
+  }
+
+  .mds-sheet--closing .mds-sheet-scrim {
+    transition: opacity var(--mds-motion-exit-xs) linear;
+    opacity: 0;
+  }
 }
 
 /* The grab zone: handle + header; the drag starts here (or a scrolled-
@@ -220,6 +327,12 @@
   display: flex;
   flex-direction: column;
   gap: var(--mds-layout-surface-to-surface);
+  /* 79/ف1 (MICRO-POLISH-R2-1.0): لا شريط تمرير ظاهر في أي عنصر يتمرر —
+     iOS Safari (16.4+, a target) ignores scrollbar-width, so the WebKit
+     rule below hides the bar there too; documented deviation like
+     FilterChips and TextField's ::selection (REPORT S4-3). */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
 }
 
 /* ت6: the sheet's ActionBar rides at the panel's bottom edge (its own
@@ -302,4 +415,9 @@
   position: absolute;
   inset-inline-start: var(--mds-space-8);
   z-index: var(--mds-layer-content);
+}
+
+
+.mds-sheet-body::-webkit-scrollbar {
+  display: none;
 }

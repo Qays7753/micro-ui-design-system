@@ -15,15 +15,19 @@
  */
 import type { Ref } from 'react';
 import type { HTMLAttributes } from 'react';
-import type { DebtSide, MoneyFlow, MoneyInput } from '../../lib/format-money';
-import type { DataState, Size } from '../../lib/types';
+import type { DebtSide, MoneyDirection, MoneyFlow, MoneyInput } from '../../lib/format-money';
+import type { DataState } from '../../lib/types';
 
 /**
- * Money sizes (BRIEF 23.18: every component documents its subset).
- * md = amount-row 16/24/600 (rows, debts), lg = number-lg 28/36/500 with
- * digit tracking (large figures outside Metric).
+ * Money sizes (BRIEF 23.18 + القرار 85 §8): md = amount-row 16/24/600
+ * (rows, debts), lg = number-lg 28/36/500 with digit tracking (large
+ * figures outside Metric), hero = display-hero 40/48/500 (the «اسأل»
+ * card's prominent value, MICRO-ASK-CHAT-1.0 §5.1 — one per card).
+ * §8-1: when the number exceeds 7 خانات («1,472.000») EVERY size steps
+ * down one step: md 16→14 (label-strong), lg 28→22 (title-section),
+ * hero 40→28 (number-lg).
  */
-export type MoneySize = Extract<Size, 'md' | 'lg'>;
+export type MoneySize = 'md' | 'lg' | 'hero';
 
 /**
  * Money data states (BRIEF 8: a missing value shows «—», a loading one the
@@ -35,23 +39,38 @@ export type MoneyState = Extract<DataState, 'idle' | 'loading'>;
 export interface MoneyProps extends HTMLAttributes<HTMLSpanElement> {
   /** Amount as a western-digit decimal string or number; null/undefined = missing («—»). */
   value: MoneyInput;
-  /** Money flow: in → «+», out → «−» (U+2212), transfer → no sign (BRIEF 8, و-1 item 31). */
+  /** The OLD name of the same axis — an alias of `direction` with the
+   *  SAME new behavior (القرار 85 توضيح 2: unsigned magnitudes); it stays
+   *  until its call sites are replaced, then it is deleted. */
   flow?: MoneyFlow;
   /** Debt form: forYou → «لك …», againstYou → «عليك …» (BRIEF 8). */
   debt?: DebtSide;
-  /** MANAGE §3.1 ن-خ12 (ب1): `compact` (default) = the brief's own
-   *  behaviour — fils only when non-zero; `detailed` = 3 decimals
-   *  ALWAYS («1,250.000»). */
-  mode?: 'compact' | 'detailed';
-  /** MANAGE §3.1 ن-خ13 (د4): the money direction with its colors —
-   *  `in` renders «+» in role.money-in (ن-ر6, the status-done green),
-   *  `out` renders «−» in text-primary (the ordinary color — an
-   *  outgoing amount is never red), `none` (default) keeps the value's
-   *  own sign. The same axis as `flow` under manage's newer name;
-   *  when both are passed, direction wins. CONSTRAINT: with in/out the
-   *  value must be ≥ 0 — a negative with a direction renders without
-   *  it and warns in development. */
-  direction?: 'none' | 'in' | 'out';
+  /** §6 (القرار 85): the READER'S debt word alone — «لك 45 ديناراً» —
+   *  while the visual stays the bare direction-colored number (the لك
+   *  and عليك ROWS show no debt word; their section's title carries the
+   *  meaning, yet the reader must hear it). */
+  srDebt?: DebtSide;
+  /** 79(ز) / ف2 (MICRO-POLISH-R2-1.0): the shape is ONE — every amount
+  *  carries three decimal places and the western thousands separator
+  *  ALWAYS («9.000 د», «1,472.000 د»). The old `mode` prop
+  *  ('compact' | 'detailed', القرار 25) is REPEALED — there is no
+  *  second shape to choose; formatMoney owns the one rule. */
+  /** The UNIFIED money meaning (القرار 85 توضيح 2, MICRO-MONEY-3.0 §8):
+   *  `in` → green (role.money-in), `out` → petrol (role.money-out),
+   *  `transfer` → terracotta (role.money-transfer), `loss` → red with
+   *  NO sign — a POSITIVE value the adjacent label names («خسارتك»).
+   *  Every direction renders the magnitude UNSIGNED (§1 rule 5: the one
+   *  sign in all of manage is «−» and it means below zero alone), and
+   *  picks the reader's word («دخل»/«خرج»/«تحويل»; `loss` reads bare —
+   *  §6). `none` (the old default) and omitting both keep the value's
+   *  own sign — below zero renders «−» red. A KNOWN ZERO renders
+   *  ordinary in every case (§2.2: «صفر معروف عادي، في كل مكان، ولو
+   *  كان مصاريف أو مبيعات»). CONSTRAINT: with a direction the value
+   *  must be ≥ 0 — a negative with a direction renders below-zero red
+   *  without it and warns in development. `direction` wins over `flow`.
+   *  On HeroSurface the number is ALWAYS white (§2.6) — the colors
+   *  yield to the hero's own ink. */
+  direction?: 'none' | MoneyDirection;
   /** MANAGE §3.1 ن-خ14: text-secondary whatever the direction — the
    *  sign stays, only the color rests. */
   muted?: boolean;
@@ -60,7 +79,10 @@ export interface MoneyProps extends HTMLAttributes<HTMLSpanElement> {
    *  text-secondary and its context's own type. The priority: hidden
    *  first, then unknown, then the missing «—», then the value. */
   unknown?: boolean;
-  /** md (default) = amount-row; lg = number-lg with digit tracking (BRIEF 5.3). */
+  /** md (default) = amount-row; lg = number-lg with digit tracking
+   *  (BRIEF 5.3); hero = display-hero 40 («اسأل» card §5.1). §8 fix 1:
+   *  a number above 7 خانات shrinks ONE step (lg → 22, hero → 28) and
+   *  never leaves its tile. */
   size?: MoneySize;
   /** loading renders the skeleton block and sets aria-busy (BRIEF 8, 23.17). */
   state?: MoneyState;

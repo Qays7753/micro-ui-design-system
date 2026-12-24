@@ -13,14 +13,26 @@
   flex-shrink: 0;
 }
 
-/* C5 (owner decision 2026-12-13, DIAGNOSIS #62): the movement icon is
-   information — it rides bare, NO EntityMark around it, size 20 in
-   text-secondary. The icon carries no state of its own (the row's own
-   press paints); it only names the direction the text doesn't spell
-   out at a glance. */
+/* القرار 85 §3 (replacing C5's bare 20 gray arrow): the movement
+   circle at 28 (size.icon-movement) — FILLED green (role.money-in) for
+   in, HOLLOW petrol (role.money-out) for out. «الرقم الذي معه دائرة
+   يأخذ لونها» — the amount follows through Money's direction classes.
+   A cancelled row's circle turns text-secondary (§2.1); the disabled
+   row keeps the disabled ink. */
 .mds-movement-row-icon {
   display: inline-flex;
   flex-shrink: 0;
+}
+
+.mds-movement-row--in .mds-movement-row-icon {
+  color: var(--mds-role-money-in);
+}
+
+.mds-movement-row--out .mds-movement-row-icon {
+  color: var(--mds-role-money-out);
+}
+
+.mds-movement-row--cancelled .mds-movement-row-icon {
   color: var(--mds-color-text-secondary);
 }
 
@@ -28,10 +40,69 @@
   color: var(--mds-color-disabled-fg);
 }
 
+/* §2.1 (القرار 85): a cancelled movement strikes its amount through in
+   text-secondary — Money's muted carries the color, this the strike. */
+.mds-movement-row--cancelled .mds-money-value {
+  text-decoration: line-through;
+}
+
+/* §5 (القرار 85): the badge is the LAST thing on the second line — a
+   breath between the caption and the badge, wrapping as one unit when
+   the line does not fit it, never truncated. */
+.mds-movement-row .mds-object-row-caption .mds-status-badge {
+  margin-inline-start: var(--mds-space-2xs);
+}
+
+/* §8 fix 2 (القرار 85)، مصحّح بعد قياس المنسق عند 08ccf493 (360: الصف
+   الطويل 132 والصفوف السليمة 72): flex-basis:auto جعلت flex-wrap
+   الصف تُفرّغ الضغط قبل أن ينكمش النص — عمود النهاية التف تحت
+   الصف بعرض محتواه والاسم بقى سطراً واحداً مقصوصاً «…». الإصلاح:
+   أساس الصف تشريحي يبقى 0 (عمود النهاية لا يغادر سطره أبداً —
+   يضيف معه دائماً في السطر الأول)، والعمود النصي ينكمش تحت
+   الضغط بلا أرضية، والاسم ينكسر إلى سطرين داخل عموده (زوج
+   الحجز الذي يكرمه المحركان — نمط OrderRow نفسه). */
+.mds-movement-row--money-text .mds-object-row-text {
+  flex-basis: 0;
+  flex-shrink: 1;
+  /* The floor is BACK but RESPONSIVE (C2.2/البند 104): without any
+     floor the end column's min-content (a >7-khanat amount at 200%)
+     crushed the name into a 20px tower; with the FULL 96 floor even a
+     6-khanat amount pushed the end below at 320/100 (a regression the
+     probe caught). min(96, 34%) keeps the readable floor on wide rows
+     and yields on narrow ones: the crush is impossible, and when
+     floor+end cannot share the line the END wraps below the text (the
+     documented 104 behavior — the row grows a line, nothing is cut);
+     when they fit (every 100% case, «1,472.000» included) the amount
+     stays beside the name. */
+  min-inline-size: min(var(--mds-size-row-text-min-width), 34%);
+}
+
+/* §8-2: the title's own two-line clamp rides the SHARED .mds-clamp-2
+   (base.css — the one owner, applied on the title node in MovementRow.tsx);
+   nothing here duplicates it (ds-dup). */
+
 /* Loading end block (VISUAL-REVIEW-B item 6): the % skeleton inside the
    content-sized end span collapsed to 0 (only the 44 mark rendered).
    The block sizes to the real amount shape (23.10) — a percentage of
    the row, no raw px. */
 .mds-movement-row--loading .mds-object-row-end {
   inline-size: 30%;
+}
+
+/* القرار 75(أ) + 85 §8 — the divider lead this row hands its list
+   surface: the CIRCLE 28 lead (the row-divider-inset token's 28 value)
+   is the default; the mark lead composes the 44 half below. The line
+   starts at the text's own start, never under the circle. */
+.mds-movement-row {
+  --mds-row-divider-lead: calc(
+    var(--mds-layout-row-divider-inset-28) + var(--mds-layout-row-gap)
+  );
+}
+
+/* A7 (mark) + 75(أ): the party's EntityMark leads — the divider lead
+   follows the 44 mark + its gap. */
+.mds-movement-row--with-mark {
+  --mds-row-divider-lead: calc(
+    var(--mds-layout-row-divider-inset-44) + var(--mds-layout-row-gap)
+  );
 }

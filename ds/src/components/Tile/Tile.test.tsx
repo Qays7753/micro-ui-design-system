@@ -1,4 +1,6 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { act, render, screen, fireEvent } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { ar, getMoneyTexts,} from '../../i18n/ar';
 import { AmountVisibilityProvider } from '../../lib/amount-visibility';
@@ -147,5 +149,253 @@ describe('Tile (BRIEF 23.9)', () => {
     expect((header.textContent ?? '').includes(LABEL)).toBe(true);
     // the app keeps the icon at the 20 cap from size.icon (rule 27)
     expect(icon.querySelector('svg')).not.toBeNull();
+  });
+});
+
+describe('Tile fund-balance option (القرار 75ج)', () => {
+  it('valueVariant="amount-row" rides the Money line quartet class (16/24/600)', () => {
+    const { container } = render(
+      <Tile label="درج الكاش" value={<Money value={412500} />} valueVariant="amount-row" />,
+    );
+    const value = container.querySelector('.mds-tile-value');
+    expect(value?.classList.contains('mds-tile-value--amount-row')).toBe(true);
+    // The Money node renders its own line inside the slot.
+    expect(value?.querySelector('.mds-money-visual') ?? value?.textContent).toBeTruthy();
+  });
+
+  it('valueTone="problem" paints the negative balance text with NO background', () => {
+    const { container } = render(
+      <Tile label="المحفظة" value={<Money value={-27000} />} valueVariant="amount-row" valueTone="problem" />,
+    );
+    const value = container.querySelector('.mds-tile-value');
+    expect(value?.classList.contains('mds-tile-value--problem')).toBe(true);
+    expect(container.querySelector('.mds-tile-value--problem')?.getAttribute('style')).toBeNull();
+    const css = readFileSync(join(__dirname, 'Tile.css'), 'utf8');
+    const tone = css.match(/\.mds-tile-value--problem \{[^}]*\}/s)?.[0] ?? '';
+    expect(tone).toContain('color: var(--mds-color-status-problem-fg)');
+    expect(tone).not.toContain('background');
+    const variant = css.match(/\.mds-tile-value--amount-row \{[^}]*\}/s)?.[0] ?? '';
+    expect(variant).toContain('font-size: var(--mds-type-amount-row-size)');
+    expect(variant).toContain('font-weight: var(--mds-type-amount-row-weight)');
+  });
+
+  it('the default tile stays untouched (no variant classes)', () => {
+    const { container } = render(<Tile {...base()} />);
+    const value = container.querySelector('.mds-tile-value');
+    expect(value?.classList.contains('mds-tile-value--amount-row')).toBe(false);
+    expect(value?.classList.contains('mds-tile-value--problem')).toBe(false);
+  });
+});
+
+describe('Tile boxes-grid contracts (البند 152 — 75ج أ.1)', () => {
+  it('valueSlot="none" draws NO value slot — an action cell reads nothing, not «—»', () => {
+    const { container } = render(
+      <Tile label="تحويل" valueSlot="none" trailing="بين الصناديق" onPress={() => {}} />,
+    );
+    expect(container.querySelector('.mds-tile-value')).toBeNull();
+    expect(container.textContent).not.toContain(getMoneyTexts().missingGlyph);
+    expect(container.querySelector('.mds-tile-line')?.textContent).toBe('بين الصناديق');
+    // the default keeps 23.9's number anatomy untouched
+    const def = render(<Tile label={LABEL} />);
+    expect(def.container.querySelector('.mds-tile-value')?.textContent).toBe(
+      getMoneyTexts().missingGlyph,
+    );
+  });
+
+  it('the 2×2 block carries FOUR outer corners — tone start/start-end/end-start/end (23.9)', () => {
+    const { container } = render(
+      <div className="mds-tile-grid">
+        <Tile {...base()} tone="start" />
+        <Tile {...base()} tone="start-end" />
+        <Tile {...base()} tone="end-start" />
+        <Tile {...base()} tone="end" />
+      </div>,
+    );
+    const tones = [...container.querySelectorAll('.mds-tile')].map((tile) =>
+      [...tile.classList].find((c) => /^mds-tile--(start|end)/.test(c)),
+    );
+    expect(tones).toEqual([
+      'mds-tile--start',
+      'mds-tile--start-end',
+      'mds-tile--end-start',
+      'mds-tile--end',
+    ]);
+    const css = readFileSync(join(__dirname, 'Tile.css'), 'utf8');
+    const se = css.match(/\.mds-tile--start-end \{[^}]*\}/s)?.[0] ?? '';
+    expect(se).toContain('border-start-end-radius: var(--mds-radius-signature-outer)');
+    const es = css.match(/\.mds-tile--end-start \{[^}]*\}/s)?.[0] ?? '';
+    expect(es).toContain('border-end-start-radius: var(--mds-radius-signature-outer)');
+  });
+
+  it('القرار 78ب — corner="auto" overrides the manual tone and rides the grid position rules', () => {
+    // The breaking contract: a corner passed rides data-ds-corner and the
+    // manual tone class NEVER rides with it — the position rules of the
+    // library grid own the radius alone.
+    const { container } = render(
+      <div className="mds-tile-grid">
+        <Tile {...base()} corner="auto" />
+        <Tile {...base()} corner="auto" />
+        <Tile {...base()} corner="auto" />
+        <Tile {...base()} corner="auto" />
+      </div>,
+    );
+    const tiles = [...container.querySelectorAll('.mds-tile')];
+    expect(tiles).toHaveLength(4);
+    for (const tile of tiles) {
+      expect(tile.getAttribute('data-ds-corner')).toBe('auto');
+      expect([...tile.classList].some((c) => /^mds-tile--(start|end)/.test(c))).toBe(false);
+    }
+    const css = readFileSync(join(__dirname, 'Tile.css'), 'utf8');
+    // the wide 2-column position rules: first top-start, second top-end,
+    // the last row by parity
+    expect(css).toContain(".mds-tile-grid > .mds-tile[data-ds-corner='auto']:first-child");
+    expect(css).toContain(".mds-tile-grid > .mds-tile[data-ds-corner='auto']:nth-child(2):not(:last-child)");
+    expect(css).toContain(".mds-tile-grid > .mds-tile[data-ds-corner='auto']:last-child:nth-child(even):not(:first-child)");
+    expect(css).toContain(".mds-tile-grid > .mds-tile[data-ds-corner='auto']:last-child:nth-child(odd):not(:first-child)");
+    expect(css).toContain(".mds-tile-grid > .mds-tile[data-ds-corner='auto']:nth-last-child(2):nth-child(odd):not(:first-child)");
+  });
+
+  it('القرار 79(أ) §1 — the single column reads the approved letter: الأول زاويتاه العلويتان، والأخير زاويتاه السفليتان، وما بينهما كل زواياه 8', () => {
+    // 78ب's own letter («أعلى اليمين» واحدة للإولى) refined by the
+    // approved R2 §1 table: the stack reads as ONE tall square with
+    // FOUR outer corners — both top corners on the first, both bottom
+    // corners on the last, no parity in one column. The stack overrides
+    // live INSIDE the container query and AFTER the wide rules in
+    // source order (equal specificity — order decides).
+    const css = readFileSync(join(__dirname, 'Tile.css'), 'utf8');
+    const autoWide = css.indexOf(".mds-tile-grid > .mds-tile[data-ds-corner='auto']:first-child");
+    expect(autoWide).toBeGreaterThan(-1);
+    const stackAt = css.indexOf('@container (max-width: 13rem)', autoWide);
+    expect(stackAt).toBeGreaterThan(autoWide);
+    const stackTail = css.slice(stackAt);
+    // middle tiles: NO distinctive corner at all
+    expect(stackTail).toContain(":nth-child(n + 2):not(:last-child):not(:first-child)");
+    // الأول: زاويتاه العلويتان — start-start rides the wide first-child
+    // rule, its top-end corner joins inside the stack
+    const firstRule = stackTail.match(/\:first-child \{[^}]*\}/s)?.[0] ?? '';
+    expect(firstRule).toContain('border-start-end-radius: var(--mds-radius-signature-outer)');
+    // الأخير: زاويتاه السفليتان معاً (بلا شرط زوجية — العمود واحد)
+    const lastRule = stackTail.match(/\:last-child \{[^}]*\}/s)?.[0] ?? '';
+    expect(lastRule).toContain('border-end-start-radius: var(--mds-radius-signature-outer)');
+    expect(lastRule).toContain('border-end-end-radius: var(--mds-radius-signature-outer)');
+    expect(lastRule).not.toContain('nth-child');
+  });
+
+  it('القرار 78ب — the explicit corner values carry the physical corner alone, and none drops it', () => {
+    const { container } = render(
+      <div className="mds-tile-grid">
+        <Tile {...base()} corner="end" />
+        <Tile {...base()} corner="none" />
+      </div>,
+    );
+    const [explicit, none] = [...container.querySelectorAll('.mds-tile')];
+    expect(explicit.getAttribute('data-ds-corner')).toBe('end');
+    expect(explicit.className.includes('mds-tile--end')).toBe(false);
+    expect(none.getAttribute('data-ds-corner')).toBe('none');
+    expect([...none.classList].some((c) => /^mds-tile--(start|end)/.test(c))).toBe(false);
+    const css = readFileSync(join(__dirname, 'Tile.css'), 'utf8');
+    for (const value of ['start', 'start-end', 'end-start', 'end']) {
+      const rule = css.match(new RegExp(`\\.mds-tile\\[data-ds-corner='${value}'\\] \\{[^}]*\\}`, 's'))?.[0] ?? '';
+      expect(rule).toContain('var(--mds-radius-signature-outer)');
+    }
+    // 'none' owns no explicit rule — the base radius alone
+    expect(css).not.toContain("[data-ds-corner='none']");
+    expect(none.getAttribute('data-ds-corner')).toBe('none');
+  });
+
+  it('the grid clamps its tracks and owns the big-font stack (no host accommodation)', () => {
+    const css = readFileSync(join(__dirname, 'Tile.css'), 'utf8');
+    const grid = css.match(/\.mds-tile-grid \{[^}]*\}/s)?.[0] ?? '';
+    expect(grid).toContain('repeat(2, minmax(0, 1fr))');
+    expect(grid).toContain('container-type: inline-size');
+    // engine-measured (البند 152): var() لا يُحل داخل شرط @container على
+    // المحركين — فالعتبة حرفية والرمز يوثقها (نمط ListingCard).
+    expect(css).toContain('@container (max-width: 13rem)');
+    expect(css).toContain('grid-column: 1 / -1');
+    const tokens = readFileSync(join(__dirname, '../../tokens/tokens.css'), 'utf8');
+    expect(tokens).toContain('--mds-size-tile-grid-stack-max: 13rem');
+  });
+
+  it('landed rides data-ds-landed and the ladder timer owns onLandedEnd (ح26)', () => {
+    vi.useFakeTimers();
+    const onLandedEnd = vi.fn();
+    const { container } = render(
+      <Tile {...base()} landed="frequent" onLandedEnd={onLandedEnd} />,
+    );
+    const tile = container.querySelector('.mds-tile');
+    expect(tile?.getAttribute('data-ds-landed')).toBe('frequent');
+    // the light itself lives in motion.css (the shared ladder — never a copy)
+    const motionCss = readFileSync(join(__dirname, '../../motion/motion.css'), 'utf8');
+    expect(motionCss).toContain("[data-ds-landed='frequent']");
+    expect(motionCss).toContain('var(--mds-motion-landed-frequent-hold)');
+    expect(motionCss).toContain('var(--mds-motion-landed-frequent-fade)');
+    // ق1 (آلي): onLandedEnd at 800 ±32 for frequent (200 hold + 600 fade)
+    act(() => {
+      vi.advanceTimersByTime(768);
+    });
+    expect(onLandedEnd).not.toHaveBeenCalled();
+    act(() => {
+      vi.advanceTimersByTime(64);
+    });
+    expect(onLandedEnd).toHaveBeenCalledTimes(1);
+    vi.useRealTimers();
+  });
+
+  it('القرار 85 (§5): خانات الرقم العشرية بلون text-secondary للرقم العادي وحده — القاعدة انتقلت إلى Money نفسها فلا نسخة مقصورة في البلطة', () => {
+    // القرار 79's scoped copy is GONE from Tile.css — a COLORED tile number
+    // (the لك/عليك circles) keeps one color for sign+dinars+fils together,
+    // and the ordinary number still rests its fils through Money's base rule.
+    const css = readFileSync(join(__dirname, 'Tile.css'), 'utf8');
+    expect(css).not.toMatch(/\.mds-tile-value[^{]*\.mds-money-fraction\s*\{/s);
+    const moneyCss = readFileSync(join(__dirname, '../Money/Money.css'), 'utf8');
+    expect(moneyCss).toMatch(/\.mds-money \.mds-money-fraction\s*\{[^}]*--mds-color-text-secondary/s);
+  });
+});
+
+describe('Tile 79(أ)/ف8 — height by content, logical corners only (MICRO-POLISH-R2-1.0 §1)', () => {
+  it('contentHeight drops the fixed 152 floor — the height follows the content', () => {
+    const { container } = render(
+      <div className="mds-tile-grid">
+        <Tile {...base()} contentHeight />
+        <Tile {...base()} contentHeight />
+      </div>,
+    );
+    const tiles = [...container.querySelectorAll('.mds-tile')];
+    expect(tiles).toHaveLength(2);
+    for (const tile of tiles) {
+      expect(tile.classList.contains('mds-tile--height-content')).toBe(true);
+    }
+    // The CSS contract: the floor dies under the content class, and the
+    // DEFAULT keeps the fixed floor untouched (backward compatible).
+    const css = readFileSync(join(__dirname, 'Tile.css'), 'utf8');
+    const content = css.match(/\.mds-tile--height-content \{[^}]*\}/s)?.[0] ?? '';
+    expect(content).toContain('min-height: 0');
+    // The newline anchor picks the tile's OWN rule — the container
+    // block's '.mds-tile-grid > .mds-tile {' would match first otherwise.
+    const base_rule = css.match(/\n\.mds-tile \{[^}]*\}/s)?.[0] ?? '';
+    expect(base_rule).toContain('min-height: var(--mds-size-tile-height)');
+  });
+
+  it('the default height stays fixed — no class, no change (23.9 untouched)', () => {
+    const { container } = render(<Tile {...base()} />);
+    const tile = container.querySelector('.mds-tile')!;
+    expect(tile.classList.contains('mds-tile--height-content')).toBe(false);
+  });
+
+  it('the grid row squares stretch to the tallest (align-items: stretch written in the grid contract)', () => {
+    const css = readFileSync(join(__dirname, 'Tile.css'), 'utf8');
+    const grid = css.match(/\.mds-tile-grid \{[^}]*\}/s)?.[0] ?? '';
+    expect(grid).toContain('align-items: stretch');
+  });
+
+  it('ف9 — Tile.css carries NO physical corner property at all (logical only)', () => {
+    const css = readFileSync(join(__dirname, 'Tile.css'), 'utf8');
+    const physical = css.match(/-(left|right)-[a-z]*-?radius/g) ?? [];
+    expect(physical).toEqual([]);
+    // and the seam (inner) corners ride radius.sm — 8, not 12: the cross
+    // between tiles reads sharp and the grid reads as ONE piece (§1).
+    const base_rule = css.match(/\n\.mds-tile \{[^}]*\}/s)?.[0] ?? '';
+    expect(base_rule).toContain('border-radius: var(--mds-radius-sm)');
+    expect(base_rule).not.toContain('radius-md');
   });
 });

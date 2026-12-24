@@ -32,11 +32,37 @@
   color: var(--mds-color-disabled-fg);
 }
 
-/* MANAGE §3.1 (PLAN-MANAGE MA3) — the money direction's colors (د4):
-   in rides role.money-in (ن-ر6 = status-done-fg, 6.57:1 on surface);
-   out keeps text-primary (an outgoing amount is never red). */
+/* القرار 85 (MICRO-MONEY-3.0 §7) — the meaning's colors: in rides
+   role.money-in (status-done-fg #0E7550, 5.71:1), out the petrol
+   role.money-out (#1A5A66, 7.78:1), transfer the terracotta
+   role.money-transfer (#B85B19, 4.62:1 — a white-surface color), and
+   loss the below-zero red role.money-below (= status-problem-fg).
+   A KNOWN ZERO never takes any of them (§2.2) — the component drops
+   the classes; the below-zero red needs no direction at all. */
 .mds-money.mds-money--in {
   color: var(--mds-role-money-in);
+}
+
+.mds-money.mds-money--out {
+  color: var(--mds-role-money-out);
+}
+
+.mds-money.mds-money--transfer {
+  color: var(--mds-role-money-transfer);
+}
+
+.mds-money.mds-money--loss {
+  color: var(--mds-role-money-below);
+}
+
+.mds-money.mds-money--below {
+  color: var(--mds-role-money-below);
+}
+
+/* §6 (الإخفاء): «•••• د» — every color disappears with the amount; the
+   circles keep their shape gray in the rows. */
+.mds-money.mds-money--hidden {
+  color: var(--mds-color-text-secondary);
 }
 
 /* §3.1 ن-خ14: muted rests the color at text-secondary whatever the
@@ -45,10 +71,16 @@
   color: var(--mds-color-text-secondary);
 }
 
-/* §3.1 ق2: the green never reads on the hero's brand-anchor — inside
-   HeroSurface the in-direction's color yields to the context's own. */
-.mds-hero-surface .mds-money--in {
+/* §2.6 (القرار 85): on the dark card the number is ALWAYS white —
+   every direction color, the below-zero red and the hidden rest yield
+   to the hero's own ink; the loss and below-zero states speak through
+   their badges there, never the digits. */
+.mds-hero-surface .mds-money {
   color: inherit;
+}
+
+.mds-hero-surface .mds-money--hidden {
+  color: var(--mds-color-on-anchor-secondary);
 }
 
 /* §3.1 ن-خ15 (ب2): the unknown-balance sentence rides in place of the
@@ -98,19 +130,98 @@
   margin-inline-end: var(--mds-layout-amount-unit-gap);
 }
 
+/* §5 (القرار 85): the fils ride text-secondary for the ORDINARY number
+   alone — a colored number (in/out/transfer/loss/below) keeps ONE color
+   for the sign, the dinars and the fils together, and so do muted and
+   the hidden bullets. */
+.mds-money .mds-money-fraction {
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-money--in .mds-money-fraction,
+.mds-money--out .mds-money-fraction,
+.mds-money--transfer .mds-money-fraction,
+.mds-money--loss .mds-money-fraction,
+.mds-money--below .mds-money-fraction,
+.mds-money--muted .mds-money-fraction,
+.mds-money--hidden .mds-money-fraction {
+  color: inherit;
+}
+
+/* §5: the unit «د» — text-secondary, weight 400, NEVER colored; on the
+   hero it takes the anchor's own secondary. */
+.mds-money-unit {
+  font-family: var(--mds-type-amount-row-font);
+  color: var(--mds-color-text-secondary);
+  font-weight: 400;
+}
+
+.mds-hero-surface .mds-money-unit {
+  color: var(--mds-color-on-anchor-secondary);
+}
+
 /* The digits and the sign: LTR isolation, equal-width digits (BRIEF 8). The
    real minus U+2212 comes from formatMoney, never a hyphen. */
 .mds-money-value {
   font-variant-numeric: var(--mds-font-numeric);
 }
 
-/* Digit tracking only from 28 up (BRIEF 5.3): lg renders number-lg 28. */
-.mds-money--lg .mds-money-value {
+/* Digit tracking only from 28 up (BRIEF 5.3): lg renders number-lg 28,
+   and hero the display-hero 40 («اسأل» card §5.1). */
+.mds-money--lg .mds-money-value,
+.mds-money--hero .mds-money-value {
   letter-spacing: var(--mds-font-digit-tracking);
 }
 
-.mds-money-unit {
-  font-family: var(--mds-type-amount-row-font);
+/* §8 fix 1 (القرار 85): a number above 7 خانات shrinks ONE step and
+   never leaves its tile — lg 28 → title-section's 22 (the display
+   family keeps its own 500 weight), hero 40 → number-lg 28 (the same
+   step HeroSurface's own value takes). */
+.mds-money--lg.mds-money--shrunk {
+  font-size: var(--mds-type-title-section-size);
+  line-height: var(--mds-type-title-section-line);
+}
+
+.mds-money--hero.mds-money--shrunk {
+  font-size: var(--mds-type-number-lg-size);
+  line-height: var(--mds-type-number-lg-line);
+}
+
+/* §8-1 (القرار 85) — الصفوف والبلاطات: the md amount (amount-row
+   16/24/600) steps to label-strong's 14/20 when the number exceeds
+   7 خانات («1,472.000 د» — the tile measurement): the weight stays
+   the amount's own 600 and the family stays text, the digits alone
+   lose one step so the value never leaves its tile and never pushes
+   the end column below the name (§8-2's 200% row measurement). */
+.mds-money--md.mds-money--shrunk {
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+}
+
+/* §8-1 (القرار 85) + ف18 — الدرجة الثانية داخل بلاطات 2×2 وحدها: على
+   الشاشات الضيقة (بلاطة «عليك» ‏≈136 على عرض 320) الرقم فوق 7 خانات
+   («1,472.000 د») لا يستقر في البلاطة حتى بعد درجته الأولى (lg→22 ≈
+   122px > منطقة القيمة 104px) — قياس المسبار tile-money-escapes. داخل
+   البلاطة وحدها يأخذ درجة ثانية إلى amount-row 16 (≈89px) فلا يخرج؛
+   المال خارج البلاطات لا يمسّه هذا التخصيص أبداً. */
+@media (max-width: 350px) {
+  .mds-tile .mds-money--lg.mds-money--shrunk {
+    font-size: var(--mds-type-amount-row-size);
+    line-height: var(--mds-type-amount-row-line);
+  }
+}
+
+/* MICRO-ASK-CHAT-1.0 §5.1: the «اسأل» card's prominent value —
+   type.display-hero 40/48/500 (القرار 85 §8: one per card). */
+.mds-money--hero {
+  font-family: var(--mds-type-display-hero-font);
+  font-size: var(--mds-type-display-hero-size);
+  line-height: var(--mds-type-display-hero-line);
+  font-weight: var(--mds-type-display-hero-weight);
+}
+
+.mds-money--hero .mds-money-skeleton {
+  height: var(--mds-type-display-hero-line);
 }
 
 .mds-money-missing {
