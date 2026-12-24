@@ -195,8 +195,13 @@ export function PaymentSchedulesScreen() {
           waiting لا أحمر (3.1-4). */}
       {groups.map((g) => (
         <Section key={g.kind} label={GROUP_LABELS[g.kind]} caption={g.items.length}>
-          <Surface>
-            <div className="sim-rows">
+          {/* conf96 ب1-4: هامش الصفوف كـ«المالية» و«الأرصدة» —
+              density="list" (padding-inline: 0 والصف يحمل
+              16 نفسه) فيبدأ النص على 16 من حافة البطاقة،
+              والفاصل الشعري من المكتبة (.mds-surface--list)
+              بدل غلاف بلا قاعدة. */}
+          <Surface density="list">
+            <div>
               {g.items.map((o) => {
                 const schedule = state.paymentSchedules.find((p) => p.id === o.scheduleId);
                 const overdue = o.dueOn < SIM_TODAY;
