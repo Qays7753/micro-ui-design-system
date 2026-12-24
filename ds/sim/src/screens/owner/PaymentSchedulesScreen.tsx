@@ -240,7 +240,10 @@ export function PaymentSchedulesScreen() {
                            *  للفائت — على السطر الثاني آخر العمود،
                            *  لا تُقص (StatusBadge من المكتبة وحده). */
                           overdue ? (
-                            <StatusBadge tone="waiting" label="فات موعده" />
+                            /* conf97 ب1-2: مفتاح للشارة — مصفوفة
+                             *  trailing تطلق تحذير React عن key
+                             *  ناقص للعنصر الشرطي الأول. */
+                            <StatusBadge key="overdue" tone="waiting" label="فات موعده" />
                           ) : null,
                           <Button
                             key="pay"

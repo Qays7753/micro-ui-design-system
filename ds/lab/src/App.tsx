@@ -3663,8 +3663,11 @@ export function App() {
               <ConfirmSheet
                 key={`approve-${confirmSampleKey}`}
                 label="وافق على السعر الجديد"
-                caption="سيصبح سعر التوصيلة 5 د بدل 4 د."
-                value="وافق بـ 5 د"
+                /* البند 186 (conf97 ب1-3): الجملة عقدة — المبلغ
+                   عبر Money لا نصاً خاماً (ConfirmSheet يقبل
+                   نصاً وعقدة الآن، والنص يبقى مقبولًا). */
+                caption={<>سيصبح سعر التوصيلة <Money value={5} size="md" /> بدل <Money value={4} size="md" />.</>}
+                value={<>وافق بـ <Money value={5} size="md" /></>}
                 destructive={false}
                 onPress={() => {
                   setToastText('وافقت على السعر الجديد');

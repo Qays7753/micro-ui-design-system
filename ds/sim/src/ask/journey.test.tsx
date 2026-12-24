@@ -225,8 +225,8 @@ describe('رحلة اسأل — الأفعال (§4/§5/§6)', () => {
       await vi.advanceTimersByTimeAsync(1800);
     });
     expect(screen.getByText('أين أضعها؟')).toBeTruthy();
-    // قرار المالك 24/12/2026: صندوقان فقط (حُذفت المحفظة) — سطر
-    //  الصندوق وحده عُدل في ملف الخامس (كسره حذف النوع لا غيره).
+    // قرار المالك 24/12/2026: صندوقان فقط (درج الكاش والحساب) — حُذفت
+    // «المحفظة» فنضغط «الحساب» (سطر الصندوق وحده في ملف الخامس).
     fireEvent.click(screen.getByRole('button', { name: 'الحساب' }));
     await act(async () => {
       await vi.advanceTimersByTimeAsync(1800);
