@@ -31,7 +31,11 @@
 /* The switch: the track 52×32 r-full; OFF = border-field, ON = brand-anchor. */
 .mds-toggle-switch {
   flex: none;
-  margin-inline-start: var(--mds-space-3);
+  /* 1-تونغل §1: the text→switch gap is space-12 — the old --mds-space-3
+     never existed on the ladder (the addendum's «ثم 12، ثم التسمية» —
+     see .mds-control-text in base.css), so the margin computed 0 and
+     the switch sat glued to the text. */
+  margin-inline-start: var(--mds-space-12);
   display: inline-flex;
 }
 
@@ -72,9 +76,14 @@
   transition: transform var(--mds-motion-duration-xs) var(--mds-motion-ease-micro),
     background-color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro),
     color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
-  /* The slide distance (LTR +): track 52 − ON thumb 24 − start pad 4 −
-     end pad 4 = 20 toward the physical end; RTL flips the sign. */
-  --mds-toggle-slide: calc(100% - var(--mds-size-toggle-thumb) - 2 * var(--mds-space-4));
+  /* The slide distance (1-تونغل §1 — the bug fix): track 52 − ON thumb
+     24 − start pad 4 − end pad 4 = 20 toward the physical end; RTL flips
+     the sign. The OLD formula rode `100%` — in translateX a percentage
+     resolves against the THUMB'S OWN 16px box, never the track's, so the
+     slide computed 16 − 24 − 8 = −16 and the ball ESCAPED the button the
+     wrong way. A fixed token-derived distance (never a percentage) is
+     the spec's own fix: «مسافة ثابتة، 20، نحو نهاية السطر». */
+  --mds-toggle-slide: calc(var(--mds-size-toggle-track-52) - var(--mds-size-toggle-thumb) - 2 * var(--mds-space-4));
 }
 
 /* §1.7-2: the check rides the thumb ONLY on the ON state (the OFF thumb is

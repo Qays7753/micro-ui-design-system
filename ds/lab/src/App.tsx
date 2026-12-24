@@ -247,6 +247,10 @@ function ContextBarSearchGarden({ onMenu, onAsk }: { onMenu: () => void; onAsk: 
         <div className="lab-bar-stage" data-ds-check="context-bar-search-idle">
           {/* بلا recents وبلا نتائج: أول ما يُفتح يظهر سطر «اكتب للبحث…»
               بدل شاشة معتمة صامتة — عدسة مربع الشريط دائمة (R2-S1) */}
+          {/* البند 187 (m18): رمز مايكرو لا يجلس على canvas — عراض
+              AskButton الحقيقية (كما في الشريطين أعلاه وفي الشاشات
+              الفعلية) تجلس على سطحه هو؛ الرمز نفسه لم يتغير (كان
+              IconButton عارياً حول AskSymbolIcon). */}
           <ContextBar
             variant="main"
             label="المالية"
@@ -257,7 +261,7 @@ function ContextBarSearchGarden({ onMenu, onAsk }: { onMenu: () => void; onAsk: 
               onCancel: () => {},
             }}
             searchState="idle"
-            trailing={<IconButton label="اسأل" onPress={() => {}}><AskSymbolIcon /></IconButton>}
+            trailing={<AskButton onPress={() => {}} />}
           />
         </div>
       </div>

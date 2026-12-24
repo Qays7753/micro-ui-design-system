@@ -61,7 +61,9 @@
 /* The fix-it line under the row (error state). */
 .mds-checkbox-error {
   color: var(--mds-color-status-problem-fg);
-  margin-inline-start: var(--mds-space-3);
+  /* 1-تونغل §1: the box→label gap is space-12 — the old --mds-space-3
+     never existed on the ladder (the addendum's «ثم 12، ثم التسمية»). */
+  margin-inline-start: var(--mds-space-12);
   align-self: center;
 }
 

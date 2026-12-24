@@ -159,10 +159,11 @@
         "any_px": [
           56,
           58,
-          60
+          60,
+          112
         ]
       },
-      "_note": "rule 4-7 shared row anatomy; the label-only sample sits at row-plain | a15 follow-up: the caption-bearing garden row grows the box to 58 (56 row + the caption line) — a legit state; the probe accepts the caption-grown heights | big-merge-2 follow-up (a16): the account quick group composes the Toggle inside ObjectRow's caption-typed trailing slot — the toggle's own label wraps there (52) and the composed row grows to 60 (label 52 + padding 2x4), measured on both engines; the toggle alone rides 56 in every plain garden"
+      "_note": "rule 4-7 shared row anatomy; the label-only sample sits at row-plain | a15 follow-up: the caption-bearing garden row grows the box to 58 (56 row + the caption line) — a legit state; the probe accepts the caption-grown heights | big-merge-2 follow-up (a16): the account quick group composes the Toggle inside ObjectRow's caption-typed trailing slot — the toggle's own label wraps there (52) and the composed row grows to 60 (label 52 + padding 2x4), measured on both engines; the toggle alone rides 56 in every plain garden | 1-toggle §1 (القرار 87, 2026-12-24): the text→switch gap fix (space-12 — the old --mds-space-3 never existed) narrows the trailing slot's text column (127 − 12 − 52 = 63) so the SAME composed sample's label wraps deeper and the toggle grows to 112 on both engines; the composition itself is the pre-Switch stopgap the 0.21.0 bare Switch (1-toggle §4) replaces — measured live in probe-a1-toggle-ball.json"
     },
     {
       "id": "search-field",
