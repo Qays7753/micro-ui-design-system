@@ -225,7 +225,9 @@ describe('رحلة اسأل — الأفعال (§4/§5/§6)', () => {
       await vi.advanceTimersByTimeAsync(1800);
     });
     expect(screen.getByText('أين أضعها؟')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'المحفظة' }));
+    // قرار المالك 24/12/2026: صندوقان فقط (حُذفت المحفظة) — سطر
+    //  الصندوق وحده عُدل في ملف الخامس (كسره حذف النوع لا غيره).
+    fireEvent.click(screen.getByRole('button', { name: 'الحساب' }));
     await act(async () => {
       await vi.advanceTimersByTimeAsync(1800);
     });
@@ -239,7 +241,7 @@ describe('رحلة اسأل — الأفعال (§4/§5/§6)', () => {
     expect(savedCount()).toBe(before + 1);
     const saved = lastState!.movements[lastState!.movements.length - 1]!;
     expect(saved.type).toBe('in');
-    expect(saved.fund).toBe('wallet');
+    expect(saved.fund).toBe('account'); // قرار المالك: صندوقان فقط
     expect(saved.party).toBeNull();
     expect(screen.getByText('سُجّل البيع')).toBeTruthy();
   });

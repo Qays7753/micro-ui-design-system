@@ -184,6 +184,14 @@ const ICONS = [
   { semantic: 'share', phosphor: 'share-network', weights: ['regular'], size: 24, flip: false },
   { semantic: 'filters', phosphor: 'sliders-horizontal', weights: ['regular'], size: 16, flip: false },
   { semantic: 'sort', phosphor: 'arrows-down-up', weights: ['regular'], size: 16, flip: false },
+  // القرار 89 (MICRO-EDIT-MOVEMENT-1.0 §3 — BeforeAfter): سهم «بعد
+  // الحفظ» بين الآن والقيمة الجديدة — تحوّلي لا تنقلي: يشير جهة النهاية
+  // («بعد الحفظ») كما في النموذج العربي (يساراً في RTL)، فلا انقلاب
+  // (flip:false): دلالته التحوّل نحو القيمة الآتية لا اتجاه تنقل.
+  // المرجع قال 18 وسلم أيقونات النظام (رموز المكتبة، وتتقدم على
+  // النموذج) يقفز من 16 إلى 20 — 16 الأقرب من الأسفل: زينة أدنى من
+  // رقم «بعد الحفظ» (18/600) كما أراد المرجع بصرياً.
+  { semantic: 'becomes', phosphor: 'arrow-left', weights: ['regular'], size: 16, flip: false },
   { semantic: 'safety', phosphor: 'shield-check', weights: ['regular'], size: 24, flip: false },
   // --- recent-search DELETED (2026-12-14, القسم 6): the recent searches'
   //     rows use `history` at 20 (market K1.3) — ClockCounterClockwise is
