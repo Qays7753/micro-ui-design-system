@@ -1,0 +1,332 @@
+/**
+ * journey.test.tsx — اختبارات طبقة رحلة اسأل (MICRO-ASK-CHAT-1.0 §4/§5/§6):
+ * - رحلة العرض الكاملة: «سجّل مصروف» بلا مبلغ ولا صندوق → «كم دفعت؟» في
+ *   وضع المبلغ (§4.2) → «من أين دفعتها؟» بأزرار AskReplies (§4.1) →
+ *   «راجعها قبل أن أحفظها:» + بطاقة AskDraftCard (§5) → «تأكيد».
+ * - ك3: لا اقتراحات ما دام سؤال أو بطاقة ينتظر. و§3.3: النص الإرشادي
+ *   «أو اكتب جوابك…» (ومنه بعد زر keyboard) ثم «أو اكتب ما تريد تغييره…».
+ * - ك7: لا شيء يُحفظ قبل «تأكيد». ك8: ضغطتان = عملية واحدة. ك9: لا زر
+ *   جواب باقٍ بعد الاختيار. ك10: الحركة لا تُسجَّل إلا بعد اكتمال خروج
+ *   المحادثة. ك11: «تراجع» يعكس العملية الواحدة (Toast والإيصال سواء).
+ * - ك12: saveError — المحادثة لا تُغلق والبيانات كما هي.
+ * - أسئلة الأشخاص فيها «بدون اسم» (أمر المالك) — رحلة البيع.
+ * - §5.3: التعديل بالكتابة («خليها 8») — البطاقة تنتقل لا تُنسخ، و«تعديل»
+ *   بأدواتها، و«تُركت» حين يغيّر المستخدم الموضوع ثم «افتحها».
+ */
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { useEffect, useState } from 'react';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import { SimProvider, useSim, useSimDispatch } from '../state/store';
+import { AskWatcher } from '../motion/askWatcher';
+import { AskJourneyToast, AskScreen, __resetAskSession } from './AskScreen';
+import { __resetAskJourney } from './journey';
+import type { SimState } from '../state/types';
+
+afterEach(cleanup);
+beforeEach(() => {
+  __resetAskSession();
+  __resetAskJourney();
+  window.localStorage.clear();
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+});
+afterEach(() => vi.useRealTimers());
+
+/** مسبار الحالة: آخر حالة مرّت في المخزن أمام الاختبارات. */
+let lastState: SimState | null = null;
+function StateProbe() {
+  const s = useSim();
+  useEffect(() => {
+    lastState = s;
+  });
+  return null;
+}
+
+/** تركيب الشاشة والمراقبين وToast الهبوط داخل المخزن مع دور المالك —
+ *  وخروج الشاشة عند onDismiss كما يفعل التطبيق (ui/openSheet null):
+ *  Toast الهبوط يبقى فوق الشاشات بعد نزول المحادثة (§6 خطوة 9). */
+let dismissScreen: () => void = () => {};
+let simDispatch: ((action: { type: 'toggles/set'; patch: { saveError?: boolean } }) => void) | null = null;
+function renderAskScreen() {
+  function Harness() {
+    const dispatch = useSimDispatch();
+    const [open, setOpen] = useState(true);
+    useEffect(() => {
+      dispatch({ type: 'role/change', role: 'owner' });
+      dismissScreen = () => setOpen(false);
+      simDispatch = dispatch as never;
+    }, []);
+    return (
+      <>
+        <AskWatcher />
+        <StateProbe />
+        {open ? <AskScreen onDismiss={dismissScreen} /> : null}
+        <AskJourneyToast />
+      </>
+    );
+  }
+  render(
+    <SimProvider>
+      <Harness />
+    </SimProvider>,
+  );
+}
+
+/** تقدمة الزمن حتى تسكن المؤقتات (تفكير الرحلة 1200 + هوامش). */
+async function settle() {
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(1500);
+  });
+}
+
+function typeAndSend(q: string) {
+  const field = screen.getByLabelText('اكتب سؤالك لمايكرو') as HTMLTextAreaElement;
+  fireEvent.change(field, { target: { value: q } });
+  const send = screen.getByRole('button', { name: 'أرسل' });
+  fireEvent.pointerDown(send, { pointerId: 1 });
+  fireEvent.pointerUp(send, { pointerId: 1 });
+}
+
+/** كتابة مبلغ في وضع المبلغ: فتح اللوحة بالضغط ثم المفاتيح ثم الإرسال. */
+function keypadAmount(digits: string[]) {
+  const input = screen.getByLabelText('اكتب المبلغ');
+  fireEvent.click(input); // §4.2: ضغط الحقل وحده يفتح اللوحة
+  for (const d of digits) {
+    fireEvent.click(screen.getByRole('button', { name: d }));
+  }
+  fireEvent.pointerDown(screen.getByRole('button', { name: 'أرسل' }), { pointerId: 1 });
+  fireEvent.pointerUp(screen.getByRole('button', { name: 'أرسل' }), { pointerId: 1 });
+}
+
+/** مسار الرحلة الكامل حتى البطاقة تنتظر (مصروف 7 دنانير من درج الكاش). */
+async function walkToCard() {
+  typeAndSend('سجّل مصروف');
+  await settle();
+  keypadAmount(['سبعة']);
+  await settle();
+  fireEvent.click(screen.getByRole('button', { name: 'درج الكاش' }));
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(1800); // نبضة الجواب 200 + التفكير 1200
+  });
+}
+
+const savedCount = () => lastState?.movements.filter((m) => m.saved).length ?? -1;
+
+describe('رحلة اسأل — الأفعال (§4/§5/§6)', () => {
+  test('رحلة العرض: مصروف بلا مبلغ ولا صندوق → السؤالان → البطاقة → التأكيد بعملية واحدة', async () => {
+    renderAskScreen();
+    const before = savedCount();
+    // §4.2: السؤال الأول «كم دفعت؟» والمربع في وضع المبلغ
+    typeAndSend('سجّل مصروف');
+    await settle();
+    expect(screen.getByText('كم دفعت؟')).toBeTruthy();
+    expect(screen.getByLabelText('اكتب المبلغ')).toBeTruthy();
+    // ك3: لا اقتراحات في الصفحة ما دام سؤال ينتظر
+    expect(document.querySelectorAll('.mds-ask-suggestion').length).toBe(0);
+    // ك7: لم يُحفظ شيء بعد
+    expect(savedCount()).toBe(before);
+    // §4.1: السؤال الثاني بأزرار الصناديق
+    keypadAmount(['سبعة']);
+    await settle();
+    expect(screen.getByText('من أين دفعتها؟')).toBeTruthy();
+    const replies = document.querySelector('[data-ds-check="ask-replies"]');
+    expect(replies).not.toBeNull();
+    expect(replies!.textContent).toContain('درج الكاش');
+    expect(replies!.textContent).toContain('الحساب');
+    // ك3 ما زال: بطاقة/سؤال ينتظر
+    expect(document.querySelectorAll('.mds-ask-suggestion').length).toBe(0);
+    fireEvent.click(screen.getByRole('button', { name: 'درج الكاش' }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1800);
+    });
+    // ك9: الأزرار زالت واختيار المستخدم صار رسالته
+    expect(document.querySelector('[data-ds-check="ask-replies"]')).toBeNull();
+    expect(screen.getByText('راجعها قبل أن أحفظها:')).toBeTruthy();
+    // §5: البطاقة مكوّن المكتبة نفسه — عنوان وقيمة وصفوف وثلاثة أزرار
+    const card = document.querySelector('[data-ds-check="ask-draft-card"]') as HTMLElement;
+    expect(card).not.toBeNull();
+    expect(card.textContent).toContain('تسجيل مصروف');
+    expect(card.textContent).toContain('7.000');
+    expect(card.textContent).toContain('البند');
+    expect(card.textContent).toContain('الصندوق');
+    expect(card.textContent).toContain('درج الكاش');
+    expect(screen.getByRole('button', { name: 'تأكيد' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'تعديل' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'إلغاء' })).toBeTruthy();
+    // §3.3: النص الإرشادي لبطاقة تنتظر
+    expect((screen.getByLabelText('اكتب سؤالك لمايكرو') as HTMLTextAreaElement).placeholder).toBe(
+      'أو اكتب ما تريد تغييره…',
+    );
+    // ك7: البطاقة تنتظر ولا شيء محفوظ
+    expect(savedCount()).toBe(before);
+    // ك8: ضغطتان سريعتان على «تأكيد» — عملية واحدة
+    const confirm = screen.getByRole('button', { name: 'تأكيد' });
+    fireEvent.click(confirm);
+    fireEvent.click(confirm);
+    // §6 خطوة 1-2: «يحفظ…» ثم الإيصال — ولا حركة قبل اكتمال الخروج (ك10)
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1000);
+    });
+    expect(savedCount()).toBe(before); // مسلّح فقط — الإيصال يثبت
+    expect(document.querySelector('.mds-ask-draft-card--receipt')).not.toBeNull();
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1400); // receipt-hold 420 + الخروج + Toast 300
+    });
+    expect(savedCount()).toBe(before + 1); // فعل واحد رغم الضغطتين (ك8)
+    const saved = lastState!.movements[lastState!.movements.length - 1]!;
+    expect(saved.amount).toBe(7000);
+    expect(saved.fund).toBe('cash');
+    expect(saved.type).toBe('out');
+    // §6 خطوة 9: Toast «سُجّل المصروف» وفيه «تراجع»
+    expect(screen.getByText('سُجّل المصروف')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'تراجع' }));
+    // ك11: العملية الواحدة عكست — الرصيد كما كان
+    expect(savedCount()).toBe(before);
+    expect(screen.getByText('تراجعت عن المصروف')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'تراجع' })).toBeNull();
+  });
+
+  test('§3.3: بعد زر keyboard النص الإرشادي «أو اكتب جوابك…» والكتابة جواب صحيح', async () => {
+    renderAskScreen();
+    typeAndSend('سجّل مصروف');
+    await settle();
+    // زر keyboard والمبلغ فارغ (DECISIONS 1): الميكروفون يبقى وبجانبه keyboard
+    fireEvent.click(screen.getByRole('button', { name: 'رجوع إلى الكتابة' }));
+    const field = screen.getByLabelText('اكتب سؤالك لمايكرو') as HTMLTextAreaElement;
+    expect(field.placeholder).toBe('أو اكتب جوابك…');
+    fireEvent.change(field, { target: { value: '7.5 دنانير' } });
+    fireEvent.pointerDown(screen.getByRole('button', { name: 'أرسل' }), { pointerId: 1 });
+    fireEvent.pointerUp(screen.getByRole('button', { name: 'أرسل' }), { pointerId: 1 });
+    await settle();
+    // الجواب المكتوب قيمة صحيحة: 7.500 د في سؤال الصندوق
+    expect(screen.getByText('من أين دفعتها؟')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'درج الكاش' }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1800);
+    });
+    const card = document.querySelector('[data-ds-check="ask-draft-card"]') as HTMLElement;
+    expect(card.textContent).toContain('7.500');
+  });
+
+  test('أسئلة الأشخاص فيها «بدون اسم» — رحلة البيع تكمل بلا عميل', async () => {
+    renderAskScreen();
+    const before = savedCount();
+    typeAndSend('سجّل بيع');
+    await settle();
+    expect(screen.getByText('كم قبضت؟')).toBeTruthy();
+    keypadAmount(['اثنان', 'خمسة']);
+    await settle();
+    // سؤال الأشخاص (أمر المالك): «ممن؟» وبين خياراته «بدون اسم»
+    expect(screen.getByText('ممن؟')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'بدون اسم' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'بدون اسم' }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1800);
+    });
+    expect(screen.getByText('أين أضعها؟')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'المحفظة' }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1800);
+    });
+    const card = document.querySelector('[data-ds-check="ask-draft-card"]') as HTMLElement;
+    expect(card.textContent).toContain('تسجيل بيع');
+    expect(card.textContent).not.toContain('العميل'); // «بدون اسم»: بلا صف عميل
+    fireEvent.click(screen.getByRole('button', { name: 'تأكيد' }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(2400);
+    });
+    expect(savedCount()).toBe(before + 1);
+    const saved = lastState!.movements[lastState!.movements.length - 1]!;
+    expect(saved.type).toBe('in');
+    expect(saved.fund).toBe('wallet');
+    expect(saved.party).toBeNull();
+    expect(screen.getByText('سُجّل البيع')).toBeTruthy();
+  });
+
+  test('ك12: saveError — «لم يكتمل الحفظ» والمحادثة لا تُغلق والبيانات كما هي', async () => {
+    renderAskScreen();
+    act(() => {
+      // المفتاح من لوحة المحاكاة (toggles/set saveError) — كما يقلبه المالك
+      simDispatch!({ type: 'toggles/set', patch: { saveError: true } });
+    });
+    await walkToCard();
+    const before = savedCount();
+    fireEvent.click(screen.getByRole('button', { name: 'تأكيد' }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1000);
+    });
+    // ك12: سطر المشكلة بلا اهتزاز، والبطاقة باقية والمحادثة مفتوحة
+    expect(screen.getByText('لم يكتمل الحفظ. لم يتغير شيء في أرقامك.')).toBeTruthy();
+    expect(document.querySelector('[data-ds-check="ask-draft-card"]')).not.toBeNull();
+    expect(savedCount()).toBe(before);
+    expect(screen.getByRole('button', { name: 'أعد المحاولة' })).toBeTruthy();
+  });
+
+  test('§5.3 التعديل بالكتابة: «خليها 8» — البطاقة تنتقل بقيمتها الجديدة ولا نسختين', async () => {
+    renderAskScreen();
+    await walkToCard();
+    const cardsBefore = document.querySelectorAll('[data-ds-check="ask-draft-card"]').length;
+    expect(cardsBefore).toBe(1);
+    typeAndSend('خليها 8');
+    await settle();
+    expect(screen.getByText('عدّلتها:')).toBeTruthy();
+    const cards = document.querySelectorAll('[data-ds-check="ask-draft-card"]');
+    expect(cards.length).toBe(1); // لا نسختان — انتقلت إلى آخر المحادثة
+    expect(cards[0]!.textContent).toContain('8.000');
+  });
+
+  test('§5.3 «تعديل» بأدواتها: المبلغ حقل والصندوق ورقته، و«تم» يعيد الانتظار', async () => {
+    renderAskScreen();
+    await walkToCard();
+    fireEvent.click(screen.getByRole('button', { name: 'تعديل' }));
+    // التعديل: المبلغ صار حقلاً (AmountField) والصف تفتح ورقة الصندوق
+    const card = document.querySelector('[data-ds-check="ask-draft-card"]') as HTMLElement;
+    expect(card.querySelector('input')).not.toBeNull();
+    const fundRow = [...card.querySelectorAll('.mds-ask-draft-row')].find((r) =>
+      r.textContent!.includes('الصندوق'),
+    ) as HTMLElement;
+    // صف الصندوق في التعديل هو نفسه زر (rowNodes يرسم الصف القابل للضغط زراً)
+    fireEvent.click(fundRow.tagName === 'BUTTON' ? fundRow : (fundRow.querySelector('button') as HTMLElement));
+    // ورقة الصندوق فوق البطاقة — النقر داخل الورقة نفسها لا صف البطاقة
+    const fundSheet = document.querySelector('[aria-label="الصندوق"]') as HTMLElement;
+    expect(fundSheet).not.toBeNull();
+    fireEvent.click(within(fundSheet).getByRole('button', { name: 'الحساب' }));
+    // «تم» يعيد البطاقة للانتظار بالصندوق الجديد
+    fireEvent.click(screen.getByRole('button', { name: 'تم' }));
+    const pending = document.querySelector('[data-ds-check="ask-draft-card"]') as HTMLElement;
+    expect(pending.textContent).toContain('الحساب');
+    expect(screen.getByRole('button', { name: 'تأكيد' })).toBeTruthy();
+  });
+
+  test('§5.3 «تُركت»: سؤال جديد يترك البطاقة إيصالاً ينتظر، و«افتحها» تعيده', async () => {
+    renderAskScreen();
+    await walkToCard();
+    const before = savedCount();
+    typeAndSend('كم في الصناديق الآن؟');
+    await settle();
+    // البطاقة صارت إيصال «لم يُحفظ. ينتظر تأكيدك» والسؤال ذهب للمحرك
+    expect(screen.getByText('لم يُحفظ. ينتظر تأكيدك')).toBeTruthy();
+    expect(screen.getByText('في الصناديق')).toBeTruthy();
+    expect(savedCount()).toBe(before); // الرحلة لا تحفظ شيئاً
+    fireEvent.click(screen.getByRole('button', { name: 'افتحها' }));
+    // «افتحها»: البطاقة تنتظر كما كانت بأزرارها
+    expect(screen.getByRole('button', { name: 'تأكيد' })).toBeTruthy();
+    const card = document.querySelector('[data-ds-check="ask-draft-card"]') as HTMLElement;
+    expect(card.textContent).toContain('7.000');
+  });
+
+  test('ك3/DECISIONS 2: النص العادي «اسأل أو اطلب…» حين لا شيء ينتظر، و«إلغاء» يترك إيصالاً بلا حفظ', async () => {
+    renderAskScreen();
+    expect((screen.getByLabelText('اكتب سؤالك لمايكرو') as HTMLTextAreaElement).placeholder).toBe(
+      'اسأل أو اطلب…',
+    );
+    const before = savedCount();
+    await walkToCard();
+    fireEvent.click(screen.getByRole('button', { name: 'إلغاء' }));
+    expect(screen.getByText('أُلغي. لم يُحفظ شيء')).toBeTruthy();
+    expect(savedCount()).toBe(before);
+    // بلا بطاقة تنتظر: النص الإرشادي عاد عادياً
+    expect((screen.getByLabelText('اكتب سؤالك لمايكرو') as HTMLTextAreaElement).placeholder).toBe(
+      'اسأل أو اطلب…',
+    );
+  });
+});

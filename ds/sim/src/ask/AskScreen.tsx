@@ -34,7 +34,7 @@
  *   و«أو اكتب ما تريد تغييره…» لبطاقة تنتظر. والاقتراحات تختفي ما دام
  *   سؤال أو بطاقة ينتظر (ك3) وأثناء التسجيل (DECISIONS 2 — داخل اللوحة).
  */
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode, type Ref } from 'react';
 import {
   AskAnswer,
   AskComputedResult,
@@ -54,7 +54,7 @@ import {
   Sheet,
   Toast,
 } from '@micro/ds';
-import type { AskDraftRow } from '@micro/ds';
+import type { AskDraftRow, SheetHandle } from '@micro/ds';
 import { useSim, useSimDispatch } from '../state/store';
 import { todayISO } from '../state/clock';
 import { PROJECTS, FUNDS, SIM_TODAY } from '../data';
@@ -154,6 +154,13 @@ export function useAskSession(): AskSession {
 export function __resetAskSession() {
   writeSession({ open: [], history: [], active: null });
   __resetAskJourney();
+}
+
+/** الجلسة الحالية من خارج المكوّنات — مؤقتات الرحلة تقرأ الأحدث دائماً
+ *  لا لقطة الرسم الذي وُلدت فيه (المتغير المحلي في المكوّن يظلله اسم
+ *  الجلسة في الوحدة). */
+function currentSession(): AskSession {
+  return session;
 }
 
 /** تعديل دورة واحدة في الجلسة (نسخ كاملة عبر writeSession) — يقرأ جلسة
@@ -350,11 +357,10 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
   const journeyHolds = journey.step !== 'idle';
 
   /* زر keyboard في وضع المبلغ (§4.2): الوضع ملك الشاشة — خروجه يبقى
-   *  حتى يتجاوز السؤال (ومنه يعود النص الإرشادي «أو اكتب جوابك…»). */
+   *  حتى يتجاوز السؤال (ومنه يعود النص الإرشادي «أو اكتب جوابك…»). لا
+   *  مؤثر إعادة: كل انتقال للخطوة يصفره في مكانه (startJourney وجواب
+   *  المبلغ) فلا setState داخل effect. */
   const [amountKeyboard, setAmountKeyboard] = useState(false);
-  useEffect(() => {
-    if (journey.step !== 'amount') setAmountKeyboard(false);
-  }, [journey.step]);
 
   /* §4.1: نبضة الجواب المختار — الشكل يعزف 200 ثم يصير الاختيار رسالة
    *  المستخدم (المكوّن علّق أزراره بنفسه حتى التبديل). */
@@ -373,6 +379,12 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
 
   /* §5.3 ورقة الصندوق في وضع التعديل (كل صف يفتح أداته). */
   const [fundSheetIndex, setFundSheetIndex] = useState<number | null>(null);
+
+  /* §6 (بلا الصف 5): خروج المحادثة في الهبوط يمرّ بمسار الورقة نفسه
+   *  (close() الحتمي — الخروج الحقيقي exit.lg: انزلاق الطبقة وتلاشي
+   *  الستار = «تنزل معتمة» 81و) لا بقفزة فوقه، فيصل onClosed بعد اكتمال
+   *  النزول فيهبط الفعل والرقم القديم ظاهر (ك10). */
+  const panelRef = useRef<SheetHandle | null>(null);
 
   const session = useAskSession();
   const turns = session.open;
@@ -456,11 +468,12 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
   };
 
   /** وصل عقدة الرحلة إلى دورتها (آخر دورة) بعد مهلة التفكير — لا عقدة
-   *  لو أُوقفت الإجابة أو غادر المستخدم الرحلة (المخزن الحي هو الحكم). */
+   *  لو أُوقفت الإجابة أو غادر المستخدم الرحلة (المخزن الحي هو الحكم).
+   *  المؤقت يقرأ جلسة الوحدة الحالية (currentSession) لا لقطة الرسم. */
   const scheduleJourneyNode = (build: () => AskJourneyNode) => {
     window.setTimeout(() => {
       if (!askJourneyLive().thinking) return;
-      const open = session.open;
+      const open = currentSession().open;
       const last = open[open.length - 1];
       if (!last || last.stopped) {
         journeyAbort();
@@ -532,6 +545,7 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
       const fils = parseAmountFils(answer);
       if (fils !== null) {
         appendUserTurn(answer);
+        setAmountKeyboard(false); // الخطوة تجاوزت المبلغ
         journeyAnswer({ amount: fils });
         afterStepAnswer();
       } else if (looksLikeNewQuestion(answer)) {
@@ -653,7 +667,7 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
       journeyAbort(); // الرحلة انتهت — الإيصال يحمل بياناته بنفسه.
       // §6 خطوة 2: ثبات الإيصال (receipt-hold) ثم الهبوط — المحادثة
       // تنزل معتمة بخروج الورقة نفسه (exit.lg — 81و: لا تلاشٍ متقاطع).
-      window.setTimeout(() => onDismiss(), JOURNEY_RECEIPT_HOLD_MS);
+      window.setTimeout(() => panelRef.current?.close?.(), JOURNEY_RECEIPT_HOLD_MS);
     }, JOURNEY_SAVE_MS);
   };
 
@@ -924,6 +938,7 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
   return (
     <>
       <AskPanel
+        ref={panelRef as unknown as Ref<HTMLDivElement>}
         label={contextLabel}
         caption={contextCaption}
         value={question}
