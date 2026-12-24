@@ -576,38 +576,40 @@ function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDe
           label="بانتظار قرارك"
           data-section-kind="needs-you"
         >
+          {/* فاصل قوائم التوصيل (الجزء 1 بند 2): الصفوف أبناء السطح
+              مباشرة بلا غلاف sim-rows — فجوة الغلاف الـ12 تفصل الصفوف
+              فيفقد الفاصل عقد «الخط الشعري بين كل صفين» (القرار 78ج)،
+              وفاصل المكتبة العام يرسمه بين الصفوف المتلاصقة كما في
+              «الحركات» بالمالية. */}
           <Surface>
-            <div className="sim-rows">
-              {needs.map((n) => {
-                const d = liveDriver(state.bookingDrivers, state.bookings.find((b) => b.id === n.bookingId)!.driverId);
-                return (
-                  <NeedsRow key={`${n.bookingId}-${n.card}`} row={n} driver={d} decision={decision} />
-                );
-              })}
-            </div>
+            {needs.map((n) => {
+              const d = liveDriver(state.bookingDrivers, state.bookings.find((b) => b.id === n.bookingId)!.driverId);
+              return (
+                <NeedsRow key={`${n.bookingId}-${n.card}`} row={n} driver={d} decision={decision} />
+              );
+            })}
           </Surface>
         </Section>
       ) : null}
 
       {past.length ? (
         <Section label="مضى يومها">
-          {/* L4/P1 (الفحص 6): الصفوف داخل سطح — لا صف يتيم خارج Surface. */}
+          {/* L4/P1 (الفحص 6): الصفوف داخل سطح — لا صف يتيم خارج Surface.
+              وفاصل المكتبة بين الصفوف المتلاصقة (بند 2 من الجزء 1). */}
           <Surface>
-            <div className="sim-rows">
-              {past.map((b) => (
-                <BookingRowView
-                  key={b.id}
-                  b={b}
-                  viewer="owner"
-                  drivers={state.bookingDrivers}
-                  attention={needsIds.has(b.id)}
-                  onPress={() => {
-                    dispatch({ type: 'delivery/openBooking', id: b.id });
-                    dispatch({ type: 'ui/navigate', screen: 'bookingDetail', kind: 'forward' });
-                  }}
-                />
-              ))}
-            </div>
+            {past.map((b) => (
+              <BookingRowView
+                key={b.id}
+                b={b}
+                viewer="owner"
+                drivers={state.bookingDrivers}
+                attention={needsIds.has(b.id)}
+                onPress={() => {
+                  dispatch({ type: 'delivery/openBooking', id: b.id });
+                  dispatch({ type: 'ui/navigate', screen: 'bookingDetail', kind: 'forward' });
+                }}
+              />
+            ))}
           </Surface>
         </Section>
       ) : null}
@@ -643,20 +645,18 @@ function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDe
       {finished.length ? (
         <Disclosure label="المنتهية" caption={String(finished.length)} selected={finishedOpen} onChange={setFinishedOpen}>
           {finishedOpen ? (
-            <div className="sim-rows">
-              {finished.map((b) => (
-                <BookingRowView
-                  key={b.id}
-                  b={b}
-                  viewer="owner"
-                  drivers={state.bookingDrivers}
-                  onPress={() => {
-                    dispatch({ type: 'delivery/openBooking', id: b.id });
-                    dispatch({ type: 'ui/navigate', screen: 'bookingDetail', kind: 'forward' });
-                  }}
-                />
-              ))}
-            </div>
+            finished.map((b) => (
+              <BookingRowView
+                key={b.id}
+                b={b}
+                viewer="owner"
+                drivers={state.bookingDrivers}
+                onPress={() => {
+                  dispatch({ type: 'delivery/openBooking', id: b.id });
+                  dispatch({ type: 'ui/navigate', screen: 'bookingDetail', kind: 'forward' });
+                }}
+              />
+            ))
           ) : null}
         </Disclosure>
       ) : null}
@@ -695,43 +695,44 @@ function NeedsRow({ row, driver, decision }: { row: ReturnType<typeof needsDecis
   // السائق) والسطر يحمل رقم الحجز و«قبل {الوقت}» — لا نجوم مكان السطر
   // فتتطابق الصفوف المتكررة للسائق نفسه.
   const isRatingRow = row.action === null && row.card === 'ص13';
+  /* فاصل قوائم التوصيل (الجزء 1 بند 2): الصف هو ObjectRow نفسه بلا غلاف
+   * sim-needs-row — الغلاف كان يحجب علامة data-ds-row عن تجاور الصفوف
+   * فيبطل فاصل المكتبة (78ج)، وزر الفعل المباشر انتقل إلى trailing
+   * العمود الأخير — عقد المكتبة نفسه لزر جانبي في صف (conf95 ب1:
+   * منطقة الصف زر داخلي شفاف والزر الجانبي شقيق له، لا زر داخل زر)،
+   * كما في زر «دفعت» في مواعيد الدفع. */
+  const trailing = isRatingRow
+    ? <StatusBadge tone="info" label="قيّم التوصيل" />
+    : direct
+      ? <Button variant="secondary" size="sm" onPress={direct.run}>{direct.label}</Button>
+      : row.action === 'show'
+        ? (
+          <Button
+            variant="secondary"
+            size="sm"
+            onPress={() => {
+              dispatch({ type: 'delivery/openBooking', id: b.id });
+              dispatch({ type: 'ui/navigate', screen: 'bookingDetail', kind: 'forward' });
+            }}
+          >
+            اعرض
+          </Button>
+        )
+        : undefined;
   return (
-    <div className="sim-needs-row">
-      {/* C5/القرار 33 (الفحص 10): صورة الشخص في صفوف القرار هي الاستثناء
-          الموثق — وبلا صورة لا علامة أصلا (لا حرفا): العلامة الحرفية
-          احتُسبت مخالفة في الجولة الختامية. */}
-      {/* R4-11: النجوم الفارغة كانت تُقرأ «تقييمه 0 من 5» — صارت دعوة
-          صريحة بنغمة معلومات، والصف نفسه يفتح ورقة التقييم. */}
-      <ObjectRow
-        leading={driver && driverPhoto(driver) ? <EntityMark src={driverPhoto(driver)} value={name} /> : undefined}
-        label={row.sentence}
-        caption={row.under ?? undefined}
-        trailing={isRatingRow ? <StatusBadge tone="info" label="قيّم التوصيل" /> : undefined}
-        onPress={() => {
-          if (isRatingRow) {
-            dispatch({ type: 'ui/openSheet', id: `rate:${b.id}` });
-            return;
-          }
-          dispatch({ type: 'delivery/openBooking', id: b.id });
-          dispatch({ type: 'ui/navigate', screen: 'bookingDetail', kind: 'forward' });
-        }}
-      />
-      {direct ? (
-        <Button variant="secondary" size="sm" onPress={direct.run}>
-          {direct.label}
-        </Button>
-      ) : row.action === 'show' ? (
-        <Button
-          variant="secondary"
-          size="sm"
-          onPress={() => {
-            dispatch({ type: 'delivery/openBooking', id: b.id });
-            dispatch({ type: 'ui/navigate', screen: 'bookingDetail', kind: 'forward' });
-          }}
-        >
-          اعرض
-        </Button>
-      ) : null}
-    </div>
+    <ObjectRow
+      leading={driver && driverPhoto(driver) ? <EntityMark src={driverPhoto(driver)} value={name} /> : undefined}
+      label={row.sentence}
+      caption={row.under ?? undefined}
+      trailing={trailing}
+      onPress={() => {
+        if (isRatingRow) {
+          dispatch({ type: 'ui/openSheet', id: `rate:${b.id}` });
+          return;
+        }
+        dispatch({ type: 'delivery/openBooking', id: b.id });
+        dispatch({ type: 'ui/navigate', screen: 'bookingDetail', kind: 'forward' });
+      }}
+    />
   );
 }
