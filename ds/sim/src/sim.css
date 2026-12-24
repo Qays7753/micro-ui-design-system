@@ -780,12 +780,6 @@ body {
   max-width: 100%;
 }
 
-/* القرار 79أ: صف المحفظة تحت شبكة «فلوسك» — المسافة عن الشبكة
-   layout.surface-to-surface 12 (المرجع §1: جدول «صف المحفظة»). */
-.sim-funds-wallet {
-  margin-block-start: var(--mds-layout-surface-to-surface);
-}
-
 /* القرار 75 (ج.2): عنصرا «اليوم» و«غداً» داخل السطح — الرباعية
    type.label (الصنف المشترك من المكتبة) بلون text-secondary، و«اليوم»
    بالتراكوتا (القرار 21)؛ حشوته من رموز المسافات وحشوة الصف، والعنصر
@@ -867,14 +861,6 @@ body {
   line-height: var(--mds-type-label-strong-line);
   font-weight: var(--mds-type-label-strong-weight);
   color: var(--mds-color-text-primary);
-}
-
-/* §2.1: «رأس اليوم بلا د» — المجموعان رقمان مجردان بلا وحدة، فتُخفى
-   وحدة Money داخل رأس اليوم وحده (بقية المبالغ في الشاشة بوحدتها).
-   اللون والعزل والقارئ كلها من المكوّن — القاعدة هنا عرضية محضة
-   محصورة بهذا الرأس (بند DIAGNOSIS للوكيل الأول بخيار مكتبة أصلح). */
-.sim-mov-head .mds-money-unit {
-  display: none;
 }
 
 /* A form's markers sit between its real fields. */
@@ -2682,46 +2668,10 @@ button.sim-later--tap {
   white-space: nowrap;
 }
 
-/* ف4/ف15: المسودة — الصندوق الوحيد في المحادثة: surface-well بلا
-   إطار وradius.lg وحشوة space.16، صفوف مفتاح/قيمة (caption وbody)،
-   «—» بجانب اسمها، وأزرار sm (لا زر بعرض الشاشة). */
-.sim-ask-draft {
-  display: flex;
-  flex-direction: column;
-  gap: var(--mds-space-8);
-  padding: var(--mds-space-16);
-  border-radius: var(--mds-radius-lg);
-  background-color: var(--mds-color-surface-well);
-}
-
-.sim-ask-draft-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--mds-space-8);
-  min-width: 0;
-}
-
-.sim-ask-draft-key {
-  flex: none;
-  font-family: var(--mds-type-caption-font);
-  font-size: var(--mds-type-caption-size);
-  line-height: var(--mds-type-caption-line);
-  color: var(--mds-color-text-secondary);
-}
-
-.sim-ask-draft-val {
-  min-width: 0;
-  font-family: var(--mds-type-body-font);
-  font-size: var(--mds-type-body-size);
-  line-height: var(--mds-type-body-line);
-  color: var(--mds-color-text-primary);
-}
-
-.sim-ask-draft-actions {
-  display: flex;
-  gap: var(--mds-space-8);
-}
+/* ف4/ف15 (المسودة القديمة sim-ask-draft): حُذفت كاملة (ك15) — بطاقة
+   التأكيد الآن مكوّن المكتبة نفسه AskDraftCard (رحلة اسأل §5) ولا
+   نسخة يدوية في المحاكاة ولا قاعدة sim تغيّر شكل مكوّن (أولوية
+   المالك). */
 
 .sim-barsearch-hit {
   font-weight: 600;

@@ -12,6 +12,8 @@ import { SimProvider, useSim } from '../state/store';
 import { todayNeedsYouList, financeNeedsYou, moneyText, marketCount } from './parts';
 import { objectTitle } from './Sheets';
 import { filsToMoneyString } from '../format';
+import { initialState } from '../state/initial';
+import { DATA_VERSION } from '../state/storage';
 
 afterEach(cleanup);
 // جلسة نظيفة لكل اختبار: الحالة المحفوظة على الجهاز (المشروع وإخفاء
@@ -55,6 +57,33 @@ async function enterOwner() {
   await press(screen.getByText('ورشة الياسمين للخياطة'));
 }
 
+/** زرع تحويل اختباري كبير (300 د) من درج الكاش إلى الحساب يجعل رصيد
+ *  الكاش −28.750 د (تحت الصفر) دون مسّ الإجمالي 595.500 د — قرار المالك
+ *  24/12/2026: حُذفت المحفظة (كانت الصندوق السالب في البذرة) واختبارات
+ *  «تحت الصفر» لا تُضعف فتُعطى بيانات اختبار بصندوق سالب. النمط القائم:
+ *  كتابة الحالة في localStorage قبل render. */
+function plantNegativeCash() {
+  const base = initialState();
+  const transfer = {
+    ...base.movements[0]!,
+    id: 'اختبار-تحويل-سالب',
+    op: 'transfer' as const,
+    date: '2026-11-28',
+    time: '08:00',
+    type: 'transfer' as const,
+    from: 'cash' as const,
+    to: 'account' as const,
+    amount: 300_000,
+    party: null,
+    note: 'اختبار: صندوق سالب',
+    saved: true,
+  };
+  window.localStorage.setItem(
+    `micro-sim:v${DATA_VERSION}`,
+    JSON.stringify({ version: DATA_VERSION, state: { movements: [...base.movements, transfer] } }),
+  );
+}
+
 describe('SA7أ — the owner screens (§5.1)', () => {
   test('the §5.1 map covers every screen key with its pattern (بند 1: التقويم طريقة عرض داخل الطلبات لا شاشة)', async () => {
     const { SCREEN_SPECS, laterParts } = await import('./map');
@@ -82,6 +111,9 @@ describe('SA7أ — the owner screens (§5.1)', () => {
   });
 
   test('مشروعي الآن (MAIN-SCREENS-1.1 — النصف العلوي الموحد + و-1): بطل مبيعات اليوم وشبكة الأربع و«بيع» مميزة، ورصيدك بالمقياس، و«يحتاجك» حتى 3 بترتيبه، وبلا بلاطات (ق2)، والمتأخرة قبل اليوم والغد (ق3)', async () => {
+    // الزرع قبل render (قرار المالك: بيانات اختبار بصندوق سالب لبطاقة
+    //  الموقف — المحفظة حُذفت وكانت هي السالب في البذرة).
+    plantNegativeCash();
     await enterOwner();
     // MAIN-SCREENS 1.2/1.3: لا PageHeader — h1 مخفي باسم الشاشة، والشريط
     // الرئيسي مربع الحساب (الاسم والدور) ثم الجرس و«اسأل».
@@ -102,21 +134,21 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByText('تحويل')).toBeTruthy();
     expect(screen.queryByText('بيع أو طلب')).toBeNull(); // تسمية الصف القديمة رحلت
     expect(screen.queryByText('إيداع وسحب')).toBeNull(); // زرا «إيداع» و«سحب» مكانه (81ب)
-    // القرار 75 (ج.1): «رصيدك» خليتا P3 — «في الصناديق» (الإجمالي مع
-    //  سطر «3 صناديق») و«لك وعليك» (مستحقاتك مع سطر «متأخر واحد») —
-    //  المقياس يفصل الكسور، وبلا صفوف مستحقات (حُذفت — ما يحتاج قراراً
-    //  منها في «يحتاجك»)، وبلا أسماء صناديق بعد اليوم.
+    // قرار المالك 24/12/2026: صندوقان فقط (حُذفت المحفظة — كانت السالب)
+    // «رصيدك» خليتا P3 — «في الصناديق» (الإجمالي مع سطر «صندوقان»)
+    //  و«لك وعليك» (مستحقاتك مع سطر «متأخر واحد») — المقياس يفصل الكسور،
+    //  وبلا صفوف مستحقات (حُذفت — ما يحتاج قراراً منها في «يحتاجك»).
     expect(screen.getAllByText(/^595$/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/\.500$/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('في الصناديق')).toBeTruthy();
     expect(screen.getByText('لك وعليك')).toBeTruthy();
-    expect(screen.getByText('3 صناديق')).toBeTruthy();
+    expect(screen.getByText('صندوقان')).toBeTruthy();
     expect(screen.getByText('متأخر واحد')).toBeTruthy();
     expect(screen.queryByText('المستحقات لك')).toBeNull();
     expect(screen.queryByText('الالتزامات عليك')).toBeNull();
     expect(screen.queryByText('إجمالي الصناديق')).toBeNull();
-    // بطاقة الموقف (و-1) صارت مرئية في البذرة نفسها — المحفظة −3 د
-    //  (75ج: فُصلت عن الحساب) فصندوق معروف بالسالب (مانج: w.negative_box).
+    // بطاقة الموقف (و-1): الكاش سالب ببيانات الاختبار المزروعة
+    //  (مانج: w.negative_box — قرار المالك: اختبارات تحت الصفر بصندوق سالب).
     expect(screen.getByText('أصبح رصيدك بالسالب، قد تكون هناك عملية غير مسجّلة')).toBeTruthy();
     expect(screen.getByText('ابدأ المطابقة')).toBeTruthy();
     // ق2: البلاطات محذوفة من هذه الشاشة — لا آثار لها.
@@ -177,11 +209,11 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     await press(screen.getAllByText('المالية')[0]!);
     await settleTransition();
     // ملاحظات المالك 0.3.14 — المالية بلا زر عملية؛ الأزرار السريعة هي المدخل.
-    // MAIN-SCREENS 2.3 (P-30): التسمية «رصيدك» والسطر الثالث «في 3 صناديق»،
-    // وشبكة العمليات الأربع و«بيع» مميزة (3.3/3.5) بترتيبها الثابت.
+    // MAIN-SCREENS 2.3 (P-30): التسمية «رصيدك» والسطر الثالث «في صندوقين»
+    //  (قرار المالك: صندوقان فقط)، وشبكة العمليات الأربع و«بيع» مميزة.
     expect(screen.getByText('بيع')).toBeTruthy();
     expect(screen.getByText('رصيدك')).toBeTruthy();
-    expect(screen.getByText(/في 3 صناديق/)).toBeTruthy();
+    expect(screen.getByText(/في صندوقين/)).toBeTruthy();
     expect(screen.getByText(/أعلى من أمس/)).toBeTruthy();
     // القرار 85 §2.1: صف المسودة صار MovementRow — دائرة اتجاهه ولونه
     // وشارة «لم يُحفظ» (كان ObjectRow بتسمية «مسودة · …» ملحومة).
@@ -216,12 +248,9 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(forYouTile.querySelector('.mds-tile-line')).toBeTruthy();
     expect(forYouTile.querySelector('button')).toBeNull(); // لا رابط داخل المربع
     expect(againstTile.querySelector('.mds-tile-line')).toBeTruthy();
-    // المحفظة صف واحد تحت الشبكة (Surface list — ObjectRow بأيقونة Wallet
-    // 20)، لا بلطة: رصيدها السالب −3.000 د بإشارة U+2212 وباللون نفسه.
-    const walletRow = document.querySelector('.sim-funds-wallet .mds-object-row')!;
-    expect(walletRow).toBeTruthy();
-    expect(walletRow.querySelector('.mds-object-row-icon svg')).toBeTruthy();
-    expect(walletRow.textContent).toContain('\u2212' + '3.000');
+    // قرار المالك 24/12/2026: لا صف محفظة تحت الشبكة — الشبكة 2×2 وحدها
+    //  (الكاش والحساب فوق، «لك» و«عليك» تحت) بلا صف رابع تحتها.
+    expect(document.querySelector('.sim-funds-wallet')).toBeNull();
     expect(document.querySelectorAll('.mds-tile-grid .mds-tile').length).toBe(4);
     // ف13: لا عنوان متكرر — قسم «لك وعليك» المستقل حُذف، والقائمتان
     // «مين عليه لك» و«لمين عليك» تفتحان من مربعيهما.

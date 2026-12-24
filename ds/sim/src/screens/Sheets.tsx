@@ -583,7 +583,7 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
     const balance = fundBalance(state.movements, fund.id);
     const belowZero = balance < 0 && !state.amountsHidden;
     /* §2.1: شارة «صارت تحت الصفر» على حركة العبور في ورقة الصندوق
-       أيضاً — المحدّد المشترك نفسه (ح9 المحفظة)، وتختفي مع الإخفاء. */
+       أيضاً — المحدّد المشترك نفسه (ح9 — كانت المحفظة قبل حذفها بقرار المالك 24/12/2026)، وتختفي مع الإخفاء. */
     const crossed = crossedZeroIds(state.movements);
     return (
       <ObjectSheet

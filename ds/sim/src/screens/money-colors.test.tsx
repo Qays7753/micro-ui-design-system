@@ -3,14 +3,19 @@
  * «الحركات» أولاً: رأس اليوم «دخل» و«خرج» مجموعين منفصلين بلا صافٍ
  * (ف13: صفوف اليوم المحفوظة وحدها — لا تحويل ولا مسودة)، والمسودة صفّ
  * بين صفوف يومها بشارة «لم يُحفظ» (§2.1)، وشارة «صارت تحت الصفر» على
- * الحركة التي عبرت الصفر وحدها (§2.1 — ح9 أنزلت المحفظة 20.000 إلى
- * −3.000)، ومع الإخفاء يختفي المجموعان والشارة (§6/ف17).
+ * الحركة التي عبرت الصفر وحدها (§2.1)، ومع الإخفاء يختفي المجموعان
+ * والشارة (§6/ف17). قرار المالك 24/12/2026 (حذف المحفظة): بذرة
+ * المحاكاة لم يبق فيها صندوق يعبر الصفر، واختبارات «تحت الصفر» لا
+ * تُحذف ولا تضعف — فكل اختبار يحتاجها يزرع حركة اختبار على درج
+ * الكاش تنزله تحت الصفر (plantBelowZero) بصندوق سالب حقيقي.
  * كل شيء عبر الواجهة الحقيقية (render + press) — النمط القائم.
  */
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { App } from '../App';
 import { SimProvider } from '../state/store';
+import { initialState } from '../state/initial';
+import { DATA_VERSION } from '../state/storage';
 
 afterEach(cleanup);
 
@@ -35,6 +40,33 @@ async function settleTransition() {
   });
 }
 
+/** زرع حركة اختبار تنزل درج الكاش تحت الصفر (قرار المالك: بيانات
+ *  اختبار فيها صندوق سالب لاختبارات «تحت الصفر» — البذرة بعد حذف
+ *  المحفظة بلا صندوق سالب). حركة خارج 350.000 د يوم 28/11 (بعد آخر
+ *  حركة الكاش) تجعل رصيدَه النهائي −78.750 د، والشارة على صفها وحده.
+ *  تُكتب في localStorage قبل render — النمط القائم في أسفل الملف. */
+function plantBelowZero(date = '2026-11-28') {
+  const base = initialState();
+  const crossing = {
+    ...base.movements[0]!,
+    id: 'اختبار-عبور',
+    op: 'expense' as const,
+    category: 'other' as const,
+    date,
+    time: '23:59',
+    type: 'out' as const,
+    fund: 'cash' as const,
+    amount: 350_000,
+    party: null,
+    note: 'اختبار: عبور الصفر',
+    saved: true,
+  };
+  window.localStorage.setItem(
+    `micro-sim:v${DATA_VERSION}`,
+    JSON.stringify({ version: DATA_VERSION, state: { movements: [...base.movements, crossing] } }),
+  );
+}
+
 /** الدخول مالكاً ثم «المالية» ← «الكل» (شاشة الحركات). */
 async function enterMovements() {
   render(
@@ -52,7 +84,8 @@ async function enterMovements() {
 }
 
 describe('القرار 85 — الحركات (§2.1)', () => {
-  test('رأس اليوم «دخل» و«خرج» مجموعين منفصلين بلا صافٍ (ف13): محفوظات اليوم وحدها — لا مسودة ولا تحويل — والمسودة صفّها بشارة «لم يُحفظ»، و«صارت تحت الصفر» على ح9 وحدها', async () => {
+  test('رأس اليوم «دخل» و«خرج» مجموعين منفصلين بلا صافٍ (ف13): محفوظات اليوم وحدها — لا مسودة ولا تحويل — والمسودة صفّها بشارة «لم يُحفظ»، و«صارت تحت الصفر» على حركة العبور وحدها', async () => {
+    plantBelowZero();
     const body = await enterMovements();
     expect(body).toBeTruthy();
 
@@ -87,21 +120,30 @@ describe('القرار 85 — الحركات (§2.1)', () => {
     expect(draftRow.textContent).toContain('لم يُحفظ');
     expect(draftRow.className).toContain('mds-movement-row--out');
 
-    // «صارت تحت الصفر» على ح9 وحدها (§2.1): المحفظة عبرت الصفر بها
-    // (20.000 ← −3.000) — شارة مشكلة واحدة في يومها على صفها وحده.
-    const day22 = head22.closest('.sim-mov-group')!;
-    const crossed = [...day22.querySelectorAll('.mds-status-badge')].filter(
+    // «صارت تحت الصفر» على حركة العبور وحدها (§2.1): بيانات الاختبار
+    // المزروعة أنزلت درج الكاش 271.250 ← −78.750 (قرار المالك: حُذفت
+    // المحفظة فلا صندوق سالب في البذرة — والحركة المزروعة تبقي الاختبار
+    // قوياً) — شارة مشكلة واحدة في يومها على صفها وحده.
+    const day28 = heads.find((h) => h.textContent?.includes('28/11/2026'))!;
+    expect(day28).toBeTruthy();
+    const day28Group = day28.closest('.sim-mov-group')!;
+    const crossed = [...day28Group.querySelectorAll('.mds-status-badge')].filter(
       (b) => b.textContent === 'صارت تحت الصفر',
     );
     expect(crossed.length).toBe(1);
-    const row9 = crossed[0]!.closest('.mds-movement-row')!;
-    expect(row9.textContent).toContain('توصيل قماش للمتعاونة');
+    const rowCrossed = crossed[0]!.closest('.mds-movement-row')!;
+    expect(rowCrossed.textContent).toContain('اختبار: عبور الصفر');
     // الصف نفسه بترولي كغيره (§2.1: المصروف الذي أنزل الصندوق تحت الصفر
     // بترولي كغيره — المشكلة في الشارة لا في اللون)
-    expect(row9.className).toContain('mds-movement-row--out');
+    expect(rowCrossed.className).toContain('mds-movement-row--out');
+    // وحده في الجسم كله: يوم 22 (ح9 التوصيل على الحساب) لا شارة فيه —
+    // الحساب لا يعبر الصفر (قرار المالك: ح8/ح9 صارتا فيه).
+    const day22 = head22.closest('.sim-mov-group')!;
+    expect([...day22.querySelectorAll('.mds-status-badge')].every((b) => b.textContent !== 'صارت تحت الصفر')).toBe(true);
   });
 
   test('§6/ف17: مع إخفاء المبالغ يختفي مجموعا رأس اليوم كلياً ويبقى التاريخ، وتختفي شارة «صارت تحت الصفر»', async () => {
+    plantBelowZero();
     render(
       <SimProvider>
         <App />
@@ -142,13 +184,35 @@ describe('القرار 85 — الحركات (§2.1)', () => {
       expect(h.textContent).not.toContain('خرج');
       expect(h.querySelector('.sim-mov-head__date')).toBeTruthy();
     }
-    // والشارة تختفي (لا يُعرف صندوق تحت الصفر — ف17)
+    // والشارة التي كانت على حركة العبور تختفي (لا يُعرف صندوق تحت
+    // الصفر — ف17). قبل فحص اختفائها نثبت وجودها في الحالة نفسها:
+    // الشارة أصلًا ظاهرة قبل الإخفاء (الزرع أنزل الكاش −78.750).
     expect([...body!.querySelectorAll('.mds-status-badge')].every((b) => b.textContent !== 'صارت تحت الصفر')).toBe(true);
+    // والدليل العكسي: نفس الحالة بلا إخفاء تحمل الشارة (الرسم المضاد —
+    // يثبت أن الاختبار فحص اختفاءها لا غيابها من الأصل)
+    window.localStorage.clear();
+    window.history.replaceState({}, '');
+    cleanup();
+    plantBelowZero();
+    render(
+      <SimProvider>
+        <App />
+      </SimProvider>,
+    );
+    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    const tab2 = screen.getAllByRole('tab').find((b) => b.textContent === 'المالية')!;
+    await press(tab2);
+    await settleTransition();
+    await press(screen.getAllByText('الكل')[0]!);
+    await settleTransition();
+    const body2 = document.querySelector('[data-sim-screen-body="movements"]');
+    expect([...body2!.querySelectorAll('.mds-status-badge')].some((b) => b.textContent === 'صارت تحت الصفر')).toBe(true);
   });
 });
 
 describe('القرار 85 — المالية (§2.2/§2.3)', () => {
-  test('بلاطتا «لك» و«عليك» بلون معناهما، وصفوف الديون بدائرتها، والمحفظة تحت الصفر حمراء بشارتها، والمسودة بشارة «لم يُحفظ»', async () => {
+  test('بلاطتا «لك» و«عليك» بلون معناهما، وصفوف الديون بدائرتها، وبلاطة الصندوق تحت الصفر بإشارتها الحقيقية (قرار المالك: لا صف محفظة)، والمسودة بشارة «لم يُحفظ»', async () => {
+    plantBelowZero();
     render(
       <SimProvider>
         <App />
@@ -179,17 +243,18 @@ describe('القرار 85 — المالية (§2.2/§2.3)', () => {
     expect(againstRow?.className).toContain('mds-balance-row--out');
     expect(againstRow?.querySelector('.mds-money--out')).toBeTruthy();
 
-    // §2.2: المحفظة تحت الصفر — «−3.000» حمراء بشارة «تحت الصفر»
-    const walletRow = [...body!.querySelectorAll('.sim-funds-wallet .mds-object-row')].find((r) =>
-      r.textContent?.includes('المحفظة'),
-    );
-    expect(walletRow).toBeTruthy();
-    expect(walletRow!.querySelector('.mds-money--below')).toBeTruthy();
-    expect(walletRow!.textContent).toContain('−3.000');
-    const walletBadge = [...walletRow!.querySelectorAll('.mds-status-badge')].find(
-      (b) => b.textContent === 'تحت الصفر',
-    );
-    expect(walletBadge).toBeTruthy();
+    // قرار المالك 24/12/2026: صندوقان فقط — لا صف محفظة تحت الشبكة،
+    // وبلاطتا الصندوقين الكاش والحساب (لا ثالثة لهما).
+    expect(body!.querySelector('.sim-funds-wallet')).toBeNull();
+    expect([...body!.querySelectorAll('.mds-tile')].filter((t) => t.textContent?.startsWith('المحفظة'))).toHaveLength(0);
+    const cashTile = [...body!.querySelectorAll('.mds-tile')].find((t) => t.textContent?.startsWith('درج الكاش'));
+    const accountTile = [...body!.querySelectorAll('.mds-tile')].find((t) => t.textContent?.startsWith('الحساب'));
+    expect(cashTile).toBeTruthy();
+    expect(accountTile).toBeTruthy();
+    // §2.2: الصندوق تحت الصفر — بلاطة الكاش (بيانات الاختبار أنزلته
+    // −78.750) رصيده بإشارته الحقيقية «−» بلون المشكلة من Money نفسها.
+    expect(cashTile!.querySelector('.mds-money--below')).toBeTruthy();
+    expect(cashTile!.textContent).toContain('−78.750');
 
     // §2.1: مسودة «يحتاجك» MovementRow — دائرة اتجاهها وشارة «لم يُحفظ»
     const draftRow = [...body!.querySelectorAll('.mds-movement-row')].find((r) =>
@@ -200,7 +265,8 @@ describe('القرار 85 — المالية (§2.2/§2.3)', () => {
     expect(draftRow!.textContent).toContain('لم يُحفظ');
   });
 
-  test('§6/ف17: مع الإخفاء تختفي شارة «تحت الصفر» عن المحفظة ويبقى مبلغها «•••• د» بلا إشارة', async () => {
+  test('§6/ف17: مع الإخفاء يخفى رصيد الصندوق تحت الصفر «•••• د» بلا إشارة ولا يُعرف سالبه (قرار المالك: لا محفظة)', async () => {
+    plantBelowZero();
     render(
       <SimProvider>
         <App />
@@ -227,14 +293,15 @@ describe('القرار 85 — المالية (§2.2/§2.3)', () => {
     await press(tab);
     await settleTransition();
     const body = document.querySelector('[data-sim-screen-body="finance"]');
-    const walletRow = [...body!.querySelectorAll('.sim-funds-wallet .mds-object-row')].find((r) =>
-      r.textContent?.includes('المحفظة'),
-    );
-    expect(walletRow).toBeTruthy();
-    // §6: كل مبلغ «•••• د» بلا إشارة — ولا شارة «تحت الصفر» (ف17)
-    expect(walletRow!.textContent).toContain('••••');
-    expect(walletRow!.textContent).not.toContain('−');
-    expect([...walletRow!.querySelectorAll('.mds-status-badge')].every((b) => b.textContent !== 'تحت الصفر')).toBe(true);
+    // قرار المالك: لا صف محفظة — البلاطتان وحدهما (الكاش والحساب).
+    expect(body!.querySelector('.sim-funds-wallet')).toBeNull();
+    const cashTile = [...body!.querySelectorAll('.mds-tile')].find((t) => t.textContent?.startsWith('درج الكاش'));
+    expect(cashTile).toBeTruthy();
+    // §6: كل مبلغ «•••• د» بلا إشارة — ولا يُعرف صندوق تحت الصفر (ف17):
+    // رصيد الكاش (−78.750 في بيانات الاختبار) مخفي بلا «−» ولا شارة.
+    expect(cashTile!.textContent).toContain('••••');
+    expect(cashTile!.textContent).not.toContain('−');
+    expect([...body!.querySelectorAll('.mds-status-badge')].every((b) => b.textContent !== 'تحت الصفر')).toBe(true);
   });
 });
 
@@ -312,7 +379,10 @@ describe('القرار 85 — الأوراق (ورقة الحركة والدين
     expect([...sheet.querySelectorAll('.mds-object-row')].find((r) => r.textContent?.startsWith('مصروف أو شراء · داخل'))?.querySelector('.mds-money--in') ?? [...sheet.querySelectorAll('.mds-object-row')].find((r) => (r.textContent ?? '').includes('داخل'))?.querySelector('.mds-money--in')).toBeTruthy();
   });
 
-  test('ورقة الصندوق (§2.1/§2.2) وف10: حركاتها صفوف بألوانها وشارة العبور، وإيداع بعده يعيد المحفظة فوق الصفر فتزول الشارة والحمرة', async () => {
+  test('ورقة الصندوق (§2.1/§2.2) وف10: حركاتها صفوف بألوانها وشارة العبور، وإيداع بعده يعيد درج الكاش فوق الصفر فتزول الشارة والحمرة (قرار المالك: لا محفظة — الصندوق السالب من بيانات الاختبار)', async () => {
+    // الزرع بتاريخ 25/11 (قبل إيداع اليوم) حتى يأتي الإيداع بعده زمنياً
+    // فيرفع الرصيد النهائي فوق الصفر وتزول الشارة (ف10 كما صمم).
+    plantBelowZero('2026-11-25');
     render(
       <SimProvider>
         <App />
@@ -322,24 +392,23 @@ describe('القرار 85 — الأوراق (ورقة الحركة والدين
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'المالية')!;
     await press(tab);
     await settleTransition();
-    // المحفظة تحت الصفر: رأس الورقة «−3.000» حمراء وشارة «تحت الصفر»
-    const walletRow = [...document.querySelectorAll('.sim-funds-wallet .mds-object-row')].find((r) =>
-      r.textContent?.includes('المحفظة'),
-    )!;
-    await press(walletRow);
-    let sheet = [...document.querySelectorAll('.mds-object-sheet')].at(-1)!;
+    // درج الكاش تحت الصفر ببيانات الاختبار: رأس الورقة «−78.750» حمراء
+    // وشارة «تحت الصفر» (الورقة من بلاطة درج الكاش — لا صف محفظة بعد اليوم)
+    const cashTile = [...document.querySelectorAll('.mds-tile')].find((t) => t.textContent?.startsWith('درج الكاش'))!;
+    await press(cashTile);
+    const sheet = [...document.querySelectorAll('.mds-object-sheet')].at(-1)!;
     expect(sheet.querySelector('.mds-object-header-meta .mds-money--below')).toBeTruthy();
     expect([...sheet.querySelectorAll('.mds-status-badge')].some((b) => b.textContent === 'تحت الصفر')).toBeTruthy();
-    // §2.1: حركات الصندوق صفوف MovementRow — وح9 (العبور) بشارتها وحدها
+    // §2.1: حركات الصندوق صفوف MovementRow — وحركة العبور بشارتها وحدها
     const movRows = [...sheet.querySelectorAll('.mds-movement-row')];
     expect(movRows.length).toBeGreaterThanOrEqual(2);
     const crossed = movRows.filter((r) =>
       [...r.querySelectorAll('.mds-status-badge')].some((b) => b.textContent === 'صارت تحت الصفر'),
     );
     expect(crossed.length).toBe(1);
-    expect(crossed[0]!.textContent).toContain('توصيل قماش للمتعاونة');
+    expect(crossed[0]!.textContent).toContain('اختبار: عبور الصفر');
 
-    // ف10: إيداع 5.000 على المحفظة — تعود «2.000» عادية وتزول الشارة.
+    // ف10: إيداع 100.000 على درج الكاش — يعود «21.250» عادياً وتزول الشارة.
     // أزرار الدرج الأصلي click (لا pointer — QuickActions onClick).
     fireEvent.keyDown(document, { key: 'Escape' });
     await act(async () => {
@@ -350,25 +419,22 @@ describe('القرار 85 — الأوراق (ورقة الحركة والدين
       await new Promise((r) => setTimeout(r, 300));
     });
     const amount = screen.getByLabelText(/المبلغ/) as HTMLInputElement;
-    fireEvent.change(amount, { target: { value: '5' } });
-    await press(sheetButtons(/^المحفظة/)[0]!);
+    fireEvent.change(amount, { target: { value: '100' } });
+    await press(sheetButtons(/^درج الكاش/)[0]!);
     const save = [...document.querySelectorAll('.mds-sheet .mds-action-bar button')].at(-1)!;
     await press(save);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 900));
     });
-    const walletAfter = [...document.querySelectorAll('.sim-funds-wallet .mds-object-row')].find((r) =>
-      r.textContent?.includes('المحفظة'),
-    )!;
-    expect(walletAfter.querySelector('.mds-money--below')).toBeNull();
-    expect(walletAfter.textContent).toContain('2.000');
-    expect([...walletAfter.querySelectorAll('.mds-status-badge')].every((b) => b.textContent !== 'تحت الصفر')).toBe(true);
-    // وفي «الحركات»: شارة ح9 زالت (رجع الصندوق — §2.1)
+    const cashAfter = [...document.querySelectorAll('.mds-tile')].find((t) => t.textContent?.startsWith('درج الكاش'))!;
+    expect(cashAfter.querySelector('.mds-money--below')).toBeNull();
+    expect(cashAfter.textContent).toContain('21.250');
+    // وفي «الحركات»: شارة العبور زالت (رجع الصندوق — §2.1)
     await press(screen.getAllByText('الكل')[0]!);
     await settleTransition();
     const movBody = document.querySelector('[data-sim-screen-body="movements"]')!;
     expect([...movBody.querySelectorAll('.mds-status-badge')].every((b) => b.textContent !== 'صارت تحت الصفر')).toBe(true);
-    // ورأس يوم 22/11: الخرج بترولي كما هو (23.000) والمحفظة صارت عادية
+    // ورأس يوم 22/11: الخرج بترولي كما هو (23.000) — الكاش صار عادياً
     const head22 = [...movBody.querySelectorAll('.sim-mov-head')].find((h) => h.textContent?.includes('22/11/2026'))!;
     expect(head22.querySelector('.mds-money--out')?.textContent).toContain('23.000');
   });
@@ -410,6 +476,15 @@ describe('القرار 85 — مبالغ السائقين وراجع فلوسك 
       for (const row of [...negSection.querySelectorAll('.mds-balance-row')]) {
         expect(row.className).toContain('mds-balance-row--out');
       }
+    }
+    // البند 191 (7856fac06): مجموعا «السائقون» و«المجموع لديه» — قيمة
+    // Metric عقدة Money فتحمل أخضر «لك» (§2.3)، والإخفاء يقرأه Money.
+    const sumMetrics = [...body!.querySelectorAll('.mds-metric')].filter(
+      (m) => m.textContent?.includes('المجموع'),
+    );
+    expect(sumMetrics.length).toBeGreaterThanOrEqual(1);
+    for (const m of sumMetrics) {
+      expect(m.querySelector('.mds-money--in')).toBeTruthy();
     }
     // ملف السائق: بئر الحجز — الأجرة المخصومة بترولية والصافي أخضر (§2.3)
     const driverRow = posRows[0]!;

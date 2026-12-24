@@ -283,14 +283,12 @@ export function AskDraftCard({
       }
       return (
         <div className={['mds-ask-draft-value mds-ask-draft-value--amount', flashClass].filter(Boolean).join(' ')} key={valueKey}>
-          {/* §5.1: المبلغ بارز بـdisplay-hero 40 — المقاس وصل في Money باسم
-              size="hero" (القرار 85 §8) لكنه لا يُطبق بعد: قاعدة أساس
-              Money ‏`.mds-money:not(.mds-number-lg)` بخصوصية 0,2,0 تتغلب
-              على `.mds-money--hero` ‏0,1,0 فيُعرض 16px (البند 193 في
-              DIAGNOSIS-PHONE — قياس حي بالمحركين). حتى إصلاح صاحب Money
-              تبقى البطاقة على lg (number-lg 28 يعمل)، والتبديل سطر
-              واحد هنا بعد الإصلاح. */}
-          <Money value={value} size="lg" direction={direction} muted={state === 'cancelled' || state === 'undone' || state === 'expired'} />
+          {/* §5.1: المبلغ بارز بـdisplay-hero 40 — size="hero" في Money
+              (القرار 85 §8). البند 193 أُغلق بإصلاح الوكيل الأول
+              (‏`.mds-money.mds-money--hero` بخصوصية 0,2,0 متأخرة) فتحقق
+              الشرط الموثق في SPEC §12-1: التبديل من lg إلى hero بعد أن
+              كان مقاس hero لا يُطبق (16px) — القياس الحي بعده 40. */}
+          <Money value={value} size="hero" direction={direction} muted={state === 'cancelled' || state === 'undone' || state === 'expired'} />
         </div>
       );
     }
@@ -356,7 +354,14 @@ export function AskDraftCard({
               <span className="mds-ask-draft-receipt-title mds-type-body-strong">{title}</span>
               {value !== undefined ? (
                 typeof value === 'number' ? (
-                  <Money value={value} size="md" direction={direction} muted />
+                  /* §2.6 (القرار 85): الإيصال يأخذ لونه — والمطفأة الرمادية
+                   * للإيصالات الميتة وحدها (أُلغي/تراجعت/قديم — §5.3). */
+                  <Money
+                    value={value}
+                    size="md"
+                    direction={direction}
+                    muted={state === 'cancelled' || state === 'undone' || state === 'expired'}
+                  />
                 ) : (
                   <span className="mds-ask-draft-receipt-value mds-type-body-strong">{value}</span>
                 )

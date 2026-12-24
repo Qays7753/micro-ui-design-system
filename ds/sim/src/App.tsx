@@ -32,6 +32,7 @@ import { readSavedLight, saveTierLight, setMotionPrefs, useMotionPrefs } from '.
 import { installReducedSim } from './motion/reducedSim';
 import { useScrollRestore } from './motion/scrollRestore';
 import { AskWatcher } from './motion/askWatcher';
+import { AskJourneyToast } from './ask/AskScreen';
 import { MarketReachedWatcher } from './screens/market/MarketSheets';
 import { InviteGate } from './motion/inviteGate';
 import { HistoryBridge } from './motion/historyBridge';
@@ -193,6 +194,9 @@ function Shell() {
       {/* ت17 — مراقب Ask: يحسم الطلب بعد ASK_DELAY_MS فور أن يُقدّم —
           إغلاق اللوحة أثناء التفكير لا يلغي الطلب. */}
       <AskWatcher />
+      {/* §6 خطوة 9 (رحلة اسأل): Toast الهبوط فوق الشاشات — المحادثة نزلت
+          فتركبه الشاشة الأم لا ورقة اسأل: «سُجّل المصروف» وفيه «تراجع». */}
+      <AskJourneyToast />
       {/* M-15 — مراقب «هل وصلت للمورد؟»: عودة التطبيق للواجهة بعد
           تواصل بثلاثين ثانية، مرة لكل إعلان يومياً، فوق أي شاشة. */}
       <MarketReachedWatcher />

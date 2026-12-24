@@ -118,21 +118,32 @@ describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', 
     expect(screen.getAllByText(/دخل هذا الأسبوع|على السائق|المطلوب|توصيل/).length).toBeGreaterThanOrEqual(1);
   });
 
-  test('س6: «سجّل مصروف 7 دنانير طباعة» → بطاقة مسودة تُحفظ فتُغلق الشاشة', async () => {
+  test('س6: «سجّل مصروف 7 دنانير طباعة من الدرج» → رحلة كاملة: بطاقة ثم تأكيد واحد', async () => {
     await openAsk('ورشة الياسمين للخياطة');
     await askQuestion('سجّل مصروف 7 دنانير طباعة من الدرج');
-    expect(screen.getByText(/هذه مسودة/)).toBeTruthy();
-    /* 79 §6 (ف4): المسودة صفوف مفتاح وقيمة — «النوع: خارج»
-       و«البند: طباعة» (لا سطرًا سائبًا «خارج · طباعة»). */
-    expect(screen.getByText('خارج')).toBeTruthy();
-    expect(screen.getAllByText(/طباعة/).length).toBeGreaterThan(0); // البند نصه أطول من كلمة
-    await press(screen.getByText('احفظ')); // 79 §6: «احفظ» بلا عرض الشاشة
-    // ح40: ✓ 300 + ثبات 200 فـonSaveShown يغلق الشاشة (ورقة المسودة)، ثم حركة الإغلاق.
+    /* الرحلة (§5): النية كاملة من الرسالة نفسها (المبلغ والصندوق
+       والبند من كلام المستخدم) — بطاقة AskDraftCard مباشرة بلا أسئلة،
+       ولا مسودة خام في المحاكي (ك15: sim-ask-draft حُذف). */
+    expect(screen.queryByText(/هذه مسودة/)).toBeNull();
+    expect(screen.getByText('راجعها قبل أن أحفظها:')).toBeTruthy();
+    const card = document.querySelector('[data-ds-check="ask-draft-card"]') as HTMLElement;
+    expect(card.textContent).toContain('تسجيل مصروف');
+    expect(card.textContent).toContain('7.000');
+    expect(card.textContent).toContain('طباعة'); // البند من كلام المستخدم لا نصاً ثابتاً
+    expect(card.textContent).toContain('درج الكاش');
+    /* ك7: لا «احفظ» بعرض شاشة قديم — الزر الوحيد «تأكيد» وهو وحده
+       يحفظ (لا شيء قبله). */
+    expect(screen.queryByRole('button', { name: 'احفظ' })).toBeNull();
+    await press(screen.getByRole('button', { name: 'تأكيد' }));
+    /* §6 (بلا الصف 5): «يحفظ…» ثم الإيصال يثبت (receipt-hold) ثم تنزل
+       المحادثة معتمة فتسجَّل الحركة عند اكتمال الخروج ثم Toast التراجع. */
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(1200);
+      await vi.advanceTimersByTimeAsync(2500);
     });
-    // الشاشة أُغلقت والحركة دخلت البيانات (رصيد الدرج 271.250 − 7 = 264.250)
+    // المحادثة نزلت (خروج الورقة اكتمل) والحركة دخلت البيانات بفعل واحد
     expect(document.querySelector('.mds-sheet')).toBeNull();
+    expect(screen.getByText('سُجّل المصروف')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'تراجع' })).toBeTruthy();
   });
 
   test('السائق يسأل عن المالية: خارج صلاحياتك', async () => {
