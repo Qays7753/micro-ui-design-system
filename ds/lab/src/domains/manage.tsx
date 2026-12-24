@@ -537,9 +537,9 @@ function Decision75DividerGarden() {
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">صفوف بعلامة 44 — الخط من بداية النص (72)</span>
         <Surface density="list">
-          <ObjectRow leading="س" label="سلمى الحوراني" caption="يستحق 30/11 · طلب 1175" value="45.000 د" />
-          <ObjectRow leading="أ" label="أبو محمد" caption="يستحق 28/11 · طلب 1163" value="12.500 د" />
-          <ObjectRow leading="ن" label="مؤسسة النورس" caption="يستحق 24/12 · طلب 1201" value="8.250 د" />
+          <ObjectRow leading="س" label="سلمى الحوراني" caption="يستحق 30/11 · طلب 1175" value={<Money value="45.000" />} />
+          <ObjectRow leading="أ" label="أبو محمد" caption="يستحق 28/11 · طلب 1163" value={<Money value="12.500" />} />
+          <ObjectRow leading="ن" label="مؤسسة النورس" caption="يستحق 24/12 · طلب 1201" value={<Money value="8.250" />} />
         </Surface>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">صفوف بأيقونة 20 — الخط من بداية النص (48)</span>
@@ -558,16 +558,16 @@ function Decision75DividerGarden() {
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">مختلطة — كل خط من نص صفه</span>
         <Surface density="list">
-          <ObjectRow leading="س" label="سلمى الحوراني" value="45.000 د" />
+          <ObjectRow leading="س" label="سلمى الحوراني" value={<Money value="45.000" />} />
           <MovementRow label="بيع لرنا العبادي" caption="بيع · درج الكاش" value="+25.000 د" direction="in" time="10:40 ص" />
-          <ObjectRow label="طباعة" caption="مصروف · درج الكاش" value="−7.000 د" />
+          <ObjectRow label="طباعة" caption="مصروف · درج الكاش" value={<Money value={-7} />} />
           <BalanceRow label="مؤسسة الخطيب" caption="التزام مورد" amount={40} ageDays={2} mark="خ" />
         </Surface>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">عنوان فرعي بين المجموعتين — لا خط حوله</span>
         <Surface density="list">
-          <ObjectRow leading="س" label="سلمى الحوراني" value="45.000 د" />
-          <ObjectRow leading="أ" label="أبو محمد" value="12.500 د" />
+          <ObjectRow leading="س" label="سلمى الحوراني" value={<Money value="45.000" />} />
+          <ObjectRow leading="أ" label="أبو محمد" value={<Money value="12.500" />} />
           <p className="lab-divider-group-label">غداً</p>
           <ObjectRow leading="ر" label="ريم" value="جلسة قياس" />
           <ObjectRow leading="ل" label="ليان" value="فستان عروس" />
@@ -575,7 +575,7 @@ function Decision75DividerGarden() {
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">صف وحيد — لا خط إطلاقاً</span>
         <Surface density="list">
-          <ObjectRow leading="س" label="سلمى الحوراني" value="45.000 د" />
+          <ObjectRow leading="س" label="سلمى الحوراني" value={<Money value="45.000" />} />
         </Surface>
       </div>
       {/* The negative controls: a REGULAR surface with the very same
@@ -583,8 +583,8 @@ function Decision75DividerGarden() {
           alone, and cards keep their own border+spacing separation. */}
       <div className="lab-row lab-row--full"><span className="lab-label">سطح عادي وبطاقات — لا خطوط (الصورة الضدية)</span>
         <Surface>
-          <ObjectRow leading="س" label="سلمى الحوراني" value="45.000 د" />
-          <ObjectRow leading="أ" label="أبو محمد" value="12.500 د" />
+          <ObjectRow leading="س" label="سلمى الحوراني" value={<Money value="45.000" />} />
+          <ObjectRow leading="أ" label="أبو محمد" value={<Money value="12.500" />} />
         </Surface>
       </div>
       {/* 75(ب): the section title now HOLDS its group — 8 from title to
