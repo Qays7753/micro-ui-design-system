@@ -569,6 +569,9 @@ export type SimAction =
   | { type: 'amountsHidden/set'; hidden: boolean }
   | { type: 'dashboard/period'; period: 'week' | 'month' | 'year' | 'sinceStart' }
   | { type: 'movement/save'; input: MovementInput }
+  /* ك11 (رحلة اسأل §6): «تراجع» — من Toast ومن الإيصال سواء؛ يعكس
+   * عملية الرحلة الواحدة بالفعل نفسه فيعود الرصيم كما كان. */
+  | { type: 'movement/undo'; id: string }
   /* ── نماذج العمليات (P-63/P-64/P-65/P-66 — الوكيل الثالث 0.18.0):
    *  المنطق النقي في ownerForms.ts والتنفيذ بأسطر قليلة في reducer.ts. ── */
   /* ── «راجع فلوسك» (الجزء 3 — القرار 81ج) ─────────────────────────── */

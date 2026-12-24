@@ -618,7 +618,7 @@ export function AskPanel({
               <>
                 <div className="mds-ask-panel-amount">
                   <input
-                    className="mds-ask-panel-amount-input mds-type-number-lg"
+                    className="mds-ask-panel-amount-input mds-number-lg"
                     inputMode="none"
                     readOnly
                     aria-label={t('ask.amountEntry')}

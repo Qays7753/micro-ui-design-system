@@ -6,9 +6,12 @@
 
 /* Decision 1 (§2.3): the message sits at the END — the speaker known
    from their place (ك2), never from the bubble's shade alone. The
-   bubble: surface-well, radius.lg, padding 10×16, type.body, max 84%
-   of the conversation's width — no tail, no time, no image. 75(ز4):
-   the reading measure still caps the answer's column, and the bubble
+   container spans the conversation's width so its END IS the
+   conversation's end (a max-inline-size HERE would anchor the block
+   to the start side in RTL and park a short bubble mid-screen — the
+   84% caps the WELL itself, as the reference model's own .me does
+   with align-self: flex-end + max-width on the bubble). 75(ز4): the
+   reading measure still caps the answer's column, and the bubble
    honors the narrower of the two (84% of the column, then the
    measure). */
 .mds-ask-user-message {
@@ -16,7 +19,6 @@
   flex-direction: column;
   align-items: flex-end;
   gap: var(--mds-space-4);
-  max-inline-size: min(84%, var(--mds-layout-ask-measure));
   animation: mds-ask-user-message-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro);
 }
 
@@ -37,7 +39,9 @@
   border-radius: var(--mds-radius-lg);
   padding-block: var(--mds-layout-ask-bubble-padding-block);
   padding-inline: var(--mds-space-16);
-  max-inline-size: 100%;
+  /* §2.3: أقصى عرض الفقاعة 84% من عرض المحادثة — على الفقاعة نفسها
+     (الحاوية بلا سقف كي يظل طرف النهاية طرف المحادثة نفسها). */
+  max-inline-size: min(84%, var(--mds-layout-ask-measure));
 }
 
 .mds-ask-user-message-text {

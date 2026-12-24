@@ -28,6 +28,7 @@ import {
   Sheet,
   Surface,
   useAmountVisibility,
+  type InsightSentencePart,
 } from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
@@ -158,6 +159,30 @@ export function IndicatorDashboardScreen() {
   const prepay = prepayments(input);
   const periodEmpty = f.sales === 0 && f.returnsAndDiscounts === 0 && f.expenses === 0 && f.withdrawals === 0;
 
+  /* البند 194 (§6/ف17): مع إخفاء المبالغ لا تظهر «ينقصك» ولا «يتبقى لك»
+     في الجملة — مكانهما «صافي قيمة المشروع» فلا يُعرف من الشاشة ربح من
+     خسارة. المبلغ يبقى في مكانه وMoney يخفيه بدوائره الرمادية (البند 192)،
+     والاتجاه يسقط آلياً مع الإخفاء (§6: «يختفي كل لون»). الجملة واحدة
+     للموضعين (مستخدم جديد وغيره) فلا يفترقان. */
+  const netWorthSentence: ReadonlyArray<string | InsightSentencePart> = hidden
+    ? nw.netWorth === null
+      ? ['إذا حصّلت مستحقاتك وسددت التزاماتك، صافي قيمة المشروع غير معروف حتى المطابقة']
+      : [
+          'إذا حصّلت مستحقاتك وسددت التزاماتك، صافي قيمة المشروع ',
+          { money: moneyText(nw.netWorth < 0 ? -nw.netWorth : nw.netWorth) },
+        ]
+    : nw.netWorth === null
+      ? ['إذا حصّلت مستحقاتك وسددت التزاماتك، يتبقى لك غير معروف حتى المطابقة']
+      : nw.netWorth < 0
+        ? [
+            'إذا حصّلت مستحقاتك وسددت التزاماتك، ينقصك ',
+            /* القرار 85 §2.8/ف6: «ينقصك» حمراء بلا «−» — الكلمة
+               تحل محل الإشارة، والقيمة موجبة من figures نفسها
+               ولا يُحسب شيء من جديد. */
+            { money: moneyText(-nw.netWorth), direction: 'loss' },
+          ]
+        : ['إذا حصّلت مستحقاتك وسددت التزاماتك، يتبقى لك ', { money: moneyText(nw.netWorth) }];
+
   // البطل (§3.3-3): لا سهم ولا خط صغير ولا مقارنة — جملة النسبة أو السالب.
   let direction: React.ReactNode;
   if (hidden || (f.netSales <= 0 && f.netProfit >= 0)) {
@@ -223,19 +248,7 @@ export function IndicatorDashboardScreen() {
                 note="حتى اليوم، ولا يتغير مع الفترة."
                 expandable="navigate"
                 onNavigate={() => dispatch({ type: 'ui/navigate', screen: 'financialPosition', kind: 'forward' })}
-                sentence={
-                  nw.netWorth === null
-                    ? ['إذا حصّلت مستحقاتك وسددت التزاماتك، يتبقى لك غير معروف حتى المطابقة']
-                    : nw.netWorth < 0
-                      ? [
-                          'إذا حصّلت مستحقاتك وسددت التزاماتك، ينقصك ',
-                          /* القرار 85 §2.8/ف6: «ينقصك» حمراء بلا «−» — الكلمة
-                             تحل محل الإشارة، والقيمة موجبة من figures نفسها
-                             ولا يُحسب شيء من جديد. */
-                          { money: moneyText(-nw.netWorth), direction: 'loss' },
-                        ]
-                      : ['إذا حصّلت مستحقاتك وسددت التزاماتك، يتبقى لك ', { money: moneyText(nw.netWorth) }]
-                }
+                sentence={netWorthSentence}
                 lines={
                   /* §2.8: سطر الدفعات المقدمة من owed.prepayments نفسه —
                      «منها 275.750 د دفعها زبائن لطلبات لم تُسلَّم» (ف20)،
@@ -429,19 +442,7 @@ export function IndicatorDashboardScreen() {
                 note="حتى اليوم، ولا يتغير مع الفترة."
                 expandable="navigate"
                 onNavigate={() => dispatch({ type: 'ui/navigate', screen: 'financialPosition', kind: 'forward' })}
-                sentence={
-                  nw.netWorth === null
-                    ? ['إذا حصّلت مستحقاتك وسددت التزاماتك، يتبقى لك غير معروف حتى المطابقة']
-                    : nw.netWorth < 0
-                      ? [
-                          'إذا حصّلت مستحقاتك وسددت التزاماتك، ينقصك ',
-                          /* القرار 85 §2.8/ف6: «ينقصك» حمراء بلا «−» — الكلمة
-                             تحل محل الإشارة، والقيمة موجبة من figures نفسها
-                             ولا يُحسب شيء من جديد. */
-                          { money: moneyText(-nw.netWorth), direction: 'loss' },
-                        ]
-                      : ['إذا حصّلت مستحقاتك وسددت التزاماتك، يتبقى لك ', { money: moneyText(nw.netWorth) }]
-                }
+                sentence={netWorthSentence}
                 lines={
                   /* §2.8: سطر الدفعات المقدمة من owed.prepayments نفسه —
                      «منها 275.750 د دفعها زبائن لطلبات لم تُسلَّم» (ف20)،
