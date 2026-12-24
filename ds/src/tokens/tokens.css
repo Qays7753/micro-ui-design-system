@@ -497,6 +497,8 @@
   --mds-size-micro-symbol-lg: 96px;
   --mds-size-hero-headline-min-height: 192px;
   --mds-size-ask-landing-symbol: 64px;
+  --mds-size-circle-step: 32px;
+  --mds-size-step-state-circle: 28px;
 
   /* Motion durations and parameters (BRIEF 7 / 23.14). */
   --mds-motion-duration-press: 80ms;
