@@ -519,6 +519,14 @@ export function reducer(state: SimState, action: SimAction): SimState {
         },
       };
     }
+    case 'movement/undo': {
+      /* ك11 (رحلة اسأل §6): «تراجع» يعكس عملية الرحلة الواحدة — الحركة
+       * نفسها تُرفع فتعود الأرصدة كما كانت (فعل واحد، عكس واحد). لا
+       * يمسّ ديناً ولا طلباً: حركات الرحلة بلا ربط. */
+      const m = state.movements.find((x) => x.id === action.id);
+      if (!m || !m.saved) return state;
+      return { ...state, movements: state.movements.filter((x) => x.id !== action.id) };
+    }
     case 'draft/save': {
       // Promoting the unsaved draft (س6: after saving the AskDraftCard the
       // movement joins the data and every balance changes).

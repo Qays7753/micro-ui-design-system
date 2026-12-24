@@ -591,12 +591,15 @@
   min-inline-size: 0;
   /* م3: the field's press opens the keypad — an interactive control, so
      its own box carries the 48 touch floor (the number-lg line is 36;
-     the padding centers the glyphs inside the floor). */
+     the padding centers the glyphs inside the floor — §3.1: the entry
+     text sits in the middle of the box's height, ك1's ±1 rule here
+     too). */
   min-block-size: var(--mds-size-touch-min);
   box-sizing: border-box;
   border: none;
   background: transparent;
-  padding: 0;
+  padding-block: calc((var(--mds-size-touch-min) - var(--mds-type-number-lg-line)) / 2);
+  padding-inline: 0;
   color: var(--mds-color-text-primary);
   text-align: start;
 }
