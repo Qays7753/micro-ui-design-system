@@ -217,6 +217,8 @@ export { FiltersIcon } from './FiltersIcon';
 export type { FiltersIconProps } from './FiltersIcon';
 export { SortIcon } from './SortIcon';
 export type { SortIconProps } from './SortIcon';
+export { BecomesIcon } from './BecomesIcon';
+export type { BecomesIconProps } from './BecomesIcon';
 export { SafetyIcon } from './SafetyIcon';
 export type { SafetyIconProps } from './SafetyIcon';
 export { VerifiedIcon } from './VerifiedIcon';

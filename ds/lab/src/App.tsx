@@ -21,7 +21,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { GOVERNORATE_OPTIONS, DAY_OPTIONS, CAR_OPTIONS } from './filter-options';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
-import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, t, overrideTexts, resetTextOverrides } from '@micro/ds';
+import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, t, overrideTexts, resetTextOverrides } from '@micro/ds';
 import { formatDateParts, weekStartOf, fromEpochDays, epochDays, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList, useMonthFold } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, SidePanelHandle, MonthGridFoldHandle } from '@micro/ds';
 import { pluralAr, pluralNouns } from '@micro/ds';
@@ -93,6 +93,7 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'controls', name: t('title.amountToggle') },
   { id: 'text-override', name: t('title.textOverride') },
   { id: 'money', name: t('title.money') },
+  { id: 'before-after', name: t('title.beforeAfter') },
   { id: 'badge', name: t('title.statusBadge') },
   { id: 'entity', name: t('title.entityMark') },
   { id: 'button', name: t('title.button') },
@@ -528,6 +529,11 @@ export function App() {
   const thisMonth = formatDateParts({ year: todayParts.year, month: todayParts.month, day: 1 });
   const [financePeriod, setFinancePeriod] = useState<PeriodValue>({ size: 'month', start: thisMonth });
   const [weekPeriod, setWeekPeriod] = useState<PeriodValue>({ size: 'week', start: formatDateParts(weekStartOf(todayParts, 0)) });
+  // القرار 89 (MICRO-FINANCE-WEEK-1.0 §2.1): رأس البطاقة — الأسبوع
+  //  الحالي والأسبوع الأبعد (كلمتا التطبيق وصفّاه بالسلاسل المثبتة
+  //  نفسها التي رسمها المرجع W01 — العينات هنا للشكل لا لليوم الحي).
+  const [cardWeek, setCardWeek] = useState<PeriodValue>({ size: 'week', start: '22/11/2026' });
+  const [cardFarWeek, setCardFarWeek] = useState<PeriodValue>({ size: 'week', start: '08/11/2026' });
   const [dayPeriod, setDayPeriod] = useState<PeriodValue>({ size: 'day', start: formatDateParts(todayParts) });
   const [monthOnlyPeriod, setMonthOnlyPeriod] = useState<PeriodValue>({ size: 'month', start: thisMonth });
   // 4.14 — MonthGrid: §3.5-10's data (11/2026, today 27, selected 30) with
@@ -1811,6 +1817,47 @@ export function App() {
             <span className="lab-label">{t('lab.moneyUnitNone')}</span>
             <Money value="12.500" direction="in" unit="none" data-ds-check="money-unit-none" />
             <Money value="3.250" direction="out" unit="none" />
+          </div>
+        </section>
+
+        {/* ---- BeforeAfter (MICRO-R3-2 4-edit-movement §3 — القرار 89):
+              جدول «بعد الحفظ» تحت نموذج التعديل ---- */}
+        <section className="lab-section" id="before-after">
+          <h2 className="lab-title">{t('lab.h.beforeAfter')}<span className="lab-tech">{t('title.beforeAfter')}</span></h2>
+          <p className="lab-note">{t('lab.beforeAfterHint')}</p>
+          <div className="lab-row lab-row--full" data-ds-check="before-after-changes">
+            <span className="lab-label">{t('lab.beforeAfterChanges')}</span>
+            {/* تغيير الصندوق: الصندوقان معاً (V03) — الأرقام جاهزة من
+                «التطبيق» (المختبر هنا). */}
+            <BeforeAfter
+              heading="بعد الحفظ"
+              items={[
+                { label: 'الكاش', now: '271.250', after: '226.250' },
+                { label: 'الحساب', now: '324.250', after: '369.250' },
+              ]}
+            />
+          </div>
+          <div className="lab-row lab-row--full" data-ds-check="before-after-below">
+            <span className="lab-label">{t('lab.beforeAfterBelow')}</span>
+            <BeforeAfter
+              heading="بعد الحفظ"
+              items={[{ label: 'الكاش', now: '3.000', after: '-4.000' }]}
+              belowZeroHint="ربما نسيت تسجيل شيء دخل الكاش."
+            />
+          </div>
+          <div className="lab-row lab-row--full" data-ds-check="before-after-idle">
+            <span className="lab-label">{t('lab.beforeAfterIdle')}</span>
+            <BeforeAfter heading="بعد الحفظ" items={[]} />
+          </div>
+          <div className="lab-row lab-row--full" data-ds-check="before-after-hidden">
+            <span className="lab-label">{t('lab.beforeAfterHidden')}</span>
+            {/* §3: المقادير المعدَّلة تظهر في النموذج والأرصدة وحدها
+                تخفى «••••» — المختبر يمثلها بbalancesHidden. */}
+            <BeforeAfter
+              heading="بعد الحفظ"
+              balancesHidden
+              items={[{ label: 'الكاش', now: '271.250', after: '166.250' }]}
+            />
           </div>
         </section>
 
@@ -3616,8 +3663,11 @@ export function App() {
               <ConfirmSheet
                 key={`approve-${confirmSampleKey}`}
                 label="وافق على السعر الجديد"
-                caption="سيصبح سعر التوصيلة 5 د بدل 4 د."
-                value="وافق بـ 5 د"
+                /* البند 186 (conf97 ب1-3): الجملة عقدة — المبلغ
+                   عبر Money لا نصاً خاماً (ConfirmSheet يقبل
+                   نصاً وعقدة الآن، والنص يبقى مقبولًا). */
+                caption={<>سيصبح سعر التوصيلة <Money value={5} size="md" /> بدل <Money value={4} size="md" />.</>}
+                value={<>وافق بـ <Money value={5} size="md" /></>}
                 destructive={false}
                 onPress={() => {
                   setToastText('وافقت على السعر الجديد');
@@ -4116,6 +4166,35 @@ export function App() {
                 composition rides (ADDENDUM §3.4-2) — the label is NOT a
                 button and no size sheet; the arrows switch months. */}
             <PeriodSwitcher value={monthOnlyPeriod} onChange={setMonthOnlyPeriod} items={['month']} />
+          </div>
+          {/* القرار 89 (MICRO-FINANCE-WEEK-1.0 §2.1): placement="card" —
+              رأس بطاقة سطران (العنوان والسطر التحتاني) والسهمان في
+              النهاية وحدهما؛ الأسبوع الحالي («هذا الأسبوع» + التاريخ،
+              والتالي معطّل بmax) والأسبوع الأبعد (التاريخ عنواناً
+              و«قبل أسبوعين» تحته) — الكلمتان من التطبيق. */}
+          <div className="lab-row lab-row--full" data-ds-check="period-card-current">
+            <span className="lab-label">{t('lab.periodCardRow')}</span>
+            <PeriodSwitcher
+              placement="card"
+              cardTitle={t('period.thisWeek')}
+              cardSubtitle="22 إلى 28/11"
+              value={cardWeek}
+              onChange={setCardWeek}
+              /* العينة مثبتة على أسبوع نوفمبر 27/11 (تقويم المختبر
+                 المثبت نفسه) فالـmax نهايته — والتالي معطل فيه. */
+              max="28/11/2026"
+            />
+          </div>
+          <div className="lab-row lab-row--full" data-ds-check="period-card-far">
+            <span className="lab-label">{t('lab.periodCardFarRow')}</span>
+            <PeriodSwitcher
+              placement="card"
+              cardTitle="8 إلى 14/11"
+              cardSubtitle={t('lab.periodCardFarRowSub')}
+              value={cardFarWeek}
+              onChange={setCardFarWeek}
+              max="28/11/2026"
+            />
           </div>
         </section>
 

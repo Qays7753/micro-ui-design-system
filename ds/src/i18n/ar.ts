@@ -538,11 +538,28 @@ export const arBase = {
   'lab.money85Title': { kind: 'title', text: 'ألوان المال' },
   'lab.money85Loss': { kind: 'badge', text: 'خسارة' },
   'lab.money85Below': { kind: 'badge', text: 'تحت الصفر' },
+  // القرار 89 (MICRO-R3-2 4-edit-movement §3 — BeforeAfter): جدول أثر
+  // التعديل تحت النموذج — سطر الخمول حين لم يتغير شيء، وشارة العبور
+  // تحت الصفر بجانب الرقم الآتي (V04). العنوان «بعد الحفظ»/«بعد
+  // الإلغاء» من التطبيق (heading).
+  'beforeAfter.idle': { kind: 'sentence', text: 'لم تغيّر شيئاً بعد.' },
+  'beforeAfter.belowZero': { kind: 'badge', text: 'تحت الصفر' },
   'lab.money85Zero': { kind: 'badge', text: 'صفر باتجاه' },
   'lab.money85Hero': { kind: 'badge', text: 'مقاس 40' },
   'lab.money85Long': { kind: 'badge', text: 'رقم طويل' },
   'lab.money85Circles': { kind: 'badge', text: 'الدوائر الثلاث' },
   'lab.moneyUnitNone': { kind: 'help', text: 'بلا «د» — رأس اليوم' },
+  // القرار 89 (MICRO-FINANCE-WEEK-1.0 §2.1): رأس البطاقة للمبدّل.
+  'lab.periodCardRow': { kind: 'help', text: 'رأس البطاقة — الأسبوع الحالي' },
+  'lab.periodCardFarRow': { kind: 'help', text: 'رأس البطاقة — قبل أسبوعين' },
+  'lab.periodCardFarRowSub': { kind: 'help', text: 'قبل أسبوعين' },
+  // القرار 89 (MICRO-EDIT-MOVEMENT-1.0 §3): جدول أثر التعديل.
+  'lab.h.beforeAfter': { kind: 'title', text: 'جدول «بعد الحفظ»' },
+  'lab.beforeAfterHint': { kind: 'help', text: 'ما الآن، ثم ما يصير بعد الحفظ.' },
+  'lab.beforeAfterChanges': { kind: 'help', text: 'تغيّر الصندوقان' },
+  'lab.beforeAfterBelow': { kind: 'help', text: 'عبور تحت الصفر' },
+  'lab.beforeAfterIdle': { kind: 'help', text: 'لم يتغير شيء' },
+  'lab.beforeAfterHidden': { kind: 'help', text: 'أرصدة مخفية' },
   'lab.metricMoneyNode': { kind: 'title', text: 'قيمة عقدة Money' },
   'lab.metricMoneyNodeLabel': { kind: 'caption', text: 'المجموع لديه' },
   'lab.reviewDirection': { kind: 'badge', text: 'مبلغ بمعنى' },
@@ -1010,6 +1027,7 @@ export const arBase = {
   'lab.scale100': { kind: 'button', text: '100%' },
   'lab.scale200': { kind: 'button', text: '200%' },
   'title.money': { kind: 'title', text: 'المبلغ' },
+  'title.beforeAfter': { kind: 'title', text: 'BeforeAfter' },
   'title.amountToggle': { kind: 'title', text: 'إخفاء المبالغ وإظهارها' },
   'title.statusBadge': { kind: 'title', text: 'شارة الحالة' },
   'state.tones': { kind: 'badge', text: 'النغمات' },

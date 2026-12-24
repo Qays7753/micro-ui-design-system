@@ -1612,6 +1612,14 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "تحت الصفر";
     };
+    readonly 'beforeAfter.idle': {
+        readonly kind: "sentence";
+        readonly text: "لم تغيّر شيئاً بعد.";
+    };
+    readonly 'beforeAfter.belowZero': {
+        readonly kind: "badge";
+        readonly text: "تحت الصفر";
+    };
     readonly 'lab.money85Zero': {
         readonly kind: "badge";
         readonly text: "صفر باتجاه";
@@ -1631,6 +1639,42 @@ export declare const arBase: {
     readonly 'lab.moneyUnitNone': {
         readonly kind: "help";
         readonly text: "بلا «د» — رأس اليوم";
+    };
+    readonly 'lab.periodCardRow': {
+        readonly kind: "help";
+        readonly text: "رأس البطاقة — الأسبوع الحالي";
+    };
+    readonly 'lab.periodCardFarRow': {
+        readonly kind: "help";
+        readonly text: "رأس البطاقة — قبل أسبوعين";
+    };
+    readonly 'lab.periodCardFarRowSub': {
+        readonly kind: "help";
+        readonly text: "قبل أسبوعين";
+    };
+    readonly 'lab.h.beforeAfter': {
+        readonly kind: "title";
+        readonly text: "جدول «بعد الحفظ»";
+    };
+    readonly 'lab.beforeAfterHint': {
+        readonly kind: "help";
+        readonly text: "ما الآن، ثم ما يصير بعد الحفظ.";
+    };
+    readonly 'lab.beforeAfterChanges': {
+        readonly kind: "help";
+        readonly text: "تغيّر الصندوقان";
+    };
+    readonly 'lab.beforeAfterBelow': {
+        readonly kind: "help";
+        readonly text: "عبور تحت الصفر";
+    };
+    readonly 'lab.beforeAfterIdle': {
+        readonly kind: "help";
+        readonly text: "لم يتغير شيء";
+    };
+    readonly 'lab.beforeAfterHidden': {
+        readonly kind: "help";
+        readonly text: "أرصدة مخفية";
     };
     readonly 'lab.metricMoneyNode': {
         readonly kind: "title";
@@ -3387,6 +3431,10 @@ export declare const arBase: {
     readonly 'title.money': {
         readonly kind: "title";
         readonly text: "المبلغ";
+    };
+    readonly 'title.beforeAfter': {
+        readonly kind: "title";
+        readonly text: "BeforeAfter";
     };
     readonly 'title.amountToggle': {
         readonly kind: "title";
@@ -8354,6 +8402,14 @@ export declare const ar: {
         readonly kind: "badge";
         readonly text: "تحت الصفر";
     };
+    'beforeAfter.idle': {
+        readonly kind: "sentence";
+        readonly text: "لم تغيّر شيئاً بعد.";
+    };
+    'beforeAfter.belowZero': {
+        readonly kind: "badge";
+        readonly text: "تحت الصفر";
+    };
     'lab.money85Zero': {
         readonly kind: "badge";
         readonly text: "صفر باتجاه";
@@ -8373,6 +8429,42 @@ export declare const ar: {
     'lab.moneyUnitNone': {
         readonly kind: "help";
         readonly text: "بلا «د» — رأس اليوم";
+    };
+    'lab.periodCardRow': {
+        readonly kind: "help";
+        readonly text: "رأس البطاقة — الأسبوع الحالي";
+    };
+    'lab.periodCardFarRow': {
+        readonly kind: "help";
+        readonly text: "رأس البطاقة — قبل أسبوعين";
+    };
+    'lab.periodCardFarRowSub': {
+        readonly kind: "help";
+        readonly text: "قبل أسبوعين";
+    };
+    'lab.h.beforeAfter': {
+        readonly kind: "title";
+        readonly text: "جدول «بعد الحفظ»";
+    };
+    'lab.beforeAfterHint': {
+        readonly kind: "help";
+        readonly text: "ما الآن، ثم ما يصير بعد الحفظ.";
+    };
+    'lab.beforeAfterChanges': {
+        readonly kind: "help";
+        readonly text: "تغيّر الصندوقان";
+    };
+    'lab.beforeAfterBelow': {
+        readonly kind: "help";
+        readonly text: "عبور تحت الصفر";
+    };
+    'lab.beforeAfterIdle': {
+        readonly kind: "help";
+        readonly text: "لم يتغير شيء";
+    };
+    'lab.beforeAfterHidden': {
+        readonly kind: "help";
+        readonly text: "أرصدة مخفية";
     };
     'lab.metricMoneyNode': {
         readonly kind: "title";
@@ -10045,6 +10137,10 @@ export declare const ar: {
     'title.money': {
         readonly kind: "title";
         readonly text: "المبلغ";
+    };
+    'title.beforeAfter': {
+        readonly kind: "title";
+        readonly text: "BeforeAfter";
     };
     'title.amountToggle': {
         readonly kind: "title";
