@@ -247,6 +247,10 @@ function ContextBarSearchGarden({ onMenu, onAsk }: { onMenu: () => void; onAsk: 
         <div className="lab-bar-stage" data-ds-check="context-bar-search-idle">
           {/* بلا recents وبلا نتائج: أول ما يُفتح يظهر سطر «اكتب للبحث…»
               بدل شاشة معتمة صامتة — عدسة مربع الشريط دائمة (R2-S1) */}
+          {/* البند 187 (m18): رمز مايكرو لا يجلس على canvas — عراض
+              AskButton الحقيقية (كما في الشريطين أعلاه وفي الشاشات
+              الفعلية) تجلس على سطحه هو؛ الرمز نفسه لم يتغير (كان
+              IconButton عارياً حول AskSymbolIcon). */}
           <ContextBar
             variant="main"
             label="المالية"
@@ -257,7 +261,7 @@ function ContextBarSearchGarden({ onMenu, onAsk }: { onMenu: () => void; onAsk: 
               onCancel: () => {},
             }}
             searchState="idle"
-            trailing={<IconButton label="اسأل" onPress={() => {}}><AskSymbolIcon /></IconButton>}
+            trailing={<AskButton onPress={() => {}} />}
           />
         </div>
       </div>
@@ -1800,6 +1804,13 @@ export function App() {
             <span className="lab-label">{t('lab.money85Long')}</span>
             <Money value="1472000" size="lg" data-ds-check="money-shrunk" />
             <Money value="10697500" size="hero" data-ds-check="money-hero-shrunk" />
+          </div>
+          {/* البند 191: unit="none" — رأس اليوم في «الحركات»: مجموع دخل
+              وخرج بلا «د» (القارئ يسمع الدينار كاملاً من formatMoney). */}
+          <div className="lab-row" data-ds-check="money-unit-none-row">
+            <span className="lab-label">{t('lab.moneyUnitNone')}</span>
+            <Money value="12.500" direction="in" unit="none" data-ds-check="money-unit-none" />
+            <Money value="3.250" direction="out" unit="none" />
           </div>
         </section>
 
@@ -5430,6 +5441,19 @@ export function App() {
             <span className="lab-label">{t('state.loading')}</span>
             <Surface>
               <Metric label={t('nav.finance')} loading />
+            </Surface>
+          </div>
+          {/* البند 191: قيمة عقدة — «المجموع لديه» في مبالغ السائقين:
+              Money عقدة تحمل لونها ومعناها وإخفاءها بنفسها. */}
+          <div className="lab-row lab-row--full" data-ds-check="metric-money-node">
+            <span className="lab-label">{t('lab.metricMoneyNode')}</span>
+            <Surface>
+              <Metric
+                label={t('lab.metricMoneyNodeLabel')}
+                value={<Money value="980.000" direction="in" size="lg" />}
+                debt={t('metric.sourceFrom', { counted: t('movement.counted') })}
+                onDismiss={() => setSourceOpen(true)}
+              />
             </Surface>
           </div>
         </section>

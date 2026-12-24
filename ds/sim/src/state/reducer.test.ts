@@ -122,7 +122,8 @@ describe('SA3 · طلب جديد بحالتها (ر3.1 — أ2: بداية ال�
     });
     const o = s.orders[s.orders.length - 1]!;
     expect(o.status).toBe('scheduled');
-    expect(o.id).toBe('1211');
+    // يوم الـ15 طلباً (2026-12-01) أخذ المعرّفات 1211-1225 فأصبح التالي 1226
+    expect(o.id).toBe('1226');
     expect(o.missing).toBeUndefined();
   });
   it('without a price it saves ببيانات غير مكتملة carrying the missing piece', () => {
@@ -156,13 +157,14 @@ describe('SA3 · طلب جديد بحالتها (ر3.1 — أ2: بداية ال�
   it('ا-12: طلبا الريف يعيشان في الحالة أيضًا — العدّ وفق المشروع', () => {
     // ا-12: طلبا الريف يعيشان في الحالة أيضًا — العدّ وفق المشروع
     const a = S();
-    expect(a.orders.filter((o) => o.project === 'yasmine')).toHaveLength(12);
+    // 12 أصلاً + 15 طلباً يوم 2026-12-01 (الوكيل الرابع)
+    expect(a.orders.filter((o) => o.project === 'yasmine')).toHaveLength(27);
     const b = run(S(), {
       type: 'order/save',
       input: { customer: 'سلمى', content: 'x', price: 1_000, dueDate: null, time: null, durationMinutes: null },
     });
     // بلا تاريخ لا يُحفظ (الموانع: العنوان والتاريخ — القرار 83)
-    expect(b.orders.filter((o) => o.project === 'yasmine')).toHaveLength(12);
+    expect(b.orders.filter((o) => o.project === 'yasmine')).toHaveLength(27);
   });
 });
 

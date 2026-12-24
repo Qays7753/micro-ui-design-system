@@ -164,7 +164,9 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
     await press(screen.getByRole('button', { name: 'إضافة منتج' }));
     const search = (await screen.findByPlaceholderText('اكتب اسم المنتج أو الوصف')) as HTMLInputElement;
     fireEvent.change(search, { target: { value: 'فستان سهرة' } });
-    await press(screen.getByRole('button', { name: /^فستان سهرة/ }));
+    // مطابقة تامة: يوم الـ15 طلباً أضاف وصفاً سابقاً «فستان سهرة مطرز —
+    // قصّ حر» فيقترح أيضاً عند البحث — نريد وصف البذرة نفسه
+    await press(screen.getByRole('button', { name: 'فستان سهرة' }));
     const priceField = screen.getByLabelText(/سعر البيع للوحدة/) as HTMLInputElement;
     fireEvent.change(priceField, { target: { value: '45' } });
     await press(screen.getByRole('button', { name: 'حفظ' }));

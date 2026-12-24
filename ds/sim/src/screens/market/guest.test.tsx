@@ -40,8 +40,9 @@ describe('SA7هـ — the visitor market (مواصفة السوق)', () => {
     expect(first?.textContent).toBeTruthy();
     // القرار 40: SearchField تحت GuestShell يبحث في السوق كله.
     expect(screen.getByPlaceholderText('ابحث في السوق')).toBeTruthy();
-    // بلا أرقام هواتف في صفحة الزائر (2.1.7 ق1).
-    expect(screen.queryByText(/079 123 4567/)).toBeNull();
+    // بلا أرقام هواتف في صفحة الزائر (2.1.7 ق1) — رقم المالك المشترك
+    // للتواصل نفسه (قرار المالك) هو المحسوب: '077 771 7753'.
+    expect(screen.queryByText(/077 771 7753/)).toBeNull();
   });
 
   test('no TabBar, no ContextBar and no AskButton before the login', async () => {

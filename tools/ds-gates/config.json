@@ -363,6 +363,7 @@
     "singular",
     "size",
     "slots",
+    "srDebt",
     "srLabel",
     "src",
     "stage",
@@ -832,7 +833,8 @@
     "onModeChange": "MICRO-ASK-CHAT-1.0 §4.2: the keyboard button in the empty-amount mode returns to normal writing («يرجع إلى الكتابة العادية، لمن يريد «مش متذكر»») — the mode is the app's, so the exit reports to it. No 23.18 event name covers a mode exit.",
     "onUndo": "MICRO-ASK-CHAT-1.0 §5.4: the receipt's «تراجع» — after a save the card folds to a receipt whose trailing action reverts it («تراجع» stays while the conversation is open). `onCancel` is the BEFORE-save discard — a different meaning, so a second name is required.",
     "irreversible": "MICRO-ASK-CHAT-1.0 §5.5 (decision 6): the card's option for the action with NO undo — five differences (the «لم يُنفَّذ» badge, the warning line, the action's own name on a danger button, «لا، ارجع», and ConfirmSheet). The spec's own † name; no 23.18 equivalent exists.",
-    "accessibilityLabel": "ObjectSheet/Sheet's reader-facing name when it differs from the visible title (owner-approved conf92 order page: «{title}، طلب {id}» — aria-label only, default behavior unchanged)"
+    "accessibilityLabel": "ObjectSheet/Sheet's reader-facing name when it differs from the visible title (owner-approved conf92 order page: «{title}، طلب {id}» — aria-label only, default behavior unchanged)",
+    "srDebt": "Money's screen-reader debt word («لك 45 ديناراً» — القرار 85 §6: العين ترى الرقم الملوّن بلا كلمة والعناوين تحمل المعنى؛ كلمة الدين للقارئ وحده) — نص بيانات من التطبيق، لا قيمة تصميم. وصل في 9e3c983a0 ونُسي في القاموس فاحمرّت بوابة ds-props على main."
   },
   "raw_values_allowlist": {
     "ds/src/components/ListingCard/ListingCard.css": [
@@ -878,6 +880,13 @@
         "value": "240px",
         "reason": "The loading skeleton row's width CAP — a min() half-measure of the bar's content width, not a layout number: the row reads shorter than the real box whatever the screen. size.search (52) is the box height; the skeleton's 60% carries the width story and this cap keeps it under the type width on wide tablets.",
         "refs": "ContextBar loading (BRIEF 9.x skeleton); محكوم بmin(60%, …) لا قيمة تخطيط"
+      }
+    ],
+    "ds/src/components/Money/Money.css": [
+      {
+        "value": "350px",
+        "reason": "The @media (max-width: 350px) CONDITION of the second shrink step — a VIEWPORT BREAKPOINT, not a design value: breakpoints are not on the token scale (tokens.json carries no breakpoints) and the container-query lesson (ListingCard ق5) does not apply to a viewport media query. The rule itself is scoped to .mds-tile .mds-money--lg.mds-money--shrunk ALONE — the 2×2 tile's own second step to amount-row 16 so «1,472.000 د» never leaves the «عليك» tile on narrow screens; money outside tiles never touches it.",
+        "refs": "القرار 85 ف18 + §8-1 (MICRO-MONEY-3.0)؛ قياس المسبار tile-money-escapes (122px في منطقة قيمة 104px على عرض 320) في reports/money-longname-85؛ النمط: إعفاء ContextBar ‏240px بنفس السبب (شرط لا قيمة)"
       }
     ]
   }

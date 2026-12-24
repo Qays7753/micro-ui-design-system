@@ -9,10 +9,11 @@ import { DEBTS, FUNDS, MOVEMENTS, ORDERS, OTHER_PARTIES, PROJECTS, REEF } from '
 import { DELIVERIES, DRIVERS, QUOTE_EXPIRY_MINUTES } from './delivery';
 import { LISTINGS, NOTIFICATIONS, REVIEW_QUEUE, DRIVERS_QUEUE, REPORTS_QUEUE } from './market';
 import { PRODUCTS } from './products';
+import { OWNER_CONTACT_PHONE } from './contact';
 import type { Debt, DebtKind, FundId, Listing, Movement, MovementOp, Order, OrderStatus } from './types';
 import { SIM_TODAY, WEEK_END, WEEK_START } from './types';
 
-export { PROJECTS, FUNDS, MOVEMENTS, DEBTS, ORDERS, REEF, DELIVERIES, DRIVERS, QUOTE_EXPIRY_MINUTES, LISTINGS, REVIEW_QUEUE, DRIVERS_QUEUE, REPORTS_QUEUE, NOTIFICATIONS, OTHER_PARTIES, PRODUCTS };
+export { PROJECTS, FUNDS, MOVEMENTS, DEBTS, ORDERS, REEF, DELIVERIES, DRIVERS, QUOTE_EXPIRY_MINUTES, LISTINGS, REVIEW_QUEUE, DRIVERS_QUEUE, REPORTS_QUEUE, NOTIFICATIONS, OTHER_PARTIES, PRODUCTS, OWNER_CONTACT_PHONE };
 // طبقة بيانات التوصيل 3.3 (bookings.ts) — بيانات محاكاة بلا شاشات؛
 // الشاشات تنتظر ds-v0.7.0 (PLAN-DELIVERY 4ج) والمكوّنات (أ5–أ10) بعده.
 export * from './bookings';

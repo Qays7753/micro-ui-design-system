@@ -64,6 +64,7 @@ import { PROJECTS } from '../../data/workspace';
 import { driverPhoto, liveDriver, projectNameOf } from '../../delivery/parts';
 import { ActivityLogOf, MoneyBlock, RouteLineOf, RatingDisplay } from '../../delivery/parts';
 import { SIM_DRIVER_ID } from '../../delivery/reducer';
+import { OWNER_CONTACT_PHONE } from '../../data/contact';
 // R4-25: أشرطة فعل الشاشات الكاملة تمر عبر SimActionBar (P6.2) ليُقاس
 // ارتفاعها ويُحجز — آخر المحتوى (خانات السبب والملاحظات) لا يجلس
 // تحت الشريط الثابت بعد الآن.
@@ -161,17 +162,21 @@ function currentApplicants(
   return out;
 }
 
-/** تنبيه التكرار (ر-أ1/ر-أ2): الهاتف أو اللوحة على سائق آخر معتمد. */
+/** تنبيه التكرار (ر-أ1/ر-أ2): الهاتف أو اللوحة على سائق آخر معتمد.
+ * قرار المالك (رقم التواصل): رقم المالك المشترك لا يميّز شخصاً من
+ * آخر — الأشخاص يتميزون بالمعرّف — فمقارنة الهاتف للرقم الذي كتبه
+ * المستخدم بنفسه وحده، والبذرة تُميّز باللوحة (لوحة يزن لسائد). */
 function duplicateOf(phone: string, plate: string, state: ReturnType<typeof useSim>, exceptId: string): string | null {
+  const identifies = phone && phone.replace(/\s/g, '') !== OWNER_CONTACT_PHONE;
   for (const d of state.bookingDrivers) {
     if (d.id === exceptId || d.status === 'pendingReview' || d.status === 'rejected') continue;
-    if (phone && d.phone === phone) return `رقم الهاتف مسجّل لسائق آخر: ${d.name} (السائق ${driverNumber(d.id)})`;
+    if (identifies && d.phone === phone) return `رقم الهاتف مسجّل لسائق آخر: ${d.name} (السائق ${driverNumber(d.id)})`;
     if (plate && d.plate === plate) return `رقم اللوحة مسجّل لسائق آخر: ${d.name} (السائق ${driverNumber(d.id)})`;
   }
   for (const d of state.drivers) {
     if (d.id === exceptId || d.status !== 'approved') continue;
     const p = d.phone.replace(/\s/g, '');
-    if (phone && p === phone) return `رقم الهاتف مسجّل لسائق آخر: ${d.name}`;
+    if (identifies && p === phone) return `رقم الهاتف مسجّل لسائق آخر: ${d.name}`;
     if (plate && d.plate === plate) return `رقم اللوحة مسجّل لسائق آخر: ${d.name}`;
   }
   return null;
@@ -1057,7 +1062,7 @@ export function AdminBookingScreen() {
             التي تفتحه شاشة السائق)؛ القسم باسم «الطرفان» يفي به. */}
         <Section label="الطرفان">
           <ContactBar value={driver?.phone ?? ''} label={driverName} />
-          <ContactBar value={b.project === 'yasmine' ? '0791112233' : '0785550142'} label={projectNameOf(b)} />
+          <ContactBar value={OWNER_CONTACT_PHONE} label={projectNameOf(b)} />
         </Section>
 
         {/* المبالغ. */}

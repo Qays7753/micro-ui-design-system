@@ -40,6 +40,15 @@
   color: var(--mds-color-disabled-fg);
 }
 
+/* §6 (القرار 85 — البند 192): with the amounts hidden the circle keeps
+   its shape (filled in / hollow out) but rests text-secondary — every
+   meaning's color disappears with the amount, exactly like Money's own
+   hidden bullets. Sits after the direction and state rules so hiding
+   wins them all (Money's own cascade order: hidden after disabled). */
+.mds-movement-row--amounts-hidden .mds-movement-row-icon {
+  color: var(--mds-color-text-secondary);
+}
+
 /* §2.1 (القرار 85): a cancelled movement strikes its amount through in
    text-secondary — Money's muted carries the color, this the strike. */
 .mds-movement-row--cancelled .mds-money-value {

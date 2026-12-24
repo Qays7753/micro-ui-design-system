@@ -273,10 +273,20 @@ describe('Money القرار 85 (MICRO-MONEY-3.0 — ألوان المال)', ()
     const { container } = render(<Money value="275.750" size="hero" />);
     expect(container.querySelector('.mds-money--hero')).not.toBeNull();
     const css = readFileSync(join(__dirname, 'Money.css'), 'utf8');
-    expect(css).toMatch(/\.mds-money--hero\s*\{[^}]*--mds-type-display-hero-size/s);
+    // DIAGNOSIS #193: the old 0,1,0 rule lost to the base :not(.mds-number-lg)
+    // rule (0,2,0) — hero rendered 16. The compound selector reaches the
+    // base rule's specificity and sits later in the sheet, so it wins.
+    expect(css).toMatch(/\.mds-money\.mds-money--hero\s*\{[^}]*--mds-type-display-hero-size/s);
+    // and it must appear AFTER the base rule in the sheet (cascade order)
+    const baseIdx = css.indexOf('.mds-money:not(.mds-number-lg)');
+    const heroIdx = css.indexOf('.mds-money.mds-money--hero');
+    expect(heroIdx).toBeGreaterThan(baseIdx);
     // hero + a long number steps down to number-lg (§8 fix 1)
     const shrunk = render(<Money value="10697500" size="hero" />);
     expect(shrunk.container.querySelector('.mds-money--hero.mds-money--shrunk')).not.toBeNull();
+    // the shrunk hero rule sits after the hero rule, so the step-down still wins
+    const shrunkIdx = css.indexOf('.mds-money--hero.mds-money--shrunk');
+    expect(shrunkIdx).toBeGreaterThan(heroIdx);
   });
 });
 
@@ -491,5 +501,39 @@ describe('Money 79(ز)/ف2 — three decimals and grouping ALWAYS (MICRO-POLISH-
   it('the negative keeps the real minus with the full digits («−3.000 د»)', () => {
     const { container } = render(<Money value={-3} />);
     expect(container.querySelector('.mds-money-value')?.textContent).toBe('−3.000');
+  });
+});
+
+describe('Money unit option (البند 191 — §2.1 MICRO-MONEY-3.0)', () => {
+  afterEach(() => cleanup());
+
+  it('unit="none" drops the «د» span alone — the number and the reader keep their shape', () => {
+    const { container } = render(<Money value="275.750" unit="none" />);
+    expect(container.querySelector('.mds-money-integer')?.textContent).toBe('275');
+    expect(container.querySelector('.mds-money-fraction')?.textContent).toBe('.750');
+    expect(container.querySelector('.mds-money-unit')).toBeNull();
+    // the reader keeps the FULL words with the currency
+    expect(container.querySelector('.mds-visually-hidden')?.textContent).toContain('دينار');
+  });
+
+  it('the default still renders the unit («275.750 د»)', () => {
+    const { container } = render(<Money value="275.750" />);
+    expect(container.querySelector('.mds-money-unit')?.textContent).toBe('د');
+  });
+
+  it('unit="none" drops the unit in the hidden state too — «••••» alone (the day-header form)', () => {
+    const { container } = render(
+      <AmountVisibilityProvider hidden>
+        <Money value="275.750" unit="none" />
+      </AmountVisibilityProvider>,
+    );
+    expect(container.querySelector('.mds-money-visual')?.textContent).toBe('••••');
+    expect(container.querySelector('.mds-money-unit')).toBeNull();
+  });
+
+  it('unit="none" with a direction keeps the meaning\'s color — the header totals may be colored', () => {
+    const { container } = render(<Money value="275.750" direction="in" unit="none" />);
+    expect(container.querySelector('.mds-money--in')).not.toBeNull();
+    expect(container.querySelector('.mds-money-unit')).toBeNull();
   });
 });

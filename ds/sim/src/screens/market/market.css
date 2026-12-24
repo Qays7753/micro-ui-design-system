@@ -293,16 +293,10 @@
   grid-template-columns: 1fr;
 }
 
-/* خط 200% (§5): الصورة المصغرة تنتقل فوق النص (الصف عمودياً) —
-   والزر بعرض الصف. */
-[data-sim-font='200'] .sim-market-mine .mds-order-row-content {
-  flex-direction: column;
-  align-items: stretch;
-}
-[data-sim-font='200'] .sim-market-mine .mds-order-row-action {
-  inline-size: 100%;
-  max-inline-size: none;
-}
+/* خط 200% (§5): قاعدتا صف الطلب (الصورة فوق النص والزر بعرض الصف)
+   نُقلتا إلى OrderRow.css نفسها (الجزء 2ج3 — بقاعدة
+   [data-text-scale='200'] يعرفها المكوّن من أي سلف، والجذر يزرعها مع
+   مفتاح المحاكاة) — ما بقي هنا قواعد حاويات الشاشة نفسها فقط. */
 
 /* بطاقة البدء (S-01 للمبتدئ). */
 .sim-market-start {

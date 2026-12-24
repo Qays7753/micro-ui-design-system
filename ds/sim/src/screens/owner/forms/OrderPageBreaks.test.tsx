@@ -169,7 +169,13 @@ describe('أعطال صفحة الطلب — conf90', () => {
     await settle(300);
     // الفحص على الأزرار وحدها — السجل المالي يذكر «تحصيل»
     // بحق (حركة التحصيل المسجلة).
-    const buttons = [...document.querySelectorAll('button')].map((b) => (b.textContent ?? '').trim());
+    /* conf95 ب1: السجل المالي صار MovementRow فصار صفه
+       زرًا يحمل كلمة العملية (تحصيل) في caption — نستثني
+       أزرار السجل (.mds-movement-row) من فحص «لا زر
+       تحصيل»، ونبقي كل الأزرار الأخرى والشريط. */
+    const buttons = [...document.querySelectorAll('button')]
+      .filter((b) => !b.closest('.mds-movement-row'))
+      .map((b) => (b.textContent ?? '').trim());
     const bar = [...document.querySelectorAll('.mds-action-bar')].map((b) => b.textContent ?? '');
     const actionable = buttons.join('|') + '|' + bar.join('|');
     expect(actionable).not.toContain('تحصيل');
