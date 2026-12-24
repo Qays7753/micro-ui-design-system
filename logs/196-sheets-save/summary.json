@@ -1,0 +1,74 @@
+{
+  "chromium": {
+    "ok": true,
+    "error": null,
+    "flows": [
+      {
+        "flow": "مصروف أو شراء",
+        "drawer": "مصروف",
+        "total_before": "595.500",
+        "total_after": "550.500",
+        "delta_fils": 45000,
+        "expected_fils": 45000,
+        "exactly_once": true,
+        "sheet_closed": true
+      },
+      {
+        "flow": "تحصيل أو سداد",
+        "drawer": "تحصيل",
+        "total_before": "550.500",
+        "total_after": "600.500",
+        "delta_fils": -50000,
+        "expected_fils": -50000,
+        "exactly_once": true,
+        "sheet_closed": true
+      },
+      {
+        "flow": "إيداع أو سحب شخصي",
+        "drawer": "إيداع",
+        "total_before": "600.500",
+        "total_after": "625.500",
+        "delta_fils": -25000,
+        "expected_fils": -25000,
+        "exactly_once": true,
+        "sheet_closed": true
+      }
+    ]
+  },
+  "webkit": {
+    "ok": true,
+    "error": null,
+    "flows": [
+      {
+        "flow": "مصروف أو شراء",
+        "drawer": "مصروف",
+        "total_before": "595.500",
+        "total_after": "550.500",
+        "delta_fils": 45000,
+        "expected_fils": 45000,
+        "exactly_once": true,
+        "sheet_closed": true
+      },
+      {
+        "flow": "تحصيل أو سداد",
+        "drawer": "تحصيل",
+        "total_before": "550.500",
+        "total_after": "600.500",
+        "delta_fils": -50000,
+        "expected_fils": -50000,
+        "exactly_once": true,
+        "sheet_closed": true
+      },
+      {
+        "flow": "إيداع أو سحب شخصي",
+        "drawer": "إيداع",
+        "total_before": "600.500",
+        "total_after": "625.500",
+        "delta_fils": -25000,
+        "expected_fils": -25000,
+        "exactly_once": true,
+        "sheet_closed": true
+      }
+    ]
+  }
+}
