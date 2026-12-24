@@ -24,6 +24,7 @@ import { usePress } from '../../lib/use-press';
 import { useAmountVisibility } from '../../lib/amount-visibility';
 import { getMoneyTexts } from '../../i18n/ar';
 import { SparklineSvg } from '../../lib/sparkline';
+import { MoneyInIcon, MoneyOutIcon } from '../../icons';
 import { rowMotionAttrs, useRowLandedEnd } from '../../motion/row-motion';
 import { amountComparable, useValueSwap } from '../../motion/use-value-swap';
 import type { TileProps } from './Tile.types';
@@ -43,6 +44,10 @@ export function Tile({
   tone = 'start',
   corner,
   contentHeight = false,
+  align = 'start',
+  direction,
+  status,
+  amountBand,
   landed,
   onLandedEnd,
   onPress,
@@ -108,12 +113,36 @@ export function Tile({
      * the height follows the content and the row squares stretch to
      * the tallest (the grid's written align-items: stretch). */
     contentHeight ? 'mds-tile--height-content' : '',
+    /* القرار 88 (بطاقات المال §6): the money-tile variant + the
+     * amount band (§2) — both classes carry CSS anatomy only; the
+     * value itself is the host's Money node (size="inherit"). */
+    align === 'center' ? 'mds-tile--center' : '',
+    amountBand ? `mds-tile--amount-${amountBand}` : '',
     isPressed ? 'mds-tile--pressed' : '',
     disabled ? 'mds-tile--disabled' : '',
     className,
   ]
     .filter(Boolean)
     .join(' ');
+  /* القرار 88 §1/§6: the name row's END mark — the host's box icon when
+   * passed, else the money circle the direction names (filled for in,
+   * outline for out; gray with hidden amounts, §5 — the shape stays,
+   * البند 192's own rule). The circle never wraps a box icon. */
+  const mark =
+    leading ??
+    (direction ? (
+      <span
+        className={[
+          'mds-tile-money-circle',
+          direction === 'in' ? 'mds-tile-money-circle--in' : 'mds-tile-money-circle--out',
+          hidden ? 'mds-tile-money-circle--hidden' : '',
+        ]
+          .filter(Boolean)
+          .join(' ')}
+      >
+        {direction === 'in' ? <MoneyInIcon /> : <MoneyOutIcon />}
+      </span>
+    ) : null);
 
   return (
     <button
@@ -131,7 +160,7 @@ export function Tile({
       {...rest}
     >
       <span className="mds-tile-header">
-        {leading ? <span className="mds-tile-header-icon" aria-hidden="true">{leading}</span> : null}
+        {mark ? <span className="mds-tile-header-icon" aria-hidden="true">{mark}</span> : null}
         <span className="mds-tile-header-label mds-type-label">{label}</span>
         {state ? (
           <span className="mds-tile-dot" role="img" aria-label={caption ?? ''} />
@@ -183,8 +212,16 @@ export function Tile({
         </span>
         ) : null}
         {/* R3 (check 21): the tile's line («اليوم · التالي 4:00 م») —
-            the time digits isolated, the words outside. */}
-        {trailing ? <span className="mds-tile-line mds-type-caption">{IsolatedText({ text: trailing })}</span> : null}
+            the time digits isolated, the words outside.
+            القرار 88 §1/§6: in the money-tile variant the 24-high line
+            is RESERVED ALWAYS (empty word or none — the four amounts
+            stay on one line), and a `status` badge takes the line over
+            the `trailing` word («تحت الصفر» under the red number). */}
+        {align === 'center' || trailing ? (
+          <span className="mds-tile-line mds-type-caption">
+            {status ?? (trailing ? IsolatedText({ text: trailing }) : null)}
+          </span>
+        ) : null}
       </span>
     </button>
   );

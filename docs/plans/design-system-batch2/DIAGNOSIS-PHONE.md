@@ -1815,3 +1815,24 @@
 - **الدليل على أنه ليس من عمل الخامس:** ملفات الخامس (جناح اسأل وحده + فعل مضاف في الموزّع + Toast في App لا يُركّب في هذا الاختبار) لا تلمس OrdersScreen ولا usePress ولا helper ‏press؛ والفشل ظهر أول مرة على الشجرة المدموجة مع كود الرابع نفسه (قبل أي رفع للخامس على main).
 - **المطلوب عند صاحبه (الوكيل الرابع):** تثبيت الكبسة في الاختبار أو في usePress (كبت التكرار داخل نافذة الاستجابة كما في AskDraftCard ك8) — وإثبات حي باللمس أن السهم لا يقفز شهرين على الجهاز.
 - **الحالة:** مفتوح عند الوكيل الرابع. أدلة الخامس: النصان المتناقضان لنتيجة الملف الواحد في الجولة نفسها (10/10 ثم 1 فاشل) في سجل /tmp للجولة، و«994/997» في الجولة الكاملة بعد الدمج.
+
+### 200. تسعة أسماء رموز قديمة غير معرَّفة في مكوّنات المكتبة عند الأول، وقالب ديناميكي واحد موثق (رصده الوكيل الرابع ببوابة mds-vars الجديدة — أمر ما-قبل-0.20.0 البند 5، 25/12/2026)
+- **الرصد (الرابع):** البوابة الجديدة tools/mds-vars-check.py (كل var(--mds-*) مستعمل في ds/src وds/sim/src معرَّف فعلاً — مضافة إلى check-all) وجدت 26 اسمًا غير معرَّف. أصلح الرابع ملكه فوراً (ListingCard: --mds-type-number-font → --mds-type-number-lg-font و--mds-color-role-focus-ring → --mds-role-focus-ring وحذف حشوة --mds-size-entity-image-edge التي لم توجد قط — الرمز الحقيقي entity-image-edge لون)، والمشترك sim.css (عشرة: text-signal → brand-signal-text، وr-full → radius-full، وsurface-card → surface، وسطحي canvas، والتراث الميت: element-to-element→space-8 وtype-money→type-body وborder-strong→border-field وradius-control→radius-entity-44 وtext-tertiary→text-secondary) وpricing.css (size-action-bar → صيغة الزر+الحشوة، radius-entity → radius-md).
+- **الباقي عند الأول (قائمة الدين في البوابة ALLOWLIST_UNDEFINED — لا تُضاف إليها أسماء جديدة):**
+  - RouteLine.css:41 `--mds-color-border-draft` ← المقترح `--mds-role-draft-edge`
+  - ChoiceGrid.css:122 `--mds-color-border-faint` ← المقترح `--mds-color-surface-edge`
+  - ContactBar.css:142 `--mds-color-border-hairline` ← المقترح `--mds-color-line-table`
+  - StatusTrack.css وmotion.css `--mds-color-surface-track` ← المقترح `--mds-color-track`
+  - Statement.css `--mds-role-line-table` ← المقترح `--mds-color-line-table`
+  - DatePicker وDurationPicker وFundPicker وPartyPicker `--mds-type-label-color` ← المقترح `--mds-color-text-secondary`
+  - DebtCard وFundCard وHeroSurface وMovementRow `--mds-space-2xs` ← المقترح `--mds-space-2`
+  - خطافان بسقوط بديل يعملان: Sheet.css:390 `--mds-page-dir` (بديل -1) وmotion.css:380 `--mds-landed-fade-to` (بديل transparent) — يكفي تعريف افتراضي في :root بقيمة السقوط نفسها ليسقطا من القائمة.
+  - قالب ديناميكي واحد: use-expand-in-place.ts:142/170 `var(${clipRadiusVar})` ومستدعواه InsightCard:57 وReviewCard:64 يمرران '--mds-radius-lg' المعرَّف — يوثق في ALLOWLIST_DYNAMIC حتى يُفك القالب أو يقبل الشكل.
+- **الأثر:** بلا سقوط بديل تصبح القاعدة كلها غير صالحة (لا حد يُرسم، لا لون يسري) — عيوب بصرية صامتة على main اليوم؛ وبالسقوط البديل يعمل الشكل لكن الاسم غير المعرف يفلت من الفحص.
+- **الحالة:** مفتوحة عند الوكيل الأول (مكوّناته مكتبية نشطة هذه الجولة فلم يمسسها الرابع). إغلاقها يتقلص معه قائمة البوابة إلى الصفر.
+
+### 201. اختبار رحلة اسأل «بدون اسم» يفشل على main: يتوقع زر «المحفظة» التي حذفها قرار المالك (رصده الوكيل الرابع قبل رفع مايكرو — أمر ما-قبل-0.20.0، 25/12/2026)
+- **الرصد (الرابع):** على main النقي (f00e443ff — قبل أي تغيير مصدر من الرابع هذه الجولة) `src/ask/journey.test.tsx > أسئلة الأشخاص فيها «بدون اسم» — رحلة البيع تكمل بلا عميل` يفشل: «Unable to find an accessible element with the role button and name المحفظة» (السطر 228 يضغط «المحفظة» في رحلة البيع). حذف المحفظة (قرار المالك، 9ffdf23c8: FUNFS صندوقان) لم يُحدَّث اختبار الرحلة. الجولة الكاملة عند الرابع الآن: المحاكاة 1003/1004 والفاشل هذا وحده — يمنع «لا اختبار فاشل على main» في رفع أي وكيل.
+- **صاحب الملف:** جناح اسأل كله للخامس (journey.test.tsx وjourney.ts ملفاه) — والحذف من الثالث بقرار المالك.
+- **المطلوب عند الخامس:** تحديث توقع الرحلة إلى الصندوقين الباقيين (درج الكاش/الحساب) بلا أي مساس بمنطق الرحلة نفسها.
+- **الحالة:** مفتوحة عند الوكيل الخامس. دليل الرابع: تشغيل الملف على main النقي وفي شجرته (النص نفسه في الحالين).

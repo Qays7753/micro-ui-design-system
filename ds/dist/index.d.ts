@@ -36,6 +36,7 @@ export * from './components/VoiceInput';
 export * from './components/SlideToConfirm';
 export * from './components/PriceTierBuilder';
 export * from './components/KeyValueList';
+export * from './components/BeforeAfter';
 export * from './components/DataTable';
 export * from './components/Disclosure';
 export * from './components/ActivityLog';

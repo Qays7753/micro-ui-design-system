@@ -212,7 +212,7 @@ test('D-03/D-04 (إصلاح الأسلاك): بعد الإرسال المقدم�
   await press(screen.getByText('ورشة الياسمين للخياطة'));
   await press(screen.getByRole('button', { name: 'القائمة' }));
   await press(screen.getByText('قدّم كسائق'));
-  expect(screen.getByText('أنت سائق في Micro')).toBeTruthy();
+  expect(screen.getByText('أنت سائق في مايكرو')).toBeTruthy();
   expect(screen.getAllByText(/رقمك/).length).toBeGreaterThanOrEqual(1);
   expect(screen.getByText('مهام يومك الأول')).toBeTruthy();
   // أول مهمة تفتح صفحة الإشعارات (G-05 — خطة 1.4؛ تعمل افتراضياً فخطوة

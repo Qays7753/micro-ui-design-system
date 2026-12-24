@@ -83,6 +83,7 @@
   --radius-entity-44: var(--mds-radius-entity-44);
   --radius-entity-64: var(--mds-radius-entity-64);
   --radius-nested-min: var(--mds-radius-nested-min);
+  --radius-money-tile: var(--mds-radius-money-tile);
 
   --font-display: var(--mds-font-display);
   --font-text: var(--mds-font-text);
@@ -139,4 +140,31 @@
   --text-tab-badge: var(--mds-type-tab-badge-size);
   --text-tab-badge--line-height: var(--mds-type-tab-badge-line);
   --text-tab-badge--font-weight: var(--mds-type-tab-badge-weight);
+  --text-money-tile-name: var(--mds-type-money-tile-name-size);
+  --text-money-tile-name--line-height: var(--mds-type-money-tile-name-line);
+  --text-money-tile-name--font-weight: var(--mds-type-money-tile-name-weight);
+  --text-money-tile-amount-a: var(--mds-type-money-tile-amount-a-size);
+  --text-money-tile-amount-a--line-height: var(--mds-type-money-tile-amount-a-line);
+  --text-money-tile-amount-a--font-weight: var(--mds-type-money-tile-amount-a-weight);
+  --text-money-tile-amount-b: var(--mds-type-money-tile-amount-b-size);
+  --text-money-tile-amount-b--line-height: var(--mds-type-money-tile-amount-b-line);
+  --text-money-tile-amount-b--font-weight: var(--mds-type-money-tile-amount-b-weight);
+  --text-money-tile-amount-c: var(--mds-type-money-tile-amount-c-size);
+  --text-money-tile-amount-c--line-height: var(--mds-type-money-tile-amount-c-line);
+  --text-money-tile-amount-c--font-weight: var(--mds-type-money-tile-amount-c-weight);
+  --text-money-tile-amount-a-compact: var(--mds-type-money-tile-amount-a-compact-size);
+  --text-money-tile-amount-a-compact--line-height: var(--mds-type-money-tile-amount-a-compact-line);
+  --text-money-tile-amount-a-compact--font-weight: var(--mds-type-money-tile-amount-a-compact-weight);
+  --text-money-tile-amount-b-compact: var(--mds-type-money-tile-amount-b-compact-size);
+  --text-money-tile-amount-b-compact--line-height: var(--mds-type-money-tile-amount-b-compact-line);
+  --text-money-tile-amount-b-compact--font-weight: var(--mds-type-money-tile-amount-b-compact-weight);
+  --text-money-tile-amount-c-compact: var(--mds-type-money-tile-amount-c-compact-size);
+  --text-money-tile-amount-c-compact--line-height: var(--mds-type-money-tile-amount-c-compact-line);
+  --text-money-tile-amount-c-compact--font-weight: var(--mds-type-money-tile-amount-c-compact-weight);
+  --text-money-tile-unknown: var(--mds-type-money-tile-unknown-size);
+  --text-money-tile-unknown--line-height: var(--mds-type-money-tile-unknown-line);
+  --text-money-tile-unknown--font-weight: var(--mds-type-money-tile-unknown-weight);
+  /* type.money-fils-small-size: no single size (see --mds-type-money-fils-small-size-size-by-mark-*). */
+  /* type.money-fils-small-weight: no single size (see --mds-type-money-fils-small-weight-size-by-mark-*). */
+  /* type.money-fils-small-opacity: no single size (see --mds-type-money-fils-small-opacity-size-by-mark-*). */
 }

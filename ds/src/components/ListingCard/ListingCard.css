@@ -40,8 +40,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  /* the entity-image-edge inset lives on the photo itself */
-  padding: var(--mds-size-entity-image-edge);
+  /* the photo runs edge-to-edge (R2 §2: 1:1 to the card edges) — the old
+     --mds-size-entity-image-edge never existed (the real entity-image-edge
+     token is a color), and its invalid padding computed to 0 which is the
+     designed look, so it is gone entirely. */
 }
 
 /* Owner decision (REPORT-B fix round 2, amending §5.1): the no-photo
@@ -182,7 +184,7 @@
   align-items: baseline;
   gap: var(--mds-space-4);
   color: var(--mds-color-text-primary);
-  font-family: var(--mds-type-number-font);
+  font-family: var(--mds-type-number-lg-font);
   font-variant-numeric: tabular-nums;
 }
 
@@ -247,7 +249,7 @@
 /* Focus ring (2.1.1 states table): ring.width in role.focus-ring
    with the focus-ring offset, radius.lg. */
 .mds-listing-card--market:focus-visible {
-  outline: var(--mds-border-focus-ring-width) solid var(--mds-color-role-focus-ring);
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
   outline-offset: var(--mds-border-focus-ring-offset);
   border-radius: var(--mds-radius-lg);
 }

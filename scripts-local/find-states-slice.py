@@ -15,7 +15,7 @@ STANDALONE = ROOT / 'previews' / 'ds-lab' / 'standalone.html'
 
 JS = """() => {
   const els = Array.from(document.querySelectorAll('button, [role="button"]'));
-  const marks = ['context-bar-main', 'money-hero', 'money-md'];
+  const marks = ['context-bar-main', 'money-hero', 'money-md', 'before-after-changes', 'before-after-below', 'before-after-idle', 'before-after-hidden', 'period-card-current', 'period-card-far'];
   const out = [];
   els.forEach((el, i) => {
     const host = el.closest('[data-ds-check]');
@@ -34,7 +34,7 @@ def main():
     try:
         with browser_session('chromium') as session:
             page = session.page(viewport={'width': 360, 'height': 780})
-            page.goto(server.url(STANDALONE.name) , wait_until='load', timeout=30000)
+            page.goto(server.url(STANDALONE.name) + '?view=catalog&tools=1', wait_until='load', timeout=30000)
             wait_lab_ready(page, timeout_ms=15000)
             r = page.evaluate(JS)
             print('total interactive:', r['total'])
