@@ -95,6 +95,10 @@ export function TransferRow({
        divider's lead (44 + gap) can follow it in CSS; the circle 28
        lead is the default (القرار 85 §3). */
     mark !== undefined ? 'mds-transfer-row--with-mark' : '',
+    /* §6 (القرار 85 — البند 192): hidden amounts — the transfer circle
+       keeps its composite shape but rests gray like every meaning's
+       color. */
+    hiddenForReader ? 'mds-transfer-row--amounts-hidden' : '',
     className,
   ]
     .filter(Boolean)
