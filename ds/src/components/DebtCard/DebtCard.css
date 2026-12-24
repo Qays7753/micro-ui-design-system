@@ -84,6 +84,14 @@
   color: var(--mds-role-money-out);
 }
 
+/* §6 (القرار 85 — البند 192): hidden amounts — the debt circle beside
+   the amount keeps its shape (filled/hollow) but rests text-secondary;
+   the meaning's color goes with the amount, the shape stays for the
+   color-blind reading (§3). */
+.mds-debt-card--amounts-hidden .mds-debt-card-circle {
+  color: var(--mds-color-text-secondary);
+}
+
 .mds-debt-card-progress {
   margin-top: var(--mds-space-12);
 }

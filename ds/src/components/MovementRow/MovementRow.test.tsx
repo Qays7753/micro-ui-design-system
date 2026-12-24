@@ -228,4 +228,22 @@ describe('MovementRow — القرار 78(د) (بعد مراجعة 0.17.5 على
     fireEvent.click(row, { button: 0 });
     expect(onPress).toHaveBeenCalledTimes(1);
   });
+
+  it('§6 (البند 192): with the amounts hidden the circle rests gray — the root carries the hidden modifier and the CSS rule wins the direction colors', () => {
+    const { container } = render(
+      <AmountVisibilityProvider hidden>
+        <MovementRow label="بيع" value="500" direction="in" />
+      </AmountVisibilityProvider>,
+    );
+    // the modifier rides the root; the direction class stays (the shape reads on)
+    expect(container.querySelector('.mds-movement-row--amounts-hidden')).not.toBeNull();
+    expect(container.querySelector('.mds-movement-row--in')).not.toBeNull();
+    // and the CSS: the gray rule sits AFTER the direction and state rules
+    const css = readFileSync(join(__dirname, 'MovementRow.css'), 'utf8');
+    const inIdx = css.indexOf('.mds-movement-row--in .mds-movement-row-icon');
+    const hiddenIdx = css.indexOf('.mds-movement-row--amounts-hidden .mds-movement-row-icon');
+    expect(inIdx).toBeGreaterThan(-1);
+    expect(hiddenIdx).toBeGreaterThan(inIdx);
+    expect(css).toMatch(/\.mds-movement-row--amounts-hidden \.mds-movement-row-icon\s*\{[^}]*--mds-color-text-secondary/s);
+  });
 });

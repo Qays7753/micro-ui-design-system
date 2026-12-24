@@ -24,6 +24,7 @@ import { useState } from 'react';
 import { arabicCount } from '../../lib/arabicCount';
 import { useSim, useSimDispatch } from '../../state/store';
 import { bookingNumber, driverNumber } from '../../data/bookings';
+import { OWNER_CONTACT_PHONE } from '../../data/contact';
 import {
   ActivityLogOf,
   ContactBarOf,
@@ -116,7 +117,7 @@ export function DriverBookingScreen() {
           actions={actions}
           contactBar={
             <ContactBar
-              value={state.bookingDrivers.find((d) => d.id === b.driverId) === null ? '' : projectPhoneOf(b)}
+              value={state.bookingDrivers.find((d) => d.id === b.driverId) === null ? '' : projectPhoneOf()}
               label={project}
               showNumber={false}
               message={waMessage}
@@ -155,7 +156,7 @@ export function DriverBookingScreen() {
               caption="صاحب المشروع"
             />
           </Surface>
-          <ContactBarOf phone={projectPhoneOf(b)} name={project} message={waMessage} density="large" />
+          <ContactBarOf phone={projectPhoneOf()} name={project} message={waMessage} density="large" />
         </Section>
 
         <Section label="الطلب">
@@ -216,9 +217,10 @@ export function DriverBookingScreen() {
   );
 }
 
-/** هاتف صاحب المشروع في بيانات المحاكاة (الورشة). */
-function projectPhoneOf(b: { project: string }): string {
-  return b.project === 'yasmine' ? '0791112233' : '0785550142';
+/** هاتف صاحب المشروع في بيانات المحاكاة — رقم المالك المشترك للتواصل
+ * (قرار المالك: كل رقم يُتصل به في المحاكاة رقم المالك نفسه). */
+function projectPhoneOf(): string {
+  return OWNER_CONTACT_PHONE;
 }
 
 function DriverMenuSheet({

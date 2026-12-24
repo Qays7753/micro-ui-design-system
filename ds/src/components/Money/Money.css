@@ -1,6 +1,7 @@
 /*
  * Money.css — BRIEF 8 + 23.22. Every value is a token reference; no raw
- * hex/px/ms in this file (ds-raw-values). md = amount-row, lg = number-lg.
+ * hex/px/ms in this file (ds-raw-values). md = amount-row, lg = number-lg,
+ * hero = display-hero.
  */
 
 /* :not(.mds-number-lg) — the lg size composes the shared number-lg class
@@ -26,6 +27,25 @@
   font-size: var(--mds-type-number-lg-size);
   line-height: var(--mds-type-number-lg-line);
   font-weight: var(--mds-type-number-lg-weight);
+}
+
+/* MICRO-ASK-CHAT-1.0 §5.1: the «اسأل» card's prominent value —
+   type.display-hero 40/48/500 (القرار 85 §8: one per card).
+   DIAGNOSIS #193: the base rule .mds-money:not(.mds-number-lg) (0,2,0)
+   swallowed the old .mds-money--hero (0,1,0) — size="hero" rendered
+   amount-row 16 instead of display-hero 40. The compound selector
+   reaches the base rule's specificity and, sitting later in this sheet,
+   out-cascades it; the §8-1 shrunk rules below stay after it and keep
+   winning their round (hero 40 → number-lg 28 when > 7 خانات). */
+.mds-money.mds-money--hero {
+  font-family: var(--mds-type-display-hero-font);
+  font-size: var(--mds-type-display-hero-size);
+  line-height: var(--mds-type-display-hero-line);
+  font-weight: var(--mds-type-display-hero-weight);
+}
+
+.mds-money--hero .mds-money-skeleton {
+  height: var(--mds-type-display-hero-line);
 }
 
 .mds-money.mds-money--disabled {
@@ -176,7 +196,8 @@
 /* §8 fix 1 (القرار 85): a number above 7 خانات shrinks ONE step and
    never leaves its tile — lg 28 → title-section's 22 (the display
    family keeps its own 500 weight), hero 40 → number-lg 28 (the same
-   step HeroSurface's own value takes). */
+   step HeroSurface's own value takes). The shrunk selectors (0,2,0) sit
+   AFTER the hero compound rule above, so a long hero still steps down. */
 .mds-money--lg.mds-money--shrunk {
   font-size: var(--mds-type-title-section-size);
   line-height: var(--mds-type-title-section-line);
@@ -209,19 +230,6 @@
     font-size: var(--mds-type-amount-row-size);
     line-height: var(--mds-type-amount-row-line);
   }
-}
-
-/* MICRO-ASK-CHAT-1.0 §5.1: the «اسأل» card's prominent value —
-   type.display-hero 40/48/500 (القرار 85 §8: one per card). */
-.mds-money--hero {
-  font-family: var(--mds-type-display-hero-font);
-  font-size: var(--mds-type-display-hero-size);
-  line-height: var(--mds-type-display-hero-line);
-  font-weight: var(--mds-type-display-hero-weight);
-}
-
-.mds-money--hero .mds-money-skeleton {
-  height: var(--mds-type-display-hero-line);
 }
 
 .mds-money-missing {
