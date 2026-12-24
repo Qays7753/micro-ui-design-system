@@ -46,6 +46,15 @@
   color: var(--mds-color-disabled-fg);
 }
 
+/* §6 (القرار 85 — البند 192): hidden amounts — the composite transfer
+   circle keeps its shape (filled disc + the arrows) but rests
+   text-secondary; the brand-signal tint is a meaning's color and goes
+   with the amount. After the disabled rule, Money's own cascade
+   order (hidden last). */
+.mds-transfer-row--amounts-hidden .mds-transfer-row-icon {
+  color: var(--mds-color-text-secondary);
+}
+
 /* §8 fix 2 (القرار 85)، مصحّح بعد قياس المنسق: flex-basis:auto كانت
    تُبطل التقلّص نفسه — flex-wrap الصف تُنزل عمود المبلغ تحت المسار
    قبل أن يضغط العمود النصي، فيبقى المسار كاملاً بسطر واحد والمبلغ
