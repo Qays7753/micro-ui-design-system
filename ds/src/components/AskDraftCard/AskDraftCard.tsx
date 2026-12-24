@@ -356,7 +356,14 @@ export function AskDraftCard({
               <span className="mds-ask-draft-receipt-title mds-type-body-strong">{title}</span>
               {value !== undefined ? (
                 typeof value === 'number' ? (
-                  <Money value={value} size="md" direction={direction} muted />
+                  /* §2.6 (القرار 85): الإيصال يأخذ لونه — والمطفأة الرمادية
+                   * للإيصالات الميتة وحدها (أُلغي/تراجعت/قديم — §5.3). */
+                  <Money
+                    value={value}
+                    size="md"
+                    direction={direction}
+                    muted={state === 'cancelled' || state === 'undone' || state === 'expired'}
+                  />
                 ) : (
                   <span className="mds-ask-draft-receipt-value mds-type-body-strong">{value}</span>
                 )

@@ -252,7 +252,7 @@ function answerTextOf(
               ? piece.text
               : piece.t === 'amount'
                 ? `${hidden ? '—' : moneyText(piece.fils)} د`
-                : `${piece.signed > 0 ? `+${piece.signed}` : piece.signed}%`,
+                : `${Math.abs(piece.signed)}`,
           )
           .join(''),
       );
@@ -309,6 +309,27 @@ function suggestionPool(role: string, asked: Set<string>): AskSuggestion[] {
     ...all.filter((q) => !priority.includes(q)),
   ];
   return ordered.map((text) => ({ text, icon: SUGGESTION_ICONS[text] }));
+}
+
+/** القرار 85 §2.6 (اسأل): معنى النتيجة المحسوبة من سطر الطريق نفسه —
+ *  «حركات «داخل»» دخل، و«خارج» خرج، و«تحويل» تحويل؛ وما سوى ذلك
+ *  فعادي («إن لم يُعرف المعنى فعادي») — الجملة المكتوبة تبقى بلون
+ *  النص دائماً. */
+function computedDirectionOf(source: string): 'in' | 'out' | 'transfer' | undefined {
+  if (source.includes('داخل')) return 'in';
+  if (source.includes('خارج')) return 'out';
+  if (source.includes('تحويل')) return 'transfer';
+  return undefined;
+}
+
+/** القرار 85 §2.6: معنى أعمدة الجدول من رأسه — «الداخل» و«المدفوع»
+ *  دخل (و«المتبقي» مستحق لك)، و«الخارج» خرج؛ وأرصدة الصناديق وكل ما
+ *  سواها عادي. */
+function tableDirectionOf(headers: readonly string[]): 'in' | 'out' | undefined {
+  const head = headers.join('·');
+  if (head.includes('الداخل') || head.includes('المدفوع') || head.includes('المتبقي')) return 'in';
+  if (head.includes('الخارج')) return 'out';
+  return undefined;
 }
 
 /** عنوان البطاقة وسطر Toast بحسب الفعل (§5.1/§6). */
@@ -744,7 +765,9 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
     dispatch({ type: 'ui/askSubmit', question: q });
   };
 
-  const amountNode = (fils: number): ReactNode => <Money value={moneyText(fils)} />;
+  const amountNode = (fils: number, direction?: 'in' | 'out'): ReactNode => (
+    <Money value={moneyText(fils)} direction={direction} />
+  );
 
   // K2.4: أسئلة الاقتراح — تحت آخر جواب حتى 3 (بلا ما سُأل)، وتختفي
   // ما دام سؤال أو بطاقة ينتظر (ك3 — وأثناء التسجيل داخل اللوحة).
@@ -804,9 +827,14 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
               piece.t === 'word' ? (
                 <span key={k}>{piece.text}</span>
               ) : piece.t === 'amount' ? (
+                /* §2.6 (القرار 85): المبلغ داخل الجملة بلون النص — الفعل
+                   يقول الاتجاه («دفعت 3.000»). */
                 <bdi key={k} dir="ltr">{hidden ? '—' : moneyText(piece.fils)} د</bdi>
               ) : (
-                <bdi key={k} dir="ltr">{piece.signed > 0 ? `+${piece.signed}` : piece.signed}%</bdi>
+                /* §2.6: النسبة ليست مبلغاً — رقم مجرد بلا «+» ولا إشارة
+                   («18% أعلى من أمس»): علامة % تأتي من كلمة المحرك
+                   المجاورة لا من هنا (رُصد حياً: إضافتها هنا تضاعفها). */
+                <bdi key={k} dir="ltr">{Math.abs(piece.signed)}</bdi>
               ),
             )}
           </p>
@@ -818,6 +846,9 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
             key={j}
             label="النتيجة"
             value={hidden ? '—' : moneyText(part.fils)}
+            /* §2.6: النتيجة وحدها تأخذ لونها — المبلغ ومعناه يُمرّران
+               معاً، والمجهول عادي. */
+            direction={computedDirectionOf(part.source)}
             trailing="د"
             items={{ caption: part.source, rows: [] }}
           />
@@ -826,7 +857,9 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
       if (part.kind === 'table') {
         /* 79 (§6، ف8): الجدول بلا صندوق — سطر رأس type.caption بلون
             text-secondary، ثم صفوف بحشوة space.8 عمودياً، والقيمة
-            type.amount-row في النهاية، وفاصل line-table بين الصفوف. */
+            type.amount-row في النهاية، وفاصل line-table بين الصفوف.
+            §2.6 (القرار 85): صفوف الجدول تأخذ ألوانها من معنى رأسها. */
+        const tableDirection = tableDirectionOf(part.headers);
         return (
           <div key={j} className="sim-ask-table">
             <p className="sim-ask-table-head">{part.headers.join(' · ')}</p>
@@ -835,7 +868,7 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
                 <div key={r} className="sim-ask-table-row">
                   <span className="sim-ask-table-label">{'text' in row[0]! ? row[0].text : ''}</span>
                   <span className="sim-ask-table-value">
-                    {row[1] ? ('amount' in row[1] ? amountNode(row[1].amount) : row[1].text) : undefined}
+                    {row[1] ? ('amount' in row[1] ? amountNode(row[1].amount, tableDirection) : row[1].text) : undefined}
                   </span>
                 </div>
               ))}

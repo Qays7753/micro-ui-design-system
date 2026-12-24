@@ -29,7 +29,13 @@
 /* 79 (§6): الرقم أولًا بلا صندوق (ف7) — type.number-lg في text-primary،
    والسياق caption في text-secondary تحته. */
 /* القرار 85 §2.6/§8: the «اسأل» result's number takes the meaning's
-   color through the role tokens; omitted keeps the ordinary ink. */
+   color through the role tokens; omitted keeps the ordinary ink.
+   البند 194 (DIAGNOSIS): القاعدة الأساس قبل المعدّلات — بعدها كانت
+   تلغيها (خصوصية واحدة والترتيب يحكم) فتبقى ألوان المعنى ميتة. */
+.mds-ask-computed-value {
+  color: var(--mds-color-text-primary);
+}
+
 .mds-ask-computed-value--in {
   color: var(--mds-role-money-in);
 }
@@ -44,10 +50,6 @@
 
 .mds-ask-computed-value--loss {
   color: var(--mds-role-money-below);
-}
-
-.mds-ask-computed-value {
-  color: var(--mds-color-text-primary);
 }
 
 .mds-ask-computed-context {

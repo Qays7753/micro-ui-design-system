@@ -18777,7 +18777,7 @@ function vp({
                     /* @__PURE__ */ t(
                       "input",
                       {
-                        className: "mds-ask-panel-amount-input mds-type-number-lg",
+                        className: "mds-ask-panel-amount-input mds-number-lg",
                         inputMode: "none",
                         readOnly: !0,
                         "aria-label": l("ask.amountEntry"),
@@ -19302,7 +19302,19 @@ function jp({
             /* @__PURE__ */ t(U0, { state: o }),
             /* @__PURE__ */ c("span", { className: "mds-ask-draft-receipt-words", children: [
               /* @__PURE__ */ t("span", { className: "mds-ask-draft-receipt-title mds-type-body-strong", children: e }),
-              a !== void 0 ? typeof a == "number" ? /* @__PURE__ */ t(ye, { value: a, size: "md", direction: r, muted: !0 }) : /* @__PURE__ */ t("span", { className: "mds-ask-draft-receipt-value mds-type-body-strong", children: a }) : null,
+              a !== void 0 ? typeof a == "number" ? (
+                /* §2.6 (القرار 85): الإيصال يأخذ لونه — والمطفأة الرمادية
+                 * للإيصالات الميتة وحدها (أُلغي/تراجعت/قديم — §5.3). */
+                /* @__PURE__ */ t(
+                  ye,
+                  {
+                    value: a,
+                    size: "md",
+                    direction: r,
+                    muted: o === "cancelled" || o === "undone" || o === "expired"
+                  }
+                )
+              ) : /* @__PURE__ */ t("span", { className: "mds-ask-draft-receipt-value mds-type-body-strong", children: a }) : null,
               /* @__PURE__ */ t("span", { className: "mds-ask-draft-receipt-note mds-type-caption", children: G })
             ] })
           ] }),

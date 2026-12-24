@@ -45,6 +45,7 @@ function StateProbe() {
  *  وخروج الشاشة عند onDismiss كما يفعل التطبيق (ui/openSheet null):
  *  Toast الهبوط يبقى فوق الشاشات بعد نزول المحادثة (§6 خطوة 9). */
 let dismissScreen: () => void = () => {};
+let reopenScreen: () => void = () => {};
 let simDispatch: ((action: { type: 'toggles/set'; patch: { saveError?: boolean } }) => void) | null = null;
 function renderAskScreen() {
   function Harness() {
@@ -53,6 +54,7 @@ function renderAskScreen() {
     useEffect(() => {
       dispatch({ type: 'role/change', role: 'owner' });
       dismissScreen = () => setOpen(false);
+      reopenScreen = () => setOpen(true);
       simDispatch = dispatch as never;
     }, []);
     return (
@@ -328,5 +330,70 @@ describe('رحلة اسأل — الأفعال (§4/§5/§6)', () => {
     expect((screen.getByLabelText('اكتب سؤالك لمايكرو') as HTMLTextAreaElement).placeholder).toBe(
       'اسأل أو اطلب…',
     );
+  });
+});
+
+describe('رحلة اسأل — ألوان المال (القرار 85 §2.6)', () => {
+  test('س1: الجملة بلون النص، والنتيحة وحدها وصفوف الجدول تأخذان معناها (داخل أخضر)', async () => {
+    renderAskScreen();
+    typeAndSend('كم دخل هذا الأسبوع؟');
+    await settle();
+    // §2.6: الجواب المكتوب جملة — مبلغها بلا مكوّن مالي ولا لون
+    const sentence = document.querySelector('.sim-ask-sentence') as HTMLElement;
+    expect(sentence.querySelector('.mds-money')).toBeNull();
+    // النتيجة وحدها تأخذ لونها: سطر الطريق يقول «حركات «داخل»» → أخضر
+    const computed = document.querySelector('.mds-ask-computed-value') as HTMLElement;
+    expect(computed).not.toBeNull();
+    expect(computed.className).toContain('mds-ask-computed-value--in');
+    // صفوف الجدول: رأسه «اليوم · الداخل» → أخضر
+    const tableMoney = document.querySelector('.sim-ask-table .mds-money') as HTMLElement;
+    expect(tableMoney.className).toContain('mds-money--in');
+  });
+
+  test('س2: أرصدة الصناديق معناها مجهول — النتيجة والجدول عاديان بلا لون', async () => {
+    renderAskScreen();
+    typeAndSend('كم في الصناديق الآن؟');
+    await settle();
+    const computed = document.querySelector('.mds-ask-computed-value') as HTMLElement;
+    expect(computed).not.toBeNull();
+    expect(computed.className).not.toContain('mds-ask-computed-value--in');
+    expect(computed.className).not.toContain('mds-ask-computed-value--out');
+    const tableMoney = document.querySelector('.sim-ask-table .mds-money') as HTMLElement;
+    expect(tableMoney.className).not.toContain('mds-money--in');
+  });
+
+  test('البطاقة والإيصال يأخذان لونهما، والإيصال الميت رمادي، والنسبة بلا «+»', async () => {
+    renderAskScreen();
+    // س1: النسبة في الجملة بلا إشارة «+» (§2.6: ليست مبلغاً)
+    typeAndSend('كم دخل هذا الأسبوع؟');
+    await settle();
+    expect(document.body.textContent).toMatch(/\d+% من الأسبوع الماضي/);
+    expect(document.body.textContent).not.toContain('+');
+    // رحلة مصروف: البطاقة بترولية (خارج) والإيصال المحفوظ بترولي ثم رمادي بعد التراجع
+    await walkToCard();
+    const card = document.querySelector('[data-ds-check="ask-draft-card"]') as HTMLElement;
+    expect(card.querySelector('.mds-money--out')).not.toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'تأكيد' }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(2600);
+    });
+    // المحادثة نزلت (الشاشة أُغلقت كما في التطبيق) — يعاد فتحها
+    // والإيصال المحفوظ آخرها بلونه (كما يفتحه زر «اسأل»).
+    act(() => {
+      reopenScreen();
+    });
+    const receipt = document.querySelector('.mds-ask-draft-card--receipt') as HTMLElement;
+    expect(receipt).not.toBeNull();
+    // §2.6: الإيصال يأخذ لونه — والمطفأة للإيصالات الميتة وحدها
+    expect(receipt.querySelector('.mds-money--out')).not.toBeNull();
+    expect(receipt.querySelector('.mds-money--muted')).toBeNull();
+    // ك11 من الإيصال نفسه (Toast يغطيه اختبار الرحلة): زر الإيصال وحده
+    fireEvent.click(within(receipt).getByRole('button', { name: 'تراجع' }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(300);
+    });
+    // «تراجعت عنه» إيصال ميت: القيمة رمادية (§5.3)
+    const undoneReceipt = document.querySelector('.mds-ask-draft-card--receipt') as HTMLElement;
+    expect(undoneReceipt.querySelector('.mds-money--muted')).not.toBeNull();
   });
 });

@@ -11,8 +11,8 @@
 import { useEffect, useState } from 'react';
 import {
   AskAnswer, AskAboutThis, AskButton, AskComputedResult, AskContextChip, AskDraftCard, AskLimit, AskNavResult,
-  AskPanel, AskReplies, AskUserMessage, Button, CalendarIcon, ContextBar, CopyIcon, FundBankIcon, Metric, Money, MovementRow,
-  NotificationsButton, ObjectCard, OpExpenseIcon, OrderIcon, ProjectSwitcher, Surface, VoiceInput, ar, t,
+  AskPanel, AskReplies, AskUserMessage, AmountVisibilityProvider, Button, CalendarIcon, ContextBar, CopyIcon, FundBankIcon, Metric, Money, MovementRow,
+  NotificationsButton, ObjectCard, OpExpenseIcon, OpSaleIcon, OrderIcon, ProjectSwitcher, Surface, TransferIcon, VoiceInput, ar, t,
 } from '@micro/ds';
 import type { DomainSection } from './index';
 
@@ -732,6 +732,72 @@ function AskDraftCardGarden() {
           <AskDraftCard title="تسجيل مصروف" value={7} rows={rows} state="failed" onPress={() => { }} onEdit={() => { }} onCancel={() => { }} />
           <AskDraftCard title="تسجيل مصروف" value={7} rows={rows} state="unknown" onPress={() => { }} />
           <AskDraftCard title="تسجيل مصروف" value={7} rows={rows} state="offline" onPress={() => { }} onEdit={() => { }} onCancel={() => { }} />
+        </div>
+      </div>
+      {/* القرار 85 (§2.6/§8): البطاقة والإيصال يأخذان لون المعنى — داخل
+          أخضر وخارج بترولي وتحويل تراكوتا، والمخفي يفقد اللون كله
+          («يختفي كل لون» §6) والقيمة نقاط. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">ألوان المال (القرار 85): داخل وخارج وتحويل ومبالغ مخفية</span>
+        <div className="lab-voice-host">
+          <AskDraftCard
+            title="تسجيل بيع"
+            icon={<OpSaleIcon size={20} />}
+            value={25}
+            direction="in"
+            rows={[
+              { label: 'العميل', value: 'رنا العبادي' },
+              { label: 'الصندوق', value: 'الحساب' },
+              { label: 'التاريخ', value: '23/12/2026' },
+            ]}
+            onPress={() => { }}
+            onEdit={() => { }}
+            onCancel={() => { }}
+          />
+          <AskDraftCard
+            title="تسجيل مصروف"
+            icon={<OpExpenseIcon size={20} />}
+            value={7}
+            direction="out"
+            rows={rows}
+            onPress={() => { }}
+            onEdit={() => { }}
+            onCancel={() => { }}
+          />
+          <AskDraftCard
+            title="تحويل بين الصناديق"
+            icon={<TransferIcon size={20} />}
+            value={80}
+            direction="transfer"
+            rows={[
+              { label: 'من', value: 'درج الكاش' },
+              { label: 'إلى', value: 'الحساب' },
+              { label: 'التاريخ', value: '23/12/2026' },
+            ]}
+            onPress={() => { }}
+            onEdit={() => { }}
+            onCancel={() => { }}
+          />
+          <AmountVisibilityProvider hidden>
+            <AskDraftCard
+              title="تسجيل مصروف"
+              icon={<OpExpenseIcon size={20} />}
+              value={7}
+              direction="out"
+              rows={rows}
+              onPress={() => { }}
+              onEdit={() => { }}
+              onCancel={() => { }}
+            />
+            <AskDraftCard
+              title="تسجيل بيع"
+              value={25}
+              direction="in"
+              state="saved"
+              note="الحساب"
+              onPress={() => { }}
+              onUndo={() => { }}
+            />
+          </AmountVisibilityProvider>
         </div>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">الإيصالات الخمسة (§5.4) — «تراجع» يرجع البطاقة</span>
