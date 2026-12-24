@@ -273,10 +273,20 @@ describe('Money القرار 85 (MICRO-MONEY-3.0 — ألوان المال)', ()
     const { container } = render(<Money value="275.750" size="hero" />);
     expect(container.querySelector('.mds-money--hero')).not.toBeNull();
     const css = readFileSync(join(__dirname, 'Money.css'), 'utf8');
-    expect(css).toMatch(/\.mds-money--hero\s*\{[^}]*--mds-type-display-hero-size/s);
+    // DIAGNOSIS #193: the old 0,1,0 rule lost to the base :not(.mds-number-lg)
+    // rule (0,2,0) — hero rendered 16. The compound selector reaches the
+    // base rule's specificity and sits later in the sheet, so it wins.
+    expect(css).toMatch(/\.mds-money\.mds-money--hero\s*\{[^}]*--mds-type-display-hero-size/s);
+    // and it must appear AFTER the base rule in the sheet (cascade order)
+    const baseIdx = css.indexOf('.mds-money:not(.mds-number-lg)');
+    const heroIdx = css.indexOf('.mds-money.mds-money--hero');
+    expect(heroIdx).toBeGreaterThan(baseIdx);
     // hero + a long number steps down to number-lg (§8 fix 1)
     const shrunk = render(<Money value="10697500" size="hero" />);
     expect(shrunk.container.querySelector('.mds-money--hero.mds-money--shrunk')).not.toBeNull();
+    // the shrunk hero rule sits after the hero rule, so the step-down still wins
+    const shrunkIdx = css.indexOf('.mds-money--hero.mds-money--shrunk');
+    expect(shrunkIdx).toBeGreaterThan(heroIdx);
   });
 });
 
