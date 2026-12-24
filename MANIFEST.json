@@ -1510,7 +1510,7 @@
   "tools/light-data-check.py": "a0e864bec1d018a2fe6e155ef075741a1d2bfdf22d12454614c00fd844df2d53",
   "tools/light-release-check.py": "9986d7fde25bb1761a229fb859ef7a355e17a3d861c19b3d385a27e7ea66d633",
   "tools/light-static-check.py": "7cae4426cd6a9e7889f7ce58e05b9f5e3d85875b67523cd01f74b1d3ef0cbabf",
-  "tools/link-check.py": "98dfcaf4e4d59fef6addbcc71ee3b47aa3a31fb28a0bdcbd5c4bfdfc8e7e5780",
+  "tools/link-check.py": "7ece1e090798cc82cb2fdbbfb8b1db17b35d1921637d5357c6a4b3038f53c722",
   "tools/manifest-build.py": "2fd92e1124fe647d116c2c2b6b47ea9625b0d7917c32f3dde24cca4c361312bd",
   "tools/mobile-experience-check.py": "beddb4a0b4b011ee42147084b63bdb6e97acb2e468478a32aca8cb3263c69a14",
   "tools/numeric-geometry-check.py": "7bd2d123dcafd922c49f894ad48cf8e2ecf1a3a5d5b43e2d7a013b7514e6b54f",
