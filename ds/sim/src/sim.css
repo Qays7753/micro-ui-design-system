@@ -752,17 +752,6 @@ body {
 
 /* The marker stack (a section of markers). */
 .sim-cards,
-/* conf95 ب1 (القرار 85 §2.3/§5): العمود الأخير في صف
-   موعد دفع مفتوف — الشارة والزر عموديًا بمسافة الصف،
-   الشارة آخر السطر الأول لا تُقص (ObjectRow-time
-   يستقبلها). */
-.sim-occ-trailing {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: var(--mds-space-4);
-}
-
 .sim-rows {
   display: flex;
   flex-direction: column;
