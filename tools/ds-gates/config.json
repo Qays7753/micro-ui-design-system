@@ -866,6 +866,11 @@
         "value": "0px",
         "reason": "var() fallback only: --mds-ask-writing-size is a runtime-computed custom property (the growing composer's measured size); before the first measure the fallback is the neutral zero. Zero is not on the token scale.",
         "refs": "79د (R2 §6): كبسولة الكتابة تكبر مع الأسطر"
+      },
+      {
+        "value": "1px",
+        "reason": "MICRO-ASK-CHAT-1.0 §2.2 (decision 84, db4cdf18c): the landing assemble converts the token's screen-px offset into the icon's OWN user units through a unitless custom property (--mds-ask-landing-unit), and `* 1px` restores the unit in the calc — a pure unit conversion, not a design value. The distance itself rides motion.brand.assemble.offset; the 1px multiplier is the only way CSS converts a number var to a length.",
+        "refs": "§2.2 الحركة عند الفتح؛ motion.brand.assemble.offset؛ db4cdf18c"
       }
     ],
     "ds/src/components/ContextBar/ContextBar.css": [
