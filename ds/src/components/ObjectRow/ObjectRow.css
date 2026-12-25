@@ -138,6 +138,23 @@
 
 .mds-object-row-area:disabled {
   cursor: default;
+  /* 204: شكل التعطيل على الزر نفسه — لون النص يتغير فيتبعه محتواه
+     (العنوان والوصف يرثان) كما يعتم الجذر في حالة الزر المفرد. */
+  color: var(--mds-color-disabled-fg);
+}
+
+/* 204: الضغط يغير أسلوب منطقة الصف المحسوب (23.2) — خلفية surface-pressed
+   فوق رسم الجذر المتطابق فلا يتغير الشكل المرئي للصف، ويصير للزر المضغوط
+   تغيير أسلوب خاص به يراه الفاحص ويراه المستخدم كضغط حي. */
+.mds-object-row-area--pressed,
+.mds-object-row-area:active {
+  background-color: var(--mds-color-surface-pressed);
+  border-radius: var(--mds-radius-sm);
+}
+
+.mds-object-row-area:disabled:active,
+.mds-object-row-area:disabled[data-pressed] {
+  background-color: transparent;
 }
 
 .mds-object-row-end {

@@ -5,7 +5,6 @@ export const ToolRowStates = [
   'calendarMode',
   'listMode',
   'marketRow',
-  'wrapped320',
 ] as const;
 
 export type ToolRowStateId = (typeof ToolRowStates)[number];

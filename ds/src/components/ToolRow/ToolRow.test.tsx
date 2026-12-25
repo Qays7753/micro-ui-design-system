@@ -39,15 +39,16 @@ describe('ToolRow (MICRO-ORDERS-TOOLS-1.0 §1 + MICRO-MARKET-2.0 §1.3)', () => 
     expect(ToolRowStates).toContain('default');
   });
 
-  it('keeps the row on one 48 line: no scroll, wrap carries 320 (§1)', () => {
+  it('keeps the row on ONE line: no scroll, no wrap ever (design-kit/6-orders)', () => {
     const css = readFileSync(join(__dirname, 'ToolRow.css'), 'utf8');
     // The row's own touch floor (48) with its 4px block padding = 56
     expect(css).toContain('min-height: var(--mds-size-touch-min)');
     expect(css).toContain('padding-block: var(--mds-space-4)');
-    // The whole row visible on 320: wrapping, NEVER a scroll box
-    expect(css).toContain('flex-wrap: wrap');
+    // ONE line always — the whole row fits on 320 (the coordinator's
+    // ruling on the lab defect): no wrapping, NEVER a scroll box
+    expect(css).toContain('flex-wrap: nowrap');
+    expect(css).not.toContain('flex-wrap: wrap');
     expect(css).not.toContain('overflow-x: auto');
-    expect(ToolRowStates).toContain('wrapped320');
   });
 
   it('the end group hugs the row end edge (التبديل آخر اليسار)', () => {

@@ -25,6 +25,20 @@ describe('ObjectRow (BRIEF 23.4)', () => {
     expect(ObjectRowStates).toContain('default');
   });
 
+  it('ع4: a string value isolates its digit run alone — the ص/م letter stays OUTSIDE (no whole-run bdi)', () => {
+    const { container } = render(<ObjectRow label={TITLE} value="11:00 ص" />);
+    const value = container.querySelector('.mds-object-row-value') as HTMLElement;
+    expect(value.textContent).toBe('11:00 ص');
+    const bdi = value.querySelector('bdi[dir="ltr"]') as HTMLElement;
+    expect(bdi).not.toBeNull();
+    expect(bdi.textContent).toBe('11:00');
+    // and the conf95 area button carries its own pressed class (204):
+    // the press target's own computed style changes, not only the root's
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    expect(css).toContain('.mds-object-row-area--pressed');
+    expect(css).toContain('.mds-object-row-area:disabled {\n  cursor: default;\n  /* 204: شكل التعطيل');
+  });
+
   it('DIAGNOSIS-PHONE #13: the caption wraps (never pushes the row out) while the title keeps its documented ellipsis', () => {
     // The 0.3.19 narrow-display diagnosis: a nowrap caption could never
     // ellipsize inside real compositions — its min-content carried the

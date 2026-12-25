@@ -254,6 +254,10 @@
   --mds-type-notification-time-size: 0.75rem;
   --mds-type-notification-time-line: 1rem;
   --mds-type-notification-time-weight: 400;
+  --mds-type-tool-row-month-font: var(--mds-font-display);
+  --mds-type-tool-row-month-size: 1rem;
+  --mds-type-tool-row-month-line: 1.5rem;
+  --mds-type-tool-row-month-weight: 600;
 
   /* Spacing scale (BRIEF 7) — the only allowed spacing values. */
   --mds-space-2: 2px;
@@ -550,6 +554,7 @@
   --mds-size-photo-crop-frame-short: 48px;
   --mds-size-photo-crop-move: 8px;
   --mds-size-notification-action: 40px;
+  --mds-size-tool-row-month-min: 64px;
 
   /* Motion durations and parameters (BRIEF 7 / 23.14). */
   --mds-motion-duration-press: 80ms;

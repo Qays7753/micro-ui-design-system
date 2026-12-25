@@ -22,19 +22,17 @@ import {
   t,
 } from '@micro/ds';
 import type { DomainSection } from './index';
-
-/** أسماء الشهرين من السجل (month.N) — لا نص مثبت. */
-const MONTHS = [t('month.11'), t('month.12')];
+import { IsolatedText } from '@micro/ds';
 
 /** صف «الطلبات»: التبديل حي بين الوضعين — المكان والمقاس والترتيب
  *  نفسهما، وأيقونة التبديل وحدها تتغير («اعرض كقائمة» في التقويم،
- *  و«اعرض كتقويم» في القائمة — §1). */
+ *  و«اعرض كتقويم» في القائمة — §1). الشهر بالصيغة الرقمية «11/2026»
+ *  كما في المرجع design-kit/6-orders O01 (لا اسم الشهر). */
 function OrdersToolRowGarden() {
   const [view, setView] = useState<'calendar' | 'list'>('calendar');
-  // الشهر حي بين 11 و12 (السهمان ينقلان الشهر — §1): أسماء الأشهر من
-  // السجل نفسه (month.N)، فلا نص مثبت في المختبر.
+  // الشهر حي بين 11 و12 (السهمان ينقلان الشهر — §1) بصيغة رقم/سنة.
   const [month, setMonth] = useState(11);
-  const monthText = `${MONTHS[month - 11]} 2026`;
+  const monthText = `${month}/2026`;
   return (
     <div>
       <div className="lab-row">
@@ -57,7 +55,7 @@ function OrdersToolRowGarden() {
         <span className="lab-label">
           {view === 'calendar' ? t('toolRow.calendarMode') : t('toolRow.listMode')}
         </span>
-        <div className="lab-tool-row-stage" data-ds-check="tool-row">
+        <div className="lab-tool-row-stage lab-tool-row-stage--orders" data-ds-check="tool-row">
           <ToolRow
             aria-label={t('toolRow.group')}
             start={
@@ -68,7 +66,13 @@ function OrdersToolRowGarden() {
                 >
                   <BackIcon />
                 </IconButton>
-                <span className="mds-type-label-strong mds-tool-row-month">{monthText}</span>
+                {/* المرجع .mo: عرض أدنى 64 (رمز size.tool-row-month-min)
+                    وتوسيط ولا التفاف — والنوع tool-row-month (600 بخط
+                    العرض 16/24) نسخ حرفي من المرجع. الأرقام معزولة
+                    (فحص 21: صيغة شهر/سنة). */}
+                <span className="mds-type-tool-row-month mds-tool-row-month">
+                  {IsolatedText({ text: monthText })}
+                </span>
                 <IconButton
                   label={t('period.srMonthNext')}
                   onPress={() => setMonth((m) => Math.min(12, m + 1))}

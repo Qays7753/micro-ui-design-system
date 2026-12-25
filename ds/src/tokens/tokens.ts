@@ -327,6 +327,12 @@ export const tokens = {
       "size": 12,
       "line": 16,
       "weight": 400
+    },
+    "tool-row-month": {
+      "font": "display",
+      "size": 16,
+      "line": 24,
+      "weight": 600
     }
   },
   "space": [
@@ -647,7 +653,8 @@ export const tokens = {
     "photo-crop-frame": 296,
     "photo-crop-frame-short": 48,
     "photo-crop-move": 8,
-    "notification-action": 40
+    "notification-action": 40,
+    "tool-row-month-min": 64
   },
   "motion": {
     "duration": {
