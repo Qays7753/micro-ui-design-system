@@ -362,6 +362,9 @@ export function App() {
   // 2.1 demo sheets: every pressable in the lab opens its real sample.
   const [projectOpen, setProjectOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
+  /* micro-r4/1 §2 (دفعة 0.21.0): جرس العدّ — الزر «وصل إشعار» يزيد
+     العدد فيرنّ الجرس مرة (motion.bell-swing)، والفتح يمسحه كله. */
+  const [bellCount, setBellCount] = useState(3);
   // 4.32 — NotificationCenter: the REAL center replaces the 2.1أ mock.
   // The bell's value derives from the same items (ق2: the count in the
   // bell's name equals the dots); a press marks the item read in the
@@ -3626,7 +3629,7 @@ export function App() {
           </div>
         </section>
 
-        {/* ---- NotificationsButton (BRIEF 9.1 + 23.24(2)): the bell ---- */}
+        {/* ---- NotificationsButton (BRIEF 9.1 + 23.24(2) + micro-r4/1 §2): the bell ---- */}
         <section className="lab-section" id="notifications-button">
           <h2 className="lab-title">{t('lab.h.notificationsButton')}<span className="lab-tech">{t('title.notificationsButton')}</span></h2>
           <div className="lab-row">
@@ -3636,6 +3639,14 @@ export function App() {
           <div className="lab-row">
             <span className="lab-label">{t('state.unread')}</span>
             <NotificationsButton value={notifUnread} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} />
+          </div>
+          {/* §2 (دفعة 0.21.0): جرس العدّ — الدائرة 18 برقم أبيض من 1 إلى 9
+              ثم «9+»، والجرس يرن مرة عند وصول إشعار، والفتح يمسح العد. */}
+          <div className="lab-row lab-bar-stage" data-ds-check="notifications-button-count">
+            <span className="lab-label">{t('notifications.countBell')}</span>
+            <NotificationsButton variant="count" value={bellCount} onPress={() => setBellCount(0)} />
+            <Button variant="secondary" size="sm" data-ds-exempt="" onClick={() => setBellCount((v) => Math.min(12, v + 1))}>{t('notifications.arrive')}</Button>
+            <NotificationsButton variant="count" value={12} onPress={() => {}} />
           </div>
         </section>
 

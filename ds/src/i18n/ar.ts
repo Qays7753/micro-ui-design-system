@@ -119,6 +119,8 @@ export const arBase = {
   'notify.yesterday': { kind: 'title', text: 'أمس' },
   'notify.markAllRead': { kind: 'button', text: 'اجعل الكل مقروءاً' },
   'notify.emptyPage': { kind: 'empty', text: 'لا إشعارات بعد' },
+  'notifications.countBell': { kind: 'badge', text: 'جرس العدّ — الدائرة 18 والرنّة' },
+  'notifications.arrive': { kind: 'button', text: 'وصل إشعار' },
   'notify.emptyOwnerHint': { kind: 'help', text: 'ما يصير من طلبات ودفعات يصلك هنا أولاً.' },
   'notify.pageDemo': { kind: 'badge', text: 'الصفحة — بلا ورقة (دفعة 0.21.0)' },
   'notify.pageReset': { kind: 'button', text: 'أعد العينة' },
@@ -1441,6 +1443,9 @@ export const pluralNouns = {
   quotes: { zero: 'لا عروض', one: 'عرض واحد', two: 'عرضان', few: 'عروض', many: 'عرض' },
   results: { zero: 'لا نتائج', one: 'نتيجة واحدة', two: 'نتيجتان', few: 'نتائج', many: 'نتيجة' },
   unread: { zero: 'لا شيء غير مقروء', one: 'غير مقروء واحد', two: 'غير مقروءان', few: 'غير مقروءة', many: 'غير مقروءة' },
+  // micro-r4/1-notifications §2 (دفعة 0.21.0): «الإشعارات، 3 جديدة» —
+  // الجدد منذ آخر فتح، لا غير المقروء.
+  newNotifications: { zero: 'لا جديدة', one: 'واحد جديد', two: 'اثنان جديدان', few: 'جديدة', many: 'جديدة' },
   // MonthGrid (§3.5-7): the counted items of a day in a cell's name.
   dayItems: { zero: 'لا عناصر', one: 'عنصر واحد', two: 'عنصران', few: 'عناصر', many: 'عنصر' },
   // MICRO-ORDERS-CALENDAR أ5/ج5 (tile): the orders calendar's own count
