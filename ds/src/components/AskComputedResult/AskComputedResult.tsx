@@ -72,19 +72,22 @@ export function AskComputedResult({
         {...rest}
       >
         <div className="mds-ask-computed-row">
-          <bdi
-            className={[
-              'mds-ask-computed-value',
-              'mds-type-number-lg',
-              direction !== undefined ? `mds-ask-computed-value--${direction}` : '',
-            ]
-              .filter(Boolean)
-              .join(' ')}
-            dir="ltr"
-          >
-            {value}
-            {trailing ? ` ${trailing}` : ''}
-          </bdi>
+          {/* ع5 (التصليح 0.20.0): المبلغ يُرسم كما يرسمه Money نفسه —
+              الأرقام وحدها داخل عزل LTR، والوحدة عنصر أخ خارج العزل
+              فيضعها اتجاه السطر يسار الرقم («د 1,280» لا «1,280 د»)،
+              بفجوة الوحدة الرمزية نفسها وبنمط وحدة Money (§5: بلون
+              text-secondary ووزن 400 — الوحدة لا تلوّن أبدًا). ع5 وُجد
+              لأن العزل كان يحيط بالرقم ومعه الوحدة فتنعكس جهتها؛
+              والعزل هنا للرقم وحده. */}
+          <span className="mds-ask-computed-value mds-number-lg">
+            <bdi
+              className={direction !== undefined ? `mds-ask-computed-value--${direction}` : undefined}
+              dir="ltr"
+            >
+              {value}
+            </bdi>
+            {trailing ? <span className="mds-ask-computed-unit">{trailing}</span> : null}
+          </span>
           {/* §2.3: «كيف حُسبت؟» في النهاية — on the number's own row, at the
               end side, between the hairlines. */}
           <button

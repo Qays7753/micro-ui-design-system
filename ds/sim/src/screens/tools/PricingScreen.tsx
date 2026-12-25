@@ -462,7 +462,7 @@ export function PricingScreen() {
               }}
             />
             <ObjectRow
-              className="sim-pricing__danger-row"
+              danger
               leading={false}
               label="احذف الحساب"
               caption="لن يُحذف أي طلب أو منتج."

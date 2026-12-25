@@ -24,10 +24,11 @@
   border-color: var(--mds-color-status-problem-fg);
 }
 
-/* The time text: tabular figures inside an LTR run (ج7). */
+/* The time text: tabular figures (ج7). ع4: الاتجاه لم يعد ltr على الصندوق —
+   الأرقام وحدها معزولة داخل bdi (IsolatedText) والحرف ص/م خارجها في سياق
+   RTL فيقع على يسار الرقم؛ عزل السطر كله كان يقلب الصيغة «ص 4:00». */
 .mds-time-field-text {
   font-variant-numeric: tabular-nums;
-  direction: ltr;
 }
 
 .mds-time-field-icon {

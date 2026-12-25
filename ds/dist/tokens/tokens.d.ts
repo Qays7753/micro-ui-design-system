@@ -311,6 +311,20 @@ export declare const tokens: {
             readonly line: 16;
             readonly weight: 400;
         };
+        readonly "tool-row-month": {
+            readonly font: "display";
+            readonly size: 16;
+            readonly line: 24;
+            readonly weight: 600;
+        };
+        readonly "chart-balance-amount-size": 20;
+        readonly "chart-balance-line": 28;
+        readonly "chart-detail-line": 18;
+        readonly "chart-quad-number-medium-2-size": 20;
+        readonly "chart-ring-total-2-size": 20;
+        readonly "chart-ring-total-line": 32;
+        readonly "chart-ring-total-size": 24;
+        readonly "number-17-size": 17;
     };
     readonly space: readonly [2, 4, 8, 12, 16, 20, 24, 32, 40, 56];
     readonly layout: {
@@ -377,6 +391,16 @@ export declare const tokens: {
         readonly "money-tile-padding-compact-inline": 10;
         readonly "money-tile-padding-compact-end": 10;
         readonly "money-tile-word-height": 24;
+        readonly "chart-card-padding-block": 18;
+        readonly "chart-balance-empty-gap": 14;
+        readonly "chart-change-gap": 3;
+        readonly "chart-detail-padding-block": 5;
+        readonly "chart-detail-padding-inline": 9;
+        readonly "chart-legend-gap": 6;
+        readonly "chart-quad-gap-top": 10;
+        readonly "chart-quad-padding-top": 14;
+        readonly "chart-tanks-gap": 10;
+        readonly "chart-title-gap": 14;
     };
     readonly radius: {
         readonly "2xs": 4;
@@ -394,6 +418,8 @@ export declare const tokens: {
         readonly "money-tile": 20;
         readonly "photo-crop-square": "22%";
         readonly "notification-card": 20;
+        readonly "chart-detail": 9;
+        readonly "chart-swatch": 3;
     };
     readonly border: {
         readonly hairline: 1;
@@ -585,6 +611,20 @@ export declare const tokens: {
         readonly "photo-crop-frame-short": 48;
         readonly "photo-crop-move": 8;
         readonly "notification-action": 40;
+        readonly "tool-row-month-min": 64;
+        readonly "chart-balance": 220;
+        readonly "chart-balance-empty": 84;
+        readonly "chart-balance-swatch": 10;
+        readonly "chart-quad-cell": 124;
+        readonly "chart-quad-center": 47;
+        readonly "chart-quad-center-small": 40;
+        readonly "chart-quad-name": 38;
+        readonly "chart-ring": 160;
+        readonly "chart-ring-amount": 70;
+        readonly "chart-tank-height": 50;
+        readonly "chart-tank-height-small": 46;
+        readonly "chart-tank-wave": 6;
+        readonly "chart-tank-width-small": 50;
     };
     readonly motion: {
         readonly duration: {
@@ -606,6 +646,9 @@ export declare const tokens: {
             readonly exit: "cubic-bezier(.4,0,1,1)";
             readonly move: "cubic-bezier(.65,0,.35,1)";
             readonly linear: "linear";
+            readonly "chart-balance": "cubic-bezier(.2, 0, 0, 1)";
+            readonly "chart-draw": "cubic-bezier(.5, 0, .2, 1)";
+            readonly "chart-grow": "cubic-bezier(.3, .9, .4, 1)";
         };
         readonly "press-scale": {
             readonly surface: 0.98;
@@ -660,6 +703,13 @@ export declare const tokens: {
             readonly appear: 200;
             readonly morph: 280;
             readonly "labels-in": 120;
+            readonly balance: 480;
+            readonly change: 600;
+            readonly detail: 150;
+            readonly grow: 900;
+            readonly ring: 1000;
+            readonly step: 80;
+            readonly wave: 6000;
         };
         readonly track: {
             readonly fill: 280;

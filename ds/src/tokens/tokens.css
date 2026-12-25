@@ -254,6 +254,18 @@
   --mds-type-notification-time-size: 0.75rem;
   --mds-type-notification-time-line: 1rem;
   --mds-type-notification-time-weight: 400;
+  --mds-type-tool-row-month-font: var(--mds-font-display);
+  --mds-type-tool-row-month-size: 1rem;
+  --mds-type-tool-row-month-line: 1.5rem;
+  --mds-type-tool-row-month-weight: 600;
+  --mds-type-chart-balance-amount-size: 1.25rem;
+  --mds-type-chart-balance-line: 1.75rem;
+  --mds-type-chart-detail-line: 1.125rem;
+  --mds-type-chart-quad-number-medium-2-size: 1.25rem;
+  --mds-type-chart-ring-total-2-size: 1.25rem;
+  --mds-type-chart-ring-total-line: 2rem;
+  --mds-type-chart-ring-total-size: 1.5rem;
+  --mds-type-number-17-size: 1.0625rem;
 
   /* Spacing scale (BRIEF 7) — the only allowed spacing values. */
   --mds-space-2: 2px;
@@ -333,6 +345,16 @@
   --mds-layout-money-tile-padding-compact-inline: 10px;
   --mds-layout-money-tile-padding-compact-end: 10px;
   --mds-layout-money-tile-word-height: 24px;
+  --mds-layout-chart-card-padding-block: 18px;
+  --mds-layout-chart-balance-empty-gap: 14px;
+  --mds-layout-chart-change-gap: 3px;
+  --mds-layout-chart-detail-padding-block: 5px;
+  --mds-layout-chart-detail-padding-inline: 9px;
+  --mds-layout-chart-legend-gap: 6px;
+  --mds-layout-chart-quad-gap-top: 10px;
+  --mds-layout-chart-quad-padding-top: 14px;
+  --mds-layout-chart-tanks-gap: 10px;
+  --mds-layout-chart-title-gap: 14px;
 
   /* Corner radii (BRIEF 5.4). */
   --mds-radius-2xs: 4px;
@@ -350,6 +372,8 @@
   --mds-radius-money-tile: 20px;
   --mds-radius-photo-crop-square: 22%;
   --mds-radius-notification-card: 20px;
+  --mds-radius-chart-detail: 9px;
+  --mds-radius-chart-swatch: 3px;
 
   /* Border widths (BRIEF 23.19 — every border is 1px except focus states). */
   --mds-border-hairline: 1px;
@@ -550,6 +574,20 @@
   --mds-size-photo-crop-frame-short: 48px;
   --mds-size-photo-crop-move: 8px;
   --mds-size-notification-action: 40px;
+  --mds-size-tool-row-month-min: 64px;
+  --mds-size-chart-balance: 220px;
+  --mds-size-chart-balance-empty: 84px;
+  --mds-size-chart-balance-swatch: 10px;
+  --mds-size-chart-quad-cell: 124px;
+  --mds-size-chart-quad-center: 47px;
+  --mds-size-chart-quad-center-small: 40px;
+  --mds-size-chart-quad-name: 38px;
+  --mds-size-chart-ring: 160px;
+  --mds-size-chart-ring-amount: 70px;
+  --mds-size-chart-tank-height: 50px;
+  --mds-size-chart-tank-height-small: 46px;
+  --mds-size-chart-tank-wave: 6px;
+  --mds-size-chart-tank-width-small: 50px;
 
   /* Motion durations and parameters (BRIEF 7 / 23.14). */
   --mds-motion-duration-press: 80ms;
@@ -566,6 +604,9 @@
   --mds-motion-ease-exit: cubic-bezier(.4,0,1,1);
   --mds-motion-ease-move: cubic-bezier(.65,0,.35,1);
   --mds-motion-ease-linear: linear;
+  --mds-motion-ease-chart-balance: cubic-bezier(.2, 0, 0, 1);
+  --mds-motion-ease-chart-draw: cubic-bezier(.5, 0, .2, 1);
+  --mds-motion-ease-chart-grow: cubic-bezier(.3, .9, .4, 1);
   --mds-motion-press-scale-surface: 0.98;
   --mds-motion-press-scale-button: 0.96;
   --mds-motion-press-cancel-px: 8px;
@@ -604,6 +645,13 @@
   --mds-motion-chart-appear: 200ms;
   --mds-motion-chart-morph: 280ms;
   --mds-motion-chart-labels-in: 120ms;
+  --mds-motion-chart-balance: 480;
+  --mds-motion-chart-change: 600;
+  --mds-motion-chart-detail: 150;
+  --mds-motion-chart-grow: 900;
+  --mds-motion-chart-ring: 1000;
+  --mds-motion-chart-step: 80ms;
+  --mds-motion-chart-wave: 6000;
   --mds-motion-track-fill: 280ms;
   --mds-motion-track-dot: 160ms;
   --mds-motion-track-dot-delay: 200ms;

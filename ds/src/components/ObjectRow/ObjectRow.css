@@ -47,10 +47,46 @@
   flex-shrink: 0;
   flex-basis: max-content;
   max-inline-size: 100%;
+  /* ع1 (COMPONENTS-AUDIT-20261225): داخل منطقة الصف (الزر الشفاف
+     حين يوجد زر جانبي) لا يوجد wrap يمكن أن تلتف النهاية عنده —
+     فبلا انكماش هنا يفيض النص تحت الزر الجانبي ويغطيه. القاعدة
+     أدناه تحصر الانكماش بهذه الحالة وحدها؛ حالة أبناء الجذر
+     المباشرين (صفوف الحركات 22ba9737e) تبقى على wrap+C2.2. */
   /* C2.2: the text column never shrinks under the row-text floor; the end
      column wraps below instead (flex-wrap on the row). The title's
      ellipsis keeps working above the floor. */
   min-inline-size: var(--mds-size-row-text-min-width);
+}
+
+/* ع1: النص ابن منطقة الصف (الزر الشفاف) ينكمش ليتسع مع الأيقونة
+   والزر الجانبي؛ الأرضية تسقط هنا (لا wrap داخل المنطقة، والعنوان
+   يقصّه «…» دائمًا) فلا يغطي الزر حرفًا مهما ضاقت الشاشة. */
+.mds-object-row-area .mds-object-row-text {
+  flex-shrink: 1;
+  min-inline-size: 0;
+}
+
+/* ع6 (COMPONENTS-AUDIT-20261225): صف التنقل بسهم — النهاية أيقونة
+   وحدها (لا قيمة) فتبقى في طرف الصف على السطر نفسه مهما طال
+   العنوان: عمود النص ينكمش والعنوان يلتف أسطرًا بدل دفع السهم
+   لسطر وحده («كل الأقسام»). :has مدعوم في Chrome 116+ وSafari
+   16.4+ (حدود المنصة). صفوف القيمة (الأموال) خارج القاعدة —
+   سلوك C2.2 (التفاف النهاية تحت النص) يبقى لها كما هو. */
+.mds-object-row:has(> .mds-object-row-end .mds-object-row-time > svg:only-child):not(:has(.mds-object-row-value)) > .mds-object-row-text {
+  flex-shrink: 1;
+  min-inline-size: 0;
+}
+
+.mds-object-row:has(> .mds-object-row-end .mds-object-row-time > svg:only-child):not(:has(.mds-object-row-value)) .mds-object-row-title {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* ع5 (COMPONENTS-AUDIT-20261225): الصف التدميري — العنوان
+   بلون المشكلة، كما كان يرسم في المحاكاة (سجّل الخروج/احذف
+   الحساب). الشكل وحده — لا سلوك. */
+.mds-object-row--danger .mds-object-row-title {
+  color: var(--mds-color-status-problem-fg);
 }
 
 .mds-object-row-title {
@@ -138,6 +174,23 @@
 
 .mds-object-row-area:disabled {
   cursor: default;
+  /* 204: شكل التعطيل على الزر نفسه — لون النص يتغير فيتبعه محتواه
+     (العنوان والوصف يرثان) كما يعتم الجذر في حالة الزر المفرد. */
+  color: var(--mds-color-disabled-fg);
+}
+
+/* 204: الضغط يغير أسلوب منطقة الصف المحسوب (23.2) — خلفية surface-pressed
+   فوق رسم الجذر المتطابق فلا يتغير الشكل المرئي للصف، ويصير للزر المضغوط
+   تغيير أسلوب خاص به يراه الفاحص ويراه المستخدم كضغط حي. */
+.mds-object-row-area--pressed,
+.mds-object-row-area:active {
+  background-color: var(--mds-color-surface-pressed);
+  border-radius: var(--mds-radius-sm);
+}
+
+.mds-object-row-area:disabled:active,
+.mds-object-row-area:disabled[data-pressed] {
+  background-color: transparent;
 }
 
 .mds-object-row-end {

@@ -289,3 +289,17 @@
   overflow: hidden;
   white-space: nowrap;
 }
+
+/* ع10 (فحص المكوّنات 25/12/2026): Money عقدة داخل زر — الرقم مع كسوره
+ * و«د» يتبع لون نص الزر نفسه في كل أنواعه: on-anchor فوق الأساسي،
+ * brand-anchor فوق الثانوي المرسّى، وproblem-fg فوق الهدّام — فلا يعود
+ * داكناً على داكن (rgb(16,23,25) على brand-anchor، والكسور والوحدة
+ * text-secondary الرمادية). مثل قاعدة hero-surface أعلاه: سياق الزر
+ * يُكتب هنا في ملف Money نفسه؛ والمحدِّثات (0,2,0)/(0,3,0) بترتيب
+ * لاحق في هذا الملف تغلب القاعدة الأساسية وقواعد الأدوار وقسمَي
+ * الكسور والوحدة داخل الأزرار فقط — الرقم خارج الأزرار كما كان. */
+.mds-button .mds-money,
+.mds-button .mds-money .mds-money-fraction,
+.mds-button .mds-money .mds-money-unit {
+  color: inherit;
+}

@@ -235,6 +235,7 @@ brand/swipe/landed/track/toast/skeleton). **قاعدة القيم:** المحا�
 | M9 البيانات ح19–ح23/ح39 (772) | ظهور/تلاشي/تبديل الرسوم والانتهاء والتوسيع | ChartBars/ChartLine/ChartStacked.css + ح39 (A10: use-expand-in-place + ds/motion/motion.css) | استبدال (منقول) | متطابقة — MOTION.chart/track |
 | M10 الرمز ح34/ح35 (976) | تجمّع الرمز والتفكير | MicroSymbol علامة المحاكاة (Lockup.tsx/MicroSymbol.tsx) — طبقة العلامة للهوية لا للمكتبة | يبقى في التطبيق (طبقة العلامة)؛ القيم في tokens.json ‏brand.assemble/think | متطابقة بالبناء؛ استثناء: ‑32px خاماً داخل keyframes = brand.assemble.offset |
 | ح32/ح33 طبقة الوصول (1006) | الشعار الكامل: انفصال/التئام/طيران | لا مقابل (وصول التطبيق) | يبقى في التطبيق (arrival.tsx/arrivalGate.tsx/Lockup.tsx) | متطابقة — MOTION.brand.first-launch/handoff؛ ‏96px هندسة SVG لا رمز |
+| ح33 دخول بلاطة Ask (نقل التصليح — AskButton) | البلاطة opacity 0→1 في xs عند 880 (240–360 من زمن الطبقة) | **انتقلت فعلاً إلى ds/src/motion/motion.css** — عقد `data-ds-ask-tile-in="hidden/enter"` على أي سلف للزر، القيم كما هي (duration.xs + micro وسقف ease) | حُذفت من motion.css في المحاكاة؛ طبقة الوصول تعلّم الغلاف الحقيقي (`data-sim-ask-target`) — كان الاستعلام عن سمة بلا حامل فلم تلعب الحركة قط | متطابقة — نفس الرموز بلا تبديل |
 | بند 1 تلاشي العروض (1226) | تلاشٍ بين طريقتي عرض الطلبات | لا مقابل — اختيار عرض شاشة | يبقى في التطبيق | متطابقة (xs/sm من السلم) |
 | M11 دليل التطبيق المضيف (1291) | قواعد الدليل للطبقة السفلية | لا مقابل | يبقى في التطبيق (توثيق للمضيف) | متطابقة |
 | M12 المستويات (1316) | أدراج full/light (§3.9) وdriver-factor | MotionProvider/reducedSim/tierMeasure — قنوات التطبيق | يبقى في التطبيق | متطابقة — MOTION.tier/driver-factor |
@@ -295,6 +296,14 @@ Button ‏loading + SaveState)، `toastMotion.ts` (خروج التوست فوق 
    تحذف نسختها وتستورد من المكتبة (`MotionLab` عرض ح38 هو صفحة المختبر،
    و`useEdgeBack` و`sheetMotionBridge` يستوردان قاعدة الإفلات من المدخل
    العلني). الالتزام: الجزء 5ج من أمر الوكيل الأول.
+**نقلت نغمة الخطر للصف (ع5، COMPONENTS-AUDIT-20261225):** نغمة
+danger لـObjectRow في المكتبة (العنوان بلون status-problem-fg) حلّت
+محل قاعدتين جانبيتين حُذفتا: `.sim-pricing__danger-row
+.mds-object-row-title` (pricing.css — «احذف الحساب») و
+`.sim-account-signout .mds-object-row-title` (sim.css — «سجّل الخروج»)؛
+الاستعمالان صارا `danger` على ObjectRow مباشرة. قاعدة
+`.sim-pricing__danger` (تلوين أزرار نصية) باقية — تخص أزرارًا لا صفوفًا.
+
 2. **استبدالات صغيرة متبقية على أصحاب الملفات** (كلها موثقة في 1ج): زرا العدّاد في
    PricingSheets، Disclosure في Sheets، IconButton لمخرج G-01، AmountFields
    (Sheets/DriverApply)، أزرار التوست الثلاثة (Orders/decisionToast)، FilterChips

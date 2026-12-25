@@ -1036,28 +1036,11 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
   }
 }
 
-/* بلاطة AskButton وتسمية «اسأل» مخفيتان طوال الطبقة (ق1: الزر الهدف
-   مخفي حتى النهاية): البلاطة opacity 0→1 في xs عند 880 (ح33: 240–360)،
-   والتسمية opacity 0→1 في sm بعد 1000 — الصفات على غلاف الزر من الأداة.
-   الزر نفسه الآن مكوّن المكتبة (‎.mds-ask-button‎) — الانتقال على أصنافه. */
-[data-sim-ask-tile][data-sim-ask-tile-in='hidden'] .mds-ask-button {
-  opacity: 0;
-}
-
-[data-sim-ask-tile][data-sim-ask-tile-in='enter'] .mds-ask-button {
-  animation: ds-ask-tile-in var(--ds-motion-duration-xs, 120ms) var(--ds-motion-ease-micro, ease) both;
-}
-
-@keyframes ds-ask-tile-in {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
+/* بلاطة AskButton: حركة دخولها (hidden/enter) نُقلت إلى المكتبة كما هي
+   (ds/src/motion/motion.css — عقد data-ds-ask-tile-in على أي سلف للزر)
+   فتصل مايكرو مع المكوّن، وحُذفت من هنا (نقل التصليح — AskButton).
+   تسمية «اسأل» (تليها) بقاؤها هنا: توقيتها من طبقة الوصول نفسها
+   (بعد 1000 — ح32 وحدها) والبلاطة 40 بلا تسمية في المرساة الحالية. */
 [data-sim-ask-tile][data-sim-ask-label-in='enter'] .mds-ask-label {
   animation: ds-ask-label-in var(--ds-motion-duration-sm, 200ms) var(--ds-motion-ease-micro, ease) both;
 }

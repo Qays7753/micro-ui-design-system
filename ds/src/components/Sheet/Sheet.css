@@ -202,58 +202,48 @@
   visibility: hidden;
 }
 
-/* ── Reduced motion (ح05/ح06 levels) — BOTH channels, the library's own
-   convention: the OS query (prefers-reduced-motion) and the app's
-   preview channel (data-ds-motion-reduced, planted by MotionProvider).
-   No slide: the sheet is already in place and fades in xs 120 on micro;
-   the close keeps the 80ms transform (the component's onDismiss rides
-   transitionend on ANY property — an 80ms slide is imperceptible and
-   the event still fires on time, conflict 9). */
-@keyframes mds-sheet-in-reduced {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
+/* ── Reduced motion (ح05/ح06 levels + البند 204 نصيب الأول) — BOTH
+   channels, the library's own convention: the OS query
+   (prefers-reduced-motion) and the app's preview channel
+   (data-ds-motion-reduced, planted by MotionProvider). القرار (بوابة
+   ds-motion، استثناء AskThinking وحده): كل حركة تقف — الورقة تظهر في
+   مكانها فوراً بلا تلاشٍ متحرك، والإغلاق فوري (المكوّن نفسه يسدّ مسار
+   «غير المتحرك» بإنهاء الفوري — `!animated` في Sheet.tsx — فلا تنقطع
+   دورة الإغلاق). */
 [data-ds-motion-reduced='true'] .mds-sheet .mds-sheet-panel {
-  animation: mds-sheet-in-reduced var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+  animation: none;
 }
 
 [data-ds-motion-reduced='true'] .mds-sheet .mds-sheet-scrim {
-  animation: mds-sheet-scrim-in var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+  animation: none;
 }
 
 [data-ds-motion-reduced='true'] .mds-sheet--closing .mds-sheet-panel {
-  transition: transform var(--mds-motion-exit-xs) linear,
-    opacity var(--mds-motion-exit-xs) linear;
+  transition: none;
   opacity: 0;
 }
 
 [data-ds-motion-reduced='true'] .mds-sheet--closing .mds-sheet-scrim {
-  transition: opacity var(--mds-motion-exit-xs) linear;
+  transition: none;
   opacity: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .mds-sheet .mds-sheet-panel {
-    animation: mds-sheet-in-reduced var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+    animation: none;
   }
 
   .mds-sheet .mds-sheet-scrim {
-    animation: mds-sheet-scrim-in var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+    animation: none;
   }
 
   .mds-sheet--closing .mds-sheet-panel {
-    transition: transform var(--mds-motion-exit-xs) linear,
-      opacity var(--mds-motion-exit-xs) linear;
+    transition: none;
     opacity: 0;
   }
 
   .mds-sheet--closing .mds-sheet-scrim {
-    transition: opacity var(--mds-motion-exit-xs) linear;
+    transition: none;
     opacity: 0;
   }
 }

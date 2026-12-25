@@ -635,7 +635,11 @@ function ArrivalDemo() {
   const targetRef = useRef<HTMLDivElement | null>(null);
   return (
     <span data-lab-arrival={kind ?? 'none'}>
-      <div ref={targetRef} className="sim-arrival-target" data-lab-arrival-target="yes">
+      {/* سطر توصيل (نقل التصليح — AskButton): الغلاف يحمل سمة المرساة
+          نفسها (data-sim-ask-target) فتعثر عليه طبقة الوصول فيعلّم عقد
+          المكتبة data-ds-ask-tile-in على بلاطته — حركة دخول البلاطة
+          (ح33) انتقلت إلى المكتبة وتُرى هنا. */}
+      <div ref={targetRef} className="sim-arrival-target" data-lab-arrival-target="yes" data-sim-ask-target="">
         <AskButton showLabel onPress={() => {}} />
         <span>الهدف (AskButton 1.1)</span>
       </div>
@@ -662,6 +666,7 @@ function ArrivalDemo() {
           host="ask"
           getTargetRect={() =>
             targetRef.current?.querySelector('svg')?.getBoundingClientRect() ?? null}
+          getTargetAnchor={() => targetRef.current}
           onArrivalEnd={() => setKind(null)}
         />
       ) : null}
