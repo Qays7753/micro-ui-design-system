@@ -1,0 +1,544 @@
+/**
+ * OrderPage.tsx — صفحة الطلب P-21 (جولة conf86 الجزء 2 — الشكل
+ * بالقياس). المنطق: ux-final P-21 وجدول أزراره حسب انتقالات §6.
+ * الشكل: MANAGE-COMPONENTS-SPECS-1.0 (4.3) ورموز المسافات:
+ * --mds-layout-section-to-section بين الأقسام، و
+ * --mds-layout-section-title-to-surface تحت العنوان، وكل مجموعة
+ * صفوف داخل Surface فتتوحد حافة العنوان والسطح والشريط.
+ *
+ * النقاط الثماني (قياس getBoundingClientRect لا حضور النص):
+ * (1) مسافات الأقسام من الرموز، (2) الصفوف داخل Surface بحواف
+ * موحدة، (3) PaymentProgress على هامش المحتوى نفسه، (4) السعر
+ * والربح صفان داخل قسم الدفع، (5) زر متتبّع واحد في الصفحة
+ * وحده حسب حضور الطلب (tracked)، (6) «⋯» في رأس الورقة
+ * (headerActions) وأزرار القائمة صفوف ObjectRow، (7) لا صف
+ * «العميل» — الرأس هو الاسم والحالة ورقم الطلب تحته،
+ * (8) اختبار المتصفح يقيس كل ذلك على 360 و320 وبخط 200%
+ * للحالات الخمس.
+ */
+import {
+  ActionBar,
+  AmountField,
+  Button,
+  EntityMark,
+  DraftIcon,
+  FundPicker,
+  IconButton,
+  Money,
+  ObjectRow,
+  ObjectSheet,
+  PaymentProgress,
+  Section,
+  Sheet,
+  StatusBadge,
+  Surface,
+} from '@micro/ds';
+import { useState } from 'react';
+import { useSim, useSimDispatch } from '../../../state/store';
+import { FUNDS, MOVEMENT_OP_WORDS, SIM_TODAY, fundBalance, orderPaid } from '../../../data';
+import { moneyText as fmt, moneyText } from '../../parts';
+import { dateDisplay } from '../../../format';
+import type { FundId, Order } from '../../../data/types';
+
+/** كلمات الحالة ونبرتها لشارة StatusBadge (ن-خ23). */
+const STATUS_META: Record<string, { tone: 'neutral' | 'info' | 'done' | 'waiting' | 'problem'; word: string }> = {
+  scheduled: { tone: 'neutral', word: 'مجدول' },
+  overdue: { tone: 'waiting', word: 'متأخر' },
+  deliveredUnpaid: { tone: 'waiting', word: 'مُسلّم – بانتظار الدفع' },
+  completed: { tone: 'done', word: 'مكتمل' },
+  cancelled: { tone: 'problem', word: 'ملغى' },
+};
+
+/** إجراء مرتبط بشريط الأساسي أو بقائمة ⋯ في الرأس. */
+type OrderAction =
+  | { kind: 'deliver' }
+  | { kind: 'collect' }
+  | { kind: 'prepay' }
+  | { kind: 'cancel' }
+  | { kind: 'return' }
+  | { kind: 'writeoff' }
+  | { kind: 'priceFix' }
+  | { kind: 'undoDelivery' }
+  | { kind: 'edit' };
+
+/** جدول أزرار P-21: الأساسي حسب الحالة، والثانوية في ⋯.
+ *  زر المتتبّع ليس هنا — مكانه الوحيد جسم الصفحة (النقطة 5).
+ *  «احجز توصيلاً» وحده يبقى ظاهرًا ثانويًا في الجسم. */
+export function orderActions(
+  order: Order,
+  viewStatus: string,
+  movements: readonly import('../../../data/types').Movement[] = [],
+): { primary: OrderAction | null; more: OrderAction[]; visible: OrderAction[] } {
+  if (viewStatus === 'cancelled') {
+    // ملغى: بلا أزرار مالية ولا قائمة — سطر الحالة وحده.
+    return { primary: null, more: [], visible: [] };
+  }
+  if (viewStatus === 'scheduled' || viewStatus === 'overdue') {
+    // «احجز توصيلاً» ليس في الجدول — زر ظاهر ثانوي في الجسم
+    // بشروط O-14 (يقرأها الجسم مباشرة).
+    return {
+      primary: { kind: 'deliver' },
+      more: [{ kind: 'prepay' }, { kind: 'cancel' }, { kind: 'edit' }],
+      visible: [],
+    };
+  }
+  // مُسلّم – بانتظار الدفع أو مكتمل — ج1-3: المتبقي من الحركات
+  // الحقيقية (كان [] فحسب 1180 المدفوع «متبقٍ» وظهر زر تحصيل).
+  const remaining = (order.price ?? 0) - orderPaid(order, movements);
+  const primary: OrderAction | null = remaining > 0 ? { kind: 'collect' } : null;
+  const more: OrderAction[] = [{ kind: 'return' }];
+  if (viewStatus === 'deliveredUnpaid') {
+    more.push({ kind: 'priceFix' }, { kind: 'undoDelivery' });
+    if (remaining > 0) more.push({ kind: 'writeoff' });
+  }
+  more.push({ kind: 'edit' });
+  return { primary, more, visible: [] };
+}
+
+/** كلمات أفعال القائمة (بلا المتتبّع — النقطة 5). */
+const ACTION_WORDS: Record<OrderAction['kind'], string> = {
+  deliver: 'تم التسليم',
+  collect: 'تحصيل',
+  prepay: 'دفعة مقدمة',
+  cancel: 'إلغاء',
+  return: 'مرتجع',
+  writeoff: 'لن يُحصَّل',
+  priceFix: 'تصحيح السعر',
+  undoDelivery: 'إلغاء التسليم',
+  edit: 'تعديل',
+};
+
+const BOOK_WORD = 'احجز توصيلاً';
+
+/** تاريخ التسليم الفعلي الحقيقي: من أول حركة deliver محفوظة. */
+function deliveredOn(state: ReturnType<typeof useSim>, order: Order): string | null {
+  const move = state.movements.find(
+    (m) => m.saved && m.linkedOrderId === order.id && m.op === 'deliver',
+  );
+  return move ? move.date : null;
+}
+
+/** صفحة الطلب — تركبها ObjectSheetShell. */
+export function OrderPage({ order, onDismiss }: { order: Order; onDismiss: () => void }) {
+  const state = useSim();
+  const dispatch = useSimDispatch();
+  const [open, setOpen] = useState<OrderAction | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const viewStatus =
+    order.status === 'scheduled'
+      ? order.dueDate && order.dueDate < SIM_TODAY
+        ? 'overdue'
+        : 'scheduled'
+      : order.status;
+  const meta = STATUS_META[viewStatus] ?? STATUS_META.scheduled!;
+  const paid = orderPaid(order, state.movements);
+  const price = order.price ?? 0;
+  const movements = state.movements.filter((m) => m.saved && m.linkedOrderId === order.id);
+  const { primary, more } = orderActions(order, viewStatus, state.movements);
+  const delivered = order.status === 'completed' || order.status === 'deliveredUnpaid';
+  const actualDate = delivered ? deliveredOn(state, order) : null;
+  const remainderLine = state.debts.find(
+    (d) => d.linkedOrderId === order.id && d.kind === 'saleRemainder' && !d.settled,
+  );
+  // ج1-4/S-REFUND-DUE: «مستحق للعميل» خط ردّ مفتوح على العميل
+  // (customerRefund) وحده — لا صف «متبقٍ» معكوس بإشارة +.
+  const refundDue = state.debts.find(
+    (d) => d.linkedOrderId === order.id && d.kind === 'customerRefund' && !d.settled,
+  );
+  // ج1-7: التاريخ المحفوظ (أول حركة للطلب) أو «—» — لا يُختلق
+  // تاريخ اليوم لطلب بلا حركات.
+  const registeredOn = movements.length > 0 ? movements[0]!.date : null;
+  // النقطة 5: المتتبّع حسب حضور الطلب في القائمة (tracked) —
+  // detrack يزيل الطلب فالحاضر مُتتبَّع، والملغى المحذوف يُعاد
+  // بorder/track. كلمة واحدة في مكان واحد (جسم الصفحة).
+  // ج1-5/T31: tracked = غير مخفي (العلامة على الطلب نفسه —
+  // detrack يخفيه وtrack يعيده؛ orders يبقى كما هو).
+  const tracked = !order.hiddenFromTracker;
+  const bookable =
+    (viewStatus === 'scheduled' || viewStatus === 'overdue') &&
+    Boolean(order.location) &&
+    !order.missing?.length &&
+    !order.linkedDeliveryId;
+
+  return (
+    <ObjectSheet
+      // القرار 83 (المنتج أولاً): العنوان ما يبيعه المشروع —
+      // content — لا اسم العميل؛ والعلامة أيقونة طلب لا حرفًا
+      // من اسم شخص؛ ولا «بدون اسم» أبدًا. اسم الوصول المقروء
+      // (DIAGNOSIS-183): «{عنوان الطلب}، طلب {الرقم}».
+      label={`${order.content || ''}، طلب ${order.id}`.replace(/^،/, '')}
+      leading={
+        <EntityMark size="lg">
+          <DraftIcon size={28} />
+        </EntityMark>
+      }
+      value={<span className="sim-order-number">طلب {order.id}</span>}
+      trailing={<StatusBadge tone={meta.tone} label={meta.word} />}
+      // conf90 ج1-1: «⋯» في headerActions — خارج منطقة سحب الورقة
+      // (mds-sheet-grab) التي تلتقط المؤشر فلا يفتح شيء. زر حقيقي
+      // focusable: Enter من لوحة المفاتيح يفتحه أيضًا.
+      headerActions={
+        more.length ? (
+          <IconButton
+            label="إجراءات"
+            onPress={() => setMenuOpen(true)}
+            // ج1-1: use-press لا يستمع للوحة المفاتيح — onClick
+            // هنا يجعل Enter/Space يفتح القائمة أيضًا (29.1).
+            onClick={() => setMenuOpen(true)}
+          >
+            <span aria-hidden="true">⋯</span>
+          </IconButton>
+        ) : undefined
+      }
+      onDismiss={onDismiss}
+    >
+      <div className="sim-order-page">
+        {/* القرار 83: اسم العميل سطر ثانوي في الجسم إن وُجد. */}
+        {order.customer ? (
+          <div className="sim-order-customer-line">{order.customer}</div>
+        ) : null}
+
+        {/* النقطة 1 و2: كل مجموعة صفوف داخل Surface — العنوان
+            عند هامش الشاشة والسطح تحته بمسافة title-to-surface،
+            وبين الأقسام section-to-section (رموز المكتبة). */}
+        {/* النقطة 4: السعر النهائي والربح المتوقع صفان داخل قسم
+            الدفع (لا قسمان بعنوان وصف بنفس الاسم). */}
+        {price > 0 || remainderLine || order.cost != null ? (
+          <Section label="الدفع">
+            <Surface>
+              {price > 0 ? (
+                <PaymentProgress value={moneyText(paid)} total={moneyText(price)} />
+              ) : null}
+              {order.cost != null && price > 0 ? (
+                <ObjectRow
+                  label="الربح المتوقع"
+                  value={<Money value={fmt(price - order.cost)} flow="in" />}
+                  leading={false}
+                />
+              ) : null}
+              {refundDue ? (
+                <ObjectRow
+                  label="مستحق للعميل"
+                  value={<Money value={fmt(refundDue.remaining)} flow="out" />}
+                  leading={false}
+                />
+              ) : null}
+            </Surface>
+          </Section>
+        ) : null}
+
+        <Section label="التواريخ">
+          <Surface>
+            <ObjectRow
+              label="تاريخ التسليم المخطط"
+              value={<span>{order.dueDate ? (dateDisplay(order.dueDate) ?? '—') : '—'}</span>}
+              leading={false}
+            />
+            {actualDate ? (
+              <ObjectRow
+                label="تاريخ التسليم الفعلي"
+                value={<span>{dateDisplay(actualDate) ?? '—'}</span>}
+                leading={false}
+              />
+            ) : null}
+            <ObjectRow
+              label="تاريخ التسجيل"
+              value={<span>{registeredOn ? (dateDisplay(registeredOn) ?? '—') : '—'}</span>}
+              leading={false}
+            />
+          </Surface>
+        </Section>
+
+        {order.lines?.length ? (
+          <Section label="البنود" caption={order.lines.length}>
+            <Surface>
+              {order.lines.map((l, i) => (
+                <ObjectRow
+                  key={i}
+                  label={`${l.product} — ${l.qty} ${l.unit}`}
+                  value={l.price != null ? <Money value={fmt(l.price * l.qty)} /> : <span>—</span>}
+                  leading={false}
+                />
+              ))}
+            </Surface>
+          </Section>
+        ) : null}
+
+        {/* ج1-8: «ملاحظة» للملاحظة الحقيقية وحدها — content هو
+            عنوان الطلب؛ لا يُعرض قسم ملاحظة يكرره. */}
+        {order.note && order.note !== order.content ? (
+          <Section label="ملاحظة">
+            <Surface>
+              <ObjectRow label={order.note} leading={false} />
+            </Surface>
+          </Section>
+        ) : null}
+
+        {movements.length ? (
+          <Section label="السجل المالي" caption={movements.length}>
+            <Surface>
+              {movements.map((m) => (
+                <ObjectRow
+                  key={m.id}
+                  label={`${MOVEMENT_OP_WORDS[m.op] ?? m.op} · ${dateDisplay(m.date) ?? '—'}`}
+                  value={<Money value={fmt(m.amount)} flow={m.type === 'in' ? 'in' : 'out'} />}
+                  caption={m.fund ? FUNDS.find((f) => f.id === m.fund)?.name : undefined}
+                  leading={false}
+                />
+              ))}
+            </Surface>
+          </Section>
+        ) : null}
+
+        {/* ج1-5/T31: زر المتتبّع الوحيد (جدول P-21) — الظاهر
+            «حذف من المتتبّع» (ح38: إخفاء فقط) والمخفي «إضافة
+            إلى متتبّع الطلبات» (OP-TRACKER-ADD: يزيل العلامة). */}
+        <div className="sim-order-tracker-row">
+          <Button
+            variant="text"
+            onPress={() => {
+              if (tracked) dispatch({ type: 'order/detrack', id: order.id });
+              else dispatch({ type: 'order/track', id: order.id });
+            }}
+          >
+            {tracked ? 'حذف من المتتبّع' : 'إضافة إلى متتبّع الطلبات'}
+          </Button>
+        </div>
+
+        {/* «احجز توصيلاً» وحده ظاهر ثانويًا (O-14). */}
+        {bookable ? (
+          <div className="sim-order-book-row">
+            <Button
+              variant="secondary"
+              onPress={() => {
+                // O-14: ورقة اختيار السائق (driverPick:) — الاسم
+                // والعنوان فقط بلا أي مبلغ (§0.6). الإغلاق أولًا
+                // كي لا يصفّر إغلاق الورقةُ الحالية الورقةَ الجديدة.
+                onDismiss();
+                dispatch({ type: 'ui/openSheet', id: `driverPick:${order.id}` });
+              }}
+            >
+              {BOOK_WORD}
+            </Button>
+          </div>
+        ) : null}
+      </div>
+
+      {primary ? <ActionBar label={ACTION_WORDS[primary.kind]} onPress={() => setOpen(primary)} /> : null}
+
+      {/* النقطة 6: ورقة «إجراءات» — صفوف ObjectRow بمسافات
+          الرموز (لا أزرارًا متلاصقة). */}
+      {menuOpen ? (
+        <Sheet label="إجراءات" onDismiss={() => setMenuOpen(false)} variant="form">
+          <div className="sim-sheet-rows">
+            <Surface>
+              {more.map((a) => (
+                <ObjectRow
+                  key={a.kind}
+                  label={ACTION_WORDS[a.kind]}
+                  leading={false}
+                  onPress={() => {
+                    setMenuOpen(false);
+                    setOpen(a);
+                  }}
+                />
+              ))}
+            </Surface>
+          </div>
+        </Sheet>
+      ) : null}
+
+
+
+      {open ? (
+        <OrderActionSheet
+          order={order}
+          action={open}
+          remainder={remainderLine?.remaining ?? Math.max(0, price - paid)}
+          onDismiss={() => setOpen(null)}
+        />
+      ) : null}
+    </ObjectSheet>
+  );
+}
+
+/** نوافذ الأفعال: P-68 دفعة مقدمة، وP-63 تحصيل مقفول على متبقي
+ *  الطلب، وP-77 لن يُحصَّل، وP-76 تصحيح السعر، وP-75 إلغاء
+ *  التسليم؛ والإلغاء والمرتجع والتعديل والحجز تفتح أوراقها. */
+function OrderActionSheet({
+  order,
+  action,
+  remainder,
+  onDismiss,
+}: {
+  order: Order;
+  action: OrderAction;
+  remainder: number;
+  onDismiss: () => void;
+}) {
+  const state = useSim();
+  const dispatch = useSimDispatch();
+  const [amountText, setAmountText] = useState('');
+  const [fund, setFund] = useState<FundId>('cash');
+  const boxes = FUNDS.length;
+
+  const filsOf = (t: string) => {
+    const n = Number.parseFloat(t.replace(/,/g, ''));
+    return Number.isFinite(n) ? Math.round(n * 1000) : NaN;
+  };
+
+  if (action.kind === 'prepay') {
+    const amount = filsOf(amountText);
+    const complete = Number.isFinite(amount) && amount > 0;
+    return (
+      <Sheet label="دفعة مقدمة" variant="form" onDismiss={onDismiss}>
+        <AmountField label="المبلغ" value={amountText} onChange={setAmountText} />
+        {boxes > 1 ? (
+          <FundPicker
+            label="الصندوق"
+            direction="in"
+            items={FUNDS.map((f) => ({
+              value: f.id,
+              label: f.name,
+              balance: fmt(fundBalance(state.movements, f.id)),
+            }))}
+            value={fund}
+            onChange={(v) => setFund(v as FundId)}
+          />
+        ) : null}
+        <ActionBar
+          label="حفظ"
+          disabled={!complete}
+          onPress={() => {
+            dispatch({
+              type: 'movement/save',
+              input: { type: 'in', op: 'prepayment', fund, amount, party: order.customer, note: 'دفعة مقدمة', linkedOrderId: order.id },
+            });
+            onDismiss();
+          }}
+        />
+      </Sheet>
+    );
+  }
+
+  if (action.kind === 'collect') {
+    const amount = filsOf(amountText);
+    const complete = Number.isFinite(amount) && amount > 0 && amount <= remainder;
+    return (
+      <Sheet label="تحصيل" variant="form" onDismiss={onDismiss}>
+        <AmountField
+          label="المبلغ"
+          value={amountText}
+          onChange={setAmountText}
+          caption={`المتبقي ${fmt(remainder)} د`}
+        />
+        {boxes > 1 ? (
+          <FundPicker
+            label="الصندوق"
+            direction="in"
+            items={FUNDS.map((f) => ({
+              value: f.id,
+              label: f.name,
+              balance: fmt(fundBalance(state.movements, f.id)),
+            }))}
+            value={fund}
+            onChange={(v) => setFund(v as FundId)}
+          />
+        ) : null}
+        <ActionBar
+          label="تحصيل"
+          disabled={!complete}
+          onPress={() => {
+            dispatch({
+              type: 'movement/save',
+              input: { type: 'in', op: 'collect', fund, amount, party: order.customer, note: 'تحصيل', linkedOrderId: order.id },
+            });
+            onDismiss();
+          }}
+        />
+      </Sheet>
+    );
+  }
+
+  if (action.kind === 'writeoff') {
+    return (
+      <Sheet label="لن يُحصَّل" variant="form" onDismiss={onDismiss}>
+        <ObjectRow label={`سيُخصم ${fmt(remainder)} د من إيراد الطلب`} leading={false} />
+        <ActionBar
+          label="تأكيد"
+          onPress={() => {
+            const line = state.debts.find(
+              (d) => d.linkedOrderId === order.id && d.kind === 'saleRemainder' && !d.settled,
+            );
+            if (line) dispatch({ type: 'debt/writeoff', debtId: line.id, amount: remainder });
+            onDismiss();
+          }}
+        />
+      </Sheet>
+    );
+  }
+
+  if (action.kind === 'priceFix') {
+    return (
+      <Sheet label="تصحيح السعر" variant="form" onDismiss={onDismiss}>
+        <AmountField label="السعر النهائي" value={amountText} onChange={setAmountText} />
+        <ActionBar
+          label="حفظ"
+          disabled={!Number.isFinite(filsOf(amountText)) || filsOf(amountText) <= 0}
+          onPress={() => {
+            dispatch({ type: 'order/priceFix', id: order.id, price: filsOf(amountText) });
+            onDismiss();
+          }}
+        />
+      </Sheet>
+    );
+  }
+
+  if (action.kind === 'undoDelivery') {
+    return (
+      <Sheet label="إلغاء التسليم" variant="form" onDismiss={onDismiss}>
+        <ObjectRow label="سيُلغى الإيراد ويعود الطلب «مجدولاً»" leading={false} />
+        <ActionBar
+          label="تأكيد"
+          onPress={() => {
+            dispatch({ type: 'order/undoDelivery', id: order.id });
+            onDismiss();
+          }}
+        />
+      </Sheet>
+    );
+  }
+
+  if (action.kind === 'edit') {
+    // الإغلاق أولًا كي لا يصفّر إغلاقُ الورقة الحالية
+    // (openSheet null) الورقةَ الجديدة (نفس عطل O-14).
+    onDismiss();
+    dispatch({ type: 'ui/openSheet', id: `editOrder:${order.id}` });
+    return null;
+  }
+  if (action.kind === 'cancel') {
+    // الإغلاق أولًا كي لا يصفّر إغلاقُ الورقة الحالية
+    // (openSheet null) الورقةَ الجديدة (نفس عطل O-14).
+    onDismiss();
+    dispatch({ type: 'ui/openSheet', id: `cancelSale:${order.id}` });
+    return null;
+  }
+  if (action.kind === 'return') {
+    // الإغلاق أولًا كي لا يصفّر إغلاقُ الورقة الحالية
+    // (openSheet null) الورقةَ الجديدة (نفس عطل O-14).
+    onDismiss();
+    dispatch({ type: 'ui/openSheet', id: `returnOrder:${order.id}` });
+    return null;
+  }
+  if (action.kind === 'deliver') {
+    dispatch({ type: 'order/deliver', id: order.id });
+    onDismiss();
+    return null;
+  }
+  return null;
+}
+
+/** نصوص الحالة للصفحة (تصدير للاختبارات). */
+export const ORDER_STATUS_WORDS: Record<string, string> = Object.fromEntries(
+  Object.entries(STATUS_META).map(([k, v]) => [k, v.word]),
+);
