@@ -138,6 +138,38 @@ export function SimPanel({
               selected={toggles.unknownOpening}
               onChange={(v) => dispatch({ type: 'toggles/set', patch: { unknownOpening: v } })}
             />
+            {/* القرار 86 (MICRO-ASK-VOICE-1.0 — VOICE-DECISIONS 2): حالة
+                «الهاتف» للصوت تُختار من هنا لا من شاشات المستخدم — السماح
+                (مع طلب الإذن الأول مرة على أول ضغطة طويلة)، الرفض (سطر
+                voice.permission ولا تسجيل)، عدم الدعم (لا زر mic وسطر
+                «التسجيل غير متاح»)، الصمت (تسجيل بلا كلام — حارس العشر
+                ثوانٍ يوقفه)، عدم البدء (سمح لكن المتصفح لا يبدأ وحده:
+                الضغطة الطويلة تفتح بلا تسجيل وسطر «اضغط الميكروفون»). */}
+            <Radio
+              label="الصوت (حالة الهاتف)"
+              value={toggles.voice}
+              onChange={(v) => dispatch({ type: 'toggles/set', patch: { voice: v as typeof toggles.voice } })}
+              items={[
+                { value: 'allow', label: 'السماح' },
+                { value: 'deny', label: 'الرفض' },
+                { value: 'unsupported', label: 'عدم الدعم' },
+                { value: 'silence', label: 'الصمت' },
+                { value: 'nostart', label: 'عدم البدء' },
+              ]}
+            />
+            {/* النص الجاهز الذي «يسمعه» الميكروفون المحاكى (القسم 4:
+                «بصوت محاكى ونص جاهز») — جملة نية س6/س7 للرحلة، أو «نعم»
+                لحالة 7 (لا تؤكد بطاقة)، أو سؤال يرده المحرك. */}
+            <Radio
+              label="نص التسجيل"
+              value={toggles.voiceScript}
+              onChange={(v) => dispatch({ type: 'toggles/set', patch: { voiceScript: v as typeof toggles.voiceScript } })}
+              items={[
+                { value: 'expense', label: 'سجّل مصروف مواصلات' },
+                { value: 'yes', label: 'نعم' },
+                { value: 'question', label: 'سؤال للمحرك' },
+              ]}
+            />
           </Surface>
         </Section>
 

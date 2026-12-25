@@ -64,6 +64,7 @@ import { ADMIN_SIGNALS, docsOfDriver } from '../../data/admin';
 import { PROJECTS } from '../../data/workspace';
 import { driverPhoto, liveDriver, projectNameOf } from '../../delivery/parts';
 import { ActivityLogOf, MoneyBlock, RouteLineOf, RatingDisplay } from '../../delivery/parts';
+import { askVoiceLongPress } from '../../ask/voice';
 import { SIM_DRIVER_ID } from '../../delivery/reducer';
 import { OWNER_CONTACT_PHONE } from '../../data/contact';
 // R4-25: أشرطة فعل الشاشات الكاملة تمر عبر SimActionBar (P6.2) ليُقاس
@@ -93,6 +94,7 @@ function SubBar({ name }: { name: string }) {
         <AskButton
           selected={state.ui.askUnread}
           onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
+            onLongPress={() => askVoiceLongPress(dispatch)}
         />
       }
     />

@@ -450,6 +450,7 @@ export declare const tokens: {
         readonly toast: 70;
         readonly "max-stacked-sheets": 2;
         readonly brand: 80;
+        readonly topmost: 90;
     };
     readonly size: {
         readonly "touch-min": 48;

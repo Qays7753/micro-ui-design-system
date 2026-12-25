@@ -481,7 +481,8 @@ export const tokens = {
     "sheet-2": 60,
     "toast": 70,
     "max-stacked-sheets": 2,
-    "brand": 80
+    "brand": 80,
+    "topmost": 90
   },
   "size": {
     "touch-min": 48,

@@ -42,6 +42,7 @@ import { moneyText } from '../parts';
 import type { BookingDriver } from '../../data/bookings';
 import { driverPhoto, driverVehiclePhotoUrls } from '../../delivery/parts';
 import { initialDraftFor } from '../../delivery/drafts';
+import { askVoiceLongPress } from '../../ask/voice';
 import { SCREEN_NAMES } from '../../texts';
 import { SimActionBar } from '../../shell/SimActionBar';
 import { EntityApprovedIcon, RatingIcon } from '@micro/ds';
@@ -102,6 +103,7 @@ export function DriverFileScreen() {
             <AskButton
               selected={state.ui.askUnread}
               onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
+              onLongPress={() => askVoiceLongPress(dispatch)}
             />
           </>
         }

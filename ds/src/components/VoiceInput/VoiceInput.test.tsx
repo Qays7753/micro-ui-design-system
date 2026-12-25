@@ -222,6 +222,31 @@ describe('VoiceInput (§1.12 + ADDENDUM §2.13 + decisions 84/86)', () => {
     expect(seen[seen.length - 1]).toEqual([false, 'cancelled']);
   });
 
+  it('VOICE case 17: the host disabling the input mid-session ends an INTERNAL recording with the cancelled report (a dead cluster never lingers)', async () => {
+    vi.useFakeTimers();
+    try {
+      const seen: [boolean, VoiceInputReportReason | undefined][] = [];
+      const { rerender } = render(
+        <VoiceInput presentation="inline" onRecordingChange={(r, reason) => seen.push([r, reason])} />,
+      );
+      // the mic press starts the internal session (the capture immediate)
+      fireEvent.click(screen.getByRole('button', { name: 'ابدأ التسجيل' }));
+      expect(seen[seen.length - 1]).toEqual([true, 'started']);
+      // the connection drops (case 17): the host disables the input — the
+      // session cannot finish through its own dead buttons, so it stops
+      // (a scheduled stop — the timer flushes below)
+      rerender(
+        <VoiceInput presentation="inline" disabled
+          onRecordingChange={(r, reason) => seen.push([r, reason])} />,
+      );
+      await act(async () => { vi.advanceTimersByTime(10); });
+      expect(seen[seen.length - 1]).toEqual([false, 'cancelled']);
+      expect(screen.queryByRole('button', { name: 'أنهِ التسجيل' })).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('Decision 86: a still-true prop never re-arms a cluster the user closed', () => {
     const seen: [boolean, VoiceInputReportReason | undefined][] = [];
     const { rerender } = render(
