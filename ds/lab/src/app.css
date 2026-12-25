@@ -1682,3 +1682,68 @@ button.lab-pending:disabled {
   font-size: var(--mds-type-caption-size);
   line-height: var(--mds-type-caption-line);
 }
+
+/* ── ToolRow (micro-r3-2/1-orders §1 + micro-r3-2/3-market §1.3, دفعة
+   0.21.0): ميدان الصف — إطار الهاتف كميدان الشريط، والصف على أرضه
+   بلا تثبيت (التثبيت من شأن الشاشات). */
+.lab-tool-row-stage {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  margin-inline: auto;
+  border-radius: 24px;
+  border: 1px solid var(--mds-color-surface-edge);
+  background-color: var(--mds-color-canvas);
+  padding-inline: var(--mds-space-4);
+  box-sizing: border-box;
+}
+
+/* شهر الصف في عينة المختبر: التسمية بين السهمين بلا التفاف. */
+.mds-tool-row-month {
+  white-space: nowrap;
+}
+
+/* زر المكان في صف السوق (§1.3): خريطة واسم وسهم، بلمس 48 وظاهر 40 —
+   بلاطة ثانوية كبلاطة الجرس في الشريط. */
+.mds-tool-row-location {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  box-sizing: border-box;
+  min-width: var(--mds-size-bar-button);
+  min-height: var(--mds-size-touch-min);
+  padding-inline: var(--mds-space-12);
+  border: none;
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-surface-pressed);
+  color: var(--mds-color-text-primary);
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: var(--mds-type-label-weight);
+  cursor: pointer;
+}
+
+.mds-tool-row-location:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* عدد إعلاناتي فوق البلاطة (§1.3 «وعليها العدد») — دائرة الجرس نفسها
+   من رموز الإشعارات: 18 بلون brand-anchor. */
+.mds-tool-row-ads-count {
+  position: absolute;
+  top: calc(var(--mds-space-4) - 2px);
+  inset-inline-end: calc(var(--mds-space-4) - 2px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--mds-size-notification-count);
+  block-size: var(--mds-size-notification-count);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+  font-family: var(--mds-type-tab-badge-font);
+  font-size: var(--mds-type-tab-badge-size);
+  line-height: var(--mds-type-tab-badge-line);
+  font-weight: var(--mds-type-tab-badge-weight);
+}

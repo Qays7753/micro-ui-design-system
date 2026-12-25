@@ -1034,6 +1034,18 @@ export const arBase = {
   'orders.showAsList': { kind: 'button', text: 'اعرض كقائمة' },
   'orders.showAsCalendar': { kind: 'button', text: 'اعرض كتقويم' },
   'orders.ordersOfDay': { kind: 'title', text: 'طلبات {day}' },
+  /* صف الأدوات (micro-r3-2/1-orders §1 + micro-r3-2/3-market §1.3،
+     دفعة 0.21.0): كلمات مختبر المكوّن وصف السوق. */
+  'toolRow.group': { kind: 'title', text: 'أدوات الطلبات' },
+  'toolRow.marketGroup': { kind: 'title', text: 'أدوات السوق' },
+  'toolRow.calendarMode': { kind: 'badge', text: 'وضع التقويم' },
+  'toolRow.listMode': { kind: 'badge', text: 'وضع القائمة' },
+  'toolRow.marketRow': { kind: 'badge', text: 'صف السوق' },
+  'toolRow.location': { kind: 'button', text: 'كل الأردن' },
+  'toolRow.saved': { kind: 'button', text: 'المحفوظة' },
+  'toolRow.myAds': { kind: 'button', text: 'إعلاناتي' },
+  'toolRow.products': { kind: 'button', text: 'المنتجات' },
+  'toolRow.addOrder': { kind: 'button', text: 'أضف طلباً' },
   'lab.h.objectRow': { kind: 'title', text: 'صف في قائمة' },
   'lab.h.objectCard': { kind: 'title', text: 'بطاقة كائن موسّعة' },
   'lab.h.metric': { kind: 'title', text: 'الرقم البطل' },

@@ -231,6 +231,10 @@ export const MOTION = {
   "drag-lift": {
     "scale": 1.04,
     "elevation": "float"
+  },
+  "bell-swing": {
+    "ms": 480,
+    "from-deg": 14
   }
 } as const;
 
