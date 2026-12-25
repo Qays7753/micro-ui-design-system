@@ -143,9 +143,9 @@ describe('المجموعة 4 — يوم التوصيل على نموذج 3.3', (
       .map((t) => (t.textContent || '').replace(/\u00A0/g, ' '))
       .find((t) => t.includes('يطلب عمر الزعبي 3.500 د'));
     expect(yatlob).toBeTruthy();
-    const badal = [...document.querySelectorAll('.mds-object-row-title')]
-      .map((t) => (t.textContent || '').replace(/\u00A0/g, ' '))
-      .find((t) => t.includes('بدل 3.000 د'));
+    const badal = [...document.querySelectorAll('.mds-object-row')]
+      .map((r) => (r.textContent || '').replace(/\u00A0/g, ' '))
+      .find((r) => r.includes('بدل 3.000 د'));
     expect(badal).toBeTruthy();
     // قرار 34 (U3 «يُلزم طرفاً آخر»): الضغط يفتح ورقة تأكيد تسمي المبلغ
     // لا تنفيذاً مباشراً (ConfirmSheet المكتبة هدمي فقط — تركيب Sheet
