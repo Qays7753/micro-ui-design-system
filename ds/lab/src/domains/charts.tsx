@@ -11,13 +11,13 @@
  */
 import { useState } from 'react';
 import {
-  AmountVisibilityProvider, AskAnswer, ChartBalance, ChartBars, ChartCard, ChartCompare, ChartLine, ChartQuad, ChartRanked, ChartStacked,
+  AmountVisibilityProvider, AskAnswer, ChartBalance, ChartBars, ChartCard, ChartCompare, ChartLine, ChartQuad, ChartRing, ChartRanked, ChartStacked,
   ContextBar, HeroSurface, Metric, MetricSmall, Money, NotificationsButton, ProjectSwitcher,
   Surface, Tile,
   ar, t,
 } from '@micro/ds';
 import type { DomainSection } from './index';
-import type { ChartQuadCenter, ChartQuadItem } from '@micro/ds';
+import type { ChartQuadCenter, ChartQuadItem, ChartRingCenter, ChartRingItem } from '@micro/ds';
 
 const DAYS = [
   { label: '23/11', value: 120 },
@@ -293,6 +293,62 @@ function ChartQuadGarden() {
   );
 }
 
+/* ── ChartRing (micro-r5/1-components §2.5 — القرار 91) ── حالات العرض
+   التجريبي نفسها بالبيانات نفسها حرفياً: بطاقة حية صفوفها تُضغط (النسبة
+   في الوسط والبقية يبهت، وضغطة ثانية ترجع المجموع)، وثماني بطاقات حالة
+   من عينات MICRO-R5-demo.html نفسها. التنسيق كما في النموذج: en-US
+   والسالب بإشارة −، والنسب نصوص جاهزة من التطبيق («45%»). */
+const RING_IDS = ['a', 'b', 'c', 'd', 'e'];
+const RING_NAMES = ['مواد', 'توصيل', 'أجور', 'إيجار', 'غير ذلك'];
+const RING_COLORS = ['brand-anchor', 'brand-signal', 'brand-data', 'on-anchor-secondary', 'surface-edge'];
+const RING_SHARES = ['45%', '20%', '15%', '10%', '10%'];
+const ringColor = (name: string) => `var(--mds-color-${name})`;
+
+function ringItems(values: Array<number | null>, withChange = false): ChartRingItem[] {
+  return RING_NAMES.map((name, i) => {
+    const item: ChartRingItem = {
+      id: RING_IDS[i],
+      name,
+      value: values[i] ?? null,
+      text: quadText(values[i] ?? null),
+      unit: 'د',
+      shareText: RING_SHARES[i],
+      color: ringColor(RING_COLORS[i]),
+    };
+    if (withChange && i === 1) item.change = { text: '45%', direction: 'up', label: 'زاد 45%' };
+    return item;
+  });
+}
+
+const ringCenter = (v: number | null): ChartRingCenter => ({
+  label: 'مصاريف الشهر', value: v, text: quadText(v), unit: 'د',
+});
+
+function ChartRingGarden() {
+  const STATES: Array<[string, React.ReactNode]> = [
+    ['المضغوطة: نسبتها في الوسط', <ChartRing title="أين يذهب مالك" center={ringCenter(640)} items={ringItems([288, 128, 96, 64, 64], true)} defaultSelectedId="b" />],
+    ['مخفية: حلقة رمادية كاملة', <ChartRing title="أين يذهب مالك" center={ringCenter(640)} items={ringItems([288, 128, 96, 64, 64], true)} hidden />],
+    ['كلها صفر', <ChartRing title="أين يذهب مالك" center={ringCenter(0)} items={ringItems([0, 0, 0, 0, 0])} />],
+    ['رقم ناقص', <ChartRing title="أين يذهب مالك" center={ringCenter(640)} items={ringItems([288, null, 96, 64, 64])} />],
+    ['بند واحد: دائرة كاملة', <ChartRing title="أين يذهب مالك" center={ringCenter(288)} items={[ringItems([288])[0]]} />],
+    ['أرقام كبيرة', <ChartRing title="أين يذهب مالك" center={ringCenter(6006)} items={ringItems([5000, 2, 900, 4, 100])} />],
+    ['أرقام كبيرة جداً', <ChartRing title="أين يذهب مالك" center={ringCenter(9999999)} items={ringItems([4500000, 2500000, 1500000, 900000, 599999], true)} />],
+    ['سالب: صف بلا جزء', <ChartRing title="أين يذهب مالك" center={ringCenter(524)} items={ringItems([288, 128, -20, 64, 64])} />],
+  ];
+  return (
+    <div>
+      <div className="lab-row lab-row--full" data-ds-check="chart-ring-live"><span className="lab-label">اضغط صفاً: نسبته في الوسط والباقي يبهت</span>
+        <ChartRing title="أين يذهب مالك" center={ringCenter(640)} items={ringItems([288, 128, 96, 64, 64], true)} />
+      </div>
+      {STATES.map(([label, node]) => (
+        <div key={label} className="lab-row lab-row--full"><span className="lab-label">{label}</span>
+          {node}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /* ── ChartBalance (micro-r5/1-components §2.7 — القرار 91: النسخ أولاً) ──
    عينة المختبر تعكس حالات MICRO-R5-demo.html نفسها بالبيانات نفسها
    حرفياً: بطاقة حيّة تتنقل بين أسابيع b1، وثماني بطاقات حالة من nv.
@@ -436,5 +492,6 @@ export const chartSections: DomainSection[] = [
   { id: 'chart-compare', name: t('lab.h.chartCompare'), content: <ChartCompareGarden /> },
   { id: 'chart-balance', name: t('lab.h.chartBalance'), content: <ChartBalanceGarden /> },
   { id: 'chart-quad', name: t('lab.h.chartQuad'), content: <ChartQuadGarden /> },
+  { id: 'chart-ring', name: t('lab.h.chartRing'), content: <ChartRingGarden /> },
   { id: 'charts-compose', name: t('lab.h.chartsCompose'), content: <ChartsCompose /> },
 ];

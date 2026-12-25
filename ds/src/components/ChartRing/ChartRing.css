@@ -1,0 +1,152 @@
+/**
+ * ChartRing.css — منقول من MICRO-DASHBOARD.html. القطر 160، والسمك 21.
+ * القطر بوحدة rem: يكبر مع الخط الكبير، حتى عرض البطاقة.
+ */
+.mds-chart-ring-figure {
+  position: relative;
+  inline-size: min(100%, var(--mds-size-chart-ring));
+  aspect-ratio: 1;
+  margin: var(--mds-layout-chart-title-gap) auto 0;
+}
+
+.mds-chart-ring-art {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.mds-chart-ring-slice {
+  stroke-width: 4;
+  stroke-linejoin: round;
+  transition: opacity var(--mds-motion-duration-sm);
+}
+
+.mds-chart-ring-slice--whole {
+  fill: none;
+  stroke-width: 26;
+}
+
+.mds-chart-ring-slice--faded {
+  opacity: .25;
+}
+
+.mds-chart-ring-empty {
+  fill: none;
+  stroke: var(--mds-color-track);
+  stroke-width: 26;
+}
+
+/* حركة الدخول: الحلقة تكتمل مرة واحدة، من أعلى. */
+@keyframes mds-chart-ring-sweep {
+  from { stroke-dashoffset: 566; }
+  to { stroke-dashoffset: 0; }
+}
+
+.mds-chart-ring-sweep {
+  fill: none;
+  stroke: #FFFFFF; /* قناع: أبيض = ظاهر. ليس لوناً في الشاشة. */
+  stroke-width: 34;
+  stroke-dasharray: 566;
+  animation: mds-chart-ring-sweep var(--mds-motion-chart-ring) var(--mds-motion-ease-chart-draw) both;
+}
+
+.mds-chart-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  text-align: center;
+}
+
+.mds-chart-ring-total {
+  font-size: var(--mds-type-chart-ring-total-size);
+  line-height: var(--mds-type-chart-ring-total-line);
+  white-space: nowrap;
+}
+
+.mds-chart-ring-total--step-2 { font-size: var(--mds-type-chart-ring-total-2-size); }
+.mds-chart-ring-total--step-3 { font-size: var(--mds-type-body-size); }
+
+.mds-chart-ring-label {
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-body-strong-line);
+}
+
+/* ── الصفوف ── */
+.mds-chart-ring-rows {
+  margin: var(--mds-space-12) calc(-1 * var(--mds-space-16))
+    calc(-1 * var(--mds-layout-chart-card-padding-block));
+  padding: 0;
+  overflow: hidden;
+  border-end-start-radius: var(--mds-radius-money-tile);
+  border-end-end-radius: var(--mds-radius-money-tile);
+  list-style: none;
+}
+
+.mds-chart-kit-card .mds-chart-ring-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--mds-space-8);
+  inline-size: 100%;
+  min-block-size: var(--mds-size-touch-min);
+  padding: var(--mds-space-4) var(--mds-space-16);
+  border-block-start: 1px solid var(--mds-color-line-table);
+  text-align: start;
+}
+
+.mds-chart-kit-card .mds-chart-ring-row[aria-pressed='true'] {
+  background-color: var(--mds-color-status-neutral-bg);
+}
+
+.mds-chart-ring-swatch {
+  flex: none;
+  inline-size: var(--mds-size-swatch);
+  block-size: var(--mds-size-swatch);
+  border-radius: var(--mds-radius-2xs);
+}
+
+.mds-chart-ring-name {
+  flex: 1;
+  font-weight: 500;
+}
+
+.mds-chart-ring-change {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-layout-chart-change-gap);
+  font-size: var(--mds-type-caption-size);
+  font-weight: 600;
+  line-height: var(--mds-type-caption-line);
+  white-space: nowrap;
+}
+
+.mds-chart-ring-change--bad { color: var(--mds-color-status-problem-fg); }
+.mds-chart-ring-change--good { color: var(--mds-color-status-done-fg); }
+
+.mds-chart-ring-arrow {
+  flex: none;
+  inline-size: var(--mds-size-icon-14);
+  block-size: var(--mds-size-icon-14);
+}
+
+.mds-chart-ring-amount {
+  margin-inline-start: auto;
+  min-inline-size: var(--mds-size-chart-ring-amount);
+  text-align: end;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-chart-ring-sweep {
+    animation: none;
+  }
+
+  .mds-chart-ring-slice {
+    transition: none;
+  }
+}

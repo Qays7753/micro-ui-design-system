@@ -646,13 +646,13 @@
   --mds-motion-chart-appear: 200ms;
   --mds-motion-chart-morph: 280ms;
   --mds-motion-chart-labels-in: 120ms;
-  --mds-motion-chart-balance: 480;
-  --mds-motion-chart-change: 600;
+  --mds-motion-chart-balance: 480ms;
+  --mds-motion-chart-change: 600ms;
   --mds-motion-chart-detail: 150;
-  --mds-motion-chart-grow: 900;
-  --mds-motion-chart-ring: 1000;
+  --mds-motion-chart-grow: 900ms;
+  --mds-motion-chart-ring: 1000ms;
   --mds-motion-chart-step: 80ms;
-  --mds-motion-chart-wave: 6000;
+  --mds-motion-chart-wave: 6000ms;
   --mds-motion-track-fill: 280ms;
   --mds-motion-track-dot: 160ms;
   --mds-motion-track-dot-delay: 200ms;
