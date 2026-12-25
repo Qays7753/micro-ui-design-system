@@ -55,9 +55,11 @@ export function FundPicker({
   ...rest
 }: FundPickerProps) {
   const [sheetOpen, setSheetOpen] = useState(false);
+  /* البند 210 (فحص المكوّنات 25/12/2026): حُذف الصنف الجذري الميت
+     mds-fund-picker--error — الشكل الحي لخطأ الحفظ هو سطر
+     .mds-fund-picker-error وحده أسفل الصف، وentry الحارس حُذف معه. */
   const classes = [
     'mds-fund-picker',
-    state === 'error' ? 'mds-fund-picker--error' : '',
     disabled ? 'mds-fund-picker--disabled' : '',
     className,
   ]
