@@ -25,7 +25,18 @@ if engine == 'webkit':
     from touch_audit import apply_webkit_env
     apply_webkit_env()
 os.environ.setdefault('PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS', '1')
-sim_server.serve(str(TOOLS.parent / 'dist'), 5077)
+# خادم المحاكاة: إن كان 5077 يخدم أصلًا (كحالة touch_audit) نستعمله
+# كما هو؛ وإلا نرفعه نحن.
+import urllib.request  # noqa: E402
+
+_served = False
+try:
+    urllib.request.urlopen('http://127.0.0.1:5077/micro-ui-design-system/', timeout=2)
+    _served = True
+except Exception:
+    pass
+if not _served:
+    sim_server.serve(str(TOOLS.parent / 'dist'), 5077)
 
 from playwright.sync_api import sync_playwright  # noqa: E402
 from touch_audit import enter_owner_with_devbar  # noqa: E402

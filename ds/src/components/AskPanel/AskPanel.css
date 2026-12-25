@@ -549,13 +549,17 @@
   flex: 1 1 auto;
   min-inline-size: 0;
   box-sizing: border-box;
-  min-block-size: var(--mds-type-body-line);
-  max-block-size: calc(4 * var(--mds-type-body-line));
-  margin-block: calc((var(--mds-size-touch-min) - var(--mds-type-body-line)) / 2);
+  /* م3 (جولة ما قبل النشر): الحقل نفسه هو هدف اللمس 48 — الحشوة
+     العمودية تركز السطر في أرضية اللمس حيث كانت الهامش (نمط حقل
+     المبلغ نفسه أعلاه)، فالمس 26px فقط من السطر صار لمس الحقل
+     كله، والشكل لم يتغير قيد أنملة (المجموع 48 كما كان). */
+  min-block-size: var(--mds-size-touch-min);
+  max-block-size: calc(3 * var(--mds-type-body-line) + var(--mds-size-touch-min));
   margin-inline-start: calc(var(--mds-layout-sheet-padding) - var(--mds-ask-box-pad));
   border: none;
   background: transparent;
-  padding: 0;
+  padding-block: calc((var(--mds-size-touch-min) - var(--mds-type-body-line)) / 2);
+  padding-inline: 0;
   color: var(--mds-color-text-primary);
   overflow-y: auto;
   /* stylelint-disable-next-line plugin/no-unsupported-browser-features --
