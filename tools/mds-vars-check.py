@@ -27,7 +27,7 @@ GLOBS = ["*.css", "*.ts", "*.tsx"]
 
 # الدين الموثق (DIAGNOSIS-PHONE البند 200 — أوامر ما-قبل-0.20.0 البند 5)
 # سُدّ كله: الأسماء التسعة استُبدلت ببدائلها المقيسة (البند 200 مغلق —
-# أسماء الألوان صارت role-draft-edge وsurface-edge وline-table وcolor-track،
+# أسماء الألوان صارت brand-anchor وsurface-edge وline-table وcolor-track،
 # وتسميات الحقول text-primary لا text-secondary المقترحة لأن المواصفة
 # تثبتها، وspace-2xs صار space-2، والخطافان page-dir وlanded-fade-to
 # لهما افتراض في :root بقيمة السقوط نفسها). القائمة فارغة الآن وتبقى

@@ -29,7 +29,7 @@
   "route-ring-draft": {
    "found": true,
    "selector": ".mds-route-line-dot--ring-draft",
-   "border-top-color": "rgb(217, 119, 87)",
+   "border-top-color": "rgb(14, 62, 70)",
    "background-color": "rgb(255, 255, 255)",
    "rect": {
     "x": 326,

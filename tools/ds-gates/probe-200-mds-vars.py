@@ -147,7 +147,7 @@ MEASURE_JS = """
 
 EXPECT_AFTER = {
     # البدائل المعتمدة (بعد التحقق): القيمة المحسوبة المتوقعة
-    "route-ring-draft": {"border-top-color": "rgb(217, 119, 87)"},      # role-draft-edge → brand-signal
+    "route-ring-draft": {"border-top-color": "rgb(14, 62, 70)"},        # brand-anchor (وفاء جدول التوصيل §2.1.2 — بديل role-draft-edge رفضته بوابة ds-signal m18/m20 بالقياس)
     "choice-disabled-cell": {"border-top-color": "rgb(213, 220, 224)"},  # surface-edge
     # contact-sheet: قاعدة ميتة في الشجرة — تُوثق من CSSOM فقط (أعلاه)
     "statement-subtotal": {"border-top-color": "rgb(227, 231, 234)"},    # line-table
