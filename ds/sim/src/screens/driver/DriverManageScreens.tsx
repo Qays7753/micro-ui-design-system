@@ -35,6 +35,7 @@ import { moneyText } from '../parts';
 import { filsToMoneyString } from '../../format';
 import { SimActionBar } from '../../shell/SimActionBar';
 import { liveDriver } from '../../delivery/parts';
+import { askVoiceLongPress } from '../../ask/voice';
 import { useToastExit } from '../../motion/toastMotion';
 import { SIM_DRIVER_ID } from '../../delivery/reducer';
 import { APPLY_VEHICLES } from './DriverApplyScreens';
@@ -79,6 +80,7 @@ export function DriverPricesScreen() {
           <AskButton
             selected={state.ui.askUnread}
             onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
+            onLongPress={() => askVoiceLongPress(dispatch)}
           />
         }
       />
@@ -259,6 +261,7 @@ export function DriverEditScreen() {
           <AskButton
             selected={state.ui.askUnread}
             onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
+            onLongPress={() => askVoiceLongPress(dispatch)}
           />
         }
       />
