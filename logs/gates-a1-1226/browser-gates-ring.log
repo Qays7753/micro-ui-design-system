@@ -1,0 +1,76 @@
+== ds-standalone-mode
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS ds-standalone-mode/file://-alone/chromium | opened file:// with 0 subresource requests, no absolute paths
+PASS ds-standalone-mode/file://-alone/webkit | opened file:// with 0 subresource requests, no absolute paths
+total: 2 ok, 0 failed
+== ds-tabular
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS ds-tabular/numbers/chromium | 2 tabular elements, widths equal, tabular-nums applied
+PASS ds-tabular/numbers/webkit | 2 tabular elements, widths equal, tabular-nums applied
+total: 2 ok, 0 failed
+== ds-bidi
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS ds-bidi/numeric-order/chromium | 5 marked elements, 14 numeric runs: visual order == logical, sign before first digit, fils after the whole
+PASS ds-bidi/numeric-order/webkit | 5 marked elements, 14 numeric runs: visual order == logical, sign before first digit, fils after the whole
+total: 2 ok, 0 failed
+== ds-hidden-amounts
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS ds-hidden-amounts/hidden/chromium | 4 hidden amounts: •••• + د, zero digit leaks
+PASS ds-hidden-amounts/hidden/webkit | 4 hidden amounts: •••• + د, zero digit leaks
+total: 2 ok, 0 failed
+== ds-font-shift
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS ds-font-shift/shift/chromium | font swap shift 0.00px <= 2px across 30 markers
+PASS ds-font-shift/shift/webkit | font swap shift 0.00px <= 2px across 30 markers
+total: 2 ok, 0 failed
+== ds-compose
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS ds-compose/page/chromium | no [data-ds-check=compose] screen — composition criteria scope to the demo-compose screen (ds-signal precedent)
+PASS ds-compose/page/webkit | no [data-ds-check=compose] screen — composition criteria scope to the demo-compose screen (ds-signal precedent)
+total: 2 ok, 0 failed
+== ds-a11y
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS ds-a11y/floor/chromium | named buttons 1371/1371, 1648 focusables, 3 contrast probes — clean
+PASS ds-a11y/floor/webkit | named buttons 1369/1369, 1648 focusables, 3 contrast probes — clean
+total: 2 ok, 0 failed
+== ds-consumer
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+127.0.0.1 - - [25/Dec/2026 22:49:36] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 22:49:36] "GET /assets/index-DKlIZ_aQ.css HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 22:49:36] "GET /assets/index-yw9JVqr8.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 22:49:36] "GET /assets/plex-arabic-400-LKaNGYxW.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 22:49:36] "GET /assets/plex-arabic-600-l3E0dGFD.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 22:49:36] "GET /assets/plex-arabic-500-CI4p0xhr.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 22:49:36] "GET /assets/rubik-var-B1pdkv-F.woff2 HTTP/1.1" 200 -
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+127.0.0.1 - - [25/Dec/2026 22:49:39] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 22:49:39] "GET /assets/index-yw9JVqr8.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 22:49:39] "GET /assets/index-DKlIZ_aQ.css HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 22:49:39] "GET /assets/rubik-var-B1pdkv-F.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 22:49:39] "GET /assets/plex-arabic-600-l3E0dGFD.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 22:49:39] "GET /assets/plex-arabic-400-LKaNGYxW.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 22:49:39] "GET /assets/plex-arabic-500-CI4p0xhr.woff2 HTTP/1.1" 200 -
+PASS ds-consumer/package | exports ./ ./styles.css with types, peers react/react-dom/vaul only, sideEffects CSS only, files include dist
+PASS ds-consumer/k15-pack-install | installed @micro/ds from micro-ds-0.1.0.tgz; components come from node_modules
+PASS ds-consumer/k14-bridge-value/chromium | Tailwind bg-ground == tokens.json color.canvas (#E8ECEF)
+PASS ds-consumer/k13-build-console/chromium | consumer build clean, 0 console errors, 0 React warnings
+PASS ds-consumer/k14-bridge-value/webkit | Tailwind bg-ground == tokens.json color.canvas (#E8ECEF)
+PASS ds-consumer/k13-build-console/webkit | consumer build clean, 0 console errors, 0 React warnings
+total: 6 ok, 0 failed
+== ds-measure
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS ds-measure/dimensions/chromium | 50 spec checks, 373 elements within ±0.5px (spec: measure-spec-domains.json)
+PASS ds-measure/dimensions/webkit | 50 spec checks, 373 elements within ±0.5px (spec: measure-spec-domains.json)
+total: 2 ok, 0 failed
+== ds-lab-fresh
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+PASS ds-lab-fresh/freshness | previews/ds-lab/standalone.html byte-identical to a fresh 'build:standalone' build (1817894 bytes)
+total: 1 ok, 0 failed
