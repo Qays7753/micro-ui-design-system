@@ -1,0 +1,139 @@
+/**
+ * PhotoCrop.css — قص الصورة (micro-r3-2/6 §2). كل قيمة مرجع رمز.
+ *
+ * المشهد: الجذر بحالة brand-anchor (الشاشة كلها). الصورة
+ * absolute تتحرك تحت الإطار، والإطار فوقها بخلفية شفافة
+ * وحدها (خارج الإطار يُغطى بظل brand-anchor ‏78% عبر
+ * box-shadow ضخم — الحيلة القياسية للقناع حول النافذة).
+ * لا فراغ داخل الإطار: الإزاحة مقيدة في TS (clamp) بحيث
+ * لا يتجاوز مركز الصورة حافة الإطار عند أي تكبير.
+ */
+.mds-photo-crop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mds-space-16);
+  inline-size: 100%;
+  min-block-size: 100%;
+  background: var(--mds-color-brand-anchor);
+  touch-action: none;
+}
+
+.mds-photo-crop__stage {
+  position: relative;
+  /* وحدات الحاوية (cqw/cqh) أساس إزاحة الصورة — المسرح مرجعها */
+  container-type: size;
+  inline-size: var(--mds-size-photo-crop-frame);
+  block-size: var(--mds-size-photo-crop-frame);
+}
+
+.mds-photo-crop--circle .mds-photo-crop__stage {
+  /* الدائرة نفس مقاس المربع — الاستدارة وحدها تتغير. */
+}
+
+/* على 320: العرض−48 (§2). قيمة مجردة في media (var لا يصلح
+   هنا) — size.photo-crop-frame-short = 48 هو المطروح. */
+@media (max-width: 320px) {
+  .mds-photo-crop__stage {
+    inline-size: calc(100vw - var(--mds-size-photo-crop-frame-short));
+    block-size: calc(100vw - var(--mds-size-photo-crop-frame-short));
+  }
+}
+
+.mds-photo-crop__photo {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  transform-origin: center;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.mds-photo-crop__frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: var(--mds-radius-photo-crop-square);
+  /* القناع: الظل الضخم يغطي خارج الإطار بـbrand-anchor ‏78%
+     (rgba بالاسم — قيمة role.mask-strong إن وجدت، وإلا نستعمل
+     color-mix على الرمز نفسه؛ 78% من المواصفة). */
+  box-shadow: 0 0 0 calc(var(--mds-size-photo-crop-frame) * 3) rgba(14 62 70 / 78%);
+}
+
+.mds-photo-crop--circle .mds-photo-crop__frame {
+  border-radius: 50%;
+}
+
+.mds-photo-crop__frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  outline: var(--mds-border-hairline) solid rgba(255 255 255 / 40%);
+}
+
+/* الشريط: تكبير 1..3 — زرا − + ومسار بعلامة ممتلئة؛
+   الأزرار بمسّ 48 وبأشكال المكتبة (active/disabled). */
+.mds-photo-crop__zoom {
+  inline-size: var(--mds-size-photo-crop-frame);
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-12);
+}
+
+.mds-photo-crop__zoom button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--mds-size-touch-min);
+  min-block-size: var(--mds-size-touch-min);
+  border-radius: var(--mds-radius-md);
+  border: var(--mds-border-field) solid rgba(255 255 255 / 40%);
+  background: transparent;
+  color: var(--mds-color-on-anchor);
+  font-size: var(--mds-type-title-section-size);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-photo-crop__zoom button:active {
+  background: var(--mds-color-brand-anchor-pressed);
+  transform: scale(var(--mds-motion-press-scale-button));
+}
+
+.mds-photo-crop__zoom button:disabled {
+  cursor: default;
+  color: var(--mds-color-on-anchor-secondary);
+  border-color: rgba(255 255 255 / 20%);
+}
+
+.mds-photo-crop__zoom button:disabled:active {
+  background: transparent;
+  transform: none;
+}
+
+.mds-photo-crop__track {
+  position: relative;
+  flex: 1;
+  block-size: var(--mds-size-dot-signal);
+  border-radius: var(--mds-radius-2xs);
+  background: rgba(255 255 255 / 20%);
+  overflow: hidden;
+}
+
+.mds-photo-crop__track-fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  border-radius: inherit;
+  background: var(--mds-color-on-anchor);
+}
+
+.mds-photo-crop__track:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}

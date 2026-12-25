@@ -4477,8 +4477,24 @@ export declare const arBase: {
         readonly text: "مربع الاختيار";
     };
     readonly 'steps-count': {
-        readonly kind: "label";
+        readonly kind: "screen-reader";
         readonly text: "{n} خطوات";
+    };
+    readonly 'photo.crop.hint': {
+        readonly kind: "screen-reader";
+        readonly text: "حرّك الصورة بإصبعك، والأسهم تحرّك، وزرا زائد وناقص يكبّران";
+    };
+    readonly 'photo.crop.zoom': {
+        readonly kind: "label";
+        readonly text: "التكبير";
+    };
+    readonly 'photo.crop.zoomIn': {
+        readonly kind: "label";
+        readonly text: "كبّر";
+    };
+    readonly 'photo.crop.zoomOut': {
+        readonly kind: "label";
+        readonly text: "صغّر";
     };
 };
 export declare const ar: {
@@ -11235,8 +11251,24 @@ export declare const ar: {
         readonly text: "مربع الاختيار";
     };
     'steps-count': {
-        readonly kind: "label";
+        readonly kind: "screen-reader";
         readonly text: "{n} خطوات";
+    };
+    'photo.crop.hint': {
+        readonly kind: "screen-reader";
+        readonly text: "حرّك الصورة بإصبعك، والأسهم تحرّك، وزرا زائد وناقص يكبّران";
+    };
+    'photo.crop.zoom': {
+        readonly kind: "label";
+        readonly text: "التكبير";
+    };
+    'photo.crop.zoomIn': {
+        readonly kind: "label";
+        readonly text: "كبّر";
+    };
+    'photo.crop.zoomOut': {
+        readonly kind: "label";
+        readonly text: "صغّر";
     };
 };
 export type ArKey = keyof typeof ar;

@@ -387,7 +387,8 @@ export const tokens = {
     "entity-44": 10,
     "entity-64": 14,
     "nested-min": 4,
-    "money-tile": 20
+    "money-tile": 20,
+    "photo-crop-square": "22%"
   },
   "border": {
     "hairline": 1,
@@ -597,7 +598,10 @@ export const tokens = {
     "start-art-three-cards-short-h": 116,
     "start-choice-short-h": 76,
     "start-short-viewport": 700,
-    "start-short-viewport-floor": 600
+    "start-short-viewport-floor": 600,
+    "photo-crop-frame": 296,
+    "photo-crop-frame-short": 48,
+    "photo-crop-move": 8
   },
   "motion": {
     "duration": {
