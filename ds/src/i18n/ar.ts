@@ -1060,6 +1060,7 @@ export const arBase = {
   'toolRow.marketGroup': { kind: 'title', text: 'أدوات السوق' },
   'toolRow.calendarMode': { kind: 'badge', text: 'وضع التقويم' },
   'toolRow.listMode': { kind: 'badge', text: 'وضع القائمة' },
+  'toolRow.viewMode': { kind: 'screen-reader', text: 'طريقة عرض الطلبات' },
   'toolRow.marketRow': { kind: 'badge', text: 'صف السوق' },
   'toolRow.location': { kind: 'button', text: 'كل الأردن' },
   'toolRow.saved': { kind: 'button', text: 'المحفوظة' },

@@ -41,14 +41,12 @@ declare const process: {
  * صنف مستثنى عمداً — صنف حالة ميت على جذر مكوّن يملكه وكيل
  * آخر (الحارس قبضه 25/12/2026 وسُجّل لصاحبه في DIAGNOSIS؛ الشكل
  * الحي على صنف سطر الخطأ المفرد «mds-*-error»):
- * - TimePicker «mds-time-field--error» — للوكيل الرابع.
- * يحذفه صاحبه من هنا متى أصلح ملفه.
  * (FundPicker «mds-fund-picker--error» أصلحه الثالث مع بند 210 فحُذف
  * إدخاله — 25/12/2026.)
+ * (TimePicker «mds-time-field--error» أصلحه الرابع مع بند 210 فحُذف
+ * إدخاله — 26/12/2026. القائمة الآن فارغة، والبنية باقية لمن يحتاجها.)
  */
-const ALLOW: Array<{ token: string; reason: string }> = [
-  { token: 'mds-time-field--error', reason: 'صنف حالة ميت على الجذر — ملف الوكيل الرابع، مسجّل له' },
-];
+const ALLOW: Array<{ token: string; reason: string }> = [];
 
 const DS_ROOT = resolve(
   process.env.DS_CLASS_GUARD_ROOT ?? process.cwd(),

@@ -55,9 +55,11 @@ export function TimePicker({
 }: TimePickerProps) {
   const [open, setOpen] = useState(false);
   const formatted = value !== undefined ? formatTimeValue(value) : undefined;
+  /* البند 210: حُذف الصنف الميت mds-time-field--error من الجذر — لا قاعدة
+     له في CSS قط، والشكل الحي على صنف سطر الخطأ المفرد
+     (.mds-time-field-box--error على الزر و.mds-time-field-error تحته). */
   const classes = [
     'mds-time-field',
-    state === 'error' ? 'mds-time-field--error' : '',
     disabled ? 'mds-time-field--disabled' : '',
     className,
   ]
