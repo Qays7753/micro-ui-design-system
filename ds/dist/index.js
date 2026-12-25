@@ -14108,7 +14108,7 @@ function Mp({ items: e, label: n, ref: a, ...r }) {
         return /* @__PURE__ */ c(
           "li",
           {
-            className: `mds-step-list-item mds-step-list-item-${o}`,
+            className: `mds-step-list-item mds-step-list-item--${o}`,
             "aria-current": o === "now" ? "step" : void 0,
             children: [
               /* @__PURE__ */ t("span", { className: "mds-step-list-circle", "aria-hidden": "true", children: s + 1 }),
@@ -14162,7 +14162,7 @@ function Bp({
       ...u,
       ...m,
       children: [
-        /* @__PURE__ */ t("span", { className: `mds-start-card-art mds-start-card-art-${e}${e === "tile" ? " mds-art-fill" : ""}`, "aria-hidden": "true", children: r }),
+        /* @__PURE__ */ t("span", { className: `mds-start-card-art mds-start-card-art--${e}${e === "tile" ? " mds-art-fill" : ""}`, "aria-hidden": "true", children: r }),
         /* @__PURE__ */ c("span", { className: "mds-start-card-text", children: [
           /* @__PURE__ */ t("span", { className: "mds-start-card-label mds-type-title-card", children: n }),
           /* @__PURE__ */ t("span", { className: "mds-start-card-line", children: a })
