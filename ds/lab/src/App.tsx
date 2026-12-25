@@ -3261,6 +3261,20 @@ export function App() {
               <Toast key={toastUndoKey} label={t('toast.quoteAccepted')} trailing={<Button variant="text" size="sm" onClick={() => setToastUndoKey(k => k + 1)}>{t('button.undo')}</Button>} onDismiss={() => {}} />
             </div>
           </div>
+          {/* §6 (دفعة 0.21.0): البطاقة النازلة من الأعلى — الصورة والجملة
+              والسياق، بلا أزرار، خمس ثوانٍ. */}
+          <div className="lab-row lab-row--full" data-ds-check="toast-top">
+            <span className="lab-label">{t('toast.topCard')}</span>
+            <div className="lab-toast-stage lab-toast-stage--top">
+              <Toast
+                placement="top"
+                label="وافق عمر الزعبي بسعر 4 د"
+                caption="طحين أبيض 50 كغ · عمّان"
+                media={<EntityMark size="md" value={drivers[0] as string} />}
+                onDismiss={() => {}}
+              />
+            </div>
+          </div>
         </section>
 
         {/* ---- SaveState (BRIEF 9.4 + 656 + 23.17): the four save states ---- */}

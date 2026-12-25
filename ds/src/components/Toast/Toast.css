@@ -101,3 +101,98 @@
     animation-name: mds-toast-fade-in;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════════
+   placement="top"† (micro-r4/1-notifications §6, دفعة 0.21.0): البطاقة
+   النازلة من الأعلى — بيضاء سطح، استدارة 20، ظل float، الصورة 44
+   والجملة (سطران) والسياق تحتها، بلا أزرار، خمس ثوانٍ.
+   ══════════════════════════════════════════════════════════════════ */
+
+.mds-toast--top {
+  bottom: auto;
+  inset-block-start: calc(env(safe-area-inset-top) + var(--mds-space-8));
+  flex-direction: row;
+  align-items: flex-start;
+  background-color: var(--mds-color-surface);
+  color: var(--mds-color-text-primary);
+  border-radius: var(--mds-radius-notification-card);
+  box-shadow: var(--mds-elevation-float);
+  padding-block: var(--mds-space-8);
+  padding-inline: var(--mds-space-12);
+  /* الدخول من فوق (toast.shift معكوساً — §6: motion.toast-in) */
+  animation: mds-toast-in-top var(--mds-motion-toast-in) var(--mds-motion-ease-micro);
+}
+
+@keyframes mds-toast-in-top {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--mds-motion-toast-shift)));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.mds-toast--top.mds-toast--closing {
+  opacity: 0;
+  transition: opacity var(--mds-motion-toast-out) var(--mds-motion-ease-exit);
+}
+
+/* §6/§4's media: the 44 image, radius 12 — the notification row's own
+   media size token. */
+.mds-toast-media {
+  flex: 0 0 auto;
+}
+
+.mds-toast-media > :first-child {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--mds-size-notification-media);
+  block-size: var(--mds-size-notification-media);
+  border-radius: var(--mds-radius-md);
+  object-fit: cover;
+}
+
+/* The top card's sentence: the notification line's own 15/24/500 (the
+   row's strong type), two lines max — then the clamp. */
+.mds-toast-top-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  text-align: start;
+  font-family: var(--mds-type-notification-line-strong-font);
+  font-size: var(--mds-type-notification-line-strong-size);
+  line-height: var(--mds-type-notification-line-strong-line);
+  font-weight: var(--mds-type-notification-line-strong-weight);
+  color: var(--mds-color-text-primary);
+}
+
+.mds-toast-top-line {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* §6's context: 13 text-secondary — the product first, then the place
+   or the appointment. */
+.mds-toast-caption {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  font-weight: var(--mds-type-caption-weight);
+  color: var(--mds-color-text-secondary);
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-toast--top {
+    animation-name: mds-toast-fade-in;
+  }
+}

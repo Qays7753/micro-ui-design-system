@@ -121,6 +121,7 @@ export const arBase = {
   'notify.emptyPage': { kind: 'empty', text: 'لا إشعارات بعد' },
   'notifications.countBell': { kind: 'badge', text: 'جرس العدّ — الدائرة 18 والرنّة' },
   'notifications.arrive': { kind: 'button', text: 'وصل إشعار' },
+  'toast.topCard': { kind: 'badge', text: 'البطاقة النازلة من الأعلى (§6)' },
   'notify.emptyOwnerHint': { kind: 'help', text: 'ما يصير من طلبات ودفعات يصلك هنا أولاً.' },
   'notify.pageDemo': { kind: 'badge', text: 'الصفحة — بلا ورقة (دفعة 0.21.0)' },
   'notify.pageReset': { kind: 'button', text: 'أعد العينة' },
