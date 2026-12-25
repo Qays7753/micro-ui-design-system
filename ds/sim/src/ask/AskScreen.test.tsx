@@ -72,7 +72,7 @@ describe('AskScreen — K2 (S4، خطة 1.8)', () => {
     expect(document.querySelector('.mds-ask-panel-sheet--screen')).not.toBeNull();
     // §2.1 (MICRO-ASK-CHAT-1.0): رقاقة السياق سطران — المشروع، وتحته «من: الشاشة»
     const chip = document.querySelector('.mds-ask-context-chip') as HTMLElement;
-    expect(chip.textContent).toContain('ورشة الياسمين للخياطة');
+    expect(chip.textContent).toContain('Zman Greens');
     expect(chip.querySelector('.mds-ask-context-chip-caption')?.textContent).toMatch(/^من: /);
     // K2.5: الصوت له مكان واحد — لا زر استماع في المحتوى
     expect(screen.queryByRole('button', { name: 'ابدأ الاستماع' })).toBeNull();

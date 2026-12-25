@@ -37,14 +37,14 @@ async function enterGuest() {
   await press(screen.getByText('بلا حساب'));
 }
 
-/** المالك: ورشة الياسمين (الدور الافتراضي في شاشة الأدوار). */
+/** المالك: Zman Greens (الدور الافتراضي في شاشة الأدوار). */
 async function enterOwner() {
   render(
     <SimProvider>
       <App />
     </SimProvider>,
   );
-  await press(screen.getByText('ورشة الياسمين للخياطة'));
+  await press(screen.getByText('Zman Greens'));
 }
 
 /** أول بطاقة إعلان منشورة من شبكة السوق تفتح M-09 (market/openListing). */

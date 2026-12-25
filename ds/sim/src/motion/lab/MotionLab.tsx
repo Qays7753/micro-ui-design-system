@@ -405,7 +405,7 @@ function ExpandDemo() {
   return (
     <span data-lab-expand={ex.expanded ? 'open' : 'closed'}>
       <div className="sim-expand" ref={ref} style={ex.clipStyle}>
-        <div className="sim-motion-lab__fake-row">المشروع: ورشة الياسمين للخياطة</div>
+        <div className="sim-motion-lab__fake-row">المشروع: Zman Greens</div>
         {ex.expanded ? (
           <div className="sim-motion-lab__fake-row" style={ex.contentStyle}>
             البيانات: أرباح الشهر ومجاميع الصناديق ومستحقات الأسبوع

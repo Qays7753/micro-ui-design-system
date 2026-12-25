@@ -33,7 +33,7 @@ async function enterRole(row: string) {
 }
 
 async function ownerDelivery() {
-  await enterRole('ورشة الياسمين للخياطة');
+  await enterRole('Zman Greens');
   const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'التوصيل')!;
   await press(tab);
 }
@@ -255,7 +255,7 @@ describe('S-توصيل — O-14 ووضع الاختيار في الدليل', ()
   // حجز التوصيل يُفتح من شاشة التوصيل وصفحة السائق (مواصفة التوصيل 3.3) ومداخلهما مغطاة.
 
   test('O-14 «كل السائقين»: الدليل بوضع الاختيار بلافتته، والبطاقة تختار (لا تفتح الملف)، والاختيار يفتح النموذج بسياق الطلب', async () => {
-    await enterRole('ورشة الياسمين للخياطة');
+    await enterRole('Zman Greens');
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'الطلبات')!;
     await press(tab);
     // انتقال التبويب (ح10): jsdom تحتاج دورتي act حتى تفك
@@ -265,7 +265,7 @@ describe('S-توصيل — O-14 ووضع الاختيار في الدليل', ()
     // القرار 75(د): جاهزية «الطلبات» كلمة «اليوم» في رأس قسمها المدمج.
     await screen.findByText('اليوم', { selector: '.sim-ordcal-hd__today' });
     await press(await screen.findByRole('button', { name: 'اعرض كقائمة' }));
-    const row = (await screen.findAllByText(/فستان خطوبة مقاس 38/))[0]!;
+    const row = (await screen.findAllByText(/شمعة معطرة — قارورة كونكريت × 150/))[0]!;
     await press(row);
     await press(screen.getByText('احجز توصيلاً'));
     await press(screen.getByRole('button', { name: 'كل السائقين' }));
@@ -344,7 +344,7 @@ describe('S-توصيل — خلايا الفلاتر (الملحق ب: ب1/ب5/�
 
 describe('S-توصيل — O-06 وO-16', () => {
   test('O-06: موقع مشروع الريف ناقص — الإرسال يفتح «نحتاج بعض المعلومات»، والحفظ يعبّئ المسودة ويكمل إلى O-07 ولا يُسأل ثانية', async () => {
-    await enterRole('ورشة الياسمين للخياطة');
+    await enterRole('Zman Greens');
     // التبديل إلى مشروع الريف من لوحة الحساب (مجموعة 3).
     await press(screen.getByRole('button', { name: 'القائمة' }));
     await screen.findByText('مشاريعي');
@@ -408,7 +408,7 @@ describe('S-توصيل — O-06 وO-16', () => {
       fireEvent.click(key);
     });
     // الدخول مالكاً (الأحداث الاصطناعية تعبر اللوحة في jsdom) ثم التوصيل.
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'التوصيل')!;
     await press(tab);
     expect(screen.getByText('أُوقف حجز التوصيل لمشروعك: مراجعة بيانات المشروع.')).toBeTruthy();

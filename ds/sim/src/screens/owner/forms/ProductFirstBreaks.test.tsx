@@ -47,7 +47,7 @@ describe('المنتج أولاً — القرار 83 (conf90 ج2)', () => {
     const header = document.querySelector('.mds-object-header');
     const headerText = header?.textContent ?? '';
     // العنوان = content لا اسم العميل
-    expect(headerText).toContain('عباءة مطرزة — خيط ذهبي');
+    expect(headerText).toContain('توزيعة عصارية — عبوة كونكريت × 150');
     // الرأس لم يعد اسم العميل
     expect(headerText).not.toContain('سسلمى');
     // العلامة أيقونة (لا حرفًا من اسم شخص): مارك بلا نص حرف
@@ -112,7 +112,7 @@ describe('المنتج أولاً — القرار 83 (conf90 ج2)', () => {
         type: 'order/save',
         input: {
           customer: '',
-          content: 'تفصيل فستان سهرة',
+          content: 'تفصيل شمعة معطرة',
           price: 45_000,
           dueDate: '2026-12-01',
           time: null,
@@ -129,6 +129,6 @@ describe('المنتج أولاً — القرار 83 (conf90 ج2)', () => {
     const debt = st.debts.find((d) => (d as { linkedOrderId?: string }).linkedOrderId === id && !d.settled);
     expect(debt).toBeTruthy();
     // حزب الدين سببه (عنوان الطلب) لا «—» ولا اسم شخص
-    expect(debt!.party).toBe('تفصيل فستان سهرة');
+    expect(debt!.party).toBe('تفصيل شمعة معطرة');
   });
 });

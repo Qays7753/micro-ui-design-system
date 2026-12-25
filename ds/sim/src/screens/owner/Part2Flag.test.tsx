@@ -65,7 +65,7 @@ describe('الجزء 2 — مفتاح واحد مضاء لزرّي البطاق�
       { scheduleId: 'p1', dueOn: '2026-10-05', amount: 25_000, name: 'إيجار المحل' },
       { scheduleId: 'p1', dueOn: '2026-11-05', amount: 25_000, name: 'إيجار المحل' },
       { scheduleId: 'p2', dueOn: '2026-11-20', amount: 12_500, name: 'اشتراك الهاتف' },
-      { scheduleId: 'debt:د3', dueOn: '2026-11-25', amount: 12_500, name: 'أبو محمد (بقالة النور)' },
+      { scheduleId: 'debt:د3', dueOn: '2026-11-25', amount: 12_500, name: 'أبو محمد (محل النور للهدايا)' },
     ]);
     expect(groups).toHaveLength(3);
     const rent = groups.find((g) => g.id === 'p1')!;
@@ -105,7 +105,7 @@ describe('الجزء 2 — مفتاح واحد مضاء لزرّي البطاق�
         <App />
       </SimProvider>,
     );
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('today'));
     // «المالية»: الزرّان على البطل (المفتاح مضاء).
     const financeTab = [...document.querySelectorAll('.mds-tab-bar button')].find(

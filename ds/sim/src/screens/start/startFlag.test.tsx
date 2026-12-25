@@ -20,6 +20,6 @@ describe('START_FLOW_READY = false على main (لا مدخل)', () => {
     expect(container.querySelector('.sim-start')).toBeNull();
     expect(container.querySelector('[data-sim-role-screen="start"]')).toBeNull();
     // وشاشة الأدوار القائمة حاضرة
-    expect(screen.getByText('ورشة الياسمين للخياطة')).toBeTruthy();
+    expect(screen.getByText('Zman Greens')).toBeTruthy();
   });
 });

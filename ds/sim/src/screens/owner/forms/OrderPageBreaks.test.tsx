@@ -80,11 +80,11 @@ describe('أعطال صفحة الطلب — conf90', () => {
       );
     });
     await settle(300);
-    const proj = screen.queryByText('ورشة الياسمين للخياطة');
+    const proj = screen.queryByText('Zman Greens');
     if (proj) press(proj);
     await settle(300);
     // فتح طلب اليوم 1175 من قسم «طلبات اليوم»
-    const row = (await screen.findAllByText(/فستان سهرة/))[0]!;
+    const row = (await screen.findAllByText(/شمعة معطرة/))[0]!;
     press(row);
     await settle(300);
     // (أ) الزر داخل .mds-sheet-actions (خارج mds-sheet-grab)
@@ -130,14 +130,13 @@ describe('أعطال صفحة الطلب — conf90', () => {
     const stA = getStateA();
     const order = stA.orders.find((o) => o.id === '1172')!;
     const paid = orderPaid(order, stA.movements);
-    // 1172 (البذرة): سعر 80000، تحصيل 35000، بلا دفعات مقدمة —
-    // المدفوع 35000 لا 80000+35000 (حركة deliver إيراد لا قبض؛
-    // التسليم القديم في البذرة أدخل حركة deliver in 80000).
-    expect(paid).toBe(35000);
-    // والرصد في الشاشة: «المدفوع 35.000 من 80.000» لا «115.000»
+    // 1172 (البذرة): سعر 337500، تحصيل 150000، بلا دفعات مقدمة —
+    // المدفوع 150000 لا 337500+150000 (حركة deliver إيراد لا قبض).
+    expect(paid).toBe(150000);
+    // والرصد في الشاشة: «المدفوع 150.000 من 337.500» لا «487.500»
     const panel = document.querySelector('.mds-sheet-panel')?.textContent ?? '';
-    expect(panel).toContain('35.000');
-    expect(panel).not.toContain('115.000');
+    expect(panel).toContain('150.000');
+    expect(panel).not.toContain('487.500');
   });
 
   test('3: الطلب المدفوع بالكامل بلا زر «تحصيل» — المتبقي من الحركات الحقيقية', async () => {
