@@ -581,7 +581,10 @@ function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDe
               فيفقد الفاصل عقد «الخط الشعري بين كل صفين» (القرار 78ج)،
               وفاصل المكتبة العام يرسمه بين الصفوف المتلاصقة كما في
               «الحركات» بالمالية. */}
-          <Surface>
+          {/* ج1-2 (فحص المنسق): density=list كباقي القوائم — حشوة
+              السطح الأفقية صفر فيتسع النص، والفواصل تُرسم بين
+              الصفوف (القرار 75أ). */}
+          <Surface density="list">
             {needs.map((n) => {
               const d = liveDriver(state.bookingDrivers, state.bookings.find((b) => b.id === n.bookingId)!.driverId);
               return (

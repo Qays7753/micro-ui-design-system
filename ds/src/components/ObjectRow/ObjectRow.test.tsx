@@ -19,11 +19,15 @@ describe('ObjectRow (BRIEF 23.4)', () => {
     expect(css).toMatch(/\.mds-object-row-area \.mds-object-row-text \{[\s\S]*?flex-shrink: 1[\s\S]*?min-inline-size: 0/);
   });
 
-  it('ع6 (audit): arrow rows keep the arrow on the row line — text shrinks and the title wraps', () => {
-    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
-    expect(css).toMatch(/mds-object-row-time > svg:only-child[\s\S]*?flex-shrink: 1/);
-    expect(css).toMatch(/mds-object-row-time > svg:only-child[\s\S]*?white-space: normal/);
-  });
+  it('ع6/ج1-4 (audit): arrow rows never wrap — the arrow stays in the row line',
+    () => {
+      const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+      // الالتفاف ممنوع على الجذر في حالة السهم — الانكماش يسبق الالتفاف
+      const block = css.slice(css.indexOf('ج1-4'), css.indexOf('}', css.indexOf('ج1-4')));
+      expect(block).toContain('flex-wrap: nowrap');
+      // أساس النص صفر فينكمش قبل أن يدفع السهم
+      expect(css).toMatch(/svg:only-child[\s\S]*?flex-basis: 0/);
+    });
 
   it('ع5 (audit): danger tone colors the title in the library', () => {
     const { container } = render(
@@ -33,6 +37,23 @@ describe('ObjectRow (BRIEF 23.4)', () => {
     const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
     expect(css).toMatch(/\.mds-object-row--danger \.mds-object-row-title[\s\S]*?status-problem-fg/);
   });
+
+  it('ج1-1 (فحص المنسق): a decision row title wraps whole — no silent cut',
+    () => {
+      const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+      const block = css.split('\n.mds-object-row-area .mds-object-row-title {')[1]?.split('}')[0] ?? '';
+      expect(block).toContain('white-space: normal');
+      expect(block).toContain('text-overflow: clip');
+      // webkit: «د» لا تنفصل عن رقمها في سطر وحدها
+      expect(block).toContain('text-wrap: pretty');
+    });
+
+  it('ج1-3 (فحص المنسق): the rating row keeps the photo beside the text',
+    () => {
+      const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+      // الأيقونة محاذاة أول سطر النص، والجذر يلتف فتنزل الشارة وحدها
+      expect(css).toMatch(/mds-entity-mark[\s\S]*?align-items: flex-start/);
+    });
 
   it('renders mark, two-line text column and the end column', () => {
     const { container } = render(
