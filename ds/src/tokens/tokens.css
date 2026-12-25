@@ -191,6 +191,45 @@
   --mds-type-tab-badge-size: 0.6875rem;
   --mds-type-tab-badge-line: 1rem;
   --mds-type-tab-badge-weight: 600;
+  --mds-type-money-tile-name-font: var(--mds-font-text);
+  --mds-type-money-tile-name-size: 0.9375rem;
+  --mds-type-money-tile-name-line: 1.5rem;
+  --mds-type-money-tile-name-weight: 500;
+  --mds-type-money-tile-amount-a-font: var(--mds-font-display);
+  --mds-type-money-tile-amount-a-size: 1.625rem;
+  --mds-type-money-tile-amount-a-line: 2.125rem;
+  --mds-type-money-tile-amount-a-weight: 600;
+  --mds-type-money-tile-amount-b-font: var(--mds-font-display);
+  --mds-type-money-tile-amount-b-size: 1.4375rem;
+  --mds-type-money-tile-amount-b-line: 2.125rem;
+  --mds-type-money-tile-amount-b-weight: 600;
+  --mds-type-money-tile-amount-c-font: var(--mds-font-display);
+  --mds-type-money-tile-amount-c-size: 1.1875rem;
+  --mds-type-money-tile-amount-c-line: 2.125rem;
+  --mds-type-money-tile-amount-c-weight: 600;
+  --mds-type-money-tile-amount-a-compact-font: var(--mds-font-display);
+  --mds-type-money-tile-amount-a-compact-size: 1.375rem;
+  --mds-type-money-tile-amount-a-compact-line: 2.125rem;
+  --mds-type-money-tile-amount-a-compact-weight: 600;
+  --mds-type-money-tile-amount-b-compact-font: var(--mds-font-display);
+  --mds-type-money-tile-amount-b-compact-size: 1.1875rem;
+  --mds-type-money-tile-amount-b-compact-line: 2.125rem;
+  --mds-type-money-tile-amount-b-compact-weight: 600;
+  --mds-type-money-tile-amount-c-compact-font: var(--mds-font-display);
+  --mds-type-money-tile-amount-c-compact-size: 1rem;
+  --mds-type-money-tile-amount-c-compact-line: 2.125rem;
+  --mds-type-money-tile-amount-c-compact-weight: 600;
+  --mds-type-money-tile-unknown-font: var(--mds-font-text);
+  --mds-type-money-tile-unknown-size: 1.125rem;
+  --mds-type-money-tile-unknown-line: 2.125rem;
+  --mds-type-money-tile-unknown-weight: 500;
+  --mds-type-money-fils-small-size: 68%;
+  --mds-type-money-fils-small-weight: 500;
+  --mds-type-money-fils-small-opacity: 0.9;
+  --mds-type-welcome-title-font: var(--mds-font-display);
+  --mds-type-welcome-title-size: 2rem;
+  --mds-type-welcome-title-line: 2.625rem;
+  --mds-type-welcome-title-weight: 600;
 
   /* Spacing scale (BRIEF 7) — the only allowed spacing values. */
   --mds-space-2: 2px;
@@ -263,13 +302,13 @@
   --mds-layout-tab-badge-padding: 4px;
   --mds-layout-ask-turn-gap: 24px;
   --mds-layout-ask-measure: 328px;
-  /* MICRO-ASK-CHAT-1.0 §2.3 (التمرير): المسافة التي يبعدها المستخدم عن
-     آخر المحادثة فتستحق زر السهم — «المستخدم بعيد عن الآخر بأكثر من
-     160: زر سهم 40 فوق المربع». */
   --mds-layout-ask-scroll-jump-after: 160px;
-  /* MICRO-ASK-CHAT-1.0 §2.3: حشوة فقاعة رسالة المستخدم عمودياً (10) —
-     السلم لا يحمل 10 فقيمة خاصة، والأفقي space.16. */
   --mds-layout-ask-bubble-padding-block: 10px;
+  --mds-layout-money-tile-padding: 14px;
+  --mds-layout-money-tile-padding-compact-block: 12px;
+  --mds-layout-money-tile-padding-compact-inline: 10px;
+  --mds-layout-money-tile-padding-compact-end: 10px;
+  --mds-layout-money-tile-word-height: 24px;
 
   /* Corner radii (BRIEF 5.4). */
   --mds-radius-2xs: 4px;
@@ -284,6 +323,7 @@
   --mds-radius-entity-44: 10px;
   --mds-radius-entity-64: 14px;
   --mds-radius-nested-min: 4px;
+  --mds-radius-money-tile: 20px;
 
   /* Border widths (BRIEF 23.19 — every border is 1px except focus states). */
   --mds-border-hairline: 1px;
@@ -355,6 +395,7 @@
   --mds-size-icon-14: 14px;
   --mds-size-icon-16: 16px;
   --mds-size-icon-20: 20px;
+  --mds-size-icon-22: 22px;
   --mds-size-icon-24: 24px;
   --mds-size-entity-32: 32px;
   --mds-size-entity-44: 44px;
@@ -367,6 +408,9 @@
   --mds-size-dot-attention: 8px;
   --mds-size-dot-gallery: 8px;
   --mds-size-tile-height: 152px;
+  --mds-size-money-tile-height: 136px;
+  --mds-size-money-tile-icon: 22px;
+  --mds-size-money-tile-compact-max: 310px;
   --mds-size-hero-min-height: 152px;
   --mds-size-horizontal-card-width: 260px;
   --mds-size-handle-width: 36px;
@@ -453,6 +497,21 @@
   --mds-size-micro-symbol-lg: 96px;
   --mds-size-hero-headline-min-height: 192px;
   --mds-size-ask-landing-symbol: 64px;
+  --mds-size-circle-step: 32px;
+  --mds-size-step-state-circle: 28px;
+  --mds-size-start-choice-min-h: 104px;
+  --mds-size-start-tile-min-h: 172px;
+  --mds-size-start-card-art: 60px;
+  --mds-size-start-art-welcome-h: 500px;
+  --mds-size-start-art-h: 236px;
+  --mds-size-start-art-welcome-short-h: 316px;
+  --mds-size-start-art-welcome-banner-short-h: 304px;
+  --mds-size-start-art-short-h: 160px;
+  --mds-size-start-art-keyboard-short-h: 148px;
+  --mds-size-start-art-three-cards-short-h: 116px;
+  --mds-size-start-choice-short-h: 76px;
+  --mds-size-start-short-viewport: 700px;
+  --mds-size-start-short-viewport-floor: 600px;
 
   /* Motion durations and parameters (BRIEF 7 / 23.14). */
   --mds-motion-duration-press: 80ms;

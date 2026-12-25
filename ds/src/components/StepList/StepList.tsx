@@ -1,0 +1,46 @@
+/**
+ * StepList.tsx — الخطوات المرقّمة لشاشات البداية (micro-final/2-start
+ * §11.1، القرار 87 — دفعة 0.21.0).
+ *
+ * قائمة عمودية لشاشات «كيف» في رحلة الدخول (J04 وJ16): خطوة
+ * في سطر — دائرة brand-anchor تحمل رقمها بخط Rubik، وكلماتها
+ * بجانبها، وخط شعري يصل الخطوة بالتي تليها. الحالات الثلاث
+ * (done/now/next) من الخطوة نفسها، والرقم من ترتيب القائمة —
+ * الكلمات لا ترقم نفسها، وقارئ الشاشة يسمع «خطوات إنشاء الحساب،
+ * 3 خطوات» ثم كل خطوة بموضعها.
+ */
+import { t } from '../../i18n/ar';
+import type { StepListProps, StepListStep, StepListStepState } from './StepList.types';
+import './StepList.css';
+
+/** حالات الخطوة الثلاث — الافتراضي next (§11.1 «بحالات»). */
+function stateOf(step: StepListStep): StepListStepState {
+  return step.state ?? 'next';
+}
+
+export function StepList({ items, label, ref, ...rest }: StepListProps) {
+  return (
+    <ol
+      ref={ref}
+      className="mds-step-list"
+      aria-label={`${label} · ${t('steps-count', { n: items.length })}`}
+      {...rest}
+    >
+      {items.map((step, i) => {
+        const st = stateOf(step);
+        return (
+          <li
+            key={i}
+            className={`mds-step-list__item mds-step-list__item--${st}`}
+            aria-current={st === 'now' ? 'step' : undefined}
+          >
+            <span className="mds-step-list__circle" aria-hidden="true">
+              {i + 1}
+            </span>
+            <span className="mds-step-list__label">{step.label}</span>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}

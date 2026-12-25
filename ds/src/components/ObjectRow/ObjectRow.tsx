@@ -199,11 +199,27 @@ export function ObjectRow({
         </span>
       ) : null}
       {trailing ? (
-        <span className="mds-object-row-time mds-type-caption">
-          {/* R3 (check 21): the row's time («10:24 ص») — digits
-              isolated, the ص/م word outside, the Money anatomy. */}
-          {typeof trailing === 'string' ? IsolatedText({ text: trailing }) : trailing}
-        </span>
+        /* conf97 ب1-1: مصفوفة trailing — كل عنصر في span مستقل
+         *  داخل span العمود (.mds-object-row-end بalign-items:
+         *  flex-end) فتصفّ حواف كل العناصر على خط واحد من
+         *  جهة نهاية الصف (المبلغ والشارة وزر «دفعت» في
+         *  مواعيد الدفع). الرسم القديم كان يلفّ المصفوفة
+         *  كلها داخل .mds-object-row-time واحد — بلوك نص،
+         *  سطوره منسّقة لجهة بداية السطر فتفاوتت البدايات.
+         *  السلسلة الواحدة تبقى كما كانت تمامًا. */
+        Array.isArray(trailing) ? (
+          trailing.filter((t) => t !== null && t !== undefined && t !== false).map((t, i) => (
+            <span key={i} className="mds-object-row-time mds-type-caption">
+              {typeof t === 'string' ? IsolatedText({ text: t }) : t}
+            </span>
+          ))
+        ) : (
+          <span className="mds-object-row-time mds-type-caption">
+            {/* R3 (check 21): the row's time («10:24 ص») — digits
+                isolated, the ص/م word outside, the Money anatomy. */}
+            {typeof trailing === 'string' ? IsolatedText({ text: trailing }) : trailing}
+          </span>
+        )
       ) : null}
     </>
   );

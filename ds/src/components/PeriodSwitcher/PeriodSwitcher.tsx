@@ -67,6 +67,9 @@ export function PeriodSwitcher({
   hideJump = false,
   weekArrows,
   trailing,
+  placement = 'inline',
+  cardTitle,
+  cardSubtitle,
   onChange,
   className,
   id,
@@ -112,9 +115,60 @@ export function PeriodSwitcher({
     normalized.size === 'day' || normalized.size === 'week' || normalized.size === 'month'
       ? currentPeriod(normalized.size, weekStart, today)
       : undefined;
-  const showJump = !hideJump && jumpTarget !== undefined && !isSamePeriod(normalized, jumpTarget);
+  const showJump =
+    placement === 'inline' && !hideJump && jumpTarget !== undefined && !isSamePeriod(normalized, jumpTarget);
 
-  const classes = ['mds-period-switcher', className].filter(Boolean).join(' ');
+  const classes = ['mds-period-switcher', placement === 'card' ? 'mds-period-switcher--card' : '', className]
+    .filter(Boolean)
+    .join(' ');
+
+  /* القرار 89 (MICRO-FINANCE-WEEK-1.0 §2.1): رأس البطاقة — سطران
+   *  (العنوان الكبير والسطر التحتاني) في البداية، والسهمان في النهاية
+   *  وحدهما: بلا زر «الحالية» ولا ورقة الحجم ولا trailing ولا ورقة
+   *  حجم (الكلمتان من التطبيق — التسمية ليست زراً). */
+  if (placement === 'card') {
+    return (
+      <div ref={ref} id={id} style={style} className={classes} data-size={normalized.size} data-ds-check="period-switcher" {...rest}>
+        <div className="mds-period-card-head">
+          {cardTitle !== undefined ? (
+            <span key={cardTitle} className="mds-period-card-title mds-type-title-card mds-truncate">
+              {cardTitle}
+            </span>
+          ) : null}
+          {cardSubtitle !== undefined ? (
+            <span key={cardSubtitle} className="mds-period-card-sub mds-type-label mds-truncate">
+              {/* ج7: التواريخ أرقام متساوية العرض بمعزل LTR — نمط
+                  التسمية القائم نفسه. */}
+              {IsolatedText({ text: cardSubtitle })}
+            </span>
+          ) : null}
+        </div>
+        <IconButton
+          label={t(weekArrows ? 'period.srWeekPrev' : stepWord(normalized.size, -1))}
+          onPress={() => {
+            if (weekArrows) weekArrows.onStep(-1);
+            else onChange?.(stepPeriod(normalized, weekStart, -1));
+          }}
+        >
+          <BackIcon />
+        </IconButton>
+        <IconButton
+          label={t(weekArrows ? 'period.srWeekNext' : stepWord(normalized.size, 1))}
+          onPress={() => {
+            if (weekArrows) weekArrows.onStep(1);
+            else onChange?.(nextPeriod);
+          }}
+          disabled={nextDisabled}
+        >
+          <ForwardIcon size={24} />
+        </IconButton>
+        {/* §1.27-7: كل تغيير يُعلن الشكل المنطوق بأدب — كما في السطر. */}
+        <span className="mds-visually-hidden" aria-live="polite">
+          {formatted.spoken}
+        </span>
+      </div>
+    );
+  }
 
   return (
     <div ref={ref} id={id} style={style} className={classes} data-size={normalized.size} data-ds-check="period-switcher" {...rest}>

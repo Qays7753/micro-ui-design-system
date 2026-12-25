@@ -1008,7 +1008,7 @@ body {
 /* جولة المستخدم: a form's help line that is an ERROR (the save's reason) —
    signal color from the tokens, never raw. */
 .sim-form-help--error {
-  color: var(--mds-color-text-signal);
+  color: var(--mds-color-brand-signal-text);
 }
 
 /* جولة المستخدم: a tappable marker card (the needs-you/الآن cards) — the
@@ -1050,7 +1050,7 @@ button.sim-later--tap {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--mds-layout-element-to-element);
+  gap: var(--mds-space-8);
   padding-block: var(--mds-layout-field-to-field);
 }
 .sim-driver-head__name {
@@ -1070,9 +1070,9 @@ button.sim-later--tap {
   display: inline-block;
   width: 8px;
   height: 8px;
-  border-radius: var(--mds-r-full);
+  border-radius: var(--mds-radius-full);
   background: var(--mds-color-brand-anchor);
-  border: 2px solid var(--mds-color-surface-card);
+  border: 2px solid var(--mds-color-surface);
 }
 
 /* جولة المستخدم: Ask's temporary answer rendering (the Ask vocabulary's
@@ -1087,11 +1087,11 @@ button.sim-later--tap {
 .sim-ask-computed {
   display: flex;
   flex-direction: column;
-  gap: var(--mds-layout-element-to-element);
+  gap: var(--mds-space-8);
 }
 .sim-ask-computed .sim-money {
-  font-family: var(--mds-type-money-font);
-  font-size: var(--mds-type-money-size);
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
   color: var(--mds-color-text-primary);
 }
 .sim-ask-source {
@@ -1866,7 +1866,7 @@ button.sim-later--tap {
 /* 5.5د: ثم space-16 ثم سطر الإصدار. */
 .sim-account-version {
   margin: var(--mds-space-16) 0 0;
-  color: var(--mds-color-text-tertiary);
+  color: var(--mds-color-text-secondary);
 }
 
 /* 5.5أ: «قدّم كسائق» بلون الحبر (brand-text) — صف الواجهة الجديدة. */
@@ -2459,12 +2459,12 @@ button.sim-later--tap {
 .sim-apply-price {
   width: 96px;
   padding: var(--mds-space-4) var(--mds-space-8);
-  border: 1px solid var(--mds-color-border-strong);
-  border-radius: var(--mds-radius-control, 10px);
+  border: 1px solid var(--mds-color-border-field);
+  border-radius: var(--mds-radius-entity-44);
   font-family: var(--mds-type-body-strong-font);
   font-variant-numeric: tabular-nums;
   text-align: start;
-  background: var(--mds-color-surface-canvas);
+  background: var(--mds-color-canvas);
   color: var(--mds-color-text-primary);
 }
 

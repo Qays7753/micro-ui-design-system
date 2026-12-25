@@ -1,0 +1,141 @@
+/**
+ * StartCard.css — بطاقتا البداية (micro-final/2-start §11.1).
+ * كل قيمة مرجع رمز؛ لا hex ولا px ولا ms خام.
+ *
+ * choice: صف واحد — الرسم 60 ثم النصان، ومربع 24 عند النهاية
+ * (selected فقط يملؤه). الأدنى 104. المختار: brand-selected-bg
+ * وحد 2 brand-text (radius-lg كباقي البطاقات الحية).
+ * tile: عمود — الرسم أعلى (يملأ عرض البطاقة) والنص أسفل،
+ * والأدنى 172.
+ * الشاشات الأقصر من 700 (r3-2/7): choice يهبط إلى 76 والرسم
+ * باقٍ 60 — عبر media (max-height).
+ */
+.mds-start-card {
+  display: flex;
+  align-items: center;
+  text-align: start;
+  inline-size: 100%;
+  border: var(--mds-border-field) solid var(--mds-color-border-secondary);
+  border-radius: var(--mds-radius-lg);
+  background: var(--mds-color-surface);
+  color: var(--mds-color-text-primary);
+  font-family: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background var(--mds-motion-duration-press) ease, border-color var(--mds-motion-duration-press) ease;
+}
+
+.mds-start-card:active {
+  background: var(--mds-color-surface-pressed);
+}
+
+/* ── choice (J05) ─────────────────────────────── */
+.mds-start-card--choice {
+  flex-direction: row;
+  gap: var(--mds-space-12);
+  min-height: var(--mds-size-start-choice-min-h);
+  padding: var(--mds-space-16);
+}
+
+.mds-start-card__art--choice {
+  flex-shrink: 0;
+  inline-size: var(--mds-size-start-card-art);
+  block-size: var(--mds-size-start-card-art);
+}
+
+.mds-start-card__art--choice svg,
+.mds-start-card__art--choice img {
+  inline-size: 100%;
+  block-size: 100%;
+  display: block;
+}
+
+.mds-start-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-2);
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.mds-start-card__label {
+  font-family: var(--mds-type-title-card-font);
+  font-size: var(--mds-type-title-card-size);
+  line-height: var(--mds-type-title-card-line);
+  font-weight: var(--mds-type-title-card-weight);
+}
+
+.mds-start-card__line {
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  color: var(--mds-color-text-secondary);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.mds-start-card__mark {
+  /* مربع 24 عند النهاية — يُرسم دائمًا (موضعه ثابت)،
+     ويمتلئ بعلامة selected عند الاختيار (§11.1). */
+  flex-shrink: 0;
+  inline-size: var(--mds-size-badge);
+  block-size: var(--mds-size-badge);
+  border-radius: var(--mds-radius-xs);
+  border: var(--mds-border-field) solid var(--mds-color-border-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mds-color-on-anchor);
+}
+
+.mds-start-card__mark svg {
+  inline-size: var(--mds-size-icon-16);
+  block-size: var(--mds-size-icon-16);
+  opacity: 0;
+}
+
+/* ── المختار (§11.1): brand-selected-bg وحد 2 brand-text ── */
+.mds-start-card--selected {
+  background: var(--mds-color-brand-selected-bg);
+  border: var(--mds-border-field-focus) solid var(--mds-color-brand-text);
+}
+
+.mds-start-card--selected .mds-start-card__mark {
+  background: var(--mds-color-brand-text);
+  border-color: var(--mds-color-brand-text);
+}
+
+.mds-start-card--selected .mds-start-card__mark svg {
+  opacity: 1;
+}
+
+/* ── tile (J07): الرسم أعلى والنص أسفل ───────── */
+.mds-start-card--tile {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--mds-space-12);
+  min-height: var(--mds-size-start-tile-min-h);
+  padding: var(--mds-space-16);
+}
+
+.mds-start-card__art--tile {
+  align-self: stretch;
+  aspect-ratio: 16 / 9;
+}
+
+.mds-start-card__art--tile svg,
+.mds-start-card__art--tile img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* ── الشاشات الأقصر من 700 (r3-2/7 يحل محل 11.2):
+     choice يهبط إلى 76 والرسم باقٍ 60؛ المحتوى يُتمرر
+     والزر ثابت — البطاقة نفسها تتمرر مع الصفحة. ── */
+@media (max-height: calc(var(--mds-size-start-short-viewport) - 1px)) {
+  .mds-start-card--choice {
+    min-height: var(--mds-size-start-choice-short-h);
+  }
+}

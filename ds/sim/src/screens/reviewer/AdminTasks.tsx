@@ -274,7 +274,7 @@ export function AdminAlertSheet({ to, name, onDismiss }: { to: 'driver' | 'owner
         <TextArea label="نص التنبيه" value={text} onChange={setText} caption="إلزامي حتى 300 حرف." />
         {text.trim() ? (
           <Well>
-            <p className="sim-form-section__caption">{`يصل كإشعار: "تنبيه من إدارة Micro: ${text.trim()}"`}</p>
+            <p className="sim-form-section__caption">{`يصل كإشعار: "تنبيه من إدارة مايكرو: ${text.trim()}"`}</p>
           </Well>
         ) : null}
         <ActionBar

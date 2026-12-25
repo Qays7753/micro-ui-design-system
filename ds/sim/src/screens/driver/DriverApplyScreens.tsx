@@ -120,7 +120,7 @@ export function DriverApplyIntroScreen() {
             <PageHeader label="وصّل لأصحاب المشاريع" />
             <p className="sim-apply-line">يختارك أصحاب المشاريع من ملفك، ويحجزون معك مباشرة.</p>
             <p className="sim-apply-line">تحدد أسعارك وخطوطك والأيام التي تعمل فيها.</p>
-            <p className="sim-apply-line">لا تأخذ Micro عمولة. الأجرة لك كاملة.</p>
+            <p className="sim-apply-line">لا تأخذ مايكرو عمولة. الأجرة لك كاملة.</p>
           </>
         )}
         <Section label="جهّز هذه قبل أن تبدأ">
@@ -256,7 +256,7 @@ export function DriverWelcomeScreen() {
     <>
       <ContextBar label="مرحباً بك" />
       <div className="sim-screen__body">
-        <PageHeader label="أنت سائق في Micro" />
+        <PageHeader label="أنت سائق في مايكرو" />
         <Surface>
           <Metric label="رقمك" value={APPLY_NUMBER} />
         </Surface>
@@ -618,9 +618,9 @@ function ApplyStepFields({
             />
           </Surface>
           <Well>
-            <p className="sim-apply-line">مسؤولية Micro: التوصيل بينك وبين صاحب المشروع، وMicro تدير الحجز والسجل والمبالغ ولا تضمن الأغراض ولا تقاضي أجورها.</p>
+            <p className="sim-apply-line">مسؤولية مايكرو: التوصيل بينك وبين صاحب المشروع، ومايكرو تدير الحجز والسجل والمبالغ ولا تضمن الأغراض ولا تقاضي أجورها.</p>
           </Well>
-          <Checkbox label="أوافق على مسؤولية Micro." selected={draft.acceptMicro} onChange={(v) => patch({ acceptMicro: v })} />
+          <Checkbox label="أوافق على مسؤولية مايكرو." selected={draft.acceptMicro} onChange={(v) => patch({ acceptMicro: v })} />
           <Checkbox label="أتعهد بأن أوصّل بنفسي، وبسيارتي المعتمدة." selected={draft.pledge} onChange={(v) => patch({ pledge: v })} />
         </>
       );

@@ -1,0 +1,58 @@
+import { render, screen, fireEvent } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { StartCard } from './StartCard';
+
+const ART = (
+  <svg viewBox="0 0 60 60" data-testid="art">
+    <rect width="60" height="60" />
+  </svg>
+);
+
+describe('StartCard (micro-final/2-start §11.1)', () => {
+  it('renders label and line exactly once in choice', () => {
+    render(<StartCard label="صاحب مشروع" line="افتح مشروعك وادِر فلوسك" art={ART} />);
+    expect(screen.getAllByText('صاحب مشروع')).toHaveLength(1);
+    expect(screen.getAllByText('افتح مشروعك وادِر فلوسك')).toHaveLength(1);
+  });
+
+  it('is a single button — the whole card presses', () => {
+    const onPress = vi.fn();
+    render(<StartCard label="خيار" line="سطر" art={ART} onPress={onPress} />);
+    fireEvent.click(screen.getByRole('button', { name: /خيار/ }));
+    expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it('choice carries aria-pressed reflecting selection', () => {
+    const { rerender } = render(<StartCard label="خيار" line="سطر" art={ART} selected={false} />);
+    expect(screen.getByRole('button', { name: /خيار/ }).getAttribute('aria-pressed')).toBe('false');
+    rerender(<StartCard label="خيار" line="سطر" art={ART} selected />);
+    expect(screen.getByRole('button').getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('selected paints the chosen classes (§11.1: brand-selected-bg وحد 2)', () => {
+    const { container } = render(<StartCard label="خيار" line="سطر" art={ART} selected />);
+    const root = container.querySelector('.mds-start-card');
+    expect(root?.className).toContain('mds-start-card--selected');
+  });
+
+  it('choice always paints the 24 mark box, tile never does', () => {
+    const { container, rerender } = render(<StartCard label="خيار" line="سطر" art={ART} />);
+    expect(container.querySelector('.mds-start-card__mark')).toBeTruthy();
+    rerender(<StartCard variant="tile" label="بلاطة" line="سطر" art={ART} />);
+    expect(container.querySelector('.mds-start-card__mark')).toBeNull();
+  });
+
+  it('tile rides its own variant class (الرسم أعلى والنص أسفل)', () => {
+    const { container } = render(<StartCard variant="tile" label="بلاطة" line="سطر" art={ART} />);
+    const root = container.querySelector('.mds-start-card');
+    expect(root?.className).toContain('mds-start-card--tile');
+    expect(root?.getAttribute('aria-pressed')).toBeNull();
+  });
+
+  it('forwards press through the art area too (the card is one button)', () => {
+    const onPress = vi.fn();
+    const { container } = render(<StartCard label="خيار" line="سطر" art={ART} onPress={onPress} />);
+    fireEvent.click(container.querySelector('.mds-start-card__art') as Element);
+    expect(onPress).toHaveBeenCalledTimes(1);
+  });
+});

@@ -24,6 +24,7 @@ export interface DomainSection {
 import { financeSections } from './finance';
 import { ordersSections } from './orders';
 import { deliverySections } from './delivery';
+import { startSections } from './start';
 import { marketSections } from './market';
 import { reviewSections } from './review';
 import { askSections } from './ask';
@@ -38,6 +39,7 @@ export const domainSections: DomainSection[] = [
   ...financeSections,
   ...ordersSections,
   ...deliverySections,
+  ...startSections,
   ...marketSections,
   ...reviewSections,
   ...askSections,

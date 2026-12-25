@@ -56,6 +56,18 @@ export declare const arDomains: {
         readonly kind: "badge";
         readonly text: "سُدّد";
     };
+    readonly 'balance.withYouNow': {
+        readonly kind: "badge";
+        readonly text: "معك الآن";
+    };
+    readonly 'balance.inFundsCounted': {
+        readonly kind: "caption";
+        readonly text: "في {counted} صناديق";
+    };
+    readonly 'debt.oneOverdue': {
+        readonly kind: "badge";
+        readonly text: "متأخر واحد";
+    };
     readonly 'metric.weekIn': {
         readonly kind: "title";
         readonly text: "الداخل هذا الأسبوع";
@@ -454,7 +466,7 @@ export declare const arDomains: {
     };
     readonly 'contact.marketNote': {
         readonly kind: "help";
-        readonly text: "الشراء والتواصل خارج Micro.";
+        readonly text: "الشراء والتواصل خارج مايكرو.";
     };
     readonly 'contact.copyNumber': {
         readonly kind: "button";
@@ -1438,7 +1450,7 @@ export declare const arDomains: {
     };
     readonly 'market.bridgeNote': {
         readonly kind: "sentence";
-        readonly text: "Micro يربطك بالمورد فقط، ولا يتدخل في الاتفاق أو الدفع.";
+        readonly text: "مايكرو يربطك بالمورد فقط، ولا يتدخل في الاتفاق أو الدفع.";
     };
     readonly 'market.showMore': {
         readonly kind: "button";
@@ -1606,7 +1618,7 @@ export declare const arDomains: {
     };
     readonly 'ask.microPrefix': {
         readonly kind: "screen-reader";
-        readonly text: "Micro:";
+        readonly text: "مايكرو:";
     };
     readonly 'ask.incomplete': {
         readonly kind: "error";
@@ -1858,7 +1870,7 @@ export declare const arDomains: {
     };
     readonly 'ask.thinkingSr': {
         readonly kind: "screen-reader";
-        readonly text: "يعمل Micro على الجواب";
+        readonly text: "يعمل مايكرو على الجواب";
     };
     readonly 'sr.howCalculated': {
         readonly kind: "screen-reader";
@@ -1886,7 +1898,7 @@ export declare const arDomains: {
     };
     readonly 'lab.h.askAnswer': {
         readonly kind: "title";
-        readonly text: "جواب Micro النصي";
+        readonly text: "جواب مايكرو النصي";
     };
     readonly 'lab.h.askComputedResult': {
         readonly kind: "title";
