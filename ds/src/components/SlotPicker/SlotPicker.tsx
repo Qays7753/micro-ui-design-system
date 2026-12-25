@@ -14,6 +14,7 @@
  * - Screen reader: a radiogroup per group (§3.6 item 7).
  */
 import { t } from '../../i18n/ar';
+import { IsolatedText } from '../../lib/isolate';
 import { Skeleton } from '../Skeleton/index';
 import type { SlotGroup, SlotPickerProps } from './SlotPicker.types';
 import './SlotPicker.css';
@@ -75,7 +76,11 @@ export function SlotPicker({
                       .join(' ')}
                     onClick={() => onChange(slot)}
                   >
-                    <bdi dir="ltr">{slot}</bdi>
+                    {/* ع4: أرقام الوقت وحدها داخل عزل ltr (IsolatedText) والحرف
+                        ص/م خارجه — عزل السطر كله كان يقلب «10:00 ص» إلى
+                        «ص 10:00». أما aria-label فيبقى السطر كاملاً كما
+                        نطقه القارئ دائماً. */}
+                    {IsolatedText({ text: slot })}
                   </button>
                 );
               })}

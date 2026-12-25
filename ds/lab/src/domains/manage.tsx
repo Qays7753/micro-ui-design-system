@@ -538,6 +538,8 @@ function Decision75DividerGarden() {
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">صفوف بعلامة 44 — الخط من بداية النص (72)</span>
         <Surface density="list">
+          {/* ع5 (audit): الصف التدميري — نغمة danger من المكتبة. */}
+          <ObjectRow danger leading="س" label="سجّل الخروج" />
           <ObjectRow leading="س" label="سلمى الحوراني" caption="يستحق 30/11 · طلب 1175" value={<Money value="45.000" />} />
           <ObjectRow leading="أ" label="أبو محمد" caption="يستحق 28/11 · طلب 1163" value={<Money value="12.500" />} />
           <ObjectRow leading="ن" label="مؤسسة النورس" caption="يستحق 24/12 · طلب 1201" value={<Money value="8.250" />} />

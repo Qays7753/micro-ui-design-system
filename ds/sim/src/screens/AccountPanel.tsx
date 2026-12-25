@@ -333,7 +333,7 @@ export function AccountPanel() {
         <Surface density="list">
           <ObjectRow
             label="سجّل الخروج"
-            className="sim-account-signout"
+            danger
             leading={<SignOutIcon />}
             onPress={() => {
               close();

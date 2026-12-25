@@ -104,6 +104,35 @@
   }
 }
 
+/* ح33 (ملحق 1.1 §1.4/§6 — المرحلة ج) — حركة دخول بلاطة AskButton،
+   منقولة من motion.css في المحاكاة كما هي (البلاطة opacity 0→1 في
+   xs عند دخولها، 240–360 من زمن طبقة الوصول) فتصل مايكرو مع
+   المكوّن بد أن تبقى في المحاكاة. العقد: المضيف (طبقة الوصول —
+   أداة التطبيق) يعلم أي سلف للزر بـdata-ds-ask-tile-in: «hidden»
+   تخفي البلاطة حتى لحظة دخولها (ق1: الهدف مخفي حتى النهاية)
+   و«enter» تدخلها تلاشياً. القيم كما كانت بلا تبديل —
+   duration.xs ومعها micro — عبر سلّم المكتبة (رموز --mds-motion-*
+   نفس القيم 120/micro؛ سقوط السمة الخام في نسخة المحاكاة كان
+   سيخالف بوابة ds-raw-values)؛ والمخفَّض بلا
+   معالجة خاصة لأن التلاشي نفسه صورته. */
+[data-ds-ask-tile-in='hidden'] .mds-ask-button {
+  opacity: 0;
+}
+
+[data-ds-ask-tile-in='enter'] .mds-ask-button {
+  animation: ds-ask-tile-in var(--mds-motion-duration-xs) var(--mds-motion-ease-micro) both;
+}
+
+@keyframes ds-ask-tile-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 /* === A10 (Decision 43, F5.6.1) — the simulation's library motions port
    into the components. The shared schemas live here; every duration and
    curve rides the ladder (--mds-motion-*), and the reduced levels are the

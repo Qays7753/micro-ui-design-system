@@ -398,9 +398,15 @@ describe('رحلة اسأل — ألوان المال (القرار 85 §2.6)', 
     const sentence = document.querySelector('.sim-ask-sentence') as HTMLElement;
     expect(sentence.querySelector('.mds-money')).toBeNull();
     // النتيجة وحدها تأخذ لونها: سطر الطريق يقول «حركات «داخل»» → أخضر
+    /* ع5 (التصليح 0.20.0): صنف المعنى يركب العزلَ الداخلي للرقم داخل
+       عنقود القيمة — والعنقود نفسه يحمل نوع number-lg الحقيقي. */
     const computed = document.querySelector('.mds-ask-computed-value') as HTMLElement;
     expect(computed).not.toBeNull();
-    expect(computed.className).toContain('mds-ask-computed-value--in');
+    expect(computed.className).toContain('mds-number-lg');
+    expect(computed.querySelector('bdi')!.className).toContain('mds-ask-computed-value--in');
+    /* ع5: الوحدة أخت العزل خارجه — الأرقام وحدها داخل العزل. */
+    expect(computed.querySelector('bdi')!.textContent).not.toContain('د');
+    expect(computed.querySelector('.mds-ask-computed-unit')!.textContent).toBe('د');
     // صفوف الجدول: رأسه «اليوم · الداخل» → أخضر
     const tableMoney = document.querySelector('.sim-ask-table .mds-money') as HTMLElement;
     expect(tableMoney.className).toContain('mds-money--in');

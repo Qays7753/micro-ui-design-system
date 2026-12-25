@@ -311,6 +311,12 @@ export declare const tokens: {
             readonly line: 16;
             readonly weight: 400;
         };
+        readonly "tool-row-month": {
+            readonly font: "display";
+            readonly size: 16;
+            readonly line: 24;
+            readonly weight: 600;
+        };
     };
     readonly space: readonly [2, 4, 8, 12, 16, 20, 24, 32, 40, 56];
     readonly layout: {
@@ -585,6 +591,7 @@ export declare const tokens: {
         readonly "photo-crop-frame-short": 48;
         readonly "photo-crop-move": 8;
         readonly "notification-action": 40;
+        readonly "tool-row-month-min": 64;
     };
     readonly motion: {
         readonly duration: {
