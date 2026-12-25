@@ -6,13 +6,16 @@
  * - المكوّن يرسل الحدث فقط. لا يغيّر المقروء، ولا يحفظ القرار.
  */
 import { KitGlyph, NotificationMedia, Sentence, names, sentenceText } from '../../lib/notification-kit/index';
+import { t } from '../../i18n/ar';
 import type { NotificationRowProps } from './NotificationRow.types';
 import './NotificationRow.css';
 
 export function NotificationRow({
   item,
-  unreadLabel = 'جديد',
-  hiddenLabel = 'المبلغ مخفي',
+  /* قاعدة المكتبة (ds-copy أ): نصوص المكوّن من القاموس عبر t() — النصان
+     أنفسهما اللذان سلّمهما النموذج («جديد» و«المبلغ مخفي»). */
+  unreadLabel = t('button.new'),
+  hiddenLabel = t('money.ariaHidden'),
   hidden = false,
   offline = false,
   returned = false,

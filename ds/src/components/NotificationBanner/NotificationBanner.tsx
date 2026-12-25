@@ -8,6 +8,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { PointerEvent } from 'react';
 import { KitGlyph, NotificationMedia, Sentence, names, sentenceText } from '../../lib/notification-kit/index';
+import { t } from '../../i18n/ar';
 import type { NotificationBannerProps } from './NotificationBanner.types';
 import './NotificationBanner.css';
 
@@ -18,7 +19,8 @@ const SWIPE = 16;
 export function NotificationBanner({
   item,
   hidden = false,
-  hiddenLabel = 'المبلغ مخفي',
+  /* قاعدة المكتبة (ds-copy أ): النص من القاموس عبر t() — نفس نص النموذج. */
+  hiddenLabel = t('money.ariaHidden'),
   duration = STAY,
   onOpen,
   onDismiss,

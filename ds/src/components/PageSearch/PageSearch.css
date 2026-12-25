@@ -4,11 +4,11 @@
  * لا يتحرك إلا transform وopacity.
  */
 .mds-page-search {
-  --mds-page-search-ease: var(--mds-motion-ease-micro, cubic-bezier(.22,1,.36,1));
-  --mds-page-search-in: var(--mds-motion-duration-md, 280ms);
-  --mds-page-search-out: var(--mds-motion-exit-md, 200ms);
-  --mds-page-search-fast: var(--mds-motion-exit-xs, 80ms);
-  --mds-page-search-appear: var(--mds-motion-duration-sm, 200ms);
+  --mds-page-search-ease: var(--mds-motion-ease-micro);
+  --mds-page-search-in: var(--mds-motion-duration-md);
+  --mds-page-search-out: var(--mds-motion-exit-md);
+  --mds-page-search-fast: var(--mds-motion-exit-xs);
+  --mds-page-search-appear: var(--mds-motion-duration-sm);
 
   position: relative;
   display: flex;
@@ -18,35 +18,35 @@
   block-size: 100%;
   overflow: hidden;
   isolation: isolate;
-  background-color: var(--mds-color-canvas, #E8ECEF);
-  color: var(--mds-color-text-primary, #101719);
+  background-color: var(--mds-color-canvas);
+  color: var(--mds-color-text-primary);
   direction: rtl;
-  font-family: var(--mds-font-text, 'IBM Plex Sans Arabic', sans-serif);
-  font-size: var(--mds-type-body-size, 1rem);
-  line-height: var(--mds-type-body-strong-line, 1.5rem);
+  font-family: var(--mds-font-text);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-strong-line);
 }
 
 .mds-page-search-bar {
   position: relative;
   z-index: 3;
   flex: none;
-  block-size: var(--mds-size-control-lg, 56px);
+  block-size: var(--mds-size-control-lg);
 }
 
 /* ── الأزرار حول المربع: تختفي وتبتعد 12 نحو حافتها ── */
 .mds-page-search-start,
 .mds-page-search-end {
   position: absolute;
-  inset-block-start: var(--mds-space-4, 4px);
+  inset-block-start: var(--mds-space-4);
   display: flex;
-  gap: var(--mds-space-4, 4px);
+  gap: var(--mds-space-4);
   transition:
-    opacity var(--mds-page-search-fast) linear var(--mds-motion-page-search-return, 140ms),
+    opacity var(--mds-page-search-fast) linear var(--mds-motion-page-search-return),
     transform var(--mds-page-search-out) var(--mds-page-search-ease);
 }
 
-.mds-page-search-start { right: var(--mds-space-12, 12px); }
-.mds-page-search-end { left: var(--mds-space-12, 12px); }
+.mds-page-search-start { right: var(--mds-space-12); }
+.mds-page-search-end { left: var(--mds-space-12); }
 
 .mds-page-search--open .mds-page-search-start,
 .mds-page-search--open .mds-page-search-end {
@@ -65,8 +65,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-inline: var(--mds-space-16, 16px);
-  transition: opacity var(--mds-page-search-fast) linear var(--mds-motion-page-search-guest-return, 100ms);
+  padding-inline: var(--mds-space-16);
+  transition: opacity var(--mds-page-search-fast) linear var(--mds-motion-page-search-guest-return);
 }
 
 .mds-page-search--open .mds-page-search-guest {
@@ -77,10 +77,10 @@
 /* ── المربع: مكانه الدائم هو المفتوح، والمغلق إزاحة منه ── */
 .mds-page-search-field {
   position: absolute;
-  inset-block-start: var(--mds-space-8, 8px);
-  right: var(--mds-space-12, 12px);
-  left: var(--mds-space-12, 12px);
-  block-size: var(--mds-size-control-xs, 40px);
+  inset-block-start: var(--mds-space-8);
+  right: var(--mds-space-12);
+  left: var(--mds-space-12);
+  block-size: var(--mds-size-control-xs);
   pointer-events: none;
   transform: translateY(var(--mds-page-search-down));
   transition: transform var(--mds-page-search-out) var(--mds-page-search-ease);
@@ -92,9 +92,9 @@
   top: 0;
   box-sizing: border-box;
   block-size: 100%;
-  border: 0 solid var(--mds-color-surface-edge, #D5DCE0);
+  border: 0 solid var(--mds-color-surface-edge);
   border-width: 1px 0;
-  background-color: var(--mds-color-surface, #FFFFFF);
+  background-color: var(--mds-color-surface);
   transition: transform var(--mds-page-search-out) var(--mds-page-search-ease);
 }
 
@@ -124,17 +124,17 @@
 
 .mds-page-search--applied .mds-page-search-cap,
 .mds-page-search--applied .mds-page-search-middle {
-  border-color: var(--mds-color-brand-text, #0B6A75);
+  border-color: var(--mds-color-brand-text);
 }
 
 .mds-page-search-content {
   position: absolute;
   inset-block: 0;
-  right: var(--mds-layout-page-search-padding, 14px);
+  right: var(--mds-layout-page-search-padding);
   left: 0;
   display: flex;
   align-items: center;
-  gap: var(--mds-space-8, 8px);
+  gap: var(--mds-space-8);
   transform: translateX(calc(-1 * var(--mds-page-search-right)));
   transition: transform var(--mds-page-search-out) var(--mds-page-search-ease);
 }
@@ -149,33 +149,33 @@
 
 .mds-page-search-lens {
   flex: none;
-  inline-size: var(--mds-size-icon-20, 20px);
-  block-size: var(--mds-size-icon-20, 20px);
-  color: var(--mds-color-text-secondary, #5B666C);
-  transition: opacity var(--mds-motion-duration-xs, 120ms);
+  inline-size: var(--mds-size-icon-20);
+  block-size: var(--mds-size-icon-20);
+  color: var(--mds-color-text-secondary);
+  transition: opacity var(--mds-motion-duration-xs);
 }
 
 .mds-page-search--applied .mds-page-search-lens {
-  color: var(--mds-color-brand-text, #0B6A75);
+  color: var(--mds-color-brand-text);
 }
 
 /* ── «ابحث في» + اسم الصفحة ── */
 .mds-page-search-words {
   position: relative;
   flex: 1;
-  block-size: var(--mds-size-control-xs, 40px);
-  margin-left: calc(var(--mds-page-search-right) + var(--mds-page-search-left) + var(--mds-layout-page-search-padding, 14px));
+  block-size: var(--mds-size-control-xs);
+  margin-left: calc(var(--mds-page-search-right) + var(--mds-page-search-left) + var(--mds-layout-page-search-padding));
   overflow: hidden;
 }
 
 .mds-page-search--open .mds-page-search-words {
-  margin-left: var(--mds-size-page-search-end, 104px);
+  margin-left: var(--mds-size-page-search-end);
 }
 
 .mds-page-search-phrase {
   position: absolute;
   inset: 0;
-  line-height: var(--mds-size-control-xs, 40px);
+  line-height: var(--mds-size-control-xs);
   white-space: nowrap;
 }
 
@@ -185,7 +185,7 @@
 
 .mds-page-search-prefix {
   display: inline-block;
-  color: var(--mds-color-text-secondary, #5B666C);
+  color: var(--mds-color-text-secondary);
   opacity: 0;
   transition: opacity var(--mds-page-search-fast) linear;
   white-space: pre;
@@ -193,7 +193,7 @@
 
 .mds-page-search--open .mds-page-search-prefix {
   opacity: 1;
-  transition: opacity var(--mds-motion-duration-xs, 120ms) linear var(--mds-motion-duration-xs, 120ms);
+  transition: opacity var(--mds-motion-duration-xs) linear var(--mds-motion-duration-xs);
 }
 
 /* الزائر: الجملة كاملة من البداية. */
@@ -221,14 +221,14 @@
 .mds-page-search-name-quiet {
   position: absolute;
   inset: 0;
-  color: var(--mds-color-text-secondary, #5B666C);
+  color: var(--mds-color-text-secondary);
   opacity: 0;
-  transition: opacity var(--mds-motion-duration-xs, 120ms);
+  transition: opacity var(--mds-motion-duration-xs);
 }
 
 .mds-page-search--open .mds-page-search-name-strong {
   opacity: 0;
-  transition: opacity 0s linear var(--mds-motion-duration-xs, 120ms);
+  transition: opacity 0s linear var(--mds-motion-duration-xs);
 }
 
 .mds-page-search--open .mds-page-search-name-quiet { opacity: 1; }
@@ -257,12 +257,12 @@
   appearance: none;
   -webkit-appearance: none;
   background: none;
-  caret-color: var(--mds-role-caret, #0B6A75);
-  color: var(--mds-color-text-primary, #101719);
+  caret-color: var(--mds-role-caret);
+  color: var(--mds-color-text-primary);
   font-family: inherit;
-  font-size: max(16px, var(--mds-type-body-size, 1rem));
+  font-size: max(16px, var(--mds-type-body-size));
   font-weight: 500;
-  line-height: var(--mds-size-control-xs, 40px);
+  line-height: var(--mds-size-control-xs);
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--mds-page-search-fast) linear;
@@ -282,12 +282,12 @@
   position: absolute;
   top: -4px;
   box-sizing: border-box;
-  block-size: var(--mds-size-touch-min, 48px);
+  block-size: var(--mds-size-touch-min);
   margin: 0;
   padding: 0;
   border: 0;
   background: none;
-  color: var(--mds-color-text-secondary, #5B666C);
+  color: var(--mds-color-text-secondary);
   cursor: pointer;
   opacity: 0;
   pointer-events: none;
@@ -295,17 +295,17 @@
 }
 
 .mds-page-search-clear {
-  left: var(--mds-layout-page-search-clear, 58px);
+  left: var(--mds-layout-page-search-clear);
   display: grid;
   place-items: center;
-  inline-size: var(--mds-size-touch-min, 48px);
+  inline-size: var(--mds-size-touch-min);
   transition: opacity var(--mds-page-search-fast) linear;
 }
 
 .mds-page-search-clear-icon {
   display: block;
-  inline-size: var(--mds-size-icon-20, 20px);
-  block-size: var(--mds-size-icon-20, 20px);
+  inline-size: var(--mds-size-icon-20);
+  block-size: var(--mds-size-icon-20);
 }
 
 .mds-page-search--open.mds-page-search--typed .mds-page-search-clear {
@@ -314,11 +314,11 @@
 }
 
 .mds-page-search-cancel {
-  left: var(--mds-space-4, 4px);
-  padding-inline: var(--mds-space-12, 12px);
-  color: var(--mds-color-brand-text, #0B6A75);
+  left: var(--mds-space-4);
+  padding-inline: var(--mds-space-12);
+  color: var(--mds-color-brand-text);
   font-family: inherit;
-  font-size: var(--mds-type-notification-line-size, .9375rem);
+  font-size: var(--mds-type-notification-line-size);
   font-weight: 600;
   transform: translateX(calc(var(--mds-page-search-left) * .5));
   transition:
@@ -332,7 +332,7 @@
   pointer-events: auto;
   transform: none;
   transition:
-    opacity var(--mds-page-search-appear) linear var(--mds-motion-value-overlap, 60ms),
+    opacity var(--mds-page-search-appear) linear var(--mds-motion-value-overlap),
     transform var(--mds-page-search-in) var(--mds-page-search-ease);
 }
 
@@ -344,21 +344,21 @@
 
 .mds-page-search-opener {
   position: absolute;
-  inset-block-start: var(--mds-space-4, 4px);
-  right: calc(var(--mds-space-12, 12px) + var(--mds-page-search-right));
-  left: calc(var(--mds-space-12, 12px) + var(--mds-page-search-left));
-  block-size: var(--mds-size-touch-min, 48px);
+  inset-block-start: var(--mds-space-4);
+  right: calc(var(--mds-space-12) + var(--mds-page-search-right));
+  left: calc(var(--mds-space-12) + var(--mds-page-search-left));
+  block-size: var(--mds-size-touch-min);
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: var(--mds-radius-full, 9999px);
+  border-radius: var(--mds-radius-full);
   background: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 
 .mds-page-search--below .mds-page-search-opener {
-  inset-block-start: calc(var(--mds-space-4, 4px) + var(--mds-page-search-down));
+  inset-block-start: calc(var(--mds-space-4) + var(--mds-page-search-down));
 }
 
 .mds-page-search--open .mds-page-search-opener {
@@ -368,8 +368,8 @@
 .mds-page-search-opener:not(.mds-page-search-opener--calm):focus-visible,
 .mds-page-search-clear:focus-visible,
 .mds-page-search-cancel:focus-visible {
-  outline: var(--mds-border-focus-ring-width, 2px) solid var(--mds-role-focus-ring, #0B6A75);
-  outline-offset: calc(-1 * var(--mds-border-focus-ring-offset, 2px));
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: calc(-1 * var(--mds-border-focus-ring-offset));
 }
 
 /* أُغلق بالإصبع: التركيز رجع إلى المربع، بلا إطار حوله. */
@@ -395,7 +395,7 @@
 
 .mds-page-search-page,
 .mds-page-search-navigation {
-  transition: opacity var(--mds-page-search-appear) linear var(--mds-motion-presence-enter-delay, 80ms);
+  transition: opacity var(--mds-page-search-appear) linear var(--mds-motion-presence-enter-delay);
 }
 
 .mds-page-search--open .mds-page-search-page,
@@ -409,14 +409,14 @@
 .mds-page-search-results {
   position: absolute;
   z-index: 2;
-  inset: var(--mds-size-control-lg, 56px) 0 0;
+  inset: var(--mds-size-control-lg) 0 0;
   overflow: hidden auto;
   overscroll-behavior: contain;
-  padding: var(--mds-space-4, 4px) var(--mds-space-16, 16px)
-    calc(var(--mds-space-32, 32px) + var(--mds-page-search-keyboard));
+  padding: var(--mds-space-4) var(--mds-space-16)
+    calc(var(--mds-space-32) + var(--mds-page-search-keyboard));
   opacity: 0;
   pointer-events: none;
-  transform: translateY(var(--mds-motion-tab-shift, 8px));
+  transform: translateY(var(--mds-motion-tab-shift));
   transition:
     opacity var(--mds-page-search-fast) linear,
     transform 0s linear var(--mds-page-search-fast);
@@ -434,8 +434,8 @@
   pointer-events: auto;
   transform: none;
   transition:
-    opacity var(--mds-page-search-appear) linear var(--mds-motion-presence-enter-delay, 80ms),
-    transform var(--mds-page-search-appear) var(--mds-page-search-ease) var(--mds-motion-presence-enter-delay, 80ms);
+    opacity var(--mds-page-search-appear) linear var(--mds-motion-presence-enter-delay),
+    transform var(--mds-page-search-appear) var(--mds-page-search-ease) var(--mds-motion-presence-enter-delay);
 }
 
 /* قبل القياس الأول: بلا حركة. */

@@ -4,6 +4,7 @@
  */
 import { KitGlyph, StampGlyph } from './icons';
 import type { NotificationIcon, NotificationStamp } from './icons';
+import { t } from '../../i18n/ar';
 import './notification-kit.css';
 
 /** الصورة على يمين الإشعار. */
@@ -20,9 +21,6 @@ export type NotificationMediaData =
  * `['وافق ', { name: 'عمر الزعبي' }, ' بسعر ', { amount: '4 د' }]`.
  */
 export type NotificationSentence = ReadonlyArray<string | { name: string } | { amount: string }>;
-
-/** بداية ما يُقرأ حين تُخفى المبالغ. */
-const HIDDEN_AMOUNT = '•••• د';
 
 export function names(...list: Array<string | false | null | undefined>): string {
   return list.filter(Boolean).join(' ');
@@ -44,8 +42,10 @@ export function Sentence({ parts, hidden }: { parts: NotificationSentence; hidde
     if (typeof part === 'string') return <span key={index}>{part}</span>;
     if ('name' in part) return <b key={index}>{part.name}</b>;
     return hidden ? (
+      /* قاعدة المكتبة (ds-copy أ): القناع من القاموس عبر t() — نفس نص
+         النموذج «•••• د» (مع الوحدة، بخلاف قناع Money «••••»). */
       <span key={index} className="mds-notification-kit-hidden">
-        {HIDDEN_AMOUNT}
+        {t('notify.hiddenAmountGlyph')}
       </span>
     ) : (
       <bdi key={index}>{part.amount}</bdi>
