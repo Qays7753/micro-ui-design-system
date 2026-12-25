@@ -327,18 +327,24 @@ function NeedsYouCard({ item }: { item: ReturnType<typeof todayNeedsYouList>[num
   );
 }
 
-/** An object's display title for its sheet («طلب 1175»، «درج الكاش»…). */
+/** An object's display title for its sheet («طلب 1175»، «درج الكاش»…).
+ *  القرار 83 (ملاحظة شاشات فحص المكوّنات 25/12/2026): عنوان ورقة
+ *  الحركة هو المنتج أو وصف الحركة — الطرف ثم الملاحظة ثم ورد العملية
+ *  (نمط عنوان الصف نفسه في «الحركات» و«راجع فلوسك») — ولا يظهر رقم
+ *  داخلي للمستخدم في أي ورقة: ح9 وdraft-1 ود2 وت3 معرّفات داخلية
+ *  تُحذف من العناوين كلها (الأرقام الظاهرة للمستخدم — كرقم الطلب —
+ *  تبقى). */
 export function objectTitle(ref: string, state: SimState): string {
   const order = state.orders.find((o) => o.id === ref);
   if (order) return `طلب ${order.id}`;
   const debt = state.debts.find((d) => d.id === ref);
-  if (debt) return `${debt.id} · ${debt.party}`;
+  if (debt) return debt.party;
   const delivery = state.deliveries.find((d) => d.id === ref);
-  if (delivery) return `${delivery.id} · إلى ${delivery.to}`;
+  if (delivery) return `إلى ${delivery.to}`;
   const fund = FUNDS.find((f) => f.id === ref);
   if (fund) return fund.name;
   const movement = state.movements.find((m) => m.id === ref);
-  if (movement) return `حركة ${movement.id}`;
+  if (movement) return movement.party ?? movement.note ?? MOVEMENT_OP_WORDS[movement.op];
   return ref;
 }
 

@@ -642,7 +642,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
       const state = useSim();
       return (
         <p data-testid="titles">
-          {[objectTitle('1175', state), objectTitle('cash', state), objectTitle('د2', state), objectTitle('ت3', state)].join('|')}
+          {[objectTitle('1175', state), objectTitle('cash', state), objectTitle('د2', state), objectTitle('ت3', state), objectTitle('ح21', state), objectTitle('draft-1', state), objectTitle('ح9', state)].join('|')}
         </p>
       );
     };
@@ -651,7 +651,10 @@ describe('SA7أ — the owner screens (§5.1)', () => {
         <Probe />
       </SimProvider>,
     );
-    expect(screen.getByTestId('titles').textContent).toBe('طلب 1175|درج الكاش|د2 · أبو محمد (بقالة النور)|ت3 · إلى الزرقاء، حي معصوم');
+    // القرار 83 (فحص المكوّنات 25/12/2026): لا رقم داخلي في أي عنوان —
+    // الدين بطرفه، والتوصيل بوجهته، والحركة بمنتجها أو وصفها
+    // (الطرف ثم الملاحظة ثم ورد العملية — نمط عنوان الصف نفسه).
+    expect(screen.getByTestId('titles').textContent).toBe('طلب 1175|درج الكاش|أبو محمد (بقالة النور)|إلى الزرقاء، حي معصوم|تحويل نهاية الأسبوع إلى الحساب|طباعة ملصق أسعار|توصيل قماش للمتعاونة');
   });
 
   test('the needs-you selectors: the fixed order from the live data (كلمات مانج)', () => {

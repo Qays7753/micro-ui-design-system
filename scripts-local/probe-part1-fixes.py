@@ -182,6 +182,19 @@ def run_width(width):
         if LAB_URL:
             page.goto(LAB_URL)
             page.wait_for_timeout(600)
+            # ── ع3 في المختبر: رقاقات FundPicker الثلاث بأيقوناتها ──
+            fp_lab = page.locator('#fund-picker .mds-fund-chips').first
+            fp_lab.scroll_into_view_if_needed()
+            page.wait_for_timeout(250)
+            m3lab = page.evaluate('''() => {
+                const row = document.querySelector('#fund-picker .mds-fund-chips');
+                const icon = row?.querySelector('.mds-fund-chip-icon');
+                const bal = row?.querySelector('.mds-fund-chip-balance');
+                const cs = (el) => el ? { pos: getComputedStyle(el).position, z: getComputedStyle(el).zIndex } : null;
+                return { icon: cs(icon), balance: cs(bal) };
+            }''')
+            print('e3-lab-measure:', json.dumps(m3lab))
+            shot(page, fp_lab, 'e3-fund-picker-lab', width)
             card = page.locator('[data-ds-check="period-card-current"]').first
             card.scroll_into_view_if_needed()
             page.wait_for_timeout(250)

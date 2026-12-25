@@ -1,14 +1,17 @@
 /**
- * Part2Flag.test.tsx — الجزء 2 من أمر الوكيل الثالث (23/12/2026):
- * زرّا بطاقة «رصيدك» وخطوة «دفعات فات موعدها» خلف مفتاح واحد مطفأ
- * (featureFlags.PAYMENTS_REVIEW_READY — يُقلب في 0.20.0 فقط):
- *  1. المفتاح مطفأ الآن (أمر المنسق) — يُقلب مع 0.20.0 وحدها.
+ * Part2Flag.test.tsx — الجزء 2 من أمر الوكيل الثالث (23/12/2026)،
+ * وُقّف على 0.20.0 (البند 5 من أمر 25/12/2026): المفتاح مضاء الآن
+ * (featureFlags.PAYMENTS_REVIEW_READY = true) — زرّا بطل «المالية»
+ * («مواعيد الدفع» و«راجع فلوسك») وخطوة «دفعات فات موعدها» في المراجعة
+ * ظاهرون معاً:
+ *  1. المفتاح مضاء — لا يُطفأ بعد اليوم.
  *  2. تجميع دفعات الخطوة الثانية: أكثر من دفعة فاتت من موعد = مجموعة
  *     واحدة (سؤال مجمّع 2.6/L14)، والواحدة مجموعتها، ودين «عليك» ذو
  *     تاريخ يُعرف بمعرّفه لاستثنائه من خطوة الديون (§3.2).
  *  3. جواب الدفعات يُحفظ (review/answerPayment) ويمسحه «إنهاء» العدّ
  *     (recon/end عند الإتمام) فتبدأ مراجعة نظيفة (ق2/§3.4).
- *  4. مطفأ: لا خطوة دفعات في المراجعة ولا زرّين على بطل «المالية».
+ *  4. مضاء: الزرّان على بطل «المالية» يفتحان شاشتيهما، والشاشتان
+ *     تُجرَّبان إلى نهايتهما والرجوع.
  */
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -51,9 +54,9 @@ afterEach(() => {
   window.localStorage.clear();
 });
 
-describe('الجزء 2 — مفتاح واحد مطفأ لزرّي البطاقة وخطوة الدفعات', () => {
-  it('المفتاح مطفأ الآن — لا يُقلب إلا مع 0.20.0 (أمر المنسق: لا تشغّل المفتاح)', () => {
-    expect(PAYMENTS_REVIEW_READY).toBe(false);
+describe('الجزء 2 — مفتاح واحد مضاء لزرّي البطاقة وخطوة الدفعات (0.20.0)', () => {
+  it('المفتاح مضاء — الزران وخطوة الدفعات ظاهرون معاً (البند 5 من أمر 25/12/2026)', () => {
+    expect(PAYMENTS_REVIEW_READY).toBe(true);
   });
 
   it('التجميع: ثلاث دفعات فاتت من موعد = مجموعة واحدة بالمجموع والمدى، ودفعة واحدة مجموعتها، والدين يُعرف بمعرّفه', () => {
@@ -95,7 +98,7 @@ describe('الجزء 2 — مفتاح واحد مطفأ لزرّي البطاق�
     expect(s.reviews.lastDone).toBe('2026-11-27');
   });
 
-  it('مطفأ: المراجعة بلا خطوة «دفعات فات موعدها» وبطل «المالية» بلا زرّي «مواعيد الدفع» و«راجع فلوسك»', async () => {
+  it('مضاء: زرّا «مواعيد الدفع» و«راجع فلوسك» على بطل «المالية»، والشاشتان إلى نهايتهما والرجوع', async () => {
     seed(absence(20));
     render(
       <SimProvider>
@@ -104,21 +107,86 @@ describe('الجزء 2 — مفتاح واحد مطفأ لزرّي البطاق�
     );
     await press(screen.getByText('ورشة الياسمين للخياطة'));
     await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('today'));
-    await press(screen.getByText('ابدأ'));
-    await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('moneyReview'));
-    // لا خطوة دفعات — المفتاح مطفأ.
-    expect(document.querySelector('[data-review-step="payments"]')).toBeNull();
-    expect(screen.queryByText('دفعات فات موعدها')).toBeNull();
-    // وبطل «المالية» بلا الزرّين — البطاقة بحالتها القائمة (لا أزرار).
-    const back = screen.queryByRole('button', { name: /رجوع إلى/ });
-    if (back) await press(back);
+    // «المالية»: الزرّان على البطل (المفتاح مضاء).
     const financeTab = [...document.querySelectorAll('.mds-tab-bar button')].find(
       (b) => b.textContent === 'المالية',
     )!;
     await press(financeTab);
     await waitFor(() => expect(document.querySelector('[data-sim-screen-body="finance"]')).toBeTruthy());
-    expect(screen.queryByText('مواعيد الدفع')).toBeNull();
-    expect(screen.queryByText('راجع فلوسك')).toBeNull();
-    expect(document.querySelector('.mds-hero-surface .mds-hero-actions')).toBeNull();
+    const payDates = screen.getByRole('button', { name: 'مواعيد الدفع' });
+    const review = screen.getByRole('button', { name: 'راجع فلوسك' });
+    expect(payDates).toBeTruthy();
+    expect(review).toBeTruthy();
+    expect(document.querySelector('.mds-hero-surface .mds-hero-actions')).toBeTruthy();
+
+    // ── «مواعيد الدفع» إلى نهايتها والرجوع ─────────────────────────
+    await press(payDates);
+    await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('paymentSchedules'));
+    // البذرة الحية: «فات موعدها» (إيجار المحل — شهران) و«هذا الأسبوع»
+    // (كهرباء وماء) و«الشهر القادم» (اشتراك ديسمبر).
+    expect(screen.getByText('فات موعدها')).toBeTruthy();
+    expect(screen.getByText('الشهر القادم')).toBeTruthy();
+    // صف الكهرباء يفتح تفاصيل الدفعة و«دفعت» يفتح نموذج المصروف معبّأً
+    // بلا تسجيل (PS-3) — نغلقه بلا حفظ.
+    const row = [...document.querySelectorAll('[data-ds-check="object-row"]')].find(
+      (r) => (r.textContent ?? '').includes('كهرباء وماء'),
+    ) as HTMLElement;
+    await press(row.querySelector('.mds-object-row-area') ?? row);
+    const paid = screen.getAllByRole('button', { name: 'دفعت' })[0]!;
+    await press(paid);
+    expect(document.querySelector('.mds-sheet')?.getAttribute('aria-label')).toBe('مصروف أو شراء');
+    fireEvent.click(document.querySelector('.mds-scrim') ?? document.querySelector('.mds-sheet')!);
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 120));
+    });
+    // الرجوع إلى «المالية» (زر رجوع شريط «مواعيد الدفع» اسمه «رجوع» وحده).
+    await press(screen.getByRole('button', { name: /^رجوع/ }));
+    await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('finance'));
+
+    // ── «راجع فلوسك» إلى نهايتها والرجوع ───────────────────────────
+    await press(screen.getByRole('button', { name: 'راجع فلوسك' }));
+    await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('moneyReview'));
+    // الخطوة 2 ظاهرة الآن (المفتاح مضاء): مجموعتا البذرة — إيجار المحل
+    // (مجمّعة: شهران) والكهرباء (واحدة).
+    expect(screen.getByText('دفعات فات موعدها (2)')).toBeTruthy();
+    // أجوبهما بلا عملية («لم أدفعها» و«لن أدفعه هذه المرة») فلا تتبدل
+    // الأرصدة قبل العدّ.
+    await press(screen.getByRole('button', { name: 'لم أدفعها' }));
+    await press(screen.getByRole('button', { name: 'لن أدفعه هذه المرة' }));
+    await waitFor(() => expect(screen.getAllByText('تمّ').length).toBe(1));
+    // الديون السبعة: أولها «حُصِّل أو سُدِّد» (بورقة الصندوق) والباقي
+    // «ما زال قائماً» — حتى تكتمل الخطوة.
+    await press(screen.getAllByText('حُصِّل أو سُدِّد')[0]!);
+    await press(screen.getByText('الحساب'));
+    await press(screen.getByText('تأكيد'));
+    let guard = 0;
+    let stillOpen = [...document.querySelectorAll('.mds-review-card-buttons button')].find(
+      (b) => b.textContent === 'ما زال قائماً',
+    );
+    while (stillOpen && guard++ < 14) {
+      await press(stillOpen);
+      await act(async () => {
+        await new Promise((r) => setTimeout(r, 150));
+      });
+      stillOpen = [...document.querySelectorAll('.mds-review-card-buttons button')].find(
+        (b) => b.textContent === 'ما زال قائماً',
+      );
+    }
+    expect(stillOpen).toBeUndefined();
+    // العدّ إلى نهايته: مطابق × 3 ثم «التالي» ثم «حسناً» — فتنتهي
+    // المراجعة النظيفة (§3.4: كل الخطوات «تمّ»).
+    await press(document.querySelector('.sim-review-count button')!);
+    await waitFor(() => expect(screen.getByText(/رصيدك المسجَّل/)).toBeTruthy());
+    const matches = screen
+      .getAllByRole('radio', { name: 'مطابق' })
+      .map((r) => r.closest('label')?.querySelector('input') ?? r);
+    for (const m of matches) await press(m);
+    await press(screen.getByText('التالي'));
+    await waitFor(() => expect(screen.getByText('اكتملت المطابقة')).toBeTruthy());
+    await press(screen.getByText('حسناً'));
+    // الرجوع إلى «المالية» (زر رجوع المراجعة «رجوع إلى مشروعي الآن» —
+    // ui/back يعود إلى الشاشة التي فتحتها: المالية).
+    await press(screen.getByRole('button', { name: /^رجوع/ }));
+    await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('finance'));
   });
 });

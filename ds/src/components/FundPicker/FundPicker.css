@@ -92,16 +92,41 @@
 
 
 /* The chip caps at chip-max-width; the NAME truncates before the balance
-   (criterion 3). */
+   (criterion 3) — the scroll row's contract (3+ funds). */
 .mds-fund-chip {
   max-inline-size: var(--mds-size-chip-max-width);
   flex: 0 0 auto;
+}
+
+/* ع3 (فحص المكوّنات 25/12/2026) — السبب المثبت: الأيقونة والرصيد
+   كانا مرسومين تحت خلفية الرقاقة (.mds-filter-chip::after طبقة
+   متموضعة تُرسم بعد المحتوى الساكن) والتسمية وحدها فوقها. كل محتوى
+   الصندوق يرتفع فوق الرقاقة بالرمز نفسه (position: relative +
+   --mds-layer-sticky — نمط تسمية FilterChips نفسه). */
+.mds-fund-chip-icon,
+.mds-fund-chip-stack,
+.mds-fund-chip-balance {
+  position: relative;
+  z-index: var(--mds-layer-sticky);
 }
 
 .mds-fund-chip-icon {
   display: inline-flex;
   align-items: center;
   color: inherit;
+}
+
+/* ع3: كومة الاسم والرصيد — الاسم ثم الرصيد على سطر واحد حين يتسعان
+   (صف التمرير 3+ كما كان)، والرصيد يلتف تحت الاسم حين يضيق (صيغة
+   الصندوقين). السطران يلتحمان بارتفاع السطر وحده (بلا فاصل إضافي). */
+.mds-fund-chip-stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  /* السطران يلتحمان بارتفاع السطر وحده (بلا فاصل صف) والفاصل بين
+     الاسم والرصيد على السطر رمز الفجوة نفسه. */
+  gap: 0 var(--mds-layout-chip-gap);
+  min-width: 0;
 }
 
 .mds-fund-chip-name {
@@ -116,6 +141,52 @@
   flex: 0 0 auto;
   color: var(--mds-color-text-secondary);
   font-weight: var(--mds-type-caption-strong-weight);
+}
+
+/* ع3 (25/12/2026): على الرقاقة المختارة (تعبئة brand-anchor) يصبح
+   الرصيد on-anchor كالتسمية وعلامة ✓ — سابقاً كان مخفياً تحت
+   الرقاقة فلم يُرَ، والآن وهو ظاهر فالرمادي فوق التعبئة الداكنة
+   غير مقروء (نمط علامة السهم ف12 نفسه). Money نفسه يرسم حبره
+   الداكن فورثة البطل (§2.6 القرار 85: «على البطاقة الداكنة الرقم
+   أبيض دائماً») تُطبَّق هنا على الرقاقة المختارة — ونمط Tile
+   المسبق: المكوّن المضيف ينسّق داخل Money من ملفه. */
+.mds-filter-chip--selected .mds-fund-chip-balance {
+  color: var(--mds-color-on-anchor);
+}
+
+.mds-filter-chip--selected .mds-fund-chip-balance .mds-money {
+  color: inherit;
+}
+
+.mds-filter-chip--selected .mds-fund-chip-balance .mds-money-unit,
+.mds-filter-chip--selected .mds-fund-chip-balance .mds-money--hidden {
+  color: var(--mds-color-on-anchor-secondary);
+}
+
+/* ع3 — صيغة الصندوقين: الرقاقتان تتقاسمان الصف بالتساوي بلا تمرير ولا
+   قص (الرصيد تحت الاسم إن لم يتسع بجانبه)، والاسم والرصيد لا يُقصان:
+   الاسم يلتف نصاً داخل نصيبه، والرصيد سطر كامل تحته. ثلاثة صناديق أو
+   أكثر: التمرير كما هو (الأصناف أعلاه لا تُمس). */
+.mds-fund-chips--pair {
+  overflow: visible;
+}
+
+.mds-fund-chips--pair .mds-fund-chip {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  max-inline-size: none;
+  /* ع3: حشوة عمودية أوسع من رقاقة الفلتر العادية — الكومة بسطرين
+     (الرصيد تحت الاسم) تحتاج تنفساً بين نصها وحافة الرقاقة المرسومة
+     (::after بمسافة 4) — الأرضية 48 محفوظة والرقاقة تنمو مع محتواها. */
+  padding-block: var(--mds-space-8);
+}
+
+.mds-fund-chips--pair .mds-fund-chip-name {
+  /* الاسم لا يُقص في صيغة الصندوقين — يلتف نصاً داخل رقاقته. */
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
 }
 
 /* The 5+ form's field: the shared picker anatomy (§3.5-2). */

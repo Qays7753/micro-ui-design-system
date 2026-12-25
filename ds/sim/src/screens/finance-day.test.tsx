@@ -238,8 +238,10 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     // هو الذي يفتح ورقة الكائن (الشارة نصها «عرض سعر ساري» لا زر).
     await press(screen.getByRole('button', { name: 'افتح التوصيلة' }));
     // ورقة الكائن تُفتح على ت1 (محتوى التوصيل الكامل يأتي في وحدة التوصيل SU3)
+    // — القرار 83 (فحص المكوّنات 25/12/2026): عنوان الورقة وجهة التوصيل
+    // بلا رقم داخلي.
     const sheet = document.querySelector('.mds-sheet');
     expect(sheet).toBeTruthy();
-    expect(sheet!.getAttribute('aria-label')).toContain('ت1');
+    expect(sheet!.getAttribute('aria-label')).toBe('إلى مرج الحمام');
   });
 });

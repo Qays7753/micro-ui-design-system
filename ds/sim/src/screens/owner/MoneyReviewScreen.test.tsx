@@ -73,7 +73,10 @@ function savedState(): SimState {
 
 describe('L12 — غياب يومين ولا شيء مفتوح: العدّ وحده', () => {
   it('لا طلبات ولا ديون ولا دفعات — «عدّ فلوسك» وحده مع جملة الختام', () => {
-    seed(absence(2));
+    // المفتاح مضاء (0.20.0) فخطوة الدفعات صارت حقيقية: «لا شيء مفتوح»
+    // يعني الآن بذرة بلا مواعيد مستحقة أيضاً — تُفرَّغ مواعيد الدفع
+    // فتبقى غياب يومين بلا طلبات ولا ديون ولا دفعات.
+    seed({ ...absence(2), paymentSchedules: [] });
     render(
       <SimProvider>
         <MoneyReviewScreen />
@@ -82,7 +85,7 @@ describe('L12 — غياب يومين ولا شيء مفتوح: العدّ وح�
     expect(screen.getByText('عدّ فلوسك')).toBeTruthy();
     expect(screen.queryByText('طلبات فات موعدها')).toBeNull();
     expect(screen.queryByText('ديون مفتوحة')).toBeNull();
-    // لا خطوة دفعات في هذه النسخة — مكانها محجوز (0.20.0).
+    // لا خطوة دفعات — لا مواعيد مستحقة في البذرة المفرّغة.
     expect(screen.queryByText('دفعات فات موعدها')).toBeNull();
     expect(screen.getByText('ما أنجزته محفوظ. تقدر تكمل الباقي لاحقاً.')).toBeTruthy();
     // العدّ غير مكتمل بعد: زر «ابدأ» ظاهر لا «تم».
@@ -90,8 +93,8 @@ describe('L12 — غياب يومين ولا شيء مفتوح: العدّ وح�
   });
 });
 
-describe('L13 — غياب 10 أيام وطلب ودفعة فات موعدهما (الجزء الدفعي ينتظر 0.20.0)', () => {
-  it('الخطوتان 1 و4 ظاهرتان، والديون مخفية (أقل من 14)، وبلا بطاقة عودة', () => {
+describe('L13 — غياب 10 أيام وطلب ودفعة فات موعدهما (الدفعي مضاء في 0.20.0)', () => {
+  it('الخطوات 1 و2 و4 ظاهرة (الدفعات بما هو مفتوح لا بعدد أيام الغياب)، والديون مخفية (أقل من 14)، وبلا بطاقة عودة', () => {
     seed({ ...absence(10), ...withOverdueOrder() });
     render(
       <SimProvider>
@@ -101,10 +104,11 @@ describe('L13 — غياب 10 أيام وطلب ودفعة فات موعدهما
     expect(screen.getByText('طلبات فات موعدها (1)')).toBeTruthy();
     expect(screen.getByText('عدّ فلوسك')).toBeTruthy();
     expect(screen.queryByText('ديون مفتوحة')).toBeNull();
-    // خطوة «دفعات فات موعدها» (دفعة إيجار المحل مفتوحة فات موعدها في
-    // بذرة المواعيد): منطقها عند الوكيل الثاني وتُربط في 0.20.0 —
-    // «ينتظر 0.20.0»: لا تُرسم في هذه النسخة حتى لا تعدّ ما لا يعمل.
-    expect(screen.queryByText('دفعات فات موعدها')).toBeNull();
+    // خطوة «دفعات فات موعدها» (مجموعتا البذرة: إيجار المحل المجمّعة
+    // والكهرباء الواحدة) ظاهرة الآن — المفتاح مضاء في 0.20.0
+    // (البند 5 من أمر 25/12/2026): تظهر بما هو مفتوح لا بعدد أيام
+    // الغياب (L13).
+    expect(screen.getByText('دفعات فات موعدها (2)')).toBeTruthy();
   });
 
   it('بلا بطاقة عودة على «مشروعي الآن» عند 10 أيام (14 يوماً فأكثر فقط)', async () => {
@@ -455,6 +459,11 @@ describe('ق2 — ثبات الجلسة: ما أُجيب يبقى والعدد �
     // الطلب: «ما زال قائماً» (بطاقة الطلب — بطاقات الديون تحمل الزر بالاسم نفسه).
     const orderCard = screen.getByText(/فستان سهرة/).closest('.mds-review-card')!;
     await press([...orderCard.querySelectorAll('button')].find((b) => b.textContent === 'ما زال قائماً')!);
+    // الدفعات (المفتاح مضاء في 0.20.0): مجموعتا البذرة بأجوبين بلا
+    // عملية («لم أدفعها» للمجمّعة و«لن أدفعه هذه المرة» للواحدة) فلا
+    // تتبدل الأرصدة قبل العدّ.
+    await press(screen.getByRole('button', { name: 'لم أدفعها' }));
+    await press(screen.getByRole('button', { name: 'لن أدفعه هذه المرة' }));
     // الديون السبعة: أولها «حُصِّل أو سُدِّد» (بورقة الصندوق) والباقي «ما زال قائماً».
     await press(screen.getAllByText('حُصِّل أو سُدِّد')[0]!);
     await press(screen.getByText('الحساب'));
@@ -473,19 +482,22 @@ describe('ق2 — ثبات الجلسة: ما أُجيب يبقى والعدد �
       );
     }
     expect(stillOpenBtn).toBeUndefined();
-    // الخطوتان «تمّ» والعدد ثابت في الاسمين: (1) و(7).
-    await waitFor(() => expect(screen.getAllByText('تمّ').length).toBe(2));
+    // الخطوات الثلاث «تمّ» والعدد ثابت في الأسماء: (1) و(2) و(7).
+    // «لن أدفعه هذه المرة» (PS-8) أسقطت مجموعة الكهرباء من الخطوة
+    // (لا أثر مالياً) فبقي في اسمها (1) بعد الإجابة.
+    await waitFor(() => expect(screen.getAllByText('تمّ').length).toBe(3));
     expect(screen.getByText('طلبات فات موعدها (1)')).toBeTruthy();
+    expect(screen.getByText('دفعات فات موعدها (1)')).toBeTruthy();
     expect(screen.getByText('ديون مفتوحة (7)')).toBeTruthy();
-    // ثماني بطاقات كلها منطوية بأجوبتها.
-    expect(document.querySelectorAll('.mds-review-card').length).toBe(8);
-    // الخروج والرجوع: كما هي (L15) — أجوبة الجلسة محفوظة والخطوتان «تمّ».
+    // تسع بطاقات منطوية بأجوبتها (مجموعة الكهرباء المُتخطاة سقطت).
+    expect(document.querySelectorAll('.mds-review-card').length).toBe(9);
+    // الخروج والرجوع: كما هي (L15) — أجوبة الجلسة محفوظة والخطوات «تمّ».
     await press(screen.getByRole('button', { name: /رجوع إلى/ }));
     await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('today'));
     await press(screen.getByText('ابدأ'));
     await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('moneyReview'));
-    expect(screen.getAllByText('تمّ').length).toBe(2);
-    expect(document.querySelectorAll('.mds-review-card').length).toBe(8);
+    expect(screen.getAllByText('تمّ').length).toBe(3);
+    expect(document.querySelectorAll('.mds-review-card').length).toBe(9);
   });
 
   it('بعد «إنهاء» العدّ تبدأ مراجعة جديدة نظيفة: الأجوبة تُمسح والخطوات تعود بلا أجوبة', async () => {
@@ -513,11 +525,13 @@ describe('ق2 — ثبات الجلسة: ما أُجيب يبقى والعدد �
     await waitFor(() => expect(screen.getByText('اكتملت المطابقة')).toBeTruthy());
     await press(screen.getByText('حسناً'));
     // مراجعة جديدة نظيفة (§3.4): الأجوبة مُسحت — الطلب عاد بلا جواب
-    // (ما زال فات موعده) والديون كذلك، والجلسة الجديدة تبدأ من الصفر.
+    // (ما زال فات موعده) والديون كذلك، والجلسة الجديدة تبدأ من الصفر
+    // (جواب الدفعات يمسح معها — ق2).
     await waitFor(() => {
       const s = savedState();
       expect(Object.keys(s.reviews.orders)).toHaveLength(0);
       expect(Object.keys(s.reviews.debts)).toHaveLength(0);
+      expect(Object.keys(s.reviews.payments)).toHaveLength(0);
     });
     expect(screen.getByText('طلبات فات موعدها (1)')).toBeTruthy();
     expect(screen.getByText('ديون مفتوحة (7)')).toBeTruthy();
