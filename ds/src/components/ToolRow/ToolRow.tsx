@@ -42,7 +42,11 @@ export function ToolRow({
       data-ds-check="tool-row"
       {...(rest as Record<string, unknown>)}
     >
-      {start}
+      {/* §1: the start tool rides its own span so it can shrink
+          (min-width 0) — the month label ellipsizes inside exactly as
+          the live row's own label does, and the row keeps one line
+          where it can. */}
+      <span className="mds-tool-row-start">{start}</span>
       {tools?.length ? (
         <span className="mds-tool-row-group mds-tool-row-group--tools">
           {tools.map((tool, index) => (

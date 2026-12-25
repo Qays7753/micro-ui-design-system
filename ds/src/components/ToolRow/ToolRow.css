@@ -43,3 +43,15 @@
 .mds-tool-row-group--end {
   margin-inline-start: auto;
 }
+
+/* The START tool (the month switcher / the location button) rides its own
+   span: it can shrink to fit (min-width 0) so the row keeps ONE line where
+   it can — the month label inside ellipsizes like the live row's own
+   label, and the group only wraps when the row truly cannot hold it. */
+.mds-tool-row-start {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  flex: 0 1 auto;
+  min-width: 0;
+}

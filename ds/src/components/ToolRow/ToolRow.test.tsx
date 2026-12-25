@@ -25,9 +25,12 @@ describe('ToolRow (MICRO-ORDERS-TOOLS-1.0 §1 + MICRO-MARKET-2.0 §1.3)', () => 
     const order = [
       ...row.querySelectorAll('.mds-tool-row > *'),
     ].map((el) => el.getAttribute('data-testid') ?? el.className);
-    expect(order[0]).toBe('month');
+    // the start tool rides its own shrinking span (§1: the label inside
+    // ellipsizes, the row keeps one line where it can)
+    expect(order[0]).toContain('mds-tool-row-start');
     expect(order[1]).toContain('mds-tool-row-group--tools');
     expect(order[2]).toContain('mds-tool-row-group--end');
+    expect((row.querySelector('.mds-tool-row-start') as HTMLElement).textContent).toContain('ديسمبر');
     // the tools and the end group hold their own children
     const toolsGroup = row.querySelector('.mds-tool-row-group--tools') as HTMLElement;
     expect(toolsGroup.querySelectorAll('.mds-tool-row-slot')).toHaveLength(2);
@@ -59,7 +62,7 @@ describe('ToolRow (MICRO-ORDERS-TOOLS-1.0 §1 + MICRO-MARKET-2.0 §1.3)', () => 
     );
     const row = container.querySelector('.mds-tool-row') as HTMLElement;
     expect(row.querySelector('.mds-tool-row-group')).toBeNull();
-    expect((row.firstChild as HTMLElement).textContent).toContain('كل الأردن');
+    expect((row.querySelector('.mds-tool-row-start') as HTMLElement).textContent).toContain('كل الأردن');
   });
 
   it('carries the gate marker and the standard pass-throughs', () => {
