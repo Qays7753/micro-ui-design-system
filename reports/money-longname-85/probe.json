@@ -12,7 +12,7 @@
    "movementTitleLines": 1,
    "amountBesideText": {
     "movement": true,
-    "transfer": true,
+    "transfer": false,
     "balance": true,
     "debt": false
    }
@@ -64,7 +64,7 @@
    "movementTitleLines": 1,
    "amountBesideText": {
     "movement": true,
-    "transfer": true,
+    "transfer": false,
     "balance": true,
     "debt": false
    }
