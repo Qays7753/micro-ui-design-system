@@ -348,17 +348,17 @@ export function useAskVoiceSession(opts: AskVoiceSessionOpts) {
    *  عند الرجوع»). */
   useEffect(() => () => clearTimers(), [clearTimers]);
 
-  /** خاصية AskPanel.voiceNotice — سطر فوق مربع الكتابة بحالته: التلميح
-   *  مرة (§5)، «اضغط الميكروفون للتسجيل.» في عدم البدء (حالة 9)، وسطر
-   *  عدم الدعم (حالة 11) — التلميح أولى لأنه لحظة عابرة تختفي بلمسة. */
-  const voiceNotice: 'hint' | 'press' | 'unsupported' | undefined =
+  /** خاصية AskPanel.voiceNotice — سطر فوق مربع الكتابة: التلميح مرة
+   *  (§5)، أو «اضغط الميكروفون للتسجيل.» في عدم البدء (حالة 9). سطرا
+   *  الرفض وعدم الدعم يرسمهما VoiceInput داخل الصندوق نفسه (نفس موضع
+   *  سطر voice.permission القائم) فلا يدبلان هنا — والتلميح أولى لأنه
+   *  لحظة عابرة تختفي بلمسة. */
+  const voiceNotice: 'hint' | 'press' | undefined =
     hintVisible
       ? 'hint'
-      : scenario === 'unsupported'
-        ? 'unsupported'
-        : scenario === 'nostart' && entry === null && !recording
-          ? 'press'
-          : undefined;
+      : scenario === 'nostart' && entry === null && !recording
+        ? 'press'
+        : undefined;
 
   return {
     /** توصيلها كما هي إلى AskPanel. */

@@ -353,7 +353,7 @@ export function VoiceInput({
       ) : (
         <div className="mds-voice-row">
           {supported ? (
-            <IconButton label={t('voice.start')} onPress={start} disabled={disabled || state === 'loading'}>
+            <IconButton label={t('voice.start')} onPress={start} disabled={disabled || permissionDenied || state === 'loading'}>
               <MicIcon size={24} />
             </IconButton>
           ) : null}
@@ -379,6 +379,9 @@ export function VoiceInput({
       {!heard ? <span className="mds-voice-note mds-type-caption">{t('voice.heardNothing')}</span> : null}
       {endedNote ? <span className="mds-voice-note mds-type-caption">{endedNote}</span> : null}
       {permissionDenied ? <span className="mds-voice-note mds-type-caption">{t('voice.permission')}</span> : null}
+      {/* VOICE §4 حالة 11: المتصفح لا يدعم — لا زر أصلاً (supported=false)
+          وهذا السطر يقول لماذا المحادثة للكتابة. */}
+      {!supported ? <span className="mds-voice-note mds-type-caption">{t('voice.unsupported')}</span> : null}
       <span className="mds-visually-hidden" aria-live="polite">{announcement}</span>
     </div>
   );

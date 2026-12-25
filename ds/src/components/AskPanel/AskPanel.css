@@ -315,6 +315,18 @@
   }
 }
 
+/* Decision 86 §4-9/§5 — ONE semantic line above the box: the
+   once-in-a-lifetime hint (the host owns the shown-once flag; the
+   library paints while true) or case 9's «اضغط الميكروفون…» standing
+   line. A quiet caption row in text-secondary — the same seat as the
+   suggestions row (the box's own line, above the capsule) with the
+   same space.12 breathing room below it. */
+.mds-ask-panel-voice-notice {
+  margin: 0;
+  padding-block-end: var(--mds-space-12);
+  color: var(--mds-color-text-secondary);
+}
+
 /* القرار 75(ز1) — the empty state's suggestions, ABOVE the box inside
    the floating zone: the same chip anatomy the answers use (the sm
    secondary button, brand-signal-tint fill, NO border), wrapping in a

@@ -64,6 +64,7 @@ import type { FundId } from '../data/types';
 import type { MovementInput, SimAction } from '../state/types';
 import { askRoleOf, availableQuestions } from './ask';
 import type { AskResult } from './types';
+import { useAskVoiceSession, VOICE_ASK_TEXTS } from './voice';
 import { dateDisplay, time12 } from '../format';
 import { useToastExit } from '../motion/toastMotion';
 import {
@@ -743,6 +744,9 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
   const send = (text: string) => {
     const q = text.trim();
     if (!q || thinking || journey.thinking) return;
+    // §5 (القرار 86): أول رسالة صوتية من mic تُرسل تعرض التلميح — الإرسال
+    // نفسه هو الشرط (لا ✓: النص يُرسل قبل الظهور).
+    voice.markVoiceMessageSent();
     // الرحلة أولاً: بطاقة تنتظر → تعديل بالكتابة؛ سؤال ينتظر → جوابه.
     if (journey.step === 'card') {
       journeyWrittenEdit(q);
@@ -807,6 +811,34 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
     setHistoryOpen(false);
     journeyAbort();
   };
+
+  /* ══ القرار 86: محاكاة الصوت (MICRO-ASK-VOICE-1.0) ════════════════════
+   *
+   * الآلة في voice.ts تملك الجلسة كلها: دخول الضغطة الطويلة (سلاحها
+   * من المواضع السبعة عبر askVoiceLongPress) وضغطة mic، والتقارير من
+   * صندوق المكتبة، والكلمة تصل كلمة كلمة، وطلب الإذن الأول (حالة 8)،
+   * والتلميح مرة واحدة في العمر (حاله في المخزن — المضيف يحفظ).
+   * الشاشة توصلها فقط: خواص الصوت إلى AskPanel، والسطر المعلم إلى
+   * إرسالها، وطلب الهاتف فوق المحادثة. */
+  const voice = useAskVoiceSession({
+    scenario: state.toggles.voice,
+    script: state.toggles.voiceScript,
+    asked: state.askVoice.asked,
+    hintDone: state.askVoice.hintDone,
+    shortcut: state.askVoice.shortcut,
+    offline: state.toggles.offline,
+    onAskMark: () => dispatch({ type: 'ask/voiceAsked' }),
+    onHintShown: () => dispatch({ type: 'ask/voiceHintShown' }),
+    onShortcutUsed: () => dispatch({ type: 'ask/voiceShortcut' }),
+    onDeny: () => dispatch({ type: 'toggles/set', patch: { voice: 'deny' } }),
+    /* «ألغِ» بعد الضغطة الطويلة يرجع للشاشة السابقة كما تركها (§3):
+     * إغلاق الورقة نفسه — الشاشة تحتها لم تُفك فموضع تمريرها ونموذجها
+     * غير المحفوظ كما كانا (حالة 18). */
+    close: onDismiss,
+    keepHeardOnInterrupt: setQuestion,
+    fieldValue: () => question,
+    amountMode: journey.step === 'amount' && !amountKeyboard,
+  });
 
   /* §3.3: النص الإرشادي بحسب الموقف — قرار 9: الأفعال تعمل فعلاً فالنص
    *  العادي «اسأل أو اطلب…»، وسؤال مايكرو ينتظر «أو اكتب جوابك…» (ومنه
@@ -988,6 +1020,9 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
         onHistory={() => setHistoryOpen(true)}
         /* §3.3: النص الإرشادي بحسب الموقف (أعلاه). */
         placeholder={placeholder}
+        /* القرار 86: خواص الصوت كاملة من الآلة — recording/capture/
+           transcript/التقارير/supported/permissionDenied/voiceNotice. */
+        {...voice.panel}
         /* §4.2: وضع المبلغ — سؤال المبلغ يفتح وضع المبلغ في مربع الكتابة
            (زر keyboard وهو فارغ يرجع للكتابة عبر onModeChange). */
         inputMode={journey.step === 'amount' && !amountKeyboard ? 'amount' : 'text'}
@@ -1124,6 +1159,27 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
             />
           ))}
         </Sheet>
+      ) : null}
+      {/* القرار 86 §4 حالة 8 — طلب الهاتف المحاكى فوق المحادثة المفتوحة
+          («المحادثة تفتح، ثم يظهر طلب الهاتف. إن سمح يبدأ التسجيل»):
+          أول ضغطة طويلة فقط (الجهاز يتذكر بعدها)، والسماح يسلّم للآلة
+          فتبدأ «لحظة…» ثم الموجة، والرفض يترك المحادثة للكتابة بسطر
+          voice.permission (اللوحة تعكس قرار الهاتف). */}
+      {voice.askDialog.open ? (
+        <div className="sim-voice-ask" data-sim-voice-ask="" role="dialog" aria-modal="true" aria-label={VOICE_ASK_TEXTS.dialogLabel}>
+          <div className="sim-voice-ask-card">
+            <p className="sim-voice-ask-title">{VOICE_ASK_TEXTS.dialogLabel}</p>
+            <p className="sim-voice-ask-caption">{VOICE_ASK_TEXTS.dialogCaption}</p>
+            <div className="sim-voice-ask-actions">
+              <button type="button" className="sim-voice-ask-deny" onClick={voice.askDialog.onDeny}>
+                {VOICE_ASK_TEXTS.deny}
+              </button>
+              <button type="button" className="sim-voice-ask-allow" onClick={voice.askDialog.onAllow}>
+                {VOICE_ASK_TEXTS.allow}
+              </button>
+            </div>
+          </div>
+        </div>
       ) : null}
     </>
   );

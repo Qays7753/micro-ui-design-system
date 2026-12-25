@@ -2900,3 +2900,69 @@ button.sim-later--tap {
 #finance-funds .mds-tile-grid > .sim-money-tile-span-row {
   grid-column: 1 / -1;
 }
+
+/* ── القرار 86 (MICRO-ASK-VOICE-1.0 §4 حالة 8): طلب الهاتف المحاكى —
+   أول ضغطة طويلة على الشعار تفتح المحادثة ثم يظهر فوقها «طلب الإذن»:
+   ستارة شفافة فوق كل شيء (z فوق الورقة نفسها — الرمز القائم
+   --mds-layer-topmost) وبطاقة سطح وسطها، عنوان label-strong وسطر مساعدة
+   ثانوي وزرّان: «رفض» عاري و«السماح» بملء التراكوتا (قرار 17: الملء
+   للفعل الأساسي وحده). النصوص من VOICE_ASK_TEXTS في voice.ts (ملك
+   المحاكاة — المكتبة لا تعرف الإذن). */
+.sim-voice-ask {
+  position: fixed;
+  inset: 0;
+  z-index: var(--mds-layer-topmost);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--mds-space-24);
+  background: color-mix(in srgb, var(--mds-color-canvas) 55%, transparent);
+}
+
+.sim-voice-ask-card {
+  inline-size: 100%;
+  max-inline-size: 320px;
+  background: var(--mds-color-surface);
+  border-radius: var(--mds-radius-xl);
+  padding: var(--mds-space-24);
+  box-shadow: var(--mds-elevation-float);
+}
+
+.sim-voice-ask-title {
+  margin: 0;
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  color: var(--mds-color-text-primary);
+}
+
+.sim-voice-ask-caption {
+  margin: var(--mds-space-8) 0 var(--mds-space-20);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-voice-ask-actions {
+  display: flex;
+  gap: var(--mds-space-12);
+}
+
+.sim-voice-ask-deny,
+.sim-voice-ask-allow {
+  flex: 1;
+  min-block-size: 48px;
+  border: 0;
+  border-radius: var(--mds-radius-full);
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+}
+
+.sim-voice-ask-deny {
+  background: var(--mds-color-surface-well);
+  color: var(--mds-color-text-primary);
+}
+
+.sim-voice-ask-allow {
+  background: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+}
