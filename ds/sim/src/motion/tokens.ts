@@ -246,7 +246,10 @@ export const MOTION = {
     "ms": 480,
     "from-deg": 14
   },
-  "start-art-welcome-cycle": 10000
+  "start-art-welcome-cycle": 10000,
+  "notification-returned": 1070,
+  "page-search-guest-return": 100,
+  "page-search-return": 140
 } as const;
 
 /** §8.3 — رموز أخرى تضيفها طبقة الحركة (مقاسة من عائلاتها في tokens.json). */
