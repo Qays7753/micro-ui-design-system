@@ -1212,6 +1212,18 @@ export declare const arBase: {
         readonly kind: "error";
         readonly text: "الميكروفون غير مسموح لمايكرو. فعّله من إعدادات المتصفح.";
     };
+    readonly 'voice.unsupported': {
+        readonly kind: "error";
+        readonly text: "التسجيل غير متاح في هذا المتصفح. اكتب طلبك.";
+    };
+    readonly 'voice.pressToRecord': {
+        readonly kind: "help";
+        readonly text: "اضغط الميكروفون للتسجيل.";
+    };
+    readonly 'ask.voiceHint': {
+        readonly kind: "sentence";
+        readonly text: "المرة القادمة: اضغط مطولاً على شعار مايكرو لتسجّل مباشرة.";
+    };
     readonly 'voice.started': {
         readonly kind: "screen-reader";
         readonly text: "بدأ التسجيل";
@@ -8249,6 +8261,18 @@ export declare const ar: {
     'voice.permission': {
         readonly kind: "error";
         readonly text: "الميكروفون غير مسموح لمايكرو. فعّله من إعدادات المتصفح.";
+    };
+    'voice.unsupported': {
+        readonly kind: "error";
+        readonly text: "التسجيل غير متاح في هذا المتصفح. اكتب طلبك.";
+    };
+    'voice.pressToRecord': {
+        readonly kind: "help";
+        readonly text: "اضغط الميكروفون للتسجيل.";
+    };
+    'ask.voiceHint': {
+        readonly kind: "sentence";
+        readonly text: "المرة القادمة: اضغط مطولاً على شعار مايكرو لتسجّل مباشرة.";
     };
     'voice.started': {
         readonly kind: "screen-reader";
