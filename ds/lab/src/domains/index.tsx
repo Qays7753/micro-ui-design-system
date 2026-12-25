@@ -34,6 +34,8 @@ import { mb5Sections } from './mb5';
 /* B1 (ROLLOUT-1 §2.3): the action-row page — P6.1's two Button sm in a
  *  host-composed wrapping row (the pattern replacing QuickActions pair). */
 import { actionRowSections } from './action-row';
+/* دفعة 0.21.0 (القرارات 87–90): صف الأدوات — الطلبات والسوق. */
+import { toolRowSections } from './tool-row';
 
 export const domainSections: DomainSection[] = [
   ...financeSections,
@@ -47,6 +49,7 @@ export const domainSections: DomainSection[] = [
   ...manageSections,
   ...mb5Sections,
   ...actionRowSections,
+  ...toolRowSections,
   // B1 finance — filled by finance.tsx
   // B2 orders & appointments — filled by orders.tsx
   // B3 delivery — filled by delivery.tsx

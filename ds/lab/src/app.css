@@ -1682,3 +1682,85 @@ button.lab-pending:disabled {
   font-size: var(--mds-type-caption-size);
   line-height: var(--mds-type-caption-line);
 }
+
+/* ── ToolRow (micro-r3-2/1-orders §1 + micro-r3-2/3-market §1.3, دفعة
+   0.21.0): ميدان الصف — إطار الهاتف كميدان الشريط، والصف على أرضه
+   بلا تثبيت (التثبيت من شأن الشاشات). */
+.lab-tool-row-stage {
+  position: relative;
+  width: 100%;
+  /* جسم الهاتف: على 360 يظهر الصف سطراً واحداً كما في الصورة O01 (الفراغ
+     بين المنتجات والتبديل)، وعلى 320 تنزل مجموعة النهاية سطراً ثانياً
+     («الأزرار تنزل إلى سطر ثانٍ»). الحشوة هامش الشاشة نفسه. */
+  max-width: 360px;
+  margin-inline: auto;
+  border-radius: 24px;
+  border: 1px solid var(--mds-color-surface-edge);
+  background-color: var(--mds-color-canvas);
+  padding-inline: var(--mds-space-16);
+  box-sizing: border-box;
+}
+
+/* شهر الصف في عينة المختبر: التسمية بين السهمين مرنة كما في الصف
+   الحي — تتقلص وتُقصّ بـ«…» حين يضيق الصف (نمط تسمية PeriodSwitcher). */
+.mds-tool-row-month {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+/* زر المكان في صف السوق (§1.3): خريطة واسم وسهم، بلمس 48 وظاهر 40 —
+   بلاطة ثانوية كبلاطة الجرس في الشريط. */
+.mds-tool-row-location {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  box-sizing: border-box;
+  min-width: var(--mds-size-bar-button);
+  min-height: var(--mds-size-touch-min);
+  padding-inline: var(--mds-space-12);
+  border: none;
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-surface);
+  color: var(--mds-color-text-primary);
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: var(--mds-type-label-weight);
+  cursor: pointer;
+}
+
+/* الضغط يغيّر الخلفية (23.2) — والمعطّل يخفت بلون المعطّل */
+.mds-tool-row-location:active,
+.mds-tool-row-location[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-tool-row-location:disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: var(--mds-color-disabled-bg);
+  cursor: default;
+}
+
+/* عدد إعلاناتي فوق البلاطة (§1.3 «وعليها العدد») — دائرة الجرس نفسها
+   من رموز الإشعارات: 18 بلون brand-anchor. */
+.mds-tool-row-ads-count {
+  position: absolute;
+  top: calc(var(--mds-space-4) - 2px);
+  inset-inline-end: calc(var(--mds-space-4) - 2px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--mds-size-notification-count);
+  block-size: var(--mds-size-notification-count);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+  font-family: var(--mds-type-tab-badge-font);
+  font-size: var(--mds-type-tab-badge-size);
+  line-height: var(--mds-type-tab-badge-line);
+  font-weight: var(--mds-type-tab-badge-weight);
+}

@@ -3440,6 +3440,62 @@ export declare const arBase: {
         readonly kind: "title";
         readonly text: "طلبات {day}";
     };
+    readonly 'toolRow.group': {
+        readonly kind: "title";
+        readonly text: "أدوات الطلبات";
+    };
+    readonly 'toolRow.marketGroup': {
+        readonly kind: "title";
+        readonly text: "أدوات السوق";
+    };
+    readonly 'toolRow.calendarMode': {
+        readonly kind: "badge";
+        readonly text: "وضع التقويم";
+    };
+    readonly 'toolRow.listMode': {
+        readonly kind: "badge";
+        readonly text: "وضع القائمة";
+    };
+    readonly 'toolRow.marketRow': {
+        readonly kind: "badge";
+        readonly text: "صف السوق";
+    };
+    readonly 'toolRow.location': {
+        readonly kind: "button";
+        readonly text: "كل الأردن";
+    };
+    readonly 'toolRow.saved': {
+        readonly kind: "button";
+        readonly text: "المحفوظة";
+    };
+    readonly 'toolRow.myAds': {
+        readonly kind: "button";
+        readonly text: "إعلاناتي";
+    };
+    readonly 'toolRow.products': {
+        readonly kind: "button";
+        readonly text: "المنتجات";
+    };
+    readonly 'toolRow.addOrder': {
+        readonly kind: "button";
+        readonly text: "أضف طلباً";
+    };
+    readonly 'filter.carTypes': {
+        readonly kind: "sentence";
+        readonly text: "أنواع السيارات السبع — القائمة 288 والاسم القصير في الخلية";
+    };
+    readonly 'filter.marketCells': {
+        readonly kind: "sentence";
+        readonly text: "فلاتر السوق — القائمة 216";
+    };
+    readonly 'filter.branch': {
+        readonly kind: "caption";
+        readonly text: "الفرع";
+    };
+    readonly 'filter.clearBranch': {
+        readonly kind: "option";
+        readonly text: "أي فرع";
+    };
     readonly 'lab.h.objectRow': {
         readonly kind: "title";
         readonly text: "صف في قائمة";
@@ -10221,6 +10277,62 @@ export declare const ar: {
     'orders.ordersOfDay': {
         readonly kind: "title";
         readonly text: "طلبات {day}";
+    };
+    'toolRow.group': {
+        readonly kind: "title";
+        readonly text: "أدوات الطلبات";
+    };
+    'toolRow.marketGroup': {
+        readonly kind: "title";
+        readonly text: "أدوات السوق";
+    };
+    'toolRow.calendarMode': {
+        readonly kind: "badge";
+        readonly text: "وضع التقويم";
+    };
+    'toolRow.listMode': {
+        readonly kind: "badge";
+        readonly text: "وضع القائمة";
+    };
+    'toolRow.marketRow': {
+        readonly kind: "badge";
+        readonly text: "صف السوق";
+    };
+    'toolRow.location': {
+        readonly kind: "button";
+        readonly text: "كل الأردن";
+    };
+    'toolRow.saved': {
+        readonly kind: "button";
+        readonly text: "المحفوظة";
+    };
+    'toolRow.myAds': {
+        readonly kind: "button";
+        readonly text: "إعلاناتي";
+    };
+    'toolRow.products': {
+        readonly kind: "button";
+        readonly text: "المنتجات";
+    };
+    'toolRow.addOrder': {
+        readonly kind: "button";
+        readonly text: "أضف طلباً";
+    };
+    'filter.carTypes': {
+        readonly kind: "sentence";
+        readonly text: "أنواع السيارات السبع — القائمة 288 والاسم القصير في الخلية";
+    };
+    'filter.marketCells': {
+        readonly kind: "sentence";
+        readonly text: "فلاتر السوق — القائمة 216";
+    };
+    'filter.branch': {
+        readonly kind: "caption";
+        readonly text: "الفرع";
+    };
+    'filter.clearBranch': {
+        readonly kind: "option";
+        readonly text: "أي فرع";
     };
     'lab.h.objectRow': {
         readonly kind: "title";

@@ -503,6 +503,52 @@
   visibility: hidden;
 }
 
+/* The fixed-width menus (§2.2 + MICRO-CARS-1.0, decision 90): standard
+   216 (the market's filter menus) and wide 288 (the car types, on every
+   size). The width IS the token's own value — the max-width rule above
+   still guards the very edge (288 = 320 − 2×16 exactly). The options
+   render stacked (--stacked below): the name's full line over the
+   explanation. */
+.mds-filter-menu--width-standard {
+  width: var(--mds-size-menu-width);
+}
+
+.mds-filter-menu--width-wide {
+  width: var(--mds-size-menu-width-wide);
+}
+
+/* The stacked option (§2.2 «كل خيار حتى سطرين: الاسم، وتحته الشرح»):
+   the name's own line NEVER truncates — it wraps (MICRO-CARS-1.0: «في
+   القائمة سطر كامل») — and the explanation wraps under it, also never
+   truncated. The row's min-height (56) stays a FLOOR: the two-line
+   anatomy grows past it at 200%. */
+.mds-filter-menu-option--stacked {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+
+.mds-filter-menu-option--stacked .mds-filter-menu-option-line {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-chip-gap);
+}
+
+.mds-filter-menu-option--stacked .mds-filter-menu-option-value {
+  flex: 1 1 0;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  align-self: center;
+}
+
+.mds-filter-menu-option--stacked .mds-filter-menu-option-caption {
+  flex: 0 1 auto;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+
 @keyframes mds-filter-menu-in {
   from {
     opacity: 0;
