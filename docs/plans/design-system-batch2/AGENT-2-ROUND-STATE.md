@@ -1,22 +1,20 @@
-# حالة الوكيل الثاني — الجولة السابقة (موثقة)
+# حالة الوكيل الثاني — جولة البند 213 (26/12/2026)
 
-# الوكيل الثاني — جولة «ما يمنع نشر 0.20.0» (فرع الإنقاذ rescue/agent-2-20261226-0900)
+## المرفوع على main (آخر ls-remote: 83c0270bfa33)
+- **ب1 مكتمل**: أداة `ds/sim/tools/sheet_swap_check.py` — 30/30 سليم على chromium و**webkit** (uv run من جذر المستودع).
+- المسارات الخمسة: بيع←إضافة منتج←تعديل البند (X/سحب/خارج تعيد ورقة البيع حية والمكتوب باقٍ)، ورقة الطلب←«من يوصّل الطلب؟»، مواعيد الدفع («دفعت»←مصروف فوق التفاصيل، و«عدّل الموعد»)، والأرشفة (تأكيد فوق المحرر: رجوع/سحب/خارج وإعادة فتح المحرر والاسم قائم).
+- دروس الأداة: usePress يستمع لأحداث المؤشر لا click JS → كل التفاعلات لمس حقيقي بإحداثيات (touchscreen.tap / mouse للسحب)؛ سكرول داخلي لجسم الورقة يحتاج find→انتظار→find (tap_el بمحاولتين)؛ الشرط النصي «يوصّل» بالشدة لا «يوصل».
+- فرع الحفظ: rescue/agent-2-save-20261226-0930 (آخر حفظ 9f061a5b489 يشمل الكل).
 
-## الجزء 1: مكتمل ومرفوع على main
-- **ج1 كاملة على f49da8fc5** وسطر «جاهز للفحص — الثاني — f49da8fc5» في SIM-PENDING-WHATSNEW.md (على 6ada35830).
-- العمل: ObjectRow.css (العنوان ذو الزر الجانبي يلتف كاملًا بلا قص عند المسافات، text-wrap:pretty حسم انفصال «د» على webkit المقيس 271→295، nowrap لصف السهم مع أساس 0 فسبق الانكماشُ الالتفافَ، صفوف قيّم: الصورة بجانب أول سطر دائمًا والشارة وحدها تحت عند الضيق) + DeliveryScreen.tsx (density=list على سطح «بانتظار قرارك» — بإذن المالك) + أداة فحص دائمة ds/sim/tools/objectrow_decision_rows_check.py (26 فحصًا: فشل 14 قبل الإصلاح مثبتة بالتشغيل، و26/26 بعده على chromium وwebkit) + اختبارات وحدة محدثة 42/42 + مسح الأدوار الخمسة: 42 شاشة/136 صفًا/صفر تقاطع وصفر قص بلا «…»؛ أصغر نسبة ظاهرة 0.49 على 320 («صيانة مكينة التطريز» — صف قيمة ب«…»، سلوك مقصود 23.4-3).
-- touch_audit: 264/264 سليم. ds-states شريحة ObjectRow: 5/5. بوابة م26: صفر.
+## قيود بيانات مسجلة (ليست عيوبًا في Sheet)
+- بذرة المحاكاة لا توصل إلى ورقة lapsed «اختر ما دفعت» (lapsedWindow يحتاج فائتين معًا لكل جدول؛ الكهرباء فائتها 15/11 وحده في «فات موعدها»، والإيجار فائتاه 01/10 و01/11 لكن lastDueOn=01/12 يظهر في «لاحقًا»). فُحص بدلها نمط «دفعت» (نموذج المصروف فوق التفاصيل).
+- X على «عدّل الموعد» (AddScheduleSheet) وعلى «من يوصّل الطلب؟» (DriverPickSheet) يغلق الكل — سلوك مقصود (onDismiss=onDone) لا علة Sheet؛ فُحص بلا تجمد + إعادة الفتح تعمل.
 
-## فشل قائم على main سُجل لأصحابه (مثبت بالتشغيل على main النظيف)
-- ds: ar.test (للثالث). sim: motion/tokens.test فاشلان (0018ada81).
-- lint: AskLimit (الخامس)، DashboardScreen وask tests وorders-calendar.test (الأول والرابع).
-- ds-layout m24: عناصر g/path في رسوم SVG (الأول).
+## لم يبدأ (للجولة القادمة)
+- **ب2**: نسخ StartArt وPhotoCrop من micro-r5/1-components (README قسم 1 + رموز ق5 + lab/start.tsx وStartFlow.tsx) + البند 208 (إعفاء m18/m24 داخل StartArt وحده + اختبار يعمل خارجه).
+- **ب3**: شاشات الدخول J03/J04/J07/J08/J09/J12/J13 خلف START_FLOW_READY=false + 2-start-short 360×640 + القائمة/الإعدادات/رسالة الصباح K09 خلف PANEL_NEXT_READY=false (Switch من الأول أو Toggle) + المساعدة/الصورة/التنزيل (رقم «تواصل معنا» من data/contact.ts) + اختبارات لا مدخل لكل مفتاح. الشعار من المكوّن الحالي بلا حركة (الخامس يبدله لاحقًا).
 
-## الجزء 2: لم يكتمل (الميزانية نفدت أثناء قراءة المصدر)
-- المراجع في docs/design-system/micro-r5/1-components. README قُرئ كاملًا: النسخ (ق1: StartArt وPhotoCrop يستبدلان الموجودَين + رموز ق5 + إضافة إلى index.ts)، الخصائص (StartArt: scene/space/label/paused؛ PhotoCrop كامل)، الرموز الجديدة ومنها لـStartArt وPhotoCrop: 30 لون art + photo-crop-scrim + number-17-size + start-art-project-h + photo-crop-icon-small + 13 رمز حركة + ease الثلاثة.
-- المصدر الجاهز للنسخ: docs/design-system/micro-r5/1-components/src/components/{StartArt,PhotoCrop}/ — StartArt فيها مجلد art/ بملفات SVG خام تُستورد ?raw (المعرّف مدعوم). الموجودان في ds/src/components/{StartArt,PhotoCrop}: يُحذف ما لا مقابل له (states.ts وREADME القديمان) وتُعدّل خصائص المستعملين: ds/lab/src/domains/start.tsx وds/sim/src/screens/**/StartFlow*.
-- البند 208 لم يبدأ: إعفاء m18/m24 داخل رسم StartArt وحده (في ds-layout: استثناء ما داخل StartArt) + اختبار يثبت عمل القاعدتين خارجه.
-
-## الجزء 3: لم يبدأ
-- J03/J04/J07/J08/J09 خلف START_FLOW_READY=false (design-kit/2-start/screens/ فيه J01-J16.html كاملة).
-- القائمة/الإعدادات (design-kit/3-panel) والمساعدة/الصورة/التنزيل (design-kit/10-help-photo-install) خلف PANEL_NEXT_READY=false؛ Switch من الأول (فإن لم يصل فToggle)؛ «تواصل معنا» من data/contact.ts؛ الكلمات من micro-r3-1/1-words؛ ملفات جديدة خارج Sheets.tsx + اختبار يثبت لا مدخل والمفتاح false.
+## لجولة قادمة: نقطة البداية
+1. git fetch + دمج (الرمز في أمر الحفظ وحده).
+2. قراءة micro-r5/DECISIONS.md (النسخ أولًا بلا إعادة رسم) وREADME قسم 1 و2-start/3-panel/10-help-photo-install.
+3. الكلمات من micro-r3-1/1-words. الملفات الجديدة خارج Sheets.tsx.
