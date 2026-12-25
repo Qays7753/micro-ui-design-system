@@ -292,7 +292,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(againstRows.length).toBe(4); // د3 الخطيب، د6 أم جهاد، د7 سامر، د8 أبو محمد
     // أ.3: الدفع الجزئي وحده يحمل نصه — د1 «دُفع 150.000 من 337.500 د»
     //  (79ز: الشكل الواحد بثلاث خانات دائماً)، والصفر (د2) بلا سطر دفع.
-    expect(forYouRows[0]!.textContent).toContain('دُفع 150.000 من 337.500 د');
+    expect(forYouRows[0]!.textContent).toContain('دُفع 150.000 من 337.500 د');
     expect(forYouRows[1]!.textContent).not.toContain('دُفع');
     expect(forYouRows[1]!.textContent).toContain('متأخر');
     // 75أ: الفاصل الرفيع بين صفوف القائمة من المكتبة (density=list).
