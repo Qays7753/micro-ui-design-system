@@ -11228,7 +11228,6 @@ function zh({
 }) {
   const [f, g] = j(!1), v = [
     "mds-fund-picker",
-    o === "error" ? "mds-fund-picker--error" : "",
     s ? "mds-fund-picker--disabled" : "",
     d
   ].filter(Boolean).join(" ");
@@ -11292,17 +11291,25 @@ function Mc({
   const { hidden: s } = Ie();
   return /* @__PURE__ */ c("div", { className: "mds-fund-chips-form", children: [
     /* @__PURE__ */ t("span", { className: "mds-fund-chips-label mds-type-label", children: e }),
-    /* @__PURE__ */ t("div", { className: "mds-fund-chips", role: "radiogroup", "aria-label": e, children: n.map((o) => /* @__PURE__ */ t(
-      Hc,
+    /* @__PURE__ */ t(
+      "div",
       {
-        fund: o,
-        selected: o.value === a,
-        hidden: s,
-        disabled: r,
-        onChange: () => i?.(o.value)
-      },
-      o.value
-    )) })
+        className: n.length === 2 ? "mds-fund-chips mds-fund-chips--pair" : "mds-fund-chips",
+        role: "radiogroup",
+        "aria-label": e,
+        children: n.map((o) => /* @__PURE__ */ t(
+          Hc,
+          {
+            fund: o,
+            selected: o.value === a,
+            hidden: s,
+            disabled: r,
+            onChange: () => i?.(o.value)
+          },
+          o.value
+        ))
+      }
+    )
   ] });
 }
 function Hc({
@@ -11335,9 +11342,11 @@ function Hc({
       "data-ds-exempt": "",
       ...o,
       children: [
-        /* @__PURE__ */ t("span", { className: "mds-fund-chip-icon", "aria-hidden": "true", children: e.leading }),
-        /* @__PURE__ */ t("span", { className: "mds-filter-chip-label mds-fund-chip-name", children: e.label }),
-        e.balance !== void 0 ? /* @__PURE__ */ t("span", { className: "mds-fund-chip-balance", children: /* @__PURE__ */ t(ye, { value: e.balance }) }) : null
+        e.leading !== void 0 ? /* @__PURE__ */ t("span", { className: "mds-fund-chip-icon", "aria-hidden": "true", children: e.leading }) : null,
+        /* @__PURE__ */ c("span", { className: "mds-fund-chip-stack", children: [
+          /* @__PURE__ */ t("span", { className: "mds-filter-chip-label mds-fund-chip-name", children: e.label }),
+          e.balance !== void 0 ? /* @__PURE__ */ t("span", { className: "mds-fund-chip-balance", children: /* @__PURE__ */ t(ye, { value: e.balance }) }) : null
+        ] })
       ]
     }
   );
@@ -17200,9 +17209,9 @@ function h2({
         ),
         /* @__PURE__ */ c("span", { className: "mds-object-row-text", children: [
           /* @__PURE__ */ t("span", { className: "mds-object-row-title mds-type-body-strong", children: /* @__PURE__ */ c("span", { className: "mds-transfer-row-route", children: [
-            e,
+            /* @__PURE__ */ t("span", { className: "mds-transfer-row-from", children: e }),
             /* @__PURE__ */ t("span", { className: "mds-transfer-row-arrow", "aria-hidden": "true", children: l("transfer.arrow") }),
-            n
+            /* @__PURE__ */ t("span", { className: "mds-transfer-row-to", children: n })
           ] }) }),
           a ? /* @__PURE__ */ t("span", { className: "mds-object-row-caption mds-type-caption", children: a }) : null
         ] }),
@@ -20296,28 +20305,27 @@ function h8({
 }
 const p8 = ["live", "gone"];
 function f8({
-  tone: e = "neutral",
-  label: n,
-  className: a,
-  id: r,
-  style: i,
-  ref: s,
-  ...o
+  label: e,
+  className: n,
+  id: a,
+  style: r,
+  ref: i,
+  ...s
 }) {
   return /* @__PURE__ */ c(
     "div",
     {
-      ref: s,
-      id: r,
-      style: i,
-      className: ["mds-ask-limit", a].filter(Boolean).join(" "),
+      ref: i,
+      id: a,
+      style: r,
+      className: ["mds-ask-limit", n].filter(Boolean).join(" "),
       role: "status",
-      "aria-label": `${l("ask.microPrefix")} ${n}`,
+      "aria-label": `${l("ask.microPrefix")} ${e}`,
       "data-ds-check": "ask-limit",
-      ...o,
+      ...s,
       children: [
         /* @__PURE__ */ t("span", { className: "mds-ask-limit-icon", "aria-hidden": "true", children: /* @__PURE__ */ t(pr, { size: 20 }) }),
-        /* @__PURE__ */ t("span", { className: "mds-ask-limit-text mds-type-body", children: n })
+        /* @__PURE__ */ t("span", { className: "mds-ask-limit-text mds-type-body", children: e })
       ]
     }
   );
