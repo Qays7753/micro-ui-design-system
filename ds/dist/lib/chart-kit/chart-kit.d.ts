@@ -16,8 +16,8 @@ export interface ChartReaderWords {
     /** مكان الرقم الناقص. الافتراضي «غير معروف». */
     missingLabel?: string;
 }
-export declare const HIDDEN_LABEL: "المبلغ مخفي";
-export declare const MISSING_LABEL: "غير معروف";
+export declare const HIDDEN_LABEL: string;
+export declare const MISSING_LABEL: string;
 interface ChartFigureProps extends Required<ChartReaderWords> {
     text: string;
     unit?: string;
