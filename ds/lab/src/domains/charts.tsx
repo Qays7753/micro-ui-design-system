@@ -11,12 +11,13 @@
  */
 import { useState } from 'react';
 import {
-  AmountVisibilityProvider, AskAnswer, ChartBalance, ChartBars, ChartCard, ChartCompare, ChartLine, ChartRanked, ChartStacked,
+  AmountVisibilityProvider, AskAnswer, ChartBalance, ChartBars, ChartCard, ChartCompare, ChartLine, ChartQuad, ChartRanked, ChartStacked,
   ContextBar, HeroSurface, Metric, MetricSmall, Money, NotificationsButton, ProjectSwitcher,
   Surface, Tile,
   ar, t,
 } from '@micro/ds';
 import type { DomainSection } from './index';
+import type { ChartQuadCenter, ChartQuadItem } from '@micro/ds';
 
 const DAYS = [
   { label: '23/11', value: 120 },
@@ -195,6 +196,103 @@ function ChartCompareGarden() {
   );
 }
 
+/* ── ChartQuad (micro-r5/1-components §2.4 — القرار 91) ── حالات العرض
+   التجريبي نفسها بالبيانات نفسها حرفياً (ua/p1/v1): بطاقة حية يقلب
+   زرها بين مجموعات الأرقام الثلاث (u)، وإحدى عشرة بطاقة حالة.
+   التنسيق كما في النموذج (Ll): en-US بلا كسور، والسالب بإشارة −،
+   والوسط بلا إشارة أبداً (النص بلا إشارة — «ينقصك» تحمل المعنى). */
+const quadText = (v: number | null): string =>
+  v === null ? '' : v.toLocaleString('en-US').replace('-', '−');
+
+const quadColor = (name: string) => `var(--mds-color-${name})`;
+
+const QUAD_NAMES_MONEY = ['لك', 'عليك', 'مصروف يومي', 'الطلب الواحد'];
+const QUAD_COLORS_MONEY = ['brand-logo', 'brand-signal', 'on-anchor-secondary', 'brand-data'];
+const QUAD_NAMES_ORDERS = ['قادمة', 'متأخرة', 'بانتظار الدفع', 'مكتملة'];
+const QUAD_COLORS_ORDERS = ['brand-logo', 'brand-signal', 'brand-data', 'on-anchor-secondary'];
+
+function quadMoneyProps(items: Array<number | null>, center: number | null, label = 'معك الآن') {
+  return {
+    title: 'مالك',
+    center: { label, value: center, text: quadText(center === null ? null : Math.abs(center)), unit: 'د' } as ChartQuadCenter,
+    items: quadItems(QUAD_NAMES_MONEY, QUAD_COLORS_MONEY, items, 'د'),
+  };
+}
+
+function quadOrdersProps(items: Array<number | null>, total: number) {
+  return {
+    title: 'طلباتك هذا الشهر',
+    center: { label: 'المجموع', value: total, text: quadText(total) } as ChartQuadCenter,
+    items: quadItems(QUAD_NAMES_ORDERS, QUAD_COLORS_ORDERS, items),
+  };
+}
+
+/* الأربعة دائماً (عقد §2.4: tuple مرتب — أعلى اليمين فأعلى اليسار
+   فأسفل اليمين فأسفل اليسار) — والوحدة للمبالغ وحدها لا للأعداد. */
+function quadItems(
+  names: string[],
+  colors: string[],
+  items: Array<number | null>,
+  unit?: string,
+): [ChartQuadItem, ChartQuadItem, ChartQuadItem, ChartQuadItem] {
+  return names.map((name, i) => {
+    const item: ChartQuadItem = {
+      id: String(i),
+      name,
+      value: items[i] ?? null,
+      text: quadText(items[i] ?? null),
+      color: quadColor(colors[i]),
+    };
+    if (unit) item.unit = unit;
+    return item;
+  }) as [ChartQuadItem, ChartQuadItem, ChartQuadItem, ChartQuadItem];
+}
+
+function QuadLiveCard() {
+  const FLIPS = [
+    quadMoneyProps([210, 160, 43, 45], 1240),
+    quadMoneyProps([80, 320, 60, 38], 915),
+    quadMoneyProps([410, 0, 22, 51], 2060),
+  ];
+  const [k, setK] = useState(0);
+  return (
+    <div>
+      <ChartQuad {...FLIPS[k]} />
+      <p style={{ margin: '8px 0 0' }}>
+        <button type="button" className="lab-key" onClick={() => setK((c) => (c + 1) % 3)}>غيّر الأرقام</button>
+      </p>
+    </div>
+  );
+}
+
+function ChartQuadGarden() {
+  const STATES: Array<[string, React.ReactNode]> = [
+    ['مالك', <ChartQuad {...quadMoneyProps([210, 160, 43, 45], 1240)} />],
+    ['الطلبات: أعداد بلا وحدة', <ChartQuad {...quadOrdersProps([4, 1, 3, 17], 25)} />],
+    ['مبالغ مخفية: الأعمدة بطول واحد', <ChartQuad {...quadMoneyProps([210, 160, 43, 45], 1240)} hidden />],
+    ['كلها صفر', <ChartQuad {...quadMoneyProps([0, 0, 0, 0], 300)} />],
+    ['رقمان ناقصان', <ChartQuad {...quadMoneyProps([210, null, 43, 45], null)} />],
+    ['أرقام كبيرة', <ChartQuad {...quadMoneyProps([24600, 18250, 980, 1450], 138500)} />],
+    ['أرقام كبيرة جداً', <ChartQuad {...quadMoneyProps([1234567, 9999999, 86400, 2450000], 9999999)} />],
+    ['سالب، و«ينقصك» في الوسط', <ChartQuad {...quadMoneyProps([210, 160, 43, -12], -40, 'ينقصك')} />],
+    ['اللون يلتف حول الكلام', <ChartQuad {...quadMoneyProps([230, 310, 60, 150], 915)} />],
+    ['الطلبات بأرقام أخرى', <ChartQuad {...quadOrdersProps([9, 3, 6, 12], 30)} />],
+    ['متساوية وبأكبر حجم', <ChartQuad {...quadMoneyProps([888, 888, 888, 888], 8888)} />],
+  ];
+  return (
+    <div>
+      <div className="lab-row lab-row--full" data-ds-check="chart-quad-live"><span className="lab-label">تغيّر الرقم: الأعمدة تتحول من طولها</span>
+        <QuadLiveCard />
+      </div>
+      {STATES.map(([label, node]) => (
+        <div key={label} className="lab-row lab-row--full"><span className="lab-label">{label}</span>
+          {node}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /* ── ChartBalance (micro-r5/1-components §2.7 — القرار 91: النسخ أولاً) ──
    عينة المختبر تعكس حالات MICRO-R5-demo.html نفسها بالبيانات نفسها
    حرفياً: بطاقة حيّة تتنقل بين أسابيع b1، وثماني بطاقات حالة من nv.
@@ -337,5 +435,6 @@ export const chartSections: DomainSection[] = [
   { id: 'chart-stacked', name: t('lab.h.chartStacked'), content: <ChartStackedGarden /> },
   { id: 'chart-compare', name: t('lab.h.chartCompare'), content: <ChartCompareGarden /> },
   { id: 'chart-balance', name: t('lab.h.chartBalance'), content: <ChartBalanceGarden /> },
+  { id: 'chart-quad', name: t('lab.h.chartQuad'), content: <ChartQuadGarden /> },
   { id: 'charts-compose', name: t('lab.h.chartsCompose'), content: <ChartsCompose /> },
 ];
