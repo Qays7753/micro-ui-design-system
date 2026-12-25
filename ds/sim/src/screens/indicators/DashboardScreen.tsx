@@ -46,7 +46,7 @@ import {
 } from '../../indicators';
 import { SCREEN_NAMES } from '../../texts';
 import { ContextBarShell, moneyText } from '../parts';
-import { gapsResolvedUntil, unresolvedAbsenceGap } from '../../state/review';
+import { unresolvedAbsenceGap } from '../../state/review';
 import { periodTitleOf } from './IndicatorPages';
 
 const PERIODS = [
@@ -123,7 +123,13 @@ export function IndicatorDashboardScreen() {
   const first = input.movements[0]?.date ?? SIM_TODAY;
   const period = state.dashboardPeriod;
   const range = periodRange(period, SIM_TODAY, first);
-  const resolvedUntil = gapsResolvedUntil(state);
+  /* عقد gapsResolvedUntil نفسه حرفياً (state/review.ts): آخر مراجعة نظيفة
+     تحسم كل فجوة انتهت قبلها. التضمين هنا لا تقريب فيه — التعبير الأولي
+     (نص أو null) هو ما يقبله react-compiler في deps الـmemo اليدوي:
+     نتيجة الاستدعاء الخارجي يعدّها قابلة للتغيير فيعطّل حفظ التذكير
+     (preserve-manual-memoization). إن تغيّر عقد الدالة فسيغير هذا
+     السطر معه في المراجعة. */
+  const resolvedUntil = state.reviews.lastClean ? state.reviews.lastDone : null;
   const f = periodFigures(input, range, {
     unknownOpening: state.toggles.unknownOpening,
     // الجزء 3 (§8): فجوة انقطاع غير محسومة داخل الفترة.
