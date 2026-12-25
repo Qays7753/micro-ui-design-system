@@ -1,9 +1,9 @@
 /**
- * SA2 — the trial data (addendum §5.2) as the project model، الآن بمانج (MC2).
- * The tests assert the addendum's own arithmetic على الصندوقين: كل رصيد
- * = مجموع حركاته بالضبط، نقد 271.250 د كما في الملحق، وحساب 324.250 د
- * (البنكي + المحفظة −3)، والإجمالي 595.500 د، وقيم §5.2.3 المرجعية كلها
- * ثابتة لأن جدول الحركات لم يتغير.
+ * SA2 — the trial data (addendum §5.2) as the project model، الآن بمانج (MC2)
+ * وعالم Zman Greens (القرار 92). The tests assert the addendum's own
+ * arithmetic على الصندوقين: كل رصيد = مجموع حركاته بالضبط، درج الكاش
+ * 892.750 د، والحساب 1.379.000 د، والإجمالي 2.271.750 د (الأرصدة
+ * من مجموع الحركات — لا ثوابت رصيد).
  */
 import { describe, expect, it } from 'vitest';
 import {
@@ -38,27 +38,27 @@ import {
 import { PREV_WEEK_END, PREV_WEEK_START, WEEK_END, WEEK_START } from './index';
 
 const FILS = {
-  cash: 271_250,
-  account: 324_250,
-  total: 595_500,
-  weekIn: 294_750,
+  cash: 892_750,
+  account: 1_379_000,
+  total: 2_271_750,
+  weekIn: 409_750,
   weekInCount: 7,
   prevWeekIn: 310_750,
   weekOut: 92_500,
   weekOutCount: 5,
-  monthIn: 1_055_500,
+  monthIn: 1_170_500,
   monthOut: 460_000,
   monthOutCount: 8,
-  forYou: 82_500,
+  forYou: 257_500,
   againstYou: 1_472_000,
 } as const;
 
 describe('SA2 · الصندوقان: الرصيد = المجموع الدقيق لحركاته (§5.2.2 — قرار المالك 24/12/2026: حُذفت المحفظة)', () => {
-  it('درج الكاش is 271.250 د — كما في الملحق §5.2.2 نفسه', () => {
+  it('درج الكاش is 892.750 د — مجموع حركاته (القرار 92: عالم Zman Greens)', () => {
     expect(FUNDS.find((f) => f.id === 'cash')!.name).toBe('درج الكاش');
     expect(fundBalance(MOVEMENTS, 'cash')).toBe(FILS.cash);
   });
-  it('الحساب is 324.250 د — ح8 داخل 20 و ح9 خارج 23 صارتا فيه بعد نقل المحفظة إليه (قرار المالك)', () => {
+  it('الحساب is 1.379.000 د — مجموع حركاته (قرار المالك: صندوقان فقط)', () => {
     expect(FUNDS.find((f) => f.id === 'account')!.name).toBe('الحساب');
     expect(fundBalance(MOVEMENTS, 'account')).toBe(FILS.account);
     expect(FUNDS).toHaveLength(2); // قرار المالك: صندوقان فقط
@@ -98,7 +98,7 @@ describe('SA2 · الصندوقان: الرصيد = المجموع الدقيق 
 });
 
 describe('SA2 · الإجمالي والتاريخ المثبت', () => {
-  it('the total across the two boxes is 595.500 د', () => {
+  it('the total across the two boxes is 2.271.750 د', () => {
     expect(totalBalance(MOVEMENTS)).toBe(FILS.total);
   });
   it('the simulation date is fixed at Friday 27/11/2026', () => {
@@ -110,12 +110,12 @@ describe('SA2 · الإجمالي والتاريخ المثبت', () => {
 });
 
 describe('SA2 · the unsaved draft never counts', () => {
-  it('the draft is out, cash, 7 د, «طباعة», and saved = false', () => {
+  it('the draft is out, cash, 7 د, «رول طباعة UV DTF — تجربة», and saved = false', () => {
     const draft = MOVEMENTS.find((m) => !m.saved)!;
     expect(draft.type).toBe('out');
     expect(draft.fund).toBe('cash');
     expect(draft.amount).toBe(7_000);
-    expect(draft.note).toBe('طباعة ملصق أسعار');
+    expect(draft.note).toBe('رول طباعة UV DTF — تجربة');
   });
   it('removing it changes no balance (it was never inside)', () => {
     const without = MOVEMENTS.filter((m) => m.saved);
@@ -125,44 +125,44 @@ describe('SA2 · the unsaved draft never counts', () => {
 });
 
 describe('SA2 · §5.2.3 reference values', () => {
-  it('this week (22–27/11) income is 294.750 د from 7 movements', () => {
+  it('this week (22–27/11) income is 409.750 د from 7 movements', () => {
     const r = incomeBetween(MOVEMENTS, WEEK_START, SIM_TODAY);
     expect(r.total).toBe(FILS.weekIn);
     expect(r.count).toBe(FILS.weekInCount);
   });
-  it('last week (15–21/11) income is 310.750 د, so the diff is −5%', () => {
+  it('last week (15–21/11) income is 310.750 د, so the diff is +32%', () => {
     const r = incomeBetween(MOVEMENTS, PREV_WEEK_START, PREV_WEEK_END);
     expect(r.total).toBe(FILS.prevWeekIn);
     const diff = (FILS.weekIn - FILS.prevWeekIn) / FILS.prevWeekIn;
-    expect(Math.round(diff * 100)).toBe(-5);
+    expect(Math.round(diff * 100)).toBe(32);
   });
   it('this week spending is 92.500 د from 5 movements', () => {
     const r = outBetween(MOVEMENTS, WEEK_START, SIM_TODAY);
     expect(r.total).toBe(FILS.weekOut);
     expect(r.count).toBe(FILS.weekOutCount);
   });
-  it('daily income: Sun 30, Mon 2.250, Tue 0, Wed 35, Thu 175, Fri 52.500', () => {
+  it('daily income: Sun 30, Mon 2.250, Tue 0, Wed 150, Thu 175, Fri 52.500', () => {
     expect(incomeByDay(MOVEMENTS).map((d) => d.total)).toEqual([
       30_000,
       2_250,
       0,
-      35_000,
+      150_000,
       175_000,
       52_500,
     ]);
   });
-  it('end-of-day totals: 393.250 400.250 357.500 357.500 392.500 564.500 595.500', () => {
+  it('end-of-day totals: 1.954.500 1.961.500 1.918.750 1.918.750 2.068.750 2.240.750 2.271.750', () => {
     expect(endOfDayBalances(MOVEMENTS).map((d) => d.balance)).toEqual([
-      393_250,
-      400_250,
-      357_500,
-      357_500,
-      392_500,
-      564_500,
-      595_500,
+      1_954_500,
+      1_961_500,
+      1_918_750,
+      1_918_750,
+      2_068_750,
+      2_240_750,
+      2_271_750,
     ]);
   });
-  it('November: income 1,055.500 د, spending 460 د from 8 movements', () => {
+  it('November: income 1,170.500 د, spending 460 د from 8 movements', () => {
     const m = monthStats(MOVEMENTS);
     expect(m.income).toBe(FILS.monthIn);
     expect(m.out).toBe(FILS.monthOut);
@@ -173,7 +173,7 @@ describe('SA2 · §5.2.3 reference values', () => {
     expect(top.party).toBe('رنا العبادي');
     expect(top.total).toBe(1_080_000);
     expect(top.movements).toEqual(['ح1', 'ح1ب', 'ح7', 'ح10', 'ح16']);
-    expect(partyIncomeTotals(MOVEMENTS).map((p) => p.total)).toEqual([1_080_000, 327_500, 180_750]);
+    expect(partyIncomeTotals(MOVEMENTS).map((p) => p.total)).toEqual([1_080_000, 327_500, 295_750]);
   });
 });
 
@@ -200,7 +200,7 @@ describe('SA2 · أنواع العمليات على الصفوف (§3)', () => {
 });
 
 describe('SA2 · المستحقات والالتزامات بأنواعها السبعة وعمرها (أ5/ب7)', () => {
-  it('لك 82.500 د من 3 عملاء، وعليك 1,472 د من 4 أطراف', () => {
+  it('لك 257.500 د من 3 عملاء، وعليك 1,472 د من 4 أطراف', () => {
     const s = debtsSummary(DEBTS);
     expect(s.forYou).toBe(FILS.forYou);
     expect(s.forYouParties).toBe(3);
@@ -212,7 +212,7 @@ describe('SA2 · المستحقات والالتزامات بأنواعها ال
     expect(kinds).toEqual(new Set(['saleRemainder', 'priorReceivable', 'loan', 'supplier', 'priorPayable', 'borrowed', 'customerRefund']));
   });
   it('د1: سلمى متبقٍ على طلب، د2 متأخر مستحق سابق، د4 سُدّد', () => {
-    expect(DEBTS.find((d) => d.id === 'د1')!.remaining).toBe(45_000);
+    expect(DEBTS.find((d) => d.id === 'د1')!.remaining).toBe(187_500);
     expect(DEBTS.find((d) => d.id === 'د1')!.kind).toBe('saleRemainder');
     expect(DEBTS.find((d) => d.id === 'د2')!.overdue).toBe(true);
     expect(DEBTS.find((d) => d.id === 'د2')!.kind).toBe('priorReceivable');
@@ -237,7 +237,7 @@ describe('SA2 · المستحقات والالتزامات بأنواعها ال
 describe('SA2 · المدفوع والربح المتوقع للطلبات (أ9)', () => {
   it('المدفوع = القبض وحده: الدفعة المقدمة + التحصيلات − ما رُدّ (conf90 ج1-2 — حركة التسليم إيراد لا قبض)', () => {
     const o1172 = ORDERS.find((o) => o.id === '1172')!;
-    expect(orderPaid(o1172, MOVEMENTS)).toBe(35_000); // ح13 تحصيل
+    expect(orderPaid(o1172, MOVEMENTS)).toBe(150_000); // ح13 تحصيل
     const o1195 = ORDERS.find((o) => o.id === '1195')!;
     expect(orderPaid(o1195, MOVEMENTS)).toBe(40_000); // ح19 الدفعة المقدمة
     const o1186 = ORDERS.find((o) => o.id === '1186')!;
@@ -247,7 +247,7 @@ describe('SA2 · المدفوع والربح المتوقع للطلبات (أ9)
   });
   it('الربح المتوقع = السعر − التكلفة حين يعرفان', () => {
     expect(orderExpectedProfit(ORDERS.find((o) => o.id === '1175')!)).toBe(20_000);
-    expect(orderExpectedProfit(ORDERS.find((o) => o.id === '1198')!)).toBe(15_000);
+    expect(orderExpectedProfit(ORDERS.find((o) => o.id === '1198')!)).toBe(21_600);
     expect(orderExpectedProfit(ORDERS.find((o) => o.id === '1190')!)).toBeNull(); // لا سعر
   });
   it('الطلبات ببنود: منتج وكمية بكسور ووحدة وسعر', () => {
@@ -255,7 +255,7 @@ describe('SA2 · المدفوع والربح المتوقع للطلبات (أ9)
     expect(o1207.lines![0]!.qty).toBe(12.5); // الكسور
     expect(o1207.lines![0]!.unit).toBe('متر');
     expect(o1207.prepaid).toBe(12_000); // دفعتها المقدمة (تُردّ — د8)
-    expect(ORDERS.find((o) => o.id === '1195')!.lines![0]!.price).toBe(35_000);
+    expect(ORDERS.find((o) => o.id === '1195')!.lines![0]!.price).toBe(1_500);
   });
 });
 
@@ -357,15 +357,17 @@ describe('جولة المستخدم · the data is one coherent life across role
     expect(visibleListings(LISTINGS).map((l) => l.id)).toEqual(['ع1', 'ع2', 'ع4', 'ع6', 'ع7']);
   });
   it('the hard cases exist: a long name, a negative rule, a missing value, a big amount', () => {
-    const long = 'مؤسسة الخطيب للأقمشة والأستك';
+    // القرار 92: مورد Zman الطويل في الحركات والديون، وطول سوق المورّدين
+    // الآخرين (الخطيب) في إعلانات السوق وحدها.
+    const long = 'معمل النور للشمع الخام والفتائل والعطور';
     expect(MOVEMENTS.some((m) => m.party === long)).toBe(true);
-    expect(LISTINGS.some((l) => l.supplier === long)).toBe(true);
     expect(DEBTS.some((d) => d.party === long && d.side === 'againstYou')).toBe(true);
+    expect(LISTINGS.some((l) => l.supplier === 'مؤسسة الخطيب للأقمشة والأستك')).toBe(true);
     // السالب: القاعدة (الأرصدة = مجموع الحركات) تنتجه حين يكون المجموع سالبًا
     // — بيانات التجربة صندوقان موجبان، فالصعب يُختبر على مجموع مُركّب (فوق).
     // مفقود «—»: طلب بلا سعر
     expect(ORDERS.some((o) => o.price === null)).toBe(true);
-    // كبير: 450 د (طقم العرس) و1,280 د (فاتورة الخطيب)
+    // كبير: 450 د (توزيعة العرس) و1,280 د (فاتورة معمل النور)
     expect(MOVEMENTS.some((m) => m.amount === 450_000)).toBe(true);
     expect(DEBTS.some((d) => d.total === 1_280_000)).toBe(true);
   });

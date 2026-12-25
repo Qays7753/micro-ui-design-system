@@ -43,7 +43,7 @@ function renderApp() {
 /** المالك ثم فتح اللوحة من زر «مشروعي الآن» (أحد مدخليها). */
 async function openDashboardFromToday() {
   renderApp();
-  await press(screen.getByText('ورشة الياسمين للخياطة'));
+  await press(screen.getByText('Zman Greens'));
   await press(screen.getByRole('button', { name: 'لوحة المؤشرات' }));
   await act(async () => {
     await new Promise((r) => setTimeout(r, 200));
@@ -99,10 +99,20 @@ describe('فحوص المنسق على لوحة المؤشرات (23/12/2026)', 
   }, 30000);
 
   test('البند 3 (القرار 85 §2.8): «ينقصك …» تحت الصفر بلا «−» — الوحدة مرة واحدة بعد الرقم', async () => {
+    /* القرار 92: صافي قيمة البذرة صار موجباً (781.500) — يُزرع مصروف
+       كبير (1.000.000 من الكاش) فينزل الصافي تحت الصفر (−218.500)
+       والجملة «ينقصك 218.500» بالحمراء — الكلمة تحل محل الإشارة
+       (ف6/ف20)، وتحتها سطر الدفعات المقدمة من owed.prepayments نفسه. */
+    {
+      const base = (await import('../../state/initial')).initialState();
+      const { DATA_VERSION } = await import('../../state/storage');
+      const bigExpense = { ...base.movements[0]!, id: 'اختبار-صافي-سالب', op: 'expense' as const, category: 'other' as never, date: '2026-11-26', time: '20:00', type: 'out' as const, fund: 'cash' as const, amount: 1_000_000, party: null, note: 'اختبار: صافي تحت الصفر', saved: true };
+      window.localStorage.setItem(
+        `micro-sim:v${DATA_VERSION}`,
+        JSON.stringify({ version: DATA_VERSION, state: { movements: [...base.movements, bigExpense] } }),
+      );
+    }
     await openDashboardFromToday();
-    /* القرار 85 §2.8 (الجزء 2 من شاشاتي): «يتبقى لك −1,069.750» صارت
-       «ينقصك 1,069.750» بالحمراء — الكلمة تحل محل الإشارة (ف6/ف20)،
-       وتحتها سطر الدفعات المقدمة من owed.prepayments نفسه. */
     const sentence = [...document.querySelectorAll('.mds-insight-card-sentence')].find((el) =>
       (el.textContent ?? '').includes('ينقصك'),
     );
@@ -138,7 +148,7 @@ describe('فحوص المنسق على لوحة المؤشرات (23/12/2026)', 
 
   test('البند 194 (§6/ف17): مع إخفاء المبالغ لا «ينقصك» ولا «يتبقى لك» في الجملة — مكانهما «صافي قيمة المشروع»', async () => {
     renderApp();
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     // الإخفاء من لوحة الحساب (Toggle هو الصف — النمط القائم في money-colors.test)
     await press(screen.getByRole('button', { name: 'القائمة' }));
     await screen.findByText('مشاريعي');

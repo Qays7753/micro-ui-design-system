@@ -25,7 +25,7 @@ describe('App (the SA6 shell)', () => {
       { timeout: 2500 },
     );
     // §5.8: the five rows — name and role only, no explanation text.
-    expect(screen.getByText('ورشة الياسمين للخياطة')).toBeTruthy();
+    expect(screen.getByText('Zman Greens')).toBeTruthy();
     expect(screen.getByText('عمر الزعبي')).toBeTruthy();
     expect(screen.getByText('مخبز الأصيل للجملة')).toBeTruthy();
     expect(screen.getByText('مراجعة المنصة')).toBeTruthy();
@@ -62,7 +62,7 @@ describe('App (the SA6 shell)', () => {
     expect(raw.state?.toggles?.devBar ?? false).toBe(false);
     // الدخول والمفتاح على: الشريط يظهر في الهيكل (الأحداث الاصطناعية
     // تعبر اللوحة المفتوحة في jsdom).
-    const row = screen.getByText('ورشة الياسمين للخياطة').closest('button')!;
+    const row = screen.getByText('Zman Greens').closest('button')!;
     fireEvent.pointerDown(row);
     fireEvent.pointerUp(row);
     await act(async () => {
@@ -112,7 +112,7 @@ describe('App (the SA6 shell)', () => {
       () => expect(document.querySelector('[data-sim-role-screen]')).toBeTruthy(),
       { timeout: 2500 },
     );
-    const row = screen.getByText('ورشة الياسمين للخياطة').closest('button')!;
+    const row = screen.getByText('Zman Greens').closest('button')!;
     fireEvent.pointerDown(row);
     fireEvent.pointerUp(row);
     await act(async () => {

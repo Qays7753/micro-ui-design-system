@@ -83,7 +83,7 @@ describe('القرار 35 — زر القائمة للزائر (ملاحظة ا�
   });
 
   test('المالك في M-09 نفسها: لا مبدّل في الفرعي (72ب)، وزر القائمة في الرئيسي وحده يفتح اللوحة', async () => {
-    await enterRole('ورشة الياسمين للخياطة');
+    await enterRole('Zman Greens');
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'السوق')!;
     expect(tab).toBeTruthy();
     await press(tab);
@@ -103,7 +103,7 @@ describe('القرار 35 — زر القائمة للزائر (ملاحظة ا�
     // وفتحها يفتح لوحة الحساب (رأسها اسم المشروع — 21.1).
     const panelHead = await openPanelIfEntry();
     expect(panelHead).toBeTruthy();
-    expect(panelHead).toContain('ورشة الياسمين');
+    expect(panelHead).toContain('Zman Greens');
   });
 
   test('السائق في شاشته الرئيسية: زر القائمة معه، وبلا مبدّل (شاشاته كلها main)', async () => {

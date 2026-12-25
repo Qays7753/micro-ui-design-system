@@ -119,7 +119,7 @@ describe('شاشة «الطلبات» (القرار 81أ) — تركيب مبا�
     const rows = document.querySelectorAll('.mds-order-row');
     expect(rows[0]!.textContent).toContain('رنا العبادي');
     expect(rows[0]!.textContent).toContain('10:00 ص');
-    expect(rows[1]!.textContent).toContain('أبو محمد (بقالة النور)');
+    expect(rows[1]!.textContent).toContain('أبو محمد (محل النور للهدايا)');
     // 1198 مجدول بلا وقت: النهاية فارغة إلا الوقت — لا شارة
     const trail1 = rows[1]!.querySelector('.mds-order-row-trailing') as HTMLElement;
     expect(trail1.textContent).toBe('');
@@ -143,7 +143,7 @@ describe('شاشة «الطلبات» (القرار 81أ) — تركيب مبا�
     expect(stateRef?.selectedDate).toBe('2026-12-01');
     const grid = document.querySelector('.mds-month-grid') as HTMLElement;
     expect(grid.getAttribute('data-month')).toBe('12/2026');
-    // 1/12 صار يوم الـ15 طلباً (الوكيل الرابع — بيانات ورشة الياسمين):
+    // 1/12 صار يوم الـ15 طلباً (الوكيل الرابع — بيانات Zman Greens):
     // السهم يختار أول الشهر والقائمة له — العنوان يوم الـ15 طلباً وصفوفه فيه
     // (العدّ يستثني صفوف الخروج h15: طلبا 27/11 يظهران يلفحان 120 قبل السقوط)
     const hd = document.querySelector('.sim-ordcal-hd') as HTMLElement;
@@ -153,7 +153,7 @@ describe('شاشة «الطلبات» (القرار 81أ) — تركيب مبا�
       (r) => (r.closest('[data-sim-presence]') as HTMLElement)?.dataset.simPresence !== 'leaving',
     );
     expect(staying.length).toBe(15);
-    expect(staying[0]!.textContent).toContain('فستان خطوبة');
+    expect(staying[0]!.textContent).toContain('توزيعة عصارية');
     // والعودة إلى شهر اليوم: السهم يعيد اليوم نفسه (ج3: وإن كان الشهر
     // الحالي: اليوم)
     const prev = screen.getByRole('button', { name: 'الشهر السابق' });

@@ -118,7 +118,7 @@ describe('L13 — غياب 10 أيام وطلب ودفعة فات موعدهما
         <App />
       </SimProvider>,
     );
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     await waitFor(() => expect(document.querySelector('[data-sim-screen-body="today"], [data-sim-screen="today"]')).toBeTruthy());
     expect(screen.queryByText(/لنبدأ من وضعك الحالي/)).toBeNull();
     // ولا شيء يُفتح تلقائياً: المستخدم على «مشروعي الآن» نفسها.
@@ -134,14 +134,14 @@ describe('L15 — خروج بعد الخطوة 1 ثم رجوع: الخطوة 1 �
         <App />
       </SimProvider>,
     );
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('today'));
     // بطاقة العودة أعلى «مشروعي الآن» — «ابدأ» يفتح «راجع فلوسك».
     await press(screen.getByText('ابدأ'));
     await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('moneyReview'));
     // الخطوة 1: بطاقة الطلب المتأخر — «ما زال قائماً» (بطاقة الطلب نفسها؛
     // بطاقات الديون تحمل الزر بالاسم نفسه).
-    const orderCard = screen.getByText(/فستان سهرة/).closest('.mds-review-card')!;
+    const orderCard = screen.getByText(/شمعة معطرة/).closest('.mds-review-card')!;
     // البند 191 (7856fac06): سعر بطاقة الطلب بلا قيمة يبقى عادياً (§2.5)
     // — لا direction له، وديون الخطوة الثانية بمعنى جهتها (فحصها أدناه).
     expect(orderCard.querySelector('.mds-money--in, .mds-money--out')).toBeNull();
@@ -233,11 +233,11 @@ describe('الديون بعد 14 يوماً — تُسدَّد بعمليتها 
     // سبعة ديون مفتوحة في البذرة — والعدد في اسم الخطوة نفسه (ق6).
     expect(screen.getByText('ديون مفتوحة (7)')).toBeTruthy();
     // البند 191 (7856fac06): ألوان بطاقات المراجعة (§2.3/ف5) — ديون «لك»
-    // أخضر (in) و«عليك» بترولي (out): سلمى (د1 لك) و«مؤسسة الخطيب»
+    // أخضر (in) و«عليك» بترولي (out): سلمى (د1 لك) و«معمل النور»
     // (د3 عليك) من بذرة الديون نفسها.
     const cards = [...document.querySelectorAll('.mds-review-card')];
     const forYou = cards.find((c) => c.textContent?.includes('سلمى الحوراني'));
-    const against = cards.find((c) => c.textContent?.includes('مؤسسة الخطيب'));
+    const against = cards.find((c) => c.textContent?.includes('معمل النور'));
     expect(forYou?.querySelector('.mds-money--in')).toBeTruthy();
     expect(against?.querySelector('.mds-money--out')).toBeTruthy();
     const settleButtons = screen.getAllByText('حُصِّل أو سُدِّد');
@@ -248,7 +248,7 @@ describe('الديون بعد 14 يوماً — تُسدَّد بعمليتها 
     const sheet = document.querySelector('.mds-sheet')!;
     expect(sheet).toBeTruthy();
     expect(sheet.textContent).toContain('سلمى الحوراني');
-    expect(sheet.textContent).toContain('45.000');
+    expect(sheet.textContent).toContain('187.500');
     expect(sheet.querySelector('input')).toBeNull();
     // «رجوع» يعيد بلا حركة ولا جواب.
     await press(screen.getByText('رجوع'));
@@ -265,7 +265,7 @@ describe('الديون بعد 14 يوماً — تُسدَّد بعمليتها 
       );
       expect(collapsed).toBeTruthy();
     });
-    // وبعمليتها: حركة تحصيل واحدة 45.000 على الصندوق المختار (د1 سلمى
+    // وبعمليتها: حركة تحصيل واحدة 187.500 على الصندوق المختار (د1 سلمى
     // الحوراني)، والدين مسدد بالكامل، ورصيد الصندوق زاد بمتبقيه.
     const s = savedState();
     expect(s.movements.length).toBe(base.movements.length + 1);
@@ -273,11 +273,11 @@ describe('الديون بعد 14 يوماً — تُسدَّد بعمليتها 
     expect(last.op).toBe('collect');
     expect(last.type).toBe('in');
     expect(last.fund).toBe('account');
-    expect(last.amount).toBe(45000);
+    expect(last.amount).toBe(187500);
     const d1 = s.debts.find((d) => d.id === 'د1')!;
     expect(d1.settled).toBe(true);
     expect(d1.remaining).toBe(0);
-    expect(fundBalance(s.movements, 'account')).toBe(beforeAccount + 45000);
+    expect(fundBalance(s.movements, 'account')).toBe(beforeAccount + 187500);
   });
 
   it('قبل 14 يوماً لا تظهر خطوة الديون أصلاً', () => {
@@ -307,7 +307,7 @@ describe('المشروعان — نطاق المشروع الحالي وحده (
         <App />
       </SimProvider>,
     );
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('today'));
     // التبديل إلى الريف (مربع الحساب → مشاريعي — ا-12).
     await press(screen.getByRole('button', { name: 'القائمة' }));
@@ -319,7 +319,7 @@ describe('المشروعان — نطاق المشروع الحالي وحده (
     await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('moneyReview'));
     // طلب الريف وحده (خالد الزعبي) — وطلبات الياسمين لا تظهر.
     expect(screen.getByText(/خالد الزعبي/)).toBeTruthy();
-    expect(screen.queryByText(/فستان سهرة/)).toBeNull();
+    expect(screen.queryByText(/شمعة معطرة/)).toBeNull();
     // الريف بلا ديون (projectView) — لا خطوة ديون رغم الانقطاع 20 يوماً.
     expect(screen.queryByText('ديون مفتوحة')).toBeNull();
     // والعدّ بنقد الريف وحده: 170.000 درج الكاش، بلا حساب ولا محفظة.
@@ -341,7 +341,7 @@ describe('المدخلان — بطاقة العودة والتذكير الأس
         <App />
       </SimProvider>,
     );
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('today'));
     expect(screen.getByText(/مرّ 20 يوماً على آخر تسجيل. لنبدأ من وضعك الحالي./)).toBeTruthy();
     // التذكير الأسبوعي مخفي عند ظهور البطاقة.
@@ -364,7 +364,7 @@ describe('المدخلان — بطاقة العودة والتذكير الأس
         <App />
       </SimProvider>,
     );
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('today'));
     expect(screen.getByText(/رصيدك المسجَّل .+ هل يطابق الموجود فعلاً/)).toBeTruthy();
     await press(screen.getByText('راجع فلوسك'));
@@ -378,7 +378,7 @@ describe('المدخلان — بطاقة العودة والتذكير الأس
         <App />
       </SimProvider>,
     );
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('today'));
     expect(screen.getByText(/لنبدأ من وضعك الحالي/)).toBeTruthy();
     // أدخل الشاشة وأكمل العدّ: كل الصناديق «مطابق» ثم «التالي» ثم «حسناً».
@@ -423,7 +423,7 @@ describe('ق1 — المبالغ بالدينار لا بالفلس الخام (
     expect(text).not.toContain('45,000.000');
     expect(text).toContain('1,280.000');
     expect(text).not.toContain('1,280,000.000');
-    // وطاقة الطلب كذلك: 1175 سعره 45.000 (فستان سهرة).
+    // وطاقة الطلب كذلك: 1175 سعره 45.000 (شمعة معطرة).
     const amounts = [...document.querySelectorAll('.mds-review-card-amount')].map((el) => el.textContent);
     expect(amounts.some((a) => (a ?? '').startsWith('45.000'))).toBe(true);
   });
@@ -439,7 +439,7 @@ describe('ق1 — المبالغ بالدينار لا بالفلس الخام (
         <MoneyReviewScreen />
       </SimProvider>,
     );
-    const card = screen.getByText(/فستان سهرة/).closest('.mds-review-card')!;
+    const card = screen.getByText(/شمعة معطرة/).closest('.mds-review-card')!;
     expect(card.querySelector('.mds-review-card-amount')).toBeNull();
   });
 });
@@ -452,12 +452,12 @@ describe('ق2 — ثبات الجلسة: ما أُجيب يبقى والعدد �
         <App />
       </SimProvider>,
     );
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('today'));
     await press(screen.getByText('ابدأ'));
     await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('moneyReview'));
     // الطلب: «ما زال قائماً» (بطاقة الطلب — بطاقات الديون تحمل الزر بالاسم نفسه).
-    const orderCard = screen.getByText(/فستان سهرة/).closest('.mds-review-card')!;
+    const orderCard = screen.getByText(/شمعة معطرة/).closest('.mds-review-card')!;
     await press([...orderCard.querySelectorAll('button')].find((b) => b.textContent === 'ما زال قائماً')!);
     // الدفعات (المفتاح مضاء في 0.20.0): مجموعتا البذرة بأجوبين بلا
     // عملية («لم أدفعها» للمجمّعة و«لن أدفعه هذه المرة» للواحدة) فلا
@@ -507,12 +507,12 @@ describe('ق2 — ثبات الجلسة: ما أُجيب يبقى والعدد �
         <App />
       </SimProvider>,
     );
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('today'));
     await press(screen.getByText('ابدأ'));
     await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('moneyReview'));
     // أجب الطلب «ما زال قائماً».
-    const orderCard = screen.getByText(/فستان سهرة/).closest('.mds-review-card')!;
+    const orderCard = screen.getByText(/شمعة معطرة/).closest('.mds-review-card')!;
     await press([...orderCard.querySelectorAll('button')].find((b) => b.textContent === 'ما زال قائماً')!);
     // أكمل العدّ: مطابق × 3 ثم «التالي» ثم «حسناً».
     await press(document.querySelector('.sim-review-count button')!);
@@ -564,7 +564,7 @@ describe('ق3 — «تراجع» بنمط Toast بعد كل جواب يسجل ع
     s = savedState();
     expect(s.movements.length).toBe(base.movements.length);
     expect(s.debts.find((d) => d.id === 'د1')!.settled).toBe(false);
-    expect(s.debts.find((d) => d.id === 'د1')!.remaining).toBe(45000);
+    expect(s.debts.find((d) => d.id === 'د1')!.remaining).toBe(187500);
     expect(s.reviews.debts['د1']).toBeUndefined();
     expect(screen.getAllByText('حُصِّل أو سُدِّد').length).toBe(7);
   });
@@ -618,7 +618,7 @@ describe('ق5 — طلب بلا سعر أو ملغى عليه دفعة: صفحة
         <App />
       </SimProvider>,
     );
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('today'));
     await press(screen.getByText('ابدأ'));
     await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('moneyReview'));
@@ -651,7 +651,7 @@ describe('ق5 — طلب بلا سعر أو ملغى عليه دفعة: صفحة
         <App />
       </SimProvider>,
     );
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('today'));
     await press(screen.getByText('ابدأ'));
     await waitFor(() => expect(document.querySelector('main.sim-shell-screen')!.getAttribute('data-sim-screen')).toBe('moneyReview'));
@@ -696,7 +696,7 @@ describe('ق7 — المنتج أولاً (القرار 83)', () => {
         <MoneyReviewScreen />
       </SimProvider>,
     );
-    const card = screen.getByText('فستان سهرة — بتالة كتف').closest('.mds-review-card')!;
+    const card = screen.getByText('شمعة معطرة — قارورة كونكريت × 18').closest('.mds-review-card')!;
     expect(card).toBeTruthy();
     const caption = card.querySelector('.mds-review-card-caption')?.textContent ?? '';
     expect(caption).toContain('سلمى الحوراني');
@@ -716,7 +716,7 @@ describe('ق7 — المنتج أولاً (القرار 83)', () => {
     expect(caption).toContain('متبقٍ على طلب');
     expect(caption).toContain('لك');
     // دين «عليك»: مؤسسة الخطيب — مورد · عليك.
-    const supplier = screen.getByText('مؤسسة الخطيب للأقمشة والأستك').closest('.mds-review-card')!;
+    const supplier = screen.getByText('معمل النور للشمع الخام والفتائل والعطور').closest('.mds-review-card')!;
     const supplierCaption = supplier.querySelector('.mds-review-card-caption')?.textContent ?? '';
     expect(supplierCaption).toContain('مورد');
     expect(supplierCaption).toContain('عليك');

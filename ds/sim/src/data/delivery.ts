@@ -11,7 +11,7 @@ export const QUOTE_EXPIRY_MINUTES = 120;
 export const DELIVERIES: readonly Delivery[] = [
   {
     id: 'ت1',
-    owner: 'ورشة الياسمين',
+    owner: 'Zman Greens',
     from: 'طبربور',
     to: 'مرج الحمام',
     date: '2026-11-27',
@@ -27,7 +27,7 @@ export const DELIVERIES: readonly Delivery[] = [
   },
   {
     id: 'ت2',
-    owner: 'ورشة الياسمين',
+    owner: 'Zman Greens',
     from: 'طبربور',
     to: 'الزرقاء، حي معصوم',
     date: '2026-11-26',
@@ -42,7 +42,7 @@ export const DELIVERIES: readonly Delivery[] = [
   },
   {
     id: 'ت3',
-    owner: 'ورشة الياسمين',
+    owner: 'Zman Greens',
     from: 'طبربور',
     to: 'الزرقاء، حي معصوم',
     date: '2026-11-27',

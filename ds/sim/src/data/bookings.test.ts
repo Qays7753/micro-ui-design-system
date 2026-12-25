@@ -424,7 +424,7 @@ describe('3.4.2 — بطاقة الخطوة التالية (السائق س1–�
   it('س1: طلب جديد — «وافق» رئيسيًا و«اعتذر» ثانويًا', () => {
     const card = nextActionCard(byId('B-20931'), 'driver');
     expect(card.id).toBe('س1');
-    expect(card.sentence).toBe('طلب جديد من ورشة الياسمين.');
+    expect(card.sentence).toBe('طلب جديد من Zman Greens.');
     expect(card.primary).toEqual({ kind: 'action', label: 'وافق' });
     expect(card.secondary).toEqual(['اعتذر']);
   });
@@ -434,7 +434,7 @@ describe('3.4.2 — بطاقة الخطوة التالية (السائق س1–�
     expect(card.id).toBe('س2');
     expect(card.sentence).toBe('وافقت بـ 3.500 د.');
     expect(card.primary).toBeNull();
-    expect(card.explanation).toContain('بانتظار موافقة ورشة الياسمين على السعر');
+    expect(card.explanation).toContain('بانتظار موافقة Zman Greens على السعر');
   });
 
   it('س3: مؤكد قبل الجلب — «اسأل عن» ContactBar في الثانوي', () => {
@@ -511,7 +511,7 @@ describe('3.4.2 — بطاقة الخطوة التالية (السائق س1–�
   it('س9: «لم يحضر» ضمن مهلة الاعتراض — «غير صحيح» و«استلمت الغرض»', () => {
     const card = nextActionCard(byId('B-20770'), 'driver');
     expect(card.id).toBe('س9');
-    expect(card.sentence).toBe('سجّل ورشة الياسمين أنك لم تحضر.');
+    expect(card.sentence).toBe('سجّل Zman Greens أنك لم تحضر.');
     expect(card.primary).toEqual({ kind: 'action', label: 'غير صحيح' });
     expect(card.secondary).toEqual(['استلمت الغرض']);
     // بعد اعتراضه أو مضي المهلة → س11
@@ -531,7 +531,7 @@ describe('3.4.2 — بطاقة الخطوة التالية (السائق س1–�
     const card = nextActionCard(byId('B-20790'), 'driver');
     expect(card.id).toBe('س11');
     expect(card.sentence).toBe('اكتمل.');
-    expect(card.explanation).toBe('قيّمك ورشة الياسمين 5 من 5.');
+    expect(card.explanation).toBe('قيّمك Zman Greens 5 من 5.');
     expect(card.primary).toBeNull(); // سلّم المبلغ ولم يؤكد المالك بعد — لا زر للسائق
     const doneNoMoney = nextActionCard(byId('B-20801'), 'driver');
     expect(doneNoMoney.id).toBe('س11');

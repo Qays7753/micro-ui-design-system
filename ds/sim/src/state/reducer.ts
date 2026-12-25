@@ -1023,7 +1023,7 @@ export function reducer(state: SimState, action: SimAction): SimState {
     case 'delivery/create': {
       const d: SimState['deliveries'][number] = {
         id: nextDeliveryId(state.deliveries),
-        owner: state.project === 'reef' ? 'حلويات بيت الريف' : 'ورشة الياسمين',
+        owner: state.project === 'reef' ? 'حلويات بيت الريف' : 'Zman Greens',
         from: action.input.from,
         to: action.input.to,
         date: action.input.date,

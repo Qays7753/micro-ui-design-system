@@ -46,7 +46,7 @@ async function ownerFinance() {
       <App />
     </SimProvider>,
   );
-  await press(screen.getByText('ورشة الياسمين للخياطة'));
+  await press(screen.getByText('Zman Greens'));
   // ← المالية عبر التبويب
   const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'المالية')!;
   await press(tab);
@@ -97,7 +97,7 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     // رصيد الحساب 327.250 + 145.750 = 473.000 — بلطة Tile
     const bankTile = [...document.querySelectorAll('.mds-tile')]
       .find((el) => el.textContent?.includes('الحساب'));
-    expect(bankTile?.textContent).toContain('470'); // 324.250 + 145.750 (قرار المالك: ح8/ح9 في الحساب)
+    expect(bankTile?.textContent).toContain('1,524.750'); // 1.379.000 + 145.750
   });
 
   test('ر2.2: تحويل 45 من درج الكاش إلى الحساب من زر «تحويل» في الدرج (81ب)', async () => {
@@ -116,7 +116,7 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     await act(async () => { await new Promise((r) => setTimeout(r, 500)); });
     const bankTile = [...document.querySelectorAll('.mds-tile')]
       .find((el) => el.textContent?.includes('الحساب'));
-    expect(bankTile?.textContent).toContain('369.25'); // 324.250 + 45 (قرار المالك: ح8/ح9 في الحساب)
+    expect(bankTile?.textContent).toContain('1,424.000'); // 1.379.000 + 45
   });
 
   test('الحفظ معطّل بلا مبلغ في نموذج التحويل P-66، والصندوقان نفسهما مرفوضان', async () => {
@@ -151,8 +151,8 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     const collectBtn = screen.getAllByText('تحصيل')
       .find((el) => el.closest('.mds-sheet-panel') === topPanel())!;
     await press(collectBtn);
-    type(/المبلغ/, '50');
-    expect(screen.getByText('اكتب مبلغاً حتى 45.000 د.')).toBeTruthy();
+    type(/المبلغ/, '200');
+    expect(screen.getByText('اكتب مبلغاً حتى 187.500 د.')).toBeTruthy();
     const save = screen.getAllByText('تحصيل')
       .find((el) => el.closest('.mds-sheet-panel') === topPanel())!
       .closest('button')!;
@@ -160,8 +160,8 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     type(/المبلغ/, '35');
     await pickFund(/^درج الكاش/);
     await press(save);
-    // المتبقي 10 د ظاهر في صف الدين
-    expect(screen.getAllByText(/^10$/).length).toBeGreaterThanOrEqual(1);
+    // المتبقي 152.500 د ظاهر في صف الدين
+    expect(screen.getAllByText(/^152$/).length).toBeGreaterThanOrEqual(1);
   });
 
   test('ورقة الصندوق تحمل رصيده وحركاته، والمسودة تُجاهل من ورقتها', async () => {
@@ -176,7 +176,7 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     // القرار 85 (ج1-ج): مسودة الورقة صف MovementRow بشارة «لم يُحفظ»
     // (كانت ObjectRow بقلم وكلمة مسودة ملحومة) — نعيينه بوصفه الصريح.
     const sheetDraftRow = [...document.querySelectorAll('.mds-sheet .mds-movement-row')].find((el) =>
-      el.textContent?.includes('طباعة ملصق أسعار'),
+      el.textContent?.includes('رول طباعة UV DTF — تجربة'),
     )!;
     expect(sheetDraftRow.textContent).toContain('لم يُحفظ');
     await press(sheetDraftRow);
@@ -189,7 +189,7 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     // القرار 85 (ج1-ب): مسودة «يحتاجك» صف MovementRow — نعيينه بوصفه
     // (تسميته الوصف نفسه والكلمة في شارة «لم يُحفظ»).
     const draftRow = [...document.querySelectorAll('.mds-movement-row')].find((el) =>
-      el.textContent?.includes('طباعة ملصق أسعار'),
+      el.textContent?.includes('رول طباعة UV DTF — تجربة'),
     )!;
     await press(draftRow);
     await press(screen.getByText('احفظ المسودة'));
@@ -200,7 +200,7 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     // رصيد الكاش بعد الخصم: 271.250 - 7 = 264.250 في بطاقة Tile الحقيقية
     const cashTile = [...document.querySelectorAll('#finance-funds .mds-tile')]
       .find((el) => el.querySelector('.mds-tile-header-label')?.textContent === 'الكاش');
-    expect(cashTile?.textContent).toContain('264.25');
+    expect(cashTile?.textContent).toContain('885.750');
   });
 
   test('فحص 13.1 (ق1): شبكة المكتبة نفسها بعد إصلاح 152 — الرصيد يتكدّد بلا فيض عند الخط الكبير', async () => {
@@ -233,7 +233,7 @@ describe('جولة المستخدم — المالية تعمل من أولها 
         <App />
       </SimProvider>,
     );
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     // S-نقل: بطاقة العرض NextActionCard — الفعل الأساسي «افتح التوصيلة»
     // هو الذي يفتح ورقة الكائن (الشارة نصها «عرض سعر ساري» لا زر).
     await press(screen.getByRole('button', { name: 'افتح التوصيلة' }));

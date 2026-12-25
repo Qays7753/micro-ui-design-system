@@ -7,7 +7,6 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { initialState, initialTasks, initialUi } from './initial';
 import { reducer } from './reducer';
 import { DATA_VERSION, loadState, resetStorage, saveState, storedVersions } from './storage';
-import { movementEffectOnFund } from '../data';
 import type { SimAction } from './types';
 
 beforeEach(() => {
@@ -46,7 +45,7 @@ describe('SA3 · storage: what the experimenter records is saved on the device',
     expect(loaded!.amountsHidden).toBe(true);
     expect(loaded!.toggles.offline).toBe(true);
     expect(loaded!.tabOrder).toBe('a');
-    expect(loaded!.movements).toHaveLength(66) // 63 + المضافة (تاريخ اللوحة);
+    expect(loaded!.movements).toHaveLength(68) // 65 + المضافة (تاريخ اللوحة);
   });
 
   it('the version rides the snapshot, not the state body', () => {
@@ -82,71 +81,42 @@ describe('SA3 · storage: migration when the data version changes', () => {
   });
 });
 
-describe('SA3 · ترحيل v3→v4 (قرار المالك 24/12/2026 — حذف المحفظة): حركاتها تُقرأ حساباً ولا يضيع شيء', () => {
-  /** لقطة v3 قديمة على هاتف المالك: حركات على المحفظة وتحويل منها. */
+describe('SA3 · ترحيل v4→v5 (القرار 92، 26/12/2026 — عالم Zman Greens): لا سلسلة من v4 — أي لقطة قديمة تبدأ من البذرة الجديدة', () => {
+  /** لقطة قديمة على هاتف المالك (عالم v3: حركات على المحفظة وتحويل منها). */
   function v3SnapshotWithWallet() {
     const base = initialState();
     const state = [
       { type: 'role/enter', role: 'owner' },
-      // حركة داخل على المحفظة
       { type: 'movement/save', input: { type: 'in', fund: 'wallet' as never, amount: 20_000, party: 'خالد الزعبي', note: 'قميص' } },
-      // حركة خارج على المحفظة
       { type: 'movement/save', input: { type: 'out', fund: 'wallet' as never, amount: 23_000, party: null, note: 'توصيل' } },
-      // تحويل من الكاش إلى المحفظة
       { type: 'movement/save', input: { type: 'transfer', from: 'cash', to: 'wallet' as never, amount: 5_000, party: null, note: 'تعبئة محفظة' } },
-      // تحويل من المحفظة إلى الحساب (يصير بعد الحذف من الحساب إلى نفسه)
       { type: 'movement/save', input: { type: 'transfer', from: 'wallet' as never, to: 'account', amount: 2_000, party: null, note: 'سحب من المحفظة للحساب' } },
     ].reduce((s, a) => reducer(s, a as SimAction), base);
     return state;
   }
 
-  it('حركات المحفظة الثلاث تصير على الحساب عند الفتح ولا حركة تضيع', () => {
-    const old = v3SnapshotWithWallet();
-    // اكتبها بلقطة v3 كما كانت على الجهاز
-    window.localStorage.setItem('micro-sim:v3', JSON.stringify({ version: 3, state: old }));
-    const loaded = loadState();
-    expect(loaded).not.toBeNull();
-    // كل حركات المحفظة الثلاث موجودة بعد الترحيل (لا يضيع منها شيء)
-    const notes = loaded!.movements.map((m) => m.note);
-    expect(notes).toContain('قميص');
-    expect(notes).toContain('توصيل');
-    expect(notes).toContain('تعبئة محفظة');
-    expect(notes).toContain('سحب من المحفظة للحساب');
-    // وكلها صارت على الحساب: fund أو from/to
-    for (const m of loaded!.movements) {
-      if (m.fund !== undefined) expect(m.fund).not.toBe('wallet');
-      if (m.from !== undefined) expect(m.from).not.toBe('wallet');
-      if (m.to !== undefined) expect(m.to).not.toBe('wallet');
-    }
-    // الحركتان العاديتان (قميص داخل وتوصيل خارج) صارتا على الحساب
-    const shirt = loaded!.movements.find((m) => m.note === 'قميص')!;
-    const delivery = loaded!.movements.find((m) => m.note === 'توصيل')!;
-    expect(shirt).toMatchObject({ type: 'in', fund: 'account' });
-    expect(delivery).toMatchObject({ type: 'out', fund: 'account' });
-  });
-
-  it('التحويل من الكاش إلى المحفظة صار من الكاش إلى الحساب، وتحويل المحفظة إلى الحساب صار من الحساب إلى نفسه وأثره صفر', () => {
+  it('لقطة v3 القديمة (عالم المحفظة) تُفتح بلا كسر وتبدأ من البذرة الجديدة — عالم البيانات تغيّر كله', () => {
     const old = v3SnapshotWithWallet();
     window.localStorage.setItem('micro-sim:v3', JSON.stringify({ version: 3, state: old }));
-    const loaded = loadState()!;
-    // التعبئة كانت من الكاش إلى المحفظة — صارت من الكاش إلى الحساب
-    const self = loaded.movements.find((m) => m.note === 'تعبئة محفظة')!;
-    expect(self.from).toBe('cash');
-    expect(self.to).toBe('account');
-    // وسحب المحفظة إلى الحساب صار من الحساب إلى نفسه — يبقى في السجل وأثره صفر
-    const toSelf = loaded.movements.find((m) => m.note === 'سحب من المحفظة للحساب')!;
-    expect(toSelf.from).toBe('account');
-    expect(toSelf.to).toBe('account');
-    expect(movementEffectOnFund(toSelf, 'account')).toBe(0);
+    // لا سلسلة من v4 (نمط v2 نفسه): null ← المتصل يفتح initialState()
+    // (البذرة الجديدة) فلا كسر ولا نصف حالة، وتظهر بيانات Zman Greens.
+    expect(loadState()).toBeNull();
+    const fresh = initialState();
+    expect(fresh.movements.length).toBeGreaterThan(0);
+    expect(fresh.movements.some((m) => m.party === 'معمل النور للشمع الخام والفتائل والعطور')).toBe(true);
   });
 
-  it('جلسة المطابقة عابرة لا تُحفظ أصلاً — لا شأن للترحيل بها', () => {
-    // saveState تسقط ui (ومنها recon) — فاللقطات الحقيقية بلا جلسة
-    // مطابقة، وإن وُجدت في لقطة يدوية فتبقى كما هي (ui لا تُقرأ).
+  it('لقطة v4 (عالم الياسمين بعد حذف المحفظة) كذلك تبدأ من البذرة الجديدة — لا ترحيل من v4', () => {
+    const v4State = reducer(initialState(), { type: 'role/enter', role: 'owner' });
+    window.localStorage.setItem('micro-sim:v4', JSON.stringify({ version: 4, state: v4State }));
+    expect(loadState()).toBeNull();
+  });
+
+  it('جلسة المطابقة عابرة لا تُحفظ أصلاً — والبذرة الجديدة تفتح نظيفة', () => {
     const snap = v3SnapshotWithWallet();
     window.localStorage.setItem('micro-sim:v3', JSON.stringify({ version: 3, state: snap }));
-    const loaded = loadState()!;
-    expect(loaded.ui.recon).toBeNull(); // hydrate يبدأ الشريحة العابرة نظيفة
+    expect(loadState()).toBeNull();
+    expect(initialState().ui.recon).toBeNull(); // الشريحة العابرة تبدأ نظيفة
   });
 
   it('لقطة v2 القديمة (قبل المحفظة أصلاً) ما زالت تبدأ من البذرة — لا سلسلة لها', () => {

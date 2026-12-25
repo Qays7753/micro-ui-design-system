@@ -30,7 +30,7 @@ async function enterOwner() {
     </SimProvider>,
   );
   await waitFor(() => expect(document.querySelector('[data-sim-role-screen]')).toBeTruthy(), { timeout: 2500 });
-  await press(screen.getByText('ورشة الياسمين للخياطة'));
+  await press(screen.getByText('Zman Greens'));
   await act(async () => {
     await new Promise((r) => setTimeout(r, 300));
   });
@@ -125,7 +125,8 @@ describe('نماذج العمليات (P-63/P-64/P-65/P-66) — السلك من 
   it('وضع المطابقة: ورقة المطابقة تفتح من زرها في شاشة اليوم وتعرض المسجّل وخياراته', async () => {
     // قرار المالك 24/12/2026: حُذفت المحفظة (كانت الصندوق السالب في
     //  البذرة) — بطاقة الموقف «تحت الصفر» تُحرَس ببيانات اختبار: تحويل
-    //  مزروع 300 د من الكاش يجعله سالباً والإجمالي كما هو (النمط القائم).
+    //  مزروع 950 د من الكاش يجعله سالباً والإجمالي كما هو (النمط القائم —
+    //  القرار 92: رصيد الكاش 892.750 فالزرع 950 د يبقيه تحت الصفر).
     const base = (await import('../../../state/initial')).initialState();
     const { DATA_VERSION } = await import('../../../state/storage');
     window.localStorage.setItem(
@@ -133,7 +134,7 @@ describe('نماذج العمليات (P-63/P-64/P-65/P-66) — السلك من 
       JSON.stringify({
         version: DATA_VERSION,
         state: {
-          movements: [...base.movements, { ...base.movements[0]!, id: 'اختبار-تحويل-سالب', op: 'transfer' as const, date: '2026-11-28', time: '08:00', type: 'transfer' as const, from: 'cash' as const, to: 'account' as const, amount: 300_000, party: null, note: 'اختبار', saved: true }],
+          movements: [...base.movements, { ...base.movements[0]!, id: 'اختبار-تحويل-سالب', op: 'transfer' as const, date: '2026-11-28', time: '08:00', type: 'transfer' as const, from: 'cash' as const, to: 'account' as const, amount: 950_000, party: null, note: 'اختبار', saved: true }],
         },
       }),
     );
@@ -184,7 +185,7 @@ describe('فحص المنسق 0.19.0 — النماذج الأربعة (الاف
     expect(pressedFundIn('الصندوق')).toBe('الحساب');
   });
 
-  it('جدول حقول P-63: اسم له خطوط مفتوحة ← المبلغ يُعبّى بكامل المتبقي (سلمى الحوراني 45.000 د)', async () => {
+  it('جدول حقول P-63: اسم له خطوط مفتوحة ← المبلغ يُعبّى بكامل المتبقي (سلمى الحوراني 187.500 د)', async () => {
     await openByQuickAction('تحصيل');
     await waitFor(() => expect(document.querySelector('.mds-sheet-title')?.textContent).toBe('تحصيل أو سداد'));
     const input = document.querySelector<HTMLInputElement>('.mds-name-field input');
@@ -194,12 +195,12 @@ describe('فحص المنسق 0.19.0 — النماذج الأربعة (الاف
       await new Promise((r) => setTimeout(r, 60));
     });
     // د1: متبقي 45000 فلس = 45 د — كامل المتبقي معبّى (عرض الحقل بثلاث
-    // خانات: 45.000) قابلًا للتعديل.
+    // خانات: 187.500) قابلًا للتعديل.
     const amount = screen.getByLabelText('المبلغ') as HTMLInputElement;
-    expect(amount.value).toBe('45.000');
+    expect(amount.value).toBe('187.500');
     // وكتابة المستخدم تُحترم: تعديل المبلغ لا يُداس بتغيير الاسم بعده.
     fireEvent.change(amount, { target: { value: '20' } });
-    fireEvent.change(input!, { target: { value: 'أبو محمد (بقالة النور)' } });
+    fireEvent.change(input!, { target: { value: 'أبو محمد (محل النور للهدايا)' } });
     await act(async () => {
       await new Promise((r) => setTimeout(r, 60));
     });
@@ -235,11 +236,11 @@ describe('فحص المنسق 0.19.0 — النماذج الأربعة (الاف
     expect(pickers.length).toBeGreaterThanOrEqual(2);
     const selectedIn = (root: Element | null | undefined) =>
       root?.querySelector('[role="radio"][aria-checked="true"]')?.textContent ?? '';
-    // الافتراضي: من درج الكاش (رصيده 271.250) إلى الحساب (رصيده 327.250).
+    // الافتراضي: من درج الكاش (رصيده 892.750) إلى الحساب (رصيده 1.379.000).
     expect(selectedIn(pickers[0])).toContain('درج الكاش');
-    expect(selectedIn(pickers[0])).toMatch(/271/);
+    expect(selectedIn(pickers[0])).toMatch(/892/);
     expect(selectedIn(pickers[1])).toContain('الحساب');
-    expect(selectedIn(pickers[1])).toMatch(/324/); // قرار المالك: ح8/ح9 في الحساب (324.250)
+    expect(selectedIn(pickers[1])).toMatch(/1,379/); // رصيد الحساب 1.379.000
     expect(document.querySelector('.mds-sheet .mds-action-bar button')?.textContent).toBe('حفظ');
     // زر التبديل يقلب الصندوقين فورًا (زر المكتبة يعمل باللمس لا click).
     await press(screen.getByRole('button', { name: 'تبديل الصندوقين' }));

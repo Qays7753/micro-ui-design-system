@@ -54,14 +54,15 @@ function renderApp() {
 /** Renders and enters the owner role → «مشروع اليوم». */
 async function enterOwner() {
   renderApp();
-  await press(screen.getByText('ورشة الياسمين للخياطة'));
+  await press(screen.getByText('Zman Greens'));
 }
 
-/** زرع تحويل اختباري كبير (300 د) من درج الكاش إلى الحساب يجعل رصيد
- *  الكاش −28.750 د (تحت الصفر) دون مسّ الإجمالي 595.500 د — قرار المالك
+/** زرع تحويل اختباري كبير (900 د) من درج الكاش إلى الحساب يجعل رصيد
+ *  الكاش −7.250 د (تحت الصفر) دون مسّ الإجمالي 2.271.750 د — قرار المالك
  *  24/12/2026: حُذفت المحفظة (كانت الصندوق السالب في البذرة) واختبارات
  *  «تحت الصفر» لا تُضعف فتُعطى بيانات اختبار بصندوق سالب. النمط القائم:
- *  كتابة الحالة في localStorage قبل render. */
+ *  كتابة الحالة في localStorage قبل render. (القرار 92: الرصيد الجديد
+ *  892.750 فالتحويل 900 د يبقيه تحت الصفر.) */
 function plantNegativeCash() {
   const base = initialState();
   const transfer = {
@@ -73,7 +74,7 @@ function plantNegativeCash() {
     type: 'transfer' as const,
     from: 'cash' as const,
     to: 'account' as const,
-    amount: 300_000,
+    amount: 900_000,
     party: null,
     note: 'اختبار: صندوق سالب',
     saved: true,
@@ -140,8 +141,8 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     //  نفسها — «في صندوقين» لا ثابتة) و«لك» (المستحقات وشارة «متأخر
     //  واحد» مكان الكلمة)، والمبلغان Money بفلس صغير ودائرة «لك» من
     //  direction.
-    expect(screen.getAllByText(/^595$/).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText(/\.500$/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/^2,271$/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/\.750$/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('معك الآن')).toBeTruthy();
     expect(screen.getByText('في صندوقين')).toBeTruthy();
     expect(screen.getByText('متأخر واحد')).toBeTruthy();
@@ -185,7 +186,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     const seq = kinds.filter((k) => k in rank).map((k) => rank[k]!);
     expect(seq).toEqual([...seq].sort((a, b) => a - b)); // ف-ت4
     expect(screen.getByText('المستحقات المتأخرة')).toBeTruthy();
-    expect(screen.getAllByText(/أبو محمد \(بقالة النور\)/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/أبو محمد \(محل النور للهدايا\)/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/مستحق سابق · منذ يومين/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('طلبات اليوم والغد')).toBeTruthy();
     // القرار 75 (ج.2): سطح واحد بعنوانين فرعيين — «اليوم» بالتراكوتا
@@ -233,7 +234,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     // القرار 85 §2.1: صف المسودة صار MovementRow — دائرة اتجاهه ولونه
     // وشارة «لم يُحفظ» (كان ObjectRow بتسمية «مسودة · …» ملحومة).
     const draftRow = [...document.querySelectorAll('.mds-movement-row')].find((el) =>
-      el.textContent?.includes('طباعة ملصق أسعار'),
+      el.textContent?.includes('رول طباعة UV DTF — تجربة'),
     );
     expect(draftRow).toBeTruthy();
     expect(draftRow!.textContent).toContain('لم يُحفظ');
@@ -289,9 +290,9 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     const againstRows = document.querySelectorAll('#finance-against-you .mds-balance-row');
     expect(forYouRows.length).toBe(3); // د1 سلمى، د2 أبو محمد، د5 خالد
     expect(againstRows.length).toBe(4); // د3 الخطيب، د6 أم جهاد، د7 سامر، د8 أبو محمد
-    // أ.3: الدفع الجزئي وحده يحمل نصه — د1 «دُفع 35.000 من 80.000 د»
+    // أ.3: الدفع الجزئي وحده يحمل نصه — د1 «دُفع 150.000 من 337.500 د»
     //  (79ز: الشكل الواحد بثلاث خانات دائماً)، والصفر (د2) بلا سطر دفع.
-    expect(forYouRows[0]!.textContent).toContain('دُفع 35.000 من 80.000 د');
+    expect(forYouRows[0]!.textContent).toContain('دُفع 150.000 من 337.500 د');
     expect(forYouRows[1]!.textContent).not.toContain('دُفع');
     expect(forYouRows[1]!.textContent).toContain('متأخر');
     // 75أ: الفاصل الرفيع بين صفوف القائمة من المكتبة (density=list).
@@ -355,9 +356,10 @@ describe('SA7أ — the owner screens (§5.1)', () => {
       const r = formatMoney(filsToMoneyString(fils), { texts: getMoneyTexts() });
       return `${r.sign}${r.int}${r.frac}`;
     };
-    expect(viaMoney(82_500)).toBe('82.500');
+    const forYou = 257_500;
     expect(viaMoney(1_472_000)).toBe('1,472.000');
-    expect(forYouTile.textContent).toContain(viaMoney(82_500));
+    expect(viaMoney(forYou)).toBe('257.500');
+    expect(forYouTile.textContent).toContain(viaMoney(forYou));
     expect(againstTile.textContent).toContain(viaMoney(1_472_000));
     // الوصف بصياغة القرار 88 §3/M01 في البطاقتين: «عند 3 زبائن»
     // و«لـ4 مورّدين» — اللام في مورّدين كما في المواصفة نفسها، والعدد
@@ -654,7 +656,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     // القرار 83 (فحص المكوّنات 25/12/2026): لا رقم داخلي في أي عنوان —
     // الدين بطرفه، والتوصيل بوجهته، والحركة بمنتجها أو وصفها
     // (الطرف ثم الملاحظة ثم ورد العملية — نمط عنوان الصف نفسه).
-    expect(screen.getByTestId('titles').textContent).toBe('طلب 1175|درج الكاش|أبو محمد (بقالة النور)|إلى الزرقاء، حي معصوم|تحويل نهاية الأسبوع إلى الحساب|طباعة ملصق أسعار|توصيل قماش للمتعاونة');
+    expect(screen.getByTestId('titles').textContent).toBe('طلب 1175|درج الكاش|أبو محمد (محل النور للهدايا)|إلى الزرقاء، حي معصوم|تحويل نهاية الأسبوع إلى الحساب|رول طباعة UV DTF — تجربة|توصيل زريعة وتربة من المشتل');
   });
 
   test('the needs-you selectors: the fixed order from the live data (كلمات مانج)', () => {
@@ -672,7 +674,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
         { id: '1172', project: 'yasmine', status: 'deliveredUnpaid', content: 'عباءة مطرزة', customer: 'سلمى الحوراني' },
       ],
       debts: [
-        { id: 'د2', party: 'أبو محمد (بقالة النور)', side: 'forYou', overdue: true, settled: false, remaining: 12500, since: '2026-11-25' },
+        { id: 'د2', party: 'أبو محمد (محل النور للهدايا)', side: 'forYou', overdue: true, settled: false, remaining: 12500, since: '2026-11-25' },
         { id: 'د1', party: 'سلمى الحوراني', side: 'forYou', overdue: false, settled: false, since: '2026-11-20' },
       ],
       movements: [
@@ -686,7 +688,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(needs).toEqual(['quote', 'overdueReceivable', 'negativeFund', 'incomplete', 'deliveredUnpaid', 'proposal', 'draft']);
     // مانج P-10's س.overdue_receivable: «{name}: {amount} منذ {age}».
     const line = todayNeedsYouList(state).find((n) => n.kind === 'overdueReceivable')!.line;
-    expect(line).toContain('أبو محمد (بقالة النور): 12.500 د · منذ يومين');
+    expect(line).toContain('أبو محمد (محل النور للهدايا): 12.500 د · منذ يومين');
     const finance = financeNeedsYou(state).map((n) => n.kind);
     expect(finance).toEqual(['draft', 'overdueReceivable']);
   });
@@ -725,7 +727,7 @@ describe('146: quickProject renders for EVERY role (decision 56 — the supplier
 
   it('usageChoice likewise renders outside the guest branch', async () => {
     renderApp();
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     await settleTransition();
     // المالك لا يمر بها فعلياً — الموجّه وحده يُفحص بالتصريح المباشر:
     // الشاشة المشتركة يجب أن تُرسم لأي دور يصل إليها (البند 146).

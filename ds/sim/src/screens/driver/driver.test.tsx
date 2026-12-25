@@ -71,7 +71,7 @@ describe('المجموعة 4 — واجهة السائق (الجزء 9)', () => 
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
-    expect(screen.getByText('طلب جديد من ورشة الياسمين.')).toBeTruthy();
+    expect(screen.getByText('طلب جديد من Zman Greens.')).toBeTruthy();
     expect(screen.getAllByText('وافق').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('اعتذر')).toBeTruthy();
     // قسم المشروع أولًا (13.4.2).
@@ -138,7 +138,7 @@ test('D-05 (خطة 1.3): طلبان في مجموعة واحدة — صف أفع
   // المالك يحجز توصيلاً ثانياً عند عمر — الطلب الأول B-20931 (الياسمين،
   // اليوم 27/11) في البذرة، والحجز الجديد بنفس المشروع واليوم.
   renderApp();
-  await press(screen.getByText('ورشة الياسمين للخياطة'));
+  await press(screen.getByText('Zman Greens'));
   await press(screen.getAllByRole('tab').find((b) => b.textContent === 'التوصيل')!);
   await press(screen.getByRole('button', { name: 'دليل السائقين' }));
   await press(screen.getByText('عمر الزعبي'));
@@ -184,7 +184,7 @@ test('D-05 (خطة 1.3): طلبان في مجموعة واحدة — صف أفع
   expect(screen.getByText('طلبان')).toBeTruthy();
   // الضغط يفتح D-07 لمجموعة الياسمين.
   await press(approveAll!);
-  expect(screen.getByText('وافق على طلبات ورشة الياسمين للخياطة')).toBeTruthy();
+  expect(screen.getByText('وافق على طلبات Zman Greens')).toBeTruthy();
 });
 
 test('D-03/D-04 (إصلاح الأسلاك): بعد الإرسال المقدمة تعرض الحالة، والقبول يفتح «مرحباً بك» بمهام أول يوم — كانت D-04 بلا طريق إليها', async () => {
@@ -199,7 +199,7 @@ test('D-03/D-04 (إصلاح الأسلاك): بعد الإرسال المقدم�
   // (1) قيد المراجعة: «قدّم كسائق» يفتح D-03 لا صفحة البدء.
   window.localStorage.setItem(`micro-sim:v${DATA_VERSION}`, JSON.stringify({ version: DATA_VERSION, state: { driverApply: applyOf('review') } }));
   renderApp();
-  await press(screen.getByText('ورشة الياسمين للخياطة'));
+  await press(screen.getByText('Zman Greens'));
   await press(screen.getByRole('button', { name: 'القائمة' }));
   await press(screen.getByText('قدّم كسائق'));
   expect(screen.getByText('طلبك لدى الإدارة')).toBeTruthy();
@@ -209,7 +209,7 @@ test('D-03/D-04 (إصلاح الأسلاك): بعد الإرسال المقدم�
   // (2) القبول: نفس المدخل يفتح D-04 «مرحباً بك» برقمه ومهام أول يوم.
   window.localStorage.setItem(`micro-sim:v${DATA_VERSION}`, JSON.stringify({ version: DATA_VERSION, state: { driverApply: applyOf('accepted') } }));
   renderApp();
-  await press(screen.getByText('ورشة الياسمين للخياطة'));
+  await press(screen.getByText('Zman Greens'));
   await press(screen.getByRole('button', { name: 'القائمة' }));
   await press(screen.getByText('قدّم كسائق'));
   expect(screen.getByText('أنت سائق في مايكرو')).toBeTruthy();

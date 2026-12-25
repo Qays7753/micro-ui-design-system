@@ -75,7 +75,7 @@ describe('S-مراجع — الشاشات المشتركة (خطة 1.4)', () => 
         <App />
       </SimProvider>,
     );
-    await enterRole('ورشة الياسمين للخياطة');
+    await enterRole('Zman Greens');
     // إلى التوصيل ← ملف عمر ← نموذج الحجز (رحلة ر-ص1 نفسها) حتى O-07.
     const tab = screen.getAllByRole('tab').find((b) => b.textContent?.includes('التوصيل'))!;
     await press(tab);

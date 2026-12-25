@@ -56,7 +56,7 @@ function plantBelowZero(date = '2026-11-28') {
     time: '23:59',
     type: 'out' as const,
     fund: 'cash' as const,
-    amount: 350_000,
+    amount: 950_000,
     party: null,
     note: 'اختبار: عبور الصفر',
     saved: true,
@@ -74,7 +74,7 @@ async function enterMovements() {
       <App />
     </SimProvider>,
   );
-  await press(screen.getByText('ورشة الياسمين للخياطة'));
+  await press(screen.getByText('Zman Greens'));
   const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'المالية')!;
   await press(tab);
   await settleTransition();
@@ -114,7 +114,7 @@ describe('القرار 85 — الحركات (§2.1)', () => {
     // المسودة صفّ في يومها: دائرة اتجاهها ولونه وشارة «لم يُحفظ» (§2.1)
     const day27 = head27.closest('.sim-mov-group')!;
     const draftRow = [...day27.querySelectorAll('.mds-movement-row')].find((r) =>
-      r.textContent?.includes('طباعة ملصق أسعار'),
+      r.textContent?.includes('رول طباعة UV DTF — تجربة'),
     )!;
     expect(draftRow).toBeTruthy();
     expect(draftRow.textContent).toContain('لم يُحفظ');
@@ -149,7 +149,7 @@ describe('القرار 85 — الحركات (§2.1)', () => {
         <App />
       </SimProvider>,
     );
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     // الإخفاء من لوحة الحساب (Toggle هو الصف — النمط القائم في screens.test)
     await press(screen.getByRole('button', { name: 'القائمة' }));
     await screen.findByText('مشاريعي');
@@ -199,7 +199,7 @@ describe('القرار 85 — الحركات (§2.1)', () => {
         <App />
       </SimProvider>,
     );
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     const tab2 = screen.getAllByRole('tab').find((b) => b.textContent === 'المالية')!;
     await press(tab2);
     await settleTransition();
@@ -218,7 +218,7 @@ describe('القرار 85 — المالية (§2.2/§2.3)', () => {
         <App />
       </SimProvider>,
     );
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'المالية')!;
     await press(tab);
     await settleTransition();
@@ -238,7 +238,7 @@ describe('القرار 85 — المالية (§2.2/§2.3)', () => {
     expect(forRow?.className).toContain('mds-balance-row--in');
     expect(forRow?.querySelector('.mds-money--in')).toBeTruthy();
     const againstRow = [...body!.querySelectorAll('#finance-against-you .mds-balance-row')].find((r) =>
-      r.textContent?.includes('مؤسسة الخطيب'),
+      r.textContent?.includes('معمل النور'),
     );
     expect(againstRow?.className).toContain('mds-balance-row--out');
     expect(againstRow?.querySelector('.mds-money--out')).toBeTruthy();
@@ -255,12 +255,12 @@ describe('القرار 85 — المالية (§2.2/§2.3)', () => {
     // −78.750) رصيده بإشارته الحقيقية «−» بلون المشكلة من Money نفسها،
     // وشارة «تحت الصفر» مكان الكلمة تحت الرقم (القرار 88 §1/§5).
     expect(cashTile!.querySelector('.mds-money--below')).toBeTruthy();
-    expect(cashTile!.textContent).toContain('−78.750');
+    expect(cashTile!.textContent).toContain('−57.250');
     expect(cashTile!.querySelector('.mds-tile-line .mds-status-badge')?.textContent).toBe('تحت الصفر');
 
     // §2.1: مسودة «يحتاجك» MovementRow — دائرة اتجاهها وشارة «لم يُحفظ»
     const draftRow = [...body!.querySelectorAll('.mds-movement-row')].find((r) =>
-      r.textContent?.includes('طباعة ملصق أسعار'),
+      r.textContent?.includes('رول طباعة UV DTF — تجربة'),
     );
     expect(draftRow).toBeTruthy();
     expect(draftRow!.className).toContain('mds-movement-row--out');
@@ -274,7 +274,7 @@ describe('القرار 85 — المالية (§2.2/§2.3)', () => {
         <App />
       </SimProvider>,
     );
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     await press(screen.getByRole('button', { name: 'القائمة' }));
     await screen.findByText('مشاريعي');
     const toggle = document.querySelector('.mds-side-panel .mds-toggle-input') as HTMLInputElement;
@@ -319,7 +319,7 @@ describe('القرار 85 — الأوراق (ورقة الحركة والدين
         <App />
       </SimProvider>,
     );
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'المالية')!;
     await press(tab);
     await settleTransition();
@@ -339,13 +339,13 @@ describe('القرار 85 — الأوراق (ورقة الحركة والدين
     expect(totalRow.querySelector('.mds-money--in, .mds-money--out')).toBeNull();
     expect(paidRow.querySelector('.mds-money--in')).toBeTruthy();
     expect(remainRow.querySelector('.mds-money--in')).toBeTruthy();
-    // أغلق الورقة ثم دين «عليك» (مؤسسة الخطيب — د3): بترولي
+    // أغلق الورقة ثم دين «عليك» (معمل النور — د3): بترولي
     fireEvent.keyDown(document, { key: 'Escape' });
     await act(async () => {
       await new Promise((r) => setTimeout(r, 300));
     });
     const againstRow = [...document.querySelectorAll('#finance-against-you .mds-balance-row')].find((r) =>
-      r.textContent?.includes('مؤسسة الخطيب'),
+      r.textContent?.includes('معمل النور'),
     )!;
     await press(againstRow);
     const againstSheet = [...document.querySelectorAll('.mds-object-sheet')].at(-1)!;
@@ -390,11 +390,11 @@ describe('القرار 85 — الأوراق (ورقة الحركة والدين
         <App />
       </SimProvider>,
     );
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'المالية')!;
     await press(tab);
     await settleTransition();
-    // درج الكاش تحت الصفر ببيانات الاختبار: رأس الورقة «−78.750» حمراء
+    // درج الكاش تحت الصفر ببيانات الاختبار: رأس الورقة «−57.250» حمراء
     // وشارة «تحت الصفر» (الورقة من بطاقة «الكاش» — لا صف محفظة بعد اليوم)
     const cashTile = [...document.querySelectorAll('#finance-funds .mds-tile')]
       .find((t) => t.querySelector('.mds-tile-header-label')?.textContent === 'الكاش')!;
@@ -411,7 +411,7 @@ describe('القرار 85 — الأوراق (ورقة الحركة والدين
     expect(crossed.length).toBe(1);
     expect(crossed[0]!.textContent).toContain('اختبار: عبور الصفر');
 
-    // ف10: إيداع 100.000 على درج الكاش — يعود «21.250» عادياً وتزول الشارة.
+    // ف10: إيداع 100.000 على درج الكاش — يعود «42.750» عادياً وتزول الشارة.
     // أزرار الدرج الأصلي click (لا pointer — QuickActions onClick).
     fireEvent.keyDown(document, { key: 'Escape' });
     await act(async () => {
@@ -432,7 +432,7 @@ describe('القرار 85 — الأوراق (ورقة الحركة والدين
     const cashAfter = [...document.querySelectorAll('#finance-funds .mds-tile')]
       .find((t) => t.querySelector('.mds-tile-header-label')?.textContent === 'الكاش')!;
     expect(cashAfter.querySelector('.mds-money--below')).toBeNull();
-    expect(cashAfter.textContent).toContain('21.250');
+    expect(cashAfter.textContent).toContain('42.750');
     // وفي «الحركات»: شارة العبور زالت (رجع الصندوق — §2.1)
     await press(screen.getAllByText('الكل')[0]!);
     await settleTransition();
@@ -451,7 +451,7 @@ describe('القرار 85 — مبالغ السائقين وراجع فلوسك 
         <App />
       </SimProvider>,
     );
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'التوصيل')!;
     await press(tab);
     await settleTransition();
@@ -536,7 +536,7 @@ describe('القرار 85 — مبالغ السائقين وراجع فلوسك 
         <App />
       </SimProvider>,
     );
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'المالية')!;
     await press(tab);
     await settleTransition();

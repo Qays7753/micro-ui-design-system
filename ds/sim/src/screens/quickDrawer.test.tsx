@@ -38,7 +38,7 @@ async function press(el: Element) {
 /** قيم البداية (§5.2.2 بعد قرار المالك 24/12/2026 — صندوقان فقط):
  *  الكاش 271.250 والحساب 324.250 (ح8/ح9 فيه بعد نقل المحفظة)
  *  والإجمالي 595.500 — كل تدفق يبدأ من بذرة نظيفة فتُحسب أرقامه حرفياً. */
-const TOTAL0 = '595.500';
+const TOTAL0 = '2,271.750';
 
 async function settle(ms = 300) {
   await act(async () => {
@@ -58,7 +58,7 @@ function renderApp() {
 async function enterOwner() {
   renderApp();
   await waitFor(() => expect(document.querySelector('[data-sim-role-screen]')).toBeTruthy(), { timeout: 2500 });
-  await press(screen.getByText('ورشة الياسمين للخياطة'));
+  await press(screen.getByText('Zman Greens'));
   await settle(300);
 }
 
@@ -169,7 +169,7 @@ const FLOWS: { value: string; label: string; run: (screen9: 'today' | 'finance')
       expect(screen.getByText('هل حصّلت مبلغاً الآن؟')).toBeTruthy();
       await addLine('صينية كنافة', '10.000');
       await saveBar('حفظ وتم التسليم');
-      expect(totalText()).toBe('605.500'); // +10.000
+      expect(totalText()).toBe('2,281.750'); // +10.000
     },
   },
   {
@@ -185,7 +185,7 @@ const FLOWS: { value: string; label: string; run: (screen9: 'today' | 'finance')
       await press(prior);
       type(/المبلغ/, '5.000');
       await saveBar();
-      expect(totalText()).toBe('600.500'); // +5.000
+      expect(totalText()).toBe('2,276.750'); // +5.000
     },
   },
   {
@@ -197,7 +197,7 @@ const FLOWS: { value: string; label: string; run: (screen9: 'today' | 'finance')
       type(/المبلغ/, '3.000');
       await press(screen.getByText('مواد وتغليف'));
       await saveBar();
-      expect(totalText()).toBe('592.500'); // −3.000
+      expect(totalText()).toBe('2,268.750'); // −3.000
     },
   },
   {
@@ -212,7 +212,7 @@ const FLOWS: { value: string; label: string; run: (screen9: 'today' | 'finance')
       type(/اسم العميل/, 'ليلى نصر');
       // الدفعة الافتراضية «المبلغ كاملاً» — دفعة مقدمة على طلب الغد.
       await saveBar('حفظ');
-      expect(totalText()).toBe('605.500'); // دفعة مقدمة +10.000
+      expect(totalText()).toBe('2,281.750'); // دفعة مقدمة +10.000
       if (which === 'today') {
         // والطلب نفسه في مجموعة «غداً» من «طلبات اليوم والغد» (صفه
         // باسم عميلته — البند في ورقته).
@@ -236,7 +236,7 @@ const FLOWS: { value: string; label: string; run: (screen9: 'today' | 'finance')
       await press(screen.getByRole('checkbox', { name: /التزام سابق/ }));
       type(/المبلغ/, '4.000');
       await saveBar();
-      expect(totalText()).toBe('591.500'); // −4.000
+      expect(totalText()).toBe('2,267.750'); // −4.000
     },
   },
   {
@@ -249,7 +249,7 @@ const FLOWS: { value: string; label: string; run: (screen9: 'today' | 'finance')
       expect(checkedRadioIn('النوع')).toContain('سحب شخصي');
       type(/المبلغ/, '4.000');
       await saveBar();
-      expect(totalText()).toBe('591.500'); // −4.000
+      expect(totalText()).toBe('2,267.750'); // −4.000
     },
   },
   {
@@ -262,7 +262,7 @@ const FLOWS: { value: string; label: string; run: (screen9: 'today' | 'finance')
       expect(checkedRadioIn('المصدر')).toContain('من مالي الشخصي');
       type(/المبلغ/, '6.000');
       await saveBar();
-      expect(totalText()).toBe('601.500'); // +6.000
+      expect(totalText()).toBe('2,277.750'); // +6.000
     },
   },
   {
@@ -278,8 +278,8 @@ const FLOWS: { value: string; label: string; run: (screen9: 'today' | 'finance')
         expect(totalText()).toBe(TOTAL0); // الإجمالي كما هو
         await goFinance();
       }
-      expect(fundTile('الكاش')).toContain('226.250'); // 271.250 − 45 (بطاقة «الكاش» — القرار 88 §3/M01)
-      expect(fundTile('الحساب')).toContain('369.250'); // 324.250 + 45 (قرار المالك: ح8/ح9 في الحساب)
+      expect(fundTile('الكاش')).toContain('847.750'); // 892.750 − 45 (بطاقة «الكاش» — القرار 88 §3/M01)
+      expect(fundTile('الحساب')).toContain('1,424.000'); // 1.379.000 + 45
     },
   },
 ];

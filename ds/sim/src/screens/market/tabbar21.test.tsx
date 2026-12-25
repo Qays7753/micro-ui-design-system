@@ -65,7 +65,7 @@ async function enterSupplier() {
 
 async function enterOwner() {
   renderApp();
-  await press(screen.getByText('ورشة الياسمين للخياطة'));
+  await press(screen.getByText('Zman Greens'));
   await press(screen.getByRole('tab', { name: 'السوق' }));
   expect(at()).toBe('market');
 }
