@@ -136,10 +136,14 @@ function SingleFundRow({
 }
 
 /** The 2-4 form: the label above the single-choice chips. ع3 (فحص
- *  المكوّنات 25/12/2026): with exactly TWO funds the row is the PAIR
- *  form — the two chips share the row equally with no scrolling and no
- *  clipping (the balance sits beside the name when it fits, below it
- *  when tight); three or more keep the documented horizontal scroll. */
+ *  المكوّنات 25/12/2026) + بوابة النشر 25/12 (البند 3): with exactly
+ *  TWO funds the row is the PAIR form — the two chips share the row
+ *  equally with no scrolling and no clipping, and the stack is a COLUMN
+ *  in both chips (the name on its line, the balance a full line under
+ *  it): the free wrap left the two chips in two shapes on 360 (one
+ *  balance dropped to 60, the other stayed beside at 48), so the drop
+ *  is no longer each chip's own decision — one shape, one height.
+ *  Three or more keep the documented horizontal scroll. */
 function ChipsForm({
   label,
   items,
@@ -229,9 +233,10 @@ function FundChip({
       {fund.leading !== undefined ? (
         <span className="mds-fund-chip-icon" aria-hidden="true">{fund.leading}</span>
       ) : null}
-      {/* ع3: الاسم والرصيد في كومة واحدة — بجانب بعضهما حين يتسعان،
-          والرصيد تحت الاسم حين يضيق (صيغة الصندوقين)؛ في صف التمرير
-          (3+) الكومة نفسها تُعرض سطراً واحداً كما كان. */}
+      {/* ع3 + بوابة النشر (البند 3): الاسم والرصيد في كومة عمودية واحدة
+          في صيغة الصندوقين — الرصيد سطر كامل تحت الاسم في الرقاقتين
+          معاً فالشكل والارتفاع واحدان دائماً؛ في صف التمرير (3+) الكومة
+          نفسها تُعرض سطراً واحداً كما كان. */}
       <span className="mds-fund-chip-stack">
         <span className="mds-filter-chip-label mds-fund-chip-name">{fund.label}</span>
         {fund.balance !== undefined ? (
