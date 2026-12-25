@@ -81,12 +81,13 @@ SIGNAL_JS = """
   // BANNED (proven by the bad fixture: a non-chart svg with a signal
   // fill still fails m18/m20).
   const CHART_ROOTS = '.mds-chart-line-svg, .mds-chart-bars, .mds-chart-compare, .mds-chart-stacked, .mds-chart-ranked';
-  // القرار 91 (25/12/2026): ChartQuad رسم بيانات بلا svg — أعمدته spans داخل
-  // .mds-chart-quad وحدها، حبر بيانات §8.0 على حقل الرسم الحيادي نفسه
-  // (status-neutral-bg — ملف النموذج §2.4 كما نُسخ حرفياً)، لا إشارة واجهة.
-  // الإعفاء يُلحق جذر الرسم بالقائمة نفسها حرفياً: عنصر داخل .mds-chart-quad
-  // وحدها يُعفى؛ وكل svg آخر وكل عنصر خارج الجذر يبقى خاضعاً للبوابة كما هو.
-  const CHART_HTML_ROOTS = '.mds-chart-quad';
+  // القرار 91 (25/12/2026): رسوم chart-kit بلا svg — ChartQuad أعمدتها وChartRing
+  // أجزاؤها وعيّنتها (swatch) spans داخل جذريهما وحدهما، حبر بيانات §8.0
+  // على حقل الرسم (status-neutral-bg — ملف النموذج نفسه §2.4/§2.5 كما نُسخ
+  // حرفياً)، لا إشارة واجهة. الإعفاء يُلحق جذري الرسمين بالقائمة نفسها
+  // حرفياً: عنصر داخل .mds-chart-quad أو .mds-chart-ring وحدهما يُعفى؛ وكل
+  // svg آخر وكل عنصر خارج الجذرين يبقى خاضعاً للبوابة كما هو.
+  const CHART_HTML_ROOTS = '.mds-chart-quad, .mds-chart-ring';
   const isChartData = (el) => {
     if (el.closest && el.closest(CHART_HTML_ROOTS)) return true;
     const tag = el.tagName.toLowerCase();
