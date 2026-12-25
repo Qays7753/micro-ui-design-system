@@ -6,26 +6,10 @@
  * InlineBanner في مكان النتيجة بلا رقم، يختفي عند تعديل مدخل.
  */
 import { useRef, useState } from 'react';
-import {
-  ActionBar,
-  AmountField,
-  Button,
-  ExpandIcon,
-  InlineBanner,
-  Radio,
-  Sheet,
-  ObjectRow,
-} from '@micro/ds';
-import { ContextBarShell, moneyText } from '../parts';
+import { ActionBar, AmountField, Button, ExpandIcon, InlineBanner, Radio, Sheet, ObjectRow,  } from '@micro/ds';
+import { dinarText, ContextBarShell, moneyText } from '../parts';
 import { SimActionBar } from '../../shell/SimActionBar';
-import {
-  PERIOD_LABELS,
-  computeSalesQuantity,
-  salesQuantityErrors,
-  unitCount,
-  type SalesPeriod,
-  type SalesQuantityInput,
-} from '../../tools/planning';
+import { PERIOD_LABELS, computeSalesQuantity, salesQuantityErrors, unitCount, type SalesPeriod, type SalesQuantityInput,  } from '../../tools/planning';
 import { ToolResultSurface, focusResultName, isOldResult, toolEnterKey, useRestart, useToolSession } from './ToolShared';
 import './tools.css';
 
@@ -165,7 +149,7 @@ export function QuantityScreen() {
             label={draft.target != null ? 'العدد التقديري للتغطية والربح' : 'العدد التقديري لتغطية المصاريف'}
             value={unitCount(result.units)}
             detail={[
-              { label: 'كل بيع يساهم بـ', value: `${moneyText(result.contribution)} د` },
+              { label: 'كل بيع يساهم بـ', value: `${dinarText(moneyText(result.contribution))}` },
               ...(result.coveringUnits != null
                 ? [{ label: 'منها لتغطية المصاريف', value: unitCount(result.coveringUnits) }]
                 : []),

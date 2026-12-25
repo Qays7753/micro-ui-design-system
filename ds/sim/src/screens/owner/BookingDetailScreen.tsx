@@ -10,6 +10,7 @@
  * مشكلة، التقييم، الإلغاء) تعيش في OwnerDecisionSheets وتُفتح من هنا
  * بمعرّفاتها.
  */
+import { dinarText } from '../parts';
 import {
   ContextBar,
   ContactBar,
@@ -84,7 +85,7 @@ export function BookingDetailScreen() {
   };
   // الرئيسي المسمّى بسعر (ص2/ص3): وافق بـ X د — قرار 34: ورقة تأكيد
   // تسمي المبلغ (U3 «يُلزم طرفاً آخر») لا تنفيذ مباشر.
-  const approveLabel = `وافق بـ ${moneyD(b.offeredPrice ?? 0)} د`;
+  const approveLabel = `وافق بـ ${dinarText(moneyD(b.offeredPrice ?? 0))}`;
   if (b.state === 'awaitingPriceApproval') {
     actions[approveLabel] = () => dispatch({ type: 'ui/openSheet', id: `approvePrice:${b.id}` });
   }

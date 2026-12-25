@@ -23,38 +23,12 @@
  *   «تغيّر».
  * - **O-13:** ورقة الاختيار بين السائق نفسه ولسائق آخر.
  */
-import {
-  ActionBar,
-  AmountField,
-  BackIcon,
-  Checkbox,
-  ConfirmSheet,
-  ContextBar,
-  DateQuickChips,
-  FilterChips,
-  IconButton,
-  InlineBanner,
-  KeyValueList,
-  Money,
-  ObjectRow,
-  PageHeader,
-  QuantityStepper,
-  Radio,
-  SegmentedControl,
-  SelectedIcon,
-  Sheet,
-  StatusBadge,
-  Surface,
-  TextArea,
-  TextField,
-  TimePicker,
-  Well,
-} from '@micro/ds';
+import { ActionBar, AmountField, BackIcon, Checkbox, ConfirmSheet, ContextBar, DateQuickChips, FilterChips, IconButton, InlineBanner, KeyValueList, Money, ObjectRow, PageHeader, QuantityStepper, Radio, SegmentedControl, SelectedIcon, Sheet, StatusBadge, Surface, TextArea, TextField, TimePicker, Well,  } from '@micro/ds';
 import type { SegmentOption } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { bookingNumber, driverNumber, moneyD } from '../../data/bookings';
-import { moneyText } from '../parts';
+import { dinarText, moneyText } from '../parts';
 import type { Booking } from '../../data/bookings';
 import { liveDriver, ScheduleBlock, loadSentence, RouteLineOf } from '../../delivery/parts';
 import { draftSameAgain } from '../../delivery/drafts';
@@ -240,7 +214,7 @@ export function BookingFormScreen() {
   const priceCaption = (() => {
     if (draft.kind === 'fullDay') return 'يحدد السائق السعر';
     if (!draft.to?.governorate) return 'اختر المحافظتين لترى السعر';
-    return expected != null ? `السعر المتوقع ${moneyD(expected)} د` : 'يحدد السائق السعر';
+    return expected != null ? `السعر المتوقع ${dinarText(moneyD(expected))}` : 'يحدد السائق السعر';
   })();
 
   return (

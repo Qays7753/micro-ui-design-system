@@ -30,6 +30,7 @@ import { dateDisplay, time12, filsToMoneyString } from '../format';
 import { formatMoney, getMoneyTexts } from '@micro/ds';
 import type { ProjectId } from './types';
 import { OWNER_CONTACT_PHONE } from './contact';
+import { dinarText } from '../screens/parts';
 
 /** لحظة تقييم المحاكاة الافتراضية: الجمعة 27/11/2026 11:00 ص. */
 export const SIM_NOW = '2026-11-27T11:00';
@@ -1235,10 +1236,10 @@ export function nextActionCard(b: Booking, viewer: 'owner' | 'driver', now: stri
         const pickupLine = t.pickup ? `الجلب ${dayDisplay(t.pickup)} ${clockOf(t.pickup)}. ` : '';
         if (b.expectedPrice != null && b.offeredPrice != null) {
           // ص2 — كان هناك سعر متوقع
-          return card('ص2', `وافق ${driver}، لكن بـ ${moneyD(b.offeredPrice)} د بدل ${moneyD(b.expectedPrice)} د.`, `${pickupLine}إن رفضت، يُلغى الطلب. وإن لم ترد، ينتهي ${clockOf(t.arrivalStart)}.`, { kind: 'action', label: `وافق بـ ${moneyD(b.offeredPrice)} د` }, ['ارفض'], ['بلّغ الإدارة']);
+          return card('ص2', `وافق ${driver}، لكن بـ ${moneyD(b.offeredPrice)} د بدل ${moneyD(b.expectedPrice)} د.`, `${pickupLine}إن رفضت، يُلغى الطلب. وإن لم ترد، ينتهي ${clockOf(t.arrivalStart)}.`, { kind: 'action', label: `وافق بـ ${dinarText(moneyD(b.offeredPrice))}` }, ['ارفض'], ['بلّغ الإدارة']);
         }
         // ص3 — لم يكن هناك سعر متوقع
-        return card('ص3', `وافق ${driver} بـ ${moneyD(b.offeredPrice ?? 0)} د.`, `${pickupLine}إن رفضت، يُلغى الطلب. وإن لم ترد، ينتهي ${clockOf(t.arrivalStart)}.`, { kind: 'action', label: `وافق بـ ${moneyD(b.offeredPrice ?? 0)} د` }, ['ارفض'], ['بلّغ الإدارة']);
+        return card('ص3', `وافق ${driver} بـ ${moneyD(b.offeredPrice ?? 0)} د.`, `${pickupLine}إن رفضت، يُلغى الطلب. وإن لم ترد، ينتهي ${clockOf(t.arrivalStart)}.`, { kind: 'action', label: `وافق بـ ${dinarText(moneyD(b.offeredPrice ?? 0))}` }, ['ارفض'], ['بلّغ الإدارة']);
       }
       case 'confirmed': {
         const noShowPassed = t.pickup ? isPast(shiftIso(t.pickup, 1), now) : false;

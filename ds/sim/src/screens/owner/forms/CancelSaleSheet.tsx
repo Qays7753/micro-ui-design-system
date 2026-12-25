@@ -13,7 +13,7 @@ import { ActionBar, AmountField, DateLine, FundPicker, SaveState, SegmentedContr
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../../state/store';
 import { FUNDS, SIM_TODAY, fundBalance, orderPaid } from '../../../data';
-import { moneyText as fmt } from '../../parts';
+import { dinarText, moneyText as fmt } from '../../parts';
 import type { FundId } from '../../../data/types';
 
 /** فلس من إدخال المستخدم: أرقام فقط، بلا كسور (المبلغ بالفلس مباشرة
@@ -56,7 +56,7 @@ export function CancelSaleSheet({ orderId, onDone }: { orderId: string; onDone: 
                   setKeepText(v);
                   setError(null);
                 }}
-                caption={`الدفعات ${fmt(prepaid)} د`}
+                caption={`الدفعات ${dinarText(fmt(prepaid))}`}
               />
               {boxes > 1 && remaining > 0 && refundMode === 'now' ? (
                 <FundPicker

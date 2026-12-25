@@ -16,28 +16,11 @@
  * (8) اختبار المتصفح يقيس كل ذلك على 360 و320 وبخط 200%
  * للحالات الخمس.
  */
-import {
-  ActionBar,
-  AmountField,
-  Button,
-  EntityMark,
-  OrderIcon,
-  FundPicker,
-  IconButton,
-  Money,
-  MovementRow,
-  ObjectRow,
-  ObjectSheet,
-  PaymentProgress,
-  Section,
-  Sheet,
-  StatusBadge,
-  Surface,
-} from '@micro/ds';
+import { ActionBar, AmountField, Button, EntityMark, OrderIcon, FundPicker, IconButton, Money, MovementRow, ObjectRow, ObjectSheet, PaymentProgress, Section, Sheet, StatusBadge, Surface,  } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../../state/store';
 import { FUNDS, MOVEMENT_OP_WORDS, SIM_TODAY, fundBalance, orderPaid } from '../../../data';
-import { moneyText as fmt, moneyText } from '../../parts';
+import { dinarText, moneyText as fmt } from '../../parts';
 import { dateDisplay } from '../../../format';
 import type { FundId, Movement, Order } from '../../../data/types';
 
@@ -212,7 +195,7 @@ export function OrderPage({ order, onDismiss }: { order: Order; onDismiss: () =>
           <Section label="الدفع">
             <Surface>
               {price > 0 ? (
-                <PaymentProgress value={moneyText(paid)} total={moneyText(price)} />
+                <PaymentProgress value={fmt(paid)} total={fmt(price)} />
               ) : null}
               {/* القرار 85 §2.5: المدفوع أخضر والباقي على
                *  الزبون أخضر — الصفان الجديدان تحت الشريط،
@@ -327,7 +310,7 @@ export function OrderPage({ order, onDismiss }: { order: Order; onDismiss: () =>
                     key={m.id}
                     label={m.party ?? opWord}
                     caption={fundName ? `${opWord} · ${fundName}` : opWord}
-                    value={moneyText(m.amount)}
+                    value={fmt(m.amount)}
                     direction={m.type === 'in' ? 'in' : 'out'}
                     time={dateDisplay(m.date) ?? undefined}
                     onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
@@ -478,7 +461,7 @@ function OrderActionSheet({
           label="المبلغ"
           value={amountText}
           onChange={setAmountText}
-          caption={`المتبقي ${fmt(remainder)} د`}
+          caption={`المتبقي ${dinarText(fmt(remainder))}`}
         />
         {boxes > 1 ? (
           <FundPicker

@@ -10,7 +10,7 @@ import { ActionBar, AmountField, DateLine, FundPicker, SaveState, SegmentedContr
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../../state/store';
 import { FUNDS, SIM_TODAY, fundBalance } from '../../../data';
-import { moneyText as fmt } from '../../parts';
+import { dinarText, moneyText as fmt } from '../../parts';
 import type { FundId } from '../../../data/types';
 
 function fils(text: string): number {
@@ -59,7 +59,7 @@ export function ReturnSheet({ orderId, onDone }: { orderId: string; onDone: () =
               setAmountText(v);
               setError(null);
             }}
-            caption={`صافي إيراد الطلب ${fmt(netRevenue)} د${outstanding > 0 ? ` · المتبقي على العميل ${fmt(outstanding)} د` : ''}`}
+            caption={`صافي إيراد الطلب ${fmt(netRevenue)} د${outstanding > 0 ? ` · المتبقي على العميل ${dinarText(fmt(outstanding))}` : ''}`}
           />
           {hasOutstanding ? (
             <>

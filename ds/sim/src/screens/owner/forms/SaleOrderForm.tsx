@@ -12,28 +12,13 @@
  * النموذج: «إظهار المزيد» يحته الحقول الاختيارية، وزر أساسي واحد
  * بحسب التاريخ). يحل محل NewOrderSheet.
  */
-import {
-  ActionBar,
-  AmountField,
-  Button,
-  Checkbox,
-  DateLine,
-  DateQuickChips,
-  FundPicker,
-  Money,
-  ObjectRow,
-  QuantityStepper,
-  SaveState,
-  SegmentedControl,
-  Sheet,
-  TextField,
-} from '@micro/ds';
+import { ActionBar, AmountField, Button, Checkbox, DateLine, DateQuickChips, FundPicker, Money, ObjectRow, QuantityStepper, SaveState, SegmentedControl, Sheet, TextField,  } from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../../state/store';
 import { nextOrderId } from '../../../state/reducer';
 import { FUNDS, SIM_TODAY, fundBalance } from '../../../data';
 import type { FundId } from '../../../data/types';
-import { moneyText as fmt } from '../../parts';
+import { dinarText, moneyText as fmt } from '../../parts';
 import { displayToIso, isoToDisplay } from '../../../format';
 
 /** بند الطلب: وصف، وكمية كسرية، ووحدة، وسعر وحدة. تكلفة الوحدة
@@ -223,7 +208,7 @@ function linesTitle(lines: readonly SaleLine[]): string {
                 setEditingLine(line);
               }}
             >
-              {`${p.name} · ${fmt(p.unitPrice)} د`}
+              {`${p.name} · ${dinarText(fmt(p.unitPrice))}`}
             </Button>
           ))}
           {matches.filter((d) => !productNames.has(d)).map((d) => (
@@ -441,14 +426,14 @@ function linesTitle(lines: readonly SaleLine[]): string {
               label="السعر النهائي"
               value={manualTotal ?? fmt(computedTotal)}
               onChange={(v) => setManualTotal(v)}
-              caption={expectedProfit !== null ? `الربح المتوقع ${fmt(expectedProfit)} د` : undefined}
+              caption={expectedProfit !== null ? `الربح المتوقع ${dinarText(fmt(expectedProfit))}` : undefined}
             />
           ) : (
             <AmountField
               label="السعر النهائي"
               value={manualTotal ?? fmt(computedTotal)}
               disabled
-              caption={expectedProfit !== null ? `الربح المتوقع ${fmt(expectedProfit)} د` : undefined}
+              caption={expectedProfit !== null ? `الربح المتوقع ${dinarText(fmt(expectedProfit))}` : undefined}
             />
           )
         ) : null}
