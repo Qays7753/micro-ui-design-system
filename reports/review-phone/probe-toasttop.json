@@ -1,0 +1,65 @@
+{
+  "results": {
+    "chromium-320": {
+      "w": 288,
+      "h": 60,
+      "radius": "20px",
+      "bg": "rgb(255, 255, 255)",
+      "media": [
+        44,
+        44
+      ],
+      "lineSize": "15px",
+      "lineClamp": "2",
+      "caption": "طحين أبيض 50 كغ · عمّان",
+      "action": false,
+      "overflowX": false
+    },
+    "chromium-360": {
+      "w": 320,
+      "h": 60,
+      "radius": "20px",
+      "bg": "rgb(255, 255, 255)",
+      "media": [
+        44,
+        44
+      ],
+      "lineSize": "15px",
+      "lineClamp": "2",
+      "caption": "طحين أبيض 50 كغ · عمّان",
+      "action": false,
+      "overflowX": false
+    },
+    "webkit-320": {
+      "w": 288,
+      "h": 60,
+      "radius": "20px",
+      "bg": "rgb(255, 255, 255)",
+      "media": [
+        44,
+        44
+      ],
+      "lineSize": "15px",
+      "lineClamp": "2",
+      "caption": "طحين أبيض 50 كغ · عمّان",
+      "action": false,
+      "overflowX": false
+    },
+    "webkit-360": {
+      "w": 320,
+      "h": 60,
+      "radius": "20px",
+      "bg": "rgb(255, 255, 255)",
+      "media": [
+        44,
+        44
+      ],
+      "lineSize": "15px",
+      "lineClamp": "2",
+      "caption": "طحين أبيض 50 كغ · عمّان",
+      "action": false,
+      "overflowX": false
+    }
+  },
+  "problems": []
+}

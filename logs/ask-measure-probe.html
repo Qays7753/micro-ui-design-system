@@ -1,0 +1,19 @@
+<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8">
+<link rel="stylesheet" href="dist/styles.css">
+<style>body{margin:0;background:#fff}</style></head><body>
+<span id="t" class="mds-type-body" style="display:inline-block;white-space:nowrap"></span>
+<div id="wrap" style="width:360px;padding:16px;box-sizing:border-box"></div>
+<script>
+const STRINGS = [
+  'كم بعت هذا الأسبوع من إجمالي المحصل كاملاً',
+  'وما أعلى يوم مبيعات في الشهر الحالي لديك',
+  'قارن صافي هذا الأسبوع بالشهر الماضي كاملاً',
+  'كم صافي الحركة في درج الكاش منذ يوم الجمعة',
+  'أعطني ملخص المصروفات اليوم مع الفارق الكبير',
+];
+window.results = STRINGS.map(s => {
+  const t = document.getElementById('t');
+  t.textContent = s;
+  return { s, chars: s.length, w: t.getBoundingClientRect().width };
+});
+</script></body></html>

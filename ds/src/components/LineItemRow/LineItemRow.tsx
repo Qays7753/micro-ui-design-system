@@ -56,6 +56,8 @@ export function LineItemRow({
   return (
     <div
       data-ds-check="line-item-row"
+      /* القرار 75(أ): the list-row marker for the Surface list hairline. */
+      data-ds-row=""
       ref={ref}
       id={id}
       style={style}

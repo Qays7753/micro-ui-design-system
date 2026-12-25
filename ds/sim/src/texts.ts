@@ -31,6 +31,23 @@ export const SCREEN_NAMES = {
   driverFile: 'ملف السائق',
   driverDirectory: 'دليل السائقين',
   savedListings: 'المحفوظة',
+  products: 'منتجاتي',
+  moneyReview: 'راجع فلوسك',
+  pricingTool: 'التكلفة والسعر',
+  pricingSaved: 'حساباتي المحفوظة',
+  hourTool: 'قيمة ساعة عملك',
+  quantityTool: 'كم أحتاج أن أبيع؟',
+  shareTool: 'نصيب المشروع من فاتورة',
+  ideaTool: 'راجع فكرتك',
+  paymentSchedules: 'مواعيد الدفع',
+  // لوحة المؤشرات (MICRO-DASHBOARD-1.0 §3) + شاشة «أدواتي» (MICRO-TOOLS-1.0
+  // §2.2 باسمه المعتمد «أدواتي» في كل مكان — قرارات أدواتي) — الشاشة
+  // نفسها تُبنى في الجزء 4 / عند صاحبها.
+  indicators: 'لوحة المؤشرات',
+  incomeList: 'قائمة الدخل',
+  financialPosition: 'المركز المالي',
+  netWorthSources: 'مصادر صافي القيمة',
+  tools: 'أدواتي',
   bookingDetail: 'تفاصيل الحجز',
   bookingForm: 'احجز توصيلاً',
   balances: 'مبالغ لدى السائقين',
@@ -60,7 +77,7 @@ export const SCREEN_NAMES = {
   adminRoad: 'طلبات سائق لطريق',
   adminProject: 'المشروع',
   // S-مراجع (خطة 1.4): الشاشات المشتركة والزائر.
-  usageChoice: 'كيف تريد استعمال Micro؟',
+  usageChoice: 'كيف تريد استعمال مايكرو؟',
   notificationsSetup: 'الإشعارات',
   quickProject: 'مشروع جديد بسرعة',
   movements: 'الحركات',
@@ -90,14 +107,14 @@ export const SECTIONS = {
 export const SHEETS = {
   project: 'تبديل المشروع',
   notifications: 'الإشعارات',
-  ask: 'Ask Micro',
+  ask: 'اسأل مايكرو',
   needsYouAll: 'كل ما يحتاجك',
   movement: 'سجّل حركة',
   newOperation: 'عملية جديدة',
   newOrder: 'طلب جديد',
   newDelivery: 'اطلب توصيلاً',
   newListing: 'أضف إعلاناً',
-  report: 'أبلغ عن العرض',
+  report: 'أبلغ عن الإعلان',
 } as const;
 
 /**
@@ -122,6 +139,26 @@ export const QUICK_ACTIONS = [
   { value: 'collect_pay', label: 'تحصيل أو سداد', fullLabel: 'تحصيل أو سداد', op: 'collect', type: 'in' },
   { value: 'expense', label: 'مصروف أو شراء', fullLabel: 'مصروف أو شراء', op: 'expense', type: 'out' },
   { value: 'owner', label: 'إيداع أو سحب', fullLabel: 'إيداع أو سحب شخصي', op: 'deposit', type: 'in' },
+] as const;
+
+/** القرار 81ب (MICRO-FINANCE-UI-1.1 §2.2): درج الأزرار
+ *  السريعة — ثمانية بالترتيب الثابت واحد في «مشروعي الآن»
+ *  و«المالية» معاً (اليد تحفظ المكان): «إيداع وسحب»
+ *  و«تحصيل أو سداد» صار كل منهما زرين
+ *  (كل اسم كلمة واحدة، وكل زر يفتح نموذجه على
+ *  الخيار الصحيح مباشرةً) و«طلب» دخل
+ *  الأربعة الأولى، و«تحويل» يظهر بصندوقين
+ *  فأكثر (بصندوق واحد: سبعة). التسمية الكاملة
+ *  (للقارئ) من عمود «للقارئ» في الجدول حرفيًا. */
+export const QUICK_DRAWER = [
+  { value: 'sale', label: 'بيع', fullLabel: 'بيع مباشر' },
+  { value: 'collect', label: 'تحصيل', fullLabel: 'تحصيل من زبون' },
+  { value: 'expense', label: 'مصروف', fullLabel: 'مصروف أو شراء' },
+  { value: 'order', label: 'طلب', fullLabel: 'طلب جديد بموعد' },
+  { value: 'pay', label: 'سداد', fullLabel: 'سداد دين عليك' },
+  { value: 'withdraw', label: 'سحب', fullLabel: 'سحب لنفسك' },
+  { value: 'deposit', label: 'إيداع', fullLabel: 'إيداع من مالك' },
+  { value: 'transfer', label: 'تحويل', fullLabel: 'تحويل بين الصناديق' },
 ] as const;
 
 /** أقسام «مشروعي الآن» بمانج (P-10 / 4.13) — كلمات العناوين حرفيًا. */
@@ -175,7 +212,6 @@ export const FINANCE_HERO = {
  *  كلماتها (ما ليس في مانج يبقى على المراجع السابقة). */
 export const NEEDS_YOU_REASONS = {
   quote: 'عروض أسعار سارية',
-  needsReview: 'طلبات «يحتاج مراجعة»',
   overdueReceivable: 'المستحقات المتأخرة',
   negativeFund: 'صناديق برصيد سالب',
   incomplete: 'بيانات غير مكتملة',

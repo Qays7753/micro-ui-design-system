@@ -1,10 +1,15 @@
 /**
  * AskUserMessage — the user's question in the conversation
- * (BATCH2-SPECS §7.3).
+ * (BATCH2-SPECS §7.3 + MICRO-ASK-CHAT-1.0 §2.3, 0.20.0).
  *
- * - A Well (surface-well, r-md, well-padding) at the START, its max
- *   width the conversation's minus 40 (space) — the text body in
- *   text-primary with dir=auto.
+ * - Decision 1 (§2.3): the message sits at the END — «رسالة المستخدم
+ *   تنتقل إلى اليسار (النهاية)، وكلام مايكرو يبقى على اليمين» — the
+ *   speaker known from their place (ك2: the user at the end, Micro at
+ *   the start, on 320/360/430).
+ * - The bubble: surface-well, radius.lg, padding 10×16, type.body —
+ *   max 84% of the conversation's width (§2.3), no tail, no time, no
+ *   image. The well's own measure stays the reading measure's twin
+ *   (75ز4) so the phone's column and the tablet's cap hold.
  * - A spoken question: the mic icon 16 in text-secondary before the
  *   text (voice).
  * - Not sent (state error): under it the problem-colored «لم يُرسل»

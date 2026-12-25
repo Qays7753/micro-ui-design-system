@@ -1,0 +1,125 @@
+/*
+ * SupplierHeader.css — BATCH2-SPECS §5.4. Every value is a token
+ * reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* A plain row: mark 64 → 12 → the name column; no surface. */
+.mds-supplier-header {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-12);
+  width: 100%;
+}
+
+.mds-supplier-header-id {
+  display: flex;
+  flex-direction: column;
+  /* The name-to-caption rhythm rides the row gap (12) — a section
+     head, not a data row's line pair (4). */
+  gap: var(--mds-layout-row-gap);
+  flex: 1;
+  min-width: 0;
+}
+
+.mds-supplier-header-name {
+  font-family: var(--mds-type-title-section-font);
+  font-size: var(--mds-type-title-section-size);
+  line-height: var(--mds-type-title-section-line);
+  font-weight: var(--mds-type-title-section-weight);
+  color: var(--mds-color-text-primary);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.mds-supplier-header-caption {
+  color: var(--mds-color-text-secondary);
+}
+
+/* A9 (market §2.1.6): the sm line — inside the listing DETAIL. EntityMark
+   md (44), the name body-strong 2 lines with the «موثّق» badge beside it,
+   the caption under it, and the link (Button text sm shape) under that.
+   The row is never pressable — the link alone is. */
+.mds-supplier-header--sm .mds-supplier-header-name {
+  font-family: var(--mds-type-body-strong-font);
+  font-size: var(--mds-type-body-strong-size);
+  line-height: var(--mds-type-body-strong-line);
+  font-weight: var(--mds-type-body-strong-weight);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0 var(--mds-space-8);
+  margin: 0;
+}
+
+.mds-supplier-header-verified {
+  font-family: var(--mds-type-caption-strong-font);
+  font-size: var(--mds-type-caption-strong-size);
+  line-height: var(--mds-type-caption-strong-line);
+  font-weight: var(--mds-type-caption-strong-weight);
+  color: var(--mds-color-status-done-fg);
+}
+
+.mds-supplier-header-link {
+  display: inline-flex;
+  gap: 0 var(--mds-space-4);
+  align-self: flex-start;
+  align-items: center;
+  min-height: var(--mds-size-touch-min);
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  color: var(--mds-color-brand-anchor);
+  text-decoration: none;
+  margin-block-start: var(--mds-space-8);
+}
+
+/* هـ.3 (MICRO-VISUAL-POLISH-1.0): the pressable row — the market's M-09
+   supplier surface, ONE row that presses and opens the supplier's M-04
+   results. The touch minimum holds the whole row, the press paints
+   surface-pressed with the small radius (23.2's no-scale no-ripple),
+   the focus ring rides the keyboard only, and the action tail (label +
+   forward icon) sits at the row's END. */
+.mds-supplier-header--pressable {
+  cursor: pointer;
+  min-block-size: var(--mds-size-touch-min);
+  border-radius: var(--mds-radius-sm);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-supplier-header--pressable:active,
+.mds-supplier-header--pressable[data-pressed],
+.mds-supplier-header--pressed {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mds-supplier-header--pressable:hover {
+    background-color: var(--mds-color-surface-pressed);
+  }
+}
+
+.mds-supplier-header--pressable:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+/* The action tail: the label in label-strong brand-text with the forward
+   icon after it — the same anatomy as Section's «الكل» (23.24(16)) — the
+   whole row is the touch zone, so the tail itself is not interactive. */
+.mds-supplier-header-action {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0 var(--mds-space-4);
+  color: var(--mds-color-brand-text);
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+}
+
+.mds-supplier-header-action svg {
+  color: var(--mds-color-text-secondary);
+}

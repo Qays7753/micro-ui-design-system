@@ -1,0 +1,100 @@
+{
+ "chromium": {
+  "f100": {
+   "screen": "myListings",
+   "rootFont": "16px",
+   "h1": "إعلاناتياضغط للبحث في إعلاناتي",
+   "h1Tag": true,
+   "groups": [],
+   "groupsN": 0,
+   "addInBar": false,
+   "statsCells": [
+    "منشورة4",
+    "مشاهدات1,554",
+    "تواصل47"
+   ],
+   "statsCols": 3,
+   "row": null,
+   "published": null,
+   "vendorAtBottom": false,
+   "vendorRows": 0,
+   "overflowX": 0
+  },
+  "f200": {
+   "screen": "myListings",
+   "rootFont": "32px",
+   "h1": "إعلاناتياضغط للبحث في إعلاناتي",
+   "h1Tag": true,
+   "groups": [],
+   "groupsN": 0,
+   "addInBar": false,
+   "statsCells": [
+    "منشورة4",
+    "مشاهدات1,554",
+    "تواصل47"
+   ],
+   "statsCols": 1,
+   "row": null,
+   "published": null,
+   "vendorAtBottom": false,
+   "vendorRows": 0,
+   "overflowX": 0
+  },
+  "md5": {
+   "f100": "edddc1bed3bab5e71ffe57568eee02e4",
+   "f200": "7515ba15c69d72dc166470d70d373979",
+   "differ": true
+  },
+  "failures": []
+ },
+ "webkit": {
+  "f100": {
+   "screen": "myListings",
+   "rootFont": "16px",
+   "h1": "إعلاناتياضغط للبحث في إعلاناتي",
+   "h1Tag": true,
+   "groups": [],
+   "groupsN": 0,
+   "addInBar": false,
+   "statsCells": [
+    "منشورة4",
+    "مشاهدات1,554",
+    "تواصل47"
+   ],
+   "statsCols": 3,
+   "row": null,
+   "published": null,
+   "vendorAtBottom": false,
+   "vendorRows": 0,
+   "overflowX": 0
+  },
+  "f200": {
+   "screen": "myListings",
+   "rootFont": "32px",
+   "h1": "إعلاناتياضغط للبحث في إعلاناتي",
+   "h1Tag": true,
+   "groups": [],
+   "groupsN": 0,
+   "addInBar": false,
+   "statsCells": [
+    "منشورة4",
+    "مشاهدات1,554",
+    "تواصل47"
+   ],
+   "statsCols": 1,
+   "row": null,
+   "published": null,
+   "vendorAtBottom": false,
+   "vendorRows": 0,
+   "overflowX": 0
+  },
+  "md5": {
+   "f100": "6fb497eead07a81779a9e44b9c2199b8",
+   "f200": "52e2db5a5c833f814feec877ef04ea83",
+   "differ": true
+  },
+  "failures": []
+ },
+ "mode": "قبل",
+ "pass": true
+}

@@ -1,0 +1,1508 @@
+[
+ {
+  "leg": "q5",
+  "engine": "chromium",
+  "viewport": "v360",
+  "font": 150,
+  "screen": "market",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "cards": [
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 107,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 128,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 128,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 142,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 128,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 142,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 156,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 128,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 142,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 142,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 142,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 142,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 142,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": null,
+     "moneyIn": null
+    }
+   ],
+   "grids": [
+    {
+     "columns": 1,
+     "n": 19,
+     "flipped": 0
+    }
+   ],
+   "hardClipped": []
+  }
+ },
+ {
+  "leg": "q5",
+  "engine": "chromium",
+  "viewport": "v360",
+  "font": 150,
+  "screen": "marketCategory",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "cards": [
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 142,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 107,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 128,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": null,
+     "moneyIn": null
+    }
+   ],
+   "grids": [
+    {
+     "columns": 1,
+     "n": 5,
+     "flipped": 0
+    }
+   ],
+   "hardClipped": []
+  }
+ },
+ {
+  "leg": "q5",
+  "engine": "chromium",
+  "viewport": "v360",
+  "font": 150,
+  "screen": "marketResults",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "cards": [
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 142,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 107,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 142,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 142,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 128,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 128,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 128,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 142,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 128,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 156,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 142,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 142,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 142,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": null,
+     "moneyIn": null
+    }
+   ],
+   "grids": [
+    {
+     "columns": 1,
+     "n": 19,
+     "flipped": 0
+    }
+   ],
+   "hardClipped": []
+  }
+ },
+ {
+  "leg": "q5",
+  "engine": "chromium",
+  "viewport": "v320",
+  "font": 125,
+  "screen": "market",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "cards": [
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 92,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 110,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 110,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 122,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 110,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 122,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 134,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 110,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 122,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 122,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 122,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 122,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 122,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": null,
+     "moneyIn": null
+    }
+   ],
+   "grids": [
+    {
+     "columns": 1,
+     "n": 19,
+     "flipped": 0
+    }
+   ],
+   "hardClipped": []
+  }
+ },
+ {
+  "leg": "q5",
+  "engine": "chromium",
+  "viewport": "v320",
+  "font": 125,
+  "screen": "marketCategory",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "cards": [
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 122,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 92,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 110,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": null,
+     "moneyIn": null
+    }
+   ],
+   "grids": [
+    {
+     "columns": 1,
+     "n": 5,
+     "flipped": 0
+    }
+   ],
+   "hardClipped": []
+  }
+ },
+ {
+  "leg": "q5",
+  "engine": "chromium",
+  "viewport": "v320",
+  "font": 125,
+  "screen": "marketResults",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "cards": [
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 122,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 92,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 122,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 122,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 110,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 110,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 110,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 122,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 110,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 134,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 122,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 122,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 122,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": null,
+     "moneyIn": null
+    }
+   ],
+   "grids": [
+    {
+     "columns": 1,
+     "n": 19,
+     "flipped": 0
+    }
+   ],
+   "hardClipped": []
+  }
+ },
+ {
+  "leg": "guard",
+  "engine": "chromium",
+  "injected": true,
+  "cleanGridColumns": [],
+  "clean72": [],
+  "badGridColumns": [
+   "شبكة بطاقات السوق 1: 1 بطاقة تحمل صنف القلب الأفقي (flip) داخل الشبكة — القرار 72أ: بطاقة الشبكة عمودية دائماً"
+  ],
+  "bad72": [
+   "شبكة بطاقات السوق 1: 1 بطاقة تحمل صنف القلب الأفقي (flip) داخل الشبكة — القرار 72أ: بطاقة الشبكة عمودية دائماً"
+  ]
+ },
+ {
+  "leg": "q5",
+  "engine": "webkit",
+  "viewport": "v360",
+  "font": 150,
+  "screen": "market",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "cards": [
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 110,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 131,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 131,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 145,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 131,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 145,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 160,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 131,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 145,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 145,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 145,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 145,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 145,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": null,
+     "moneyIn": null
+    }
+   ],
+   "grids": [
+    {
+     "columns": 1,
+     "n": 19,
+     "flipped": 0
+    }
+   ],
+   "hardClipped": []
+  }
+ },
+ {
+  "leg": "q5",
+  "engine": "webkit",
+  "viewport": "v360",
+  "font": 150,
+  "screen": "marketCategory",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "cards": [
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 145,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 110,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 131,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": null,
+     "moneyIn": null
+    }
+   ],
+   "grids": [
+    {
+     "columns": 1,
+     "n": 5,
+     "flipped": 0
+    }
+   ],
+   "hardClipped": []
+  }
+ },
+ {
+  "leg": "q5",
+  "engine": "webkit",
+  "viewport": "v360",
+  "font": 150,
+  "screen": "marketResults",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "cards": [
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 145,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 110,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 145,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 145,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 131,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 131,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 131,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 145,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 131,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 160,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 145,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 145,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": 145,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 328,
+     "moneyW": null,
+     "moneyIn": null
+    }
+   ],
+   "grids": [
+    {
+     "columns": 1,
+     "n": 19,
+     "flipped": 0
+    }
+   ],
+   "hardClipped": []
+  }
+ },
+ {
+  "leg": "q5",
+  "engine": "webkit",
+  "viewport": "v320",
+  "font": 125,
+  "screen": "market",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "cards": [
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 92,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 110,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 110,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 122,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 110,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 122,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 134,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 110,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 122,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 122,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 122,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 122,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 122,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": null,
+     "moneyIn": null
+    }
+   ],
+   "grids": [
+    {
+     "columns": 1,
+     "n": 19,
+     "flipped": 0
+    }
+   ],
+   "hardClipped": []
+  }
+ },
+ {
+  "leg": "q5",
+  "engine": "webkit",
+  "viewport": "v320",
+  "font": 125,
+  "screen": "marketCategory",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "cards": [
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 122,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 92,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 110,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": null,
+     "moneyIn": null
+    }
+   ],
+   "grids": [
+    {
+     "columns": 1,
+     "n": 5,
+     "flipped": 0
+    }
+   ],
+   "hardClipped": []
+  }
+ },
+ {
+  "leg": "q5",
+  "engine": "webkit",
+  "viewport": "v320",
+  "font": 125,
+  "screen": "marketResults",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "cards": [
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 122,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 92,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 122,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 122,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 110,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 110,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 110,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 122,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 110,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 134,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 122,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 122,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": 122,
+     "moneyIn": true
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": null,
+     "moneyIn": null
+    },
+    {
+     "flipClass": false,
+     "stackDir": "column",
+     "cardW": 288,
+     "moneyW": null,
+     "moneyIn": null
+    }
+   ],
+   "grids": [
+    {
+     "columns": 1,
+     "n": 19,
+     "flipped": 0
+    }
+   ],
+   "hardClipped": []
+  }
+ },
+ {
+  "leg": "guard",
+  "engine": "webkit",
+  "injected": true,
+  "cleanGridColumns": [],
+  "clean72": [],
+  "badGridColumns": [
+   "شبكة بطاقات السوق 1: 1 بطاقة تحمل صنف القلب الأفقي (flip) داخل الشبكة — القرار 72أ: بطاقة الشبكة عمودية دائماً"
+  ],
+  "bad72": [
+   "شبكة بطاقات السوق 1: 1 بطاقة تحمل صنف القلب الأفقي (flip) داخل الشبكة — القرار 72أ: بطاقة الشبكة عمودية دائماً"
+  ]
+ }
+]

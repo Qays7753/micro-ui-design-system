@@ -44,27 +44,28 @@ describe('SA7ج — المورد في مواصفة السوق (S-01)', () => {
     // لا الإعلانات القديمة ما قبل السوق (كانت 5).
     expect(tabs[1]!.textContent).toContain('12');
     await press(screen.getByRole('tab', { name: /إعلاناتي/ }));
-    // ActionBar الإنشاء أسفل الشاشة (P6.2).
-    expect(screen.getByRole('button', { name: 'أضف إعلاناً' })).toBeTruthy();
-    // صفّا المورد والتوثيق.
+    // §5: المجموعات الثابتة بترتيبها — لا رقائق ولا تبويبات (ف20)،
+    // و«أضف إعلاناً» أيقونة في الشريط العلوي.
+    const titles = [...document.querySelectorAll('.sim-market-group__title')].map((t) => t.textContent ?? '');
+    expect(titles).toEqual(['تحتاج إجراء (4)', 'قيد المراجعة (1)', 'منشورة (4)', 'موقوفة (2)', 'مسودات (1)']);
+    expect(screen.getByRole('button', { name: 'أضف إعلاناً' }).closest('.mds-context-bar')).toBeTruthy();
+    // صفّا المورد والتوثيق (§5: في أسفل الصفحة تحت «حسابك كمورد»).
+    expect(screen.getByText('حسابك كمورد')).toBeTruthy();
     expect(screen.getByText('بيانات المورد')).toBeTruthy();
     expect(screen.getByText('التوثيق')).toBeTruthy();
-    // التبويبات الخمسة بأعدادها.
-    expect(screen.getByText(/منشورة \(/)).toBeTruthy();
-    expect(screen.getByText(/تحتاج إجراء \(/)).toBeTruthy();
-    expect(screen.getByText(/مسودات \(/)).toBeTruthy();
-    // S-01: الافتراضي «تحتاج إجراء» (عنده أربعة) — أزراره السريعة
-    // (أكّد التوفر، وعدّل وأعد الإرسال، وأعد النشر) وسبب الإدارة بلا حد.
+    // أزرار «تحتاج إجراء» السريعة (أكّد التوفر، وعدّل وأعد الإرسال —
+    // والبقية في «⋯» قرار 11) وسبب الإدارة في سطر السبب بلا «السبب:».
     expect(screen.getAllByText('أكّد التوفر').length).toBeGreaterThan(0);
     expect(screen.getAllByText('عدّل وأعد الإرسال').length).toBeGreaterThan(0);
-    expect(screen.getByText(/غير واضحة/)).toBeTruthy();
-    // تبويب «منشورة»: زر «منشور» الوحيد هو «تحديث سريع» (قرار 11)،
-    // ومعه «تعديل قيد المراجعة» الشارة الثانية (3.1 — 20941).
-    await press(screen.getByText(/منشورة \(/).closest('button') ?? screen.getByText(/منشورة \(/));
-    await waitFor(() => {
-      expect(screen.getAllByText('تحديث سريع').length).toBeGreaterThan(0);
-      expect(screen.getAllByText('تعديل قيد المراجعة').length).toBeGreaterThan(0);
-    });
+    expect(screen.getAllByText(/غير واضحة/).length).toBeGreaterThan(0);
+    // §5: صفوف المنشورة بلا زر — الضغط على الصف يفتح الإعلان — ومعها
+    // «تعديل قيد المراجعة» الشارة الثانية (3.1 — 20941).
+    const publishedGroup = [...document.querySelectorAll('.sim-market-group')].find(
+      (g) => (g.querySelector('.sim-market-group__title')?.textContent ?? '').includes('منشورة'),
+    ) as HTMLElement;
+    expect(publishedGroup).toBeTruthy();
+    expect(publishedGroup.querySelectorAll('.mds-order-row-action').length).toBe(0);
+    expect(screen.getAllByText('تعديل قيد المراجعة').length).toBeGreaterThan(0);
   });
 
   test('«أضف إعلاناً» يفتح محرر S-05 بثلاث خطوات (القرار 10)، والصور أولاً', async () => {
@@ -101,7 +102,9 @@ describe('SA7ج — المورد في مواصفة السوق (S-01)', () => {
     expect(document.querySelector('.mds-search-field')).toBeNull();
     expect(document.querySelector('.mds-context-bar-box')).toBeNull();
     await press(screen.getByRole('tab', { name: /إعلاناتي/ }));
-    expect(screen.getByText(/تحتاج إجراء \(/)).toBeTruthy();
+    // §5: المجموعات بلا رقائق — «تحتاج إجراء» أولاً بحالاتها الأربع.
+    const titles = [...document.querySelectorAll('.sim-market-group__title')].map((t) => t.textContent ?? '');
+    expect(titles[0]).toContain('تحتاج إجراء');
   });
 
   test('القرار 56: رأس لوحة المورد اسم عمله لا مشروع المالك (115/K4 — مربع الحساب حُذف من الشريط)', async () => {

@@ -1,0 +1,101 @@
+/**
+ * StartArt.css — لوحة رسم البداية (§11.1/11.3 + r3-2/7).
+ * كل قيمة مرجع رمز؛ لا hex ولا px ولا ms خام.
+ *
+ * اللوحة بعرض الشاشة: الارتفاعات من رموز start-art-*. الرسم
+ * يصغر كاملة بلا قص (object-fit: contain / preserveAspectRatio
+ * meet داخل svg). الحركة: دورة العناصر (11.3) عبر animation
+ * مع paused->animation-play-state، و«تقليل الحركة» يوقفها
+ * بالكامل (لا دورة ولا انزلاق) والرسم الثابت باقٍ.
+ */
+.mds-start-art {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  inline-size: 100%;
+  overflow: hidden;
+  background: var(--mds-color-surface);
+  /* r3-2/7 ق1: الأرضية والخلفية تمتدان إلى الحافتين — لا نصف
+     قطر ولا حاشية على اللوحة. */
+  border-radius: 0;
+  margin-inline: 0;
+}
+
+.mds-start-art--welcome {
+  block-size: var(--mds-size-start-art-welcome-h);
+}
+
+.mds-start-art--welcome-banner {
+  block-size: var(--mds-size-start-art-welcome-h);
+}
+
+.mds-start-art--band {
+  block-size: var(--mds-size-start-art-h);
+}
+
+.mds-start-art--band-keyboard {
+  block-size: var(--mds-size-start-art-h);
+}
+
+.mds-start-art--band-three-cards {
+  block-size: var(--mds-size-start-art-h);
+}
+
+.mds-start-art-frame {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* رسم اللوحة يركب التشريك mds-art-fill (base.css — البند 205). */
+
+/* حركة الدورة (11.3): لوحة الترحيب وحدها تدور — 10 ثوانٍ
+   (motion.start-art-welcome-cycle) طفوًا هادئًا؛ «تقليل الحركة»
+   يوقفها كليًا (الرسم الثابت باقٍ) وpaused يجمّدها فورًا.
+   الأنواع الأخرى (band ولوحات الشرح) ثابتة الحركة الخارجية. */
+@keyframes mds-start-art-cycle {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(calc(-1 * var(--mds-space-4))); }
+  100% { transform: translateY(0); }
+}
+
+.mds-start-art--welcome .mds-start-art-frame,
+.mds-start-art--welcome-banner .mds-start-art-frame {
+  animation: mds-start-art-cycle var(--mds-motion-start-art-welcome-cycle) ease-in-out infinite;
+}
+
+.mds-start-art[data-paused='true'] .mds-start-art-frame {
+  animation-play-state: paused;
+}
+
+/* «تقليل الحركة» (11.3): كل الرسوم ثابتة — لا دورة ولا
+   طفو، والرسم الثابت باقٍ. التحديد بنفس قوة قاعدة الدورة
+   (0,2,0) كي يغلبها داخل media. */
+@media (prefers-reduced-motion: reduce) {
+  .mds-start-art--welcome .mds-start-art-frame,
+  .mds-start-art--welcome-banner .mds-start-art-frame {
+    animation: none;
+  }
+}
+
+/* ── الشاشات الأقصر من 700 (r3-2/7 يحل محل 11.2):
+     الرسم يصغر كاملًا بلا قص. الأرضية تختفي لأن الرسم
+     يملأ اللوحة. ── */
+@media (max-height: 699px) { /* size.start-short-viewport = 700 — القيمة المجردة إلزام في media */
+  .mds-start-art--welcome {
+    block-size: var(--mds-size-start-art-welcome-short-h);
+  }
+  .mds-start-art--welcome-banner {
+    block-size: var(--mds-size-start-art-welcome-banner-short-h);
+  }
+  .mds-start-art--band {
+    block-size: var(--mds-size-start-art-short-h);
+  }
+  .mds-start-art--band-keyboard {
+    block-size: var(--mds-size-start-art-keyboard-short-h);
+  }
+  .mds-start-art--band-three-cards {
+    block-size: var(--mds-size-start-art-three-cards-short-h);
+  }
+}

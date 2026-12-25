@@ -1,0 +1,250 @@
+{
+  "target": "ds-lab standalone / القرار 74 (د)",
+  "engines": {
+    "chromium": {
+      "font-100%": {
+        "pass": true,
+        "raw": {
+          "questions": 3,
+          "answers": 3,
+          "gaps": [
+            {
+              "kind": "q-to-a",
+              "i": 0,
+              "px": 16
+            },
+            {
+              "kind": "q-to-a",
+              "i": 1,
+              "px": 16
+            },
+            {
+              "kind": "q-to-a",
+              "i": 2,
+              "px": 16
+            },
+            {
+              "kind": "turn-gap",
+              "i": 0,
+              "px": 24
+            },
+            {
+              "kind": "turn-gap",
+              "i": 1,
+              "px": 24
+            },
+            {
+              "kind": "inside-answer",
+              "i": 0,
+              "px": 12
+            }
+          ],
+          "timeish": 0,
+          "scroll": {
+            "scrollHeight": 472,
+            "clientHeight": 314,
+            "canScroll": true
+          }
+        },
+        "numbers": {
+          "q-to-a": [
+            16,
+            16,
+            16
+          ],
+          "turn-gap": [
+            24,
+            24
+          ],
+          "inside-answer": [
+            12
+          ],
+          "timeish": 0
+        }
+      },
+      "font-200%": {
+        "pass": true,
+        "raw": {
+          "questions": 3,
+          "answers": 3,
+          "gaps": [
+            {
+              "kind": "q-to-a",
+              "i": 0,
+              "px": 16
+            },
+            {
+              "kind": "q-to-a",
+              "i": 1,
+              "px": 16
+            },
+            {
+              "kind": "q-to-a",
+              "i": 2,
+              "px": 16
+            },
+            {
+              "kind": "turn-gap",
+              "i": 0,
+              "px": 24
+            },
+            {
+              "kind": "turn-gap",
+              "i": 1,
+              "px": 24
+            },
+            {
+              "kind": "inside-answer",
+              "i": 0,
+              "px": 12
+            }
+          ],
+          "timeish": 0,
+          "scroll": {
+            "scrollHeight": 836,
+            "clientHeight": 314,
+            "canScroll": true
+          }
+        },
+        "numbers": {
+          "q-to-a": [
+            16,
+            16,
+            16
+          ],
+          "turn-gap": [
+            24,
+            24
+          ],
+          "inside-answer": [
+            12
+          ],
+          "timeish": 0
+        }
+      }
+    },
+    "webkit": {
+      "font-100%": {
+        "pass": true,
+        "raw": {
+          "questions": 3,
+          "answers": 3,
+          "gaps": [
+            {
+              "kind": "q-to-a",
+              "i": 0,
+              "px": 16
+            },
+            {
+              "kind": "q-to-a",
+              "i": 1,
+              "px": 16
+            },
+            {
+              "kind": "q-to-a",
+              "i": 2,
+              "px": 16
+            },
+            {
+              "kind": "turn-gap",
+              "i": 0,
+              "px": 24
+            },
+            {
+              "kind": "turn-gap",
+              "i": 1,
+              "px": 24
+            },
+            {
+              "kind": "inside-answer",
+              "i": 0,
+              "px": 12
+            }
+          ],
+          "timeish": 0,
+          "scroll": {
+            "scrollHeight": 472,
+            "clientHeight": 314,
+            "canScroll": true
+          }
+        },
+        "numbers": {
+          "q-to-a": [
+            16,
+            16,
+            16
+          ],
+          "turn-gap": [
+            24,
+            24
+          ],
+          "inside-answer": [
+            12
+          ],
+          "timeish": 0
+        }
+      },
+      "font-200%": {
+        "pass": true,
+        "raw": {
+          "questions": 3,
+          "answers": 3,
+          "gaps": [
+            {
+              "kind": "q-to-a",
+              "i": 0,
+              "px": 16
+            },
+            {
+              "kind": "q-to-a",
+              "i": 1,
+              "px": 16
+            },
+            {
+              "kind": "q-to-a",
+              "i": 2,
+              "px": 16
+            },
+            {
+              "kind": "turn-gap",
+              "i": 0,
+              "px": 24
+            },
+            {
+              "kind": "turn-gap",
+              "i": 1,
+              "px": 24
+            },
+            {
+              "kind": "inside-answer",
+              "i": 0,
+              "px": 12
+            }
+          ],
+          "timeish": 0,
+          "scroll": {
+            "scrollHeight": 836,
+            "clientHeight": 314,
+            "canScroll": true
+          }
+        },
+        "numbers": {
+          "q-to-a": [
+            16,
+            16,
+            16
+          ],
+          "turn-gap": [
+            24,
+            24
+          ],
+          "inside-answer": [
+            12
+          ],
+          "timeish": 0
+        }
+      }
+    }
+  },
+  "pass": true
+}

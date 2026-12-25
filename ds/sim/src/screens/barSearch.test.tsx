@@ -76,7 +76,7 @@ async function commitBarSearch(placeholder: string, query: string) {
   const input = screen.getByPlaceholderText(placeholder);
   fireEvent.change(input, { target: { value: query } });
   fireEvent.keyDown(input, { key: 'Enter' });
-  await press(document.querySelector('.mds-context-bar-back')!);
+  await press(document.querySelector('.mds-context-bar-cancel')!);
   await waitFor(() => {
     expect(screen.getByText(`بحث: ${query}`)).toBeTruthy();
   });
@@ -134,7 +134,7 @@ describe('S3 — بحث مربع الشريط (K1.3) في المحاكاة', () 
       expect(document.querySelectorAll(grid).length).toBe(1);
     });
     // الخروج من البحث (زر الرجوع) والسطر المعتمد تحت الشريط.
-    await press(document.querySelector('.mds-context-bar-back')!);
+    await press(document.querySelector('.mds-context-bar-cancel')!);
     await waitFor(() => {
       expect(screen.getByText('بحث: ساتان')).toBeTruthy();
     });
@@ -150,7 +150,7 @@ describe('S3 — بحث مربع الشريط (K1.3) في المحاكاة', () 
     const input2 = screen.getByPlaceholderText('ابحث في السوق');
     fireEvent.change(input2, { target: { value: 'ساتان' } });
     fireEvent.keyDown(input2, { key: 'Enter' });
-    await press(document.querySelector('.mds-context-bar-back')!);
+    await press(document.querySelector('.mds-context-bar-cancel')!);
     await waitFor(() => {
       expect(screen.getByText('بحث: ساتان')).toBeTruthy();
     });
@@ -172,7 +172,7 @@ describe('S3 — بحث مربع الشريط (K1.3) في المحاكاة', () 
     const input = screen.getByPlaceholderText('ابحث في السوق');
     fireEvent.change(input, { target: { value: 'ساتان' } });
     // الخروج بلا Enter: الشاشة تعود كاملة (شبكة أحدث الإعلانات).
-    await press(document.querySelector('.mds-context-bar-back')!);
+    await press(document.querySelector('.mds-context-bar-cancel')!);
     await waitFor(() => {
       expect(document.querySelectorAll('.sim-market-grid2 .mds-listing-card').length).toBeGreaterThan(5);
     });
@@ -202,7 +202,7 @@ describe('S3 — بحث مربع الشريط (K1.3) في المحاكاة', () 
     const input = screen.getByPlaceholderText('ابحث في السوق');
     fireEvent.change(input, { target: { value: 'خيوط' } });
     fireEvent.keyDown(input, { key: 'Enter' });
-    await press(document.querySelector('.mds-context-bar-back')!);
+    await press(document.querySelector('.mds-context-bar-cancel')!);
     await waitFor(() => {
       expect(screen.getByText('بحث: خيوط')).toBeTruthy();
     });
@@ -262,7 +262,7 @@ describe('S3 — السائق والمراجع (21.1 عموداهما)', () => {
       expect(document.querySelector('.mds-context-bar-panel .mds-object-row')!.textContent).toContain('20931');
     });
     fireEvent.keyDown(input, { key: 'Enter' });
-    await press(document.querySelector('.mds-context-bar-back')!);
+    await press(document.querySelector('.mds-context-bar-cancel')!);
     await waitFor(() => {
       expect(screen.getByText('بحث: سلمى')).toBeTruthy();
     });

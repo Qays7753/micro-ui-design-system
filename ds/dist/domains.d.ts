@@ -40,6 +40,8 @@ export * from './components/AskNavResult';
 export * from './components/AskLimit';
 export * from './components/AskThinking';
 export * from './components/AskAboutThis';
+export * from './components/AskDraftCard';
+export * from './components/AskReplies';
 export * from './components/ChartCard';
 export * from './components/ChartBars';
 export * from './components/ChartRanked';

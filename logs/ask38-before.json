@@ -1,0 +1,1358 @@
+{
+ "chromium/f100": [
+  {
+   "cls": "mds-sheet-panel",
+   "ofl": "hidden",
+   "scrollW": 360,
+   "clientW": 360,
+   "overflows": false,
+   "kids": 2,
+   "kidWs": [
+    1,
+    360
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-sheet-grab",
+   "ofl": "hidden",
+   "scrollW": 130,
+   "clientW": 1,
+   "overflows": true,
+   "kids": 2,
+   "kidWs": [
+    36,
+    40
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-sheet-body",
+   "ofl": "hidden",
+   "scrollW": 360,
+   "clientW": 360,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    360
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-context-chip-text mds-type-label",
+   "ofl": "hidden",
+   "scrollW": 244,
+   "clientW": 190,
+   "overflows": true,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 14,
+   "clientW": 14,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    10
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 20,
+   "clientW": 20,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    16
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 20,
+   "clientW": 20,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    13
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-panel-conversation mds-ask-panel-con",
+   "ofl": "auto",
+   "scrollW": 360,
+   "clientW": 360,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    320
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 48,
+   "clientW": 48,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    41
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-panel-suggestions",
+   "ofl": "auto",
+   "scrollW": 951,
+   "clientW": 320,
+   "overflows": true,
+   "kids": 6,
+   "kidWs": [
+    165,
+    147,
+    155,
+    139,
+    135,
+    118
+   ],
+   "snap": "x"
+  },
+  {
+   "cls": "mds-ask-suggestion-icon",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 16,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    16
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 16,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    13
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-label",
+   "ofl": "hidden",
+   "scrollW": 117,
+   "clientW": 117,
+   "overflows": false,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-icon",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 16,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    16
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 16,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    13
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-label",
+   "ofl": "hidden",
+   "scrollW": 99,
+   "clientW": 99,
+   "overflows": false,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-icon",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 16,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    16
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 16,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    14
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-label",
+   "ofl": "hidden",
+   "scrollW": 107,
+   "clientW": 107,
+   "overflows": false,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-icon",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 16,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    16
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 16,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    15
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-label",
+   "ofl": "hidden",
+   "scrollW": 91,
+   "clientW": 91,
+   "overflows": false,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-icon",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 16,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    16
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 16,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    12
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-label",
+   "ofl": "hidden",
+   "scrollW": 87,
+   "clientW": 87,
+   "overflows": false,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-label",
+   "ofl": "hidden",
+   "scrollW": 94,
+   "clientW": 94,
+   "overflows": false,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-panel-field mds-text-field-input mds",
+   "ofl": "auto",
+   "scrollW": 244,
+   "clientW": 244,
+   "overflows": false,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 24,
+   "clientW": 24,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    15
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-visually-hidden",
+   "ofl": "hidden",
+   "scrollW": 1,
+   "clientW": 1,
+   "overflows": false,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  }
+ ],
+ "chromium/f200": [
+  {
+   "cls": "mds-sheet-panel",
+   "ofl": "hidden",
+   "scrollW": 360,
+   "clientW": 360,
+   "overflows": false,
+   "kids": 2,
+   "kidWs": [
+    1,
+    360
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-sheet-grab",
+   "ofl": "hidden",
+   "scrollW": 243,
+   "clientW": 1,
+   "overflows": true,
+   "kids": 2,
+   "kidWs": [
+    36,
+    40
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-sheet-body",
+   "ofl": "hidden",
+   "scrollW": 360,
+   "clientW": 360,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    360
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-context-chip-text mds-type-label",
+   "ofl": "hidden",
+   "scrollW": 495,
+   "clientW": 190,
+   "overflows": true,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 14,
+   "clientW": 14,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    10
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 20,
+   "clientW": 20,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    16
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 20,
+   "clientW": 20,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    13
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-panel-conversation mds-ask-panel-con",
+   "ofl": "auto",
+   "scrollW": 360,
+   "clientW": 360,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    320
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 48,
+   "clientW": 48,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    41
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-panel-suggestions",
+   "ofl": "auto",
+   "scrollW": 1292,
+   "clientW": 320,
+   "overflows": true,
+   "kids": 6,
+   "kidWs": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+   ],
+   "snap": "x"
+  },
+  {
+   "cls": "mds-ask-suggestion-icon",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 11,
+   "overflows": true,
+   "kids": 1,
+   "kidWs": [
+    16
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 16,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    13
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-label",
+   "ofl": "hidden",
+   "scrollW": 237,
+   "clientW": 157,
+   "overflows": true,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-icon",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 13,
+   "overflows": true,
+   "kids": 1,
+   "kidWs": [
+    16
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 16,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    13
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-label",
+   "ofl": "hidden",
+   "scrollW": 199,
+   "clientW": 156,
+   "overflows": true,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-icon",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 11,
+   "overflows": true,
+   "kids": 1,
+   "kidWs": [
+    16
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 16,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    14
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-label",
+   "ofl": "hidden",
+   "scrollW": 224,
+   "clientW": 157,
+   "overflows": true,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-icon",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 13,
+   "overflows": true,
+   "kids": 1,
+   "kidWs": [
+    16
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 16,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    15
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-label",
+   "ofl": "hidden",
+   "scrollW": 187,
+   "clientW": 155,
+   "overflows": true,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-icon",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 14,
+   "overflows": true,
+   "kids": 1,
+   "kidWs": [
+    16
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 16,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    12
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-label",
+   "ofl": "hidden",
+   "scrollW": 175,
+   "clientW": 154,
+   "overflows": true,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-label",
+   "ofl": "hidden",
+   "scrollW": 192,
+   "clientW": 176,
+   "overflows": true,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-panel-field mds-text-field-input mds",
+   "ofl": "auto",
+   "scrollW": 244,
+   "clientW": 244,
+   "overflows": false,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 24,
+   "clientW": 24,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    15
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-visually-hidden",
+   "ofl": "hidden",
+   "scrollW": 1,
+   "clientW": 1,
+   "overflows": false,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  }
+ ],
+ "webkit/f100": [
+  {
+   "cls": "mds-sheet-panel",
+   "ofl": "hidden",
+   "scrollW": 360,
+   "clientW": 360,
+   "overflows": false,
+   "kids": 2,
+   "kidWs": [
+    1,
+    360
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-sheet-grab",
+   "ofl": "hidden",
+   "scrollW": 131,
+   "clientW": 1,
+   "overflows": true,
+   "kids": 2,
+   "kidWs": [
+    36,
+    40
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-sheet-body",
+   "ofl": "hidden",
+   "scrollW": 360,
+   "clientW": 360,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    360
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-context-chip-text mds-type-label",
+   "ofl": "hidden",
+   "scrollW": 245,
+   "clientW": 190,
+   "overflows": true,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 14,
+   "clientW": 14,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    10
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 20,
+   "clientW": 20,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    16
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 20,
+   "clientW": 20,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    13
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-panel-conversation mds-ask-panel-con",
+   "ofl": "auto",
+   "scrollW": 360,
+   "clientW": 360,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    320
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 48,
+   "clientW": 48,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    41
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-panel-suggestions",
+   "ofl": "auto",
+   "scrollW": 957,
+   "clientW": 320,
+   "overflows": true,
+   "kids": 6,
+   "kidWs": [
+    166,
+    146,
+    158,
+    140,
+    135,
+    119
+   ],
+   "snap": "x"
+  },
+  {
+   "cls": "mds-ask-suggestion-icon",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 16,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    16
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 16,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    13
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-label",
+   "ofl": "hidden",
+   "scrollW": 118,
+   "clientW": 118,
+   "overflows": false,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-icon",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 16,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    16
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 16,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    13
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-label",
+   "ofl": "hidden",
+   "scrollW": 98,
+   "clientW": 98,
+   "overflows": false,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-icon",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 16,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    16
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 16,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    14
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-label",
+   "ofl": "hidden",
+   "scrollW": 110,
+   "clientW": 110,
+   "overflows": false,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-icon",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 16,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    16
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 16,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    15
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-label",
+   "ofl": "hidden",
+   "scrollW": 92,
+   "clientW": 92,
+   "overflows": false,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-icon",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 16,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    16
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 16,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    12
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-label",
+   "ofl": "hidden",
+   "scrollW": 87,
+   "clientW": 87,
+   "overflows": false,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-label",
+   "ofl": "hidden",
+   "scrollW": 95,
+   "clientW": 95,
+   "overflows": false,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-panel-field mds-text-field-input mds",
+   "ofl": "auto",
+   "scrollW": 244,
+   "clientW": 244,
+   "overflows": false,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 24,
+   "clientW": 24,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    15
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-visually-hidden",
+   "ofl": "hidden",
+   "scrollW": 1,
+   "clientW": 1,
+   "overflows": false,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  }
+ ],
+ "webkit/f200": [
+  {
+   "cls": "mds-sheet-panel",
+   "ofl": "hidden",
+   "scrollW": 360,
+   "clientW": 360,
+   "overflows": false,
+   "kids": 2,
+   "kidWs": [
+    1,
+    360
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-sheet-grab",
+   "ofl": "hidden",
+   "scrollW": 131,
+   "clientW": 1,
+   "overflows": true,
+   "kids": 2,
+   "kidWs": [
+    36,
+    40
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-sheet-body",
+   "ofl": "hidden",
+   "scrollW": 360,
+   "clientW": 360,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    360
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-context-chip-text mds-type-label",
+   "ofl": "hidden",
+   "scrollW": 245,
+   "clientW": 190,
+   "overflows": true,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 14,
+   "clientW": 14,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    10
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 20,
+   "clientW": 20,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    16
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 20,
+   "clientW": 20,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    13
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-panel-conversation mds-ask-panel-con",
+   "ofl": "auto",
+   "scrollW": 360,
+   "clientW": 360,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    320
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 48,
+   "clientW": 48,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    41
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-panel-suggestions",
+   "ofl": "auto",
+   "scrollW": 957,
+   "clientW": 320,
+   "overflows": true,
+   "kids": 6,
+   "kidWs": [
+    166,
+    146,
+    158,
+    140,
+    135,
+    119
+   ],
+   "snap": "x"
+  },
+  {
+   "cls": "mds-ask-suggestion-icon",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 16,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    16
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 16,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    13
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-label",
+   "ofl": "hidden",
+   "scrollW": 118,
+   "clientW": 118,
+   "overflows": false,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-icon",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 16,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    16
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 16,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    13
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-label",
+   "ofl": "hidden",
+   "scrollW": 98,
+   "clientW": 98,
+   "overflows": false,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-icon",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 16,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    16
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 16,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    14
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-label",
+   "ofl": "hidden",
+   "scrollW": 110,
+   "clientW": 110,
+   "overflows": false,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-icon",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 16,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    16
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 16,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    15
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-label",
+   "ofl": "hidden",
+   "scrollW": 92,
+   "clientW": 92,
+   "overflows": false,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-icon",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 16,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    16
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 16,
+   "clientW": 16,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    12
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-label",
+   "ofl": "hidden",
+   "scrollW": 87,
+   "clientW": 87,
+   "overflows": false,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-suggestion-label",
+   "ofl": "hidden",
+   "scrollW": 95,
+   "clientW": 95,
+   "overflows": false,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-ask-panel-field mds-text-field-input mds",
+   "ofl": "auto",
+   "scrollW": 244,
+   "clientW": 244,
+   "overflows": false,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  },
+  {
+   "cls": "[object SVGAnimatedString]",
+   "ofl": "hidden",
+   "scrollW": 24,
+   "clientW": 24,
+   "overflows": false,
+   "kids": 1,
+   "kidWs": [
+    15
+   ],
+   "snap": "none"
+  },
+  {
+   "cls": "mds-visually-hidden",
+   "ofl": "hidden",
+   "scrollW": 1,
+   "clientW": 1,
+   "overflows": false,
+   "kids": 0,
+   "kidWs": [],
+   "snap": "none"
+  }
+ ]
+}

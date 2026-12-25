@@ -1,0 +1,48 @@
+{
+ "owner_needs_before": {
+  "rows": 7,
+  "before2nd": "none",
+  "gapBetween": 12,
+  "wrapper": "div.sim-rows > div.sim-needs-row (no data-ds-row)"
+ },
+ "owner_needs_after": {
+  "rows": 7,
+  "before2nd": "\"\" 1px solid rgb(227,231,234) inset 48px w 230px",
+  "gapBetween": 0,
+  "wrapper": "direct children of Surface"
+ },
+ "finance_reference": {
+  "section": "history",
+  "before2nd": "\"\" 1px solid rgb(227,231,234)",
+  "gapBetween": 0
+ },
+ "driver_work": {
+  "مضى وقتها": {
+   "rows": 3,
+   "before2nd": "\"\"",
+   "gap": 0
+  },
+  "اليوم": {
+   "rows": 6,
+   "before2nd": "\"\"",
+   "gap": 0
+  }
+ },
+ "driver_log": {
+  "deliveries": {
+   "rows": 5,
+   "before2nd": "\"\"",
+   "gap": 0
+  }
+ },
+ "driver_requests": {
+  "rows": 1,
+  "note": "صف وحيد — لا خط لصف يتيم (عقد الفاصل)"
+ },
+ "files_changed": [
+  "ds/sim/src/screens/owner/DeliveryScreen.tsx",
+  "ds/sim/src/screens/driver/DriverScreens.tsx",
+  "ds/sim/src/screens/driver/DriverManageScreens.tsx",
+  "ds/sim/src/sim.css"
+ ]
+}

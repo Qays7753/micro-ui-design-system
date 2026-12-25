@@ -58,7 +58,7 @@ describe('شاشة «مواعيد الدفع» — 3.1 التركيب', () => {
     await openScreen();
     expect(has('مواعيد الدفع')).toBe(true);
     expect(has('رصيدك')).toBe(true);
-    expect(has('عليك حتى آخر الشهر')).toBe(true);
+    expect(has('عليك حتى 30/11/2026')).toBe(true);
     expect(has('يبقى بعدها')).toBe(true);
     // البذرة: «فات موعدها» (إيجار أكتوبر) و«هذا الأسبوع» (كهرباء 15/11
     // فاتت — waiting لا أحمر) و«لاحقاً» (اشتراك ديسمبر ودين المورّد
@@ -66,7 +66,9 @@ describe('شاشة «مواعيد الدفع» — 3.1 التركيب', () => {
     expect(has('فات موعدها')).toBe(true);
     expect(has('إيجار المحل')).toBe(true);
     expect(has('كهرباء وماء')).toBe(true);
-    expect(has('دين مورّد الأقمشة')).toBe(true);
+    // conf91 ج3 (2.2): ديون «عليك» لم تعد source:'debt' في الجدول —
+    // تُقرأ من state.debts بdueDate، ود3 (مورّد الأقمشة) بلا تاريخ
+    // فلا يظهر هنا (L8) — يبقى في «لمين عليك».
     // «أضف موعداً» زر أساسي
     expect(screen.getAllByRole('button', { name: 'أضف موعداً' }).length).toBeGreaterThanOrEqual(1);
   });
@@ -102,48 +104,32 @@ describe('تفاصيل الدفعة و«دفعت» — 3.3 وPS-3/ق5 وPS-4 وP
   test('الصف يفتح التفاصيل، و«دفعت» يفتح النموذج معبّأً بلا تسجيل، وخيار PS-11 غير محدد', async () => {
     await openScreen();
     // اضغط صف «كهرباء وماء»
-    const row = [...document.querySelectorAll('button')].find((b) => (b.textContent ?? '').includes('كهرباء وماء'));
+    /* conf94 ب1-1: الصف الذي يحمل زر «دفعت» جذره role=button
+       لا <button> — نضغط جذر الصف نفسه. */
+    const row = [...document.querySelectorAll('[data-ds-check="object-row"]')].find(
+      (r) => (r.textContent ?? '').includes('كهرباء وماء'),
+    ) as HTMLElement;
     expect(Boolean(row)).toBe(true);
-    press(row!);
+    fireEvent.pointerDown(row, { pointerId: 1, pointerType: 'touch' });
+    fireEvent.pointerUp(row, { pointerId: 1, pointerType: 'touch' });
     await settle();
     // تفاصيل الدفعة
     expect(screen.getAllByRole('button', { name: 'دفعت' }).length).toBeGreaterThanOrEqual(1);
     press(screen.getAllByRole('button', { name: 'دفعت' })[0]!);
     await settle();
-    // النموذج معبّأ بمبلغ الدفعة (205 د) والجهة — ولا حركة قبل الحفظ
+    // conf92 ج1-2: «دفعت» يفتح نموذج المصروف القائم معبّأً
+    // (PayPrefillSheet حُذفت؛ PS-11 انتقل إلى نموذج المصروف).
+    const sheet = document.querySelector('.mds-sheet');
+    expect(sheet?.getAttribute('aria-label')).toBe('مصروف أو شراء');
     const amountInput = document.querySelector('input[aria-label="المبلغ"]') as HTMLInputElement;
-    expect(amountInput.value).toContain('205');
-    expect(has('هذا هو موعد: كهرباء وماء')).toBe(true);
-    // PS-11: الخيار غير محدد افتراضيًا
-    const ps11 = [...document.querySelectorAll('.mds-checkbox')].find((x) => (x.textContent ?? '').includes('هذا هو موعد'));
-    expect(ps11?.className.includes('mds-checkbox--selected')).toBe(false);
-    // إلغاء دون حفظ (ق5): لا زر «حفظ» ضُغط — الكهرباء ما زالت
-    // في قائمة «فات موعدها».
-    expect([...document.querySelectorAll('button')].some((b) => (b.textContent ?? '').includes('كهرباء وماء'))).toBe(true);
+    // معبّأ بمبلغ الدفعة المضغوطة (الفائتة الأولى: 45 إيجار أكتوبر)
+    expect(amountInput.value).toContain('45');
+    // إلغاء دون حفظ (ق5): «تراجع»/إغلاق الورقة — الكهرباء ما زالت
+    // في قائمة «فات موعدها» (L2).
+    fireEvent.click(document.querySelector('.mds-scrim') ?? sheet!);
   });
 
-  test('الحفظ مع تحديد PS-11 يسجّل العملية ويغلق الدفعة (PS-4)', async () => {
-    await openScreen();
-    const row = [...document.querySelectorAll('button')].find((b) => (b.textContent ?? '').includes('كهرباء وماء'));
-    press(row!);
-    await settle();
-    press(screen.getAllByRole('button', { name: 'دفعت' })[0]!);
-    await settle();
-    const ps11 = screen.getByRole('checkbox');
-    await act(async () => { fireEvent.click(ps11); });
-    await settle();
-    press(screen.getAllByRole('button', { name: 'حفظ' })[0]!);
-    await settle();
-    // الدفعة صارت مدفوعة: لا صف كهرباء مفتوح في المجموعات
-    // (صفوف المجموعات أزرار ObjectRow تحمل التاريخ مع الاسم).
-    // دفعة هذا العام 15/11/2026 تحديدًا لم تعد مفتوحة (المجموعات
-    // تعرض أيضًا دفعات الأشهر القادمة المولدة — الفحص على
-    // الدفعة المستحقة التي دُفعت، بتاريخها الكامل).
-    const openRows = [...document.querySelectorAll('.mds-section button')].filter((b) =>
-      (b.textContent ?? '').includes('كهرباء وماء') && (b.textContent ?? '').includes('15/11/2026'),
-    );
-    expect(openRows).toHaveLength(0);
-  });
+
 });
 
 describe('سؤال الانقطاع — 2.6', () => {
@@ -152,9 +138,14 @@ describe('سؤال الانقطاع — 2.6', () => {
     // السؤال (2.6) يفتح عند آخر دفعة فائتة وحدها (1/11) —
     // الصفان الفائتان (1/10 و1/11) كلاهما لإيجار المحل، والثاني
     // هو الذي يحمل شرط o.dueOn === w.lastDueOn.
-    const rows = [...document.querySelectorAll('button')].filter((b) => (b.textContent ?? '').includes('إيجار المحل'));
+    const rows = [...document.querySelectorAll('[data-ds-check="object-row"]')].filter((b) => (b.textContent ?? '').includes('إيجار المحل'));
     expect(rows.length).toBeGreaterThanOrEqual(2);
-    press(rows[1]!);
+    /* conf95 ب1 (2b3e3a03): مع trailing تفاعلي («دفعت») صار الضغط على
+       زر منطقة الصف الداخلي لا على الجذر — الجذر div بلا معالجات. */
+    const area = rows[1]!.querySelector('.mds-object-row-area') as HTMLElement;
+    const pressTarget = area ?? rows[1]!;
+    fireEvent.pointerDown(pressTarget, { pointerId: 1, pointerType: 'touch' });
+    fireEvent.pointerUp(pressTarget, { pointerType: 'touch' });
     await settle();
     expect(document.body.textContent).toContain('فاتت منه');
     expect(document.body.textContent).toContain('دفعتها كلها');

@@ -1,0 +1,45 @@
+/*
+ * AskContextChip.css — BATCH2-SPECS §7.2 + القرار 75(ز3). Every value is a
+ * token reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* القرار 75(ز3): the chip is no longer a PILL — the header reads as the
+   Micro symbol and one quiet line, never a bead competing with the
+   conversation. The caption type quartet in text-secondary, NO
+   background (the white screen floor carries it), NO padding box, NO
+   frame — the same single-line ellipsis the pill had (K2.1: a wrapped
+   « · » separator starts/ends a drawn line — check 9). */
+/* 79د (MICRO-POLISH-R2 §6, ف10): رقاقة الرأس = اسم الشاشة وحده
+   بـtype.label بلا إطار ولا خلفية well، مع CaretDown 12 في
+   النهاية — لا «تسأل عن:» مرسومة ولا اسم مشروع (في التحية). */
+.mds-ask-context-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: var(--mds-type-label-weight);
+  color: var(--mds-color-text-primary);
+}
+
+.mds-ask-context-chip-caret {
+  display: inline-flex;
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-ask-context-chip-text {
+  color: inherit;
+  /* K2.1 (Decision 47's screen): the chip's text is ONE line — it
+     ellipsizes whatever the zoom, never wrapping (a wrapped « · »
+     separator starts/ends a drawn line — check 9, the sim's ask round
+     S4). VISUAL-REVIEW-B item 20 had relaxed this for the sheet-era
+     panel; the standard's own letter governs now, and the full sentence
+     stays in the DOM for the screen reader (§7.2 item 7). */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-inline-size: 0;
+}

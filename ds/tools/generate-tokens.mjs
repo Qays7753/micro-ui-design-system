@@ -68,6 +68,8 @@ const MOTION_MS_KEYS = new Set([
   'pulse', 'to-content',
   // dot / keyboard / time / tier
   'keyboard', 'tick', 'slow-frame', 'opened-fade',
+  // conf98 (micro-final/2-start §11.3): دورة لوحة الترحيب 10 ثوانٍ
+  'start-art-welcome-cycle',
   // brand.* time markers (launch/flight/hold/listen/think/invite)
   'hold', 'fade', 'idle', 'max-wait', 'signal-extra', 'finish-step',
   'caption-after', 'flight', 'layer-fade', 'total', 'wordmark-out',

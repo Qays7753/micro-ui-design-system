@@ -1,0 +1,97 @@
+/*
+ * TextArea.css — ADDENDUM §1.2. Every value is a token reference; no raw
+ * hex/px/ms in this file (ds-raw-values).
+ */
+
+/* The root rides the shared .mds-field anatomy (base.css). */
+
+/* The label weight and color on top of the shared .mds-type-label trio
+   (base.css) — kept ≤3 declarations so the anatomy stays shared (ds-dup). */
+.mds-text-area-label {
+  font-weight: var(--mds-type-label-weight);
+  color: var(--mds-color-text-primary);
+}
+
+/* Rule 67: «اختياري» rides the label row — the caption trio comes from
+   .mds-type-caption (base.css). */
+.mds-text-area-optional {
+  margin-inline-start: var(--mds-space-4);
+  color: var(--mds-color-text-secondary);
+}
+
+/* The field: min size.field; the vertical padding 16 keeps the first line
+   aligned with TextField (§1.2-2); grows to size.textarea-max-lines of body
+   then scrolls internally (ق2). The growth is instant (§1.2-5). */
+.mds-text-area-input {
+  box-sizing: border-box;
+  min-height: var(--mds-size-field);
+  max-height: calc(
+    var(--mds-quality-textarea-max-lines) * var(--mds-type-body-line) + 2 * var(--mds-space-16)
+  );
+  overflow-y: auto;
+  padding-block: var(--mds-space-16);
+  padding-inline: var(--mds-space-16);
+  border: var(--mds-border-field) solid var(--mds-color-border-field);
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-surface);
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  color: var(--mds-color-text-primary);
+  caret-color: var(--mds-color-brand-text);
+  outline: none;
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features --
+     iOS Safari ignores `resize` (feature flagged): the resize grip is
+     unwanted anyway (§1.2-2 growth is internal), so the value is a no-op
+     there and prevents the grip where honored. */
+  resize: none;
+  /* 79/ف1 (MICRO-POLISH-R2-1.0): لا شريط تمرير ظاهر في أي عنصر يتمرر —
+     iOS Safari (16.4+, a target) ignores scrollbar-width, so the WebKit
+     rule below hides the bar there too; documented deviation like
+     FilterChips and TextField's ::selection (REPORT S4-3). */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
+}
+
+
+.mds-text-area-input::placeholder {
+  color: var(--mds-color-text-secondary);
+}
+
+/* iOS Safari ignores ::selection (stylelint plugin flags it): the rule
+   stays for every engine that honors it and degrades gracefully there —
+   the TextField documented deviation, REPORT S4-3. */
+/* stylelint-disable plugin/no-unsupported-browser-features */
+.mds-text-area-input::selection {
+  background-color: var(--mds-color-brand-selected-bg);
+}
+/* stylelint-enable plugin/no-unsupported-browser-features */
+
+.mds-text-area-input:focus-visible {
+  border-color: var(--mds-color-brand-text);
+  border-width: var(--mds-border-field-focus);
+  box-shadow: 0 0 0 var(--mds-border-field-focus-halo) var(--mds-role-field-focus-halo);
+}
+
+/* The help line 4 below; the error row carries the icon + the solution. */
+.mds-text-area-help {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--mds-layout-badge-icon-gap);
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-text-area--error .mds-text-area-help {
+  color: var(--mds-color-status-problem-fg);
+}
+
+.mds-text-area--error .mds-text-area-input {
+  border-color: var(--mds-color-status-problem-fg);
+}
+
+/* The disabled input treatment is the shared .mds-field--disabled
+   .mds-field-input block (base.css). */
+
+.mds-text-area-input::-webkit-scrollbar {
+  display: none;
+}

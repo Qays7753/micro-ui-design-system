@@ -1,0 +1,160 @@
+/*
+ * AskAnswer.css — BATCH2-SPECS §7.4. Every value is a token reference;
+ * no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* ق1: NO background, NO border — and 75(ز4) the READING MEASURE: the
+   answer never stretches past layout.ask-measure (328 — the phone's
+   own reading width; ~34 Arabic letters measured 283-324px on both
+   engines, so a full line carries and the tablet stops stretching).
+   The phone stays as it was (its conversation column is narrower
+   still); the tablet's wide column now reads at the same measure. */
+.mds-ask-answer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-row-gap);
+  color: var(--mds-color-text-primary);
+  background-color: transparent;
+  border: none;
+  max-inline-size: var(--mds-layout-ask-measure);
+}
+
+/* The first line: the symbol 16 → 8 → the text's start. */
+.mds-ask-answer-first {
+  display: flex;
+  align-items: flex-start;
+  margin-block-end: calc(-1 * var(--mds-space-8));
+  block-size: var(--mds-size-ask-symbol-inline);
+}
+
+.mds-ask-answer-symbol {
+  display: inline-flex;
+  color: var(--mds-color-text-primary);
+}
+
+/* The body: paragraphs 12 apart (§7.4 item 2) — children space
+   themselves; Money stays LTR-isolated on its own. 75(ز4): the answer
+   text is type.body itself at the long-reading line (16/26) — explicit,
+   not inherited, so the measure and the reading line live in the same
+   contract. */
+.mds-ask-answer-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-12);
+  color: var(--mds-color-text-primary);
+  min-inline-size: 0;
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  font-weight: var(--mds-type-body-weight);
+}
+
+.mds-ask-answer-body > p {
+  margin: 0;
+}
+
+/* The retry row itself is the shared .mds-error-row (ds/src/error-row.css). */
+.mds-ask-answer-error-text {
+  color: var(--mds-color-status-problem-fg);
+}
+
+/* القرار 74(هـ) — the answer's own small action row («انسخ» under the
+   LAST completed answer alone): IconButtons in one row starting at the
+   answer's edge. The component renders the row in the idle state
+   alone — never beside the thinking placeholder nor the error pair —
+   and the host passes it only after the stream completes. */
+.mds-ask-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-space-8);
+}
+
+/* K2.4 (74هـ): the suggestion chips under the answer — secondary sm
+   buttons, brand-signal-tint fill, text-primary, NO border (Decision
+   17), wrapping in a chip-gap row. Decision 74(هـ): their FIRST
+   appearance is a pure motion.duration.sm OPACITY — they arrive after
+   the answer completes, never during the stream; reduce (either
+   channel) stops the fade and shows them at once. */
+.mds-ask-suggestions {
+  /* 162 (ف38 + 8): شريط أفقي واحد يُتمرر — لا لفّ على أسطر
+     (كانت wrap)، والتوقف والمحاذاة وهامش الشاشة والإطلالة
+     بعقد L9 نفسه: proximity على الشريط وstart على الرقاقات
+     وscroll-padding بهامش الشاشة وpadding-inline-end يترك
+     قطعة ≥ scroll-peek-min من آخر رقاقة عند الحافة. */
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--mds-layout-chip-gap);
+  margin-block-start: var(--mds-space-8);
+  overflow-x: auto;
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--mds-layout-screen-margin-phone);
+  padding-inline-end: calc(var(--mds-layout-chip-gap) + var(--mds-layout-scroll-peek-min));
+  animation: mds-ask-suggestions-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro) 1 both;
+}
+
+.mds-ask-suggestions::-webkit-scrollbar {
+  display: none;
+}
+
+/* 162 (ف38): الرقاقة هدف التوقف — حافتها تقف على خط هامش المحتوى. */
+.mds-ask-suggestions > * {
+  scroll-snap-align: start;
+}
+
+@keyframes mds-ask-suggestions-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-ask-suggestions {
+    animation: none;
+  }
+}
+
+/* The FORCED reduce channel (§3.6): the provider's attribute stops the
+   fade exactly like the OS query — the chips appear at once. */
+[data-ds-motion-reduced='true'] .mds-ask-suggestions {
+  animation: none;
+}
+
+/* 79د (ف11: لا تراكوتا): الرقاقة المحايدة — نفس عقد AskPanel:
+   surface-well بلا إطار، radius.full، size.chip 40، type.label. */
+.mds-ask-suggestion {
+  /* 167 (ف38): سقف الرقاقة (23.20 — الرمز نفسه في FilterChips
+     وAskPanel بعد 162): رقاقة طويلة تدفع قطع التالية تحت
+     scroll-peek-min (قيس: قطع 15 من 24) — السقف يضمن القطع ≥ الحد
+     على أي عرض وأي خط، والنص يُبتر داخل السقف (أدناه). */
+  max-width: var(--mds-size-chip-max-width);
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  min-height: var(--mds-size-touch-min);
+  height: var(--mds-size-chip);
+  padding-inline: var(--mds-space-12);
+  margin: 0;
+  border: none;
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-surface-well);
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: var(--mds-type-label-weight);
+  color: var(--mds-color-text-primary);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-ask-suggestion > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mds-ask-suggestion:active,
+.mds-ask-suggestion[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
