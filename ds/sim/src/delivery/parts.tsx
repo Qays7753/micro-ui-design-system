@@ -9,42 +9,17 @@
  * (PLAN-DELIVERY §4 البند 4)، والمبالغ كلها عبر Money، والأرقام غربية
  * 0–9 حصرًا (الموجز §8، ر-24).
  */
-import {
-  ActivityLog,
-  ContactBar,
-  IsolatedText,
-  KeyValueList,
-  Money,
-  NextActionCard,
-  OrderRow,
-  RatingStars,
-  RouteLine,
-  StatusBadge,
-  Well,
-} from '@micro/ds';
+import { ActivityLog, ContactBar, IsolatedText, KeyValueList, Money, NextActionCard, OrderRow, RatingStars, RouteLine, StatusBadge, Well,  } from '@micro/ds';
 import type { ActivityItem } from '@micro/ds';
 import type { ReactNode } from 'react';
-import {
-  ARRIVAL_SLOTS,
-  bookingNumber,
-  bookingStateLabel,
-  clockOf,
-  dateTimeDisplay,
-  dayDisplay,
-  driverNumber,
-  moneyD,
-  nextActionCard,
-  resolveTimes,
-  SIM_NOW,
-  isPast,
-} from '../data/bookings';
+import { ARRIVAL_SLOTS, bookingNumber, bookingStateLabel, clockOf, dateTimeDisplay, dayDisplay, driverNumber, moneyD, nextActionCard, resolveTimes, SIM_NOW, isPast,  } from '../data/bookings';
 import { PROJECTS, SIM_TODAY } from '../data';
 import type { Booking, BookingDriver, BookingTone, BookingViewer, BookingRouteStop } from '../data/bookings';
 import type { RouteStop } from '@micro/ds';
 import type { NeedsDecision } from './types';
 import { FINISHED_STATES, UPCOMING_STATES } from './types';
 import { dateDisplay, time12 } from '../format';
-import { simPhotoDataUrl, moneyText } from '../screens/parts';
+import { dinarText, moneyText } from '../screens/parts';
 import { SuggestionSection } from '../screens/owner/SuggestSheet';
 import { useSim } from '../state/store';
 
@@ -107,9 +82,59 @@ export function liveDriver(drivers: readonly BookingDriver[], id: string): Booki
   return drivers.find((d) => d.id === id) ?? null;
 }
 
-/** صورة المحاكاة للسائق (SVG بيانات — المحاكاة بلا كاميرا). */
-export function driverPhoto(d: BookingDriver): string {
-  return simPhotoDataUrl(d.id.length + d.name.length);
+/* ── صور السائقين الحقيقية (DELIVERY-PHOTOS-R4) ──────────────────────
+ * الملفات في ds/sim/public/delivery/{id}.webp (توليد مشهدي، أطول ضلع
+ * 800 و≤80KB للصورة، والمصدر في CREDITS.md في المجلد نفسه). الرابط عبر
+ * BASE_URL (النشر تحت مسار GitHub Pages الفرعي) فلا روابط خارجية وقت
+ * التشغيل — نمط marketPhotoUrl في صور السوق (MARKET-POLISH-R4).
+ * السائق الجديد D-1061 (قيد المراجعة، صورته لم تُرفع بعد) بلا صورة
+ * عمداً: undefined → الحرف البديل (2.1.6/2.3.4) — حالة «بلا صورة
+ * بعد» الحية بجانب الصور الحقيقية. */
+const DRIVERS_WITHOUT_PHOTO: ReadonlySet<string> = new Set(['D-1061']);
+
+/** رابط صورة السائق (نمط marketPhotoUrl — BASE_URL بلا روابط خارجية). */
+export function deliveryPhotoUrl(id: string): string {
+  return `${import.meta.env.BASE_URL}delivery/${id}.webp`;
+}
+
+/** صورة السائق في كل أماكنه (البطاقة والملف والصفوف والرؤوس): ملف
+ *  المحاكاة الحقيقي، أو undefined للحالة المقصودة «بلا صورة» فيظهر
+ *  الحرف البديل (2.1.6/2.3.4 — «إن فشل التحميل أو لم توجد صورة:
+ *  الحرف، كما هو»). */
+export function driverPhoto(d: BookingDriver): string | undefined {
+  return DRIVERS_WITHOUT_PHOTO.has(d.id) ? undefined : deliveryPhotoUrl(d.id);
+}
+
+/* ── صور المركبات (القرار 76 — DELIVERY-PHOTOS-R4) ────────────────────
+ * الملفات في ds/sim/public/delivery/vehicles/{id}.webp (والزاوية الثانية
+ * {id}-2.webp): مركبة السائق مطابقة لنوعها في البيانات، مولّدة بلا لوحة
+ * مقروءة ولا شعارات (المصدر في vehicles/CREDITS.md). تظهر في موضعين بلا
+ * مكوّن جديد: معرض 4:3 بعد هوية السائق في O-04، وأول صف «سيارتي» في
+ * D-13 بعلامة 44 بصورتها. السائق بلا صورة سيارة (D-1061 الجديد، وسامي
+ * D-1058 — بصورته غير مربوطة عمداً أدناه) بلا معرض وصفه بأيقونة
+ * المركبة. */
+/* D-1058 سامي الرواشدة: صورته معلّقة بلا ربط — أُعيد توليدها بعد شارة
+ * خلفية، وبقي فحصها البصري الأخير غير مكتمل (حدّ معدل الفحص 429 ثلاث
+ * مرات في جولات منفصلة)، وحكم المالك في ب6: ما بلا فحص مكتمل لا
+ * يُربط — يبقى السائق بلا صورة سيارة حتى يكتمل الفحص فتُربط. */
+const DRIVER_VEHICLE_PHOTOS: Readonly<Record<string, number>> = {
+  'D-1042': 2,
+  'D-1047': 1,
+  'D-1050': 1,
+  'D-1053': 2,
+  'D-1055': 2,
+  'D-1064': 1,
+  'D-1068': 1,
+  'D-1072': 1,
+};
+
+/** روابط صور مركبة السائق (الأولى ثم الزوايا) — فارغة لمن بلا صورة. */
+export function driverVehiclePhotoUrls(d: BookingDriver): string[] {
+  const n = DRIVER_VEHICLE_PHOTOS[d.id] ?? 0;
+  return Array.from(
+    { length: n },
+    (_, i) => `${import.meta.env.BASE_URL}delivery/vehicles/${d.id}${i === 0 ? '' : `-${i + 1}`}.webp`,
+  );
 }
 
 /** شارة الحالة (2.2.3) بحسب من يرى. */
@@ -183,8 +208,8 @@ export function needsDecisionRows(bookings: readonly Booking[], drivers: readonl
       case 'approve':
         push(
           'ص2',
-          `يطلب ${name} ${moneyD(b.offeredPrice ?? 0)} د`,
-          b.expectedPrice != null ? `بدل ${moneyD(b.expectedPrice)} د` : null,
+          `يطلب ${name} ${dinarText(moneyD(b.offeredPrice ?? 0))}`,
+          b.expectedPrice != null ? `بدل ${dinarText(moneyD(b.expectedPrice))}` : null,
           'approve',
         );
         break;
@@ -196,7 +221,7 @@ export function needsDecisionRows(bookings: readonly Booking[], drivers: readonl
       case 'received':
         // ج3/قرار 25: moneyD رقَمٌ بلا وحدة (compact بلا حذف أصفار) —
         // الوحدة «د» عند من يستدعيها، فلا تتكرر.
-        push('استلام', `سجّل ${name} أنه سلّمك ${moneyD(b.cod?.amount ?? 0)} د`, null, 'received');
+        push('استلام', `سجّل ${name} أنه سلّمك ${dinarText(moneyD(b.cod?.amount ?? 0))}`, null, 'received');
         break;
       case 'rating': {
         const closeAt = shiftIsoLike(b.events.ratingOpenedAt!, 48);
@@ -321,7 +346,7 @@ export function BookingRowView({
     whenLineOf(b),
     { money: moneyText(b.offeredPrice ?? b.expectedPrice ?? 0) },
   ];
-  if (b.cod) captionParts.push(`+ عند التسليم ${moneyD(b.cod.amount)} د`);
+  if (b.cod) captionParts.push(`+ عند التسليم ${dinarText(moneyD(b.cod.amount))}`);
   captionParts.push(bookingNumber(b.id));
   return (
     <OrderRow
@@ -430,19 +455,19 @@ export function MoneyBlock({ b, viewer }: { b: Booking; viewer: BookingViewer })
   const items: Array<{ label: string; value: ReactNode }> = [
     {
       label: 'الأجرة',
-      value: fee != null ? <Money value={moneyText(fee)} mode="detailed" /> : '—',
+      value: fee != null ? <Money value={moneyText(fee)} /> : '—',
     },
     { label: 'حالة الأجرة', value: feeState },
   ];
   if (b.cod) {
     items.push(
-      { label: 'المبلغ عند التسليم', value: <Money value={moneyText(b.cod.amount)} mode="detailed" /> },
+      { label: 'المبلغ عند التسليم', value: <Money value={moneyText(b.cod.amount)} /> },
       {
         label: 'المبلغ المستلم',
         value: b.cod.notReceivedReason
           ? `لم يُستلم: ${b.cod.notReceivedReason}`
           : b.cod.collectedByDriver
-            ? <Money value={moneyText(b.cod.amount)} mode="detailed" />
+            ? <Money value={moneyText(b.cod.amount)} />
             : 'لم يُسجَّل بعد',
       },
       {
@@ -513,7 +538,7 @@ export function ActivityLogOf({ b, viewer }: { b: Booking; viewer: BookingViewer
           text={
             b.state === 'declined'
               ? `اعتذر ${driverNameText}`
-              : `وافق ${driverNameText}${price != null ? ` بـ ${moneyD(price)} د` : ''}${
+              : `وافق ${driverNameText}${price != null ? ` بـ ${dinarText(moneyD(price))}` : ''}${
                   pickupT ? `،\u00A0والجلب ${time12(pickupT.split('T')[1])}` : ''
                 }`
           }

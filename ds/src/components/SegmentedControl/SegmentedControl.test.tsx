@@ -161,16 +161,28 @@ describe('SegmentedControl touch + one-line contracts (the closure round)', () =
     expect(beforeRule).not.toMatch(/--mds-color/);
   });
 
-  it('the label is ONE line — a wrapping label may never grow the 48-high track', () => {
-    // The big merge #2 deduplicated the block into the shared .mds-one-line
-    // class (BRIEF 26-16 — RouteLine's province labels carried the same
-    // copy): the four declarations moved home; the wiring is the test now.
-    const shared = readFileSync(join(__dirname, '../../one-line.css'), 'utf8');
-    expect(shared).toContain('.mds-one-line');
-    expect(shared).toContain('white-space: nowrap');
-    expect(shared).toContain('text-overflow: ellipsis');
-    expect(shared).toContain('min-width: 0');
+  it('أدواتي/اللوحة §1.2 بند 7: the label wraps to TWO lines at big font — no more one-line clipping', () => {
+    // The owner approved reversing the old one-line contract: the label
+    // «منذ البداية» used to clip to «منذ …» at 200% (Y4 wants wrapping).
+    // The drawn pill keeps its 40 MINIMUM height; a wrapped label grows
+    // the track with it (the same 200% story as every other row).
+    const css = readFileSync(join(__dirname, 'SegmentedControl.css'), 'utf8');
+    const labelBlock = css.split('.mds-segmented-segment-label {')[1]?.split('}')[0] ?? '';
+    expect(labelBlock).toContain('-webkit-line-clamp: 2');
+    expect(labelBlock).toContain('overflow: hidden');
+    expect(labelBlock).not.toContain('white-space: nowrap');
     const tsx = readFileSync(join(__dirname, 'SegmentedControl.tsx'), 'utf8');
-    expect(tsx).toContain('mds-segmented-segment-label mds-one-line');
+    // the one-line class is GONE from the label (the clamp owns it now)
+    expect(tsx).not.toContain('mds-segmented-segment-label mds-one-line');
+    // the pill keeps its drawn minimum height and the track its floor
+    const segBlock = css.split('.mds-segmented-segment {')[1]?.split('\n}')[0] ?? '';
+    expect(segBlock).toContain('min-height: calc(var(--mds-size-segmented)');
+    // خ8 (لوحة §3.8): the segments size to their content, never equal —
+    // four of them fit the 320 frame (no 17px spill).
+    expect(segBlock).toContain('flex: 0 1 auto');
+    expect(segBlock).not.toContain('flex: 1 1 0');
+    expect(segBlock).not.toContain('min-width: var(--mds-size-segment-min-width)');
+    const trackBlock = css.split('.mds-segmented {')[1]?.split('\n}')[0] ?? '';
+    expect(trackBlock).toContain('justify-content: space-between');
   });
 });

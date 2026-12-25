@@ -38,6 +38,12 @@ export function HistoryBridge() {
   // التاريخ مدخل لوحة ميّت يستدعي رجوعًا ثانيًا عند الخروج من الصفحة
   // (كان الرجوع من إعدادات المشروع يخرج المستخدم إلى about:blank).
   const replacedPanelRef = useRef(false);
+  // البند 166 (الوكيل الثالث): نفس عقد اللوحة للأوراق — الانتقال الأمامي
+  // من ورقة إلى شاشة (اختيار السائق يفتح نموذج الحجز) يفرّغ السلسلة في
+  // المخزّن، ومدخل الورقة في التاريخ يُستبدل بمدخل الشاشة بدل دفعة فوقه
+  // ثم رجعة فانتوم تحته — فبقي مدخل ميت فوق الرحلة كلها (كان الرجوع من
+  // النموذج يستهلك خطوة إضافية).
+  const replacedSheetRef = useRef(false);
   const prevListingRef = useRef<string | null>(state.ui.openListing);
   const prevFwdRef = useRef<string | null>(state.ui.prevScreen);
   // بند 1 — طريقة عرض الطلبات تدخل التاريخ أيضًا (ت6): التقويم مدخل،
@@ -115,6 +121,12 @@ export function HistoryBridge() {
       closedByPopRef.current = false;
       return;
     }
+    // البند 166: الورقة أُغلقت بدخول شاشة أمامية — مدخلها صار مدخل
+    // الشاشة (replaceState في أثر الشاشة) فلا رجعة هنا.
+    if (replacedSheetRef.current) {
+      replacedSheetRef.current = false;
+      return;
+    }
     ignorePopRef.current += 1;
     window.history.back();
   }, [state.ui.sheet]);
@@ -185,9 +197,14 @@ export function HistoryBridge() {
         // دفعة فوقه ولا رجوعًا يبقى معلقًا في التاريخ.
         window.history.replaceState({ simScreen: fwd }, '');
         replacedPanelRef.current = true;
+      } else if (prevSheetRef.current !== null) {
+        // البند 166: ورقة كانت مفتوحة عند الدخول الأمامي — مدخلها (قمة
+        // التاريخ) يصير مدخل الشاشة: لا دفعة فوقه ولا رجعة فانتوم تحته.
+        window.history.replaceState({ simScreen: fwd }, '');
       } else {
         window.history.pushState({ simScreen: fwd }, '');
       }
+      if (prevSheetRef.current !== null) replacedSheetRef.current = true;
       return;
     }
     // كل ما عداه رجوع خطوة واحدة: back متعدد المستويات (قيمة→قيمة)،

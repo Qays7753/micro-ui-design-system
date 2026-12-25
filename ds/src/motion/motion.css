@@ -104,6 +104,35 @@
   }
 }
 
+/* ح33 (ملحق 1.1 §1.4/§6 — المرحلة ج) — حركة دخول بلاطة AskButton،
+   منقولة من motion.css في المحاكاة كما هي (البلاطة opacity 0→1 في
+   xs عند دخولها، 240–360 من زمن طبقة الوصول) فتصل مايكرو مع
+   المكوّن بد أن تبقى في المحاكاة. العقد: المضيف (طبقة الوصول —
+   أداة التطبيق) يعلم أي سلف للزر بـdata-ds-ask-tile-in: «hidden»
+   تخفي البلاطة حتى لحظة دخولها (ق1: الهدف مخفي حتى النهاية)
+   و«enter» تدخلها تلاشياً. القيم كما كانت بلا تبديل —
+   duration.xs ومعها micro — عبر سلّم المكتبة (رموز --mds-motion-*
+   نفس القيم 120/micro؛ سقوط السمة الخام في نسخة المحاكاة كان
+   سيخالف بوابة ds-raw-values)؛ والمخفَّض بلا
+   معالجة خاصة لأن التلاشي نفسه صورته. */
+[data-ds-ask-tile-in='hidden'] .mds-ask-button {
+  opacity: 0;
+}
+
+[data-ds-ask-tile-in='enter'] .mds-ask-button {
+  animation: ds-ask-tile-in var(--mds-motion-duration-xs) var(--mds-motion-ease-micro) both;
+}
+
+@keyframes ds-ask-tile-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 /* === A10 (Decision 43, F5.6.1) — the simulation's library motions port
    into the components. The shared schemas live here; every duration and
    curve rides the ladder (--mds-motion-*), and the reduced levels are the
@@ -177,7 +206,12 @@
    value.overlap 60; the flash behind the number from brand-selected-bg
    to transparent in value.flash 800 ease-out (on the anchor: the
    symbols-8.3 color). The paint keeps the NEW width from the first
-   frame. Reduced (§3.9): a cross-fade xs with no shift and no flash. */
+   frame. Reduced (§3.9): a cross-fade xs with no shift and no flash.
+   الغباش (فحص المنسق على 0.18.0): بلا fill-mode يعود القديم لشفافيته
+   الطبيعية (1) بعد حركة الخروج ويظهر الرقمان معاً نحو 0.9 ثانية حتى
+   نهاية الإضاءة — فالقديم forwards (يبقى مخفياً بعد حركته) والجديد
+   backwards (مخفي حتى تبدأ حركته بعد التأخير)، في الزيادة والنقص
+   وفي القناتين المخففتين (reverse بلا forwards يعيد الخلل نفسه). */
 .mds-value-swap {
   position: relative;
   display: inline-flex;
@@ -280,20 +314,26 @@
 
 [data-ds-value-swap='up'] .mds-value-swap-old {
   animation: mds-value-out-up var(--mds-motion-value-out) var(--mds-motion-ease-exit);
+  /* القديم يبقى مخفياً بعد حركته — وإلا عاد فوق الجديد حتى نهاية الإضاءة. */
+  animation-fill-mode: forwards;
 }
 
 [data-ds-value-swap='up'] .mds-value-swap-new {
   animation: mds-value-in-up var(--mds-motion-value-in) var(--mds-motion-ease-micro);
   animation-delay: var(--mds-motion-value-overlap);
+  /* الجديد مخفي خلال تأخير overlap — وإلا ظهر الرقمان معاً من أول إطار. */
+  animation-fill-mode: backwards;
 }
 
 [data-ds-value-swap='down'] .mds-value-swap-old {
   animation: mds-value-out-down var(--mds-motion-value-out) var(--mds-motion-ease-exit);
+  animation-fill-mode: forwards;
 }
 
 [data-ds-value-swap='down'] .mds-value-swap-new {
   animation: mds-value-in-down var(--mds-motion-value-in) var(--mds-motion-ease-micro);
   animation-delay: var(--mds-motion-value-overlap);
+  animation-fill-mode: backwards;
 }
 
 [data-ds-value-swap] .mds-value-swap-flash {
@@ -316,6 +356,9 @@
 
 [data-ds-motion-reduced='true'] [data-ds-value-swap] .mds-value-swap-old {
   animation-direction: reverse;
+  /* reverse ينهي عند from (opacity 0) — forwards يبقيه مخفياً؛ بلاه يعود
+     القديم ل 1 بعد التلاشي فيعود الغباش من القناة المخففة نفسها. */
+  animation-fill-mode: forwards;
 }
 
 [data-ds-motion-reduced='true'] [data-ds-value-swap] .mds-value-swap-flash {
@@ -332,6 +375,7 @@
 
   [data-ds-value-swap] .mds-value-swap-old {
     animation-direction: reverse;
+    animation-fill-mode: forwards;
   }
 
   [data-ds-value-swap] .mds-value-swap-flash {
@@ -345,7 +389,15 @@
    overrides --mds-landed-fade-to with its own surface). Conflict 12:
    the original 1.7 ت12 single 1200 fade gives way to the ladder —
    frequent 200+600, rare 400+800, reduced 1000+150 (§3.6/§3.9). Two
-   chained keyframes from the tokens; no raw value. */
+   chained keyframes from the tokens; no raw value.
+   البند 200: the hook's default lives at :root with the fallback's own
+   value (transparent), so the var is always defined (mds-vars) while a
+   card's own --mds-landed-fade-to on its element still overrides it —
+   the fallback in the keyframe below stays as the second safety. */
+:root {
+  --mds-landed-fade-to: transparent;
+}
+
 @keyframes mds-landed-hold {
   from {
     background-color: var(--mds-color-brand-signal-tint);
@@ -429,7 +481,7 @@
 @keyframes mds-track-dot {
   from {
     transform: scale(var(--mds-motion-track-dot-from-scale));
-    background-color: var(--mds-color-surface-track);
+    background-color: var(--mds-color-track);
   }
 
   to {

@@ -29,6 +29,21 @@ export interface ScreenSpec {
 
 export const SCREEN_SPECS: readonly ScreenSpec[] = [
   // ── الإعدادات (ACCOUNT-PANEL-1.0 §6 — جولة 2026-12-06) ────────────────
+  // ── «منتجاتي» (الكونسبت §9 — P-22/P-23/P-24، 0.19.0) ──────────────────
+  {
+    key: 'products',
+    name: 'منتجاتي',
+    roles: ['owner'],
+    pattern: 'P-22',
+    parts: [
+      { component: 'ContextBarShell', note: 'شاشة فرعية بسهم رجوع من الطلبات + زر «إضافة منتج» (a.add_product)' },
+      { component: 'Section', note: '«منتجاتي» بصفوف ObjectRow: الاسم والوحدة وسطر «سعر البيع للوحدة · تكلفة الوحدة» أو «غير معروفة» (G-03)' },
+      { component: 'Disclosure', note: '«المنتجات المؤرشفة» مطوي في الآخر، صفوفه بوسم «مؤرشفة»' },
+      { component: 'EmptyState', note: 'فارغة: e.empty_products + زر «إضافة منتج» — لا فلوس ولا صناديق هنا (§9)' },
+      { component: 'Button(text)', note: '«احسب التكلفة والسعر» آخر القائمة يفتح الأداة 1 (قرار المالك — لا نقل بيانات)' },
+      { component: 'ProductEditorSheet', note: 'P-23 محرر Sheet size=full: الاسم/الوحدة/السعر/المكونات بتكلفتها وتكلفة الوحدة حية، وحفظ R-17 لا يمسّ طلباً سابقاً (INV-7)، وأرشفة بتأكيد P-24' },
+    ],
+  },
   {
     key: 'settingsProject',
     name: 'إعدادات المشروع',
@@ -81,7 +96,9 @@ export const SCREEN_SPECS: readonly ScreenSpec[] = [
       { component: 'QuoteCard', note: '«يحتاجك» عرض سعر ساري من السائق — بقبول القائمة الثانوي §4.2-2 (عيب جولة التصليح 7هـ: بلا رمز ت1 الداخلي)' },
       { component: 'DebtCard', note: '«يحتاجك» د2: دين متأخر' },
       { component: 'QuickActions', note: 'C-07/ر-13: شريط ثابت أسفل الشاشة (بقرار المالك 2026-12-05)' },
-      { component: '—', note: 'البلاطات الأربع حُذفت من هذه الشاشة (قرار المالك ق2: تكرر الرصيد وعدد الطلبات)، وترتيب و-1: رصيدك ثم يحتاجك ثم المتأخرة ثم اليوم والغد (ق3 + ف-ت4)' },
+      { component: '—', note: 'البلاطات الأربع حُذفت (قرار المالك ق2)، والترتيب بالقرار 75 (اقتراح المرجع #1): ما ينتظر قراراً قبل ما يُقرأ — يحتاجك والمتأخرة ثم رصيدك ثم اليوم والغد' },
+      { component: 'MetricSmall ×2', note: 'قسم «رصيدك» (75 ج.1): خليتا P3 — في الصناديق (الإجمالي وعدد الصناديق) ولك وعليك (المستحقات وعدّ المتأخر) — أسطر العدّ تفتح المالية' },
+      { component: 'OrderRow', note: 'قسم «طلبات اليوم والغد» (75 ج.2): سطح واحد بعنواني «اليوم» (تراكوتا — القرار 21) و«غداً»، حتى 3 لكل يوم + «الكل» ← الطلبات' },
     ],
   },
   {
@@ -96,11 +113,12 @@ export const SCREEN_SPECS: readonly ScreenSpec[] = [
       { component: 'Surface + رسم 8.1', note: 'الداخل لكل يوم (الأحد 22 → الجمعة 27)' },
       { component: 'ObjectRow', note: 'قسم «يحتاجك»: المسودة (طباعة) — الصف مكوّن حقيقي' },
       { component: 'DebtCard', note: 'قسم «يحتاجك»: الديون المتأخرة (د2)' },
-      { component: 'FundCard', note: 'قسم «الصناديق»: الثلاثة (المحفظة سالب، ونقطة المسودة على الدرج)' },
-      { component: 'MovementRow', note: 'قسم «الحركات»: حركات الفترة حتى 5 + «الكل» ← شاشة الحركات' },
+      { component: 'Tile', note: 'قسم «الصناديق» (75ج ثم قرار المالك 24/12/2026): شبكة 2× — درج الكاش والحساب («تحويل» فعل) بأرباعية amount-row والسالب بلون المشكلة' },
+      { component: 'MovementRow', note: 'قسم «الحركات»: حركات الفترة حتى 5 + «الكل» ← شاشة الحركات (سطح قائمة — الفاصل 75أ)' },
       { component: 'TransferRow', note: 'قسم «الحركات»: التحويل ح21' },
-      { component: 'DebtSummary', note: 'قسم «الديون»: لك 57.500 د من عميلين، وعليك 1,280 د' },
-      { component: 'DebtCard', note: 'قسم «الديون»: د1–د4 + «سجّل دفعة» ← ورقة الدفعة' },
+      { component: 'MetricSmall ×2', note: 'قسم «لك وعليك» (75 أ.2): خليتا P3 — لك 82.500 د وعليك 1,472 د بأعدادهما' },
+      { component: 'BalanceRow', note: 'قسم «لك» (75 أ.2): صفوف الأطراف في سطح قائمة واحد — د1 ود2 ود5، والدفع الجزئي بنصه (أ.3)' },
+      { component: 'BalanceRow', note: 'قسم «عليك» (75 أ.2): صفوف الأطراف في سطح قائمة واحد — د3 ود6 ود7 ود8' },
     ],
   },
   {
@@ -242,6 +260,44 @@ export const SCREEN_SPECS: readonly ScreenSpec[] = [
       { component: 'ReportSheet', note: 'البلاغ من more' },
       { component: 'GoogleSignInSlot', roles: ['guest'], note: 'مكان «دخول تجريبي» (الزر ثانوي، ليس شكل Google)' },
     ],
+  },
+  {
+    key: 'indicators',
+    name: 'لوحة المؤشرات',
+    roles: ['owner'],
+    pattern: 'فترة فوق البطل ثم الأسطر الشرطية ثم من أين تأتي مبيعاتك وأين يذهب مالك والأعلى ربحاً وأعمدة الربح ووضعك الآن',
+    parts: [
+      { component: 'ContextBar (sub)', note: '«لوحة المؤشرات» — بلا بحث ولا more' },
+      { component: 'SegmentedControl', note: 'أسبوع/شهر/سنة/منذ البداية — الاختيار محفوظ' },
+      { component: 'HeroSurface', note: '«صافي ربحك» بجملة النسبة — استثناء مكتوب من L1/45' },
+      { component: 'Surface (أسطر شرطية)', note: '§3.4 بشرطها' },
+      { component: 'ChartRanked', note: 'من أين تأتي مبيعاتك — أول ثلاثة' },
+      { component: 'ChartStacked', note: 'أين يذهب مالك — قرار المالك: شريط مقسوم' },
+      { component: 'ObjectRow', note: 'سحوباتك الشخصية خارج سطح المصاريف' },
+      { component: 'InsightCard', note: 'الأعلى ربحاً وصافي قيمة المشروع' },
+      { component: 'ChartBars', note: 'أعمدة الربح حسب الفترة' },
+    ],
+  },
+  {
+    key: 'incomeList',
+    name: 'قائمة الدخل',
+    roles: ['owner'],
+    pattern: 'Statement بأرقام الفترة المختارة في اللوحة',
+    parts: [{ component: 'Statement', note: 'المبيعات والمرتجعات وصافي المبيعات والمصاريف بتصنيفاتها وصافي الربح' }],
+  },
+  {
+    key: 'financialPosition',
+    name: 'المركز المالي',
+    roles: ['owner'],
+    pattern: 'حتى اليوم ثم ما لديك وما عليك وصافي القيمة',
+    parts: [{ component: 'Statement', note: 'ثلاثة أسطح + صف مصادر صافي القيمة' }],
+  },
+  {
+    key: 'netWorthSources',
+    name: 'مصادر صافي القيمة',
+    roles: ['owner'],
+    pattern: 'سطح واحد: الافتتاحي والإيداعات والسحوبات وصافي الربح والفرق غير المفسَّر',
+    parts: [{ component: 'Statement', note: 'الرقم الأخير = المركز المالي دائماً' }],
   },
 ];
 

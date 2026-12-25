@@ -1,0 +1,14 @@
+13 driver chromium exit=1
+13 driver webkit exit=1
+touch driver chromium exit=0
+13 reviewer chromium exit=1
+13 reviewer webkit exit=1
+ALL-DONE
+13 driver chromium exit=1
+13 driver webkit exit=1
+13 reviewer chromium exit=1
+13 reviewer webkit exit=1
+R13-DONE
+exit=1
+13 driver chromium exit=1
+— خلاصة الوكيل الثاني (جولة CONFORMANCE-R2): جولات أداة 13 الأربع (سائق/مراجع × محركين) فشلت في هذه البيئة: capture_simcritic يطلب أرشيف صور مرجعية مفقودًا بعد إعادة تدوير الساندبوكس («مفقود: chromium-100-guest-*...») — تحتاج بيئة بالأرشيف الكامل. touch_audit السائق كروميوم exit=0 (29/29). vitest 22/22، typecheck صفر، lint 0 أخطاء (تحذير قديم خارج ملفاتي في AskScreen.test.tsx).

@@ -29,13 +29,14 @@ import {
   Surface,
   TextArea,
   Well,
-} from '@micro/ds';
+SafetyIcon, RouteIcon } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { dayDisplay } from '../../data/bookings';
 import { ADMIN_DOCS, ADMIN_SIGNALS, ROAD_REQUESTS, docDaysLeft } from '../../data/admin';
 import { PROJECTS } from '../../data/workspace';
 import { driverPhoto, liveDriver } from '../../delivery/parts';
+import { arabicCount } from '../../lib/arabicCount';
 
 /* ── A-11: الإشارات المتكررة ────────────────────────────────────────── */
 
@@ -59,7 +60,7 @@ export function AdminSignalsScreen() {
       <div className="sim-screen__body">
         <p className="sim-delivery-empty__line">علامات من المستخدمين خلال 30 يوماً، بجانب حجوزات الطرف في الفترة نفسها.</p>
         {rows.length === 0 ? (
-          <EmptyState label="لا إشارات متكررة الآن." />
+          <EmptyState icon={<SafetyIcon size={24} />} label="لا إشارات متكررة الآن." trailing={<p className="sim-delivery-empty__line">علامات المستخدمين المتكررة خلال 30 يوماً تجتمع هنا.</p>} />
         ) : (
           <Surface>
             <div className="sim-rows">
@@ -70,10 +71,12 @@ export function AdminSignalsScreen() {
                 return (
                   <ObjectRow
                     key={s.ref}
-                    leading={driver ? <EntityMark src={driverPhoto(driver)} value={name} /> : undefined}
+                    /* القرار 33 (الفحص 10): العلامة بصورة أو لا علامة. */
+                    leading={driver && driverPhoto(driver) ? <EntityMark src={driverPhoto(driver)} value={name} /> : undefined}
                     label={name}
-                    caption={`${s.signals} إشارة خلال 30 يوماً\u00A0·\u00A0${s.bookings} حجزاً في الفترة`}
-                    trailing={<StatusBadge tone={s.signals >= 3 ? 'problem' : 'waiting'} label={`${s.signals} إشارات`} />}
+                    // R4-29: العدد في الشارة وحدها — الشرح يحمل الأيام والفترة.
+                    caption={`خلال 30 يوماً · ${s.bookings} حجزاً في الفترة`}
+                    trailing={<StatusBadge tone={s.signals >= 3 ? 'problem' : 'waiting'} label={arabicCount(s.signals, { one: 'إشارة', two: 'إشارتان', few: 'إشارات', many: 'إشارةً' })} />}
                     onPress={() => {
                       if (s.kind === 'driver') {
                         dispatch({ type: 'admin/openDriver', id: s.ref });
@@ -165,7 +168,7 @@ export function AdminDocsScreen() {
                 return (
                   <ObjectRow
                     key={`${d.driverId}:${d.kind}`}
-                    leading={driver ? <EntityMark src={driverPhoto(driver)} value={driver.name} /> : undefined}
+                    leading={driver && driverPhoto(driver) ? <EntityMark src={driverPhoto(driver)} value={driver.name} /> : undefined}
                     label={`${driver?.name ?? d.driverId}\u00A0·\u00A0${d.kind}`}
                     caption={d.days < 0 ? `منتهية منذ ${Math.abs(d.days)} يوماً` : `تنتهي ${dayDisplay(d.expiresOn)}`}
                     trailing={<StatusBadge tone={d.days < 0 ? 'problem' : 'waiting'} label={d.days < 0 ? 'منتهية' : `${d.days} يوماً`} />}
@@ -226,7 +229,7 @@ export function AdminRoadScreen() {
       <div className="sim-screen__body">
         <p className="sim-delivery-empty__line">طلبات «أريد سائقاً لهذا الطريق» مجمّعة بالطريق — منها إلى دعوات السائقين.</p>
         {rows.length === 0 ? (
-          <EmptyState label="لا طلبات طرق الآن." />
+          <EmptyState icon={<RouteIcon size={24} />} label="لا طلبات طرق الآن." trailing={<p className="sim-delivery-empty__line">طلبات «أريد سائقاً لهذا الطريق» تُجمَّع هنا بالطريق.</p>} />
         ) : (
           <Surface>
             <div className="sim-rows">
@@ -234,7 +237,9 @@ export function AdminRoadScreen() {
                 <ObjectRow
                   key={`${r.from}→${r.to}`}
                   label={`${r.from} ← ${r.to}`}
-                  caption={`${r.count} طلبات · آخرها ${dayDisplay(r.lastAt)}${r.days.size ? ` · ${[...r.days].join(' و')}` : ''}`}
+                  // R4-29: العدد مرة واحدة في خانة النهاية البارزة —
+                  // الشرح يحمل الزمن والأيام فقط.
+                  caption={`آخرها ${dayDisplay(r.lastAt)}${r.days.size ? ` · ${[...r.days].join(' و')}` : ''}`}
                   value={String(r.count)}
                 />
               ))}
@@ -269,7 +274,7 @@ export function AdminAlertSheet({ to, name, onDismiss }: { to: 'driver' | 'owner
         <TextArea label="نص التنبيه" value={text} onChange={setText} caption="إلزامي حتى 300 حرف." />
         {text.trim() ? (
           <Well>
-            <p className="sim-form-section__caption">{`يصل كإشعار: "تنبيه من إدارة Micro: ${text.trim()}"`}</p>
+            <p className="sim-form-section__caption">{`يصل كإشعار: "تنبيه من إدارة مايكرو: ${text.trim()}"`}</p>
           </Well>
         ) : null}
         <ActionBar

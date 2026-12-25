@@ -1,0 +1,135 @@
+/* tools/pricing.css — أدواتي-1 «التكلفة والسعر» (MICRO-TOOLS-1.0 §3.1/
+ * §5.1): الحقول على الأرضية مباشرة بلا سطح حولها، والمسافات من سلّم
+ * الرموز وحده (ف1: لا شريط تمرير مرئي فيما يتمرر؛ ف19: لا تمرير أفقي). */
+
+.sim-pricing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-20);
+}
+
+.sim-pricing__old {
+  margin: 0;
+  color: var(--mds-color-text-secondary);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+}
+
+.sim-pricing__field-label {
+  margin: 0 0 var(--mds-space-8);
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  color: var(--mds-color-text-primary);
+}
+
+.sim-pricing__link {
+  align-self: flex-start;
+}
+
+/* الملخص الحي في بداية ActionBar (5.2) — لا يتجزأ الرقم ولا يلتف. */
+.sim-pricing__live {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-2);
+  align-items: flex-start;
+  min-inline-size: 0;
+}
+
+.sim-pricing__live-caption {
+  margin: 0;
+  color: var(--mds-color-text-secondary);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+}
+
+/* سطرا الإضافة يلتفان (5.9). */
+.sim-pricing__add-row,
+.sim-pricing__components-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-space-8);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sim-pricing__components-sum {
+  font-family: var(--mds-type-body-strong-font);
+  font-size: var(--mds-type-body-strong-size);
+}
+
+.sim-pricing__restart {
+  align-self: flex-start;
+}
+
+/* صف «عند الحاجة» (5.5): زر صف كامل بلا طابقته — نمط ObjectRow. */
+.sim-pricing__demand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-2);
+  inline-size: 100%;
+  min-height: var(--mds-size-touch-min);
+  padding: var(--mds-space-12) var(--mds-space-16);
+  background: none;
+  border: 0;
+  border-block-end: 1px solid var(--mds-color-surface-edge);
+  text-align: start;
+  cursor: pointer;
+}
+
+.sim-pricing__demand:last-of-type {
+  border-block-end: 0;
+}
+
+.sim-pricing__demand-name {
+  font-family: var(--mds-type-body-strong-font);
+  font-size: var(--mds-type-body-strong-size);
+  line-height: var(--mds-type-body-strong-line);
+  color: var(--mds-color-text-primary);
+}
+
+.sim-pricing__demand-hint {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+/* أسطر الإيرادات والمصاريف الأخرى (تصحيح المنسّق: أكثر من سطر). */
+.sim-pricing__lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-12);
+}
+
+.sim-pricing__line {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  padding-block-end: var(--mds-space-8);
+  border-block-end: 1px solid var(--mds-color-surface-edge);
+}
+
+/* توست التراجع (3.5) فوق الشريط. */
+.sim-pricing__toast {
+  position: fixed;
+  inset-inline: var(--mds-layout-screen-margin-phone);
+  bottom: calc(var(--mds-size-bar-button) + 2 * var(--mds-layout-action-bar-padding-block) + var(--mds-space-12));
+  z-index: var(--mds-layer-bars);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+  padding: var(--mds-space-12) var(--mds-space-16);
+  background: var(--mds-color-surface);
+  border: 1px solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-md);
+  box-shadow: var(--mds-elevation-float);
+}
+
+.sim-pricing__danger {
+  color: var(--mds-color-status-problem-fg);
+}
+

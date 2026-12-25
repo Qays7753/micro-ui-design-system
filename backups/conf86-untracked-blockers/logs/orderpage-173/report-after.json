@@ -1,0 +1,54 @@
+{
+  "chromium": {
+    "360": {
+      "shot": "logs/orderpage-173/after-chromium-360.png",
+      "more": 0,
+      "bar": 1,
+      "badges": 1,
+      "dupPaid": 0,
+      "sheetOpen": true
+    },
+    "320": {
+      "shot": "logs/orderpage-173/after-chromium-320.png",
+      "more": 0,
+      "bar": 1,
+      "badges": 1,
+      "dupPaid": 0,
+      "sheetOpen": true
+    },
+    "360-200": {
+      "shot": "logs/orderpage-173/after-chromium-360-200.png",
+      "more": 0,
+      "bar": 1,
+      "badges": 1,
+      "dupPaid": 0,
+      "sheetOpen": true
+    }
+  },
+  "webkit": {
+    "360": {
+      "shot": "logs/orderpage-173/after-webkit-360.png",
+      "more": 0,
+      "bar": 1,
+      "badges": 1,
+      "dupPaid": 0,
+      "sheetOpen": true
+    },
+    "320": {
+      "shot": "logs/orderpage-173/after-webkit-320.png",
+      "more": 0,
+      "bar": 1,
+      "badges": 1,
+      "dupPaid": 0,
+      "sheetOpen": true
+    },
+    "360-200": {
+      "shot": "logs/orderpage-173/after-webkit-360-200.png",
+      "more": 0,
+      "bar": 1,
+      "badges": 1,
+      "dupPaid": 0,
+      "sheetOpen": true
+    }
+  }
+}

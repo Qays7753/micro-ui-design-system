@@ -82,13 +82,34 @@ describe('SA4 · س1: كم دخل هذا الأسبوع؟', () => {
 });
 
 describe('SA4 · س2: كم في الصناديق الآن؟', () => {
-  it('answers 595.500 with the two boxes نقد and حساب', () => {
+  it('answers 595.500 with the two funds درج الكاش والحساب (قرار المالك 24/12/2026: حُذفت المحفظة وح8/ح9 في الحساب)', () => {
     const r = askOwner(S(), 'كم في الصناديق الآن؟');
     expect(r.status).toBe('answer');
     if (r.status !== 'answer') return;
     expect(amountsOf(r.parts)).toEqual([595_500, 595_500, 271_250, 324_250]);
     const words = wordParts(r.parts).join(' ');
     expect(words).toContain('في الصناديق');
+    // صندوقان فقط فلا تسمية صندوق سالب في البذرة (كلاهما موجب) —
+    // والجملة السالبة تُحرَس بحالة اصطناعية أدناه.
+    expect(words).not.toContain('رصيده سالب');
+  });
+
+  it('صندوق سالب يُسمّي جوابه (قرار المالك: اختبارات تحت الصفر ببيانات اختبار فيها صندوق سالب)', () => {
+    // بيانات اختبار: الكاش داخل 10 وخارج 30 — رصيده −20.000 د سالب
+    // فجواب «كم في الصناديق؟» يسمّيه كما كانت المحفظة تفعل.
+    const synthetic = {
+      ...S(),
+      movements: [
+        ...S().movements.filter((m) => m.type !== 'in' && m.type !== 'out'),
+        { ...S().movements[0]!, id: 'اسأل-سالب-1', op: 'sale' as const, type: 'in' as const, fund: 'cash' as const, amount: 10_000, date: '2026-11-27', time: '09:00', party: null, note: '', saved: true },
+        { ...S().movements[0]!, id: 'اسأل-سالب-2', op: 'expense' as const, type: 'out' as const, fund: 'cash' as const, amount: 30_000, date: '2026-11-27', time: '10:00', party: null, note: '', saved: true },
+      ],
+    };
+    const r = askOwner(synthetic, 'كم في الصناديق الآن؟');
+    expect(r.status).toBe('answer');
+    if (r.status !== 'answer') return;
+    const words = wordParts(r.parts).join(' ');
+    expect(words).toContain('درج الكاش رصيده سالب');
   });
 });
 
@@ -111,8 +132,8 @@ describe('SA4 · س4: شو عندي اليوم؟', () => {
     expect(wordParts(r.parts).join(' ')).toContain('عندك موعدان اليوم');
     const table = r.parts.find((p) => p.kind === 'table')!;
     expect(table.rows).toEqual([
-      [{ text: '11:00 ص' }, { text: 'سلمى الحوراني' }, { text: 'جلسة قياس' }],
-      [{ text: '4:00 م' }, { text: 'سلمى الحوراني' }, { text: 'فستان سهرة — بتالة كتف' }],
+      [{ text: '11:00 ص' }, { text: 'سلمى الحوراني' }, { text: 'جلسة قياس' }],
+      [{ text: '4:00 م' }, { text: 'سلمى الحوراني' }, { text: 'فستان سهرة — بتالة كتف' }],
     ]);
   });
   it('the nav follows the device clock: after noon it is 1175, before 11 it is 1210', () => {
@@ -129,7 +150,7 @@ describe('SA4 · س5: وين طلب 1175؟', () => {
     const r = askOwner(S(), 'وين طلب 1175؟');
     expect(r.status).toBe('answer');
     if (r.status !== 'answer') return;
-    expect(wordParts(r.parts).join(' ')).toContain('طلب 1175 مجدول، وتسليمه اليوم 4:00 م');
+    expect(wordParts(r.parts).join(' ')).toContain('طلب 1175 مجدول، وتسليمه اليوم 4:00 م');
     expect(r.parts.find((p) => p.kind === 'nav')).toMatchObject({ target: '1175' });
   });
   it('after delivering, the answer recomputes to مُسلّم – بانتظار الدفع', () => {
@@ -147,7 +168,7 @@ describe('SA4 · س6 / س7: the Ask drafts', () => {
       kind: 'draft',
       type: 'out',
       amount: 7_000,
-      fund: 'نقد',
+      fund: 'درج الكاش',
       note: 'طباعة ملصق أسعار',
     });
     expect(wordParts(r.parts).join(' ')).toContain('هذه مسودة. راجعها واحفظها');
@@ -265,7 +286,7 @@ describe('SA4 · every later answer computes from the NEW data', () => {
     const s8 = askOwner(changed, 'مين أكثر عميل دفع هالشهر؟');
     expect(amountsOf((s8 as { parts: AskPart[] }).parts)).toEqual([655_000, 655_000, 655_000, 242_500, 180_750]);
     expect((s8 as { parts: AskPart[] }).parts.find((p) => p.kind === 'computed')).toMatchObject({
-      source: 'ح1، ح7، ح10، ح16، ح22',
+      source: 'ح1، ح7، ح10، ح16، ح63' // بعد تاريخ اللوحة صار المفتاح التالي ح63,
     });
   });
   it('after paying 35 of د1, س3 recomputes to 47.500 من 3 عملاء', () => {

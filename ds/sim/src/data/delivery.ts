@@ -4,6 +4,7 @@
  * (sim.quote-expiry-minutes = 120, addendum م-ر20).
  */
 import type { Delivery, Driver } from './types';
+import { OWNER_CONTACT_PHONE } from './contact';
 
 export const QUOTE_EXPIRY_MINUTES = 120;
 
@@ -73,7 +74,7 @@ export const DRIVERS: readonly Driver[] = [
     id: 'omar',
     name: 'عمر الزعبي',
     status: 'approved',
-    phone: '079 123 4567',
+    phone: OWNER_CONTACT_PHONE,
     vehicle: 'سيارة صغيرة',
     plate: '13-55021',
     areas: ['طبربور', 'الزرقاء'],
@@ -83,7 +84,7 @@ export const DRIVERS: readonly Driver[] = [
     id: 'yazan',
     name: 'يزن القضاة',
     status: 'pendingReview',
-    phone: '078 555 0142',
+    phone: OWNER_CONTACT_PHONE,
     vehicle: 'فان صغير',
     plate: '22-48913',
     areas: ['الزرقاء', 'طبربور'],

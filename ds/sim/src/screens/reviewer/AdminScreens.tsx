@@ -35,6 +35,9 @@ import {
   ConfirmSheet,
   ContactBar,
   ContextBar,
+  DriverIcon,
+  ProfileIcon,
+  TasksIcon,
   EmptyState,
   EntityMark,
   FilterChips,
@@ -51,6 +54,7 @@ import {
   TextArea,
   Well,
 } from '@micro/ds';
+import { dinarText } from '../parts';
 import type { SegmentOption } from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
@@ -61,6 +65,12 @@ import { PROJECTS } from '../../data/workspace';
 import { driverPhoto, liveDriver, projectNameOf } from '../../delivery/parts';
 import { ActivityLogOf, MoneyBlock, RouteLineOf, RatingDisplay } from '../../delivery/parts';
 import { SIM_DRIVER_ID } from '../../delivery/reducer';
+import { OWNER_CONTACT_PHONE } from '../../data/contact';
+// R4-25: أشرطة فعل الشاشات الكاملة تمر عبر SimActionBar (P6.2) ليُقاس
+// ارتفاعها ويُحجز — آخر المحتوى (خانات السبب والملاحظات) لا يجلس
+// تحت الشريط الثابت بعد الآن.
+import { SimActionBar } from '../../shell/SimActionBar';
+import { arabicCount } from '../../lib/arabicCount';
 
 /* ── مساعدات مشتركة ─────────────────────────────────────────────────── */
 
@@ -153,17 +163,21 @@ function currentApplicants(
   return out;
 }
 
-/** تنبيه التكرار (ر-أ1/ر-أ2): الهاتف أو اللوحة على سائق آخر معتمد. */
+/** تنبيه التكرار (ر-أ1/ر-أ2): الهاتف أو اللوحة على سائق آخر معتمد.
+ * قرار المالك (رقم التواصل): رقم المالك المشترك لا يميّز شخصاً من
+ * آخر — الأشخاص يتميزون بالمعرّف — فمقارنة الهاتف للرقم الذي كتبه
+ * المستخدم بنفسه وحده، والبذرة تُميّز باللوحة (لوحة يزن لسائد). */
 function duplicateOf(phone: string, plate: string, state: ReturnType<typeof useSim>, exceptId: string): string | null {
+  const identifies = phone && phone.replace(/\s/g, '') !== OWNER_CONTACT_PHONE;
   for (const d of state.bookingDrivers) {
     if (d.id === exceptId || d.status === 'pendingReview' || d.status === 'rejected') continue;
-    if (phone && d.phone === phone) return `رقم الهاتف مسجّل لسائق آخر: ${d.name} (السائق ${driverNumber(d.id)})`;
+    if (identifies && d.phone === phone) return `رقم الهاتف مسجّل لسائق آخر: ${d.name} (السائق ${driverNumber(d.id)})`;
     if (plate && d.plate === plate) return `رقم اللوحة مسجّل لسائق آخر: ${d.name} (السائق ${driverNumber(d.id)})`;
   }
   for (const d of state.drivers) {
     if (d.id === exceptId || d.status !== 'approved') continue;
     const p = d.phone.replace(/\s/g, '');
-    if (phone && p === phone) return `رقم الهاتف مسجّل لسائق آخر: ${d.name}`;
+    if (identifies && p === phone) return `رقم الهاتف مسجّل لسائق آخر: ${d.name}`;
     if (plate && d.plate === plate) return `رقم اللوحة مسجّل لسائق آخر: ${d.name}`;
   }
   return null;
@@ -238,7 +252,7 @@ export function AdminDriverRequestsScreen() {
                     <ObjectRow
                       key={a.id}
                       label={a.name}
-                      caption={`مقدّم ${a.since} ${a.vehicleKind} ${a.region.replace(/، /g, '،\u00A0')}`}
+                      caption={`مقدّم ${a.since}\u00A0·\u00A0${a.vehicleKind}\u00A0·\u00A0${a.region.replace(/، /g, '،\u00A0')}`}
                       trailing={
                         duplicateOf(a.phone, a.plate, state, a.id) ? (
                           <StatusBadge tone="problem" label="تكرار" />
@@ -268,7 +282,7 @@ export function AdminDriverRequestsScreen() {
             </Surface>
           </Section>
         ) : (
-          <EmptyState label="لا توجد طلبات." />
+          <EmptyState icon={<DriverIcon size={24} />} label="لا توجد طلبات." trailing={<p className="sim-delivery-empty__line">طلبات الانضمام كسائق تظهر هنا للمراجعة.</p>} />
         )}
       </div>
     </div>
@@ -363,15 +377,17 @@ export function AdminDriverReviewScreen() {
               </div>
             </Well>
           ) : (
-            <ActionBar
-              label="اقبل التعديل"
-              onPress={() => {
-                dispatch({ type: 'driver/editDecision', decision: 'accepted' });
-                dispatch({ type: 'ui/back' });
-              }}
-              caption="ارفض"
-              onRetry={() => setRejecting(true)}
-            />
+            <SimActionBar>
+              <ActionBar
+                label="اقبل التعديل"
+                onPress={() => {
+                  dispatch({ type: 'driver/editDecision', decision: 'accepted' });
+                  dispatch({ type: 'ui/back' });
+                }}
+                caption="ارفض"
+                onRetry={() => setRejecting(true)}
+              />
+            </SimActionBar>
           )}
         </div>
       </div>
@@ -413,6 +429,9 @@ export function AdminDriverReviewScreen() {
   };
 
   const photoDriver = applicant.source === 'booking' ? state.bookingDrivers.find((d) => d.id === applicant.id) : null;
+  // هل للمقدّم صورة فعلًا؟ (رفع المحاكاة لمقدّم D-02، أو ملف صورة حقيقي
+  // لسائق بيانات التوصيل — DELIVERY-PHOTOS-R4).
+  const hasDriverPhoto = photoDriver ? driverPhoto(photoDriver) != null : state.driverApply.photo;
 
   return (
     <div className="sim-screen" data-sim-screen-body="adminDriverReview">
@@ -444,14 +463,29 @@ export function AdminDriverReviewScreen() {
           </Well>
         </Section>
 
-        {/* البند 3: الصورة. */}
+        {/* البند 3: الصورة. R2-C7: العلامة دائمة — الصورة إن وُجدت،
+            وحرف الاسم (EntityMark) إن لم توجد، مع كابتشن الحالة الصادق —
+            فصندوق الصورة لا يبقى صامتًا بلا مضمون لأي متقدم.
+            DELIVERY-PHOTOS-R4: «بلا صورة بعد» تنطبق على كل مقدم بلا
+            صورة فعلاً — رافع المحاكاة بلا رفع، وسائق بيانات التوصيل
+            الذي لم تُرفع صورته بعد (السائق الجديد)، لا على رافع
+            المحاكاة وحده. */}
         <Section label="الصورة">
           <Surface>
             <div className="sim-rows">
               <ObjectRow
-                leading={photoDriver ? <EntityMark src={driverPhoto(photoDriver)} value={applicant.name} /> : undefined}
-                label={applicant.source === 'simApply' && state.driverApply.photo ? 'صورة شخصية مرفوعة' : applicant.source === 'simApply' ? 'بلا صورة بعد' : 'صورة شخصية'}
-                caption={applicant.source === 'simApply' && !state.driverApply.photo ? 'يمكن قبوله وإكمالها لاحقاً.' : undefined}
+                /* القرار 33 (الفحص 10): الصورة إن وُجدت وحدها في الصف
+                    التشغيلي — مقدم بلا صورة فعلاً (كمهند) على أيقونة
+                    الشخص مثل رافع المحاكاة بلا رفع، لا حرفاً. */
+                leading={
+                  photoDriver && driverPhoto(photoDriver) ? (
+                    <EntityMark src={driverPhoto(photoDriver)} value={applicant.name} />
+                  ) : (
+                    <span className="mds-empty-state-mark mds-mark-circle" aria-hidden="true"><ProfileIcon size={24} /></span>
+                  )
+                }
+                label={hasDriverPhoto ? 'صورة شخصية مرفوعة' : 'بلا صورة بعد'}
+                caption={!hasDriverPhoto ? 'يمكن قبوله وإكمالها لاحقاً.' : undefined}
               />
             </div>
           </Surface>
@@ -510,14 +544,16 @@ export function AdminDriverReviewScreen() {
           </Well>
         ) : (
           <>
-            <ActionBar
-              label="اقبل السائق"
-              onPress={() => setConfirmAccept(true)}
-              disabled={!allAccepted}
-              describedBy="admin-docs-note"
-              caption="ارفض"
-              onRetry={() => setRejecting(true)}
-            />
+            <SimActionBar>
+              <ActionBar
+                label="اقبل السائق"
+                onPress={() => setConfirmAccept(true)}
+                disabled={!allAccepted}
+                describedBy="admin-docs-note"
+                caption="ارفض"
+                onRetry={() => setRejecting(true)}
+              />
+            </SimActionBar>
             {confirmAccept ? (
               <ConfirmSheet
                 destructive={false}
@@ -657,6 +693,9 @@ export function AdminDriverRecordScreen() {
             <EmptyState label="لا حجوزات لهذا السائق." />
           ) : (
             <Surface>
+            {/* R2-C5 (جهة الشاشة): الشرح يعلن أي الصفوف يفتح — «لدى
+                الإدارة» وحدها تفتح تفاصيلها، والبقية صفوف قراءة. */}
+            <p className="sim-form-section__caption">يُفتح ما لدى الإدارة فقط.</p>
             {/* L4/P1 (الفحص 6): الصفوف داخل سطح. */}
             <div className="sim-rows">
               {/* C6 + الفحص 1 عند 200%: كلمة الحالة شارة (chip) في الخاتمة
@@ -784,21 +823,21 @@ export function AdminSuspendScreen() {
                 label="مبالغ لم يسلّمها"
                 caption={
                   codPending.length
-                    ? codPending.map((b) => `الحجز ${bookingNumber(b.id)}: ${moneyD(b.cod?.amount ?? 0)} د`).join(' ')
+                    ? codPending.map((b) => `الحجز ${bookingNumber(b.id)}: ${dinarText(moneyD(b.cod?.amount ?? 0))}`).join(' ')
                     : 'لا مبالغ معلّقة.'
                 }
                 value={String(codPending.length)}
               />
               <ObjectRow
                 label="حجوزات ستُلغى"
-                caption={toCancel.length ? toCancel.map((b) => `الحجز ${bookingNumber(b.id)}`).join(' ') : 'لا حجوزات ستُلغى.'}
+                caption={toCancel.length ? toCancel.map((b) => `الحجز ${bookingNumber(b.id)}`).join(' · ') : 'لا حجوزات ستُلغى.'}
                 value={String(toCancel.length)}
               />
               <ObjectRow
                 label="حجوزات تستمر"
                 caption={
                   confirmed.length
-                    ? confirmed.map((b) => `الحجز ${bookingNumber(b.id)}`).join(' ') + ' — مؤكدة،\u00A0يلغيها سائقها بنفسه'
+                    ? confirmed.map((b) => `الحجز ${bookingNumber(b.id)}`).join(' · ') + ' — مؤكدة،\u00A0يلغيها سائقها بنفسه'
                     : 'لا حجوزات مؤكدة.'
                 }
                 value={String(confirmed.length)}
@@ -812,7 +851,9 @@ export function AdminSuspendScreen() {
           onChange={setReason}
           caption="إلزامي — يصل السائق حرفياً."
         />
-        <ActionBar label="أوقف السائق" onPress={() => setConfirm(true)} disabled={reason.trim().length < 2} />
+        <SimActionBar>
+          <ActionBar label="أوقف السائق" onPress={() => setConfirm(true)} disabled={reason.trim().length < 2} />
+        </SimActionBar>
         {confirm ? (
           <ConfirmSheet
             label={`أوقف ${driver.name}؟`}
@@ -863,13 +904,15 @@ export function AdminHoldingsScreen() {
             cells={[
               {
                 value: statusFilter !== 'الكل' ? `status:${statusFilter}` : 'status',
-                label: 'الحالة',
+                // R2-C6: القيم أنواع مهام (حجوزات/اعتراضات/بلاغات) لا
+                // حالات — التسمية صارت «النوع» كما تسمي القيم.
+                label: 'النوع',
                 selectedLabel: statusFilter !== 'الكل' ? statusFilter : undefined,
                 menu: {
                   clearLabel: 'الكل',
                   options: [
                     { value: 'status:حجوزات', label: 'حجوزات', caption: `${holdings.length} حجزاً` },
-                    { value: 'status:اعتراضات', label: 'اعتراضات', caption: `${noShowObjections.length + ratingObjections.length} اعتراضاً` },
+                    { value: 'status:اعتراضات', label: 'اعتراضات', caption: arabicCount(noShowObjections.length + ratingObjections.length, { one: 'اعتراض', two: 'اعتراضان', few: 'اعتراضات', many: 'اعتراضاً' }) },
                     { value: 'status:بلاغات', label: 'بلاغات', caption: `${reports.length} بلاغاً` },
                   ],
                 },
@@ -880,12 +923,12 @@ export function AdminHoldingsScreen() {
               const hit = next.find((x) => x.startsWith('status:'));
               setStatusFilter(hit ? hit.slice('status:'.length) : 'الكل');
             }}
-            label="فلتر حالة المهام"
+            label="فلتر نوع المهام"
             allLabel="الكل"
           />
         </div>
         {total === 0 ? (
-          <EmptyState label="لا شيء لدى الإدارة الآن." />
+          <EmptyState icon={<TasksIcon size={24} />} label="لا شيء لدى الإدارة الآن." trailing={<p className="sim-delivery-empty__line">حجوزات تعذّر تسليمها واعتراضات الطرفين تجتمع هنا.</p>} />
         ) : (
           <Surface>
           {/* L4/P1 (الفحص 6): الصفوف داخل سطح. */}
@@ -1015,9 +1058,12 @@ export function AdminBookingScreen() {
           <ActivityLogOf b={b} viewer="owner" />
         </Section>
 
-        {/* الطرفان — ولكل منهما اتصال (ر-أ3). */}
+        {/* الطرفان — ولكل منهما اتصال (ر-أ3). R4-26: الاتصالان معًا —
+            السائق ثم صاحب المشروع (الهاتف من بيانات المحاكاة نفسها
+            التي تفتحه شاشة السائق)؛ القسم باسم «الطرفان» يفي به. */}
         <Section label="الطرفان">
           <ContactBar value={driver?.phone ?? ''} label={driverName} />
+          <ContactBar value={OWNER_CONTACT_PHONE} label={projectNameOf(b)} />
         </Section>
 
         {/* المبالغ. */}
@@ -1025,7 +1071,9 @@ export function AdminBookingScreen() {
           <MoneyBlock b={b} viewer="owner" />
         </Section>
 
-        <ActionBar label="أغلق" onPress={() => setClosing(true)} />
+        <SimActionBar>
+          <ActionBar label="أغلق" onPress={() => setClosing(true)} />
+        </SimActionBar>
         {closing ? (
           <AdminCloseSheet
             bookingId={b.id}
@@ -1267,6 +1315,9 @@ export function AdminProjectScreen() {
             <EmptyState label="لا حجوزات لهذا المشروع." />
           ) : (
             <Surface>
+            {/* R2-C5 (جهة الشاشة): الشرح يعلن أي الصفوف يفتح — «لدى
+                الإدارة» وحدها تفتح تفاصيلها، والبقية صفوف قراءة. */}
+            <p className="sim-form-section__caption">يُفتح ما لدى الإدارة فقط.</p>
             {/* L4/P1 (الفحص 6): الصفوف داخل سطح. */}
             <div className="sim-rows">
               {bookings.map((b) => (
@@ -1329,11 +1380,13 @@ export function AdminProjectScreen() {
               </Surface>
             </Section>
             <TextArea label="السبب" value={reason} onChange={setReason} caption="إلزامي — يصل صاحب المشروع." />
-            <ActionBar label="أوقف حجز التوصيل" onPress={() => setConfirm(true)} disabled={reason.trim().length < 2} />
+            <SimActionBar>
+              <ActionBar label="أوقف حجز التوصيل" onPress={() => setConfirm(true)} disabled={reason.trim().length < 2} />
+            </SimActionBar>
             {confirm ? (
               <ConfirmSheet
                 label={`أوقف حجز التوصيل لـ${project.name}؟`}
-                caption={`تُلغى ${toCancel.length} طلبات لم يُرد عليها، ولا يستطيع صاحبه حجز توصيل جديد حتى تُعيد التفعيل. يصله السبب إشعاراً.`}
+                caption={`تُلغى ${arabicCount(toCancel.length, { one: 'طلب', two: 'طلبان', few: 'طلبات', many: 'طلبًا' })} لم يُرد عليها، ولا يستطيع صاحبه حجز توصيل جديد حتى تُعيد التفعيل. يصله السبب إشعاراً.`}
                 value="أوقف حجز التوصيل"
                 onPress={() => {
                   dispatch({ type: 'admin/stopProjectDelivery', projectId: project.id, reason: reason.trim() });

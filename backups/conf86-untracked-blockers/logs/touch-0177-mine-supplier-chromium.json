@@ -1,0 +1,132 @@
+{
+ "engine": "chromium",
+ "rows": [
+  {
+   "screen": "اختيار الدور",
+   "button": "صف «مخبز الأصيل للجملة» (مورد)",
+   "happened": "دخل market (قرار 50: أولًا «السوق»)",
+   "ok": true
+  },
+  {
+   "screen": "السوق (مورد)",
+   "button": "ثلاثة تبويبات (قرار 50)",
+   "happened": "التبويبات 3",
+   "ok": true
+  },
+  {
+   "screen": "إعلاناتي",
+   "button": "صفوف حسابك كمورد (§5 أسفل الصفحة)",
+   "happened": "2 صفوف بيانات (المورد والتوثيق) في أسفل الصفحة",
+   "ok": true
+  },
+  {
+   "screen": "إعلاناتي",
+   "button": "صف بيانات المورد",
+   "happened": "ورقة «بيانات المورد»",
+   "ok": true
+  },
+  {
+   "screen": "إعلاناتي",
+   "button": "المجموعات الثابتة بأعدادها (§5)",
+   "happened": "5 مجموعات (تحتاج إجراء، قيد المراجعة، منشورة، موقوفة، مسودات)",
+   "ok": true
+  },
+  {
+   "screen": "إعلاناتي",
+   "button": "مجموعة «تحتاج إجراء» — ترتيبها الثابت (§5)",
+   "happened": "4 صفوف (مرفوض ثم يحتاج تعديلاً ثم يحتاج تأكيد التوفر ثم مخفي)",
+   "ok": true
+  },
+  {
+   "screen": "إعلاناتي",
+   "button": "صف «منشورة» يفتح الإعلان (§5: الصف بلا زر)",
+   "happened": "الشاشة marketListing",
+   "ok": true
+  },
+  {
+   "screen": "إعلاناتي",
+   "button": "التحديث السريع (S-02)",
+   "happened": "ورقة «تحديث سريع» من شريط المورد",
+   "ok": true
+  },
+  {
+   "screen": "إعلاناتي",
+   "button": "رجوع إلى إعلاناتي",
+   "happened": "الشاشة myListings",
+   "ok": true
+  },
+  {
+   "screen": "إعلاناتي",
+   "button": "قائمة «⋯»",
+   "happened": "ورقة «خيارات أخرى» و«حذف» فيها",
+   "ok": true
+  },
+  {
+   "screen": "إعلاناتي",
+   "button": "«أضف إعلاناً» يفتح المحرر شاشةً (S-05)",
+   "happened": "الشاشة listingEditor",
+   "ok": true
+  },
+  {
+   "screen": "إعلاناتي",
+   "button": "رجوع المحرر بلا تغييرات (لا S-07 — لا شيء متغير)",
+   "happened": "الشاشة myListings",
+   "ok": true
+  },
+  {
+   "screen": "إعلاناتي",
+   "button": "تبويب «السوق»",
+   "happened": "الشاشة market",
+   "ok": true
+  },
+  {
+   "screen": "M-02",
+   "button": "كل الأقسام",
+   "happened": "الشاشة marketAllCats — 20 قسماً بقائمة صفوف",
+   "ok": true
+  },
+  {
+   "screen": "M-03",
+   "button": "شاشة القسم",
+   "happened": "الشاشة marketCategory — 3 خلايا فلاتر و5 بطاقات",
+   "ok": true
+  },
+  {
+   "screen": "M-04",
+   "button": "شاشة النتائج من الفلتر السريع",
+   "happened": "الشاشة marketResults — 3 خلايا فلاتر",
+   "ok": true
+  },
+  {
+   "screen": "M-09",
+   "button": "تفاصيل الإعلان",
+   "happened": "الشاشة marketListing",
+   "ok": true
+  },
+  {
+   "screen": "M-10",
+   "button": "العارض بملء الشاشة وزر إغلاقه يُلمس (بعد إصلاح 130)",
+   "happened": "العارض مفتوح (True) وزر الإغلاق يستقبل اللمسة (hit-test: True)",
+   "ok": true
+  },
+  {
+   "screen": "M-09/M-10",
+   "button": "الرجوع إلى السوق",
+   "happened": "الشاشة market",
+   "ok": true
+  },
+  {
+   "screen": "إعلاناتي",
+   "button": "تبويب «إعلاناتي»",
+   "happened": "الشاشة myListings",
+   "ok": true
+  },
+  {
+   "screen": "المحفوظة (M-11)",
+   "button": "المحفوظة الحقيقية (S-سوق)",
+   "happened": "الشاشة savedListings و4 بطاقات محفوظة",
+   "ok": true
+  }
+ ],
+ "console_errors": []
+}

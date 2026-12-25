@@ -7,6 +7,7 @@ import type { SimState, TasksState, UiState } from './types';
 import type { DeliveryUiState, DriverApplyState, DriverPriceBook } from '../delivery/types';
 import type { AdminState, MarketState, ListingDraft } from './types';
 import { SEED_SAVED, SEEN_RECENT, MARKET_LISTINGS } from '../data/marketData';
+import { PRODUCTS } from '../data/products';
 import type { MarketListing } from '../data/marketTypes';
 import { todayISO } from './clock';
 
@@ -21,14 +22,19 @@ export function initialUi(): UiState {
   } catch {
     // بيئة بلا تخزين: الافتراضي التقويم.
   }
-  return { screen: 'today', navKind: 'tab', prevScreen: null, navStack: [], selectedDate: null, ordersView: savedView, openListing: null, sheet: null,
+  return { screen: 'today', navKind: 'tab', prevScreen: null, navStack: [], selectedDate: null, ordersView: savedView, openListing: null, sheet: null, sheetStack: [],
     accountPanel: false, landPending: null, land: null, lastDetrack: null, heldNew: [], askPending: null, askResult: null, askUnread: false,
-    driverRatingsUnread: false, askPrefill: null, inviteArmed: false, responsibilitySeen: false, search: '',
-    settingsEdits: { nameOverrides: {}, projectLogo: null, personPhoto: null, personName: null } };
+    driverRatingsUnread: false, askPrefill: null, inviteArmed: false, responsibilitySeen: false, search: '', searchOpen: false, lastMarketScreen: null,
+    settingsEdits: { nameOverrides: {}, projectLogo: null, personPhoto: null, personName: null }, recon: null };
 }
 
 export function initialTasks(): TasksState {
   return { current: null, statuses: Array(17).fill(null), startedAt: null, taps: 0, errors: 0 };
+}
+
+/** أدواتي-1 «التكلفة والسعر» (5.7): المحفوظة فارغة والجلسة نظيفة. */
+export function initialPricing(): SimState['pricing'] {
+  return { saved: [], openSavedId: null, draft: null, dirty: false, exitAsk: false, saveFailed: false, deletedNotice: false, rollback: null };
 }
 
 /** S-سائق (ر-س1): مسودة التقديم فارغة، والصورة والوثائق غير مرفوعة. */
@@ -177,8 +183,6 @@ export function initialMarket(): MarketState {
     savedPrices: { '20932': 26500 } as Record<string, number>,
     seenIds: [...SEEN_RECENT],
     myArea: { city: 'عمان', area: null },
-    // S-01: الافتراضي «تحتاج إجراء» إن لم يكن صفراً (الأصيل عنده أربعة).
-    supplierTab: 'needsAction',
     // بيانات المورد (S-03) — الاسم من القرار 56، والنوع من بياناته،
     // والشروط موافق عليها (محاكاة مورد مكتمل)، والتوثيق موثّق (شارة
     // «موثّق» على إعلاناته في بيانات الشبكة).
@@ -219,8 +223,39 @@ export function initialState(): SimState {
     project: 'yasmine',
     buyer: false,
     amountsHidden: false,
+    // §3.1: أول فتح «شهر» (معيار 8: الاختيار محفوظ بين الزيارات).
+    dashboardPeriod: 'month',
     movements: MOVEMENTS.map((m) => ({ ...m })),
     debts: DEBTS.map((d) => ({ ...d })),
+    /* «مواعيد الدفع» (0.20.0 — القرار 81ج): بذرة واقعية —
+       إيجار المحل (شهري، أول الشهر)، وكهرباء وماء (15 الشهر)،
+       واشتراك منصة (مرة واحدة)، ودين مورّد بِتاريخ استحقاق
+       (2.2 المصدر الثاني). الجدول الثاني يبدأ فارغًا — الدفعات
+       تولد من الموعد (occurrencesOf) ولا تُخزن إلا المدفوعة
+       أو المتجاوزة. */
+    paymentSchedules: ([
+
+      { id: 'PS1', name: 'إيجار المحل', amount: 45_000, firstDueOn: '2026-10-01', repeat: 'monthly', category: 'إيجار', stoppedOn: null, source: 'user' },
+      { id: 'PS2', name: 'كهرباء وماء', amount: 205_000, firstDueOn: '2026-11-15', repeat: 'monthly', category: 'كهرباء وماء', stoppedOn: null, source: 'user' },
+      { id: 'PS3', name: 'اشتراك منصة المتجر', amount: 7_500, firstDueOn: '2026-12-20', repeat: 'none', category: 'اشتراكات', stoppedOn: null, source: 'user' },
+      /* conf91 ج3 (2.2): ديون «عليك» لم تعد source:'debt' في الجدول —
+         تُقرأ من state.debts بdueDate (overdueDebtPayments).
+         د3 بلا dueDate فلا يظهر (L8). */
+    ] as { id: string; name: string; amount: number; firstDueOn: string; repeat: 'none' | 'monthly'; category: string; stoppedOn: string | null; source: 'user' | 'debt'; linkedDebtId?: string }[]).map((p) => ({ ...p })),
+    paymentOccurrences: [],
+    /* «راجع فلوسك» (الجزء 3): بذرة واقعية — آخر مراجعة قبل يومين نظيفة
+       (لا تذكير أسبوعي افتراضياً؛ البطاقة والتذكير يظهران بشرطهما)،
+       ولا محاكاة انقطاع. */
+    reviews: {
+      orders: {},
+      debts: {},
+      // §3.2-2 — خلف مفتاح 0.20.0 (featureFlags): فارغة دوماً الآن.
+      payments: {},
+      lastDone: '2026-11-25',
+      lastClean: true,
+      lastResult: [],
+      simAbsenceDays: 0,
+    },
     // جولة المستخدم ا-12: طلبا حلويات بيت الريف (2041 مؤكد، 2042 مسودة) عاشا
     // في ثابت REEF.orders ولا يقرأهما أحد — شاشة الطلبات بعد التبديل كانت
     // فارغة رغم وجود البيانات. الطلبات كلها تعيش في الحالة، وprojectView
@@ -253,7 +288,7 @@ export function initialState(): SimState {
     tabOrder: 'b',
     // وضع التقييم (ملحق الحركة 1.1 — أمر المالك، البند 9): حركات الهوية في
     // كل فتح — الافتراضي مفعّل، والقواعد الحقيقية بإطفائه.
-    toggles: { offline: false, slow: false, saveError: false, driverMode: false, deliverySuspended: false, font200: false, devBar: false, evaluation: true },
+    toggles: { offline: false, slow: false, saveError: false, driverMode: false, deliverySuspended: false, font200: false, devBar: false, evaluation: true, unknownOpening: false },
     identity: {
       brandAnchor: null,
       brandText: null,
@@ -265,6 +300,10 @@ export function initialState(): SimState {
       fontScale: 100,
     },
     ui: initialUi(),
+  pricing: initialPricing(),
+    // «منتجاتي» (الكونسبت §9): نسخ حية من البذرة — اللقطات القديمة تنقصها
+    // فيملؤها hydrate من الأساس (بلا لغة ترحيل — إضافة شريحة فقط).
+    products: PRODUCTS.map((p) => ({ ...p, components: p.components.map((c) => ({ ...c })) })),
     tasks: initialTasks(),
     // ح41 (ملحق 1.1 §3) — سجلّ الأهلية: التثبيت اليوم عند أول تشغيل،
     // واللقطات المحفوظة تحفظها عبرها (hydrate يملأ الناقص من الأساس).

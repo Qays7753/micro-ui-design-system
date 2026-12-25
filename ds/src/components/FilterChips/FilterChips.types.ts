@@ -16,8 +16,29 @@ import type { Ref } from 'react';
 export interface ChipOption {
   /** The chip's stable identity — a value inside the selected array. */
   value: string;
-  /** The visible label (`label`/`label-strong` type); dictionary text (24). */
+  /** The visible label (`label`/`label-strong` type); dictionary text (24).
+   *  For a `select`† chip this is the FILTER'S OWN NAME — shown while
+   *  nothing is chosen («المدينة»); after choosing, `selectedLabel`
+   *  replaces it in the chip (§3: «رقاقة فيها اسم الفلتر، وبعد
+   *  الاختيار القيمة»). */
   label: string;
+  /** 79(…) / القسم 3 (MICRO-POLISH-R2-1.0 §3) — the chip's VARIANT
+   *  `toggle` (default, unchanged) is the on/off filter: the name
+   *  alone, NO arrow, and `Check` 16 at the start when selected.
+   *  `select` is the value-choose filter: the caret at the END — ف12:
+   *  the arrow means «opens a list or sheet» and nothing else — and
+   *  the press fires `onChipOpen` (the host's list/sheet), NEVER the
+   *  row's toggle. No fourth variant: the stateless shortcut is the
+   *  `layout="links"` row, not a chip variant. */
+  variant?: 'toggle' | 'select';
+  /** `variant="select"`† only — the chosen value's label; rides in place of the
+   *  filter's name and paints the selected look (brand-anchor), with
+   *  the caret kept (a selected filter still opens to re-choose). */
+  selectedLabel?: string;
+  /** `variant="select"`† only — true while the host's list/sheet is open: rotates
+   *  the caret 180° with motion.duration.xs (§3 motion; the host owns
+   *  the list itself). */
+  open?: boolean;
   /** Disables one chip only (23.24(15): no motion, no color). */
   disabled?: boolean;
 }
@@ -45,6 +66,21 @@ export interface FilterCellMenu {
   /** «أي محافظة» — the clear option's label; dictionary text (24). */
   clearLabel: string;
   /**
+   * The menu's fixed size — MICRO-MARKET-2.0 §2.2 and
+   * MICRO-CARS-1.0 (decision 89/90, batch 0.21.0):
+   * - `standard` — size.menu-width (216): the market's filter menus.
+   * - `wide` — size.menu-width-wide (288): the drivers' car-type
+   *   list, on every size.
+   * Unset keeps the CURRENT form (content-sized, min 200 — the
+   * 1ج rule): the width and the stacked option anatomy below ride
+   * ONLY when this option is used.
+   * With a fixed width each option renders STACKED — the name on
+   * its own line (never truncated, it wraps) and the explanation
+   * under it (up to two lines, never truncated) — §2.2 «كل خيار
+   * حتى سطرين: الاسم، وتحته الشرح. لا يُقص الاسم».
+   */
+  size?: 'standard' | 'wide';
+  /**
    * «امسح الكل» — the app-side behavior is owned by the app; this fires
    * BEFORE the cell clears so the result line can reset its own state.
    */
@@ -58,6 +94,15 @@ export interface FilterCell {
   label: string;
   /** The chosen option's label — renders «الكل» (allLabel) when unset. */
   selectedLabel?: string;
+  /**
+   * The chosen value's SHORT display in the CELL — MICRO-CARS-1.0
+   * (decision 90): the cell is 76 wide on 360, so «دراجة نارية» rides
+   * as «دراجة» in the cell while the reader hears the FULL name
+   * (`selectedLabel` — set BOTH together; the component throws when a
+   * shortLabel arrives without its full name). In the menu the FULL
+   * name always shows, never truncated.
+   */
+  shortLabel?: string;
   /**
    * The dropdown (1ج). A cell without a `menu`† (or over 15 options)
    * has no dropdown — its press fires the row's `onCellOpen` instead
@@ -86,8 +131,14 @@ export interface FilterChipsProps {
   /**
    * `cells`† renders the ADDENDUM-B cell row instead of the scrolling
    * chips. Requires `cells`; `leading` stays for the default layout.
+   * `links`† renders the DECISION 75(و) shortcuts strip: the SAME chips
+   * in ONE row that scrolls horizontally — a scoped exception to the
+   * wrap rule (decision 65) granted for the STATELESS quick-links row
+   * alone (a hidden filter is a result the user can't see; a hidden
+   * shortcut is just a shortcut). No snap (L9: chips never snap), the
+   * next edge peeks (layout.scroll-peek-min), at most 6 links.
    */
-  layout?: 'cells';
+  layout?: 'cells' | 'links';
   /**
    * The cells (ADDENDUM-B 1أ) — required when `layout="cells"`. More
    * than 4 render 3 + «كل الفلاتر · N» (never hidden by scrolling).
@@ -118,6 +169,23 @@ export interface FilterChipsProps {
    * menu alone (owner decision) and never calls this.
    */
   onCellOpen?: (cell: FilterCell) => void;
+  /**
+   * 79(…) / القسم 3 (ف12): the PRESS of a `variant="select"` chip — the
+   * host opens the filter's own list/sheet (M-05/M-06/M-08 by what the
+   * filter needs); the row NEVER toggles a select chip. The toggle variant
+   * keeps the row's own onChange path untouched.
+   */
+  onChipOpen?: (chip: ChipOption) => void;
+  /**
+   * 79(…) / القسم 3 — the counter chip, the STRIP'S OWN LAST CHIP:
+   * «الفلاتر» with the filters icon 16, painted in the SELECTED shape
+   * with «· {appliedCount}» once filters are applied; its press opens
+   * the app's full-filters screen (M-06) through `onAllFilters` (the
+   * same callback the cells layout's fourth cell uses). Renders in the
+   * default strip only; a `links` row carries no counter (a shortcut
+   * strip has no filters to count).
+   */
+  counter?: { label: string };
   /**
    * Android back: the APP pushes a history entry at open and calls
    * this on popstate (K1.3, exactly SidePanel's contract) — the library

@@ -40,7 +40,11 @@ describe('جولة المستخدم — الجرس يقرأ', () => {
     expect(document.querySelectorAll('.mds-notification-dot').length).toBe(3);
     // الضغط على إشعار ت1 يفتح ورقة ت1 ويقرأه
     await press(screen.getByText('وصل عرض سعر من عمر الزعبي'));
-    expect(document.querySelector('.mds-sheet')?.getAttribute('aria-label')).toContain('ت1');
+    // فلاش-أودِت 1 (سلسلة الأوراق): ورقة الإشعارات تبقى مركّبة تحت ورقة
+    //  الكائن — العليا آخر .mds-sheet في DOM.
+    // القرار 83 (فحص المكوّنات 25/12/2026): عنوان ورقة التوصيل وجهته
+    // بلا رقم داخلي.
+    expect([...document.querySelectorAll('.mds-sheet')].at(-1)?.getAttribute('aria-label')).toBe('إلى مرج الحمام');
   });
 
   test('جرس السائق والمراجع: إشعاراته هو، والمراجع فارغ EmptyState', async () => {

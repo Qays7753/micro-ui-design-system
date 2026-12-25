@@ -1,0 +1,314 @@
+/** NotificationsPage.css — منقول من MICRO-NOTIFICATIONS.html. */
+.mds-notifications-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: hidden;
+  background-color: var(--mds-color-canvas, #E8ECEF);
+  color: var(--mds-color-text-primary, #101719);
+  font-family: var(--mds-font-text, 'IBM Plex Sans Arabic', sans-serif);
+  font-size: var(--mds-type-body-size, 1rem);
+  line-height: var(--mds-type-body-strong-line, 1.5rem);
+}
+
+.mds-notifications-page button {
+  box-sizing: border-box;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-notifications-page button:focus-visible {
+  outline: var(--mds-border-focus-ring-width, 2px) solid var(--mds-role-focus-ring, #0B6A75);
+}
+
+.mds-notifications-page-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--mds-space-4, 4px);
+  min-block-size: var(--mds-size-control-lg, 56px);
+  padding-inline: var(--mds-space-12, 12px);
+}
+
+.mds-notifications-page-back {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--mds-size-touch-min, 48px);
+  block-size: var(--mds-size-touch-min, 48px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+.mds-notifications-page-tile {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: var(--mds-size-control-xs, 40px);
+  block-size: var(--mds-size-control-xs, 40px);
+  border: 1px solid var(--mds-color-surface-edge, #D5DCE0);
+  border-radius: var(--mds-radius-md, 12px);
+  background-color: var(--mds-color-surface, #FFFFFF);
+}
+
+.mds-notifications-page-back-icon {
+  display: block;
+  inline-size: var(--mds-size-icon-22, 22px);
+  block-size: var(--mds-size-icon-22, 22px);
+}
+
+.mds-notifications-page-title {
+  flex: 1;
+  min-inline-size: 0;
+  margin: 0;
+  padding-inline: var(--mds-space-4, 4px);
+  font-size: var(--mds-type-number-17-size, 1.0625rem);
+  font-weight: 500;
+  line-height: var(--mds-type-body-strong-line, 1.5rem);
+}
+
+/* ── القائمة ── */
+.mds-notifications-page-list {
+  position: relative;
+  flex: 1;
+  min-block-size: 0;
+  overflow: hidden auto;
+  padding: 0 var(--mds-space-16, 16px) calc(var(--mds-space-16, 16px) + var(--mds-safe-bottom, 0px));
+  /* لا شريط تمرير ظاهر (القرار 79)، بالنمط المعتمد في AskPanel وFilterChips. */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
+}
+
+.mds-notifications-page-list::-webkit-scrollbar {
+  display: none;
+}
+
+.mds-notifications-page-day {
+  position: sticky;
+  z-index: 2;
+  inset-block-start: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: var(--mds-size-notification-day, 44px);
+  padding-inline: var(--mds-space-4, 4px);
+  background-color: var(--mds-color-canvas, #E8ECEF);
+}
+
+.mds-notifications-page-day-title {
+  margin: 0;
+  color: var(--mds-color-entity-fg, #3A464C);
+  font-size: var(--mds-type-notification-line-size, .9375rem);
+  font-weight: 600;
+  line-height: var(--mds-type-notification-row-line, 1.375rem);
+}
+
+/* الشكل 44، واللمس 48. */
+.mds-notifications-page-mark {
+  position: relative;
+  min-block-size: var(--mds-size-notification-day, 44px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--mds-color-brand-text, #0B6A75);
+  font: inherit;
+  font-size: var(--mds-type-label-strong-size, .875rem);
+  font-weight: 600;
+}
+
+.mds-notifications-page-mark::after {
+  content: '';
+  position: absolute;
+  inset: -2px 0;
+}
+
+.mds-notifications-page-group {
+  margin: 0 0 var(--mds-space-8, 8px);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--mds-color-surface-edge, #D5DCE0);
+  border-radius: var(--mds-radius-notification-card, 20px);
+  background-color: var(--mds-color-surface, #FFFFFF);
+  list-style: none;
+}
+
+.mds-notifications-page-footer {
+  margin: 0;
+  padding: var(--mds-space-12, 12px) 0 var(--mds-space-4, 4px);
+  color: var(--mds-color-text-secondary, #5B666C);
+  font-size: var(--mds-type-caption-size, .8125rem);
+  line-height: var(--mds-type-body-strong-line, 1.5rem);
+  text-align: center;
+}
+
+/* ── بطاقة فوق القائمة ── */
+.mds-notifications-page-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--mds-space-12, 12px);
+  margin: var(--mds-space-4, 4px) 0 var(--mds-space-8, 8px);
+  padding: var(--mds-layout-notification-row-padding, 14px) var(--mds-space-16, 16px);
+  border: 1px solid var(--mds-color-surface-edge, #D5DCE0);
+  border-radius: var(--mds-radius-notification-card, 20px);
+  background-color: var(--mds-color-surface, #FFFFFF);
+}
+
+.mds-notifications-page-notice-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--mds-size-notification-media, 44px);
+  block-size: var(--mds-size-notification-media, 44px);
+  margin: 0 0 var(--mds-space-4, 4px) var(--mds-space-4, 4px);
+  border-radius: var(--mds-radius-md, 12px);
+  background-color: var(--mds-color-brand-selected-bg, #E6EFF1);
+  color: var(--mds-color-brand-logo, #164D59);
+}
+
+.mds-notifications-page-notice-glyph {
+  display: block;
+  inline-size: var(--mds-size-icon-24, 24px);
+  block-size: var(--mds-size-icon-24, 24px);
+}
+
+.mds-notifications-page-notice-body {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.mds-notifications-page-notice-title {
+  margin: 0;
+  font-weight: 600;
+}
+
+.mds-notifications-page-notice-text {
+  margin: 0;
+  color: var(--mds-color-text-secondary, #5B666C);
+  font-size: var(--mds-type-label-size, .875rem);
+  line-height: var(--mds-type-notification-notice-line, 1.3125rem);
+}
+
+.mds-notifications-page-notice-action {
+  position: relative;
+  min-block-size: var(--mds-size-notification-action, 40px);
+  margin: var(--mds-layout-notification-actions-gap, 10px) 0 0;
+  padding: 0 var(--mds-space-16, 16px);
+  border: 0;
+  border-radius: var(--mds-radius-md, 12px);
+  background-color: var(--mds-color-brand-anchor, #0E3E46);
+  color: var(--mds-color-on-anchor, #FFFFFF);
+  font: inherit;
+  font-size: var(--mds-type-label-strong-size, .875rem);
+  font-weight: 600;
+}
+
+.mds-notifications-page-notice-action::after,
+.mds-notifications-page-new::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+
+/* ── الهيكل ── */
+.mds-notifications-page-skeleton {
+  position: relative;
+  display: flex;
+  gap: var(--mds-space-12, 12px);
+  padding: var(--mds-layout-notification-row-padding, 14px);
+  padding-inline-end: var(--mds-space-12, 12px);
+}
+
+.mds-notifications-page-skeleton + .mds-notifications-page-skeleton::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: var(--mds-layout-notification-divider-start, 74px) var(--mds-layout-notification-row-padding, 14px);
+  block-size: 1px;
+  background-color: var(--mds-color-line-table, #E3E7EA);
+}
+
+.mds-notifications-page-skeleton-photo {
+  flex: none;
+  inline-size: var(--mds-size-notification-media-box, 48px);
+  block-size: var(--mds-size-notification-media-box, 48px);
+  border-radius: var(--mds-radius-md, 12px);
+  background-color: var(--mds-color-status-neutral-bg, #EEF1F3);
+}
+
+.mds-notifications-page-skeleton-lines {
+  flex: 1;
+  margin-inline-end: var(--mds-layout-notification-row-padding, 14px);
+}
+
+.mds-notifications-page-skeleton-lines::before,
+.mds-notifications-page-skeleton-lines::after {
+  content: '';
+  display: block;
+  inline-size: 88%;
+  block-size: var(--mds-size-notification-skeleton-line, 14px);
+  margin-block-start: 5px;
+  border-radius: var(--mds-radius-xs, 6px);
+  background-color: var(--mds-color-status-neutral-bg, #EEF1F3);
+}
+
+.mds-notifications-page-skeleton-lines::after {
+  inline-size: 52%;
+}
+
+/* ── فارغة ── */
+.mds-notifications-page-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--mds-space-4, 4px);
+  padding: var(--mds-layout-notifications-empty-top, 96px) var(--mds-space-32, 32px) 0;
+  text-align: center;
+}
+
+.mds-notifications-page-art {
+  display: block;
+  inline-size: var(--mds-size-notifications-art, 120px);
+  block-size: var(--mds-size-notifications-art, 120px);
+}
+
+.mds-notifications-page-empty-title {
+  margin: var(--mds-space-12, 12px) 0 0;
+  font-size: var(--mds-type-title-card-size, 1.125rem);
+  font-weight: 600;
+  line-height: var(--mds-type-notifications-empty-line, 1.75rem);
+}
+
+.mds-notifications-page-empty-text {
+  margin: 0;
+  color: var(--mds-color-text-secondary, #5B666C);
+  font-size: var(--mds-type-notification-line-size, .9375rem);
+  line-height: var(--mds-type-notification-line-line, 1.5rem);
+}
+
+/* ── «إشعار جديد» ── */
+.mds-notifications-page-new {
+  position: absolute;
+  z-index: 4;
+  inset-block-start: calc(var(--mds-size-control-lg, 56px) + var(--mds-space-8, 8px));
+  left: 50%;
+  min-block-size: var(--mds-size-control-xs, 40px);
+  margin: 0;
+  padding: 0 var(--mds-space-16, 16px);
+  border: 0;
+  border-radius: var(--mds-radius-full, 9999px);
+  background-color: var(--mds-color-brand-anchor, #0E3E46);
+  color: var(--mds-color-on-anchor, #FFFFFF);
+  font: inherit;
+  font-size: var(--mds-type-label-strong-size, .875rem);
+  font-weight: 600;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}

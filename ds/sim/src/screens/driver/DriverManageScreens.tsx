@@ -101,7 +101,7 @@ export function DriverPricesScreen() {
         {rows.length ? (
           /* L4/P1 (الفحص 6): الصفوف داخل سطح — لا صف يتيم خارج Surface. */
           <Surface>
-            <div className="sim-rows">
+            {/* فاصل قوائم التوصيل (الجزء 1 بند 2): الصفوف أبناء السطح مباشرة — فجوة sim-rows الـ12 تُبطل فاصل المكتبة (78ج) */}
               {rows.map((r, i) => (
                 <ObjectRow
                   key={`${r.from}-${r.to}-${i}`}
@@ -126,7 +126,6 @@ export function DriverPricesScreen() {
                   }
                 />
               ))}
-            </div>
           </Surface>
         ) : (
           <p className="sim-apply-line">لا أسعار لطرق بعد.</p>

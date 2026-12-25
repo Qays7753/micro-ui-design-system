@@ -1,0 +1,430 @@
+{
+ "VERDICT": "PASS",
+ "fails": [],
+ "rows": [
+  {
+   "engine": "chromium",
+   "font": 100,
+   "measure": {
+    "rootFont": "16px",
+    "h1": true,
+    "title": "فلوسك",
+    "convert": {
+     "label": "حوّل",
+     "inHeader": true,
+     "icon": true
+    },
+    "gridClass": "mds-tile-grid",
+    "gridColumns": "158px 158px",
+    "tiles": [
+     {
+      "label": "درج الكاش",
+      "corner": "auto",
+      "contentClass": true,
+      "minHeight": "0px",
+      "height": 90,
+      "width": 158,
+      "radii": {
+       "ss": "28px",
+       "se": "8px",
+       "es": "8px",
+       "ee": "8px"
+      },
+      "text": "درج الكاش271.250د271 دينار و250 فلس",
+      "fractionColor": "rgb(91, 102, 108)",
+      "problem": 0,
+      "iconSvg": true
+     },
+     {
+      "label": "الحساب",
+      "corner": "auto",
+      "contentClass": true,
+      "minHeight": "0px",
+      "height": 90,
+      "width": 158,
+      "radii": {
+       "ss": "8px",
+       "se": "28px",
+       "es": "8px",
+       "ee": "8px"
+      },
+      "text": "الحساب327.250د327 دينار و250 فلس",
+      "fractionColor": "rgb(91, 102, 108)",
+      "problem": 0,
+      "iconSvg": true
+     },
+     {
+      "label": "لك",
+      "corner": "auto",
+      "contentClass": true,
+      "minHeight": "0px",
+      "height": 114,
+      "width": 158,
+      "radii": {
+       "ss": "8px",
+       "se": "8px",
+       "es": "28px",
+       "ee": "8px"
+      },
+      "text": "لك82.500د82 دينار و500 فلسعند 3 عملاء",
+      "fractionColor": "rgb(91, 102, 108)",
+      "problem": 0,
+      "iconSvg": true
+     },
+     {
+      "label": "عليك",
+      "corner": "auto",
+      "contentClass": true,
+      "minHeight": "0px",
+      "height": 114,
+      "width": 158,
+      "radii": {
+       "ss": "8px",
+       "se": "8px",
+       "es": "8px",
+       "ee": "28px"
+      },
+      "text": "عليك1,472.000د1472 دينارعند 4 موردين",
+      "fractionColor": "rgb(91, 102, 108)",
+      "problem": 0,
+      "iconSvg": true
+     }
+    ],
+    "wallet": {
+     "text": "المحفظة−3.000دسالب 3 دينار",
+     "icon": true,
+     "moneyColor": "rgb(16, 23, 25)"
+    },
+    "headings": [
+     "يحتاجك",
+     "فلوسك",
+     "مين عليه لك",
+     "لمين عليك",
+     "الحركات"
+    ],
+    "p3cells": 0,
+    "overflowX": 360,
+    "innerWidth": 360
+   },
+   "convertOpensSheet": true
+  },
+  {
+   "engine": "chromium",
+   "font": 200,
+   "measure": {
+    "rootFont": "32px",
+    "h1": true,
+    "title": "فلوسك",
+    "convert": {
+     "label": "حوّل",
+     "inHeader": true,
+     "icon": true
+    },
+    "gridClass": "mds-tile-grid",
+    "gridColumns": "158px 158px",
+    "tiles": [
+     {
+      "label": "درج الكاش",
+      "corner": "auto",
+      "contentClass": true,
+      "minHeight": "0px",
+      "height": 146,
+      "width": 328,
+      "radii": {
+       "ss": "28px",
+       "se": "28px",
+       "es": "8px",
+       "ee": "8px"
+      },
+      "text": "درج الكاش271.250د271 دينار و250 فلس",
+      "fractionColor": "rgb(91, 102, 108)",
+      "problem": 0,
+      "iconSvg": true
+     },
+     {
+      "label": "الحساب",
+      "corner": "auto",
+      "contentClass": true,
+      "minHeight": "0px",
+      "height": 146,
+      "width": 328,
+      "radii": {
+       "ss": "8px",
+       "se": "8px",
+       "es": "8px",
+       "ee": "8px"
+      },
+      "text": "الحساب327.250د327 دينار و250 فلس",
+      "fractionColor": "rgb(91, 102, 108)",
+      "problem": 0,
+      "iconSvg": true
+     },
+     {
+      "label": "لك",
+      "corner": "auto",
+      "contentClass": true,
+      "minHeight": "0px",
+      "height": 190,
+      "width": 328,
+      "radii": {
+       "ss": "8px",
+       "se": "8px",
+       "es": "8px",
+       "ee": "8px"
+      },
+      "text": "لك82.500د82 دينار و500 فلسعند 3 عملاء",
+      "fractionColor": "rgb(91, 102, 108)",
+      "problem": 0,
+      "iconSvg": true
+     },
+     {
+      "label": "عليك",
+      "corner": "auto",
+      "contentClass": true,
+      "minHeight": "0px",
+      "height": 190,
+      "width": 328,
+      "radii": {
+       "ss": "8px",
+       "se": "8px",
+       "es": "28px",
+       "ee": "28px"
+      },
+      "text": "عليك1,472.000د1472 دينارعند 4 موردين",
+      "fractionColor": "rgb(91, 102, 108)",
+      "problem": 0,
+      "iconSvg": true
+     }
+    ],
+    "wallet": {
+     "text": "المحفظة−3.000دسالب 3 دينار",
+     "icon": true,
+     "moneyColor": "rgb(16, 23, 25)"
+    },
+    "headings": [
+     "يحتاجك",
+     "فلوسك",
+     "مين عليه لك",
+     "لمين عليك",
+     "الحركات"
+    ],
+    "p3cells": 0,
+    "overflowX": 360,
+    "innerWidth": 360
+   },
+   "convertOpensSheet": null
+  },
+  {
+   "engine": "webkit",
+   "font": 100,
+   "measure": {
+    "rootFont": "16px",
+    "h1": true,
+    "title": "فلوسك",
+    "convert": {
+     "label": "حوّل",
+     "inHeader": true,
+     "icon": true
+    },
+    "gridClass": "mds-tile-grid",
+    "gridColumns": "158px 158px",
+    "tiles": [
+     {
+      "label": "درج الكاش",
+      "corner": "auto",
+      "contentClass": true,
+      "minHeight": "0px",
+      "height": 91,
+      "width": 158,
+      "radii": {
+       "ss": "28px",
+       "se": "8px",
+       "es": "8px",
+       "ee": "8px"
+      },
+      "text": "درج الكاش271.250د271 دينار و250 فلس",
+      "fractionColor": "rgb(91, 102, 108)",
+      "problem": 0,
+      "iconSvg": true
+     },
+     {
+      "label": "الحساب",
+      "corner": "auto",
+      "contentClass": true,
+      "minHeight": "0px",
+      "height": 91,
+      "width": 158,
+      "radii": {
+       "ss": "8px",
+       "se": "28px",
+       "es": "8px",
+       "ee": "8px"
+      },
+      "text": "الحساب327.250د327 دينار و250 فلس",
+      "fractionColor": "rgb(91, 102, 108)",
+      "problem": 0,
+      "iconSvg": true
+     },
+     {
+      "label": "لك",
+      "corner": "auto",
+      "contentClass": true,
+      "minHeight": "0px",
+      "height": 115,
+      "width": 158,
+      "radii": {
+       "ss": "8px",
+       "se": "8px",
+       "es": "28px",
+       "ee": "8px"
+      },
+      "text": "لك82.500د82 دينار و500 فلسعند 3 عملاء",
+      "fractionColor": "rgb(91, 102, 108)",
+      "problem": 0,
+      "iconSvg": true
+     },
+     {
+      "label": "عليك",
+      "corner": "auto",
+      "contentClass": true,
+      "minHeight": "0px",
+      "height": 115,
+      "width": 158,
+      "radii": {
+       "ss": "8px",
+       "se": "8px",
+       "es": "8px",
+       "ee": "28px"
+      },
+      "text": "عليك1,472.000د1472 دينارعند 4 موردين",
+      "fractionColor": "rgb(91, 102, 108)",
+      "problem": 0,
+      "iconSvg": true
+     }
+    ],
+    "wallet": {
+     "text": "المحفظة−3.000دسالب 3 دينار",
+     "icon": true,
+     "moneyColor": "rgb(16, 23, 25)"
+    },
+    "headings": [
+     "يحتاجك",
+     "فلوسك",
+     "مين عليه لك",
+     "لمين عليك",
+     "الحركات"
+    ],
+    "p3cells": 0,
+    "overflowX": 360,
+    "innerWidth": 360
+   },
+   "convertOpensSheet": true
+  },
+  {
+   "engine": "webkit",
+   "font": 200,
+   "measure": {
+    "rootFont": "32px",
+    "h1": true,
+    "title": "فلوسك",
+    "convert": {
+     "label": "حوّل",
+     "inHeader": true,
+     "icon": true
+    },
+    "gridClass": "mds-tile-grid",
+    "gridColumns": "158px 158px",
+    "tiles": [
+     {
+      "label": "درج الكاش",
+      "corner": "auto",
+      "contentClass": true,
+      "minHeight": "0px",
+      "height": 146,
+      "width": 328,
+      "radii": {
+       "ss": "28px",
+       "se": "28px",
+       "es": "8px",
+       "ee": "8px"
+      },
+      "text": "درج الكاش271.250د271 دينار و250 فلس",
+      "fractionColor": "rgb(91, 102, 108)",
+      "problem": 0,
+      "iconSvg": true
+     },
+     {
+      "label": "الحساب",
+      "corner": "auto",
+      "contentClass": true,
+      "minHeight": "0px",
+      "height": 146,
+      "width": 328,
+      "radii": {
+       "ss": "8px",
+       "se": "8px",
+       "es": "8px",
+       "ee": "8px"
+      },
+      "text": "الحساب327.250د327 دينار و250 فلس",
+      "fractionColor": "rgb(91, 102, 108)",
+      "problem": 0,
+      "iconSvg": true
+     },
+     {
+      "label": "لك",
+      "corner": "auto",
+      "contentClass": true,
+      "minHeight": "0px",
+      "height": 190,
+      "width": 328,
+      "radii": {
+       "ss": "8px",
+       "se": "8px",
+       "es": "8px",
+       "ee": "8px"
+      },
+      "text": "لك82.500د82 دينار و500 فلسعند 3 عملاء",
+      "fractionColor": "rgb(91, 102, 108)",
+      "problem": 0,
+      "iconSvg": true
+     },
+     {
+      "label": "عليك",
+      "corner": "auto",
+      "contentClass": true,
+      "minHeight": "0px",
+      "height": 190,
+      "width": 328,
+      "radii": {
+       "ss": "8px",
+       "se": "8px",
+       "es": "28px",
+       "ee": "28px"
+      },
+      "text": "عليك1,472.000د1472 دينارعند 4 موردين",
+      "fractionColor": "rgb(91, 102, 108)",
+      "problem": 0,
+      "iconSvg": true
+     }
+    ],
+    "wallet": {
+     "text": "المحفظة−3.000دسالب 3 دينار",
+     "icon": true,
+     "moneyColor": "rgb(16, 23, 25)"
+    },
+    "headings": [
+     "يحتاجك",
+     "فلوسك",
+     "مين عليه لك",
+     "لمين عليك",
+     "الحركات"
+    ],
+    "p3cells": 0,
+    "overflowX": 360,
+    "innerWidth": 360
+   },
+   "convertOpensSheet": null
+  }
+ ]
+}

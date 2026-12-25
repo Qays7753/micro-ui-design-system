@@ -25,6 +25,7 @@ import {
   fundBalance,
   incomeBetween,
   incomeByDay,
+  lastUsedFund,
   monthStats,
   orderExpectedProfit,
   orderPaid,
@@ -52,17 +53,20 @@ const FILS = {
   againstYou: 1_472_000,
 } as const;
 
-describe('SA2 · الصندوقان: الرصيد = المجموع الدقيق لحركاته (أ4)', () => {
-  it('نقد is 271.250 د — كما في الملحق §5.2.2 نفسه', () => {
-    expect(FUNDS.find((f) => f.id === 'cash')!.name).toBe('نقد');
+describe('SA2 · الصندوقان: الرصيد = المجموع الدقيق لحركاته (§5.2.2 — قرار المالك 24/12/2026: حُذفت المحفظة)', () => {
+  it('درج الكاش is 271.250 د — كما في الملحق §5.2.2 نفسه', () => {
+    expect(FUNDS.find((f) => f.id === 'cash')!.name).toBe('درج الكاش');
     expect(fundBalance(MOVEMENTS, 'cash')).toBe(FILS.cash);
   });
-  it('حساب is 324.250 د — البنكي 327.250 + المحفظة −3 (المصطلحات: بنك أو محفظة إلكترونية = حساب)', () => {
-    expect(FUNDS.find((f) => f.id === 'account')!.name).toBe('حساب');
+  it('الحساب is 324.250 د — ح8 داخل 20 و ح9 خارج 23 صارتا فيه بعد نقل المحفظة إليه (قرار المالك)', () => {
+    expect(FUNDS.find((f) => f.id === 'account')!.name).toBe('الحساب');
     expect(fundBalance(MOVEMENTS, 'account')).toBe(FILS.account);
-    expect(FUNDS).toHaveLength(2); // أ4: صندوقان كحد أقصى
+    expect(FUNDS).toHaveLength(2); // قرار المالك: صندوقان فقط
+    expect(FUNDS.map((f) => f.id)).toEqual(['cash', 'account']); // لا محفظة في المحاكاة كلها
+    // المجموع كما في الملحق دائماً — نقل المحفظة لا يمسه
+    expect(FILS.cash + FILS.account).toBe(FILS.total);
   });
-  it('the transfer counts once out of نقد and once into حساب', () => {
+  it('the transfer counts once out of درج الكاش and once into الحساب', () => {
     const transfer = MOVEMENTS.find((m) => m.id === 'ح21')!;
     expect(transfer.type).toBe('transfer');
     const cashWith = fundBalance(MOVEMENTS, 'cash');
@@ -79,6 +83,17 @@ describe('SA2 · الصندوقان: الرصيد = المجموع الدقيق 
       { id: 'س2', op: 'expense', date: '2026-11-27', time: '10:00', type: 'out', fund: 'account', amount: 15_000, party: null, note: '', saved: true },
     ] as const;
     expect(fundBalance(synthetic, 'account')).toBe(-5_000);
+  });
+  it('C-02/C-03 «آخر صندوق استُخدم»: أحدث حركة محفوظة، والتحويل بوجهته، والمسودة تُتجاوز، ولا شيء ← نقد', () => {
+    expect(lastUsedFund(MOVEMENTS)).toBe('account'); // ح20 (أخيرة البذرة) من الحساب
+    // تحويل أخير ← صندوق الوجهة (إليه استقر المال)
+    const withTransferLast = [...MOVEMENTS.filter((m) => m.saved), { id: 'س9', op: 'transfer', date: '2026-11-28', time: '09:00', type: 'transfer', from: 'account', to: 'cash', amount: 5_000, party: null, note: '', saved: true }] as const;
+    expect(lastUsedFund(withTransferLast)).toBe('cash');
+    // مسودة غير محفوظة في الآخر تُتجاوز — الافتراضي يبقى آخر محفوظة
+    const withDraftLast = [...withTransferLast, { id: 'س10', op: 'sale', date: '2026-11-28', time: '10:00', type: 'in', fund: 'account', amount: 1_000, party: null, note: '', saved: false }] as const;
+    expect(lastUsedFund(withDraftLast)).toBe('cash'); // المسودة (حساب) لا تُحتسب
+    // لا حركات أصلًا ← نقد
+    expect(lastUsedFund([])).toBe('cash');
   });
 });
 
@@ -153,12 +168,12 @@ describe('SA2 · §5.2.3 reference values', () => {
     expect(m.out).toBe(FILS.monthOut);
     expect(m.outCount).toBe(FILS.monthOutCount);
   });
-  it('top payer: رنا العبادي 630 د from ح1 ح7 ح10 ح16', () => {
+  it('top payer: رنا العبادي 1080 د from ح1 ح1ب ح7 ح10 ح16 (conf91 ج2: قبضا 1180/1186 المكتملين)', () => {
     const top = partyIncomeTotals(MOVEMENTS)[0];
     expect(top.party).toBe('رنا العبادي');
-    expect(top.total).toBe(630_000);
-    expect(top.movements).toEqual(['ح1', 'ح7', 'ح10', 'ح16']);
-    expect(partyIncomeTotals(MOVEMENTS).map((p) => p.total)).toEqual([630_000, 242_500, 180_750]);
+    expect(top.total).toBe(1_080_000);
+    expect(top.movements).toEqual(['ح1', 'ح1ب', 'ح7', 'ح10', 'ح16']);
+    expect(partyIncomeTotals(MOVEMENTS).map((p) => p.total)).toEqual([1_080_000, 327_500, 180_750]);
   });
 });
 
@@ -220,13 +235,15 @@ describe('SA2 · المستحقات والالتزامات بأنواعها ال
 });
 
 describe('SA2 · المدفوع والربح المتوقع للطلبات (أ9)', () => {
-  it('المدفوع = الدفعة المقدمة + مجموع الحركات المرتبطة', () => {
+  it('المدفوع = القبض وحده: الدفعة المقدمة + التحصيلات − ما رُدّ (conf90 ج1-2 — حركة التسليم إيراد لا قبض)', () => {
     const o1172 = ORDERS.find((o) => o.id === '1172')!;
-    expect(orderPaid(o1172, MOVEMENTS)).toBe(35_000); // ح13
+    expect(orderPaid(o1172, MOVEMENTS)).toBe(35_000); // ح13 تحصيل
     const o1195 = ORDERS.find((o) => o.id === '1195')!;
     expect(orderPaid(o1195, MOVEMENTS)).toBe(40_000); // ح19 الدفعة المقدمة
     const o1186 = ORDERS.find((o) => o.id === '1186')!;
-    expect(orderPaid(o1186, MOVEMENTS)).toBe(85_000); // ح15 كاملاً
+    // conf91 ج2: 1186 «مكتمل» وله قبض تاريخي كامل (ح15ب، أكتوبر)
+    // فالمدفوع = السعر (تسليم ح15 إيراد لا يُحسب قبضًا).
+    expect(orderPaid(o1186, MOVEMENTS)).toBe(85_000);
   });
   it('الربح المتوقع = السعر − التكلفة حين يعرفان', () => {
     expect(orderExpectedProfit(ORDERS.find((o) => o.id === '1175')!)).toBe(20_000);
@@ -243,8 +260,17 @@ describe('SA2 · المدفوع والربح المتوقع للطلبات (أ9)
 });
 
 describe('SA2 · الطلبات بحالاتها الخمس (أ1/§4.1)', () => {
-  it('12 workshop order؛ 1190 مجدول ببيانات غير مكتملة', () => {
-    expect(ORDERS.filter((o) => o.project === 'yasmine')).toHaveLength(12);
+  it('27 workshop order (12 أصل + 15 طلباً يوم 2026-12-01)؛ 1190 مجدول ببيانات غير مكتملة', () => {
+    expect(ORDERS.filter((o) => o.project === 'yasmine')).toHaveLength(27);
+    // يوم الـ15 طلباً (الوكيل الرابع، طلب المالك): الثلاثاء 2026-12-01،
+    // مستقبلي نسبة إلى SIM_TODAY فلا يكسر «لا يوجد متأخر» أدناه.
+    const day = ORDERS.filter((o) => o.project === 'yasmine' && o.dueDate === '2026-12-01');
+    expect(day).toHaveLength(15);
+    expect(day.every((o) => o.status === 'scheduled')).toBe(true);
+    // عناوين المنتج أولاً (القرار 83): العنوان هو ما يبيعه المشروع —
+    // اسم المنتج مع «× ن» عند تكرار القطع، ولا يحمل اسم المستفيد.
+    expect(day.every((o) => o.content.replace(/ × \d+/u, '') === o.lines![0]!.product)).toBe(true);
+    expect(day.every((o) => !o.content.includes(o.customer))).toBe(true);
     const incomplete = ORDERS.find((o) => o.id === '1190')!;
     expect(incomplete.status).toBe('scheduled');
     expect(incomplete.price).toBeNull();

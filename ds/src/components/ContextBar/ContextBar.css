@@ -5,15 +5,24 @@
  */
 
 .mds-context-bar {
+  /* ج4 (MAIN-SCREENS 1.2) + the permanent hairline (141c63f1f): the
+     bar's TOTAL box is the size.context-bar floor — border-box rides
+     the always-present 1px bottom hairline INSIDE the 56 so the gate
+     (ds-measure, tolerance ±0.5) reads the token exactly. Content-box
+     measured 57 the moment the transparent hairline landed and the red
+     went unnoticed; the ask header's own 56 row (§2.1) is border-box
+     the same way. */
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: space-between;
   /* K1.1: between the tiles — layout.touch-gap-min by name. */
   gap: var(--mds-layout-touch-gap-min);
   /* L11 (A14, Decision 49): the safe area rides OUTSIDE the 56 floor —
-     the min-height grows WITH the inset (calc), so the content keeps
-     its full 56 and never sticks to the notch on iPhone. Gallery's
-     content-box pattern. */
+     the min-height grows WITH the inset (calc), so the row keeps its
+     floor and never sticks to the notch on iPhone. With the permanent
+     hairline inside the box the usable row is the floor minus the
+     hairline — the flex-centered 48 tiles never feel the 1px. */
   min-height: calc(var(--mds-size-context-bar) + var(--mds-safe-top));
   padding-inline: var(--mds-layout-screen-margin-phone);
   /* 27.3: the safe area rides the top padding (notches). */
@@ -114,6 +123,17 @@
 .mds-context-bar-name {
   color: var(--mds-color-text-primary);
   min-width: 0;
+  /* ع9 (فحص المكوّنات 25/12/2026): the name carries its OWN type —
+     body-strong's quartet (K1.2 «the name in body-strong» was only ever
+     documented, never set). Before: the name inherited the h1's UA/host
+     size — 2em = 32px on the 26px line, clipped 11-37px in any host page
+     that does not reset h1; the box variant rode the button's 13.33px
+     default. The class (0,1,0) beats any h1/element rule from the host,
+     so the bar renders identically with or without a host reset. */
+  font-family: var(--mds-type-body-strong-font);
+  font-size: var(--mds-type-body-strong-size);
+  line-height: var(--mds-type-body-strong-line);
+  font-weight: var(--mds-type-body-strong-weight);
   /* K1.2: one line then «…», up to two when the text grows (200% — the
      bar grows with it, min-height not height). Check 8's own ceiling:
      never a clip at two lines. */
