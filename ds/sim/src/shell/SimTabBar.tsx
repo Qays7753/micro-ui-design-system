@@ -15,6 +15,7 @@
 import { useEffect, useRef, type ComponentType, type ReactNode } from 'react';
 import { useSim, useSimDispatch } from '../state/store';
 import { OwnerTabBar, ReviewerTabBar } from '../screens/parts';
+import { MARKET_BROWSE_SCREENS } from '../state/types';
 import type { Screen } from '../state/types';
 import { TabBar, TabBarTab, HistoryIcon, ListingsIcon, NavDeliveryIcon, NavMarketIcon, NavOrdersIcon, ProfileIcon, SaveIcon } from '@micro/ds';
 import type { IconSize } from '@micro/ds';
@@ -26,10 +27,13 @@ import { scrollToTopOf } from '../motion/scrollRestore';
 const OWNER_TABS: readonly Screen[] = ['today', 'finance', 'orders', 'delivery', 'market'];
 /** شاشات المراجع ذات التبويبات. */
 const REVIEWER_TABS: readonly Screen[] = ['review', 'reports', 'drivers', 'deliveryAdmin'];
-/** شاشات المورد ذات التبويبات (قرار 50: ثلاثة تبويبات — «السوق» أولًا). */
-const SUPPLIER_TABS: readonly Screen[] = ['market', 'myListings', 'savedListings'];
 /** شاشات السائق ذات التبويبات (المجموعة 4 — 9.0: أربعة تبويبات). */
 const DRIVER_TABS: readonly Screen[] = ['driverOrders', 'myJobs', 'driverLog', 'driverMine'];
+/* قرار 21 (سوق v1 — الجزء 5): شريط التبويبات يبقى في شاشات تصفح السوق
+ * (M-01..M-04 وM-11) لكل من شريطه يفتح السوق — هذه القاعدة في السوق
+ * تُقدّم على قرار 30. وS-01 (إعلاناتي) بلا شريط: شاشة فرعية برأسها
+ * (تبويب «إعلاناتي» في شريط المورد مدخل إليها، يُضغط من شاشات التصفح)،
+ * وقرار 50 (ثلاثة تبويبات للمورد) باقٍ في محتوى الشريط نفسه. */
 
 /** شريط تبويبات السائق (9.0): الطلبات بشارة الطلبات الجديدة، وعملي
  *  بشارة ما يحتاج تحديثًا (مضى وقتها)، وسجلّي بنقطة إن وُجد تقييم جديد
@@ -124,7 +128,13 @@ function SupplierTabBar() {
   ];
   const index = Math.max(0, items.findIndex((i) => i.key === state.ui.screen));
   return (
-    <TabBar value={index} onChange={(i) => dispatch({ type: 'ui/navigate', screen: items[i]!.key })}>
+    <TabBar
+      value={index}
+      /* قرار 21 (سوق v1): المعالجة كلها في onPress — onChange يُطلق من
+       * المكتبة بعده مباشرة (23.18) فلا يعيد تنقلاً أعمى فوق سلوك
+       * التبويب (pressTab من داخل السوق وforward لإعلاناتي). */
+      onChange={() => undefined}
+    >
       {items.map((item, i) => (
         <TabBarTab
           key={item.key}
@@ -134,8 +144,18 @@ function SupplierTabBar() {
           badgeLabel={item.badgeLabel}
           selected={i === index}
           onPress={() => {
-            if (item.key === state.ui.screen) scrollToTopOf(item.key);
-            else dispatch({ type: 'ui/navigate', screen: item.key });
+            if (item.key === 'market') {
+              /* قرار 21 (سوق v1 — سلوك TabBar): في M-01 إعادة التمرير
+               * إلى الأعلى، ومن أي شاشة سوق أخرى العودة إلى M-01
+               * بمسح الفلاتر، ومن تبويب آخر آخر شاشة سوق كما تُركت. */
+              if (state.ui.screen === 'market') scrollToTopOf('market');
+              else dispatch({ type: 'market/pressTab' });
+            } else if (item.key === state.ui.screen) scrollToTopOf(item.key);
+            else if (item.key === 'myListings') {
+              /* قرار 21: S-01 شاشة فرعية بلا شريط — دخولها forward
+               * فسهم «رجوع» حيّ في رأسها مهما كان طريق الوصول. */
+              dispatch({ type: 'ui/navigate', screen: item.key, kind: 'forward' });
+            } else dispatch({ type: 'ui/navigate', screen: item.key });
           }}
         />
       ))}
@@ -183,7 +203,12 @@ function TabBarHost({ children }: { children: ReactNode }) {
 
 export function SimTabBar() {
   const { role, ui } = useSim();
-  if (role === 'owner' && OWNER_TABS.includes(ui.screen)) {
+  /* قرار 21 (سوق v1 — الجزء 5): البحث الموسّع (K1.3) صفحة فوق الشاشة
+   * فلا شريط تحتها — يخفى في كل دور ما دام المربع مفتوحاً. */
+  if (ui.searchOpen) return null;
+  /* المالك يبقى بشريطه في شاشات تصفح السوق (قرار 21)، والسائق
+   * والمراجع كالعادة. */
+  if (role === 'owner' && (OWNER_TABS.includes(ui.screen) || MARKET_BROWSE_SCREENS.includes(ui.screen))) {
     return <TabBarHost key="owner"><OwnerTabBar /></TabBarHost>;
   }
   if (role === 'driver' && DRIVER_TABS.includes(ui.screen)) {
@@ -192,7 +217,9 @@ export function SimTabBar() {
   if (role === 'reviewer' && REVIEWER_TABS.includes(ui.screen)) {
     return <TabBarHost key="reviewer"><ReviewerTabBar /></TabBarHost>;
   }
-  if (role === 'supplier' && SUPPLIER_TABS.includes(ui.screen)) {
+  /* المورد: شاشات تصفح السوق وحدها (قرار 21) — وS-01 (إعلاناتي)
+   * والمحرر وM-09 بلا شريط (لا شريطين سفليين معاً أبداً). */
+  if (role === 'supplier' && MARKET_BROWSE_SCREENS.includes(ui.screen)) {
     return <TabBarHost key="supplier"><SupplierTabBar /></TabBarHost>;
   }
   return null;

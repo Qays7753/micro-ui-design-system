@@ -3,15 +3,14 @@
  *  - usePresence (ح14/ح15): الداخل entering→present، والخارج leaving في
  *    موضع السابق ثم يسقط، والاحتياط بلا أحداث CSS يسقط بعد المدد.
  *  - useStaggerOnce (ح13): أول زيارة للشاشة true وما بعدها false (ق2).
- *  - useSwipeAction (ح38): ق1 التمرير العمودي لا يحرك الصف؛ ق2 الإفلات
- *    عند 50 بطيئة تفتح وعند 40 تُغلق؛ ق4 لا onAction بلا ضغط الزر.
+ *  - useSwipeAction (ح38) انتقلت إلى المكتبة مع اختباراتها (الجزء 5ج
+ *    من جرد النقل) — اختباراتها في ds/src/motion/use-swipe-action.test.tsx.
  *  - صفوف المختبر للحركات الأربع تُعرض.
  */
 import { act, fireEvent, render, renderHook, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { usePresence } from '@micro/ds';
 import { useStaggerOnce } from './stagger';
-import { useSwipeAction } from './useSwipeAction';
 import { MotionLab } from './lab/MotionLab';
 
 beforeEach(() => {
@@ -94,87 +93,6 @@ describe('ح13 — useStaggerOnce', () => {
     expect(second.result.current).toBe(false); // زيارة ثانية في الجلسة
     const other = renderHook(() => useStaggerOnce('s2'));
     expect(other.result.current).toBe(true);
-  });
-});
-
-describe('ح38 — useSwipeAction', () => {
-  function SwipeHarness({ openId, setOpenId, onAction }: { openId: string | null; setOpenId: (v: string | null) => void; onAction?: () => void }) {
-    const sw = useSwipeAction({ id: 'r1', openId, setOpenId, onAction: onAction ?? (() => undefined) });
-    return (
-      <div
-        data-testid="row"
-        style={{ transform: `translateX(${sw.translateX}px)` }}
-        onPointerDown={sw.onPointerDown}
-        onPointerMove={sw.onPointerMove}
-        onPointerUp={sw.onPointerUp}
-        onPointerCancel={sw.onPointerCancel}
-      />
-    );
-  }
-
-  function drag(row: HTMLElement, points: Array<{ x: number; y: number }>, dtMs = 120) {
-    // الزمن يمتد بين الأحداث (ساعة performance المصطنعة) — السرعة = مسافة ÷ زمن فعلي.
-    fireEvent.pointerDown(row, { pointerId: 1, clientX: points[0]!.x, clientY: points[0]!.y });
-    points.slice(1).forEach((p) => {
-      vi.advanceTimersByTime(dtMs);
-      fireEvent.pointerMove(row, { pointerId: 1, clientX: p.x, clientY: p.y });
-    });
-    vi.advanceTimersByTime(dtMs);
-    fireEvent.pointerUp(row, { pointerId: 1, clientX: points.at(-1)!.x, clientY: points.at(-1)!.y });
-  }
-
-  it('ق1 — سحب dx=10 وdy=30 (عمودي) لا يحرك الصف', () => {
-    const setOpenId = vi.fn();
-    const { getByTestId } = render(<SwipeHarness openId={null} setOpenId={setOpenId} />);
-    const row = getByTestId('row');
-    drag(row, [{ x: 100, y: 100 }, { x: 110, y: 130 }]);
-    expect(row.style.transform).toBe('translateX(0px)');
-  });
-
-  it('ق2 — إفلات عند 50 بطيئة يفتح، وعند 40 يغلق', async () => {
-    const setOpenId = vi.fn();
-    const { getByTestId, rerender } = render(<SwipeHarness openId={null} setOpenId={setOpenId} />);
-    const row = getByTestId('row');
-    // 50 بطيئة (0.1px/ms) — فوق open-ratio 0.5×96=48
-    drag(row, [{ x: 100, y: 100 }, { x: 150, y: 100 }]);
-    await act(async () => {
-      vi.advanceTimersByTime(600);
-    });
-    expect(setOpenId).toHaveBeenCalledWith('r1');
-    // 40 بطيئة — تحت 48 والسرعة بطيئة → إغلاق
-    const setOpenId2 = vi.fn();
-    rerender(<SwipeHarness openId={null} setOpenId={setOpenId2} />);
-    drag(getByTestId('row'), [{ x: 200, y: 100 }, { x: 240, y: 100 }]);
-    await act(async () => {
-      vi.advanceTimersByTime(600);
-    });
-    expect(setOpenId2).toHaveBeenCalledWith(null);
-  });
-
-  it('ق4 — لا onAction إلا بضغط الزر (السحب وحده لا يفعل شيئًا)', () => {
-    const onAction = vi.fn();
-    const setOpenId = vi.fn();
-    function Harness2() {
-      const sw = useSwipeAction({ id: 'r1', openId: null, setOpenId, onAction });
-      return <button data-testid="btn" onClick={sw.actionPress} />;
-    }
-    render(<Harness2 />);
-    fireEvent.click(screen.getByTestId('btn'));
-    expect(onAction).toHaveBeenCalledTimes(1);
-    expect(setOpenId).toHaveBeenCalledWith(null);
-  });
-
-  it('حارس الحافة: البدء في أول 24 من اليمين لا يبدأ سحبًا (ح09 يملكها)', () => {
-    const setOpenId = vi.fn();
-    const { getByTestId } = render(<SwipeHarness openId={null} setOpenId={setOpenId} />);
-    const row = getByTestId('row');
-    Object.defineProperty(row, 'getBoundingClientRect', {
-      value: () => ({ right: 390, left: 0, top: 0, bottom: 72, width: 390, height: 72, x: 0, y: 0 }),
-    });
-    fireEvent.pointerDown(row, { pointerId: 1, clientX: 380, clientY: 36, timeStamp: 0 });
-    fireEvent.pointerMove(row, { pointerId: 1, clientX: 340, clientY: 36, timeStamp: 100 });
-    fireEvent.pointerUp(row, { pointerId: 1, clientX: 330, clientY: 36, timeStamp: 200 });
-    expect(row.style.transform).toBe('translateX(0px)');
   });
 });
 

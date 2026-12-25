@@ -1,0 +1,80 @@
+/*
+ * BeforeAfter.css — MICRO-R3-2 4-edit-movement §3 (القرار 89): the edit's
+ * effect table. The heading and the name ride the type scale, the numbers
+ * ride Money's own anatomy (composed, not copied — ds-dup); this file owns
+ * only the table's own shape: the heading gap, the row's two-column grid
+ * (name at the start, values at the end), and the becomes arrow between
+ * the numbers. Every value rides a token by name; no raw hex/px/ms
+ * (ds-raw-values).
+ */
+.mds-before-after {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-row-gap);
+}
+
+.mds-before-after-heading {
+  color: var(--mds-color-text-primary);
+}
+
+/* The row (§3): «الاسم يميناً والقيمة يساراً» — the name holds the row's
+   start and the values hold its end; at tight widths the name keeps its
+   own line and the values take the rest (the pair never overlaps). */
+.mds-before-after-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-8) var(--mds-space-12);
+}
+
+.mds-before-after-name {
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-before-after-values {
+  /* The values column is the row's END: it hugs its content and never
+     starves the name — min-width 0 lets the AFTER number ellipsize at
+     200% the same way the rows' own numbers do. */
+  min-width: 0;
+  display: flex;
+  /* ف18 (القرار 85): عند الضيق (320 و200%) الرقمان والسهم يلتفون سطراً
+     ثانياً داخل عمود القيم — لا مبلغ مقصوصاً ولا هارباً من الحافة. */
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--mds-space-4) var(--mds-space-8);
+}
+
+/* §3: NOW — caption 15 (Money md muted carries it); the arrow 18 sits
+   between the numbers, aria-hidden decoration pointing at «بعد الحفظ». */
+.mds-before-after-arrow {
+  color: var(--mds-color-text-secondary);
+  flex: none;
+}
+
+/* §3: AFTER — 18/600 (Money lg carries the size); the V04 badge rides
+   after it with space-8 and drops under it when the line cannot host it. */
+.mds-before-after-after {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--mds-space-8);
+  min-width: 0;
+}
+
+/* §3: the idle line and V04's hint — the sentence shapes. */
+.mds-before-after-idle {
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-before-after-hint {
+  color: var(--mds-color-text-secondary);
+}
+
+/* loading: the Skeleton component's own pulse (composed in the tsx —
+   this file owns no second skeleton drawing, ds-dup). */
+.mds-before-after-loading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+}

@@ -16,6 +16,16 @@ describe('SlotPicker (BATCH2-SPECS §3.6)', () => {
     expect(screen.getAllByRole('radio').length).toBe(6);
   });
 
+  it('ع4: the slot digits ride the isolation alone and the ص/م letter stays OUTSIDE it', () => {
+    render(<SlotPicker items={GROUPS} value="" onChange={() => {}} />);
+    const chip = screen.getByRole('radio', { name: '9:00 ص' }) as HTMLElement;
+    // the chip still reads «9:00 ص» but only «9:00» sits inside the bdi
+    const bdi = chip.querySelector('bdi[dir="ltr"]') as HTMLElement;
+    expect(bdi).not.toBeNull();
+    expect(bdi.textContent).toBe('9:00');
+    expect(chip.textContent).toBe('9:00 ص');
+  });
+
   it('at most one selected slot (ق2)', () => {
     render(<SlotPicker items={GROUPS} value="4:00 م" onChange={() => {}} />);
     expect(document.querySelectorAll('[aria-checked="true"]').length).toBe(1);

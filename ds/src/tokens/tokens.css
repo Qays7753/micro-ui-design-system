@@ -191,6 +191,81 @@
   --mds-type-tab-badge-size: 0.6875rem;
   --mds-type-tab-badge-line: 1rem;
   --mds-type-tab-badge-weight: 600;
+  --mds-type-money-tile-name-font: var(--mds-font-text);
+  --mds-type-money-tile-name-size: 0.9375rem;
+  --mds-type-money-tile-name-line: 1.5rem;
+  --mds-type-money-tile-name-weight: 500;
+  --mds-type-money-tile-amount-a-font: var(--mds-font-display);
+  --mds-type-money-tile-amount-a-size: 1.625rem;
+  --mds-type-money-tile-amount-a-line: 2.125rem;
+  --mds-type-money-tile-amount-a-weight: 600;
+  --mds-type-money-tile-amount-b-font: var(--mds-font-display);
+  --mds-type-money-tile-amount-b-size: 1.4375rem;
+  --mds-type-money-tile-amount-b-line: 2.125rem;
+  --mds-type-money-tile-amount-b-weight: 600;
+  --mds-type-money-tile-amount-c-font: var(--mds-font-display);
+  --mds-type-money-tile-amount-c-size: 1.1875rem;
+  --mds-type-money-tile-amount-c-line: 2.125rem;
+  --mds-type-money-tile-amount-c-weight: 600;
+  --mds-type-money-tile-amount-a-compact-font: var(--mds-font-display);
+  --mds-type-money-tile-amount-a-compact-size: 1.375rem;
+  --mds-type-money-tile-amount-a-compact-line: 2.125rem;
+  --mds-type-money-tile-amount-a-compact-weight: 600;
+  --mds-type-money-tile-amount-b-compact-font: var(--mds-font-display);
+  --mds-type-money-tile-amount-b-compact-size: 1.1875rem;
+  --mds-type-money-tile-amount-b-compact-line: 2.125rem;
+  --mds-type-money-tile-amount-b-compact-weight: 600;
+  --mds-type-money-tile-amount-c-compact-font: var(--mds-font-display);
+  --mds-type-money-tile-amount-c-compact-size: 1rem;
+  --mds-type-money-tile-amount-c-compact-line: 2.125rem;
+  --mds-type-money-tile-amount-c-compact-weight: 600;
+  --mds-type-money-tile-unknown-font: var(--mds-font-text);
+  --mds-type-money-tile-unknown-size: 1.125rem;
+  --mds-type-money-tile-unknown-line: 2.125rem;
+  --mds-type-money-tile-unknown-weight: 500;
+  --mds-type-money-tile-ghost-font: var(--mds-font-text);
+  --mds-type-money-tile-ghost-size: 0.9375rem;
+  --mds-type-money-tile-ghost-line: 1.375rem;
+  --mds-type-money-tile-ghost-weight: 600;
+  --mds-type-money-fils-small-size: 68%;
+  --mds-type-money-fils-small-weight: 500;
+  --mds-type-money-fils-small-opacity: 0.9;
+  --mds-type-welcome-title-font: var(--mds-font-display);
+  --mds-type-welcome-title-size: 2rem;
+  --mds-type-welcome-title-line: 2.625rem;
+  --mds-type-welcome-title-weight: 600;
+  --mds-type-notification-line-font: var(--mds-font-text);
+  --mds-type-notification-line-size: 0.9375rem;
+  --mds-type-notification-line-line: 1.5rem;
+  --mds-type-notification-line-weight: 400;
+  --mds-type-notification-line-strong-font: var(--mds-font-text);
+  --mds-type-notification-line-strong-size: 0.9375rem;
+  --mds-type-notification-line-strong-line: 1.5rem;
+  --mds-type-notification-line-strong-weight: 500;
+  --mds-type-notification-name-font: var(--mds-font-text);
+  --mds-type-notification-name-size: 0.9375rem;
+  --mds-type-notification-name-line: 1.5rem;
+  --mds-type-notification-name-weight: 700;
+  --mds-type-notification-name-read-font: var(--mds-font-text);
+  --mds-type-notification-name-read-size: 0.9375rem;
+  --mds-type-notification-name-read-line: 1.5rem;
+  --mds-type-notification-name-read-weight: 600;
+  --mds-type-notification-time-font: var(--mds-font-text);
+  --mds-type-notification-time-size: 0.75rem;
+  --mds-type-notification-time-line: 1rem;
+  --mds-type-notification-time-weight: 400;
+  --mds-type-tool-row-month-font: var(--mds-font-display);
+  --mds-type-tool-row-month-size: 1rem;
+  --mds-type-tool-row-month-line: 1.5rem;
+  --mds-type-tool-row-month-weight: 600;
+  --mds-type-chart-balance-amount-size: 1.25rem;
+  --mds-type-chart-balance-line: 1.75rem;
+  --mds-type-chart-detail-line: 1.125rem;
+  --mds-type-chart-quad-number-medium-2-size: 1.25rem;
+  --mds-type-chart-ring-total-2-size: 1.25rem;
+  --mds-type-chart-ring-total-line: 2rem;
+  --mds-type-chart-ring-total-size: 1.5rem;
+  --mds-type-number-17-size: 1.0625rem;
 
   /* Spacing scale (BRIEF 7) — the only allowed spacing values. */
   --mds-space-2: 2px;
@@ -263,6 +338,23 @@
   --mds-layout-tab-badge-padding: 4px;
   --mds-layout-ask-turn-gap: 24px;
   --mds-layout-ask-measure: 328px;
+  --mds-layout-ask-scroll-jump-after: 160px;
+  --mds-layout-ask-bubble-padding-block: 10px;
+  --mds-layout-money-tile-padding: 14px;
+  --mds-layout-money-tile-padding-compact-block: 12px;
+  --mds-layout-money-tile-padding-compact-inline: 10px;
+  --mds-layout-money-tile-padding-compact-end: 10px;
+  --mds-layout-money-tile-word-height: 24px;
+  --mds-layout-chart-card-padding-block: 18px;
+  --mds-layout-chart-balance-empty-gap: 14px;
+  --mds-layout-chart-change-gap: 3px;
+  --mds-layout-chart-detail-padding-block: 5px;
+  --mds-layout-chart-detail-padding-inline: 9px;
+  --mds-layout-chart-legend-gap: 6px;
+  --mds-layout-chart-quad-gap-top: 10px;
+  --mds-layout-chart-quad-padding-top: 14px;
+  --mds-layout-chart-tanks-gap: 10px;
+  --mds-layout-chart-title-gap: 14px;
 
   /* Corner radii (BRIEF 5.4). */
   --mds-radius-2xs: 4px;
@@ -277,6 +369,11 @@
   --mds-radius-entity-44: 10px;
   --mds-radius-entity-64: 14px;
   --mds-radius-nested-min: 4px;
+  --mds-radius-money-tile: 20px;
+  --mds-radius-photo-crop-square: 22%;
+  --mds-radius-notification-card: 20px;
+  --mds-radius-chart-detail: 9px;
+  --mds-radius-chart-swatch: 3px;
 
   /* Border widths (BRIEF 23.19 — every border is 1px except focus states). */
   --mds-border-hairline: 1px;
@@ -290,6 +387,7 @@
   --mds-border-underline-offset: 3px;
   --mds-border-signal-line: 2px;
   --mds-border-track-line: 2px;
+  --mds-border-money-tile-empty: 2px;
 
   /* Elevations (BRIEF 6) — only floating layers get a shadow. */
   --mds-elevation-surface: none;
@@ -348,6 +446,7 @@
   --mds-size-icon-14: 14px;
   --mds-size-icon-16: 16px;
   --mds-size-icon-20: 20px;
+  --mds-size-icon-22: 22px;
   --mds-size-icon-24: 24px;
   --mds-size-entity-32: 32px;
   --mds-size-entity-44: 44px;
@@ -360,6 +459,9 @@
   --mds-size-dot-attention: 8px;
   --mds-size-dot-gallery: 8px;
   --mds-size-tile-height: 152px;
+  --mds-size-money-tile-height: 136px;
+  --mds-size-money-tile-icon: 22px;
+  --mds-size-money-tile-compact-max: 310px;
   --mds-size-hero-min-height: 152px;
   --mds-size-horizontal-card-width: 260px;
   --mds-size-handle-width: 36px;
@@ -445,6 +547,47 @@
   --mds-size-micro-symbol-sm: 28px;
   --mds-size-micro-symbol-lg: 96px;
   --mds-size-hero-headline-min-height: 192px;
+  --mds-size-ask-landing-symbol: 64px;
+  --mds-size-circle-step: 32px;
+  --mds-size-step-state-circle: 28px;
+  --mds-size-start-choice-min-h: 104px;
+  --mds-size-start-tile-min-h: 172px;
+  --mds-size-start-card-art: 60px;
+  --mds-size-start-art-welcome-h: 500px;
+  --mds-size-start-art-h: 236px;
+  --mds-size-start-art-welcome-short-h: 316px;
+  --mds-size-start-art-welcome-banner-short-h: 304px;
+  --mds-size-start-art-short-h: 160px;
+  --mds-size-start-art-keyboard-short-h: 148px;
+  --mds-size-start-art-three-cards-short-h: 116px;
+  --mds-size-start-choice-short-h: 76px;
+  --mds-size-start-short-viewport: 700px;
+  --mds-size-start-short-viewport-floor: 600px;
+  --mds-size-menu-width: 216px;
+  --mds-size-menu-width-wide: 288px;
+  --mds-size-notification-media: 44px;
+  --mds-size-notification-stamp: 22px;
+  --mds-size-notification-stamp-icon: 12px;
+  --mds-size-notification-count: 18px;
+  --mds-size-notification-dot: 10px;
+  --mds-size-photo-crop-frame: 296px;
+  --mds-size-photo-crop-frame-short: 48px;
+  --mds-size-photo-crop-move: 8px;
+  --mds-size-notification-action: 40px;
+  --mds-size-tool-row-month-min: 64px;
+  --mds-size-chart-balance: 220px;
+  --mds-size-chart-balance-empty: 84px;
+  --mds-size-chart-balance-swatch: 10px;
+  --mds-size-chart-quad-cell: 124px;
+  --mds-size-chart-quad-center: 47px;
+  --mds-size-chart-quad-center-small: 40px;
+  --mds-size-chart-quad-name: 38px;
+  --mds-size-chart-ring: 160px;
+  --mds-size-chart-ring-amount: 70px;
+  --mds-size-chart-tank-height: 50px;
+  --mds-size-chart-tank-height-small: 46px;
+  --mds-size-chart-tank-wave: 6px;
+  --mds-size-chart-tank-width-small: 50px;
 
   /* Motion durations and parameters (BRIEF 7 / 23.14). */
   --mds-motion-duration-press: 80ms;
@@ -461,6 +604,9 @@
   --mds-motion-ease-exit: cubic-bezier(.4,0,1,1);
   --mds-motion-ease-move: cubic-bezier(.65,0,.35,1);
   --mds-motion-ease-linear: linear;
+  --mds-motion-ease-chart-balance: cubic-bezier(.2, 0, 0, 1);
+  --mds-motion-ease-chart-draw: cubic-bezier(.5, 0, .2, 1);
+  --mds-motion-ease-chart-grow: cubic-bezier(.3, .9, .4, 1);
   --mds-motion-press-scale-surface: 0.98;
   --mds-motion-press-scale-button: 0.96;
   --mds-motion-press-cancel-px: 8px;
@@ -499,6 +645,13 @@
   --mds-motion-chart-appear: 200ms;
   --mds-motion-chart-morph: 280ms;
   --mds-motion-chart-labels-in: 120ms;
+  --mds-motion-chart-balance: 480;
+  --mds-motion-chart-change: 600;
+  --mds-motion-chart-detail: 150;
+  --mds-motion-chart-grow: 900;
+  --mds-motion-chart-ring: 1000;
+  --mds-motion-chart-step: 80ms;
+  --mds-motion-chart-wave: 6000;
   --mds-motion-track-fill: 280ms;
   --mds-motion-track-dot: 160ms;
   --mds-motion-track-dot-delay: 200ms;
@@ -595,6 +748,9 @@
   --mds-motion-hold-confirm-ms: 600ms;
   --mds-motion-drag-lift-scale: 1.04;
   --mds-motion-drag-lift-elevation: float;
+  --mds-motion-bell-swing-ms: 480ms;
+  --mds-motion-bell-swing-from-deg: 14;
+  --mds-motion-start-art-welcome-cycle: 10000ms;
 
   /* Breakpoints (BRIEF 7) — unitless px values, used from tokens.ts. */
   --mds-breakpoint-phone-min: 360;

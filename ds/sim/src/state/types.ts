@@ -25,6 +25,7 @@ import type { DeliveryAction, DeliveryUiState, DriverApplyState, DriverProfileEd
 import type { MarketAvailability, MarketCondition, MarketListing, MarketOption, MarketPayment, MarketPricing, MarketTier } from '../data/marketTypes';
 import type { PricingInput } from '../tools/pricing';
 import type { CollectPayInput, ExpenseInput, OwnerMoneyInput, TransferInput } from './ownerForms';
+import type { PaymentOccurrence } from './paymentSchedule';
 
 /** أدواتي-1 «التكلفة والسعر» (5.7): حساب محفوظ على الجهاز. */
 export interface PricingSavedAccount {
@@ -403,7 +404,7 @@ export interface ReviewSnapshot {
   movements: readonly Movement[];
   /** أمر 24/12 (ج1): تراجع جواب الدفعات يعيد سجلاتها مع الحركات
    *  — تعود الدفعات مفتوحة بعد التراجع (لا سجل مدفوع بلا حركته). */
-  paymentOccurrences: readonly import('./paymentSchedule').PaymentOccurrence[];
+  paymentOccurrences: readonly PaymentOccurrence[];
 }
 
 export interface SimState {
@@ -568,6 +569,9 @@ export type SimAction =
   | { type: 'amountsHidden/set'; hidden: boolean }
   | { type: 'dashboard/period'; period: 'week' | 'month' | 'year' | 'sinceStart' }
   | { type: 'movement/save'; input: MovementInput }
+  /* ك11 (رحلة اسأل §6): «تراجع» — من Toast ومن الإيصال سواء؛ يعكس
+   * عملية الرحلة الواحدة بالفعل نفسه فيعود الرصيم كما كان. */
+  | { type: 'movement/undo'; id: string }
   /* ── نماذج العمليات (P-63/P-64/P-65/P-66 — الوكيل الثالث 0.18.0):
    *  المنطق النقي في ownerForms.ts والتنفيذ بأسطر قليلة في reducer.ts. ── */
   /* ── «راجع فلوسك» (الجزء 3 — القرار 81ج) ─────────────────────────── */

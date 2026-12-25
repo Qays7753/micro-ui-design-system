@@ -101,7 +101,7 @@ export const arBase = {
   // Lab demo sheets (2.1): every pressable opens its real sample sheet
   'sheet.projectTitle': { kind: 'title', text: 'تبديل المشروع' },
   'sheet.notificationsTitle': { kind: 'title', text: 'الإشعارات' },
-  'sheet.askTitle': { kind: 'title', text: 'Ask Micro' },
+  'sheet.askTitle': { kind: 'title', text: 'اسأل مايكرو' },
   'sheet.close': { kind: 'button', text: 'أغلق' },
   'sheet.sourceTitle': { kind: 'title', text: 'مصدر الرقم' },
   'sheet.allTitle': { kind: 'title', text: 'كل ما يحتاجك' },
@@ -115,8 +115,25 @@ export const arBase = {
   // NotificationCenter (BATCH2-SPECS §1.23): the «سابقاً» group title
   // and the empty sheet's one sentence (§1.23-8: اليوم، سابقاً).
   'notify.earlier': { kind: 'title', text: 'سابقاً' },
+  /* micro-r4/1-notifications §3/§7 (دفعة 0.21.0): صفحة الإشعارات. */
+  'notify.yesterday': { kind: 'title', text: 'أمس' },
+  'notify.markAllRead': { kind: 'button', text: 'اجعل الكل مقروءاً' },
+  'notify.emptyPage': { kind: 'empty', text: 'لا إشعارات بعد' },
+  'notifications.countBell': { kind: 'badge', text: 'جرس العدّ — الدائرة 18 والرنّة' },
+  'notifications.arrive': { kind: 'button', text: 'وصل إشعار' },
+  'toast.topCard': { kind: 'badge', text: 'البطاقة النازلة من الأعلى (§6)' },
+  'notify.emptyOwnerHint': { kind: 'help', text: 'ما يصير من طلبات ودفعات يصلك هنا أولاً.' },
+  'notify.pageDemo': { kind: 'badge', text: 'الصفحة — بلا ورقة (دفعة 0.21.0)' },
+  'notify.pageReset': { kind: 'button', text: 'أعد العينة' },
+  'notify.pageApproved': { kind: 'sentence', text: 'وافقت. تأكد الحجز.' },
+  'notify.pageAllFine': { kind: 'sentence', text: 'كل شيء سليم.' },
+  'notify.approveAt': { kind: 'button', text: 'وافق بـ {price} د' },
+  'notify.reject': { kind: 'button', text: 'ارفض' },
+  'notify.allFine': { kind: 'button', text: 'كل شيء سليم' },
+  'notify.problem': { kind: 'button', text: 'فيه مشكلة' },
+  'notify.dueIn': { kind: 'badge', text: 'ينتهي بعد {minutes} دقيقة' },
   'notify.empty': { kind: 'empty', text: 'الإشعارات تظهر هنا.' },
-  'ask.placeholder': { kind: 'placeholder', text: 'اسأل Micro' },
+  'ask.placeholder': { kind: 'placeholder', text: 'اسأل مايكرو' },
   'ask.amountLabel': { kind: 'badge', text: 'السؤال' },
   'button.askSend': { kind: 'button', text: 'أرسل' },
   'kv.orderTitle': { kind: 'badge', text: 'الطلب' },
@@ -396,7 +413,7 @@ export const arBase = {
   'voice.tenLeft': { kind: 'help', text: 'بقي 10 ثوانٍ' },
   'voice.endedAtMinute': { kind: 'help', text: 'انتهى التسجيل بعد دقيقة.' },
   'voice.heardNothing': { kind: 'error', text: 'لم يُسمع كلام. حاول مرة أخرى.' },
-  'voice.permission': { kind: 'error', text: 'الميكروفون غير مسموح لـMicro. فعّله من إعدادات المتصفح.' },
+  'voice.permission': { kind: 'error', text: 'الميكروفون غير مسموح لمايكرو. فعّله من إعدادات المتصفح.' },
   'voice.started': { kind: 'screen-reader', text: 'بدأ التسجيل' },
   'voice.ended': { kind: 'screen-reader', text: 'انتهى التسجيل. راجع النص قبل الإرسال.' },
   // MICRO-ASK-VOICE-1.0 (القرار 86، §3 الخطوة 3): حالة «لحظة…» قبل أن
@@ -538,10 +555,31 @@ export const arBase = {
   'lab.money85Title': { kind: 'title', text: 'ألوان المال' },
   'lab.money85Loss': { kind: 'badge', text: 'خسارة' },
   'lab.money85Below': { kind: 'badge', text: 'تحت الصفر' },
+  // القرار 89 (MICRO-R3-2 4-edit-movement §3 — BeforeAfter): جدول أثر
+  // التعديل تحت النموذج — سطر الخمول حين لم يتغير شيء، وشارة العبور
+  // تحت الصفر بجانب الرقم الآتي (V04). العنوان «بعد الحفظ»/«بعد
+  // الإلغاء» من التطبيق (heading).
+  'beforeAfter.idle': { kind: 'sentence', text: 'لم تغيّر شيئاً بعد.' },
+  'beforeAfter.belowZero': { kind: 'badge', text: 'تحت الصفر' },
   'lab.money85Zero': { kind: 'badge', text: 'صفر باتجاه' },
   'lab.money85Hero': { kind: 'badge', text: 'مقاس 40' },
   'lab.money85Long': { kind: 'badge', text: 'رقم طويل' },
   'lab.money85Circles': { kind: 'badge', text: 'الدوائر الثلاث' },
+  'lab.moneyUnitNone': { kind: 'help', text: 'بلا «د» — رأس اليوم' },
+  // القرار 89 (MICRO-FINANCE-WEEK-1.0 §2.1): رأس البطاقة للمبدّل.
+  'lab.periodCardRow': { kind: 'help', text: 'رأس البطاقة — الأسبوع الحالي' },
+  'lab.periodCardFarRow': { kind: 'help', text: 'رأس البطاقة — قبل أسبوعين' },
+  'lab.periodCardFarRowSub': { kind: 'help', text: 'قبل أسبوعين' },
+  // القرار 89 (MICRO-EDIT-MOVEMENT-1.0 §3): جدول أثر التعديل.
+  'lab.h.beforeAfter': { kind: 'title', text: 'جدول «بعد الحفظ»' },
+  'lab.beforeAfterHint': { kind: 'help', text: 'ما الآن، ثم ما يصير بعد الحفظ.' },
+  'lab.beforeAfterChanges': { kind: 'help', text: 'تغيّر الصندوقان' },
+  'lab.beforeAfterBelow': { kind: 'help', text: 'عبور تحت الصفر' },
+  'lab.beforeAfterIdle': { kind: 'help', text: 'لم يتغير شيء' },
+  'lab.beforeAfterHidden': { kind: 'help', text: 'أرصدة مخفية' },
+  'lab.metricMoneyNode': { kind: 'title', text: 'قيمة عقدة Money' },
+  'lab.metricMoneyNodeLabel': { kind: 'caption', text: 'المجموع لديه' },
+  'lab.reviewDirection': { kind: 'badge', text: 'مبلغ بمعنى' },
   'lab.money79zSep': { kind: 'badge', text: '—' },
   'lab.tileContentHeight': { kind: 'title', text: 'ارتفاع المحتوى 79أ' },
   'lab.chipsKinds': { kind: 'title', text: 'الأنواع الثلاثة ف12' },
@@ -549,6 +587,25 @@ export const arBase = {
   'lab.chipsOneLine': { kind: 'title', text: 'سطر واحد ف20' },
   'lab.tileAtCustomers': { kind: 'caption', text: 'عند 3 عملاء' },
   'lab.tileAtSuppliers': { kind: 'caption', text: 'عند 4 موردين' },
+  // القرار 88 (بطاقات المال — MICRO-MONEY-TILES-1.0): حديقة البطاقات
+  // في صفحة Tile بحالات القسم 5 كلها. أسطر الوصف kind 'help' (سقف
+  // 8 كلمات — ليست عناوين أقسام)، وأسطر «عند …» من المفاتيح القائمة
+  // حتى دفعة الكلمات (القرار 88 §3.1: كلمة «زبون» تدخل مع دفعة
+  // 0.21.0 واحدة، وقائمة الممنوعات تحكم حتى حين).
+  'lab.moneyTilesGrid': { kind: 'help', text: 'بطاقات المال 88 — «فلوسك» الأربع' },
+  'lab.moneyTilesBalance': { kind: 'help', text: '«رصيدك» — بلاطتان' },
+  'lab.moneyTilesBelowZero': { kind: 'help', text: 'تحت الصفر — الشارة مكان الكلمة' },
+  'lab.moneyTilesHidden': { kind: 'help', text: 'المبالغ مخفية — الدائرتان رماديتان بشكلهما' },
+  'lab.moneyTilesUnknown': { kind: 'help', text: 'رصيد غير معروف — لا صفر' },
+  'lab.moneyTilesZero': { kind: 'help', text: 'صفر معروف ولا أحد عليه لك' },
+  'lab.moneyTilesLoading': { kind: 'help', text: 'تحميل — هيكل للمبلغ والاسم والأيقونة ظاهران' },
+  'lab.moneyTilesBig': { kind: 'help', text: 'أرقام كبيرة — الشريط c' },
+  'lab.moneyTilesEmpty': { kind: 'help', text: 'صندوق واحد (89) — مكان الثاني إطار متقطع' },
+  'lab.fundsGhostWord': { kind: 'button', text: 'أضف الحساب' },
+  'lab.fundsGhostSub': { kind: 'help', text: 'بنك أو محفظة' },
+  'lab.moneyTilesNoOne': { kind: 'caption', text: 'لا أحد' },
+  'lab.moneyTilesWriteBalance': { kind: 'caption', text: 'اكتب رصيدك' },
+  'lab.moneyTilesUnsaved': { kind: 'caption', text: 'حركة لم تُحفظ' },
   'lab.muted': { kind: 'badge', text: 'مكتوم' },
   'lab.balance': { kind: 'badge', text: 'الرصيد' },
   'lab.fractionalQty': { kind: 'badge', text: 'كمية كسرية' },
@@ -957,7 +1014,7 @@ export const arBase = {
   'lab.h.contextBar': { kind: 'title', text: 'الشريط العلوي الثابت' },
   'lab.h.projectSwitcher': { kind: 'title', text: 'مبدّل المشروع والدور' },
   'lab.h.notificationsButton': { kind: 'title', text: 'جرس الإشعارات' },
-  'lab.h.askButton': { kind: 'title', text: 'زر المساعد Micro' },
+  'lab.h.askButton': { kind: 'title', text: 'زر المساعد مايكرو' },
   'lab.h.confirmSheet': { kind: 'title', text: 'ورقة تأكيد الحذف' },
   // --- SidePanel / لوحة الحساب (ACCOUNT-PANEL-1.0، وحدة أ16) ---
   'title.sidePanel': { kind: 'title', text: 'اللوحة الجانبية' },
@@ -972,7 +1029,7 @@ export const arBase = {
   'account.notificationsOn': { kind: 'badge', text: 'تعمل' },
   'account.notificationsClosed': { kind: 'badge', text: 'مغلقة' },
   'account.hideAmountsHint': { kind: 'help', text: 'لا تظهر الأرقام المالية في التطبيق.' },
-  'account.versionLine': { kind: 'help', text: 'Micro، الإصدار {version}' },
+  'account.versionLine': { kind: 'help', text: 'مايكرو، الإصدار {version}' },
   'account.driverLine': { kind: 'help', text: 'السائق {number}' },
   'account.changePhoto': { kind: 'badge', text: 'غيّر الصورة' },
   'account.addPhoto': { kind: 'badge', text: 'أضف صورة' },
@@ -997,6 +1054,23 @@ export const arBase = {
   'orders.showAsList': { kind: 'button', text: 'اعرض كقائمة' },
   'orders.showAsCalendar': { kind: 'button', text: 'اعرض كتقويم' },
   'orders.ordersOfDay': { kind: 'title', text: 'طلبات {day}' },
+  /* صف الأدوات (micro-r3-2/1-orders §1 + micro-r3-2/3-market §1.3،
+     دفعة 0.21.0): كلمات مختبر المكوّن وصف السوق. */
+  'toolRow.group': { kind: 'title', text: 'أدوات الطلبات' },
+  'toolRow.marketGroup': { kind: 'title', text: 'أدوات السوق' },
+  'toolRow.calendarMode': { kind: 'badge', text: 'وضع التقويم' },
+  'toolRow.listMode': { kind: 'badge', text: 'وضع القائمة' },
+  'toolRow.marketRow': { kind: 'badge', text: 'صف السوق' },
+  'toolRow.location': { kind: 'button', text: 'كل الأردن' },
+  'toolRow.saved': { kind: 'button', text: 'المحفوظة' },
+  'toolRow.myAds': { kind: 'button', text: 'إعلاناتي' },
+  'toolRow.products': { kind: 'button', text: 'المنتجات' },
+  'toolRow.addOrder': { kind: 'button', text: 'أضف طلباً' },
+  /* 0.21.0 (MICRO-CARS-1.0 + §2.2): كلمات مختبر خلايا الفلاتر. */
+  'filter.carTypes': { kind: 'sentence', text: 'أنواع السيارات السبع — القائمة 288 والاسم القصير في الخلية' },
+  'filter.marketCells': { kind: 'sentence', text: 'فلاتر السوق — القائمة 216' },
+  'filter.branch': { kind: 'caption', text: 'الفرع' },
+  'filter.clearBranch': { kind: 'option', text: 'أي فرع' },
   'lab.h.objectRow': { kind: 'title', text: 'صف في قائمة' },
   'lab.h.objectCard': { kind: 'title', text: 'بطاقة كائن موسّعة' },
   'lab.h.metric': { kind: 'title', text: 'الرقم البطل' },
@@ -1006,6 +1080,7 @@ export const arBase = {
   'lab.scale100': { kind: 'button', text: '100%' },
   'lab.scale200': { kind: 'button', text: '200%' },
   'title.money': { kind: 'title', text: 'المبلغ' },
+  'title.beforeAfter': { kind: 'title', text: 'BeforeAfter' },
   'title.amountToggle': { kind: 'title', text: 'إخفاء المبالغ وإظهارها' },
   'title.statusBadge': { kind: 'title', text: 'شارة الحالة' },
   'state.tones': { kind: 'badge', text: 'النغمات' },
@@ -1165,7 +1240,7 @@ export const arBase = {
   'sr.notificationsCount': { kind: 'screen-reader', text: 'الإشعارات، {counted}' },
   'sr.askUnread': { kind: 'screen-reader', text: 'اسأل مايكرو، فيه جواب جديد' },
   'sr.financeNeedsYou': { kind: 'screen-reader', text: 'المالية، يحتاجك' },
-  'sr.askThinking': { kind: 'screen-reader', text: 'يعمل Micro على الجواب' },
+  'sr.askThinking': { kind: 'screen-reader', text: 'يعمل مايكرو على الجواب' },
   'sr.askAnswered': { kind: 'screen-reader', text: 'وصل الجواب' },
   'sr.quoteArrived': { kind: 'screen-reader', text: 'وصل عرض سعر من {name}' },
   'sr.searchResults': { kind: 'screen-reader', text: '{counted}' },
@@ -1288,12 +1363,21 @@ export const arBase = {
   'state.manageForm': { kind: 'badge', text: 'نموذج مانج' },
   'state.fractionFull': { kind: 'badge', text: 'خانات كاملة' },
   'title.checkbox': { kind: 'title', text: 'مربع الاختيار' },
+  'steps-count': { kind: 'screen-reader', text: '{n} خطوات' },
+  'start.stepBrowser': { kind: 'sentence', text: 'افتح متصفحك واكتب العنوان' },
+  'start.stepGoogle': { kind: 'sentence', text: 'اضغط زر Google' },
+  'start.stepEmail': { kind: 'sentence', text: 'اكتب بريدك' },
+  'startCard.selectedSr': { kind: 'screen-reader', text: '{label}. مختار' },
+  'photo.crop.hint': { kind: 'screen-reader', text: 'حرّك الصورة بإصبعك، والأسهم تحرّك، وزرا زائد وناقص يكبّران' },
+  'photo.crop.zoom': { kind: 'screen-reader', text: 'التكبير' },
+  'photo.crop.zoomIn': { kind: 'screen-reader', text: 'كبّر' },
+  'photo.crop.zoomOut': { kind: 'screen-reader', text: 'صغّر' }
+} as const;
 
 // --- Domains (plan B, stage 5): ar-domains.ts, one linking line (PLAN-B) ---
 
 // ---------------------------------------------------------------------------
 
-} as const;
 
 /* The domain dictionary (seven domains, agent-2 private file) joins `ar`
    here — one linking line; its keys become ArKey members and the copy
@@ -1367,6 +1451,9 @@ export const pluralNouns = {
   quotes: { zero: 'لا عروض', one: 'عرض واحد', two: 'عرضان', few: 'عروض', many: 'عرض' },
   results: { zero: 'لا نتائج', one: 'نتيجة واحدة', two: 'نتيجتان', few: 'نتائج', many: 'نتيجة' },
   unread: { zero: 'لا شيء غير مقروء', one: 'غير مقروء واحد', two: 'غير مقروءان', few: 'غير مقروءة', many: 'غير مقروءة' },
+  // micro-r4/1-notifications §2 (دفعة 0.21.0): «الإشعارات، 3 جديدة» —
+  // الجدد منذ آخر فتح، لا غير المقروء.
+  newNotifications: { zero: 'لا جديدة', one: 'واحد جديد', two: 'اثنان جديدان', few: 'جديدة', many: 'جديدة' },
   // MonthGrid (§3.5-7): the counted items of a day in a cell's name.
   dayItems: { zero: 'لا عناصر', one: 'عنصر واحد', two: 'عنصران', few: 'عناصر', many: 'عنصر' },
   // MICRO-ORDERS-CALENDAR أ5/ج5 (tile): the orders calendar's own count

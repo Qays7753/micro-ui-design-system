@@ -155,6 +155,7 @@ if (typeof document !== 'undefined') {
 
 export function Sheet({
   label,
+  accessibilityLabel,
   variant = 'detail',
   size = 'auto',
   children,
@@ -247,8 +248,16 @@ export function Sheet({
     return liveSheets.size >= 2 || sidePanelsOnScreen() > 0 ? 2 : 1;
   });
   useEffect(
-    () => () => {
-      liveSheets.delete(token);
+    () => {
+      // DIAGNOSIS 175 (بناء التطوير): دورة StrictMode المزدوجة تشغّل
+      // التنظيف المحاكى فيمسح الرمز من liveSheets ولا يعيد المُهيّئ
+      // إضافته (يعمل مرة واحدة) فلا يجيب Escape — الإضافة هنا
+      // idempotent فتُعيد الرمز في الركب الثاني وتبقى الورقة حية في
+      // السجل؛ بناء الإنتاج بلا دورة مزدوجة فلا يتغير شيء.
+      liveSheets.add(token);
+      return () => {
+        liveSheets.delete(token);
+      };
     },
     [token],
   );
@@ -432,11 +441,16 @@ export function Sheet({
     return () => body.removeEventListener('scroll', onScroll);
   }, [full]);
 
-  // §3.5-4: focus lands on the TITLE in the first frame after the open.
+  // §3.5-4 + R2-A2 (العين الجديدة؛ قرار المنسّق التنفيذي): focus lands on
+  // the sheet's own CONTAINER in the first frame after the open — never
+  // on the titled heading (the notifications sheet's «الإشعارات» carried
+  // the keyboard ring after a TOUCH, measured in A2-decision-sheet.png).
   // The library's open is the mount itself — the panel carries no entrance
   // transition (23.11's interruptible drag needs the panel at rest at 0),
   // so the first frame IS the open's end (ح05). Reduced motion lands the
-  // same frame; jsdom falls back to the scheduling timeout.
+  // same frame; jsdom falls back to the scheduling timeout. The container
+  // (tabIndex=-1) paints no ring (its own :focus-visible is suppressed —
+  // it is never a Tab target; keyboard rings stay on the real focusables).
   useEffect(() => {
     if (!full) return;
     fullOpener();
@@ -446,7 +460,7 @@ export function Sheet({
     const cancel = typeof cancelAnimationFrame === 'function'
       ? (id: number) => cancelAnimationFrame(id)
       : (id: number) => clearTimeout(id as unknown as ReturnType<typeof setTimeout>);
-    const id = schedule(() => titleRef.current?.focus());
+    const id = schedule(() => panelRef.current?.focus());
     return () => cancel(id);
     // The size axis never changes mid-mount in the manage flows; the
     // effect is the open's own (a remount is a new open).
@@ -559,7 +573,7 @@ export function Sheet({
       data-ds-sheet-level={String(level)}
       role="dialog"
       aria-modal="true"
-      aria-label={pagesActive ? pages![pageIndex]!.title : label}
+      aria-label={pagesActive ? pages![pageIndex]!.title : (accessibilityLabel ?? label)}
       data-ds-check="sheet"
       onPointerDownCapture={(e) => {
         // #34: a press that starts INSIDE this sheet's panel — the row
@@ -616,6 +630,7 @@ export function Sheet({
       <div
         ref={panelRef}
         className="mds-sheet-panel"
+        tabIndex={-1}
         style={dragY ? { transform: `translateY(${dragY}px)` } : undefined}
       >
         {full ? (
@@ -631,7 +646,6 @@ export function Sheet({
             <h2
               ref={titleRef}
               className="mds-sheet-title-full mds-type-label-strong"
-              tabIndex={-1}
             >
               {label}
             </h2>

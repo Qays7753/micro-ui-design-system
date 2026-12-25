@@ -77,6 +77,55 @@ export interface TileProps {
      *  anatomy (a missing number) and under an action it misreads as a
      *  broken action. The default keeps 23.9's number anatomy. */
     valueSlot?: 'number' | 'none';
+    /** القرار 88 (بطاقات المال — MICRO-MONEY-TILES-1.0 §6): the money-tile
+     *  variant. 'center' is the tiles' own anatomy: the name row on top
+     *  (the name 15/24/500 text-primary at the start, the box icon or the
+     *  money circle 22 at the end), the amount in the CENTER, and ONE
+     *  word line under it whose 24-high box is RESERVED ALWAYS (empty
+     *  word or none — the four amounts stay on one line, §1). The height
+     *  floor becomes 136, the padding 14 and the radius 20 on ALL FOUR
+     *  corners (§1 — the signature 28/8 corners step aside); the ≤310px
+     *  container switches the padding and the amounts' band sizes to the
+     *  compact ones (§2), and the single-column stack (200%) drops the
+     *  height floor — the height follows the content (§5). The default
+     *  'start' keeps 23.9's own anatomy untouched. */
+    align?: 'start' | 'center';
+    /** §1/§6: the money circle in the name row AND the amount's meaning
+     *  color — 'in' draws the FILLED circle (money-in, role.money-in)
+     *  and 'out' the OUTLINE one (money-out, role.money-out), both 22,
+     *  both turning text-secondary with hidden amounts (§5/المحافظة على
+     *  الشكل — البند 192's own rule). The circle takes the name row's
+     *  end slot when NO `leading` icon is passed (a passed icon wins —
+     *  «لا دائرة حول أيقونة الصندوق»); the AMOUNT's color itself rides
+     *  the Money node the host passes with its own direction (the value
+     *  slot renders the host's node as-is). */
+    direction?: 'in' | 'out';
+    /** §1/§6: a StatusBadge node in place of the word line («تحت الصفر»
+     *  under the red below-zero number, «متأخر واحد» …) — inside the
+     *  SAME reserved 24-high line, centered. `status` wins over
+     *  `trailing` when both are passed. */
+    status?: ReactNode;
+    /** §2: the amount size BAND — ONE value for the whole row, decided by
+     *  the row's LONGEST amount (a negative from 1,000 up drops one
+     *  band): 'a' ≤ 9,999 → 26 (compact 22), 'b' ≤ 99,999 → 23 (19),
+     *  'c' more → 19 (16). The band rides the value slot's trio; the
+     *  ≤310px container query (size.money-tile-compact-max documents the
+     *  literal) swaps in the compact sizes on its own. The value itself
+     *  arrives as a Money node with size="inherit" (the band owns the
+     *  trio — no auto-shrink fights it). */
+    amountBand?: 'a' | 'b' | 'c';
+    /** القرار 89 (micro-r3-2/5-funds §2/§8 — MICRO-FUNDS-1.0, بطاقات
+     *  الصناديق): the EMPTY ghost — the dashed frame that keeps the
+     *  second fund's place in the funds page. The frame is 2 dashed
+     *  on-anchor-secondary with NO background, the word (the `label`)
+     *  brand-text 15/22/600 beside the `leading` icon on one centered
+     *  row, and the sub-line (`trailing`, secondary) under it; the card
+     *  stays pressable — pressing opens the add/split flow («أضف الحساب»
+     *  / «افصل الحساب») so NO separate button exists. No name row, no
+     *  value slot, no word-line reservation: the ghost reads nothing —
+     *  it IS the action. Rides the money-tile geometry (align="center"
+     *  — the 136 floor, the 14 padding and the 20 radius stay). */
+    empty?: boolean;
     /** ح26 (البند 152 — the light FundCard carried before the boxes grid
      *  replaced it): the tile its sheet touched lights once after the
      *  sheet closes; the app resets it to false on onLandedEnd. Same

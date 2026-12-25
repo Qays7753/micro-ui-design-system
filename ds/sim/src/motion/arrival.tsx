@@ -55,6 +55,11 @@ export interface SymbolArrivalProps {
   host?: ArrivalHost;
   /** الغرض: مستطيل الهدف — رمز AskButton أو صندوق شعار الزائر. */
   getTargetRect: () => DOMRect | null;
+  /** مرساة العلامة (نقل التصليح — AskButton): الغلاف الذي يُعلم بعقد
+   *  دخول البلاطة data-ds-ask-tile-in. بلا هذه الدالة يُستعام أول
+   *  [data-sim-ask-target] في الصفحة — المختبر يمرر غلافه بنفسه
+   *  فلا تُعلم بلاطة الشاشة خلفه. */
+  getTargetAnchor?: () => HTMLElement | null;
   onArrivalEnd: () => void;
 }
 
@@ -121,7 +126,7 @@ export function lockupFlightTransform(target: {
 }
 
 /** خلط فازات الطبقة إلى صفات CSS (الأداة تُسلسل الحياة والمؤقتات). */
-export function SymbolArrival({ kind, host = 'ask', getTargetRect, onArrivalEnd }: SymbolArrivalProps) {
+export function SymbolArrival({ kind, host = 'ask', getTargetRect, getTargetAnchor, onArrivalEnd }: SymbolArrivalProps) {
   const [flight, setFlight] = useState<string | null>(null);
   const [gone, setGone] = useState(false);
   const layerRef = useRef<HTMLDivElement | null>(null);
@@ -149,7 +154,7 @@ export function SymbolArrival({ kind, host = 'ask', getTargetRect, onArrivalEnd 
       const t = window.setTimeout(() => {
         setGone(true);
         // الإخفاء المعلَّم للبلاطة ينقشع — الهدف ظاهر من البداية.
-        targetAnchorRef.current?.removeAttribute('data-sim-ask-tile-in');
+        targetAnchorRef.current?.removeAttribute('data-ds-ask-tile-in');
         onArrivalEnd?.();
       }, MOTION.duration.xs + 20);
       return () => window.clearTimeout(t);
@@ -160,9 +165,14 @@ export function SymbolArrival({ kind, host = 'ask', getTargetRect, onArrivalEnd 
 
     // البلاطة والتسمية مخفيتان طوال الطبقة (ق1: الزر الهدف مخفي حتى
     // النهاية) — تُعلَّم على غلاف الزر بجوار الرمز، وتنقشعان لحظتيهما.
-    const anchor = document.querySelector<HTMLElement>('[data-sim-ask-tile]');
+    /* نقل التصليح (AskButton): العلامة صارت عقد المكتبة
+       data-ds-ask-tile-in على غلاف الزر — المرساة من المضيف إن مررها
+       (المختبر) أو أول data-sim-ask-target في الصفحة. كان الاستعلام
+       عن سمة بلا حامل فلم تُخفَ البلاطة قط ولم تلعب حركتها، والحركة
+       نفسها صارت في المكتبة. */
+    const anchor = getTargetAnchor?.() ?? document.querySelector<HTMLElement>('[data-sim-ask-target]');
     targetAnchorRef.current = anchor;
-    if (anchor && host === 'ask') anchor.setAttribute('data-sim-ask-tile-in', 'hidden');
+    if (anchor && host === 'ask') anchor.setAttribute('data-ds-ask-tile-in', 'hidden');
 
     // التحويل الأساسي للرمز يُكتب صريحًا عند التركيب (نفس قيم الملف
     // `translate(945 52) scale(1.270833)`) — بداية الانتقال المحسومة
@@ -173,7 +183,7 @@ export function SymbolArrival({ kind, host = 'ask', getTargetRect, onArrivalEnd 
 
     const clearTileMark = () => {
       const a = targetAnchorRef.current;
-      if (a) a.removeAttribute('data-sim-ask-tile-in');
+      if (a) a.removeAttribute('data-ds-ask-tile-in');
     };
 
     // بلاطة Ask تدخل xs عند 880 (ح33: من 240 إلى 360) — ودخول أندرويد
@@ -181,7 +191,7 @@ export function SymbolArrival({ kind, host = 'ask', getTargetRect, onArrivalEnd 
     const tileAt = kind === 'first-launch'
       ? MOTION.brand['first-launch']['tile-in-at']
       : MOTION.brand.handoff.total - MOTION.brand['first-launch']['tile-in'];
-    at(tileAt + enterShift, () => anchor?.setAttribute('data-sim-ask-tile-in', 'enter'));
+    at(tileAt + enterShift, () => anchor?.setAttribute('data-ds-ask-tile-in', 'enter'));
 
     // تسمية «اسأل» بعد 1000 بـsm (ح32 فقط — ح33 بلا تسمية جديدة). الصفة
     // تبقى على الغلاف بعد نهاية الطبقة فتُكمل تلاشيها naturally.

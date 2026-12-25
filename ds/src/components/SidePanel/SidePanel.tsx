@@ -49,8 +49,9 @@
  * - While open: the background outside is inert (ق2's walk — the TabBar
  *   leaves the interaction tree) and Tab is trapped inside (ب3: the wrap
  *   is explicit on top of the inert screen); focus lands on the
- *   labelledBy title after the entrance's transitionend (immediately
- *   under reduced motion) and returns to the opener after onClosed.
+ *   panel's own CONTAINER after the entrance's transitionend (R2-A2,
+ *   immediately under reduced motion) and returns to the opener after
+ *   onClosed.
  * - The scrim guards the Sheet discipline: the ghost click of the very
  *   tap that OPENED the panel is ignored (#17's module-level witness —
  *   pointer events were seen on the page, the bare click path never
@@ -442,17 +443,21 @@ export function SidePanel({
   //  transitionend, never before). ANY property settles it (the reduced
   //  fade is opacity-only) and the parsed-duration fallback timer
   //  guarantees it even when the engine swallows the event.
+  //  R2-A2 (العين الجديدة؛ قرار المنسّق التنفيذي): the landing target is
+  //  the panel's own CONTAINER — never the titled heading. Programmatic
+  //  focus() on the named h2 made Chromium paint the keyboard ring
+  //  around «اسم المالك» after a TOUCH (measured in owner-menu.png) — a
+  //  ring no touch user asked for, on a text that is not an input. The
+  //  container (tabIndex=-1) lands the reader's announcement and paints
+  //  NO ring (its own :focus-visible is suppressed — the container is
+  //  never a Tab target, so the keyboard path keeps its rings on the
+  //  real focusables inside). */
   useEffect(() => {
     if (!entered || !onScreen || presence === 'closing') return;
     if (presentationRef.current) return;
     const panel = panelRef.current;
     if (!panel) return;
-    const title = labelledBy
-      ? (panel.querySelector(
-          `#${typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(labelledBy) : labelledBy}`,
-        ) as HTMLElement | null) ?? (document.getElementById?.(labelledBy) as HTMLElement | null) ?? null
-      : null;
-    const target = (title ?? panel) as HTMLElement;
+    const target = panel;
     let settled = false;
     const land = () => {
       if (settled) return;

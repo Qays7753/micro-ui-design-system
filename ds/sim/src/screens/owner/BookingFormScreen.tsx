@@ -311,11 +311,11 @@ export function BookingFormScreen() {
               <p className="sim-form-section__title">المسار</p>
               <RouteLineOf b={draftToBooking(draft)} variant="full" />
               {draft.from.isProjectLocation && draft.kind !== 'pickup' ? (
-                draft.from.governorate ? (
-                  <p className="sim-form-section__caption">
-                    موقع مشروعك: {draft.from.governorate}، {draft.from.area}. {draft.from.address}
-                  </p>
-                ) : (
+                // R4-13: سطر المسار الكامل فوقه يعرض المحافظة والمنطقة
+                //  والعنوان — فلا يكررها الشرح تحته (كان «موقع مشروعك: …»
+                //  بنفس القيم حرفياً). يبقى شطر النقص وحده فهو معلومة
+                //  لا يحمّلها السطر.
+                draft.from.governorate ? null : (
                   // O-06: الموقع ناقص — يُطلب قبل الإرسال لا هنا.
                   <p className="sim-form-section__caption">
                     موقع مشروعك غير محفوظ بعد — سنطلبه منك قبل إرسال الطلب.
@@ -792,7 +792,7 @@ function ReviewSheet({
           {expected != null ? (
             <KeyValueList
               items={[
-                { label: 'السعر المتوقع', value: <Money value={moneyText(expected)} mode="compact" /> },
+                { label: 'السعر المتوقع', value: <Money value={moneyText(expected)} /> },
                 { label: '', value: `يُثبَّت عند الإرسال. إن غيّره ${driverName}، يعود إليك للموافقة.` },
               ]}
             />

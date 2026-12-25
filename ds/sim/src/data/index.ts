@@ -8,24 +8,30 @@
 import { DEBTS, FUNDS, MOVEMENTS, ORDERS, OTHER_PARTIES, PROJECTS, REEF } from './workspace';
 import { DELIVERIES, DRIVERS, QUOTE_EXPIRY_MINUTES } from './delivery';
 import { LISTINGS, NOTIFICATIONS, REVIEW_QUEUE, DRIVERS_QUEUE, REPORTS_QUEUE } from './market';
+import { PRODUCTS } from './products';
+import { OWNER_CONTACT_PHONE } from './contact';
 import type { Debt, DebtKind, FundId, Listing, Movement, MovementOp, Order, OrderStatus } from './types';
 import { SIM_TODAY, WEEK_END, WEEK_START } from './types';
 
-export { PROJECTS, FUNDS, MOVEMENTS, DEBTS, ORDERS, REEF, DELIVERIES, DRIVERS, QUOTE_EXPIRY_MINUTES, LISTINGS, REVIEW_QUEUE, DRIVERS_QUEUE, REPORTS_QUEUE, NOTIFICATIONS, OTHER_PARTIES };
+export { PROJECTS, FUNDS, MOVEMENTS, DEBTS, ORDERS, REEF, DELIVERIES, DRIVERS, QUOTE_EXPIRY_MINUTES, LISTINGS, REVIEW_QUEUE, DRIVERS_QUEUE, REPORTS_QUEUE, NOTIFICATIONS, OTHER_PARTIES, PRODUCTS, OWNER_CONTACT_PHONE };
 // طبقة بيانات التوصيل 3.3 (bookings.ts) — بيانات محاكاة بلا شاشات؛
 // الشاشات تنتظر ds-v0.7.0 (PLAN-DELIVERY 4ج) والمكوّنات (أ5–أ10) بعده.
 export * from './bookings';
 export { SIM_TODAY, WEEK_START, WEEK_END };
 export type * from './types';
+export type { Product, ProductComponent } from './products';
+export { productUnitCost } from './products';
 
-/** The movement's signed effect on a fund (fils). Transfers touch two funds. */
+/** The movement's signed effect on a fund (fils). Transfers touch two funds.
+ *  قرار المالك 24/12/2026 (حذف المحفظة): الترحيل قد يترك تحويلاً كان
+ *  من المحفظة إلى الحساب فيصير من الحساب إلى نفسه — أثره صفر بالضبط
+ *  (يخرج ويدخل)، فالطرفان يُجمعان لا يُرجع الأول وحده. */
 export function movementEffectOnFund(m: Movement, fund: FundId): number {
   if (!m.saved) return 0;
   if (m.type === 'in' && m.fund === fund) return m.amount;
   if (m.type === 'out' && m.fund === fund) return -m.amount;
   if (m.type === 'transfer') {
-    if (m.from === fund) return -m.amount;
-    if (m.to === fund) return m.amount;
+    return (m.from === fund ? -m.amount : 0) + (m.to === fund ? m.amount : 0);
   }
   return 0;
 }
@@ -46,6 +52,22 @@ export function totalBalance(movements: readonly Movement[]): number {
 }
 
 /**
+ * C-02/C-03 — «آخر صندوق استُخدم» (الكونسبت §6): الافتراضي لاختيار
+ * الصندوق ومصدر الدفع في النماذج. أحدث حركة محفوظة تمسّ صندوقًا: للوارد/
+ * الصادر صندوقها نفسه، وللتحويل صندوق الوجهة (إليه استقر المال آخر مرة).
+ * المسودات لا تُحتسب، ولا حركات أصلًا ← «نقد».
+ */
+export function lastUsedFund(movements: readonly Movement[]): FundId {
+  for (let i = movements.length - 1; i >= 0; i--) {
+    const m = movements[i]!;
+    if (!m.saved) continue;
+    if (m.fund) return m.fund;
+    if (m.to) return m.to; // تحويل: الصندوق الذي انتهى إليه المبلغ
+  }
+  return 'cash';
+}
+
+/**
  * §4.1 — حالة الطلب المعروضة من الخمس: «متأخر» لا يُخزّن أبدًا — هو مجدول
  * تاريخه المخطط مضى (بمعزل اليوم المثبت للمحاكاة).
  */
@@ -56,10 +78,23 @@ export function orderStatusOf(o: Pick<Order, 'status' | 'dueDate'>, today: strin
 
 /** أ9 — المدفوع على الطلب = الدفعة المقدمة + مجموع حركاته المرتبطة المحفوظة. */
 export function orderPaid(o: Pick<Order, 'id' | 'prepaid'>, movements: readonly Movement[]): number {
+  // conf90 ج1-2 — المدفوع هو القبض وحده (concept §13.4): الدفعات
+  // المقدمة والتحصيلات، ناقص ما رُدّ للعميل منها (مرتجع/إلغاء
+  // type out). حركة «تسليم» إيراد لا قبض (Q5) فلا تُعدّ مدفوعًا.
+  const PAID_OPS = new Set(['prepayment', 'collect']);
   const linked = movements
-    .filter((m) => m.saved && m.linkedOrderId === o.id && m.type === 'in')
-    .reduce((s, m) => s + m.amount, 0);
-  return (o.prepaid ?? 0) + linked;
+    .filter((m) => m.saved && m.linkedOrderId === o.id)
+    .reduce(
+      (sum, m) =>
+        sum +
+        (m.type === 'in' && PAID_OPS.has(m.op)
+          ? m.amount
+          : m.type === 'out' && (m.op === 'return' || m.op === 'cancelSale')
+            ? -m.amount
+            : 0),
+      0,
+    );
+  return Math.max(0, (o.prepaid ?? 0) + linked);
 }
 
 /** أ9 — الربح المتوقع حسب تكلفة منتجاتك (لا يدخل صافي الربح). */
@@ -248,7 +283,6 @@ export function visibleListings(listings: readonly Listing[]): Listing[] {
 export function todayNeedsYou(): { kind: string; ref: string; reason: string }[] {
   return [
     { kind: 'quote', ref: 'ت1', reason: 'عروض أسعار سارية' },
-    { kind: 'needsReview', ref: '1203', reason: 'طلبات «يحتاج مراجعة»' },
     { kind: 'overdueReceivable', ref: 'د2', reason: 'المستحقات المتأخرة' },
     { kind: 'incomplete', ref: '1190', reason: 'بيانات غير مكتملة' },
     { kind: 'deliveredUnpaid', ref: '1172', reason: 'طلبات بانتظار التحصيل' },

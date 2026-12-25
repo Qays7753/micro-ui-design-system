@@ -24,7 +24,7 @@ export function AskLimit({
       ref={ref}
       id={id}
       style={style}
-      className={['mds-ask-limit', `mds-ask-limit--${tone}`, className]
+      className={['mds-ask-limit', className]
         .filter(Boolean)
         .join(' ')}
       role="status"

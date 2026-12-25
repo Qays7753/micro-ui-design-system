@@ -96,7 +96,7 @@ export function PriceTierTable({
                       <span>{t('tier.fromQty', { n: tier.from, unit: unit ?? '' })}</span>
                     </span>
                   </td>
-                  <td><Money value={tier.price} mode="detailed" /></td>
+                  <td><Money value={tier.price} /></td>
                 </>
               ) : (
                 <>

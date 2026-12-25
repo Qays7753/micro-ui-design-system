@@ -1,0 +1,621 @@
+/*
+ * ds/src/motion/motion.css — the motion addendum's library home (سجل
+ * النقل: every motion piece lands here with its tokens). This round
+ * carries the ح41 invite section (ملحق 1.1 §3) that transfers WITH the
+ * AskButton tile form; the component plants the --ds-motion-invite-*
+ * vars from ds/src/motion/tokens.ts, so no raw value ever rides a rule.
+ *
+ * The easing vars fall back to the CSS defaults — the app's own
+ * MotionProvider (ت1) overrides them when it arrives; without it the
+ * plain eases render the same timings.
+ */
+
+/* ح41 — the invite: the rotation rides the svg element itself (a JS
+   transform from the component — −360 in move); the OFFSET rides the
+   four units' own paths (each path sits inside its rotated module
+   group, so its local −Y is always outward — §6.1-4):
+   0% 0 ← 35% spread (micro) ← 65% held ← 100% 0 (move). */
+.mds-ask-button[data-ds-invite='playing'] #module-top path,
+.mds-ask-button[data-ds-invite='playing'] #module-bottom path,
+.mds-ask-button[data-ds-invite='playing'] #module-left path {
+  animation: ds-invite-module var(--ds-motion-invite-ms) both;
+}
+
+/* The signal module (terracotta — module-right) closes LAST: +80. */
+.mds-ask-button[data-ds-invite='playing'] #module-right path {
+  animation: ds-invite-module
+    calc(var(--ds-motion-invite-ms) + var(--ds-motion-invite-signal-extra)) both;
+}
+
+@keyframes ds-invite-module {
+  0% {
+    transform: translateY(0);
+    animation-timing-function: var(--ds-motion-ease-micro, ease);
+  }
+
+  35% {
+    transform: translateY(calc(var(--ds-motion-invite-offset) * -1));
+    animation-timing-function: linear;
+  }
+
+  65% {
+    transform: translateY(calc(var(--ds-motion-invite-offset) * -1));
+    animation-timing-function: var(--ds-motion-ease-move, ease);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* ح41 reduced motion — no rotation, no offset; the tile's background
+   tints once: surface → brand-selected-bg → surface (0/30/70/100%). */
+@media (prefers-reduced-motion: reduce) {
+  .mds-ask-button[data-ds-invite='playing'] path {
+    animation: none;
+  }
+
+  .mds-ask-button[data-ds-invite='playing'] .mds-ask-face {
+    animation: ds-invite-reduced var(--ds-motion-invite-ms) ease-in-out both;
+  }
+}
+
+@keyframes ds-invite-reduced {
+  0% {
+    background-color: var(--mds-color-surface);
+  }
+
+  30% {
+    background-color: var(--mds-color-brand-selected-bg);
+  }
+
+  70% {
+    background-color: var(--mds-color-brand-selected-bg);
+  }
+
+  100% {
+    background-color: var(--mds-color-surface);
+  }
+}
+
+/* §2-3 — the label's fold (exit.sm): after the FIRST Ask open the app
+   drops showLabel; the label fades out alone (opacity only) and the
+   tile takes its new width as the panel closes — no clip (ح39). */
+.mds-ask-button[data-ds-ask-label-fold='true'] .mds-ask-label {
+  animation: ds-ask-label-fold var(--ds-motion-exit-sm) var(--ds-motion-ease-exit, ease) both;
+}
+
+@keyframes ds-ask-label-fold {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+/* 23.14: reduced motion turns every movement into a fade — the fold is
+   already one; the invite's reduced tint above is its own form. */
+@media (prefers-reduced-motion: reduce) {
+  .mds-ask-button[data-ds-ask-label-fold='true'] .mds-ask-label {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* === A10 (Decision 43, F5.6.1) — the simulation's library motions port
+   into the components. The shared schemas live here; every duration and
+   curve rides the ladder (--mds-motion-*), and the reduced levels are the
+   Y5 fade: cross-fades in duration.xs with no shift and no flash (the
+   addendum §3.9), for BOTH channels — the OS media query and the app
+   provider's data-ds-motion-reduced mirror (ت1: the provider reads
+   prefers-reduced-motion and plants the attribute). === */
+
+/* ح14/ح15 — presence: the entering element opacity 0→1 in
+   presence.enter 200 micro after presence.enter-delay 80; the leaving
+   one opacity 1→0 in presence.leave 120 with exit and pointer-events
+   none (rule 3.5-1). What follows flips through use-flip-rows (never
+   height). Light tier and reduced: the entering/leaving one rides xs
+   with no delay, and the flip never runs (§3.9). */
+@keyframes mds-presence-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mds-presence-leave {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+[data-ds-presence='entering'] {
+  animation: mds-presence-enter var(--mds-motion-presence-enter) var(--mds-motion-ease-micro);
+  animation-delay: var(--mds-motion-presence-enter-delay);
+}
+
+[data-ds-presence='leaving'] {
+  animation: mds-presence-leave var(--mds-motion-presence-leave) var(--mds-motion-ease-exit);
+  pointer-events: none;
+}
+
+[data-ds-motion-tier='light'] [data-ds-presence='entering'],
+[data-ds-motion-reduced='true'] [data-ds-presence='entering'] {
+  animation-duration: var(--mds-motion-duration-xs);
+  animation-delay: 0s;
+}
+
+[data-ds-motion-tier='light'] [data-ds-presence='leaving'],
+[data-ds-motion-reduced='true'] [data-ds-presence='leaving'] {
+  animation-duration: var(--mds-motion-duration-xs);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ds-presence='entering'] {
+    animation-duration: var(--mds-motion-duration-xs);
+    animation-delay: 0s;
+  }
+
+  [data-ds-presence='leaving'] {
+    animation-duration: var(--mds-motion-duration-xs);
+  }
+}
+
+/* ح17 — the number swap: the old layer (absolute over the new one, same
+   start point) opacity 1→0 with translateY(0 → ∓value.shift) in
+   value.out 120 with exit; the new one opacity 0→1 with
+   translateY(±value.shift → 0) in value.in 200 with micro after
+   value.overlap 60; the flash behind the number from brand-selected-bg
+   to transparent in value.flash 800 ease-out (on the anchor: the
+   symbols-8.3 color). The paint keeps the NEW width from the first
+   frame. Reduced (§3.9): a cross-fade xs with no shift and no flash.
+   الغباش (فحص المنسق على 0.18.0): بلا fill-mode يعود القديم لشفافيته
+   الطبيعية (1) بعد حركة الخروج ويظهر الرقمان معاً نحو 0.9 ثانية حتى
+   نهاية الإضاءة — فالقديم forwards (يبقى مخفياً بعد حركته) والجديد
+   backwards (مخفي حتى تبدأ حركته بعد التأخير)، في الزيادة والنقص
+   وفي القناتين المخففتين (reverse بلا forwards يعيد الخلل نفسه). */
+.mds-value-swap {
+  position: relative;
+  display: inline-flex;
+}
+
+.mds-value-swap-old {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.mds-value-swap-flash {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc(-1 * var(--mds-space-4));
+  border-radius: var(--mds-radius-2xs);
+  pointer-events: none;
+}
+
+@keyframes mds-value-out-up {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--mds-motion-value-shift)));
+  }
+}
+
+@keyframes mds-value-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--mds-motion-value-shift));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mds-value-out-down {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(var(--mds-motion-value-shift));
+  }
+}
+
+@keyframes mds-value-in-down {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--mds-motion-value-shift)));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mds-value-flash {
+  from {
+    background-color: var(--mds-color-brand-selected-bg);
+  }
+
+  to {
+    background-color: transparent;
+  }
+}
+
+/* the flash on the dark anchor (the HeroSurface number) — symbols 8.3. */
+@keyframes mds-value-flash-anchor {
+  from {
+    background-color: var(--mds-color-value-flash-on-anchor);
+  }
+
+  to {
+    background-color: transparent;
+  }
+}
+
+@keyframes mds-value-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+[data-ds-value-swap='up'] .mds-value-swap-old {
+  animation: mds-value-out-up var(--mds-motion-value-out) var(--mds-motion-ease-exit);
+  /* القديم يبقى مخفياً بعد حركته — وإلا عاد فوق الجديد حتى نهاية الإضاءة. */
+  animation-fill-mode: forwards;
+}
+
+[data-ds-value-swap='up'] .mds-value-swap-new {
+  animation: mds-value-in-up var(--mds-motion-value-in) var(--mds-motion-ease-micro);
+  animation-delay: var(--mds-motion-value-overlap);
+  /* الجديد مخفي خلال تأخير overlap — وإلا ظهر الرقمان معاً من أول إطار. */
+  animation-fill-mode: backwards;
+}
+
+[data-ds-value-swap='down'] .mds-value-swap-old {
+  animation: mds-value-out-down var(--mds-motion-value-out) var(--mds-motion-ease-exit);
+  animation-fill-mode: forwards;
+}
+
+[data-ds-value-swap='down'] .mds-value-swap-new {
+  animation: mds-value-in-down var(--mds-motion-value-in) var(--mds-motion-ease-micro);
+  animation-delay: var(--mds-motion-value-overlap);
+  animation-fill-mode: backwards;
+}
+
+[data-ds-value-swap] .mds-value-swap-flash {
+  animation: mds-value-flash var(--mds-motion-value-flash) ease-out;
+  background-color: transparent;
+}
+
+[data-ds-value-flash='anchor'] .mds-value-swap-flash {
+  animation-name: mds-value-flash-anchor;
+}
+
+/* the reduced levels — both channels: a cross-fade xs with no shift and
+   no flash (§3.9 ح17 row). */
+[data-ds-motion-reduced='true'] [data-ds-value-swap] .mds-value-swap-old,
+[data-ds-motion-reduced='true'] [data-ds-value-swap] .mds-value-swap-new {
+  animation: mds-value-fade var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+  animation-delay: 0s;
+  transform: none;
+}
+
+[data-ds-motion-reduced='true'] [data-ds-value-swap] .mds-value-swap-old {
+  animation-direction: reverse;
+  /* reverse ينهي عند from (opacity 0) — forwards يبقيه مخفياً؛ بلاه يعود
+     القديم ل 1 بعد التلاشي فيعود الغباش من القناة المخففة نفسها. */
+  animation-fill-mode: forwards;
+}
+
+[data-ds-motion-reduced='true'] [data-ds-value-swap] .mds-value-swap-flash {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ds-value-swap] .mds-value-swap-old,
+  [data-ds-value-swap] .mds-value-swap-new {
+    animation: mds-value-fade var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+    animation-delay: 0s;
+    transform: none;
+  }
+
+  [data-ds-value-swap] .mds-value-swap-old {
+    animation-direction: reverse;
+    animation-fill-mode: forwards;
+  }
+
+  [data-ds-value-swap] .mds-value-swap-flash {
+    animation: none;
+  }
+}
+
+/* ح26 — «وصل هنا»: the row its save touched lights ONCE after its sheet
+   closes — motion.landed.color (Decision 20: brand-signal-tint) held for
+   landed.<kind>.hold then fading to transparent for the row (a card
+   overrides --mds-landed-fade-to with its own surface). Conflict 12:
+   the original 1.7 ت12 single 1200 fade gives way to the ladder —
+   frequent 200+600, rare 400+800, reduced 1000+150 (§3.6/§3.9). Two
+   chained keyframes from the tokens; no raw value. */
+@keyframes mds-landed-hold {
+  from {
+    background-color: var(--mds-color-brand-signal-tint);
+  }
+
+  to {
+    background-color: var(--mds-color-brand-signal-tint);
+  }
+}
+
+@keyframes mds-landed-fade {
+  from {
+    background-color: var(--mds-color-brand-signal-tint);
+  }
+
+  to {
+    background-color: var(--mds-landed-fade-to, transparent);
+  }
+}
+
+[data-ds-landed='frequent'] {
+  animation: mds-landed-hold var(--mds-motion-landed-frequent-hold) linear both,
+    mds-landed-fade var(--mds-motion-landed-frequent-fade) ease-out
+      var(--mds-motion-landed-frequent-hold) both;
+}
+
+[data-ds-landed='rare'] {
+  animation: mds-landed-hold var(--mds-motion-landed-rare-hold) linear both,
+    mds-landed-fade var(--mds-motion-landed-rare-fade) ease-out
+      var(--mds-motion-landed-rare-hold) both;
+}
+
+/* the reduced mark (§3.9 ح26 row: «علامة ثابتة»): the ladder's own
+   landed.reduced pair — both channels. */
+[data-ds-motion-reduced='true'] [data-ds-landed] {
+  animation: mds-landed-hold var(--mds-motion-landed-reduced-hold) linear both,
+    mds-landed-fade var(--mds-motion-landed-reduced-fade) ease-out
+      var(--mds-motion-landed-reduced-hold) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ds-landed] {
+    animation: mds-landed-hold var(--mds-motion-landed-reduced-hold) linear both,
+      mds-landed-fade var(--mds-motion-landed-reduced-fade) ease-out
+        var(--mds-motion-landed-reduced-hold) both;
+  }
+}
+
+/* === ح21 — تقدّم المسار (A10, Decision 43): StatusTrack (and JobTrack
+   through it). When `value` advances the component plants
+   data-ds-track='advancing': the segments the advance just completed
+   (data-ds-fill='new') grow scaleX(0 → 1) from the line's start —
+   transform-origin: right in RTL (ق2) — in track.fill 280 micro; the new
+   current dot scales track.dot-from-scale → 1 INTO the done color
+   after track.dot-delay 200 (backwards fill holds the small track dot
+   until then — continuity with the future dot it was); its label
+   crossfades in after track.text-delay 280. The whole advance ends at
+   440 (ق1: max(280, 200+160, 280+160)). A regression, «ملغى» or
+   «تعذّر» plants data-ds-track='settling' instead: the whole component
+   crossfades in sm 200 — the previous paint rides the component's
+   absolute settle-old overlay fading out while the new row fades in —
+   with NO reverse fill. Light tier: كما هو (the addendum's levels
+   row) — no override here. Reduced motion (both channels): the final
+   state lands at once behind one xs fade — no growth, no scale. === */
+
+@keyframes mds-track-fill {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+[data-ds-track='advancing'] .mds-status-track-line[data-ds-fill='new'] {
+  transform-origin: right;
+  animation: mds-track-fill var(--mds-motion-track-fill) var(--mds-motion-ease-micro) backwards;
+}
+
+@keyframes mds-track-dot {
+  from {
+    transform: scale(var(--mds-motion-track-dot-from-scale));
+    background-color: var(--mds-color-surface-track);
+  }
+
+  to {
+    transform: scale(1);
+    background-color: var(--mds-color-brand-data);
+  }
+}
+
+[data-ds-track='advancing'] .mds-status-track-step--current .mds-status-track-dot {
+  animation: mds-track-dot var(--mds-motion-track-dot) var(--mds-motion-ease-micro) backwards;
+  animation-delay: var(--mds-motion-track-dot-delay);
+}
+
+@keyframes mds-track-text {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+[data-ds-track='advancing'] .mds-status-track-step--current .mds-status-track-label {
+  animation: mds-track-text var(--mds-motion-track-text) var(--mds-motion-ease-micro) backwards;
+  animation-delay: var(--mds-motion-track-text-delay);
+}
+
+/* The settle crossfade: the previous paint (the absolute overlay) fades
+   out while the new row fades in — both sm, one swap, no reverse fill. */
+@keyframes mds-track-settle-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes mds-track-settle-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+[data-ds-track='settling'] .mds-status-track-settle-old {
+  animation: mds-track-settle-out var(--mds-motion-duration-sm) var(--mds-motion-ease-micro) both;
+}
+
+[data-ds-track='settling'] .mds-status-track-row {
+  animation: mds-track-settle-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro) both;
+}
+
+/* §3.9 ح21 row — reduced motion: the final state with an xs fade, on
+   BOTH channels (the OS media query and the app provider's mirror). */
+[data-ds-motion-reduced='true'] [data-ds-track='advancing'] .mds-status-track-line[data-ds-fill='new'],
+[data-ds-motion-reduced='true'] [data-ds-track='advancing'] .mds-status-track-step--current .mds-status-track-dot,
+[data-ds-motion-reduced='true'] [data-ds-track='advancing'] .mds-status-track-step--current .mds-status-track-label,
+[data-ds-motion-reduced='true'] [data-ds-track='settling'] .mds-status-track-settle-old,
+[data-ds-motion-reduced='true'] [data-ds-track='settling'] .mds-status-track-row {
+  animation: none;
+}
+
+[data-ds-motion-reduced='true'] [data-ds-track='advancing'] .mds-status-track-row,
+[data-ds-motion-reduced='true'] [data-ds-track='settling'] .mds-status-track-row {
+  animation: mds-track-text var(--mds-motion-duration-xs) var(--mds-motion-ease-micro) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ds-track='advancing'] .mds-status-track-line[data-ds-fill='new'],
+  [data-ds-track='advancing'] .mds-status-track-step--current .mds-status-track-dot,
+  [data-ds-track='advancing'] .mds-status-track-step--current .mds-status-track-label,
+  [data-ds-track='settling'] .mds-status-track-settle-old,
+  [data-ds-track='settling'] .mds-status-track-row {
+    animation: none;
+  }
+
+  [data-ds-track='advancing'] .mds-status-track-row,
+  [data-ds-track='settling'] .mds-status-track-row {
+    animation: mds-track-text var(--mds-motion-duration-xs) var(--mds-motion-ease-micro) both;
+  }
+}
+
+/* === ح39 — التوسيع والطي في المكان (A10, Decision 43): the phase the
+   container plants (data-ds-expand) drives every animated piece from
+   here. Growing: the new content ([data-ds-expand-content]) fades
+   opacity 0 → 1 in duration.sm 200 after the ladder's own 80 pre-show
+   delay (presence.enter-delay) with backwards fill — and the container's
+   own clip (the hook's measured inset with transition duration.md micro)
+   grows the box; the arrow rotates 0 → 180. Shrinking: the content fades
+   1 → 0 in exit.sm 120 with fill both (the hook waits exactly that long
+   before the clip runs), then the clip closes and the arrow returns to
+   0. The radius, the heights and the round are measured values — they
+   ride the inline clip style; only the fades and the arrow live here. */
+
+@keyframes mds-expand-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mds-expand-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+[data-ds-expand='growing'] [data-ds-expand-content] {
+  animation: mds-expand-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro)
+    var(--mds-motion-presence-enter-delay) backwards;
+}
+
+[data-ds-expand='shrinking'] [data-ds-expand-content] {
+  animation: mds-expand-out var(--mds-motion-exit-sm) var(--mds-motion-ease-exit) both;
+}
+
+/* the arrow: 0 collapsed → 180 open — one transition, both ways. */
+[data-ds-expand-arrow] {
+  transition: transform var(--mds-motion-duration-md) var(--mds-motion-ease-micro);
+  display: inline-flex;
+}
+
+[data-ds-expand='growing'] [data-ds-expand-arrow],
+[data-ds-expand='open'] [data-ds-expand-arrow] {
+  transform: rotate(180deg);
+}
+
+/* §3.9 ح39 row (light tier and reduced motion): the layout is instant
+   (the hook never clips), the content rides xs with no delay, the arrow
+   jumps — both channels. */
+[data-ds-motion-tier='light'] [data-ds-expand='growing'] [data-ds-expand-content],
+[data-ds-motion-reduced='true'] [data-ds-expand='growing'] [data-ds-expand-content],
+[data-ds-motion-tier='light'] [data-ds-expand='shrinking'] [data-ds-expand-content],
+[data-ds-motion-reduced='true'] [data-ds-expand='shrinking'] [data-ds-expand-content] {
+  animation: mds-expand-in var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+}
+
+[data-ds-motion-tier='light'] [data-ds-expand='shrinking'] [data-ds-expand-content],
+[data-ds-motion-reduced='true'] [data-ds-expand='shrinking'] [data-ds-expand-content] {
+  animation-name: mds-expand-out;
+}
+
+[data-ds-motion-tier='light'] [data-ds-expand-arrow],
+[data-ds-motion-reduced='true'] [data-ds-expand-arrow] {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ds-expand='growing'] [data-ds-expand-content],
+  [data-ds-expand='shrinking'] [data-ds-expand-content] {
+    animation: mds-expand-in var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+  }
+
+  [data-ds-expand='shrinking'] [data-ds-expand-content] {
+    animation-name: mds-expand-out;
+  }
+
+  [data-ds-expand-arrow] {
+    transition: none;
+  }
+}

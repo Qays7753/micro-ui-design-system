@@ -140,8 +140,12 @@ describe('سؤال الانقطاع — 2.6', () => {
     // هو الذي يحمل شرط o.dueOn === w.lastDueOn.
     const rows = [...document.querySelectorAll('[data-ds-check="object-row"]')].filter((b) => (b.textContent ?? '').includes('إيجار المحل'));
     expect(rows.length).toBeGreaterThanOrEqual(2);
-    fireEvent.pointerDown(rows[1]!, { pointerId: 1, pointerType: 'touch' });
-    fireEvent.pointerUp(rows[1]!, { pointerType: 'touch' });
+    /* conf95 ب1 (2b3e3a03): مع trailing تفاعلي («دفعت») صار الضغط على
+       زر منطقة الصف الداخلي لا على الجذر — الجذر div بلا معالجات. */
+    const area = rows[1]!.querySelector('.mds-object-row-area') as HTMLElement;
+    const pressTarget = area ?? rows[1]!;
+    fireEvent.pointerDown(pressTarget, { pointerId: 1, pointerType: 'touch' });
+    fireEvent.pointerUp(pressTarget, { pointerType: 'touch' });
     await settle();
     expect(document.body.textContent).toContain('فاتت منه');
     expect(document.body.textContent).toContain('دفعتها كلها');

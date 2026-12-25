@@ -119,7 +119,7 @@
 .mds-choice-cell:disabled {
   color: var(--mds-color-disabled-fg);
   background-color: var(--mds-color-disabled-bg);
-  border-color: var(--mds-color-border-faint);
+  border-color: var(--mds-color-surface-edge);
 }
 .mds-choice-cell:disabled .mds-choice-cell-mark {
   color: var(--mds-color-disabled-fg);

@@ -13,8 +13,8 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-describe('AskButton — the bar tile (MAIN-SCREENS-1.1 §1.2 + ملحق الحركة 1.1 §2)', () => {
-  it('the tile is a 40 face riding a real 48 touch zone, the symbol at 24', () => {
+describe('AskButton — the bar mark (MAIN-SCREENS-1.1 §1.2 + ملحق الحركة 1.1 §2 + القرار 78أ)', () => {
+  it('the bare logo rides a real 48 touch zone — the mark fills the bell tile’s own 40 box (78أ)', () => {
     const { container } = render(<AskButton onPress={() => {}} />);
     const btn = container.querySelector('.mds-ask-button') as HTMLElement;
     expect(btn).not.toBeNull();
@@ -22,26 +22,49 @@ describe('AskButton — the bar tile (MAIN-SCREENS-1.1 §1.2 + ملحق الحر
     const css = readFileSync(join(__dirname, 'AskButton.css'), 'utf8');
     expect(css).toContain('height: var(--mds-size-touch-min)');
     expect(css).toContain('height: var(--mds-size-bar-button)');
-    // the tile's own anatomy: surface fill + hairline edge + radius-md
-    expect(css).toContain('border: var(--mds-border-hairline) solid var(--mds-color-surface-edge)');
-    expect(css).toContain('border-radius: var(--mds-radius-md)');
-    expect(css).toContain('width: var(--mds-size-icon-24)');
+    // the mark fills the notifications tile's own box (78أ: «الشعار
+    // يملأ ذلك الصندوق») — no icon-24 sizing anywhere on the face.
+    expect(css).toContain('width: var(--mds-size-bar-button)');
+    expect(css).not.toContain('width: var(--mds-size-icon-24)');
     expect(AskButtonStates).toContain('default');
   });
 
-  it('ds-states (the repair round): the pressed ROOT itself answers — the 48 zone flashes surface-pressed like IconButton\'s zone', () => {
+  it('القرار 78أ — the logo is ALONE: no border, no background, no radius on the face (computed-style contract)', () => {
+    // The breaking contract of the round: the interim 40-tile (surface
+    // fill + hairline edge + radius-md) is GONE. The face paints
+    // NOTHING — the logo alone reads — and both engines' probe reads
+    // the computed style live; this test pins the stylesheet itself.
+    const { container } = render(<AskButton onPress={() => {}} />);
+    expect(container.querySelector('.mds-ask-face svg')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'AskButton.css'), 'utf8');
+    const face = css.split('.mds-ask-face {')[1]?.split('}')[0] ?? '';
+    expect(face).not.toContain('border: var(--mds-border-hairline)');
+    expect(face).not.toContain('border-radius');
+    expect(face).not.toContain('background-color: var(--mds-color-surface)');
+    expect(face).toContain('background-color: transparent');
+    // no tile paint anywhere in the file — the old anatomy tokens are
+    // gone from the stylesheet entirely (the disabled rules included).
+    expect(css).not.toContain('var(--mds-color-surface-edge)');
+    expect(css).not.toContain('var(--mds-radius-md)');
+    expect(css).not.toContain('var(--mds-size-icon-24)');
+  });
+
+  it('ds-states (the repair round): the pressed ROOT itself answers — the 48 zone flashes surface-pressed like IconButton\'s zone, and 78أ keeps the face a silent scaler', () => {
     // The gate reads the TOUCHED CONTROL's own computed style (23.2). The
     // press used to paint ONLY the inner face (`.mds-ask-face`), so the
     // pressed button measured silent. The library's own 48-zone pattern
     // (IconButton: the root carries the zone's pressed fill, the visible
-    // tile carries the design's scale+fill) closes it — both live, the
-    // face keeps its design press, and the disabled zone stays clean.
+    // mark carries the design's scale) closes it — both live, and the
+    // disabled zone stays clean. 78أ: the FACE carries the scale ALONE
+    // (the boxless logo), never a fill.
     const css = readFileSync(join(__dirname, 'AskButton.css'), 'utf8');
     const rootBlock = css.split('.mds-ask-button:active,')[1]?.split('}')[0] ?? '';
     expect(rootBlock).toContain('background-color: var(--mds-color-surface-pressed)');
-    // the face keeps its own design press (scale + fill)
+    // the face keeps its own design press (the bare logo's scale)
     expect(css).toContain('.mds-ask-button:active .mds-ask-face');
     expect(css).toContain('transform: scale(var(--mds-motion-press-scale-button))');
+    const facePress = css.split('.mds-ask-button:active .mds-ask-face,')[1]?.split('}')[0] ?? '';
+    expect(facePress).not.toContain('background-color');
     // the disabled zone never flashes
     const disabledBlock = css.split('.mds-ask-button:disabled:active,')[1]?.split('}')[0] ?? '';
     expect(disabledBlock).toContain('background-color: transparent');

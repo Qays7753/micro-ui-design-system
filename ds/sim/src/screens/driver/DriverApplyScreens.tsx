@@ -24,7 +24,9 @@
  */
 import {
   ActionBar,
+  AmountField,
   BackIcon,
+  Button,
   Checkbox,
   ChoiceGrid,
   CloseIcon,
@@ -45,6 +47,9 @@ import {
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { moneyText } from '../parts';
+/* 1ج (الجزء 3، بند 3): تحويل سعر الحقل ↔ فلس — نمط نماذج المالك
+ * نفسه (shared.tsx) — القيمة في الحقل دنانير والمخزن فلساً. */
+import { fieldToFils, filsToField } from '../owner/forms/shared';
 import { SimActionBar } from '../../shell/SimActionBar';
 import { GOVERNORATES } from '../../delivery/types';
 import type { DriverApplyState } from '../../delivery/types';
@@ -115,7 +120,7 @@ export function DriverApplyIntroScreen() {
             <PageHeader label="وصّل لأصحاب المشاريع" />
             <p className="sim-apply-line">يختارك أصحاب المشاريع من ملفك، ويحجزون معك مباشرة.</p>
             <p className="sim-apply-line">تحدد أسعارك وخطوطك والأيام التي تعمل فيها.</p>
-            <p className="sim-apply-line">لا تأخذ Micro عمولة. الأجرة لك كاملة.</p>
+            <p className="sim-apply-line">لا تأخذ مايكرو عمولة. الأجرة لك كاملة.</p>
           </>
         )}
         <Section label="جهّز هذه قبل أن تبدأ">
@@ -184,13 +189,9 @@ export function DriverApplyStatusScreen() {
               <KeyValueList items={[{ label: 'رقمك كسائق', value: APPLY_NUMBER }]} />
             </Surface>
             <Section label="ما أرسلت">
-              <button
-                type="button"
-                className="sim-apply-link"
-                onClick={() => setShowSent(true)}
-              >
+              <Button variant="text" size="sm" onPress={() => setShowSent(true)}>
                 اعرض ما أرسلت
-              </button>
+              </Button>
             </Section>
           </>
         )}
@@ -255,7 +256,7 @@ export function DriverWelcomeScreen() {
     <>
       <ContextBar label="مرحباً بك" />
       <div className="sim-screen__body">
-        <PageHeader label="أنت سائق في Micro" />
+        <PageHeader label="أنت سائق في مايكرو" />
         <Surface>
           <Metric label="رقمك" value={APPLY_NUMBER} />
         </Surface>
@@ -436,10 +437,11 @@ export function DriverApplyFormScreen() {
         <ApplyStepFields step={step} draft={draft} patch={patch} dispatch={dispatch} />
       </div>
       {step === 6 ? (
-        /* الخطوة اختيارية: رابط تخطٍّ فوق الشريط (مواصفة D-02.6). */
-        <button type="button" className="sim-apply-link" onClick={() => saveStep(7)}>
+        /* الخطوة اختيارية: رابط تخطٍّ فوق الشريط (مواصفة D-02.6) — 1ج
+            (الجزء 3، بند 3): زر نصي من المكتبة. */
+        <Button variant="text" size="sm" onPress={() => saveStep(7)}>
           تخطَّ، وأضيفها لاحقاً
-        </button>
+        </Button>
       ) : null}
       <SimActionBar>
         <ActionBar label={barLabel} onPress={onStepAction} />
@@ -491,12 +493,12 @@ function ApplyStepFields({
               <p className="sim-apply-line">إضاءة جيدة.</p>
               {/* رفع محاكى (بلا ملف فعلي في المحاكاة) — زران كما في المواصفة. */}
               <div className="sim-sheet__actions">
-                <button type="button" className="sim-apply-link" onClick={() => patch({ photo: true })}>
+                <Button variant="text" size="sm" onPress={() => patch({ photo: true })}>
                   {draft.photo ? 'غيّر الصورة' : 'صوّر الآن'}
-                </button>
-                <button type="button" className="sim-apply-link" onClick={() => patch({ photo: true })}>
+                </Button>
+                <Button variant="text" size="sm" onPress={() => patch({ photo: true })}>
                   {draft.photo ? 'الصورة مرفوعة' : 'اختر من الهاتف'}
-                </button>
+                </Button>
               </div>
             </div>
           </Section>
@@ -530,9 +532,9 @@ function ApplyStepFields({
                 <div key={key} className="sim-apply-doc">
                   <span>{name}</span>
                   <StatusBadge label={draft.docs[key] ? 'رُفعت' : 'لم تُرفع بعد'} tone={draft.docs[key] ? 'done' : 'neutral'} />
-                  <button type="button" className="sim-apply-link" onClick={() => patch({ docs: { ...draft.docs, [key]: true } })}>
+                  <Button variant="text" size="sm" onPress={() => patch({ docs: { ...draft.docs, [key]: true } })}>
                     {draft.docs[key] ? 'غيّر' : 'صوّر'}
-                  </button>
+                  </Button>
                 </div>
               ))}
             </div>
@@ -560,18 +562,14 @@ function ApplyStepFields({
           <p className="sim-apply-line">كل سعر للاتجاهين، فسعر عمّان ← الزرقاء هو نفسه سعر الزرقاء ← عمّان.</p>
           <Surface>
             <div className="sim-rows">
-              <div className="sim-apply-doc">
-                <span>داخل {draft.governorate || 'محافظتك'}</span>
-                <input
-                  className="sim-apply-price"
-                  inputMode="numeric"
-                  aria-label={`سعر داخل ${draft.governorate || 'محافظتك'}`}
-                  placeholder="0.000"
-                  value={draft.insidePrice != null ? moneyText(draft.insidePrice) : ''}
-                  onChange={(e) => patch({ insidePrice: Number(e.target.value.replace(/[^\d]/g, '')) || null })}
-                />
-                <span>د</span>
-              </div>
+              {/* 1ج (الجزء 3، بند 3): حقل مبلغ من المكتبة — التسمية فوق
+                  الحقل والوحدة «د» داخله، والقيمة دنانير تُقرأ فلساً
+                  (المخزن فلساً كما كان). */}
+              <AmountField
+                label={`سعر داخل ${draft.governorate || 'محافظتك'}`}
+                value={draft.insidePrice != null ? filsToField(draft.insidePrice) : ''}
+                onChange={(v) => patch({ insidePrice: v.trim() === '' ? null : fieldToFils(v) })}
+              />
             </div>
           </Surface>
           <p className="sim-form-section__caption">الطريق الذي لا سعر له، تحدد سعره حين يصلك الطلب.</p>
@@ -581,10 +579,11 @@ function ApplyStepFields({
       return (
         <>
           <p className="sim-apply-line">إن كان لديك طريق تخرج عليه في أيام معينة، أضفه. السائقون الذين لهم خطوط يظهرون أولاً في البحث.</p>
-          {/* قائمة الخطوط تُدار في D-13/D-15 — من هنا زر الفتح. */}
-          <button type="button" className="sim-apply-link" onClick={() => dispatch({ type: 'ui/openSheet', id: 'driverRoute' })}>
+          {/* قائمة الخطوط تُدار في D-13/D-15 — من هنا زر الفتح — 1ج
+              (الجزء 3، بند 3): زر نصي من المكتبة. */}
+          <Button variant="text" size="sm" onPress={() => dispatch({ type: 'ui/openSheet', id: 'driverRoute' })}>
             أضف خطاً
-          </button>
+          </Button>
         </>
       );
     case 7:
@@ -593,18 +592,13 @@ function ApplyStepFields({
           <p className="sim-apply-line">يحجزك صاحب المشروع ليوم أو جزء منه، وتكون له وحده في هذا الوقت، بسعر ثابت.</p>
           <Checkbox label="أقبل حجز يوم كامل" selected={draft.fullDay.enabled} onChange={(v) => patch({ fullDay: { ...draft.fullDay, enabled: v } })} />
           {draft.fullDay.enabled ? (
-            <div className="sim-apply-doc">
-              <span>سعر اليوم</span>
-              <input
-                className="sim-apply-price"
-                inputMode="numeric"
-                aria-label="سعر اليوم"
-                placeholder="0.000"
-                value={draft.fullDay.price != null ? moneyText(draft.fullDay.price) : ''}
-                onChange={(e) => patch({ fullDay: { ...draft.fullDay, price: Number(e.target.value.replace(/[^\d]/g, '')) || null } })}
-              />
-              <span>د</span>
-            </div>
+            /* 1ج (الجزء 3، بند 3): حقل مبلغ من المكتبة — نفس عقد سعر
+                المحافظة: التسمية فوق والوحدة داخل والقيمة فلساً. */
+            <AmountField
+              label="سعر اليوم"
+              value={draft.fullDay.price != null ? filsToField(draft.fullDay.price) : ''}
+              onChange={(v) => patch({ fullDay: { ...draft.fullDay, price: v.trim() === '' ? null : fieldToFils(v) } })}
+            />
           ) : null}
         </>
       );
@@ -624,9 +618,9 @@ function ApplyStepFields({
             />
           </Surface>
           <Well>
-            <p className="sim-apply-line">مسؤولية Micro: التوصيل بينك وبين صاحب المشروع، وMicro تدير الحجز والسجل والمبالغ ولا تضمن الأغراض ولا تقاضي أجورها.</p>
+            <p className="sim-apply-line">مسؤولية مايكرو: التوصيل بينك وبين صاحب المشروع، ومايكرو تدير الحجز والسجل والمبالغ ولا تضمن الأغراض ولا تقاضي أجورها.</p>
           </Well>
-          <Checkbox label="أوافق على مسؤولية Micro." selected={draft.acceptMicro} onChange={(v) => patch({ acceptMicro: v })} />
+          <Checkbox label="أوافق على مسؤولية مايكرو." selected={draft.acceptMicro} onChange={(v) => patch({ acceptMicro: v })} />
           <Checkbox label="أتعهد بأن أوصّل بنفسي، وبسيارتي المعتمدة." selected={draft.pledge} onChange={(v) => patch({ pledge: v })} />
         </>
       );

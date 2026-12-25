@@ -11,8 +11,8 @@
 import { useEffect, useState } from 'react';
 import {
   AskAnswer, AskAboutThis, AskButton, AskComputedResult, AskContextChip, AskDraftCard, AskLimit, AskNavResult,
-  AskPanel, AskReplies, AskUserMessage, Button, CalendarIcon, ContextBar, CopyIcon, FundBankIcon, Metric, Money, MovementRow,
-  NotificationsButton, ObjectCard, OpExpenseIcon, OrderIcon, ProjectSwitcher, Surface, VoiceInput, ar, t,
+  AskPanel, AskReplies, AskUserMessage, AmountVisibilityProvider, Button, CalendarIcon, ContextBar, CopyIcon, FundBankIcon, Metric, Money, MovementRow,
+  NotificationsButton, ObjectCard, OpExpenseIcon, OpSaleIcon, OrderIcon, ProjectSwitcher, Surface, TransferIcon, VoiceInput, ar, t,
 } from '@micro/ds';
 import type { DomainSection } from './index';
 
@@ -29,6 +29,9 @@ function AskContextChipGarden() {
   // content. The full-width row stretched it to 328px of mostly empty
   // bar; a plain lab-row (align-items: center) lets it take its content
   // width like it does in the app's panel header.
+  // MICRO-ASK-CHAT-1.0 §2.1 (decision 84's option): the caption sample —
+  // the header's TWO lines (project in label-strong + caret 16, and the
+  // «من: …» line in micro's size at weight 400).
   return (
     <div>
       <div className="lab-row"><span className="lab-label">{t('state.normal')}</span>
@@ -36,6 +39,9 @@ function AskContextChipGarden() {
       </div>
       <div className="lab-row"><span className="lab-label">{t('state.short')}</span>
         <AskContextChip label="المالية" />
+      </div>
+      <div className="lab-row"><span className="lab-label">{t('lab.h.askContextChipCaption')}</span>
+        <AskContextChip label="ورشة الياسمين للخياطة" caption="من: مشروعي الآن" />
       </div>
     </div>
   );
@@ -263,31 +269,32 @@ function AskPanelGarden() {
           </AskPanel>
         </div>
       </div>
-      {/* K2.2 (117) — the header symbol's motion states: open (the welcome
-          cycle) → rest, busy (the think rotation), reduced motion. The
-          screen specimen above already carries the symbol too (every
-          panel does); these rows stage each state
-          of the table so the motion is inspectable on its own. */}
-      <div className="lab-row lab-row--full"><span className="lab-label">K2.2 فتح: دورة ترحيب واحدة (motion.brand.welcome) ثم راحة — مرة لكل فتح</span>
+      {/* §2.2 (0.20.0) — البداية: the landing's own open moment — the
+          symbol's four units assemble, then the question appears, then
+          the suggestions slide from the end side. The header carries no
+          symbol in ANY state anymore (§2.1); this row stages the ONE
+          assembly the panel owns. Every reopen (this button, or the
+          panel's own X — the stage's remount rule) replays the assemble
+          — the live count keeps the sample honest for the live gate
+          (ds-lab-live): the press's page change is visible. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">§2.2 البداية: وحدات الرمز تتجمع (motion.brand.assemble) ثم السؤال ثم الاقتراحات — مرة لكل فتح</span>
         <div className="lab-sheet-stage">
-          {/* Every reopen (this button, or the panel's own X — the stage's
-              remount rule) plays the welcome again. The live count keeps
-              the sample honest for the live gate (ds-lab-live): the
-              press's page change is visible, not just the animation. */}
           <Button size="sm" variant="secondary" onPress={() => setWelcomeKey((k) => k + 1)}>
-            أعد فتح الترحيب (فتح #<span>{welcomeKey + 1}</span>)
+            أعد فتح البداية (فتح #<span>{welcomeKey + 1}</span>)
           </Button>
           <AskPanel
             key={'welcome-' + welcomeKey}
-            label="المالية · ورشة الياسمين للخياطة · مالك"
-           
+            label="ورشة الياسمين للخياطة"
+            caption="من: المالية"
+            empty
+            welcome="كيف أساعدك اليوم؟"
+            suggestions={['شو عندي اليوم؟', 'كم دخل هذا الأسبوع؟', 'مين عليه دين لي؟', 'كم في الصناديق الآن؟']}
+            onSuggestion={() => {}}
             onDismiss={() => setWelcomeKey((k) => k + 1)}
-          >
-            <AskUserMessage label="كم بعت هذا الأسبوع؟" />
-          </AskPanel>
+          />
         </div>
       </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">K2.2 busy: دوران بخطوات ربع دورة (motion.brand.think — منطق AskThinking نفسه)؛ الإيقاف يسكن بلا قفز</span>
+      <div className="lab-row lab-row--full"><span className="lab-label">§2.1/§2.4: busy — الرأس بلا رمز في كل حالاته، وزر الإيقاف في المربع (رمز التفكير 24 شأن المحادثة عبر AskThinking)</span>
         <div className="lab-sheet-stage">
           <Button size="sm" variant="secondary" onPress={() => setThinkBusy((b) => !b)}>
             {thinkBusy ? 'أنهِ التفكير' : 'أعد التفكير'}
@@ -304,7 +311,7 @@ function AskPanelGarden() {
           </AskPanel>
         </div>
       </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">K2.2 تقليل الحركة: لا دوران إطلاقًا؛ أثناء busy نبض شفافية (motion.skeleton.pulse)</span>
+      <div className="lab-row lab-row--full"><span className="lab-label">ك14 تقليل الحركة: لا تجمع ولا انزلاق؛ البداية تظهر ساكنة (نبض شفافية رمز التفكير عبر AskThinking)</span>
         {/* The provider channel (§3.6): the stage itself carries the
             forced-reduce attribute — the specimen honestly shows the
             branch without touching the page's root or any other
@@ -727,6 +734,72 @@ function AskDraftCardGarden() {
           <AskDraftCard title="تسجيل مصروف" value={7} rows={rows} state="offline" onPress={() => { }} onEdit={() => { }} onCancel={() => { }} />
         </div>
       </div>
+      {/* القرار 85 (§2.6/§8): البطاقة والإيصال يأخذان لون المعنى — داخل
+          أخضر وخارج بترولي وتحويل تراكوتا، والمخفي يفقد اللون كله
+          («يختفي كل لون» §6) والقيمة نقاط. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">ألوان المال (القرار 85): داخل وخارج وتحويل ومبالغ مخفية</span>
+        <div className="lab-voice-host">
+          <AskDraftCard
+            title="تسجيل بيع"
+            icon={<OpSaleIcon size={20} />}
+            value={25}
+            direction="in"
+            rows={[
+              { label: 'العميل', value: 'رنا العبادي' },
+              { label: 'الصندوق', value: 'الحساب' },
+              { label: 'التاريخ', value: '23/12/2026' },
+            ]}
+            onPress={() => { }}
+            onEdit={() => { }}
+            onCancel={() => { }}
+          />
+          <AskDraftCard
+            title="تسجيل مصروف"
+            icon={<OpExpenseIcon size={20} />}
+            value={7}
+            direction="out"
+            rows={rows}
+            onPress={() => { }}
+            onEdit={() => { }}
+            onCancel={() => { }}
+          />
+          <AskDraftCard
+            title="تحويل بين الصناديق"
+            icon={<TransferIcon size={20} />}
+            value={80}
+            direction="transfer"
+            rows={[
+              { label: 'من', value: 'درج الكاش' },
+              { label: 'إلى', value: 'الحساب' },
+              { label: 'التاريخ', value: '23/12/2026' },
+            ]}
+            onPress={() => { }}
+            onEdit={() => { }}
+            onCancel={() => { }}
+          />
+          <AmountVisibilityProvider hidden>
+            <AskDraftCard
+              title="تسجيل مصروف"
+              icon={<OpExpenseIcon size={20} />}
+              value={7}
+              direction="out"
+              rows={rows}
+              onPress={() => { }}
+              onEdit={() => { }}
+              onCancel={() => { }}
+            />
+            <AskDraftCard
+              title="تسجيل بيع"
+              value={25}
+              direction="in"
+              state="saved"
+              note="الحساب"
+              onPress={() => { }}
+              onUndo={() => { }}
+            />
+          </AmountVisibilityProvider>
+        </div>
+      </div>
       <div className="lab-row lab-row--full"><span className="lab-label">الإيصالات الخمسة (§5.4) — «تراجع» يرجع البطاقة</span>
         <div className="lab-voice-host">
           <AskDraftCard
@@ -806,8 +879,10 @@ function AskRepliesGarden() {
         <AskReplies
           key={spentLong}
           options={[
-            { label: 'فستان سهرة', caption: 'طلب 1175 · بقي 40.000 د' },
-            { label: 'تفصيل بنطال', caption: 'طلب 1168 · بقي 5.000 د' },
+            /* البند 186 (نصيب الخامس): المبلغ عبر Money نفسها داخل التسمية
+             * (عقدة ReactNode) — لا نص «40.000 د» خاماً خارجها. */
+            { label: 'فستان سهرة', caption: <>طلب 1175 · بقي <Money value={40} /></> },
+            { label: 'تفصيل بنطال', caption: <>طلب 1168 · بقي <Money value={5} /></> },
             { label: 'دفعة عامة، بلا طلب', caption: 'تقضي من كل ما عليك' },
           ]}
           onPress={setChosen}

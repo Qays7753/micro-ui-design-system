@@ -18,10 +18,10 @@
  *   package dictionary, lab data comes from ./data (BRIEF 25).
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { GOVERNORATE_OPTIONS, DAY_OPTIONS, CAR_OPTIONS } from './filter-options';
+import { GOVERNORATE_OPTIONS, DAY_OPTIONS, CAR_OPTIONS, CAR_TYPES, BRANCH_OPTIONS } from './filter-options';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
-import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, t, overrideTexts, resetTextOverrides } from '@micro/ds';
+import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, ToneDoneIcon, DeliveryIcon, ClockIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, t, overrideTexts, resetTextOverrides } from '@micro/ds';
 import { formatDateParts, weekStartOf, fromEpochDays, epochDays, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList, useMonthFold } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, SidePanelHandle, MonthGridFoldHandle } from '@micro/ds';
 import { pluralAr, pluralNouns } from '@micro/ds';
@@ -93,6 +93,7 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'controls', name: t('title.amountToggle') },
   { id: 'text-override', name: t('title.textOverride') },
   { id: 'money', name: t('title.money') },
+  { id: 'before-after', name: t('title.beforeAfter') },
   { id: 'badge', name: t('title.statusBadge') },
   { id: 'entity', name: t('title.entityMark') },
   { id: 'button', name: t('title.button') },
@@ -247,6 +248,10 @@ function ContextBarSearchGarden({ onMenu, onAsk }: { onMenu: () => void; onAsk: 
         <div className="lab-bar-stage" data-ds-check="context-bar-search-idle">
           {/* بلا recents وبلا نتائج: أول ما يُفتح يظهر سطر «اكتب للبحث…»
               بدل شاشة معتمة صامتة — عدسة مربع الشريط دائمة (R2-S1) */}
+          {/* البند 187 (m18): رمز مايكرو لا يجلس على canvas — عراض
+              AskButton الحقيقية (كما في الشريطين أعلاه وفي الشاشات
+              الفعلية) تجلس على سطحه هو؛ الرمز نفسه لم يتغير (كان
+              IconButton عارياً حول AskSymbolIcon). */}
           <ContextBar
             variant="main"
             label="المالية"
@@ -257,7 +262,7 @@ function ContextBarSearchGarden({ onMenu, onAsk }: { onMenu: () => void; onAsk: 
               onCancel: () => {},
             }}
             searchState="idle"
-            trailing={<IconButton label="اسأل" onPress={() => {}}><AskSymbolIcon /></IconButton>}
+            trailing={<AskButton onPress={() => {}} />}
           />
         </div>
       </div>
@@ -283,6 +288,10 @@ export function App() {
   const [filterFrom, setFilterFrom] = useState<string[]>([]);
   const [filterDay, setFilterDay] = useState<string[]>([]);
   const [filterCar, setFilterCar] = useState<string[]>([]);
+  /* 0.21.0 (MICRO-CARS-1.0 + §2.2): القائمة العريضة 288 للسيارة بالاسم
+     القصير في الخلية، وقائمة السوق 216 — كلتاهما بحالة حقيقية. */
+  const [filterCarType, setFilterCarType] = useState<string[]>([]);
+  const [filterBranch, setFilterBranch] = useState<string[]>([]);
   const [filterMany, setFilterMany] = useState<string[]>(['amman', 'sat']);
   const [allFiltersToast, setAllFiltersToast] = useState('');
   const [tab, setTab] = useState(2);
@@ -353,6 +362,9 @@ export function App() {
   // 2.1 demo sheets: every pressable in the lab opens its real sample.
   const [projectOpen, setProjectOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
+  /* micro-r4/1 §2 (دفعة 0.21.0): جرس العدّ — الزر «وصل إشعار» يزيد
+     العدد فيرنّ الجرس مرة (motion.bell-swing)، والفتح يمسحه كله. */
+  const [bellCount, setBellCount] = useState(3);
   // 4.32 — NotificationCenter: the REAL center replaces the 2.1أ mock.
   // The bell's value derives from the same items (ق2: the count in the
   // bell's name equals the dots); a press marks the item read in the
@@ -360,6 +372,61 @@ export function App() {
   // payment line carries a real Money node — it hides with the page
   // (§1.23-6).
   const [notifState, setNotifState] = useState<'idle' | 'loading' | 'empty'>('idle');
+  /* 0.21.0 (micro-r4/1-notifications): عينة صفحة الإشعارات — الحالات
+     كلها حية: الأزرار والنتيجة والمهلة، و«اجعل الكل مقروءاً»، والفارغة
+     والتحميل. */
+  const [notifPageState, setNotifPageState] = useState<'idle' | 'loading' | 'empty'>('idle');
+  const [notifPageDecided, setNotifPageDecided] = useState<string | null>(null);
+  const [notifPageRound, setNotifPageRound] = useState(0);
+  // عناصر الصفحة: عرض بأزراره (الأول ممتلئ والثاني رمادي) مع مهلة، وطلب
+  // جديد خبر بلا أزرار، وسليم الغرض بأزراره، ومستحسم يظهر سطر النتيجة
+  // (N04)، ودفعة أمس. أزرار العينة حية لكن ثابتة (الضغط يظهر الملاحظة —
+  // القرار الحقيقي يخفيها في الشاشة الحقيقية، وهنا يبقى العرض قابلاً
+  // للفحص) وسطر النتيجة ظاهر في صفّه.
+  const notifPageItems: readonly NotificationItem[] = [
+    {
+      value: 'page-offer',
+      label: <>وافق <strong>عمر الزعبي</strong> بسعر 4 د</>,
+      media: drivers[0],
+      stamp: <ToneDoneIcon />,
+      context: 'طحين أبيض 50 كغ · عمّان',
+      time: 'الآن',
+      mode: 'today',
+      unread: true,
+      actions: [
+        { label: t('notify.approveAt', { price: '4' }), onPress: () => setNotifPageDecided('page-offer') },
+        { label: t('notify.reject'), onPress: () => setNotifPageDecided('page-offer') },
+      ],
+      due: t('notify.dueIn', { minutes: '50' }),
+    },
+    {
+      value: 'page-order',
+      label: <>طلب جديد من <strong>سلمى الحوراني</strong></>,
+      media: parties[0],
+      stamp: <DeliveryIcon />,
+      context: 'الزبالة · غداً',
+      time: 'قبل 10 دقائق',
+      mode: 'today',
+      unread: true,
+    },
+    {
+      value: 'page-decided',
+      label: <>سلّم <strong>يزن القضاة</strong> الغرض</>,
+      media: drivers[1],
+      stamp: <ClockIcon />,
+      context: 'طلب 1198 · الرصيفة',
+      time: '1:15 م',
+      mode: 'today',
+      result: t('notify.pageAllFine'),
+    },
+    {
+      value: 'page-payment',
+      label: <>وصلت دفعة من <strong>رنا العبادي</strong></>,
+      media: parties[2],
+      time: 'أمس 9:30 ص',
+      mode: 'yesterday',
+    },
+  ];
   const [notifItems, setNotifItems] = useState<readonly NotificationItem[]>([
     {
       value: 'quote-1',
@@ -524,6 +591,11 @@ export function App() {
   const thisMonth = formatDateParts({ year: todayParts.year, month: todayParts.month, day: 1 });
   const [financePeriod, setFinancePeriod] = useState<PeriodValue>({ size: 'month', start: thisMonth });
   const [weekPeriod, setWeekPeriod] = useState<PeriodValue>({ size: 'week', start: formatDateParts(weekStartOf(todayParts, 0)) });
+  // القرار 89 (MICRO-FINANCE-WEEK-1.0 §2.1): رأس البطاقة — الأسبوع
+  //  الحالي والأسبوع الأبعد (كلمتا التطبيق وصفّاه بالسلاسل المثبتة
+  //  نفسها التي رسمها المرجع W01 — العينات هنا للشكل لا لليوم الحي).
+  const [cardWeek, setCardWeek] = useState<PeriodValue>({ size: 'week', start: '22/11/2026' });
+  const [cardFarWeek, setCardFarWeek] = useState<PeriodValue>({ size: 'week', start: '08/11/2026' });
   const [dayPeriod, setDayPeriod] = useState<PeriodValue>({ size: 'day', start: formatDateParts(todayParts) });
   const [monthOnlyPeriod, setMonthOnlyPeriod] = useState<PeriodValue>({ size: 'month', start: thisMonth });
   // 4.14 — MonthGrid: §3.5-10's data (11/2026, today 27, selected 30) with
@@ -1801,6 +1873,54 @@ export function App() {
             <Money value="1472000" size="lg" data-ds-check="money-shrunk" />
             <Money value="10697500" size="hero" data-ds-check="money-hero-shrunk" />
           </div>
+          {/* البند 191: unit="none" — رأس اليوم في «الحركات»: مجموع دخل
+              وخرج بلا «د» (القارئ يسمع الدينار كاملاً من formatMoney). */}
+          <div className="lab-row" data-ds-check="money-unit-none-row">
+            <span className="lab-label">{t('lab.moneyUnitNone')}</span>
+            <Money value="12.500" direction="in" unit="none" data-ds-check="money-unit-none" />
+            <Money value="3.250" direction="out" unit="none" />
+          </div>
+        </section>
+
+        {/* ---- BeforeAfter (MICRO-R3-2 4-edit-movement §3 — القرار 89):
+              جدول «بعد الحفظ» تحت نموذج التعديل ---- */}
+        <section className="lab-section" id="before-after">
+          <h2 className="lab-title">{t('lab.h.beforeAfter')}<span className="lab-tech">{t('title.beforeAfter')}</span></h2>
+          <p className="lab-note">{t('lab.beforeAfterHint')}</p>
+          <div className="lab-row lab-row--full" data-ds-check="before-after-changes">
+            <span className="lab-label">{t('lab.beforeAfterChanges')}</span>
+            {/* تغيير الصندوق: الصندوقان معاً (V03) — الأرقام جاهزة من
+                «التطبيق» (المختبر هنا). */}
+            <BeforeAfter
+              heading="بعد الحفظ"
+              items={[
+                { label: 'الكاش', now: '271.250', after: '226.250' },
+                { label: 'الحساب', now: '324.250', after: '369.250' },
+              ]}
+            />
+          </div>
+          <div className="lab-row lab-row--full" data-ds-check="before-after-below">
+            <span className="lab-label">{t('lab.beforeAfterBelow')}</span>
+            <BeforeAfter
+              heading="بعد الحفظ"
+              items={[{ label: 'الكاش', now: '3.000', after: '-4.000' }]}
+              belowZeroHint="ربما نسيت تسجيل شيء دخل الكاش."
+            />
+          </div>
+          <div className="lab-row lab-row--full" data-ds-check="before-after-idle">
+            <span className="lab-label">{t('lab.beforeAfterIdle')}</span>
+            <BeforeAfter heading="بعد الحفظ" items={[]} />
+          </div>
+          <div className="lab-row lab-row--full" data-ds-check="before-after-hidden">
+            <span className="lab-label">{t('lab.beforeAfterHidden')}</span>
+            {/* §3: المقادير المعدَّلة تظهر في النموذج والأرصدة وحدها
+                تخفى «••••» — المختبر يمثلها بbalancesHidden. */}
+            <BeforeAfter
+              heading="بعد الحفظ"
+              balancesHidden
+              items={[{ label: 'الكاش', now: '271.250', after: '166.250' }]}
+            />
+          </div>
         </section>
 
         {/* ---- StatusBadge (BRIEF 23.6): the five tones + tight space ---- */}
@@ -2370,6 +2490,51 @@ export function App() {
               ]}
               value={filterCar}
               onChange={setFilterCar}
+              allLabel={t('button.all')}
+            />
+          </div>
+          {/* MICRO-CARS-1.0 (القرار 90): القائمة العريضة 288 على كل المقاسات،
+              الاسم الكامل سطراً كاملاً مع الشرح تحته ولا يُقص، والخلية تعرض
+              الاسم القصير بينما يسمع القارئ الاسم الكامل. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('filter.carTypes')}</span>
+            <FilterChips
+              layout="cells"
+              label={t('filter.groupName')}
+              leading={[]}
+              cells={[
+                {
+                  // نمط الدليل الحي: قيمة الخلية نفسها تصير قيمة المختار
+                  // فتلتقيها مصفوفة الصف (المفتاح = الفهرس لا القيمة).
+                  value: CAR_TYPES.find((o) => o.value === filterCarType[0])?.value ?? 'car',
+                  label: t('filter.car'),
+                  selectedLabel: CAR_TYPES.find((o) => o.value === filterCarType[0])?.label,
+                  shortLabel: CAR_TYPES.find((o) => o.value === filterCarType[0])?.shortLabel,
+                  menu: { clearLabel: t('filter.clearCar'), options: CAR_TYPES, size: 'wide' },
+                },
+              ]}
+              value={filterCarType}
+              onChange={setFilterCarType}
+              allLabel={t('button.all')}
+            />
+          </div>
+          {/* §2.2: فلاتر السوق — العرض الثابت 216 والاسم والشرح سطرين. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('filter.marketCells')}</span>
+            <FilterChips
+              layout="cells"
+              label={t('filter.groupName')}
+              leading={[]}
+              cells={[
+                {
+                  value: BRANCH_OPTIONS.find((o) => o.value === filterBranch[0])?.value ?? 'branch',
+                  label: t('filter.branch'),
+                  selectedLabel: BRANCH_OPTIONS.find((o) => o.value === filterBranch[0])?.label,
+                  menu: { clearLabel: t('filter.clearBranch'), options: BRANCH_OPTIONS, size: 'standard' },
+                },
+              ]}
+              value={filterBranch}
+              onChange={setFilterBranch}
               allLabel={t('button.all')}
             />
           </div>
@@ -3096,6 +3261,20 @@ export function App() {
               <Toast key={toastUndoKey} label={t('toast.quoteAccepted')} trailing={<Button variant="text" size="sm" onClick={() => setToastUndoKey(k => k + 1)}>{t('button.undo')}</Button>} onDismiss={() => {}} />
             </div>
           </div>
+          {/* §6 (دفعة 0.21.0): البطاقة النازلة من الأعلى — الصورة والجملة
+              والسياق، بلا أزرار، خمس ثوانٍ. */}
+          <div className="lab-row lab-row--full" data-ds-check="toast-top">
+            <span className="lab-label">{t('toast.topCard')}</span>
+            <div className="lab-toast-stage lab-toast-stage--top">
+              <Toast
+                placement="top"
+                label="وافق عمر الزعبي بسعر 4 د"
+                caption="طحين أبيض 50 كغ · عمّان"
+                media={<EntityMark size="md" value={drivers[0] as string} />}
+                onDismiss={() => {}}
+              />
+            </div>
+          </div>
         </section>
 
         {/* ---- SaveState (BRIEF 9.4 + 656 + 23.17): the four save states ---- */}
@@ -3464,7 +3643,7 @@ export function App() {
           </div>
         </section>
 
-        {/* ---- NotificationsButton (BRIEF 9.1 + 23.24(2)): the bell ---- */}
+        {/* ---- NotificationsButton (BRIEF 9.1 + 23.24(2) + micro-r4/1 §2): the bell ---- */}
         <section className="lab-section" id="notifications-button">
           <h2 className="lab-title">{t('lab.h.notificationsButton')}<span className="lab-tech">{t('title.notificationsButton')}</span></h2>
           <div className="lab-row">
@@ -3474,6 +3653,14 @@ export function App() {
           <div className="lab-row">
             <span className="lab-label">{t('state.unread')}</span>
             <NotificationsButton value={notifUnread} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} />
+          </div>
+          {/* §2 (دفعة 0.21.0): جرس العدّ — الدائرة 18 برقم أبيض من 1 إلى 9
+              ثم «9+»، والجرس يرن مرة عند وصول إشعار، والفتح يمسح العد. */}
+          <div className="lab-row lab-bar-stage" data-ds-check="notifications-button-count">
+            <span className="lab-label">{t('notifications.countBell')}</span>
+            <NotificationsButton variant="count" value={bellCount} onPress={() => setBellCount(0)} />
+            <Button variant="secondary" size="sm" data-ds-exempt="" onClick={() => setBellCount((v) => Math.min(12, v + 1))}>{t('notifications.arrive')}</Button>
+            <NotificationsButton variant="count" value={12} onPress={() => {}} />
           </div>
         </section>
 
@@ -3605,8 +3792,11 @@ export function App() {
               <ConfirmSheet
                 key={`approve-${confirmSampleKey}`}
                 label="وافق على السعر الجديد"
-                caption="سيصبح سعر التوصيلة 5 د بدل 4 د."
-                value="وافق بـ 5 د"
+                /* البند 186 (conf97 ب1-3): الجملة عقدة — المبلغ
+                   عبر Money لا نصاً خاماً (ConfirmSheet يقبل
+                   نصاً وعقدة الآن، والنص يبقى مقبولًا). */
+                caption={<>سيصبح سعر التوصيلة <Money value={5} size="md" /> بدل <Money value={4} size="md" />.</>}
+                value={<>وافق بـ <Money value={5} size="md" /></>}
                 destructive={false}
                 onPress={() => {
                   setToastText('وافقت على السعر الجديد');
@@ -4105,6 +4295,35 @@ export function App() {
                 composition rides (ADDENDUM §3.4-2) — the label is NOT a
                 button and no size sheet; the arrows switch months. */}
             <PeriodSwitcher value={monthOnlyPeriod} onChange={setMonthOnlyPeriod} items={['month']} />
+          </div>
+          {/* القرار 89 (MICRO-FINANCE-WEEK-1.0 §2.1): placement="card" —
+              رأس بطاقة سطران (العنوان والسطر التحتاني) والسهمان في
+              النهاية وحدهما؛ الأسبوع الحالي («هذا الأسبوع» + التاريخ،
+              والتالي معطّل بmax) والأسبوع الأبعد (التاريخ عنواناً
+              و«قبل أسبوعين» تحته) — الكلمتان من التطبيق. */}
+          <div className="lab-row lab-row--full" data-ds-check="period-card-current">
+            <span className="lab-label">{t('lab.periodCardRow')}</span>
+            <PeriodSwitcher
+              placement="card"
+              cardTitle={t('period.thisWeek')}
+              cardSubtitle="22 إلى 28/11"
+              value={cardWeek}
+              onChange={setCardWeek}
+              /* العينة مثبتة على أسبوع نوفمبر 27/11 (تقويم المختبر
+                 المثبت نفسه) فالـmax نهايته — والتالي معطل فيه. */
+              max="28/11/2026"
+            />
+          </div>
+          <div className="lab-row lab-row--full" data-ds-check="period-card-far">
+            <span className="lab-label">{t('lab.periodCardFarRow')}</span>
+            <PeriodSwitcher
+              placement="card"
+              cardTitle="8 إلى 14/11"
+              cardSubtitle={t('lab.periodCardFarRowSub')}
+              value={cardFarWeek}
+              onChange={setCardFarWeek}
+              max="28/11/2026"
+            />
           </div>
         </section>
 
@@ -5068,7 +5287,7 @@ export function App() {
           </div>
         </section>
 
-        {/* ---- NotificationCenter (§1.23): the notifications sheet ---- */}
+        {/* ---- NotificationCenter (§1.23 + micro-r4/1): the notifications sheet + the page ---- */}
         <section className="lab-section" id="notification-center">
           <h2 className="lab-title">{t('lab.h.notificationCenter')}<span className="lab-tech">{t('title.notificationCenter')}</span></h2>
           <p className="lab-note">{t('lab.notificationCenterHint')}</p>
@@ -5094,6 +5313,37 @@ export function App() {
             <Button variant="secondary" size="sm" onPress={() => { setNotifState('loading'); setNotifOpen(true); }}>{t('state.loading')}</Button>
             <span className="lab-label">{t('state.empty')}</span>
             <Button variant="secondary" size="sm" onPress={() => { setNotifState('empty'); setNotifOpen(true); }}>{t('state.empty')}</Button>
+          </div>
+          {/* micro-r4/1-notifications §1–§7 (دفعة 0.21.0): الصفحة — بلا
+              Sheet. الحالات كلها حية: زر وافق يعمل فوراً (يقرأ الإشعار
+              ويظهر سطر النتيجة)، و«اجعل الكل مقروءاً» يطفئ النقاط معاً،
+              والفارغة برسم الجرس وسطر الدور، والتحميل خمسة صفوف هيكل. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('notify.pageDemo')}</span>
+            <div className="lab-notification-page-stage" data-ds-check="notification-center-page" key={notifPageRound}>
+              <NotificationCenter
+                variant="page"
+                state={notifPageState}
+                items={notifPageItems}
+                emptyHint={t('notify.emptyOwnerHint')}
+                onDismiss={() => {}}
+                /* العينة تعيد نفسها فور «اجعل الكل مقروءاً» (إعادة تركيب
+                   فورية): الفعل يعمل — النقاط تنطفئ معاً ثم تُعاد الصفحة
+                   في الإطار نفسه كي يبقى العرض كله قابلاً للفحص في
+                   الجولات المتتالية (انطفاء النقاط معاً مثبت في
+                   اختبارات المكوّن). */
+                onMarkAllRead={() => setNotifPageRound((r) => r + 1)}
+              />
+            </div>
+            {notifPageDecided ? <span className="lab-note">{t('notify.pageApproved')}</span> : null}
+          </div>
+          <div className="lab-row">
+            <span className="lab-label">{t('state.loading')}</span>
+            <Button variant="secondary" size="sm" onPress={() => setNotifPageState('loading')}>{t('state.loading')}</Button>
+            <span className="lab-label">{t('state.empty')}</span>
+            <Button variant="secondary" size="sm" onPress={() => setNotifPageState('empty')}>{t('state.empty')}</Button>
+            <span className="lab-label">{t('notify.pageReset')}</span>
+            <Button variant="secondary" size="sm" onPress={() => { setNotifPageState('idle'); setNotifPageDecided(null); setNotifPageRound((r) => r + 1); }}>{t('notify.pageReset')}</Button>
           </div>
         </section>
 
@@ -5432,6 +5682,19 @@ export function App() {
               <Metric label={t('nav.finance')} loading />
             </Surface>
           </div>
+          {/* البند 191: قيمة عقدة — «المجموع لديه» في مبالغ السائقين:
+              Money عقدة تحمل لونها ومعناها وإخفاءها بنفسها. */}
+          <div className="lab-row lab-row--full" data-ds-check="metric-money-node">
+            <span className="lab-label">{t('lab.metricMoneyNode')}</span>
+            <Surface>
+              <Metric
+                label={t('lab.metricMoneyNodeLabel')}
+                value={<Money value="980.000" direction="in" size="lg" />}
+                debt={t('metric.sourceFrom', { counted: t('movement.counted') })}
+                onDismiss={() => setSourceOpen(true)}
+              />
+            </Surface>
+          </div>
         </section>
         <section className="lab-section" id="metric-small">
           <h2 className="lab-title">{t('lab.h.metricSmall')}<span className="lab-tech">{t('title.metricSmall')}</span></h2>
@@ -5616,6 +5879,258 @@ export function App() {
                 label={getMoneyTexts().againstYou}
                 leading={<ArrowUpRightIcon size={20} />}
                 value={<Money value="1472" size="lg" />}
+                trailing={t('lab.tileAtSuppliers')}
+                onPress={() => setToastText(getMoneyTexts().againstYou)}
+              />
+            </div>
+          </div>
+          {/* القرار 88 (بطاقات «فلوسك» و«رصيدك» — MICRO-MONEY-TILES-1.0،
+              اعتمده المالك 24/12 ضمن 0.20.0): حديقة البطاقات بحالات
+              القسم 5 كلها. المبلغ عقدة Money بمقاس inherit (الشريط يملك
+              الثلاثي §2) وفلس صغير §1، والدائرة من direction §6، وسطر
+              الكلمة محجوز دائماً §1. */}
+          <div className="lab-row lab-row--full" data-ds-check="money-tiles">
+            <span className="lab-label">{t('lab.moneyTilesGrid')}</span>
+            <div className="mds-tile-grid">
+              <Tile
+                align="center"
+                amountBand="a"
+                label={t('fund.cashDrawer')}
+                leading={<FundCashIcon />}
+                value={<Money size="inherit" fils="small" value="271.250" />}
+                trailing={t('lab.moneyTilesUnsaved')}
+                onPress={() => setToastText(t('fund.cashDrawer'))}
+              />
+              <Tile
+                align="center"
+                amountBand="a"
+                label={t('fund.bankAccount')}
+                leading={<FundBankIcon />}
+                value={<Money size="inherit" fils="small" value="327.250" />}
+                onPress={() => setToastText(t('fund.bankAccount'))}
+              />
+              <Tile
+                align="center"
+                amountBand="a"
+                direction="in"
+                label={getMoneyTexts().forYou}
+                value={<Money size="inherit" fils="small" value="82.500" direction="in" srDebt="forYou" />}
+                trailing={t('lab.tileAtCustomers')}
+                onPress={() => setToastText(getMoneyTexts().forYou)}
+              />
+              <Tile
+                align="center"
+                amountBand="a"
+                direction="out"
+                label={getMoneyTexts().againstYou}
+                value={<Money size="inherit" fils="small" value="1,472.000" direction="out" srDebt="againstYou" />}
+                trailing={t('lab.tileAtSuppliers')}
+                onPress={() => setToastText(getMoneyTexts().againstYou)}
+              />
+            </div>
+          </div>
+          {/* M02 «رصيدك» في «مشروعي الآن»: بلاطتان — «معك الآن» تفتح
+              «المالية» و«لك» بشارة «متأخر واحد» مكان الكلمة (§3). */}
+          <div className="lab-row lab-row--full" data-ds-check="money-tiles-balance">
+            <span className="lab-label">{t('lab.moneyTilesBalance')}</span>
+            <div className="mds-tile-grid">
+              <Tile
+                align="center"
+                amountBand="a"
+                label={t('balance.withYouNow')}
+                leading={<FundWalletIcon />}
+                value={<Money size="inherit" fils="small" value="595.500" />}
+                trailing={t('balance.inFundsCounted', { counted: 3 })}
+                onPress={() => setToastText(t('balance.withYouNow'))}
+              />
+              <Tile
+                align="center"
+                amountBand="a"
+                direction="in"
+                label={getMoneyTexts().forYou}
+                value={<Money size="inherit" fils="small" value="82.500" direction="in" srDebt="forYou" />}
+                status={<StatusBadge tone="waiting" label={t('debt.oneOverdue')} />}
+                onPress={() => setToastText(getMoneyTexts().forYou)}
+              />
+            </div>
+          </div>
+          {/* القرار 89 (micro-r3-2/5-funds §2/F02): صندوق واحد — مكان
+              الثاني إطار متقطع: البطاقة الشبح «أضف الحساب» بلا خلفية،
+              حد 2 متقطع، والأيقونة والكلمة في الوسط، والبطاقة كلها
+              الزر (لا زر منفصل للإضافة). */}
+          <div className="lab-row lab-row--full" data-ds-check="money-tiles-empty">
+            <span className="lab-label">{t('lab.moneyTilesEmpty')}</span>
+            <div className="mds-tile-grid">
+              <Tile
+                align="center"
+                corner="none"
+                amountBand="a"
+                label={t('fund.cashDrawer')}
+                leading={<FundCashIcon />}
+                value={<Money size="inherit" fils="small" value="271.250" />}
+                onPress={() => setToastText(t('fund.cashDrawer'))}
+              />
+              <Tile
+                align="center"
+                corner="none"
+                empty
+                label={t('lab.fundsGhostWord')}
+                leading={<PlusIcon />}
+                trailing={t('lab.fundsGhostSub')}
+                onPress={() => setToastText(t('lab.fundsGhostWord'))}
+              />
+            </div>
+          </div>
+          {/* M03 تحت الصفر: الرقم أحمر بـ«−» والشارة مكان الكلمة (§5). */}
+          <div className="lab-row lab-row--full" data-ds-check="money-tiles-belowzero">
+            <span className="lab-label">{t('lab.moneyTilesBelowZero')}</span>
+            <div className="mds-tile-grid">
+              <Tile
+                align="center"
+                amountBand="a"
+                label={t('fund.bankAccount')}
+                leading={<FundBankIcon />}
+                value={<Money size="inherit" fils="small" value="-3.000" />}
+                status={<StatusBadge tone="problem" label={t('money.badgeBelowZero')} />}
+                onPress={() => setToastText(t('fund.bankAccount'))}
+              />
+              <Tile
+                align="center"
+                amountBand="a"
+                direction="out"
+                label={getMoneyTexts().againstYou}
+                value={<Money size="inherit" fils="small" value="1,472.000" direction="out" srDebt="againstYou" />}
+                trailing={t('lab.tileAtSuppliers')}
+                onPress={() => setToastText(getMoneyTexts().againstYou)}
+              />
+            </div>
+          </div>
+          {/* M04 المبالغ مخفية: «••••»، والدائرتان رماديتان بشكلهما،
+              وشارة «تحت الصفر» لا تُمرر أصلاً (§5 — مضيف الشارة يخطئ إن
+              مررها مع الإخفاء كما تفعل الشاشات بـ!hidden). */}
+          <div className="lab-row lab-row--full" data-ds-check="money-tiles-hidden">
+            <span className="lab-label">{t('lab.moneyTilesHidden')}</span>
+            <AmountVisibilityProvider hidden>
+              <div className="mds-tile-grid">
+                <Tile
+                  align="center"
+                  amountBand="a"
+                  direction="in"
+                  label={getMoneyTexts().forYou}
+                  value={<Money size="inherit" fils="small" value="82.500" direction="in" srDebt="forYou" />}
+                  trailing={t('lab.tileAtCustomers')}
+                  onPress={() => setToastText(getMoneyTexts().forYou)}
+                />
+                <Tile
+                  align="center"
+                  amountBand="a"
+                  direction="out"
+                  label={getMoneyTexts().againstYou}
+                  value={<Money size="inherit" fils="small" value="1,472.000" direction="out" srDebt="againstYou" />}
+                  trailing={t('lab.tileAtSuppliers')}
+                  onPress={() => setToastText(getMoneyTexts().againstYou)}
+                />
+              </div>
+            </AmountVisibilityProvider>
+          </div>
+          {/* M05 رصيد غير معروف: «غير معروف» 18 مكان المبلغ و«اكتب رصيدك»
+              تحته — لا صفر (§5). */}
+          <div className="lab-row lab-row--full" data-ds-check="money-tiles-unknown">
+            <span className="lab-label">{t('lab.moneyTilesUnknown')}</span>
+            <div className="mds-tile-grid">
+              <Tile
+                align="center"
+                amountBand="a"
+                label={t('fund.cashDrawer')}
+                leading={<FundCashIcon />}
+                value={<Money size="inherit" value={null} unknown />}
+                trailing={t('lab.moneyTilesWriteBalance')}
+                onPress={() => setToastText(t('fund.cashDrawer'))}
+              />
+              <Tile
+                align="center"
+                amountBand="a"
+                label={t('fund.bankAccount')}
+                leading={<FundBankIcon />}
+                value={<Money size="inherit" fils="small" value="327.250" />}
+                onPress={() => setToastText(t('fund.bankAccount'))}
+              />
+            </div>
+          </div>
+          {/* صفر معروف عادي، و«لا أحد عليه لك»: «0.000 د» بلا لون (§2.2/§5). */}
+          <div className="lab-row lab-row--full" data-ds-check="money-tiles-zero">
+            <span className="lab-label">{t('lab.moneyTilesZero')}</span>
+            <div className="mds-tile-grid">
+              <Tile
+                align="center"
+                amountBand="a"
+                label={t('fund.cashDrawer')}
+                leading={<FundCashIcon />}
+                value={<Money size="inherit" fils="small" value="0.000" />}
+                onPress={() => setToastText(t('fund.cashDrawer'))}
+              />
+              <Tile
+                align="center"
+                amountBand="a"
+                direction="in"
+                label={getMoneyTexts().forYou}
+                value={<Money size="inherit" fils="small" value="0.000" direction="in" srDebt="forYou" />}
+                trailing={t('lab.moneyTilesNoOne')}
+                onPress={() => setToastText(getMoneyTexts().forYou)}
+              />
+            </div>
+          </div>
+          {/* تحميل: هيكل للمبلغ وحده — الاسم والأيقونة ظاهران (§5). */}
+          <div className="lab-row lab-row--full" data-ds-check="money-tiles-loading">
+            <span className="lab-label">{t('lab.moneyTilesLoading')}</span>
+            <div className="mds-tile-grid">
+              <Tile
+                align="center"
+                amountBand="a"
+                label={t('fund.cashDrawer')}
+                leading={<FundCashIcon />}
+                value={<Money size="inherit" value={null} state="loading" />}
+                onPress={() => setToastText(t('fund.cashDrawer'))}
+              />
+            </div>
+          </div>
+          {/* M07 أرقام كبيرة: الشريط c — الأربعة بحجم واحد يحدده أطولها
+              («112,472.000 د» > 99,999)، والقبول «1,472.000 د» و«112,472.000
+              د» داخل البطاقة على 360 و320 (§2/§7). */}
+          <div className="lab-row lab-row--full" data-ds-check="money-tiles-big">
+            <span className="lab-label">{t('lab.moneyTilesBig')}</span>
+            <div className="mds-tile-grid">
+              <Tile
+                align="center"
+                amountBand="c"
+                label={t('fund.cashDrawer')}
+                leading={<FundCashIcon />}
+                value={<Money size="inherit" fils="small" value="12,472.000" />}
+                onPress={() => setToastText(t('fund.cashDrawer'))}
+              />
+              <Tile
+                align="center"
+                amountBand="c"
+                label={t('fund.bankAccount')}
+                leading={<FundBankIcon />}
+                value={<Money size="inherit" fils="small" value="98,327.250" />}
+                onPress={() => setToastText(t('fund.bankAccount'))}
+              />
+              <Tile
+                align="center"
+                amountBand="c"
+                direction="in"
+                label={getMoneyTexts().forYou}
+                value={<Money size="inherit" fils="small" value="11,472.000" direction="in" srDebt="forYou" />}
+                trailing={t('lab.tileAtCustomers')}
+                onPress={() => setToastText(getMoneyTexts().forYou)}
+              />
+              <Tile
+                align="center"
+                amountBand="c"
+                direction="out"
+                label={getMoneyTexts().againstYou}
+                value={<Money size="inherit" fils="small" value="112,472.000" direction="out" srDebt="againstYou" />}
                 trailing={t('lab.tileAtSuppliers')}
                 onPress={() => setToastText(getMoneyTexts().againstYou)}
               />

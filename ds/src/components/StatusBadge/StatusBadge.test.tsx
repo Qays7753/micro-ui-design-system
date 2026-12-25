@@ -113,3 +113,67 @@ describe('StatusBadge icon (MANAGE §3.7 — PLAN-MANAGE MA3.7)', () => {
     expect(rootBlock).toContain('overflow: hidden');
   });
 });
+
+describe('R2-D1 (العين الجديدة): الشارة تعرض نصها الحقيقي — الأبناء النصية تعمل كـlabel، وكلمة النغمة ملاذ أخير', () => {
+  it('plain-string children read EXACTLY like `label` — never silently dropped for the tone word', () => {
+    // Seven market hosts wrote <StatusBadge tone="neutral">{text}</StatusBadge>
+    // and M-09 measured «محايد» three times: explicit JSX children won over
+    // the children arriving through {...rest} and the render never looked
+    // at them. The real text now rides.
+    const { container } = render(<StatusBadge tone="neutral">صنع في الأردن</StatusBadge>);
+    const label = container.querySelector('.mds-status-badge-label');
+    expect(label?.textContent).toBe('صنع في الأردن');
+  });
+
+  it('`label` still wins over children; the tone word rides only when BOTH are absent', () => {
+    const both = render(
+      <StatusBadge tone="done" label="موثّق">
+        تجاهلني
+      </StatusBadge>,
+    );
+    expect(both.container.querySelector('.mds-status-badge-label')?.textContent).toBe('موثّق');
+    const none = render(<StatusBadge tone="done" />);
+    expect(none.container.querySelector('.mds-status-badge-label')?.textContent).toBe('تمّ');
+  });
+
+  it('non-string children (icons, elements) never leak into the badge word', () => {
+    const { container } = render(
+      <StatusBadge tone="info">
+        <span data-testid="junk">غير نصي</span>
+      </StatusBadge>,
+    );
+    expect(container.querySelector('.mds-status-badge-label')?.textContent).toBe('معلومة');
+    expect(container.querySelector('[data-testid="junk"]')).toBeNull();
+  });
+
+  it('whitespace-only children fall back to the tone word', () => {
+    const { container } = render(<StatusBadge tone="problem">{'   '}</StatusBadge>);
+    expect(container.querySelector('.mds-status-badge-label')?.textContent).toBe('مشكلة');
+  });
+});
+
+describe('R2-D1 تكملة: الأبناء المركبة — أيقونة + نص (موضع «متاح الآن»)', () => {
+  it('mixed children (one element + text) read the text as the word and the element rides as the icon', () => {
+    const { container } = render(
+      <StatusBadge tone="done">
+        <span data-testid="mark" />
+        متاح الآن
+      </StatusBadge>,
+    );
+    expect(container.querySelector('.mds-status-badge-label')?.textContent).toBe('متاح الآن');
+    expect(container.querySelector('[data-testid="mark"]')).not.toBeNull();
+    expect(container.querySelector('.mds-status-badge-label')?.textContent).not.toBe('تمّ');
+  });
+
+  it('an explicit `icon` prop still wins over the children element', () => {
+    const { container } = render(
+      <StatusBadge tone="done" icon={<span data-testid="explicit" />}>
+        <span data-testid="from-children" />
+        متاح الآن
+      </StatusBadge>,
+    );
+    expect(container.querySelector('[data-testid="explicit"]')).not.toBeNull();
+    expect(container.querySelector('[data-testid="from-children"]')).toBeNull();
+    expect(container.querySelector('.mds-status-badge-label')?.textContent).toBe('متاح الآن');
+  });
+});

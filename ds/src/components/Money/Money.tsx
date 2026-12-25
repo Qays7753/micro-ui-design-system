@@ -38,6 +38,8 @@ export function Money({
   muted = false,
   unknown = false,
   size = 'md',
+  unit = 'shown',
+  fils = 'default',
   state = 'idle',
   disabled = false,
   className,
@@ -82,8 +84,11 @@ export function Money({
   // §8 fix 1: a number above 7 خانات (the displayed integer with its
   // separators + the fils) shrinks ONE step so it never leaves its tile —
   // lg 28 → 22, hero 40 → 28 (the hidden bullets and «—» never shrink).
+  // القرار 88 §6: size="inherit" NEVER auto-shrinks — the money tile's
+  // BAND owns the fit (the row's one size by the longest amount, §2 of
+  // the tiles spec), so an in-tile step-down would fight the band.
   const longNumber =
-    !result.missing && !result.hidden && (result.int + result.frac).length > 7;
+    size !== 'inherit' && !result.missing && !result.hidden && (result.int + result.frac).length > 7;
 
   // ح17 (A10): the swap trigger is a real value change after the first
   // paint WITH the amounts visible — the hidden crossfade (23.22) and the
@@ -107,6 +112,10 @@ export function Money({
     effectiveDirection === 'loss' && !zero ? 'mds-money--loss' : '',
     result.sign === '−' ? 'mds-money--below' : '',
     hidden ? 'mds-money--hidden' : '',
+    /* القرار 88 (بطاقات المال §6): the small fils ride their own class —
+     * CSS owns the 68%/500/0.9 and the one-color rest (§5's ordinary
+     * text-secondary steps aside; «جزء من المبلغ»). */
+    fils === 'small' ? 'mds-money--fils-small' : '',
     /* §8-1: the step-down rides EVERY size now — md 16→14 (label-strong)
        joins lg 28→22 and hero 40→28: «1,472.000 د» never leaves its tile
        nor drops below the name (the §8-2 200% row measurement). */
@@ -147,7 +156,7 @@ export function Money({
   // markup with the previous value (formatMoney owns the shape).
   const renderVisual = (v: MoneyInput): ReactNode => {
     const r = v === value ? result : formatMoney(v, { direction: dirForFormat, debt, hidden, texts: getMoneyTexts() });
-    return renderMoneyVisual(r, { hidden, unknown });
+    return renderMoneyVisual(r, { hidden, unknown, unitShown: unit !== 'none' });
   };
 
   return (
@@ -180,8 +189,11 @@ export function Money({
  * The visual shape both ح17 layers share: debt word, then the unknown
  * sentence / the missing glyph / the isolated digits and the unit —
  * exactly the pre-swap markup (the priority order of §3.1 ن-خ15 kept).
+ * البند 191: unitShown=false drops the «د» span in every state (the
+ * day-header form — the reader keeps the full words).
  */
-function renderMoneyVisual(r: MoneyResult, o: { hidden: boolean; unknown?: boolean }): ReactNode {
+function renderMoneyVisual(r: MoneyResult, o: { hidden: boolean; unknown?: boolean; unitShown?: boolean }): ReactNode {
+  const unitShown = o.unitShown !== false;
   return (
     <>
       {r.debtWord ? <span className="mds-money-debt">{r.debtWord}</span> : null}
@@ -206,7 +218,7 @@ function renderMoneyVisual(r: MoneyResult, o: { hidden: boolean; unknown?: boole
               </>
             )}
           </bdi>
-          <span className="mds-money-unit">{r.unit}</span>
+          {unitShown ? <span className="mds-money-unit">{r.unit}</span> : null}
         </>
       )}
     </>
