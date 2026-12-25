@@ -6634,6 +6634,10 @@ export declare const ar: {
         readonly kind: "title";
         readonly text: "مقارنة أسبوعين";
     };
+    'lab.h.chartBalance': {
+        readonly kind: "title";
+        readonly text: "ميزان الدخل والخرج";
+    };
     'lab.h.chartsCompose': {
         readonly kind: "title";
         readonly text: "تركيب الرسوم";
