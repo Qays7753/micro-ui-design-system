@@ -1,0 +1,75 @@
+/**
+ * chart-kit.css — البطاقة والرقم المشتركان في الرسوم الأربعة.
+ */
+.mds-chart-kit-card {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--mds-layout-chart-card-padding-block, 18px) var(--mds-space-16, 16px);
+  border-radius: var(--mds-radius-money-tile, 20px);
+  background-color: var(--mds-color-surface, #FFFFFF);
+  color: var(--mds-color-text-primary, #101719);
+  container-type: inline-size;
+  font-family: var(--mds-font-text, 'IBM Plex Sans Arabic', sans-serif);
+  font-size: var(--mds-type-body-size, 1rem);
+  line-height: var(--mds-type-body-strong-line, 1.5rem);
+}
+
+.mds-chart-kit-title {
+  margin: 0;
+  font-size: var(--mds-type-body-size, 1rem);
+  font-weight: 600;
+  line-height: var(--mds-type-body-strong-line, 1.5rem);
+}
+
+.mds-chart-kit-number {
+  font-family: var(--mds-font-display, 'Rubik', 'IBM Plex Sans Arabic', sans-serif);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.mds-chart-kit-unit {
+  font-family: var(--mds-font-text, 'IBM Plex Sans Arabic', sans-serif);
+  font-size: .5em;
+  font-weight: 500;
+  line-height: 1;
+  opacity: .7;
+}
+
+.mds-chart-kit-fils {
+  font-size: .68em;
+  font-weight: 500;
+  opacity: .9;
+}
+
+.mds-chart-kit-reader {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.mds-chart-kit-card button {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-chart-kit-card button:focus-visible {
+  outline: var(--mds-border-focus-ring-width, 2px) solid var(--mds-role-focus-ring, #0B6A75);
+  outline-offset: calc(-1 * var(--mds-border-focus-ring-offset, 2px));
+}
+
+/* قبل أن يصل المستخدم إلى الرسم: حركة الدخول واقفة عند بدايتها. */
+.mds-chart-kit-waiting * {
+  animation-play-state: paused;
+}
