@@ -7,7 +7,7 @@
  * two shapes and a pressed state. No option is preselected — the likelier
  * one simply comes first, with NO special color.
  */
-import type { HTMLAttributes, Ref } from 'react';
+import type { HTMLAttributes, ReactNode, Ref } from 'react';
 
 /** One reply option: a plain string, or a long-form option with its
  *  descriptive line. */
@@ -15,8 +15,11 @@ export interface AskRepliesOption {
   /** The option's own words (type.body-strong). */
   label: string;
   /** The descriptive line under the label (type.caption,
-   *  text-secondary) — the LONG shape's rows. */
-  caption?: string;
+   *  text-secondary) — the LONG shape's rows. A node is accepted so an
+   *  amount rides the Money component itself (unit rule 15 — DIAGNOSIS
+   * 186: no raw amount text outside Money); the string form stays the
+   *  common case. */
+  caption?: ReactNode;
 }
 
 export interface AskRepliesProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'options'> {

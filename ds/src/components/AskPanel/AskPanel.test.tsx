@@ -297,8 +297,11 @@ describe('AskPanel 117 (K2.1/K2.2 — the header symbol and its motions)', () =>
     expect(css).toContain('var(--mds-motion-brand-assemble-delay-right)');
     // the distance: the token's SCREEN offset converted to the icon's
     // user units by the tsx (--mds-ask-landing-unit) — px inside an SVG
-    // element weighs the viewBox scale, not screen px.
-    expect(css).toContain('calc(var(--mds-ask-landing-dx) * var(--mds-ask-landing-unit) * 1px)');
+    // element weighs the viewBox scale, not screen px. Item 198: the
+    // unit rides INSIDE the token («Npx»), so the keyframe carries no
+    // raw 1px carrier (ds-raw-values green without any exception).
+    expect(css).toContain('calc(var(--mds-ask-landing-dx) * var(--mds-ask-landing-unit))');
+    expect(css).not.toContain('* 1px');
     expect(css).toContain('var(--mds-motion-brand-assemble-opacity-end)');
     // the question appears after the assemble's total
     expect(css).toMatch(/mds-ask-landing-question[\s\S]*?var\(--mds-motion-brand-assemble-total\)/);

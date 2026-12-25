@@ -59,12 +59,13 @@ with sync_playwright() as pw:
     time.sleep(0.9)
 
     field = page.locator('.mds-ask-panel textarea').first
-    field.fill('سجّل مصروف')
+    # بند 4: الفعل المحكي أمر بذاته — «دفعت كهرباء» بلا «سجّل»
+    field.fill('دفعت كهرباء')
     time.sleep(0.3)
     page.locator('.mds-ask-panel [aria-label="أرسل"]').first.tap()
     time.sleep(2.2)  # تفكير الرحلة 1200 + هامش
 
-    check('سؤال المبلغ «كم دفعت؟» ظهر', page.locator('text=كم دفعت؟').count() >= 1)
+    check('بند4: «دفعت كهرباء» فُهمت — سؤال المبلغ ظهر', page.locator('text=كم دفعت؟').count() >= 1)
 
     # ══ البند 2: اللوحة فتحت مع السؤال نفسه — بلا أي لمس للحقل ══
     keypad = page.locator('.mds-ask-panel-keypad')
@@ -144,6 +145,14 @@ with sync_playwright() as pw:
     page.locator('.mds-ask-panel [aria-label="أرسل"]').first.tap()
     time.sleep(2.2)
     check('الرحلة تُكمل: «من أين دفعتها؟» بعد المبلغ', page.locator('text=من أين دفعتها؟').count() >= 1)
+
+    # ══ البند 4 تكملة: البند من كلام المستخدم — «كهرباء» في البطاقة ══
+    page.locator('.mds-ask-replies button:has-text("درج الكاش")').first.tap()
+    time.sleep(2.0)
+    card_text = page.evaluate(
+        "() => document.querySelector('[data-ds-check=\"ask-draft-card\"]')?.textContent || ''")
+    check('بند4: البطاقة تحمل بند المستخدم «كهرباء» (لا «مصروف»)',
+          'كهرباء' in card_text, card_text[:80])
 
     browser.close()
 

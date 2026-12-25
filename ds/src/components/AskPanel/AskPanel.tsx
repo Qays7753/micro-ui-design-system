@@ -546,10 +546,13 @@ export function AskPanel({
                 aria-hidden="true"
                 style={
                   {
-                    '--mds-ask-landing-unit': String(
+                    /* البند 198: الوحدة داخل الرمز نفسه — القيمة «Npx» لا
+                     * عددًا مجردًا، فيسقط حامل ‏1px من ملف CSS (قيمة الرمز
+                     * نفسها لم تتغير قيد أنملة). */
+                    '--mds-ask-landing-unit': `${
                       (getToken('motion.brand.assemble.offset') * ASK_SYMBOL_VIEWBOX)
-                      / getToken('size.ask-landing-symbol'),
-                    ),
+                      / getToken('size.ask-landing-symbol')
+                    }px`,
                   } as React.CSSProperties
                 }
               >

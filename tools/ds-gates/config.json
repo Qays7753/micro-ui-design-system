@@ -868,11 +868,6 @@
         "value": "0px",
         "reason": "var() fallback only: --mds-ask-writing-size is a runtime-computed custom property (the growing composer's measured size); before the first measure the fallback is the neutral zero. Zero is not on the token scale.",
         "refs": "79د (R2 §6): كبسولة الكتابة تكبر مع الأسطر"
-      },
-      {
-        "value": "1px",
-        "reason": "The ask-landing assemble keyframe's translate multiplies two bare-number tokens (dx, unit) into a length — calc needs a length operand, so this 1px is the unit carrier alone, not a design value; the design numbers live in the two tokens themselves. (Carrying the unit inside --mds-ask-landing-unit instead is the ask owner's own token-design call, not a gate matter.) Entered by Agent 4 to reopen pushes for everyone — the gate was red on main.",
-        "refs": "keyframes mds-ask-landing-assemble (AskPanel.css:261-262)؛ مالك الملف الوكيل الخامس"
       }
     ],
     "ds/src/components/ContextBar/ContextBar.css": [

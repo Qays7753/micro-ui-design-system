@@ -216,8 +216,10 @@
    transform-origin fights, no reproduced rotations): the assembled
    orientation never changes, only each unit's position flies. The
    distance is the token's SCREEN offset converted to the icon's user
-   units by the tsx (--mds-ask-landing-unit: px lengths inside an SVG
-   element weigh the viewBox scale, not screen px). */
+   units by the tsx (--mds-ask-landing-unit carries its OWN px unit —
+   item 198: the value is «Npx», not a bare number, so the keyframe
+   needs no 1px carrier; px lengths inside an SVG element weigh the
+   viewBox scale, not screen px). */
 .mds-ask-panel-welcome-mark {
   display: inline-flex;
   color: var(--mds-color-text-primary);
@@ -258,8 +260,8 @@
 @keyframes mds-ask-landing-assemble {
   from {
     translate:
-      calc(var(--mds-ask-landing-dx) * var(--mds-ask-landing-unit) * 1px)
-      calc(var(--mds-ask-landing-dy) * var(--mds-ask-landing-unit) * 1px);
+      calc(var(--mds-ask-landing-dx) * var(--mds-ask-landing-unit))
+      calc(var(--mds-ask-landing-dy) * var(--mds-ask-landing-unit));
     opacity: var(--mds-motion-brand-assemble-opacity-end);
   }
   to {
@@ -701,6 +703,27 @@
 .mds-ask-panel-actions .mds-voice-row > .mds-icon-button,
 .mds-ask-panel-keyboard.mds-icon-button {
   color: var(--mds-color-text-primary);
+}
+
+/* 23.2 (ds-states بالشريحة): التعطيل لا تبتلعه الدوائر الشفافة — قاعدة
+   اللون أعلاه (خصوصية متساوية متأخرة في المصدر) كانت تلغي لون
+   disabled-fg من IconButton فلا يتغير شيء عند التعطيل (المخالفة
+   القائمة «رجوع إلى الكتابة» و«ابدأ التسجيل» في مختبر main). هنا
+   يعود لون التعطيل فوقها، والإرسال/الإيقاف كذلك: دائرة disabled-bg
+   ومحرف disabled-fg (المحرف كان مثبتًا على on-anchor فوق التوريث). */
+.mds-ask-panel-actions .mds-voice-row > .mds-icon-button:disabled,
+.mds-ask-panel-keyboard.mds-icon-button:disabled {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-ask-panel-send.mds-icon-button:disabled::after,
+.mds-ask-panel-stop.mds-icon-button:disabled::after {
+  background-color: var(--mds-color-disabled-bg);
+}
+
+.mds-ask-panel-send.mds-icon-button:disabled svg,
+.mds-ask-panel-stop.mds-icon-button:disabled svg {
+  color: var(--mds-color-disabled-fg);
 }
 
 /* K2.1 presentation="screen" (A6): the ask SHEET becomes the full-screen

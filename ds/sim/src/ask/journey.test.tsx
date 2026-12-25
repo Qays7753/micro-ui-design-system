@@ -115,6 +115,59 @@ async function walkToCard() {
 const savedCount = () => lastState?.movements.filter((m) => m.saved).length ?? -1;
 
 describe('رحلة اسأل — الأفعال (§4/§5/§6)', () => {
+  test('بند ما قبل النشر 4: «دفعت كهرباء» و«اشتريت قماش» تُفهمان — الفعل أمر بذاته، والبند من كلامه', async () => {
+    renderAskScreen();
+    // «دفعت كهرباء»: بلا «سجّل» أمامه — رحلة مصروف وسؤال المبلغ أول ناقص
+    typeAndSend('دفعت كهرباء');
+    await settle();
+    expect(screen.getByText('كم دفعت؟')).toBeTruthy();
+    keypadAmount(['سبعة']);
+    await settle();
+    fireEvent.click(screen.getByRole('button', { name: 'درج الكاش' }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1800);
+    });
+    let card = document.querySelector('[data-ds-check="ask-draft-card"]') as HTMLElement;
+    // البند من كلام المستخدم: «كهرباء» لا «مصروف»
+    expect(card.textContent).toContain('كهرباء');
+    // أغلق البطاقة أولًا (إلغاء) ثم الرحلة الثانية بكلامها
+    fireEvent.click(screen.getByRole('button', { name: 'إلغاء' }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1200);
+    });
+    // «اشتريت قماش» كذلك — والبند «قماش»
+    typeAndSend('اشتريت قماش');
+    await settle();
+    // سؤالا المبلغ كلاهما في المحادثة (الأولى بإيصالها الملغى)
+    expect(screen.getAllByText('كم دفعت؟').length).toBe(2);
+    keypadAmount(['اثنان']);
+    await settle();
+    fireEvent.click(screen.getByRole('button', { name: 'الحساب' }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1800);
+    });
+    const cards = document.querySelectorAll('[data-ds-check="ask-draft-card"]');
+    card = cards[cards.length - 1] as HTMLElement;
+    expect(card.textContent).toContain('قماش');
+  });
+
+  test('بند 4 حرز السؤال: «كم دفعت؟» سؤالنا نفسه يذهب للمحرك لا للرحلة', async () => {
+    renderAskScreen();
+    typeAndSend('كم دفعت؟');
+    await settle();
+    // سؤال المحرك — لا رحلة: لا وضع مبلغ ولا سؤالها، والنص الإرشادي عادي
+    expect(screen.queryByLabelText('اكتب المبلغ')).toBeNull();
+    const field = screen.getByLabelText('اكتب سؤالك لمايكرو') as HTMLTextAreaElement;
+    expect(field.placeholder).not.toBe('أو اكتب جوابك…');
+    // «شو اشتريت اليوم؟» كذلك سؤال
+    typeAndSend('شو اشتريت اليوم؟');
+    await settle();
+    expect(screen.queryByLabelText('اكتب المبلغ')).toBeNull();
+    expect((screen.getByLabelText('اكتب سؤالك لمايكرو') as HTMLTextAreaElement).placeholder).not.toBe(
+      'أو اكتب جوابك…',
+    );
+  });
+
   test('رحلة العرض: مصروف بلا مبلغ ولا صندوق → السؤالان → البطاقة → التأكيد بعملية واحدة', async () => {
     renderAskScreen();
     const before = savedCount();

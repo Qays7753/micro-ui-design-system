@@ -18747,9 +18747,10 @@ function wp({
                     className: "mds-ask-panel-welcome-mark",
                     "aria-hidden": "true",
                     style: {
-                      "--mds-ask-landing-unit": String(
-                        Le("motion.brand.assemble.offset") * q0 / Le("size.ask-landing-symbol")
-                      )
+                      /* البند 198: الوحدة داخل الرمز نفسه — القيمة «Npx» لا
+                       * عددًا مجردًا، فيسقط حامل ‏1px من ملف CSS (قيمة الرمز
+                       * نفسها لم تتغير قيد أنملة). */
+                      "--mds-ask-landing-unit": `${Le("motion.brand.assemble.offset") * q0 / Le("size.ask-landing-symbol")}px`
                     },
                     children: /* @__PURE__ */ t($t, { size: Le("size.ask-landing-symbol") })
                   }
@@ -19504,7 +19505,7 @@ function Ep({
   ref: s,
   ...o
 }) {
-  const d = e1(e), [u, m] = T(null), p = d.every((g) => (g.caption ?? "") === "" && g.label.length <= K0), h = (g, k) => {
+  const d = e1(e), [u, m] = T(null), p = d.every((g) => !g.caption && g.label.length <= K0), h = (g, k) => {
     u === null && (m(g), n(k));
   }, f = [
     "mds-ask-replies",
