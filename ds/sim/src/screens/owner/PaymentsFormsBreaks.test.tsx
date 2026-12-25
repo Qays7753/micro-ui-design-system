@@ -13,6 +13,9 @@
  */
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+/* البند 212ج: قراءة الملفات بimport عقدة بدل require() (no-require-imports). */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { SimProvider, useSim, useSimDispatch } from '../../state/store';
 import { PaymentSchedulesScreen } from './PaymentSchedulesScreen';
 import { SIM_TODAY } from '../../data';
@@ -74,10 +77,7 @@ describe('ج1-2 — «دفعت» يفتح النموذج القائم معبّأ
     const s = (globalThis as { __psSource?: string }).__psSource;
     void s;
     // نفحص مباشرة: الكود المصدري للشاشة بلا PayPrefillSheet
-    const src = require('fs').readFileSync(
-      require('path').join(__dirname, 'PaymentSchedulesScreen.tsx'),
-      'utf-8',
-    );
+    const src = readFileSync(join(__dirname, 'PaymentSchedulesScreen.tsx'), 'utf-8');
     expect(src).not.toContain('function PayPrefillSheet');
   });
 
@@ -102,10 +102,7 @@ describe('ج1-2 — «دفعت» يفتح النموذج القائم معبّأ
     // التعبئة من الدفعة: المبلغ في أول حقل (AmountField) واسم
     // الموعد في الجهة (supplier في الحالة — يظهر في DOM عند
     // اختيار «آجل»؛ نتحقق منه في مصدر النموذج بالتعبئة scheduleOcc)
-    const ef = require('fs').readFileSync(
-      require('path').join(__dirname, 'forms/ExpenseForm.tsx'),
-      'utf-8',
-    );
+    const ef = readFileSync(join(__dirname, 'forms/ExpenseForm.tsx'), 'utf-8');
     expect(ef).toContain("useState(scheduleOcc?.name ?? '')");
     expect(ef).toContain('filsToField(scheduleOcc.amount)');
   });
@@ -120,10 +117,7 @@ describe('ج1-2 — «دفعت» يفتح النموذج القائم معبّأ
     // عبر review/answerOrder غير متاح. اختبار وحدة الدالة في L7/L8 يغطي
     // القراءة؛ هنا نتحقق من تعيين النموذج داخل الشاشة نفسها.)
     // الشاشة تعيّن ExpenseForm لمصروف وCollectPayForm لسداد الدين
-    const src = require('fs').readFileSync(
-      require('path').join(__dirname, 'PaymentSchedulesScreen.tsx'),
-      'utf-8',
-    );
+    const src = readFileSync(join(__dirname, 'PaymentSchedulesScreen.tsx'), 'utf-8');
     expect(src).toContain('ExpenseForm');
     expect(src).toContain('CollectPayForm');
     expect(src).toContain('initialDirection="pay"');
@@ -132,14 +126,8 @@ describe('ج1-2 — «دفعت» يفتح النموذج القائم معبّأ
   test('F3: الحفظ مرتين من النموذج = عملية واحدة عبر dedupeKey (L4 عبر النموذج)', () => {
     // conf93 ج1: فعل واحد — occurrence مع form/expense و
     // form/collectPay أنفسهما، لا dedupeKey ولا فعل ثانٍ.
-    const ef = require('fs').readFileSync(
-      require('path').join(__dirname, 'forms/ExpenseForm.tsx'),
-      'utf-8',
-    );
-    const cf = require('fs').readFileSync(
-      require('path').join(__dirname, 'forms/CollectPayForm.tsx'),
-      'utf-8',
-    );
+    const ef = readFileSync(join(__dirname, 'forms/ExpenseForm.tsx'), 'utf-8');
+    const cf = readFileSync(join(__dirname, 'forms/CollectPayForm.tsx'), 'utf-8');
     expect(ef).toContain('occurrence:');
     expect(cf).toContain('occurrence:');
     expect(ef).not.toContain('dedupeKey');
