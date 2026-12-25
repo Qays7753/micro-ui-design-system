@@ -58,7 +58,9 @@ export const tokens = {
     "toast-bg": "#101719",
     "on-dark": "#FFFFFF",
     "on-dark-action": "#8CCFD6",
-    "value-flash-on-anchor": "rgb(255 255 255 / 14%)"
+    "value-flash-on-anchor": "rgb(255 255 255 / 14%)",
+    "art-bell-spark": "#E9B55F",
+    "notification-pressed": "rgb(16 23 25 / 5%)"
   },
   "role": {
     "focus-ring": "brand-text",
@@ -341,7 +343,10 @@ export const tokens = {
     "chart-ring-total-2-size": 20,
     "chart-ring-total-line": 32,
     "chart-ring-total-size": 24,
-    "number-17-size": 17
+    "number-17-size": 17,
+    "notification-notice-line": 21,
+    "notification-row-line": 22,
+    "notifications-empty-line": 28
   },
   "space": [
     2,
@@ -432,7 +437,16 @@ export const tokens = {
     "chart-quad-gap-top": 10,
     "chart-quad-padding-top": 14,
     "chart-tanks-gap": 10,
-    "chart-title-gap": 14
+    "chart-title-gap": 14,
+    "notification-actions-gap": 10,
+    "notification-banner-padding": 10,
+    "notification-divider-start": 74,
+    "notification-icon-gap": 6,
+    "notification-row-padding": 14,
+    "notification-stack-shift": 10,
+    "notifications-empty-top": 96,
+    "page-search-clear": 58,
+    "page-search-padding": 14
   },
   "radius": {
     "2xs": 4,
@@ -469,7 +483,8 @@ export const tokens = {
   },
   "elevation": {
     "surface": "none",
-    "float": "0 12px 32px rgb(16 23 25 / 12%)"
+    "float": "0 12px 32px rgb(16 23 25 / 12%)",
+    "notification-banner": "0 8px 24px rgb(16 23 25 / 18%)"
   },
   "layer": {
     "content": 0,
@@ -481,7 +496,8 @@ export const tokens = {
     "sheet-2": 60,
     "toast": 70,
     "max-stacked-sheets": 2,
-    "brand": 80
+    "brand": 80,
+    "notification-banner": 60
   },
   "size": {
     "touch-min": 48,
@@ -687,7 +703,18 @@ export const tokens = {
     "chart-tank-height": 50,
     "chart-tank-height-small": 46,
     "chart-tank-wave": 6,
-    "chart-tank-width-small": 50
+    "chart-tank-width-small": 50,
+    "notification-arrow": 18,
+    "notification-banner-max": 544,
+    "notification-count-text": 11,
+    "notification-day": 44,
+    "notification-due": 24,
+    "notification-media-box": 48,
+    "notification-result-icon": 18,
+    "notification-skeleton-line": 14,
+    "notification-stack": 36,
+    "notifications-art": 120,
+    "page-search-end": 104
   },
   "motion": {
     "duration": {
@@ -924,7 +951,10 @@ export const tokens = {
       "ms": 480,
       "from-deg": 14
     },
-    "start-art-welcome-cycle": 10000
+    "start-art-welcome-cycle": 10000,
+    "notification-returned": 1070,
+    "page-search-guest-return": 100,
+    "page-search-return": 140
   },
   "breakpoint": {
     "phone-min": 360,

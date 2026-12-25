@@ -70,6 +70,8 @@ const MOTION_MS_KEYS = new Set([
   'keyboard', 'tick', 'slow-frame', 'opened-fade',
   // conf98 (micro-final/2-start §11.3): دورة لوحة الترحيب 10 ثوانٍ
   'start-art-welcome-cycle',
+  // micro-r5/2-notifications-search: مدة إضاءة الراجع إليه وعودتا البحث
+  'notification-returned', 'page-search-return', 'page-search-guest-return',
   // brand.* time markers (launch/flight/hold/listen/think/invite)
   'hold', 'fade', 'idle', 'max-wait', 'signal-extra', 'finish-step',
   'caption-after', 'flight', 'layer-fade', 'total', 'wordmark-out',
