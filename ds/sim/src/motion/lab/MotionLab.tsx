@@ -35,7 +35,7 @@ import {
 import { setMotionPrefs, useMotionPrefs } from '../motionPrefs';
 import { landedTotalMs, useLandedTimer } from '../landed';
 import { PRESENCE_ENTER_TOTAL, PRESENCE_LEAVE_MS, usePresence } from '@micro/ds';
-import { swipeTransitionStyle, useSwipeAction } from '../useSwipeAction';
+import { swipeTransitionStyle, useSwipeAction } from '@micro/ds'; // ح38: مكتبية منذ الجزء 5ج
 import { staggerRootAttrs, useStaggerOnce } from '../stagger';
 import { useChartMorph, type BarDatum } from '../chartMorph';
 import { useExpandInPlace } from '../expandInPlace';
@@ -107,7 +107,7 @@ function ToastDemo({ onGone }: { onGone: () => void }) {
       <Toast
         label="إشعار تجريبي — ح27"
         onDismiss={t.dismiss}
-        className={t.closing ? 'sim-toast--closing' : undefined}
+        className={t.closing ? 'mds-toast--closing' : undefined}
       />
     </span>
   );
@@ -405,7 +405,7 @@ function ExpandDemo() {
   return (
     <span data-lab-expand={ex.expanded ? 'open' : 'closed'}>
       <div className="sim-expand" ref={ref} style={ex.clipStyle}>
-        <div className="sim-motion-lab__fake-row">المشروع: ورشة الياسمين للخياطة</div>
+        <div className="sim-motion-lab__fake-row">المشروع: Zman Greens</div>
         {ex.expanded ? (
           <div className="sim-motion-lab__fake-row" style={ex.contentStyle}>
             البيانات: أرباح الشهر ومجاميع الصناديق ومستحقات الأسبوع
@@ -635,7 +635,11 @@ function ArrivalDemo() {
   const targetRef = useRef<HTMLDivElement | null>(null);
   return (
     <span data-lab-arrival={kind ?? 'none'}>
-      <div ref={targetRef} className="sim-arrival-target" data-lab-arrival-target="yes">
+      {/* سطر توصيل (نقل التصليح — AskButton): الغلاف يحمل سمة المرساة
+          نفسها (data-sim-ask-target) فتعثر عليه طبقة الوصول فيعلّم عقد
+          المكتبة data-ds-ask-tile-in على بلاطته — حركة دخول البلاطة
+          (ح33) انتقلت إلى المكتبة وتُرى هنا. */}
+      <div ref={targetRef} className="sim-arrival-target" data-lab-arrival-target="yes" data-sim-ask-target="">
         <AskButton showLabel onPress={() => {}} />
         <span>الهدف (AskButton 1.1)</span>
       </div>
@@ -662,6 +666,7 @@ function ArrivalDemo() {
           host="ask"
           getTargetRect={() =>
             targetRef.current?.querySelector('svg')?.getBoundingClientRect() ?? null}
+          getTargetAnchor={() => targetRef.current}
           onArrivalEnd={() => setKind(null)}
         />
       ) : null}
@@ -1047,7 +1052,7 @@ export function MotionLab() {
             <div className="sim-motion-lab__row-info">
               <b>ح26 «وصل هنا»</b>
               <span className="sim-motion-lab__meta">
-                فريكونت ثبات {ms(MOTION.landed.frequent.hold)} + تلاشٍ {ms(MOTION.landed.frequent.fade)} · رير {ms(MOTION.landed.rare.hold)} + {ms(MOTION.landed.rare.fade)} — بلون brand-selected-pressed (تعارض 12)
+                فريكونت ثبات {ms(MOTION.landed.frequent.hold)} + تلاشٍ {ms(MOTION.landed.frequent.fade)} · رير {ms(MOTION.landed.rare.hold)} + {ms(MOTION.landed.rare.fade)} — بلون brand-signal-tint (القرار 20، الأحدث)
               </span>
               <span className="sim-motion-lab__meta" data-lab-landed-end={landedEnd}>
                 {landedEnd} — تبدأ بعد onSaveShown ثم onClosed (ت11 الجديد)
@@ -1077,7 +1082,9 @@ export function MotionLab() {
             </div>
             <div className="sim-motion-lab__row-end">
               <div className="sim-motion-lab__landed-row" data-sim-landed={landedKind ?? 'none'}>
-                <span className={landedKind !== null ? 'mds-object-row mds-object-row--landed sim-motion-lab__fake-row' : 'mds-object-row sim-motion-lab__fake-row'}>
+                {/* ح26 بعد الحسم: الإضاءة من قواعد المكتبة (data-ds-landed)
+                    — صنف mds-object-row--landed وقواعد sim-landed حُذفت من هنا */}
+                <span className="mds-object-row sim-motion-lab__fake-row" data-ds-landed={landedKind ?? undefined}>
                   صف تجريبي يُضاء
                 </span>
               </div>

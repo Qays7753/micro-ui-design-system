@@ -5,10 +5,14 @@
 - كل دين متسق مع حركاته المرتبطة (paid/remaining/paidByMovement).
 - كل طلب متسق مع بنوده (qty × price = price) وحركاته.
 - الأرقام التي تحتاجها الاختبارات تُطبع جاهزة.
-المخرجات: تُكتب workspace-data.json لاستخدامها في توليد TS.
+المخرجات: تُكتب zman-data.json بجانب السكربت ليستخدمها zman_gen_workspace.py.
+تشغَّل من جذر المستودع أو من أي مكان: المسارات نسبية إلى هذا الملف.
 """
 import json
+import os
 from collections import defaultdict
+
+HERE = os.path.dirname(os.path.abspath(__file__))
 
 F = 1000  # دينار = 1000 فلس
 
@@ -180,32 +184,32 @@ for m in M:
 
 # ── الطلبات ──
 ORDERS = [
-    dict(id='1172', customer='سلمى الحوراني', content='توزيعة عصاريات — زفاف × 150', price=337500, dueDate='2026-11-20', time=None, durationMinutes=None, status='deliveredUnpaid', lines=[dict(product='توزيعة عصارية — عبوة كونكريت', qty=150, unit='قطعة', price=2250)], linkedDebtId='د1'),
-    dict(id='1175', customer='سلمى الحوراني', location=dict(governorate='الزرقاء', area='حي معصوم', address='بناية 12، الطابق الثاني'), content='شموع معطرة — هدية × 18', price=45000, dueDate='2026-11-27', time='16:00', durationMinutes=None, status='scheduled', lines=[dict(product='شمعة معطرة — قارورة كونكريت', qty=18, unit='قطعة', price=2500)], cost=25000, linkedDeliveryId='ت1'),
+    dict(id='1172', customer='سلمى الحوراني', content='توزيعة عصارية — عبوة كونكريت × 150', price=337500, dueDate='2026-11-20', time=None, durationMinutes=None, status='deliveredUnpaid', lines=[dict(product='توزيعة عصارية — عبوة كونكريت', qty=150, unit='قطعة', price=2250)], linkedDebtId='د1'),
+    dict(id='1175', customer='سلمى الحوراني', location=dict(governorate='الزرقاء', area='حي معصوم', address='بناية 12، الطابق الثاني'), content='شمعة معطرة — قارورة كونكريت × 18', price=45000, dueDate='2026-11-27', time='16:00', durationMinutes=None, status='scheduled', lines=[dict(product='شمعة معطرة — قارورة كونكريت', qty=18, unit='قطعة', price=2500)], cost=25000, linkedDeliveryId='ت1'),
     dict(id='1180', customer='رنا العبادي', content='توزيعة عرس — عصاريات وشموع × 200', price=450000, dueDate='2026-11-14', time=None, durationMinutes=None, status='completed', lines=[dict(product='توزيعة عرس — عصاريات وشموع', qty=200, unit='قطعة', price=2250)], linkedMovementId='ح1'),
-    dict(id='1186', customer='خالد الزعبي', content='صباريات — هدايا موظفين × 34', price=85000, dueDate='2026-11-26', time='17:00', durationMinutes=None, status='completed', lines=[dict(product='صبارية — عبوة كونكريت', qty=34, unit='قطعة', price=2500)], linkedMovementId='ح15', linkedDeliveryId='ت2'),
+    dict(id='1186', customer='خالد الزعبي', content='صبارية — عبوة كونكريت × 34', price=85000, dueDate='2026-11-26', time='17:00', durationMinutes=None, status='completed', lines=[dict(product='صبارية — عبوة كونكريت', qty=34, unit='قطعة', price=2500)], linkedMovementId='ح15', linkedDeliveryId='ت2'),
     dict(id='1190', customer='سلمى الحوراني', location=dict(governorate='الزرقاء', area='حي معصوم', address='بناية 12، الطابق الثاني'), content='توزيعة مخصصة — أشكال تغليف', price=None, dueDate=None, time=None, durationMinutes=None, status='scheduled', lines=[dict(product='توزيعة مخصصة — أشكال تغليف', qty=1, unit='طلب', price=None)], missing=['السعر', 'الموعد']),
-    dict(id='1192', customer='رنا العبادي', location=dict(governorate='عمّان', area='تلاع العلي', address='عمارة النخيل، الطابق الثاني'), content='توزيعات شموع — زفاف × 150', price=375000, dueDate='2026-11-28', time='10:00', durationMinutes=30, status='scheduled', lines=[dict(product='شمعة معطرة — قارورة كونكريت', qty=150, unit='قطعة', price=2500)], cost=140000),
-    dict(id='1195', customer='خالد الزعبي', location=dict(governorate='عمّان', area='طبربور', address='بناية 4، مقابل مدرسة النخيل'), content='استيكرات مخصصة — شعار × 150', price=225000, dueDate='2026-11-29', time='12:00', durationMinutes=None, status='scheduled', lines=[dict(product='استيكر مخصص — شعار الزبون', qty=150, unit='قطعة', price=1500)], cost=45000),
-    dict(id='1198', customer='أبو محمد (محل النور للهدايا)', location=dict(governorate='عمّان', area='ماركا الشمالية', address='المحل نفسه — خلف المخبز'), content='صبار صغير — عبوة كونكريت × 24', price=36000, dueDate='2026-11-28', time=None, durationMinutes=None, status='scheduled', lines=[dict(product='صبار صغير — عبوة كونكريت', qty=24, unit='قطعة', price=1500)], cost=14000),
-    dict(id='1203', customer='خالد الزعبي', location=dict(governorate='عمّان', area='طبربور', address='بناية 4، مقابل مدرسة النخيل'), content='توزيعات عصاريات وصباريات — مدرسة × 300', price=600000, dueDate='2026-11-30', time=None, durationMinutes=None, status='scheduled', lines=[dict(product='توزيعة عصاريات وصباريات', qty=300, unit='قطعة', price=2000)], cost=260000),
+    dict(id='1192', customer='رنا العبادي', location=dict(governorate='عمّان', area='تلاع العلي', address='عمارة النخيل، الطابق الثاني'), content='شمعة معطرة — قارورة كونكريت × 150', price=375000, dueDate='2026-11-28', time='10:00', durationMinutes=30, status='scheduled', lines=[dict(product='شمعة معطرة — قارورة كونكريت', qty=150, unit='قطعة', price=2500)], cost=140000),
+    dict(id='1195', customer='خالد الزعبي', location=dict(governorate='عمّان', area='طبربور', address='بناية 4، مقابل مدرسة النخيل'), content='استيكر مخصص — شعار الزبون × 150', price=225000, dueDate='2026-11-29', time='12:00', durationMinutes=None, status='scheduled', lines=[dict(product='استيكر مخصص — شعار الزبون', qty=150, unit='قطعة', price=1500)], cost=45000),
+    dict(id='1198', customer='أبو محمد (محل النور للهدايا)', location=dict(governorate='عمّان', area='ماركا الشمالية', address='المحل نفسه — خلف المخبز'), content='صبار صغير — عبوة كونكريت × 24', price=36000, dueDate='2026-11-28', time=None, durationMinutes=None, status='scheduled', lines=[dict(product='صبار صغير — عبوة كونكريت', qty=24, unit='قطعة', price=1500)], cost=14400),
+    dict(id='1203', customer='خالد الزعبي', location=dict(governorate='عمّان', area='طبربور', address='بناية 4، مقابل مدرسة النخيل'), content='توزيعة عصاريات وصباريات × 300', price=600000, dueDate='2026-11-30', time=None, durationMinutes=None, status='scheduled', lines=[dict(product='توزيعة عصاريات وصباريات', qty=300, unit='قطعة', price=2000)], cost=260000),
     dict(id='1205', customer='رنا العبادي', location=dict(governorate='عمّان', area='تلاع العلي', address='عمارة النخيل، الطابق الثاني'), content='شمعة معطرة — قارورة كونكريت', price=2500, dueDate=None, time=None, durationMinutes=None, status='scheduled', lines=[dict(product='شمعة معطرة — قارورة كونكريت', qty=1, unit='قطعة', price=2500)], reason='العميلة مسافرة'),
     dict(id='1207', customer='أبو محمد (محل النور للهدايا)', content='شرائط ساتان للتغليف', price=60000, dueDate=None, time=None, durationMinutes=None, status='cancelled', lines=[dict(product='شرائط ساتان للتغليف', qty=12.5, unit='متر', price=4800)], prepaid=12000),
-    dict(id='1210', customer='سلمى الحوراني', location=dict(governorate='الزرقاء', area='حي معصوم', address='بناية 12، الطابق الثاني'), content='جلسة اختيار — عينات الأعراس', price=10000, dueDate='2026-11-27', time='11:00', durationMinutes=45, status='scheduled', lines=[dict(product='جلسة اختيار — عينات', qty=1, unit='جلسة', price=10000)]),
+    dict(id='1210', customer='سلمى الحوراني', location=dict(governorate='الزرقاء', area='حي معصوم', address='بناية 12، الطابق الثاني'), content='جلسة اختيار — عينات الأعراس', price=10000, dueDate='2026-11-27', time='11:00', durationMinutes=45, status='scheduled', lines=[dict(product='جلسة اختيار — عينات الأعراس', qty=1, unit='جلسة', price=10000)]),
     # يوم 15 طلباً — الثلاثاء 1/12/2026 (مستقبلي، بلا حركات مرتبطة)
-    dict(id='1211', customer='رنا العبادي', content='توزيعة عصاريات — زفاف × 200', price=450000, dueDate='2026-12-01', time='09:00', durationMinutes=30, status='scheduled', lines=[dict(product='توزيعة عصارية — عبوة كونكريت', qty=200, unit='قطعة', price=2250)], cost=180000),
-    dict(id='1212', customer='سلمى الحوراني', content='شموع معطرة — قارورة كونكريت × 150', price=375000, dueDate='2026-12-01', time='09:30', durationMinutes=None, status='scheduled', lines=[dict(product='شمعة معطرة — قارورة كونكريت', qty=150, unit='قطعة', price=2500)], cost=150000),
+    dict(id='1211', customer='رنا العبادي', content='توزيعة عصارية — عبوة كونكريت × 200', price=450000, dueDate='2026-12-01', time='09:00', durationMinutes=30, status='scheduled', lines=[dict(product='توزيعة عصارية — عبوة كونكريت', qty=200, unit='قطعة', price=2250)], cost=180000),
+    dict(id='1212', customer='سلمى الحوراني', content='شمعة معطرة — قارورة كونكريت × 150', price=375000, dueDate='2026-12-01', time='09:30', durationMinutes=None, status='scheduled', lines=[dict(product='شمعة معطرة — قارورة كونكريت', qty=150, unit='قطعة', price=2500)], cost=150000),
     dict(id='1213', customer='خالد الزعبي', content='صبار صغير — عبوة كونكريت × 20', price=30000, dueDate='2026-12-01', time='10:00', durationMinutes=None, status='scheduled', lines=[dict(product='صبار صغير — عبوة كونكريت', qty=20, unit='قطعة', price=1500)]),
-    dict(id='1214', customer='خالد الزعبي', content='استيكرات مخصصة — شعار × 150', price=225000, dueDate='2026-12-01', time='10:30', durationMinutes=None, status='scheduled', lines=[dict(product='استيكر مخصص — شعار الزبون', qty=150, unit='قطعة', price=1500)], cost=45000),
+    dict(id='1214', customer='خالد الزعبي', content='استيكر مخصص — شعار الزبون × 150', price=225000, dueDate='2026-12-01', time='10:30', durationMinutes=None, status='scheduled', lines=[dict(product='استيكر مخصص — شعار الزبون', qty=150, unit='قطعة', price=1500)], cost=45000),
     dict(id='1215', customer='رنا العبادي', content='توزيعة عصاريات وصباريات × 200', price=400000, dueDate='2026-12-01', time='11:00', durationMinutes=None, status='scheduled', lines=[dict(product='توزيعة عصاريات وصباريات', qty=200, unit='قطعة', price=2000)], cost=160000),
-    dict(id='1216', customer='سلمى الحوراني', content='شموع معطرة — هدية × 6', price=15000, dueDate='2026-12-01', time='11:30', durationMinutes=None, status='scheduled', lines=[dict(product='شمعة معطرة — قارورة كونكريت', qty=6, unit='قطعة', price=2500)]),
+    dict(id='1216', customer='سلمى الحوراني', content='شمعة معطرة — قارورة كونكريت × 6', price=15000, dueDate='2026-12-01', time='11:30', durationMinutes=None, status='scheduled', lines=[dict(product='شمعة معطرة — قارورة كونكريت', qty=6, unit='قطعة', price=2500)]),
     dict(id='1217', customer='رنا العبادي', content='توزيعة عرس — عصاريات وشموع × 300', price=750000, dueDate='2026-12-01', time='12:00', durationMinutes=45, status='scheduled', lines=[dict(product='توزيعة عرس — عصاريات وشموع', qty=300, unit='قطعة', price=2500)], cost=330000),
-    dict(id='1218', customer='خالد الزعبي', content='صباريات — عبوة كونكريت × 45', price=90000, dueDate='2026-12-01', time='13:00', durationMinutes=None, status='scheduled', lines=[dict(product='صبارية — عبوة كونكريت', qty=45, unit='قطعة', price=2000)], cost=36000),
+    dict(id='1218', customer='خالد الزعبي', content='صبارية — عبوة كونكريت × 45', price=90000, dueDate='2026-12-01', time='13:00', durationMinutes=None, status='scheduled', lines=[dict(product='صبارية — عبوة كونكريت', qty=45, unit='قطعة', price=2000)], cost=36000),
     dict(id='1219', customer='سلمى الحوراني', content='توزيعة مطبوعة UV DTF — عصارية × 150', price=375000, dueDate='2026-12-01', time='13:30', durationMinutes=None, status='scheduled', lines=[dict(product='توزيعة مطبوعة UV DTF — عصارية', qty=150, unit='قطعة', price=2500)], cost=165000),
     dict(id='1220', customer='أبو محمد (محل النور للهدايا)', content='توزيعة كونكريت مخصصة — شكل الزبون × 30', price=75000, dueDate='2026-12-01', time='14:00', durationMinutes=None, status='scheduled', lines=[dict(product='توزيعة كونكريت مخصصة — شكل الزبون', qty=30, unit='قطعة', price=2500)], cost=33000),
     dict(id='1221', customer='خالد الزعبي', content='توزيعة شموع — طلب كبير × 600', price=1050000, dueDate='2026-12-01', time='15:00', durationMinutes=60, status='scheduled', lines=[dict(product='توزيعة شموع — طلب كبير', qty=600, unit='قطعة', price=1750)], cost=570000),
-    dict(id='1222', customer='رنا العبادي', content='شموع معطرة — قارورة كونكريت × 150', price=375000, dueDate='2026-12-01', time='15:30', durationMinutes=None, status='scheduled', lines=[dict(product='شمعة معطرة — قارورة كونكريت', qty=150, unit='قطعة', price=2500)], cost=150000),
-    dict(id='1223', customer='خالد الزعبي', content='استيكرات مخصصة — شعار × 50', price=75000, dueDate='2026-12-01', time='16:00', durationMinutes=None, status='scheduled', lines=[dict(product='استيكر مخصص — شعار الزبون', qty=50, unit='قطعة', price=1500)]),
+    dict(id='1222', customer='رنا العبادي', content='شمعة معطرة — قارورة كونكريت × 150', price=375000, dueDate='2026-12-01', time='15:30', durationMinutes=None, status='scheduled', lines=[dict(product='شمعة معطرة — قارورة كونكريت', qty=150, unit='قطعة', price=2500)], cost=150000),
+    dict(id='1223', customer='خالد الزعبي', content='استيكر مخصص — شعار الزبون × 50', price=75000, dueDate='2026-12-01', time='16:00', durationMinutes=None, status='scheduled', lines=[dict(product='استيكر مخصص — شعار الزبون', qty=50, unit='قطعة', price=1500)]),
     dict(id='1224', customer='رنا العبادي', content='صبار صغير — عبوة كونكريت × 100', price=150000, dueDate='2026-12-01', time='16:30', durationMinutes=None, status='scheduled', lines=[dict(product='صبار صغير — عبوة كونكريت', qty=100, unit='قطعة', price=1500)], cost=60000),
     dict(id='1225', customer='أبو محمد (محل النور للهدايا)', content='توزيعة عصارية — عبوة كونكريت × 10', price=22500, dueDate='2026-12-01', time='17:00', durationMinutes=None, status='scheduled', lines=[dict(product='توزيعة عصارية — عبوة كونكريت', qty=10, unit='قطعة', price=2250)], cost=8000),
 ]
@@ -299,6 +303,6 @@ out = dict(
     opening=opening,
     final=actual,
 )
-with open('/home/z/my-project/scripts/zman-data.json', 'w', encoding='utf-8') as fh:
+with open(os.path.join(HERE, 'zman-data.json'), 'w', encoding='utf-8') as fh:
     json.dump(out, fh, ensure_ascii=False, indent=1)
 print('كُتب zman-data.json')

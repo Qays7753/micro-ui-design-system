@@ -1,0 +1,14 @@
+
+ RUN  v5.1.1 /home/z/my-project/ds
+
+ ✓ src/components/Statement/Statement.test.tsx (10 tests) 71ms
+ ✓ src/lib/format-money.test.ts (12 tests) 7ms
+
+ Test Files  2 passed (2)
+      Tests  22 passed (22)
+   Start at  13:56:43
+   Duration  1.32s (environment 73%, setup 12%, tests 7%, transform 3%, import 3%, worker 1%)
+
+    Isolate  2 workers spawned · ~502ms startup each (spawn + environment, per file)
+             at least ~502ms faster with isolate: false — reuses workers across files instead of one per file
+

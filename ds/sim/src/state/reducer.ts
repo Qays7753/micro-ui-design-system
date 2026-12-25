@@ -6,12 +6,21 @@
  * once, and accepting one quote retires the others (السؤال 12).
  */
 import { SIM_TODAY, orderPaid } from '../data';
-import type { Delivery, Listing, Movement, Order, OrderStatus } from '../data/types';
+import type { Delivery, Debt, Listing, Movement, Order, OrderStatus } from '../data/types';
 import { initialState, initialTasks, initialUi } from './initial';
 import { TASKS } from '../tasks/tasks';
 import type { SimAction, SimState } from './types';
+import { cancelSaleEffect, deliverEffect, returnEffect, writeoffEffect } from './manageOps';
+import type { OpEffect, RefundChoice } from './manageOps';
+import { collectPay, expense, ownerMoney, transfer } from './ownerForms';
+import type { CollectPayInput, ExpenseInput, NewDebt, OwnerMoneyInput, TransferInput } from './ownerForms';
+import { MARKET_BROWSE_SCREENS } from './types';
+/* البند 212ج: النوع بimport type بدل شرح import() الداخلي. */
+import type { PaymentOccurrence } from './paymentSchedule';
 import { deliveryReducer } from '../delivery/reducer';
 import { marketReducer } from './marketReducer';
+import { occurrencesOf } from './paymentSchedule';
+import { pricingReducer } from './pricingReducer';
 
 const nowTime = (): string => '12:30';
 
@@ -23,6 +32,170 @@ function nextMovementId(movements: readonly Movement[]): string {
     return Number.isFinite(n) && n > m ? n : m;
   }, 0);
   return `ح${max + 1}`;
+}
+
+/** القرار 80ب — رقم المستحق/الالتزام التالي على نمط البذرة (د1، د2…). */
+function nextDebtId(debts: readonly Debt[]): string {
+  const max = debts.reduce((m, x) => {
+    if (!x.id.startsWith('د')) return m;
+    const n = Number.parseInt(x.id.slice(1), 10);
+    return Number.isFinite(n) && n > m ? n : m;
+  }, 0);
+  return `د${max + 1}`;
+}
+
+/** القرار 80ب — تطبيق أثر قيد مانج (manageOps) على الحالة: الحركات
+ * بأرقامها، والصناديق بدلتاها، وخط «رد لعميل» جديد عند وجوده.
+ * (r1) مبدأ مانج: لا رقم مالي يتغير بلا حركة تفسره. */
+function applyOpEffect(
+  state: SimState,
+  fx: OpEffect,
+  party: string | null,
+): SimState {
+  let next: SimState = {
+    ...state,
+    movements: [
+      ...state.movements,
+      ...fx.movements.map((m) => ({ ...m, id: '' })),
+    ],
+  };
+  // أعطِ كل حركة رقمها
+  next = {
+    ...next,
+    movements: next.movements.map((m, i) =>
+      m.id === '' ? { ...m, id: nextMovementId(next.movements.slice(0, i)) } : m,
+    ),
+  };
+  // MC2: الأرصدة تُحسب من الحركات وحدها — حركات الرد في fx.movements
+  // تحمل fund فلا ثوابت رصيد تُعدّل هنا.
+  // خط «رد لعميل» جديد (رددته لاحقاً)
+  if (fx.newDebt) {
+    const debt: Debt = {
+      id: nextDebtId(next.debts),
+      party: party ?? '—',
+      kind: fx.newDebt.kind,
+      since: SIM_TODAY,
+      side: fx.newDebt.side,
+      total: fx.newDebt.total,
+      paid: 0,
+      remaining: fx.newDebt.total,
+      dueDate: null,
+      overdue: false,
+      settled: false,
+    };
+    next = { ...next, debts: [...next.debts, debt] };
+  }
+  return next;
+}
+
+/** 0.18.0 — تطبيق نتيجة نموذج عملية (ownerForms.ts) على الحالة: الحركات
+ *  بأرقامها، والخطوط الجديدة بمعرّفاتها (المورد والمستدان والسلفة
+ *  والمستحق/الالتزام السابق)، والدفعات على الخطوط القائمة من الأقدم،
+ *  والوصل المعلّق ح26 على كل ما لامسه الحفظ. النتيجة فاشلة (تحقق
+ *  الشاشة حيًّا قبل الحفظ) = لا تغيير. */
+/** conf93 ج1 — الفعل الواحد: بعد إنشاء حركات النموذج، إن كان
+ *  الحفظ من «دفعت» (action.occurrence) تُغلق الدفعة المرجعة
+ *  بمعرّف حركة الدفع المناسبة في المعاملة نفسها. منع التكرار
+ *  من حالة الدفعة نفسها: مدفوعة لا تُدفع ثانية (الحارس). */
+/** conf93 ج1 — الحارس: هل الدفعة مدفوعة أصلًا في الحالة؟
+ *  (المخزنة، أو المولدة حية من الجدول). منع التكرار من الحالة
+ *  نفسها لا من مفتاح جلسة. */
+function isOccurrencePaid(
+  state: SimState,
+  occurrence: { scheduleId: string; dueOn: string },
+): boolean {
+  const stored = state.paymentOccurrences.find(
+    (o) => o.scheduleId === occurrence.scheduleId && o.dueOn === occurrence.dueOn,
+  );
+  return stored?.state === 'paid';
+}
+
+function withClosedOccurrence(
+  state: SimState,
+  occurrence: { scheduleId: string; dueOn: string } | undefined,
+  movementIds: string[],
+  /** المصروف: أول حركة expense هي دفع الدفعة. السداد: حركة pay
+   *  الوحيدة. undefined = لا حركة دفع (آجل) — لا إغلاق. */
+  payMovementId: string | undefined,
+): SimState {
+  if (!occurrence || !payMovementId) return state;
+  const sched = state.paymentSchedules.find((x) => x.id === occurrence.scheduleId);
+  const existing = state.paymentOccurrences.find(
+    (o) => o.scheduleId === occurrence.scheduleId && o.dueOn === occurrence.dueOn,
+  );
+  // الحارس: دفعة مدفوعة لا تُدفع ثانية (منع التكرار من الحالة).
+  if (existing?.state === 'paid') return state;
+  void movementIds;
+  const rec: PaymentOccurrence = existing
+    ? { ...existing, state: 'paid', linkedMovementId: payMovementId }
+    : {
+        id: `${occurrence.scheduleId}:${occurrence.dueOn}`,
+        scheduleId: occurrence.scheduleId,
+        dueOn: occurrence.dueOn,
+        amount: sched?.amount ?? 0,
+        state: 'paid',
+        linkedMovementId: payMovementId,
+      };
+  return {
+    ...state,
+    paymentOccurrences: existing
+      ? state.paymentOccurrences.map((o) => (o.id === rec.id ? rec : o))
+      : [...state.paymentOccurrences, rec],
+  };
+}
+
+function applyOwnerResult(
+  state: SimState,
+  res: {
+    ok: boolean;
+    movements: Omit<Movement, 'id'>[];
+    newDebt?: NewDebt | null;
+    newDebts?: NewDebt[];
+    payments?: { debtId: string; amount: number }[];
+    debtPaid?: number;
+  },
+  payments: { debtId: string; amount: number }[] = [],
+): SimState {
+  if (!res.ok) return state;
+  let next = state;
+  const landIds: string[] = [];
+  // 1) الحركات بأرقامها.
+  const withIds: Movement[] = [];
+  for (const m of res.movements) withIds.push({ ...m, id: nextMovementId([...next.movements, ...withIds]) } as Movement);
+  // 2) الخطوط الجديدة بمعرّفاتها — وربط حركة الدفع/التحصيل بها إن وُجدت.
+  const bornDebts: Debt[] = [];
+  for (const d of [...(res.newDebts ?? []), ...(res.newDebt ? [res.newDebt] : [])]) {
+    bornDebts.push({ ...d, id: nextDebtId([...next.debts, ...bornDebts]) } as Debt);
+  }
+  const linked = withIds.map((m) =>
+    bornDebts.length > 0 && (m.op === 'pay' || m.op === 'collect') && !m.linkedDebtId
+      ? { ...m, linkedDebtId: bornDebts[bornDebts.length - 1]!.id }
+      : m,
+  );
+  next = { ...next, movements: [...next.movements, ...linked], debts: [...next.debts, ...bornDebts] };
+  landIds.push(...linked.map((m) => m.id), ...bornDebts.map((d) => d.id));
+  // 3) الدفعات على الخطوط القائمة (تحصيل/سداد بالاسم من الأقدم).
+  const firstMv = linked[0];
+  for (const p of payments) {
+    next = {
+      ...next,
+      debts: next.debts.map((d) =>
+        d.id === p.debtId
+          ? {
+              ...d,
+              paid: d.paid + p.amount,
+              remaining: d.remaining - p.amount,
+              settled: d.remaining - p.amount === 0,
+              ...(firstMv ? { paidByMovement: firstMv.id } : {}),
+            }
+          : d,
+      ),
+    };
+    landIds.push(p.debtId);
+  }
+  // 4) الصندوق الملموس (ح26: الصف والصندوق يضيئان بعد الإغلاق).
+  for (const m of linked) if (m.type !== 'transfer' && m.fund) landIds.push(m.fund);
+  return { ...next, ui: { ...next.ui, landPending: { ids: landIds, kind: 'frequent' } } };
 }
 
 /** Next order id for the active project (1210 → 1211). */
@@ -63,7 +236,14 @@ export function reducer(state: SimState, action: SimAction): SimState {
     case 'role/change':
       // From the sim panel: switch the role WITHOUT touching the data (§5.7 item 5).
       // S3 (K1.3): تبديل الدور مغادرة للشاشة — البحث المعتمد يُمسح.
-      return { ...state, role: action.role, ui: { ...state.ui, search: '' } };
+      // البند 166: وهو مخرج إلى شاشة أيضاً (لوحة التجربة تُلمس فوق أي غطاء):
+      // السلسلة تُفرّغ كلها — لا تبقى ورقة فوق شاشة الدور الجديد، والقصة
+      // المفتوحة تُغلق معها (مخرج الأوراق إلى الشاشات عقد موحّد).
+      return {
+        ...state,
+        role: action.role,
+        ui: { ...state.ui, search: '', sheet: null, sheetStack: [], openListing: null },
+      };
     case 'role/exit':
       // «غيّر الدور» (§5.7 item 5): the role screen opens, the data STAYS.
       return { ...state, role: null, ui: initialUi() };
@@ -73,6 +253,219 @@ export function reducer(state: SimState, action: SimAction): SimState {
     // ── Amount visibility (ر2.4) ─────────────────────────────────────────
     case 'amountsHidden/set':
       return { ...state, amountsHidden: action.hidden };
+    // §3.1 (معيار 8): فترة اللوحة محفوظة في الحالة — تخزين الجهاز يبقيها
+    // بعد إغلاق التطبيق وفتحه.
+    case 'dashboard/period':
+      return { ...state, dashboardPeriod: action.period };
+
+    // ── نماذج العمليات الأربعة (P-63/P-64/P-65/P-66 — 0.18.0): المنطق
+    //    النقي في ownerForms.ts والتنفيذ هنا بأسطر قليلة — الحركات
+    //    بأرقامها، والخط الجديد بمعرّفه، والدفعات الموزَّعة على خطوطها
+    //    (r1: لا رقم يتغير بلا حركة). ─────────────────────────────────
+    // ── «راجع فلوسك» (الجزء 3 — القرار 81ج): كل جواب يُحفظ فوراً بعمليته
+    //    (L15) — التسليم والإلغاء والتحصيل/السداد أفعال قائمة نفسها، و«ما
+    //    زال قائماً» جواب محفوظ بلا عملية (المتخطى يبقى مفتوحاً §3.2). ──
+    case 'review/answerOrder': {
+      const order = state.orders.find((o) => o.id === action.id);
+      if (!order) return state;
+      // بلا سعر لا تسليم مباشراً (يُطلب السعر أولاً — الواجهة ترسل إلى
+      // صفحة الطلب ليكمل هناك، فلا يسجَّل جواب بلا عملية).
+      if (action.value === 'delivered' && order.price === null) return state;
+      // وإلغاء طلب عليه دفعة يحتاج قرار الرد (P-73) — لا يُكتب جواب
+      // 'cancelled' قبل أن تتم العملية (ق5): الواجهة ترسل إلى صفحة
+      // الطلب والمالك يكمل الإلغاء هناك.
+      if (action.value === 'cancelled' && orderPaid(order, state.movements) > 0) return state;
+      let next = state;
+      if (action.value === 'delivered') {
+        next = reducer(state, { type: 'order/deliver', id: action.id });
+      } else if (action.value === 'cancelled') {
+        /* conf92 ج2-7: حارس السطر أعلاه (cancelled مع قبض
+         * يُرفض) يجعل فرع prepaid>0 هنا غير قابل للوصول —
+         * حُذف مع تعليقيه المكررين. الإلغاء بلا قبض مباشر. */
+        next = reducer(state, { type: 'order/cancelSale', id: action.id, kept: 0, refund: { mode: 'later' } });
+      }
+      return {
+        ...next,
+        reviews: { ...next.reviews, orders: { ...next.reviews.orders, [action.id]: action.value } },
+      };
+    }
+    case 'review/answerDebt': {
+      const debt = state.debts.find((d) => d.id === action.id);
+      if (!debt || debt.settled || debt.remaining <= 0) return state;
+      if (action.value === 'stillOpen') {
+        return { ...state, reviews: { ...state.reviews, debts: { ...state.reviews.debts, [action.id]: 'stillOpen' } } };
+      }
+      // «حُصِّل أو سُدِّد»: كامل المتبقي فوراً (ux 3.9) على النقد — محرك
+      // «حُصِّل أو سُدِّد» (ق4 — P-13/P-14 و§7.2): كامل المتبقي فوراً على
+      // الصندوق الوحيد، وبصندوقين فأكثر تختار الواجهة الصندوق في ورقة
+      // P-14 وتمرره هنا (المبلغ كامل المتبقي غير قابل للتعديل) — محرك
+      // collectPay القائم بقفل الخط (Q6/Q7).
+      return reducer(
+        { ...state, reviews: { ...state.reviews, debts: { ...state.reviews.debts, [action.id]: 'settled' } } },
+        {
+          type: 'form/collectPay',
+          input: {
+            direction: debt.side === 'forYou' ? 'collect' : 'pay',
+            party: debt.party,
+            prior: false,
+            amount: debt.remaining,
+            fund: action.fund ?? 'cash',
+            date: SIM_TODAY,
+            note: debt.side === 'forYou' ? 'تحصيل' : 'سداد',
+            lockedDebtId: debt.id,
+          },
+        },
+      );
+    }
+    case 'review/answerPayment': {
+      // §3.2-2 (خلف مفتاح 0.20.0): جواب سؤال الدفعات المجمّع (2.6) أو
+      // الفردي — يُحفظ وحده بلا عملية هنا؛ «دفعتها كلها»/«دفعت» تُرسل
+      // الواجهة عملها معه (الدالة المشتركة payLapsedOccurrence أو
+      // النموذج القائم) فيخرج ما دُفع من المفتوح، والجواب يثبت البطاقة
+      // منطوية (ق2) حتى العدّ التالي.
+      return {
+        ...state,
+        reviews: { ...state.reviews, payments: { ...state.reviews.payments, [action.groupId]: action.value } },
+      };
+    }
+    case 'review/undo': {
+      // ق3 — «تراجع» (نمط Toast القرار 34): يعكس العملية ويعيد البطاقة
+      // بلا جواب معاً، والرصيد وعدد العمليات كما كانا — لقطة الأعمدة
+      // الثلاثة قبل الجواب تُستعاد كما هي، وإضاءة الوصل إن بقيت معلقة
+      // على حركة رُدّت تُطفأ معها.
+      // أمر 24/12 (ج1): جواب الدفعات كغيره — الحركات وسجلات الدفع
+      // تعودان معًا (لا سجل مدفوع بلا حركته)، وجواب الدفعات يُمسح
+      // كجواب الطلب والدين.
+      const { orders: ordersAnswers, debts: debtsAnswers, payments: paymentsAnswers, ...reviewsRest } = state.reviews;
+      const clearAnswer = (map: Record<string, unknown>, id: string) => {
+        const copy: Record<string, unknown> = { ...map };
+        delete copy[id];
+        return copy;
+      };
+      return {
+        ...state,
+        orders: action.snapshot.orders as typeof state.orders,
+        debts: action.snapshot.debts as typeof state.debts,
+        movements: action.snapshot.movements as typeof state.movements,
+        paymentOccurrences: action.snapshot.paymentOccurrences as typeof state.paymentOccurrences,
+        reviews: {
+          ...reviewsRest,
+          orders: (action.kind === 'order' ? clearAnswer(ordersAnswers, action.id) : ordersAnswers) as typeof ordersAnswers,
+          debts: (action.kind === 'debt' ? clearAnswer(debtsAnswers, action.id) : debtsAnswers) as typeof debtsAnswers,
+          payments: (action.kind === 'payment' ? clearAnswer(paymentsAnswers, action.id) : paymentsAnswers) as typeof paymentsAnswers,
+        },
+        ui: { ...state.ui, landPending: null, land: null },
+      };
+    }
+    case 'review/setSimAbsence':
+      // مفتاح لوحة المحاكاة: يشغّل حالة الانقطاع ليجربها المالك.
+      return { ...state, reviews: { ...state.reviews, simAbsenceDays: Math.max(0, Math.round(action.days)) } };
+
+    case 'form/collectPay': {
+      /* conf93 ج1-2: الحارس قبل إنشاء العملية (مدفوعة لا ثانية). */
+      if (action.occurrence && isOccurrencePaid(state, action.occurrence)) return state;
+      const res = collectPay(action.input as CollectPayInput, state.debts, SIM_TODAY);
+      const applied = applyOwnerResult(state, res, res.payments);
+      if (!action.occurrence) return applied;
+      // conf93 ج1-4: سداد دفعة دين — حركة السداد الجديدة
+      // الأخيرة هي دفع الدفعة (في المعاملة نفسها). الدفعة على
+      // خط الدين نفسه عبر lockedDebtId في collectPay؛ والجزئي
+      // يترك باقي الخط مفتوحًا بتاريخه.
+      const added = applied.movements.slice(state.movements.length);
+      const payMv = added[added.length - 1];
+      if (!payMv) return applied;
+      return withClosedOccurrence(applied, action.occurrence, [], payMv.id);
+    }
+    case 'form/expense': {
+      /* conf93 ج1-2: منع التكرار من حالة الدفعة نفسها — دفعة
+       * مدفوعة لا تُدفع ثانية. الحارس قبل إنشاء العملية. */
+      if (action.occurrence && isOccurrencePaid(state, action.occurrence)) return state;
+      const res = expense(action.input as ExpenseInput, SIM_TODAY);
+      const applied = applyOwnerResult(state, res);
+      if (!action.occurrence) return applied;
+      // conf93 ج1-5: «آجل» ليس دفعًا — لا حركة خروج من صندوق
+      // (خط المورد فقط) فلا إغلاق. full: حركة expense تخصم
+      // الصندوق فتغلق الدفعة بمعرّفها. partial: كذلك — المدفوع
+      // الآن بمعرّف حركة pay. الحركة من الجديدة وحدها — أول
+      // حركة قديمة في الكاش لا تُعد دفع هذه الدفعة.
+      const payKind = (action.input as ExpenseInput).payKind;
+      if (payKind === 'credit') return applied;
+      const added = applied.movements.slice(state.movements.length);
+      const payMv =
+        payKind === 'partial'
+          ? added.find((m) => m.op === 'pay')
+          : added.find((m) => m.op === 'expense');
+      return withClosedOccurrence(applied, action.occurrence, [], payMv?.id);
+    }
+    case 'form/ownerMoney':
+      return applyOwnerResult(state, ownerMoney(action.input as OwnerMoneyInput, SIM_TODAY));
+    case 'form/transfer':
+      return applyOwnerResult(state, transfer(action.input as TransferInput, SIM_TODAY));
+
+    // ── «منتجاتي» (الكونسبت §9 — P-22/P-23/P-24): لا حركة مالية البتة —
+    //    حفظ منتج جديد أو تعديل قائم (R-17/INV-7: الطلبات السابقة تحفظ
+    //    نسخها فلا تتأثر)، وأرشفة وإلغاء أرشفة بلا قيد مالي. ───────────
+    case 'products/save': {
+      const p = action.product;
+      const exists = state.products.some((x) => x.id === p.id);
+      return {
+        ...state,
+        products: exists ? state.products.map((x) => (x.id === p.id ? p : x)) : [...state.products, p],
+      };
+    }
+    case 'products/archive':
+      return {
+        ...state,
+        products: state.products.map((x) => (x.id === action.id ? { ...x, archived: action.archived } : x)),
+      };
+
+    // ── المطابقة (P-50–P-53): الجولة عابرة في ui.recon، والتطبيق حركات
+    //    حقيقية — Q1 الافتتاحي بتاريخ إنشاء الصندوق وQ19 الفرق غير
+    //    المفسَّر الموسوم unexplained (عقد لوحة المؤشرات). ──────────────
+    case 'recon/start':
+      return { ...state, ui: { ...state.ui, recon: { step: 50, countings: action.countings, proposal: null, questionFund: null, unknownRemaining: 0 } } };
+    case 'recon/step':
+      return state.ui.recon ? { ...state, ui: { ...state.ui, recon: { ...state.ui.recon, ...action.patch } } } : state;
+    case 'recon/apply': {
+      const all: Movement[] = [];
+      for (const m of [...(action.opening ? [action.opening] : []), ...action.unexplained]) {
+        all.push({ ...m, id: nextMovementId([...state.movements, ...all]) });
+      }
+      return {
+        ...state,
+        movements: [...state.movements, ...all],
+        // §7.3: بعدها يصبح الصندوق معروفًا — المفتاح ينطفئ.
+        ...(action.knownFund ? { toggles: { ...state.toggles, unknownOpening: false } } : {}),
+        ui: { ...state.ui, landPending: { ids: all.map((m) => m.id), kind: 'frequent' } },
+      };
+    }
+    case 'recon/end': {
+      // الجزء 3 (§3.4): «آخر مراجعة» يُسجَّل عند «إنهاء» وحده — لا عند
+      // خروج «لاحقاً» من منتصف الجولة. والنظافة (§8): بلا فرق غير مفسَّر
+      // وبلا أسئلة فرق مفتوحة.
+      // وبلا أسئلة فرق مفتوحة. ومراجعة جديدة تبدأ نظيفة (ق2): أجوبة
+      // الطلبات والديون تُمسح بعد الإنهاء — ما بقي مفتوحاً يعود بلا
+      // جواب في الجلسة التالية.
+      const finished = state.ui.recon?.step === 53;
+      const clean = finished && (state.ui.recon?.resultLines ?? []).length === 0 && (state.ui.recon?.questionsAsked ?? 0) === 0;
+      return {
+        ...state,
+        ...(finished
+          ? {
+              reviews: {
+                ...state.reviews,
+                lastDone: SIM_TODAY,
+                lastClean: clean,
+                lastResult: [...(state.ui.recon?.resultLines ?? [])],
+                orders: {},
+                debts: {},
+                payments: {},
+              },
+            }
+          : {}),
+        ui: { ...state.ui, recon: null },
+      };
+    }
 
     // ── Movements (ر2.1 / ر2.2; the Ask drafts س6/س7 save here too) ───────
     case 'movement/save': {
@@ -96,10 +489,27 @@ export function reducer(state: SimState, action: SimAction): SimState {
         party: input.party,
         note: input.note,
         saved: true,
+        ...(input.linkedOrderId ? { linkedOrderId: input.linkedOrderId } : {}),
       };
+      // القرار 80ب — Q6: التحصيل المرتبط بطلب يخصم من خط «متبقٍ على
+      // طلب» (concept §13.4): الحركات وحدها تحرك الصناديق، والخط
+      // يقرأ خصمه من حركة التحصيل نفسها.
+      let debtsAfter = state.debts;
+      if (m.type === 'in' && m.op === 'collect' && m.linkedOrderId) {
+        debtsAfter = state.debts.map((d) =>
+          d.linkedOrderId === m.linkedOrderId && d.kind === 'saleRemainder' && !d.settled
+            ? {
+                ...d,
+                paid: Math.min(d.total, d.paid + m.amount),
+                remaining: Math.max(0, d.total - d.paid - m.amount),
+              }
+            : d,
+        );
+      }
       return {
         ...state,
         movements: [...state.movements, m],
+        debts: debtsAfter,
         // ح26/ت11: الوصل المعلّق — يفعّله LandedWatcher بعد إغلاق ورقة الحفظ.
         // الصف الجديد + الصندوق (أو الجهتان في التحويل) هي ما أثّر عليه الحفظ.
         ui: {
@@ -110,6 +520,14 @@ export function reducer(state: SimState, action: SimAction): SimState {
           },
         },
       };
+    }
+    case 'movement/undo': {
+      /* ك11 (رحلة اسأل §6): «تراجع» يعكس عملية الرحلة الواحدة — الحركة
+       * نفسها تُرفع فتعود الأرصدة كما كانت (فعل واحد، عكس واحد). لا
+       * يمسّ ديناً ولا طلباً: حركات الرحلة بلا ربط. */
+      const m = state.movements.find((x) => x.id === action.id);
+      if (!m || !m.saved) return state;
+      return { ...state, movements: state.movements.filter((x) => x.id !== action.id) };
     }
     case 'draft/save': {
       // Promoting the unsaved draft (س6: after saving the AskDraftCard the
@@ -134,9 +552,34 @@ export function reducer(state: SimState, action: SimAction): SimState {
 
     // ── Orders (ر3.1 with §2.2.5: complete → مؤكد default or اتفاق مبدئي;
     //    missing price → مسودة) ───────────────────────────────────────────
+    case 'order/edit': {
+      // R-17 (مانج): تعديل الطلب تحديث مباشر بلا حركة مالية.
+      // الحقول المتاحة حسب الحالة (قبل التسليم: البنود والسعر
+      // والتاريخ؛ ملغى: العميل والملاحظة) — القرار عند النموذج.
+      const o = state.orders.find((x) => x.id === action.id);
+      if (!o) return state;
+      return {
+        ...state,
+        orders: state.orders.map((x) =>
+          x.id === action.id
+            ? {
+                ...x,
+                ...('customer' in action.patch ? { customer: action.patch.customer! } : {}),
+                ...('content' in action.patch ? { content: action.patch.content ?? '' } : {}),
+                ...('price' in action.patch && action.patch.price != null ? { price: action.patch.price } : {}),
+                ...('dueDate' in action.patch && action.patch.dueDate ? { dueDate: action.patch.dueDate } : {}),
+                ...('lines' in action.patch && action.patch.lines ? { lines: action.patch.lines } : {}),
+              }
+            : x,
+        ),
+      };
+    }
     case 'order/save': {
       const input = action.input;
-      if (!input.customer.trim() || !input.dueDate) return state; // بلا عميل أو بلا موعد: خطأ الحقل، لا حفظ
+      // القرار 83: اسم العميل اختياري دائمًا (أُلغي E-NAME-REQUIRED-
+      // FOR-DEBT وإجبار concept 107) — المطلوب عنوان (content)
+      // وموعد أو سعر.
+      if (!input.content.trim() || !input.dueDate) return state; // القرار 83: العميل اختياري
       const missing: string[] = [];
       if (input.price === null) missing.push('السعر');
       const order: SimState['orders'][number] = {
@@ -150,20 +593,177 @@ export function reducer(state: SimState, action: SimAction): SimState {
         durationMinutes: input.durationMinutes,
         ...(input.lines?.length ? { lines: input.lines } : {}),
         status: 'scheduled', // أ2: بداية الطلب «مجدول» دائمًا — الناقص بعلم missing
+        ...(input.note ? { note: input.note } : {}),
         ...(missing.length > 0 ? { missing } : {}),
       };
       return { ...state, orders: [...state.orders, order] };
     }
-    case 'order/detrack': {
-      // ح38 — «حذف من المتتبّع»: يزيل الطلب من القائمة، ويحفظ الطلب
-      // وموضعه للتراجع (ح15 الخروج ثم ح14 الإعادة إلى المكان نفسه).
-      const idx = state.orders.findIndex((o) => o.id === action.id);
-      if (idx < 0) return state;
-      const removed = state.orders[idx]!;
+    // ── «مواعيد الدفع» (0.20.0 — القرار 81ج) ── تذكير لا
+    // قيد (PS-2): الجدولان بيانات عادية R-17. «دفعت» وحفظ
+    // العملية يغلقان الدفعة (PS-4) بمعرّف الربط.
+    case 'paymentSchedule/add': {
+      return { ...state, paymentSchedules: [...state.paymentSchedules, action.input] };
+    }
+    case 'paymentSchedule/stop': {
+      // PS-10: «أوقف الموعد» لا يحذف ما دُفع.
       return {
         ...state,
-        orders: state.orders.filter((o) => o.id !== action.id),
-        ui: { ...state.ui, lastDetrack: { order: removed, index: idx } },
+        paymentSchedules: state.paymentSchedules.map((p) =>
+          p.id === action.id ? { ...p, stoppedOn: action.stoppedOn } : p,
+        ),
+      };
+    }
+    case 'paymentSchedule/edit': {
+      // PS-9 (conf92): تعديل الموعد يسري على الدفعات القادمة وحدها.
+      // كل دفعة ماضية (dueOn < اليوم) — مفتوحة أو مدفوعة أو متخطاة —
+      // تُخزَّن بمبلغها الحالي قبل الرقعة، فتقرأها occurrencesOf
+      // المخزنةَ فلا يعاد توليدها بالمبلغ الجديد.
+      const before = state.paymentSchedules.find((p) => p.id === action.id);
+      if (!before) return state;
+      const isPast = (dueOn: string) => dueOn < SIM_TODAY;
+      const existingIds = new Set(state.paymentOccurrences.map((o) => o.id));
+      const materialized = occurrencesOf(before, state.paymentOccurrences, SIM_TODAY)
+        .filter((o) => isPast(o.dueOn) && !existingIds.has(o.id))
+        .map((o) => ({ ...o }));
+      return {
+        ...state,
+        paymentOccurrences: [...state.paymentOccurrences, ...materialized],
+        paymentSchedules: state.paymentSchedules.map((p) =>
+          p.id === action.id ? { ...p, ...action.patch } : p,
+        ),
+      };
+    }
+    case 'movement/delete': {
+      // conf92 ج1-6 — PS-7 وحدوده: حذف العملية يعيد الدفعة
+      // المرتبطة open والرصيد يعود. حركات الطلب (تسليم وقبض
+      // ودفعة مقدمة ومرتجع) لا تُحذف أبدًا — تراجعها عبر
+      // أفعال الطلب نفسها وإلا بقي الطلب بحالته بلا حركاته.
+      // وسداد الدين يعيد المتبقي على خط الدين كما كان
+      // (كاملًا كان أو جزئيًا).
+      const m = state.movements.find((x) => x.id === action.id);
+      if (!m) return state;
+      // حركات الطلب مقيّدة بالطلب: تُرفض.
+      if (m.linkedOrderId && ['deliver', 'prepayment', 'collect', 'refund'].includes(m.op)) {
+        return state;
+      }
+      // سداد دين: إعادة المتبقي بمقدار السداد.
+      let debts = state.debts;
+      if (m.linkedDebtId && (m.op === 'pay' || m.op === 'collect')) {
+        const d = debts.find((x) => x.id === m.linkedDebtId);
+        if (d) {
+          const paid = Math.max(0, d.paid - m.amount);
+          const remaining = d.total - paid;
+          debts = debts.map((x) =>
+            x.id === d.id
+              ? { ...x, paid, remaining, settled: false }
+              : x,
+          );
+        }
+      }
+      return {
+        ...state,
+        movements: state.movements.filter((x) => x.id !== action.id),
+        debts,
+        paymentOccurrences: state.paymentOccurrences.map((o) =>
+          o.linkedMovementId === action.id
+            ? ({
+                ...o,
+                state: 'open' as const,
+                linkedMovementId: null,
+              } as PaymentOccurrence)
+            : o,
+        ),
+      };
+    }
+    case 'paymentOccurrence/skip': {
+      // PS-8: «لن أدفعه هذه المرة» skipped — لا أثر مالي.
+      const existing = state.paymentOccurrences.find(
+        (o) => o.scheduleId === action.scheduleId && o.dueOn === action.dueOn,
+      );
+      const rec: PaymentOccurrence = existing
+        ? { ...existing, state: 'skipped' }
+        : {
+            id: `${action.scheduleId}:${action.dueOn}`,
+            scheduleId: action.scheduleId,
+            dueOn: action.dueOn,
+            amount: state.paymentSchedules.find((p) => p.id === action.scheduleId)?.amount ?? 0,
+            state: 'skipped',
+          };
+      return {
+        ...state,
+        paymentOccurrences: existing
+          ? state.paymentOccurrences.map((o) => (o.id === rec.id ? rec : o))
+          : [...state.paymentOccurrences, rec],
+      };
+    }
+    case 'paymentOccurrence/reopen': {
+      return {
+        ...state,
+        paymentOccurrences: state.paymentOccurrences.map((o) =>
+          o.scheduleId === action.scheduleId && o.dueOn === action.dueOn
+            ? { ...o, state: 'open', linkedMovementId: undefined }
+            : o,
+        ),
+      };
+    }
+
+    case 'order/track': {
+      // P-21: OP-TRACKER-ADD — إعادة الطلب المخفي إلى المتتبّع
+      // (عكس order/detrack ح38: يزيل علامة الإخفاء وحدها).
+      if (!state.orders.some((o) => o.id === action.id)) return state;
+      return {
+        ...state,
+        orders: state.orders.map((o) =>
+          o.id === action.id ? { ...o, hiddenFromTracker: undefined } : o,
+        ),
+      };
+    }
+    case 'order/undoDelivery': {
+      // P-75 — إلغاء التسليم: يُلغى إيراد التسليم بحركة عكسية
+      // ويعود الطلب «مجدولًا» (spec-final OP-UNDO-DELIVERY).
+      const order = state.orders.find((o) => o.id === action.id);
+      if (!order || (order.status !== 'deliveredUnpaid' && order.status !== 'completed')) return state;
+      const deliverMove = [...state.movements]
+        .reverse()
+        .find((m) => m.saved && m.linkedOrderId === order.id && m.op === 'deliver');
+      if (!deliverMove) return state;
+      const reverse = {
+        ...deliverMove,
+        id: nextMovementId(state.movements),
+        type: deliverMove.type === 'in' ? ('out' as const) : ('in' as const),
+        amount: deliverMove.amount,
+        note: 'إلغاء التسليم — حركة عكسية',
+      };
+      // OP-UNDO-DELIVERY: Q20 من كل قيد فعّال مرتبط بالتسليم —
+      // خط «متبقٍ على طلب» يُغلق معه (لا دين مفتوحًا على طلب رجع
+      // مجدولًا)؛ الدفعات المقدمة تبقى في الصندوق كما هي (المال
+      // يبقى دفعة مقدمة — spec-final OP-UNDO-DELIVERY).
+      const debtsAfterUndo = state.debts.map((d) =>
+        d.linkedOrderId === order.id && d.kind === 'saleRemainder' && !d.settled
+          ? { ...d, settled: true, remaining: 0, paid: d.total }
+          : d,
+      );
+      return {
+        ...state,
+        movements: [...state.movements, reverse],
+        debts: debtsAfterUndo,
+        orders: state.orders.map((o) =>
+          o.id === order.id ? { ...o, status: 'scheduled' as const } : o,
+        ),
+      };
+    }
+    case 'order/detrack': {
+      // ح38/مانج T31 (concept-final «الحذف من المتتبّع»: إخفاء
+      // فقط، لا يتغير أي رقم مالي) — علامة على الطلب: يختفي من
+      // المتتبّع وتبقى حركاته وسجل المبيعات وأرقامه كما هي.
+      // القوائم (OrdersScreen/TodayScreen) تقرأ العلامة وتصفّي.
+      const idx = state.orders.findIndex((o) => o.id === action.id);
+      if (idx < 0) return state;
+      return {
+        ...state,
+        orders: state.orders.map((o) =>
+          o.id === action.id ? { ...o, hiddenFromTracker: true } : o,
+        ),
       };
     }
     case 'order/retrack': {
@@ -174,28 +774,203 @@ export function reducer(state: SimState, action: SimAction): SimState {
       orders.splice(Math.min(last.index, orders.length), 0, last.order);
       return { ...state, orders, ui: { ...state.ui, lastDetrack: null } };
     }
-    case 'order/deliver': {
+    case 'order/priceFix': {
+      // P-76 (OP-PRICE-CORRECTION — بعد التسليم، تسجيل خطأ فقط):
+      // Q20 من قيد التسليم القديم وقيد Q5 جديد بالسعر الجديد
+      // بنفس تاريخ التسليم الأصلي (spec-final)، وخط «متبقٍ على
+      // طلب» يعاد فتحه بالفرق الجديد (أو يُغلق إن كفى المدفوع).
+      const order = state.orders.find((o) => o.id === action.id);
+      if (!order || order.price == null || action.price <= 0) return state;
+      if (order.status !== 'deliveredUnpaid' && order.status !== 'completed') return state;
+      const deliverMove = [...state.movements]
+        .reverse()
+        .find((m) => m.saved && m.linkedOrderId === order.id && m.op === 'deliver' && m.type === 'in');
+      if (!deliverMove) return state;
+      const paid = orderPaid(order, state.movements);
+      const reverse = {
+        ...deliverMove,
+        id: nextMovementId(state.movements),
+        type: 'out' as const,
+        amount: deliverMove.amount,
+        note: 'تصحيح السعر — عكس الإيراد السابق',
+      };
+      const correct = {
+        ...deliverMove,
+        id: nextMovementId([...state.movements, reverse]),
+        type: 'in' as const,
+        amount: action.price,
+        op: 'priceCorrection' as const,
+        note: 'تصحيح السعر — الإيراد الجديد',
+      };
+      // خط المتبقي: يعاد حسابه بالسعر الجديد (paid ثابت — القبض
+      // لا يتغير بتصحيح السعر).
+      const debts = state.debts.map((d) => {
+        if (d.linkedOrderId !== order.id || d.kind !== 'saleRemainder' || d.settled) return d;
+        const total = Math.max(0, action.price - paid);
+        return {
+          ...d,
+          total,
+          remaining: Math.max(0, total - d.paid),
+          settled: total <= d.paid,
+        };
+      });
+      const newStatus: OrderStatus =
+        paid >= action.price ? 'completed' : 'deliveredUnpaid';
+      return {
+        ...state,
+        movements: [...state.movements, reverse, correct],
+        debts,
+        orders: state.orders.map((o) =>
+          o.id === order.id ? { ...o, price: action.price, status: newStatus } : o,
+        ),
+      };
+    }
+        case 'order/deliver': {
       // ر3.3 — double fast taps are recorded once. §4.1: سُلّم وبقي مبلغ ←
-      // «مُسلّم – بانتظار الدفع»، وسُلّم ولا متبقٍ ← «مكتمل»؛ وبلا سعر لا
+      // «مُسلّم – بانتظار الدفع»، وسُلّم ولا متبقٍ ← «مكتمل».
       // تسليم (E-PRICE-REQUIRED).
       const order = state.orders.find((o) => o.id === action.id);
       if (!order || order.status !== 'scheduled' || order.price === null) return state;
       const paid = orderPaid(order, state.movements);
       const status: OrderStatus = paid >= order.price ? 'completed' : 'deliveredUnpaid';
+      // القرار 80ب — Q5: التسليم قيد: إيراد P بتاريخ اليوم (حركة
+      // deliver)، واستهلاك الدفعات المقدمة، وخط «متبقٍ على طلب»
+      // للفارق (concept §13.4). لا رقم مالي بلا حركة تفسره.
+      // القرار 83: الديون بسببها (عنوان الطلب) حين لا اسم —
+      // «تفصيل فستان، باقٍ 20.000».
+      const debtParty = order.customer?.trim() ? order.customer : order.content;
+      const fx = deliverEffect({
+        orderId: order.id,
+        customer: order.customer?.trim() || null,
+        price: order.price,
+        prepaid: paid,
+        date: SIM_TODAY,
+      });
+      let next = applyOpEffect(state, fx, debtParty);
+      if (fx.newDebt) {
+        // ربط خط المتبق بالطلب (يقرأه المرتجع وورقة الطلب).
+        const id = next.debts[next.debts.length - 1]!.id;
+        next = {
+          ...next,
+          debts: next.debts.map((d) =>
+            d.id === id ? { ...d, linkedOrderId: order.id, note: `متبقٍ على ${order.id}` } : d,
+          ),
+        };
+      }
       return {
-        ...state,
-        orders: state.orders.map((o) => (o.id === action.id ? { ...o, status } : o)),
+        ...next,
+        orders: next.orders.map((o) => (o.id === action.id ? { ...o, status } : o)),
       };
     }
-    case 'order/status': {
-      // جولة المستخدم: اعتماد طلب «يحتاج مراجعة» يرفع العلم فقط — حالة
-      // مانج تبقى «مجدول» (أ1: خمس حالات لا سادسة).
+    // ── القرار 80ب — القيود الثلاثة (Q15/Q16/Q17) ────────────
+    case 'order/cancelSale': {
+      // OP-CANCEL-SALE: قبل التسليم فقط (E-CANCEL-DELIVERED)، والإلغاء
+      // نهائي (spec-final). بلا دفعات: لا قيد وال حالة «ملغى» (13.5).
       const order = state.orders.find((o) => o.id === action.id);
-      if (!order || !order.needsReview) return state;
-      return {
-        ...state,
-        orders: state.orders.map((o) => (o.id === action.id ? { ...o, needsReview: undefined } : o)),
+      if (!order || order.status !== 'scheduled') return state;
+      const prepaid = orderPaid(order, state.movements);
+      const refund: RefundChoice =
+        action.refund.mode === 'now'
+          ? { mode: 'now', fund: action.refund.fund }
+          : { mode: 'later' };
+      const fx = cancelSaleEffect({
+        orderId: order.id,
+        customer: order.customer,
+        prepaid,
+        kept: action.kept,
+        refund,
+        date: SIM_TODAY,
+      });
+      let next = applyOpEffect(state, fx, order.customer);
+      next = {
+        ...next,
+        orders: next.orders.map((o) =>
+          o.id === action.id ? { ...o, status: 'cancelled' as OrderStatus } : o,
+        ),
       };
+      return next;
+    }
+    case 'order/return': {
+      // OP-RETURN: على مُسلَّم فقط (E-SALE-STATE)، وr ≤ صافي إيراد الطلب
+      // (E-RETURN-AMOUNT). صافي الإيراد = إيراد التسليم − مرتجعاته السابقة.
+      const order = state.orders.find((o) => o.id === action.id);
+      if (!order || (order.status !== 'deliveredUnpaid' && order.status !== 'completed')) return state;
+      const netRevenue =
+        state.movements
+          .filter((m) => m.saved && m.linkedOrderId === order.id && m.op === 'deliver')
+          .reduce((s2, m) => s2 + m.amount, 0) -
+        state.movements
+          .filter((m) => m.saved && m.linkedOrderId === order.id && m.op === 'return')
+          .reduce((s2, m) => s2 + m.amount, 0);
+      if (action.amount <= 0 || action.amount > netRevenue) return state;
+      const debt = state.debts.find(
+        (d) => d.linkedOrderId === order.id && d.kind === 'saleRemainder' && !d.settled,
+      );
+      const outstanding = debt ? debt.remaining : 0;
+      const refund: RefundChoice =
+        action.refund.mode === 'now'
+          ? { mode: 'now', fund: action.refund.fund }
+          : { mode: 'later' };
+      const fx = returnEffect({
+        orderId: order.id,
+        customer: order.customer,
+        netRevenue,
+        outstanding,
+        amount: action.amount,
+        refund,
+        date: SIM_TODAY,
+      });
+      let next = applyOpEffect(state, fx, order.customer);
+      // خصم x من خط «متبقٍ على طلب» إن وُجد
+      if (debt && fx.receivableDelta) {
+        const paid = debt.paid - fx.receivableDelta;
+        next = {
+          ...next,
+          debts: next.debts.map((d) =>
+            d.id === debt.id
+              ? { ...d, paid, remaining: Math.max(0, d.total - paid) }
+              : d,
+          ),
+        };
+      }
+      // الطلب المكتمل قد يصير «مُسلَّم – بانتظار الدفع» إن عاد له متبقٍ
+      if (order.status === 'completed' && debt && outstanding < action.amount) {
+        next = {
+          ...next,
+          orders: next.orders.map((o) =>
+            o.id === order.id ? { ...o, status: 'deliveredUnpaid' as OrderStatus } : o,
+          ),
+        };
+      }
+      return next;
+    }
+    case 'debt/writeoff': {
+      // OP-WRITE-OFF (Q17): على أي خط «لك» مفتوح، a ≤ المتبقي.
+      const debt = state.debts.find((d) => d.id === action.debtId);
+      if (!debt || debt.settled || debt.side !== 'forYou') return state;
+      if (action.amount <= 0 || action.amount > debt.remaining) return state;
+      const fx = writeoffEffect({
+        debtId: debt.id,
+        party: debt.party,
+        amount: action.amount,
+        lineKind:
+          debt.kind === 'saleRemainder' || debt.kind === 'priorReceivable' || debt.kind === 'loan'
+            ? debt.kind
+            : 'saleRemainder',
+        orderId: debt.linkedOrderId,
+        date: SIM_TODAY,
+      });
+      let next = applyOpEffect(state, fx, debt.party);
+      const paid = debt.paid + action.amount;
+      next = {
+        ...next,
+        debts: next.debts.map((d) =>
+          d.id === debt.id
+            ? { ...d, paid, remaining: Math.max(0, d.total - paid) }
+            : d,
+        ),
+      };
+      return next;
     }
 
     // ── Debts (ر2.3) ──────────────────────────────────────────────────────
@@ -248,7 +1023,7 @@ export function reducer(state: SimState, action: SimAction): SimState {
     case 'delivery/create': {
       const d: SimState['deliveries'][number] = {
         id: nextDeliveryId(state.deliveries),
-        owner: state.project === 'reef' ? 'حلويات بيت الريف' : 'ورشة الياسمين',
+        owner: state.project === 'reef' ? 'حلويات بيت الريف' : 'Zman Greens',
         from: action.input.from,
         to: action.input.to,
         date: action.input.date,
@@ -526,7 +1301,23 @@ export function reducer(state: SimState, action: SimAction): SimState {
       if (kind === 'tab') {
         return {
           ...state,
-          ui: { ...state.ui, screen: action.screen, navKind: 'tab', prevScreen: null, navStack: [], ...seenLog, search: '' },
+          // البند 166: كل مخرج إلى شاشة يفرّغ سلسلة الأوراق كلها —
+          // لا تبقى ورقة مركّبة فوق شاشة التبويب الجديدة.
+          ui: {
+            ...state.ui,
+            screen: action.screen,
+            navKind: 'tab',
+            prevScreen: null,
+            navStack: [],
+            ...seenLog,
+            search: '',
+            // قرار 21 (سوق v1): المربع الموسّع يُطوى مع كل انتقال،
+            // وآخر شاشة تصفح سوق تُحدَّث إن كانت الوجهة سوقاً.
+            searchOpen: false,
+            ...(MARKET_BROWSE_SCREENS.includes(action.screen) ? { lastMarketScreen: action.screen } : {}),
+            sheet: null,
+            sheetStack: [],
+          },
         };
       }
       // forward — دفع الشاشة المغادَرة (أو from الصريح) على السلسلة.
@@ -541,6 +1332,16 @@ export function reducer(state: SimState, action: SimAction): SimState {
           navStack: [...state.ui.navStack, from],
           ...seenLog,
           search: '',
+          // قرار 21 (سوق v1): طيّ البحث الموسّع وتحديث آخر شاشة تصفح سوق.
+          searchOpen: false,
+          ...(MARKET_BROWSE_SCREENS.includes(action.screen) ? { lastMarketScreen: action.screen } : {}),
+          // البند 166 (مسار العلّة O-14 ← O-05): الانتقال الأمامي من ورقة
+          // إلى شاشة كان يترك الورقة التحتية مركّبة فوق الشاشة الجديدة
+          // (طلب 1192 فوق نموذج الحجز تحجب «التالي») — الشاشة الجديدة لا
+          // يعلوها شيء. «ورقة فوق ورقة» نفسها لا يمسّها هذا: إغلاق العليا
+          // يعيد التحتية (عقد 2a251561 في ui/openSheet فوق).
+          sheet: null,
+          sheetStack: [],
         },
       };
     }
@@ -549,6 +1350,12 @@ export function reducer(state: SimState, action: SimAction): SimState {
       // وما تحتها يبقى فيصلح الرجوع الثاني (كان M5 ح09 يعيّن null فيتوقف
       // الرجوع بعد مستوى واحد). prevScreen يظل رأس السلسلة الصحيح.
       if (state.ui.prevScreen === null) return state;
+      // أدواتي-1 (MICRO-TOOLS-1.0 §5.8): الخروج من أداة التسعير بتغيير
+      // لم يُحفظ يسأل أولاً — يسري على زر الرجوع ورجوع النظام وسحب
+      // الحافة (كلها تمر من هنا) — والتجاهل يمر بpricing/exitDiscard.
+      if (state.ui.screen === 'pricingTool' && state.pricing.dirty) {
+        return { ...state, pricing: { ...state.pricing, exitAsk: true } };
+      }
       const navStack = state.ui.navStack.slice(0, -1);
       const prevScreen = navStack.length ? navStack[navStack.length - 1] : null;
       return {
@@ -561,6 +1368,13 @@ export function reducer(state: SimState, action: SimAction): SimState {
           navStack,
           // S3 (K1.3): مغادرة الشاشة تمسح البحث المعتمد.
           search: '',
+          // قرار 21 (سوق v1): الرجوع يطوي البحث الموسّع ويحدّث آخر
+          // شاشة تصفح سوق إن كانت الوجهة سوقاً.
+          searchOpen: false,
+          ...(MARKET_BROWSE_SCREENS.includes(state.ui.prevScreen) ? { lastMarketScreen: state.ui.prevScreen } : {}),
+          // البند 166: الرجوع مخرج إلى شاشة — السلسلة تُفرّغ كلها.
+          sheet: null,
+          sheetStack: [],
         },
       };
     }
@@ -570,6 +1384,12 @@ export function reducer(state: SimState, action: SimAction): SimState {
       return { ...state, ui: { ...state.ui, search: action.query } };
     case 'ui/searchClear':
       return state.ui.search ? { ...state, ui: { ...state.ui, search: '' } } : state;
+    case 'ui/searchOpen':
+      // قرار 21 (سوق v1): المربع الموسّع صفحة فوق الشاشة — شريط التبويبات
+      // يخفي طوال البحث (K1.3).
+      return state.ui.searchOpen ? state : { ...state, ui: { ...state.ui, searchOpen: true } };
+    case 'ui/searchClose':
+      return state.ui.searchOpen ? { ...state, ui: { ...state.ui, searchOpen: false } } : state;
     case 'ui/askPrefill':
       return { ...state, ui: { ...state.ui, askPrefill: action.question } };
     case 'settings/apply':
@@ -583,19 +1403,54 @@ export function reducer(state: SimState, action: SimAction): SimState {
       if (state.ui.ordersView === action.view) return state;
       return { ...state, ui: { ...state.ui, ordersView: action.view } };
     case 'ui/openListing':
-      return { ...state, ui: { ...state.ui, openListing: action.id, sheet: null } };
+      // البند 166: كان يصفّر sheet وحده ويترك sheetStack — فتعود ورقة
+      // ميتة فوق الشاشة بعد إغلاق القصة. القصة تركيب بلا سلسلة: فتحها
+      // يفرّغ السلسلة كلها مع الورقة الحية.
+      return { ...state, ui: { ...state.ui, openListing: action.id, sheet: null, sheetStack: [] } };
     case 'ui/accountPanel':
       // المجموعة 3 (MAIN-SCREENS §5): فتح لوحة الحساب من مربع الحساب
       // وإغلاقها من كل طريق (الستار/السحب/Escape/زر الإغلاق/رجوع أندرويد
       // عبر جسر التاريخ).
       if (state.ui.accountPanel === action.open) return state;
       return { ...state, ui: { ...state.ui, accountPanel: action.open } };
-    case 'ui/openSheet':
+    case 'ui/openSheet': {
       // ت17/4.2 — فتح ورقة Ask يقرأ الجواب فيمحو نقطة غير المقروء.
+      // FLASH-AUDIT-1 (الوكيل الثالث — طبقة الأوراق): ورقة فوق ورقة تُدفع
+      // سابقتها على sheetStack بدل استبدالها فورًا (القياس الحي: الورقة
+      // التحتية تُحذف من DOM في أول عينة بعد اللمسة، وإغلاق العليا كان
+      // يمحو الكل). أوراق السوق وحدها تبقى استبدالًا: أوراقها الحية في
+      // MarketSheets تقرأ ui.sheet مباشرة فلا تحمل سلسلة.
+      const market = (s: string | null) => s !== null && s.startsWith('market-');
+      if (action.id === null) {
+        const stack = state.ui.sheetStack;
+        const under = stack.length ? stack[stack.length - 1]! : null;
+        return {
+          ...state,
+          ui: { ...state.ui, sheet: under, sheetStack: stack.slice(0, -1) },
+        };
+      }
+      if (market(action.id) || market(state.ui.sheet)) {
+        return {
+          ...state,
+          ui: { ...state.ui, sheet: action.id, sheetStack: [], ...(action.id === 'ask' ? { askUnread: false } : {}) },
+        };
+      }
+      // الجزء 3 (§8): فتح نموذج سؤال فرق في جلسة مطابقة يُسجَّل — مراجعة
+      // العودة «نظيفة» فقط بلا فرق غير مفسَّر وبلا أي سؤال منها.
+      const askedDiffForm = state.ui.recon !== null && action.id !== null && action.id.includes(':recon:');
       return {
         ...state,
-        ui: { ...state.ui, sheet: action.id, ...(action.id === 'ask' ? { askUnread: false } : {}) },
+        ui: {
+          ...state.ui,
+          sheet: action.id,
+          sheetStack: state.ui.sheet !== null ? [...state.ui.sheetStack, state.ui.sheet] : state.ui.sheetStack,
+          ...(action.id === 'ask' ? { askUnread: false } : {}),
+          ...(askedDiffForm
+            ? { recon: { ...state.ui.recon!, questionsAsked: (state.ui.recon!.questionsAsked ?? 0) + 1 } }
+            : {}),
+        },
       };
+    }
     case 'ui/askSubmit':
       return { ...state, ui: { ...state.ui, askPending: action.question, askResult: null } };
     case 'ui/askAnswered':
@@ -786,11 +1641,12 @@ export function reducer(state: SimState, action: SimAction): SimState {
     case 'project/quickCreate':
       return deliveryReducer(state, action);
 
-    default:
+    default: {
       // S-سوق (مواصفة السوق): كل أفعال السوق في مخفّضها الخاص؛ وما تبقى
       // (أفعال التوصيل غير المذكورة أعلاه مثل delivery/projectLocation)
       // يبقى كما كان — لا فعل.
-      return action.type.startsWith('market/') ? marketReducer(state, action as Parameters<typeof marketReducer>[1]) : state;
+      return action.type.startsWith('market/') ? marketReducer(state, action as Parameters<typeof marketReducer>[1]) : action.type.startsWith('pricing/') ? pricingReducer(state, action as Parameters<typeof pricingReducer>[1]) : state;
+    }
   }
 }
 

@@ -21,8 +21,10 @@ import {
   BackIcon,
 } from '@micro/ds';
 import { useState } from 'react';
+import { arabicCount } from '../../lib/arabicCount';
 import { useSim, useSimDispatch } from '../../state/store';
 import { bookingNumber, driverNumber } from '../../data/bookings';
+import { OWNER_CONTACT_PHONE } from '../../data/contact';
 import {
   ActivityLogOf,
   ContactBarOf,
@@ -51,12 +53,12 @@ export function DriverBookingScreen() {
     );
   }
 
-  const project = b.project === 'yasmine' ? 'ورشة الياسمين للخياطة' : 'حلويات بيت الريف';
+  const project = b.project === 'yasmine' ? 'Zman Greens' : 'حلويات بيت الريف';
   const driver = liveDriver(state.bookingDrivers, b.driverId);
   const driverName = driver?.name ?? driverNumber(b.driverId);
   const kindLabel = b.kind === 'toCustomer' ? 'توصيل لعميل' : b.kind === 'pickup' ? 'إحضار أغراض' : 'يوم كامل';
   // 13.4.2: رسالة السائق إلى صاحب المشروع.
-  const waMessage = `مرحبا صاحب مشروع ${project}، معك ${driverName}، السائق رقم ${driverNumber(b.driverId)} على Micro. بخصوص طلب التوصيل رقم ${bookingNumber(b.id)} من ${project}، من ${b.from.area} ${b.to ? `لـ${b.to.area} ` : ''}.\n`;
+  const waMessage = `مرحبا صاحب مشروع ${project}، معك ${driverName}، السائق رقم ${driverNumber(b.driverId)} على مايكرو. بخصوص طلب التوصيل رقم ${bookingNumber(b.id)} من ${project}، من ${b.from.area} ${b.to ? `لـ${b.to.area} ` : ''}.\n`;
 
   const actions: Record<string, () => void> = {
     وافق: () => dispatch({ type: 'ui/openSheet', id: `accept:${b.id}` }),
@@ -115,7 +117,7 @@ export function DriverBookingScreen() {
           actions={actions}
           contactBar={
             <ContactBar
-              value={state.bookingDrivers.find((d) => d.id === b.driverId) === null ? '' : projectPhoneOf(b)}
+              value={state.bookingDrivers.find((d) => d.id === b.driverId) === null ? '' : projectPhoneOf()}
               label={project}
               showNumber={false}
               message={waMessage}
@@ -138,7 +140,7 @@ export function DriverBookingScreen() {
                   x.deliveryDate.split('T')[0] === day,
               );
               return same.length
-                ? `لديك يوم ${weekdayDateDisplay(day)} ${same.length} حجوزات.`
+                ? `لديك يوم ${weekdayDateDisplay(day)} ${arabicCount(same.length, { one: 'حجز', two: 'حجزان', few: 'حجوزات', many: 'حجزاً' })}.`
                 : `لا حجوزات لديك يوم ${weekdayDateDisplay(day)}.`;
             })()}
           </p>
@@ -154,7 +156,7 @@ export function DriverBookingScreen() {
               caption="صاحب المشروع"
             />
           </Surface>
-          <ContactBarOf phone={projectPhoneOf(b)} name={project} message={waMessage} density="large" />
+          <ContactBarOf phone={projectPhoneOf()} name={project} message={waMessage} density="large" />
         </Section>
 
         <Section label="الطلب">
@@ -215,9 +217,10 @@ export function DriverBookingScreen() {
   );
 }
 
-/** هاتف صاحب المشروع في بيانات المحاكاة (الورشة). */
-function projectPhoneOf(b: { project: string }): string {
-  return b.project === 'yasmine' ? '0791112233' : '0785550142';
+/** هاتف صاحب المشروع في بيانات المحاكاة — رقم المالك المشترك للتواصل
+ * (قرار المالك: كل رقم يُتصل به في المحاكاة رقم المالك نفسه). */
+function projectPhoneOf(): string {
+  return OWNER_CONTACT_PHONE;
 }
 
 function DriverMenuSheet({

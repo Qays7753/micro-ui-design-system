@@ -58,7 +58,7 @@ export function Statement({
         ref={ref}
         id={id}
         style={style}
-        className={['mds-statement', 'mds-statement--empty', className].filter(Boolean).join(' ')}
+        className={['mds-statement', className].filter(Boolean).join(' ')}
         data-ds-check="statement"
         {...rest}
       >
@@ -128,7 +128,7 @@ function StatementLine({ row }: { row: StatementRow }) {
         {row.amount?.unknown ? (
           <span className="mds-statement-unknown mds-type-caption">{t('manage.unknownBalance')}</span>
         ) : (
-          <Money value={row.amount?.value ?? 0} />
+          <Money value={row.amount?.value ?? 0} direction={row.amount?.direction} />
         )}
       </span>
     </span>

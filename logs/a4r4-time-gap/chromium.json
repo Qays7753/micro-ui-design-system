@@ -1,0 +1,456 @@
+{
+ "chromium/w360": [
+  {
+   "label": "slot-picker",
+   "holder": "SPAN.mds-slot-picker-slot-label",
+   "text": "9:00 ص",
+   "letter": "ص",
+   "gapPx": 3
+  },
+  {
+   "label": "slot-picker",
+   "holder": "SPAN.mds-slot-picker-slot-label",
+   "text": "10:30 ص",
+   "letter": "ص",
+   "gapPx": 3
+  },
+  {
+   "label": "slot-picker",
+   "holder": "SPAN.mds-slot-picker-slot-label",
+   "text": "11:00 ص",
+   "letter": "ص",
+   "gapPx": 3
+  },
+  {
+   "label": "slot-picker",
+   "holder": "SPAN.mds-slot-picker-slot-label",
+   "text": "4:00 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "slot-picker",
+   "holder": "SPAN.mds-slot-picker-slot-label",
+   "text": "5:30 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "slot-picker",
+   "holder": "SPAN.mds-slot-picker-slot-label",
+   "text": "6:00 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline",
+   "holder": "SPAN.mds-day-timeline-moment-chip-text",
+   "text": "4:00 م · سلمى الحوراني",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline",
+   "holder": "SPAN.mds-day-timeline-moment-chip-text",
+   "text": "4:00 م · سلمى الحوراني",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "08:00 ص",
+   "letter": "ص",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "09:00 ص",
+   "letter": "ص",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "10:00 ص",
+   "letter": "ص",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "11:00 ص",
+   "letter": "ص",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "12:00 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "01:00 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "02:00 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "03:00 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "04:00 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "05:00 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "06:00 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "07:00 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "08:00 ص",
+   "letter": "ص",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "09:00 ص",
+   "letter": "ص",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "10:00 ص",
+   "letter": "ص",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "11:00 ص",
+   "letter": "ص",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "12:00 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "01:00 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "02:00 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "03:00 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "04:00 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "05:00 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "06:00 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "07:00 م",
+   "letter": "م",
+   "gapPx": 3
+  }
+ ],
+ "chromium/w360/verdict": "PASS: 32 gaps > 0 (min 3px)",
+ "chromium/w320": [
+  {
+   "label": "slot-picker",
+   "holder": "SPAN.mds-slot-picker-slot-label",
+   "text": "9:00 ص",
+   "letter": "ص",
+   "gapPx": 3
+  },
+  {
+   "label": "slot-picker",
+   "holder": "SPAN.mds-slot-picker-slot-label",
+   "text": "10:30 ص",
+   "letter": "ص",
+   "gapPx": 3
+  },
+  {
+   "label": "slot-picker",
+   "holder": "SPAN.mds-slot-picker-slot-label",
+   "text": "11:00 ص",
+   "letter": "ص",
+   "gapPx": 3
+  },
+  {
+   "label": "slot-picker",
+   "holder": "SPAN.mds-slot-picker-slot-label",
+   "text": "4:00 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "slot-picker",
+   "holder": "SPAN.mds-slot-picker-slot-label",
+   "text": "5:30 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "slot-picker",
+   "holder": "SPAN.mds-slot-picker-slot-label",
+   "text": "6:00 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline",
+   "holder": "SPAN.mds-day-timeline-moment-chip-text",
+   "text": "4:00 م · سلمى الحوراني",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline",
+   "holder": "SPAN.mds-day-timeline-moment-chip-text",
+   "text": "4:00 م · سلمى الحوراني",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "08:00 ص",
+   "letter": "ص",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "09:00 ص",
+   "letter": "ص",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "10:00 ص",
+   "letter": "ص",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "11:00 ص",
+   "letter": "ص",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "12:00 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "01:00 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "02:00 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "03:00 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "04:00 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "05:00 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "06:00 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "07:00 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "08:00 ص",
+   "letter": "ص",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "09:00 ص",
+   "letter": "ص",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "10:00 ص",
+   "letter": "ص",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "11:00 ص",
+   "letter": "ص",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "12:00 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "01:00 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "02:00 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "03:00 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "04:00 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "05:00 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "06:00 م",
+   "letter": "م",
+   "gapPx": 3
+  },
+  {
+   "label": "day-timeline-hour",
+   "holder": "DIV.mds-day-timeline-hour",
+   "text": "07:00 م",
+   "letter": "م",
+   "gapPx": 3
+  }
+ ],
+ "chromium/w320/verdict": "PASS: 32 gaps > 0 (min 3px)"
+}

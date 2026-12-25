@@ -55,13 +55,15 @@ export function AmountField({
     .join(' ');
 
   // §1.3-5: raw digits while focused; on blur the Money grouping without
-  // the unit — MANAGE §3.2 (ق2): ALWAYS 3 fraction digits («2.5» → «2.500»)
-  // through formatMoney's detailed mode; on focus it returns to the raw
-  // digits (§1.3-5).
+  // the unit — 79(ز)/ف2: ALWAYS 3 fraction digits («2.5» → «2.500») with
+  // the thousands grouping, through formatMoney's ONE rule; on focus it
+  // returns to the raw digits (§1.3-5).
   const display = focused || value === ''
     ? value
-    : formatMoney(value, { mode: 'detailed', texts: getMoneyTexts() }).int
-      + formatMoney(value, { mode: 'detailed', texts: getMoneyTexts() }).frac;
+    : (() => {
+        const r = formatMoney(value, { texts: getMoneyTexts() });
+        return r.int + r.frac;
+      })();
 
   // MANAGE §3.2: «−» is refused at typing AND pasting — a raw value
   // carrying a negative sign refuses the whole change (ق1: pasting «−5»

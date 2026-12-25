@@ -103,11 +103,9 @@ function MarketCardGarden() {
           <ListingCard
             label="كراتين شحن مضلعة 40×30 سم"
             image={BOX}
-            aspect="square"
+            aspect="4:3"
             price={{ prefix: 'من', amount: 12.5, unit: 'الكرتونة' }}
-            lines={['أقل طلب: 10 كراتين', 'خلدا، عمان']}
-            postedAt="منذ 3 ساعات"
-            delivers
+            lines={['خلدا، عمان']}
             verified
             tag={{ label: 'جديد', fullLabel: 'إعلان جديد' }}
             saved={saved}
@@ -117,10 +115,9 @@ function MarketCardGarden() {
           <ListingCard
             label="خيط بوليستر 5000 م"
             image={BOX}
-            aspect="square"
+            aspect="4:3"
             price={{ byRequest: true }}
             lines={['عمان']}
-            postedAt="منذ يوم"
             stale
             notice={{ label: 'تغيّر السعر', tone: 'waiting' }}
             onPress={() => { setSavePresses((n) => n + 1); }}
@@ -447,7 +444,7 @@ function M09Detail() {
             <h2 className="mds-section-title mds-type-title-section lab-m09-title">{NAME}</h2>
             <p className="mds-type-caption lab-m09-caption">الإعلان 20931 · منذ 3 ساعات · شوهد 320 مرة</p>
             <Surface className="lab-m09-price">
-              <Money value={12.5} mode="detailed" size="lg" />
+              <Money value={12.5} size="lg" />
               <span className="mds-type-body lab-m09-unit">/ كرتونة</span>
               <div className="lab-m09-calc">
                 <QuantityStepper
@@ -458,7 +455,7 @@ function M09Detail() {
                   onChange={setQty}
                 />
                 <p className="mds-type-body-strong">
-                  {t('market.estimate')} <Money value={estimate} mode="detailed" />
+                  {t('market.estimate')} <Money value={estimate} />
                 </p>
                 <p className="mds-type-caption lab-m09-caption">{t('market.nonBinding')}</p>
               </div>

@@ -1,0 +1,238 @@
+{
+  "chromium": {
+    "goto_market": true,
+    "m09": {
+      "vw": 360,
+      "screen": "marketListing",
+      "layerAttr": "enter-forward",
+      "h1": "تفاصيل الإعلان",
+      "tiles": [],
+      "barText": "وورشة الياسمين للخياطةمالكتفاصيل الإعلاناسأل"
+    },
+    "back_visible": true,
+    "after_back": {
+      "vw": 360,
+      "screen": "market",
+      "layerAttr": "enter-back",
+      "h1": "السوقاضغط للبحث في السوق",
+      "tiles": [
+        {
+          "label": "أضف إعلاناً",
+          "pressed": false
+        },
+        {
+          "label": "إعلاناتي",
+          "pressed": false
+        },
+        {
+          "label": "المحفوظة",
+          "pressed": false
+        },
+        {
+          "label": "التغليف",
+          "pressed": false
+        },
+        {
+          "label": "مواد غذائية",
+          "pressed": false
+        },
+        {
+          "label": "معدات مطاعم",
+          "pressed": false
+        },
+        {
+          "label": "العدد",
+          "pressed": false
+        },
+        {
+          "label": "التنظيف",
+          "pressed": false
+        },
+        {
+          "label": "الصيانة",
+          "pressed": false
+        },
+        {
+          "label": "معدات صناعية",
+          "pressed": false
+        }
+      ],
+      "barText": "السوقاضغط للبحث في السوقاسأل"
+    },
+    "events": [
+      {
+        "type": "pointerdown",
+        "cls": "[object SVGAnimatedString]",
+        "pid": 5,
+        "x": 320,
+        "y": 28,
+        "t": 7761,
+        "dt": 7761
+      },
+      {
+        "type": "touchstart",
+        "cls": "[object SVGAnimatedString]",
+        "pid": null,
+        "x": NaN,
+        "y": NaN,
+        "t": 7762,
+        "dt": 7762
+      },
+      {
+        "type": "pointerup",
+        "cls": "[object SVGAnimatedString]",
+        "pid": 5,
+        "x": 320,
+        "y": 28,
+        "t": 7762,
+        "dt": 7762
+      },
+      {
+        "type": "mousedown",
+        "cls": "mds-quick-actions-tile",
+        "pid": null,
+        "x": 320,
+        "y": 28,
+        "t": 7806,
+        "dt": 7806
+      },
+      {
+        "type": "mouseup",
+        "cls": "mds-quick-actions-tile",
+        "pid": null,
+        "x": 320,
+        "y": 28,
+        "t": 7806,
+        "dt": 7806
+      },
+      {
+        "type": "click",
+        "cls": "mds-quick-actions-tile",
+        "pid": 5,
+        "x": 320,
+        "y": 28,
+        "t": 7806,
+        "dt": 7806
+      }
+    ],
+    "t0": 7732.5
+  },
+  "webkit": {
+    "goto_market": true,
+    "m09": {
+      "vw": 360,
+      "screen": "marketListing",
+      "layerAttr": "enter-forward",
+      "h1": "تفاصيل الإعلان",
+      "tiles": [],
+      "barText": "وورشة الياسمين للخياطةمالكتفاصيل الإعلاناسأل"
+    },
+    "back_visible": true,
+    "after_back": {
+      "vw": 360,
+      "screen": "market",
+      "layerAttr": "enter-back",
+      "h1": "السوقاضغط للبحث في السوق",
+      "tiles": [
+        {
+          "label": "أضف إعلاناً",
+          "pressed": false
+        },
+        {
+          "label": "إعلاناتي",
+          "pressed": false
+        },
+        {
+          "label": "المحفوظة",
+          "pressed": false
+        },
+        {
+          "label": "التغليف",
+          "pressed": false
+        },
+        {
+          "label": "مواد غذائية",
+          "pressed": false
+        },
+        {
+          "label": "معدات مطاعم",
+          "pressed": false
+        },
+        {
+          "label": "العدد",
+          "pressed": false
+        },
+        {
+          "label": "التنظيف",
+          "pressed": false
+        },
+        {
+          "label": "الصيانة",
+          "pressed": false
+        },
+        {
+          "label": "معدات صناعية",
+          "pressed": false
+        }
+      ],
+      "barText": "السوقاضغط للبحث في السوقاسأل"
+    },
+    "events": [
+      {
+        "type": "pointerdown",
+        "cls": "[object SVGAnimatedString]",
+        "pid": 2,
+        "x": 320,
+        "y": 27,
+        "t": 8182,
+        "dt": 8182
+      },
+      {
+        "type": "touchstart",
+        "cls": "[object SVGAnimatedString]",
+        "pid": null,
+        "x": NaN,
+        "y": NaN,
+        "t": 8182,
+        "dt": 8182
+      },
+      {
+        "type": "pointerup",
+        "cls": "[object SVGAnimatedString]",
+        "pid": 2,
+        "x": 320,
+        "y": 27,
+        "t": 8183,
+        "dt": 8183
+      },
+      {
+        "type": "mousedown",
+        "cls": "mds-quick-actions-tile",
+        "pid": null,
+        "x": 320,
+        "y": 27,
+        "t": 8334,
+        "dt": 8334
+      },
+      {
+        "type": "mouseup",
+        "cls": "mds-quick-actions-tile",
+        "pid": null,
+        "x": 320,
+        "y": 27,
+        "t": 8336,
+        "dt": 8336
+      },
+      {
+        "type": "click",
+        "cls": "mds-quick-actions-tile",
+        "pid": 1,
+        "x": 320,
+        "y": 27,
+        "t": 8336,
+        "dt": 8336
+      }
+    ],
+    "t0": 8139
+  }
+}

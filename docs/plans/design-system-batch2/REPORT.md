@@ -368,7 +368,16 @@
 | 96 | `DriverCard` | أ9 (DELIVERY 3.1 §2.1.1، د3) |
 | 97 | `NextActionCard` | أ10 (DELIVERY 3.1 §2.1.3، د3) |
 | 98 | `SidePanel` | لوحة الحساب (ACCOUNT-PANEL-1.0 §ج — قرار المالك 2026-12-06: مكوّن جديد في القائمة المغلقة، وحدة أ16 في PLAN-DELIVERY) |
+| 99 | `AskReplies` | 5.6 «اسأل مايكرو» (القرار 84 — إذن المالك 22/12/2026 بمكوّن جديد في القائمة المغلقة مع `AskDraftCard`؛ بُني في d22db00f §4.1) |
+| 100 | `ToolRow` | 0.21.0 (micro-r3-2/1-orders §1 + micro-r3-2/3-market §1.3 — الوكيل الرابع) |
+| 101 | `BeforeAfter` | 0.21.0 (micro-r3-2/4-edit-movement §1/§3/§7 — إذن المالك 2026-12-24 بالقرار 89 بمكوّنات جديدة في القائمة المغلقة: ChartBalance وToolRow وBeforeAfter وPhotoCrop؛ بناها الوكيل الثالث في 1d7e65ed) |
+| 102 | `PhotoCrop` | 0.21.0 (micro-r3-2/4-edit-movement — إذن المالك بالقرار 89 نفسه) |
+| 103 | `StartArt` | 0.21.0 (micro-final/2-start §11.1 — إذن المالك بالقرار 87 بمكوّنات جديدة في القائمة المغلقة: Switch وStartArt وStartCard وStepList وChartQuad وChartRing وChartTanks) |
+| 104 | `StartCard` | 0.21.0 (micro-final/2-start §11.1 — إذن المالك بالقرار 87 نفسه) |
+| 105 | `StepList` | 0.21.0 (micro-final/2-start §11.1 — إذن المالك بالقرار 87 نفسه) |
 
+> الصفوف 101–105 هي مكوّنات 0.21.0 المأذونة بالقرارين 87 و89 (BeforeAfter وPhotoCrop من 89، والثلاثة البدئية من 87) — أُضيفت هنا في جولة الوكيل الأول (إغلاق البند 205) بعد أن كانت مبنية في الشجرة بلا صفوف، فبوابة ds-structure تعلّمها من هنا حصراً.
+>
 > الصفوف 88–93 هي ستّية MB5 (MANAGE-COMPONENTS-SPECS §2.2–§2.9): بناها الوكيل الثاني بدوراتها الموثقة في REPORT-B (QuickActions 1761fb5d، ChoiceGrid a87c3beb، NameField ed6e05f2، DateLine 7d2ee78b، ثم LineItemRow وReviewCard). أُضيفت هنا في جولة الوكيل الأول (إغلاق البوابات الساكنة) — كانت مبنية في الشجرة ولم تكن في هذا الجدول، فبوابة ds-structure تعلّمها من هنا حصرًا.
 
 ## المرحلة 3ب — الملحق 1.7

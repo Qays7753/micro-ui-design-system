@@ -115,7 +115,6 @@ export function Radio({
   const classes = [
     'mds-radio',
     disabled ? 'mds-radio--disabled' : '',
-    state === 'error' ? 'mds-radio--error' : '',
     className,
   ]
     .filter(Boolean)

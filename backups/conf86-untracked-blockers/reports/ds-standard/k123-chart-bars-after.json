@@ -1,0 +1,1093 @@
+{
+  "phase": "after",
+  "engines": {
+    "chromium": {
+      "days": {
+        "labelsText": [
+          "23/11",
+          "24/11",
+          "25/11",
+          "26/11",
+          "27/11",
+          "28/11",
+          "29/11"
+        ],
+        "slotW": 42,
+        "plotH": 160,
+        "barWs": [
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24
+        ],
+        "gaps": [
+          18,
+          18,
+          18,
+          18,
+          18,
+          18
+        ],
+        "zeroDeltaFromPosBarBase": null,
+        "zeroTop": null,
+        "labels": [
+          {
+            "text": "23/11",
+            "top": 140,
+            "bottom": 160,
+            "clipped": false,
+            "crossesNegBar": null
+          },
+          {
+            "text": "24/11",
+            "top": 140,
+            "bottom": 160,
+            "clipped": false,
+            "crossesNegBar": null
+          },
+          {
+            "text": "25/11",
+            "top": 140,
+            "bottom": 160,
+            "clipped": false,
+            "crossesNegBar": null
+          },
+          {
+            "text": "26/11",
+            "top": 140,
+            "bottom": 160,
+            "clipped": false,
+            "crossesNegBar": null
+          },
+          {
+            "text": "27/11",
+            "top": 140,
+            "bottom": 160,
+            "clipped": false,
+            "crossesNegBar": null
+          },
+          {
+            "text": "28/11",
+            "top": 140,
+            "bottom": 160,
+            "clipped": false,
+            "crossesNegBar": null
+          },
+          {
+            "text": "29/11",
+            "top": 140,
+            "bottom": 160,
+            "clipped": false,
+            "crossesNegBar": null
+          }
+        ],
+        "negBarBottomFromPlotTop": null,
+        "lowestBarBottomFromPlotTop": 80280.1,
+        "negValueText": null
+      },
+      "net": {
+        "labelsText": [
+          "أ 20",
+          "أ 21",
+          "أ 22",
+          "أ 23",
+          "أ 24",
+          "أ 25"
+        ],
+        "slotW": 49,
+        "plotH": 160,
+        "barWs": [
+          24,
+          24,
+          24,
+          24,
+          24,
+          24
+        ],
+        "gaps": [
+          25,
+          25,
+          25,
+          25,
+          25
+        ],
+        "zeroDeltaFromPosBarBase": 1,
+        "zeroTop": 102.3,
+        "labels": [
+          {
+            "text": "أ 20",
+            "top": 140,
+            "bottom": 160,
+            "clipped": false,
+            "crossesNegBar": false
+          },
+          {
+            "text": "أ 21",
+            "top": 140,
+            "bottom": 160,
+            "clipped": false,
+            "crossesNegBar": false
+          },
+          {
+            "text": "أ 22",
+            "top": 140,
+            "bottom": 160,
+            "clipped": false,
+            "crossesNegBar": false
+          },
+          {
+            "text": "أ 23",
+            "top": 140,
+            "bottom": 160,
+            "clipped": false,
+            "crossesNegBar": false
+          },
+          {
+            "text": "أ 24",
+            "top": 140,
+            "bottom": 160,
+            "clipped": false,
+            "crossesNegBar": false
+          },
+          {
+            "text": "أ 25",
+            "top": 140,
+            "bottom": 160,
+            "clipped": false,
+            "crossesNegBar": false
+          }
+        ],
+        "negBarBottomFromPlotTop": 140,
+        "lowestBarBottomFromPlotTop": 80570.1,
+        "negValueText": "−35.000دخارج 35 دينار"
+      },
+      "all": [
+        {
+          "labelsText": [
+            "23/11",
+            "24/11",
+            "25/11"
+          ],
+          "slotW": 98,
+          "plotH": 160,
+          "barWs": [
+            24,
+            24,
+            24
+          ],
+          "gaps": [
+            74,
+            74
+          ],
+          "zeroDeltaFromPosBarBase": null,
+          "zeroTop": null,
+          "labels": [
+            {
+              "text": "23/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "24/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "25/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            }
+          ],
+          "negBarBottomFromPlotTop": null,
+          "lowestBarBottomFromPlotTop": 79384.1,
+          "negValueText": null
+        },
+        {
+          "labelsText": [
+            "23/11",
+            "24/11",
+            "25/11",
+            "26/11",
+            "27/11",
+            "28/11",
+            "29/11"
+          ],
+          "slotW": 42,
+          "plotH": 160,
+          "barWs": [
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "gaps": [
+            18,
+            18,
+            18,
+            18,
+            18,
+            18
+          ],
+          "zeroDeltaFromPosBarBase": null,
+          "zeroTop": null,
+          "labels": [
+            {
+              "text": "23/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "24/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "25/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "26/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "27/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "28/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "29/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            }
+          ],
+          "negBarBottomFromPlotTop": null,
+          "lowestBarBottomFromPlotTop": 80280.1,
+          "negValueText": null
+        },
+        {
+          "labelsText": [
+            "أ 20",
+            "أ 21",
+            "أ 22",
+            "أ 23",
+            "أ 24",
+            "أ 25"
+          ],
+          "slotW": 49,
+          "plotH": 160,
+          "barWs": [
+            24,
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "gaps": [
+            25,
+            25,
+            25,
+            25,
+            25
+          ],
+          "zeroDeltaFromPosBarBase": 1,
+          "zeroTop": 102.3,
+          "labels": [
+            {
+              "text": "أ 20",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": false
+            },
+            {
+              "text": "أ 21",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": false
+            },
+            {
+              "text": "أ 22",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": false
+            },
+            {
+              "text": "أ 23",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": false
+            },
+            {
+              "text": "أ 24",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": false
+            },
+            {
+              "text": "أ 25",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": false
+            }
+          ],
+          "negBarBottomFromPlotTop": 140,
+          "lowestBarBottomFromPlotTop": 80570.1,
+          "negValueText": "−35.000دخارج 35 دينار"
+        },
+        {
+          "labelsText": [
+            "23/11",
+            "24/11",
+            "25/11",
+            "26/11",
+            "27/11",
+            "28/11",
+            "29/11"
+          ],
+          "slotW": 42,
+          "plotH": 160,
+          "barWs": [
+            24,
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "gaps": [
+            18,
+            18,
+            18,
+            60,
+            18
+          ],
+          "zeroDeltaFromPosBarBase": null,
+          "zeroTop": null,
+          "labels": [
+            {
+              "text": "23/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "24/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "25/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "26/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "27/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "28/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "29/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            }
+          ],
+          "negBarBottomFromPlotTop": null,
+          "lowestBarBottomFromPlotTop": 80864.1,
+          "negValueText": null
+        },
+        {
+          "labelsText": [
+            "23/11",
+            "24/11",
+            "25/11",
+            "26/11",
+            "27/11",
+            "28/11",
+            "29/11"
+          ],
+          "slotW": 42,
+          "plotH": 160,
+          "barWs": [
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "gaps": [
+            18,
+            18,
+            18,
+            18,
+            18,
+            18
+          ],
+          "zeroDeltaFromPosBarBase": null,
+          "zeroTop": null,
+          "labels": [
+            {
+              "text": "23/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "24/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "25/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "26/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "27/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "28/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "29/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            }
+          ],
+          "negBarBottomFromPlotTop": null,
+          "lowestBarBottomFromPlotTop": 83194.1,
+          "negValueText": null
+        }
+      ]
+    },
+    "webkit": {
+      "days": {
+        "labelsText": [
+          "23/11",
+          "24/11",
+          "25/11",
+          "26/11",
+          "27/11",
+          "28/11",
+          "29/11"
+        ],
+        "slotW": 42,
+        "plotH": 160,
+        "barWs": [
+          24,
+          24,
+          24,
+          24,
+          24,
+          24,
+          24
+        ],
+        "gaps": [
+          18,
+          18,
+          18,
+          18,
+          18,
+          18
+        ],
+        "zeroDeltaFromPosBarBase": null,
+        "zeroTop": null,
+        "labels": [
+          {
+            "text": "23/11",
+            "top": 140,
+            "bottom": 160,
+            "clipped": false,
+            "crossesNegBar": null
+          },
+          {
+            "text": "24/11",
+            "top": 140,
+            "bottom": 160,
+            "clipped": false,
+            "crossesNegBar": null
+          },
+          {
+            "text": "25/11",
+            "top": 140,
+            "bottom": 160,
+            "clipped": false,
+            "crossesNegBar": null
+          },
+          {
+            "text": "26/11",
+            "top": 140,
+            "bottom": 160,
+            "clipped": false,
+            "crossesNegBar": null
+          },
+          {
+            "text": "27/11",
+            "top": 140,
+            "bottom": 160,
+            "clipped": false,
+            "crossesNegBar": null
+          },
+          {
+            "text": "28/11",
+            "top": 140,
+            "bottom": 160,
+            "clipped": false,
+            "crossesNegBar": null
+          },
+          {
+            "text": "29/11",
+            "top": 140,
+            "bottom": 160,
+            "clipped": false,
+            "crossesNegBar": null
+          }
+        ],
+        "negBarBottomFromPlotTop": null,
+        "lowestBarBottomFromPlotTop": 80162.6,
+        "negValueText": null
+      },
+      "net": {
+        "labelsText": [
+          "أ 20",
+          "أ 21",
+          "أ 22",
+          "أ 23",
+          "أ 24",
+          "أ 25"
+        ],
+        "slotW": 49,
+        "plotH": 160,
+        "barWs": [
+          24,
+          24,
+          24,
+          24,
+          24,
+          24
+        ],
+        "gaps": [
+          25,
+          25,
+          25,
+          25,
+          25
+        ],
+        "zeroDeltaFromPosBarBase": 1,
+        "zeroTop": 102.3,
+        "labels": [
+          {
+            "text": "أ 20",
+            "top": 140,
+            "bottom": 160,
+            "clipped": false,
+            "crossesNegBar": false
+          },
+          {
+            "text": "أ 21",
+            "top": 140,
+            "bottom": 160,
+            "clipped": false,
+            "crossesNegBar": false
+          },
+          {
+            "text": "أ 22",
+            "top": 140,
+            "bottom": 160,
+            "clipped": false,
+            "crossesNegBar": false
+          },
+          {
+            "text": "أ 23",
+            "top": 140,
+            "bottom": 160,
+            "clipped": false,
+            "crossesNegBar": false
+          },
+          {
+            "text": "أ 24",
+            "top": 140,
+            "bottom": 160,
+            "clipped": false,
+            "crossesNegBar": false
+          },
+          {
+            "text": "أ 25",
+            "top": 140,
+            "bottom": 160,
+            "clipped": false,
+            "crossesNegBar": false
+          }
+        ],
+        "negBarBottomFromPlotTop": 140,
+        "lowestBarBottomFromPlotTop": 80452.6,
+        "negValueText": "−35.000دخارج 35 دينار"
+      },
+      "all": [
+        {
+          "labelsText": [
+            "23/11",
+            "24/11",
+            "25/11"
+          ],
+          "slotW": 98,
+          "plotH": 160,
+          "barWs": [
+            24,
+            24,
+            24
+          ],
+          "gaps": [
+            74,
+            74
+          ],
+          "zeroDeltaFromPosBarBase": null,
+          "zeroTop": null,
+          "labels": [
+            {
+              "text": "23/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "24/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "25/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            }
+          ],
+          "negBarBottomFromPlotTop": null,
+          "lowestBarBottomFromPlotTop": 79265.6,
+          "negValueText": null
+        },
+        {
+          "labelsText": [
+            "23/11",
+            "24/11",
+            "25/11",
+            "26/11",
+            "27/11",
+            "28/11",
+            "29/11"
+          ],
+          "slotW": 42,
+          "plotH": 160,
+          "barWs": [
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "gaps": [
+            18,
+            18,
+            18,
+            18,
+            18,
+            18
+          ],
+          "zeroDeltaFromPosBarBase": null,
+          "zeroTop": null,
+          "labels": [
+            {
+              "text": "23/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "24/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "25/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "26/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "27/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "28/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "29/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            }
+          ],
+          "negBarBottomFromPlotTop": null,
+          "lowestBarBottomFromPlotTop": 80162.6,
+          "negValueText": null
+        },
+        {
+          "labelsText": [
+            "أ 20",
+            "أ 21",
+            "أ 22",
+            "أ 23",
+            "أ 24",
+            "أ 25"
+          ],
+          "slotW": 49,
+          "plotH": 160,
+          "barWs": [
+            24,
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "gaps": [
+            25,
+            25,
+            25,
+            25,
+            25
+          ],
+          "zeroDeltaFromPosBarBase": 1,
+          "zeroTop": 102.3,
+          "labels": [
+            {
+              "text": "أ 20",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": false
+            },
+            {
+              "text": "أ 21",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": false
+            },
+            {
+              "text": "أ 22",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": false
+            },
+            {
+              "text": "أ 23",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": false
+            },
+            {
+              "text": "أ 24",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": false
+            },
+            {
+              "text": "أ 25",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": false
+            }
+          ],
+          "negBarBottomFromPlotTop": 140,
+          "lowestBarBottomFromPlotTop": 80452.6,
+          "negValueText": "−35.000دخارج 35 دينار"
+        },
+        {
+          "labelsText": [
+            "23/11",
+            "24/11",
+            "25/11",
+            "26/11",
+            "27/11",
+            "28/11",
+            "29/11"
+          ],
+          "slotW": 42,
+          "plotH": 160,
+          "barWs": [
+            24,
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "gaps": [
+            18,
+            18,
+            18,
+            60,
+            18
+          ],
+          "zeroDeltaFromPosBarBase": null,
+          "zeroTop": null,
+          "labels": [
+            {
+              "text": "23/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "24/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "25/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "26/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "27/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "28/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "29/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            }
+          ],
+          "negBarBottomFromPlotTop": null,
+          "lowestBarBottomFromPlotTop": 80746.6,
+          "negValueText": null
+        },
+        {
+          "labelsText": [
+            "23/11",
+            "24/11",
+            "25/11",
+            "26/11",
+            "27/11",
+            "28/11",
+            "29/11"
+          ],
+          "slotW": 42,
+          "plotH": 160,
+          "barWs": [
+            24,
+            24,
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "gaps": [
+            18,
+            18,
+            18,
+            18,
+            18,
+            18
+          ],
+          "zeroDeltaFromPosBarBase": null,
+          "zeroTop": null,
+          "labels": [
+            {
+              "text": "23/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "24/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "25/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "26/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "27/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "28/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            },
+            {
+              "text": "29/11",
+              "top": 140,
+              "bottom": 160,
+              "clipped": false,
+              "crossesNegBar": null
+            }
+          ],
+          "negBarBottomFromPlotTop": null,
+          "lowestBarBottomFromPlotTop": 83077.1,
+          "negValueText": null
+        }
+      ]
+    }
+  }
+}

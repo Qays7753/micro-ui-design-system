@@ -57,4 +57,35 @@ describe('ChartRanked (BATCH2-SPECS §8.3 + MANAGE 3.12)', () => {
     expect(container.querySelector('.mds-chart-ranked-value')).toBeNull();
     expect(container.querySelectorAll('.mds-chart-ranked-bar').length).toBe(5);
   });
+
+  it('خ5: مع إخفاء المبالغ لا يبقى رقم في اسم قارئ الشاشة (لوحة §3.8)', () => {
+    const { container } = render(
+      <ChartRanked items={[{ label: 'مخبز الأصيل', value: 1840 }, { label: 'مطعم الديوان', value: 860 }]} hidden />,
+    );
+    const root = container.querySelector('[role="img"]') as HTMLElement;
+    expect(root.getAttribute('aria-label')).not.toMatch(/\d/);
+    expect(root.getAttribute('aria-label')).toContain('مخبز الأصيل');
+    // ظاهرة: القيم باقية في الاسم
+    const { container: shown } = render(
+      <ChartRanked items={[{ label: 'مخبز الأصيل', value: 1840 }, { label: 'مطعم الديوان', value: 860 }]} />,
+    );
+    expect((shown.querySelector('[role="img"]') as HTMLElement).getAttribute('aria-label')).toContain('1840');
+  });
+});
+
+
+describe('ChartRanked القرار 85 (§2.4)', () => {
+  it('direction colors the WRITTEN value alone; the bars keep the identity colors', () => {
+    const { container } = render(
+      <ChartRanked
+        items={[
+          { label: 'فستان سهرة', value: 480, direction: 'in' },
+          { label: 'تقصير بنطال', value: 100 },
+        ]}
+      />,
+    );
+    const values = container.querySelectorAll('.mds-chart-ranked-value .mds-money');
+    expect(values[0]?.classList.contains('mds-money--in')).toBe(true);
+    expect(values[1]?.classList.contains('mds-money--in')).toBe(false);
+  });
 });

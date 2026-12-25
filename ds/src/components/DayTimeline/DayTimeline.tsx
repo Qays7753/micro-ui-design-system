@@ -149,9 +149,14 @@ export function DayTimeline({
                         >
                           <span className="mds-day-timeline-moment-dot" aria-hidden="true" />
                           {/* R3 (check 21): the moment's time digits
-                              isolated LTR, the · and label outside. */}
+                              isolated LTR, the · and label outside.
+                              جولة 0.20.0 (الفراغ الضائع): الرقاقة flex،
+                              فالنص الخام بعد bdi يصبح بنداً مستقلاً
+                              يُقصّ فراغه — النص كله في عنصر واحد داخلها. */}
                           <span className="mds-day-timeline-moment-chip">
-                            {item.time ? <>{IsolatedText({ text: `${item.time} · ` })}</> : null}{item.label}
+                            <span className="mds-day-timeline-moment-chip-text">
+                              {item.time ? <>{IsolatedText({ text: `${item.time} · ` })}</> : null}{item.label}
+                            </span>
                           </span>
                         </button>
                       );

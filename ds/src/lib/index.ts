@@ -3,6 +3,7 @@
  * No Arabic strings here: all user-visible words live in src/i18n/ar.ts.
  */
 export {
+  formatCount,
   formatMoney,
   type DebtSide,
   type MoneyAriaTexts,
@@ -49,14 +50,12 @@ export {
   type SheetLayerInfo,
 } from './layers';
 export {
-  formatManageMoney,
   formatManageDate,
   formatManagePeriod,
   formatManageAge,
   manageAgeText,
   type ManageAge,
   type ManageAgeKey,
-  type ManageMoneyMode,
   type ManagePeriodKind,
 } from './format-manage';
 export type { ButtonVariant, DataState, Density, Size } from './types';

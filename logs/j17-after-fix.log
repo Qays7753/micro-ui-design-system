@@ -1,0 +1,21 @@
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+== chromium: 8/8 green
+  [ok ] mds-up-normal :: max-old-after-120=0, max-new-before-60=0, old-start=1, new-end=1, frames=86
+  [ok ] mds-down-normal :: max-old-after-120=0, max-new-before-60=0, old-start=1, new-end=1, frames=86
+  [ok ] mds-up-attr :: max-old-after-120=0, max-new-before-60=n/a (reduced: no delay), old-start=1, new-end=1, frames=86
+  [ok ] mds-up-media :: max-old-after-120=0, max-new-before-60=n/a (reduced: no delay), old-start=1, new-end=1, frames=86
+  [ok ] sim-up-normal :: max-old-after-120=0, max-new-before-60=0, old-start=1, new-end=1, frames=85
+  [ok ] sim-down-normal :: max-old-after-120=0, max-new-before-60=0, old-start=1, new-end=1, frames=85
+  [ok ] sim-up-attr :: max-old-after-120=0, max-new-before-60=n/a (reduced: no delay), old-start=1, new-end=1, frames=85
+  [ok ] sim-up-media :: max-old-after-120=0, max-new-before-60=n/a (reduced: no delay), old-start=1, new-end=1, frames=85
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+== webkit: 8/8 green
+  [ok ] mds-up-normal :: max-old-after-120=0, max-new-before-60=0, old-start=0.993, new-end=1, frames=83
+  [ok ] mds-down-normal :: max-old-after-120=0, max-new-before-60=0, old-start=0.989, new-end=1, frames=85
+  [ok ] mds-up-attr :: max-old-after-120=0, max-new-before-60=n/a (reduced: no delay), old-start=1, new-end=1, frames=85
+  [ok ] mds-up-media :: max-old-after-120=0, max-new-before-60=n/a (reduced: no delay), old-start=1, new-end=1, frames=85
+  [ok ] sim-up-normal :: max-old-after-120=0, max-new-before-60=0, old-start=1, new-end=1, frames=78
+  [ok ] sim-down-normal :: max-old-after-120=0, max-new-before-60=0, old-start=1, new-end=1, frames=78
+  [ok ] sim-up-attr :: max-old-after-120=0, max-new-before-60=n/a (reduced: no delay), old-start=1, new-end=1, frames=75
+  [ok ] sim-up-media :: max-old-after-120=0, max-new-before-60=n/a (reduced: no delay), old-start=0.999, new-end=1, frames=73
+J17 VALUE-SWAP: ALL GREEN (المحركان، القنوات الثلاث، mds وsim)

@@ -76,15 +76,31 @@ describe('طبقة بيانات التوصيل 3.3 — الحجوزات والس
     expect(BOOKINGS.filter((b) => !b.to?.mapLocation && !b.from.mapLocation).length).toBeGreaterThan(0);
   });
 
-  it('سائق جديد قيد المراجعة لا يظهر في الدليل (قرار 14)', () => {
+  it('سائق جديد قيد المراجعة لا يظهر في الدليل (قرار 14) — وعشرة سائقين بترتيب أرقامهم (قرار 76)', () => {
     const muhannad = driverById('D-1061');
     expect(muhannad.rating).toEqual({ isNew: true });
     expect(muhannad.status).toBe('pendingReview');
     expect(muhannad.submittedAt).toBeTruthy();
     const directory = directoryDrivers();
-    expect(directory.map((d) => d.id)).toEqual(['D-1042', 'D-1055']);
-    expect(BOOKING_DRIVERS.length).toBe(3);
-    expect(BOOKING_DRIVERS.map((d: BookingDriver) => d.id)).toEqual(['D-1042', 'D-1055', 'D-1061']);
+    // القرار 76: عشرة رجال — الموقوف (D-1068) والجديد (D-1061) خارج الدليل
+    // والباقي الثمانية المستقبِلون بترتيب أرقامهم.
+    expect(directory.map((d) => d.id)).toEqual(
+      ['D-1042', 'D-1047', 'D-1050', 'D-1053', 'D-1055', 'D-1058', 'D-1064', 'D-1072'],
+    );
+    expect(BOOKING_DRIVERS.length).toBe(10);
+    expect(BOOKING_DRIVERS.map((d: BookingDriver) => d.id)).toEqual(
+      ['D-1042', 'D-1047', 'D-1050', 'D-1053', 'D-1055', 'D-1058', 'D-1061', 'D-1064', 'D-1068', 'D-1072'],
+    );
+    // تنوّع القرار 76: أربعة أنواع مركبات، وواحد موقوف بخط ثابت، وواحد بلا تقييم.
+    expect(new Set(BOOKING_DRIVERS.map((d: BookingDriver) => d.vehicle.kind)).size).toBe(4);
+    expect(BOOKING_DRIVERS.filter((d: BookingDriver) => d.status === 'paused').map((d: BookingDriver) => d.id)).toEqual(['D-1068']);
+    expect(BOOKING_DRIVERS.filter((d: BookingDriver) => 'isNew' in d.rating).map((d: BookingDriver) => d.id)).toEqual(['D-1061']);
+    const rated = BOOKING_DRIVERS.filter(
+      (d: BookingDriver): d is BookingDriver & { rating: { value: number; count: number; deliveries: number } } =>
+        !('isNew' in d.rating),
+    );
+    expect(rated.length).toBe(9);
+    expect(rated.every((d) => d.rating.value >= 3.9 && d.rating.value <= 4.9)).toBe(true);
   });
 
   it('يوم كامل واحد على الأقل بتسمياته الخاصة', () => {
@@ -269,7 +285,7 @@ describe('3.4 — بطاقة الخطوة التالية (صاحب المشرو�
   it('ص2/ص3: بانتظار موافقتك — بالسعرين حين وُجد متوقع، وبالسعر وحده وإلا', () => {
     const c2 = nextActionCard(byId('B-20925'), 'owner');
     expect(c2.id).toBe('ص2');
-    expect(c2.sentence).toBe('وافق عمر الزعبي، لكن بـ 3.500 د بدل 3 د.');
+    expect(c2.sentence).toBe('وافق عمر الزعبي، لكن بـ 3.500 د بدل 3.000 د.');
     expect(c2.primary).toEqual({ kind: 'action', label: 'وافق بـ 3.500 د' });
     expect(c2.secondary).toEqual(['ارفض']);
     const c3 = nextActionCard(byId('B-20918'), 'owner');
@@ -333,7 +349,7 @@ describe('3.4 — بطاقة الخطوة التالية (صاحب المشرو�
   it('ص11: وصل — سطر المبلغ عند التسليم والإغلاق بعد 24 ساعة', () => {
     const card = nextActionCard(byId('B-20822'), 'owner');
     expect(card.id).toBe('ص11');
-    expect(card.sentence).toBe('سجّل عمر الزعبي التسليم 27/11/2026 10:15 ص. واستلم 12 د.');
+    expect(card.sentence).toBe('سجّل عمر الزعبي التسليم 27/11/2026 10:15 ص. واستلم 12.000 د.');
     expect(card.primary).toEqual({ kind: 'action', label: 'كل شيء سليم' });
     expect(card.secondary).toEqual(['هناك مشكلة']);
     expect(card.explanation).toContain('يصير الحجز «مكتملاً» 28/11/2026 10:15 ص.');
@@ -374,7 +390,7 @@ describe('3.4 — بطاقة الخطوة التالية (صاحب المشرو�
     expect(nextActionCard(byId('B-20790'), 'driver').codBlock).toBeNull();
     // وبلا تسليم من السائق: «لدى {السائق} {المبلغ}.»
     const unHanded = { ...byId('B-20790'), cod: { ...byId('B-20790').cod!, driverHandedToOwner: false } };
-    expect(nextActionCard(unHanded, 'owner').codBlock).toEqual({ line: 'لدى عمر الزعبي 6 د.', button: 'استلمت المبلغ' });
+    expect(nextActionCard(unHanded, 'owner').codBlock).toEqual({ line: 'لدى عمر الزعبي 6.000 د.', button: 'استلمت المبلغ' });
     // الحالة غير النهائية لا كتلة فيها
     expect(nextActionCard(byId('B-20876'), 'owner').codBlock).toBeNull();
   });
@@ -408,7 +424,7 @@ describe('3.4.2 — بطاقة الخطوة التالية (السائق س1–�
   it('س1: طلب جديد — «وافق» رئيسيًا و«اعتذر» ثانويًا', () => {
     const card = nextActionCard(byId('B-20931'), 'driver');
     expect(card.id).toBe('س1');
-    expect(card.sentence).toBe('طلب جديد من ورشة الياسمين.');
+    expect(card.sentence).toBe('طلب جديد من Zman Greens.');
     expect(card.primary).toEqual({ kind: 'action', label: 'وافق' });
     expect(card.secondary).toEqual(['اعتذر']);
   });
@@ -418,7 +434,7 @@ describe('3.4.2 — بطاقة الخطوة التالية (السائق س1–�
     expect(card.id).toBe('س2');
     expect(card.sentence).toBe('وافقت بـ 3.500 د.');
     expect(card.primary).toBeNull();
-    expect(card.explanation).toContain('بانتظار موافقة ورشة الياسمين على السعر');
+    expect(card.explanation).toContain('بانتظار موافقة Zman Greens على السعر');
   });
 
   it('س3: مؤكد قبل الجلب — «اسأل عن» ContactBar في الثانوي', () => {
@@ -451,7 +467,7 @@ describe('3.4.2 — بطاقة الخطوة التالية (السائق س1–�
     expect(card.sentence).toBe('الغرض معك.');
     expect(card.primary).toEqual({ kind: 'action', label: 'وصّلت' });
     expect(card.secondary).toEqual(['تعذّر التسليم']);
-    expect(card.explanation).toContain('استلم 5 د قبل التسليم.');
+    expect(card.explanation).toContain('استلم 5.000 د قبل التسليم.');
     expect(card.explanation).toContain('في ماركا الشمالية، عمّان.');
   });
 
@@ -495,7 +511,7 @@ describe('3.4.2 — بطاقة الخطوة التالية (السائق س1–�
   it('س9: «لم يحضر» ضمن مهلة الاعتراض — «غير صحيح» و«استلمت الغرض»', () => {
     const card = nextActionCard(byId('B-20770'), 'driver');
     expect(card.id).toBe('س9');
-    expect(card.sentence).toBe('سجّل ورشة الياسمين أنك لم تحضر.');
+    expect(card.sentence).toBe('سجّل Zman Greens أنك لم تحضر.');
     expect(card.primary).toEqual({ kind: 'action', label: 'غير صحيح' });
     expect(card.secondary).toEqual(['استلمت الغرض']);
     // بعد اعتراضه أو مضي المهلة → س11
@@ -515,7 +531,7 @@ describe('3.4.2 — بطاقة الخطوة التالية (السائق س1–�
     const card = nextActionCard(byId('B-20790'), 'driver');
     expect(card.id).toBe('س11');
     expect(card.sentence).toBe('اكتمل.');
-    expect(card.explanation).toBe('قيّمك ورشة الياسمين 5 من 5.');
+    expect(card.explanation).toBe('قيّمك Zman Greens 5 من 5.');
     expect(card.primary).toBeNull(); // سلّم المبلغ ولم يؤكد المالك بعد — لا زر للسائق
     const doneNoMoney = nextActionCard(byId('B-20801'), 'driver');
     expect(doneNoMoney.id).toBe('س11');
@@ -572,13 +588,15 @@ describe('اصطلاحات العرض', () => {
     expect(driverNumber('D-1042')).toBe('1042');
   });
 
-  it('المال بالفلس (ج3 compact): فلوس بثلاث خانات حين توجد وبلا خانات حين صفراً، بفاصل آلاف وبلا د (الوحدة عند من يستدعيها، قرار 25: trimZeros مهجور)', () => {
+  it('المال بالفلس (ج3، 79ز/ف2): ثلاث خانات دائماً وفاصل آلاف وبلا د — الشكل الواحد من منسّق المكتبة (الوحدة عند من يستدعيها)', () => {
     expect(moneyD(3500)).toBe('3.500');
-    expect(moneyD(3000)).toBe('3');
+    expect(moneyD(3000)).toBe('3.000');
+    expect(moneyD(0)).toBe('0.000');
     expect(moneyD(2750)).toBe('2.750');
     expect(moneyD(125)).toBe('0.125');
     expect(moneyD(1472500)).toBe('1,472.500');
-    expect(moneyD(-3500)).toBe('-3.500');
+    expect(moneyD(1472000)).toBe('1,472.000');
+    expect(moneyD(-3500)).toBe('−3.500');
   });
 
   it('الوقت 12 ساعة بص/م والتاريخ DD/MM/YYYY بأرقام غربية', () => {

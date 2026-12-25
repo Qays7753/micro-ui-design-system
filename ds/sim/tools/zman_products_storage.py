@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """zman_products_storage.py — كتابة منتجات Zman ورفع نسخة البيانات إلى 5."""
+import os
 
-P_PRODUCTS = '/home/z/my-project/micro-ui-design-system/ds/sim/src/data/products.ts'
-P_STORAGE = '/home/z/my-project/micro-ui-design-system/ds/sim/src/state/storage.ts'
+HERE = os.path.dirname(os.path.abspath(__file__))
+P_PRODUCTS = os.path.join(HERE, '..', 'src', 'data', 'products.ts')
+P_STORAGE = os.path.join(HERE, '..', 'src', 'state', 'storage.ts')
 
 NEW_SEED = '''/**
  * بذرة المنتجات — من عالم Zman Greens (القرار 92: توزيعات عصاريات

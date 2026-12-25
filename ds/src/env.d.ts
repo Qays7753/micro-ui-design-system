@@ -11,3 +11,11 @@
  * stays browser-only.
  */
 declare const process: { env: { NODE_ENV?: string } };
+
+/* conf97 ب2 (المختبر): رسومات SVG من art/ تُستورد كما هي بـ?raw
+   — vite يحوّلها نصًا، والمختبر يحقنها بdangerouslySetInnerHTML
+   (المحتوى من المستودع نفسه). */
+declare module '*.svg?raw' {
+  const content: string;
+  export default content;
+}

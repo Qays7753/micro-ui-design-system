@@ -24,6 +24,9 @@ export declare const MOTION: {
         readonly exit: "cubic-bezier(.4,0,1,1)";
         readonly move: "cubic-bezier(.65,0,.35,1)";
         readonly linear: "linear";
+        readonly "chart-balance": "cubic-bezier(.2, 0, 0, 1)";
+        readonly "chart-draw": "cubic-bezier(.5, 0, .2, 1)";
+        readonly "chart-grow": "cubic-bezier(.3, .9, .4, 1)";
     };
     readonly "press-scale": {
         readonly surface: 0.98;
@@ -78,6 +81,13 @@ export declare const MOTION: {
         readonly appear: 200;
         readonly morph: 280;
         readonly "labels-in": 120;
+        readonly balance: 480;
+        readonly change: 600;
+        readonly detail: 150;
+        readonly grow: 900;
+        readonly ring: 1000;
+        readonly step: 80;
+        readonly wave: 6000;
     };
     readonly track: {
         readonly fill: 280;
@@ -126,6 +136,9 @@ export declare const MOTION: {
         readonly tick: 60000;
     };
     readonly keyboard: 280;
+    readonly ask: {
+        readonly "receipt-hold": 420;
+    };
     readonly brand: {
         readonly "offset-max": 32;
         readonly welcome: {
@@ -222,6 +235,11 @@ export declare const MOTION: {
         readonly scale: 1.04;
         readonly elevation: "float";
     };
+    readonly "bell-swing": {
+        readonly ms: 480;
+        readonly "from-deg": 14;
+    };
+    readonly "start-art-welcome-cycle": 10000;
 };
 /** ح41 — the invite (K1.5): the ladder's brand.invite family verbatim. */
 export declare const MOTION_INVITE: {

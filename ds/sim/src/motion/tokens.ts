@@ -30,7 +30,10 @@ export const MOTION = {
     "micro": "cubic-bezier(.22,1,.36,1)",
     "exit": "cubic-bezier(.4,0,1,1)",
     "move": "cubic-bezier(.65,0,.35,1)",
-    "linear": "linear"
+    "linear": "linear",
+    "chart-balance": "cubic-bezier(.2, 0, 0, 1)",
+    "chart-draw": "cubic-bezier(.5, 0, .2, 1)",
+    "chart-grow": "cubic-bezier(.3, .9, .4, 1)"
   },
   "press-scale": {
     "surface": 0.98,
@@ -84,7 +87,14 @@ export const MOTION = {
   "chart": {
     "appear": 200,
     "morph": 280,
-    "labels-in": 120
+    "labels-in": 120,
+    "balance": 480,
+    "change": 600,
+    "detail": 150,
+    "grow": 900,
+    "ring": 1000,
+    "step": 80,
+    "wave": 6000
   },
   "track": {
     "fill": 280,
@@ -133,6 +143,9 @@ export const MOTION = {
     "tick": 60000
   },
   "keyboard": 280,
+  "ask": {
+    "receipt-hold": 420
+  },
   "brand": {
     "offset-max": 32,
     "welcome": {
@@ -228,7 +241,12 @@ export const MOTION = {
   "drag-lift": {
     "scale": 1.04,
     "elevation": "float"
-  }
+  },
+  "bell-swing": {
+    "ms": 480,
+    "from-deg": 14
+  },
+  "start-art-welcome-cycle": 10000
 } as const;
 
 /** §8.3 — رموز أخرى تضيفها طبقة الحركة (مقاسة من عائلاتها في tokens.json). */

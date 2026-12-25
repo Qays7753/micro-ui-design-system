@@ -92,6 +92,15 @@ function Cell({ cell, numeric }: { cell: DataTableCell; numeric: boolean }) {
       </td>
     );
   }
+  if (typeof cell === 'object' && cell !== null && 'money' in cell) {
+    // القرار 85 §2.4: a cell that IS an amount with its meaning — the
+    // months table's «موجب أخضر، سالب أحمر و«−»» — through Money.
+    return (
+      <td className={cellClass}>
+        <Money value={cell.money} direction={cell.direction} />
+      </td>
+    );
+  }
   return <td className={cellClass}>{cell}</td>;
 }
 

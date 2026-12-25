@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, StrictMode } from 'react';
 import { render, fireEvent, waitFor, cleanup, act } from '@testing-library/react';
 import { describe, expect, it, vi, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -33,6 +33,30 @@ describe('Sheet (BRIEF 23.11, 23.15)', () => {
     ).toBe(false);
     expect(container.querySelector('.mds-sheet-body')?.textContent).toBe('body');
     expect(SheetStates).toContain('open');
+  });
+
+  it('entry motion lives in the package (ح05 — the host-check proof)', () => {
+    // النقل (الجزء 2): دخول الورقة وخروجها ودرجاتهما المقصّرة في Sheet.css
+    // نفسها — التطبيق الفارغ يرى الحركة نفسها التي تراها المحاكاة، بلا
+    // MotionProvider ولا CSS تطبيق. الأسماء عقد: جسر التركيز بعد الفتح
+    // (sheetMotionBridge في التطبيق) يستمع إليها على animationend.
+    const css = readFileSync(join(__dirname, 'Sheet.css'), 'utf8');
+    // ح05: اللوحة تصعد من أسفل الشاشة والستار يتلاشى معها — lg 360 ميكرو.
+    expect(css).toContain('@keyframes mds-sheet-in');
+    expect(css).toContain('@keyframes mds-sheet-scrim-in');
+    expect(css).toMatch(/\.mds-sheet \.mds-sheet-panel\s*\{[\s\S]*?animation: mds-sheet-in var\(--mds-motion-duration-lg\) var\(--mds-motion-ease-micro\)/);
+    expect(css).toMatch(/\.mds-sheet \.mds-sheet-scrim\s*\{[\s\S]*?animation: mds-sheet-scrim-in var\(--mds-motion-duration-lg\) var\(--mds-motion-ease-micro\)/);
+    // السحب أثناء الدخول يلغي الحركة فورًا (لا شيء يمنع اللمس 3.5-1).
+    expect(css).toMatch(/\.mds-sheet--dragging \.mds-sheet-panel\s*\{[\s\S]*?animation: none/);
+    // القناتان المقصّرتان (البند 204 نصيب الأول — بوابة ds-motion): التقليل
+    // يقف بحركة صفرية — الظهور والإغلاق فوريان والمكوّن يسد مسار «غير
+    // المتحرك» بنفسه (animation: none في القناتين، والمكوّن ينهي الإغلاق
+    // فوراً في Sheet.tsx).
+    expect(css).toContain("[data-ds-motion-reduced='true'] .mds-sheet .mds-sheet-panel");
+    expect(css).toContain('@media (prefers-reduced-motion: reduce)');
+    expect(css).toMatch(/\[data-ds-motion-reduced='true'\] \.mds-sheet \.mds-sheet-panel\s*\{[\s\S]*?animation: none/);
+    // لا قيمة خام: كل مدة ومنحنى من رموز motion.
+    expect(css).not.toMatch(/animation[^;]*\b\d{3,}ms/);
   });
 
   it('carries the layer of its level (23.15)', () => {
@@ -92,6 +116,21 @@ describe('Sheet (BRIEF 23.11, 23.15)', () => {
       await waitFor(() => expect(onDismiss).toHaveBeenCalledTimes(1));
       unmount();
     }
+  });
+
+  it('DIAGNOSIS 175: Escape closes the sheet under StrictMode — the dev double-effect cycle must not unhook the live registry', async () => {
+    // البند 175: في بناء التطوير يمسح التنظيف المحاكى رمز الورقة من
+    // liveSheets ولا يعيده المُهيّئ (يعمل مرة واحدة) فلا يجيب Escape.
+    // الإضافة داخل جسم التأثير idempotent فتنجو من الدورة المزدوجة.
+    const onDismiss = vi.fn();
+    const { unmount } = render(
+      <StrictMode>
+        <Sheet label={TITLE} onDismiss={onDismiss} />
+      </StrictMode>,
+    );
+    fireEvent.keyDown(window, { key: 'Escape' });
+    await waitFor(() => expect(onDismiss).toHaveBeenCalledTimes(1));
+    unmount();
   });
 
   it('a second dismiss request while closing is a no-op (the exit runs once)', async () => {
@@ -453,8 +492,12 @@ describe('Sheet size="full" (MANAGE §3.5, ن-خ20 — PLAN-MANAGE MA3.5)', () =
     expect(css).toContain('.mds-sheet--size-full .mds-sheet-panel');
     expect(css).toContain('height: 100%');
     expect(css).toContain('env(safe-area-inset-top)');
-    expect(css).toContain('border-top-left-radius: 0');
-    expect(css).toContain('border-top-right-radius: 0');
+    // 13.20 (ف9 — R2 §8ب): الزاويتان العلويتان مسطحتان بالتهجئة
+    // المنطقية وحدها — والفيزيائية (border-top-left-radius…) محظورة
+    // من أنماط المكتبة كلها فلا تعود تُكتب.
+    expect(css).toContain('border-start-start-radius: 0');
+    expect(css).toContain('border-start-end-radius: 0');
+    expect(css).not.toMatch(/border-(top|bottom)-(left|right)[^:]*:/);
     expect(css).toContain('background-color: var(--mds-color-surface)');
     // the context-bar header at the token height, title truncated
     expect(css).toContain('height: var(--mds-size-context-bar)');
@@ -464,7 +507,7 @@ describe('Sheet size="full" (MANAGE §3.5, ن-خ20 — PLAN-MANAGE MA3.5)', () =
     expect(css).toContain('.mds-sheet-contextbar--scrolled');
   });
 
-  it('«رجوع» closes (the user own back), focus lands on the title, focus returns to the opener', async () => {
+  it('«رجوع» closes (the user own back), focus lands on the sheet CONTAINER (R2-A2 — never the titled heading), focus returns to the opener', async () => {
     const onDismiss = vi.fn();
     const opener = document.createElement('button');
     opener.textContent = 'مصروف أو شراء';
@@ -474,12 +517,14 @@ describe('Sheet size="full" (MANAGE §3.5, ن-خ20 — PLAN-MANAGE MA3.5)', () =
     const { container } = render(
       <Sheet size="full" style={{ position: 'fixed' }} label="مصروف أو شراء" onDismiss={onDismiss} />,
     );
-    // after the open (the first frame in jsdom's rAF fallback) the TITLE
-    // holds focus (§3.5-4)
+    // after the open (the first frame in jsdom's rAF fallback) the sheet's
+    // own CONTAINER holds focus (§3.5-4 + R2-A2: the titled heading never
+    // takes the landing — the touch-opened sheet painted the keyboard ring
+    // around «الإشعارات» before)
     await waitFor(() => {
-      expect(document.activeElement).toBe(
-        container.querySelector('.mds-sheet-title-full'),
-      );
+      const panel = container.querySelector('.mds-sheet-panel') as HTMLElement;
+      expect(document.activeElement).toBe(panel);
+      expect(document.activeElement?.className).not.toContain('mds-sheet-title-full');
     });
     const back = (container.querySelector('.mds-sheet-contextbar button') as HTMLElement);
     fireEvent.pointerDown(back);

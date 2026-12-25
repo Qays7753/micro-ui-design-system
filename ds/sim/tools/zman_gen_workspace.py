@@ -2,14 +2,20 @@
 # -*- coding: utf-8 -*-
 """zman_gen_workspace.py — توليد مقاطع workspace.ts الجديدة من zman-data.json."""
 import json
+import os
 
-D = json.load(open('/home/z/my-project/scripts/zman-data.json', encoding='utf-8'))
+HERE = os.path.dirname(os.path.abspath(__file__))
+D = json.load(open(os.path.join(HERE, 'zman-data.json'), encoding='utf-8'))
 
 def money(n):
     return f"{n:,}".replace(',', '_')
 
 def mv_line(m):
+    # ترتيب الملف الأصلي حرفياً: { id, op, [category], date, time, type,
+    # fund|from/to, amount, party, note, [links], saved }
     parts = [f"id: '{m['id']}'", f"op: '{m['op']}'"]
+    if m.get('category'):
+        parts.append(f"category: '{m['category']}'")
     parts.append(f"date: '{m['date']}'")
     parts.append(f"time: '{m['time']}'")
     parts.append(f"type: '{m['type']}'")
@@ -21,21 +27,17 @@ def mv_line(m):
     parts.append(f"amount: {m['amount']}")
     party = m.get('party')
     parts.append(f"party: {('null' if party is None else chr(39)+party+chr(39))}")
-    if m.get('category'):
-        parts.append(f"category: '{m['category']}'")
+    note = m['note'].replace("'", "\\'")
+    parts.append(f"note: '{note}'")
     for lk in ('linkedOrderId', 'linkedDebtId', 'linkedDeliveryId'):
         if m.get(lk):
             parts.append(f"{lk}: '{m[lk]}'")
-    note = m['note'].replace("'", "\\'")
-    parts.append(f"note: '{note}'")
     saved = m.get('saved', True)
     parts.append(f"saved: {'true' if saved else 'false'}")
-    # category يسبق date في ترتيب الملف الأصلي — نعيد ترتيبه كالأصل:
-    # الأصل: { id, op, [category], date, time, type, fund|from/to, amount, party, note, [links], saved }
     return parts
 
 def order_line(o):
-    seg = [f"id: '{o['id']}'", "project: 'zman'", f"customer: '{o['customer']}'"]
+    seg = [f"id: '{o['id']}'", "project: 'yasmine'", f"customer: '{o['customer']}'"]
     if o.get('location'):
         L = o['location']
         seg.append(f"location: {{ governorate: '{L['governorate']}', area: '{L['area']}', address: '{L['address']}' }}")

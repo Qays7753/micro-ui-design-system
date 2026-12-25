@@ -49,7 +49,12 @@
 
 /* The unread dot (23.24(2)): 8px brand-anchor with a 2px ring of the
    bar's own background, in the corner FARTHEST from the icon's center
-   — the outer corner of the bar's end (inline-END, top-left in RTL). */
+   — the outer corner of the bar's end (inline-END, top-left in RTL).
+   ح31 (النقل، الجزء 2): the dot's appearance and disappearance ride
+   opacity alone — dot 120 on the micro curve, from the motion tokens
+   (the host-check CSS scan found the rule in the simulation's
+   motion.css only; the empty app snapped the dot in). No transform:
+   a dot that moves draws the eye more than one that fades. */
 .mds-notifications-dot {
   position: absolute;
   width: var(--mds-size-dot-unread);
@@ -59,4 +64,99 @@
   box-shadow: 0 0 0 var(--mds-size-dot-unread-ring) var(--mds-color-canvas);
   top: calc(var(--mds-space-8) - var(--mds-size-dot-unread-ring));
   inset-inline-end: calc(var(--mds-space-8) - var(--mds-size-dot-unread-ring));
+  transition: opacity var(--mds-motion-dot) var(--mds-motion-ease-micro);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   variant="count"† (micro-r4/1-notifications §2, دفعة 0.21.0):
+   مربع 40 داخل لمس 48 (نمط بلاطة IconButton في الشريط)، والجرس 22،
+   وعدد 18 دائرة brand-anchor برقم أبيض من 1 إلى 9 ثم «9+».
+   ══════════════════════════════════════════════════════════════════ */
+
+.mds-notifications-button--count svg {
+  width: var(--mds-size-icon-22);
+  height: var(--mds-size-icon-22);
+}
+
+/* The 40 tile — the press circle rides the tile (IconButton's own bar
+   pattern), the touch box stays 48. */
+.mds-notifications-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--mds-size-bar-button);
+  height: var(--mds-size-bar-button);
+  border-radius: var(--mds-radius-md);
+}
+
+.mds-notifications-button--count.mds-notifications-button--pressed .mds-notifications-tile,
+.mds-notifications-button--count:active .mds-notifications-tile {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-notifications-button--count:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+  border-radius: var(--mds-radius-md);
+}
+
+.mds-notifications-button--count:disabled {
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
+.mds-notifications-button--count:disabled .mds-notifications-tile {
+  background-color: var(--mds-color-disabled-bg);
+}
+
+/* The count circle (§2): 18 brand-anchor with a white number — from 1
+   to 9, then «9+» — on the tile's far corner, the dot's own place. */
+.mds-notifications-count {
+  position: absolute;
+  top: calc(var(--mds-space-8) - 2px);
+  inset-inline-end: calc(var(--mds-space-8) - 2px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-inline-size: var(--mds-size-notification-count);
+  block-size: var(--mds-size-notification-count);
+  padding-inline: calc(var(--mds-space-2));
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+  font-family: var(--mds-type-tab-badge-font);
+  font-size: var(--mds-type-tab-badge-size);
+  line-height: var(--mds-type-tab-badge-line);
+  font-weight: var(--mds-type-tab-badge-weight);
+  font-variant-numeric: var(--mds-font-numeric);
+}
+
+/* §2: the bell swings ONCE when a notification arrives — from 14° and
+   decreasing (motion.bell-swing 480 on the micro curve; reduced motion
+   never starts it). */
+.mds-notifications-bell--swing {
+  transform-origin: top center;
+  animation: mds-notifications-bell-swing var(--mds-motion-bell-swing-ms) var(--mds-motion-ease-micro);
+}
+
+@keyframes mds-notifications-bell-swing {
+  from {
+    transform: rotate(calc(var(--mds-motion-bell-swing-from-deg) * 1deg));
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-notifications-bell--swing {
+    animation: none;
+  }
+}
+
+/* The bell's own box: the icon alone (22) — no text-line slack around
+   it (the span's inline box would ride the line's height). */
+.mds-notifications-bell {
+  display: inline-flex;
 }

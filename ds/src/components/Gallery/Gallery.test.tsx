@@ -236,3 +236,51 @@ describe('Gallery market options (A9 — السوق 2.1.3)', () => {
     expect(container.querySelector('.mds-gallery-overlays')).toBeNull();
   });
 });
+
+describe('العين الجديدة — Gallery: النقاط المرئية ومنحنى الدخول وفجوة 104 (R2-D2/R2-D8/R2-D12)', () => {
+  it('R2-D2 + أمر المالك 12/2026: النقطة المرئية 8 وحدها، ومنطقة اللمس 48 شفافة — لا دوائر رمادية 48 (ب-7)', () => {
+    const css = readFileSync(join(__dirname, 'Gallery.css'), 'utf8');
+    // the reviewer measured: --mds-color-surface-track is UNDEFINED (the
+    // ladder's name is --mds-color-track) — an invalid computed value left
+    // the inactive dots fully transparent, so a 4-photo listing showed one
+    // dot only and swiping was a secret. R2-D2 repainted them — but on
+    // the BUTTON too, so every dot became a gray 48px circle (ب-7).
+    // The owner's fix (12/2026): the 48 touch area is TRANSPARENT; the
+    // visible dot is ::after alone, 8px on --mds-size-dot-gallery.
+    expect(css).toMatch(/\.mds-gallery-dot\s*\{[^}]*background-color:\s*transparent/s);
+    expect(css).toMatch(/\.mds-gallery-dot\s*\{[^}]*min-inline-size:\s*var\(--mds-size-touch-min\)/s);
+    expect(css).toMatch(/\.mds-gallery-dot::after\s*\{[^}]*background-color:\s*var\(--mds-color-track\)/s);
+    expect(css).toMatch(/\.mds-gallery-dot::after\s*\{[^}]*inline-size:\s*var\(--mds-size-dot-gallery\)/s);
+    // no RULE paints the dead reference (the comment naming the old bug is fine)
+    expect(css).not.toMatch(/background-color:\s*var\(--mds-color-surface-track\)/);
+    // the active dot keeps its brand-data paint
+    expect(css).toMatch(/\.mds-gallery-dot--active::after\s*\{[^}]*background-color:\s*var\(--mds-color-brand-data\)/s);
+  });
+
+  it('نقطة المعرض 8: توكن dot-gallery يساوي 8 (أمر المالك 12/2026 — 6 كانت قيمة الدفعة الأولى)', () => {
+    const tokens = readFileSync(join(__dirname, '../../tokens/tokens.ts'), 'utf8');
+    expect(tokens).toMatch(/["']dot-gallery["']:\s*8/);
+  });
+
+  it('R2-D8: the viewer enters on the library\'s micro curve — the same motion ladder as its exit', () => {
+    const css = readFileSync(join(__dirname, 'Gallery.css'), 'utf8');
+    expect(css).toMatch(
+      /\.mds-gallery-viewer\s*\{[^}]*animation:\s*mds-gallery-viewer-in\s+var\(--mds-motion-duration-sm\)\s+var\(--mds-motion-ease-micro\)/s,
+    );
+    expect(css).not.toMatch(/mds-gallery-viewer-in[^;]*linear/s);
+  });
+
+  it('R2-D12 (library half): the strip→dots gap halves 8→4 — the 48 touch floor of the dots row stays (23.16)', () => {
+    const css = readFileSync(join(__dirname, 'Gallery.css'), 'utf8');
+    expect(css).toMatch(/\.mds-gallery\s*\{[^}]*gap:\s*var\(--mds-space-4\)/s);
+    expect(css).not.toMatch(/\.mds-gallery\s*\{[^}]*gap:\s*var\(--mds-space-8\)/s);
+    expect(css).toMatch(/\.mds-gallery-dot\s*\{[^}]*min-block-size:\s*var\(--mds-size-touch-min\)/s);
+  });
+
+  it('R2-D2 live: the FOUR dots render (the inactive ones exist in the DOM beside the active one)', () => {
+    const { container } = render(<Gallery items={FOUR} value={0} />);
+    const dots = container.querySelectorAll('.mds-gallery-dot');
+    expect(dots.length).toBe(4);
+    expect(container.querySelector('.mds-gallery-dot--active')).not.toBeNull();
+  });
+});

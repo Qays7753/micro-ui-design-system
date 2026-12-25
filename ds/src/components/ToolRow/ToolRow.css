@@ -1,0 +1,59 @@
+/*
+ * ToolRow.css — design-kit/6-orders (O01/O02) + MICRO-MARKET-2.0 §1.3.
+ * القرار 91: النسخ أولاً — المرجع `.tr`: صف واحد 56، حشوة صفرية بين
+ * العناصر (الفراغ يأتي من صناديق اللمس 48 حول البلاطات 40)،
+ * justify-content: space-between، ولا التفاف أبداً — الصف يتسع كله على
+ * 320. كل قيمة برمز؛ لا hex/px خام هنا (ds-raw-values).
+ */
+
+/* The row: ONE line, 56 high (the 48 touch floor + 4 above and below —
+   the base spec's own arithmetic), no scroll and NO wrap ever: the
+   whole row fits on 320 (the coordinator's defect ruling — design-kit
+   6-orders renders it on one line at both 360 and 320). The press
+   targets (IconButton: the 48-touch box with the 40 tile) set the line;
+   the row aligns them center. The screen makes the row sticky under
+   its bar — the component owns the row's own layout alone. */
+.mds-tool-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--mds-size-touch-min);
+  padding-block: var(--mds-space-4);
+}
+
+/* A group of tools rides as ONE flex item. The reference's groups carry
+   NO inner gap — the 48 boxes hold their own 4px breathing around the
+   40 tiles (`.tr .g{display:flex;align-items:center}`), so the group
+   keeps the same rhythm and the row never runs out of line. The slot
+   keeps each tool its own flex item so the press targets never squeeze
+   each other (IconButton's own box is the touch ground). */
+.mds-tool-row-group {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+.mds-tool-row-slot {
+  display: flex;
+  flex: 0 0 auto;
+}
+
+/* The END group (inline-end — the left side in RTL) hugs the row's end
+   edge: «التبديل، آخر اليسار» (orders) and السوق's cluster. */
+.mds-tool-row-group--end {
+  margin-inline-start: auto;
+}
+
+/* The START tool (the month switcher / the location button) rides its own
+   span, FLUSH like the reference's first group — the arrows hug the
+   month (`.mo` min-width 64 centered) with the 48 boxes' own breathing,
+   and it never shrinks: the month keeps its whole label on one line
+   (design-kit/6-orders O01 — «11/2026»). */
+.mds-tool-row-start {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  flex: 0 0 auto;
+  min-width: 0;
+}

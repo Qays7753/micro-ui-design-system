@@ -55,6 +55,14 @@ const TOP5 = [
   { label: 'مكتبة الياسمين', value: 300 },
 ];
 
+/* 79/ف21: سبعة عملاء (بقية عدد > 0) يُظهرون رابط «عرض الكل» —
+   الرابط النصي بلا خط تحت النص وبلون brand-text وحده (R2 §6). */
+const TOP7 = [
+  ...TOP5,
+  { label: 'مقهى الحصن', value: 240 },
+  { label: 'بقالة النور', value: 180 },
+];
+
 const YEAR = Array.from({ length: 12 }, (_, i) => ({
   /* A real chronological year ending at the current month (12/2026):
      i=0 → 1/2026 (the oldest, which the RTL axis places at the right) …
@@ -115,6 +123,21 @@ function ChartBarsGarden() {
           <ChartBars items={DAYS} />
         </ChartCard>
       </div>
+      {/* لوحة المؤشرات §1.2 البند 5: التسمية القصيرة تحت المحور حين لا
+          يتسع الاسم الكامل — 12 خانة شهر، «11» قصيرة و«11/2026» كاملة
+          لقارئ الشاشة ولشارة اللمس (المس أي عمود). */}
+      <div className="lab-row lab-row--full" data-ds-check="chart-bars-short"><span className="lab-label">التسمية القصيرة تحت المحور (لوحة المؤشرات)</span>
+        <ChartCard label={<>ربح 12 شهراً: <Money value="1,900" /></>} caption="ربح شهراً بشهر" onPress={() => {}}>
+          <ChartBars
+            items={Array.from({ length: 12 }, (_, i) => ({
+              label: `${i + 1}/2026`,
+              shortLabel: String(i + 1),
+              value: 40 + i * 12 + (i % 3) * 8,
+            }))}
+            latest={11}
+          />
+        </ChartCard>
+      </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['lab.h.chartNegative'].text}</span>
         <ChartCard label="صافي 6 أسابيع: أسبوع خاسر واحد" caption="صافي الأسابيع" onPress={() => {}}>
           <ChartBars items={NET_WEEKS} />
@@ -131,9 +154,12 @@ function ChartBarsGarden() {
 
 function ChartRankedGarden() {
   return (
-    <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+    <div className="lab-row lab-row--full" data-ds-check="chart-ranked-all"><span className="lab-label">{t('state.normal')}</span>
       <ChartCard label="أعلى 5 عملاء بالقيمة هذا الشهر" caption="أعلى العملاء" onPress={() => {}}>
         <ChartRanked items={TOP5} onPress={() => {}} />
+      </ChartCard>
+      <ChartCard label="أعلى العملاء هذا الشهر" caption="أعلى العملاء" onPress={() => {}}>
+        <ChartRanked items={TOP7} onPress={() => {}} />
       </ChartCard>
     </div>
   );
