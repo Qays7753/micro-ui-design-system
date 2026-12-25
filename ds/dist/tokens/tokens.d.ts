@@ -269,6 +269,12 @@ export declare const tokens: {
         readonly "money-fils-small-size": "68%";
         readonly "money-fils-small-weight": "500";
         readonly "money-fils-small-opacity": "0.9";
+        readonly "welcome-title": {
+            readonly font: "display";
+            readonly size: 32;
+            readonly line: 42;
+            readonly weight: 600;
+        };
     };
     readonly space: readonly [2, 4, 8, 12, 16, 20, 24, 32, 40, 56];
     readonly layout: {
@@ -514,6 +520,21 @@ export declare const tokens: {
         };
         readonly "hero-headline-min-height": 192;
         readonly "ask-landing-symbol": 64;
+        readonly "circle-step": 32;
+        readonly "step-state-circle": 28;
+        readonly "start-choice-min-h": 104;
+        readonly "start-tile-min-h": 172;
+        readonly "start-card-art": 60;
+        readonly "start-art-welcome-h": 500;
+        readonly "start-art-h": 236;
+        readonly "start-art-welcome-short-h": 316;
+        readonly "start-art-welcome-banner-short-h": 304;
+        readonly "start-art-short-h": 160;
+        readonly "start-art-keyboard-short-h": 148;
+        readonly "start-art-three-cards-short-h": 116;
+        readonly "start-choice-short-h": 76;
+        readonly "start-short-viewport": 700;
+        readonly "start-short-viewport-floor": 600;
     };
     readonly motion: {
         readonly duration: {

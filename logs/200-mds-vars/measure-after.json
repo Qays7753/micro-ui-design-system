@@ -1,0 +1,183 @@
+{
+ "vars": {
+  "--mds-page-dir": "-1",
+  "--mds-landed-fade-to": "transparent",
+  "--mds-role-draft-edge": "#D97757",
+  "--mds-color-surface-edge": "#D5DCE0",
+  "--mds-color-line-table": "#E3E7EA",
+  "--mds-color-track": "#DDE2E6",
+  "--mds-color-text-primary": "#101719",
+  "--mds-color-text-secondary": "#5B666C",
+  "--mds-space-2": "2px",
+  "--mds-space-2xs": ""
+ },
+ "resolution": {
+  "space-2-resolved": "2px",
+  "role-draft-edge-resolved": "rgb(217, 119, 87)",
+  "color-track-resolved": "rgb(221, 226, 230)",
+  "line-table-resolved": "rgb(227, 231, 234)",
+  "surface-edge-resolved": "rgb(213, 220, 224)"
+ },
+ "rules": {
+  "duration-label-color": "var(--mds-color-text-primary)",
+  "hero-badge-margin": "var(--mds-space-2)",
+  "track-dot-keyframe": "var(--mds-color-track)",
+  "fund-badge-margin": "var(--mds-space-2)",
+  "contact-sheet-border": "var(--mds-border-hairline) solid var(--mds-color-line-table)"
+ },
+ "targets": {
+  "route-ring-draft": {
+   "found": true,
+   "selector": ".mds-route-line-dot--ring-draft",
+   "border-top-color": "rgb(217, 119, 87)",
+   "background-color": "rgb(255, 255, 255)",
+   "rect": {
+    "x": 326,
+    "y": 59939.65625,
+    "w": 16,
+    "h": 16
+   }
+  },
+  "choice-disabled-cell": {
+   "found": true,
+   "selector": ".mds-choice-cell:disabled",
+   "border-top-color": "rgb(213, 220, 224)",
+   "background-color": "rgb(221, 226, 230)",
+   "color": "rgb(138, 149, 155)",
+   "rect": {
+    "x": 240,
+    "y": 113061.359375,
+    "w": 104,
+    "h": 72
+   }
+  },
+  "choice-resting-cell": {
+   "found": true,
+   "selector": ".mds-choice-cell:not(:disabled)",
+   "border-top-color": "rgb(213, 220, 224)",
+   "background-color": "rgb(255, 255, 255)",
+   "color": "rgb(16, 23, 25)",
+   "rect": {
+    "x": 229,
+    "y": 110687.359375,
+    "w": 82,
+    "h": 72
+   }
+  },
+  "contact-sheet": {
+   "found": false,
+   "selector": ".mds-contact-bar-sheet"
+  },
+  "statement-subtotal": {
+   "found": true,
+   "selector": ".mds-statement-row--subtotal",
+   "border-top-color": "rgb(227, 231, 234)",
+   "rect": {
+    "x": 33,
+    "y": 107453.359375,
+    "w": 294,
+    "h": 57
+   }
+  },
+  "track-dot-coming": {
+   "found": true,
+   "selector": ".mds-status-track-step:not(.mds-status-track-step--done):not(.mds-status-track-step--current):not(.mds-status-track-step--problem) .mds-status-track-dot",
+   "background-color": "rgb(221, 226, 230)",
+   "rect": {
+    "x": 51,
+    "y": 52910.65625,
+    "w": 6,
+    "h": 6
+   }
+  },
+  "track-line-coming": {
+   "found": true,
+   "selector": ".mds-status-track-line:not(.mds-status-track-line--done)",
+   "border-top-color": "rgb(221, 226, 230)",
+   "rect": {
+    "x": 54,
+    "y": 52912.65625,
+    "w": 84,
+    "h": 2
+   }
+  },
+  "date-label": {
+   "found": true,
+   "selector": ".mds-date-field-label",
+   "color": "rgb(16, 23, 25)",
+   "rect": {
+    "x": 16,
+    "y": 21127,
+    "w": 328,
+    "h": 20
+   }
+  },
+  "time-label": {
+   "found": true,
+   "selector": ".mds-time-field-label",
+   "color": "rgb(16, 23, 25)",
+   "rect": {
+    "x": 16,
+    "y": 14603,
+    "w": 328,
+    "h": 20
+   }
+  },
+  "party-label": {
+   "found": true,
+   "selector": ".mds-party-field-label",
+   "color": "rgb(16, 23, 25)",
+   "rect": {
+    "x": 16,
+    "y": 21571,
+    "w": 328,
+    "h": 20
+   }
+  },
+  "fund-chips-label": {
+   "found": true,
+   "selector": ".mds-fund-chips-label",
+   "color": "rgb(16, 23, 25)",
+   "rect": {
+    "x": 16,
+    "y": 22059,
+    "w": 328,
+    "h": 20
+   }
+  },
+  "fund-field-label": {
+   "found": true,
+   "selector": ".mds-fund-field-label",
+   "color": "rgb(16, 23, 25)",
+   "rect": {
+    "x": 16,
+    "y": 22243,
+    "w": 328,
+    "h": 20
+   }
+  },
+  "debt-value-line": {
+   "found": true,
+   "selector": ".mds-debt-card-value",
+   "column-gap": "2px",
+   "row-gap": "2px",
+   "rect": {
+    "x": 166,
+    "y": 33399,
+    "w": 144,
+    "h": 28
+   }
+  },
+  "movement-badge": {
+   "found": true,
+   "selector": ".mds-object-row-caption .mds-status-badge",
+   "margin-inline-start": "2px",
+   "rect": {
+    "x": 141,
+    "y": 41773,
+    "w": 75,
+    "h": 24
+   }
+  }
+ }
+}

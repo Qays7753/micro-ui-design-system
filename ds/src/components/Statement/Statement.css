@@ -33,7 +33,7 @@
 
 /* q1: the lines ONLY above subtotal and total — then 4. */
 .mds-statement-row--subtotal {
-  border-block-start: var(--mds-border-hairline) solid var(--mds-role-line-table);
+  border-block-start: var(--mds-border-hairline) solid var(--mds-color-line-table);
   margin-block-start: var(--mds-space-4);
 }
 

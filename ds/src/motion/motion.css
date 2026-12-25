@@ -360,7 +360,15 @@
    overrides --mds-landed-fade-to with its own surface). Conflict 12:
    the original 1.7 ت12 single 1200 fade gives way to the ladder —
    frequent 200+600, rare 400+800, reduced 1000+150 (§3.6/§3.9). Two
-   chained keyframes from the tokens; no raw value. */
+   chained keyframes from the tokens; no raw value.
+   البند 200: the hook's default lives at :root with the fallback's own
+   value (transparent), so the var is always defined (mds-vars) while a
+   card's own --mds-landed-fade-to on its element still overrides it —
+   the fallback in the keyframe below stays as the second safety. */
+:root {
+  --mds-landed-fade-to: transparent;
+}
+
 @keyframes mds-landed-hold {
   from {
     background-color: var(--mds-color-brand-signal-tint);
@@ -444,7 +452,7 @@
 @keyframes mds-track-dot {
   from {
     transform: scale(var(--mds-motion-track-dot-from-scale));
-    background-color: var(--mds-color-surface-track);
+    background-color: var(--mds-color-track);
   }
 
   to {

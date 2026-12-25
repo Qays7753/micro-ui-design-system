@@ -379,7 +379,15 @@
    grid cell (the sheet's HEIGHT stays put: the cell is the tallest page),
    the current page sits flat, the others slide off by their offset.
    The slide is horizontal within the sheet's bounds: motion.duration.md
-   in, motion.exit.md back; reduced motion: a fade instead. */
+   in, motion.exit.md back; reduced motion: a fade instead.
+   البند 200: the direction hook's default lives at :root with the
+   fallback's own value (-1 — pages slide toward the inline END), so the
+   var is always defined (mds-vars); a host that flips the stack sets
+   --mds-page-dir on its own element and still overrides this. */
+:root {
+  --mds-page-dir: -1;
+}
+
 .mds-sheet-pages {
   display: grid;
   overflow: hidden;

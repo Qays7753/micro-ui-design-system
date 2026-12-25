@@ -25,23 +25,16 @@ ROOT = Path(__file__).resolve().parent.parent
 TREES = [ROOT / "ds" / "src", ROOT / "ds" / "sim" / "src"]
 GLOBS = ["*.css", "*.ts", "*.tsx"]
 
-# الدين الموثق (DIAGNOSIS-PHONE البند 200 — أوامر ما-قبل-0.20.0 البند 5):
-# أسماء قديمة/خاطئة مكتبية عند الأول لم تُصلح بعد، والاستثناءات هنا
-# تجعل البوابة خضراء على main وتفشل فوراً مع أي اسم جديد غير معرَّف —
-# القائمة تتقلص إلى الصفر مع إصلاح البند 200 ولا تُضاف إليها أسماء
-# جديدة أبداً (كل إضافة جديدة = تعطيل البوابة عمداً).
-ALLOWLIST_UNDEFINED = {
-    # الاسم: (المواضع، البديل المقترح في البند 200)
-    "--mds-color-border-draft": ("RouteLine.css", "--mds-role-draft-edge"),
-    "--mds-color-border-faint": ("ChoiceGrid.css", "--mds-color-surface-edge"),
-    "--mds-color-border-hairline": ("ContactBar.css", "--mds-color-line-table"),
-    "--mds-color-surface-track": ("StatusTrack.css+motion.css", "--mds-color-track"),
-    "--mds-landed-fade-to": ("motion.css (خطاف بسقوط بديل transparent)", "تعريف افتراضي في :root"),
-    "--mds-page-dir": ("Sheet.css (خطاف بسقوط بديل -1)", "تعريف افتراضي في :root"),
-    "--mds-role-line-table": ("Statement.css", "--mds-color-line-table"),
-    "--mds-space-2xs": ("DebtCard/FundCard/HeroSurface/MovementRow.css", "--mds-space-2"),
-    "--mds-type-label-color": ("DatePicker/DurationPicker/FundPicker/PartyPicker.css", "--mds-color-text-secondary"),
-}
+# الدين الموثق (DIAGNOSIS-PHONE البند 200 — أوامر ما-قبل-0.20.0 البند 5)
+# سُدّ كله: الأسماء التسعة استُبدلت ببدائلها المقيسة (البند 200 مغلق —
+# أسماء الألوان صارت role-draft-edge وsurface-edge وline-table وcolor-track،
+# وتسميات الحقول text-primary لا text-secondary المقترحة لأن المواصفة
+# تثبتها، وspace-2xs صار space-2، والخطافان page-dir وlanded-fade-to
+# لهما افتراض في :root بقيمة السقوط نفسها). القائمة فارغة الآن وتبقى
+# فارغة: لا يُضاف إليها اسم جديد أبداً (كل إضافة = تعطيل البوابة عمداً)
+# وأي اسم غير معرَّف يفشل البوابة فوراً — ومنها أسماء موجة شاشات البداية
+# الثلاثة الموثقة في البند 202 عند صاحبها.
+ALLOWLIST_UNDEFINED = {}
 # ملف الاستعمال الديناميكي الموثق في البند 200: قالب var(${clipRadiusVar})
 # ومستدعوه يمررون '--mds-radius-lg' المعرَّف (InsightCard وReviewCard).
 ALLOWLIST_DYNAMIC = {"ds/src/motion/use-expand-in-place.ts"}

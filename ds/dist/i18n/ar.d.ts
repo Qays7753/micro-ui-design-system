@@ -4476,6 +4476,10 @@ export declare const arBase: {
         readonly kind: "title";
         readonly text: "مربع الاختيار";
     };
+    readonly 'steps-count': {
+        readonly kind: "label";
+        readonly text: "{n} خطوات";
+    };
 };
 export declare const ar: {
     'fund.lastMovement': {
@@ -11229,6 +11233,10 @@ export declare const ar: {
     'title.checkbox': {
         readonly kind: "title";
         readonly text: "مربع الاختيار";
+    };
+    'steps-count': {
+        readonly kind: "label";
+        readonly text: "{n} خطوات";
     };
 };
 export type ArKey = keyof typeof ar;

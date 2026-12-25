@@ -38,7 +38,7 @@
 }
 
 .mds-route-line-dot--ring-draft {
-  border: var(--mds-border-track-line) solid var(--mds-color-border-draft);
+  border: var(--mds-border-track-line) solid var(--mds-role-draft-edge);
   background-color: var(--mds-color-surface);
 }
 

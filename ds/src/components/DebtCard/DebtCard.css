@@ -61,14 +61,14 @@
 .mds-debt-card-value {
   display: inline-flex;
   align-items: center;
-  gap: var(--mds-space-2xs);
+  gap: var(--mds-space-2);
   /* §8-2/ف18 (القرار 85): the value line (circle + the debt Money) wraps
      UNDER ITSELF under extreme pressure (200% with a >7-khanat amount) —
      the Money drops below the circle INSIDE the end column instead of
      escaping the card's edge; at normal widths nothing wraps. */
   flex-wrap: wrap;
   justify-content: flex-end;
-  row-gap: var(--mds-space-2xs);
+  row-gap: var(--mds-space-2);
 }
 
 .mds-debt-card-circle {

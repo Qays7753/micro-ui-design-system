@@ -59,7 +59,7 @@
    breath between the caption and the badge, wrapping as one unit when
    the line does not fit it, never truncated. */
 .mds-movement-row .mds-object-row-caption .mds-status-badge {
-  margin-inline-start: var(--mds-space-2xs);
+  margin-inline-start: var(--mds-space-2);
 }
 
 /* §8 fix 2 (القرار 85)، مصحّح بعد قياس المنسق عند 08ccf493 (360: الصف
