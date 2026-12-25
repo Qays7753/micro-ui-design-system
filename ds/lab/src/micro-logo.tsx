@@ -92,6 +92,7 @@ export function R6Scene({ scene, at, reduced, splash, unread, run, pressing, tip
         className="r6-bar-btn"
         style={{ left: 8, top: 8, width: 48, height: 48 }}
         aria-label={t('microLogo.askButton')}
+        data-ds-exempt=""
       >
         <MicroLogo
           ref={barRef}
@@ -300,19 +301,21 @@ export function MicroLogoSection() {
         <span className="lab-label">{SCENES.find((s) => s.scene === scene)?.hint}</span>
       </div>
       <div className="lab-row lab-row--full r6-stage-row">
-        <div className="r6-stage" data-mds-micro-logo-stage>
-          <R6Scene
-            key={`${scene}-${tipKey.current}`}
-            scene={scene}
-            at={at}
-            reduced={reduced}
-            unread={unread}
-            splash={splash}
-            run={run}
-            pressing={pressing}
-            tipOpen={tipOpen}
-            onTipDismiss={() => setTipOpen(false)}
-          />
+        <div className="r6-stage-frame">
+          <div className="r6-stage" data-mds-micro-logo-stage>
+            <R6Scene
+              key={`${scene}-${tipKey.current}`}
+              scene={scene}
+              at={at}
+              reduced={reduced}
+              unread={unread}
+              splash={splash}
+              run={run}
+              pressing={pressing}
+              tipOpen={tipOpen}
+              onTipDismiss={() => setTipOpen(false)}
+            />
+          </div>
         </div>
       </div>
 

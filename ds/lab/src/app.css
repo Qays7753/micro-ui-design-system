@@ -1827,7 +1827,6 @@ button.lab-pending:disabled {
   width: 390px;
   height: 600px;
   overflow: hidden;
-  transform: translate(0, 0);
   background-color: var(--mds-color-canvas);
 }
 
@@ -1838,6 +1837,48 @@ button.lab-pending:disabled {
   height: auto;
 }
 
+/* ق21 وds-small-screen: لا تمرير أفقي على 360 ولا على 320 — إطار العرض
+   يتقلص والمسرح نفسه يبقى 390×600 بتركيبته كاملة (transform لا يغيّر
+   أي موضع داخلي)، فتبقى الحركة كما هي وإن صغرت الصورة. */
+.r6-stage-frame {
+  position: relative;
+  overflow: hidden;
+  width: 390px;
+  height: 600px;
+}
+
+.r6-stage-frame > .r6-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+@media (max-width: 409px) {
+  .r6-stage-frame {
+    width: 312px;
+    height: 480px;
+  }
+
+  .r6-stage-frame > .r6-stage {
+    transform: scale(0.8);
+  }
+}
+
+@media (max-width: 336px) {
+  .r6-stage-frame {
+    width: 273px;
+    height: 420px;
+  }
+
+  .r6-stage-frame > .r6-stage {
+    transform: scale(0.7);
+  }
+}
+
+/* زر التمثيل داخل المسرح: منطقة لمس الزر الحقيقي في صفحة ask-button هو
+   (عنصر المكتبة)، وهنا تمثيل مقيّس فحسب (معفوّ من فحص اللمس)، لكن
+   ضغطته حقيقية (23.2): الخلفية تتغير، وحركة press تعمل من المؤشرات. */
 .r6-bar-btn {
   position: absolute;
   display: flex;
@@ -1847,6 +1888,10 @@ button.lab-pending:disabled {
   border: 0;
   background: none;
   cursor: pointer;
+}
+
+.r6-bar-btn:active {
+  background-color: var(--mds-color-surface-pressed);
 }
 
 .r6-spot {
@@ -1873,6 +1918,7 @@ button.lab-pending:disabled {
 
 .r6-at input {
   width: 5.5em;
+  min-height: var(--mds-size-touch-min);
 }
 
 .r6-stage-row {
