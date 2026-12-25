@@ -33,6 +33,7 @@ import {
   IconButton,
   BackIcon,
 } from '@micro/ds';
+import { dinarText } from '../parts';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import type { SimState } from '../../state/types';
@@ -592,7 +593,7 @@ function LapsedAskSheet({ schedule, onDone }: { schedule: PaymentSchedule; onDon
              لا صنف .mds- على عنصر خام. */
           <Checkbox
             key={o.id}
-            label={`${dateDisplay(o.dueOn) ?? '—'} · ${o.amount / 1000} د`}
+            label={`${dateDisplay(o.dueOn) ?? '—'} · ${dinarText(String(o.amount / 1000))}`}
             selected={chosen.has(o.id)}
             onChange={(v) => {
               const next = new Set(chosen);

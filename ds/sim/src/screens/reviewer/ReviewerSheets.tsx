@@ -10,25 +10,12 @@
  * REAL DriverApprovalCard (§6.3) for the driver's approval with its data
  * rows as a KeyValueList and the attachments.
  */
-import {
-  ActionBar,
-  Button,
-  DecisionCard,
-  DriverApprovalCard,
-  EntityMark,
-  KeyValueList,
-  ListingCard,
-  Money,
-  ObjectRow,
-  ObjectSheet,
-  PriceTierTable,
-  Well,
-} from '@micro/ds';
+import { ActionBar, Button, DecisionCard, DriverApprovalCard, EntityMark, KeyValueList, ListingCard, Money, ObjectRow, ObjectSheet, PriceTierTable, Well,  } from '@micro/ds';
 import type { DecisionDetails } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
 import { REJECT_REASONS, VERIFY_ITEMS } from '../../data/review';
 import type { Listing } from '../../data/types';
-import { moneyText } from '../parts';
+import { dinarText, moneyText } from '../parts';
 
 /** The listing preview as the shopper sees it — the app's own nodes
  *  (§6.2: ListingCard + PriceTierTable inside the decision's sheet). */
@@ -125,8 +112,8 @@ export function DecisionSheet({ listing, mode, onDismiss }: { listing: Listing; 
     >
       <div className="sim-sheet__body">
         <div className="sim-rows">
-          <ObjectRow label="المنشور الآن" value={<span className="sim-money">{`${moneyText(listing.price ?? 0)} د`}</span>} />
-          <ObjectRow label="المعدّل بانتظار المراجعة" value={<span className="sim-money">{`${moneyText(listing.editedPrice ?? 0)} د`}</span>} />
+          <ObjectRow label="المنشور الآن" value={<span className="sim-money">{`${dinarText(moneyText(listing.price ?? 0))}`}</span>} />
+          <ObjectRow label="المعدّل بانتظار المراجعة" value={<span className="sim-money">{`${dinarText(moneyText(listing.editedPrice ?? 0))}`}</span>} />
         </div>
         <ActionBar
           label="اعتمد التعديل"

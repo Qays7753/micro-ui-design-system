@@ -9,42 +9,17 @@
  * (PLAN-DELIVERY §4 البند 4)، والمبالغ كلها عبر Money، والأرقام غربية
  * 0–9 حصرًا (الموجز §8، ر-24).
  */
-import {
-  ActivityLog,
-  ContactBar,
-  IsolatedText,
-  KeyValueList,
-  Money,
-  NextActionCard,
-  OrderRow,
-  RatingStars,
-  RouteLine,
-  StatusBadge,
-  Well,
-} from '@micro/ds';
+import { ActivityLog, ContactBar, IsolatedText, KeyValueList, Money, NextActionCard, OrderRow, RatingStars, RouteLine, StatusBadge, Well,  } from '@micro/ds';
 import type { ActivityItem } from '@micro/ds';
 import type { ReactNode } from 'react';
-import {
-  ARRIVAL_SLOTS,
-  bookingNumber,
-  bookingStateLabel,
-  clockOf,
-  dateTimeDisplay,
-  dayDisplay,
-  driverNumber,
-  moneyD,
-  nextActionCard,
-  resolveTimes,
-  SIM_NOW,
-  isPast,
-} from '../data/bookings';
+import { ARRIVAL_SLOTS, bookingNumber, bookingStateLabel, clockOf, dateTimeDisplay, dayDisplay, driverNumber, moneyD, nextActionCard, resolveTimes, SIM_NOW, isPast,  } from '../data/bookings';
 import { PROJECTS, SIM_TODAY } from '../data';
 import type { Booking, BookingDriver, BookingTone, BookingViewer, BookingRouteStop } from '../data/bookings';
 import type { RouteStop } from '@micro/ds';
 import type { NeedsDecision } from './types';
 import { FINISHED_STATES, UPCOMING_STATES } from './types';
 import { dateDisplay, time12 } from '../format';
-import { moneyText } from '../screens/parts';
+import { dinarText, moneyText } from '../screens/parts';
 import { SuggestionSection } from '../screens/owner/SuggestSheet';
 import { useSim } from '../state/store';
 
@@ -233,8 +208,8 @@ export function needsDecisionRows(bookings: readonly Booking[], drivers: readonl
       case 'approve':
         push(
           'ص2',
-          `يطلب ${name} ${moneyD(b.offeredPrice ?? 0)} د`,
-          b.expectedPrice != null ? `بدل ${moneyD(b.expectedPrice)} د` : null,
+          `يطلب ${name} ${dinarText(moneyD(b.offeredPrice ?? 0))}`,
+          b.expectedPrice != null ? `بدل ${dinarText(moneyD(b.expectedPrice))}` : null,
           'approve',
         );
         break;
@@ -246,7 +221,7 @@ export function needsDecisionRows(bookings: readonly Booking[], drivers: readonl
       case 'received':
         // ج3/قرار 25: moneyD رقَمٌ بلا وحدة (compact بلا حذف أصفار) —
         // الوحدة «د» عند من يستدعيها، فلا تتكرر.
-        push('استلام', `سجّل ${name} أنه سلّمك ${moneyD(b.cod?.amount ?? 0)} د`, null, 'received');
+        push('استلام', `سجّل ${name} أنه سلّمك ${dinarText(moneyD(b.cod?.amount ?? 0))}`, null, 'received');
         break;
       case 'rating': {
         const closeAt = shiftIsoLike(b.events.ratingOpenedAt!, 48);
@@ -371,7 +346,7 @@ export function BookingRowView({
     whenLineOf(b),
     { money: moneyText(b.offeredPrice ?? b.expectedPrice ?? 0) },
   ];
-  if (b.cod) captionParts.push(`+ عند التسليم ${moneyD(b.cod.amount)} د`);
+  if (b.cod) captionParts.push(`+ عند التسليم ${dinarText(moneyD(b.cod.amount))}`);
   captionParts.push(bookingNumber(b.id));
   return (
     <OrderRow
@@ -563,7 +538,7 @@ export function ActivityLogOf({ b, viewer }: { b: Booking; viewer: BookingViewer
           text={
             b.state === 'declined'
               ? `اعتذر ${driverNameText}`
-              : `وافق ${driverNameText}${price != null ? ` بـ ${moneyD(price)} د` : ''}${
+              : `وافق ${driverNameText}${price != null ? ` بـ ${dinarText(moneyD(price))}` : ''}${
                   pickupT ? `،\u00A0والجلب ${time12(pickupT.split('T')[1])}` : ''
                 }`
           }

@@ -7,14 +7,9 @@
  */
 import { useRef, useState } from 'react';
 import { ActionBar, AmountField, Button, Radio, TextField, normalizeAmount } from '@micro/ds';
-import { ContextBarShell, moneyText } from '../parts';
+import { dinarText, ContextBarShell, moneyText } from '../parts';
 import { SimActionBar } from '../../shell/SimActionBar';
-import {
-  computeInvoiceShare,
-  invoiceShareErrors,
-  type InvoiceShareInput,
-  type ShareBasis,
-} from '../../tools/planning';
+import { computeInvoiceShare, invoiceShareErrors, type InvoiceShareInput, type ShareBasis,  } from '../../tools/planning';
 import { ToolResultSurface, focusResultName, isOldResult, toolEnterKey, useRestart, useToolSession } from './ToolShared';
 import './tools.css';
 
@@ -179,7 +174,7 @@ export function ShareScreen() {
             unit="د"
             detail={[
               { label: 'الأساس', value: result.basisText },
-              { label: 'خارج حصة المشروع', value: `${moneyText(result.outside)} د` },
+              { label: 'خارج حصة المشروع', value: `${dinarText(moneyText(result.outside))}` },
             ]}
           />
         ) : null}

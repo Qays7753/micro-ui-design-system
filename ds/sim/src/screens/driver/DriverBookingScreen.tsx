@@ -23,6 +23,7 @@ import {
 import { useState } from 'react';
 import { arabicCount } from '../../lib/arabicCount';
 import { useSim, useSimDispatch } from '../../state/store';
+import { askVoiceLongPress } from '../../ask/voice';
 import { bookingNumber, driverNumber } from '../../data/bookings';
 import { OWNER_CONTACT_PHONE } from '../../data/contact';
 import {
@@ -102,6 +103,7 @@ export function DriverBookingScreen() {
           <AskButton
             selected={state.ui.askUnread}
             onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
+            onLongPress={() => askVoiceLongPress(dispatch)}
           />
         }
         onMore={() => setMenuOpen(true)}

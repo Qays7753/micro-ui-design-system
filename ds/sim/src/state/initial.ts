@@ -288,7 +288,7 @@ export function initialState(): SimState {
     tabOrder: 'b',
     // وضع التقييم (ملحق الحركة 1.1 — أمر المالك، البند 9): حركات الهوية في
     // كل فتح — الافتراضي مفعّل، والقواعد الحقيقية بإطفائه.
-    toggles: { offline: false, slow: false, saveError: false, driverMode: false, deliverySuspended: false, font200: false, devBar: false, evaluation: true, unknownOpening: false },
+    toggles: { offline: false, slow: false, saveError: false, driverMode: false, deliverySuspended: false, font200: false, devBar: false, evaluation: true, unknownOpening: false, voice: 'allow', voiceScript: 'expense' },
     identity: {
       brandAnchor: null,
       brandText: null,
@@ -311,5 +311,9 @@ export function initialState(): SimState {
     askOpenDays: [],
     lastInviteDay: null,
     askLabelUsed: false,
+    // القرار 86 (MICRO-ASK-VOICE-1.0): حالة صوت المضيف — الإذن لم يُطلب
+    // بعد، والتلميح لم يظهر، والاختصار لم يُستعمل. اللقطات القديمة تنقص
+    // الشريحة فيملؤها hydrate من الأساس بلا ترحيل (نمط products نفسه).
+    askVoice: { asked: false, hintDone: false, shortcut: false },
   };
 }

@@ -198,7 +198,7 @@ describe('R4-49 — أنبوب سعر السوق: الفلس لم يعد يصل 
     const rows = [...document.querySelectorAll('.mds-review-queue-item, .mds-object-row')];
     const row = rows.find((r) => r.textContent?.includes('خبز صاج طازج'));
     expect(row).toBeTruthy();
-    expect(row!.textContent).toContain('1.500 د');
+    expect(row!.textContent).toContain('1.500 د');
     expect(row!.textContent).not.toContain('1,500.000');
     // المتضخم القديم (فلس خام إلى Money) والقيمة النصية الخام بلا نقطة:
     expect(row!.textContent).not.toContain('1,500');

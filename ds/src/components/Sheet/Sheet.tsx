@@ -183,6 +183,11 @@ export function Sheet({
   const lastY = useRef(0);
   const lastT = useRef(0);
   const openerRef = useRef<HTMLElement | null>(null);
+  // البند 213 + #16: وقت الفتح ونافذة الهدوء — يُقرآن من أثر
+  // الإغلاق (resetClosedState) ومن سكرّيم اللمس؛ يُعرَّفان مبكرًا
+  // فلا تعديل قيمة قبل تعريفها.
+  const openedAtRef = useRef(0);
+  const quietMsRef = useRef(0);
 
   // #34: the inner-close ghost pair rides the root's CAPTURE phase — the
   // capture pointerup runs BEFORE the row's own usePress handler (the one
@@ -215,11 +220,52 @@ export function Sheet({
   /** Finishes the close: return focus to the opener (23.17), hand the
    *  removal to the app, then signal the motion's completion (onClosed —
    *  DIAGNOSIS #4: consumers key their follow-up on the gone-from-screen
-   *  moment instead of re-inventing transitionend listeners). */
+   *  moment instead of re-inventing transitionend listeners).
+   *
+   *  البند 213 (تجمد بيع ← إضافة منتج ← اختيار ← X على «تعديل البند»):
+   *  المضيف قد يبدّل ورقة بورقة في الموضع نفسه — onDismiss يضبط
+   *  الحالة فتُعاد أهداف الورقة لكن React يحافظ على عنصر Sheet نفسه
+   *  (لا إعادة تركيب)، فتبقى closing=true وtransform اللوحة
+   *  translateY(100%) من الورقة التي «أُغلقت»، ويبقى السكرّيم مطفأً:
+   *  الشاشة مجمدة وكل شيء تحت طبقة لا تلمس. الإصلاح في المكتبة:
+   *  بعد الانتهاء من onDismiss، إن ظل هذا المكوّن مركّبًا (لم يفككه
+   *  المضيف) فهو ورقة جديدة تُفتح الآن — تُصفّر حالة الإغلاق كليًا
+   *  في أثر ردّ فعل لاحق: closing=false، وتحويل اللوحة يُمحى،
+   *  وإزاحة السحب صفر، ووقت الفتح يُعاد ضبطه (نافذة الهدوء #16
+   *  للورقة الجديدة). الإغلاق العادي (فك التركيب) لا يلمس: الأثر
+   *  يعمل بعد onDismiss ومساره التالي هو تنظيف الفك. */
+  /** البند 213: تصفير حالة الإغلاق لورقة أعيد استخدامها (ورقة
+   *  بُدّلت بورقة في الموضع نفسه فبقي المكوّن مركّبًا). تُقرأ عبر
+   *  ref من أثر الإغلاق فلا حاجة للاعتماديات متغيرة. */
+  const resetClosedState = useCallback(() => {
+    if (!sheetRef.current) return;
+    setClosing(false);
+    setDragY(0);
+    setDragging(false);
+    const panel = sheetRef.current.querySelector('.mds-sheet-panel') as HTMLElement | null;
+    if (panel) panel.style.transform = '';
+    // The swap is a NEW open: the newborn settle window (#16) restarts
+    // so a fast second tap cannot dismiss the just-swapped sheet.
+    openedAtRef.current = performance.now();
+  }, []);
+
+  // The reset runs AFTER the host's state update lands (a later
+  // reaction); scheduled here so finishDismiss stays sync.
+  const resetRef = useRef(resetClosedState);
+  useEffect(() => {
+    resetRef.current = resetClosedState;
+  }, [resetClosedState]);
+
   const finishDismiss = useCallback(() => {
     openerRef.current?.focus?.();
     onDismissRef.current();
     onClosedRef.current?.();
+    if (sheetRef.current) {
+      // البند 213: the host kept this Sheet mounted — a sheet swap,
+      // not a close. Reset the closed state completely in a later
+      // microtask so the panel never rests on the old exit transform.
+      Promise.resolve().then(() => resetRef.current());
+    }
   }, []);
 
   // The fullscreen form sheet owns the whole screen (§3.5): the opener is
@@ -520,8 +566,6 @@ export function Sheet({
   // --mds-motion-duration-lg); an environment without the
   // library CSS computes nothing and the window is simply off — 0,
   // never a raw duration in the source.
-  const openedAtRef = useRef(0);
-  const quietMsRef = useRef(0);
   useEffect(() => {
     openedAtRef.current = performance.now();
     if (typeof document === 'undefined') return;

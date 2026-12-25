@@ -54,6 +54,7 @@ import {
   TextArea,
   Well,
 } from '@micro/ds';
+import { dinarText } from '../parts';
 import type { SegmentOption } from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
@@ -63,6 +64,7 @@ import { ADMIN_SIGNALS, docsOfDriver } from '../../data/admin';
 import { PROJECTS } from '../../data/workspace';
 import { driverPhoto, liveDriver, projectNameOf } from '../../delivery/parts';
 import { ActivityLogOf, MoneyBlock, RouteLineOf, RatingDisplay } from '../../delivery/parts';
+import { askVoiceLongPress } from '../../ask/voice';
 import { SIM_DRIVER_ID } from '../../delivery/reducer';
 import { OWNER_CONTACT_PHONE } from '../../data/contact';
 // R4-25: أشرطة فعل الشاشات الكاملة تمر عبر SimActionBar (P6.2) ليُقاس
@@ -92,6 +94,7 @@ function SubBar({ name }: { name: string }) {
         <AskButton
           selected={state.ui.askUnread}
           onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
+            onLongPress={() => askVoiceLongPress(dispatch)}
         />
       }
     />
@@ -822,7 +825,7 @@ export function AdminSuspendScreen() {
                 label="مبالغ لم يسلّمها"
                 caption={
                   codPending.length
-                    ? codPending.map((b) => `الحجز ${bookingNumber(b.id)}: ${moneyD(b.cod?.amount ?? 0)} د`).join(' ')
+                    ? codPending.map((b) => `الحجز ${bookingNumber(b.id)}: ${dinarText(moneyD(b.cod?.amount ?? 0))}`).join(' ')
                     : 'لا مبالغ معلّقة.'
                 }
                 value={String(codPending.length)}

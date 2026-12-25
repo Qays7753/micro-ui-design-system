@@ -132,8 +132,8 @@ describe('SA4 · س4: شو عندي اليوم؟', () => {
     expect(wordParts(r.parts).join(' ')).toContain('عندك موعدان اليوم');
     const table = r.parts.find((p) => p.kind === 'table')!;
     expect(table.rows).toEqual([
-      [{ text: '11:00 ص' }, { text: 'سلمى الحوراني' }, { text: 'جلسة اختيار — عينات الأعراس' }],
-      [{ text: '4:00 م' }, { text: 'سلمى الحوراني' }, { text: 'شمعة معطرة — قارورة كونكريت × 18' }],
+      [{ text: '11:00 ص' }, { text: 'سلمى الحوراني' }, { text: 'جلسة اختيار — عينات الأعراس' }],
+      [{ text: '4:00 م' }, { text: 'سلمى الحوراني' }, { text: 'شمعة معطرة — قارورة كونكريت × 18' }],
     ]);
   });
   it('the nav follows the device clock: after noon it is 1175, before 11 it is 1210', () => {
@@ -150,7 +150,7 @@ describe('SA4 · س5: وين طلب 1175؟', () => {
     const r = askOwner(S(), 'وين طلب 1175؟');
     expect(r.status).toBe('answer');
     if (r.status !== 'answer') return;
-    expect(wordParts(r.parts).join(' ')).toContain('طلب 1175 مجدول، وتسليمه اليوم 4:00 م');
+    expect(wordParts(r.parts).join(' ')).toContain('طلب 1175 مجدول، وتسليمه اليوم 4:00 م');
     expect(r.parts.find((p) => p.kind === 'nav')).toMatchObject({ target: '1175' });
   });
   it('after delivering, the answer recomputes to مُسلّم – بانتظار الدفع', () => {

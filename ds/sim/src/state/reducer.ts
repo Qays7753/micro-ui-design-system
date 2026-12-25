@@ -1476,6 +1476,18 @@ export function reducer(state: SimState, action: SimAction): SimState {
     case 'ask/labelUsed':
       if (state.askLabelUsed) return state;
       return { ...state, askLabelUsed: true };
+    // ── الضغطة الطويلة (القرار 86 — MICRO-ASK-VOICE-1.0 §5/§4-8): حالة
+    //    صوت المضيف — «المضيف يحفظ أن التلميح ظهر. المكتبة لا تخزن». كل
+    //    سطر يسجّل مرة ولا يعود (idempotent كask/labelUsed نفسه).
+    case 'ask/voiceAsked':
+      if (state.askVoice.asked) return state;
+      return { ...state, askVoice: { ...state.askVoice, asked: true } };
+    case 'ask/voiceHintShown':
+      if (state.askVoice.hintDone) return state;
+      return { ...state, askVoice: { ...state.askVoice, hintDone: true } };
+    case 'ask/voiceShortcut':
+      if (state.askVoice.shortcut) return state;
+      return { ...state, askVoice: { ...state.askVoice, shortcut: true } };
     case 'invite/arm':
       // InviteGate يسلّح عند دخول «مشروعي الآن» (وضع التقييم: كل دخول —
       // والقواعد الحقيقية: يفحص الأهلية قبل السلاح).

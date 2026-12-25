@@ -1996,6 +1996,10 @@ export declare const arDomains: {
         readonly kind: "title";
         readonly text: "مقارنة أسبوعين";
     };
+    readonly 'lab.h.chartBalance': {
+        readonly kind: "title";
+        readonly text: "ميزان الدخل والخرج";
+    };
     readonly 'lab.h.chartsCompose': {
         readonly kind: "title";
         readonly text: "تركيب الرسوم";

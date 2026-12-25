@@ -167,8 +167,8 @@ export const NOW_SECTIONS = {
   todayOrders: 'طلبات اليوم والغد',
   overdueOrders: 'الطلبات المتأخرة',
   overdueReceivables: 'المستحقات المتأخرة',
-  receivables: (amount: string) => `المستحقات لك ${amount} د`,
-  payables: (amount: string) => `الالتزامات عليك ${amount} د`,
+  receivables: (amount: string) => `المستحقات لك ${amount}\u00A0د`,
+  payables: (amount: string) => `الالتزامات عليك ${amount}\u00A0د`,
   negativeBanner: 'أصبح رصيدك بالسالب، قد تكون هناك عملية غير مسجّلة',
   startRecon: 'ابدأ المطابقة',
 } as const;
