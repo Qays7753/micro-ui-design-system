@@ -62,8 +62,11 @@ const ICONS = [
   // MB5 (agent-2, MANAGE-COMPONENTS-SPECS §8.2): quick actions, categories,
   // the scheduled badge, and the line edit — the library renders them by
   // semantic name; the app binds operation/category to icon.
-  { semantic: 'op-sale', phosphor: 'shopping-bag-open', weights: ['regular'], size: 24, flip: false },
-  { semantic: 'op-collect-pay', phosphor: 'arrows-left-right', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'op-sale', phosphor: 'shopping-bag-open', weights: ['regular', 'fill'], size: 24, flip: false },
+  // القرار 85 (MICRO-MONEY-3.0 §4): «تحصيل أو سداد» في زر واحد كان يرسم
+  // سهمي التحويل (arrows-left-right) وهو ليس تحويلاً — يصير hand-coins
+  // (اليد والقطع النقدية: عملية مالية بلا اتجاه مرسوم).
+  { semantic: 'op-collect-pay', phosphor: 'hand-coins', weights: ['regular'], size: 24, flip: false },
   { semantic: 'op-expense', phosphor: 'receipt', weights: ['regular'], size: 24, flip: false },
   { semantic: 'op-owner', phosphor: 'user-circle', weights: ['regular'], size: 24, flip: false },
   { semantic: 'cat-materials', phosphor: 'cube', weights: ['regular'], size: 24, flip: false },
@@ -79,6 +82,14 @@ const ICONS = [
   { semantic: 'edit', phosphor: 'pencil-simple', weights: ['regular'], size: 20, flip: false },
   { semantic: 'delta-up', phosphor: 'arrow-up', weights: ['bold'], size: 14, flip: false },
   { semantic: 'delta-down', phosphor: 'arrow-down', weights: ['bold'], size: 14, flip: false },
+  // القرار 79 (MICRO-POLISH-R2 §1, المالية): the debt direction arrows —
+  // «لك» (ArrowDownLeft, the money coming to you) and «عليك»
+  // (ArrowUpRight, the money you owe) — 20 in the fund tiles' name lines.
+  // NOT flipped: the reference's own RTL wireframe draws ↙ for «لك» and
+  // ↗ for «عليك» as-is (the direction is the DEBT's, not the
+  // reading order's).
+  { semantic: 'arrow-down-left', phosphor: 'arrow-down-left', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'arrow-up-right', phosphor: 'arrow-up-right', weights: ['regular'], size: 24, flip: false },
   { semantic: 'tone-done', phosphor: 'check', weights: ['bold'], size: 14, flip: false },
   { semantic: 'tone-waiting', phosphor: 'clock', weights: ['bold'], size: 14, flip: false },
   { semantic: 'tone-problem', phosphor: 'warning-circle', weights: ['bold'], size: 14, flip: false },
@@ -173,6 +184,14 @@ const ICONS = [
   { semantic: 'share', phosphor: 'share-network', weights: ['regular'], size: 24, flip: false },
   { semantic: 'filters', phosphor: 'sliders-horizontal', weights: ['regular'], size: 16, flip: false },
   { semantic: 'sort', phosphor: 'arrows-down-up', weights: ['regular'], size: 16, flip: false },
+  // القرار 89 (MICRO-EDIT-MOVEMENT-1.0 §3 — BeforeAfter): سهم «بعد
+  // الحفظ» بين الآن والقيمة الجديدة — تحوّلي لا تنقلي: يشير جهة النهاية
+  // («بعد الحفظ») كما في النموذج العربي (يساراً في RTL)، فلا انقلاب
+  // (flip:false): دلالته التحوّل نحو القيمة الآتية لا اتجاه تنقل.
+  // المرجع قال 18 وسلم أيقونات النظام (رموز المكتبة، وتتقدم على
+  // النموذج) يقفز من 16 إلى 20 — 16 الأقرب من الأسفل: زينة أدنى من
+  // رقم «بعد الحفظ» (18/600) كما أراد المرجع بصرياً.
+  { semantic: 'becomes', phosphor: 'arrow-left', weights: ['regular'], size: 16, flip: false },
   { semantic: 'safety', phosphor: 'shield-check', weights: ['regular'], size: 24, flip: false },
   // --- recent-search DELETED (2026-12-14, القسم 6): the recent searches'
   //     rows use `history` at 20 (market K1.3) — ClockCounterClockwise is
@@ -227,7 +246,91 @@ const ICONS = [
   { semantic: 'listing-hidden', phosphor: 'eye-slash', weights: ['bold'], size: 14, flip: false },
   { semantic: 'listing-paused', phosphor: 'pause-circle', weights: ['bold'], size: 14, flip: false },
   { semantic: 'listing-paused-admin', phosphor: 'prohibit', weights: ['bold'], size: 14, flip: false },
+  // --- MICRO-TOOLS-1.0 §1.2 item 3 + §2.1/§2.3 (أدواتي): the six tool
+  //     icons, Phosphor Regular, never flipped (the owner decision
+  //     2026-12-22: «tools» is Calculator — the account panel's own
+  //     «أدواتي» row and the sales card's second button; the five rows
+  //     of §2.3 carry their own semantic names so no host ever guesses
+  //     a Phosphor name). Sizes: 24 in the list rows (§2.2), 20 via
+  //     the size prop on the card buttons (dashboard §2.1). ---
+  { semantic: 'tools', phosphor: 'calculator', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'tool-pricing', phosphor: 'tag', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'tool-target', phosphor: 'target', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'tool-hour', phosphor: 'timer', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'tool-share', phosphor: 'chart-pie-slice', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'tool-idea', phosphor: 'lightbulb', weights: ['regular'], size: 24, flip: false },
+  // --- MICRO-DASHBOARD-1.0 §1.2 item 3 (لوحة المؤشرات, approved):
+  //     `insights` — Phosphor Gauge, Regular, never flipped (the owner's
+  //     own image: the period switch above the hero and the finance row's
+  //     20 icon; the EmptyState of a brand-new user carries it too). The
+  //     fallback it replaces would have been the generic chart-bar. ---
+  { semantic: 'insights', phosphor: 'gauge', weights: ['regular'], size: 24, flip: false },
+  // --- MICRO-FINANCE-UI-1.1 §2/§5 (القرار 81ب — درج الأزرار السريعة
+  //     وزرا بطاقة «رصيدك», approved 22/12/2026): the five approved new
+  //     icons, and the second NAMES for meanings that already have a
+  //     drawing (a name for the meaning, never a second drawing — §5's
+  //     own rule). calendar-plus rides «طلب» (a dated order), and the
+  //     user-circle pair splits «سحب»/«إيداع» (personal money out/in);
+  //     payment-dates rides the «مواعيد الدفع» card button (calendar
+  //     checked), money-review the «راجع فلوسك» one (the tasks shape);
+  //     movement-in/out and تحويل need no new names — the three already
+  //     exist (BRIEF 23.23: لك/عليك arrows with their RTL flip, and
+  //     transfer arrows-left-right). ---
+  { semantic: 'calendar-plus', phosphor: 'calendar-plus', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'user-circle-minus', phosphor: 'user-circle-minus', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'user-circle-plus', phosphor: 'user-circle-plus', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'payment-dates', phosphor: 'calendar-check', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'money-review', aliasOf: 'tasks', size: 24 },
+  // --- MICRO-ASK-CHAT-1.0 §3.2 + VOICE (القراران 84 و86، approved
+  //     22-23/12/2026, within 0.20.0): the ✓ that finishes the
+  //     recording (BOLD in the terracotta fill — the same weight as
+  //     'selected', the recording's end is a commit), and the keyboard
+  //     glyph for the amount mode's empty-field exit (4.2: «زر keyboard
+  //     وهو فارغ: يرجع إلى الكتابة العادية» — regular 24 beside the
+  //     mic). The recording-done check also rides the saved receipt's
+  //     32 mark (§5.4). ---
+  { semantic: 'recording-done', phosphor: 'check', weights: ['bold'], size: 24, flip: false },
+  { semantic: 'keyboard', phosphor: 'keyboard', weights: ['regular'], size: 24, flip: false },
+  // --- القرار 85 (MICRO-MONEY-3.0 §3+§4, ألوان المال, approved
+  //     23/12/2026, within 0.20.0): the three money circles and the
+  //     quick-action hands. The circles are the ONLY mark a money
+  //     amount may carry (§3: filled for in, hollow for out, and the
+  //     composite circle+arrows for transfer — Phosphor has no
+  //     two-arrow circle), fixed direction ↙ in / ↗ out that NEVER
+  //     flips in RTL (RTL_FLIP_ICONS stays free of them), sizes
+  //     28 (rows/sheets, size.icon-movement) / 24 (the two tiles) /
+  //     20 (LinkedObjects) through the size prop. The hands say the
+  //     OPERATION, never the direction (§4): hand-arrow-down = تحصيل
+  //     (إلى اليد), hand-arrow-up = سداد (من اليد); swap-funds
+  //     (arrows-down-up via the sort drawing) is the transfer form's
+  //     box-switch button — يبدّل المكان ولا يحوّل. ---
+  { semantic: 'money-in', phosphor: 'arrow-circle-down-left', weights: ['fill'], size: 28, flip: false },
+  { semantic: 'money-out', phosphor: 'arrow-circle-up-right', weights: ['regular'], size: 28, flip: false },
+  { semantic: 'money-between', phosphor: 'circle', composite: 'money-between', size: 28, flip: false },
+  { semantic: 'hand-arrow-down', phosphor: 'hand-arrow-down', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'hand-arrow-up', phosphor: 'hand-arrow-up', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'swap-funds', aliasOf: 'sort', size: 24 },
+  // --- conf97 ب2 (micro-final/2-start §11.1): أيقونات شاشات
+  //     الدخول الست — أسماء Phosphor من المواصفة عبر المولد
+  //     وحده (القرار 87)، بوزن regular و24 كما الأغلب.
+  { semantic: 'open-out', phosphor: 'arrow-square-out', weights: ['regular'], size: 24 },
+  { semantic: 'car', phosphor: 'car-profile', weights: ['regular'], size: 24 },
+  { semantic: 'id-card', phosphor: 'identification-card', weights: ['regular'], size: 24 },
+  { semantic: 'key', phosphor: 'key', weights: ['regular'], size: 24 },
+  { semantic: 'user-plus', phosphor: 'user-plus', weights: ['regular'], size: 24 },
+  { semantic: 'user-switch', phosphor: 'user-switch', weights: ['regular'], size: 24 },
 ];
+
+// Aliases resolve from their source: the flip rides the source's own
+// directionality (a second name never re-decides it), and weights stay the
+// source's — the re-exported props type enforces them without a second file
+// of paths.
+for (const a of ICONS) {
+  if (!a.aliasOf) continue;
+  const src = ICONS.find((i) => i.semantic === a.aliasOf);
+  if (!src) throw new Error(`alias source not found: ${a.aliasOf}`);
+  a.flip = src.flip;
+}
 
 const RTL_FLIP_ICONS = ICONS.filter((i) => i.flip).map((i) => i.semantic);
 
@@ -387,7 +490,11 @@ function askSymbolComponent() {
 // (viewBox 0 0 224 224). The three module colors map 1:1 to brand tokens
 // (brand-logo / brand-signal / brand-data — same hex values as tokens.json).
 // Used at 24 inside AskButton's bar tile (MAIN-SCREENS-1.1 §1.2 — the tile
-// form), 28 standalone, and 16 before an Ask answer. Never flipped.
+// form), 28 standalone, 16 before an Ask answer, 48 in the empty
+// conversation's centered welcome (القرار 75ز1, size.empty-mark), and 64 in
+// the 0.20.0 ask landing (MICRO-ASK-CHAT-1.0 §2.2: «الرمز 64†، في الوسط» —
+// the open's assemble moment rides it). Never
+// flipped.
 import type { SVGProps } from 'react';
 
 const SYMBOL = (
@@ -395,8 +502,8 @@ ${jsx}
 );
 
 export interface AskSymbolIconProps extends Omit<SVGProps<SVGSVGElement>, 'children' | 'width' | 'height'> {
-  /** 24 = AskButton's bar tile (size.icon-24, MAIN-SCREENS-1.1 §1.2) · 28 = standalone (size.ask-symbol) · 16 = inline before answers (size.ask-symbol-inline). */
-  size?: 16 | 24 | 28;
+  /** 24 = AskButton's bar tile (size.icon-24, MAIN-SCREENS-1.1 §1.2) · 28 = standalone (size.ask-symbol) · 16 = inline before answers (size.ask-symbol-inline) · 48 = the empty conversation's centered welcome (size.empty-mark, القرار 75ز1) · 64 = the ask landing's centered symbol (MICRO-ASK-CHAT-1.0 §2.2, 0.20.0). */
+  size?: 16 | 24 | 28 | 48 | 64;
 }
 
 export function AskSymbolIcon({ size = 28, className, ...rest }: AskSymbolIconProps) {
@@ -410,6 +517,56 @@ export function AskSymbolIcon({ size = 28, className, ...rest }: AskSymbolIconPr
       {...rest}
     >
       {SYMBOL}
+    </svg>
+  );
+}
+`;
+}
+
+// The transfer circle is a COMPOSITE (القرار 85 §3): Phosphor has no
+// two-arrow circle, so a filled `circle` (the row colors it through
+// currentColor — brand-signal) carries `arrows-left-right` Bold ON TOP in
+// the white on-dark token. §7: the white-on-terracotta pair reads 3.12:1 —
+// above the icon threshold ONLY in Bold, and on a WHITE surface alone; the
+// fixed ↙/↗ directions never flip in RTL (the three circles stay out of
+// RTL_FLIP_ICONS).
+function moneyBetweenComponent() {
+  const circleFill = svgInnerToJsx(phosphorInner('fill', 'circle'), '    ');
+  const arrowsBold = svgInnerToJsx(phosphorInner('bold', 'arrows-left-right'), '    ');
+  return `${HEADER}// Semantic: money-between · Phosphor: circle (Fill) + arrows-left-right (Bold) · composite (القرار 85 §3).
+// The transfer circle: a filled circle drawn in currentColor (the row
+// paints it brand-signal through the role token) with the two arrows in
+// the white on-dark token ON TOP. Bold is MANDATORY (3.12:1, §7) and the
+// composite rides a white surface alone. Never flipped: the circle family
+// keeps its fixed directions in RTL.
+import type { SVGProps } from 'react';
+import type { IconSize } from '../tokens/tokens';
+
+const CIRCLE = (
+${circleFill}
+);
+
+const ARROWS = (
+${arrowsBold}
+);
+
+export interface MoneyBetweenIconProps extends Omit<SVGProps<SVGSVGElement>, 'children' | 'width' | 'height'> {
+  /** 28 = rows/sheets (size.icon-movement) · 24 = the two tiles · 20 = LinkedObjects (القرار 85 §3). */
+  size?: IconSize;
+}
+
+export function MoneyBetweenIcon({ size = 28, className, ...rest }: MoneyBetweenIconProps) {
+  return (
+    <svg
+      viewBox="0 0 256 256"
+      width={size}
+      height={size}
+      aria-hidden="true"
+      className={['mds-icon', className].filter(Boolean).join(' ')}
+      {...rest}
+    >
+      <g fill="currentColor">{CIRCLE}</g>
+      <g fill="var(--mds-color-on-dark)">{ARROWS}</g>
     </svg>
   );
 }
@@ -468,10 +625,30 @@ function indexTs() {
 mkdirSync(assetsDir, { recursive: true });
 
 /** All generated files: [relative path, content]. */
+/** A second NAME for a meaning whose drawing already exists (§5): the
+ *  alias file re-exports the source component under its own name — one
+ *  drawing, no second copy of the paths, the source's weights and flip. */
+function aliasComponent(icon) {
+  const name = `${pascal(icon.semantic)}Icon`;
+  const src = `${pascal(icon.aliasOf)}Icon`;
+  const source = ICONS.find((i) => i.semantic === icon.aliasOf);
+  return `${HEADER}// Semantic: ${icon.semantic} · Phosphor: ${source.phosphor} (via ${icon.aliasOf}) · alias, not a second drawing.
+// A second NAME for the meaning (MICRO-FINANCE-UI-1.1 §5): re-exports the
+// ${icon.aliasOf} component — one drawing, the source's weights and RTL flip.
+export { ${src} as ${name} } from './${src}';
+export type { ${src}Props as ${name}Props } from './${src}';
+`;
+}
+
 function outputs() {
   const files = ICONS.map((icon) => {
     const name = `${pascal(icon.semantic)}Icon`;
-    return [join(iconsDir, `${name}.tsx`), iconComponent(icon)];
+    const content = icon.composite
+      ? moneyBetweenComponent()
+      : icon.aliasOf
+        ? aliasComponent(icon)
+        : iconComponent(icon);
+    return [join(iconsDir, `${name}.tsx`), content];
   });
   files.push([join(iconsDir, 'AskSymbolIcon.tsx'), askSymbolComponent()]);
   files.push([join(iconsDir, 'types.ts'), typesTs()]);

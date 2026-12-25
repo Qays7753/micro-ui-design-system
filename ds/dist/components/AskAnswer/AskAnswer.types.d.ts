@@ -13,13 +13,36 @@ export interface AskAnswerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ch
      *  questions («كم الداخل هذا الأسبوع؟»). Rendered ONLY under the
      *  last answer (the app composes the conversation; the component
      *  renders what it is given). Up to 4 in the empty conversation,
-     *  3 after an answer — the host's choice. */
-    suggestions?: string[];
+     *  3 after an answer — the host's choice. Decision 74(هـ): they
+     *  arrive after the answer COMPLETES — a pure motion.duration.sm
+     *  opacity on their first appearance, never during the stream. */
+    /** 79د (§6): the follow-up suggestions — the SAME neutral chip
+     *  contract as AskPanel's: a plain string or { text, icon } with a
+     *  23.23 semantic icon name (calendar/chart/debt/fund-cash/note). */
+    suggestions?: (string | {
+        text: string;
+        icon?: 'calendar' | 'chart' | 'debt' | 'fund-cash' | 'note';
+    })[];
     /** K2.4: a suggestion's press SENDS its text as the user's message
      *  (never writes it into the field). */
     onSuggestion?: (text: string) => void;
+    /** Decision 74(هـ): the answer's own small action row — «انسخ»
+     *  (IconButton copy) under the LAST COMPLETED answer ALONE, after
+     *  the stream completes. The host passes the row to the last answer
+     *  only (never the old answers) and only once complete; the
+     *  component renders it in the idle state ALONE — never beside the
+     *  thinking placeholder nor the error pair. */
+    actions?: AskAnswerAction[];
     /** The retry press («أعد المحاولة», the error state's action). */
     onRetry?: () => void;
     /** React 19 ref-as-prop on the root element. */
     ref?: Ref<HTMLDivElement>;
+}
+/** One small action under the answer (Decision 74(هـ)): the label is
+ *  the screen reader's name; the icon node rides IconButton's own 48
+ *  zone («انسخ» passes CopyIcon). */
+export interface AskAnswerAction {
+    label: string;
+    icon?: ReactNode;
+    onPress?: () => void;
 }

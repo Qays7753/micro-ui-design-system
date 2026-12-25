@@ -5,7 +5,8 @@
  * state (23.2) but the section itself has no selection/data axis. The lab
  * axis is the composition: empty (no «الكل», owner decision) vs filled, and
  * the count's tone (ر-05/ف-ت6, DIAGNOSIS-PHONE #19): neutral by default,
- * the waiting badge opt-in where the section means «يحتاجك».
+ * the waiting badge opt-in where the section means «يحتاجك», and the
+ * القرار 79 end action («حوّل») which replaces «الكل» while passed.
  */
-export declare const SectionStates: readonly ["default", "withCount", "waitingCount", "withSeeAll", "empty"];
+export declare const SectionStates: readonly ["default", "withCount", "waitingCount", "withSeeAll", "withAction", "empty"];
 export type SectionStateId = (typeof SectionStates)[number];

@@ -9,8 +9,6 @@ export interface OrderCaptionPart {
     readonly money: MoneyInput;
     /** The part's words rendered before the amount. */
     readonly label?: string;
-    /** The amount's mode (3.1: compact · detailed) — Money's own. */
-    readonly mode?: 'compact' | 'detailed';
 }
 /** ن-خ6: the row's trailing action button. */
 export interface OrderRowAction {
@@ -75,6 +73,28 @@ export interface OrderRowProps extends Omit<HTMLAttributes<HTMLDivElement>, 'lab
     attention?: boolean;
     /** The order's status badge beside the name. */
     status?: OrderRowStatus;
+    /** MARKET هـ.4 (MICRO-VISUAL-POLISH-1.0): `statusAtEnd` moves the
+     *  status badge (and `extraStatus`) from beside the name to the ROW'S
+     *  END — «إعلاناتي»'s row: the title owns the line, the badge reads
+     *  the row's verdict at its end. Default keeps the badge beside the
+     *  name exactly as it was. */
+    statusAtEnd?: boolean;
+    /** MARKET R2 §5 (MICRO-POLISH-R2-1.0 §5 — «إعلاناتي» المجمّعة):
+     *  `statusInline` rides the status badge (and `extraStatus`) INLINE
+     *  at the START of the caption line — «StatusBadge · price» — and the
+     *  caption line takes the `type.label` metrics (§5: «السعر
+     *  type.label»); the action line renders INSIDE the text column (the
+     *  action button at the line's start, `more`† at its end); the reason
+     *  `meta` lines clamp at two (§5: «حتى سطرين»); and a leading
+     *  EntityMark renders at 56 (space-56) with radius.entity-44 (§5's
+     *  «الصورة المصغرة 56») — the list divider's lead follows it (78ج).
+     *  Default keeps the هـ.4/manage looks exactly as they were. */
+    statusInline?: boolean;
+    /** MARKET هـ.4: `labelLines={2}` lets the name break TWO lines
+     *  (clamped) instead of the manage row's one ellipsized line — the
+     *  listing title carries its own words. Default `1` keeps the manage
+     *  look exactly as it was. */
+    labelLines?: 1 | 2;
     /** MARKET 2.1.9 (B3): the EntityMark at the row's START — `lg` (64)
      *  with the listing's cover photo in `src` and radius.entity-64 (the
      *  cover leads the row; ق2's «no EntityMark» applies only when this
@@ -89,12 +109,17 @@ export interface OrderRowProps extends Omit<HTMLAttributes<HTMLDivElement>, 'lab
     more?: OrderRowMoreAction;
     /** MARKET 2.1.9: a SECOND badge beside the first, chip-gap apart. */
     extraStatus?: OrderRowExtraStatus;
+    /** MICRO-ORDERS-CALENDAR أ6 (the orders screen's day rows): the row's
+     *  own END column — a free stack the host composes. The tracker's day
+     *  row rides the TIME on the title's line and the status badge on the
+     *  caption's line («السطر الأول: اسم الزبون، وفي نهايته الوقت.
+     *  السطر الثاني: المحتوى ورقم الطلب، وفي نهايته الحالة»). Absent:
+     *  the row exactly as before — no other host changes. */
+    trailing?: ReactNode;
     /** The trailing action (2.6 item 3) — omitted in cancelled orders. */
     action?: OrderRowAction;
     /** The tracker-only swipe action (ح38) — the app enables it there. */
     swipeAction?: OrderSwipeAction;
-    /** compact («مشروعي الآن») · detailed (the lists) — passed to Money. */
-    mode?: 'compact' | 'detailed';
     /** The row's press. */
     onPress?: () => void;
     /** React 19 ref-as-prop on the root element. */
