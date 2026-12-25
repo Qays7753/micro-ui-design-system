@@ -89,13 +89,16 @@
   transition: opacity var(--mds-motion-toast-out) var(--mds-motion-ease-exit);
 }
 
+/* البند 204 نصيب الأول (بوابة ds-motion): التقليل يقف بحركة صفرية —
+   الظهور فوري. الخروج بقي تلاشٍ 120 (toast-out نفسه رمز التلاشِ
+   المسموح في الانتقالات) كما كان. */
 [data-ds-motion-reduced='true'] .mds-toast {
-  animation-name: mds-toast-fade-in;
+  animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .mds-toast {
-    animation-name: mds-toast-fade-in;
+    animation: none;
   }
 }
 
@@ -190,6 +193,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .mds-toast--top {
-    animation-name: mds-toast-fade-in;
+    animation: none;
   }
 }
