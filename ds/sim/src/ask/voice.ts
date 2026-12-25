@@ -161,9 +161,25 @@ export function useAskVoiceSession(opts: AskVoiceSessionOpts) {
   /** §5: التلميح ظاهر الآن (سُجل في المخزن لحظة ظهوره فلا يعود). */
   const [hintVisible, setHintVisible] = useState(false);
 
-  /** خيارات اللحظة — التقارير تصل من مؤقتات وأحداث بعد عروض كثيرة. */
+  /** خيارات اللحظة — التقارير تصل من مؤقتات وأحداث بعد عروض كثيرة.
+   *  الإسناد في أثر بلا قائمة (react-hooks/refs): بعد كل عرض، وكل
+   *  مستهلكيه مؤقتات وأحداث وأثر متأخر عنه في الترتيب فلا يقرأ قديماً. */
   const optsRef = useRef(opts);
-  optsRef.current = opts;
+  useEffect(() => {
+    optsRef.current = opts;
+  });
+  /** دخول الجلسة الحي ونصها المسموع — مراجع لحظية كي يبقى إنشاء رد ندوب
+   *  التقارير ثابتاً مع كل كلمة (التقرير يصل من مؤقتات بعيدة عن جيل
+   *  الاستدعاء، والاعتماد على المراجع يمنع سرقة الكلمة الأخيرة).
+   *  تعريفاتها هنا قبل أول من يلتقطها (onRecordingChange) — الإسناد في أثر
+   *  بلا قائمة (react-hooks/refs)، وكل الأثر التي تقرأها أدنى منه في
+   *  الترتيب فترى القيم بعد تحديثها على العرض نفسه. */
+  const entryRef = useRef<AskVoiceEntry | null>(null);
+  const transcriptRef = useRef('');
+  useEffect(() => {
+    entryRef.current = entry;
+    transcriptRef.current = transcript;
+  });
   /** آلة الكلمات بدأت (حارس الازدواج: الضغطة الطويلة تبدؤها، وتقرير
    *  started من المكتبة عن الالتقاط نفسه لا يعيد تشغيلها). */
   const wordsStartedRef = useRef(false);
@@ -258,14 +274,6 @@ export function useAskVoiceSession(opts: AskVoiceSessionOpts) {
     },
     [startWords, endSession],
   );
-
-  /** دخول الجلسة الحي ونصها المسموع — مراجع لحظية كي يبقى إنشاء رد ندوب
-   *  التقارير ثابتاً مع كل كلمة (التقرير يصل من مؤقتات بعيدة عن جيل
-   *  الاستدعاء، والاعتماد على المراجع يمنع سرقة الكلمة الأخيرة). */
-  const entryRef = useRef<AskVoiceEntry | null>(null);
-  entryRef.current = entry;
-  const transcriptRef = useRef('');
-  transcriptRef.current = transcript;
 
   /** §5: الرسالة الصوتية من mic تُرسل الآن — أول مرة تعرض التلميح، إن لم
    *  يظهر من قبل ولم يسبقه الاختصار. AskScreen يناديتها من send(). */
