@@ -4,7 +4,7 @@
  */
 import { useEffect, useState } from 'react';
 import type { RefObject } from 'react';
-import { ar } from '../../i18n/ar';
+import { t } from '../../i18n/ar';
 import './chart-kit.css';
 
 /** رقم كما يصل من التطبيق. `value` للشكل وحده، و`text` هو ما يُقرأ. */
@@ -26,10 +26,11 @@ export interface ChartReaderWords {
 }
 
 /* كلمتا قارئ الشاشة الافتراضيتان من القاموس (إصلاح دين ds-copy قائم من
-   دفعة chart-kit نفسها: النص العربي مكانه ar.ts) — العقد كما هو: القيمة
-   نفسها، والتصدير اسمان كما هما. */
-export const HIDDEN_LABEL = ar['sr.hidden_amount'].text;
-export const MISSING_LABEL = ar['sr.unknownAmount'].text;
+   دفعة chart-kit نفسها: النص العربي مكانه ar.ts — وعبر t() وحدها فيمرّ
+   استبدال التطبيق 3ج.1 وبوابة ds-copy) — العقد كما هو: القيمة نفسها،
+   والتصدير اسمان كما هما. */
+export const HIDDEN_LABEL = t('sr.hidden_amount');
+export const MISSING_LABEL = t('sr.unknownAmount');
 
 interface ChartFigureProps extends Required<ChartReaderWords> {
   text: string;
