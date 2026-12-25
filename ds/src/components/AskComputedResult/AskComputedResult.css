@@ -32,8 +32,25 @@
    color through the role tokens; omitted keeps the ordinary ink.
    البند 197 (DIAGNOSIS): القاعدة الأساس قبل المعدّلات — بعدها كانت
    تلغيها (خصوصية واحدة والترتيب يحكم) فتبقى ألوان المعنى ميتة. */
+/* ع5 (التصليح 0.20.0): عنقود المبلغ كما في Money — الأرقام داخل العزل
+   والوحدة أخت خارج العزل بفجوة الوحدة الرمزية نفسها (BRIEF 8)؛
+   الرقم يحمل mds-number-lg (الصنف الحقيقي للنوع number-lg مع الأرقام
+   المتساوية العرض — إذ «mds-type-number-lg» لم يكن له تعريف في
+   المكتبة فرسم الرقم بـ16 الموروث بدل 28) والوحدة ترث مقاس العنقود
+   وتستبدل عائلة خط المبالغ كوحدة Money نفسها. */
 .mds-ask-computed-value {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--mds-layout-amount-unit-gap);
   color: var(--mds-color-text-primary);
+}
+
+/* ع5: نمط وحدة Money (§5 من ملفه) — text-secondary ووزن 400 وعائلة
+   سطر المبالغ؛ لا تلوّن أبدًا حتى بلون المعنى. */
+.mds-ask-computed-unit {
+  font-family: var(--mds-type-amount-row-font);
+  color: var(--mds-color-text-secondary);
+  font-weight: 400;
 }
 
 .mds-ask-computed-value--in {

@@ -20157,21 +20157,17 @@ function m8({
         ...p,
         children: [
           /* @__PURE__ */ c("div", { className: "mds-ask-computed-row", children: [
-            /* @__PURE__ */ c(
-              "bdi",
-              {
-                className: [
-                  "mds-ask-computed-value",
-                  "mds-type-number-lg",
-                  a !== void 0 ? `mds-ask-computed-value--${a}` : ""
-                ].filter(Boolean).join(" "),
-                dir: "ltr",
-                children: [
-                  n,
-                  i ? ` ${i}` : ""
-                ]
-              }
-            ),
+            /* @__PURE__ */ c("span", { className: "mds-ask-computed-value mds-number-lg", children: [
+              /* @__PURE__ */ t(
+                "bdi",
+                {
+                  className: a !== void 0 ? `mds-ask-computed-value--${a}` : void 0,
+                  dir: "ltr",
+                  children: n
+                }
+              ),
+              i ? /* @__PURE__ */ t("span", { className: "mds-ask-computed-unit", children: i }) : null
+            ] }),
             /* @__PURE__ */ t(
               "button",
               {
