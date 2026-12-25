@@ -14,6 +14,26 @@ const CAPTION = ar['row.sampleCaption'].text;
 const TIME = ar['row.sampleTime'].text;
 
 describe('ObjectRow (BRIEF 23.4)', () => {
+  it('ع1 (audit): text inside the area shrinks — the side button never covers it', () => {
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    expect(css).toMatch(/\.mds-object-row-area \.mds-object-row-text \{[\s\S]*?flex-shrink: 1[\s\S]*?min-inline-size: 0/);
+  });
+
+  it('ع6 (audit): arrow rows keep the arrow on the row line — text shrinks and the title wraps', () => {
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    expect(css).toMatch(/mds-object-row-time > svg:only-child[\s\S]*?flex-shrink: 1/);
+    expect(css).toMatch(/mds-object-row-time > svg:only-child[\s\S]*?white-space: normal/);
+  });
+
+  it('ع5 (audit): danger tone colors the title in the library', () => {
+    const { container } = render(
+      <ObjectRow label="سجّل الخروج" danger leading={false} />,
+    );
+    expect(container.querySelector('.mds-object-row--danger')).toBeTruthy();
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    expect(css).toMatch(/\.mds-object-row--danger \.mds-object-row-title[\s\S]*?status-problem-fg/);
+  });
+
   it('renders mark, two-line text column and the end column', () => {
     const { container } = render(
       <ObjectRow label={TITLE} caption={CAPTION} value="1,245.750" trailing={TIME} />,
@@ -37,7 +57,7 @@ describe('ObjectRow (BRIEF 23.4)', () => {
     expect(captionBlock).toContain('white-space: normal');
     expect(captionBlock).toContain('overflow-wrap: anywhere');
     expect(captionBlock).not.toContain('white-space: nowrap');
-    const titleBlock = css.split('.mds-object-row-title {')[1]?.split('}')[0] ?? '';
+    const titleBlock = css.split('\n.mds-object-row-title {')[1]?.split('}')[0] ?? '';
     expect(titleBlock).toContain('white-space: nowrap');
     expect(titleBlock).toContain('text-overflow: ellipsis');
   });

@@ -68,6 +68,7 @@ export function ObjectRow({
   highlight,
   trailing,
   selected = false,
+  danger = false,
   layout = 'wrap',
   onPress,
   landed = false,
@@ -118,6 +119,9 @@ export function ObjectRow({
     disabled ? 'mds-object-row--disabled' : '',
     interactive ? '' : 'mds-object-row--passive',
     layout === 'share' ? 'mds-object-row--share' : '',
+    /* ع5 (COMPONENTS-AUDIT-20261225): الصف التدميري — العنوان
+       بلون problem-fg (نُقل من قواعد المحاكاة الجانبية). */
+    danger ? 'mds-object-row--danger' : '',
     className,
   ]
     .filter(Boolean)
