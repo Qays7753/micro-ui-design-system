@@ -102,7 +102,7 @@ export function PhotoCrop({
     >
       <div
         ref={stageRef}
-        className="mds-photo-crop__stage"
+        className="mds-photo-crop-stage"
         role="application"
         aria-label={`${label} · ${t('photo.crop.hint')}`}
         tabIndex={0}
@@ -113,7 +113,7 @@ export function PhotoCrop({
         onPointerCancel={endDrag}
       >
         <img
-          className="mds-photo-crop__photo"
+          className="mds-photo-crop-photo"
           src={src}
           alt={alt}
           draggable={false}
@@ -123,9 +123,9 @@ export function PhotoCrop({
             transform: `translate(${(-v.x * 100).toFixed(3)}cqw, ${(-v.y * 100).toFixed(3)}cqh) scale(${v.scale.toFixed(3)})`,
           }}
         />
-        <span className="mds-photo-crop__frame" aria-hidden="true" />
+        <span className="mds-photo-crop-frame" aria-hidden="true" />
       </div>
-      <div className="mds-photo-crop__zoom">
+      <div className="mds-photo-crop-zoom">
         <button
           type="button"
           aria-label={t('photo.crop.zoomOut')}
@@ -134,7 +134,7 @@ export function PhotoCrop({
           −
         </button>
         <span
-          className="mds-photo-crop__track"
+          className="mds-photo-crop-track"
           role="slider"
           aria-label={t('photo.crop.zoom')}
           aria-valuemin={SCALE_MIN}
@@ -144,7 +144,7 @@ export function PhotoCrop({
           onKeyDown={onKeyDown}
         >
           <span
-            className="mds-photo-crop__track-fill"
+            className="mds-photo-crop-track-fill"
             style={{ inlineSize: `${((v.scale - SCALE_MIN) / (SCALE_MAX - SCALE_MIN)) * 100}%` }}
           />
         </span>

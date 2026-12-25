@@ -7,8 +7,8 @@ const SRC = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 vi
 describe('PhotoCrop (micro-r3-2/6 §2)', () => {
   it('renders the frame over a movable photo', () => {
     const { container } = render(<PhotoCrop label="قص صورة المشروع" src={SRC} alt="غلاف الورشة" />);
-    expect(container.querySelector('.mds-photo-crop__frame')).toBeTruthy();
-    const img = container.querySelector('.mds-photo-crop__photo') as HTMLImageElement;
+    expect(container.querySelector('.mds-photo-crop-frame')).toBeTruthy();
+    const img = container.querySelector('.mds-photo-crop-photo') as HTMLImageElement;
     expect(img.getAttribute('src')).toBe(SRC);
   });
 
@@ -22,7 +22,7 @@ describe('PhotoCrop (micro-r3-2/6 §2)', () => {
   it('zoom buttons move the scale within 1..3 and report it via onChange', () => {
     const onChange = vi.fn();
     const { container } = render(<PhotoCrop label="قص" src={SRC} alt="صورة" onChange={onChange} />);
-    const [minus, plus] = [...container.querySelectorAll('.mds-photo-crop__zoom button')];
+    const [minus, plus] = [...container.querySelectorAll('.mds-photo-crop-zoom button')];
     fireEvent.click(plus);
     expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ scale: 1.2 }));
     fireEvent.click(minus);
@@ -32,7 +32,7 @@ describe('PhotoCrop (micro-r3-2/6 §2)', () => {
   it('the scale never exceeds 3 or drops under 1 (§2: من 1 إلى 3)', () => {
     const onChange = vi.fn();
     const { container } = render(<PhotoCrop label="قص" src={SRC} alt="صورة" onChange={onChange} />);
-    const [, plus] = [...container.querySelectorAll('.mds-photo-crop__zoom button')];
+    const [, plus] = [...container.querySelectorAll('.mds-photo-crop-zoom button')];
     for (let i = 0; i < 15; i++) fireEvent.click(plus);
     expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ scale: 3 }));
   });
@@ -40,7 +40,7 @@ describe('PhotoCrop (micro-r3-2/6 §2)', () => {
   it('keyboard arrows move the crop and +/− zoom (§2: الأسهم 8 و±)', () => {
     const onChange = vi.fn();
     const { container } = render(<PhotoCrop label="قص" src={SRC} alt="صورة" onChange={onChange} />);
-    const stage = container.querySelector('.mds-photo-crop__stage') as HTMLElement;
+    const stage = container.querySelector('.mds-photo-crop-stage') as HTMLElement;
     fireEvent.keyDown(stage, { key: '+' });
     expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ scale: 1.1 }));
     fireEvent.keyDown(stage, { key: 'ArrowUp' });
@@ -54,7 +54,7 @@ describe('PhotoCrop (micro-r3-2/6 §2)', () => {
     const { container } = render(
       <PhotoCrop label="قص" src={SRC} alt="صورة" onChange={onChange} value={{ x: 0, y: 0, scale: 1 }} />,
     );
-    const stage = container.querySelector('.mds-photo-crop__stage') as HTMLElement;
+    const stage = container.querySelector('.mds-photo-crop-stage') as HTMLElement;
     // عند scale=1 القيد صفر — أي سهم لا يحرك إطلاقًا (لا فراغ ممكن)
     fireEvent.keyDown(stage, { key: 'ArrowRight' });
     expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ x: 0, y: 0 }));
