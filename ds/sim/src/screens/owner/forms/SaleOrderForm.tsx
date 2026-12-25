@@ -22,6 +22,7 @@ import {
   FundPicker,
   Money,
   ObjectRow,
+  QuantityStepper,
   SaveState,
   SegmentedControl,
   Sheet,
@@ -270,12 +271,17 @@ function linesTitle(lines: readonly SaleLine[]): string {
       >
         <p className="sim-form-help">التعديل لهذا الطلب فقط</p>
           <TextField label="الوصف" value={editingLine.desc} onChange={(v) => setEditingLine({ ...editingLine, desc: v })} />
-          <AmountField
+          {/* ب1-2 (بند 213): الكمية عدد بلا عملة — QuantityStepper
+              لا AmountField («1.000 د» كانت كميّة بعملة). الوحدة من
+              البند نفسه (ن-خ18)، والكسور مسموحة (كغ 2.5). */}
+          <QuantityStepper
             label="الكمية"
-            value={String(editingLine.qty)}
-            onChange={(v) => {
-              const n = Number.parseFloat(v);
-              if (Number.isFinite(n) && n > 0) setEditingLine({ ...editingLine, qty: n });
+            value={editingLine.qty}
+            fractional
+            min={0}
+            unit={editingLine.unit ?? undefined}
+            onChange={(n) => {
+              if (n > 0) setEditingLine({ ...editingLine, qty: n });
             }}
           />
           <AmountField

@@ -115,8 +115,11 @@
 
 .mds-object-row:has(> .mds-object-row-icon > .mds-entity-mark):not(:has(.mds-object-row-value)):not(:has(.mds-object-row-end button, .mds-object-row-end .mds-button)) > .mds-object-row-text {
   flex-shrink: 1;
+  flex-basis: 0;
   /* الأرضية: تحت أرضية عمود النص المعروفة يلتف الجذر فتنزل
-     الشارة وحدها تحت النص بدل سحق النص في عمود خيطي. */
+     الشارة وحدها تحت النص بدل سحق النص في عمود خيطي.
+     (بند 212(ب): محدد النص المكرر دُمج هنا — flex-basis: 0
+     كانت في قاعدة ثانية للمحدد نفسه.) */
   min-inline-size: var(--mds-size-row-text-min-width);
 }
 
@@ -132,12 +135,6 @@
 .mds-object-row:has(> .mds-object-row-icon > .mds-entity-mark):not(:has(.mds-object-row-value)):not(:has(.mds-object-row-end button, .mds-object-row-end .mds-button)) {
   flex-wrap: wrap;
   align-items: flex-start;
-}
-
-/* النص والصورة يتصدران السطر الأول: النص ينكمش ليترك للشارة
-   سطرها تحت. الأرضية صفر فيسع الشارة أولًا حين اتسع. */
-.mds-object-row:has(> .mds-object-row-icon > .mds-entity-mark):not(:has(.mds-object-row-value)):not(:has(.mds-object-row-end button, .mds-object-row-end .mds-button)) > .mds-object-row-text {
-  flex-basis: 0;
 }
 
 /* ع5 (COMPONENTS-AUDIT-20261225): الصف التدميري — العنوان
