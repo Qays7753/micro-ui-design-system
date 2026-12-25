@@ -1,0 +1,90 @@
+/** NotificationBanner.css — منقول من MICRO-NOTIFICATIONS.html (N16). */
+.mds-notification-banner {
+  position: fixed;
+  z-index: var(--mds-layer-notification-banner, 60);
+  inset-block-start: calc(var(--mds-space-8, 8px) + var(--mds-safe-top, 0px));
+  inset-inline: var(--mds-space-8, 8px);
+  max-inline-size: var(--mds-size-notification-banner-max, 544px);
+  margin-inline: auto;
+  transform: translateY(calc(-120% - var(--mds-safe-top, 0px)));
+  visibility: hidden;
+  transition:
+    transform var(--mds-motion-toast-out, 120ms) var(--mds-motion-ease-exit, cubic-bezier(.4,0,1,1)),
+    visibility 0s linear var(--mds-motion-toast-out, 120ms);
+}
+
+.mds-notification-banner--open {
+  transform: none;
+  visibility: visible;
+  transition: transform var(--mds-motion-toast-in, 200ms) var(--mds-motion-ease-micro, cubic-bezier(.22,1,.36,1));
+}
+
+.mds-notification-banner-card {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-12, 12px);
+  box-sizing: border-box;
+  inline-size: 100%;
+  margin: 0;
+  padding: var(--mds-layout-notification-banner-padding, 10px) var(--mds-space-12, 12px);
+  border: 0;
+  border-radius: var(--mds-radius-notification-card, 20px);
+  background-color: var(--mds-color-surface, #FFFFFF);
+  box-shadow:
+    var(--mds-elevation-notification-banner, 0 8px 24px rgb(16 23 25 / 18%)),
+    0 0 0 1px var(--mds-color-surface-edge, #D5DCE0);
+  color: var(--mds-color-text-primary, #101719);
+  cursor: pointer;
+  font-family: var(--mds-font-text, 'IBM Plex Sans Arabic', sans-serif);
+  text-align: start;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-notification-banner-card:focus-visible {
+  outline: var(--mds-border-focus-ring-width, 2px) solid var(--mds-role-focus-ring, #0B6A75);
+  outline-offset: var(--mds-border-focus-ring-offset, 2px);
+}
+
+.mds-notification-banner-body {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.mds-notification-banner-text {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: var(--mds-type-notification-line-size, .9375rem);
+  font-weight: 500;
+  line-height: var(--mds-type-notification-row-line, 1.375rem);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.mds-notification-banner-text b {
+  font-weight: 600;
+}
+
+.mds-notification-banner-text bdi {
+  white-space: nowrap;
+}
+
+.mds-notification-banner-context {
+  display: block;
+  color: var(--mds-color-text-secondary, #5B666C);
+  font-size: var(--mds-type-caption-size, .8125rem);
+  line-height: var(--mds-type-caption-line, 1.25rem);
+}
+
+.mds-notification-banner-arrow {
+  flex: none;
+  inline-size: var(--mds-size-notification-arrow, 18px);
+  block-size: var(--mds-size-notification-arrow, 18px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-notification-banner,
+  .mds-notification-banner--open {
+    transition: none;
+  }
+}
