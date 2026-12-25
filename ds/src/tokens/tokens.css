@@ -583,8 +583,8 @@
   --mds-size-chart-quad-center: 47px;
   --mds-size-chart-quad-center-small: 40px;
   --mds-size-chart-quad-name: 38px;
-  --mds-size-chart-ring: 160px;
-  --mds-size-chart-ring-amount: 70px;
+  --mds-size-chart-ring: 10rem;
+  --mds-size-chart-ring-amount: 4.375rem;
   --mds-size-chart-tank-height: 50px;
   --mds-size-chart-tank-height-small: 46px;
   --mds-size-chart-tank-wave: 6px;

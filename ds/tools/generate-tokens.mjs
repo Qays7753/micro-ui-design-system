@@ -83,6 +83,9 @@ const MOTION_MS_KEYS = new Set([
   'left', 'top', 'bottom', 'right',
 ]);
 const MOTION_PX_KEYS = new Set(['tab-shift', 'enter-shift', 'press-cancel-px', 'shift', 'slop']);
+// A9 (micro-r5/1-components §2.5، القرار 91): size keys the model contracts
+// in rem (README §3 token table) — see cssValue()'s size case.
+const SIZE_REM_KEYS = new Set(['chart-ring', 'chart-ring-amount']);
 
 function motionLeafUnit(key) {
   // velocity-px-per-ms is a ratio (px per ms), not a duration.
@@ -119,6 +122,14 @@ function cssValue(path, value) {
       case 'radius':
       case 'border':
       case 'size':
+        // A9 (micro-r5/1-components §2.5، القرار 91، 25/12/2026): أحجام يعقدها
+        // النموذج بrem (جدول رموز README §3: --mds-size-chart-ring ‏10rem —
+        // «القطر بوحدة rem: يكبر مع الخط الكبير، حتى عرض البطاقة» —
+        // وchart-ring-amount ‏4.375rem). القياس عند خط 200% بين النموذج
+        // والبناء فرّقها بعينها فأُثبتت. كل ما سواها في size.* يبقى px.
+        if (section === 'size' && SIZE_REM_KEYS.has(leafKey)) {
+          return `${value / 16}rem`;
+        }
         return `${value}px`;
       case 'layer':
       case 'breakpoint':
