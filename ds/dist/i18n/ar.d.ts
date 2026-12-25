@@ -6662,6 +6662,10 @@ export declare const ar: {
         readonly kind: "title";
         readonly text: "حلقة المصاريف";
     };
+    'lab.h.chartTanks': {
+        readonly kind: "title";
+        readonly text: "نسب الإنجاز";
+    };
     'lab.h.chartsCompose': {
         readonly kind: "title";
         readonly text: "تركيب الرسوم";

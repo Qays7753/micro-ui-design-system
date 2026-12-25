@@ -31,6 +31,17 @@
   outline-offset: var(--mds-border-focus-ring-offset);
 }
 
+/* 23.2 — النموذج أغفل ردّ اللحظة والتعطيل فأُكملا بعين ما اعتمدته
+   المكتبة: surface-pressed عند :active وحده (كأزرار الميزان §2.7)،
+   وdisabled-fg عند التعطيل (كصفوف منتقى الصندوق) — لا تغيير في السكون. */
+.mds-chart-kit-card .mds-chart-tanks-button:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-chart-kit-card .mds-chart-tanks-button:disabled {
+  color: var(--mds-color-disabled-fg);
+}
+
 .mds-chart-tanks-box {
   position: relative;
   left: 2px; /* نصف الحافة: المكعب مع حافته في الوسط. */
