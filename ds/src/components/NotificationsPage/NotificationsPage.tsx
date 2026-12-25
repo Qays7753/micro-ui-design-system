@@ -128,7 +128,7 @@ export function NotificationsPage({
             </div>
             <ul className="mds-notifications-page-group" aria-hidden="true">
               {SKELETON_ROWS.map((row) => (
-                <li key={row} className="mds-notifications-page-skeleton">
+                <li key={row} className="mds-notifications-page-skeleton mds-notification-kit-row">
                   <span className="mds-notifications-page-skeleton-photo" />
                   <span className="mds-notifications-page-skeleton-lines" />
                 </li>

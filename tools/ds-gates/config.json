@@ -920,7 +920,7 @@
     "accessibilityLabel": "ObjectSheet/Sheet's reader-facing name when it differs from the visible title (owner-approved conf92 order page: «{title}، طلب {id}» — aria-label only, default behavior unchanged)",
     "srDebt": "Money's screen-reader debt word («لك 45 ديناراً» — القرار 85 §6: العين ترى الرقم الملوّن بلا كلمة والعناوين تحمل المعنى؛ كلمة الدين للقارئ وحده) — نص بيانات من التطبيق، لا قيمة تصميم. وصل في 9e3c983a0 ونُسي في القاموس فاحمرّت بوابة ds-props على main.",
     "tools": "ToolRow's tools after the start tool (micro-r3-2/1-orders §1: «+» الممتلئ and «المنتجات» — host-supplied button nodes, no design value)",
-    "media": "NotificationCenter's page row and Toast's top card media (micro-r4/1-notifications §4/§6 — the app-supplied 44 image node; a content node, not a design value)",
+    "media": "NotificationRow's media (micro-r5/2-notifications-search §2.2, decision 91 — copy first): the app-supplied 44 image node; a content node, not a design value. (The page row and the top card that carried it before — NotificationCenter's page and Toast's top — were deleted with their variants; NotificationRow is the media's home now.)",
     "income": "ChartBalance's income side (micro-r5/1-components §2.7، القرار 91 — النسخ أولاً): {name,value,text,unit,color} — the app-supplied side data of the balance drawing, a value object, not a design value",
     "expense": "ChartBalance's expense side (micro-r5/1-components §2.7، القرار 91): {name,value,text,unit,color} — the app-supplied side data of the balance drawing, a value object, not a design value",
     "center": "ChartBalance's center (micro-r5/1-components §2.7، القرار 91): {label,text,unit,color} — the app-supplied center words and difference of the balance, a value object, not a design value",
@@ -1045,6 +1045,108 @@
         "value": "699px",
         "reason": "The same screen-height MEDIA CONDITION as StartArt's — r3-2/7's under-700 rule for the choice card (min-height drops to 76, the art stays 60); size.start-short-viewport=700, literal 699 forced in media",
         "refs": "micro-r3-2/7 (القرار 87)؛ size.start-choice-short-h؛ سابقة إعفاء 350px"
+      }
+    ],
+    "ds/src/components/NotificationBanner/NotificationBanner.css": [
+      {
+        "value": "1px",
+        "reason": "حلقة surface-edge في ظل البطاقة (0 0 0 1px) — من «حدود 1» المعلنة",
+        "refs": "إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2» — نموذج البطاقة نفسه"
+      }
+    ],
+    "ds/src/components/NotificationRow/NotificationRow.css": [
+      {
+        "value": "4px",
+        "reason": "إزاحة أرضية لمس زر القرار (::after inset -4px 0) — من «الإزاحات» المعلنة",
+        "refs": "إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2» — أرضية اللمس في نموذج الصف"
+      },
+      {
+        "value": "305px",
+        "reason": "شرط @container لانكسار زر القرار على الأضيق — أرقام شروط @container لا تقبل رمزاً (رمز يسكن قيمة الخط عند المعلن ولا يعاد تقييمه)",
+        "refs": "إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2» — وبالقياس نفسه الذي أعفى 285px في ChartBalance (دفعة micro-r5/1)"
+      }
+    ],
+    "ds/src/components/NotificationsBell/NotificationsBell.css": [
+      {
+        "value": "1px",
+        "reason": "حد صندوق العدد — من «حدود 1» المعللة",
+        "refs": "إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2» — نموذج الجرس"
+      },
+      {
+        "value": "5px",
+        "reason": "إزاحتا دائرة العدد عن المربع (−5px و−5px) — من «الإزاحات» المعلنة",
+        "refs": "إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2» — موضع دائرة العدد في نموذج الجرس"
+      }
+    ],
+    "ds/src/components/NotificationsPage/NotificationsPage.css": [
+      {
+        "value": "1px",
+        "reason": "حدود الهيكل والمجموعة والعلامة (3 مواضع) — من «حدود 1» المعلنة",
+        "refs": "إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2» — نموذج الصفحة"
+      },
+      {
+        "value": "2px",
+        "reason": "إزاحة أرضية لمس رأس المجموعة (::after inset -2px 0) — من «الإزاحات»",
+        "refs": "إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2»"
+      },
+      {
+        "value": "4px",
+        "reason": "إزاحة أرضية لمس زر الخبر وزر إشعار-جديد (inset -4px 0) — من «الإزاحات»",
+        "refs": "إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2»"
+      },
+      {
+        "value": "5px",
+        "reason": "هامش سطر الهيكل فوق خطه (margin-block-start 5px) — قيمة النموذج الحرفية لمقاس سطر الهيكل وفراغه",
+        "refs": "micro-r5/2-notifications-search/src (القرار 91: النسخ حرفياً) — قاعدة .mds-notifications-page-skeleton-lines في نموذج الصفحة نفسه"
+      }
+    ],
+    "ds/src/components/PageSearch/PageSearch.css": [
+      {
+        "value": "1px",
+        "reason": "حدود شريط البحث وطرفيه (border-width 1px 0 ثم طرف كل غطاء) — من «حدود 1» المعللة",
+        "refs": "إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2» — نموذج البحث"
+      },
+      {
+        "value": "20px",
+        "reason": "استدارة طرفي مربع البحث وحاشية الوسط منهما — من «أطراف مربع البحث (20 و21)» المعلنة حرفياً",
+        "refs": "إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2»"
+      },
+      {
+        "value": "21px",
+        "reason": "عرض كل طرف من طرفي مربع البحث (يدخل بكسلاً تحت الوسط) — من «أطراف مربع البحث (20 و21)» المعلنة حرفياً",
+        "refs": "إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2»"
+      },
+      {
+        "value": "12px",
+        "reason": "إزاحتا فتح الطرفين (translateX ±12px) — من «الإزاحات داخل الحركة» المعلنة",
+        "refs": "إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2» — حركة الفتح في نموذج البحث"
+      },
+      {
+        "value": "24px",
+        "reason": "إزاحة الاسم في الوضع الضيق عند الإغلاق (translateX +24px) — من «الإزاحات داخل الحركة» المعلنة",
+        "refs": "إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2»"
+      },
+      {
+        "value": "16px",
+        "reason": "أرضية خط حقل الإدخال (font-size: max(16px, …)) — أرضية iOS المجالية التي تمنع تكبير الصفحة عند التركيز، ثابت منصة لا قيمة تصميم",
+        "refs": "قاعدة iOS المعروفة لمنع الزوم في الحقول — أوردها نموذج micro-r5/2 في حقل البحث نفسه (القرار 91: النسخ حرفياً)"
+      },
+      {
+        "value": "4px",
+        "reason": "إزاحة زرّي «✕» و«إلغاء» فوق الأرضية (top -4px) — من «الإزاحات» المعلنة",
+        "refs": "إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2»"
+      }
+    ],
+    "ds/src/lib/notification-kit/notification-kit.css": [
+      {
+        "value": "1px",
+        "reason": "إزاحتا الختم عن زاوية الصورة (−1px و−1px)، ومقاسا عقدة القارئ وحاشيتها (1px/−1px — النمط القياسي للمخفي بصرياً)، وسماكة الخط الفاصل بين الصفوف — كلها من «الإزاحات» و«حدود 1» المعلنة",
+        "refs": "إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2» — ونمط القارئ المخفي بصرياً في نموذج notification-kit نفسه"
+      },
+      {
+        "value": "2px",
+        "reason": "حدا الختم والصورتين المتداخلتين (border 2px) — من «حدود 2» المعلنة",
+        "refs": "إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2»"
       }
     ]
   }

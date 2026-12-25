@@ -12,7 +12,7 @@ import type {
 /** زر داخل الإشعار. وجوده معناه: ينتظر منك. */
 export interface NotificationRowAction {
   id: string;
-  /** النص، ومبلغه إن وُجد: `['وافق بـ ', { amount: '4 د' }]`. */
+  /** النص، ومبلغه إن وُجد: `['وافق بـ ', { amount: '4' }]`. */
   text: NotificationSentence;
   /** `main`: الممتلئ. و`quiet`: الرمادي. */
   tone: 'main' | 'quiet';

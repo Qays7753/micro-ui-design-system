@@ -69,13 +69,6 @@
   white-space: nowrap;
 }
 
-.mds-notification-banner-context {
-  display: block;
-  color: var(--mds-color-text-secondary);
-  font-size: var(--mds-type-caption-size);
-  line-height: var(--mds-type-caption-line);
-}
-
 .mds-notification-banner-arrow {
   flex: none;
   inline-size: var(--mds-size-notification-arrow);

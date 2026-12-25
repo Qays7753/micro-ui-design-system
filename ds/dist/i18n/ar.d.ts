@@ -264,25 +264,9 @@ export declare const arBase: {
         readonly kind: "empty";
         readonly text: "لا إشعارات بعد";
     };
-    readonly 'notifications.countBell': {
-        readonly kind: "badge";
-        readonly text: "جرس العدّ — الدائرة 18 والرنّة";
-    };
     readonly 'notifications.arrive': {
         readonly kind: "button";
         readonly text: "وصل إشعار";
-    };
-    readonly 'toast.topCard': {
-        readonly kind: "badge";
-        readonly text: "البطاقة النازلة من الأعلى (§6)";
-    };
-    readonly 'notify.emptyOwnerHint': {
-        readonly kind: "help";
-        readonly text: "ما يصير من طلبات ودفعات يصلك هنا أولاً.";
-    };
-    readonly 'notify.pageDemo': {
-        readonly kind: "badge";
-        readonly text: "الصفحة — بلا ورقة (دفعة 0.21.0)";
     };
     readonly 'notify.pageReset': {
         readonly kind: "button";
@@ -296,10 +280,6 @@ export declare const arBase: {
         readonly kind: "sentence";
         readonly text: "كل شيء سليم.";
     };
-    readonly 'notify.approveAt': {
-        readonly kind: "button";
-        readonly text: "وافق بـ {price} د";
-    };
     readonly 'notify.reject': {
         readonly kind: "button";
         readonly text: "ارفض";
@@ -312,13 +292,105 @@ export declare const arBase: {
         readonly kind: "button";
         readonly text: "فيه مشكلة";
     };
-    readonly 'notify.dueIn': {
-        readonly kind: "badge";
-        readonly text: "ينتهي بعد {minutes} دقيقة";
-    };
     readonly 'notify.empty': {
         readonly kind: "empty";
         readonly text: "الإشعارات تظهر هنا.";
+    };
+    readonly 'notify.newItem': {
+        readonly kind: "button";
+        readonly text: "إشعار جديد";
+    };
+    readonly 'notify.footerLine': {
+        readonly kind: "sentence";
+        readonly text: "تبقى الإشعارات 30 يوماً";
+    };
+    readonly 'notify.emptyDriver': {
+        readonly kind: "help";
+        readonly text: "هنا تصلك ردود السائقين، وأخبار التوصيل.";
+    };
+    readonly 'notify.noticeDemo': {
+        readonly kind: "button";
+        readonly text: "خبر الشبكة";
+    };
+    readonly 'notify.replayBanner': {
+        readonly kind: "button";
+        readonly text: "أعد البطاقة";
+    };
+    readonly 'notify.bannerDemo': {
+        readonly kind: "badge";
+        readonly text: "البطاقة النازلة";
+    };
+    readonly 'state.waitingYou': {
+        readonly kind: "badge";
+        readonly text: "بانتظارك";
+    };
+    readonly 'state.decided': {
+        readonly kind: "badge";
+        readonly text: "مستحسم";
+    };
+    readonly 'state.gone': {
+        readonly kind: "badge";
+        readonly text: "محذوف الهدف";
+    };
+    readonly 'state.returnedRow': {
+        readonly kind: "badge";
+        readonly text: "راجع إليه";
+    };
+    readonly 'title.notificationsBell': {
+        readonly kind: "title";
+        readonly text: "جرس الإشعارات";
+    };
+    readonly 'title.notificationBanner': {
+        readonly kind: "title";
+        readonly text: "بطاقة الإشعار";
+    };
+    readonly 'title.notificationsPage': {
+        readonly kind: "title";
+        readonly text: "صفحة الإشعارات";
+    };
+    readonly 'title.notificationRow': {
+        readonly kind: "title";
+        readonly text: "صف الإشعار";
+    };
+    readonly 'title.pageSearch': {
+        readonly kind: "title";
+        readonly text: "بحث الصفحة";
+    };
+    readonly 'lab.h.notificationsBell': {
+        readonly kind: "title";
+        readonly text: "جرس العدد";
+    };
+    readonly 'lab.h.notificationBanner': {
+        readonly kind: "title";
+        readonly text: "البطاقة النازلة";
+    };
+    readonly 'lab.h.notificationsPage': {
+        readonly kind: "title";
+        readonly text: "صفحة الإشعارات";
+    };
+    readonly 'lab.h.notificationRow': {
+        readonly kind: "title";
+        readonly text: "صف الإشعار";
+    };
+    readonly 'lab.h.pageSearch': {
+        readonly kind: "title";
+        readonly text: "مربع بحث الصفحة";
+    };
+    readonly 'lab.notificationBannerHint': {
+        readonly kind: "help";
+        readonly text: "تبقى خمس ثوانٍ ثم تصعد، وسحبها لأعلى يخفيها.";
+    };
+    readonly 'lab.notificationRowHint': {
+        readonly kind: "help";
+        readonly text: "الاسم عريض والمبلغ يخفى مع الصفحة.";
+    };
+    readonly 'lab.notificationsPageHint': {
+        readonly kind: "help";
+        readonly text: "مجموعات زمنية وبطاقة شبكة وفارغة برسم الجرس.";
+    };
+    readonly 'lab.pageSearchHint': {
+        readonly kind: "help";
+        readonly text: "الحقل دائماً موجود فلوحة المفاتيح تفتح فوراً.";
     };
     readonly 'ask.placeholder': {
         readonly kind: "placeholder";
@@ -1771,6 +1843,10 @@ export declare const arBase: {
     readonly 'lab.chipsOneLine': {
         readonly kind: "title";
         readonly text: "سطر واحد ف20";
+    };
+    readonly 'lab.chipsApplied': {
+        readonly kind: "title";
+        readonly text: "المطبقة، تُزال بضغطها";
     };
     readonly 'lab.tileAtCustomers': {
         readonly kind: "caption";
@@ -3739,6 +3815,10 @@ export declare const arBase: {
     readonly 'filter.allFilters': {
         readonly kind: "title";
         readonly text: "كل الفلاتر";
+    };
+    readonly 'filter.remove': {
+        readonly kind: "button";
+        readonly text: "أزل";
     };
     readonly 'ask.suggestions': {
         readonly kind: "title";
@@ -7294,25 +7374,9 @@ export declare const ar: {
         readonly kind: "empty";
         readonly text: "لا إشعارات بعد";
     };
-    'notifications.countBell': {
-        readonly kind: "badge";
-        readonly text: "جرس العدّ — الدائرة 18 والرنّة";
-    };
     'notifications.arrive': {
         readonly kind: "button";
         readonly text: "وصل إشعار";
-    };
-    'toast.topCard': {
-        readonly kind: "badge";
-        readonly text: "البطاقة النازلة من الأعلى (§6)";
-    };
-    'notify.emptyOwnerHint': {
-        readonly kind: "help";
-        readonly text: "ما يصير من طلبات ودفعات يصلك هنا أولاً.";
-    };
-    'notify.pageDemo': {
-        readonly kind: "badge";
-        readonly text: "الصفحة — بلا ورقة (دفعة 0.21.0)";
     };
     'notify.pageReset': {
         readonly kind: "button";
@@ -7326,10 +7390,6 @@ export declare const ar: {
         readonly kind: "sentence";
         readonly text: "كل شيء سليم.";
     };
-    'notify.approveAt': {
-        readonly kind: "button";
-        readonly text: "وافق بـ {price} د";
-    };
     'notify.reject': {
         readonly kind: "button";
         readonly text: "ارفض";
@@ -7342,13 +7402,101 @@ export declare const ar: {
         readonly kind: "button";
         readonly text: "فيه مشكلة";
     };
-    'notify.dueIn': {
-        readonly kind: "badge";
-        readonly text: "ينتهي بعد {minutes} دقيقة";
-    };
     'notify.empty': {
         readonly kind: "empty";
         readonly text: "الإشعارات تظهر هنا.";
+    };
+    'notify.newItem': {
+        readonly kind: "button";
+        readonly text: "إشعار جديد";
+    };
+    'notify.footerLine': {
+        readonly kind: "sentence";
+        readonly text: "تبقى الإشعارات 30 يوماً";
+    };
+    'notify.emptyDriver': {
+        readonly kind: "help";
+        readonly text: "هنا تصلك ردود السائقين، وأخبار التوصيل.";
+    };
+    'notify.noticeDemo': {
+        readonly kind: "button";
+        readonly text: "خبر الشبكة";
+    };
+    'notify.replayBanner': {
+        readonly kind: "button";
+        readonly text: "أعد البطاقة";
+    };
+    'notify.bannerDemo': {
+        readonly kind: "badge";
+        readonly text: "البطاقة النازلة";
+    };
+    'state.waitingYou': {
+        readonly kind: "badge";
+        readonly text: "بانتظارك";
+    };
+    'state.gone': {
+        readonly kind: "badge";
+        readonly text: "محذوف الهدف";
+    };
+    'state.returnedRow': {
+        readonly kind: "badge";
+        readonly text: "راجع إليه";
+    };
+    'title.notificationsBell': {
+        readonly kind: "title";
+        readonly text: "جرس الإشعارات";
+    };
+    'title.notificationBanner': {
+        readonly kind: "title";
+        readonly text: "بطاقة الإشعار";
+    };
+    'title.notificationsPage': {
+        readonly kind: "title";
+        readonly text: "صفحة الإشعارات";
+    };
+    'title.notificationRow': {
+        readonly kind: "title";
+        readonly text: "صف الإشعار";
+    };
+    'title.pageSearch': {
+        readonly kind: "title";
+        readonly text: "بحث الصفحة";
+    };
+    'lab.h.notificationsBell': {
+        readonly kind: "title";
+        readonly text: "جرس العدد";
+    };
+    'lab.h.notificationBanner': {
+        readonly kind: "title";
+        readonly text: "البطاقة النازلة";
+    };
+    'lab.h.notificationsPage': {
+        readonly kind: "title";
+        readonly text: "صفحة الإشعارات";
+    };
+    'lab.h.notificationRow': {
+        readonly kind: "title";
+        readonly text: "صف الإشعار";
+    };
+    'lab.h.pageSearch': {
+        readonly kind: "title";
+        readonly text: "مربع بحث الصفحة";
+    };
+    'lab.notificationBannerHint': {
+        readonly kind: "help";
+        readonly text: "تبقى خمس ثوانٍ ثم تصعد، وسحبها لأعلى يخفيها.";
+    };
+    'lab.notificationRowHint': {
+        readonly kind: "help";
+        readonly text: "الاسم عريض والمبلغ يخفى مع الصفحة.";
+    };
+    'lab.notificationsPageHint': {
+        readonly kind: "help";
+        readonly text: "مجموعات زمنية وبطاقة شبكة وفارغة برسم الجرس.";
+    };
+    'lab.pageSearchHint': {
+        readonly kind: "help";
+        readonly text: "الحقل دائماً موجود فلوحة المفاتيح تفتح فوراً.";
     };
     'ask.placeholder': {
         readonly kind: "placeholder";
@@ -8793,6 +8941,10 @@ export declare const ar: {
     'lab.chipsOneLine': {
         readonly kind: "title";
         readonly text: "سطر واحد ف20";
+    };
+    'lab.chipsApplied': {
+        readonly kind: "title";
+        readonly text: "المطبقة، تُزال بضغطها";
     };
     'lab.tileAtCustomers': {
         readonly kind: "caption";
@@ -10677,6 +10829,10 @@ export declare const ar: {
     'filter.allFilters': {
         readonly kind: "title";
         readonly text: "كل الفلاتر";
+    };
+    'filter.remove': {
+        readonly kind: "button";
+        readonly text: "أزل";
     };
     'ask.suggestions': {
         readonly kind: "title";

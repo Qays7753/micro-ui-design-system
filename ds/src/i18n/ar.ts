@@ -131,7 +131,6 @@ export const arBase = {
   'notify.allFine': { kind: 'button', text: 'كل شيء سليم' },
   'notify.problem': { kind: 'button', text: 'فيه مشكلة' },
   'notify.empty': { kind: 'empty', text: 'الإشعارات تظهر هنا.' },
-  'notify.hiddenAmountGlyph': { kind: 'badge', text: '•••• د' },
   'notify.newItem': { kind: 'button', text: 'إشعار جديد' },
   'notify.footerLine': { kind: 'sentence', text: 'تبقى الإشعارات 30 يوماً' },
   'notify.emptyDriver': { kind: 'help', text: 'هنا تصلك ردود السائقين، وأخبار التوصيل.' },
@@ -608,6 +607,8 @@ export const arBase = {
   'lab.chipsKinds': { kind: 'title', text: 'الأنواع الثلاثة ف12' },
   'lab.filtersCounter': { kind: 'button', text: 'الفلاتر' },
   'lab.chipsOneLine': { kind: 'title', text: 'سطر واحد ف20' },
+  /* M-08 §2.2.3: عنوان عينة سطر الفلاتر المطبقة في المختبر. */
+  'lab.chipsApplied': { kind: 'title', text: 'المطبقة، تُزال بضغطها' },
   'lab.tileAtCustomers': { kind: 'caption', text: 'عند 3 عملاء' },
   'lab.tileAtSuppliers': { kind: 'caption', text: 'عند 4 موردين' },
   // القرار 88 (بطاقات المال — MICRO-MONEY-TILES-1.0): حديقة البطاقات

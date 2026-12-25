@@ -289,6 +289,8 @@ export function App() {
 
   const [chips, setChips] = useState<string[]>(['in']);
   const [chipsMulti, setChipsMulti] = useState<string[]>(['in', 'transfer']);
+  /* M-08 §2.2.3 — سطر المختار/الفلاتر المطبقة: رقائق تُزال بضغطها. */
+  const [chipsApplied, setChipsApplied] = useState<string[]>(['in', 'out', 'transfer']);
   // ADDENDUM-B cells garden: the driver-directory filter row (1أ/1ج).
   const [filterFrom, setFilterFrom] = useState<string[]>([]);
   const [filterDay, setFilterDay] = useState<string[]>([]);
@@ -408,7 +410,7 @@ export function App() {
           unread: !pageRead.offer && !pageDecided.offer,
           media: { kind: 'photo', src: DRIVER_PHOTO },
           stamp: 'check',
-          text: ['وافق ', { name: 'عمر الزعبي' }, ' بسعر ', { amount: '4 د' }],
+          text: ['وافق ', { name: 'عمر الزعبي' }, ' بسعر ', { amount: '4' }],
           context: 'طحين أبيض 50 كغ · عمّان',
           time: 'الآن',
           due: 'ينتهي بعد 50 دقيقة',
@@ -417,7 +419,7 @@ export function App() {
             { id: 'open-offer', text: ['افتح العرض'], tone: 'main' as const },
           ],
           actions: [
-            { id: 'approve', text: ['وافق بـ ', { amount: '4 د' }], tone: 'main' as const },
+            { id: 'approve', text: ['وافق بـ ', { amount: '4' }], tone: 'main' as const },
             { id: 'reject', text: [t('notify.reject')], tone: 'quiet' as const },
           ],
         },
@@ -477,7 +479,7 @@ export function App() {
         id: 'offer',
         media: { kind: 'photo', src: DRIVER_PHOTO },
         stamp: 'check',
-        text: ['وافق ', { name: 'عمر الزعبي' }, ' بسعر ', { amount: '4 د' }],
+        text: ['وافق ', { name: 'عمر الزعبي' }, ' بسعر ', { amount: '4' }],
         context: 'طحين أبيض 50 كغ · عمّان',
       };
   const [notifItems, setNotifItems] = useState<readonly NotificationItem[]>([
@@ -2411,6 +2413,22 @@ export function App() {
               onChange={() => {}}
               counter={{ label: t('lab.filtersCounter') }}
               appliedCount={1}
+            />
+          </div>
+          {/* M-08 §2.2.3 — سطر الفلاتر المطبقة/المختار: رقائق «label ✕»
+              بضغط يزيلها، والصف يلفّ أسطراً ولا يتمرر. */}
+          <div className="lab-row lab-row--full" data-ds-check="filter-chips-applied">
+            <span className="lab-label">{t('lab.chipsApplied')}</span>
+            <FilterChips
+              layout="applied"
+              label={t('filter.groupName')}
+              leading={[
+                { value: 'in', label: t('movement.in') },
+                { value: 'out', label: t('movement.out') },
+                { value: 'transfer', label: t('movement.transfer') },
+              ]}
+              value={chipsApplied}
+              onChange={setChipsApplied}
             />
           </div>
         </section>
@@ -5407,12 +5425,12 @@ export function App() {
                     unread: true,
                     media: { kind: 'photo', src: DRIVER_PHOTO },
                     stamp: 'check',
-                    text: ['وافق ', { name: 'عمر الزعبي' }, ' بسعر ', { amount: '4 د' }],
+                    text: ['وافق ', { name: 'عمر الزعبي' }, ' بسعر ', { amount: '4' }],
                     context: 'طحين أبيض 50 كغ · عمّان',
                     time: 'الآن',
                     due: 'ينتهي بعد 50 دقيقة',
                     actions: [
-                      { id: 'approve', text: ['وافق بـ ', { amount: '4 د' }], tone: 'main' as const },
+                      { id: 'approve', text: ['وافق بـ ', { amount: '4' }], tone: 'main' as const },
                       { id: 'reject', text: [t('notify.reject')], tone: 'quiet' as const },
                     ],
                   }}

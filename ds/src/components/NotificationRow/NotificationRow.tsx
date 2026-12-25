@@ -39,6 +39,9 @@ export function NotificationRow({
       ref={ref}
       className={names(
         'mds-notification-row',
+        /* الفاصل المشترك (notification-kit): الخط بين الصفين المتجاورين
+            يعيش في المكتبة المشتركة لا في ملف الصف وحده. */
+        'mds-notification-kit-row',
         item.unread && 'mds-notification-row--unread',
         item.gone && 'mds-notification-row--gone',
         returned && 'mds-notification-row--returned',
@@ -57,7 +60,7 @@ export function NotificationRow({
           <p className="mds-notification-row-text">
             <Sentence parts={item.text} hidden={hidden} />
           </p>
-          {item.context ? <span className="mds-notification-row-context">{item.context}</span> : null}
+          {item.context ? <span className="mds-notification-kit-context">{item.context}</span> : null}
         </div>
         <span className="mds-notification-row-time" aria-hidden="true">
           {item.time}

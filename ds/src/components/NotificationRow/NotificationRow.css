@@ -33,16 +33,6 @@
   outline-offset: calc(-1 * var(--mds-border-focus-ring-offset));
 }
 
-/* خط خفيف بين الصفوف، يبدأ من تحت الجملة. */
-.mds-notification-row + .mds-notification-row::before {
-  content: '';
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline: var(--mds-layout-notification-divider-start) var(--mds-layout-notification-row-padding);
-  block-size: 1px;
-  background-color: var(--mds-color-line-table);
-}
-
 /* الصف كله زر واحد، تحت ما فيه. */
 .mds-notification-row .mds-notification-row-open {
   position: absolute;
@@ -92,13 +82,6 @@
 
 .mds-notification-row--unread .mds-notification-row-text b {
   font-weight: 700;
-}
-
-.mds-notification-row-context {
-  display: block;
-  color: var(--mds-color-text-secondary);
-  font-size: var(--mds-type-caption-size);
-  line-height: var(--mds-type-caption-line);
 }
 
 .mds-notification-row--gone .mds-notification-row-text,

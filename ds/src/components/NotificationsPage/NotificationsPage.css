@@ -226,15 +226,6 @@
   padding-inline-end: var(--mds-space-12);
 }
 
-.mds-notifications-page-skeleton + .mds-notifications-page-skeleton::before {
-  content: '';
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline: var(--mds-layout-notification-divider-start) var(--mds-layout-notification-row-padding);
-  block-size: 1px;
-  background-color: var(--mds-color-line-table);
-}
-
 .mds-notifications-page-skeleton-photo {
   flex: none;
   inline-size: var(--mds-size-notification-media-box);
