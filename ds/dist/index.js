@@ -20305,28 +20305,27 @@ function h8({
 }
 const p8 = ["live", "gone"];
 function f8({
-  tone: e = "neutral",
-  label: n,
-  className: a,
-  id: r,
-  style: i,
-  ref: s,
-  ...o
+  label: e,
+  className: n,
+  id: a,
+  style: r,
+  ref: i,
+  ...s
 }) {
   return /* @__PURE__ */ c(
     "div",
     {
-      ref: s,
-      id: r,
-      style: i,
-      className: ["mds-ask-limit", a].filter(Boolean).join(" "),
+      ref: i,
+      id: a,
+      style: r,
+      className: ["mds-ask-limit", n].filter(Boolean).join(" "),
       role: "status",
-      "aria-label": `${l("ask.microPrefix")} ${n}`,
+      "aria-label": `${l("ask.microPrefix")} ${e}`,
       "data-ds-check": "ask-limit",
-      ...o,
+      ...s,
       children: [
         /* @__PURE__ */ t("span", { className: "mds-ask-limit-icon", "aria-hidden": "true", children: /* @__PURE__ */ t(pr, { size: 20 }) }),
-        /* @__PURE__ */ t("span", { className: "mds-ask-limit-text mds-type-body", children: n })
+        /* @__PURE__ */ t("span", { className: "mds-ask-limit-text mds-type-body", children: e })
       ]
     }
   );
