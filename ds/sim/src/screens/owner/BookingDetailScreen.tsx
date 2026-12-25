@@ -40,6 +40,7 @@ import {
   ScheduleBlock,
   liveDriver,
 } from '../../delivery/parts';
+import { askVoiceLongPress } from '../../ask/voice';
 import { initialDraftFor } from './DriverFileScreen';
 import { useDecisionToast } from '../../delivery/decisionToast';
 
@@ -173,6 +174,7 @@ export function BookingDetailScreen() {
           <AskButton
             selected={state.ui.askUnread}
             onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
+            onLongPress={() => askVoiceLongPress(dispatch)}
           />
         }
         onMore={() => setMenuOpen(true)}

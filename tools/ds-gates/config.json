@@ -459,6 +459,7 @@
     "variant",
     "verified",
     "voice",
+    "voiceNotice",
     "weekArrows",
     "weekStart",
     "weight",
@@ -883,6 +884,7 @@
     "recording": "Decision 86 (MICRO-ASK-VOICE-1.0 §3/§7, 23/12/2026): the host's request that VoiceInput/AskPanel start the recording WITHOUT A PRESS — the logo's long press opens the conversation recording; the false→true edge arms the «لحظة…» state until `capture`. No 23.18 name exists for a recording request.",
     "capture": "Decision 86 (MICRO-ASK-VOICE-1.0 §3 step 4): the host's report that the microphone actually picks up — the wave/clock/✓ begin and «بدأ التسجيل» is announced AT THIS MOMENT, never before (rule 4: no wave before real capture). No 23.18 name exists for the pickup report.",
     "transcript": "Decision 86 (§7 «المكتبة شكل فقط»): the host-fed live speech text — the library opens no microphone and stores nothing; the speech service is the app's. On ✓ the composed text (the field's text + a space + the transcript) rides onChange for review, never sent. No 23.18 name exists for the speech text.",
+    "voiceNotice": "Decision 86 (MICRO-ASK-VOICE-1.0 §4-9/§5, 26/12/2026): AskPanel's ONE semantic line above the writing box — `hint` the once-in-a-lifetime hint (the host owns the shown-once flag; the library paints while true — «المضيف يحفظ أن التلميح ظهر. المكتبة لا تخزن»), `press` case 9's standing «اضغط الميكروفون للتسجيل.». The permission/unsupported lines stay VoiceInput's own notes under the mic, so they never duplicate here. No 23.18 name exists for the notice channel.",
     "inputMode": "MICRO-ASK-CHAT-1.0 §4.2 (decision 84): AskPanel's amount mode — `inputMode=\"amount\"` writes the amount in the composer's own box (type.number-lg, the unit at the end, the decimal keypad). The spec's own † name; no 23.18 equivalent exists.",
     "onModeChange": "MICRO-ASK-CHAT-1.0 §4.2: the keyboard button in the empty-amount mode returns to normal writing («يرجع إلى الكتابة العادية، لمن يريد «مش متذكر»») — the mode is the app's, so the exit reports to it. No 23.18 event name covers a mode exit.",
     "onUndo": "MICRO-ASK-CHAT-1.0 §5.4: the receipt's «تراجع» — after a save the card folds to a receipt whose trailing action reverts it («تراجع» stays while the conversation is open). `onCancel` is the BEFORE-save discard — a different meaning, so a second name is required.",
@@ -899,7 +901,18 @@
     "next": "ChartBalance's forward-period step button (micro-r5/1-components §2.7، القرار 91): {label,onPress,disabled} — the app-supplied step bundle; the mirror of the already-unified previous"
   },
   "raw_values_allowlist": {
-    "ds/src/components/ChartQuad/ChartQuad.css": [
+    "ds/src/components/ChartBalance/ChartBalance.css": [
+      {
+        "value": "1px",
+        "reason": "حدود الجدول الفاصلة (3 مواضع) — إعلان المالك micro-r5 README §5 نصاً: «حدود 1 و2» ليست رموزاً (القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91، 25/12/2026): «حدود 1 و2» ليست رموزاً — حد الجدول يكفيه حرف hairline الافتراضي للمتصفح"
+      },
+      {
+        "value": "285px",
+        "reason": "شرط @container للمليون فأكثر على 320 — إعلان المالك §5 نفسه: «أرقام شروط @media و@container (لا تقبل رمزاً)»",
+        "refs": "micro-r5/1-components/README.md §5 نفسه: «أرقام شروط @media و@container (لا تقبل رمزاً)» — شرط عمود المليون على 320"
+      }
+    ],    "ds/src/components/ChartQuad/ChartQuad.css": [
     {
         "value": "1.0px",
         "reason": "إحداثي هالة الالتفاف (32 ظلاً خارجياً و10 داخلية على بيضوي 7×5) — إحداثيات رسم الحلقة حول الكلمة، القرار 91: النسخ حرفياً",

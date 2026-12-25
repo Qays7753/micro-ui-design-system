@@ -76,6 +76,9 @@ export function AskPanel({
   capture,
   transcript,
   onRecordingChange,
+  supported = true,
+  permissionDenied = false,
+  voiceNotice,
   onSuggestion,
   onHistory,
   onStop,
@@ -618,6 +621,16 @@ export function AskPanel({
               })}
             </div>
           ) : null}
+          {/* Decision 86 §4-9/§5: ONE semantic line ABOVE the box — the
+              once-in-a-lifetime hint (the host owns the flag; the library
+              paints while true) or case 9's «اضغط الميكروفون…». The
+              permission/unsupported lines stay VoiceInput's own (in the
+              box, under the mic). */}
+          {voiceNotice ? (
+            <p className="mds-ask-panel-voice-notice mds-type-caption" data-voice-notice={voiceNotice}>
+              {voiceNotice === 'hint' ? t('ask.voiceHint') : t('voice.pressToRecord')}
+            </p>
+          ) : null}
           <div className="mds-ask-panel-box" data-ask-recording={voiceLive || undefined}>
             {amountMode ? (
               /* §4.2 (decision 84): the amount is written in the composer's
@@ -672,6 +685,8 @@ export function AskPanel({
                       recording={recording}
                       capture={capture}
                       transcript={transcript}
+                      supported={supported}
+                      permissionDenied={permissionDenied}
                       onChange={(v) => setAmount(normalizeAmount(v))}
                       onRecordingChange={handleRecordingChange}
                       disabled={state === 'offline'}
@@ -692,6 +707,8 @@ export function AskPanel({
                         presentation="inline"
                         value=""
                         transcript={transcript}
+                        supported={supported}
+                        permissionDenied={permissionDenied}
                         onChange={(v) => setAmount(normalizeAmount(v))}
                         onRecordingChange={handleRecordingChange}
                         disabled={state === 'offline'}
@@ -742,6 +759,8 @@ export function AskPanel({
                       recording={recording}
                       capture={capture}
                       transcript={transcript}
+                      supported={supported}
+                      permissionDenied={permissionDenied}
                       onRecordingChange={handleRecordingChange}
                     />
                   ) : busy && onStop ? (
@@ -761,6 +780,8 @@ export function AskPanel({
                       recording={recording}
                       capture={capture}
                       transcript={transcript}
+                      supported={supported}
+                      permissionDenied={permissionDenied}
                       onRecordingChange={handleRecordingChange}
                     />
                   ) : (

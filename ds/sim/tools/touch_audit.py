@@ -418,6 +418,205 @@ def enable_dev_bar(page, attempts=6):
     page.locator(".sim-panel .mds-sheet-close button").first.tap(timeout=8000); time.sleep(1.0)
 
 
+def audit_voice_long_press(a: Audit, page, label: str, full: bool = False):
+    """القرار 86 (MICRO-ASK-VOICE-1.0): الضغطة الطويلة على زر «اسأل» تفتح
+    المحادثة والتسجيل يبدأ وحده — بلمس حقيقي لا محاكاة نقرة:
+    - ص1: الضغطة القصيرة (<500ms) تفتح بلا تسجيل؛ والطويلة (700ms)
+      تفتح مسجّلة: «ألغِ التسجيل» و«لحظة…» بلا موجة (القاعدة 4)، ثم
+      الالتقاط (الموجة و«يسجّل» والساعة و✓).
+    - ص2: رفع الإصبع (click(delay) يحرره) لا ينهي التسجيل ولا يضغط ما
+      تحته — الساعة تتقدم وحدها ولا رسالة أُرسلت.
+    - ص6: «ألغِ» يرجع للشاشة السابقة نفسها بموضع تمريرها نفسه.
+    - ص12 (full): التلميح مرة واحدة بعد أول رسالة صوتية من mic يختفي
+      بأول لمسة، ومن استعمل الاختصار قبلها لا يراه.
+    الخطوات محكومة بالسيناريو الافتراضي (السماح) وطلب الإذن الأول يظهر
+    مرة (حالة 8): «السماح» يبدأ التسجيل — أزرار طلب الهاتف onClick خام.
+    """
+    ask_sel = "[data-sim-ask-target] .mds-ask-button, .mds-context-bar .mds-ask-button"
+
+    def close_ask(title):
+        # ورقة اسأل بعمق screen: بلا ستار أصلاً (الإغلاق الصادق: X) —
+        # لمسة ستار خاطئة تضرب سطح الورقة نفسها فلا تغلق شيئاً.
+        a.tap('button[aria-label="أغلق اسأل مايكرو"]', title)
+        time.sleep(0.9)
+
+    def cluster_state():
+        return page.evaluate(
+            """(() => {
+              const panel = document.querySelector('[data-ds-check=ask-panel]');
+              if (!panel) return { open: false };
+              return {
+                open: true,
+                cancel: Boolean(panel.querySelector('button[aria-label="ألغِ التسجيل"]')),
+                finish: Boolean(panel.querySelector('button[aria-label="أنهِ التسجيل"]')),
+                wave: Boolean(panel.querySelector('.mds-voice-wave')),
+                clock: panel.querySelector('.mds-voice-clock')?.textContent ?? null,
+                live: [...panel.querySelectorAll('.mds-voice-live')].map((e) => e.textContent).join(' '),
+              };
+            })()"""
+        )
+
+    def voice_ask():
+        return page.evaluate(
+            "() => Boolean(document.querySelector('[data-sim-voice-ask]'))"
+        )
+
+    def ask_allow():
+        page.evaluate(
+            """(() => {
+              const allow = document.querySelector('.sim-voice-ask-allow');
+              if (allow) allow.click();
+            })()"""
+        )
+        time.sleep(1.2)
+
+    # ── ص1a: الضغطة القصيرة تفتح بلا تسجيل (المسار القائم كما هو) ──
+    a.tap(ask_sel, f"زر اسأل (ضغطة قصيرة) — {label}")
+    a.wait_sheet()
+    time.sleep(0.4)
+    st = cluster_state()
+    a.record(f"اسأل ({label})", "ص1: الضغطة القصيرة تفتح بلا تسجيل",
+             f"المحادثة مفتوحة ({st['open']}) والعنقود ساكن (ألغِ={st['cancel']}, موجة={st['wave']})",
+             bool(st["open"]) and not st["cancel"] and not st["wave"])
+    close_ask("«أغلق اسأل مايكرو» (بعد الضغطة القصيرة)")
+
+    # ── ص1b/حالة 8: الضغطة الطويلة تفتح مسجّلة (طلب الإذن أول مرة) ──
+    # موضع التمرير قبل الضغطة — «ألغِ» يرجع للشاشة نفسها بمكانها (ص6)
+    scroll_before = page.evaluate("() => (document.querySelector('[data-sim-screen-body]')?.scrollTop ?? 0)")
+    page.evaluate(
+        """() => { const b = document.querySelector('[data-sim-screen-body]');
+          if (b && b.scrollHeight > b.clientHeight + 200) b.scrollTop += 240; }"""
+    )
+    time.sleep(0.3)
+    scroll_set = page.evaluate("() => (document.querySelector('[data-sim-screen-body]')?.scrollTop ?? 0)")
+    a.long_press(ask_sel, f"زر اسأل (ضغطة طويلة 700ms) — {label}", hold=700)
+    time.sleep(0.6)
+    ask_shown = voice_ask()
+    if ask_shown:
+        # الحالة 8: «المحادثة تفتح، ثم يظهر طلب الهاتف. إن سمح يبدأ التسجيل»
+        st_before = cluster_state()
+        ask_allow()
+        st = cluster_state()
+        a.record(f"اسأل ({label})", "حالة 8: طلب الإذن الأول على أول ضغطة طويلة",
+                 f"الطلب ظهر ({ask_shown}) والمحادثة قبله بلا تسجيل (ألغِ={st_before.get('cancel')}) ثم السماح بدأه (موجة={st['wave']}, ساعة={st['clock']})",
+                 ask_shown and bool(st["wave"]))
+    else:
+        st = cluster_state()
+    # المسلّح/الحي: العنقود حي — «ألغِ» و✓ والموجة والساعة
+    time.sleep(1.0)
+    st = cluster_state()
+    a.record(f"اسأل ({label})", "ص1: الضغطة الطويلة تفتح مسجّلة (الخطوة 4: الموجة والساعة و✓)",
+             f"عنقود التسجيل: ألغِ={st['cancel']}, موجة={st['wave']}, ساعة={st['clock']}, الكلمة={st['live']}",
+             bool(st["cancel"]) and bool(st["finish"]) and bool(st["wave"]) and st["clock"] is not None)
+
+    # ── ص2: رفع الإصبع لا ينهي التسجيل — الوقت يمضي وحده والساعة تتقدم ──
+    clock1 = st["clock"]
+    time.sleep(2.2)
+    st2 = cluster_state()
+    user_msgs = page.evaluate(
+        "() => document.querySelectorAll('[data-ds-check=ask-panel] .mds-ask-user-message').length"
+    )
+    a.record(f"اسأل ({label})", "ص2: رفع الإصبع لا ينهي التسجيل ولا يضغط ما تحته",
+             f"الساعة تقدمت ({clock1} → {st2['clock']}) والموجة حية ({st2['wave']}) ولا رسالة أُرسلت ({user_msgs})",
+             st2["wave"] and st2["clock"] is not None and clock1 is not None and st2["clock"] != clock1 and user_msgs == 0)
+
+    # ── ص6: «ألغِ» يرجع للشاشة السابقة نفسها بموضع تمريرها نفسه ──
+    a.tap('button[aria-label="ألغِ التسجيل"]', "«ألغِ التسجيل» (بعد الضغطة الطويلة)")
+    time.sleep(1.0)
+    back_screen = page.evaluate(
+        "() => (document.querySelector('[data-sim-screen]')?.getAttribute('data-sim-screen') ?? null)"
+    )
+    scroll_after = page.evaluate("() => (document.querySelector('[data-sim-screen-body]')?.scrollTop ?? 0)")
+    still_open = page.evaluate("() => Boolean(document.querySelector('.mds-sheet'))")
+    a.record(f"اسأل ({label})", "ص6: «ألغِ» بعد الضغطة الطويلة يرجع للشاشة السابقة بمكانها",
+             f"الورقة أغلقت ({not still_open}) والشاشة نفسها ({back_screen}) والتمرير محفوظ ({scroll_set} → {scroll_after})",
+             (not still_open) and back_screen is not None and abs(scroll_set - scroll_after) <= 4)
+
+    if not full:
+        return
+
+    # ── ص4/حالة 7 + ص6 (mic): «نعم» منطوقة لا تؤكد بطاقة ──
+    # النص الجاهز «نعم» من لوحة المحاكاة (VOICE-DECISIONS 2: من اللوحة
+    # لا من شاشات المستخدم) — لوحة المحاكاة تفتح بضغطة مطولة على النسخة
+    # في شريط المطوّر. الرجوع أولاً من أي شاشة فرعية (بلا شريط تبويبات)
+    # إلى شاشة تبويبات، ثم تبويب «مشروعي الآن» حيث يعمل الشريط في هذه
+    # البيئة (خطوة الجولة نفسها التي فتحت اللوحة).
+    for _ in range(3):
+        has_tab = page.evaluate(
+            "() => Boolean(document.querySelector('.mds-tab-bar button'))"
+        )
+        if has_tab:
+            break
+        a.tap('button[aria-label^="رجوع"]', "زر رجوع (من شاشة فرعية قبل لوحة الصوت)")
+        time.sleep(0.8)
+    a.tap('.mds-tab-bar button:has-text("مشروعي الآن")', "تبويب مشروعي الآن (قبل لوحة الصوت)")
+    time.sleep(0.8)
+    open_sim_panel(a)
+    a.tap('.mds-radio:has-text("نعم") button, .mds-radio label:has-text("نعم")', "«نعم» نص التسجيل من اللوحة")
+    time.sleep(0.4)
+    page.locator(".sim-panel .mds-sheet-close button").first.tap(timeout=8000)
+    time.sleep(0.9)
+    # رحلة إلى بطاقة تنتظر: الجملة مكتوبة (نية س6 كاملة) فتظهر البطاقة
+    a.tap(ask_sel, "زر اسأل (فتح عادية لرحلة البطاقة)")
+    a.wait_sheet()
+    a.fill("[data-ds-check=ask-panel] textarea", "سجّل مصروف 3 دنانير مواصلات من درج الكاش")
+    a.tap('button[aria-label="أرسل"]', "«أرسل» (جملة س6)")
+    time.sleep(2.4)
+    card = page.evaluate("() => Boolean(document.querySelector('[data-sim-ask-card]'))")
+    movements_before = page.evaluate(
+        "() => document.querySelectorAll('[data-sim-screen-body] .mds-movement-row').length"
+    )
+    # mic داخل المحادثة: «نعم» تُسمع ثم ✓ ثم أرسل — الزر وحده يؤكد (ك4)
+    a.tap('button[aria-label="ابدأ التسجيل"]', "زر mic (تسجيل «نعم»)")
+    time.sleep(2.0)
+    a.tap('button[aria-label="أنهِ التسجيل"]', "✓ (راجع «نعم»)")
+    time.sleep(0.4)
+    field = page.evaluate(
+        "() => document.querySelector('[data-ds-check=ask-panel] .mds-ask-panel-field')?.value ?? ''"
+    )
+    a.tap('button[aria-label="أرسل"]', "«أرسل» («نعم» — لا تؤكد)")
+    time.sleep(2.4)
+    movements_after = page.evaluate(
+        "() => document.querySelectorAll('[data-sim-screen-body] .mds-movement-row').length"
+    )
+    a.record(f"اسأل ({label})", "ص4: «نعم» منطوقة لا تؤكد البطاقة (الحالة 7/ك4)",
+             f"الحقل حمل «{field}» والبطاقة قبلها ({card}) وحركات الشاشة قبل/بعد ({movements_before}/{movements_after}) — الزر وحده يؤكد",
+             field == "نعم" and card and movements_after == movements_before)
+    # ص6 (بعد mic): «ألغِ» يبقي في المحادثة — جلسة mic ثانية تُلغى
+    a.tap('button[aria-label="ابدأ التسجيل"]', "زر mic (جلسة ثانية لص6)")
+    time.sleep(0.8)
+    a.tap('button[aria-label="ألغِ التسجيل"]', "«ألغِ التسجيل» (بعد mic)")
+    time.sleep(0.6)
+    still_open2 = page.evaluate("() => Boolean(document.querySelector('.mds-sheet'))")
+    mic_back = page.evaluate(
+        "() => Boolean(document.querySelector('button[aria-label=\"ابدأ التسجيل\"]'))"
+    )
+    a.record(f"اسأل ({label})", "ص6: «ألغِ» بعد mic يبقي في المحادثة",
+             f"المحادثة ما زالت مفتوحة ({still_open2}) والميكروفون رجع ({mic_back})",
+             still_open2 and mic_back)
+    close_ask("«أغلق اسأل مايكرو» (بعد فحص mic)")
+
+    # ── ص12: التلميح مرة واحدة بعد أول رسالة صوتية من mic — ومن استعمل
+    # الاختصار قبلها لا يراه. الجولة بدأت بضغطة طويلة (أعلاه) فالاختصار
+    # استُعمل قبل أي رسالة صوتية: التلميح لا يظهر أصلاً (الفحص الأصدق:
+    # رسالة صوتية كاملة من mic والإرسال — ولا تلميح). ──
+    a.tap(ask_sel, "زر اسأل (فتح لرسالة صوتية كاملة)")
+    a.wait_sheet()
+    a.tap('button[aria-label="ابدأ التسجيل"]', "زر mic (رسالة صوتية)")
+    time.sleep(4.6)
+    a.tap('button[aria-label="أنهِ التسجيل"]', "✓ (راجع النص)")
+    time.sleep(0.4)
+    a.tap('button[aria-label="أرسل"]', "«أرسل» (أول رسالة صوتية من mic)")
+    time.sleep(1.6)
+    hint = page.evaluate(
+        "() => document.querySelector('[data-voice-notice]')?.getAttribute('data-voice-notice') ?? null"
+    )
+    a.record(f"اسأل ({label})", "ص12: من استعمل الاختصار قبل التلميح لا يراه",
+             f"بعد أول رسالة صوتية كاملة: التلميح {hint if hint else 'لم يظهر (الاختصار سبقه)'}",
+             hint is None)
+    close_ask("«أغلق اسأل مايكرو» (خاتمة جولة الصوت)")
+
+
 def enter_owner_with_devbar(page, row_text="ورشة الياسمين"):
     """دخول المالك بالشريط مفعّلًا (م4): تنظيف، تحميل، تثبيت الجلسة
     الكاملة وتمكين الشريط من اللوحة، ثم لمس صف المالك — وتهدئة توست
@@ -1580,6 +1779,14 @@ def main():
             a.record("G-08", "البند معطّل مع اقتراح مفتوح", f"بند الاقتراح اختفى ({gone})", gone)
             a.tap('.mds-sheet-close button', "إغلاق قائمة ⋯")
             time.sleep(0.5)
+            # ═══ القرار 86 (MICRO-ASK-VOICE-1.0): الضغطة الطويلة على زر
+            # «اسأل» — الجولة الكاملة بلمس حقيقي (ص1 ص2 ص4-ص7 ص9 ص12).
+            # هنا قبل جولة G-08: شريط المطوّر (مفتاح عابر) ما زال
+            # مفعلاً فلوحة المحاكاة — واختيار «نعم» نص التسجيل — في
+            # المتناول، وطلب الإذن الأول (حالة 8) يظهر هنا (الجولة لم
+            # تفتح اسأل من قبل).
+            audit_voice_long_press(a, page, "اليوم", full=True)
+
             # الرد من الطرف الآخر: بلا تنظيف — إعادة التحميل تحفظ البيانات
             # (قرار المالك 2) فيدخل السائق على الاقتراح نفسه ويرد عليه.
             page.reload(wait_until="networkidle")
@@ -1725,6 +1932,7 @@ def main():
                      f"شاشة الأدوار فُتحت ({role_screen == 1}) ودخل المالك ({entered}) — المشروع «{proj}» والمبالغ ما تزال مخفية ({hidden_now})",
                      role_screen == 1 and entered and "الريف" in proj and hidden_now is True)
 
+
         # ═══ السائق ═══════════════════════════════════════════════════════
         if only in (None, "driver"):
             enter_role(page, "عمر الزعبي")
@@ -1732,6 +1940,11 @@ def main():
             # المجموعة 3 (§5.1/§5.7): مربع الحساب يفتح لوحة الحساب
             # للسائق أيضًا — بلا «مشاريعي» (واجهة واحدة) وبلا «إعدادات
             # المشروع»، وبها الإعدادات والخروج والإصدار.
+            # القرار 86 (ص9): الضغطة الطويلة على زر «اسأل» في موضع السائق —
+            # المكان المشترك الواحد (askVoiceLongPress) نفسه في المواضع
+            # السبعة؛ عيّنة السائق تقيس الطريق لا الجملة كاملة.
+            audit_voice_long_press(a, page, "السائق")
+
             a.tap('button[aria-label="القائمة"]', "زر القائمة (لوحة السائق)")
             a.wait_panel()
             drv_panel = page.evaluate("(() => { const t = document.querySelector('.mds-side-panel')?.textContent ?? ''; return { open: Boolean(document.querySelector('.mds-side-panel')), noProjects: !t.includes('مشاريعي'), settings: t.includes('إعدادات التطبيق'), noProjectSettings: !t.includes('إعدادات المشروع'), signOut: t.includes('سجّل الخروج') }; })()")
@@ -2139,6 +2352,13 @@ def main():
 
         # ═══ المراجع ══════════════════════════════════════════════════════
         if only in (None, "reviewer"):
+            # القرار 86 (ص9): عيّنة المراجع — الضغطة الطويلة من موضع
+            # AdminScreens نفسه (السلوك الواحد في المواضع السبعة). عيّنة
+            # قصيرة (المشترك واحد) ثم enter_role الأصلية تنظف وتعيد دخول
+            # الجولة الكاملة كما كانت.
+            enter_role(page, "مراجعة المنصة")
+            audit_voice_long_press(a, page, "المراجع")
+
             enter_role(page, "مراجعة المنصة")
             a.record("اختيار الدور", "صف «مراجعة المنصة» (مراجع)", f"دخل {a.body()}", a.body() == "review")
             items = a.count(".sim-rows .mds-object-row")
