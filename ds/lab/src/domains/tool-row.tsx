@@ -9,6 +9,7 @@ import { useState } from 'react';
 import {
   ToolRow,
   IconButton,
+  SegmentedControl,
   BackIcon,
   ForwardIcon,
   PlusIcon,
@@ -35,21 +36,18 @@ function OrdersToolRowGarden() {
   const monthText = `${month}/2026`;
   return (
     <div>
+      {/* جولة 0.20.0 (ds-states): أزرار lab-chip الخام بلا شكل ضغط قط —
+          مفتاح الوضع صار SegmentedControl المكتبة نفسها بحالتها الحيتين. */}
       <div className="lab-row">
-        <button
-          className="lab-chip"
-          data-active={view === 'calendar'}
-          onClick={() => setView('calendar')}
-        >
-          {t('toolRow.calendarMode')}
-        </button>
-        <button
-          className="lab-chip"
-          data-active={view === 'list'}
-          onClick={() => setView('list')}
-        >
-          {t('toolRow.listMode')}
-        </button>
+        <SegmentedControl
+          label={t('toolRow.viewMode')}
+          leading={[
+            { value: 'calendar', label: t('toolRow.calendarMode') },
+            { value: 'list', label: t('toolRow.listMode') },
+          ]}
+          value={view}
+          onChange={(next) => setView(next === 'list' ? 'list' : 'calendar')}
+        />
       </div>
       <div className="lab-row lab-row--full">
         <span className="lab-label">
@@ -69,8 +67,10 @@ function OrdersToolRowGarden() {
                 {/* المرجع .mo: عرض أدنى 64 (رمز size.tool-row-month-min)
                     وتوسيط ولا التفاف — والنوع tool-row-month (600 بخط
                     العرض 16/24) نسخ حرفي من المرجع. الأرقام معزولة
-                    (فحص 21: صيغة شهر/سنة). */}
-                <span className="mds-type-tool-row-month mds-tool-row-month">
+                    (فحص 21: صيغة شهر/سنة).
+                    البند 211: صنف المختبر لا يبدأ بـmds- — الشكل مرسوم في
+                    المختبر لا في المكتبة. */}
+                <span className="mds-type-tool-row-month lab-tool-row-month">
                   {IsolatedText({ text: monthText })}
                 </span>
                 <IconButton
@@ -129,7 +129,7 @@ function MarketToolRowGarden() {
           <ToolRow
             aria-label={t('toolRow.marketGroup')}
             start={
-              <button type="button" className="mds-tool-row-location" aria-haspopup="dialog">
+              <button type="button" className="lab-tool-row-location" aria-haspopup="dialog">
                 <MapPinIcon size={20} />
                 <span>{t('toolRow.location')}</span>
                 <ExpandIcon size={14} />
@@ -152,7 +152,7 @@ function MarketToolRowGarden() {
               >
                 <ListingsIcon size={20} />
                 {ads > 0 ? (
-                  <span className="mds-tool-row-ads-count" aria-hidden="true">{ads}</span>
+                  <span className="lab-tool-row-ads-count" aria-hidden="true">{ads}</span>
                 ) : null}
               </IconButton>,
               <IconButton
@@ -171,7 +171,18 @@ function MarketToolRowGarden() {
   );
 }
 
+/** البند 211: قسم واحد لصف الأدوات — عينتا الطلبات والسوق معاً (كان
+ * «tool-row-market» قسماً بلا مجلد مكوّن في ds-registry، وأصناف المختبر
+ * المرسومة يدوياً لا تبدأ بـmds-). */
+function ToolRowGarden() {
+  return (
+    <>
+      <OrdersToolRowGarden />
+      <MarketToolRowGarden />
+    </>
+  );
+}
+
 export const toolRowSections: DomainSection[] = [
-  { id: 'tool-row', name: 'ToolRow — صف الأدوات', content: <OrdersToolRowGarden /> },
-  { id: 'tool-row-market', name: 'ToolRow — صف السوق', content: <MarketToolRowGarden /> },
+  { id: 'tool-row', name: 'ToolRow — صف الأدوات', content: <ToolRowGarden /> },
 ];
