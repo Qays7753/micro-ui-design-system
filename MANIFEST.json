@@ -392,11 +392,7 @@
   "docs/design-system/ROLLOUT-1-REPORT-A4.md": "dd3a685a284c97355b860b43b4f251bd6441e499717b565a3c2da6986c3c7259",
   "docs/design-system/ROLLOUT-1-REPORT-B.md": "8b4679196a8cde09a9a28e596ff37bf8b24e9a8e60c232465216811f1556221f",
   "docs/design-system/ROLLOUT-1-REPORT-S.md": "a2682d31a93ccfeae5aa435444fae2a38856d32e175ad53d729365d178324fa4",
-<<<<<<< HEAD
-  "docs/design-system/SIM-PENDING-WHATSNEW.md": "879f2f26f48cbd60deaa035fd69be6e35559bf35cb4e9435af7259335729cac1",
-=======
-  "docs/design-system/SIM-PENDING-WHATSNEW.md": "1b0899f419e51c12a91b15dd1f654683a6c9d04f423d1e2c5d78c03fca6d96e6",
->>>>>>> origin/main
+  "docs/design-system/SIM-PENDING-WHATSNEW.md": "c19607d422d6fbefd1cb1a34017cc8573d41db7c7b45ad64b5b13afaccafc43b",
   "docs/design-system/TRANSFER-CLEANUP.md": "e67c52a2a4d4d53d68301922afd98edd0b1a8e12348125e61b4fab946cd2dbca",
   "docs/design-system/VISUAL-REVIEW-1.0.md": "832c3953f1d5ee26e51be954eb1ae0a551f6d8cebe3b29eea5d3e2aeae47efd0",
   "docs/design-system/ask-chat/DECISIONS.md": "3f0fce4b09c3c375b832d845b8d185b54e45c67e0fbbc30b2903e15b0a70b2f5",
@@ -789,7 +785,7 @@
   "docs/design-system/standard-4.0-images/terracotta-3-mv.png": "7d661c808999451601acae6c5499118af62293b2922d5c53c58924b4d1d393d2",
   "docs/design-system/standard-4.0-images/terracotta-4-delivery.png": "6475bc3fe0ab306edbd05f5dbec4d42f2775d7b253ce7eb9b02083a39c35ef28",
   "docs/design-system/standard-4.0-images/terracotta-5-market.png": "b81dd51db40c357f1fb49a3404f1a3b1962e46a91bebdae6941675d0af065fac",
-  "docs/design-system/tokens.json": "ebd9751e0f52047b0cbb1434ba1fd038ffb99b2a6c0fbfbdbaab6090244afbbc",
+  "docs/design-system/tokens.json": "2102af128881ebb93b2003a9658a9fbf3b465bdc40497da3b2611fed3cc4164e",
   "docs/plans/access-gateway-2026-11-18/auth-screen-compositions.md": "5678be40b887245628b9fb69924f43d081eead959ab5b19582858179f646eb66",
   "docs/plans/access-gateway-2026-11-18/google-only-access-gateway.md": "90aa5e13c50138c4cc0a9244c156f4923bff8c0ca85613cfec0b6234782f2de6",
   "docs/plans/component-readiness-2026-11-17/PLAN.md": "45b60646addd0a8fe0cdec38d09c27c8810fe759521071ab9bc07a96bb26d880",

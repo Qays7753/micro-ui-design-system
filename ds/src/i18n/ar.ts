@@ -1326,7 +1326,7 @@ export const arBase = {
   'state.manageForm': { kind: 'badge', text: 'نموذج مانج' },
   'state.fractionFull': { kind: 'badge', text: 'خانات كاملة' },
   'title.checkbox': { kind: 'title', text: 'مربع الاختيار' },
-  'steps-count': { kind: 'label', text: '{n} خطوات' }
+  'steps-count': { kind: 'screen-reader', text: '{n} خطوات' }
 } as const;
 
 // --- Domains (plan B, stage 5): ar-domains.ts, one linking line (PLAN-B) ---
