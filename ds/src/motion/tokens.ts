@@ -231,7 +231,8 @@ export const MOTION = {
   "drag-lift": {
     "scale": 1.04,
     "elevation": "float"
-  }
+  },
+  "start-art-welcome-cycle": 10000
 } as const;
 
 /** ح41 — the invite (K1.5): the ladder's brand.invite family verbatim. */
