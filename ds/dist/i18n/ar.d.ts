@@ -272,6 +272,10 @@ export declare const arBase: {
         readonly kind: "button";
         readonly text: "وصل إشعار";
     };
+    readonly 'toast.topCard': {
+        readonly kind: "badge";
+        readonly text: "البطاقة النازلة من الأعلى (§6)";
+    };
     readonly 'notify.emptyOwnerHint': {
         readonly kind: "help";
         readonly text: "ما يصير من طلبات ودفعات يصلك هنا أولاً.";
@@ -7261,6 +7265,10 @@ export declare const ar: {
     'notifications.arrive': {
         readonly kind: "button";
         readonly text: "وصل إشعار";
+    };
+    'toast.topCard': {
+        readonly kind: "badge";
+        readonly text: "البطاقة النازلة من الأعلى (§6)";
     };
     'notify.emptyOwnerHint': {
         readonly kind: "help";
