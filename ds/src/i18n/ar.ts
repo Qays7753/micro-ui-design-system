@@ -115,6 +115,20 @@ export const arBase = {
   // NotificationCenter (BATCH2-SPECS §1.23): the «سابقاً» group title
   // and the empty sheet's one sentence (§1.23-8: اليوم، سابقاً).
   'notify.earlier': { kind: 'title', text: 'سابقاً' },
+  /* micro-r4/1-notifications §3/§7 (دفعة 0.21.0): صفحة الإشعارات. */
+  'notify.yesterday': { kind: 'title', text: 'أمس' },
+  'notify.markAllRead': { kind: 'button', text: 'اجعل الكل مقروءاً' },
+  'notify.emptyPage': { kind: 'empty', text: 'لا إشعارات بعد' },
+  'notify.emptyOwnerHint': { kind: 'help', text: 'ما يصير من طلبات ودفعات يصلك هنا أولاً.' },
+  'notify.pageDemo': { kind: 'badge', text: 'الصفحة — بلا ورقة (دفعة 0.21.0)' },
+  'notify.pageReset': { kind: 'button', text: 'أعد العينة' },
+  'notify.pageApproved': { kind: 'sentence', text: 'وافقت. تأكد الحجز.' },
+  'notify.pageAllFine': { kind: 'sentence', text: 'كل شيء سليم.' },
+  'notify.approveAt': { kind: 'button', text: 'وافق بـ {price} د' },
+  'notify.reject': { kind: 'button', text: 'ارفض' },
+  'notify.allFine': { kind: 'button', text: 'كل شيء سليم' },
+  'notify.problem': { kind: 'button', text: 'فيه مشكلة' },
+  'notify.dueIn': { kind: 'badge', text: 'ينتهي بعد {minutes} دقيقة' },
   'notify.empty': { kind: 'empty', text: 'الإشعارات تظهر هنا.' },
   'ask.placeholder': { kind: 'placeholder', text: 'اسأل مايكرو' },
   'ask.amountLabel': { kind: 'badge', text: 'السؤال' },

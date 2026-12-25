@@ -345,6 +345,7 @@
   --mds-radius-nested-min: 4px;
   --mds-radius-money-tile: 20px;
   --mds-radius-photo-crop-square: 22%;
+  --mds-radius-notification-card: 20px;
 
   /* Border widths (BRIEF 23.19 — every border is 1px except focus states). */
   --mds-border-hairline: 1px;
@@ -543,6 +544,7 @@
   --mds-size-photo-crop-frame: 296px;
   --mds-size-photo-crop-frame-short: 48px;
   --mds-size-photo-crop-move: 8px;
+  --mds-size-notification-action: 40px;
 
   /* Motion durations and parameters (BRIEF 7 / 23.14). */
   --mds-motion-duration-press: 80ms;

@@ -418,7 +418,8 @@ export const tokens = {
     "entity-64": 14,
     "nested-min": 4,
     "money-tile": 20,
-    "photo-crop-square": "22%"
+    "photo-crop-square": "22%",
+    "notification-card": 20
   },
   "border": {
     "hairline": 1,
@@ -638,7 +639,8 @@ export const tokens = {
     "notification-dot": 10,
     "photo-crop-frame": 296,
     "photo-crop-frame-short": 48,
-    "photo-crop-move": 8
+    "photo-crop-move": 8,
+    "notification-action": 40
   },
   "motion": {
     "duration": {

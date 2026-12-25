@@ -387,6 +387,7 @@ export declare const tokens: {
         readonly "nested-min": 4;
         readonly "money-tile": 20;
         readonly "photo-crop-square": "22%";
+        readonly "notification-card": 20;
     };
     readonly border: {
         readonly hairline: 1;
@@ -576,6 +577,7 @@ export declare const tokens: {
         readonly "photo-crop-frame": 296;
         readonly "photo-crop-frame-short": 48;
         readonly "photo-crop-move": 8;
+        readonly "notification-action": 40;
     };
     readonly motion: {
         readonly duration: {

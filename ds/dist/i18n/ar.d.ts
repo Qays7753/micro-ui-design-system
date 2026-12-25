@@ -252,6 +252,58 @@ export declare const arBase: {
         readonly kind: "title";
         readonly text: "سابقاً";
     };
+    readonly 'notify.yesterday': {
+        readonly kind: "title";
+        readonly text: "أمس";
+    };
+    readonly 'notify.markAllRead': {
+        readonly kind: "button";
+        readonly text: "اجعل الكل مقروءاً";
+    };
+    readonly 'notify.emptyPage': {
+        readonly kind: "empty";
+        readonly text: "لا إشعارات بعد";
+    };
+    readonly 'notify.emptyOwnerHint': {
+        readonly kind: "help";
+        readonly text: "ما يصير من طلبات ودفعات يصلك هنا أولاً.";
+    };
+    readonly 'notify.pageDemo': {
+        readonly kind: "badge";
+        readonly text: "الصفحة — بلا ورقة (دفعة 0.21.0)";
+    };
+    readonly 'notify.pageReset': {
+        readonly kind: "button";
+        readonly text: "أعد العينة";
+    };
+    readonly 'notify.pageApproved': {
+        readonly kind: "sentence";
+        readonly text: "وافقت. تأكد الحجز.";
+    };
+    readonly 'notify.pageAllFine': {
+        readonly kind: "sentence";
+        readonly text: "كل شيء سليم.";
+    };
+    readonly 'notify.approveAt': {
+        readonly kind: "button";
+        readonly text: "وافق بـ {price} د";
+    };
+    readonly 'notify.reject': {
+        readonly kind: "button";
+        readonly text: "ارفض";
+    };
+    readonly 'notify.allFine': {
+        readonly kind: "button";
+        readonly text: "كل شيء سليم";
+    };
+    readonly 'notify.problem': {
+        readonly kind: "button";
+        readonly text: "فيه مشكلة";
+    };
+    readonly 'notify.dueIn': {
+        readonly kind: "badge";
+        readonly text: "ينتهي بعد {minutes} دقيقة";
+    };
     readonly 'notify.empty': {
         readonly kind: "empty";
         readonly text: "الإشعارات تظهر هنا.";
@@ -7181,6 +7233,58 @@ export declare const ar: {
     'notify.earlier': {
         readonly kind: "title";
         readonly text: "سابقاً";
+    };
+    'notify.yesterday': {
+        readonly kind: "title";
+        readonly text: "أمس";
+    };
+    'notify.markAllRead': {
+        readonly kind: "button";
+        readonly text: "اجعل الكل مقروءاً";
+    };
+    'notify.emptyPage': {
+        readonly kind: "empty";
+        readonly text: "لا إشعارات بعد";
+    };
+    'notify.emptyOwnerHint': {
+        readonly kind: "help";
+        readonly text: "ما يصير من طلبات ودفعات يصلك هنا أولاً.";
+    };
+    'notify.pageDemo': {
+        readonly kind: "badge";
+        readonly text: "الصفحة — بلا ورقة (دفعة 0.21.0)";
+    };
+    'notify.pageReset': {
+        readonly kind: "button";
+        readonly text: "أعد العينة";
+    };
+    'notify.pageApproved': {
+        readonly kind: "sentence";
+        readonly text: "وافقت. تأكد الحجز.";
+    };
+    'notify.pageAllFine': {
+        readonly kind: "sentence";
+        readonly text: "كل شيء سليم.";
+    };
+    'notify.approveAt': {
+        readonly kind: "button";
+        readonly text: "وافق بـ {price} د";
+    };
+    'notify.reject': {
+        readonly kind: "button";
+        readonly text: "ارفض";
+    };
+    'notify.allFine': {
+        readonly kind: "button";
+        readonly text: "كل شيء سليم";
+    };
+    'notify.problem': {
+        readonly kind: "button";
+        readonly text: "فيه مشكلة";
+    };
+    'notify.dueIn': {
+        readonly kind: "badge";
+        readonly text: "ينتهي بعد {minutes} دقيقة";
     };
     'notify.empty': {
         readonly kind: "empty";
