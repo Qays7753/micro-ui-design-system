@@ -1,0 +1,33 @@
+{
+  "gate": "ds-states",
+  "target": "/home/z/my-project/micro-agent3-b",
+  "exit": 0,
+  "checks": [
+    {
+      "id": "ds-states/slice/chromium",
+      "ok": true,
+      "detail": "--slice 688:721: probing 33 of 1286 collected elements (a partial diagnosis window, NOT the full gate verdict)"
+    },
+    {
+      "id": "ds-states/interaction/chromium",
+      "ok": true,
+      "detail": "1286 interactive elements, every :active and :disabled differs from rest [slice 688:721: 33 probed]"
+    },
+    {
+      "id": "ds-states/slice/webkit",
+      "ok": true,
+      "detail": "--slice 688:721: probing 33 of 1286 collected elements (a partial diagnosis window, NOT the full gate verdict)"
+    },
+    {
+      "id": "ds-states/interaction/webkit",
+      "ok": true,
+      "detail": "1286 interactive elements, every :active and :disabled differs from rest [slice 688:721: 33 probed]"
+    },
+    {
+      "id": "ds-states/exempt-scope-fixture",
+      "ok": true,
+      "detail": "bare data-ds-exempt stays scanned; view-toggle excluded"
+    }
+  ],
+  "failed": 0
+}

@@ -5843,6 +5843,33 @@ export function App() {
               />
             </div>
           </div>
+          {/* القرار 89 (micro-r3-2/5-funds §2/F02): صندوق واحد — مكان
+              الثاني إطار متقطع: البطاقة الشبح «أضف الحساب» بلا خلفية،
+              حد 2 متقطع، والأيقونة والكلمة في الوسط، والبطاقة كلها
+              الزر (لا زر منفصل للإضافة). */}
+          <div className="lab-row lab-row--full" data-ds-check="money-tiles-empty">
+            <span className="lab-label">{t('lab.moneyTilesEmpty')}</span>
+            <div className="mds-tile-grid">
+              <Tile
+                align="center"
+                corner="none"
+                amountBand="a"
+                label={t('fund.cashDrawer')}
+                leading={<FundCashIcon />}
+                value={<Money size="inherit" fils="small" value="271.250" />}
+                onPress={() => setToastText(t('fund.cashDrawer'))}
+              />
+              <Tile
+                align="center"
+                corner="none"
+                empty
+                label={t('lab.fundsGhostWord')}
+                leading={<PlusIcon />}
+                trailing={t('lab.fundsGhostSub')}
+                onPress={() => setToastText(t('lab.fundsGhostWord'))}
+              />
+            </div>
+          </div>
           {/* M03 تحت الصفر: الرقم أحمر بـ«−» والشارة مكان الكلمة (§5). */}
           <div className="lab-row lab-row--full" data-ds-check="money-tiles-belowzero">
             <span className="lab-label">{t('lab.moneyTilesBelowZero')}</span>

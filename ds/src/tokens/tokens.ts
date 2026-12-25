@@ -283,6 +283,12 @@ export const tokens = {
       "line": 34,
       "weight": 500
     },
+    "money-tile-ghost": {
+      "font": "text",
+      "size": 15,
+      "line": 22,
+      "weight": 600
+    },
     "money-fils-small-size": "68%",
     "money-fils-small-weight": "500",
     "money-fils-small-opacity": "0.9",
@@ -431,7 +437,8 @@ export const tokens = {
     "underline": 1,
     "underline-offset": 3,
     "signal-line": 2,
-    "track-line": 2
+    "track-line": 2,
+    "money-tile-empty": 2
   },
   "elevation": {
     "surface": "none",

@@ -165,6 +165,9 @@
   --text-money-tile-unknown: var(--mds-type-money-tile-unknown-size);
   --text-money-tile-unknown--line-height: var(--mds-type-money-tile-unknown-line);
   --text-money-tile-unknown--font-weight: var(--mds-type-money-tile-unknown-weight);
+  --text-money-tile-ghost: var(--mds-type-money-tile-ghost-size);
+  --text-money-tile-ghost--line-height: var(--mds-type-money-tile-ghost-line);
+  --text-money-tile-ghost--font-weight: var(--mds-type-money-tile-ghost-weight);
   /* type.money-fils-small-size: no single size (see --mds-type-money-fils-small-size-size-by-mark-*). */
   /* type.money-fils-small-weight: no single size (see --mds-type-money-fils-small-weight-size-by-mark-*). */
   /* type.money-fils-small-opacity: no single size (see --mds-type-money-fils-small-opacity-size-by-mark-*). */

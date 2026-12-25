@@ -223,6 +223,10 @@
   --mds-type-money-tile-unknown-size: 1.125rem;
   --mds-type-money-tile-unknown-line: 2.125rem;
   --mds-type-money-tile-unknown-weight: 500;
+  --mds-type-money-tile-ghost-font: var(--mds-font-text);
+  --mds-type-money-tile-ghost-size: 0.9375rem;
+  --mds-type-money-tile-ghost-line: 1.375rem;
+  --mds-type-money-tile-ghost-weight: 600;
   --mds-type-money-fils-small-size: 68%;
   --mds-type-money-fils-small-weight: 500;
   --mds-type-money-fils-small-opacity: 0.9;
@@ -358,6 +362,7 @@
   --mds-border-underline-offset: 3px;
   --mds-border-signal-line: 2px;
   --mds-border-track-line: 2px;
+  --mds-border-money-tile-empty: 2px;
 
   /* Elevations (BRIEF 6) — only floating layers get a shadow. */
   --mds-elevation-surface: none;
