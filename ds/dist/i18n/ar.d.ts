@@ -1221,7 +1221,7 @@ export declare const arBase: {
         readonly text: "اضغط الميكروفون للتسجيل.";
     };
     readonly 'ask.voiceHint': {
-        readonly kind: "help";
+        readonly kind: "sentence";
         readonly text: "المرة القادمة: اضغط مطولاً على شعار مايكرو لتسجّل مباشرة.";
     };
     readonly 'voice.started': {
@@ -8255,7 +8255,7 @@ export declare const ar: {
         readonly text: "اضغط الميكروفون للتسجيل.";
     };
     'ask.voiceHint': {
-        readonly kind: "help";
+        readonly kind: "sentence";
         readonly text: "المرة القادمة: اضغط مطولاً على شعار مايكرو لتسجّل مباشرة.";
     };
     'voice.started': {
