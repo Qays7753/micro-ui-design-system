@@ -333,7 +333,15 @@ export const tokens = {
       "size": 16,
       "line": 24,
       "weight": 600
-    }
+    },
+    "chart-balance-amount-size": 20,
+    "chart-balance-line": 28,
+    "chart-detail-line": 18,
+    "chart-quad-number-medium-2-size": 20,
+    "chart-ring-total-2-size": 20,
+    "chart-ring-total-line": 32,
+    "chart-ring-total-size": 24,
+    "number-17-size": 17
   },
   "space": [
     2,
@@ -414,7 +422,17 @@ export const tokens = {
     "money-tile-padding-compact-block": 12,
     "money-tile-padding-compact-inline": 10,
     "money-tile-padding-compact-end": 10,
-    "money-tile-word-height": 24
+    "money-tile-word-height": 24,
+    "chart-card-padding-block": 18,
+    "chart-balance-empty-gap": 14,
+    "chart-change-gap": 3,
+    "chart-detail-padding-block": 5,
+    "chart-detail-padding-inline": 9,
+    "chart-legend-gap": 6,
+    "chart-quad-gap-top": 10,
+    "chart-quad-padding-top": 14,
+    "chart-tanks-gap": 10,
+    "chart-title-gap": 14
   },
   "radius": {
     "2xs": 4,
@@ -431,7 +449,9 @@ export const tokens = {
     "nested-min": 4,
     "money-tile": 20,
     "photo-crop-square": "22%",
-    "notification-card": 20
+    "notification-card": 20,
+    "chart-detail": 9,
+    "chart-swatch": 3
   },
   "border": {
     "hairline": 1,
@@ -654,7 +674,20 @@ export const tokens = {
     "photo-crop-frame-short": 48,
     "photo-crop-move": 8,
     "notification-action": 40,
-    "tool-row-month-min": 64
+    "tool-row-month-min": 64,
+    "chart-balance": 220,
+    "chart-balance-empty": 84,
+    "chart-balance-swatch": 10,
+    "chart-quad-cell": 124,
+    "chart-quad-center": 47,
+    "chart-quad-center-small": 40,
+    "chart-quad-name": 38,
+    "chart-ring": 160,
+    "chart-ring-amount": 70,
+    "chart-tank-height": 50,
+    "chart-tank-height-small": 46,
+    "chart-tank-wave": 6,
+    "chart-tank-width-small": 50
   },
   "motion": {
     "duration": {
@@ -675,7 +708,10 @@ export const tokens = {
       "micro": "cubic-bezier(.22,1,.36,1)",
       "exit": "cubic-bezier(.4,0,1,1)",
       "move": "cubic-bezier(.65,0,.35,1)",
-      "linear": "linear"
+      "linear": "linear",
+      "chart-balance": "cubic-bezier(.2, 0, 0, 1)",
+      "chart-draw": "cubic-bezier(.5, 0, .2, 1)",
+      "chart-grow": "cubic-bezier(.3, .9, .4, 1)"
     },
     "press-scale": {
       "surface": 0.98,
@@ -729,7 +765,14 @@ export const tokens = {
     "chart": {
       "appear": 200,
       "morph": 280,
-      "labels-in": 120
+      "labels-in": 120,
+      "balance": 480,
+      "change": 600,
+      "detail": 150,
+      "grow": 900,
+      "ring": 1000,
+      "step": 80,
+      "wave": 6000
     },
     "track": {
       "fill": 280,
