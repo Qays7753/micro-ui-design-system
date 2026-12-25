@@ -102,7 +102,7 @@ describe('شاشة «الطلبات» (القرار 81أ) — تركيب مبا�
     });
     const rows = document.querySelectorAll('.mds-order-row');
     expect(rows[0]!.textContent).toContain('خالد الزعبي');
-    expect(rows[0]!.textContent).toContain('12:00 م');
+    expect(rows[0]!.textContent).toContain('12:00 م');
     // «ارجع لليوم» يعيد إلى اليوم (ج3: يبقى على وضعه)
     await press(back);
     expect(stateRef?.selectedDate).toBe('2026-11-27');
@@ -118,7 +118,7 @@ describe('شاشة «الطلبات» (القرار 81أ) — تركيب مبا�
     });
     const rows = document.querySelectorAll('.mds-order-row');
     expect(rows[0]!.textContent).toContain('رنا العبادي');
-    expect(rows[0]!.textContent).toContain('10:00 ص');
+    expect(rows[0]!.textContent).toContain('10:00 ص');
     expect(rows[1]!.textContent).toContain('أبو محمد (بقالة النور)');
     // 1198 مجدول بلا وقت: النهاية فارغة إلا الوقت — لا شارة
     const trail1 = rows[1]!.querySelector('.mds-order-row-trailing') as HTMLElement;
