@@ -31,7 +31,7 @@ export function StepList({ items, label, ref, ...rest }: StepListProps) {
         return (
           <li
             key={i}
-            className={`mds-step-list-item mds-step-list-item-${st}`}
+            className={`mds-step-list-item mds-step-list-item--${st}`}
             aria-current={st === 'now' ? 'step' : undefined}
           >
             <span className="mds-step-list-circle" aria-hidden="true">
