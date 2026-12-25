@@ -42,3 +42,27 @@ export const CAR_OPTIONS = [
   { value: 'bicycle', label: 'دراجة هوائية', caption: t('filter.whatItCarries') },
   { value: 'none', label: 'بلا سيارة', caption: t('filter.whatItCarries') },
 ];
+
+/**
+ * MICRO-CARS-1.0 (decision 90, batch 0.21.0): the seven car types of the
+ * drivers' directory «السيارة» filter — the FULL name in the menu (never
+ * truncated, with the explanation under it) and the SHORT name in the
+ * cell. بلا أوزان: كانت أرقامها تقديرية.
+ */
+export const CAR_TYPES = [
+  { value: 'motorcycle', label: 'دراجة نارية', caption: 'أغراض صغيرة تُحمل باليد', shortLabel: 'دراجة' },
+  { value: 'sedan', label: 'سيارة صالون', caption: 'كراتين قليلة في صندوق السيارة', shortLabel: 'صالون' },
+  { value: 'suv', label: 'سيارة عائلية أو SUV', caption: 'كراتين أكثر، وتُستعمل المقاعد الخلفية', shortLabel: 'عائلية' },
+  { value: 'small-van', label: 'فان صغير', caption: 'مثل كادي وبارتنر. بضاعة متوسطة، محمية من الشمس والمطر', shortLabel: 'فان صغير' },
+  { value: 'pickup', label: 'بكب', caption: 'بضاعة كبيرة أو ثقيلة، مكشوفة', shortLabel: 'بكب' },
+  { value: 'large-van', label: 'فان كبير', caption: 'مثل هايس. بضاعة كثيرة، محمية', shortLabel: 'فان كبير' },
+  { value: 'small-truck', label: 'شاحنة صغيرة', caption: 'مثل بنقو وديانا. حمولات كبيرة ومواد بناء', shortLabel: 'شاحنة' },
+];
+
+/** §2.2's market section filter (the demo of the fixed 216 menu): a few
+ *  branches with their explanation lines. */
+export const BRANCH_OPTIONS = [
+  { value: 'materials', label: 'مواد ومعدات', caption: 'إسمنت وحديد وأدوات' },
+  { value: 'food', label: 'أطعمة ومشروبات', caption: 'جملة للمطاعم والبقالات' },
+  { value: 'services', label: 'خدمات وغيرها', caption: 'نقل وتخزين وصيانة' },
+];

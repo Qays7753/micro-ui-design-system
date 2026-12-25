@@ -1046,6 +1046,11 @@ export const arBase = {
   'toolRow.myAds': { kind: 'button', text: 'إعلاناتي' },
   'toolRow.products': { kind: 'button', text: 'المنتجات' },
   'toolRow.addOrder': { kind: 'button', text: 'أضف طلباً' },
+  /* 0.21.0 (MICRO-CARS-1.0 + §2.2): كلمات مختبر خلايا الفلاتر. */
+  'filter.carTypes': { kind: 'sentence', text: 'أنواع السيارات السبع — القائمة 288 والاسم القصير في الخلية' },
+  'filter.marketCells': { kind: 'sentence', text: 'فلاتر السوق — القائمة 216' },
+  'filter.branch': { kind: 'caption', text: 'الفرع' },
+  'filter.clearBranch': { kind: 'option', text: 'أي فرع' },
   'lab.h.objectRow': { kind: 'title', text: 'صف في قائمة' },
   'lab.h.objectCard': { kind: 'title', text: 'بطاقة كائن موسّعة' },
   'lab.h.metric': { kind: 'title', text: 'الرقم البطل' },

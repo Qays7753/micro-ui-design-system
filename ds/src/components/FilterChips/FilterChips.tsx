@@ -558,6 +558,9 @@ function Cell({
   // filter needs — multi/count → M-05, many/search → M-08).
   const canOpen = !disabled && menu !== undefined && menu.options.length <= MENU_MAX;
   const chosen = selectedValue !== null;
+  if (cell.shortLabel !== undefined && cell.selectedLabel === undefined) {
+    throw new Error('FilterChips: shortLabel needs its full name — set selectedLabel too (the reader hears it).');
+  }
   const name = cell.label;
   // The accessible name joins through the dictionary's own list separator
   // (24.2: no Arabic literal inside the component).
@@ -599,7 +602,10 @@ function Cell({
           ) : null}
         </span>
         <span className="mds-filter-cell-value">
-          {chosen && selectedLabel ? selectedLabel : allLabel}
+          {/* MICRO-CARS-1.0: the cell's VISIBLE line is the short name
+              (the cell is 76 wide on 360) — the reader hears the FULL
+              name through accessibleName above. */}
+          {chosen && cell.shortLabel ? cell.shortLabel : chosen && selectedLabel ? selectedLabel : allLabel}
         </span>
       </button>
       {canOpen && open ? (
@@ -634,6 +640,16 @@ function CellMenu({
   const [placement, setPlacement] = useState<{ left: number; block: number; above: boolean } | null>(null);
   const [sheet, setSheet] = useState(false);
 
+  // MICRO-MARKET-2.0 §2.2 + MICRO-CARS-1.0 (decision 90): the fixed-width
+  // menus — standard 216 (the market's filters) and wide 288 (the car
+  // types, on every size). Unset keeps the current content-sized form.
+  const widthKind = menu.width;
+  const fixedWidth = widthKind === 'wide'
+    ? tokens.size['menu-width-wide']
+    : widthKind === 'standard'
+      ? tokens.size['menu-width']
+      : null;
+
   // Position: below the cell +8 aligned to its start, at least
   // size.menu-min-width (200) and shifted to stay inside the screen
   // margin; ABOVE the cell when it can't fit below (1ج).
@@ -652,8 +668,9 @@ function CellMenu({
      * minimum — the 200% font probe caught «من»'s menu overflowing the
      * screen's far edge by 112px). The box is measured in this very
      * layout pass — it already renders hidden (--placing) with its final
-     * natural width, and its CSS max-width caps it inside the screen. */
-    const width = Math.max(cr.width, minWidth, container.offsetWidth);
+     * natural width, and its CSS max-width caps it inside the screen.
+     * A fixed width rides alone: the token's own value IS the width. */
+    const width = fixedWidth ?? Math.max(cr.width, minWidth, container.offsetWidth);
     /* 1ج + أمر المنسق (الجزء 1 بند 3): القائمة تفتح تحت زرها ومن
      * حافته — حافة البداية. الحساب القديم كان يجمع حسابًا فيزيائيًا
      * على cr.left ثم يكتبه في insetInlineStart (خاصية منطقية تنعكس
@@ -661,7 +678,8 @@ function CellMenu({
      * أقصى اليمين، و«السيارة» بالعكس. الآن: في RTL حافة القائمة
      * اليمنى = حافة الخلية اليمنى وتمتد يسارًا محصورة في الهامش،
      * وفي LTR كما كان (حافة يسرى إلى يسرى). والكتابة فيزيائية
-     * (left) لأن القيمة محسوبة باتجاه المستند نفسه. */
+     * (left) لأن القيمة محسوبة باتجاه المستند نفسه. §2.2: الإزاحة
+     * بقدر ما يلزم فقط حتى هامش 16 — لا حساب من يسار الشاشة أبداً. */
     const rtl = (cell.ownerDocument.documentElement.dir || 'ltr') === 'rtl';
     let left: number;
     if (rtl) {
@@ -678,9 +696,23 @@ function CellMenu({
     const block = above ? vh - cr.top + gap : cr.bottom + gap;
     setPlacement({ left, block, above });
     // 200% text scale: taller than 70% of the screen → the same
-    // content in a bottom sheet (1ج).
-    setSheet(height > vh * 0.7);
-  }, [cellRef, menu]);
+    // content in a bottom sheet (1ج) — the CONTENT-SIZED form alone;
+    // the fixed-width menus never sheet: MICRO-CARS-1.0 «على شاشة أقصر
+    // تتمرر القائمة داخلها» — the list scrolls inside, capped below
+    // (the cap writes on the list itself right under this).
+    setSheet(fixedWidth === null && height > vh * 0.7);
+    if (fixedWidth !== null && listRef.current) {
+      // The last option 16 before the screen's edge (MICRO-CARS-1.0):
+      // the list caps to what's left below the cell — the menu scrolls
+      // INSIDE, everything stays reachable, and the natural cap of
+      // quality.menu-visible-rows stays for the content-sized form.
+      const available = Math.max(0, vh - cr.bottom - gap - margin);
+      listRef.current.style.maxHeight = `${Math.min(
+        available,
+        parseFloat(getComputedStyle(listRef.current).maxHeight) || available,
+      )}px`;
+    }
+  }, [cellRef, menu, fixedWidth]);
 
   // Focus lands on the chosen option at OPEN (1ج) — AFTER the placement
   // pass: the menu renders its first frame visibility:hidden (--placing)
@@ -725,6 +757,7 @@ function CellMenu({
               key={option.value}
               option={option}
               selected={selected}
+              stacked={fixedWidth !== null}
               onChoose={() => choose(option.value)}
             />
           );
@@ -761,6 +794,9 @@ function CellMenu({
           'mds-filter-menu',
           placement ? '' : 'mds-filter-menu--placing',
           placement?.above ? 'mds-filter-menu--above' : '',
+          fixedWidth !== null ? 'mds-filter-menu--fixed' : '',
+          widthKind === 'standard' ? 'mds-filter-menu--width-standard' : '',
+          widthKind === 'wide' ? 'mds-filter-menu--width-wide' : '',
         ]
           .filter(Boolean)
           .join(' ')}
@@ -778,14 +814,20 @@ function CellMenu({
   );
 }
 
-/** One dropdown row: value line + caption line; the chosen one bold. */
+/** One dropdown row: value line + caption line; the chosen one bold.
+ *  The `stacked`† anatomy (§2.2 + MICRO-CARS-1.0, the fixed-width
+ *  menus): the NAME on its own line — a full line, it wraps and is
+ *  NEVER truncated — and the explanation UNDER it (up to two lines,
+ *  never truncated), so «شاحنة صغيرة» never reads «شاحنة ص…». */
 function MenuOption({
   option,
   selected,
+  stacked,
   onChoose,
 }: {
   option: FilterMenuOption;
   selected: boolean;
+  stacked: boolean;
   onChoose: () => void;
 }) {
   const { isPressed, pressProps } = usePress({ onPress: onChoose, disabled: option.disabled === true });
@@ -793,6 +835,7 @@ function MenuOption({
     'mds-filter-menu-option',
     selected ? 'mds-filter-menu-option--selected' : '',
     isPressed ? 'mds-filter-menu-option--pressed' : '',
+    stacked ? 'mds-filter-menu-option--stacked' : '',
   ]
     .filter(Boolean)
     .join(' ');
@@ -805,24 +848,51 @@ function MenuOption({
       className={classes}
       {...pressProps}
     >
-      <span
-        className={[
-          'mds-filter-menu-option-value',
-          // #89-ب: the chosen option's body-strong type rides the shared
-          // class (ds/src/strong-line.css — صنف مشترك، لا نسخ).
-          selected ? 'mds-strong-line' : '',
-        ]
-          .filter(Boolean)
-          .join(' ')}
-      >
-        {option.label}
-      </span>
-      {option.caption ? (
-        <span className="mds-filter-menu-option-caption">{option.caption}</span>
-      ) : null}
-      {selected ? (
-        <SelectedIcon size={20} className="mds-filter-menu-option-check" aria-hidden="true" />
-      ) : null}
+      {stacked ? (
+        /* §2.2: الاسم، وتحته الشرح — the name's line carries the chosen
+           mark at its end, the explanation spans under it. */
+        <>
+          <span className="mds-filter-menu-option-line">
+            <span
+              className={[
+                'mds-filter-menu-option-value',
+                selected ? 'mds-strong-line' : '',
+              ]
+                .filter(Boolean)
+                .join(' ')}
+            >
+              {option.label}
+            </span>
+            {selected ? (
+              <SelectedIcon size={20} className="mds-filter-menu-option-check" aria-hidden="true" />
+            ) : null}
+          </span>
+          {option.caption ? (
+            <span className="mds-filter-menu-option-caption">{option.caption}</span>
+          ) : null}
+        </>
+      ) : (
+        <>
+          <span
+            className={[
+              'mds-filter-menu-option-value',
+              // #89-ب: the chosen option's body-strong type rides the shared
+              // class (ds/src/strong-line.css — صنف مشترك، لا نسخ).
+              selected ? 'mds-strong-line' : '',
+            ]
+              .filter(Boolean)
+              .join(' ')}
+          >
+            {option.label}
+          </span>
+          {option.caption ? (
+            <span className="mds-filter-menu-option-caption">{option.caption}</span>
+          ) : null}
+          {selected ? (
+            <SelectedIcon size={20} className="mds-filter-menu-option-check" aria-hidden="true" />
+          ) : null}
+        </>
+      )}
     </div>
   );
 }

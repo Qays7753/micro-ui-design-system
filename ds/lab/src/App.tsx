@@ -18,7 +18,7 @@
  *   package dictionary, lab data comes from ./data (BRIEF 25).
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { GOVERNORATE_OPTIONS, DAY_OPTIONS, CAR_OPTIONS } from './filter-options';
+import { GOVERNORATE_OPTIONS, DAY_OPTIONS, CAR_OPTIONS, CAR_TYPES, BRANCH_OPTIONS } from './filter-options';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
 import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, t, overrideTexts, resetTextOverrides } from '@micro/ds';
@@ -288,6 +288,10 @@ export function App() {
   const [filterFrom, setFilterFrom] = useState<string[]>([]);
   const [filterDay, setFilterDay] = useState<string[]>([]);
   const [filterCar, setFilterCar] = useState<string[]>([]);
+  /* 0.21.0 (MICRO-CARS-1.0 + §2.2): القائمة العريضة 288 للسيارة بالاسم
+     القصير في الخلية، وقائمة السوق 216 — كلتاهما بحالة حقيقية. */
+  const [filterCarType, setFilterCarType] = useState<string[]>([]);
+  const [filterBranch, setFilterBranch] = useState<string[]>([]);
   const [filterMany, setFilterMany] = useState<string[]>(['amman', 'sat']);
   const [allFiltersToast, setAllFiltersToast] = useState('');
   const [tab, setTab] = useState(2);
@@ -2428,6 +2432,51 @@ export function App() {
               ]}
               value={filterCar}
               onChange={setFilterCar}
+              allLabel={t('button.all')}
+            />
+          </div>
+          {/* MICRO-CARS-1.0 (القرار 90): القائمة العريضة 288 على كل المقاسات،
+              الاسم الكامل سطراً كاملاً مع الشرح تحته ولا يُقص، والخلية تعرض
+              الاسم القصير بينما يسمع القارئ الاسم الكامل. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('filter.carTypes')}</span>
+            <FilterChips
+              layout="cells"
+              label={t('filter.groupName')}
+              leading={[]}
+              cells={[
+                {
+                  // نمط الدليل الحي: قيمة الخلية نفسها تصير قيمة المختار
+                  // فتلتقيها مصفوفة الصف (المفتاح = الفهرس لا القيمة).
+                  value: CAR_TYPES.find((o) => o.value === filterCarType[0])?.value ?? 'car',
+                  label: t('filter.car'),
+                  selectedLabel: CAR_TYPES.find((o) => o.value === filterCarType[0])?.label,
+                  shortLabel: CAR_TYPES.find((o) => o.value === filterCarType[0])?.shortLabel,
+                  menu: { clearLabel: t('filter.clearCar'), options: CAR_TYPES, width: 'wide' },
+                },
+              ]}
+              value={filterCarType}
+              onChange={setFilterCarType}
+              allLabel={t('button.all')}
+            />
+          </div>
+          {/* §2.2: فلاتر السوق — العرض الثابت 216 والاسم والشرح سطرين. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('filter.marketCells')}</span>
+            <FilterChips
+              layout="cells"
+              label={t('filter.groupName')}
+              leading={[]}
+              cells={[
+                {
+                  value: BRANCH_OPTIONS.find((o) => o.value === filterBranch[0])?.value ?? 'branch',
+                  label: t('filter.branch'),
+                  selectedLabel: BRANCH_OPTIONS.find((o) => o.value === filterBranch[0])?.label,
+                  menu: { clearLabel: t('filter.clearBranch'), options: BRANCH_OPTIONS, width: 'standard' },
+                },
+              ]}
+              value={filterBranch}
+              onChange={setFilterBranch}
               allLabel={t('button.all')}
             />
           </div>

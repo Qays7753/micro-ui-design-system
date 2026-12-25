@@ -1,6 +1,8 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { ar } from '../../i18n/ar';
 import { FilterChips } from './FilterChips';
 import type { FilterCell, FilterCellMenu } from './FilterChips.types';
@@ -11,6 +13,7 @@ const GROUP = ar['title.filterChips'].text;
 const ALL_FILTERS = ar['filter.allFilters'].text;
 const FROM = ar['filter.from'].text;
 const CLEAR_FROM = ar['filter.clearFrom'].text;
+const CAR = ar['filter.car'].text;
 
 function governorates(): FilterCellMenu {
   return {
@@ -490,5 +493,157 @@ describe('FilterChips onCellOpen (P4.1 جدول 1ب, DIAGNOSIS #107)', () => {
       document.documentElement.dir = wasDir;
       window.innerWidth = wasInnerWidth;
     }
+  });
+
+  it('§2.2 fixed width 216: the offset rides each cell — 0 for cells 1–2, and only as much as needed for 3 (56) and 4 (140) until margin 16', () => {
+    // MICRO-MARKET-2.0 §2.2's own table on 360: a 216-wide menu rides
+    // cell 1 (right edge 344) and cell 2 (260) with offset 0; cell 3
+    // (right edge 176) would leave the screen's left edge, so it shifts
+    // RIGHT by exactly 56; cell 4 (right edge 92) by 140 — the shift is
+    // never more than what the margin (16) needs. Never computed from
+    // the screen's left edge.
+    const wasDir = document.documentElement.dir;
+    const wasInnerWidth = window.innerWidth;
+    document.documentElement.dir = 'rtl';
+    window.innerWidth = 360;
+    const cars = {
+      options: [{ value: 'sedan', label: 'سيارة صالون', caption: 'كراتين قليلة في صندوق السيارة' }],
+      clearLabel: CLEAR_FROM,
+      width: 'standard' as const,
+    };
+    try {
+      render(
+        <FilterChips
+          layout="cells"
+          leading={[]}
+          cells={[{ value: 'amman', label: FROM, menu: cars }]}
+          value={[]}
+          onChange={() => {}}
+          label={GROUP}
+          allLabel={ALL}
+        />,
+      );
+      const cell = screen.getByRole('button', { name: `${FROM}، ${ALL}` });
+      const at = (right: number) => {
+        cell.getBoundingClientRect = () => ({
+          x: right - 76, y: 72, left: right - 76, right, top: 72, bottom: 120,
+          width: 76, height: 48, toJSON: () => ({}),
+        }) as DOMRect;
+      };
+      // cell 2 (right 260): 260 − 216 = 44 ≥ 16 → offset 0, left = 44.
+      at(260);
+      press(cell);
+      let menu = document.querySelector('.mds-filter-menu') as HTMLElement;
+      expect(menu.className).toContain('mds-filter-menu--width-standard');
+      expect(menu.style.left).toBe('44px');
+      // cell 3 (right 176): needs a 56 shift → right edge lands on 232, left = 16.
+      fireEvent.keyDown(window, { key: 'Escape' });
+      at(176);
+      press(cell);
+      menu = document.querySelector('.mds-filter-menu') as HTMLElement;
+      expect(menu.style.left).toBe('16px');
+      // cell 4 (right 92): the same margin clamp — shift 140, left = 16.
+      fireEvent.keyDown(window, { key: 'Escape' });
+      at(92);
+      press(cell);
+      menu = document.querySelector('.mds-filter-menu') as HTMLElement;
+      expect(menu.style.left).toBe('16px');
+    } finally {
+      fireEvent.keyDown(window, { key: 'Escape' });
+      document.documentElement.dir = wasDir;
+      window.innerWidth = wasInnerWidth;
+    }
+  });
+
+  it('the fixed-width menu stacks its options: the name\'s own line over the explanation, never truncated (§2.2 + MICRO-CARS)', () => {
+    const wasDir = document.documentElement.dir;
+    document.documentElement.dir = 'rtl';
+    try {
+      render(
+        <FilterChips
+          layout="cells"
+          leading={[]}
+          cells={[{
+            value: 'car',
+            label: CAR,
+            menu: {
+              clearLabel: ar['filter.clearCar'].text,
+              width: 'wide',
+              options: [
+                { value: 'small-truck', label: 'شاحنة صغيرة', caption: 'مثل بنقو وديانا. حمولات كبيرة ومواد بناء' },
+              ],
+            },
+          }]}
+          value={[]}
+          onChange={() => {}}
+          label={GROUP}
+          allLabel={ALL}
+        />,
+      );
+      press(screen.getByRole('button', { name: `${CAR}، ${ALL}` }));
+      const menu = document.querySelector('.mds-filter-menu') as HTMLElement;
+      expect(menu.className).toContain('mds-filter-menu--width-wide');
+      const option = menu.querySelector('[role="option"]:not(:first-of-type)') as HTMLElement;
+      expect(option.className).toContain('mds-filter-menu-option--stacked');
+      // the name's own line, then the explanation under it — and the CSS
+      // keeps both un-truncated (white-space normal, no ellipsis)
+      expect(option.querySelector('.mds-filter-menu-option-line .mds-filter-menu-option-value')?.textContent).toBe('شاحنة صغيرة');
+      expect(option.querySelector('.mds-filter-menu-option-caption')?.textContent).toContain('بنقو وديانا');
+      const css = readFileSync(join(__dirname, 'FilterChips.css'), 'utf8');
+      // the STACKED rules alone (the base single-row rules above keep
+      // their own ellipsis — the current form stays until used)
+      const block = (sel: string) => {
+        const start = css.indexOf(sel);
+        const end = start >= 0 ? css.indexOf('}', start) + 1 : -1;
+        return start >= 0 ? css.slice(start, end) : '';
+      };
+      const stackedValue = block('.mds-filter-menu-option--stacked .mds-filter-menu-option-value');
+      const stackedCaption = block('.mds-filter-menu-option--stacked .mds-filter-menu-option-caption');
+      expect(stackedValue).toContain('white-space: normal');
+      expect(stackedValue).toContain('text-overflow: clip');
+      expect(stackedCaption).toContain('white-space: normal');
+      expect(stackedCaption).toContain('text-overflow: clip');
+    } finally {
+      fireEvent.keyDown(window, { key: 'Escape' });
+      document.documentElement.dir = wasDir;
+    }
+  });
+
+  it('shortLabel: the cell shows the short name while the reader hears the FULL name (MICRO-CARS-1.0)', () => {
+    const { container } = render(
+      <FilterChips
+        layout="cells"
+        leading={[]}
+        cells={[{
+          value: 'car',
+          label: CAR,
+          selectedLabel: 'دراجة نارية',
+          shortLabel: 'دراجة',
+        }]}
+        value={['car']}
+        onChange={() => {}}
+        label={GROUP}
+        allLabel={ALL}
+      />,
+    );
+    const chosen = container.querySelector('.mds-filter-cell--selected') as HTMLElement;
+    // the VISIBLE line is the short name (the cell is 76 wide on 360)…
+    expect(chosen.querySelector('.mds-filter-cell-value')?.textContent).toBe('دراجة');
+    // …and the accessible name carries the FULL name
+    expect(chosen.getAttribute('aria-label')).toBe(`${CAR}، دراجة نارية`);
+  });
+
+  it('shortLabel without its full name throws — the reader must hear the full word', () => {
+    expect(() => render(
+      <FilterChips
+        layout="cells"
+        leading={[]}
+        cells={[{ value: 'car', label: CAR, shortLabel: 'دراجة' }]}
+        value={['car']}
+        onChange={() => {}}
+        label={GROUP}
+        allLabel={ALL}
+      />,
+    )).toThrow();
   });
 });
