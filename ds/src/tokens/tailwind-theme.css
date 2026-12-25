@@ -85,6 +85,7 @@
   --radius-nested-min: var(--mds-radius-nested-min);
   --radius-money-tile: var(--mds-radius-money-tile);
   --radius-photo-crop-square: var(--mds-radius-photo-crop-square);
+  --radius-notification-card: var(--mds-radius-notification-card);
 
   --font-display: var(--mds-font-display);
   --font-text: var(--mds-font-text);

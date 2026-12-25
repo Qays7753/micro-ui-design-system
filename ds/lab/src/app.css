@@ -1764,3 +1764,22 @@ button.lab-pending:disabled {
   line-height: var(--mds-type-tab-badge-line);
   font-weight: var(--mds-type-tab-badge-weight);
 }
+
+/* صفحة الإشعارات في المختبر (micro-r4/1-notifications): ميدان بشاشة
+   هاتف — الصفحة وحدها بلا ContextBar (تركيب الشاشات من شأن الجزء 5). */
+.lab-notification-page-stage {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  margin-inline: auto;
+  border-radius: 24px;
+  border: 1px solid var(--mds-color-surface-edge);
+  background-color: var(--mds-color-canvas);
+  box-sizing: border-box;
+  overflow-y: auto;
+  max-height: 560px;
+}
+
+.lab-notification-page-stage .mds-notification-center--page {
+  padding: var(--mds-space-16);
+}

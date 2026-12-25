@@ -21,7 +21,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { GOVERNORATE_OPTIONS, DAY_OPTIONS, CAR_OPTIONS, CAR_TYPES, BRANCH_OPTIONS } from './filter-options';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
-import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, t, overrideTexts, resetTextOverrides } from '@micro/ds';
+import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, ToneDoneIcon, DeliveryIcon, ClockIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, t, overrideTexts, resetTextOverrides } from '@micro/ds';
 import { formatDateParts, weekStartOf, fromEpochDays, epochDays, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList, useMonthFold } from '@micro/ds';
 import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, SidePanelHandle, MonthGridFoldHandle } from '@micro/ds';
 import { pluralAr, pluralNouns } from '@micro/ds';
@@ -369,6 +369,61 @@ export function App() {
   // payment line carries a real Money node — it hides with the page
   // (§1.23-6).
   const [notifState, setNotifState] = useState<'idle' | 'loading' | 'empty'>('idle');
+  /* 0.21.0 (micro-r4/1-notifications): عينة صفحة الإشعارات — الحالات
+     كلها حية: الأزرار والنتيجة والمهلة، و«اجعل الكل مقروءاً»، والفارغة
+     والتحميل. */
+  const [notifPageState, setNotifPageState] = useState<'idle' | 'loading' | 'empty'>('idle');
+  const [notifPageDecided, setNotifPageDecided] = useState<string | null>(null);
+  const [notifPageRound, setNotifPageRound] = useState(0);
+  // عناصر الصفحة: عرض بأزراره (الأول ممتلئ والثاني رمادي) مع مهلة، وطلب
+  // جديد خبر بلا أزرار، وسليم الغرض بأزراره، ومستحسم يظهر سطر النتيجة
+  // (N04)، ودفعة أمس. أزرار العينة حية لكن ثابتة (الضغط يظهر الملاحظة —
+  // القرار الحقيقي يخفيها في الشاشة الحقيقية، وهنا يبقى العرض قابلاً
+  // للفحص) وسطر النتيجة ظاهر في صفّه.
+  const notifPageItems: readonly NotificationItem[] = [
+    {
+      value: 'page-offer',
+      label: <>وافق <strong>عمر الزعبي</strong> بسعر 4 د</>,
+      media: drivers[0],
+      stamp: <ToneDoneIcon />,
+      context: 'طحين أبيض 50 كغ · عمّان',
+      time: 'الآن',
+      mode: 'today',
+      unread: true,
+      actions: [
+        { label: t('notify.approveAt', { price: '4' }), onPress: () => setNotifPageDecided('page-offer') },
+        { label: t('notify.reject'), onPress: () => setNotifPageDecided('page-offer') },
+      ],
+      due: t('notify.dueIn', { minutes: '50' }),
+    },
+    {
+      value: 'page-order',
+      label: <>طلب جديد من <strong>سلمى الحوراني</strong></>,
+      media: parties[0],
+      stamp: <DeliveryIcon />,
+      context: 'الزبالة · غداً',
+      time: 'قبل 10 دقائق',
+      mode: 'today',
+      unread: true,
+    },
+    {
+      value: 'page-decided',
+      label: <>سلّم <strong>يزن القضاة</strong> الغرض</>,
+      media: drivers[1],
+      stamp: <ClockIcon />,
+      context: 'طلب 1198 · الرصيفة',
+      time: '1:15 م',
+      mode: 'today',
+      result: t('notify.pageAllFine'),
+    },
+    {
+      value: 'page-payment',
+      label: <>وصلت دفعة من <strong>رنا العبادي</strong></>,
+      media: parties[2],
+      time: 'أمس 9:30 ص',
+      mode: 'yesterday',
+    },
+  ];
   const [notifItems, setNotifItems] = useState<readonly NotificationItem[]>([
     {
       value: 'quote-1',
@@ -5207,7 +5262,7 @@ export function App() {
           </div>
         </section>
 
-        {/* ---- NotificationCenter (§1.23): the notifications sheet ---- */}
+        {/* ---- NotificationCenter (§1.23 + micro-r4/1): the notifications sheet + the page ---- */}
         <section className="lab-section" id="notification-center">
           <h2 className="lab-title">{t('lab.h.notificationCenter')}<span className="lab-tech">{t('title.notificationCenter')}</span></h2>
           <p className="lab-note">{t('lab.notificationCenterHint')}</p>
@@ -5233,6 +5288,37 @@ export function App() {
             <Button variant="secondary" size="sm" onPress={() => { setNotifState('loading'); setNotifOpen(true); }}>{t('state.loading')}</Button>
             <span className="lab-label">{t('state.empty')}</span>
             <Button variant="secondary" size="sm" onPress={() => { setNotifState('empty'); setNotifOpen(true); }}>{t('state.empty')}</Button>
+          </div>
+          {/* micro-r4/1-notifications §1–§7 (دفعة 0.21.0): الصفحة — بلا
+              Sheet. الحالات كلها حية: زر وافق يعمل فوراً (يقرأ الإشعار
+              ويظهر سطر النتيجة)، و«اجعل الكل مقروءاً» يطفئ النقاط معاً،
+              والفارغة برسم الجرس وسطر الدور، والتحميل خمسة صفوف هيكل. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('notify.pageDemo')}</span>
+            <div className="lab-notification-page-stage" data-ds-check="notification-center-page" key={notifPageRound}>
+              <NotificationCenter
+                variant="page"
+                state={notifPageState}
+                items={notifPageItems}
+                emptyHint={t('notify.emptyOwnerHint')}
+                onDismiss={() => {}}
+                /* العينة تعيد نفسها فور «اجعل الكل مقروءاً» (إعادة تركيب
+                   فورية): الفعل يعمل — النقاط تنطفئ معاً ثم تُعاد الصفحة
+                   في الإطار نفسه كي يبقى العرض كله قابلاً للفحص في
+                   الجولات المتتالية (انطفاء النقاط معاً مثبت في
+                   اختبارات المكوّن). */
+                onMarkAllRead={() => setNotifPageRound((r) => r + 1)}
+              />
+            </div>
+            {notifPageDecided ? <span className="lab-note">{t('notify.pageApproved')}</span> : null}
+          </div>
+          <div className="lab-row">
+            <span className="lab-label">{t('state.loading')}</span>
+            <Button variant="secondary" size="sm" onPress={() => setNotifPageState('loading')}>{t('state.loading')}</Button>
+            <span className="lab-label">{t('state.empty')}</span>
+            <Button variant="secondary" size="sm" onPress={() => setNotifPageState('empty')}>{t('state.empty')}</Button>
+            <span className="lab-label">{t('notify.pageReset')}</span>
+            <Button variant="secondary" size="sm" onPress={() => { setNotifPageState('idle'); setNotifPageDecided(null); setNotifPageRound((r) => r + 1); }}>{t('notify.pageReset')}</Button>
           </div>
         </section>
 
