@@ -125,10 +125,16 @@ export const JOURNEY_TEXTS = {
 
 /** كلمات الأمر (مفاتيح س6/س7 نفسها بعد التوحيد). */
 const CMD_KEYS = ['سجل', 'اكتب', 'دون'];
-/** الفعل الخارج: مصروف/شراء (س6). */
-const OUT_KEYS = ['مصروف', 'شراء'];
+/** الفعل الخارج: مصروف/شراء (س6). «شرا» لا «شراء»: النص موحّد
+ * (normalizeArabic يحذف الء) فالمفتاح يُكتب بشكله الموحّد ليطابق. */
+const OUT_KEYS = ['مصروف', 'شرا'];
 /** الفعل الداخل: بيع/تحصيل (س7 — التحصيل «قبض» لغة سوق مألوفة). */
 const IN_KEYS = ['بيع', 'تحصيل', 'قبض'];
+/** أفعال المصروف المحكية (بند ما قبل النشر 4 — أمر المالك):
+ * «دفعت كهرباء» و«اشتريت قماش» لا تُفهمان مع أن سؤالنا نفسه يقول
+ * «كم دفعت؟» — الفعل المحكي نفسه أمرٌ فلا يحتاج «سجّل» أمامه.
+ * المفاتيح موحّدة (ى→ي) لتطابق النص الموحّد. */
+const OUT_VERB_KEYS = ['دفع', 'اشتري'];
 
 /** هل الرسالة تبدو سؤالاً جديداً لا جزءاً من الرحلة؟ (نمط النموذج: «؟»
  *  أو استفهامات المحرك) — تُغادر الرحلة ويبقى سؤالها نصاً (§4.1 «غيّر
@@ -177,9 +183,14 @@ function partyFromText(text: string): string | null {
  *  تُقرأ من الكلام نفسه والناقص يبقى null فتسأل عنه الرحلة. */
 export function parseJourneyIntent(text: string): AskJourneyDraft | null {
   const t = normalizeArabic(text);
-  const hasCmd = CMD_KEYS.some((k) => t.includes(k));
+  // بند ما قبل النشر 4: فعل المصروف المحكي («دفعت/اشتريت») أمر بذاته —
+  // إلا إن كانت الرسالة سؤالاً («كم دفعت؟» سؤالنا نحن) فتذهب للمحرك
+  // كما كانت. الكلمات الاسمية («سجّل مصروف») كما هي لا تحتاج هذا الحرز
+  // لأن «سجّل» شرطها.
+  const verbExpense = OUT_VERB_KEYS.some((k) => t.includes(k));
+  const hasCmd = CMD_KEYS.some((k) => t.includes(k)) || (verbExpense && !looksLikeNewQuestion(text));
   if (!hasCmd) return null;
-  const isOut = OUT_KEYS.some((k) => t.includes(k));
+  const isOut = OUT_KEYS.some((k) => t.includes(k)) || verbExpense;
   const isIn = IN_KEYS.some((k) => t.includes(k));
   if (isOut === isIn) return null; // ليست نية فعل معروفة (س6/س7 وحدهما).
   const kind: AskJourneyKind = isOut ? 'out' : 'in';
@@ -197,7 +208,10 @@ export function parseJourneyIntent(text: string): AskJourneyDraft | null {
     .replace(/دينار|دنانير|فلس|قروش/g, ' ')
     .replace(/من\s+(?:درج|الحساب|المحفظة)|درج الكاش|درج|كاش|الحساب|حساب|المحفظة|محفظة/g, ' ')
     .replace(/سجّل لي|سجل لي|اكتب لي|سجّل|سجل|اكتب|دوّن|دون|لي/g, ' ')
-    .replace(/مصروف|شراء|بيع|تحصيل|قبض/g, ' ')
+    // بند 4: أفعال المصروف المحكية تُنزع من البند كما تُنزع أسماء الأفعال
+    // (الأشكال الخام واليائية معًا — النص هنا غير موحّد).
+    .replace(/اشتريت|اشتري|اشترى|دفعت|دفع/g, ' ')
+    .replace(/مصروف|شراء?|بيع|تحصيل|قبض/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
   return { kind, note: note || (kind === 'out' ? 'مصروف' : 'بيع'), amount, fund, party };

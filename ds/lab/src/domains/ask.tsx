@@ -879,8 +879,10 @@ function AskRepliesGarden() {
         <AskReplies
           key={spentLong}
           options={[
-            { label: 'فستان سهرة', caption: 'طلب 1175 · بقي 40.000 د' },
-            { label: 'تفصيل بنطال', caption: 'طلب 1168 · بقي 5.000 د' },
+            /* البند 186 (نصيب الخامس): المبلغ عبر Money نفسها داخل التسمية
+             * (عقدة ReactNode) — لا نص «40.000 د» خاماً خارجها. */
+            { label: 'فستان سهرة', caption: <>طلب 1175 · بقي <Money value={40} /></> },
+            { label: 'تفصيل بنطال', caption: <>طلب 1168 · بقي <Money value={5} /></> },
             { label: 'دفعة عامة، بلا طلب', caption: 'تقضي من كل ما عليك' },
           ]}
           onPress={setChosen}
