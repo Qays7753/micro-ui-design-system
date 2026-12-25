@@ -11,7 +11,6 @@ import type { AskLimitProps } from './AskLimit.types';
 import './AskLimit.css';
 
 export function AskLimit({
-  tone = 'neutral',
   label,
   className,
   id,
