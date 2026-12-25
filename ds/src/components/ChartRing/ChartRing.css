@@ -70,6 +70,11 @@
 .mds-chart-ring-total--step-2 { font-size: var(--mds-type-chart-ring-total-2-size); }
 .mds-chart-ring-total--step-3 { font-size: var(--mds-type-body-size); }
 
+/* الخطوة 1 هي الأساس نفسه (تعريف .mds-chart-ring-total أعلاه) — القيمة
+   المقيسة كما هي بالضبط، والقاعدة تسجل الصنف المركب في فهرس المكتبة
+   (سجل المكتبة يقرأ الأصناف من نص CSS) وإلا عدّ المرئي مرسوماً يدوياً. */
+.mds-chart-ring-total--step-1 { font-size: var(--mds-type-chart-ring-total-size); }
+
 .mds-chart-ring-label {
   color: var(--mds-color-text-secondary);
   font-size: var(--mds-type-caption-size);
