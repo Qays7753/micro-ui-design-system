@@ -26,6 +26,7 @@ import { t } from '../../i18n/ar';
 import { ClockIcon } from '../../icons';
 import { ClearIcon } from '../../icons';
 import { formatTimeValue } from '../../lib/format-time';
+import { IsolatedText } from '../../lib/isolate';
 import { usePress } from '../../lib/use-press';
 import { ActionBar } from '../ActionBar/index';
 import { IconButton } from '../IconButton/index';
@@ -139,7 +140,10 @@ function FieldButton({
         {...pressProps}
       >
         {formatted ? (
-          <span className="mds-time-field-text">{formatted.text}</span>
+          /* ع4: العزل للأرقام وحدها (bdi dir="ltr" عبر IsolatedText) — الحرف
+            ص/م خارجه في سياق RTL فيقع على يسار الرقم؛ عزل السطر كله بـltr
+              كان يقلب الصيغة «ص 4:00». */
+          <span className="mds-time-field-text">{IsolatedText({ text: formatted.text })}</span>
         ) : (
           <span className="mds-time-field-text mds-time-field-text--empty" />
         )}
@@ -196,7 +200,8 @@ function TimeSheet({
     <Sheet variant="form" label={label} onDismiss={onDismiss}>
       <div className="mds-picker-sheet-head">
         <span className="mds-time-sheet-value mds-type-number-lg">
-          {current ? current.text : t('money.missing')}
+          {/* ع4: نفس عزل الحقل — الأرقام وحدها في bdi، والحرف خارجه. */}
+          {current ? IsolatedText({ text: current.text }) : t('money.missing')}
         </span>
       </div>
       <SegmentedControl

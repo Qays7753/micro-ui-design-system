@@ -1,0 +1,279 @@
+/**
+ * PageSearch.tsx — مربع اسم الصفحة، يكبر فيصير حقل بحث.
+ *
+ * - كل ما يتحرك `transform` و`opacity` فقط. المربع ثلاث قطع: طرفان
+ *   يتحركان، ووسط يتمدد بـ`scaleX`، فتبقى استدارته وحدّه سليمين.
+ * - حالة واحدة: مفتوح أو مغلق. تغيّرت في المنتصف: كل قطعة تكمل من مكانها.
+ * - الحقل موجود دائماً، ويأخذ التركيز في الضغطة نفسها، فتُفتح لوحة المفاتيح.
+ * - مكان المربع يُقاس من الأزرار حوله، بلا أرقام ثابتة لكل شاشة.
+ * - لا بحث هنا ولا حفظ: النتائج خاصية، والحروف أحداث.
+ */
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type { CSSProperties } from 'react';
+import { ClearGlyph, LensGlyph } from './PageSearch.icons';
+import type { PageSearchProps } from './PageSearch.types';
+import './PageSearch.css';
+
+/** هامش الشريط من كل جهة. */
+const MARGIN = 12;
+/** بين الأزرار والمربع. */
+const GAP = 4;
+/** الطرفان المدوّران: 20 من كل جهة. */
+const CAPS = 40;
+/** ما حول الاسم داخل المربع: هامشان 14، والعدسة 20، ومسافتها 8. */
+const AROUND_NAME = 56;
+/** تحت الشريط: المربع أبعد 4 من كل جهة، وأنزل 60. */
+const BELOW = { side: 4, down: 60 };
+
+interface Place {
+  right: number;
+  left: number;
+  scale: number;
+  prefix: number;
+  /** الاسم لا يتسع مع العدسة: العدسة تختفي وهو مغلق. */
+  tight: boolean;
+}
+
+type PlaceStyle = CSSProperties & Record<`--mds-page-search-${string}`, string>;
+
+export function PageSearch({
+  title,
+  prefix,
+  openLabel,
+  inputLabel,
+  cancelText,
+  clearLabel,
+  open,
+  value,
+  applied = false,
+  placement = 'bar',
+  start,
+  end,
+  guestBar,
+  children,
+  results,
+  navigation,
+  onOpen,
+  onCancel,
+  onValueChange,
+  onSubmit,
+  scrollRef,
+  className,
+  style,
+  ref,
+  ...rest
+}: PageSearchProps) {
+  const barRef = useRef<HTMLElement>(null);
+  const startRef = useRef<HTMLDivElement>(null);
+  const endRef = useRef<HTMLDivElement>(null);
+  const prefixRef = useRef<HTMLSpanElement>(null);
+  const nameRef = useRef<HTMLSpanElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const openerRef = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(open);
+  const [place, setPlace] = useState<Place | null>(null);
+  const [keyboard, setKeyboard] = useState(0);
+  /** أُغلق بالإصبع أو بزر الرجوع: التركيز يرجع إلى المربع بلا إطار حوله. */
+  const [calm, setCalm] = useState(false);
+  const below = placement === 'below';
+
+  // المقاسات: عند الظهور، وعند تغيّر العرض أو الخط أو الأزرار. لا في الحركة.
+  useLayoutEffect(() => {
+    const measure = () => {
+      const width = barRef.current?.clientWidth ?? 0;
+      if (!width) return;
+      const side = (node: HTMLElement | null) => (node?.offsetWidth ? node.offsetWidth + GAP : 0);
+      const right = below ? BELOW.side : side(startRef.current);
+      const left = below ? BELOW.side : side(endRef.current);
+      const full = width - 2 * MARGIN;
+      const next: Place = {
+        right,
+        left,
+        scale: (full - right - left - CAPS) / (full - CAPS),
+        prefix: below ? 0 : (prefixRef.current?.offsetWidth ?? 0),
+        tight: !below && (nameRef.current?.offsetWidth ?? 0) > full - right - left - AROUND_NAME,
+      };
+      setPlace((now) =>
+        now && (Object.keys(next) as Array<keyof Place>).every((key) => now[key] === next[key]) ? now : next,
+      );
+    };
+    measure();
+    if (typeof ResizeObserver === 'undefined') return undefined;
+    const observer = new ResizeObserver(measure);
+    for (const node of [barRef, startRef, endRef, prefixRef, nameRef]) {
+      if (node.current) observer.observe(node.current);
+    }
+    return () => observer.disconnect();
+  }, [below, title, prefix]);
+
+  // التركيز يتبع الحالة، ولو غيّرها زر الرجوع في الهاتف.
+  useEffect(() => {
+    if (wasOpen.current === open) return;
+    wasOpen.current = open;
+    const input = inputRef.current;
+    if (open) {
+      if (document.activeElement !== input) input?.focus({ preventScroll: true });
+      input?.setSelectionRange(input.value.length, input.value.length);
+    } else {
+      input?.blur();
+      openerRef.current?.focus({ preventScroll: true });
+    }
+  }, [open]);
+
+  // ارتفاع لوحة المفاتيح: حشوة أسفل النتائج، بعد أن تستقر.
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    if (!open || !viewport) return undefined;
+    let timer: ReturnType<typeof setTimeout>;
+    const read = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => setKeyboard(Math.max(0, Math.round(window.innerHeight - viewport.height))), 120);
+    };
+    read();
+    viewport.addEventListener('resize', read);
+    return () => {
+      clearTimeout(timer);
+      viewport.removeEventListener('resize', read);
+    };
+  }, [open]);
+
+  const placed: PlaceStyle = {
+    ...style,
+    '--mds-page-search-right': `${place?.right ?? 0}px`,
+    '--mds-page-search-left': `${place?.left ?? 0}px`,
+    '--mds-page-search-down': `${below ? BELOW.down : 0}px`,
+    '--mds-page-search-scale': String(place?.scale ?? 1),
+    '--mds-page-search-prefix': `${place?.prefix ?? 0}px`,
+    '--mds-page-search-keyboard': `${open ? keyboard : 0}px`,
+  };
+
+  const press = () => {
+    // iPhone يفتح لوحة المفاتيح فقط إن جاء التركيز داخل الضغطة نفسها.
+    inputRef.current?.focus({ preventScroll: true });
+    setCalm(true);
+    onOpen();
+  };
+
+  return (
+    <div
+      {...rest}
+      ref={ref}
+      style={placed}
+      className={[
+        'mds-page-search',
+        open && 'mds-page-search--open',
+        value && 'mds-page-search--typed',
+        applied && !open && 'mds-page-search--applied',
+        below && 'mds-page-search--below',
+        place?.tight && 'mds-page-search--tight',
+        !place && 'mds-page-search--measuring',
+        className,
+      ]
+        .filter(Boolean)
+        .join(' ')}
+    >
+      <header ref={barRef} className="mds-page-search-bar" role="search">
+        {below ? (
+          <div className="mds-page-search-guest" inert={open}>
+            {guestBar}
+          </div>
+        ) : (
+          <>
+            <div ref={startRef} className="mds-page-search-start" inert={open}>
+              {start}
+            </div>
+            <div ref={endRef} className="mds-page-search-end" inert={open}>
+              {end}
+            </div>
+          </>
+        )}
+        <div className="mds-page-search-field">
+          <span className="mds-page-search-cap mds-page-search-cap--right" />
+          <span className="mds-page-search-middle" />
+          <span className="mds-page-search-cap mds-page-search-cap--left" />
+          <div className="mds-page-search-content">
+            <LensGlyph />
+            <div className="mds-page-search-words">
+              <div className="mds-page-search-phrase" aria-hidden="true">
+                <span ref={prefixRef} className="mds-page-search-prefix">{`${prefix} `}</span>
+                <span ref={nameRef} className="mds-page-search-name">
+                  <span className="mds-page-search-name-strong">{title}</span>
+                  <span className="mds-page-search-name-quiet">{title}</span>
+                </span>
+              </div>
+              <input
+                ref={inputRef}
+                className="mds-page-search-input"
+                type="search"
+                enterKeyHint="search"
+                autoComplete="off"
+                aria-label={inputLabel}
+                aria-hidden={!open}
+                tabIndex={open ? 0 : -1}
+                value={value}
+                onChange={(event) => onValueChange(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.nativeEvent.isComposing) return;
+                  if (event.key === 'Enter' && value.trim()) onSubmit(value.trim());
+                  if (event.key === 'Escape') {
+                    event.preventDefault();
+                    setCalm(false);
+                    onCancel();
+                  }
+                }}
+              />
+            </div>
+          </div>
+          <button
+            type="button"
+            className="mds-page-search-clear"
+            aria-label={clearLabel}
+            tabIndex={open && value ? 0 : -1}
+            aria-hidden={!open || !value}
+            onClick={() => {
+              onValueChange('');
+              inputRef.current?.focus({ preventScroll: true });
+            }}
+          >
+            <ClearGlyph />
+          </button>
+          <button
+            type="button"
+            className="mds-page-search-cancel"
+            tabIndex={open ? 0 : -1}
+            aria-hidden={!open}
+            onClick={(event) => {
+              setCalm(event.detail > 0);
+              onCancel();
+            }}
+          >
+            {cancelText}
+          </button>
+        </div>
+        <h1 className="mds-page-search-heading">
+          <button
+            ref={openerRef}
+            type="button"
+            className={`mds-page-search-opener${calm ? ' mds-page-search-opener--calm' : ''}`}
+            aria-label={openLabel}
+            aria-expanded={open}
+            tabIndex={open ? -1 : 0}
+            onClick={press}
+            onBlur={() => setCalm(false)}
+          />
+        </h1>
+      </header>
+      <main ref={scrollRef} className="mds-page-search-page" inert={open}>
+        {children}
+      </main>
+      {navigation ? (
+        <div className="mds-page-search-navigation" inert={open}>
+          {navigation}
+        </div>
+      ) : null}
+      <section className="mds-page-search-results" aria-live="polite" aria-label={inputLabel} inert={!open}>
+        {results}
+      </section>
+    </div>
+  );
+}

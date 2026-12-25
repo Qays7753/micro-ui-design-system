@@ -296,6 +296,14 @@ Button ‏loading + SaveState)، `toastMotion.ts` (خروج التوست فوق 
    تحذف نسختها وتستورد من المكتبة (`MotionLab` عرض ح38 هو صفحة المختبر،
    و`useEdgeBack` و`sheetMotionBridge` يستوردان قاعدة الإفلات من المدخل
    العلني). الالتزام: الجزء 5ج من أمر الوكيل الأول.
+**نقلت نغمة الخطر للصف (ع5، COMPONENTS-AUDIT-20261225):** نغمة
+danger لـObjectRow في المكتبة (العنوان بلون status-problem-fg) حلّت
+محل قاعدتين جانبيتين حُذفتا: `.sim-pricing__danger-row
+.mds-object-row-title` (pricing.css — «احذف الحساب») و
+`.sim-account-signout .mds-object-row-title` (sim.css — «سجّل الخروج»)؛
+الاستعمالان صارا `danger` على ObjectRow مباشرة. قاعدة
+`.sim-pricing__danger` (تلوين أزرار نصية) باقية — تخص أزرارًا لا صفوفًا.
+
 2. **استبدالات صغيرة متبقية على أصحاب الملفات** (كلها موثقة في 1ج): زرا العدّاد في
    PricingSheets، Disclosure في Sheets، IconButton لمخرج G-01، AmountFields
    (Sheets/DriverApply)، أزرار التوست الثلاثة (Orders/decisionToast)، FilterChips

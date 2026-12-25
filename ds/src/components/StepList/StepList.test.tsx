@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { StepList } from './StepList';
@@ -9,6 +11,19 @@ const STEPS = [
 ];
 
 describe('StepList (micro-final/2-start §11.1)', () => {
+  it('ع8 (audit): item state classes match the CSS selectors — --now/--next/--done on both sides', () => {
+    const css = readFileSync(join(__dirname, 'StepList.css'), 'utf8');
+    for (const state of ['next', 'now', 'done'] as const) {
+      const { container } = render(
+        <StepList label="خطوات" items={[{ label: 'خطوة', state }]} />,
+      );
+      expect(container.querySelector(`.mds-step-list-item--${state}`)).toBeTruthy();
+    }
+    // القاعدتان المرئيتان (done يرسم كالأصل — لا قاعدة له)
+    expect(css).toContain('.mds-step-list-item--next');
+    expect(css).toContain('.mds-step-list-item--now');
+  });
+
   it('renders every step label exactly once', () => {
     render(<StepList label="خطوات إنشاء الحساب" items={STEPS} />);
     for (const s of STEPS) {

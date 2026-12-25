@@ -68,6 +68,7 @@ export function ObjectRow({
   highlight,
   trailing,
   selected = false,
+  danger = false,
   layout = 'wrap',
   onPress,
   landed = false,
@@ -118,6 +119,9 @@ export function ObjectRow({
     disabled ? 'mds-object-row--disabled' : '',
     interactive ? '' : 'mds-object-row--passive',
     layout === 'share' ? 'mds-object-row--share' : '',
+    /* ع5 (COMPONENTS-AUDIT-20261225): الصف التدميري — العنوان
+       بلون problem-fg (نُقل من قواعد المحاكاة الجانبية). */
+    danger ? 'mds-object-row--danger' : '',
     className,
   ]
     .filter(Boolean)
@@ -190,7 +194,11 @@ export function ObjectRow({
             .join(' ')}
         >
           {typeof value === 'string' ? (
-            <bdi dir="ltr">{value}</bdi>
+            /* ع4: أرقام القيمة وحدها في العزل المشترك (IsolatedText) والحرف
+                ص/م أو الكلمة العربية خارجه — عزل السطر كله بـbdi ltr كان
+                يقلب «11:00 ص» إلى «ص 11:00» ويعكس ترتيب أي قيمة تحمل
+                كلمة عربية. */
+            IsolatedText({ text: value })
           ) : (
             /* A Money node renders itself (its own LTR isolation, sign,
                unit and hidden-amounts behaviour) — never re-wrapped. */
@@ -234,7 +242,12 @@ export function ObjectRow({
   const area = hasInteractiveTrailing && interactive ? (
     <button
       type="button"
-      className="mds-object-row-area"
+      className={
+        /* 204: منطقة الصف تحمل شكل ضغطها الخاص — صنف الضغط على الزر
+            نفسه فيرى الفاحص تغير أسلوبه المحسوب (خلفية surface-pressed
+            فوق رسم الجذر نفسه فلا يتغير الشكل المرئي). */
+        'mds-object-row-area' + (isPressed ? ' mds-object-row-area--pressed' : '')
+      }
       disabled={disabled}
       {...pressProps}
     >

@@ -62,17 +62,44 @@
   padding: var(--mds-space-16);
 }
 
-.mds-start-card-art-choice {
+.mds-start-card-art {
+  /* ع7 تابع: الصندوق نافذة الرسم — أي رسم خارج مقاسه يُقص
+     ولا يخطف لمس ما يجاور البطاقة. */
+  overflow: hidden;
+}
+
+.mds-start-card-art--choice {
   flex-shrink: 0;
   inline-size: var(--mds-size-start-card-art);
   block-size: var(--mds-size-start-card-art);
 }
 
-.mds-start-card-art-choice svg,
-.mds-start-card-art-choice img {
+.mds-start-card-art svg,
+.mds-start-card-art img {
+  /* ع7 تابع: كل رسم داخل البطاقة مقيد بصندوقه — الملفات
+     الخام ترسم خارج viewBox (overflow visible) فتتسرب فوق ما
+     يجاورها وتخطف الضغط؛ الصندوق نافذة القص. */
+  overflow: hidden;
+  display: block;
+}
+
+.mds-start-card-art--choice svg,
+.mds-start-card-art--choice img {
   inline-size: 100%;
   block-size: 100%;
-  display: block;
+}
+
+/* ع7: رسم البلاطة كالنموذج — صندوق 60×60 والرسم يملؤه عبر
+   viewBox (meet يصغّره كاملًا بالنسبة)، فلا فيض فوق الجيران
+   مهما كان حجم ملفه الخام. */
+.mds-start-card-art--tile {
+  inline-size: var(--mds-size-start-card-art);
+}
+
+.mds-start-card-art--tile svg,
+.mds-start-card-art--tile img {
+  inline-size: 100%;
+  block-size: 100%;
 }
 
 .mds-start-card-text {
@@ -133,14 +160,20 @@
 .mds-start-card--tile {
   flex-direction: column;
   align-items: flex-start;
+  /* ع7 (COMPONENTS-AUDIT-20261225) — كما في نموذج J07:
+     الرسم أعلى والنص أسفل، والبين مسافة space-between. */
+  justify-content: space-between;
   gap: var(--mds-space-12);
   min-height: var(--mds-size-start-tile-min-h);
   padding: var(--mds-space-16);
 }
 
-.mds-start-card-art-tile {
-  align-self: stretch;
-  aspect-ratio: 16 / 9;
+/* ع7: رسم البلاطة كالنموذج — صندوق ارتفاعه 60 والرسم داخله
+   بحجمه الطبيعي (48×52 في نموذج J07)، لا تمديد 16:9. */
+.mds-start-card-art--tile {
+  block-size: var(--mds-size-start-card-art);
+  display: flex;
+  align-items: center;
 }
 
 /* رسم البلاطة يركب التشريك mds-art-fill (base.css — البند 205). */

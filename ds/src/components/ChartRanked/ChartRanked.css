@@ -80,6 +80,19 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* 204 (23.2): الضغط والتعطيل يغيّران الأسلوب المحسوب للزر نفسه —
+   لون brand-anchor-pressed عند الضغط (نمط «اجعل الكل مقروءاً» نفسه)،
+   ولون disabled-fg عند التعطيل. لا زر تفاعلي صامت اللمس. */
+.mds-chart-ranked-all:active,
+.mds-chart-ranked-all[data-pressed] {
+  color: var(--mds-color-brand-anchor-pressed);
+}
+
+.mds-chart-ranked-all:disabled {
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mds-chart-ranked-bar {
     animation: none;

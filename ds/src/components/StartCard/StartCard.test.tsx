@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { StartCard } from './StartCard';
@@ -47,6 +49,25 @@ describe('StartCard (micro-final/2-start §11.1)', () => {
     const root = container.querySelector('.mds-start-card');
     expect(root?.className).toContain('mds-start-card--tile');
     expect(root?.getAttribute('aria-pressed')).toBeNull();
+  });
+
+  it('ع7 (audit): the art element class matches the CSS selectors — --choice/--tile on both sides', () => {
+    const css = readFileSync(join(__dirname, 'StartCard.css'), 'utf8');
+    for (const variant of ['choice', 'tile'] as const) {
+      const { container } = render(
+        <StartCard variant={variant} label="خيار" line="سطر" art={<span />} />,
+      );
+      const art = container.querySelector(`.mds-start-card-art--${variant}`);
+      expect(art).toBeTruthy();
+      expect(css).toContain(`.mds-start-card-art--${variant}`);
+    }
+  });
+
+  it('ع7: tile rides the model J07 — space-between, art 60 box, min 172', () => {
+    const css = readFileSync(join(__dirname, 'StartCard.css'), 'utf8');
+    expect(css).toMatch(/\.mds-start-card--tile \{[\s\S]*?justify-content: space-between/);
+    expect(css).toMatch(/\.mds-start-card-art--tile \{[\s\S]*?block-size: var\(--mds-size-start-card-art\)/);
+    expect(css).not.toContain('aspect-ratio: 16 / 9');
   });
 
   it('forwards press through the art area too (the card is one button)', () => {

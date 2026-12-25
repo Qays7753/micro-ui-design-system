@@ -70,11 +70,11 @@
 /* الحالات (§11.1 «بحالات»): now بحلقة brand-text (الحد 2
    من تشريح StartCard المختار نفس عائلة الحد)، next هادئة،
    done كالأصل بعد الاجتياز. */
-.mds-step-list-item-next .mds-step-list-label {
+.mds-step-list-item--next .mds-step-list-label {
   color: var(--mds-color-text-secondary);
 }
 
-.mds-step-list-item-now .mds-step-list-circle {
+.mds-step-list-item--now .mds-step-list-circle {
   outline: var(--mds-border-field-focus) solid var(--mds-color-brand-text);
   outline-offset: var(--mds-space-2);
 }

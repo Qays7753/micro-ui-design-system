@@ -26,6 +26,11 @@ export interface ObjectRowProps extends RowMotionProps {
     leading?: ReactNode | false;
     /** The mark's verification tone when it carries one (23.24(4)). */
     tone?: 'done' | 'waiting';
+    /** ع5 (COMPONENTS-AUDIT-20261225): صف تدميري («سجّل الخروج»،
+     * «احذف الحساب») — العنوان بلون status-problem-fg، كما كان
+     * يرسم في المحاكاة عبر قواعد جانبية (نُقلت إلى المكتبة).
+     * الشكل وحده؛ السلوك يبقى للعينة/التطبيق. */
+    danger?: boolean;
     /** The title: body-strong 16/24 text-primary, one line, ellipsized. A
      *  plain string always; a ReactNode rides it only for a line whose
      *  AMOUNTS hide with the page (batch-2 §1.23: the notification line —
