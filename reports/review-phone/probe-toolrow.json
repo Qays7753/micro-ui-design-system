@@ -1,0 +1,661 @@
+{
+  "results": {
+    "chromium-320-f100": {
+      "orders": {
+        "rows": [
+          {
+            "height": 108,
+            "scrollW": 254,
+            "clientW": 254,
+            "overflowX": false,
+            "tools": [
+              {
+                "label": "الشهر السابق",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "الشهر التالي",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "أضف طلباً",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "المنتجات",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "اعرض كقائمة",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              }
+            ],
+            "endGroupGapFromStageEdge": 17
+          }
+        ]
+      },
+      "market": {
+        "rows": [
+          {
+            "height": 108,
+            "scrollW": 254,
+            "clientW": 254,
+            "overflowX": false,
+            "tools": [
+              {
+                "label": "كل الأردن",
+                "h": 48,
+                "w": 114,
+                "touch48": true
+              },
+              {
+                "label": "المحفوظة",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "إعلاناتي",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "أضف طلباً",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              }
+            ],
+            "endGroupGapFromStageEdge": 17
+          }
+        ]
+      }
+    },
+    "chromium-320-f200": {
+      "orders": {
+        "rows": [
+          {
+            "height": 108,
+            "scrollW": 254,
+            "clientW": 254,
+            "overflowX": false,
+            "tools": [
+              {
+                "label": "الشهر السابق",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "الشهر التالي",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "أضف طلباً",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "المنتجات",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "اعرض كقائمة",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              }
+            ],
+            "endGroupGapFromStageEdge": 17
+          }
+        ]
+      },
+      "market": {
+        "rows": [
+          {
+            "height": 108,
+            "scrollW": 254,
+            "clientW": 254,
+            "overflowX": false,
+            "tools": [
+              {
+                "label": "كل الأردن",
+                "h": 48,
+                "w": 165,
+                "touch48": true
+              },
+              {
+                "label": "المحفوظة",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "إعلاناتي",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "أضف طلباً",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              }
+            ],
+            "endGroupGapFromStageEdge": 17
+          }
+        ]
+      }
+    },
+    "chromium-360-f100": {
+      "orders": {
+        "rows": [
+          {
+            "height": 108,
+            "scrollW": 294,
+            "clientW": 294,
+            "overflowX": false,
+            "tools": [
+              {
+                "label": "الشهر السابق",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "الشهر التالي",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "أضف طلباً",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "المنتجات",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "اعرض كقائمة",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              }
+            ],
+            "endGroupGapFromStageEdge": 17
+          }
+        ]
+      },
+      "market": {
+        "rows": [
+          {
+            "height": 56,
+            "scrollW": 294,
+            "clientW": 294,
+            "overflowX": false,
+            "tools": [
+              {
+                "label": "كل الأردن",
+                "h": 48,
+                "w": 114,
+                "touch48": true
+              },
+              {
+                "label": "المحفوظة",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "إعلاناتي",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "أضف طلباً",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              }
+            ],
+            "endGroupGapFromStageEdge": 17
+          }
+        ]
+      }
+    },
+    "chromium-360-f200": {
+      "orders": {
+        "rows": [
+          {
+            "height": 108,
+            "scrollW": 294,
+            "clientW": 294,
+            "overflowX": false,
+            "tools": [
+              {
+                "label": "الشهر السابق",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "الشهر التالي",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "أضف طلباً",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "المنتجات",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "اعرض كقائمة",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              }
+            ],
+            "endGroupGapFromStageEdge": 17
+          }
+        ]
+      },
+      "market": {
+        "rows": [
+          {
+            "height": 108,
+            "scrollW": 294,
+            "clientW": 294,
+            "overflowX": false,
+            "tools": [
+              {
+                "label": "كل الأردن",
+                "h": 48,
+                "w": 165,
+                "touch48": true
+              },
+              {
+                "label": "المحفوظة",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "إعلاناتي",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "أضف طلباً",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              }
+            ],
+            "endGroupGapFromStageEdge": 17
+          }
+        ]
+      }
+    },
+    "webkit-320-f100": {
+      "orders": {
+        "rows": [
+          {
+            "height": 108,
+            "scrollW": 254,
+            "clientW": 254,
+            "overflowX": false,
+            "tools": [
+              {
+                "label": "الشهر السابق",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "الشهر التالي",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "أضف طلباً",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "المنتجات",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "اعرض كقائمة",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              }
+            ],
+            "endGroupGapFromStageEdge": 17
+          }
+        ]
+      },
+      "market": {
+        "rows": [
+          {
+            "height": 108,
+            "scrollW": 254,
+            "clientW": 254,
+            "overflowX": false,
+            "tools": [
+              {
+                "label": "كل الأردن",
+                "h": 48,
+                "w": 115,
+                "touch48": true
+              },
+              {
+                "label": "المحفوظة",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "إعلاناتي",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "أضف طلباً",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              }
+            ],
+            "endGroupGapFromStageEdge": 17
+          }
+        ]
+      }
+    },
+    "webkit-320-f200": {
+      "orders": {
+        "rows": [
+          {
+            "height": 108,
+            "scrollW": 254,
+            "clientW": 254,
+            "overflowX": false,
+            "tools": [
+              {
+                "label": "الشهر السابق",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "الشهر التالي",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "أضف طلباً",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "المنتجات",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "اعرض كقائمة",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              }
+            ],
+            "endGroupGapFromStageEdge": 17
+          }
+        ]
+      },
+      "market": {
+        "rows": [
+          {
+            "height": 108,
+            "scrollW": 254,
+            "clientW": 254,
+            "overflowX": false,
+            "tools": [
+              {
+                "label": "كل الأردن",
+                "h": 48,
+                "w": 164,
+                "touch48": true
+              },
+              {
+                "label": "المحفوظة",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "إعلاناتي",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "أضف طلباً",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              }
+            ],
+            "endGroupGapFromStageEdge": 17
+          }
+        ]
+      }
+    },
+    "webkit-360-f100": {
+      "orders": {
+        "rows": [
+          {
+            "height": 108,
+            "scrollW": 294,
+            "clientW": 294,
+            "overflowX": false,
+            "tools": [
+              {
+                "label": "الشهر السابق",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "الشهر التالي",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "أضف طلباً",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "المنتجات",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "اعرض كقائمة",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              }
+            ],
+            "endGroupGapFromStageEdge": 17
+          }
+        ]
+      },
+      "market": {
+        "rows": [
+          {
+            "height": 56,
+            "scrollW": 294,
+            "clientW": 294,
+            "overflowX": false,
+            "tools": [
+              {
+                "label": "كل الأردن",
+                "h": 48,
+                "w": 115,
+                "touch48": true
+              },
+              {
+                "label": "المحفوظة",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "إعلاناتي",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "أضف طلباً",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              }
+            ],
+            "endGroupGapFromStageEdge": 17
+          }
+        ]
+      }
+    },
+    "webkit-360-f200": {
+      "orders": {
+        "rows": [
+          {
+            "height": 108,
+            "scrollW": 294,
+            "clientW": 294,
+            "overflowX": false,
+            "tools": [
+              {
+                "label": "الشهر السابق",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "الشهر التالي",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "أضف طلباً",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "المنتجات",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "اعرض كقائمة",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              }
+            ],
+            "endGroupGapFromStageEdge": 17
+          }
+        ]
+      },
+      "market": {
+        "rows": [
+          {
+            "height": 108,
+            "scrollW": 294,
+            "clientW": 294,
+            "overflowX": false,
+            "tools": [
+              {
+                "label": "كل الأردن",
+                "h": 48,
+                "w": 164,
+                "touch48": true
+              },
+              {
+                "label": "المحفوظة",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "إعلاناتي",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              },
+              {
+                "label": "أضف طلباً",
+                "h": 48,
+                "w": 48,
+                "touch48": true
+              }
+            ],
+            "endGroupGapFromStageEdge": 17
+          }
+        ]
+      }
+    }
+  },
+  "problems": []
+}

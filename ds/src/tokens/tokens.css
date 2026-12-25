@@ -230,6 +230,26 @@
   --mds-type-welcome-title-size: 2rem;
   --mds-type-welcome-title-line: 2.625rem;
   --mds-type-welcome-title-weight: 600;
+  --mds-type-notification-line-font: var(--mds-font-text);
+  --mds-type-notification-line-size: 0.9375rem;
+  --mds-type-notification-line-line: 1.5rem;
+  --mds-type-notification-line-weight: 400;
+  --mds-type-notification-line-strong-font: var(--mds-font-text);
+  --mds-type-notification-line-strong-size: 0.9375rem;
+  --mds-type-notification-line-strong-line: 1.5rem;
+  --mds-type-notification-line-strong-weight: 500;
+  --mds-type-notification-name-font: var(--mds-font-text);
+  --mds-type-notification-name-size: 0.9375rem;
+  --mds-type-notification-name-line: 1.5rem;
+  --mds-type-notification-name-weight: 700;
+  --mds-type-notification-name-read-font: var(--mds-font-text);
+  --mds-type-notification-name-read-size: 0.9375rem;
+  --mds-type-notification-name-read-line: 1.5rem;
+  --mds-type-notification-name-read-weight: 600;
+  --mds-type-notification-time-font: var(--mds-font-text);
+  --mds-type-notification-time-size: 0.75rem;
+  --mds-type-notification-time-line: 1rem;
+  --mds-type-notification-time-weight: 400;
 
   /* Spacing scale (BRIEF 7) — the only allowed spacing values. */
   --mds-space-2: 2px;
@@ -324,6 +344,7 @@
   --mds-radius-entity-64: 14px;
   --mds-radius-nested-min: 4px;
   --mds-radius-money-tile: 20px;
+  --mds-radius-photo-crop-square: 22%;
 
   /* Border widths (BRIEF 23.19 — every border is 1px except focus states). */
   --mds-border-hairline: 1px;
@@ -512,6 +533,16 @@
   --mds-size-start-choice-short-h: 76px;
   --mds-size-start-short-viewport: 700px;
   --mds-size-start-short-viewport-floor: 600px;
+  --mds-size-menu-width: 216px;
+  --mds-size-menu-width-wide: 288px;
+  --mds-size-notification-media: 44px;
+  --mds-size-notification-stamp: 22px;
+  --mds-size-notification-stamp-icon: 12px;
+  --mds-size-notification-count: 18px;
+  --mds-size-notification-dot: 10px;
+  --mds-size-photo-crop-frame: 296px;
+  --mds-size-photo-crop-frame-short: 48px;
+  --mds-size-photo-crop-move: 8px;
 
   /* Motion durations and parameters (BRIEF 7 / 23.14). */
   --mds-motion-duration-press: 80ms;
@@ -662,6 +693,9 @@
   --mds-motion-hold-confirm-ms: 600ms;
   --mds-motion-drag-lift-scale: 1.04;
   --mds-motion-drag-lift-elevation: float;
+  --mds-motion-bell-swing-ms: 480ms;
+  --mds-motion-bell-swing-from-deg: 14;
+  --mds-motion-start-art-welcome-cycle: 10000ms;
 
   /* Breakpoints (BRIEF 7) — unitless px values, used from tokens.ts. */
   --mds-breakpoint-phone-min: 360;

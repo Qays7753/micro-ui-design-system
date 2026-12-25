@@ -269,6 +269,42 @@ export declare const tokens: {
         readonly "money-fils-small-size": "68%";
         readonly "money-fils-small-weight": "500";
         readonly "money-fils-small-opacity": "0.9";
+        readonly "welcome-title": {
+            readonly font: "display";
+            readonly size: 32;
+            readonly line: 42;
+            readonly weight: 600;
+        };
+        readonly "notification-line": {
+            readonly font: "text";
+            readonly size: 15;
+            readonly line: 24;
+            readonly weight: 400;
+        };
+        readonly "notification-line-strong": {
+            readonly font: "text";
+            readonly size: 15;
+            readonly line: 24;
+            readonly weight: 500;
+        };
+        readonly "notification-name": {
+            readonly font: "text";
+            readonly size: 15;
+            readonly line: 24;
+            readonly weight: 700;
+        };
+        readonly "notification-name-read": {
+            readonly font: "text";
+            readonly size: 15;
+            readonly line: 24;
+            readonly weight: 600;
+        };
+        readonly "notification-time": {
+            readonly font: "text";
+            readonly size: 12;
+            readonly line: 16;
+            readonly weight: 400;
+        };
     };
     readonly space: readonly [2, 4, 8, 12, 16, 20, 24, 32, 40, 56];
     readonly layout: {
@@ -350,6 +386,7 @@ export declare const tokens: {
         readonly "entity-64": 14;
         readonly "nested-min": 4;
         readonly "money-tile": 20;
+        readonly "photo-crop-square": "22%";
     };
     readonly border: {
         readonly hairline: 1;
@@ -514,6 +551,31 @@ export declare const tokens: {
         };
         readonly "hero-headline-min-height": 192;
         readonly "ask-landing-symbol": 64;
+        readonly "circle-step": 32;
+        readonly "step-state-circle": 28;
+        readonly "start-choice-min-h": 104;
+        readonly "start-tile-min-h": 172;
+        readonly "start-card-art": 60;
+        readonly "start-art-welcome-h": 500;
+        readonly "start-art-h": 236;
+        readonly "start-art-welcome-short-h": 316;
+        readonly "start-art-welcome-banner-short-h": 304;
+        readonly "start-art-short-h": 160;
+        readonly "start-art-keyboard-short-h": 148;
+        readonly "start-art-three-cards-short-h": 116;
+        readonly "start-choice-short-h": 76;
+        readonly "start-short-viewport": 700;
+        readonly "start-short-viewport-floor": 600;
+        readonly "menu-width": 216;
+        readonly "menu-width-wide": 288;
+        readonly "notification-media": 44;
+        readonly "notification-stamp": 22;
+        readonly "notification-stamp-icon": 12;
+        readonly "notification-count": 18;
+        readonly "notification-dot": 10;
+        readonly "photo-crop-frame": 296;
+        readonly "photo-crop-frame-short": 48;
+        readonly "photo-crop-move": 8;
     };
     readonly motion: {
         readonly duration: {
@@ -736,6 +798,11 @@ export declare const tokens: {
             readonly scale: 1.04;
             readonly elevation: "float";
         };
+        readonly "bell-swing": {
+            readonly ms: 480;
+            readonly "from-deg": 14;
+        };
+        readonly "start-art-welcome-cycle": 10000;
     };
     readonly breakpoint: {
         readonly "phone-min": 360;

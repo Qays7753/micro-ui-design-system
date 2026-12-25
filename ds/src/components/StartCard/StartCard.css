@@ -25,8 +25,33 @@
   transition: background var(--mds-motion-duration-press) ease, border-color var(--mds-motion-duration-press) ease;
 }
 
-.mds-start-card:active {
+.mds-start-card:active,
+.mds-start-card--pressed {
   background: var(--mds-color-surface-pressed);
+  transform: scale(var(--mds-motion-press-scale-surface));
+}
+
+.mds-start-card:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+/* Disabled (23.24(15)): يخفت ولا حركة ضغط — كالبلاطة. */
+.mds-start-card:disabled {
+  cursor: default;
+  background: var(--mds-color-disabled-bg);
+  border-color: var(--mds-color-disabled-fg);
+}
+
+.mds-start-card:disabled .mds-start-card__label,
+.mds-start-card:disabled .mds-start-card__line {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-start-card:disabled:active,
+.mds-start-card:disabled.mds-start-card--pressed {
+  transform: none;
+  background: var(--mds-color-disabled-bg);
 }
 
 /* ── choice (J05) ─────────────────────────────── */
@@ -134,7 +159,7 @@
 /* ── الشاشات الأقصر من 700 (r3-2/7 يحل محل 11.2):
      choice يهبط إلى 76 والرسم باقٍ 60؛ المحتوى يُتمرر
      والزر ثابت — البطاقة نفسها تتمرر مع الصفحة. ── */
-@media (max-height: calc(var(--mds-size-start-short-viewport) - 1px)) {
+@media (max-height: 699px) { /* size.start-short-viewport = 700 — القيمة المجردة إلزام في media */
   .mds-start-card--choice {
     min-height: var(--mds-size-start-choice-short-h);
   }
