@@ -417,7 +417,8 @@ export const tokens = {
     "entity-44": 10,
     "entity-64": 14,
     "nested-min": 4,
-    "money-tile": 20
+    "money-tile": 20,
+    "photo-crop-square": "22%"
   },
   "border": {
     "hairline": 1,
@@ -634,7 +635,10 @@ export const tokens = {
     "notification-stamp": 22,
     "notification-stamp-icon": 12,
     "notification-count": 18,
-    "notification-dot": 10
+    "notification-dot": 10,
+    "photo-crop-frame": 296,
+    "photo-crop-frame-short": 48,
+    "photo-crop-move": 8
   },
   "motion": {
     "duration": {
@@ -860,7 +864,8 @@ export const tokens = {
     "bell-swing": {
       "ms": 480,
       "from-deg": 14
-    }
+    },
+    "start-art-welcome-cycle": 10000
   },
   "breakpoint": {
     "phone-min": 360,

@@ -344,6 +344,7 @@
   --mds-radius-entity-64: 14px;
   --mds-radius-nested-min: 4px;
   --mds-radius-money-tile: 20px;
+  --mds-radius-photo-crop-square: 22%;
 
   /* Border widths (BRIEF 23.19 — every border is 1px except focus states). */
   --mds-border-hairline: 1px;
@@ -539,6 +540,9 @@
   --mds-size-notification-stamp-icon: 12px;
   --mds-size-notification-count: 18px;
   --mds-size-notification-dot: 10px;
+  --mds-size-photo-crop-frame: 296px;
+  --mds-size-photo-crop-frame-short: 48px;
+  --mds-size-photo-crop-move: 8px;
 
   /* Motion durations and parameters (BRIEF 7 / 23.14). */
   --mds-motion-duration-press: 80ms;
@@ -691,6 +695,7 @@
   --mds-motion-drag-lift-elevation: float;
   --mds-motion-bell-swing-ms: 480ms;
   --mds-motion-bell-swing-from-deg: 14;
+  --mds-motion-start-art-welcome-cycle: 10000ms;
 
   /* Breakpoints (BRIEF 7) — unitless px values, used from tokens.ts. */
   --mds-breakpoint-phone-min: 360;

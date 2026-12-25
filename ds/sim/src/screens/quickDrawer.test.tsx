@@ -91,14 +91,19 @@ function sheetTitle(): string | null {
   );
 }
 
-/** الإجمالي المعروض: «في الصناديق» في مشروعي الآن، وبطل «رصيدك» في
- *  المالية — والبطل يرسم ذراع التبديل القديمة والجديدة معاً أثناء
- *  الحركة فتُقرأ الجديدة وحدها (.mds-value-swap-new). */
+/** الإجمالي المعروض: بطاقة «معك الآن» في «رصيدك» بمشروعي الآن (القرار 88
+ *  §3/M02: البطاقتان اللتان حلّتا محل خلية «في الصناديق»)، وبطل «رصيدك»
+ *  في المالية. كلاهما يرسم ذراع التبديل القديمة والجديدة معاً أثناء
+ *  الحركة فتُقرأ الجديدة وحدها (.mds-value-swap-new)؛ في البطاقة
+ *  المبلغ عقدة Money داخل .mds-tile-value فأرقامها في .mds-money-value
+ *  (الوحدة خارجها فلا تدخل القراءة). */
 function totalText(): string {
-  const cell = [...document.querySelectorAll('[data-ds-check="metric-small"]')].find((m) =>
-    m.textContent?.includes('في الصناديق'),
+  const tile = [...document.querySelectorAll('.mds-tile-grid [data-ds-check="tile"]')].find((m) =>
+    m.textContent?.includes('معك الآن'),
   );
-  if (cell) return cell.querySelector('.mds-value-swap-new')?.textContent ?? '';
+  if (tile) {
+    return tile.querySelector('.mds-tile-value .mds-value-swap-new .mds-money-value')?.textContent ?? '';
+  }
   const heroNew = document.querySelector('.mds-hero-visual .mds-value-swap-new');
   return heroNew?.textContent ?? '';
 }
