@@ -5,7 +5,7 @@
  * هنا (تُبنى في المحاكاة بعد نشر 0.20.0 بأمر الجزء 3).
  */
 import { useState } from 'react';
-import { StepList, StartCard, StartArt, Surface } from '@micro/ds';
+import { StepList, StartCard, StartArt, PhotoCrop, Surface, Button } from '@micro/ds';
 import type { DomainSection } from './index';
 /* الرسومات من art/ كما هي بلا تعديل (§11.1 «تُستعمل كما هي») —
    تُستورد نصًا وتُحقن داخل عنصر الرسم. */
@@ -31,18 +31,18 @@ function StepListGarden() {
   return (
     <div>
       <div className="lab-row">
-        <button className="lab-chip" data-active={stepState === 'early'} onClick={() => setStepState('early')}>
+        <Button variant="text" size="sm" aria-pressed={stepState === 'early'} onPress={() => setStepState('early')}>
           مبكرة
-        </button>
-        <button className="lab-chip" data-active={stepState === 'mid'} onClick={() => setStepState('mid')}>
+        </Button>
+        <Button variant="text" size="sm" aria-pressed={stepState === 'mid'} onPress={() => setStepState('mid')}>
           وسط
-        </button>
-        <button className="lab-chip" data-active={stepState === 'last'} onClick={() => setStepState('last')}>
+        </Button>
+        <Button variant="text" size="sm" aria-pressed={stepState === 'last'} onPress={() => setStepState('last')}>
           نهاية
-        </button>
-        <button className="lab-chip" data-active={stepState === 'single'} onClick={() => setStepState('single')}>
+        </Button>
+        <Button variant="text" size="sm" aria-pressed={stepState === 'single'} onPress={() => setStepState('single')}>
           واحدة
-        </button>
+        </Button>
       </div>
       <div className="lab-row lab-row--full">
         <span className="lab-label">{STEP_LABELS[stepState]}</span>
@@ -88,9 +88,9 @@ function StartArtGarden() {
   return (
     <div>
       <div className="lab-row">
-        <button className="lab-chip" data-active={paused} onClick={() => setPaused((p) => !p)}>
+        <Button variant="text" size="sm" aria-pressed={paused} onPress={() => setPaused((p) => !p)}>
           {paused ? 'استئناف الحركة' : 'أوقف الحركة (paused)'}
-        </button>
+        </Button>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">welcome (J01) — 500</span>
         <StartArt kind="welcome" art={<ArtOf raw={welcomeBox} />} label="لوحة الترحيب" paused={paused} />
@@ -105,8 +105,43 @@ function StartArtGarden() {
   );
 }
 
+
+const CROP_SRC = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 120 90%27%3E%3Crect width=%27120%27 height=%2790%27 fill=%27%23E38C6E%27/%3E%3Ccircle cx=%2730%27 cy=%2730%27 r=%2718%27 fill=%27%23F2B49B%27/%3E%3Crect x=%2770%27 y=%2740%27 width=%2736%27 height=%2736%27 rx=%278%27 fill=%27%230E3E46%27/%3E%3C/svg%3E';
+
+function PhotoCropGarden() {
+  const [shape, setShape] = useState<'square' | 'circle'>('square');
+  const [log, setLog] = useState('{x:0, y:0, scale:1}');
+  return (
+    <div>
+      <div className="lab-row">
+        <Button variant="text" size="sm" aria-pressed={shape === 'square'} onPress={() => setShape('square')}>
+          صورة المشروع (مربع)
+        </Button>
+        <Button variant="text" size="sm" aria-pressed={shape === 'circle'} onPress={() => setShape('circle')}>
+          صورتك (دائرة)
+        </Button>
+      </div>
+      <div className="lab-row lab-row--full">
+        <div style={{ maxWidth: 'var(--mds-size-photo-crop-frame)' }}>
+          <PhotoCrop
+            shape={shape}
+            label="قص صورة المشروع"
+            src={CROP_SRC}
+            alt="عينة غلاف"
+            onChange={(v) => setLog(`{x:${v.x.toFixed(2)}, y:${v.y.toFixed(2)}, scale:${v.scale.toFixed(2)}}`)}
+          />
+        </div>
+      </div>
+      <div className="lab-row lab-row--full">
+        <span className="lab-label">موضع القص المعطى للتطبيق: {log}</span>
+      </div>
+    </div>
+  );
+}
+
 export const startSections: DomainSection[] = [
   { id: 'step-list', name: 'StepList — الخطوات المرقّمة', content: <StepListGarden /> },
   { id: 'start-card', name: 'StartCard — بطاقتا البداية', content: <StartCardGarden /> },
   { id: 'start-art', name: 'StartArt — لوحة الرسم', content: <StartArtGarden /> },
+  { id: 'photo-crop', name: 'PhotoCrop — قص الصورة', content: <PhotoCropGarden /> },
 ];

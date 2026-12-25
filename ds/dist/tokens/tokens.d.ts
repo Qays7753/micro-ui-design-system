@@ -275,6 +275,36 @@ export declare const tokens: {
             readonly line: 42;
             readonly weight: 600;
         };
+        readonly "notification-line": {
+            readonly font: "text";
+            readonly size: 15;
+            readonly line: 24;
+            readonly weight: 400;
+        };
+        readonly "notification-line-strong": {
+            readonly font: "text";
+            readonly size: 15;
+            readonly line: 24;
+            readonly weight: 500;
+        };
+        readonly "notification-name": {
+            readonly font: "text";
+            readonly size: 15;
+            readonly line: 24;
+            readonly weight: 700;
+        };
+        readonly "notification-name-read": {
+            readonly font: "text";
+            readonly size: 15;
+            readonly line: 24;
+            readonly weight: 600;
+        };
+        readonly "notification-time": {
+            readonly font: "text";
+            readonly size: 12;
+            readonly line: 16;
+            readonly weight: 400;
+        };
     };
     readonly space: readonly [2, 4, 8, 12, 16, 20, 24, 32, 40, 56];
     readonly layout: {
@@ -356,6 +386,7 @@ export declare const tokens: {
         readonly "entity-64": 14;
         readonly "nested-min": 4;
         readonly "money-tile": 20;
+        readonly "photo-crop-square": "22%";
     };
     readonly border: {
         readonly hairline: 1;
@@ -535,6 +566,16 @@ export declare const tokens: {
         readonly "start-choice-short-h": 76;
         readonly "start-short-viewport": 700;
         readonly "start-short-viewport-floor": 600;
+        readonly "menu-width": 216;
+        readonly "menu-width-wide": 288;
+        readonly "notification-media": 44;
+        readonly "notification-stamp": 22;
+        readonly "notification-stamp-icon": 12;
+        readonly "notification-count": 18;
+        readonly "notification-dot": 10;
+        readonly "photo-crop-frame": 296;
+        readonly "photo-crop-frame-short": 48;
+        readonly "photo-crop-move": 8;
     };
     readonly motion: {
         readonly duration: {
@@ -757,6 +798,11 @@ export declare const tokens: {
             readonly scale: 1.04;
             readonly elevation: "float";
         };
+        readonly "bell-swing": {
+            readonly ms: 480;
+            readonly "from-deg": 14;
+        };
+        readonly "start-art-welcome-cycle": 10000;
     };
     readonly breakpoint: {
         readonly "phone-min": 360;

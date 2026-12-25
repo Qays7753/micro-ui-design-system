@@ -1,0 +1,57 @@
+/*
+ * ToolRow.css — MICRO-ORDERS-TOOLS-1.0 §1 + MICRO-MARKET-2.0 §1.3.
+ * Every value is a token reference; no raw hex/px/ms in this file
+ * (ds-raw-values).
+ */
+
+/* The row: one line (56 = the 48 touch floor + 4 above and below — the
+   base spec's own arithmetic), no scroll EVER. The tools' press targets
+   (IconButton: the 48-touch box with the 40 tile) set the line; the row
+   aligns them center. The screen makes the row sticky under its bar —
+   the component owns the row's own layout alone. */
+.mds-tool-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mds-space-4);
+  min-height: var(--mds-size-touch-min);
+  padding-block: var(--mds-space-4);
+}
+
+/* A group of tools rides as ONE flex item — the whole group wraps to the
+   second line together, never a lone button («الأزرار تنزل إلى سطر
+   ثانٍ»), and the group's own inner rhythm is the row's. The slot keeps
+   each tool its own flex item so the press targets never squeeze each
+   other (IconButton's own box is the touch ground). */
+.mds-tool-row-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mds-space-4);
+}
+
+.mds-tool-row-slot {
+  display: flex;
+  flex: 0 0 auto;
+}
+
+/* The END group (inline-end — the left side in RTL) hugs the row's end
+   edge: «التبديل، آخر اليسار» (orders) and السوق's cluster. It also
+   carries the wrap: margin-inline-start auto keeps it at the end while
+   the line holds, and the wrap rule above moves the WHOLE group down
+   when it cannot. */
+.mds-tool-row-group--end {
+  margin-inline-start: auto;
+}
+
+/* The START tool (the month switcher / the location button) rides its own
+   span: it can shrink to fit (min-width 0) so the row keeps ONE line where
+   it can — the month label inside ellipsizes like the live row's own
+   label, and the group only wraps when the row truly cannot hold it. */
+.mds-tool-row-start {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  flex: 0 1 auto;
+  min-width: 0;
+}

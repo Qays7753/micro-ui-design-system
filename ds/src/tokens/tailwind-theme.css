@@ -84,6 +84,7 @@
   --radius-entity-64: var(--mds-radius-entity-64);
   --radius-nested-min: var(--mds-radius-nested-min);
   --radius-money-tile: var(--mds-radius-money-tile);
+  --radius-photo-crop-square: var(--mds-radius-photo-crop-square);
 
   --font-display: var(--mds-font-display);
   --font-text: var(--mds-font-text);
@@ -170,4 +171,19 @@
   --text-welcome-title: var(--mds-type-welcome-title-size);
   --text-welcome-title--line-height: var(--mds-type-welcome-title-line);
   --text-welcome-title--font-weight: var(--mds-type-welcome-title-weight);
+  --text-notification-line: var(--mds-type-notification-line-size);
+  --text-notification-line--line-height: var(--mds-type-notification-line-line);
+  --text-notification-line--font-weight: var(--mds-type-notification-line-weight);
+  --text-notification-line-strong: var(--mds-type-notification-line-strong-size);
+  --text-notification-line-strong--line-height: var(--mds-type-notification-line-strong-line);
+  --text-notification-line-strong--font-weight: var(--mds-type-notification-line-strong-weight);
+  --text-notification-name: var(--mds-type-notification-name-size);
+  --text-notification-name--line-height: var(--mds-type-notification-name-line);
+  --text-notification-name--font-weight: var(--mds-type-notification-name-weight);
+  --text-notification-name-read: var(--mds-type-notification-name-read-size);
+  --text-notification-name-read--line-height: var(--mds-type-notification-name-read-line);
+  --text-notification-name-read--font-weight: var(--mds-type-notification-name-read-weight);
+  --text-notification-time: var(--mds-type-notification-time-size);
+  --text-notification-time--line-height: var(--mds-type-notification-time-line);
+  --text-notification-time--font-weight: var(--mds-type-notification-time-weight);
 }
