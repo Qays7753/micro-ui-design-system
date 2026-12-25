@@ -66,20 +66,78 @@
   min-inline-size: 0;
 }
 
+/* ج1-1 (فحص المنسق عند 65ca6d3ce): الصف ذو الزر الجانبي — العنوان
+   يُعرض كاملًا: يلتف على أسطر عند المسافات وحدها (لا قص بلا «…»
+   ولا كسر داخل الكلمات، فلا ينفصل «6.000» عن «د» — فاصلهما
+   مسافة U+0020 فحدها نقطة الالتفاف). صفر التقاطع (م26) يبقى
+   بالانكماش أعلاه، والزر ثابت في طرف الصف. */
+.mds-object-row-area .mds-object-row-title {
+  white-space: normal;
+  overflow-wrap: normal;
+  text-overflow: clip;
+  /* ج1-1 تابع (webkit): آخر سطر قد يضع «د» وحدها في سطر تالٍ
+     (widow word) فتنفصل الوحدة عن رقمها. أوامر الالتفاف تربط
+     آخر «رقم + مسافة + د» معًا — نقطة الالتفاف قبل الرقم لا
+     بعده (تُطبق من نهاية النص: أربع كلمات قبل «د» لا تُكسر). */
+  text-wrap: pretty;
+}
+
 /* ع6 (COMPONENTS-AUDIT-20261225): صف التنقل بسهم — النهاية أيقونة
    وحدها (لا قيمة) فتبقى في طرف الصف على السطر نفسه مهما طال
    العنوان: عمود النص ينكمش والعنوان يلتف أسطرًا بدل دفع السهم
    لسطر وحده («كل الأقسام»). :has مدعوم في Chrome 116+ وSafari
    16.4+ (حدود المنصة). صفوف القيمة (الأموال) خارج القاعدة —
    سلوك C2.2 (التفاف النهاية تحت النص) يبقى لها كما هو. */
+.mds-object-row:has(> .mds-object-row-end .mds-object-row-time > svg:only-child):not(:has(.mds-object-row-value)) {
+  /* ج1-4: max-content أساس النص مع flex-wrap: wrap على الجذر يجعل
+     الالتفاف يسبق الانكماش فينزل السهم سطرًا وحده («كل الأقسام»).
+     بلا التفاف هنا يبدأ الانكماش أولًا فتبقى النهاية في طرف الصف. */
+  flex-wrap: nowrap;
+}
+
 .mds-object-row:has(> .mds-object-row-end .mds-object-row-time > svg:only-child):not(:has(.mds-object-row-value)) > .mds-object-row-text {
   flex-shrink: 1;
+  flex-basis: 0;
   min-inline-size: 0;
 }
 
 .mds-object-row:has(> .mds-object-row-end .mds-object-row-time > svg:only-child):not(:has(.mds-object-row-value)) .mds-object-row-title {
   white-space: normal;
   overflow-wrap: anywhere;
+}
+
+/* ج1-3 (فحص المنسق): صف بعلامة نصية وصورة وشارة (بلا قيمة ولا
+   زر) — صف التقييم «قيّم التوصيل». الصورة بجانب النص دائمًا:
+   منع الالتفاف على الجذر فينكمش النص ويلتف العنوان أسطرًا
+   (فوق)، ولا تنزل الصورة سطرًا وحدها. الشارة (mds-object-row-end)
+   بلا أساس قيود — flex-shrink:0 لها مع nowrap يجعلها وحدها
+   تلتف تحت النص إذا ضاق الصف كلية، كما طلب المالك. */
+
+.mds-object-row:has(> .mds-object-row-icon > .mds-entity-mark):not(:has(.mds-object-row-value)):not(:has(.mds-object-row-end button, .mds-object-row-end .mds-button)) > .mds-object-row-text {
+  flex-shrink: 1;
+  /* الأرضية: تحت أرضية عمود النص المعروفة يلتف الجذر فتنزل
+     الشارة وحدها تحت النص بدل سحق النص في عمود خيطي. */
+  min-inline-size: var(--mds-size-row-text-min-width);
+}
+
+.mds-object-row:has(> .mds-object-row-icon > .mds-entity-mark):not(:has(.mds-object-row-value)):not(:has(.mds-object-row-end button, .mds-object-row-end .mds-button)) .mds-object-row-title {
+  white-space: normal;
+  overflow-wrap: normal;
+}
+
+/* ج1-3 تابع: حين تنزل الشارة وحدها تحت النص (الصف اشتد ضيقًا)
+   تبقى الصورة محاذاة لأول سطر النص لا متوسطة مع المجموع —
+   align-items: flex-start لهذه الحالة وحدها، فترى العين الصورة
+   بجانب الكلام دائمًا والشارة أسفل. */
+.mds-object-row:has(> .mds-object-row-icon > .mds-entity-mark):not(:has(.mds-object-row-value)):not(:has(.mds-object-row-end button, .mds-object-row-end .mds-button)) {
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+/* النص والصورة يتصدران السطر الأول: النص ينكمش ليترك للشارة
+   سطرها تحت. الأرضية صفر فيسع الشارة أولًا حين اتسع. */
+.mds-object-row:has(> .mds-object-row-icon > .mds-entity-mark):not(:has(.mds-object-row-value)):not(:has(.mds-object-row-end button, .mds-object-row-end .mds-button)) > .mds-object-row-text {
+  flex-basis: 0;
 }
 
 /* ع5 (COMPONENTS-AUDIT-20261225): الصف التدميري — العنوان

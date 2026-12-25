@@ -259,6 +259,13 @@
   color: var(--mds-color-text-secondary);
 }
 
+/* جولة 0.20.0 (الفراغ الضائع): صيغة center تجعل .mds-tile-line inline-flex —
+   النص كله في عنصر واحد داخلها (trailing قد يحمل رقماً وكلمة) حتى لا يُقصّ
+   فراغ ما بعد bdi. بلا شكل: دوره إعادة سياق inline وحده. */
+.mds-tile-line-text {
+  display: inline;
+}
+
 /* The sparkline: 24 high, above the number, one tile max (23.9). The line
    (23.25 «آخر قيمة», addendum 1.6 أ-ج): brand-data at weight 2 — the 2px
    stroke token (border.signal-line, the value the addendum quotes) — with

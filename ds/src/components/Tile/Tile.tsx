@@ -244,7 +244,10 @@ export function Tile({
             the `trailing` word («تحت الصفر» under the red number). */}
         {align === 'center' || trailing ? (
           <span className="mds-tile-line mds-type-caption">
-            {status ?? (trailing ? IsolatedText({ text: trailing }) : null)}
+            {/* جولة 0.20.0 (الفراغ الضائع): صيغة center تجعل السطر inline-flex
+                — النص كله في عنصر واحد داخله حتى لا يُقصّ فراغ ما بعد bdi
+                (نفس علة «9:00ص» في SlotPicker). */}
+            {status ?? (trailing ? <span className="mds-tile-line-text">{IsolatedText({ text: trailing })}</span> : null)}
           </span>
         ) : null}
       </span>

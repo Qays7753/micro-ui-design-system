@@ -39,7 +39,7 @@ import { useSim, useSimDispatch } from '../../../state/store';
 import { FUNDS, MOVEMENT_OP_WORDS, SIM_TODAY, fundBalance, orderPaid } from '../../../data';
 import { moneyText as fmt, moneyText } from '../../parts';
 import { dateDisplay } from '../../../format';
-import type { FundId, Order } from '../../../data/types';
+import type { FundId, Movement, Order } from '../../../data/types';
 
 /** كلمات الحالة ونبرتها لشارة StatusBadge (ن-خ23). */
 const STATUS_META: Record<string, { tone: 'neutral' | 'info' | 'done' | 'waiting' | 'problem'; word: string }> = {
@@ -68,7 +68,7 @@ type OrderAction =
 export function orderActions(
   order: Order,
   viewStatus: string,
-  movements: readonly import('../../../data/types').Movement[] = [],
+  movements: readonly Movement[] = [],
 ): { primary: OrderAction | null; more: OrderAction[]; visible: OrderAction[] } {
   if (viewStatus === 'cancelled') {
     // ملغى: بلا أزرار مالية ولا قائمة — سطر الحالة وحده.

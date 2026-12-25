@@ -13,6 +13,9 @@
  */
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
+/* البند 212ج: قراءة الملف بimport عقدة بدل require(). */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { SimProvider, useSimDispatch } from '../../state/store';
 import { PaymentSchedulesScreen } from './PaymentSchedulesScreen';
 import { SIM_TODAY } from '../../data';
@@ -225,10 +228,7 @@ describe('conf93 ج3 — شكل مواعيد الدفع (§3)', () => {
     // الحد الأدنى المطلوب: النص الفارغ يظهر حين لا مواعيد ولا
     // ديون فائتة معروضة. نفحص وجود النص في الكود المصدر أيضًا
     // (البذرة الحالية فيها ديون فائتة فلا يظهر عمليًا).
-    const src = require('fs').readFileSync(
-      require('path').join(__dirname, 'PaymentSchedulesScreen.tsx'),
-      'utf-8',
-    );
+    const src = readFileSync(join(__dirname, 'PaymentSchedulesScreen.tsx'), 'utf-8');
     expect(src).toContain('لا مواعيد دفع. أضف الإيجار أو الكهرباء لتعرف كم يبقى معك بعدها.');
     const body = document.body.textContent ?? '';
     // إن بقيت ديون فائتة فالنص لا يظهر (سلوك صحيح)؛ وإن خلت — ظهر.

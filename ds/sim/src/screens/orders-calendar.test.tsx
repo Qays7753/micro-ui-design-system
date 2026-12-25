@@ -6,6 +6,7 @@
  * التطبيق الكاملة في orders-day.test.tsx.
  */
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { useEffect } from 'react';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { SimProvider } from '../state/store';
 import { OrdersScreen } from './owner/OrdersScreen';
@@ -34,8 +35,12 @@ let stateRef: { selectedDate: string | null; ordersView: string } | null = null;
 function Probe() {
   const state = useSim();
   const dispatch = useSimDispatch();
-  dispatchRef = dispatch as unknown as (a: unknown) => void;
-  stateRef = { selectedDate: state.ui.selectedDate, ordersView: state.ui.ordersView };
+  /* البند 212ج: إسناد متغيري الوحدة أثناء الرسم ممنوع (react-hooks/globals)
+     — الإسناد في أثر: كل الأقراء في الاختبار بعد كبسات act فالأثر يسبقها. */
+  useEffect(() => {
+    dispatchRef = dispatch as unknown as (a: unknown) => void;
+    stateRef = { selectedDate: state.ui.selectedDate, ordersView: state.ui.ordersView };
+  });
   return null;
 }
 
