@@ -341,6 +341,13 @@ export interface TasksState {
   errors: number;
 }
 
+/** الضغطة الطويلة (القرار 86): سيناريو «الهاتف» الذي تختاره لوحة
+ *  المحاكاة، والنص الجاهز الذي «يسمعه» الميكروفون المحاكى. تعريفهما
+ *  هنا لا في voice.ts كي لا يدور الاستيراد (المخزن يملك الأنواع،
+ *  وvoice.ts يستوردها). */
+export type AskVoiceScenario = 'allow' | 'deny' | 'unsupported' | 'silence' | 'nostart';
+export type AskVoiceScriptId = 'expense' | 'yes' | 'question';
+
 /** The simulation toggles (addendum §5.7 item 2 — amounts hidden rides its own field). */
 export interface SimToggles {
   /** بلا اتصال — every save fails and stays a draft. */
@@ -377,6 +384,21 @@ export interface SimToggles {
    *  «غير معروف» — يعرض «غير معروف حتى المطابقة» في المطابقة وينطفئ
    *  بعد أول مطابقة تُتم (§7.3: بعدها يصير الصندوق معروفًا). */
   unknownOpening: boolean;
+  /* ── الضغطة الطويلة (القرار 86 — MICRO-ASK-VOICE-1.0، 25/12/2026):
+     لوحة المحاكاة وحدها تختار حالة «الهاتف» للصوت (VOICE-DECISIONS 2:
+     السماح والرفض وعدم الدعم والصمت وعدم البدء تُختار من اللوحة لا من
+     شاشات المستخدم) — المفتاح أداة تجربة لا حالة منتج. */
+  /** الهاتف يسمح للميكروفون (السماح الافتراضي)، أو يرفضه (سطر
+   *  voice.permission ولا تسجيل)، أو لا يدعم التسجيل أصلاً (لا زر mic
+   *  وسطر «التسجيل غير متاح»)، أو «الصمت» (التسجيل يعمل ولا يُسمع كلام —
+   *  حارس العشر ثوانٍ يوقفه وحده، القسم 4 حالة 14)، أو «عدم البدء»
+   *  (سمح لكن المتصفح لا يبدأ وحده: الضغطة الطويلة تفتح بلا تسجيل،
+   *  وسطر «اضغط الميكروفون للتسجيل.» — حالة 9). */
+  voice: AskVoiceScenario;
+  /** النص الجاهز الذي «يسمعه» الميكروفون المحاكى (القسم 4: بصوت محاكى
+   *  ونص جاهز): جملة نية س6/س7 للرحلة، أو «نعم» لحالة 7 (لا تؤكد)، أو
+   *  سؤال يرد عليه المحرك. */
+  voiceScript: AskVoiceScriptId;
 }
 
 /** The identity panel's live overrides (§5.6) — applied in memory only. */
@@ -503,6 +525,19 @@ export interface SimState {
   /** AskButton (ملحق 1.1 §2): showLabel=true حتى أول فتح لـAskPanel ثم
    *  false إلى الأبد — «يحفظ أنه حدث». */
   askLabelUsed: boolean;
+  /* ── الضغطة الطويلة (القرار 86 — MICRO-ASK-VOICE-1.0 §5/§4-8): حالة
+     صوت المضيف — «المضيف يحفظ أن التلميح ظهر. المكتبة لا تخزن». */
+  askVoice: {
+    /** §4 حالة 8: طلب الإذن الأول ظهر مرة (الجهاز يتذكر بعدها —
+     *  إعادة البيانات وحدها تعيده لتجربة الحالة من جديد). */
+    asked: boolean;
+    /** §5: التلميح ظهر — «مرة واحدة في العمر»: يسجل لحظة ظهوره فلا
+     *  يعود أبداً. */
+    hintDone: boolean;
+    /** §5: «من استعمل الاختصار قبلها لا يراه» — استُعملت الضغطة
+     *  الطويلة قبل ظهور التلميح فلا يظهر أبداً. */
+    shortcut: boolean;
+  };
 }
 
 /** What a new movement's save carries (ر2.1/ر2.2 and the Ask drafts س6/س7).
@@ -678,6 +713,9 @@ export type SimAction =
   | { type: 'ui/askClear' } // ت17: مسح الجواب المعروض
   | { type: 'ask/openedDay'; day: string } // ح41: فتح Ask يسجّل يومه (أهلية: 7 أيام و3 أيام)
   | { type: 'ask/labelUsed' } // ملحق 1.1 §2: أول فتح لـAskPanel — «اسأل» تنطوي إلى الأبد
+  | { type: 'ask/voiceAsked' } // القرار 86 §4-8: طلب الإذن الأول ظهر (الجهاز يتذكر)
+  | { type: 'ask/voiceHintShown' } // القرار 86 §5: التلميح ظهر — مرة واحدة في العمر
+  | { type: 'ask/voiceShortcut' } // القرار 86 §5: استُعمل الاختصار قبل التلميح — لا يراه بعدها
   | { type: 'invite/arm' } // ح41: InviteGate يسلّح الدعوة عند دخول «مشروعي الآن»
   | { type: 'invite/end'; day: string } // ح41: onInviteEnd — آخر يوم للدعوة (مرة في اليوم)
   | { type: 'order/track'; id: string } // P-21: OP-TRACKER-ADD
