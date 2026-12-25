@@ -124,6 +124,7 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'checkbox', name: t('lab.h.checkbox') },
   { id: 'radio', name: t('lab.h.radio') },
   { id: 'toggle', name: t('lab.h.toggle') },
+  { id: 'switch', name: t('lab.h.switch') },
   { id: 'search-field', name: t('lab.h.searchField') },
   { id: 'text-area', name: t('lab.h.textArea') },
   { id: 'amount-field', name: t('lab.h.amountField') },
