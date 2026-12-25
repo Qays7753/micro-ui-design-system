@@ -4593,15 +4593,15 @@ export declare const arBase: {
         readonly text: "حرّك الصورة بإصبعك، والأسهم تحرّك، وزرا زائد وناقص يكبّران";
     };
     readonly 'photo.crop.zoom': {
-        readonly kind: "label";
+        readonly kind: "screen-reader";
         readonly text: "التكبير";
     };
     readonly 'photo.crop.zoomIn': {
-        readonly kind: "label";
+        readonly kind: "screen-reader";
         readonly text: "كبّر";
     };
     readonly 'photo.crop.zoomOut': {
-        readonly kind: "label";
+        readonly kind: "screen-reader";
         readonly text: "صغّر";
     };
 };
@@ -11475,15 +11475,15 @@ export declare const ar: {
         readonly text: "حرّك الصورة بإصبعك، والأسهم تحرّك، وزرا زائد وناقص يكبّران";
     };
     'photo.crop.zoom': {
-        readonly kind: "label";
+        readonly kind: "screen-reader";
         readonly text: "التكبير";
     };
     'photo.crop.zoomIn': {
-        readonly kind: "label";
+        readonly kind: "screen-reader";
         readonly text: "كبّر";
     };
     'photo.crop.zoomOut': {
-        readonly kind: "label";
+        readonly kind: "screen-reader";
         readonly text: "صغّر";
     };
 };
