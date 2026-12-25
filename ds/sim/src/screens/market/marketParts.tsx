@@ -433,7 +433,6 @@ export const MK = {
     twoAreas: 'منطقتان',
     nAreas: (n: number) => `${n} مناطق`,
     selectedChips: 'الموقع المختار',
-    removeArea: (name: string) => `أزل ${name}`,
   },
   results: {
     title: 'النتائج',

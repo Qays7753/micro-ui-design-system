@@ -1136,6 +1136,8 @@ export const arBase = {
   'state.fourSegments': { kind: 'badge', text: 'أربعة أجزاء' },
   'title.filterChips': { kind: 'title', text: 'رقائق التصفية' },
   'filter.allFilters': { kind: 'title', text: 'كل الفلاتر' },
+  /* M-08 §2.2.3: فعل إزالة رقاقة المختار — اسم الوصول لكل رقاقة مطبقة. */
+  'filter.remove': { kind: 'button', text: 'أزل' },
   'ask.suggestions': { kind: 'title', text: 'اقتراحات' },
   'filter.clearFrom': { kind: 'option', text: 'أي محافظة' },
   'filter.clearTo': { kind: 'option', text: 'أي محافظة' },
