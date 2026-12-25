@@ -209,8 +209,8 @@ describe('أدواتي-1 — إقفال معايير القسم 7', () => {
     expect(document.querySelector('[data-sim-pricing-components]')!.textContent).toContain('ناقص');
     expect(document.querySelector('[data-sim-pricing-components]')!.textContent).toContain('أدخل التكلفة');
     // «مجموع جزئي» لا «تكلفة الوحدة».
-    expect(document.querySelector('[data-sim-pricing-components]')!.textContent).toContain('مجموع جزئي 2.000 د');
-    expect(document.querySelector('[data-sim-pricing-components]')!.textContent).not.toContain('تكلفة الوحدة 7.000 د');
+    expect(document.querySelector('[data-sim-pricing-components]')!.textContent).toContain('مجموع جزئي 2.000 د');
+    expect(document.querySelector('[data-sim-pricing-components]')!.textContent).not.toContain('تكلفة الوحدة 7.000 د');
     // الاسم في بداية الشريط — بعد مهلة live-result-ms.
     await act(async () => {
       await new Promise((r) => setTimeout(r, 350));
@@ -318,7 +318,7 @@ describe('أدواتي-1 — إقفال معايير القسم 7', () => {
     expect(box.textContent).toContain('شوكولاتة');
     expect(box.textContent).toContain('لعبة');
     expect(box.textContent).toContain('وردة');
-    expect(box.textContent).toContain('تكلفة الوحدة 7.000 د');
+    expect(box.textContent).toContain('تكلفة الوحدة 7.000 د');
     await typeAmount('سعر بيع الوحدة', '10');
     expect(liveText()).toContain('3.000');
   }, 20000);
@@ -436,7 +436,7 @@ describe('أدواتي-1 — إقفال معايير القسم 7', () => {
     });
     // المكونات وطريقة التكلفة والسعر عادت كلها.
     expect(document.querySelector('[data-sim-pricing-components]')!.textContent).toContain('1 × 2.000');
-    expect(document.querySelector('[data-sim-pricing-components]')!.textContent).toContain('تكلفة الوحدة 2.000 د');
+    expect(document.querySelector('[data-sim-pricing-components]')!.textContent).toContain('تكلفة الوحدة 2.000 د');
     expect(field('سعر بيع الوحدة').value).toBe('10.000');
     expect(liveText()).toContain('8.000');
   }, 20000);

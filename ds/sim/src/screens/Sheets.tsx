@@ -12,56 +12,7 @@
  * كاملة منذ S4 (AskScreen في ../ask تركّب في الموزع أدناه على المسار
  * نفسه) — والورقة القديمة AskSheet حُذفت في جولة الثالث (بلا مستهلك).
  */
-import {
-  ActionBar,
-  AmountField,
-  KeyValueList,
-  ConfirmSheet,
-  FilterChips,
-  AmountKeypad,
-  Button,
-  ContactBar,
-  DateQuickChips,
-  DebtCard,
-  EmptyState,
-  ChoiceGrid,
-  DateLine,
-  EntityMark,
-  FundCard,
-  FundPicker,
-  Gallery,
-  Money,
-  MoneyBetweenIcon,
-  MoneyInIcon,
-  MoneyOutIcon,
-  MovementRow,
-  MovementTypeControl,
-  OrderCard,
-  PartyPicker,
-  NotificationCenter,
-  NextActionCard,
-  ObjectRow,
-  ObjectSheet,
-  OpCollectPayIcon,
-  OpExpenseIcon,
-  OpOwnerIcon,
-  OpSaleIcon,
-  PhotoUploader,
-  PriceTierTable,
-  QuickActions,
-  ReportSheet,
-  ReviewCard,
-  StatusBadge,
-  SaveState,
-  SegmentedControl,
-  Sheet,
-  SupplierHeader,
-  Surface,
-  TextArea,
-  TextField,
-  TimePicker,
-  TransferRow,
-} from '@micro/ds';
+import { ActionBar, AmountField, KeyValueList, ConfirmSheet, FilterChips, AmountKeypad, Button, ContactBar, DateQuickChips, DebtCard, EmptyState, ChoiceGrid, DateLine, EntityMark, FundCard, FundPicker, Gallery, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, MovementRow, MovementTypeControl, OrderCard, PartyPicker, NotificationCenter, NextActionCard, ObjectRow, ObjectSheet, OpCollectPayIcon, OpExpenseIcon, OpOwnerIcon, OpSaleIcon, PhotoUploader, PriceTierTable, QuickActions, ReportSheet, ReviewCard, StatusBadge, SaveState, SegmentedControl, Sheet, SupplierHeader, Surface, TextArea, TextField, TimePicker, TransferRow,  } from '@micro/ds';
 import type { SegmentOption } from '@micro/ds';
 import { useEffect, useState } from 'react';
 import { Fragment, type ReactNode } from 'react';
@@ -74,7 +25,7 @@ import type { Movement } from '../data/types';
 import { EXPENSE_CATEGORIES, QUICK_ACTIONS } from '../texts';
 import type { FundId, Listing } from '../data/types';
 import type { MovementInput, DeliveryInput, SimState } from '../state/types';
-import { LaterMark, moneyText, simPhotoDataUrl, todayNeedsYouList } from './parts';
+import { dinarText, LaterMark, moneyText, simPhotoDataUrl, todayNeedsYouList } from './parts';
 import { PanelLaterSheet, PanelPhotoSheet } from './AccountPanel';
 import { SaveButton } from '../motion/saveButton';
 import { ShortfallChoice } from './owner/forms/ShortfallChoice';
@@ -259,7 +210,7 @@ function NeedsYouCard({ item }: { item: ReturnType<typeof todayNeedsYouList>[num
         status={{ label: 'عرض سعر ساري', tone: 'info' }}
         label="الخطوة التالية"
         sentence={`${quoteDelivery?.driver ?? 'سائق'} ${item.ref}`}
-        explanation={valid ? `عرضه ${moneyText(valid.amount)} د` : 'بلا عرض ساري بعد'}
+        explanation={valid ? `عرضه ${dinarText(moneyText(valid.amount))}` : 'بلا عرض ساري بعد'}
         primary={{ label: 'افتح التوصيلة', variant: 'primary', onPress: open }}
       />
     );
@@ -694,7 +645,7 @@ export function PaymentSheet({ debtId, onDismiss }: { debtId: string; onDismiss:
           label="المبلغ"
           value={form.amount}
           onChange={(v) => setForm((f) => ({ ...f, amount: v }))}
-          caption={`المتبقي ${moneyText(debt.remaining)} د`}
+          caption={`المتبقي ${dinarText(moneyText(debt.remaining))}`}
         />
         {tooMuch ? <p className="sim-form-help sim-form-help--error">{`اكتب مبلغاً حتى ${moneyText(debt.remaining)} د.`}</p> : null}
         <FundPicker
@@ -1259,30 +1210,8 @@ import { GuestLoginSheet } from './market/GuestDelivery';
 import { MarketSheets } from './market/MarketSheets';
 import { ReturnFeeSheet, SuggestSheet } from './owner/SuggestSheet';
 import { ReceivedMultiSheet } from './owner/BalancesScreen';
-import {
-  DriverAcceptAllSheet,
-  DriverAcceptSheet,
-  DriverCancelSheet,
-  DriverDeclineSheet,
-  DriverDeliverSheet,
-  DriverFailSheet,
-  DriverHandedMoneySheet,
-  DriverObjectionSheet,
-  DriverPickupSheet,
-  DriverReturnSheet,
-} from './driver/DriverSheets';
-import {
-  ApprovePriceSheet,
-  ArrivedSheet,
-  CancelBookingSheet,
-  NoShowSheet,
-  NotArrivedSheet,
-  ProblemSheet,
-  RateSheet,
-  RejectPriceSheet,
-  ReportBookingSheet,
-  RoadRequestSheet,
-} from './owner/OwnerDecisionSheets';
+import { DriverAcceptAllSheet, DriverAcceptSheet, DriverCancelSheet, DriverDeclineSheet, DriverDeliverSheet, DriverFailSheet, DriverHandedMoneySheet, DriverObjectionSheet, DriverPickupSheet, DriverReturnSheet,  } from './driver/DriverSheets';
+import { ApprovePriceSheet, ArrivedSheet, CancelBookingSheet, NoShowSheet, NotArrivedSheet, ProblemSheet, RateSheet, RejectPriceSheet, ReportBookingSheet, RoadRequestSheet,  } from './owner/OwnerDecisionSheets';
 
 /** جسر توافق: أي مسار ما زال يفتح «bookingForm» ورقةً يُحوَّل إلى
  *  الشاشة (خطة 1.2 — L1.1 قاعدة 2: الورقة تُغلق ثم تُفتح الوجهة). */

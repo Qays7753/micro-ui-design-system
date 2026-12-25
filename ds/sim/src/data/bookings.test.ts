@@ -191,7 +191,7 @@ describe('3.1 — أوقات الحجز', () => {
     expect(ARRIVAL_SLOTS.evening).toMatchObject({ start: '18:00', end: '20:00' });
   });
 
-  it('«أي وقت في اليوم»: الأبعد بين 8:00 ص وجاهز_من، والنهاية 8:00 م', () => {
+  it('«أي وقت في اليوم»: الأبعد بين 8:00 ص وجاهز_من، والنهاية 8:00 م', () => {
     // جاهز_من 09:00 بعد 8:00 → البداية جاهز_من نفسه
     const b1 = byId('B-20925');
     expect(resolveArrivalWindow(b1)).toEqual({ start: '2026-11-28T09:00', end: '2026-11-28T20:00' });
@@ -286,18 +286,18 @@ describe('3.4 — بطاقة الخطوة التالية (صاحب المشرو�
     const c2 = nextActionCard(byId('B-20925'), 'owner');
     expect(c2.id).toBe('ص2');
     expect(c2.sentence).toBe('وافق عمر الزعبي، لكن بـ 3.500 د بدل 3.000 د.');
-    expect(c2.primary).toEqual({ kind: 'action', label: 'وافق بـ 3.500 د' });
+    expect(c2.primary).toEqual({ kind: 'action', label: 'وافق بـ 3.500 د' });
     expect(c2.secondary).toEqual(['ارفض']);
     const c3 = nextActionCard(byId('B-20918'), 'owner');
     expect(c3.id).toBe('ص3');
     expect(c3.sentence).toBe('وافق سائد الحوراني بـ 2.750 د.');
-    expect(c3.primary?.label).toBe('وافق بـ 2.750 د');
+    expect(c3.primary?.label).toBe('وافق بـ 2.750 د');
   });
 
   it('ص4: مؤكد قبل الجلب+ساعة — رقم اللوحة في الشرح', () => {
     const card = nextActionCard(byId('B-20912'), 'owner');
     expect(card.id).toBe('ص4');
-    expect(card.sentence).toBe('مؤكد. يأتي عمر الزعبي للاستلام 27/11/2026 الساعة 3:00 م.');
+    expect(card.sentence).toBe('مؤكد. يأتي عمر الزعبي للاستلام 27/11/2026 الساعة 3:00 م.');
     expect(card.explanation).toBe('قبل تسليم الغرض، تأكد أن رقم اللوحة 13-55021.');
   });
 
@@ -312,7 +312,7 @@ describe('3.4 — بطاقة الخطوة التالية (صاحب المشرو�
     const card = nextActionCard(byId('B-20880'), 'owner');
     expect(card.id).toBe('ص6');
     expect(card.primary).toEqual({ kind: 'action', label: 'وصل الغرض' });
-    expect(card.explanation).toContain('يُغلق الحجز «لم يكتمل» 28/11/2026 12:00 م.');
+    expect(card.explanation).toContain('يُغلق الحجز «لم يكتمل» 28/11/2026 12:00 م.');
     // مضى الجلب+1 (08:45+1=09:45) → «لم يحضر» ظاهر
     expect(card.secondary).toEqual(['لم يحضر السائق']);
   });
@@ -320,11 +320,11 @@ describe('3.4 — بطاقة الخطوة التالية (صاحب المشرو�
   it('ص7/ص8/ص9: مع السائق قبل الفترة وداخلها وبعدها', () => {
     expect(nextActionCard(byId('B-20876'), 'owner').id).toBe('ص7');
     const c7 = nextActionCard(byId('B-20876'), 'owner');
-    expect(c7.sentence).toBe('استلم عمر الزعبي الغرض 27/11/2026 9:00 ص.');
+    expect(c7.sentence).toBe('استلم عمر الزعبي الغرض 27/11/2026 9:00 ص.');
     const c8 = nextActionCard(byId('B-20861'), 'owner');
     expect(c8.id).toBe('ص8');
     expect(c8.sentence).toBe('الغرض في الطريق.');
-    expect(c8.explanation).toBe('الوصول حتى 12:00 م.');
+    expect(c8.explanation).toBe('الوصول حتى 12:00 م.');
     expect(c8.secondary).toEqual(['وصل الغرض']);
     const c9 = nextActionCard(byId('B-20844'), 'owner');
     expect(c9.id).toBe('ص9');
@@ -335,8 +335,8 @@ describe('3.4 — بطاقة الخطوة التالية (صاحب المشرو�
   it('اليوم الكامل يغيّر جملة ص7 بالمنطق نفسه («بدأ … اليوم»)', () => {
     const card = nextActionCard(byId('B-20905'), 'owner');
     expect(card.id).toBe('ص7');
-    expect(card.sentence).toBe('بدأ سائد الحوراني اليوم 8:30 ص.');
-    expect(card.explanation).toBe('يوم كامل لمشروعك حتى 5:00 م.');
+    expect(card.sentence).toBe('بدأ سائد الحوراني اليوم 8:30 ص.');
+    expect(card.explanation).toBe('يوم كامل لمشروعك حتى 5:00 م.');
   });
 
   it('ص10: تعذّر — السبب في الجملة والتواصل رئيسيًا', () => {
@@ -349,10 +349,10 @@ describe('3.4 — بطاقة الخطوة التالية (صاحب المشرو�
   it('ص11: وصل — سطر المبلغ عند التسليم والإغلاق بعد 24 ساعة', () => {
     const card = nextActionCard(byId('B-20822'), 'owner');
     expect(card.id).toBe('ص11');
-    expect(card.sentence).toBe('سجّل عمر الزعبي التسليم 27/11/2026 10:15 ص. واستلم 12.000 د.');
+    expect(card.sentence).toBe('سجّل عمر الزعبي التسليم 27/11/2026 10:15 ص. واستلم 12.000 د.');
     expect(card.primary).toEqual({ kind: 'action', label: 'كل شيء سليم' });
     expect(card.secondary).toEqual(['هناك مشكلة']);
-    expect(card.explanation).toContain('يصير الحجز «مكتملاً» 28/11/2026 10:15 ص.');
+    expect(card.explanation).toContain('يصير الحجز «مكتملاً» 28/11/2026 10:15 ص.');
   });
 
   it('ص11 بلا مبلغ مستلم: سطر السبب إن لم يستلم', () => {
@@ -371,7 +371,7 @@ describe('3.4 — بطاقة الخطوة التالية (صاحب المشرو�
     const c13 = nextActionCard(byId('B-20801'), 'owner');
     expect(c13.id).toBe('ص13');
     expect(c13.primary).toEqual({ kind: 'action', label: 'قيّم عمر الزعبي' });
-    expect(c13.explanation).toBe('قيّم عمر الزعبي قبل 28/11/2026 8:00 م.');
+    expect(c13.explanation).toBe('قيّم عمر الزعبي قبل 28/11/2026 8:00 م.');
     const c14 = nextActionCard(byId('B-20790'), 'owner');
     expect(c14.id).toBe('ص14');
     expect(c14.sentence).toBe('اكتمل التوصيل. وقيّمت عمر الزعبي 5 من 5.');
@@ -440,7 +440,7 @@ describe('3.4.2 — بطاقة الخطوة التالية (السائق س1–�
   it('س3: مؤكد قبل الجلب — «اسأل عن» ContactBar في الثانوي', () => {
     const card = nextActionCard(byId('B-20912'), 'driver');
     expect(card.id).toBe('س3');
-    expect(card.sentence).toBe('الجلب 27/11/2026 الساعة 3:00 م.');
+    expect(card.sentence).toBe('الجلب 27/11/2026 الساعة 3:00 م.');
     expect(card.explanation).toBe('من ماركا الشمالية، عمّان.');
     expect(card.primary).toEqual({ kind: 'action', label: 'استلمت الغرض' });
     expect(card.secondaryContact).toBeNull();
@@ -498,7 +498,7 @@ describe('3.4.2 — بطاقة الخطوة التالية (السائق س1–�
   it('س7: وصل — «سلّمت المبلغ» إن كان لديه مبلغ غير مسلّم', () => {
     const card = nextActionCard(byId('B-20822'), 'driver');
     expect(card.id).toBe('س7');
-    expect(card.sentence).toBe('وصّلت 27/11/2026 10:15 ص.');
+    expect(card.sentence).toBe('وصّلت 27/11/2026 10:15 ص.');
     expect(card.primary).toEqual({ kind: 'action', label: 'سلّمت المبلغ' });
   });
 
@@ -600,8 +600,8 @@ describe('اصطلاحات العرض', () => {
   });
 
   it('الوقت 12 ساعة بص/م والتاريخ DD/MM/YYYY بأرقام غربية', () => {
-    expect(clockOf('2026-11-27T15:00')).toBe('3:00 م');
-    expect(clockOf('2026-11-27T08:30')).toBe('8:30 ص');
+    expect(clockOf('2026-11-27T15:00')).toBe('3:00 م');
+    expect(clockOf('2026-11-27T08:30')).toBe('8:30 ص');
     expect(dayDisplay('2026-11-27T08:30')).toBe('27/11/2026');
   });
 

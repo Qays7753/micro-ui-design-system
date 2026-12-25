@@ -13,7 +13,7 @@
  * «بقي {amount}» d.short_remaining.
  */
 import { Button } from '@micro/ds';
-import { moneyText } from '../../parts';
+import { dinarText, moneyText } from '../../parts';
 
 export function ShortfallChoice({
   remaining,
@@ -27,7 +27,7 @@ export function ShortfallChoice({
   if (remaining <= 0) return null;
   return (
     <div className="sim-shortfall" data-testid="shortfall-choice">
-      <p className="sim-form-help">{`بقي ${moneyText(remaining)} د`}</p>
+      <p className="sim-form-help">{`بقي ${dinarText(moneyText(remaining))}`}</p>
       <div className="sim-shortfall__actions">
         <Button
           variant="secondary"

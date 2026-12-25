@@ -75,11 +75,10 @@
   white-space: normal;
   overflow-wrap: normal;
   text-overflow: clip;
-  /* ج1-1 تابع (webkit): آخر سطر قد يضع «د» وحدها في سطر تالٍ
-     (widow word) فتنفصل الوحدة عن رقمها. أوامر الالتفاف تربط
-     آخر «رقم + مسافة + د» معًا — نقطة الالتفاف قبل الرقم لا
-     بعده (تُطبق من نهاية النص: أربع كلمات قبل «د» لا تُكسر). */
-  text-wrap: pretty;
+  /* ب1-4: ربط «د» برقمها صار بمسافة U+00A0 عند تركيب الجملة
+     (dinarText في المحاكاة) — لا حاجة إلى text-wrap: pretty
+     (غير مدعوم في Safari 16.4، الحد الأدنى عندنا) ولا إلى
+     أي حيلة التفاف هنا: النص نفسه لا ينكسر عند المسافة. */
 }
 
 /* ع6 (COMPONENTS-AUDIT-20261225): صف التنقل بسهم — النهاية أيقونة
@@ -115,8 +114,11 @@
 
 .mds-object-row:has(> .mds-object-row-icon > .mds-entity-mark):not(:has(.mds-object-row-value)):not(:has(.mds-object-row-end button, .mds-object-row-end .mds-button)) > .mds-object-row-text {
   flex-shrink: 1;
+  flex-basis: 0;
   /* الأرضية: تحت أرضية عمود النص المعروفة يلتف الجذر فتنزل
-     الشارة وحدها تحت النص بدل سحق النص في عمود خيطي. */
+     الشارة وحدها تحت النص بدل سحق النص في عمود خيطي.
+     (بند 212(ب): محدد النص المكرر دُمج هنا — flex-basis: 0
+     كانت في قاعدة ثانية للمحدد نفسه.) */
   min-inline-size: var(--mds-size-row-text-min-width);
 }
 
@@ -132,12 +134,6 @@
 .mds-object-row:has(> .mds-object-row-icon > .mds-entity-mark):not(:has(.mds-object-row-value)):not(:has(.mds-object-row-end button, .mds-object-row-end .mds-button)) {
   flex-wrap: wrap;
   align-items: flex-start;
-}
-
-/* النص والصورة يتصدران السطر الأول: النص ينكمش ليترك للشارة
-   سطرها تحت. الأرضية صفر فيسع الشارة أولًا حين اتسع. */
-.mds-object-row:has(> .mds-object-row-icon > .mds-entity-mark):not(:has(.mds-object-row-value)):not(:has(.mds-object-row-end button, .mds-object-row-end .mds-button)) > .mds-object-row-text {
-  flex-basis: 0;
 }
 
 /* ع5 (COMPONENTS-AUDIT-20261225): الصف التدميري — العنوان
@@ -372,6 +368,15 @@
    the 44 EntityMark + its gap (the row-divider-inset token pair's mark
    value), at the text's own start. */
 .mds-object-row--mark {
+  --mds-row-divider-lead: calc(
+    var(--mds-layout-row-divider-inset-44) + var(--mds-layout-row-gap)
+  );
+}
+
+/* ب1-5 (فحص المنسق): صف صورته EntityMark (44) رغم صنفه --icon —
+   خطه الفاصل يبدأ من بداية النص كصفوف الأيقونة والصورة الأخرى،
+   لا من تحت الصورة. نفس lead صنف mark. */
+.mds-object-row:has(> .mds-object-row-icon > .mds-entity-mark) {
   --mds-row-divider-lead: calc(
     var(--mds-layout-row-divider-inset-44) + var(--mds-layout-row-gap)
   );

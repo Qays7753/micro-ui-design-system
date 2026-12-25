@@ -18,53 +18,15 @@
  * القاعدة (9.0): كل شاشات السائق density="large" — لمس 56 وأزرار
  * NextActionCard الكبيرة. كل فعل على حجز بعينه — لا فعل عام.
  */
-import {
-  AgendaList,
-  Button,
-  CategoryTransportIcon,
-  Checkbox,
-  ConfirmSheet,
-  EntityMark,
-  FileIcon,
-  FilterChips,
-  HeroSurface,
-  IsolatedText,
-  KeyValueList,
-  Metric,
-  MetricSmall,
-  Money,
-  ObjectRow,
-  PriceTierIcon,
-  PlusIcon,
-  RouteIcon,
-  Section,
-  SegmentedControl,
-  ServiceAreaIcon,
-  StatusBadge,
-  Surface,
-  TextField,
-} from '@micro/ds';
+import { AgendaList, Button, CategoryTransportIcon, Checkbox, ConfirmSheet, EntityMark, FileIcon, FilterChips, HeroSurface, IsolatedText, KeyValueList, Metric, MetricSmall, Money, ObjectRow, PriceTierIcon, PlusIcon, RouteIcon, Section, SegmentedControl, ServiceAreaIcon, StatusBadge, Surface, TextField,  } from '@micro/ds';
 import type { SegmentOption } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
-import { moneyText } from '../parts';
-import {
-  bookingNumber,
-  driverNumber,
-  resolveTimes,
-} from '../../data/bookings';
+import { dinarText, moneyText } from '../parts';
+import { bookingNumber, driverNumber, resolveTimes,  } from '../../data/bookings';
 import type { Booking } from '../../data/bookings';
 import { dateDisplay, time12 } from '../../format';
-import {
-  BookingRowView,
-  needsDriverUpdate,
-  codNetOf,
-  driverPhoto,
-  driverVehiclePhotoUrls,
-  liveDriver,
-  agendaDayLabel,
-  RatingDisplay,
-} from '../../delivery/parts';
+import { BookingRowView, needsDriverUpdate, codNetOf, driverPhoto, driverVehiclePhotoUrls, liveDriver, agendaDayLabel, RatingDisplay,  } from '../../delivery/parts';
 import { SIM_DRIVER_ID } from '../../delivery/reducer';
 import { PROJECTS } from '../../data';
 import { docsOfDriver, docDaysLeft, type AdminDoc } from '../../data/admin';
@@ -782,7 +744,7 @@ export function DriverMineScreen() {
               state.driverPrices.inside != null ? (
                 <>
                   {`داخل ${driver.home.governorate} `}
-                  <IsolatedText text={`${moneyText(state.driverPrices.inside)} د`} />
+                  <IsolatedText text={`${dinarText(moneyText(state.driverPrices.inside))}`} />
                   {` و${state.driverPrices.rows.length} طرق`}
                 </>
               ) : (

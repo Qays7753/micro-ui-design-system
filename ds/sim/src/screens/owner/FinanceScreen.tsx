@@ -44,7 +44,7 @@ import {
   ContextBarShell,
   QuickActionsDrawer,
   WeekBars,
-  moneyText,
+  moneyText, dinarText,
   whenLine,
   projectView,
 } from '../parts';
@@ -99,7 +99,7 @@ function debtCaption(d: Debt, amountsHidden: boolean): string {
   return [
     DEBT_KIND_WORDS[d.kind],
     debtAgeWord(d.since),
-    partial ? `دُفع ${moneyText(d.paid)} من ${moneyText(d.total)} د` : null,
+    partial ? `دُفع ${moneyText(d.paid)} من ${dinarText(moneyText(d.total))}` : null,
     d.overdue ? 'متأخر' : null,
   ]
     .filter(Boolean)

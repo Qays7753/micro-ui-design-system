@@ -12,27 +12,13 @@
  * النموذج: «إظهار المزيد» يحته الحقول الاختيارية، وزر أساسي واحد
  * بحسب التاريخ). يحل محل NewOrderSheet.
  */
-import {
-  ActionBar,
-  AmountField,
-  Button,
-  Checkbox,
-  DateLine,
-  DateQuickChips,
-  FundPicker,
-  Money,
-  ObjectRow,
-  SaveState,
-  SegmentedControl,
-  Sheet,
-  TextField,
-} from '@micro/ds';
+import { ActionBar, AmountField, Button, Checkbox, DateLine, DateQuickChips, FundPicker, Money, ObjectRow, QuantityStepper, SaveState, SegmentedControl, Sheet, TextField,  } from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../../state/store';
 import { nextOrderId } from '../../../state/reducer';
 import { FUNDS, SIM_TODAY, fundBalance } from '../../../data';
 import type { FundId } from '../../../data/types';
-import { moneyText as fmt } from '../../parts';
+import { dinarText, moneyText as fmt } from '../../parts';
 import { displayToIso, isoToDisplay } from '../../../format';
 
 /** بند الطلب: وصف، وكمية كسرية، ووحدة، وسعر وحدة. تكلفة الوحدة
@@ -222,7 +208,7 @@ function linesTitle(lines: readonly SaleLine[]): string {
                 setEditingLine(line);
               }}
             >
-              {`${p.name} · ${fmt(p.unitPrice)} د`}
+              {`${p.name} · ${dinarText(fmt(p.unitPrice))}`}
             </Button>
           ))}
           {matches.filter((d) => !productNames.has(d)).map((d) => (
@@ -270,12 +256,17 @@ function linesTitle(lines: readonly SaleLine[]): string {
       >
         <p className="sim-form-help">التعديل لهذا الطلب فقط</p>
           <TextField label="الوصف" value={editingLine.desc} onChange={(v) => setEditingLine({ ...editingLine, desc: v })} />
-          <AmountField
+          {/* ب1-2 (بند 213): الكمية عدد بلا عملة — QuantityStepper
+              لا AmountField («1.000 د» كانت كميّة بعملة). الوحدة من
+              البند نفسه (ن-خ18)، والكسور مسموحة (كغ 2.5). */}
+          <QuantityStepper
             label="الكمية"
-            value={String(editingLine.qty)}
-            onChange={(v) => {
-              const n = Number.parseFloat(v);
-              if (Number.isFinite(n) && n > 0) setEditingLine({ ...editingLine, qty: n });
+            value={editingLine.qty}
+            fractional
+            min={0}
+            unit={editingLine.unit ?? undefined}
+            onChange={(n) => {
+              if (n > 0) setEditingLine({ ...editingLine, qty: n });
             }}
           />
           <AmountField
@@ -435,14 +426,14 @@ function linesTitle(lines: readonly SaleLine[]): string {
               label="السعر النهائي"
               value={manualTotal ?? fmt(computedTotal)}
               onChange={(v) => setManualTotal(v)}
-              caption={expectedProfit !== null ? `الربح المتوقع ${fmt(expectedProfit)} د` : undefined}
+              caption={expectedProfit !== null ? `الربح المتوقع ${dinarText(fmt(expectedProfit))}` : undefined}
             />
           ) : (
             <AmountField
               label="السعر النهائي"
               value={manualTotal ?? fmt(computedTotal)}
               disabled
-              caption={expectedProfit !== null ? `الربح المتوقع ${fmt(expectedProfit)} د` : undefined}
+              caption={expectedProfit !== null ? `الربح المتوقع ${dinarText(fmt(expectedProfit))}` : undefined}
             />
           )
         ) : null}

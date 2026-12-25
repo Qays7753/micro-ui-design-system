@@ -404,6 +404,7 @@
   --mds-layer-toast: 70;
   --mds-layer-max-stacked-sheets: 2;
   --mds-layer-brand: 80;
+  --mds-layer-topmost: 90;
 
   /* Component sizes (BRIEF 23.20 and component specs). */
   --mds-size-touch-min: 48px;

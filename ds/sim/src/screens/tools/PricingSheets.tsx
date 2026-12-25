@@ -7,6 +7,7 @@
  * للحساب كله والصف يبقى في «عند الحاجة».
  */
 import { useState } from 'react';
+import { dinarText } from '../parts';
 import {
   ActionBar,
   AmountField,
@@ -91,9 +92,9 @@ export function ComponentList({ product, onEdit, onAdd }: {
               leading={false}
               label={c.name || 'مكوّن'}
               caption={complete
-                ? `${c.qty} ${c.unit ? `${c.unit} ` : ''}× ${m(c.unitCost!)} د`
+                ? `${c.qty} ${c.unit ? `${c.unit} ` : ''}× ${dinarText(m(c.unitCost!))}`
                 : c.qty == null ? 'أدخل الكمية' : 'أدخل التكلفة'}
-              value={complete ? `${m(Math.round((c.qty ?? 0) * (c.unitCost ?? 0)))} د` : <StatusBadge tone="waiting" label="ناقص" />}
+              value={complete ? `${dinarText(m(Math.round((c.qty ?? 0) * (c.unitCost ?? 0))))}` : <StatusBadge tone="waiting" label="ناقص" />}
               onPress={() => onEdit(c.id)}
             />
           );
@@ -102,8 +103,8 @@ export function ComponentList({ product, onEdit, onAdd }: {
       <div className="sim-pricing__components-foot">
         <Button variant="text" mode="canvas" onPress={onAdd}>أضف مكوّناً</Button>
         <span className="sim-pricing__components-sum">
-          {info.unitCost != null ? `تكلفة الوحدة ${m(info.unitCost)} د`
-            : partial ? `مجموع جزئي ${m(info.partial)} د` : ''}
+          {info.unitCost != null ? `تكلفة الوحدة ${dinarText(m(info.unitCost))}`
+            : partial ? `مجموع جزئي ${dinarText(m(info.partial))}` : ''}
         </span>
       </div>
     </div>
@@ -187,7 +188,7 @@ export function ProductList({ products, onOpen, onAdd }: {
               key={p.id}
               leading={false}
               label={p.name || (p.kind === 'service' ? `الخدمة ${i + 1}` : `المنتج ${i + 1}`)}
-              caption={complete ? `${p.qty} × ${m(p.price!)} د · التكلفة ${m(u.unitCost!)} د` : 'أدخل السعر'}
+              caption={complete ? `${p.qty} × ${dinarText(m(p.price!))} · التكلفة ${dinarText(m(u.unitCost!))}` : 'أدخل السعر'}
               value={complete ? <Money value={(p.qty * p.price!) / 1000} /> : <StatusBadge tone="waiting" label="ناقص" />}
               onPress={() => onOpen(p.id)}
             />

@@ -263,6 +263,28 @@ export function VoiceInput({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [seconds, live, speech]);
 
+  /* VOICE §4 case 17 (and 16's spirit — the mic DIED): the host disabled
+   * the input mid-session — a live cluster with dead buttons can never
+   * finish, so the session ends as a scheduled stop with the `cancelled`
+   * report. INTERNAL sessions alone (the host's own request sessions end
+   * through their prop's fall — a double path would double-report);
+   * never a synchronous setState in the effect body. */
+  const wasDisabled = useRef(false);
+  useEffect(() => {
+    const rose = disabled && !wasDisabled.current;
+    wasDisabled.current = disabled;
+    if (!rose || !live || requestActive) return undefined;
+    const stop = window.setTimeout(() => {
+      setPressed('off');
+      setConsumed(true);
+      setSeconds(0);
+      endReported.current = true;
+      onRecordingChange?.(false, 'cancelled');
+    }, 0);
+    return () => window.clearTimeout(stop);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [disabled, live]);
+
   /** «ألغِ» — the recording dies alone: nothing is composed, the field's
    *  text is untouched, the report says `cancelled`. */
   const cancel = (): void => {
@@ -353,7 +375,7 @@ export function VoiceInput({
       ) : (
         <div className="mds-voice-row">
           {supported ? (
-            <IconButton label={t('voice.start')} onPress={start} disabled={disabled || state === 'loading'}>
+            <IconButton label={t('voice.start')} onPress={start} disabled={disabled || permissionDenied || state === 'loading'}>
               <MicIcon size={24} />
             </IconButton>
           ) : null}
@@ -379,6 +401,9 @@ export function VoiceInput({
       {!heard ? <span className="mds-voice-note mds-type-caption">{t('voice.heardNothing')}</span> : null}
       {endedNote ? <span className="mds-voice-note mds-type-caption">{endedNote}</span> : null}
       {permissionDenied ? <span className="mds-voice-note mds-type-caption">{t('voice.permission')}</span> : null}
+      {/* VOICE §4 حالة 11: المتصفح لا يدعم — لا زر أصلاً (supported=false)
+          وهذا السطر يقول لماذا المحادثة للكتابة. */}
+      {!supported ? <span className="mds-voice-note mds-type-caption">{t('voice.unsupported')}</span> : null}
       <span className="mds-visually-hidden" aria-live="polite">{announcement}</span>
     </div>
   );

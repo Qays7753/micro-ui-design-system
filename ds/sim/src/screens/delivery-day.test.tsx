@@ -137,20 +137,30 @@ describe('المجموعة 4 — يوم التوصيل على نموذج 3.3', (
     await ownerDelivery();
     // البطل وقسم القرار: عمر يطلب 3.5 بدل 3 (B-20925 ص2).
     expect(screen.getAllByText('بانتظار قرارك').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText('يطلب عمر الزعبي 3.500 د')).toBeTruthy();
-    expect(screen.getByText('بدل 3.000 د')).toBeTruthy();
+    // ب1-4: الجملة تُركّب من عقدتين (dinarText داخل قالب) — المطابقة
+    // بالنص الكامل بعد توحيد NBSP مع المسافة.
+    const yatlob = [...document.querySelectorAll('.mds-object-row-title')]
+      .map((t) => (t.textContent || '').replace(/\u00A0/g, ' '))
+      .find((t) => t.includes('يطلب عمر الزعبي 3.500 د'));
+    expect(yatlob).toBeTruthy();
+    const badal = [...document.querySelectorAll('.mds-object-row')]
+      .map((r) => (r.textContent || '').replace(/\u00A0/g, ' '))
+      .find((r) => r.includes('بدل 3.000 د'));
+    expect(badal).toBeTruthy();
     // قرار 34 (U3 «يُلزم طرفاً آخر»): الضغط يفتح ورقة تأكيد تسمي المبلغ
     // لا تنفيذاً مباشراً (ConfirmSheet المكتبة هدمي فقط — تركيب Sheet
     // حتى صيغته غير الهدمية؛ DIAGNOSIS-PHONE للوكيل الأول).
     await press(screen.getAllByText('وافق').find((b) => b.closest('button'))!);
     expect(screen.getByText('هل توافق على 3.500 د؟')).toBeTruthy();
     expect(screen.getByText(/يلتزم عمر الزعبي بالتنفيذ بهذا السعر بدل 3\.000 د/)).toBeTruthy();
-    await press(screen.getByRole('button', { name: 'وافق بـ 3.500 د' }));
+    await press(screen.getByRole('button', {
+      name: (accessibleName: string) => accessibleName.replace(/\u00A0/g, ' ') === 'وافق بـ 3.500 د',
+    }));
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
     // الصف خرج من القرار — لم يعد 3.5 ينتظر.
-    expect(screen.queryByText('يطلب عمر الزعبي 3.500 د')).toBeNull();
+    expect(screen.queryByText('يطلب عمر الزعبي 3.500 د')).toBeNull();
     // B-20925 صار مؤكدًا — يظهر في القادمة.
     expect(screen.getAllByText('20925').length).toBeGreaterThanOrEqual(1);
   });
@@ -183,7 +193,10 @@ describe('المجموعة 4 — يوم التوصيل على نموذج 3.3', (
   test('ر-ص12 (قرار 34): «استلمت» في حجوزاتي فوري وToast «تراجع» يعيد صفه', async () => {
     await ownerDelivery();
     // B-20790 مكتمل: سجّل عمر أنه سلّم المبلغ (6 د) ولم يؤكده المالك بعد.
-    expect(screen.getByText('سجّل عمر الزعبي أنه سلّمك 6.000 د')).toBeTruthy();
+    const sallem = [...document.querySelectorAll('.mds-object-row-title')]
+      .map((t) => (t.textContent || '').replace(/\u00A0/g, ' '))
+      .find((t) => t.includes('سجّل عمر الزعبي أنه سلّمك 6.000 د'));
+    expect(sallem).toBeTruthy();
     await press(screen.getAllByText('استلمت').find((b) => b.closest('button'))!);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
@@ -194,7 +207,10 @@ describe('المجموعة 4 — يوم التوصيل على نموذج 3.3', (
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
-    expect(screen.getByText('سجّل عمر الزعبي أنه سلّمك 6.000 د')).toBeTruthy();
+    const sallem2 = [...document.querySelectorAll('.mds-object-row-title')]
+      .map((t) => (t.textContent || '').replace(/\u00A0/g, ' '))
+      .find((t) => t.includes('سجّل عمر الزعبي أنه سلّمك 6.000 د'));
+    expect(sallem2).toBeTruthy();
   });
 
   test('ر-س3/ر-س4: السائق يوافق على الطلب الجديد بوقت جلب — ثم يستلم ويسلّم (س1→س3→س5)', async () => {
@@ -211,7 +227,9 @@ describe('المجموعة 4 — يوم التوصيل على نموذج 3.3', (
     expect(screen.getByText('سعرك')).toBeTruthy();
     expect(screen.getByText('وقت الجلب')).toBeTruthy();
     // السعر المتوقع 3.500 د معبأ (B-20931 expectedPrice 3500 — القيمة الخام).
-    await press(screen.getByRole('button', { name: 'وافق بـ 3.500 د' }));
+    await press(screen.getByRole('button', {
+      name: (accessibleName: string) => accessibleName.replace(/\u00A0/g, ' ') === 'وافق بـ 3.500 د',
+    }));
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
