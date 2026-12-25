@@ -988,6 +988,43 @@ function AskPanelOptionsGarden() {
           <div className="lab-voice-host-events">{events.length ? events.join(' · ') : '—'}</div>
         </div>
       </div>
+      {/* القرار 86 §4-9/§5/حالتي 10-11 — سطور الصوت وأزراره المحجوبة:
+          التلميح مرة (المضيف يملك العلم — المكتبة ترسمه فقط)، وسطر
+          «اضغط الميكروفون» في عدم البدء، والرفض (زر مكتوم + سطر
+          voice.permission)، وعدم الدعم (لا زر أصلاً + سطر «التسجيل غير
+          متاح»). أربعة عينات قابلة للقياس على البناء. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">سطور الصوت (86): التلميح وعدم البدء والرفض وعدم الدعم</span>
+        <div className="lab-voice-lines">
+          <div className="lab-sheet-stage">
+            <AskPanel
+              label="المالية · مالك"
+              voiceNotice="hint"
+              onDismiss={() => {}}
+            />
+          </div>
+          <div className="lab-sheet-stage">
+            <AskPanel
+              label="المالية · مالك"
+              voiceNotice="press"
+              onDismiss={() => {}}
+            />
+          </div>
+          <div className="lab-sheet-stage">
+            <AskPanel
+              label="المالية · مالك"
+              permissionDenied
+              onDismiss={() => {}}
+            />
+          </div>
+          <div className="lab-sheet-stage">
+            <AskPanel
+              label="المالية · مالك"
+              supported={false}
+              onDismiss={() => {}}
+            />
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

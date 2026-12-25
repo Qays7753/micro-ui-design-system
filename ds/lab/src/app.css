@@ -1801,3 +1801,15 @@ button.lab-pending:disabled {
   position: absolute;
   inset-inline: 0;
 }
+
+/* AskPanelOptionsGarden — سطور الصوت (القرار 86 §4-9/§5/10/11): أربع
+   عينات جنبًا إلى جنب — التلميح مرة، وسطر «اضغط الميكروفون»، والرفض
+   (زر مكتوم + سطر voice.permission)، وعدم الدعم (لا زر + سطر «التسجيل
+   غير متاح») — صف مزدوج على المختبر العريض وأعمدة عند الضيق. */
+.lab-voice-lines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-space-16);
+  justify-content: center;
+  inline-size: 100%;
+}
