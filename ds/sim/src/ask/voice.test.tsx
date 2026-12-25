@@ -193,7 +193,7 @@ describe('الضغطة الطويلة (القرار 86 — voice.ts)', () => {
         <>
           <Probe />
           {open ? <AskScreen onDismiss={() => setOpen(false)} /> : null}
-          <button type="hidden-name" data-open-again onClick={() => setOpen(true)}>open</button>
+          <button type="button" data-open-again="" onClick={() => setOpen(true)}>open</button>
         </>
       );
     }
