@@ -48,11 +48,13 @@ describe('Sheet (BRIEF 23.11, 23.15)', () => {
     expect(css).toMatch(/\.mds-sheet \.mds-sheet-scrim\s*\{[\s\S]*?animation: mds-sheet-scrim-in var\(--mds-motion-duration-lg\) var\(--mds-motion-ease-micro\)/);
     // السحب أثناء الدخول يلغي الحركة فورًا (لا شيء يمنع اللمس 3.5-1).
     expect(css).toMatch(/\.mds-sheet--dragging \.mds-sheet-panel\s*\{[\s\S]*?animation: none/);
-    // القناتان المقصّرتان: xs 120 بلا انزلاق، والإغلاق exit.xs 80.
-    expect(css).toContain('@keyframes mds-sheet-in-reduced');
+    // القناتان المقصّرتان (البند 204 نصيب الأول — بوابة ds-motion): التقليل
+    // يقف بحركة صفرية — الظهور والإغلاق فوريان والمكوّن يسد مسار «غير
+    // المتحرك» بنفسه (animation: none في القناتين، والمكوّن ينهي الإغلاق
+    // فوراً في Sheet.tsx).
     expect(css).toContain("[data-ds-motion-reduced='true'] .mds-sheet .mds-sheet-panel");
     expect(css).toContain('@media (prefers-reduced-motion: reduce)');
-    expect(css).toContain('var(--mds-motion-exit-xs) linear');
+    expect(css).toMatch(/\[data-ds-motion-reduced='true'\] \.mds-sheet \.mds-sheet-panel\s*\{[\s\S]*?animation: none/);
     // لا قيمة خام: كل مدة ومنحنى من رموز motion.
     expect(css).not.toMatch(/animation[^;]*\b\d{3,}ms/);
   });

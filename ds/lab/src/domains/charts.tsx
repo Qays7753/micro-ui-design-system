@@ -11,12 +11,13 @@
  */
 import { useState } from 'react';
 import {
-  AmountVisibilityProvider, AskAnswer, ChartBars, ChartCard, ChartCompare, ChartLine, ChartRanked, ChartStacked,
+  AmountVisibilityProvider, AskAnswer, ChartBalance, ChartBars, ChartCard, ChartCompare, ChartLine, ChartQuad, ChartRanked, ChartStacked,
   ContextBar, HeroSurface, Metric, MetricSmall, Money, NotificationsButton, ProjectSwitcher,
   Surface, Tile,
   ar, t,
 } from '@micro/ds';
 import type { DomainSection } from './index';
+import type { ChartQuadCenter, ChartQuadItem } from '@micro/ds';
 
 const DAYS = [
   { label: '23/11', value: 120 },
@@ -195,6 +196,192 @@ function ChartCompareGarden() {
   );
 }
 
+/* ── ChartQuad (micro-r5/1-components §2.4 — القرار 91) ── حالات العرض
+   التجريبي نفسها بالبيانات نفسها حرفياً (ua/p1/v1): بطاقة حية يقلب
+   زرها بين مجموعات الأرقام الثلاث (u)، وإحدى عشرة بطاقة حالة.
+   التنسيق كما في النموذج (Ll): en-US بلا كسور، والسالب بإشارة −،
+   والوسط بلا إشارة أبداً (النص بلا إشارة — «ينقصك» تحمل المعنى). */
+const quadText = (v: number | null): string =>
+  v === null ? '' : v.toLocaleString('en-US').replace('-', '−');
+
+const quadColor = (name: string) => `var(--mds-color-${name})`;
+
+const QUAD_NAMES_MONEY = ['لك', 'عليك', 'مصروف يومي', 'الطلب الواحد'];
+const QUAD_COLORS_MONEY = ['brand-logo', 'brand-signal', 'on-anchor-secondary', 'brand-data'];
+const QUAD_NAMES_ORDERS = ['قادمة', 'متأخرة', 'بانتظار الدفع', 'مكتملة'];
+const QUAD_COLORS_ORDERS = ['brand-logo', 'brand-signal', 'brand-data', 'on-anchor-secondary'];
+
+function quadMoneyProps(items: Array<number | null>, center: number | null, label = 'معك الآن') {
+  return {
+    title: 'مالك',
+    center: { label, value: center, text: quadText(center === null ? null : Math.abs(center)), unit: 'د' } as ChartQuadCenter,
+    items: quadItems(QUAD_NAMES_MONEY, QUAD_COLORS_MONEY, items, 'د'),
+  };
+}
+
+function quadOrdersProps(items: Array<number | null>, total: number) {
+  return {
+    title: 'طلباتك هذا الشهر',
+    center: { label: 'المجموع', value: total, text: quadText(total) } as ChartQuadCenter,
+    items: quadItems(QUAD_NAMES_ORDERS, QUAD_COLORS_ORDERS, items),
+  };
+}
+
+/* الأربعة دائماً (عقد §2.4: tuple مرتب — أعلى اليمين فأعلى اليسار
+   فأسفل اليمين فأسفل اليسار) — والوحدة للمبالغ وحدها لا للأعداد. */
+function quadItems(
+  names: string[],
+  colors: string[],
+  items: Array<number | null>,
+  unit?: string,
+): [ChartQuadItem, ChartQuadItem, ChartQuadItem, ChartQuadItem] {
+  return names.map((name, i) => {
+    const item: ChartQuadItem = {
+      id: String(i),
+      name,
+      value: items[i] ?? null,
+      text: quadText(items[i] ?? null),
+      color: quadColor(colors[i]),
+    };
+    if (unit) item.unit = unit;
+    return item;
+  }) as [ChartQuadItem, ChartQuadItem, ChartQuadItem, ChartQuadItem];
+}
+
+function QuadLiveCard() {
+  const FLIPS = [
+    quadMoneyProps([210, 160, 43, 45], 1240),
+    quadMoneyProps([80, 320, 60, 38], 915),
+    quadMoneyProps([410, 0, 22, 51], 2060),
+  ];
+  const [k, setK] = useState(0);
+  return (
+    <div>
+      <ChartQuad {...FLIPS[k]} />
+      <p style={{ margin: '8px 0 0' }}>
+        <button type="button" className="lab-key" onClick={() => setK((c) => (c + 1) % 3)}>غيّر الأرقام</button>
+      </p>
+    </div>
+  );
+}
+
+function ChartQuadGarden() {
+  const STATES: Array<[string, React.ReactNode]> = [
+    ['مالك', <ChartQuad {...quadMoneyProps([210, 160, 43, 45], 1240)} />],
+    ['الطلبات: أعداد بلا وحدة', <ChartQuad {...quadOrdersProps([4, 1, 3, 17], 25)} />],
+    ['مبالغ مخفية: الأعمدة بطول واحد', <ChartQuad {...quadMoneyProps([210, 160, 43, 45], 1240)} hidden />],
+    ['كلها صفر', <ChartQuad {...quadMoneyProps([0, 0, 0, 0], 300)} />],
+    ['رقمان ناقصان', <ChartQuad {...quadMoneyProps([210, null, 43, 45], null)} />],
+    ['أرقام كبيرة', <ChartQuad {...quadMoneyProps([24600, 18250, 980, 1450], 138500)} />],
+    ['أرقام كبيرة جداً', <ChartQuad {...quadMoneyProps([1234567, 9999999, 86400, 2450000], 9999999)} />],
+    ['سالب، و«ينقصك» في الوسط', <ChartQuad {...quadMoneyProps([210, 160, 43, -12], -40, 'ينقصك')} />],
+    ['اللون يلتف حول الكلام', <ChartQuad {...quadMoneyProps([230, 310, 60, 150], 915)} />],
+    ['الطلبات بأرقام أخرى', <ChartQuad {...quadOrdersProps([9, 3, 6, 12], 30)} />],
+    ['متساوية وبأكبر حجم', <ChartQuad {...quadMoneyProps([888, 888, 888, 888], 8888)} />],
+  ];
+  return (
+    <div>
+      <div className="lab-row lab-row--full" data-ds-check="chart-quad-live"><span className="lab-label">تغيّر الرقم: الأعمدة تتحول من طولها</span>
+        <QuadLiveCard />
+      </div>
+      {STATES.map(([label, node]) => (
+        <div key={label} className="lab-row lab-row--full"><span className="lab-label">{label}</span>
+          {node}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* ── ChartBalance (micro-r5/1-components §2.7 — القرار 91: النسخ أولاً) ──
+   عينة المختبر تعكس حالات MICRO-R5-demo.html نفسها بالبيانات نفسها
+   حرفياً: بطاقة حيّة تتنقل بين أسابيع b1، وثماني بطاقات حالة من nv.
+   التنسيق كما في النموذج (Rs): en-US بثلاث خانات والسالب بإشارة − —
+   العينة تنسّق والرسم لا ينسّق (عقد §2.7: «المكوّن لا ينسّق»). */
+type BalanceWeek = { title: string; caption: string; income: number | null; expense: number | null };
+
+const BALANCE_WEEKS: BalanceWeek[] = [
+  { title: 'هذا الأسبوع', caption: '22 إلى 28/11', income: 294.75, expense: 136.75 },
+  { title: 'الأسبوع الماضي', caption: '15 إلى 21/11', income: 180, expense: 262.5 },
+  { title: '8 إلى 14/11', caption: 'قبل أسبوعين', income: 150, expense: 150 },
+  { title: '1 إلى 7/11', caption: 'قبل 3 أسابيع', income: 0, expense: 0 },
+];
+
+const balanceText = (v: number | null): string =>
+  v === null ? '' : v.toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 }).replace('-', '−');
+
+function balanceProps(
+  w: BalanceWeek,
+  hidden: boolean,
+  live: boolean,
+  onStep?: (dir: 'previous' | 'next') => void,
+  atEdge?: { previous?: boolean; next?: boolean },
+) {
+  const d = w.income === null || w.expense === null ? null : Math.round((w.income - w.expense) * 1000) / 1000;
+  return {
+    title: w.title,
+    caption: w.caption,
+    hidden,
+    income: { name: 'دخل', value: w.income, text: balanceText(w.income), unit: 'د' },
+    expense: { name: 'خرج', value: w.expense, text: balanceText(w.expense), unit: 'د' },
+    center: {
+      label: d === null ? 'زاد أو نقص' : d > 0 ? 'زاد معك' : d < 0 ? 'نقص معك' : 'لا زاد ولا نقص',
+      text: d === null ? null : balanceText(Math.abs(d)),
+      unit: 'د',
+      color: d ? (d > 0 ? 'var(--mds-role-money-in)' : 'var(--mds-role-money-out)') : undefined,
+    },
+    emptyText: 'لا شيء مسجّل في هذا الأسبوع',
+    hiddenCenterLabel: 'زاد أو نقص',
+    /* الفرق الموثق الوحيد عن النموذج في بطاقات الحالة: زر السابق في
+       العرض التجريبي مفعّل بلا أثر (سلك ميت — قاعدة المختبر 23.24(15)
+       وبوابة ds-lab-live تمنعه)، فالزران هنا معطّلان معاً — الهندسة
+       كما في النموذج بالضبط والفرق تعتيم الزر وحده؛ والبطاقة الحية
+       أعلاه تثبت الخطوتين تعملان بالإمالة الحقيقية. */
+    previous: live
+      ? { label: 'الأسبوع السابق', onPress: () => onStep?.('previous'), disabled: atEdge?.previous }
+      : { label: 'الأسبوع السابق', onPress: () => {}, disabled: true },
+    next: live
+      ? { label: 'الأسبوع التالي', onPress: () => onStep?.('next'), disabled: atEdge?.next }
+      : { label: 'الأسبوع التالي', onPress: () => {}, disabled: true },
+  };
+}
+
+function BalanceLiveCard() {
+  const [w, setW] = useState(0);
+  return (
+    <ChartBalance
+      {...balanceProps(BALANCE_WEEKS[w], false, true, (dir) => {
+        setW((cur) => Math.min(3, Math.max(0, cur + (dir === 'previous' ? 1 : -1))));
+      }, { previous: w === 3, next: w === 0 })}
+    />
+  );
+}
+
+function ChartBalanceGarden() {
+  const STATES: Array<[string, BalanceWeek, boolean?]> = [
+    ['نقص معك', { title: 'الأسبوع الماضي', caption: '15 إلى 21/11', income: 180, expense: 262.5 }],
+    ['تساويا', { title: '8 إلى 14/11', caption: 'قبل أسبوعين', income: 150, expense: 150 }],
+    ['صفر وصفر', { title: '1 إلى 7/11', caption: 'قبل 3 أسابيع', income: 0, expense: 0 }],
+    ['مبالغ مخفية: رمادي كله', { title: 'هذا الأسبوع', caption: '22 إلى 28/11', income: 294.75, expense: 136.75 }, true],
+    ['رقم ناقص', { title: 'هذا الأسبوع', caption: '22 إلى 28/11', income: 294.75, expense: null }],
+    ['خرج قليل جداً: نقطة', { title: 'هذا الأسبوع', caption: '22 إلى 28/11', income: 900, expense: 0.25 }],
+    ['دخل فقط', { title: 'هذا الأسبوع', caption: '22 إلى 28/11', income: 120, expense: 0 }],
+    ['أرقام كبيرة جداً', { title: 'هذا الأسبوع', caption: '22 إلى 28/11', income: 9999999.75, expense: 1234567.5 }],
+  ];
+  return (
+    <div>
+      <div className="lab-row lab-row--full" data-ds-check="chart-balance-live"><span className="lab-label">زاد معك. اضغط السهمين: الميزان يميل</span>
+        <BalanceLiveCard />
+      </div>
+      {STATES.map(([label, w, hidden]) => (
+        <div key={label} className="lab-row lab-row--full"><span className="lab-label">{label}</span>
+          <ChartBalance {...balanceProps(w, hidden === true, false)} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function ChartsCompose() {
   // 8.8: finance (bars under HeroSurface, the stacked in a Surface —
   // Disclosure «يُكمَّل بعد الدمج»), the Tile's own sparkline, and the
@@ -247,5 +434,7 @@ export const chartSections: DomainSection[] = [
   { id: 'chart-line', name: t('lab.h.chartLine'), content: <ChartLineGarden /> },
   { id: 'chart-stacked', name: t('lab.h.chartStacked'), content: <ChartStackedGarden /> },
   { id: 'chart-compare', name: t('lab.h.chartCompare'), content: <ChartCompareGarden /> },
+  { id: 'chart-balance', name: t('lab.h.chartBalance'), content: <ChartBalanceGarden /> },
+  { id: 'chart-quad', name: t('lab.h.chartQuad'), content: <ChartQuadGarden /> },
   { id: 'charts-compose', name: t('lab.h.chartsCompose'), content: <ChartsCompose /> },
 ];

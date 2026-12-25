@@ -11,7 +11,6 @@ import type { AskLimitProps } from './AskLimit.types';
 import './AskLimit.css';
 
 export function AskLimit({
-  tone = 'neutral',
   label,
   className,
   id,
@@ -24,7 +23,7 @@ export function AskLimit({
       ref={ref}
       id={id}
       style={style}
-      className={['mds-ask-limit', `mds-ask-limit--${tone}`, className]
+      className={['mds-ask-limit', className]
         .filter(Boolean)
         .join(' ')}
       role="status"

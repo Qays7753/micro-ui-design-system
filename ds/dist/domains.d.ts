@@ -48,6 +48,8 @@ export * from './components/ChartRanked';
 export * from './components/ChartLine';
 export * from './components/ChartStacked';
 export * from './components/ChartCompare';
+export * from './components/ChartBalance';
+export * from './components/ChartQuad';
 export * from './components/OrderRow';
 export * from './components/RatingStars';
 export * from './components/RouteLine';

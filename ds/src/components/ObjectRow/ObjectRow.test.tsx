@@ -14,6 +14,47 @@ const CAPTION = ar['row.sampleCaption'].text;
 const TIME = ar['row.sampleTime'].text;
 
 describe('ObjectRow (BRIEF 23.4)', () => {
+  it('ع1 (audit): text inside the area shrinks — the side button never covers it', () => {
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    expect(css).toMatch(/\.mds-object-row-area \.mds-object-row-text \{[\s\S]*?flex-shrink: 1[\s\S]*?min-inline-size: 0/);
+  });
+
+  it('ع6/ج1-4 (audit): arrow rows never wrap — the arrow stays in the row line',
+    () => {
+      const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+      // الالتفاف ممنوع على الجذر في حالة السهم — الانكماش يسبق الالتفاف
+      const block = css.slice(css.indexOf('ج1-4'), css.indexOf('}', css.indexOf('ج1-4')));
+      expect(block).toContain('flex-wrap: nowrap');
+      // أساس النص صفر فينكمش قبل أن يدفع السهم
+      expect(css).toMatch(/svg:only-child[\s\S]*?flex-basis: 0/);
+    });
+
+  it('ع5 (audit): danger tone colors the title in the library', () => {
+    const { container } = render(
+      <ObjectRow label="سجّل الخروج" danger leading={false} />,
+    );
+    expect(container.querySelector('.mds-object-row--danger')).toBeTruthy();
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    expect(css).toMatch(/\.mds-object-row--danger \.mds-object-row-title[\s\S]*?status-problem-fg/);
+  });
+
+  it('ج1-1 (فحص المنسق): a decision row title wraps whole — no silent cut',
+    () => {
+      const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+      const block = css.split('\n.mds-object-row-area .mds-object-row-title {')[1]?.split('}')[0] ?? '';
+      expect(block).toContain('white-space: normal');
+      expect(block).toContain('text-overflow: clip');
+      // webkit: «د» لا تنفصل عن رقمها في سطر وحدها
+      expect(block).toContain('text-wrap: pretty');
+    });
+
+  it('ج1-3 (فحص المنسق): the rating row keeps the photo beside the text',
+    () => {
+      const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+      // الأيقونة محاذاة أول سطر النص، والجذر يلتف فتنزل الشارة وحدها
+      expect(css).toMatch(/mds-entity-mark[\s\S]*?align-items: flex-start/);
+    });
+
   it('renders mark, two-line text column and the end column', () => {
     const { container } = render(
       <ObjectRow label={TITLE} caption={CAPTION} value="1,245.750" trailing={TIME} />,
@@ -23,6 +64,20 @@ describe('ObjectRow (BRIEF 23.4)', () => {
     expect(container.querySelector('.mds-object-row-value')?.textContent).toBe('1,245.750');
     expect(container.querySelector('.mds-object-row-time')?.textContent).toBe(TIME);
     expect(ObjectRowStates).toContain('default');
+  });
+
+  it('ع4: a string value isolates its digit run alone — the ص/م letter stays OUTSIDE (no whole-run bdi)', () => {
+    const { container } = render(<ObjectRow label={TITLE} value="11:00 ص" />);
+    const value = container.querySelector('.mds-object-row-value') as HTMLElement;
+    expect(value.textContent).toBe('11:00 ص');
+    const bdi = value.querySelector('bdi[dir="ltr"]') as HTMLElement;
+    expect(bdi).not.toBeNull();
+    expect(bdi.textContent).toBe('11:00');
+    // and the conf95 area button carries its own pressed class (204):
+    // the press target's own computed style changes, not only the root's
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    expect(css).toContain('.mds-object-row-area--pressed');
+    expect(css).toContain('.mds-object-row-area:disabled {\n  cursor: default;\n  /* 204: شكل التعطيل');
   });
 
   it('DIAGNOSIS-PHONE #13: the caption wraps (never pushes the row out) while the title keeps its documented ellipsis', () => {
@@ -37,7 +92,7 @@ describe('ObjectRow (BRIEF 23.4)', () => {
     expect(captionBlock).toContain('white-space: normal');
     expect(captionBlock).toContain('overflow-wrap: anywhere');
     expect(captionBlock).not.toContain('white-space: nowrap');
-    const titleBlock = css.split('.mds-object-row-title {')[1]?.split('}')[0] ?? '';
+    const titleBlock = css.split('\n.mds-object-row-title {')[1]?.split('}')[0] ?? '';
     expect(titleBlock).toContain('white-space: nowrap');
     expect(titleBlock).toContain('text-overflow: ellipsis');
   });
@@ -328,5 +383,60 @@ describe('ObjectRow highlight (القرار 21، DIAGNOSIS #51)', () => {
     const plain = render(<ObjectRow label="طلبات اليوم" value="12" />);
     expect(plain.container.querySelector('.mds-object-row-hl')).toBeNull();
     expect(plain.container.querySelector('.mds-object-row-value')?.className).not.toContain('--hl');
+  });
+});
+
+describe('144 (مراجعة الهاتف): the end column\'s explicit floor — the value\'s line never clipped by the 50% cap', () => {
+  it('the end rule carries min-inline-size: min-content (an explicit floor the cap cannot clamp)', () => {
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    // at 320@200% the 50% cap clamped the column's own automatic minimum
+    // («+145.750 د», 163px nowrap, sat in a 111px slot and 3px escaped the
+    // viewport's origin edge — no scroll could reach it in RTL). The
+    // explicit min-content floor restores the rule's own words («the
+    // VALUE's own line is the floor»); the cap stays for the pathological
+    // long trailing line (its min-content stays small).
+    expect(css).toMatch(/\.mds-object-row-end\s*\{[^}]*min-inline-size:\s*min-content/s);
+    expect(css).toMatch(/\.mds-object-row-end\s*\{[^}]*max-inline-size:\s*50%/s);
+  });
+});
+
+describe('R2-C5 = R4-30 (العين الجديدة): الصف غير القابل للفتح بلا هيئة ضغط — الشكل يعد بالسلوك', () => {
+  it('the press face EXCLUDES the passive row: :active/[data-pressed]/--pressed all skip :not(--passive)', () => {
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    // The component already emitted mds-object-row--passive for rows with
+    // no onPress (a div, no pressProps, no arrow by construction), but the
+    // :active rule still painted the pressed surface on a dead row — the
+    // driver record measured identical-looking rows where only «لدى
+    // الإدارة» opens. The rule now skips the passive row entirely.
+    expect(css).toMatch(
+      /\.mds-object-row:not\(\.mds-object-row--passive\):active,\s*\n\.mds-object-row:not\(\.mds-object-row--passive\)\[data-pressed\],/s,
+    );
+    expect(css).toMatch(/\.mds-object-row:not\(\.mds-object-row--passive\)\.mds-object-row--pressed\s*\{/s);
+    expect(css).not.toMatch(/^\.mds-object-row:active,/m);
+  });
+
+  it('the passive row carries the passive class on a div — the interactive twin is a button', () => {
+    const passive = render(<ObjectRow label="الحجز 20931" caption="بانتظار السائق" />);
+    const passiveRow = passive.container.querySelector('.mds-object-row') as HTMLElement;
+    expect(passiveRow.className).toContain('mds-object-row--passive');
+    expect(passiveRow.tagName).toBe('DIV');
+    const live = render(<ObjectRow label="الحجز 20925" caption="لدى الإدارة" onPress={() => {}} />);
+    const liveRow = live.container.querySelector('.mds-object-row') as HTMLElement;
+    expect(liveRow.className).not.toContain('mds-object-row--passive');
+    expect(liveRow.tagName).toBe('BUTTON');
+  });
+
+  it('خ9 (لوحة §3.8 / C2): عمود النص بعرض محتواه ولا ينكمش — فالنهاية تنزل تحت العنوان حين لا يتّسعان، ولا يُقص العنوان بجانب المبلغ', () => {
+    // القياس بالمسبار probe-k89 على المحركين أثبت الكسر قبل الإصلاح
+    // (عنوان 175px في خانة 120px والمبلغ بجانبه على 200%) — العقد هنا
+    // في CSS: أساس عمود النص محتواه كاملاً، لا انكماش، وسقف الصف.
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    const textBlock = css.split('.mds-object-row-text {')[1]?.split('\n}')[0] ?? '';
+    expect(textBlock).toContain('flex-basis: max-content');
+    expect(textBlock).toContain('flex-shrink: 0');
+    expect(textBlock).toContain('max-inline-size: 100%');
+    // والصف يلف فتنزل النهاية تحت النص (C2.2 البند 104 باقية)
+    const rowBlock = css.split('.mds-object-row {')[1]?.split('\n}')[0] ?? '';
+    expect(rowBlock).toContain('flex-wrap: wrap');
   });
 });

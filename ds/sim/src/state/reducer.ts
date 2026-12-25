@@ -15,6 +15,8 @@ import type { OpEffect, RefundChoice } from './manageOps';
 import { collectPay, expense, ownerMoney, transfer } from './ownerForms';
 import type { CollectPayInput, ExpenseInput, NewDebt, OwnerMoneyInput, TransferInput } from './ownerForms';
 import { MARKET_BROWSE_SCREENS } from './types';
+/* البند 212ج: النوع بimport type بدل شرح import() الداخلي. */
+import type { PaymentOccurrence } from './paymentSchedule';
 import { deliveryReducer } from '../delivery/reducer';
 import { marketReducer } from './marketReducer';
 import { occurrencesOf } from './paymentSchedule';
@@ -124,7 +126,7 @@ function withClosedOccurrence(
   // الحارس: دفعة مدفوعة لا تُدفع ثانية (منع التكرار من الحالة).
   if (existing?.state === 'paid') return state;
   void movementIds;
-  const rec: import('./paymentSchedule').PaymentOccurrence = existing
+  const rec: PaymentOccurrence = existing
     ? { ...existing, state: 'paid', linkedMovementId: payMovementId }
     : {
         id: `${occurrence.scheduleId}:${occurrence.dueOn}`,
@@ -519,6 +521,14 @@ export function reducer(state: SimState, action: SimAction): SimState {
         },
       };
     }
+    case 'movement/undo': {
+      /* ك11 (رحلة اسأل §6): «تراجع» يعكس عملية الرحلة الواحدة — الحركة
+       * نفسها تُرفع فتعود الأرصدة كما كانت (فعل واحد، عكس واحد). لا
+       * يمسّ ديناً ولا طلباً: حركات الرحلة بلا ربط. */
+      const m = state.movements.find((x) => x.id === action.id);
+      if (!m || !m.saved) return state;
+      return { ...state, movements: state.movements.filter((x) => x.id !== action.id) };
+    }
     case 'draft/save': {
       // Promoting the unsaved draft (س6: after saving the AskDraftCard the
       // movement joins the data and every balance changes).
@@ -660,7 +670,7 @@ export function reducer(state: SimState, action: SimAction): SimState {
                 ...o,
                 state: 'open' as const,
                 linkedMovementId: null,
-              } as import('./paymentSchedule').PaymentOccurrence)
+              } as PaymentOccurrence)
             : o,
         ),
       };
@@ -670,7 +680,7 @@ export function reducer(state: SimState, action: SimAction): SimState {
       const existing = state.paymentOccurrences.find(
         (o) => o.scheduleId === action.scheduleId && o.dueOn === action.dueOn,
       );
-      const rec: import('./paymentSchedule').PaymentOccurrence = existing
+      const rec: PaymentOccurrence = existing
         ? { ...existing, state: 'skipped' }
         : {
             id: `${action.scheduleId}:${action.dueOn}`,

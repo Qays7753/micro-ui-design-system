@@ -18,6 +18,9 @@ import type {
   SimNotification,
   SimRole,
 } from '../data/types';
+/* البند 212ج: استيراد الأنواع بimport type بدل شروح import() داخلية
+   (consistent-type-imports) — الأنواع وحدها فلا دورة تشغيل. */
+import type { PaymentOccurrence, PaymentSchedule } from './paymentSchedule';
 import type { AskResult } from '../ask/types';
 import type { Booking, BookingDriver } from '../data/bookings';
 import type { Product } from '../data/products';
@@ -403,7 +406,7 @@ export interface ReviewSnapshot {
   movements: readonly Movement[];
   /** أمر 24/12 (ج1): تراجع جواب الدفعات يعيد سجلاتها مع الحركات
    *  — تعود الدفعات مفتوحة بعد التراجع (لا سجل مدفوع بلا حركته). */
-  paymentOccurrences: readonly import('./paymentSchedule').PaymentOccurrence[];
+  paymentOccurrences: readonly PaymentOccurrence[];
 }
 
 export interface SimState {
@@ -416,8 +419,8 @@ export interface SimState {
 
   /** «مواعيد الدفع» (0.20.0 — القرار 81ج): جدولا payment_schedule
    *  وpayment_occurrence (بيانات عادية R-17، تذكير لا قيد — PS-2). */
-  paymentSchedules: import('./paymentSchedule').PaymentSchedule[];
-  paymentOccurrences: import('./paymentSchedule').PaymentOccurrence[];
+  paymentSchedules: PaymentSchedule[];
+  paymentOccurrences: PaymentOccurrence[];
   /** «راجع فلوسك» (الجزء 3 — القرار 81ج): أجوبة الخطوات تُحفظ فوراً
    *  بعمليتها (L15)، و«آخر مراجعة» عند «إنهاء» وحده (§3.4). */
   reviews: {
@@ -568,6 +571,9 @@ export type SimAction =
   | { type: 'amountsHidden/set'; hidden: boolean }
   | { type: 'dashboard/period'; period: 'week' | 'month' | 'year' | 'sinceStart' }
   | { type: 'movement/save'; input: MovementInput }
+  /* ك11 (رحلة اسأل §6): «تراجع» — من Toast ومن الإيصال سواء؛ يعكس
+   * عملية الرحلة الواحدة بالفعل نفسه فيعود الرصيم كما كان. */
+  | { type: 'movement/undo'; id: string }
   /* ── نماذج العمليات (P-63/P-64/P-65/P-66 — الوكيل الثالث 0.18.0):
    *  المنطق النقي في ownerForms.ts والتنفيذ بأسطر قليلة في reducer.ts. ── */
   /* ── «راجع فلوسك» (الجزء 3 — القرار 81ج) ─────────────────────────── */
@@ -677,9 +683,9 @@ export type SimAction =
   | { type: 'invite/arm' } // ح41: InviteGate يسلّح الدعوة عند دخول «مشروعي الآن»
   | { type: 'invite/end'; day: string } // ح41: onInviteEnd — آخر يوم للدعوة (مرة في اليوم)
   | { type: 'order/track'; id: string } // P-21: OP-TRACKER-ADD
-  | { type: 'paymentSchedule/add'; input: import('./paymentSchedule').PaymentSchedule }
+  | { type: 'paymentSchedule/add'; input: PaymentSchedule }
   | { type: 'paymentSchedule/stop'; id: string; stoppedOn: string }
-  | { type: 'paymentSchedule/edit'; id: string; patch: Partial<import('./paymentSchedule').PaymentSchedule> }
+  | { type: 'paymentSchedule/edit'; id: string; patch: Partial<PaymentSchedule> }
   | { type: 'paymentOccurrence/skip'; scheduleId: string; dueOn: string }
   | { type: 'paymentOccurrence/reopen'; scheduleId: string; dueOn: string }
   /* ── conf91 ج3: الحساب الذري والفائتات (PS-4/PS-7) ── */

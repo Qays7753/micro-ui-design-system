@@ -24,6 +24,8 @@ import {
 } from '@micro/ds';
 import { SIM_TODAY } from '../../../data/types';
 import type { FundId } from '../../../data/types';
+/* البند 212ج: النوع بimport type بدل شرح import() الداخلي. */
+import type { ScheduleOcc } from './ExpenseForm';
 import { lastUsedFund } from '../../../data';
 import { moneyText } from '../../parts';
 import { useSim, useSimDispatch } from '../../../state/store';
@@ -45,7 +47,7 @@ export function CollectPayForm({
   /** conf93 ج1: «دفعت» على دفعة دين «عليك» — تعبئة السداد
    *  والحفظ يمر بـform/collectPay بoccurrence: السداد وإغلاق
    *  الدفعة في معاملة reducer واحدة. */
-  scheduleOcc?: import('./ExpenseForm').ScheduleOcc | null;
+  scheduleOcc?: ScheduleOcc | null;
 }) {
   const dispatch = useSimDispatch();
   const state = useSim();

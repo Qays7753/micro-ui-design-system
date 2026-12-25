@@ -780,12 +780,6 @@ body {
   max-width: 100%;
 }
 
-/* القرار 79أ: صف المحفظة تحت شبكة «فلوسك» — المسافة عن الشبكة
-   layout.surface-to-surface 12 (المرجع §1: جدول «صف المحفظة»). */
-.sim-funds-wallet {
-  margin-block-start: var(--mds-layout-surface-to-surface);
-}
-
 /* القرار 75 (ج.2): عنصرا «اليوم» و«غداً» داخل السطح — الرباعية
    type.label (الصنف المشترك من المكتبة) بلون text-secondary، و«اليوم»
    بالتراكوتا (القرار 21)؛ حشوته من رموز المسافات وحشوة الصف، والعنصر
@@ -842,8 +836,31 @@ body {
   color: var(--mds-color-text-primary);
 }
 
+/* القرار 85 §2.1 (جولة 0.20.0): رأس اليوم «دخل» و«خرج» — الكلمتان
+   عاديتان (label-strong بلون text-primary) ومبلغ كلٍّ منهما بلون معناه
+   من Money/direction نفسها (أخضر/بترولي — الشاشة لا تختار لوناً)،
+   والمجموعان وحدة قراءة واحدة: إن لم يتسعا نزلا كاملين تحت التاريخ
+   (flex-wrap أعلاه يلف المجموعة كلها)، ومع إخفاء المبالغ يختفيان من
+   الشاشة أصلاً (§6) فلا قاعدة إخفاء هنا. */
+.sim-mov-head__sums {
+  display: flex;
+  align-items: baseline;
+  gap: var(--mds-space-12);
+  flex-wrap: wrap;
+}
+
 .sim-mov-head__sum {
-  color: var(--mds-color-text-secondary);
+  display: flex;
+  align-items: baseline;
+  gap: var(--mds-space-4);
+}
+
+.sim-mov-head__word {
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  color: var(--mds-color-text-primary);
 }
 
 /* A form's markers sit between its real fields. */
@@ -991,7 +1008,7 @@ body {
 /* جولة المستخدم: a form's help line that is an ERROR (the save's reason) —
    signal color from the tokens, never raw. */
 .sim-form-help--error {
-  color: var(--mds-color-text-signal);
+  color: var(--mds-color-brand-signal-text);
 }
 
 /* جولة المستخدم: a tappable marker card (the needs-you/الآن cards) — the
@@ -1033,7 +1050,7 @@ button.sim-later--tap {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--mds-layout-element-to-element);
+  gap: var(--mds-space-8);
   padding-block: var(--mds-layout-field-to-field);
 }
 .sim-driver-head__name {
@@ -1053,9 +1070,9 @@ button.sim-later--tap {
   display: inline-block;
   width: 8px;
   height: 8px;
-  border-radius: var(--mds-r-full);
+  border-radius: var(--mds-radius-full);
   background: var(--mds-color-brand-anchor);
-  border: 2px solid var(--mds-color-surface-card);
+  border: 2px solid var(--mds-color-surface);
 }
 
 /* جولة المستخدم: Ask's temporary answer rendering (the Ask vocabulary's
@@ -1070,11 +1087,11 @@ button.sim-later--tap {
 .sim-ask-computed {
   display: flex;
   flex-direction: column;
-  gap: var(--mds-layout-element-to-element);
+  gap: var(--mds-space-8);
 }
 .sim-ask-computed .sim-money {
-  font-family: var(--mds-type-money-font);
-  font-size: var(--mds-type-money-size);
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
   color: var(--mds-color-text-primary);
 }
 .sim-ask-source {
@@ -1255,18 +1272,6 @@ button.sim-later--tap {
   margin-block-end: var(--mds-layout-row-line-gap);
 }
 
-/* ح27 — زر «تراجع» داخل Toast: نص أبيض بلا خلفية، منطقة لمس 48. */
-.sim-toast-undo {
-  background: none;
-  border: none;
-  color: inherit;
-  font: inherit;
-  font-weight: 600;
-  padding: 0 var(--mds-layout-row-padding-inline);
-  min-height: 48px;
-  cursor: pointer;
-}
-
 /* M9 — الرسم التجريبي في المختبر (أعمدة بأصل خط الصفر) والمسار والدفع
    والانتهاء — أحجام موضعية للمختبر فقط. */
 .sim-chart__bars {
@@ -1302,8 +1307,10 @@ button.sim-later--tap {
 .sim-expiry { display: flex; gap: var(--mds-space-8); align-items: center; flex-wrap: wrap; }
 
 /* ح39 — صنف زر «إظهار المزيد» اليدوي (.sim-expand__toggle) حُذف في
-   التنظيف (الجدول 1ج): ورقة الطلب صارت تؤلّف Disclosure المكتبة، وأداة
-   useExpandInPlace بقيت لمختبر الحركة وحده (أصنافه في motion.css). */
+   التنظيف (الجدول 1ج): أوراق المحاكاة تؤلّف Disclosure المكتبة (لا
+   حركة ارتفاع — §1.26-5)، وحُذفت ورقة الطلب التي كانت تحمله معه
+   (NewOrderSheet ميتة منذ 80ب — أمر 24/12)، وأداة useExpandInPlace
+   بقيت لمختبر الحركة وحده (أصنافه في motion.css). */
 
 /* M10 — فحص الرمز (§10.4): شبكة 192 مع حدود الإزاحة 32، وصفوف التفكير
    والاستماع والهدف التجريبي للوصول. */
@@ -1512,12 +1519,6 @@ button.sim-later--tap {
   gap: var(--mds-layout-row-line-gap);
 }
 
-/* القرار 75 (ح): «سجّل الخروج» مجموعة وحدها في آخر اللوحة — نصه بلون
-   المشكلة (status-problem-fg) كما في رسمة المرجع؛ الأيقونة تبقى
-   ثانوية (اللون للنص وحده). */
-.sim-account-signout .mds-object-row-title {
-  color: var(--mds-color-status-problem-fg);
-}
 .sim-settings-reason {
   margin: 0;
   color: var(--mds-color-text-secondary);
@@ -1859,7 +1860,7 @@ button.sim-later--tap {
 /* 5.5د: ثم space-16 ثم سطر الإصدار. */
 .sim-account-version {
   margin: var(--mds-space-16) 0 0;
-  color: var(--mds-color-text-tertiary);
+  color: var(--mds-color-text-secondary);
 }
 
 /* 5.5أ: «قدّم كسائق» بلون الحبر (brand-text) — صف الواجهة الجديدة. */
@@ -1902,32 +1903,6 @@ button.sim-later--tap {
 /* رقاقة «المفضلون» تبديلاً (التشغيل والإطفاء ليس خلية — الملحق ب):
    شكل رقاقة الفلر بمساحة لمس touch-min، والمشغّلة بلون المرساة
    كالمحدد من الرقائق (aria-pressed). */
-.sim-fav-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--mds-layout-chip-gap);
-  box-sizing: border-box;
-  min-height: var(--mds-size-touch-min);
-  padding-block: calc((var(--mds-size-touch-min) - var(--mds-size-chip)) / 2);
-  padding-inline: 14px;
-  border: 0;
-  border-radius: 999px;
-  background-color: var(--mds-color-surface);
-  box-shadow: inset 0 0 0 var(--mds-border-hairline) var(--mds-color-surface-edge);
-  font-family: var(--mds-type-label-strong-font);
-  font-size: var(--mds-type-label-strong-size);
-  line-height: var(--mds-type-label-strong-line);
-  font-weight: var(--mds-type-label-strong-weight);
-  color: var(--mds-color-text-primary);
-}
-
-.sim-fav-toggle--on {
-  color: var(--mds-color-on-anchor);
-  background-color: var(--mds-color-brand-anchor);
-  box-shadow: none;
-}
-
 /* الشبكة: عمودان على الهاتف (2.1.1) وواحد بخط 200%.
    الحد الأدنى للعمود من الرموز (--mds-size-tile-min-width = 158):
    عند 360 بهامش شاشة 16×2 يبقى 328 للمحتوى، وعمودا 158 مع فجوة
@@ -2279,19 +2254,6 @@ button.sim-later--tap {
   margin-block: var(--mds-space-8) 0;
 }
 
-/* صف قرار «بانتظار قرارك» (O-09): الصف وزره جنبًا إلى جنب — زر داخل زر
-   ممنوع في HTML فالزر خارج الصف القابل للضغط. */
-.sim-needs-row {
-  display: flex;
-  align-items: center;
-  gap: var(--mds-space-8);
-}
-
-.sim-needs-row > .mds-object-row {
-  flex: 1;
-  min-width: 0;
-}
-
 /* ── المجموعة 4: مبالغ السائقين (O-15) والإدارة (A-01) ─────────────── */
 
 .sim-admin-links {
@@ -2491,12 +2453,12 @@ button.sim-later--tap {
 .sim-apply-price {
   width: 96px;
   padding: var(--mds-space-4) var(--mds-space-8);
-  border: 1px solid var(--mds-color-border-strong);
-  border-radius: var(--mds-radius-control, 10px);
+  border: 1px solid var(--mds-color-border-field);
+  border-radius: var(--mds-radius-entity-44);
   font-family: var(--mds-type-body-strong-font);
   font-variant-numeric: tabular-nums;
   text-align: start;
-  background: var(--mds-color-surface-canvas);
+  background: var(--mds-color-canvas);
   color: var(--mds-color-text-primary);
 }
 
@@ -2700,46 +2662,10 @@ button.sim-later--tap {
   white-space: nowrap;
 }
 
-/* ف4/ف15: المسودة — الصندوق الوحيد في المحادثة: surface-well بلا
-   إطار وradius.lg وحشوة space.16، صفوف مفتاح/قيمة (caption وbody)،
-   «—» بجانب اسمها، وأزرار sm (لا زر بعرض الشاشة). */
-.sim-ask-draft {
-  display: flex;
-  flex-direction: column;
-  gap: var(--mds-space-8);
-  padding: var(--mds-space-16);
-  border-radius: var(--mds-radius-lg);
-  background-color: var(--mds-color-surface-well);
-}
-
-.sim-ask-draft-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--mds-space-8);
-  min-width: 0;
-}
-
-.sim-ask-draft-key {
-  flex: none;
-  font-family: var(--mds-type-caption-font);
-  font-size: var(--mds-type-caption-size);
-  line-height: var(--mds-type-caption-line);
-  color: var(--mds-color-text-secondary);
-}
-
-.sim-ask-draft-val {
-  min-width: 0;
-  font-family: var(--mds-type-body-font);
-  font-size: var(--mds-type-body-size);
-  line-height: var(--mds-type-body-line);
-  color: var(--mds-color-text-primary);
-}
-
-.sim-ask-draft-actions {
-  display: flex;
-  gap: var(--mds-space-8);
-}
+/* ف4/ف15 (المسودة القديمة sim-ask-draft): حُذفت كاملة (ك15) — بطاقة
+   التأكيد الآن مكوّن المكتبة نفسه AskDraftCard (رحلة اسأل §5) ولا
+   نسخة يدوية في المحاكاة ولا قاعدة sim تغيّر شكل مكوّن (أولوية
+   المالك). */
 
 .sim-barsearch-hit {
   font-weight: 600;
@@ -2889,20 +2815,6 @@ button.sim-later--tap {
   display: inline;
 }
 
-/* §4.5: صف «لوحة المؤشرات» تحت رسم «دخل هذا الأسبوع» بـ12 — جسم
-   الشاشة يجمع أولاده بمسافة قسم (32) فيُعوَّض الفرق بهامش سالب من
-   الرمزين لا رقم خام (نمط القرار 75د نفسه). */
-.sim-finance-indicators-row {
-  margin-block-start: calc(
-    -1 * (var(--mds-layout-section-to-section) - var(--mds-layout-surface-to-surface))
-  );
-}
-
-/* §4.5: أيقونة صف «لوحة المؤشرات» في «المالية» بلون ثانوي. */
-.sim-finance-indicators-icon {
-  color: var(--mds-color-text-secondary);
-}
-
 /* ── «منتجاتي» (P-22/P-23 — الكونسبت §9) ─────────────────────────────── */
 
 /* P-23 صف المكوّن: «المكوّن» يأخذ الباقي و«التكلفة» بعرض 120 وزر الحذف
@@ -2978,4 +2890,13 @@ button.sim-later--tap {
   font-size: var(--mds-type-caption-size);
   color: var(--mds-color-text-secondary);
   margin-block: var(--mds-space-4) var(--mds-space-8);
+}
+
+/* القرار 88 (بطاقات المال §3/M06 — MICRO-MONEY-TILES-1.0): صندوق واحد —
+   «الكاش» بعرض الصف كله فوق «لك» و«عليك». خطّا الشبكة (1 و-) من بنية
+   الشبكة نفسها لا قيمة تصميم، وشبكة المكتبة عمودان minmax(0,1fr) —
+   الصنف من المضيف على البطاقة الأولى وحده. (بذرّة 0.20.0 صندوقان،
+   والصنف لا يركب إلا حين يصبح الصندوق واحداً.) */
+#finance-funds .mds-tile-grid > .sim-money-tile-span-row {
+  grid-column: 1 / -1;
 }

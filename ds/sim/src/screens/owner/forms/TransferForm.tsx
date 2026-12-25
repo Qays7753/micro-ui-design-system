@@ -51,7 +51,9 @@ export function TransferForm({ onDismiss }: { onDismiss: () => void }) {
   return (
     <Sheet label="تحويل" variant="form" onDismiss={onDismiss} onClosed={() => dispatch({ type: 'ui/land/activate' })}>
       <FormBody>
-        {/* 2. الاتجاه: المختاران + أيقونة التبديل بينهما تقلب فورًا (P-66). */}
+        {/* 2. الاتجاه: المختاران + زر التبديل بينهما يقلب فورًا (P-66).
+            القرار 85 §4: زر التبديل arrows-down-up (swap-funds) — يبدّل
+            المكان ولا يحوّل (سهم التحويل كان يقول ما لا يفعله). */}
         <FundPicker label="من" direction="transfer" items={fundOptions} value={from} onChange={(v) => setFrom(v as FundId)} />
         <IconButton
           label="تبديل الصندوقين"
@@ -61,8 +63,6 @@ export function TransferForm({ onDismiss }: { onDismiss: () => void }) {
             setTo(f);
           }}
         >
-          {/* القرار 85 §4: زر التبديل يبدّل المكان ولا يحوّل —
-              arrows-down-up لا سهمي التحويل. */}
           <SwapFundsIcon size={24} />
         </IconButton>
         <FundPicker

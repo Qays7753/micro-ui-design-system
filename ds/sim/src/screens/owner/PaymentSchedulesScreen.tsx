@@ -123,19 +123,27 @@ export function PaymentSchedulesScreen() {
 
   return (
     <div data-sim-screen-body="paymentSchedules">
-      {/* conf93 ج3-1: رأس صفحة فرعية برجوع كباقي الشاشات. */}
+      {/* conf94 ب2-1: الرأس الفرعي (ContextBar) هو العنوان
+       *  الوحيد — عنوان section الكبير تحته كان مكررًا.
+       *  ب2-2: الجسم بsim-screen__body — هامش باقي الشاشات
+       *  الفرعية ومسافاتها، لا قيم جديدة. */}
       <ContextBar
         label="مواعيد الدفع"
         leading={
           <IconButton
-            label="رجوع إلى الرئيسية"
-            onPress={() => screenDispatch({ type: 'ui/screen', id: 'home' } as never)}
+            label="رجوع"
+            /* conf96 ب1-3: زر الرجوع يعود إلى الشاشة التي
+             *  فُتحت منها مواعيد الدفع (المالية أو «راجع
+             *  فلوسك» أو الرئيسية) بـui/back كباقي الشاشات
+             *  الفرعية (ContextBarShell نفسها) — لا قفزًا
+             *  ثابتًا إلى الرئيسية. */
+            onPress={() => screenDispatch({ type: 'ui/back' } as never)}
           >
             <BackIcon size={20} />
           </IconButton>
         }
       />
-      <p className="mds-type-title-section">مواعيد الدفع</p>
+      <div className="sim-screen__body">
       {/* 3.1-2: ثلاثة أسطر في Surface — «رصيدك» و«عليك حتى آخر
           الشهر» و«يبقى بعدها». السالب «ينقصك» بنغمة waiting. */}
       <Surface>
@@ -144,14 +152,20 @@ export function PaymentSchedulesScreen() {
             balanceKnown
               ? [
                   { label: 'رصيدك', value: <Money value={fmt(balanceNow!)} /> },
-                  { label: `عليك حتى ${endOfMonthDisplay}`, value: <Money value={fmt(owing)} /> },
+                  /* القرار 85 §2.3: «عليك حتى آخر الشهر» —
+                      كله عليك فبترولي (direction="out"). */
+                  { label: `عليك حتى ${endOfMonthDisplay}`, value: <Money value={fmt(owing)} direction="out" /> },
                   {
                     label: remains !== null && remains < 0 ? 'ينقصك' : 'يبقى بعدها',
                     value:
                       remains !== null ? (
-                        <span className={remains < 0 ? 'sim-remain--negative' : undefined}>
-                          <Money value={fmt(Math.abs(remains))} />
-                        </span>
+                        /* القرار 85 §2.3: «ينقصك» أحمر بلا
+                         * «−» (direction="loss") — كان
+                         * span بصنف محاكاة بلا قاعدة. */
+                        <Money
+                          value={fmt(Math.abs(remains))}
+                          direction={remains < 0 ? 'loss' : undefined}
+                        />
                       ) : (
                         <span>—</span>
                       ),
@@ -160,7 +174,7 @@ export function PaymentSchedulesScreen() {
               : [
                   /* L10 (conf92): صندوق غير معروف الرصيد — سطر
                      «عليك حتى …» وحده، لا «رصيدك» ولا «يبقى بعدها». */
-                  { label: `عليك حتى ${endOfMonthDisplay}`, value: <Money value={fmt(owing)} /> },
+                  { label: `عليك حتى ${endOfMonthDisplay}`, value: <Money value={fmt(owing)} direction="out" /> },
                 ]
           }
         />
@@ -174,58 +188,99 @@ export function PaymentSchedulesScreen() {
         <p className="sim-form-help">دفعت كل مواعيد هذا الشهر.</p>
       ) : null}
 
-      {/* 3.1-3: المجموعات — ما فات بنغمة waiting لا أحمر */}
+      {/* conf94 ب2-3: صفوف كل مجموعة داخل Surface واحدة
+          بفواصل المكتبة (كباقي قوائم المالية — BalancesScreen)،
+          وب2-4 مسافة المجموعات من gap الجسم القياسي
+          (--mds-layout-section-to-section). ما فات بنغمة
+          waiting لا أحمر (3.1-4). */}
       {groups.map((g) => (
         <Section key={g.kind} label={GROUP_LABELS[g.kind]} caption={g.items.length}>
-          {g.items.map((o) => {
-            const schedule = state.paymentSchedules.find((p) => p.id === o.scheduleId);
-            const overdue = o.dueOn < SIM_TODAY;
-            return (
-              <ObjectRow
-                key={o.id}
-                label={nameOf(o)}
-                caption={
-                  <span className={overdue ? 'sim-date--waiting' : undefined}>
-                    {`${dateDisplay(o.dueOn) ?? '—'}${schedule?.repeat === 'monthly' ? ' · كل شهر' : ''}${schedule?.source === 'debt' ? ' · دين مورّد' : ''}`}
-                  </span>
-                }
-                value={<Money value={fmt(o.amount)} flow="out" />}
-                leading={false}
-                trailing={
-                  o.state === 'open' ? (
-                    /* ج1-2/ج3-2: زر «دفعت» في نهاية كل صف مفتوح —
-                       يفتح نموذج المصروف/السداد القائم معبّأً. */
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      onPress={() => {
-                        const w = schedule ? lapsedWindow(schedule, state.paymentOccurrences, SIM_TODAY) : null;
-                        if (w && o.dueOn === w.lastDueOn) setLapsedAsk(schedule!);
-                        else setPayingOcc(o);
-                      }}
-                    >
-                      دفعت
-                    </Button>
-                  ) : undefined
-                }
-                onPress={() => {
-                  // 3.1-4: ضغط الصف يفتح تفاصيله. سؤال الانقطاع
-                  // (2.6) أولًا عند شهرين فاتا أو أكثر.
-                  const w = schedule ? lapsedWindow(schedule, state.paymentOccurrences, SIM_TODAY) : null;
-                  if (w && o.dueOn === w.lastDueOn) setLapsedAsk(schedule!);
-                  else setOpenOcc(o);
-                }}
-              />
-            );
-          })}
+          {/* conf96 ب1-4: هامش الصفوف كـ«المالية» و«الأرصدة» —
+              density="list" (padding-inline: 0 والصف يحمل
+              16 نفسه) فيبدأ النص على 16 من حافة البطاقة،
+              والفاصل الشعري من المكتبة (.mds-surface--list)
+              بدل غلاف بلا قاعدة. */}
+          <Surface density="list">
+            <div>
+              {g.items.map((o) => {
+                const schedule = state.paymentSchedules.find((p) => p.id === o.scheduleId);
+                const overdue = o.dueOn < SIM_TODAY;
+                return (
+                  <ObjectRow
+                    key={o.id}
+                    label={nameOf(o)}
+                    caption={
+                      /* القرار 85 §2.3: شارة «فات موعده»
+                       *  الكهرمانية على الصف الفائت (كان
+                       *  التاريخ نفسه ملوّنًا بWaiting). */
+                      <span>
+                        {`${dateDisplay(o.dueOn) ?? '—'}${schedule?.repeat === 'monthly' ? ' · كل شهر' : ''}${schedule?.source === 'debt' ? ' · دين مورّد' : ''}`}
+                      </span>
+                    }
+                    /* القرار 85 §2.3: كل صف دفع «عليك» —
+                     *  دائرة بترولية ولونها عبر direction
+                     *  وحده، والشاشة لا تختار لونًا. */
+                    value={<Money value={fmt(o.amount)} direction="out" />}
+                    leading={false}
+                    trailing={
+                      o.state === 'open' ? (
+                        /* conf96 ب1-1 (عطل «دفعت» — المنسق 48953b60a):
+                         *  مصفوفة trailing — الشارة والزر عنصران
+                         *  مباشران لا span لافّ. كشف ObjectRow
+                         *  (isReactElementWithPress على عناصر
+                         *  المصفوفة) يرى زر «دفعت» فيصير الجذر div
+                         *  ومنطقة الصف button وحدها، والزر شقيق —
+                         *  لا زر داخل زر، ولمسة «دفعت» تفتح النموذج
+                         *  وحده. الترتيب الظاهر كما كان: الشارة فوق
+                         *  الزر (عمود md-object-row-end بgap
+                         *  الصف). ج1-2/ج3-2: الزر يفتح نموذج
+                         *  المصروف/السداد معبّأً. */
+                        [
+                          /* القرار 85 §2.3/§5: الشارة الكهرمانية
+                           *  للفائت — على السطر الثاني آخر العمود،
+                           *  لا تُقص (StatusBadge من المكتبة وحده). */
+                          overdue ? (
+                            /* conf97 ب1-2: مفتاح للشارة — مصفوفة
+                             *  trailing تطلق تحذير React عن key
+                             *  ناقص للعنصر الشرطي الأول. */
+                            <StatusBadge key="overdue" tone="waiting" label="فات موعده" />
+                          ) : null,
+                          <Button
+                            key="pay"
+                            variant="secondary"
+                            size="sm"
+                            onPress={() => {
+                              const w = schedule ? lapsedWindow(schedule, state.paymentOccurrences, SIM_TODAY) : null;
+                              if (w && o.dueOn === w.lastDueOn) setLapsedAsk(schedule!);
+                              else setPayingOcc(o);
+                            }}
+                          >
+                            دفعت
+                          </Button>,
+                        ]
+                      ) : undefined
+                    }
+                    onPress={() => {
+                      // 3.1-4: ضغط الصف يفتح تفاصيله. سؤال الانقطاع
+                      // (2.6) أولًا عند شهرين فاتا أو أكثر.
+                      const w = schedule ? lapsedWindow(schedule, state.paymentOccurrences, SIM_TODAY) : null;
+                      if (w && o.dueOn === w.lastDueOn) setLapsedAsk(schedule!);
+                      else setOpenOcc(o);
+                    }}
+                  />
+                );
+              })}
+            </div>
+          </Surface>
         </Section>
       ))}
 
       {/* التنبيه القريب (2.7): لا مدخل في «يحتاجك» هذه الجولة —
           تُفتح المداخل في 0.20.0. */}
 
-      {/* 3.1-5: «أضف موعداً» زر أساسي في ActionBar */}
-      <ActionBar label="أضف موعداً" onPress={() => setAdding(true)} />
+        {/* 3.1-5: «أضف موعداً» زر أساسي في ActionBar */}
+        <ActionBar label="أضف موعداً" onPress={() => setAdding(true)} />
+      </div>
 
       {adding ? <AddScheduleSheet onDone={() => setAdding(false)} /> : null}
       {payingOcc ? (
@@ -423,7 +478,9 @@ function OccurrenceSheet({
     <Sheet label={schedule?.name ?? 'دفعة'} variant="form" onDismiss={onDone}>
       <ObjectRow
         label={`${dateDisplay(occ.dueOn) ?? '—'}${schedule?.repeat === 'monthly' ? ' · كل شهر' : ''}`}
-        value={<Money value={fmt(occ.amount)} flow="out" />}
+        /* القرار 85 §2.3: الدين نفسه بلون واحد في
+         *  الصف والورقة (ف5) — direction وحده. */
+        value={<Money value={fmt(occ.amount)} direction="out" />}
         leading={false}
       />
       {occ.state === 'paid' ? (
@@ -531,21 +588,19 @@ function LapsedAskSheet({ schedule, onDone }: { schedule: PaymentSchedule; onDon
     return (
       <Sheet label="اختر ما دفعت" variant="form" onDismiss={() => setPicking(false)}>
         {past.map((o) => (
-          <button
+          /* conf94 ب2-5: خيار الدفعة بمكوّن Checkbox الحقيقي —
+             لا صنف .mds- على عنصر خام. */
+          <Checkbox
             key={o.id}
-            type="button"
-            className={`mds-checkbox${chosen.has(o.id) ? ' mds-checkbox--selected' : ''}`}
-            role="checkbox"
-            aria-checked={chosen.has(o.id)}
-            onClick={() => {
+            label={`${dateDisplay(o.dueOn) ?? '—'} · ${o.amount / 1000} د`}
+            selected={chosen.has(o.id)}
+            onChange={(v) => {
               const next = new Set(chosen);
-              if (next.has(o.id)) next.delete(o.id);
-              else next.add(o.id);
+              if (v) next.add(o.id);
+              else next.delete(o.id);
               setChosen(next);
             }}
-          >
-            {`${dateDisplay(o.dueOn) ?? '—'} · ${o.amount / 1000} د`}
-          </button>
+          />
         ))}
         <ActionBar
           label="حفظ"

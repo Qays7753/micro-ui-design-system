@@ -126,4 +126,21 @@ describe('DebtCard §8-2 (القرار 85)', () => {
     const baseCss = readFileSync(join(__dirname, '../../base.css'), 'utf8');
     expect(baseCss).toMatch(/\.mds-clamp-2\s*\{[^}]*line-clamp:\s*2/s);
   });
+
+  it('§6 (البند 192): hidden amounts — the debt circle beside the amount rests gray, its shape intact', () => {
+    const { container } = render(
+      <AmountVisibilityProvider hidden>
+        <DebtCard label="أ" value={5} debt="owed-to-you" paid={1} total={5} />
+      </AmountVisibilityProvider>,
+    );
+    expect(container.querySelector('.mds-debt-card--amounts-hidden')).not.toBeNull();
+    // the circle's own modifier stays — the filled shape still reads
+    expect(container.querySelector('.mds-debt-card-circle--in')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'DebtCard.css'), 'utf8');
+    const inIdx = css.indexOf('.mds-debt-card-circle--in');
+    const hiddenIdx = css.indexOf('.mds-debt-card--amounts-hidden .mds-debt-card-circle');
+    expect(inIdx).toBeGreaterThan(-1);
+    expect(hiddenIdx).toBeGreaterThan(inIdx);
+    expect(css).toMatch(/\.mds-debt-card--amounts-hidden \.mds-debt-card-circle\s*\{[^}]*--mds-color-text-secondary/s);
+  });
 });
