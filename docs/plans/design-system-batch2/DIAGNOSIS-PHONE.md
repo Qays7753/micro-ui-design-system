@@ -1843,3 +1843,4 @@
 - **صاحب الملف:** الوكيل الأول (المكوّنات الثلاثة ومساحة ds/src عنده).
 - **المطلوب عند الأول:** إعادة تسمية الأصناف إلى نمط الشرطة الواحدة (مثل mds-step-list-circle وmds-start-art-frame وmds-start-card-art-choice) في CSS وtsx معاً — بلا أي تغيير تصميم، ثم lint صفر.
 - **الحالة:** مفتوحة عند الوكيل الأول. دليل الثالث: `npx stylelint src/components/StartArt/StartArt.css src/components/StartCard/StartCard.css src/components/StepList/StepList.css` يخرج «32 problems (32 errors, 0 warnings)» على الشجرة النقية.
+- **تحديث (الثالث، بعد دمج 8d6132ea4):** انضم `src/components/PhotoCrop/PhotoCrop.css` (57d9ee8cc) بالنمط نفسه فارتفع العدد إلى 50 خطأ (`ds/npm run lint` — «50 problems (50 errors, 0 warnings)»)؛ ملفات الثالث الأربعة هذه الجولة نظيفة lint وtypecheck.
