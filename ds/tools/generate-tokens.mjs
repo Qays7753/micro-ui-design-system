@@ -64,6 +64,11 @@ const MOTION_MS_KEYS = new Set([
   'overlap', 'flash', 'appear', 'morph', 'labels-in',
   'fill', 'dot', 'dot-delay', 'text', 'text-delay',
   'step', 'duration',
+  // chart-kit durations (micro-r5/1-components, القرار 91 — batch 25/12):
+  // balance وchange وgrow وring وwave — كانت تولَّد بلا وحدة فماتت
+  // الحركات عند حساب القيمة (480 بلا ms زمنٌ غير صالح)، والنموذج يمررها
+  // إلى transition/animation مباشرة فتوجب وحدة ms.
+  'balance', 'change', 'grow', 'ring', 'wave',
   // skeleton / toast
   'pulse', 'to-content',
   // dot / keyboard / time / tier
