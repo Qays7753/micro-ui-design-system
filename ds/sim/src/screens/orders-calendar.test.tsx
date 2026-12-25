@@ -43,7 +43,14 @@ async function press(el: Element) {
   const target = el.closest('button') ?? el;
   fireEvent.pointerDown(target, { pointerId: 1 });
   fireEvent.pointerUp(target, { pointerId: 1 });
-  fireEvent.click(target);
+  /* البند 199 (DIAGNOSIS): نقرة اللمس الحقيقية تولّد نقرتها بصورة
+     تفصيل ≥ 1 (أصداء اللمسة)، وفحص ف1 في usePress يتجاهلها حتماً —
+     أما نقرة jsdom المجردة (تفصيل 0) فتسلك مسار لوحة المفاتيح وتعتمد
+     على نافذة 100ms بعد الإفلات التي تنقضي عشوائياً تحت ضغط الجهاز
+     فيقفز السهم شهرين. النقرة المصنّعة الآن تحمل تفاصيل النقرة
+     الحقيقية فلا سباق — والمسار المفاتيحي (تفصيل 0) مغطى باختبارات
+     use-press نفسها (ف1). */
+  fireEvent.click(target, { detail: 1 });
   await act(async () => {
     await new Promise((r) => setTimeout(r, 40));
   });

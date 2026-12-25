@@ -264,6 +264,18 @@ export declare const arBase: {
         readonly kind: "empty";
         readonly text: "لا إشعارات بعد";
     };
+    readonly 'notifications.countBell': {
+        readonly kind: "badge";
+        readonly text: "جرس العدّ — الدائرة 18 والرنّة";
+    };
+    readonly 'notifications.arrive': {
+        readonly kind: "button";
+        readonly text: "وصل إشعار";
+    };
+    readonly 'toast.topCard': {
+        readonly kind: "badge";
+        readonly text: "البطاقة النازلة من الأعلى (§6)";
+    };
     readonly 'notify.emptyOwnerHint': {
         readonly kind: "help";
         readonly text: "ما يصير من طلبات ودفعات يصلك هنا أولاً.";
@@ -7246,6 +7258,18 @@ export declare const ar: {
         readonly kind: "empty";
         readonly text: "لا إشعارات بعد";
     };
+    'notifications.countBell': {
+        readonly kind: "badge";
+        readonly text: "جرس العدّ — الدائرة 18 والرنّة";
+    };
+    'notifications.arrive': {
+        readonly kind: "button";
+        readonly text: "وصل إشعار";
+    };
+    'toast.topCard': {
+        readonly kind: "badge";
+        readonly text: "البطاقة النازلة من الأعلى (§6)";
+    };
     'notify.emptyOwnerHint': {
         readonly kind: "help";
         readonly text: "ما يصير من طلبات ودفعات يصلك هنا أولاً.";
@@ -11543,6 +11567,13 @@ export declare const pluralNouns: {
         readonly two: "غير مقروءان";
         readonly few: "غير مقروءة";
         readonly many: "غير مقروءة";
+    };
+    readonly newNotifications: {
+        readonly zero: "لا جديدة";
+        readonly one: "واحد جديد";
+        readonly two: "اثنان جديدان";
+        readonly few: "جديدة";
+        readonly many: "جديدة";
     };
     readonly dayItems: {
         readonly zero: "لا عناصر";

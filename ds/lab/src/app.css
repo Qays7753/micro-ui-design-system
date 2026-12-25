@@ -1783,3 +1783,17 @@ button.lab-pending:disabled {
 .lab-notification-page-stage .mds-notification-center--page {
   padding: var(--mds-space-16);
 }
+
+/* ميدان البطاقة النازلة: هاتف قصير تقف البطاقة في أعلاه كما تنزل
+   فوق شاشة حقيقية. */
+.lab-toast-stage--top {
+  position: relative;
+  height: 190px;
+  border-radius: 24px;
+  background-color: var(--mds-color-canvas);
+}
+
+.lab-toast-stage--top .mds-toast--top {
+  position: absolute;
+  inset-inline: 0;
+}
