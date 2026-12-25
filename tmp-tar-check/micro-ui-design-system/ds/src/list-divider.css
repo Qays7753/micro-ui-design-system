@@ -1,0 +1,46 @@
+/*
+ * list-divider.css — القرار 78(ج) (19/12/2026، بعد مراجعة 0.17.5 على
+ * هاتف المالك): the thin inner line between the rows of EVERY list
+ * component in the library — not `Surface` `density="list"` alone (75أ).
+ *
+ * The SAME contract as 75أ, node for node: `border.hairline` in
+ * `color.line-table`, drawn by the SECOND row of every consecutive
+ * `data-ds-row` pair — nothing above the first row, nothing after the
+ * last (no line belongs to a lone row), and the line starts AFTER the
+ * row's lead at the TEXT's own start (each row carries
+ * `--mds-row-divider-lead` itself: mark rows calc(inset-44 + gap), icon
+ * rows calc(inset-20 + gap), bare rows 0 — the fallback), and it ends
+ * one row-padding-inline short of the row's content end — content to
+ * content, never edge to edge, so the list still reads as ONE group.
+ *
+ * ::before paints the line: no DOM node, so row FLIP measuring never
+ * sees it; the paint rides above the pressed background, and
+ * inset-inline-start flips with the direction (RTL native). Rows that
+ * mark themselves `data-ds-row` join the contract wherever they sit —
+ * a bare host list, «القادمة» (AgendaList's plain Surface), or the
+ * classic list surface (which keeps its own 75أ rule unchanged — the
+ * two rules paint the same line at the same spot: one pseudo-element,
+ * one cascade, nothing doubles).
+ */
+
+/* The ::before's containing block — every consecutive row pair gets it
+   (rows have no absolutely positioned children of their own; the rows
+   that DO — OrderRow — already carry it). */
+[data-ds-row] + [data-ds-row] {
+  position: relative;
+}
+
+/* The line itself — 75أ's own geometry, now the whole library's. */
+[data-ds-row] + [data-ds-row]::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: calc(
+    var(--mds-layout-row-padding-inline) + var(--mds-row-divider-lead, 0px)
+  );
+  inline-size: calc(
+    100% - 2 * var(--mds-layout-row-padding-inline) - var(--mds-row-divider-lead, 0px)
+  );
+  border-top: var(--mds-border-hairline) solid var(--mds-color-line-table);
+  pointer-events: none;
+}

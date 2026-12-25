@@ -1,0 +1,33 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head><meta charset="utf-8">
+<title>design-standard-check guest fixture — زائر بلا هاتف ولا أزرار حساب (P15)</title>
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  body { background: #E8ECEF; font-family: sans-serif; }
+  .content-col { max-width: 720px; margin-inline: auto; }
+  .mds-surface { background: #fff; border-radius: 16px; padding: 16px; box-sizing: border-box; }
+  .mds-object-row { display: flex; align-items: center; gap: 12px; height: 56px; }
+  .mds-object-row-label { font-weight: 600; }
+  .mds-empty-state { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; background: #fff; border-radius: 16px; padding: 16px; box-sizing: border-box; }
+  .mds-empty-state-mark { width: 48px; height: 48px; border-radius: 9999px; background: #F6DDD5; display: inline-flex; align-items: center; justify-content: center; color: #AF4928; }
+  .mds-empty-state-sentence { margin: 0; }
+</style>
+</head>
+<body>
+  <div data-ds-guest=""></div>
+  <main data-ds-check="fixture-screen" class="content-col" style="display:block">
+    <h1>سوق الزائر</h1>
+    <div style="margin:0 16px">
+      <div class="mds-surface">
+        <div class="mds-object-row"><span class="mds-object-row-label">إعلان عام يُرى بلا حساب</span></div>
+        <div class="mds-object-row"><span class="mds-object-row-label">الأسعار ظاهرة للزائر</span></div>
+      </div>
+      <div class="mds-empty-state">
+        <span class="mds-empty-state-mark"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v10H4z"/></svg></span>
+        <p class="mds-empty-state-sentence">لا نتائج بهذه الفلاتر.</p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,22 @@
+=== screen
+19 PASS / 0 FAIL; output /tmp/micro-closure2/screen
+=== text-scale
+21 PASS / 0 FAIL; output /tmp/micro-closure2/text-scale
+=== device-lab-standalone
+CHECK OK: standalone.html مطابق لإعادة التوليد بايت-ببايت
+=== device-lab
+44 PASS / 0 FAIL; output /tmp/micro-closure2/device-lab
+=== numeric-geometry
+RESULT 51/51 passed; 0 failed
+=== ui-system-showcase
+VERIFICATION: 126 PASS / 0 FAIL -> /tmp/micro-showcase-check-pk_1egon/verification.txt
+=== preview-runtime
+119/119 PASS
+=== ds-standalone-mode
+total: 2 ok, 0 failed
+=== ds-lab-fresh
+total: 1 ok, 0 failed
+=== ds-measure
+total: 2 ok, 0 failed
+=== ds-a11y
+total: 2 ok, 0 failed

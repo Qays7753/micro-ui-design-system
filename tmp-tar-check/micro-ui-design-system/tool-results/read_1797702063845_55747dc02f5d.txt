@@ -1,0 +1,617 @@
+     1→/**
+     2→ * AskButton — the Ask Micro bar tile (MAIN-SCREENS-1.1 §1.2 + BRIEF
+     3→ * 9.1/4.2(1)/23.24(2) + ملحق الحركة 1.1 §2/§3 — the repair round,
+     4→ * item 8).
+     5→ *
+     6→ * - The VISIBLE tile: 40 (size.bar-button — MAIN-SCREENS 7.2 names it
+     7→ *   ask-button's alias) of surface with a hairline surface-edge border
+     8→ *   and radius-md, riding INSIDE a real 48×48 touch zone (the owner's
+     9→ *   2026-12-06 ruling: judge by the ACTUAL touch region — the tile is
+    10→ *   40, the zone is 48: padding space-4 × 2).
+    11→ * - The Micro symbol at 24 (size.icon-24) in its original module
+    12→ *   colors; the 6px unread dot (size.dot-ask) sits in the symbol's
+    13→ *   empty CENTER (4.2 — the dot's only mark use).
+    14→ * - showLabel (§2-2): the capsule — height 40, start padding 8, end
+    15→ *   12, the symbol then 8 then «اسأل» in label-strong text-primary;
+    16→ *   never on a bar narrower than 360 (ق2 — measured at mount and on
+    17→ *   resize; 200% changes the effective room as much as the width
+    18→ *   does). The label FOLDS after the app drops showLabel (§2-3:
+    19→ *   exit.sm on the label alone; the app owns the «it happened»
+    20→ *   memory). Decision 74(أ) (18/12): the tile rides the SYMBOL ALONE
+    21→ *   from day one — showLabel=false ALWAYS, the K1.5 tip alone
+    22→ *   identifies it — replacing «label until the first open» in
+    23→ *   MOTION-ADDENDUM 1.1 §2. The option and its fold STAY (a library
+    24→ *   capability with its own states/tests); no host arms them anymore.
+    25→ * - Press ح02 on the WHOLE tile (scale 0.96 + surface-pressed, the
+    26→ *   8px move cancel — usePress); long-press = direct voice recording
+    27→ *   (9.1); Enter/Space fire the press too (23.2).
+    28→ * - Screen reader (§2-6, Decision 22): «اسأل مايكرو» and with the
+    29→ *   dot «اسأل مايكرو، فيه جواب جديد».
+    30→ * - The invite ح41 (§3): with `invite` armed the button waits for the
+    31→ *   page's quiet (MOTION_INVITE.idle with no pointerdown/scroll/
+    32→ *   keydown anywhere — any interaction restarts the count), plays
+    33→ *   once if quiet arrives within max-wait, and reports through
+    34→ *   onInviteEnd(false) otherwise; a press DURING the play opens Ask
+    35→ *   immediately and the symbol returns in xs; hidden pages cancel;
+    36→ *   reduced motion keeps the timings as a single background tint.
+    37→ * - K1.5 (A4) — the invite tip: right after the roll ends with
+    38→ *   onInviteEnd(true), and only with `inviteTip` +
+    39→ *   `inviteTipAllowed`, the bubble names the symbol («اسأل مايكرو»):
+    40→ *   it enters with motion.duration.sm (opacity + a 4px shift from
+    41→ *   the symbol's side), sits motion.brand.invite.tip-ms, and leaves
+    42→ *   through onInviteTipEnd exactly once — timeout / dismissed /
+    43→ *   opened / blocked / interrupted. The K1.5.1 blockers are the
+    44→ *   library's own DOM senses (a focused field, the page not at its
+    45→ *   top, an open sheet/panel/search/toast/skeleton/sending state,
+    46→ *   offline, AskThinking) plus `inviteTipAllowed` for everything the
+    47→ *   host knows better; the K1.5.4 protection samples the body rect
+    48→ *   (corners + center) with document.elementsFromPoint before the
+    49→ *   show — anything interactive or a value under a point blocks it.
+    50→ *   The press zone is the body BELOW the bar's touch zones only (the
+    51→ *   wrapper, the top 4px and the arrow pass touches through), an
+    52→ *   intentional press needs the quality.invite-tip-tap-guard-ms
+    53→ *   guard + pointerup on the body + < motion.press-cancel-px of
+    54→ *   movement, and every touch OUTSIDE reaches its target untouched.
+    55→ *   aria-hidden — the screen reader hears the name, never the
+    56→ *   bubble (Y2). The library stores NOTHING.
+    57→ */
+    58→import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+    59→import { usePress } from '../../lib/use-press';
+    60→import { MOTION_EXIT_SM, MOTION_INVITE, inviteCssVars } from '../../motion/tokens';
+    61→import { AskSymbolIcon } from '../../icons';
+    62→import { t } from '../../i18n/ar';
+    63→import { getToken } from '../../tokens/tokens';
+    64→import type { AskButtonProps } from './AskButton.types';
+    65→import './AskButton.css';
+    66→import '../../motion/motion.css';
+    67→
+    68→type InvitePhase = 'idle' | 'waiting' | 'playing';
+    69→
+    70→/** K1.5: motion.brand.invite.tip-ms (5000) — the bubble's stay. */
+    71→const TIP_MS: number = getToken('motion.brand.invite.tip-ms');
+    72→/** K1.5.3: quality.invite-tip-tap-guard-ms (500) — the intentional-press guard. */
+    73→const TAP_GUARD_MS: number = getToken('quality.invite-tip-tap-guard-ms');
+    74→/** K1.5.3: motion.press-cancel-px (8) — the finger's move allowance. */
+    75→const PRESS_CANCEL_PX: number = getToken('motion.press-cancel-px');
+    76→
+    77→/** K1.5.1 — the library's own DOM senses of the blocker table. What a
+    78→ *  real overlay looks like in THIS library's anatomy: a VISIBLE root
+    79→ *  whose computed position is FIXED (the full-inset sheet/panel/toast
+    80→ *  anatomy). Anything else — the host's own states (a page loading
+    81→ *  under Skeletons, a save in flight, the install day, an opening
+    82→ *  motion, AskThinking inside its already-blocked sheet) — is exactly
+    83→ *  what K1.5.2's inviteTipAllowed (+ the roll's own inviteAllowed)
+    84→ *  carry: the host checks them at the play and show moments. */
+    85→const TIP_OVERLAYS = [
+    86→  '.mds-sheet',
+    87→  '.mds-side-panel',
+    88→  '.mds-toast',
+    89→  '[role="dialog"]',
+    90→];
+    91→
+    92→/** K1.5.1: any blocker, at the moment it is asked. */
+    93→function tipBlockedNow(): boolean {
+    94→  if (typeof document === 'undefined') return false;
+    95→  const active = document.activeElement as HTMLElement | null;
+    96→  if (
+    97→    active &&
+    98→    (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.tagName === 'SELECT' || active.isContentEditable)
+    99→  ) {
+   100→    return true;
+   101→  }
+   102→  if (typeof window !== 'undefined' && window.scrollY > 8) return true;
+   103→  if (typeof navigator !== 'undefined' && navigator.onLine === false) return true;
+   104→  // an expanded ContextBar search (K1.3) — the class exists only while
+   105→  // the expansion is truly open; no specimen form of it exists.
+   106→  for (const el of document.querySelectorAll<HTMLElement>('.mds-context-bar--searching')) {
+   107→    if (el.getClientRects().length > 0) return true;
+   108→  }
+   109→  for (const sel of TIP_OVERLAYS) {
+   110→    for (const el of document.querySelectorAll<HTMLElement>(sel)) {
+   111→      // our own tip is never its own blocker
+   112→      if (el.closest('[data-ds-ask-tip]')) continue;
+   113→      if (!el.getClientRects().length) continue;
+   114→      if (getComputedStyle(el).position === 'fixed') return true;
+   115→    }
+   116→  }
+   117→  return false;
+   118→}
+   119→
+   120→/** K1.5.4 — the rect protection: five points over the bubble's BODY
+   121→ *  (corners + center); anything interactive or a value under any
+   122→ *  point blocks the show. The hidden wrapper itself is excluded. */
+   123→function tipRectBlocked(rect: { left: number; top: number; width: number; height: number }, own: HTMLElement | null): boolean {
+   124→  if (typeof document === 'undefined' || typeof document.elementsFromPoint !== 'function') return false;
+   125→  const pts: [number, number][] = [
+   126→    [rect.left + 1, rect.top + 1],
+   127→    [rect.left + rect.width - 1, rect.top + 1],
+   128→    [rect.left + 1, rect.top + rect.height - 1],
+   129→    [rect.left + rect.width - 1, rect.top + rect.height - 1],
+   130→    [rect.left + rect.width / 2, rect.top + rect.height / 2],
+   131→  ];
+   132→  for (const [x, y] of pts) {
+   133→    for (const node of document.elementsFromPoint(x, y)) {
+   134→      const el = node as HTMLElement;
+   135→      if (own && (node === own || own.contains(el))) continue;
+   136→      if (el.closest('[data-ds-ask-tip]') !== null) continue;
+   137→      if (el.closest('button, a, input, textarea, select, [role="button"], [tabindex]') !== null) return true;
+   138→      if (el.closest('.mds-money, .mds-metric, [data-ds-value]') !== null) return true;
+   139→    }
+   140→  }
+   141→  return false;
+   142→}
+   143→
+   144→export function AskButton({
+   145→  selected = false,
+   146→  onPress,
+   147→  onLongPress,
+   148→  showLabel = false,
+   149→  invite = false,
+   150→  onInviteEnd,
+   151→  inviteAllowed,
+   152→  inviteTip,
+   153→  inviteTipAllowed,
+   154→  onInviteTipEnd,
+   155→  className,
+   156→  id,
+   157→  style,
+   158→  ref,
+   159→  ...rest
+   160→}: AskButtonProps) {
+   161→  const btnRef = useRef<HTMLButtonElement | null>(null);
+   162→
+   163→  /* ── K1.5 — the invite tip ────────────────────────────────────
+   164→   * tipPhase: idle → measuring (hidden; geometry + protection) →
+   165→   * showing → leaving → idle. The config rides a ref so the invite's
+   166→   * long-lived timers always see the CURRENT props (no stale
+   167→   * closures), and onInviteTipEnd fires exactly once per bubble. */
+   168→  type TipPhase = 'idle' | 'measuring' | 'showing' | 'leaving';
+   169→  const [tipPhase, setTipPhase] = useState<TipPhase>('idle');
+   170→  const [tipPos, setTipPos] = useState<{ left: number; top: number; arrowX: number } | null>(null);
+   171→  const tipWrapRef = useRef<HTMLSpanElement | null>(null);
+   172→  const tipCfgRef = useRef({ inviteTip, inviteTipAllowed, onInviteTipEnd, onPress });
+   173→  // The config lands on the ref AFTER the commit (never during render):
+   174→  // the long-lived timers read it when they fire — always the latest.
+   175→  useEffect(() => {
+   176→    tipCfgRef.current = { inviteTip, inviteTipAllowed, onInviteTipEnd, onPress };
+   177→  });
+   178→  const tipTimers = useRef<number[]>([]);
+   179→  const tipShownAt = useRef(0);
+   180→  const tipEnded = useRef(true);
+   181→  const tipVisible = useRef(false);
+   182→  const tipStart = useRef<{ x: number; y: number } | null>(null);
+   183→
+   184→  const clearTipTimers = useCallback(() => {
+   185→    tipTimers.current.forEach((x) => window.clearTimeout(x));
+   186→    tipTimers.current = [];
+   187→  }, []);
+   188→
+   189→  /** K1.5: the bubble's single exit — one callback per bubble, the
+   190→   *  'leaving' frame, then idle. 'blocked' never showed → idle at once. */
+   191→  const tipLeave = useCallback(
+   192→    (reason: 'timeout' | 'dismissed' | 'opened' | 'blocked' | 'interrupted') => {
+   193→      if (!tipVisible.current && reason !== 'blocked') return;
+   194→      clearTipTimers();
+   195→      if (tipEnded.current) return; // already ended (a racing path won)
+   196→      tipEnded.current = true;
+   197→      tipVisible.current = false;
+   198→      tipCfgRef.current.onInviteTipEnd?.(reason);
+   199→      // K1.5.3: the intentional press (and only it) opens «اسأل مايكرو».
+   200→      if (reason === 'opened') tipCfgRef.current.onPress?.();
+   201→      if (reason === 'blocked') {
+   202→        setTipPhase('idle');
+   203→        setTipPos(null);
+   204→        return;
+   205→      }
+   206→      setTipPhase((p) => (p === 'idle' ? p : 'leaving'));
+   207→      tipTimers.current.push(window.setTimeout(() => {
+   208→        setTipPhase('idle');
+   209→        setTipPos(null);
+   210→      }, MOTION_EXIT_SM + 60));
+   211→    },
+   212→    [clearTipTimers],
+   213→  );
+   214→
+   215→  /** K1.5.1: the roll ended having PLAYED — the tip's own gates, in
+   216→   *  the rule's order (allowed → blockers). No text → nothing. */
+   217→  const maybeTip = useCallback(() => {
+   218→    const cfg = tipCfgRef.current;
+   219→    if (!cfg.inviteTip) return;
+   220→    if (cfg.inviteTipAllowed === false) return; // the host's own stop — no bubble, no callback
+   221→    if (tipBlockedNow()) {
+   222→      cfg.onInviteTipEnd?.('blocked');
+   223→      return;
+   224→    }
+   225→    tipEnded.current = false;
+   226→    tipVisible.current = true;
+   227→    setTipPos(null);
+   228→    setTipPhase('measuring');
+   229→  }, []);
+   230→
+   231→  // K1.5: the tip's timers die with the button (a screen transition) —
+   232→  // no onInviteTipEnd on unmount, the invite's own precedent.
+   233→  useEffect(() => clearTipTimers, [clearTipTimers]);
+   234→
+   235→  // §2-2 (ق2) — the label rides only a bar wide enough: measured at
+   236→  // mount and on resize (the sim's own measure rode the context bar;
+   237→  // standalone mounts fall back to the page width).
+   238→  const [wide, setWide] = useState(true);
+   239→  useEffect(() => {
+   240→    const measure = () => {
+   241→      const bar = btnRef.current?.closest('.mds-context-bar');
+   242→      const w = bar
+   243→        ? bar.getBoundingClientRect().width
+   244→        : document.documentElement.clientWidth || 390;
+   245→      setWide((was) => (was === w >= 360 ? was : w >= 360));
+   246→    };
+   247→    measure();
+   248→    window.addEventListener('resize', measure);
+   249→    return () => window.removeEventListener('resize', measure);
+   250→  }, []);
+   251→
+   252→  // §2-3 — the label's fold: when the app drops showLabel (after the
+   253→  // first Ask open), the label lingers one exit.sm as a fading ghost
+   254→  // (data-ds-ask-label-fold drives the CSS), then leaves — the tile
+   255→  // takes its new width with no clip. Only a true→false TRANSITION
+   256→  // folds (a mount without a label never does).
+   257→  const [folding, setFolding] = useState(false);
+   258→  const wasLabel = useRef(showLabel);
+   259→  useEffect(() => {
+   260→    const had = wasLabel.current;
+   261→    wasLabel.current = showLabel;
+   262→    if (!had || showLabel) return undefined;
+   263→    setFolding(true);
+   264→    const t = window.setTimeout(() => setFolding(false), MOTION_EXIT_SM);
+   265→    return () => window.clearTimeout(t);
+   266→  }, [showLabel]);
+   267→  const label = wide && (showLabel || folding);
+   268→
+   269→  // ── ح41 (§3) — the invite: wait for quiet, then play once ──
+   270→  // «waiting» derives from the arm itself (no setState in the effect);
+   271→  // «playing» is written by the quiet timer; the end is remembered per
+   272→  // arm and resets when the host lowers the arm.
+   273→  const [playing, setPlaying] = useState(false);
+   274→  const playingRef = useRef(false);
+   275→  useEffect(() => {
+   276→    playingRef.current = playing;
+   277→  });
+   278→  const [ended, setEnded] = useState(false);
+   279→  const [prevInvite, setPrevInvite] = useState(invite);
+   280→  if (prevInvite !== invite) {
+   281→    setPrevInvite(invite);
+   282→    if (!invite) setEnded(false);
+   283→  }
+   284→  const armedRef = useRef(false);
+   285→  const phase: InvitePhase = !invite || ended ? 'idle' : playing ? 'playing' : 'waiting';
+   286→  const timers = useRef<number[]>([]);
+   287→  const clearTimers = useCallback(() => {
+   288→    timers.current.forEach((t) => window.clearTimeout(t));
+   289→    timers.current = [];
+   290→  }, []);
+   291→
+   292→  const finish = useCallback(
+   293→    (played: boolean) => {
+   294→      clearTimers();
+   295→      // The symbol returns to its origin: after the full turn (−360 ≡ 0)
+   296→      // instantly; when cut, from its CURRENT angle in xs (§3.5 (2)).
+   297→      const svg = btnRef.current?.querySelector('svg');
+   298→      if (svg) {
+   299→        if (!played) {
+   300→          const mid = getComputedStyle(svg).transform;
+   301→          svg.style.transition = 'none';
+   302→          svg.style.transform = mid === 'none' ? '' : mid;
+   303→          void svg.getBoundingClientRect();
+   304→          svg.style.transition = `transform ${MOTION_EXIT_SM}ms var(--ds-motion-ease-move, ease)`;
+   305→          svg.style.transform = 'rotate(0deg)';
+   306→        } else {
+   307→          svg.style.transition = 'none';
+   308→          svg.style.transform = '';
+   309→        }
+   310→      }
+   311→      setPlaying(false);
+   312→      playingRef.current = false;
+   313→      armedRef.current = false;
+   314→      setEnded(true);
+   315→      onInviteEnd?.(played);
+   316→      // K1.5.5: the tip rides ONLY the completed roll — cancelled
+   317→      // (false) never bubbles; the config ref keeps this honest across
+   318→      // the long-lived timers.
+   319→      if (played) maybeTip();
+   320→    },
+   321→    [clearTimers, onInviteEnd, maybeTip],
+   322→  );
+   323→
+   324→  useEffect(() => {
+   325→    if (!invite) return undefined;
+   326→    // Armed: wait for quiet — any pointerdown/scroll/keydown restarts
+   327→    // the count; no quiet within max-wait cancels (ق1).
+   328→    armedRef.current = true;
+   329→    let quietT = 0;
+   330→    const scheduleQuiet = () => {
+   331→      quietT = window.setTimeout(() => {
+   332→        // The app's momentary conditions at the play moment (no sheet
+   333→        // open, not thinking).
+   334→        if (inviteAllowed && !inviteAllowed()) {
+   335→          timers.current.push(scheduleQuiet());
+   336→          return;
+   337→        }
+   338→        startPlay();
+   339→      }, MOTION_INVITE.idle);
+   340→      return quietT;
+   341→    };
+   342→    const startPlay = () => {
+   343→      setPlaying(true);
+   344→      playingRef.current = true;
+   345→      // The turn rides the svg itself: −360 in move (one connected
+   346→      // counter-clockwise loop, as ح35); the unit spread rides CSS.
+   347→      const svg = btnRef.current?.querySelector('svg');
+   348→      if (svg) {
+   349→        svg.style.transition = `transform ${MOTION_INVITE.ms}ms var(--ds-motion-ease-move, ease)`;
+   350→        svg.style.transform = `rotate(${MOTION_INVITE.turn}deg)`;
+   351→      }
+   352→      // Once per arm (§3): the turn + the signal module's extra, then
+   353→      // onInviteEnd(true).
+   354→      const total = MOTION_INVITE.ms + MOTION_INVITE['signal-extra'];
+   355→      timers.current.push(window.setTimeout(() => finish(true), total + 20));
+   356→    };
+   357→    const onInteract = () => {
+   358→      if (!armedRef.current || playingRef.current) return;
+   359→      window.clearTimeout(quietT);
+   360→      timers.current.push(scheduleQuiet());
+   361→    };
+   362→    const onHide = () => {
+   363→      // Paused or the tab hidden: cut — cancelled, not played.
+   364→      if (armedRef.current && document.hidden) finish(false);
+   365→    };
+   366→    timers.current.push(scheduleQuiet());
+   367→    timers.current.push(
+   368→      window.setTimeout(() => {
+   369→        if (armedRef.current && !playingRef.current) finish(false); // ق1
+   370→      }, MOTION_INVITE['max-wait']),
+   371→    );
+   372→    window.addEventListener('pointerdown', onInteract, true);
+   373→    window.addEventListener('scroll', onInteract, true);
+   374→    window.addEventListener('keydown', onInteract, true);
+   375→    document.addEventListener('visibilitychange', onHide);
+   376→    return () => {
+   377→      window.removeEventListener('pointerdown', onInteract, true);
+   378→      window.removeEventListener('scroll', onInteract, true);
+   379→      window.removeEventListener('keydown', onInteract, true);
+   380→      document.removeEventListener('visibilitychange', onHide);
+   381→      clearTimers();
+   382→      // Cut by unmount (a screen transition) — no onInviteEnd: the
+   383→      // button itself is leaving.
+   384→      armedRef.current = false;
+   385→      playingRef.current = false;
+   386→    };
+   387→    // eslint-disable-next-line react-hooks/exhaustive-deps
+   388→  }, [invite]);
+   389→
+   390→  // ── K1.5.4 — measuring: geometry + protection, before any paint ──
+   391→  // The hidden wrapper lands in the DOM (no paint — layout effect),
+   392→  // the body is measured, the position centers on the SYMBOL clamped
+   393→  // inside the screen margins, the wrapper's TOP anchors at the
+   394→  // VISIBLE TILE's bottom (K1.5.4: «أعلاها = أسفل بلاطة AskButton»),
+   395→  // and the five-point protection samples the bubble's full body rect
+   396→  // (its 24px strip). Any hit blocks the show (no bubble ever painted).
+   397→  useLayoutEffect(() => {
+   398→    if (tipPhase !== 'measuring') return;
+   399→    const btn = btnRef.current;
+   400→    const wrap = tipWrapRef.current;
+   401→    const body = wrap?.querySelector<HTMLElement>('.mds-ask-tip-body');
+   402→    if (!btn || !wrap || !body) {
+   403→      tipEnded.current = true;
+   404→      tipVisible.current = false;
+   405→      setTipPhase('idle');
+   406→      return;
+   407→    }
+   408→    // the horizontal center aims at the SYMBOL; the vertical anchor is
+   409→    // the visible TILE's own bottom (the face), not the 48 zone.
+   410→    const symbol = btn.querySelector<HTMLElement>('.mds-ask-symbol');
+   411→    const face = btn.querySelector<HTMLElement>('.mds-ask-face') ?? btn;
+   412→    const fr = face.getBoundingClientRect();
+   413→    const sr = symbol ? symbol.getBoundingClientRect() : fr;
+   414→    const vw = document.documentElement.clientWidth || fr.right;
+   415→    const barStyle = getComputedStyle(btn);
+   416→    const margin = parseFloat(barStyle.getPropertyValue('--mds-layout-screen-margin-phone')) || 16;
+   417→    const w = body.offsetWidth;
+   418→    const centerX = sr.left + sr.width / 2;
+   419→    const left = Math.max(margin, Math.min(centerX - w / 2, vw - margin - w));
+   420→    const top = fr.bottom; // the wrapper's top = the tile's bottom (K1.5.4)
+   421→    const arrowX = Math.max(0, centerX - left); // the arrow aims at the symbol's center
+   422→    // the protection rect: the BODY under the bar's touch zone — the
+   423→    // rule's own press zone (top 4px live inside the zone and are the
+   424→    // bar's own, never the protection's concern), ending AT the first
+   425→    // content (face bottom + 24 = bar bottom + screen-margin).
+   426→    const stripH = wrap.offsetHeight || 24;
+   427→    if (tipRectBlocked({ left, top: top + 4, width: Math.max(w, 1), height: Math.max(stripH - 4, 1) }, wrap)) {
+   428→      tipLeave('blocked');
+   429→      return;
+   430→    }
+   431→    setTipPos({ left, top, arrowX });
+   432→    setTipPhase('showing');
+   433→    tipShownAt.current = performance.now();
+   434→    tipTimers.current.push(window.setTimeout(() => tipLeave('timeout'), TIP_MS));
+   435→  }, [tipPhase, tipLeave]);
+   436→
+   437→  // ── K1.5.3 — while visible: every outside touch, scroll and key
+   438→  // dismisses (and the touch reaches its target untouched — nothing
+   439→  // is prevented); a blocker APPEARING mid-show interrupts (the
+   440→  // 250ms heartbeat catches what no event announces); the button's
+   441→  // own press is 'opened' through handlePress, the body's own press
+   442→  // through its handlers below.
+   443→  useEffect(() => {
+   444→    if (tipPhase !== 'showing') return undefined;
+   445→    const onDown = (e: PointerEvent) => {
+   446→      const target = e.target as Node | null;
+   447→      if (!target) return;
+   448→      const wrap = tipWrapRef.current;
+   449→      const bodyEl = wrap?.querySelector('.mds-ask-tip-body');
+   450→      if (bodyEl instanceof Node && (bodyEl === target || bodyEl.contains(target))) return;
+   451→      if (btnRef.current?.contains(target)) return; // the button's own press → opened
+   452→      tipLeave('dismissed');
+   453→    };
+   454→    const onScroll = () => tipLeave('dismissed');
+   455→    const onKey = () => tipLeave('dismissed');
+   456→    const onFocusIn = (e: FocusEvent) => {
+   457→      const el = e.target as HTMLElement | null;
+   458→      if (!el) return;
+   459→      if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable) {
+   460→        tipLeave('interrupted');
+   461→      }
+   462→    };
+   463→    const beat = window.setInterval(() => {
+   464→      if (tipBlockedNow()) tipLeave('interrupted');
+   465→    }, 250);
+   466→    window.addEventListener('pointerdown', onDown, true);
+   467→    window.addEventListener('scroll', onScroll, true);
+   468→    window.addEventListener('keydown', onKey, true);
+   469→    document.addEventListener('focusin', onFocusIn, true);
+   470→    return () => {
+   471→      window.clearInterval(beat);
+   472→      window.removeEventListener('pointerdown', onDown, true);
+   473→      window.removeEventListener('scroll', onScroll, true);
+   474→      window.removeEventListener('keydown', onKey, true);
+   475→      document.removeEventListener('focusin', onFocusIn, true);
+   476→    };
+   477→  }, [tipPhase, tipLeave]);
+   478→
+   479→  // K1.5.3 — the body's own press: pointerdown inside the tap-guard
+   480→  // window is a NORMAL touch (dismissed, opens nothing); after the
+   481→  // guard, a pointerup on the body with < press-cancel-px of movement
+   482→  // is the intentional press → opened. Everything else dismisses.
+   483→  const onTipBodyDown = (e: React.PointerEvent) => {
+   484→    // The body rides INSIDE the button's own DOM — its press must never
+   485→    // bubble into usePress (the bubble owns this press; the button's
+   486→    // press fires for the button alone, K1.5.3).
+   487→    e.stopPropagation();
+   488→    tipStart.current = { x: e.clientX, y: e.clientY };
+   489→    if (performance.now() - tipShownAt.current < TAP_GUARD_MS) {
+   490→      tipLeave('dismissed');
+   491→      return;
+   492→    }
+   493→  };
+   494→  const onTipBodyUp = (e: React.PointerEvent) => {
+   495→    e.stopPropagation();
+   496→    const s = tipStart.current;
+   497→    tipStart.current = null;
+   498→    if (!s) return;
+   499→    const moved = Math.hypot(e.clientX - s.x, e.clientY - s.y);
+   500→    if (moved < PRESS_CANCEL_PX) tipLeave('opened');
+   501→    else tipLeave('dismissed');
+   502→  };
+   503→
+   504→  // The press: a press during the play cuts it (Ask opens at once, the
+   505→  // symbol returns in xs) — usePress owns ح02 (the 8px cancel) and the
+   506→  // 9.1 long-press; Enter/Space fire the same path (23.2).
+   507→  const handlePress = useCallback(() => {
+   508→    if (tipVisible.current) {
+   509→      // K1.5.3: a press on AskButton itself while the tip shows →
+   510→      // opens Ask and the bubble leaves with it ('opened' calls onPress).
+   511→      tipLeave('opened');
+   512→      return;
+   513→    }
+   514→    if (playingRef.current) finish(false);
+   515→    onPress?.();
+   516→  }, [finish, onPress, tipLeave]);
+   517→  const { isPressed, pressProps } = usePress({ onPress: handlePress, onLongPress });
+   518→  const onKeyDown = useCallback(
+   519→    (e: React.KeyboardEvent) => {
+   520→      if (e.key !== 'Enter' && e.key !== ' ') return;
+   521→      e.preventDefault();
+   522→      if (playingRef.current) finish(false);
+   523→      onPress?.();
+   524→    },
+   525→    [finish, onPress],
+   526→  );
+   527→
+   528→  const name = selected ? t('sr.askUnread') : t('sr.ask');
+   529→
+   530→  // Both the internal refs (the invite's svg, the bar measure) and the
+   531→  // host's ref-as-prop land on the same button.
+   532→  const setRefs = useCallback(
+   533→    (node: HTMLButtonElement | null) => {
+   534→      btnRef.current = node;
+   535→      if (typeof ref === 'function') ref(node);
+   536→      else if (ref) (ref as React.RefObject<HTMLButtonElement | null>).current = node;
+   537→    },
+   538→    [ref],
+   539→  );
+   540→
+   541→  return (
+   542→    <button
+   543→      ref={setRefs}
+   544→      id={id}
+   545→      type="button"
+   546→      className={['mds-ask-button', className].filter(Boolean).join(' ')}
+   547→      aria-label={name}
+   548→      data-ds-check="ask-button"
+   549→      data-pressed={isPressed ? '' : undefined}
+   550→      data-ds-invite={phase === 'idle' ? undefined : phase}
+   551→      data-ds-ask-labeled={label ? '' : undefined}
+   552→      data-ds-ask-label-fold={folding ? 'true' : undefined}
+   553→      style={{ ...inviteCssVars(), ...style }}
+   554→      onKeyDown={onKeyDown}
+   555→      {...pressProps}
+   556→      {...rest}
+   557→    >
+   558→      <span className="mds-ask-face">
+   559→        <span className="mds-ask-symbol">
+   560→          <AskSymbolIcon size={24} />
+   561→          {selected ? <span className="mds-ask-dot" aria-hidden="true" /> : null}
+   562→        </span>
+   563→        {label ? <span className="mds-ask-label">{t('ask.label')}</span> : null}
+   564→      </span>
+   565→
+   566→      {/* K1.5 — the invite tip. The wrapper is pointer-events:none all
+   567→          over (the top strip + the arrow pass the bar's touches through);
+   568→          only the body below the bar takes its own press. aria-hidden:
+   569→          the screen reader hears the button's name, never the bubble. */}
+   570→      {tipPhase !== 'idle' ? (
+   571→        <span
+   572→          ref={tipWrapRef}
+   573→          data-ds-ask-tip=""
+   574→          aria-hidden="true"
+   575→          className={[
+   576→            'mds-ask-tip',
+   577→            tipPhase === 'showing' ? 'mds-ask-tip--in' : '',
+   578→            tipPhase === 'leaving' ? 'mds-ask-tip--out' : '',
+   579→          ]
+   580→            .filter(Boolean)
+   581→            .join(' ')}
+   582→          style={
+   583→            tipPos
+   584→              ? { left: `${tipPos.left}px`, top: `${tipPos.top}px` }
+   585→              // hidden until positioned — the measuring frame never paints
+   586→              // #72 (F12): unitless zeros — no raw 0px in a .tsx.
+   587→              : { visibility: 'hidden', left: '0', top: '0' }
+   588→          }
+   589→        >
+   590→          {/* K1.5.4 — the arrow: a triangle of 8 riding the body's top
+   591→              8px, its tip at the tile's bottom edge aiming at the
+   592→              symbol's center; it lives in the pass-through zone. */}
+   593→          <span
+   594→            className="mds-ask-tip-arrow"
+   595→            aria-hidden="true"
+   596→            style={tipPos ? { insetInlineStart: `${tipPos.arrowX - 4}px` } : undefined}
+   597→          />
+   598→          {/* K1.5.4 — the top 4px sit inside the bar's TOUCH zone
+   599→              (the tile ends at the zone's last 4px): they pass the
+   600→              button's own touches through, so the strip is
+   601→              pointer-events:none and only paints the bubble's fill. */}
+   602→          <span className="mds-ask-tip-shim" aria-hidden="true" />
+   603→          {/* The press zone: the body BELOW the touch zone alone —
+   604→              pointer-events:auto starts at the zone's bottom edge. */}
+   605→          <span
+   606→            className="mds-ask-tip-body mds-type-micro"
+   607→            onPointerDown={onTipBodyDown}
+   608→            onPointerUp={onTipBodyUp}
+   609→          >
+   610→            {inviteTip}
+   611→          </span>
+   612→        </span>
+   613→      ) : null}
+   614→    </button>
+   615→  );
+   616→}
+   617→

@@ -1,0 +1,92 @@
+import { render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { ar } from '../../i18n/ar';
+import { PriceTierTable } from './PriceTierTable';
+
+const TIERS = [
+  { from: 1, to: 10, price: 2.5 },
+  { from: 11, to: 50, price: 2.25 },
+  { from: 51, price: 2 },
+];
+
+describe('PriceTierTable (BATCH2-SPECS §5.3)', () => {
+  it('renders the three column headers and every tier row', () => {
+    render(<PriceTierTable items={TIERS} />);
+    expect(screen.getByRole('columnheader', { name: ar['tier.from'].text })).not.toBeNull();
+    expect(screen.getByRole('columnheader', { name: ar['tier.to'].text })).not.toBeNull();
+    expect(screen.getByRole('columnheader', { name: ar['tier.pricePerUnit'].text })).not.toBeNull();
+    expect(screen.getAllByRole('row').length).toBe(4); // header + 3 tiers
+  });
+
+  it('the LAST tier reads «فما فوق» in the إلى column', () => {
+    render(<PriceTierTable items={TIERS} />);
+    expect(screen.getByText(ar['tier.andAbove'].text)).not.toBeNull();
+  });
+
+  it('the table is named «شرائح السعر» (§5.3 item 7)', () => {
+    render(<PriceTierTable items={TIERS} />);
+    expect(screen.getByRole('table', { name: ar['tier.tableName'].text })).not.toBeNull();
+  });
+
+  it('locked: three well rows, NO number in the page (ق1)', () => {
+    const { container } = render(<PriceTierTable items={TIERS} locked />);
+    expect(container.querySelectorAll('.mds-price-tier-table-locked-row').length).toBe(3);
+    expect(container.textContent).not.toContain('2.5');
+    expect(container.textContent).not.toContain('51');
+  });
+});
+
+describe('PriceTierTable market options (A9 — السوق 2.1.4 + القرار 23/ت10)', () => {
+  const TIERS = [
+    { from: 10, price: 2.5 },
+    { from: 50, price: 2.25 },
+    { from: 100, price: 2 },
+  ];
+
+  it('columns="from": عمودان «الكمية» و«سعر الوحدة» وخانة «من {n} {unit}»', () => {
+    const { container } = render(
+      <PriceTierTable items={TIERS} columns="from" unit="كراتين" />,
+    );
+    const heads = [...container.querySelectorAll('th')].map((th) => th.textContent);
+    expect(heads).toEqual([ar['tier.quantity'].text, ar['tier.unitPrice'].text]);
+    const firstQty = container.querySelector('tbody tr td')?.textContent ?? '';
+    expect(firstQty).toContain(ar['tier.fromQty'].text.replace('{n}', '10').replace('{unit}', 'كراتين'));
+    expect(container.querySelectorAll('tbody tr td')).toHaveLength(6);
+  });
+
+  it('highlight: صف واحد بخلفية brand-signal-tint وكلمة «كميتك» مكان ✓ (ت10)', () => {
+    const { container } = render(<PriceTierTable items={TIERS} highlight={1} />);
+    const rows = [...container.querySelectorAll('tbody tr')];
+    expect(rows.filter((r) => r.className.includes('--yours'))).toHaveLength(1);
+    expect(rows[1]?.className).toContain('mds-price-tier-table-row--yours');
+    expect(rows[1]?.textContent).toContain(ar['tier.yours'].text);
+    expect(rows[1]?.textContent).not.toContain('✓');
+    expect(rows[1]?.getAttribute('aria-label')).toBe(ar['tier.highlightSr'].text);
+  });
+
+  it('highlight خارج النطاق: لا صف مبرز (صف مبرز واحد كحد أقصى)', () => {
+    const { container } = render(<PriceTierTable items={TIERS} highlight={9} />);
+    expect(container.querySelector('.mds-price-tier-table-row--yours')).toBeNull();
+  });
+
+  it('القيم التفصيلية بأسعار السوق (القرار 26) في وضع from', () => {
+    const css = readFileSync(join(__dirname, 'PriceTierTable.css'), 'utf8');
+    expect(css).toContain('background-color: var(--mds-color-brand-signal-tint)');
+    expect(css).toContain('opacity var(--mds-motion-duration-xs)');
+    const { container } = render(<PriceTierTable items={TIERS} columns="from" unit="كرتونة" />);
+    expect(container.querySelector('.mds-money')).toBeTruthy();
+  });
+});
+
+describe('143 (مراجعة الهاتف): the tier table is FIXED — two equal columns, never an edge escape', () => {
+  it('the table rule carries table-layout: fixed', () => {
+    const css = readFileSync(join(__dirname, 'PriceTierTable.css'), 'utf8');
+    // at 320@200% the auto layout preferred a ONE-LINE header («سعر الوحدة»
+    // unwrapped) and rendered the table 290 wide in a 288 line — 3px past
+    // the edge on webkit; fixed layout keeps the honest 50/50 and wraps
+    // the header at the big scale.
+    expect(css).toMatch(/\.mds-price-tier-table\s*\{[^}]*table-layout:\s*fixed/s);
+  });
+});

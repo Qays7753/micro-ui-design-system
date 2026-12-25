@@ -1,0 +1,27 @@
+/* لوحة B07 — عرض فقط */
+/* E07 — تركيب شريط الأفعال وشريط التنقل السفلي:
+   مجموعة ثابتة واحدة (sticky) أسفل حاوية تمرير — الشريطان لا
+   يغطي أحدهما الآخر أبدًا (كانا يلتقيان على نفس الإزاحة)،
+   والمحتوى الأخير يبقى قابلًا للوصول فوقهما عند نهاية التمرير
+   لأن المجموعة تحتفظ بمكانها في التدفق. safe area على المجموعة. */
+.phone-demo.is-scroll {
+  height: 620px;
+  overflow-y: auto;
+  padding-block-end: 0;
+}
+.sticky-foot {
+  /* W1.3 (A3-F03 — ملكية الحافة الآمنة): هذه المجموعة الخارجية هي
+     المالك الوحيد للحافة السفلية داخل هذا التركيب — تُصفَّر قيمة
+     الملكية للمكونين الداخليين (m-actionbar/m-navbar عبر
+     --micro-inset-bottom في navigation.css) ويُطبَّق inset مرة واحدة
+     هنا فقط. قبل الإصلاح كان inset يُطبق ثلاث مرات (المجموعة +
+     شريط الأفعال + شريط التنقل) عند أي قيمة موجبة. */
+  --micro-inset-bottom: 0px;
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  margin-block-start: var(--micro-space-5);
+  padding-block-end: env(safe-area-inset-bottom, 0px);
+}

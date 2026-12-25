@@ -1,0 +1,15 @@
+/*
+ * one-line.css — the shared one-line «…» anatomy (BRIEF 26-16: صنف مشترك،
+ * لا نسخ — plan 4 rule 7). The big merge #2 found the same block copied in
+ * RouteLine.css (the province labels, أ8) and SegmentedControl.css (the
+ * segment label's one-line contract, 2776e113): one class now owns it.
+ * Component CSS files stay under components/ (ds-dup scans those); this
+ * shared class lives beside error-row.css and card-shell.css and joins the
+ * bundle through styles.css.
+ */
+.mds-one-line {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

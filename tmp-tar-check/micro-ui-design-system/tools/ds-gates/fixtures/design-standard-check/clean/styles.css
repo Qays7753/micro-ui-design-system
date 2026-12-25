@@ -1,0 +1,14 @@
+/* clean fixture styles — كل الخصائص منطقية وكل الطبقات من layer.* */
+.ok-rule {
+  margin-inline-start: 4px;
+  z-index: var(--mds-layer-content);
+  box-shadow: var(--mds-elevation-float);
+}
+.ring-only {
+  box-shadow: 0 0 0 2px #C9D2D6;
+}
+.spin {
+  border-top-color: currentColor;
+  border-right-color: currentColor;
+  border-bottom-color: currentColor;
+}

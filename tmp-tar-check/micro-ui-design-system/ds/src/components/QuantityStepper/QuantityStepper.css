@@ -1,0 +1,147 @@
+/*
+ * QuantityStepper.css — BATCH2-SPECS §1.6. Every value rides a token by
+ * name; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-quantity-stepper {
+  direction: ltr;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+}
+
+/* The stepper button: size.icon-button circle, r-full, hairline
+   surface-edge border, the 20 icon in text-primary (§1.6-2). */
+.mds-quantity-stepper-button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: var(--mds-size-icon-button);
+  height: var(--mds-size-icon-button);
+  padding: 0;
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-full);
+  background-color: transparent;
+  color: var(--mds-color-text-primary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.mds-quantity-stepper-button svg {
+  width: var(--mds-size-icon-20);
+  height: var(--mds-size-icon-20);
+}
+
+/* Pressed: surface-pressed background — no scale, no ripple (23.2). Both
+   the hook state and the native :active drive the same look. */
+.mds-quantity-stepper-button:active,
+.mds-quantity-stepper-button[data-pressed],
+.mds-quantity-stepper-button--pressed {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* Hover only on fine pointers, same color as the press (23.2). */
+@media (hover: hover) and (pointer: fine) {
+  .mds-quantity-stepper-button:not(:disabled):hover {
+    background-color: var(--mds-color-surface-pressed);
+  }
+}
+
+/* Focus ring: 2px brand-text, offset 2, keyboard only (23.2). */
+.mds-quantity-stepper-button:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+/* Disabled: the icon dims (23.2) — an impossible step is visibly off. */
+.mds-quantity-stepper-button:disabled {
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
+/* The number field: amount-row figures, centered, no border, its touch
+   floor is size.touch-min wide (§1.6-2); Western digits with tabular
+   figures inside the LTR isolation. */
+.mds-quantity-stepper-input {
+  box-sizing: border-box;
+  flex: 0 1 auto;
+  /* the field is a touch target too: its height rides the 48 floor while
+     the amount-row line centers the digits inside it. */
+  min-height: var(--mds-size-touch-min);
+  min-width: var(--mds-size-touch-min);
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  color: var(--mds-color-text-primary);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--mds-type-amount-row-font);
+  font-size: var(--mds-type-amount-row-size);
+  line-height: var(--mds-type-amount-row-line);
+  font-weight: var(--mds-type-amount-row-weight);
+}
+
+.mds-quantity-stepper-input:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+.mds-quantity-stepper-input:disabled {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-quantity-stepper--disabled {
+  cursor: default;
+}
+
+/* MANAGE §3.3 ن-خ18: the unit after the value — 4 away (the amount-unit
+   gap rhythm), body in text-secondary, inside the LTR isolation with the
+   number («2.5 كغ»). */
+.mds-quantity-stepper-unit {
+  flex: none;
+  color: var(--mds-color-text-secondary);
+}
+
+/* The value + its unit ride ONE flex child of the group (the group's own
+   8 gap separates the pair from the buttons; inside the pair the unit
+   sits 4 away — the amount-unit gap rhythm). */
+.mds-quantity-stepper-valuebox {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--mds-layout-amount-unit-gap);
+}
+
+/* §3.3 ن-خ17: the fractional value button — the number's own type, the
+   field's own touch floor, no field chrome (it opens the keypad). */
+.mds-quantity-stepper-value {
+  /* م3: the touch floor is BOTH axes — the value opens the keypad. */
+  min-inline-size: var(--mds-size-touch-min);
+  min-height: var(--mds-size-touch-min);
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: center;
+}
+
+/* The value's own 23.2 treatments (the gate's scan presses it too):
+   pressed = surface-pressed like the step buttons; disabled dims. */
+.mds-quantity-stepper-value:active,
+.mds-quantity-stepper-value[data-pressed],
+.mds-quantity-stepper-value--pressed {
+  background-color: var(--mds-color-surface-pressed);
+  border-radius: var(--mds-radius-sm);
+}
+
+.mds-quantity-stepper-value:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: calc(-1 * var(--mds-border-focus-ring-offset));
+}
+
+.mds-quantity-stepper-value:disabled {
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}

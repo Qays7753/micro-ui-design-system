@@ -1,0 +1,138 @@
+/*
+ * Radio.css — ADDENDUM §3.2. Every value is a token reference; no raw
+ * hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-radio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.mds-radio-label {
+  color: var(--mds-color-text-primary);
+}
+
+/* The group's label → its surface: 8 (23.1-2). */
+.mds-radio-surface {
+  display: flex;
+  flex-direction: column;
+  margin-block-start: var(--mds-layout-label-to-field);
+  border-radius: var(--mds-radius-lg);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  background: var(--mds-color-surface);
+  overflow: hidden;
+  box-sizing: border-box;
+  inline-size: 100%;
+}
+
+/* The row rides the shared .mds-control-row anatomy (base.css). */
+
+.mds-radio-row:active {
+  background: var(--mds-color-surface-pressed);
+}
+
+/* The real radio is visually hidden via the shared .mds-sr-input (base.css). */
+
+/* The circle: 20, r-full, border-field resting. */
+.mds-radio-circle {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--mds-size-checkbox);
+  block-size: var(--mds-size-checkbox);
+  border-radius: var(--mds-radius-full);
+  border: var(--mds-border-field) solid var(--mds-color-border-field);
+  background: var(--mds-color-surface);
+  transition: border-color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+}
+
+.mds-radio-dot {
+  inline-size: var(--mds-size-dot-unread);
+  block-size: var(--mds-size-dot-unread);
+  border-radius: var(--mds-radius-full);
+  background: var(--mds-color-brand-anchor);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity var(--mds-motion-duration-xs) var(--mds-motion-ease-micro),
+    transform var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+}
+
+/* Selected: focus border in brand-anchor + the inner dot (§3.2-2). */
+.mds-radio-row input:checked + .mds-radio-circle {
+  border-color: var(--mds-color-brand-anchor);
+  border-width: var(--mds-border-field-focus);
+}
+
+.mds-radio-row input:checked + .mds-radio-circle .mds-radio-dot {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* The label column rides the shared .mds-control-text (base.css). */
+
+.mds-radio-row-label {
+  color: var(--mds-color-text-primary);
+}
+
+.mds-radio-caption {
+  color: var(--mds-color-text-secondary);
+  margin-block-start: var(--mds-space-4);
+}
+
+.mds-radio-error {
+  color: var(--mds-color-status-problem-fg);
+  margin-block-start: var(--mds-layout-field-to-help);
+}
+
+.mds-radio--disabled {
+  cursor: default;
+}
+
+.mds-radio--disabled .mds-radio-row-label,
+.mds-radio--disabled .mds-radio-caption {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-radio--disabled .mds-radio-circle {
+  border-color: var(--mds-color-disabled-fg);
+}
+
+/* Keyboard: the ring rides the circle via the real input. */
+.mds-radio-input:focus-visible + .mds-radio-circle {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-radio-dot,
+  .mds-radio-circle {
+    transition: none;
+  }
+}
+
+/* ---- MANAGE §3.8 (ن-خ24) — the reveal ---- */
+
+/* Each option: the row label + the reveal underneath it. */
+.mds-radio-item {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The reveal's start inset: 36 from the row's start edge — the row's own
+   inline padding plus the circle's width (the spec's literal 36, in
+   tokens). ح39 (A10, القرار 43): the growth is the ITEM's measured
+   clip-path inset (the addendum's 3.7(1) exception — the grid-rows sweep
+   that animated a layout property left with it); the content fades via
+   motion.css's [data-ds-expand-content] in duration.sm after the ladder's
+   80 pre-show delay, the rows AFTER it flip FLIP-style (data-flip-key),
+   and the element exists only while selected (ق1) so the entrance IS the
+   round — no open state to manage, never a fold. */
+.mds-radio-reveal {
+  padding-inline: calc(var(--mds-layout-row-padding-inline) + var(--mds-size-checkbox));
+  padding-block-end: var(--mds-layout-row-line-gap);
+}
+
+/* Reduced motion: motion.css owns the levels now (the xs fade through
+   data-ds-expand-content, the instant layout) — nothing left here. */

@@ -1,0 +1,14 @@
+# نتائج جولة check-all الكاملة (بعد الإصلاحات) — دفعة بدفعة، المحركان
+- الدفعة A (ساكنة): standalone/catalog/manifest ✓ static ✓ lint ✓ link-check ✓ hardcoded-text ✓ labels-doc ✓ ds-raw-values ✓ ds-banned ✓ ds-structure ✓ ds-props ✓ ds-imports ✓ ds-dup ✓ ds-copy ✓ ds-browsers ✓ ds-consumer ✓ ds-lowend ✓ (ملاحظة: أُصلح أصلان بيئيان: جلب origin/main وpreview-server)
+- الدفعة B: package-install ✓ labels-override ✓ audit ✓ product-context ✓ light-release ✓ mobile-experience ✓ light-calendar ✓ light-data ✓ api-lifecycle ✓ component-consumption ✓ integration-boundaries ✓ clone-lifecycle ✓
+- الدفعة C: screen ✓ text-scale ✓ device-lab-standalone ✓ device-lab ✓ numeric-geometry ✓ ui-system-showcase ✓ preview-runtime ✓ ds-standalone-mode ✓ ds-lab-fresh ✓ ds-measure ✓ ds-a11y ✓
+- الدفعة D: ds-motion ✓ (إصلاح DateLine يعمل) ds-hidden-amounts ✓
+- الدفعة E: ds-lab-live ✓ (exit 0 — سجلها batch-ds-lab-live.log)
+- الدفعة F: ds-lab-open ✓ ds-font-shift ✓ ds-tabular ✓ ds-bidi ✓
+- ds-states: total 3 ok, 0 failed ✓ (سجلها batch-ds-states.log — إصلاح OrderCard يعمل)
+- الدفعة G1: ds-small-screen ✓ بعد إصلاحات المتبقيات (DriverJob var، عينات sm، AskAnswer retry، ReviewCard stretch، WeekStrip today، QuantityStepper m3، OrderRow، manage demo) — من 25×2 إلى صفر
+- ds-signal ✓ (النطاق الجديد للشعار + عينة bad-mark-drawing، الإثبات 5/5) — العلامة الشاردة الأخيرة كانت رسم الوكيل الأول في mds-guest-mark (سُجلت له، نطاقه الموثق بقي)
+- ds-layout ✓ (m23/m21/m24: زر رجوع lab-index، صندوق رابط AskComputedResult، تمديد ReviewCard)
+- visual-regression ✓ (بعد جلب tag v0.2.0)
+- الاختبارات 1084/1084 ✓ typecheck ✓
+- سجلات الجولتين الكاملتين والتفاصيل: /home/z/my-project/fix-shots/ و /home/z/my-project/download/

@@ -1,0 +1,147 @@
+/**
+ * RoleScreen — أول شاشة (§5.8): on canvas, no ContextBar/TabBar, the top safe
+ * area like the cover (§9.ب 4), NO sim bar. م4: شارة النسخة هنا فقط، ولوحة
+ * المحاكاة تفتح منها بضغطة مطوّلة (الشريط العلوي مخفي افتراضيًا في التجربة). The symbol at 64 centered, then a
+ * Surface with the five role rows (title + second line ONLY — no explanation
+ * text), «ما الجديد» (0.3.19: سجلّ التحديثات بعلامة «جديد» لما لم يُفتح)،
+ * «أعد البيانات» with its ConfirmSheet, and the version at the bottom.
+ */
+import { useState } from 'react';
+import {
+  Button,
+  ConfirmSheet,
+  EntityMark,
+  NavMarketIcon,
+  ObjectRow,
+  ReviewIcon,
+  Surface,
+} from '@micro/ds';
+import type { SimRole } from '../data/types';
+import { useSimDispatch } from '../state/store';
+import type { Screen } from '../state/types';
+import { MicroSymbol } from '../motion/MicroSymbol';
+import { VersionBadge } from './VersionBadge';
+import { WhatsNewSheet } from './WhatsNewSheet';
+import { hasUnseenWhatsNew } from '../whatsNew';
+
+/** §5.8: each role's FIRST screen. */
+const FIRST_SCREEN: Record<SimRole, Screen> = {
+  owner: 'today',
+  driver: 'driverOrders',
+  supplier: 'market', // قرار 50: أفتح على «السوق»
+  reviewer: 'review',
+  guest: 'market',
+};
+
+interface RoleRow {
+  mark: string;
+  name: string;
+  role: SimRole;
+  roleLabel: string;
+  icon?: boolean;
+}
+
+const ROWS: readonly RoleRow[] = [
+  { mark: 'و', name: 'ورشة الياسمين للخياطة', role: 'owner', roleLabel: 'مالك' },
+  { mark: 'ع', name: 'عمر الزعبي', role: 'driver', roleLabel: 'سائق' },
+  { mark: 'م', name: 'مخبز الأصيل للجملة', role: 'supplier', roleLabel: 'مورد' },
+  { mark: '', name: 'مراجعة المنصة', role: 'reviewer', roleLabel: 'مراجع', icon: true },
+  { mark: '', name: 'بلا حساب', role: 'guest', roleLabel: 'زائر', icon: true },
+];
+
+export function RoleScreen({ onOpenPanel }: { onOpenPanel?: () => void } = {}) {
+  const dispatch = useSimDispatch();
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  // «ما الجديد» (طلب المالك، 0.3.19): زر بلون من ألوان الهوية تحت قائمة
+  //  الأدوار — لا يزاحم اختيار الدور، وعليه علامة «جديد» صغيرة إن وصل
+  //  تحديث لم يفتحه المالك بعد (حفظ على الجهاز، مسموح في المحاكاة).
+  const [whatsOpen, setWhatsOpen] = useState(false);
+  const [whatsUnseen, setWhatsUnseen] = useState(() => hasUnseenWhatsNew());
+
+  const enter = (role: SimRole) => {
+    // ملحق الحركة 1.1 (§1.3 ق1): إطار طبقة الوصول الأول = توأم صورة البدء
+    // (الشعار الكامل 240×75 في وسط الشاشة) — لا التقاط من شاشة الأدوار.
+    dispatch({ type: 'role/enter', role });
+    dispatch({ type: 'ui/navigate', screen: FIRST_SCREEN[role] });
+  };
+
+  return (
+    <div className="sim-role" data-sim-role-screen="">
+      <main className="sim-role__body">
+        {/* ت19 — الترحيب يشغّل ح34 التجمّع (وحدات الأركان الأربعة بإزاحة
+            32 بتأخيرات 0/60/120/200 في 440 والإجمالي 640) — ت4 يمنع
+            طبقة الوصول هنا، والتجمّع مكانها على شاشة الترحيب. */}
+        <div className="sim-role__mark">
+          <MicroSymbol size={64} motion="assemble" />
+        </div>
+        <Surface>
+          {ROWS.map((row) => (
+            <ObjectRow
+              key={row.role}
+              label={row.name}
+              caption={row.roleLabel}
+              leading={
+                row.icon ? (
+                  /* إصلاح جولة المراجعة 0.10.4 (سجل #8): أيقونتا المراجع والزائر
+                     داخل مربع الكيان نفسه (44×44 بنصف قطره وخلفيته) — كانت
+                     أيقونة 24 مكشوفة فتكسر إيقاع بدايات الصفوف الخمسة. */
+                  <span className="sim-role__icon-mark" aria-hidden="true">
+                    {row.role === 'reviewer' ? (
+                      <ReviewIcon size={24} />
+                    ) : (
+                      <NavMarketIcon size={24} />
+                    )}
+                  </span>
+                ) : (
+                  <EntityMark value={row.name} />
+                )
+              }
+              onPress={() => enter(row.role)}
+            />
+          ))}
+        </Surface>
+        <div className="sim-role__meta" data-sim-whatsnew-open="">
+          <Button
+            variant="secondary"
+            trailing={
+              whatsUnseen ? <span className="sim-whatsnew__badge">جديد</span> : undefined
+            }
+            onPress={() => {
+              // العلامة تنطفئ بفتح الصفحة (markWhatsNewSeen داخل الورقة) —
+              //  هنا نخفيها فورًا كي لا تبقى ظاهرة أثناء حركة فتح الورقة.
+              setWhatsUnseen(false);
+              setWhatsOpen(true);
+            }}
+          >
+            ما الجديد
+          </Button>
+        </div>
+        <Button variant="text" onPress={() => setConfirmOpen(true)}>
+          أعد البيانات
+        </Button>
+      </main>
+      <footer className="sim-role__footer">
+        {/* م4 — رقم النسخة يبقى ظاهرًا صغيرًا أسفل شاشة الأدوار فقط، ولوحة
+            المحاكاة تفتح منه بضغطة مطوّلة. */}
+        <VersionBadge onLongPress={onOpenPanel} />
+      </footer>
+      {confirmOpen ? (
+        <ConfirmSheet
+          label="تعيد البيانات للأصل؟"
+          caption="تُحذف كل الإدخالات الجديدة."
+          value="أعد البيانات"
+          onPress={() => {
+            setConfirmOpen(false);
+            dispatch({ type: 'data/reset' });
+          }}
+          onDismiss={() => setConfirmOpen(false)}
+        />
+      ) : null}
+      {whatsOpen ? <WhatsNewSheet onDismiss={() => setWhatsOpen(false)} /> : null}
+    </div>
+  );
+}
+
+export function firstScreenOf(role: SimRole): Screen {
+  return FIRST_SCREEN[role];
+}

@@ -1,0 +1,132 @@
+/*
+ * Section.css — BRIEF 9.2 + 23.24(16) + 23.2. Every value is a token
+ * reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-section {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  /* Header → first surface (9.2: 12), applied as the gap; section-to-
+     section 32 comes from the consuming screen's rhythm. */
+  gap: var(--mds-layout-section-title-to-surface);
+}
+
+.mds-section-header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--mds-space-8);
+  /* «الكل» pinned to the line's end (23.24(16)). */
+  justify-content: flex-start;
+  /* #142 (مراجعة الهاتف): التفاف عند العجز الحقيقي وحده — الأسطر
+     التي تتسع تبقى سطراً واحداً كما كانت (فرضية السطر لا تتغير)،
+     والسطر الذي تتجاوز حدودُه الدنيا عرضَه (قياس 320×200%: العنوان
+     150 + العدد 26 + «الكل» 101 بمنطقة لمسها + الفجوتان 16 = 293 >
+     288) يُنزل فيه «الكل» سطراً ثانياً بدل أن يفيض خارج حافة
+     المستند (كانت تهرب إلى −5 محركين). */
+  flex-wrap: wrap;
+}
+
+.mds-section-title {
+  /* type quartet shared via .mds-type-title-section (base.css, ds-dup) */
+  margin: 0;
+  color: var(--mds-color-text-primary);
+}
+
+/* The count (ر-05/ف-ت6 of VISUAL-REVIEW-1.0, DIAGNOSIS-PHONE #19): the
+   DEFAULT is the neutral caption-strong number in text-secondary — no
+   background, no badge anatomy («العدد ليس شارة ملوّنة»: بلا خلفية إلا في
+   needs-you). The waiting tone (the badge anatomy with the waiting pair)
+   rides ONLY the explicit countTone="waiting" the composition passes where
+   its section means «this awaits you» («يحتاجك») — 8 after the title
+   (23.24(16)) comes from the header's own gap. */
+.mds-section-count {
+  font-family: var(--mds-type-caption-strong-font);
+  font-size: var(--mds-type-caption-strong-size);
+  line-height: var(--mds-type-caption-strong-line);
+  font-weight: var(--mds-type-caption-strong-weight);
+  color: var(--mds-color-text-secondary);
+}
+
+/* The waiting count (countTone="waiting"): the badge anatomy rides the
+   badge tokens (size/padding/radius) with the micro row, and the waiting
+   pair is the tone — exactly the pre-fix styling, now opt-in only. */
+.mds-section-count--waiting {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--mds-size-badge);
+  padding-inline: var(--mds-layout-badge-padding);
+  border-radius: var(--mds-radius-xs);
+  font-family: var(--mds-type-micro-font);
+  font-size: var(--mds-type-micro-size);
+  line-height: var(--mds-type-micro-line);
+  font-weight: var(--mds-type-micro-weight);
+  background-color: var(--mds-color-status-waiting-bg);
+  color: var(--mds-color-status-waiting-fg);
+}
+
+/* «الكل»: label-strong in brand-text with the forward icon, at the line's
+   end, in a 48 touch zone (23.24(16)). */
+.mds-section-see-all {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  margin-inline-start: auto;
+  padding-inline: var(--mds-layout-chip-padding);
+  min-height: var(--mds-size-touch-min);
+  margin-block: calc((var(--mds-type-title-section-line) - var(--mds-type-label-strong-line)) / -2);
+  border: none;
+  background-color: transparent;
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  color: var(--mds-color-brand-text);
+  cursor: pointer;
+}
+
+.mds-section-see-all-icon {
+  color: var(--mds-color-brand-text);
+}
+
+/* Press: surface-pressed behind the 48 zone — no scale, no ripple (23.2);
+   the tappable area is round-ish so the press reads as a soft block. */
+.mds-section-see-all:active,
+.mds-section-see-all[data-pressed],
+.mds-section-see-all--pressed {
+  background-color: var(--mds-color-surface-pressed);
+  border-radius: var(--mds-radius-sm);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mds-section-see-all:not(:disabled):hover {
+    background-color: var(--mds-color-surface-pressed);
+    border-radius: var(--mds-radius-sm);
+  }
+}
+
+.mds-section-see-all:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-section-see-all {
+    transition: none;
+  }
+}
+
+/* Disabled (23.24(15)): the link dims and stops responding. */
+.mds-section-see-all:disabled {
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
+.mds-section-see-all:disabled .mds-section-see-all-icon {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-section-see-all:disabled:active,
+.mds-section-see-all:disabled[data-pressed] {
+  background-color: transparent;
+}

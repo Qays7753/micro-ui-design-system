@@ -1,0 +1,387 @@
+import { act, render, screen, fireEvent } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { ar } from '../../i18n/ar';
+import { EntityMark } from '../EntityMark/index';
+import { StatusBadge } from '../StatusBadge/index';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { ObjectRow } from './ObjectRow';
+import { SelectedIcon } from '../../icons';
+import { ObjectRowStates } from './ObjectRow.states';
+
+const TITLE = ar['row.sampleTitle'].text;
+const CAPTION = ar['row.sampleCaption'].text;
+const TIME = ar['row.sampleTime'].text;
+
+describe('ObjectRow (BRIEF 23.4)', () => {
+  it('renders mark, two-line text column and the end column', () => {
+    const { container } = render(
+      <ObjectRow label={TITLE} caption={CAPTION} value="1,245.750" trailing={TIME} />,
+    );
+    expect(container.querySelector('.mds-object-row-title')?.textContent).toBe(TITLE);
+    expect(container.querySelector('.mds-object-row-caption')?.textContent).toBe(CAPTION);
+    expect(container.querySelector('.mds-object-row-value')?.textContent).toBe('1,245.750');
+    expect(container.querySelector('.mds-object-row-time')?.textContent).toBe(TIME);
+    expect(ObjectRowStates).toContain('default');
+  });
+
+  it('DIAGNOSIS-PHONE #13: the caption wraps (never pushes the row out) while the title keeps its documented ellipsis', () => {
+    // The 0.3.19 narrow-display diagnosis: a nowrap caption could never
+    // ellipsize inside real compositions — its min-content carried the
+    // whole 200% line (387-402px) past the screen edge with no «…». The
+    // contract: the CAPTION wraps (min-content = one word), the TITLE
+    // keeps 23.4's one-line «…». The browser proof lives in
+    // scripts/verify-diag13-14.py (both engines, 200%).
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    const captionBlock = css.split('.mds-object-row-caption {')[1]?.split('}')[0] ?? '';
+    expect(captionBlock).toContain('white-space: normal');
+    expect(captionBlock).toContain('overflow-wrap: anywhere');
+    expect(captionBlock).not.toContain('white-space: nowrap');
+    const titleBlock = css.split('.mds-object-row-title {')[1]?.split('}')[0] ?? '';
+    expect(titleBlock).toContain('white-space: nowrap');
+    expect(titleBlock).toContain('text-overflow: ellipsis');
+  });
+
+  it('DIAGNOSIS-PHONE #2 + C2.2 (البند 104): the end keeps its content width and DROPS BELOW the text when the row cannot hold both — nothing truncates, the money value keeps nowrap', () => {
+    // The library decision recorded in the diagnosis: long REAL text in
+    // the end column would re-overflow 320 screens again — the trailing
+    // secondary line joins the caption\'s own wrap story, while the VALUE
+    // above keeps the money discipline (the number never breaks — the
+    // documented horizontal-scroll contract carries a wider number). The
+    // browser proof (both engines, 200%, zero row overflow) lives in the
+    // closure round\'s verify script. البند 104 (C2.2): the squeeze
+    // mechanism changed — under width pressure the end no longer shrinks
+    // below its content (23.4: «بعرض محتواه» literally) but the ROW
+    // wraps it below the text («إن لم يتسعا تنزل النهاية تحت النص»),
+    // because a shrunk end kept the text column at 77px on 320-f200 and
+    // check 9\'s separator units could never fit.
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    const timeBlock = css.split('.mds-object-row-time {')[1]?.split('}')[0] ?? '';
+    expect(timeBlock).toContain('white-space: normal');
+    expect(timeBlock).toContain('overflow-wrap: anywhere');
+    expect(timeBlock).not.toContain('white-space: nowrap');
+    const valueBlock = css.split('.mds-object-row-value {')[1]?.split('}')[0] ?? '';
+    expect(valueBlock).toContain('white-space: nowrap');
+    const endBlock = css.split('.mds-object-row-end {')[1]?.split('}')[0] ?? '';
+    // the mechanism now: the column's basis is capped at half the row (a
+    // long secondary line's uncapped basis starved the title's column to
+    // 0px — the title vanished, the caption stacked 36 lines), it never
+    // shrinks below its content (the value's nowrap line IS its floor —
+    // 23.4 item 5's "never truncated" holds exactly), and the ROW wraps
+    // it below the text when the text's own C2.2 floor cannot hold the
+    // same line.
+    expect(endBlock).toContain('flex-shrink: 0');
+    expect(endBlock).toContain('max-inline-size: 50%');
+    const rowBlock = css.split('.mds-object-row {')[1]?.split('}')[0] ?? '';
+    expect(rowBlock).toContain('flex-wrap: wrap');
+    const textBlock = css.split('.mds-object-row-text {')[1]?.split('}')[0] ?? '';
+    expect(textBlock).toContain('min-inline-size: var(--mds-size-row-text-min-width)');
+  });
+
+  it('renders a passive div when no onPress is given (no fake buttons)', () => {
+    const { container } = render(<ObjectRow label={TITLE} caption={CAPTION} value="1,250" />);
+    expect(container.querySelector('button')).toBeNull();
+  });
+
+  it('becomes a button that fires onPress when interactive', () => {
+    const onPress = vi.fn();
+    const { container } = render(<ObjectRow label={TITLE} value="1,250" onPress={onPress} />);
+    const row = container.querySelector('button') as HTMLElement;
+    fireEvent.pointerDown(row);
+    fireEvent.pointerUp(row);
+    expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps one-line rows at the mark height: no 56 variant class (addendum hw-1)', () => {
+    const { container } = render(<ObjectRow label={TITLE} value="1,250" />);
+    expect(container.querySelector('.mds-object-row--one-line')).toBeNull();
+    expect(ObjectRowStates).toContain('oneLine');
+  });
+
+  it('renders the end second line as a StatusBadge node when provided (23.6)', () => {
+    const { container } = render(
+      <ObjectRow
+        label={TITLE}
+        caption={CAPTION}
+        value="1,250"
+        trailing={<StatusBadge tone="waiting" />}
+      />,
+    );
+    expect(container.querySelector('.mds-object-row-time .mds-status-badge')).not.toBeNull();
+    expect(ObjectRowStates).toContain('withBadge');
+  });
+
+  it('renders NOTHING at the row end when the value is missing (ت5, 1.7)', () => {
+    const { container } = render(<ObjectRow label={TITLE} caption={CAPTION} trailing={TIME} />);
+    // «—» belongs to a LABELED value cell (KeyValueList, Metric) — never an
+    // object row; the time still rides the end column alone.
+    expect(container.querySelector('.mds-object-row-value')).toBeNull();
+    expect(container.querySelector('.mds-object-row-time')?.textContent).toBe(TIME);
+  });
+
+  it('icon rows (ت4, 1.7): a ReactNode leading rides 20 text-secondary, no mark box, row-plain height', () => {
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    expect(css).toContain('.mds-object-row--icon');
+    expect(css).toContain('var(--mds-size-row-plain)');
+    expect(css).toContain('var(--mds-size-icon-20)');
+    expect(css).toContain('var(--mds-color-text-secondary)');
+    const { container } = render(
+      <ObjectRow label={TITLE} leading={<SelectedIcon size={20} />} onPress={() => {}} />,
+    );
+    expect(container.querySelector('.mds-object-row-icon')).not.toBeNull();
+    expect(container.querySelector('.mds-entity-mark')).toBeNull();
+  });
+
+  it('the icon slot is a MINIMUM, never a fixed box — a larger leading node keeps layout.row-gap to the name (DIAGNOSIS-PHONE #21)', () => {
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    // the roles-screen defect: the fixed inline-size 20 clipped the slot so a
+    // 44 EntityMark overflowed into the name column (−26.5px) while the
+    // row's own gap stayed a dead letter. The slot is now content-sized
+    // with a 20 floor — the flex gap between ANY leading node and the text
+    // column is layout.row-gap again.
+    const slot = css.match(/\.mds-object-row-icon\s*\{[^}]*\}/)?.[0] ?? '';
+    expect(slot).toContain('min-inline-size: var(--mds-size-icon-20)');
+    expect(slot).toContain('min-block-size: var(--mds-size-icon-20)');
+    // no FIXED inline-size/block-size declaration remains (the old clipper)
+    expect(slot).not.toMatch(/^\s*inline-size:/m);
+    expect(slot).not.toMatch(/^\s*block-size:/m);
+    // the row's own gap is the token the diagnosis demands
+    expect(css).toContain('gap: var(--mds-layout-row-gap)');
+    // the sim's exact specimen (ProjectSheet): an EntityMark NODE as leading
+    const { container } = render(
+      <ObjectRow label={TITLE} leading={<EntityMark value={TITLE} />} onPress={() => {}} />,
+    );
+    expect(container.querySelector('.mds-object-row-icon .mds-entity-mark')).not.toBeNull();
+  });
+
+  it('hides the end column entirely when both value and trailing are absent', () => {
+    const { container } = render(<ObjectRow label={TITLE} />);
+    expect(container.querySelector('.mds-object-row-end')).toBeNull();
+  });
+
+  it('pressed rides the r-sm corner and the floating 8 inset with the content unmoved (1.7 ت13)', () => {
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    expect(css).toContain('border-radius: var(--mds-radius-sm)');
+    expect(css).toContain('margin-inline: var(--mds-layout-pressed-row-inset)');
+    expect(css).toContain('padding-inline: calc(var(--mds-layout-row-padding-inline) - var(--mds-layout-pressed-row-inset))');
+    // the inset is absorbed, never added: the padding cut matches the margin
+    expect(css).not.toContain('padding-inline: var(--mds-layout-row-padding-inline)');
+  });
+
+  it('landed lights once on the ladder (ح26, A10): the attribute arms motion.css, the timer owns onLandedEnd', () => {
+    vi.useFakeTimers();
+    try {
+      const onLandedEnd = vi.fn();
+      const { container, rerender } = render(
+        <ObjectRow label={ar['row.sampleTitle'].text} id="obj-1" landed="frequent" onLandedEnd={onLandedEnd} />,
+      );
+      const row = container.firstElementChild as HTMLElement;
+      expect(row.className).toContain('mds-object-row--landed');
+      expect(row.getAttribute('data-ds-landed')).toBe('frequent');
+      // ح14/ح15's channel: the row carries its id as the FLIP key.
+      expect(row.getAttribute('data-flip-key')).toBe('obj-1');
+      // the light itself lives in motion.css — the geometry stays here.
+      const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+      expect(css).toContain('margin-inline: var(--mds-layout-pressed-row-inset)');
+      expect(css).not.toContain('mds-row-landed');
+      const motionCss = readFileSync(join(__dirname, '../../motion/motion.css'), 'utf8');
+      expect(motionCss).toContain('@keyframes mds-landed-hold');
+      expect(motionCss).toContain('@keyframes mds-landed-fade');
+      expect(motionCss).toContain("[data-ds-landed='frequent']");
+      expect(motionCss).toContain("[data-ds-landed='rare']");
+      expect(motionCss).toContain('var(--mds-motion-landed-frequent-hold)');
+      expect(motionCss).toContain('var(--mds-motion-landed-frequent-fade)');
+      expect(motionCss).toContain('var(--mds-color-brand-signal-tint)');
+      // ق1 (آلي): onLandedEnd at 800 ±32 for frequent (200 hold + 600 fade).
+      act(() => {
+        vi.advanceTimersByTime(799);
+      });
+      expect(onLandedEnd).not.toHaveBeenCalled();
+      act(() => {
+        vi.advanceTimersByTime(2);
+      });
+      expect(onLandedEnd).toHaveBeenCalledTimes(1);
+      // rare rides its own ladder row (400 + 800).
+      const onRareEnd = vi.fn();
+      rerender(
+        <ObjectRow label={ar['row.sampleTitle'].text} landed="rare" onLandedEnd={onRareEnd} />,
+      );
+      expect((container.firstElementChild as HTMLElement).getAttribute('data-ds-landed')).toBe('rare');
+      act(() => {
+        vi.advanceTimersByTime(1199);
+      });
+      expect(onRareEnd).not.toHaveBeenCalled();
+      act(() => {
+        vi.advanceTimersByTime(2);
+      });
+      expect(onRareEnd).toHaveBeenCalledTimes(1);
+      // off is off.
+      rerender(<ObjectRow label={ar['row.sampleTitle'].text} landed={false} />);
+      expect((container.firstElementChild as HTMLElement).getAttribute('data-ds-landed')).toBeNull();
+      expect(ObjectRowStates).toContain('landed');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('presence rides the data channel and onPresenceEnd answers its own animation only (ح14/ح15)', () => {
+    // jsdom carries no AnimationEvent constructor, so React (vendor-prefix
+    // detection) listens under webkitAnimationEnd there — the name the
+    // listener actually reads rides the property assignment.
+    const fireAnimationEnd = (el: Element, name: string) => {
+      const ev = new Event('webkitAnimationEnd', { bubbles: true }) as unknown as AnimationEvent;
+      Object.defineProperty(ev, 'animationName', { value: name });
+      el.dispatchEvent(ev);
+    };
+    const onPresenceEnd = vi.fn();
+    const { container } = render(
+      <ObjectRow label={ar['row.sampleTitle'].text} presence="entering" onPresenceEnd={onPresenceEnd} />,
+    );
+    const row = container.firstElementChild as HTMLElement;
+    expect(row.getAttribute('data-ds-presence')).toBe('entering');
+    // a bubbled child animation never counts.
+    fireAnimationEnd(row.querySelector('.mds-object-row-title')!, 'mds-presence-enter');
+    expect(onPresenceEnd).not.toHaveBeenCalled();
+    // the root's own presence animation ends → the callback.
+    fireAnimationEnd(row, 'mds-presence-enter');
+    expect(onPresenceEnd).toHaveBeenCalledTimes(1);
+    // another root animation (the landing fade) never triggers presence.
+    fireAnimationEnd(row, 'mds-landed-fade');
+    expect(onPresenceEnd).toHaveBeenCalledTimes(1);
+    // present settles: no attribute.
+    const { container: settled } = render(
+      <ObjectRow label={ar['row.sampleTitle'].text} presence="present" />,
+    );
+    expect((settled.firstElementChild as HTMLElement).getAttribute('data-ds-presence')).toBeNull();
+  });
+
+  it('landed defaults to off and stays off without the prop', () => {
+    const { container } = render(<ObjectRow label={ar['row.sampleTitle'].text} />);
+    expect((container.firstElementChild as HTMLElement).className).not.toContain('mds-object-row--landed');
+  });
+
+  it('ignores presses when disabled (23.24(15))', () => {
+    const onPress = vi.fn();
+    const { container } = render(
+      <ObjectRow label={TITLE} value="1,250" onPress={onPress} disabled />,
+    );
+    const row = container.querySelector('button') as HTMLButtonElement;
+    expect(row.disabled).toBe(true);
+    fireEvent.pointerDown(row);
+    fireEvent.pointerUp(row);
+    expect(onPress).not.toHaveBeenCalled();
+  });
+
+  it('carries no trailing chevron (23.24)', () => {
+    const { container } = render(<ObjectRow label={TITLE} value="1,250" onPress={() => {}} />);
+    expect(container.textContent).not.toContain('›');
+  });
+
+  it('A4/C5 (#62): NO mark by default — an opt-in string leading renders the ONE 23.5 initial', () => {
+    const { container } = render(
+      <ObjectRow label={TITLE} value="1,245.750" onPress={() => {}} />,
+    );
+    // C5 (owner ruling 2026-12-13): the operational row starts with its
+    // text — no EntityMark grown from the label
+    expect(container.querySelector('.mds-entity-mark')).toBeNull();
+    const optIn = render(
+      <ObjectRow label={TITLE} leading="سلمى" value="1,245.750" onPress={() => {}} />,
+    );
+    const initial = optIn.container.querySelector('.mds-entity-mark-initial');
+    expect(initial).not.toBeNull();
+    const letters = Array.from((initial as HTMLElement).textContent ?? '');
+    expect(letters).toHaveLength(1);
+  });
+
+  it('carries the OBJECT in the row accessible name (rule 61: name per instance)', () => {
+    render(<ObjectRow label={TITLE} caption={CAPTION} value="1,245.750" trailing={TIME} onPress={() => {}} />);
+    const row = screen.getByRole('button', { name: new RegExp(TITLE) });
+    expect(row).not.toBeNull();
+  });
+});
+
+
+describe('ObjectRow highlight (القرار 21، DIAGNOSIS #51)', () => {
+  it('paints the accent word in a plain-string label — «اليوم» in brand-signal-text', () => {
+    const { container } = render(
+      <ObjectRow label="طلبات اليوم" highlight="اليوم" caption="الجمعة 27/11" value="12" />,
+    );
+    const hl = container.querySelector('.mds-object-row-hl');
+    expect(hl).not.toBeNull();
+    expect(hl?.textContent).toBe('اليوم');
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    expect(css).toMatch(/\.mds-object-row-hl[^{]*\{[^}]*brand-signal-text/s);
+  });
+
+  it('«والمجموع بلونه»: the plain-text value rides the same accent; a node label is never word-painted', () => {
+    const { container } = render(
+      <ObjectRow label="طلبات اليوم" highlight="اليوم" value="12" />,
+    );
+    const value = container.querySelector('.mds-object-row-value');
+    expect(value?.className).toContain('mds-object-row-value--hl');
+    // a node label owns its spans — no word painting inside it
+    const node = render(
+      <ObjectRow label={<>طلبات <b>اليوم</b></>} highlight="اليوم" value="12" />,
+    );
+    expect(node.container.querySelector('.mds-object-row-hl')).toBeNull();
+    // and without a highlight, nothing paints
+    const plain = render(<ObjectRow label="طلبات اليوم" value="12" />);
+    expect(plain.container.querySelector('.mds-object-row-hl')).toBeNull();
+    expect(plain.container.querySelector('.mds-object-row-value')?.className).not.toContain('--hl');
+  });
+});
+
+describe('144 (مراجعة الهاتف): the end column\'s explicit floor — the value\'s line never clipped by the 50% cap', () => {
+  it('the end rule carries min-inline-size: min-content (an explicit floor the cap cannot clamp)', () => {
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    // at 320@200% the 50% cap clamped the column's own automatic minimum
+    // («+145.750 د», 163px nowrap, sat in a 111px slot and 3px escaped the
+    // viewport's origin edge — no scroll could reach it in RTL). The
+    // explicit min-content floor restores the rule's own words («the
+    // VALUE's own line is the floor»); the cap stays for the pathological
+    // long trailing line (its min-content stays small).
+    expect(css).toMatch(/\.mds-object-row-end\s*\{[^}]*min-inline-size:\s*min-content/s);
+    expect(css).toMatch(/\.mds-object-row-end\s*\{[^}]*max-inline-size:\s*50%/s);
+  });
+});
+
+describe('R2-C5 = R4-30 (العين الجديدة): الصف غير القابل للفتح بلا هيئة ضغط — الشكل يعد بالسلوك', () => {
+  it('the press face EXCLUDES the passive row: :active/[data-pressed]/--pressed all skip :not(--passive)', () => {
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    // The component already emitted mds-object-row--passive for rows with
+    // no onPress (a div, no pressProps, no arrow by construction), but the
+    // :active rule still painted the pressed surface on a dead row — the
+    // driver record measured identical-looking rows where only «لدى
+    // الإدارة» opens. The rule now skips the passive row entirely.
+    expect(css).toMatch(
+      /\.mds-object-row:not\(\.mds-object-row--passive\):active,\s*\n\.mds-object-row:not\(\.mds-object-row--passive\)\[data-pressed\],/s,
+    );
+    expect(css).toMatch(/\.mds-object-row:not\(\.mds-object-row--passive\)\.mds-object-row--pressed\s*\{/s);
+    expect(css).not.toMatch(/^\.mds-object-row:active,/m);
+  });
+
+  it('the passive row carries the passive class on a div — the interactive twin is a button', () => {
+    const passive = render(<ObjectRow label="الحجز 20931" caption="بانتظار السائق" />);
+    const passiveRow = passive.container.querySelector('.mds-object-row') as HTMLElement;
+    expect(passiveRow.className).toContain('mds-object-row--passive');
+    expect(passiveRow.tagName).toBe('DIV');
+    const live = render(<ObjectRow label="الحجز 20925" caption="لدى الإدارة" onPress={() => {}} />);
+    const liveRow = live.container.querySelector('.mds-object-row') as HTMLElement;
+    expect(liveRow.className).not.toContain('mds-object-row--passive');
+    expect(liveRow.tagName).toBe('BUTTON');
+  });
+
+  it('خ9 (لوحة §3.8 / C2): عمود النص بعرض محتواه ولا ينكمش — فالنهاية تنزل تحت العنوان حين لا يتّسعان، ولا يُقص العنوان بجانب المبلغ', () => {
+    // القياس بالمسبار probe-k89 على المحركين أثبت الكسر قبل الإصلاح
+    // (عنوان 175px في خانة 120px والمبلغ بجانبه على 200%) — العقد هنا
+    // في CSS: أساس عمود النص محتواه كاملاً، لا انكماش، وسقف الصف.
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    const textBlock = css.split('.mds-object-row-text {')[1]?.split('\n}')[0] ?? '';
+    expect(textBlock).toContain('flex-basis: max-content');
+    expect(textBlock).toContain('flex-shrink: 0');
+    expect(textBlock).toContain('max-inline-size: 100%');
+    // والصف يلف فتنزل النهاية تحت النص (C2.2 البند 104 باقية)
+    const rowBlock = css.split('.mds-object-row {')[1]?.split('\n}')[0] ?? '';
+    expect(rowBlock).toContain('flex-wrap: wrap');
+  });
+});

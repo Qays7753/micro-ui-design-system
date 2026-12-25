@@ -1,0 +1,46 @@
+/*
+ * ChartCard.css — BATCH2-SPECS §8.0. Every value is a token reference;
+ * no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-chart-card {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The header: the summary (two lines max) with the ask trigger at the
+   line's end. */
+.mds-chart-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--mds-space-8);
+}
+
+.mds-chart-card-summary {
+  color: var(--mds-color-text-primary);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-inline-size: 0;
+}
+
+/* Then 16 (space), then the chart. */
+.mds-chart-card-body {
+  display: flex;
+  flex-direction: column;
+  margin-block-start: var(--mds-space-16);
+  min-inline-size: 0;
+}
+
+/* Loading: the skeleton rectangle at the chart's height. */
+.mds-chart-card-skeleton {
+  display: block;
+  block-size: var(--mds-size-chart-height);
+  border-radius: var(--mds-radius-2xs);
+  overflow: hidden;
+}
+
+.mds-chart-card-empty {
+  color: var(--mds-color-text-secondary);
+}

@@ -1,0 +1,300 @@
+/*
+ * Button.css — BRIEF 9.3 + 23.2 + 23.3 + 23.24(1). Every value is a token
+ * reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mds-layout-button-icon-gap);
+  border: none;
+  padding: 0;
+  font-family: var(--mds-type-button-font);
+  font-size: var(--mds-type-button-size);
+  line-height: var(--mds-type-button-line);
+  font-weight: var(--mds-type-button-weight);
+  /* No white-space lock: the label is one line at 100% because it fits, and
+     at font-scale 200% it breaks to two lines while min-height grows the
+     button — exactly the 23.20 Button row ("بخط 200% تنكسر لسطرين ويزيد
+     الارتفاع"). A nowrap lock here made the unbreakable label the widest
+     min-content on its line and pushed whole bars past the viewport. */
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* md: 52 high, radius 12 (radius.md, 1.7), padding 20, min-width 96 (23.3). */
+.mds-button--md {
+  min-height: var(--mds-size-button);
+  min-width: var(--mds-size-button-min-width);
+  padding-inline: var(--mds-layout-button-padding);
+  border-radius: var(--mds-radius-md);
+}
+
+/* sm (ش1، القرار 47): 48 high — size.control-sm — the VISIBLE height
+   IS the touch region (the old 44 pill + #23's pseudo-expansion are
+   gone); radius.md (ش8), label-strong. */
+.mds-button--sm {
+  min-height: var(--mds-size-control-sm);
+  padding-inline: var(--mds-layout-button-compact-padding);
+  border-radius: var(--mds-radius-md);
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+}
+
+/* أ2 (spec 2.3.3) + ش1 (القرار 47): the driver density — md+large
+   rides size.touch-driver (56); sm+large rides size.control-md (52 —
+   ش1's «وللسائق Button sm = 52»), with its 56 touch through the
+   library's OWN out-of-flow pseudo box (#23's lesson: never trust
+   the container row). The font never grows (zoom for the finger, not
+   the eye); the padding, radius and icon stay the size's own. */
+.mds-button--md.mds-button--large {
+  min-height: var(--mds-size-touch-driver);
+}
+
+.mds-button--sm.mds-button--large {
+  min-height: var(--mds-size-control-md);
+}
+
+.mds-button--sm.mds-button--large::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block: calc((var(--mds-size-control-md) - var(--mds-size-touch-driver)) / 2);
+}
+
+/* ---- Variants (9.3): filled primary/secondary, text and danger on transparent ---- */
+.mds-button--primary {
+  background-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+}
+
+.mds-button--secondary {
+  background-color: var(--mds-color-brand-selected-bg);
+  color: var(--mds-color-brand-anchor);
+}
+
+/* ت3 (1.7): a SECONDARY riding the canvas floor swaps to the surface
+   background + a hairline surface-edge border — brand-selected-bg is
+   1.02:1 against canvas and reads as no button at all. On a surface it
+   stays brand-selected-bg. */
+.mds-button--secondary.mds-button--on-canvas {
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+}
+
+/* أ14 (VISUAL-REVIEW-1.0 ق1/ج2): a SECONDARY on the FOCUS surface (Surface
+   focus, role.surface-focus = brand-selected-bg) takes the SAME treatment
+   as ت3 — the surface background + a hairline surface-edge border —
+   because brand-selected-bg on itself is invisible (the composition
+   passes mode="focus"). Presses to surface-pressed like the canvas one. */
+.mds-button--secondary.mds-button--on-focus {
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+}
+
+.mds-button--text {
+  background-color: transparent;
+  color: var(--mds-color-brand-text);
+}
+
+/* القرار 37 (P6.1, ت-ع14): tone="anchor" on SECONDARY — the action-row
+   primary next to a HeroSurface. The hero is the screen's one dark block
+   (MAIN-SCREENS 3.1), so its action is an outlined petroleum draft:
+   border.draft in brand-anchor over the surface background, and the
+   label/ink in brand-anchor; the caller's leading icon carries the Fill
+   weight (which this rule keeps visible by never recoloring the icon
+   slot). Presses like the canvas secondary: surface-pressed fill. */
+.mds-button--secondary.mds-button--tone-anchor {
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-draft) solid var(--mds-color-brand-anchor);
+  color: var(--mds-color-brand-anchor);
+}
+
+.mds-button--danger {
+  background-color: transparent;
+  color: var(--mds-color-status-problem-fg);
+}
+
+/* ---- Pressed (23.2): background swap; scale(.96) on the filled pair only.
+   Both the hook state (data-pressed, with the 8px move cancel) and the
+   native :active drive the same styles, so keyboards, mice and touches
+   behave identically. ---- */
+.mds-button--primary:active,
+.mds-button--primary[data-pressed],
+.mds-button--secondary:active,
+.mds-button--secondary[data-pressed] {
+  transform: scale(var(--mds-motion-press-scale-button));
+}
+
+/* ت3: the canvas-riding secondary presses to surface-pressed (its resting
+   background is the surface, not brand-selected-bg). */
+.mds-button--secondary.mds-button--on-canvas:active,
+.mds-button--secondary.mds-button--on-canvas[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* القرار 37: the anchor-toned secondary presses like the canvas one —
+   surface-pressed under the same draft border. */
+.mds-button--secondary.mds-button--tone-anchor:active,
+.mds-button--secondary.mds-button--tone-anchor[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* أ14: the focus-riding secondary presses to surface-pressed too — its
+   resting background is the surface, not brand-selected-bg. */
+.mds-button--secondary.mds-button--on-focus:active,
+.mds-button--secondary.mds-button--on-focus[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-button--primary:active,
+.mds-button--primary[data-pressed] {
+  background-color: var(--mds-color-brand-anchor-pressed);
+}
+
+.mds-button--secondary:active,
+.mds-button--secondary[data-pressed] {
+  background-color: var(--mds-color-brand-selected-pressed);
+}
+
+.mds-button--text:active,
+.mds-button--text[data-pressed],
+.mds-button--danger:active,
+.mds-button--danger[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* Hover only on fine pointers, same colors as the press, no scale (23.2). */
+@media (hover: hover) and (pointer: fine) {
+  .mds-button--primary:hover {
+    background-color: var(--mds-color-brand-anchor-pressed);
+  }
+
+  .mds-button--secondary:hover {
+    background-color: var(--mds-color-brand-selected-pressed);
+  }
+
+  .mds-button--text:hover,
+  .mds-button--danger:hover {
+    background-color: var(--mds-color-surface-pressed);
+  }
+}
+
+/* Focus ring: 2px brand-text, offset 2, keyboard only (23.2, 23.3). */
+.mds-button:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+/* Disabled (23.2): the filled pair dims to disabled-bg + disabled-fg; the
+   text pair keeps its transparent background with disabled-fg text. */
+.mds-button--primary:disabled,
+.mds-button--secondary:disabled {
+  background-color: var(--mds-color-disabled-bg);
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-button--text:disabled,
+.mds-button--danger:disabled {
+  background-color: transparent;
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-button:disabled {
+  cursor: default;
+}
+
+/* ---- Icon slot: one icon max, 20, start or end (23.3). ---- */
+.mds-button-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.mds-button-icon svg {
+  width: var(--mds-size-icon-20);
+  height: var(--mds-size-icon-20);
+}
+
+/* ---- Loading: the 20/2 spinner with the 75% arc, spinning on the motion
+   token; reduced motion leaves the arc static (23.24(1)). The button keeps
+   its width (23.3) because the spinner replaces the icon slot in the same
+   flex line. ---- */
+.mds-button-spinner {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: var(--mds-size-spinner);
+  height: var(--mds-size-spinner);
+  box-sizing: border-box;
+  border: var(--mds-size-spinner-stroke) solid transparent;
+  border-radius: var(--mds-radius-full);
+  /* 75% of the ring colored, one quarter transparent (motion.spinner-arc). */
+  border-top-color: currentColor;
+  border-right-color: currentColor;
+  border-bottom-color: currentColor;
+  animation: mds-button-spin var(--mds-motion-spinner) var(--mds-motion-ease-linear) infinite;
+}
+
+@keyframes mds-button-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-button-spinner {
+    animation: none;
+  }
+}
+
+/* MANAGE §3.4 (ح24/ح25, PLAN-MANAGE MA3) — the save lifecycle. The
+   overlay centers the spinner/✓ over the label's KEPT box (the label
+   hides without leaving the flow — visibility, never display), so the
+   width never moves between the four states (criterion 1); the panel is
+   the base .mds-button's own position: relative above. */
+.mds-button--saving .mds-button-label,
+.mds-button--saved .mds-button-label {
+  visibility: hidden;
+}
+
+.mds-button-savefx {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* ح25: the ✓ reveals left-to-right (the drawing direction of a check —
+   never mirrored in RTL; the clip insets are physical). */
+.mds-button-check {
+  animation: mds-button-check-draw var(--mds-motion-check-draw)
+    ease-out 1 both;
+}
+
+@keyframes mds-button-check-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* ح25: the check lands COMPLETE at once; the save-hold token carries
+     the perception (save-hold-reduced). */
+  .mds-button-check {
+    animation: none;
+    clip-path: inset(0 0 0 0);
+  }
+}

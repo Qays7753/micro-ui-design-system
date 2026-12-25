@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>Micro — صف وقائمة تشغيلية</title>
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../shared/tokens.css">
+<link rel="stylesheet" href="../../shared/motion.css">
+<link rel="stylesheet" href="../../components/buttons/buttons.css">
+<link rel="stylesheet" href="../../components/organization/organization.css">
+<link rel="stylesheet" href="../../components/organization/operational-row.css">
+<link rel="stylesheet" href="../../components/messages/messages.css">
+<link rel="stylesheet" href="compositions.css"></head><body>
+<main class="example-page"><header class="example-header"><a href="index.html">التراكيب المشتركة</a><h1>صف وقائمة تشغيلية</h1><p>C02 · قراءة كاملة قبل الحالة والأفعال، من مصدر Organization المشترك.</p><p class="example-caption">أمثلة UI محلية ببيانات عينة معلنة؛ لا إرسال أو حفظ أو اتصال بخدمة.</p></header>
+
+<section class="demo-section" aria-labelledby="collection-list-title"><h2 id="collection-list-title">سياق 1 — قائمة استلام</h2>
+<ul class="m-operational-list" role="list" aria-label="مواعيد عينة">
+<li class="m-row m-row--operational" id="collection-row"><div class="m-row__text"><span class="m-row__title">موعد استلام عينة</span><span class="m-row__subtitle">قراءة ساكنة مع إجراء مستقل</span><span class="m-row__reading"><bdi class="m-row__value" dir="ltr">12</bdi><span>قطعة</span></span></div><time class="m-row__meta" datetime="2026-11-12T16:30:00+03:00">12/11/2026 · 16:30</time><span class="m-badge m-badge--warning">بانتظار مراجعة</span><span class="m-row__action"><button class="m-btn m-btn--secondary" type="button" data-row-action="collection">اختبار الإجراء</button></span></li>
+<li><a class="m-row m-row--operational" href="#row-origin" id="single-link-row"><span class="m-row__text"><span class="m-row__title">تفاصيل عينة أخرى</span><span class="m-row__subtitle">صف بوجهة واحدة؛ لا زر متداخل</span><span class="m-row__reading"><bdi class="m-row__value" dir="ltr">−3</bdi><span>وحدة</span></span></span><span class="m-badge">قراءة مرجعية</span></a></li>
+</ul></section>
+<section class="demo-section" aria-labelledby="stock-list-title"><h2 id="stock-list-title">سياق 2 — قائمة مواد</h2>
+<ul class="m-operational-list" role="list" id="stock-list" aria-label="مواد عينة">
+<li class="m-row m-row--operational" id="stock-row"><div class="m-row__text"><a class="m-row__primary" href="#row-origin"><span class="m-row__text"><span class="m-row__title">مادة باسم طويل من المصدر قابلة للقراءة داخل الصف</span><span class="m-row__subtitle">رابط أساسي وأفعال أشقاء مستقلون</span></span></a><span class="m-row__reading"><bdi class="m-row__value" dir="ltr">123,456,789.125</bdi><span>كغ</span></span></div><span class="m-badge m-badge--info">قراءة أولية</span><span class="m-row__action"><button class="m-btn m-btn--secondary" type="button" data-row-action="stock">إجراء عينة</button><button class="m-btn m-btn--secondary" type="button" disabled>غير متاح</button></span></li>
+<li class="m-row m-row--operational" id="disclosure-row"><details class="m-row__details"><summary class="m-row__primary" aria-controls="material-details"><span class="m-row__text"><span class="m-row__title">مادة بقراءة صفرية معلومة</span><span class="m-row__reading"><bdi class="m-row__value" dir="ltr">0</bdi><span>وحدة</span></span></span><img class="m-section__chevron" src="../../assets/icons/chevron-down.svg" width="20" height="20" alt=""></summary><div class="m-row__disclosure" id="material-details"><p>التفاصيل تفتح من المشغّل الأصلي؛ الفعل الداخلي لا يبدّل حالة الإفصاح.</p><button class="m-btn m-btn--secondary" type="button" data-row-action="detail">إجراء داخل التفاصيل</button></div></details><span class="m-badge">مصدر معلن</span></li>
+</ul>
+<div class="m-empty" role="status" id="stock-empty" hidden><span class="m-empty__title">لا عناصر في عينة القائمة</span><p class="m-empty__body">الفراغ مختلف عن صف يحتوي صفرًا.</p></div>
+<p class="example-feedback" id="list-feedback" role="status">الصفوف من مصدر عينة معلن.</p>
+<details class="demo-tools"><summary>حالات معاينة القائمة</summary><div class="demo-actions"><button class="m-btn m-btn--secondary" type="button" data-list-mode="empty">قائمة فارغة</button><button class="m-btn m-btn--secondary" type="button" data-list-mode="pending">انتظار تحديث</button><button class="m-btn m-btn--secondary" type="button" data-list-mode="error">تعذّر التحديث</button><button class="m-btn m-btn--secondary" type="button" data-list-mode="ready">استعادة</button></div></details>
+</section><p class="example-feedback" id="row-feedback" role="status">لم يُفعّل إجراء عينة.</p>
+<section class="demo-section" id="row-origin" tabindex="-1" aria-labelledby="row-origin-title"><h2 id="row-origin-title">وجهة العينة المحلية</h2><p>هذه وجهة رابط دلالي داخل المثال، وليست مسارًا من تطبيق.</p></section>
+
+<footer class="example-footer"><a href="../../docs/COMPOSITIONS.md">عقد الاستهلاك والملكية</a><a href="../ui-system-showcase/index.html#component-review">مراجعة عائلات المكونات</a></footer></main>
+<script src="compositions.js"></script></body></html>

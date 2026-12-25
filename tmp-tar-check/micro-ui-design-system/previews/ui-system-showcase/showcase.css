@@ -1,0 +1,875 @@
+/* =========================================================
+   Micro UI — لوحة عرض النظام (showcase chrome)
+   الملف: previews/ui-system-showcase/showcase.css
+   الحالة: CSS عرض فقط (chrome) — لا يعرّف مكونًا ولا لونًا جديدًا.
+   كل القيم من shared/tokens.css الحالية حصرًا (var(--micro-*))؛
+   أي مشكلة بصرية من قيمة حالية تُسجَّل ولا تُحل بلون مبتكر.
+   العرض المكوّن نفسه يأتي من components/*.css الحقيقية.
+   ========================================================= */
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  min-height: 100dvh;
+  background: var(--micro-surface-page);
+  color: var(--micro-text-primary);
+  font: 400 var(--micro-body-size)/var(--micro-body-line) var(--micro-font-family);
+}
+
+[hidden] { display: none !important; }
+
+/* Fields own their composite focus ring. Keep the showcase fallback on every
+   other control, without adding an inner outline to their input/textarea. */
+:focus-visible:not(:where(.m-field__input, .m-field__area)) {
+  outline: var(--micro-focus-ring-width) solid var(--micro-focus-ring);
+  outline-offset: var(--micro-focus-gap);
+}
+
+/* ---------- ترويسة العرض ---------- */
+
+.showcase-header {
+  padding: 16px 20px 10px;
+  max-width: 940px;
+  margin-inline: auto;
+}
+
+.showcase-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 36px;
+  margin-block-end: 14px;
+  color: var(--micro-text-secondary);
+  font-size: var(--micro-secondary-size);
+  font-weight: var(--micro-weight-medium);
+}
+.showcase-brand__logo { display: block; width: 96px; height: 32px; object-fit: contain; object-position: start center; }
+.showcase-brand__rule { width: 1px; height: 20px; background: var(--micro-border-divider); }
+
+.showcase-header__eyebrow {
+  margin: 0 0 4px;
+  color: var(--micro-brand-primary);
+  font-size: var(--micro-secondary-size);
+  font-weight: var(--micro-weight-semibold);
+}
+
+.showcase-header__title {
+  margin: 0;
+  font-size: var(--micro-heading-large-size);
+  line-height: var(--micro-heading-large-line);
+  font-weight: var(--micro-weight-semibold);
+}
+
+.showcase-header__lede {
+  margin: 6px 0 8px;
+  max-width: 640px;
+  color: var(--micro-text-secondary);
+  font-size: var(--micro-label-size);
+  line-height: var(--micro-label-line);
+}
+
+.showcase-header__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  font-size: var(--micro-secondary-size);
+  color: var(--micro-text-hint);
+}
+
+.showcase-header__meta code {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: var(--micro-font-family);
+  font-size: var(--micro-secondary-size);
+}
+
+.showcase-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-block-start: 14px;
+  padding-block: 6px 0;
+  border-block-start: 1px solid var(--micro-border-divider);
+}
+.showcase-nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding-inline: 12px;
+  border-radius: var(--micro-radius-chip);
+  color: var(--micro-text-secondary);
+  font-size: var(--micro-label-size);
+  font-weight: var(--micro-weight-medium);
+  text-decoration: none;
+}
+.showcase-nav__link:hover,
+.showcase-nav__link:focus-visible { background: var(--micro-surface-selected); color: var(--micro-text-primary); }
+.showcase-nav__link.is-current { background: var(--micro-surface-selected); color: var(--micro-brand-ink); }
+.showcase-nav__link[aria-current="page"] { background: var(--micro-surface-selected); color: var(--micro-brand-ink); }
+/* ---------- شريط تحكم المراجعة (ليس سلوك منتج) ---------- */
+
+/* F-11 (2026-10-10): وسم مرئي صريح أن هذا الشريط أدوات مراجعة للعرض
+   فقط وليس جزءًا من واجهة المنتج — يمنع الخلط بين كروم العرض
+   والمكوّنات المعروضة. */
+.showcase-controls {
+  max-width: 940px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  background: var(--micro-surface-page);
+  border-block-end: 1px solid var(--micro-border-divider);
+}
+
+.sc-controls-tag {
+  margin: 0;
+  padding-block: 6px 0;
+  color: var(--micro-text-hint);
+  font-size: var(--micro-secondary-size);
+  font-weight: var(--micro-weight-semibold);
+}
+
+.sc-controls-tag .sc-controls-tag__mark {
+  color: var(--micro-brand-primary);
+  /* R-38 (2026-10-25): 600 لا 700 — لا ملفات وزن 700 مشحونة (لا faux-bold) */
+  font-weight: var(--micro-weight-semibold);
+}
+
+.showcase-controls__inner {
+  max-width: 760px;
+  margin-inline: auto;
+  padding: 12px 20px 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.sc-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+
+.sc-ctl__label {
+  min-width: 72px;
+  flex: none;
+  color: var(--micro-text-secondary);
+  font-size: var(--micro-secondary-size);
+  font-weight: var(--micro-weight-medium);
+}
+
+.sc-ctl .m-seg { flex: 0 1 auto; }
+
+.sc-ctl__note {
+  margin: 0;
+  color: var(--micro-text-hint);
+  font-size: var(--micro-secondary-size);
+}
+
+/* ---------- لوحة العرض (canvas) ---------- */
+
+.showcase-canvas {
+  container-type: inline-size;
+  width: var(--sc-canvas-width, 390px);
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 0 var(--micro-space-4);
+  padding-block-end: 40px;
+}
+
+@container (min-width: 390px) {
+  .showcase-canvas { padding-inline: var(--sc-canvas-pad, 20px); }
+}
+
+/* ---------- قسم عائلة ---------- */
+
+.sc-section { margin-block: 32px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+
+@container (max-width: 359.5px) {
+  .sc-section { margin-block: 24px; }
+}
+
+.sc-section__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  gap: 4px;
+  padding-inline: 4px;
+}
+
+.sc-section__kicker {
+  margin: 0;
+  color: var(--micro-brand-primary);
+  font-size: var(--micro-secondary-size);
+  font-weight: var(--micro-weight-semibold);
+  letter-spacing: 0;
+}
+
+.sc-section__title {
+  margin: 0;
+  font-size: var(--micro-section-title-size);
+  line-height: var(--micro-section-title-line);
+  font-weight: var(--micro-weight-semibold);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sc-section__desc {
+  margin: 0;
+  color: var(--micro-text-secondary);
+  font-size: var(--micro-label-size);
+  line-height: var(--micro-label-line);
+}
+
+/* Maturity is catalog metadata, not an operational success/warning state. */
+.sc-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 1px solid var(--micro-border-divider);
+  border-radius: var(--micro-radius-chip);
+  background: var(--micro-surface-base);
+  color: var(--micro-text-secondary);
+  font-size: var(--micro-secondary-size);
+  font-weight: var(--micro-weight-semibold);
+}
+.sc-pill--current,
+.sc-pill--draft,
+.sc-pill--proposed { background: var(--micro-surface-base); color: var(--micro-text-secondary); }
+
+/* ---------- كتلة عرض مكوّنات ---------- */
+
+.sc-block {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  border-radius: var(--micro-radius-surface);
+  background: var(--micro-surface-base);
+}
+
+@container (max-width: 359.5px) {
+  .sc-block { padding: 16px; gap: 12px; }
+}
+
+.sc-block--plain { background: transparent; padding: 0; }
+
+.sc-block__title {
+  margin: 0;
+  font-size: var(--micro-label-size);
+  line-height: var(--micro-label-line);
+  font-weight: var(--micro-weight-semibold);
+  color: var(--micro-text-secondary);
+}
+
+.sc-hint {
+  overflow-wrap: anywhere;
+  margin: 0;
+  color: var(--micro-text-hint);
+  font-size: var(--micro-secondary-size);
+  line-height: var(--micro-secondary-line);
+}
+
+/* صفوف عناصر العرض */
+.sc-row { display: flex; flex-wrap: wrap; gap: 12px 8px; align-items: center; }
+.sc-row--tight { gap: 8px; }
+.sc-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.sc-stack--tight { gap: 12px; }
+
+.sc-grid-2 { display: grid; gap: 12px; }
+/* عناصر الشبكة تُتاح للانكماش (min-width:0) — قاعدة تركيب المستهلك
+   لشبكة عمودين حتى لا يدفع الحد الأدنى الجوهري للحقل (size السمة)
+   الأعمدة خارج مسارها؛ الحقل نفسه يتقلص بعقده (min-width:0/flex:1). */
+.sc-grid-2 > * { min-width: 0; }
+@container (min-width: 360px) {
+  .sc-grid-2 { grid-template-columns: 1fr 1fr; }
+}
+
+/* F-07 (2026-10-10): حقل الكمية وحدة متماسكة — النمط المعتمد نفسه في
+   عينة F03 (R2-UI01): عنصر التحكم يحتضن أزرار الخطوة والقيمة بلا
+   فراغ غير مفسّر خلفها (كان: عنصر تحكم بعرض العمود كاملًا وكتلة
+   160px في بدايته و96-166px فراغًا بعدها). قاعدة تركيب مستهلك —
+   الحقل يبقى بعقده، والتوزيع من التوكنات القائمة فقط. */
+#sc-field-qty .m-field__control {
+  width: fit-content;
+  padding-inline: var(--micro-space-2);
+  gap: var(--micro-space-1);
+}
+#sc-field-qty .m-field__input--num {
+  flex: none;
+  width: var(--micro-quantity-min-width);
+  min-width: 5ch;
+  text-align: center;
+}
+
+/* شريط أدوات الحالة (أزرار عرض تجريبية) */
+.sc-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--micro-radius-field);
+  background: var(--micro-surface-page);
+}
+/* Review-only actions still use B01's actual 48px target, not a 40px override. */
+
+/* إطار هاتف محدود للعناصر اللاصقة (appbar/navbar/actionbar) */
+.sc-frame {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  height: 440px;
+  overflow: auto;
+  border: 1px solid var(--micro-border-divider);
+  border-radius: var(--micro-radius-field);
+  background: var(--micro-surface-page);
+}
+.sc-frame__inner { display: grid; flex: 1 0 auto; gap: var(--micro-space-3); padding: var(--micro-space-3); }
+.sc-frame__footer { position: sticky; bottom: 0; flex: none; z-index: 1; background: var(--micro-surface-base); }
+.sc-frame__footer > .m-actionbar,
+.sc-frame__footer > .m-navbar,
+.sc-actionbar-example { position: static; }
+
+/* العارض داخل شبكة الكتلة: يُتاح للانكماش لمسار الشبكة — قاعدة تركيب
+   المستهلك (min-width:0/max-width:100%) وإلا دفعه حدّه الجوهري
+   (بطاقة + مجاورتا اللمح) خارج المسار عند الأعرض الضيقة. */
+.sc-block > .m-carousel { min-width: 0; max-width: 100%; }
+
+/* مسرح سطح S01 */
+.sc-surface-stage--comparison .m-surface { min-height: 240px; }
+.sc-surface-stage .m-surface__content {
+  display: flex;
+  flex-direction: column;
+}
+.sc-surface-stage--comparison .m-surface__content { min-height: 240px; justify-content: center; }
+.sc-surface-stage .m-surface__label { margin: 0 0 10px; }
+.sc-surface-stage .m-surface__title { margin: 0; max-width: 100%; }
+.sc-surface-stage .m-surface__amount { margin: 12px 0 4px; }
+.sc-surface-stage .m-surface__sub { margin: 0; }
+
+/* F-08 (2026-10-10): بطاقة التقويم (DRAFT) بلا حشوة أفقية مزدوجة عند
+   الضيق — ميزانية 7 أعمدة مربعة (≈37.7px للخلية عند 320) تتطلب عرض
+   288px للمكوّن (320 − 2×16 هوامش الصفحة المرجعية كما في عينته
+   المستقلة)؛ حشوة اللوحة + حشوة البطاقة كانتا تزحانه إلى 256px فتتشوه
+   الخلية إلى 33×37.8 بدل المربع. عند حاوية أضيق من 360 تُزال حشوة
+   البطاقة الأفقية لهذا القسم وحده (التقويم full-bleed داخل السطح)
+   ويُعوّض باقي المحتوى بهوامش مطابقة. الاستثناء الموثق (~37.7px) وشارة
+   DRAFT محفوظان — لا ترقية حالة. */
+@container (max-width: 359.5px) {
+  .sc-block--ocal { padding-inline: 0; }
+  .sc-block--ocal > .sc-tools,
+  .sc-block--ocal > .sc-log,
+  .sc-block--ocal > .sc-hint { margin-inline: var(--micro-space-4); }
+}
+
+/* سجل أحداث تجريبي صغير — F-11 (2026-10-10): فارغًا لا يحجز مساحة
+   مرئية (:empty يخفيه حتى أول حدث يُسجّله logEvent) — كان يحجز
+   صندوقًا فارغًا بحشو 12px وخلفية في كل قسم قبل أي تفاعل. */
+.sc-log {
+  list-style: none;
+  margin: 0;
+  padding: 12px;
+  max-height: 132px;
+  overflow: auto;
+  display: grid;
+  gap: 4px;
+  border-radius: var(--micro-radius-field);
+  background: var(--micro-surface-page);
+  font-size: var(--micro-secondary-size);
+  line-height: var(--micro-secondary-line);
+  color: var(--micro-text-secondary);
+}
+.sc-log:empty { display: none; }
+.sc-log li { padding-block: 2px; border-block-end: 1px solid var(--micro-border-divider); overflow-wrap: anywhere; }
+.sc-log li:last-child { border-block-end: 0; }
+
+/* بوابة الوصول بحجم هاتف */
+.sc-gateway { max-width: 100%; }
+
+/* تذييل العرض */
+.showcase-footer {
+  padding: 24px 20px 40px;
+  max-width: 760px;
+  margin-inline: auto;
+  border-block-start: 1px solid var(--micro-border-divider);
+  color: var(--micro-text-hint);
+  font-size: var(--micro-secondary-size);
+  line-height: var(--micro-secondary-line);
+  display: grid;
+  gap: 4px;
+}
+
+@media (max-width: 600px) {
+  .showcase-header { padding-inline: 16px; }
+  .showcase-nav { gap: 2px; }
+  .showcase-nav__link { padding-inline: 9px; font-size: 12px; }
+}
+
+/* ---------- Overview / State Lab modes ---------- */
+.sc-review-nav, .sc-review-only { display: none; }
+body[data-view="review"] .sc-review-nav {
+  display: grid;
+  gap: var(--micro-space-2);
+  max-width: 430px;
+  margin-inline: auto;
+  padding: var(--micro-space-4);
+}
+.sc-review-nav select {
+  width: 100%;
+  min-height: var(--micro-touch-min);
+  border: 1px solid var(--micro-border-divider);
+  border-radius: var(--micro-radius-field);
+  background: var(--micro-surface-base);
+  color: var(--micro-text-primary);
+  font: inherit;
+}
+.sc-review-nav p { margin: 0; }
+body[data-view="review"] .showcase-controls,
+body[data-view="review"] .brand-proof,
+body[data-view="review"] .sc-tools,
+body[data-view="review"] .sc-log { display: none; }
+body[data-view="review"] .showcase-canvas {
+  width: min(100%, 430px);
+  grid-template-columns: minmax(0, 1fr);
+  padding-inline: var(--micro-space-4);
+}
+body[data-view="review"] .sc-review-only { display: block; }
+body[data-view="review"] .sc-grid-2 { grid-template-columns: minmax(0, 1fr); }
+body[data-view="overview"] .showcase-controls,
+body[data-view="overview"] .brand-proof { display: none; }
+body[data-view="state"] .showcase-controls { display: block; }
+body[data-view="state"] .brand-proof { display: grid; }
+
+body[data-view="overview"] .showcase-canvas {
+  width: min(100%, 940px);
+  padding-inline: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+body[data-view="overview"] .sc-section:not([data-overview="true"]) { display: none; }
+body[data-view="overview"] .sc-section[data-overview="true"] {
+  min-width: 0;
+  align-content: start;
+  gap: 12px;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--micro-border-divider);
+  border-radius: var(--micro-radius-surface);
+  background: var(--micro-surface-base);
+}
+body[data-view="overview"] #sc-surfaces { grid-column: 1 / -1; }
+body[data-view="overview"] .sc-section[data-overview="true"] .sc-section__head {
+  gap: 2px;
+  padding-inline: 0;
+}
+body[data-view="overview"] .sc-section[data-overview="true"] .sc-section__kicker,
+body[data-view="overview"] .sc-section[data-overview="true"] .sc-section__desc { display: none; }
+body[data-view="overview"] .sc-section[data-overview="true"] .sc-section__title {
+  font-size: var(--micro-heading-size);
+  line-height: var(--micro-heading-line);
+}
+body[data-view="overview"] .sc-section[data-overview="true"] > .sc-block {
+  padding: 0;
+  background: transparent;
+}
+body[data-view="overview"] #sc-surfaces .m-surface--plain,
+body[data-view="overview"] #sc-surfaces .sc-hint,
+body[data-view="overview"] #sc-buttons .sc-block__title,
+body[data-view="overview"] #sc-buttons .m-btn--block,
+body[data-view="overview"] #sc-buttons .sc-tools,
+body[data-view="overview"] #sc-buttons .sc-hint,
+body[data-view="overview"] #sc-buttons .sc-log,
+body[data-view="overview"] #sc-fields .sc-stack--tight,
+body[data-view="overview"] #sc-fields .sc-grid-2,
+body[data-view="overview"] #sc-fields .sc-tools,
+body[data-view="overview"] #sc-fields .sc-hint,
+body[data-view="overview"] #sc-info-strip .sc-block--plain > :not(.sc-grid-2),
+body[data-view="overview"] #sc-info-strip .sc-grid-2 > :nth-child(n + 3),
+body[data-view="overview"] #sc-metric .sc-tools,
+body[data-view="overview"] #sc-metric .sc-hint,
+body[data-view="overview"] #sc-metric .m-metric-circles,
+body[data-view="overview"] #sc-metric .m-main-metric:not(.m-main-metric--flat),
+body[data-view="overview"] .sc-section[data-overview="true"] .sc-log { display: none; }
+body[data-view="overview"] #sc-buttons .sc-row > :nth-child(n + 4) { display: none; }
+body[data-view="overview"] #sc-fields .m-field:not(#sc-field-name):not(#sc-field-search) { display: none; }
+body[data-view="overview"] #sc-info-strip .sc-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body[data-view="overview"] #sc-metric .m-main-metric--flat { display: block; }
+body[data-view="overview"] .showcase-footer p:not(:first-child) { display: none; }
+
+@media (max-width: 600px) {
+  body[data-view="overview"] .showcase-canvas {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 16px;
+  }
+  body[data-view="overview"] #sc-surfaces { grid-column: auto; }
+  body[data-view="overview"] .sc-section[data-overview="true"] { padding: 12px; }
+}
+
+.brand-proof {
+  display: none;
+  gap: 10px;
+  width: min(calc(100% - 40px), 900px);
+  margin: 14px auto 18px;
+  padding: 16px;
+  border: 1px solid var(--micro-border-divider);
+  border-radius: var(--micro-radius-surface);
+  background: var(--micro-surface-base);
+}
+.brand-proof__head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand-proof__head .sc-section__kicker { margin: 0; }
+.brand-proof__head h2 { margin: 2px 0 0; font-size: var(--micro-heading-size); line-height: var(--micro-heading-line); }
+.brand-proof__head > p {
+  max-width: 390px;
+  margin: 0;
+  color: var(--micro-text-secondary);
+  font-size: var(--micro-secondary-size);
+  line-height: var(--micro-secondary-line);
+}
+.brand-proof__plate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 56px;
+  align-items: center;
+  gap: 8px;
+  min-height: 76px;
+  padding: 8px 12px;
+  border: 1px solid var(--micro-border-divider);
+  border-radius: var(--micro-radius-chip);
+  background: var(--micro-surface-page);
+  color: var(--micro-text-primary);
+}
+.brand-proof__mode {
+  grid-column: 1 / -1;
+  color: var(--micro-text-secondary);
+  font-size: 11px;
+  line-height: 1.4;
+}
+.brand-proof__plate figure {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+}
+.brand-proof__plate img {
+  display: block;
+  width: min(100%, 110px);
+  height: 30px;
+  object-fit: contain;
+}
+.brand-proof__plate figure:last-child img { width: 28px; height: 28px; }
+.brand-proof__plate figcaption { color: var(--micro-text-secondary); font-size: 10px; line-height: 1.3; }
+
+@media (max-width: 600px) {
+  .brand-proof { width: calc(100% - 32px); padding: 12px; }
+  .brand-proof__head { display: grid; }
+  .brand-proof__head > p { max-width: none; }
+  .brand-proof__plate { grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); padding-inline: 8px; }
+  .brand-proof__plate img { width: 96px; height: 30px; }
+  .brand-proof__plate figure:last-child img { width: 24px; height: 24px; }
+}
+
+/* Toast على مستوى التطبيق (عقد B06: خارج العناصر المخفية) */
+.sc-toast-host { position: fixed; inset-block-end: 16px; inset-inline: 16px; z-index: 60; display: grid; justify-items: center; }
+
+/* =========================================================
+   المعاينة المحمولة النظيفة (عقد 2026-10-25 — سطح المراجعة الافتراضي)
+   تطبيق هاتفي من مكونات المكتبة الحقيقية. منفذ العرض هو الهاتف:
+   CSS متجاوب عادي يرسم طبيعيًا عند 360×780 — لا تحجيم ولا إطار جهاز.
+   كل القيم بتوكنز المكتبة؛ لا ألوان جديدة.
+   ========================================================= */
+
+/* رؤية الأسطح: التطبيق افتراضيًا؛ أسطح الفحص تُعزل خلف روابط العمق */
+.app-preview { display: block; }
+body:not([data-view="app"]) .app-preview { display: none; }
+body[data-view="app"] .showcase-header,
+body[data-view="app"] .showcase-controls,
+body[data-view="app"] .brand-proof,
+body[data-view="app"] .showcase-canvas,
+body[data-view="app"] .showcase-footer,
+body[data-view="app"] .sc-toast-host:not(.app-toast-host) { display: none; }
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  max-width: 480px;
+  margin-inline: auto;
+  background: var(--micro-surface-page);
+}
+@media (min-width: 481px) {
+  .app-shell {
+    border-inline: 1px solid var(--micro-border-divider);
+  }
+}
+
+/* المنطقة العلوية (عقد المرجع الأعلى 2.1): مدمجة في الصفحة — نفس
+   كانبة الصفحة بلا شريط خلفي ولا فاصل سفلي (لا لاصق ولا حدود). */
+.app-topbar {
+  background: var(--micro-surface-page);
+  border-block-end: 0;
+  min-height: 56px;
+}
+
+/* عنوان المنطقة العلوية: 22px/600/ink-primary (توكن عنوان السطح) */
+.app-topbar .m-appbar__title {
+  font-size: var(--micro-surface-title-size);
+  line-height: var(--micro-surface-title-line);
+}
+
+/* الصورة الرمزية (عقد المرجع الأعلى 2.1): دائرة 40px بلا حلقة ولا
+   حد داخل هدف لمس 44×44 — تفتح قائمة الملف/الإعدادات الحالية */
+.app-avatar {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;   /* T4.4: هدف لمس ≥ 48px */
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--micro-radius-circle);
+  background: transparent;
+  cursor: pointer;
+}
+
+.app-avatar__circle {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--micro-radius-circle);
+  background: var(--micro-surface-selected);
+  color: var(--micro-brand-ink);
+  font-size: var(--micro-label-size);
+  font-weight: var(--micro-weight-semibold);
+}
+
+.app-avatar:active .app-avatar__circle {
+  background: var(--micro-seg-hover-surface);
+}
+
+/* عقد 2026-10-26 (عقد منتج التقويم — لا صورة رمزية على شاشة
+   الطلبات/التقويم): السمة hidden تكفي منطقيًا لكن display:inline-flex
+   للفئة يتغلب عليها — قاعدة صريحة تكفل الإخفاء الحقيقي. تبقى
+   الصورة الرمزية في بقية الشاشات. */
+.app-avatar[hidden] {
+  display: none;
+}
+
+/* جسم الشاشة: تمرير المستند الطبيعي — لا تمرير متشعّب */
+.app-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--micro-space-4);
+  padding: var(--micro-space-4) var(--micro-space-4) var(--micro-space-8);
+  min-width: 0;
+}
+.app-screen[hidden] { display: none; }
+
+/* Keep the first six-row-month order above the host navbar at 360×780. */
+.app-screen[data-app-screen="orders"] { padding-block-start: var(--micro-space-2); }
+
+/* بطاقة اليوم البارزة (عائلة الأسطح) — قارئة أولى بترولية */
+.app-hero { border-radius: var(--micro-radius-hero); }
+.app-hero .m-surface__sub {
+  display: block;
+  margin-block-start: var(--micro-space-2);
+  font-size: var(--micro-secondary-size);
+  line-height: var(--micro-secondary-line);
+  color: var(--micro-text-inverse);
+}
+
+/* صف بطاقات الأرقام المدمجة */
+.app-cards-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--micro-space-2);
+}
+.app-cards-row .m-info-card { min-width: 0; }
+
+/* عناوين أقسام الشاشة والبطاقات داخل العارض */
+.app-card-title {
+  margin: 0 0 var(--micro-space-2);
+  font-size: var(--micro-body-size);
+  font-weight: var(--micro-weight-semibold);
+  line-height: var(--micro-body-line);
+  color: var(--micro-text-primary);
+}
+.app-card-body {
+  margin: 0;
+  font-size: var(--micro-secondary-size);
+  line-height: var(--micro-secondary-line);
+  color: var(--micro-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+/* صف الأفعال الرئيسي — أهداف اللمس من عقد الأزرار */
+.app-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--micro-space-2);
+}
+.app-actions-row .m-btn { flex: 1 1 auto; }
+
+/* شاشة الطلبات: سطح التقويم يتوسع بعرض الشاشة */
+.app-screen[data-app-screen="orders"] { gap: var(--micro-space-3); }
+
+/* محرر الطلب (سطح مضيف داخل الصفحة) */
+.app-editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--micro-space-3);
+  padding: var(--micro-space-3);
+  border: 1px solid var(--micro-border-divider);
+  border-radius: var(--micro-radius-field);
+  background: var(--micro-surface-base);
+}
+
+/* عقد 2026-10-26 (أكورديون داخلي أحادي الفتح): سطح تفاصيل الطلب
+   المنفصل أُزيل — التفاصيل وأزرار التعديل/الحذف تعيش داخل صفّ
+   الطلب نفسه في المكوّن (m-ocal__rowpanel)؛ المحرر أدناه هو سطح
+   الفعل الوحيد المتبقي للمضيف مع حوار تأكيد الحذف. */
+.app-editor-date {
+  margin: 0;
+  font-size: var(--micro-secondary-size);
+  line-height: var(--micro-secondary-line);
+  color: var(--micro-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.app-editor-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--micro-space-3);
+  min-width: 0;
+}
+.app-editor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--micro-space-2);
+}
+.app-editor-grid .m-field { min-width: 0; }
+.app-supplier-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--micro-space-2);
+  width: 100%;
+  text-align: start;
+  cursor: pointer;
+}
+.app-supplier-trigger .m-btn__icon { color: var(--micro-text-secondary); flex: none; }
+
+/* شاشة التقارير: الألسنة + لوحاتها */
+.app-tabpanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--micro-space-4);
+  min-width: 0;
+}
+.app-tabpanel[hidden] { display: none; }
+
+/* شاشة حسابي: الملف والصفوف والإعدادات */
+.app-profile {
+  display: flex;
+  align-items: center;
+  gap: var(--micro-space-3);
+  padding: var(--micro-space-3);
+  border: 1px solid var(--micro-border-divider);
+  border-radius: var(--micro-radius-field);
+  background: var(--micro-surface-base);
+}
+.app-profile__avatar,
+.app-profile__text { min-width: 0; }
+.app-profile__avatar {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: var(--micro-row-tile);
+  height: var(--micro-row-tile);
+  border-radius: var(--micro-radius-circle);
+  background: var(--micro-surface-selected);
+  color: var(--micro-brand-ink);
+  font-size: var(--micro-label-size);
+  font-weight: var(--micro-weight-semibold);
+}
+.app-profile__text { display: flex; flex-direction: column; gap: 2px; }
+.app-profile__name {
+  font-size: var(--micro-body-size);
+  font-weight: var(--micro-weight-semibold);
+  line-height: var(--micro-body-line);
+  color: var(--micro-text-primary);
+}
+.app-profile__detail {
+  font-size: var(--micro-secondary-size);
+  line-height: var(--micro-secondary-line);
+  color: var(--micro-text-secondary);
+  overflow-wrap: anywhere;
+}
+.app-setting-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--micro-space-1);
+}
+.app-setting-row {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--micro-border-divider);
+  border-radius: var(--micro-radius-field);
+  background: var(--micro-surface-base);
+}
+.app-switch-row {
+  display: flex;
+  align-items: center;
+  min-height: var(--micro-row-min-height);
+  padding: var(--micro-space-2) var(--micro-space-3);
+}
+.app-note { margin-block-start: var(--micro-space-2); }
+
+/* شاشة تسجيل الدخول */
+.app-gateway { padding-block: var(--micro-space-2); }
+
+/* الحوار المركزي للمعاينة */
+.app-dialog-text {
+  margin: 0;
+  font-size: var(--micro-body-size);
+  line-height: var(--micro-body-line);
+  color: var(--micro-text-primary);
+}
+
+/* شريط التنقل السفلي (m-navbar): لاصق أسفل مع مساحة الأمان */
+.app-nav {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  padding-block-end: var(--micro-inset-bottom);
+  background: var(--micro-surface-base);
+  border-block-start: 1px solid var(--micro-border-divider);
+}
+.app-shell--subscreen .app-nav { display: none; }
+
+/* توست المعاينة — نفس عقد توست النظام (فوق كل شيء) */
+.app-toast-host { z-index: var(--micro-z-toast); }
+
+/* تكبير النص (محاكاة 200%): الالتفاف بلا فيض — لا قصّ ولا تحجيم */
+@media (min-width: 481px) {
+  .app-shell { border-inline-width: 1px; }
+}
+
+/* Review is a component workbench: developer prose is available on demand. */
+.sc-docs > summary, .showcase-footer > details > summary { cursor:pointer;min-block-size:var(--micro-touch-min);display:list-item;padding-block:var(--micro-space-3);color:var(--micro-brand-primary); }
+.sc-docs > summary:focus-visible, .showcase-footer > details > summary:focus-visible { outline:var(--micro-focus-ring-width) solid var(--micro-focus-ring);outline-offset:var(--micro-focus-gap); }
+body[data-view="review"] .showcase-header { padding-block:var(--micro-space-3); }
+body[data-view="review"] .showcase-header__eyebrow,
+body[data-view="review"] .showcase-header__lede,
+body[data-view="review"] .showcase-header__meta,
+body[data-view="review"] .sc-review-nav > p { display:none; }

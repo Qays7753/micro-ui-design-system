@@ -1,0 +1,32 @@
+=== build-ui-system-showcase-standalone
+SELF-CHECK OK: إعادة التوليد مطابقة بايت-ببايت
+=== component-catalog-build
+Generated docs/COMPONENT-INVENTORY.md from the maturity catalog
+=== manifest-build --verify
+manifest-build.py: error: unrecognized arguments: --verify
+=== build-package
+package build: OK (dist/ 464 files: esm 33, iife 25, css 21+)
+=== labels-override-check.py
+43 PASS / 0 FAIL
+=== component-audit-check.py
+68 PASS / 0 FAIL — /tmp/micro-closure-b/audit
+=== product-context-check.py
+Product context: 301 PASS / 0 FAIL
+=== light-release-check.py
+792 PASS / 0 FAIL; 64 matrix cases; output /tmp/micro-closure-b/light-release
+=== mobile-experience-check.py
+126 PASS / 0 FAIL
+=== light-data-check.py
+185 PASS / 0 FAIL; output /tmp/micro-closure-b/light-data
+=== api-lifecycle-check.py
+197 PASS / 0 FAIL
+=== light-calendar-check.py
+164 PASS / 0 FAIL — report /tmp/micro-light-calendar-check.json
+=== component-consumption-contract-check.py
+50 PASS / 0 FAIL
+=== integration-boundaries-check.py
+{"passed": 77, "failed": 0, "browser": "153.0.8010.12"}
+=== clone-lifecycle-check.py
+31 PASS / 0 FAIL
+=== package-install
+package-install: OK (7 خطوات)

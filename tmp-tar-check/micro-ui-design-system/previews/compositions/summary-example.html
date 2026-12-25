@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>Micro — قراءة قيمة بسياق</title>
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../shared/tokens.css">
+<link rel="stylesheet" href="../../shared/motion.css">
+<link rel="stylesheet" href="../../components/buttons/buttons.css">
+<link rel="stylesheet" href="../../components/organization/organization.css">
+<link rel="stylesheet" href="../../components/info-strip/info-strip.css">
+<link rel="stylesheet" href="../../components/info-strip/value-context.css">
+<link rel="stylesheet" href="compositions.css"></head><body>
+<main class="example-page"><header class="example-header"><a href="index.html">التراكيب المشتركة</a><h1>قراءة قيمة بسياق</h1><p>C01 · بطاقة Info Card الحالية مع سياق ومؤهل وملاحظة وإجراء اختياري.</p><p class="example-caption">أمثلة UI محلية ببيانات عينة معلنة؛ لا إرسال أو حفظ أو اتصال بخدمة.</p></header>
+
+<section class="demo-section" aria-labelledby="count-context"><h2 id="count-context">سياق 1 — قراءة عدد</h2>
+<article class="m-info-card m-info-card--compact m-info-card--context" id="count-reading" aria-describedby="count-feedback">
+  <div class="m-info-card__heading"><span class="m-info-card__label">طلبات مسلّمة</span><span class="m-badge m-badge--info">قراءة معلنة</span></div>
+  <p class="m-info-card__context">اليوم · مصدر عينة محلي</p>
+  <span class="m-info-card__reading"><bdi class="m-info-card__number" dir="ltr">18</bdi><span class="m-info-card__unit">طلب</span></span>
+  <div class="m-info-card__meta"><span class="m-info-card__qualifier">قيمة يقدمها المستهلك</span></div>
+  <div class="m-info-card__footer"><p class="m-info-card__note">الرقم والوحدة والفترة لا تُحسب داخل البطاقة.</p><a class="m-btn m-btn--secondary" href="#count-source">مصدر القراءة</a></div>
+</article>
+<p class="example-feedback" role="status" id="count-feedback">القيمة كما قدمها مصدر العينة.</p>
+<details class="demo-tools"><summary>حالات معاينة القراءة</summary><div class="demo-actions">
+<button class="m-btn m-btn--secondary" type="button" data-reading-state="zero">صفر معلوم</button><button class="m-btn m-btn--secondary" type="button" data-reading-state="missing">غير متاح</button><button class="m-btn m-btn--secondary" type="button" data-reading-state="signed">قراءة موقعة</button><button class="m-btn m-btn--secondary" type="button" data-reading-state="long">رقم طويل</button><button class="m-btn m-btn--secondary" type="button" data-reading-state="pending">انتظار تحديث</button><button class="m-btn m-btn--secondary" type="button" data-reading-state="error">تعذّر التحديث</button><button class="m-btn m-btn--secondary" type="button" data-reading-state="ready">استعادة</button>
+</div></details></section>
+<section class="demo-section" aria-labelledby="amount-context"><h2 id="amount-context">سياق 2 — قراءة مبلغ</h2>
+<article class="m-info-card m-info-card--context" id="amount-reading">
+  <span class="m-info-card__label">قراءة مبلغ من المصدر</span><p class="m-info-card__context">فترة العينة المعلنة</p>
+  <span class="m-info-card__reading"><bdi class="m-info-card__number" dir="ltr">−1,250.750</bdi><span class="m-info-card__unit">د.أ</span></span>
+  <div class="m-info-card__meta"><span class="m-info-card__qualifier">قراءة أولية</span></div>
+  <p class="m-info-card__note">الإشارة والفواصل والدقة كما وردت. لا استنتاج لرصيد أو ربح أو نسبة، ولا إجراء إلزامي.</p>
+</article></section>
+<section class="demo-section" id="count-source" tabindex="-1" aria-labelledby="count-source-title"><h2 id="count-source-title">مصدر العينة</h2><p>قيمة عرض نصية ووحدة وفترة يحددها المستهلك؛ التغييرات أعلاه لا تمثل بيانات منتج.</p></section>
+
+<footer class="example-footer"><a href="../../docs/COMPOSITIONS.md">عقد الاستهلاك والملكية</a><a href="../ui-system-showcase/index.html#component-review">مراجعة عائلات المكونات</a></footer></main>
+<script src="compositions.js"></script></body></html>
