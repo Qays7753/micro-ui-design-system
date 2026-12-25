@@ -5,7 +5,7 @@
  * هنا (تُبنى في المحاكاة بعد نشر 0.20.0 بأمر الجزء 3).
  */
 import { useState } from 'react';
-import { StepList, StartCard, StartArt, Surface } from '@micro/ds';
+import { StepList, StartCard, StartArt, Surface, Button } from '@micro/ds';
 import type { DomainSection } from './index';
 /* الرسومات من art/ كما هي بلا تعديل (§11.1 «تُستعمل كما هي») —
    تُستورد نصًا وتُحقن داخل عنصر الرسم. */
@@ -31,18 +31,18 @@ function StepListGarden() {
   return (
     <div>
       <div className="lab-row">
-        <button className="lab-chip" data-active={stepState === 'early'} onClick={() => setStepState('early')}>
+        <Button variant="text" size="sm" aria-pressed={stepState === 'early'} onPress={() => setStepState('early')}>
           مبكرة
-        </button>
-        <button className="lab-chip" data-active={stepState === 'mid'} onClick={() => setStepState('mid')}>
+        </Button>
+        <Button variant="text" size="sm" aria-pressed={stepState === 'mid'} onPress={() => setStepState('mid')}>
           وسط
-        </button>
-        <button className="lab-chip" data-active={stepState === 'last'} onClick={() => setStepState('last')}>
+        </Button>
+        <Button variant="text" size="sm" aria-pressed={stepState === 'last'} onPress={() => setStepState('last')}>
           نهاية
-        </button>
-        <button className="lab-chip" data-active={stepState === 'single'} onClick={() => setStepState('single')}>
+        </Button>
+        <Button variant="text" size="sm" aria-pressed={stepState === 'single'} onPress={() => setStepState('single')}>
           واحدة
-        </button>
+        </Button>
       </div>
       <div className="lab-row lab-row--full">
         <span className="lab-label">{STEP_LABELS[stepState]}</span>
@@ -88,9 +88,9 @@ function StartArtGarden() {
   return (
     <div>
       <div className="lab-row">
-        <button className="lab-chip" data-active={paused} onClick={() => setPaused((p) => !p)}>
+        <Button variant="text" size="sm" aria-pressed={paused} onPress={() => setPaused((p) => !p)}>
           {paused ? 'استئناف الحركة' : 'أوقف الحركة (paused)'}
-        </button>
+        </Button>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">welcome (J01) — 500</span>
         <StartArt kind="welcome" art={<ArtOf raw={welcomeBox} />} label="لوحة الترحيب" paused={paused} />

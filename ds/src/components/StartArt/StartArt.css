@@ -16,6 +16,10 @@
   inline-size: 100%;
   overflow: hidden;
   background: var(--mds-color-surface);
+  /* r3-2/7 ق1: الأرضية والخلفية تمتدان إلى الحافتين — لا نصف
+     قطر ولا حاشية على اللوحة. */
+  border-radius: 0;
+  margin-inline: 0;
 }
 
 .mds-start-art--welcome {
@@ -52,27 +56,31 @@
   display: block;
 }
 
-/* حركة الدورة (11.3): العناصر تتبادل بطيئًا (translateY
-   طفيف + opacity) — بلا keyframes خارج سلم الحركة. paused
-   (نافذة Google/الخلفية) يجمّدها فورًا. */
+/* حركة الدورة (11.3): لوحة الترحيب وحدها تدور — 10 ثوانٍ
+   (motion.start-art-welcome-cycle) طفوًا هادئًا؛ «تقليل الحركة»
+   يوقفها كليًا (الرسم الثابت باقٍ) وpaused يجمّدها فورًا.
+   الأنواع الأخرى (band ولوحات الشرح) ثابتة الحركة الخارجية. */
 @keyframes mds-start-art-cycle {
-  0% { transform: translateY(0); opacity: 1; }
-  50% { transform: translateY(calc(-1 * var(--mds-space-4))); opacity: 0.92; }
-  100% { transform: translateY(0); opacity: 1; }
+  0% { transform: translateY(0); }
+  50% { transform: translateY(calc(-1 * var(--mds-space-4))); }
+  100% { transform: translateY(0); }
 }
 
-.mds-start-art__frame {
-  animation: mds-start-art-cycle var(--mds-motion-duration-lg) ease-in-out infinite;
-  animation-duration: calc(var(--mds-motion-cycle-start-art, 1) * var(--mds-motion-duration-lg));
+.mds-start-art--welcome .mds-start-art__frame,
+.mds-start-art--welcome-banner .mds-start-art__frame {
+  animation: mds-start-art-cycle var(--mds-motion-start-art-welcome-cycle) ease-in-out infinite;
 }
 
 .mds-start-art[data-paused='true'] .mds-start-art__frame {
   animation-play-state: paused;
 }
 
-/* «تقليل الحركة» (11.3): كل الرسوم ثابتة — لا دورة إطلاقًا. */
+/* «تقليل الحركة» (11.3): كل الرسوم ثابتة — لا دورة ولا
+   طفو، والرسم الثابت باقٍ. التحديد بنفس قوة قاعدة الدورة
+   (0,2,0) كي يغلبها داخل media. */
 @media (prefers-reduced-motion: reduce) {
-  .mds-start-art__frame {
+  .mds-start-art--welcome .mds-start-art__frame,
+  .mds-start-art--welcome-banner .mds-start-art__frame {
     animation: none;
   }
 }
@@ -80,7 +88,7 @@
 /* ── الشاشات الأقصر من 700 (r3-2/7 يحل محل 11.2):
      الرسم يصغر كاملًا بلا قص. الأرضية تختفي لأن الرسم
      يملأ اللوحة. ── */
-@media (max-height: calc(var(--mds-size-start-short-viewport) - 1px)) {
+@media (max-height: 699px) { /* size.start-short-viewport = 700 — القيمة المجردة إلزام في media */
   .mds-start-art--welcome {
     block-size: var(--mds-size-start-art-welcome-short-h);
   }

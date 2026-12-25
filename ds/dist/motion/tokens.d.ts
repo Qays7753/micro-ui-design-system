@@ -225,6 +225,7 @@ export declare const MOTION: {
         readonly scale: 1.04;
         readonly elevation: "float";
     };
+    readonly "start-art-welcome-cycle": 10000;
 };
 /** ح41 — the invite (K1.5): the ladder's brand.invite family verbatim. */
 export declare const MOTION_INVITE: {

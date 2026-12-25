@@ -337,5 +337,17 @@ export { HandArrowUpIcon } from './HandArrowUpIcon';
 export type { HandArrowUpIconProps } from './HandArrowUpIcon';
 export { SwapFundsIcon } from './SwapFundsIcon';
 export type { SwapFundsIconProps } from './SwapFundsIcon';
+export { OpenOutIcon } from './OpenOutIcon';
+export type { OpenOutIconProps } from './OpenOutIcon';
+export { CarIcon } from './CarIcon';
+export type { CarIconProps } from './CarIcon';
+export { IdCardIcon } from './IdCardIcon';
+export type { IdCardIconProps } from './IdCardIcon';
+export { KeyIcon } from './KeyIcon';
+export type { KeyIconProps } from './KeyIcon';
+export { UserPlusIcon } from './UserPlusIcon';
+export type { UserPlusIconProps } from './UserPlusIcon';
+export { UserSwitchIcon } from './UserSwitchIcon';
+export type { UserSwitchIconProps } from './UserSwitchIcon';
 /** Semantic names that flip horizontally in RTL (BRIEF 23.23 + 5.5 transfer). */
 export declare const RTL_FLIP_ICONS: readonly string[];

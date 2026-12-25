@@ -819,7 +819,8 @@ export const tokens = {
     "drag-lift": {
       "scale": 1.04,
       "elevation": "float"
-    }
+    },
+    "start-art-welcome-cycle": 10000
   },
   "breakpoint": {
     "phone-min": 360,
