@@ -50,6 +50,7 @@ export * from './components/ChartStacked';
 export * from './components/ChartCompare';
 export * from './components/ChartBalance';
 export * from './components/ChartQuad';
+export * from './components/ChartRing';
 export * from './components/OrderRow';
 export * from './components/RatingStars';
 export * from './components/RouteLine';

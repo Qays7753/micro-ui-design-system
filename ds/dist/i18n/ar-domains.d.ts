@@ -2004,6 +2004,10 @@ export declare const arDomains: {
         readonly kind: "title";
         readonly text: "أرقام حول رقم";
     };
+    readonly 'lab.h.chartRing': {
+        readonly kind: "title";
+        readonly text: "حلقة المصاريف";
+    };
     readonly 'lab.h.chartsCompose': {
         readonly kind: "title";
         readonly text: "تركيب الرسوم";

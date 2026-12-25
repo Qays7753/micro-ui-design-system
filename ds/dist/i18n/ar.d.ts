@@ -6658,6 +6658,10 @@ export declare const ar: {
         readonly kind: "title";
         readonly text: "أرقام حول رقم";
     };
+    'lab.h.chartRing': {
+        readonly kind: "title";
+        readonly text: "حلقة المصاريف";
+    };
     'lab.h.chartsCompose': {
         readonly kind: "title";
         readonly text: "تركيب الرسوم";

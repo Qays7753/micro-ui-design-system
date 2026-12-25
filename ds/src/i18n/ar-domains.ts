@@ -585,6 +585,7 @@ export const arDomains = {
   'lab.h.chartCompare': { kind: 'title', text: 'مقارنة أسبوعين' },
   'lab.h.chartBalance': { kind: 'title', text: 'ميزان الدخل والخرج' },
   'lab.h.chartQuad': { kind: 'title', text: 'أرقام حول رقم' },
+  'lab.h.chartRing': { kind: 'title', text: 'حلقة المصاريف' },
   'lab.h.chartsCompose': { kind: 'title', text: 'تركيب الرسوم' },
   // ---- MANAGE (plan-B section ب): the §5 catalog literals + MB1's reads ----
   'manage.unknownBalance': { kind: 'badge', text: 'غير معروف' },
