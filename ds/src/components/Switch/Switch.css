@@ -24,13 +24,13 @@
   block-size: var(--mds-size-toggle-track-32);
   box-sizing: border-box;
   border-radius: var(--mds-radius-full);
-  border: var(--mds-border-field) solid var(--mds-color-border-field);
+  border: var(--mds-border-track-line) solid var(--mds-color-border-field);
   background: var(--mds-color-surface);
   /* مسافة الانزلاق من عقد النموذج (‏--go: 20px): المسار − الكرة −
      الحشوان − الحدّان — تقاس 20 من الرموز نفسها. */
   --mds-switch-slide: calc(
     var(--mds-size-toggle-track-52) - var(--mds-size-toggle-thumb) - 2 * var(--mds-space-2) -
-      2 * var(--mds-border-field)
+      2 * var(--mds-border-track-line)
   );
   transition:
     background-color var(--mds-motion-duration-sm) var(--mds-motion-ease-micro),
@@ -83,7 +83,7 @@
 [dir='rtl'] .mds-switch-track {
   --mds-switch-slide: calc(
     -1 * (var(--mds-size-toggle-track-52) - var(--mds-size-toggle-thumb) - 2 * var(--mds-space-2) -
-      2 * var(--mds-border-field))
+      2 * var(--mds-border-track-line))
   );
 }
 
@@ -136,7 +136,7 @@
   block-size: var(--mds-size-toggle-thumb-off);
   box-sizing: border-box;
   border-radius: 50%;
-  border: var(--mds-border-field) solid var(--mds-color-track);
+  border: var(--mds-border-track-line) solid var(--mds-color-track);
   border-block-start-color: var(--mds-color-brand-anchor);
   animation: mds-switch-spin var(--mds-motion-switch-spin) linear infinite;
 }
