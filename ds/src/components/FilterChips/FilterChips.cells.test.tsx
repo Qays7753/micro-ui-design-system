@@ -509,7 +509,7 @@ describe('FilterChips onCellOpen (P4.1 جدول 1ب, DIAGNOSIS #107)', () => {
     const cars = {
       options: [{ value: 'sedan', label: 'سيارة صالون', caption: 'كراتين قليلة في صندوق السيارة' }],
       clearLabel: CLEAR_FROM,
-      width: 'standard' as const,
+      size: 'standard' as const,
     };
     try {
       render(
@@ -568,7 +568,7 @@ describe('FilterChips onCellOpen (P4.1 جدول 1ب, DIAGNOSIS #107)', () => {
             label: CAR,
             menu: {
               clearLabel: ar['filter.clearCar'].text,
-              width: 'wide',
+              size: 'wide',
               options: [
                 { value: 'small-truck', label: 'شاحنة صغيرة', caption: 'مثل بنقو وديانا. حمولات كبيرة ومواد بناء' },
               ],

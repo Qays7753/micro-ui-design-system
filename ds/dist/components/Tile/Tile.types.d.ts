@@ -114,6 +114,18 @@ export interface TileProps {
      *  arrives as a Money node with size="inherit" (the band owns the
      *  trio — no auto-shrink fights it). */
     amountBand?: 'a' | 'b' | 'c';
+    /** القرار 89 (micro-r3-2/5-funds §2/§8 — MICRO-FUNDS-1.0, بطاقات
+     *  الصناديق): the EMPTY ghost — the dashed frame that keeps the
+     *  second fund's place in the funds page. The frame is 2 dashed
+     *  on-anchor-secondary with NO background, the word (the `label`)
+     *  brand-text 15/22/600 beside the `leading` icon on one centered
+     *  row, and the sub-line (`trailing`, secondary) under it; the card
+     *  stays pressable — pressing opens the add/split flow («أضف الحساب»
+     *  / «افصل الحساب») so NO separate button exists. No name row, no
+     *  value slot, no word-line reservation: the ghost reads nothing —
+     *  it IS the action. Rides the money-tile geometry (align="center"
+     *  — the 136 floor, the 14 padding and the 20 radius stay). */
+    empty?: boolean;
     /** ح26 (البند 152 — the light FundCard carried before the boxes grid
      *  replaced it): the tile its sheet touched lights once after the
      *  sheet closes; the app resets it to false on onLandedEnd. Same

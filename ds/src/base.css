@@ -369,3 +369,19 @@ button,
   justify-content: center;
   padding-block: var(--mds-space-8);
 }
+
+/* ── تشريح مشترك (البند 205 — ds-dup): ما يتركب في مكوّنين حرفياً
+   يسكن هنا صنفاً واحداً لا نسختين (سابقة mds-picker-field-* وmds-clamp-2
+   القائمة فوق) ── */
+
+/* الحشوة الفنية: الرسم المار (svg أو img) يملأ صندوقه كاملاً بلا قص
+   (object-fit: contain) — إطار StartArt وصندوق رسم StartCard-tile
+   يشتركان فيه حرفياً. */
+.mds-art-fill svg,
+.mds-art-fill img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  display: block;
+}
+

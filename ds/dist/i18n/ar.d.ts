@@ -1812,6 +1812,18 @@ export declare const arBase: {
         readonly kind: "help";
         readonly text: "أرقام كبيرة — الشريط c";
     };
+    readonly 'lab.moneyTilesEmpty': {
+        readonly kind: "help";
+        readonly text: "صندوق واحد (89) — مكان الثاني إطار متقطع";
+    };
+    readonly 'lab.fundsGhostWord': {
+        readonly kind: "button";
+        readonly text: "أضف الحساب";
+    };
+    readonly 'lab.fundsGhostSub': {
+        readonly kind: "help";
+        readonly text: "بنك أو محفظة";
+    };
     readonly 'lab.moneyTilesNoOne': {
         readonly kind: "caption";
         readonly text: "لا أحد";
@@ -4599,6 +4611,22 @@ export declare const arBase: {
     readonly 'steps-count': {
         readonly kind: "screen-reader";
         readonly text: "{n} خطوات";
+    };
+    readonly 'start.stepBrowser': {
+        readonly kind: "sentence";
+        readonly text: "افتح متصفحك واكتب العنوان";
+    };
+    readonly 'start.stepGoogle': {
+        readonly kind: "sentence";
+        readonly text: "اضغط زر Google";
+    };
+    readonly 'start.stepEmail': {
+        readonly kind: "sentence";
+        readonly text: "اكتب بريدك";
+    };
+    readonly 'startCard.selectedSr': {
+        readonly kind: "screen-reader";
+        readonly text: "{label}. مختار";
     };
     readonly 'photo.crop.hint': {
         readonly kind: "screen-reader";
@@ -8798,6 +8826,18 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "أرقام كبيرة — الشريط c";
     };
+    'lab.moneyTilesEmpty': {
+        readonly kind: "help";
+        readonly text: "صندوق واحد (89) — مكان الثاني إطار متقطع";
+    };
+    'lab.fundsGhostWord': {
+        readonly kind: "button";
+        readonly text: "أضف الحساب";
+    };
+    'lab.fundsGhostSub': {
+        readonly kind: "help";
+        readonly text: "بنك أو محفظة";
+    };
     'lab.moneyTilesNoOne': {
         readonly kind: "caption";
         readonly text: "لا أحد";
@@ -11493,6 +11533,22 @@ export declare const ar: {
     'steps-count': {
         readonly kind: "screen-reader";
         readonly text: "{n} خطوات";
+    };
+    'start.stepBrowser': {
+        readonly kind: "sentence";
+        readonly text: "افتح متصفحك واكتب العنوان";
+    };
+    'start.stepGoogle': {
+        readonly kind: "sentence";
+        readonly text: "اضغط زر Google";
+    };
+    'start.stepEmail': {
+        readonly kind: "sentence";
+        readonly text: "اكتب بريدك";
+    };
+    'startCard.selectedSr': {
+        readonly kind: "screen-reader";
+        readonly text: "{label}. مختار";
     };
     'photo.crop.hint': {
         readonly kind: "screen-reader";

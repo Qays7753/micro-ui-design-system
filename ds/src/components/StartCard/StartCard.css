@@ -15,7 +15,7 @@
   align-items: center;
   text-align: start;
   inline-size: 100%;
-  border: var(--mds-border-field) solid var(--mds-color-border-secondary);
+  border: var(--mds-border-field) solid var(--mds-color-surface-edge);
   border-radius: var(--mds-radius-lg);
   background: var(--mds-color-surface);
   color: var(--mds-color-text-primary);
@@ -43,8 +43,8 @@
   border-color: var(--mds-color-disabled-fg);
 }
 
-.mds-start-card:disabled .mds-start-card__label,
-.mds-start-card:disabled .mds-start-card__line {
+.mds-start-card:disabled .mds-start-card-label,
+.mds-start-card:disabled .mds-start-card-line {
   color: var(--mds-color-disabled-fg);
 }
 
@@ -62,20 +62,20 @@
   padding: var(--mds-space-16);
 }
 
-.mds-start-card__art--choice {
+.mds-start-card-art-choice {
   flex-shrink: 0;
   inline-size: var(--mds-size-start-card-art);
   block-size: var(--mds-size-start-card-art);
 }
 
-.mds-start-card__art--choice svg,
-.mds-start-card__art--choice img {
+.mds-start-card-art-choice svg,
+.mds-start-card-art-choice img {
   inline-size: 100%;
   block-size: 100%;
   display: block;
 }
 
-.mds-start-card__text {
+.mds-start-card-text {
   display: flex;
   flex-direction: column;
   gap: var(--mds-space-2);
@@ -83,14 +83,9 @@
   min-inline-size: 0;
 }
 
-.mds-start-card__label {
-  font-family: var(--mds-type-title-card-font);
-  font-size: var(--mds-type-title-card-size);
-  line-height: var(--mds-type-title-card-line);
-  font-weight: var(--mds-type-title-card-weight);
-}
+/* تسمية البطاقة تركب صنف النوع mds-type-title-card نفسه (base.css) — البند 205: الكتلة الرباعية كانت نسخة حرفية من استعلام الحاوية في HeroSurface. */
 
-.mds-start-card__line {
+.mds-start-card-line {
   font-family: var(--mds-type-label-font);
   font-size: var(--mds-type-label-size);
   line-height: var(--mds-type-label-line);
@@ -99,21 +94,21 @@
   overflow-wrap: anywhere;
 }
 
-.mds-start-card__mark {
+.mds-start-card-mark {
   /* مربع 24 عند النهاية — يُرسم دائمًا (موضعه ثابت)،
      ويمتلئ بعلامة selected عند الاختيار (§11.1). */
   flex-shrink: 0;
   inline-size: var(--mds-size-badge);
   block-size: var(--mds-size-badge);
   border-radius: var(--mds-radius-xs);
-  border: var(--mds-border-field) solid var(--mds-color-border-secondary);
+  border: var(--mds-border-field) solid var(--mds-color-surface-edge);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   color: var(--mds-color-on-anchor);
 }
 
-.mds-start-card__mark svg {
+.mds-start-card-mark svg {
   inline-size: var(--mds-size-icon-16);
   block-size: var(--mds-size-icon-16);
   opacity: 0;
@@ -125,12 +120,12 @@
   border: var(--mds-border-field-focus) solid var(--mds-color-brand-text);
 }
 
-.mds-start-card--selected .mds-start-card__mark {
+.mds-start-card--selected .mds-start-card-mark {
   background: var(--mds-color-brand-text);
   border-color: var(--mds-color-brand-text);
 }
 
-.mds-start-card--selected .mds-start-card__mark svg {
+.mds-start-card--selected .mds-start-card-mark svg {
   opacity: 1;
 }
 
@@ -143,18 +138,12 @@
   padding: var(--mds-space-16);
 }
 
-.mds-start-card__art--tile {
+.mds-start-card-art-tile {
   align-self: stretch;
   aspect-ratio: 16 / 9;
 }
 
-.mds-start-card__art--tile svg,
-.mds-start-card__art--tile img {
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: contain;
-  display: block;
-}
+/* رسم البلاطة يركب التشريك mds-art-fill (base.css — البند 205). */
 
 /* ── الشاشات الأقصر من 700 (r3-2/7 يحل محل 11.2):
      choice يهبط إلى 76 والرسم باقٍ 60؛ المحتوى يُتمرر

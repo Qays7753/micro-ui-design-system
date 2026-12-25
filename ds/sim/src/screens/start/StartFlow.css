@@ -74,7 +74,7 @@
   flex-wrap: wrap;
   gap: var(--mds-space-8);
   justify-content: center;
-  border-top: var(--mds-border-hairline) solid var(--mds-color-border-secondary);
+  border-top: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
   padding-block-start: var(--mds-space-12);
 }
 

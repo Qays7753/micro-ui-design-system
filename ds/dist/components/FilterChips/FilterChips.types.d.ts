@@ -63,7 +63,7 @@ export interface FilterCellMenu {
     /** «أي محافظة» — the clear option's label; dictionary text (24). */
     clearLabel: string;
     /**
-     * The menu's fixed width — MICRO-MARKET-2.0 §2.2 and
+     * The menu's fixed size — MICRO-MARKET-2.0 §2.2 and
      * MICRO-CARS-1.0 (decision 89/90, batch 0.21.0):
      * - `standard` — size.menu-width (216): the market's filter menus.
      * - `wide` — size.menu-width-wide (288): the drivers' car-type
@@ -76,7 +76,7 @@ export interface FilterCellMenu {
      * under it (up to two lines, never truncated) — §2.2 «كل خيار
      * حتى سطرين: الاسم، وتحته الشرح. لا يُقص الاسم».
      */
-    width?: 'standard' | 'wide';
+    size?: 'standard' | 'wide';
     /**
      * «امسح الكل» — the app-side behavior is owned by the app; this fires
      * BEFORE the cell clears so the result line can reset its own state.

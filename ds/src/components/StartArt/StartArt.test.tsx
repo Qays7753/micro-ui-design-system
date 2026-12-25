@@ -10,7 +10,7 @@ describe('StartArt (micro-final/2-start §11.1/11.3)', () => {
   it('renders the art once inside the frame', () => {
     const { container } = render(<StartArt art={ART} label="لوحة الترحيب" />);
     expect(container.querySelectorAll('svg')).toHaveLength(1);
-    expect(container.querySelector('.mds-start-art__frame')).toBeTruthy();
+    expect(container.querySelector('.mds-start-art-frame')).toBeTruthy();
   });
 
   it('carries the one short screen-reader label (11.4)', () => {
@@ -18,8 +18,8 @@ describe('StartArt (micro-final/2-start §11.1/11.3)', () => {
     expect(screen.getByRole('img', { name: 'لوحة الترحيب' })).toBeTruthy();
   });
 
-  it('kind rides the height class and short kinds ride their own', () => {
-    const { container } = render(<StartArt kind="welcome" art={ART} label="لوحة" />);
+  it('variant rides the height class and short variants ride their own', () => {
+    const { container } = render(<StartArt variant="welcome" art={ART} label="لوحة" />);
     expect(container.querySelector('.mds-start-art--welcome')).toBeTruthy();
   });
 
@@ -40,7 +40,7 @@ describe('StartArt (micro-final/2-start §11.1/11.3)', () => {
     const css = readFileSync(join(__dirname, 'StartArt.css'), 'utf8');
     expect(css).toContain('@media (prefers-reduced-motion: reduce)');
     // القاعدة داخل media بنفس تحديد قاعدة الدورة كي تلغيها
-    expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\) \{[\s\S]*\.mds-start-art--welcome \.mds-start-art__frame[\s\S]*animation: none/);
+    expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\) \{[\s\S]*\.mds-start-art--welcome \.mds-start-art-frame[\s\S]*animation: none/);
   });
 
   it('not paused by default', () => {

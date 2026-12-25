@@ -266,6 +266,12 @@ export declare const tokens: {
             readonly line: 34;
             readonly weight: 500;
         };
+        readonly "money-tile-ghost": {
+            readonly font: "text";
+            readonly size: 15;
+            readonly line: 22;
+            readonly weight: 600;
+        };
         readonly "money-fils-small-size": "68%";
         readonly "money-fils-small-weight": "500";
         readonly "money-fils-small-opacity": "0.9";
@@ -401,6 +407,7 @@ export declare const tokens: {
         readonly "underline-offset": 3;
         readonly "signal-line": 2;
         readonly "track-line": 2;
+        readonly "money-tile-empty": 2;
     };
     readonly elevation: {
         readonly surface: "none";

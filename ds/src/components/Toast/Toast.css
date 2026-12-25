@@ -36,10 +36,7 @@
   line-height: var(--mds-type-body-line);
   font-weight: var(--mds-type-body-strong-weight);
   color: var(--mds-color-on-dark);
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
+  /* القصّ بسطرين من الصنف المشترك mds-clamp-2 (base.css — البند 205). */
 }
 
 /* The action slot: «تراجع» rides on-dark-action (23.12) — text 14/20

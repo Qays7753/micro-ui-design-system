@@ -130,7 +130,7 @@ function GridTile({
           {item.icon}
         </span>
       ) : null}
-      <span className="mds-quick-actions-tile-label mds-type-label-strong">
+      <span className="mds-quick-actions-tile-label mds-type-label-strong mds-clamp-2">
         {more ? more.label : item.label}
       </span>
     </>

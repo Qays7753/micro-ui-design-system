@@ -93,13 +93,13 @@ function StartArtGarden() {
         </Button>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">welcome (J01) — 500</span>
-        <StartArt kind="welcome" art={<ArtOf raw={welcomeBox} />} label="لوحة الترحيب" paused={paused} />
+        <StartArt variant="welcome" art={<ArtOf raw={welcomeBox} />} label="لوحة الترحيب" paused={paused} />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">band (J03/J16) — 236</span>
-        <StartArt kind="band" art={<ArtOf raw={bandBrowser} />} label="لوحة المتصفح" paused={paused} />
+        <StartArt variant="band" art={<ArtOf raw={bandBrowser} />} label="لوحة المتصفح" paused={paused} />
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">band-three-cards (J03 القصيرة) + keyboard (J06)</span>
-        <StartArt kind="band-three-cards" art={<ArtOf raw={bandNoGoogle} />} label="لوحة بلا حساب Google" paused={paused} />
+        <StartArt variant="band-three-cards" art={<ArtOf raw={bandNoGoogle} />} label="لوحة بلا حساب Google" paused={paused} />
       </div>
     </div>
   );

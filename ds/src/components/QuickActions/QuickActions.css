@@ -340,15 +340,10 @@ a.mds-quick-actions-tile {
 .mds-quick-actions-tile-label {
   /* Two lines then «…» (3.3): the clamp holds the two-line budget,
      the ellipsis the rest; 200% grows it — never a third line.
-     قصّة ds-dup (جولة تركيب المحاكاة): مثلث -webkit وحده (نمط
-     الأغلبية: Toast وChartCard وPageHeader...) — القياس الحي
-     محركين أثبت أنه يقصّ سطرين بالضبط كالخمسة كاملة، فقصّت
-     line-clamp القياسية (ومعها unset نظيرة في الدرج) وحلّ
-     التكرار مع OrderRow.css بلا أي فرق مرسوم. */
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
+     البند 205 (ds-dup): مثلث -webkit وحده صار نسخة حرفية من نص
+     البطاقة النازلة — فالتسمية تركب الصنف المشترك mds-clamp-2
+     (base.css — صاحب القصّ الواحد بسطرين، سابقة صفوف المال)،
+     ومعه overflow-wrap: anywhere وline-clamp القياسية. */
 }
 
 /* The featured tile (one max, always first): the petroleum signals of

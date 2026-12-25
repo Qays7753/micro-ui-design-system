@@ -9,6 +9,7 @@
  * وقارئ الشاشة يسمع الاسم والسطر وحالة الاختيار معًا.
  */
 import { SelectedIcon } from '../../icons';
+import { t } from '../../i18n/ar';
 import { usePress } from '../../lib/use-press';
 import type { StartCardProps } from './StartCard.types';
 import './StartCard.css';
@@ -41,19 +42,19 @@ export function StartCard({
       type={type}
       className={cls + (isPressed ? ' mds-start-card--pressed' : '')}
       aria-pressed={variant === 'choice' ? selected : undefined}
-      aria-label={variant === 'choice' && selected ? `${label}. مختار` : undefined}
+      aria-label={variant === 'choice' && selected ? t('startCard.selectedSr', { label }) : undefined}
       {...pressProps}
       {...rest}
     >
-      <span className={`mds-start-card__art mds-start-card__art--${variant}`} aria-hidden="true">
+      <span className={`mds-start-card-art mds-start-card-art--${variant}${variant === 'tile' ? ' mds-art-fill' : ''}`} aria-hidden="true">
         {art}
       </span>
-      <span className="mds-start-card__text">
-        <span className="mds-start-card__label">{label}</span>
-        <span className="mds-start-card__line">{line}</span>
+      <span className="mds-start-card-text">
+        <span className="mds-start-card-label mds-type-title-card">{label}</span>
+        <span className="mds-start-card-line">{line}</span>
       </span>
       {variant === 'choice' ? (
-        <span className="mds-start-card__mark" aria-hidden="true">
+        <span className="mds-start-card-mark" aria-hidden="true">
           <SelectedIcon />
         </span>
       ) : null}

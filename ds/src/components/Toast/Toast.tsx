@@ -89,7 +89,7 @@ export function Toast({
           {caption ? <span className="mds-toast-caption">{caption}</span> : null}
         </span>
       ) : (
-        <span className="mds-toast-text">{label}</span>
+        <span className="mds-toast-text mds-clamp-2">{label}</span>
       )}
       {trailing ? <span className="mds-toast-action">{trailing}</span> : null}
     </div>

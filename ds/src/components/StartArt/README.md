@@ -19,7 +19,7 @@
 ## الخصائص
 | الخاصية | القيم | ملاحظة |
 |---|---|---|
-| `kind` | `welcome` \| `welcome-banner` \| `band` \| `band-keyboard` \| `band-three-cards` | الافتراضي `band` |
+| `variant` | `welcome` \| `welcome-banner` \| `band` \| `band-keyboard` \| `band-three-cards` | الافتراضي `band` |
 | `art` | عقدة | SVG كما هو |
 | `label` | نص | وصف قارئ الشاشة الواحد |
 | `paused` | منطقي | يجمّد الدورة |

@@ -18,7 +18,7 @@ describe('StepList (micro-final/2-start §11.1)', () => {
 
   it('numbers the steps by list position inside the circles only', () => {
     const { container } = render(<StepList label="خطوات" items={STEPS} />);
-    const circles = [...container.querySelectorAll('.mds-step-list__circle')];
+    const circles = [...container.querySelectorAll('.mds-step-list-circle')];
     expect(circles).toHaveLength(3);
     expect(circles.map((c) => c.textContent)).toEqual(['1', '2', '3']);
     // الرقم مخفي عن قارئ الشاشة — الترتيب من الـlist
@@ -27,7 +27,7 @@ describe('StepList (micro-final/2-start §11.1)', () => {
 
   it('carries every step state as its item class', () => {
     const { container } = render(<StepList label="خطوات" items={STEPS} />);
-    const items = [...container.querySelectorAll('.mds-step-list__item')];
+    const items = [...container.querySelectorAll('.mds-step-list-item')];
     expect(items[0].className).toContain('--done');
     expect(items[1].className).toContain('--now');
     expect(items[2].className).toContain('--next');
@@ -41,8 +41,8 @@ describe('StepList (micro-final/2-start §11.1)', () => {
 
   it('draws a connecting line on every step except the last', () => {
     const { container } = render(<StepList label="خطوات" items={STEPS} />);
-    const items = [...container.querySelectorAll('.mds-step-list__item')];
-    expect(items[0].querySelector('.mds-step-list__circle::after')).toBeNull(); // pseudo — عبر CSS
+    const items = [...container.querySelectorAll('.mds-step-list-item')];
+    expect(items[0].querySelector('.mds-step-list-circle::after')).toBeNull(); // pseudo — عبر CSS
     // القاعدة نفسها: الأخيرة بلا فئة الخط؟ الخط ::after يستثني :last-child في CSS —
     // نتحقق أن القائمة ol والدور last-child منطقي
     expect(container.querySelector('.mds-step-list')?.tagName).toBe('OL');
@@ -50,7 +50,7 @@ describe('StepList (micro-final/2-start §11.1)', () => {
 
   it('defaults a bare step to the next state', () => {
     const { container } = render(<StepList label="خطوات" items={[{ label: 'خطوة' }]} />);
-    expect(container.querySelector('.mds-step-list__item')?.className).toContain('--next');
+    expect(container.querySelector('.mds-step-list-item')?.className).toContain('--next');
   });
 
   it('announces the list name and count for screen readers', () => {

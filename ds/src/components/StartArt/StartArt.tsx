@@ -12,7 +12,7 @@ import type { StartArtProps } from './StartArt.types';
 import './StartArt.css';
 
 export function StartArt({
-  kind = 'band',
+  variant = 'band',
   art,
   label,
   paused = false,
@@ -22,11 +22,11 @@ export function StartArt({
   return (
     <div
       ref={ref}
-      className={`mds-start-art mds-start-art--${kind}`}
+      className={`mds-start-art mds-start-art--${variant}`}
       data-paused={paused ? 'true' : 'false'}
       {...rest}
     >
-      <span className="mds-start-art__frame" role="img" aria-label={label}>
+      <span className="mds-start-art-frame mds-art-fill" role="img" aria-label={label}>
         {art}
       </span>
     </div>

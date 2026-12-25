@@ -37,9 +37,9 @@ describe('StartCard (micro-final/2-start §11.1)', () => {
 
   it('choice always paints the 24 mark box, tile never does', () => {
     const { container, rerender } = render(<StartCard label="خيار" line="سطر" art={ART} />);
-    expect(container.querySelector('.mds-start-card__mark')).toBeTruthy();
+    expect(container.querySelector('.mds-start-card-mark')).toBeTruthy();
     rerender(<StartCard variant="tile" label="بلاطة" line="سطر" art={ART} />);
-    expect(container.querySelector('.mds-start-card__mark')).toBeNull();
+    expect(container.querySelector('.mds-start-card-mark')).toBeNull();
   });
 
   it('tile rides its own variant class (الرسم أعلى والنص أسفل)', () => {
@@ -52,7 +52,7 @@ describe('StartCard (micro-final/2-start §11.1)', () => {
   it('forwards press through the art area too (the card is one button)', () => {
     const onPress = vi.fn();
     const { container } = render(<StartCard label="خيار" line="سطر" art={ART} onPress={onPress} />);
-    fireEvent.click(container.querySelector('.mds-start-card__art') as Element);
+    fireEvent.click(container.querySelector('.mds-start-card-art') as Element);
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 });

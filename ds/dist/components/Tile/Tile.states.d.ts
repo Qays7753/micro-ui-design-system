@@ -8,6 +8,8 @@
  * the below-zero badge and the hidden/unknown forms ride the VALUE
  * (the host's Money node) and the `status` badge; the tile chrome
  * itself adds the centered variant and its reserved word line.
+ * القرار 89 (micro-r3-2/5-funds §2): the empty ghost — the dashed
+ * frame that keeps the second fund's place (the add/split action).
  */
-export declare const TileStates: readonly ["default", "withDot", "withSparkline", "pressed", "focused", "disabled", "contentHeight", "moneyCenter", "moneyWithStatus"];
+export declare const TileStates: readonly ["default", "withDot", "withSparkline", "pressed", "focused", "disabled", "contentHeight", "moneyCenter", "moneyWithStatus", "moneyEmpty"];
 export type TileStateId = (typeof TileStates)[number];

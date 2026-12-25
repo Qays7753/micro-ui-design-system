@@ -2510,7 +2510,7 @@ export function App() {
                   label: t('filter.car'),
                   selectedLabel: CAR_TYPES.find((o) => o.value === filterCarType[0])?.label,
                   shortLabel: CAR_TYPES.find((o) => o.value === filterCarType[0])?.shortLabel,
-                  menu: { clearLabel: t('filter.clearCar'), options: CAR_TYPES, width: 'wide' },
+                  menu: { clearLabel: t('filter.clearCar'), options: CAR_TYPES, size: 'wide' },
                 },
               ]}
               value={filterCarType}
@@ -2530,7 +2530,7 @@ export function App() {
                   value: BRANCH_OPTIONS.find((o) => o.value === filterBranch[0])?.value ?? 'branch',
                   label: t('filter.branch'),
                   selectedLabel: BRANCH_OPTIONS.find((o) => o.value === filterBranch[0])?.label,
-                  menu: { clearLabel: t('filter.clearBranch'), options: BRANCH_OPTIONS, width: 'standard' },
+                  menu: { clearLabel: t('filter.clearBranch'), options: BRANCH_OPTIONS, size: 'standard' },
                 },
               ]}
               value={filterBranch}

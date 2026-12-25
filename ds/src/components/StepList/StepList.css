@@ -18,14 +18,14 @@
   list-style: none;
 }
 
-.mds-step-list__item {
+.mds-step-list-item {
   display: grid;
   grid-template-columns: var(--mds-size-circle-step) 1fr;
-  column-gap: var(--mds-space-12);
+  gap: 0 var(--mds-space-12);
   align-items: start;
 }
 
-.mds-step-list__circle {
+.mds-step-list-circle {
   /* دائرة الحالة (28) في عمود الدائرة المرقّمة (32) —
      محاذاة مركزية فلا يهتز العمود بين الخطوات. */
   justify-self: center;
@@ -36,9 +36,10 @@
   inline-size: var(--mds-size-step-state-circle);
   block-size: var(--mds-size-step-state-circle);
   border-radius: 50%;
+  position: relative;
   background: var(--mds-color-brand-anchor);
   color: var(--mds-color-on-anchor);
-  font-family: var(--mds-font-rubik);
+  font-family: var(--mds-font-display);
   font-size: var(--mds-type-label-strong-size);
   font-weight: 600;
   line-height: 1;
@@ -46,20 +47,17 @@
 
 /* الخط الواصل: من أسفل دائرة الخطوة إلى أعلى التي تليها —
    عمود الدائرة ثابت 32 فالخط في منتصفه. */
-.mds-step-list__item:not(:last-child) .mds-step-list__circle::after {
+.mds-step-list-item:not(:last-child) .mds-step-list-circle::after {
   content: '';
   position: absolute;
   inset-inline-start: 50%;
   top: calc(100% + var(--mds-space-2));
   block-size: calc(var(--mds-space-16) + var(--mds-size-step-state-circle) - var(--mds-space-2) * 2);
-  border-inline-start: var(--mds-border-hairline) solid var(--mds-color-border-secondary);
+  border-inline-start: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
 }
 
-.mds-step-list__circle {
-  position: relative;
-}
 
-.mds-step-list__label {
+.mds-step-list-label {
   align-self: center;
   font-family: var(--mds-type-body-font);
   font-size: var(--mds-type-body-size);
@@ -72,11 +70,11 @@
 /* الحالات (§11.1 «بحالات»): now بحلقة brand-text (الحد 2
    من تشريح StartCard المختار نفس عائلة الحد)، next هادئة،
    done كالأصل بعد الاجتياز. */
-.mds-step-list__item--next .mds-step-list__label {
+.mds-step-list-item-next .mds-step-list-label {
   color: var(--mds-color-text-secondary);
 }
 
-.mds-step-list__item--now .mds-step-list__circle {
+.mds-step-list-item-now .mds-step-list-circle {
   outline: var(--mds-border-field-focus) solid var(--mds-color-brand-text);
   outline-offset: var(--mds-space-2);
 }

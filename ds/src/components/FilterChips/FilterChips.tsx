@@ -643,10 +643,12 @@ function CellMenu({
   // MICRO-MARKET-2.0 §2.2 + MICRO-CARS-1.0 (decision 90): the fixed-width
   // menus — standard 216 (the market's filters) and wide 288 (the car
   // types, on every size). Unset keeps the current content-sized form.
-  const widthKind = menu.width;
-  const fixedWidth = widthKind === 'wide'
+  // البند 205: الاسم size لا width — عرض حر ممنوع في 23.18، وصنف
+  // مغلق على 'standard' | 'wide' كما size في Sheet.
+  const menuSize = menu.size;
+  const fixedWidth = menuSize === 'wide'
     ? tokens.size['menu-width-wide']
-    : widthKind === 'standard'
+    : menuSize === 'standard'
       ? tokens.size['menu-width']
       : null;
 
@@ -795,8 +797,8 @@ function CellMenu({
           placement ? '' : 'mds-filter-menu--placing',
           placement?.above ? 'mds-filter-menu--above' : '',
           fixedWidth !== null ? 'mds-filter-menu--fixed' : '',
-          widthKind === 'standard' ? 'mds-filter-menu--width-standard' : '',
-          widthKind === 'wide' ? 'mds-filter-menu--width-wide' : '',
+          menuSize === 'standard' ? 'mds-filter-menu--width-standard' : '',
+          menuSize === 'wide' ? 'mds-filter-menu--width-wide' : '',
         ]
           .filter(Boolean)
           .join(' ')}

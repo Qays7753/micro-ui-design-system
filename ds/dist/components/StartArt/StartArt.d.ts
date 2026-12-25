@@ -10,4 +10,4 @@
  */
 import type { StartArtProps } from './StartArt.types';
 import './StartArt.css';
-export declare function StartArt({ kind, art, label, paused, ref, ...rest }: StartArtProps): import("react").JSX.Element;
+export declare function StartArt({ variant, art, label, paused, ref, ...rest }: StartArtProps): import("react").JSX.Element;

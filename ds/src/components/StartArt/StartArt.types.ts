@@ -10,11 +10,11 @@
  */
 import type { HTMLAttributes, ReactNode, Ref } from 'react';
 
-export type StartArtKind = 'welcome' | 'welcome-banner' | 'band' | 'band-keyboard' | 'band-three-cards';
+export type StartArtVariant = 'welcome' | 'welcome-banner' | 'band' | 'band-keyboard' | 'band-three-cards';
 
 export interface StartArtProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
   /** نوع اللوحة: يحدد الارتفاع (welcome ‏500، وband ‏236، وقيم القصيرة تحت 700). */
-  kind?: StartArtKind;
+  variant?: StartArtVariant;
   /** الرسم كما هو من art/ — تُصغَّر كاملة بلا قص. */
   art: ReactNode;
   /** الوصف الواحد القصير لقارئ الشاشة (11.4: لا وصف لكل قطعة). */

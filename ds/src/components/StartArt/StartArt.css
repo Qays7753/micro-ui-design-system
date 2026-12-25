@@ -42,19 +42,13 @@
   block-size: var(--mds-size-start-art-h);
 }
 
-.mds-start-art__frame {
+.mds-start-art-frame {
   display: block;
   inline-size: 100%;
   block-size: 100%;
 }
 
-.mds-start-art__frame svg,
-.mds-start-art__frame img {
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: contain;
-  display: block;
-}
+/* رسم اللوحة يركب التشريك mds-art-fill (base.css — البند 205). */
 
 /* حركة الدورة (11.3): لوحة الترحيب وحدها تدور — 10 ثوانٍ
    (motion.start-art-welcome-cycle) طفوًا هادئًا؛ «تقليل الحركة»
@@ -66,12 +60,12 @@
   100% { transform: translateY(0); }
 }
 
-.mds-start-art--welcome .mds-start-art__frame,
-.mds-start-art--welcome-banner .mds-start-art__frame {
+.mds-start-art--welcome .mds-start-art-frame,
+.mds-start-art--welcome-banner .mds-start-art-frame {
   animation: mds-start-art-cycle var(--mds-motion-start-art-welcome-cycle) ease-in-out infinite;
 }
 
-.mds-start-art[data-paused='true'] .mds-start-art__frame {
+.mds-start-art[data-paused='true'] .mds-start-art-frame {
   animation-play-state: paused;
 }
 
@@ -79,8 +73,8 @@
    طفو، والرسم الثابت باقٍ. التحديد بنفس قوة قاعدة الدورة
    (0,2,0) كي يغلبها داخل media. */
 @media (prefers-reduced-motion: reduce) {
-  .mds-start-art--welcome .mds-start-art__frame,
-  .mds-start-art--welcome-banner .mds-start-art__frame {
+  .mds-start-art--welcome .mds-start-art-frame,
+  .mds-start-art--welcome-banner .mds-start-art-frame {
     animation: none;
   }
 }

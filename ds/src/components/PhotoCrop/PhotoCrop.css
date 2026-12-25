@@ -21,7 +21,7 @@
   touch-action: none;
 }
 
-.mds-photo-crop__stage {
+.mds-photo-crop-stage {
   position: relative;
   /* وحدات الحاوية (cqw/cqh) أساس إزاحة الصورة — المسرح مرجعها */
   container-type: size;
@@ -29,20 +29,20 @@
   block-size: var(--mds-size-photo-crop-frame);
 }
 
-.mds-photo-crop--circle .mds-photo-crop__stage {
+.mds-photo-crop--circle .mds-photo-crop-stage {
   /* الدائرة نفس مقاس المربع — الاستدارة وحدها تتغير. */
 }
 
 /* على 320: العرض−48 (§2). قيمة مجردة في media (var لا يصلح
    هنا) — size.photo-crop-frame-short = 48 هو المطروح. */
 @media (max-width: 320px) {
-  .mds-photo-crop__stage {
+  .mds-photo-crop-stage {
     inline-size: calc(100vw - var(--mds-size-photo-crop-frame-short));
     block-size: calc(100vw - var(--mds-size-photo-crop-frame-short));
   }
 }
 
-.mds-photo-crop__photo {
+.mds-photo-crop-photo {
   position: absolute;
   inset: 0;
   inline-size: 100%;
@@ -53,46 +53,47 @@
   -webkit-user-drag: none;
 }
 
-.mds-photo-crop__frame {
+.mds-photo-crop-frame {
   position: absolute;
   inset: 0;
   pointer-events: none;
   border-radius: var(--mds-radius-photo-crop-square);
   /* القناع: الظل الضخم يغطي خارج الإطار بـbrand-anchor ‏78%
-     (rgba بالاسم — قيمة role.mask-strong إن وجدت، وإلا نستعمل
-     color-mix على الرمز نفسه؛ 78% من المواصفة). */
-  box-shadow: 0 0 0 calc(var(--mds-size-photo-crop-frame) * 3) rgba(14 62 70 / 78%);
+     (البند 205: color-mix على الرمز نفسه — 78% من المواصفة —
+     فاللون من tokens.json بالاسم والنسبة من المرجع، والـrgba
+     الخام لا يبقى في المصدر). */
+  box-shadow: 0 0 0 calc(var(--mds-size-photo-crop-frame) * 3) color-mix(in srgb, var(--mds-color-brand-anchor) 78%, transparent);
 }
 
-.mds-photo-crop--circle .mds-photo-crop__frame {
+.mds-photo-crop--circle .mds-photo-crop-frame {
   border-radius: 50%;
 }
 
-.mds-photo-crop__frame::after {
+.mds-photo-crop-frame::after {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  outline: var(--mds-border-hairline) solid rgba(255 255 255 / 40%);
+  outline: var(--mds-border-hairline) solid color-mix(in srgb, var(--mds-color-on-anchor) 40%, transparent);
 }
 
 /* الشريط: تكبير 1..3 — زرا − + ومسار بعلامة ممتلئة؛
    الأزرار بمسّ 48 وبأشكال المكتبة (active/disabled). */
-.mds-photo-crop__zoom {
+.mds-photo-crop-zoom {
   inline-size: var(--mds-size-photo-crop-frame);
   display: flex;
   align-items: center;
   gap: var(--mds-space-12);
 }
 
-.mds-photo-crop__zoom button {
+.mds-photo-crop-zoom button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-inline-size: var(--mds-size-touch-min);
   min-block-size: var(--mds-size-touch-min);
   border-radius: var(--mds-radius-md);
-  border: var(--mds-border-field) solid rgba(255 255 255 / 40%);
+  border: var(--mds-border-field) solid color-mix(in srgb, var(--mds-color-on-anchor) 40%, transparent);
   background: transparent;
   color: var(--mds-color-on-anchor);
   font-size: var(--mds-type-title-section-size);
@@ -100,32 +101,32 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.mds-photo-crop__zoom button:active {
+.mds-photo-crop-zoom button:active {
   background: var(--mds-color-brand-anchor-pressed);
   transform: scale(var(--mds-motion-press-scale-button));
 }
 
-.mds-photo-crop__zoom button:disabled {
+.mds-photo-crop-zoom button:disabled {
   cursor: default;
   color: var(--mds-color-on-anchor-secondary);
-  border-color: rgba(255 255 255 / 20%);
+  border-color: color-mix(in srgb, var(--mds-color-on-anchor) 20%, transparent);
 }
 
-.mds-photo-crop__zoom button:disabled:active {
+.mds-photo-crop-zoom button:disabled:active {
   background: transparent;
   transform: none;
 }
 
-.mds-photo-crop__track {
+.mds-photo-crop-track {
   position: relative;
   flex: 1;
   block-size: var(--mds-size-dot-signal);
   border-radius: var(--mds-radius-2xs);
-  background: rgba(255 255 255 / 20%);
+  background: color-mix(in srgb, var(--mds-color-on-anchor) 20%, transparent);
   overflow: hidden;
 }
 
-.mds-photo-crop__track-fill {
+.mds-photo-crop-track-fill {
   position: absolute;
   inset-block: 0;
   inset-inline-start: 0;
@@ -133,7 +134,7 @@
   background: var(--mds-color-on-anchor);
 }
 
-.mds-photo-crop__track:focus-visible {
+.mds-photo-crop-track:focus-visible {
   outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
   outline-offset: var(--mds-border-focus-ring-offset);
 }
