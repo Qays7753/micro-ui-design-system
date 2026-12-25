@@ -47,8 +47,15 @@ afterEach(() => vi.useRealTimers());
 let probe: SimState | null = null;
 let dispatchRef: ((action: SimAction) => void) | null = null;
 function Probe() {
-  probe = useSim();
-  dispatchRef = useSimDispatch();
+  const sim = useSim();
+  const dispatch = useSimDispatch();
+  /* البند 212ج (نمط orders-calendar): إسناد متغيري الوحدة أثناء الرسم
+     ممنوع (react-hooks/globals) — الإسناد في أثر بلا قائمة فيحدث بعد كل
+     عرض؛ كل الأقراء في الاختبار بعد كبسات act فالأثر يسبقها. */
+  useEffect(() => {
+    probe = sim;
+    dispatchRef = dispatch;
+  });
   return null;
 }
 
