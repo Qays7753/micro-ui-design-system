@@ -547,7 +547,7 @@ def audit_voice_long_press(a: Audit, page, label: str, full: bool = False):
         )
         if has_tab:
             break
-        a.tap('button[aria-label="رجوع"]', "زر رجوع (من شاشة فرعية قبل لوحة الصوت)")
+        a.tap('button[aria-label^="رجوع"]', "زر رجوع (من شاشة فرعية قبل لوحة الصوت)")
         time.sleep(0.8)
     a.tap('.mds-tab-bar button:has-text("مشروعي الآن")', "تبويب مشروعي الآن (قبل لوحة الصوت)")
     time.sleep(0.8)
@@ -588,7 +588,9 @@ def audit_voice_long_press(a: Audit, page, label: str, full: bool = False):
     a.tap('button[aria-label="ألغِ التسجيل"]', "«ألغِ التسجيل» (بعد mic)")
     time.sleep(0.6)
     still_open2 = page.evaluate("() => Boolean(document.querySelector('.mds-sheet'))")
-    mic_back = page.evaluate("() => Boolean(document.querySelector('button[aria-label=\'ابدأ التسجيل\']'))")
+    mic_back = page.evaluate(
+        "() => Boolean(document.querySelector('button[aria-label=\"ابدأ التسجيل\"]'))"
+    )
     a.record(f"اسأل ({label})", "ص6: «ألغِ» بعد mic يبقي في المحادثة",
              f"المحادثة ما زالت مفتوحة ({still_open2}) والميكروفون رجع ({mic_back})",
              still_open2 and mic_back)

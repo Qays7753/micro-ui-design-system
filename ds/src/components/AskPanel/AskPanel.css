@@ -320,7 +320,9 @@
    library paints while true) or case 9's «اضغط الميكروفون…» standing
    line. A quiet caption row in text-secondary — the same seat as the
    suggestions row (the box's own line, above the capsule) with the
-   same space.12 breathing room below it. */
+   same space.12 breathing room below it. Measured on the build: the
+   hint wraps to TWO caption lines at 390 and 320 (52px tall — no
+   clipping; the probe scripts-local/probe-j5-voice-measure.py). */
 .mds-ask-panel-voice-notice {
   margin: 0;
   padding-block-end: var(--mds-space-12);
