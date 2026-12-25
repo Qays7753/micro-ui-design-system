@@ -1,0 +1,9042 @@
+[
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 320,
+  "font": 100,
+  "screen": "marketCategory",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 14
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": {
+    "titleText": "5 إعلانات",
+    "titleBox": {
+     "w": 177,
+     "clientW": 177,
+     "scrollW": 177,
+     "clipped": 0
+    },
+    "titleIn": true,
+    "endBox": {
+     "left": 32,
+     "right": 103,
+     "w": 71,
+     "in": true
+    },
+    "endChildOut": 0
+   },
+   "settingsLink": null,
+   "sectionHeads": [],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 320,
+  "font": 100,
+  "screen": "marketResults",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": {
+    "titleText": "19 إعلاناً",
+    "titleBox": {
+     "w": 177,
+     "clientW": 177,
+     "scrollW": 177,
+     "clipped": 0
+    },
+    "titleIn": true,
+    "endBox": {
+     "left": 32,
+     "right": 103,
+     "w": 71,
+     "in": true
+    },
+    "endChildOut": 0
+   },
+   "settingsLink": null,
+   "sectionHeads": [],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 320,
+  "font": 100,
+  "screen": "market",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 105
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 250
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 115
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "السوق",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 144,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": null,
+   "settingsLink": null,
+   "sectionHeads": [
+    {
+     "title": "الأقسام",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "شاهدتها مؤخراً",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "أحدث الإعلانات",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 38,
+     "kidsOut": 0,
+     "seeAll": {
+      "left": 16,
+      "right": 92,
+      "w": 76,
+      "in": true
+     }
+    }
+   ],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 320,
+  "font": 100,
+  "screen": "movements",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "مواصلات — سرفيسين للزرقاء",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 20
+    },
+    {
+     "t": "مؤسسة الخطيب للأقمشة والأستك",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 80
+    },
+    {
+     "t": "صيانة مكينة التطريز — الفني ",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 91
+    },
+    {
+     "t": "توصيل قماش للمتعاونة — من ال",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 85
+    },
+    {
+     "t": "فاتورة كهرباء تشرين الثاني",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 16
+    },
+    {
+     "t": "مؤسسة الخطيب للأقمشة والأستك",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 55
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "الحركات",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 120,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": null,
+   "settingsLink": null,
+   "sectionHeads": [],
+   "movHeads": [
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 48,
+      "w": 32,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 58,
+      "w": 42,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 48,
+      "w": 32,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 93,
+      "w": 77,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 38,
+      "w": 22,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 48,
+      "w": 32,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 58,
+      "w": 42,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 93,
+      "w": 77,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 93,
+      "w": 77,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 48,
+      "w": 32,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 68,
+      "w": 52,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 58,
+      "w": 42,
+      "in": true
+     }
+    }
+   ],
+   "priceTier": null,
+   "rowEnds": [
+    {
+     "slotW": 77,
+     "slotIn": true,
+     "valueText": "+12.500دداخل 1",
+     "valueW": 77,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 55,
+     "slotIn": true,
+     "valueText": "−3دخارج 3 دينا",
+     "valueW": 32,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 55,
+     "slotIn": true,
+     "valueText": "+40دداخل 40 دي",
+     "valueW": 42,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 77,
+     "slotIn": true,
+     "valueText": "−18.500دخارج 1",
+     "valueW": 77,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 38,
+     "slotIn": true,
+     "valueText": "−3دخارج 3 دينا",
+     "valueW": 32,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 42,
+     "slotIn": true,
+     "valueText": "+85دداخل 85 دي",
+     "valueW": 42,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 42,
+     "slotIn": true,
+     "valueText": "+90دداخل 90 دي",
+     "valueW": 42,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 38,
+     "slotIn": true,
+     "valueText": "45د45 دينار",
+     "valueW": 32,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 42,
+     "slotIn": true,
+     "valueText": "+35دداخل 35 دي",
+     "valueW": 42,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 67,
+     "slotIn": true,
+     "valueText": "+2.250دداخل 2 ",
+     "valueW": 67,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 42,
+     "slotIn": true,
+     "valueText": "−45دخارج 45 دي",
+     "valueW": 42,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 55,
+     "slotIn": true,
+     "valueText": "−23دخارج 23 دي",
+     "valueW": 42,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    }
+   ]
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 320,
+  "font": 100,
+  "screen": "marketListing",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "صواني تغليف مفرغة الهواء — ع",
+     "cls": "mds-listing-card-title",
+     "over": 174
+    },
+    {
+     "t": "شرنك تغليف شفاف 50 سم — رول ",
+     "cls": "mds-listing-card-title",
+     "over": 163
+    },
+    {
+     "t": "ملصقات مطبوعة باركود — رول 1",
+     "cls": "mds-listing-card-title",
+     "over": 175
+    },
+    {
+     "t": "أكياس كرتون للمعمول — رزمة 5",
+     "cls": "mds-listing-card-title",
+     "over": 152
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": null,
+   "settingsLink": null,
+   "sectionHeads": [
+    {
+     "title": "السعر",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "المورد",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "معلومات التعامل",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "الوصف",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "إعلانات مشابهة",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    }
+   ],
+   "movHeads": [],
+   "priceTier": {
+    "w": 254,
+    "box": {
+     "left": 33,
+     "right": 287,
+     "w": 254,
+     "in": true
+    },
+    "parentContentW": 254,
+    "fitsParent": true
+   },
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 320,
+  "font": 100,
+  "screen": "settingsAccount",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": null,
+   "settingsLink": {
+    "w": 49,
+    "h": 48,
+    "minBlock": "48px",
+    "display": "inline-flex"
+   },
+   "sectionHeads": [
+    {
+     "title": "الصورة",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "الاسم",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "رقم الهاتف",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "طريقة الدخول",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    }
+   ],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": [
+    {
+     "slotW": 49,
+     "slotIn": true,
+     "valueText": null,
+     "valueW": null,
+     "valueClipped": null,
+     "valueIn": null,
+     "slotScrollOver": 0
+    }
+   ]
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 320,
+  "font": 200,
+  "screen": "marketCategory",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 78
+    },
+    {
+     "t": "الموقع",
+     "cls": "mds-filter-cell-name-text",
+     "over": 13
+    },
+    {
+     "t": "يوصّل إلى",
+     "cls": "mds-filter-cell-name-text",
+     "over": 37
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": {
+    "titleText": "5 إعلانات",
+    "titleBox": {
+     "w": 169,
+     "clientW": 169,
+     "scrollW": 169,
+     "clipped": 0
+    },
+    "titleIn": true,
+    "endBox": {
+     "left": 32,
+     "right": 111,
+     "w": 79,
+     "in": true
+    },
+    "endChildOut": 0
+   },
+   "settingsLink": null,
+   "sectionHeads": [],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 320,
+  "font": 200,
+  "screen": "marketResults",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم",
+     "cls": "mds-filter-cell-name-text",
+     "over": 10
+    },
+    {
+     "t": "الموقع",
+     "cls": "mds-filter-cell-name-text",
+     "over": 13
+    },
+    {
+     "t": "يوصّل إلى",
+     "cls": "mds-filter-cell-name-text",
+     "over": 37
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": {
+    "titleText": "19 إعلاناً",
+    "titleBox": {
+     "w": 156.6,
+     "clientW": 157,
+     "scrollW": 157,
+     "clipped": 0
+    },
+    "titleIn": true,
+    "endBox": {
+     "left": 32,
+     "right": 123.4,
+     "w": 91.4,
+     "in": true
+    },
+    "endChildOut": 0
+   },
+   "settingsLink": null,
+   "sectionHeads": [],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 320,
+  "font": 200,
+  "screen": "market",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 305
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 593
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 327
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 2,
+     "nTiles": 3,
+     "template": "repeat(2, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 2,
+     "nTiles": 8,
+     "template": "repeat(2, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": null,
+   "settingsLink": null,
+   "sectionHeads": [
+    {
+     "title": "الأقسام",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "شاهدتها مؤخراً",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "أحدث الإعلانات",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 96,
+     "kidsOut": 0,
+     "seeAll": {
+      "left": 16,
+      "right": 117,
+      "w": 101,
+      "in": true
+     }
+    }
+   ],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 320,
+  "font": 200,
+  "screen": "movements",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "مواصلات — سرفيسين للزرقاء",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 253
+    },
+    {
+     "t": "خالد الزعبي",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 39
+    },
+    {
+     "t": "مؤسسة الخطيب للأقمشة والأستك",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 207
+    },
+    {
+     "t": "خالد الزعبي",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 6
+    },
+    {
+     "t": "درج الكاش←الحساب",
+     "cls": "mds-transfer-row-route",
+     "over": 155
+    },
+    {
+     "t": "سلمى الحوراني",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 42
+    },
+    {
+     "t": "خيط حرير وأزرار صدف",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 46
+    },
+    {
+     "t": "صيانة مكينة التطريز — الفني ",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 393
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": null,
+   "settingsLink": null,
+   "sectionHeads": [],
+   "movHeads": [
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 74,
+      "w": 58,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 93,
+      "w": 77,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 74,
+      "w": 58,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 160,
+      "right": 304,
+      "w": 144,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 55,
+      "w": 39,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 74,
+      "w": 58,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 93,
+      "w": 77,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 160,
+      "right": 304,
+      "w": 144,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 160,
+      "right": 304,
+      "w": 144,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 74,
+      "w": 58,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 112,
+      "w": 96,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 93,
+      "w": 77,
+      "in": true
+     }
+    }
+   ],
+   "priceTier": null,
+   "rowEnds": [
+    {
+     "slotW": 144,
+     "slotIn": true,
+     "valueText": "+12.500دداخل 1",
+     "valueW": 144,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 110,
+     "slotIn": true,
+     "valueText": "−3دخارج 3 دينا",
+     "valueW": 58,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 110,
+     "slotIn": true,
+     "valueText": "+40دداخل 40 دي",
+     "valueW": 77,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 144,
+     "slotIn": true,
+     "valueText": "−18.500دخارج 1",
+     "valueW": 144,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 76,
+     "slotIn": true,
+     "valueText": "−3دخارج 3 دينا",
+     "valueW": 58,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 77,
+     "slotIn": true,
+     "valueText": "+85دداخل 85 دي",
+     "valueW": 77,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 77,
+     "slotIn": true,
+     "valueText": "+90دداخل 90 دي",
+     "valueW": 77,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 76,
+     "slotIn": true,
+     "valueText": "45د45 دينار",
+     "valueW": 58,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 77,
+     "slotIn": true,
+     "valueText": "+35دداخل 35 دي",
+     "valueW": 77,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 125,
+     "slotIn": true,
+     "valueText": "+2.250دداخل 2 ",
+     "valueW": 125,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 77,
+     "slotIn": true,
+     "valueText": "−45دخارج 45 دي",
+     "valueW": 77,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 110,
+     "slotIn": true,
+     "valueText": "−23دخارج 23 دي",
+     "valueW": 77,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    }
+   ]
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 320,
+  "font": 200,
+  "screen": "marketListing",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [
+    {
+     "t": "السابق",
+     "cls": "mds-gallery-nav",
+     "over": 34
+    },
+    {
+     "t": "التالي",
+     "cls": "mds-gallery-nav",
+     "over": 10
+    }
+   ],
+   "ellipsized": [
+    {
+     "t": "علب وصناديق كرتون",
+     "cls": "mds-status-badge-label",
+     "over": 66
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صواني تغليف مفرغة الهواء — ع",
+     "cls": "mds-listing-card-title",
+     "over": 443
+    },
+    {
+     "t": "شرنك تغليف شفاف 50 سم — رول ",
+     "cls": "mds-listing-card-title",
+     "over": 423
+    },
+    {
+     "t": "ملصقات مطبوعة باركود — رول 1",
+     "cls": "mds-listing-card-title",
+     "over": 447
+    },
+    {
+     "t": "أكياس كرتون للمعمول — رزمة 5",
+     "cls": "mds-listing-card-title",
+     "over": 398
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": null,
+   "settingsLink": null,
+   "sectionHeads": [
+    {
+     "title": "السعر",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "المورد",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "معلومات التعامل",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 120,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "الوصف",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "إعلانات مشابهة",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    }
+   ],
+   "movHeads": [],
+   "priceTier": {
+    "w": 254,
+    "box": {
+     "left": 33,
+     "right": 287,
+     "w": 254,
+     "in": true
+    },
+    "parentContentW": 254,
+    "fitsParent": true
+   },
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 320,
+  "font": 200,
+  "screen": "settingsAccount",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": null,
+   "settingsLink": {
+    "w": 96,
+    "h": 48,
+    "minBlock": "48px",
+    "display": "inline-flex"
+   },
+   "sectionHeads": [
+    {
+     "title": "الصورة",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "الاسم",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "رقم الهاتف",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "طريقة الدخول",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    }
+   ],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": [
+    {
+     "slotW": 96,
+     "slotIn": true,
+     "valueText": null,
+     "valueW": null,
+     "valueClipped": null,
+     "valueIn": null,
+     "slotScrollOver": 0
+    }
+   ]
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 360,
+  "font": 100,
+  "screen": "marketCategory",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": {
+    "titleText": "5 إعلانات",
+    "titleBox": {
+     "w": 217,
+     "clientW": 217,
+     "scrollW": 217,
+     "clipped": 0
+    },
+    "titleIn": true,
+    "endBox": {
+     "left": 32,
+     "right": 103,
+     "w": 71,
+     "in": true
+    },
+    "endChildOut": 0
+   },
+   "settingsLink": null,
+   "sectionHeads": [],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 360,
+  "font": 100,
+  "screen": "marketResults",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": {
+    "titleText": "19 إعلاناً",
+    "titleBox": {
+     "w": 217,
+     "clientW": 217,
+     "scrollW": 217,
+     "clipped": 0
+    },
+    "titleIn": true,
+    "endBox": {
+     "left": 32,
+     "right": 103,
+     "w": 71,
+     "in": true
+    },
+    "endChildOut": 0
+   },
+   "settingsLink": null,
+   "sectionHeads": [],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 360,
+  "font": 100,
+  "screen": "market",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 105
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 250
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 115
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "السوق",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 184,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": null,
+   "settingsLink": null,
+   "sectionHeads": [
+    {
+     "title": "الأقسام",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "شاهدتها مؤخراً",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "أحدث الإعلانات",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 38,
+     "kidsOut": 0,
+     "seeAll": {
+      "left": 16,
+      "right": 92,
+      "w": 76,
+      "in": true
+     }
+    }
+   ],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 360,
+  "font": 100,
+  "screen": "movements",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "مؤسسة الخطيب للأقمشة والأستك",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 40
+    },
+    {
+     "t": "صيانة مكينة التطريز — الفني ",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 51
+    },
+    {
+     "t": "توصيل قماش للمتعاونة — من ال",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 45
+    },
+    {
+     "t": "مؤسسة الخطيب للأقمشة والأستك",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 15
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "الحركات",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 160,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": null,
+   "settingsLink": null,
+   "sectionHeads": [],
+   "movHeads": [
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 48,
+      "w": 32,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 58,
+      "w": 42,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 48,
+      "w": 32,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 93,
+      "w": 77,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 38,
+      "w": 22,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 48,
+      "w": 32,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 58,
+      "w": 42,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 93,
+      "w": 77,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 93,
+      "w": 77,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 48,
+      "w": 32,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 68,
+      "w": 52,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 58,
+      "w": 42,
+      "in": true
+     }
+    }
+   ],
+   "priceTier": null,
+   "rowEnds": [
+    {
+     "slotW": 77,
+     "slotIn": true,
+     "valueText": "+12.500دداخل 1",
+     "valueW": 77,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 55,
+     "slotIn": true,
+     "valueText": "−3دخارج 3 دينا",
+     "valueW": 32,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 55,
+     "slotIn": true,
+     "valueText": "+40دداخل 40 دي",
+     "valueW": 42,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 77,
+     "slotIn": true,
+     "valueText": "−18.500دخارج 1",
+     "valueW": 77,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 38,
+     "slotIn": true,
+     "valueText": "−3دخارج 3 دينا",
+     "valueW": 32,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 42,
+     "slotIn": true,
+     "valueText": "+85دداخل 85 دي",
+     "valueW": 42,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 42,
+     "slotIn": true,
+     "valueText": "+90دداخل 90 دي",
+     "valueW": 42,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 38,
+     "slotIn": true,
+     "valueText": "45د45 دينار",
+     "valueW": 32,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 42,
+     "slotIn": true,
+     "valueText": "+35دداخل 35 دي",
+     "valueW": 42,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 67,
+     "slotIn": true,
+     "valueText": "+2.250دداخل 2 ",
+     "valueW": 67,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 42,
+     "slotIn": true,
+     "valueText": "−45دخارج 45 دي",
+     "valueW": 42,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 55,
+     "slotIn": true,
+     "valueText": "−23دخارج 23 دي",
+     "valueW": 42,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    }
+   ]
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 360,
+  "font": 100,
+  "screen": "marketListing",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "صواني تغليف مفرغة الهواء — ع",
+     "cls": "mds-listing-card-title",
+     "over": 174
+    },
+    {
+     "t": "شرنك تغليف شفاف 50 سم — رول ",
+     "cls": "mds-listing-card-title",
+     "over": 163
+    },
+    {
+     "t": "ملصقات مطبوعة باركود — رول 1",
+     "cls": "mds-listing-card-title",
+     "over": 175
+    },
+    {
+     "t": "أكياس كرتون للمعمول — رزمة 5",
+     "cls": "mds-listing-card-title",
+     "over": 152
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": null,
+   "settingsLink": null,
+   "sectionHeads": [
+    {
+     "title": "السعر",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "المورد",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "معلومات التعامل",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "الوصف",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "إعلانات مشابهة",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    }
+   ],
+   "movHeads": [],
+   "priceTier": {
+    "w": 294,
+    "box": {
+     "left": 33,
+     "right": 327,
+     "w": 294,
+     "in": true
+    },
+    "parentContentW": 294,
+    "fitsParent": true
+   },
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 360,
+  "font": 100,
+  "screen": "settingsAccount",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": null,
+   "settingsLink": {
+    "w": 49,
+    "h": 48,
+    "minBlock": "48px",
+    "display": "inline-flex"
+   },
+   "sectionHeads": [
+    {
+     "title": "الصورة",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "الاسم",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "رقم الهاتف",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "طريقة الدخول",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    }
+   ],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": [
+    {
+     "slotW": 49,
+     "slotIn": true,
+     "valueText": null,
+     "valueW": null,
+     "valueClipped": null,
+     "valueIn": null,
+     "slotScrollOver": 0
+    }
+   ]
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 360,
+  "font": 200,
+  "screen": "marketCategory",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 65
+    },
+    {
+     "t": "يوصّل إلى",
+     "cls": "mds-filter-cell-name-text",
+     "over": 24
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": {
+    "titleText": "5 إعلانات",
+    "titleBox": {
+     "w": 189.7,
+     "clientW": 190,
+     "scrollW": 190,
+     "clipped": 0
+    },
+    "titleIn": true,
+    "endBox": {
+     "left": 32,
+     "right": 130.3,
+     "w": 98.3,
+     "in": true
+    },
+    "endChildOut": 0
+   },
+   "settingsLink": null,
+   "sectionHeads": [],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 360,
+  "font": 200,
+  "screen": "marketResults",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "يوصّل إلى",
+     "cls": "mds-filter-cell-name-text",
+     "over": 24
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": {
+    "titleText": "19 إعلاناً",
+    "titleBox": {
+     "w": 181.9,
+     "clientW": 182,
+     "scrollW": 182,
+     "clipped": 0
+    },
+    "titleIn": true,
+    "endBox": {
+     "left": 32,
+     "right": 138.1,
+     "w": 106.1,
+     "in": true
+    },
+    "endChildOut": 0
+   },
+   "settingsLink": null,
+   "sectionHeads": [],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 360,
+  "font": 200,
+  "screen": "market",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 305
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 593
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 327
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 2,
+     "nTiles": 3,
+     "template": "repeat(2, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 2,
+     "nTiles": 8,
+     "template": "repeat(2, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": null,
+   "settingsLink": null,
+   "sectionHeads": [
+    {
+     "title": "الأقسام",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "شاهدتها مؤخراً",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "أحدث الإعلانات",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 96,
+     "kidsOut": 0,
+     "seeAll": {
+      "left": 16,
+      "right": 117,
+      "w": 101,
+      "in": true
+     }
+    }
+   ],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 360,
+  "font": 200,
+  "screen": "marketListing",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [
+    {
+     "t": "السابق",
+     "cls": "mds-gallery-nav",
+     "over": 34
+    },
+    {
+     "t": "التالي",
+     "cls": "mds-gallery-nav",
+     "over": 10
+    }
+   ],
+   "ellipsized": [
+    {
+     "t": "علب وصناديق كرتون",
+     "cls": "mds-status-badge-label",
+     "over": 66
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صواني تغليف مفرغة الهواء — ع",
+     "cls": "mds-listing-card-title",
+     "over": 443
+    },
+    {
+     "t": "شرنك تغليف شفاف 50 سم — رول ",
+     "cls": "mds-listing-card-title",
+     "over": 423
+    },
+    {
+     "t": "ملصقات مطبوعة باركود — رول 1",
+     "cls": "mds-listing-card-title",
+     "over": 447
+    },
+    {
+     "t": "أكياس كرتون للمعمول — رزمة 5",
+     "cls": "mds-listing-card-title",
+     "over": 398
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": null,
+   "settingsLink": null,
+   "sectionHeads": [
+    {
+     "title": "السعر",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "المورد",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "معلومات التعامل",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "الوصف",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "إعلانات مشابهة",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    }
+   ],
+   "movHeads": [],
+   "priceTier": {
+    "w": 294,
+    "box": {
+     "left": 33,
+     "right": 327,
+     "w": 294,
+     "in": true
+    },
+    "parentContentW": 294,
+    "fitsParent": true
+   },
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 360,
+  "font": 200,
+  "screen": "settingsAccount",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": null,
+   "settingsLink": {
+    "w": 96,
+    "h": 48,
+    "minBlock": "48px",
+    "display": "inline-flex"
+   },
+   "sectionHeads": [
+    {
+     "title": "الصورة",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "الاسم",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "رقم الهاتف",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "طريقة الدخول",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    }
+   ],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": [
+    {
+     "slotW": 96,
+     "slotIn": true,
+     "valueText": null,
+     "valueW": null,
+     "valueClipped": null,
+     "valueIn": null,
+     "slotScrollOver": 0
+    }
+   ]
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": 320,
+  "font": 100,
+  "screen": "marketCategory",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 14
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": {
+    "titleText": "5 إعلانات",
+    "titleBox": {
+     "w": 177,
+     "clientW": 177,
+     "scrollW": 177,
+     "clipped": 0
+    },
+    "titleIn": true,
+    "endBox": {
+     "left": 32,
+     "right": 103,
+     "w": 71,
+     "in": true
+    },
+    "endChildOut": 0
+   },
+   "settingsLink": null,
+   "sectionHeads": [],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": 320,
+  "font": 200,
+  "screen": "marketCategory",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 78
+    },
+    {
+     "t": "الموقع",
+     "cls": "mds-filter-cell-name-text",
+     "over": 13
+    },
+    {
+     "t": "يوصّل إلى",
+     "cls": "mds-filter-cell-name-text",
+     "over": 37
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": {
+    "titleText": "5 إعلانات",
+    "titleBox": {
+     "w": 169,
+     "clientW": 169,
+     "scrollW": 169,
+     "clipped": 0
+    },
+    "titleIn": true,
+    "endBox": {
+     "left": 32,
+     "right": 111,
+     "w": 79,
+     "in": true
+    },
+    "endChildOut": 0
+   },
+   "settingsLink": null,
+   "sectionHeads": [],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": 360,
+  "font": 100,
+  "screen": "marketCategory",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": {
+    "titleText": "5 إعلانات",
+    "titleBox": {
+     "w": 217,
+     "clientW": 217,
+     "scrollW": 217,
+     "clipped": 0
+    },
+    "titleIn": true,
+    "endBox": {
+     "left": 32,
+     "right": 103,
+     "w": 71,
+     "in": true
+    },
+    "endChildOut": 0
+   },
+   "settingsLink": null,
+   "sectionHeads": [],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": 360,
+  "font": 200,
+  "screen": "marketCategory",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 65
+    },
+    {
+     "t": "يوصّل إلى",
+     "cls": "mds-filter-cell-name-text",
+     "over": 24
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": {
+    "titleText": "5 إعلانات",
+    "titleBox": {
+     "w": 189.7,
+     "clientW": 190,
+     "scrollW": 190,
+     "clipped": 0
+    },
+    "titleIn": true,
+    "endBox": {
+     "left": 32,
+     "right": 130.3,
+     "w": 98.3,
+     "in": true
+    },
+    "endChildOut": 0
+   },
+   "settingsLink": null,
+   "sectionHeads": [],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "driver",
+  "engine": "chromium",
+  "viewport": 320,
+  "font": 100,
+  "screen": "settingsAccount",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": null,
+   "settingsLink": {
+    "w": 49,
+    "h": 48,
+    "minBlock": "48px",
+    "display": "inline-flex"
+   },
+   "sectionHeads": [
+    {
+     "title": "الصورة",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "الاسم",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "رقم الهاتف",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "طريقة الدخول",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    }
+   ],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": [
+    {
+     "slotW": 49,
+     "slotIn": true,
+     "valueText": null,
+     "valueW": null,
+     "valueClipped": null,
+     "valueIn": null,
+     "slotScrollOver": 0
+    }
+   ]
+  }
+ },
+ {
+  "role": "driver",
+  "engine": "chromium",
+  "viewport": 320,
+  "font": 200,
+  "screen": "settingsAccount",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": null,
+   "settingsLink": {
+    "w": 96,
+    "h": 48,
+    "minBlock": "48px",
+    "display": "inline-flex"
+   },
+   "sectionHeads": [
+    {
+     "title": "الصورة",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "الاسم",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "رقم الهاتف",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "طريقة الدخول",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    }
+   ],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": [
+    {
+     "slotW": 96,
+     "slotIn": true,
+     "valueText": null,
+     "valueW": null,
+     "valueClipped": null,
+     "valueIn": null,
+     "slotScrollOver": 0
+    }
+   ]
+  }
+ },
+ {
+  "role": "driver",
+  "engine": "chromium",
+  "viewport": 360,
+  "font": 100,
+  "screen": "settingsAccount",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": null,
+   "settingsLink": {
+    "w": 49,
+    "h": 48,
+    "minBlock": "48px",
+    "display": "inline-flex"
+   },
+   "sectionHeads": [
+    {
+     "title": "الصورة",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "الاسم",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "رقم الهاتف",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "طريقة الدخول",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    }
+   ],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": [
+    {
+     "slotW": 49,
+     "slotIn": true,
+     "valueText": null,
+     "valueW": null,
+     "valueClipped": null,
+     "valueIn": null,
+     "slotScrollOver": 0
+    }
+   ]
+  }
+ },
+ {
+  "role": "driver",
+  "engine": "chromium",
+  "viewport": 360,
+  "font": 200,
+  "screen": "settingsAccount",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": null,
+   "settingsLink": {
+    "w": 96,
+    "h": 48,
+    "minBlock": "48px",
+    "display": "inline-flex"
+   },
+   "sectionHeads": [
+    {
+     "title": "الصورة",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "الاسم",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "رقم الهاتف",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "طريقة الدخول",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    }
+   ],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": [
+    {
+     "slotW": 96,
+     "slotIn": true,
+     "valueText": null,
+     "valueW": null,
+     "valueClipped": null,
+     "valueIn": null,
+     "slotScrollOver": 0
+    }
+   ]
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": 320,
+  "font": 100,
+  "screen": "settingsAccount",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": null,
+   "settingsLink": {
+    "w": 49,
+    "h": 48,
+    "minBlock": "48px",
+    "display": "inline-flex"
+   },
+   "sectionHeads": [
+    {
+     "title": "الصورة",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "الاسم",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "رقم الهاتف",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "طريقة الدخول",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    }
+   ],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": [
+    {
+     "slotW": 49,
+     "slotIn": true,
+     "valueText": null,
+     "valueW": null,
+     "valueClipped": null,
+     "valueIn": null,
+     "slotScrollOver": 0
+    }
+   ]
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": 320,
+  "font": 200,
+  "screen": "settingsAccount",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": null,
+   "settingsLink": {
+    "w": 96,
+    "h": 48,
+    "minBlock": "48px",
+    "display": "inline-flex"
+   },
+   "sectionHeads": [
+    {
+     "title": "الصورة",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "الاسم",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "رقم الهاتف",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "طريقة الدخول",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    }
+   ],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": [
+    {
+     "slotW": 96,
+     "slotIn": true,
+     "valueText": null,
+     "valueW": null,
+     "valueClipped": null,
+     "valueIn": null,
+     "slotScrollOver": 0
+    }
+   ]
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": 360,
+  "font": 100,
+  "screen": "settingsAccount",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": null,
+   "settingsLink": {
+    "w": 49,
+    "h": 48,
+    "minBlock": "48px",
+    "display": "inline-flex"
+   },
+   "sectionHeads": [
+    {
+     "title": "الصورة",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "الاسم",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "رقم الهاتف",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "طريقة الدخول",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    }
+   ],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": [
+    {
+     "slotW": 49,
+     "slotIn": true,
+     "valueText": null,
+     "valueW": null,
+     "valueClipped": null,
+     "valueIn": null,
+     "slotScrollOver": 0
+    }
+   ]
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": 360,
+  "font": 200,
+  "screen": "settingsAccount",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": null,
+   "settingsLink": {
+    "w": 96,
+    "h": 48,
+    "minBlock": "48px",
+    "display": "inline-flex"
+   },
+   "sectionHeads": [
+    {
+     "title": "الصورة",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "الاسم",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "رقم الهاتف",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "طريقة الدخول",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    }
+   ],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": [
+    {
+     "slotW": 96,
+     "slotIn": true,
+     "valueText": null,
+     "valueW": null,
+     "valueClipped": null,
+     "valueIn": null,
+     "slotScrollOver": 0
+    }
+   ]
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 320,
+  "font": 100,
+  "screen": "marketCategory",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 13
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": {
+    "titleText": "5 إعلانات",
+    "titleBox": {
+     "w": 175.8,
+     "clientW": 176,
+     "scrollW": 176,
+     "clipped": 0
+    },
+    "titleIn": true,
+    "endBox": {
+     "left": 32,
+     "right": 104.2,
+     "w": 72.2,
+     "in": true
+    },
+    "endChildOut": 0
+   },
+   "settingsLink": null,
+   "sectionHeads": [],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 320,
+  "font": 100,
+  "screen": "marketResults",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": {
+    "titleText": "19 إعلاناً",
+    "titleBox": {
+     "w": 175.8,
+     "clientW": 176,
+     "scrollW": 176,
+     "clipped": 0
+    },
+    "titleIn": true,
+    "endBox": {
+     "left": 32,
+     "right": 104.2,
+     "w": 72.2,
+     "in": true
+    },
+    "endChildOut": 0
+   },
+   "settingsLink": null,
+   "sectionHeads": [],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 320,
+  "font": 100,
+  "screen": "market",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 103
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 247
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 114
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "السوق",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 144,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": null,
+   "settingsLink": null,
+   "sectionHeads": [
+    {
+     "title": "الأقسام",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "شاهدتها مؤخراً",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "أحدث الإعلانات",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 38,
+     "kidsOut": 0,
+     "seeAll": {
+      "left": 16,
+      "right": 92.1,
+      "w": 76.1,
+      "in": true
+     }
+    }
+   ],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 320,
+  "font": 100,
+  "screen": "movements",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "مواصلات — سرفيسين للزرقاء",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 20
+    },
+    {
+     "t": "مؤسسة الخطيب للأقمشة والأستك",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 78
+    },
+    {
+     "t": "صيانة مكينة التطريز — الفني ",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 92
+    },
+    {
+     "t": "توصيل قماش للمتعاونة — من ال",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 86
+    },
+    {
+     "t": "فاتورة كهرباء تشرين الثاني",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 14
+    },
+    {
+     "t": "مؤسسة الخطيب للأقمشة والأستك",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 54
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "الحركات",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 120,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": null,
+   "settingsLink": null,
+   "sectionHeads": [],
+   "movHeads": [
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 47.2,
+      "w": 31.2,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 56.8,
+      "w": 40.8,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 47.2,
+      "w": 31.2,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 90.3,
+      "w": 74.3,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 37.6,
+      "w": 21.6,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 47.2,
+      "w": 31.2,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 56.8,
+      "w": 40.8,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 90.3,
+      "w": 74.3,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 90.3,
+      "w": 74.3,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 47.2,
+      "w": 31.2,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 66.4,
+      "w": 50.4,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 56.8,
+      "w": 40.8,
+      "in": true
+     }
+    }
+   ],
+   "priceTier": null,
+   "rowEnds": [
+    {
+     "slotW": 74.3,
+     "slotIn": true,
+     "valueText": "+12.500دداخل 1",
+     "valueW": 74.3,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 54.3,
+     "slotIn": true,
+     "valueText": "−3دخارج 3 دينا",
+     "valueW": 31.2,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 54.3,
+     "slotIn": true,
+     "valueText": "+40دداخل 40 دي",
+     "valueW": 40.8,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 74.3,
+     "slotIn": true,
+     "valueText": "−18.500دخارج 1",
+     "valueW": 74.3,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 37.5,
+     "slotIn": true,
+     "valueText": "−3دخارج 3 دينا",
+     "valueW": 31.2,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 40.8,
+     "slotIn": true,
+     "valueText": "+85دداخل 85 دي",
+     "valueW": 40.8,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 40.8,
+     "slotIn": true,
+     "valueText": "+90دداخل 90 دي",
+     "valueW": 40.8,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 37.5,
+     "slotIn": true,
+     "valueText": "45د45 دينار",
+     "valueW": 31.2,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 40.8,
+     "slotIn": true,
+     "valueText": "+35دداخل 35 دي",
+     "valueW": 40.8,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 64.8,
+     "slotIn": true,
+     "valueText": "+2.250دداخل 2 ",
+     "valueW": 64.8,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 40.8,
+     "slotIn": true,
+     "valueText": "−45دخارج 45 دي",
+     "valueW": 40.8,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 54.3,
+     "slotIn": true,
+     "valueText": "−23دخارج 23 دي",
+     "valueW": 40.8,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    }
+   ]
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 320,
+  "font": 100,
+  "screen": "marketListing",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "صواني تغليف مفرغة الهواء — ع",
+     "cls": "mds-listing-card-title",
+     "over": 172
+    },
+    {
+     "t": "شرنك تغليف شفاف 50 سم — رول ",
+     "cls": "mds-listing-card-title",
+     "over": 161
+    },
+    {
+     "t": "ملصقات مطبوعة باركود — رول 1",
+     "cls": "mds-listing-card-title",
+     "over": 175
+    },
+    {
+     "t": "أكياس كرتون للمعمول — رزمة 5",
+     "cls": "mds-listing-card-title",
+     "over": 150
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": null,
+   "settingsLink": null,
+   "sectionHeads": [
+    {
+     "title": "السعر",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "المورد",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "معلومات التعامل",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "الوصف",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "إعلانات مشابهة",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    }
+   ],
+   "movHeads": [],
+   "priceTier": {
+    "w": 254,
+    "box": {
+     "left": 33,
+     "right": 287,
+     "w": 254,
+     "in": true
+    },
+    "parentContentW": 254,
+    "fitsParent": true
+   },
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 320,
+  "font": 100,
+  "screen": "settingsAccount",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [
+    {
+     "t": "غيّر الرقم",
+     "cls": "sim-settings-link",
+     "w": 47.8,
+     "h": 48
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": null,
+   "settingsLink": {
+    "w": 47.8,
+    "h": 48,
+    "minBlock": "48px",
+    "display": "inline-flex"
+   },
+   "sectionHeads": [
+    {
+     "title": "الصورة",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "الاسم",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "رقم الهاتف",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "طريقة الدخول",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    }
+   ],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": [
+    {
+     "slotW": 47.8,
+     "slotIn": true,
+     "valueText": null,
+     "valueW": null,
+     "valueClipped": null,
+     "valueIn": null,
+     "slotScrollOver": 0
+    }
+   ]
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 320,
+  "font": 200,
+  "screen": "marketCategory",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 79
+    },
+    {
+     "t": "الموقع",
+     "cls": "mds-filter-cell-name-text",
+     "over": 12
+    },
+    {
+     "t": "يوصّل إلى",
+     "cls": "mds-filter-cell-name-text",
+     "over": 37
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": {
+    "titleText": "5 إعلانات",
+    "titleBox": {
+     "w": 169.4,
+     "clientW": 169,
+     "scrollW": 169,
+     "clipped": 0
+    },
+    "titleIn": true,
+    "endBox": {
+     "left": 32,
+     "right": 110.6,
+     "w": 78.6,
+     "in": true
+    },
+    "endChildOut": 0
+   },
+   "settingsLink": null,
+   "sectionHeads": [],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 320,
+  "font": 200,
+  "screen": "marketResults",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم",
+     "cls": "mds-filter-cell-name-text",
+     "over": 10
+    },
+    {
+     "t": "الموقع",
+     "cls": "mds-filter-cell-name-text",
+     "over": 12
+    },
+    {
+     "t": "يوصّل إلى",
+     "cls": "mds-filter-cell-name-text",
+     "over": 37
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": {
+    "titleText": "19 إعلاناً",
+    "titleBox": {
+     "w": 156.6,
+     "clientW": 157,
+     "scrollW": 157,
+     "clipped": 0
+    },
+    "titleIn": true,
+    "endBox": {
+     "left": 32,
+     "right": 123.4,
+     "w": 91.4,
+     "in": true
+    },
+    "endChildOut": 0
+   },
+   "settingsLink": null,
+   "sectionHeads": [],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 320,
+  "font": 200,
+  "screen": "market",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 301
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 589
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 324
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 2,
+     "nTiles": 3,
+     "template": "repeat(2, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 2,
+     "nTiles": 8,
+     "template": "repeat(2, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": null,
+   "settingsLink": null,
+   "sectionHeads": [
+    {
+     "title": "الأقسام",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "شاهدتها مؤخراً",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "أحدث الإعلانات",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 96,
+     "kidsOut": 0,
+     "seeAll": {
+      "left": 16,
+      "right": 116.3,
+      "w": 100.3,
+      "in": true
+     }
+    }
+   ],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 320,
+  "font": 200,
+  "screen": "movements",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "مواصلات — سرفيسين للزرقاء",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 251
+    },
+    {
+     "t": "خالد الزعبي",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 36
+    },
+    {
+     "t": "مؤسسة الخطيب للأقمشة والأستك",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 205
+    },
+    {
+     "t": "خالد الزعبي",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 5
+    },
+    {
+     "t": "درج الكاش←الحساب",
+     "cls": "mds-transfer-row-route",
+     "over": 154
+    },
+    {
+     "t": "سلمى الحوراني",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 43
+    },
+    {
+     "t": "خيط حرير وأزرار صدف",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 44
+    },
+    {
+     "t": "صيانة مكينة التطريز — الفني ",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 390
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": null,
+   "settingsLink": null,
+   "sectionHeads": [],
+   "movHeads": [
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 74.3,
+      "w": 58.3,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 93.5,
+      "w": 77.5,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 74.3,
+      "w": 58.3,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 159.3,
+      "right": 304,
+      "w": 144.7,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 55.1,
+      "w": 39.1,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 74.3,
+      "w": 58.3,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 93.5,
+      "w": 77.5,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 159.3,
+      "right": 304,
+      "w": 144.7,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 159.3,
+      "right": 304,
+      "w": 144.7,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 74.3,
+      "w": 58.3,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 112.8,
+      "w": 96.8,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 93.5,
+      "w": 77.5,
+      "in": true
+     }
+    }
+   ],
+   "priceTier": null,
+   "rowEnds": [
+    {
+     "slotW": 144.7,
+     "slotIn": true,
+     "valueText": "+12.500دداخل 1",
+     "valueW": 144.7,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 108.6,
+     "slotIn": true,
+     "valueText": "−3دخارج 3 دينا",
+     "valueW": 58.3,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 108.6,
+     "slotIn": true,
+     "valueText": "+40دداخل 40 دي",
+     "valueW": 77.5,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 144.7,
+     "slotIn": true,
+     "valueText": "−18.500دخارج 1",
+     "valueW": 144.7,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 75,
+     "slotIn": true,
+     "valueText": "−3دخارج 3 دينا",
+     "valueW": 58.3,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 77.5,
+     "slotIn": true,
+     "valueText": "+85دداخل 85 دي",
+     "valueW": 77.5,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 77.5,
+     "slotIn": true,
+     "valueText": "+90دداخل 90 دي",
+     "valueW": 77.5,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 75,
+     "slotIn": true,
+     "valueText": "45د45 دينار",
+     "valueW": 58.3,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 77.5,
+     "slotIn": true,
+     "valueText": "+35دداخل 35 دي",
+     "valueW": 77.5,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 125.5,
+     "slotIn": true,
+     "valueText": "+2.250دداخل 2 ",
+     "valueW": 125.5,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 77.5,
+     "slotIn": true,
+     "valueText": "−45دخارج 45 دي",
+     "valueW": 77.5,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 108.6,
+     "slotIn": true,
+     "valueText": "−23دخارج 23 دي",
+     "valueW": 77.5,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    }
+   ]
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 320,
+  "font": 200,
+  "screen": "marketListing",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [
+    {
+     "t": "السابق",
+     "cls": "mds-gallery-nav",
+     "over": 34
+    },
+    {
+     "t": "التالي",
+     "cls": "mds-gallery-nav",
+     "over": 10
+    }
+   ],
+   "ellipsized": [
+    {
+     "t": "علب وصناديق كرتون",
+     "cls": "mds-status-badge-label",
+     "over": 64
+    },
+    {
+     "t": "صواني تغليف مفرغة الهواء — ع",
+     "cls": "mds-listing-card-title",
+     "over": 440
+    },
+    {
+     "t": "شرنك تغليف شفاف 50 سم — رول ",
+     "cls": "mds-listing-card-title",
+     "over": 419
+    },
+    {
+     "t": "ملصقات مطبوعة باركود — رول 1",
+     "cls": "mds-listing-card-title",
+     "over": 445
+    },
+    {
+     "t": "أكياس كرتون للمعمول — رزمة 5",
+     "cls": "mds-listing-card-title",
+     "over": 396
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": null,
+   "settingsLink": null,
+   "sectionHeads": [
+    {
+     "title": "السعر",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "المورد",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "معلومات التعامل",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 120,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "الوصف",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "إعلانات مشابهة",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    }
+   ],
+   "movHeads": [],
+   "priceTier": {
+    "w": 254,
+    "box": {
+     "left": 33,
+     "right": 287,
+     "w": 254,
+     "in": true
+    },
+    "parentContentW": 254,
+    "fitsParent": true
+   },
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 320,
+  "font": 200,
+  "screen": "settingsAccount",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": null,
+   "settingsLink": {
+    "w": 95.6,
+    "h": 48,
+    "minBlock": "48px",
+    "display": "inline-flex"
+   },
+   "sectionHeads": [
+    {
+     "title": "الصورة",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "الاسم",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "رقم الهاتف",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "طريقة الدخول",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    }
+   ],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": [
+    {
+     "slotW": 95.6,
+     "slotIn": true,
+     "valueText": null,
+     "valueW": null,
+     "valueClipped": null,
+     "valueIn": null,
+     "slotScrollOver": 0
+    }
+   ]
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 360,
+  "font": 100,
+  "screen": "marketCategory",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": {
+    "titleText": "5 إعلانات",
+    "titleBox": {
+     "w": 215.8,
+     "clientW": 216,
+     "scrollW": 216,
+     "clipped": 0
+    },
+    "titleIn": true,
+    "endBox": {
+     "left": 32,
+     "right": 104.2,
+     "w": 72.2,
+     "in": true
+    },
+    "endChildOut": 0
+   },
+   "settingsLink": null,
+   "sectionHeads": [],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 360,
+  "font": 100,
+  "screen": "marketResults",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": {
+    "titleText": "19 إعلاناً",
+    "titleBox": {
+     "w": 215.8,
+     "clientW": 216,
+     "scrollW": 216,
+     "clipped": 0
+    },
+    "titleIn": true,
+    "endBox": {
+     "left": 32,
+     "right": 104.2,
+     "w": 72.2,
+     "in": true
+    },
+    "endChildOut": 0
+   },
+   "settingsLink": null,
+   "sectionHeads": [],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 360,
+  "font": 100,
+  "screen": "market",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 103
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 247
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 114
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "السوق",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 184,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": null,
+   "settingsLink": null,
+   "sectionHeads": [
+    {
+     "title": "الأقسام",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "شاهدتها مؤخراً",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "أحدث الإعلانات",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 38,
+     "kidsOut": 0,
+     "seeAll": {
+      "left": 16,
+      "right": 92.1,
+      "w": 76.1,
+      "in": true
+     }
+    }
+   ],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 360,
+  "font": 100,
+  "screen": "movements",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "مؤسسة الخطيب للأقمشة والأستك",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 38
+    },
+    {
+     "t": "صيانة مكينة التطريز — الفني ",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 52
+    },
+    {
+     "t": "توصيل قماش للمتعاونة — من ال",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 46
+    },
+    {
+     "t": "مؤسسة الخطيب للأقمشة والأستك",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 14
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "الحركات",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 160,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": null,
+   "settingsLink": null,
+   "sectionHeads": [],
+   "movHeads": [
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 47.2,
+      "w": 31.2,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 56.8,
+      "w": 40.8,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 47.2,
+      "w": 31.2,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 90.3,
+      "w": 74.3,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 37.6,
+      "w": 21.6,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 47.2,
+      "w": 31.2,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 56.8,
+      "w": 40.8,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 90.3,
+      "w": 74.3,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 90.3,
+      "w": 74.3,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 47.2,
+      "w": 31.2,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 66.4,
+      "w": 50.4,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 56.8,
+      "w": 40.8,
+      "in": true
+     }
+    }
+   ],
+   "priceTier": null,
+   "rowEnds": [
+    {
+     "slotW": 74.3,
+     "slotIn": true,
+     "valueText": "+12.500دداخل 1",
+     "valueW": 74.3,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 54.3,
+     "slotIn": true,
+     "valueText": "−3دخارج 3 دينا",
+     "valueW": 31.2,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 54.3,
+     "slotIn": true,
+     "valueText": "+40دداخل 40 دي",
+     "valueW": 40.8,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 74.3,
+     "slotIn": true,
+     "valueText": "−18.500دخارج 1",
+     "valueW": 74.3,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 37.5,
+     "slotIn": true,
+     "valueText": "−3دخارج 3 دينا",
+     "valueW": 31.2,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 40.8,
+     "slotIn": true,
+     "valueText": "+85دداخل 85 دي",
+     "valueW": 40.8,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 40.8,
+     "slotIn": true,
+     "valueText": "+90دداخل 90 دي",
+     "valueW": 40.8,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 37.5,
+     "slotIn": true,
+     "valueText": "45د45 دينار",
+     "valueW": 31.2,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 40.8,
+     "slotIn": true,
+     "valueText": "+35دداخل 35 دي",
+     "valueW": 40.8,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 64.8,
+     "slotIn": true,
+     "valueText": "+2.250دداخل 2 ",
+     "valueW": 64.8,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 40.8,
+     "slotIn": true,
+     "valueText": "−45دخارج 45 دي",
+     "valueW": 40.8,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 54.3,
+     "slotIn": true,
+     "valueText": "−23دخارج 23 دي",
+     "valueW": 40.8,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    }
+   ]
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 360,
+  "font": 100,
+  "screen": "marketListing",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "صواني تغليف مفرغة الهواء — ع",
+     "cls": "mds-listing-card-title",
+     "over": 172
+    },
+    {
+     "t": "شرنك تغليف شفاف 50 سم — رول ",
+     "cls": "mds-listing-card-title",
+     "over": 161
+    },
+    {
+     "t": "ملصقات مطبوعة باركود — رول 1",
+     "cls": "mds-listing-card-title",
+     "over": 175
+    },
+    {
+     "t": "أكياس كرتون للمعمول — رزمة 5",
+     "cls": "mds-listing-card-title",
+     "over": 150
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": null,
+   "settingsLink": null,
+   "sectionHeads": [
+    {
+     "title": "السعر",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "المورد",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "معلومات التعامل",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "الوصف",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "إعلانات مشابهة",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    }
+   ],
+   "movHeads": [],
+   "priceTier": {
+    "w": 294,
+    "box": {
+     "left": 33,
+     "right": 327,
+     "w": 294,
+     "in": true
+    },
+    "parentContentW": 294,
+    "fitsParent": true
+   },
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 360,
+  "font": 100,
+  "screen": "settingsAccount",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [
+    {
+     "t": "غيّر الرقم",
+     "cls": "sim-settings-link",
+     "w": 47.8,
+     "h": 48
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": null,
+   "settingsLink": {
+    "w": 47.8,
+    "h": 48,
+    "minBlock": "48px",
+    "display": "inline-flex"
+   },
+   "sectionHeads": [
+    {
+     "title": "الصورة",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "الاسم",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "رقم الهاتف",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "طريقة الدخول",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    }
+   ],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": [
+    {
+     "slotW": 47.8,
+     "slotIn": true,
+     "valueText": null,
+     "valueW": null,
+     "valueClipped": null,
+     "valueIn": null,
+     "slotScrollOver": 0
+    }
+   ]
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 360,
+  "font": 200,
+  "screen": "marketCategory",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 66
+    },
+    {
+     "t": "يوصّل إلى",
+     "cls": "mds-filter-cell-name-text",
+     "over": 24
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": {
+    "titleText": "5 إعلانات",
+    "titleBox": {
+     "w": 189.8,
+     "clientW": 190,
+     "scrollW": 190,
+     "clipped": 0
+    },
+    "titleIn": true,
+    "endBox": {
+     "left": 32,
+     "right": 130.2,
+     "w": 98.2,
+     "in": true
+    },
+    "endChildOut": 0
+   },
+   "settingsLink": null,
+   "sectionHeads": [],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 360,
+  "font": 200,
+  "screen": "marketResults",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "يوصّل إلى",
+     "cls": "mds-filter-cell-name-text",
+     "over": 24
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": {
+    "titleText": "19 إعلاناً",
+    "titleBox": {
+     "w": 181.8,
+     "clientW": 182,
+     "scrollW": 182,
+     "clipped": 0
+    },
+    "titleIn": true,
+    "endBox": {
+     "left": 32,
+     "right": 138.2,
+     "w": 106.2,
+     "in": true
+    },
+    "endChildOut": 0
+   },
+   "settingsLink": null,
+   "sectionHeads": [],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 360,
+  "font": 200,
+  "screen": "market",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 301
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 589
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 324
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 2,
+     "nTiles": 3,
+     "template": "repeat(2, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 2,
+     "nTiles": 8,
+     "template": "repeat(2, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": null,
+   "settingsLink": null,
+   "sectionHeads": [
+    {
+     "title": "الأقسام",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "شاهدتها مؤخراً",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "أحدث الإعلانات",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 96,
+     "kidsOut": 0,
+     "seeAll": {
+      "left": 16,
+      "right": 116.3,
+      "w": 100.3,
+      "in": true
+     }
+    }
+   ],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 360,
+  "font": 200,
+  "screen": "movements",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "خالد الزعبي",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 32
+    },
+    {
+     "t": "مواصلات — سرفيسين للزرقاء",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 211
+    },
+    {
+     "t": "مؤسسة الخطيب للأقمشة والأستك",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 322
+    },
+    {
+     "t": "درج الكاش←الحساب",
+     "cls": "mds-transfer-row-route",
+     "over": 114
+    },
+    {
+     "t": "سلمى الحوراني",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 3
+    },
+    {
+     "t": "خيط حرير وأزرار صدف",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 141
+    },
+    {
+     "t": "صيانة مكينة التطريز — الفني ",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 350
+    },
+    {
+     "t": "توصيل قماش للمتعاونة — من ال",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 344
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": null,
+   "settingsLink": null,
+   "sectionHeads": [],
+   "movHeads": [
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 74.3,
+      "w": 58.3,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 93.5,
+      "w": 77.5,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 74.3,
+      "w": 58.3,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 160.7,
+      "w": 144.7,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 55.1,
+      "w": 39.1,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 74.3,
+      "w": 58.3,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 93.5,
+      "w": 77.5,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 160.7,
+      "w": 144.7,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 160.7,
+      "w": 144.7,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 74.3,
+      "w": 58.3,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 112.8,
+      "w": 96.8,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 93.5,
+      "w": 77.5,
+      "in": true
+     }
+    }
+   ],
+   "priceTier": null,
+   "rowEnds": [
+    {
+     "slotW": 144.7,
+     "slotIn": true,
+     "valueText": "+12.500دداخل 1",
+     "valueW": 144.7,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 108.6,
+     "slotIn": true,
+     "valueText": "−3دخارج 3 دينا",
+     "valueW": 58.3,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 108.6,
+     "slotIn": true,
+     "valueText": "+40دداخل 40 دي",
+     "valueW": 77.5,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 144.7,
+     "slotIn": true,
+     "valueText": "−18.500دخارج 1",
+     "valueW": 144.7,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 75,
+     "slotIn": true,
+     "valueText": "−3دخارج 3 دينا",
+     "valueW": 58.3,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 77.5,
+     "slotIn": true,
+     "valueText": "+85دداخل 85 دي",
+     "valueW": 77.5,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 77.5,
+     "slotIn": true,
+     "valueText": "+90دداخل 90 دي",
+     "valueW": 77.5,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 75,
+     "slotIn": true,
+     "valueText": "45د45 دينار",
+     "valueW": 58.3,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 77.5,
+     "slotIn": true,
+     "valueText": "+35دداخل 35 دي",
+     "valueW": 77.5,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 125.5,
+     "slotIn": true,
+     "valueText": "+2.250دداخل 2 ",
+     "valueW": 125.5,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 77.5,
+     "slotIn": true,
+     "valueText": "−45دخارج 45 دي",
+     "valueW": 77.5,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 108.6,
+     "slotIn": true,
+     "valueText": "−23دخارج 23 دي",
+     "valueW": 77.5,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    }
+   ]
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 360,
+  "font": 200,
+  "screen": "marketListing",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [
+    {
+     "t": "السابق",
+     "cls": "mds-gallery-nav",
+     "over": 34
+    },
+    {
+     "t": "التالي",
+     "cls": "mds-gallery-nav",
+     "over": 10
+    }
+   ],
+   "ellipsized": [
+    {
+     "t": "علب وصناديق كرتون",
+     "cls": "mds-status-badge-label",
+     "over": 64
+    },
+    {
+     "t": "صواني تغليف مفرغة الهواء — ع",
+     "cls": "mds-listing-card-title",
+     "over": 440
+    },
+    {
+     "t": "شرنك تغليف شفاف 50 سم — رول ",
+     "cls": "mds-listing-card-title",
+     "over": 419
+    },
+    {
+     "t": "ملصقات مطبوعة باركود — رول 1",
+     "cls": "mds-listing-card-title",
+     "over": 445
+    },
+    {
+     "t": "أكياس كرتون للمعمول — رزمة 5",
+     "cls": "mds-listing-card-title",
+     "over": 396
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": null,
+   "settingsLink": null,
+   "sectionHeads": [
+    {
+     "title": "السعر",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "المورد",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "معلومات التعامل",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "الوصف",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "إعلانات مشابهة",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    }
+   ],
+   "movHeads": [],
+   "priceTier": {
+    "w": 294,
+    "box": {
+     "left": 33,
+     "right": 327,
+     "w": 294,
+     "in": true
+    },
+    "parentContentW": 294,
+    "fitsParent": true
+   },
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "webkit",
+  "viewport": 360,
+  "font": 200,
+  "screen": "settingsAccount",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": null,
+   "settingsLink": {
+    "w": 95.6,
+    "h": 48,
+    "minBlock": "48px",
+    "display": "inline-flex"
+   },
+   "sectionHeads": [
+    {
+     "title": "الصورة",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "الاسم",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "رقم الهاتف",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "طريقة الدخول",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    }
+   ],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": [
+    {
+     "slotW": 95.6,
+     "slotIn": true,
+     "valueText": null,
+     "valueW": null,
+     "valueClipped": null,
+     "valueIn": null,
+     "slotScrollOver": 0
+    }
+   ]
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": 320,
+  "font": 100,
+  "screen": "marketCategory",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 13
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": {
+    "titleText": "5 إعلانات",
+    "titleBox": {
+     "w": 175.8,
+     "clientW": 176,
+     "scrollW": 176,
+     "clipped": 0
+    },
+    "titleIn": true,
+    "endBox": {
+     "left": 32,
+     "right": 104.2,
+     "w": 72.2,
+     "in": true
+    },
+    "endChildOut": 0
+   },
+   "settingsLink": null,
+   "sectionHeads": [],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": 320,
+  "font": 200,
+  "screen": "marketCategory",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 79
+    },
+    {
+     "t": "الموقع",
+     "cls": "mds-filter-cell-name-text",
+     "over": 12
+    },
+    {
+     "t": "يوصّل إلى",
+     "cls": "mds-filter-cell-name-text",
+     "over": 37
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": {
+    "titleText": "5 إعلانات",
+    "titleBox": {
+     "w": 169.4,
+     "clientW": 169,
+     "scrollW": 169,
+     "clipped": 0
+    },
+    "titleIn": true,
+    "endBox": {
+     "left": 32,
+     "right": 110.6,
+     "w": 78.6,
+     "in": true
+    },
+    "endChildOut": 0
+   },
+   "settingsLink": null,
+   "sectionHeads": [],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": 360,
+  "font": 100,
+  "screen": "marketCategory",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": {
+    "titleText": "5 إعلانات",
+    "titleBox": {
+     "w": 215.8,
+     "clientW": 216,
+     "scrollW": 216,
+     "clipped": 0
+    },
+    "titleIn": true,
+    "endBox": {
+     "left": 32,
+     "right": 104.2,
+     "w": 72.2,
+     "in": true
+    },
+    "endChildOut": 0
+   },
+   "settingsLink": null,
+   "sectionHeads": [],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": 360,
+  "font": 200,
+  "screen": "marketCategory",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 66
+    },
+    {
+     "t": "يوصّل إلى",
+     "cls": "mds-filter-cell-name-text",
+     "over": 24
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": {
+    "titleText": "5 إعلانات",
+    "titleBox": {
+     "w": 189.8,
+     "clientW": 190,
+     "scrollW": 190,
+     "clipped": 0
+    },
+    "titleIn": true,
+    "endBox": {
+     "left": 32,
+     "right": 130.2,
+     "w": 98.2,
+     "in": true
+    },
+    "endChildOut": 0
+   },
+   "settingsLink": null,
+   "sectionHeads": [],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": []
+  }
+ },
+ {
+  "role": "driver",
+  "engine": "webkit",
+  "viewport": 320,
+  "font": 100,
+  "screen": "settingsAccount",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [
+    {
+     "t": "غيّر الرقم",
+     "cls": "sim-settings-link",
+     "w": 47.8,
+     "h": 48
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": null,
+   "settingsLink": {
+    "w": 47.8,
+    "h": 48,
+    "minBlock": "48px",
+    "display": "inline-flex"
+   },
+   "sectionHeads": [
+    {
+     "title": "الصورة",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "الاسم",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "رقم الهاتف",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "طريقة الدخول",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    }
+   ],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": [
+    {
+     "slotW": 47.8,
+     "slotIn": true,
+     "valueText": null,
+     "valueW": null,
+     "valueClipped": null,
+     "valueIn": null,
+     "slotScrollOver": 0
+    }
+   ]
+  }
+ },
+ {
+  "role": "driver",
+  "engine": "webkit",
+  "viewport": 320,
+  "font": 200,
+  "screen": "settingsAccount",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": null,
+   "settingsLink": {
+    "w": 95.6,
+    "h": 48,
+    "minBlock": "48px",
+    "display": "inline-flex"
+   },
+   "sectionHeads": [
+    {
+     "title": "الصورة",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "الاسم",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "رقم الهاتف",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "طريقة الدخول",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    }
+   ],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": [
+    {
+     "slotW": 95.6,
+     "slotIn": true,
+     "valueText": null,
+     "valueW": null,
+     "valueClipped": null,
+     "valueIn": null,
+     "slotScrollOver": 0
+    }
+   ]
+  }
+ },
+ {
+  "role": "driver",
+  "engine": "webkit",
+  "viewport": 360,
+  "font": 100,
+  "screen": "settingsAccount",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [
+    {
+     "t": "غيّر الرقم",
+     "cls": "sim-settings-link",
+     "w": 47.8,
+     "h": 48
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": null,
+   "settingsLink": {
+    "w": 47.8,
+    "h": 48,
+    "minBlock": "48px",
+    "display": "inline-flex"
+   },
+   "sectionHeads": [
+    {
+     "title": "الصورة",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "الاسم",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "رقم الهاتف",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "طريقة الدخول",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    }
+   ],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": [
+    {
+     "slotW": 47.8,
+     "slotIn": true,
+     "valueText": null,
+     "valueW": null,
+     "valueClipped": null,
+     "valueIn": null,
+     "slotScrollOver": 0
+    }
+   ]
+  }
+ },
+ {
+  "role": "driver",
+  "engine": "webkit",
+  "viewport": 360,
+  "font": 200,
+  "screen": "settingsAccount",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": null,
+   "settingsLink": {
+    "w": 95.6,
+    "h": 48,
+    "minBlock": "48px",
+    "display": "inline-flex"
+   },
+   "sectionHeads": [
+    {
+     "title": "الصورة",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "الاسم",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "رقم الهاتف",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "طريقة الدخول",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    }
+   ],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": [
+    {
+     "slotW": 95.6,
+     "slotIn": true,
+     "valueText": null,
+     "valueW": null,
+     "valueClipped": null,
+     "valueIn": null,
+     "slotScrollOver": 0
+    }
+   ]
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": 320,
+  "font": 100,
+  "screen": "settingsAccount",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [
+    {
+     "t": "غيّر الرقم",
+     "cls": "sim-settings-link",
+     "w": 47.8,
+     "h": 48
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": null,
+   "settingsLink": {
+    "w": 47.8,
+    "h": 48,
+    "minBlock": "48px",
+    "display": "inline-flex"
+   },
+   "sectionHeads": [
+    {
+     "title": "الصورة",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "الاسم",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "رقم الهاتف",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "طريقة الدخول",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    }
+   ],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": [
+    {
+     "slotW": 47.8,
+     "slotIn": true,
+     "valueText": null,
+     "valueW": null,
+     "valueClipped": null,
+     "valueIn": null,
+     "slotScrollOver": 0
+    }
+   ]
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": 320,
+  "font": 200,
+  "screen": "settingsAccount",
+  "reached": true,
+  "data": {
+   "vw": 320,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 320,
+   "pageHeader": null,
+   "settingsLink": {
+    "w": 95.6,
+    "h": 48,
+    "minBlock": "48px",
+    "display": "inline-flex"
+   },
+   "sectionHeads": [
+    {
+     "title": "الصورة",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "الاسم",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "رقم الهاتف",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "طريقة الدخول",
+     "box": {
+      "left": 16,
+      "right": 304,
+      "w": 288,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    }
+   ],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": [
+    {
+     "slotW": 95.6,
+     "slotIn": true,
+     "valueText": null,
+     "valueW": null,
+     "valueClipped": null,
+     "valueIn": null,
+     "slotScrollOver": 0
+    }
+   ]
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": 360,
+  "font": 100,
+  "screen": "settingsAccount",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [
+    {
+     "t": "غيّر الرقم",
+     "cls": "sim-settings-link",
+     "w": 47.8,
+     "h": 48
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": null,
+   "settingsLink": {
+    "w": 47.8,
+    "h": 48,
+    "minBlock": "48px",
+    "display": "inline-flex"
+   },
+   "sectionHeads": [
+    {
+     "title": "الصورة",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "الاسم",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "رقم الهاتف",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "طريقة الدخول",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 30,
+     "kidsOut": 0,
+     "seeAll": null
+    }
+   ],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": [
+    {
+     "slotW": 47.8,
+     "slotIn": true,
+     "valueText": null,
+     "valueW": null,
+     "valueClipped": null,
+     "valueIn": null,
+     "slotScrollOver": 0
+    }
+   ]
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": 360,
+  "font": 200,
+  "screen": "settingsAccount",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": null,
+   "settingsLink": {
+    "w": 95.6,
+    "h": 48,
+    "minBlock": "48px",
+    "display": "inline-flex"
+   },
+   "sectionHeads": [
+    {
+     "title": "الصورة",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "الاسم",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "رقم الهاتف",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    },
+    {
+     "title": "طريقة الدخول",
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "h": 60,
+     "kidsOut": 0,
+     "seeAll": null
+    }
+   ],
+   "movHeads": [],
+   "priceTier": null,
+   "rowEnds": [
+    {
+     "slotW": 95.6,
+     "slotIn": true,
+     "valueText": null,
+     "valueW": null,
+     "valueClipped": null,
+     "valueIn": null,
+     "slotScrollOver": 0
+    }
+   ]
+  }
+ },
+ {
+  "role": "owner",
+  "engine": "chromium",
+  "viewport": 360,
+  "font": 200,
+  "screen": "movements",
+  "reached": true,
+  "data": {
+   "vw": 360,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "خالد الزعبي",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 33
+    },
+    {
+     "t": "مواصلات — سرفيسين للزرقاء",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 213
+    },
+    {
+     "t": "مؤسسة الخطيب للأقمشة والأستك",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 323
+    },
+    {
+     "t": "درج الكاش←الحساب",
+     "cls": "mds-transfer-row-route",
+     "over": 115
+    },
+    {
+     "t": "سلمى الحوراني",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 2
+    },
+    {
+     "t": "خيط حرير وأزرار صدف",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 143
+    },
+    {
+     "t": "صيانة مكينة التطريز — الفني ",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 353
+    },
+    {
+     "t": "توصيل قماش للمتعاونة — من ال",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 348
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  },
+  "extra": {
+   "vw": 360,
+   "pageHeader": null,
+   "settingsLink": null,
+   "sectionHeads": [],
+   "movHeads": [
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 74,
+      "w": 58,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 93,
+      "w": 77,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 74,
+      "w": 58,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 160,
+      "w": 144,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 55,
+      "w": 39,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 74,
+      "w": 58,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 93,
+      "w": 77,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 160,
+      "w": 144,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 160,
+      "w": 144,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 74,
+      "w": 58,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 112,
+      "w": 96,
+      "in": true
+     }
+    },
+    {
+     "box": {
+      "left": 16,
+      "right": 344,
+      "w": 328,
+      "in": true
+     },
+     "overflowX": 0,
+     "dateIn": true,
+     "sumIn": true,
+     "sumBox": {
+      "left": 16,
+      "right": 93,
+      "w": 77,
+      "in": true
+     }
+    }
+   ],
+   "priceTier": null,
+   "rowEnds": [
+    {
+     "slotW": 144,
+     "slotIn": true,
+     "valueText": "+12.500دداخل 1",
+     "valueW": 144,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 110,
+     "slotIn": true,
+     "valueText": "−3دخارج 3 دينا",
+     "valueW": 58,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 110,
+     "slotIn": true,
+     "valueText": "+40دداخل 40 دي",
+     "valueW": 77,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 144,
+     "slotIn": true,
+     "valueText": "−18.500دخارج 1",
+     "valueW": 144,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 76,
+     "slotIn": true,
+     "valueText": "−3دخارج 3 دينا",
+     "valueW": 58,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 77,
+     "slotIn": true,
+     "valueText": "+85دداخل 85 دي",
+     "valueW": 77,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 77,
+     "slotIn": true,
+     "valueText": "+90دداخل 90 دي",
+     "valueW": 77,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 76,
+     "slotIn": true,
+     "valueText": "45د45 دينار",
+     "valueW": 58,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 77,
+     "slotIn": true,
+     "valueText": "+35دداخل 35 دي",
+     "valueW": 77,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 125,
+     "slotIn": true,
+     "valueText": "+2.250دداخل 2 ",
+     "valueW": 125,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 77,
+     "slotIn": true,
+     "valueText": "−45دخارج 45 دي",
+     "valueW": 77,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    },
+    {
+     "slotW": 110,
+     "slotIn": true,
+     "valueText": "−23دخارج 23 دي",
+     "valueW": 77,
+     "valueClipped": 0,
+     "valueIn": true,
+     "slotScrollOver": 0
+    }
+   ]
+  },
+  "rootFontPx": "32px"
+ }
+]

@@ -1,0 +1,698 @@
+{
+ "lab": [
+  {
+   "engine": "chromium",
+   "grid": {
+    "tiles": [
+     {
+      "label": "درج الكاش",
+      "startStart": 28,
+      "startEnd": 8,
+      "endStart": 8,
+      "endEnd": 8,
+      "hasValueSlot": true,
+      "text": "درج الكاش412,500د412500 دينار"
+     },
+     {
+      "label": "الحساب البنكي",
+      "startStart": 8,
+      "startEnd": 28,
+      "endStart": 8,
+      "endEnd": 8,
+      "hasValueSlot": true,
+      "text": "الحساب البنكي210,000د210000 دي"
+     },
+     {
+      "label": "المحفظة",
+      "startStart": 8,
+      "startEnd": 8,
+      "endStart": 28,
+      "endEnd": 8,
+      "hasValueSlot": true,
+      "text": "المحفظة−27,000دسالب 27000 دينا"
+     },
+     {
+      "label": "تحويل",
+      "startStart": 8,
+      "startEnd": 8,
+      "endStart": 8,
+      "endEnd": 28,
+      "hasValueSlot": false,
+      "text": "تحويلبين الصناديق"
+     }
+    ],
+    "distinctLefts100": 2,
+    "gridColumn100": "auto",
+    "gridW": 328
+   },
+   "stack200": {
+    "distinctLefts": 1,
+    "spansFull": true,
+    "rootFont": "32px"
+   },
+   "landedArmed": 1,
+   "landedCleared": 0
+  },
+  {
+   "engine": "webkit",
+   "grid": {
+    "tiles": [
+     {
+      "label": "درج الكاش",
+      "startStart": 28,
+      "startEnd": 8,
+      "endStart": 8,
+      "endEnd": 8,
+      "hasValueSlot": true,
+      "text": "درج الكاش412,500د412500 دينار"
+     },
+     {
+      "label": "الحساب البنكي",
+      "startStart": 8,
+      "startEnd": 28,
+      "endStart": 8,
+      "endEnd": 8,
+      "hasValueSlot": true,
+      "text": "الحساب البنكي210,000د210000 دي"
+     },
+     {
+      "label": "المحفظة",
+      "startStart": 8,
+      "startEnd": 8,
+      "endStart": 28,
+      "endEnd": 8,
+      "hasValueSlot": true,
+      "text": "المحفظة−27,000دسالب 27000 دينا"
+     },
+     {
+      "label": "تحويل",
+      "startStart": 8,
+      "startEnd": 8,
+      "endStart": 8,
+      "endEnd": 28,
+      "hasValueSlot": false,
+      "text": "تحويلبين الصناديق"
+     }
+    ],
+    "distinctLefts100": 2,
+    "gridColumn100": "auto",
+    "gridW": 328
+   },
+   "stack200": {
+    "distinctLefts": 1,
+    "spansFull": true,
+    "rootFont": "32px"
+   },
+   "landedArmed": 1,
+   "landedCleared": 0
+  }
+ ],
+ "sim": [
+  {
+   "engine": "chromium",
+   "viewport": 320,
+   "font": 100,
+   "reached": true,
+   "rootFont": "16px",
+   "vw": 320,
+   "hscrollDoc": 0,
+   "gridOver": 0,
+   "gridW": 288,
+   "distinctLefts": 2,
+   "valueBreaks": 0,
+   "tiles": [
+    {
+     "label": "درج الكاش",
+     "tileW": 138,
+     "valueW": 77
+    },
+    {
+     "label": "الحساب",
+     "tileW": 138,
+     "valueW": 77
+    },
+    {
+     "label": "المحفظة",
+     "tileW": 138,
+     "valueW": 32
+    },
+    {
+     "label": "تحويل",
+     "tileW": 138,
+     "valueW": 21
+    }
+   ],
+   "valueEscape": 0
+  },
+  {
+   "engine": "chromium",
+   "viewport": 320,
+   "font": 115,
+   "reached": true,
+   "rootFont": "18.4px",
+   "vw": 320,
+   "hscrollDoc": 0,
+   "gridOver": 0,
+   "gridW": 288,
+   "distinctLefts": 2,
+   "valueBreaks": 0,
+   "tiles": [
+    {
+     "label": "درج الكاش",
+     "tileW": 138,
+     "valueW": 84
+    },
+    {
+     "label": "الحساب",
+     "tileW": 138,
+     "valueW": 84
+    },
+    {
+     "label": "المحفظة",
+     "tileW": 138,
+     "valueW": 35
+    },
+    {
+     "label": "تحويل",
+     "tileW": 138,
+     "valueW": 25
+    }
+   ],
+   "valueEscape": 0
+  },
+  {
+   "engine": "chromium",
+   "viewport": 320,
+   "font": 130,
+   "reached": true,
+   "rootFont": "20.8px",
+   "vw": 320,
+   "hscrollDoc": 0,
+   "gridOver": 0,
+   "gridW": 288,
+   "distinctLefts": 2,
+   "valueBreaks": 0,
+   "tiles": [
+    {
+     "label": "درج الكاش",
+     "tileW": 138,
+     "valueW": 98
+    },
+    {
+     "label": "الحساب",
+     "tileW": 138,
+     "valueW": 98
+    },
+    {
+     "label": "المحفظة",
+     "tileW": 138,
+     "valueW": 40
+    },
+    {
+     "label": "تحويل",
+     "tileW": 138,
+     "valueW": 28
+    }
+   ],
+   "valueEscape": 0
+  },
+  {
+   "engine": "chromium",
+   "viewport": 320,
+   "font": 200,
+   "reached": true,
+   "rootFont": "32px",
+   "vw": 320,
+   "hscrollDoc": 0,
+   "gridOver": 0,
+   "gridW": 288,
+   "distinctLefts": 1,
+   "valueBreaks": 0,
+   "tiles": [
+    {
+     "label": "درج الكاش",
+     "tileW": 288,
+     "valueW": 144
+    },
+    {
+     "label": "الحساب",
+     "tileW": 288,
+     "valueW": 144
+    },
+    {
+     "label": "المحفظة",
+     "tileW": 288,
+     "valueW": 58
+    },
+    {
+     "label": "تحويل",
+     "tileW": 288,
+     "valueW": 43
+    }
+   ],
+   "valueEscape": 0,
+   "oldTemplateOver": 80,
+   "oldTemplateHscroll": 64
+  },
+  {
+   "engine": "chromium",
+   "viewport": 360,
+   "font": 100,
+   "reached": true,
+   "rootFont": "16px",
+   "vw": 360,
+   "hscrollDoc": 0,
+   "gridOver": 0,
+   "gridW": 328,
+   "distinctLefts": 2,
+   "valueBreaks": 0,
+   "tiles": [
+    {
+     "label": "درج الكاش",
+     "tileW": 158,
+     "valueW": 77
+    },
+    {
+     "label": "الحساب",
+     "tileW": 158,
+     "valueW": 77
+    },
+    {
+     "label": "المحفظة",
+     "tileW": 158,
+     "valueW": 32
+    },
+    {
+     "label": "تحويل",
+     "tileW": 158,
+     "valueW": 21
+    }
+   ],
+   "valueEscape": 0
+  },
+  {
+   "engine": "chromium",
+   "viewport": 360,
+   "font": 115,
+   "reached": true,
+   "rootFont": "18.4px",
+   "vw": 360,
+   "hscrollDoc": 0,
+   "gridOver": 0,
+   "gridW": 328,
+   "distinctLefts": 2,
+   "valueBreaks": 0,
+   "tiles": [
+    {
+     "label": "درج الكاش",
+     "tileW": 158,
+     "valueW": 84
+    },
+    {
+     "label": "الحساب",
+     "tileW": 158,
+     "valueW": 84
+    },
+    {
+     "label": "المحفظة",
+     "tileW": 158,
+     "valueW": 35
+    },
+    {
+     "label": "تحويل",
+     "tileW": 158,
+     "valueW": 25
+    }
+   ],
+   "valueEscape": 0
+  },
+  {
+   "engine": "chromium",
+   "viewport": 360,
+   "font": 130,
+   "reached": true,
+   "rootFont": "20.8px",
+   "vw": 360,
+   "hscrollDoc": 0,
+   "gridOver": 0,
+   "gridW": 328,
+   "distinctLefts": 2,
+   "valueBreaks": 0,
+   "tiles": [
+    {
+     "label": "درج الكاش",
+     "tileW": 158,
+     "valueW": 98
+    },
+    {
+     "label": "الحساب",
+     "tileW": 158,
+     "valueW": 98
+    },
+    {
+     "label": "المحفظة",
+     "tileW": 158,
+     "valueW": 40
+    },
+    {
+     "label": "تحويل",
+     "tileW": 158,
+     "valueW": 28
+    }
+   ],
+   "valueEscape": 0
+  },
+  {
+   "engine": "chromium",
+   "viewport": 360,
+   "font": 200,
+   "reached": true,
+   "rootFont": "32px",
+   "vw": 360,
+   "hscrollDoc": 0,
+   "gridOver": 0,
+   "gridW": 328,
+   "distinctLefts": 1,
+   "valueBreaks": 0,
+   "tiles": [
+    {
+     "label": "درج الكاش",
+     "tileW": 328,
+     "valueW": 144
+    },
+    {
+     "label": "الحساب",
+     "tileW": 328,
+     "valueW": 144
+    },
+    {
+     "label": "المحفظة",
+     "tileW": 328,
+     "valueW": 58
+    },
+    {
+     "label": "تحويل",
+     "tileW": 328,
+     "valueW": 43
+    }
+   ],
+   "valueEscape": 0,
+   "oldTemplateOver": 40,
+   "oldTemplateHscroll": 25
+  },
+  {
+   "engine": "webkit",
+   "viewport": 320,
+   "font": 100,
+   "reached": true,
+   "rootFont": "16px",
+   "vw": 320,
+   "hscrollDoc": 0,
+   "gridOver": 0,
+   "gridW": 288,
+   "distinctLefts": 2,
+   "valueBreaks": 0,
+   "tiles": [
+    {
+     "label": "درج الكاش",
+     "tileW": 138,
+     "valueW": 74.3
+    },
+    {
+     "label": "الحساب",
+     "tileW": 138,
+     "valueW": 74.3
+    },
+    {
+     "label": "المحفظة",
+     "tileW": 138,
+     "valueW": 31.2
+    },
+    {
+     "label": "تحويل",
+     "tileW": 138,
+     "valueW": 21.3
+    }
+   ],
+   "valueEscape": 0
+  },
+  {
+   "engine": "webkit",
+   "viewport": 320,
+   "font": 115,
+   "reached": true,
+   "rootFont": "18.4px",
+   "vw": 320,
+   "hscrollDoc": 0,
+   "gridOver": 0,
+   "gridW": 288,
+   "distinctLefts": 2,
+   "valueBreaks": 0,
+   "tiles": [
+    {
+     "label": "درج الكاش",
+     "tileW": 138,
+     "valueW": 84.9
+    },
+    {
+     "label": "الحساب",
+     "tileW": 138,
+     "valueW": 84.9
+    },
+    {
+     "label": "المحفظة",
+     "tileW": 138,
+     "valueW": 35.3
+    },
+    {
+     "label": "تحويل",
+     "tileW": 138,
+     "valueW": 24.5
+    }
+   ],
+   "valueEscape": 0
+  },
+  {
+   "engine": "webkit",
+   "viewport": 320,
+   "font": 130,
+   "reached": true,
+   "rootFont": "20.799999px",
+   "vw": 320,
+   "hscrollDoc": 0,
+   "gridOver": 0,
+   "gridW": 288,
+   "distinctLefts": 2,
+   "valueBreaks": 0,
+   "tiles": [
+    {
+     "label": "درج الكاش",
+     "tileW": 138,
+     "valueW": 95.4
+    },
+    {
+     "label": "الحساب",
+     "tileW": 138,
+     "valueW": 95.4
+    },
+    {
+     "label": "المحفظة",
+     "tileW": 138,
+     "valueW": 39.3
+    },
+    {
+     "label": "تحويل",
+     "tileW": 138,
+     "valueW": 27.7
+    }
+   ],
+   "valueEscape": 0
+  },
+  {
+   "engine": "webkit",
+   "viewport": 320,
+   "font": 200,
+   "reached": true,
+   "rootFont": "32px",
+   "vw": 320,
+   "hscrollDoc": 0,
+   "gridOver": 0,
+   "gridW": 288,
+   "distinctLefts": 1,
+   "valueBreaks": 0,
+   "tiles": [
+    {
+     "label": "درج الكاش",
+     "tileW": 288,
+     "valueW": 144.7
+    },
+    {
+     "label": "الحساب",
+     "tileW": 288,
+     "valueW": 144.7
+    },
+    {
+     "label": "المحفظة",
+     "tileW": 288,
+     "valueW": 58.3
+    },
+    {
+     "label": "تحويل",
+     "tileW": 288,
+     "valueW": 42.6
+    }
+   ],
+   "valueEscape": 0,
+   "oldTemplateOver": 81,
+   "oldTemplateHscroll": 65
+  },
+  {
+   "engine": "webkit",
+   "viewport": 360,
+   "font": 100,
+   "reached": true,
+   "rootFont": "16px",
+   "vw": 360,
+   "hscrollDoc": 0,
+   "gridOver": 0,
+   "gridW": 328,
+   "distinctLefts": 2,
+   "valueBreaks": 0,
+   "tiles": [
+    {
+     "label": "درج الكاش",
+     "tileW": 158,
+     "valueW": 74.3
+    },
+    {
+     "label": "الحساب",
+     "tileW": 158,
+     "valueW": 74.3
+    },
+    {
+     "label": "المحفظة",
+     "tileW": 158,
+     "valueW": 31.2
+    },
+    {
+     "label": "تحويل",
+     "tileW": 158,
+     "valueW": 21.3
+    }
+   ],
+   "valueEscape": 0
+  },
+  {
+   "engine": "webkit",
+   "viewport": 360,
+   "font": 115,
+   "reached": true,
+   "rootFont": "18.4px",
+   "vw": 360,
+   "hscrollDoc": 0,
+   "gridOver": 0,
+   "gridW": 328,
+   "distinctLefts": 2,
+   "valueBreaks": 0,
+   "tiles": [
+    {
+     "label": "درج الكاش",
+     "tileW": 158,
+     "valueW": 84.9
+    },
+    {
+     "label": "الحساب",
+     "tileW": 158,
+     "valueW": 84.9
+    },
+    {
+     "label": "المحفظة",
+     "tileW": 158,
+     "valueW": 35.3
+    },
+    {
+     "label": "تحويل",
+     "tileW": 158,
+     "valueW": 24.5
+    }
+   ],
+   "valueEscape": 0
+  },
+  {
+   "engine": "webkit",
+   "viewport": 360,
+   "font": 130,
+   "reached": true,
+   "rootFont": "20.799999px",
+   "vw": 360,
+   "hscrollDoc": 0,
+   "gridOver": 0,
+   "gridW": 328,
+   "distinctLefts": 2,
+   "valueBreaks": 0,
+   "tiles": [
+    {
+     "label": "درج الكاش",
+     "tileW": 158,
+     "valueW": 95.4
+    },
+    {
+     "label": "الحساب",
+     "tileW": 158,
+     "valueW": 95.4
+    },
+    {
+     "label": "المحفظة",
+     "tileW": 158,
+     "valueW": 39.3
+    },
+    {
+     "label": "تحويل",
+     "tileW": 158,
+     "valueW": 27.7
+    }
+   ],
+   "valueEscape": 0
+  },
+  {
+   "engine": "webkit",
+   "viewport": 360,
+   "font": 200,
+   "reached": true,
+   "rootFont": "32px",
+   "vw": 360,
+   "hscrollDoc": 0,
+   "gridOver": 0,
+   "gridW": 328,
+   "distinctLefts": 1,
+   "valueBreaks": 0,
+   "tiles": [
+    {
+     "label": "درج الكاش",
+     "tileW": 328,
+     "valueW": 144.7
+    },
+    {
+     "label": "الحساب",
+     "tileW": 328,
+     "valueW": 144.7
+    },
+    {
+     "label": "المحفظة",
+     "tileW": 328,
+     "valueW": 58.3
+    },
+    {
+     "label": "تحويل",
+     "tileW": 328,
+     "valueW": 42.6
+    }
+   ],
+   "valueEscape": 0,
+   "oldTemplateOver": 41,
+   "oldTemplateHscroll": 25
+  }
+ ],
+ "bad": [],
+ "verdict": "PASS"
+}
