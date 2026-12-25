@@ -215,11 +215,58 @@ export function Sheet({
   /** Finishes the close: return focus to the opener (23.17), hand the
    *  removal to the app, then signal the motion's completion (onClosed —
    *  DIAGNOSIS #4: consumers key their follow-up on the gone-from-screen
-   *  moment instead of re-inventing transitionend listeners). */
+   *  moment instead of re-inventing transitionend listeners).
+   *
+   *  البند 213 (تجمد بيع ← إضافة منتج ← اختيار ← X على «تعديل البند»):
+   *  المضيف قد يبدّل ورقة بورقة في الموضع نفسه — onDismiss يضبط
+   *  الحالة فتُعاد أهداف الورقة لكن React يحافظ على عنصر Sheet نفسه
+   *  (لا إعادة تركيب)، فتبقى closing=true وtransform اللوحة
+   *  translateY(100%) من الورقة التي «أُغلقت»، ويبقى السكرّيم مطفأً:
+   *  الشاشة مجمدة وكل شيء تحت طبقة لا تلمس. الإصلاح في المكتبة:
+   *  بعد الانتهاء من onDismiss، إن ظل هذا المكوّن مركّبًا (لم يفككه
+   *  المضيف) فهو ورقة جديدة تُفتح الآن — تُصفّر حالة الإغلاق كليًا
+   *  في أثر ردّ فعل لاحق: closing=false، وتحويل اللوحة يُمحى،
+   *  وإزاحة السحب صفر، ووقت الفتح يُعاد ضبطه (نافذة الهدوء #16
+   *  للورقة الجديدة). الإغلاق العادي (فك التركيب) لا يلمس: الأثر
+   *  يعمل بعد onDismiss ومساره التالي هو تنظيف الفك. */
   const finishDismiss = useCallback(() => {
     openerRef.current?.focus?.();
     onDismissRef.current();
     onClosedRef.current?.();
+    if (sheetRef.current) {
+      // The host kept this Sheet mounted — a sheet swap, not a close.
+      // Reset the closed state completely in a later reaction so the
+      // panel never rests on the old exit transform.
+      scheduleReset();
+    }
+  }, []);
+
+  /** البند 213: تصفير حالة الإغلاق لورقة أعيد استخدامها. مبرمَج
+   *  بلا rAF: أثر رد الفعل يكفي (يجري بعد انتهاء onDismiss وتحديث
+   *  المضيف)، وبيئات بلا requestAnimationFrame (jsdom) تعمل أيضًا. */
+  const resetClosedState = useCallback(() => {
+    if (!sheetRef.current) return;
+    setClosing(false);
+    setDragY(0);
+    setDragging(false);
+    const panel = sheetRef.current.querySelector('.mds-sheet-panel') as HTMLElement | null;
+    if (panel) panel.style.transform = '';
+    // The swap is a NEW open: the newborn settle window (#16) restarts
+    // so a fast second tap cannot dismiss the just-swapped sheet.
+    openedAtRef.current = performance.now();
+  }, []);
+
+  // The reset runs AFTER the host's state update lands (a later
+  // reaction); scheduled here so finishDismiss stays sync.
+  const resetRef = useRef(resetClosedState);
+  useEffect(() => {
+    resetRef.current = resetClosedState;
+  }, [resetClosedState]);
+  const scheduleReset = useCallback(() => {
+    // A microtask after the close settles: enough for React to run
+    // the host's update (the swap) and re-render THIS still-mounted
+    // instance, then the state reset wins over the leftover closing.
+    Promise.resolve().then(() => resetRef.current());
   }, []);
 
   // The fullscreen form sheet owns the whole screen (§3.5): the opener is

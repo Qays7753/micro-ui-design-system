@@ -12,6 +12,26 @@ const TITLE = ar['sheet.sampleTitle'].text;
 
 afterEach(cleanup);
 
+/** البند 213 — مضيف المحاكاة الحقيقي: ورقة تُبدّل بورقة في الموضع
+ * نفسه (نفس عنصر Sheet يعاد استخدامه بلا إعادة تركيب). */
+function SwitchingHost() {
+  const [which, setWhich] = useState<'first' | 'second'>('first');
+  return (
+    <Sheet
+      label={which === 'first' ? 'اختيار منتج' : 'تعديل البند'}
+      onDismiss={() => setWhich('second')}
+    >
+      {which === 'first' ? (
+        <button type="button" onClick={() => setWhich('second')}>
+          بدّل
+        </button>
+      ) : (
+        <p>ورقة ثانية</p>
+      )}
+    </Sheet>
+  );
+}
+
 describe('Sheet (BRIEF 23.11, 23.15)', () => {
   it('renders mounted with handle, title and close button (mount to open)', () => {
     const { container } = render(
@@ -378,6 +398,43 @@ describe('Sheet (BRIEF 23.11, 23.15)', () => {
     panel.dispatchEvent(new TransitionEvent('transitionend', { propertyName: 'opacity' }));
     await waitFor(() => expect(onDismiss).toHaveBeenCalledTimes(1));
     vi.mocked(window.getComputedStyle).mockRestore();
+  });
+
+  it('البند 213: المضيف يبدّل الورقة بأخرى في الموضع نفسه — نفس مكوّن Sheet يبقى مركّباً بعد onDismiss فيعود مفتوحاً سليماً (لا closing ولا transform ولا scrim يعترض اللمس)', async () => {
+    // نمط المحاكاة: «اختيار منتج» ثم يضبط onDismiss الحالة إلى
+    // ورقة أخرى فيُعاد استخدام نفس عنصر Sheet بلا إعادة تركيب —
+    // React يحافظ على الحالة (closing=true) واللوحة تُركت
+    // translateY(100%) فيتجمد التطبيق. الإصلاح: حين يظل Sheet
+    // مركّباً بعد onDismiss تُصفّر حالة الإغلاق كليًا.
+    vi.useFakeTimers();
+    const { container } = render(<SwitchingHost />);
+    // الورقة الأولى (الاختيار) مفتوحة
+    let panel = container.querySelector('.mds-sheet-panel') as HTMLElement;
+    expect(panel.style.transform).toBe('');
+    // زر داخل الورقة الأولى يبدّل إلى الورقة الثانية عبر
+    // requestDismiss (المسار الحقيقي: onDismiss ثم إعادة استخدام)
+    const opener = [...container.querySelectorAll('button')].find((b) =>
+      (b.textContent || '').includes('بدّل'),
+    ) as HTMLButtonElement;
+    fireEvent.pointerDown(opener, { pointerId: 3 });
+    fireEvent.pointerUp(opener, { pointerId: 3 });
+    fireEvent.click(opener);
+    // onDismiss انتهى والمضيف أبقى الورقة مركّبة بمحتوى جديد —
+    // بعد مهلة الخروج يجب ألا يبقى أي أثر للإغلاق
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(500);
+    });
+    panel = container.querySelector('.mds-sheet-panel') as HTMLElement;
+    expect(container.querySelector('.mds-sheet--closing')).toBeNull();
+    expect(panel.style.transform).toBe('');
+    // السكرّيم لا يعترض اللمس (opacity عاد والطبقة لا تبتلع)
+    const scrim = container.querySelector('.mds-sheet-scrim') as HTMLElement;
+    const scrimCS = getComputedStyle(scrim);
+    expect(scrimCS.pointerEvents).not.toBe('none');
+    expect(scrimCS.opacity).not.toBe('0');
+    // المحتوى الجديد ظاهر وقابل للتفاعل
+    expect(panel.textContent).toContain('ورقة ثانية');
+    vi.useRealTimers();
   });
 
   it('DIAGNOSIS #21 fallback: even with the transitionend event swallowed, the parsed-duration timer settles the close', async () => {
