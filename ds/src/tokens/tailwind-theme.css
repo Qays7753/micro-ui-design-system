@@ -190,4 +190,7 @@
   --text-notification-time: var(--mds-type-notification-time-size);
   --text-notification-time--line-height: var(--mds-type-notification-time-line);
   --text-notification-time--font-weight: var(--mds-type-notification-time-weight);
+  --text-tool-row-month: var(--mds-type-tool-row-month-size);
+  --text-tool-row-month--line-height: var(--mds-type-tool-row-month-line);
+  --text-tool-row-month--font-weight: var(--mds-type-tool-row-month-weight);
 }
