@@ -44,7 +44,7 @@ export function AskAnswer({
       ref={ref}
       id={id}
       style={style}
-      className={['mds-ask-answer', `mds-ask-answer--${state}`, className]
+      className={['mds-ask-answer', className]
         .filter(Boolean)
         .join(' ')}
       data-ds-check="ask-answer"

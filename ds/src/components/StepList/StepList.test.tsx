@@ -28,9 +28,9 @@ describe('StepList (micro-final/2-start §11.1)', () => {
   it('carries every step state as its item class', () => {
     const { container } = render(<StepList label="خطوات" items={STEPS} />);
     const items = [...container.querySelectorAll('.mds-step-list-item')];
-    expect(items[0].className).toContain('--done');
-    expect(items[1].className).toContain('--now');
-    expect(items[2].className).toContain('--next');
+    expect(items[0].className).toContain('mds-step-list-item-done');
+    expect(items[1].className).toContain('mds-step-list-item-now');
+    expect(items[2].className).toContain('mds-step-list-item-next');
   });
 
   it('marks the now step as aria-current="step"', () => {
@@ -50,7 +50,7 @@ describe('StepList (micro-final/2-start §11.1)', () => {
 
   it('defaults a bare step to the next state', () => {
     const { container } = render(<StepList label="خطوات" items={[{ label: 'خطوة' }]} />);
-    expect(container.querySelector('.mds-step-list-item')?.className).toContain('--next');
+    expect(container.querySelector('.mds-step-list-item')?.className).toContain('mds-step-list-item-next');
   });
 
   it('announces the list name and count for screen readers', () => {

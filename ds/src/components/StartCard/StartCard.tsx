@@ -46,7 +46,7 @@ export function StartCard({
       {...pressProps}
       {...rest}
     >
-      <span className={`mds-start-card-art mds-start-card-art--${variant}${variant === 'tile' ? ' mds-art-fill' : ''}`} aria-hidden="true">
+      <span className={`mds-start-card-art mds-start-card-art-${variant}${variant === 'tile' ? ' mds-art-fill' : ''}`} aria-hidden="true">
         {art}
       </span>
       <span className="mds-start-card-text">
