@@ -3532,6 +3532,10 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "وضع القائمة";
     };
+    readonly 'toolRow.viewMode': {
+        readonly kind: "screen-reader";
+        readonly text: "طريقة عرض الطلبات";
+    };
     readonly 'toolRow.marketRow': {
         readonly kind: "badge";
         readonly text: "صف السوق";
@@ -10461,6 +10465,10 @@ export declare const ar: {
     'toolRow.listMode': {
         readonly kind: "badge";
         readonly text: "وضع القائمة";
+    };
+    'toolRow.viewMode': {
+        readonly kind: "screen-reader";
+        readonly text: "طريقة عرض الطلبات";
     };
     'toolRow.marketRow': {
         readonly kind: "badge";
