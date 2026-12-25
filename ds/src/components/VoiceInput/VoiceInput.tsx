@@ -263,6 +263,28 @@ export function VoiceInput({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [seconds, live, speech]);
 
+  /* VOICE §4 case 17 (and 16's spirit — the mic DIED): the host disabled
+   * the input mid-session — a live cluster with dead buttons can never
+   * finish, so the session ends as a scheduled stop with the `cancelled`
+   * report. INTERNAL sessions alone (the host's own request sessions end
+   * through their prop's fall — a double path would double-report);
+   * never a synchronous setState in the effect body. */
+  const wasDisabled = useRef(false);
+  useEffect(() => {
+    const rose = disabled && !wasDisabled.current;
+    wasDisabled.current = disabled;
+    if (!rose || !live || requestActive) return undefined;
+    const stop = window.setTimeout(() => {
+      setPressed('off');
+      setConsumed(true);
+      setSeconds(0);
+      endReported.current = true;
+      onRecordingChange?.(false, 'cancelled');
+    }, 0);
+    return () => window.clearTimeout(stop);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [disabled, live]);
+
   /** «ألغِ» — the recording dies alone: nothing is composed, the field's
    *  text is untouched, the report says `cancelled`. */
   const cancel = (): void => {

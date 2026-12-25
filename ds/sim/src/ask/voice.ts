@@ -198,19 +198,18 @@ export function useAskVoiceSession(opts: AskVoiceSessionOpts) {
   }, [clearTimers]);
 
   /** الكلمات تصل كلمة كلمة بعد الالتقاط — «الصمت» لا يسمع شيئاً أبداً
-   *  (حارس العشر ثوانٍ في المكتبة يوقف وحده، حالة 14). */
+   *  (حارس العشر ثوانٍ في المكتبة يوقف وحده، حالة 14). كل المؤقتات
+   *  تُجدول من لحظة الالتقاط نفسها (لا من داخل ندوب بعضها) فلا تتراكم
+   *  المدد ولا تتزحزح الكلمة الأخيرة. */
   const startWords = useCallback(() => {
     if (wordsStartedRef.current) return;
     wordsStartedRef.current = true;
     const o = optsRef.current;
     if (o.scenario === 'silence') return;
     const words = VOICE_SCRIPTS[o.script].split(' ');
-    after(VOICE_FIRST_WORD_MS, () => {
-      setTranscript((prev) => (prev === '' ? words[0]! : `${prev} ${words[0]!}`));
-      words.slice(1).forEach((word, i) => {
-        after(VOICE_FIRST_WORD_MS + (i + 1) * VOICE_WORD_GAP_MS, () => {
-          setTranscript((prev) => `${prev} ${word}`);
-        });
+    words.forEach((word, i) => {
+      after(VOICE_FIRST_WORD_MS + i * VOICE_WORD_GAP_MS, () => {
+        setTranscript((prev) => (prev === '' ? word : `${prev} ${word}`));
       });
     });
   }, [after]);
