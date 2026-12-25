@@ -35,7 +35,7 @@ import {
   ContextBarShell,
   QuoteExpiry,
   QuickActionsDrawer,
-  moneyText,
+  moneyText, dinarText,
   todayNeedsAfterManag,
   projectView,
 } from '../parts';
@@ -348,7 +348,7 @@ export function TodayScreen() {
                       status={{ label: 'عرض سعر ساري', tone: 'info' }}
                       label="الخطوة التالية"
                       sentence={`${quoteDelivery?.driver ?? 'سائق'} ${item.ref}`}
-                      explanation={validQuote ? `عرضه ${moneyText(validQuote.amount)} د` : 'بلا عرض ساري بعد'}
+                      explanation={validQuote ? `عرضه ${dinarText(moneyText(validQuote.amount))}` : 'بلا عرض ساري بعد'}
                       primary={{ label: 'افتح التوصيلة', variant: 'primary', onPress: open }}
                     />
                   );

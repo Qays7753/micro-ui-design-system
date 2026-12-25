@@ -13,7 +13,7 @@ import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ADMIN_SIGNALS } from '../../data/admin';
 import { driverPhoto } from '../../delivery/parts';
-import { ContextBarShell, moneyText } from '../parts';
+import { ContextBarShell, moneyText, dinarText } from '../parts';
 import { driverDirectorySearchText, reportsItems, reviewQueueItems } from '../barSearch';
 
 /** A queue item's line (§6.1: the title + the type · sender + the age). */
@@ -44,8 +44,8 @@ export function ReviewScreen() {
     const priceText = listing?.tiers
       ? `${listing.tiers.length} شرائح`
       : listing?.editedPrice
-        ? `المعدّل ${moneyText(listing.editedPrice)} د`
-        : `${moneyText(listing?.price ?? 0)} د`;
+        ? `المعدّل ${dinarText(moneyText(listing.editedPrice))}`
+        : `${dinarText(moneyText(listing?.price ?? 0))}`;
     const price = hidden ? '••••' : priceText;
     return {
       ref: r.ref,

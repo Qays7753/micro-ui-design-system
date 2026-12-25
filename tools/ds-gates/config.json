@@ -153,6 +153,7 @@
     "countTone",
     "counted",
     "counter",
+    "danger",
     "date",
     "day",
     "deadline",
@@ -713,6 +714,7 @@
     "ask-panel-options": "AskPanel"
   },
   "_unified_props_notes": {
+    "danger": "ObjectRow's destructive-row tone switch (COMPONENTS-AUDIT ع5: the title paints in the problem color — the sign-out/delete-your-account rows; a library-prop style flag like muted/hidden, 23.18's unified shape).",
     "align": "Tile's money-tile variant switch (القرار 88 — MICRO-MONEY-TILES-1.0 §6: 'center' is the tiles' own anatomy — name row on top, centered amount, the reserved word line)",
     "amountBand": "Tile's amount size band (القرار 88 §2: ONE size for the whole row by its longest amount — a ≤9,999, b ≤99,999, c more; the ≤310px container swaps the compact sizes)",
     "fils": "Money's small-fils option (القرار 88 §6: 68% of the amount's size, weight 500, opacity 0.9, one color with the amount — the money tiles and «هذا الأسبوع»'s card alone)",

@@ -54,6 +54,7 @@ import {
   TextArea,
   Well,
 } from '@micro/ds';
+import { dinarText } from '../parts';
 import type { SegmentOption } from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
@@ -822,7 +823,7 @@ export function AdminSuspendScreen() {
                 label="مبالغ لم يسلّمها"
                 caption={
                   codPending.length
-                    ? codPending.map((b) => `الحجز ${bookingNumber(b.id)}: ${moneyD(b.cod?.amount ?? 0)} د`).join(' ')
+                    ? codPending.map((b) => `الحجز ${bookingNumber(b.id)}: ${dinarText(moneyD(b.cod?.amount ?? 0))}`).join(' ')
                     : 'لا مبالغ معلّقة.'
                 }
                 value={String(codPending.length)}

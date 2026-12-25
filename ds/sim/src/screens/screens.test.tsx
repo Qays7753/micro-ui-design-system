@@ -57,7 +57,7 @@ async function enterOwner() {
   await press(screen.getByText('ورشة الياسمين للخياطة'));
 }
 
-/** زرع تحويل اختباري كبير (300 د) من درج الكاش إلى الحساب يجعل رصيد
+/** زرع تحويل اختباري كبير (300 د) من درج الكاش إلى الحساب يجعل رصيد
  *  الكاش −28.750 د (تحت الصفر) دون مسّ الإجمالي 595.500 د — قرار المالك
  *  24/12/2026: حُذفت المحفظة (كانت الصندوق السالب في البذرة) واختبارات
  *  «تحت الصفر» لا تُضعف فتُعطى بيانات اختبار بصندوق سالب. النمط القائم:
@@ -291,7 +291,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(againstRows.length).toBe(4); // د3 الخطيب، د6 أم جهاد، د7 سامر، د8 أبو محمد
     // أ.3: الدفع الجزئي وحده يحمل نصه — د1 «دُفع 35.000 من 80.000 د»
     //  (79ز: الشكل الواحد بثلاث خانات دائماً)، والصفر (د2) بلا سطر دفع.
-    expect(forYouRows[0]!.textContent).toContain('دُفع 35.000 من 80.000 د');
+    expect(forYouRows[0]!.textContent).toContain('دُفع 35.000 من 80.000 د');
     expect(forYouRows[1]!.textContent).not.toContain('دُفع');
     expect(forYouRows[1]!.textContent).toContain('متأخر');
     // 75أ: الفاصل الرفيع بين صفوف القائمة من المكتبة (density=list).
@@ -344,7 +344,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     const tiles = [...document.querySelectorAll('.mds-tile-grid .mds-tile')];
     const forYouTile = tiles.find((el) => el.textContent?.startsWith('لك'))!;
     const againstTile = tiles.find((el) => el.textContent?.startsWith('عليك'))!;
-    // القيم الحقيقية من البيانات: لك 82,500 فلساً (82.500 د) وعليك
+    // القيم الحقيقية من البيانات: لك 82,500 فلساً (82.500 د) وعليك
     // 1,472,000 فلساً = 1,472.000 د لا 1.472 — والشكل الواحد (79ز/ف2):
     // كل مبلغ بثلاث خانات عشرية وفاصل آلاف دائماً عبر منسّق المكتبة
     // formatMoney وحده («1,472.000» لا «1,472» التي رآها المالك).
@@ -491,7 +491,11 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByRole('button', { name: 'احجز توصيلاً' }).className).not.toContain('--featured');
     expect(screen.getByRole('button', { name: 'دليل السائقين' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'مبالغ لدى السائقين' })).toBeTruthy();
-    expect(screen.getByText('يطلب عمر الزعبي 3.500 د')).toBeTruthy();
+    expect(
+      [...document.querySelectorAll('.mds-object-row')]
+        .map((r) => (r.textContent || '').replace(/\u00A0/g, ' '))
+        .find((r) => r.includes('يطلب عمر الزعبي 3.500 د')),
+    ).toBeTruthy();
     expect(screen.getAllByText('وافق').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('سلّم عمر الزعبي الغرض إلى سلمى الحوراني')).toBeTruthy();
     expect(screen.getByText('القادمة')).toBeTruthy();

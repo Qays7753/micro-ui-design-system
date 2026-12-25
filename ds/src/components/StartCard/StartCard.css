@@ -94,6 +94,11 @@
    مهما كان حجم ملفه الخام. */
 .mds-start-card-art--tile {
   inline-size: var(--mds-size-start-card-art);
+  /* بند 212(أ): محدد مكرر دُمج هنا (كان في الأسفل: block-size
+     وdisplay وalign-items) — القيم نفسها بلا تغيير في الشكل. */
+  block-size: var(--mds-size-start-card-art);
+  display: flex;
+  align-items: center;
 }
 
 .mds-start-card-art--tile svg,
@@ -168,13 +173,6 @@
   padding: var(--mds-space-16);
 }
 
-/* ع7: رسم البلاطة كالنموذج — صندوق ارتفاعه 60 والرسم داخله
-   بحجمه الطبيعي (48×52 في نموذج J07)، لا تمديد 16:9. */
-.mds-start-card-art--tile {
-  block-size: var(--mds-size-start-card-art);
-  display: flex;
-  align-items: center;
-}
 
 /* رسم البلاطة يركب التشريك mds-art-fill (base.css — البند 205). */
 
