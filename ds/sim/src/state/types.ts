@@ -18,6 +18,9 @@ import type {
   SimNotification,
   SimRole,
 } from '../data/types';
+/* البند 212ج: استيراد الأنواع بimport type بدل شروح import() داخلية
+   (consistent-type-imports) — الأنواع وحدها فلا دورة تشغيل. */
+import type { PaymentOccurrence, PaymentSchedule } from './paymentSchedule';
 import type { AskResult } from '../ask/types';
 import type { Booking, BookingDriver } from '../data/bookings';
 import type { Product } from '../data/products';
@@ -25,7 +28,6 @@ import type { DeliveryAction, DeliveryUiState, DriverApplyState, DriverProfileEd
 import type { MarketAvailability, MarketCondition, MarketListing, MarketOption, MarketPayment, MarketPricing, MarketTier } from '../data/marketTypes';
 import type { PricingInput } from '../tools/pricing';
 import type { CollectPayInput, ExpenseInput, OwnerMoneyInput, TransferInput } from './ownerForms';
-import type { PaymentOccurrence } from './paymentSchedule';
 
 /** أدواتي-1 «التكلفة والسعر» (5.7): حساب محفوظ على الجهاز. */
 export interface PricingSavedAccount {
@@ -417,8 +419,8 @@ export interface SimState {
 
   /** «مواعيد الدفع» (0.20.0 — القرار 81ج): جدولا payment_schedule
    *  وpayment_occurrence (بيانات عادية R-17، تذكير لا قيد — PS-2). */
-  paymentSchedules: import('./paymentSchedule').PaymentSchedule[];
-  paymentOccurrences: import('./paymentSchedule').PaymentOccurrence[];
+  paymentSchedules: PaymentSchedule[];
+  paymentOccurrences: PaymentOccurrence[];
   /** «راجع فلوسك» (الجزء 3 — القرار 81ج): أجوبة الخطوات تُحفظ فوراً
    *  بعمليتها (L15)، و«آخر مراجعة» عند «إنهاء» وحده (§3.4). */
   reviews: {
@@ -681,9 +683,9 @@ export type SimAction =
   | { type: 'invite/arm' } // ح41: InviteGate يسلّح الدعوة عند دخول «مشروعي الآن»
   | { type: 'invite/end'; day: string } // ح41: onInviteEnd — آخر يوم للدعوة (مرة في اليوم)
   | { type: 'order/track'; id: string } // P-21: OP-TRACKER-ADD
-  | { type: 'paymentSchedule/add'; input: import('./paymentSchedule').PaymentSchedule }
+  | { type: 'paymentSchedule/add'; input: PaymentSchedule }
   | { type: 'paymentSchedule/stop'; id: string; stoppedOn: string }
-  | { type: 'paymentSchedule/edit'; id: string; patch: Partial<import('./paymentSchedule').PaymentSchedule> }
+  | { type: 'paymentSchedule/edit'; id: string; patch: Partial<PaymentSchedule> }
   | { type: 'paymentOccurrence/skip'; scheduleId: string; dueOn: string }
   | { type: 'paymentOccurrence/reopen'; scheduleId: string; dueOn: string }
   /* ── conf91 ج3: الحساب الذري والفائتات (PS-4/PS-7) ── */
