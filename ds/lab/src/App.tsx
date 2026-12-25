@@ -6554,7 +6554,10 @@ function LabTileFoldGarden() {
           داخل عزل LTR كما في كل تاريخ مرئي (13.21)، وكلمة «اليوم»
           خارج العزل كما هي. */}
       <div className="lab-tile-fold__title" role="heading" aria-level={3}>
-        {selected === '22/12/2026' ? 'اليوم' : IsolatedText({ text: selected })}
+        {/* جولة 0.20.0 (الفراغ الضائع): العنوان flex — النص في عنصر واحد
+            داخله حتى لا يُقصّ فراغ ما بعد bdi لو اجتمع تاريخ وكلمة
+            (نفس علة «9:00ص» في SlotPicker). */}
+        <span>{selected === '22/12/2026' ? 'اليوم' : IsolatedText({ text: selected })}</span>
       </div>
       <div className="lab-tile-fold__list">
         <Surface>

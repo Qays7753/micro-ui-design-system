@@ -3532,6 +3532,10 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "وضع القائمة";
     };
+    readonly 'toolRow.viewMode': {
+        readonly kind: "screen-reader";
+        readonly text: "طريقة عرض الطلبات";
+    };
     readonly 'toolRow.marketRow': {
         readonly kind: "badge";
         readonly text: "صف السوق";
@@ -6629,6 +6633,10 @@ export declare const ar: {
     'lab.h.chartCompare': {
         readonly kind: "title";
         readonly text: "مقارنة أسبوعين";
+    };
+    'lab.h.chartBalance': {
+        readonly kind: "title";
+        readonly text: "ميزان الدخل والخرج";
     };
     'lab.h.chartsCompose': {
         readonly kind: "title";
@@ -10461,6 +10469,10 @@ export declare const ar: {
     'toolRow.listMode': {
         readonly kind: "badge";
         readonly text: "وضع القائمة";
+    };
+    'toolRow.viewMode': {
+        readonly kind: "screen-reader";
+        readonly text: "طريقة عرض الطلبات";
     };
     'toolRow.marketRow': {
         readonly kind: "badge";

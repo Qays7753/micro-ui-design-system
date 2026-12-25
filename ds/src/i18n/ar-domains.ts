@@ -583,6 +583,7 @@ export const arDomains = {
   'lab.h.chartLine': { kind: 'title', text: 'خط تغير سنة' },
   'lab.h.chartStacked': { kind: 'title', text: 'توزيع الخارج بالنسب' },
   'lab.h.chartCompare': { kind: 'title', text: 'مقارنة أسبوعين' },
+  'lab.h.chartBalance': { kind: 'title', text: 'ميزان الدخل والخرج' },
   'lab.h.chartsCompose': { kind: 'title', text: 'تركيب الرسوم' },
   // ---- MANAGE (plan-B section ب): the §5 catalog literals + MB1's reads ----
   'manage.unknownBalance': { kind: 'badge', text: 'غير معروف' },

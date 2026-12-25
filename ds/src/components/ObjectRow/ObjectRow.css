@@ -373,6 +373,15 @@
   );
 }
 
+/* ب1-5 (فحص المنسق): صف صورته EntityMark (44) رغم صنفه --icon —
+   خطه الفاصل يبدأ من بداية النص كصفوف الأيقونة والصورة الأخرى،
+   لا من تحت الصورة. نفس lead صنف mark. */
+.mds-object-row:has(> .mds-object-row-icon > .mds-entity-mark) {
+  --mds-row-divider-lead: calc(
+    var(--mds-layout-row-divider-inset-44) + var(--mds-layout-row-gap)
+  );
+}
+
 .mds-object-row-icon {
   flex: none;
   display: inline-flex;
