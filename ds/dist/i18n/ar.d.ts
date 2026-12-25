@@ -1294,7 +1294,7 @@ export declare const arBase: {
     };
     readonly 'microLogo.restUnread': {
         readonly kind: "caption";
-        readonly text: "ساكن: مع نقطة غير مقروء";
+        readonly text: "ساكن: مع غير مقروء";
     };
     readonly 'microLogo.pressHint': {
         readonly kind: "sentence";
@@ -1302,7 +1302,7 @@ export declare const arBase: {
     };
     readonly 'microLogo.pressAndHold': {
         readonly kind: "button";
-        readonly text: "اضغط على زر الشريط";
+        readonly text: "اضغط زر الشريط";
     };
     readonly 'lab.h.voiceInput': {
         readonly kind: "title";
@@ -8396,7 +8396,7 @@ export declare const ar: {
     };
     'microLogo.restUnread': {
         readonly kind: "caption";
-        readonly text: "ساكن: مع نقطة غير مقروء";
+        readonly text: "ساكن: مع غير مقروء";
     };
     'microLogo.pressHint': {
         readonly kind: "sentence";
@@ -8404,7 +8404,7 @@ export declare const ar: {
     };
     'microLogo.pressAndHold': {
         readonly kind: "button";
-        readonly text: "اضغط على زر الشريط";
+        readonly text: "اضغط زر الشريط";
     };
     'lab.h.voiceInput': {
         readonly kind: "title";

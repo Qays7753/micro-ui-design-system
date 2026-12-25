@@ -448,9 +448,9 @@ export const arBase = {
   'microLogo.replay': { kind: 'button', text: 'أعد الحركة' },
   'microLogo.restLockup': { kind: 'caption', text: 'ساكن: الرمز والاسم' },
   'microLogo.restSymbol': { kind: 'caption', text: 'ساكن: الرمز وحده' },
-  'microLogo.restUnread': { kind: 'caption', text: 'ساكن: مع نقطة غير مقروء' },
+  'microLogo.restUnread': { kind: 'caption', text: 'ساكن: مع غير مقروء' },
   'microLogo.pressHint': { kind: 'sentence', text: 'زر الشريط في المسرح يُضغط فعلاً: اضغطه واستمر لترى press.' },
-  'microLogo.pressAndHold': { kind: 'button', text: 'اضغط على زر الشريط' },
+  'microLogo.pressAndHold': { kind: 'button', text: 'اضغط زر الشريط' },
   'lab.h.voiceInput': { kind: 'title', text: 'تسجيل صوتي' },
   'lab.voiceInputHint': { kind: 'help', text: 'اضغط الميكروفون للتسجيل، ثم راجع النص.' },
   // SlideToConfirm (§1.13).
