@@ -7798,7 +7798,6 @@ function uh({
   const g = [
     "mds-radio",
     i ? "mds-radio--disabled" : "",
-    s === "error" ? "mds-radio--error" : "",
     o
   ].filter(Boolean).join(" ");
   return /* @__PURE__ */ c("div", { ref: p, id: d, style: m, className: g, "data-ds-check": "radio", ...u, children: [
@@ -8197,7 +8196,6 @@ function xh({
 }) {
   const p = [
     "mds-movement-type",
-    r === "error" ? "mds-movement-type--error" : "",
     i
   ].filter(Boolean).join(" "), u = (h, f) => {
     const g = h === void 0 ? -1 : pt.findIndex((v) => v.value === h);
@@ -10037,7 +10035,6 @@ function Th({
 }) {
   const [g, v] = Z(!1), k = [
     "mds-date-field",
-    d === "error" ? "mds-date-field--error" : "",
     o ? "mds-date-field--disabled" : "",
     m
   ].filter(Boolean).join(" "), N = n !== void 0 ? Hr({ size: "day", start: n }, 0).spoken : void 0, w = N !== void 0 ? l("datePicker.srName", { label: e, date: N }) : e;
@@ -10147,7 +10144,6 @@ function jh({
     return !!(Number.isFinite(P) && Number.isFinite(A) && P < A || Number.isFinite(P) && Number.isFinite(M) && P > M);
   }, b = [
     "mds-date-quick",
-    d === "error" ? "mds-date-quick--error" : "",
     m
   ].filter(Boolean).join(" ");
   return /* @__PURE__ */ c(
@@ -10968,7 +10964,6 @@ function Oh({
 }) {
   const [g, v] = Z(!1), k = [
     "mds-party-field",
-    d === "error" ? "mds-party-field--error" : "",
     o ? "mds-party-field--disabled" : "",
     m
   ].filter(Boolean).join(" "), N = n !== void 0 ? l("party.srName", { label: e, name: n.label }) : l("party.srNone", { label: e });
@@ -12342,10 +12337,9 @@ function np({
       return l("tier.errorAbovePrev", { n: E.from });
   }, se = !w && b.length > 0 && b[b.length - 1]?.to === void 0, le = [
     "mds-price-tier",
-    /* The state modifier rides the non-idle states only (its CSS rules
-     * are real; idle is the unmodified base — the registry's rule). */
-    s !== "idle" ? `mds-price-tier--${s}` : "",
-    i ? "mds-price-tier--disabled" : "",
+    /* الحارس (فحص المكوّنات 25/12/2026): صنفا الحالة والتعطيل على الجذر
+     * كانا ميتين — لا قاعدة لهما في CSS قط (الأشكال الحية على الأبناء:
+     * price-tier-loading/-skeleton عند التحميل) — فحُذفا. */
     f
   ].filter(Boolean).join(" ");
   return /* @__PURE__ */ c(
@@ -14087,7 +14081,7 @@ function Mp({ items: e, label: n, ref: a, ...r }) {
         return /* @__PURE__ */ c(
           "li",
           {
-            className: `mds-step-list-item mds-step-list-item--${o}`,
+            className: `mds-step-list-item mds-step-list-item-${o}`,
             "aria-current": o === "now" ? "step" : void 0,
             children: [
               /* @__PURE__ */ t("span", { className: "mds-step-list-circle", "aria-hidden": "true", children: s + 1 }),
@@ -14141,7 +14135,7 @@ function Bp({
       ...u,
       ...m,
       children: [
-        /* @__PURE__ */ t("span", { className: `mds-start-card-art mds-start-card-art--${e}${e === "tile" ? " mds-art-fill" : ""}`, "aria-hidden": "true", children: r }),
+        /* @__PURE__ */ t("span", { className: `mds-start-card-art mds-start-card-art-${e}${e === "tile" ? " mds-art-fill" : ""}`, "aria-hidden": "true", children: r }),
         /* @__PURE__ */ c("span", { className: "mds-start-card-text", children: [
           /* @__PURE__ */ t("span", { className: "mds-start-card-label mds-type-title-card", children: n }),
           /* @__PURE__ */ t("span", { className: "mds-start-card-line", children: a })
@@ -17287,7 +17281,7 @@ function q0({
       "aria-valuemax": u || h ? void 0 : 100,
       "aria-busy": h || void 0,
       ...m,
-      children: u ? /* @__PURE__ */ t("span", { className: "mds-payment-progress-hidden mds-type-caption", children: xe().hidden }) : /* @__PURE__ */ c(ee, { children: [
+      children: u ? /* @__PURE__ */ t("span", { className: "mds-type-caption", children: xe().hidden }) : /* @__PURE__ */ c(ee, { children: [
         /* @__PURE__ */ t("span", { className: "mds-payment-progress-track", children: /* @__PURE__ */ t(
           "span",
           {
@@ -20085,7 +20079,7 @@ function d8({
       ref: p,
       id: d,
       style: m,
-      className: ["mds-ask-answer", `mds-ask-answer--${n}`, o].filter(Boolean).join(" "),
+      className: ["mds-ask-answer", o].filter(Boolean).join(" "),
       "data-ds-check": "ask-answer",
       "aria-live": n === "idle" ? "polite" : void 0,
       "aria-atomic": n === "idle" ? "true" : void 0,
@@ -20247,7 +20241,7 @@ function f8({
       ref: s,
       id: r,
       style: i,
-      className: ["mds-ask-limit", `mds-ask-limit--${e}`, a].filter(Boolean).join(" "),
+      className: ["mds-ask-limit", a].filter(Boolean).join(" "),
       role: "status",
       "aria-label": `${l("ask.microPrefix")} ${n}`,
       "data-ds-check": "ask-limit",
@@ -20637,7 +20631,7 @@ function w8({
       ref: m,
       id: o,
       style: d,
-      className: ["mds-chart-card", `mds-chart-card--${a}`, s].filter(Boolean).join(" "),
+      className: ["mds-chart-card", s].filter(Boolean).join(" "),
       "data-ds-check": "chart-card",
       ...p,
       children: [
@@ -21094,7 +21088,7 @@ function H1({
         ref: u,
         id: m,
         style: p,
-        className: ["mds-route-line", "mds-route-line--provinces", d].filter(Boolean).join(" "),
+        className: ["mds-route-line", d].filter(Boolean).join(" "),
         "data-ds-check": "route-line",
         ...h,
         children: /* @__PURE__ */ c("span", { className: "mds-route-line-provinces mds-type-body", children: [
@@ -21111,7 +21105,7 @@ function H1({
         ref: u,
         id: m,
         style: p,
-        className: ["mds-route-line", "mds-route-line--compact", d].filter(Boolean).join(" "),
+        className: ["mds-route-line", d].filter(Boolean).join(" "),
         "data-ds-check": "route-line",
         ...h,
         children: [
@@ -22003,7 +21997,7 @@ function W8({
       ref: s,
       id: r,
       style: i,
-      className: ["mds-statement", "mds-statement--empty", a].filter(Boolean).join(" "),
+      className: ["mds-statement", a].filter(Boolean).join(" "),
       "data-ds-check": "statement",
       ...o,
       children: /* @__PURE__ */ t("span", { className: "mds-statement-empty mds-type-body", children: l("manage.emptyPeriod") })
@@ -22572,7 +22566,7 @@ function G8({
             onKeyDown: y
           }
         ),
-        i ? /* @__PURE__ */ c("div", { className: "mds-name-field-error mds-field-error-row", role: "alert", children: [
+        i ? /* @__PURE__ */ c("div", { className: "mds-field-error-row", role: "alert", children: [
           /* @__PURE__ */ t(ct, { size: 16, weight: "bold" }),
           /* @__PURE__ */ t("span", { className: "mds-type-caption-strong", children: i })
         ] }) : null,
