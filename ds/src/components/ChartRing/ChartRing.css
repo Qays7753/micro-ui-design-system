@@ -103,6 +103,13 @@
   background-color: var(--mds-color-status-neutral-bg);
 }
 
+/* 23.2 — النموذج أغفل ردّ اللحظة فأكملناه بعين ما اعتمده الميزان (§2.7
+   نفسها): surface-pressed عند :active وحده — لا تغيير في السكون ولا في
+   المقاس، والمختار (aria-pressed) بلونه الحيادي كما هو. */
+.mds-chart-kit-card .mds-chart-ring-row:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
 .mds-chart-ring-swatch {
   flex: none;
   inline-size: var(--mds-size-swatch);
