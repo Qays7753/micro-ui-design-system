@@ -11,13 +11,13 @@
  */
 import { useState } from 'react';
 import {
-  AmountVisibilityProvider, AskAnswer, ChartBalance, ChartBars, ChartCard, ChartCompare, ChartLine, ChartQuad, ChartRing, ChartRanked, ChartStacked,
+  AmountVisibilityProvider, AskAnswer, ChartBalance, ChartBars, ChartCard, ChartCompare, ChartLine, ChartQuad, ChartRing, ChartRanked, ChartStacked, ChartTanks,
   ContextBar, HeroSurface, Metric, MetricSmall, Money, NotificationsButton, ProjectSwitcher,
   Surface, Tile,
   ar, t,
 } from '@micro/ds';
 import type { DomainSection } from './index';
-import type { ChartQuadCenter, ChartQuadItem, ChartRingCenter, ChartRingItem } from '@micro/ds';
+import type { ChartQuadCenter, ChartQuadItem, ChartRingCenter, ChartRingItem, ChartTanksItem } from '@micro/ds';
 
 const DAYS = [
   { label: '23/11', value: 120 },
@@ -349,6 +349,53 @@ function ChartRingGarden() {
   );
 }
 
+/* ── ChartTanks (micro-r5/1-components §2.6 — القرار 91) ── حالات العرض
+   التجريبي نفسها بالبيانات نفسها حرفياً: بطاقة حية مكعباتها تُضغط (شارة
+   التفصيل تظهر فوق المكعب وضغطة ثانية تخفيها)، وأربع بطاقات حالة من
+   عينات MICRO-R5-demo.html نفسها. التنسيق كما في النموذج: en-US والسالب
+   بإشارة −، والنص الجاهز يحمل النسبة الحقيقية ولو فوق المئة. */
+const TANK_NAMES = ['سلّمت', 'بالموعد', 'سدّدت', 'حصّلت'];
+const TANK_DETAILS = ['20 من 25 طلباً', '15 من 20 طلباً', '345 من 505 د', '390 من 600 د'];
+
+function tankItems(values: Array<number | null>, hiddenFrom?: number): ChartTanksItem[] {
+  return values.map((v, i) => {
+    const item: ChartTanksItem = {
+      id: RING_IDS[i],
+      name: TANK_NAMES[i],
+      value: v,
+      text: v === null ? '' : `${quadText(v)}%`,
+      detail: TANK_DETAILS[i],
+    };
+    if (i === 3) {
+      item.color = 'var(--mds-color-brand-signal)';
+      item.edgeColor = 'var(--mds-color-brand-signal-text)';
+    }
+    if (hiddenFrom !== undefined && i >= hiddenFrom) item.hidden = true;
+    return item;
+  });
+}
+
+function ChartTanksGarden() {
+  const STATES: Array<[string, React.ReactNode]> = [
+    ['مخفية: مكعبات فارغة وبلا أرقام', <ChartTanks title="إنجازك هذا الشهر" items={tankItems([80, 75, 68, 65])} hidden />],
+    ['إخفاء البند وحده: سدّدت وحصّلت', <ChartTanks title="إنجازك هذا الشهر" items={tankItems([80, 75, 68, 65], 2)} />],
+    ['الصفر والناقص وفوق المئة', <ChartTanks title="إنجازك هذا الشهر" items={tankItems([0, null, 4, 135])} />],
+    ['سالب وضخم ومئة', <ChartTanks title="إنجازك هذا الشهر" items={tankItems([-20, 12500, 100, 1])} />],
+  ];
+  return (
+    <div>
+      <div className="lab-row lab-row--full" data-ds-check="chart-tanks-live"><span className="lab-label">اضغط مكعباً: شارة تفصيله فوقه وضغطة ثانية تخفيها</span>
+        <ChartTanks title="إنجازك هذا الشهر" items={tankItems([80, 75, 68, 65])} />
+      </div>
+      {STATES.map(([label, node]) => (
+        <div key={label} className="lab-row lab-row--full"><span className="lab-label">{label}</span>
+          {node}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /* ── ChartBalance (micro-r5/1-components §2.7 — القرار 91: النسخ أولاً) ──
    عينة المختبر تعكس حالات MICRO-R5-demo.html نفسها بالبيانات نفسها
    حرفياً: بطاقة حيّة تتنقل بين أسابيع b1، وثماني بطاقات حالة من nv.
@@ -493,5 +540,6 @@ export const chartSections: DomainSection[] = [
   { id: 'chart-balance', name: t('lab.h.chartBalance'), content: <ChartBalanceGarden /> },
   { id: 'chart-quad', name: t('lab.h.chartQuad'), content: <ChartQuadGarden /> },
   { id: 'chart-ring', name: t('lab.h.chartRing'), content: <ChartRingGarden /> },
+  { id: 'chart-tanks', name: t('lab.h.chartTanks'), content: <ChartTanksGarden /> },
   { id: 'charts-compose', name: t('lab.h.chartsCompose'), content: <ChartsCompose /> },
 ];
