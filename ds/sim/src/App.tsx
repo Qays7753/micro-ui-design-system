@@ -15,6 +15,8 @@ import { SimBar } from './shell/SimBar';
 import { SimPanel } from './shell/SimPanel';
 import { SimTabBar } from './shell/SimTabBar';
 import { RoleScreen } from './shell/RoleScreen';
+import { StartFlow } from './screens/start/StartFlow';
+import { START_FLOW_READY } from './state/featureFlags';
 import { TasksSheet } from './shell/TasksSheet';
 import { applyRootFontScale, identityStyle } from './shell/identityStyle';
 import { SimProvider, useSim, useSimDispatch } from './state/store';
@@ -106,6 +108,13 @@ function Shell() {
   }, []);
   const closeTasks = useCallback(() => setTasksOpen(false), []);
   const closePanel = useCallback(() => setPanelOpen(false), []);
+
+  /* conf98 الجزء 2 — رحلة الدخول الجديدة خلف المفتاح وحده:
+     START_FLOW_READY = false على main فلا مدخل يصل إليها
+     ولا يتغير شيء يراه المستخدم؛ تُشغَّل للأمر «شاشات 0.21.0». */
+  if (START_FLOW_READY && state.role === null) {
+    return <StartFlow />;
+  }
 
   if (state.role === null) {
     // م4 — اللوحة تُفتح من شارة النسخة أسفل شاشة الأدوار (ضغطة مطوّلة):

@@ -97,8 +97,21 @@ export function AskPanel({
    * and the display is the one money shape (formatMoney: three decimals
    * and grouping ALWAYS — 79ز). Zero is never sent. */
   const [amount, setAmount] = useState('');
-  const [keypadOpen, setKeypadOpen] = useState(false);
+  /* Pre-0.20.0 item 2 (the owner's order): the pad is OURS, not the
+   * phone's — it opens BY ITSELF the moment the amount question puts the
+   * composer in the amount mode, in the SAME render (no closed frame),
+   * and leaving the mode resets it. The field's touch still re-opens it
+   * when closed (the toggle below) and the keyboard's focus opens it too
+   * (the pointer flag tells the two apart so a tap never re-opens what
+   * its own toggle just closed). */
   const amountMode = inputMode === 'amount';
+  const [keypadOpen, setKeypadOpen] = useState(amountMode);
+  const [wasAmountMode, setWasAmountMode] = useState(amountMode);
+  if (amountMode !== wasAmountMode) {
+    setWasAmountMode(amountMode);
+    setKeypadOpen(amountMode);
+  }
+  const keypadPointer = useRef(false);
   /* 162 (ف38 — الحافة الظاهرة): الإطلالة مضمونة بالقياس لا بالاسم
    * — نفس آلة FilterChips (79/القسم 3): لو الرقاقة العابرة عند حافة
    * الفيض تُظهر أقل من scroll-peek-min تُزحزح scrollLeft بقدرها
@@ -533,10 +546,13 @@ export function AskPanel({
                 aria-hidden="true"
                 style={
                   {
-                    '--mds-ask-landing-unit': String(
+                    /* البند 198: الوحدة داخل الرمز نفسه — القيمة «Npx» لا
+                     * عددًا مجردًا، فيسقط حامل ‏1px من ملف CSS (قيمة الرمز
+                     * نفسها لم تتغير قيد أنملة). */
+                    '--mds-ask-landing-unit': `${
                       (getToken('motion.brand.assemble.offset') * ASK_SYMBOL_VIEWBOX)
-                      / getToken('size.ask-landing-symbol'),
-                    ),
+                      / getToken('size.ask-landing-symbol')
+                    }px`,
                   } as React.CSSProperties
                 }
               >
@@ -607,14 +623,14 @@ export function AskPanel({
               /* §4.2 (decision 84): the amount is written in the composer's
                * own box — the number in type.number-lg, the unit at the end
                * in text-secondary, the ds AmountKeypad under the box
-               * (opened by the field's press alone, never by itself —
-               * DECISIONS treatment 4: the mode stays clear while it is
-               * closed). While the amount is empty the mic STAYS with the
-               * keyboard beside it (treatment 1): the voice fills the
-               * amount FOR REVIEW and never sends; the keyboard press
-               * returns to normal writing through onModeChange. Zero is
-               * never sent — the send button appears only when the parsed
-               * amount is > 0. */
+               * (pre-0.20.0 item 2: OUR pad, not the phone's — it opens
+               * WITH the amount question itself; the field's touch re-opens
+               * it when closed, and the keyboard focus opens it too). While
+               * the amount is empty the mic STAYS with the keyboard beside
+               * it (treatment 1): the voice fills the amount FOR REVIEW and
+               * never sends; the keyboard press returns to normal writing
+               * through onModeChange. Zero is never sent — the send button
+               * appears only when the parsed amount is > 0. */
               <>
                 <div className="mds-ask-panel-amount">
                   <input
@@ -624,8 +640,23 @@ export function AskPanel({
                     aria-label={t('ask.amountEntry')}
                     placeholder={t('ask.amountPlaceholder')}
                     value={amountShown}
-                    onFocus={() => setKeypadOpen(true)}
-                    onClick={() => setKeypadOpen((open) => !open)}
+                    /* Pre-0.20.0 item 2: the touch toggles the pad (opens it
+                     * when closed); the pointer flag keeps the focus that
+                     * follows the tap from re-opening what the tap closed —
+                     * the keyboard's focus (no pointer) still opens it. */
+                    onPointerDown={() => {
+                      keypadPointer.current = true;
+                      setKeypadOpen((open) => !open);
+                    }}
+                    onFocus={() => {
+                      if (!keypadPointer.current) setKeypadOpen(true);
+                    }}
+                    onClick={() => {
+                      keypadPointer.current = false;
+                    }}
+                    onBlur={() => {
+                      keypadPointer.current = false;
+                    }}
                   />
                   <span className="mds-ask-panel-amount-unit">{getMoneyTexts().unit}</span>
                 </div>

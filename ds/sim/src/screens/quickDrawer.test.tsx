@@ -278,7 +278,7 @@ const FLOWS: { value: string; label: string; run: (screen9: 'today' | 'finance')
         expect(totalText()).toBe(TOTAL0); // الإجمالي كما هو
         await goFinance();
       }
-      expect(fundTile('درج الكاش')).toContain('226.250'); // 271.250 − 45
+      expect(fundTile('الكاش')).toContain('226.250'); // 271.250 − 45 (بطاقة «الكاش» — القرار 88 §3/M01)
       expect(fundTile('الحساب')).toContain('369.250'); // 324.250 + 45 (قرار المالك: ح8/ح9 في الحساب)
     },
   },

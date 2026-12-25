@@ -216,8 +216,10 @@
    transform-origin fights, no reproduced rotations): the assembled
    orientation never changes, only each unit's position flies. The
    distance is the token's SCREEN offset converted to the icon's user
-   units by the tsx (--mds-ask-landing-unit: px lengths inside an SVG
-   element weigh the viewBox scale, not screen px). */
+   units by the tsx (--mds-ask-landing-unit carries its OWN px unit —
+   item 198: the value is «Npx», not a bare number, so the keyframe
+   needs no 1px carrier; px lengths inside an SVG element weigh the
+   viewBox scale, not screen px). */
 .mds-ask-panel-welcome-mark {
   display: inline-flex;
   color: var(--mds-color-text-primary);
@@ -258,8 +260,8 @@
 @keyframes mds-ask-landing-assemble {
   from {
     translate:
-      calc(var(--mds-ask-landing-dx) * var(--mds-ask-landing-unit) * 1px)
-      calc(var(--mds-ask-landing-dy) * var(--mds-ask-landing-unit) * 1px);
+      calc(var(--mds-ask-landing-dx) * var(--mds-ask-landing-unit))
+      calc(var(--mds-ask-landing-dy) * var(--mds-ask-landing-unit));
     opacity: var(--mds-motion-brand-assemble-opacity-end);
   }
   to {
@@ -547,13 +549,17 @@
   flex: 1 1 auto;
   min-inline-size: 0;
   box-sizing: border-box;
-  min-block-size: var(--mds-type-body-line);
-  max-block-size: calc(4 * var(--mds-type-body-line));
-  margin-block: calc((var(--mds-size-touch-min) - var(--mds-type-body-line)) / 2);
+  /* م3 (جولة ما قبل النشر): الحقل نفسه هو هدف اللمس 48 — الحشوة
+     العمودية تركز السطر في أرضية اللمس حيث كانت الهامش (نمط حقل
+     المبلغ نفسه أعلاه)، فالمس 26px فقط من السطر صار لمس الحقل
+     كله، والشكل لم يتغير قيد أنملة (المجموع 48 كما كان). */
+  min-block-size: var(--mds-size-touch-min);
+  max-block-size: calc(3 * var(--mds-type-body-line) + var(--mds-size-touch-min));
   margin-inline-start: calc(var(--mds-layout-sheet-padding) - var(--mds-ask-box-pad));
   border: none;
   background: transparent;
-  padding: 0;
+  padding-block: calc((var(--mds-size-touch-min) - var(--mds-type-body-line)) / 2);
+  padding-inline: 0;
   color: var(--mds-color-text-primary);
   overflow-y: auto;
   /* stylelint-disable-next-line plugin/no-unsupported-browser-features --
@@ -573,8 +579,8 @@
    the number alone in type.number-lg («فيكبر الرقم»), the unit at the
    row's END in text-secondary. The input is the DISPLAY (readOnly,
    inputmode="none" — the ds AmountKeypad under the box is the entry);
-   the field's press toggles the pad, never opening anything by
-   itself (DECISIONS treatment 4). */
+   pre-0.20.0 item 2: OUR pad opens WITH the amount question itself —
+   the field's touch re-opens it when closed. */
 .mds-ask-panel-amount {
   flex: 1 1 auto;
   display: flex;
@@ -606,6 +612,22 @@
 
 .mds-ask-panel-amount-input::placeholder {
   color: var(--mds-color-text-secondary);
+}
+
+/* Pre-0.20.0 item 3: the focus mark is the ROUNDED BOX's border ALONE.
+   Browsers treat an input's every focus (the touch included) as
+   :focus-visible, so the native outline painted a SHARP rectangle
+   inside the rounded box — a second ring §3.1 never allows. It goes;
+   the box's own :focus-within border (role.focus-ring above) stays the
+   one focus mark, and it REMAINS VISIBLE for the keyboard user too
+   (the flag pattern in the tsx keeps focus on the input). The text
+   field rides the same single-border rule — no second ring anywhere
+   on the composer. */
+.mds-ask-panel-amount-input:focus,
+.mds-ask-panel-amount-input:focus-visible,
+.mds-ask-panel-field:focus,
+.mds-ask-panel-field:focus-visible {
+  outline: none;
 }
 
 .mds-ask-panel-amount-unit {
@@ -685,6 +707,27 @@
 .mds-ask-panel-actions .mds-voice-row > .mds-icon-button,
 .mds-ask-panel-keyboard.mds-icon-button {
   color: var(--mds-color-text-primary);
+}
+
+/* 23.2 (ds-states بالشريحة): التعطيل لا تبتلعه الدوائر الشفافة — قاعدة
+   اللون أعلاه (خصوصية متساوية متأخرة في المصدر) كانت تلغي لون
+   disabled-fg من IconButton فلا يتغير شيء عند التعطيل (المخالفة
+   القائمة «رجوع إلى الكتابة» و«ابدأ التسجيل» في مختبر main). هنا
+   يعود لون التعطيل فوقها، والإرسال/الإيقاف كذلك: دائرة disabled-bg
+   ومحرف disabled-fg (المحرف كان مثبتًا على on-anchor فوق التوريث). */
+.mds-ask-panel-actions .mds-voice-row > .mds-icon-button:disabled,
+.mds-ask-panel-keyboard.mds-icon-button:disabled {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-ask-panel-send.mds-icon-button:disabled::after,
+.mds-ask-panel-stop.mds-icon-button:disabled::after {
+  background-color: var(--mds-color-disabled-bg);
+}
+
+.mds-ask-panel-send.mds-icon-button:disabled svg,
+.mds-ask-panel-stop.mds-icon-button:disabled svg {
+  color: var(--mds-color-disabled-fg);
 }
 
 /* K2.1 presentation="screen" (A6): the ask SHEET becomes the full-screen

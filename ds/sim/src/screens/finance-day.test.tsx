@@ -166,7 +166,11 @@ describe('جولة المستخدم — المالية تعمل من أولها 
 
   test('ورقة الصندوق تحمل رصيده وحركاته، والمسودة تُجاهل من ورقتها', async () => {
     await ownerFinance();
-    await press(screen.getAllByText('درج الكاش')[0]!);
+    // بطاقة «الكاش» (القرار 88 §3/M01: الاسم على البطاقة، والاسم الكامل
+    // «درج الكاش» يبقى للبيانات) — الضغط يفتح ورقة الصندوق.
+    const cashCard = [...document.querySelectorAll('#finance-funds .mds-tile')]
+      .find((el) => el.querySelector('.mds-tile-header-label')?.textContent === 'الكاش')!;
+    await press(cashCard);
     // ورقة الصندوق تحمل رصيده (القسم خلفها بلطات Tile الحقيقية بلا سطر رصيد)
     expect(screen.getAllByText('الرصيد الآن').length).toBeGreaterThanOrEqual(1);
     // القرار 85 (ج1-ج): مسودة الورقة صف MovementRow بشارة «لم يُحفظ»
@@ -193,9 +197,9 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     // إعادة رسم الورقة عند الضغط تفكّ SaveButton فيلغي مؤقّت الظهور فلا
     // إغلاق أصلًا (جولة التحقق 0.3.17). الجولة الحقيقية تنتظر الإغلاق.
     await act(async () => { await new Promise((r) => setTimeout(r, 800)); });
-    // رصيد درج الكاش بعد الخصم: 271.250 - 7 = 264.250 في بلطة Tile الحقيقية
-    const cashTile = [...document.querySelectorAll('.mds-tile')]
-      .find((el) => el.textContent?.includes('درج الكاش'));
+    // رصيد الكاش بعد الخصم: 271.250 - 7 = 264.250 في بطاقة Tile الحقيقية
+    const cashTile = [...document.querySelectorAll('#finance-funds .mds-tile')]
+      .find((el) => el.querySelector('.mds-tile-header-label')?.textContent === 'الكاش');
     expect(cashTile?.textContent).toContain('264.25');
   });
 
@@ -208,10 +212,14 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     const grid = document.querySelector('#finance-funds .mds-tile-grid');
     expect(grid).toBeTruthy();
     expect(document.querySelector('#finance-funds .sim-funds-grid')).toBeNull();
-    // البلطات الأربع بلطات المكتبة الحقيقية بخيارَي 79أ: auto وcontent
+    // البطاقات الأربع بطاقات مال المكتبة الحقيقية (القرار 88 §6:
+    // align="center" وcorner="none" وشريط المبلغ) — والصنف المضيف
+    // الوحيد قاعدة M06 لصندوق واحد (لا تركب في بذرة الصندوقين).
     expect(grid!.querySelectorAll('.mds-tile').length).toBe(4);
-    expect(grid!.querySelectorAll('.mds-tile[data-ds-corner="auto"]').length).toBe(4);
-    expect(grid!.querySelectorAll('.mds-tile--height-content').length).toBe(4);
+    expect(grid!.querySelectorAll('.mds-tile--center').length).toBe(4);
+    expect(grid!.querySelectorAll('.mds-tile[data-ds-corner="none"]').length).toBe(4);
+    expect(grid!.querySelectorAll('.mds-tile--amount-a').length).toBe(4);
+    expect(grid!.querySelectorAll('.sim-money-tile-span-row').length).toBe(0);
     // قاعدة المكتبة نفسها تحمل التكديد (Tile.css): minmax(0,1fr)
     // واستعلام الحاوية بتكديس العمود الواحد.
     const tileCss = readFileSync(join(__dirname, '../../../../ds/src/components/Tile/Tile.css'), 'utf8');

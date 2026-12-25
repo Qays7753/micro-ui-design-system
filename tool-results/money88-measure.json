@@ -1,0 +1,858 @@
+{
+ "generated": "2026-12-25 00:59:09",
+ "widths": {
+  "360": {
+   "todayBalance": {
+    "gridW": 328,
+    "gridH": 136,
+    "tiles": [
+     {
+      "label": "معك الآن",
+      "x": 186,
+      "y": 1123,
+      "w": 158,
+      "h": 136,
+      "fontPx": 26,
+      "amountText": "595.500",
+      "valueTop": 1178,
+      "valueW": 89,
+      "startMargin": 29.5,
+      "endMargin": 29.5,
+      "lineH": 24,
+      "lineText": "في صندوقين",
+      "badgeText": null,
+      "inside": true
+     },
+     {
+      "label": "لك",
+      "x": 16,
+      "y": 1123,
+      "w": 158,
+      "h": 136,
+      "fontPx": 26,
+      "amountText": "82.500",
+      "valueTop": 1178,
+      "valueW": 72,
+      "startMargin": 38,
+      "endMargin": 38,
+      "lineH": 24,
+      "lineText": "متأخر واحد",
+      "badgeText": "متأخر واحد",
+      "inside": true
+     }
+    ],
+    "rowTopsDiff": [
+     0
+    ],
+    "inSurface": false,
+    "oldP3": 0
+   },
+   "financeFunds": {
+    "gridW": 328,
+    "gridH": 284,
+    "tiles": [
+     {
+      "label": "الكاش",
+      "x": 186,
+      "y": 1141,
+      "w": 158,
+      "h": 136,
+      "fontPx": 26,
+      "amountText": "271.250",
+      "valueTop": 1196,
+      "valueW": 89,
+      "startMargin": 29.5,
+      "endMargin": 29.5,
+      "lineH": 24,
+      "lineText": "حركة لم تُحفظ",
+      "badgeText": null,
+      "inside": true
+     },
+     {
+      "label": "الحساب",
+      "x": 16,
+      "y": 1141,
+      "w": 158,
+      "h": 136,
+      "fontPx": 26,
+      "amountText": "324.250",
+      "valueTop": 1196,
+      "valueW": 89,
+      "startMargin": 29.5,
+      "endMargin": 29.5,
+      "lineH": 24,
+      "lineText": "",
+      "badgeText": null,
+      "inside": true
+     },
+     {
+      "label": "لك",
+      "x": 186,
+      "y": 1289,
+      "w": 158,
+      "h": 136,
+      "fontPx": 26,
+      "amountText": "82.500",
+      "valueTop": 1344,
+      "valueW": 72,
+      "startMargin": 38,
+      "endMargin": 38,
+      "lineH": 24,
+      "lineText": "عند 3 زبائن",
+      "badgeText": null,
+      "inside": true
+     },
+     {
+      "label": "عليك",
+      "x": 16,
+      "y": 1289,
+      "w": 158,
+      "h": 136,
+      "fontPx": 26,
+      "amountText": "1,472.000",
+      "valueTop": 1344,
+      "valueW": 113,
+      "startMargin": 17.5,
+      "endMargin": 17.5,
+      "lineH": 24,
+      "lineText": "لـ4 مورّدين",
+      "badgeText": null,
+      "inside": true
+     }
+    ],
+    "rowTopsDiff": [
+     0,
+     0
+    ],
+    "inSurface": false,
+    "oldP3": 0
+   },
+   "circles": [
+    {
+     "cls": "mds-tile-money-circle mds-tile-money-circle--in",
+     "color": "rgb(14, 117, 80)",
+     "hasFill": "missing",
+     "hasStroke": "missing"
+    },
+    {
+     "cls": "mds-tile-money-circle mds-tile-money-circle--out",
+     "color": "rgb(26, 90, 102)",
+     "hasFill": "missing",
+     "hasStroke": "missing"
+    }
+   ],
+   "hidden": {
+    "heroValue": null,
+    "financeFunds": {
+     "gridW": 328,
+     "gridH": 284,
+     "tiles": [
+      {
+       "label": "الكاش",
+       "x": 186,
+       "y": 1121,
+       "w": 158,
+       "h": 136,
+       "fontPx": 26,
+       "amountText": "••••",
+       "valueTop": 1176,
+       "valueW": 40,
+       "startMargin": 54,
+       "endMargin": 54,
+       "lineH": 24,
+       "lineText": "حركة لم تُحفظ",
+       "badgeText": null,
+       "inside": true
+      },
+      {
+       "label": "الحساب",
+       "x": 16,
+       "y": 1121,
+       "w": 158,
+       "h": 136,
+       "fontPx": 26,
+       "amountText": "••••",
+       "valueTop": 1176,
+       "valueW": 40,
+       "startMargin": 54,
+       "endMargin": 54,
+       "lineH": 24,
+       "lineText": "",
+       "badgeText": null,
+       "inside": true
+      },
+      {
+       "label": "لك",
+       "x": 186,
+       "y": 1269,
+       "w": 158,
+       "h": 136,
+       "fontPx": 26,
+       "amountText": "••••",
+       "valueTop": 1324,
+       "valueW": 40,
+       "startMargin": 54,
+       "endMargin": 54,
+       "lineH": 24,
+       "lineText": "عند 3 زبائن",
+       "badgeText": null,
+       "inside": true
+      },
+      {
+       "label": "عليك",
+       "x": 16,
+       "y": 1269,
+       "w": 158,
+       "h": 136,
+       "fontPx": 26,
+       "amountText": "••••",
+       "valueTop": 1324,
+       "valueW": 40,
+       "startMargin": 54,
+       "endMargin": 54,
+       "lineH": 24,
+       "lineText": "لـ4 مورّدين",
+       "badgeText": null,
+       "inside": true
+      }
+     ],
+     "rowTopsDiff": [
+      0,
+      0
+     ],
+     "inSurface": false,
+     "oldP3": 0
+    },
+    "circles": [
+     {
+      "cls": "mds-tile-money-circle mds-tile-money-circle--in mds-tile-money-circle--hidden",
+      "color": "rgb(91, 102, 108)",
+      "hasFill": "missing",
+      "hasStroke": "missing"
+     },
+     {
+      "cls": "mds-tile-money-circle mds-tile-money-circle--out mds-tile-money-circle--hidden",
+      "color": "rgb(91, 102, 108)",
+      "hasFill": "missing",
+      "hasStroke": "missing"
+     }
+    ],
+    "todayBalance": {
+     "gridW": 328,
+     "gridH": 136,
+     "tiles": [
+      {
+       "label": "معك الآن",
+       "x": 186,
+       "y": 1123,
+       "w": 158,
+       "h": 136,
+       "fontPx": 26,
+       "amountText": "••••",
+       "valueTop": 1178,
+       "valueW": 40,
+       "startMargin": 54,
+       "endMargin": 54,
+       "lineH": 24,
+       "lineText": "في صندوقين",
+       "badgeText": null,
+       "inside": true
+      },
+      {
+       "label": "لك",
+       "x": 16,
+       "y": 1123,
+       "w": 158,
+       "h": 136,
+       "fontPx": 26,
+       "amountText": "••••",
+       "valueTop": 1178,
+       "valueW": 40,
+       "startMargin": 54,
+       "endMargin": 54,
+       "lineH": 24,
+       "lineText": "متأخر واحد",
+       "badgeText": "متأخر واحد",
+       "inside": true
+      }
+     ],
+     "rowTopsDiff": [
+      0
+     ],
+     "inSurface": false,
+     "oldP3": 0
+    }
+   }
+  },
+  "320": {
+   "todayBalance": {
+    "gridW": 288,
+    "gridH": 136,
+    "tiles": [
+     {
+      "label": "معك الآن",
+      "x": 166,
+      "y": 1199,
+      "w": 138,
+      "h": 136,
+      "fontPx": 22,
+      "amountText": "595.500",
+      "valueTop": 1255,
+      "valueW": 76,
+      "startMargin": 26,
+      "endMargin": 26,
+      "lineH": 24,
+      "lineText": "في صندوقين",
+      "badgeText": null,
+      "inside": true
+     },
+     {
+      "label": "لك",
+      "x": 16,
+      "y": 1199,
+      "w": 138,
+      "h": 136,
+      "fontPx": 22,
+      "amountText": "82.500",
+      "valueTop": 1255,
+      "valueW": 62,
+      "startMargin": 33,
+      "endMargin": 33,
+      "lineH": 24,
+      "lineText": "متأخر واحد",
+      "badgeText": "متأخر واحد",
+      "inside": true
+     }
+    ],
+    "rowTopsDiff": [
+     0
+    ],
+    "inSurface": false,
+    "oldP3": 0
+   },
+   "financeFunds": {
+    "gridW": 288,
+    "gridH": 284,
+    "tiles": [
+     {
+      "label": "الكاش",
+      "x": 166,
+      "y": 1203,
+      "w": 138,
+      "h": 136,
+      "fontPx": 22,
+      "amountText": "271.250",
+      "valueTop": 1259,
+      "valueW": 76,
+      "startMargin": 26,
+      "endMargin": 26,
+      "lineH": 24,
+      "lineText": "حركة لم تُحفظ",
+      "badgeText": null,
+      "inside": true
+     },
+     {
+      "label": "الحساب",
+      "x": 16,
+      "y": 1203,
+      "w": 138,
+      "h": 136,
+      "fontPx": 22,
+      "amountText": "324.250",
+      "valueTop": 1259,
+      "valueW": 76,
+      "startMargin": 26,
+      "endMargin": 26,
+      "lineH": 24,
+      "lineText": "",
+      "badgeText": null,
+      "inside": true
+     },
+     {
+      "label": "لك",
+      "x": 166,
+      "y": 1351,
+      "w": 138,
+      "h": 136,
+      "fontPx": 22,
+      "amountText": "82.500",
+      "valueTop": 1407,
+      "valueW": 62,
+      "startMargin": 33,
+      "endMargin": 33,
+      "lineH": 24,
+      "lineText": "عند 3 زبائن",
+      "badgeText": null,
+      "inside": true
+     },
+     {
+      "label": "عليك",
+      "x": 16,
+      "y": 1351,
+      "w": 138,
+      "h": 136,
+      "fontPx": 22,
+      "amountText": "1,472.000",
+      "valueTop": 1407,
+      "valueW": 96,
+      "startMargin": 16,
+      "endMargin": 16,
+      "lineH": 24,
+      "lineText": "لـ4 مورّدين",
+      "badgeText": null,
+      "inside": true
+     }
+    ],
+    "rowTopsDiff": [
+     0,
+     0
+    ],
+    "inSurface": false,
+    "oldP3": 0
+   },
+   "circles": [
+    {
+     "cls": "mds-tile-money-circle mds-tile-money-circle--in",
+     "color": "rgb(14, 117, 80)",
+     "hasFill": "missing",
+     "hasStroke": "missing"
+    },
+    {
+     "cls": "mds-tile-money-circle mds-tile-money-circle--out",
+     "color": "rgb(26, 90, 102)",
+     "hasFill": "missing",
+     "hasStroke": "missing"
+    }
+   ],
+   "hidden": {
+    "heroValue": null,
+    "financeFunds": {
+     "gridW": 288,
+     "gridH": 284,
+     "tiles": [
+      {
+       "label": "الكاش",
+       "x": 166,
+       "y": 1179,
+       "w": 138,
+       "h": 136,
+       "fontPx": 22,
+       "amountText": "••••",
+       "valueTop": 1235,
+       "valueW": 32,
+       "startMargin": 48,
+       "endMargin": 48,
+       "lineH": 24,
+       "lineText": "حركة لم تُحفظ",
+       "badgeText": null,
+       "inside": true
+      },
+      {
+       "label": "الحساب",
+       "x": 16,
+       "y": 1179,
+       "w": 138,
+       "h": 136,
+       "fontPx": 22,
+       "amountText": "••••",
+       "valueTop": 1235,
+       "valueW": 32,
+       "startMargin": 48,
+       "endMargin": 48,
+       "lineH": 24,
+       "lineText": "",
+       "badgeText": null,
+       "inside": true
+      },
+      {
+       "label": "لك",
+       "x": 166,
+       "y": 1327,
+       "w": 138,
+       "h": 136,
+       "fontPx": 22,
+       "amountText": "••••",
+       "valueTop": 1383,
+       "valueW": 32,
+       "startMargin": 48,
+       "endMargin": 48,
+       "lineH": 24,
+       "lineText": "عند 3 زبائن",
+       "badgeText": null,
+       "inside": true
+      },
+      {
+       "label": "عليك",
+       "x": 16,
+       "y": 1327,
+       "w": 138,
+       "h": 136,
+       "fontPx": 22,
+       "amountText": "••••",
+       "valueTop": 1383,
+       "valueW": 32,
+       "startMargin": 48,
+       "endMargin": 48,
+       "lineH": 24,
+       "lineText": "لـ4 مورّدين",
+       "badgeText": null,
+       "inside": true
+      }
+     ],
+     "rowTopsDiff": [
+      0,
+      0
+     ],
+     "inSurface": false,
+     "oldP3": 0
+    },
+    "circles": [
+     {
+      "cls": "mds-tile-money-circle mds-tile-money-circle--in mds-tile-money-circle--hidden",
+      "color": "rgb(91, 102, 108)",
+      "hasFill": "missing",
+      "hasStroke": "missing"
+     },
+     {
+      "cls": "mds-tile-money-circle mds-tile-money-circle--out mds-tile-money-circle--hidden",
+      "color": "rgb(91, 102, 108)",
+      "hasFill": "missing",
+      "hasStroke": "missing"
+     }
+    ],
+    "todayBalance": {
+     "gridW": 288,
+     "gridH": 136,
+     "tiles": [
+      {
+       "label": "معك الآن",
+       "x": 166,
+       "y": 1155,
+       "w": 138,
+       "h": 136,
+       "fontPx": 22,
+       "amountText": "••••",
+       "valueTop": 1211,
+       "valueW": 32,
+       "startMargin": 48,
+       "endMargin": 48,
+       "lineH": 24,
+       "lineText": "في صندوقين",
+       "badgeText": null,
+       "inside": true
+      },
+      {
+       "label": "لك",
+       "x": 16,
+       "y": 1155,
+       "w": 138,
+       "h": 136,
+       "fontPx": 22,
+       "amountText": "••••",
+       "valueTop": 1211,
+       "valueW": 32,
+       "startMargin": 48,
+       "endMargin": 48,
+       "lineH": 24,
+       "lineText": "متأخر واحد",
+       "badgeText": "متأخر واحد",
+       "inside": true
+      }
+     ],
+     "rowTopsDiff": [
+      0
+     ],
+     "inSurface": false,
+     "oldP3": 0
+    }
+   }
+  }
+ },
+ "lab": {
+  "360": {
+   "money-tiles": {
+    "gridW": 328,
+    "tiles": [
+     {
+      "label": "درج الكاش",
+      "w": 158,
+      "h": 136,
+      "fontPx": 26,
+      "amount": "271.250د271 دينار و250 فلس",
+      "startMargin": 29.5,
+      "endMargin": 29.5,
+      "inside": true
+     },
+     {
+      "label": "الحساب البنكي",
+      "w": 158,
+      "h": 136,
+      "fontPx": 26,
+      "amount": "327.250د327 دينار و250 فلس",
+      "startMargin": 29.5,
+      "endMargin": 29.5,
+      "inside": true
+     },
+     {
+      "label": "لك",
+      "w": 158,
+      "h": 136,
+      "fontPx": 26,
+      "amount": "82.500دلك 82 دينار و500 فلس",
+      "startMargin": 38,
+      "endMargin": 38,
+      "inside": true
+     },
+     {
+      "label": "عليك",
+      "w": 158,
+      "h": 136,
+      "fontPx": 26,
+      "amount": "1,472.000دعليك 1472 دينار",
+      "startMargin": 17.5,
+      "endMargin": 17.5,
+      "inside": true
+     }
+    ]
+   },
+   "money-tiles-big": {
+    "gridW": 328,
+    "tiles": [
+     {
+      "label": "درج الكاش",
+      "w": 158,
+      "h": 136,
+      "fontPx": 19,
+      "amount": "12,472.000د12472 دينار",
+      "startMargin": 28,
+      "endMargin": 28,
+      "inside": true
+     },
+     {
+      "label": "الحساب البنكي",
+      "w": 158,
+      "h": 136,
+      "fontPx": 19,
+      "amount": "98,327.250د98327 دينار و250 فلس",
+      "startMargin": 28,
+      "endMargin": 28,
+      "inside": true
+     },
+     {
+      "label": "لك",
+      "w": 158,
+      "h": 136,
+      "fontPx": 19,
+      "amount": "11,472.000دلك 11472 دينار",
+      "startMargin": 28,
+      "endMargin": 28,
+      "inside": true
+     },
+     {
+      "label": "عليك",
+      "w": 158,
+      "h": 136,
+      "fontPx": 19,
+      "amount": "112,472.000دعليك 112472 دينار",
+      "startMargin": 22,
+      "endMargin": 22,
+      "inside": true
+     }
+    ]
+   },
+   "money-tiles-balance": {
+    "gridW": 328,
+    "tiles": [
+     {
+      "label": "معك الآن",
+      "w": 158,
+      "h": 136,
+      "fontPx": 26,
+      "amount": "595.500د595 دينار و500 فلس",
+      "startMargin": 29.5,
+      "endMargin": 29.5,
+      "inside": true
+     },
+     {
+      "label": "لك",
+      "w": 158,
+      "h": 136,
+      "fontPx": 26,
+      "amount": "82.500دلك 82 دينار و500 فلس",
+      "startMargin": 38,
+      "endMargin": 38,
+      "inside": true
+     }
+    ]
+   },
+   "money-tiles-hidden": {
+    "gridW": 328,
+    "tiles": [
+     {
+      "label": "لك",
+      "w": 158,
+      "h": 136,
+      "fontPx": 26,
+      "amount": "••••دالمبلغ مخفي",
+      "startMargin": 54,
+      "endMargin": 54,
+      "inside": true
+     },
+     {
+      "label": "عليك",
+      "w": 158,
+      "h": 136,
+      "fontPx": 26,
+      "amount": "••••دالمبلغ مخفي",
+      "startMargin": 54,
+      "endMargin": 54,
+      "inside": true
+     }
+    ]
+   }
+  },
+  "320": {
+   "money-tiles": {
+    "gridW": 288,
+    "tiles": [
+     {
+      "label": "درج الكاش",
+      "w": 138,
+      "h": 143,
+      "fontPx": 22,
+      "amount": "271.250د271 دينار و250 فلس",
+      "startMargin": 26,
+      "endMargin": 26,
+      "inside": true
+     },
+     {
+      "label": "الحساب البنكي",
+      "w": 138,
+      "h": 143,
+      "fontPx": 22,
+      "amount": "327.250د327 دينار و250 فلس",
+      "startMargin": 26,
+      "endMargin": 26,
+      "inside": true
+     },
+     {
+      "label": "لك",
+      "w": 138,
+      "h": 136,
+      "fontPx": 22,
+      "amount": "82.500دلك 82 دينار و500 فلس",
+      "startMargin": 33,
+      "endMargin": 33,
+      "inside": true
+     },
+     {
+      "label": "عليك",
+      "w": 138,
+      "h": 136,
+      "fontPx": 22,
+      "amount": "1,472.000دعليك 1472 دينار",
+      "startMargin": 16,
+      "endMargin": 16,
+      "inside": true
+     }
+    ]
+   },
+   "money-tiles-big": {
+    "gridW": 288,
+    "tiles": [
+     {
+      "label": "درج الكاش",
+      "w": 138,
+      "h": 142,
+      "fontPx": 16,
+      "amount": "12,472.000د12472 دينار",
+      "startMargin": 25,
+      "endMargin": 25,
+      "inside": true
+     },
+     {
+      "label": "الحساب البنكي",
+      "w": 138,
+      "h": 142,
+      "fontPx": 16,
+      "amount": "98,327.250د98327 دينار و250 فلس",
+      "startMargin": 25,
+      "endMargin": 25,
+      "inside": true
+     },
+     {
+      "label": "لك",
+      "w": 138,
+      "h": 136,
+      "fontPx": 16,
+      "amount": "11,472.000دلك 11472 دينار",
+      "startMargin": 25,
+      "endMargin": 25,
+      "inside": true
+     },
+     {
+      "label": "عليك",
+      "w": 138,
+      "h": 136,
+      "fontPx": 16,
+      "amount": "112,472.000دعليك 112472 دينار",
+      "startMargin": 20,
+      "endMargin": 20,
+      "inside": true
+     }
+    ]
+   },
+   "money-tiles-balance": {
+    "gridW": 288,
+    "tiles": [
+     {
+      "label": "معك الآن",
+      "w": 138,
+      "h": 136,
+      "fontPx": 22,
+      "amount": "595.500د595 دينار و500 فلس",
+      "startMargin": 26,
+      "endMargin": 26,
+      "inside": true
+     },
+     {
+      "label": "لك",
+      "w": 138,
+      "h": 136,
+      "fontPx": 22,
+      "amount": "82.500دلك 82 دينار و500 فلس",
+      "startMargin": 33,
+      "endMargin": 33,
+      "inside": true
+     }
+    ]
+   },
+   "money-tiles-hidden": {
+    "gridW": 288,
+    "tiles": [
+     {
+      "label": "لك",
+      "w": 138,
+      "h": 136,
+      "fontPx": 22,
+      "amount": "••••دالمبلغ مخفي",
+      "startMargin": 48,
+      "endMargin": 48,
+      "inside": true
+     },
+     {
+      "label": "عليك",
+      "w": 138,
+      "h": 136,
+      "fontPx": 22,
+      "amount": "••••دالمبلغ مخفي",
+      "startMargin": 48,
+      "endMargin": 48,
+      "inside": true
+     }
+    ]
+   }
+  }
+ },
+ "pageErrors": []
+}

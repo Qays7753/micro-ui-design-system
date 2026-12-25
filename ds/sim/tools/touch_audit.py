@@ -675,16 +675,23 @@ def main():
             a.record("مشروعي الآن", "الزر السريع «بيع» ← نموذج P-60", f"نموذج البيع مفتوح ({sale_today})", sale_today)
             a.tap('[role=dialog][aria-label="بيع أو طلب"] button:has-text("رجوع")', "إغلاق نموذج البيع (اليوم)")
             time.sleep(0.8)
-            # القرار 75 (ج.1): قسم «رصيدك» خليتا P3 — «في الصناديق» و«لك
-            #  وعليك» بسطرَي عدّ (أزرار مصدر) تفتح «المالية» (المرجع:
-            #  «والسطح كله يفتح المالية» — بند DIAGNOSIS مفتوح للسطح
-            #  القابل للضغط كله عند الوكيل الأول)؛ بلا صفوف مستحقات.
+            # القرار 88 (بطاقات المال §3/M02): «رصيدك» بطاقتا المال —
+            # «معك الآن» تفتح «المالية» و«لك» تفتح «مين عليه لك» فيها
+            # (خليتا P3 القديمتان sim-p3-cells حُذفتا بشجرة الثالث
+            # المدموجة 4c5e2d603 — الفحص كان يتوقعهما فتعطّل هنا).
+            tiles = page.locator('.mds-section:has-text("رصيدك") .mds-tile-grid .mds-tile').count()
             p3_cells = page.locator('.mds-section:has-text("رصيدك") .sim-p3-cells .mds-metric').count()
-            a.record("مشروعي الآن", "قسم «رصيدك»", f"خليتا P3 ({p3_cells})", p3_cells == 2)
-            a.tap('.mds-section:has-text("رصيدك") .mds-metric-source >> nth=0', "زر مصدر «في الصناديق»")
+            a.record("مشروعي الآن", "قسم «رصيدك»", f"بطاقتا المال ({tiles}) وبلا خلايا p3 قديمة ({p3_cells})", tiles == 2 and p3_cells == 0)
+            a.tap('.mds-section:has-text("رصيدك") .mds-tile-grid .mds-tile >> nth=0', "بطاقة «معك الآن»")
             time.sleep(0.6)
-            a.record("مشروعي الآن", "زر مصدر الرصيد", f"التنقل إلى «{a.body()}»", a.body() == "finance")
+            a.record("مشروعي الآن", "بطاقة «معك الآن»", f"التنقل إلى «{a.body()}»", a.body() == "finance")
             a.tap('.mds-tab-bar button:has-text("مشروعي الآن")', "عودة إلى اليوم")
+            time.sleep(0.4)
+            a.tap('.mds-section:has-text("رصيدك") .mds-tile-grid .mds-tile >> nth=1', "بطاقة «لك»")
+            time.sleep(0.6)
+            a.record("مشروعي الآن", "بطاقة «لك»", f"التنقل إلى «{a.body()}» (وقسم مين عليه لك)", a.body() == "finance")
+            a.tap('.mds-tab-bar button:has-text("مشروعي الآن")', "عودة إلى اليوم")
+            time.sleep(0.4)
 
             a.tap('.mds-section:has-text("يحتاجك") .mds-section-see-all', "«الكل» في «يحتاجك»")
             s = a.wait_sheet()
@@ -2266,8 +2273,8 @@ def main():
             a.fill('.mds-sheet textarea', "راجع مواعيد تسليمك في الأيام الأخيرة.")
             time.sleep(0.5)
             a.record("A-16", "معاينة ما يصل",
-                     f"المعاينة ظهرت ({a.has('يصل كإشعار')}) بنص «تنبيه من إدارة Micro»",
-                     a.has("يصل كإشعار") and a.has("تنبيه من إدارة Micro"))
+                     f"المعاينة ظهرت ({a.has('يصل كإشعار')}) بنص «تنبيه من إدارة مايكرو»",
+                     a.has("يصل كإشعار") and a.has("تنبيه من إدارة مايكرو"))
             a.tap('.mds-sheet button:has-text("أرسل التنبيه")', "«أرسل التنبيه» (A-16)")
             time.sleep(0.9)
             a.record("A-16", "إرسال التنبيه", f"الورقة أُغلقت ({a.wait_no_sheet()})",

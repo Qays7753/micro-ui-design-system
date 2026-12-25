@@ -40,7 +40,7 @@ import {
   projectView,
 } from '../parts';
 import { DEBT_KIND_WORDS, FUNDS, SIM_TODAY, debtAgeWord, fundBalance, orderStatusOf, totalBalance } from '../../data';
-import { dateDisplay, time12 } from '../../format';
+import { dateDisplay, time12, moneyBandOf } from '../../format';
 import { NOW_SECTIONS } from '../../texts';
 import { orderSearchText } from '../barSearch';
 
@@ -178,16 +178,18 @@ export function TodayScreen() {
   const focusFirstOverdue = !situation;
   // ف-ل3 (مع و-1): إن لم تُرَ بطاقة موقف ولا سطح متأخرة (الصف المتأخر الوحيد
   // يُرسم بلا سطح — استثناء ف-ب1/ر-09) والشاشة فيها قسم needs-you بعناصر،
-  // فرصيدك (قسم now الأعلى وdata-primary — ج-2 تسمح بالتركيز على now)
-  // يأخذ سطح التركيز — الشاشة المحورية لا تبقى بلا لون.
-  const overdueSurfaceFocused = !situation
-    && (overdueOrders.length >= 2 || (overdueOrders.length === 0 && overdueReceivables.length >= 2));
-  const focusBalance = !situation && !overdueSurfaceFocused && needs.length > 0;
+  // فرصيدك كان يأخذ سطح التركيز. القرار 88 §3/M02 (إذن خاص بهذا الموضع):
+  // البطاقتان على خلفية الصفحة مباشرة بلا سطح حولهما — الشبكة تتسع
+  // (نحو 158 للبطاقة على 360 بعد 141) فيدخل المبلغ الشريط العريض
+  // (26 بعد 22)، فزال موضع تركيز الرصيد مع السطح نفسه.
 
   // ق2 — البلاطات حُذفت من هذه الشاشة؛ تكرارها للرصيد وعدد الطلبات كان
   // يطيل الشاشة ويمحو التسلسل البصري (ف-ت2/ف-ب4).
 
   const total = totalBalance(view.movements);
+  // القرار 88 §2: شريط حجم المبلغ للبطاقتين معاً — حجم واحد يحدده أطول
+  // المبلغين (الإجمالي «معك الآن» ومجموع مستحقات «لك»).
+  const band = moneyBandOf([total, forYouTotal]);
 
   /* لوحة المؤشرات §2.1/§2.3 (الأمر 12/2026): بطاقة «مبيعات اليوم»
    * الجديدة بالتصميم المعتمد — الترتيب headline (الاسم 22/600 والفرق في
@@ -473,56 +475,53 @@ export function TodayScreen() {
         ) : null}
         {/* القرار 75 (الترتيب): «ما ينتظر قراراً قبل ما يُقرأ» — يحتاجك
             والمتأخرة أولاً ثم «رصيدك» ثم «طلبات اليوم والغد». القرار 88
-            (بطاقات المال §3/M02 — ضمن 0.20.0): «رصيدك» بطاقتان مكان
-            الخليتين — «معك الآن» (الإجمالي وسطر عدد الصناديق من
-            البيانات نفسها) تفتح «المالية»، و«لك» (المستحقات وشارة
-            «متأخر واحد» إن وُجدت — الشارة ليست مبلغاً فتبقى مع
-            الإخفاء) تفتح قسم «مين عليه لك» في «المالية». الشريط a
-            (أطول مبلغ 595.500 ≤ 9,999)، والمبلغ Money بمقاس inherit
-            وفلس صغير — الدائرة من direction والمخفي من السياق،
-            و«الكل» في رأس القسم كما هو. */}
+            (بطاقات المال §3/M02 — ضمن 0.20.0، إذن خاص بهذا الموضع):
+            «رصيدك» بطاقتان مكان الخليتين — على خلفية الصفحة مباشرة بلا
+            Surface حولهما (ليس في M02 إطار): «معك الآن» (الإجمالي وسطر
+            عدد الصناديق من البيانات نفسها) تفتح «المالية»، و«لك»
+            (المستحقات وشارة «متأخر واحد» إن وُجدت — الشارة ليست مبلغاً
+            فتبقى مع الإخفاء) تفتح قسم «مين عليه لك» في «المالية».
+            الشريط a محسوب من المبلغين (§2 — أطولهما)، والمبلغ Money
+            بمقاس inherit وفلس صغير — الدائرة من direction والمخفي من
+            السياق، و«الكل» في رأس القسم كما هو. */}
         <Section
           label={NOW_SECTIONS.balance}
           data-section-kind="data"
           onPress={() => dispatch({ type: 'ui/navigate', screen: 'finance' })}
         >
-          {/* ف-ل3: سطح تركيز الرصيد — فقط حين لا بطاقة موقف ولا سطح
-              متأخرة والشاشة فيها needs-you (انظر أعلى: focusBalance). */}
-          <Surface focus={focusBalance}>
-            <div className="mds-tile-grid">
-              <Tile
-                align="center"
-                amountBand="a"
-                label="معك الآن"
-                leading={<FundWalletIcon />}
-                value={<Money size="inherit" fils="small" value={moneyText(total)} />}
-                trailing={`في ${pluralAr(FUNDS.length, { zero: 'لا صناديق', one: 'صندوق واحد', two: 'صندوقين', few: 'صناديق', many: 'صندوقاً' })}`}
-                onPress={() => dispatch({ type: 'ui/navigate', screen: 'finance' })}
-              />
-              <Tile
-                align="center"
-                amountBand="a"
-                direction="in"
-                label="لك"
-                value={<Money size="inherit" fils="small" value={moneyText(forYouTotal)} direction="in" srDebt="forYou" />}
-                status={overdueReceivables.length > 0 ? (
-                  <StatusBadge tone="waiting" label={overdueLine} />
-                ) : undefined}
-                onPress={() => {
-                  dispatch({ type: 'ui/navigate', screen: 'finance' });
-                  /* M02: «لك» تفتح «مين عليه لك» — القسم داخل «المالية»،
-                     فالنزول إليه بعد اكتمال انتقال الشاشة (حراسة jsdom:
-                     scrollIntoView قد تغيب في بيئة الاختبار). */
-                  window.setTimeout(() => {
-                    const target = document.getElementById('finance-for-you');
-                    if (target && typeof target.scrollIntoView === 'function') {
-                      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }
-                  }, 500);
-                }}
-              />
-            </div>
-          </Surface>
+          <div className="mds-tile-grid">
+            <Tile
+              align="center"
+              amountBand={band}
+              label="معك الآن"
+              leading={<FundWalletIcon />}
+              value={<Money size="inherit" fils="small" value={moneyText(total)} />}
+              trailing={`في ${pluralAr(FUNDS.length, { zero: 'لا صناديق', one: 'صندوق واحد', two: 'صندوقين', few: 'صناديق', many: 'صندوقاً' })}`}
+              onPress={() => dispatch({ type: 'ui/navigate', screen: 'finance' })}
+            />
+            <Tile
+              align="center"
+              amountBand={band}
+              direction="in"
+              label="لك"
+              value={<Money size="inherit" fils="small" value={moneyText(forYouTotal)} direction="in" srDebt="forYou" />}
+              status={overdueReceivables.length > 0 ? (
+                <StatusBadge tone="waiting" label={overdueLine} />
+              ) : undefined}
+              onPress={() => {
+                dispatch({ type: 'ui/navigate', screen: 'finance' });
+                /* M02: «لك» تفتح «مين عليه لك» — القسم داخل «المالية»،
+                   فالنزول إليه بعد اكتمال انتقال الشاشة (حراسة jsdom:
+                   scrollIntoView قد تغيب في بيئة الاختبار). */
+                window.setTimeout(() => {
+                  const target = document.getElementById('finance-for-you');
+                  if (target && typeof target.scrollIntoView === 'function') {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }
+                }, 500);
+              }}
+            />
+          </div>
         </Section>
         {/* القرار 75 (ج.2): «طلبات اليوم والغد» سطح واحد بعنوانين فرعيين
             داخل السطح — «اليوم» بالتراكوتا (القرار 21) و«غداً» بلون

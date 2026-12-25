@@ -49,8 +49,9 @@ export function AskReplies({
   const list = normalize(options);
   const [chosen, setChosen] = useState<number | null>(null);
   /* The shape is the GROUP's: SHORT only when every option is plain and
-   * within the ceiling; one long option or any caption takes it LONG. */
-  const short = list.every((o) => (o.caption ?? '') === '' && o.label.length <= SHORT_MAX_CHARS);
+   * within the ceiling; one long option or any caption takes it LONG
+   * (a node caption is a caption whatever it renders — DIAGNOSIS 186). */
+  const short = list.every((o) => !o.caption && o.label.length <= SHORT_MAX_CHARS);
   const choose = (index: number, label: string) => {
     if (chosen !== null) return;
     setChosen(index);

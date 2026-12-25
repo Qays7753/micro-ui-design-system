@@ -247,14 +247,16 @@ describe('القرار 85 — المالية (§2.2/§2.3)', () => {
     // وبلاطتا الصندوقين الكاش والحساب (لا ثالثة لهما).
     expect(body!.querySelector('.sim-funds-wallet')).toBeNull();
     expect([...body!.querySelectorAll('.mds-tile')].filter((t) => t.textContent?.startsWith('المحفظة'))).toHaveLength(0);
-    const cashTile = [...body!.querySelectorAll('.mds-tile')].find((t) => t.textContent?.startsWith('درج الكاش'));
+    const cashTile = [...body!.querySelectorAll('.mds-tile')].find((t) => t.textContent?.startsWith('الكاش'));
     const accountTile = [...body!.querySelectorAll('.mds-tile')].find((t) => t.textContent?.startsWith('الحساب'));
     expect(cashTile).toBeTruthy();
     expect(accountTile).toBeTruthy();
-    // §2.2: الصندوق تحت الصفر — بلاطة الكاش (بيانات الاختبار أنزلته
-    // −78.750) رصيده بإشارته الحقيقية «−» بلون المشكلة من Money نفسها.
+    // §2.2: الصندوق تحت الصفر — بطاقة الكاش (بيانات الاختبار أنزلته
+    // −78.750) رصيده بإشارته الحقيقية «−» بلون المشكلة من Money نفسها،
+    // وشارة «تحت الصفر» مكان الكلمة تحت الرقم (القرار 88 §1/§5).
     expect(cashTile!.querySelector('.mds-money--below')).toBeTruthy();
     expect(cashTile!.textContent).toContain('−78.750');
+    expect(cashTile!.querySelector('.mds-tile-line .mds-status-badge')?.textContent).toBe('تحت الصفر');
 
     // §2.1: مسودة «يحتاجك» MovementRow — دائرة اتجاهها وشارة «لم يُحفظ»
     const draftRow = [...body!.querySelectorAll('.mds-movement-row')].find((r) =>
@@ -293,9 +295,9 @@ describe('القرار 85 — المالية (§2.2/§2.3)', () => {
     await press(tab);
     await settleTransition();
     const body = document.querySelector('[data-sim-screen-body="finance"]');
-    // قرار المالك: لا صف محفظة — البلاطتان وحدهما (الكاش والحساب).
+    // قرار المالك: لا صف محفظة — البطاقتان وحدهما (الكاش والحساب).
     expect(body!.querySelector('.sim-funds-wallet')).toBeNull();
-    const cashTile = [...body!.querySelectorAll('.mds-tile')].find((t) => t.textContent?.startsWith('درج الكاش'));
+    const cashTile = [...body!.querySelectorAll('.mds-tile')].find((t) => t.textContent?.startsWith('الكاش'));
     expect(cashTile).toBeTruthy();
     // §6: كل مبلغ «•••• د» بلا إشارة — ولا يُعرف صندوق تحت الصفر (ف17):
     // رصيد الكاش (−78.750 في بيانات الاختبار) مخفي بلا «−» ولا شارة.
@@ -393,8 +395,9 @@ describe('القرار 85 — الأوراق (ورقة الحركة والدين
     await press(tab);
     await settleTransition();
     // درج الكاش تحت الصفر ببيانات الاختبار: رأس الورقة «−78.750» حمراء
-    // وشارة «تحت الصفر» (الورقة من بلاطة درج الكاش — لا صف محفظة بعد اليوم)
-    const cashTile = [...document.querySelectorAll('.mds-tile')].find((t) => t.textContent?.startsWith('درج الكاش'))!;
+    // وشارة «تحت الصفر» (الورقة من بطاقة «الكاش» — لا صف محفظة بعد اليوم)
+    const cashTile = [...document.querySelectorAll('#finance-funds .mds-tile')]
+      .find((t) => t.querySelector('.mds-tile-header-label')?.textContent === 'الكاش')!;
     await press(cashTile);
     const sheet = [...document.querySelectorAll('.mds-object-sheet')].at(-1)!;
     expect(sheet.querySelector('.mds-object-header-meta .mds-money--below')).toBeTruthy();
@@ -426,7 +429,8 @@ describe('القرار 85 — الأوراق (ورقة الحركة والدين
     await act(async () => {
       await new Promise((r) => setTimeout(r, 900));
     });
-    const cashAfter = [...document.querySelectorAll('.mds-tile')].find((t) => t.textContent?.startsWith('درج الكاش'))!;
+    const cashAfter = [...document.querySelectorAll('#finance-funds .mds-tile')]
+      .find((t) => t.querySelector('.mds-tile-header-label')?.textContent === 'الكاش')!;
     expect(cashAfter.querySelector('.mds-money--below')).toBeNull();
     expect(cashAfter.textContent).toContain('21.250');
     // وفي «الحركات»: شارة العبور زالت (رجع الصندوق — §2.1)

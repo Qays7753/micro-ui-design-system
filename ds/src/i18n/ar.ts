@@ -1359,9 +1359,9 @@ export const arBase = {
   'title.checkbox': { kind: 'title', text: 'مربع الاختيار' },
   'steps-count': { kind: 'screen-reader', text: '{n} خطوات' },
   'photo.crop.hint': { kind: 'screen-reader', text: 'حرّك الصورة بإصبعك، والأسهم تحرّك، وزرا زائد وناقص يكبّران' },
-  'photo.crop.zoom': { kind: 'label', text: 'التكبير' },
-  'photo.crop.zoomIn': { kind: 'label', text: 'كبّر' },
-  'photo.crop.zoomOut': { kind: 'label', text: 'صغّر' }
+  'photo.crop.zoom': { kind: 'screen-reader', text: 'التكبير' },
+  'photo.crop.zoomIn': { kind: 'screen-reader', text: 'كبّر' },
+  'photo.crop.zoomOut': { kind: 'screen-reader', text: 'صغّر' }
 } as const;
 
 // --- Domains (plan B, stage 5): ar-domains.ts, one linking line (PLAN-B) ---
