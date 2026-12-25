@@ -231,7 +231,12 @@ export const MOTION = {
   "drag-lift": {
     "scale": 1.04,
     "elevation": "float"
-  }
+  },
+  "bell-swing": {
+    "ms": 480,
+    "from-deg": 14
+  },
+  "start-art-welcome-cycle": 10000
 } as const;
 
 /** §8.3 — رموز أخرى تضيفها طبقة الحركة (مقاسة من عائلاتها في tokens.json). */

@@ -48,6 +48,7 @@ export function Tile({
   direction,
   status,
   amountBand,
+  empty = false,
   landed,
   onLandedEnd,
   onPress,
@@ -118,6 +119,11 @@ export function Tile({
      * value itself is the host's Money node (size="inherit"). */
     align === 'center' ? 'mds-tile--center' : '',
     amountBand ? `mds-tile--amount-${amountBand}` : '',
+    /* القرار 89 (micro-r3-2/5-funds §2/§8 — MICRO-FUNDS-1.0): the
+     * EMPTY ghost — the dashed frame that keeps the second fund's
+     * place («أضف الحساب»/«افصل الحساب»). CSS anatomy only; the word
+     * and the sub-line are the label and the trailing. */
+    empty ? 'mds-tile--empty' : '',
     isPressed ? 'mds-tile--pressed' : '',
     disabled ? 'mds-tile--disabled' : '',
     className,
@@ -159,6 +165,25 @@ export function Tile({
       {...rowMotionAttrs({ landed })}
       {...rest}
     >
+      {empty ? (
+        /* القرار 89 (micro-r3-2/5-funds §2 — MICRO-FUNDS-1.0): the ghost
+         * card — the icon and the word (label) on one centered row, the
+         * sub-line (trailing) under it, all inside the dashed frame; NO
+         * name row, NO value slot, NO word-line reservation (the ghost
+         * reads nothing — it IS the action: «أضف الحساب»/«افصل الحساب»). */
+        <span className="mds-tile-ghost">
+          <span className="mds-tile-ghost-main">
+            {leading ? (
+              <span className="mds-tile-ghost-icon" aria-hidden="true">{leading}</span>
+            ) : null}
+            <span className="mds-tile-ghost-word">{label}</span>
+          </span>
+          {trailing ? (
+            <span className="mds-tile-ghost-sub mds-type-caption">{IsolatedText({ text: trailing })}</span>
+          ) : null}
+        </span>
+      ) : (
+      <>
       <span className="mds-tile-header">
         {mark ? <span className="mds-tile-header-icon" aria-hidden="true">{mark}</span> : null}
         <span className="mds-tile-header-label mds-type-label">{label}</span>
@@ -223,6 +248,8 @@ export function Tile({
           </span>
         ) : null}
       </span>
+      </>
+      )}
     </button>
   );
 }

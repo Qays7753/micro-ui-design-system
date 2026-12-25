@@ -115,6 +115,23 @@ export const arBase = {
   // NotificationCenter (BATCH2-SPECS §1.23): the «سابقاً» group title
   // and the empty sheet's one sentence (§1.23-8: اليوم، سابقاً).
   'notify.earlier': { kind: 'title', text: 'سابقاً' },
+  /* micro-r4/1-notifications §3/§7 (دفعة 0.21.0): صفحة الإشعارات. */
+  'notify.yesterday': { kind: 'title', text: 'أمس' },
+  'notify.markAllRead': { kind: 'button', text: 'اجعل الكل مقروءاً' },
+  'notify.emptyPage': { kind: 'empty', text: 'لا إشعارات بعد' },
+  'notifications.countBell': { kind: 'badge', text: 'جرس العدّ — الدائرة 18 والرنّة' },
+  'notifications.arrive': { kind: 'button', text: 'وصل إشعار' },
+  'toast.topCard': { kind: 'badge', text: 'البطاقة النازلة من الأعلى (§6)' },
+  'notify.emptyOwnerHint': { kind: 'help', text: 'ما يصير من طلبات ودفعات يصلك هنا أولاً.' },
+  'notify.pageDemo': { kind: 'badge', text: 'الصفحة — بلا ورقة (دفعة 0.21.0)' },
+  'notify.pageReset': { kind: 'button', text: 'أعد العينة' },
+  'notify.pageApproved': { kind: 'sentence', text: 'وافقت. تأكد الحجز.' },
+  'notify.pageAllFine': { kind: 'sentence', text: 'كل شيء سليم.' },
+  'notify.approveAt': { kind: 'button', text: 'وافق بـ {price} د' },
+  'notify.reject': { kind: 'button', text: 'ارفض' },
+  'notify.allFine': { kind: 'button', text: 'كل شيء سليم' },
+  'notify.problem': { kind: 'button', text: 'فيه مشكلة' },
+  'notify.dueIn': { kind: 'badge', text: 'ينتهي بعد {minutes} دقيقة' },
   'notify.empty': { kind: 'empty', text: 'الإشعارات تظهر هنا.' },
   'ask.placeholder': { kind: 'placeholder', text: 'اسأل مايكرو' },
   'ask.amountLabel': { kind: 'badge', text: 'السؤال' },
@@ -583,6 +600,9 @@ export const arBase = {
   'lab.moneyTilesZero': { kind: 'help', text: 'صفر معروف ولا أحد عليه لك' },
   'lab.moneyTilesLoading': { kind: 'help', text: 'تحميل — هيكل للمبلغ والاسم والأيقونة ظاهران' },
   'lab.moneyTilesBig': { kind: 'help', text: 'أرقام كبيرة — الشريط c' },
+  'lab.moneyTilesEmpty': { kind: 'help', text: 'صندوق واحد (89) — مكان الثاني إطار متقطع' },
+  'lab.fundsGhostWord': { kind: 'button', text: 'أضف الحساب' },
+  'lab.fundsGhostSub': { kind: 'help', text: 'بنك أو محفظة' },
   'lab.moneyTilesNoOne': { kind: 'caption', text: 'لا أحد' },
   'lab.moneyTilesWriteBalance': { kind: 'caption', text: 'اكتب رصيدك' },
   'lab.moneyTilesUnsaved': { kind: 'caption', text: 'حركة لم تُحفظ' },
@@ -1034,6 +1054,23 @@ export const arBase = {
   'orders.showAsList': { kind: 'button', text: 'اعرض كقائمة' },
   'orders.showAsCalendar': { kind: 'button', text: 'اعرض كتقويم' },
   'orders.ordersOfDay': { kind: 'title', text: 'طلبات {day}' },
+  /* صف الأدوات (micro-r3-2/1-orders §1 + micro-r3-2/3-market §1.3،
+     دفعة 0.21.0): كلمات مختبر المكوّن وصف السوق. */
+  'toolRow.group': { kind: 'title', text: 'أدوات الطلبات' },
+  'toolRow.marketGroup': { kind: 'title', text: 'أدوات السوق' },
+  'toolRow.calendarMode': { kind: 'badge', text: 'وضع التقويم' },
+  'toolRow.listMode': { kind: 'badge', text: 'وضع القائمة' },
+  'toolRow.marketRow': { kind: 'badge', text: 'صف السوق' },
+  'toolRow.location': { kind: 'button', text: 'كل الأردن' },
+  'toolRow.saved': { kind: 'button', text: 'المحفوظة' },
+  'toolRow.myAds': { kind: 'button', text: 'إعلاناتي' },
+  'toolRow.products': { kind: 'button', text: 'المنتجات' },
+  'toolRow.addOrder': { kind: 'button', text: 'أضف طلباً' },
+  /* 0.21.0 (MICRO-CARS-1.0 + §2.2): كلمات مختبر خلايا الفلاتر. */
+  'filter.carTypes': { kind: 'sentence', text: 'أنواع السيارات السبع — القائمة 288 والاسم القصير في الخلية' },
+  'filter.marketCells': { kind: 'sentence', text: 'فلاتر السوق — القائمة 216' },
+  'filter.branch': { kind: 'caption', text: 'الفرع' },
+  'filter.clearBranch': { kind: 'option', text: 'أي فرع' },
   'lab.h.objectRow': { kind: 'title', text: 'صف في قائمة' },
   'lab.h.objectCard': { kind: 'title', text: 'بطاقة كائن موسّعة' },
   'lab.h.metric': { kind: 'title', text: 'الرقم البطل' },
@@ -1326,7 +1363,11 @@ export const arBase = {
   'state.manageForm': { kind: 'badge', text: 'نموذج مانج' },
   'state.fractionFull': { kind: 'badge', text: 'خانات كاملة' },
   'title.checkbox': { kind: 'title', text: 'مربع الاختيار' },
-  'steps-count': { kind: 'label', text: '{n} خطوات' }
+  'steps-count': { kind: 'screen-reader', text: '{n} خطوات' },
+  'photo.crop.hint': { kind: 'screen-reader', text: 'حرّك الصورة بإصبعك، والأسهم تحرّك، وزرا زائد وناقص يكبّران' },
+  'photo.crop.zoom': { kind: 'screen-reader', text: 'التكبير' },
+  'photo.crop.zoomIn': { kind: 'screen-reader', text: 'كبّر' },
+  'photo.crop.zoomOut': { kind: 'screen-reader', text: 'صغّر' }
 } as const;
 
 // --- Domains (plan B, stage 5): ar-domains.ts, one linking line (PLAN-B) ---
@@ -1406,6 +1447,9 @@ export const pluralNouns = {
   quotes: { zero: 'لا عروض', one: 'عرض واحد', two: 'عرضان', few: 'عروض', many: 'عرض' },
   results: { zero: 'لا نتائج', one: 'نتيجة واحدة', two: 'نتيجتان', few: 'نتائج', many: 'نتيجة' },
   unread: { zero: 'لا شيء غير مقروء', one: 'غير مقروء واحد', two: 'غير مقروءان', few: 'غير مقروءة', many: 'غير مقروءة' },
+  // micro-r4/1-notifications §2 (دفعة 0.21.0): «الإشعارات، 3 جديدة» —
+  // الجدد منذ آخر فتح، لا غير المقروء.
+  newNotifications: { zero: 'لا جديدة', one: 'واحد جديد', two: 'اثنان جديدان', few: 'جديدة', many: 'جديدة' },
   // MonthGrid (§3.5-7): the counted items of a day in a cell's name.
   dayItems: { zero: 'لا عناصر', one: 'عنصر واحد', two: 'عنصران', few: 'عناصر', many: 'عنصر' },
   // MICRO-ORDERS-CALENDAR أ5/ج5 (tile): the orders calendar's own count

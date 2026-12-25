@@ -31,9 +31,11 @@ async function press(el: Element) {
   fireEvent.pointerDown(target, { pointerId: 1 });
   fireEvent.pointerUp(target, { pointerId: 1 });
   // MAIN-SCREENS بلاطات الإجراءات تعتمد click الأصلي للتفعيل (usePress
-  // للطلاء وحده) — والتلبم الحقيقي يولّد click، فنطلقه هنا أيضًا (خامل
-  // عند أزرار usePress إذ لا onClick لها).
-  fireEvent.click(target);
+  // للطلاء وحده) — واللمس الحقيقي يولّد click بصورة تفصيل ≥ 1 (أصداء
+  // اللمسة) فنطلقه كذلك: فحص ف1 في usePress يتجاهله حتماً (البند 199 —
+  // تفصيل 0 كان يسلك مسار المفاتيح ويعتمد على نافذة 100ms تنقضي
+  // عشوائياً تحت الضغط)، وclick الأصلي عند البلاطات يعمل كما هو.
+  fireEvent.click(target, { detail: 1 });
   await act(async () => {
     await new Promise((r) => setTimeout(r, 60));
   });

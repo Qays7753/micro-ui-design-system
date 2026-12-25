@@ -514,3 +514,53 @@
     min-height: 0;
   }
 }
+
+/* ============================================================
+ * القرار 89 (micro-r3-2/5-funds §2/§8 — MICRO-FUNDS-1.0): the
+ * EMPTY ghost — the dashed frame that keeps the second fund's
+ * place («أضف الحساب» F02 / «افصل الحساب» F05). The frame is 2
+ * dashed on-anchor-secondary with NO background, the word and the
+ * sub-line in the middle; the card stays pressable so no separate
+ * add/split button exists. Rides the money-tile geometry.
+ * ========================================================== */
+
+.mds-tile.mds-tile--empty {
+  background: none;
+  border: var(--mds-border-money-tile-empty) dashed var(--mds-color-on-anchor-secondary);
+}
+
+/* §2: the icon and the word on ONE centered row, the sub-line under
+   it — the ghost's whole content in the middle of the card (the
+   money-tile floor/padding/radius ride the center class). */
+.mds-tile--empty .mds-tile-ghost {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--mds-space-4);
+  min-height: 0;
+  width: 100%;
+}
+
+.mds-tile--empty .mds-tile-ghost-main {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+}
+
+.mds-tile--empty .mds-tile-ghost-icon svg {
+  width: var(--mds-size-money-tile-icon);
+  height: var(--mds-size-money-tile-icon);
+  color: var(--mds-color-brand-text);
+}
+
+.mds-tile--empty .mds-tile-ghost-word {
+  font-family: var(--mds-type-money-tile-ghost-font);
+  font-size: var(--mds-type-money-tile-ghost-size);
+  line-height: var(--mds-type-money-tile-ghost-line);
+  font-weight: var(--mds-type-money-tile-ghost-weight);
+  color: var(--mds-color-brand-text);
+}
+
+.mds-tile--empty .mds-tile-ghost-sub {
+  color: var(--mds-color-text-secondary);
+}

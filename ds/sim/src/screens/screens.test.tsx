@@ -247,11 +247,24 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(convertBtn.querySelector('svg')).toBeTruthy(); // أيقونة الدرج §2.2
     const tiles = [...document.querySelectorAll('.mds-tile-grid .mds-tile')];
     expect(tiles.length).toBe(4);
-    // ف8 (79أ): بلا size.tile-height — المربعات الأربعة بارتفاع المحتوى
-    // (الرمز يبقى لغير هذا الاستعمال).
-    expect(tiles.filter((el) => el.classList.contains('mds-tile--height-content')).length).toBe(4);
-    expect(tiles.filter((el) => el.textContent?.includes('درج الكاش')).length).toBe(1);
-    expect(tiles.filter((el) => el.textContent?.includes('الحساب')).length).toBe(1);
+    // القرار 88 (بطاقات المال §1/§6): البطاقات الأربع بطاقات مال —
+    // align="center" (الرقم هو البطاقة: المبلغ وسطها وسطر الكلمة
+    // المحجوز تحته) بلا ارتفاع 23.9 المفروض (أرضية 136 من متغير
+    // size.money-tile-height)، والاستدارة 20 للكل (corner="none":
+    // زوايا الشبكة القديمة 78ب تُلغى)، والشريط واحد للأربعة من أطول
+    // مبلغ (§2 — رصيدا الصندوقين ومجموعا «لك» و«عليك»، وأطولها هنا
+    // 1,472.000 د ≤ 9,999 فيكون a).
+    expect(tiles.filter((el) => el.classList.contains('mds-tile--center')).length).toBe(4);
+    expect(tiles.filter((el) => el.classList.contains('mds-tile--height-content')).length).toBe(0);
+    expect(tiles.filter((el) => el.getAttribute('data-ds-corner') === 'none').length).toBe(4);
+    expect(tiles.filter((el) => el.classList.contains('mds-tile--amount-a')).length).toBe(4);
+    // §3/M01: الأسماء — «الكاش» و«الحساب» (الاسم الكامل «درج الكاش»
+    // يبقى في وصف الحركات وورقة الصندوق)، والمبلغ Money بمقاس inherit
+    // وفلس صغير، والمسودة «حركة لم تُحفظ» مكان نقطة 79أ القديمة.
+    expect(tiles.filter((el) => el.querySelector('.mds-tile-header-label')?.textContent === 'الكاش').length).toBe(1);
+    expect(tiles.filter((el) => el.querySelector('.mds-tile-header-label')?.textContent === 'الحساب').length).toBe(1);
+    expect(tiles.filter((el) => el.textContent?.includes('حركة لم تُحفظ')).length).toBe(1); // مسودة draft-1 على الكاش
+    expect(tiles.filter((el) => el.querySelector('.mds-tile-value .mds-money--fils-small')).length).toBe(4);
     expect(tiles.filter((el) => el.textContent?.includes('تحويل')).length).toBe(0);
     // بلا أحمر ولا أخضر: لا قيمة بلون المشكلة في الشبكة كلها (السالب
     // بإشارته الحقيقية وباللون نفسه — 79أ «الحالات»).
@@ -346,11 +359,11 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(viaMoney(1_472_000)).toBe('1,472.000');
     expect(forYouTile.textContent).toContain(viaMoney(82_500));
     expect(againstTile.textContent).toContain(viaMoney(1_472_000));
-    // الوصف بصياغة سليمة بالعدد المعزول على النمط نفسه في المربعين:
-    // «عند 3 عملاء» و«عند 4 موردين» — لا «لـ4 موردين» بلام ملتصقة.
-    expect(forYouTile.textContent).toContain('عند 3 عملاء');
-    expect(againstTile.textContent).toContain('عند 4 موردين');
-    expect(againstTile.textContent).not.toContain('لـ4');
+    // الوصف بصياغة القرار 88 §3/M01 في البطاقتين: «عند 3 زبائن»
+    // و«لـ4 مورّدين» — اللام في مورّدين كما في المواصفة نفسها، والعدد
+    // معزول بسطر الكلمة في المكتبة (IsolatedText).
+    expect(forYouTile.textContent).toContain('عند 3 زبائن');
+    expect(againstTile.textContent).toContain('لـ4 مورّدين');
     // ف3: المجموعان مرة واحدة في الشاشة — لا خلايا P3 تحملهما ثانيةً
     // (قسم «لك وعليك» حُذف).
     expect(document.querySelectorAll('.sim-p3-cells').length).toBe(0);
@@ -360,21 +373,21 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(anyMovementValue.textContent).toMatch(/\.000|\.250|\.500|\.750/);
   });
 
-  test('القرار 78ب + 79أ: زوايا شبكة «فلوسك» الأربع بالموضع — الشبكة كلها مربع واحد كالشعار', async () => {
+  test('القرار 88 §6: زوايا شبكة «فلوسك» الملغاة — الاستدارة 20 في الأربع كلها لا زوايا الشعار', async () => {
     await enterOwner();
     await press(screen.getAllByText('المالية')[0]!);
     await settleTransition();
-    // بلاطات الشبكة بترتيبها: درج الكاش ثم الحساب ثم «لك» ثم «عليك» —
-    // corner="auto" (البند 160): الموضع من شبكة المكتبة .mds-tile-grid
-    // نفسها (بعد إصلاح 152) — كل بلاطة زاويتها الخارجية، وفي العمود
-    // الواحد بخط 200% الأول زاويتاه العلويتان والأخير السفليتان.
+    // بطاقات المال الأربع بترتيبها: الكاش ثم الحساب ثم «لك» ثم «عليك» —
+    // corner="none" في الأربع كلها: زوايا الشبكة القديمة (78ب: الخارجية
+    // 28 والباقي 8) تُلغى بقرار المالك في القرار 88 §6 («الاستدارة 20
+    // للكل»)، ولا tone يدوي فيركب (صنف البطاقة نفسه يملك الحد).
     const corners = [...document.querySelectorAll('.mds-tile-grid .mds-tile')].map(
       (t) => t.getAttribute('data-ds-corner'),
     );
-    expect(corners).toEqual(['auto', 'auto', 'auto', 'auto']);
-    // لا tone يدوي (auto يغلب tone؛ الزاوية من الموضع وحده).
+    expect(corners).toEqual(['none', 'none', 'none', 'none']);
+    // لا tone يدوي (corner يغلب tone — لا صنف mds-tile--start إطلاقاً).
     expect(document.querySelectorAll('.mds-tile-grid .mds-tile--start').length).toBe(0);
-    // المحفظة ليست بلاطة أصلاً (79أ: صف تحت الشبكة) فلا تحمل زاوية.
+    // المحفظة ليست بطاقة أصلاً (قرار المالك: صندوقان فقط).
     expect(document.querySelector('.sim-funds-wallet .mds-tile')).toBeNull();
   });
 

@@ -220,3 +220,150 @@ describe('NotificationCenter #46 — the spec’s own example fits on 360', () =
     expect(css).toMatch(/\.mds-notification-row \.mds-object-row-end \{[^}]*position: absolute/s);
   });
 });
+
+describe('NotificationCenter variant="page" (micro-r4/1-notifications §1–§7)', () => {
+  afterEach(() => cleanup());
+
+  const pageItems: readonly NotificationItem[] = [
+    {
+      value: 'offer-1',
+      label: <>وافق <strong>عمر الزعبي</strong> بسعر 4 د</>,
+      media: <img alt="" src="driver.png" />,
+      stamp: <span />,
+      context: 'طلب 1203 · عمّان',
+      time: 'الآن',
+      mode: 'today',
+      unread: true,
+      actions: [{ label: 'وافق بـ 4 د', onPress: () => {} }, { label: 'ارفض', onPress: () => {} }],
+      due: 'ينتهي بعد 50 دقيقة',
+    },
+    {
+      value: 'order-1198',
+      label: 'طلب جديد من سلمى الحوراني',
+      media: <span />,
+      context: 'الزبالة · غداً',
+      time: 'قبل 10 دقائق',
+      mode: 'today',
+      unread: true,
+    },
+    {
+      value: 'pay-6',
+      label: 'وصلت دفعة من رنا العبادي',
+      time: 'أمس 9:30 ص',
+      mode: 'yesterday',
+      result: 'وافقت. تأكد الحجز.',
+    },
+  ];
+
+  it('§1: renders a normal PAGE — no Sheet, three temporal groups in the spec order', () => {
+    const { container } = render(
+      <NotificationCenter variant="page" items={pageItems} onDismiss={() => {}} />,
+    );
+    expect(container.querySelector('.mds-sheet')).toBeNull();
+    expect(container.querySelector('.mds-notification-center--page')).not.toBeNull();
+    const heads = Array.from(container.querySelectorAll('.mds-notification-head-title'));
+    // «اليوم» ثم «أمس» (§3) — the earlier group has no items here
+    expect(heads.map((h) => h.textContent)).toEqual(['اليوم', 'أمس']);
+    // §3: NO count beside the page's titles
+    expect(container.querySelector('.mds-notification-head-count')).toBeNull();
+  });
+
+  it('§3: «اجعل الكل مقروءاً» rides the FIRST title at two or more unread, and clears them together', () => {
+    const onMarkAllRead = vi.fn();
+    const { container } = render(
+      <NotificationCenter variant="page" items={pageItems} onDismiss={() => {}} onMarkAllRead={onMarkAllRead} />,
+    );
+    const markAll = container.querySelector('.mds-notification-mark-all') as HTMLElement;
+    expect(markAll).not.toBeNull();
+    expect(container.querySelectorAll('.mds-notification-page-dot')).toHaveLength(2);
+    fireEvent.pointerDown(markAll, { pointerId: 1, clientX: 4, clientY: 4 });
+    fireEvent.pointerUp(markAll, { pointerId: 1 });
+    expect(onMarkAllRead).toHaveBeenCalledTimes(1);
+    // the dots disappear together, no confirmation
+    expect(container.querySelectorAll('.mds-notification-page-dot')).toHaveLength(0);
+  });
+
+  it('§4: the row anatomy — media, stamp, context, due, the two buttons (first filled), the time', () => {
+    const { container } = render(
+      <NotificationCenter variant="page" items={pageItems} onDismiss={() => {}} />,
+    );
+    const row = container.querySelector('.mds-notification-page-row') as HTMLElement;
+    expect(row.querySelector('.mds-notification-media img')).not.toBeNull();
+    // the stamp is decoration (aria-hidden — the sentence carries the news)
+    expect(row.querySelector('.mds-notification-stamp')?.getAttribute('aria-hidden')).toBe('true');
+    expect(row.querySelector('.mds-notification-context')?.textContent).toContain('طلب 1203');
+    expect(row.querySelector('.mds-notification-due')?.textContent).toContain('50 دقيقة');
+    const actions = row.querySelectorAll('.mds-notification-action');
+    expect(actions).toHaveLength(2);
+    expect(actions[0]!.className).toContain('mds-notification-action--filled');
+    expect(actions[1]!.className).toContain('mds-notification-action--gray');
+    expect(row.querySelector('.mds-notification-time')?.textContent).toBe('الآن');
+  });
+
+  it('§4/N04: a decided notification shows the result line instead of its buttons', () => {
+    const { container } = render(
+      <NotificationCenter variant="page" items={pageItems} onDismiss={() => {}} />,
+    );
+    const rows = container.querySelectorAll('.mds-notification-page-row');
+    const decided = rows[rows.length - 1] as HTMLElement;
+    expect(decided.querySelector('.mds-notification-result')?.textContent).toContain('وافقت');
+    expect(decided.querySelector('.mds-notification-action')).toBeNull();
+  });
+
+  it('§4: a button press fires it AND makes the notification read; the row press opens the screen', () => {
+    const onAction = vi.fn();
+    const onPress = vi.fn();
+    const { container } = render(
+      <NotificationCenter
+        variant="page"
+        items={[
+          {
+            value: 'offer-9',
+            label: 'وافق خالد بسعر 5 د',
+            unread: true,
+            mode: 'today',
+            actions: [{ label: 'وافق بـ 5 د', onPress: onAction }],
+          },
+        ]}
+        onPress={onPress}
+        onDismiss={() => {}}
+      />,
+    );
+    const row = container.querySelector('.mds-notification-page-row') as HTMLElement;
+    expect(row.querySelector('.mds-notification-page-dot')).not.toBeNull();
+    const button = row.querySelector('.mds-notification-action') as HTMLElement;
+    fireEvent.pointerDown(button, { pointerId: 1, clientX: 6, clientY: 6 });
+    fireEvent.pointerUp(button, { pointerId: 1 });
+    expect(onAction).toHaveBeenCalledTimes(1);
+    // §3: read by pressing a button in it — the dot extinguishes
+    expect(container.querySelector('.mds-notification-page-dot')).toBeNull();
+    // the row's own press opens the screen (§4: always, with or without buttons)
+    fireEvent.pointerDown(row, { pointerId: 1, clientX: 6, clientY: 6 });
+    fireEvent.pointerUp(row, { pointerId: 1 });
+    expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it('§7: empty rests the bell drawing and the role line; loading rests five skeleton rows', () => {
+    const { container: emptyDom } = render(
+      <NotificationCenter variant="page" items={[]} state="empty" emptyHint="لسا ما وصلك شي" onDismiss={() => {}} />,
+    );
+    expect(emptyDom.querySelector('.mds-notification-page-empty')?.textContent).toContain('لا إشعارات بعد');
+    expect(emptyDom.querySelector('.mds-notification-page-empty-hint')?.textContent).toBe('لسا ما وصلك شي');
+    expect(emptyDom.querySelector('.mds-notification-page-empty-mark')).not.toBeNull();
+    const { container: loadingDom } = render(
+      <NotificationCenter variant="page" items={[]} state="loading" onDismiss={() => {}} />,
+    );
+    expect(loadingDom.querySelectorAll('.mds-notification-skel-row')).toHaveLength(5);
+    expect(loadingDom.querySelector('[aria-busy="true"]')).not.toBeNull();
+  });
+
+  it('§10/§4 sizes: the buttons 40 inside 48, the media 44, the dot 10, the card radius 20 — all tokens', () => {
+    const css = readFileSync(join(__dirname, 'NotificationCenter.css'), 'utf8');
+    expect(css).toContain('block-size: var(--mds-size-notification-action)');
+    expect(css).toContain('min-height: var(--mds-size-touch-min)');
+    expect(css).toContain('inline-size: var(--mds-size-notification-media)');
+    expect(css).toContain('inline-size: var(--mds-size-notification-dot)');
+    expect(css).toContain('border-radius: var(--mds-radius-notification-card)');
+    expect(NotificationCenterStates).toContain('page');
+  });
+});

@@ -494,4 +494,44 @@ describe('Tile — القرار 88 (بطاقات المال، MICRO-MONEY-TILES-
     const stack = css.match(/@container \(max-width: 13rem\) \{[\s\S]*?\.mds-tile-grid > \.mds-tile\.mds-tile--center \{[^}]*\}/)?.[0] ?? '';
     expect(stack).toContain('min-height: 0');
   });
+
+  it('القرار 89 §2: empty draws the dashed ghost — the icon and the word centered, the sub-line under, no value slot and no name row', () => {
+    const onPress = vi.fn();
+    const { container } = render(
+      <Tile
+        align="center"
+        corner="none"
+        empty
+        label="أضف الحساب"
+        leading={<NavTodayIcon />}
+        trailing="بنك أو محفظة"
+        onPress={onPress}
+      />,
+    );
+    const tile = container.querySelector('.mds-tile')!;
+    expect(tile.classList.contains('mds-tile--empty')).toBe(true);
+    // the ghost anatomy: icon + word on one row, the sub-line under it
+    expect(container.querySelector('.mds-tile-ghost-word')?.textContent).toBe('أضف الحساب');
+    expect(container.querySelector('.mds-tile-ghost-icon svg')).toBeTruthy();
+    expect(container.querySelector('.mds-tile-ghost-sub')?.textContent).toContain('بنك أو محفظة');
+    // no name row, no value slot, no reserved word line — the ghost reads nothing
+    expect(container.querySelector('.mds-tile-header')).toBeNull();
+    expect(container.querySelector('.mds-tile-value')).toBeNull();
+    expect(container.querySelector('.mds-tile-line')).toBeNull();
+    // pressable — the ghost IS the action (no separate add/split button)
+    fireEvent.click(tile);
+    expect(onPress).toHaveBeenCalled();
+    expect(TileStates).toContain('moneyEmpty');
+  });
+
+  it('القرار 89 §2: the ghost frame from the tokens — 2 dashed on-anchor-secondary with no background', () => {
+    const css = readFileSync(join(__dirname, 'Tile.css'), 'utf8');
+    const root = css.match(/\.mds-tile\.mds-tile--empty \{[^}]*\}/s)?.[0] ?? '';
+    expect(root).toContain('background: none');
+    expect(root).toContain('var(--mds-border-money-tile-empty) dashed var(--mds-color-on-anchor-secondary)');
+    // the word's own trio rides the ghost word (brand-text in CSS)
+    const word = css.match(/\.mds-tile--empty \.mds-tile-ghost-word \{[^}]*\}/s)?.[0] ?? '';
+    expect(word).toContain('var(--mds-type-money-tile-ghost-size)');
+    expect(word).toContain('var(--mds-color-brand-text)');
+  });
 });

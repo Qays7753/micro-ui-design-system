@@ -2897,3 +2897,12 @@ button.sim-later--tap {
   color: var(--mds-color-text-secondary);
   margin-block: var(--mds-space-4) var(--mds-space-8);
 }
+
+/* القرار 88 (بطاقات المال §3/M06 — MICRO-MONEY-TILES-1.0): صندوق واحد —
+   «الكاش» بعرض الصف كله فوق «لك» و«عليك». خطّا الشبكة (1 و-) من بنية
+   الشبكة نفسها لا قيمة تصميم، وشبكة المكتبة عمودان minmax(0,1fr) —
+   الصنف من المضيف على البطاقة الأولى وحده. (بذرّة 0.20.0 صندوقان،
+   والصنف لا يركب إلا حين يصبح الصندوق واحداً.) */
+#finance-funds .mds-tile-grid > .sim-money-tile-span-row {
+  grid-column: 1 / -1;
+}

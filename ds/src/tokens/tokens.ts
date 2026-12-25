@@ -283,6 +283,12 @@ export const tokens = {
       "line": 34,
       "weight": 500
     },
+    "money-tile-ghost": {
+      "font": "text",
+      "size": 15,
+      "line": 22,
+      "weight": 600
+    },
     "money-fils-small-size": "68%",
     "money-fils-small-weight": "500",
     "money-fils-small-opacity": "0.9",
@@ -291,6 +297,36 @@ export const tokens = {
       "size": 32,
       "line": 42,
       "weight": 600
+    },
+    "notification-line": {
+      "font": "text",
+      "size": 15,
+      "line": 24,
+      "weight": 400
+    },
+    "notification-line-strong": {
+      "font": "text",
+      "size": 15,
+      "line": 24,
+      "weight": 500
+    },
+    "notification-name": {
+      "font": "text",
+      "size": 15,
+      "line": 24,
+      "weight": 700
+    },
+    "notification-name-read": {
+      "font": "text",
+      "size": 15,
+      "line": 24,
+      "weight": 600
+    },
+    "notification-time": {
+      "font": "text",
+      "size": 12,
+      "line": 16,
+      "weight": 400
     }
   },
   "space": [
@@ -387,7 +423,9 @@ export const tokens = {
     "entity-44": 10,
     "entity-64": 14,
     "nested-min": 4,
-    "money-tile": 20
+    "money-tile": 20,
+    "photo-crop-square": "22%",
+    "notification-card": 20
   },
   "border": {
     "hairline": 1,
@@ -400,7 +438,8 @@ export const tokens = {
     "underline": 1,
     "underline-offset": 3,
     "signal-line": 2,
-    "track-line": 2
+    "track-line": 2,
+    "money-tile-empty": 2
   },
   "elevation": {
     "surface": "none",
@@ -597,7 +636,18 @@ export const tokens = {
     "start-art-three-cards-short-h": 116,
     "start-choice-short-h": 76,
     "start-short-viewport": 700,
-    "start-short-viewport-floor": 600
+    "start-short-viewport-floor": 600,
+    "menu-width": 216,
+    "menu-width-wide": 288,
+    "notification-media": 44,
+    "notification-stamp": 22,
+    "notification-stamp-icon": 12,
+    "notification-count": 18,
+    "notification-dot": 10,
+    "photo-crop-frame": 296,
+    "photo-crop-frame-short": 48,
+    "photo-crop-move": 8,
+    "notification-action": 40
   },
   "motion": {
     "duration": {
@@ -819,7 +869,12 @@ export const tokens = {
     "drag-lift": {
       "scale": 1.04,
       "elevation": "float"
-    }
+    },
+    "bell-swing": {
+      "ms": 480,
+      "from-deg": 14
+    },
+    "start-art-welcome-cycle": 10000
   },
   "breakpoint": {
     "phone-min": 360,

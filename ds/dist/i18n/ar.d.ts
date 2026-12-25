@@ -252,6 +252,70 @@ export declare const arBase: {
         readonly kind: "title";
         readonly text: "سابقاً";
     };
+    readonly 'notify.yesterday': {
+        readonly kind: "title";
+        readonly text: "أمس";
+    };
+    readonly 'notify.markAllRead': {
+        readonly kind: "button";
+        readonly text: "اجعل الكل مقروءاً";
+    };
+    readonly 'notify.emptyPage': {
+        readonly kind: "empty";
+        readonly text: "لا إشعارات بعد";
+    };
+    readonly 'notifications.countBell': {
+        readonly kind: "badge";
+        readonly text: "جرس العدّ — الدائرة 18 والرنّة";
+    };
+    readonly 'notifications.arrive': {
+        readonly kind: "button";
+        readonly text: "وصل إشعار";
+    };
+    readonly 'toast.topCard': {
+        readonly kind: "badge";
+        readonly text: "البطاقة النازلة من الأعلى (§6)";
+    };
+    readonly 'notify.emptyOwnerHint': {
+        readonly kind: "help";
+        readonly text: "ما يصير من طلبات ودفعات يصلك هنا أولاً.";
+    };
+    readonly 'notify.pageDemo': {
+        readonly kind: "badge";
+        readonly text: "الصفحة — بلا ورقة (دفعة 0.21.0)";
+    };
+    readonly 'notify.pageReset': {
+        readonly kind: "button";
+        readonly text: "أعد العينة";
+    };
+    readonly 'notify.pageApproved': {
+        readonly kind: "sentence";
+        readonly text: "وافقت. تأكد الحجز.";
+    };
+    readonly 'notify.pageAllFine': {
+        readonly kind: "sentence";
+        readonly text: "كل شيء سليم.";
+    };
+    readonly 'notify.approveAt': {
+        readonly kind: "button";
+        readonly text: "وافق بـ {price} د";
+    };
+    readonly 'notify.reject': {
+        readonly kind: "button";
+        readonly text: "ارفض";
+    };
+    readonly 'notify.allFine': {
+        readonly kind: "button";
+        readonly text: "كل شيء سليم";
+    };
+    readonly 'notify.problem': {
+        readonly kind: "button";
+        readonly text: "فيه مشكلة";
+    };
+    readonly 'notify.dueIn': {
+        readonly kind: "badge";
+        readonly text: "ينتهي بعد {minutes} دقيقة";
+    };
     readonly 'notify.empty': {
         readonly kind: "empty";
         readonly text: "الإشعارات تظهر هنا.";
@@ -3440,6 +3504,62 @@ export declare const arBase: {
         readonly kind: "title";
         readonly text: "طلبات {day}";
     };
+    readonly 'toolRow.group': {
+        readonly kind: "title";
+        readonly text: "أدوات الطلبات";
+    };
+    readonly 'toolRow.marketGroup': {
+        readonly kind: "title";
+        readonly text: "أدوات السوق";
+    };
+    readonly 'toolRow.calendarMode': {
+        readonly kind: "badge";
+        readonly text: "وضع التقويم";
+    };
+    readonly 'toolRow.listMode': {
+        readonly kind: "badge";
+        readonly text: "وضع القائمة";
+    };
+    readonly 'toolRow.marketRow': {
+        readonly kind: "badge";
+        readonly text: "صف السوق";
+    };
+    readonly 'toolRow.location': {
+        readonly kind: "button";
+        readonly text: "كل الأردن";
+    };
+    readonly 'toolRow.saved': {
+        readonly kind: "button";
+        readonly text: "المحفوظة";
+    };
+    readonly 'toolRow.myAds': {
+        readonly kind: "button";
+        readonly text: "إعلاناتي";
+    };
+    readonly 'toolRow.products': {
+        readonly kind: "button";
+        readonly text: "المنتجات";
+    };
+    readonly 'toolRow.addOrder': {
+        readonly kind: "button";
+        readonly text: "أضف طلباً";
+    };
+    readonly 'filter.carTypes': {
+        readonly kind: "sentence";
+        readonly text: "أنواع السيارات السبع — القائمة 288 والاسم القصير في الخلية";
+    };
+    readonly 'filter.marketCells': {
+        readonly kind: "sentence";
+        readonly text: "فلاتر السوق — القائمة 216";
+    };
+    readonly 'filter.branch': {
+        readonly kind: "caption";
+        readonly text: "الفرع";
+    };
+    readonly 'filter.clearBranch': {
+        readonly kind: "option";
+        readonly text: "أي فرع";
+    };
     readonly 'lab.h.objectRow': {
         readonly kind: "title";
         readonly text: "صف في قائمة";
@@ -4477,8 +4597,24 @@ export declare const arBase: {
         readonly text: "مربع الاختيار";
     };
     readonly 'steps-count': {
-        readonly kind: "label";
+        readonly kind: "screen-reader";
         readonly text: "{n} خطوات";
+    };
+    readonly 'photo.crop.hint': {
+        readonly kind: "screen-reader";
+        readonly text: "حرّك الصورة بإصبعك، والأسهم تحرّك، وزرا زائد وناقص يكبّران";
+    };
+    readonly 'photo.crop.zoom': {
+        readonly kind: "screen-reader";
+        readonly text: "التكبير";
+    };
+    readonly 'photo.crop.zoomIn': {
+        readonly kind: "screen-reader";
+        readonly text: "كبّر";
+    };
+    readonly 'photo.crop.zoomOut': {
+        readonly kind: "screen-reader";
+        readonly text: "صغّر";
     };
 };
 export declare const ar: {
@@ -7109,6 +7245,70 @@ export declare const ar: {
     'notify.earlier': {
         readonly kind: "title";
         readonly text: "سابقاً";
+    };
+    'notify.yesterday': {
+        readonly kind: "title";
+        readonly text: "أمس";
+    };
+    'notify.markAllRead': {
+        readonly kind: "button";
+        readonly text: "اجعل الكل مقروءاً";
+    };
+    'notify.emptyPage': {
+        readonly kind: "empty";
+        readonly text: "لا إشعارات بعد";
+    };
+    'notifications.countBell': {
+        readonly kind: "badge";
+        readonly text: "جرس العدّ — الدائرة 18 والرنّة";
+    };
+    'notifications.arrive': {
+        readonly kind: "button";
+        readonly text: "وصل إشعار";
+    };
+    'toast.topCard': {
+        readonly kind: "badge";
+        readonly text: "البطاقة النازلة من الأعلى (§6)";
+    };
+    'notify.emptyOwnerHint': {
+        readonly kind: "help";
+        readonly text: "ما يصير من طلبات ودفعات يصلك هنا أولاً.";
+    };
+    'notify.pageDemo': {
+        readonly kind: "badge";
+        readonly text: "الصفحة — بلا ورقة (دفعة 0.21.0)";
+    };
+    'notify.pageReset': {
+        readonly kind: "button";
+        readonly text: "أعد العينة";
+    };
+    'notify.pageApproved': {
+        readonly kind: "sentence";
+        readonly text: "وافقت. تأكد الحجز.";
+    };
+    'notify.pageAllFine': {
+        readonly kind: "sentence";
+        readonly text: "كل شيء سليم.";
+    };
+    'notify.approveAt': {
+        readonly kind: "button";
+        readonly text: "وافق بـ {price} د";
+    };
+    'notify.reject': {
+        readonly kind: "button";
+        readonly text: "ارفض";
+    };
+    'notify.allFine': {
+        readonly kind: "button";
+        readonly text: "كل شيء سليم";
+    };
+    'notify.problem': {
+        readonly kind: "button";
+        readonly text: "فيه مشكلة";
+    };
+    'notify.dueIn': {
+        readonly kind: "badge";
+        readonly text: "ينتهي بعد {minutes} دقيقة";
     };
     'notify.empty': {
         readonly kind: "empty";
@@ -10206,6 +10406,62 @@ export declare const ar: {
         readonly kind: "title";
         readonly text: "طلبات {day}";
     };
+    'toolRow.group': {
+        readonly kind: "title";
+        readonly text: "أدوات الطلبات";
+    };
+    'toolRow.marketGroup': {
+        readonly kind: "title";
+        readonly text: "أدوات السوق";
+    };
+    'toolRow.calendarMode': {
+        readonly kind: "badge";
+        readonly text: "وضع التقويم";
+    };
+    'toolRow.listMode': {
+        readonly kind: "badge";
+        readonly text: "وضع القائمة";
+    };
+    'toolRow.marketRow': {
+        readonly kind: "badge";
+        readonly text: "صف السوق";
+    };
+    'toolRow.location': {
+        readonly kind: "button";
+        readonly text: "كل الأردن";
+    };
+    'toolRow.saved': {
+        readonly kind: "button";
+        readonly text: "المحفوظة";
+    };
+    'toolRow.myAds': {
+        readonly kind: "button";
+        readonly text: "إعلاناتي";
+    };
+    'toolRow.products': {
+        readonly kind: "button";
+        readonly text: "المنتجات";
+    };
+    'toolRow.addOrder': {
+        readonly kind: "button";
+        readonly text: "أضف طلباً";
+    };
+    'filter.carTypes': {
+        readonly kind: "sentence";
+        readonly text: "أنواع السيارات السبع — القائمة 288 والاسم القصير في الخلية";
+    };
+    'filter.marketCells': {
+        readonly kind: "sentence";
+        readonly text: "فلاتر السوق — القائمة 216";
+    };
+    'filter.branch': {
+        readonly kind: "caption";
+        readonly text: "الفرع";
+    };
+    'filter.clearBranch': {
+        readonly kind: "option";
+        readonly text: "أي فرع";
+    };
     'lab.h.objectRow': {
         readonly kind: "title";
         readonly text: "صف في قائمة";
@@ -11235,8 +11491,24 @@ export declare const ar: {
         readonly text: "مربع الاختيار";
     };
     'steps-count': {
-        readonly kind: "label";
+        readonly kind: "screen-reader";
         readonly text: "{n} خطوات";
+    };
+    'photo.crop.hint': {
+        readonly kind: "screen-reader";
+        readonly text: "حرّك الصورة بإصبعك، والأسهم تحرّك، وزرا زائد وناقص يكبّران";
+    };
+    'photo.crop.zoom': {
+        readonly kind: "screen-reader";
+        readonly text: "التكبير";
+    };
+    'photo.crop.zoomIn': {
+        readonly kind: "screen-reader";
+        readonly text: "كبّر";
+    };
+    'photo.crop.zoomOut': {
+        readonly kind: "screen-reader";
+        readonly text: "صغّر";
     };
 };
 export type ArKey = keyof typeof ar;
@@ -11295,6 +11567,13 @@ export declare const pluralNouns: {
         readonly two: "غير مقروءان";
         readonly few: "غير مقروءة";
         readonly many: "غير مقروءة";
+    };
+    readonly newNotifications: {
+        readonly zero: "لا جديدة";
+        readonly one: "واحد جديد";
+        readonly two: "اثنان جديدان";
+        readonly few: "جديدة";
+        readonly many: "جديدة";
     };
     readonly dayItems: {
         readonly zero: "لا عناصر";
