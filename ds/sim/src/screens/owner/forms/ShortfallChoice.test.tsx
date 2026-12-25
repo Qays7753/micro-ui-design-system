@@ -19,7 +19,7 @@ function setup(onChoose: (choice: 'remain' | 'writeoff') => void, remaining = 30
 describe('P-71 — تحصيل أقل من المتبقي', () => {
   test('يعرض «بقي {amount}» والخيارين بالنصين الحرفيين', () => {
     setup(() => {});
-    expect(screen.getByText('بقي 30.000 د')).toBeTruthy();
+    expect(screen.getByText('بقي 30.000 د')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'يبقى مستحقاً' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'لن يُحصَّل' })).toBeTruthy();
   });

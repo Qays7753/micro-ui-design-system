@@ -751,7 +751,7 @@ export function financeNeedsYou(s: SimState): NeedsItem[] {
  * غير قابلة للكسر (U+00A0) — لا ينفصل الحرف عن رقمه عند
  * الالتفاف (المكان المشترك الوحيد لكل «مبلغ د» في الجُمل). */
 export function dinarText(amountText: string): string {
-  return `${amountText}\u00A0د`;
+  return `${amountText}` + '\u00A0' + 'د';
 }
 
 export function moneyText(fils: number): string {

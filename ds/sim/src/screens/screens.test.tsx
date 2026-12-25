@@ -291,7 +291,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(againstRows.length).toBe(4); // د3 الخطيب، د6 أم جهاد، د7 سامر، د8 أبو محمد
     // أ.3: الدفع الجزئي وحده يحمل نصه — د1 «دُفع 35.000 من 80.000 د»
     //  (79ز: الشكل الواحد بثلاث خانات دائماً)، والصفر (د2) بلا سطر دفع.
-    expect(forYouRows[0]!.textContent).toContain('دُفع 35.000 من 80.000 د');
+    expect(forYouRows[0]!.textContent).toContain('دُفع 35.000 من 80.000 د');
     expect(forYouRows[1]!.textContent).not.toContain('دُفع');
     expect(forYouRows[1]!.textContent).toContain('متأخر');
     // 75أ: الفاصل الرفيع بين صفوف القائمة من المكتبة (density=list).
@@ -491,7 +491,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByRole('button', { name: 'احجز توصيلاً' }).className).not.toContain('--featured');
     expect(screen.getByRole('button', { name: 'دليل السائقين' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'مبالغ لدى السائقين' })).toBeTruthy();
-    expect(screen.getByText('يطلب عمر الزعبي 3.500 د')).toBeTruthy();
+    expect(screen.getByText('يطلب عمر الزعبي 3.500 د')).toBeTruthy();
     expect(screen.getAllByText('وافق').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('سلّم عمر الزعبي الغرض إلى سلمى الحوراني')).toBeTruthy();
     expect(screen.getByText('القادمة')).toBeTruthy();

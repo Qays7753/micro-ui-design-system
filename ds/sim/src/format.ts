@@ -49,7 +49,7 @@ export function time12(time: string | null | undefined): string | null {
   // ب1-4 (بند 213 جولة المنسق): مسافة غير قابلة للكسر (U+00A0)
   // بين الوقت وحرفه — «8:00 م» انكسرت على 320 في صفوف «قيّم»،
   // والحرف لا يعيش وحده في سطر. المكان المشترك الوحيد لكل وقت.
-  return `${h}:${String(m).padStart(2, '0')}\u00A0${period}`;
+  return `${h}:${String(m).padStart(2, '0')}` + '\u00A0' + period;
 }
 
 /** ISO 'YYYY-MM-DD' → 'DD/MM/YYYY' (ف-ح4: صيغة كاملة بأرقام غربية 0–9).
