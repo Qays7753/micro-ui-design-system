@@ -131,6 +131,12 @@ LAYOUT_JS = """
     // fixed/sticky chrome layers over content by design (23.15) — covering
     // is م23's center probe, not a text-overlap pair.
     if (insideFixedOrSticky(el)) continue;
+    // م21 protects READABLE text: a copy inside aria-hidden="true" is a
+    // decorative mirror, not a reading box (ChartQuad's halo layer,
+    // القرار 91: لون العمود يلتف حول الكلمة من طبقة ظل على شكلها، فتقع
+    // النسخة الزخرفية تحت النص المقروء في موضعه بالضبط — عمداً). كل زوج
+    // مقروء يبقى مرصوداً؛ الإسقاط يخرج المرآة الزخرفية وحدها من القائمة.
+    if (el.closest('[aria-hidden="true"]')) continue;
     textLeaves.push(el);
   }
   const lineBoxes = (el) => Array.from(el.getClientRects())
