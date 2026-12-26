@@ -68,10 +68,13 @@ export interface R6SceneProps {
   /** مفتاح البطاقة تحت الزر (المختبر وحده). */
   tipOpen?: boolean;
   onTipDismiss?: () => void;
+  /** ضغطة زر الشريط في صفحة المختبر: تعيد تشغيل المشهد (سلوك حيّ — لا
+   * زر صامت في المختبر)؛ مسرح المقارنة وحده يستغني عنه. */
+  onBarPress?: () => void;
 }
 
 /** تركيبة واحدة كما في صفحة التجربة — انظر الرأس. */
-export function R6Scene({ scene, at, reduced, splash, unread, run, pressing, tipOpen = true, onTipDismiss }: R6SceneProps) {
+export function R6Scene({ scene, at, reduced, splash, unread, run, pressing, tipOpen = true, onTipDismiss, onBarPress }: R6SceneProps) {
   const barRef = useRef<HTMLSpanElement | null>(null);
   const opening = OPENING_OF[scene];
   const fromBar = scene === 'start' || scene === 'arm';
@@ -93,6 +96,7 @@ export function R6Scene({ scene, at, reduced, splash, unread, run, pressing, tip
         style={{ left: 8, top: 8, width: 48, height: 48 }}
         aria-label={t('microLogo.askButton')}
         data-ds-exempt=""
+        onClick={() => onBarPress?.()}
       >
         <MicroLogo
           ref={barRef}
@@ -314,6 +318,7 @@ export function MicroLogoSection() {
               pressing={pressing}
               tipOpen={tipOpen}
               onTipDismiss={() => setTipOpen(false)}
+              onBarPress={replay}
             />
           </div>
         </div>
