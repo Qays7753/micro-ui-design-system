@@ -1,7 +1,9 @@
 /**
- * App — the simulation shell (SA6): the splash (§9.ب 2) hands over to the
- * first screen; the role picker (§5.8) while no role is chosen, then the
- * app shell — the sim bar (§5.4) above the screen area, with the identity
+ * App — the simulation shell (SA6): the opening logo (MICRO-R6) rides
+ * ABOVE the first screen as it renders at once (the page answers touch
+ * from the first moment); the role picker (§5.8) while no role is
+ * chosen, then the app shell — the sim bar (§5.4) above the screen area,
+ * with the identity
  * overrides applied live through CSS variables (§5.6) and the amount
  * visibility bound to the store (ر2.4). SA7: the screen area carries the
  * §5.1 screens and the shared sheets. PLAN-MOTION: the whole shell lives
@@ -38,8 +40,7 @@ import { AskJourneyToast } from './ask/AskScreen';
 import { MarketReachedWatcher } from './screens/market/MarketSheets';
 import { InviteGate } from './motion/inviteGate';
 import { HistoryBridge } from './motion/historyBridge';
-import { SymbolArrivalGate } from './motion/arrivalGate';
-import { Splash } from './splash/Splash';
+import { LogoGate, installAppUseTracking } from './motion/logoGate';
 
 // «تقليل الحركة» المحاكى يعاد توجيه استعلامه قبل أول رسم (main.tsx يستدعيها
 // أيضًا — الاستدعاء هنا ضمانة للمسارات البديلة كالاختبارات).
@@ -151,10 +152,12 @@ function Shell() {
             يظهر فقط بمفتاح «إظهار شريط المطوّر» من لوحة المحاكاة — واللوحة
             تُفتح من ضغطة مطوّلة على رقم النسخة أسفل شاشة الأدوار فقط. */}
         {state.toggles.devBar ? <SimBar onOpenTasks={openTasks} onOpenPanel={openPanel} /> : null}
-        {/* ت4 — طبقة الوصول ح32/ح33: مرة واحدة لكل تحميل بارد حين أول شاشة
-            بـAskButton ظاهرة (شاشة الأدوار لا تمرر شيئًا)، first-launch
-            بعد التثبيت وhandoff بعده، والعودة من الخلفية لا تُركّب شيئًا. */}
-        <SymbolArrivalGate />
+        {/* ت4 بعد MICRO-R6 — فتح التطبيق: open-first/open-daily/
+            open-return مرة واحدة لكل تحميل بارد، فوق أي شاشة تُرسم
+            تحتها (شاشة الأدوار ساكنة تحتها واللمس يصل إليها من أول
+            لحظة — الطبقة لا تمسك اللمس). العودة من الخلفية لا تُركّب
+            شيئًا. */}
+        <LogoGate />
         <main className="sim-shell-screen" data-sim-screen={state.ui.screen}>
           {/* S-مراجع (خطة 1.4 — G-07): الانقطاع حالة ظاهرة في سطر واحد —
               InlineBanner pinned في أول المحتوى ما دام المفتاح مضاء، ويختفي
@@ -280,8 +283,12 @@ function MotionGate({ children }: { children: ReactNode }) {
 }
 
 export function App() {
-  const [splashDone, setSplashDone] = useState(false);
-  const onSplashDone = useCallback(() => setSplashDone(true), []);
+  // MICRO-R6/القرار 93 — «شعار واحد في الفتح»: Splash.tsx القديم حُذف
+  // (لا صورة ساكنة ثم الحركة بعدها)؛ الحركة نفسها open-* هي الفتح،
+  // والصفحة تحتها تركب من أول لحظة وتعمل باللمس (الطبقة لا تمسكه).
+  // و«آخر استعمال» (لا آخر فتح) يُسجّل من أول لمسة/مفتاح — نوع الفتح
+  // القادم يقرؤه.
+  useEffect(() => installAppUseTracking(), []);
 
   // M4 — جسر الأوراق: تركيز العنوان بعد حركة الدخول (ح05)، ونظيف قاعدة
   // الإفلات §3.5-3 على السحب (ح07) — إشارة onClosed (ح06) انتقلت إلى
@@ -293,7 +300,6 @@ export function App() {
   return (
     <SimProvider>
       <MotionGate>
-        {!splashDone ? <Splash onDone={onSplashDone} /> : null}
         <Shell />
       </MotionGate>
     </SimProvider>

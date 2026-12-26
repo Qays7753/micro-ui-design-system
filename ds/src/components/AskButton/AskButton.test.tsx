@@ -1,39 +1,67 @@
 import { render, fireEvent, cleanup, act } from '@testing-library/react';
-import { describe, expect, it, vi, afterEach } from 'vitest';
+import { describe, expect, it, vi, afterEach, beforeEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { createRef } from 'react';
 import { ar } from '../../i18n/ar';
-import { MOTION_INVITE } from '../../motion/tokens';
 import { getToken } from '../../tokens/tokens';
 import { AskButton } from './AskButton';
 import { AskButtonStates } from './AskButton.states';
 
+/* ── ساعة MicroLogo: إطار كل 16 (نمط اختبار المكوّن نفسه) ────────────── */
+let now = 0;
+let frames: Map<number, FrameRequestCallback>;
+let frameId = 0;
+
+function run(ms: number): void {
+  const end = now + ms;
+  while (now < end) {
+    now += 16;
+    const due = [...frames.values()];
+    frames.clear();
+    act(() => due.forEach((f) => f(now)));
+  }
+}
+
+beforeEach(() => {
+  frames = new Map();
+  now = 0;
+  frameId = 0;
+  vi.stubGlobal('requestAnimationFrame', (f: FrameRequestCallback) => {
+    frames.set(++frameId, f);
+    return frameId;
+  });
+  vi.stubGlobal('cancelAnimationFrame', (n: number) => frames.delete(n));
+});
+
 afterEach(() => {
   cleanup();
+  vi.unstubAllGlobals();
   vi.useRealTimers();
 });
 
-describe('AskButton — the bar mark (MAIN-SCREENS-1.1 §1.2 + ملحق الحركة 1.1 §2 + القرار 78أ)', () => {
-  it('the bare logo rides a real 48 touch zone — the mark fills the bell tile’s own 40 box (78أ)', () => {
+/** السطر الجاهز (r6 §4): الحركة على جذر MicroLogo داخل الزر. */
+const logoMotion = (container: HTMLElement): string | null =>
+  container.querySelector('.mds-ask-face .mds-micro-logo')?.getAttribute('data-motion') ?? null;
+
+describe('AskButton — the bar mark (MAIN-SCREENS-1.1 §1.2 + MICRO-R6/القرار 93 + القرار 78أ)', () => {
+  it('the MicroLogo mark rides a real 48 touch zone — it fills the bell tile’s own 40 box (78أ + r6 §4)', () => {
     const { container } = render(<AskButton onPress={() => {}} />);
     const btn = container.querySelector('.mds-ask-button') as HTMLElement;
     expect(btn).not.toBeNull();
-    expect(btn.querySelector('.mds-ask-face svg')).not.toBeNull();
+    // the mark is the MicroLogo itself (r6 §4's ready line) at 40
+    const logo = container.querySelector('.mds-ask-face .mds-micro-logo') as HTMLElement;
+    expect(logo).not.toBeNull();
+    expect(logo.style.width).toBe(`${getToken('size.ask-button')}px`);
+    expect(logo.querySelector('svg')).not.toBeNull();
     const css = readFileSync(join(__dirname, 'AskButton.css'), 'utf8');
     expect(css).toContain('height: var(--mds-size-touch-min)');
     expect(css).toContain('height: var(--mds-size-bar-button)');
-    // the mark fills the notifications tile's own box (78أ: «الشعار
-    // يملأ ذلك الصندوق») — no icon-24 sizing anywhere on the face.
     expect(css).toContain('width: var(--mds-size-bar-button)');
-    expect(css).not.toContain('width: var(--mds-size-icon-24)');
     expect(AskButtonStates).toContain('default');
   });
 
   it('القرار 78أ — the logo is ALONE: no border, no background, no radius on the face (computed-style contract)', () => {
-    // The breaking contract of the round: the interim 40-tile (surface
-    // fill + hairline edge + radius-md) is GONE. The face paints
-    // NOTHING — the logo alone reads — and both engines' probe reads
-    // the computed style live; this test pins the stylesheet itself.
     const { container } = render(<AskButton onPress={() => {}} />);
     expect(container.querySelector('.mds-ask-face svg')).not.toBeNull();
     const css = readFileSync(join(__dirname, 'AskButton.css'), 'utf8');
@@ -42,41 +70,48 @@ describe('AskButton — the bar mark (MAIN-SCREENS-1.1 §1.2 + ملحق الحر
     expect(face).not.toContain('border-radius');
     expect(face).not.toContain('background-color: var(--mds-color-surface)');
     expect(face).toContain('background-color: transparent');
-    // no tile paint anywhere in the file — the old anatomy tokens are
-    // gone from the stylesheet entirely (the disabled rules included).
     expect(css).not.toContain('var(--mds-color-surface-edge)');
     expect(css).not.toContain('var(--mds-radius-md)');
     expect(css).not.toContain('var(--mds-size-icon-24)');
   });
 
-  it('ds-states (the repair round): the pressed ROOT itself answers — the 48 zone flashes surface-pressed like IconButton\'s zone, and 78أ keeps the face a silent scaler', () => {
-    // The gate reads the TOUCHED CONTROL's own computed style (23.2). The
-    // press used to paint ONLY the inner face (`.mds-ask-face`), so the
-    // pressed button measured silent. The library's own 48-zone pattern
-    // (IconButton: the root carries the zone's pressed fill, the visible
-    // mark carries the design's scale) closes it — both live, and the
-    // disabled zone stays clean. 78أ: the FACE carries the scale ALONE
-    // (the boxless logo), never a fill.
+  it('r6 §5 — the press shrink is gone from this button ALONE: the root zone still answers, the face never scales', () => {
+    // «أزيلوا تصغير الضغط (0.96) عن هذا الزر وحده، حتى لا يجتمعا» — the
+    // touched control still answers (23.2, ds-states): the ROOT 48-zone
+    // flashes surface-pressed; the `press` motion is the logo's reply.
     const css = readFileSync(join(__dirname, 'AskButton.css'), 'utf8');
     const rootBlock = css.split('.mds-ask-button:active,')[1]?.split('}')[0] ?? '';
     expect(rootBlock).toContain('background-color: var(--mds-color-surface-pressed)');
-    // the face keeps its own design press (the bare logo's scale)
-    expect(css).toContain('.mds-ask-button:active .mds-ask-face');
-    expect(css).toContain('transform: scale(var(--mds-motion-press-scale-button))');
-    const facePress = css.split('.mds-ask-button:active .mds-ask-face,')[1]?.split('}')[0] ?? '';
-    expect(facePress).not.toContain('background-color');
+    // the shrink is gone: no scale on the face anywhere, and the press
+    // scale token left with it
+    expect(css).not.toContain('transform: scale(');
+    expect(css).not.toContain('var(--mds-motion-press-scale-button)');
     // the disabled zone never flashes
     const disabledBlock = css.split('.mds-ask-button:disabled:active,')[1]?.split('}')[0] ?? '';
     expect(disabledBlock).toContain('background-color: transparent');
+    expect(AskButtonStates).toContain('pressed');
   });
 
-  it('shows the center dot only when unread (4.2) — on the symbol itself, so the capsule keeps it', () => {
+  it('r6 §3 «الإصبع على الزر» — the press motion is the finger’s reply while it holds', () => {
+    const { container } = render(<AskButton onPress={() => {}} />);
+    const btn = container.querySelector('.mds-ask-button') as HTMLElement;
+    expect(logoMotion(container)).toBe('none');
+    fireEvent.pointerDown(btn, { pointerId: 1, clientX: 10, clientY: 10 });
+    expect(logoMotion(container)).toBe('press');
+    expect(btn.getAttribute('data-pressed')).not.toBeNull();
+    fireEvent.pointerUp(btn, { pointerId: 1, clientX: 10, clientY: 10 });
+    expect(logoMotion(container)).toBe('none');
+    expect(btn.getAttribute('data-pressed')).toBeNull();
+  });
+
+  it('r6 §8 — the unread dot is MicroLogo’s own: no .mds-ask-dot ever, the circle rides the symbol', () => {
     const first = render(<AskButton onPress={() => {}} />);
     expect(first.container.querySelector('.mds-ask-dot')).toBeNull();
+    expect(first.container.querySelector('.mds-micro-logo-unread')).toBeNull();
     first.unmount();
     const second = render(<AskButton onPress={() => {}} selected />);
-    const dot = second.container.querySelector('.mds-ask-symbol > .mds-ask-dot');
-    expect(dot).not.toBeNull();
+    expect(second.container.querySelector('.mds-ask-dot')).toBeNull();
+    expect(second.container.querySelector('.mds-micro-logo-unread')).not.toBeNull();
     expect(AskButtonStates).toContain('unreadDot');
   });
 
@@ -85,6 +120,8 @@ describe('AskButton — the bar mark (MAIN-SCREENS-1.1 §1.2 + ملحق الحر
     expect(first.container.querySelector('.mds-ask-button')?.getAttribute('aria-label')).toBe(
       ar['sr.ask'].text,
     );
+    // the mark itself is decoration (the name lives on the button)
+    expect(first.container.querySelector('.mds-micro-logo')?.getAttribute('aria-hidden')).toBe('true');
     first.unmount();
     const second = render(<AskButton onPress={() => {}} selected />);
     expect(second.container.querySelector('.mds-ask-button')?.getAttribute('aria-label')).toBe(
@@ -125,16 +162,35 @@ describe('AskButton — the bar mark (MAIN-SCREENS-1.1 §1.2 + ملحق الحر
     expect(btn.querySelector('.mds-ask-label')).toBeNull();
   });
 
-  it('fires onLongPress after the hold (9.1) and the press rides the whole tile (ح02)', () => {
+  it('r6 §5/القرار 93 — the long-press fires at 420 for this button ALONE, and not a frame before', () => {
     vi.useFakeTimers();
     const onLongPress = vi.fn();
-    const { container } = render(<AskButton onPress={() => {}} onLongPress={onLongPress} />);
+    const onPress = vi.fn();
+    const { container } = render(<AskButton onPress={onPress} onLongPress={onLongPress} />);
+    const btn = container.querySelector('.mds-ask-button') as HTMLElement;
+    expect(getToken('motion.brand.logo.hold-press.long-ms')).toBe(420);
+    fireEvent.pointerDown(btn, { pointerId: 1, clientX: 10, clientY: 10 });
+    vi.advanceTimersByTime(419);
+    expect(onLongPress).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(2);
+    expect(onLongPress).toHaveBeenCalledTimes(1);
+    fireEvent.pointerUp(btn, { pointerId: 1, clientX: 10, clientY: 10 });
+    // the release after the long-press is not a second action (9.1)
+    expect(onPress).not.toHaveBeenCalled();
+    expect(AskButtonStates).toContain('longPressRecording');
+  });
+
+  it('lifting the finger before 420 is the short press (9.1): onPress alone', () => {
+    vi.useFakeTimers();
+    const onLongPress = vi.fn();
+    const onPress = vi.fn();
+    const { container } = render(<AskButton onPress={onPress} onLongPress={onLongPress} />);
     const btn = container.querySelector('.mds-ask-button') as HTMLElement;
     fireEvent.pointerDown(btn, { pointerId: 1, clientX: 10, clientY: 10 });
-    vi.advanceTimersByTime(600);
-    fireEvent.pointerUp(btn, { pointerId: 1 });
-    expect(onLongPress).toHaveBeenCalledTimes(1);
-    expect(AskButtonStates).toContain('longPressRecording');
+    vi.advanceTimersByTime(419);
+    fireEvent.pointerUp(btn, { pointerId: 1, clientX: 10, clientY: 10 });
+    expect(onLongPress).not.toHaveBeenCalled();
+    expect(onPress).toHaveBeenCalledTimes(1);
   });
 
   it('Enter and Space fire the press (23.2)', () => {
@@ -145,406 +201,98 @@ describe('AskButton — the bar mark (MAIN-SCREENS-1.1 §1.2 + ملحق الحر
     fireEvent.keyDown(btn, { key: ' ' });
     expect(onPress).toHaveBeenCalledTimes(2);
   });
+
+  it('markRef lands on the MicroLogo root — the app’s single aim (r6 §4)', () => {
+    const ref = createRef<HTMLSpanElement>();
+    const { container } = render(<AskButton onPress={() => {}} markRef={ref} />);
+    const logo = container.querySelector('.mds-ask-face .mds-micro-logo') as HTMLElement;
+    expect(ref.current).toBe(logo);
+    void logo;
+  });
+
+  it('the return rides this same copy: returnFrom/returnRun pass through to the mark (r6 §4 «إغلاق المحادثة»)', () => {
+    // black-box contract: the same MicroLogo instance answers run/from —
+    // the snapshot comes from captureMicroLogo (the engine's own pair);
+    // here a plain element ref proves the pass-through shape.
+    const ref = createRef<HTMLSpanElement>();
+    const { container, rerender } = render(
+      <AskButton onPress={() => {}} returnFrom={ref} returnRun={1} />,
+    );
+    expect(logoMotion(container)).toBe('none');
+    // a run bump re-keys the same motion (the engine replays from the
+    // given place); the attribute itself never leaves 'none'
+    rerender(<AskButton onPress={() => {}} returnFrom={ref} returnRun={2} />);
+    expect(logoMotion(container)).toBe('none');
+  });
 });
 
-describe('AskButton invite (ح41 — ملحق الحركة 1.1 §3)', () => {
-  it('armed: waits for the page\'s quiet, then plays ONCE and reports onInviteEnd(true)', () => {
-    vi.useFakeTimers();
+describe('AskButton invite (MICRO-R6 §3/§4 — the motion plays NOW; the schedule is the app’s)', () => {
+  it('invite=true → the mark’s motion is «invite» at once (no quiet wait lives here anymore)', () => {
+    const { container } = render(<AskButton onPress={() => {}} invite />);
+    expect(logoMotion(container)).toBe('invite');
+    expect(AskButtonStates).toContain('invite');
+  });
+
+  it('the invite ends by itself: onInviteEnd(true) fires exactly once (the app records its day)', () => {
     const onInviteEnd = vi.fn();
     const { container } = render(<AskButton onPress={() => {}} invite onInviteEnd={onInviteEnd} />);
-    const btn = container.querySelector('.mds-ask-button') as HTMLElement;
-    expect(btn.getAttribute('data-ds-invite')).toBe('waiting');
-    expect(AskButtonStates).toContain('inviteWaiting');
-    act(() => {
-      vi.advanceTimersByTime(MOTION_INVITE.idle);
-    });
-    expect(btn.getAttribute('data-ds-invite')).toBe('playing');
-    expect(AskButtonStates).toContain('invitePlaying');
-    act(() => {
-      vi.advanceTimersByTime(MOTION_INVITE.ms + MOTION_INVITE['signal-extra'] + 20);
-    });
+    void container;
+    run(120);
+    expect(onInviteEnd).not.toHaveBeenCalled();
+    // invite = 180 + 340 + look 480..660 + back 880..1080 (r6 §3: 1080)
+    run(1200);
     expect(onInviteEnd).toHaveBeenCalledTimes(1);
     expect(onInviteEnd).toHaveBeenCalledWith(true);
-    expect(btn.getAttribute('data-ds-invite')).toBeNull();
   });
 
-  it('any pointerdown in the page restarts the quiet count', () => {
-    vi.useFakeTimers();
-    const onInviteEnd = vi.fn();
-    const { container } = render(<AskButton onPress={() => {}} invite onInviteEnd={onInviteEnd} />);
-    act(() => {
-      vi.advanceTimersByTime(MOTION_INVITE.idle - 100);
-      fireEvent.pointerDown(window);
-      vi.advanceTimersByTime(MOTION_INVITE.idle - 100);
-    });
-    const btn = container.querySelector('.mds-ask-button') as HTMLElement;
-    // the quiet never completed: still waiting, nothing played
-    expect(btn.getAttribute('data-ds-invite')).toBe('waiting');
-    expect(onInviteEnd).not.toHaveBeenCalled();
-    act(() => {
-      vi.advanceTimersByTime(100);
-    });
-    expect(btn.getAttribute('data-ds-invite')).toBe('playing');
-  });
-
-  it('no quiet within max-wait → cancelled (ق1): onInviteEnd(false), nothing played', () => {
-    vi.useFakeTimers();
-    const onInviteEnd = vi.fn();
-    render(<AskButton onPress={() => {}} invite onInviteEnd={onInviteEnd} />);
-    // keep the page busy: an interaction right before every quiet completes
-    act(() => {
-      // an interaction just before every quiet completes keeps resetting
-      // it until the cap decides (ق1)
-      for (let t = 0; t < MOTION_INVITE['max-wait']; t += MOTION_INVITE.idle - 200) {
-        vi.advanceTimersByTime(MOTION_INVITE.idle - 200);
-        fireEvent.pointerDown(window);
-      }
-    });
-    expect(onInviteEnd).toHaveBeenCalledTimes(1);
-    expect(onInviteEnd).toHaveBeenCalledWith(false);
-  });
-
-  it('a press DURING the play cuts it (§3.5-2): Ask opens at once, onInviteEnd(false)', () => {
-    vi.useFakeTimers();
-    const onInviteEnd = vi.fn();
-    const onPress = vi.fn();
-    const { container } = render(
-      <AskButton onPress={onPress} invite onInviteEnd={onInviteEnd} />,
-    );
-    act(() => {
-      vi.advanceTimersByTime(MOTION_INVITE.idle);
-    });
-    const btn = container.querySelector('.mds-ask-button') as HTMLElement;
-    expect(btn.getAttribute('data-ds-invite')).toBe('playing');
-    fireEvent.pointerDown(btn, { pointerId: 1, clientX: 5, clientY: 5 });
-    fireEvent.pointerUp(btn, { pointerId: 1 });
-    expect(onPress).toHaveBeenCalledTimes(1);
-    expect(onInviteEnd).toHaveBeenCalledWith(false);
-    expect(btn.getAttribute('data-ds-invite')).toBeNull();
-  });
-
-  it('inviteAllowed false at the play moment goes back to waiting (§3)', () => {
-    vi.useFakeTimers();
-    const onInviteEnd = vi.fn();
-    let allowed = false;
-    const { container, rerender } = render(
-      <AskButton onPress={() => {}} invite onInviteEnd={onInviteEnd} inviteAllowed={() => allowed} />,
-    );
-    act(() => {
-      vi.advanceTimersByTime(MOTION_INVITE.idle);
-    });
-    const btn = container.querySelector('.mds-ask-button') as HTMLElement;
-    expect(btn.getAttribute('data-ds-invite')).toBe('waiting');
-    allowed = true;
-    rerender(
-      <AskButton onPress={() => {}} invite onInviteEnd={onInviteEnd} inviteAllowed={() => allowed} />,
-    );
-    act(() => {
-      vi.advanceTimersByTime(MOTION_INVITE.idle);
-    });
-    expect(btn.getAttribute('data-ds-invite')).toBe('playing');
-  });
-
-  it('lowering the arm re-arms a fresh invite (once per arm, §3)', () => {
-    vi.useFakeTimers();
+  it('lowering the arm cuts the motion back to «none» (the app cancelled) — no callback for a cut', () => {
     const onInviteEnd = vi.fn();
     const { container, rerender } = render(
       <AskButton onPress={() => {}} invite onInviteEnd={onInviteEnd} />,
     );
-    act(() => {
-      vi.advanceTimersByTime(MOTION_INVITE.idle + MOTION_INVITE.ms + MOTION_INVITE['signal-extra'] + 20);
-    });
-    expect(onInviteEnd).toHaveBeenCalledWith(true);
-    // the arm drops and rises again: a fresh wait
+    run(400);
+    expect(logoMotion(container)).toBe('invite');
     rerender(<AskButton onPress={() => {}} onInviteEnd={onInviteEnd} />);
-    rerender(<AskButton onPress={() => {}} invite onInviteEnd={onInviteEnd} />);
-    const btn = container.querySelector('.mds-ask-button') as HTMLElement;
-    expect(btn.getAttribute('data-ds-invite')).toBe('waiting');
+    expect(logoMotion(container)).toBe('none');
+    run(2000);
+    expect(onInviteEnd).not.toHaveBeenCalled();
   });
 
-  it('the invite rides motion.css keyframes through planted vars — no raw value in any rule', () => {
-    const css = readFileSync(join(__dirname, '../../motion/motion.css'), 'utf8');
-    expect(css).toContain('var(--ds-motion-invite-ms)');
-    expect(css).toContain('calc(var(--ds-motion-invite-ms) + var(--ds-motion-invite-signal-extra))');
-    expect(css).toContain('translateY(calc(var(--ds-motion-invite-offset) * -1))');
-    // the units are the generated icon's own module paths (no wrapper was added)
-    expect(css).toContain('#module-right path');
-  });
-});
-
-
-describe('AskButton invite tip (K1.5 — DESIGN-STANDARD-4.0, A4)', () => {
-  const TIP_MS: number = getToken('motion.brand.invite.tip-ms');
-  /** Drive the armed roll to its completed end (quiet → play → end(true)). */
-  const playTheRoll = () => {
-    act(() => {
-      vi.advanceTimersByTime(MOTION_INVITE.idle);
-      vi.advanceTimersByTime(MOTION_INVITE.ms + MOTION_INVITE['signal-extra'] + 20);
-    });
-  };
-
-  // K1.5.7 ق1 — after onInviteEnd(true), allowed, no blocker: the bubble
-  // appears (the roll plays first; M4: one motion at a time).
-  it('ق1: rides the completed roll — the bubble shows the host’s text and stays silent until its end', () => {
-    vi.useFakeTimers();
+  it('the arm may rise again the same day for the second invite: a fresh motion from rest (r6 §3)', () => {
     const onInviteEnd = vi.fn();
-    const onInviteTipEnd = vi.fn();
-    const { container } = render(
-      <AskButton
-        onPress={() => {}}
-        invite
-        onInviteEnd={onInviteEnd}
-        inviteTip="اسأل مايكرو"
-        inviteTipAllowed
-        onInviteTipEnd={onInviteTipEnd}
-      />,
+    const { container, rerender } = render(
+      <AskButton onPress={() => {}} invite onInviteEnd={onInviteEnd} />,
     );
-    expect(container.querySelector('[data-ds-ask-tip]')).toBeNull();
-    playTheRoll();
+    run(1300);
     expect(onInviteEnd).toHaveBeenCalledWith(true);
-    const tip = container.querySelector('[data-ds-ask-tip]') as HTMLElement;
-    expect(tip).not.toBeNull();
-    // K1.5.6: aria-hidden — the screen reader hears the button's name
-    expect(tip.getAttribute('aria-hidden')).toBe('true');
-    expect(tip.querySelector('.mds-ask-tip-body')?.textContent).toBe('اسأل مايكرو');
-    expect(onInviteTipEnd).not.toHaveBeenCalled();
-    // its stay is motion.brand.invite.tip-ms — the timeout ends it
-    act(() => {
-      vi.advanceTimersByTime(TIP_MS);
-    });
-    expect(onInviteTipEnd).toHaveBeenCalledTimes(1);
-    expect(onInviteTipEnd).toHaveBeenCalledWith('timeout');
+    rerender(<AskButton onPress={() => {}} onInviteEnd={onInviteEnd} />);
+    run(240); // the join back to rest
+    rerender(<AskButton onPress={() => {}} invite onInviteEnd={onInviteEnd} />);
+    expect(logoMotion(container)).toBe('invite');
   });
 
-  // K1.5.7 ق2 — a K1.5.1 blocker: never shows, onInviteTipEnd('blocked')
-  it('ق2: a focused field at the roll’s end blocks the show — «blocked», no bubble', () => {
-    vi.useFakeTimers();
-    const onInviteTipEnd = vi.fn();
-    const { container } = render(
-      <div>
-        <input aria-label="f" />
-        <AskButton
-          onPress={() => {}}
-          invite
-          onInviteEnd={() => {}}
-          inviteTip="اسأل مايكرو"
-          inviteTipAllowed
-          onInviteTipEnd={onInviteTipEnd}
-        />
-      </div>,
-    );
-    (container.querySelector('input') as HTMLInputElement).focus();
-    playTheRoll();
-    expect(container.querySelector('[data-ds-ask-tip]')).toBeNull();
-    expect(onInviteTipEnd).toHaveBeenCalledTimes(1);
-    expect(onInviteTipEnd).toHaveBeenCalledWith('blocked');
-  });
-
-  // K1.5.7 ق3 — a press that starts before the tap-guard: a normal
-  // touch — dismissed, opens nothing
-  it('ق3: a press on the body inside the 500ms guard dismisses and never opens Ask', () => {
-    vi.useFakeTimers();
+  it('a press during the invite opens Ask at once (r6 §3): the press motion owns the finger’s reply', () => {
     const onPress = vi.fn();
-    const onInviteTipEnd = vi.fn();
     const { container } = render(
-      <AskButton
-        onPress={onPress}
-        invite
-        onInviteEnd={() => {}}
-        inviteTip="اسأل مايكرو"
-        inviteTipAllowed
-        onInviteTipEnd={onInviteTipEnd}
-      />,
+      <AskButton onPress={onPress} invite onInviteEnd={() => {}} />,
     );
-    playTheRoll();
-    const body = container.querySelector('.mds-ask-tip-body') as HTMLElement;
-    expect(body).not.toBeNull();
-    // real performance.now: microseconds after the show — inside the guard
-    fireEvent.pointerDown(body, { pointerId: 9, clientX: 10, clientY: 10 });
-    expect(onInviteTipEnd).toHaveBeenCalledWith('dismissed');
-    expect(onPress).not.toHaveBeenCalled();
-  });
-
-  // K1.5.7 ق4 — a touch on a button OUTSIDE: that button's own press
-  // fires AND the bubble closes (dismissed) — the bubble swallows nothing
-  it('ق4: an outside touch reaches its target and closes the bubble', () => {
-    vi.useFakeTimers();
-    const otherPress = vi.fn();
-    const onInviteTipEnd = vi.fn();
-    const { container } = render(
-      <div>
-        <button type="button" onClick={otherPress}>خارج</button>
-        <AskButton
-          onPress={() => {}}
-          invite
-          onInviteEnd={() => {}}
-          inviteTip="اسأل مايكرو"
-          inviteTipAllowed
-          onInviteTipEnd={onInviteTipEnd}
-        />
-      </div>,
-    );
-    playTheRoll();
-    const outside = container.querySelector('button:not(.mds-ask-button)') as HTMLButtonElement;
-    fireEvent.pointerDown(outside, { pointerId: 5 });
-    expect(onInviteTipEnd).toHaveBeenCalledWith('dismissed');
-    fireEvent.click(outside);
-    expect(otherPress).toHaveBeenCalledTimes(1);
-  });
-
-  // K1.5.7 ق5 — the rect protection: anything interactive under one of
-  // the five points blocks the show
-  it('ق5: an interactive element under the body rect blocks it («blocked»)', () => {
-    vi.useFakeTimers();
-    const onInviteTipEnd = vi.fn();
-    const original = document.elementsFromPoint;
-    const target = document.createElement('button');
-    document.elementsFromPoint = (() => [target]) as unknown as typeof document.elementsFromPoint;
-    try {
-      const { container } = render(
-        <AskButton
-          onPress={() => {}}
-          invite
-          onInviteEnd={() => {}}
-          inviteTip="اسأل مايكرو"
-          inviteTipAllowed
-          onInviteTipEnd={onInviteTipEnd}
-        />,
-      );
-      playTheRoll();
-      expect(onInviteTipEnd).toHaveBeenCalledWith('blocked');
-      // the measuring frame never painted a bubble
-      const tip = container.querySelector('[data-ds-ask-tip]') as HTMLElement | null;
-      expect(tip === null || tip.style.visibility === 'hidden' || tip.className.includes('--out')).toBe(true);
-    } finally {
-      document.elementsFromPoint = original;
-    }
-  });
-
-  // K1.5.3 — the intentional press: after the guard, a pointerup on the
-  // body with < press-cancel-px of movement opens Ask ('opened')
-  it('after the guard, a still pointerup on the body opens Ask («opened»)', () => {
-    vi.useFakeTimers();
-    const onPress = vi.fn();
-    const onInviteTipEnd = vi.fn();
-    const nowSpy = vi.spyOn(performance, 'now');
-    let fakeNow = 1000;
-    nowSpy.mockImplementation(() => fakeNow);
-    try {
-      const { container } = render(
-        <AskButton
-          onPress={onPress}
-          invite
-          onInviteEnd={() => {}}
-          inviteTip="اسأل مايكرو"
-          inviteTipAllowed
-          onInviteTipEnd={onInviteTipEnd}
-        />,
-      );
-      playTheRoll();
-      fakeNow += getToken('quality.invite-tip-tap-guard-ms') + 10; // past the guard
-      const body = container.querySelector('.mds-ask-tip-body') as HTMLElement;
-      fireEvent.pointerDown(body, { pointerId: 3, clientX: 10, clientY: 10 });
-      fireEvent.pointerUp(body, { pointerId: 3, clientX: 11, clientY: 10 }); // moved 1 < 8
-      expect(onInviteTipEnd).toHaveBeenCalledWith('opened');
-      expect(onPress).toHaveBeenCalledTimes(1);
-    } finally {
-      nowSpy.mockRestore();
-    }
-  });
-
-  // K1.5.3 — a press on AskButton itself while the tip shows → 'opened'
-  it('a press on AskButton itself ends the bubble as «opened»', () => {
-    vi.useFakeTimers();
-    const onPress = vi.fn();
-    const onInviteTipEnd = vi.fn();
-    const { container } = render(
-      <AskButton
-        onPress={onPress}
-        invite
-        onInviteEnd={() => {}}
-        inviteTip="اسأل مايكرو"
-        inviteTipAllowed
-        onInviteTipEnd={onInviteTipEnd}
-      />,
-    );
-    playTheRoll();
+    run(300);
     const btn = container.querySelector('.mds-ask-button') as HTMLElement;
-    fireEvent.pointerDown(btn, { pointerId: 7 });
-    fireEvent.pointerUp(btn, { pointerId: 7 });
-    expect(onInviteTipEnd).toHaveBeenCalledWith('opened');
+    fireEvent.pointerDown(btn, { pointerId: 2, clientX: 5, clientY: 5 });
+    // while the finger holds: the press motion owns it (the invite keeps
+    // its arm — «يفتح «اسأل» فوراً، والشكل يكمل من مكانه»)
+    expect(logoMotion(container)).toBe('press');
+    fireEvent.pointerUp(btn, { pointerId: 2, clientX: 5, clientY: 5 });
     expect(onPress).toHaveBeenCalledTimes(1);
+    // the shape continues from where the invite stood — the arm itself is
+    // the app's to lower (it sees the open)
+    expect(logoMotion(container)).toBe('invite');
   });
 
-  // K1.5.5 — the roll cancelled (a press during the play): no bubble
-  it('a cancelled roll never bubbles (K1.5.5)', () => {
-    vi.useFakeTimers();
-    const onInviteTipEnd = vi.fn();
-    const { container } = render(
-      <AskButton
-        onPress={() => {}}
-        invite
-        onInviteEnd={() => {}}
-        inviteTip="اسأل مايكرو"
-        inviteTipAllowed
-        onInviteTipEnd={onInviteTipEnd}
-      />,
-    );
-    act(() => {
-      vi.advanceTimersByTime(MOTION_INVITE.idle); // playing
-    });
-    const btn = container.querySelector('.mds-ask-button') as HTMLElement;
-    fireEvent.pointerDown(btn, { pointerId: 4 });
-    fireEvent.pointerUp(btn, { pointerId: 4 });
-    act(() => {
-      vi.advanceTimersByTime(1000);
-    });
-    expect(container.querySelector('[data-ds-ask-tip]')).toBeNull();
-    expect(onInviteTipEnd).not.toHaveBeenCalled();
-  });
-
-  // K1.5.2 — the host's closed gate: no bubble, no callback
-  it('inviteTipAllowed={false}: no bubble and no callback (the host owns its own stop)', () => {
-    vi.useFakeTimers();
-    const onInviteTipEnd = vi.fn();
-    const { container } = render(
-      <AskButton
-        onPress={() => {}}
-        invite
-        onInviteEnd={() => {}}
-        inviteTip="اسأل مايكرو"
-        inviteTipAllowed={false}
-        onInviteTipEnd={onInviteTipEnd}
-      />,
-    );
-    playTheRoll();
-    expect(container.querySelector('[data-ds-ask-tip]')).toBeNull();
-    expect(onInviteTipEnd).not.toHaveBeenCalled();
-  });
-
-  // K1.5.1 — a blocker APPEARING mid-show interrupts
-  it('a blocker appearing mid-show interrupts the bubble («interrupted»)', () => {
-    vi.useFakeTimers();
-    const onInviteTipEnd = vi.fn();
-    const { container } = render(
-      <div>
-        <input aria-label="later" />
-        <AskButton
-          onPress={() => {}}
-          invite
-          onInviteEnd={() => {}}
-          inviteTip="اسأل مايكرو"
-          inviteTipAllowed
-          onInviteTipEnd={onInviteTipEnd}
-        />
-      </div>,
-    );
-    playTheRoll();
-    expect(container.querySelector('[data-ds-ask-tip]')).not.toBeNull();
-    (container.querySelector('input') as HTMLInputElement).focus();
-    act(() => {
-      vi.advanceTimersByTime(300); // the 250ms heartbeat sees it
-    });
-    expect(onInviteTipEnd).toHaveBeenCalledWith('interrupted');
+  it('the retired roll’s keyframes left the stylesheet with the motion (ds-raw/ds-motion stay honest)', () => {
+    const css = readFileSync(join(__dirname, '../../motion/motion.css'), 'utf8');
+    expect(css).not.toContain('ds-invite-module');
+    expect(css).not.toContain('data-ds-invite');
+    expect(css).not.toContain('var(--ds-motion-invite-ms)');
   });
 });

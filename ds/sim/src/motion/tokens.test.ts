@@ -9,7 +9,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { MOTION, MOTION_EXTRAS } from './tokens';
-import { MICRO_SYMBOL_SIZE, MOTION_SYMBOL_U } from './symbol-metrics';
+// MICRO-R6 (القرار 93): symbol-metrics حُذف مع MicroSymbol — وحدة
+// الشبكة صارت في محرك المكتبة (ds/src/lib/micro-logo).
 import { motionCssVars } from './css-vars';
 
 describe('رموز الحركة 8.1', () => {
@@ -140,42 +141,18 @@ describe('رموز الحركة 8.1', () => {
     expect(MOTION.keyboard).toBe(280);
   });
 
-  it('حركات الرمز brand', () => {
-    expect(MOTION.brand['offset-max']).toBe(32);
-    // ملحق الحركة 1.1 — ح32/ح33 المعدّلتان و ح41 (§4 الرموز الجديدة).
-    expect(MOTION.brand['first-launch']).toEqual({
-      'enter-android': 120,
-      split: { ms: 240, offset: 16, ease: 'move' },
-      join: { ms: 240, delay: { left: 0, top: 40, bottom: 80, right: 160 } },
-      'wordmark-out': 120,
-      flight: 360,
-      'layer-fade': 200,
-      'tile-in': 120,
-      'tile-in-at': 880,
-      'label-in-at': 1000,
-      total: 1000,
-    });
-    expect(MOTION.brand.handoff).toEqual({ flight: 360, 'layer-fade': 200, total: 360 });
-    expect(MOTION.brand.invite).toEqual({
-      idle: 3000,
-      'max-wait': 20000,
-      turn: -360,
-      ms: 1200,
-      'signal-extra': 80,
-      offset: 24,
-      'open-at': 0.35,
-      'close-at': 0.65,
-      /* المعيار §T3 (سطر «motion.brand.invite.tip-ms† 5000»): بقاء تلميح
-         «اسأل مايكرو» (K1.5) داخل عائلة الدعوة — ليس في ملحق 8.1. */
-      'tip-ms': 5000,
-    });
-    expect(MOTION.brand.assemble).toEqual({
-      ms: 440,
-      offset: 32,
-      'opacity-end': 0.4,
-      delay: { left: 0, top: 60, bottom: 120, right: 200 },
-      total: 640,
-    });
+  it('حركات الرمز brand بعد MICRO-R6 (القرار 93)', () => {
+    // MICRO-R6/القسم 7: ح32/ح33 (first-launch/handoff) والتجمّع
+    // (assemble) والمروحة (لفة ح41) أُلغيت — الفتح والدعوة في MicroLogo
+    // نفسه، فلا رموز لها هنا أصلاً.
+    expect('first-launch' in MOTION.brand).toBe(false);
+    expect('handoff' in MOTION.brand).toBe(false);
+    expect('assemble' in MOTION.brand).toBe(false);
+    expect('welcome' in MOTION.brand).toBe(false);
+    expect('offset-max' in MOTION.brand).toBe(false);
+    // الدعوة: بقي انتظار الهدوء وسقفه وحدهما (r6 §5: مواعيد التطبيق —
+    // InviteGate يقرؤهما)؛ اللفة نفسها في motion.brand.logo.invite.
+    expect(MOTION.brand.invite).toEqual({ idle: 3000, 'max-wait': 20000 });
     expect(MOTION.brand.think).toEqual({
       step: 240,
       pause: 120,
@@ -184,6 +161,9 @@ describe('رموز الحركة 8.1', () => {
       'caption-after': 6000,
     });
     expect(MOTION.brand.listen).toEqual({ attack: 50, release: 200, update: 80, 'reduced-offset': 8 });
+    // حركة الشعار نفسها دخلت مع الدفعة السابقة (motion.brand.logo كاملاً).
+    expect(MOTION.brand.logo['hold-press']['long-ms']).toBe(420);
+    expect(MOTION.brand.logo.invite['back-at-ms'] + MOTION.brand.logo.invite['back-ms']).toBe(1080);
   });
 
   it('قياس المستوى والسائق والحدود العامة', () => {
@@ -205,9 +185,12 @@ describe('رموز الحركة 8.1', () => {
     expect('sync-max' in MOTION).toBe(false);
   });
 
-  it('وحدة الرمز U=64 والحد 32', () => {
-    expect(MOTION_SYMBOL_U).toBe(64);
-    expect(MOTION.brand['offset-max']).toBe(MOTION_SYMBOL_U / 2);
+  it('MICRO-R6: هندسة الرمز القديمة حُذفت مع MicroSymbol — والإزاحة في محرك المكتبة', () => {
+    // symbol-metrics (MOTION_SYMBOL_U وoffset-max) حُذف مع MicroSymbol:
+    // إزاحة «يستمع» صارت في محرك MicroLogo نفسه (motion.brand.logo.listen).
+    expect('offset-max' in MOTION.brand).toBe(false);
+    expect(MOTION.brand.logo.listen['beat-ms']).toBe(640);
+    expect(MOTION.brand.logo.listen['ring-stroke']).toBe(5);
   });
 
   it('رموز 8.3', () => {
@@ -217,7 +200,6 @@ describe('رموز الحركة 8.1', () => {
     expect(MOTION_EXTRAS['size.ask-button']).toBe(40);
     expect(MOTION_EXTRAS['size.ask-button-symbol']).toBe(24);
     expect(MOTION_EXTRAS['size.micro-symbol']).toEqual({ sm: 28, lg: 96 });
-    expect(MICRO_SYMBOL_SIZE).toEqual({ sm: 28, lg: 96 });
     expect(MOTION_EXTRAS['layer.brand']).toBe(80);
     expect(MOTION_EXTRAS['color.value-flash-on-anchor']).toBe('rgb(255 255 255 / 14%)');
   });

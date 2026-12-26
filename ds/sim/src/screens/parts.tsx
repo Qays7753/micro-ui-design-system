@@ -41,6 +41,7 @@ import {
   TabBarTab,
   TableIcon,
   ChartBars,
+  MicroLogoTip,
   formatMoney,
   getMoneyTexts,
   useAmountVisibility,
@@ -59,6 +60,7 @@ import { dateDisplay, filsToMoneyString, time12 } from '../format';
 import { useSim, useSimDispatch } from '../state/store';
 import type { SimState } from '../state/types';
 import { askVoiceLongPress } from '../ask/voice';
+import { askMarkRef } from '../motion/logoRefs';
 import { MARKET_BROWSE_SCREENS } from '../state/types';
 import type { Screen } from '../state/types';
 import { useLiveExpiry } from '../motion/useLiveExpiry';
@@ -241,6 +243,13 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore, barAct
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // MICRO-R6 §3 — البطاقة تحت الزر: أول يومين، مرة في اليوم، تفتح في
+  // اللحظة نفسها التي تبدأ فيها الدعوة (المكوّن يؤخّر ظهورها إلى 1000
+  // ويمسك بقاءها 6000 وأي ضغطة تخفيها) — تحل محل inviteTip القديم.
+  // فتحها وسجل يومها عند سلاح الدعوة في الموزّع (invite/arm) — تعيش
+  // بعد انتهاء الدعوة نفسها، وonDismiss وحده يطفئها.
+  const tipOpen = !isGuest && ui.tipOpen;
+
   return (
     <>
       <ContextBar
@@ -364,9 +373,16 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore, barAct
                   onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
                   onLongPress={() => askVoiceLongPress(dispatch)}
                   showLabel={false}
+                  /* MICRO-R6 §3: السلاح يلعب الحركة فوراً (الهدوء عند
+                     البوابة)؛ النهاية الطبيعية وحدها تسجل اليوم ولحظته
+                     (الثانية بعد 6 ساعات من هذه اللحظة). */
                   invite={ui.inviteArmed}
-                  inviteAllowed={() => ui.sheet === null && ui.askPending === null}
-                  onInviteEnd={() => dispatch({ type: 'invite/end', day: todayISO() })}
+                  onInviteEnd={(played) => {
+                    if (played) dispatch({ type: 'invite/end', day: todayISO(), at: Date.now() });
+                  }}
+                  /* r6 §4: مرجع الشعار الواحد — هدف الفتح ومرساة البطاقة
+                     ومنطلق الرحلة ومقصد العودة. */
+                  markRef={askMarkRef}
                 />
               </span>
             )}
@@ -374,6 +390,19 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore, barAct
         }
         caption={scrolled}
       />
+      {/* r6 §4: البطاقة في عنصر position:relative بعرض الشاشة (بلا ارتفاع
+          فلا يحرك التخطيط) — سهمها على مركز الشعار وتختفي بأي ضغطة تصل
+          إلى هدفها. */}
+      <span className="sim-ask-tip-host" aria-hidden="true">
+        <MicroLogoTip
+          open={tipOpen}
+          anchor={askMarkRef}
+          title="اسأل مايكرو عن مشروعك"
+          onDismiss={() => dispatch({ type: 'tip/dismiss' })}
+        >
+          اضغط للكتابة، واضغط مطولاً للكلام.
+        </MicroLogoTip>
+      </span>
     </>
   );
 }

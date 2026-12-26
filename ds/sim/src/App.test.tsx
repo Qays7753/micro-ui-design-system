@@ -1,8 +1,9 @@
 /**
- * App smoke test (SA6): the splash hands over to the ROLE screen (§5.8)
- * with its five rows and the version; entering the owner role shows the
- * shell — the sim bar (§5.4.1 with decisions 3+4: no note button, panels
- * hidden) above the screen area, and the SA7 screen placeholder underneath.
+ * App smoke test (SA6): the ROLE screen (§5.8) renders at once — the
+ * opening logo (MICRO-R6) rides ABOVE it, never delaying the page — with
+ * its five rows and the version; entering the owner role shows the shell
+ * — the sim bar (§5.4.1 with decisions 3+4: no note button, panels hidden)
+ * above the screen area, and the SA7 screen placeholder underneath.
  */
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -16,7 +17,7 @@ describe('App (the SA6 shell)', () => {
     cleanup();
   });
 
-  it('shows the role screen after the splash, with the five roles and the version', async () => {
+  it('shows the role screen from the first moment, with the five roles and the version', async () => {
     render(<App />);
     await waitFor(
       () => {

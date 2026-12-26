@@ -55,7 +55,7 @@
    — the header's busy symbol is GONE (the thinking symbol lives in the
    conversation itself, §2.4: 24 in the answer's first line place). The
    old welcome rotation and the busy hooks below it retired with it;
-   the landing's own assemble (§2.2) animates the centered 64 alone. */
+   the landing is the MicroLogo itself (MICRO-R6 §4). */
 
 .mds-ask-panel-close {
   flex: none;
@@ -207,77 +207,28 @@
   translate: 0 calc(-1 * var(--mds-space-24));
 }
 
-/* §2.2's OPEN moment — مرة واحدة عند الفتح، ثم سكون تام: the symbol's
-   FOUR UNITS ASSEMBLE (motion.brand.assemble: each unit flies in from
-   its own side at the token's per-unit delays, materializing at
-   opacity-end and landing whole). The units ride the CSS `translate`
-   PROPERTY — it composes BEFORE the SVG transform attribute's rotate,
-   so the generated icon's own rotations stay byte-untouched (no
-   transform-origin fights, no reproduced rotations): the assembled
-   orientation never changes, only each unit's position flies. The
-   distance is the token's SCREEN offset converted to the icon's user
-   units by the tsx (--mds-ask-landing-unit carries its OWN px unit —
-   item 198: the value is «Npx», not a bare number, so the keyframe
-   needs no 1px carrier; px lengths inside an SVG element weigh the
-   viewBox scale, not screen px). */
+/* MICRO-R6 §4 — the landing mark: MicroLogo itself at
+   size.ask-landing-symbol (64), painted by its own engine (the
+   verbatim copy); the panel only centers it. It never holds a touch
+   (r6 §5: the press reaches the conversation under it). */
 .mds-ask-panel-welcome-mark {
   display: inline-flex;
   color: var(--mds-color-text-primary);
 }
 
-.mds-ask-panel-welcome-mark [id='module-left'] {
-  --mds-ask-landing-dx: -1;
-  --mds-ask-landing-dy: 0;
-  animation: mds-ask-landing-assemble
-    var(--mds-motion-brand-assemble-ms) var(--mds-motion-brand-welcome-ease)
-    var(--mds-motion-brand-assemble-delay-left) both;
-}
-
-.mds-ask-panel-welcome-mark [id='module-top'] {
-  --mds-ask-landing-dx: 0;
-  --mds-ask-landing-dy: -1;
-  animation: mds-ask-landing-assemble
-    var(--mds-motion-brand-assemble-ms) var(--mds-motion-brand-welcome-ease)
-    var(--mds-motion-brand-assemble-delay-top) both;
-}
-
-.mds-ask-panel-welcome-mark [id='module-bottom'] {
-  --mds-ask-landing-dx: 0;
-  --mds-ask-landing-dy: 1;
-  animation: mds-ask-landing-assemble
-    var(--mds-motion-brand-assemble-ms) var(--mds-motion-brand-welcome-ease)
-    var(--mds-motion-brand-assemble-delay-bottom) both;
-}
-
-.mds-ask-panel-welcome-mark [id='module-right'] {
-  --mds-ask-landing-dx: 1;
-  --mds-ask-landing-dy: 0;
-  animation: mds-ask-landing-assemble
-    var(--mds-motion-brand-assemble-ms) var(--mds-motion-brand-welcome-ease)
-    var(--mds-motion-brand-assemble-delay-right) both;
-}
-
-@keyframes mds-ask-landing-assemble {
-  from {
-    translate:
-      calc(var(--mds-ask-landing-dx) * var(--mds-ask-landing-unit))
-      calc(var(--mds-ask-landing-dy) * var(--mds-ask-landing-unit));
-    opacity: var(--mds-motion-brand-assemble-opacity-end);
-  }
-  to {
-    translate: 0 0;
-    opacity: 1;
-  }
-}
-
 /* §2.2's moment 2: THEN the question appears (motion.duration.md) —
-   after the assemble's total. */
+   after the start motion's own end (back-at + back — the same numbers
+   the engine's motionEnd('start') reads; no assembled token remains). */
 .mds-ask-panel-welcome-text {
   margin: 0;
   color: var(--mds-color-text-primary);
   animation: mds-ask-landing-question
     var(--mds-motion-duration-md) var(--mds-motion-ease-micro)
-    var(--mds-motion-brand-assemble-total) both;
+    calc(
+      var(--mds-motion-brand-logo-start-back-at-ms)
+      + var(--mds-motion-brand-logo-start-back-ms)
+    )
+    both;
 }
 
 @keyframes mds-ask-landing-question {
@@ -291,25 +242,17 @@
   }
 }
 
-/* ك14 (تقليل الحركة): «لا دوران، ولا طيران، ولا انزلاق» — the assemble
-   never flies and the question appears in place; the suggestions'
-   slide rests with the suggestion rules below (both channels already
-   cover them). The FORCED channel (data-ds-motion-reduced on an
-   ancestor — the sim's MotionProvider) and the OS channel both rest
-   the landing. */
-[data-ds-motion-reduced='true'] .mds-ask-panel-welcome-mark [id='module-left'],
-[data-ds-motion-reduced='true'] .mds-ask-panel-welcome-mark [id='module-top'],
-[data-ds-motion-reduced='true'] .mds-ask-panel-welcome-mark [id='module-bottom'],
-[data-ds-motion-reduced='true'] .mds-ask-panel-welcome-mark [id='module-right'],
+/* ك14 (تقليل الحركة): «لا دوران، ولا طيران، ولا انزلاق» — the landing
+   is MicroLogo's own reduced form (the verbatim copy carries it) and
+   the question appears in place; the suggestions' slide rests with the
+   suggestion rules below (both channels already cover them). The
+   FORCED channel (data-ds-motion-reduced on an ancestor — the sim's
+   MotionProvider) and the OS channel both rest the landing's text. */
 [data-ds-motion-reduced='true'] .mds-ask-panel-welcome-text {
   animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mds-ask-panel-welcome-mark [id='module-left'],
-  .mds-ask-panel-welcome-mark [id='module-top'],
-  .mds-ask-panel-welcome-mark [id='module-bottom'],
-  .mds-ask-panel-welcome-mark [id='module-right'],
   .mds-ask-panel-welcome-text {
     animation: none;
   }
@@ -483,7 +426,11 @@
   position: absolute;
   inset-block-end: calc(var(--mds-ask-writing-size, 0px) + var(--mds-space-8));
   inset-inline-end: var(--mds-layout-screen-margin-phone);
-  z-index: 1;
+  /* 13.28 (الخامس): a positioned element at layer.content (0) still
+     paints above every non-positioned sibling in the same sheet — the
+     raw 1 was never a layer of its own; now it is the symbol it always
+     meant. */
+  z-index: var(--mds-layer-content);
 }
 
 .mds-ask-panel-jump.mds-icon-button {

@@ -45,8 +45,9 @@ MOTION_TRACK_DOT_DELAY_MS = 200
 MOTION_TRACK_TEXT_DELAY_MS = 280
 MOTION_PAY_MS = 280
 MOTION_EXIT_SM_MS = 120
-MOTION_ASSEMBLE_MS = 440
-MOTION_THINK_STEP_MS = 240
+MOTION_INVITE_MS = 1080  # r6 §3: الدعوة (invite) تنتهي وحدها
+MOTION_START_MS = 1060  # r6 §3: بداية «اسأل» (start)
+MOTION_OPEN_DAILY_MS = 635  # r6 §3: فتح يومي (open-daily)
 
 
 def apply_webkit_env():
@@ -229,7 +230,7 @@ def main():
         # الدخول: دور المالك — جلسة كاملة الحركة أولًا ثم الشريط من اللوحة (م4)
         ensure_full_tier(page)
         enable_dev_bar(page)
-        press('[data-sim-role-screen] .mds-object-row:has-text("ورشة الياسمين")', "دور المالك")
+        press('[data-sim-role-screen] .mds-object-row:has-text("Zman Greens")', "دور المالك")
         page.wait_for_selector(".mds-context-bar", timeout=5000)
 
         # M3 — منحنى press-out داخل النطاق = micro (تعارض 2، الشيم من الرموز):
@@ -479,7 +480,7 @@ def main():
         page.wait_for_selector("[data-sim-role-screen]", timeout=10000)
         ensure_full_tier(page)
         enable_dev_bar(page)
-        page.locator('[data-sim-role-screen] .mds-object-row:has-text("ورشة الياسمين")').first.tap()
+        page.locator('[data-sim-role-screen] .mds-object-row:has-text("Zman Greens")').first.tap()
         page.wait_for_selector(".mds-context-bar", timeout=6000)
         time.sleep(0.4)
         results.append(check(page, not page.evaluate("Boolean(document.querySelector('.mds-sheet'))"),
@@ -1194,100 +1195,101 @@ def main():
         results.append(check(page, x1 == "none", "ح39: بعد 280 القصّ مرفوع (clip none)", str(x1)))
 
 
-        # ── M10 — الرمز وح34/ح35/ح36/ح32/ح33/ح37 ──
-        # ح34 — التجمّع: إزاحة الوحدات 32 والدخول بتأخيرات 0/60/120/200
-        # والإجمالي 640 فonMotionEnd.
-        page.evaluate("""(() => {
-          window.__m10 = { assemble: [], answer: [] };
-          document.addEventListener('animationstart', (e) => {
-            const toMs = (v) => v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000;
-            if (e.animationName === 'ds-symbol-assemble') {
-              window.__m10.assemble.push(Math.round(toMs(getComputedStyle(e.target).animationDelay)));
-            }
-            if (e.animationName === 'ds-answer-in') {
-              window.__m10.answer.push(Math.round(toMs(getComputedStyle(e.target).animationDuration)));
-            }
-          }, true);
-        })()""")
-        press('[data-lab-motion="symbol"] [data-lab-symbol-run="yes"]', "ح34: أعد التجمّع")
+        # ── M10 — شعار MICRO-R6 (القرار 93): start/think/listen/الفتح/الدعوة ──
+        # r6 §3 start: الرحلة عند 400 والإجمالي 1060 فonEnd
+        press('[data-lab-motion="symbol"] [data-lab-symbol-run="yes"]', "r6: أعد البداية (start)")
         time.sleep(0.15)
-        a0 = page.evaluate("""(() => {
-          const mods = [...document.querySelectorAll('[data-sim-symbol-motion="assemble"] .ds-m')];
-          const cs = mods[0] ? getComputedStyle(mods[0]) : null;
-          const toMs = (v) => v ? (v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000) : 0;
-          return { count: mods.length, delays: window.__m10.assemble,
-                   firstTransform: cs ? cs.transform : null,
-                   dur: cs ? Math.round(toMs(cs.animationDuration)) : null };
+        st0 = page.evaluate("""(() => {
+          const logo = document.querySelector('[data-lab-symbol-grid] .mds-micro-logo');
+          return { motion: logo ? logo.getAttribute('data-motion') : null };
         })()""")
-        results.append(check(page, a0["count"] == 4 and len(a0["delays"]) == 4
-                             and sorted(a0["delays"]) == [0, 60, 120, 200]
-                             and abs(a0["dur"] - MOTION_ASSEMBLE_MS) <= 16,
-                             "ح34: الوحدات الأربع تجتمع بإزاحة 32 بتأخيرات 0/60/120/200",
-                             json.dumps(a0, ensure_ascii=False)))
-        time.sleep(0.8)
+        results.append(check(page, st0 is not None and st0["motion"] == "start",
+                             "r6 start: الحركة على جذر MicroLogo", json.dumps(st0, ensure_ascii=False)))
+        time.sleep(1.1)
         ended = page.evaluate("(() => document.querySelector('[data-lab-symbol-end]')?.getAttribute('data-lab-symbol-end'))()")
-        results.append(check(page, ended and "640" in ended, "ح34: onMotionEnd عند 640", str(ended)))
+        results.append(check(page, ended and "1060" in ended, "r6 start: onEnd عند 1060", str(ended)))
 
-        # ح35 — التفكير: الدوران −90 على svg نفسه والإنهاء عند مضاعف 360
-        press('[data-lab-motion="symbol"] [data-lab-think-toggle="yes"]', "ح35: ابدأ التفكير")
+        # r6 §3 think: لفة في حجم القطع — يكمل ما دام، وnone ينهيه بسلاسة
+        press('[data-lab-motion="symbol"] [data-lab-think-toggle="yes"]', "r6: ابدأ التفكير (think)")
         time.sleep(0.35)
         th0 = page.evaluate("""(() => {
-          const svg = document.querySelector('[data-sim-symbol-motion="think"]');
-          if (!svg) return null;
-          const cs = getComputedStyle(svg);
-          const toMs = (v) => v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000;
-          return { transform: cs.transform, trans: Math.round(toMs(cs.transitionDuration)) };
+          const logo = document.querySelector('[data-lab-think="on"] .mds-micro-logo');
+          const piece = logo ? logo.querySelector('[data-piece="0"]') : null;
+          return { motion: logo ? logo.getAttribute('data-motion') : null,
+                   d: piece ? piece.getAttribute('d') : null };
         })()""")
-        results.append(check(page, th0 is not None and th0["trans"] == MOTION_THINK_STEP_MS
-                             and ("-0.7" in th0["transform"] or "matrix" in th0["transform"]),
-                             "ح35: الدوران على svg بخطوة 240 move", json.dumps(th0, ensure_ascii=False)))
-        press('[data-lab-motion="symbol"] [data-lab-think-toggle="yes"]', "ح35: الإنهاء")
+        results.append(check(page, th0 is not None and th0["motion"] == "think" and th0["d"] is not None,
+                             "r6 think: الحركة في حجم القطع (الشعار نفسه لا يدور)", json.dumps(th0, ensure_ascii=False)[:160]))
+        press('[data-lab-motion="symbol"] [data-lab-think-toggle="yes"]', "r6: الإنهاء (none)")
         time.sleep(1.0)
-        th1 = page.evaluate("(() => document.querySelector('[data-lab-think-end]')?.getAttribute('data-lab-think-end'))()")
-        results.append(check(page, th1 and "360" in th1, "ح35: الإنهاء عند مضاعف 360", str(th1)))
-
-        # ح36 — الاستماع: مستوى كامل → إزاحة 32 ±1 بعد 200
-        press('[data-lab-motion="symbol"] [data-lab-listen-up="yes"]', "ح36: مستوى كامل")
-        time.sleep(0.4)
-        l0 = page.evaluate("""(() => {
-          const svg = document.querySelector('[data-sim-symbol-motion="listen"]');
-          if (!svg) return null;
-          const mod = svg.querySelector('.ds-m');
-          const m = mod ? getComputedStyle(mod).transform : '';
-          const mm = m.match(/matrix\(([^)]+)\)/);
-          const ty = mm ? Math.abs(parseFloat(mm[1].split(',')[5] ?? '0')) : 0;
-          return { ty: Math.round(ty) };
+        th1 = page.evaluate("""(() => {
+          const logo = document.querySelector('[data-lab-think="off"] .mds-micro-logo');
+          return { end: document.querySelector('[data-lab-think-end]')?.getAttribute('data-lab-think-end'),
+                   d: logo ? logo.querySelector('[data-piece="0"]')?.getAttribute('d') : null };
         })()""")
-        results.append(check(page, l0 is not None and 31 <= l0["ty"] <= 33,
-                             "ح36 ق2: level=1 يعطي إزاحة 32 ±1 بعد التنعيم", json.dumps(l0, ensure_ascii=False)))
-        press('[data-lab-motion="symbol"] [data-lab-listen-down="yes"]', "ح36: صمت")
+        results.append(check(page, th1 is not None and th1["end"] and "سلاسة" in th1["end"] and th1["d"] is not None,
+                             "r6 think: none ينهيه بسلاسة والشكل كالملف", json.dumps(th1, ensure_ascii=False)[:160]))
+
+        # r6 §3 listen: يتبع level — الخط يظهر مع الكلام ويسكن مع الصمت
+        press('[data-lab-motion="symbol"] [data-lab-listen-up="yes"]', "r6: مستوى كامل (listen)")
+        time.sleep(0.7)
+        l0 = page.evaluate("""(() => {
+          const logo = document.querySelector('[data-lab-listen="1"] .mds-micro-logo');
+          const ring = logo ? logo.querySelector('.mds-micro-logo-ring') : null;
+          return { motion: logo ? logo.getAttribute('data-motion') : null,
+                   ring: ring ? parseFloat(getComputedStyle(ring).opacity) : null };
+        })()""")
+        results.append(check(page, l0 is not None and l0["motion"] == "listen" and (l0["ring"] if l0["ring"] is not None else -1) > 0.1,
+                             "r6 listen ق2: level=1 والخط حوله ظاهر", json.dumps(l0, ensure_ascii=False)))
+        press('[data-lab-motion="symbol"] [data-lab-listen-down="yes"]', "r6: صمت")
         time.sleep(1.2)
         l1 = page.evaluate("""(() => {
-          const svg = document.querySelector('[data-sim-symbol-motion="listen"]');
-          if (!svg) return null;
-          const mod = svg.querySelector('.ds-m');
-          const m = mod ? getComputedStyle(mod).transform : '';
-          const mm = m.match(/matrix\(([^)]+)\)/);
-          return { ty: mm ? Math.abs(parseFloat(mm[1].split(',')[5] ?? '0')) : 0 };
+          const logo = document.querySelector('[data-lab-listen="0"] .mds-micro-logo');
+          const ring = logo ? logo.querySelector('.mds-micro-logo-ring') : null;
+          return { ring: ring ? parseFloat(getComputedStyle(ring).opacity) : null };
         })()""")
-        results.append(check(page, l1 is not None and l1["ty"] < 1,
-                             "ح36 ق1: level=0 لمدة كافية يعطي أقل من 0.5", json.dumps(l1, ensure_ascii=False)))
+        results.append(check(page, l1 is not None and l1["ring"] is not None and l1["ring"] < (l0["ring"] if l0 and l0["ring"] else 1),
+                             "r6 listen ق1: السكوت يهدّئ الخط (يبقى مفتوحاً ينتظر)", json.dumps(l1, ensure_ascii=False)))
 
-        # ح32/ح33 — الوصول: الطيران إلى الهدف ثم onArrivalEnd
+        # r6 §3 الدعوة: السلاح يلعب فوراً — 1080 فonInviteEnd(true)
+        press('[data-lab-motion="invite"] [data-lab-invite-arm="yes"]', "r6: سلّح الدعوة")
+        time.sleep(0.12)
+        inv0 = page.evaluate("""(() => {
+          const logo = document.querySelector('[data-lab-invite="armed"] .mds-micro-logo');
+          return { motion: logo ? logo.getAttribute('data-motion') : null };
+        })()""")
+        results.append(check(page, inv0 is not None and inv0["motion"] == "invite",
+                             "r6 الدعوة: الحركة تلعب فور السلاح (المواعيد من التطبيق)",
+                             json.dumps(inv0, ensure_ascii=False)))
+        time.sleep(1.3)
+        inv1 = page.evaluate("(() => document.querySelector('[data-lab-invite-end]')?.getAttribute('data-lab-invite-end'))()")
+        results.append(check(page, inv1 and "1080" in inv1, "r6 الدعوة: onInviteEnd(true) بعد 1080", str(inv1)))
+        press('[data-lab-motion="invite"] [data-lab-invite-disarm="yes"]', "r6: أطفئ السلاح")
+
+        # r6 §3 الفتح: open-daily — الطبقة تُركّب فوق الصفحة (لا تمسك اللمس)
+        # والهدف يُخفى حتى يصل الرمز إليه، وتُحذف عند onEnd (635 + الطيران)
         handoff_btn = page.locator('[data-lab-motion="arrival"] [data-lab-arrival-handoff="yes"]').first
         handoff_btn.scroll_into_view_if_needed()
         handoff_btn.tap(timeout=5000)
-        print("\n— PRESS ح33: فتح لاحق")
+        print("\n— PRESS r6: فتح يومي (open-daily)")
         time.sleep(0.08)
         arr = page.evaluate("""(() => {
-          const layer = document.querySelector('[data-sim-arrival="handoff"]');
-          if (!layer) return null;
-          return { z: getComputedStyle(layer).zIndex, pe: getComputedStyle(layer).pointerEvents };
+          const layer = document.querySelector('.mds-micro-logo-opening');
+          const mark = document.querySelector('[data-lab-arrival-target] .mds-micro-logo');
+          return { open: Boolean(layer),
+                   pe: layer ? getComputedStyle(layer).pointerEvents : null,
+                   away: mark ? mark.classList.contains('mds-micro-logo--away') : null };
         })()""")
-        results.append(check(page, arr is not None, "ح33: طبقة الوصول تُركَّب", json.dumps(arr, ensure_ascii=False)))
-        time.sleep(0.7)
-        arr_gone = page.evaluate("(() => !document.querySelector('[data-sim-arrival]'))()")
-        results.append(check(page, arr_gone, "ح33: الطبقة تُحذف بعد الطيران (360)"))
+        results.append(check(page, arr is not None and arr["open"] and arr["pe"] == "none" and arr["away"] is True,
+                             "r6 الفتح: الطبقة فوق الصفحة لا تمسك اللمس، والهدف مخفي حتى يصل",
+                             json.dumps(arr, ensure_ascii=False)))
+        time.sleep(1.1)
+        arr_gone = page.evaluate("""(() => ({
+          layer: !document.querySelector('.mds-micro-logo-opening'),
+          back: !(document.querySelector('[data-lab-arrival-target] .mds-micro-logo')?.classList.contains('mds-micro-logo--away')),
+        }))()""")
+        results.append(check(page, arr_gone["layer"] and arr_gone["back"],
+                             "r6 الفتح: الطبقة تُحذف عند onEnd والهدف يظهر (635)"))
 
         # ح37 — الجواب: دخول sm 200 بانزياح 8 بلا حركة على النص
         press('[data-lab-motion="answer"] [data-lab-answer-run="yes"]', "ح37: رسالة جديدة")
@@ -1315,34 +1317,42 @@ def main():
         page.reload(wait_until="networkidle")
         page.wait_for_selector("[data-sim-role-screen]", timeout=10000)
 
-        # ت19 — رمز الترحيب يجمع ح34، وت4 — لا طبقة وصول على شاشة الأدوار
-        results.append(check(page, page.evaluate("Boolean(document.querySelector('[data-sim-role-screen] [data-sim-symbol-motion=\"assemble\"]'))"),
-                             "ت19: رمز الترحيب بحركة التجمّع ح34"))
-        results.append(check(page, not page.evaluate("Boolean(document.querySelector('[data-sim-arrival]'))"),
-                             "ت4: شاشة الأدوار بلا طبقة وصول"))
-
-        # دخول المالك — أول شاشة بـAskButton: طبقة الوصول first-launch (ح32)
-        # (التنظيف مسح tier المحفوظ — جلسة كاملة قبل أن تقاس ورقة اللوحة)
-        ensure_full_tier(page)
-        enable_dev_bar(page)
-        # مراقب الإدراج يثبت قبل اللمسة: الطبقة الزائلة (140ms تحت tier
-        # خفيف قيس، ~1000 كاملة) تُقرأ لحظة إدراجها مهما قصر عمرها.
-        page.evaluate("""(() => {
-          window.__arr = null;
-          const grab = () => { const el = document.querySelector('[data-sim-arrival]');
-            if (el && !window.__arr) window.__arr = el.getAttribute('data-sim-arrival'); };
-          grab();
-          new MutationObserver(grab).observe(document.documentElement, { childList: true, subtree: true });
+        # ت19 بعد MICRO-R6: شاشة الأدوار ساكنة (MicroLogo بلا حركة — ح34
+        # أُلغيت بما يذكره README micro-r6 القسم 7)، وت4: فتح أول إقلاع
+        # **فوقها** — open-first من أول رسم، والصفحة تحته تعمل باللمس من
+        # أول لحظة (الطبقة لا تمسك اللمس — r6 §5).
+        rs = page.evaluate("""(() => {
+          const mark = document.querySelector('[data-sim-role-screen] .sim-role__mark .mds-micro-logo');
+          const layer = document.querySelector('.mds-micro-logo-opening');
+          return { motion: mark ? mark.getAttribute('data-motion') : null,
+                   open: Boolean(layer),
+                   pe: layer ? getComputedStyle(layer).pointerEvents : null };
         })()""")
-        page.locator('[data-sim-role-screen] .mds-object-row:has-text("ورشة الياسمين")').first.tap()
+        results.append(check(page, rs["motion"] == "none" and rs["open"] and rs["pe"] == "none",
+                             "ت19/ت4: شاشة الأدوار ساكنة، والفتح open-first فوقها لا يمسك اللمس",
+                             json.dumps(rs, ensure_ascii=False)))
+
+        # دخول المالك **أثناء الفتح**: اللمسة تصل من أول لحظة (الطبقة لا
+        # تحجب) — الشاشة تركب فعلاً خلف الطبقة الحية، ورمز الزر يخفيه
+        # المحرك حتى يصل إليه الرمز الطائر.
+        page.locator('[data-sim-role-screen] .mds-object-row:has-text("Zman Greens")').first.tap()
         page.wait_for_selector(".mds-context-bar", timeout=6000)
         time.sleep(0.2)
-        kind1 = page.evaluate("() => window.__arr ?? document.querySelector('[data-sim-arrival]')?.getAttribute('data-sim-arrival') ?? null")
-        results.append(check(page, kind1 == "first-launch",
-                             "ت4/ح32: الطبقة first-launch على أول شاشة بـAskButton", str(kind1)))
-        time.sleep(1.2)
-        results.append(check(page, not page.evaluate("Boolean(document.querySelector('[data-sim-arrival]'))"),
-                             "ح32: الطبقة تُحذف عند onArrivalEnd (الإجمالي ~1000)"))
+        during = page.evaluate("""(() => ({
+          bar: Boolean(document.querySelector('.mds-context-bar')),
+          layer: Boolean(document.querySelector('.mds-micro-logo-opening')),
+          away: document.querySelector('[data-sim-ask-target] .mds-micro-logo')?.classList.contains('mds-micro-logo--away'),
+        }))()""")
+        results.append(check(page, during["bar"],
+                             "ت4/r6 §5: الضغط أثناء الفتح يصل إلى الصفحة من أول لحظة",
+                             json.dumps(during, ensure_ascii=False)))
+        time.sleep(2.6)
+        gone = page.evaluate("""(() => ({
+          layer: !document.querySelector('.mds-micro-logo-opening'),
+          markVisible: !(document.querySelector('[data-sim-ask-target] .mds-micro-logo')?.classList.contains('mds-micro-logo--away')),
+        }))()""")
+        results.append(check(page, gone["layer"] and gone["markVisible"],
+                             "r6 open-first: الطبقة تُحذف عند onEnd (2405) وشعار الزر ظاهر"))
         # العودة من الخلفية (visibilitychange) لا تُركّب شيئًا — ت4
         page.evaluate("""(() => {
           Object.defineProperty(document, 'visibilityState', { get: () => 'hidden', configurable: true });
@@ -1351,15 +1361,15 @@ def main():
           document.dispatchEvent(new Event('visibilitychange'));
         })()""")
         time.sleep(0.3)
-        results.append(check(page, not page.evaluate("Boolean(document.querySelector('[data-sim-arrival]'))"),
+        results.append(check(page, not page.evaluate("Boolean(document.querySelector('.mds-micro-logo-opening'))"),
                              "ت4: العودة من الخلفية/bfcache لا تُركّب الطبقة"))
 
-        # handoff (ح33): تحميل بارد بعده — الدور لا يُحفظ (المخزن يسقطه
-        # عمدًا) فنعود عبر شاشة الأدوار (بلا طبقة — ت4) ثم يدخل المالك
-        # فتُركّب الطبقة بحمولتها handoff. وضع التقييم (افتراضيه مفعّل،
-        # ملحق 1.1 بند 9) يسلّح first-launch في كل فتح (ح32) — نطفئه في
-        # اللقطة المخزّنة قبل الإقلاع كي يُقاس المسار الحقيقي (الأهلية
-        # بإطفائه)، والعلم micro-sim:arrived يبقى كما كتبه الإقلاع الأول.
+        # open-daily (الح33 القديمة): تحميل بارد بعد التثبيت — الدور لا
+        # يُحفظ (المخزن يسقطه عمداً) فنعود إلى شاشة الأدوار، والفتح
+        # يومي فوقها (635). وضع التقييم (افتراضيه مفعّل — البند 9 القديم)
+        # يفتح open-first في كل إقلاع — نطفئه في اللقطة المخزّنة قبل
+        # الإقلاع كي يُقاس المسار الحقيقي، والعلم micro-sim:arrived يبقى
+        # كما كتبه الإقلاع الأول.
         page.evaluate("""(() => {
           const k = Object.keys(window.localStorage).find((k) => /^micro-sim:v\\d+$/.test(k));
           if (!k) return;
@@ -1369,23 +1379,17 @@ def main():
         page.reload(wait_until="networkidle")
         page.wait_for_selector("[data-sim-role-screen]", timeout=10000)
         time.sleep(0.25)
-        results.append(check(page, not page.evaluate("Boolean(document.querySelector('[data-sim-arrival]'))"),
-                             "ت4: التحميل البارد يبدأ من شاشة الأدوار بلا طبقة"))
-        # م4 — إعادة التحميل أسقطت الشريط (لا يُحفظ عمدًا): تمكين قبل الدخول
-        enable_dev_bar(page)
-        page.evaluate("""(() => {
-          window.__arr = null;
-          const grab = () => { const el = document.querySelector('[data-sim-arrival]');
-            if (el && !window.__arr) window.__arr = el.getAttribute('data-sim-arrival'); };
-          grab();
-          new MutationObserver(grab).observe(document.documentElement, { childList: true, subtree: true });
+        d0 = page.evaluate("""(() => {
+          const layer = document.querySelector('.mds-micro-logo-opening');
+          const mark = document.querySelector('[data-sim-role-screen] .sim-role__mark .mds-micro-logo');
+          return { open: Boolean(layer), motion: mark ? mark.getAttribute('data-motion') : null };
         })()""")
-        page.locator('[data-sim-role-screen] .mds-object-row:has-text("ورشة الياسمين")').first.tap()
-        page.wait_for_selector(".mds-context-bar", timeout=8000)
-        time.sleep(0.25)
-        kind2 = page.evaluate("() => window.__arr ?? document.querySelector('[data-sim-arrival]')?.getAttribute('data-sim-arrival') ?? null")
-        results.append(check(page, kind2 == "handoff", "ت4/ح33: التحميل البارد بعده handoff", str(kind2)))
-        time.sleep(0.6)
+        results.append(check(page, d0["open"] and d0["motion"] == "none",
+                             "ت4: التحميل البارد يفتح open-daily فوق شاشة الأدوار الساكنة",
+                             json.dumps(d0, ensure_ascii=False)))
+        time.sleep(1.1)
+        results.append(check(page, not page.evaluate("Boolean(document.querySelector('.mds-micro-logo-opening'))"),
+                             "r6 open-daily: الطبقة تُحذف عند onEnd (635)"))
 
         # ت7 — الارتداد: html/body بلا overscroll
         ob = page.evaluate("getComputedStyle(document.documentElement).overscrollBehavior + '/' + getComputedStyle(document.body).overscrollBehavior")
@@ -1547,7 +1551,7 @@ def main():
         # ت6 — popstate: الورقة العليا أولًا ثم الشاشة الفرعية (goto نظيف)
         page.goto(url, wait_until="networkidle")
         page.wait_for_selector("[data-sim-role-screen]", timeout=10000)
-        page.locator('[data-sim-role-screen] .mds-object-row:has-text("ورشة الياسمين")').first.tap()
+        page.locator('[data-sim-role-screen] .mds-object-row:has-text("Zman Greens")').first.tap()
         page.wait_for_selector(".mds-context-bar", timeout=6000)
         time.sleep(0.5)
         bell = page.locator('[aria-label*="الإشعارات"]').first
@@ -1586,7 +1590,7 @@ def main():
         # الشريط قبل الدخول: لوحة M12 تُفتح من شارة النسخة في شريط المطوّر —
         # شاشات المالك بلا شارة بلا شريط (م4: الشارة أسفل شاشة الأدوار فقط).
         enable_dev_bar(page)
-        page.locator('[data-sim-role-screen] .mds-object-row:has-text("ورشة الياسمين")').first.tap()
+        page.locator('[data-sim-role-screen] .mds-object-row:has-text("Zman Greens")').first.tap()
         page.wait_for_selector(".mds-context-bar", timeout=6000)
         time.sleep(1.2)
 
@@ -1698,55 +1702,77 @@ def main():
         land_red = page.evaluate("""(() => { const el = document.querySelector('.mds-object-row--landed'); if (!el) return null; const cs = getComputedStyle(el); return { a: cs.animationName, d: Math.round(cs.animationDuration.endsWith('ms') ? parseFloat(cs.animationDuration) : parseFloat(cs.animationDuration) * 1000) }; })()""")
         results.append(check(page, land_red is not None and (land_red["a"] == "none" or abs(land_red["d"] - 1000) <= 60),
                              "تقليل الحركة/ح26: علامة ثابتة (landed.reduced)", json.dumps(land_red, ensure_ascii=False)))
-        # ح32/ح33: تلاشي الطبقة xs فقط (لمس مؤشرات مباشر وعينة عند ~70ms)
+        # r6 §10 (تقليل الحركة): الفتح ساكن 500 ثم يتلاشى إلى الصفحة في
+        # 300 — الطبقة فوق الصفحة لا تمسك اللمس، وتُحذف بعد نهايتها.
         arr_btn = page.locator('[data-lab-motion="arrival"] [data-lab-arrival-handoff="yes"]').first
         arr_btn.scroll_into_view_if_needed()
         arr_btn.evaluate("el => el.click()")
-        time.sleep(0.08)
-        arr_red = page.evaluate("""(() => { const l = document.querySelector('[data-sim-arrival]'); if (!l) return null; const cs = getComputedStyle(l); return { a: cs.animationName, d: Math.round(cs.animationDuration.endsWith('ms') ? parseFloat(cs.animationDuration) : parseFloat(cs.animationDuration) * 1000) }; })()""")
-        time.sleep(0.4)
-        results.append(check(page, arr_red is not None and arr_red["a"] == "ds-arrival-fade" and abs(arr_red["d"] - MOTION_XS_MS) <= 20,
-                             "تقليل الحركة/ح32-33: تلاشي الطبقة xs فقط", json.dumps(arr_red, ensure_ascii=False)))
-        # ح34: الرمز كاملاً بتلاشٍ sm — الأركان بلا حركة inline
-        press('[data-lab-motion="symbol"] [data-lab-symbol-run="yes"]', "أعد التجمّع (تقليل الحركة)")
-        time.sleep(0.15)
+        time.sleep(0.1)
+        arr_red = page.evaluate("""(() => {
+          const layer = document.querySelector('.mds-micro-logo-opening');
+          if (!layer) return null;
+          const cs = getComputedStyle(layer);
+          return { pe: cs.pointerEvents, z: cs.zIndex };
+        })()""")
+        results.append(check(page, arr_red is not None and arr_red["pe"] == "none",
+                             "تقليل الحركة/الفتح: الطبقة ساكنة فوق الصفحة ولا تمسك اللمس",
+                             json.dumps(arr_red, ensure_ascii=False)))
+        time.sleep(1.2)
+        results.append(check(page, not page.evaluate("Boolean(document.querySelector('.mds-micro-logo-opening'))"),
+                             "تقليل الحركة/الفتح: ساكن 500 ثم تلاشٍ 300 فتُحذف"))
+        # r6 §10: start ساكن في مكانه — onEnd يصل بعد xs والشكل كالملف
+        press('[data-lab-motion="symbol"] [data-lab-symbol-run="yes"]', "أعد البداية (تقليل الحركة)")
+        time.sleep(0.45)
         asm_red = page.evaluate("""(() => {
-          const svg = document.querySelector('[data-sim-symbol-motion="assemble"]');
-          if (!svg) return null;
-          const cs = getComputedStyle(svg);
-          const mod = svg.querySelector('.ds-m');
-          return { svgAnim: cs.animationName, svgDur: Math.round(cs.animationDuration.endsWith('ms') ? parseFloat(cs.animationDuration) : parseFloat(cs.animationDuration) * 1000), cornerAnim: mod ? getComputedStyle(mod).animationName : null, cornerOpacity: mod ? getComputedStyle(mod).opacity : null };
+          const logo = document.querySelector('[data-lab-symbol-grid] .mds-micro-logo');
+          const piece = logo ? logo.querySelector('[data-piece="0"]') : null;
+          return { end: document.querySelector('[data-lab-symbol-end]')?.getAttribute('data-lab-symbol-end'),
+                   d: piece ? piece.getAttribute('d') : null };
         })()""")
-        results.append(check(page, asm_red is not None and asm_red["svgAnim"] == "ds-fade-sm" and abs(asm_red["svgDur"] - MOTION_SM_MS) <= 16
-                             and asm_red["cornerAnim"] == "none" and float(asm_red["cornerOpacity"]) == 1,
-                             "تقليل الحركة/ح34: الرمز كاملاً بتلاشٍ sm", json.dumps(asm_red, ensure_ascii=False)))
-        # ح35: لا دوران — transform none والنبض 1400
+        results.append(check(page, asm_red is not None and asm_red["end"] and "1060" in asm_red["end"]
+                             and asm_red["d"] is not None,
+                             "تقليل الحركة/start: ساكن في مكانه وonEnd بعد xs", json.dumps(asm_red, ensure_ascii=False)[:160]))
+        # r6 §10: think — ضوء هادئ يمر من قطعة إلى قطعة (لا دوران)
         press('[data-lab-motion="symbol"] [data-lab-think-toggle="yes"]', "ابدأ التفكير (تقليل الحركة)")
-        time.sleep(0.35)
+        time.sleep(0.3)
         think_red = page.evaluate("""(() => {
-          const svg = document.querySelector('[data-sim-symbol-thinking="true"]');
-          if (!svg) return null;
-          const cs = getComputedStyle(svg);
-          return { tf: cs.transform, a: cs.animationName, d: Math.round(cs.animationDuration.endsWith('ms') ? parseFloat(cs.animationDuration) : parseFloat(cs.animationDuration) * 1000) };
+          const logo = document.querySelector('[data-lab-think="on"] .mds-micro-logo');
+          const piece = logo ? logo.querySelector('[data-piece="0"]') : null;
+          return { motion: logo ? logo.getAttribute('data-motion') : null,
+                   fill: piece ? getComputedStyle(piece).fill : null };
         })()""")
-        results.append(check(page, think_red is not None and think_red["tf"] in ("none", "matrix(1, 0, 0, 1, 0, 0)")
-                             and think_red["a"] == "sim-fade-in" and abs(think_red["d"] - 1400) <= 60,
-                             "تقليل الحركة/ح35: لا دوران — نبض 1400", json.dumps(think_red, ensure_ascii=False)))
+        time.sleep(0.7)
+        think_red2 = page.evaluate("""(() => {
+          const logo = document.querySelector('[data-lab-think="on"] .mds-micro-logo');
+          const piece = logo ? logo.querySelector('[data-piece="0"]') : null;
+          return { fill: piece ? getComputedStyle(piece).fill : null };
+        })()""")
+        results.append(check(page, think_red is not None and think_red["motion"] == "think"
+                             and think_red["fill"] != think_red2["fill"],
+                             "تقليل الحركة/think: ضوء هادئ يمر من قطعة إلى قطعة (لا دوران)",
+                             json.dumps({0: think_red, 1: think_red2}, ensure_ascii=False)[:200]))
         press('[data-lab-motion="symbol"] [data-lab-think-toggle="yes"]', "أوقف التفكير (تقليل الحركة)")
         time.sleep(0.3)
-        # ح36: انفصال ثابت 8 وحدات
+        # r6 §10: listen — الخط ثابت حوله والقطع تفتح لونها مع الصوت
         press('[data-lab-motion="symbol"] [data-lab-listen-up="yes"]', "مستوى كامل (تقليل الحركة)")
-        time.sleep(0.3)
+        time.sleep(0.4)
         lis_red = page.evaluate("""(() => {
-          const svg = document.querySelector('[data-sim-symbol-motion="listen"]');
-          if (!svg) return null;
-          const mod = svg.querySelector('.ds-m');
-          const m = mod ? getComputedStyle(mod).transform : '';
-          const mm = m.match(/matrix\\(([^)]+)\\)/);
-          return { ty: mm ? Math.abs(parseFloat(mm[1].split(',')[5] ?? '0')) : 0 };
+          const logo = document.querySelector('[data-lab-listen="1"] .mds-micro-logo');
+          const ring = logo ? logo.querySelector('.mds-micro-logo-ring') : null;
+          return { motion: logo ? logo.getAttribute('data-motion') : null,
+                   ring: ring ? getComputedStyle(ring).opacity : null };
         })()""")
-        results.append(check(page, lis_red is not None and abs(lis_red["ty"] - 8) <= 1,
-                             "تقليل الحركة/ح36: انفصال ثابت 8 وحدات", json.dumps(lis_red, ensure_ascii=False)))
+        time.sleep(0.5)
+        lis_red2 = page.evaluate("""(() => {
+          const ring = document.querySelector('[data-lab-listen="1"] .mds-micro-logo .mds-micro-logo-ring');
+          return { ring: ring ? getComputedStyle(ring).opacity : null };
+        })()""")
+        results.append(check(page, lis_red is not None and lis_red["motion"] == "listen"
+                             and lis_red["ring"] is not None and float(lis_red["ring"]) > 0.1
+                             and lis_red["ring"] == lis_red2["ring"],
+                             "تقليل الحركة/listen: الخط ثابت حوله (ثابت بين عينتين)",
+                             json.dumps({0: lis_red, 1: lis_red2}, ensure_ascii=False)))
+        press('[data-lab-motion="symbol"] [data-lab-listen-down="yes"]', "صمت (تقليل الحركة)")
         # ح28: نبض Skeleton ثابت بشفافية 1 — والدوّار يدور (مؤشر انتظار ضروري)
         press('[data-lab-motion="skeleton-gate"] [data-lab-skeleton-delay="400"] button:has-text("بيانات بعد 400")', "بيانات بعد 400 (تقليل الحركة)")
         time.sleep(0.12)
@@ -1848,7 +1874,7 @@ def main():
         page.wait_for_selector("[data-sim-role-screen]", timeout=10000)
         # م4 — إعادة التحميل أسقطت الشريط (لا يُحفظ عمدًا): تمكين قبل الدخول
         enable_dev_bar(page)
-        page.locator('[data-sim-role-screen] .mds-object-row:has-text("ورشة الياسمين")').first.tap()
+        page.locator('[data-sim-role-screen] .mds-object-row:has-text("Zman Greens")').first.tap()
         page.wait_for_selector(".mds-context-bar", timeout=6000)
         time.sleep(0.5)
         prof = page.evaluate("document.documentElement.getAttribute('data-ds-motion-profile')")
@@ -1940,7 +1966,7 @@ def main():
         page2 = ctx2.new_page()
         page2.goto(url, wait_until="networkidle")
         page2.wait_for_selector("[data-sim-role-screen]", timeout=10000)
-        page2.locator('[data-sim-role-screen] .mds-object-row:has-text("ورشة الياسمين")').first.tap()
+        page2.locator('[data-sim-role-screen] .mds-object-row:has-text("Zman Greens")').first.tap()
         page2.wait_for_selector(".mds-context-bar", timeout=6000)
         page2.locator('.mds-tab-bar button:has-text("المالية")').first.tap()
         time.sleep(0.5)

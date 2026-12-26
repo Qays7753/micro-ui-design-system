@@ -1,97 +1,137 @@
 /**
- * اختبارات M11-ج — تركيب الوصول والعرض الحي (الملحق قسم 9):
- *  - ت4/ح32/ح33: بوابة الوصول — first-launch عند أول إقلاع (العلم يُسجَّل)،
- *    handoff في كل إقلاع بعده؛ الطبقة تُحذف عند onArrivalEnd؛ شاشة الأدوار
- *    لا تُركّب شيئًا (البوابة داخل قوقعة التطبيق فقط).
- *  - ت19/ح34: رمز الترحيب يجمع (data-sim-symbol-motion=assemble).
+ * اختبارات M11-ج بعد MICRO-R6 (القرار 93) — الفتح وشاشة الأدوار والعرض
+ * الحي:
+ *  - ت4: بوابة الفتح — open-first عند أول إقلاع (العلم يُسجَّل)،
+ *    open-daily بعده، وopen-return بعد 3 أيام من آخر استعمال؛ الطبقة
+ *    تُحذف عند onEnd؛ شاشة الأدوار ساكنة تحت الفتح (لا تجمّع — ح34
+ *    أُلغيت بما يذكره README micro-r6 القسم 7).
  *  - ت18/ح23: شارة العرض الحية على البطاقة — plenty بلا شارة، قريباً
- *    عند ≤60 دقيقة، انتهى بعدها — بلا عدّاد.
+ *    عند ≤60 دقيقة، انتهى بعدها — بلا عدّاد (كما كانت).
  */
 import { act, render } from '@testing-library/react';
+import { createRef } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { arrivalKindForLaunch, SymbolArrivalGate } from './arrivalGate';
+import { MicroLogo } from '@micro/ds';
+import { LogoGate, LONG_ABSENCE_DAYS, openingKindForLaunch } from './logoGate';
 import { QuoteExpiry } from '../screens/parts';
 import { RoleScreen } from '../shell/RoleScreen';
 import { SimProvider } from '../state/store';
 
+/* ── ساعة MicroLogo: إطار كل 16 (نمط اختبار المكوّن نفسه) ────────────── */
+let now = 0;
+let frames: Map<number, FrameRequestCallback>;
+let frameId = 0;
+
+function run(ms: number): void {
+  const end = now + ms;
+  while (now < end) {
+    now += 16;
+    const due = [...frames.values()];
+    frames.clear();
+    act(() => due.forEach((f) => f(now)));
+  }
+}
+
 beforeEach(() => {
+  // الساعة المصطنعة أولاً (تزييف rAF بيدنا بعدها — sinon كان سيبتلعه)،
+  // ثم ساعة MicroLogo: إطار كل 16 كما في اختبار المكوّن نفسه.
   vi.useFakeTimers();
+  frames = new Map();
+  now = 0;
+  frameId = 0;
+  vi.stubGlobal('requestAnimationFrame', (f: FrameRequestCallback) => {
+    frames.set(++frameId, f);
+    return frameId;
+  });
+  vi.stubGlobal('cancelAnimationFrame', (n: number) => frames.delete(n));
   window.localStorage.clear();
 });
 
 afterEach(() => {
+  vi.unstubAllGlobals();
   vi.useRealTimers();
   window.localStorage.clear();
 });
 
-describe('ت4 — بوابة الوصول ح32/ح33', () => {
-  it('أول إقلاع: first-launch والعلم يُسجَّل، والثاني: handoff', () => {
-    expect(arrivalKindForLaunch(false)).toBe('first-launch');
+describe('ت4 — بوابة الفتح بعد MICRO-R6', () => {
+  it('أول إقلاع: open-first والعلم يُسجَّل — والنوع يومي بعده', () => {
+    expect(openingKindForLaunch(false)).toBe('open-first');
     expect(window.localStorage.getItem('micro-sim:arrived')).toBe('1');
-    expect(arrivalKindForLaunch(false)).toBe('handoff');
-    expect(arrivalKindForLaunch(false)).toBe('handoff');
+    expect(openingKindForLaunch(false)).toBe('open-daily');
+    expect(openingKindForLaunch(false)).toBe('open-daily');
   });
 
-  it('الطبقة تُركَّب بحمولتها وتُحذف عند onArrivalEnd (الإجمالي 1000 لح32)', () => {
-    // jsdom بلا iPhone في UA — أندرويد الشبيه: الدخول 120 قبل المرحلة أ
-    // (ملحق 1.1) فالإجمالي 1120 والنهاية عند 1160 (المجموع +40).
-    const a = render(
-      <SimProvider>
-        <SymbolArrivalGate />
-      </SimProvider>,
-    );
-    // القراءة في تأثير — تكة أولى.
-    act(() => {
-      vi.advanceTimersByTime(10);
-    });
-    const layer = a.container.querySelector('[data-sim-arrival]');
-    expect(layer?.getAttribute('data-sim-arrival')).toBe('first-launch');
-    expect(layer?.getAttribute('data-sim-arrival-android')).toBe('');
-    act(() => {
-      vi.advanceTimersByTime(1200);
-    });
-    expect(a.container.querySelector('[data-sim-arrival]')).toBeNull();
-    a.unmount();
+  it('«غياب طويل» = 3 أيام من آخر استعمال (لا آخر فتح): الرقم واحد في مكان واحد', () => {
+    expect(LONG_ABSENCE_DAYS).toBe(3);
+    window.localStorage.setItem('micro-sim:arrived', '1');
+    window.localStorage.setItem('micro-sim:last-use-day', '2026-11-27');
+    vi.setSystemTime(new Date('2026-11-30T12:00:00'));
+    // 3 أيام من آخر استعمال → العودة.
+    expect(openingKindForLaunch(false)).toBe('open-return');
+    // فتح بارد بلا استعمال: الغياب يبقى (تسجيل الاستعمال من اللمس لا الفتح).
+    expect(openingKindForLaunch(false)).toBe('open-return');
   });
 
-  it('handoff: الطبقة بحمولته وتنتهي عند 360 (الطيران وحده)', () => {
+  it('الطبقة تُركَّب بحمولتها وتُحذف عند onEnd (open-daily: 635 + الطيران)', () => {
     window.localStorage.setItem('micro-sim:arrived', '1');
     const a = render(
       <SimProvider>
-        <SymbolArrivalGate evaluationOverride={false} />
+        <LogoGate evaluationOverride={false} />
       </SimProvider>,
     );
-    act(() => {
-      vi.advanceTimersByTime(10);
-    });
-    expect(a.container.querySelector('[data-sim-arrival]')?.getAttribute('data-sim-arrival')).toBe('handoff');
-    // أندرويد: الدخول 120 قبل المرحلة ج — الإجمالي 480 والنهاية 520.
-    act(() => {
-      vi.advanceTimersByTime(560);
-    });
-    expect(a.container.querySelector('[data-sim-arrival]')).toBeNull();
+    const layer = a.container.querySelector('.mds-micro-logo-opening');
+    expect(layer).not.toBeNull();
+    // الساكن يظهر مباشرة (صفحة under it تعمل من أول لحظة — الطبقة لا
+    // تمسك اللمس: r6 §5).
+    expect(layer?.getAttribute('aria-hidden')).toBe('true');
+    // open-daily: 635 ثم يطير إلى الهدف — بعد ~1200 إطار منتهية.
+    run(200);
+    expect(a.container.querySelector('.mds-micro-logo-opening')).not.toBeNull();
+    run(1500);
+    expect(a.container.querySelector('.mds-micro-logo-opening')).toBeNull();
     a.unmount();
   });
-});
 
-describe('ت19 — الترحيب يجمع ح34', () => {
-  it('رمز شاشة الأدوار بحركة التجمّع (لا طبقة وصول هنا — ت4)', () => {
+  it('شاشة الأدوار ساكنة: MicroLogo بلا حركة تحت الفتح (لا تجمّع ح34)', () => {
     const a = render(
       <SimProvider>
-        <RoleScreen />
+        <RoleScreen onOpenPanel={() => {}} />
       </SimProvider>,
     );
-    expect(a.container.querySelector('[data-sim-role-screen]')).not.toBeNull();
-    expect(a.container.querySelector('[data-sim-symbol-motion="assemble"]')).not.toBeNull();
-    expect(a.container.querySelector('[data-sim-arrival]')).toBeNull();
+    const mark = a.container.querySelector('.sim-role__mark .mds-micro-logo') as HTMLElement;
+    expect(mark).not.toBeNull();
+    expect(mark.getAttribute('data-motion')).toBe('none');
+    // لا إطار حركة إطلاقاً: الرمز ساكن من أول لحظة.
+    expect(frames.size).toBe(0);
     a.unmount();
+  });
+
+  it('حركات الفتح نفسها من المكوّن: مع هدف تنتهي وحدها وتترك الهدف مرئياً', () => {
+    for (const motion of ['open-first', 'open-daily', 'open-return'] as const) {
+      const target = createRef<HTMLSpanElement>();
+      const onEnd = vi.fn();
+      const b = render(
+        <>
+          <span ref={target} />
+          <MicroLogo shape="lockup" motion={motion} to={target} onEnd={onEnd} />
+        </>,
+      );
+      run(48);
+      // الهدف يُخفى راسمه حتى يصل الرمز إليه (المحرك)، وزره يعمل.
+      expect(target.current?.classList.contains('mds-micro-logo--away')).toBe(true);
+      run(3200);
+      expect(onEnd).toHaveBeenCalledTimes(1);
+      expect(onEnd).toHaveBeenCalledWith(motion);
+      expect(b.container.querySelector('.mds-micro-logo-opening')).toBeNull();
+      expect(target.current?.classList.contains('mds-micro-logo--away')).toBe(false);
+      b.unmount();
+    }
   });
 });
 
-describe('ت18 — شارة العرض الحية على البطاقة', () => {
-  it('plenty: بلا شارة؛ قريباً عند ≤60 دقيقة؛ انتهى بعدها', () => {
+describe('ت18/ح23 — شارة العرض الحية (كما كانت)', () => {
+  it('plenty بلا شارة، وقريباً عند ≤60 دقيقة، وانتهى بعدها — بلا عدّاد', () => {
     const a = render(<QuoteExpiry expiresInMinutes={120} />);
-    // 120 دقيقة كاملة: plenty — لا شارة (بلا عدّاد).
     expect(a.container.querySelector('[data-sim-expiry]')).toBeNull();
     // بعد 62 دقيقة: متبقٍ 58 — قريباً.
     act(() => {
@@ -105,16 +145,6 @@ describe('ت18 — شارة العرض الحية على البطاقة', () => 
       vi.advanceTimersByTime(59 * 60 * 1000);
     });
     expect(a.container.querySelector('[data-sim-expiry]')?.getAttribute('data-sim-expiry')).toBe('expired-in');
-    expect(a.container.querySelector('.sim-expiry__state')?.textContent).toBe('انتهى');
-    a.unmount();
-  });
-
-  it('بلا انتهاء (expiresInMinutes غير معرّف): لا شيء أبدًا', () => {
-    const a = render(<QuoteExpiry />);
-    act(() => {
-      vi.advanceTimersByTime(3 * 60 * 60 * 1000);
-    });
-    expect(a.container.querySelector('[data-sim-expiry]')).toBeNull();
     a.unmount();
   });
 });

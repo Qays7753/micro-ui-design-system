@@ -24,7 +24,7 @@ export function initialUi(): UiState {
   }
   return { screen: 'today', navKind: 'tab', prevScreen: null, navStack: [], selectedDate: null, ordersView: savedView, openListing: null, sheet: null, sheetStack: [],
     accountPanel: false, landPending: null, land: null, lastDetrack: null, heldNew: [], askPending: null, askResult: null, askUnread: false,
-    driverRatingsUnread: false, askPrefill: null, inviteArmed: false, responsibilitySeen: false, search: '', searchOpen: false, lastMarketScreen: null,
+    driverRatingsUnread: false, askPrefill: null, inviteArmed: false, tipOpen: false, responsibilitySeen: false, search: '', searchOpen: false, lastMarketScreen: null,
     settingsEdits: { nameOverrides: {}, projectLogo: null, personPhoto: null, personName: null }, recon: null };
 }
 
@@ -310,6 +310,10 @@ export function initialState(): SimState {
     installDay: todayISO(),
     askOpenDays: [],
     lastInviteDay: null,
+    // MICRO-R6 §3: لحظة آخر دعوة ويوم آخر بطاقة — اللقطات القديمة تنقصهما
+    // فيملؤهما hydrate من الأساس (إضافة شريحة، بلا لغة ترحيل).
+    lastInviteAt: null,
+    tipDay: null,
     askLabelUsed: false,
     // القرار 86 (MICRO-ASK-VOICE-1.0): حالة صوت المضيف — الإذن لم يُطلب
     // بعد، والتلميح لم يظهر، والاختصار لم يُستعمل. اللقطات القديمة تنقص

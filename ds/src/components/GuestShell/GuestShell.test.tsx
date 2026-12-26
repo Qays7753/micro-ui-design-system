@@ -32,7 +32,7 @@ describe('GuestShell (BATCH2-SPECS §1.24)', () => {
     expect(bar).not.toBeNull();
     // §1.24-7: the bar is a banner; the mark is the named img «Micro».
     expect(bar.getAttribute('role')).toBe('banner');
-    const mark = bar.querySelector('.mds-guest-mark') as SVGElement;
+    const mark = bar.querySelector('.mds-guest-mark') as HTMLElement;
     expect(mark.getAttribute('role')).toBe('img');
     expect(mark.getAttribute('aria-label')).toBe('Micro');
     // The slot rides the END (the last child of the bar's flex row).
@@ -48,12 +48,14 @@ describe('GuestShell (BATCH2-SPECS §1.24)', () => {
       </GuestShell>,
     );
     const svg = readFileSync(join(__dirname, '../../../../', FAVICON), 'utf8');
-    // Every PATH of the delivered file, in order, inside our mark
-    // (the d= of <path> elements only — titles and ids never match).
+    // Every MODULE path of the delivered file, in order, inside our mark:
+    // the four data-piece paths alone (MICRO-R6: the copy's own listen
+    // ring is a fifth path that paints nothing at rest — the d= of the
+    // piece elements is the comparison, never the ring's).
     const delivered = Array.from(svg.matchAll(/<path[^>]*\sd="([^"]+)"/g)).map((m) => m[1]);
     expect(delivered.length).toBeGreaterThanOrEqual(4);
     const ours = Array.from(
-      container.querySelectorAll<SVGPathElement>('.mds-guest-mark path'),
+      container.querySelectorAll<SVGPathElement>('.mds-guest-mark [data-piece]'),
     ).map((p) => p.getAttribute('d'));
     expect(ours.length).toBe(delivered.length);
     for (let i = 0; i < delivered.length; i += 1) {
