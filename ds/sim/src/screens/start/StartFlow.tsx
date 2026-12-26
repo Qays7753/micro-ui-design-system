@@ -57,7 +57,15 @@ function BackButton({ onBack }: { onBack: () => void }) {
   );
 }
 
-export function StartFlow({ startScreen = 'welcome' }: { startScreen?: StartScreenId }) {
+export function StartFlow({
+  startScreen = 'welcome',
+  onExit,
+}: {
+  startScreen?: StartScreenId;
+  /** conf98 الجزء 2: زر خروج من الرحلة (زر «جرّب») يعيد
+   * إلى شاشة الأدوار. بلا قيمة لا زر خروج. */
+  onExit?: () => void;
+}) {
   const [screen, setScreen] = useState<StartScreenId>(startScreen);
   const [picked, setPicked] = useState<readonly string[]>([]);
   const [copied, setCopied] = useState(false);
@@ -84,6 +92,11 @@ export function StartFlow({ startScreen = 'welcome' }: { startScreen?: StartScre
           <p className="sim-start-terms">{START_TEXTS.welcome.terms}</p>
           {/* محاكاة الحالات: أزرار وصول لا تظهر إلا في المحاكاة */}
           <div className="sim-start-dev">
+            {onExit ? (
+              <Button variant="text" size="sm" onPress={onExit}>
+                أغلق الرحلة
+              </Button>
+            ) : null}
             <Button variant="text" size="sm" onPress={() => setScreen('waiting')}>ننتظر Google (J02)</Button>
             <Button variant="text" size="sm" onPress={() => setScreen('offline')}>بلا إنترنت (J15)</Button>
             <Button variant="text" size="sm" onPress={() => setScreen('return')}>العائد (J10)</Button>
