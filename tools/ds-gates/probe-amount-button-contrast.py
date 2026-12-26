@@ -118,11 +118,11 @@ def main():
 
                 # 6 — banner hidden (amounts still hidden)
                 page.locator('section#notification-banner button',
-                             has_text='أعد البطاقة').first.scroll_into_view_if_needed()
+                             has_text='أعد البطاقة').nth(1).scroll_into_view_if_needed()
                 page.locator('section#notification-banner button',
-                             has_text='أعد البطاقة').first.tap()
+                             has_text='أعد البطاقة').nth(1).tap()
                 page.wait_for_timeout(900)
-                banner_sel = ('.lab-banner-stage .mds-notification-banner '
+                banner_sel = ('.lab-banner-amount-stage .mds-notification-banner '
                               '.mds-notification-banner-card')
                 rows['banner-hidden'] = dict(page.evaluate(MEASURE_JS, banner_sel))
 
@@ -131,7 +131,7 @@ def main():
                     '() => document.querySelector(\'[data-ds-check="amount-visibility-toggle"]\').click()')
                 page.wait_for_timeout(300)
                 page.locator('section#notification-banner button',
-                             has_text='أعد البطاقة').first.tap()
+                             has_text='أعد البطاقة').nth(1).tap()
                 page.wait_for_timeout(900)
                 rows['banner-normal'] = dict(page.evaluate(MEASURE_JS, banner_sel))
 

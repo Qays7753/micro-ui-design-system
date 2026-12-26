@@ -398,6 +398,12 @@ export function App() {
   // دخولها يفحص والمركز في الهواء) — نمط حديقة توست نفسه: الدخول بالضغط.
   const [bannerGone, setBannerGone] = useState(true);
   const [bannerRound, setBannerRound] = useState(0);
+  /* بطاقة النازلة بمبلغ (أمر المالك 26/12، عيب المبلغ): جملة نموذج
+     العرض نفسها («وافق عمر الزعبي بسعر 4.000 د») في بطاقة، كي يقيس
+     مسبار التباين المبلغ داخل البطاقة — مسرح مستقل باسم مختلف لا
+     يمسّ مسرح القياس ضد النموذج. */
+  const [bannerAmountGone, setBannerAmountGone] = useState(true);
+  const [bannerAmountRound, setBannerAmountRound] = useState(0);
   const [bellArrival, setBellArrival] = useState(0);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchValue, setSearchValue] = useState('');
@@ -536,6 +542,16 @@ const NOTIF_DEMO_IDS = {
         stamp: 'check',
         text: ['سلّم ', { name: 'يوسف الخطيب' }, ' الغرض إلى متجر الندى'],
         context: 'مرايل عمل × 6',
+      };
+  const bannerAmountItem: NotificationBannerItem | null = bannerAmountGone
+    ? null
+    : {
+        /* جملة عرض النموذج نفسها (o1) — بمبلغ ليقيسه مسبار التباين. */
+        id: NOTIF_DEMO_IDS.offer,
+        media: { kind: 'photo', src: DRIVER_PHOTO },
+        stamp: 'tag',
+        text: ['وافق ', { name: 'عمر الزعبي' }, ' بسعر ', { amount: '4 د' }],
+        context: 'فستان سهرة، إلى الزرقاء',
       };
   const [notifItems, setNotifItems] = useState<readonly NotificationItem[]>([
     {
@@ -5471,6 +5487,20 @@ const NOTIF_DEMO_IDS = {
               hidden={hidden}
               onOpen={() => setToastText(t('notif.quoteArrived'))}
               onDismiss={() => setBannerGone(true)}
+            />
+          </div>
+          {/* البطاقة بمبلغ (عيب المبلغ — أمر المالك 26/12): مسرح مستقل
+              باسم مختلف، كي يبقى مسرح القياس ضد النموذج هو الأول وحده. */}
+          <div className="lab-row lab-row--full">
+            <span className="lab-label">{t('notify.bannerAmountDemo')}</span>
+            <Button variant="secondary" size="sm" onClick={() => { setBannerAmountGone(false); setBannerAmountRound((r) => r + 1); }}>{t('notify.replayBanner')}</Button>
+          </div>
+          <div className="lab-banner-amount-stage" data-ds-check="notification-banner-amount" key={bannerAmountRound}>
+            <NotificationBanner
+              item={bannerAmountItem}
+              hidden={hidden}
+              onOpen={() => setToastText(t('notif.quoteArrived'))}
+              onDismiss={() => setBannerAmountGone(true)}
             />
           </div>
         </section>

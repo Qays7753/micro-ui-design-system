@@ -1810,6 +1810,26 @@ button.lab-pending:disabled {
   position: absolute;
 }
 
+/* البطاقة بمبلغ (عيب المبلغ — أمر المالك 26/12): نفس مسرح البطاقة
+   حرفياً لكن باسم مختلف كي يبقى مسرح القياس ضد النموذج هو الأول
+   وحده في منتقيات المسبارات. */
+.lab-banner-amount-stage {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  height: 220px;
+  margin-inline: auto;
+  border-radius: 24px;
+  border: 1px solid var(--mds-color-surface-edge);
+  background-color: var(--mds-color-canvas);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.lab-banner-amount-stage .mds-notification-banner {
+  position: absolute;
+}
+
 /* صفوف الإشعار المعزولة: قائمة بلا هامش (الصف نفسه يحمل جردته). */
 .lab-notification-rows {
   margin: 0;
