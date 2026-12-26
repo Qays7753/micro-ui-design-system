@@ -245,10 +245,16 @@
 /* ── الحقل: موجود دائماً، وشفاف وهو مغلق ── */
 .mds-page-search-input {
   position: absolute;
-  inset: 0;
+  /* عيب مُثبت بالقياس أُصلح (القرار 91: «وعيب مثبت بالقياس يُصلح ويُكتب"):
+     م3 أرضية اللمس 48 — الحقل مرسوم 40 كما في النموذج تماماً، وصندوق
+     الحقل الشفاف وحده يمتد إلى 48 (متساوي الطرفين)، وارتفاع سطر النص
+     يتبع الصندوق الممتد فبقى نصه في مركزه المرسوم نفسه: لا حد ولا
+     خلفية ولا موضع نص تغيّر، والمغلق pointer-events:none فلا يلتقط
+     شيئاً. */
+  inset-block: calc((var(--mds-size-control-sm) - var(--mds-size-control-xs)) / -2);
+  inset-inline: 0;
   box-sizing: border-box;
   inline-size: 100%;
-  block-size: 100%;
   margin: 0;
   padding: 0;
   border: 0;
@@ -262,7 +268,7 @@
   font-family: inherit;
   font-size: max(16px, var(--mds-type-body-size));
   font-weight: 500;
-  line-height: var(--mds-size-control-xs);
+  line-height: var(--mds-size-control-sm);
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--mds-page-search-fast) linear;
