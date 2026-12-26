@@ -28,3 +28,13 @@ export const START_FLOW_READY = false;
  * يصل إليها ولا يتغير شيء يراه المستخدم؛ يُقلب حين تُبنى الثلاث.
  */
 export const MONEY_NEXT_READY = false;
+
+/**
+ * شاشات الرابع الجديدة (أمر المالك 26/12، الجزء 3): صفحة الإشعارات
+ * الكاملة بالأدوار الأربعة (11-notifications وmicro-r4/1)، والبحث
+ * بPageSearch في الصفحات الخمس (12-search)، وصف أدوات «الطلبات»
+ * (6-orders)، وفلتر السائقين والسيارات السبع (13-market
+ * وmicro-r4/3). المفتاح مطفأ على main: لا مدخل يصل إليها ولا يتغير
+ * شيء يراه المستخدم؛ يفتحه المنسق بعد فحصه.
+ */
+export const NOTIFY_ORDERS_NEXT_READY = false;

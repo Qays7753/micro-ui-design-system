@@ -46,6 +46,11 @@ export interface NotificationsPageProps extends Omit<HTMLAttributes<HTMLElement>
   emptyText: string;
   /** «اجعل الكل مقروءاً». يظهر حين يوجد اثنان غير مقروءين أو أكثر. */
   markAllText: string;
+  /** بطاقة المضيف فوق القائمة قبل أول مجموعة: «رسالة الصباح»
+   *  (micro-r4/1-notifications §9: «رسالة واحدة في الصباح» تفتح
+   *  «مشروعي الآن» — لا تدخل القائمة ولا تعدّ الجرس). بلا عقدة لا
+   *  شيء يُرسم — الشكل الحالي لا يتغير. */
+  above?: ReactNode;
   /** زر يظهر حين يصل إشعار وأنت نازل: «إشعار جديد». */
   newItemText: string;
   /** آخر القائمة: «تبقى الإشعارات 30 يوماً». */

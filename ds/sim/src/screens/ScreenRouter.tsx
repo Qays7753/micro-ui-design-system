@@ -7,7 +7,7 @@
  */
 
 import { useSim, useSimDispatch } from '../state/store';
-import { MONEY_NEXT_READY } from '../state/featureFlags';
+import { MONEY_NEXT_READY, NOTIFY_ORDERS_NEXT_READY } from '../state/featureFlags';
 import { useScreenKey } from '../motion/screenPresence';
 import { CloseIcon } from '@micro/ds';
 import { DriverScreen } from './driver/DriverScreen';
@@ -26,6 +26,7 @@ import {
 } from './reviewer/AdminScreens';
 import { AdminSignalsScreen, AdminDocsScreen, AdminRoadScreen } from './reviewer/AdminTasks';
 import { UsageChoiceScreen, NotificationsSetupScreen, QuickProjectScreen } from './common/CommonScreens';
+import { NotificationsScreen } from './NotificationsScreen';
 import { DeliveryScreen, DriverDirectoryScreen } from './owner/DeliveryScreen';
 import { DriverFileScreen } from './owner/DriverFileScreen';
 import { BookingDetailScreen } from './owner/BookingDetailScreen';
@@ -63,6 +64,11 @@ export function ScreenRouter() {
   const { role } = useSim();
   const dispatch = useSimDispatch();
   const screen = useScreenKey(useSim().ui.screen);
+
+  // أمر المالك 26/12 (الجزء 3-أ): صفحة الإشعارات الكاملة خلف المفتاح،
+  // لكل الأدوار — لا مدخل من main والمسار لا يُفعل إلا بعد فحص المنسق.
+  if (screen === 'notifications' && NOTIFY_ORDERS_NEXT_READY)
+    return <NotificationsScreen />;
 
   if (role === 'guest') {
     // S-مراجع (خطة 1.4): شاشات ما بعد إنشاء الحساب للزائر — G-01 ثم

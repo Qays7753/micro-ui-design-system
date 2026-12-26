@@ -127,7 +127,8 @@ export type Screen =
   | 'usageChoice' // كيف تريد استعمال Micro؟ (G-01 — المستخدم الجديد)
   | 'notificationsSetup' // فعّل الإشعارات وجرّبها (G-05 — الإعدادات)
   | 'quickProject' // مشروع جديد بسرعة (V-04 — مستخدم بلا مشروع)
-  | 'drivers'; // السائقون (المراجع)
+  | 'drivers' // السائقون (المراجع)
+  | 'notifications'; // صفحة الإشعارات الكاملة (micro-r4/1 §1 — خلف NOTIFY_ORDERS_NEXT_READY، أمر المالك 26/12)
 
 /**
  * قرار 21 (سوق v1 — الجزء 5): شاشات تصفح السوق التي يبقى فيها شريط
@@ -699,6 +700,7 @@ export type SimAction =
   | { type: 'delivery/create'; input: DeliveryInput }
   | { type: 'quote/submit'; deliveryId: string; amount: number }
   | { type: 'quote/accept'; deliveryId: string }
+  | { type: 'quote/undo'; deliveryId: string }
   | { type: 'delivery/start'; deliveryId: string }
   | { type: 'delivery/complete'; deliveryId: string; evidence: 'photo' }
   | { type: 'issue/propose'; deliveryId: string; reason: string; action: string }
