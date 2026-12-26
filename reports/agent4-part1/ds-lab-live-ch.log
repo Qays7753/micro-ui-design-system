@@ -1,1 +1,7 @@
 warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+FAIL ds-lab-live/catalog/chromium | 1533 pressed, 1 inert
+FAIL ds-lab-live/inert/chromium/catalog | inert press: button.mds-ask-button «اسأل مايكرو»
+FAIL ds-lab-live/compose/chromium | 21 pressed, 2 inert
+FAIL ds-lab-live/inert/chromium/compose | inert press: button.lab-key «تحميل»
+FAIL ds-lab-live/inert/chromium/compose | inert press: button.lab-key «فراغ»
+total: 0 ok, 5 failed
