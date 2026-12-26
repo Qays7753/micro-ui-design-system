@@ -85,6 +85,14 @@ const MOTION_MS_KEYS = new Set([
   'tile-in', 'tile-in-at', 'label-in-at', 'enter-android',
   'attack', 'release', 'update',
   'left', 'top', 'bottom', 'right',
+  // motion.check-draw (الخامس، أمر المالك 26/12 — جولة تفاصيل الإعلان):
+  // كانت تُولَّد بلا وحدة (300) فماتت حركة رسم ✓ في كل مستهلكيها
+  // (Checkbox/SaveState/Button/SlideToConfirm/AskDraftCard): المتصفح يبقي
+  // animation-name ويصفّر المدة إلى 0s — زمنٌ غير صالح — فترصدها بوابة
+  // ds-motion على علامة إيصال اسأل (mds-ask-draft-mark--done). نفس علّة
+  // مدد chart-kit أعلاه: الرمز يمرَّر إلى animation/transition مباشرة
+  // فتوجب وحدة ms.
+  'check-draw',
 ]);
 const MOTION_PX_KEYS = new Set(['tab-shift', 'enter-shift', 'press-cancel-px', 'shift', 'slop']);
 // A9 (micro-r5/1-components §2.5، القرار 91): size keys the model contracts

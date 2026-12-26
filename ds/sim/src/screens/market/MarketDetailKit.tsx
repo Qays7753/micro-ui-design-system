@@ -34,11 +34,14 @@ import {
   Money,
   MoreIcon,
   PaymentIcon,
+  PhoneIcon,
   PriceTierTable,
   QuantityStepper,
   SaveIcon,
   StatusBadge,
   SelectedIcon,
+  VerifiedIcon,
+  WhatsappIcon,
 } from '@micro/ds';
 import { useState } from 'react';
 import { usePress } from '@micro/ds';
@@ -298,10 +301,18 @@ export function MarketDetailKit() {
                 <b>{supplier.name}</b>
                 {others.length > 0 ? (
                   <small>
+                    {supplier.verified ? (
+                      <span className="kit-verified" aria-hidden="true"><VerifiedIcon size={16} /></span>
+                    ) : null}
                     {supplier.verified ? 'موثّق · ' : ''}
                     {otherListingsLine(others.length)}
                   </small>
-                ) : supplier.verified ? <small>موثّق</small> : null}
+                ) : supplier.verified ? (
+                  <small>
+                    <span className="kit-verified" aria-hidden="true"><VerifiedIcon size={16} /></span>
+                    موثّق
+                  </small>
+                ) : null}
               </span>
               <span className="kit-rw-e" aria-hidden="true"><BackIcon size={20} /></span>
             </KitPress>
@@ -370,6 +381,10 @@ export function MarketDetailKit() {
             className="kit-bt kit-bt--primary"
             fire={() => dispatch({ type: 'ui/openSheet', id: isGuest ? 'market-login:call' : 'market-safety' })}
           >
+            {/* S12 .bt.p: أيقونة الهاتف 20 قبل الكلمة (currentColor — أبيض
+                على البترول) — كانت غائبة عن هذا الشريط البديل (رصد
+                المنسق: الزران بلا أيقونتيهما). */}
+            <span className="kit-bt-icon" aria-hidden="true"><PhoneIcon size={20} /></span>
             {MK.details.call}
           </KitPress>
           {listing.whatsapp ? (
@@ -377,6 +392,8 @@ export function MarketDetailKit() {
               className="kit-bt kit-bt--whatsapp"
               fire={() => dispatch({ type: 'ui/openSheet', id: isGuest ? 'market-login:call' : 'market-safety' })}
             >
+              {/* S12 .bt.wa: أيقونة واتساب 22 قبل الكلمة بلون text-primary. */}
+              <span className="kit-bt-icon" aria-hidden="true"><WhatsappIcon size={22} /></span>
               {MK.details.whatsapp}
             </KitPress>
           ) : null}
