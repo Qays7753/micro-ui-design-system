@@ -175,7 +175,7 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
     // غداً تاريخ مستقبلي ← طلب، والعميل إجباري (concept §5.1).
     fireEvent.pointerDown(screen.getByRole('radio', { name: /غداً/ }));
     fireEvent.pointerUp(screen.getByRole('radio', { name: /غداً/ }));
-    type(/اسم العميل/, 'سلمى الحوراني');
+    type(/اسم الزبون/, 'سلمى الحوراني');
     await press(screen.getByRole('button', { name: 'حفظ' }));
     // الطلب الجديد في أجندة القائمة (مجدول — أ2). القرار 83 (المنتج
     // أولاً): السطر الأول عنوان الطلب المشتق من البنود (اشتقاق النموذج

@@ -176,7 +176,7 @@ describe('هـ.3 (MICRO-VISUAL-POLISH-1.0) — ترتيب M-09: سطح أساس�
     expect(cells!.closest('.mds-surface')).toBeTruthy();
     const cellText = cells!.textContent ?? '';
     expect(cellText).toContain('التوصيل');
-    expect(cellText).toContain('نقداً');
+    expect(cellText).toContain('كاش');
     expect(cellText).toContain('أقل طلب');
     // والصفوف الطويلة (الموقع وساعات التواصل) قائمة عمود واحد بعدها.
     const dealingSurface = cells!.closest('.mds-surface')!;
@@ -204,8 +204,8 @@ describe('هـ.3 (MICRO-VISUAL-POLISH-1.0) — ترتيب M-09: سطح أساس�
     const cellText = cells!.textContent ?? '';
     // الفاصل بفراغيه غير القابلين للكسر: «نقداً · CliQ أو تحويل» سلسلة واحدة
     // لا ينكسر سطرها عند «·» مهما كبر الخط (نفس نمط R2-D4 في صف المورد).
-    expect(cellText).toContain('نقداً\u00A0·\u00A0CliQ أو تحويل');
+    expect(cellText).toContain('كاش\u00A0·\u00A0CliQ أو تحويل');
     // لا يبقى فراغ قابل للكسر حول «·» بين طريقتي الدفع.
-    expect(cellText).not.toContain('نقداً · CliQ أو تحويل');
+    expect(cellText).not.toContain('كاش · CliQ أو تحويل');
   });
 });
