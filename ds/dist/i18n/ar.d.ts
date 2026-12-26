@@ -2872,6 +2872,10 @@ export declare const arBase: {
         readonly kind: "screen-reader";
         readonly text: "دنانير (للأعداد 3–10)";
     };
+    readonly 'sr.unknownAmount': {
+        readonly kind: "screen-reader";
+        readonly text: "غير معروف";
+    };
     readonly 'sr.expand': {
         readonly kind: "screen-reader";
         readonly text: "توسيع";
@@ -6710,6 +6714,18 @@ export declare const ar: {
         readonly kind: "title";
         readonly text: "ميزان الدخل والخرج";
     };
+    'lab.h.chartQuad': {
+        readonly kind: "title";
+        readonly text: "أرقام حول رقم";
+    };
+    'lab.h.chartRing': {
+        readonly kind: "title";
+        readonly text: "حلقة المصاريف";
+    };
+    'lab.h.chartTanks': {
+        readonly kind: "title";
+        readonly text: "نسب الإنجاز";
+    };
     'lab.h.chartsCompose': {
         readonly kind: "title";
         readonly text: "تركيب الرسوم";
@@ -9957,6 +9973,10 @@ export declare const ar: {
     'sr.dinars': {
         readonly kind: "screen-reader";
         readonly text: "دنانير (للأعداد 3–10)";
+    };
+    'sr.unknownAmount': {
+        readonly kind: "screen-reader";
+        readonly text: "غير معروف";
     };
     'sr.fils': {
         readonly kind: "screen-reader";

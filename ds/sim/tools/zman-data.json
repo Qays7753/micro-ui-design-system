@@ -1,0 +1,1427 @@
+{
+ "movements": [
+  {
+   "id": "ح22",
+   "date": "2025-12-01",
+   "time": "09:00",
+   "op": "opening",
+   "type": "in",
+   "fund": "cash",
+   "amount": 2864500,
+   "note": "الرصيد الافتتاحي — درج الكاش قبل استخدام النظام"
+  },
+  {
+   "id": "ح23",
+   "date": "2025-12-01",
+   "time": "09:05",
+   "op": "opening",
+   "type": "in",
+   "fund": "account",
+   "amount": 3014750,
+   "note": "الرصيد الافتتاحي — الحساب قبل استخدام النظام"
+  },
+  {
+   "id": "ح24",
+   "date": "2025-12-08",
+   "time": "15:40",
+   "op": "deliver",
+   "type": "in",
+   "amount": 570000,
+   "note": "تسليم — إيراد · توزيعات وشموع شهر 12/2025"
+  },
+  {
+   "id": "ح25",
+   "date": "2025-12-31",
+   "time": "11:15",
+   "op": "expense",
+   "type": "out",
+   "fund": "cash",
+   "amount": 225000,
+   "party": "مشتل الزيتونة للزرايع",
+   "note": "زريعة وتربة وأحجار زينة — دفعة الشتاء",
+   "category": "materials_packaging"
+  },
+  {
+   "id": "ح26",
+   "date": "2025-12-31",
+   "time": "11:15",
+   "op": "expense",
+   "type": "out",
+   "fund": "account",
+   "amount": 60000,
+   "note": "إيجار المخزن — كانون الأول",
+   "category": "rent"
+  },
+  {
+   "id": "ح27",
+   "date": "2026-01-09",
+   "time": "15:40",
+   "op": "deliver",
+   "type": "in",
+   "amount": 742500,
+   "note": "تسليم — إيراد · توزيعات وشموع شهر 01/2026"
+  },
+  {
+   "id": "ح28",
+   "date": "2026-01-31",
+   "time": "11:15",
+   "op": "expense",
+   "type": "out",
+   "fund": "account",
+   "amount": 270000,
+   "party": "معمل النور للشمع الخام والفتائل والعطور",
+   "note": "شمع خام وفتائل وعطور — فواتير كانون الثاني",
+   "category": "materials_packaging"
+  },
+  {
+   "id": "ح29",
+   "date": "2026-01-31",
+   "time": "11:15",
+   "op": "expense",
+   "type": "out",
+   "fund": "cash",
+   "amount": 25000,
+   "note": "اسطوانة غاز لصهر الشمع",
+   "category": "gas"
+  },
+  {
+   "id": "ح30",
+   "date": "2026-01-31",
+   "time": "11:15",
+   "op": "expense",
+   "type": "out",
+   "fund": "cash",
+   "amount": 12500,
+   "note": "فاتورة كهرباء ومياه — كانون الثاني",
+   "category": "utilities"
+  },
+  {
+   "id": "ح31",
+   "date": "2026-02-05",
+   "time": "15:40",
+   "op": "deliver",
+   "type": "in",
+   "amount": 390000,
+   "note": "تسليم — إيراد · توزيعات وشموع شهر 02/2026"
+  },
+  {
+   "id": "ح32",
+   "date": "2026-02-28",
+   "time": "11:15",
+   "op": "expense",
+   "type": "out",
+   "fund": "cash",
+   "amount": 300000,
+   "party": "مؤسسة الغلاف — علب وأكياس وشرائط",
+   "note": "علب وأكياس وشرائط ورولات طباعة — دفعة الشتاء",
+   "category": "materials_packaging"
+  },
+  {
+   "id": "ح33",
+   "date": "2026-02-14",
+   "time": "16:30",
+   "op": "expense",
+   "type": "out",
+   "fund": "cash",
+   "amount": 15000,
+   "note": "إعلان المشروع على صفحة الحي",
+   "category": "ads"
+  },
+  {
+   "id": "ح34",
+   "date": "2026-02-28",
+   "time": "11:15",
+   "op": "expense",
+   "type": "out",
+   "fund": "account",
+   "amount": 60000,
+   "note": "إيجار المخزن — شباط",
+   "category": "rent"
+  },
+  {
+   "id": "ح35",
+   "date": "2026-03-04",
+   "time": "15:40",
+   "op": "deliver",
+   "type": "in",
+   "amount": 442500,
+   "note": "تسليم — إيراد · توزيعات وشموع شهر 03/2026"
+  },
+  {
+   "id": "ح36",
+   "date": "2026-03-31",
+   "time": "11:15",
+   "op": "expense",
+   "type": "out",
+   "fund": "account",
+   "amount": 285000,
+   "party": "مشتل الزيتونة للزرايع",
+   "note": "زريعة وصباريات — دفعة الربيع",
+   "category": "materials_packaging"
+  },
+  {
+   "id": "ح37",
+   "date": "2026-03-31",
+   "time": "11:15",
+   "op": "expense",
+   "type": "out",
+   "fund": "cash",
+   "amount": 48000,
+   "note": "قوالب كونكريت جديدة ومجرفة تعبئة",
+   "category": "tools"
+  },
+  {
+   "id": "ح38",
+   "date": "2026-03-31",
+   "time": "11:15",
+   "op": "expense",
+   "type": "out",
+   "fund": "cash",
+   "amount": 12500,
+   "note": "فاتورة كهرباء ومياه — آذار",
+   "category": "utilities"
+  },
+  {
+   "id": "ح39",
+   "date": "2026-04-04",
+   "time": "15:40",
+   "op": "deliver",
+   "type": "in",
+   "amount": 622500,
+   "note": "تسليم — إيراد · توزيعات وشموع شهر 04/2026"
+  },
+  {
+   "id": "ح40",
+   "date": "2026-04-30",
+   "time": "11:15",
+   "op": "expense",
+   "type": "out",
+   "fund": "cash",
+   "amount": 330000,
+   "party": "معمل النور للشمع الخام والفتائل والعطور",
+   "note": "شمع وخلاله — موسم الأعراس",
+   "category": "materials_packaging"
+  },
+  {
+   "id": "ح41",
+   "date": "2026-04-30",
+   "time": "11:15",
+   "op": "expense",
+   "type": "out",
+   "fund": "cash",
+   "amount": 30000,
+   "note": "غاز — تشغيل كثيف لصهر الشمع",
+   "category": "gas"
+  },
+  {
+   "id": "ح42",
+   "date": "2026-04-30",
+   "time": "11:15",
+   "op": "expense",
+   "type": "out",
+   "fund": "cash",
+   "amount": 180000,
+   "party": "مؤسسة الغلاف — علب وأكياس وشرائط",
+   "note": "علب تغليف فاخرة — طلبات الأعراس",
+   "category": "materials_packaging"
+  },
+  {
+   "id": "ح43",
+   "date": "2026-05-04",
+   "time": "15:40",
+   "op": "deliver",
+   "type": "in",
+   "amount": 510000,
+   "note": "تسليم — إيراد · توزيعات وشموع شهر 05/2026"
+  },
+  {
+   "id": "ح44",
+   "date": "2026-05-31",
+   "time": "11:15",
+   "op": "expense",
+   "type": "out",
+   "fund": "account",
+   "amount": 360000,
+   "party": "مشتل الزيتونة للزرايع",
+   "note": "زريعة وتربة — ذروة الربيع",
+   "category": "materials_packaging"
+  },
+  {
+   "id": "ح45",
+   "date": "2026-05-18",
+   "time": "13:05",
+   "op": "expense",
+   "type": "out",
+   "fund": "cash",
+   "amount": 90000,
+   "note": "خلاطة كونكريت جديدة — القسط الأول",
+   "category": "equipment"
+  },
+  {
+   "id": "ح46",
+   "date": "2026-06-04",
+   "time": "15:40",
+   "op": "deliver",
+   "type": "in",
+   "amount": 292500,
+   "note": "تسليم — إيراد · توزيعات وشموع شهر 06/2026"
+  },
+  {
+   "id": "ح47",
+   "date": "2026-06-30",
+   "time": "11:15",
+   "op": "expense",
+   "type": "out",
+   "fund": "cash",
+   "amount": 315000,
+   "party": "معمل النور للشمع الخام والفتائل والعطور",
+   "note": "شمع خام — دفعة حزيران",
+   "category": "materials_packaging"
+  },
+  {
+   "id": "ح48",
+   "date": "2026-06-30",
+   "time": "11:15",
+   "op": "expense",
+   "type": "out",
+   "fund": "account",
+   "amount": 60000,
+   "note": "إيجار المخزن — حزيران",
+   "category": "rent"
+  },
+  {
+   "id": "ح49",
+   "date": "2026-06-30",
+   "time": "11:15",
+   "op": "expense",
+   "type": "out",
+   "fund": "cash",
+   "amount": 12500,
+   "note": "فاتورة كهرباء ومياه — حزيران",
+   "category": "utilities"
+  },
+  {
+   "id": "ح50",
+   "date": "2026-07-04",
+   "time": "15:40",
+   "op": "deliver",
+   "type": "in",
+   "amount": 930000,
+   "note": "تسليم — إيراد · توزيعات وشموع شهر 07/2026"
+  },
+  {
+   "id": "ح51",
+   "date": "2026-07-31",
+   "time": "11:15",
+   "op": "expense",
+   "type": "out",
+   "fund": "cash",
+   "amount": 390000,
+   "party": "مؤسسة الغلاف — علب وأكياس وشرائط",
+   "note": "تغليف ورولات — ذروة الموسم",
+   "category": "materials_packaging"
+  },
+  {
+   "id": "ح52",
+   "date": "2026-07-14",
+   "time": "16:30",
+   "op": "expense",
+   "type": "out",
+   "fund": "account",
+   "amount": 20000,
+   "note": "إعلانات تموز — لوحات الطريق",
+   "category": "ads"
+  },
+  {
+   "id": "ح53",
+   "date": "2026-07-31",
+   "time": "11:15",
+   "op": "expense",
+   "type": "out",
+   "fund": "account",
+   "amount": 250000,
+   "party": "مشتل الزيتونة للزرايع",
+   "note": "عصاريات — دفعة تموز",
+   "category": "materials_packaging"
+  },
+  {
+   "id": "ح54",
+   "date": "2026-08-04",
+   "time": "15:40",
+   "op": "deliver",
+   "type": "in",
+   "amount": 1080000,
+   "note": "تسليم — إيراد · توزيعات وشموع شهر 08/2026"
+  },
+  {
+   "id": "ح55",
+   "date": "2026-08-31",
+   "time": "11:15",
+   "op": "expense",
+   "type": "out",
+   "fund": "cash",
+   "amount": 465000,
+   "party": "معمل النور للشمع الخام والفتائل والعطور",
+   "note": "شمع خام وعطور — دفعة آب",
+   "category": "materials_packaging"
+  },
+  {
+   "id": "ح56",
+   "date": "2026-08-20",
+   "time": "18:00",
+   "op": "withdraw",
+   "type": "out",
+   "fund": "cash",
+   "amount": 150000,
+   "note": "سحب شخصي — مساعدة أهل البيت"
+  },
+  {
+   "id": "ح57",
+   "date": "2026-09-04",
+   "time": "15:40",
+   "op": "deliver",
+   "type": "in",
+   "amount": 682500,
+   "note": "تسليم — إيراد · توزيعات وشموع شهر 09/2026"
+  },
+  {
+   "id": "ح58",
+   "date": "2026-09-30",
+   "time": "11:15",
+   "op": "expense",
+   "type": "out",
+   "fund": "account",
+   "amount": 375000,
+   "party": "مشتل الزيتونة للزرايع",
+   "note": "زريعة خريفية وبودرة حجر تركي",
+   "category": "materials_packaging"
+  },
+  {
+   "id": "ح59",
+   "date": "2026-09-30",
+   "time": "11:15",
+   "op": "expense",
+   "type": "out",
+   "fund": "cash",
+   "amount": 12500,
+   "note": "فاتورة كهرباء ومياه — أيلول",
+   "category": "utilities"
+  },
+  {
+   "id": "ح60",
+   "date": "2026-09-20",
+   "time": "18:00",
+   "op": "withdraw",
+   "type": "out",
+   "fund": "account",
+   "amount": 120000,
+   "note": "سحب شخصي — مصاريف المدارس"
+  },
+  {
+   "id": "ح61",
+   "date": "2026-10-04",
+   "time": "15:40",
+   "op": "deliver",
+   "type": "in",
+   "amount": 495000,
+   "note": "تسليم — إيراد · توزيعات وشموع شهر 10/2026"
+  },
+  {
+   "id": "ح62",
+   "date": "2026-10-31",
+   "time": "11:15",
+   "op": "expense",
+   "type": "out",
+   "fund": "cash",
+   "amount": 255000,
+   "party": "مؤسسة الغلاف — علب وأكياس وشرائط",
+   "note": "علب وأكياس — دفعة تشرين",
+   "category": "materials_packaging"
+  },
+  {
+   "id": "ح63",
+   "date": "2026-10-31",
+   "time": "11:15",
+   "op": "expense",
+   "type": "out",
+   "fund": "cash",
+   "amount": 25000,
+   "note": "اسطوانة غاز",
+   "category": "gas"
+  },
+  {
+   "id": "ح64",
+   "date": "2026-10-20",
+   "time": "18:00",
+   "op": "withdraw",
+   "type": "out",
+   "fund": "account",
+   "amount": 100000,
+   "note": "سحب شخصي"
+  },
+  {
+   "id": "ح1",
+   "date": "2026-11-14",
+   "time": "11:20",
+   "op": "deliver",
+   "type": "in",
+   "fund": "account",
+   "amount": 450000,
+   "party": "رنا العبادي",
+   "note": "تسليم توزيعات عرس — عصاريات وشموع · طلب 1180",
+   "linkedOrderId": "1180"
+  },
+  {
+   "id": "ح1ب",
+   "date": "2026-10-16",
+   "time": "10:00",
+   "op": "collect",
+   "type": "in",
+   "fund": "cash",
+   "amount": 450000,
+   "party": "رنا العبادي",
+   "note": "تحصيل كامل · طلب 1180",
+   "linkedOrderId": "1180"
+  },
+  {
+   "id": "ح15ب",
+   "date": "2026-10-28",
+   "time": "09:30",
+   "op": "collect",
+   "type": "in",
+   "fund": "cash",
+   "amount": 85000,
+   "party": "خالد الزعبي",
+   "note": "تحصيل كامل · طلب 1186",
+   "linkedOrderId": "1186"
+  },
+  {
+   "id": "ح2",
+   "date": "2026-11-15",
+   "time": "13:05",
+   "op": "expense",
+   "type": "out",
+   "fund": "account",
+   "amount": 320000,
+   "party": "معمل النور للشمع الخام والفتائل والعطور",
+   "note": "شمع خام وفتائل وعطور — 8 صناديق لطلبات الأعراس",
+   "category": "materials_packaging"
+  },
+  {
+   "id": "ح3",
+   "date": "2026-11-17",
+   "time": "17:40",
+   "op": "sale",
+   "type": "in",
+   "fund": "cash",
+   "amount": 85000,
+   "party": "خالد الزعبي",
+   "note": "صباريات — هدايا موظفين · تسليم يد"
+  },
+  {
+   "id": "ح4",
+   "date": "2026-11-18",
+   "time": "10:15",
+   "op": "expense",
+   "type": "out",
+   "fund": "cash",
+   "amount": 12500,
+   "note": "فاتورة كهرباء تشرين الثاني",
+   "category": "utilities"
+  },
+  {
+   "id": "ح5",
+   "date": "2026-11-19",
+   "time": "12:30",
+   "op": "prepayment",
+   "type": "in",
+   "fund": "account",
+   "amount": 145750,
+   "party": "سلمى الحوراني",
+   "note": "توزيعات شموع — زفاف · الدفعة الثانية"
+  },
+  {
+   "id": "ح6",
+   "date": "2026-11-20",
+   "time": "09:50",
+   "op": "expense",
+   "type": "out",
+   "fund": "cash",
+   "amount": 35000,
+   "party": "مؤسسة الغلاف — علب وأكياس وشرائط",
+   "note": "علب وأكياس وشرائط — تجهيز طلبات الأسبوع",
+   "category": "materials_packaging"
+  },
+  {
+   "id": "ح7",
+   "date": "2026-11-21",
+   "time": "16:10",
+   "op": "sale",
+   "type": "in",
+   "fund": "cash",
+   "amount": 60000,
+   "party": "رنا العبادي",
+   "note": "طباعة UV DTF — شعار على 24 عبوة"
+  },
+  {
+   "id": "ح8",
+   "date": "2026-11-21",
+   "time": "18:30",
+   "op": "sale",
+   "type": "in",
+   "fund": "account",
+   "amount": 20000,
+   "party": "خالد الزعبي",
+   "note": "شموع معطرة — 8 قطع تسليم يد"
+  },
+  {
+   "id": "ح9",
+   "date": "2026-11-22",
+   "time": "11:00",
+   "op": "expense",
+   "type": "out",
+   "fund": "account",
+   "amount": 23000,
+   "note": "توصيل زريعة وتربة من المشتل",
+   "category": "transport"
+  },
+  {
+   "id": "ح10",
+   "date": "2026-11-22",
+   "time": "14:45",
+   "op": "collect",
+   "type": "in",
+   "fund": "account",
+   "amount": 30000,
+   "party": "رنا العبادي",
+   "note": "تحصيل — الجزء الثاني",
+   "linkedDebtId": "د4"
+  },
+  {
+   "id": "ح11",
+   "date": "2026-11-23",
+   "time": "10:05",
+   "op": "sale",
+   "type": "in",
+   "fund": "cash",
+   "amount": 2250,
+   "note": "توزيعة عصارية — قطعة واحدة"
+  },
+  {
+   "id": "ح12",
+   "date": "2026-11-23",
+   "time": "15:20",
+   "op": "expense",
+   "type": "out",
+   "fund": "account",
+   "amount": 45000,
+   "note": "صيانة خلاطة الكونكريت وتغيير الشفرات",
+   "category": "tools"
+  },
+  {
+   "id": "ح13",
+   "date": "2026-11-25",
+   "time": "13:00",
+   "op": "collect",
+   "type": "in",
+   "fund": "cash",
+   "amount": 150000,
+   "party": "سلمى الحوراني",
+   "note": "تحصيل · طلب 1172",
+   "linkedOrderId": "1172",
+   "linkedDebtId": "د1"
+  },
+  {
+   "id": "ح14",
+   "date": "2026-11-26",
+   "time": "17:30",
+   "op": "saleDeliveryCost",
+   "type": "out",
+   "fund": "cash",
+   "amount": 3000,
+   "party": "عمر الزعبي",
+   "note": "توصيل طلب 1186",
+   "linkedDeliveryId": "ت2",
+   "linkedOrderId": "1186",
+   "category": "sale_delivery"
+  },
+  {
+   "id": "ح15",
+   "date": "2026-11-26",
+   "time": "17:35",
+   "op": "deliver",
+   "type": "in",
+   "fund": "cash",
+   "amount": 85000,
+   "party": "خالد الزعبي",
+   "note": "تسليم طلب 1186",
+   "linkedOrderId": "1186"
+  },
+  {
+   "id": "ح16",
+   "date": "2026-11-26",
+   "time": "19:10",
+   "op": "prepayment",
+   "type": "in",
+   "fund": "cash",
+   "amount": 90000,
+   "party": "رنا العبادي",
+   "note": "توزيعات عصاريات — دفعة مقدمة"
+  },
+  {
+   "id": "ح21",
+   "date": "2026-11-26",
+   "time": "21:00",
+   "op": "transfer",
+   "type": "transfer",
+   "amount": 45000,
+   "note": "تحويل نهاية الأسبوع إلى الحساب",
+   "from": "cash",
+   "to": "account"
+  },
+  {
+   "id": "ح17",
+   "date": "2026-11-27",
+   "time": "09:40",
+   "op": "sale",
+   "type": "in",
+   "fund": "cash",
+   "amount": 12500,
+   "party": "خالد الزعبي",
+   "note": "شموع معطرة — 5 قطع تسليم يد"
+  },
+  {
+   "id": "ح18",
+   "date": "2026-11-27",
+   "time": "10:20",
+   "op": "expense",
+   "type": "out",
+   "fund": "cash",
+   "amount": 3000,
+   "note": "مواصلات — توصيل طلبات للزرقاء",
+   "category": "transport"
+  },
+  {
+   "id": "ح19",
+   "date": "2026-11-27",
+   "time": "11:05",
+   "op": "prepayment",
+   "type": "in",
+   "fund": "account",
+   "amount": 40000,
+   "party": "خالد الزعبي",
+   "note": "دفعة مقدمة استيكرات (الطلب 1195)",
+   "linkedOrderId": "1195"
+  },
+  {
+   "id": "ح20",
+   "date": "2026-11-27",
+   "time": "12:10",
+   "op": "expense",
+   "type": "out",
+   "fund": "account",
+   "amount": 18500,
+   "party": "مشتل الزيتونة للزرايع",
+   "note": "زريعة وتربة — فاتورة الشهر",
+   "category": "materials_packaging"
+  },
+  {
+   "id": "draft-1",
+   "date": "2026-11-27",
+   "time": "12:00",
+   "op": "expense",
+   "type": "out",
+   "fund": "cash",
+   "amount": 7000,
+   "note": "رول طباعة UV DTF — تجربة",
+   "category": "materials_packaging",
+   "saved": false
+  }
+ ],
+ "orders": [
+  {
+   "id": "1172",
+   "customer": "سلمى الحوراني",
+   "content": "توزيعة عصارية — عبوة كونكريت × 150",
+   "price": 337500,
+   "dueDate": "2026-11-20",
+   "time": null,
+   "durationMinutes": null,
+   "status": "deliveredUnpaid",
+   "lines": [
+    {
+     "product": "توزيعة عصارية — عبوة كونكريت",
+     "qty": 150,
+     "unit": "قطعة",
+     "price": 2250
+    }
+   ],
+   "linkedDebtId": "د1"
+  },
+  {
+   "id": "1175",
+   "customer": "سلمى الحوراني",
+   "location": {
+    "governorate": "الزرقاء",
+    "area": "حي معصوم",
+    "address": "بناية 12، الطابق الثاني"
+   },
+   "content": "شمعة معطرة — قارورة كونكريت × 18",
+   "price": 45000,
+   "dueDate": "2026-11-27",
+   "time": "16:00",
+   "durationMinutes": null,
+   "status": "scheduled",
+   "lines": [
+    {
+     "product": "شمعة معطرة — قارورة كونكريت",
+     "qty": 18,
+     "unit": "قطعة",
+     "price": 2500
+    }
+   ],
+   "cost": 25000,
+   "linkedDeliveryId": "ت1"
+  },
+  {
+   "id": "1180",
+   "customer": "رنا العبادي",
+   "content": "توزيعة عرس — عصاريات وشموع × 200",
+   "price": 450000,
+   "dueDate": "2026-11-14",
+   "time": null,
+   "durationMinutes": null,
+   "status": "completed",
+   "lines": [
+    {
+     "product": "توزيعة عرس — عصاريات وشموع",
+     "qty": 200,
+     "unit": "قطعة",
+     "price": 2250
+    }
+   ],
+   "linkedMovementId": "ح1"
+  },
+  {
+   "id": "1186",
+   "customer": "خالد الزعبي",
+   "content": "صبارية — عبوة كونكريت × 34",
+   "price": 85000,
+   "dueDate": "2026-11-26",
+   "time": "17:00",
+   "durationMinutes": null,
+   "status": "completed",
+   "lines": [
+    {
+     "product": "صبارية — عبوة كونكريت",
+     "qty": 34,
+     "unit": "قطعة",
+     "price": 2500
+    }
+   ],
+   "linkedMovementId": "ح15",
+   "linkedDeliveryId": "ت2"
+  },
+  {
+   "id": "1190",
+   "customer": "سلمى الحوراني",
+   "location": {
+    "governorate": "الزرقاء",
+    "area": "حي معصوم",
+    "address": "بناية 12، الطابق الثاني"
+   },
+   "content": "توزيعة مخصصة — أشكال تغليف",
+   "price": null,
+   "dueDate": null,
+   "time": null,
+   "durationMinutes": null,
+   "status": "scheduled",
+   "lines": [
+    {
+     "product": "توزيعة مخصصة — أشكال تغليف",
+     "qty": 1,
+     "unit": "طلب",
+     "price": null
+    }
+   ],
+   "missing": [
+    "السعر",
+    "الموعد"
+   ]
+  },
+  {
+   "id": "1192",
+   "customer": "رنا العبادي",
+   "location": {
+    "governorate": "عمّان",
+    "area": "تلاع العلي",
+    "address": "عمارة النخيل، الطابق الثاني"
+   },
+   "content": "شمعة معطرة — قارورة كونكريت × 150",
+   "price": 375000,
+   "dueDate": "2026-11-28",
+   "time": "10:00",
+   "durationMinutes": 30,
+   "status": "scheduled",
+   "lines": [
+    {
+     "product": "شمعة معطرة — قارورة كونكريت",
+     "qty": 150,
+     "unit": "قطعة",
+     "price": 2500
+    }
+   ],
+   "cost": 140000
+  },
+  {
+   "id": "1195",
+   "customer": "خالد الزعبي",
+   "location": {
+    "governorate": "عمّان",
+    "area": "طبربور",
+    "address": "بناية 4، مقابل مدرسة النخيل"
+   },
+   "content": "استيكر مخصص — شعار الزبون × 150",
+   "price": 225000,
+   "dueDate": "2026-11-29",
+   "time": "12:00",
+   "durationMinutes": null,
+   "status": "scheduled",
+   "lines": [
+    {
+     "product": "استيكر مخصص — شعار الزبون",
+     "qty": 150,
+     "unit": "قطعة",
+     "price": 1500
+    }
+   ],
+   "cost": 45000
+  },
+  {
+   "id": "1198",
+   "customer": "أبو محمد (محل النور للهدايا)",
+   "location": {
+    "governorate": "عمّان",
+    "area": "ماركا الشمالية",
+    "address": "المحل نفسه — خلف المخبز"
+   },
+   "content": "صبار صغير — عبوة كونكريت × 24",
+   "price": 36000,
+   "dueDate": "2026-11-28",
+   "time": null,
+   "durationMinutes": null,
+   "status": "scheduled",
+   "lines": [
+    {
+     "product": "صبار صغير — عبوة كونكريت",
+     "qty": 24,
+     "unit": "قطعة",
+     "price": 1500
+    }
+   ],
+   "cost": 14400
+  },
+  {
+   "id": "1203",
+   "customer": "خالد الزعبي",
+   "location": {
+    "governorate": "عمّان",
+    "area": "طبربور",
+    "address": "بناية 4، مقابل مدرسة النخيل"
+   },
+   "content": "توزيعة عصاريات وصباريات × 300",
+   "price": 600000,
+   "dueDate": "2026-11-30",
+   "time": null,
+   "durationMinutes": null,
+   "status": "scheduled",
+   "lines": [
+    {
+     "product": "توزيعة عصاريات وصباريات",
+     "qty": 300,
+     "unit": "قطعة",
+     "price": 2000
+    }
+   ],
+   "cost": 260000
+  },
+  {
+   "id": "1205",
+   "customer": "رنا العبادي",
+   "location": {
+    "governorate": "عمّان",
+    "area": "تلاع العلي",
+    "address": "عمارة النخيل، الطابق الثاني"
+   },
+   "content": "شمعة معطرة — قارورة كونكريت",
+   "price": 2500,
+   "dueDate": null,
+   "time": null,
+   "durationMinutes": null,
+   "status": "scheduled",
+   "lines": [
+    {
+     "product": "شمعة معطرة — قارورة كونكريت",
+     "qty": 1,
+     "unit": "قطعة",
+     "price": 2500
+    }
+   ],
+   "reason": "العميلة مسافرة"
+  },
+  {
+   "id": "1207",
+   "customer": "أبو محمد (محل النور للهدايا)",
+   "content": "شرائط ساتان للتغليف",
+   "price": 60000,
+   "dueDate": null,
+   "time": null,
+   "durationMinutes": null,
+   "status": "cancelled",
+   "lines": [
+    {
+     "product": "شرائط ساتان للتغليف",
+     "qty": 12.5,
+     "unit": "متر",
+     "price": 4800
+    }
+   ],
+   "prepaid": 12000
+  },
+  {
+   "id": "1210",
+   "customer": "سلمى الحوراني",
+   "location": {
+    "governorate": "الزرقاء",
+    "area": "حي معصوم",
+    "address": "بناية 12، الطابق الثاني"
+   },
+   "content": "جلسة اختيار — عينات الأعراس",
+   "price": 10000,
+   "dueDate": "2026-11-27",
+   "time": "11:00",
+   "durationMinutes": 45,
+   "status": "scheduled",
+   "lines": [
+    {
+     "product": "جلسة اختيار — عينات الأعراس",
+     "qty": 1,
+     "unit": "جلسة",
+     "price": 10000
+    }
+   ]
+  },
+  {
+   "id": "1211",
+   "customer": "رنا العبادي",
+   "content": "توزيعة عصارية — عبوة كونكريت × 200",
+   "price": 450000,
+   "dueDate": "2026-12-01",
+   "time": "09:00",
+   "durationMinutes": 30,
+   "status": "scheduled",
+   "lines": [
+    {
+     "product": "توزيعة عصارية — عبوة كونكريت",
+     "qty": 200,
+     "unit": "قطعة",
+     "price": 2250
+    }
+   ],
+   "cost": 180000
+  },
+  {
+   "id": "1212",
+   "customer": "سلمى الحوراني",
+   "content": "شمعة معطرة — قارورة كونكريت × 150",
+   "price": 375000,
+   "dueDate": "2026-12-01",
+   "time": "09:30",
+   "durationMinutes": null,
+   "status": "scheduled",
+   "lines": [
+    {
+     "product": "شمعة معطرة — قارورة كونكريت",
+     "qty": 150,
+     "unit": "قطعة",
+     "price": 2500
+    }
+   ],
+   "cost": 150000
+  },
+  {
+   "id": "1213",
+   "customer": "خالد الزعبي",
+   "content": "صبار صغير — عبوة كونكريت × 20",
+   "price": 30000,
+   "dueDate": "2026-12-01",
+   "time": "10:00",
+   "durationMinutes": null,
+   "status": "scheduled",
+   "lines": [
+    {
+     "product": "صبار صغير — عبوة كونكريت",
+     "qty": 20,
+     "unit": "قطعة",
+     "price": 1500
+    }
+   ]
+  },
+  {
+   "id": "1214",
+   "customer": "خالد الزعبي",
+   "content": "استيكر مخصص — شعار الزبون × 150",
+   "price": 225000,
+   "dueDate": "2026-12-01",
+   "time": "10:30",
+   "durationMinutes": null,
+   "status": "scheduled",
+   "lines": [
+    {
+     "product": "استيكر مخصص — شعار الزبون",
+     "qty": 150,
+     "unit": "قطعة",
+     "price": 1500
+    }
+   ],
+   "cost": 45000
+  },
+  {
+   "id": "1215",
+   "customer": "رنا العبادي",
+   "content": "توزيعة عصاريات وصباريات × 200",
+   "price": 400000,
+   "dueDate": "2026-12-01",
+   "time": "11:00",
+   "durationMinutes": null,
+   "status": "scheduled",
+   "lines": [
+    {
+     "product": "توزيعة عصاريات وصباريات",
+     "qty": 200,
+     "unit": "قطعة",
+     "price": 2000
+    }
+   ],
+   "cost": 160000
+  },
+  {
+   "id": "1216",
+   "customer": "سلمى الحوراني",
+   "content": "شمعة معطرة — قارورة كونكريت × 6",
+   "price": 15000,
+   "dueDate": "2026-12-01",
+   "time": "11:30",
+   "durationMinutes": null,
+   "status": "scheduled",
+   "lines": [
+    {
+     "product": "شمعة معطرة — قارورة كونكريت",
+     "qty": 6,
+     "unit": "قطعة",
+     "price": 2500
+    }
+   ]
+  },
+  {
+   "id": "1217",
+   "customer": "رنا العبادي",
+   "content": "توزيعة عرس — عصاريات وشموع × 300",
+   "price": 750000,
+   "dueDate": "2026-12-01",
+   "time": "12:00",
+   "durationMinutes": 45,
+   "status": "scheduled",
+   "lines": [
+    {
+     "product": "توزيعة عرس — عصاريات وشموع",
+     "qty": 300,
+     "unit": "قطعة",
+     "price": 2500
+    }
+   ],
+   "cost": 330000
+  },
+  {
+   "id": "1218",
+   "customer": "خالد الزعبي",
+   "content": "صبارية — عبوة كونكريت × 45",
+   "price": 90000,
+   "dueDate": "2026-12-01",
+   "time": "13:00",
+   "durationMinutes": null,
+   "status": "scheduled",
+   "lines": [
+    {
+     "product": "صبارية — عبوة كونكريت",
+     "qty": 45,
+     "unit": "قطعة",
+     "price": 2000
+    }
+   ],
+   "cost": 36000
+  },
+  {
+   "id": "1219",
+   "customer": "سلمى الحوراني",
+   "content": "توزيعة مطبوعة UV DTF — عصارية × 150",
+   "price": 375000,
+   "dueDate": "2026-12-01",
+   "time": "13:30",
+   "durationMinutes": null,
+   "status": "scheduled",
+   "lines": [
+    {
+     "product": "توزيعة مطبوعة UV DTF — عصارية",
+     "qty": 150,
+     "unit": "قطعة",
+     "price": 2500
+    }
+   ],
+   "cost": 165000
+  },
+  {
+   "id": "1220",
+   "customer": "أبو محمد (محل النور للهدايا)",
+   "content": "توزيعة كونكريت مخصصة — شكل الزبون × 30",
+   "price": 75000,
+   "dueDate": "2026-12-01",
+   "time": "14:00",
+   "durationMinutes": null,
+   "status": "scheduled",
+   "lines": [
+    {
+     "product": "توزيعة كونكريت مخصصة — شكل الزبون",
+     "qty": 30,
+     "unit": "قطعة",
+     "price": 2500
+    }
+   ],
+   "cost": 33000
+  },
+  {
+   "id": "1221",
+   "customer": "خالد الزعبي",
+   "content": "توزيعة شموع — طلب كبير × 600",
+   "price": 1050000,
+   "dueDate": "2026-12-01",
+   "time": "15:00",
+   "durationMinutes": 60,
+   "status": "scheduled",
+   "lines": [
+    {
+     "product": "توزيعة شموع — طلب كبير",
+     "qty": 600,
+     "unit": "قطعة",
+     "price": 1750
+    }
+   ],
+   "cost": 570000
+  },
+  {
+   "id": "1222",
+   "customer": "رنا العبادي",
+   "content": "شمعة معطرة — قارورة كونكريت × 150",
+   "price": 375000,
+   "dueDate": "2026-12-01",
+   "time": "15:30",
+   "durationMinutes": null,
+   "status": "scheduled",
+   "lines": [
+    {
+     "product": "شمعة معطرة — قارورة كونكريت",
+     "qty": 150,
+     "unit": "قطعة",
+     "price": 2500
+    }
+   ],
+   "cost": 150000
+  },
+  {
+   "id": "1223",
+   "customer": "خالد الزعبي",
+   "content": "استيكر مخصص — شعار الزبون × 50",
+   "price": 75000,
+   "dueDate": "2026-12-01",
+   "time": "16:00",
+   "durationMinutes": null,
+   "status": "scheduled",
+   "lines": [
+    {
+     "product": "استيكر مخصص — شعار الزبون",
+     "qty": 50,
+     "unit": "قطعة",
+     "price": 1500
+    }
+   ]
+  },
+  {
+   "id": "1224",
+   "customer": "رنا العبادي",
+   "content": "صبار صغير — عبوة كونكريت × 100",
+   "price": 150000,
+   "dueDate": "2026-12-01",
+   "time": "16:30",
+   "durationMinutes": null,
+   "status": "scheduled",
+   "lines": [
+    {
+     "product": "صبار صغير — عبوة كونكريت",
+     "qty": 100,
+     "unit": "قطعة",
+     "price": 1500
+    }
+   ],
+   "cost": 60000
+  },
+  {
+   "id": "1225",
+   "customer": "أبو محمد (محل النور للهدايا)",
+   "content": "توزيعة عصارية — عبوة كونكريت × 10",
+   "price": 22500,
+   "dueDate": "2026-12-01",
+   "time": "17:00",
+   "durationMinutes": null,
+   "status": "scheduled",
+   "lines": [
+    {
+     "product": "توزيعة عصارية — عبوة كونكريت",
+     "qty": 10,
+     "unit": "قطعة",
+     "price": 2250
+    }
+   ],
+   "cost": 8000
+  }
+ ],
+ "debts": [
+  {
+   "id": "د1",
+   "kind": "saleRemainder",
+   "since": "2026-11-20",
+   "party": "سلمى الحوراني",
+   "side": "forYou",
+   "total": 337500,
+   "paid": 150000,
+   "paidByMovement": "ح13",
+   "remaining": 187500,
+   "dueDate": "2026-11-30",
+   "overdue": false,
+   "settled": false,
+   "linkedOrderId": "1172",
+   "note": "التوزيعات سُلّمت 20/11 — وعدت سلمى بسداد الباقي مطلع كانون الأول على دفعتين"
+  },
+  {
+   "id": "د2",
+   "kind": "priorReceivable",
+   "since": "2026-11-25",
+   "party": "أبو محمد (محل النور للهدايا)",
+   "side": "forYou",
+   "total": 45000,
+   "paid": 0,
+   "remaining": 45000,
+   "dueDate": "2026-11-25",
+   "overdue": true,
+   "settled": false,
+   "note": "صباريات لمحله — وعد السداد بعد نهاية الشهر (طلب 1207 أُلغي قبله)"
+  },
+  {
+   "id": "د3",
+   "kind": "supplier",
+   "since": "2026-11-15",
+   "party": "معمل النور للشمع الخام والفتائل والعطور",
+   "side": "againstYou",
+   "total": 1280000,
+   "paid": 0,
+   "remaining": 1280000,
+   "dueDate": null,
+   "overdue": false,
+   "settled": false,
+   "note": "فاتورة الشمع الخام والفتائل والعطور — نصفها عند الاستلام ونصفها عند التسليم"
+  },
+  {
+   "id": "د4",
+   "kind": "priorReceivable",
+   "since": "2026-11-22",
+   "party": "رنا العبادي",
+   "side": "forYou",
+   "total": 30000,
+   "paid": 30000,
+   "paidByMovement": "ح10",
+   "remaining": 0,
+   "dueDate": null,
+   "overdue": false,
+   "settled": true,
+   "note": "سُدِّد كاملًا يوم 22/11"
+  },
+  {
+   "id": "د5",
+   "kind": "loan",
+   "since": "2026-11-13",
+   "party": "خالد الزعبي",
+   "side": "forYou",
+   "total": 25000,
+   "paid": 0,
+   "remaining": 25000,
+   "dueDate": "2026-12-01",
+   "overdue": false,
+   "settled": false,
+   "note": "سلفة لخالد الزعبي يردّها مطلع كانون الأول"
+  },
+  {
+   "id": "د6",
+   "kind": "priorPayable",
+   "since": "2026-10-28",
+   "party": "أم جهاد",
+   "side": "againstYou",
+   "total": 30000,
+   "paid": 0,
+   "remaining": 30000,
+   "dueDate": null,
+   "overdue": false,
+   "settled": false,
+   "note": "أجور تغليف خارجي — سُجلت قبل استخدام النظام"
+  },
+  {
+   "id": "د7",
+   "kind": "borrowed",
+   "since": "2026-11-16",
+   "party": "سامر (أخي)",
+   "side": "againstYou",
+   "total": 150000,
+   "paid": 0,
+   "remaining": 150000,
+   "dueDate": "2026-12-20",
+   "overdue": false,
+   "settled": false,
+   "note": "استدنتُه لتغطية فاتورة الشمع الخام — يُسدد بعد تحصيل مستحقات كانون الأول"
+  },
+  {
+   "id": "د8",
+   "kind": "customerRefund",
+   "since": "2026-11-24",
+   "party": "أبو محمد (محل النور للهدايا)",
+   "side": "againstYou",
+   "total": 12000,
+   "paid": 0,
+   "remaining": 12000,
+   "dueDate": null,
+   "overdue": false,
+   "settled": false,
+   "note": "توزيعات الافتتاح أُلغيت (طلب 1207) — الدفعة المقدمة تُردّ له، وتُخصم من صباريات المحل عند التحصيل"
+  }
+ ],
+ "suppliers": {
+  "nursery": "مشتل الزيتونة للزرايع",
+  "wax": "معمل النور للشمع الخام والفتائل والعطور",
+  "pack": "مؤسسة الغلاف — علب وأكياس وشرائط"
+ },
+ "opening": {
+  "cash": 2864500,
+  "account": 3014750
+ },
+ "final": {
+  "cash": 892750,
+  "account": 1379000
+ }
+}

@@ -38,7 +38,7 @@ async function startApply() {
       <App />
     </SimProvider>,
   );
-  await press(screen.getByText('ورشة الياسمين للخياطة'));
+  await press(screen.getByText('Zman Greens'));
   // لوحة الحساب → «قدّم كسائق» (D-01)
   await press(screen.getByRole('button', { name: 'القائمة' }));
   await press(screen.getByText('قدّم كسائق'));

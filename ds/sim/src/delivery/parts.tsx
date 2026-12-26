@@ -549,7 +549,7 @@ export function ActivityLogOf({ b, viewer }: { b: Booking; viewer: BookingViewer
     });
   }
   if (e.pickupAt) items.push({ text: `سجّل ${driverNameText} الاستلام`, time: clockOf(e.pickupAt), day: day(e.pickupAt) });
-  if (e.noShowAt) items.push({ text: `سجّل ${project === 'ورشة الياسمين للخياطة' ? 'صاحب المشروع' : project} أن السائق لم يحضر`, time: clockOf(e.noShowAt), day: day(e.noShowAt) });
+  if (e.noShowAt) items.push({ text: `سجّل ${project === 'Zman Greens' ? 'صاحب المشروع' : project} أن السائق لم يحضر`, time: clockOf(e.noShowAt), day: day(e.noShowAt) });
   if (e.driverObjectionAt) items.push({ text: 'اعترض السائق، والإدارة ستقرر', time: clockOf(e.driverObjectionAt), day: day(e.driverObjectionAt) });
   if (e.deliveredAt) items.push({ text: `سجّل ${driverNameText} التسليم`, time: clockOf(e.deliveredAt), day: day(e.deliveredAt) });
   if (e.failedAt) items.push({ text: `تعذّر التسليم: ${e.failedReason ?? '—'}`, time: clockOf(e.failedAt), day: day(e.failedAt) });

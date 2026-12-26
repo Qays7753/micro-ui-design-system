@@ -27,7 +27,7 @@ async function openSwitcher() {
       <App />
     </SimProvider>,
   );
-  await press(screen.getByText('ورشة الياسمين للخياطة'));
+  await press(screen.getByText('Zman Greens'));
   // المجموعة 3 (§5.1): مربع الحساب يفتح لوحة الحساب الجانبية
   await press(screen.getByRole('button', { name: 'القائمة' }));
   // اللوحة تركب ويرسم جسمها (الرأس أولًا)
@@ -55,7 +55,7 @@ describe('صفحات الإعدادات الثلاث (ACCOUNT-PANEL-1.0 §6)', (
       ?? (screen.getByRole('textbox') as HTMLInputElement);
     fireEvent.change(input, { target: { value: '' } });
     expect(screen.getByText('أدخل الاسم')).toBeTruthy();
-    fireEvent.change(input, { target: { value: 'ورشة الياسمين' } });
+    fireEvent.change(input, { target: { value: 'Zman Greens للهدايا' } });
     await act(async () => {
       await new Promise((r) => setTimeout(r, 80));
     });

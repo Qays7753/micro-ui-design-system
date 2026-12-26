@@ -33,12 +33,12 @@ describe('SA3 · role and project', () => {
       { type: 'role/change', role: 'driver' },
     );
     expect(s.role).toBe('driver');
-    expect(s.movements).toHaveLength(66); // 64 saved (بذرة 21 + تاريخ اللوحة 41) + draft + the new one
+    expect(s.movements).toHaveLength(68); // 66 saved (بذرة نوفمبر 23 + تاريخ اللوحة 41 + افتتاح 2) + draft + the new one
   });
   it('switching the project keeps the balance untouched (04)', () => {
     const s = run(S(), { type: 'project/switch', project: 'reef' });
     expect(s.project).toBe('reef');
-    expect(totalBalance(s.movements)).toBe(595_500);
+    expect(totalBalance(s.movements)).toBe(2_271_750);
   });
 });
 
@@ -46,7 +46,7 @@ describe('SA3 · amounts hidden (ر2.4)', () => {
   it('hiding persists in the state the screens read', () => {
     const s = run(S(), { type: 'amountsHidden/set', hidden: true });
     expect(s.amountsHidden).toBe(true);
-    expect(s.movements).toHaveLength(65); // untouched data
+    expect(s.movements).toHaveLength(67); // untouched data
   });
 });
 
@@ -56,12 +56,12 @@ describe('SA3 · سجّل حركة (ر2.1 / ر2.2)', () => {
       type: 'movement/save',
       input: { type: 'in', fund: 'account', amount: 145_750, party: 'سلمى الحوراني', note: 'طقم' },
     });
-    // قرار المالك 24/12/2026: صندوقان — الحساب 324.250 (ح8/ح9 فيه بعد نقل المحفظة)
-    expect(fundBalance(s.movements, 'account')).toBe(324_250 + 145_750);
+    // قرار المالك 24/12/2026: صندوقان — الحساب 1.379.000
+    expect(fundBalance(s.movements, 'account')).toBe(1_379_000 + 145_750);
     expect(FUNDS.map((f) => f.id)).toEqual(['cash', 'account']); // لا محفظة بعد اليوم
-    expect(totalBalance(s.movements)).toBe(595_500 + 145_750);
+    expect(totalBalance(s.movements)).toBe(2_271_750 + 145_750);
     const added = s.movements[s.movements.length - 1]!;
-    expect(added.id).toBe('ح63'); // بعد ح21 البذرة و history اللوحة حتى ح62
+    expect(added.id).toBe('ح65'); // بعد ح64 البذرة و history اللوحة حتى ح64
     expect(added.saved).toBe(true);
     expect(added.op).toBe('sale'); // الاحتياط الميكانيكي: داخل ← بيع أو طلب
   });
@@ -70,23 +70,23 @@ describe('SA3 · سجّل حركة (ر2.1 / ر2.2)', () => {
       type: 'movement/save',
       input: { type: 'transfer', from: 'cash', to: 'account', amount: 45_000, party: null, note: 'تحويل' },
     });
-    expect(fundBalance(s.movements, 'cash')).toBe(271_250 - 45_000);
-    expect(fundBalance(s.movements, 'account')).toBe(324_250 + 45_000);
-    expect(totalBalance(s.movements)).toBe(595_500);
+    expect(fundBalance(s.movements, 'cash')).toBe(892_750 - 45_000);
+    expect(fundBalance(s.movements, 'account')).toBe(1_379_000 + 45_000);
+    expect(totalBalance(s.movements)).toBe(2_271_750);
   });
   it('a transfer between the same fund never happens (9.4)', () => {
     const s = run(S(), {
       type: 'movement/save',
       input: { type: 'transfer', from: 'cash', to: 'cash', amount: 10_000, party: null, note: '' },
     });
-    expect(s.movements).toHaveLength(65); // the initial 64 saved + the draft
+    expect(s.movements).toHaveLength(67); // the initial 66 saved + the draft
   });
   it('a zero or negative amount is refused', () => {
     const s = run(S(), {
       type: 'movement/save',
       input: { type: 'in', fund: 'cash', amount: 0, party: null, note: '' },
     });
-    expect(s.movements).toHaveLength(65); // 64 saved + draft (تاريخ اللوحة زاد البذرة)
+    expect(s.movements).toHaveLength(67); // 66 saved + draft (تاريخ اللوحة زاد البذرة)
   });
 });
 
@@ -94,15 +94,15 @@ describe('SA3 · the draft and Ask (س6 / س7)', () => {
   it('saving the Ask draft joins the data and changes the balances (س6)', () => {
     const s = run(S(), { type: 'draft/save' });
     expect(s.movements.find((m) => !m.saved)).toBeUndefined();
-    expect(fundBalance(s.movements, 'cash')).toBe(271_250 - 7_000);
+    expect(fundBalance(s.movements, 'cash')).toBe(892_750 - 7_000);
     const promoted = s.movements[s.movements.length - 1]!;
-    expect(promoted.note).toBe('طباعة ملصق أسعار');
+    expect(promoted.note).toBe('رول طباعة UV DTF — تجربة');
     expect(promoted.saved).toBe(true);
   });
   it('discarding the draft removes it and nothing else changes', () => {
     const s = run(S(), { type: 'draft/discard' });
     expect(s.movements.find((m) => !m.saved)).toBeUndefined();
-    expect(fundBalance(s.movements, 'cash')).toBe(271_250);
+    expect(fundBalance(s.movements, 'cash')).toBe(892_750);
   });
 });
 
@@ -185,12 +185,12 @@ describe('SA3 · التسليم بحالات مانج (ر3.3 / §4.1)', () => {
 });
 
 describe('SA3 · تحصيل مستحق (ر2.3)', () => {
-  it('paying 35 from د1: remaining 10, a new movement, progress extends', () => {
+  it('paying 35 from د1: remaining 152.500, a new movement, progress extends', () => {
     const s = run(S(), { type: 'debt/pay', debtId: 'د1', amount: 35_000, fund: 'cash' });
     const d = s.debts.find((x) => x.id === 'د1')!;
-    expect(d.remaining).toBe(10_000);
-    expect(d.paid).toBe(70_000);
-    expect(fundBalance(s.movements, 'cash')).toBe(271_250 + 35_000);
+    expect(d.remaining).toBe(152_500);
+    expect(d.paid).toBe(185_000);
+    expect(fundBalance(s.movements, 'cash')).toBe(892_750 + 35_000);
     const m = s.movements[s.movements.length - 1]!;
     expect(m.type).toBe('in');
     expect(m.op).toBe('collect'); // مانج: استلام مستحق ← تحصيل
@@ -198,15 +198,15 @@ describe('SA3 · تحصيل مستحق (ر2.3)', () => {
     expect(m.note).toBe('تحصيل');
   });
   it('paying the exact remainder settles the debt', () => {
-    const s = run(S(), { type: 'debt/pay', debtId: 'د1', amount: 45_000, fund: 'cash' });
+    const s = run(S(), { type: 'debt/pay', debtId: 'د1', amount: 187_500, fund: 'cash' });
     const d = s.debts.find((x) => x.id === 'د1')!;
     expect(d.settled).toBe(true);
     expect(d.remaining).toBe(0);
   });
-  it('an over-payment never lands («اكتب مبلغاً حتى 45 د»)', () => {
-    const s = run(S(), { type: 'debt/pay', debtId: 'د1', amount: 46_000, fund: 'cash' });
-    expect(s.debts.find((x) => x.id === 'د1')!.remaining).toBe(45_000);
-    expect(s.movements).toHaveLength(65); // 64 saved + draft (تاريخ اللوحة زاد البذرة)
+  it('an over-payment never lands («اكتب مبلغاً حتى 187.500 د»)', () => {
+    const s = run(S(), { type: 'debt/pay', debtId: 'د1', amount: 188_000, fund: 'cash' });
+    expect(s.debts.find((x) => x.id === 'د1')!.remaining).toBe(187_500);
+    expect(s.movements).toHaveLength(67); // 66 saved + draft (تاريخ اللوحة زاد البذرة)
   });
 });
 
@@ -377,7 +377,7 @@ describe('SA3 · ابدأ من جديد (قرار المالك 2)', () => {
     );
     const s = run(changed, { type: 'data/reset' });
     expect(s.role).toBeNull();
-    expect(totalBalance(s.movements)).toBe(595_500);
+    expect(totalBalance(s.movements)).toBe(2_271_750);
     expect(s.orders.find((o) => o.id === '1175')!.status).toBe('scheduled');
     expect(s.amountsHidden).toBe(false);
     expect(s.toggles.offline).toBe(false);

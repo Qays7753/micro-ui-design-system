@@ -36,7 +36,7 @@ async function openYusufFile() {
       <App />
     </SimProvider>,
   );
-  await press(screen.getByText('ورشة الياسمين للخياطة'));
+  await press(screen.getByText('Zman Greens'));
   await press(screen.getAllByRole('tab').find((b) => b.textContent === 'التوصيل')!);
   await press(await screen.findByRole('button', { name: 'دليل السائقين' }));
   const yusuf = await screen.findByText('يوسف الخطيب');

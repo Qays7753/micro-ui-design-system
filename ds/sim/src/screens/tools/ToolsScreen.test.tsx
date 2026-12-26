@@ -38,7 +38,7 @@ function renderApp() {
 /** المالك أولاً ثم يفتح لوحة الحساب من زر القائمة. */
 async function ownerPanel() {
   renderApp();
-  await press(screen.getByText('ورشة الياسمين للخياطة'));
+  await press(screen.getByText('Zman Greens'));
   await press(screen.getByRole('button', { name: 'القائمة' }));
   await screen.findByText('مشاريعي');
 }
@@ -126,7 +126,7 @@ describe('شاشة «أدواتي» ومدخلاها (MICRO-TOOLS-1.0 §2)', () 
 
   test('زرا بطاقة «مبيعات اليوم»: «أدواتي» يفتح الشاشة و«المؤشرات» يفتح اللوحة — والرجوع من كليهما يعيد إلى «مشروعي الآن»', async () => {
     renderApp();
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     // الزران يظهران معاً بعد وصول الشاشتين معاً (قرار المالك في الصورة)
     // — زر البطاقة تحديداً (بلا التباس: لا صف لوحة مفتوحاً هنا).
     const cardBtn = [...document.querySelectorAll('[data-section-kind="now"] button')].find((b) => b.textContent?.includes('أدواتي'))!;
