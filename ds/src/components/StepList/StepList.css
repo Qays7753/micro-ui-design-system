@@ -58,7 +58,10 @@
 
 
 .mds-step-list-label {
-  align-self: center;
+  /* النموذج (J04/J09): محاذاة أعلى (padding-top 2/4 من الدائرة)
+   * لا مركز — السطران يبنيان صفًا واحدًا أعلى العمود. */
+  align-self: flex-start;
+  padding-block: 2px 0 14px;
   font-family: var(--mds-type-body-font);
   font-size: var(--mds-type-body-size);
   line-height: var(--mds-type-body-line);
@@ -84,10 +87,63 @@
    شيئًا في الاستعمالات القائمة (بلا line لا يرسم). */
 .mds-step-list-line {
   display: block;
-  margin-block-start: var(--mds-space-2, 2px);
-  font-family: var(--mds-type-label-font);
-  font-size: var(--ds-type-label-size);
-  line-height: var(--ds-type-label-line);
+  margin-block-start: var(--mds-space-2);
+  /* نموذج 2-start (J09): السطر الثانوي 14/20 وزن 500. */
+  font-family: var(--mds-type-body-font);
+  font-size: 14px;
+  line-height: 20px;
   font-weight: 500;
   color: var(--mds-color-text-secondary);
+  inline-size: 100%;
+}
+
+/* conf98 جولة التطابق (نموذج J09): علامات الخطوات —
+   ✓ خضراء (ToneDoneIcon 16) داخل دائرة done، ونقطة
+   تراكوتا للحالية (دائرة 28 بحد 8 brand-signal)، ودائرة
+   فارغة بحد edge للقادمة. خيار marks وحده يشغلها. */
+.mds-step-list-circle--mark {
+  background: transparent;
+  border: none;
+  color: inherit;
+}
+
+.mds-step-list-circle--mark[data-state='done'] {
+  background: var(--mds-color-status-done-bg);
+  color: var(--mds-color-status-done-fg);
+}
+
+.mds-step-list-circle--mark[data-state='now'] {
+  inline-size: 28px;
+  block-size: 28px;
+  border: 8px solid var(--mds-color-brand-signal);
+  background: var(--mds-color-surface);
+  box-sizing: border-box;
+}
+
+.mds-step-list-circle--mark[data-state='next'] {
+  border: 1px solid var(--mds-color-surface-edge);
+  background: var(--mds-color-surface);
+}
+
+.mds-step-list-dot {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: var(--mds-radius-full);
+  background: var(--mds-color-brand-anchor);
+}
+
+/* عنوان الخطوة غامق (النموذج J04/J09) — عنصر مستقل بعرض
+   المحتوى، ومحاذاة أعلى الدائرة بpadding-top 4 (النموذج:
+   «padding: 2px 0 14px» حول عنوان+سطر). */
+.mds-step-list-heading {
+  display: block;
+  inline-size: fit-content;
+  font-weight: 600;
+  color: var(--mds-color-text-primary);
+}
+
+/* السطر الثانوي بعرض المحتوى لا كامل العمود (w للنص). */
+.mds-step-list-line {
+  display: block;
+  inline-size: fit-content;
 }

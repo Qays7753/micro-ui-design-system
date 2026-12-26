@@ -329,3 +329,25 @@
     animation: none;
   }
 }
+
+/* conf98 جولة التطابق (نموذج J06): اسم المشروع على بطاقة
+   الصندوق — طبقة فوق موضع البطاقة (viewBox 260×236: البطاقة
+   76,176,42×22 يسار أعلى في نسخة ltr للرسم). */
+.mds-start-art-project-name {
+  position: absolute;
+  /* الرسم معكوس اتجاهه (RTL) فالبطاقة على يمين الإطار
+   * الداخلي. النسب من قياس النموذج على 390. */
+  inset-block-start: 76.3%;
+  inset-inline-start: 19.5%;
+  inline-size: 10.8%;
+  text-align: center;
+  font-size: 7px;
+  font-weight: 600;
+  color: var(--mds-color-brand-logo, #164D59);
+  background: var(--mds-color-surface);
+  border-radius: 2px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  direction: rtl;
+}

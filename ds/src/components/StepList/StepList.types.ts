@@ -32,6 +32,10 @@ export interface StepListProps extends Omit<HTMLAttributes<HTMLOListElement>, 'c
   items: readonly StepListStep[];
   /** The list's name for screen readers («خطوات إنشاء الحساب»). */
   label: string;
+  /* conf98 جولة التطابق (نموذج J09): علامات بدل الأرقام —
+   * ✓ خضراء للمنجزة، ونقطة تراكوتا للحالية، ودائرة فارغة
+   * للقادمة. الافتراضي false: أرقام كما في J04/J16. */
+  marks?: boolean;
   /** React 19 ref-as-prop on the root element. */
   ref?: Ref<HTMLOListElement>;
 }
