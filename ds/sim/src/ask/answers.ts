@@ -54,8 +54,8 @@ function fundOf(s: SimStateLike, id: 'cash' | 'account'): number {
 function partiesWord(n: number): string {
   if (n === 1) return 'زبون واحد';
   if (n === 2) return 'زبونين';
-  if (n === 3) return 'ثلاثة عملاء';
-  return `${n} عملاء`;
+  if (n === 3) return 'ثلاثة زبائن';
+  return `${n} زبائن`;
 }
 
 /** Open «لك» debts, oldest overdue first. */

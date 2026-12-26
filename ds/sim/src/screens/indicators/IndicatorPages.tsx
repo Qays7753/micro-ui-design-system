@@ -171,7 +171,7 @@ export function FinancialPositionScreen() {
   const owe: [string, number][] = [
     ['الموردون', h.owed.suppliers],
     ['مبالغ مستدانة', h.owed.borrowed],
-    ['ردود للعملاء', h.owed.customerRefunds],
+    ['ردود للزبائن', h.owed.customerRefunds],
     ['التزامات سابقة', h.owed.priorPayables],
     ['دفعات مقدمة لطلبات قادمة', h.owed.prepayments],
   ];

@@ -670,8 +670,8 @@ export const arBase = {
   // the §5.3 template fix ({age} — the age keys already say منذ).
     'a.add_box': { kind: 'badge', text: 'إضافة صندوق' },
   'a.add_component': { kind: 'badge', text: 'إضافة مكوّن' },
-  'a.add_prior': { kind: 'title', text: 'إضافة مستحق سابق' },
-  'a.add_prior_payable': { kind: 'title', text: 'إضافة التزام سابق' },
+  'a.add_prior': { kind: 'title', text: 'إضافة دين قديم لك' },
+  'a.add_prior_payable': { kind: 'title', text: 'إضافة دين قديم عليك' },
   'a.add_product': { kind: 'badge', text: 'إضافة منتج' },
   'a.add_to_tracker': { kind: 'help', text: 'إضافة إلى متتبّع الطلبات' },
   'a.archive': { kind: 'badge', text: 'أرشفة' },
