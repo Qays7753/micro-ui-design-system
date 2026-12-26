@@ -49,10 +49,7 @@ from common import LocalServer, browser_session  # noqa: E402
 import json as _json  # noqa: E402
 TOKENS = _json.loads((ROOT / 'docs' / 'design-system' / 'tokens.json').read_text(encoding='utf-8'))
 def _tok(name):
-    for v in TOKENS.get('color', []):
-        if v.get('name') == name:
-            return v.get('value')
-    raise SystemExit(f'token {name} not found')
+    return TOKENS['color'][name]
 ON_ANCHOR = _tok('on-anchor')
 SIGNAL = _tok('brand-signal-text')
 
