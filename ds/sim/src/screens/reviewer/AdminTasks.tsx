@@ -119,7 +119,7 @@ export function AdminDocsScreen() {
   return (
     <div className="sim-screen" data-sim-screen-body="adminDocs">
       <ContextBar
-        label="الوثائق"
+        label="الأوراق"
         leading={
           <IconButton label="رجوع" onPress={() => dispatch({ type: 'ui/back' })}>
             <BackIcon size={20} />
@@ -154,12 +154,12 @@ export function AdminDocsScreen() {
               const hit = next.find((x) => x.startsWith('status:'));
               setStatusFilter(hit ? hit.slice('status:'.length) : 'الكل');
             }}
-            label="فلتر حالة الوثائق"
+            label="فلتر حالة الأوراق"
             allLabel="الكل"
           />
         </div>
         {show.length === 0 ? (
-          <EmptyState label="لا وثائق في هذا الفلتر." />
+          <EmptyState label="لا أوراق في هذا الفلتر." />
         ) : (
           <Surface>
             <div className="sim-rows">

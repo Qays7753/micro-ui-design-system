@@ -52,8 +52,8 @@ function fundOf(s: SimStateLike, id: 'cash' | 'account'): number {
  *  أجزاء الكلمات (23.22: المبالغ في أجزاء المبلغ وحدها؛ والعدد الملفوظ هنا
  *  لا يصل رقمًا). */
 function partiesWord(n: number): string {
-  if (n === 1) return 'عميل واحد';
-  if (n === 2) return 'عميلين';
+  if (n === 1) return 'زبون واحد';
+  if (n === 2) return 'زبونين';
   if (n === 3) return 'ثلاثة عملاء';
   return `${n} عملاء`;
 }
@@ -65,9 +65,9 @@ function openForYou(s: SimStateLike) {
 
 /** The order's status word — مانج's five (§4.1) حرفيًا. */
 const STATUS_WORDS: Record<string, string> = {
-  scheduled: 'مجدول',
+  scheduled: 'قادم',
   overdue: 'متأخر',
-  deliveredUnpaid: 'مُسلّم – بانتظار الدفع',
+  deliveredUnpaid: 'بانتظار الدفع',
   completed: 'مكتمل',
   cancelled: 'ملغى',
 };
@@ -197,7 +197,7 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
       ] as const);
       const parts: AskPart[] = [
         { kind: 'answer', inline },
-        { kind: 'table', headers: ['الوقت', 'العميل', 'الطلب'], rows },
+        { kind: 'table', headers: ['الوقت', 'الزبون', 'الطلب'], rows },
       ];
       const next = sorted.find((o) => {
         const [h, m] = (o.time ?? '').split(':').map((x) => Number.parseInt(x, 10));
@@ -247,8 +247,8 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
   // س8 — مين أكثر عميل دفع هالشهر؟
   {
     role: 'owner',
-    question: 'مين أكثر عميل دفع هالشهر؟',
-    keys: ['اكثر', 'عميل'],
+    question: 'مين أكثر زبون دفع هالشهر؟',
+    keys: ['اكثر', 'زبون'],
     build: (s) => {
       const map = new Map<string, { total: number; ids: string[] }>();
       for (const m of s.movements) {
@@ -275,7 +275,7 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
           inline: [w(`${top.party}: `), a(top.total), w(` د من ${top.ids.length} حركات.`)],
         },
         { kind: 'computed', fils: top.total, source: top.ids.join('، ') },
-        { kind: 'table', headers: ['العميل', 'المدفوع'], rows },
+        { kind: 'table', headers: ['الزبون', 'المدفوع'], rows },
       ];
     },
   },

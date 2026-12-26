@@ -326,7 +326,7 @@ export function FinanceScreen() {
             ))}
             {overdue.length ? (
               <BalanceRow
-                label="المستحقات المتأخرة"
+                label="فلوس لك تأخرت"
                 caption={pluralAr(overdue.length, { zero: 'لا عملاء', one: 'من عميل واحد', two: 'من عميلين', few: `من ${overdue.length} عملاء`, many: `من ${overdue.length} عميل` })}
                 amount={filsToMoneyString(overdue.reduce((sum, d) => sum + d.remaining, 0))}
                 direction="in"

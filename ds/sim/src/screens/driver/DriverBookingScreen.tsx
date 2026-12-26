@@ -57,7 +57,7 @@ export function DriverBookingScreen() {
   const project = b.project === 'yasmine' ? 'Zman Greens' : 'حلويات بيت الريف';
   const driver = liveDriver(state.bookingDrivers, b.driverId);
   const driverName = driver?.name ?? driverNumber(b.driverId);
-  const kindLabel = b.kind === 'toCustomer' ? 'توصيل لعميل' : b.kind === 'pickup' ? 'إحضار أغراض' : 'يوم كامل';
+  const kindLabel = b.kind === 'toCustomer' ? 'توصيل لزبون' : b.kind === 'pickup' ? 'إحضار أغراض' : 'يوم كامل';
   // 13.4.2: رسالة السائق إلى صاحب المشروع.
   const waMessage = `مرحبا صاحب مشروع ${project}، معك ${driverName}، السائق رقم ${driverNumber(b.driverId)} على مايكرو. بخصوص طلب التوصيل رقم ${bookingNumber(b.id)} من ${project}، من ${b.from.area} ${b.to ? `لـ${b.to.area} ` : ''}.\n`;
 
@@ -179,7 +179,7 @@ export function DriverBookingScreen() {
           <MoneyBlock b={b} viewer="driver" />
           {b.cod ? (
             <p className="sim-delivery-empty__line">
-              لا تسلّم الغرض إن لم يدفع العميل المبلغ كاملًا، إلا إن سمح لك صاحب المشروع.
+              لا تسلّم الغرض إن لم يدفع الزبون المبلغ كاملًا، إلا إن سمح لك صاحب المشروع.
             </p>
           ) : null}
         </Section>

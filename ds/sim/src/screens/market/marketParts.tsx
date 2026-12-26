@@ -93,7 +93,7 @@ export const MK = {
   condition: { new: 'جديد', used: 'مستعمل' },
   availability: { available: 'متوفر', onDemand: 'حسب الطلب', temporarilyUnavailable: 'غير متوفر مؤقتاً', busy: 'مشغول حالياً', availableService: 'متاح' },
   pricing: { fixed: 'سعر ثابت', tiered: 'حسب الكمية', startsAt: 'يبدأ من', byRequest: 'السعر عند التواصل' },
-  payments: { cash: 'نقداً', cliq: 'CliQ أو تحويل', credit: 'آجل', cheque: 'شيكات' },
+  payments: { cash: 'كاش', cliq: 'CliQ أو تحويل', credit: 'آجل', cheque: 'شيكات' },
   paymentLabel: 'طرق الدفع',
   price: { tiersTitle: 'سعر الوحدة حسب الكمية', byRequest: 'السعر عند التواصل', startsAt: 'يبدأ من', estimate: 'القيمة التقديرية', estimateNote: 'تقدير غير ملزم، السعر النهائي يُتفق عليه مع المورد.' },
   minOrder: (n: number, unit: string) => `أقل طلب: ${n} ${unit}`,

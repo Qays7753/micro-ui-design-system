@@ -107,7 +107,7 @@ export function DeliveryAdminScreen() {
       open: () => dispatch({ type: 'ui/navigate', screen: 'adminSignals', kind: 'forward' }),
     },
     {
-      name: 'الوثائق',
+      name: 'الأوراق',
       count: docs,
       open: () => dispatch({ type: 'ui/navigate', screen: 'adminDocs', kind: 'forward' }),
     },

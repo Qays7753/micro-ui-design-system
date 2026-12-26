@@ -172,7 +172,7 @@ function Shell() {
               وحده عند عودة الاتصال (U4). */}
           {state.toggles.offline ? (
             <div className="sim-status-banner" role="status">
-              <InlineBanner tone="waiting" label="لا يوجد اتصال بالإنترنت. تعرض آخر نسخة محفوظة." />
+              <InlineBanner tone="waiting" label="لا يوجد إنترنت. تعرض آخر نسخة محفوظة." />
             </div>
           ) : null}
           {/* S-مراجع (G-05): لافتة السائق ما دامت إشعاراته مغلقة — لا تُغلق. */}
