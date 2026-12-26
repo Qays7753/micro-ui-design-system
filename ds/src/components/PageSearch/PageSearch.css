@@ -464,3 +464,16 @@
     transition: none;
   }
 }
+
+/* عيب مُثبت بالقياس أُصلح (القرار 91: زر المسح ساكن اللمس في النموذج —
+   بوابة ds-states 23.2): الضغط بـsurface-pressed بنمط IconButton،
+   والتعطيل بلون disabled-fg. السكون بلا تغيير. */
+.mds-page-search-clear:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-page-search-clear:disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: transparent;
+  cursor: default;
+}

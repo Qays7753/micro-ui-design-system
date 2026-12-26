@@ -303,3 +303,27 @@
   transform: translateX(-50%);
   white-space: nowrap;
 }
+
+/* عيبان مُثبتان بالقياس أُصلحا (القرار 91: رجوع الصفحة واجعل الكل
+   مقروءاً ساكنا اللمس في النموذج — بوابة ds-states 23.2): الضغط
+   بـsurface-pressed بنمط المكتبة (زر الرمز كIconButton، وزر النص
+   كاقتراحات اسأل)، والتعطيل بلون disabled-fg. السكون بلا تغيير. */
+.mds-notifications-page-back:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-notifications-page-back:disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: transparent;
+  cursor: default;
+}
+
+.mds-notifications-page-mark:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-notifications-page-mark:disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: transparent;
+  cursor: default;
+}

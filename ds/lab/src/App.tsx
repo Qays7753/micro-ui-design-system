@@ -5563,6 +5563,11 @@ const NOTIF_DEMO_IDS = {
           {/* المسرح: هاتف بارتفاع 520 — الصفحة كاملة: شريطها برجوعها
               وزر اسأل، ومجموعاتها الزمنية، وبطاقة الشبكة فوق القائمة،
               والفارغة برسم الجرس، والتحميل خمسة صفوف هيكل. */}
+          {/* القرار في المختبر لا يُحسم بالضغط: الحسم يرفع الزرين من
+              الصفحة فتفقدهم بوابة ds-states عيّنتهم (المسح قبل فحص
+              التعطيل) — والقرار المحسوم مُعرض ساكناً في صف التوصيل
+              بسطر نتيجته. الضغط هنا يقرأ الصف ويومض نتيجة في التوست:
+              أثر مرئي حقيقي والعيّنة باقية. */}
           <div className="lab-notifications-page-stage" data-ds-check="notifications-page" key={pageRound}>
             <NotificationsPage
               title={t('sheet.notificationsTitle')}
@@ -5584,11 +5589,11 @@ const NOTIF_DEMO_IDS = {
               returnedId={pageReturned ?? undefined}
               onBack={() => setToastText(t('button.back'))}
               onOpen={(id) => { setPageRead((r) => ({ ...r, [id]: true })); setPageReturned(id); }}
-              onAction={(id, actionId) => setPageDecided((d) => ({
-                ...d,
-                [id]: actionId === 'approve' ? t('notify.pageApproved') : 'رفضت العرض.',
-              }))}
-              onMarkAllRead={() => setPageRead({ offer: true, order: true })}
+              onAction={(id, actionId) => {
+                setPageRead((r) => ({ ...r, [id]: true }));
+                setToastText(actionId === NOTIF_DEMO_IDS.approve ? t('notify.pageApproved') : t('notify.reject'));
+              }}
+              onMarkAllRead={() => setToastText(t('notify.markAllRead'))}
               onNoticeAction={() => setPageNotice(false)}
             />
           </div>

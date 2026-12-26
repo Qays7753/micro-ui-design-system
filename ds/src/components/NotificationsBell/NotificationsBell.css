@@ -95,3 +95,16 @@
     transition: none;
   }
 }
+
+/* عيب مُثبت بالقياس أُصلح (القرار 91: زر الجرس ساكن اللمس في النموذج —
+   بوابة ds-states 23.2): الضغط بـsurface-pressed بنمط IconButton الأعزل،
+   والتعطيل بلون disabled-fg كما في المكتبة. السكون بلا تغيير. */
+.mds-notifications-bell:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-notifications-bell:disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: transparent;
+  cursor: default;
+}
