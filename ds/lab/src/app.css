@@ -1813,3 +1813,114 @@ button.lab-pending:disabled {
   justify-content: center;
   inline-size: 100%;
 }
+
+/* ── R6 (micro-r6، القرار 93): مسرح حركة الشعار ── تركيبة مطابقة لصفحة
+   التجربة MICRO-R6-demo.html (?scene=...&bare=1) على 390×844: زر الشريط
+   48 عند (8,8) والرمز 40 داخله عند (12,12)، ورمز المحادثة 64 عند
+   (163,144)، ورمز الرسالة 40 عند (336,130). المسافات الخام مقيسة من
+   صفحة التجربة (تمثيلها للمكان) وليست قيم تصميم للمكوّن — المكوّن نفسه
+   لا يحمل شيئاً منها. الـtransform يحصر الطبقات الثابتة (الفتح
+   والانتقال والبطاقة) داخل صندوق المسرح في صفحة المختبر، وفي وضع
+   المقارنة يملأ المسرحُ الشاشةَ فلا فرق. */
+.r6-stage {
+  position: relative;
+  width: 390px;
+  height: 600px;
+  overflow: hidden;
+  background-color: var(--mds-color-canvas);
+}
+
+.r6-stage--bare {
+  position: fixed;
+  inset: 0;
+  width: auto;
+  height: auto;
+}
+
+/* ق21 وds-small-screen: لا تمرير أفقي على 360 ولا على 320 — إطار العرض
+   يتقلص والمسرح نفسه يبقى 390×600 بتركيبته كاملة (transform لا يغيّر
+   أي موضع داخلي)، فتبقى الحركة كما هي وإن صغرت الصورة. */
+.r6-stage-frame {
+  position: relative;
+  overflow: hidden;
+  width: 390px;
+  height: 600px;
+}
+
+.r6-stage-frame > .r6-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+@media (max-width: 409px) {
+  .r6-stage-frame {
+    width: 312px;
+    height: 480px;
+  }
+
+  .r6-stage-frame > .r6-stage {
+    transform: scale(0.8);
+  }
+}
+
+@media (max-width: 336px) {
+  .r6-stage-frame {
+    width: 273px;
+    height: 420px;
+  }
+
+  .r6-stage-frame > .r6-stage {
+    transform: scale(0.7);
+  }
+}
+
+/* زر التمثيل داخل المسرح: منطقة لمس الزر الحقيقي في صفحة ask-button هو
+   (عنصر المكتبة)، وهنا تمثيل مقيّس فحسب (معفوّ من فحص اللمس)، لكن
+   ضغطته حقيقية (23.2): الخلفية تتغير، وحركة press تعمل من المؤشرات. */
+.r6-bar-btn {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.r6-bar-btn:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.r6-spot {
+  position: absolute;
+  line-height: 0;
+}
+
+.r6-write {
+  position: absolute;
+  display: block;
+}
+
+.r6-controls {
+  flex-wrap: wrap;
+  gap: var(--mds-space-8);
+  justify-content: flex-start;
+}
+
+.r6-at {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+}
+
+.r6-at input {
+  width: 5.5em;
+  min-height: var(--mds-size-touch-min);
+}
+
+.r6-stage-row {
+  justify-content: center;
+}

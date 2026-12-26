@@ -50,10 +50,6 @@ function isIconLead(leading: ReactNode): leading is ReactNode {
 import type { ObjectRowProps } from './ObjectRow.types';
 import './ObjectRow.css';
 
-const stopProp = (e: { stopPropagation(): void }) => {
-  e.stopPropagation();
-};
-
 /** conf94 ب1-1: هل عقدة الـtrailing عنصر React تفاعلي (يحمل
  *  onPress/onClick)؟ نص وشارة StatusBadge ليسا كذلك. */
 function isReactElementWithPress(node: unknown): boolean {
@@ -67,11 +63,13 @@ export function ObjectRow({
   leading,
   tone,
   label,
+  labelEnd,
   caption,
   value,
   highlight,
   trailing,
   selected = false,
+  danger = false,
   layout = 'wrap',
   onPress,
   landed = false,
@@ -87,13 +85,18 @@ export function ObjectRow({
 }: ObjectRowProps) {
   const { isPressed, pressProps } = usePress({ onPress: () => onPress?.(), disabled });
   const interactive = onPress !== undefined;
-  /* conf94 ب1-1 (تعديل صغير واحد بتفويض المنسق): صف تفاعلي
-   *  يحمل trailing تفاعليًا (زر «دفعت») لا يجوز أن يرسم زرًا
-   *  داخل زر — DOM غير صالح، ولمسة الزر تعبر إلى usePress الصف
-   *  فتفتح الشاشة ورقتين. الحل: (أ) الجذر يصير div بنفس دور
-   *  الزر (role + tabIndex) عندما يحمل trailing تفاعليًا، و(ب)
-   *  أحداث المؤشر والنقر داخل العمود الأخير تُوقف انتشارها
-   *  فتخدم الزر الداخلي وحده. */
+  /* conf95 ب1 (يحل محل إصلاح conf94 ب1-1): صف تفاعلي يحمل
+   *  trailing تفاعليًا (زر «دفعت») — منطقة الصف القابلة للضغط
+   *  زر حقيقي <button> داخل الجذر div، والزر الجانبي شقيق لها
+   *  لا داخلها. هكذا: (أ) لا زر داخل زر في DOM، و(ب) Enter و
+   *  Space على منطقة الصف يفتحانه (زر حقيقي بلا معالج مفاتيح
+   *  يدوي — الرفع السابق جعل الجذر div بtabIndex بلا معالج
+   *  فماتت المفاتيح)، و(ج) لمسة الزر الجانبي لا تعبر إلى
+   *  الصف (أخوان لا تداخل)، و(د) قارئ الشاشة يقرأ زرين
+   *  مستقلين. الشكل لا يتغير: الجذر يحمل أصناف الصف كلها
+   *  وdata-ds-check كما كانت، ومنطقة الصف شفافة بلا حدود
+   *  ولا خلفية تمتد على الصف عدا الزر الجانبي. الصف بلا
+   *  trailing تفاعلي يبقى <button> كما كان (لا تغيير DOM). */
   const hasInteractiveTrailing =
     trailing !== undefined && trailing !== null && typeof trailing === 'object'
     && (Array.isArray(trailing)
@@ -117,6 +120,9 @@ export function ObjectRow({
     disabled ? 'mds-object-row--disabled' : '',
     interactive ? '' : 'mds-object-row--passive',
     layout === 'share' ? 'mds-object-row--share' : '',
+    /* ع5 (COMPONENTS-AUDIT-20261225): الصف التدميري — العنوان
+       بلون problem-fg (نُقل من قواعد المحاكاة الجانبية). */
+    danger ? 'mds-object-row--danger' : '',
     className,
   ]
     .filter(Boolean)
@@ -126,28 +132,13 @@ export function ObjectRow({
    *  (role=button + tabIndex) عندما يحمل trailing تفاعليًا. */
   const Root = interactive && !hasInteractiveTrailing ? 'button' : 'div';
 
-  return (
-    <Root
-      ref={ref as never}
-      id={id}
-      style={style}
-      type={Root === 'button' ? 'button' : undefined}
-      className={classes}
-      disabled={Root === 'button' ? disabled : undefined}
-      {...(interactive ? pressProps : {})}
-      role={Root === 'button' ? undefined : interactive ? 'button' : undefined}
-      tabIndex={interactive && !disabled ? 0 : undefined}
-      aria-disabled={interactive && disabled ? 'true' : undefined}
-      aria-current={selected ? 'true' : undefined}
-      data-ds-check="object-row"
-      /* القرار 75(أ): the list-row marker — Surface density="list"
-       * draws the internal hairline between consecutive rows that carry
-       * it (and nothing else). */
-      data-ds-row=""
-      {...rowMotionAttrs({ id, landed, presence })}
-      onAnimationEnd={rowMotionAnimationEnd(onPresenceEnd)}
-      {...rest}
-    >
+  /* conf95 ب1: محتوى الصف البصري (العلامة/الأيقونة، النص،
+   *  والقيمة) — عند trailing تفاعلي تُلف منطقة اللمس في زر
+   *  حقيقي يحمل نقر الصف. العمود الأخير (القيمة + الـtrailing)
+   *  يظل خارج زر المنطقة: القيمة والوقت الشقيقان للزر
+   *  الجانبي بجانبه — لا زر داخل زر أبدًا. */
+  const body = (
+    <>
       {leading === undefined || leading === false ? null : isIconLead(leading) ? (
         /* ت4 (1.7): a NON-entity row (an action, a setting) starts with its
            icon 20 in text-secondary — no 44 mark box, a row-plain height. */
@@ -166,16 +157,39 @@ export function ObjectRow({
         {/* القرار 21 (#51): the accent word paints brand-signal-text —
             only a plain-string label is word-painted; a node label owns
             its own spans. */}
-        <span className="mds-object-row-title mds-type-body-strong">
-          {typeof label === 'string' && highlight && label.includes(highlight)
-            ? label.split(highlight).flatMap((part, i, arr) => [
-                part,
-                i < arr.length - 1
-                  ? <span key={i} className="mds-object-row-hl">{highlight}</span>
-                  : null,
-              ])
-            : label}
-        </span>
+        {labelEnd === undefined ? (
+          <span className="mds-object-row-title mds-type-body-strong">
+            {typeof label === 'string' && highlight && label.includes(highlight)
+              ? label.split(highlight).flatMap((part, i, arr) => [
+                  part,
+                  i < arr.length - 1
+                    ? <span key={i} className="mds-object-row-hl">{highlight}</span>
+                    : null,
+                ])
+              : label}
+          </span>
+        ) : (
+          /* البندان 215 و216: الاسم يُقص بـ«…» ونهايته (الكمية
+             «× 150») تبقى ظاهرة على السطر نفسه. النهاية داخل
+             نص العنوان نفسه (بفاصل مسافة مرئي) فيسمعها قارئ
+             الشاشة معه مرة واحدة. */
+          <span className="mds-object-row-title mds-object-row-title--with-end mds-type-body-strong">
+            <span className="mds-object-row-title-main">
+              {typeof label === 'string' && highlight && label.includes(highlight)
+                ? label.split(highlight).flatMap((part, i, arr) => [
+                    part,
+                    i < arr.length - 1
+                      ? <span key={i} className="mds-object-row-hl">{highlight}</span>
+                      : null,
+                  ])
+                : label}
+            </span>
+            <span className="mds-object-row-title-end" aria-hidden="true">
+              {'\u00A0'}
+              {labelEnd}
+            </span>
+          </span>
+        )}
         {caption ? (
           <span className="mds-object-row-caption mds-type-caption">
             {/* R3 (check 21): a string caption's date/time digits ride the
@@ -184,48 +198,111 @@ export function ObjectRow({
           </span>
         ) : null}
       </span>
-      {value !== undefined || trailing ? (
+    </>
+  );
+
+  /* conf95 ب1: العمود الأخير — خارج زر منطقة الصف: القيمة
+   *  والوقت/الشارة والزر الجانبي كلهم أشقاء في الجذر. */
+  const endColumn = (
+    <>
+      {value !== undefined ? (
         <span
-          className="mds-object-row-end"
-          {...(hasInteractiveTrailing
-            ? {
-                onPointerDown: stopProp,
-                onPointerUp: stopProp,
-                onPointerMove: stopProp,
-                onPointerCancel: stopProp,
-                onClick: stopProp,
-              }
-            : {})}
+          className={[
+            'mds-object-row-value',
+            'mds-type-amount-row',
+            /* القرار 21 (#51): «والمجموع بلونه» — a plain
+             * rides the same accent as the label's word. */
+            highlight && typeof value === 'string' ? 'mds-object-row-value--hl' : '',
+          ]
+            .filter(Boolean)
+            .join(' ')}
         >
-          {value !== undefined ? (
-            <span
-              className={[
-                'mds-object-row-value',
-                'mds-type-amount-row',
-                /* القرار 21 (#51): «والمجموع بلونه» — a plain-text value
-                 * rides the same accent as the label's word. */
-                highlight && typeof value === 'string' ? 'mds-object-row-value--hl' : '',
-              ]
-                .filter(Boolean)
-                .join(' ')}
-            >
-              {typeof value === 'string' ? (
-                <bdi dir="ltr">{value}</bdi>
-              ) : (
-                /* A Money node renders itself (its own LTR isolation, sign,
-                   unit and hidden-amounts behaviour) — never re-wrapped. */
-                value
-              )}
-            </span>
-          ) : null}
-          {trailing ? (
-            <span className="mds-object-row-time mds-type-caption">
-              {/* R3 (check 21): the row's time («10:24 ص») — digits
-                  isolated, the ص/م word outside, the Money anatomy. */}
-              {typeof trailing === 'string' ? IsolatedText({ text: trailing }) : trailing}
-            </span>
-          ) : null}
+          {typeof value === 'string' ? (
+            /* ع4: أرقام القيمة وحدها في العزل المشترك (IsolatedText) والحرف
+                ص/م أو الكلمة العربية خارجه — عزل السطر كله بـbdi ltr كان
+                يقلب «11:00 ص» إلى «ص 11:00» ويعكس ترتيب أي قيمة تحمل
+                كلمة عربية. */
+            IsolatedText({ text: value })
+          ) : (
+            /* A Money node renders itself (its own LTR isolation, sign,
+               unit and hidden-amounts behaviour) — never re-wrapped. */
+            value
+          )}
         </span>
+      ) : null}
+      {trailing ? (
+        /* conf97 ب1-1: مصفوفة trailing — كل عنصر في span مستقل
+         *  داخل span العمود (.mds-object-row-end بalign-items:
+         *  flex-end) فتصفّ حواف كل العناصر على خط واحد من
+         *  جهة نهاية الصف (المبلغ والشارة وزر «دفعت» في
+         *  مواعيد الدفع). الرسم القديم كان يلفّ المصفوفة
+         *  كلها داخل .mds-object-row-time واحد — بلوك نص،
+         *  سطوره منسّقة لجهة بداية السطر فتفاوتت البدايات.
+         *  السلسلة الواحدة تبقى كما كانت تمامًا. */
+        Array.isArray(trailing) ? (
+          trailing.filter((t) => t !== null && t !== undefined && t !== false).map((t, i) => (
+            <span key={i} className="mds-object-row-time mds-type-caption">
+              {typeof t === 'string' ? IsolatedText({ text: t }) : t}
+            </span>
+          ))
+        ) : (
+          <span className="mds-object-row-time mds-type-caption">
+            {/* R3 (check 21): the row's time («10:24 ص») — digits
+                isolated, the ص/م word outside, the Money anatomy. */}
+            {typeof trailing === 'string' ? IsolatedText({ text: trailing }) : trailing}
+          </span>
+        )
+      ) : null}
+    </>
+  );
+
+  /* conf95 ب1: عند trailing تفاعلي — منطقة الصف زر حقيقي
+   *  (button) يحمل pressProps الصف وdisabled، شفاف بلا حدود
+   *  ولا خلفية ويمتد على الصف كله (flex:1) كي تظل منطقة
+   *  اللمس كاملة، والزر الجانبي شقيق له في الجذر div.
+   *  Enter وSpace يعملان لأنه زر أصلي. الصف العادي (بلا
+   *  trailing تفاعلي) كما كان تمامًا: الجذر button يحمل
+   *  body مباشرة. */
+  const area = hasInteractiveTrailing && interactive ? (
+    <button
+      type="button"
+      className={
+        /* 204: منطقة الصف تحمل شكل ضغطها الخاص — صنف الضغط على الزر
+            نفسه فيرى الفاحص تغير أسلوبه المحسوب (خلفية surface-pressed
+            فوق رسم الجذر نفسه فلا يتغير الشكل المرئي). */
+        'mds-object-row-area' + (isPressed ? ' mds-object-row-area--pressed' : '')
+      }
+      disabled={disabled}
+      {...pressProps}
+    >
+      {body}
+    </button>
+  ) : (
+    <>{body}</>
+  );
+
+  return (
+    <Root
+      ref={ref as never}
+      id={id}
+      style={style}
+      type={Root === 'button' ? 'button' : undefined}
+      className={classes}
+      disabled={Root === 'button' ? disabled : undefined}
+      {...(interactive && !hasInteractiveTrailing ? pressProps : {})}
+      aria-current={selected ? 'true' : undefined}
+      data-ds-check="object-row"
+      /* القرار 75(أ): the list-row marker — Surface density="list"
+       * draws the internal hairline between consecutive rows that carry
+       * it (and nothing else). */
+      data-ds-row=""
+      {...rowMotionAttrs({ id, landed, presence })}
+      onAnimationEnd={rowMotionAnimationEnd(onPresenceEnd)}
+      {...rest}
+    >
+      {area}
+      {(value !== undefined || trailing) ? (
+        <span className="mds-object-row-end">{endColumn}</span>
       ) : null}
     </Root>
   );

@@ -61,6 +61,7 @@ def build_gates(quick, out, skip_visual):
         ("static", PY + ["tools/light-static-check.py"]),
         ("lint", ["npm", "run", "lint"]),
         ("link-check", PY + ["tools/link-check.py"]),
+        ("mds-vars", PY + ["tools/mds-vars-check.py"]),
         ("hardcoded-text", PY + ["tools/hardcoded-text-check.py"]),
         ("labels-doc", PY + ["tools/labels-doc-build.py", "--check"]),
     ]

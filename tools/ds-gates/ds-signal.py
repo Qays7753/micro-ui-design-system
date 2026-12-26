@@ -65,10 +65,25 @@ SIGNAL_JS = """
   // HTML box) is NOT the logo and stays a violation — the mark scope can
   // never hide a non-logo drawing (proven by the bad-mark-drawing fixture).
   const isBrandSymbol = (el) => {
+    // البند 208 (micro-r5 DECISIONS): قاعدتا m18 وm24 لا تنطبقان
+    // على ما داخل رسم StartArt وحده — الرسم مسطّح توضيحي بألوان
+    // خاصة (art-*). الإعفاء الوحيد في حلقة الجمع أدناه (الموضع
+    // الواحد): ما خارج اللوحة تبقى القاعدتان تعملان عليه.
     // The origin's guest bar mark (4.33) keeps its own documented class
     // scope — its svg is the origin's own frozen drawing, not the
     // generated master group (a first-agent file; not edited here).
     if (el.closest('.mds-guest-mark')) return true;
+    // R6 (micro-r6، القرار 93، 25/12/2026): شعار مايكرو الجديد — الرسم
+    // نفسه هو الشعار (أربعة قطع واسم)، والنسخة الحرفية بلا أي id
+    // (src/lib/micro-logo/art.tsx: «مطابق للملف، وبلا أي id»)، فربط
+    // الإعفاء برسمه عبر صنف الـsvg نفسه (mds-micro-logo-symbol) داخل
+    // حوامل الشعار وحدها — الجذر والفتح وطبقة الانتقال — كما رُبط
+    // القديم بمجموعة #micro-symbol-master-2. الشعار شعارٌ أينما رسمته
+    // المكتبة (هذا هو عقد الإعفاء أعلاه).
+    if (el.closest('.mds-micro-logo, .mds-micro-logo-opening, .mds-micro-logo-moving, .mds-micro-logo-layer')) {
+      const svgM = el.ownerSVGElement || (el.tagName && el.tagName.toLowerCase() === 'svg' ? el : null);
+      return !!svgM && !!svgM.classList.contains('mds-micro-logo-symbol');
+    }
     if (!el.closest('.mds-ask-button, .mds-ask-answer-symbol, .mds-ask-thinking-symbol, .mds-ask-about-this, .mds-ask-panel-symbol')) return false;
     const svg = el.ownerSVGElement || (el.tagName && el.tagName.toLowerCase() === 'svg' ? el : null);
     return !!svg && !!svg.querySelector('#micro-symbol-master-2');
@@ -99,6 +114,12 @@ SIGNAL_JS = """
   const textHits = [];
   for (const el of document.querySelectorAll('*')) {
     if (isChartData(el)) continue;
+    // البند 208 (micro-r5 DECISIONS): الإعفاء الوحيد لقاعدتي
+    // m18 وm24 — محصور بجذر StartArt وحده: لا تُجمع إشارة من
+    // داخل الرسم أصلًا (ألوان art-* توضيحية لا إشارات واجهة)،
+    // فتسقط m17-m20 عنه معًا. خارجه تجري القواعد كاملة (الاختبار
+    // fixtures/ds-signal/208 يثبت ذلك).
+    if (el.closest && el.closest('.mds-start-art')) continue;
     const cs = getComputedStyle(el);
     const hasOwnText = Array.from(el.childNodes)
       .some((n) => n.nodeType === 3 && n.textContent.trim());

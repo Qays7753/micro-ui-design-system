@@ -1,0 +1,86 @@
+{
+  "engine": "chromium",
+  "viewport": "360x780",
+  "font": "100%",
+  "checks": [
+    {
+      "check": "hidden: the account-panel amounts toggle is ON",
+      "pass": true,
+      "evidence": "toggle checked=true"
+    },
+    {
+      "check": "hidden: the account panel closed (Escape)",
+      "pass": true,
+      "evidence": "side panel unmounted"
+    },
+    {
+      "check": "entry: today → mubaa3at card → المؤشرات opens the dashboard",
+      "pass": true,
+      "evidence": "data-sim-screen-body=indicators"
+    },
+    {
+      "check": "194: «صافي قيمة المشروع» takes the word's place in the sentence",
+      "pass": true,
+      "evidence": "إذا حصّلت مستحقاتك وسددت التزاماتك، صافي قيمة المشروع ••••دالمبلغ مخفي"
+    },
+    {
+      "check": "194: neither «ينقصك» nor «يتبقى لك» with amounts hidden",
+      "pass": true,
+      "evidence": "إذا حصّلت مستحقاتك وسددت التزاماتك، صافي قيمة المشروع ••••دالمبلغ مخفي"
+    },
+    {
+      "check": "192/§6: the sentence money is hidden (gray bullets, no meaning color)",
+      "pass": true,
+      "evidence": {
+        "class": "mds-money mds-money--md mds-money--hidden",
+        "color": "rgb(91, 102, 108)"
+      }
+    },
+    {
+      "check": "visible: the below-zero sentence still says «ينقصك …» (seed)",
+      "pass": true,
+      "evidence": "إذا حصّلت مستحقاتك وسددت التزاماتك، ينقصك 1,069.750د1069 دينار و750 فلس"
+    },
+    {
+      "check": "page: «قائمة الدخل» opens from its row",
+      "pass": true,
+      "evidence": "data-sim-screen-body=incomeList"
+    },
+    {
+      "check": "page: «المركز المالي» opens from the sentence's link",
+      "pass": true,
+      "evidence": "data-sim-screen-body=financialPosition"
+    },
+    {
+      "check": "page: «مصادر صافي القيمة» opens from its row",
+      "pass": true,
+      "evidence": "data-sim-screen-body=netWorthSources"
+    }
+  ],
+  "hiddenSentence": {
+    "screen": "indicators",
+    "sentenceText": "إذا حصّلت مستحقاتك وسددت التزاماتك، صافي قيمة المشروع ••••دالمبلغ مخفي",
+    "hasYanqisuk": false,
+    "hasYatabqa": false,
+    "hasNetWorthWord": true,
+    "moneyClass": "mds-money mds-money--md mds-money--hidden",
+    "moneyHiddenClass": true,
+    "moneyColor": "rgb(91, 102, 108)",
+    "lossClass": false,
+    "inClass": false,
+    "outClass": false
+  },
+  "visibleSentence": {
+    "screen": "indicators",
+    "sentenceText": "إذا حصّلت مستحقاتك وسددت التزاماتك، ينقصك 1,069.750د1069 دينار و750 فلس",
+    "hasYanqisuk": true,
+    "hasYatabqa": false,
+    "hasNetWorthWord": false,
+    "moneyClass": "mds-money mds-money--md mds-money--loss mds-money--shrunk",
+    "moneyHiddenClass": false,
+    "moneyColor": "rgb(179, 38, 30)",
+    "lossClass": true,
+    "inClass": false,
+    "outClass": false
+  }
+}

@@ -1,0 +1,2815 @@
+/*
+ * The simulation's own layout (sim-* namespace; the components' shape stays
+ * untouched — only page structure, and every value is a token by name).
+ */
+
+/* ت7 — الارتداد (الملحق قسم 9): لا ارتداد للتطبيق كله ولا سحب للتحديث.
+   التمرير في حاويٍ واحد للشاشة (النافذة — ت9 يقرأ منها) فالمنع هنا يغطي
+   html/body معًا، و`contain` الخاصة بحاوي المختبر عند 746. */
+html,
+body {
+  overscroll-behavior: none;
+}
+
+.sim-app {
+  min-height: 100dvh;
+  background-color: var(--mds-color-canvas);
+  color: var(--mds-color-text-primary);
+  /* Zooming by pinch stays allowed; double-tap-zoom is off (§9.ب 7 / 27). */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── The sim bar (§5.4.1, decisions 3+4) ────────────────────────────────
+
+   L11 (القرار 49): هامش الأمان يُضاف خارج الارتفاع الأدنى ولا يدخل
+   أبداً فيه — الشريط كان يقيس 44 بحدود box-sizing: border-box فيدخل
+   نتوء آيفون في الـ44 نفسها ويُلزق الأزرار بشريط الحالة (34 داخلها
+   والمحتوى محشور في 10). صار الارتفاع الأدنى 44 + الهامش فوقها:
+   calc(44 + env(safe-area-inset-top)) بحدود border-box، فيبقى
+   للمحتوى 44 صافية دائماً. */
+.sim-bar {
+  position: sticky;
+  top: 0;
+  z-index: var(--mds-layer-bars, 20);
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-12);
+  min-height: calc(var(--mds-size-touch-min) + env(safe-area-inset-top));
+  padding-inline: var(--mds-layout-screen-margin-phone);
+  padding-top: env(safe-area-inset-top);
+  box-sizing: border-box;
+  background-color: var(--mds-color-surface-well);
+  border-bottom: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+}
+
+.sim-version {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+  cursor: default;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.sim-bar__task {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: none;
+  padding: 0;
+  text-align: start;
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  color: var(--mds-color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+/* ── The shell screen area (SA7 fills it) ─────────────────────────────── */
+
+/* The screens carry their own chrome and margins — the shell only frames. */
+.sim-shell-screen {
+  display: block;
+  width: 100%;
+}
+/* M5 — طبقات انتقال الشاشات (screenPresence): الخارجة مطلقة فوق الصفحة
+   لا تعترض اللمس (3.5-1)، والداخلة في التدفق الطبيعي فالتمرير سليم. */
+.sim-screen-host {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.sim-screen-layer {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.sim-screen-layer--leaving {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--mds-color-canvas);
+  overflow: hidden;
+}
+/* M5 ح09 — طبقات السحب من الحافة: الطبقة السابقة تُكشف تحت الحالية
+   (حقيقية من ScreenRouter بمفتاح مثبّت)، والحالية فوقها تتبع الإصبع.
+   الأداء/التكديس (0.3.14): بلا z-index ثابت على الطبقة الحالية —
+   z-index:1 كان يصنع سياق تكديس يحبس كل ما داخل الشاشة (Toast «حُذف من
+   المتتبّع» ورسائل الأسفل) تحت مضيف شريط التبويبات (z 20 على مستوى
+   الهيكل) فتختفي الرسائل خلفه. بلا z-index تبقى الطبقة فوق الطبقة
+   السابقة بترتيب الشجرة (السابقة z-index:0 وأولًا في الشجرة)، وأثناء
+   السحب يمنحها التحويل المطبق من useEdgeBack سياقها لحظتها. */
+.sim-edge-layer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  background: var(--mds-color-canvas);
+}
+.sim-edge-underlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--mds-color-canvas);
+  overflow: hidden;
+}
+
+/* ── The tasks sheet (§5.4.2) ─────────────────────────────────────────── */
+
+.sim-tasks-sheet__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-section-to-section);
+  padding-bottom: var(--mds-layout-scroll-end-padding);
+}
+
+.sim-task-current {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-12);
+}
+
+.sim-task-current__sentence {
+  margin: 0;
+  font-family: var(--mds-type-title-card-font);
+  font-size: var(--mds-type-title-card-size);
+  line-height: var(--mds-type-title-card-line);
+  font-weight: var(--mds-type-title-card-weight);
+  color: var(--mds-color-text-primary);
+}
+
+.sim-task-current__role {
+  margin: 0;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-task-current__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  align-items: stretch;
+}
+
+.sim-task-current__none {
+  margin: 0;
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-task-row {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-12);
+  min-width: 0;
+  width: 100%;
+  border: none;
+  background: none;
+  padding: var(--mds-layout-row-padding-block) var(--mds-layout-row-padding-inline);
+  text-align: start;
+  cursor: pointer;
+  color: inherit;
+}
+
+.sim-task-row__id {
+  flex: none;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-task-row__sentence {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--mds-type-body-strong-font);
+  font-size: var(--mds-type-body-strong-size);
+  line-height: var(--mds-type-body-strong-line);
+  color: var(--mds-color-text-primary);
+}
+
+/* ── The sim panel (§5.7) ─────────────────────────────────────────────── */
+
+.sim-panel__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-section-to-section);
+  padding-bottom: var(--mds-layout-scroll-end-padding);
+}
+
+.sim-panel__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-12);
+  min-width: 0;
+  width: 100%;
+  border: none;
+  background: none;
+  padding: var(--mds-layout-row-padding-block) var(--mds-layout-row-padding-inline);
+  text-align: start;
+  cursor: pointer;
+  color: inherit;
+  font-family: var(--mds-type-body-strong-font);
+  font-size: var(--mds-type-body-strong-size);
+  line-height: var(--mds-type-body-strong-line);
+}
+
+.sim-panel__row-end {
+  flex: none;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+/* ملاحظة شرح تحت مفتاح لوحة (وضع التقييم — ملحق 1.1): caption ثانوي. */
+.sim-panel__note {
+  margin: 0;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-panel__identity {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-field-to-field);
+}
+
+.sim-identity {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-field-to-field);
+}
+
+.sim-identity__placeholder {
+  margin: 0;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-panel__footer {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--mds-space-8);
+}
+
+/* ── The role screen (§5.8) ───────────────────────────────────────────── */
+
+.sim-role {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--mds-color-canvas);
+}
+
+.sim-role__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--mds-layout-section-to-section);
+  padding: var(--mds-layout-screen-margin-phone);
+  padding-top: calc(env(safe-area-inset-top) + var(--mds-space-40));
+  max-width: var(--mds-breakpoint-content-max);
+  margin-inline: auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.sim-role__mark {
+  display: flex;
+  justify-content: center;
+}
+
+/* إصلاح جولة المراجعة 0.10.4 (سجل #8): مربع الكيان نفسه لأيقونتا
+   المراجع والزائر — نفس مقاس واستدارة وخلفية EntityMark 44. */
+.sim-role__icon-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--mds-size-entity-44);
+  height: var(--mds-size-entity-44);
+  border-radius: var(--mds-radius-entity-44);
+  background-color: var(--mds-color-entity-bg);
+}
+
+.sim-role__footer {
+  display: flex;
+  justify-content: center;
+  padding: var(--mds-space-16);
+  padding-bottom: calc(env(safe-area-inset-bottom) + var(--mds-space-16));
+}
+
+/* ── «ما الجديد» — زر شاشة الأدوار وسجلّ التحديثات (0.3.19) ─────────────
+    الزر تحت قائمة الأدوار في وسط الصفحة: واضح بلون من ألوان الهوية ولا
+    يزاحم اختيار الدور، وعليه علامة «جديد» صغيرة بلون الإشارة من الرموز
+    حين وصل تحديث لم يفتحه المالك بعد (حفظ على الجهاز). */
+
+.sim-role__meta {
+  display: flex;
+  justify-content: center;
+}
+
+/* ف-ل4 (المراجعة 1.0): التراكوتا للعلامة فقط — شارة «جديد» محايدة */
+.sim-whatsnew__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline-start: var(--mds-space-8);
+  padding-inline: var(--mds-space-8);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  color: var(--mds-color-text-secondary);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  font-weight: 600;
+}
+
+/* سجلّ التحديثات داخل الورقة — الأحدث أولًا، ولكل نسخة فقراتها الأربع. */
+.sim-whatsnew {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-section-to-section);
+}
+
+.sim-whatsnew__entry {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-16);
+  /* إصلاح جولة المراجعة 0.10.4 (سجل #7): النص عموده واحد مع ترويسة
+     الورقة (20) — كان الحشو الداخلي 16 يزيح عمود النص عن الترويسة بلا
+     بطاقة مرئية تبرر الإزاحة. */
+  padding: var(--mds-space-16) 0;
+  border-radius: var(--mds-radius-lg);
+  background-color: var(--mds-color-surface-well);
+}
+
+.sim-whatsnew__head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--mds-space-8);
+}
+
+.sim-whatsnew__version {
+  margin: 0;
+}
+
+.sim-whatsnew__chip {
+  padding-inline: var(--mds-space-8);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-brand-selected-bg);
+  color: var(--mds-color-brand-anchor);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  font-weight: 600;
+}
+
+.sim-whatsnew__date {
+  margin-inline-start: auto;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-whatsnew__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+}
+
+.sim-whatsnew__section-title {
+  margin: 0;
+  color: var(--mds-color-brand-text);
+}
+
+.sim-whatsnew__list {
+  margin: 0;
+  padding-inline-start: var(--mds-space-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  color: var(--mds-color-text-primary);
+}
+
+/* «جرّبه هنا» — كل صف: دور ثم الشاشة والزر بالضبط. */
+.sim-whatsnew__try {
+  margin: 0;
+  padding-inline-start: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+}
+
+.sim-whatsnew__try-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--mds-space-8);
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  color: var(--mds-color-text-primary);
+}
+
+.sim-whatsnew__role {
+  flex: none;
+  padding-inline: var(--mds-space-8);
+  border-radius: var(--mds-radius-full);
+  border: 1px solid var(--mds-color-surface-edge);
+  background-color: var(--mds-color-surface);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  font-weight: 600;
+  color: var(--mds-color-brand-anchor);
+}
+
+.sim-whatsnew__where {
+  min-width: 0;
+}
+
+
+/* ── The screens (SA7 · §5.1) ────────────────────────────────────────── */
+
+/* §5.4.1: the SIM bar takes the top safe area itself, so the ContextBar
+   below it must NOT take it again — م4: القاعدة تسري فقط حين الشريط ظاهر
+   (مفتاح «إظهار شريط المطوّر»)؛ بلا شريط يأخذ شريط السياق ساحته الآمنة
+   كالمعتاد.
+   الأداء (جولة الإصلاح 0.3.14): الصفة على الجذر بدل `:has(.sim-bar)` —
+   `:has()` على جذري الهيكل يجعل WebKit يعيد مطابقة القاعدة على الشجرة
+   كلها عند كل تغيّر فيها (إطارات بطيئة مقيسة في جولة اللمس)، والصفة
+   تعتمد على كتابة واحدة يعرفها المركّب نفسه بلا مسح شجرة. */
+.sim-app--shell[data-sim-dev-bar] .mds-context-bar {
+  padding-block-start: 0;
+}
+
+/* One screen: a full-width column — the ContextBar, PageHeader and TabBar
+   carry their own chrome; the body carries the screen margins. */
+.sim-screen {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100dvh;
+}
+
+/* The screen's scrollable body (between the headers and the TabBar). */
+.sim-screen__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-section-to-section);
+  width: 100%;
+  box-sizing: border-box;
+  max-width: var(--mds-breakpoint-content-max);
+  margin-inline: auto;
+  padding-inline: var(--mds-layout-screen-margin-phone);
+  padding-block: var(--mds-space-8) var(--mds-layout-scroll-end-padding);
+}
+
+/* م6 — شريط التبويبات خارج الشاشات المتحركة (ح08): مضيف ثابت على مستوى
+   الهيكل لا يشارك في أي طبقة انتقال — الشريط لا ينزلق أبدًا. */
+.sim-tabbar-host {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: var(--mds-layer-bars, 20);
+}
+
+/* م2-ب (تشخيص الهاتف 0.3.13): الحجز يتبع ارتفاع الشريط **الفعلي** في كل
+   خط — لا قيمة ثابتة. المقاس المقاس 80px كان يظل 80 عند خط 200% بينما
+   أسطر العلامات السطرية الطويلة تتوسع فتبقى آخر أسطر الجسم تحت الشريط
+   (التقويم: 42px تحت قمة الشريط). SimTabBar يقيس ارتفاع الشريط
+   بـResizeObserver ويكتب `--sim-tabbar-h` على الجذر ما دام مركّبًا،
+   فيتبع 100% و200% وكل دور، ويُنظف عند التفكيك (الشاشات بلا شريط
+   تعود إلى `scroll-end-padding` وحدها).
+   L11 (القرار 49): ارتفاع الشريط المقاس يشمل هامش الأمان (الشريط يحمله
+   على نفسه من المكتبة) — فلا يُضاف مرة ثانية هنا؛ كان يجمعه مرتين
+   فيبقى 34 فارغة بعد آخر محتوى في كل شاشة. */
+.sim-app--shell[data-sim-tabbar-live] .sim-screen__body {
+  padding-block-end: calc(
+    var(--sim-tabbar-h, var(--mds-size-tab-bar)) + var(--mds-space-16)
+  );
+}
+
+/* P6.2 (S2): شريط الفعل على مستوى الشاشة — حجز مساحته الفعلية في نهاية
+   جسم الشاشة + scroll-end-padding («آخر المحتوى فوقه بها»)؛ القياس الحي
+   --sim-actionbar-h من SimActionBar (م2-ب نفسها: لا قيمة ثابتة تتخلف
+   عن خط 200%). أشرطة الأوراق داخل الورقة نفسها (23.15) لا تمرّ من هنا.
+   L11 (القرار 49): ActionBar يحمل هامش الأمان على نفسه من المكتبة فلا
+   يُجمع مرتين هنا. */
+.sim-app--shell[data-sim-actionbar-live] .sim-screen__body {
+  padding-block-end: calc(
+    var(--sim-actionbar-h, var(--mds-size-control-sm)) + var(--mds-layout-scroll-end-padding)
+  );
+}
+
+/* The date caption under the اليوم header (10.2 (1)). */
+.sim-screen__date {
+  margin: 0;
+  padding-inline: var(--mds-layout-screen-margin-phone);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+/* ── The «يُركَّب لاحقًا» marker (SA7's rule — never a substitute) ──────── */
+
+.sim-later {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-4);
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--mds-space-12);
+  border: var(--mds-border-hairline) dashed var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-sm);
+  background-color: var(--mds-color-surface-well);
+}
+
+.sim-later__name {
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  color: var(--mds-color-text-secondary);
+  /* جولة الناقد: the marker names carry unbreakable Latin component names
+     (LockedDetails…) — at خط 200% inside the market's 2-col grid they
+     forced the track (and the page) 36px wider. The text may break now. */
+  overflow-wrap: anywhere;
+}
+
+/* ملاحظات المالك 0.3.14 «حرف ملتصق»: الاسم اللاتيني جزيرة LTR معزولة
+   (<bdi>) — المسافة الوحيدة بين «لاحقًا:» والاسم كانت ~3px عند 13px فقرأت
+   ملتصقة. الهامش البادئ (جهة العربية في RTL) يفصل الوصلة بصريًا. */
+.sim-later__comp {
+  margin-inline-start: 4px;
+  unicode-bidi: isolate;
+}
+
+.sim-later__note {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+/* The inline variant (a marker inside a Surface row / a form / a chart head).
+ *   ج3 (تشخيص الهاتف 0.3.13): الفراغ حولها موحد — حشوة متناظرة بلا خط
+ *   شِراش متقطع يبدو قسمًا فارغًا، والاسم بتسطير متقطع هادئ بدلاً منه. */
+.sim-later-inline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-4);
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--mds-space-8) var(--mds-layout-row-padding-inline);
+}
+
+.sim-later-inline .sim-later__name,
+.sim-later-inline .sim-later__note {
+  font-size: var(--mds-type-caption-size);
+}
+
+.sim-later-inline .sim-later__name {
+  text-decoration: 1px dashed underline;
+  text-decoration-color: var(--mds-color-surface-edge);
+  text-underline-offset: 3px;
+}
+
+/* The compact slot-sized marker (a badge's place at a row's end). */
+.sim-later-chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  max-width: 9em;
+}
+
+.sim-later-chip__name,
+.sim-later-chip__note {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sim-later-chip__name {
+  text-decoration: 1px dashed underline;
+  text-decoration-color: var(--mds-color-surface-edge);
+  text-underline-offset: 3px;
+}
+
+/* م7 — العلامة الهادئة في القسم: سطر واحد صغير بلون النص الثانوي وتسطير
+   متقطع، بحشوة موحدة توزعها على صفوف القسم (لا صندوق ولا فاصل)، وتلتف
+   لا تفيض على 320 ولا تتداخل مع أي نص. */
+.sim-later-quiet {
+  padding: var(--mds-space-8) var(--mds-layout-row-padding-inline);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.sim-later-quiet__name {
+  text-decoration: 1px dashed underline;
+  text-decoration-color: var(--mds-color-surface-edge);
+  text-underline-offset: 3px;
+}
+
+/* The supplier's rows: the row + the badge's reason caption under it. */
+.sim-supplier-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-4);
+}
+
+.sim-supplier-row__why {
+  padding-inline: calc(var(--mds-layout-row-padding-inline) + 44 + var(--mds-space-12));
+}
+
+/* The marker stack (a section of markers). */
+.sim-cards,
+.sim-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-12);
+}
+
+/* القرار 75 (أ.2/ج.1): خلايا P3 — عمودان بفجوة layout.tile-gap داخل سطح
+   واحد (المعيار P3: الخلايا ليست أسطحاً، والمحاذاة من البداية) —
+   تُستعمل لخليتي «لك وعليك» في المالية وخليتي «رصيدك» في الرئيسية.
+   ضمان الرقم غير المقصوص (سابقة DebtSummary §2.5 ق1): حين لا يتسع
+   الرقم في نصيبه يلتف الشبك كله إلى صفوف — الرقم نفسه لا يُقص أبداً
+   (فليكس مع التفاف وأرضية fit-content للخلية). */
+.sim-p3-cells {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--mds-layout-tile-gap);
+  align-items: flex-start;
+  /* المعيار P3: المحاذاة من البداية لا من المنتصف */
+  justify-content: flex-start;
+}
+
+.sim-p3-cells > * {
+  flex: 1 1 auto;
+  min-width: fit-content;
+  max-width: 100%;
+}
+
+/* القرار 79أ: صف المحفظة تحت شبكة «فلوسك» — المسافة عن الشبكة
+   layout.surface-to-surface 12 (المرجع §1: جدول «صف المحفظة»). */
+.sim-funds-wallet {
+  margin-block-start: var(--mds-layout-surface-to-surface);
+}
+
+/* القرار 75 (ج.2): عنصرا «اليوم» و«غداً» داخل السطح — الرباعية
+   type.label (الصنف المشترك من المكتبة) بلون text-secondary، و«اليوم»
+   بالتراكوتا (القرار 21)؛ حشوته من رموز المسافات وحشوة الصف، والعنصر
+   ليس صفاً (بلا data-ds-row) فلا فاصل يرسم حوله (75أ: «لا خطوط حول
+   عنوان فرعي بين مجموعتين»). */
+.sim-day-group {
+  color: var(--mds-color-text-secondary);
+  padding: var(--mds-space-8) var(--mds-layout-row-padding-inline) var(--mds-space-4);
+}
+
+.sim-day-group--today {
+  color: var(--mds-color-brand-signal-text);
+}
+
+/* القرار 75 (ج.2 — اقتراح المرجع #2): سطر «طلبات اليوم والغد» الفارغ
+   الواحد — سطر هادئ بلون النص الثانوي، لا EmptyState كبير. */
+.sim-quiet-line {
+  color: var(--mds-color-text-secondary);
+  padding: var(--mds-space-4) var(--mds-layout-row-padding-inline);
+}
+
+/* و-2 (جولة ف-خ2): المجموعات الزمنية في «الحركات» — العنوان المثبت
+   (label-strong + المجموع amount-row) على خلفية canvas بطبقة
+   layer.sticky؛ رأس المجموعة→صفوفها بمسافة section-title-to-surface،
+   والمجموعة إلى جارتها بفاصل جسم الشاشة (group-to-group 32). */
+.sim-mov-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-section-title-to-surface);
+}
+
+.sim-mov-head {
+  position: sticky;
+  top: 0;
+  z-index: var(--mds-layer-sticky);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+  padding-block: var(--mds-space-4);
+  background-color: var(--mds-color-canvas);
+  /* البند 143 (مراجعة الهاتف): عند 320×200% مجموع التاريخ والمبلغ
+     (150+144+فجوة) يتجاوز 288 فكان المجموع يهرب 8px خارج حافة
+     المستند محركين — التفاف عند العجز وحده (الأسطر المتسعة سطر
+     واحد كما هي) فينزل المبلغ سطراً ثانياً بلا هرب. */
+  flex-wrap: wrap;
+}
+
+.sim-mov-head__date {
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  color: var(--mds-color-text-primary);
+}
+
+.sim-mov-head__sum {
+  color: var(--mds-color-text-secondary);
+}
+
+/* A form's markers sit between its real fields. */
+.sim-sheet__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-field-to-field);
+}
+
+/* م2-أ — الحجز صار من المكتبة نفسها (bfb3b71a: `.mds-sheet-body:has(.mds-action-bar)`
+   أي سلف لا الابن المباشر وحده) — قاعدة القياس الحي هنا حُذفت مع قياس
+   ResizeObserver في SheetBody (DIAGNOSIS #1 مغلقة). */
+
+.sim-form-help {
+  margin: 0;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+/* ── The Bento tiles block (10.2 (1)) ─────────────────────────────────── */
+
+.sim-tiles {
+  width: 100%;
+  /* جولة الناقد: a 1fr track's min-width is auto — the tile's big money
+     value (library Tile internals, unstylable from the sim) pushed the
+     grid 65px past the viewport at خط 200%. The track clamps at half the
+     container; and at 200% the tiles STACK (temporary sim accommodation —
+     the library decides the real 200% tile behavior; REPORT-SIM
+     «ملاحظات للجولة النهائية»). */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+[data-sim-font="200"] .sim-tiles {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* ── The hero's diff line (23.8) ──────────────────────────────────────── */
+
+.sim-hero-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  color: var(--mds-color-on-anchor-secondary);
+}
+
+.sim-money {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── The 8.1 weekly bars (the app-owned chart inside a Surface) ──────── */
+
+.sim-chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-16);
+}
+
+.sim-chart__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+  min-width: 0;
+  /* The internal marker is wider than the real AskAboutThis slot will be —
+     wrapping beats overlapping (nothing may cover the summary line). */
+  flex-wrap: wrap;
+}
+
+.sim-chart__title {
+  /* جولة ف-خ2: عنوان الرسم الرئيسي في «المالية» بمستوى عنوان القسم
+     (title-section) لا مقاس البطاقة (title-card) — الشاشة الغنية
+     (بطل 40 + مقاسات 12/13/14/16/28) لا تسع مقاسًا سابعًا فوق حد
+     المقاسات الستة (ف-خ2)، ومستوى القسم يليق برئيس كتلة الدخل. */
+  font-family: var(--mds-type-title-section-font);
+  font-size: var(--mds-type-title-section-size);
+  line-height: var(--mds-type-title-section-line);
+  font-weight: var(--mds-type-title-section-weight);
+  color: var(--mds-color-text-primary);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.sim-chart__tools {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+}
+
+.sim-chart__tools .sim-later-inline {
+  border: none;
+  padding: 0;
+}
+
+.sim-chart__table {
+  display: flex;
+}
+
+.sim-bars {
+  display: flex;
+  align-items: stretch;
+  gap: var(--mds-space-8);
+  height: var(--mds-size-chart-height);
+  direction: rtl; /* الأحد at the start (right) */
+  /* م3 (تشخيص الهاتف 0.3.13): كانت `none` فقفلت التمرير العمودي تحت
+     الإصبع (سحبة فوق الرسم delta 0). المواصفة §8.0 تطلب القصّ الأفقي
+     بشار القيمة ولا تطلب قفل العمودي — pan-y يمرر الصفحة عموديًا ويترك
+     الأفقي للقصّ (المتعقب في WeekBars). */
+  touch-action: pan-y;
+}
+
+.sim-bars__cell {
+  /* الجزء 3 (مراجعة الهاتف 18/12): نطاق اسم اليوم محجوز ثابتاً
+     (بنمط مكتبة الرسم نفسه — النطاق داخل القالب): المكدس ينتهي عند
+     خط واحد لكل خلية، فالتفاف اسم أو خط جهاز أعرض لا يرفع عموده عن
+     السطر الأساسي المشترك أبداً. */
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.sim-bars__stack {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: 0;
+  /* فوق نطاق التسمية المحجوز — قاع الأعمدة كله على هذا الخط. */
+  block-size: calc(100% - var(--mds-size-chart-label-height));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.sim-bars__bar {
+  width: 100%;
+  border-radius: var(--mds-radius-xs) var(--mds-radius-xs) 0 0;
+  background-color: var(--mds-role-chart-series);
+}
+
+.sim-bars__bar--latest {
+  background-color: var(--mds-role-chart-highlight);
+}
+
+.sim-bars__bar--active {
+  background-color: var(--mds-role-chart-scrub);
+}
+
+.sim-bars__day {
+  /* الجزء 3: الاسم داخل نطاقه المحجوز، مطلق التموضع فلا يمدّ طول
+     الخلية بسطره — كاسم الرسم في المكتبة: سطر واحد، توسّط، قص. */
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  block-size: var(--mds-size-chart-label-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-bars__badge {
+  position: absolute;
+  inset-block-end: calc(100% + var(--mds-space-4));
+  inset-inline-start: 50%;
+  transform: translateX(50%); /* RTL: half the badge width toward the visual right */
+  white-space: nowrap;
+}
+
+/* ── The market grid (10.2 (8)): two columns on the phone ────────────── */
+
+.sim-market-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--mds-layout-tile-gap);
+}
+
+.sim-market-cell {
+  display: flex;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-align: start;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ListingCard ق2: the cards of one row share one height. */
+.sim-later--card {
+  flex: 1;
+}
+
+.sim-review-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+}
+
+.sim-screen--guest {
+  padding: var(--mds-space-8) var(--mds-layout-screen-margin-phone) var(--mds-layout-scroll-end-padding);
+  gap: var(--mds-layout-section-to-section);
+}
+
+/* The PeriodSwitcher's place rides its own row. */
+.sim-period {
+  width: 100%;
+}
+
+/* جولة المستخدم: a form's help line that is an ERROR (the save's reason) —
+   signal color from the tokens, never raw. */
+.sim-form-help--error {
+  color: var(--mds-color-text-signal);
+}
+
+/* جولة المستخدم: a tappable marker card (the needs-you/الآن cards) — the
+   same surface look, plus the press affordance from the library's row. */
+button.sim-later--tap {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  width: 100%;
+  text-align: start;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ورقة الدفعة/المسودة: a small gap between the ActionBar and a text button. */
+.sim-sheet__gap {
+  height: var(--mds-layout-field-to-field);
+}
+
+/* جولة المستخدم: the reviewer's decision sheets — a section heading inside
+   the sheet body, and the driver's head block (EntityMark + name + area). */
+.sim-sheet__section {
+  margin: 0;
+  font-family: var(--mds-type-title-card-font);
+  font-size: var(--mds-type-title-card-size);
+  line-height: var(--mds-type-title-card-line);
+  color: var(--mds-color-text-primary);
+}
+
+.sim-sheet__section-caption {
+  margin-inline-start: var(--mds-layout-field-to-field);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-driver-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--mds-layout-element-to-element);
+  padding-block: var(--mds-layout-field-to-field);
+}
+.sim-driver-head__name {
+  font-family: var(--mds-type-title-section-font);
+  font-size: var(--mds-type-title-section-size);
+  color: var(--mds-color-text-primary);
+}
+.sim-driver-head__area {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  color: var(--mds-color-text-secondary);
+}
+
+/* جولة المستخدم: the unread dot on a notification row — the bell's own
+   8px ringed dot, drawn with the same tokens. */
+.sim-unread-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--mds-r-full);
+  background: var(--mds-color-brand-anchor);
+  border: 2px solid var(--mds-color-surface-card);
+}
+
+/* جولة المستخدم: Ask's temporary answer rendering (the Ask vocabulary's
+   real components mount in part B). */
+.sim-ask-sentence {
+  margin: 0;
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  color: var(--mds-color-text-primary);
+}
+.sim-ask-computed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-element-to-element);
+}
+.sim-ask-computed .sim-money {
+  font-family: var(--mds-type-money-font);
+  font-size: var(--mds-type-money-size);
+  color: var(--mds-color-text-primary);
+}
+.sim-ask-source {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  color: var(--mds-color-text-secondary);
+}
+.sim-ask-limit p {
+  margin: 0;
+}
+
+/* PLAN-MOTION M1: مختبر الحركة (الملحق §10) — صفحة داخل المحاكاة بملء
+   الشاشة فوق كل شيء (بلا أشرطة التطبيق)، بتمريرها الخاص. */
+.sim-motion-lab {
+  position: fixed;
+  inset: 0;
+  z-index: 60; /* صفحة المحاكاة الداخلية: فوق الشل وتحته طبقة الفتح 80 */
+  background: var(--mds-color-canvas);
+  display: flex;
+  flex-direction: column;
+  direction: rtl;
+}
+.sim-motion-lab__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--mds-layout-surface-padding-phone) / 2) var(--mds-layout-surface-padding-phone);
+  background: var(--mds-color-surface);
+  border-bottom: 1px solid var(--mds-color-surface-edge);
+}
+.sim-motion-lab__title {
+  margin: 0;
+  font-family: var(--mds-type-title-section-font);
+  font-size: var(--mds-type-title-section-size);
+  color: var(--mds-color-text-primary);
+}
+.sim-motion-lab__body {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding: var(--mds-layout-surface-padding-phone);
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-section-to-section);
+}
+.sim-motion-lab__speed {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-layout-row-gap);
+  margin-bottom: var(--mds-layout-row-gap);
+}
+
+/* ت9 — صندوقا «الشاشة» A/B في صف المختبر: حاوي تمرير محلي تجري الأداة
+   عليه بمسار element (الشاشات الحقيقية تمرّر على النافذة). */
+.sim-lab-scrollbox {
+  height: 160px;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-md);
+  display: flex;
+  flex-direction: column;
+}
+.sim-lab-scrollbox__row {
+  padding: var(--mds-space-4) var(--mds-space-8);
+  border-bottom: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  flex-shrink: 0;
+}
+
+.sim-motion-lab__label {
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  color: var(--mds-color-text-primary);
+}
+.sim-motion-lab__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-layout-row-gap);
+}
+.sim-motion-lab__row-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sim-motion-lab__row-info b {
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  color: var(--mds-color-text-primary);
+}
+.sim-motion-lab__meta {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  color: var(--mds-color-text-secondary);
+}
+.sim-motion-lab__row-end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+.sim-motion-lab__stats {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  color: var(--mds-color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.sim-motion-lab__run {
+  border: 1px solid var(--mds-color-surface-edge);
+  background: var(--mds-color-surface);
+  color: var(--mds-color-text-primary);
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  border-radius: var(--mds-radius-sm);
+  min-height: var(--mds-size-touch-min);
+  padding: 0 var(--mds-layout-row-padding-inline);
+}
+.sim-motion-lab__run:active {
+  background: var(--mds-color-surface-pressed);
+}
+.sim-motion-lab__note {
+  margin: 0;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  color: var(--mds-color-text-secondary);
+}
+/* ح12 — الشريط التجريبي فوق لوحة المفاتيح الوهمية: ثابت أسفل المختبر،
+   والتحويل نفسه من خطاف useKeyboardOffset (المدة والمنحنى في style منه). */
+.sim-motion-lab__kb-dock {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 1;
+  pointer-events: none;
+  padding: 0 var(--mds-layout-surface-padding-phone) var(--mds-layout-surface-padding-phone);
+}
+.sim-motion-lab__kb-bar {
+  background: var(--mds-color-surface);
+  border: 1px solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-sm);
+  color: var(--mds-color-text-primary);
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  padding: var(--mds-layout-row-padding-inline);
+  text-align: center;
+  box-shadow: var(--mds-elevation-float);
+}
+
+/* M7 — عروض المختبر: أزواج الحفظ (ح24/ح25)، وToast (ح27)، وبوابة الهيكل
+   (ح28)، وصف الإضاءة (ح26) — ترتيب عمودي بسيط داخل الصف. */
+.sim-motion-lab__save-demo,
+.sim-motion-lab__skeleton-demo {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-row-line-gap);
+  margin-block-start: var(--mds-layout-row-line-gap);
+}
+.sim-motion-lab__landed-row {
+  min-height: var(--mds-size-row-plain);
+}
+.sim-motion-lab__fake-row {
+  display: flex;
+  align-items: center;
+  min-height: var(--mds-size-row-plain);
+  padding: 0 var(--mds-layout-row-padding-inline);
+  border-radius: var(--mds-radius-sm);
+}
+
+/* M8 — شريط «جديد» (ح16): لاصق تحت شريط السياق بمسافة 8 (layer.sticky)،
+   على أرضية canvas فيُطبَّق 1.7 ت3 — زر ثانوي sm بالحركة من motion.css. */
+.sim-new-bar {
+  position: sticky;
+  top: 8px;
+  z-index: var(--mds-layer-sticky, 3);
+  display: flex;
+  justify-content: center;
+  margin-block-end: var(--mds-layout-row-line-gap);
+}
+
+/* ح27 — زر «تراجع» داخل Toast: نص أبيض بلا خلفية، منطقة لمس 48. */
+.sim-toast-undo {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  padding: 0 var(--mds-layout-row-padding-inline);
+  min-height: 48px;
+  cursor: pointer;
+}
+
+/* M9 — الرسم التجريبي في المختبر (أعمدة بأصل خط الصفر) والمسار والدفع
+   والانتهاء — أحجام موضعية للمختبر فقط. */
+.sim-chart__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--mds-space-8);
+  height: 96px;
+}
+.sim-chart__bar-wrap {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+}
+.sim-chart__bar {
+  width: 100%;
+  min-height: 2px;
+  background: var(--mds-color-brand-anchor);
+  border-radius: var(--mds-radius-2xs) var(--mds-radius-2xs) 0 0;
+}
+.sim-chart__labels { margin-block-start: var(--mds-space-8); }
+.sim-track__line {
+  position: relative;
+  height: 4px;
+  background: var(--mds-color-surface-well);
+  border-radius: 2px;
+}
+.sim-track__fill { position: absolute; inset-block: 0; inset-inline-start: 0; background: var(--mds-color-brand-anchor); border-radius: 2px; }
+.sim-track__dot { position: absolute; top: -4px; width: 12px; height: 12px; background: var(--mds-color-brand-anchor); border-radius: 50%; }
+.sim-track__text { margin-block-start: var(--mds-space-8); }
+.sim-pay__bar { position: relative; height: 8px; background: var(--mds-color-surface-well); border-radius: 4px; }
+.sim-pay__fill { position: absolute; inset-block: 0; inset-inline-start: 0; background: var(--mds-color-brand-anchor); border-radius: 4px; }
+.sim-expiry { display: flex; gap: var(--mds-space-8); align-items: center; flex-wrap: wrap; }
+
+/* ح39 — زر «إظهار المزيد» في نماذج المحاكاة: صف نصي بلمس 48 والسهم
+   يدور بأداة expandInPlace. */
+.sim-expand__toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  background: none;
+  border: none;
+  color: var(--mds-color-brand-anchor);
+  font: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  min-height: 48px;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* M10 — فحص الرمز (§10.4): شبكة 192 مع حدود الإزاحة 32، وصفوف التفكير
+   والاستماع والهدف التجريبي للوصول. */
+.sim-symbol-grid__canvas {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 192px;
+  height: 192px;
+  background:
+    linear-gradient(to right, transparent 95px, var(--mds-color-surface-edge) 95px, var(--mds-color-surface-edge) 97px, transparent 97px),
+    linear-gradient(to bottom, transparent 95px, var(--mds-color-surface-edge) 95px, var(--mds-color-surface-edge) 97px, transparent 97px);
+}
+.sim-symbol-grid__bounds {
+  position: absolute;
+  border: 1px dashed var(--mds-color-brand-signal);
+  border-radius: 8px;
+}
+.sim-think-row, .sim-listen-row, .sim-answers { display: flex; gap: var(--mds-space-8); align-items: center; }
+.sim-answers { flex-direction: column; align-items: stretch; }
+.sim-answer-msg { padding: var(--mds-layout-row-padding-block) var(--mds-layout-row-padding-inline); background: var(--mds-color-surface); border-radius: var(--mds-radius-sm); }
+.sim-arrival-target { display: inline-flex; align-items: center; gap: var(--mds-space-8); padding: var(--mds-layout-row-padding-block) var(--mds-layout-row-padding-inline); background: var(--mds-color-brand-anchor); color: var(--mds-color-on-anchor); border-radius: var(--mds-radius-md); }
+
+/* ت16 — صف الاستماع في ورقة Ask: الرمز 28 + VoiceInput وزن البدء.
+   إصلاح جولة المراجعة 0.10.4 (سجل #9): الحقل سطر كامل خاص به (flex-basis
+   100%) — كان min-width:180 في صف 246 يلتف ويترك فجوة 146 بجوار الزر. */
+.sim-ask-voice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--mds-space-8);
+}
+.sim-ask-voice__input {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+.sim-ask-thinking {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ت18/ح23 — الشارة الحية تحت بطاقة العرض الحقيقية (التوصيل واليوم):
+   الغلاف يحمل الطور والشارة/الحالة تحته بحركة motion.css (xs/exit.sm). */
+.sim-card-expiry {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-4);
+}
+
+/* و-1: بطاقة الموقف — Surface focus بجملة body وزر ثانوي (mode=focus):
+   نص الجملة body على سطح التركيز، والزر تحتها بادئًا من السطر (ف-ح1). */
+.sim-situation-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--mds-space-12);
+}
+.sim-situation-line {
+  margin: 0;
+  color: var(--mds-color-text-primary);
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  font-weight: var(--mds-type-body-weight);
+}
+.sim-expiry__badge,
+.sim-expiry__state {
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  color: var(--mds-color-text-secondary);
+}
+
+/* ── MC3 — صف الأزرار السريعة (C-07 بأ7/د1): يتمرر أفقيًا بلا حد للعدد،
+   تحت العنوان، ويصعد مع الصفحة (غير ثابت) — والمفتاح ثانوي على canvas
+   (1.7 ت3): خلفية surface وحد hairline بلون surface-edge. ── */
+
+.sim-quick-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8, 8px);
+  padding-block: var(--mds-space-4, 4px);
+}
+
+.sim-quick {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-chip-gap, 8px);
+  min-height: var(--mds-size-touch-min);
+  padding-inline: var(--mds-layout-screen-margin-phone);
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.sim-quick::-webkit-scrollbar {
+  display: none;
+}
+
+.sim-quick__key {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  height: var(--mds-size-touch-min);
+  padding-inline: var(--mds-layout-chip-padding, 14px);
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  font-weight: var(--mds-type-label-strong-weight);
+  color: var(--mds-color-text-primary);
+  white-space: nowrap;
+}
+
+/* ── المراجعة البصرية 1.0 (2026-12-05) — قرارات المالك ق2/ق3 وC-07 ── */
+
+/* (ر-13 ملغاة بـMAIN-SCREENS-1.1 §6.3 بند 10 — 2026-12-07: لا شريط
+   إجراءات ثابت فوق TabBar؛ العمليات السريعة جزء من جسم الصفحة تحت
+   HeroSurface وتصعد معها بمسافات الجسم الثلاث (ر-08) حتى تصل شبكة
+   QuickActions من المكتبة. حُذف غلاف التثبيت وحشوة with-quickbar.) */
+
+/* سطر نقد·حساب في «رصيدك» (و-1): caption واحد بMoney */
+.sim-balance-line {
+  margin: 0;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  font-weight: var(--mds-type-caption-weight);
+  color: var(--mds-color-text-secondary);
+}
+
+/* ── صفحات الإعدادات (ACCOUNT-PANEL-1.0 §6 — جولة 2026-12-06) ────────── */
+
+/* حقل الاسم داخل السطح: حشوة الصف (ف-م3: السطح الذي فيه حقول). */
+.sim-settings-field {
+  padding: var(--mds-layout-row-padding-block) var(--mds-layout-row-padding-inline);
+}
+
+/* صف الشعار/الصورة (P-11 بند 2): العلامة lg 64 ثم النص — زر بمنطقة
+   لمس 64+ (العلامة نفسها أكبر من touch-min). */
+.sim-settings-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-row-gap);
+  width: 100%;
+  padding: var(--mds-layout-row-padding-block) var(--mds-layout-row-padding-inline);
+  background: none;
+  border: none;
+  text-align: start;
+  font: inherit;
+  cursor: pointer;
+}
+.sim-settings-logo__text {
+  color: var(--mds-color-text-primary);
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  font-weight: var(--mds-type-body-weight);
+}
+
+/* «حفظ» عند وجود تغيير — شريط الحفظ أسفل الجسم (ر-15: الفعل الأساسي
+   داخل ActionBar، لا شيء يلامس الحافة). */
+.sim-settings-save {
+  display: flex;
+  justify-content: stretch;
+  margin-block-start: var(--mds-layout-section-to-section);
+}
+.sim-settings-save > * {
+  width: 100%;
+}
+
+/* قيمة للقراءة في نهاية الصف (الإصدار/تعمل). */
+.sim-settings-value {
+  color: var(--mds-color-text-secondary);
+  font-family: var(--mds-type-caption-strong-font);
+  font-size: var(--mds-type-caption-strong-size);
+  line-height: var(--mds-type-caption-strong-line);
+  font-weight: var(--mds-type-caption-strong-weight);
+  flex: none;
+}
+
+/* رابط داخل صف للقراءة («غيّر الرقم») — البند 141 (مراجعة الهاتف):
+   الصندوق كله منطقة لمس 48 (نمط الأزرار الشفافة في المكتبة: الصندوق
+   يبنى 48 والمرئي يصغر داخله) — كان padding: 0 فحمل 20px ارتفاعاً
+   فقط دون أرضية اللمس. صف ObjectRow (≥72) يستوعبها بلا تمدد. */
+.sim-settings-link {
+  background: none;
+  border: none;
+  padding: 0;
+  min-block-size: var(--mds-size-touch-min);
+  display: inline-flex;
+  align-items: center;
+  color: var(--mds-color-brand-text);
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  cursor: pointer;
+  flex: none;
+}
+
+/* منطقة الحذف: زر نصي في السطح الأخير ثم السبب caption ثانوي. */
+.sim-settings-danger {
+  margin-block-start: var(--mds-layout-section-to-section);
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-row-line-gap);
+}
+
+/* القرار 75 (ح): «سجّل الخروج» مجموعة وحدها في آخر اللوحة — نصه بلون
+   المشكلة (status-problem-fg) كما في رسمة المرجع؛ الأيقونة تبقى
+   ثانوية (اللون للنص وحده). */
+.sim-account-signout .mds-object-row-title {
+  color: var(--mds-color-status-problem-fg);
+}
+.sim-settings-reason {
+  margin: 0;
+  color: var(--mds-color-text-secondary);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  font-weight: var(--mds-type-caption-weight);
+}
+
+/* سطرا «حول» و«الشروط»: جملة body داخل السطح. */
+.sim-settings-doc {
+  margin: 0;
+  padding: var(--mds-layout-row-padding-block) var(--mds-layout-row-padding-inline);
+  color: var(--mds-color-text-primary);
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  font-weight: var(--mds-type-body-weight);
+}
+
+/* ── MAIN-SCREENS-1.1 (ج-محاكاة 1) — الشاشات الرئيسية ─────────────────── */
+
+/* نقطة غير المقروء على زاوية بلاطة الجرس العليا عند البداية (1.2.2) —
+   نفس قيم مختبر المكتبة (lab-bell-dot): على حافة البلاطة المرئية داخل
+   لمس 48. */
+.sim-bell-dot {
+  position: absolute;
+  top: calc((var(--mds-size-touch-min) - var(--mds-size-bar-button)) / 2 - var(--mds-size-dot-unread-ring));
+  inset-inline-start: calc((var(--mds-size-touch-min) - var(--mds-size-bar-button)) / 2 - var(--mds-size-dot-unread-ring));
+  width: var(--mds-size-dot-unread);
+  height: var(--mds-size-dot-unread);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-role-dot-unread);
+  box-shadow: 0 0 0 var(--mds-size-dot-unread-ring) var(--mds-color-surface);
+  pointer-events: none;
+}
+
+/* MAIN-SCREENS 4.1 (المجموعة 2) + K3.3 — سطر بلاطة تبديل العرض في
+   القائمة (في التقويم البلاطة داخل PeriodSwitcher نفسه)، وسطر اليوم
+   الفارغ تحته (رابط «طلب جديد لهذا اليوم» حُذف — L3 بند 2: صف الأفعال
+   فوقه يفتح النموذج بتاريخ اليوم المحدد). */
+.sim-view-toggle-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-block: 0 var(--mds-space-16);
+}
+
+.sim-orders-empty {
+  margin: 0;
+  padding: var(--mds-space-8) var(--mds-space-16);
+  color: var(--mds-color-text-secondary);
+  font: var(--mds-type-caption);
+}
+
+/* ── S5: رأس اليوم المحدد في «الطلبات» (K3.3 عنصر 5) ──────────────────
+   رأس محلي role=heading كسابقة رؤوس الحركات (sim-mov-head): عنوان
+   Section نفسه نص خام بلا عزل LTR (فجوة مكتبة — بند للوكيل الأول)،
+   والتاريخ رقماً يجب أن يكون معزولاً (الفحص 21). أنماط Section نفسها:
+   title-section والتاريخ، والعدد caption-strong بلون ثانوي على خط
+   أساس واحد، ومسافة القسم section-to-section فوق السطح. */
+/* القرار 75(د) — رأس قسم اليوم المختار: دمج سطر «طلبات اليوم» فيه.
+ * مسافة التقويم إليه 32 (section-to-section: قسم جديد)، والعدد صيغة
+ * عربية مشتركة («طلبان»)، واليوم المختار غير اليوم بلا نقطة ولا
+ * تراكوتا. */
+.sim-ord-day-head {
+  display: flex;
+  /* قاعدة الخط الكبير الموثقة (الدفعة «بخط 200% تنكسر لسطرين ويزيد
+     الارتفاع»): عند 200% لا يسع الرأس الواحد النقطة والكلمة والعدد
+     والشارة معاً، فينكسر الصف بدل أن يفيض خارج الشاشة (كانت الشارة
+     تصل إلى −10px وتوسّع الصفحة 370 من 360 — فحص 13.1). */
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--mds-space-8);
+  padding-block: var(--mds-space-4);
+  margin-block-start: var(--mds-layout-section-to-section);
+}
+
+/* النقطة لا تنكمش (كانت تُعصر إلى صفر عرض كعنصر flex في الصف الممتلئ) */
+.sim-ord-day-head .sim-today-dot {
+  flex: none;
+}
+
+.sim-ord-day-head__date {
+  font-family: var(--mds-type-title-section-font);
+  font-size: var(--mds-type-title-section-size);
+  line-height: var(--mds-type-title-section-line);
+  font-weight: var(--mds-type-title-section-weight);
+}
+
+/* التراكوتا الثلاثة (القرار 71 بمعناه في مكانه الجديد): كلمة «اليوم»
+   والمجموع — النقطة sim-today-dot نفسها. وحدة إشارة واحدة بعلامة
+   data-ds-signal-line على الرأس (الفحص 34 يعرّف الموضعين معاً). */
+.sim-ord-day-head__today,
+.sim-ord-day-head__hl {
+  color: var(--mds-color-brand-signal-text);
+}
+
+.sim-ord-day-head__sep {
+  color: var(--mds-color-text-secondary);
+}
+
+/* الشارة في نهاية سطر الرأس — المسافة الحرة تدفعها إلى الطرف. */
+.sim-ord-day-head__badge {
+  margin-inline-start: auto;
+}
+
+.sim-ord-day-head__count {
+  color: var(--mds-color-text-secondary);
+}
+
+/* القرار 75(د): بين الأفعال والتقويم 12 — في عرض التقويم وحده (القائمة
+   الكاملة تبقى على 32: مسافة قسم). جسم الشاشة يجمع أولاده بمسافة 32
+   فيُعوَّض الفرق بهامش سالب محسوب من الرمزين لا رقم خام. */
+.sim-screen__body[data-orders-view='calendar'] > .sim-view-host {
+  margin-block-start: calc(
+    -1 * (var(--mds-layout-section-to-section) - var(--mds-layout-surface-to-surface))
+  );
+}
+
+/* MAIN-SCREENS §4.2 (المالك 19/12 — «التقويم منزاح وفي الجهة الأخرى
+   فراغ»): مضيف عرض التقويم يوسّع حشوة جسم الشاشة من الجهتين —
+   calc(100% + هامشان) بهامش سالب من الرمز نفسه لا رقم خام — فيصير
+   بعرض الجهاز [0..360]، والشبكة داخله تمتلئ عرضه كاملًا فتقسم
+   الأعمدةُ السبعة الجهازَ كله: الفراغان الجانبيان صفر والخلايا
+   فوق 48 لمسًا (51.4 على 360). لا يُلمس MonthGrid المكتبة. */
+.sim-screen__body[data-orders-view='calendar'] > .sim-view-host {
+  margin-block-start: calc(
+    -1 * (var(--mds-layout-section-to-section) - var(--mds-layout-surface-to-surface))
+  );
+  margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
+  width: calc(100% + 2 * var(--mds-layout-screen-margin-phone));
+}
+
+/* القرار 75(د): عند طي التقويم إلى أسبوع يلتصق رأس اليوم تحت صف الأسبوع —
+   الشريط المطوي يعلق تحت شريط السياق (ارتفاعه الصيغة نفسها التي يرسم بها
+   الشريط حدّه الأدنى)، والرأس يعلق تحت الشريط بمقاسه المقيس حياً
+   (--sim-orders-strip-h من ResizeObserver على جذر الشبكة — نمط
+   --sim-tabbar-h). أرضية canvas تحجب الصفوف المارة تحتهما، وطبقة
+   layer.sticky تحت layer.bars. */
+.sim-screen__body[data-month-collapsed='true'] .sim-month-strip {
+  position: sticky;
+  top: calc(var(--mds-size-touch-min) + env(safe-area-inset-top));
+  z-index: var(--mds-layer-sticky);
+  background-color: var(--mds-color-canvas);
+}
+
+.sim-screen__body[data-month-collapsed='true'] .sim-ord-day-head {
+  position: sticky;
+  top: calc(
+    var(--mds-size-touch-min) + env(safe-area-inset-top) + var(--sim-orders-strip-h, 0px)
+  );
+  z-index: var(--mds-layer-sticky);
+  background-color: var(--mds-color-canvas);
+}
+
+.sim-ord-day {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-section-title-to-surface);
+}
+
+/* ── S2: صف الأفعال (P6.1) وسطر «اليوم» (L6) ──────────────────────── */
+
+/* P6.1: زرّا Button على الأرضية مباشرة — الأول (الفعل) في البداية،
+   والثاني (وجهة) في نهاية الصف بفجوة بينهما (الفراغ يقول إنهما نوعان).
+   يلتف عند خط 200% (الأول في السطر الأول والثاني تحته في البداية —
+   بلا قص ولا تمرير أفقي)، وبين الزرين touch-gap-min على الأقل. */
+.sim-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mds-layout-touch-gap-min);
+}
+
+.sim-actions-row__end {
+  margin-inline-start: auto;
+}
+
+/* L6: نقطة «الآن» في بداية سطر «اليوم» — dot-signal بالتراكوتا داخل
+   خانة أيقونة الصف (ت4: صف أيقونة — ارتفاعه row-plain). */
+.sim-today-dot {
+  display: inline-block;
+  width: var(--mds-size-dot-signal);
+  height: var(--mds-size-dot-signal);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-brand-signal);
+}
+
+/* ══ المجموعة 3 (MAIN-SCREENS-1.1 §5): محتوى لوحة الحساب ════════════════
+   القِشرة (SidePanel) من المكتبة: الحشوات والمناطق الآمنة والتمرير
+   الواحد والستار والطبقات. وهنا جسم المحتوى: الرأس والأقسام بفواصل
+   layout.section-to-section (5.5)، وشارة الكاميرا (5.4 بند 2)، وسطر
+   الإصدار (5.5د). */
+
+.sim-account-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-section-to-section);
+}
+
+/* 5.4 الرأس: صف أول (العلامة 64 ثم زر الإغلاق)، ثم الاسم فالواجهة
+   فالدور بفواصل layout.row-line-gap. */
+.sim-account-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-row-line-gap);
+}
+
+.sim-account-head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+}
+
+/* العلامة كلها زر (5.4: «العلامة كلها زر») — بلا خلفية ولا حد. */
+.sim-account-mark {
+  position: relative;
+  display: inline-flex;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* شارة الكاميرا (5.4 بند 2): دائرة size.entity-badge بخلفية surface
+   وحد شعرة surface-edge، في الزاوية السفلى عند النهاية، متداخلة
+   بsize.entity-badge-overlap. */
+.sim-account-camera {
+  position: absolute;
+  bottom: calc(-1 * var(--mds-size-entity-badge-overlap));
+  inset-inline-end: calc(-1 * var(--mds-size-entity-badge-overlap));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--mds-size-entity-badge);
+  block-size: var(--mds-size-entity-badge);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  color: var(--mds-color-text-primary);
+}
+
+.sim-account-name {
+  margin: 0;
+}
+
+.sim-account-line {
+  color: var(--mds-color-text-primary);
+}
+
+.sim-account-role,
+.sim-account-notif {
+  color: var(--mds-color-text-secondary);
+}
+
+/* 5.5د: ثم space-16 ثم سطر الإصدار. */
+.sim-account-version {
+  margin: var(--mds-space-16) 0 0;
+  color: var(--mds-color-text-tertiary);
+}
+
+/* 5.5أ: «قدّم كسائق» بلون الحبر (brand-text) — صف الواجهة الجديدة. */
+.sim-account-driver-apply .mds-object-row-label {
+  color: var(--mds-color-brand-text);
+}
+
+/* ── المجموعة 4 (التوصيل 3.3 — O-01/O-09) ───────────────────────────── */
+
+/* ل1 (خطة 1.1 O-01): كتلة أدوات واحدة — المبدّل والرقائق بفجوة أدوات
+   (8) لا فاصل الأقسام (32)، فلا يبدوان قسمين منفصلين. */
+/* صف خلايا الفلاتر (الملحق ب 1أ/P8 البند 1): يلتصق تحت الشريط عند
+   التمرير كما كان صف الرقائق (layer.sticky على أرضية الصفحة)، والخلايا
+   بلا تمرير أفقي (الفحص 44) على أرضية الصفحة كالأصل. */
+.sim-delivery-cells {
+  position: sticky;
+  top: 0;
+  z-index: var(--mds-layer-sticky, 3);
+  background: var(--mds-color-canvas);
+}
+
+/* سطر النتيجة (الملحق ب): العدد ثم «امسح الكل» (فلترين فأكثر) ثم رقاقة
+   التشغيل والإطفاء في نهايته — منطقة حية مهذّبة (1ج). */
+.sim-result-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mds-space-8);
+  min-width: 0;
+}
+
+.sim-result-line__count {
+  margin: 0;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+/* رقاقة «المفضلون» تبديلاً (التشغيل والإطفاء ليس خلية — الملحق ب):
+   شكل رقاقة الفلر بمساحة لمس touch-min، والمشغّلة بلون المرساة
+   كالمحدد من الرقائق (aria-pressed). */
+.sim-fav-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mds-layout-chip-gap);
+  box-sizing: border-box;
+  min-height: var(--mds-size-touch-min);
+  padding-block: calc((var(--mds-size-touch-min) - var(--mds-size-chip)) / 2);
+  padding-inline: 14px;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--mds-color-surface);
+  box-shadow: inset 0 0 0 var(--mds-border-hairline) var(--mds-color-surface-edge);
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  color: var(--mds-color-text-primary);
+}
+
+.sim-fav-toggle--on {
+  color: var(--mds-color-on-anchor);
+  background-color: var(--mds-color-brand-anchor);
+  box-shadow: none;
+}
+
+/* الشبكة: عمودان على الهاتف (2.1.1) وواحد بخط 200%.
+   الحد الأدنى للعمود من الرموز (--mds-size-tile-min-width = 158):
+   عند 360 بهامش شاشة 16×2 يبقى 328 للمحتوى، وعمودا 158 مع فجوة
+   12 (--mds-layout-tile-gap) يساويان 328 بالضبط فيدخل العمود الثاني —
+   10rem (160) القديمة كانت تتجاوز بـ 4px فيسقط العمود دومًا.
+   الرمز بالبكسل فلا يسقط بسماكة الخط، لذلك قاعدة 200% صريحة
+   على نمط .sim-tiles نفسه أعلاه (المكتبة تقرر سلوكها الحقيقي). */
+.sim-delivery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--mds-size-tile-min-width), 1fr));
+  gap: var(--mds-layout-tile-gap);
+}
+
+[data-sim-font="200"] .sim-delivery-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* ── عيب جولة التصليح 3: شريط التقويم بعرض الشاشة كاملة ────────────────
+   MAIN-SCREENS §4.2: «لا يدخل داخل هامش الشاشة، لأن 7 خلايا داخل 328
+   تنزل تحت 48». كان الشريط ابن جسم الشاشة المبطّن (16×2) فصارت الخلية
+   328÷7 ≈ 47 تحت 48 (لمس) — هامش سالب بهامش الشاشة نفسه يخرجه إلى عرض
+   الجهاز فتصبح الخلية 360÷7 ≈ 51 فوق 48. */
+/* عيب ج3 (المالك 19/12): توسعة المضيف إلى عرض الجهاز (قاعدة
+   sim-view-host أعلاه) جعلت هامش الشريط السالب انزياحًا — الأصل
+   الآن بعرض الجهاز فيمَلؤه الشريط بلا أي هامش: الفراغان صفر. */
+.sim-month-strip {
+  max-width: none;
+}
+
+/* سطر النتيجة (البند 5) — caption بلون ثانوي. */
+/* بطاقة «هل تعمل سائقاً؟» آخر القائمة (البند 7). */
+.sim-delivery-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-12);
+  /* لا هامش خاص — فجوة الجسم (32) تكفي، والهامش السابق كان يضاعفها (64، ف-م4). */
+}
+
+.sim-delivery-cta p {
+  margin: 0;
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+}
+
+/* حالات الفراغ (O-01/O-09): الجملة ثم الأزرار. */
+.sim-delivery-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--mds-space-12);
+  margin-block-start: var(--mds-space-16);
+}
+
+.sim-delivery-empty p {
+  margin: 0;
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-delivery-empty__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-space-8);
+}
+
+.sim-delivery-empty__line {
+  margin: 0;
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  color: var(--mds-color-text-secondary);
+}
+
+/* صف التقييم في «بانتظار قرارك» (O-09): الجملة والنجوم زر واحد يفتح
+   ورقة O-12 — النجوم القابلة للضغط استعمال جديد لعرض RatingStars. */
+.sim-rate-row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--mds-type-body-strong-font);
+  font-size: var(--mds-type-body-strong-size);
+  line-height: var(--mds-type-body-strong-line);
+  font-weight: var(--mds-type-body-strong-weight);
+  color: var(--mds-color-text-primary);
+  cursor: pointer;
+}
+
+/* ── المجموعة 4: أقسام النموذج (O-05 داخل ورقة form) وأوراق القرارات ── */
+
+/* القسم: عنوان label-strong ثم الحقول مباشرة على خلفية الورقة (1.7 ت7)،
+   وبين الأقسام group-to-group. */
+.sim-form-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  margin-block-start: var(--mds-layout-group-to-group);
+}
+
+.sim-form-section__title {
+  margin: 0;
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  color: var(--mds-color-text-primary);
+}
+
+.sim-form-section__caption {
+  margin: 0;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-form-section__error {
+  margin: 0;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-status-problem-fg);
+}
+
+.sim-form-section__pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--mds-space-8);
+}
+
+/* صف أزرار ورقة القرار: الأساسي بعرض كامل ثم الرجوع نصيًا تحته. */
+.sim-sheet__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  margin-block-start: var(--mds-space-16);
+}
+
+/* ── ملف السائق (O-04) ──────────────────────────────────────────────── */
+
+/* الصورة: 1:1 بعرض المحتوى وأقصاه size.profile-photo-max (2.1.6).
+   DELIVERY-PHOTOS-R4: الصندوق نفسه (لا الـimg) يحمل النسبة والاستدارة
+   فتبقى المساحة محجوزة قبل وصول الصورة وبعدها وعند فشلها، والحرف
+   البديل داخل الصندوق عند الغياب/الفشل كما في مكوّني المكتبة. */
+.sim-driverfile-photo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: var(--mds-size-profile-photo-max);
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background-color: var(--mds-color-entity-bg);
+  border-radius: var(--mds-radius-lg);
+  margin-block-start: var(--mds-space-8);
+}
+
+.sim-driverfile-photo__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* بداية صف السائق بلا صورة (DELIVERY-PHOTOS-R4): أيقونة الشخص على عرض
+   العلامة 44 — فتحة icon في ObjectRow تمتد بمحتواها (البند 21) فتبقى
+   نصوص الصفوف على خط واحد (الفحص 37) وبلا علامة حرفية (القرار 33). */
+.sim-driver-lead-icon {
+  width: var(--mds-size-entity-44);
+  height: var(--mds-size-entity-44);
+}
+
+/* الحرف البديل داخل صورة الملف: 40 = type.entity-initial.size-by-mark.photo
+   (2.1.6) — نفس عائلة خط الحرف ووزنه في EntityMark. */
+.sim-driverfile-photo__initial {
+  font-family: var(--mds-type-entity-initial-font);
+  font-size: var(--mds-type-entity-initial-size-by-mark-photo);
+  font-weight: var(--mds-type-entity-initial-weight);
+  color: var(--mds-color-entity-fg);
+}
+
+.sim-driverfile-name {
+  margin: var(--mds-space-8) 0 0;
+  font-family: var(--mds-type-title-section-font);
+  font-size: var(--mds-type-title-section-size);
+  line-height: var(--mds-type-title-section-line);
+  font-weight: var(--mds-type-title-section-weight);
+  color: var(--mds-color-text-primary);
+}
+
+.sim-driverfile-number {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-driverfile-meta {
+  margin: var(--mds-space-4) 0 0;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+/* كتلة السمعة (2.2.9): نجمة ورقم كبير ثم العدد ثم ثلاثة مقاييس صغيرة. */
+.sim-driverfile-reputation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-4);
+  margin-block-start: var(--mds-space-12);
+}
+
+.sim-driverfile-rating {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  margin: 0;
+  color: var(--mds-color-text-primary);
+}
+
+.sim-driverfile-ratingvalue {
+  font-family: var(--mds-type-number-lg-font);
+  font-size: var(--mds-type-number-lg-size);
+  line-height: var(--mds-type-number-lg-line);
+}
+
+.sim-driverfile-ratingcount {
+  margin: 0;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-driverfile-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: var(--mds-space-8);
+}
+
+.sim-driverfile-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-space-8);
+}
+
+/* عنوان كيان مستقل في المتن (لا رأس كيان له): رقم الحجز أو «إيقاف فلان» —
+   رتبته أدنى من h1 (h1 الوحيد في مربع الشريط — القرار 39/L7)، وطباعته
+   title-screen كما كانت عنوان h1 قبل التنزيل. */
+.sim-entity-title {
+  margin: 0;
+  font-family: var(--mds-type-title-screen-font);
+  font-size: var(--mds-type-title-screen-size);
+  line-height: var(--mds-type-title-screen-line);
+  font-weight: var(--mds-type-title-screen-weight);
+  color: var(--mds-color-text-primary);
+}
+
+.sim-bookingdetail-note {
+  margin: 0;
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+}
+
+/* ── المجموعة 4: واجهة السائق (9.0) ─────────────────────────────────── */
+
+/* شارة تبويب السائق: صفيحة sim-tabbadge حُذفت — الشارة (عدد/نقطة) أصبحت
+   أصلية في TabBarTab نفسه (K7، القرار 49) بوسيطي badge وbadgeLabel. */
+
+/* الشريط المثبت أول محتوى السائق (9.0 البند الأخير). */
+.sim-driver-pinned {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-12);
+  margin-block-start: var(--mds-space-8);
+}
+
+.sim-driver-pinned p {
+  margin: 0;
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  color: var(--mds-color-text-secondary);
+}
+
+/* بطاقة الأجور في سجلّي — زر تبديل الفترة كامل السطح. */
+.sim-driver-fees {
+  all: unset;
+  display: block;
+  cursor: pointer;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* رأس ملف السائق (D-13 البند 3). */
+.sim-driverfile-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--mds-space-8);
+  margin-block-start: var(--mds-space-16);
+}
+
+.sim-driverfile-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-space-8);
+}
+
+/* رابط داخل البطل (أوقف/استأنف الاستقبال). R4-19: هدف اللمس يوسَّع إلى
+   size.touch-min (48) بصندوق ::before خارج التدفق — نفس هندسة رابط
+   المصدر في البطل (mds-hero-source::before): الخط المرسوم يبقى بحجمه،
+   ومنطقة اللمس 48 متناظرة حوله. */
+.sim-hero-link {
+  all: unset;
+  cursor: pointer;
+  color: inherit;
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  text-decoration: underline;
+  position: relative;
+}
+
+.sim-hero-link::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block: calc((var(--mds-type-label-strong-line) - var(--mds-size-touch-min)) / 2);
+}
+
+/* صفوف وافق على الكل. */
+.sim-driver-acceptall {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  padding-block: var(--mds-space-8);
+}
+
+/* ── المجموعة 4: مبدّل الزائر (V-01 داخل GuestShell) ────────────────── */
+
+/* عنوان شاشة الزائر (L7/Y3 — الفحص 2): هيكل الزائر بلا مربع شريط، فالاسم
+   يتصدر المحتوى بطباعة title-screen، والفجوة تحته بمقدار عنوان القسم
+   قبل مبدّل الجزء. */
+.sim-guest-h1 {
+  margin-block: 0 var(--mds-space-8);
+}
+
+.sim-guest-seg {
+  margin-block: var(--mds-space-8) 0;
+}
+
+/* صف قرار «بانتظار قرارك» (O-09): الصف وزره جنبًا إلى جنب — زر داخل زر
+   ممنوع في HTML فالزر خارج الصف القابل للضغط. */
+.sim-needs-row {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+}
+
+.sim-needs-row > .mds-object-row {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── المجموعة 4: مبالغ السائقين (O-15) والإدارة (A-01) ─────────────── */
+
+.sim-admin-links {
+  margin-block-start: var(--mds-space-8);
+}
+
+/* ── ملاحظة المالك 0.17.5: سطر ملخص التوصيل (L6) وإيقاع حجوزاتي ──
+   سطر واحد بدرجة الملخص المعتمدة type.label (14/20) — لا درجة بطل
+   ولا body 16 الذي لفّه سطرين: النقطة (نمط «طلبات اليوم» نفسه) ثم
+   العدد ثم الكلمة ثم «·» ثم القادمة، على الأرضية مباشرة بلا Surface.
+   الكثافة تتبع «الطلبات» (75د و77): الجمع بين الأبناء المباشرين
+   الملتصقين منطقيًا (السطر←الأفعال←القسم الأول) 12 (surface-to-
+   surface) بهامش سالب محسوب من الرمزين لا رقم خام، وبين الأقسام
+   البعيدة تبقى 32 (section-to-section). */
+.sim-delivery-summary {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  margin: 0;
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: var(--mds-type-label-weight);
+  color: var(--mds-color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.sim-delivery-summary__next {
+  color: var(--mds-color-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 75د نمط «الطلبات»: القريب من محتواه 12 لا 32 — الأفعال تلتصق بسطر
+   الملخص (المستخدم يقرأ العدد ثم يضغط)، والقسم الأول (بانتظار قرارك)
+   يلتصق بالأفعال. هوامش سالبة من الرمزين لا قيم خام. */
+/* السطر يبقى على إيقاع الجسم (32 من gap بعد padding 8) — لا هامش
+   سالب عليه: أوله محتوى الشاشة ولا شيء فوقه يلتصق به، وفجوته
+   الطبيعية مع زوال 75px من ارتفاعه صارت معقولة. الأفعال هي التي
+   تلتصق به (العدد يُقرأ ثم يُضغط)، والقسم الأول يلتصق بالأفعال. */
+
+.sim-screen[data-sim-screen-body='delivery'] > .sim-screen__body > .mds-quick-actions-grid {
+  margin-block-start: calc(
+    -1 * (var(--mds-layout-section-to-section) - var(--mds-layout-surface-to-surface))
+  );
+}
+
+.sim-screen[data-sim-screen-body='delivery'] > .sim-screen__body > .mds-section:first-of-type {
+  margin-block-start: calc(
+    -1 * (var(--mds-layout-section-to-section) - var(--mds-layout-surface-to-surface))
+  );
+}
+
+/* ── S-توصيل: رأس الكيان في O-04 (C5، وخطة 1.2) ─────────────────────── */
+
+/* رأس الكيان: العلامة 64 بصورته، وبجانبها الاسم والرقم والتقييم
+   والميتا — لا صورة كاملة العرض ولا PageHeader يكرر الاسم (ل7). */
+.sim-entity-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--mds-space-16);
+  margin-block-start: var(--mds-space-8);
+}
+
+.sim-entity-header__col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-4);
+  min-width: 0;
+}
+
+.sim-entity-header__name {
+  margin: 0;
+  font-family: var(--mds-type-title-section-font);
+  font-size: var(--mds-type-title-section-size);
+  line-height: var(--mds-type-title-section-line);
+  font-weight: var(--mds-type-title-section-weight);
+  color: var(--mds-color-text-primary);
+}
+
+/* التقييم بجانب الاسم (P12: النجوم لا تُقرأ وحدها — رقمها معها). */
+.sim-entity-header__rating {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  margin: 0;
+  flex-wrap: wrap;
+}
+
+.sim-entity-header__ratingnum {
+  font-family: var(--mds-type-body-strong-font);
+  font-size: var(--mds-type-body-strong-size);
+  line-height: var(--mds-type-body-strong-line);
+  color: var(--mds-color-text-primary);
+}
+
+.sim-entity-header__ratingcount {
+  margin: 0;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+/* ── S-توصيل: وضع الاختيار في الدليل (O-01) وورقة O-14 ─────────────── */
+
+/* لافتة سياق وضع الاختيار فوق فلاتر الدليل: اللافتة وزر إلغائها صف
+   واحد يلتف عند خط 200% — فجوة الجسم لا أكثر. */
+.sim-delivery-selection {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  flex-wrap: wrap;
+}
+
+.sim-delivery-selection .mds-inline-banner {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* عنوان O-14: «إلى {العميل}، {المنطقة}» — caption ثانوي فوق القسمين. */
+.sim-driverpick-caption {
+  margin: 0;
+  color: var(--mds-color-text-secondary);
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+}
+
+/* «لهذا الطريق» تحت سعر الطريق في صف O-14 — السطر الثاني لعمود النهاية. */
+.sim-driverpick-route {
+  color: var(--mds-color-text-secondary);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+}
+
+/* ── S-توصيل: رأس الخطوة في O-05 (P9.1 — خطة 1.2) ──────────────────── */
+
+/* «الخطوة {N} من 3» وشريط تقدم رفيع تحته (size.progress) — فوق PageHeader
+   اسم الخطوة. العنوان في الشريط يحتاج K1.2 (ds-v0.8.0) فيقيم هنا حتى
+   ذلك الدمج. */
+.sim-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+}
+
+.sim-steps__count {
+  margin: 0;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-steps__track {
+  height: var(--mds-size-progress, 4px);
+  border-radius: var(--mds-radius-full);
+  background: var(--mds-color-surface-well);
+  overflow: hidden;
+}
+
+.sim-steps__fill {
+  height: 100%;
+  border-radius: var(--mds-radius-full);
+  background: var(--mds-color-brand-anchor);
+}
+
+/* ── S-سائق (خطة 1.3): شاشات التقديم D-01..D-04 ────────────────────── */
+
+.sim-apply-line {
+  margin: 0 0 var(--mds-space-8);
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  color: var(--mds-color-text-primary);
+}
+
+.sim-apply-status {
+  margin: var(--mds-space-8) 0;
+}
+
+.sim-apply-doc {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-12);
+  justify-content: space-between;
+  padding: var(--mds-space-8) 0;
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  color: var(--mds-color-text-primary);
+}
+
+.sim-apply-price {
+  width: 96px;
+  padding: var(--mds-space-4) var(--mds-space-8);
+  border: 1px solid var(--mds-color-border-strong);
+  border-radius: var(--mds-radius-control, 10px);
+  font-family: var(--mds-type-body-strong-font);
+  font-variant-numeric: tabular-nums;
+  text-align: start;
+  background: var(--mds-color-surface-canvas);
+  color: var(--mds-color-text-primary);
+}
+
+.sim-apply-link {
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  color: var(--mds-color-brand-text);
+  text-decoration: none;
+}
+
+.sim-form-errors {
+  margin: 0 0 var(--mds-space-8);
+  padding: 0;
+  list-style: none;
+}
+
+.sim-form-errors li {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-status-problem-fg);
+  margin-bottom: var(--mds-space-4);
+}
+
+/* ── S-مراجع (خطة 1.4): لافتتا الحالة أعلى الشاشة (G-07 الانقطاع وG-05
+   إشعارات السائق) — سطر واحد أول المحتوى، بلا تكرار (U4). ── */
+.sim-status-banner {
+  padding-inline: var(--mds-layout-screen-margin-phone);
+  padding-block-start: var(--mds-space-8);
+}
+
+.sim-usage-symbol {
+  margin: 0;
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* ── S3 (K1.3): نتائج البحث في لوحة الشريط ──────────────────────────────
+   الجزء المطابق بوزن 600 (المكوّن لا يعرف البحث — المضيف يركّب نتائجه
+   من P1)، وصفوف النتائج داخل اللوحة بلا علامة كيان (C5/القرار 33). */
+/* 79ج (§7 + القسم 3 «رابط اختصار»): شريط «الأقسام» في بحث السوق —
+   سطر واحد يتحرك أفقياً بلا شريط تمرير (ف1: scrollbar-width none)،
+   وقطعة من آخر رقاقة ≥ layout.scroll-peek-min (24). الرقاقة:
+   surface بحد surface-edge بلا سهم (ف12: السهم للقوائم فقط)،
+   type.label، لمس 48، radius.full. */
+.sim-barsearch-cats {
+  display: flex;
+  gap: var(--mds-layout-chip-gap);
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-block: var(--mds-space-8);
+  padding-inline: var(--mds-layout-screen-margin-phone);
+  scroll-padding-inline-end: var(--mds-layout-scroll-peek-min);
+}
+
+.sim-barsearch-cats::-webkit-scrollbar {
+  display: none;
+}
+
+.sim-barsearch-cat {
+  flex: none;
+  min-height: var(--mds-size-touch-min);
+  padding-inline: var(--mds-space-12);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-surface);
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: var(--mds-type-label-weight);
+  color: var(--mds-color-text-primary);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sim-barsearch-cat:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* ── 79و/§4: صفحة السائق O-04 ─────────────────────────────── */
+
+/* ف16: نجمة واحدة في رأس الكيان — RatingIcon Fill 16 بلون
+   text-primary، بلا خمس نجوم مرسومة. */
+.sim-driverfile-star {
+  display: inline-flex;
+  color: var(--mds-color-text-primary);
+}
+
+/* §4 «الحقائق»: ثلاث خلايا متساوية بلا فواصل عمودية — الاسم
+   caption فوق القيمة body-strong (لا number-lg: حقائق لا أرصدة).
+   خط 200%: الخلايا تصير ثلاثة صفوف P5 (flex-wrap). */
+.sim-driverfile-facts {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.sim-driverfile-fact {
+  flex: 1 1 0;
+  min-width: 40%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-4);
+  padding: var(--mds-space-12);
+  text-align: center;
+}
+
+.sim-driverfile-fact-label {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-driverfile-fact-value {
+  font-family: var(--mds-type-body-strong-font);
+  font-size: var(--mds-type-body-strong-size);
+  line-height: var(--mds-type-body-strong-line);
+  font-weight: var(--mds-type-body-strong-weight);
+  color: var(--mds-color-text-primary);
+}
+
+/* §4: السطر الشارح تحت صندوق الأسعار — caption ثانوي. */
+.sim-driverfile-prices-note {
+  margin: 0;
+  margin-block-start: var(--mds-space-8);
+  padding-inline: var(--mds-layout-screen-margin-phone);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+/* §4 «الوثائق»: علامة الموافقة EntityApproved 20 بلون brand-text
+   حين تُوثّق، وساعة حين تنتظر. */
+.sim-driverfile-doc {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  color: var(--mds-color-brand-text);
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+}
+
+/* ── 79 (MICRO-POLISH-R2 §6): جدول «اسأل» ومسودته ───────────── */
+
+/* ف8: الجدول بلا صندوق — الرأس caption ثانوي، والصفوف بحشوة space.8
+   عمودياً (نحو 40 لا 56/72)، وفاصل line-table بينها، والقيمة
+   amount-row في النهاية. */
+.sim-ask-table {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+}
+
+.sim-ask-table-head {
+  margin: 0;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-ask-table-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.sim-ask-table-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+  padding-block: var(--mds-space-8);
+  border-block-end: var(--mds-border-hairline) solid var(--mds-color-line-table);
+}
+
+.sim-ask-table-row:last-child {
+  border-block-end: none;
+}
+
+.sim-ask-table-label {
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  color: var(--mds-color-text-primary);
+  min-width: 0;
+}
+
+.sim-ask-table-value {
+  font-family: var(--mds-type-amount-row-font);
+  font-size: var(--mds-type-amount-row-size);
+  line-height: var(--mds-type-amount-row-line);
+  font-weight: var(--mds-type-amount-row-weight);
+  font-variant-numeric: var(--mds-font-numeric);
+  color: var(--mds-color-text-primary);
+  white-space: nowrap;
+}
+
+/* ف4/ف15: المسودة — الصندوق الوحيد في المحادثة: surface-well بلا
+   إطار وradius.lg وحشوة space.16، صفوف مفتاح/قيمة (caption وbody)،
+   «—» بجانب اسمها، وأزرار sm (لا زر بعرض الشاشة). */
+.sim-ask-draft {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  padding: var(--mds-space-16);
+  border-radius: var(--mds-radius-lg);
+  background-color: var(--mds-color-surface-well);
+}
+
+.sim-ask-draft-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+  min-width: 0;
+}
+
+.sim-ask-draft-key {
+  flex: none;
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-ask-draft-val {
+  min-width: 0;
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  color: var(--mds-color-text-primary);
+}
+
+.sim-ask-draft-actions {
+  display: flex;
+  gap: var(--mds-space-8);
+}
+
+.sim-barsearch-hit {
+  font-weight: 600;
+}
+
+.sim-barsearch-results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+}
+
+/* ══ و (القرار 75): «ملفي» — رأس الهوية داخل سطح واحد ════════════════
+   الصورة 64 والاسم وسطر «السائق 1042 · ★ 4.8 (23)» والشارة في سطح
+   واحد؛ اتجاه الصف على المحورين (flex-wrap لخط 200%). */
+.sim-driverfile-hero {
+  margin-block-start: var(--mds-space-12);
+}
+
+.sim-driverfile-hero .sim-driverfile-head {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--mds-space-12);
+  margin-block-start: 0;
+}
+
+.sim-driverfile-hero .sim-driverfile-id {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--mds-space-4);
+  min-width: 0;
+}
+
+/* سطر «السائق 1042 · ★ 4.8 (23)» — caption ثانوي؛ النجوم RatingDisplay
+   بحجمها الطبيعي inline مع الأرقام. */
+.sim-driverfile-hero .sim-driverfile-rating {
+  gap: var(--mds-space-4);
+  color: var(--mds-color-text-secondary);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+}
+
+/* نص تاريخ انتهاء الوثيقة البعيدة — caption ثانوي داخل نهاية الصف. */
+.sim-object-row-caption-inline {
+  color: var(--mds-color-text-secondary);
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+}
+
+/* C2.4 (الختام-75): مقطع «تسمية ·» غير قابل للانقسام — الفاصل لا يبدأ
+   سطرًا مرسومًا عند الخط الكبير. قيم الرموز وحدها بلا hex/px خام. */
+.sim-nowrap-seg {
+  white-space: nowrap;
+}
+
+/* ── المطابقة (P-50–P-53، 0.18.0 — §4.9 من مواصفة التراكيب) ────────── */
+
+/* رأس الفرق اللاصق (§4.9-2): سطح لاصق تحت رأس الورقة في layer.sticky —
+   يتبدل مبلغه بعد كل سؤال (ح17) فبقاؤه أمام العين شرط الأسئلة. */
+.sim-recon-diff-head {
+  position: sticky;
+  top: 0;
+  z-index: var(--mds-layer-sticky);
+}
+
+/* اسم الصندوق في الرأس اللاصق: label بلون text-secondary (§4.9-2). */
+.sim-recon-diff-fund {
+  color: var(--mds-color-text-secondary);
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+}
+
+/* جملة الفرق: title-card (§4.9-2) — «يوجد نقص/توجد زيادة {amount}». */
+.sim-recon-diff-line {
+  font-family: var(--mds-type-title-card-font);
+  font-size: var(--mds-type-title-card-size);
+  line-height: var(--mds-type-title-card-line);
+}
+
+/* إيقاع أسئلة المطابقة: السطحان (الرأس والقائمة) بمسافة المجموعات. */
+.sim-recon-questions > .mds-surface + .mds-surface {
+  margin-top: var(--mds-space-4);
+}
+
+
+/* ── لوحة المؤشرات (MICRO-DASHBOARD-1.0 §3/§4 — الوكيل الأول) ── */
+
+/* §4.3: سطر «حتى اليوم.» — caption بلون ثانوي، لا سطح له. */
+.sim-position-caption {
+  margin: 0;
+  color: var(--mds-color-text-secondary);
+}
+
+/* §3.4: الأسطر الشرطية في سطح واحد — caption ثانوي وبينها 4. */
+.sim-indicator-lines {
+  display: grid;
+  gap: var(--mds-space-4);
+}
+
+.sim-indicator-line {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  margin: 0;
+  color: var(--mds-color-text-secondary);
+}
+
+/* «بيانات غير مكتملة» أولاً — لون الانتظار وساعته 14 (§3.4). */
+.sim-indicator-line--incomplete {
+  color: var(--mds-color-status-waiting-fg);
+}
+
+/* §3.3-6: سطر «من أصل … د مصاريف» فوق الشريط المقسوم بـ12. */
+.sim-expenses-total {
+  margin: 0 0 var(--mds-space-12);
+  color: var(--mds-color-text-secondary);
+}
+
+/* §3.7: فترة فارغة — Surface بجملة body ثانوية. */
+.sim-indicators-empty-period p {
+  margin: 0;
+  color: var(--mds-color-text-secondary);
+}
+
+/* §3.6: الفترة داخل الورقة تحت العنوان، والجملة تحتها مرة واحدة. */
+.sim-sheet-period {
+  margin: 0 0 var(--mds-space-8);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-sheet-note {
+  margin: 0 0 var(--mds-space-8);
+  color: var(--mds-color-text-secondary);
+}
+
+/* §3.4: المبلغ والفاصلة بعده وحدة لا تنكسر — فلا يبدأ سطر بـ«،» (C4). */
+.sim-amount-comma {
+  white-space: nowrap;
+  display: inline;
+}
+
+/* §4.5: أيقونة صف «لوحة المؤشرات» في «المالية» بلون ثانوي. */
+.sim-finance-indicators-icon {
+  color: var(--mds-color-text-secondary);
+}

@@ -1,0 +1,13 @@
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 24 passed (27)
+   Start at  17:54:16
+   Duration  1.03s (environment 45%, tests 25%, transform 12%, import 10%, setup 7%)
+
+     × the bare logo rides a real 48 touch zone — the mark fills the bell tile’s own 40 box (78أ) 45ms
+     × القرار 78أ — the logo is ALONE: no border, no background, no radius on the face (computed-style contract) 8ms
+     × ds-states (the repair round): the pressed ROOT itself answers — the 48 zone flashes surface-pressed like IconButton's zone, and 78أ keeps the face a silent scaler 1ms
++  * name) riding INSIDE the real 48 touch zone (space-4 × 2 padding, the
++    tile stays exactly 40×40 unlabeled (ق1 §2). */

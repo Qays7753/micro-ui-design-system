@@ -1,5 +1,8 @@
 {
   "compose": 1,
   "bad-chart-exempt": 1,
-  "bad-mark-drawing": 1
+  "bad-mark-drawing": 1,
+  "bad-micro-logo-drawing": 1,
+  "micro-logo-clean": 0,
+  "start-art-outside": 1
 }

@@ -56,9 +56,11 @@
   color: var(--mds-color-text-primary);
 }
 
-/* The ONE prominent value (§5.1): the amount through Money (size lg),
-   or the text in title-section up to two lines. §5.7: a value changed
-   after an edit flashes (motion.value.flash) on the value ALONE. */
+/* The ONE prominent value (§5.1): the amount through Money (size lg —
+   the hero 40 of §5.1 awaits Money's own cascade fix, DIAGNOSIS item
+   193; the switch is one line in the tsx), or the text in
+   title-section up to two lines. §5.7: a value changed after an edit
+   flashes (motion.value.flash) on the value ALONE. */
 .mds-ask-draft-value--text {
   max-inline-size: 100%;
   display: -webkit-box;
@@ -400,8 +402,25 @@ button.mds-ask-draft-row:disabled .mds-ask-draft-row-result {
   color: var(--mds-color-text-secondary);
 }
 
+/* DIAGNOSIS 209 (الوكيل الخامس): the body rides the standard presence
+   channel (data-ds-presence='entering'), and that channel under reduced
+   motion only SHORTENS the fade to xs — it never stops it, so the card
+   painted a 0.12s moving fade under «تقليل الحركة» (9 violations per
+   engine in ds-motion, the only gate exception being AskThinking alone).
+   The owner decision: both channels stop the body's motion entirely —
+   the card appears complete at once, as Sheet and Toast already do (the
+   First's own fix pattern). The card/root rules below were already
+   stopped; the body was the one riding the presence channel. */
+[data-ds-motion-reduced='true'] .mds-ask-draft-body {
+  animation: none;
+}
+
 /* BRIEF 23.14: reduced motion — everything fades or lands at once. */
 @media (prefers-reduced-motion: reduce) {
+  .mds-ask-draft-body {
+    animation: none;
+  }
+
   .mds-ask-draft-card {
     animation: none;
   }

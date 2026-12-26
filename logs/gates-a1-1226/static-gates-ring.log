@@ -1,0 +1,211 @@
+== ds-structure
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+PASS ds-structure/closed-list | 140 sanctioned components (batch-1 S0 + batch-2 tables in their REPORTs)
+PASS ds-structure/components | 131 component folders, all in the closed list with ('{name}.tsx', '{name}.css', 'index.ts') files
+total: 2 ok, 0 failed
+== ds-props
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+PASS ds-props/banned-aliases | no aliases among ['backgroundColor', 'color', 'height', 'kind', 'onClick', 'onLongTap', 'onTap', 'onTouchTap', 'padding', 'pressDelay', 'textColor', 'type', 'width']
+PASS ds-props/unified | 657 component files, every prop unified or passthrough
+total: 2 ok, 0 failed
+== ds-raw-values
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+FAIL ds-raw-values/no-raw-values | 700 files scanned, 3 raw values
+PASS ds-raw-values/allowlisted | ds/src/components/AskPanel/AskPanel.css:103 '0px' — 79د (R2 §6): كبسولة الكتابة تكبر مع الأسطر
+PASS ds-raw-values/allowlisted | ds/src/components/AskPanel/AskPanel.css:187 '0px' — 79د (R2 §6): كبسولة الكتابة تكبر مع الأسطر
+PASS ds-raw-values/allowlisted | ds/src/components/AskPanel/AskPanel.css:484 '0px' — 79د (R2 §6): كبسولة الكتابة تكبر مع الأسطر
+PASS ds-raw-values/allowlisted | ds/src/components/ChartBalance/ChartBalance.css:7 '1px' — micro-r5/1-components/README.md §5 (القرار 91، 25/12/2026): «حدود 1 و2» ليست رموزاً — حد الجدول يكفيه حرف hairline الافتراضي للمتصفح
+PASS ds-raw-values/allowlisted | ds/src/components/ChartBalance/ChartBalance.css:158 '1px' — micro-r5/1-components/README.md §5 (القرار 91، 25/12/2026): «حدود 1 و2» ليست رموزاً — حد الجدول يكفيه حرف hairline الافتراضي للمتصفح
+PASS ds-raw-values/allowlisted | ds/src/components/ChartBalance/ChartBalance.css:194 '285px' — micro-r5/1-components/README.md §5 نفسه: «أرقام شروط @media و@container (لا تقبل رمزاً)» — شرط عمود المليون على 320
+PASS ds-raw-values/allowlisted | ds/src/components/ChartBalance/ChartBalance.css:226 '1px' — micro-r5/1-components/README.md §5 (القرار 91، 25/12/2026): «حدود 1 و2» ليست رموزاً — حد الجدول يكفيه حرف hairline الافتراضي للمتصفح
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:115 '7.0px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:115 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:116 '6.9px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:116 '1.0px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:116 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:117 '6.5px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:117 '1.9px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:117 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:118 '5.8px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:118 '2.8px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:118 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:119 '4.9px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:119 '3.5px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:119 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:120 '3.9px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:120 '4.2px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:120 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:121 '2.7px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:121 '4.6px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:121 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:122 '1.4px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:122 '4.9px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:122 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:123 '5.0px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:123 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:124 '1.4px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:124 '4.9px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:124 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:125 '2.7px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:125 '4.6px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:125 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:126 '3.9px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:126 '4.2px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:126 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:127 '4.9px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:127 '3.5px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:127 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:128 '5.8px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:128 '2.8px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:128 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:129 '6.5px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:129 '1.9px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:129 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:130 '6.9px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:130 '1.0px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:130 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:131 '7.0px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:131 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:132 '6.9px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:132 '1.0px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:132 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:133 '6.5px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:133 '1.9px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:133 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:134 '5.8px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:134 '2.8px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:134 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:135 '4.9px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:135 '3.5px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:135 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:136 '3.9px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:136 '4.2px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:136 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:137 '2.7px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:137 '4.6px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:137 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:138 '1.4px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:138 '4.9px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:138 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:139 '5.0px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:139 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:140 '1.4px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:140 '4.9px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:140 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:141 '2.7px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:141 '4.6px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:141 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:142 '3.9px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:142 '4.2px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:142 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:143 '4.9px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:143 '3.5px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:143 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:144 '5.8px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:144 '2.8px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:144 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:145 '6.5px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:145 '1.9px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:145 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:146 '6.9px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:146 '1.0px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:146 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:147 '4.0px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:147 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:148 '3.2px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:148 '1.5px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:148 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:149 '1.2px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:149 '2.4px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:149 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:150 '1.2px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:150 '2.4px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:150 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:151 '3.2px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:151 '1.5px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:151 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:152 '4.0px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:152 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:153 '3.2px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:153 '1.5px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:153 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:154 '1.2px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:154 '2.4px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:154 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:155 '1.2px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:155 '2.4px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:155 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:156 '3.2px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:156 '1.5px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:156 '1px' — micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:207 '320px' — micro-r5/1-components/README.md §5 (القرار 91، 25/12/2026): أرقام شروط @container لا تقبل رمزاً — سابقة إعفاء 8px/350px في ListingCard وPhotoCrop نفسها
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:218 '285px' — micro-r5/1-components/README.md §5 (القرار 91، 25/12/2026): أرقام شروط @container لا تقبل رمزاً — سابقة إعفاء 8px/350px في ListingCard وPhotoCrop نفسها
+PASS ds-raw-values/allowlisted | ds/src/components/ChartQuad/ChartQuad.css:239 '285.1px' — micro-r5/1-components/README.md §5 (القرار 91، 25/12/2026): أرقام شروط @container لا تقبل رمزاً — سابقة إعفاء 8px/350px في ListingCard وPhotoCrop نفسها
+PASS ds-raw-values/allowlisted | ds/src/components/ChartRing/ChartRing.css:47 '#FFFFFF' — micro-r5/1-components/README.md §4 («الأبيض في قناع ChartRing ليس لوناً يظهر») — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ChartRing/ChartRing.css:103 '1px' — micro-r5/1-components/README.md §5 («حدود 1 و2 ليست رموزاً») — القرار 91، 25/12/2026
+PASS ds-raw-values/allowlisted | ds/src/components/ContextBar/ContextBar.css:462 '240px' — ContextBar loading (BRIEF 9.x skeleton); محكوم بmin(60%, …) لا قيمة تخطيط
+PASS ds-raw-values/allowlisted | ds/src/components/ListingCard/ListingCard.css:622 '4px' — السوق 2.1.1 ق5؛ size.listing-card-text-min؛ space-4
+PASS ds-raw-values/allowlisted | ds/src/components/Money/Money.css:255 '350px' — القرار 85 ف18 + §8-1 (MICRO-MONEY-3.0)؛ قياس المسبار tile-money-escapes (122px في منطقة قيمة 104px على عرض 320) في reports/money-longname-85؛ النمط: إعفاء ContextBar ‏240px بنفس السبب (شرط لا قيمة)
+PASS ds-raw-values/allowlisted | ds/src/components/PhotoCrop/PhotoCrop.css:38 '320px' — micro-r3-2 (القرار 89) §2؛ size.photo-crop-frame-short=48؛ سابقة إعفاء 350px و8px في ListingCard
+PASS ds-raw-values/allowlisted | ds/src/components/StartArt/StartArt.css:85 '699px' — micro-r3-2/7 (القرار 87)؛ size.start-short-viewport=700؛ سابقة إعفاء 350px
+PASS ds-raw-values/allowlisted | ds/src/components/StartCard/StartCard.css:182 '699px' — micro-r3-2/7 (القرار 87)؛ size.start-choice-short-h؛ سابقة إعفاء 350px
+PASS ds-raw-values/allowlisted | ds/src/components/Surface/Surface.css:97 '0px' — القرار 75أ؛ Surface density="list"
+PASS ds-raw-values/allowlisted | ds/src/components/Surface/Surface.css:100 '0px' — القرار 75أ؛ Surface density="list"
+PASS ds-raw-values/allowlisted | ds/src/components/Tile/Tile.css:496 '310px' — القرار 88 §1/§2 (MICRO-MONEY-TILES-1.0 — بطاقات المال، ضمن 0.20.0)؛ النمط: إعفاء Money ‏350px بنفس السبب (شرط لا قيمة)
+PASS ds-raw-values/allowlisted | ds/src/list-divider.css:39 '0px' — القرار 75أ و78ج؛ البند 158
+PASS ds-raw-values/allowlisted | ds/src/list-divider.css:42 '0px' — القرار 75أ و78ج؛ البند 158
+FAIL ds-raw-values/violation | ds/src/components/NotificationCenter/NotificationCenter.css:208 raw px value '0px' — …) {   --mds-row-divider-lead: 0px; }  .mds-notificati…
+FAIL ds-raw-values/violation | ds/src/components/NotificationsButton/NotificationsButton.css:116 raw px value '2px' — …op: calc(var(--mds-space-8) - 2px);   inset-inline-en…
+FAIL ds-raw-values/violation | ds/src/components/NotificationsButton/NotificationsButton.css:117 raw px value '2px' — …nd: calc(var(--mds-space-8) - 2px);   display: inline…
+total: 143 ok, 4 failed
+== ds-copy
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+PASS ds-copy/hardcoded-arabic | 849 files in components/lib/icons, zero hardcoded Arabic
+PASS ds-copy/bypasses-override | 539 component/lib files, zero direct `ar` imports — every text flows through the 3ج.1 mechanism
+FAIL ds-copy/dictionary | 1763 entries checked, 6 violations
+FAIL ds-copy/entry | ar.ts:122 'notifications.countBell': kind 'badge' allows 2 words, entry has 5: «جرس العدّ — الدائرة 18 والرنّة»
+FAIL ds-copy/entry | ar.ts:122 'notifications.countBell': manage-banned «العدّ» in «جرس العدّ — الدائرة 18 والرنّة» (§7)
+FAIL ds-copy/entry | ar.ts:124 'toast.topCard': kind 'badge' allows 2 words, entry has 5: «البطاقة النازلة من الأعلى (§6)»
+FAIL ds-copy/entry | ar.ts:126 'notify.pageDemo': kind 'badge' allows 2 words, entry has 5: «الصفحة — بلا ورقة (دفعة 0.21.0)»
+FAIL ds-copy/entry | ar.ts:130 'notify.approveAt': kind 'button' allows 3 words, entry has 4: «وافق بـ {price} د»
+FAIL ds-copy/entry | ar.ts:134 'notify.dueIn': kind 'badge' allows 2 words, entry has 4: «ينتهي بعد {minutes} دقيقة»
+total: 2 ok, 7 failed
+== ds-registry
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS ds-registry/catalog | catalog covers all 131 component folders (155 sections, exceptions documented in config)
+PASS ds-registry/page-roots/chromium | every mds-* class on the page is library-defined (2767 known classes)
+PASS ds-registry/page-roots/webkit | every mds-* class on the page is library-defined (2767 known classes)
+total: 3 ok, 0 failed
+== ds-banned
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+PASS ds-banned/deps | no banned packages in dependencies/devDependencies
+PASS ds-banned/imports | 1044 files scanned, no banned imports
+PASS ds-banned/tailwind-classes | 4140 default classes watched, none used
+PASS ds-banned/code-patterns | 1044 files scanned, 2 patterns watched, none used
+PASS ds-banned/machine-paths | 1842 files scanned, no machine-absolute paths
+total: 5 ok, 0 failed
+== ds-imports
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+PASS ds-imports/legacy | zero imports from components/ shared/ previews/
+PASS ds-imports/self-contained | every relative import stays inside ds/
+PASS ds-imports/react-dom | no react-dom in component files
+PASS ds-imports/deep | icons and fonts via their indexes, components via folder indexes
+total: 4 ok, 0 failed
+== ds-dup
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+PASS ds-dup/css | 131 component css files, no block >3 declarations shared between two components
+total: 1 ok, 0 failed
+== ds-browsers
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+PASS ds-browsers/browserslist | browserslist matches the plan floor: ['iOS >= 16.4', 'Chrome >= 116', 'ChromeAndroid >= 116', 'Samsung >= 23']
+PASS ds-browsers/vite-targets | esbuild/css targets derive from the package browserslist query
+PASS ds-browsers/css-syntax | 145 css files scanned; ['@scope', 'light-dark(', 'mask-image'] absent (per-decision support: ds lint stylelint)
+total: 3 ok, 0 failed
+== ds-lowend
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+PASS ds-lowend/fonts | 8 woff2 <= 65KB each (max 55.1KB)
+PASS ds-lowend/dist | index.js gzip 200.0KB / 1064.0KB, styles.css gzip 49.4KB / 270.0KB
+PASS ds-lowend/component-chunks | not applicable yet: 131 components — K12 per-component builds are exercised by the lab/consumer builds
+total: 3 ok, 0 failed
+=== summary:

@@ -1,0 +1,80 @@
+{
+ "violations": {},
+ "minus_collected_for_semantic_review": {},
+ "all": {
+  "01-today": {
+   "plus": [],
+   "minus": [],
+   "arrows": [],
+   "colored": [],
+   "screen": "today"
+  },
+  "02-finance": {
+   "plus": [],
+   "minus": [],
+   "arrows": [],
+   "colored": [],
+   "screen": "finance"
+  },
+  "03-movements": {
+   "plus": [],
+   "minus": [],
+   "arrows": [],
+   "colored": [],
+   "screen": "movements"
+  },
+  "04-paymentSchedules": {
+   "screen": "no-entry",
+   "note": "بلا مدخل في الواجهة هذه الجولة (PAYMENTS_REVIEW_READY=false)"
+  },
+  "05-orders-calendar": {
+   "plus": [],
+   "minus": [],
+   "arrows": [],
+   "colored": [],
+   "screen": "orders"
+  },
+  "06-orderPage-sheet": {
+   "plus": [],
+   "minus": [],
+   "arrows": [],
+   "colored": [],
+   "screen": "orders"
+  },
+  "07-orders-list": {
+   "plus": [],
+   "minus": [],
+   "arrows": [],
+   "colored": [],
+   "screen": "orders"
+  },
+  "08-delivery": {
+   "plus": [],
+   "minus": [],
+   "arrows": [],
+   "colored": [],
+   "screen": "delivery"
+  },
+  "09-balances": {
+   "plus": [],
+   "minus": [],
+   "arrows": [],
+   "colored": [],
+   "screen": "balances"
+  },
+  "10-indicators": {
+   "plus": [],
+   "minus": [],
+   "arrows": [],
+   "colored": [],
+   "screen": "indicators"
+  },
+  "11-today-final": {
+   "plus": [],
+   "minus": [],
+   "arrows": [],
+   "colored": [],
+   "screen": "today"
+  }
+ }
+}

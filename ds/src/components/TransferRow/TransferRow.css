@@ -3,15 +3,29 @@
  * value is a token reference; no raw hex/px/ms in this file (ds-raw-values).
  */
 
-/* The route title: one line; overflow ellipsizes from the END so the
-   first fund name stays whole (§2.2 item 6). The arrow takes the token
-   gap on both sides and stays visually with the names. */
+/* The route title: the two names COMPLETE always — one line when it fits
+   (360), and when the line is tight (320) the SECOND fund name wraps to
+   its own line below (ع2, فحص المكوّنات 25/12/2026) — wrapping, never a
+   cut. The arrow takes the token gap on both sides and stays with the
+   first name's line. Each name rides its own class so it wraps as a
+   unit; «…» is the LAST resort alone — a single name longer than a full
+   line (§2.2 item 6 keeps its documented one-line ellipsis, the first
+   station stays whole). */
 .mds-transfer-row-route {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--mds-space-8);
+  /* Wrapped lines stack like a normal two-line title (line-height alone
+     between them — no extra row gap); the token gap stays between the
+     names and the arrow on the line. */
+  gap: 0 var(--mds-space-8);
   min-width: 0;
   max-width: 100%;
+}
+
+.mds-transfer-row-from,
+.mds-transfer-row-to {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -46,26 +60,31 @@
   color: var(--mds-color-disabled-fg);
 }
 
+/* §6 (القرار 85 — البند 192): hidden amounts — the composite transfer
+   circle keeps its shape (filled disc + the arrows) but rests
+   text-secondary; the brand-signal tint is a meaning's color and goes
+   with the amount. After the disabled rule, Money's own cascade
+   order (hidden last). */
+.mds-transfer-row--amounts-hidden .mds-transfer-row-icon {
+  color: var(--mds-color-text-secondary);
+}
+
 /* §8 fix 2 (القرار 85)، مصحّح بعد قياس المنسق: flex-basis:auto كانت
    تُبطل التقلّص نفسه — flex-wrap الصف تُنزل عمود المبلغ تحت المسار
    قبل أن يضغط العمود النصي، فيبقى المسار كاملاً بسطر واحد والمبلغ
    تحته (القياس عند 08ccf493). مع الأساس 0 التشريحي يبقى المبلغ في
-   عموده دائماً، والتقلّص يصل النص فعلاً فتشتغل «…» نهاية السطر
-   الموثقة (§2.2 بند 6: المحطة الأولى تبقى كاملة). */
+   عموده دائماً، والتقلّص يصل النص فعلاً (§2.2 بند 6).
+   ع2 (25/12/2026): الأرضية صارت min-content بسقف 100% — المسار يلتف
+   الآن (الاسم الثاني ينزل تحته)، فأصغر عرض شرعي للعمود هو أعرض اسم
+   واحد لا 96: الاسم الملفوف كامل دائماً، وإن لم يتسع الاسم مع
+   عمود النهاية على السطر نزلت النهاية تحته (سلوك 104 الموثق:
+   الصف يزيد سطراً، لا قصّ فيه). والسقف 100% يحفظ حرمان ف18 (لا
+   فيض): اسم أطول من الصف كله عند 200% لا يخرّب الصف بل يأخذ سطره
+   كاملاً وتشتغل «…» الملاذ الأخير داخل الاسم نفسه. */
 .mds-transfer-row--money-text .mds-object-row-text {
   flex-basis: 0;
   flex-shrink: 1;
-  /* The floor is BACK but RESPONSIVE (C2.2/البند 104): without any
-     floor the end column's min-content (a >7-khanat amount at 200%)
-     crushed the name into a 20px tower; with the FULL 96 floor even a
-     6-khanat amount pushed the end below at 320/100 (a regression the
-     probe caught). min(96, 34%) keeps the readable floor on wide rows
-     and yields on narrow ones: the crush is impossible, and when
-     floor+end cannot share the line the END wraps below the text (the
-     documented 104 behavior — the row grows a line, nothing is cut);
-     when they fit (every 100% case, «1,472.000» included) the amount
-     stays beside the name. */
-  min-inline-size: min(var(--mds-size-row-text-min-width), 34%);
+  min-inline-size: min(min-content, 100%);
 }
 
 /* القرار 75(أ) + 85 §8 — the divider lead this row hands its list
