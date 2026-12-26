@@ -81,3 +81,11 @@
     transition: none;
   }
 }
+
+/* كما في نموذج micro-r5/2 حرفياً. */
+.mds-notification-banner-context {
+  display: block;
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+}

@@ -60,7 +60,7 @@ export function NotificationRow({
           <p className="mds-notification-row-text">
             <Sentence parts={item.text} hidden={hidden} />
           </p>
-          {item.context ? <span className="mds-notification-kit-context">{item.context}</span> : null}
+          {item.context ? <span className="mds-notification-row-context">{item.context}</span> : null}
         </div>
         <span className="mds-notification-row-time" aria-hidden="true">
           {item.time}

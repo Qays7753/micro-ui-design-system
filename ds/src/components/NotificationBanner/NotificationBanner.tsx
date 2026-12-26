@@ -99,7 +99,7 @@ export function NotificationBanner({
             <span className="mds-notification-banner-text">
               <Sentence parts={shown.text} hidden={hidden} />
             </span>
-            {shown.context ? <span className="mds-notification-kit-context">{shown.context}</span> : null}
+            {shown.context ? <span className="mds-notification-banner-context">{shown.context}</span> : null}
           </span>
           <KitGlyph name="caret-left" className="mds-notification-banner-arrow" />
         </button>

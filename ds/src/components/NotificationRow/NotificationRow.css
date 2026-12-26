@@ -243,3 +243,25 @@
     transition: none;
   }
 }
+
+/* عيب مُثبت بالقياس أُصلح (القرار 91: «وعيب مثبت بالقياس يُصلح ويُكتب»):
+   زرا القرار ساكنا اللمس في النموذج (لا :active لهما) — بوابة ds-states
+   23.2. الضغط بنمط أزرار المكتبة: الرئيسي كـprimary إلى
+   brand-anchor-pressed، والهادئ كـsecondary إلى brand-selected-pressed.
+   السكون كما في النموذج تماماً. */
+.mds-notification-row .mds-notification-row-action--main:active {
+  background-color: var(--mds-color-brand-anchor-pressed);
+}
+
+.mds-notification-row .mds-notification-row-action--quiet:active {
+  background-color: var(--mds-color-brand-selected-pressed);
+}
+
+/* كما في نموذج micro-r5/2 حرفياً (كان صُنّف mds-notification-kit-context
+   خطأ نسخ — أُعيد اسم النموذج وقيمه). */
+.mds-notification-row-context {
+  display: block;
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+}

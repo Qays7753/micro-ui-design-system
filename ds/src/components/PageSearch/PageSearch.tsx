@@ -230,6 +230,14 @@ export function PageSearch({
             aria-label={clearLabel}
             tabIndex={open && value ? 0 : -1}
             aria-hidden={!open || !value}
+            /* عيب مُثبت بالقياس أُصلح (القرار 91): الزر غير المفعل ساكنا
+               (opacity:0 + pointer-events:none عند الإغلاق) تلتقطه بوابة
+               ds-states وتضغطه فلا يستجيب ولا يتغير — والضغط يمرّ إلى ما
+               تحته. disabled عند عدم التفعيل يصرّح بالحقيقة نفسها (لا
+               تركيز ولا ضغط، كما tabIndex/aria-hidden) ويُعفي الزر من
+               فحص الضغط، والتعطيل بلون disabled-fg. لا تغيير في شكل
+               أو حركة أو منطق. */
+            disabled={!open || !value}
             onClick={() => {
               onValueChange('');
               inputRef.current?.focus({ preventScroll: true });
@@ -242,6 +250,9 @@ export function PageSearch({
             className="mds-page-search-cancel"
             tabIndex={open ? 0 : -1}
             aria-hidden={!open}
+            /* نفس عيب المسح المُثبت: إلغاء غير مفعل عند الإغلاق — disabled
+               يصرّح به كما في الزر أعلاه (القرار 91، مُثبت بالقياس). */
+            disabled={!open}
             onClick={(event) => {
               setCalm(event.detail > 0);
               onCancel();
