@@ -378,8 +378,14 @@ export declare const tokens: {
         readonly "notification-notice-line": 21;
         readonly "notification-row-line": 22;
         readonly "notifications-empty-line": 28;
+        readonly "movement-detail-amount": {
+            readonly font: "display";
+            readonly size: 30;
+            readonly line: 40;
+            readonly weight: 500;
+        };
     };
-    readonly space: readonly [2, 4, 8, 12, 16, 20, 24, 32, 40, 56];
+    readonly space: readonly [2, 4, 8, 10, 12, 16, 20, 24, 32, 40, 56];
     readonly layout: {
         readonly "screen-margin-phone": 16;
         readonly "screen-margin-tablet": 24;
@@ -718,6 +724,7 @@ export declare const tokens: {
         readonly "page-search-end": 104;
         readonly "size-photo-crop-icon-small": 18;
         readonly "size-start-art-project-h": 262;
+        readonly "movement-detail-row": 44;
     };
     readonly motion: {
         readonly duration: {
