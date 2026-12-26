@@ -22,7 +22,6 @@
 import { useRef, useState } from 'react';
 import {
   AmountsHiddenIcon,
-  ArrowUpRightIcon,
   AskSymbolIcon,
   BackIcon,
   Button,
@@ -930,6 +929,7 @@ export function StartFlow({
            * نموذج J12: بطاقة الحساب والمجموعتان بخلفية معتمة. */}
           <div className="sim-start-j12-shell">
           <AccountPanel label="لوحة الحساب">
+          <div className="sim-start-j12">
             {/* بطاقة الحساب أولًا */}
             <div className="sim-start-account-card">
               <span className="sim-start-account-avatar" aria-hidden="true">س</span>
@@ -984,6 +984,7 @@ export function StartFlow({
               </button>
             </div>
             <p className="sim-start-terms">هاتف مشترك؟ سجّل الخروج حين تنتهي.</p>
+          </div>
           </AccountPanel>
           </div>
         </StartShell>

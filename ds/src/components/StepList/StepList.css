@@ -69,7 +69,7 @@
    * لا مركز — السطران يبنيان صفًا واحدًا أعلى العمود. قيمة 14
    * من النموذج (لا رمز مسافة لها) — إعفاء موثق في raw_values. */
   align-self: flex-start;
-  padding-block: var(--mds-space-2) 0 14px;
+  padding-block: var(--mds-space-2) 14px;
   font-family: var(--mds-type-body-font);
   font-size: var(--mds-type-body-size);
   line-height: var(--mds-type-body-line);
