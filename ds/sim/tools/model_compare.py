@@ -58,7 +58,7 @@ MEASURE_MODEL = """() => {
     }
   };
   walk(region, region);
-  return out.slice(0, 90);
+  return out;
 }"""
 
 MEASURE_SIM = """() => {
@@ -87,14 +87,18 @@ MEASURE_SIM = """() => {
     }
   };
   walk(root, root);
-  return out.slice(0, 90);
+  return out;
 }"""
 
 
 def pair_key(item):
-    """مفتاح مطابقة: النص إن وجد وإلا الصنف/الوسم."""
+    """مفتاح مطابقة: النص إن وجد (زرًا كان أو رابطًا أو نصًا)،
+    وإلا الصنف/الوسم. svg (رسم/أيقونة) بمفتاح الموضع في
+    compare — لا بالنص."""
     if item.get('txt'):
         return ('txt', item['txt'])
+    if item.get('t') == 'svg':
+        return ('svg',)
     cls = item.get('cls') or ''
     return ('cls', item['t'], cls.split(' ')[0] if cls else '')
 
@@ -106,16 +110,32 @@ def compare(model, sim, tol=2):
     for it in sim:
         sim_index.setdefault(pair_key(it), []).append(it)
     used = set()
+    used_ids = set()
+    sim_all = sim
     for m in model:
         k = pair_key(m)
-        cands = sim_index.get(k, [])
-        best = None
-        for idx, s in enumerate(cands):
-            if idx in used:
-                continue
-            best = s
-            used.add(idx)
-            break
+        if k[0] == 'svg':
+            # الأيقونة/الرسم: أقرب عنصر svg بالموضع y
+            best = None
+            best_d = 10 ** 9
+            for s2 in sim_all:
+                if s2.get('t') != 'svg':
+                    continue
+                d = abs((m.get('y') or 0) - (s2.get('y') or 0))
+                if d < best_d and id(s2) not in used_ids:
+                    best_d = d
+                    best = s2
+            if best is not None:
+                used_ids.add(id(best))
+        else:
+            cands = sim_index.get(k, [])
+            best = None
+            for idx, s2 in enumerate(cands):
+                if idx in used:
+                    continue
+                best = s2
+                used.add(idx)
+                break
         if best is None:
             diffs.append(('مفقود', k, m.get('y'), None))
             continue
