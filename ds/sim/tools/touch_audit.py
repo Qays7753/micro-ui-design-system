@@ -617,7 +617,7 @@ def audit_voice_long_press(a: Audit, page, label: str, full: bool = False):
     close_ask("«أغلق اسأل مايكرو» (خاتمة جولة الصوت)")
 
 
-def enter_owner_with_devbar(page, row_text="ورشة الياسمين"):
+def enter_owner_with_devbar(page, row_text="Zman Greens"):
     """دخول المالك بالشريط مفعّلًا (م4): تنظيف، تحميل، تثبيت الجلسة
     الكاملة وتمكين الشريط من اللوحة، ثم لمس صف المالك — وتهدئة توست
     المهام (3s) الذي قد يفتح ورقته آليًا بعد الدخول."""
@@ -659,7 +659,7 @@ def main():
         # ═══ المالك ═══════════════════════════════════════════════════════
         if only in (None, "owner"):
             enter_owner_with_devbar(page)
-            a.record("اختيار الدور", "صف «ورشة الياسمين للخياطة» (مالك)",
+            a.record("اختيار الدور", "صف «Zman Greens» (مالك)",
                      f"دخل «مشروعي الآن» ({a.body()})", a.body() == "today")
 
             # ContextBar: the three shared openers — المجموعة 3 (§5.1)
@@ -700,7 +700,7 @@ def main():
                 a.close_by_scrim("إغلاق ورقة الحركة الشبحية (#34)")
             a.tap('button[aria-label="القائمة"]', "زر القائمة مجددًا")
             a.wait_panel()
-            a.tap('.mds-side-panel .mds-object-row:has-text("ورشة الياسمين")', "عودة لورشة الياسمين")
+            a.tap('.mds-side-panel .mds-object-row:has-text("Zman Greens")', "عودة إلى Zman Greens")
             time.sleep(0.8)
             # النقرة الشبحية الثانية (DIAGNOSIS #34 نفسه): صفُّ العودة يُغلق
             # اللوحة فتسقط نقرته اللاحقة على بلاطة — تُغلق والتوازن محفوظ (ح39).
@@ -1482,7 +1482,7 @@ def main():
                     # دخول المالك مجدداً — العطل خارج ملك هذه الرحلة.
                     page.reload(wait_until="networkidle")
                     page.wait_for_selector("[data-sim-role-screen]", timeout=10000)
-                    page.locator('[data-sim-role-screen] .mds-object-row:has-text("ورشة الياسمين")').first.tap()
+                    page.locator('[data-sim-role-screen] .mds-object-row:has-text("Zman Greens")').first.tap()
                     page.wait_for_selector(".mds-context-bar", timeout=8000)
                     time.sleep(3.9)
                     close_any_sheet(page)
@@ -1817,7 +1817,7 @@ def main():
             # عودة إلى المالك لإكمال جولته على البيانات نفسها.
             page.reload(wait_until="networkidle")
             page.wait_for_selector("[data-sim-role-screen]", timeout=10000)
-            page.locator('[data-sim-role-screen] .mds-object-row:has-text("ورشة الياسمين")').first.tap()
+            page.locator('[data-sim-role-screen] .mds-object-row:has-text("Zman Greens")').first.tap()
             page.wait_for_selector(".mds-context-bar", timeout=8000)
             time.sleep(0.7)
             a.tap('.mds-tab-bar button:has-text("التوصيل")', "عودة إلى تبويب التوصيل (يفتح على حجوزاتي — ب2)")
@@ -1910,7 +1910,7 @@ def main():
             role_screen = a.count("[data-sim-role-screen]")
             entered = False
             if role_screen:
-                page.locator('[data-sim-role-screen] .mds-object-row:has-text("ورشة الياسمين")').first.tap()
+                page.locator('[data-sim-role-screen] .mds-object-row:has-text("Zman Greens")').first.tap()
                 page.wait_for_selector(".mds-context-bar", timeout=5000)
                 entered = True
             # 115/K4: the project name moved to the panel head — the bar
@@ -2174,7 +2174,7 @@ def main():
                      a.body() == "driverEdit" and a.has("مراجعة"))
             a.shot("driver-edit")
             # D-01/D-02 من لوحة المالك: «قدّم كسائق» ثم «ابدأ التقديم».
-            enter_role(page, "ورشة الياسمين للخياطة")
+            enter_role(page, "Zman Greens")
             a.tap('button[aria-label="القائمة"]', "زر القائمة (مالك — إلى التقديم)")
             a.tap('.mds-side-panel .mds-object-row:has-text("قدّم كسائق")', "بند «قدّم كسائق» (D-01)")
             time.sleep(0.9)

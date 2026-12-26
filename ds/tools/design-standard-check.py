@@ -2309,7 +2309,9 @@ def _run_fixture_pass(gate, page, tokens, classes, engine, scope_name, tablet):
 # ---------------------------------------------------------------------------
 
 ROLE_ROWS = {
-    "owner": "ورشة الياسمين",
+    # القرار 92: الاسم المعروض للمشروع الأساسي صار «Zman Greens»
+    # (المعرّف الداخلي yasmine باقٍ لا يظهر للمالك).
+    "owner": "Zman Greens",
     "driver": "عمر الزعبي",
     "supplier": "مخبز الأصيل",
     "reviewer": "مراجعة المنصة",
