@@ -38,7 +38,8 @@ import {
 } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
-import { PAYMENTS_REVIEW_READY } from '../../state/featureFlags';
+import { PAYMENTS_REVIEW_READY, MONEY_NEXT_READY } from '../../state/featureFlags';
+import { WeekBalanceCard } from './WeekBalanceCard';
 import { staggerRootAttrs, useStaggerOnce } from '../../motion/stagger';
 import {
   ContextBarShell,
@@ -168,12 +169,20 @@ export function FinanceScreen() {
   // مانج s.receivables / s.payables — الأرقام حية من المحددات لا ثابتة.
   const summary = debtsSummary(view.debts);
 
-  // The period's movements (this week), up to 5 rows.
+  // The period's movements (this week), up to 5 rows — خلف المفتاح القديم
+  // فقط: مع بطاقة الميزان (MONEY_NEXT_READY) تعرض الشاشة آخر خمس
+  // دائماً (P-30 — أسهم الأسبوع تخص البطاقة وحدها).
   const periodMovements = view.movements
     .filter((m) => m.saved && m.date >= weekDays[0]! && m.date <= weekDays[6]!)
     .filter(movementMatches)
     .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
-  const visibleMovements = periodMovements.slice(0, 5);
+  const recentMovements = view.movements
+    .filter((m) => m.saved)
+    .filter(movementMatches)
+    .sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
+  const visibleMovements = MONEY_NEXT_READY
+    ? recentMovements.slice(0, 5).reverse()
+    : periodMovements.slice(0, 5);
   // S3: الصناديق والمستحقات المفتوحة تُفلتر بالبحث المعتمد (قسم فارغ
   // يختفي كعادته — الأقسام تُبنى من بيانات حية).
   const openDebts = view.debts.filter((d) => !d.settled && (!searchQuery || d.party.includes(searchQuery)));
@@ -274,27 +283,37 @@ export function FinanceScreen() {
           81ب-4: فعل واحد في مكان
           واحد). */}
       <QuickActionsDrawer />
-      <PeriodSwitcher
-        value={{ size: 'week', start: isoToDmy(weekStartIso) }}
-        items={['week']}
-        weekStart={0}
-        max="31/12/2027"
-        onChange={(v) => setWeekStartIso(dmyToIso(v.start))}
-      />
-      <WeekBars
-        values={daily}
-        /* الجزء 3 (مراجعة الهاتف 18/12): التراكوتا فوق اسم اليوم نفسه —
-           فتحة SIM_TODAY في الأسبوع الظاهر (الجمعة في البذرة)، لا آخر
-           فتحة عمياء، فيرى المالك عموده المضيء فوق يومه. */
-        todayIndex={weekDays.indexOf(SIM_TODAY)}
-        label="دخل هذا الأسبوع"
-        ariaLabel="رسم دخل هذا الأسبوع اليومي من الأحد إلى الجمعة"
-        onAskAbout={(metric) => {
-          // AskAboutThis: اللوحة تفتح بالسؤال المعدّ في حقلها (ق1 بلا إرسال).
-          dispatch({ type: 'ui/askPrefill', question: `ما مصدر ${metric}؟` });
-          dispatch({ type: 'ui/openSheet', id: 'ask' });
-        }}
-      />
+      {MONEY_NEXT_READY ? (
+        /* بطاقة «هذا الأسبوع» (MICRO-FINANCE-WEEK-1.0 — القرار 89/91):
+           تحل محل بطاقة «دخل هذا الأسبوع» ورسمها وجدولها وصف الفترة
+           الذي فوقها وزر «هذا الأسبوع» — الميزان ChartBalance بأسبوع
+           حي، وأسهمه تخص البطاقة وحدها (P-30). */
+        <WeekBalanceCard />
+      ) : (
+        <>
+          <PeriodSwitcher
+            value={{ size: 'week', start: isoToDmy(weekStartIso) }}
+            items={['week']}
+            weekStart={0}
+            max="31/12/2027"
+            onChange={(v) => setWeekStartIso(dmyToIso(v.start))}
+          />
+          <WeekBars
+            values={daily}
+            /* الجزء 3 (مراجعة الهاتف 18/12): التراكوتا فوق اسم اليوم نفسه —
+               فتحة SIM_TODAY في الأسبوع الظاهر (الجمعة في البذرة)، لا آخر
+               فتحة عمياء، فيرى المالك عموده المضيء فوق يومه. */
+            todayIndex={weekDays.indexOf(SIM_TODAY)}
+            label="دخل هذا الأسبوع"
+            ariaLabel="رسم دخل هذا الأسبوع اليومي من الأحد إلى الجمعة"
+            onAskAbout={(metric) => {
+              // AskAboutThis: اللوحة تفتح بالسؤال المعدّ في حقلها (ق1 بلا إرسال).
+              dispatch({ type: 'ui/askPrefill', question: `ما مصدر ${metric}؟` });
+              dispatch({ type: 'ui/openSheet', id: 'ask' });
+            }}
+          />
+        </>
+      )}
       {/* لوحة المؤشرات: صف «المالية» حُذف بطلب المالك (24/12/2026،
           وسُجّل في MICRO-DASHBOARD-DECISIONS.md) — مدخلها الباقي زر
           «المؤشرات» في بطاقة «مبيعات اليوم» على «مشروعي الآن»؛ «المالية»
@@ -465,7 +484,7 @@ export function FinanceScreen() {
       <Section
         label="الحركات"
         data-section-kind="history"
-        caption={periodMovements.length}
+        caption={MONEY_NEXT_READY ? recentMovements.length : periodMovements.length}
         onPress={() => dispatch({ type: 'ui/navigate', screen: 'movements', kind: 'forward' })}
       >
         {/* أ.4 (75أ): الصفوف داخل سطح قائمة — الخط الرفيع بين الصفوف
