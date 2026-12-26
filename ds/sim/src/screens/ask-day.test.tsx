@@ -91,7 +91,7 @@ describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', 
   test('س3: المستحقات تجيب بأبو محمد المتأخر وصف يفتح المتبقٍ عليه', async () => {
     await openAsk('Zman Greens');
     await askQuestion('مين عليه دين لي؟');
-    expect(screen.getAllByText(/عند ثلاثة عملاء/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/عند ثلاثة زبائن/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/متأخر/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/أبو محمد/).length).toBeGreaterThanOrEqual(1);
   });

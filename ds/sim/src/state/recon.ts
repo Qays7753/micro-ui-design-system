@@ -119,7 +119,7 @@ export function unexplainedMovement(
     fund,
     amount: Math.abs(diff),
     party: null,
-    note: diff > 0 ? 'زيادة غير مفسَّرة' : 'نقص غير مفسَّر',
+    note: diff > 0 ? 'زيادة لم نعرف سببها' : 'نقص لم نعرف سببه',
     saved: true,
     unexplained: true,
   };

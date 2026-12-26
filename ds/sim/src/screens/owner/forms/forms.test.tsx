@@ -89,7 +89,7 @@ describe('نماذج العمليات (P-63/P-64/P-65/P-66) — السلك من 
     await openByQuickAction('تحصيل'); // البلاطة: تحصيل (السطر الواحد R4-14)
     await waitFor(() => expect(document.querySelector('.mds-sheet-title')?.textContent).toBe('تحصيل أو سداد'));
     expect(screen.getByText('الاسم')).toBeTruthy();
-    expect(screen.getByText('مستحق سابق')).toBeTruthy();
+    expect(screen.getByText('دين قديم لك')).toBeTruthy();
   });
 
   it('«مصروف أو شراء» يفتح نموذج P-64 بتصنيفه وتوصيله وخيارات دفعه', async () => {
@@ -139,11 +139,11 @@ describe('نماذج العمليات (P-63/P-64/P-65/P-66) — السلك من 
       }),
     );
     await enterOwner();
-    await press(screen.getByText('ابدأ المطابقة'));
+    await press(screen.getByText('ابدأ المراجعة'));
     await act(async () => {
       await new Promise((r) => setTimeout(r, 350));
     });
-    await waitFor(() => expect(document.querySelector('.mds-sheet-title')?.textContent).toBe('المطابقة'));
+    await waitFor(() => expect(document.querySelector('.mds-sheet-title')?.textContent).toBe('راجع فلوسك'));
     // «المسجَّل» سطر لكل صندوق فعّال (صندوقان — قرار المالك: لا محفظة).
     expect(screen.getAllByText('المسجَّل').length).toBe(2);
     expect(screen.getAllByText('مطابق').length).toBe(2); // راديو لكل صندوق معروف

@@ -646,7 +646,14 @@
       "askDraft.confirm": "MICRO-ASK-CHAT-1.0 §5.1 verbatim («تأكيد» primary md at the card's full width) — the owner-approved ask spec's own button word (decision 84, within 0.20.0); plan 8-و preamble: the brief yields to its own later approved references",
       "askDraft.cancel": "MICRO-ASK-CHAT-1.0 §5.1 verbatim (the card's «تعديل» و«إلغاء» text buttons, 48, equal widths) — the owner-approved ask spec's own button word (decision 84, within 0.20.0)",
       "sr.in": "القرار 85 (MICRO-MONEY-3.0 §2.1 و§6) يفرض كلمتي «دخل» و«خرج» حرفياً: رأس اليوم في «الحركات» يسمّي مجموعيهما بهما، والقارئ يسمع «دخل 12 ديناراً و500 فلس» — حد معجم 24.3 يفسح للمرجع المعتمد كما فسح لـsaveState.draft.",
-      "movement.badgeBelowZero": "القرار 85 (MICRO-MONEY-3.0 §2.1/§5) يفرض شارة «صارت تحت الصفر» حرفياً على الحركة التي عبّرت الصندوق (ثلاث كلمات)؛ حد كلمات الشارة يفسح للمرجع المعتمد كما فسح لـsaveState.draft — فحوص العبارات الممنوعة تجري كالمعتاد."
+      "movement.badgeBelowZero": "القرار 85 (MICRO-MONEY-3.0 §2.1/§5) يفرض شارة «صارت تحت الصفر» حرفياً على الحركة التي عبّرت الصندوق (ثلاث كلمات)؛ حد كلمات الشارة يفسح للمرجع المعتمد كما فسح لـsaveState.draft — فحوص العبارات الممنوعة تجري كالمعتاد.",
+      "a.add_prior_payable": "كلمات micro-r3-1/1-words الحرفية (القرار 88 §3 — المرجع الحاكم): السقف الحرفي للنوع لا يسع الكلمة الجديدة، والكلمة بقرار المالك.",
+      "f.prior_payable": "كلمات micro-r3-1/1-words الحرفية (القرار 88 §3 — المرجع الحاكم): السقف الحرفي للنوع لا يسع الكلمة الجديدة، والكلمة بقرار المالك.",
+      "rep.income": "كلمات micro-r3-1/1-words الحرفية (القرار 88 §3 — المرجع الحاكم): السقف الحرفي للنوع لا يسع الكلمة الجديدة، والكلمة بقرار المالك.",
+      "rep.income_open": "كلمات micro-r3-1/1-words الحرفية (القرار 88 §3 — المرجع الحاكم): السقف الحرفي للنوع لا يسع الكلمة الجديدة، والكلمة بقرار المالك.",
+      "rep.position": "كلمات micro-r3-1/1-words الحرفية (القرار 88 §3 — المرجع الحاكم): السقف الحرفي للنوع لا يسع الكلمة الجديدة، والكلمة بقرار المالك.",
+      "rep.sources": "كلمات micro-r3-1/1-words الحرفية (القرار 88 §3 — المرجع الحاكم): السقف الحرفي للنوع لا يسع الكلمة الجديدة، والكلمة بقرار المالك.",
+      "s.overdue_receivables": "كلمات micro-r3-1/1-words الحرفية (القرار 88 §3 — المرجع الحاكم): السقف الحرفي للنوع لا يسع الكلمة الجديدة، والكلمة بقرار المالك."
     },
     "lexicon_banned_tokens": [
       "إيراد",
@@ -681,8 +688,6 @@
       "قبض",
       "دفع دين",
       "إلك",
-      "زبون",
-      "زبائن",
       "قرض",
       "محفظة",
       "العدّ",
@@ -710,7 +715,7 @@
       "أكتوبر",
       "ديسمبر"
     ],
-    "_manage_banned_note": "MANAGE-TEXT-REFERENCE §7 (PLAN-MANAGE MA2): the manage banned words, checked inside every dictionary entry. Month names are banned ON SCREEN (R-21: the screen shows 11/2026) — sr.* and month.* carry the sanctioned SPOKEN forms (23.17 Levantine months) and are exempt. «دينار» is banned only as the display symbol after an amount (R-22 — ds-money owns that), not as the screen-reader word. «ناقص» and «الرئيسية» and «ربحك» and «صافي مشروعك» and «منين إجا» and «تكلفة البضاعة المباعة» and «كمية متبقية» are caught by their phrase forms only where they appear; the alternatives live in the reference."
+    "_manage_banned_note": "«زبون» و«زبائن» أُخرجا (القرار 88 §3، micro-r3-1/1-words §3: كل النصوص عميل، عملاء ← زبون، زبائن — والمرجع الحاكم يتقدم على مرجع نصوص مانج)؛ باقي القائمة كما هي."
   },
   "browserslist_required": [
     "iOS >= 16.4",

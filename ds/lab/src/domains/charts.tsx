@@ -127,7 +127,7 @@ function ChartBarsGarden() {
       {/* لوحة المؤشرات §1.2 البند 5: التسمية القصيرة تحت المحور حين لا
           يتسع الاسم الكامل — 12 خانة شهر، «11» قصيرة و«11/2026» كاملة
           لقارئ الشاشة ولشارة اللمس (المس أي عمود). */}
-      <div className="lab-row lab-row--full" data-ds-check="chart-bars-short"><span className="lab-label">التسمية القصيرة تحت المحور (لوحة المؤشرات)</span>
+      <div className="lab-row lab-row--full" data-ds-check="chart-bars-short"><span className="lab-label">التسمية القصيرة تحت المحور (أرقام مشروعك)</span>
         <ChartCard label={<>ربح 12 شهراً: <Money value="1,900" /></>} caption="ربح شهراً بشهر" onPress={() => {}}>
           <ChartBars
             items={Array.from({ length: 12 }, (_, i) => ({
@@ -156,10 +156,10 @@ function ChartBarsGarden() {
 function ChartRankedGarden() {
   return (
     <div className="lab-row lab-row--full" data-ds-check="chart-ranked-all"><span className="lab-label">{t('state.normal')}</span>
-      <ChartCard label="أعلى 5 عملاء بالقيمة هذا الشهر" caption="أعلى العملاء" onPress={() => {}}>
+      <ChartCard label="أعلى 5 زبائن بالقيمة هذا الشهر" caption="أعلى الزبائن" onPress={() => {}}>
         <ChartRanked items={TOP5} onPress={() => {}} />
       </ChartCard>
-      <ChartCard label="أعلى العملاء هذا الشهر" caption="أعلى العملاء" onPress={() => {}}>
+      <ChartCard label="أعلى الزبائن هذا الشهر" caption="أعلى الزبائن" onPress={() => {}}>
         <ChartRanked items={TOP7} onPress={() => {}} />
       </ChartCard>
     </div>

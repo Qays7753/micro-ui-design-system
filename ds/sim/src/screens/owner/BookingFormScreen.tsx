@@ -113,12 +113,12 @@ export function BookingFormScreen() {
 
   // أقسام الرقائق.
   const kinds: readonly SegmentOption[] = [
-    { value: 'toCustomer', label: 'توصيل لعميل' },
+    { value: 'toCustomer', label: 'توصيل لزبون' },
     { value: 'pickup', label: 'إحضار أغراض' },
     ...(driver?.routes.length || true ? [{ value: 'fullDay' as const, label: 'يوم كامل' }] : []),
   ];
   const kindCaption: Record<string, string> = {
-    toCustomer: 'من مشروعك إلى عميل.',
+    toCustomer: 'من مشروعك إلى زبون.',
     pickup: 'من مكان آخر إلى مشروعك.',
     fullDay: `${driverName} لمشروعك وحده من وقت إلى وقت، بسعر ثابت.`,
   };
@@ -252,7 +252,7 @@ export function BookingFormScreen() {
         {editing ? (
           <InlineBanner tone="info" label={`لم يرد ${driverName} بعد. سيصله إشعار بالتعديل.`} />
         ) : draft.source?.kind === 'order' ? (
-          <InlineBanner tone="info" label={`من الطلب ${draft.source.orderId}. معلومات العميل معبّأة.`} />
+          <InlineBanner tone="info" label={`من الطلب ${draft.source.orderId}. معلومات الزبون معبّأة.`} />
         ) : draft.source?.kind === 'booking' ? (
           <InlineBanner
             tone="info"
@@ -492,7 +492,7 @@ export function BookingFormScreen() {
               <div className="sim-form-section" data-form-error="cod">
                 <p className="sim-form-section__title">المبلغ عند التسليم</p>
                 <Checkbox
-                  label="يستلم السائق مبلغًا من العميل"
+                  label="يستلم السائق مبلغًا من الزبون"
                   selected={Boolean(draft.cod?.enabled)}
                   onChange={(sel) =>
                     patch({ cod: sel ? { enabled: true, amount: '', feePayer: 'ownerPays' } : null })
@@ -524,7 +524,7 @@ export function BookingFormScreen() {
                         : `بعد التسليم، يكون لدى السائق لك ${draft.cod.amount || '…'} د، وتدفع له الأجرة.`}
                     </p>
                     <p className="sim-form-section__caption">
-                      لا يسلّم السائق الغرض إن لم يدفع العميل المبلغ كاملًا، إلا إن سمحت له بالهاتف.
+                      لا يسلّم السائق الغرض إن لم يدفع الزبون المبلغ كاملًا، إلا إن سمحت له بالهاتف.
                     </p>
                   </>
                 ) : null}
@@ -712,7 +712,7 @@ function ReviewSheet({
   const driver = liveDriver(state.bookingDrivers, draft.driverId);
   const driverName = driver?.name ?? driverNumber(draft.driverId);
   const b = draftToBooking(draft);
-  const kindLabel = draft.kind === 'toCustomer' ? 'توصيل لعميل' : draft.kind === 'pickup' ? 'إحضار أغراض' : 'يوم كامل';
+  const kindLabel = draft.kind === 'toCustomer' ? 'توصيل لزبون' : draft.kind === 'pickup' ? 'إحضار أغراض' : 'يوم كامل';
 
   const send = () => {
     if (editing) {

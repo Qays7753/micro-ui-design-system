@@ -168,7 +168,7 @@ describe('P-60 وضع التعديل (R-17)', () => {
       );
     });
     // الحقول الثلاثة المتاحة
-    expect(screen.getByLabelText(/اسم العميل/)).toBeTruthy();
+    expect(screen.getByLabelText(/اسم الزبون/)).toBeTruthy();
     expect(screen.getByLabelText(/ملاحظة/)).toBeTruthy();
     // لا بنود ولا سعر نهائي
     expect(screen.queryByRole('button', { name: 'إضافة منتج' })).toBeNull();

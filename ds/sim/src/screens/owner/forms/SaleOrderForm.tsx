@@ -465,7 +465,7 @@ function linesTitle(lines: readonly SaleLine[]): string {
         {/* 5. اسم العميل — الملغى: متاح دائمًا (R-17). */}
         {editingCancelled || needsCustomer || needsCustomerDirect || showMore ? (
           <TextField
-            label="اسم العميل"
+            label="اسم الزبون"
             value={customer}
             onChange={(v) => { setCustomer(v); setError(null); }}
             {...(needsCustomer && customer.trim().length === 0 ? { error: true } : {})}
@@ -481,7 +481,7 @@ function linesTitle(lines: readonly SaleLine[]): string {
         )}
         {editingCancelled ? null : moneyLocked ? (
           // G-21: التحصيل مقفل كاملًا — سطر للمستخدم لا يتغير.
-          <p className="sim-form-help">{`المبلغ كاملاً — ${FUNDS.find((f) => f.id === fund)?.name ?? 'نقد'}`}</p>
+          <p className="sim-form-help">{`المبلغ كاملاً — ${FUNDS.find((f) => f.id === fund)?.name ?? 'الكاش'}`}</p>
         ) : (
           <SegmentedControl
             label={isFuture ? 'هل استلمت دفعة؟' : 'هل حصّلت مبلغاً الآن؟'}
@@ -521,7 +521,7 @@ function linesTitle(lines: readonly SaleLine[]): string {
         ) : (
           <>
             {!needsCustomer && !needsCustomerDirect && !editingCancelled ? (
-              <TextField label="اسم العميل" value={customer} onChange={(v) => setCustomer(v)} />
+              <TextField label="اسم الزبون" value={customer} onChange={(v) => setCustomer(v)} />
             ) : null}
             <AmountField
               label="تكلفة التوصيل التي دفعتها"

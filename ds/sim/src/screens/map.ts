@@ -263,7 +263,7 @@ export const SCREEN_SPECS: readonly ScreenSpec[] = [
   },
   {
     key: 'indicators',
-    name: 'لوحة المؤشرات',
+    name: 'أرقام مشروعك',
     roles: ['owner'],
     pattern: 'فترة فوق البطل ثم الأسطر الشرطية ثم من أين تأتي مبيعاتك وأين يذهب مالك والأعلى ربحاً وأعمدة الربح ووضعك الآن',
     parts: [
@@ -280,21 +280,21 @@ export const SCREEN_SPECS: readonly ScreenSpec[] = [
   },
   {
     key: 'incomeList',
-    name: 'قائمة الدخل',
+    name: 'كيف حُسب ربحك',
     roles: ['owner'],
     pattern: 'Statement بأرقام الفترة المختارة في اللوحة',
     parts: [{ component: 'Statement', note: 'المبيعات والمرتجعات وصافي المبيعات والمصاريف بتصنيفاتها وصافي الربح' }],
   },
   {
     key: 'financialPosition',
-    name: 'المركز المالي',
+    name: 'ما لك وما عليك',
     roles: ['owner'],
     pattern: 'حتى اليوم ثم ما لديك وما عليك وصافي القيمة',
     parts: [{ component: 'Statement', note: 'ثلاثة أسطح + صف مصادر صافي القيمة' }],
   },
   {
     key: 'netWorthSources',
-    name: 'مصادر صافي القيمة',
+    name: 'من أين جاءت قيمة مشروعك',
     roles: ['owner'],
     pattern: 'سطح واحد: الافتتاحي والإيداعات والسحوبات وصافي الربح والفرق غير المفسَّر',
     parts: [{ component: 'Statement', note: 'الرقم الأخير = المركز المالي دائماً' }],

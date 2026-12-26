@@ -26,7 +26,7 @@ import type { FundId, Movement, Order } from '../../../data/types';
 
 /** كلمات الحالة ونبرتها لشارة StatusBadge (ن-خ23). */
 const STATUS_META: Record<string, { tone: 'neutral' | 'info' | 'done' | 'waiting' | 'problem'; word: string }> = {
-  scheduled: { tone: 'neutral', word: 'مجدول' },
+  scheduled: { tone: 'neutral', word: 'قادم' },
   overdue: { tone: 'waiting', word: 'متأخر' },
   deliveredUnpaid: { tone: 'waiting', word: 'مُسلّم – بانتظار الدفع' },
   completed: { tone: 'done', word: 'مكتمل' },
@@ -230,7 +230,7 @@ export function OrderPage({ order, onDismiss }: { order: Order; onDismiss: () =>
               ) : null}
               {refundDue ? (
                 <ObjectRow
-                  label="مستحق للعميل"
+                  label="مستحق للزبون"
                   /* §2.5: مستحق للزبون ورُدّ للزبون بترولي. */
                   value={<Money value={fmt(refundDue.remaining)} direction="out" />}
                   leading={false}
@@ -532,7 +532,7 @@ function OrderActionSheet({
   if (action.kind === 'undoDelivery') {
     return (
       <Sheet label="إلغاء التسليم" variant="form" onDismiss={onDismiss}>
-        <ObjectRow label="سيُلغى الإيراد ويعود الطلب «مجدولاً»" leading={false} />
+        <ObjectRow label="سيُلغى الإيراد ويعود الطلب «قادماً»" leading={false} />
         <ActionBar
           label="تأكيد"
           onPress={() => {

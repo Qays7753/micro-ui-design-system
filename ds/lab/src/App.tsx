@@ -1475,7 +1475,7 @@ const NOTIF_DEMO_IDS = {
           label="طلب 1175 لسلمى الحوراني"
           leading={<EntityMark size="lg" value="سلمى الحوراني" />}
           value={<Money value="45" size="lg" />}
-          trailing={<StatusBadge tone="waiting" label="مجدول" />}
+          trailing={<StatusBadge tone="waiting" label="قادم" />}
           state={objectSheetState}
           onRetry={retryObjectSheet}
           headerActions={
@@ -1489,7 +1489,7 @@ const NOTIF_DEMO_IDS = {
           <Surface>
             <KeyValueList
               items={[
-                { label: 'العميل', value: 'سلمى الحوراني' },
+                { label: 'الزبون', value: 'سلمى الحوراني' },
                 { label: 'التسليم', value: 'اليوم 4:00 م' },
                 { label: 'الهاتف', value: '079 123 4567' },
                 { label: 'المنطقة', value: 'طبربور' },
@@ -1500,7 +1500,7 @@ const NOTIF_DEMO_IDS = {
             <KeyValueList
               items={[
                 { label: 'الدفعة المقدمة', value: <Money value="10" /> },
-                { label: 'طريقة الدفع', value: 'نقد' },
+                { label: 'طريقة الدفع', value: 'الكاش' },
               ]}
             />
           </Surface>
@@ -2946,7 +2946,7 @@ const NOTIF_DEMO_IDS = {
               «المؤشرات» (يُقرأ «لوحة المؤشرات») و«أدواتي» بأيقونتي
               insights وtools. اللمس حي: الزران يفتحان Toast. */}
           <div className="lab-row lab-row--full" data-ds-check="hero-headline">
-            <span className="lab-label">مبيعات اليوم — 192 بالزرين (لوحة المؤشرات)</span>
+            <span className="lab-label">مبيعات اليوم — 192 بالزرين (أرقام مشروعك)</span>
             <HeroSurface
               layout="headline"
               label="مبيعات اليوم"
@@ -2962,10 +2962,10 @@ const NOTIF_DEMO_IDS = {
               draft={[9.1, 8.4, 9.6, 8.8, 10.1, 9.4, 11.2]}
               actions={[
                 {
-                  label: 'المؤشرات',
-                  srLabel: 'لوحة المؤشرات',
+                  label: 'الأرقام',
+                  srLabel: 'أرقام مشروعك',
                   icon: <InsightsIcon size={20} />,
-                  onPress: () => setToastText('فتحت لوحة المؤشرات'),
+                  onPress: () => setToastText('فتحت أرقام مشروعك'),
                 },
                 {
                   label: 'أدواتي',
@@ -2981,7 +2981,7 @@ const NOTIF_DEMO_IDS = {
               زرين: التراكوتا يأخذ مكان الزرين (65) والحشوة السفلى 20
               — البطاقتان بالارتفاع نفسه 192. */}
           <div className="lab-row lab-row--full" data-ds-check="hero-headline-balance">
-            <span className="lab-label">رصيدك — 192 بلا زرين (لوحة المؤشرات)</span>
+            <span className="lab-label">رصيدك — 192 بلا زرين (أرقام مشروعك)</span>
             <HeroSurface
               layout="headline"
               label="رصيدك"
@@ -5270,7 +5270,7 @@ const NOTIF_DEMO_IDS = {
                 { value: 'delivery', label: 'توصيل' },
               ]}
               linkable={[
-                { value: 'm1', mode: 'movement', leading: <OrderIcon size={16} />, label: 'حركة · دفعة نقدية' },
+                { value: 'm1', mode: 'movement', leading: <OrderIcon size={16} />, label: 'حركة · دفعة كاش' },
                 { value: 'm2', mode: 'movement', leading: <OrderIcon size={16} />, label: 'حركة · تحويل للصندوق' },
                 { value: 'debt2', mode: 'debt', leading: <DebtIcon size={16} />, label: 'دين · عليك 20' },
                 { value: 'debt3', mode: 'debt', leading: <DebtIcon size={16} />, label: 'دين · لك 15' },
@@ -5359,7 +5359,7 @@ const NOTIF_DEMO_IDS = {
                 label="طلب 1175"
                 caption="سلمى الحوراني"
                 value={<Money value="45" />}
-                trailing={<StatusBadge tone="waiting" label="مجدول" />}
+                trailing={<StatusBadge tone="waiting" label="قادم" />}
                 onPress={() => openObjectSheet('idle')}
               />
             </Surface>
@@ -5490,9 +5490,7 @@ const NOTIF_DEMO_IDS = {
             />
           </div>
           {/* البطاقة بمبلغ (عيب المبلغ — أمر المالك 26/12): مسرح مستقل
-              باسم مختلف، كي يبقى مسرح القياس ضد النموذج هو الأول وحده.
-              المفاتيح مميزة عن مسرح الأصل (مفتاحا الأخوين المتطابقان
-              يفسدان مصالحة React فيترك القديم معلقاً). */}
+              باسم مختلف، كي يبقى مسرح القياس ضد النموذج هو الأول وحده. */}
           <div className="lab-row lab-row--full">
             <span className="lab-label">{t('notify.bannerAmountDemo')}</span>
             <Button variant="secondary" size="sm" onClick={() => { setBannerAmountGone(false); setBannerAmountRound((r) => r + 1); }}>{t('notify.replayBanner')}</Button>
@@ -6611,7 +6609,7 @@ const NOTIF_DEMO_IDS = {
               كشف «الموجود»)، ورأس الفرق الذي يتبدل بالسؤال، وقائمة الأسئلة،
               و«إنهاء» ثم نافذة النتيجة. */}
           <div className="lab-row lab-row--full" data-ds-check="manage-reconciliation">
-            <span className="lab-label">4.9 المطابقة</span>
+            <span className="lab-label">4.9 راجع فلوسك</span>
             <Surface>
               <span className="lab-name">{t('f.cash')}</span>
               <Well>

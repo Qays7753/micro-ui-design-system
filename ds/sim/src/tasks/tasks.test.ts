@@ -258,7 +258,7 @@ describe('SA5 · the progress label (§5.4.1)', () => {
   it('«3/17 · <جملة المهمة>» — the bar shows the done count with the current sentence', () => {
     let s = S();
     s = reducer(s, { type: 'task/start', index: 0 });
-    expect(taskBarLabel(TASKS, s.tasks.current, s.tasks.statuses)).toBe('0/17 · سجّل دفعة مقدمة بـ145.750 د دخلت حساب من سلمى الحوراني');
+    expect(taskBarLabel(TASKS, s.tasks.current, s.tasks.statuses)).toBe('0/17 · سجّل دفعة مقدمة بـ145.750 د دخلت الحساب من سلمى الحوراني');
     s = reducer(s, { type: 'task/succeed' });
     s = reducer(s, { type: 'task/succeed', index: 1 });
     s = reducer(s, { type: 'task/start', index: 2 });
