@@ -1,0 +1,37 @@
+/**
+ * StartArt.types.ts — لوحة الرسم في شاشات الدخول.
+ * النموذج المعتمد: 2-start (J01 إلى J16)، و7-login-360x640 للشاشات القصيرة.
+ */
+import type { HTMLAttributes, Ref } from 'react';
+/** أي رسم يظهر. */
+export type StartArtScene = 
+/** الترحيب بأجزائه السبعة: J01، J02، J10، J13، J14، J15. */
+'welcome'
+/** الهاتف والمفتاح: J03، J04. */
+ | 'account'
+/** من تطبيق آخر إلى المتصفح، والسهم: J16. */
+ | 'browser'
+/** صندوق المنتجات، بلا أي اسم عليه: J06. */
+ | 'project'
+/** السيارة وبطاقة السائق: J08. */
+ | 'driver'
+/** لوح المراجعة والساعة: J09. */
+ | 'review';
+/** ما تحت اللوحة. يغيّر ارتفاعها على الشاشة القصيرة (أقل من 700) وحدها. */
+export type StartArtSpace = 'default'
+/** الترحيب وتحته رسالة (J13، J14، J15): ‏304 بدل 316. */
+ | 'banner'
+/** ثلاث بطاقات تحت الرسم (J03): ‏116 بدل 160. */
+ | 'three-cards';
+export interface StartArtProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
+    /** أي رسم يظهر. */
+    scene: StartArtScene;
+    /** وصف واحد قصير لقارئ الشاشة. لا وصف لكل قطعة. */
+    label: string;
+    /** ما تحت اللوحة. الافتراضي `default`. */
+    space?: StartArtSpace;
+    /** يوقف كل حركة فوراً في مكانها: نافذة Google مفتوحة، أو التطبيق في الخلفية. */
+    paused?: boolean;
+    /** React 19: المرجع خاصية، على الجذر. */
+    ref?: Ref<HTMLDivElement>;
+}

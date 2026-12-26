@@ -1,0 +1,37 @@
+<!doctype html>
+<html dir="rtl" lang="ar"><head><meta charset="utf-8">
+<title>ds-signal bad-micro-logo-drawing fixture</title>
+<style>
+  body { margin: 0; background: #E8ECEF; }
+  .terra-line { stroke: #D97757; stroke-width: 2; fill: none; }
+  .terra-dot { fill: #D97757; }
+</style>
+</head><body>
+  <!-- R6 (micro-r6، القرار 93): حوامل الشعار الجديد معفاة كالقديم، لكن
+       الإعفاء مربوط برسم الشعار نفسه (svg.mds-micro-logo-symbol). رسم
+       أجنبي مهرّب داخل الحامل ليس الشعار ويبقى مخالفاً — كما يثبت
+       bad-mark-drawing للقديم. -->
+
+  <!-- rogue polyline inside .mds-micro-logo (its svg is not the symbol) -->
+  <div class="mds-micro-logo">
+    <svg viewBox="0 0 80 24" width="80" height="24" aria-hidden="true">
+      <polyline class="terra-line" points="4,18 40,10 76,8"></polyline>
+    </svg>
+  </div>
+
+  <!-- rogue dot inside .mds-micro-logo-opening (its svg is not the symbol) -->
+  <div class="mds-micro-logo-opening">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+      <circle class="terra-dot" cx="12" cy="12" r="6"></circle>
+    </svg>
+  </div>
+
+  <!-- rogue polyline inside .mds-micro-logo-moving (its svg is not the symbol) -->
+  <div class="mds-micro-logo-layer">
+    <span class="mds-micro-logo-moving">
+      <svg viewBox="0 0 80 24" width="80" height="24" aria-hidden="true">
+        <polyline class="terra-line" points="4,8 76,18"></polyline>
+      </svg>
+    </span>
+  </div>
+</body></html>

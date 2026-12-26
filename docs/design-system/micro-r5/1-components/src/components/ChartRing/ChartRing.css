@@ -1,0 +1,152 @@
+/**
+ * ChartRing.css — منقول من MICRO-DASHBOARD.html. القطر 160، والسمك 21.
+ * القطر بوحدة rem: يكبر مع الخط الكبير، حتى عرض البطاقة.
+ */
+.mds-chart-ring-figure {
+  position: relative;
+  inline-size: min(100%, var(--mds-size-chart-ring, 10rem));
+  aspect-ratio: 1;
+  margin: var(--mds-layout-chart-title-gap, 14px) auto 0;
+}
+
+.mds-chart-ring-art {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.mds-chart-ring-slice {
+  stroke-width: 4;
+  stroke-linejoin: round;
+  transition: opacity var(--mds-motion-duration-sm, 200ms);
+}
+
+.mds-chart-ring-slice--whole {
+  fill: none;
+  stroke-width: 26;
+}
+
+.mds-chart-ring-slice--faded {
+  opacity: .25;
+}
+
+.mds-chart-ring-empty {
+  fill: none;
+  stroke: var(--mds-color-track, #DDE2E6);
+  stroke-width: 26;
+}
+
+/* حركة الدخول: الحلقة تكتمل مرة واحدة، من أعلى. */
+@keyframes mds-chart-ring-sweep {
+  from { stroke-dashoffset: 566; }
+  to { stroke-dashoffset: 0; }
+}
+
+.mds-chart-ring-sweep {
+  fill: none;
+  stroke: #FFFFFF; /* قناع: أبيض = ظاهر. ليس لوناً في الشاشة. */
+  stroke-width: 34;
+  stroke-dasharray: 566;
+  animation: mds-chart-ring-sweep var(--mds-motion-chart-ring, 1000ms) var(--mds-motion-ease-chart-draw, cubic-bezier(.5, 0, .2, 1)) both;
+}
+
+.mds-chart-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  text-align: center;
+}
+
+.mds-chart-ring-total {
+  font-size: var(--mds-type-chart-ring-total-size, 1.5rem);
+  line-height: var(--mds-type-chart-ring-total-line, 2rem);
+  white-space: nowrap;
+}
+
+.mds-chart-ring-total--step-2 { font-size: var(--mds-type-chart-ring-total-2-size, 1.25rem); }
+.mds-chart-ring-total--step-3 { font-size: var(--mds-type-body-size, 1rem); }
+
+.mds-chart-ring-label {
+  color: var(--mds-color-text-secondary, #5B666C);
+  font-size: var(--mds-type-caption-size, .8125rem);
+  line-height: var(--mds-type-body-strong-line, 1.5rem);
+}
+
+/* ── الصفوف ── */
+.mds-chart-ring-rows {
+  margin: var(--mds-space-12, 12px) calc(-1 * var(--mds-space-16, 16px))
+    calc(-1 * var(--mds-layout-chart-card-padding-block, 18px));
+  padding: 0;
+  overflow: hidden;
+  border-end-start-radius: var(--mds-radius-money-tile, 20px);
+  border-end-end-radius: var(--mds-radius-money-tile, 20px);
+  list-style: none;
+}
+
+.mds-chart-kit-card .mds-chart-ring-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--mds-space-8, 8px);
+  inline-size: 100%;
+  min-block-size: var(--mds-size-touch-min, 48px);
+  padding: var(--mds-space-4, 4px) var(--mds-space-16, 16px);
+  border-block-start: 1px solid var(--mds-color-line-table, #E3E7EA);
+  text-align: start;
+}
+
+.mds-chart-kit-card .mds-chart-ring-row[aria-pressed='true'] {
+  background-color: var(--mds-color-status-neutral-bg, #EEF1F3);
+}
+
+.mds-chart-ring-swatch {
+  flex: none;
+  inline-size: var(--mds-size-swatch, 12px);
+  block-size: var(--mds-size-swatch, 12px);
+  border-radius: var(--mds-radius-2xs, 4px);
+}
+
+.mds-chart-ring-name {
+  flex: 1;
+  font-weight: 500;
+}
+
+.mds-chart-ring-change {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-layout-chart-change-gap, 3px);
+  font-size: var(--mds-type-caption-size, .8125rem);
+  font-weight: 600;
+  line-height: var(--mds-type-caption-line, 1.25rem);
+  white-space: nowrap;
+}
+
+.mds-chart-ring-change--bad { color: var(--mds-color-status-problem-fg, #B3261E); }
+.mds-chart-ring-change--good { color: var(--mds-color-status-done-fg, #0E7550); }
+
+.mds-chart-ring-arrow {
+  flex: none;
+  inline-size: var(--mds-size-icon-14, 14px);
+  block-size: var(--mds-size-icon-14, 14px);
+}
+
+.mds-chart-ring-amount {
+  margin-inline-start: auto;
+  min-inline-size: var(--mds-size-chart-ring-amount, 4.375rem);
+  text-align: end;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-chart-ring-sweep {
+    animation: none;
+  }
+
+  .mds-chart-ring-slice {
+    transition: none;
+  }
+}

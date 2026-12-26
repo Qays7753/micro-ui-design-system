@@ -1,0 +1,181 @@
+export declare const V: {
+    readonly curve: {
+        readonly power: 3;
+        readonly settleDecay: 6.2;
+        readonly settleTurns: 0.675;
+        readonly settleSoftTurns: 0.783;
+    };
+    readonly joinMs: 220;
+    readonly joinLongMs: 300;
+    readonly maxFrameMs: 50;
+    readonly pinStepMs: 8;
+    readonly listenAttackMs: 50;
+    readonly travel: {
+        readonly startMs: 400;
+        readonly armMs: 380;
+        readonly openMs: 440;
+        readonly openDailyMs: 360;
+        readonly followMs: 22;
+        readonly spread: 10;
+        readonly spreadRatio: 0.6;
+        readonly climb: 0.86;
+        readonly land: 2.5;
+        readonly landLeadMs: 60;
+        readonly landStepMs: 35;
+        readonly landTailMs: 110;
+    };
+    readonly openFirst: {
+        readonly seed: 32;
+        readonly seedMs: 260;
+        readonly moveAtMs: 360;
+        readonly moveMs: 230;
+        readonly stretchAtMs: 540;
+        readonly stretchMs: 220;
+        readonly stretchEndMs: 860;
+        readonly bornTopAtMs: 690;
+        readonly bornLeftAtMs: 850;
+        readonly bornBottomAtMs: 1010;
+        readonly bornMs: 270;
+        readonly bornWidenMs: 170;
+        readonly bornFrom: 134;
+        readonly bornOver: 7;
+        readonly bornOverAtMs: 190;
+        readonly bornOverMs: 150;
+        readonly closeAtMs: 1200;
+        readonly closeMs: 190;
+        readonly close: 5;
+        readonly closeTopAtMs: 1240;
+        readonly closeTopMs: 180;
+        readonly closeTop: 3;
+        readonly symbolMs: 1420;
+        readonly nameAtMs: 1180;
+        readonly nameMs: 420;
+        readonly nameRevealMs: 440;
+        readonly nameShift: 90;
+        readonly nameHidden: 72;
+        readonly departAtMs: 1750;
+    };
+    readonly openReturn: {
+        readonly appearMs: 110;
+        readonly openAtMs: 230;
+        readonly openMs: 490;
+        readonly closed: 5;
+        readonly slide: 10;
+        readonly slideMs: 470;
+        readonly symbolMs: 720;
+        readonly nameAtMs: 560;
+        readonly nameMs: 440;
+        readonly nameShowMs: 50;
+        readonly nameShowLeadMs: 30;
+        readonly nameShift: 860;
+        readonly nameBackLeadMs: 60;
+        readonly nameBackMs: 230;
+        readonly nameGoneAtMs: 150;
+        readonly nameGoneMs: 25;
+        readonly departAtMs: 1200;
+    };
+    readonly openDaily: {
+        readonly nameFadeMs: 120;
+        readonly departAtMs: 60;
+    };
+    readonly opening: {
+        readonly dotsAtMs: 330;
+        readonly dotsMs: 150;
+        readonly dotsDrop: 46;
+        readonly nameFadeMs: 170;
+        readonly nameEdge: 25;
+        readonly pageAtMs: 90;
+        readonly pageMs: 260;
+        readonly reducedDepartAtMs: 500;
+        readonly reducedMs: 300;
+        readonly reducedPageAt: 0.4;
+        readonly splashMs: 200;
+    };
+    readonly invite: {
+        readonly tight: 21;
+        readonly tightMs: 180;
+        readonly openMs: 340;
+        readonly burst: 17;
+        readonly burstAtMs: 190;
+        readonly burstMs: 350;
+        readonly burstStepMs: 30;
+        readonly lookX: 22;
+        readonly lookY: 16;
+        readonly lookAtMs: 480;
+        readonly lookMs: 180;
+        readonly backAtMs: 880;
+        readonly backMs: 200;
+    };
+    readonly start: {
+        readonly lookY: 26;
+        readonly lookAtMs: 470;
+        readonly lookMs: 160;
+        readonly backAtMs: 880;
+        readonly backMs: 180;
+    };
+    readonly holdPress: {
+        readonly tight: 20;
+        readonly tightMs: 300;
+        readonly longMs: 420;
+    };
+    readonly arm: {
+        readonly open: 42;
+        readonly openMs: 340;
+    };
+    readonly wait: {
+        readonly open: 40;
+        readonly openMs: 340;
+    };
+    readonly saved: {
+        readonly tight: 21;
+        readonly tightMs: 170;
+        readonly openMs: 350;
+    };
+    readonly answer: {
+        readonly tight: 25;
+        readonly tightMs: 140;
+        readonly openMs: 280;
+    };
+    readonly think: {
+        readonly turnMs: 860;
+        readonly reach: 21;
+        readonly rampMs: 220;
+        readonly phase: 0.6;
+        readonly reducedStepMs: 600;
+        readonly reducedTint: 0.45;
+    };
+    readonly listen: {
+        readonly rest: 40;
+        readonly talk: 29;
+        readonly reach: 25;
+        readonly push: 6;
+        readonly beatMs: 640;
+        readonly rise: 0.32;
+        readonly wakeMs: 240;
+        readonly calmMs: 320;
+        readonly floor: 0.06;
+        readonly ringNear: 9;
+        readonly ringReach: 27;
+        readonly ringGain: 0.85;
+        readonly ringAttack: 7;
+        readonly ringRest: 13;
+        readonly ringRestOpacity: 0.42;
+        readonly ringStroke: 5;
+        readonly reducedTint: 0.34;
+    };
+    readonly write: {
+        readonly showAtMs: 140;
+        readonly showMs: 120;
+        readonly firstAtMs: 220;
+        readonly firstMs: 480;
+        readonly nextAtMs: 770;
+        readonly nextMs: 380;
+        readonly hopMs: 35;
+        readonly hopShowMs: 50;
+        readonly leaveAtMs: 40;
+        readonly leaveMs: 130;
+        readonly easeShare: 0.35;
+        readonly overshootStart: 3;
+        readonly overshootEnd: 4;
+    };
+};
