@@ -37,6 +37,8 @@ import {
   InlineBanner,
   NavDeliveryIcon,
   NavFinanceIcon,
+  ArrowBackIcon,
+  ArrowSquareOutIcon,
   MicroLogo,
   NavMarketIcon,
   NavOrdersIcon,
@@ -119,8 +121,9 @@ function BackButton({ onBack }: { onBack: () => void }) {
   return (
     <div className="sim-start-back">
       <IconButton label={ar['button.back'].text} onPress={onBack}>
-        {/* السهم من مكتبة ds (Phosphor) — لا حروف مكان الأيقونات. */}
-        <BackIcon />
+        {/* النموذج (2-start J04/J05): سهم كامل «→» من Phosphor
+            (arrow-right خام — في RTL يشير يمينًا)، لا caret. */}
+        <ArrowBackIcon />
       </IconButton>
     </div>
   );
@@ -490,7 +493,10 @@ export function StartFlow({
           scroll
           back={
             <div className="sim-start-backflow">
-              <IconButton label={ar['button.back'].text} onPress={() => setScreen('welcome')} />
+              <IconButton label={ar['button.back'].text} onPress={() => setScreen('welcome')}>
+                {/* النموذج J05: سهم الرجوع نفسه «→». */}
+                <ArrowBackIcon />
+              </IconButton>
             </div>
           }
           fixed={
@@ -698,7 +704,8 @@ export function StartFlow({
             primary={{
               /* النموذج J04: أيقونة سهم صاعد يمين على الزر. */
               label: START_TEXTS.createAccount.open,
-              leading: <ArrowUpRightIcon />,
+              /* النموذج J04: مربع يخرج منه سهم (ArrowSquareOut). */
+              leading: <ArrowSquareOutIcon />,
               onPress: () => undefined,
             }}
             links={[

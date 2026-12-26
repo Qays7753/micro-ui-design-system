@@ -19,9 +19,9 @@
   "surface-edge-resolved": "rgb(213, 220, 224)"
  },
  "rules": {
+  "track-dot-keyframe": "var(--mds-color-track)",
   "duration-label-color": "var(--mds-color-text-primary)",
   "hero-badge-margin": "var(--mds-space-2)",
-  "track-dot-keyframe": "var(--mds-color-track)",
   "fund-badge-margin": "var(--mds-space-2)",
   "contact-sheet-border": "var(--mds-border-hairline) solid var(--mds-color-line-table)"
  },
@@ -33,7 +33,7 @@
    "background-color": "rgb(255, 255, 255)",
    "rect": {
     "x": 326,
-    "y": 59939.65625,
+    "y": 67122.65625,
     "w": 16,
     "h": 16
    }
@@ -46,7 +46,7 @@
    "color": "rgb(138, 149, 155)",
    "rect": {
     "x": 240,
-    "y": 113061.359375,
+    "y": 136765.09375,
     "w": 104,
     "h": 72
    }
@@ -59,7 +59,7 @@
    "color": "rgb(16, 23, 25)",
    "rect": {
     "x": 229,
-    "y": 110687.359375,
+    "y": 134391.09375,
     "w": 82,
     "h": 72
    }
@@ -74,7 +74,7 @@
    "border-top-color": "rgb(227, 231, 234)",
    "rect": {
     "x": 33,
-    "y": 107453.359375,
+    "y": 131157.09375,
     "w": 294,
     "h": 57
    }
@@ -85,7 +85,7 @@
    "background-color": "rgb(221, 226, 230)",
    "rect": {
     "x": 51,
-    "y": 52910.65625,
+    "y": 60093.65625,
     "w": 6,
     "h": 6
    }
@@ -96,7 +96,7 @@
    "border-top-color": "rgb(221, 226, 230)",
    "rect": {
     "x": 54,
-    "y": 52912.65625,
+    "y": 60095.65625,
     "w": 84,
     "h": 2
    }
@@ -107,7 +107,7 @@
    "color": "rgb(16, 23, 25)",
    "rect": {
     "x": 16,
-    "y": 21127,
+    "y": 24132,
     "w": 328,
     "h": 20
    }
@@ -118,7 +118,7 @@
    "color": "rgb(16, 23, 25)",
    "rect": {
     "x": 16,
-    "y": 14603,
+    "y": 17608,
     "w": 328,
     "h": 20
    }
@@ -129,7 +129,7 @@
    "color": "rgb(16, 23, 25)",
    "rect": {
     "x": 16,
-    "y": 21571,
+    "y": 24576,
     "w": 328,
     "h": 20
    }
@@ -140,7 +140,7 @@
    "color": "rgb(16, 23, 25)",
    "rect": {
     "x": 16,
-    "y": 22059,
+    "y": 25064,
     "w": 328,
     "h": 20
    }
@@ -151,7 +151,7 @@
    "color": "rgb(16, 23, 25)",
    "rect": {
     "x": 16,
-    "y": 22243,
+    "y": 25248,
     "w": 328,
     "h": 20
    }
@@ -163,7 +163,7 @@
    "row-gap": "2px",
    "rect": {
     "x": 166,
-    "y": 33399,
+    "y": 40342,
     "w": 144,
     "h": 28
    }
@@ -174,7 +174,7 @@
    "margin-inline-start": "2px",
    "rect": {
     "x": 141,
-    "y": 41773,
+    "y": 48932,
     "w": 75,
     "h": 24
    }
