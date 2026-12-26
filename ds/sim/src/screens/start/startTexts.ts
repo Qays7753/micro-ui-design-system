@@ -71,6 +71,100 @@ export const START_SCREEN_ORDER = [
   'browser',
   'roles',
   'projectName',
+  // conf98 الجزء 2 — الشاشات السبع الباقية (خلف المفتاح)
+  'noAccount',
+  'createAccount',
+  'firstOpen',
+  'driverStart',
+  'driverWait',
+  'sharedPhone',
+  'signedOut',
 ] as const;
+
+/** كلمات الشاشات السبع (micro-r3-1/1-words/models/MICRO-START-journey.html
+ *  حرفياً — J03/J04/J07/J08/J09/J12/J13). */
+export const START_SCREENS_TEXTS = {
+  noAccount: {
+    title: 'ليس عندك حساب Google؟',
+    line: 'اختر ما يناسبك، ونساعدك خطوة بخطوة.',
+    rows: [
+      {
+        title: 'ربما عندك حساب ولا تعرف',
+        line: 'إن كنت تنزّل التطبيقات من متجر Play، فعندك حساب. جرّب الدخول به.',
+      },
+      { title: 'أنشئ حساباً جديداً', line: 'مجاني، ويكفيك رقم هاتفك أو بريدك.' },
+      { title: 'نسيت كلمة السر', line: 'تسترجع حسابك من صفحة Google.' },
+    ],
+    browse: 'تصفّح بلا حساب',
+  },
+  createAccount: {
+    title: 'أنشئ حساب Google',
+    line: 'تفتح صفحة Google، ثم ترجع إلى هنا.',
+    steps: [
+      'اكتب اسمك وتاريخ ميلادك',
+      'اختر بريداً جديداً — أو استعمل بريدك الحالي أو رقم هاتفك.',
+      'ضع كلمة سر، واحفظها عندك — لا يراها مايكرو أبداً.',
+    ],
+    open: 'افتح صفحة Google',
+    send: 'أرسل الخطوات لمن يساعدك',
+  },
+  firstOpen: {
+    screenLabel: 'مشروعي الآن',
+    project: 'ورشة الياسمين',
+    line: 'من أين تحب أن تبدأ؟',
+    tiles: [
+      { label: 'سجّل أول طلب', line: 'يظهر في التقويم بموعده.' },
+      { label: 'اسأل مايكرو', line: 'اكتب أو تكلّم.' },
+    ],
+    amountTitle: 'كم معك الآن؟',
+    amountLine: 'اكتب المبلغ متى شئت.',
+    amountAction: 'اكتبه',
+  },
+  driverStart: {
+    title: 'وصّل لأصحاب المشاريع',
+    line: 'تحدد أسعارك وأيامك، والأجرة لك كاملة.',
+    gearTitle: 'جهّز هذه قبل أن تبدأ',
+    gear: [
+      'صورة شخصية واضحة لوجهك',
+      'هويتك ورقمك الوطني',
+      'رخصة القيادة',
+      'رخصة السيارة، ورقم اللوحة',
+    ],
+    time: 'نحو 10 دقائق. ثم تراجع الإدارة طلبك وتتصل بك.',
+    apply: 'ابدأ التقديم',
+    later: 'ليست معي الآن، أكمل لاحقاً',
+  },
+  driverWait: {
+    title: 'نراجع طلبك الآن',
+    line: 'رقمك كسائق 1042. اذكره إن اتصلت بنا.',
+    steps: [
+      { label: 'أرسلت طلبك', line: 'اليوم، 10:42 ص', done: true },
+      { label: 'نراجع أوراقك', line: 'نتصل بك على رقم حسابك.', done: false },
+      { label: 'تستقبل أول حجز', line: 'يصلك إشعار حين تُقبل.', done: false },
+    ],
+    notify: 'فعّل الإشعارات',
+    browse: 'تصفّح السوق',
+  },
+  sharedPhone: {
+    name: 'سلمى الحوراني',
+    email: 'sa•••@gmail.com',
+    project: 'ورشة الياسمين',
+    hideAmounts: 'أخفِ المبالغ',
+    settings: 'إعدادات الحساب',
+    help: 'المساعدة',
+    switchAccount: 'بدّل الحساب',
+    signOut: 'سجّل الخروج',
+    note: 'هاتف مشترك؟ سجّل الخروج حين تنتهي.',
+  },
+  signedOut: {
+    title: 'شغلك كله،',
+    title2: 'في مكان واحد',
+    banner: 'خرجت. لا يظهر شيء من حسابك هنا.',
+    continue: 'المتابعة باستخدام Google',
+    browse: 'تصفّح بلا حساب',
+    noAccount: 'ليس عندي حساب',
+    terms: 'بالمتابعة توافق على الشروط وسياسة الخصوصية',
+  },
+} as const;
 
 export type StartScreenId = (typeof START_SCREEN_ORDER)[number];

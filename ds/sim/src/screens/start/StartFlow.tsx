@@ -26,6 +26,15 @@ import optionDriver from './art/option-driver.svg?raw';
 import optionProject from './art/option-project.svg?raw';
 import optionSupplier from './art/option-supplier.svg?raw';
 import { START_TEXTS, type StartScreenId } from './startTexts';
+import {
+  J03Screen,
+  J04Screen,
+  J07Screen,
+  J08Screen,
+  J09Screen,
+  J12Screen,
+  J13Screen,
+} from './StartFlowScreens';
 
 const ART: Record<(typeof START_TEXTS.roles.choices)[number]['art'], string> = {
   'option-ask': optionAsk,
@@ -68,7 +77,9 @@ export function StartFlow({ startScreen = 'welcome' }: { startScreen?: StartScre
           <GoogleSignInSlot size="md" />
           <div className="sim-start-links">
             <Button variant="text" onPress={() => setScreen('browser')}>{START_TEXTS.welcome.browse}</Button>
-            <Button variant="text" onPress={() => setScreen('roles')}>{START_TEXTS.welcome.noAccount}</Button>
+            {/* رحلة الدخول (conf98 الجزء 2): «ليس عندي حساب»
+                يفتح J03 — الشاشة الحقيقية للرحلة. */}
+            <Button variant="text" onPress={() => setScreen('noAccount')}>{START_TEXTS.welcome.noAccount}</Button>
           </div>
           <p className="sim-start-terms">{START_TEXTS.welcome.terms}</p>
           {/* محاكاة الحالات: أزرار وصول لا تظهر إلا في المحاكاة */}
@@ -184,7 +195,18 @@ export function StartFlow({ startScreen = 'welcome' }: { startScreen?: StartScre
           <Button
             variant="primary"
             disabled={picked.length === 0}
-            onPress={() => setScreen(picked.includes('owner') ? 'projectName' : 'browser')}
+            /* رحلة الدخول (conf98 الجزء 2): صاحب المشروع ينشئ
+               مشروعه (J06) ثم أول شاشة (J07)، والسائق يفتح
+               تجهيزاته (J08) ثم انتظار القبول (J09). */
+            onPress={() =>
+              setScreen(
+                picked.includes('owner')
+                  ? 'projectName'
+                  : picked.includes('driver')
+                    ? 'driverStart'
+                    : 'browser',
+              )
+            }
           >
             {START_TEXTS.roles.continue}
           </Button>
@@ -210,14 +232,62 @@ export function StartFlow({ startScreen = 'welcome' }: { startScreen?: StartScre
             onPress={() => {
               setCreating(true);
               setFailed(false);
-              // محاكاة: لا شبكة — نجاح فوري
-              window.setTimeout(() => setCreating(false), 600);
+              // محاكاة: لا شبكة — نجاح فوري، ثم أول شاشة
+              // (J07) تفتح الرحلة الحقيقية بعد إنشاء المشروع.
+              window.setTimeout(() => {
+                setCreating(false);
+                setScreen('firstOpen');
+              }, 600);
             }}
           >
             {creating ? START_TEXTS.projectName.creating : START_TEXTS.projectName.create}
           </Button>
         </div>
       )}
+      {screen === 'noAccount' ? (
+        <J03Screen
+          onBack={back}
+          onBrowse={() => setScreen('browser')}
+          onCreate={() => setScreen('createAccount')}
+        />
+      ) : null}
+
+      {screen === 'createAccount' ? (
+        <J04Screen onBack={() => setScreen('noAccount')} />
+      ) : null}
+
+      {screen === 'firstOpen' ? (
+        <J07Screen
+          onFirstOrder={() => undefined}
+          onAsk={() => undefined}
+        />
+      ) : null}
+
+      {screen === 'driverStart' ? (
+        <J08Screen
+          onBack={() => setScreen('roles')}
+          onApply={() => setScreen('driverWait')}
+        />
+      ) : null}
+
+      {screen === 'driverWait' ? (
+        <J09Screen onBack={() => setScreen('roles')} />
+      ) : null}
+
+      {screen === 'sharedPhone' ? (
+        <J12Screen
+          onBack={() => setScreen('welcome')}
+          onSignedOut={() => setScreen('signedOut')}
+        />
+      ) : null}
+
+      {screen === 'signedOut' ? (
+        <J13Screen
+          onSignedIn={() => setScreen('welcome')}
+          onBrowse={() => setScreen('browser')}
+          onNoAccount={() => setScreen('noAccount')}
+        />
+      ) : null}
     </div>
   );
 }
