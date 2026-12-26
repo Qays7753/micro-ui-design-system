@@ -3053,6 +3053,44 @@ button.sim-later--tap {
 
 
 
+/* V02 (.sg في النموذج): مفتاح «من أين؟» — نصفان متساويان */
+.sim-edit-seg {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  background: var(--mds-color-track);
+  border-radius: var(--mds-radius-md);
+  padding: var(--mds-space-4);
+}
+
+.sim-edit-seg__btn {
+  min-block-size: var(--mds-size-control-sm-touch, 44px);
+  border-radius: 9px; /* .sg button في النموذج */
+  font: inherit;
+  font-weight: 500;
+  color: inherit;
+  background: none;
+  border: 0;
+}
+
+.sim-edit-seg__btn--on {
+  background: var(--mds-color-surface);
+  font-weight: 600;
+}
+
+/* V02/V04 (.sf.cg في النموذج): صفوف «بعد الحفظ» داخل بطاقة بيضاء —
+   العنوان فوقها خارجها (.ct) */
+.sim-edit-after .mds-before-after-heading {
+  margin-block-start: var(--mds-space-16);
+}
+
+.sim-edit-after .mds-before-after-rows {
+  background: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-lg);
+  padding: var(--mds-space-4) var(--mds-space-16);
+}
+
 /* V01/V02/V05 (.act في النموذج): الشريط السفلي الأبيض — فاصل شعري
    فوقه وعرض كامل (يخرج من حشوة جسم الورقة) ويثبت أسفلها، والزران
    بعرضين متساويين. */
@@ -3526,4 +3564,64 @@ button.sim-later--tap {
   background: var(--mds-color-surface);
   border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
   border-radius: var(--mds-radius-lg);
+}
+
+/* F07: «غير معروف» — سطر المجموع وبطاقة الحساب (بلا أرقام) */
+.sim-funds-unknown {
+  color: var(--mds-color-text-secondary);
+  font-size: 0.72em;
+}
+
+.sim-funds-unknown--tile {
+  font-family: var(--mds-font-text);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+}
+
+/* F03: ورقة «أضف الحساب» */
+.sim-funds-add-hint {
+  margin: 0 0 var(--mds-space-12);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-funds-add-unknown {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--mds-size-control-sm-touch, 48px);
+}
+
+/* V07: صف «كيف كانت قبل التعديل» — بطاقة مستقلة تحت الأسطر بأيقونة
+   النموذج (ساعة تدور عكساً) وسهم النهاية و«عُدّلت مرتين» سطراً ثانياً */
+.sim-edit-history-row {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-12);
+  width: 100%;
+  min-block-size: var(--mds-size-row-plain);
+  padding: var(--mds-space-10) var(--mds-space-16);
+  margin-block-start: var(--mds-space-12);
+  border-radius: var(--mds-radius-lg);
+  background: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.sim-edit-history-row__text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.sim-edit-history-row__text b {
+  font-weight: 500;
+}
+
+.sim-edit-history-row__text small {
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
 }

@@ -10,7 +10,6 @@ import {
   AmountField,
   BeforeAfter,
   Button,
-  SegmentedControl,
   Money,
   MovementRow,
   Sheet,
@@ -178,17 +177,26 @@ export function EditMovementSheet({ id, onDismiss }: { id: string; onDismiss: ()
       <div className="sim-edit-fields">
         <AmountField label="المبلغ" value={amount} onChange={setAmount} state={amountValid ? 'idle' : 'error'} caption={amountValid ? undefined : 'اكتب مبلغاً أكبر من صفر'} />
         {movement.type !== 'transfer' ? (
+          /* V02 (.sg في النموذج): المفتاح نصفان متساويان — track أرضية
+             بشعية 4 وحشيّة، والجزء المختار أبيض بوزن 600، وارتفاع
+             الجزء 44. (خ8 في المكتبة تجعل الخانات بعرض محتواها — عقد
+             المكتبة المفتوح لا يغطي هذا المفتاح، فهو تركيب الشاشة.) */
           <div className="sim-edit-field">
             <small>من أين؟</small>
-            <SegmentedControl
-              label="من أين؟"
-              leading={[
-                { value: 'cash', label: FUND_CARD_NAME.cash },
-                { value: 'account', label: FUND_CARD_NAME.account },
-              ]}
-              value={fund}
-              onChange={(v) => setFund(v as FundId)}
-            />
+            <div className="sim-edit-seg" role="radiogroup" aria-label="من أين؟">
+              {(['cash', 'account'] as const).map((f) => (
+                <button
+                  key={f}
+                  type="button"
+                  className={fund === f ? 'sim-edit-seg__btn sim-edit-seg__btn--on' : 'sim-edit-seg__btn'}
+                  aria-checked={fund === f}
+                  role="radio"
+                  onClick={() => setFund(f)}
+                >
+                  {FUND_CARD_NAME[f]}
+                </button>
+              ))}
+            </div>
           </div>
         ) : null}
         <div className="sim-edit-field">
@@ -197,13 +205,17 @@ export function EditMovementSheet({ id, onDismiss }: { id: string; onDismiss: ()
         </div>
       </div>
 
-      {/* §1: لا يُحفظ شيء قبل أن ترى أثره — يتبدل مع كل رقم تكتبه */}
-      <BeforeAfter
-        heading="بعد الحفظ"
-        items={unchanged ? [] : rows}
-        balancesHidden={state.amountsHidden}
-        belowZeroHint="ربما نسيت تسجيل شيء دخل الكاش."
-      />
+      {/* §1: لا يُحفظ شيء قبل أن ترى أثره — يتبدل مع كل رقم تكتبه؛
+          الصفوف داخل بطاقة بيضاء كما في النموذج (.sf.cg) والعنوان
+          فوقها خارجها (.ct). */}
+      <div className="sim-edit-after">
+        <BeforeAfter
+          heading="بعد الحفظ"
+          items={unchanged ? [] : rows}
+          balancesHidden={state.amountsHidden}
+          belowZeroHint="ربما نسيت تسجيل شيء دخل الكاش."
+        />
+      </div>
       {/* V02 (.act): زر الحفظ في الشريط السفلي الأبيض */}
       <div className="sim-edit-act">
         <Button
@@ -349,9 +361,11 @@ export function EditBlockedSheet({ id, blockedId, onDismiss }: { id: string; blo
           onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${blockedId}` })}
         />
       </Surface>
-      <div className="sim-sheet__gap" />
-      <Button variant="secondary" onPress={onDismiss}>رجوع</Button>
-      {/* id يبقى للسياق — يرجع المستخدم إلى نموذجه وما كتبه باقياً */}
+      {/* V09 (.act + .bt.s): «رجوع» أبيض بحد في الشريط السفلي الأبيض —
+          يرجع المستخدم إلى نموذجه وما كتبه باقياً. */}
+      <div className="sim-install-act--white">
+        <Button variant="secondary" mode="canvas" onPress={onDismiss}>رجوع</Button>
+      </div>
       <span className="sim-visually-hidden">{id}</span>
     </Sheet>
   );

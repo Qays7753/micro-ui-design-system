@@ -463,6 +463,12 @@ export interface SimState {
    *  المال كله في الكاش ومكان الحساب إطار متقطع «افصل الحساب» —
    *  حركات الحساب القديمة تبقى باسمه. */
   fundsMerged?: boolean;
+  /** F02/F03: الحساب لم يُضَف بعد — مكانه إطار متقطع «أضف الحساب»
+   *  والصفحة تعمل بالكاش وحده. */
+  fundsAccountMissing?: boolean;
+  /** F07: رصيد الحساب غير معروف (أُضيف بـ«لا أعرف الآن») — بطاقته
+   *  «غير معروف» والمجموع كذلك، و«ادمج الصندوقين» يفتح المراجعة. */
+  fundsAccountUnknown?: boolean;
   /** قص الصورة (MICRO-HELP-PHOTO-INSTALL §2 — أمر المالك 27/12/2026):
    *  الصورة المقصوصة 512×512 تُحفظ على الجهاز (data URL) وتبقى بعد
    *  إعادة الفتح — شريحة محفوظة (لا تُمسح مع ui العابر). */
@@ -700,6 +706,11 @@ export type SimAction =
   /* قص الصورة (MICRO-HELP-PHOTO-INSTALL §2): حفظ المقصوص — يبقى بعد
    *  إعادة الفتح (شريحة محفوظة). */
   | { type: 'photos/set'; target: 'project' | 'person'; dataUrl: string | null }
+  /* F03: إضافة الحساب — بمبلغ معلوم (حركة افتتاح على الحساب) أو بلا
+   *  (رصيد غير معروف F07). */
+  | { type: 'funds/addAccount'; amount: number | null }
+  /* F07: كتابة رصيد الحساب بعد «غير معروف» — حركة افتتاح تحسمه. */
+  | { type: 'funds/writeAccountBalance'; amount: number }
   | { type: 'order/save'; input: OrderInput }
   | { type: 'order/edit'; id: string; patch: Partial<{ customer: string | null; content: string | null; price: number | null; dueDate: string | null; lines: OrderInput['lines'] }> }
   | { type: 'order/deliver'; id: string }
