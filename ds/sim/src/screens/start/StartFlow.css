@@ -1,91 +1,44 @@
 /**
- * StartFlow.css — تنسيق رحلة الدخول (خلف START_FLOW_READY).
- * كل القيم من رموز المحاكاة القائمة في sim.css أو رموز ds.
+ * StartFlow.css — رحلة الدخول، نسخة من نماذج design-kit/2-start
+ * (390×844). كل القيم من رموز المحاكاة المقابلة لقياسات النموذج
+ * (جولة التطابق، conf98): الرسم من الحافة إلى الحافة ومن أعلى
+ * الشاشة، هامش المحتوى 24، المحاذاة إلى البداية، الزر الأساسي
+ * 342×52 مثبت أسفل، والشريط العلوي وزر التجاوز للمحاكاة وحدها.
+ *
+ * الأصناف sim-* (bar/dev) للمحاكاة وحدها ولا تحجب زرًا من
+ * التصميم (الشريط تحت الشاشة بارتفاع لمس 48).
  */
+
+/* ── سطح الرحلة ──────────────────────────────────────── */
+
 .sim-start {
   display: flex;
   flex-direction: column;
-  min-block-size: 100%;
+  block-size: 100%;
   background: var(--mds-color-surface);
+  overflow: hidden;
+  position: relative;
 }
 
-.sim-start-j01,
-.sim-start-j02,
-.sim-start-j10,
-.sim-start-j11 {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--mds-space-16);
-  padding: var(--mds-space-16);
-}
-
-.sim-start-j14,
-.sim-start-j16,
-.sim-start-j05,
-.sim-start-j06 {
-  display: flex;
-  flex-direction: column;
-  gap: var(--mds-space-16);
-  padding: var(--mds-space-16);
-}
-
-.sim-start-back {
-  display: flex;
-}
-
-.sim-start-line {
-  font-family: var(--mds-type-body-font);
-  font-size: var(--mds-type-body-size);
-  line-height: var(--mds-type-body-line);
-  color: var(--mds-color-text-secondary);
-  text-align: center;
-}
-
-.sim-start-terms {
-  font-family: var(--mds-type-label-font);
-  font-size: var(--mds-type-label-size);
-  color: var(--mds-color-text-secondary);
-  text-align: center;
-}
-
-.sim-start-links {
-  display: flex;
-  gap: var(--mds-space-24);
-  justify-content: center;
-  align-items: center;
-}
-
-.sim-start-waiting {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--mds-space-8);
-}
-
-.sim-start-choices {
-  display: grid;
-  gap: var(--mds-space-12);
-}
-
-/* أزرار المحاكاة (تظهر في المحاكاة وحدها) */
-.sim-start-dev {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--mds-space-8);
-  justify-content: center;
-  border-top: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
-  padding-block-start: var(--mds-space-12);
-}
-
+/* الرسم: من الحافة إلى الحافة ومن أعلى الشاشة (نموذج J01:
+   390×500 ثم المحتوى بعده). */
 .sim-start .mds-start-art {
   inline-size: 100%;
+  flex: none;
 }
 
-/* ── conf98 الجزء 2: الشاشات السبع (J03/J04/J07/J08/J09/J12/J13) ── */
+/* محتوى الشاشة: هامش 24 من الجانبين، محاذاة إلى البداية. */
+.sim-start-body {
+  flex: 1;
+  min-block-size: 0;
+  box-sizing: border-box;
+  padding: var(--mds-space-24) var(--mds-space-24) var(--mds-space-18);
+  display: flex;
+  flex-direction: column;
+}
 
-/* عمود الشاشة القابل للتمرير — عمود 2-start (8.4):
-   لا زر أساسي تحت حافة الشاشة على 360×640. */
+/* عمود قابل للتمرير للشاشات الطويلة (J03/J04/J08/J09): نفس
+   الهوامش، والزر الأساسي يبقى مثبتًا خارج التمرير. */
 .sim-start-scroll {
   flex: 1;
   min-block-size: 0;
@@ -94,80 +47,461 @@
   flex-direction: column;
 }
 
-.sim-start-col {
-  display: flex;
-  flex-direction: column;
-  gap: var(--mds-space-16);
-  padding: var(--mds-space-16);
-  max-inline-size: var(--mds-size-content-max, 480px);
-  inline-size: 100%;
-  margin-inline: auto;
+.sim-start-scroll .sim-start-body {
+  overflow: visible;
 }
 
-/* بطاقتا البداية في J07 — شبكة عمودين (نموذج 2-start):
-   تنكمشان لعمود واحد على الشاشات الضيقة. */
-.sim-start-tiles {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--mds-space-12);
+/* ── الشعار (J01/J02/J10/J13/J14/J15) ────────────────── */
+
+/* النموذج: نافذة 120×28 تقص من شعار 144×45 (left -12 top -9). */
+.sim-start-logo {
+  inline-size: 120px;
+  block-size: 28px;
+  overflow: hidden;
+  position: relative;
+  flex: none;
+  margin-block-end: var(--mds-space-14, 14px);
 }
 
-@media (max-width: 319px) {
-  .sim-start-tiles {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.sim-start-logo img {
+  position: absolute;
+  inset-inline-start: -12px;
+  inset-block-start: -9px;
+  inline-size: 144px;
+  block-size: 45px;
+  max-inline-size: none;
 }
 
-.sim-start-tile-art {
+/* ── العنوان والسطر ──────────────────────────────────── */
+
+/* عنوان الترحيب 32/42 وزن 600 (J01/J02/J10/J13/J14/J15)،
+   سطران محفوظان بـ<br> في JSX. */
+.sim-start-title-welcome {
+  margin: var(--mds-space-14, 14px) 0 0;
+  font-family: var(--mds-type-display-font, 'Rubik');
+  font-weight: 600;
+  font-size: var(--mds-type-welcome-title-size, 32px);
+  line-height: var(--mds-type-welcome-title-line, 42px);
+  text-align: start;
+  text-wrap: balance;
+}
+
+/* باقي العناوين 28/36 وزن 600. */
+.sim-start-title {
+  margin: 0;
+  font-family: var(--mds-type-display-font, 'Rubik');
+  font-weight: 600;
+  font-size: var(--mds-type-title-screen-size, 28px);
+  line-height: var(--mds-type-title-screen-line, 36px);
+  text-align: start;
+  text-wrap: balance;
+}
+
+.sim-start-sub {
+  margin: var(--mds-space-4, 4px) 0 0;
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  color: var(--mds-color-text-secondary);
+  text-align: start;
+}
+
+.sim-start-section {
+  margin: 0;
+  font-family: var(--mds-type-body-font);
+  font-weight: 600;
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  text-align: start;
+}
+
+/* شروط المتابعة (caption 13/20 كما في النموذج). */
+.sim-start-terms {
+  margin: var(--mds-space-8, 8px) 0 0;
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+  text-align: center;
+}
+
+/* ── زر الرجوع: دائرة 48 فوق الرسم ───────────────────── */
+
+/* النموذج: position absolute أعلى 52 يمين 16 (RTL) فوق الرسم،
+   لا يحجز صفًا. */
+.sim-start-back {
+  position: absolute;
+  inset-block-start: var(--mds-space-52, 52px);
+  inset-inline-end: var(--mds-space-16);
+  inline-size: 48px;
+  block-size: 48px;
+  border-radius: var(--mds-radius-full);
+  background: var(--mds-color-surface);
+  color: var(--mds-color-text-primary);
   display: flex;
   align-items: center;
   justify-content: center;
+  z-index: 2;
+}
+
+/* ── الأزرار السفلية المثبتة ─────────────────────────── */
+
+/* النموذج: الزر الأساسي 342×52 (100% داخل هامش 24) مثبت أسفل
+   الشاشة، وتحته الروابط النصية بارتفاع لمس 48. */
+.sim-start-fixed {
+  flex: none;
+  padding: 0 var(--mds-space-24) var(--mds-space-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8, 8px);
+}
+
+.sim-start-fixed .mds-button--primary,
+.sim-start-fixed .mds-button--secondary {
+  min-block-size: 52px;
+}
+
+.sim-start-links {
+  display: flex;
+  gap: var(--mds-space-8, 8px);
+}
+
+/* رابط نصي 48 لمسًا (النموذج: height 48 center). */
+.sim-start-linkrow {
+  flex: 1;
+  min-block-size: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mds-type-button-font);
+  font-weight: 600;
+  font-size: var(--mds-type-button-size);
+  line-height: var(--mds-type-button-line);
+  color: var(--mds-color-text-primary);
+  text-decoration: none;
+}
+
+.sim-start-linkrow.mds-button {
+  min-block-size: 48px;
+}
+
+/* ── J02: انتظار Google ──────────────────────────────── */
+
+.sim-start-waiting {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8, 8px);
+}
+
+/* ── J03: ثلاث بطاقات منفصلة ─────────────────────────── */
+
+/* نصف قطر 16، أيقونة 44 يسارًا وسهم يمينًا، الأولى مميزة
+   (خلفية brand-selected-bg). */
+.sim-start-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-12, 10px);
+  margin-block-start: var(--mds-space-18, 18px);
+}
+
+.sim-start-card {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-12);
+  padding: var(--mds-space-12) var(--mds-space-16);
+  border-radius: var(--mds-radius-lg, 16px);
+  border: 1px solid var(--mds-color-surface-edge);
+  background: var(--mds-color-surface);
+  text-align: start;
+  cursor: pointer;
+  inline-size: 100%;
+}
+
+.sim-start-card--selected {
+  border-color: var(--mds-color-brand-selected-bg);
+  background: var(--mds-color-brand-selected-bg);
+}
+
+.sim-start-card-icon {
   inline-size: 44px;
   block-size: 44px;
+  flex: none;
   border-radius: var(--mds-radius-md);
   background: var(--mds-color-brand-anchor);
   color: var(--mds-color-on-anchor);
-  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/* شريط «كم معك الآن؟» في J07 (نموذج 2-start: صف واحد
-   بين النص وزر «اكتبه»). */
-.sim-start-amount-row {
+.sim-start-card-text {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.sim-start-card-title {
+  display: block;
+  font-weight: 600;
+  font-size: var(--mds-type-title-card-size);
+  line-height: var(--mds-type-title-card-line);
+}
+
+.sim-start-card-line {
+  display: block;
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: 500;
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-start-card-arrow {
+  flex: none;
+  color: var(--mds-color-text-primary);
+}
+
+/* ── J05: الأدوار ────────────────────────────────────── */
+
+.sim-start-choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-10, 10px);
+  margin-block-start: var(--mds-space-18, 18px);
+}
+
+/* المختارة: خلفيتها وحدّها (brand-selected-bg). */
+.sim-start-choices .mds-start-card[data-selected='true'] {
+  background: var(--mds-color-brand-selected-bg);
+  border-color: var(--mds-color-brand-selected-bg);
+}
+
+/* ── J07: أول شاشة ───────────────────────────────────── */
+
+.sim-start-j07-bar {
+  display: flex;
+  align-items: center;
+  block-size: 56px;
+  margin-block-start: var(--mds-space-44, 44px);
+  padding: 0 var(--mds-space-16);
+  flex: none;
+}
+
+.sim-start-j07-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--mds-space-12, 12px);
+  margin-block-start: var(--mds-space-20, 20px);
+}
+
+.sim-start-j07-tile {
+  box-sizing: border-box;
+  block-size: 172px;
+  padding: var(--mds-space-16);
+  border-radius: var(--mds-radius-lg, 16px);
+  border: 1px solid var(--mds-color-surface-edge);
+  background: var(--mds-color-surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: start;
+  cursor: pointer;
+}
+
+.sim-start-j07-tile-art {
+  block-size: 60px;
+  display: flex;
+  align-items: center;
+}
+
+.sim-start-j07-amount {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--mds-space-12);
+  margin-block-start: var(--mds-space-20, 20px);
   padding: var(--mds-space-12) var(--mds-space-16);
-  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
-  border-radius: var(--mds-radius-lg);
+  border: 1px solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-lg, 16px);
 }
 
-.sim-start-amount-title {
+.sim-start-j07-amount-title {
   display: block;
   font-weight: 600;
+  font-size: var(--mds-type-title-card-size);
+  line-height: var(--mds-type-title-card-line);
 }
 
-.sim-start-amount-line {
+.sim-start-j07-amount-line {
   display: block;
-  font-family: var(--mds-type-label-font);
   font-size: var(--mds-type-label-size);
   line-height: var(--mds-type-label-line);
+  font-weight: 500;
   color: var(--mds-color-text-secondary);
 }
 
-.sim-start-line--start {
+/* ── J08: قائمة بأيقونات بلا بطاقة ───────────────────── */
+
+.sim-start-gear {
+  display: flex;
+  flex-direction: column;
+  margin-block-start: var(--mds-space-18, 18px);
+}
+
+.sim-start-gear-row {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-12);
+  min-block-size: 56px;
   text-align: start;
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
 }
 
-/* J07: الشاشة كلها عمود + TabBar في الأسفل. */
-.sim-start-j07 {
-  display: flex;
-  flex-direction: column;
-  min-block-size: 100%;
+.sim-start-gear-icon {
+  inline-size: 24px;
+  block-size: 24px;
+  flex: none;
+  color: var(--mds-color-text-primary);
 }
 
-/* J12: محتوى SidePanel. */
-.sim-start-panel-note {
+/* ── J12: المجموعات ─────────────────────────────────── */
+
+.sim-start-j12 {
+  padding: var(--mds-space-16);
   display: flex;
   flex-direction: column;
+  gap: var(--mds-space-10, 10px);
+  block-size: 100%;
+  overflow-y: auto;
+}
+
+.sim-start-j12-group {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--mds-radius-lg, 16px);
+  border: 1px solid var(--mds-color-surface-edge);
+  overflow: hidden;
+}
+
+.sim-start-j12-row {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-12);
+  padding: var(--mds-space-12) var(--mds-space-16);
+  min-block-size: 56px;
+  text-align: start;
+  cursor: pointer;
+  background: none;
+  border: none;
+  inline-size: 100%;
+  font-family: inherit;
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  color: var(--mds-color-text-primary);
+}
+
+.sim-start-j12-row + .sim-start-j12-row {
+  border-block-start: 1px solid var(--mds-color-surface-edge);
+}
+
+.sim-start-j12-icon {
+  inline-size: 28px;
+  block-size: 28px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mds-color-text-primary);
+}
+
+.sim-start-j12-danger {
+  color: var(--mds-color-status-problem-fg);
+}
+
+/* ── زر Google الشكلي (GoogleSlotSim) ─────────────────── */
+
+/* النموذج: حاوية 52، داخلها زر 40 كامل الاستدارة بحد #747775. */
+.sim-start-gslot {
+  block-size: 52px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  margin-block-start: var(--mds-space-18, 18px);
+}
+
+.sim-start-gbutton {
+  inline-size: 100%;
+  block-size: 40px;
+  box-sizing: border-box;
+  border: 1px solid var(--mds-color-google-border, #747775);
+  border-radius: var(--mds-radius-full);
+  background: var(--mds-color-surface);
+  color: var(--mds-color-google-fg, #1F1F1F);
+  font-family: var(--mds-type-label-font);
+  font-weight: 500;
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mds-space-10, 10px);
+  cursor: pointer;
+}
+
+.sim-start-gbutton:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.sim-start-gspinner {
+  inline-size: 18px;
+  block-size: 18px;
+  border-radius: var(--mds-radius-full);
+  border: 2px solid var(--mds-color-surface-edge);
+  border-block-start-color: var(--mds-color-text-secondary);
+  animation: sim-start-spin 1s linear infinite;
+}
+
+@keyframes sim-start-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sim-start-gspinner {
+    animation: none;
+  }
+}
+
+/* ── شريط المحاكاة: زر «تجاوز» (قرار المالك) ─────────── */
+
+/* شريط رفيع تحت الشاشة، لا يغطي زرًا ولا نصًا من التصميم:
+   الشاشة 844 كلها للتصميم، والشريط بعدها. */
+.sim-start-simbar {
+  flex: none;
+  block-size: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 var(--mds-space-16);
+  border-block-start: 1px solid var(--mds-color-surface-edge);
+  background: var(--mds-color-surface);
+}
+
+.sim-start-skip {
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  font-weight: 500;
+  color: var(--mds-color-text-secondary);
+  background: none;
+  border: none;
+  padding: 0;
+  min-block-size: 48px;
+  cursor: pointer;
+}
+
+/* ── إزالة أزرار dev من الشاشة (الوصول من لوحة المحاكاة) ── */
+
+.sim-start-dev {
+  display: none;
 }
