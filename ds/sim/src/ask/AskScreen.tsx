@@ -46,6 +46,8 @@ import {
   AskThinking,
   AskUserMessage,
   CopyIcon,
+  MicroLogo,
+  MicroLogoWrite,
   Money,
   ObjectRow,
   OpExpenseIcon,
@@ -53,8 +55,10 @@ import {
   PlusIcon,
   Sheet,
   Toast,
+  captureMicroLogo,
+  getToken,
 } from '@micro/ds';
-import type { AskDraftRow, SheetHandle } from '@micro/ds';
+import type { AskDraftRow, MicroLogoSnapshot, MicroLogoSymbolMotion, SheetHandle } from '@micro/ds';
 import { useSim, useSimDispatch } from '../state/store';
 import { todayISO } from '../state/clock';
 import { PROJECTS, FUNDS, SIM_TODAY } from '../data';
@@ -343,6 +347,15 @@ const undoneLabelOf = (kind: AskJourneyKind) =>
 export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
   const state = useSim();
   const dispatch = useSimDispatch();
+
+  /* MICRO-R6 §4 (القرار 93) — شعار الوسط وعلامة الرسالة:
+   * landingRef يوصل مرجع شعار البداية (في وسط المحادثة الفارغة)
+   * من البوابة إلى هنا، وshot لقطته قبل أن يختفي (captureMicroLogo)
+   * في السؤال الأول وحده — منها تنتقل علامة الجواب الأولى (from)
+   * ومنها يعود الشعار إلى الزر عند الإغلاق. «محادثة جديدة» واستعنادة
+   * محادثة تمسحان اللقطة فلا تنقل علامة جديدة من مكان قديم. */
+  const landingRef = useRef<HTMLSpanElement | null>(null);
+  const [shot, setShot] = useState<MicroLogoSnapshot | null>(null);
 
   // §7.10 ق1: السؤال المعدّ من AskAboutThis يصل الحقل قابلاً للتحرير بلا
   // إرسال — يُقرأ مرة واحدة ثم يُمسح من الحالة.
@@ -744,6 +757,13 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
   const send = (text: string) => {
     const q = text.trim();
     if (!q || thinking || journey.thinking) return;
+    /* MICRO-R6 §4: قبل أن يختفي شعار الوسط — السؤال الأول وحده يأخذه
+     * من المحادثة الفارغة — لقطة واحدة لعلامة الجواب الأولى (from)
+     * وللعودة إلى الزر عند الإغلاق. الأسئلة التالية بلا from. */
+    if (turns.length === 0) {
+      const snap = captureMicroLogo(landingRef);
+      if (snap) setShot(snap);
+    }
     // §5 (القرار 86): أول رسالة صوتية من mic تُرسل تعرض التلميح — الإرسال
     // نفسه هو الشرط (لا ✓: النص يُرسل قبل الظهور).
     voice.markVoiceMessageSent();
@@ -801,6 +821,7 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
   const startNewConversation = () => {
     writeSession({ ...session, open: [], active: null });
     setResumed(null);
+    setShot(null);
     setHistoryOpen(false);
     dispatch({ type: 'ui/askClear' });
     journeyAbort();
@@ -808,6 +829,7 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
   const resumeConversation = (record: AskConversationRecord) => {
     writeSession({ ...session, open: [...record.turns], active: record });
     setResumed(record);
+    setShot(null);
     setHistoryOpen(false);
     journeyAbort();
   };
@@ -850,28 +872,40 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
         ? JOURNEY_TEXTS.hintQuestion
         : JOURNEY_TEXTS.hintNormal;
 
-  const renderAnswerParts = (result: Extract<AskResult, { status: 'answer' }>) =>
-    result.parts.map((part, j) => {
+  /* MICRO-R6 §4: writeFirst=true يكتب الجملة الافتتاحية بخط الجواب
+   *  (MicroLogoWrite — play فور وصول الجواب): النص كامل في الصفحة من
+   *  أول لحظة (قارئ الشاشة يقرؤه كاملاً والمكان محجوز)، والكشف قصّ
+   *  للرسم وحده. ما بعد السطرين يظهر معاً في نهايته فلا ينتظر. */
+  const renderAnswerParts = (result: Extract<AskResult, { status: 'answer' }>, writeFirst = false) => {
+    const firstAnswer = writeFirst ? result.parts.findIndex((part) => part.kind === 'answer') : -1;
+    return result.parts.map((part, j) => {
       if (part.kind === 'answer') {
+        const inline = part.inline.map((piece, k) =>
+          piece.t === 'word' ? (
+            <span key={k}>{piece.text}</span>
+          ) : piece.t === 'amount' ? (
+            /* §2.6 (القرار 85): المبلغ داخل الجملة بلون النص — الفعل
+               يقول الاتجاه («دفعت 3.000»). ع5 (التصليح 0.20.0):
+               العزل LTR للرقم وحده بلا الوحدة — «د» تصل كلمةً من
+               المحرك نفسه بعد المبلغ فتضعها اتجاه السطر يسار الرقم
+               («د 1,280» لا «1,280 د»)، وكان كتابتها داخل العزل
+               يقلبها يمين الرقم ويضاعفها مع كلمة المحرك. */
+            <bdi key={k} dir="ltr">{hidden ? '—' : moneyText(piece.fils)}</bdi>
+          ) : (
+            /* §2.6: النسبة ليست مبلغاً — رقم مجرد بلا «+» ولا إشارة
+               («18% أعلى من أمس»): علامة % تأتي من كلمة المحرك
+               المجاورة لا من هنا (رُصد حياً: إضافتها هنا تضاعفها). */
+            <bdi key={k} dir="ltr">{Math.abs(piece.signed)}</bdi>
+          ),
+        );
         return (
           <p key={j} className="sim-ask-sentence">
-            {part.inline.map((piece, k) =>
-              piece.t === 'word' ? (
-                <span key={k}>{piece.text}</span>
-              ) : piece.t === 'amount' ? (
-                /* §2.6 (القرار 85): المبلغ داخل الجملة بلون النص — الفعل
-                   يقول الاتجاه («دفعت 3.000»). ع5 (التصليح 0.20.0):
-                   العزل LTR للرقم وحده بلا الوحدة — «د» تصل كلمةً من
-                   المحرك نفسه بعد المبلغ فتضعها اتجاه السطر يسار الرقم
-                   («د 1,280» لا «1,280 د»)، وكان كتابتها داخل العزل
-                   يقلبها يمين الرقم ويضاعفها مع كلمة المحرك. */
-                <bdi key={k} dir="ltr">{hidden ? '—' : moneyText(piece.fils)}</bdi>
-              ) : (
-                /* §2.6: النسبة ليست مبلغاً — رقم مجرد بلا «+» ولا إشارة
-                   («18% أعلى من أمس»): علامة % تأتي من كلمة المحرك
-                   المجاورة لا من هنا (رُصد حياً: إضافتها هنا تضاعفها). */
-                <bdi key={k} dir="ltr">{Math.abs(piece.signed)}</bdi>
-              ),
+            {j === firstAnswer ? (
+              /* MICRO-R6 §4: الخط يكتب الجملة الافتتاحية — النص كامل
+               * لقارئ الشاشة من أول لحظة والمكان محجوز. */
+              <MicroLogoWrite play>{inline}</MicroLogoWrite>
+            ) : (
+              inline
             )}
           </p>
         );
@@ -926,6 +960,7 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
          الرحلة قبل المحرك فلا يصل هذا الفرع أبداً. */
       return null;
     });
+  };
 
   /** صفوف البطاقة (§5.1): البند، والعميل (للداخل المسمّى)، والصندوق
    *  (يفتح ورقته في التعديل — كل صف يفتح أداته §5.3)، والتاريخ. */
@@ -950,25 +985,20 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
       ? 'offline'
       : node.card;
 
-  /** عقدة الرحلة في دورتها: سؤال مايكرو (وأزراره ما دامت خطوته تنتظر)
-   *  أو البطاقة بحالتها — كلها مكوّنات المكتبة نفسها (أولوية المالك). */
-  const renderJourneyNode = (node: AskJourneyNode, turnIndex: number, last: boolean) => {
-    if (node.kind === 'question') {
-      const waiting = last && journey.step === node.step && !journey.thinking;
-      return (
-        <>
-          <AskAnswer>{node.text}</AskAnswer>
-          {waiting && node.options ? (
-            <AskReplies options={[...node.options]} onPress={onReplyPress} data-sim-ask-replies="" />
-          ) : null}
-        </>
-      );
-    }
+  /* MICRO-R6 §4: نص عقدة الرحلة يركب AskAnswer في خريطة الدورة (مكان
+   *  العلامة الواحدة نفسه)؛ هذان الوكيلان يرسمان ما بعده فقط —
+   *  أزرار سؤال مايكرو ما دامت خطوته تنتظر، والبطاقة بحالتها. */
+  const renderJourneyReplies = (node: Extract<AskJourneyNode, { kind: 'question' }>, last: boolean) => {
+    const waiting = last && journey.step === node.step && !journey.thinking;
+    return waiting && node.options ? (
+      <AskReplies options={[...node.options]} onPress={onReplyPress} data-sim-ask-replies="" />
+    ) : null;
+  };
+  const renderJourneyCard = (node: Extract<AskJourneyNode, { kind: 'card' }>, turnIndex: number) => {
     const draft = node.draft;
     const shown = cardStateShown(node);
     return (
       <>
-        <AskAnswer>{node.text}</AskAnswer>
         <AskDraftCard
           title={titleOf(draft.kind)}
           icon={draft.kind === 'out' ? <OpExpenseIcon /> : <OpSaleIcon />}
@@ -1014,7 +1044,15 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
         state={state.toggles.offline ? 'offline' : 'idle'}
         onChange={setQuestion}
         onSend={send}
-        onDismiss={onDismiss}
+        onDismiss={() => {
+          /* MICRO-R6 §4 (إغلاق المحادثة): الشعار يعود إلى الزر — اللقطة
+           * الحية لحظة الإغلاق (شعار الوسط إن كانت المحادثة فارغة، وإلا
+           * لقطة السؤال الأول) تُسلّم إلى AskButton عبر الحالة فتلعب
+           * العودة من مكان المحادثة، والعداد يُرفع مرة لكل إغلاق. */
+          const live = turns.length === 0 ? captureMicroLogo(landingRef) : shot;
+          if (live) dispatch({ type: 'ask/return', shot: live });
+          onDismiss();
+        }}
         busy={thinking || journey.thinking}
         onStop={thinking || journey.thinking ? stopAnswer : undefined}
         onHistory={() => setHistoryOpen(true)}
@@ -1033,6 +1071,9 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
            «كيف أساعدك اليوم؟» (المشروع صار في الرأس). */
         empty={turns.length === 0}
         welcome={turns.length === 0 ? 'كيف أساعدك اليوم؟' : undefined}
+        /* MICRO-R6 §4: مرجع شعار الوسط — لقطة السؤال الأول والعودة
+           عند الإغلاق تقرآن مكانه من هنا. */
+        landingRef={landingRef}
         suggestions={turns.length === 0 && !journeyHolds ? suggestionPool(role, asked).slice(0, 6) : undefined}
         onSuggestion={onSuggestion}
         /* §6 (بلا الصف 5): الهبوط يستهلك هنا — الحركة تُسجَّل بعد اكتمال
@@ -1081,37 +1122,85 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
                   },
                 ]
               : undefined;
+          /* MICRO-R6 §4 (القرار 93) — علامة الرسالة الواحدة: نفس موقع
+           * AskAnswer في الشجعة عبر العمل والجواب كليهما، فالشعار نفسه
+           * ينتقل think → answer (أو wait → saved بجانب البطاقة) بلا
+           * إعادة تركيب — الحركة تكمل في مكانها. `from` لقطة شعار
+           * الوسط في السؤال الأول وحده (الأسئلة التالية بلا from)،
+           * والنص كامل لقارئ الشاشة من أول لحظة (MicroLogoWrite). */
+          const engineWorking = last && thinking && turn.result === null && !turn.stopped && node === undefined;
+          const journeyWorking = last && journey.thinking && node === undefined && !turn.stopped;
+          const working = engineWorking || journeyWorking;
+          const cardNode = !working && node?.kind === 'card' ? node : null;
+          const questionNode = !working && node?.kind === 'question' ? node : null;
+          const shown = cardNode ? cardStateShown(cardNode) : null;
+          const markMotion: MicroLogoSymbolMotion = working
+            ? 'think'
+            : cardNode
+              ? shown === 'saved'
+                ? 'saved'
+                : 'wait'
+              : 'answer';
+          const messageMark = (
+            <MicroLogo
+              size={getToken('size.logo-message')}
+              from={i === 0 ? shot : undefined}
+              motion={markMotion}
+            />
+          );
+          const unknownResult = !working && turn.result?.status === 'unknown' ? turn.result : null;
+          const answerResult = !working && !turn.stopped && turn.result?.status === 'answer' ? turn.result : null;
+          const limitResult = !working && turn.result?.status === 'limit' ? turn.result : null;
+          /* الجواب النصي الأول (الجملة الافتتاحية) هو ما يكتبه الخط
+           * (المعتمد سطران — ما بعدهما يظهر معاً)؛ النتائج المدمجة
+           * (النتيجة المحسوبة والجدول والبطاقة) تنزل بعده كما هي. */
+          const writeChildren = answerResult
+            ? renderAnswerParts(answerResult, true)
+            : null;
           return (
             <div key={`${turn.question}-${i}`} className="sim-ask-turn">
               <AskUserMessage label={turn.question} />
-              {last && thinking && turn.result === null && !turn.stopped ? <AskThinking /> : null}
-              {last && journey.thinking && node === undefined && !turn.stopped ? <AskThinking /> : null}
               {turn.stopped ? (
                 <AskAnswer suggestions={['أعد السؤال']} onSuggestion={() => send(turn.question)}>
                   أوقفت الإجابة.
                 </AskAnswer>
-              ) : node !== undefined ? (
-                renderJourneyNode(node, i, last)
-              ) : turn.result?.status === 'limit' ? (
-                <AskLimit label={turn.result.text} />
-              ) : turn.result?.status === 'unknown' ? (
-                <AskAnswer
-                  suggestions={
-                    !journeyHolds
-                      ? turn.result.available
-                          .map((a) => SUGGESTION_ICONS[a.question] ? { text: a.question, icon: SUGGESTION_ICONS[a.question] } : a.question)
-                          .slice(0, 3)
-                      : undefined
-                  }
-                  onSuggestion={onSuggestion}
-                >
-                  {turn.result.text}
-                </AskAnswer>
-              ) : turn.result?.status === 'answer' ? (
-                <AskAnswer actions={showActions} suggestions={showSuggestions} onSuggestion={onSuggestion}>
-                  {renderAnswerParts(turn.result)}
-                </AskAnswer>
-              ) : null}
+              ) : limitResult ? (
+                <AskLimit label={limitResult.text} />
+              ) : (
+                <>
+                  <AskAnswer
+                    working={working}
+                    mark={messageMark}
+                    actions={showActions}
+                    suggestions={
+                      unknownResult
+                        ? !journeyHolds
+                          ? unknownResult.available
+                              .map((a) => SUGGESTION_ICONS[a.question] ? { text: a.question, icon: SUGGESTION_ICONS[a.question] } : a.question)
+                              .slice(0, 3)
+                          : undefined
+                        : showSuggestions
+                    }
+                    onSuggestion={onSuggestion}
+                  >
+                    {working ? (
+                      /* §2.4: «ما زلت أبحث…» بعد caption-after بجانب
+                       * الشعار المفكر، وإعلان القارئ مرة واحدة. */
+                      <AskThinking />
+                    ) : cardNode ? (
+                      cardNode.text
+                    ) : questionNode ? (
+                      questionNode.text
+                    ) : unknownResult ? (
+                      unknownResult.text
+                    ) : answerResult ? (
+                      writeChildren
+                    ) : null}
+                  </AskAnswer>
+                  {cardNode ? renderJourneyCard(cardNode, i) : null}
+                  {questionNode ? renderJourneyReplies(questionNode, last) : null}
+                </>
+              )}
             </div>
           );
         })}

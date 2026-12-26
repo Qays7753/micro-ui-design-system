@@ -1489,6 +1489,13 @@ export function reducer(state: SimState, action: SimAction): SimState {
     case 'ask/voiceShortcut':
       if (state.askVoice.shortcut) return state;
       return { ...state, askVoice: { ...state.askVoice, shortcut: true } };
+    case 'ask/return':
+      // MICRO-R6 §4: الإغلاق يسلّم لقطة المحادثة إلى شعار الزر —
+      // والعداد يُرفع مرة لكل إغلاق فتعيد AskButton العودة (from+run).
+      return {
+        ...state,
+        ui: { ...state.ui, askReturnShot: action.shot, askReturnRun: state.ui.askReturnRun + 1 },
+      };
     case 'invite/arm':
       // MICRO-R6 §3: اكتمل الهدوء — الحركة تلعب الآن (وضع التقييم
       // تخطى قواعد اليوم عند البوابة). ومع السلاح تفتح البطاقة إن

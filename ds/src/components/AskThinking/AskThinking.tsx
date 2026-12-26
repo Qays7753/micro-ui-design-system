@@ -14,7 +14,7 @@
  * The mark itself is decorative (aria-hidden is the app's choice); the
  * caption rides this status so its timing stays in one tested place.
  */
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState } from 'react';
 import { t } from '../../i18n/ar';
 import { getToken } from '../../tokens/tokens';
 import type { AskThinkingProps } from './AskThinking.types';

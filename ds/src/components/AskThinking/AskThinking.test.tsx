@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { ar } from '../../i18n/ar';
 import { AskThinking } from './AskThinking';
@@ -38,8 +38,10 @@ describe('AskThinking (BATCH2-SPECS §7.9 بعد MICRO-R6 §7)', () => {
       // قبل الموعد: لا سطر — العمل وحده، لا نبض نص.
       expect(container.querySelector('.mds-ask-thinking-late')).toBeNull();
       // الوقت الذي يقرؤه caption-after — تُستدعى فيه setLate.
-      vi.advanceTimersByTime(6000);
-      const late = await screen.findByText(ar['ask.thinkingStill'].text);
+      await act(async () => {
+        vi.advanceTimersByTime(6000);
+      });
+      const late = screen.getByText(ar['ask.thinkingStill'].text);
       expect(late.getAttribute('class')).toContain('mds-ask-thinking-late');
       expect(late.getAttribute('class')).toContain('mds-type-caption');
     } finally {

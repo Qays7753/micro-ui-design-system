@@ -284,6 +284,13 @@ export interface UiState {
    *  تفتح مع سلاح الدعوة إن كانت أهلها (أول يومين، مرة في اليوم —
    *  يومها يُسجّل لحظة فتحها)، وتنقشع بمدتها أو بأي ضغطة. عابر. */
   tipOpen: boolean;
+  /** MICRO-R6 §4 (القرار 93) — عودة الشعار إلى الزر: لقطة مكان
+   *  المحادثة لحظة الإغلاق (شعار الوسط إن كانت فارغة، وإلا لقطة
+   *  السؤال الأول) — منها يعود شعار الزر. عابرة — لا تُحفظ. */
+  askReturnShot: { left: number; top: number; size: number; shape?: unknown } | null;
+  /** MICRO-R6 §4 — يُرفع مرة لكل إغلاق فتعيد AskButton الشعار من
+   *  اللقطة نفسها (run يعيد الحركة الواحدة). */
+  askReturnRun: number;
   /** جولة الإعدادات (ACCOUNT-PANEL-1.0 §6، أمر المالك 2026-12-06):
    *  تعديلات الصفحات الثلاث التي تُعرض في هذه الجلسة — الحفظ وتغيير
    *  الصورة يُتظاهر بهما في المحاكاة فقط (المكتبة واجهة فقط) فتعيش
@@ -728,6 +735,7 @@ export type SimAction =
   | { type: 'ask/voiceAsked' } // القرار 86 §4-8: طلب الإذن الأول ظهر (الجهاز يتذكر)
   | { type: 'ask/voiceHintShown' } // القرار 86 §5: التلميح ظهر — مرة واحدة في العمر
   | { type: 'ask/voiceShortcut' } // القرار 86 §5: استُعمل الاختصار قبل التلميح — لا يراه بعدها
+  | { type: 'ask/return'; shot: { left: number; top: number; size: number; shape?: unknown } } // MICRO-R6 §4: الإغلاق يسلّم لقطة المحادثة إلى شعار الزر
   | { type: 'invite/arm'; day: string } // MICRO-R6 §3: اكتمل الهدوء — الحركة تلعب، ومعها البطاقة إن كانت أهلها
   | { type: 'invite/end'; day: string; at?: number } // MICRO-R6 §3: onInviteEnd — آخر يوم للدعوة ولحظتها
   | { type: 'tip/shown'; day: string } // MICRO-R6 §3: البطاقة ظهرت اليوم — مرة في اليوم في أول يومين
