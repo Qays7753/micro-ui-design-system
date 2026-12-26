@@ -477,3 +477,22 @@
   background-color: transparent;
   cursor: default;
 }
+
+/* عيب مُثبت بالقياس أُصلح (القرار 91: مربع الفتح وزر الإلغاء ساكنا اللمس
+   في النموذج — بوابة ds-states 23.2): مربع الفتح بsurface-pressed بنمط
+   أربعين-بأربعين في المختبر (صندوق اللمس 48 يملأ والمربع المرسوم فوقه)،
+   والإلغاء كزر نص بsurface-pressed كنمط أزرار النص في المكتبة، وتعطيله
+   بلون disabled-fg. السكون بلا تغيير. */
+.mds-page-search-opener:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-page-search-cancel:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-page-search-cancel:disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: transparent;
+  cursor: default;
+}
