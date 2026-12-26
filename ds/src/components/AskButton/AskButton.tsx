@@ -29,7 +29,7 @@
  *   (a library capability with its own states/tests).
  * - Enter/Space fire the press too (23.2).
  */
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { usePress } from '../../lib/use-press';
 import { MOTION_EXIT_SM } from '../../motion/tokens';
 import { getToken } from '../../tokens/tokens';
@@ -62,23 +62,24 @@ export function AskButton({
   /* ── r6 §3 — the invite: the motion plays while `invite` holds; its
    * natural end reports once so the app lowers the arm and records the
    * day. A cut (invite→false) simply joins back to rest inside the
-   * engine (join-ms) — no second callback for it: the app made it. */
-  const inviteEndedRef = useRef(false);
-  const prevInviteRef = useRef(invite);
-  if (prevInviteRef.current !== invite) {
-    prevInviteRef.current = invite;
-    if (invite) inviteEndedRef.current = false;
-  }
-  const onLogoEnd = useCallback(
-    (motion: string) => {
-      if (motion === 'invite') {
-        if (inviteEndedRef.current) return;
-        inviteEndedRef.current = true;
-        onInviteEnd?.(true);
-      }
-    },
-    [onInviteEnd],
-  );
+   * engine (join-ms) — no second callback for it: the app made it.
+   *
+   * The once-guard is the closure's own, not a ref's: a fresh guard is
+   * born with every invite session (useMemo keyed on `invite`), so the
+   * first natural end fires and every repeat inside the same session is
+   * blocked — the engine's own no-second-callback-for-the-cut promise
+   * covers the other edge. refs-during-render (react-hooks/refs، v7)
+   * forbids the old prevRef render-phase reset, and the closure keeps
+   * the exact same contract with no render-time ref traffic at all. */
+  const onLogoEnd = useMemo(() => {
+    let inviteEnded = false;
+    return (motion: string) => {
+      if (motion !== 'invite') return;
+      if (inviteEnded) return;
+      inviteEnded = true;
+      onInviteEnd?.(true);
+    };
+  }, [invite, onInviteEnd]);
 
   // §2-2 (ق2) — the label rides only a bar wide enough: measured at
   // mount and on resize (the sim's own measure rode the context bar;

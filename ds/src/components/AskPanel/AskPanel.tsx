@@ -111,19 +111,22 @@ export function AskPanel({
    * short-press open (it travels from the bar mark via `from`), `arm`
    * on the long-press entry, `listen` only once the capture truly
    * begins (never before — §3), and after any recording the baseline
-   * rests (`none`): `start` never replays. The flag rides a ref read
-   * in render and written in an effect AFTER the commit (the house
-   * pattern: no setState in render; the first recording render already
-   * answers `arm`/`listen` from the `recording` arm itself). */
-  const everRecordedRef = useRef(recording);
+   * rests (`none`): `start` never replays. The flag is STATE (not a
+   * ref) raised by an effect while the recording session is still
+   * LIVE — well before recording ends — so the very render that
+   * lowers `recording` already reads it without render-time ref
+   * traffic (react-hooks/refs v7 forbids the old read-a-ref-in-render
+   * pattern; the first recording render still answers `arm`/`listen`
+   * from the `recording` arm itself). */
+  const [everRecorded, setEverRecorded] = useState(recording);
   useEffect(() => {
-    if (recording) everRecordedRef.current = true;
-  });
+    if (recording) setEverRecorded(true);
+  }, [recording]);
   const landingMotion: MicroLogoSymbolMotion = recording
     ? capture
       ? 'listen'
       : 'arm'
-    : everRecordedRef.current
+    : everRecorded
       ? 'none'
       : 'start';
   /* 162 (ف38 — الحافة الظاهرة): الإطلالة مضمونة بالقياس لا بالاسم
