@@ -63,6 +63,7 @@ export function ObjectRow({
   leading,
   tone,
   label,
+  labelEnd,
   caption,
   value,
   highlight,
@@ -156,16 +157,39 @@ export function ObjectRow({
         {/* القرار 21 (#51): the accent word paints brand-signal-text —
             only a plain-string label is word-painted; a node label owns
             its own spans. */}
-        <span className="mds-object-row-title mds-type-body-strong">
-          {typeof label === 'string' && highlight && label.includes(highlight)
-            ? label.split(highlight).flatMap((part, i, arr) => [
-                part,
-                i < arr.length - 1
-                  ? <span key={i} className="mds-object-row-hl">{highlight}</span>
-                  : null,
-              ])
-            : label}
-        </span>
+        {labelEnd === undefined ? (
+          <span className="mds-object-row-title mds-type-body-strong">
+            {typeof label === 'string' && highlight && label.includes(highlight)
+              ? label.split(highlight).flatMap((part, i, arr) => [
+                  part,
+                  i < arr.length - 1
+                    ? <span key={i} className="mds-object-row-hl">{highlight}</span>
+                    : null,
+                ])
+              : label}
+          </span>
+        ) : (
+          /* البندان 215 و216: الاسم يُقص بـ«…» ونهايته (الكمية
+             «× 150») تبقى ظاهرة على السطر نفسه. النهاية داخل
+             نص العنوان نفسه (بفاصل مسافة مرئي) فيسمعها قارئ
+             الشاشة معه مرة واحدة. */
+          <span className="mds-object-row-title mds-object-row-title--with-end mds-type-body-strong">
+            <span className="mds-object-row-title-main">
+              {typeof label === 'string' && highlight && label.includes(highlight)
+                ? label.split(highlight).flatMap((part, i, arr) => [
+                    part,
+                    i < arr.length - 1
+                      ? <span key={i} className="mds-object-row-hl">{highlight}</span>
+                      : null,
+                  ])
+                : label}
+            </span>
+            <span className="mds-object-row-title-end" aria-hidden="true">
+              {'\u00A0'}
+              {labelEnd}
+            </span>
+          </span>
+        )}
         {caption ? (
           <span className="mds-object-row-caption mds-type-caption">
             {/* R3 (check 21): a string caption's date/time digits ride the

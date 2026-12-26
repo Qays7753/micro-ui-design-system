@@ -33,6 +33,8 @@ export const SCREEN_NAMES = {
   savedListings: 'المحفوظة',
   products: 'منتجاتي',
   moneyReview: 'راجع فلوسك',
+  // شاشات المال خلف MONEY_NEXT_READY (لا مدخل والاسم للقارئ وحده).
+  financeWeek: 'هذا الأسبوع',
   pricingTool: 'التكلفة والسعر',
   pricingSaved: 'حساباتي المحفوظة',
   hourTool: 'قيمة ساعة عملك',

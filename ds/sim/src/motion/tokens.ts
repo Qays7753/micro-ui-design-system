@@ -18,7 +18,18 @@ export const MOTION = {
     "xs": 120,
     "sm": 200,
     "md": 280,
-    "lg": 360
+    "lg": 360,
+    "start-art-arrow": 2400,
+    "start-art-box-delay": 1500,
+    "start-art-bump": 500,
+    "start-art-clock": 8000,
+    "start-art-items": 7000,
+    "start-art-key": 4000,
+    "start-art-star": 5000,
+    "start-art-star-offset": 2000,
+    "start-art-voice": 1500,
+    "start-art-voice-step": 300,
+    "start-art-wheel": 900
   },
   "exit": {
     "xs": 80,
@@ -435,7 +446,10 @@ export const MOTION = {
     "ms": 480,
     "from-deg": 14
   },
-  "start-art-welcome-cycle": 10000
+  "start-art-welcome-cycle": 10000,
+  "notification-returned": 1070,
+  "page-search-guest-return": 100,
+  "page-search-return": 140
 } as const;
 
 /** §8.3 — رموز أخرى تضيفها طبقة الحركة (مقاسة من عائلاتها في tokens.json). */

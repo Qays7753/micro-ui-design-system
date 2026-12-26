@@ -1,161 +1,274 @@
 /**
- * PhotoCrop.tsx — قص صورة المشروع/الصورة الشخصية (micro-r3-2/6
- * §2، H03/H04 — القرار 89).
+ * PhotoCrop.tsx — قص صورة المشروع (مربع 22%) والصورة الشخصية (دائرة).
  *
- * الإطار ثابت (مربع 22% أو دائرة؛ 296، وعلى 320: العرض−48)
- * والصورة تتحرك تحته: سحب بإصبع (pointer events)، وتكبير 1..3
- * بالشريط (أزرار − + ومسار)، ولوحة المفاتيح: الأسهم تحرّك 8
- * (size.photo-crop-move) و+ و− تكبّر. الإزاحة مقيدة (clamp)
- * فلا يظهر فراغ داخل الإطار أبدًا — تقف الصورة عند حافتها.
- * المكوّن يعطي موضع القص (onChange: {x,y,scale}) ولا يقص
- * ولا يرفع — التطبيق يقص ويرفع (المواصفة §4: PhotoCrop†
- * تركيب جديد في التطبيق؛ المكتبة ترسم الإطار والشريط).
+ * - الإطار ثابت، والصورة تتحرك تحته: بإصبع، وبإصبعين للتكبير، وبالشريط.
+ * - من 1 إلى 3. الصورة تقف عند حافتها، فلا يظهر فراغ داخل الإطار.
+ * - لوحة المفاتيح: الأسهم تحرّك 8، و+ و− يكبّران. والشريط `range` أصلي.
+ * - يُرجع الموضع والتكبير فقط. لا يقص، ولا يرفع، ولا يحفظ.
  */
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { t } from '../../i18n/ar';
-import type { PhotoCropProps, PhotoCropValue } from './PhotoCrop.types';
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import type { CSSProperties, KeyboardEvent, PointerEvent } from 'react';
+import { CloseGlyph, ImageGlyph } from './PhotoCrop.icons';
+import {
+  ZOOM_MAX,
+  ZOOM_MIN,
+  baseScale,
+  clampView,
+  fromValue,
+  toValue,
+  zoomAt,
+} from './PhotoCrop.math';
+import type { CropBox, CropView } from './PhotoCrop.math';
+import type { PhotoCropProps } from './PhotoCrop.types';
 import './PhotoCrop.css';
 
-const SCALE_MIN = 1;
-const SCALE_MAX = 3;
+/** سهم واحد = 8 بكسل (size.photo-crop-move). */
+const KEY_MOVE = 8;
+/** + أو − = عُشر درجة. */
+const KEY_ZOOM = 0.1;
+const SLIDER_STEP = 0.01;
 
-/** القيد: أقصى إزاحة بحيث تغطي الصورةُ الإطارَ كاملًا (لا فراغ).
- *  x بوحدات «نسبة من ضلع الإطار»: النصف الظاهر من الصورة عند
- *  تكبير s هو 0.5s من ضلع الإطار، فأقصى إزاحة مركز = 0.5(s−1). */
-function clampXY(x: number, y: number, scale: number): { x: number; y: number } {
-  const lim = (scale - 1) / 2;
-  const cl = (v: number) => Math.min(lim, Math.max(-lim, v));
-  return { x: cl(x), y: cl(y) };
-}
-
-function clampScale(s: number): number {
-  return Math.min(SCALE_MAX, Math.max(SCALE_MIN, s));
-}
+type Point = { x: number; y: number };
 
 export function PhotoCrop({
-  shape = 'square',
-  label,
   src,
-  alt,
-  value,
+  shape = 'square',
+  title,
+  hint,
+  stageLabel,
+  zoomLabel,
+  closeLabel,
+  changeText,
+  confirmText,
+  initialValue,
+  initialZoom = ZOOM_MIN,
   onChange,
+  onConfirm,
+  onChangePhoto,
+  onClose,
+  onImageError,
+  className,
   ref,
   ...rest
 }: PhotoCropProps) {
-  // الحالة الداخلية تُستعمل حين لا يُمرر value (uncontrolled)
-  const [internal, setInternal] = useState<PhotoCropValue>({ x: 0, y: 0, scale: 1 });
-  const v = value ?? internal;
-  const stageRef = useRef<HTMLDivElement | null>(null);
-  const dragRef = useRef<{ id: number; lastX: number; lastY: number } | null>(null);
+  const titleId = useId();
+  const hintId = useId();
+  const stageRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<HTMLSpanElement>(null);
+  const imageRef = useRef<HTMLImageElement>(null);
+  const pointers = useRef(new Map<number, Point>());
+  const [box, setBox] = useState<CropBox | null>(null);
+  const [view, setView] = useState<CropView>({ zoom: initialZoom, dx: 0, dy: 0 });
+  const latest = useRef({ box, view, onChange });
 
-  const commit = useCallback(
-    (next: PhotoCropValue) => {
-      const fixed = { ...clampXY(next.x, next.y, next.scale), scale: clampScale(next.scale) };
-      if (!value) setInternal(fixed);
-      onChange?.(fixed);
-    },
-    [onChange, value],
-  );
+  useLayoutEffect(() => {
+    latest.current = { box, view, onChange };
+  });
 
-  // السحب بإصبع: الصورة تتحرك تحت الإطار الثابت
-  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
-    dragRef.current = { id: e.pointerId, lastX: e.clientX, lastY: e.clientY };
-    (e.target as Element).setPointerCapture?.(e.pointerId);
+  /** كل تغيير يمر من هنا: يُقيَّد، ثم يُعرض، ثم يُبلَّغ. */
+  const move = useCallback((change: (now: CropView) => CropView) => {
+    const now = latest.current;
+    if (!now.box) return;
+    const next = clampView(change(now.view), now.box);
+    if (next.zoom === now.view.zoom && next.dx === now.view.dx && next.dy === now.view.dy) return;
+    now.view = next;
+    setView(next);
+    now.onChange?.(toValue(next, now.box));
+  }, []);
+
+  const readBox = useCallback((): CropBox | null => {
+    const image = imageRef.current;
+    const stage = stageRef.current;
+    const frame = frameRef.current;
+    if (!image?.naturalWidth || !stage?.clientWidth || !frame?.offsetWidth) return null;
+    return {
+      naturalWidth: image.naturalWidth,
+      naturalHeight: image.naturalHeight,
+      stage: stage.clientWidth,
+      frame: frame.offsetWidth,
+    };
+  }, []);
+
+  const start = () => {
+    const nextBox = readBox();
+    if (!nextBox) return;
+    const nextView = initialValue
+      ? fromValue(initialValue, nextBox)
+      : clampView({ zoom: initialZoom, dx: 0, dy: 0 }, nextBox);
+    latest.current.box = nextBox;
+    latest.current.view = nextView;
+    setBox(nextBox);
+    setView(nextView);
+    onChange?.(toValue(nextView, nextBox));
   };
-  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    const d = dragRef.current;
-    if (!d || d.id !== e.pointerId || !stageRef.current) return;
-    const rect = stageRef.current.getBoundingClientRect();
-    const unit = rect.width || 1;
-    commit({
-      ...v,
-      x: v.x - (e.clientX - d.lastX) / unit,
-      y: v.y - (e.clientY - d.lastY) / unit,
+
+  // تغيّر عرض الشاشة: يبقى المقصوص نفسه تحت الإطار.
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage || typeof ResizeObserver === 'undefined') return undefined;
+    const observer = new ResizeObserver(() => {
+      const now = latest.current;
+      const nextBox = readBox();
+      if (!now.box || !nextBox) return;
+      if (nextBox.stage === now.box.stage && nextBox.frame === now.box.frame) return;
+      const nextView = fromValue(toValue(now.view, now.box), nextBox);
+      now.box = nextBox;
+      now.view = nextView;
+      setBox(nextBox);
+      setView(nextView);
+      now.onChange?.(toValue(nextView, nextBox));
     });
-    d.lastX = e.clientX;
-    d.lastY = e.clientY;
-  };
-  const endDrag = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (dragRef.current?.id === e.pointerId) dragRef.current = null;
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, [readBox]);
+
+  /** النقطة من وسط الإطار. */
+  const pointOf = (event: PointerEvent<HTMLDivElement>): Point => {
+    const area = event.currentTarget.getBoundingClientRect();
+    return {
+      x: event.clientX - area.left - area.width / 2,
+      y: event.clientY - area.top - area.height / 2,
+    };
   };
 
-  // لوحة المفاتيح (§2): الأسهم تحرّك 8 (بوحدة الإطار)، و+ و− للتكبير
-  const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    const step = 8 / (stageRef.current?.getBoundingClientRect().width || 296);
-    if (e.key === 'ArrowUp') { commit({ ...v, y: v.y - step }); e.preventDefault(); }
-    else if (e.key === 'ArrowDown') { commit({ ...v, y: v.y + step }); e.preventDefault(); }
-    else if (e.key === 'ArrowRight') { commit({ ...v, x: v.x + step }); e.preventDefault(); }
-    else if (e.key === 'ArrowLeft') { commit({ ...v, x: v.x - step }); e.preventDefault(); }
-    else if (e.key === '+' || e.key === '=') { commit({ ...v, scale: v.scale + 0.1 }); e.preventDefault(); }
-    else if (e.key === '-') { commit({ ...v, scale: v.scale - 0.1 }); e.preventDefault(); }
+  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (pointers.current.size >= 2 || (event.pointerType === 'mouse' && event.button !== 0)) return;
+    pointers.current.set(event.pointerId, pointOf(event));
+    event.currentTarget.setPointerCapture?.(event.pointerId);
   };
 
-  // حفظ CSS: تُستعمل في إعادة الرسم فقط (لا state إضافي)
-  useEffect(() => () => { dragRef.current = null; }, []);
+  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    const before = pointers.current.get(event.pointerId);
+    if (!before) return;
+    const after = pointOf(event);
+    const other = [...pointers.current].find(([id]) => id !== event.pointerId)?.[1];
+    pointers.current.set(event.pointerId, after);
+    if (!other) {
+      move((now) => ({ ...now, dx: now.dx + after.x - before.x, dy: now.dy + after.y - before.y }));
+      return;
+    }
+    // إصبعان: التكبير بالمسافة بينهما، حول وسطهما، والصورة تتبع الوسط.
+    const gapBefore = Math.hypot(before.x - other.x, before.y - other.y);
+    const gapAfter = Math.hypot(after.x - other.x, after.y - other.y);
+    const middle = { x: (before.x + other.x) / 2, y: (before.y + other.y) / 2 };
+    move((now) => {
+      const zoomed = gapBefore > 0 ? zoomAt(now, (now.zoom * gapAfter) / gapBefore, middle.x, middle.y) : now;
+      return {
+        ...zoomed,
+        dx: zoomed.dx + (after.x - before.x) / 2,
+        dy: zoomed.dy + (after.y - before.y) / 2,
+      };
+    });
+  };
+
+  const onPointerEnd = (event: PointerEvent<HTMLDivElement>) => {
+    pointers.current.delete(event.pointerId);
+  };
+
+  const setZoom = (zoom: number) => move((now) => zoomAt(now, zoom, 0, 0));
+
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const steps: Record<string, [number, number]> = {
+      ArrowLeft: [-KEY_MOVE, 0],
+      ArrowRight: [KEY_MOVE, 0],
+      ArrowUp: [0, -KEY_MOVE],
+      ArrowDown: [0, KEY_MOVE],
+    };
+    const step = steps[event.key];
+    if (step) move((now) => ({ ...now, dx: now.dx + step[0], dy: now.dy + step[1] }));
+    else if (event.key === '+' || event.key === '=') setZoom(view.zoom + KEY_ZOOM);
+    else if (event.key === '-' || event.key === '−') setZoom(view.zoom - KEY_ZOOM);
+    else return;
+    event.preventDefault();
+  };
+
+  const imageStyle: CSSProperties = box
+    ? {
+        inlineSize: box.naturalWidth * baseScale(box),
+        transform: `translate(calc(-50% + ${view.dx}px), calc(-50% + ${view.dy}px)) scale(${view.zoom})`,
+      }
+    : { visibility: 'hidden' };
 
   return (
-    <div
-      ref={ref}
-      className={`mds-photo-crop mds-photo-crop--${shape}`}
+    <section
       {...rest}
+      ref={ref}
+      className={['mds-photo-crop', `mds-photo-crop--${shape}`, className].filter(Boolean).join(' ')}
+      aria-labelledby={titleId}
     >
+      <header className="mds-photo-crop-header">
+        <button type="button" className="mds-photo-crop-close" aria-label={closeLabel} onClick={onClose}>
+          <CloseGlyph className="mds-photo-crop-close-icon" />
+        </button>
+        <h1 id={titleId} className="mds-photo-crop-title">
+          {title}
+        </h1>
+      </header>
       <div
         ref={stageRef}
         className="mds-photo-crop-stage"
         role="application"
-        aria-label={`${label} · ${t('photo.crop.hint')}`}
         tabIndex={0}
-        onKeyDown={onKeyDown}
+        aria-label={stageLabel}
+        aria-describedby={hintId}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
-        onPointerUp={endDrag}
-        onPointerCancel={endDrag}
+        onPointerUp={onPointerEnd}
+        onPointerCancel={onPointerEnd}
+        onLostPointerCapture={onPointerEnd}
+        onKeyDown={onKeyDown}
       >
         <img
-          className="mds-photo-crop-photo"
+          key={src}
+          ref={imageRef}
+          className="mds-photo-crop-image"
           src={src}
-          alt={alt}
+          alt=""
           draggable={false}
-          style={{
-            /* الإزاحة بنِسَب من ضلع المسرح (الوحدة = ضلع الإطار) —
-               نسب الصورة نفسها لا تصلح لأن أبعادها مستقلة. */
-            transform: `translate(${(-v.x * 100).toFixed(3)}cqw, ${(-v.y * 100).toFixed(3)}cqh) scale(${v.scale.toFixed(3)})`,
+          style={imageStyle}
+          onLoad={start}
+          onError={() => {
+            latest.current.box = null;
+            setBox(null);
+            onImageError?.();
           }}
         />
-        <span className="mds-photo-crop-frame" aria-hidden="true" />
+        <span ref={frameRef} className="mds-photo-crop-frame" />
       </div>
+      <p id={hintId} className="mds-photo-crop-hint">
+        {hint}
+      </p>
       <div className="mds-photo-crop-zoom">
-        <button
-          type="button"
-          aria-label={t('photo.crop.zoomOut')}
-          onClick={() => commit({ ...v, scale: v.scale - 0.2 })}
-        >
-          −
+        <ImageGlyph className="mds-photo-crop-zoom-small" />
+        <input
+          className="mds-photo-crop-slider"
+          type="range"
+          min={ZOOM_MIN}
+          max={ZOOM_MAX}
+          step={SLIDER_STEP}
+          value={view.zoom}
+          disabled={!box}
+          aria-label={zoomLabel}
+          aria-valuetext={`${view.zoom.toFixed(1)}×`}
+          onChange={(event) => setZoom(Number(event.target.value))}
+        />
+        <ImageGlyph className="mds-photo-crop-zoom-large" />
+      </div>
+      <div className="mds-photo-crop-actions">
+        <button type="button" className="mds-photo-crop-button mds-photo-crop-button--quiet" onClick={onChangePhoto}>
+          {changeText}
         </button>
-        <span
-          className="mds-photo-crop-track"
-          role="slider"
-          aria-label={t('photo.crop.zoom')}
-          aria-valuemin={SCALE_MIN}
-          aria-valuemax={SCALE_MAX}
-          aria-valuenow={Number(v.scale.toFixed(2))}
-          tabIndex={0}
-          onKeyDown={onKeyDown}
-        >
-          <span
-            className="mds-photo-crop-track-fill"
-            style={{ inlineSize: `${((v.scale - SCALE_MIN) / (SCALE_MAX - SCALE_MIN)) * 100}%` }}
-          />
-        </span>
         <button
           type="button"
-          aria-label={t('photo.crop.zoomIn')}
-          onClick={() => commit({ ...v, scale: v.scale + 0.2 })}
+          className="mds-photo-crop-button mds-photo-crop-button--main"
+          disabled={!box}
+          onClick={() => {
+            if (box) onConfirm(toValue(view, box));
+          }}
         >
-          +
+          {confirmText}
         </button>
       </div>
-    </div>
+    </section>
   );
 }

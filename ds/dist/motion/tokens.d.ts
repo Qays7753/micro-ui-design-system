@@ -12,6 +12,17 @@ export declare const MOTION: {
         readonly sm: 200;
         readonly md: 280;
         readonly lg: 360;
+        readonly "start-art-arrow": 2400;
+        readonly "start-art-box-delay": 1500;
+        readonly "start-art-bump": 500;
+        readonly "start-art-clock": 8000;
+        readonly "start-art-items": 7000;
+        readonly "start-art-key": 4000;
+        readonly "start-art-star": 5000;
+        readonly "start-art-star-offset": 2000;
+        readonly "start-art-voice": 1500;
+        readonly "start-art-voice-step": 300;
+        readonly "start-art-wheel": 900;
     };
     readonly exit: {
         readonly xs: 80;
@@ -429,6 +440,9 @@ export declare const MOTION: {
         readonly "from-deg": 14;
     };
     readonly "start-art-welcome-cycle": 10000;
+    readonly "notification-returned": 1070;
+    readonly "page-search-guest-return": 100;
+    readonly "page-search-return": 140;
 };
 /** ح41 — the invite (K1.5): the ladder's brand.invite family verbatim. */
 export declare const MOTION_INVITE: {

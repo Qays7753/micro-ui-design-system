@@ -65,6 +65,10 @@ SIGNAL_JS = """
   // HTML box) is NOT the logo and stays a violation — the mark scope can
   // never hide a non-logo drawing (proven by the bad-mark-drawing fixture).
   const isBrandSymbol = (el) => {
+    // البند 208 (micro-r5 DECISIONS): قاعدتا m18 وm24 لا تنطبقان
+    // على ما داخل رسم StartArt وحده — الرسم مسطّح توضيحي بألوان
+    // خاصة (art-*). الإعفاء الوحيد في حلقة الجمع أدناه (الموضع
+    // الواحد): ما خارج اللوحة تبقى القاعدتان تعملان عليه.
     // The origin's guest bar mark (4.33) keeps its own documented class
     // scope — its svg is the origin's own frozen drawing, not the
     // generated master group (a first-agent file; not edited here).
@@ -110,6 +114,12 @@ SIGNAL_JS = """
   const textHits = [];
   for (const el of document.querySelectorAll('*')) {
     if (isChartData(el)) continue;
+    // البند 208 (micro-r5 DECISIONS): الإعفاء الوحيد لقاعدتي
+    // m18 وm24 — محصور بجذر StartArt وحده: لا تُجمع إشارة من
+    // داخل الرسم أصلًا (ألوان art-* توضيحية لا إشارات واجهة)،
+    // فتسقط m17-m20 عنه معًا. خارجه تجري القواعد كاملة (الاختبار
+    // fixtures/ds-signal/208 يثبت ذلك).
+    if (el.closest && el.closest('.mds-start-art')) continue;
     const cs = getComputedStyle(el);
     const hasOwnText = Array.from(el.childNodes)
       .some((n) => n.nodeType === 3 && n.textContent.trim());

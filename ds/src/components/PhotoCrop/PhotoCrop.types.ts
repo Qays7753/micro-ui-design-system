@@ -1,45 +1,62 @@
 /**
- * PhotoCrop.types.ts — قص صورة المشروع/الصورة الشخصية
- * (micro-r3-2/6-help-photo-install §2، H03/H04 — القرار 89).
- *
- * شاشة قص على brand-anchor: الإطار ثابت (مربع باستدارة 22%
- * لصورة المشروع، أو دائرة للصورة الشخصية؛ 296، وعلى 320:
- * العرض−48) والصورة تتحرك تحته — بالإصبع، وبإصبعين للتكبير،
- * أو بالشريط، من 1 إلى 3. لا فراغ داخل الإطار أبدًا (تقف
- * الصورة عند حافتها)، وخارجه مغطى بbrand-anchor ‏78%.
- * لوحة المفاتيح: الأسهم تحرّك 8 (`size.photo-crop-move`)
- * و«+» و«−» للتكبير.
- *
- * المكتبة ترسم الإطار والشريط وتعطي موضع القص؛ التطبيق
- * يقص ويرفع (لا قص ولا رفع هنا — † القسم 4 من المواصفة).
+ * PhotoCrop.types.ts — قص صورة المشروع والصورة الشخصية.
+ * النموذج المعتمد: 6-help-photo-install (H03 مربعة، وH04 دائرة).
  */
 import type { HTMLAttributes, Ref } from 'react';
 
-/** شكل الإطار: مربع 22% (صورة المشروع) أو دائرة (صورتك). */
+/** `square`: صورة المشروع، باستدارة 22%. و`circle`: الصورة الشخصية. */
 export type PhotoCropShape = 'square' | 'circle';
 
-/** موضع القص الذي يعطيه المكوّن للتطبيق (نِسَب 0..1). */
+/**
+ * موضع القص والتكبير، لا غير. المربع ببكسل الصورة الأصلية نفسها
+ * (naturalWidth وnaturalHeight)، فلا يعتمد على مقاس الهاتف:
+ * `drawImage(img, x, y, size, size, 0, 0, 512, 512)`.
+ * الدائرة تعطي المربع الذي يحيط بها.
+ */
 export interface PhotoCropValue {
-  /** إزاحة مركز النافذة عن مركز الصورة (نسبة من عرض/ارتفاع الإطار) — RTL-safe. */
+  /** بداية المربع من يسار الصورة. */
   x: number;
+  /** بداية المربع من أعلى الصورة. */
   y: number;
-  /** التكبير 1..3 (1 = الإطار يملؤه الطول الأدنى من الصورة). */
-  scale: number;
+  /** ضلع المربع. */
+  size: number;
+  /** التكبير، من 1 إلى 3. */
+  zoom: number;
 }
 
-export interface PhotoCropProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'onChange'> {
-  /** الشكل: مربع 22% (مشروع) أو دائرة (شخصي) — الافتراضي square. */
-  shape?: PhotoCropShape;
-  /** عنوان لقارئ الشاشة («قص صورة المشروع»). */
-  label: string;
-  /** رابط الصورة (أو data-URI) — تُعرض تحت الإطار وتتحرك وحدها. */
+export interface PhotoCropProps extends Omit<HTMLAttributes<HTMLElement>, 'onChange' | 'title'> {
+  /** رابط الصورة أو `blob:`. */
   src: string;
-  /** الوصف البديل للصورة نفسها («صورة غلاف الورشة»). */
-  alt: string;
-  /** القيمة المتحكم بها (متحكم بها أو داخلية — دائمًا تُعطى عند التغيير). */
-  value?: PhotoCropValue;
-  /** يتغير موضع القص — بالإصبع أو الشريط أو الأسهم. */
+  /** شكل الإطار. الافتراضي `square`. */
+  shape?: PhotoCropShape;
+  /** عنوان الشاشة: «صورة المشروع» أو «صورتك». */
+  title: string;
+  /** السطر تحت الصورة: «حرّك الصورة بإصبعك». */
+  hint: string;
+  /** اسم منطقة الصورة لقارئ الشاشة: «موضع الصورة». */
+  stageLabel: string;
+  /** اسم شريط التكبير: «تكبير الصورة». */
+  zoomLabel: string;
+  /** اسم زر الإغلاق: «إغلاق». */
+  closeLabel: string;
+  /** زر تغيير الصورة: «صورة أخرى». */
+  changeText: string;
+  /** زر الاستعمال: «استعملها». */
+  confirmText: string;
+  /** موضع البداية، إن فُتحت صورة قُصّت من قبل. يُقرأ عند تحميل الصورة. */
+  initialValue?: Pick<PhotoCropValue, 'x' | 'y' | 'size' | 'zoom'>;
+  /** التكبير عند الفتح، بلا موضع سابق. الافتراضي 1. */
+  initialZoom?: number;
+  /** يصل عند تحميل الصورة، ومع كل حركة أو تكبير. */
   onChange?: (value: PhotoCropValue) => void;
-  /** React 19 ref-as-prop على الجذر. */
-  ref?: Ref<HTMLDivElement>;
+  /** زر «استعملها». لا يعمل قبل أن تُحمَّل الصورة. */
+  onConfirm: (value: PhotoCropValue) => void;
+  /** زر «صورة أخرى». */
+  onChangePhoto: () => void;
+  /** زر الإغلاق. */
+  onClose: () => void;
+  /** الصورة لم تُفتح. الرسالة من التطبيق. */
+  onImageError?: () => void;
+  /** React 19: المرجع خاصية، على الجذر. */
+  ref?: Ref<HTMLElement>;
 }
