@@ -4,9 +4,12 @@
  * - A row of size.row-plain with the row padding: the label (body 16/26)
  *   + optional caption, and at the END the switch.
  * - The button at the end is the Switch drawing ITSELF (1-toggle §4 —
- *   Switch's own types: «هذه هي رسمته التي يحملها»): the same
- *   .mds-switch-track/.mds-switch-thumb/check contract and the same CSS
- *   (Switch.css — input:checked + track), so a standalone Switch and the
+ *   Switch's own types: «هذه هي رسمته التي يحملها»): the composed
+ *   SwitchDrawing part (Switch.tsx) — the same track/thumb/check tree
+ *   and the same CSS (Switch.css — input:checked + track), imported so
+ *   the drawing's one file rides into every build that uses either
+ *   control (the simulation build included — the import, not the class
+ *   name, is what carries Switch.css); a standalone Switch and the
  *   row's switch read as ONE control in every state — including ON+disabled:
  *   the track grays to handle with a white thumb and a faded check
  *   (the model's .on.di). The row carries the model's row contract itself:
@@ -19,6 +22,7 @@
  * - 200%: the label wraps, the switch stays vertically centered.
  */
 import type { ToggleProps } from './Toggle.types';
+import { SwitchDrawing } from '../Switch/index';
 import './Toggle.css';
 
 export function Toggle({
@@ -53,7 +57,8 @@ export function Toggle({
       {/* The model's row contract (1-toggle §3): the text, then the input,
           then the drawing — the input directly precedes the track so
           Switch.css's input:checked + .mds-switch-track drives the same
-          drawing the standalone Switch rides. */}
+          drawing the standalone Switch rides (SwitchDrawing — the one
+          exported part, and its Switch.css with it). */}
       <input
         type="checkbox"
         className="mds-toggle-input mds-switch-input mds-sr-input"
@@ -63,13 +68,7 @@ export function Toggle({
         onChange={(e) => onChange?.(e.target.checked)}
         aria-checked={selected}
       />
-      <span className="mds-switch-track" aria-hidden="true">
-        <span className="mds-switch-thumb">
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 256 256" focusable="false">
-            <path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,0,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z" />
-          </svg>
-        </span>
-      </span>
+      <SwitchDrawing />
     </label>
   );
 }
