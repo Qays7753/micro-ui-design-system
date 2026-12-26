@@ -29,7 +29,7 @@
  *   (a library capability with its own states/tests).
  * - Enter/Space fire the press too (23.2).
  */
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { usePress } from '../../lib/use-press';
 import { MOTION_EXIT_SM } from '../../motion/tokens';
 import { getToken } from '../../tokens/tokens';
