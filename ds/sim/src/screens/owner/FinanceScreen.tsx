@@ -509,12 +509,20 @@ export function FinanceScreen() {
               <MovementRow
                 key={m.id}
                 label={m.party ?? m.note ?? MOVEMENT_OP_WORDS[m.op]}
-                caption={m.party ? `${MOVEMENT_OP_WORDS[m.op]} · ${FUNDS.find((f) => f.id === m.fund)?.name}` : FUNDS.find((f) => f.id === m.fund)?.name}
+                caption={[
+                  m.party ? MOVEMENT_OP_WORDS[m.op] : null,
+                  FUNDS.find((f) => f.id === m.fund)?.name,
+                  m.edits?.length ? 'معدَّلة' : null,
+                ]
+                  .filter(Boolean)
+                  .join(' · ')}
                 value={filsToMoneyString(m.amount)}
                 direction={m.type === 'in' ? 'in' : 'out'}
                 /* 78د: التاريخ وحده في الصف — الوقت تفصيل في ورقة
                     الحركة عند الضغط (كان whenLine يلحمهما معاً). */
                 time={dateDisplay(m.date) ?? undefined}
+                draft={!m.saved && !m.cancelled}
+                cancelled={m.cancelled}
                 landed={landedIds.includes(m.id) ? 'frequent' : undefined}
                 /* القرار 85 §2.1: شارة «صارت تحت الصفر» على الحركة التي
                     عبرت الصفر وحدها — المحدّد المشترك نفسه (ح9 — كانت

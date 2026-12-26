@@ -239,6 +239,10 @@ export interface UiState {
   /** M7/ح26 — الوصل المعلّق: الحفظ يسجّله، وLandedWatcher يفعّله لحظة
    *  onClosed (ت11 الجديد: بعد onSaveShown ثم إغلاق الورقة). */
   landPending: LandState | null;
+  /** V05 (MICRO-EDIT-MOVEMENT — خلف MONEY_NEXT_READY): حركة أُلغيت
+   *  للتو — توست «تراجع» في الشاشة تحتها يعيدها كاملة (أمر المالك
+   *  26/12/2026: الإلغاء ثم «تراجع» يعيد كل شيء). */
+  cancelToast: string | null;
   /** M7/ح26 — الإضاءة النشطة على الصفوف (فريكونت افتراضيًا) — تُطفأ عند
    *  onLandedEnd من LandedWatcher. */
   land: LandState | null;
@@ -656,6 +660,14 @@ export type SimAction =
   | { type: 'recon/end' }
   | { type: 'draft/save' }
   | { type: 'draft/discard' }
+  /* ── تعديل الحركة وإلغاؤها (MICRO-EDIT-MOVEMENT — خلف
+   *  MONEY_NEXT_READY): التعديل تحديث مباشر بسجل نسخه، والإلغاء
+   *  يسقطها من كل رصيد (saved: false) وتبقى ظاهرة، و«تراجع» يعيد
+   *  كل شيء. ── */
+  | { type: 'movement/edit'; id: string; values: { amount?: number; fund?: FundId; note?: string } }
+  | { type: 'movement/cancel'; id: string }
+  | { type: 'movement/undoCancel'; id: string }
+  | { type: 'movement/cancelToastDismiss' }
   | { type: 'order/save'; input: OrderInput }
   | { type: 'order/edit'; id: string; patch: Partial<{ customer: string | null; content: string | null; price: number | null; dueDate: string | null; lines: OrderInput['lines'] }> }
   | { type: 'order/deliver'; id: string }

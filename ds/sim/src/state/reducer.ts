@@ -6,7 +6,7 @@
  * once, and accepting one quote retires the others (السؤال 12).
  */
 import { SIM_TODAY, orderPaid } from '../data';
-import type { Delivery, Debt, Listing, Movement, Order, OrderStatus } from '../data/types';
+import type { Delivery, Debt, Listing, Movement, MovementEdit, Order, OrderStatus } from '../data/types';
 import { tipDaysOk } from './inviteEligibility';
 import { initialState, initialTasks, initialUi } from './initial';
 import { TASKS } from '../tasks/tasks';
@@ -530,10 +530,64 @@ export function reducer(state: SimState, action: SimAction): SimState {
       if (!m || !m.saved) return state;
       return { ...state, movements: state.movements.filter((x) => x.id !== action.id) };
     }
+    case 'movement/edit': {
+      /* V02-V04 (MICRO-EDIT-MOVEMENT §3): تحديث مباشر — القيم الجديدة
+       *  تسري مرة واحدة (الرصيد بعد الحفظ هو ما رآه المستخدم في
+       *  «بعد الحفظ»)، وسجل التعديل يحمل القيم القديمة للحقول المتغيرة
+       *  وحدها (V08: كل نسخة تعرض ما اختلف فيها وحدها). الحركة
+       *  المحفوظة وحدها تُعدَّل — لا مسودة ولا ملغاة. */
+      const m = state.movements.find((x) => x.id === action.id);
+      if (!m || !m.saved || m.cancelled) return state;
+      const v = action.values;
+      const before: MovementEdit['before'] = {};
+      if (v.amount !== undefined && v.amount !== m.amount) before.amount = m.amount;
+      if (v.fund !== undefined && v.fund !== m.fund) before.fund = m.fund;
+      if (v.note !== undefined && v.note !== m.note) before.note = m.note;
+      if (Object.keys(before).length === 0) return state;
+      const now = new Date();
+      const edit: MovementEdit = {
+        date: SIM_TODAY,
+        time: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
+        before,
+      };
+      return {
+        ...state,
+        movements: state.movements.map((x) =>
+          x.id === action.id ? { ...x, ...v, edits: [...(x.edits ?? []), edit] } : x,
+        ),
+      };
+    }
+    case 'movement/cancel': {
+      /* V05/V06 (§4): الإلغاء لا يحذف — saved تصير false فتسقط من كل
+       *  رصيد وربح (كل المجاميع القائمة على m.saved)، وcancelled ترسمها
+       *  مشطوبة بشارة «ملغاة» في مكانها. */
+      const m = state.movements.find((x) => x.id === action.id);
+      if (!m || !m.saved || m.cancelled) return state;
+      return {
+        ...state,
+        movements: state.movements.map((x) => (x.id === action.id ? { ...x, saved: false, cancelled: true } : x)),
+        ui: { ...state.ui, cancelToast: action.id },
+      };
+    }
+    case 'movement/cancelToastDismiss': {
+      return { ...state, ui: { ...state.ui, cancelToast: null } };
+    }
+    case 'movement/undoCancel': {
+      /* «تراجع» بعد الإلغاء يعيد كل شيء — الحركة تعود محفوظة بقيمها
+       *  نفسها فتعود كل الأرصدة كما كانت (أمر المالك 26/12/2026). */
+      const m = state.movements.find((x) => x.id === action.id);
+      if (!m || !m.cancelled) return state;
+      const { cancelled: _drop, ...rest } = m;
+      return {
+        ...state,
+        movements: state.movements.map((x) => (x.id === action.id ? { ...rest, saved: true } : x)),
+        ui: { ...state.ui, cancelToast: null },
+      };
+    }
     case 'draft/save': {
       // Promoting the unsaved draft (س6: after saving the AskDraftCard the
       // movement joins the data and every balance changes).
-      const draft = state.movements.find((m) => !m.saved);
+      const draft = state.movements.find((m) => !m.saved && !m.cancelled);
       if (!draft) return state;
       const promoted: Movement = { ...draft, id: nextMovementId(state.movements), saved: true };
       return {
@@ -546,7 +600,7 @@ export function reducer(state: SimState, action: SimAction): SimState {
       };
     }
     case 'draft/discard': {
-      const draft = state.movements.find((m) => !m.saved);
+      const draft = state.movements.find((m) => !m.saved && !m.cancelled);
       if (!draft) return state;
       return { ...state, movements: state.movements.filter((m) => m.id !== draft.id) };
     }
