@@ -1,5 +1,5 @@
-import { render, fireEvent } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { render, fireEvent, cleanup } from '@testing-library/react';
+import { describe, expect, it, vi, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ar } from '../../i18n/ar';
@@ -10,6 +10,8 @@ const TITLE = ar['confirm.sampleTitle'].text;
 const SENTENCE = ar['confirm.sampleSentence'].text;
 const ACTION = ar['button.deleteMovement'].text;
 const BACK = ar['button.back'].text;
+
+afterEach(cleanup);
 
 describe('ConfirmSheet (BRIEF 9.3, 23.24, 1284)', () => {
   it('renders the centered icon, title, sentence and exactly two buttons', () => {
@@ -131,5 +133,32 @@ describe('ConfirmSheet (BRIEF 9.3, 23.24, 1284)', () => {
     // the sheet's chrome survives: the drag handle and the close button
     expect(container.querySelector('.mds-sheet-handle')).not.toBeNull();
     expect(container.querySelector('.mds-sheet-close button')).not.toBeNull();
+  });
+
+  it('أدواتي §1.2-2: dismissLabel names the dismiss button; omitted keeps the default «رجوع»', () => {
+    // The host's own words where «رجوع» reads backwards (U3 item 4:
+    // «تابع التعديل» on the unsaved-exit confirm — going back INTO the
+    // form, not out of it).
+    const { container } = render(
+      <ConfirmSheet
+        label={TITLE}
+        caption={SENTENCE}
+        value={ACTION}
+        dismissLabel="تابع التعديل"
+        onPress={() => {}}
+        onDismiss={() => {}}
+      />,
+    );
+    const back = container.querySelector('.mds-confirm-sheet-back') as HTMLElement;
+    expect(back.textContent).toBe('تابع التعديل');
+    // and the initial focus still lands on the dismiss (1284 unchanged)
+    expect(document.activeElement).toBe(back);
+
+    // omitted = the default «رجوع» — every existing confirm untouched
+    cleanup();
+    const bare = render(
+      <ConfirmSheet label={TITLE} caption={SENTENCE} value={ACTION} onPress={() => {}} onDismiss={() => {}} />,
+    );
+    expect((bare.container.querySelector('.mds-confirm-sheet-back') as HTMLElement).textContent).toBe(BACK);
   });
 });

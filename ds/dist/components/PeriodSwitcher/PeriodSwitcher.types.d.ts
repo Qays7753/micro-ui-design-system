@@ -44,12 +44,47 @@ export interface PeriodSwitcherProps extends Omit<HTMLAttributes<HTMLDivElement>
      *  CLOCK, exactly as before (no existing host changes). The host with
      *  a pinned calendar keeps «this month» in its month. */
     today?: string;
+    /** MICRO-ORDERS-CALENDAR أ4 (decision 3: «هذا الشهر» يخرج من الصف):
+     *  pass true to STOP the jump-to-current-period button — the orders
+     *  calendar's own «ارجع لليوم» lives in its day-title row instead.
+     *  The default (absent/false) keeps the jump exactly as it is — no
+     *  other screen changes. */
+    hideJump?: boolean;
+    /** MICRO-ORDERS-CALENDAR أ4/ج5 (the orders calendar folded to the
+     *  week): while passed, the arrows carry the WEEK words
+     *  («الأسبوع السابق» / «الأسبوع التالي») and report a ±7-day step
+     *  from `from` (ISO YYYY-MM-DD) through `onStep` instead of stepping
+     *  the month — the same buttons the prototype's calendar rides. The
+     *  label keeps the month's own form (the value still rides
+     *  size=month); «التالي» disables when `from` + 7 days would pass
+     *  `max`. Absent: the month arrows exactly as before. */
+    weekArrows?: {
+        from: string;
+        onStep: (delta: 1 | -1) => void;
+    };
     /** ج6 (MAIN-SCREENS-1.1 §4.1/§7.1): ONE tile at the row's END — the
      *  orders strip's view toggle (the IconButton variant="secondary" the
      *  app composes: ListBullets «اعرض كقائمة» in the calendar,
      *  CalendarBlank «اعرض كتقويم» in the list). An absent trailing keeps
      *  the row exactly as it is. */
     trailing?: ReactNode;
+    /** MICRO-FINANCE-WEEK-1.0 §2.1 (القرار 89 — «هذا الأسبوع» في
+     *  «المالية»): `card` — رأس بطاقة سطرين بدل السطر الواحد 48: العنوان
+     *  الكبير (cardTitle) وتحته السطر الثاني (cardSubtitle — التاريخ
+     *  عادة)، وفي النهاية سهما «السابق» و«التالي» وحدهما — بلا زر
+     *  «الحالية» ولا ورقة الحجم ولا trailing (الكلمتان من التطبيق:
+     *  «هذا الأسبوع» وتحته «22 إلى 28/11»، وبعد الابتعاد التاريخ
+     *  عنواناً وتحته «قبل أسبوعين»). الافتراضي `inline` يبقى السطر
+     *  الواحد كما هو بالضبط — لا مستعمل قائم يتغير. */
+    placement?: 'inline' | 'card';
+    /** مع placement="card" وحده: العنوان الكبير (title-card 18/600) —
+     *  كلمة التطبيق («هذا الأسبوع» في الأسبوع الحالي، أو التاريخ نفسه
+     *  عنواناً بعد الابتعاد). في inline يُهمل. */
+    cardTitle?: string;
+    /** مع placement="card" وحده: السطر التحتاني (label بلون
+     *  text-secondary) — التاريخ تحت الاسم («22 إلى 28/11») أو النسبة
+     *  الزمنية («قبل أسبوعين») تحت التاريخ. في inline يُهمل. */
+    cardSubtitle?: string;
     /** React 19 ref-as-prop on the row root. */
     ref?: Ref<HTMLDivElement>;
     /** Standard pass-throughs. */

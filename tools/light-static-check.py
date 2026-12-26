@@ -57,6 +57,16 @@ def missing_links(path, text):
             continue
         target = (ROOT / rel.lstrip("/")) if rel.startswith("/") else path.parent / rel
         if not target.exists():
+            # ملفات نشر المحاكاة (ds/sim/index.html وds/sim/dist/index.html —
+            # نفس قاعدة link-check.py المخصص): البادئة /micro-ui-design-system/
+            # جذر نشر لا ملفاً في المستودع — تُحل على dist ثم public
+            # (المبني وما لا يُبنى: favicon والأيقونات وشاشات البداية).
+            stripped = rel.lstrip("/")
+            prefix = "micro-ui-design-system/"
+            if stripped.startswith(prefix):
+                deploy = stripped[len(prefix):]
+                if any((base / deploy).exists() for base in (ROOT / "ds/sim/dist", ROOT / "ds/sim/public")):
+                    continue
             missing.append(url)
     return missing
 
@@ -119,8 +129,11 @@ def main():
             # Generated package mirrors of already-checked sources; byte-identity
             # is enforced by the package --check gate. ds/dist/ is the same
             # thing for the S9+ design-system package (S11: the consumer
-            # installs it from the pack tarball).
-            if name.startswith(("src/", "dist/", "ds/dist/")):
+            # installs it from the pack tarball). ds/sim/dist/ is the built
+            # simulation bundle — the same generated-mirror category: its
+            # sources (ds/sim/src/*.css وds/src/**/*.css) are all scanned
+            # here, and its byte-identity is the build's own output.
+            if name.startswith(("src/", "dist/", "ds/dist/", "ds/sim/dist/")):
                 continue
             # ds batch one (2026-11-22): ds/src/tokens/tokens.css is GENERATED
             # from docs/design-system/tokens.json by ds/tools/generate-tokens.mjs

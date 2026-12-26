@@ -56,6 +56,18 @@ export declare const arDomains: {
         readonly kind: "badge";
         readonly text: "سُدّد";
     };
+    readonly 'balance.withYouNow': {
+        readonly kind: "badge";
+        readonly text: "معك الآن";
+    };
+    readonly 'balance.inFundsCounted': {
+        readonly kind: "caption";
+        readonly text: "في {counted} صناديق";
+    };
+    readonly 'debt.oneOverdue': {
+        readonly kind: "badge";
+        readonly text: "متأخر واحد";
+    };
     readonly 'metric.weekIn': {
         readonly kind: "title";
         readonly text: "الداخل هذا الأسبوع";
@@ -72,21 +84,13 @@ export declare const arDomains: {
         readonly kind: "screen-reader";
         readonly text: "، ";
     };
-    readonly 'sr.movementRowOut': {
-        readonly kind: "screen-reader";
-        readonly text: "خارج";
-    };
-    readonly 'sr.movementRowIn': {
-        readonly kind: "screen-reader";
-        readonly text: "داخل";
-    };
     readonly 'transfer.arrow': {
         readonly kind: "badge";
         readonly text: "←";
     };
-    readonly 'sr.transferFrom': {
+    readonly 'sr.transferRoute': {
         readonly kind: "screen-reader";
-        readonly text: "تحويل من {from} إلى {to}";
+        readonly text: "من {from} إلى {to}";
     };
     readonly 'sr.fundHasDraft': {
         readonly kind: "screen-reader";
@@ -119,6 +123,22 @@ export declare const arDomains: {
     readonly 'lab.h.movementRow': {
         readonly kind: "title";
         readonly text: "صف حركة مالية";
+    };
+    readonly 'movement.badgeUnsaved': {
+        readonly kind: "badge";
+        readonly text: "لم يُحفظ";
+    };
+    readonly 'movement.badgeCancelled': {
+        readonly kind: "badge";
+        readonly text: "ملغاة";
+    };
+    readonly 'movement.badgeBelowZero': {
+        readonly kind: "badge";
+        readonly text: "صارت تحت الصفر";
+    };
+    readonly 'movement.wasAmount': {
+        readonly kind: "screen-reader";
+        readonly text: "كان المبلغ";
     };
     readonly 'lab.h.transferRow': {
         readonly kind: "title";
@@ -446,7 +466,7 @@ export declare const arDomains: {
     };
     readonly 'contact.marketNote': {
         readonly kind: "help";
-        readonly text: "الشراء والتواصل خارج Micro.";
+        readonly text: "الشراء والتواصل خارج مايكرو.";
     };
     readonly 'contact.copyNumber': {
         readonly kind: "button";
@@ -582,11 +602,11 @@ export declare const arDomains: {
     };
     readonly 'rating.w3': {
         readonly kind: "help";
-        readonly text: "جيد";
+        readonly text: "مقبول";
     };
     readonly 'rating.w4': {
         readonly kind: "help";
-        readonly text: "جيد جداً";
+        readonly text: "جيد";
     };
     readonly 'rating.w5': {
         readonly kind: "help";
@@ -1276,6 +1296,10 @@ export declare const arDomains: {
         readonly kind: "help";
         readonly text: "لم يعد متاحاً";
     };
+    readonly 'listing.unavailablePrice': {
+        readonly kind: "help";
+        readonly text: "غير متاح";
+    };
     readonly 'listing.remove': {
         readonly kind: "button";
         readonly text: "أزل";
@@ -1426,7 +1450,7 @@ export declare const arDomains: {
     };
     readonly 'market.bridgeNote': {
         readonly kind: "sentence";
-        readonly text: "Micro يربطك بالمورد فقط، ولا يتدخل في الاتفاق أو الدفع.";
+        readonly text: "مايكرو يربطك بالمورد فقط، ولا يتدخل في الاتفاق أو الدفع.";
     };
     readonly 'market.showMore': {
         readonly kind: "button";
@@ -1573,7 +1597,7 @@ export declare const arDomains: {
         readonly text: "اسأل مايكرو";
     };
     readonly 'ask.askMicro': {
-        readonly kind: "badge";
+        readonly kind: "screen-reader";
         readonly text: "اكتب سؤالك لمايكرو";
     };
     readonly 'ask.contextPrefix': {
@@ -1594,7 +1618,7 @@ export declare const arDomains: {
     };
     readonly 'ask.microPrefix': {
         readonly kind: "screen-reader";
-        readonly text: "Micro:";
+        readonly text: "مايكرو:";
     };
     readonly 'ask.incomplete': {
         readonly kind: "error";
@@ -1652,6 +1676,178 @@ export declare const arDomains: {
         readonly kind: "placeholder";
         readonly text: "اكتب سؤالك…";
     };
+    readonly 'ask.thinkingStill': {
+        readonly kind: "help";
+        readonly text: "ما زلت أبحث…";
+    };
+    readonly 'ask.jumpLatest': {
+        readonly kind: "screen-reader";
+        readonly text: "اذهب إلى آخر المحادثة";
+    };
+    readonly 'ask.hintNormal': {
+        readonly kind: "placeholder";
+        readonly text: "اسأل أو اطلب…";
+    };
+    readonly 'ask.hintQuestion': {
+        readonly kind: "placeholder";
+        readonly text: "أو اكتب جوابك…";
+    };
+    readonly 'ask.hintCard': {
+        readonly kind: "placeholder";
+        readonly text: "أو اكتب ما تريد تغييره…";
+    };
+    readonly 'ask.amountEntry': {
+        readonly kind: "screen-reader";
+        readonly text: "اكتب المبلغ";
+    };
+    readonly 'ask.amountPlaceholder': {
+        readonly kind: "placeholder";
+        readonly text: "0.000";
+    };
+    readonly 'ask.backToWriting': {
+        readonly kind: "button";
+        readonly text: "رجوع إلى الكتابة";
+    };
+    readonly 'askReplies.group': {
+        readonly kind: "screen-reader";
+        readonly text: "اختر جوابك";
+    };
+    readonly 'lab.h.askReplies': {
+        readonly kind: "title";
+        readonly text: "أزرار جواب مايكرو";
+    };
+    readonly 'askDraft.badgeUnsaved': {
+        readonly kind: "badge";
+        readonly text: "لم يُحفظ";
+    };
+    readonly 'askDraft.badgeSaved': {
+        readonly kind: "badge";
+        readonly text: "خُفظ";
+    };
+    readonly 'askDraft.badgeMissing': {
+        readonly kind: "badge";
+        readonly text: "ناقص";
+    };
+    readonly 'askDraft.badgeEditing': {
+        readonly kind: "badge";
+        readonly text: "تعديل";
+    };
+    readonly 'askDraft.badgeUnknown': {
+        readonly kind: "badge";
+        readonly text: "لم نتأكد";
+    };
+    readonly 'askDraft.badgeNotDone': {
+        readonly kind: "badge";
+        readonly text: "لم يُنفَّذ";
+    };
+    readonly 'askDraft.confirm': {
+        readonly kind: "button";
+        readonly text: "تأكيد";
+    };
+    readonly 'askDraft.confirmAll': {
+        readonly kind: "button";
+        readonly text: "تأكيد الكل ({count})";
+    };
+    readonly 'askDraft.completeMissing': {
+        readonly kind: "button";
+        readonly text: "أكمل الناقص";
+    };
+    readonly 'askDraft.done': {
+        readonly kind: "button";
+        readonly text: "تم";
+    };
+    readonly 'askDraft.saving': {
+        readonly kind: "button";
+        readonly text: "يحفظ…";
+    };
+    readonly 'askDraft.retryRest': {
+        readonly kind: "button";
+        readonly text: "أعد محاولة الباقي";
+    };
+    readonly 'askDraft.verify': {
+        readonly kind: "button";
+        readonly text: "تحقّق";
+    };
+    readonly 'askDraft.prepare': {
+        readonly kind: "button";
+        readonly text: "جهّزها";
+    };
+    readonly 'askDraft.open': {
+        readonly kind: "button";
+        readonly text: "افتحها";
+    };
+    readonly 'askDraft.undo': {
+        readonly kind: "button";
+        readonly text: "تراجع";
+    };
+    readonly 'askDraft.edit': {
+        readonly kind: "button";
+        readonly text: "تعديل";
+    };
+    readonly 'askDraft.cancel': {
+        readonly kind: "button";
+        readonly text: "إلغاء";
+    };
+    readonly 'askDraft.back': {
+        readonly kind: "button";
+        readonly text: "لا، ارجع";
+    };
+    readonly 'askDraft.undoEdit': {
+        readonly kind: "button";
+        readonly text: "تراجع عن التعديل";
+    };
+    readonly 'askDraft.choose': {
+        readonly kind: "button";
+        readonly text: "اختر";
+    };
+    readonly 'askDraft.allDetails': {
+        readonly kind: "button";
+        readonly text: "كل التفاصيل ({count})";
+    };
+    readonly 'askDraft.allThings': {
+        readonly kind: "button";
+        readonly text: "كل الأشياء ({count})";
+    };
+    readonly 'askDraft.confirmIt': {
+        readonly kind: "help";
+        readonly text: "تأكّد منه";
+    };
+    readonly 'askDraft.warningIrreversible': {
+        readonly kind: "help";
+        readonly text: "لا يمكن التراجع بعد التنفيذ.";
+    };
+    readonly 'askDraft.unknownLine': {
+        readonly kind: "help";
+        readonly text: "انقطع الاتصال. نتحقق هل حُفظت.";
+    };
+    readonly 'askDraft.offlineLine': {
+        readonly kind: "help";
+        readonly text: "لا يوجد اتصال. البطاقة تنتظرك، وتؤكّدها حين يرجع.";
+    };
+    readonly 'askDraft.failedLine': {
+        readonly kind: "error";
+        readonly text: "لم يكتمل الحفظ. لم يتغير شيء في أرقامك.";
+    };
+    readonly 'askDraft.receiptSaved': {
+        readonly kind: "help";
+        readonly text: "حُفظ";
+    };
+    readonly 'askDraft.receiptCancelled': {
+        readonly kind: "help";
+        readonly text: "أُلغي. لم يُحفظ شيء";
+    };
+    readonly 'askDraft.receiptUndone': {
+        readonly kind: "help";
+        readonly text: "تراجعت عنه";
+    };
+    readonly 'askDraft.receiptHeld': {
+        readonly kind: "help";
+        readonly text: "لم يُحفظ. ينتظر تأكيدك";
+    };
+    readonly 'askDraft.receiptExpired': {
+        readonly kind: "help";
+        readonly text: "لم يُؤكَّد في وقته";
+    };
     readonly 'ask.stopAnswer': {
         readonly kind: "button";
         readonly text: "أوقف الإجابة";
@@ -1674,7 +1870,7 @@ export declare const arDomains: {
     };
     readonly 'ask.thinkingSr': {
         readonly kind: "screen-reader";
-        readonly text: "يعمل Micro على الجواب";
+        readonly text: "يعمل مايكرو على الجواب";
     };
     readonly 'sr.howCalculated': {
         readonly kind: "screen-reader";
@@ -1692,13 +1888,17 @@ export declare const arDomains: {
         readonly kind: "title";
         readonly text: "رقاقة سياق السؤال";
     };
+    readonly 'lab.h.askContextChipCaption': {
+        readonly kind: "title";
+        readonly text: "سطران: المشروع والتعليق";
+    };
     readonly 'lab.h.askUserMessage': {
         readonly kind: "title";
         readonly text: "رسالة المستخدم";
     };
     readonly 'lab.h.askAnswer': {
         readonly kind: "title";
-        readonly text: "جواب Micro النصي";
+        readonly text: "جواب مايكرو النصي";
     };
     readonly 'lab.h.askComputedResult': {
         readonly kind: "title";
@@ -1796,6 +1996,22 @@ export declare const arDomains: {
         readonly kind: "title";
         readonly text: "مقارنة أسبوعين";
     };
+    readonly 'lab.h.chartBalance': {
+        readonly kind: "title";
+        readonly text: "ميزان الدخل والخرج";
+    };
+    readonly 'lab.h.chartQuad': {
+        readonly kind: "title";
+        readonly text: "أرقام حول رقم";
+    };
+    readonly 'lab.h.chartRing': {
+        readonly kind: "title";
+        readonly text: "حلقة المصاريف";
+    };
+    readonly 'lab.h.chartTanks': {
+        readonly kind: "title";
+        readonly text: "نسب الإنجاز";
+    };
     readonly 'lab.h.chartsCompose': {
         readonly kind: "title";
         readonly text: "تركيب الرسوم";
@@ -1854,11 +2070,11 @@ export declare const arDomains: {
     };
     readonly 'manage.aCollectNow': {
         readonly kind: "button";
-        readonly text: "حصّل الآن";
+        readonly text: "تحصيل";
     };
     readonly 'manage.aHideTracker': {
         readonly kind: "button";
-        readonly text: "إخفاء من المتتبّع";
+        readonly text: "حذف من المتتبّع";
     };
     readonly 'manage.stCancelled': {
         readonly kind: "badge";
@@ -2042,7 +2258,7 @@ export declare const arDomains: {
     };
     readonly 'manage.qaCollectPay': {
         readonly kind: "button";
-        readonly text: "تحصيل وسداد";
+        readonly text: "تحصيل أو سداد";
     };
     readonly 'manage.qaExpense': {
         readonly kind: "button";
@@ -2058,7 +2274,7 @@ export declare const arDomains: {
     };
     readonly 'manage.opCollectPay': {
         readonly kind: "help";
-        readonly text: "تحصيل وسداد";
+        readonly text: "تحصيل أو سداد";
     };
     readonly 'manage.opExpense': {
         readonly kind: "help";

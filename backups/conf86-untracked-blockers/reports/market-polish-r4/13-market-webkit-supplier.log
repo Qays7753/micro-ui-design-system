@@ -1,0 +1,111 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS 13.map/1 | منفَّذ هنا — لا عنصر يتجاوز عرض الصفحة (K3.1، وL4)
+PASS 13.map/2 | منفَّذ هنا — h1 واحد بالضبط في كل شاشة (L7، وY3)
+PASS 13.map/3 | منفَّذ هنا — زر رجوع واحد كحد أقصى (L7)
+PASS 13.map/4 | منفَّذ هنا — لا سطحين متجاورين بمسافة أقل من الحد (L4)
+PASS 13.map/5 | منفَّذ هنا — لا Surface داخل Surface (L4)
+PASS 13.map/6 | منفَّذ هنا — لا صف خارج Surface (L4، وP1)
+PASS 13.map/7 | منفَّذ هنا — لا مسافة بين متتاليين أكبر من الحد (L5)
+PASS 13.map/8 | منفَّذ هنا — عنوان الصف في بيانات العينة غير مقصوص (C2)
+PASS 13.map/9 | منفَّذ هنا — « · » لا يبدأ سطراً ولا ينهيه (C2.4)، و«،» لا يبدأ سطراً (C4) (C2.4، وC4)
+PASS 13.map/10 | منفَّذ هنا — لا EntityMark في الصفوف التشغيلية (C5، والقرار 33)
+PASS 13.map/11 | منفَّذ هنا — كل StatusBadge بنصه وأيقونة نغمته (C6)
+PASS 13.map/12 | منفَّذ هنا — رأس المجموعة الملتصق بخلفية غير شفافة (P1)
+PASS 13.map/13 | منفَّذ هنا — لا SearchField في محتوى شاشة لها بحث في الشريط (L8، والقراران 27 و40)
+PASS 13.map/14 | مرتبط — الفحص 14: B2/probe-k5-touch
+PASS 13.map/15 | مرتبط — ds-raw-values
+PASS 13.map/16 | مرتبط — ds-motion
+PASS 13.map/17 | منفَّذ هنا — بطل واحد وتركيز واحد وزر أساسي واحد كحد أقصى (T5 (البطل: ds-compose م17))
+PASS 13.map/18 | منفَّذ هنا — شاشة TabBar: لا عنصر ثابت آخر في أسفلها ولا ActionBar (L1، وL3)
+PASS 13.map/19 | منفَّذ هنا — صف الأفعال: زرّان كحد أقصى أولهما primary وسطر واحد على 320 (P6.1)
+PASS 13.map/20 | منفَّذ هنا — لا left ولا right في CSS (R1)
+PASS 13.map/21 | منفَّذ هنا — كل مبلغ وتاريخ ووقت وهاتف داخل عزل LTR (R3 (المبالغ: ds-a11y))
+PASS 13.map/22 | مرتبط — ds-a11y
+PASS 13.map/23 | منفَّذ هنا — التابلت: عمود المحتوى بعرض content-max في الوسط (V2)
+PASS 13.map/24 | منفَّذ هنا — كل README.md مكوّن يبدأ بسطر الحالة (N2)
+PASS 13.map/25 | مرتبط — ds-raw-values (قيم بالرمز وحدها؛ اختيار الدرجة مراجعة)
+PASS 13.map/26 | مرتبط — ds-motion
+PASS 13.map/27 | مرتبط — ds-raw-values (قيم بالرمز وحدها؛ اختيار الدور مراجعة)
+PASS 13.map/28 | منفَّذ هنا — لا box-shadow إلا elevation.float ولا z-index خارج layer.* (F12)
+PASS 13.map/29 | غير منطبق بعد — لا مكوّن جديد بعد القائمة المغلقة (الموجز §9): يُفحص أول مكوّن جديد — كل مكوّن جديد له SPEC.md من القالب
+PASS 13.map/30 | مرحلة A13 (بعد حذف المرادفات — القرار 46) تملكه (موثق، لا مسكوت عنه) — لا اسم مهجور يستعمله شيء
+PASS 13.map/31 | مرحلة A10 (صفحات مختبر الحركة) تملكه (موثق، لا مسكوت عنه) — 60 إطاراً ولا تحريك width/height/inset
+PASS 13.map/32 | مرحلة A4 (probe-ask-tile) تملكه (موثق، لا مسكوت عنه) — تلميح «اسأل مايكرو»: قبول K1.5.7
+PASS 13.map/33 | منفَّذ هنا — TabBar بثوابته في كل دور (القرار 49، وK7، و21.1)
+PASS 13.map/34 | منفَّذ هنا — مواضع التراكوتا الثلاث ≤ 4 في الشاشة، وسطر L6 وحدة واحدة (القرار 71) (T5 (امتداد ds-signal لا استبداله)، والقرار 71)
+PASS 13.map/35 | منفَّذ هنا — الزائر: لا هاتف في DOM ولا أزرار الحساب (P15، و21.3)
+PASS 13.map/36 | منفَّذ هنا — لا تلميح ولا لفة دعوة لغير صاحب المشروع (K1.5، و21.1)
+PASS 13.map/37 | منفَّذ هنا — محاذاة السطح: الرأس والنص على خط واحد (L10)
+PASS 13.map/38 | منفَّذ هنا — القوائم الأفقية: توقف وpadding وحافة ظاهرة (L9)
+PASS 13.map/39 | منفَّذ هنا — كل EmptyState بعلامة K6 (K6، والقرار 48)
+PASS 13.map/40 | منفَّذ هنا — لا TabBar في شاشة فرعية (L1، والقرار 30)
+PASS 13.map/41 | منفَّذ هنا — كل مكوّن له حالة يُرسم بحالتين بتباين 3:1 (Y7، والقرار 49)
+PASS 13.map/42 | منفَّذ هنا — هامش الأمان لا يدخل ارتفاع الشريط (L11، والقرار 49)
+PASS 13.map/43 | منفَّذ هنا — كل تبويب فيه أيقونة والنشط Fill (K7، والقرار 49)
+PASS 13.map/44 | منفَّذ هنا — صفوف الفلاتر لا تتمرر أفقياً وكل خلية ظاهرة كاملة (P4.1 (الملحق ب))
+PASS 13.map/45 | منفَّذ هنا — صف أدوات واحد فوق المحتوى، والمبدّل للعروض وحدها، والزائر في GuestShell استثناء بالاسم (ب4) (P4، وب4 (الملحق ب))
+PASS 13.map/46 | منفَّذ هنا — كل خلية قائمة: haspopup، وفتح فلترها وحده، وإغلاق صادق، وخياراتها ≤ 15 (P4.1 (الملحق ب))
+PASS 13.20/physical-css | 0 موضعاً
+PASS 13.28/shadow-layer | كل الظلال ارتفاع وكل الطبقات رموز
+PASS 13.24/readme-status | 120 مكوّناً، كل واحد بسطر حالة
+PASS 13.2/webkit@sim:supplier:market:f100
+PASS 13.3/webkit@sim:supplier:market:f100 | رجوع 0
+PASS 13.4/webkit@sim:supplier:market:f100
+PASS 13.5/webkit@sim:supplier:market:f100
+PASS 13.6/webkit@sim:supplier:market:f100
+PASS 13.47/webkit@sim:supplier:market:f100 | أعمدة الشبكات مطابقة لمواصفتها
+PASS 13.7/webkit@sim:supplier:market:f100
+PASS 13.8/webkit@sim:supplier:market:f100
+PASS 13.9/webkit@sim:supplier:market:f100
+PASS 13.10/webkit@sim:supplier:market:f100
+PASS 13.11/webkit@sim:supplier:market:f100
+PASS 13.12/webkit@sim:supplier:market:f100
+PASS 13.17/webkit@sim:supplier:market:f100
+PASS 13.21/webkit@sim:supplier:market:f100
+FAIL 13.34/webkit@sim:supplier:market:f100 | 16 مواضع (الحد 4): span.mds-quick-actions-tile-icon.mds-mark-circle، svg+path، span.mds-quick-actions-tile-icon.mds-mark-circle، svg+path، span.mds-quick-actions-tile-icon.mds-mark-circle؛ mds-section يحمل 16
+PASS 13.37/webkit@sim:supplier:market:f100
+PASS 13.38/webkit@sim:supplier:market:f100
+PASS 13.1/webkit@sim:supplier:market:f100
+PASS 13.18/webkit@sim:supplier:market:f100
+PASS 13.33/webkit@sim:supplier:market:f100 | ثوابت الدور مطابقة
+PASS 13.36/webkit@sim:supplier:market:f100 | لا تلميح ولا لفة
+PASS 13.41/webkit@sim:supplier:market:f100 | الحالات تُقرأ بقناتين
+PASS 13.42/webkit@sim:supplier:market:f100 | الهامش خارج المقاس
+PASS 13.43/webkit@sim:supplier:market:f100 | أيقونة لكل تبويب والنشط Fill
+PASS 13.44/webkit@sim:supplier:market:f100 | صفوف الفلاتر كلها ظاهرة بلا تمرير
+PASS 13.45/webkit@sim:supplier:market:f100 | صف أدوات واحد والمبدّل للعروض وحدها (والزائر استثناء بب4)
+PASS 13.46/webkit@sim:supplier:market:f100 | كل خلية تفتح فلترها وحده بقائمة صادقة
+PASS 13.walk/webkit@supplier | 1 شاشة، كلها وصلتها الجولة (خط 100%)
+PASS 13.2/webkit@sim:supplier:market:f200
+PASS 13.3/webkit@sim:supplier:market:f200 | رجوع 0
+PASS 13.4/webkit@sim:supplier:market:f200
+PASS 13.5/webkit@sim:supplier:market:f200
+PASS 13.6/webkit@sim:supplier:market:f200
+PASS 13.47/webkit@sim:supplier:market:f200 | أعمدة الشبكات مطابقة لمواصفتها
+PASS 13.7/webkit@sim:supplier:market:f200
+PASS 13.8/webkit@sim:supplier:market:f200
+PASS 13.9/webkit@sim:supplier:market:f200
+PASS 13.10/webkit@sim:supplier:market:f200
+PASS 13.11/webkit@sim:supplier:market:f200
+PASS 13.12/webkit@sim:supplier:market:f200
+PASS 13.17/webkit@sim:supplier:market:f200
+PASS 13.21/webkit@sim:supplier:market:f200
+FAIL 13.34/webkit@sim:supplier:market:f200 | 16 مواضع (الحد 4): span.mds-quick-actions-tile-icon.mds-mark-circle، svg+path، span.mds-quick-actions-tile-icon.mds-mark-circle، svg+path، span.mds-quick-actions-tile-icon.mds-mark-circle؛ mds-section يحمل 16
+PASS 13.37/webkit@sim:supplier:market:f200
+PASS 13.38/webkit@sim:supplier:market:f200
+PASS 13.1/webkit@sim:supplier:market:f200
+PASS 13.18/webkit@sim:supplier:market:f200
+PASS 13.33/webkit@sim:supplier:market:f200 | ثوابت الدور مطابقة
+PASS 13.36/webkit@sim:supplier:market:f200 | لا تلميح ولا لفة
+PASS 13.41/webkit@sim:supplier:market:f200 | الحالات تُقرأ بقناتين
+PASS 13.42/webkit@sim:supplier:market:f200 | الهامش خارج المقاس
+PASS 13.43/webkit@sim:supplier:market:f200 | أيقونة لكل تبويب والنشط Fill
+PASS 13.44/webkit@sim:supplier:market:f200 | صفوف الفلاتر كلها ظاهرة بلا تمرير
+PASS 13.45/webkit@sim:supplier:market:f200 | صف أدوات واحد والمبدّل للعروض وحدها (والزائر استثناء بب4)
+PASS 13.46/webkit@sim:supplier:market:f200 | كل خلية تفتح فلترها وحده بقائمة صادقة
+PASS 13.walk/webkit@supplier | 1 شاشة، كلها وصلتها الجولة (خط 200%)
+PASS 13.47/webkit@pin-v390-f100 | هاتف المالك v390 خط 100%: الأقسام 4 أعمدة
+PASS 13.47/webkit@pin-v390-f130 | هاتف المالك v390 خط 130%: الأقسام 4 أعمدة
+PASS 13.47/webkit@pin-v384-f100 | هاتف المالك v384 خط 100%: الأقسام 4 أعمدة
+PASS 13.47/webkit@pin-v384-f130 | هاتف المالك v384 خط 130%: الأقسام 4 أعمدة
+total: 107 ok, 2 failed

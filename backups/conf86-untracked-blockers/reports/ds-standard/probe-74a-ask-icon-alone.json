@@ -1,0 +1,50 @@
+{
+  "target": "sim dist / المالك — القرار 74(أ)",
+  "engines": {
+    "chromium": {
+      "font-100%": {
+        "pass": true,
+        "raw": {
+          "labels": 0,
+          "labeledAttr": null,
+          "ariaLabel": "اسأل مايكرو",
+          "tileW": 48,
+          "tileH": 48
+        }
+      },
+      "font-200%": {
+        "pass": true,
+        "raw": {
+          "labels": 0,
+          "labeledAttr": null,
+          "ariaLabel": "اسأل مايكرو",
+          "tileW": 48,
+          "tileH": 48
+        }
+      }
+    },
+    "webkit": {
+      "font-100%": {
+        "pass": true,
+        "raw": {
+          "labels": 0,
+          "labeledAttr": null,
+          "ariaLabel": "اسأل مايكرو",
+          "tileW": 48,
+          "tileH": 48
+        }
+      },
+      "font-200%": {
+        "pass": true,
+        "raw": {
+          "labels": 0,
+          "labeledAttr": null,
+          "ariaLabel": "اسأل مايكرو",
+          "tileW": 48,
+          "tileH": 48
+        }
+      }
+    }
+  },
+  "pass": true
+}

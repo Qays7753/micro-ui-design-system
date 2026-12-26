@@ -1,0 +1,81 @@
+
+ RUN  v5.1.1 /home/z/my-project/micro-ui-design-system/ds
+
+stderr | src/components/OrderRow/OrderRow.test.tsx > OrderRow market هـ.4 options — عنوان بسطرين وشارة في النهاية > labelLines={2}: العنوان ينكسر سطرين مقصوصاً — لا سطر واحد أفقياً
+React does not recognize the `labelLines` prop on a DOM element. If you intentionally want it to appear in the DOM as a custom attribute, spell it as lowercase `labellines` instead. If you accidentally passed it from a parent component, remove it from the DOM element.
+
+stderr | src/components/OrderRow/OrderRow.test.tsx > OrderRow market هـ.4 options — عنوان بسطرين وشارة في النهاية > statusAtEnd: الشارة (والثانية) في نهاية الصف لا بجوار الاسم
+React does not recognize the `statusAtEnd` prop on a DOM element. If you intentionally want it to appear in the DOM as a custom attribute, spell it as lowercase `statusatend` instead. If you accidentally passed it from a parent component, remove it from the DOM element.
+
+ ❯ src/components/OrderRow/OrderRow.test.tsx (25 tests | 2 failed) 180ms
+   ✓ OrderRow (MANAGE-SPECS 2.6) (10)
+     ✓ renders the name, the badge, the caption parts, the action 38ms
+     ✓ q2: no EntityMark in the row DOM 5ms
+     ✓ q1: pressing the action never fires the row onPress 53ms
+     ✓ the caption money rides Money (q5) 4ms
+     ✓ the row press fires onPress 6ms
+     ✓ ح38 ق1: a vertical drag never moves the row 5ms
+     ✓ ح38 ق2: releasing at 50 opens, at 40 closes 7ms
+     ✓ ح38: opening one row closes the other open row (one open per page, library-side) 8ms
+     ✓ no action: the text column takes the full width 2ms
+     ✓ the row reads name, status, second line 3ms
+   ✓ OrderRow — DELIVERY 3.1 §2.3.6 (أ6) (4)
+     ✓ route rides the real RouteLine compact between name and caption 4ms
+     ✓ attention renders the dot and the screen reader reads it FIRST 2ms
+     ✓ no route, no attention — the manage look is untouched (2.3 preamble) 2ms
+     ✓ route rides the screen reader between name and caption 2ms
+   ✓ OrderRow — MARKET 2.1.9 options (B3, S-01) (6)
+     ✓ leading renders the mark node at the row's START (before the name) 2ms
+     ✓ meta renders every line after the caption; the reason line has no clamp 3ms
+     ✓ more renders the «⋯» button whose press fires alone (the row's own stays silent) 5ms
+     ✓ extraStatus renders the second badge beside the first, chip-gap apart 4ms
+     ✓ action and more share the action line: action first, more at the END 3ms
+     ✓ no market options — the manage look stays untouched 2ms
+   ✓ R2-B1 (العين الجديدة): انضباط التفاف السطر الأول — الاسم بكامل عرضه والشارة تلتف دونه قصّ (1)
+     ✓ the first line WRAPS (the badge yields by wrapping), and the name ellipsizes only as the LAST resort 0ms
+   ❯ OrderRow market هـ.4 options — عنوان بسطرين وشارة في النهاية (4)
+     × labelLines={2}: العنوان ينكسر سطرين مقصوصاً — لا سطر واحد أفقياً 8ms
+     ✓ الافتراضي يبقى سطراً واحداً كما كان — لا صنف السطرين 3ms
+     × statusAtEnd: الشارة (والثانية) في نهاية الصف لا بجوار الاسم 4ms
+     ✓ بلا statusAtEnd: الشارة بجوار الاسم كما كانت — لا حاوية نهاية 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/OrderRow/OrderRow.test.tsx > OrderRow market هـ.4 options — عنوان بسطرين وشارة في النهاية > labelLines={2}: العنوان ينكسر سطرين مقصوصاً — لا سطر واحد أفقياً
+AssertionError: expected 'mds-order-row' to contain 'mds-order-row--label-2'
+
+Expected: "mds-order-row--label-2"
+Received: "mds-order-row"
+
+ ❯ src/components/OrderRow/OrderRow.test.tsx:283:27
+    281|     const { container } = render(<OrderRow label="عنوان طويل جداً" cap…
+    282|     const row = container.querySelector('.mds-order-row') as HTMLEleme…
+    283|     expect(row.className).toContain('mds-order-row--label-2');
+       |                           ^
+    284|     const css = readFileSync(join(__dirname, 'OrderRow.css'), 'utf8');
+    285|     // السطران: قص الصندوق بخطين لا ellipsis أفقياً (الاسم الافتراضي).
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/components/OrderRow/OrderRow.test.tsx > OrderRow market هـ.4 options — عنوان بسطرين وشارة في النهاية > statusAtEnd: الشارة (والثانية) في نهاية الصف لا بجوار الاسم
+AssertionError: expected 'mds-order-row' to contain 'mds-order-row--status-end'
+
+Expected: "mds-order-row--status-end"
+Received: "mds-order-row"
+
+ ❯ src/components/OrderRow/OrderRow.test.tsx:305:27
+    303|     );
+    304|     const row = container.querySelector('.mds-order-row') as HTMLEleme…
+    305|     expect(row.className).toContain('mds-order-row--status-end');
+       |                           ^
+    306|     const end = row.querySelector('.mds-order-row-end');
+    307|     expect(end).toBeTruthy();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 23 passed (25)
+   Start at  19:36:36
+   Duration  1.27s (environment 42%, transform 19%, tests 17%, import 14%, setup 7%, worker 1%)
+

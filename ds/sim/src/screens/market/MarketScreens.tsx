@@ -85,8 +85,8 @@ export function MarketFilterRow({ withCategory }: { withCategory?: boolean }) {
         leading={[]}
         cells={cells}
         value={[]}
-        label="فلاتر السوق"
-        allLabel="الكل"
+        label={MK.filtersRowLabel}
+        allLabel={MK.sub.all}
         allFiltersLabel={MK.filtersAll}
         appliedCount={appliedCount}
         onAllFilters={() => dispatch({ type: 'ui/openSheet', id: 'market-all-filters' })}
@@ -162,30 +162,6 @@ function ResultsLine({ count, onSort }: { count: number; onSort: () => void }) {
   );
 }
 
-/** الشبكة بعمودين. */
-export function MarketGrid({ items, onOpen }: { items: readonly MarketListing[]; onOpen: (id: string) => void }) {
-  const state = useSim();
-  const isGuest = state.role === 'guest' && !state.buyer;
-  return (
-    <div className="sim-market-grid2" role="list">
-      {items.map((l) => (
-        <ListingCard
-          key={l.id}
-          {...marketCardProps(l, {
-            saved: state.market.savedIds.includes(l.id),
-            onSave: () =>
-              isGuest
-                ? (undefined as never, state.ui)
-                : undefined,
-            onOpen: () => onOpen(l.id),
-            mine: l.supplierId === 'aseel' && state.role === 'supplier',
-          })}
-        />
-      ))}
-    </div>
-  );
-}
-
 /* ── M-02: كل الأقسام ── */
 export function MarketAllCategoriesScreen() {
   const dispatch = useSimDispatch();
@@ -248,11 +224,19 @@ export function MarketCategoryScreen() {
           <div className="sim-market-empty">
             <EmptyState label={MK.results.emptyCat(cat?.name ?? MK.market)} />
             <div className="sim-market-empty__actions">
-              <Button variant="secondary" onPress={() => dispatch({ type: 'market/editorStart', mode: 'new' })}>
+              {/* R4-46: قسم فارغ وزائر بلا حساب — بوابة الدخول (M-12)
+                  قبل المحرر، كنمط شبكة أفعال السوق نفسها. */}
+              <Button
+                variant="secondary"
+                onPress={() => {
+                  if (isGuest) dispatch({ type: 'ui/openSheet', id: 'market-login:add' });
+                  else dispatch({ type: 'market/editorStart', mode: 'new' });
+                }}
+              >
                 {MK.actions.add}
               </Button>
               <Button variant="text" onPress={() => dispatch({ type: 'ui/navigate', screen: 'marketAllCats', kind: 'forward' })}>
-                تصفح أقساماً أخرى
+                {MK.results.browseOtherCats}
               </Button>
             </div>
           </div>
@@ -331,7 +315,7 @@ export function MarketResultsScreen() {
             <p>{MK.results.searchLine(resultsQuery)}</p>
             <span>{countedListings(scoped.length)}</span>
             <Button variant="text" size="sm" onPress={() => dispatch({ type: 'market/setFilters', patch: {} })}>
-              امسح البحث
+              {MK.results.clearSearch}
             </Button>
           </div>
         ) : null}
@@ -382,9 +366,11 @@ export function MarketSavedScreen() {
       <ContextBarShell backTo="السوق" title={MK.saved.title} />
       <div className="sim-screen__body">
         {/* القرار 28: «{N} إعلاناً» سطر تحت العنوان — PageHeader ‏h2،
-            والعدد منطقة معلنة. */}
+            والعدد منطقة معلنة. R4-51: العد يطابق البطاقات المعروضة كلها
+            (كان يحصي المنشورة وحدها فتظهر «3 إعلانات» فوق أربع بطاقات
+            ومنها غير المتاح). */}
         <div className="sim-market-result-head" role="status" aria-live="polite">
-          <PageHeader label={MK.saved.count(saved.filter((l) => l.status === 'published').length)} />
+          <PageHeader label={MK.saved.count(saved.length)} />
         </div>
         {saved.length === 0 ? (
           <div className="sim-market-empty">

@@ -50,6 +50,7 @@ import {
   StatusBadge,
   Surface,
   Toggle,
+  ToolsIcon,
 } from '@micro/ds';
 import { useState, type ReactNode } from 'react';
 import { useSim, useSimDispatch } from '../state/store';
@@ -103,13 +104,14 @@ export function AccountPanel() {
     ?? PERSON_OF_ROLE[role]?.name
     ?? currentName;
   // الواجهة الحالية (5.4 بند 4): اسم المشروع، أو الدور الشخصي — والقرار 56:
-  // واجهة المورد دورُه («كمورد») لا مشروع المالك.
+  // واجهة المورد دورُه («كمورد») لا مشروع المالك. R2-C3: المراجع لا يكرر
+  //  «مراجعة المنصة» في سطرين — سطر الواجهة يسقط له وحده ويبقى سطر الدور.
   const interfaceLine = role === 'driver'
     ? 'كسائق'
-    : role === 'reviewer'
-      ? 'مراجعة المنصة'
-      : role === 'supplier'
-        ? 'كمورد'
+    : role === 'supplier'
+      ? 'كمورد'
+      : role === 'reviewer'
+        ? null
         : currentName;
   const roleCaption = ROLE_CAPTIONS[role] ?? current.role;
   // صورة الشخص للأدوار الشخصية (5.4: صورتك، أو حرف اسمك).
@@ -174,17 +176,28 @@ export function AccountPanel() {
               <CloseIcon />
             </IconButton>
           </div>
-          <h2 id={PANEL_TITLE_ID} className="mds-type-title-card sim-account-name" tabIndex={-1}>
+          {/* R2-C4 (حكم المنسّق: هبوط التركيز باقٍ والرسم مكتوم): الحلقة
+              الزرقاء حول الاسم كانت تبدو حقل إدخال — outline مكتوم على
+              العنوان والهبوط للقارئ كما هو (هدف الهبوط نفسه شأن المكتبة).
+              R2-C3: سطر الواجهة لا يُرسم للمراجع (كان يكرر «مراجعة المنصة»
+              مع سطر الدور تحته). */}
+          <h2
+            id={PANEL_TITLE_ID}
+            className="mds-type-title-card sim-account-name"
+            tabIndex={-1}
+            style={{ outline: 'none' }}
+          >
             {accountName}
           </h2>
-          <div className="mds-type-body sim-account-line">{interfaceLine}</div>
+          {interfaceLine ? <div className="mds-type-body sim-account-line">{interfaceLine}</div> : null}
           <div className="mds-type-caption sim-account-role">{roleCaption}</div>
         </div>
 
-        {/* 5.5أ مشاريعي — مع أكثر من واجهة (المالك) */}
+        {/* 5.5أ مشاريعي — مع أكثر من واجهة (المالك). القرار 75 (ح):
+            سطح القائمة — الفاصل الرفيع بين الصفوف من المكتبة (75أ). */}
         {isOwner ? (
           <Section label="مشاريعي" data-section-kind="nav">
-            <Surface>
+            <Surface density="list">
               {PROJECTS.map((p) => {
                 const name = state.ui.settingsEdits.nameOverrides[p.id] ?? p.name;
                 return (
@@ -217,8 +230,9 @@ export function AccountPanel() {
 
         {/* 5.5ب السريعة — إخفاء المبالغ: Toggle هو الصف نفسه (كل الصف
             يُضغط — عقد المكوّن)، يقرأ ويكتب الحالة المحفوظة نفسها التي
-            يقرؤها AmountVisibilityToggle (ر2.4). */}
-        <Surface>
+            يقرؤها AmountVisibilityToggle (ر2.4). القرار 75 (ح): سطح
+            القائمة بفاصله الرفيع. */}
+        <Surface density="list">
           <Toggle
             label="إخفاء المبالغ"
             caption="لا تظهر الأرقام المالية في التطبيق."
@@ -259,8 +273,29 @@ export function AccountPanel() {
           </Surface>
         ) : null}
 
-        {/* 5.5ج الإعدادات */}
-        <Surface>
+        {/* أدواتي (MICRO-TOOLS-1.0 §2.1 باسمه المعتمد): صف المالك وحده —
+            سطح قائمة واحد بين «إخفاء المبالغ والإشعارات» والإعدادات، بأيقونة
+            الآلة الحاسبة (tools) 24 بلا سطر ثانٍ. الضغط يغلق اللوحة ويدخل
+            الشاشة معاً، والرجوع من الشاشة يعيد إلى الشاشة التي فُتحت منها
+            اللوحة لا إلى اللوحة (ACCOUNT-PANEL §5 — ui/navigate يخرج
+            سلسلة الدخول نفسها). لا يظهر للسائق ولا المورد ولا المراجع. */}
+        {isOwner ? (
+          <Surface density="list" data-sim-account-tools="">
+            <ObjectRow
+              label="أدواتي"
+              leading={<ToolsIcon size={24} />}
+              trailing={<ForwardIcon size={16} />}
+              onPress={() => {
+                dispatch({ type: 'ui/accountPanel', open: false });
+                dispatch({ type: 'ui/navigate', screen: 'tools', kind: 'forward' });
+              }}
+            />
+          </Surface>
+        ) : null}
+
+        {/* 5.5ج الإعدادات — سطح قائمة (75ح): الفاصل الرفيع بين
+            صفوفها. */}
+        <Surface density="list">
           {hasProjectSettings ? (
             <ObjectRow
               label="إعدادات المشروع"
@@ -281,15 +316,24 @@ export function AccountPanel() {
           />
         </Surface>
 
-        {/* 5.5د الأسفل */}
-        <Surface>
-          <ObjectRow
-            label="المساعدة"
-            leading={<HelpIcon />}
-            onPress={() => dispatch({ type: 'ui/openSheet', id: 'help' })}
-          />
+        {/* القرار 75 (ح): الخروج مجموعة وحدها في الآخر بنص لون
+            المشكلة (status-problem-fg) — لا يجتمع مع المساعدة في سطح
+            واحد. غلاف المساعدة مجموعة مستقلة بلا عنوان (الكلمة نفسها
+            في الصف — C5)؛ الغلاف يفصل المجموعتين بنيوياً فيقرأهما
+            الفحص 48 مجموعتين لا سطحين متتاليين لصف واحد. */}
+        <div>
+          <Surface density="list">
+            <ObjectRow
+              label="المساعدة"
+              leading={<HelpIcon />}
+              onPress={() => dispatch({ type: 'ui/openSheet', id: 'help' })}
+            />
+          </Surface>
+        </div>
+        <Surface density="list">
           <ObjectRow
             label="سجّل الخروج"
+            danger
             leading={<SignOutIcon />}
             onPress={() => {
               close();
@@ -299,7 +343,7 @@ export function AccountPanel() {
         </Surface>
 
         <p className="mds-type-caption sim-account-version">
-          {`Micro، الإصدار ${SIM_VERSION.split('·')[0]?.trim()}`}
+          {`مايكرو، الإصدار ${SIM_VERSION.split('·')[0]?.trim()}`}
         </p>
       </div>
     </SidePanel>

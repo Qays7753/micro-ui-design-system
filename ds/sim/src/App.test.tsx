@@ -8,6 +8,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { afterEach, describe, expect, it } from 'vitest';
 import { App } from './App';
 import { SIM_VERSION } from './version';
+import { DATA_VERSION } from './state/storage';
 
 describe('App (the SA6 shell)', () => {
   afterEach(() => {
@@ -24,7 +25,7 @@ describe('App (the SA6 shell)', () => {
       { timeout: 2500 },
     );
     // §5.8: the five rows — name and role only, no explanation text.
-    expect(screen.getByText('ورشة الياسمين للخياطة')).toBeTruthy();
+    expect(screen.getByText('Zman Greens')).toBeTruthy();
     expect(screen.getByText('عمر الزعبي')).toBeTruthy();
     expect(screen.getByText('مخبز الأصيل للجملة')).toBeTruthy();
     expect(screen.getByText('مراجعة المنصة')).toBeTruthy();
@@ -57,11 +58,11 @@ describe('App (the SA6 shell)', () => {
     });
     expect(key.checked).toBe(true);
     // المفتاح لا يُحفظ في اللقطة — يبدأ مخفيًا عند كل فتح (أداة لا تجربة).
-    const raw = JSON.parse(window.localStorage.getItem('micro-sim:v2')!);
+    const raw = JSON.parse(window.localStorage.getItem(`micro-sim:v${DATA_VERSION}`)!);
     expect(raw.state?.toggles?.devBar ?? false).toBe(false);
     // الدخول والمفتاح على: الشريط يظهر في الهيكل (الأحداث الاصطناعية
     // تعبر اللوحة المفتوحة في jsdom).
-    const row = screen.getByText('ورشة الياسمين للخياطة').closest('button')!;
+    const row = screen.getByText('Zman Greens').closest('button')!;
     fireEvent.pointerDown(row);
     fireEvent.pointerUp(row);
     await act(async () => {
@@ -100,9 +101,9 @@ describe('App (the SA6 shell)', () => {
     // in the touch audit: computed 200%), so this drives the REAL hydration
     // path: a stored identity with fontScale 200 comes back from the device.
     window.localStorage.setItem(
-      'micro-sim:v2',
+      `micro-sim:v${DATA_VERSION}`,
       JSON.stringify({
-        version: 2,
+        version: DATA_VERSION,
         state: { identity: { fontScale: 200 }, movements: [], orders: [], deliveries: [], listings: [], debts: [], drivers: [], notifications: [], reviewQueue: [], reportsQueue: [], driversQueue: [] },
       }),
     );
@@ -111,7 +112,7 @@ describe('App (the SA6 shell)', () => {
       () => expect(document.querySelector('[data-sim-role-screen]')).toBeTruthy(),
       { timeout: 2500 },
     );
-    const row = screen.getByText('ورشة الياسمين للخياطة').closest('button')!;
+    const row = screen.getByText('Zman Greens').closest('button')!;
     fireEvent.pointerDown(row);
     fireEvent.pointerUp(row);
     await act(async () => {

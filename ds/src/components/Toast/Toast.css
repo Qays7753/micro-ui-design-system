@@ -22,6 +22,12 @@
   z-index: var(--mds-layer-toast);
   max-width: var(--mds-size-toast-tablet-max-width);
   margin-inline: auto;
+  /* البند 190 (مغلق): حركة الدخول صعدت إلى الكتلة الأولى — كانت
+     قاعدة «.mds-toast» ثانية عند السطر 84 (6c6596c3، نقل حركة
+     التوست) فكسرت stylelint/no-duplicate-selectors. الدمج بلا أي
+     تغيير سلوكي: المعرّف نفسه والخصائص لا تتقاطع مع ما بينهما،
+     وتفضيل الحركة تحت reduce يبقى أعلى خصوصية فلا يمسه الترتيب. */
+  animation: mds-toast-in var(--mds-motion-toast-in) var(--mds-motion-ease-micro);
 }
 
 .mds-toast-text {
@@ -30,10 +36,7 @@
   line-height: var(--mds-type-body-line);
   font-weight: var(--mds-type-body-strong-weight);
   color: var(--mds-color-on-dark);
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
+  /* القصّ بسطرين من الصنف المشترك mds-clamp-2 (base.css — البند 205). */
 }
 
 /* The action slot: «تراجع» rides on-dark-action (23.12) — text 14/20
@@ -50,4 +53,146 @@
   line-height: var(--mds-type-body-line);
   font-weight: var(--mds-type-body-strong-weight);
   color: var(--mds-color-on-dark-action);
+}
+
+/* ── Entry and exit (ح27) — the toast's motion lives HERE, in the
+   package (the host-check proof: the empty app showed a toast with no
+   entry at all while the simulation slid it in). Entry: opacity 0→1
+   and a 16px rise (toast.shift) in toast.in 200 on micro; exit: the
+   closing phase class the app applies (its useToastExit orchestration
+   — the timing, hold and removal stay the APP's) fades opacity out in
+   toast.out 120 on the exit curve. Reduced motion, BOTH channels (the
+   OS query and the app's data-ds-motion-reduced preview): no rise,
+   a plain fade. The component moves ALONE — no MotionProvider. */
+@keyframes mds-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--mds-motion-toast-shift) * -1));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mds-toast-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.mds-toast--closing {
+  opacity: 0;
+  transition: opacity var(--mds-motion-toast-out) var(--mds-motion-ease-exit);
+}
+
+/* البند 204 نصيب الأول (بوابة ds-motion): التقليل يقف بحركة صفرية —
+   الظهور فوري. الخروج بقي تلاشٍ 120 (toast-out نفسه رمز التلاشِ
+   المسموح في الانتقالات) كما كان. */
+[data-ds-motion-reduced='true'] .mds-toast {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-toast {
+    animation: none;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   placement="top"† (micro-r4/1-notifications §6, دفعة 0.21.0): البطاقة
+   النازلة من الأعلى — بيضاء سطح، استدارة 20، ظل float، الصورة 44
+   والجملة (سطران) والسياق تحتها، بلا أزرار، خمس ثوانٍ.
+   ══════════════════════════════════════════════════════════════════ */
+
+.mds-toast--top {
+  bottom: auto;
+  inset-block-start: calc(env(safe-area-inset-top) + var(--mds-space-8));
+  flex-direction: row;
+  align-items: flex-start;
+  background-color: var(--mds-color-surface);
+  color: var(--mds-color-text-primary);
+  border-radius: var(--mds-radius-notification-card);
+  box-shadow: var(--mds-elevation-float);
+  padding-block: var(--mds-space-8);
+  padding-inline: var(--mds-space-12);
+  /* الدخول من فوق (toast.shift معكوساً — §6: motion.toast-in) */
+  animation: mds-toast-in-top var(--mds-motion-toast-in) var(--mds-motion-ease-micro);
+}
+
+@keyframes mds-toast-in-top {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--mds-motion-toast-shift)));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.mds-toast--top.mds-toast--closing {
+  opacity: 0;
+  transition: opacity var(--mds-motion-toast-out) var(--mds-motion-ease-exit);
+}
+
+/* §6/§4's media: the 44 image, radius 12 — the notification row's own
+   media size token. */
+.mds-toast-media {
+  flex: 0 0 auto;
+}
+
+.mds-toast-media > :first-child {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--mds-size-notification-media);
+  block-size: var(--mds-size-notification-media);
+  border-radius: var(--mds-radius-md);
+  object-fit: cover;
+}
+
+/* The top card's sentence: the notification line's own 15/24/500 (the
+   row's strong type), two lines max — then the clamp. */
+.mds-toast-top-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  text-align: start;
+  font-family: var(--mds-type-notification-line-strong-font);
+  font-size: var(--mds-type-notification-line-strong-size);
+  line-height: var(--mds-type-notification-line-strong-line);
+  font-weight: var(--mds-type-notification-line-strong-weight);
+  color: var(--mds-color-text-primary);
+}
+
+.mds-toast-top-line {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* §6's context: 13 text-secondary — the product first, then the place
+   or the appointment. */
+.mds-toast-caption {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  font-weight: var(--mds-type-caption-weight);
+  color: var(--mds-color-text-secondary);
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-toast--top {
+    animation: none;
+  }
 }

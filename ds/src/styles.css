@@ -7,9 +7,11 @@
  * one-line, the shared one-line «…» anatomy the big merge #2 deduplicated
  * from RouteLine and SegmentedControl — and isolate, the shared LTR
  * isolation of R3's dates/times/phones (#61: one helper, not copies) —
- * and motion, the motion addendum's library home: the A10 schemas of
- * the presence/value-swap/landed families (Decision 43) beside the ح41
- * invite rules AskButton planted first).
+ * and list-divider, the shared thin line between every consecutive
+ * `data-ds-row` pair (Decision 78ج: every list component, not Surface
+ * list alone) — and motion, the motion addendum's library home: the A10
+ * schemas of the presence/value-swap/landed families (Decision 43)
+ * beside the ح41 invite rules AskButton planted first).
  * Component CSS files join here from S3 onward.
  */
 @import './base.css';
@@ -21,4 +23,5 @@
 @import './one-line.css';
 @import './strong-line.css';
 @import './isolate.css';
+@import './list-divider.css';
 @import './motion/motion.css';

@@ -1,0 +1,74 @@
+[
+ {
+  "hOverflow": 0,
+  "cells": 0,
+  "cellCarets": 0,
+  "chips": 0,
+  "toggleChips": 0,
+  "toggleWithArrow": 0,
+  "visibleBars": 0,
+  "fs": 16,
+  "screen": "حجوزاتي",
+  "actual": "delivery"
+ },
+ {
+  "hOverflow": 0,
+  "cells": 4,
+  "cellCarets": 4,
+  "chips": 0,
+  "toggleChips": 0,
+  "toggleWithArrow": 0,
+  "visibleBars": 0,
+  "fs": 16,
+  "screen": "السائقون",
+  "actual": "driverDirectory"
+ },
+ {
+  "hOverflow": 0,
+  "cells": 0,
+  "cellCarets": 0,
+  "chips": 0,
+  "toggleChips": 0,
+  "toggleWithArrow": 0,
+  "visibleBars": 0,
+  "fs": 16,
+  "screen": "احجز توصيل",
+  "actual": "bookingForm"
+ },
+ {
+  "hOverflow": 0,
+  "cells": 0,
+  "cellCarets": 0,
+  "chips": 0,
+  "toggleChips": 0,
+  "toggleWithArrow": 0,
+  "visibleBars": 0,
+  "fs": 32,
+  "screen": "حجوزاتي",
+  "actual": "delivery"
+ },
+ {
+  "hOverflow": 0,
+  "cells": 4,
+  "cellCarets": 4,
+  "chips": 0,
+  "toggleChips": 0,
+  "toggleWithArrow": 0,
+  "visibleBars": 0,
+  "fs": 32,
+  "screen": "السائقون",
+  "actual": "driverDirectory"
+ },
+ {
+  "hOverflow": 0,
+  "cells": 0,
+  "cellCarets": 0,
+  "chips": 0,
+  "toggleChips": 0,
+  "toggleWithArrow": 0,
+  "visibleBars": 0,
+  "fs": 32,
+  "screen": "احجز توصيل",
+  "actual": "bookingForm"
+ }
+]
