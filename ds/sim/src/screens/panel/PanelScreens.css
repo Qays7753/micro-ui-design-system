@@ -1,0 +1,248 @@
+/**
+ * PanelScreens.css — محتوى لوحة K01 (نموذج design-kit/3-panel/K01
+ * على 390×844). كل القيم مقيسة من النموذج.
+ */
+
+.sim-pscreen {
+  position: relative;
+  block-size: 100dvh;
+  overflow: hidden;
+}
+
+.sim-pscreen .sim-start-simbar {
+  z-index: 3;
+}
+
+/* ── المحتوى: حشو جانبي 16 (البطاقات 302 عند 72) ───────── */
+.sim-apanel-pad {
+  padding: 0 var(--mds-space-16) var(--mds-space-16);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── الرأس: 56 عند 44 من أعلى الشاشة — «حسابي» 22/600 بداية
+   الاتجاه (يمين) وزر الإغلاق نهايته ───────────────────────── */
+.sim-apanel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  block-size: 56px;
+  margin-block-start: 44px;
+  padding-inline: 16px 0;
+}
+
+.sim-apanel-title {
+  margin: 0;
+  font-family: var(--mds-type-display-font, 'Rubik');
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 30px;
+}
+
+/* ── البطاقات: بيضاء 24 بلا حد ──────────────────────────── */
+.sim-apanel-card {
+  background: var(--mds-color-surface);
+  border-radius: var(--mds-radius-xl, 24px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* صفوف بطاقة الحساب وإعدادات المشروع 60 (النموذج: 121 لصفين). */
+.sim-apanel-card--first .sim-apanel-row {
+  min-block-size: 60px;
+}
+
+.sim-apanel-section {
+  margin: var(--mds-space-20) var(--mds-space-16) var(--mds-space-8);
+  font-family: var(--mds-type-label-font);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--mds-color-text-secondary);
+  text-align: start;
+}
+
+/* ── بطاقة الحساب (96): أفاتار 64 بشارّة كاميرا، والاسم 18/600
+   وسطره 13/400، وشارّة 16 عند نهاية الصف ───────────────────── */
+.sim-apanel-account {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-16);
+  block-size: 96px;
+  padding: 0 var(--mds-space-16);
+  background: none;
+  border: none;
+  cursor: pointer;
+  inline-size: 100%;
+  text-align: start;
+  font-family: inherit;
+}
+
+.sim-apanel-account-text {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.sim-apanel-account-name {
+  display: block;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 26px;
+  font-family: 'Rubik', 'IBM Plex Sans Arabic', sans-serif;
+}
+
+.sim-apanel-account-sub {
+  display: block;
+  margin-block-start: 0;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-apanel-avatar {
+  position: relative;
+  inline-size: 64px;
+  block-size: 64px;
+  flex: none;
+}
+
+.sim-apanel-avatar-art svg {
+  inline-size: 64px;
+  block-size: 64px;
+  display: block;
+}
+
+.sim-apanel-avatar-badge {
+  position: absolute;
+  inset-block-end: 2px;
+  inset-inline-start: 2px;
+  inline-size: 14px;
+  block-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mds-color-text-primary);
+  background: var(--mds-color-surface);
+  border-radius: var(--mds-radius-full);
+}
+
+.sim-apanel-account-arrow {
+  flex: none;
+  color: var(--mds-color-text-primary);
+  /* الشارّة تشير إلى نهاية الاتجاه (يسارًا في RTL) كأسهم J03. */
+  transform: scaleX(-1);
+}
+
+/* ── الصفوف: 64 — أيقونة 20 عند البداية (24 من الحافة)، نص
+   يملأ، وعنصر نهاية اختياري (مفتاح أو «تعمل») ─────────────── */
+.sim-apanel-row {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-20);
+  padding-inline: 24px 16px;
+  min-block-size: 64px;
+  text-align: start;
+  cursor: pointer;
+  background: none;
+  border: none;
+  inline-size: 100%;
+  font-family: inherit;
+  font-size: var(--mds-type-body-size);
+  line-height: 24px;
+  color: var(--mds-color-text-primary);
+}
+
+.sim-apanel-row-text {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.sim-apanel-row-title {
+  display: block;
+  font-size: var(--mds-type-body-size);
+  line-height: 24px;
+  font-weight: 500;
+}
+
+.sim-apanel-row-line {
+  display: block;
+  margin-block-start: 3px;
+  font-size: var(--mds-type-caption-size);
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-apanel-row-icon {
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mds-color-text-primary);
+}
+
+.sim-apanel-row-end {
+  flex: none;
+  display: flex;
+  align-items: center;
+}
+
+/* صفوف 56 بأيقونة 24 (بطاقة بدّل الحساب): أيقونة عند 16 من
+   الحافة وفجوة 12. */
+.sim-apanel-row--f24 {
+  min-block-size: var(--mds-space-56);
+  padding: 0 var(--mds-space-16);
+  gap: var(--mds-space-12);
+}
+
+.sim-apanel-row--f24 .sim-apanel-row-icon {
+  inline-size: 24px;
+  block-size: 24px;
+}
+
+.sim-apanel-row-danger,
+.sim-apanel-row .sim-apanel-row-danger {
+  color: var(--mds-color-status-problem-fg);
+}
+
+/* ── نهايات الصفوف ─────────────────────────────────────── */
+
+/* المفتاح الشكلي: مسار 44×24 وقرص 20 عند بداية الاتجاه (يمين)
+   في الحالة المطفاة — «المبالغ ظاهرة الآن». */
+.sim-apanel-switch {
+  inline-size: 44px;
+  block-size: 24px;
+  border-radius: var(--mds-radius-full);
+  background: var(--mds-color-surface-edge);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 2px;
+  box-sizing: border-box;
+}
+
+.sim-apanel-switch-knob {
+  inline-size: 20px;
+  block-size: 20px;
+  border-radius: var(--mds-radius-full);
+  background: var(--mds-color-surface);
+}
+
+.sim-apanel-badge {
+  font-size: var(--mds-type-caption-size);
+  line-height: 20px;
+  color: var(--mds-color-text-secondary);
+}
+
+/* ── سطر الإصدار آخر المحتوى (13 رمادي، وسط) ───────────── */
+.sim-apanel-version {
+  margin: var(--mds-space-12) 0 0;
+  font-size: var(--mds-type-caption-size);
+  line-height: 20px;
+  color: var(--mds-color-text-secondary);
+  text-align: center;
+}

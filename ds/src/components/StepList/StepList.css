@@ -1,13 +1,16 @@
 /**
  * StepList.css — الخطوات المرقّمة (micro-final/2-start §11.1).
- * كل قيمة مرجع رمز؛ لا hex ولا px ولا ms خام.
+ * كل قيمة مرجع رمز؛ ما لا رمز له قيمة مقيسة من النموذج بإعفاء
+ * موثق في raw_values_allowlist (config.json).
  *
  * التشريح: <ol> من الخطوات؛ كل <li> صف شبكة — الدائرة ثم
  * الكلمات. الترقيم: دائرة 32 (circle-step) بلون brand-anchor
- * والرقم Rubik. «بحالات done/now/next»: الخطوة في هذه الحالات
- * ترسم بدائرة 28 (step-state-circle) والخط الواصل يصلها
- * (hairline من أسفل الدائرة إلى أعلى التي تليها؛ الأخيرة بلا
- * خط). now بحلقة brand-text رفيعة، next هادئة (text-secondary).
+ * والرقم Rubik، ومحاذاة أعلى الصف، وبلا موصل (النموذج J04/J16).
+ * «بحالات done/now/next» حين تُمرر الحالة صراحةً (J09): علامات
+ * 28 — done خضراء ممتلئة ب✓، now بحد 8 تراكوتا ووسط أبيض،
+ * next بحد 2 رمادي ظاهر، وموصل 2×32 surface-edge بين العلامات.
+ * الخطوات بلا حالة عناوينها بلون النص الأساسي (J04/J16) —
+ * الرمادي لنحو القادمة في J09 وحدها.
  */
 .mds-step-list {
   display: flex;
@@ -27,9 +30,10 @@
 
 .mds-step-list-circle {
   /* دائرة الحالة (28) في عمود الدائرة المرقّمة (32) —
-     محاذاة مركزية فلا يهتز العمود بين الخطوات. */
+     محاذاة مركزية أفقيًا فلا يهتز العمود بين الخطوات. عموديًا
+     أعلى الصف (النموذج J04/J09: الدائرة عند أعلى الصف). */
   justify-self: center;
-  align-self: center;
+  align-self: start;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -37,6 +41,7 @@
   block-size: var(--mds-size-step-state-circle);
   border-radius: 50%;
   position: relative;
+  box-sizing: border-box;
   background: var(--mds-color-brand-anchor);
   color: var(--mds-color-on-anchor);
   font-family: var(--mds-font-display);
@@ -45,23 +50,26 @@
   line-height: 1;
 }
 
-/* الخط الواصل: من أسفل دائرة الخطوة إلى أعلى التي تليها —
-   عمود الدائرة ثابت 32 فالخط في منتصفه. */
-.mds-step-list-item:not(:last-child) .mds-step-list-circle::after {
+/* الموصل: علامات J09 وحدها (النموذج: شريط 2×32 بلون surface-edge
+   وسط عمود العلامات، من أسفل الدائرة إلى أعلى التالية — الصفوف
+   متلاصقة 60 فيمتد من أسفل الدائرة إلى نهاية الصف). الخطوات
+   المرقّمة (J04/J16) بلا موصل في النموذج. */
+.mds-step-list-item:not(:last-child) .mds-step-list-circle--mark::after {
   content: '';
   position: absolute;
-  inset-inline-start: 50%;
-  top: calc(100% + var(--mds-space-2));
-  block-size: calc(var(--mds-space-16) + var(--mds-size-step-state-circle) - var(--mds-space-2) * 2);
-  border-inline-start: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  inset-inline-start: calc(50% - var(--mds-space-2) / 2);
+  top: 100%;
+  inline-size: var(--mds-space-2);
+  block-size: var(--mds-space-32);
+  background: var(--mds-color-surface-edge);
 }
-
 
 .mds-step-list-label {
   /* النموذج (J04/J09): محاذاة أعلى (padding-top 2/4 من الدائرة)
-   * لا مركز — السطران يبنيان صفًا واحدًا أعلى العمود. */
+   * لا مركز — السطران يبنيان صفًا واحدًا أعلى العمود. قيمة 14
+   * من النموذج (لا رمز مسافة لها) — إعفاء موثق في raw_values. */
   align-self: flex-start;
-  padding-block: 2px 0 14px;
+  padding-block: var(--mds-space-2) 0 14px;
   font-family: var(--mds-type-body-font);
   font-size: var(--mds-type-body-size);
   line-height: var(--mds-type-body-line);
@@ -70,16 +78,10 @@
   overflow-wrap: anywhere;
 }
 
-/* الحالات (§11.1 «بحالات»): now بحلقة brand-text (الحد 2
-   من تشريح StartCard المختار نفس عائلة الحد)، next هادئة،
-   done كالأصل بعد الاجتياز. */
+/* الحالات (§11.1 «بحالات»): تنطبق حين تُمرر الحالة صراحةً
+   (J09) — الخطوات بلا حالة (J04/J16) بلون النص الأساسي كله. */
 .mds-step-list-item--next .mds-step-list-label {
   color: var(--mds-color-text-secondary);
-}
-
-.mds-step-list-item--now .mds-step-list-circle {
-  outline: var(--mds-border-field-focus) solid var(--mds-color-brand-text);
-  outline-offset: var(--mds-space-2);
 }
 
 /* conf98 رحلة الدخول (جولة التطابق، نموذج 2-start): السطر
@@ -87,20 +89,24 @@
    شيئًا في الاستعمالات القائمة (بلا line لا يرسم). */
 .mds-step-list-line {
   display: block;
-  margin-block-start: var(--mds-space-2);
-  /* نموذج 2-start (J09): السطر الثانوي 14/20 وزن 500. */
+  /* النموذج J04/J09: السطر يلامس العنوان (لا فاصل فوقه). */
+  margin-block-start: 0;
+  /* نموذج 2-start (J09): السطر الثانوي 14/20 وزن 500 — رمزا
+     label-size/label-line (0.875/1.25rem) نفسيهما. */
   font-family: var(--mds-type-body-font);
-  font-size: 14px;
-  line-height: 20px;
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
   font-weight: 500;
   color: var(--mds-color-text-secondary);
-  inline-size: 100%;
+  /* السطر الثانوي بعرض المحتوى لا كامل العمود (w للنص). */
+  inline-size: fit-content;
 }
 
 /* conf98 جولة التطابق (نموذج J09): علامات الخطوات —
-   ✓ خضراء (ToneDoneIcon 16) داخل دائرة done، ونقطة
-   تراكوتا للحالية (دائرة 28 بحد 8 brand-signal)، ودائرة
-   فارغة بحد edge للقادمة. خيار marks وحده يشغلها. */
+   ✓ خضراء (ToneDoneIcon 16) داخل دائرة done خضراء ممتلئة،
+   والحالية دائرة 28 بحد 8 brand-signal (الوسط أبيض من الحد
+   نفسه — بلا حلقة خارجية وبلا نقطة داخلية)، والقادمة دائرة
+   بحد 2 رمادي ظاهر. خيار marks وحده يشغلها. */
 .mds-step-list-circle--mark {
   background: transparent;
   border: none;
@@ -108,36 +114,28 @@
 }
 
 .mds-step-list-circle--mark[data-state='done'] {
-  /* النموذج J09: دائرة خضراء ممتلئة و✓ بيضاء فيها. */
-  background: var(--mds-color-status-done-bg);
-  color: var(--mds-color-on-anchor, #fff);
+  /* النموذج J09: دائرة خضراء ممتلئة (الأخضر الصريح، لا الخلفية
+     الباهتة) و✓ بيضاء فيها. */
+  background: var(--mds-color-status-done-fg);
+  color: var(--mds-color-on-anchor);
 }
 
 .mds-step-list-circle--mark[data-state='now'] {
-  /* النموذج J09: دائرة برتقالية ممتلئة فيها نقطة بيضاء —
-     بلا حلقة خارجية. */
-  inline-size: 28px;
-  block-size: 28px;
-  border: none;
-  background: var(--mds-color-brand-signal);
-  box-sizing: border-box;
+  /* النموذج J09: حد 8 تراكوتا ووسط أبيض — box-sizing على
+     الدائرة يجعل 28 الخارجية صحيحة مع الحد. */
+  border: var(--mds-space-8) solid var(--mds-color-brand-signal);
+  background: var(--mds-color-surface);
 }
 
 .mds-step-list-circle--mark[data-state='next'] {
-  border: 1px solid var(--mds-color-surface-edge);
-  background: transparent;
+  /* النموذج J09: حد 2 رمادي ظاهر (border-field لا hairline). */
+  border: var(--mds-space-2) solid var(--mds-color-border-field);
+  background: var(--mds-color-surface);
 }
 
 /* عنوان الخطوة القادمة رمادي (النموذج J09). */
 .mds-step-list-item--next .mds-step-list-heading {
   color: var(--mds-color-text-secondary);
-}
-
-.mds-step-list-dot {
-  inline-size: 10px;
-  block-size: 10px;
-  border-radius: var(--mds-radius-full);
-  background: var(--mds-color-surface, #fff);
 }
 
 /* عنوان الخطوة غامق (النموذج J04/J09) — عنصر مستقل بعرض
@@ -148,10 +146,4 @@
   inline-size: fit-content;
   font-weight: 600;
   color: var(--mds-color-text-primary);
-}
-
-/* السطر الثانوي بعرض المحتوى لا كامل العمود (w للنص). */
-.mds-step-list-line {
-  display: block;
-  inline-size: fit-content;
 }

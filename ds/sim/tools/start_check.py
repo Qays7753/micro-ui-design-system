@@ -12,6 +12,9 @@
      J05 وJ07 وحدهما يمرران المحتوى (scroll)، وزر J05 ثابت.
   4. زر الرجوع يمينًا في J03/J04/J05/J06/J08/J16.
   5. لا نص مقصوص ب«…» إلا اسم المشروع الطويل (J06).
+  6. لا نص خلف الزر المثبت على 390×844.
+  7. لا فراغ يزيد على 60 فوق شريط «تجاوز» في J13/J14/J15 على 390
+     (الرسم يأخذ الباقي بعد المحتوى).
 
 الاستعمال:
   uv run python start_check.py [--dist <مسار dist>] [--headed]
@@ -60,7 +63,7 @@ BACK_SCREENS = {'J03', 'J04', 'J05', 'J06', 'J08', 'J16'}
 # الشاشات التي يمرر محتواها (شرط 3 يستثني أبناء scroll).
 SCROLLABLE = {'J05', 'J07'}
 
-CHECK_JS = """() => {
+CHECK_JS = """(j) => {
   const vw = window.innerWidth, vh = window.innerHeight;
   const out = { vw, vh, fails: [] };
   const f = (msg) => out.fails.push(msg);
@@ -136,7 +139,8 @@ CHECK_JS = """() => {
     if (r.top < -1) f('زر الرجوع خارج النافذة');
   }
 
-  // ── 5. لا قص ب«…» إلا اسم المشروع ──────────────────────
+  // ── 5. لا قص ب«…» إلا اسم المشروع (J06) وحبة الانتظار (J02:
+  //    «ننتظر Google…» نص النموذج الحرفي، لا قص CSS).
   const clipped = [];
   for (const el of document.querySelectorAll('span, p, h1, h2, button')) {
     if (!el.children.length && el.textContent.trim() &&
@@ -148,7 +152,55 @@ CHECK_JS = """() => {
     const el = [...document.querySelectorAll('span')].find(
       (x) => x.textContent.trim() === t);
     const inName = el && el.closest('.mds-start-art-project-name');
-    if (!inName) { f('نص مقصوص ب«…»: ' + t); break; }
+    const inPill = el && el.closest('.sim-start-waiting-pill');
+    if (!inName && !inPill) { f('نص مقصوص ب«…»: ' + t); break; }
+  }
+
+  // ── 6. لا نص خلف الزر المثبت على 390×844 ────────────────
+  // أي نص ظاهر يتقاطع مع مستطيل الزر المثبت = نص خلفه (النموذج
+  // لا يضع شيئًا تحت الزر).
+  if (vw === 390 && vh === 844) {
+    const prim = document.querySelector('.sim-start-fixed .mds-button--primary');
+    if (prim) {
+      const pr = prim.getBoundingClientRect();
+      const texts = [...document.querySelectorAll(
+        'p, h1, h2, span, label, a')].filter((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 || r.height === 0) return false;
+        if (!el.textContent.trim()) return false;
+        if (prim.contains(el)) return false;
+        // داخل منطقة تمرير معتمدة: غير ظاهر ثابتًا — أهمله
+        let n = el;
+        while (n) {
+          if (n.classList && n.classList.contains('sim-start-scroll')) return false;
+          n = n.parentElement;
+        }
+        const ix = Math.min(pr.right, r.right) - Math.max(pr.left, r.left);
+        const iy = Math.min(pr.bottom, r.bottom) - Math.max(pr.top, r.top);
+        return ix > 4 && iy > 4;
+      });
+      if (texts.length) {
+        f('نص خلف الزر المثبت: ' + texts[0].textContent.trim().slice(0, 18));
+      }
+    }
+  }
+
+  // ── 7. لا فراغ يزيد على 60 فوق شريط «تجاوز» (J13/J14/J15
+  //      على 390) — الرسم يأخذ الباقي بعد المحتوى (النموذج).
+  if (vw === 390 && ['J13', 'J14', 'J15'].includes(j)) {
+    if (bar) {
+      const br = bar.getBoundingClientRect();
+      let maxBottom = 0;
+      for (const el of document.querySelectorAll(
+        '.sim-start [role="img"], .sim-start-body > *, .sim-start-body *')) {
+        const r = el.getBoundingClientRect();
+        if (r.height === 0) continue;
+        if (bar.contains(el)) continue;
+        if (r.bottom <= br.top + 1 && r.bottom > maxBottom) maxBottom = r.bottom;
+      }
+      const gap = br.top - maxBottom;
+      if (gap > 60) f('فراغ ' + Math.round(gap) + ' فوق شريط «تجاوز»');
+    }
   }
 
   return out;
@@ -181,7 +233,7 @@ def main() -> int:
                     page = browser.new_page(viewport={'width': w, 'height': h})
                     page.goto(f'{base}?start={scr}')
                     page.wait_for_timeout(900)
-                    out = page.evaluate(CHECK_JS)
+                    out = page.evaluate(CHECK_JS, j)
                     page.close()
                     # الشاشات بلا زر رجوع: تجاهل رسالة غيابه (لا
                     # يفحص الغياب — فقط الموضع حين يوجد).

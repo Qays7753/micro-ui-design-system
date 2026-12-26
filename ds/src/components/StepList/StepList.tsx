@@ -14,9 +14,11 @@ import { ToneDoneIcon } from '../../icons/ToneDoneIcon';
 import type { StepListProps, StepListStep, StepListStepState } from './StepList.types';
 import './StepList.css';
 
-/** حالات الخطوة الثلاث — الافتراضي next (§11.1 «بحالات»). */
-function stateOf(step: StepListStep): StepListStepState {
-  return step.state ?? 'next';
+/** حالات الخطوة الثلاث — بلا state لا صنف حالة (نموذج J04/J16:
+ *  عناوين الخطوات بلون النص الأساسي كلها، والرمادي لنحو القادمة
+ *  في J09 وحدها حيث تُمرر الحالات صراحةً). */
+function stateOf(step: StepListStep): StepListStepState | null {
+  return step.state ?? null;
 }
 
 export function StepList({ items, label, marks = false, ref, ...rest }: StepListProps) {
@@ -32,19 +34,20 @@ export function StepList({ items, label, marks = false, ref, ...rest }: StepList
         return (
           <li
             key={i}
-            className={`mds-step-list-item mds-step-list-item--${st}`}
+            className={`mds-step-list-item${st ? ` mds-step-list-item--${st}` : ''}`}
             aria-current={st === 'now' ? 'step' : undefined}
           >
             <span
               className={`mds-step-list-circle${marks ? ' mds-step-list-circle--mark' : ''}`}
-              data-state={st}
+              data-state={st ?? undefined}
               aria-hidden="true"
             >
               {marks ? (
+                /* النموذج J09: «بحالتي» done ✓ وnow دائرة بحد 8
+                 * (الوسط أبيض من الحد نفسه — لا نقطة داخلية) وnext
+                 * دائرة بحد 2. */
                 st === 'done' ? (
                   <ToneDoneIcon size={16} />
-                ) : st === 'now' ? (
-                  <span className="mds-step-list-dot" />
                 ) : null
               ) : (
                 i + 1
