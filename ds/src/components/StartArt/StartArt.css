@@ -334,18 +334,27 @@
    الصندوق — طبقة فوق موضع البطاقة (viewBox 260×236: البطاقة
    76,176,42×22 يسار أعلى في نسخة ltr للرسم). */
 .mds-start-art-project-name {
+  /* النموذج J06: بطاقة بيضاء 114×32 على وجه الصندوق (rect
+   * 74,164 في viewBox 390×262) — النص وسطها بخط Rubik 15.5
+   * غامق لون anchor. الاسم الطويل يُقص ب«…». موضع فيزيائي
+   * (left) لأن إحداثيات الرسم مباشرة. */
   position: absolute;
-  /* الرسم معكوس اتجاهه (RTL) فالبطاقة على يمين الإطار
-   * الداخلي. النسب من قياس النموذج على 390. */
-  inset-block-start: 76.3%;
-  inset-inline-start: 19.5%;
-  inline-size: 10.8%;
+  left: 18.97%;
+  top: 62.6%;
+  inline-size: 29.2%;
+  block-size: 12.2%;
+  block-size: 14.6%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  font-size: 7px;
+  font-family: 'Rubik', sans-serif;
   font-weight: 600;
-  color: var(--mds-color-brand-logo, #164D59);
-  background: var(--mds-color-surface);
-  border-radius: 2px;
+  font-size: 15.5px;
+  line-height: 1;
+  color: var(--mds-color-brand-anchor, #0E3E46);
+  background: var(--mds-color-surface, #fff);
+  border-radius: 3px;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;

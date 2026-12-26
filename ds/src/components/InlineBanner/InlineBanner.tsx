@@ -11,13 +11,8 @@ import type { IconSize } from '../../tokens/tokens';
  * the alert cards of «مشروعي الآن» — with up to two actions under the
  * text (ن-خ22): the first secondary sm, the second text.
  */
-import { ClockIcon ,
-  ToneDoneIcon} from '../../icons';
+import { AvailabilityIcon, ClockIcon, DangerIcon, InfoIcon, LockedIcon, OfflineIcon } from '../../icons';
 import { IsolatedText } from '../../lib/isolate';
-import { InfoIcon } from '../../icons';
-import { LockedIcon } from '../../icons';
-import { OfflineIcon } from '../../icons';
-import { DangerIcon } from '../../icons';
 import { Button } from '../Button/index';
 import type { InlineBannerAction, InlineBannerProps, InlineBannerTone } from './InlineBanner.types';
 import './InlineBanner.css';
@@ -36,7 +31,8 @@ const ICONS = {
   info: InfoIcon as unknown as BannerIcon,
   waiting: ClockIcon as unknown as BannerIcon,
   problem: DangerIcon as unknown as BannerIcon,
-  done: ToneDoneIcon as unknown as BannerIcon,
+  /* النموذج J13: أيقونة done دائرة بعلامة (CheckCircle). */
+  done: AvailabilityIcon as unknown as BannerIcon,
 } satisfies Partial<Record<InlineBannerTone, BannerIcon>>;
 
 export function InlineBanner({
