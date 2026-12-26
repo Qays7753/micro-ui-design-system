@@ -260,8 +260,14 @@ describe('SA2 · المدفوع والربح المتوقع للطلبات (أ9)
 });
 
 describe('SA2 · الطلبات بحالاتها الخمس (أ1/§4.1)', () => {
-  it('27 workshop order (12 أصل + 15 طلباً يوم 2026-12-01)؛ 1190 مجدول ببيانات غير مكتملة', () => {
-    expect(ORDERS.filter((o) => o.project === 'yasmine')).toHaveLength(27);
+  it('38 workshop order (12 أصل + 15 طلباً يوم 2026-12-01 + 11 كثافة اليوم 27/11)؛ 1190 مجدول ببيانات غير مكتملة', () => {
+    expect(ORDERS.filter((o) => o.project === 'yasmine')).toHaveLength(38);
+    // كثافة اليوم (أمر المالك 26/12/2026): الجمعة 2026-11-27 — اليوم
+    // الحالي صار فيه 13 طلباً (2 أصل + 11 جديداً مجدولاً بلا linked*)
+    // فتبقى المطابقة وأرصدة الصناديق كما هي.
+    const today = ORDERS.filter((o) => o.project === 'yasmine' && o.dueDate === '2026-11-27');
+    expect(today).toHaveLength(13);
+    expect(today.every((o) => o.status === 'scheduled')).toBe(true);
     // يوم الـ15 طلباً (الوكيل الرابع، طلب المالك): الثلاثاء 2026-12-01،
     // مستقبلي نسبة إلى SIM_TODAY فلا يكسر «لا يوجد متأخر» أدناه.
     const day = ORDERS.filter((o) => o.project === 'yasmine' && o.dueDate === '2026-12-01');
@@ -291,10 +297,10 @@ describe('SA2 · الطلبات بحالاتها الخمس (أ1/§4.1)', () => 
     expect(orderStatusOf({ status: 'deliveredUnpaid', dueDate: '2026-11-20' })).toBe('deliveredUnpaid');
     expect(ORDERS.every((o) => o.status !== 'overdue')).toBe(true);
   });
-  it('week items: Thu 26 one, Fri 27 two, Sat 28 two', () => {
+  it('week items: Thu 26 one, Fri 27 thirteen (كثافة اليوم), Sat 28 two', () => {
     const byDate = (d: string) => ORDERS.filter((o) => o.project === 'yasmine' && o.dueDate === d);
     expect(byDate('2026-11-26')).toHaveLength(1);
-    expect(byDate('2026-11-27')).toHaveLength(2);
+    expect(byDate('2026-11-27')).toHaveLength(13);
     expect(byDate('2026-11-28')).toHaveLength(2);
   });
 });
