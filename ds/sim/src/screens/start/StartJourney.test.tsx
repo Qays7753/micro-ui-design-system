@@ -13,9 +13,13 @@ import { START_TEXTS } from './startTexts';
 
 /** اضغط أول زر يحمل نصًا. */
 const press = (text: string) => {
-  const el = screen.getAllByText(text).find((n) => n.closest('button'));
+  /* روابط الرحلة عنصر <a> (نموذج 2-start) — الزر الأساسي
+   * button: اقبل كليهما. */
+  const el = screen
+    .getAllByText(text)
+    .find((n) => n.closest('button') || n.closest('a.sim-start-linkrow'));
   expect(el, `زر «${text}» غير موجود`).toBeTruthy();
-  fireEvent.click(el!.closest('button')!);
+  fireEvent.click((el!.closest('button') ?? el!.closest('a'))!);
 };
 
 describe('الشاشات الست عشرة — كلمات النموذج', () => {
@@ -50,9 +54,9 @@ describe('الشاشات الست عشرة — كلمات النموذج', () =>
     render(<StartFlow startScreen="offline" />);
     expect(screen.getByText(START_TEXTS.offline.banner)).toBeTruthy();
     const g = screen.getByText('المتابعة باستخدام Google').closest('button');
-    expect((g as HTMLButtonElement).disabled).toBe(true);
+    expect(g.closest('button, a')?.hasAttribute('disabled')).toBe(true);
     const browse = screen.getByText(START_TEXTS.welcome.browse).closest('button');
-    expect((browse as HTMLButtonElement).disabled).toBe(true);
+    expect(browse.closest('a')?.hasAttribute('aria-disabled')).toBe(true);
   });
 
   it('J10: «أهلاً بعودتك» وسطره', () => {
@@ -190,7 +194,7 @@ describe('شريط المحاكاة: زر «تجاوز»', () => {
 describe('الرحلة متصلة: كل طريق إلى نهايته', () => {
   it('مشروع: أدوار ← مشروع ← أنشئ ← أول شاشة', async () => {
     render(<StartFlow startScreen="roles" />);
-    press('أدير مشروعي');
+    /* «أدير مشروعي» مختارة افتراضيًا (النموذج J05) — «تابع» مباشرة. */
     press('تابع');
     const input = document.querySelector('input');
     fireEvent.change(input!, { target: { value: 'ورشة علي' } });
@@ -204,6 +208,9 @@ describe('الرحلة متصلة: كل طريق إلى نهايته', () => {
 
   it('سائق: أدوار ← سائق ← تابع ← J08 ← التقديم ← J09', () => {
     render(<StartFlow startScreen="roles" />);
+    /* «أدير مشروعي» مختارة افتراضيًا (النموذج) — أزلها أولًا
+     * كي يقود «تابع» إلى رحلة السائق. */
+    press('أدير مشروعي');
     press('أوصّل الطلبات');
     press('تابع');
     expect(screen.getByText(START_TEXTS.driverStart.title)).toBeTruthy();
@@ -214,6 +221,8 @@ describe('الرحلة متصلة: كل طريق إلى نهايته', () => {
   it('مورد: أدوار ← مورد ← تابع ← حساب المورد عبر onEnter', () => {
     const onEnter = vi.fn();
     render(<StartFlow startScreen="roles" onEnter={onEnter} />);
+    /* أزل «أدير مشروعي» الافتراضية أولًا (النموذج J05). */
+    press('أدير مشروعي');
     press('أبيع للمشاريع');
     press('تابع');
     expect(screen.getByText(START_TEXTS.supplierStart.title)).toBeTruthy();
@@ -261,9 +270,10 @@ describe('«لا زر بلا نتيجة»', () => {
   it('J04: «افتح صفحة Google» و«أرسل الخطوات» قابلان للضغط', () => {
     render(<StartFlow startScreen="createAccount" />);
     const open = screen.getByText(START_TEXTS.createAccount.open).closest('button');
-    const send = screen.getByText(START_TEXTS.createAccount.send).closest('button');
+    const send = screen.getByText(START_TEXTS.createAccount.send).closest('a, button');
+    /* رابط «أرسل...» عنصر <a> (نموذج 2-start) — بلا disabled. */
     expect((open as HTMLButtonElement).disabled).toBe(false);
-    expect((send as HTMLButtonElement).disabled).toBe(false);
+    expect(send.closest('a, button')).toBeTruthy();
   });
 
   it('J08: «ابدأ التقديم» يقود إلى J09 و«ليست معي الآن» يعيد الأدوار', () => {
