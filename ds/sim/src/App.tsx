@@ -116,8 +116,25 @@ function Shell() {
   /* conf98 الجزء 2 — رحلة الدخول الجديدة خلف المفتاح وحده:
      START_FLOW_READY = false على main فلا مدخل يصل إليها
      ولا يتغير شيء يراه المستخدم؛ تُشغَّل للأمر «شاشات 0.21.0». */
+  /* نهايات رحلة الدخول (قرار المالك، conf98 جولة التطابق):
+   * بطاقات J07 تفتح حساب المالك في مكانها — «سجّل أول طلب»
+   * الطلبات، «ابحث عن مورّد» السوق، «احجز توصيلاً» التوصيل،
+   * «اسأل مايكرو» اسأل — والمورد إلى حسابه، وكل زائر
+   * («أتصفح وأسأل»/«تصفّح بلا حساب»/«تصفّح السوق») إلى
+   * الزائر. لا زر بلا نتيجة. */
+  const enterFromStart = useCallback(
+    (role: 'owner' | 'supplier' | 'visitor', at?: 'orders' | 'market' | 'delivery' | 'ask') => {
+      const r = role === 'visitor' ? 'guest' : role;
+      dispatch({ type: 'role/enter', role: r });
+      const first = at === 'orders' ? 'orders' : at === 'market' ? 'market' : at === 'delivery' ? 'delivery' : 'today';
+      dispatch({ type: 'ui/navigate', screen: first });
+      setStartOpen(false);
+    },
+    [dispatch],
+  );
+
   if (START_FLOW_READY && state.role === null && startOpen) {
-    return <StartFlow onExit={() => setStartOpen(false)} />;
+    return <StartFlow onExit={() => setStartOpen(false)} onEnter={enterFromStart} />;
   }
 
   if (state.role === null) {
