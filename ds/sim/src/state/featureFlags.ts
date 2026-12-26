@@ -30,8 +30,10 @@ export const START_FLOW_READY = false;
  * يصل إليها ولا يتغير شيء يراه المستخدم؛ يفتحه المنسق وحده بعد فحص
  * الصور («لا تفتح المفتاح: يفتحه المنسق») — ويُشغَّل داخل اختبارات
  * السوق وحدها.
+ * بناء الفحص وحده يفتحه: VITE_MARKET_NEXT=1 (نمط START_FLOW_READY
+ * الموثق — بيئة القياس والأدوات لا main)؛ الافتراضي false ثابت.
  */
-export const MARKET_NEXT_READY = false;
+export const MARKET_NEXT_READY = import.meta.env.VITE_MARKET_NEXT === '1';
 
 /**
  * شاشات المال الجديدة (أمر المالك 26/12/2026): «هذا الأسبوع»

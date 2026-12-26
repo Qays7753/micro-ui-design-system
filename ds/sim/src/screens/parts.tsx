@@ -63,6 +63,7 @@ import type { SimState } from '../state/types';
 import { askVoiceLongPress } from '../ask/voice';
 import { askMarkRef } from '../motion/logoRefs';
 import { MARKET_BROWSE_SCREENS } from '../state/types';
+import { MARKET_NEXT_READY } from '../state/featureFlags';
 import type { Screen } from '../state/types';
 import { useLiveExpiry } from '../motion/useLiveExpiry';
 import { SIM_OPENED_AT } from '../clock';
@@ -423,7 +424,8 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore, barAct
 /** The owner's TabBar (§5.1: خمسة عناصر بترتيب اللوحة أ/ب) — K7
  *  (القرار 49): المكوّن نفسه يختار وزن الأيقونة من selected. */
 export function OwnerTabBar() {
-  const { tabOrder, ui } = useSim();
+  const state = useSim();
+  const { tabOrder, ui } = state;
   const dispatch = useSimDispatch();
   const items: Array<{ key: Screen; label: string; icon: ComponentType<{ size?: IconSize; weight?: 'regular' | 'fill'; className?: string }> }> = [
     { key: 'finance', label: 'المالية', icon: NavFinanceIcon },
@@ -442,7 +444,15 @@ export function OwnerTabBar() {
     if (key === 'market') {
       /* قرار 21 (سوق v1 — سلوك TabBar): في M-01 إعادة التمرير إلى
        * الأعلى، ومن أي شاشة سوق أخرى العودة إلى M-01 بمسح الفلاتر،
-       * ومن تبويب آخر آخر شاشة سوق كما تُركت. */
+       * ومن تبويب آخر آخر شاشة سوق كما تُركت.
+       * السوق 2.0 (عيبة المنسق 26/12): داخل جولة السوق القادمة
+       * (قسم أو كل الأقسام أو نتائج) يبقى ui.screen=market فكان
+       * التبويب يمرّر فقط ولا يعيد — السلسلة صارت في المخفض فيقرؤها
+       * التبويب ويعيدها إلى رئيسية الجولة بالتصفير التام. */
+      if (MARKET_NEXT_READY && state.market.next.views.length > 1) {
+        dispatch({ type: 'market/nextReset' });
+        return;
+      }
       if (ui.screen === 'market') scrollToTopOf('market');
       else dispatch({ type: 'market/pressTab' });
       return;
