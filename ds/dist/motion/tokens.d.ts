@@ -42,6 +42,7 @@ export declare const MOTION: {
     readonly "press-scale": {
         readonly surface: 0.98;
         readonly button: 0.96;
+        readonly tile: 0.97;
     };
     readonly "press-cancel-px": 8;
     readonly "response-max-ms": 100;

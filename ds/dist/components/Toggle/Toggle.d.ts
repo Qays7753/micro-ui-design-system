@@ -4,9 +4,12 @@
  * - A row of size.row-plain with the row padding: the label (body 16/26)
  *   + optional caption, and at the END the switch.
  * - The button at the end is the Switch drawing ITSELF (1-toggle §4 —
- *   Switch's own types: «هذه هي رسمته التي يحملها»): the same
- *   .mds-switch-track/.mds-switch-thumb/check contract and the same CSS
- *   (Switch.css — input:checked + track), so a standalone Switch and the
+ *   Switch's own types: «هذه هي رسمته التي يحملها»): the composed
+ *   SwitchDrawing part (Switch.tsx) — the same track/thumb/check tree
+ *   and the same CSS (Switch.css — input:checked + track), imported so
+ *   the drawing's one file rides into every build that uses either
+ *   control (the simulation build included — the import, not the class
+ *   name, is what carries Switch.css); a standalone Switch and the
  *   row's switch read as ONE control in every state — including ON+disabled:
  *   the track grays to handle with a white thumb and a faded check
  *   (the model's .on.di). The row carries the model's row contract itself:

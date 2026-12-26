@@ -1,77 +1,54 @@
 warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
-=== ds gate: ds-raw-values (static) -> FAIL | current exit 1 | total: 14 ok, 4 failed
-ues/allowlisted | ds/src/components/AskPanel/AskPanel.css:187 '0px' — 79د (R2 §6): كبسولة الكتابة تكبر مع الأسطر
-PASS ds-raw-values/allowlisted | ds/src/components/AskPanel/AskPanel.css:470 '0px' — 79د (R2 §6): كبسولة الكتابة تكبر مع الأسطر
-PASS ds-raw-values/allowlisted | ds/src/components/ContextBar/ContextBar.css:451 '240px' — ContextBar loading (BRIEF 9.x skeleton); محكوم بmin(60%, …) لا قيمة تخطيط
-PASS ds-raw-values/allowlisted | ds/src/components/ListingCard/ListingCard.css:622 '4px' — السوق 2.1.1 ق5؛ size.listing-card-text-min؛ space-4
-PASS ds-raw-values/allowlisted | ds/src/components/Money/Money.css:255 '350px' — القرار 85 ف18 + §8-1 (MICRO-MONEY-3.0)؛ قياس المسبار tile-money-escapes (122px في منطقة قيمة 104px على عرض 320) في reports/money-longname-85؛ النمط: إعفاء ContextBar ‏240px بنفس السبب (شرط لا قيمة)
-PASS ds-raw-values/allowlisted | ds/src/components/PhotoCrop/PhotoCrop.css:38 '320px' — micro-r3-2 (القرار 89) §2؛ size.photo-crop-frame-short=48؛ سابقة إعفاء 350px و8px في ListingCard
-PASS ds-raw-values/allowlisted | ds/src/components/StartArt/StartArt.css:85 '699px' — micro-r3-2/7 (القرار 87)؛ size.start-short-viewport=700؛ سابقة إعفاء 350px
-PASS ds-raw-values/allowlisted | ds/src/components/StartCard/StartCard.css:151 '699px' — micro-r3-2/7 (القرار 87)؛ size.start-choice-short-h؛ سابقة إعفاء 350px
-PASS ds-raw-values/allowlisted | ds/src/components/Surface/Surface.css:97 '0px' — القرار 75أ؛ Surface density="list"
-PASS ds-raw-values/allowlisted | ds/src/components/Surface/Surface.css:100 '0px' — القرار 75أ؛ Surface density="list"
-PASS ds-raw-values/allowlisted | ds/src/components/Tile/Tile.css:489 '310px' — القرار 88 §1/§2 (MICRO-MONEY-TILES-1.0 — بطاقات المال، ضمن 0.20.0)؛ النمط: إعفاء Money ‏350px بنفس السبب (شرط لا قيمة)
+=== ds gate: ds-raw-values (static) -> FAIL | current exit 1 | total: 311 ok, 2 failed
+aw-values/allowlisted | ds/src/lib/notification-kit/notification-kit.css:31 '1px' — إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2» — ونمط القارئ المخفي بصرياً في نموذج notification-kit نفسه
+PASS ds-raw-values/allowlisted | ds/src/lib/notification-kit/notification-kit.css:37 '2px' — إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2»
+PASS ds-raw-values/allowlisted | ds/src/lib/notification-kit/notification-kit.css:56 '2px' — إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2»
+PASS ds-raw-values/allowlisted | ds/src/lib/notification-kit/notification-kit.css:72 '1px' — إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2» — ونمط القارئ المخفي بصرياً في نموذج notification-kit نفسه
+PASS ds-raw-values/allowlisted | ds/src/lib/notification-kit/notification-kit.css:73 '1px' — إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2» — ونمط القارئ المخفي بصرياً في نموذج notification-kit نفسه
+PASS ds-raw-values/allowlisted | ds/src/lib/notification-kit/notification-kit.css:74 '1px' — إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2» — ونمط القارئ المخفي بصرياً في نموذج notification-kit نفسه
+PASS ds-raw-values/allowlisted | ds/src/lib/notification-kit/notification-kit.css:101 '1px' — إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2» — ونمط القارئ المخفي بصرياً في نموذج notification-kit نفسه
 PASS ds-raw-values/allowlisted | ds/src/list-divider.css:39 '0px' — القرار 75أ و78ج؛ البند 158
 PASS ds-raw-values/allowlisted | ds/src/list-divider.css:42 '0px' — القرار 75أ و78ج؛ البند 158
-FAIL ds-raw-values/violation | ds/src/components/NotificationCenter/NotificationCenter.css:208 raw px value '0px' — …) {   --mds-row-divider-lead: 0px; }  .mds-notificati…
-FAIL ds-raw-values/violation | ds/src/components/NotificationsButton/NotificationsButton.css:116 raw px value '2px' — …op: calc(var(--mds-space-8) - 2px);   inset-inline-en…
-FAIL ds-raw-values/violation | ds/src/components/NotificationsButton/NotificationsButton.css:117 raw px value '2px' — …nd: calc(var(--mds-space-8) - 2px);   display: inline…
-total: 14 ok, 4 failed
+FAIL ds-raw-values/violation | ds/src/components/StepList/StepList.css:87 raw px value '2px' — …ock-start: var(--mds-space-2, 2px);   font-family: va…
+total: 311 ok, 2 failed
 
 
-=== ds gate: ds-banned (static) -> OK | current exit 0 | total: 5 ok, 0 failed
+=== ds gate: ds-banned (static) -> FAIL | current exit 1 | total: 4 ok, 2 failed
+PASS ds-banned/deps | no banned packages in dependencies/devDependencies
+PASS ds-banned/imports | 1104 files scanned, no banned imports
+PASS ds-banned/tailwind-classes | 4140 default classes watched, none used
+PASS ds-banned/code-patterns | 1104 files scanned, 2 patterns watched, none used
+FAIL ds-banned/machine-paths | 1968 files scanned, 1 machine-absolute paths
+FAIL ds-banned/machine-path | tools/ds-gates/probe-a1-states-slices.py:12 machine-absolute path: "BASE_JS = Path('/tmp/states_base.js').read_text(encoding='utf-8')"
+total: 4 ok, 2 failed
+
+
 === ds gate: ds-structure (static) -> OK | current exit 0 | total: 2 ok, 0 failed
-=== ds gate: ds-props (static) -> OK | current exit 0 | total: 2 ok, 0 failed
+=== ds gate: ds-props (static) -> FAIL | current exit 1 | total: 1 ok, 8 failed
+PASS ds-props/banned-aliases | no aliases among ['backgroundColor', 'color', 'height', 'kind', 'onClick', 'onLongTap', 'onTap', 'onTouchTap', 'padding', 'pressDelay', 'textColor', 'type', 'width']
+FAIL ds-props/unified | 7 props outside the 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/AskButton/AskButton.types.ts:44 prop 'markRef' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/AskButton/AskButton.types.ts:47 prop 'returnFrom' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/AskButton/AskButton.types.ts:49 prop 'returnRun' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/AskPanel/AskPanel.types.ts:42 prop 'landingFrom' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/AskPanel/AskPanel.types.ts:47 prop 'landingRef' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/AskPanel/AskPanel.types.ts:51 prop 'voiceLevel' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/GuestShell/GuestShell.types.ts:20 prop 'markRef' is outside the unified 23.18 vocabulary
+total: 1 ok, 8 failed
+
+
 === ds gate: ds-imports (static) -> OK | current exit 0 | total: 4 ok, 0 failed
-=== ds gate: ds-dup (static) -> OK | current exit 0 | total: 1 ok, 0 failed
-=== ds gate: ds-copy (static) -> FAIL | current exit 1 | total: 2 ok, 7 failed
-PASS ds-copy/hardcoded-arabic | 832 files in components/lib/icons, zero hardcoded Arabic
-PASS ds-copy/bypasses-override | 526 component/lib files, zero direct `ar` imports — every text flows through the 3ج.1 mechanism
-FAIL ds-copy/dictionary | 1755 entries checked, 6 violations
-FAIL ds-copy/entry | ar.ts:122 'notifications.countBell': kind 'badge' allows 2 words, entry has 5: «جرس العدّ — الدائرة 18 والرنّة»
-FAIL ds-copy/entry | ar.ts:122 'notifications.countBell': manage-banned «العدّ» in «جرس العدّ — الدائرة 18 والرنّة» (§7)
-FAIL ds-copy/entry | ar.ts:124 'toast.topCard': kind 'badge' allows 2 words, entry has 5: «البطاقة النازلة من الأعلى (§6)»
-FAIL ds-copy/entry | ar.ts:126 'notify.pageDemo': kind 'badge' allows 2 words, entry has 5: «الصفحة — بلا ورقة (دفعة 0.21.0)»
-FAIL ds-copy/entry | ar.ts:130 'notify.approveAt': kind 'button' allows 3 words, entry has 4: «وافق بـ {price} د»
-FAIL ds-copy/entry | ar.ts:134 'notify.dueIn': kind 'badge' allows 2 words, entry has 4: «ينتهي بعد {minutes} دقيقة»
-total: 2 ok, 7 failed
+=== ds gate: ds-dup (static) -> FAIL | current exit 1 | total: 0 ok, 2 failed
+FAIL ds-dup/css | 139 component css files, 1 duplicated blocks (>3 declarations)
+FAIL ds-dup/duplicate | ds/src/components/ObjectRow/ObjectRow.css:107, ds/src/components/OrderRow/OrderRow.css:57 — shared block 5 declarations: flex: 1 1 auto; min-inline-size: 0; overflow: hidden…
+total: 0 ok, 2 failed
 
 
+=== ds gate: ds-copy (static) -> OK | current exit 0 | total: 3 ok, 0 failed
 === ds gate: ds-browsers (static) -> OK | current exit 0 | total: 3 ok, 0 failed
 === ds gate: ds-consumer (static) -> OK | current exit 0 | total: 6 ok, 0 failed
 === ds gate: ds-lowend (static) -> OK | current exit 0 | total: 3 ok, 0 failed
 === ds gate: ds-standalone-mode (browser) -> OK | current exit 0 | total: 2 ok, 0 failed
 === ds gate: ds-lab-fresh (static) -> OK | current exit 0 | total: 1 ok, 0 failed
-=== ds gate: ds-measure (browser) -> FAIL | current exit 1 | total: 0 ok, 6 failed
-FAIL ds-measure/dimensions/chromium | 50 spec checks, 363 elements measured, 2 violations
-FAIL ds-measure/violation/chromium | [fund-picker #1] height 88.00px != any of ['56px', '76px', '84px'] (tolerance ±0.5px, {'any_px': [56, 76, 84]})
-FAIL ds-measure/violation/chromium | [fund-picker #4] height 88.00px != any of ['56px', '76px', '84px'] (tolerance ±0.5px, {'any_px': [56, 76, 84]})
-FAIL ds-measure/dimensions/webkit | 50 spec checks, 363 elements measured, 2 violations
-FAIL ds-measure/violation/webkit | [fund-picker #1] height 88.00px != any of ['56px', '76px', '84px'] (tolerance ±0.5px, {'any_px': [56, 76, 84]})
-FAIL ds-measure/violation/webkit | [fund-picker #4] height 88.00px != any of ['56px', '76px', '84px'] (tolerance ±0.5px, {'any_px': [56, 76, 84]})
-total: 0 ok, 6 failed
-
-Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
-
+=== ds gate: ds-measure (browser) -> OK | current exit 0 | total: 2 ok, 0 failed
 === ds gate: ds-a11y (browser) -> OK | current exit 0 | total: 2 ok, 0 failed
-Traceback (most recent call last):
-  File "/home/z/my-project/micro3/tools/ds-gates/run-ds-gates.py", line 149, in <module>
-    raise SystemExit(main())
-                     ^^^^^^
-  File "/home/z/my-project/micro3/tools/ds-gates/run-ds-gates.py", line 85, in main
-    current = run_gate(name)
-              ^^^^^^^^^^^^^^
-  File "/home/z/my-project/micro3/tools/ds-gates/run-ds-gates.py", line 65, in run_gate
-    return subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=600)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/z/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 550, in run
-    stdout, stderr = process.communicate(input, timeout=timeout)
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/z/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 1209, in communicate
-    stdout, stderr = self._communicate(input, endtime, timeout)
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/z/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 2116, in _communicate
-    self._check_timeout(endtime, orig_timeout, stdout, stderr)
-  File "/home/z/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 1253, in _check_timeout
-    raise TimeoutExpired(
-subprocess.TimeoutExpired: Command '['/home/z/my-project/micro3/.venv/bin/python', '/home/z/my-project/micro3/tools/ds-gates/ds-states.py']' timed out after 600 seconds

@@ -15,4 +15,16 @@
  */
 import type { SwitchProps } from './Switch.types';
 import './Switch.css';
+/**
+ * SwitchDrawing — the drawing itself (1-toggle §4: «هذه هي رسمته التي
+ * يحملها»): the track + the thumb + the check, ONE markup and ONE CSS
+ * (Switch.css) for the standalone Switch and Toggle's row button alike.
+ * Exported so Toggle composes it instead of copying the tree: the import
+ * carries Switch.css into every graph that builds either control — the
+ * library's dist, the lab, the standalone and the simulation build — so
+ * the row's switch and the standalone switch can never fall apart.
+ * The caller keeps the model's contract: the real input directly
+ * precedes this track (input:checked + .mds-switch-track).
+ */
+export declare function SwitchDrawing(): import("react").JSX.Element;
 export declare function Switch({ selected, busy, disabled, onChange, switchLabel, className, id, style, ref, ...rest }: SwitchProps): import("react").JSX.Element;

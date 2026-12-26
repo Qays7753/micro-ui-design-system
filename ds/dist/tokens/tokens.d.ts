@@ -356,6 +356,12 @@ export declare const tokens: {
         readonly "chart-ring-total-2-size": 20;
         readonly "chart-ring-total-line": 32;
         readonly "chart-ring-total-size": 24;
+        readonly "category-home": {
+            readonly font: "text";
+            readonly size: 13;
+            readonly line: 18;
+            readonly weight: 500;
+        };
         readonly "number-17-size": 17;
         readonly "logo-tip-title": {
             readonly font: "text";
@@ -685,6 +691,12 @@ export declare const tokens: {
         readonly "chart-tank-height-small": 46;
         readonly "chart-tank-wave": 6;
         readonly "chart-tank-width-small": 50;
+        readonly "category-tile-home": 96;
+        readonly "category-tile-catalog": 112;
+        readonly "category-art-home": 44;
+        readonly "category-art-home-small": 40;
+        readonly "category-art-catalog": 56;
+        readonly "category-narrow": 339;
         readonly "logo-message": 40;
         readonly "logo-tip-width": 236;
         readonly "logo-tip-padding-inline": 14;
@@ -744,6 +756,7 @@ export declare const tokens: {
         readonly "press-scale": {
             readonly surface: 0.98;
             readonly button: 0.96;
+            readonly tile: 0.97;
         };
         readonly "press-cancel-px": 8;
         readonly "response-max-ms": 100;

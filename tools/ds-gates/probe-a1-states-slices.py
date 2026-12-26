@@ -9,7 +9,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common as cmn  # noqa: E402
 
-BASE_JS = Path('/tmp/states_base.js').read_text(encoding='utf-8')
+# قياس العناصر نفسه من بوابة ds-states نفسها (BASE_JS المضمّنة فيها) —
+# لا ملفات /tmp بمسارات آلة: المصدر الواحد للبوابة والمسبار معاً.
+import importlib.util as _ilu  # noqa: E402
+_spec = _ilu.spec_from_file_location('ds_states', Path(__file__).resolve().parent / 'ds-states.py')
+_mod = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(_mod)
+BASE_JS = _mod.BASE_JS
 
 SECTION_OF_INTEREST = ('toggle', 'switch', 'quick', 'categories-grid', 'checkbox', 'choice', 'money', 'chart')
 

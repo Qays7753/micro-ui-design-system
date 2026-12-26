@@ -16,6 +16,19 @@
   cursor: default;
 }
 
+.mds-switch .mds-switch-input {
+  /* منطقة اللمس للزر وحده 48×48 على الأقل (نموذج 1-toggle §الخاتمة:
+   «وللزر وحده 48×48 على الأقل»): المدخل الشفاف نفسه يتّسع إليها فوق
+   الرسمة — الصندوق الظاهر يبقى 52×32 كما هو مثبّت في القياس
+   (label hugs the track)، والامتداد الثماني أعلى وأسفل داخل حشوة
+   صفّه لا فوق جاره. صفّ التبديل (Toggle) لا يمسّه هذا القانون:
+   منطقته الصف كله. */
+  width: 100%;
+  height: var(--mds-size-touch-min);
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+}
+
 .mds-switch-track {
   position: relative;
   display: inline-block;

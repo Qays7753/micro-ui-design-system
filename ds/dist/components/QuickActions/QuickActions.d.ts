@@ -19,4 +19,4 @@ export declare function categoriesCollapse(input: {
     touchMin: number;
     widestLabel: number;
 }): boolean;
-export declare function QuickActions({ items, layout, label, maxVisible, moreLabel, rows, moreHref, onPress, className, id, style, ref, }: QuickActionsProps): import("react").JSX.Element | null;
+export declare function QuickActions({ items, layout, label, maxVisible, moreLabel, rows, moreHref, art, onPress, className, id, style, ref, }: QuickActionsProps): import("react").JSX.Element | null;
