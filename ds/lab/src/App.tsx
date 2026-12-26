@@ -5481,7 +5481,7 @@ const NOTIF_DEMO_IDS = {
           {/* المسرح: طبقة fixed داخل إطار بارتفاع 220 — البطاقة تنزل من
               أعلاه وتصعد بعد 5 ثوانٍ (أو بسحبها لأعلى — المسبار الخاص
               بها يقيس السحب والضغط). */}
-          <div className="lab-banner-stage" data-ds-check="notification-banner" key={bannerRound}>
+          <div className="lab-banner-stage" data-ds-check="notification-banner" key={`banner-${bannerRound}`}>
             <NotificationBanner
               item={bannerItem}
               hidden={hidden}
@@ -5495,7 +5495,7 @@ const NOTIF_DEMO_IDS = {
             <span className="lab-label">{t('notify.bannerAmountDemo')}</span>
             <Button variant="secondary" size="sm" onClick={() => { setBannerAmountGone(false); setBannerAmountRound((r) => r + 1); }}>{t('notify.replayBanner')}</Button>
           </div>
-          <div className="lab-banner-amount-stage" data-ds-check="notification-banner-amount" key={bannerAmountRound}>
+          <div className="lab-banner-amount-stage" data-ds-check="notification-banner-amount" key={`banner-amount-${bannerAmountRound}`}>
             <NotificationBanner
               item={bannerAmountItem}
               hidden={hidden}
