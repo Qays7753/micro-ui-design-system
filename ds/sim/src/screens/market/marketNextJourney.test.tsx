@@ -10,10 +10,12 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 import { App } from '../../App';
 import { SimProvider } from '../../state/store';
 
-vi.mock('../../state/featureFlags', () => ({
+// البقية من الأصل (importOriginal): كل مفتاح جديد (MONEY_NEXT_READY،
+// PANEL_NEXT_READY، …) يأتي بقيمته الحقيقية false فلا ينكسر الاختبار
+// مع كل مفتاح يضيفه وكيل آخر — المقلوب هنا وحده MARKET_NEXT_READY.
+vi.mock('../../state/featureFlags', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../state/featureFlags')>()),
   MARKET_NEXT_READY: true,
-  PAYMENTS_REVIEW_READY: true,
-  START_FLOW_READY: false,
 }));
 
 afterEach(cleanup);
