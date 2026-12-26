@@ -193,7 +193,7 @@ export function StartFlow({
   const projectName = name.trim().length > 0 ? name : 'Zman Greens';
 
   return (
-    <StartShell onExit={onExit}>
+    <>
       {/* ── J01: الترحيب — من أول فتح ───────────────── */}
       {screen === 'welcome' && (
         <StartShell onExit={onExit}>
@@ -372,23 +372,23 @@ export function StartFlow({
       {screen === 'projectName' && (
         <StartShell
           onExit={onExit}
-          scroll
           back={<BackButton onBack={() => setScreen('roles')} />}
         >
-          <StartArt
-            scene="project"
-            label={`صندوق فيه منتجات متنوعة، وعليه اسم مشروعك: ${projectName}`}
-          />
-          {/* النموذج: الحقل بلا عنوان مكرر فوقه (placeholder
-              وحده) — الاسم يظهر على بطاقة الصندوق في الرسم. */}
+          {/* النموذج J06: عنوان ثم حقل بلا عنوان مكرر فوقه —
+              الرسم ليس في هذه الشاشة أصلًا. */}
+          <h1 className="sim-start-title">{START_TEXTS.projectName.title}</h1>
           <div className="sim-start-input">
+            {/* الحقل بلا عنوان مكرر فوقه (النموذج J06): العنوان
+             * في h1 وحده، والحقل placeholder وحده. */}
             <TextField
-              label={START_TEXTS.projectName.hint}
+              label=" "
+              placeholder="اسم مشروعك"
               value={name}
               maxLength={40}
               onChange={setName}
             />
           </div>
+          <p className="sim-start-hint">{START_TEXTS.projectName.hint}</p>
           {failed ? <InlineBanner tone="problem" label={START_TEXTS.projectName.failed} /> : null}
           <FixedBottom
             primary={{
@@ -720,6 +720,6 @@ export function StartFlow({
           />
         </StartShell>
       )}
-    </StartShell>
+    </>
   );
 }
