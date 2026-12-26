@@ -15,7 +15,11 @@ import { START_TEXTS } from './startTexts';
 describe('StartFlow خلف START_FLOW_READY (conf98 الجزء 2)', () => {
   it('J01: الترحيب يعرض العنوان والسطر والرابطين والشروط', () => {
     render(<StartFlow />);
-    expect(screen.getByText(START_TEXTS.welcome.title)).toBeTruthy();
+    /* العنوان سطران داخل h1 واحد (<br> بينهما): تحقق من
+     * الحاوية بالسطرين معًا كما يعرضها المتصفح. */
+    const h1 = document.querySelector('h1');
+    expect(h1?.textContent).toContain(START_TEXTS.welcome.titleA);
+    expect(h1?.textContent).toContain(START_TEXTS.welcome.titleB);
     expect(screen.getByText(START_TEXTS.welcome.line)).toBeTruthy();
     expect(screen.getByText(START_TEXTS.welcome.browse)).toBeTruthy();
     expect(screen.getByText(START_TEXTS.welcome.noAccount)).toBeTruthy();
@@ -36,11 +40,15 @@ describe('StartFlow خلف START_FLOW_READY (conf98 الجزء 2)', () => {
   it('J16: ثلاث خطوات و«أكمل التصفّح هنا»، و«انسخ الرابط» يتحول إلى «نُسخ الرابط»', () => {
     render(<StartFlow startScreen="browser" />);
     // «انسخ الرابط» يظهر في الخطوة وفي الزر معًا — الزر دوره الضغط
-    const copyBtn = screen.getAllByText(START_TEXTS.browser.steps[0].label).find(
-      (el) => el.closest('button') !== null,
-    ) as HTMLElement;
-    fireEvent.click(copyBtn);
-    expect(screen.getByText(`✓ ${START_TEXTS.browser.copied}`)).toBeTruthy();
+    /* «انسخ الرابط» يظهر في الزر وفي خطوة StepList معًا —
+     * خذ زر FixedBottom (آخر مطابقة). */
+    const copyBtn = screen
+      .getAllByText(START_TEXTS.browser.copy)
+      .map((n) => n.closest('button'))
+      .filter((b): b is HTMLButtonElement => b !== null && b.textContent === START_TEXTS.browser.copy)
+      .pop();
+    expect(copyBtn).toBeTruthy();
+    fireEvent.click(copyBtn as HTMLElement);    expect(screen.getByText(`✓ ${START_TEXTS.browser.copied}`)).toBeTruthy();
     expect(screen.getByText(START_TEXTS.browser.keepBrowsing)).toBeTruthy();
   });
 
@@ -73,7 +81,7 @@ describe('StartFlow خلف START_FLOW_READY (conf98 الجزء 2)', () => {
 
   it('J02: «ننتظر Google…» مع «ألغِ» يقود إلى J14 (ألغيت الدخول)', () => {
     render(<StartFlow startScreen="waiting" />);
-    expect(screen.getByText(START_TEXTS.waiting.label)).toBeTruthy();
+    expect(screen.getByText(START_TEXTS.waiting.title)).toBeTruthy();
     fireEvent.click(screen.getByText(START_TEXTS.waiting.cancel));
     expect(screen.getByText(START_TEXTS.cancelled.banner)).toBeTruthy();
   });

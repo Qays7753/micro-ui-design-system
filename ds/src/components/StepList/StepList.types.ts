@@ -19,6 +19,10 @@ export type StepListStepState = 'done' | 'now' | 'next';
 export interface StepListStep {
   /** The step's words from the app («افتح متصفحك واكتب micro.iq»). */
   label: string;
+  /* conf98 رحلة الدخول (جولة التطابق، نموذج 2-start J04/J09/J16):
+   * سطر ثانٍ تحت كلمات الخطوة، لا «—» داخل السطر. المتروك بلا
+   * قيمة لا يرسم شيئًا — كل الاستعمالات القائمة كما هي. */
+  line?: string;
   /** `done` | `now` | `next` — defaults to `next`. */
   state?: StepListStepState;
 }

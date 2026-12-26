@@ -16,6 +16,7 @@ import { SimPanel } from './shell/SimPanel';
 import { SimTabBar } from './shell/SimTabBar';
 import { RoleScreen } from './shell/RoleScreen';
 import { StartFlow } from './screens/start/StartFlow';
+import type { StartScreenId } from './screens/start/startTexts';
 import { START_FLOW_READY } from './state/featureFlags';
 import { TasksSheet } from './shell/TasksSheet';
 import { applyRootFontScale, identityStyle } from './shell/identityStyle';
@@ -103,8 +104,18 @@ function Shell() {
   const openPanel = useCallback(() => setPanelOpen(true), []);
   const openTasks = useCallback(() => setTasksOpen(true), []);
   /* conf98 الجزء 2: فتح الرحلة من زر «جرّب الدخول من أول
-     مرة» في شاشة الأدوار (المفتاح مفتوح فقط). */
-  const [startOpen, setStartOpen] = useState(false);
+     مرة» في شاشة الأدوار (المفتاح مفتوح فقط). فحص القياس
+     * يفتح شاشة بعينها عبر ?start=<screen> (بلا مدخل مستخدم). */
+  const [startOpen, setStartOpen] = useState(() => {
+    if (!START_FLOW_READY) return false;
+    const q = new URLSearchParams(window.location.search).get('start');
+    return q !== null;
+  });
+  const [startScreen] = useState<StartScreenId | undefined>(() => {
+    if (!START_FLOW_READY) return undefined;
+    const q = new URLSearchParams(window.location.search).get('start');
+    return (q as StartScreenId | null) ?? undefined;
+  });
 
   const openLab = useCallback(() => {
     setPanelOpen(false);
@@ -116,12 +127,31 @@ function Shell() {
   /* conf98 الجزء 2 — رحلة الدخول الجديدة خلف المفتاح وحده:
      START_FLOW_READY = false على main فلا مدخل يصل إليها
      ولا يتغير شيء يراه المستخدم؛ تُشغَّل للأمر «شاشات 0.21.0». */
-  if (START_FLOW_READY && state.role === null && startOpen) {
-    return <StartFlow onExit={() => setStartOpen(false)} />;
-  }
+  /* نهايات رحلة الدخول (قرار المالك، conf98 جولة التطابق):
+   * بطاقات J07 تفتح حساب المالك في مكانها — «سجّل أول طلب»
+   * الطلبات، «ابحث عن مورّد» السوق، «احجز توصيلاً» التوصيل،
+   * «اسأل مايكرو» اسأل — والمورد إلى حسابه، وكل زائر
+   * («أتصفح وأسأل»/«تصفّح بلا حساب»/«تصفّح السوق») إلى
+   * الزائر. لا زر بلا نتيجة. */
+  const enterFromStart = useCallback(
+    (role: 'owner' | 'supplier' | 'visitor', at?: 'orders' | 'market' | 'delivery' | 'ask') => {
+      const r = role === 'visitor' ? 'guest' : role;
+      dispatch({ type: 'role/enter', role: r });
+      const first = at === 'orders' ? 'orders' : at === 'market' ? 'market' : at === 'delivery' ? 'delivery' : 'today';
+      dispatch({ type: 'ui/navigate', screen: first });
+      setStartOpen(false);
+    },
+    [dispatch],
+  );
 
-  if (START_FLOW_READY && state.role === null) {
-    return <StartFlow />;
+  if (START_FLOW_READY && state.role === null && startOpen) {
+    return (
+      <StartFlow
+        startScreen={startScreen}
+        onExit={() => setStartOpen(false)}
+        onEnter={enterFromStart}
+      />
+    );
   }
 
   if (state.role === null) {

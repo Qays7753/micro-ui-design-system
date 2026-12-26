@@ -5,18 +5,23 @@
  */
 export const START_TEXTS = {
   welcome: {
-    title: 'شغلك كله، في مكان واحد',
+    /* جولة التطابق: العنوان سطران كما في النموذج
+     * (J01: «شغلك كله،» ثم «في مكان واحد»). */
+    titleA: 'شغلك كله،',
+    titleB: 'في مكان واحد',
     line: 'مشاريع، ومورّدون، وتوصيل، ومساعد ذكي يجاوبك.',
     browse: 'تصفّح بلا حساب',
     noAccount: 'ليس عندي حساب',
     terms: 'بالمتابعة توافق على الشروط وسياسة الخصوصية',
   },
   waiting: {
-    label: 'ننتظر Google…',
+    title: 'ننتظر Google…',
     cancel: 'ألغِ',
   },
   cancelled: {
-    banner: 'ألغيت الدخول. تابع متى شئت.',
+    /* جولة التطابق (نموذج J14): «لم يكتمل الدخول. جرّب
+     * متى شئت.» — كلمات النموذج هنا تعلو. */
+    banner: 'لم يكتمل الدخول. جرّب متى شئت.',
   },
   offline: {
     banner: 'لا يوجد إنترنت. يعمل الزر حين يعود.',
@@ -26,24 +31,31 @@ export const START_TEXTS = {
     line: 'ادخل بحسابك، وتكمل من حيث توقفت.',
   },
   expired: {
+    /* جولة التطابق (نموذج J11): «ادخل بحسابك نفسه. ما
+     * كتبته باقٍ كما هو.» */
     title: 'خرجت من حسابك',
-    line: 'اضغط لتكمل ما كنت فيه.',
+    line: 'ادخل بحسابك نفسه. ما كتبته باقٍ كما هو.',
     notMine: 'هذا ليس حسابي',
   },
   browser: {
-    // 1-words: «افتح مايكرو من Chrome.» وعلى iPhone: من Safari
+    /* جولة التطابق (نموذج J16 حرفيًا): العنوان والسطر
+     * الافتتاحي وخطوة ثانية تحت كل خطوة. */
     title: 'افتح مايكرو من Chrome.',
     titleIos: 'افتح مايكرو من Safari.',
+    line: 'أنت داخل تطبيق آخر، وGoogle لا يقبل الدخول منه.',
     steps: [
       { label: 'انسخ الرابط' },
-      { label: 'افتح الإنترنت في هاتفك' },
-      { label: 'الصق الرابط وادخل' },
+      { label: 'افتح الإنترنت في هاتفك', line: 'Chrome أو Safari.' },
+      { label: 'الصق الرابط وادخل', line: 'تكمل من الصفحة نفسها.' },
     ],
+    copy: 'انسخ الرابط',
     copied: 'نُسخ الرابط',
     keepBrowsing: 'أكمل التصفّح هنا',
   },
   roles: {
+    /* جولة التطابق (نموذج J05). */
     title: 'ماذا تريد من مايكرو؟',
+    line: 'اختر كل ما يناسبك. تغيّره متى شئت.',
     choices: [
       { id: 'owner', label: 'أدير مشروعي', line: 'الطلبات والمالية والتوصيل.', art: 'option-project' },
       { id: 'supplier', label: 'أبيع للمشاريع', line: 'أعرض موادي وخدماتي في السوق.', art: 'option-supplier' },
@@ -59,31 +71,7 @@ export const START_TEXTS = {
     creating: 'يُنشأ…',
     failed: 'لم يُنشأ المشروع. حاول مرة أخرى.',
   },
-} as const;
 
-export const START_SCREEN_ORDER = [
-  'welcome',
-  'waiting',
-  'cancelled',
-  'offline',
-  'return',
-  'expired',
-  'browser',
-  'roles',
-  'projectName',
-  // conf98 الجزء 2 — الشاشات السبع الباقية (خلف المفتاح)
-  'noAccount',
-  'createAccount',
-  'firstOpen',
-  'driverStart',
-  'driverWait',
-  'sharedPhone',
-  'signedOut',
-] as const;
-
-/** كلمات الشاشات السبع (micro-r3-1/1-words/models/MICRO-START-journey.html
- *  حرفياً — J03/J04/J07/J08/J09/J12/J13). */
-export const START_SCREENS_TEXTS = {
   noAccount: {
     title: 'ليس عندك حساب Google؟',
     line: 'اختر ما يناسبك، ونساعدك خطوة بخطوة.',
@@ -101,9 +89,9 @@ export const START_SCREENS_TEXTS = {
     title: 'أنشئ حساب Google',
     line: 'تفتح صفحة Google، ثم ترجع إلى هنا.',
     steps: [
-      'اكتب اسمك وتاريخ ميلادك',
-      'اختر بريداً جديداً — أو استعمل بريدك الحالي أو رقم هاتفك.',
-      'ضع كلمة سر، واحفظها عندك — لا يراها مايكرو أبداً.',
+      { label: 'اكتب اسمك وتاريخ ميلادك' },
+      { label: 'اختر بريداً جديداً', line: 'أو استعمل بريدك الحالي أو رقم هاتفك.' },
+      { label: 'ضع كلمة سر، واحفظها عندك', line: 'لا يراها مايكرو أبداً.' },
     ],
     open: 'افتح صفحة Google',
     send: 'أرسل الخطوات لمن يساعدك',
@@ -113,8 +101,10 @@ export const START_SCREENS_TEXTS = {
     project: 'ورشة الياسمين',
     line: 'من أين تحب أن تبدأ؟',
     tiles: [
-      { label: 'سجّل أول طلب', line: 'يظهر في التقويم بموعده.' },
-      { label: 'اسأل مايكرو', line: 'اكتب أو تكلّم.' },
+      { label: 'سجّل أول طلب', line: 'يظهر في التقويم بموعده.', at: 'orders', art: '📦' },
+      { label: 'ابحث عن مورّد', line: 'مواد وخدمات لمشروعك.', at: 'market', art: '🔎' },
+      { label: 'احجز توصيلاً', line: 'تختار السائق وتحجز معه.', at: 'delivery', art: '🚚' },
+      { label: 'اسأل مايكرو', line: 'اكتب أو تكلّم.', at: 'ask', art: '✦' },
     ],
     amountTitle: 'كم معك الآن؟',
     amountLine: 'اكتب المبلغ متى شئت.',
@@ -138,9 +128,9 @@ export const START_SCREENS_TEXTS = {
     title: 'نراجع طلبك الآن',
     line: 'رقمك كسائق 1042. اذكره إن اتصلت بنا.',
     steps: [
-      { label: 'أرسلت طلبك', line: 'اليوم، 10:42 ص', done: true },
-      { label: 'نراجع أوراقك', line: 'نتصل بك على رقم حسابك.', done: false },
-      { label: 'تستقبل أول حجز', line: 'يصلك إشعار حين تُقبل.', done: false },
+      { label: 'أرسلت طلبك', line: 'اليوم، 10:42 ص', state: 'done' },
+      { label: 'نراجع أوراقك', line: 'نتصل بك على رقم حسابك.', state: 'now' },
+      { label: 'تستقبل أول حجز', line: 'يصلك إشعار حين تُقبل.', state: 'next' },
     ],
     notify: 'فعّل الإشعارات',
     browse: 'تصفّح السوق',
@@ -165,6 +155,38 @@ export const START_SCREENS_TEXTS = {
     noAccount: 'ليس عندي حساب',
     terms: 'بالمتابعة توافق على الشروط وسياسة الخصوصية',
   },
+
+  /* المورد: نهاية رحلته — حسابه في المحاكاة (قرار المالك). */
+  supplierStart: {
+    title: 'أهلاً بك في مايكرو',
+    line: 'حساب المورد جاهز — موادك وخدماتك أمام أصحاب المشاريع.',
+    enter: 'افتح حسابي',
+  },
 } as const;
+
+export const START_SCREEN_ORDER = [
+  'welcome',
+  'waiting',
+  'cancelled',
+  'offline',
+  'return',
+  'expired',
+  'browser',
+  'roles',
+  'projectName',
+  // conf98 الجزء 2 — الشاشات السبع الباقية (خلف المفتاح)
+  'noAccount',
+  'createAccount',
+  'firstOpen',
+  'driverStart',
+  'supplierStart',
+  'driverWait',
+  'sharedPhone',
+  'signedOut',
+] as const;
+
+/** كلمات الشاشات السبع (micro-r3-1/1-words/models/MICRO-START-journey.html
+ *  حرفياً — J03/J04/J07/J08/J09/J12/J13). */
+
 
 export type StartScreenId = (typeof START_SCREEN_ORDER)[number];
