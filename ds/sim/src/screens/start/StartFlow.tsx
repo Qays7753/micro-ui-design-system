@@ -24,21 +24,6 @@ import {
 import { START_TEXTS, type StartScreenId } from './startTexts';
 
 /* الرسومات من art/ كما هي (§1: تُستعمل كما هي). */
-import optionAsk from './art/option-ask.svg?raw';
-import optionDriver from './art/option-driver.svg?raw';
-import optionProject from './art/option-project.svg?raw';
-import optionSupplier from './art/option-supplier.svg?raw';
-
-const ART: Record<(typeof START_TEXTS.roles.choices)[number]['art'], string> = {
-  'option-ask': optionAsk,
-  'option-driver': optionDriver,
-  'option-project': optionProject,
-  'option-supplier': optionSupplier,
-};
-
-function ArtOf({ raw }: { raw: string }) {
-  return <span dangerouslySetInnerHTML={{ __html: raw }} />;
-}
 
 function BackButton({ onBack }: { onBack: () => void }) {
   return (
@@ -168,7 +153,7 @@ export function StartFlow({ startScreen = 'welcome' }: { startScreen?: StartScre
                   key={c.id}
                   label={c.label}
                   line={c.line}
-                  art={<ArtOf raw={ART[c.art]} />}
+                  art={undefined}
                   selected={on}
                   onPress={() => {
                     // «أتصفّح وأسأل» وحده يلغي الباقي، واختيار غيره يلغيه

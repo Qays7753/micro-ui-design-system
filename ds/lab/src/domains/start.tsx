@@ -9,11 +9,6 @@ import { StepList, StartCard, StartArt, PhotoCrop, Surface, Button } from '@micr
 import type { DomainSection } from './index';
 /* الرسومات من art/ كما هي بلا تعديل (§11.1 «تُستعمل كما هي») —
    تُستورد نصًا وتُحقن داخل عنصر الرسم. */
-import optionAsk from '../art/option-ask.svg?raw';
-import optionDriver from '../art/option-driver.svg?raw';
-import optionProject from '../art/option-project.svg?raw';
-import optionSupplier from '../art/option-supplier.svg?raw';
-import tileOrder from '../art/tile-order.svg?raw';
 import { STEPLIST_STATE_ITEMS } from '@micro/ds';
 
 const STEP_LABELS: Record<string, string> = {
@@ -54,25 +49,21 @@ function StepListGarden() {
 }
 
 
-function ArtOf({ raw }: { raw: string }) {
-  return <span dangerouslySetInnerHTML={{ __html: raw }} />;
-}
-
 function StartCardGarden() {
   const [picked, setPicked] = useState<'project' | 'driver' | null>('project');
   return (
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">choice (J05) — الأربعة، المختار صاحب مشروع</span>
         <div style={{ display: 'grid', gap: 'var(--mds-space-12)' }}>
-          <StartCard label="صاحب مشروع" line="افتح مشروعك وادِر فلوسك" art={<ArtOf raw={optionProject} />} selected={picked === 'project'} onPress={() => setPicked('project')} />
-          <StartCard label="سائق" line="وصّل طلبات أصحاب المشاريع" art={<ArtOf raw={optionDriver} />} selected={picked === 'driver'} onPress={() => setPicked('driver')} />
-          <StartCard label="مورّد" line="اعرض موادك على السوق" art={<ArtOf raw={optionSupplier} />} onPress={() => setPicked(null)} />
-          <StartCard label="زائر" line="تصفّح واسأل بلا حساب" art={<ArtOf raw={optionAsk} />} onPress={() => setPicked(null)} />
+          <StartCard label="صاحب مشروع" line="افتح مشروعك وادِر فلوسك" art={undefined} selected={picked === 'project'} onPress={() => setPicked('project')} />
+          <StartCard label="سائق" line="وصّل طلبات أصحاب المشاريع" art={undefined} selected={picked === 'driver'} onPress={() => setPicked('driver')} />
+          <StartCard label="مورّد" line="اعرض موادك على السوق" art={undefined} onPress={() => setPicked(null)} />
+          <StartCard label="زائر" line="تصفّح واسأل بلا حساب" art={undefined} onPress={() => setPicked(null)} />
         </div>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">tile (J07) — سجّل أول طلب</span>
         <div style={{ display: 'grid', gap: 'var(--mds-space-12)' }}>
-          <StartCard variant="tile" label="سجّل أول طلب" line="يظهر في التقويم بموعده." art={<ArtOf raw={tileOrder} />} onPress={() => {}} />
+          <StartCard variant="tile" label="سجّل أول طلب" line="يظهر في التقويم بموعده." art={undefined} onPress={() => {}} />
         </div>
       </div>
     </div>
