@@ -38,6 +38,8 @@ const DRIVER_PHOTO = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/
 import { domainSections } from './domains';
 /* R6 (micro-r6، القرار 93): صفحة حركة الشعار ومسرح مقارنتها. */
 import { MicroLogoBareStage, MicroLogoSection, microLogoBareParams } from './micro-logo';
+/* جولة الخامس (عيب الجزء 1): مشهد معزول لدليل بكسل محرف الإرسال/الإيقاف. */
+import { AskGlyphStage, askGlyphParams } from './ask-glyph-stage';
 import { MicroLogoTip } from '@micro/ds';
 import './app.css';
 
@@ -1502,6 +1504,10 @@ export function App() {
    * في العنوان (?r6scene=...&r6at=...)؛ المختبر وفهرسه لا يتغيران. */
   const microLogoBare = microLogoBareParams();
   if (microLogoBare) return <MicroLogoBareStage {...microLogoBare} />;
+
+  /* مشهد دليل محرف الإرسال/الإيقاف المعزول — لا يظهر إلا بـ?askscene=glyph
+   * (نمط r6scene: المختبر وفهرسه لا يتغيران). */
+  if (askGlyphParams()) return <AskGlyphStage />;
 
   return (
     <AmountVisibilityProvider hidden={hidden}>
