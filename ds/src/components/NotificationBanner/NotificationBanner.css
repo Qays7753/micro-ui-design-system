@@ -1,0 +1,83 @@
+/** NotificationBanner.css — منقول من MICRO-NOTIFICATIONS.html (N16). */
+.mds-notification-banner {
+  position: fixed;
+  z-index: var(--mds-layer-notification-banner);
+  inset-block-start: calc(var(--mds-space-8) + var(--mds-safe-top));
+  inset-inline: var(--mds-space-8);
+  max-inline-size: var(--mds-size-notification-banner-max);
+  margin-inline: auto;
+  transform: translateY(calc(-120% - var(--mds-safe-top)));
+  visibility: hidden;
+  transition:
+    transform var(--mds-motion-toast-out) var(--mds-motion-ease-exit),
+    visibility 0s linear var(--mds-motion-toast-out);
+}
+
+.mds-notification-banner--open {
+  transform: none;
+  visibility: visible;
+  transition: transform var(--mds-motion-toast-in) var(--mds-motion-ease-micro);
+}
+
+.mds-notification-banner-card {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-12);
+  box-sizing: border-box;
+  inline-size: 100%;
+  margin: 0;
+  padding: var(--mds-layout-notification-banner-padding) var(--mds-space-12);
+  border: 0;
+  border-radius: var(--mds-radius-notification-card);
+  background-color: var(--mds-color-surface);
+  box-shadow:
+    var(--mds-elevation-notification-banner),
+    0 0 0 1px var(--mds-color-surface-edge);
+  color: var(--mds-color-text-primary);
+  cursor: pointer;
+  font-family: var(--mds-font-text);
+  text-align: start;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-notification-banner-card:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+.mds-notification-banner-body {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.mds-notification-banner-text {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: var(--mds-type-notification-line-size);
+  font-weight: 500;
+  line-height: var(--mds-type-notification-row-line);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.mds-notification-banner-text b {
+  font-weight: 600;
+}
+
+.mds-notification-banner-text bdi {
+  white-space: nowrap;
+}
+
+.mds-notification-banner-arrow {
+  flex: none;
+  inline-size: var(--mds-size-notification-arrow);
+  block-size: var(--mds-size-notification-arrow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-notification-banner,
+  .mds-notification-banner--open {
+    transition: none;
+  }
+}

@@ -1,0 +1,101 @@
+/** notification-kit.css — الصورة 44، وعليها الختم 22. منقول من MICRO-NOTIFICATIONS.html. */
+.mds-notification-kit-media {
+  position: relative;
+  display: block;
+  flex: none;
+  inline-size: var(--mds-size-notification-media-box);
+  block-size: var(--mds-size-notification-media-box);
+}
+
+.mds-notification-kit-photo {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  inline-size: var(--mds-size-notification-media);
+  block-size: var(--mds-size-notification-media);
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-brand-selected-bg);
+  color: var(--mds-color-brand-logo);
+  object-fit: cover;
+}
+
+.mds-notification-kit-icon {
+  display: block;
+  inline-size: var(--mds-size-icon-24);
+  block-size: var(--mds-size-icon-24);
+}
+
+.mds-notification-kit-stamp {
+  position: absolute;
+  bottom: -1px;
+  left: -1px;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  inline-size: var(--mds-size-notification-stamp);
+  block-size: var(--mds-size-notification-stamp);
+  border: 2px solid var(--mds-color-surface);
+  border-radius: 50%;
+  background-color: var(--mds-color-brand-logo);
+  color: var(--mds-color-on-anchor);
+}
+
+.mds-notification-kit-stamp-icon {
+  display: block;
+  inline-size: var(--mds-size-notification-stamp-icon);
+  block-size: var(--mds-size-notification-stamp-icon);
+}
+
+/* إشعار مجمّع: صورتان متداخلتان. */
+.mds-notification-kit-media--stack .mds-notification-kit-photo {
+  position: absolute;
+  top: 0;
+  right: var(--mds-space-12);
+  inline-size: var(--mds-size-notification-stack);
+  block-size: var(--mds-size-notification-stack);
+  border: 2px solid var(--mds-color-surface);
+  border-radius: var(--mds-radius-entity-44);
+}
+
+.mds-notification-kit-media--stack .mds-notification-kit-photo:first-child {
+  z-index: 1;
+  top: var(--mds-layout-notification-stack-shift);
+  right: 0;
+}
+
+.mds-notification-kit-hidden {
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-notification-kit-reader {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* سطر السياق تحت الجملة (micro-r5/2 §2.2/§2.4): المشترك بين صف
+   الإشعار والبطاقة النازلة — كان مكرراً في ملفيهما قبل نقله هنا
+   (قاعدة ds-dup). */
+.mds-notification-kit-context {
+  display: block;
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+}
+
+/* الخط الخفيف بين الصفوف، يبدأ من تحت الجملة (micro-r5/2 §2.2/§2.3):
+   المشترك بين صفوف الإشعار وصفوف الهيكل في الصفحة — كان مكرراً في
+   ملفيهما قبل نقله هنا (قاعدة ds-dup). كل صف يحمل الصنف فوق أصنافه
+   الخاصة، فالفاصل يقع بين كل صفين متجاورين يحملانه. */
+.mds-notification-kit-row + .mds-notification-kit-row::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: var(--mds-layout-notification-divider-start) var(--mds-layout-notification-row-padding);
+  block-size: 1px;
+  background-color: var(--mds-color-line-table);
+}

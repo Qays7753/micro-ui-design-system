@@ -429,6 +429,9 @@ export declare const MOTION: {
         readonly "from-deg": 14;
     };
     readonly "start-art-welcome-cycle": 10000;
+    readonly "notification-returned": 1070;
+    readonly "page-search-guest-return": 100;
+    readonly "page-search-return": 140;
 };
 /** ح41 — the invite (K1.5): the ladder's brand.invite family verbatim. */
 export declare const MOTION_INVITE: {

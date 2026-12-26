@@ -1,0 +1,305 @@
+/** NotificationsPage.css — منقول من MICRO-NOTIFICATIONS.html. */
+.mds-notifications-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: hidden;
+  background-color: var(--mds-color-canvas);
+  color: var(--mds-color-text-primary);
+  font-family: var(--mds-font-text);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-strong-line);
+}
+
+.mds-notifications-page button {
+  box-sizing: border-box;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-notifications-page button:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+}
+
+.mds-notifications-page-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--mds-space-4);
+  min-block-size: var(--mds-size-control-lg);
+  padding-inline: var(--mds-space-12);
+}
+
+.mds-notifications-page-back {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--mds-size-touch-min);
+  block-size: var(--mds-size-touch-min);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+.mds-notifications-page-tile {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: var(--mds-size-control-xs);
+  block-size: var(--mds-size-control-xs);
+  border: 1px solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-surface);
+}
+
+.mds-notifications-page-back-icon {
+  display: block;
+  inline-size: var(--mds-size-icon-22);
+  block-size: var(--mds-size-icon-22);
+}
+
+.mds-notifications-page-title {
+  flex: 1;
+  min-inline-size: 0;
+  margin: 0;
+  padding-inline: var(--mds-space-4);
+  font-size: var(--mds-type-number-17-size);
+  font-weight: 500;
+  line-height: var(--mds-type-body-strong-line);
+}
+
+/* ── القائمة ── */
+.mds-notifications-page-list {
+  position: relative;
+  flex: 1;
+  min-block-size: 0;
+  overflow: hidden auto;
+  padding: 0 var(--mds-space-16) calc(var(--mds-space-16) + var(--mds-safe-bottom));
+  /* لا شريط تمرير ظاهر (القرار 79)، بالنمط المعتمد في AskPanel وFilterChips. */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
+}
+
+.mds-notifications-page-list::-webkit-scrollbar {
+  display: none;
+}
+
+.mds-notifications-page-day {
+  position: sticky;
+  z-index: 2;
+  inset-block-start: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: var(--mds-size-notification-day);
+  padding-inline: var(--mds-space-4);
+  background-color: var(--mds-color-canvas);
+}
+
+.mds-notifications-page-day-title {
+  margin: 0;
+  color: var(--mds-color-entity-fg);
+  font-size: var(--mds-type-notification-line-size);
+  font-weight: 600;
+  line-height: var(--mds-type-notification-row-line);
+}
+
+/* الشكل 44، واللمس 48. */
+.mds-notifications-page-mark {
+  position: relative;
+  min-block-size: var(--mds-size-notification-day);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--mds-color-brand-text);
+  font: inherit;
+  font-size: var(--mds-type-label-strong-size);
+  font-weight: 600;
+}
+
+.mds-notifications-page-mark::after {
+  content: '';
+  position: absolute;
+  inset: -2px 0;
+}
+
+.mds-notifications-page-group {
+  margin: 0 0 var(--mds-space-8);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-notification-card);
+  background-color: var(--mds-color-surface);
+  list-style: none;
+}
+
+.mds-notifications-page-footer {
+  margin: 0;
+  padding: var(--mds-space-12) 0 var(--mds-space-4);
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-body-strong-line);
+  text-align: center;
+}
+
+/* ── بطاقة فوق القائمة ── */
+.mds-notifications-page-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--mds-space-12);
+  margin: var(--mds-space-4) 0 var(--mds-space-8);
+  padding: var(--mds-layout-notification-row-padding) var(--mds-space-16);
+  border: 1px solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-notification-card);
+  background-color: var(--mds-color-surface);
+}
+
+.mds-notifications-page-notice-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--mds-size-notification-media);
+  block-size: var(--mds-size-notification-media);
+  margin: 0 0 var(--mds-space-4) var(--mds-space-4);
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-brand-selected-bg);
+  color: var(--mds-color-brand-logo);
+}
+
+.mds-notifications-page-notice-glyph {
+  display: block;
+  inline-size: var(--mds-size-icon-24);
+  block-size: var(--mds-size-icon-24);
+}
+
+.mds-notifications-page-notice-body {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.mds-notifications-page-notice-title {
+  margin: 0;
+  font-weight: 600;
+}
+
+.mds-notifications-page-notice-text {
+  margin: 0;
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-notification-notice-line);
+}
+
+.mds-notifications-page-notice-action {
+  position: relative;
+  min-block-size: var(--mds-size-notification-action);
+  margin: var(--mds-layout-notification-actions-gap) 0 0;
+  padding: 0 var(--mds-space-16);
+  border: 0;
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+  font: inherit;
+  font-size: var(--mds-type-label-strong-size);
+  font-weight: 600;
+}
+
+.mds-notifications-page-notice-action::after,
+.mds-notifications-page-new::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+
+/* ── الهيكل ── */
+.mds-notifications-page-skeleton {
+  position: relative;
+  display: flex;
+  gap: var(--mds-space-12);
+  padding: var(--mds-layout-notification-row-padding);
+  padding-inline-end: var(--mds-space-12);
+}
+
+.mds-notifications-page-skeleton-photo {
+  flex: none;
+  inline-size: var(--mds-size-notification-media-box);
+  block-size: var(--mds-size-notification-media-box);
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-status-neutral-bg);
+}
+
+.mds-notifications-page-skeleton-lines {
+  flex: 1;
+  margin-inline-end: var(--mds-layout-notification-row-padding);
+}
+
+.mds-notifications-page-skeleton-lines::before,
+.mds-notifications-page-skeleton-lines::after {
+  content: '';
+  display: block;
+  inline-size: 88%;
+  block-size: var(--mds-size-notification-skeleton-line);
+  margin-block-start: 5px;
+  border-radius: var(--mds-radius-xs);
+  background-color: var(--mds-color-status-neutral-bg);
+}
+
+.mds-notifications-page-skeleton-lines::after {
+  inline-size: 52%;
+}
+
+/* ── فارغة ── */
+.mds-notifications-page-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--mds-space-4);
+  padding: var(--mds-layout-notifications-empty-top) var(--mds-space-32) 0;
+  text-align: center;
+}
+
+.mds-notifications-page-art {
+  display: block;
+  inline-size: var(--mds-size-notifications-art);
+  block-size: var(--mds-size-notifications-art);
+}
+
+.mds-notifications-page-empty-title {
+  margin: var(--mds-space-12) 0 0;
+  font-size: var(--mds-type-title-card-size);
+  font-weight: 600;
+  line-height: var(--mds-type-notifications-empty-line);
+}
+
+.mds-notifications-page-empty-text {
+  margin: 0;
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-notification-line-size);
+  line-height: var(--mds-type-notification-line-line);
+}
+
+/* ── «إشعار جديد» ── */
+.mds-notifications-page-new {
+  position: absolute;
+  z-index: 4;
+  inset-block-start: calc(var(--mds-size-control-lg) + var(--mds-space-8));
+  left: 50%;
+  min-block-size: var(--mds-size-control-xs);
+  margin: 0;
+  padding: 0 var(--mds-space-16);
+  border: 0;
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+  font: inherit;
+  font-size: var(--mds-type-label-strong-size);
+  font-weight: 600;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}

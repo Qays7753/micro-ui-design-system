@@ -1,0 +1,97 @@
+/** NotificationsBell.css — منقول من MICRO-NOTIFICATIONS.html (N01). */
+.mds-notifications-bell {
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: var(--mds-size-touch-min);
+  block-size: var(--mds-size-touch-min);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--mds-color-text-primary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-notifications-bell:focus-visible {
+  border-radius: var(--mds-radius-md);
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: 0;
+}
+
+.mds-notifications-bell-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: var(--mds-size-control-xs);
+  block-size: var(--mds-size-control-xs);
+  border: 1px solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-surface);
+}
+
+.mds-notifications-bell-swing,
+.mds-notifications-bell-icon {
+  display: block;
+  inline-size: var(--mds-size-icon-22);
+  block-size: var(--mds-size-icon-22);
+}
+
+@keyframes mds-notifications-bell-swing {
+  0%, 100% { transform: none; }
+  20% { transform: rotate(14deg); }
+  45% { transform: rotate(-11deg); }
+  70% { transform: rotate(6deg); }
+  88% { transform: rotate(-3deg); }
+}
+
+.mds-notifications-bell-swing {
+  transform-origin: 50% 12%;
+}
+
+.mds-notifications-bell-swing--on {
+  animation: mds-notifications-bell-swing var(--mds-motion-bell-swing-ms) ease-out;
+}
+
+.mds-notifications-bell-count {
+  position: absolute;
+  inset-block-start: -5px;
+  left: -5px;
+  box-sizing: border-box;
+  min-inline-size: var(--mds-size-notification-count);
+  block-size: var(--mds-size-notification-count);
+  padding-inline: var(--mds-space-4);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+  font-family: var(--mds-font-display);
+  font-size: var(--mds-size-notification-count-text); /* داخل دائرة 18 ثابتة، فلا يكبر مع الخط. القارئ يسمع العدد. */
+  font-weight: 600;
+  line-height: var(--mds-size-notification-count);
+  opacity: 0;
+  text-align: center;
+  transform: scale(.4);
+  transition:
+    transform var(--mds-motion-exit-xs) var(--mds-motion-ease-micro),
+    opacity var(--mds-motion-exit-xs) linear;
+}
+
+.mds-notifications-bell--new .mds-notifications-bell-count {
+  opacity: 1;
+  transform: none;
+  transition-duration: var(--mds-motion-duration-sm), var(--mds-motion-duration-xs);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-notifications-bell-swing--on {
+    animation: none;
+  }
+
+  .mds-notifications-bell-count,
+  .mds-notifications-bell--new .mds-notifications-bell-count {
+    transition: none;
+  }
+}
