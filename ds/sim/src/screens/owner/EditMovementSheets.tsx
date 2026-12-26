@@ -118,6 +118,11 @@ export function editEffectRows(
   return rows;
 }
 
+/** «27/11» — اليوم/الشهر بلا سنة كما في النموذج (V08). */
+function dayMonth(iso: string): string {
+  return `${Number(iso.slice(8))}/${Number(iso.slice(5, 7))}`;
+}
+
 /** كلمة التعديل بعنوان الورقة (V02: «عدّل المصروف»). */
 const EDIT_WORD: Record<string, string> = {
   expense: 'المصروف',
@@ -274,44 +279,57 @@ export function HowItWasSheet({ id, onDismiss }: { id: string; onDismiss: () => 
   const movement = state.movements.find((m) => m.id === id);
   if (!movement) return null;
   const edits = [...(movement.edits ?? [])].reverse(); // أحدثها أولاً
+  const fundNameOf = (f: FundId | undefined) => (f ? FUND_CARD_NAME[f] : '—');
   return (
     <Sheet label="كيف كانت" onDismiss={onDismiss}>
+      {/* V08 (.tl في النموذج): نقطة على سكة بداية كل نسخة (نقطة «الآن»
+          بلون الإرساء)، والوقت بولد فوق سطح أسطره — نفس أسطر V01
+          (‎.sf بأسطر .ln)، وكل نسخة بما اختلف فيها وحده. */}
       <ol className="sim-edit-timeline">
         <li className="sim-edit-timeline__now">
           <b>الآن</b>
-          <Surface>
-            <TimelineLine label="المبلغ" value={<Money value={fmt(movement.amount)} direction={movement.type === 'out' ? 'out' : 'in'} />} />
-            <TimelineLine label="من" value={(movement.type === 'transfer' ? FUND_CARD_NAME[movement.from!] : FUND_CARD_NAME[movement.fund!])} />
-          </Surface>
+          <div className="sim-edit-lines">
+            <div className="sim-edit-ln">
+              <small>المبلغ</small>
+              <b><Money value={fmt(movement.amount)} direction={movement.type === 'out' ? 'out' : 'in'} /></b>
+            </div>
+            <div className="sim-edit-ln">
+              <small>من</small>
+              <b>{fundNameOf(movement.type === 'transfer' ? movement.from : movement.fund)}</b>
+            </div>
+          </div>
         </li>
         {edits.map((e, i) => (
           <li key={i}>
-            <b>قبل {dateDisplay(e.date)}، {time12(e.time)}</b>
-            <Surface>
+            <b>قبل {dayMonth(e.date)}، {time12(e.time)}</b>
+            <div className="sim-edit-lines">
               {e.before.amount !== undefined ? (
-                <TimelineLine label="المبلغ" value={<Money value={fmt(e.before.amount)} direction={movement.type === 'out' ? 'out' : 'in'} />} />
+                <div className="sim-edit-ln">
+                  <small>المبلغ</small>
+                  <b><Money value={fmt(e.before.amount)} direction={movement.type === 'out' ? 'out' : 'in'} /></b>
+                </div>
               ) : null}
               {e.before.fund !== undefined ? (
-                <TimelineLine label="من" value={FUND_CARD_NAME[e.before.fund!]} />
+                <div className="sim-edit-ln">
+                  <small>من</small>
+                  <b>{fundNameOf(e.before.fund)}</b>
+                </div>
               ) : null}
-              {e.before.note !== undefined ? <TimelineLine label="ملاحظة" value={e.before.note} /> : null}
-            </Surface>
+              {e.before.note !== undefined ? (
+                <div className="sim-edit-ln">
+                  <small>ملاحظة</small>
+                  <b>{e.before.note}</b>
+                </div>
+              ) : null}
+            </div>
           </li>
         ))}
       </ol>
-      <p className="sim-edit-hint">سُجّلت أول مرة {dateDisplay(movement.date)}، {time12(movement.time)}</p>
+      <p className="sim-edit-hint">سُجّلت أول مرة {dayMonth(movement.date)}، {time12(movement.time)}</p>
     </Sheet>
   );
 }
 
-function TimelineLine({ label, value }: { label: string; value: React.ReactNode }) {
-  return (
-    <div className="sim-edit-line">
-      <small>{label}</small>
-      <b>{value}</b>
-    </div>
-  );
-}
 
 /** ── V09: «عدّل هذه أولاً» ──────────────────────────────────────────── */
 export function EditBlockedSheet({ id, blockedId, onDismiss }: { id: string; blockedId: string; onDismiss: () => void }) {

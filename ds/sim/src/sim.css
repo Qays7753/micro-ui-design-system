@@ -3008,20 +3008,47 @@ button.sim-later--tap {
   font-weight: 500;
 }
 
+/* V08 (.tl في النموذج): سكة النقاط — نقطة 12 ببداية كل نسخة (نقطة
+   «الآن» بلون الإرساء)، والوقت بولد 18 فوق سطح الأسطر. */
 .sim-edit-timeline {
   list-style: none;
-  margin: 0;
+  margin: 0 0 var(--mds-space-16);
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--mds-space-12);
+}
+
+/* (سكة النقاط بأبعاد النموذج الحرفية — نمط sim-track__dot القائم:
+   المحاكاة لا تخضع لبوابة ds-raw-values) */
+.sim-edit-timeline > li {
+  position: relative;
+  padding-inline-start: 28px;
+  padding-block-end: var(--mds-space-16);
+}
+
+.sim-edit-timeline > li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 4px;
+  inset-block-start: 6px;
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-handle);
+}
+
+.sim-edit-timeline__now::before {
+  background-color: var(--mds-color-brand-anchor);
 }
 
 .sim-edit-timeline > li > b {
   display: block;
   margin-block-end: var(--mds-space-4);
-  font-size: var(--mds-type-label-size);
-  line-height: var(--mds-type-label-line);
+  font-size: var(--mds-type-title-card-size);
+  line-height: var(--mds-type-title-card-line);
+  font-weight: 600;
+}
+
+.sim-edit-timeline__now > b {
+  font-size: 18px; /* .nw في النموذج */
 }
 
 
@@ -3212,4 +3239,259 @@ button.sim-later--tap {
   background: none;
   border-start-start-radius: 0;
   cursor: pointer;
+}
+
+/* ═══ المساعدة وقص الصورة والتنزيل (MICRO-HELP-PHOTO-INSTALL — خلف
+   ═══ PANEL_NEXT_READY) — أنماط شاشات الثالث ═══ */
+
+/* H01 (.ak): بطاقة «اسأل مايكرو» — 72 ارتفاعاً، استدارة 20 */
+.sim-help-ask {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-12);
+  width: 100%;
+  min-block-size: var(--mds-size-row-with-mark);
+  padding: var(--mds-space-12) var(--mds-space-16);
+  border-radius: var(--mds-radius-lg);
+  background: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  font: inherit;
+  color: inherit;
+  text-align: start;
+}
+
+.sim-help-ask__mark {
+  display: inline-flex;
+  flex: none;
+}
+
+.sim-help-ask__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-2);
+  flex: 1;
+  min-width: 0;
+}
+
+.sim-help-ask__text b {
+  font-weight: 500;
+}
+
+.sim-help-ask__text small {
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+}
+
+/* H01 (.ct2): عنوانا القسم — 14/20/600 ثانوي */
+.sim-help-heading {
+  margin: var(--mds-space-24) 0 var(--mds-space-8);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: 600;
+  color: var(--mds-color-text-secondary);
+}
+
+/* H01/H02 (.fq): الأسئلة — سطح أبيض بحد، سطر 56 بفاصل شعري، السهم
+   يدور عند الفتح، والجواب secondary بإزاحة الحاشية */
+.sim-help-faq {
+  background: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-lg);
+}
+
+.sim-help-faq__item + .sim-help-faq__item {
+  border-top: var(--mds-border-hairline) solid var(--mds-color-line-table);
+}
+
+.sim-help-faq__q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-12);
+  min-block-size: var(--mds-size-control-sm-touch, 56px);
+  padding: var(--mds-space-8) var(--mds-space-16);
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  font-weight: 500;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.sim-help-faq__q[aria-expanded='true'] {
+  font-weight: 600;
+}
+
+.sim-help-faq__chev {
+  flex: none;
+  transition: transform var(--mds-motion-duration-quick) ease;
+}
+
+.sim-help-faq__chev--open {
+  transform: rotate(180deg);
+}
+
+.sim-help-faq__a {
+  margin: 0;
+  padding: 0 var(--mds-space-16) var(--mds-space-16);
+  color: var(--mds-color-text-secondary);
+}
+
+/* H05-H08 (.ap): أيقونة التطبيق واسمه */
+.sim-install-app {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-12);
+}
+
+.sim-install-app__icon {
+  display: grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  flex: none;
+  border-radius: var(--mds-radius-md);
+  background: var(--mds-color-brand-selected-bg);
+  color: var(--mds-color-brand-anchor);
+}
+
+.sim-install-app__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.sim-install-app__text small {
+  color: var(--mds-color-text-secondary);
+}
+
+/* (.sp): الخطوات — رقم في دائرة، النص، وأيقونة الهاتف في ميدالية */
+.sim-install-steps {
+  list-style: none;
+  margin: var(--mds-space-16) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-12);
+}
+
+.sim-install-steps > li {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-12);
+}
+
+.sim-install-steps__no {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 24px;
+  block-size: 24px;
+  border-radius: var(--mds-radius-full);
+  background: var(--mds-color-brand-selected-bg);
+  color: var(--mds-color-brand-anchor);
+  font-family: var(--mds-font-display);
+  font-size: var(--mds-type-label-size);
+  font-weight: 600;
+}
+
+.sim-install-steps__text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.sim-install-steps__text b {
+  font-weight: 500;
+}
+
+.sim-install-steps__text small {
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+}
+
+.sim-install-steps__key {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: var(--mds-radius-md);
+  background: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+}
+
+.sim-install-act {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: var(--mds-space-8);
+  margin-block-start: var(--mds-space-16);
+}
+
+/* H03/H04: شاشة القص — كاملة على brand-anchor (المكوّن يرسم كل شيء) */
+.sim-photocrop {
+  background: var(--mds-color-brand-anchor);
+}
+
+.sim-photocrop__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.sim-photocrop__source {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sim-photocrop__pick {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mds-space-16);
+  background: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+}
+
+.sim-photocrop__pick-title {
+  margin: 0;
+  font-size: var(--mds-type-title-section-size);
+  font-weight: 600;
+}
+
+.sim-photocrop__pick-error {
+  margin: 0;
+  color: var(--mds-color-on-anchor-secondary);
+}
+
+.sim-photocrop__pick-btn {
+  min-block-size: var(--mds-size-button);
+  padding-inline: var(--mds-space-20);
+  border-radius: var(--mds-radius-md);
+  border: 0;
+  background: var(--mds-color-surface);
+  color: var(--mds-color-brand-anchor);
+  font: inherit;
+  font-weight: 600;
+}
+
+.sim-photocrop__pick-cancel {
+  background: none;
+  border: 0;
+  color: var(--mds-color-on-anchor-secondary);
+  font: inherit;
+  min-block-size: var(--mds-size-control-sm-touch, 48px);
+  padding-inline: var(--mds-space-16);
 }
