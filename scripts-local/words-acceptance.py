@@ -62,8 +62,8 @@ COMMENT_ALLOWLIST = [
     ("ds/sim/src/screens/owner/DriverFileScreen.tsx", 252, "وثائق"),
     ("ds/sim/src/screens/owner/forms/SaleOrderForm.tsx", 389, "المطابقة"),
     ("ds/sim/src/screens/owner/forms/SaleOrderForm.tsx", 548, "المطابقة"),
-    ("ds/lab/src/App.tsx", 2946, "لوحة المؤشرات"),
-    ("ds/lab/src/App.tsx", 3378, "المطابقة"),
+    ("ds/lab/src/App.tsx", 2948, "لوحة المؤشرات"),
+    ("ds/lab/src/App.tsx", 3380, "المطابقة"),
     ("ds/lab/src/domains/orders.tsx", 58, "بيانات غير مكتملة"),
 ]
 
