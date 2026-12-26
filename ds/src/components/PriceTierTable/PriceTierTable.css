@@ -100,3 +100,56 @@
   font-weight: var(--mds-type-caption-strong-weight);
   color: var(--mds-color-text-primary);
 }
+
+/* 13-market S12/S13 (the kit): the cards shape — the model's .ts/.ti tier
+   chips. Grid of equal columns (the model's row is 3; the grid holds any
+   count with the same gap), gap-8; each chip radius-md on
+   status-neutral-bg, padding 8/4, centered; the quantity label caption
+   text-secondary; the unit price Money text-primary under it (amount-row
+   16/24/600 — the model's 17/24/500 is one step above the ladder's row
+   size, the recorded delta). The highlighted chip fills brand-anchor:
+   the label turns on-anchor-secondary and the price — with its fraction
+   and unit — turns surface, exactly the model's .ti.on. */
+.mds-price-tier-cards {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: var(--mds-space-8);
+  margin: 0;
+}
+
+.mds-price-tier-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--mds-space-2);
+  border-radius: var(--mds-radius-md);
+  padding: var(--mds-space-8) var(--mds-space-4);
+  text-align: center;
+  background-color: var(--mds-color-status-neutral-bg);
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-price-tier-card-qty {
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-price-tier-card-price {
+  display: block;
+  color: var(--mds-color-text-primary);
+}
+
+.mds-price-tier-card--yours {
+  background-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor-secondary);
+}
+
+.mds-price-tier-card--yours .mds-price-tier-card-qty {
+  color: var(--mds-color-on-anchor-secondary);
+}
+
+.mds-price-tier-card--yours .mds-price-tier-card-price,
+.mds-price-tier-card--yours .mds-price-tier-card-price .mds-money-fraction,
+.mds-price-tier-card--yours .mds-price-tier-card-price .mds-money-unit {
+  color: var(--mds-color-surface);
+}

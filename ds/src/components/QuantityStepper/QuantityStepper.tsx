@@ -49,6 +49,9 @@ export function QuantityStepper({
   fractional = false,
   unit,
   disabled = false,
+  variant = 'round',
+  total,
+  totalLabel,
   className,
   id,
   style,
@@ -141,7 +144,13 @@ export function QuantityStepper({
   // A repeat never survives the component's unmount.
   useEffect(() => stopRepeat, [stopRepeat]);
 
-  const classes = ['mds-quantity-stepper', disabled ? 'mds-quantity-stepper--disabled' : '', className]
+  const classes = [
+    'mds-quantity-stepper',
+    disabled ? 'mds-quantity-stepper--disabled' : '',
+    variant === 'face' ? 'mds-quantity-stepper--face' : '',
+    total !== undefined ? 'mds-quantity-stepper--with-total' : '',
+    className,
+  ]
     .filter(Boolean)
     .join(' ');
 
@@ -162,6 +171,7 @@ export function QuantityStepper({
         icon={<MinusIcon size={20} />}
         name={t('quantity.decrease')}
         disabled={minusDisabled}
+        face={variant === 'face'}
         step={() => doStep(-1)}
         startRepeat={() => startRepeat(-1)}
         stopRepeat={stopRepeat}
@@ -221,10 +231,22 @@ export function QuantityStepper({
         icon={<PlusIcon size={20} />}
         name={t('quantity.increase')}
         disabled={plusDisabled}
+        face={variant === 'face'}
         step={() => doStep(1)}
         startRepeat={() => startRepeat(1)}
         stopRepeat={stopRepeat}
       />
+      {total !== undefined ? (
+        /* 13-market S12/S13: the total block at the row's end side (the
+         * model's .to) — the label caption over the app's amount node.
+         * The slot sits INSIDE the dir=ltr group; CSS lands it on the
+         * group's LEFT edge (the RTL screen's end side) exactly where
+         * the model puts «المجموع تقريباً». */
+        <span className="mds-quantity-stepper-total">
+          {totalLabel ? <small className="mds-type-caption">{totalLabel}</small> : null}
+          <span className="mds-quantity-stepper-total-value">{total}</span>
+        </span>
+      ) : null}
       {fractional && keypadOpen ? (
         /* §3.3: the keypad in a sheet — the live-sheets registry stacks it
             at layer.sheet-2 automatically when the stepper rides a sheet. */
@@ -258,6 +280,7 @@ function StepButton({
   icon,
   name,
   disabled,
+  face = false,
   step,
   startRepeat,
   stopRepeat,
@@ -265,6 +288,7 @@ function StepButton({
   icon: React.ReactNode;
   name: string;
   disabled: boolean;
+  face?: boolean;
   step: () => void;
   startRepeat: () => void;
   stopRepeat: () => void;
@@ -277,6 +301,7 @@ function StepButton({
   const classes = [
     'mds-quantity-stepper-button',
     isPressed ? 'mds-quantity-stepper-button--pressed' : '',
+    face ? 'mds-quantity-stepper-button--face' : '',
   ]
     .filter(Boolean)
     .join(' ');
@@ -310,7 +335,7 @@ function StepButton({
         pressProps.onPointerCancel(event);
       }}
     >
-      {icon}
+      {face ? <span className="mds-quantity-stepper-face" aria-hidden="true">{icon}</span> : icon}
     </button>
   );
 }

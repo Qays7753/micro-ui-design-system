@@ -105,6 +105,57 @@
   background-color: var(--mds-color-brand-data);
 }
 
+/* 13-market S12/S13 (the kit): the dots ride ON the photo — the compact
+   pill from the model's .dt: bottom 12, centered, scrim-gallery pill
+   (r-full, padding 6 8), idle dot 6 in white/55, the active one a 14
+   solid surface bar. The strip mode (23.16) is untouched — the pill is
+   the market detail's literal look alone, purely visual (the row stays
+   aria-hidden as before). */
+.mds-gallery--dots-overlay {
+  position: relative;
+}
+
+.mds-gallery--dots-overlay .mds-gallery-dots {
+  position: absolute;
+  inset-block-end: 12px;
+  inset-inline: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-scrim-gallery);
+  z-index: var(--mds-layer-sticky);
+}
+
+.mds-gallery--dots-overlay .mds-gallery-dot {
+  min-inline-size: 0;
+  min-block-size: 0;
+  inline-size: 6px;
+  block-size: 6px;
+  padding: 0;
+  border-radius: 3px;
+}
+
+.mds-gallery--dots-overlay .mds-gallery-dot::after {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 3px;
+  background-color: var(--mds-color-gallery-dot-idle);
+}
+
+.mds-gallery--dots-overlay .mds-gallery-dot--active {
+  inline-size: 14px;
+}
+
+.mds-gallery--dots-overlay .mds-gallery-dot--active::after {
+  inline-size: 14px;
+  border-radius: 3px;
+  background-color: var(--mds-color-surface);
+}
+
 /* The visually hidden prev/next buttons (§5.2 item 7): «مخفية بصرياً
    وظاهرة للوصول» — the hairline flow boxes measured 16×9 and sat under
    the 48px touch floor (ds-small-screen م3, VISUAL-REVIEW-B round 2).
