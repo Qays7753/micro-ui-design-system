@@ -5,17 +5,17 @@ import { formatMoney, type MoneyAriaTexts } from './format-money';
 /** BRIEF section 8, case by case. */
 describe('formatMoney', () => {
   it('formats plain amounts with unit and grouping (79ز: 3 decimals ALWAYS)', () => {
-    expect(formatMoney(45, { texts: getMoneyTexts() }).display).toBe('45.000 د');
-    expect(formatMoney('1280', { texts: getMoneyTexts() }).display).toBe('1,280.000 د');
-    expect(formatMoney('1250000.125', { texts: getMoneyTexts() }).display).toBe('1,250,000.125 د');
-    expect(formatMoney(0, { texts: getMoneyTexts() }).display).toBe('0.000 د');
+    expect(formatMoney(45, { texts: getMoneyTexts() }).display).toBe('45.000 د');
+    expect(formatMoney('1280', { texts: getMoneyTexts() }).display).toBe('1,280.000 د');
+    expect(formatMoney('1250000.125', { texts: getMoneyTexts() }).display).toBe('1,250,000.125 د');
+    expect(formatMoney(0, { texts: getMoneyTexts() }).display).toBe('0.000 د');
   });
 
   it('keeps fils at exactly three digits ALWAYS — zero included (79ز repeals the drop)', () => {
-    expect(formatMoney('2.250', { texts: getMoneyTexts() }).display).toBe('2.250 د');
-    expect(formatMoney('12.500', { texts: getMoneyTexts() }).display).toBe('12.500 د');
-    expect(formatMoney('145.750', { texts: getMoneyTexts() }).display).toBe('145.750 د');
-    expect(formatMoney('150.000', { texts: getMoneyTexts() }).display).toBe('150.000 د');
+    expect(formatMoney('2.250', { texts: getMoneyTexts() }).display).toBe('2.250 د');
+    expect(formatMoney('12.500', { texts: getMoneyTexts() }).display).toBe('12.500 د');
+    expect(formatMoney('145.750', { texts: getMoneyTexts() }).display).toBe('145.750 د');
+    expect(formatMoney('150.000', { texts: getMoneyTexts() }).display).toBe('150.000 د');
     expect(formatMoney('12450.125', { texts: getMoneyTexts() }).frac).toBe('.125');
     expect(formatMoney('12450.100', { texts: getMoneyTexts() }).frac).toBe('.100');
     expect(formatMoney('12450', { texts: getMoneyTexts() }).frac).toBe('.000');
@@ -26,16 +26,16 @@ describe('formatMoney', () => {
     const outResult = formatMoney(45, { direction: 'out', texts: getMoneyTexts() });
     const transfer = formatMoney(45, { direction: 'transfer', texts: getMoneyTexts() });
     const loss = formatMoney(140, { direction: 'loss', texts: getMoneyTexts() });
-    expect(inResult.display).toBe('45.000 د');
-    expect(outResult.display).toBe('45.000 د');
-    expect(transfer.display).toBe('45.000 د');
+    expect(inResult.display).toBe('45.000 د');
+    expect(outResult.display).toBe('45.000 د');
+    expect(transfer.display).toBe('45.000 د');
     // توضيح 1: the loss is a POSITIVE value — red with no sign.
-    expect(loss.display).toBe('140.000 د');
+    expect(loss.display).toBe('140.000 د');
     expect(inResult.sign).toBe('');
     expect(outResult.sign).toBe('');
     // The old `flow` name keeps the SAME new behavior (alias, توضيح 2).
-    expect(formatMoney(45, { flow: 'in', texts: getMoneyTexts() }).display).toBe('45.000 د');
-    expect(formatMoney(45, { flow: 'out', texts: getMoneyTexts() }).display).toBe('45.000 د');
+    expect(formatMoney(45, { flow: 'in', texts: getMoneyTexts() }).display).toBe('45.000 د');
+    expect(formatMoney(45, { flow: 'out', texts: getMoneyTexts() }).display).toBe('45.000 د');
     // The ONE sign in all of manage: below zero alone (U+2212).
     const below = formatMoney('-35', { texts: getMoneyTexts() });
     expect(below.sign.charCodeAt(0)).toBe(0x2212);
@@ -43,12 +43,12 @@ describe('formatMoney', () => {
 
   it('renders negative values negative without a direction — «تحت الصفر بـ» (§6, ف19)', () => {
     const result = formatMoney('-35', { texts: getMoneyTexts() });
-    expect(result.display).toBe('−35.000 د');
+    expect(result.display).toBe('−35.000 د');
     expect(result.aria).toBe('تحت الصفر بـ35 دينار');
     // A direction renders the MAGNITUDE — the raw sign is consumed at the
     // primitive level; the Money component guards the negative+direction
     // input itself (renders it below-zero and warns in development).
-    expect(formatMoney('-35', { flow: 'out', texts: getMoneyTexts() }).display).toBe('35.000 د');
+    expect(formatMoney('-35', { flow: 'out', texts: getMoneyTexts() }).display).toBe('35.000 د');
   });
 
   it('keeps the negative of a U+2212 string — moneyText re-entry (لوحة المؤشرات: parse reads the real minus like the ASCII one)', () => {
@@ -59,7 +59,7 @@ describe('formatMoney', () => {
     const result = formatMoney('−1,069.750', { texts: getMoneyTexts() });
     expect(result.sign).toBe('−'); // U+2212 — لم يعد يسقط
     expect(result.sign.charCodeAt(0)).toBe(0x2212);
-    expect(result.display).toBe('−1,069.750 د');
+    expect(result.display).toBe('−1,069.750 د');
     expect(result.aria).toBe('تحت الصفر بـ1069 دينار و750 فلس');
     // كلا حاملي السالبية (ASCII '-' والطرح الحقيقية '−') يوصلان النتيجة نفسها.
     expect(formatMoney('−35.000', { texts: getMoneyTexts() }).display).toBe(
@@ -70,21 +70,21 @@ describe('formatMoney', () => {
   it('formats debts as لك / عليك with no sign', () => {
     const forYou = formatMoney(45, { debt: 'forYou', texts: getMoneyTexts() });
     const againstYou = formatMoney(20, { debt: 'againstYou', texts: getMoneyTexts() });
-    expect(forYou.display).toBe('لك 45.000 د');
+    expect(forYou.display).toBe('لك 45.000 د');
     expect(forYou.aria).toBe('لك 45 دينار');
-    expect(againstYou.display).toBe('عليك 20.000 د');
+    expect(againstYou.display).toBe('عليك 20.000 د');
     expect(againstYou.sign).toBe('');
   });
 
   it('hides amounts as four bullets with unit, no sign, no fils', () => {
     const result = formatMoney('12450.125', { hidden: true, flow: 'in', texts: getMoneyTexts() });
-    expect(result.display).toBe('•••• د');
+    expect(result.display).toBe('•••• د');
     expect(result.int).toBe('');
     expect(result.frac).toBe('');
     expect(result.sign).toBe('');
     expect(result.aria).toBe('المبلغ مخفي');
     // Debt word stays visible (BRIEF 23.22: «لك •••• د»).
-    expect(formatMoney(45, { debt: 'forYou', hidden: true, texts: getMoneyTexts() }).display).toBe('لك •••• د');
+    expect(formatMoney(45, { debt: 'forYou', hidden: true, texts: getMoneyTexts() }).display).toBe('لك •••• د');
   });
 
   it('renders missing values as an em dash, never zero', () => {
@@ -127,11 +127,31 @@ describe('formatMoney', () => {
 
   it('79ز: the shape is ONE — mode is gone, 3 decimals and grouping always (قرار 25 معدَّل)', () => {
     const texts = getMoneyTexts();
-    expect(formatMoney('3.500', { texts }).display).toBe('3.500 د');
-    expect(formatMoney('12.350', { texts }).display).toBe('12.350 د');
-    expect(formatMoney('12', { texts }).display).toBe('12.000 د');
+    expect(formatMoney('3.500', { texts }).display).toBe('3.500 د');
+    expect(formatMoney('12.350', { texts }).display).toBe('12.350 د');
+    expect(formatMoney('12', { texts }).display).toBe('12.000 د');
     // وقارئ الشاشة بالكلمات الكاملة دائماً — العرض وحده لا يمس الفلوس
     const c = formatMoney('3.500', { texts });
     expect(c.aria).toBe('3 دينار و500 فلس');
+  });
+
+  it('whole (لوحة المؤشرات): zero fils drop the decimal part — real fils never rounded (ف2)', () => {
+    const texts = getMoneyTexts();
+    // الصفري فلس: الجزء العشري يسقط كله في display وفي الأجزاء معاً
+    const w = formatMoney('1379.000', { whole: true, texts });
+    expect(w.display).toBe('1,379' + '\u00A0' + 'د');
+    expect(w.int).toBe('1,379');
+    expect(w.frac).toBe('');
+    // وقراء الشاشة بالكلمات كالمعتاد (أصفار الفلس لا تُذكر أصلاً)
+    expect(w.aria).toBe('1379 دينار');
+    // الفلس الحقيقي باقٍ بثلاث خاناته — لا تقريب أبداً (ف2)
+    const wf = formatMoney('1379.125', { whole: true, texts });
+    expect(wf.display).toBe('1,379.125' + '\u00A0' + 'د');
+    expect(wf.frac).toBe('.125');
+    // بلا الخيار: الشكل الواحد كما هو («1.379.000 د»)
+    expect(formatMoney('1379.000', { texts }).display).toBe('1,379.000' + '\u00A0' + 'د');
+    // الخفي والمفقود لا يمسه الخيار
+    expect(formatMoney('1379.000', { whole: true, hidden: true, texts }).display).toBe('••••' + '\u00A0' + 'د');
+    expect(formatMoney(null, { whole: true, texts }).display).toBe('—');
   });
 });

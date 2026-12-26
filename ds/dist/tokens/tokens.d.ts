@@ -356,6 +356,12 @@ export declare const tokens: {
         readonly "chart-ring-total-2-size": 20;
         readonly "chart-ring-total-line": 32;
         readonly "chart-ring-total-size": 24;
+        readonly "category-home": {
+            readonly font: "text";
+            readonly size: 13;
+            readonly line: 18;
+            readonly weight: 500;
+        };
         readonly "number-17-size": 17;
         readonly "logo-tip-title": {
             readonly font: "text";
@@ -372,8 +378,14 @@ export declare const tokens: {
         readonly "notification-notice-line": 21;
         readonly "notification-row-line": 22;
         readonly "notifications-empty-line": 28;
+        readonly "movement-detail-amount": {
+            readonly font: "display";
+            readonly size: 30;
+            readonly line: 40;
+            readonly weight: 500;
+        };
     };
-    readonly space: readonly [2, 4, 8, 12, 16, 20, 24, 32, 40, 56];
+    readonly space: readonly [2, 4, 8, 10, 12, 16, 20, 24, 32, 40, 56];
     readonly layout: {
         readonly "screen-margin-phone": 16;
         readonly "screen-margin-tablet": 24;
@@ -539,6 +551,7 @@ export declare const tokens: {
         readonly "context-bar": 56;
         readonly "bar-button": 40;
         readonly "tab-bar": 64;
+        readonly "fixed-bar-reserve": 112;
         readonly "row-with-mark": 72;
         readonly "receipt-mark": 32;
         readonly "row-plain": 56;
@@ -634,6 +647,7 @@ export declare const tokens: {
         readonly "category-icon": 32;
         readonly "listing-card-text-min": "6em";
         readonly "listing-mini-width": 120;
+        readonly "listing-recent-image": 104;
         readonly "empty-state-content-max": 280;
         readonly "splash-lockup": 240;
         readonly "ask-button": 40;
@@ -684,6 +698,12 @@ export declare const tokens: {
         readonly "chart-tank-height-small": 46;
         readonly "chart-tank-wave": 6;
         readonly "chart-tank-width-small": 50;
+        readonly "category-tile-home": 96;
+        readonly "category-tile-catalog": 112;
+        readonly "category-art-home": 44;
+        readonly "category-art-home-small": 40;
+        readonly "category-art-catalog": 56;
+        readonly "category-narrow": 339;
         readonly "logo-message": 40;
         readonly "logo-tip-width": 236;
         readonly "logo-tip-padding-inline": 14;
@@ -704,6 +724,7 @@ export declare const tokens: {
         readonly "page-search-end": 104;
         readonly "size-photo-crop-icon-small": 18;
         readonly "size-start-art-project-h": 262;
+        readonly "movement-detail-row": 44;
     };
     readonly motion: {
         readonly duration: {
@@ -743,6 +764,7 @@ export declare const tokens: {
         readonly "press-scale": {
             readonly surface: 0.98;
             readonly button: 0.96;
+            readonly tile: 0.97;
         };
         readonly "press-cancel-px": 8;
         readonly "response-max-ms": 100;
@@ -842,6 +864,7 @@ export declare const tokens: {
             readonly "to-content": 200;
         };
         readonly spinner: 800;
+        readonly "switch-spin": 900;
         readonly dot: 120;
         readonly "opened-fade": 600;
         readonly time: {
@@ -857,10 +880,6 @@ export declare const tokens: {
                 readonly "max-wait": 20000;
             };
             readonly think: {
-                readonly step: 240;
-                readonly pause: 120;
-                readonly "finish-step": 160;
-                readonly angle: -90;
                 readonly "caption-after": 6000;
             };
             readonly listen: {

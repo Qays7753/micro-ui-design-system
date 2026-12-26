@@ -92,6 +92,14 @@ function ChoiceGridGarden() {
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
         <ChoiceGrid label={t('manage.fCategory')} items={cats} value={cat} onChange={(v) => { setCat(v); setPresses((n) => n + 1); }} />
       </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">سطر ثانٍ للبند (caption)</span>
+        <ChoiceGrid
+          label={t('manage.fCategory')}
+          items={cats.slice(0, 3).map((c) => ({ ...c, caption: c.value === 'gas' ? 'أنبوبة واحدة تكفي' : c.value === 'materials' ? 'خشب ومسامير وقار' : 'فاتورة الشهر كاملة' }))}
+          value={cat}
+          onChange={(v) => { setCat(v); setPresses((n) => n + 1); }}
+        />
+      </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.error')}</span>
         <ChoiceGrid label={t('manage.fCategory')} items={cats.slice(0, 3)} value="gas" onChange={(v) => { setHint(`اختيار الخطأ: ${v}`); setPresses((n) => n + 1); }} error={t('manage.errNameRequired')} />
       </div>

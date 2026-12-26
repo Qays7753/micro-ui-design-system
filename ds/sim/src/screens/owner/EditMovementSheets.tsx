@@ -10,6 +10,7 @@ import {
   AmountField,
   BeforeAfter,
   Button,
+  SegmentedControl,
   Money,
   MovementRow,
   Sheet,
@@ -117,6 +118,11 @@ export function editEffectRows(
   return rows;
 }
 
+/** «27/11» — اليوم/الشهر بلا سنة كما في النموذج (V08). */
+function dayMonth(iso: string): string {
+  return `${Number(iso.slice(8))}/${Number(iso.slice(5, 7))}`;
+}
+
 /** كلمة التعديل بعنوان الورقة (V02: «عدّل المصروف»). */
 const EDIT_WORD: Record<string, string> = {
   expense: 'المصروف',
@@ -167,18 +173,29 @@ export function EditMovementSheet({ id, onDismiss }: { id: string; onDismiss: ()
 
   return (
     <Sheet label={`عدّل ${EDIT_WORD[movement.op] ?? 'الحركة'}`} onDismiss={onDismiss}>
-      {/* V02: المبلغ، ومن أين؟، ومتى؟ — والتاريخ يقرأ ولا يكتب هنا */}
-      <AmountField label="المبلغ" value={amount} onChange={setAmount} state={amountValid ? 'idle' : 'error'} caption={amountValid ? undefined : 'اكتب مبلغاً أكبر من صفر'} />
-      <div className="sim-sheet__gap" />
-      {movement.type !== 'transfer' ? (
-        <FundSegment label="من أين؟" value={fund} onChange={setFund} />
-      ) : null}
-      <div className="sim-sheet__gap" />
-      <div className="sim-edit-when-field">
-        <small>متى؟</small>
-        <div className="sim-edit-when-box">{dateDisplay(movement.date)}، {time12(movement.time)}</div>
+      {/* V02 (شكل النموذج data-ed): المبلغ، ثم «من أين؟» مفتاح المكتبة،
+          ثم «متى؟» صندوق بحد — والحقول بإيقاع النموذج (فرق حقل 12). */}
+      <div className="sim-edit-fields">
+        <AmountField label="المبلغ" value={amount} onChange={setAmount} state={amountValid ? 'idle' : 'error'} caption={amountValid ? undefined : 'اكتب مبلغاً أكبر من صفر'} />
+        {movement.type !== 'transfer' ? (
+          <div className="sim-edit-field">
+            <small>من أين؟</small>
+            <SegmentedControl
+              label="من أين؟"
+              leading={[
+                { value: 'cash', label: FUND_CARD_NAME.cash },
+                { value: 'account', label: FUND_CARD_NAME.account },
+              ]}
+              value={fund}
+              onChange={(v) => setFund(v as FundId)}
+            />
+          </div>
+        ) : null}
+        <div className="sim-edit-field">
+          <small>متى؟</small>
+          <div className="sim-edit-when-box">{dateDisplay(movement.date)}، {time12(movement.time)}</div>
+        </div>
       </div>
-      <div className="sim-sheet__gap" />
 
       {/* §1: لا يُحفظ شيء قبل أن ترى أثره — يتبدل مع كل رقم تكتبه */}
       <BeforeAfter
@@ -187,17 +204,19 @@ export function EditMovementSheet({ id, onDismiss }: { id: string; onDismiss: ()
         balancesHidden={state.amountsHidden}
         belowZeroHint="ربما نسيت تسجيل شيء دخل الكاش."
       />
-      <div className="sim-sheet__gap" />
-      <Button
-        variant="primary"
-        disabled={!amountValid || unchanged}
-        onPress={() => {
-          dispatch({ type: 'movement/edit', id, values: { amount: amountFils, fund, note } });
-          onDismiss();
-        }}
-      >
-        احفظ التعديل
-      </Button>
+      {/* V02 (.act): زر الحفظ في الشريط السفلي الأبيض */}
+      <div className="sim-edit-act">
+        <Button
+          variant="primary"
+          disabled={!amountValid || unchanged}
+          onPress={() => {
+            dispatch({ type: 'movement/edit', id, values: { amount: amountFils, fund, note } });
+            onDismiss();
+          }}
+        >
+          احفظ التعديل
+        </Button>
+      </div>
     </Sheet>
   );
 }
@@ -242,8 +261,10 @@ export function CancelMovementSheet({ id, onDismiss }: { id: string; onDismiss: 
         <br />
         لا يمكن إرجاعها. إن احتجتها، سجّلها من جديد.
       </p>
-      <div className="sim-sheet__actions">
-        <Button variant="secondary" onPress={onDismiss}>رجوع</Button>
+      {/* V05 (.act): الزران بعرضين متساويين في الشريط السفلي الأبيض —
+          «رجوع» الثانوي على الأرضية البيضاء يأخذ حده تلقائياً (ت3). */}
+      <div className="sim-edit-act">
+        <Button variant="secondary" mode="canvas" onPress={onDismiss}>رجوع</Button>
         <Button variant="danger" onPress={() => { dispatch({ type: 'movement/cancel', id }); onDismiss(); }}>
           ألغِ الحركة
         </Button>
@@ -258,44 +279,57 @@ export function HowItWasSheet({ id, onDismiss }: { id: string; onDismiss: () => 
   const movement = state.movements.find((m) => m.id === id);
   if (!movement) return null;
   const edits = [...(movement.edits ?? [])].reverse(); // أحدثها أولاً
+  const fundNameOf = (f: FundId | undefined) => (f ? FUND_CARD_NAME[f] : '—');
   return (
     <Sheet label="كيف كانت" onDismiss={onDismiss}>
+      {/* V08 (.tl في النموذج): نقطة على سكة بداية كل نسخة (نقطة «الآن»
+          بلون الإرساء)، والوقت بولد فوق سطح أسطره — نفس أسطر V01
+          (‎.sf بأسطر .ln)، وكل نسخة بما اختلف فيها وحده. */}
       <ol className="sim-edit-timeline">
         <li className="sim-edit-timeline__now">
           <b>الآن</b>
-          <Surface>
-            <TimelineLine label="المبلغ" value={<Money value={fmt(movement.amount)} direction={movement.type === 'out' ? 'out' : 'in'} />} />
-            <TimelineLine label="من" value={(movement.type === 'transfer' ? FUND_CARD_NAME[movement.from!] : FUND_CARD_NAME[movement.fund!])} />
-          </Surface>
+          <div className="sim-edit-lines">
+            <div className="sim-edit-ln">
+              <small>المبلغ</small>
+              <b><Money value={fmt(movement.amount)} direction={movement.type === 'out' ? 'out' : 'in'} /></b>
+            </div>
+            <div className="sim-edit-ln">
+              <small>من</small>
+              <b>{fundNameOf(movement.type === 'transfer' ? movement.from : movement.fund)}</b>
+            </div>
+          </div>
         </li>
         {edits.map((e, i) => (
           <li key={i}>
-            <b>قبل {dateDisplay(e.date)}، {time12(e.time)}</b>
-            <Surface>
+            <b>قبل {dayMonth(e.date)}، {time12(e.time)}</b>
+            <div className="sim-edit-lines">
               {e.before.amount !== undefined ? (
-                <TimelineLine label="المبلغ" value={<Money value={fmt(e.before.amount)} direction={movement.type === 'out' ? 'out' : 'in'} />} />
+                <div className="sim-edit-ln">
+                  <small>المبلغ</small>
+                  <b><Money value={fmt(e.before.amount)} direction={movement.type === 'out' ? 'out' : 'in'} /></b>
+                </div>
               ) : null}
               {e.before.fund !== undefined ? (
-                <TimelineLine label="من" value={FUND_CARD_NAME[e.before.fund!]} />
+                <div className="sim-edit-ln">
+                  <small>من</small>
+                  <b>{fundNameOf(e.before.fund)}</b>
+                </div>
               ) : null}
-              {e.before.note !== undefined ? <TimelineLine label="ملاحظة" value={e.before.note} /> : null}
-            </Surface>
+              {e.before.note !== undefined ? (
+                <div className="sim-edit-ln">
+                  <small>ملاحظة</small>
+                  <b>{e.before.note}</b>
+                </div>
+              ) : null}
+            </div>
           </li>
         ))}
       </ol>
-      <p className="sim-edit-hint">سُجّلت أول مرة {dateDisplay(movement.date)}، {time12(movement.time)}</p>
+      <p className="sim-edit-hint">سُجّلت أول مرة {dayMonth(movement.date)}، {time12(movement.time)}</p>
     </Sheet>
   );
 }
 
-function TimelineLine({ label, value }: { label: string; value: React.ReactNode }) {
-  return (
-    <div className="sim-edit-line">
-      <small>{label}</small>
-      <b>{value}</b>
-    </div>
-  );
-}
 
 /** ── V09: «عدّل هذه أولاً» ──────────────────────────────────────────── */
 export function EditBlockedSheet({ id, blockedId, onDismiss }: { id: string; blockedId: string; onDismiss: () => void }) {
@@ -347,24 +381,4 @@ export function editBlockerOf(
  *  «فلوسك» نفسها، لا أسماء الجرد «درج الكاش»). */
 export const FUND_CARD_NAME: Record<FundId, string> = { cash: 'الكاش', account: 'الحساب' };
 
-/** منتقى الصندوق (V02: «من أين؟» — الكاش/الحساب). */
-function FundSegment({ label, value, onChange }: { label: string; value: FundId; onChange: (f: FundId) => void }) {
-  return (
-    <div className="sim-edit-funds" role="radiogroup" aria-label={label}>
-      <small>{label}</small>
-      <div className="sim-edit-funds__row">
-        {FUNDS.map((f) => (
-          <button
-            key={f.id}
-            type="button"
-            className={`sim-edit-fund ${value === f.id ? 'sim-edit-fund--on' : ''}`}
-            aria-pressed={value === f.id}
-            onClick={() => onChange(f.id)}
-          >
-            {FUND_CARD_NAME[f.id]}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
+

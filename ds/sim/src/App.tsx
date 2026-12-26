@@ -21,6 +21,30 @@ import { StartFlow } from './screens/start/StartFlow';
 import type { StartScreenId } from './screens/start/startTexts';
 import { START_FLOW_READY, PANEL_NEXT_READY } from './state/featureFlags';
 import { PanelScreen } from './screens/panel/PanelScreens';
+/* شاشات المساعدة والقص والتنزيل (MICRO-HELP-PHOTO-INSTALL) — الثالث */
+import { HelpScreen } from './screens/help/HelpScreen';
+import { PhotoCropScreen } from './screens/help/PhotoCropScreen';
+import { InstallSheet } from './screens/help/InstallSheet';
+
+/** مدخل قياس شاشات المساعدة والقص: دخول المالك ثم انتقال forward
+ *  حقيقي كي يعقد الشريط زر رجوعه (prevScreen مضبوط) كما في الاستعمال. */
+function ExtraScreenEntry({ screen }: { screen: 'help' | 'cropProject' | 'cropPerson' }) {
+  const dispatch = useSimDispatch();
+  const role = useSim().role;
+  useEffect(() => {
+    if (role === null) {
+      dispatch({ type: 'role/enter', role: 'owner' });
+      dispatch({ type: 'ui/navigate', screen, kind: 'forward' });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  if (role === null) return null;
+  return screen === 'help' ? (
+    <HelpScreen />
+  ) : (
+    <PhotoCropScreen target={screen === 'cropProject' ? 'project' : 'person'} />
+  );
+}
 import { TasksSheet } from './shell/TasksSheet';
 import { applyRootFontScale, identityStyle } from './shell/identityStyle';
 import { SimProvider, useSim, useSimDispatch } from './state/store';
@@ -126,6 +150,14 @@ function Shell() {
     return new URLSearchParams(window.location.search).get('panel') ?? undefined;
   });
 
+  /* شاشات المساعدة والقص والتنزيل (MICRO-HELP-PHOTO-INSTALL — الثالث)
+     — للقياس وحده خلف PANEL_NEXT_READY كذلك: ‎?extra=<id> بلا مدخل
+     مستخدم. المداخل الحية صفوف اللوحة الحية حين تُبنى. */
+  const [extraId] = useState<string | undefined>(() => {
+    if (!PANEL_NEXT_READY) return undefined;
+    return new URLSearchParams(window.location.search).get('extra') ?? undefined;
+  });
+
   const openLab = useCallback(() => {
     setPanelOpen(false);
     setMotionPrefs({ labOpen: true });
@@ -155,6 +187,20 @@ function Shell() {
 
   if (PANEL_NEXT_READY && state.role === null && panelId) {
     return <PanelScreen id={panelId} />;
+  }
+
+  if (PANEL_NEXT_READY && state.role === null && extraId === 'install') {
+    return <InstallSheet onDismiss={() => undefined} />;
+  }
+  /* شاشات المساعدة والقص: تدخل بمسار حقيقي (دخول المالك ثم ui/navigate
+     forward) فيُرسم زر الرجوع بعقد الشريط نفسه — لا تركيب مباشر يفقده
+     prevScreen (بلاغ المنسق: زر الرجوع كان غائباً في صورة القياس). */
+  if (PANEL_NEXT_READY && state.role === null && (extraId === 'help' || extraId === 'cropProject' || extraId === 'cropPerson')) {
+    return (
+      <ExtraScreenEntry
+        screen={extraId === 'help' ? 'help' : extraId === 'cropProject' ? 'cropProject' : 'cropPerson'}
+      />
+    );
   }
 
   if (START_FLOW_READY && state.role === null && startOpen) {

@@ -67,6 +67,10 @@ export type Screen =
   | 'orders' // الطلبات — القائمة والتقويم طريقتا عرض لنفس الشاشة (بند 1)
   | 'movements' // الحركات — المجموعة الكاملة (10.2 (3))، شاشة فرعية من المالية
   | 'funds' // الصناديق (MICRO-FUNDS — خلف MONEY_NEXT_READY، شاشة فرعية من المالية)
+  // المساعدة وقص الصورة (MICRO-HELP-PHOTO-INSTALL — خلف PANEL_NEXT_READY)
+  | 'help' // المساعدة (H01/H02)
+  | 'cropProject' // قص صورة المشروع — مربع (H03)
+  | 'cropPerson' // قص صورتك — دائرة (H04)
   | 'delivery' // التوصيل
   | 'settingsProject' // إعدادات المشروع (P-11 — ACCOUNT-PANEL-1.0 §6)
   | 'settingsApp' // إعدادات التطبيق (ACCOUNT-PANEL-1.0 §6)
@@ -290,6 +294,13 @@ export interface UiState {
    *  تفتح مع سلاح الدعوة إن كانت أهلها (أول يومين، مرة في اليوم —
    *  يومها يُسجّل لحظة فتحها)، وتنقشع بمدتها أو بأي ضغطة. عابر. */
   tipOpen: boolean;
+  /** MICRO-R6 §4 (القرار 93) — عودة الشعار إلى الزر: لقطة مكان
+   *  المحادثة لحظة الإغلاق (شعار الوسط إن كانت فارغة، وإلا لقطة
+   *  السؤال الأول) — منها يعود شعار الزر. عابرة — لا تُحفظ. */
+  askReturnShot: { left: number; top: number; size: number; shape?: unknown } | null;
+  /** MICRO-R6 §4 — يُرفع مرة لكل إغلاق فتعيد AskButton الشعار من
+   *  اللقطة نفسها (run يعيد الحركة الواحدة). */
+  askReturnRun: number;
   /** جولة الإعدادات (ACCOUNT-PANEL-1.0 §6، أمر المالك 2026-12-06):
    *  تعديلات الصفحات الثلاث التي تُعرض في هذه الجلسة — الحفظ وتغيير
    *  الصورة يُتظاهر بهما في المحاكاة فقط (المكتبة واجهة فقط) فتعيش
@@ -453,6 +464,15 @@ export interface SimState {
    *  المال كله في الكاش ومكان الحساب إطار متقطع «افصل الحساب» —
    *  حركات الحساب القديمة تبقى باسمه. */
   fundsMerged?: boolean;
+  /** قص الصورة (MICRO-HELP-PHOTO-INSTALL §2 — أمر المالك 27/12/2026):
+   *  الصورة المقصوصة 512×512 تُحفظ على الجهاز (data URL) وتبقى بعد
+   *  إعادة الفتح — شريحة محفوظة (لا تُمسح مع ui العابر). */
+  photos: {
+    /** شعار المشروع المقصوص (مربع 22%). */
+    project: string | null;
+    /** صورة الحساب الشخصية المقصوصة (دائرة). */
+    person: string | null;
+  };
   /** «مواعيد الدفع» (0.20.0 — القرار 81ج): جدولا payment_schedule
    *  وpayment_occurrence (بيانات عادية R-17، تذكير لا قيد — PS-2). */
   paymentSchedules: PaymentSchedule[];
@@ -678,6 +698,9 @@ export type SimAction =
    *  رصيد الحساب كله إلى الكاش، والفصل تحويل بالمبلغ الذي تكتبه. ── */
   | { type: 'funds/merge' }
   | { type: 'funds/split'; amount: number }
+  /* قص الصورة (MICRO-HELP-PHOTO-INSTALL §2): حفظ المقصوص — يبقى بعد
+   *  إعادة الفتح (شريحة محفوظة). */
+  | { type: 'photos/set'; target: 'project' | 'person'; dataUrl: string | null }
   | { type: 'order/save'; input: OrderInput }
   | { type: 'order/edit'; id: string; patch: Partial<{ customer: string | null; content: string | null; price: number | null; dueDate: string | null; lines: OrderInput['lines'] }> }
   | { type: 'order/deliver'; id: string }
@@ -751,6 +774,7 @@ export type SimAction =
   | { type: 'ask/voiceAsked' } // القرار 86 §4-8: طلب الإذن الأول ظهر (الجهاز يتذكر)
   | { type: 'ask/voiceHintShown' } // القرار 86 §5: التلميح ظهر — مرة واحدة في العمر
   | { type: 'ask/voiceShortcut' } // القرار 86 §5: استُعمل الاختصار قبل التلميح — لا يراه بعدها
+  | { type: 'ask/return'; shot: { left: number; top: number; size: number; shape?: unknown } } // MICRO-R6 §4: الإغلاق يسلّم لقطة المحادثة إلى شعار الزر
   | { type: 'invite/arm'; day: string } // MICRO-R6 §3: اكتمل الهدوء — الحركة تلعب، ومعها البطاقة إن كانت أهلها
   | { type: 'invite/end'; day: string; at?: number } // MICRO-R6 §3: onInviteEnd — آخر يوم للدعوة ولحظتها
   | { type: 'tip/shown'; day: string } // MICRO-R6 §3: البطاقة ظهرت اليوم — مرة في اليوم في أول يومين

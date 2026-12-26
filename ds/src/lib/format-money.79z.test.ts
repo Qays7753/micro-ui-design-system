@@ -18,35 +18,35 @@ import { formatCount, formatMoney } from './format-money';
 
 describe('79(ز)/ف2 — three decimals and grouping ALWAYS, one function', () => {
   it('whole amounts carry .000 always (القرار 79ز يعدّل القرار 25)', () => {
-    expect(formatMoney(9, { texts: getMoneyTexts() }).display).toBe('9.000 د');
-    expect(formatMoney('150', { texts: getMoneyTexts() }).display).toBe('150.000 د');
-    expect(formatMoney(0, { texts: getMoneyTexts() }).display).toBe('0.000 د');
-    expect(formatMoney(45, { texts: getMoneyTexts() }).display).toBe('45.000 د');
+    expect(formatMoney(9, { texts: getMoneyTexts() }).display).toBe('9.000 د');
+    expect(formatMoney('150', { texts: getMoneyTexts() }).display).toBe('150.000 د');
+    expect(formatMoney(0, { texts: getMoneyTexts() }).display).toBe('0.000 د');
+    expect(formatMoney(45, { texts: getMoneyTexts() }).display).toBe('45.000 د');
   });
 
   it('thousands separator ALWAYS with the three decimals', () => {
     // «عليك 1,472 د» التي رآها المالك — الشكل الصحيح بعد القرار:
-    expect(formatMoney('1472', { texts: getMoneyTexts() }).display).toBe('1,472.000 د');
-    expect(formatMoney('1250000.125', { texts: getMoneyTexts() }).display).toBe('1,250,000.125 د');
-    expect(formatMoney('1280', { texts: getMoneyTexts() }).display).toBe('1,280.000 د');
+    expect(formatMoney('1472', { texts: getMoneyTexts() }).display).toBe('1,472.000 د');
+    expect(formatMoney('1250000.125', { texts: getMoneyTexts() }).display).toBe('1,250,000.125 د');
+    expect(formatMoney('1280', { texts: getMoneyTexts() }).display).toBe('1,280.000 د');
   });
 
   it('the fraction part is always the full three digits (.000 included)', () => {
     expect(formatMoney('150.000', { texts: getMoneyTexts() }).frac).toBe('.000');
     expect(formatMoney('150', { texts: getMoneyTexts() }).frac).toBe('.000');
     expect(formatMoney('12450', { texts: getMoneyTexts() }).int).toBe('12,450');
-    expect(formatMoney('12450', { texts: getMoneyTexts() }).display).toBe('12,450.000 د');
+    expect(formatMoney('12450', { texts: getMoneyTexts() }).display).toBe('12,450.000 د');
   });
 
   it('the shape is ONE for directions and debts — «−» for below zero alone (القرار 85 §1 rule 5)', () => {
-    expect(formatMoney(9, { flow: 'in', texts: getMoneyTexts() }).display).toBe('9.000 د');
-    expect(formatMoney(9, { flow: 'out', texts: getMoneyTexts() }).display).toBe('9.000 د');
-    expect(formatMoney(45, { debt: 'forYou', texts: getMoneyTexts() }).display).toBe('لك 45.000 د');
-    expect(formatMoney(-3, { texts: getMoneyTexts() }).display).toBe('−3.000 د');
+    expect(formatMoney(9, { flow: 'in', texts: getMoneyTexts() }).display).toBe('9.000 د');
+    expect(formatMoney(9, { flow: 'out', texts: getMoneyTexts() }).display).toBe('9.000 د');
+    expect(formatMoney(45, { debt: 'forYou', texts: getMoneyTexts() }).display).toBe('لك 45.000 د');
+    expect(formatMoney(-3, { texts: getMoneyTexts() }).display).toBe('−3.000 د');
   });
 
   it('hidden and missing keep their own shapes (no digits to format)', () => {
-    expect(formatMoney('12450.125', { hidden: true, texts: getMoneyTexts() }).display).toBe('•••• د');
+    expect(formatMoney('12450.125', { hidden: true, texts: getMoneyTexts() }).display).toBe('•••• د');
     expect(formatMoney(null, { texts: getMoneyTexts() }).display).toBe('—');
   });
 
