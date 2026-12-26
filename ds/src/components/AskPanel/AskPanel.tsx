@@ -111,17 +111,20 @@ export function AskPanel({
    * short-press open (it travels from the bar mark via `from`), `arm`
    * on the long-press entry, `listen` only once the capture truly
    * begins (never before — §3), and after any recording the baseline
-   * rests (`none`): `start` never replays. The flag is STATE (not a
-   * ref) raised by an effect while the recording session is still
-   * LIVE — well before recording ends — so the very render that
-   * lowers `recording` already reads it without render-time ref
-   * traffic (react-hooks/refs v7 forbids the old read-a-ref-in-render
-   * pattern; the first recording render still answers `arm`/`listen`
-   * from the `recording` arm itself). */
+   * rests (`none`): `start` never replays. The flag is STATE latched
+   * through the compare-and-adjust pattern (wasAmountMode's own, two
+   * blocks above): a rising `recording` latches it in the same render
+   * pass, so the very render that lowers `recording` already reads it
+   * — no render-time ref traffic (react-hooks v7 forbids the old
+   * read-a-ref-in-render), and no setState-in-effect (its v7 rule
+   * forbids that too). The first recording render still answers
+   * `arm`/`listen` from the `recording` arm itself. */
   const [everRecorded, setEverRecorded] = useState(recording);
-  useEffect(() => {
+  const [wasRecording, setWasRecording] = useState(recording);
+  if (wasRecording !== recording) {
+    setWasRecording(recording);
     if (recording) setEverRecorded(true);
-  }, [recording]);
+  }
   const landingMotion: MicroLogoSymbolMotion = recording
     ? capture
       ? 'listen'

@@ -29,7 +29,7 @@
  *   (a library capability with its own states/tests).
  * - Enter/Space fire the press too (23.2).
  */
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePress } from '../../lib/use-press';
 import { MOTION_EXIT_SM } from '../../motion/tokens';
 import { getToken } from '../../tokens/tokens';
@@ -64,22 +64,28 @@ export function AskButton({
    * day. A cut (invite→false) simply joins back to rest inside the
    * engine (join-ms) — no second callback for it: the app made it.
    *
-   * The once-guard is the closure's own, not a ref's: a fresh guard is
-   * born with every invite session (useMemo keyed on `invite`), so the
-   * first natural end fires and every repeat inside the same session is
-   * blocked — the engine's own no-second-callback-for-the-cut promise
-   * covers the other edge. refs-during-render (react-hooks/refs، v7)
-   * forbids the old prevRef render-phase reset, and the closure keeps
-   * the exact same contract with no render-time ref traffic at all. */
-  const onLogoEnd = useMemo(() => {
-    let inviteEnded = false;
-    return (motion: string) => {
+   * The once-guard is STATE adjusted during render — the documented
+   * compare-and-adjust pattern (AskPanel's own wasAmountMode rides it
+   * too): a rising `invite` resets the guard, and the end callback (an
+   * event, where setState is at home) latches it before reporting.
+   * react-hooks v7 (refs/immutability) forbade the old prevRef
+   * render-phase reset, and the state keeps the exact same
+   * per-session once contract. */
+  const [inviteEnded, setInviteEnded] = useState(false);
+  const [wasInvite, setWasInvite] = useState(invite);
+  if (wasInvite !== invite) {
+    setWasInvite(invite);
+    if (invite) setInviteEnded(false);
+  }
+  const onLogoEnd = useCallback(
+    (motion: string) => {
       if (motion !== 'invite') return;
       if (inviteEnded) return;
-      inviteEnded = true;
+      setInviteEnded(true);
       onInviteEnd?.(true);
-    };
-  }, [invite, onInviteEnd]);
+    },
+    [inviteEnded, onInviteEnd],
+  );
 
   // §2-2 (ق2) — the label rides only a bar wide enough: measured at
   // mount and on resize (the sim's own measure rode the context bar;
