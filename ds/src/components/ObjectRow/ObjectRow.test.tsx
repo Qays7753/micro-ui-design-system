@@ -440,3 +440,37 @@ describe('R2-C5 = R4-30 (العين الجديدة): الصف غير القاب�
     expect(rowBlock).toContain('flex-wrap: wrap');
   });
 });
+
+  it('البندان 215 و216: labelEnd — الاسم يُقص وحده والكمية تبقى ظاهرة، وسطر واحد وقارئ الشاشة يسمع الكل مرة واحدة', () => {
+    const { container } = render(
+      <ObjectRow
+        label="مرايل عمل — شعار المحل يُطرّز بالخيط الأحمر الذهبي"
+        labelEnd="× 150"
+        leading={false}
+      />,
+    );
+    // بنية العنوان المفصولة موجودة
+    const title = container.querySelector('.mds-object-row-title--with-end');
+    expect(title).not.toBeNull();
+    const main = title!.querySelector('.mds-object-row-title-main');
+    const end = title!.querySelector('.mds-object-row-title-end');
+    expect(main).not.toBeNull();
+    expect(end).not.toBeNull();
+    // الكمية داخل النهاية ومرئية (لا aria-hidden على النص نفسه)
+    expect(end!.textContent).toContain('× 150');
+    // قارئ الشاشة: نص الزر كامل مرة واحدة — الاسم والكمية في النص المسموع
+    const row = container.querySelector('.mds-object-row');
+    const heard = (row!.getAttribute('aria-label') ?? row!.textContent ?? '');
+    expect(heard).toContain('شعار المحل');
+    expect(heard).toContain('× 150');
+    // CSS: السابقة لا تنكمش والجزء الرئيسي يأخذ القص وحده
+    const css = readFileSync(join(__dirname, 'ObjectRow.css'), 'utf8');
+    const mainBlock = css.split('.mds-object-row-title-main {')[1] ?? '';
+    expect(mainBlock).toMatch(/text-overflow:\s*ellipsis/);
+    expect(mainBlock).toMatch(/min-inline-size:\s*0/);
+    const endBlock = css.split('.mds-object-row-title-end {')[1] ?? '';
+    expect(endBlock).toMatch(/flex:\s*0 0 auto/);
+    // بلا labelEnd: لا بنية مفصولة (كل الصفوف كما كانت)
+    const plain = render(<ObjectRow label="صف عادي" leading={false} />);
+    expect(plain.container.querySelector('.mds-object-row-title--with-end')).toBeNull();
+  });
