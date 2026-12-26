@@ -1,6 +1,12 @@
 /*
  * AskThinking.css — BATCH2-SPECS §7.9. Every value is a token reference;
  * no raw hex/px/ms in this file (ds-raw-values).
+ *
+ * MICRO-R6 §7 (القرار 93): دورة ربع اللفة اعتزلت — الشعار المتحرك
+ * (`think` من MicroLogo) حلّ محل الرمز الدائر، فلا keyframes هنا
+ * ولا رمز داخلي. يبقى الملف لما نجا من الاعتزال: سطر «ما زلت
+ * أبحث…» بعد caption-after بجانب العلامة (§2.4)، والعلامة نفسها
+ * من التطبيق في مكانها.
  */
 
 .mds-ask-thinking {
@@ -8,42 +14,17 @@
   align-items: center;
 }
 
-/* The quarter-turn steps (ق2: transform ONLY). */
-.mds-ask-thinking-symbol {
+/* The app's mark (the thinking MicroLogo) rides its own box — flex none
+   so the late caption sits beside it, never squeezes it. */
+.mds-ask-thinking-mark {
   display: inline-flex;
-  animation: mds-ask-thinking-step
-    var(--mds-motion-brand-think-step) steps(1, end) infinite;
-}
-
-@keyframes mds-ask-thinking-step {
-  0% { transform: rotate(0deg); }
-  25% { transform: rotate(90deg); }
-  50% { transform: rotate(180deg); }
-  75% { transform: rotate(270deg); }
-  100% { transform: rotate(360deg); }
-}
-
-/* Reduced motion — the OWNER's decision (MOTION-ADDENDUM-1.0 §12 item
-   1, 2026-11-29): the whole symbol dims and returns, OPACITY ONLY — no
-   rotation, no transform, and the center dot stays untouched (reserved
-   for «unread» alone, 4.2). A dedicated keyframe (not the skeleton
-   pulse) so nothing else's rhythm leaks in. */
-@media (prefers-reduced-motion: reduce) {
-  .mds-ask-thinking-symbol {
-    animation: mds-ask-thinking-dim
-      var(--mds-motion-skeleton-pulse) ease-in-out infinite;
-  }
-}
-
-@keyframes mds-ask-thinking-dim {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.4; }
+  flex: none;
 }
 
 /* MICRO-ASK-CHAT-1.0 §2.4 (0.20.0): the late working line «ما زلت أبحث…»
-   BESIDE the symbol — text-secondary caption at the symbol's baseline;
+   BESIDE the mark — text-secondary caption at the mark's baseline;
    it appears after caption-after and stays until the answer's first
-   word takes the symbol's place. */
+   word takes the mark's place. */
 .mds-ask-thinking-late {
   color: var(--mds-color-text-secondary);
   margin-inline-start: var(--mds-space-8);

@@ -32,6 +32,35 @@
   color: var(--mds-color-text-primary);
 }
 
+/* MICRO-R6 §4 (القرار 93): مع علامة الرسالة المتحركة (MicroLogo —
+   think/answer/wait/saved من التطبيق) يُقرأ الجواب بجانبها كما في
+   صفحة التجربة نفسها: الشعار 40 في سطر البداية والكتابة بعده، لا
+   رمز مكدّس فوق النص. الصف يلتف فتبقى الأفعال والاقتراحات وحدها
+   في سطر كامل أسفل — والقراءة تبقى في مقاسها (المقياس أعلاه). */
+.mds-ask-answer--mark {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: var(--mds-space-8);
+  row-gap: var(--mds-layout-row-gap);
+}
+
+.mds-ask-answer--mark > .mds-ask-answer-first {
+  flex: none;
+  block-size: auto;
+  margin-block-end: 0;
+}
+
+.mds-ask-answer--mark > .mds-ask-answer-body {
+  flex: 1 1 60%;
+  min-inline-size: 0;
+}
+
+.mds-ask-answer--mark > .mds-ask-actions,
+.mds-ask-answer--mark > .mds-ask-suggestions {
+  flex-basis: 100%;
+}
+
 /* The body: paragraphs 12 apart (§7.4 item 2) — children space
    themselves; Money stays LTR-isolated on its own. 75(ز4): the answer
    text is type.body itself at the long-reading line (16/26) — explicit,

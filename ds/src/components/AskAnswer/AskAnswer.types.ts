@@ -33,6 +33,18 @@ export interface AskAnswerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ch
   actions?: AskAnswerAction[];
   /** The retry press («أعد المحاولة», the error state's action). */
   onRetry?: () => void;
+  /** MICRO-R6 §4 (القرار 93): the message's own animated mark — the
+   *  MicroLogo (think while the answer works, answer when it lands,
+   *  wait beside the confirmation card, saved after the save).
+   *  When provided it REPLACES the built-in 16px static symbol; the
+   *  app owns the motion (the panel stays shape-only). The mark is
+   *  decorative — its screen-reader name is the app's. */
+  mark?: ReactNode;
+  /** MICRO-R6 §4: while the answer WORKS (the mark thinks) the region
+   *  is NOT live — the polite announcement carries the answer's words
+   *  only once complete (23.17); the working state's own announcement
+   *  rides the app's status node (AskThinking's role=status). */
+  working?: boolean;
   /** React 19 ref-as-prop on the root element. */
   ref?: Ref<HTMLDivElement>;
 }

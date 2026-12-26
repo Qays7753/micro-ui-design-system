@@ -31,6 +31,8 @@ export function AskAnswer({
   suggestions,
   onSuggestion,
   actions,
+  mark,
+  working = false,
   onRetry,
   className,
   id,
@@ -44,22 +46,27 @@ export function AskAnswer({
       ref={ref}
       id={id}
       style={style}
-      className={['mds-ask-answer', className]
+      className={['mds-ask-answer', mark ? 'mds-ask-answer--mark' : '', className]
         .filter(Boolean)
         .join(' ')}
       data-ds-check="ask-answer"
-      aria-live={state === 'idle' ? 'polite' : undefined}
-      aria-atomic={state === 'idle' ? 'true' : undefined}
+      aria-live={state === 'idle' && !working ? 'polite' : undefined}
+      aria-atomic={state === 'idle' && !working ? 'true' : undefined}
       {...rest}
     >
-      {state === 'loading' ? (
+      {state === 'loading' && !mark ? (
         <AskThinking />
       ) : (
         <>
           <span className="mds-ask-answer-first">
-            <span className="mds-ask-answer-symbol" aria-hidden="true">
-              <AskSymbolIcon size={16} />
-            </span>
+            {/* MICRO-R6 §4: the app's mark REPLACES the built-in symbol —
+             * the MicroLogo carries the think/answer/wait/saved motions
+             * (the panel stays shape-only; the app owns the marks). */}
+            {mark ?? (
+              <span className="mds-ask-answer-symbol" aria-hidden="true">
+                <AskSymbolIcon size={16} />
+              </span>
+            )}
           </span>
           <span id={liveId} className="mds-ask-answer-body">
             {children}
