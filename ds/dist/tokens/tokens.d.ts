@@ -52,6 +52,8 @@ export declare const tokens: {
         readonly "on-dark": "#FFFFFF";
         readonly "on-dark-action": "#8CCFD6";
         readonly "value-flash-on-anchor": "rgb(255 255 255 / 14%)";
+        readonly "art-bell-spark": "#E9B55F";
+        readonly "notification-pressed": "rgb(16 23 25 / 5%)";
         readonly "color-art-anchor-deep": "#0A3038";
         readonly "color-art-box": "#DDAE82";
         readonly "color-art-box-fold": "#D3A071";
@@ -367,6 +369,9 @@ export declare const tokens: {
             readonly line: 21;
             readonly weight: 400;
         };
+        readonly "notification-notice-line": 21;
+        readonly "notification-row-line": 22;
+        readonly "notifications-empty-line": 28;
     };
     readonly space: readonly [2, 4, 8, 12, 16, 20, 24, 32, 40, 56];
     readonly layout: {
@@ -443,6 +448,15 @@ export declare const tokens: {
         readonly "chart-quad-padding-top": 14;
         readonly "chart-tanks-gap": 10;
         readonly "chart-title-gap": 14;
+        readonly "notification-actions-gap": 10;
+        readonly "notification-banner-padding": 10;
+        readonly "notification-divider-start": 74;
+        readonly "notification-icon-gap": 6;
+        readonly "notification-row-padding": 14;
+        readonly "notification-stack-shift": 10;
+        readonly "notifications-empty-top": 96;
+        readonly "page-search-clear": 58;
+        readonly "page-search-padding": 14;
     };
     readonly radius: {
         readonly "2xs": 4;
@@ -480,6 +494,7 @@ export declare const tokens: {
     readonly elevation: {
         readonly surface: "none";
         readonly float: "0 12px 32px rgb(16 23 25 / 12%)";
+        readonly "notification-banner": "0 8px 24px rgb(16 23 25 / 18%)";
     };
     readonly layer: {
         readonly content: 0;
@@ -493,6 +508,7 @@ export declare const tokens: {
         readonly "max-stacked-sheets": 2;
         readonly brand: 80;
         readonly topmost: 90;
+        readonly "notification-banner": 60;
     };
     readonly size: {
         readonly "touch-min": 48;
@@ -675,6 +691,17 @@ export declare const tokens: {
         readonly "logo-tip-arrow-radius": 3;
         readonly "logo-write-width": 3;
         readonly "logo-write-height": 20;
+        readonly "notification-arrow": 18;
+        readonly "notification-banner-max": 544;
+        readonly "notification-count-text": 11;
+        readonly "notification-day": 44;
+        readonly "notification-due": 24;
+        readonly "notification-media-box": 48;
+        readonly "notification-result-icon": 18;
+        readonly "notification-skeleton-line": 14;
+        readonly "notification-stack": 36;
+        readonly "notifications-art": 120;
+        readonly "page-search-end": 104;
         readonly "size-photo-crop-icon-small": 18;
         readonly "size-start-art-project-h": 262;
     };
@@ -1114,6 +1141,9 @@ export declare const tokens: {
             readonly "from-deg": 14;
         };
         readonly "start-art-welcome-cycle": 10000;
+        readonly "notification-returned": 1070;
+        readonly "page-search-guest-return": 100;
+        readonly "page-search-return": 140;
     };
     readonly breakpoint: {
         readonly "phone-min": 360;

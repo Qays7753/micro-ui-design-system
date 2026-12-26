@@ -1,7 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { act, render, cleanup } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { Toast } from './Toast';
 import { ToastStates } from './Toast.states';
 
@@ -50,46 +49,14 @@ describe('Toast motion (ح27 — lives in the package)', () => {
   });
 });
 
-describe('Toast placement="top" (micro-r4/1-notifications §6)', () => {
-  afterEach(() => { vi.useRealTimers(); cleanup(); });
-
-  it('renders the white card: media, sentence, context — no buttons', () => {
-    vi.useFakeTimers();
-    const { container } = render(
-      <Toast
-        placement="top"
-        label="وافق عمر الزعبي بسعر 4 د"
-        caption="طحين أبيض 50 كغ · عمّان"
-        media={<img alt="" src="driver.png" />}
-        onDismiss={() => {}}
-      />,
-    );
-    const card = container.querySelector('.mds-toast--top') as HTMLElement;
-    expect(card).not.toBeNull();
-    expect(card.querySelector('.mds-toast-media img')).not.toBeNull();
-    expect(card.querySelector('.mds-toast-top-line')?.textContent).toContain('عمر الزعبي');
-    expect(card.querySelector('.mds-toast-caption')?.textContent).toContain('طحين أبيض');
-    expect(card.querySelector('.mds-toast-action')).toBeNull();
-    vi.useRealTimers();
-  });
-
-  it('stays five seconds — the bottom bar keeps its 3000/5000 (23.12)', () => {
-    vi.useFakeTimers();
-    const onDismiss = vi.fn();
-    render(<Toast placement="top" label="خبر" onDismiss={onDismiss} />);
-    act(() => { vi.advanceTimersByTime(4000); });
-    expect(onDismiss).not.toHaveBeenCalled();
-    act(() => { vi.advanceTimersByTime(1100); });
-    expect(onDismiss).toHaveBeenCalledTimes(1);
-    vi.useRealTimers();
-  });
-
-  it('the card\'s anatomy rides the tokens: radius 20, media 44, line 15/500 (§6/§4)', () => {
+describe('micro-r4/1 §6 top — the deleted placement (moved to NotificationBanner)', () => {
+  it('no top classes or states remain in the component', () => {
     const css = readFileSync(join(__dirname, 'Toast.css'), 'utf8');
-    expect(css).toContain('border-radius: var(--mds-radius-notification-card)');
-    expect(css).toContain('var(--mds-size-notification-media)');
-    expect(css).toContain('var(--mds-type-notification-line-strong-size)');
-    expect(css).toContain('translateY(calc(-1 * var(--mds-motion-toast-shift)))');
-    expect(ToastStates).toContain('topCard');
+    expect(css).not.toContain('.mds-toast--top');
+    expect(css).not.toContain('.mds-toast-media');
+    expect(css).not.toContain('.mds-toast-caption');
+    expect(ToastStates).not.toContain('topCard');
+    expect(ToastStates).not.toContain('topCardWithMedia');
   });
 });
+
