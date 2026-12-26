@@ -293,7 +293,9 @@ export function MarketNextSectionBody({
   return (
     <div className="sim-screen sim-screen--sub" data-sim-screen-body={`marketNext-${view.name}`}>
       <MarketNextTopBar title={title} onBack={onBack} />
-      <div className="sim-screen__body">
+      {/* §2.4: جسم القسم يصفّر فراغاته — الخلايا فسطر العدد فالإعلانات
+          متلاصقة كما في S05 (أمر المطابقة 26/12). */}
+      <div className={`sim-screen__body ${view.name === 'filters' ? '' : 'sim-next-section-body'}`}>
         {view.name === 'filters' ? (
           <NextAllFilters onBack={onBack} />
         ) : (

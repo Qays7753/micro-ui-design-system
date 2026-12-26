@@ -498,10 +498,13 @@ a.mds-quick-actions-tile {
 /* ≤339 شاشةً — قاعدة النموذج (media max-width:339px يقيس الشاشة، لا
    الحاوي): على الشاشات دونه كلمة الرئيسية 12 والرسمة 40، وكلمة «كل
    الأقسام» 13. الشبكة تعيش داخل هامشي صفحة 16 فتُترجم عتبة الشاشة
-   إلى عتبة حاوي: 339 − 2×16 = 307 — على 360 الشاشة الحاوي 328 فوقها
-   فتبقى الكلمة 13 والرسمة 44 كما في S01، وعلى 320 الحاوي 288 تحتها
-   فتُطبَّق 12 و40 كما في النموذج. */
-@container (max-width: calc(var(--mds-size-category-narrow) - 2 * var(--mds-layout-screen-margin-phone))) {
+   إلى عتبة حاوي: 339 − 2×16 = 307 — على 360 الحاوي 328 فوقها فتبقى
+   الكلمة 13 والرسمة 44 كما في S01، وعلى 320 الحاوي 288 تحتها
+   فتُطبَّق 12 و40 كما في النموذج. رقم شرط @container لا يقبل رمزاً
+   أصلاً: شروط الحاويات لا تحل المتغيرات (مقيس على Chromium 153 —
+   شرط بلا var لا يطابق أبداً)، وبند المالك micro-r5 §5: «أرقام شروط
+   @media و@container لا تقبل رمزاً» (سابقة 285px في ChartBalance). */
+@container (max-width: 307px) {
   .mds-quick-actions-grid--art-home .mds-quick-actions-tile-art svg {
     inline-size: var(--mds-size-category-art-home-small);
     block-size: var(--mds-size-category-art-home-small);

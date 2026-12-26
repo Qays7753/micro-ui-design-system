@@ -720,21 +720,53 @@
   cursor: pointer;
   color: var(--mds-color-text-primary);
 }
+/* أمر المطابقة 26/12 (S05): الاسم 17 — قيمة النموذج نفسها؛ الوزن 600
+   كما هو (النموذج «التغليف» بوزن واضح على الرأس). */
 .sim-next-topbar__title {
   flex: 1;
   margin: 0;
-  font-size: var(--mds-type-title-section-size);
-  line-height: var(--mds-type-title-section-line);
+  font-size: var(--mds-type-number-17-size);
+  line-height: var(--mds-type-number-17-size);
   font-weight: var(--mds-type-title-section-weight);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
+/* §2.4 (أمر المطابقة 26/12): سطر النتيجة يحل محل العنوان الكبير
+   «N إعلانات» والفراغين حوله — الخلايا ثم سطر الـ56 ثم الإعلانات
+   بلا فراغات بينها كما في S05: الخلية تنتهي عند 115 وسطر العدد
+   [116..172] وأول صورة عند 172. جسم الشاشة (32 بين الأقسام) يصفّر
+   هنا وحده؛ الفراغ فوق الخلايا يبقى كما هو. */
+.sim-next-section-body {
+  gap: 0;
+}
+
+.sim-next-section-body .sim-market-filters {
+  /* 8 من الجسم + 8 من هنا = 16 فوق الخلايا كما في S05 (فراغ الرأس). */
+  margin-block: var(--mds-space-8) 0;
+}
+
+.sim-next-section-body .sim-result-line {
+  min-block-size: var(--mds-size-filter-cell);
+}
+
+/* العدد بوزن 600 كالنموذج (§2.4) وباللون الأساسي — سطر 56 يجمعه. */
+.sim-next-section-body .sim-result-line__count {
+  color: var(--mds-color-text-primary);
+  font-weight: 600;
+}
+
 /* §1.5 (أمر المطابقة 26/12): «شاهدتها مؤخراً» بلا بطاقة بيضاء —
    الصورة 104 والاسم والسعر تحتها على القماش نفسه. بطاقة mini
    المكتبة تفقد سطحها وحاشيتها وحدّها في هذا الشريط وحده؛ شريط
    الرئيسية القديمة (بمظهر البطاقة المعتاد) لا يُمسّ. */
+/* فجوة الشريط 8 كالنموذج (S01: البطاقة التالية على 112 — 104+8) —
+   سابقة 12 لشريط الرئيسية القديمة لا تلزم هذا الشريط. */
+.sim-next-recent {
+  gap: var(--mds-layout-chip-gap);
+}
+
 .sim-next-recent .mds-listing-card--mini {
   background: none;
   padding: 0;

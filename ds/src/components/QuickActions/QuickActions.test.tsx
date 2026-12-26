@@ -560,8 +560,11 @@ describe('QuickActions — MARKET 2.0 §1.4 (الأقسام المرسومة، �
     expect(css).toMatch(
       /\.mds-quick-actions-grid--art \.mds-quick-actions-tile:active,\s*\.mds-quick-actions-grid--art \.mds-quick-actions-tile\[data-pressed\]\s*\{[^}]*transform: scale\(var\(--mds-motion-press-scale-tile\)\)/s,
     );
-    // the ≤339 narrow variant is the model's own rule as a container query
-    expect(css).toMatch(/@container \(max-width: var\(--mds-size-category-narrow\)\)/);
+    // the ≤339 narrow variant is the model's own SCREEN rule translated to
+    // the container the grid lives in: 339 − the page's two 16 margins
+    // (matching order 26/12: at 360 the container 328 stays ABOVE the
+    // threshold so S01's 13/44 hold; at 320 the container 288 falls under)
+    expect(css).toMatch(/@container \(max-width: 307px\)/);
   });
 
   it('رسومات الأقسام العشرين + «كل الأقسام» في CATEGORY_ART — كما نُقلت من category-art', () => {

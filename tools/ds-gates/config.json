@@ -813,7 +813,7 @@
     "edgeColor": "ChartTanksItem's edge color (§2.6): لون الحافة الافتراضي brand-anchor — a drawing-data color from the app, like color, not a design value.",
     "onSelectItem": "ChartRing's row-press callback (§2.5): (id | null) — null is the second press returning the total; the spec's own handler name.",
     "shareText": "ChartRingItem's ready share text (§2.5): «45%» shown in the center when the row is pressed — the app formats it («المكوّن لا ينسّق»), a data string, not a design value.",
-    "busy": "Switch's waiting-for-save flag (design-kit/1-toggle «ينتظر الحفظ»، القرار 91): the thumb parks and spins its loader while the save actually runs — the control is NOT disabled (the model's own contract: «انتقل فوراً، ويُحفظ الآن»), a state flag, not a design value.",
+    "busy": "AskPanel's working flag (K2.1/A6: Micro is answering — the header symbol plays the quarter-turn think rotation, motion.brand.think; reduced motion: an opacity pulse; the app owns the truth of the flag)",
     "switchLabel": "Switch's standalone accessible name (design-kit/1-toggle): the input's aria-label («إشعارات الطلبات») when the control stands alone — inside a row the wrapping text names it, a data string, not a design value.",
     "count": "Checkbox's trailing counter (M-05 filter values): the app's ready text «(3)» at the row's end — caption type, text-secondary, disabled-fg on disabled rows; the component displays it and does not compute or format it, a data string, not a design value.",
     "align": "Tile's money-tile variant switch (القرار 88 — MICRO-MONEY-TILES-1.0 §6: 'center' is the tiles' own anatomy — name row on top, centered amount, the reserved word line)",
@@ -857,7 +857,6 @@
     "collapsed": "MonthGrid's collapsed state (K3.2): host-owned and persisted — the user finds the month as they left it; uncontrolled default false rides inside the grid when the host passes no state",
     "onCollapsedChange": "MonthGrid's collapsed-state callback (K3.2): fires on the handle's press and the drag-release over motion.gesture.sheet-dismiss-ratio/velocity; the host persists, the library stores nothing",
     "mark": "the six operational rows' leading EntityMark switch (A7, DESIGN-STANDARD-4.0 rows 3/17/35/62/74/84: AgendaList/BalanceRow/DebtCard/LedgerRow/MovementRow/TransferRow-family OrderRow — the mark ride is opt-in against C5's «what carries no information takes no space», with the two written exceptions of Decision 33 staying Decision-33's own; default off keeps the plain row exactly as it was)",
-    "busy": "AskPanel's working flag (K2.1/A6: Micro is answering — the header symbol plays the quarter-turn think rotation, motion.brand.think; reduced motion: an opacity pulse; the app owns the truth of the flag)",
     "onHistory": "AskPanel's history IconButton press (K2.1/K2.6/A6): the host opens its own «المحادثات السابقة» Sheet (variant detail); absent: no button — the library composes no list of its own",
     "suggestions": "AskAnswer's suggestion chips (K2.4/A6): full short questions under the LAST answer only, sent on press as the user's message (never written into the field); up to 4 in the empty conversation, 3 after an answer — the host's choice",
     "onSuggestion": "AskAnswer's suggestion press (K2.4/A6): fires with the chip's text — the app sends it as the user's message and the chips leave their place",
@@ -1719,6 +1718,13 @@
         "value": "2px",
         "reason": "حدا الختم والصورتين المتداخلتين (border 2px) — من «حدود 2» المعلنة",
         "refs": "إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2»"
+      }
+    ],
+    "ds/src/components/QuickActions/QuickActions.css": [
+      {
+        "value": "307px",
+        "reason": "شرط @container الضيّق لمربعات الأقسام — ترجمة عتبة النموذج (media max-width:339px يقيس الشاشة) إلى الحاوي: 339 − هامشي الصفحة 2×16 = 307؛ أمر المطابقة 26/12: على 360 تبقى 13/44 كما في S01 وعلى 320 تُطبَّق 12/40",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91): «أرقام شروط @media و@container (لا تقبل رمزاً)» — سابقة 285px في ChartBalance؛ وشروط الحاويات لا تحل المتغيرات (مقيس على Chromium 153)"
       }
     ]
   }

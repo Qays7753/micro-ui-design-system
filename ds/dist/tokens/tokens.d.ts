@@ -641,6 +641,7 @@ export declare const tokens: {
         readonly "category-icon": 32;
         readonly "listing-card-text-min": "6em";
         readonly "listing-mini-width": 120;
+        readonly "listing-recent-image": 104;
         readonly "empty-state-content-max": 280;
         readonly "splash-lockup": 240;
         readonly "ask-button": 40;
