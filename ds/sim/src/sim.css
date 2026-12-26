@@ -2966,3 +2966,107 @@ button.sim-later--tap {
   background: var(--mds-color-brand-anchor);
   color: var(--mds-color-on-anchor);
 }
+
+/* ═══ تعديل الحركة وإلغاؤها (MICRO-EDIT-MOVEMENT — خلف MONEY_NEXT_READY)
+   ═══ أنماط أوراق الثالث — القيم كلها رموز المكتبة. ═══ */
+
+.sim-edit-when {
+  margin: 0;
+  color: var(--mds-color-text-primary);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+}
+
+.sim-edit-hint {
+  margin: var(--mds-space-12) 0 0;
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-edit-reason {
+  margin: 0 0 var(--mds-space-12);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-edit-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--mds-space-12);
+  min-block-size: var(--mds-size-row-min);
+  padding: var(--mds-space-4) var(--mds-space-16);
+}
+
+.sim-edit-line small {
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+}
+
+.sim-edit-line b {
+  font-weight: 500;
+}
+
+.sim-edit-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-12);
+}
+
+.sim-edit-timeline > li > b {
+  display: block;
+  margin-block-end: var(--mds-space-4);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+}
+
+.sim-edit-funds {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-4);
+}
+
+.sim-edit-funds > small {
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+}
+
+.sim-edit-funds__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--mds-space-8);
+}
+
+.sim-edit-fund {
+  min-block-size: var(--mds-size-touch-min);
+  border-radius: var(--mds-radius-md);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  background: var(--mds-color-surface);
+  color: var(--mds-color-text-primary);
+  font: inherit;
+}
+
+.sim-edit-fund--on {
+  background: var(--mds-color-brand-selected-bg);
+  border-color: var(--mds-color-brand-selected-bg);
+  color: var(--mds-color-brand-text);
+  font-weight: 600;
+}
+
+.sim-sheet__actions {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: var(--mds-space-8);
+}
+
+.sim-edit-details__actions {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: var(--mds-space-8);
+  margin-block-start: var(--mds-space-12);
+}

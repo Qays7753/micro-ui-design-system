@@ -10,6 +10,7 @@
  * 3 خطوات» ثم كل خطوة بموضعها.
  */
 import { t } from '../../i18n/ar';
+import { ToneDoneIcon } from '../../icons/ToneDoneIcon';
 import type { StepListProps, StepListStep, StepListStepState } from './StepList.types';
 import './StepList.css';
 
@@ -18,7 +19,7 @@ function stateOf(step: StepListStep): StepListStepState {
   return step.state ?? 'next';
 }
 
-export function StepList({ items, label, ref, ...rest }: StepListProps) {
+export function StepList({ items, label, marks = false, ref, ...rest }: StepListProps) {
   return (
     <ol
       ref={ref}
@@ -34,13 +35,26 @@ export function StepList({ items, label, ref, ...rest }: StepListProps) {
             className={`mds-step-list-item mds-step-list-item--${st}`}
             aria-current={st === 'now' ? 'step' : undefined}
           >
-            <span className="mds-step-list-circle" aria-hidden="true">
-              {i + 1}
+            <span
+              className={`mds-step-list-circle${marks ? ' mds-step-list-circle--mark' : ''}`}
+              data-state={st}
+              aria-hidden="true"
+            >
+              {marks ? (
+                st === 'done' ? (
+                  <ToneDoneIcon size={16} />
+                ) : st === 'now' ? (
+                  <span className="mds-step-list-dot" />
+                ) : null
+              ) : (
+                i + 1
+              )}
             </span>
+            {/* conf98 جولة التطابق (نموذج 2-start): عنوان الخطوة
+             * وسطرها الثانوي عنصران منفصلان — كل واحد نص مستقل
+             * قابل للقياس. */}
             <span className="mds-step-list-label">
-              {step.label}
-              {/* conf98 جولة التطابق: سطر ثانٍ تحت الخطوة
-                  (J04/J09/J16) — بلا قيمة لا يرسم شيئًا. */}
+              <span className="mds-step-list-heading">{step.label}</span>
               {step.line ? (
                 <span className="mds-step-list-line">{step.line}</span>
               ) : null}

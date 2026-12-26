@@ -4,6 +4,7 @@
  * §3.3/§4.2 + MICRO-ASK-VOICE-1.0 — decisions 84/86).
  */
 import type { HTMLAttributes, ReactNode, Ref } from 'react';
+import type { MicroLogoPlace } from '../../lib/micro-logo';
 export interface AskPanelProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'value' | 'inputMode'> {
     /** The context words the header chip carries («المالية · ورشة الياسمين · مالك»). */
     label: string;
@@ -37,6 +38,19 @@ export interface AskPanelProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onC
      *  bottom glue. The app owns the words («كيف أساعدك في {المشروع}
      *  اليوم؟»). */
     welcome?: ReactNode;
+    /** MICRO-R6 §4: the landing's origin — the place the empty
+     *  conversation's MicroLogo travels FROM (the bar mark's ref or a
+     *  captured snapshot). `from` is consumed by the first motion alone;
+     *  every later motion change continues in place. */
+    landingFrom?: MicroLogoPlace;
+    /** The ref on the landing MicroLogo's root — the app captures its
+     *  snapshot (captureMicroLogo) before the first message unmounts it,
+     *  so the conversation's think mark continues from where it stood. */
+    landingRef?: Ref<HTMLSpanElement>;
+    /** MICRO-R6 §3 «يستمع»: the mic level 0..1 — a number, or a function
+     *  read every frame (the better shape: no React re-render). Under
+     *  motion.brand.logo.listen.floor (0.06) reads as silence. */
+    voiceLevel?: number | ((elapsedMs: number) => number);
     /** القرار 79د (MICRO-POLISH-R2 §6): the suggestions — ONE
      *  horizontal scrolling row of chips above the writing capsule, up
      *  to 6, each a NEUTRAL chip (surface-well, no border, radius.full)
@@ -119,9 +133,10 @@ export interface AskPanelProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onC
      *  the amount mode the payload is the formatted money display
      *  («7.000 د», §4.2's three-part message). */
     onSend?: (value: string) => void;
-    /** K2.1: Micro is working right now — the header symbol plays the
-     *  quarter-turn think rotation (motion.brand.think; reduced motion:
-     *  an opacity pulse). The app owns the truth of this flag. */
+    /** K2.1 (0.20.0): Micro is working right now — the header carries
+     *  NO symbol; the busy box shows the STOP button alone, and the app
+     *  composes the conversation's own think mark. The app owns the
+     *  truth of this flag. */
     busy?: boolean;
     /** K2.1/K2.6: the history IconButton press — the host opens its own
      *  «المحادثات السابقة» Sheet (variant detail). Absent: no button. */

@@ -388,7 +388,7 @@ export function PanelPhotoSheet({ onDismiss }: { onDismiss: () => void }) {
             }}
           />
           <ObjectRow
-            label="اختر من الهاتف"
+            label="اختر من الصور"
             caption="صورة من معرض الجهاز"
             onPress={() => {
               dispatch({ type: 'settings/apply', patch: { personPhoto: simPhotoDataUrl(3) } });

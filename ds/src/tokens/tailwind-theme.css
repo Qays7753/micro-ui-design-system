@@ -59,6 +59,8 @@
   --color-on-dark: var(--mds-color-on-dark);
   --color-on-dark-action: var(--mds-color-on-dark-action);
   --color-value-flash-on-anchor: var(--mds-color-value-flash-on-anchor);
+  --color-art-bell-spark: var(--mds-color-art-bell-spark);
+  --color-notification-pressed: var(--mds-color-notification-pressed);
   --color-color-art-anchor-deep: var(--mds-color-color-art-anchor-deep);
   --color-color-art-box: var(--mds-color-color-art-box);
   --color-color-art-box-fold: var(--mds-color-color-art-box-fold);
@@ -239,4 +241,7 @@
   --text-logo-tip-text: var(--mds-type-logo-tip-text-size);
   --text-logo-tip-text--line-height: var(--mds-type-logo-tip-text-line);
   --text-logo-tip-text--font-weight: var(--mds-type-logo-tip-text-weight);
+  /* type.notification-notice-line: no single size (see --mds-type-notification-notice-line-size-by-mark-*). */
+  /* type.notification-row-line: no single size (see --mds-type-notification-row-line-size-by-mark-*). */
+  /* type.notifications-empty-line: no single size (see --mds-type-notifications-empty-line-size-by-mark-*). */
 }

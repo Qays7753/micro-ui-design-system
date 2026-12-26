@@ -1,0 +1,116 @@
+{
+ "engines": {
+  "chromium": {
+   "row-main-normal": {
+    "buttonColor": "rgb(255, 255, 255)",
+    "buttonBg": "rgb(14, 62, 70)",
+    "moneyColor": "rgb(255, 255, 255)",
+    "text": "وافق بـ 4.000د4 دينار",
+    "contrast": 11.69,
+    "followsButtonColor": true,
+    "ok": true
+   },
+   "row-main-pressed": {
+    "buttonColor": "rgb(255, 255, 255)",
+    "buttonBg": "rgb(10, 47, 53)",
+    "moneyColor": "rgb(255, 255, 255)",
+    "text": "وافق بـ 4.000د4 دينار",
+    "contrast": 14.28,
+    "followsButtonColor": true,
+    "ok": true
+   },
+   "row-main-hidden": {
+    "buttonColor": "rgb(255, 255, 255)",
+    "buttonBg": "rgb(14, 62, 70)",
+    "moneyColor": "rgb(255, 255, 255)",
+    "text": "وافق بـ ••••دالمبلغ مخفي",
+    "contrast": 11.69,
+    "followsButtonColor": true,
+    "ok": true
+   },
+   "banner-hidden": {
+    "buttonColor": "rgb(16, 23, 25)",
+    "buttonBg": "rgb(255, 255, 255)",
+    "moneyColor": "rgb(16, 23, 25)",
+    "text": "وافق عمر الزعبي بسعر ••••دالمبلغ مخفيفستان سهرة، إلى الزرقاء",
+    "contrast": 18.12,
+    "followsButtonColor": true,
+    "ok": true
+   },
+   "banner-normal": {
+    "buttonColor": "rgb(16, 23, 25)",
+    "buttonBg": "rgb(255, 255, 255)",
+    "moneyColor": "rgb(16, 23, 25)",
+    "text": "وافق عمر الزعبي بسعر 4.000د4 دينارفستان سهرة، إلى الزرقاء",
+    "contrast": 18.12,
+    "followsButtonColor": true,
+    "ok": true
+   },
+   "page-main-disabled": {
+    "buttonColor": "rgb(91, 102, 108)",
+    "buttonBg": "rgb(238, 241, 243)",
+    "moneyColor": "rgb(91, 102, 108)",
+    "text": "وافق بـ 4.000د4 دينار",
+    "contrast": 5.2,
+    "followsButtonColor": true,
+    "ok": true
+   }
+  },
+  "webkit": {
+   "row-main-normal": {
+    "buttonColor": "rgb(255, 255, 255)",
+    "buttonBg": "rgb(14, 62, 70)",
+    "moneyColor": "rgb(255, 255, 255)",
+    "text": "وافق بـ 4.000د4 دينار",
+    "contrast": 11.69,
+    "followsButtonColor": true,
+    "ok": true
+   },
+   "row-main-pressed": {
+    "buttonColor": "rgb(255, 255, 255)",
+    "buttonBg": "rgb(10, 47, 53)",
+    "moneyColor": "rgb(255, 255, 255)",
+    "text": "وافق بـ 4.000د4 دينار",
+    "contrast": 14.28,
+    "followsButtonColor": true,
+    "ok": true
+   },
+   "row-main-hidden": {
+    "buttonColor": "rgb(255, 255, 255)",
+    "buttonBg": "rgb(14, 62, 70)",
+    "moneyColor": "rgb(255, 255, 255)",
+    "text": "وافق بـ ••••دالمبلغ مخفي",
+    "contrast": 11.69,
+    "followsButtonColor": true,
+    "ok": true
+   },
+   "banner-hidden": {
+    "buttonColor": "rgb(16, 23, 25)",
+    "buttonBg": "rgb(255, 255, 255)",
+    "moneyColor": "rgb(16, 23, 25)",
+    "text": "وافق عمر الزعبي بسعر ••••دالمبلغ مخفيفستان سهرة، إلى الزرقاء",
+    "contrast": 18.12,
+    "followsButtonColor": true,
+    "ok": true
+   },
+   "banner-normal": {
+    "buttonColor": "rgb(16, 23, 25)",
+    "buttonBg": "rgb(255, 255, 255)",
+    "moneyColor": "rgb(16, 23, 25)",
+    "text": "وافق عمر الزعبي بسعر 4.000د4 دينارفستان سهرة، إلى الزرقاء",
+    "contrast": 18.12,
+    "followsButtonColor": true,
+    "ok": true
+   },
+   "page-main-disabled": {
+    "buttonColor": "rgb(91, 102, 108)",
+    "buttonBg": "rgb(238, 241, 243)",
+    "moneyColor": "rgb(91, 102, 108)",
+    "text": "وافق بـ 4.000د4 دينار",
+    "contrast": 5.2,
+    "followsButtonColor": true,
+    "ok": true
+   }
+  }
+ }
+}

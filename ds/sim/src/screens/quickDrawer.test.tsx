@@ -179,9 +179,9 @@ const FLOWS: { value: string; label: string; run: (screen9: 'today' | 'finance')
       expect(sheetTitle()).toBe('تحصيل أو سداد');
       // الاتجاه مقفول على التحصيل: لا سؤال «العملية»، وخيار التحصيل ظاهر.
       expect(screen.queryByRole('radiogroup', { name: 'العملية' })).toBeNull();
-      expect(screen.getByText('مستحق سابق')).toBeTruthy();
+      expect(screen.getByText('دين قديم لك')).toBeTruthy();
       type(/الاسم/, 'زياد العمري');
-      const prior = screen.getByRole('checkbox', { name: /مستحق سابق/ });
+      const prior = screen.getByRole('checkbox', { name: /دين قديم لك/ });
       await press(prior);
       type(/المبلغ/, '5.000');
       await saveBar();
@@ -209,7 +209,7 @@ const FLOWS: { value: string; label: string; run: (screen9: 'today' | 'finance')
       expect(checkedRadioIn('تاريخ التسليم المخطط')).toContain('غداً');
       expect(screen.getByText('هل استلمت دفعة؟')).toBeTruthy();
       await addLine('عباية سهرة', '10.000');
-      type(/اسم العميل/, 'ليلى نصر');
+      type(/اسم الزبون/, 'ليلى نصر');
       // الدفعة الافتراضية «المبلغ كاملاً» — دفعة مقدمة على طلب الغد.
       await saveBar('حفظ');
       expect(totalText()).toBe('2,281.750'); // دفعة مقدمة +10.000
@@ -231,9 +231,9 @@ const FLOWS: { value: string; label: string; run: (screen9: 'today' | 'finance')
       expect(sheetTitle()).toBe('تحصيل أو سداد');
       // الاتجاه مقفول على السداد: لا سؤال «العملية»، وخيار السداد ظاهر.
       expect(screen.queryByRole('radiogroup', { name: 'العملية' })).toBeNull();
-      expect(screen.getByText('التزام سابق')).toBeTruthy();
+      expect(screen.getByText('دين قديم عليك')).toBeTruthy();
       type(/الاسم/, 'مؤسسة النور');
-      await press(screen.getByRole('checkbox', { name: /التزام سابق/ }));
+      await press(screen.getByRole('checkbox', { name: /دين قديم عليك/ }));
       type(/المبلغ/, '4.000');
       await saveBar();
       expect(totalText()).toBe('2,267.750'); // −4.000

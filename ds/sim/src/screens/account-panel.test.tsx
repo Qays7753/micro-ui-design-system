@@ -60,11 +60,11 @@ describe('المجموعة 3 — لوحة الحساب (MAIN-SCREENS §5)', () =
     await ownerPanel();
     await press(document.querySelector('.sim-account-mark')!);
     expect(screen.getByText('صوّر الآن')).toBeTruthy();
-    expect(screen.getByText('اختر من الهاتف')).toBeTruthy();
+    expect(screen.getByText('اختر من الصور')).toBeTruthy();
     // بلا صورة محفوظة: لا صف حذف
     expect(screen.queryByText('احذف الصورة')).toBeNull();
     // «اختر من الهاتف» يضع الصورة وتظهر ورقة الحذف في الفتح التالي
-    await press(screen.getByText('اختر من الهاتف'));
+    await press(screen.getByText('اختر من الصور'));
     await act(async () => {
       await new Promise((r) => setTimeout(r, 150));
     });

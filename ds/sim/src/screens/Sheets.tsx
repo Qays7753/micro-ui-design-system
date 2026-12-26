@@ -28,6 +28,16 @@ import type { MovementInput, DeliveryInput, SimState } from '../state/types';
 import { dinarText, LaterMark, moneyText, simPhotoDataUrl, todayNeedsYouList } from './parts';
 import { PanelLaterSheet, PanelPhotoSheet } from './AccountPanel';
 import { SaveButton } from '../motion/saveButton';
+import { MONEY_NEXT_READY } from '../state/featureFlags';
+import {
+  CancelMovementSheet,
+  editBlockerOf,
+  FUND_CARD_NAME,
+  EditBlockedSheet,
+  EditMovementSheet,
+  HowItWasSheet,
+  isEditableMovement,
+} from './owner/EditMovementSheets';
 import { ShortfallChoice } from './owner/forms/ShortfallChoice';
 import { OrderPage } from './owner/forms/OrderPage';
 import { SaleOrderForm } from './owner/forms/SaleOrderForm';
@@ -268,7 +278,7 @@ function NeedsYouCard({ item }: { item: ReturnType<typeof todayNeedsYouList>[num
       value={o?.price !== null && o?.price !== undefined ? moneyText(o.price) : undefined}
       badge={
         item.kind === 'incomplete' ? (
-          <StatusBadge tone="waiting" label="بيانات غير مكتملة" />
+          <StatusBadge tone="waiting" label="تسجيلك ناقص" />
         ) : (
           <StatusBadge tone="waiting" label="مُسلّم – بانتظار الدفع" />
         )
@@ -314,6 +324,17 @@ function landedOnClosed(dispatch: (a: { type: 'ui/land/activate' }) => void) {
   return { onClosed: () => dispatch({ type: 'ui/land/activate' }) };
 }
 
+/** V07: «عُدّلت مرتين» — كلمة العدّ لسجل التعديل. */
+function pluralArEdits(n: number): string {
+  return n === 2 ? 'مرتين' : `${n} مرات`;
+}
+
+/** مدخل زر «عدّل»: الورقة مباشرة، أو «عدّل هذه أولاً» عند المنع. */
+function editEntryFor(state: SimState, m: Movement): string {
+  const blocker = editBlockerOf(state, m);
+  return blocker ? `blocked:${m.id}:${blocker}` : `edit:${m.id}`;
+}
+
 export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; refId: string; onDismiss: () => void }) {
   const state = useSim();
   const dispatch = useSimDispatch();
@@ -341,6 +362,12 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
        مركّبة تراكوتا للتحويل — بلا EntityMark حولها (§3)، والشاشة تمرر
        الاتجاه فتختار الدائرة واللون من المصدر الواحد. */
     const Circle = movement.type === 'transfer' ? MoneyBetweenIcon : movement.type === 'in' ? MoneyInIcon : MoneyOutIcon;
+    /* V01: «من» — الصندوق، أو الطرفان للتحويل؛ و«متى» تاريخ ووقتاً. */
+    const fundLine =
+      movement.type === 'transfer'
+        ? `من ${FUND_CARD_NAME[movement.from!]} إلى ${FUND_CARD_NAME[movement.to!]}`
+        : (FUND_CARD_NAME[movement.fund!] ?? '');
+    const whenLine = `${dateDisplay(movement.date)}، ${time12(movement.time)}`;
     return (
       <ObjectSheet
         label={title}
@@ -351,6 +378,32 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
         {...landedOnClosed(dispatch)}
       >
         <SheetBody>
+          {MONEY_NEXT_READY && !isDraft ? (
+            /* V01 (MICRO-EDIT-MOVEMENT §2 — خلف المفتاح): أربعة أسطر —
+               النوع، ومن، ومتى، وملاحظة. السطر الفارغ لا يظهر (لا «—»)
+               ولا رقم داخلي، ومرتبطة بطلب: صف «افتح الطلب»، والمعدَّلة
+               تحمل صف «كيف كانت قبل التعديل». */
+            <Surface>
+              <ObjectRow label={kindLine} caption="النوع" />
+              <ObjectRow label={fundLine} caption="من" />
+              <ObjectRow label={whenLine} caption="متى" />
+              {movement.note ? <ObjectRow label={movement.note} caption="ملاحظة" /> : null}
+              {movement.linkedOrderId ? (
+                <ObjectRow
+                  label={`افتح الطلب`}
+                  caption="مرتبط بـ"
+                  onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${movement.linkedOrderId}` })}
+                />
+              ) : null}
+              {movement.edits?.length ? (
+                <ObjectRow
+                  label={`كيف كانت قبل التعديل${movement.edits.length > 1 ? `، عُدّلت ${pluralArEdits(movement.edits.length)}` : ''}`}
+                  caption="التعديل"
+                  onPress={() => dispatch({ type: 'ui/openSheet', id: `history:${movement.id}` })}
+                />
+              ) : null}
+            </Surface>
+          ) : (
           <Surface>
             {/* 78د (قرار المالك بعد مراجعة 0.17.5): التاريخ وحده في
                 الصف، والوقت تفصيل مكانه هذه الورقة — صفان صريحان
@@ -366,6 +419,23 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
             {movement.linkedDeliveryId ? <ObjectRow label={movement.linkedDeliveryId} caption="مرتبط بتوصيل" /> : null}
             {movement.linkedDebtId ? <ObjectRow label={movement.linkedDebtId} caption="مرتبط بمستحق" /> : null}
           </Surface>
+          )}
+          {MONEY_NEXT_READY && !isDraft ? (
+            /* V01: «ألغِ الحركة» بحد ونص أحمر، و«عدّل» ممتلئ — والأنواع
+               التي لا تُعدَّل (التسليم والمراجعة والدمج) بلا الزرين. */
+            <div className="sim-edit-details__actions">
+              {isEditableMovement(movement) ? (
+                <>
+                  <Button variant="danger" onPress={() => dispatch({ type: 'ui/openSheet', id: `cancelMove:${movement.id}` })}>
+                    ألغِ الحركة
+                  </Button>
+                  <Button variant="primary" onPress={() => dispatch({ type: 'ui/openSheet', id: editEntryFor(state, movement) })}>
+                    عدّل
+                  </Button>
+                </>
+              ) : null}
+            </div>
+          ) : null}
           {isDraft ? (
             <>
               <p className="sim-form-help">مسودة لم تُحفظ — لا تدخل في أي رصيد.</p>
@@ -1355,6 +1425,20 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
   }
   if (sheet.startsWith('driverDecision:')) {
     return <DriverDecisionSheet driverId={sheet.slice('driverDecision:'.length)} onDismiss={close} />;
+  }
+  // ── تعديل الحركة وإلغاؤها (MICRO-EDIT-MOVEMENT — خلف المفتاح) ──
+  if (sheet.startsWith('edit:')) {
+    return <EditMovementSheet key={sheet} id={sheet.slice('edit:'.length)} onDismiss={close} />;
+  }
+  if (sheet.startsWith('cancelMove:')) {
+    return <CancelMovementSheet key={sheet} id={sheet.slice('cancelMove:'.length)} onDismiss={close} />;
+  }
+  if (sheet.startsWith('history:')) {
+    return <HowItWasSheet key={sheet} id={sheet.slice('history:'.length)} onDismiss={close} />;
+  }
+  if (sheet.startsWith('blocked:')) {
+    const [, id, blocker] = sheet.split(':');
+    return <EditBlockedSheet key={sheet} id={id ?? ''} blockedId={blocker ?? ''} onDismiss={close} />;
   }
   if (sheet.startsWith('object:')) {
     const refId = sheet.slice('object:'.length);

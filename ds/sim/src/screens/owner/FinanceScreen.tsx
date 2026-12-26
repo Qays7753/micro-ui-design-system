@@ -345,8 +345,8 @@ export function FinanceScreen() {
             ))}
             {overdue.length ? (
               <BalanceRow
-                label="المستحقات المتأخرة"
-                caption={pluralAr(overdue.length, { zero: 'لا عملاء', one: 'من عميل واحد', two: 'من عميلين', few: `من ${overdue.length} عملاء`, many: `من ${overdue.length} عميل` })}
+                label="فلوس لك تأخرت"
+                caption={pluralAr(overdue.length, { zero: 'لا زبائن', one: 'من زبون واحد', two: 'من زبونين', few: `من ${overdue.length} زبائن`, many: `من ${overdue.length} زبون` })}
                 amount={filsToMoneyString(overdue.reduce((sum, d) => sum + d.remaining, 0))}
                 direction="in"
                 onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${overdue[0]!.id}` })}
@@ -509,12 +509,20 @@ export function FinanceScreen() {
               <MovementRow
                 key={m.id}
                 label={m.party ?? m.note ?? MOVEMENT_OP_WORDS[m.op]}
-                caption={m.party ? `${MOVEMENT_OP_WORDS[m.op]} · ${FUNDS.find((f) => f.id === m.fund)?.name}` : FUNDS.find((f) => f.id === m.fund)?.name}
+                caption={[
+                  m.party ? MOVEMENT_OP_WORDS[m.op] : null,
+                  FUNDS.find((f) => f.id === m.fund)?.name,
+                  m.edits?.length ? 'معدَّلة' : null,
+                ]
+                  .filter(Boolean)
+                  .join(' · ')}
                 value={filsToMoneyString(m.amount)}
                 direction={m.type === 'in' ? 'in' : 'out'}
                 /* 78د: التاريخ وحده في الصف — الوقت تفصيل في ورقة
                     الحركة عند الضغط (كان whenLine يلحمهما معاً). */
                 time={dateDisplay(m.date) ?? undefined}
+                draft={!m.saved && !m.cancelled}
+                cancelled={m.cancelled}
                 landed={landedIds.includes(m.id) ? 'frequent' : undefined}
                 /* القرار 85 §2.1: شارة «صارت تحت الصفر» على الحركة التي
                     عبرت الصفر وحدها — المحدّد المشترك نفسه (ح9 — كانت

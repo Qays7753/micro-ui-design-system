@@ -14,10 +14,36 @@
 .sim-start {
   display: flex;
   flex-direction: column;
-  block-size: 100%;
+  /* جولة التطابق: الشاشة تملأ ارتفاع النافذة كاملًا — لا رمادي
+   * تحتها. الجذر 100dvh والشريط جزء منه، والجسم يأخذ الباقي. */
+  block-size: 100dvh;
+  max-block-size: 100dvh;
   background: var(--mds-color-surface);
   overflow: hidden;
   position: relative;
+}
+
+/* حين تقصر النافذة (360×640): الرسم يتقلص أولًا كي لا يُقص
+   نص ولا زر (min-block-size 0 على الجسم والرسم flex-shrink). */
+.sim-start-scroll {
+  flex: 1 1 auto;
+}
+
+.sim-start .mds-start-art {
+  /* الرسم ثابت الحجم افتراضيًا (نموذج 390×500/236)؛ التقلص
+     * عند النوافذ القصيرة فقط (media أدناه) كي لا يأكله
+     * العمود القابل للتمرير. */
+  flex: none;
+}
+
+/* حين تقصر النافذة (360×640): الرسم يتقلص حتى 55% كي يبقى
+   الزر والنص ظاهرين بلا قص. */
+@media (max-height: 700px) {
+  .sim-start .mds-start-art {
+    flex: 0 1 auto;
+    min-block-size: 0;
+    max-block-size: 55%;
+  }
 }
 
 /* الرسم: من الحافة إلى الحافة ومن أعلى الشاشة (نموذج J01:
@@ -30,7 +56,9 @@
 
 /* محتوى الشاشة: هامش 24 من الجانبين، محاذاة إلى البداية. */
 .sim-start-body {
-  flex: 1;
+  /* الجسم بمحتواه: الفضاء الحر يذهب كله إلى margin-top:auto
+   * على الزر المثبت فيلتصق بقاع الشاشة فوق الشريط. */
+  flex: 0 1 auto;
   min-block-size: 0;
   box-sizing: border-box;
   padding: var(--mds-space-24) var(--mds-space-24) var(--mds-space-24);
@@ -151,7 +179,10 @@
    الشاشة، وتحته الروابط النصية بارتفاع لمس 48. */
 .sim-start-fixed {
   flex: none;
-  padding: 0 var(--mds-space-24) var(--mds-space-16);
+  /* مثبت أسفل الشاشة فوق شريط المحاكاة: يلتصق بقاعه بmargin
+   * auto (الجسم فوقه flex:0 بمحتواه). */
+  margin-block-start: auto;
+  padding: 0 var(--mds-space-24) 6px;
   display: flex;
   flex-direction: column;
   gap: var(--mds-space-8);
@@ -311,6 +342,11 @@
   block-size: 60px;
   display: flex;
   align-items: center;
+}
+
+.sim-start-j07-tile-art svg {
+  display: block;
+  max-inline-size: 100%;
 }
 
 .sim-start-j07-amount {
@@ -481,12 +517,20 @@
 .sim-start-simbar {
   flex: none;
   block-size: 48px;
+  /* «تجاوز» أسفل اليسار في كل الشاشات (قرار المالك) —
+     direction:ltr مع margin-inline-start يضبطه يسارًا
+     في RTL أيضًا. */
+  direction: ltr;
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  padding: 0 var(--mds-space-16);
+  padding-inline-start: var(--mds-space-16);
   border-block-start: 1px solid var(--mds-color-surface-edge);
   background: var(--mds-color-surface);
+}
+
+.sim-start-simbar .sim-start-skip {
+  direction: rtl;
 }
 
 .sim-start-skip {
@@ -680,17 +724,222 @@
   margin-block: 8px 12px;
 }
 
-/* J05: زر الرجوع في التدفق — النموذج: صف 48 عند 52 ثم المحتوى
-   padding 8. */
-.sim-start--inflow-back .sim-start-back {
-  position: static;
-  inset-block-start: auto;
-  inset-inline-end: auto;
-  margin: 52px 16px 0 auto;
+/* J05: زر الرجوع في التدفق — النموذج: صف 48 عند 52 (مثلث
+   أعلى الشاشة، محاذاة نهاية) ثم المحتوى padding 8. */
+.sim-start--inflow-back .sim-start-backflow {
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--mds-space-56) var(--mds-space-16) 0;
   order: -1;
-  align-self: flex-end;
 }
 
 .sim-start--inflow-back .sim-start-body {
-  padding-block-start: 8px;
+  /* النموذج J05: زر الرجوع صف مستقل (48) فوق المحتوى —
+     * الجسم بعده بpadding 8. */
+  padding-block-start: var(--mds-space-8);
+}
+
+/* ── J05: بطاقات الأدوار (النموذج: 104px، رسم 60×60، مربع 24) ── */
+
+.sim-start-role {
+  min-block-size: 104px;
+  block-size: auto;
+  padding: 0 var(--mds-space-16);
+  align-items: center;
+  gap: var(--mds-space-14, 14px);
+}
+
+/* المختارة: حد 2px brand-text وخلفية brand-selected-bg
+   (النموذج). */
+.sim-start-role[data-selected='true'] {
+  border: 2px solid var(--mds-color-brand-text);
+  background: var(--mds-color-brand-selected-bg);
+}
+
+.sim-start-role-art {
+  inline-size: 60px;
+  block-size: 60px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sim-start-role-art svg {
+  inline-size: 60px;
+  block-size: 60px;
+  display: block;
+}
+
+/* مربع الاختيار 24: داكن بعلامة عند الاختيار، حد وحده
+   حين لا (النموذج). */
+.sim-start-check {
+  inline-size: 24px;
+  block-size: 24px;
+  flex: none;
+  box-sizing: border-box;
+  border-radius: var(--mds-radius-xs);
+  border: 1px solid var(--mds-color-surface-edge);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--mds-color-surface);
+}
+
+.sim-start-check--on {
+  border: none;
+  background: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+}
+
+/* ── J03: مربع الأيقونة الداكن للأولى ─────────────────── */
+
+.sim-start-card-icon--dark {
+  background: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+}
+
+.sim-start-card-icon {
+  color: var(--mds-color-brand-anchor);
+  background: var(--mds-color-entity-bg, #EAEEF1);
+}
+
+.sim-start-card-arrow {
+  color: var(--mds-color-text-secondary);
+}
+
+/* ── J07: شعار الشريط في المنتصف ─────────────────────── */
+
+.sim-start-j07-logo {
+  inline-size: 44px;
+  block-size: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sim-start-j07-logo svg {
+  inline-size: 32px;
+  block-size: auto;
+  display: block;
+}
+
+/* عنوان البطاقة في سطر واحد. */
+.sim-start-j07-tile-title {
+  display: block;
+  font-weight: 600;
+  font-size: var(--mds-type-title-card-size);
+  line-height: var(--mds-type-title-card-line);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── J12: اللوحة الجانبية فوق خلفية معتمة (النموذج) ──── */
+
+.sim-start-j12-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 23, 25, 0.4);
+  z-index: 1;
+}
+
+.sim-start-j12 {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: 334px;
+  box-sizing: border-box;
+  background: var(--mds-color-canvas);
+  border-start-end-radius: var(--mds-radius-xl, 24px);
+  border-end-end-radius: var(--mds-radius-xl, 24px);
+  padding: calc(var(--mds-space-40) + var(--mds-space-16)) var(--mds-space-20) var(--mds-space-24);
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-12);
+  z-index: 2;
+  overflow-y: auto;
+}
+
+.sim-start-j12-spacer {
+  flex: 1;
+}
+
+/* ── J11: الخلفية تحت الورقة ─────────────────────────── */
+
+.sim-start-j11-backdrop,
+.sim-start-j11-backtitle,
+.sim-start-j11-backrow,
+.sim-start-j11-dim,
+.sim-start-j11-sheet {
+  z-index: 1;
+}
+
+.sim-start-j11-sheet {
+  z-index: 2;
+}
+
+/* ── StepList في شاشات الرحلة (نموذج J04/J09/J16) ────── */
+
+/* ul: margin 20 أعلى، li gap 14، الفاصل من padding-block
+   2/14 على label — لا gap على القائمة. */
+.sim-start .mds-step-list {
+  gap: 0;
+  margin-block-start: var(--mds-space-20);
+}
+
+.sim-start .mds-step-list-item {
+  gap: var(--mds-space-14, 14px);
+}
+
+/* J09: خطوة now — الدائرة 28 بحد 8 داخل عمود العلامات بلا
+   زيادة ارتفاع الصف (النموذج: العمود flex column align
+   center والدائرة والحامل بنفس العرض 28). */
+.sim-start .mds-step-list-circle--mark[data-state='now'] {
+  inline-size: 28px;
+  block-size: 28px;
+  padding: 0;
+}
+
+/* الروابط النصية أسفل الزر: صف واحد عرض كامل لكل رابط
+   (النموذج J09: رابط واحد 342). */
+.sim-start-fixed .sim-start-links {
+  flex-direction: column;
+}
+
+.sim-start-fixed .sim-start-linkrow {
+  inline-size: 100%;
+}
+
+/* فاصل الخطوات في شاشات الرحلة: النموذج 12px بين الخطوات
+   (li h 60 = 48 محتوى + 12 فاصل). */
+.sim-start .mds-step-list-item + .mds-step-list-item {
+  margin-block-start: 12px;
+}
+
+/* رابط نصي في الشريط المثبت (نموذج 2-start): 48 لمسًا عرض
+   كامل وزن 600 حجم الخط 16 — نمط النموذج الحرفي، فوق نمط
+   زر text الصغير. */
+.sim-start-fixed .sim-start-links .mds-button--text,
+.sim-start-fixed .sim-start-linkrow {
+  inline-size: 100%;
+  block-size: 48px;
+  min-block-size: 48px;
+  padding: 0;
+  font-weight: 600;
+  font-size: var(--mds-type-button-size);
+  line-height: var(--mds-type-button-line);
+}
+
+/* عناوين وأرقام شاشات الرحلة بخط Rubik (النموذج — العناوين
+   وأسطر الأرقام). */
+.sim-start-title,
+.sim-start-title-welcome,
+.sim-start-sub,
+.mds-step-list-heading,
+.mds-step-list-line,
+.sim-start-card-title,
+.sim-start-card-line {
+  font-family: 'Rubik', 'IBM Plex Sans Arabic', sans-serif;
 }
