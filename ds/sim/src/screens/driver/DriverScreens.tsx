@@ -785,7 +785,7 @@ export function DriverMineScreen() {
 
       {/* و (القرار 75): «الوثائق» — صف لكل وثيقة بتاريخ انتهائها؛ القريب
           (≤ 30 يوماً) waiting والمنتهي problem (D-13 البند 9). */}
-      <Section label="الوثائق">
+      <Section label="الأوراق">
         <Surface density="list">
           {myDocs.map((d) => (
             <ObjectRow

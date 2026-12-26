@@ -116,7 +116,7 @@ export const JOURNEY_TEXTS = {
   hintCard: 'أو اكتب ما تريد تغييره…',
   /** صفوف البطاقة (§5.1). */
   rowNote: 'البند',
-  rowParty: 'العميل',
+  rowParty: 'الزبون',
   rowFund: 'الصندوق',
   rowDate: 'التاريخ',
 } as const;

@@ -111,7 +111,7 @@ function PhotoSheet({ label, hasPhoto, onPick, onRemove, onDismiss }: {
       <div className="sim-sheet__body">
         <Surface>
           <ObjectRow
-            label="اختر من الهاتف"
+            label="اختر من الصور"
             caption="صورة من معرض الجهاز"
             onPress={() => {
               onPick();
@@ -242,7 +242,7 @@ export function AppSettingsScreen() {
         <Section label="التثبيت" data-section-kind="data">
           <Surface>
             <ObjectRow
-              label="ثبّت مايكرو على هاتفك"
+              label="نزّل مايكرو على هاتفك"
               caption="الإشعارات تعمل للتطبيق المثبّت فقط"
               onPress={() => setInstallSheet(true)}
             />
@@ -259,7 +259,7 @@ export function AppSettingsScreen() {
           />
         </Surface>
       </Section>
-      <Section label="حول مايكرو" data-section-kind="data">
+      <Section label="عن مايكرو" data-section-kind="data">
         <Surface density="list">
           <ObjectRow label="الإصدار" trailing={<span className="sim-settings-value">{SIM_VERSION.split(' · ')[0]}</span>} />
           <ObjectRow label="شروط الاستخدام" onPress={() => setAboutSheet('شروط الاستخدام')} />
@@ -267,7 +267,7 @@ export function AppSettingsScreen() {
         </Surface>
       </Section>
       {installSheet ? (
-        <Sheet label="ثبّت مايكرو على هاتفك" onDismiss={() => setInstallSheet(false)}>
+        <Sheet label="نزّل مايكرو على هاتفك" onDismiss={() => setInstallSheet(false)}>
           <div className="sim-sheet__body">
             <Surface>
               {INSTALL_STEPS.map((step, i) => (

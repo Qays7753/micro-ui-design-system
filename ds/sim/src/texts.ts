@@ -43,10 +43,10 @@ export const SCREEN_NAMES = {
   // لوحة المؤشرات (MICRO-DASHBOARD-1.0 §3) + شاشة «أدواتي» (MICRO-TOOLS-1.0
   // §2.2 باسمه المعتمد «أدواتي» في كل مكان — قرارات أدواتي) — الشاشة
   // نفسها تُبنى في الجزء 4 / عند صاحبها.
-  indicators: 'لوحة المؤشرات',
-  incomeList: 'قائمة الدخل',
-  financialPosition: 'المركز المالي',
-  netWorthSources: 'مصادر صافي القيمة',
+  indicators: 'أرقام مشروعك',
+  incomeList: 'كيف حُسب ربحك',
+  financialPosition: 'ما لك وما عليك',
+  netWorthSources: 'من أين جاءت قيمة مشروعك',
   tools: 'أدواتي',
   bookingDetail: 'تفاصيل الحجز',
   bookingForm: 'احجز توصيلاً',
@@ -73,7 +73,7 @@ export const SCREEN_NAMES = {
   adminHoldings: 'لدى الإدارة',
   adminBooking: 'الحجز لدى الإدارة',
   adminSignals: 'الإشارات المتكررة',
-  adminDocs: 'الوثائق',
+  adminDocs: 'الأوراق',
   adminRoad: 'طلبات سائق لطريق',
   adminProject: 'المشروع',
   // S-مراجع (خطة 1.4): الشاشات المشتركة والزائر.
@@ -166,11 +166,11 @@ export const NOW_SECTIONS = {
   balance: 'رصيدك',
   todayOrders: 'طلبات اليوم والغد',
   overdueOrders: 'الطلبات المتأخرة',
-  overdueReceivables: 'المستحقات المتأخرة',
+  overdueReceivables: 'فلوس لك تأخرت',
   receivables: (amount: string) => `المستحقات لك ${amount}\u00A0د`,
-  payables: (amount: string) => `الالتزامات عليك ${amount}\u00A0د`,
-  negativeBanner: 'أصبح رصيدك بالسالب، قد تكون هناك عملية غير مسجّلة',
-  startRecon: 'ابدأ المطابقة',
+  payables: (amount: string) => `عليك ${amount}\u00A0د`,
+  negativeBanner: 'رصيدك تحت الصفر. ربما نسيت تسجيل شيء.',
+  startRecon: 'ابدأ المراجعة',
 } as const;
 
 /** The fixed simulation date line under the اليوم header (10.2 (1)). */
@@ -212,10 +212,10 @@ export const FINANCE_HERO = {
  *  كلماتها (ما ليس في مانج يبقى على المراجع السابقة). */
 export const NEEDS_YOU_REASONS = {
   quote: 'عروض أسعار سارية',
-  overdueReceivable: 'المستحقات المتأخرة',
+  overdueReceivable: 'فلوس لك تأخرت',
   negativeFund: 'صناديق برصيد سالب',
-  incomplete: 'بيانات غير مكتملة',
-  deliveredUnpaid: 'طلبات بانتظار التحصيل',
+  incomplete: 'تسجيلك ناقص',
+  deliveredUnpaid: 'طلبات بقيت لك',
   proposal: 'مقترحات تعذّر',
   draft: 'مسودات',
 } as const;

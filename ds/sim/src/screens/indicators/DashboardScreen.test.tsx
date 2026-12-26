@@ -44,7 +44,7 @@ function renderApp() {
 async function openDashboardFromToday() {
   renderApp();
   await press(screen.getByText('Zman Greens'));
-  await press(screen.getByRole('button', { name: 'لوحة المؤشرات' }));
+  await press(screen.getByRole('button', { name: 'أرقام مشروعك' }));
   await act(async () => {
     await new Promise((r) => setTimeout(r, 200));
   });
@@ -66,36 +66,36 @@ describe('فحوص المنسق على لوحة المؤشرات (23/12/2026)', 
     await back('مشروعي الآن', 'today');
 
     // الصفحات الثلاث: كل واحدة ترجع إلى التي فُتحت منها.
-    await press(screen.getByRole('button', { name: 'لوحة المؤشرات' }));
+    await press(screen.getByRole('button', { name: 'أرقام مشروعك' }));
     await act(async () => {
       await new Promise((r) => setTimeout(r, 200));
     });
-    await press(screen.getByRole('button', { name: 'قائمة الدخل' }));
+    await press(screen.getByRole('button', { name: 'كيف حُسب ربحك' }));
     await act(async () => {
       await new Promise((r) => setTimeout(r, 200));
     });
     expect(document.querySelector('[data-sim-screen-body="incomeList"]')).toBeTruthy();
-    await back('لوحة المؤشرات', 'indicators');
+    await back('أرقام مشروعك', 'indicators');
 
     // «المركز المالي» من بطاقة «صافي قيمة المشروع» (رابط).
-    await press(screen.getByRole('link', { name: 'صافي قيمة المشروع' }));
+    await press(screen.getByRole('link', { name: 'قيمة مشروعك' }));
     await act(async () => {
       await new Promise((r) => setTimeout(r, 200));
     });
     expect(document.querySelector('[data-sim-screen-body="financialPosition"]')).toBeTruthy();
-    await back('لوحة المؤشرات', 'indicators');
+    await back('أرقام مشروعك', 'indicators');
 
     // «مصادر صافي القيمة» من صف المركز المالي — رجوعها إلى المركز.
-    await press(screen.getByRole('link', { name: 'صافي قيمة المشروع' }));
+    await press(screen.getByRole('link', { name: 'قيمة مشروعك' }));
     await act(async () => {
       await new Promise((r) => setTimeout(r, 200));
     });
-    await press(screen.getByRole('button', { name: 'مصادر صافي القيمة' }));
+    await press(screen.getByRole('button', { name: 'من أين جاءت قيمة مشروعك' }));
     await act(async () => {
       await new Promise((r) => setTimeout(r, 200));
     });
     expect(document.querySelector('[data-sim-screen-body="netWorthSources"]')).toBeTruthy();
-    await back('المركز المالي', 'financialPosition');
+    await back('ما لك وما عليك', 'financialPosition');
   }, 30000);
 
   test('البند 3 (القرار 85 §2.8): «ينقصك …» تحت الصفر بلا «−» — الوحدة مرة واحدة بعد الرقم', async () => {
@@ -164,14 +164,14 @@ describe('فحوص المنسق على لوحة المؤشرات (23/12/2026)', 
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
-    await press(screen.getByRole('button', { name: 'لوحة المؤشرات' }));
+    await press(screen.getByRole('button', { name: 'أرقام مشروعك' }));
     await act(async () => {
       await new Promise((r) => setTimeout(r, 200));
     });
     expect(document.querySelector('[data-sim-screen-body="indicators"]')).toBeTruthy();
     // البذرة تحت الصفر — الجملة بلا كلمتي الجهة، والكلمة البديلة مكانها
     const sentence = [...document.querySelectorAll('.mds-insight-card-sentence')].find((el) =>
-      (el.textContent ?? '').includes('صافي قيمة المشروع'),
+      (el.textContent ?? '').includes('قيمة مشروعك'),
     );
     expect(sentence).toBeTruthy();
     const text = sentence!.textContent ?? '';
@@ -199,6 +199,6 @@ describe('فحوص المنسق على لوحة المؤشرات (23/12/2026)', 
     });
     expect(document.querySelector('[data-sim-screen-body="finance"]')).toBeTruthy();
     expect(document.querySelector('.sim-finance-indicators-row')).toBeNull();
-    expect(screen.queryByText('لوحة المؤشرات')).toBeNull();
+    expect(screen.queryByText('أرقام مشروعك')).toBeNull();
   }, 30000);
 });

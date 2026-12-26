@@ -15,6 +15,7 @@ import {
   Button,
   Checkbox,
   Disclosure,
+  FilterChips,
   ObjectRow,
   GoogleSignInSlot,
   InlineBanner,
@@ -566,20 +567,23 @@ function LocationSheet({ id, onDismiss }: { id: string; onDismiss: () => void })
           value={query}
           onChange={setQuery}
         />
-        {/* سطر المختار رقائق بـ«✕» (2.2.3 — يظهر حين في الاختيار شيء). */}
+        {/* سطر المختار رقائق بـ«✕» (2.2.3 — يظهر حين في الاختيار شيء).
+            نُقل إلى المكتبة (بند TRANSFER-CLEANUP لرقاقة المختار أُغلق):
+            خيار layout="applied" في FilterChips نفسه — الرقاقة تُزال
+            بضغطها، والصف يلفّ أسطراً ولا يتمرر، والشكل كما قيس قبل
+            النقل وبعده سواء. حاشية الصف من ورقة الموقع نفسها. */}
         {(mode === 'filter' || mode === 'cities') && selected.length > 0 ? (
-          <div className="sim-location-chips" role="group" aria-label={MK.location.selectedChips}>
-            {selected.map((k) => (
-              <button
-                key={k}
-                type="button"
-                className="sim-location-chip"
-                onClick={() => pickValue(k, false)}
-                aria-label={MK.location.removeArea(k.includes(':') ? k.split(':').reverse().join('، ') : k)}
-              >
-                {k.includes(':') ? k.split(':').reverse().join('، ') : k} ✕
-              </button>
-            ))}
+          <div className="sim-location-selected">
+            <FilterChips
+              layout="applied"
+              label={MK.location.selectedChips}
+              leading={selected.map((k) => ({
+                value: k,
+                label: k.includes(':') ? k.split(':').reverse().join('، ') : k,
+              }))}
+              value={selected}
+              onChange={(next) => setSelected(next)}
+            />
           </div>
         ) : null}
         {/* الصفحة الثانية داخلية: زر رجوع الصفحة ثم اسمها (2.1.12) —

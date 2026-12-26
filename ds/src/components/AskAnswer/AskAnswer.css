@@ -41,6 +41,9 @@
   flex-direction: row;
   flex-wrap: wrap;
   align-items: flex-start;
+  /* column-gap هنا فجوة صف flex لا أعمدة متعددة — تعطيل السطر بنمط
+     الملف نفسه (scrollbar-width أعلاه). */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
   column-gap: var(--mds-space-8);
   row-gap: var(--mds-layout-row-gap);
 }
@@ -51,16 +54,11 @@
   margin-block-end: 0;
 }
 
-.mds-ask-answer--mark > .mds-ask-answer-body {
-  flex: 1 1 60%;
-  min-inline-size: 0;
-}
-
-.mds-ask-answer--mark > .mds-ask-actions,
-.mds-ask-answer--mark > .mds-ask-suggestions {
-  flex-basis: 100%;
-}
-
+/* NOTE (الترتيب — 75ز4/ف38/162): قاعدة الأساس قبل قواعد --mark
+   أدناه: عقد 75(ز4) وف38/162 يقرأ أول قاعدة نصياً من رأس الملف
+   (regex أول ظهور) وقواعد --mark تنتهي بنفس النص فتُقرأ هي — فالأساس
+   أولًا. شكلي وحده: خصوصية --mark (0,2,0) تبقى أقوى والقيمة المشتركة
+   (min-inline-size) واحدة في الاثنتين — لا أثر مرئيًا. */
 /* The body: paragraphs 12 apart (§7.4 item 2) — children space
    themselves; Money stays LTR-isolated on its own. 75(ز4): the answer
    text is type.body itself at the long-reading line (16/26) — explicit,
@@ -131,6 +129,16 @@
 /* 162 (ف38): الرقاقة هدف التوقف — حافتها تقف على خط هامش المحتوى. */
 .mds-ask-suggestions > * {
   scroll-snap-align: start;
+}
+
+.mds-ask-answer--mark > .mds-ask-answer-body {
+  flex: 1 1 60%;
+  min-inline-size: 0;
+}
+
+.mds-ask-answer--mark > .mds-ask-actions,
+.mds-ask-answer--mark > .mds-ask-suggestions {
+  flex-basis: 100%;
 }
 
 @keyframes mds-ask-suggestions-in {

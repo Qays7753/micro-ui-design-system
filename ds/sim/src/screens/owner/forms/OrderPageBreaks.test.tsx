@@ -189,11 +189,11 @@ describe('أعطال صفحة الطلب — conf90', () => {
     // السجل المالي مشروعة (قبض) فلا تُفحص.
     const paySection = [...document.querySelectorAll('.mds-section')].find((e) => (e.querySelector('.mds-section-title')?.textContent ?? '') === 'الدفع');
     const payText = paySection?.textContent ?? '';
-    expect(payText).not.toContain('مستحق للعميل');
+    expect(payText).not.toContain('مستحق للزبون');
     // ولا صف معكوس بإشارة + في أي قسم غير السجل المالي
     const sections = [...document.querySelectorAll('.mds-section')].filter((e) => (e.querySelector('.mds-section-title')?.textContent ?? '') !== 'السجل المالي');
     for (const sec of sections) {
-      expect(sec.textContent ?? '').not.toMatch(/مستحق للعميل\s*\+/);
+      expect(sec.textContent ?? '').not.toMatch(/مستحق للزبون\s*\+/);
     }
     // ولخط رد مفتوح يظهر بلا إشارة + (يُختبر بتركيب دين customerRefund)
     cleanup();
@@ -218,8 +218,8 @@ describe('أعطال صفحة الطلب — conf90', () => {
     });
     await settle();
     const panel2 = document.querySelector('.mds-sheet-panel')?.textContent ?? '';
-    if (panel2.includes('مستحق للعميل')) {
-      expect(panel2).not.toMatch(/مستحق للعميل\s*\+/);
+    if (panel2.includes('مستحق للزبون')) {
+      expect(panel2).not.toMatch(/مستحق للزبون\s*\+/);
     }
   });
 

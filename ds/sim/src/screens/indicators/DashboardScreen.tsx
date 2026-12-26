@@ -172,13 +172,13 @@ export function IndicatorDashboardScreen() {
      للموضعين (مستخدم جديد وغيره) فلا يفترقان. */
   const netWorthSentence: ReadonlyArray<string | InsightSentencePart> = hidden
     ? nw.netWorth === null
-      ? ['إذا حصّلت مستحقاتك وسددت التزاماتك، صافي قيمة المشروع غير معروف حتى المطابقة']
+      ? ['إذا حصّلت مستحقاتك وسددت التزاماتك، قيمة مشروعك غير معروف. راجع فلوسك']
       : [
-          'إذا حصّلت مستحقاتك وسددت التزاماتك، صافي قيمة المشروع ',
+          'إذا حصّلت مستحقاتك وسددت التزاماتك، قيمة مشروعك ',
           { money: moneyText(nw.netWorth < 0 ? -nw.netWorth : nw.netWorth) },
         ]
     : nw.netWorth === null
-      ? ['إذا حصّلت مستحقاتك وسددت التزاماتك، يتبقى لك غير معروف حتى المطابقة']
+      ? ['إذا حصّلت مستحقاتك وسددت التزاماتك، يتبقى لك غير معروف. راجع فلوسك']
       : nw.netWorth < 0
         ? [
             'إذا حصّلت مستحقاتك وسددت التزاماتك، ينقصك ',
@@ -229,7 +229,7 @@ export function IndicatorDashboardScreen() {
 
   return (
     <div className="sim-screen" data-sim-screen-body="indicators">
-      <ContextBarShell variant="sub" title="لوحة المؤشرات" backTo={prevName} />
+      <ContextBarShell variant="sub" title="أرقام مشروعك" backTo={prevName} />
       <div className="sim-screen__body">
         {/* §3.1: الفترة فوق البطل — تتمرر مع الصفحة، والاختيار محفوظ
             (معيار 8) في الحالة المخزنة. */}
@@ -244,13 +244,13 @@ export function IndicatorDashboardScreen() {
             {/* §3.7: مستخدم جديد — بلا فترة: EmptyState بأيقونة insights
                 وزر «سجّل بيعاً» يفتح ورقة البيع نفسها، ثم «وضعك الآن» (10). */}
             <EmptyState
-              label="سجّل أول عملية بيع، وستظهر مؤشراتك هنا"
+              label="سجّل أول عملية بيع، وستظهر أرقامك هنا"
               icon={<InsightsIcon size={24} />}
               trailing={<Button onPress={() => dispatch({ type: 'ui/openSheet', id: 'saleOrder' })}>سجّل بيعاً</Button>}
             />
             <Section label="وضعك الآن">
               <InsightCard
-                title="صافي قيمة المشروع"
+                title="قيمة مشروعك"
                 note="حتى اليوم، ولا يتغير مع الفترة."
                 expandable="navigate"
                 onNavigate={() => dispatch({ type: 'ui/navigate', screen: 'financialPosition', kind: 'forward' })}
@@ -282,7 +282,7 @@ export function IndicatorDashboardScreen() {
               data-primary=""
               /* القرار 85 §5/ف12: على البطاقة الغامقة «خسارتك» مكان التسمية
                  والرقم أبيض بلا «−» دائماً (§2.6) — الشارة تتكلم. */
-              label={f.netProfit < 0 ? 'خسارتك' : 'صافي ربحك'}
+              label={f.netProfit < 0 ? 'خسارتك' : 'ربحك'}
               value={hidden ? '••••' : moneyText(Math.abs(f.netProfit))}
               trailing="د"
               direction={direction}
@@ -290,7 +290,7 @@ export function IndicatorDashboardScreen() {
             />
             {periodEmpty ? (
               <Surface className="sim-indicators-empty-period">
-                <p className="mds-type-body">لا توجد بيانات لهذه الفترة</p>
+                <p className="mds-type-body">لا شيء مسجّل في هذه الفترة</p>
               </Surface>
             ) : (
               <>
@@ -300,7 +300,7 @@ export function IndicatorDashboardScreen() {
                     {f.incomplete ? (
                       <p className="mds-type-caption sim-indicator-line sim-indicator-line--incomplete">
                         <ClockIcon size={14} />
-                        <span>بيانات غير مكتملة</span>
+                        <span>تسجيلك ناقص</span>
                       </p>
                     ) : null}
                     {f.unexplained !== 0 ? (
@@ -391,7 +391,7 @@ export function IndicatorDashboardScreen() {
                     المبلغ أولاً ووحدته من Money نفسها، ثم « ربح متوقع» نصاً. */}
                 {topProfit.length > 0 ? (
                   <InsightCard
-                    title="الأعلى ربحاً"
+                    title="الأكثر ربحاً"
                     note="حسب تكلفة منتجاتك"
                     expandable="navigate"
                     onNavigate={() => setSheet('profit')}
@@ -418,7 +418,7 @@ export function IndicatorDashboardScreen() {
                       : 'ربحك سنة بسنة'
                 }
                 action={{
-                  label: 'قائمة الدخل',
+                  label: 'كيف حُسب ربحك',
                   onPress: () => dispatch({ type: 'ui/navigate', screen: 'incomeList', kind: 'forward' }),
                 }}
               >
@@ -430,7 +430,7 @@ export function IndicatorDashboardScreen() {
               <Surface density="list">
                 <ObjectRow
                   leading={false}
-                  label="قائمة الدخل"
+                  label="كيف حُسب ربحك"
                   trailing={
                     <span className="mds-type-caption">
                       {periodTitleOf(period, SIM_TODAY)}
@@ -444,7 +444,7 @@ export function IndicatorDashboardScreen() {
             {/* §3.3-10: «وضعك الآن» — صافي القيمة آخراً لا يتغير مع الفترة. */}
             <Section label="وضعك الآن">
               <InsightCard
-                title="صافي قيمة المشروع"
+                title="قيمة مشروعك"
                 note="حتى اليوم، ولا يتغير مع الفترة."
                 expandable="navigate"
                 onNavigate={() => dispatch({ type: 'ui/navigate', screen: 'financialPosition', kind: 'forward' })}
@@ -475,7 +475,7 @@ export function IndicatorDashboardScreen() {
           الفترة، أول خمسة ChartRanked والباقي ObjectRow بترتيب تنازلي. */}
       {sheet === 'sales' ? (
         <AllSheet
-          title="الأعلى مبيعاً"
+          title="الأكثر مبيعاً"
           period={periodTitleOf(period, SIM_TODAY)}
           onClose={() => setSheet(null)}
         >
@@ -523,7 +523,7 @@ export function IndicatorDashboardScreen() {
       ) : null}
       {sheet === 'profit' ? (
         <AllSheet
-          title="الأعلى ربحاً"
+          title="الأكثر ربحاً"
           period={periodTitleOf(period, SIM_TODAY)}
           note="حسب تكلفة منتجاتك"
           onClose={() => setSheet(null)}

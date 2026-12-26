@@ -1,16 +1,16 @@
 /**
- * Toast — the bottom feedback bar (BRIEF 23.12, 23.17) and the top
- * notification card (micro-r4/1-notifications §6, batch 0.21.0).
+ * Toast — the bottom feedback bar (BRIEF 23.12, 23.17).
  *
- * - Bottom (default): fixed above the bars at toast-offset; the timer is
- *   3000ms, or 5000ms with an action; it pauses while focus is inside the
- *   toast. Polite role=status. The app keeps ONE toast: rendering a new
- *   label replaces the old (23.12 «الجديد يحل محل القديم»).
- * - `placement="top"`† (§6): the white card dropping from the top for
- *   FIVE seconds — the 44 media, the sentence (two lines max) and the
- *   context line under it, NO buttons. The press opens its screen and
- *   the swipe up hides it: both ride the host's own handlers through
- *   the standard pass-throughs (the card itself stays a polite status).
+ * Fixed above the bars at toast-offset; the timer is 3000ms, or 5000ms
+ * with an action; it pauses while focus is inside the toast. Polite
+ * role=status. The app keeps ONE toast: rendering a new label replaces
+ * the old (23.12 «الجديد يحل محل القديم»).
+ *
+ * micro-r4/1-notifications §6 (دفعة 0.21.0) — the top notification
+ * card — moved to its OWN component `NotificationBanner`
+ * (micro-r5/2-notifications-search، القرار 91: النسخ أولاً); the
+ * `top` placement was deleted from here with it, together with its
+ * `caption` and `media` slots.
  */
 import { useEffect, useRef } from 'react';
 import type { ToastProps } from './Toast.types';
@@ -18,10 +18,7 @@ import './Toast.css';
 
 export function Toast({
   label,
-  caption,
-  media,
   trailing,
-  placement = 'bottom',
   onDismiss,
   className,
   id,
@@ -32,9 +29,8 @@ export function Toast({
   const timer = useRef<number | null>(null);
   const remaining = useRef<number>(0);
   const startedAt = useRef<number>(0);
-  // §6: the top card stays five seconds; the bottom bar 3000ms, or
-  // 5000ms with «تراجع» (23.12).
-  const duration = placement === 'top' ? 5000 : trailing ? 5000 : 3000;
+  // 3000ms, or 5000ms with «تراجع» (23.12).
+  const duration = trailing ? 5000 : 3000;
 
   useEffect(() => {
     remaining.current = duration;
@@ -60,13 +56,7 @@ export function Toast({
     timer.current = window.setTimeout(() => onDismiss?.(), Math.max(0, remaining.current));
   };
 
-  const classes = [
-    'mds-toast',
-    placement === 'top' ? 'mds-toast--top' : '',
-    className,
-  ]
-    .filter(Boolean)
-    .join(' ');
+  const classes = ['mds-toast', className].filter(Boolean).join(' ');
 
   return (
     <div
@@ -80,17 +70,7 @@ export function Toast({
       data-ds-check="toast"
       {...rest}
     >
-      {media ? <span className="mds-toast-media">{media}</span> : null}
-      {placement === 'top' ? (
-        <span className="mds-toast-top-text">
-          <span className="mds-toast-top-line">{label}</span>
-          {/* §6: the context line UNDER the sentence — «المنتج أولاً ثم
-              المكان أو الموعد». */}
-          {caption ? <span className="mds-toast-caption">{caption}</span> : null}
-        </span>
-      ) : (
-        <span className="mds-toast-text mds-clamp-2">{label}</span>
-      )}
+      <span className="mds-toast-text mds-clamp-2">{label}</span>
       {trailing ? <span className="mds-toast-action">{trailing}</span> : null}
     </div>
   );

@@ -68,7 +68,7 @@ export const APPLY_VEHICLES: readonly { value: string; label: string; caption?: 
 export const APPLY_STEPS: readonly string[] = [
   'عنك',
   'سيارتك',
-  'وثائقك',
+  'أوراقك',
   'أين تعمل؟',
   'أسعارك',
   'خطوطك الثابتة',
@@ -183,7 +183,7 @@ export function DriverApplyStatusScreen() {
           <>
             <PageHeader label="طلبك لدى الإدارة" />
             <p className="sim-apply-line">
-              نراجع معلوماتك ووثائقك، ونتصل بك على هاتفك. يصلك إشعار بالنتيجة.
+              نراجع معلوماتك وأوراقك، ونتصل بك على هاتفك. يصلك إشعار بالنتيجة.
             </p>
             <Surface>
               <KeyValueList items={[{ label: 'رقمك كسائق', value: APPLY_NUMBER }]} />
@@ -497,7 +497,7 @@ function ApplyStepFields({
                   {draft.photo ? 'غيّر الصورة' : 'صوّر الآن'}
                 </Button>
                 <Button variant="text" size="sm" onPress={() => patch({ photo: true })}>
-                  {draft.photo ? 'الصورة مرفوعة' : 'اختر من الهاتف'}
+                  {draft.photo ? 'الصورة مرفوعة' : 'اختر من الصور'}
                 </Button>
               </div>
             </div>
@@ -610,7 +610,7 @@ function ApplyStepFields({
             <KeyValueList
               items={[
                 { label: 'عنك', value: `${draft.name || '—'} · ${draft.vehicleKind || '—'}` },
-                { label: 'وثائقك', value: draft.docs.id && draft.docs.license && draft.docs.vehicle ? 'الثلاث مرفوعة' : 'ناقصة' },
+                { label: 'أوراقك', value: draft.docs.id && draft.docs.license && draft.docs.vehicle ? 'الثلاث مرفوعة' : 'ناقصة' },
                 { label: 'أين تعمل', value: `${draft.governorate || '—'} · ${draft.provinces.join('، ') || '—'}` },
                 { label: 'أسعارك', value: draft.insidePrice != null ? `${moneyText(draft.insidePrice)} د داخل ${draft.governorate}` : '—' },
                 { label: 'يوم كامل', value: draft.fullDay.enabled ? moneyText(draft.fullDay.price ?? 0) : 'لا' },
