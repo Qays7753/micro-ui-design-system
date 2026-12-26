@@ -136,7 +136,7 @@ describe('S-مراجع — الشاشات المشتركة (خطة 1.4)', () => 
     );
     await enterRole('عمر الزعبي');
     // لافتة الانقطاع ظاهرة (G-07) — سطر واحد أول المحتوى.
-    expect(document.querySelector('.sim-status-banner')?.textContent).toContain('لا يوجد اتصال بالإنترنت');
+    expect(document.querySelector('.sim-status-banner')?.textContent).toContain('لا يوجد إنترنت');
     // حجز السائق المؤكد (B-20912) في تبويب «عملي» — قائمته فيها «بلّغ الإدارة».
     const workTab = screen.getAllByRole('tab').find((b) => b.textContent?.includes('عملي'))!;
     await press(workTab);

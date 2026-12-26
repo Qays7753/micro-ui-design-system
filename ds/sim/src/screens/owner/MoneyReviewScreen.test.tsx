@@ -391,7 +391,7 @@ describe('المدخلان — بطاقة العودة والتذكير الأس
       .map((r) => r.closest('label')?.querySelector('input') ?? r);
     for (const m of matches) await press(m);
     await press(screen.getByText('التالي'));
-    await waitFor(() => expect(screen.getByText('اكتملت المطابقة')).toBeTruthy());
+    await waitFor(() => expect(screen.getByText('فلوسك مطابقة')).toBeTruthy());
     await press(screen.getByText('حسناً'));
     // البطاقة من «مشروعي الآن» وجملة الانقطاع من الشاشة — كلاهما بعد
     // إكمال المراجعة (تبقى حتى إكمال الخطوات ثم تختفي).
@@ -522,7 +522,7 @@ describe('ق2 — ثبات الجلسة: ما أُجيب يبقى والعدد �
       .map((r) => r.closest('label')?.querySelector('input') ?? r);
     for (const m of matches) await press(m);
     await press(screen.getByText('التالي'));
-    await waitFor(() => expect(screen.getByText('اكتملت المطابقة')).toBeTruthy());
+    await waitFor(() => expect(screen.getByText('فلوسك مطابقة')).toBeTruthy());
     await press(screen.getByText('حسناً'));
     // مراجعة جديدة نظيفة (§3.4): الأجوبة مُسحت — الطلب عاد بلا جواب
     // (ما زال فات موعده) والديون كذلك، والجلسة الجديدة تبدأ من الصفر

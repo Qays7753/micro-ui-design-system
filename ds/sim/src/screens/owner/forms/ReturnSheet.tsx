@@ -59,7 +59,7 @@ export function ReturnSheet({ orderId, onDone }: { orderId: string; onDone: () =
               setAmountText(v);
               setError(null);
             }}
-            caption={`صافي إيراد الطلب ${fmt(netRevenue)} د${outstanding > 0 ? ` · المتبقي على العميل ${dinarText(fmt(outstanding))}` : ''}`}
+            caption={`صافي إيراد الطلب ${fmt(netRevenue)} د${outstanding > 0 ? ` · المتبقي على الزبون ${dinarText(fmt(outstanding))}` : ''}`}
           />
           {hasOutstanding ? (
             <>

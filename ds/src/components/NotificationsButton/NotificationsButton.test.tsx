@@ -1,11 +1,10 @@
-import { render, fireEvent, act, cleanup } from '@testing-library/react';
+import { render, fireEvent, cleanup } from '@testing-library/react';
 import { describe, expect, it, vi, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { t, pluralNouns } from '../../i18n/ar';
 import { pluralAr } from '../../i18n/plural';
 import { NotificationsButton } from './NotificationsButton';
-import { getToken } from '../../tokens/tokens';
 import { NotificationsButtonStates } from './NotificationsButton.states';
 
 afterEach(cleanup);
@@ -61,61 +60,15 @@ describe('NotificationsButton (BRIEF 9.1, 23.24(2))', () => {
   });
 });
 
-describe('NotificationsButton variant="count" (micro-r4/1-notifications §2)', () => {
-  it('renders the tile 40 with the bell 22 and the count circle with the number', () => {
-    const { container } = render(<NotificationsButton variant="count" value={3} onPress={() => {}} />);
-    const btn = container.querySelector('.mds-notifications-button--count') as HTMLElement;
-    expect(btn).not.toBeNull();
-    expect(btn.querySelector('.mds-notifications-tile')).not.toBeNull();
-    expect(btn.querySelector('.mds-notifications-bell')).not.toBeNull();
-    const count = btn.querySelector('.mds-notifications-count') as HTMLElement;
-    expect(count.textContent).toBe('3');
-    expect(count.getAttribute('aria-hidden')).toBe('true');
-  });
-
-  it('shows «9+» above nine (§2)', () => {
-    const { container } = render(<NotificationsButton variant="count" value={12} onPress={() => {}} />);
-    expect(container.querySelector('.mds-notifications-count')?.textContent).toBe('9+');
-  });
-
-  it('at zero the circle hides and the name stays plain', () => {
-    const { container } = render(<NotificationsButton variant="count" onPress={() => {}} />);
-    const btn = container.querySelector('.mds-notifications-button--count') as HTMLElement;
-    expect(btn.querySelector('.mds-notifications-count')).toBeNull();
-    expect(btn.getAttribute('aria-label')).toBe(t('sr.notifications'));
-  });
-
-  it('the reader hears the NEW count: «الإشعارات، 3 جديدة» (§2)', () => {
-    const { container } = render(<NotificationsButton variant="count" value={3} onPress={() => {}} />);
-    const btn = container.querySelector('.mds-notifications-button--count') as HTMLElement;
-    expect(btn.getAttribute('aria-label')).toBe(
-      t('sr.notificationsCount', { counted: pluralAr(3, pluralNouns.newNotifications) }),
-    );
-  });
-
-  it('a notification ARRIVING swings the bell once (motion.bell-swing)', async () => {
-    const { container, rerender } = render(<NotificationsButton variant="count" value={2} onPress={() => {}} />);
-    expect(container.querySelector('.mds-notifications-bell--swing')).toBeNull();
-    await act(async () => {
-      rerender(<NotificationsButton variant="count" value={3} onPress={() => {}} />);
-      // the swing arms on the arrival tick (the one-shot class restarts
-      // through the state so a re-arrival re-arms it)
-      await new Promise((r) => setTimeout(r, 30));
-    });
-    expect(container.querySelector('.mds-notifications-bell--swing')).not.toBeNull();
-    // the swing drops after the token's own duration — one swing, re-armed
-    const ms = getToken('motion.bell-swing.ms');
-    await act(async () => {
-      await new Promise((r) => setTimeout(r, ms + 120));
-    });
-    expect(container.querySelector('.mds-notifications-bell--swing')).toBeNull();
-  });
-
-  it('the swing rides the token and reduced motion never starts it (§2)', async () => {
+describe('micro-r4/1 §2 count — the deleted variant (moved to NotificationsBell)', () => {
+  it('no count classes or states remain in the component', () => {
     const css = readFileSync(join(__dirname, 'NotificationsButton.css'), 'utf8');
-    expect(css).toContain('var(--mds-motion-bell-swing-ms)');
-    expect(css).toContain('var(--mds-motion-bell-swing-from-deg)');
-    expect(css).toContain('@media (prefers-reduced-motion: reduce)');
-    expect(NotificationsButtonStates).toContain('countVariant');
+    expect(css).not.toContain('.mds-notifications-count');
+    expect(css).not.toContain('.mds-notifications-tile');
+    expect(css).not.toContain('.mds-notifications-bell');
+    expect(NotificationsButtonStates).not.toContain('countVariant');
+    expect(NotificationsButtonStates).not.toContain('countNinePlus');
+    expect(NotificationsButtonStates).not.toContain('swingOnArrival');
   });
 });
+

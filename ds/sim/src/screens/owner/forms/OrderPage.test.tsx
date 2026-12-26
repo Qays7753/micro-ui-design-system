@@ -110,7 +110,7 @@ describe('P-21 — صفحة الطلب: الأقسام بترتيب المرجع
     // 1. الرأس: اسم العميل والحالة
     expect(screen.getAllByText('سلمى الحوراني').length).toBeGreaterThanOrEqual(1);
     expect(document.querySelectorAll('.mds-status-badge').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText('مجدول').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('قادم').length).toBeGreaterThanOrEqual(1);
     // 2. الدفع: «المدفوع 20.000 من 45.000» بمكوّن PaymentProgress
     const prog = document.querySelector('[data-ds-check="payment-progress"]');
     expect(prog).toBeTruthy();

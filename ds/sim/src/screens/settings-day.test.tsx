@@ -66,9 +66,9 @@ describe('صفحات الإعدادات الثلاث (ACCOUNT-PANEL-1.0 §6)', (
     await openSettings('إعدادات التطبيق');
     expect(document.querySelector('[data-sim-settings-page="إعدادات التطبيق"]')).toBeTruthy();
     expect(screen.getByText('ابدأ والمبالغ مخفية')).toBeTruthy();
-    expect(screen.getByText('حول مايكرو')).toBeTruthy(); // قرار 73و
+    expect(screen.getByText('عن مايكرو')).toBeTruthy(); // قرار 73و
     // jsdom ليس مثبّتًا: صف التثبيت ظاهر ويفتح ورقة الخطوات
-    await press(screen.getByText('ثبّت مايكرو على هاتفك').closest('button')!); // قرار 73و
+    await press(screen.getByText('نزّل مايكرو على هاتفك').closest('button')!); // قرار 73و
     expect(screen.getByText(/افتح مايكرو في متصفح الهاتف/)).toBeTruthy();
     // «جرّب الإشعار» يظهر Toast المكتبة (عنوان القسم والصف يحملان الاسم)
     const notifRow = screen.getAllByText('الإشعارات').map((e) => e.closest('button')).find(Boolean)!;
