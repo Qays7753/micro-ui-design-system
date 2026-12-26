@@ -60,7 +60,7 @@ function Probe() {
 }
 
 /** الكلام المجهز للسيناريو الافتراضي (expense). */
-const SCRIPT = 'سجّل مصروف 3 دنانير مواصلات من درج الكاش';
+const SCRIPT = 'سجّل مصروف 3 دنانير مواصلات من الكاش';
 const SCRIPT_MS = VOICE_FIRST_WORD_MS + VOICE_WORD_GAP_MS * (SCRIPT.split(' ').length - 1) + 100;
 
 /** تركيب الشاشة (كما يفعل ui/openSheet 'ask' مباشرة) مع أفعال تُرسل عند
@@ -210,7 +210,7 @@ describe('الضغطة الطويلة (القرار 86 — voice.ts)', () => {
       </SimProvider>,
     );
     // جولة أولى: أرسل سؤالاً وأغلق المحادثة والجواب معلّق في المخزن
-    typeAndSend('كم رصيد درج الكاش؟');
+    typeAndSend('كم رصيد الكاش؟');
     await settle(200);
     expect(probe!.ui.askPending).not.toBeNull();
     // إغلاق المحادثة (الورقة) — الجواب المعلق يعبر إغلاقها (ت17)
