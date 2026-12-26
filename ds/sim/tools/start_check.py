@@ -3,12 +3,12 @@
 """start_check — دليل ثابت لشاشات رحلة الدخول (لا قراءة بالعين).
 
 يفتح الشاشات الـ16 على 390×844 و360×780 و360×640 ويفحص:
-  1. «تجاوز»: يسار الشاشة، أسفله عند قاع النافذة، ويستقبل
-     الضغط فعلاً (elementFromPoint).
+  1. «تجاوز» عائم أعلى الشاشة يمينًا: لمس 44، بعده عن اليمين
+     16 (ومعه الرجوع 72 وفاصل 8)، ويستقبل الضغط فعلاً.
   2. الزر الأساسي بعرض 342 على 390 (الشاشات ذات FixedBottom
-     primary، عدا الترحيب J01/J02/J10 وJ07 وJ11 وJ12)، وأسفله
-     مع روابطه فوق الشريط مباشرة.
-  3. لا زر ولا رابط ولا نص يقع تحت الشريط أو خارج النافذة.
+     primary، عدا الترحيب J01/J02/J10 وJ07 وJ11 وJ12)، مثبتًا
+     في قاع الشاشة كما في النموذج.
+  3. لا زر ولا رابط ولا نص يقع خارج النافذة.
      J05 وJ07 وحدهما يمرران المحتوى (scroll)، وزر J05 ثابت.
   4. زر الرجوع يمينًا في J03/J04/J05/J06/J08/J16.
   5. لا نص مقصوص ب«…» إلا اسم المشروع الطويل (J06).
@@ -68,16 +68,34 @@ CHECK_JS = """(j) => {
   const out = { vw, vh, fails: [] };
   const f = (msg) => out.fails.push(msg);
 
-  // ── 1. «تجاوز» ────────────────────────────────────────
+  // ── 1. «تجاوز» زر عائم أعلى الشاشة يمينًا (قرار المالك) ──
   const skip = document.querySelector('.sim-start-skip');
-  const bar = document.querySelector('[data-sim-bar]');
+  const bar = null; // شريط المحاكاة أُلغي — الشاشة كلها للتصميم.
+  const barTop = vh;
   if (!skip) f('لا زر «تجاوز»');
   else {
     const r = skip.getBoundingClientRect();
-    if (r.left > vw * 0.2) f('«تجاوز» ليس يسار الشاشة');
-    if (bar) {
-      const br = bar.getBoundingClientRect();
-      if (Math.abs(br.bottom - vh) > 2) f('الشريط ليس عند قاع النافذة');
+    // منطقة لمس 44 وبعده عن اليمين 16 (ومعه الرجوع 72) وأعلى 100.
+    if (Math.round(r.width) !== 44 || Math.round(r.height) !== 44) {
+      f('منطقة لمس «تجاوز» ' + Math.round(r.width) + '×' + Math.round(r.height) + ' لا 44×44');
+    }
+    const fromRight = Math.round(vw - r.right);
+    const withBack = skip.classList.contains('sim-start-skip--with-back');
+    if (fromRight !== (withBack ? 72 : 16)) {
+      f('«تجاوز» بعده عن اليمين ' + fromRight + ' لا ' + (withBack ? 72 : 16));
+    }
+    if (r.top > 100 || r.top < 0) f('«تجاوز» ليس أعلى الشاشة');
+    if (withBack) {
+      // على خط واحد مع زر الرجوع وإلى يساره بمسافة 8.
+      const back = document.querySelector('.sim-start-back, .sim-start-backflow');
+      if (back) {
+        const br = back.getBoundingClientRect();
+        const gap = Math.round(br.left - r.right);
+        if (gap !== 8) f('فاصل «تجاوز» عن الرجوع ' + gap + ' لا 8');
+        if (Math.abs(r.top + 22 - (br.top + br.height / 2)) > 3) {
+          f('«تجاوز» ليس على خط زر الرجوع');
+        }
+      }
     }
     const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
     const hit = document.elementFromPoint(cx, cy);
@@ -94,15 +112,10 @@ CHECK_JS = """(j) => {
     if (vw === 390 && Math.round(r.width) !== 342) {
       f('عرض الزر ' + Math.round(r.width) + ' لا 342');
     }
-    if (bar) {
-      const br = bar.getBoundingClientRect();
-      if (r.bottom > br.top + 1) f('الزر تحت الشريط');
-    }
     if (r.bottom > vh + 1) f('الزر خارج النافذة');
   }
 
-  // ── 3. لا زر/رابط/نص تحت الشريط أو خارج النافذة ────────
-  const barTop = bar ? bar.getBoundingClientRect().top : vh;
+  // ── 3. لا زر/رابط/نص خارج النافذة ──────────────────────
   const scrollEls = [...document.querySelectorAll('.sim-start-scroll')];
   const under = (el) => {
     let n = el;
@@ -119,10 +132,6 @@ CHECK_JS = """(j) => {
     if (r.width === 0 || r.height === 0) continue;
     if (!el.textContent.trim()) continue;
     if (!under(el)) continue; // داخل منطقة تمرير معتمدة
-    if (r.bottom > barTop + 1 && !el.contains(skip)) {
-      f('نص/زر تحت الشريط: ' + el.textContent.trim().slice(0, 18));
-      break;
-    }
     if (r.top < -1 || r.bottom > vh + 1) {
       f('نص/زر خارج النافذة عموديًا: ' + el.textContent.trim().slice(0, 18));
       break;
@@ -135,7 +144,6 @@ CHECK_JS = """(j) => {
   if (back) {
     const r = back.getBoundingClientRect();
     if (r.left < vw * 0.4) f('زر الرجوع ليس يمينًا');
-    if (r.bottom > barTop + 1) f('زر الرجوع تحت الشريط');
     if (r.top < -1) f('زر الرجوع خارج النافذة');
   }
 
@@ -182,24 +190,6 @@ CHECK_JS = """(j) => {
       if (texts.length) {
         f('نص خلف الزر المثبت: ' + texts[0].textContent.trim().slice(0, 18));
       }
-    }
-  }
-
-  // ── 7. لا فراغ يزيد على 60 فوق شريط «تجاوز» (J13/J14/J15
-  //      على 390) — الرسم يأخذ الباقي بعد المحتوى (النموذج).
-  if (vw === 390 && ['J13', 'J14', 'J15'].includes(j)) {
-    if (bar) {
-      const br = bar.getBoundingClientRect();
-      let maxBottom = 0;
-      for (const el of document.querySelectorAll(
-        '.sim-start [role="img"], .sim-start-body > *, .sim-start-body *')) {
-        const r = el.getBoundingClientRect();
-        if (r.height === 0) continue;
-        if (bar.contains(el)) continue;
-        if (r.bottom <= br.top + 1 && r.bottom > maxBottom) maxBottom = r.bottom;
-      }
-      const gap = br.top - maxBottom;
-      if (gap > 60) f('فراغ ' + Math.round(gap) + ' فوق شريط «تجاوز»');
     }
   }
 
