@@ -10,6 +10,7 @@ import {
   AmountField,
   BeforeAfter,
   Button,
+  SegmentedControl,
   Money,
   MovementRow,
   Sheet,
@@ -167,18 +168,29 @@ export function EditMovementSheet({ id, onDismiss }: { id: string; onDismiss: ()
 
   return (
     <Sheet label={`عدّل ${EDIT_WORD[movement.op] ?? 'الحركة'}`} onDismiss={onDismiss}>
-      {/* V02: المبلغ، ومن أين؟، ومتى؟ — والتاريخ يقرأ ولا يكتب هنا */}
-      <AmountField label="المبلغ" value={amount} onChange={setAmount} state={amountValid ? 'idle' : 'error'} caption={amountValid ? undefined : 'اكتب مبلغاً أكبر من صفر'} />
-      <div className="sim-sheet__gap" />
-      {movement.type !== 'transfer' ? (
-        <FundSegment label="من أين؟" value={fund} onChange={setFund} />
-      ) : null}
-      <div className="sim-sheet__gap" />
-      <div className="sim-edit-when-field">
-        <small>متى؟</small>
-        <div className="sim-edit-when-box">{dateDisplay(movement.date)}، {time12(movement.time)}</div>
+      {/* V02 (شكل النموذج data-ed): المبلغ، ثم «من أين؟» مفتاح المكتبة،
+          ثم «متى؟» صندوق بحد — والحقول بإيقاع النموذج (فرق حقل 12). */}
+      <div className="sim-edit-fields">
+        <AmountField label="المبلغ" value={amount} onChange={setAmount} state={amountValid ? 'idle' : 'error'} caption={amountValid ? undefined : 'اكتب مبلغاً أكبر من صفر'} />
+        {movement.type !== 'transfer' ? (
+          <div className="sim-edit-field">
+            <small>من أين؟</small>
+            <SegmentedControl
+              label="من أين؟"
+              leading={[
+                { value: 'cash', label: FUND_CARD_NAME.cash },
+                { value: 'account', label: FUND_CARD_NAME.account },
+              ]}
+              value={fund}
+              onChange={(v) => setFund(v as FundId)}
+            />
+          </div>
+        ) : null}
+        <div className="sim-edit-field">
+          <small>متى؟</small>
+          <div className="sim-edit-when-box">{dateDisplay(movement.date)}، {time12(movement.time)}</div>
+        </div>
       </div>
-      <div className="sim-sheet__gap" />
 
       {/* §1: لا يُحفظ شيء قبل أن ترى أثره — يتبدل مع كل رقم تكتبه */}
       <BeforeAfter
@@ -187,17 +199,19 @@ export function EditMovementSheet({ id, onDismiss }: { id: string; onDismiss: ()
         balancesHidden={state.amountsHidden}
         belowZeroHint="ربما نسيت تسجيل شيء دخل الكاش."
       />
-      <div className="sim-sheet__gap" />
-      <Button
-        variant="primary"
-        disabled={!amountValid || unchanged}
-        onPress={() => {
-          dispatch({ type: 'movement/edit', id, values: { amount: amountFils, fund, note } });
-          onDismiss();
-        }}
-      >
-        احفظ التعديل
-      </Button>
+      {/* V02 (.act): زر الحفظ في الشريط السفلي الأبيض */}
+      <div className="sim-edit-act">
+        <Button
+          variant="primary"
+          disabled={!amountValid || unchanged}
+          onPress={() => {
+            dispatch({ type: 'movement/edit', id, values: { amount: amountFils, fund, note } });
+            onDismiss();
+          }}
+        >
+          احفظ التعديل
+        </Button>
+      </div>
     </Sheet>
   );
 }
@@ -242,8 +256,10 @@ export function CancelMovementSheet({ id, onDismiss }: { id: string; onDismiss: 
         <br />
         لا يمكن إرجاعها. إن احتجتها، سجّلها من جديد.
       </p>
-      <div className="sim-sheet__actions">
-        <Button variant="secondary" onPress={onDismiss}>رجوع</Button>
+      {/* V05 (.act): الزران بعرضين متساويين في الشريط السفلي الأبيض —
+          «رجوع» الثانوي على الأرضية البيضاء يأخذ حده تلقائياً (ت3). */}
+      <div className="sim-edit-act">
+        <Button variant="secondary" mode="canvas" onPress={onDismiss}>رجوع</Button>
         <Button variant="danger" onPress={() => { dispatch({ type: 'movement/cancel', id }); onDismiss(); }}>
           ألغِ الحركة
         </Button>
@@ -347,24 +363,4 @@ export function editBlockerOf(
  *  «فلوسك» نفسها، لا أسماء الجرد «درج الكاش»). */
 export const FUND_CARD_NAME: Record<FundId, string> = { cash: 'الكاش', account: 'الحساب' };
 
-/** منتقى الصندوق (V02: «من أين؟» — الكاش/الحساب). */
-function FundSegment({ label, value, onChange }: { label: string; value: FundId; onChange: (f: FundId) => void }) {
-  return (
-    <div className="sim-edit-funds" role="radiogroup" aria-label={label}>
-      <small>{label}</small>
-      <div className="sim-edit-funds__row">
-        {FUNDS.map((f) => (
-          <button
-            key={f.id}
-            type="button"
-            className={`sim-edit-fund ${value === f.id ? 'sim-edit-fund--on' : ''}`}
-            aria-pressed={value === f.id}
-            onClick={() => onChange(f.id)}
-          >
-            {FUND_CARD_NAME[f.id]}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
+

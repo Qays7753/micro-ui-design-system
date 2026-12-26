@@ -3024,53 +3024,31 @@ button.sim-later--tap {
   line-height: var(--mds-type-label-line);
 }
 
-.sim-edit-funds {
-  display: flex;
-  flex-direction: column;
-  gap: var(--mds-space-4);
-}
 
-.sim-edit-funds > small {
-  color: var(--mds-color-text-secondary);
-  font-size: var(--mds-type-label-size);
-  line-height: var(--mds-type-label-line);
-}
 
-.sim-edit-funds__row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--mds-space-8);
-}
-
-.sim-edit-fund {
-  min-block-size: var(--mds-size-touch-min);
-  border-radius: var(--mds-radius-md);
-  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
-  background: var(--mds-color-surface);
-  color: var(--mds-color-text-primary);
-  font: inherit;
-}
-
-.sim-edit-fund--on {
-  background: var(--mds-color-brand-selected-bg);
-  border-color: var(--mds-color-brand-selected-bg);
-  color: var(--mds-color-brand-text);
-  font-weight: 600;
-}
-
-.sim-sheet__actions {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  gap: var(--mds-space-8);
-}
-
-.sim-edit-details__actions {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  gap: var(--mds-space-8);
+/* V01/V02/V05 (.act في النموذج): الشريط السفلي الأبيض — فاصل شعري
+   فوقه وعرض كامل (يخرج من حشوة جسم الورقة) ويثبت أسفلها، والزران
+   بعرضين متساويين. */
+.sim-edit-act {
+  position: sticky;
+  bottom: calc(-1 * var(--mds-layout-sheet-padding));
+  margin-inline: calc(-1 * var(--mds-layout-sheet-padding));
+  margin-block-end: calc(-1 * var(--mds-layout-sheet-padding));
   margin-block-start: var(--mds-space-12);
+  padding: var(--mds-space-12) var(--mds-layout-sheet-padding);
+  background-color: var(--mds-color-surface);
+  border-top: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: var(--mds-space-8);
+}
+
+/* §2: «ألغِ الحركة» بحد ونص أحمر — زر المكتبة danger (شفاف بلا حد
+   أصلاً) يأخذ هنا أرضية بيضاء وحداً بشعرة الحافة (تركيب المحاكاة). */
+.sim-edit-act .mds-button--danger {
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
 }
 
 /* ═══ الصناديق (MICRO-FUNDS — خلف MONEY_NEXT_READY) — أنماط صفحة الثالث ═══ */
@@ -3142,14 +3120,21 @@ button.sim-later--tap {
   line-height: var(--mds-type-caption-line);
 }
 
-/* V02: «متى؟» صندوق ساكن كحقول النموذج (fd/in في النموذج) */
-.sim-edit-when-field {
+/* V02 (النموذج .fd/.in): «متى؟» صندوق ساكن بحد — 52 بارتفاعه وradius 12
+   وحد field، وحول الحقول فرق حقل 12 (.fd margin-bottom). */
+.sim-edit-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-12);
+}
+
+.sim-edit-field {
   display: flex;
   flex-direction: column;
   gap: var(--mds-space-4);
 }
 
-.sim-edit-when-field small {
+.sim-edit-field > small {
   color: var(--mds-color-text-secondary);
   font-size: var(--mds-type-label-size);
   line-height: var(--mds-type-label-line);
@@ -3158,22 +3143,55 @@ button.sim-later--tap {
 .sim-edit-when-box {
   display: flex;
   align-items: center;
-  block-size: var(--mds-size-amount-field);
-  padding: 0 var(--mds-space-12);
-  border: var(--mds-border-field) solid var(--mds-color-field-border);
+  block-size: var(--mds-size-button);
+  padding-inline: var(--mds-space-16);
+  border: var(--mds-border-field) solid var(--mds-color-border-field);
   border-radius: var(--mds-radius-md);
   background: var(--mds-color-surface);
   color: var(--mds-color-text-primary);
 }
 
-/* V01 (.ln في النموذج): سطر التفصيل — سطر واحد بفاصل شعري */
+/* ═══ V01 (MICRO-EDIT-MOVEMENT — شكل النموذج .bg/.ln/.act) ═══ */
+
+/* .bg: الدائرة بجانب المبلغ — تحت سطر العنوان */
+.sim-edit-amount {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-10);
+}
+
+.sim-edit-amount-icon {
+  display: inline-flex;
+  color: var(--mds-color-money-out);
+}
+
+.sim-edit-amount-value {
+  font-family: var(--mds-type-movement-detail-amount-font);
+  font-size: var(--mds-type-movement-detail-amount-size);
+  line-height: var(--mds-type-movement-detail-amount-line);
+  font-weight: var(--mds-type-movement-detail-amount-weight);
+}
+
+/* .ln: سطر التفصيل — سطر واحد بفاصل شعري فوق كل سطر (ارتفاع 44) */
+.sim-edit-lines {
+  margin-block-start: var(--mds-space-12);
+  padding: var(--mds-space-4) var(--mds-space-16);
+  background: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-md);
+}
+
 .sim-edit-ln {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--mds-space-12);
-  min-block-size: var(--mds-size-row-min);
+  min-block-size: var(--mds-size-movement-detail-row);
   border-top: var(--mds-border-hairline) solid var(--mds-color-line-table);
+}
+
+.sim-edit-ln:first-child {
+  border-top: 0;
 }
 
 .sim-edit-ln small {
@@ -3184,4 +3202,14 @@ button.sim-later--tap {
 
 .sim-edit-ln b {
   font-weight: 500;
+  text-align: end;
+}
+
+.sim-edit-ln--press {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border-start-start-radius: 0;
+  cursor: pointer;
 }

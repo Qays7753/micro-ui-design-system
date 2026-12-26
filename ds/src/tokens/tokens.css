@@ -309,11 +309,16 @@
   --mds-type-notification-notice-line: 1.3125rem;
   --mds-type-notification-row-line: 1.375rem;
   --mds-type-notifications-empty-line: 1.75rem;
+  --mds-type-movement-detail-amount-font: var(--mds-font-display);
+  --mds-type-movement-detail-amount-size: 1.875rem;
+  --mds-type-movement-detail-amount-line: 2.5rem;
+  --mds-type-movement-detail-amount-weight: 500;
 
   /* Spacing scale (BRIEF 7) — the only allowed spacing values. */
   --mds-space-2: 2px;
   --mds-space-4: 4px;
   --mds-space-8: 8px;
+  --mds-space-10: 10px;
   --mds-space-12: 12px;
   --mds-space-16: 16px;
   --mds-space-20: 20px;
@@ -663,6 +668,7 @@
   --mds-size-page-search-end: 104px;
   --mds-size-size-photo-crop-icon-small: 18px;
   --mds-size-size-start-art-project-h: 262px;
+  --mds-size-movement-detail-row: 44px;
 
   /* Motion durations and parameters (BRIEF 7 / 23.14). */
   --mds-motion-duration-press: 80ms;
