@@ -145,12 +145,14 @@ describe('الرحلة خلف المفتاح: رئيسية → قسم → فلت
      * والشارة كانت تظهر «4» إعلانات الأصيل عليه بلا حساب. */
     expect(screen.queryByRole('button', { name: /إعلاناتي/ })).toBeNull();
     expect(document.querySelector('.sim-next-toolrow__count')).toBeNull();
-    /* «+» يقوده إلى ورقة الدخول بعنوان فعله (M-12). */
+    /* «+» يقوده إلى ورقة الدخول بعنوان فعله (M-12) — العنوان في
+     * جسم الورقة (عنوان الورقة نفسه يكرره فنقيد الاستعلام به). */
+    const loginTitle = () => document.querySelector('.sim-login-sheet__title')?.textContent ?? '';
     await press(screen.getByRole('button', { name: 'أضف إعلاناً' }));
-    expect(screen.getByText('سجّل دخولك لتضيف إعلاناً')).toBeTruthy();
+    expect(loginTitle()).toBe('سجّل دخولك لتضيف إعلاناً');
     await press(document.querySelector('button[aria-label="إغلاق"]')!);
     /* «المحفوظة» كذلك — ورقة الدخول بعنوان المحفوظة. */
     await press(screen.getByRole('button', { name: 'المحفوظة' }));
-    expect(screen.getByText('سجّل دخولك لترى المحفوظة')).toBeTruthy();
+    expect(loginTitle()).toBe('سجّل دخولك لترى المحفوظة');
   });
 });
