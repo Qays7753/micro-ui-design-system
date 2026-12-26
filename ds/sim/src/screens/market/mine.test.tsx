@@ -144,8 +144,9 @@ describe('§5 — «إعلاناتي» قائمة مجمّعة بلا رقائق
     const caption = rejected.querySelector('.mds-order-row-caption') as HTMLElement;
     expect(caption.querySelector('.mds-status-badge')).toBeTruthy();
     expect(caption.textContent).toContain('مرفوض');
-    // السعر بثلاث خانات عبر المنسّق: «11.500 د».
-    expect(caption.textContent).toContain('11.500 د');
+    // السعر بثلاث خانات عبر المنسّق: «11.500 د» — الفراغ بين الرقم و«د»
+    // ‏U+00A0 من formatMoney (د13: toContain مقارنة حرفية، لا توحيد مسافات).
+    expect(caption.textContent).toContain('11.500\u00A0د');
     // السبب نص السطر نفسه — كلمة «السبب:» حُذفت (§5 «ما يُحذف»).
     const meta = rejected.querySelector('.mds-order-row-meta-line')?.textContent ?? '';
     expect(meta).toContain('الصور من كتالوج المصنع');
