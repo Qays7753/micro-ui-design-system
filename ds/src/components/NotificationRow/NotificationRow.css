@@ -265,3 +265,17 @@
   font-size: var(--mds-type-caption-size);
   line-height: var(--mds-type-caption-line);
 }
+
+/* أمر المالك 26/12 (عيب المبلغ في زر القرار): المبلغ داخل زر القرار بلون
+   الزر في كل حالاته — العادي والمضغوط والمعطل والمخفي. السبب: Money
+   يلوّن نفسه (text-primary الداكن، وقناعه text-secondary) فوق خلفية
+   brand-anchor البترولية فلا يُقرأ، وفي النموذج أبيض كباقي الزر.
+   النمط نفسه الذي تحمله HeroSurface للقرار 85 §2.6 (على السطح الملوّن
+   المبلغ يتبع لون مضيفه — inherit)؛ النوع (0,3,0) يتقدم كل حالات Money
+   ‏(0,2,0) وقناع notification-kit-hidden (0,1,0) فلا يبقى للمبلغ لون
+   خاص داخل الزر، والزر نفسه يقلّب لونه في حالاته (المعطل text-secondary)
+   فيتبعه المبلغ. القارئ لا يتغير: صيغة المال كاملة في aria. */
+.mds-notification-row .mds-notification-row-action .mds-money,
+.mds-notification-row .mds-notification-row-action .mds-notification-kit-hidden {
+  color: inherit;
+}
