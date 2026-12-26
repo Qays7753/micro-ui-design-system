@@ -174,7 +174,8 @@ describe('NotificationsScreen والمفتاح مفتوح', () => {
     await press(screen.getByText('مخبز الأصيل للجملة'));
     await press(screen.getByRole('button', { name: 'الإشعارات، 2 غير مقروءة' }));
     expect(document.querySelector('.mds-notifications-page')).not.toBeNull();
-    expect(screen.getByText('لم يُقبل عرضك')).toBeTruthy();
+    expect(screen.getByText('لم يُقبل إعلانك: الصور غير واضحة')).toBeTruthy();
+    expect(screen.getByText('معمول تمر فاخر — علبة 24')).toBeTruthy();
     expect(screen.getByText('عدّل الإعلان')).toBeTruthy();
     // المراجع: فارغ بسرده §7
     cleanup();

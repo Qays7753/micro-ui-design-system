@@ -44,8 +44,13 @@ function dayWord(time: string): string {
   return 'اليوم';
 }
 
-/** الصورة: السائق والمشروع والإعلان صورته، والإدارة أيقونة (§4). */
-const PHOTOS: Record<string, string> = { omar: simPhotoDataUrl(1), listing: simPhotoDataUrl(2) };
+/** الصورة: السائق والمشروع والإعلان صورته، والإدارة أيقونة (§4).
+ * صاحب الطلب (صالون لمسة) صورته كطلب مخبز الأصيل في النموذج n2. */
+const PHOTOS: Record<string, string> = {
+  omar: simPhotoDataUrl(1),
+  listing: simPhotoDataUrl(2),
+  salon: simPhotoDataUrl(3),
+};
 
 /**
  * الصفوف الغنية (§4): الفعل أولاً والاسم عريض، والسياق تحته «المنتج
@@ -112,20 +117,20 @@ function rowFor(n: SimNotification, state: ReturnType<typeof useSim>): Notificat
         unread: !n.read,
       };
     case 'report_replied':
+      // النموذج o5: أيقونة flag للإدارة، بلا ختم.
       return {
         id: `${n.key}:${n.object}`,
-        media: { kind: 'icon', icon: 'bell' },
-        stamp: 'check',
+        media: { kind: 'icon', icon: 'flag' },
         text: ['ردّت ', { name: 'الإدارة' }, ' على بلاغك'],
         context: 'قماش ساتان أبيض — لفّة 25 م',
         time: n.time,
         unread: !n.read,
       };
     case 'booking_request_received':
+      // النموذج n2: صورة الطالب بلا ختم.
       return {
         id: `${n.key}:${n.object}`,
-        media: { kind: 'icon', icon: 'tag' },
-        stamp: 'tag',
+        media: { kind: 'photo', src: PHOTOS.salon },
         text: ['طلب ', { name: 'صالون لمسة' }, ' حجز توصيل'],
         context: 'طبربور إلى إربد، شارع الجامعة · غدًا 9:00',
         time: n.time,
@@ -143,9 +148,10 @@ function rowFor(n: SimNotification, state: ReturnType<typeof useSim>): Notificat
         unread: !n.read,
       };
     case 'driver_review_decision':
+      // النموذج d4: أيقونة عجلة القيادة وختم check.
       return {
         id: `${n.key}:${n.object}`,
-        media: { kind: 'icon', icon: 'check' },
+        media: { kind: 'icon', icon: 'steering-wheel' },
         stamp: 'check',
         text: ['اعتُمدت ', { name: 'أوراقك' }],
         context: 'يمكنك استقبال الطلبات الآن',
@@ -153,12 +159,14 @@ function rowFor(n: SimNotification, state: ReturnType<typeof useSim>): Notificat
         unread: !n.read,
       };
     case 'moderation_decision':
+      // النموذج s2: صورة الإعلان وختم x، والسبب في الجملة والمنتج في
+      // السياق — ع5 معمول تمر فاخر، وسبب رفضه في بياناته.
       return {
         id: `${n.key}:${n.object}`,
-        media: { kind: 'icon', icon: 'x' },
+        media: { kind: 'photo', src: PHOTOS.listing },
         stamp: 'x',
-        text: ['لم يُقبل عرضك'],
-        context: 'كعك بالسمسم — كيس 1 غ · الصور غير واضحة',
+        text: ['لم يُقبل إعلانك: الصور غير واضحة'],
+        context: 'معمول تمر فاخر — علبة 24',
         time: n.time,
         unread: !n.read,
         actions: [{ id: 'open', text: ['عدّل الإعلان'], tone: 'main' as const }],
@@ -169,7 +177,7 @@ function rowFor(n: SimNotification, state: ReturnType<typeof useSim>): Notificat
         media: { kind: 'photo', src: PHOTOS.listing },
         stamp: 'clock',
         text: ['حدّث نشاط عرضك'],
-        context: 'خبز صاج طازج — ربطة 10',
+        context: 'بسكويت شاي — كرتونة 12 قطعة',
         time: n.time,
         unread: !n.read,
       };

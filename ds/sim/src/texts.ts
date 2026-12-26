@@ -82,6 +82,7 @@ export const SCREEN_NAMES = {
   usageChoice: 'كيف تريد استعمال مايكرو؟',
   notificationsSetup: 'الإشعارات',
   quickProject: 'مشروع جديد بسرعة',
+  notifications: 'الإشعارات',
   movements: 'الحركات',
   settingsProject: 'إعدادات المشروع',
   settingsApp: 'إعدادات التطبيق',
