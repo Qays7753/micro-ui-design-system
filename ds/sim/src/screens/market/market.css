@@ -731,6 +731,21 @@
   text-overflow: ellipsis;
 }
 
+/* §1.5 (أمر المطابقة 26/12): «شاهدتها مؤخراً» بلا بطاقة بيضاء —
+   الصورة 104 والاسم والسعر تحتها على القماش نفسه. بطاقة mini
+   المكتبة تفقد سطحها وحاشيتها وحدّها في هذا الشريط وحده؛ شريط
+   الرئيسية القديمة (بمظهر البطاقة المعتاد) لا يُمسّ. */
+.sim-next-recent .mds-listing-card--mini {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  inline-size: var(--mds-size-listing-recent-image);
+}
+
+.sim-next-recent .mds-listing-card--mini .mds-listing-card-figure {
+  border-radius: var(--mds-radius-sm);
+}
+
 /* S15: عناوا مجموعتي «كل الأقسام» — .h النموذج (18/28/600) بهامش
    النموذج (12/10) على الرمز الأقرب. */
 .sim-next-catalog__group {

@@ -92,9 +92,17 @@ function NextFilterCells({ withCategory, onOpenFilters }: { withCategory: boolea
     return list;
   }, [withCategory, cat, filters.sub, filters.locations, filters.delivers, myArea.city]);
 
+  /* §2.1/المطابقة: الخلية تظهر حالتها الحقيقية — مختارة بعلامتها
+   * (selectedLabel) ومصبوغة (chosen) معاً أو «الكل» معاً؛ فمفتاح
+   * «يوصّل لمنطقتي» في كل الفلاتر والخلايا في القسم والورقة تقرأ
+   * حالة المخفّن نفسها. قيم applied هويّات الخلايا ذاتها (عقد
+   * FilterChips: selectedValue يقارنها حرفياً)، والاختيار من القائمة
+   * يصل بقيمة الخيار المبدوءة (sub:/loc:). */
   const applied: string[] = [];
-  if (filters.sub) applied.push(`sub:${filters.sub}`);
-  if (filters.locations.length === 1) applied.push(`loc:${filters.locations[0]}`);
+  if (withCategory && filters.category) applied.push('category');
+  if (!withCategory && filters.sub) applied.push('sub');
+  if (filters.locations.length > 0) applied.push('location');
+  if (filters.delivers.length > 0) applied.push('delivers');
 
   return (
     <div className="sim-market-filters" data-market-next-filters="">
@@ -106,10 +114,20 @@ function NextFilterCells({ withCategory, onOpenFilters }: { withCategory: boolea
         label={MK.filtersRowLabel}
         allLabel={MK.sub.all}
         onChange={(values) => {
+          /* القائمة (§2.3): الاختيار الواحد يصل آخر قيمة. */
           const v = values[values.length - 1];
-          if (v === undefined) return;
-          if (v.startsWith('sub:')) dispatch({ type: 'market/setSub', sub: v.slice(4) || null });
-          else if (v.startsWith('loc:')) dispatch({ type: 'market/setFilters', patch: { locations: [v.slice(4)] } });
+          if (v !== undefined) {
+            if (v.startsWith('sub:')) dispatch({ type: 'market/setSub', sub: v.slice(4) || null });
+            else if (v.startsWith('loc:')) dispatch({ type: 'market/setFilters', patch: { locations: [v.slice(4)] } });
+            return;
+          }
+          /* إلغاء القائمة (الخيار الفارغ): هويّة الخلية غادرت applied —
+           * صفّر فلترها وحده (ت9: لا شيء آخر يتحرك). */
+          for (const removed of applied.filter((a) => !values.includes(a))) {
+            if (removed === 'sub') dispatch({ type: 'market/setSub', sub: null });
+            else if (removed === 'location') dispatch({ type: 'market/setFilters', patch: { locations: [] } });
+            else if (removed === 'category') dispatch({ type: 'market/setFilters', patch: { category: null } });
+          }
         }}
         onCellOpen={(cell) => {
           if (cell.value === 'delivers') dispatch({ type: 'ui/openSheet', id: 'market-filter:delivers' });
@@ -260,10 +278,17 @@ export function MarketNextSectionBody({
 
   const count = useMemo(() => applyMarketFilters(listings, filters, myArea).length, [listings, filters, myArea]);
 
-  /* العنوان: القسم باسمه الكامل في M-03 (1-words: «والاسم الكامل عنوان
-   * صفحة القسم»)، و«النتائج» في M-04، و«كل الفلاتر» شاشة الفلاتر. */
+  /* العنوان (أمر المطابقة 26/12): القسم باسمه المختصر «التغليف»
+   * (1-words: المختصر واحد في الرئيسية و«كل الأقسام» والقسم)،
+   * و«النتائج» في M-04، و«كل الفلاتر» شاشة الفلاتر. */
   const title =
-    view.name === 'section' ? (cat?.name ?? '') : view.name === 'results' ? 'النتائج' : NEXT_FILTER_WORDS.filtersTitle;
+    view.name === 'section'
+      ? cat
+        ? (NEXT_CATEGORY_SHORT[cat.id] ?? cat.name)
+        : ''
+      : view.name === 'results'
+        ? 'النتائج'
+        : NEXT_FILTER_WORDS.filtersTitle;
 
   return (
     <div className="sim-screen sim-screen--sub" data-sim-screen-body={`marketNext-${view.name}`}>

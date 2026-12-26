@@ -704,6 +704,7 @@ export const tokens = {
     "category-icon": 32,
     "listing-card-text-min": "6em",
     "listing-mini-width": 120,
+    "listing-recent-image": 104,
     "empty-state-content-max": 280,
     "splash-lockup": 240,
     "ask-button": 40,

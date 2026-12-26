@@ -62,9 +62,11 @@ describe('الرحلة خلف المفتاح: رئيسية → قسم → فلت
     });
     await press(screen.getByRole('button', { name: 'التغليف' }));
 
-    /* القسم: اسمه الكامل عنوانه (1-words) وصف الخلايا الأربع (§2.1). */
+    /* القسم: اسمه المختصر عنوانه «التغليف» (أمر المطابقة 26/12 — 1-words)
+     * وصف الخلايا الأربع (§2.1). */
     expect(document.querySelector('[data-sim-screen-body="marketNext-section"]')).not.toBeNull();
-    expect(screen.getByText('التغليف والتعبئة')).toBeTruthy();
+    expect(screen.queryByText('التغليف والتعبئة')).toBeNull();
+    expect(document.querySelector('.sim-next-topbar__title')?.textContent).toBe('التغليف');
     const cells = document.querySelector('[data-market-next-filters]');
     expect(cells).not.toBeNull();
     expect(screen.getByRole('button', { name: /الفرع/ })).toBeTruthy();

@@ -306,6 +306,18 @@ function GridActions({
   useLayoutEffect(() => {
     const node = gridRef.current;
     if (!node || typeof ResizeObserver === 'undefined') return;
+    // MARKET 2.0 §1.4 (أمر المطابقة 26/12): الشبكة المرسومة لا تنهار
+    // أبداً — الرئيسية أربعة أعمدة في صفّين و«كل الأقسام» ثلاثة في
+    // الصف على 390 و360 و320 سواء (جدول §1.4: «الاسم حتى 12 حرفاً،
+    // حتى يبقى سطراً واحداً»، والكلمة سطر واحد بحارس «…» — لا حالة
+    // عمودين في نموذج الأقسام أصلاً). قاعدة الطي القديمة — قياس أعرض
+    // اسم مختصر مقابل ميزانية العمود — كانت تُطبّق على الرسومات
+    // فتنطوي الرئيسية عمودين وأربعة صفوف؛ تُركت لبلاطات الأيقونات
+    // وحدها (rows=2) كما كانت، والرسمة لا تدخلها أصلاً.
+    if (art) {
+      setCollapsed(false);
+      return;
+    }
     // #35 (DIAGNOSIS-PHONE): the OLD check measured the TILE's width —
     // the tile's width is an OUTPUT of this very decision (4 columns →
     // narrow tiles → collapse to 2 → wide tiles → back to 4…), so the
@@ -342,26 +354,6 @@ function GridActions({
       let collapsedNow: boolean;
       if (nTiles <= 2) {
         collapsedNow = false;
-      } else if (art && art === 'home') {
-        // MARKET 2.0 §1.4: the drawn home grid keeps #136's fixed-point
-        // discipline with the box's OWN budget — the word is ONE line
-        // (nowrap), so the collapse fires when the widest name really
-        // does not fit the per-row tile on a single line (نحو 200%).
-        const cs = getComputedStyle(track);
-        const tileCs = tile ? getComputedStyle(tile) : null;
-        const gap = parseFloat(cs.columnGap) || GAP; // layout.chip-gap
-        const touchMin =
-          parseFloat(cs.getPropertyValue('--mds-size-touch-min')) || 48; // size.touch-min
-        const padInline = tileCs ? parseFloat(tileCs.paddingInlineStart) || 4 : 4;
-        collapsedNow = categoriesCollapse({
-          container,
-          perRow,
-          nTiles,
-          gap,
-          padInline,
-          touchMin,
-          widestLabel: 2 * widestLabelPx(node), // §1.4: one line — 2× the measured single line matches the two-line budget of the shared rule with the SAME inputs
-        });
       } else if (rows === 2) {
         // tokens بالاسم من CSS (القيمة الحرفية الاحتياطية هي الرمز نفسه):
         const cs = getComputedStyle(track);
@@ -405,9 +397,9 @@ function GridActions({
   }, [visible.length, overflow, rows, perRow, nTiles, art]);
   // MARKET 2.1.2 (#136): الحالة المستقرة — rows=2: صفان × perRow (الثماني
   // 4×2)؛ rows=1: كل المرئي في صف واحد (3.3 كما كان). الانهيار عمودان.
-  // MARKET 2.0 §1.4: 'catalog' is ALWAYS three per row (the spec's own
-  // table — «3 في الصف») — no collapse; 'home' collapses by the one-line
-  // rule above.
+  // MARKET 2.0 §1.4 (أمر المطابقة 26/12): الشبكتان المرسومتان ثابتتان
+  // دائماً — 'home' أربعة في الصف في صفّين و'catalog' ثلاثة في الصف
+  // (جدول النموذج نفسه) على كل عرض؛ الانهيار بلاطات الأيقونات وحدها.
   const columns = collapsed
     ? 2
     : art === 'catalog'

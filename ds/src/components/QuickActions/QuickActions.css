@@ -495,9 +495,13 @@ a.mds-quick-actions-tile {
   line-height: var(--mds-type-label-line);
 }
 
-/* ≤339 حاويةً — قاعدة النموذج (max-width:339px): كلمة الرئيسية 12
-   والرسمة 40، وكلمة «كل الأقسام» 13؛ الارتفاعات كما هي. */
-@container (max-width: var(--mds-size-category-narrow)) {
+/* ≤339 شاشةً — قاعدة النموذج (media max-width:339px يقيس الشاشة، لا
+   الحاوي): على الشاشات دونه كلمة الرئيسية 12 والرسمة 40، وكلمة «كل
+   الأقسام» 13. الشبكة تعيش داخل هامشي صفحة 16 فتُترجم عتبة الشاشة
+   إلى عتبة حاوي: 339 − 2×16 = 307 — على 360 الشاشة الحاوي 328 فوقها
+   فتبقى الكلمة 13 والرسمة 44 كما في S01، وعلى 320 الحاوي 288 تحتها
+   فتُطبَّق 12 و40 كما في النموذج. */
+@container (max-width: calc(var(--mds-size-category-narrow) - 2 * var(--mds-layout-screen-margin-phone))) {
   .mds-quick-actions-grid--art-home .mds-quick-actions-tile-art svg {
     inline-size: var(--mds-size-category-art-home-small);
     block-size: var(--mds-size-category-art-home-small);
