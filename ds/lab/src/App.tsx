@@ -33,6 +33,8 @@ const ENTITY_PHOTO_SM = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/20
 const ENTITY_PHOTO_MD = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 96 96%27%3E%3Crect width=%2796%27 height=%2796%27 fill=%27%234a8a7a%27/%3E%3Ccircle cx=%2748%27 cy=%2736%27 r=%2714%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 96h96V63c-16-8-32-8-48-4s-32-6-48-4z%27 fill=%27%232f5a4e%27/%3E%3C/svg%3E';
 const ENTITY_PHOTO_LG = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 96 96%27%3E%3Crect width=%2796%27 height=%2796%27 fill=%27%235a6a9e%27/%3E%3Ccircle cx=%2748%27 cy=%2736%27 r=%2714%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 96h96V63c-16-8-32-8-48-4s-32-6-48-4z%27 fill=%27%2339466b%27/%3E%3C/svg%3E';
 const DRIVER_PHOTO = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 320 400%27%3E%3Crect width=%27320%27 height=%27400%27 fill=%27%237a9e9f%27/%3E%3Ccircle cx=%27160%27 cy=%27152%27 r=%2760%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 400h320V264c-54-32-106-32-160-16s-106-24-160-16z%27 fill=%27%234a6a6b%27/%3E%3C/svg%3E';
+const YOUSEF_PHOTO = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 320 400%27%3E%3Crect width=%27320%27 height=%27400%27 fill=%27%235a7a9e%27%3E%3Ccircle cx=%27160%27 cy=%27152%27 r=%2760%27 fill=%27%23f2e5c9%27%3E%3Cpath d=%27M0 400h320V264c-54-32-106-32-160-16s-106-24-160-16z%27 fill=%27%23395068%27%3E%3C/svg%3E';
+const RAMI_PHOTO = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 320 400%27%3E%3Crect width=%27320%27 height=%27400%27 fill=%27%239e7a5a%27%3E%3Ccircle cx=%27160%27 cy=%27152%27 r=%2760%27 fill=%27%23f2e5c9%27%3E%3Cpath d=%27M0 400h320V264c-54-32-106-32-160-16s-106-24-160-16z%27 fill=%27%23685039%27%3E%3C/svg%3E';
 /* Domains wing (plan B): one import, rendered as one block after the
    batch-1 sections (the sections join SECTIONS through domainSections). */
 import { domainSections } from './domains';
@@ -389,7 +391,6 @@ export function App() {
      وفتح الإشعار يضيء الصف بالرجوع إليه. */
   const [notifNewState, setNotifNewState] = useState<'ready' | 'loading' | 'empty'>('ready');
   const [pageRead, setPageRead] = useState<Record<string, boolean>>({});
-  const [pageDecided, setPageDecided] = useState<Record<string, string>>({});
   const [pageReturned, setPageReturned] = useState<string | null>(null);
   const [pageRound, setPageRound] = useState(0);
   const [pageNotice, setPageNotice] = useState(false);
@@ -430,45 +431,52 @@ const NOTIF_DEMO_IDS = {
   // والمهلة والأزرار أو سطر النتيجة، وإشعار مجمّع بصورتين متداخلتين،
   // ومن الإدارة بأيقونتها النظامية.
   const notifPageGroups: readonly NotificationsGroup[] = [
+    /* بيانات نموذج micro-r5/2 حرفياً (صفحة المالك في MICRO-R5-2-demo):
+       نفس الجمل والصور والختم والوقت والسياق والمهلة والأزرار، ليتسنى
+       قياس المكوّنات الخمسة مقابل النموذج بالعرض والبيانات نفسها
+       (أمر المالك 26/12: أكبر فرق مسموح بكسل واحد). */
     {
       id: NOTIF_DEMO_IDS.today,
       title: t('title.today'),
       items: [
         {
           id: NOTIF_DEMO_IDS.offer,
-          unread: !pageRead.offer && !pageDecided.offer,
+          unread: !pageRead.offer,
           media: { kind: 'photo', src: DRIVER_PHOTO },
-          stamp: 'check',
-          text: ['وافق ', { name: 'عمر الزعبي' }, ' بسعر ', { amount: '4' }],
-          context: 'طحين أبيض 50 كغ · عمّان',
-          time: 'الآن',
+          stamp: 'tag',
+          text: ['وافق ', { name: 'عمر الزعبي' }, ' بسعر ', { amount: '4 د' }],
+          context: 'فستان سهرة، إلى الزرقاء',
+          time: 'قبل 10 دقائق',
           due: 'ينتهي بعد 50 دقيقة',
-          result: pageDecided.offer,
           actionsWhenHidden: [
             { id: NOTIF_DEMO_IDS.openOffer, text: ['افتح العرض'], tone: 'main' as const },
           ],
           actions: [
-            { id: NOTIF_DEMO_IDS.approve, text: ['وافق بـ ', { amount: '4' }], tone: 'main' as const },
-            { id: NOTIF_DEMO_IDS.reject, text: [t('notify.reject')], tone: 'quiet' as const },
+            { id: NOTIF_DEMO_IDS.approve, text: ['وافق بـ ', { amount: '4 د' }], tone: 'main' as const },
+            { id: NOTIF_DEMO_IDS.reject, text: ['ارفض'], tone: 'quiet' as const },
           ],
         },
         {
           id: NOTIF_DEMO_IDS.order,
           unread: !pageRead.order,
-          media: { kind: 'photo', src: ENTITY_PHOTO_SM },
-          stamp: 'truck',
-          text: ['طلب جديد من ', { name: 'سلمى الحوراني' }],
-          context: 'الزبالة · غداً',
-          time: 'قبل 10 دقائق',
+          media: { kind: 'photo', src: ENTITY_PHOTO_MD },
+          stamp: 'check',
+          text: ['سلّم ', { name: 'خالد الشوابكة' }, ' الغرض إلى أم أحمد'],
+          context: 'ستائر صالون، 4 قطع',
+          time: '1:15 م',
+          actions: [
+            { id: NOTIF_DEMO_IDS.approve, text: ['كل شيء سليم'], tone: 'main' as const },
+            { id: NOTIF_DEMO_IDS.reject, text: ['فيه مشكلة'], tone: 'quiet' as const },
+          ],
         },
         {
           id: NOTIF_DEMO_IDS.delivery,
-          media: { kind: 'photo', src: DRIVER_PHOTO },
-          stamp: 'clock',
-          text: ['سلّم ', { name: 'يزن القضاة' }, ' الغرض'],
-          context: 'طلب 1198 · الرصيفة',
-          time: '1:15 م',
-          result: t('notify.pageAllFine'),
+          unread: !pageRead.delivery,
+          media: { kind: 'photo', src: YOUSEF_PHOTO },
+          stamp: 'truck',
+          text: ['استلم ', { name: 'يوسف الخطيب' }, ' الغرض، وهو في الطريق'],
+          context: 'مرايل عمل × 6، إلى إربد',
+          time: '11:55 ص',
         },
       ],
     },
@@ -478,9 +486,18 @@ const NOTIF_DEMO_IDS = {
       items: [
         {
           id: NOTIF_DEMO_IDS.stacked,
-          media: { kind: 'stack', src: [ENTITY_PHOTO_SM, DRIVER_PHOTO] },
-          text: ['وصلت دفعة من ', { name: 'رنا العبادي' }],
-          time: 'أمس 9:30 ص',
+          media: { kind: 'photo', src: RAMI_PHOTO },
+          stamp: 'check',
+          text: ['أكّد ', { name: 'رامي الدلابيح' }, ' الحجز'],
+          context: 'كراتين شحن، الجلب السبت 10:00 ص',
+          time: '5:10 م',
+        },
+        {
+          id: NOTIF_DEMO_IDS.system,
+          media: { kind: 'icon', icon: 'flag' },
+          text: ['ردّت الإدارة على بلاغك'],
+          context: 'التوصيل إلى مدبا',
+          time: '2:00 م',
         },
       ],
     },
@@ -489,11 +506,19 @@ const NOTIF_DEMO_IDS = {
       title: t('notify.earlier'),
       items: [
         {
-          id: NOTIF_DEMO_IDS.system,
-          media: { kind: 'icon', icon: 'flag' },
-          text: ['انتهت تعطلات الصيانة قبل موعدها'],
-          context: 'من الإدارة',
+          id: NOTIF_DEMO_IDS.rowGone,
+          media: { kind: 'photo', src: ENTITY_PHOTO_MD },
+          stamp: 'x',
+          text: ['اعتذر ', { name: 'خالد الشوابكة' }, ' عن طلبك: السيارة في الصيانة'],
+          context: 'قميص رسمي × 2، إلى السلط',
           time: '24/11',
+        },
+        {
+          id: NOTIF_DEMO_IDS.rowResult,
+          media: { kind: 'icon', icon: 'prohibit' },
+          text: ['ألغى ', { name: 'عمر الزعبي' }, ' الحجز'],
+          context: 'هذا الحجز لم يعد موجوداً',
+          time: '22/11',
           gone: true,
         },
       ],
@@ -505,11 +530,12 @@ const NOTIF_DEMO_IDS = {
   const bannerItem: NotificationBannerItem | null = bannerGone
     ? null
     : {
+        /* نموذج micro-r5/2 (NEW.owner) حرفياً. */
         id: NOTIF_DEMO_IDS.offer,
-        media: { kind: 'photo', src: DRIVER_PHOTO },
+        media: { kind: 'photo', src: YOUSEF_PHOTO },
         stamp: 'check',
-        text: ['وافق ', { name: 'عمر الزعبي' }, ' بسعر ', { amount: '4' }],
-        context: 'طحين أبيض 50 كغ · عمّان',
+        text: ['سلّم ', { name: 'يوسف الخطيب' }, ' الغرض إلى متجر الندى'],
+        context: 'مرايل عمل × 6',
       };
   const [notifItems, setNotifItems] = useState<readonly NotificationItem[]>([
     {
@@ -5558,7 +5584,7 @@ const NOTIF_DEMO_IDS = {
             <span className="lab-label">{t('notify.noticeDemo')}</span>
             <Button variant="secondary" size="sm" onClick={() => setPageNotice((v) => !v)}>{t('notify.noticeDemo')}</Button>
             <span className="lab-label">{t('notify.pageReset')}</span>
-            <Button variant="secondary" size="sm" onClick={() => { setNotifNewState('ready'); setPageRead({}); setPageDecided({}); setPageReturned(null); setPageNotice(false); setPageRound((r) => r + 1); }}>{t('notify.pageReset')}</Button>
+            <Button variant="secondary" size="sm" onClick={() => { setNotifNewState('ready'); setPageRead({}); setPageReturned(null); setPageNotice(false); setPageRound((r) => r + 1); }}>{t('notify.pageReset')}</Button>
           </div>
           {/* المسرح: هاتف بارتفاع 520 — الصفحة كاملة: شريطها برجوعها
               وزر اسأل، ومجموعاتها الزمنية، وبطاقة الشبكة فوق القائمة،
@@ -5630,6 +5656,15 @@ const NOTIF_DEMO_IDS = {
                       : <p className="lab-search-panel-note">عمليات البحث الأخيرة وحالاتها — تُركّبها شاشة التطبيق</p>}
                   </div>
                 }
+                navigation={(
+                  <nav className="lab-search-nav" aria-label={t('lab.variant.navigate')}>
+                    <button type="button">{t('nav.market')}</button>
+                    <button type="button">{t('nav.finance')}</button>
+                    <button type="button">{t('nav.orders')}</button>
+                    <button type="button">{t('nav.delivery')}</button>
+                    <button type="button">{t('nav.todayLong')}</button>
+                  </nav>
+                )}
                 onOpen={() => setSearchOpen(true)}
                 onCancel={() => { setSearchOpen(false); setSearchApplied(false); }}
                 onValueChange={setSearchValue}

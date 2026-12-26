@@ -57,7 +57,7 @@ export function sentenceText(sentence: NotificationSentence, hidden: boolean, hi
 function SentenceAmount({ amount, hidden }: { amount: MoneyInput; hidden: boolean }) {
   const { hidden: appHidden } = useAmountVisibility();
   return (
-    <span className={hidden || appHidden ? 'mds-notification-kit-hidden' : undefined}>
+    <span className={hidden || appHidden ? 'mds-notification-kit-hidden' : 'mds-notification-kit-amount'}>
       <AmountVisibilityProvider hidden={appHidden || hidden}>
         <Money value={amount} size="inherit" />
       </AmountVisibilityProvider>

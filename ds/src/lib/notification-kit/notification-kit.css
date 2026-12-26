@@ -80,12 +80,6 @@
 /* سطر السياق تحت الجملة (micro-r5/2 §2.2/§2.4): المشترك بين صف
    الإشعار والبطاقة النازلة — كان مكرراً في ملفيهما قبل نقله هنا
    (قاعدة ds-dup). */
-.mds-notification-kit-context {
-  display: block;
-  color: var(--mds-color-text-secondary);
-  font-size: var(--mds-type-caption-size);
-  line-height: var(--mds-type-caption-line);
-}
 
 /* الخط الخفيف بين الصفوف، يبدأ من تحت الجملة (micro-r5/2 §2.2/§2.3):
    المشترك بين صفوف الإشعار وصفوف الهيكل في الصفحة — كان مكرراً في

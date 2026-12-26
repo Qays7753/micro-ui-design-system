@@ -256,3 +256,12 @@
 .mds-notification-row .mds-notification-row-action--quiet:active {
   background-color: var(--mds-color-brand-selected-pressed);
 }
+
+/* كما في نموذج micro-r5/2 حرفياً (كان صُنّف mds-notification-kit-context
+   خطأ نسخ — أُعيد اسم النموذج وقيمه). */
+.mds-notification-row-context {
+  display: block;
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+}
