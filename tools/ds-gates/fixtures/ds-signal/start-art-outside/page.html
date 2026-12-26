@@ -1,0 +1,36 @@
+<!doctype html>
+<html dir="rtl" lang="ar"><head><meta charset="utf-8">
+<title>ds-signal البند 208 — القاعدتان تعملان خارج StartArt</title>
+<style>
+  body { margin: 0; background: #E8ECEF; }
+  .mds-hero-surface { background: #0E3E46; padding: 16px; width: 200px; }
+  .mds-tile { background: #FFFFFF; padding: 12px; width: 200px; }
+  .gray-box { background: #D5DCE0; padding: 8px; width: 160px; }
+  .terra-dot { fill: #D97757; }
+</style>
+</head><body>
+  <!-- البند 208: داخل جذر StartArt — terracotta مباح (إعفاء
+      محصور بالرسم التوضيحي) فالصفحة النظيفة يجب أن تمر. -->
+  <div class="mds-start-art" role="img" aria-label="لوحة">
+    <svg viewBox="0 0 80 40" width="80" height="40" aria-hidden="true">
+      <rect width="80" height="40" fill="#E6EEF0"></rect>
+      <circle class="terra-dot" cx="40" cy="20" r="6"></circle>
+    </svg>
+  </div>
+
+  <!-- م18 خارج StartArt: وحدة مسموحة على سطح أبيض (سليم). -->
+  <div class="mds-tile">
+    <svg viewBox="0 0 80 24" width="80" height="24" aria-hidden="true">
+      <circle class="terra-dot" cx="40" cy="12" r="3"></circle>
+    </svg>
+  </div>
+
+  <!-- م18 خارج StartArt: terracotta على خلفية رمادية غير مسموحة
+      (gray-box) — يجب أن يُرصد (المتوقع exit 1). لو نجح الإعفاء
+      الفاسد في حجبها فالبوابة تفشل: القاعدة تعمل خارج الرسم. -->
+  <div class="gray-box">
+    <svg viewBox="0 0 80 24" width="80" height="24" aria-hidden="true">
+      <circle class="terra-dot" cx="40" cy="12" r="3"></circle>
+    </svg>
+  </div>
+</body></html>

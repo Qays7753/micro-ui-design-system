@@ -18,7 +18,18 @@ export const MOTION = {
     "xs": 120,
     "sm": 200,
     "md": 280,
-    "lg": 360
+    "lg": 360,
+    "start-art-arrow": 2400,
+    "start-art-box-delay": 1500,
+    "start-art-bump": 500,
+    "start-art-clock": 8000,
+    "start-art-items": 7000,
+    "start-art-key": 4000,
+    "start-art-star": 5000,
+    "start-art-star-offset": 2000,
+    "start-art-voice": 1500,
+    "start-art-voice-step": 300,
+    "start-art-wheel": 900
   },
   "exit": {
     "xs": 80,

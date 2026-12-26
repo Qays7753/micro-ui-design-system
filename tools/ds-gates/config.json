@@ -143,16 +143,19 @@
     "cellShape",
     "cells",
     "center",
+    "changeText",
     "channels",
     "checks",
     "children",
     "choices",
     "className",
     "clearLabel",
+    "closeLabel",
     "collapseProgress",
     "collapsed",
     "collapsible",
     "columns",
+    "confirmText",
     "contact",
     "contactLabel",
     "content",
@@ -188,6 +191,8 @@
     "driver",
     "due",
     "duration",
+    "dx",
+    "dy",
     "edgeColor",
     "editing",
     "emphasis",
@@ -215,6 +220,7 @@
     "footer",
     "forYou",
     "fractional",
+    "frame",
     "from",
     "fullDayLabel",
     "fullLabel",
@@ -232,6 +238,7 @@
     "hideClose",
     "hideJump",
     "highlight",
+    "hint",
     "hour",
     "href",
     "icon",
@@ -243,6 +250,8 @@
     "indent",
     "initial",
     "initialDate",
+    "initialValue",
+    "initialZoom",
     "inputLabel",
     "inputMode",
     "invite",
@@ -258,6 +267,7 @@
     "items",
     "key",
     "label",
+    "labelEnd",
     "labelLines",
     "labelledBy",
     "labels",
@@ -304,6 +314,8 @@
     "motion",
     "muted",
     "name",
+    "naturalHeight",
+    "naturalWidth",
     "navigation",
     "newItemText",
     "next",
@@ -321,17 +333,21 @@
     "onCancel",
     "onCellOpen",
     "onChange",
+    "onChangePhoto",
     "onChipOpen",
     "onChoose",
     "onClear",
     "onClearApplied",
+    "onClose",
     "onClosed",
     "onCollapsedChange",
+    "onConfirm",
     "onDismiss",
     "onEdit",
     "onEnd",
     "onFavorite",
     "onHistory",
+    "onImageError",
     "onInviteEnd",
     "onInviteTipEnd",
     "onLandedEnd",
@@ -433,6 +449,7 @@
     "saved",
     "saving",
     "scale",
+    "scene",
     "scrollRef",
     "scrollTo",
     "scroller",
@@ -452,11 +469,13 @@
     "singular",
     "size",
     "slots",
+    "space",
     "splash",
     "srDebt",
     "srLabel",
     "src",
     "stage",
+    "stageLabel",
     "stale",
     "stamp",
     "start",
@@ -514,7 +533,9 @@
     "whatsAppLabel",
     "x",
     "y",
-    "year"
+    "year",
+    "zoom",
+    "zoomLabel"
   ],
   "banned_props_jsx": [
     "onLongTap",
@@ -994,7 +1015,28 @@
     "right": "PageSearch's internal place measurement (micro-r5/2 — internal interface, not a prop)",
     "scrollRef": "NotificationsPage/PageSearch's scroll ref handle (micro-r5/2 §2.3/§2.6)",
     "tight": "PageSearch's internal tight-name flag (micro-r5/2 — internal interface, not a prop)",
-    "unreadLabel": "NotificationRow/Page's unread reader word (micro-r5/2 §2.2)"
+    "unreadLabel": "NotificationRow/Page's unread reader word (micro-r5/2 §2.2)",
+    "labelEnd": "البندان 215 و216: خاصية ObjectRow وOrderRow لنهاية العنوان التي لا تُقص (الكمية «× 150»).",
+    "naturalWidth": "micro-r5 (القرار 91 — النسخ حرفياً): خصائص PhotoCrop وPhotoCrop.math وStartArt منسوخة كما هي؛ تُسجَّل بالطريقة التي اتُّبعت مع chart-kit.",
+    "naturalHeight": "micro-r5 (القرار 91 — النسخ حرفياً): خصائص PhotoCrop وPhotoCrop.math وStartArt منسوخة كما هي؛ تُسجَّل بالطريقة التي اتُّبعت مع chart-kit.",
+    "frame": "micro-r5 (القرار 91 — النسخ حرفياً): خصائص PhotoCrop وPhotoCrop.math وStartArt منسوخة كما هي؛ تُسجَّل بالطريقة التي اتُّبعت مع chart-kit.",
+    "zoom": "micro-r5 (القرار 91 — النسخ حرفياً): خصائص PhotoCrop وPhotoCrop.math وStartArt منسوخة كما هي؛ تُسجَّل بالطريقة التي اتُّبعت مع chart-kit.",
+    "dx": "micro-r5 (القرار 91 — النسخ حرفياً): خصائص PhotoCrop وPhotoCrop.math وStartArt منسوخة كما هي؛ تُسجَّل بالطريقة التي اتُّبعت مع chart-kit.",
+    "dy": "micro-r5 (القرار 91 — النسخ حرفياً): خصائص PhotoCrop وPhotoCrop.math وStartArt منسوخة كما هي؛ تُسجَّل بالطريقة التي اتُّبعت مع chart-kit.",
+    "hint": "StartArt/PhotoCrop (micro-r5، القرار 91) — micro-r5 (القرار 91 — النسخ حرفياً): خصائص PhotoCrop وPhotoCrop.math وStartArt منسوخة كما هي؛ تُسجَّل بالطريقة التي اتُّبعت مع chart-kit.",
+    "stageLabel": "micro-r5 (القرار 91 — النسخ حرفياً): خصائص PhotoCrop وPhotoCrop.math وStartArt منسوخة كما هي؛ تُسجَّل بالطريقة التي اتُّبعت مع chart-kit.",
+    "zoomLabel": "micro-r5 (القرار 91 — النسخ حرفياً): خصائص PhotoCrop وPhotoCrop.math وStartArt منسوخة كما هي؛ تُسجَّل بالطريقة التي اتُّبعت مع chart-kit.",
+    "closeLabel": "micro-r5 (القرار 91 — النسخ حرفياً): خصائص PhotoCrop وPhotoCrop.math وStartArt منسوخة كما هي؛ تُسجَّل بالطريقة التي اتُّبعت مع chart-kit.",
+    "changeText": "micro-r5 (القرار 91 — النسخ حرفياً): خصائص PhotoCrop وPhotoCrop.math وStartArt منسوخة كما هي؛ تُسجَّل بالطريقة التي اتُّبعت مع chart-kit.",
+    "confirmText": "micro-r5 (القرار 91 — النسخ حرفياً): خصائص PhotoCrop وPhotoCrop.math وStartArt منسوخة كما هي؛ تُسجَّل بالطريقة التي اتُّبعت مع chart-kit.",
+    "initialValue": "micro-r5 (القرار 91 — النسخ حرفياً): خصائص PhotoCrop وPhotoCrop.math وStartArt منسوخة كما هي؛ تُسجَّل بالطريقة التي اتُّبعت مع chart-kit.",
+    "initialZoom": "micro-r5 (القرار 91 — النسخ حرفياً): خصائص PhotoCrop وPhotoCrop.math وStartArt منسوخة كما هي؛ تُسجَّل بالطريقة التي اتُّبعت مع chart-kit.",
+    "onConfirm": "micro-r5 (القرار 91 — النسخ حرفياً): خصائص PhotoCrop وPhotoCrop.math وStartArt منسوخة كما هي؛ تُسجَّل بالطريقة التي اتُّبعت مع chart-kit.",
+    "onChangePhoto": "micro-r5 (القرار 91 — النسخ حرفياً): خصائص PhotoCrop وPhotoCrop.math وStartArt منسوخة كما هي؛ تُسجَّل بالطريقة التي اتُّبعت مع chart-kit.",
+    "onClose": "micro-r5 (القرار 91 — النسخ حرفياً): خصائص PhotoCrop وPhotoCrop.math وStartArt منسوخة كما هي؛ تُسجَّل بالطريقة التي اتُّبعت مع chart-kit.",
+    "onImageError": "micro-r5 (القرار 91 — النسخ حرفياً): خصائص PhotoCrop وPhotoCrop.math وStartArt منسوخة كما هي؛ تُسجَّل بالطريقة التي اتُّبعت مع chart-kit.",
+    "scene": "StartArt/PhotoCrop (micro-r5، القرار 91) — micro-r5 (القرار 91 — النسخ حرفياً): خصائص PhotoCrop وPhotoCrop.math وStartArt منسوخة كما هي؛ تُسجَّل بالطريقة التي اتُّبعت مع chart-kit.",
+    "space": "StartArt/PhotoCrop (micro-r5، القرار 91) — micro-r5 (القرار 91 — النسخ حرفياً): خصائص PhotoCrop وPhotoCrop.math وStartArt منسوخة كما هي؛ تُسجَّل بالطريقة التي اتُّبعت مع chart-kit."
   },
   "raw_values_allowlist": {
     "ds/src/components/ChartBalance/ChartBalance.css": [
@@ -1234,6 +1276,116 @@
         "value": "320px",
         "reason": "A screen-width MEDIA CONDITION, not a design value (the 350px exemption's own reason): §2 of the photo-crop reference pins the short-screen form at 320 — the stage becomes 100vw − size.photo-crop-frame-short (48) — and a media feature cannot read a custom property, so the literal is forced exactly like ListingCard's 8px literal",
         "refs": "micro-r3-2 (القرار 89) §2؛ size.photo-crop-frame-short=48؛ سابقة إعفاء 350px و8px في ListingCard"
+      },
+      {
+        "value": "#0E3E46",
+        "reason": "لون الرسم التوضيحي داخل PhotoCrop — micro-r5 §5: ألوان الرسم ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "#FFFFFF",
+        "reason": "لون الرسم التوضيحي داخل PhotoCrop — micro-r5 §5: ألوان الرسم ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "#A8C4C9",
+        "reason": "لون الرسم التوضيحي داخل PhotoCrop — micro-r5 §5: ألوان الرسم ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "#507F8B",
+        "reason": "لون الرسم التوضيحي داخل PhotoCrop — micro-r5 §5: ألوان الرسم ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "rgb(1",
+        "reason": "لون الرسم التوضيحي داخل PhotoCrop — micro-r5 §5: ألوان الرسم ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "2px",
+        "reason": "إحداثيات رسم/قياس داخل PhotoCrop — micro-r5 §5: إحداثيات الرسم ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "56px",
+        "reason": "إحداثيات رسم/قياس داخل PhotoCrop — micro-r5 §5: إحداثيات الرسم ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "4px",
+        "reason": "إحداثيات رسم/قياس داخل PhotoCrop — micro-r5 §5: إحداثيات الرسم ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "48px",
+        "reason": "إحداثيات رسم/قياس داخل PhotoCrop — micro-r5 §5: إحداثيات الرسم ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "12px",
+        "reason": "إحداثيات رسم/قياس داخل PhotoCrop — micro-r5 §5: إحداثيات الرسم ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "24px",
+        "reason": "إحداثيات رسم/قياس داخل PhotoCrop — micro-r5 §5: إحداثيات الرسم ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "296px",
+        "reason": "إحداثيات رسم/قياس داخل PhotoCrop — micro-r5 §5: إحداثيات الرسم ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "32px",
+        "reason": "إحداثيات رسم/قياس داخل PhotoCrop — micro-r5 §5: إحداثيات الرسم ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "999px",
+        "reason": "إحداثيات رسم/قياس داخل PhotoCrop — micro-r5 §5: إحداثيات الرسم ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "16px",
+        "reason": "إحداثيات رسم/قياس داخل PhotoCrop — micro-r5 §5: إحداثيات الرسم ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "18px",
+        "reason": "إحداثيات رسم/قياس داخل PhotoCrop — micro-r5 §5: إحداثيات الرسم ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "28px",
+        "reason": "إحداثيات رسم/قياس داخل PhotoCrop — micro-r5 §5: إحداثيات الرسم ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "8px",
+        "reason": "لون/إحداثي رسم توضيحي داخل PhotoCrop.css — micro-r5 §5: ألوان الرسم وإحداثياته ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "0px",
+        "reason": "لون/إحداثي رسم توضيحي داخل PhotoCrop.css — micro-r5 §5: ألوان الرسم وإحداثياته ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "52px",
+        "reason": "لون/إحداثي رسم توضيحي داخل PhotoCrop.css — micro-r5 §5: ألوان الرسم وإحداثياته ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "1px",
+        "reason": "لون/إحداثي رسم توضيحي داخل PhotoCrop.css — micro-r5 §5: ألوان الرسم وإحداثياته ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "14px",
+        "reason": "لون/إحداثي رسم توضيحي داخل PhotoCrop.css — micro-r5 §5: ألوان الرسم وإحداثياته ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
       }
     ],
     "ds/src/components/StartArt/StartArt.css": [
@@ -1241,6 +1393,211 @@
         "value": "699px",
         "reason": "A screen-height MEDIA CONDITION, not a design value: r3-2/7 pins the short form to viewports under 700 — size.start-short-viewport=700 and the literal max-height must be 700−1=699 (a media feature cannot read a custom property)",
         "refs": "micro-r3-2/7 (القرار 87)؛ size.start-short-viewport=700؛ سابقة إعفاء 350px"
+      },
+      {
+        "value": "#0E3E46",
+        "reason": "لون/إحداثي رسم توضيحي داخل StartArt.css — micro-r5 §5: ألوان الرسم وإحداثياته ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "#D97757",
+        "reason": "لون/إحداثي رسم توضيحي داخل StartArt.css — micro-r5 §5: ألوان الرسم وإحداثياته ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "#507F8B",
+        "reason": "لون/إحداثي رسم توضيحي داخل StartArt.css — micro-r5 §5: ألوان الرسم وإحداثياته ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "#E6EEF0",
+        "reason": "لون/إحداثي رسم توضيحي داخل StartArt.css — micro-r5 §5: ألوان الرسم وإحداثياته ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "#F6E4D3",
+        "reason": "لون/إحداثي رسم توضيحي داخل StartArt.css — micro-r5 §5: ألوان الرسم وإحداثياته ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "#164D59",
+        "reason": "لون/إحداثي رسم توضيحي داخل StartArt.css — micro-r5 §5: ألوان الرسم وإحداثياته ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "500px",
+        "reason": "لون/إحداثي رسم توضيحي داخل StartArt.css — micro-r5 §5: ألوان الرسم وإحداثياته ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "236px",
+        "reason": "لون/إحداثي رسم توضيحي داخل StartArt.css — micro-r5 §5: ألوان الرسم وإحداثياته ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "262px",
+        "reason": "لون/إحداثي رسم توضيحي داخل StartArt.css — micro-r5 §5: ألوان الرسم وإحداثياته ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "316px",
+        "reason": "لون/إحداثي رسم توضيحي داخل StartArt.css — micro-r5 §5: ألوان الرسم وإحداثياته ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "304px",
+        "reason": "لون/إحداثي رسم توضيحي داخل StartArt.css — micro-r5 §5: ألوان الرسم وإحداثياته ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "160px",
+        "reason": "لون/إحداثي رسم توضيحي داخل StartArt.css — micro-r5 §5: ألوان الرسم وإحداثياته ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "148px",
+        "reason": "لون/إحداثي رسم توضيحي داخل StartArt.css — micro-r5 §5: ألوان الرسم وإحداثياته ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "116px",
+        "reason": "لون/إحداثي رسم توضيحي داخل StartArt.css — micro-r5 §5: ألوان الرسم وإحداثياته ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "9px",
+        "reason": "لون/إحداثي رسم توضيحي داخل StartArt.css — micro-r5 §5: ألوان الرسم وإحداثياته ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "126px",
+        "reason": "لون/إحداثي رسم توضيحي داخل StartArt.css — micro-r5 §5: ألوان الرسم وإحداثياته ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "100px",
+        "reason": "لون/إحداثي رسم توضيحي داخل StartArt.css — micro-r5 §5: ألوان الرسم وإحداثياته ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "3px",
+        "reason": "لون/إحداثي رسم توضيحي داخل StartArt.css — micro-r5 §5: ألوان الرسم وإحداثياته ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "10px",
+        "reason": "لون/إحداثي رسم توضيحي داخل StartArt.css — micro-r5 §5: ألوان الرسم وإحداثياته ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "26px",
+        "reason": "لون/إحداثي رسم توضيحي داخل StartArt.css — micro-r5 §5: ألوان الرسم وإحداثياته ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "24px",
+        "reason": "لون/إحداثي رسم توضيحي داخل StartArt.css — micro-r5 §5: ألوان الرسم وإحداثياته ليست رموزاً (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "1.2px",
+        "reason": "إحداثي/قياس داخل رسم StartArt — micro-r5 §5: «ليست رموزاً: إحداثيات الرسم داخل SVG و@keyframes» (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "10000ms",
+        "reason": "مدة حركة داخل رسم StartArt — micro-r5 §5: «ليست رموزاً: إحداثيات الرسم داخل SVG و@keyframes» (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "109px",
+        "reason": "إحداثي/قياس داخل رسم StartArt — micro-r5 §5: «ليست رموزاً: إحداثيات الرسم داخل SVG و@keyframes» (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "1500ms",
+        "reason": "مدة حركة داخل رسم StartArt — micro-r5 §5: «ليست رموزاً: إحداثيات الرسم داخل SVG و@keyframes» (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "166px",
+        "reason": "إحداثي/قياس داخل رسم StartArt — micro-r5 §5: «ليست رموزاً: إحداثيات الرسم داخل SVG و@keyframes» (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "2000ms",
+        "reason": "مدة حركة داخل رسم StartArt — micro-r5 §5: «ليست رموزاً: إحداثيات الرسم داخل SVG و@keyframes» (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "200ms",
+        "reason": "مدة حركة داخل رسم StartArt — micro-r5 §5: «ليست رموزاً: إحداثيات الرسم داخل SVG و@keyframes» (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "2400ms",
+        "reason": "مدة حركة داخل رسم StartArt — micro-r5 §5: «ليست رموزاً: إحداثيات الرسم داخل SVG و@keyframes» (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "268px",
+        "reason": "إحداثي/قياس داخل رسم StartArt — micro-r5 §5: «ليست رموزاً: إحداثيات الرسم داخل SVG و@keyframes» (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "300ms",
+        "reason": "مدة حركة داخل رسم StartArt — micro-r5 §5: «ليست رموزاً: إحداثيات الرسم داخل SVG و@keyframes» (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "4000ms",
+        "reason": "مدة حركة داخل رسم StartArt — micro-r5 §5: «ليست رموزاً: إحداثيات الرسم داخل SVG و@keyframes» (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "42px",
+        "reason": "إحداثي/قياس داخل رسم StartArt — micro-r5 §5: «ليست رموزاً: إحداثيات الرسم داخل SVG و@keyframes» (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "5000ms",
+        "reason": "مدة حركة داخل رسم StartArt — micro-r5 §5: «ليست رموزاً: إحداثيات الرسم داخل SVG و@keyframes» (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "500ms",
+        "reason": "مدة حركة داخل رسم StartArt — micro-r5 §5: «ليست رموزاً: إحداثيات الرسم داخل SVG و@keyframes» (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "52px",
+        "reason": "إحداثي/قياس داخل رسم StartArt — micro-r5 §5: «ليست رموزاً: إحداثيات الرسم داخل SVG و@keyframes» (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "7000ms",
+        "reason": "مدة حركة داخل رسم StartArt — micro-r5 §5: «ليست رموزاً: إحداثيات الرسم داخل SVG و@keyframes» (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "7px",
+        "reason": "إحداثي/قياس داخل رسم StartArt — micro-r5 §5: «ليست رموزاً: إحداثيات الرسم داخل SVG و@keyframes» (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "8000ms",
+        "reason": "مدة حركة داخل رسم StartArt — micro-r5 §5: «ليست رموزاً: إحداثيات الرسم داخل SVG و@keyframes» (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "8px",
+        "reason": "إحداثي/قياس داخل رسم StartArt — micro-r5 §5: «ليست رموزاً: إحداثيات الرسم داخل SVG و@keyframes» (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
+      },
+      {
+        "value": "900ms",
+        "reason": "مدة حركة داخل رسم StartArt — micro-r5 §5: «ليست رموزاً: إحداثيات الرسم داخل SVG و@keyframes» (إعفاء موثق محصور بملفي StartArt وPhotoCrop كما ChartQuad — القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91) — النسخ حرفياً؛ إعفاء محصور بالملفين"
       }
     ],
     "ds/src/components/StartCard/StartCard.css": [

@@ -1,140 +1,198 @@
 /**
- * PhotoCrop.css — قص الصورة (micro-r3-2/6 §2). كل قيمة مرجع رمز.
- *
- * المشهد: الجذر بحالة brand-anchor (الشاشة كلها). الصورة
- * absolute تتحرك تحت الإطار، والإطار فوقها بخلفية شفافة
- * وحدها (خارج الإطار يُغطى بظل brand-anchor ‏78% عبر
- * box-shadow ضخم — الحيلة القياسية للقناع حول النافذة).
- * لا فراغ داخل الإطار: الإزاحة مقيدة في TS (clamp) بحيث
- * لا يتجاوز مركز الصورة حافة الإطار عند أي تكبير.
+ * PhotoCrop.css — قص الصورة. منقول من MICRO-HELP-PHOTO-INSTALL.html (H03، H04).
  */
 .mds-photo-crop {
-  position: relative;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--mds-space-16);
-  inline-size: 100%;
-  min-block-size: 100%;
-  background: var(--mds-color-brand-anchor);
-  touch-action: none;
-}
-
-.mds-photo-crop-stage {
-  position: relative;
-  /* وحدات الحاوية (cqw/cqh) أساس إزاحة الصورة — المسرح مرجعها */
-  container-type: size;
-  inline-size: var(--mds-size-photo-crop-frame);
-  block-size: var(--mds-size-photo-crop-frame);
-}
-
-.mds-photo-crop--circle .mds-photo-crop-stage {
-  /* الدائرة نفس مقاس المربع — الاستدارة وحدها تتغير. */
-}
-
-/* على 320: العرض−48 (§2). قيمة مجردة في media (var لا يصلح
-   هنا) — size.photo-crop-frame-short = 48 هو المطروح. */
-@media (max-width: 320px) {
-  .mds-photo-crop-stage {
-    inline-size: calc(100vw - var(--mds-size-photo-crop-frame-short));
-    block-size: calc(100vw - var(--mds-size-photo-crop-frame-short));
-  }
-}
-
-.mds-photo-crop-photo {
-  position: absolute;
-  inset: 0;
   inline-size: 100%;
   block-size: 100%;
-  transform-origin: center;
-  object-fit: cover;
+  margin: 0;
+  overflow: hidden auto;
+  background-color: var(--mds-color-brand-anchor, #0E3E46);
+  color: var(--mds-color-on-anchor, #FFFFFF);
+  font-family: var(--mds-font-text, 'IBM Plex Sans Arabic', sans-serif);
+  /* لا شريط تمرير ظاهر (القرار 79)، بالنمط المعتمد في AskPanel وFilterChips. */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
+}
+
+.mds-photo-crop::-webkit-scrollbar {
+  display: none;
+}
+
+.mds-photo-crop button {
+  box-sizing: border-box;
+  margin: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.mds-photo-crop button:focus-visible,
+.mds-photo-crop-slider:focus-visible {
+  outline: var(--mds-border-focus-ring-width, 2px) solid var(--mds-color-on-anchor, #FFFFFF);
+  outline-offset: var(--mds-border-focus-ring-offset, 2px);
+}
+
+.mds-photo-crop-header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-block-size: var(--mds-size-control-lg, 56px);
+  padding-inline: var(--mds-space-4, 4px);
+}
+
+.mds-photo-crop .mds-photo-crop-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--mds-size-touch-min, 48px);
+  block-size: var(--mds-size-touch-min, 48px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--mds-radius-md, 12px);
+  background: none;
+  color: inherit;
+}
+
+.mds-photo-crop-close-icon {
+  display: block;
+  inline-size: var(--mds-size-icon-24, 24px);
+  block-size: var(--mds-size-icon-24, 24px);
+}
+
+.mds-photo-crop-title {
+  margin: 0;
+  font-size: var(--mds-type-number-17-size, 1.0625rem);
+  font-weight: 500;
+  line-height: var(--mds-type-body-line, 1.625rem);
+}
+
+/* ── منطقة الصورة ── */
+.mds-photo-crop-stage {
+  /* الإطار 296. وعلى 320: العرض ناقص 48. */
+  --mds-photo-crop-side: min(
+    var(--mds-size-photo-crop-frame, 296px),
+    calc(100vw - var(--mds-size-photo-crop-frame-short, 48px))
+  );
+
+  position: relative;
+  flex: 1 0 auto;
+  min-block-size: calc(var(--mds-photo-crop-side) + var(--mds-space-32, 32px));
+  overflow: hidden;
+  touch-action: none;
   user-select: none;
-  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.mds-photo-crop-stage:focus-visible {
+  outline: none;
+}
+
+.mds-photo-crop-image {
+  position: absolute;
+  inset-block-start: 50%;
+  left: 50%;
+  display: block;
+  block-size: auto;
+  max-inline-size: none;
+  pointer-events: none;
 }
 
 .mds-photo-crop-frame {
   position: absolute;
-  inset: 0;
+  inset-block-start: 50%;
+  left: 50%;
+  box-sizing: border-box;
+  inline-size: var(--mds-photo-crop-side);
+  block-size: var(--mds-photo-crop-side);
+  border: 2px solid var(--mds-color-on-anchor, #FFFFFF);
+  border-radius: var(--mds-radius-photo-crop-square, 22%);
+  box-shadow: 0 0 0 999px var(--mds-color-photo-crop-scrim, rgb(14 62 70 / 78%));
   pointer-events: none;
-  border-radius: var(--mds-radius-photo-crop-square);
-  /* القناع: الظل الضخم يغطي خارج الإطار بـbrand-anchor ‏78%
-     (البند 205: color-mix على الرمز نفسه — 78% من المواصفة —
-     فاللون من tokens.json بالاسم والنسبة من المرجع، والـrgba
-     الخام لا يبقى في المصدر). */
-  box-shadow: 0 0 0 calc(var(--mds-size-photo-crop-frame) * 3) color-mix(in srgb, var(--mds-color-brand-anchor) 78%, transparent);
+  transform: translate(-50%, -50%);
 }
 
 .mds-photo-crop--circle .mds-photo-crop-frame {
   border-radius: 50%;
 }
 
-.mds-photo-crop-frame::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  outline: var(--mds-border-hairline) solid color-mix(in srgb, var(--mds-color-on-anchor) 40%, transparent);
+.mds-photo-crop-stage:focus-visible .mds-photo-crop-frame {
+  outline: var(--mds-border-focus-ring-width, 2px) solid var(--mds-color-on-anchor, #FFFFFF);
+  outline-offset: 4px;
 }
 
-/* الشريط: تكبير 1..3 — زرا − + ومسار بعلامة ممتلئة؛
-   الأزرار بمسّ 48 وبأشكال المكتبة (active/disabled). */
+/* ── التحكم ── */
+.mds-photo-crop-hint {
+  flex: none;
+  margin: var(--mds-space-12, 12px) var(--mds-space-16, 16px) 0;
+  color: var(--mds-color-on-anchor-secondary, #A8C4C9);
+  font-size: var(--mds-type-label-size, .875rem);
+  line-height: var(--mds-type-body-strong-line, 1.5rem);
+  text-align: center;
+}
+
 .mds-photo-crop-zoom {
-  inline-size: var(--mds-size-photo-crop-frame);
   display: flex;
+  flex: none;
   align-items: center;
-  gap: var(--mds-space-12);
+  gap: var(--mds-space-12, 12px);
+  padding-inline: var(--mds-space-24, 24px);
+  color: var(--mds-color-on-anchor-secondary, #A8C4C9);
+  direction: ltr; /* الصغيرة يساراً والكبيرة يميناً، كما في النموذج. */
 }
 
-.mds-photo-crop-zoom button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-inline-size: var(--mds-size-touch-min);
-  min-block-size: var(--mds-size-touch-min);
-  border-radius: var(--mds-radius-md);
-  border: var(--mds-border-field) solid color-mix(in srgb, var(--mds-color-on-anchor) 40%, transparent);
-  background: transparent;
-  color: var(--mds-color-on-anchor);
-  font-size: var(--mds-type-title-section-size);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
+.mds-photo-crop-zoom-small {
+  flex: none;
+  inline-size: var(--mds-size-photo-crop-icon-small, 18px);
+  block-size: var(--mds-size-photo-crop-icon-small, 18px);
 }
 
-.mds-photo-crop-zoom button:active {
-  background: var(--mds-color-brand-anchor-pressed);
-  transform: scale(var(--mds-motion-press-scale-button));
+.mds-photo-crop-zoom-large {
+  flex: none;
+  inline-size: var(--mds-size-icon-movement, 28px);
+  block-size: var(--mds-size-icon-movement, 28px);
 }
 
-.mds-photo-crop-zoom button:disabled {
-  cursor: default;
-  color: var(--mds-color-on-anchor-secondary);
-  border-color: color-mix(in srgb, var(--mds-color-on-anchor) 20%, transparent);
-}
-
-.mds-photo-crop-zoom button:disabled:active {
-  background: transparent;
-  transform: none;
-}
-
-.mds-photo-crop-track {
-  position: relative;
+.mds-photo-crop-slider {
   flex: 1;
-  block-size: var(--mds-size-dot-signal);
-  border-radius: var(--mds-radius-2xs);
-  background: color-mix(in srgb, var(--mds-color-on-anchor) 20%, transparent);
-  overflow: hidden;
+  min-inline-size: 0;
+  block-size: var(--mds-size-touch-min, 48px);
+  margin: 2px;
+  accent-color: var(--mds-color-on-anchor, #FFFFFF);
+  cursor: pointer;
 }
 
-.mds-photo-crop-track-fill {
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: 0;
-  border-radius: inherit;
-  background: var(--mds-color-on-anchor);
+.mds-photo-crop-actions {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--mds-space-8, 8px);
+  padding: var(--mds-space-8, 8px) var(--mds-space-16, 16px)
+    calc(var(--mds-space-16, 16px) + var(--mds-safe-bottom, 0px));
 }
 
-.mds-photo-crop-track:focus-visible {
-  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
-  outline-offset: var(--mds-border-focus-ring-offset);
+.mds-photo-crop .mds-photo-crop-button {
+  min-block-size: var(--mds-size-control-md, 52px);
+  padding: var(--mds-space-4, 4px) var(--mds-space-8, 8px);
+  border: 1px solid transparent;
+  border-radius: var(--mds-radius-entity-64, 14px);
+  font-weight: 600;
+}
+
+.mds-photo-crop .mds-photo-crop-button--quiet {
+  border-color: var(--mds-color-brand-data, #507F8B);
+  background: none;
+  color: var(--mds-color-on-anchor, #FFFFFF);
+}
+
+.mds-photo-crop .mds-photo-crop-button--main {
+  background-color: var(--mds-color-surface, #FFFFFF);
+  color: var(--mds-color-brand-anchor, #0E3E46);
+}
+
+.mds-photo-crop .mds-photo-crop-button:disabled {
+  cursor: default;
+  opacity: .5;
 }
