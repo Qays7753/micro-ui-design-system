@@ -38,4 +38,8 @@ export interface StartArtProps extends Omit<HTMLAttributes<HTMLDivElement>, 'chi
   paused?: boolean;
   /** React 19: المرجع خاصية، على الجذر. */
   ref?: Ref<HTMLDivElement>;
+  /* conf98 جولة التطابق (نموذج J06): اسم المشروع يُكتب على
+   * بطاقة الصندوق في رسم «project» — يتغير مع كتابة المستخدم.
+   * بلا قيمة يبقى الرسم كما كان في كل الاستعمالات القائمة. */
+  projectName?: string;
 }

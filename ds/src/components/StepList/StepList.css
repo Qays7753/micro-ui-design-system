@@ -91,3 +91,38 @@
   font-weight: 500;
   color: var(--mds-color-text-secondary);
 }
+
+/* conf98 جولة التطابق (نموذج J09): علامات الخطوات —
+   ✓ خضراء (ToneDoneIcon 16) داخل دائرة done، ونقطة
+   تراكوتا للحالية (دائرة 28 بحد 8 brand-signal)، ودائرة
+   فارغة بحد edge للقادمة. خيار marks وحده يشغلها. */
+.mds-step-list-circle--mark {
+  background: transparent;
+  border: none;
+  color: inherit;
+}
+
+.mds-step-list-circle--mark[data-state='done'] {
+  background: var(--mds-color-status-done-bg);
+  color: var(--mds-color-status-done-fg);
+}
+
+.mds-step-list-circle--mark[data-state='now'] {
+  inline-size: 28px;
+  block-size: 28px;
+  border: 8px solid var(--mds-color-brand-signal);
+  background: var(--mds-color-surface);
+  box-sizing: border-box;
+}
+
+.mds-step-list-circle--mark[data-state='next'] {
+  border: 1px solid var(--mds-color-surface-edge);
+  background: var(--mds-color-surface);
+}
+
+.mds-step-list-dot {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: var(--mds-radius-full);
+  background: var(--mds-color-brand-anchor);
+}
