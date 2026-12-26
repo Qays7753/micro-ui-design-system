@@ -40,6 +40,7 @@ const rowClosers = new Set<() => void>();
 
 export function OrderRow({
   label,
+  labelEnd,
   caption,
   route,
   attention = false,
@@ -119,7 +120,9 @@ export function OrderRow({
 
   const sr = [
     attention ? t('order.attentionSr') : '',
-    label,
+    /* البندان 215 و216: قارئ الشاشة يسمع العنوان كاملًا مرة
+       واحدة — النهاية تلحق بالاسم في النص المسموع نفسه. */
+    labelEnd !== undefined ? `${label} ${labelEnd}` : label,
     status?.label,
     route ? `${route.from} ${t('order.routeArrow')} ${route.to}` : '',
     caption.map(partToString).filter(Boolean).join(' · '),
@@ -168,7 +171,21 @@ export function OrderRow({
         {leading ? <span className="mds-order-row-leading">{leading}</span> : null}
         <span className="mds-order-row-text">
           <span className="mds-order-row-first">
-            <span className="mds-order-row-name mds-type-body-strong">{label}</span>
+            {labelEnd === undefined ? (
+              <span className="mds-order-row-name mds-type-body-strong">{label}</span>
+            ) : (
+              /* البندان 215 و216: الاسم يُقص بـ«…» ونهايته
+                 (الكمية «× 150») تبقى ظاهرة على السطر نفسه؛
+                 النهاية مرئية بصريًا فقط (aria-hidden) والنص
+                 المسموع يحملها مع الاسم مرة واحدة (sr أعلاه). */
+              <span className="mds-order-row-name mds-order-row-name--with-end mds-type-body-strong">
+                <span className="mds-order-row-name-main">{label}</span>
+                <span className="mds-order-row-name-end" aria-hidden="true">
+                  {'\u00A0'}
+                  {labelEnd}
+                </span>
+              </span>
+            )}
             {status ? (
               <StatusBadge tone={status.tone} label={status.label} icon={status.icon} />
             ) : null}
