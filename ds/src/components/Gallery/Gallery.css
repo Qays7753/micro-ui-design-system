@@ -117,14 +117,17 @@
 
 .mds-gallery--dots-overlay .mds-gallery-dots {
   position: absolute;
-  inset-block-end: 12px;
+  inset-block-end: var(--mds-space-12);
   inset-inline: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  /* 6 and the pill's block padding are the model's literal values
+     (.dt gap:6px; padding:6px 8px) — allowlisted (the space ladder owns
+     4 and 8 but never 6; Decision 91 copies them verbatim). */
   gap: 6px;
   margin: 0;
-  padding: 6px 8px;
+  padding: 6px var(--mds-space-8);
   border-radius: var(--mds-radius-full);
   background-color: var(--mds-color-scrim-gallery);
   z-index: var(--mds-layer-sticky);
@@ -133,26 +136,26 @@
 .mds-gallery--dots-overlay .mds-gallery-dot {
   min-inline-size: 0;
   min-block-size: 0;
-  inline-size: 6px;
-  block-size: 6px;
+  inline-size: var(--mds-size-dot-signal);
+  block-size: var(--mds-size-dot-signal);
   padding: 0;
-  border-radius: 3px;
+  border-radius: var(--mds-radius-full);
 }
 
 .mds-gallery--dots-overlay .mds-gallery-dot::after {
-  inline-size: 6px;
-  block-size: 6px;
-  border-radius: 3px;
+  inline-size: var(--mds-size-dot-signal);
+  block-size: var(--mds-size-dot-signal);
+  border-radius: var(--mds-radius-full);
   background-color: var(--mds-color-gallery-dot-idle);
 }
 
 .mds-gallery--dots-overlay .mds-gallery-dot--active {
-  inline-size: 14px;
+  inline-size: var(--mds-size-icon-14);
 }
 
 .mds-gallery--dots-overlay .mds-gallery-dot--active::after {
-  inline-size: 14px;
-  border-radius: 3px;
+  inline-size: var(--mds-size-icon-14);
+  border-radius: var(--mds-radius-full);
   background-color: var(--mds-color-surface);
 }
 

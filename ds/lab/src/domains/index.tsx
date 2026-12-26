@@ -26,6 +26,10 @@ import { ordersSections } from './orders';
 import { deliverySections } from './delivery';
 import { startSections } from './start';
 import { marketSections } from './market';
+/* 13-market (الجزء 2 بند 1، أمر المالك 26/12): صفحات مكوّنات تفاصيل
+ * الإعلان حرفياً من نماذج S12/S14 — بطاقات الشرائح والعدّاد والمجموع
+ * وحالات زرّي الاتصال (الوكيل الخامس). */
+import { marketKitSections } from './marketKit';
 import { reviewSections } from './review';
 import { askSections } from './ask';
 import { chartSections } from './charts';
@@ -43,6 +47,7 @@ export const domainSections: DomainSection[] = [
   ...deliverySections,
   ...startSections,
   ...marketSections,
+  ...marketKitSections,
   ...reviewSections,
   ...askSections,
   ...chartSections,

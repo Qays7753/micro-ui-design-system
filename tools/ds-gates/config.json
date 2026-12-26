@@ -1751,6 +1751,13 @@
         "reason": "قياس النموذج حرفيًا: تسمية الخطوة padding 2 أعلى و14 أسفل (2-start J04/J09/J16) — لا رمز مسافة 14 في tokens.json (سلّم 2/4/8/12/16) والنسخ حرفيًا لا تقريب إلى 12",
         "refs": "micro-final/2-start/screens J04.html J09.html (القرار 87 النسخ حرفياً)؛ سابقة إعفاء FilterChips"
       }
+    ],
+    "ds/src/components/Gallery/Gallery.css": [
+      {
+        "value": "6px",
+        "reason": "نقاط معرض تفاصيل الإعلان فوق الصورة (وضع dots=overlay حرفياً من نموذج 13-market ‏S12/S13 ‏.dt): فجوة النقاط 6 وحشوة الجُرم 6 — النموذج نصاً gap:6px وpadding:6px 8px، وسلّم المسافات لا يملك 6 (4 ثم 8)، والقرار 91: النسخ حرفياً",
+        "refs": "docs/design-system/design-kit/13-market/styles.css سطر .dt (gap:6px;padding:6px 8px) — القرار 91 (النسخ حرفياً)؛ سلم المسافات 2/4/8/12 لا يملك 6"
+      }
     ]
   }
 }

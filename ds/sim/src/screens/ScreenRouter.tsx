@@ -42,6 +42,8 @@ import { TodayScreen } from './owner/TodayScreen';
 import { MarketScreen } from './market/MarketScreen';
 import { MarketAllCategoriesScreen, MarketCategoryScreen, MarketResultsScreen, MarketSavedScreen } from './market/MarketScreens';
 import { ListingDetailScreen } from './market/ListingDetailScreen';
+import { MarketDetailKit } from './market/MarketDetailKit';
+import { MARKET_NEXT_READY } from '../state/featureFlags';
 import { ListingEditorScreen } from './market/ListingEditorScreen';
 import { SupplierListingsScreen } from './market/SupplierListings';
 import { PricingScreen } from './tools/PricingScreen';
@@ -83,7 +85,11 @@ export function ScreenRouter() {
     if (screen === 'quickProject') return <QuickProjectScreen />;
     // S-سوق: شاشات السوق الفرعية للزائر (الرابط المشارك يفتح M-09 بلا
     // دخول — الكونسبت §3.4) بشريطها الفرعي داخل هيكله.
-    if (screen === 'marketListing') return <ListingDetailScreen />;
+    if (screen === 'marketListing') {
+      // سطر الربط وحده (أمر المالك 26/12 الجزء 2): خلف MARKET_NEXT_READY
+      // تُستبدل التفاصيل بشاشة النموذج — والمفتاح مطفأ فالقائمة كما هي.
+      return MARKET_NEXT_READY ? <MarketDetailKit /> : <ListingDetailScreen />;
+    }
     if (screen === 'marketCategory') return <MarketCategoryScreen />;
     if (screen === 'marketResults') return <MarketResultsScreen />;
     if (screen === 'marketAllCats') return <MarketAllCategoriesScreen />;
@@ -157,8 +163,9 @@ export function ScreenRouter() {
       // S-سوق (M-04): النتائج.
       return <MarketResultsScreen />;
     case 'marketListing':
-      // S-سوق (M-09): تفاصيل الإعلان وشريط التواصل.
-      return <ListingDetailScreen />;
+      // S-سوق (M-09): تفاصيل الإعلان وشريط التواصل — سطر الربط وحده
+      // (الجزء 2): خلف المفتاح شاشة النموذج، والمفتاح مطفأ فالقائمة كما هي.
+      return MARKET_NEXT_READY ? <MarketDetailKit /> : <ListingDetailScreen />;
     case 'listingEditor':
       // S-سوق (S-05): المحرر الثلاثي بالمعاينة.
       return <ListingEditorScreen />;
