@@ -1,17 +1,23 @@
 /*
- * AskButton.css — MAIN-SCREENS-1.1 §1.2 (the bar tile form) + BRIEF
- * 9.1/4.2(1)/23.2/23.24(2) + ملحق الحركة 1.1 §2. Every value is a
- * token reference; no raw hex/px/ms in this file (ds-raw-values).
+ * AskButton.css — MAIN-SCREENS-1.1 §1.2 (the bar tile form) + MICRO-R6/
+ * القرار 93: the mark is MicroLogo itself. Every value is a token
+ * reference; no raw hex/px/ms in this file (ds-raw-values).
  *
- * القرار 78(أ) (19/12/2026، بعد مراجعة 0.17.5 على هاتف المالك): the
- * VISIBLE mark is the Micro LOGO ALONE — no box, no background, no
- * border (74أ already made the symbol alone the content; 78أ strips the
- * interim 40-tile itself). The logo FILLS the adjacent notifications
- * tile's own box: size.bar-button (40) — «حجمه المرئي بحجم مربع زر
- * الإشعارات المجاور (الشعار يملأ ذلك الصندوق)» — riding the SAME real
- * 48 touch zone (size.touch-min) as before. The face span keeps the
- * 40 box only as the layout/capability frame (the labeled capsule's
- * own paddings live on it); it paints NOTHING.
+ * القرار 78(أ): the VISIBLE mark is the Micro LOGO ALONE — no box, no
+ * background, no border — filling the adjacent notifications tile's own
+ * box: size.ask-button (40) riding the SAME real 48 touch zone
+ * (size.touch-min) as before. The face span keeps the 40 box only as
+ * the layout/capability frame (the labeled capsule's own paddings live
+ * on it); it paints NOTHING.
+ *
+ * MICRO-R6 §5: the press shrink (0.96) is GONE from this button alone —
+ * the `press` motion is the touch's reply here, so the two must never
+ * meet. The touched control itself still answers: the ROOT 48-zone
+ * flashes surface-pressed exactly like IconButton's zone (23.2,
+ * ds-states: the pressed element is never silent to the touch).
+ *
+ * MICRO-R6 §8: the unread dot is MicroLogo's own (unread prop) —
+ * `.mds-ask-dot` is deleted from here so the dot is never drawn twice.
  */
 
 .mds-ask-button {
@@ -34,8 +40,9 @@
    size.bar-button) riding the real 48 zone (space-4 × 2 padding, the
    owner's 2026-12-06 actual-touch ruling). NO surface fill, NO hairline
    edge, NO radius: the logo paints alone (the old interim tile is
-   gone); the face stays the labeled capsule's own layout box and the
-   press scale's own anchor. */
+   gone); the face stays the labeled capsule's own layout box. r6 §5:
+   the press scale left with the face's transition — the press motion
+   owns the reply now. */
 .mds-ask-face {
   box-sizing: border-box;
   display: inline-flex;
@@ -45,28 +52,15 @@
   min-width: var(--mds-size-bar-button);
   padding-inline: 0;
   background-color: transparent;
-  transition: transform var(--mds-motion-duration-press) ease-out;
 }
 
-/* القرار 78(أ): the logo FILLS the bell tile's own 40 box — «الشعار يملأ
-   ذلك الصندوق» — so the ask mark reads the same square the adjacent
-   notifications tile occupies (±1px measured by the probe, both
-   engines). The svg keeps its generated 24 attributes; CSS owns the
-   rendered box here (the bar-tile fill is the BUTTON's form, not an
-   icon-size token). */
+/* القرار 78(أ) + r6 §4: the MicroLogo FILLS the bell tile's own 40 box —
+   «الشعار يملأ ذلك الصندوق» — at size.ask-button. The rule keeps the
+   svg at the tile's own 40 box whatever a host's CSS drags in (the
+   logo's own attributes already carry the same size). */
 .mds-ask-face svg {
   width: var(--mds-size-bar-button);
   height: var(--mds-size-bar-button);
-  flex: none;
-}
-
-/* The symbol's own anchor: the unread dot centers on IT (4.2), so the
-   dot follows the symbol inside the labeled capsule too. */
-.mds-ask-symbol {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   flex: none;
 }
 
@@ -76,19 +70,13 @@
   padding-inline: var(--mds-space-8) var(--mds-space-12);
 }
 
-/* Press ح02: the bare logo scales 0.96 (23.9's own letter) and the
-   TOUCHED CONTROL ITSELF answers — the ROOT 48-zone flashes
-   surface-pressed exactly like IconButton's zone (23.2, ds-states:
-   the pressed element is never silent to the touch). 78أ: the FACE
-   carries no fill at all — the boxless mark scales alone. */
+/* Press ح02 (23.2): the TOUCHED CONTROL ITSELF answers — the ROOT
+   48-zone flashes surface-pressed. r6 §5: NO scale on this button
+   alone — the press motion (MicroLogo 'press') is the reply, and the
+   two must never meet. */
 .mds-ask-button:active,
 .mds-ask-button[data-pressed] {
   background-color: var(--mds-color-surface-pressed);
-}
-
-.mds-ask-button:active .mds-ask-face,
-.mds-ask-button[data-pressed] .mds-ask-face {
-  transform: scale(var(--mds-motion-press-scale-button));
 }
 
 /* Focus ring (23.2): :focus-visible only. */
@@ -107,24 +95,6 @@
   white-space: nowrap;
 }
 
-/* The unread dot: 6px (size.dot-ask) in the symbol's empty CENTER
-   (4.2) — the only mark-element use of the dot, on the symbol's own
-   anchor so the capsule keeps it on the symbol. 78أ: the anchor is the
-   logo's own 40 box (size.bar-button) — the dot centers on the FILLED
-   mark, not the old 24 icon slot. */
-.mds-ask-dot {
-  position: absolute;
-  width: var(--mds-size-dot-ask);
-  height: var(--mds-size-dot-ask);
-  border-radius: var(--mds-radius-full);
-  background-color: var(--mds-color-brand-anchor);
-  top: calc((var(--mds-size-bar-button) - var(--mds-size-dot-ask)) / 2);
-  /* R1 (#64, DIAGNOSIS): the logical property alone in new CSS — the
-     physical `left` was a symmetric centering, and inset-inline-start
-     lands the very same spot with no direction dependence. */
-  inset-inline-start: calc((var(--mds-size-bar-button) - var(--mds-size-dot-ask)) / 2);
-}
-
 /* Disabled (23.24(15)): the symbol dims; no motion, no fill. */
 .mds-ask-button:disabled {
   color: var(--mds-color-disabled-fg);
@@ -136,147 +106,11 @@
   background-color: transparent;
 }
 
-.mds-ask-button:disabled:active .mds-ask-face,
-.mds-ask-button:disabled[data-pressed] .mds-ask-face {
-  transform: none;
-}
-
-/* 23.14: reduced motion turns every movement into a fade — the press's
-   scale goes; the invite's own reduced form rides motion.css. */
+/* 23.14: reduced motion turns every movement into a fade — nothing of
+   the press's own remains here (the scale left with r6 §5), and
+   MicroLogo carries its own reduced forms. */
 @media (prefers-reduced-motion: reduce) {
   .mds-ask-face {
     transition: none;
-  }
-
-  .mds-ask-button:active .mds-ask-face,
-  .mds-ask-button[data-pressed] .mds-ask-face {
-    transform: none;
-  }
-
-  /* K1.5.6: reduced motion — the tip fades by opacity ALONE at xs,
-     no shift; its exit follows the same reduced form. */
-  .mds-ask-tip--in {
-    animation: mds-ask-tip-in-reduced var(--mds-motion-duration-xs) ease-out both;
-  }
-
-  .mds-ask-tip--out {
-    animation: mds-ask-tip-out var(--mds-motion-duration-xs) ease-in both;
-  }
-}
-
-/* ============================================================
- * K1.5 (DESIGN-STANDARD-4.0, A4) — the invite tip: the bubble that
- * names the symbol under the bar. The wrapper is FIXED at the tile's
- * own measured spot (inline style) with layer.toast (F12 — while it
- * shows nothing higher may exist: anything higher appearing IS the
- * interrupted blocker), and pointer-events:none all over: the strip's
- * top 4px (inside the bar's TOUCH zone, K1.5.4) and the arrow pass the
- * touches through; only the pressable body below takes its own press.
- * The whole strip is 24 tall — 4 inside the zone + 20 below it — and
- * its bottom lands AT the first content (screen-margin under the
- * bar), never over it.
- * ========================================================== */
-.mds-ask-tip {
-  position: fixed;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  width: max-content;
-  z-index: var(--mds-layer-toast);
-  pointer-events: none;
-}
-
-/* The arrow: a triangle of 8 (space-8) overlapping the strip's top —
-   its tip at the tile's own bottom edge aiming at the symbol's center
-   (the measured inline offset keeps the aim when the body clamps); it
-   lives entirely in the pass-through zone. */
-.mds-ask-tip-arrow {
-  position: absolute;
-  top: 0;
-  width: var(--mds-space-8);
-  height: var(--mds-space-8);
-  background-color: var(--mds-color-brand-anchor);
-  /* the apex at the top center, the base below — pointing UP at the
-     symbol above the tile's bottom edge. */
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-}
-
-/* The pass-through shim: the strip's top 4px (space-4) sit INSIDE the
-   bar's touch zone (the tile ends at the zone's last 4px) — touches
-   there are the BUTTON's own, so the shim paints the bubble's fill
-   and passes every touch through untouched. */
-.mds-ask-tip-shim {
-  display: block;
-  height: var(--mds-space-4);
-  border-start-start-radius: var(--mds-radius-sm);
-  border-start-end-radius: var(--mds-radius-sm);
-  background-color: var(--mds-color-brand-anchor);
-  pointer-events: none;
-}
-
-/* The pressable body — K1.5.4's own table: brand-anchor fill with
-   on-anchor text (F7), type.micro, space-4 end / space-8 inline (F3
-   layer 1 — the strip's top 4px live in the shim), radius.sm (F4),
-   elevation.float (F12); 20px tall (the 16px micro line + the bottom
-   4px padding), and NO scrim, no close button, no icon — the bubble
-   is two words and any touch ends it. */
-.mds-ask-tip-body {
-  display: inline-flex;
-  align-items: center;
-  padding-inline: var(--mds-space-8);
-  padding-block-end: var(--mds-space-4);
-  border-end-start-radius: var(--mds-radius-sm);
-  border-end-end-radius: var(--mds-radius-sm);
-  background-color: var(--mds-color-brand-anchor);
-  color: var(--mds-color-on-anchor);
-  box-shadow: var(--mds-elevation-float);
-  white-space: nowrap;
-  /* K1.5.4: the press zone — the body below the bar's touch zones
-     alone. */
-  pointer-events: auto;
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* K1.5.5: the entry — motion.duration.sm (fade today; A8's ladder
-   names it) with opacity + a 4px shift from the symbol's side (the
-   bubble rises toward the symbol above it). */
-.mds-ask-tip--in {
-  animation: mds-ask-tip-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro) both;
-}
-
-@keyframes mds-ask-tip-in {
-  from {
-    opacity: 0;
-    transform: translateY(var(--mds-space-4));
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes mds-ask-tip-in-reduced {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-/* The exit — motion.exit.sm (the invite family's own 120). */
-.mds-ask-tip--out {
-  animation: mds-ask-tip-out var(--ds-motion-exit-sm) ease-in both;
-}
-
-@keyframes mds-ask-tip-out {
-  from {
-    opacity: 1;
-  }
-
-  to {
-    opacity: 0;
   }
 }
