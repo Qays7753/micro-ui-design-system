@@ -161,7 +161,9 @@
 .sim-start-back {
   position: absolute;
   inset-block-start: var(--mds-space-56, 52px);
-  inset-inline-end: var(--mds-space-16);
+  /* النماذج: الزر على يمين الشاشة — في RTL يمين = بداية
+   * الاتجاه (inline-start) لا نهايته. */
+  inset-inline-start: var(--mds-space-16);
   inline-size: 48px;
   block-size: 48px;
   border-radius: var(--mds-radius-full);
@@ -868,16 +870,21 @@
 
 /* ── J11: الخلفية تحت الورقة ─────────────────────────── */
 
+/* J11/J12: الشريط أسفل الشاشة وفوق الطبقة المعتمة — يُرى
+   ويُضغط (elementFromPoint). */
 .sim-start-j11-backdrop,
 .sim-start-j11-backtitle,
 .sim-start-j11-backrow,
-.sim-start-j11-dim,
-.sim-start-j11-sheet {
+.sim-start-j11-dim {
   z-index: 1;
 }
 
 .sim-start-j11-sheet {
   z-index: 2;
+}
+
+.sim-start-simbar {
+  z-index: 3;
 }
 
 /* ── StepList في شاشات الرحلة (نموذج J04/J09/J16) ────── */
@@ -942,4 +949,11 @@
 .sim-start-card-title,
 .sim-start-card-line {
   font-family: 'Rubik', 'IBM Plex Sans Arabic', sans-serif;
+}
+
+/* ── J13/J14/J15: المحتوى أطول بـ12 — الرسم يقصر 12px
+   ليبقى الشريط والروابط وسطر الشروط ظاهرة كاملة. */
+.sim-start--with-terms .mds-start-art {
+  block-size: 224px;
+  max-block-size: 224px;
 }
