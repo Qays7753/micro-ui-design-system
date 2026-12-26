@@ -165,6 +165,13 @@
   max-width: 100%;
 }
 
+/* جولة 0.20.0 (الفراغ الضائع): الرقاقة نفسها flex — النص كله في عنصر
+   واحد داخلها حتى لا يُقصّ فراغ ما بعد bdi (نفس علة «9:00ص» في
+   SlotPicker). بلا شكل: دوره إعادة سياق inline وحده. */
+.mds-day-timeline-moment-chip-text {
+  display: inline;
+}
+
 /* The now line: across the area, signal-line width in now-line color,
    with a dot-signal at its start (§3.3 item 2). */
 .mds-day-timeline-now {

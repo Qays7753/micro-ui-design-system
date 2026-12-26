@@ -155,6 +155,7 @@ if (typeof document !== 'undefined') {
 
 export function Sheet({
   label,
+  accessibilityLabel,
   variant = 'detail',
   size = 'auto',
   children,
@@ -182,6 +183,11 @@ export function Sheet({
   const lastY = useRef(0);
   const lastT = useRef(0);
   const openerRef = useRef<HTMLElement | null>(null);
+  // البند 213 + #16: وقت الفتح ونافذة الهدوء — يُقرآن من أثر
+  // الإغلاق (resetClosedState) ومن سكرّيم اللمس؛ يُعرَّفان مبكرًا
+  // فلا تعديل قيمة قبل تعريفها.
+  const openedAtRef = useRef(0);
+  const quietMsRef = useRef(0);
 
   // #34: the inner-close ghost pair rides the root's CAPTURE phase — the
   // capture pointerup runs BEFORE the row's own usePress handler (the one
@@ -214,11 +220,52 @@ export function Sheet({
   /** Finishes the close: return focus to the opener (23.17), hand the
    *  removal to the app, then signal the motion's completion (onClosed —
    *  DIAGNOSIS #4: consumers key their follow-up on the gone-from-screen
-   *  moment instead of re-inventing transitionend listeners). */
+   *  moment instead of re-inventing transitionend listeners).
+   *
+   *  البند 213 (تجمد بيع ← إضافة منتج ← اختيار ← X على «تعديل البند»):
+   *  المضيف قد يبدّل ورقة بورقة في الموضع نفسه — onDismiss يضبط
+   *  الحالة فتُعاد أهداف الورقة لكن React يحافظ على عنصر Sheet نفسه
+   *  (لا إعادة تركيب)، فتبقى closing=true وtransform اللوحة
+   *  translateY(100%) من الورقة التي «أُغلقت»، ويبقى السكرّيم مطفأً:
+   *  الشاشة مجمدة وكل شيء تحت طبقة لا تلمس. الإصلاح في المكتبة:
+   *  بعد الانتهاء من onDismiss، إن ظل هذا المكوّن مركّبًا (لم يفككه
+   *  المضيف) فهو ورقة جديدة تُفتح الآن — تُصفّر حالة الإغلاق كليًا
+   *  في أثر ردّ فعل لاحق: closing=false، وتحويل اللوحة يُمحى،
+   *  وإزاحة السحب صفر، ووقت الفتح يُعاد ضبطه (نافذة الهدوء #16
+   *  للورقة الجديدة). الإغلاق العادي (فك التركيب) لا يلمس: الأثر
+   *  يعمل بعد onDismiss ومساره التالي هو تنظيف الفك. */
+  /** البند 213: تصفير حالة الإغلاق لورقة أعيد استخدامها (ورقة
+   *  بُدّلت بورقة في الموضع نفسه فبقي المكوّن مركّبًا). تُقرأ عبر
+   *  ref من أثر الإغلاق فلا حاجة للاعتماديات متغيرة. */
+  const resetClosedState = useCallback(() => {
+    if (!sheetRef.current) return;
+    setClosing(false);
+    setDragY(0);
+    setDragging(false);
+    const panel = sheetRef.current.querySelector('.mds-sheet-panel') as HTMLElement | null;
+    if (panel) panel.style.transform = '';
+    // The swap is a NEW open: the newborn settle window (#16) restarts
+    // so a fast second tap cannot dismiss the just-swapped sheet.
+    openedAtRef.current = performance.now();
+  }, []);
+
+  // The reset runs AFTER the host's state update lands (a later
+  // reaction); scheduled here so finishDismiss stays sync.
+  const resetRef = useRef(resetClosedState);
+  useEffect(() => {
+    resetRef.current = resetClosedState;
+  }, [resetClosedState]);
+
   const finishDismiss = useCallback(() => {
     openerRef.current?.focus?.();
     onDismissRef.current();
     onClosedRef.current?.();
+    if (sheetRef.current) {
+      // البند 213: the host kept this Sheet mounted — a sheet swap,
+      // not a close. Reset the closed state completely in a later
+      // microtask so the panel never rests on the old exit transform.
+      Promise.resolve().then(() => resetRef.current());
+    }
   }, []);
 
   // The fullscreen form sheet owns the whole screen (§3.5): the opener is
@@ -247,8 +294,16 @@ export function Sheet({
     return liveSheets.size >= 2 || sidePanelsOnScreen() > 0 ? 2 : 1;
   });
   useEffect(
-    () => () => {
-      liveSheets.delete(token);
+    () => {
+      // DIAGNOSIS 175 (بناء التطوير): دورة StrictMode المزدوجة تشغّل
+      // التنظيف المحاكى فيمسح الرمز من liveSheets ولا يعيد المُهيّئ
+      // إضافته (يعمل مرة واحدة) فلا يجيب Escape — الإضافة هنا
+      // idempotent فتُعيد الرمز في الركب الثاني وتبقى الورقة حية في
+      // السجل؛ بناء الإنتاج بلا دورة مزدوجة فلا يتغير شيء.
+      liveSheets.add(token);
+      return () => {
+        liveSheets.delete(token);
+      };
     },
     [token],
   );
@@ -432,11 +487,16 @@ export function Sheet({
     return () => body.removeEventListener('scroll', onScroll);
   }, [full]);
 
-  // §3.5-4: focus lands on the TITLE in the first frame after the open.
+  // §3.5-4 + R2-A2 (العين الجديدة؛ قرار المنسّق التنفيذي): focus lands on
+  // the sheet's own CONTAINER in the first frame after the open — never
+  // on the titled heading (the notifications sheet's «الإشعارات» carried
+  // the keyboard ring after a TOUCH, measured in A2-decision-sheet.png).
   // The library's open is the mount itself — the panel carries no entrance
   // transition (23.11's interruptible drag needs the panel at rest at 0),
   // so the first frame IS the open's end (ح05). Reduced motion lands the
-  // same frame; jsdom falls back to the scheduling timeout.
+  // same frame; jsdom falls back to the scheduling timeout. The container
+  // (tabIndex=-1) paints no ring (its own :focus-visible is suppressed —
+  // it is never a Tab target; keyboard rings stay on the real focusables).
   useEffect(() => {
     if (!full) return;
     fullOpener();
@@ -446,7 +506,7 @@ export function Sheet({
     const cancel = typeof cancelAnimationFrame === 'function'
       ? (id: number) => cancelAnimationFrame(id)
       : (id: number) => clearTimeout(id as unknown as ReturnType<typeof setTimeout>);
-    const id = schedule(() => titleRef.current?.focus());
+    const id = schedule(() => panelRef.current?.focus());
     return () => cancel(id);
     // The size axis never changes mid-mount in the manage flows; the
     // effect is the open's own (a remount is a new open).
@@ -506,8 +566,6 @@ export function Sheet({
   // --mds-motion-duration-lg); an environment without the
   // library CSS computes nothing and the window is simply off — 0,
   // never a raw duration in the source.
-  const openedAtRef = useRef(0);
-  const quietMsRef = useRef(0);
   useEffect(() => {
     openedAtRef.current = performance.now();
     if (typeof document === 'undefined') return;
@@ -559,7 +617,7 @@ export function Sheet({
       data-ds-sheet-level={String(level)}
       role="dialog"
       aria-modal="true"
-      aria-label={pagesActive ? pages![pageIndex]!.title : label}
+      aria-label={pagesActive ? pages![pageIndex]!.title : (accessibilityLabel ?? label)}
       data-ds-check="sheet"
       onPointerDownCapture={(e) => {
         // #34: a press that starts INSIDE this sheet's panel — the row
@@ -616,6 +674,7 @@ export function Sheet({
       <div
         ref={panelRef}
         className="mds-sheet-panel"
+        tabIndex={-1}
         style={dragY ? { transform: `translateY(${dragY}px)` } : undefined}
       >
         {full ? (
@@ -631,7 +690,6 @@ export function Sheet({
             <h2
               ref={titleRef}
               className="mds-sheet-title-full mds-type-label-strong"
-              tabIndex={-1}
             >
               {label}
             </h2>

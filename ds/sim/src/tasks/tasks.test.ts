@@ -89,7 +89,7 @@ describe('SA5 · each condition on its synthetic state', () => {
     // The reverse direction alone never satisfies it either.
     expect(TASKS[1]!.condition(S())).toBe(false);
   });
-  it('ر2.3: د1 remaining 10', () => {
+  it('ر2.3: د1 remaining 152.500', () => {
     expect(TASKS[2]!.condition(run({ type: 'debt/pay', debtId: 'د1', amount: 35_000, fund: 'cash' }))).toBe(true);
   });
   it('ر2.4: amounts hidden', () => {
@@ -206,7 +206,7 @@ describe('SA5 · «ابدأ المهمة» (§5.4.2)', () => {
     expect(started.role).toBe('driver');
     expect(started.ui.screen).toBe('myJobs');
     // The data is back to the original.
-    expect(started.movements).toHaveLength(22);
+    expect(started.movements).toHaveLength(67); // 66 saved + draft (تاريخ اللوحة)
     expect(started.amountsHidden).toBe(false);
     expect(started.tasks.current).toBe(9);
     expect(started.tasks.startedAt).not.toBeNull();
