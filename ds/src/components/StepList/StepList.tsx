@@ -50,10 +50,11 @@ export function StepList({ items, label, marks = false, ref, ...rest }: StepList
                 i + 1
               )}
             </span>
+            {/* conf98 جولة التطابق (نموذج 2-start): عنوان الخطوة
+             * وسطرها الثانوي عنصران منفصلان — كل واحد نص مستقل
+             * قابل للقياس. */}
             <span className="mds-step-list-label">
-              {step.label}
-              {/* conf98 جولة التطابق: سطر ثانٍ تحت الخطوة
-                  (J04/J09/J16) — بلا قيمة لا يرسم شيئًا. */}
+              <span className="mds-step-list-heading">{step.label}</span>
               {step.line ? (
                 <span className="mds-step-list-line">{step.line}</span>
               ) : null}

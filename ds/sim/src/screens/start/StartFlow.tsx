@@ -59,14 +59,15 @@ import './StartFlow.css';
 import { START_TEXTS, type StartScreenId } from './startTexts';
 import { GoogleSlotSim } from './GoogleSlotSim';
 import microLogo from './art/micro-logo.svg';
-import tileAsk from './art/tile-ask.svg';
-import tileDelivery from './art/tile-delivery.svg';
-import tileMarket from './art/tile-market.svg';
-import tileOrder from './art/tile-order.svg';
-import optionAsk from './art/option-ask.svg';
-import optionDriver from './art/option-driver.svg';
-import optionProject from './art/option-project.svg';
-import optionSupplier from './art/option-supplier.svg';
+import microLogoMark from './art/micro-logo-arabic.svg?raw';
+import tileAsk from './art/tile-ask.svg?raw';
+import tileDelivery from './art/tile-delivery.svg?raw';
+import tileMarket from './art/tile-market.svg?raw';
+import tileOrder from './art/tile-order.svg?raw';
+import optionAsk from './art/option-ask.svg?raw';
+import optionDriver from './art/option-driver.svg?raw';
+import optionProject from './art/option-project.svg?raw';
+import optionSupplier from './art/option-supplier.svg?raw';
 
 /* رسوم بطاقات J07 الأربع من ملفات النموذج. */
 const TILE_ART: Record<'orders' | 'market' | 'delivery' | 'ask', string> = {
@@ -421,9 +422,13 @@ export function StartFlow({
                 >
                   {/* رسم كل بطاقة من ملفات النموذج (60×60) —
                    * لا حروف مكان الرسوم. */}
-                  <span className="sim-start-role-art" aria-hidden="true">
-                    <img src={ROLE_ART[c.id]} alt="" width={60} height={60} />
-                  </span>
+                  {/* رسم svg inline كما في النموذج — svg
+                   * قابل للقياس لا صورة. */}
+                  <span
+                    className="sim-start-role-art"
+                    aria-hidden="true"
+                    dangerouslySetInnerHTML={{ __html: ROLE_ART[c.id] }}
+                  />
                   <span className="sim-start-card-text">
                     <span className="sim-start-card-title">{c.label}</span>
                     <span className="sim-start-card-line">{c.line}</span>
@@ -614,9 +619,11 @@ export function StartFlow({
                 <MenuIcon />
               </span>
               <span className="sim-start-j07-bar-title">مشروعي الآن</span>
-              <span className="sim-start-j07-logo" aria-hidden="true">
-                <img src={microLogo} alt="" />
-              </span>
+              <span
+                className="sim-start-j07-logo"
+                aria-hidden="true"
+                dangerouslySetInnerHTML={{ __html: microLogoMark }}
+              />
               <span className="sim-start-j07-icon" role="img" aria-label="اسأل مايكرو">
                 <AskSymbolIcon />
               </span>
@@ -639,9 +646,11 @@ export function StartFlow({
                   >
                     {/* رسوم البطاقة من ملفات النموذج (60px) —
                      * لا emoji. */}
-                    <span className="sim-start-j07-tile-art" aria-hidden="true">
-                      <img src={TILE_ART[t.at]} alt="" />
-                    </span>
+                    <span
+                      className="sim-start-j07-tile-art"
+                      aria-hidden="true"
+                      dangerouslySetInnerHTML={{ __html: TILE_ART[t.at] }}
+                    />
                     {/* عنوان البطاقة في سطر واحد ثم سطرها. */}
                     <span>
                       <span className="sim-start-j07-tile-title">{t.label}</span>
@@ -722,25 +731,26 @@ export function StartFlow({
 
       {/* ── J09: السائق ينتظر القبول — علامات الخطوات ── */}
       {screen === 'driverWait' && (
-        <StartShell onExit={onExit} scroll art={(
-            <StartArt scene="review" label="لوح مراجعة وساعة" />
-          )}>
+        <StartShell
+          onExit={onExit}
+          art={<StartArt scene="review" label="لوح مراجعة وساعة" />}
+          fixed={
+            <FixedBottom
+              primary={{ label: START_TEXTS.driverWait.notify, onPress: () => undefined }}
+              links={[
+                { label: START_TEXTS.driverWait.browse, onPress: () => onEnter('visitor', 'market') },
+              ]}
+            />
+          }
+        >
           <h1 className="sim-start-title">{START_TEXTS.driverWait.title}</h1>
           <p className="sim-start-sub">{START_TEXTS.driverWait.line}</p>
-          {/* النموذج J09: ✓ خضراء للمنجزة، نقطة تراكوتا للحالية،
-              دائرة فارغة للقادمة — عبر state في StepList. */}
           {/* النموذج J09: علامات لا أرقام — ✓ خضراء ثم
            * نقطة تراكوتا ثم دائرة فارغة. */}
           <StepList
             marks
             label={START_TEXTS.driverWait.title}
             items={START_TEXTS.driverWait.steps}
-          />
-          <FixedBottom
-            primary={{ label: START_TEXTS.driverWait.notify, onPress: () => undefined }}
-            links={[
-              { label: START_TEXTS.driverWait.browse, onPress: () => onEnter('visitor', 'market') },
-            ]}
           />
         </StartShell>
       )}
