@@ -389,7 +389,7 @@ PART13_COVERAGE = [
     # 49 (قراءة معروضة مرتين — C1). إعادة الترقيم تكسر سجل أدلة 47 فلم
     # تُمسّ.
     (48, "سطحان متتاليان أو أكثر كل منهما فيه صف واحد من المكوّن نفسه (OrderRow/BalanceRow/MovementRow/ObjectRow): فشل", "here", "ط.1، وP1، والقرار 75"),
-    (50, "زوايا شبكة البلاط (.mds-tile-grid): كل زاوية بلاطة عند زاوية مستطيل الشبكة = radius.signature-outer، وكل زاوية داخلية بين البلاطات = radius.sm (قياس هندسي محسوس، RTL وLTR سواء)", "here", "R2 §1، وف9، والقراران 78ب و79أ"),
+    (50, "زوايا شبكة البلاط (.mds-tile-grid): كل زاوية بلاطة عند زاوية مستطيل الشبكة = radius.signature-outer، وكل زاوية داخلية بين البلاطات = radius.sm (قياس هندسي محسوس، RTL وLTR سواء)؛ وبلاطات المال وحدها (‎.mds-tile--center، القرار 88 §6) زواياها الأربع كلها radius.money-tile (20) — زوايا الشعار 28 و8 تُلغى فيها", "here", "R2 §1، وف9، والقرارات 78ب و79أ و88"),
     (49, "قراءة معروضة مرتين في الشاشة نفسها: وحدة القراءة (الملصق الدلالي + القيمة المنقطة) — تطابقهما معاً في قراءتين = فشل (C1)، ورقم البطل يكرر رقم مقياس بلا تسمية كيانه = فشل (ف3 «أكمل 12» فوق «التوصيلات 12»)؛ مبلغان متشابهان لحاجتين مختلفتين ليسا تكراراً", "here", "R2 §8أ/§8ب، وف3، والقرار 75 C1"),
 ]
 
@@ -1536,19 +1536,20 @@ PROBE_JS = r"""
     }
   });
 
-  // ── الفحص 50 (R2 §1 + ف9، القرار 78ب/79أ): زوايا شبكة البلاط —
-  // الشبكة قطعة واحدة كالشعار: كل زاوية بلاطة تلتقي بزاوية المستطيل
-  // الخارجي للشبكة (النقاط الأربع) = radius.signature-outer (28)، وكل
-  // زاوية داخلية بين البلاطات = radius.sm (8). القياس هندسي لا ترتيبي:
-  // لا فرق بين RTL وLTR ولا بين عمودين وعمود واحد — القاعدة نفسها
-  // «الأول زاويتاه العلويتان والأخير السفليتان» في العمود الواحد هي
-  // «زاوية البلاطة عند زاوية الشبكة» بعينها. قراءة الزوايا المحسوبة
-  // تمر بالخصائص المنطقية فتُحل إلى الطويلة الفيزيائية عند الحساب
-  // (ف9: الكتابة منطقية، والقياس هندسي).
+  // ── الفحص 50 (R2 §1 + ف9، القرار 78ب/79أ + القرار 88 §6): زوايا شبكة
+  // البلاط — الشبكة قطعة واحدة كالشعار: كل زاوية بلاطة تلتقي بزاوية
+  // المستطيل الخارجي للشبكة (النقاط الأربع) = radius.signature-outer (28)،
+  // وكل زاوية داخلية بين البلاطات = radius.sm (8). القياس هندسي لا ترتيبي:
+  // لا فرق بين RTL وLTR ولا بين عمودين وعمود واحد. والقرار 88 (بطاقات
+  // «فلوسك» و«رصيدك»): بلاطة المال وحدها (.mds-tile--center) استدارتها
+  // 20 في زواياها الأربع كلها — «الاستدارة 20 للكل — زوايا الشعار (28
+  // و8) في الشبكة الحالية تُلغى» — فقاعدتها الخاصة عند هذه البلاطة وحدها،
+  // وكل بلاطة أخرى تبقى على 28/8 كما كانت.
   out.tileCorners = [];
   {
     const sigOuter = T.radiusSignatureOuter;
     const innerSm = T.radiusSm;
+    const moneyR = T.radiusMoneyTile;
     const near = (a, b) => Math.abs(a - b) <= 1.5;
     for (const grid of scope.querySelectorAll('.mds-tile-grid')) {
       if (!vis(grid)) continue;
@@ -1558,6 +1559,7 @@ PROBE_JS = r"""
       const gridPts = [[gr.left, gr.top], [gr.right, gr.top], [gr.right, gr.bottom], [gr.left, gr.bottom]];
       const ptNames = [['top-left', 0], ['top-right', 1], ['bottom-right', 2], ['bottom-left', 3]];
       for (const tile of tiles) {
+        const isMoney = tile.classList.contains('mds-tile--center');
         const tr = tile.getBoundingClientRect();
         const cs = getComputedStyle(tile);
         const rad = (v) => { const m = /^([\d.]+)px/.exec(v || ''); return m ? parseFloat(m[1]) : null; };
@@ -1572,12 +1574,14 @@ PROBE_JS = r"""
           const c = corners[name];
           if (c[2] === null) continue;
           const atGridCorner = gridPts.some((gp) => near(gp[0], c[0]) && near(gp[1], c[1]));
-          const expected = atGridCorner ? sigOuter : innerSm;
+          const expected = isMoney ? moneyR : (atGridCorner ? sigOuter : innerSm);
           if (Math.abs(c[2] - expected) > 0.75) {
             out.tileCorners.push(
               desc(tile) + ' زاوية ' + name + ' محسوبة ' + c[2] + ' والمطلوب '
-              + expected + ' (' + (atGridCorner ? 'خارجية عند زاوية الشبكة — signature-outer' : 'داخلية بين البلاطات — radius.sm') + ')'
-              + ' [78ب/79أ: الشبكة قطعة واحدة كالشعار]');
+              + expected + ' (' + (isMoney
+                ? 'بلاطة مال — radius.money-tile في زواياها الأربع (القرار 88 §6)'
+                : (atGridCorner ? 'خارجية عند زاوية الشبكة — signature-outer' : 'داخلية بين البلاطات — radius.sm')) + ')'
+              + ' [78ب/79أ' + (isMoney ? ' + القرار 88' : '') + ']');
           }
         }
       }
@@ -1951,6 +1955,7 @@ def probe_args(tokens, classes, sim=False, guest=False, no_invite=False, expecte
             "touchMin": tokens["size"]["touch-min"],
             "radiusSignatureOuter": tokens["radius"]["signature-outer"],
             "radiusSm": tokens["radius"]["sm"],
+            "radiusMoneyTile": tokens["radius"]["money-tile"],
         },
         "operationalRows": ["." + c for c in OPERATIONAL_ROWS],
         "rowClasses": ["." + c for c in OPERATIONAL_ROWS],
@@ -2038,9 +2043,10 @@ def record_findings(gate, data, engine, scope, tokens, screen_keys=None, sim_rol
     record(gate, 48, engine, scope, data.get("singleRowSurfaces", []),
            "لا أسطح متتالية بصف واحد (P1)")
 
-    # الفحص 50 (R2 §1 + ف9): زوايا شبكة البلاط — الخارجية signature والداخلية sm
+    # الفحص 50 (R2 §1 + ف9 + القرار 88): زوايا شبكة البلاط — العادية
+    # الخارجية signature والداخلية sm، وبلاطات المال 20 في الأربع
     record(gate, 50, engine, scope, data.get("tileCorners", []),
-           "زوايا الشبكة: الخارجية signature-outer والثلاث الداخلية sm")
+           "زوايا الشبكة: الخارجية signature-outer والثلاث الداخلية sm، وبلاطات المال 20 في الأربع (القرار 88)")
 
     # الفحص 49 (ف3 + C1 — R2 §8ب): قراءة معروضة مرتين في الشاشة نفسها
     record(gate, 49, engine, scope, data.get("repeatedReadings", []),
