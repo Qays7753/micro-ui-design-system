@@ -463,6 +463,15 @@ export interface SimState {
    *  المال كله في الكاش ومكان الحساب إطار متقطع «افصل الحساب» —
    *  حركات الحساب القديمة تبقى باسمه. */
   fundsMerged?: boolean;
+  /** قص الصورة (MICRO-HELP-PHOTO-INSTALL §2 — أمر المالك 27/12/2026):
+   *  الصورة المقصوصة 512×512 تُحفظ على الجهاز (data URL) وتبقى بعد
+   *  إعادة الفتح — شريحة محفوظة (لا تُمسح مع ui العابر). */
+  photos: {
+    /** شعار المشروع المقصوص (مربع 22%). */
+    project: string | null;
+    /** صورة الحساب الشخصية المقصوصة (دائرة). */
+    person: string | null;
+  };
   /** «مواعيد الدفع» (0.20.0 — القرار 81ج): جدولا payment_schedule
    *  وpayment_occurrence (بيانات عادية R-17، تذكير لا قيد — PS-2). */
   paymentSchedules: PaymentSchedule[];
@@ -688,6 +697,9 @@ export type SimAction =
    *  رصيد الحساب كله إلى الكاش، والفصل تحويل بالمبلغ الذي تكتبه. ── */
   | { type: 'funds/merge' }
   | { type: 'funds/split'; amount: number }
+  /* قص الصورة (MICRO-HELP-PHOTO-INSTALL §2): حفظ المقصوص — يبقى بعد
+   *  إعادة الفتح (شريحة محفوظة). */
+  | { type: 'photos/set'; target: 'project' | 'person'; dataUrl: string | null }
   | { type: 'order/save'; input: OrderInput }
   | { type: 'order/edit'; id: string; patch: Partial<{ customer: string | null; content: string | null; price: number | null; dueDate: string | null; lines: OrderInput['lines'] }> }
   | { type: 'order/deliver'; id: string }

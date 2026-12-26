@@ -29,6 +29,7 @@ import { dinarText, LaterMark, moneyText, simPhotoDataUrl, todayNeedsYouList } f
 import { PanelLaterSheet, PanelPhotoSheet } from './AccountPanel';
 import { SaveButton } from '../motion/saveButton';
 import { MONEY_NEXT_READY } from '../state/featureFlags';
+import { InstallSheet } from './help/InstallSheet';
 import {
   CancelMovementSheet,
   editBlockerOf,
@@ -1475,6 +1476,11 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
   if (sheet.startsWith('blocked:')) {
     const [, id, blocker] = sheet.split(':');
     return <EditBlockedSheet key={sheet} id={id ?? ''} blockedId={blocker ?? ''} onDismiss={close} />;
+  }
+  // ورقة «نزّل مايكرو على هاتفك» (MICRO-HELP-PHOTO-INSTALL §3) — مدخلها
+  // صف اللوحة عند الثاني: ui/openSheet {id: 'install'}.
+  if (sheet === 'install') {
+    return <InstallSheet onDismiss={close} />;
   }
   if (sheet.startsWith('object:')) {
     const refId = sheet.slice('object:'.length);
