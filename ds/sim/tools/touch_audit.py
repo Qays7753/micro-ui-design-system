@@ -1009,14 +1009,17 @@ def main():
             # صناديق» رابط داخل الصفحة ينزل إلى قسم الصناديق (P-37 ليس
             # شاشة مستقلة في المحاكاة) فلا ورقة تُفتح؛ كان يفتح ورقة «مصدر
             # الرقم» قبل النصف العلوي الموحد.
-            a.tap('.mds-hero-source', "«في 3 صناديق» في البطل")
+            a.tap('.mds-hero-source', "«في صندوقين» في البطل")
             time.sleep(0.8)  # smooth scroll settles
+            # سماحية 1px: التمريرة block:'start' تحاذي قمة القسم بقمة
+            # المنظر، وكسور البكسل عند الاستقرار (WebKit قياساً: ‎-0.4px)
+            # ليست قفزاً — القسم حاضر في المنظر والفحص يبقى صارماً فيه.
             funds_in_view = page.evaluate(
                 "() => { const el = document.getElementById('finance-funds');"
                 " if (!el) return false; const r = el.getBoundingClientRect();"
-                " return r.top >= 0 && r.top < window.innerHeight; }"
+                " return r.top >= -1 && r.top < window.innerHeight; }"
             )
-            a.record("المالية", "«في 3 صناديق» (البطل)", f"ينزل إلى قسم الصناديق (ظاهر: {funds_in_view}) بلا ورقة", funds_in_view and not a.sheet()["open"])
+            a.record("المالية", "«في صندوقين» (البطل)", f"ينزل إلى قسم الصناديق (ظاهر: {funds_in_view}) بلا ورقة", funds_in_view and not a.sheet()["open"])
             # (القرار 81ب-4: «حوّل» حُذف من سطر «فلوسك» — نموذج التحويل
             # فُحص من زر «تحويل» في الدرج أعلاه، فعل واحد في مكان واحد.
             # خطوة «حوّل» في سطر «فلوسك» القديمة أعادها دمج ec675119 خطأً
@@ -1028,7 +1031,7 @@ def main():
             list_in_view = page.evaluate(
                 "() => { const el = document.getElementById('finance-for-you');"
                 " if (!el) return false; const r = el.getBoundingClientRect();"
-                " return r.top >= 0 && r.top < window.innerHeight; }"
+                " return r.top >= -1 && r.top < window.innerHeight; }"
             )
             a.record("المالية", "مربع «لك» ← «مين عليه لك» (79أ)", f"القسم ظاهر ({list_in_view}) بلا ورقة", list_in_view and not a.sheet()["open"])
             # conf97 ب1-4 (قرار «صندوقان فقط» 9ffdf23c8): صف
@@ -1547,8 +1550,12 @@ def main():
             if not list_already:
                 a.tap('button[aria-label="اعرض كقائمة"]', "اعرض كقائمة")
                 time.sleep(0.6)
-            # طلب رنا 1192 (فستان الخطوبة) — مجدول وله موقع عميل.
-            a.tap('.mds-agenda-list .mds-object-row:has-text("فستان خطوبة") >> nth=0', "طلب رنا 1192 (فستان الخطوبة)")
+            # طلب رنا 1192 (بيانات Zman Greens — القرار 92: شمعة معطرة
+            # × 150) — مجدول وله موقع عميل (تلاع العلي). المحدّد برقم
+            # الطلب في سطر الصف الثاني: العنوان نفسه «شمعة معطرة — قارورة
+            # كونكريت × 150» تحمله 1212 أيضاً (يوم 1/12) فالعنوان وحده
+            # لا يميّز، والرقم يميّز.
+            a.tap('.mds-agenda-list .mds-object-row:has-text("طلب 1192")', "طلب رنا 1192 (شمعة معطرة × 150)")
             time.sleep(0.7)
             s = a.wait_sheet()
             pick_open = a.has("احجز توصيلاً")
