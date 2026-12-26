@@ -269,8 +269,14 @@ export function FinanceScreen() {
           },
         ] : undefined}
         onDismiss={() => {
-          // 2.3 (P-30): «في 3 صناديق» رابط إلى الصناديق — القسم نفسه في
-          // الشاشة (P-37 ليس شاشة مستقلة في المحاكاة) فالرابط ينزل إليه.
+          /* 2.3 (P-30): «في صندوقين» رابط إلى الصناديق — خلف المفتاح
+           *  صفحة الصناديق نفسها (MICRO-FUNDS: تُفتح من هنا)، وقبلها
+           *  القسم داخل الشاشة (P-37 لم يكن شاشة مستقلة) فالرابط ينزل
+           *  إليه. */
+          if (MONEY_NEXT_READY) {
+            dispatch({ type: 'ui/navigate', screen: 'funds', kind: 'forward' });
+            return;
+          }
           document.getElementById('finance-funds')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }}
         onChange={(visible) => dispatch({ type: 'amountsHidden/set', hidden: !visible })}

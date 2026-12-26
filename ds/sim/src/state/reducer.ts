@@ -5,7 +5,7 @@
  * never happens, an over-payment never lands, delivering twice is recorded
  * once, and accepting one quote retires the others (السؤال 12).
  */
-import { SIM_TODAY, orderPaid } from '../data';
+import { SIM_TODAY, orderPaid, fundBalance } from '../data';
 import type { Delivery, Debt, Listing, Movement, MovementEdit, Order, OrderStatus } from '../data/types';
 import { tipDaysOk } from './inviteEligibility';
 import { initialState, initialTasks, initialUi } from './initial';
@@ -567,6 +567,56 @@ export function reducer(state: SimState, action: SimAction): SimState {
         ...state,
         movements: state.movements.map((x) => (x.id === action.id ? { ...x, saved: false, cancelled: true } : x)),
         ui: { ...state.ui, cancelToast: action.id },
+      };
+    }
+    case 'funds/merge': {
+      /* F04 (MICRO-FUNDS §4): الدمج تحويل رصيد الحساب كله إلى الكاش —
+       *  مجموع فلوسك لا يتغير (التحويل لا يمسّ الربح)، وحركات الحساب
+       *  القديمة تبقى باسمه، ومكانه يصير الإطار المتقطع. */
+      const account = state.movements.some((f) => f.fund === 'account' || f.from === 'account');
+      const balance = fundBalance(state.movements, 'account');
+      const now = new Date();
+      const transfer: Movement = {
+        id: nextMovementId(state.movements),
+        op: 'transfer',
+        date: SIM_TODAY,
+        time: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
+        type: 'transfer',
+        from: 'account',
+        to: 'cash',
+        amount: balance,
+        party: null,
+        note: 'دمج الصندوقين — صار كله في الكاش',
+        saved: true,
+      };
+      return {
+        ...state,
+        movements: account ? [...state.movements, transfer] : state.movements,
+        fundsMerged: true,
+      };
+    }
+    case 'funds/split': {
+      /* F06 (§5): سؤال واحد «كم في الحساب الآن؟» — الفصل تحويل من
+       *  الكاش بالمبلغ المكتوب (صفر مقبول)، فيرجع صندوقين. */
+      const amount = Math.max(0, Math.round(action.amount));
+      const now = new Date();
+      const transfer: Movement = {
+        id: nextMovementId(state.movements),
+        op: 'transfer',
+        date: SIM_TODAY,
+        time: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
+        type: 'transfer',
+        from: 'cash',
+        to: 'account',
+        amount,
+        party: null,
+        note: 'فصل الحساب',
+        saved: true,
+      };
+      return {
+        ...state,
+        movements: [...state.movements, transfer],
+        fundsMerged: false,
       };
     }
     case 'movement/cancelToastDismiss': {

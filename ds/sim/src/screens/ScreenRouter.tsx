@@ -7,6 +7,7 @@
  */
 
 import { useSim, useSimDispatch } from '../state/store';
+import { MONEY_NEXT_READY } from '../state/featureFlags';
 import { useScreenKey } from '../motion/screenPresence';
 import { CloseIcon } from '@micro/ds';
 import { DriverScreen } from './driver/DriverScreen';
@@ -33,6 +34,9 @@ import { BalancesScreen } from './owner/BalancesScreen';
 import { DeliveryAdminScreen } from './reviewer/DeliveryAdminScreen';
 import { FinanceScreen } from './owner/FinanceScreen';
 import { MovementsScreen } from './owner/MovementsScreen';
+/* الصناديق (MICRO-FUNDS) خلف MONEY_NEXT_READY — لا مدخل ما دام المفتاح
+   مطفأاً؛ يدخلها «في صندوقين» في بطاقة رصيدك حين يُقلب. */
+import { FundsScreen } from './owner/FundsScreen';
 import { OrdersScreen } from './owner/OrdersScreen';
 import { TodayScreen } from './owner/TodayScreen';
 import { MarketScreen } from './market/MarketScreen';
@@ -175,6 +179,9 @@ export function ScreenRouter() {
       return <FinanceScreen />;
     case 'movements':
       return <MovementsScreen />;
+    // الصناديق خلف المفتاح (لا مدخل): المفتاح مطفأ فلا تُرسم.
+    case 'funds':
+      return MONEY_NEXT_READY ? <FundsScreen /> : null;
     case 'orders':
       // بند 1 (ملاحظات المالك 0.3.14): القائمة والتقويم طريقتا عرض لنفس
       // الشاشة داخل OrdersScreen — ordersCalendar لم يعد شاشة.
