@@ -37,7 +37,14 @@ export function StepList({ items, label, ref, ...rest }: StepListProps) {
             <span className="mds-step-list-circle" aria-hidden="true">
               {i + 1}
             </span>
-            <span className="mds-step-list-label">{step.label}</span>
+            <span className="mds-step-list-label">
+              {step.label}
+              {/* conf98 جولة التطابق: سطر ثانٍ تحت الخطوة
+                  (J04/J09/J16) — بلا قيمة لا يرسم شيئًا. */}
+              {step.line ? (
+                <span className="mds-step-list-line">{step.line}</span>
+              ) : null}
+            </span>
           </li>
         );
       })}
