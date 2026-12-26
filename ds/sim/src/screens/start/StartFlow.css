@@ -21,7 +21,8 @@
 }
 
 /* الرسم: من الحافة إلى الحافة ومن أعلى الشاشة (نموذج J01:
-   390×500 ثم المحتوى بعده). */
+   390×500 ثم المحتوى بعده). الرسم أول عنصر في المحتوى فيتمدد
+   خارج هامش 24 من الجانبين ومن الأعلى (bلا هامش فوقه). */
 .sim-start .mds-start-art {
   inline-size: 100%;
   flex: none;
@@ -32,7 +33,7 @@
   flex: 1;
   min-block-size: 0;
   box-sizing: border-box;
-  padding: var(--mds-space-24) var(--mds-space-24) var(--mds-space-18);
+  padding: var(--mds-space-24) var(--mds-space-24) var(--mds-space-24);
   display: flex;
   flex-direction: column;
 }
@@ -60,7 +61,7 @@
   overflow: hidden;
   position: relative;
   flex: none;
-  margin-block-end: var(--mds-space-14, 14px);
+  margin-block-end: 0;
 }
 
 .sim-start-logo img {
@@ -77,7 +78,7 @@
 /* عنوان الترحيب 32/42 وزن 600 (J01/J02/J10/J13/J14/J15)،
    سطران محفوظان بـ<br> في JSX. */
 .sim-start-title-welcome {
-  margin: var(--mds-space-14, 14px) 0 0;
+  margin: 14px 0 0;
   font-family: var(--mds-type-display-font, 'Rubik');
   font-weight: 600;
   font-size: var(--mds-type-welcome-title-size, 32px);
@@ -98,7 +99,7 @@
 }
 
 .sim-start-sub {
-  margin: var(--mds-space-4, 4px) 0 0;
+  margin: var(--mds-space-4) 0 0;
   font-family: var(--mds-type-body-font);
   font-size: var(--mds-type-body-size);
   line-height: var(--mds-type-body-line);
@@ -117,7 +118,7 @@
 
 /* شروط المتابعة (caption 13/20 كما في النموذج). */
 .sim-start-terms {
-  margin: var(--mds-space-8, 8px) 0 0;
+  margin: var(--mds-space-8) 0 0;
   font-family: var(--mds-type-label-font);
   font-size: var(--mds-type-caption-size);
   line-height: var(--mds-type-caption-line);
@@ -131,7 +132,7 @@
    لا يحجز صفًا. */
 .sim-start-back {
   position: absolute;
-  inset-block-start: var(--mds-space-52, 52px);
+  inset-block-start: var(--mds-space-56, 52px);
   inset-inline-end: var(--mds-space-16);
   inline-size: 48px;
   block-size: 48px;
@@ -153,7 +154,7 @@
   padding: 0 var(--mds-space-24) var(--mds-space-16);
   display: flex;
   flex-direction: column;
-  gap: var(--mds-space-8, 8px);
+  gap: var(--mds-space-8);
 }
 
 .sim-start-fixed .mds-button--primary,
@@ -163,7 +164,7 @@
 
 .sim-start-links {
   display: flex;
-  gap: var(--mds-space-8, 8px);
+  gap: var(--mds-space-8);
 }
 
 /* رابط نصي 48 لمسًا (النموذج: height 48 center). */
@@ -190,7 +191,7 @@
 .sim-start-waiting {
   display: flex;
   flex-direction: column;
-  gap: var(--mds-space-8, 8px);
+  gap: var(--mds-space-8);
 }
 
 /* ── J03: ثلاث بطاقات منفصلة ─────────────────────────── */
@@ -201,7 +202,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--mds-space-12, 10px);
-  margin-block-start: var(--mds-space-18, 18px);
+  margin-block-start: var(--mds-space-16);
 }
 
 .sim-start-card {
@@ -264,8 +265,8 @@
 .sim-start-choices {
   display: flex;
   flex-direction: column;
-  gap: var(--mds-space-10, 10px);
-  margin-block-start: var(--mds-space-18, 18px);
+  gap: var(--mds-space-8, 10px);
+  margin-block-start: var(--mds-space-16);
 }
 
 /* المختارة: خلفيتها وحدّها (brand-selected-bg). */
@@ -280,7 +281,7 @@
   display: flex;
   align-items: center;
   block-size: 56px;
-  margin-block-start: var(--mds-space-44, 44px);
+  margin-block-start: var(--mds-space-40, 44px);
   padding: 0 var(--mds-space-16);
   flex: none;
 }
@@ -288,8 +289,8 @@
 .sim-start-j07-tiles {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--mds-space-12, 12px);
-  margin-block-start: var(--mds-space-20, 20px);
+  gap: var(--mds-space-12);
+  margin-block-start: var(--mds-space-20);
 }
 
 .sim-start-j07-tile {
@@ -317,7 +318,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--mds-space-12);
-  margin-block-start: var(--mds-space-20, 20px);
+  margin-block-start: var(--mds-space-20);
   padding: var(--mds-space-12) var(--mds-space-16);
   border: 1px solid var(--mds-color-surface-edge);
   border-radius: var(--mds-radius-lg, 16px);
@@ -343,7 +344,7 @@
 .sim-start-gear {
   display: flex;
   flex-direction: column;
-  margin-block-start: var(--mds-space-18, 18px);
+  margin-block-start: var(--mds-space-16);
 }
 
 .sim-start-gear-row {
@@ -369,7 +370,7 @@
   padding: var(--mds-space-16);
   display: flex;
   flex-direction: column;
-  gap: var(--mds-space-10, 10px);
+  gap: var(--mds-space-8, 10px);
   block-size: 100%;
   overflow-y: auto;
 }
@@ -425,7 +426,7 @@
   flex: none;
   display: flex;
   align-items: center;
-  margin-block-start: var(--mds-space-18, 18px);
+  margin-block-start: 14px; /* النموذج J01: gslot عند 694 — الفاصل المحسوب 14 */
 }
 
 .sim-start-gbutton {
@@ -443,7 +444,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--mds-space-10, 10px);
+  gap: var(--mds-space-8, 10px);
   cursor: pointer;
 }
 
@@ -520,10 +521,10 @@
   display: flex;
   align-items: center;
   block-size: 56px;
-  margin-block-start: var(--mds-space-44, 44px);
+  margin-block-start: var(--mds-space-40, 44px);
   padding: 0 var(--mds-space-16);
   flex: none;
-  gap: var(--mds-space-4, 4px);
+  gap: var(--mds-space-4);
 }
 
 .sim-start-j07-bar-title {
@@ -550,7 +551,7 @@
   position: absolute;
   inset: 0;
   background: var(--mds-color-canvas);
-  padding: var(--mds-space-100, 100px) var(--mds-space-16) 0;
+  padding: var(--mds-space-80, 100px) var(--mds-space-16) 0;
 }
 
 .sim-start-j11-backtitle {
@@ -561,7 +562,7 @@
 }
 
 .sim-start-j11-backrow {
-  margin-block-start: var(--mds-space-14, 14px);
+  margin-block-start: var(--mds-space-16, 14px);
   block-size: 60px;
   border-radius: var(--mds-radius-lg, 14px);
   background: var(--mds-color-surface);
@@ -583,7 +584,7 @@
   box-sizing: border-box;
   background: var(--mds-color-canvas);
   border-radius: var(--mds-radius-lg, 16px) var(--mds-radius-lg, 16px) 0 0;
-  padding: var(--mds-space-12, 12px) var(--mds-space-20, 20px) var(--mds-space-28, 28px);
+  padding: var(--mds-space-12) var(--mds-space-20) var(--mds-space-28, 28px);
   display: flex;
   flex-direction: column;
 }
@@ -650,16 +651,46 @@
   align-items: center;
   justify-content: center;
   gap: var(--mds-space-12);
-  margin-block-start: var(--mds-space-18, 18px);
+  margin-block-start: var(--mds-space-16);
 }
 
 /* J06: السطر تحت الحقل (النموذج: label-size فوق الحافة
    بmargin 8). */
 .sim-start-hint {
-  margin: var(--mds-space-8, 8px) 0 0;
+  margin: var(--mds-space-8) 0 0;
   font-family: var(--mds-type-label-font);
   font-size: var(--mds-type-label-size);
   line-height: var(--mds-type-label-line);
   color: var(--mds-color-text-secondary);
   text-align: start;
+}
+
+/* J16/J04 (نموذج 2-start): دائرة رقم الخطوة 32/16 برمز
+   size.circle-step — أكبر من دائرة الحالة 28 المعتمدة
+   في MANAGE، والفرق داخل شاشات الرحلة وحدها. */
+.sim-start .mds-step-list-circle {
+  inline-size: var(--mds-size-circle-step);
+  block-size: var(--mds-size-circle-step);
+  font-size: calc(var(--mds-size-circle-step) / 2);
+}
+
+/* InlineBanner في شاشات الترحيب (J13/J14/J15): النموذج —
+   margin 8 أعلى 12 أسفل (حرفيًا كما قِيس). */
+.sim-start .mds-inline-banner {
+  margin-block: 8px 12px;
+}
+
+/* J05: زر الرجوع في التدفق — النموذج: صف 48 عند 52 ثم المحتوى
+   padding 8. */
+.sim-start--inflow-back .sim-start-back {
+  position: static;
+  inset-block-start: auto;
+  inset-inline-end: auto;
+  margin: 52px 16px 0 auto;
+  order: -1;
+  align-self: flex-end;
+}
+
+.sim-start--inflow-back .sim-start-body {
+  padding-block-start: 8px;
 }

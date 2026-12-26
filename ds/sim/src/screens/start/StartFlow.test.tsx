@@ -40,7 +40,13 @@ describe('StartFlow خلف START_FLOW_READY (conf98 الجزء 2)', () => {
   it('J16: ثلاث خطوات و«أكمل التصفّح هنا»، و«انسخ الرابط» يتحول إلى «نُسخ الرابط»', () => {
     render(<StartFlow startScreen="browser" />);
     // «انسخ الرابط» يظهر في الخطوة وفي الزر معًا — الزر دوره الضغط
-    const copyBtn = screen.getByText(START_TEXTS.browser.copy).closest('button');
+    /* «انسخ الرابط» يظهر في الزر وفي خطوة StepList معًا —
+     * خذ زر FixedBottom (آخر مطابقة). */
+    const copyBtn = screen
+      .getAllByText(START_TEXTS.browser.copy)
+      .map((n) => n.closest('button'))
+      .filter((b): b is HTMLButtonElement => b !== null && b.textContent === START_TEXTS.browser.copy)
+      .pop();
     expect(copyBtn).toBeTruthy();
     fireEvent.click(copyBtn as HTMLElement);    expect(screen.getByText(`✓ ${START_TEXTS.browser.copied}`)).toBeTruthy();
     expect(screen.getByText(START_TEXTS.browser.keepBrowsing)).toBeTruthy();

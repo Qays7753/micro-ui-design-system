@@ -131,17 +131,28 @@ function StartShell({
   scroll = false,
   back,
   fixed,
+  art,
+  inFlowBack = false,
   children,
 }: {
   onExit: () => void;
   scroll?: boolean;
   back?: React.ReactNode;
   fixed?: React.ReactNode;
+  /** الرسم من الحافة إلى الحافة من أعلى الشاشة — خارج هامش
+   *  المحتوى 24 (البنية المشتركة لكل نماذج 2-start). */
+  art?: React.ReactNode;
+  /** J05 وحدها: زر الرجوع في التدفق فوق المحتوى (النموذج). */
+  inFlowBack?: boolean;
   children: React.ReactNode;
 }) {
   return (
-    <div className="sim-start" data-sim-role-screen="start">
+    <div
+      className={inFlowBack ? 'sim-start sim-start--inflow-back' : 'sim-start'}
+      data-sim-role-screen="start"
+    >
       {back}
+      {art}
       {scroll ? (
         <div className="sim-start-scroll">
           <div className="sim-start-body">{children}</div>
@@ -196,8 +207,9 @@ export function StartFlow({
     <>
       {/* ── J01: الترحيب — من أول فتح ───────────────── */}
       {screen === 'welcome' && (
-        <StartShell onExit={onExit}>
-          <StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
+        <StartShell onExit={onExit} art={(
+            <StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
+          )}>
           <LogoLockup />
           <WelcomeTitle a={START_TEXTS.welcome.titleA} b={START_TEXTS.welcome.titleB} />
           <p className="sim-start-sub">{START_TEXTS.welcome.line}</p>
@@ -214,8 +226,9 @@ export function StartFlow({
 
       {/* ── J02: ننتظر Google… ──────────────────────── */}
       {screen === 'waiting' && (
-        <StartShell onExit={onExit}>
-          <StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
+        <StartShell onExit={onExit} art={(
+            <StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
+          )}>
           <LogoLockup />
           <WelcomeTitle a={START_TEXTS.welcome.titleA} b={START_TEXTS.welcome.titleB} />
           <p className="sim-start-sub">{START_TEXTS.welcome.line}</p>
@@ -234,12 +247,13 @@ export function StartFlow({
 
       {/* ── J14: أُلغي الدخول / J15: بلا إنترنت ─────── */}
       {(screen === 'cancelled' || screen === 'offline') && (
-        <StartShell onExit={onExit}>
-          <StartArt
+        <StartShell onExit={onExit} art={(
+            <StartArt
             scene="welcome"
             space="banner"
             label="مساعد ذكي، وموعد طلبك، وحركاتك المالية"
           />
+          )}>
           <LogoLockup />
           <WelcomeTitle a={START_TEXTS.welcome.titleA} b={START_TEXTS.welcome.titleB} />
           {screen === 'cancelled' ? (
@@ -273,8 +287,9 @@ export function StartFlow({
 
       {/* ── J10: أهلاً بعودتك (العائد بعد خروج) ──────── */}
       {screen === 'return' && (
-        <StartShell onExit={onExit}>
-          <StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
+        <StartShell onExit={onExit} art={(
+            <StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
+          )}>
           <LogoLockup />
           <h1 className="sim-start-title-welcome">{START_TEXTS.return.title}</h1>
           <p className="sim-start-sub">{START_TEXTS.return.line}</p>
@@ -291,9 +306,13 @@ export function StartFlow({
 
       {/* ── J16: المتصفح الداخلي (فيسبوك) ─────────────── */}
       {screen === 'browser' && (
-        <StartShell onExit={onExit} back={<BackButton onBack={() => setScreen('welcome')} />}>
-          <StartArt scene="browser" label="الانتقال من تطبيق آخر إلى المتصفح" />
+        <StartShell
+          onExit={onExit}
+          back={<BackButton onBack={() => setScreen('welcome')} />}
+          art={<StartArt scene="browser" label="الانتقال من تطبيق آخر إلى المتصفح" />}
+        >
           <h1 className="sim-start-title">{START_TEXTS.browser.title}</h1>
+          <p className="sim-start-sub">{START_TEXTS.browser.line}</p>
           <StepList label="خطوات فتح مايكرو" items={START_TEXTS.browser.steps} />
           <FixedBottom
             primary={{
@@ -315,7 +334,17 @@ export function StartFlow({
 
       {/* ── J05: الأدوار — «اختر كل ما يناسبك» ────────── */}
       {screen === 'roles' && (
-        <StartShell onExit={onExit}>
+        /* النموذج J05: زر الرجوع في التدفق فوق المحتوى (لا
+         * absolute) — شاشة الأدوار وحدها هكذا. */
+        <StartShell
+          onExit={onExit}
+          inFlowBack
+          back={
+            <div className="sim-start-backflow">
+              <IconButton label={ar['button.back'].text} onPress={() => setScreen('welcome')} />
+            </div>
+          }
+        >
           <h1 className="sim-start-title">{START_TEXTS.roles.title}</h1>
           <p className="sim-start-sub">{START_TEXTS.roles.line}</p>
           <div className="sim-start-choices" role="group" aria-label={START_TEXTS.roles.title}>
@@ -373,9 +402,8 @@ export function StartFlow({
         <StartShell
           onExit={onExit}
           back={<BackButton onBack={() => setScreen('roles')} />}
+          art={<StartArt scene="project" label="صندوق فيه منتجات متنوعة، وعليه اسم مشروعك" />}
         >
-          {/* النموذج J06: عنوان ثم حقل بلا عنوان مكرر فوقه —
-              الرسم ليس في هذه الشاشة أصلًا. */}
           <h1 className="sim-start-title">{START_TEXTS.projectName.title}</h1>
           <div className="sim-start-input">
             {/* الحقل بلا عنوان مكرر فوقه (النموذج J06): العنوان
@@ -416,12 +444,14 @@ export function StartFlow({
           onExit={onExit}
           scroll
           back={<BackButton onBack={() => setScreen('welcome')} />}
+          art={
+            <StartArt
+              scene="account"
+              space="three-cards"
+              label="هاتف عليه حساب، وبجانبه مفتاح"
+            />
+          }
         >
-          <StartArt
-            scene="account"
-            space="three-cards"
-            label="هاتف عليه حساب، وبجانبه مفتاح"
-          />
           <h1 className="sim-start-title">{START_TEXTS.noAccount.title}</h1>
           <p className="sim-start-sub">{START_TEXTS.noAccount.line}</p>
           {/* النموذج: ثلاث بطاقات منفصلة نصف قطرها 16، أيقونة
@@ -465,8 +495,8 @@ export function StartFlow({
           onExit={onExit}
           scroll
           back={<BackButton onBack={() => setScreen('noAccount')} />}
+          art={<StartArt scene="account" label="هاتف عليه حساب، وبجانبه مفتاح" />}
         >
-          <StartArt scene="account" label="هاتف عليه حساب، وبجانبه مفتاح" />
           <h1 className="sim-start-title">{START_TEXTS.createAccount.title}</h1>
           <p className="sim-start-sub">{START_TEXTS.createAccount.line}</p>
           {/* النموذج J04: سطر ثانٍ تحت كل خطوة (line في StepList). */}
@@ -555,8 +585,8 @@ export function StartFlow({
           onExit={onExit}
           scroll
           back={<BackButton onBack={() => setScreen('roles')} />}
+          art={<StartArt scene="driver" label="سيارة توصيل وبطاقة سائق" />}
         >
-          <StartArt scene="driver" label="سيارة توصيل وبطاقة سائق" />
           <h1 className="sim-start-title">{START_TEXTS.driverStart.title}</h1>
           <p className="sim-start-sub">{START_TEXTS.driverStart.line}</p>
           {/* النموذج J08: قائمة صفوف بأيقونات 24، بلا بطاقة. */}
@@ -583,8 +613,9 @@ export function StartFlow({
 
       {/* ── J09: السائق ينتظر القبول — علامات الخطوات ── */}
       {screen === 'driverWait' && (
-        <StartShell onExit={onExit} scroll>
-          <StartArt scene="review" label="لوح مراجعة وساعة" />
+        <StartShell onExit={onExit} scroll art={(
+            <StartArt scene="review" label="لوح مراجعة وساعة" />
+          )}>
           <h1 className="sim-start-title">{START_TEXTS.driverWait.title}</h1>
           <p className="sim-start-sub">{START_TEXTS.driverWait.line}</p>
           {/* النموذج J09: ✓ خضراء للمنجزة، نقطة تراكوتا للحالية،
@@ -685,12 +716,13 @@ export function StartFlow({
 
       {/* ── J13: بعد الخروج — الشريط الأخضر done ───── */}
       {screen === 'signedOut' && (
-        <StartShell onExit={onExit}>
-          <StartArt
+        <StartShell onExit={onExit} art={(
+            <StartArt
             scene="welcome"
             space="banner"
             label="مساعد ذكي، وموعد طلب، وصندوق فيه منتجات مشاريع متنوعة، وطرد في طريقه إلى الزبون، ومواد خام على رفوف، وتطريز، ونقود"
           />
+          )}>
           <LogoLockup />
           <WelcomeTitle a={START_TEXTS.signedOut.title} b={START_TEXTS.signedOut.title2} />
           {/* النموذج J13: الشريط أخضر نغمة done. */}
@@ -708,8 +740,9 @@ export function StartFlow({
 
       {/* ── المورد: حسابه في المحاكاة (نهاية الرحلة) ── */}
       {screen === 'supplierStart' && (
-        <StartShell onExit={onExit}>
-          <StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
+        <StartShell onExit={onExit} art={(
+            <StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
+          )}>
           <h1 className="sim-start-title">{START_TEXTS.supplierStart.title}</h1>
           <p className="sim-start-sub">{START_TEXTS.supplierStart.line}</p>
           <FixedBottom

@@ -135,7 +135,7 @@ describe('الشاشات الست عشرة — كلمات النموذج', () =>
   });
 
   it('J12: هاتف مشترك — المجموعات و«سجّل الخروج» بلون الخطر', () => {
-    const { container } = render(<StartFlow startScreen="sharedPhone" />);
+    render(<StartFlow startScreen="sharedPhone" />);
     expect(screen.getByText('إعدادات الحساب')).toBeTruthy();
     expect(screen.getByText('المساعدة')).toBeTruthy();
     expect(screen.getByText('بدّل الحساب')).toBeTruthy();
@@ -255,7 +255,7 @@ describe('الرحلة متصلة: كل طريق إلى نهايته', () => {
 
 describe('«لا زر بلا نتيجة»', () => {
   it('J04: «افتح صفحة Google» و«أرسل الخطوات» قابلان للضغط', () => {
-    const { container } = render(<StartFlow startScreen="createAccount" />);
+    render(<StartFlow startScreen="createAccount" />);
     const open = screen.getByText(START_TEXTS.createAccount.open).closest('button');
     const send = screen.getByText(START_TEXTS.createAccount.send).closest('button');
     expect((open as HTMLButtonElement).disabled).toBe(false);
