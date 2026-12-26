@@ -120,7 +120,7 @@ describe('جولة المستخدم — المراجع يبتّ في كل شيء
       fireEvent.click(radio);
     }
     await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
-    expect(screen.getByText('كل الوثائق مقبولة.')).toBeTruthy();
+    expect(screen.getByText('كل الأوراق مقبولة.')).toBeTruthy();
     // القبول بتأكيد (ر-أ1) ثم يعود يزن معتمداً.
     await press(screen.getAllByText('اقبل السائق')[0]!);
     const confirmBtn = screen.getAllByRole('button', { name: 'اقبل السائق' }).at(-1)!;

@@ -381,7 +381,7 @@ describe('INV-7/R-17 — تعديل المنتج لا يغيّر طلباً سا
     await act(async () => {
       await new Promise((r) => setTimeout(r, 200));
     });
-    setField('اسم العميل', 'سامي التميمي');
+    setField('اسم الزبون', 'سامي التميمي');
     await act(async () => {
       await new Promise((r) => setTimeout(r, 100));
     });

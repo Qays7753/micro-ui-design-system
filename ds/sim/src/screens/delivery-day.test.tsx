@@ -79,7 +79,7 @@ describe('المجموعة 4 — يوم التوصيل على نموذج 3.3', (
     expect(screen.queryByText('خطوطه الثابتة')).toBeNull();
     expect(screen.getByText('الأسعار')).toBeTruthy();
     expect(screen.getByText('متى وأين')).toBeTruthy();
-    expect(screen.getByText('الوثائق')).toBeTruthy();
+    expect(screen.getByText('الأوراق')).toBeTruthy();
     expect(screen.getByText('التقييمات')).toBeTruthy();
     // زر الحجز باسم السائق (خطة 1.2: «احجز {الاسم}»).
     expect(screen.getByText('احجز')).toBeTruthy();
@@ -280,7 +280,7 @@ describe('S-توصيل — O-14 ووضع الاختيار في الدليل', ()
     expect(screen.getByRole('button', { name: 'إلى، عمّان' })).toBeTruthy();
     // الضغط على البطاقة يختار السائق لا أن يفتح ملفه (O-04).
     await press(screen.getByText('عمر الزعبي'));
-    expect(screen.getByText('من الطلب 1192. معلومات العميل معبّأة.')).toBeTruthy();
+    expect(screen.getByText('من الطلب 1192. معلومات الزبون معبّأة.')).toBeTruthy();
     expect(screen.getByText('نوع الطلب')).toBeTruthy();
     // وإلغاء الاختيار يعيد الدليل تصفحاً.
   });

@@ -535,7 +535,7 @@ function LibExpandDemo({ start }: { start: (ms: number) => void }) {
     <span data-lab-lib-expand={open ? 'open' : 'closed'}>
       <InsightCard
         title="صافي الربح"
-        sentence={['صافي ربحك ', { money: 312 }, ' د']}
+        sentence={['ربحك ', { money: 312 }, ' د']}
         expandable="inline"
         expanded={open}
         onToggle={toggle}

@@ -348,7 +348,7 @@ describe('Money MANAGE options (MANAGE-COMPONENTS-SPECS §3.1, PLAN-MANAGE MA3)'
   it('criterion 1: the priority table — hidden > unknown > missing > value', () => {
     // unknown beats missing: value={null} unknown renders the sentence.
     const { container: cUnknown } = render(<Money value={null} unknown />);
-    expect(cUnknown.querySelector('.mds-money-unknown-text')?.textContent).toBe('غير معروف حتى المطابقة');
+    expect(cUnknown.querySelector('.mds-money-unknown-text')?.textContent).toBe('غير معروف. راجع فلوسك');
     expect(cUnknown.querySelector('.mds-money-missing')).toBeNull();
     // a value with unknown renders the sentence, not the number.
     const { container: cValue } = render(<Money value="45" unknown />);

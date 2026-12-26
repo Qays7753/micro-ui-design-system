@@ -165,8 +165,8 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.queryByText('إجمالي الصناديق')).toBeNull();
     // بطاقة الموقف (و-1): الكاش سالب ببيانات الاختبار المزروعة
     //  (مانج: w.negative_box — قرار المالك: اختبارات تحت الصفر بصندوق سالب).
-    expect(screen.getByText('أصبح رصيدك بالسالب، قد تكون هناك عملية غير مسجّلة')).toBeTruthy();
-    expect(screen.getByText('ابدأ المطابقة')).toBeTruthy();
+    expect(screen.getByText('رصيدك تحت الصفر. ربما نسيت تسجيل شيء.')).toBeTruthy();
+    expect(screen.getByText('ابدأ المراجعة')).toBeTruthy();
     // ق2: البلاطات محذوفة من هذه الشاشة — لا آثار لها.
     expect(screen.queryByText('في الصناديق الآن')).toBeNull();
     expect(screen.queryByText('عروض')).toBeNull();
@@ -185,9 +185,9 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     const rank = { now: 0, 'needs-you': 1, data: 2, history: 3 } as Record<string, number>;
     const seq = kinds.filter((k) => k in rank).map((k) => rank[k]!);
     expect(seq).toEqual([...seq].sort((a, b) => a - b)); // ف-ت4
-    expect(screen.getByText('المستحقات المتأخرة')).toBeTruthy();
+    expect(screen.getByText('فلوس لك تأخرت')).toBeTruthy();
     expect(screen.getAllByText(/أبو محمد \(محل النور للهدايا\)/).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText(/مستحق سابق · منذ يومين/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/دين قديم لك · منذ يومين/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('طلبات اليوم والغد')).toBeTruthy();
     // القرار 75 (ج.2): سطح واحد بعنوانين فرعيين — «اليوم» بالتراكوتا
     //  (القرار 21) و«غداً» بلون النص الثانوي، حتى 3 صفوف لكل يوم

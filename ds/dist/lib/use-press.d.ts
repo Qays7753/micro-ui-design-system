@@ -28,7 +28,10 @@
  * (mouse drag away — the pointerup outside still releases cleanly).
  *
  * LONG_PRESS_MS = 500 is a platform-standard value; the brief does not fix
- * one (batch-1 report, section 0-9 decision).
+ * one (batch-1 report, section 0-9 decision). R6 (micro-r6 §5، القرار 93،
+ * 25/12/2026): زر «اسأل» وحده 420 (motion.brand.logo.hold-press.long-ms)
+ * — المرجع نفسه: «في use-press.ts عندكم 500 ثابتة، فمرّروا القيمة
+ * الجديدة لزر اسأل»؛ الباقي كلها 500 كما كانت — الخيار longPressMs.
  */
 import { type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from 'react';
 /** Platform-standard long-press delay (see file docs — 0-9 decision). */
@@ -38,6 +41,9 @@ export interface UsePressOptions {
     onPress?: () => void;
     /** Fired once after the long-press delay while still pressed. */
     onLongPress?: () => void;
+    /** R6 (القرار 93): مهلة الضغطة الطويلة — 500 افتراضياً، وزر «اسأل»
+     * وحده يمرر 420 (motion.brand.logo.hold-press.long-ms). */
+    longPressMs?: number;
     /** Disabled elements ignore presses entirely (BRIEF 23.24(15)). */
     disabled?: boolean;
 }

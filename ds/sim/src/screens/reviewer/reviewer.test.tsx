@@ -140,7 +140,7 @@ describe('SA7د — the reviewer screens (§5.1)', () => {
     expect(screen.getAllByText(/إثبات المركبة/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('اتصل')).toBeTruthy();
     // «اقبل السائق» لا يعمل حتى تُقبل كل الوثائق.
-    expect(screen.getByText('افحص كل وثائقه وقبلها قبل قبول السائق.')).toBeTruthy();
+    expect(screen.getByText('افحص كل أوراقه وقبلها قبل قبول السائق.')).toBeTruthy();
   });
 
   test('the reviewer has no notifications — the real EmptyState', async () => {
