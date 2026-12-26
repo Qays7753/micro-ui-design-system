@@ -326,9 +326,11 @@
   gap: var(--mds-layout-chip-gap);
 }
 
-/* The cell (1أ): content width, 56 high (size.filter-cell), 8 inline
-   padding (layout.filter-cell-padding); two lines — name + caret over
-   value. Press paints the state colors of the whole cell (23.2). */
+/* The cell (1أ): a white card with its hairline border and radius-md —
+   13-market S05/S07–S10 (.cl button: #fff, 1px surface-edge, r12). 56
+   high (size.filter-cell), 8 inline padding
+   (layout.filter-cell-padding); two lines — name + caret over value.
+   Press paints the state colors of the whole cell (23.2). */
 .mds-filter-cell {
   display: flex;
   flex: 1 1 0;
@@ -340,9 +342,9 @@
   box-sizing: border-box;
   min-height: var(--mds-size-filter-cell);
   padding-inline: var(--mds-layout-filter-cell-padding);
-  border: none;
-  border-radius: var(--mds-radius-sm);
-  background-color: transparent;
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-surface);
   color: var(--mds-color-text-secondary);
   cursor: pointer;
   transition: background-color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
@@ -396,17 +398,31 @@
   text-align: start;
 }
 
-/* The chosen cell (1أ): brand-anchor fill, BOTH lines on-anchor; NO
-   «✕» — clearing rides the menu's first option «أي…» (1ج). The fill
-   AND the value-line change are the two channels (Y7). */
+/* The chosen cell (S07 .on): brand-anchor fill with its border, BOTH
+   lines on-anchor — the name in on-anchor-secondary (#A8C4C9) and the
+   value on-anchor (#fff), exactly the model's two shades. NO «✕» —
+   clearing rides the menu's first option «أي…» (1ج). The fill AND the
+   value-line change are the two channels (Y7). */
 .mds-filter-cell--selected {
   background-color: var(--mds-color-brand-anchor);
+  border-color: var(--mds-color-brand-anchor);
   color: var(--mds-color-on-anchor);
 }
 
-.mds-filter-cell--selected .mds-filter-cell-value,
 .mds-filter-cell--selected .mds-filter-cell-name-text {
+  color: var(--mds-color-on-anchor-secondary);
+}
+
+.mds-filter-cell--selected .mds-filter-cell-value {
   color: var(--mds-color-on-anchor);
+}
+
+/* The OPEN cell (S08 .op): the 2px brand-text border rides the card's
+   hairline, and the inline padding gives back the border's pixel so the
+   text holds its place (the model: padding 8→7 when .op). */
+.mds-filter-cell--open {
+  border: var(--mds-border-field-focus) solid var(--mds-color-brand-text);
+  padding-inline: calc(var(--mds-layout-filter-cell-padding) - 1px);
 }
 
 /* Pressed (23.2): the hook state + native :active paint the cell box. */
