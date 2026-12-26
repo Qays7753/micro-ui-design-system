@@ -91,7 +91,11 @@ describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', 
   test('س3: المستحقات تجيب بأبو محمد المتأخر وصف يفتح المتبقٍ عليه', async () => {
     await openAsk('Zman Greens');
     await askQuestion('مين عليه دين لي؟');
-    expect(screen.getAllByText(/عند ثلاثة زبائن/).length).toBeGreaterThanOrEqual(1);
+    /* DIAGNOSIS 219: جملة العدّ صارت أجزاء (الكلمة في جزئها والعدد في
+       قناته) فقراءة الجملة تُقرأ من نصها الكامل كما يقرؤه قارئ الشاشة —
+       getNodeText للاختبار يقرأ النص المباشر وحده فلا يرى العبارة المجزأة. */
+    const sentence = (document.querySelector('.sim-ask-sentence') as HTMLElement)?.textContent ?? '';
+    expect(sentence).toContain('عند ثلاثة زبائن');
     expect(screen.getAllByText(/متأخر/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/أبو محمد/).length).toBeGreaterThanOrEqual(1);
   });

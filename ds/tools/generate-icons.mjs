@@ -52,6 +52,17 @@ const ICONS = [
   { semantic: 'amounts-shown', phosphor: 'eye', weights: ['regular'], size: 24, flip: false },
   { semantic: 'amounts-hidden', phosphor: 'eye-slash', weights: ['regular'], size: 24, flip: false },
   { semantic: 'back', phosphor: 'caret-left', weights: ['regular'], size: 24, flip: true },
+  /* conf98 الجزء 2 (قرار المالك 27/12): سهم الرجوع في شاشات
+     الدخول سهم كامل «→» كالنموذج (2-start J04/J05: arrow-right
+     خام بلا انعكاس — في RTL يشير يمينًا)، لا caret. */
+  { semantic: 'arrow-back', phosphor: 'arrow-right', weights: ['regular'], size: 24, flip: false },
+  /* أيقونة زر «افتح صفحة Google» (J04): مربع يخرج منه سهم. */
+  { semantic: 'arrow-square-out', phosphor: 'arrow-square-out', weights: ['regular'], size: 24, flip: false },
+  /* أيقونات القائمة الجانبية (3-panel K01..K10) من النموذج. */
+  { semantic: 'account-circle', phosphor: 'user-circle', weights: ['regular'], size: 20, flip: false },
+  { semantic: 'headset-help', phosphor: 'headset', weights: ['regular'], size: 20, flip: false },
+  { semantic: 'signpost-about', phosphor: 'signpost', weights: ['regular'], size: 20, flip: false },
+  { semantic: 'tray-inbox', phosphor: 'tray', weights: ['regular'], size: 20, flip: false },
   { semantic: 'forward', phosphor: 'caret-right', weights: ['bold'], size: 16, flip: true },
   { semantic: 'expand', phosphor: 'caret-down', weights: ['bold'], size: 16, flip: false },
   { semantic: 'close', phosphor: 'x', weights: ['regular'], size: 24, flip: false },

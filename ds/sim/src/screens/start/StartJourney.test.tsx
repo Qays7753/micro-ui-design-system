@@ -181,13 +181,18 @@ describe('شريط المحاكاة: زر «تجاوز»', () => {
     'firstOpen', 'driverStart', 'driverWait', 'sharedPhone', 'signedOut',
   ] as const;
 
-  it.each(SCREENS)('%s: الشريط ظاهر فيه زر «تجاوز»', (sc) => {
+  it.each(SCREENS)('%s: «تجاوز» عائم أعلى اليمين ويخرج (قرار المالك 27/12)', (sc) => {
     const onExit = vi.fn();
     const { container } = render(<StartFlow startScreen={sc} onExit={onExit} />);
-    const bar = container.querySelector('[data-sim-bar]');
-    expect(bar, `الشريط مفقود في ${sc}`).toBeTruthy();
-    const skip = screen.getByText('تجاوز');
-    fireEvent.click(skip);
+    /* الشريط السفلي أُلغي — «تجاوز» زر عائم أعلى الشاشة يمينًا:
+       لمس 44 وبعده عن اليمين 16 (ومعه الرجوع 72)، وفوق الطبقات. */
+    const skip = container.querySelector('.sim-start-skip');
+    expect(skip, `«تجاوز» مفقود في ${sc}`).toBeTruthy();
+    expect(container.querySelector('[data-sim-bar]')).toBeNull();
+    /* الهندسة (44 لمسًا و16 من اليمين و54 مع الرجوع) من فحص
+       المتصفح start_check 48/48 — jsdom بلا تخطيط. */
+    expect(skip!.className).toContain('sim-start-skip');
+    fireEvent.click(skip!);
     expect(onExit).toHaveBeenCalledTimes(1);
   });
 });
