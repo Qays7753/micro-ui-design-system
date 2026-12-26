@@ -144,6 +144,8 @@
 .mds-step-list-heading {
   display: block;
   inline-size: fit-content;
+  /* النموذج J04/J09: العنوان 16/24 (لا سطر body ‏26). */
+  line-height: var(--mds-type-button-line);
   font-weight: 600;
   color: var(--mds-color-text-primary);
 }

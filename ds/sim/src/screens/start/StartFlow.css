@@ -182,7 +182,9 @@
    لا يحجز صفًا. */
 .sim-start-back {
   position: absolute;
-  inset-block-start: var(--mds-space-56, 52px);
+  /* النموذج: أعلى 52 — لا رمز مسافة 52 (space-56=56 فالخليفة
+   * لا يُقرأ) — قيمة خام موثقة من النموذج. */
+  inset-block-start: 52px;
   /* النماذج: الزر على يمين الشاشة — في RTL يمين = بداية
    * الاتجاه (inline-start) لا نهايته. */
   inset-inline-start: var(--mds-space-16);

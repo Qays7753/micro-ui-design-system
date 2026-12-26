@@ -19,7 +19,7 @@ export const PAYMENTS_REVIEW_READY = true;
 /* فحص 2-start-short (conf98 الجزء 2) وحده يبني بـ
  * START_FLOW_READY=1 vite-mode للقياس على 360×640؛
  * الافتراضي على main يبقى false ثابتًا (لا مدخل). */
-export const START_FLOW_READY = true;
+export const START_FLOW_READY = false;
 
 /**
  * شاشات المال الجديدة (أمر المالك 26/12/2026): «هذا الأسبوع»

@@ -86,8 +86,11 @@ CHECK_JS = """(j) => {
     }
     if (r.top > 100 || r.top < 0) f('«تجاوز» ليس أعلى الشاشة');
     if (withBack) {
-      // على خط واحد مع زر الرجوع وإلى يساره بمسافة 8.
-      const back = document.querySelector('.sim-start-back, .sim-start-backflow');
+      // على خط واحد مع زر الرجوع وإلى يساره بمسافة 8 — في
+      // backflow (J05) يُقاس الزر بداخلها لا الحاوية.
+      const backBox = document.querySelector('.sim-start-back, .sim-start-backflow');
+      const back = backBox && backBox.classList.contains('sim-start-backflow')
+        ? backBox.querySelector('button') : backBox;
       if (back) {
         const br = back.getBoundingClientRect();
         const gap = Math.round(br.left - r.right);
@@ -222,6 +225,11 @@ def main() -> int:
                         continue
                     page = browser.new_page(viewport={'width': w, 'height': h})
                     page.goto(f'{base}?start={scr}')
+                    # حركة الشعار «أول مرة» (J01 وحدها): طبقة تغطي
+                    # الشاشة حتى تنتهي — ينتظر الفاحص انتهاءها.
+                    if page.locator('.sim-start-flight').count():
+                        page.wait_for_selector('.sim-start-flight',
+                                               state='detached', timeout=8000)
                     page.wait_for_timeout(900)
                     out = page.evaluate(CHECK_JS, j)
                     page.close()
