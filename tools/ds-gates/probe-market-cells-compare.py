@@ -567,9 +567,9 @@ def _cmp_notif(tag, m, b, anchor, keys, rows, fails, worst, cys):
 
 
 def _serve_sim_dist(port=5084):
-    """خادم ثانٍ مستقل لبناء المحاكاة — sim_server يشارك وصلة
-    /tmp/serve/micro-ui-design-system نفسها فلا يصلح لجذرين معاً،
-    فيُخدم البناء من جذر وصلة خاص به (أساسه المطلق نفسه)."""
+    """خادم ثانٍ مستقل لبناء المحاكاة — sim_server يشارك وصلة مجلد
+    الخدمة المؤقت نفسها فلا يصلح لجذرين معاً، فيُخدم البناء من جذر
+    وصلة خاص به (أساسه المطلق نفسه)."""
     import http.server
     import socketserver
     import tempfile

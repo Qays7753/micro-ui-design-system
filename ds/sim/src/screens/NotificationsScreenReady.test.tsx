@@ -8,9 +8,10 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { App } from '../App';
 import { SimProvider } from '../state/store';
+import type * as FeatureFlags from '../state/featureFlags';
 
 vi.mock('../state/featureFlags', async (importOriginal) => {
-  const orig = await importOriginal<typeof import('../state/featureFlags')>();
+  const orig = await importOriginal<typeof FeatureFlags>();
   return { ...orig, NOTIFY_ORDERS_NEXT_READY: true };
 });
 
