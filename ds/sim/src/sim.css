@@ -3244,6 +3244,13 @@ button.sim-later--tap {
 /* ═══ المساعدة وقص الصورة والتنزيل (MICRO-HELP-PHOTO-INSTALL — خلف
    ═══ PANEL_NEXT_READY) — أنماط شاشات الثالث ═══ */
 
+/* H01: هوامش النموذج نفسها تحكم الإيقاع — فجوة الجسم العامة تُصفَّر
+   هنا كي لا تتضاعف فوقها (بلاغ المنسق: فراغ فوق العنوان وتحته أكبر
+   من النموذج). */
+.sim-screen__body--flow {
+  gap: 0;
+}
+
 /* H01 (.ak): بطاقة «اسأل مايكرو» — 72 ارتفاعاً، استدارة 20 */
 .sim-help-ask {
   display: flex;
@@ -3340,7 +3347,8 @@ button.sim-later--tap {
   color: var(--mds-color-text-secondary);
 }
 
-/* H05-H08 (.ap): أيقونة التطبيق واسمه */
+/* H05-H08 (.ap في النموذج): رمز الشعار في مربع أبيض 56 استدارته 14
+   بحد شعرة، والاسم وسطره */
 .sim-install-app {
   display: flex;
   align-items: center;
@@ -3350,12 +3358,12 @@ button.sim-later--tap {
 .sim-install-app__icon {
   display: grid;
   place-items: center;
-  inline-size: 40px;
-  block-size: 40px;
   flex: none;
-  border-radius: var(--mds-radius-md);
-  background: var(--mds-color-brand-selected-bg);
-  color: var(--mds-color-brand-anchor);
+  inline-size: 56px;
+  block-size: 56px;
+  border-radius: var(--mds-radius-lg);
+  background: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
 }
 
 .sim-install-app__text {
@@ -3367,33 +3375,41 @@ button.sim-later--tap {
   color: var(--mds-color-text-secondary);
 }
 
-/* (.sp): الخطوات — رقم في دائرة، النص، وأيقونة الهاتف في ميدالية */
+/* (.sp): الخطوات في بطاقة بيضاء بفواصل شعرية — السطر 68، والرقم في
+   دائرة داكنة 28 (أبيض 600/14)، وأيقونة الهاتف على ميدالية 44 (12) */
 .sim-install-steps {
   list-style: none;
   margin: var(--mds-space-16) 0 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--mds-space-12);
+  background: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-lg);
 }
 
 .sim-install-steps > li {
   display: flex;
   align-items: center;
   gap: var(--mds-space-12);
+  min-block-size: 68px;
+  padding: var(--mds-space-10) var(--mds-space-16);
+}
+
+.sim-install-steps > li + li {
+  border-top: var(--mds-border-hairline) solid var(--mds-color-line-table);
 }
 
 .sim-install-steps__no {
   display: grid;
   place-items: center;
   flex: none;
-  inline-size: 24px;
-  block-size: 24px;
+  inline-size: 28px;
+  block-size: 28px;
   border-radius: var(--mds-radius-full);
-  background: var(--mds-color-brand-selected-bg);
-  color: var(--mds-color-brand-anchor);
+  background-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
   font-family: var(--mds-font-display);
   font-size: var(--mds-type-label-size);
+  line-height: 1;
   font-weight: 600;
 }
 
@@ -3418,19 +3434,28 @@ button.sim-later--tap {
   display: grid;
   place-items: center;
   flex: none;
-  inline-size: 40px;
-  block-size: 40px;
+  inline-size: 44px;
+  block-size: 44px;
   border-radius: var(--mds-radius-md);
-  background: var(--mds-color-surface);
-  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  background: var(--mds-color-surface-pressed);
 }
 
-.sim-install-act {
+/* (.act + .bt.s): الشريط السفلي الأبيض بفاصل شعري — «فهمت» أبيض بحد
+   (زر المكتبة secondary على الأرضية البيضاء يأخذ حده تلقائياً ت3)،
+   والممتلئ الوحيد «نزّله الآن». */
+.sim-install-act--white {
+  position: sticky;
+  bottom: calc(-1 * var(--mds-layout-sheet-padding));
+  margin-inline: calc(-1 * var(--mds-layout-sheet-padding));
+  margin-block-end: calc(-1 * var(--mds-layout-sheet-padding));
+  margin-block-start: var(--mds-space-16);
+  padding: var(--mds-space-12) var(--mds-layout-sheet-padding);
+  background-color: var(--mds-color-surface);
+  border-top: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
   gap: var(--mds-space-8);
-  margin-block-start: var(--mds-space-16);
 }
 
 /* H03/H04: شاشة القص — كاملة على brand-anchor (المكوّن يرسم كل شيء) */
@@ -3494,4 +3519,11 @@ button.sim-later--tap {
   font: inherit;
   min-block-size: var(--mds-size-control-sm-touch, 48px);
   padding-inline: var(--mds-space-16);
+}
+
+/* H01: بطاقة «تواصل معنا، على واتساب» — بطاقة بيضاء استدارتها 16 */
+.sim-help-contact {
+  background: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-lg);
 }

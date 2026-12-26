@@ -569,6 +569,22 @@ export function reducer(state: SimState, action: SimAction): SimState {
         ui: { ...state.ui, cancelToast: action.id },
       };
     }
+    case 'photos/set': {
+      /* قص الصورة (§2): حفظ المقصوص في الشريحة المحفوظة — يبقى بعد
+       *  إعادة الفتح، ومعه settingsEdits كي تراه لوحة الجلسة فوراً. */
+      const { target, dataUrl } = action;
+      return {
+        ...state,
+        photos: { ...state.photos, [target]: dataUrl },
+        ui: {
+          ...state.ui,
+          settingsEdits: {
+            ...state.ui.settingsEdits,
+            ...(target === 'project' ? { projectLogo: dataUrl } : { personPhoto: dataUrl }),
+          },
+        },
+      };
+    }
     case 'funds/merge': {
       /* F04 (MICRO-FUNDS §4): الدمج تحويل رصيد الحساب كله إلى الكاش —
        *  مجموع فلوسك لا يتغير (التحويل لا يمسّ الربح)، وحركات الحساب
