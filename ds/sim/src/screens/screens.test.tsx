@@ -568,26 +568,26 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     const cell = [...document.querySelectorAll('button.mds-filter-cell')].find((b) => b.textContent?.includes('يوصّل إلى'))!;
     await press(cell);
     await settleTransition();
-    // الصفوف: مربع مكتب في البداية والقيمة ثم العدد «(N)» في النهاية.
-    const rows = [...document.querySelectorAll('.sim-filter-row')];
+    // الصفوف: مربع مكتب في البداية والقيمة ثم العدّاد «(N)» في النهاية —
+    // العدّاد الآن خيار المكتبة في نهاية Checkbox (mds-checkbox-count).
+    const rows = [...document.querySelectorAll('.sim-filter-check')];
     expect(rows.length).toBeGreaterThan(5);
-    expect(document.querySelectorAll('.sim-filter-row .mds-checkbox').length).toBe(rows.length);
-    expect(document.querySelectorAll('.sim-filter-row__count').length).toBe(rows.length);
+    expect(document.querySelectorAll('.sim-filter-check .mds-checkbox-count').length).toBe(rows.length);
     // القيم الصفرية معطلة آخر القائمة — بيانات اليوم تغطي «يوصّل إلى
     // الكل» كل مدينة، فالتحقق شرطي: إن وُجد صف صفري فهو معطّل وكل ما
     // بعده صفري (لا صف فعّال بعده).
-    const counts = rows.map((r) => r.querySelector('.sim-filter-row__count')!.textContent ?? '');
+    const counts = rows.map((r) => r.querySelector('.mds-checkbox-count')!.textContent ?? '');
     const firstZero = counts.findIndex((t) => t === '(0)');
     if (firstZero >= 0) {
       const zeroRow = rows[firstZero]!;
-      expect(zeroRow.querySelector('.mds-checkbox--disabled')).toBeTruthy();
+      expect(zeroRow.classList.contains('mds-checkbox--disabled')).toBeTruthy();
       expect(counts.slice(firstZero).every((t) => t === '(0)')).toBe(true);
     }
     // اختيار قيمة فعالة: يحدّث زر «عرض {N} إعلاناً» بعددها ثم يطبق ويغلق.
-    const activeRow = rows.find((r) => !r.className.includes('--zero'))!;
+    const activeRow = rows.find((r) => !r.className.includes('mds-checkbox--disabled'))!;
     const activeLabel = activeRow.querySelector('.mds-checkbox-label')!.textContent ?? '';
-    const activeCount = activeRow.querySelector('.sim-filter-row__count')!.textContent ?? '';
-    fireEvent.click(activeRow.querySelector('.mds-checkbox')!);
+    const activeCount = activeRow.querySelector('.mds-checkbox-count')!.textContent ?? '';
+    fireEvent.click(activeRow);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 80));
     });
@@ -597,7 +597,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     await press(applyBtn);
     await settleTransition();
     // الورقة أغلقت والفلتر مطبق: الخلية تحمل قيمتها المختارة.
-    expect(document.querySelector('.sim-filter-row')).toBeNull();
+    expect(document.querySelector('.sim-filter-check')).toBeNull();
     const cellAfter = [...document.querySelectorAll('button.mds-filter-cell')].find((b) => b.textContent?.includes('يوصّل إلى'))!;
     expect(cellAfter.textContent).not.toBe('يوصّل إلى');
   });

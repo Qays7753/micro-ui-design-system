@@ -373,6 +373,12 @@ export const tokens = {
     "chart-ring-total-2-size": 20,
     "chart-ring-total-line": 32,
     "chart-ring-total-size": 24,
+    "category-home": {
+      "font": "text",
+      "size": 13,
+      "line": 18,
+      "weight": 500
+    },
     "number-17-size": 17,
     "logo-tip-title": {
       "font": "text",
@@ -571,6 +577,7 @@ export const tokens = {
     "context-bar": 56,
     "bar-button": 40,
     "tab-bar": 64,
+    "fixed-bar-reserve": 112,
     "row-with-mark": 72,
     "receipt-mark": 32,
     "row-plain": 56,
@@ -747,6 +754,12 @@ export const tokens = {
     "chart-tank-height-small": 46,
     "chart-tank-wave": 6,
     "chart-tank-width-small": 50,
+    "category-tile-home": 96,
+    "category-tile-catalog": 112,
+    "category-art-home": 44,
+    "category-art-home-small": 40,
+    "category-art-catalog": 56,
+    "category-narrow": 339,
     "logo-message": 40,
     "logo-tip-width": 236,
     "logo-tip-padding-inline": 14,
@@ -805,7 +818,8 @@ export const tokens = {
     },
     "press-scale": {
       "surface": 0.98,
-      "button": 0.96
+      "button": 0.96,
+      "tile": 0.97
     },
     "press-cancel-px": 8,
     "response-max-ms": 100,
@@ -905,6 +919,7 @@ export const tokens = {
       "to-content": 200
     },
     "spinner": 800,
+    "switch-spin": 900,
     "dot": 120,
     "opened-fade": 600,
     "time": {

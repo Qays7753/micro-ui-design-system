@@ -539,6 +539,7 @@ export declare const tokens: {
         readonly "context-bar": 56;
         readonly "bar-button": 40;
         readonly "tab-bar": 64;
+        readonly "fixed-bar-reserve": 112;
         readonly "row-with-mark": 72;
         readonly "receipt-mark": 32;
         readonly "row-plain": 56;
@@ -842,6 +843,7 @@ export declare const tokens: {
             readonly "to-content": 200;
         };
         readonly spinner: 800;
+        readonly "switch-spin": 900;
         readonly dot: 120;
         readonly "opened-fade": 600;
         readonly time: {

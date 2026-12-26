@@ -148,9 +148,10 @@
   color: var(--mds-color-text-secondary);
   margin-block: var(--mds-space-8);
 }
-/* مساحة شريط التواصل الثابت (2.1.7: حتى لا يغطي آخر المحتوى). */
+/* مساحة شريط التواصل الثابت (2.1.7: حتى لا يغطي آخر المحتوى) — الحجز
+   برمز الشريط الثابت لا بقيمة خام. */
 .sim-market-contact-space {
-  height: calc(112px + var(--mds-safe-bottom));
+  height: calc(var(--mds-size-fixed-bar-reserve) + var(--mds-safe-bottom));
 }
 
 /* بطاقة السعر والحاسبة. */
@@ -363,8 +364,8 @@
   flex-direction: column;
   gap: var(--mds-space-16);
   /* R2-D7: حجز شريط فعل المحرر بصيغة M-09 نفسها (calc بالرمزين)
-     بدل 120px ثابتة تختلف عن حجز شريط التواصل بـ8. */
-  padding-bottom: calc(112px + var(--mds-safe-bottom));
+     — رمز الحجز بدل القيمة الخام. */
+  padding-bottom: calc(var(--mds-size-fixed-bar-reserve) + var(--mds-safe-bottom));
 }
 .sim-editor-photos__tools {
   display: flex;
@@ -570,25 +571,12 @@
   z-index: var(--mds-layer-bars, 20);
 }
 
-/* صفوف قيم الفلتر (M-05): المربع في البداية والقيمة ثم العدد في
-   النهاية — والصف الصفري معطيل (العدد (0) بعد القيمة). */
-.sim-filter-row {
-  display: flex;
-  align-items: center;
-  gap: var(--mds-space-8);
-  min-height: var(--mds-size-row-plain);
-}
-.sim-filter-row .mds-checkbox {
-  flex: 1 1 auto;
-  min-width: 0;
+/* صفوف قيم الفلتر (M-05): المربع في البداية والقيمة ثم العدّاد في النهاية
+   — العدّاد خيار المكتبة في نهاية Checkbox (count، بدل القواعد اليدوية
+   القديمة هنا)، والصف الصفري معطيل (عداده «(0)» بلون disabled-fg من
+   عقد المكوّن نفسه). تبقى للورقة حصة واحدة: صفر الحشوة الداخلية. */
+.sim-filter-check {
   padding-inline: 0;
-}
-.sim-filter-row__count {
-  color: var(--mds-color-text-secondary);
-  flex: none;
-}
-.sim-filter-row--zero .sim-filter-row__count {
-  color: var(--mds-color-disabled-fg);
 }
 
 /* M-08: سطر المختار تحت البحث (2.2.3) وعناوين الحروف المثبتة.
@@ -609,4 +597,153 @@
   padding: var(--mds-space-4) 0;
   border-bottom: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
   margin-block: var(--mds-space-4);
+}
+
+/* ============================================================
+ * السوق 2.0 — الشاشات القادمة خلف MARKET_NEXT_READY
+ * (MICRO-MARKET-2.0 §1، القرار 91 «النسخ أولاً»): منقولة من
+ * design-kit/13-market/styles.css (.tr/.cy/.sl/.mh/.h) على رموزها
+ * — وقيم النموذج التي لا رمز لها موثقة بموضعها. لا يظهر شيء منها
+ * والمفتاح مطفأ (لا مدخل يصل إليها).
+ * ============================================================ */
+
+/* 1.2-2/§1.3: صف السوق — 56 ثابتاً تحت الشريط، خلفية canvas، والمكان
+   يميناً والأزرار الثلاثة يساراً (لمس 48 وظاهر 40 — عقد IconButton
+   نفسه). لاصق تحت شريط المحاكاة بقدر ارتفاعه (48 + الحافة الآمنة). */
+.sim-next-toolrow {
+  position: sticky;
+  top: calc(var(--mds-size-touch-min) + env(safe-area-inset-top));
+  z-index: var(--mds-layer-sticky);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: var(--mds-size-row-plain);
+  padding-inline: var(--mds-space-12);
+  background: var(--mds-color-canvas);
+}
+/* المكان (§1.3): map-pin 20 + الكلمة بوزن 600 + سهم 14 — فجوة النموذج 6
+   ليست على السلم (space: 4/8) فأقرب قرباً إليها space-4. */
+.sim-next-toolrow__city {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  min-block-size: var(--mds-size-touch-min);
+  padding-inline: var(--mds-space-4);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--mds-color-text-primary);
+  font-weight: var(--mds-type-label-strong-weight);
+}
+.sim-next-toolrow__city svg {
+  color: var(--mds-color-brand-text);
+}
+.sim-next-toolrow__group {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+}
+/* عدد إعلاناتي: شارة صغيرة فوق الأيقونة كما شارة الإشعارات (12/16
+   micro على brand-signal). */
+.sim-next-toolrow__count {
+  position: absolute;
+  inset-block-start: var(--mds-space-4);
+  inset-inline-start: var(--mds-space-12);
+  min-inline-size: var(--mds-size-badge);
+  padding-inline: var(--mds-space-4);
+  border-radius: var(--mds-radius-full);
+  background: var(--mds-color-brand-signal);
+  color: var(--mds-color-on-signal);
+  font-size: var(--mds-type-micro-size);
+  line-height: var(--mds-type-micro-line);
+  font-style: normal;
+  text-align: center;
+}
+
+/* §1.6/S03: سطر البائع — سطر واحد بخلفية brand-selected-bg
+   واستدارة 16 وحشوة 12/16 وأدنى 64 (قيمة tab-bar 64 — أدنى صف
+   النموذج)، والنص عمود والسهم في الطرف. */
+.sim-next-sellerline {
+  display: flex;
+  align-items: center;
+  inline-size: 100%;
+  margin-block-start: var(--mds-space-12);
+  background: var(--mds-color-brand-selected-bg);
+  border-radius: var(--mds-radius-lg);
+  padding: var(--mds-space-12) var(--mds-space-16);
+  min-block-size: var(--mds-size-tab-bar);
+  border: none;
+  cursor: pointer;
+  text-align: start;
+  color: var(--mds-color-text-primary);
+}
+.sim-next-sellerline__text {
+  flex: 1;
+}
+.sim-next-sellerline__text b,
+.sim-next-sellerline__text small {
+  display: block;
+}
+.sim-next-sellerline__text b {
+  font-weight: var(--mds-type-label-strong-weight);
+}
+.sim-next-sellerline__text small {
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+/* §1.4: الأقسام الثمانية — شبكة QuickActions art داخل حاشوة الصفحة
+   (حافة الأعلى 4 من النموذج داخل المكوّن نفسه). */
+.sim-next-categories {
+  padding-block-end: var(--mds-space-4);
+}
+
+/* S05/S15: رأس الشاشة الفرعية — رجوع 48 والاسم 17 (قيمة النموذج نفسها
+   على الأزرار المشتركة) واسأل مايكرو؛ الاسم مقلصاً سطراً واحداً. */
+.sim-next-topbar {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  min-block-size: var(--mds-size-touch-min);
+  padding-inline: var(--mds-space-12);
+  background: var(--mds-color-canvas);
+}
+.sim-next-topbar__back,
+.sim-next-topbar__ask {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--mds-size-touch-min);
+  block-size: var(--mds-size-touch-min);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--mds-color-text-primary);
+}
+.sim-next-topbar__title {
+  flex: 1;
+  margin: 0;
+  font-size: var(--mds-type-title-section-size);
+  line-height: var(--mds-type-title-section-line);
+  font-weight: var(--mds-type-title-section-weight);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* S15: عناوا مجموعتي «كل الأقسام» — .h النموذج (18/28/600) بهامش
+   النموذج (12/10) على الرمز الأقرب. */
+.sim-next-catalog__group {
+  font-size: var(--mds-type-title-section-size);
+  line-height: var(--mds-type-title-section-line);
+  font-weight: var(--mds-type-title-section-weight);
+  margin-block: var(--mds-space-12) var(--mds-space-8);
+}
+
+/* §2.3/S06: شاشة كل الفلاتر — أسطر التفاتات والزر بعرض المسار. */
+.sim-next-allfilters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-surface-to-surface);
+  padding-block-end: var(--mds-space-16);
 }

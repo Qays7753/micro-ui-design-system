@@ -94,6 +94,7 @@ function GridTile({
   more,
   moreHref,
   categorized,
+  art,
 }: {
   item: QuickActionItem;
   onPress?: (value: string) => void;
@@ -103,6 +104,10 @@ function GridTile({
    * inside the shared K6 mark circle (.mds-mark-circle, base.css); the
    * operations tile (rows=1) keeps its plain icon. */
   categorized?: boolean;
+  /** MARKET 2.0 §1.4: the drawn category box — the item's `art` drawing
+   * replaces the icon and the tile takes the box anatomy. The drawing
+   * is the library's own raw svg (QuickActions.art.ts) rendered as-is. */
+  art?: 'home' | 'catalog';
 }) {
   const { pressProps } = usePress({ disabled: item.disabled });
   // MARKET 2.1.2: with moreHref the «المزيد» tile is a NAVIGATION LINK
@@ -117,10 +122,24 @@ function GridTile({
     item.featured ? 'mds-quick-actions-tile--featured' : '',
     item.disabled ? 'mds-quick-actions-tile--disabled' : '',
     more ? 'mds-quick-actions-tile--more' : '',
+    art ? 'mds-quick-actions-tile--art' : '',
   ].filter(Boolean).join(' ');
+  // MARKET 2.0 §1.4: the drawn box's word — ONE line (nowrap), ellipsis as
+  // the overflow guard the model never needed at 200% (13.1's no-overflow
+  // reads the box, so the label clips to the box instead of painting past
+  // it); the icon tiles keep their two-line clamp.
+  const labelClass = art
+    ? 'mds-quick-actions-tile-label mds-quick-actions-tile-label--art'
+    : 'mds-quick-actions-tile-label mds-type-label-strong mds-clamp-2';
   const content = (
     <>
-      {item.icon ? (
+      {art && item.art ? (
+        <span
+          className="mds-quick-actions-tile-art"
+          aria-hidden="true"
+          dangerouslySetInnerHTML={{ __html: item.art }}
+        />
+      ) : item.icon ? (
         <span
           className={['mds-quick-actions-tile-icon', categorized ? 'mds-mark-circle' : '']
             .filter(Boolean)
@@ -130,7 +149,7 @@ function GridTile({
           {item.icon}
         </span>
       ) : null}
-      <span className="mds-quick-actions-tile-label mds-type-label-strong mds-clamp-2">
+      <span className={labelClass}>
         {more ? more.label : item.label}
       </span>
     </>
@@ -227,6 +246,7 @@ function GridActions({
   moreLabel,
   rows = 1,
   moreHref,
+  art,
   onPress,
   className,
   id,
@@ -239,6 +259,7 @@ function GridActions({
   moreLabel?: string;
   rows?: 1 | 2;
   moreHref?: string;
+  art?: 'home' | 'catalog';
   onPress?: (value: string) => void;
   className?: string;
   id?: string;
@@ -259,11 +280,11 @@ function GridActions({
             .map((i) => ({ ...i, featured: false })),
         ]
       : items;
-  // MARKET 2.1.2: rows=2 — TWO rows of 4 (the M-01 categories): up to
-  // 8 items show them ALL; more than 8 show the first 7 + «المزيد».
-  // rows=1 keeps MAIN-SCREENS 3.3's rule: more than maxVisible shows
-  // the first 3 + «المزيد» — never a second row, never scroll.
-  const capacity = rows === 2 ? 8 : maxVisible;
+  // MARKET 2.0 §1.4: the drawn grids' capacity — 'catalog' shows EVERY
+  // item (three per row, the rows flow: «كل الأقسام» is a page, not a
+  // teaser); 'home' keeps MARKET 2.1.2's rows=2 rule verbatim: up to 8
+  // items show them ALL; more than 8 show the first 7 + «المزيد».
+  const capacity = art === 'catalog' ? ordered.length : rows === 2 ? 8 : maxVisible;
   const overflow = ordered.length > capacity;
   const visibleCount = overflow ? capacity - 1 : ordered.length;
   const visible = overflow ? ordered.slice(0, visibleCount) : ordered;
@@ -275,7 +296,7 @@ function GridActions({
   // أربعة أعمدة × صفّان كما في المواصفة، والسبعة كذلك (4+3). rows=1
   // يبقى شبكة العمليات بلا صف ثانٍ (3.3).
   const nTiles = overflow ? visible.length + 1 : visible.length;
-  const perRow = rows === 2 ? Math.max(1, Math.ceil(nTiles / 2)) : nTiles;
+  const perRow = art === 'catalog' ? 3 : rows === 2 ? Math.max(1, Math.ceil(nTiles / 2)) : nTiles;
   // 200%: measured collapse — when a column's width falls under
   // size.quick-action-min the grid is a 2×2 (never 3 columns).
   const [collapsed, setCollapsed] = useState(false);
@@ -321,6 +342,26 @@ function GridActions({
       let collapsedNow: boolean;
       if (nTiles <= 2) {
         collapsedNow = false;
+      } else if (art && art === 'home') {
+        // MARKET 2.0 §1.4: the drawn home grid keeps #136's fixed-point
+        // discipline with the box's OWN budget — the word is ONE line
+        // (nowrap), so the collapse fires when the widest name really
+        // does not fit the per-row tile on a single line (نحو 200%).
+        const cs = getComputedStyle(track);
+        const tileCs = tile ? getComputedStyle(tile) : null;
+        const gap = parseFloat(cs.columnGap) || GAP; // layout.chip-gap
+        const touchMin =
+          parseFloat(cs.getPropertyValue('--mds-size-touch-min')) || 48; // size.touch-min
+        const padInline = tileCs ? parseFloat(tileCs.paddingInlineStart) || 4 : 4;
+        collapsedNow = categoriesCollapse({
+          container,
+          perRow,
+          nTiles,
+          gap,
+          padInline,
+          touchMin,
+          widestLabel: 2 * widestLabelPx(node), // §1.4: one line — 2× the measured single line matches the two-line budget of the shared rule with the SAME inputs
+        });
       } else if (rows === 2) {
         // tokens بالاسم من CSS (القيمة الحرفية الاحتياطية هي الرمز نفسه):
         const cs = getComputedStyle(track);
@@ -361,14 +402,19 @@ function GridActions({
       observer.disconnect();
       window.removeEventListener('resize', check);
     };
-  }, [visible.length, overflow, rows, perRow, nTiles]);
+  }, [visible.length, overflow, rows, perRow, nTiles, art]);
   // MARKET 2.1.2 (#136): الحالة المستقرة — rows=2: صفان × perRow (الثماني
   // 4×2)؛ rows=1: كل المرئي في صف واحد (3.3 كما كان). الانهيار عمودان.
+  // MARKET 2.0 §1.4: 'catalog' is ALWAYS three per row (the spec's own
+  // table — «3 في الصف») — no collapse; 'home' collapses by the one-line
+  // rule above.
   const columns = collapsed
     ? 2
-    : rows === 2
-      ? perRow
-      : visible.length + (overflow ? 1 : 0);
+    : art === 'catalog'
+      ? 3
+      : rows === 2
+        ? perRow
+        : visible.length + (overflow ? 1 : 0);
   return (
     <div
       data-ds-check="quick-actions"
@@ -382,6 +428,9 @@ function GridActions({
       className={[
         'mds-quick-actions-grid',
         rows === 2 ? 'mds-quick-actions-grid--rows-2' : '',
+        art ? 'mds-quick-actions-grid--art' : '',
+        art === 'home' ? 'mds-quick-actions-grid--art-home' : '',
+        art === 'catalog' ? 'mds-quick-actions-grid--art-catalog' : '',
         className,
       ].filter(Boolean).join(' ')}
     >
@@ -392,7 +441,7 @@ function GridActions({
         style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
       >
         {visible.map((item) => (
-          <GridTile key={item.value} item={item} onPress={onPress} categorized={rows === 2} />
+          <GridTile key={item.value} item={item} onPress={onPress} categorized={rows === 2} art={art} />
         ))}
         {overflow ? (
           <GridTile
@@ -400,6 +449,7 @@ function GridActions({
             more={{ count: ordered.length, label: moreTileLabel }}
             moreHref={moreHref}
             categorized={rows === 2}
+            art={art}
             onPress={() => setSheetOpen(true)}
           />
         ) : null}
@@ -520,6 +570,7 @@ export function QuickActions({
   moreLabel,
   rows = 1,
   moreHref,
+  art,
   onPress,
   className,
   id,
@@ -554,6 +605,7 @@ export function QuickActions({
         moreLabel={moreLabel}
         rows={rows}
         moreHref={moreHref}
+        art={art}
         onPress={onPress}
         className={className}
         id={id}

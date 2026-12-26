@@ -48,7 +48,8 @@ export const MOTION = {
   },
   "press-scale": {
     "surface": 0.98,
-    "button": 0.96
+    "button": 0.96,
+    "tile": 0.97
   },
   "press-cancel-px": 8,
   "response-max-ms": 100,
@@ -148,6 +149,7 @@ export const MOTION = {
     "to-content": 200
   },
   "spinner": 800,
+  "switch-spin": 900,
   "dot": 120,
   "opened-fade": 600,
   "time": {

@@ -393,3 +393,111 @@ a.mds-quick-actions-tile {
 .mds-quick-actions-tile:disabled .mds-quick-actions-tile-icon {
   color: var(--mds-color-disabled-fg);
 }
+
+/* ==========================================================
+ * MARKET 2.0 §1.4 (26/12/2026، القرار 91 «النسخ أولاً»): مربعات
+ * الأقسام المرسومة — منقولة حرفياً من design-kit/13-market/styles.css
+ * (‏.c2/.c3): المربع كله زر، والرسمة والكلمة سطر واحد داخله. القيم
+ * على رموزها (size.category-* وtype.category-home وmotion.press-scale.tile
+ * ‏— إضافة tokens.json هذه الجولة)، وضغط 0.97 كالنموذج بلا تغيير خلفية.
+ * أما نسخة ≤339 فهي قاعدة النموذج نفسها (max-width:339px) مطبقة كاستعلام
+ * حاوية على الشبكة نفسها، فيصحّ العقد أينما وقعت الشبكة (عمود المختبر،
+ * الورقة، حافة الهاتف).
+ * ========================================================== */
+
+/* الشبكة المرسومة حاوية استعلام الحاوي بنفسها — الحكم على عرض الشبكة
+   لا على عرض الشاشة. */
+.mds-quick-actions-grid--art {
+  container-type: inline-size;
+}
+
+/* حافة الأعلى 4 من النموذج (.c2 padding-top:4) — شريط 204: صفا 96
+   والفجوة 8 وهذه 4. شبكة «كل الأقسام» بلا حافة. */
+.mds-quick-actions-grid--art-home .mds-quick-actions-grid-track {
+  padding-block-start: var(--mds-space-4);
+}
+
+/* المربع: ارتفاع ثابت (لا نمو المحدّد الأدنى في بلاطة الأيقونة)،
+   المحتوى في الوسط، بلا حشوة داخلية — زر .c2 حرفياً على الرموز. */
+.mds-quick-actions-grid--art .mds-quick-actions-tile {
+  justify-content: center;
+  gap: var(--mds-space-8);
+  block-size: var(--mds-size-category-tile-home);
+  padding-block: 0;
+  padding-inline: 0;
+  min-inline-size: 0;
+  border-radius: var(--mds-radius-lg);
+  transition: transform var(--mds-motion-duration-xs);
+}
+
+/* الرسمة تُعرض كما هي (svg خام من QuickActions.art)؛ المربع يضبط
+   مقاسها. قاعدة svg{display:block;flex:none} العامة في النموذج هنا
+   على الغلاف وحده. */
+.mds-quick-actions-tile-art {
+  display: flex;
+  flex: none;
+}
+
+.mds-quick-actions-tile-art svg {
+  display: block;
+  flex: none;
+  inline-size: var(--mds-size-category-art-home);
+  block-size: var(--mds-size-category-art-home);
+}
+
+/* الكلمة سطر واحد (nowrap في النموذج) بوزن 500 ونوع الرئيسية 13/18؛
+   «…» حارس ما بعد 200% وحده (الفحص 13.1 يقرأ الصناديق — الكلمة تقص
+   داخل مربعها لا ترسم خارجه)، والبلاطات ذات الأيقونة تبقى على سطريها. */
+.mds-quick-actions-tile-label--art {
+  display: block;
+  max-inline-size: 100%;
+  font-family: var(--mds-type-category-home-font);
+  font-size: var(--mds-type-category-home-size);
+  line-height: var(--mds-type-category-home-line);
+  font-weight: var(--mds-type-category-home-weight);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* الضغط 0.97 وحده — خلفية المربع لا تتبدل في النموذج (البلاطة ذات
+   الأيقونة تبدّلها؛ هذه القاعدة بعد تلك فتفوز بالتعادل على الخصوصية). */
+.mds-quick-actions-grid--art .mds-quick-actions-tile:active,
+.mds-quick-actions-grid--art .mds-quick-actions-tile[data-pressed] {
+  transform: scale(var(--mds-motion-press-scale-tile));
+  background-color: var(--mds-color-surface);
+}
+
+/* «كل الأقسام» (‏.c3): الارتفاع 112 والاستدارة 20 والرسمة 56 والكلمة
+   14/20 — ثابتة الثلاثة في الصف بلا انهيار (جدول §1.4). */
+.mds-quick-actions-grid--art-catalog .mds-quick-actions-tile {
+  block-size: var(--mds-size-category-tile-catalog);
+  border-radius: var(--mds-radius-money-tile);
+}
+
+.mds-quick-actions-grid--art-catalog .mds-quick-actions-tile-art svg {
+  inline-size: var(--mds-size-category-art-catalog);
+  block-size: var(--mds-size-category-art-catalog);
+}
+
+.mds-quick-actions-grid--art-catalog .mds-quick-actions-tile-label--art {
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+}
+
+/* ≤339 حاويةً — قاعدة النموذج (max-width:339px): كلمة الرئيسية 12
+   والرسمة 40، وكلمة «كل الأقسام» 13؛ الارتفاعات كما هي. */
+@container (max-width: var(--mds-size-category-narrow)) {
+  .mds-quick-actions-grid--art-home .mds-quick-actions-tile-art svg {
+    inline-size: var(--mds-size-category-art-home-small);
+    block-size: var(--mds-size-category-art-home-small);
+  }
+
+  .mds-quick-actions-grid--art-home .mds-quick-actions-tile-label--art {
+    font-size: var(--mds-type-micro-size);
+  }
+
+  .mds-quick-actions-grid--art-catalog .mds-quick-actions-tile-label--art {
+    font-size: var(--mds-type-caption-size);
+  }
+}

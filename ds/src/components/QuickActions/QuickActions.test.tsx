@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { QuickActions, categoriesCollapse } from './QuickActions';
+import { CATEGORY_ART } from './QuickActions.art';
 import type { QuickActionItem } from './QuickActions.types';
 
 const ITEMS: QuickActionItem[] = [
@@ -480,5 +481,102 @@ describe('QuickActions drawer (القرار 81ب — MICRO-FINANCE-UI-1.1 §2.3)
   it('الدرج بلا عناصر لا يرسم شيئاً (§2.1 item 4 — عقد المكوّن نفسه)', () => {
     render(<QuickActions layout="drawer" items={[]} />);
     expect(document.querySelector('.mds-quick-actions-drawer')).toBeNull();
+  });
+});
+
+describe('QuickActions — MARKET 2.0 §1.4 (الأقسام المرسومة، القرار 91)', () => {
+  const artItem = (key: string, label: string): QuickActionItem => ({ value: key, label, art: CATEGORY_ART[key] });
+  const HOME = [
+    artItem('01-packaging', 'التغليف'),
+    artItem('02-food', 'مواد غذائية'),
+    artItem('11-restaurant', 'معدات مطاعم'),
+    artItem('10-tools', 'العدد'),
+    artItem('08-cleaning', 'التنظيف'),
+    artItem('16-maintenance', 'الصيانة'),
+    artItem('12-industrial', 'معدات صناعية'),
+    artItem('all', 'كل الأقسام'),
+  ];
+  const MATERIALS = [
+    '01-packaging', '02-food', '03-produce', '04-fabric', '05-wood', '06-building',
+    '07-printing', '08-cleaning', '09-beauty', '10-tools', '11-restaurant',
+    '12-industrial', '13-shop-fitting', '14-salon-clinic', '15-devices',
+  ];
+  const SERVICES = ['16-maintenance', '17-transport', '18-contracting', '19-business', '20-other'];
+
+  it('الرسمة تحل محل الأيقونة كما هي — svg خام داخل المربع، بلا أيقونة', () => {
+    render(<QuickActions layout="grid" art="home" rows={2} items={HOME} />);
+    const tile = document.querySelector('.mds-quick-actions-tile--art') as HTMLElement;
+    expect(tile).not.toBeNull();
+    // the drawing is the raw svg from QuickActions.art, rendered as-is
+    const art = tile.querySelector('.mds-quick-actions-tile-art svg');
+    expect(art).not.toBeNull();
+    expect(art!.getAttribute('viewBox')).toBe('0 0 64 64');
+    // the icon slot is GONE for art tiles (the drawing replaces it)
+    expect(tile.querySelector('.mds-quick-actions-tile-icon')).toBeNull();
+    // and the grid carries the variant markers the CSS keys on
+    const grid = document.querySelector('.mds-quick-actions-grid') as HTMLElement;
+    expect(grid.className).toContain('mds-quick-actions-grid--art-home');
+  });
+
+  it('الرئيسية: الثمانية كلها في 4×2 — لا «المزيد» ولا انزلاق، والكلمة سطر واحد', () => {
+    render(<QuickActions layout="grid" art="home" rows={2} items={HOME} />);
+    const track = document.querySelector('.mds-quick-actions-grid-track') as HTMLElement;
+    // jsdom يوحّد minmax(0) إلى 0px — التوكيد على العدد لا على الصياغة
+    expect(track.style.gridTemplateColumns).toContain('repeat(4');
+    expect(track.querySelectorAll('.mds-quick-actions-tile')).toHaveLength(8);
+    expect(track.querySelector('.mds-quick-actions-tile--more')).toBeNull();
+    // the word: ONE line — the art label class, never the two-line clamp
+    const label = track.querySelector('.mds-quick-actions-tile-label--art') as HTMLElement;
+    expect(label).not.toBeNull();
+    expect(label.className).not.toContain('mds-clamp-2');
+    const css = readFileSync(join(__dirname, 'QuickActions.css'), 'utf8');
+    expect(css).toMatch(/\.mds-quick-actions-tile-label--art\s*\{[^}]*white-space: nowrap/s);
+    expect(css).toMatch(/\.mds-quick-actions-tile-label--art\s*\{[^}]*text-overflow: ellipsis/s);
+  });
+
+  it('«كل الأقسام»: العشرون كلها ثلاثة في الصف — 15 ثم 5، بلا «المزيد»', () => {
+    const twenty = [
+      ...MATERIALS.map((k) => artItem(k, k)),
+      ...SERVICES.map((k) => artItem(k, k)),
+    ];
+    render(<QuickActions layout="grid" art="catalog" items={twenty} />);
+    const track = document.querySelector('.mds-quick-actions-grid-track') as HTMLElement;
+    expect(track.style.gridTemplateColumns).toContain('repeat(3');
+    expect(track.querySelectorAll('.mds-quick-actions-tile')).toHaveLength(20);
+    expect(track.querySelector('.mds-quick-actions-tile--more')).toBeNull();
+  });
+
+  it('الكلمة والضغط من النموذج على الرموز — 13/18/500 بوزنها، و0.97 بلا تبديل خلفية', () => {
+    const css = readFileSync(join(__dirname, 'QuickActions.css'), 'utf8');
+    // §1.4: the home word 13/18/500 rides type.category-home's own tokens
+    expect(css).toContain('font-size: var(--mds-type-category-home-size)');
+    expect(css).toContain('line-height: var(--mds-type-category-home-line)');
+    expect(css).toContain('font-weight: var(--mds-type-category-home-weight)');
+    // the boxes: 96/112 on their tokens, radius 16 (lg) and 20 (money-tile)
+    expect(css).toContain('block-size: var(--mds-size-category-tile-home)');
+    expect(css).toContain('block-size: var(--mds-size-category-tile-catalog)');
+    expect(css).toMatch(/--art .*border-radius: var\(--mds-radius-lg\)/s);
+    // the press: the model's 0.97 alone — the drawn box never swaps its bg
+    expect(css).toMatch(
+      /\.mds-quick-actions-grid--art \.mds-quick-actions-tile:active,\s*\.mds-quick-actions-grid--art \.mds-quick-actions-tile\[data-pressed\]\s*\{[^}]*transform: scale\(var\(--mds-motion-press-scale-tile\)\)/s,
+    );
+    // the ≤339 narrow variant is the model's own rule as a container query
+    expect(css).toMatch(/@container \(max-width: var\(--mds-size-category-narrow\)\)/);
+  });
+
+  it('رسومات الأقسام العشرين + «كل الأقسام» في CATEGORY_ART — كما نُقلت من category-art', () => {
+    const keys = [...MATERIALS, ...SERVICES, 'all'];
+    expect(Object.keys(CATEGORY_ART).sort()).toEqual([...keys].sort());
+    for (const key of keys) {
+      const svg = CATEGORY_ART[key];
+      expect(svg.startsWith('<svg')).toBe(true);
+      expect(svg).toContain('viewBox="0 0 64 64"');
+      // §1.4.1 rule 2: FLAT — no outer outline, no shadow, no gradient,
+      // no text (strokes INSIDE a drawing — ساق الخضرة في 03-produce — are
+      // part of the drawing, not an outline; the files pass as copied).
+      expect(svg.toLowerCase()).not.toContain('filter');
+      expect(svg.toLowerCase()).not.toContain('gradient');
+      expect(svg).not.toMatch(/<text/);
+    }
   });
 });
