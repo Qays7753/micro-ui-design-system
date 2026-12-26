@@ -5,7 +5,7 @@
  * في marketNextJourney.test.tsx حيث يُفتح المفتاح داخل الاختبار وحده.
  */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, test, vi } from 'vitest';
+import { afterEach, describe, expect, test } from 'vitest';
 import { App } from '../../App';
 import { SimProvider } from '../../state/store';
 import { MARKET_NEXT_READY } from '../../state/featureFlags';
