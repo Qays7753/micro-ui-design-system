@@ -48,7 +48,7 @@ describe('StartFlow خلف START_FLOW_READY (conf98 الجزء 2)', () => {
       .filter((b): b is HTMLButtonElement => b !== null && b.textContent === START_TEXTS.browser.copy)
       .pop();
     expect(copyBtn).toBeTruthy();
-    fireEvent.click(copyBtn as HTMLElement);    expect(screen.getByText(`✓ ${START_TEXTS.browser.copied}`)).toBeTruthy();
+    fireEvent.click(copyBtn as HTMLElement);    expect(screen.getByText(START_TEXTS.browser.copied)).toBeTruthy();
     expect(screen.getByText(START_TEXTS.browser.keepBrowsing)).toBeTruthy();
   });
 
