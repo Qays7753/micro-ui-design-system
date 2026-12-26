@@ -555,6 +555,7 @@ export const tokens = {
     "context-bar": 56,
     "bar-button": 40,
     "tab-bar": 64,
+    "fixed-bar-reserve": 112,
     "row-with-mark": 72,
     "receipt-mark": 32,
     "row-plain": 56,
@@ -878,6 +879,7 @@ export const tokens = {
       "to-content": 200
     },
     "spinner": 800,
+    "switch-spin": 900,
     "dot": 120,
     "opened-fade": 600,
     "time": {

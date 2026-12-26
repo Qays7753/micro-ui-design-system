@@ -62,6 +62,22 @@ describe('Checkbox (ADDENDUM §3.1)', () => {
     expect(input.disabled).toBe(true);
     expect(container.querySelector('.mds-checkbox--disabled')).not.toBeNull();
   });
+
+  it('the trailing counter (M-05): the app\'s ready text at the row\'s end, disabled-fg on disabled rows', () => {
+    const { container } = render(
+      <Checkbox label={LABEL} count="(3)" onChange={() => undefined} />,
+    );
+    const count = container.querySelector('.mds-checkbox-count');
+    expect(count?.textContent).toBe('(3)');
+    // caption type rides the row's anatomy
+    expect(count?.className).toContain('mds-type-caption');
+
+    const { container: zero } = render(
+      <Checkbox label={LABEL} count="(0)" selected={false} disabled />,
+    );
+    const zeroRow = zero.querySelector('.mds-checkbox--disabled');
+    expect(zeroRow?.querySelector('.mds-checkbox-count')?.textContent).toBe('(0)');
+  });
 });
 
 describe('Checkbox in manage forms (MANAGE §3.14)', () => {

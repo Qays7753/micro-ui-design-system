@@ -592,7 +592,7 @@ describe('R4-9 (العين الجديدة): المحادثة الفارغة مو
     const send = container.querySelector('.mds-ask-panel-send') as HTMLElement;
     expect(send).not.toBeNull();
     press(send);
-    expect(onSend).toHaveBeenCalledWith('7.000 د');
+    expect(onSend).toHaveBeenCalledWith('7.000 د');
   });
 
   it('§4.2: the keyboard button reports the exit to the app (the mode is the app\'s)', () => {

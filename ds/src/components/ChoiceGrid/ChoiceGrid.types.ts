@@ -12,6 +12,9 @@ export interface ChoiceGridItem {
   value: string;
   /** The ready label text (the app owns the copy). */
   label: string;
+  /** The item's optional second line: caption 13/20 text-secondary under
+   *  the label — the app's ready text (a short help line per choice). */
+  caption?: string;
   /** The bound icon element (§8.2: the category→icon binding lives in the app). */
   icon?: ReactNode;
   disabled?: boolean;

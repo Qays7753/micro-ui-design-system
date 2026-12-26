@@ -23,6 +23,7 @@ import './Checkbox.css';
 export function Checkbox({
   label,
   caption,
+  count,
   selected = false,
   onChange,
   disabled = false,
@@ -68,6 +69,9 @@ export function Checkbox({
         <span className="mds-checkbox-label mds-type-body">{label}</span>
         {caption ? <span className="mds-checkbox-caption mds-type-caption">{caption}</span> : null}
       </span>
+      {/* The trailing counter (M-05): the app's ready text at the row's
+          end — inside the label so the whole row stays the press zone. */}
+      {count ? <span className="mds-checkbox-count mds-type-caption">{count}</span> : null}
       {state === 'error' ? (
         <span className="mds-checkbox-error mds-type-caption">{t('checkbox.tickThis')}</span>
       ) : null}

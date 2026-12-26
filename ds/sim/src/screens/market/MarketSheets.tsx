@@ -72,15 +72,17 @@ function FilterValueRows({
   return (
     <>
       {rows.map((r) => (
-        <div key={r.value} className={`sim-filter-row${r.n === 0 ? ' sim-filter-row--zero' : ''}`}>
-          <Checkbox
-            label={r.label}
-            selected={draft.includes(r.value)}
-            disabled={r.n === 0}
-            onChange={(on) => onToggle(r.value, on)}
-          />
-          <span className="sim-filter-row__count mds-type-caption">({r.n})</span>
-        </div>
+        // M-05: العدّاد خيار المكتبة في نهاية Checkbox (count) — بلا
+        // قواعد يدوية في market.css، والصف بلا حشوة داخلية للورقة.
+        <Checkbox
+          key={r.value}
+          className="sim-filter-check"
+          label={r.label}
+          count={`(${r.n})`}
+          selected={draft.includes(r.value)}
+          disabled={r.n === 0}
+          onChange={(on) => onToggle(r.value, on)}
+        />
       ))}
     </>
   );
@@ -428,14 +430,14 @@ function CityAreaRows({
   }
 
   const row = (x: { a: string; n: number }, key: string) => (
-    <div key={key} className="sim-filter-row">
-      <Checkbox
-        label={x.a}
-        selected={selected.includes(`${city}:${x.a}`)}
-        onChange={(on) => onToggle(`${city}:${x.a}`, on)}
-      />
-      <span className="sim-filter-row__count mds-type-caption">({x.n})</span>
-    </div>
+    <Checkbox
+      key={key}
+      className="sim-filter-check"
+      label={x.a}
+      count={`(${x.n})`}
+      selected={selected.includes(`${city}:${x.a}`)}
+      onChange={(on) => onToggle(`${city}:${x.a}`, on)}
+    />
   );
 
   return (
@@ -459,10 +461,14 @@ function CityAreaRows({
           {zeros.length > 0 ? (
             showZeros ? (
               zeros.map((x) => (
-                <div key={`zero:${x.a}`} className="sim-filter-row sim-filter-row--zero">
-                  <Checkbox label={x.a} selected={false} disabled />
-                  <span className="sim-filter-row__count mds-type-caption">(0)</span>
-                </div>
+                <Checkbox
+                  key={`zero:${x.a}`}
+                  className="sim-filter-check"
+                  label={x.a}
+                  count="(0)"
+                  selected={false}
+                  disabled
+                />
               ))
             ) : (
               <Button variant="text" size="sm" onPress={() => setShowZeros(true)}>

@@ -40,6 +40,7 @@ export function Money({
   size = 'md',
   unit = 'shown',
   fils = 'default',
+  whole = false,
   state = 'idle',
   disabled = false,
   className,
@@ -73,10 +74,10 @@ export function Money({
   const dirForFormat: MoneyDirection | undefined =
     effectiveDirection !== 'none' ? effectiveDirection : undefined;
 
-  const result = formatMoney(value, { direction: dirForFormat, debt, hidden, texts: getMoneyTexts() });
+  const result = formatMoney(value, { direction: dirForFormat, debt, hidden, whole, texts: getMoneyTexts() });
   // §6 (القرار 85): the reader may carry the debt word the visual omits.
   const srAria = srDebt
-    ? formatMoney(value, { debt: srDebt, hidden, texts: getMoneyTexts() }).aria
+    ? formatMoney(value, { debt: srDebt, hidden, whole, texts: getMoneyTexts() }).aria
     : result.aria;
   // §2.2: a KNOWN zero renders ordinary in every case («صفر معروف عادي،
   // في كل مكان») — the direction classes never paint a zero.
@@ -155,7 +156,7 @@ export function Money({
   // flash and slides the new one in. The old layer renders the SAME visual
   // markup with the previous value (formatMoney owns the shape).
   const renderVisual = (v: MoneyInput): ReactNode => {
-    const r = v === value ? result : formatMoney(v, { direction: dirForFormat, debt, hidden, texts: getMoneyTexts() });
+    const r = v === value ? result : formatMoney(v, { direction: dirForFormat, debt, hidden, whole, texts: getMoneyTexts() });
     return renderMoneyVisual(r, { hidden, unknown, unitShown: unit !== 'none' });
   };
 
