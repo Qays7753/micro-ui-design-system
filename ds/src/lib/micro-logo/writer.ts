@@ -11,9 +11,15 @@ interface Line {
   bottom: number;
 }
 
-/** أسطر النص كما رسمها المتصفح، منسوبة إلى الصندوق. */
+/** أسطر النص كما رسمها المتصفح، منسوبة إلى الصندوق. بيئة بلا تخطيط
+ *  حقيقي (jsdom في الاختبارات) تُرجع سطراً واحداً بعرض صفري: النص كامل
+ *  في الصفحة (عقد قارئ الشاشة)، والكشف توقيته لا معنى له بلا رسم. */
 function linesOf(box: HTMLElement): Line[] {
   const base = box.getBoundingClientRect();
+  if (typeof document.createRange !== 'function'
+    || typeof (document.createRange() as Range & { getClientRects?: unknown }).getClientRects !== 'function') {
+    return [{ left: 0, right: 0, top: 0, bottom: base.bottom - base.top }];
+  }
   const range = document.createRange();
   range.selectNodeContents(box);
   const lines: Line[] = [];

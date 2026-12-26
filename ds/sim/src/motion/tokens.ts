@@ -163,10 +163,6 @@ export const MOTION = {
       "max-wait": 20000
     },
     "think": {
-      "step": 240,
-      "pause": 120,
-      "finish-step": 160,
-      "angle": -90,
       "caption-after": 6000
     },
     "listen": {

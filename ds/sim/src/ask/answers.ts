@@ -3,6 +3,9 @@
  * data selectors (the addendum's own values are the ORIGINAL state's). The
  * parts mirror the Ask component vocabulary; dinar amounts ride amount
  * parts so hidden amounts (23.22) can blank every number inside answers.
+ * DIAGNOSIS 219 (الشكل النهائي): عدّ المواعيد/الأطراف/الحركات/المهام
+ * يركب قناة عدّ مستقلة (t:'count') كما المبالغ — لا رقم فوق كلمة
+ * في أي جزء نصي، والعدد ليس مبلغًا فلا يُخفى مع «إخفاء المبالغ».
  */
 import { dateDisplay, time12 } from '../format';
 import { FUNDS } from '../data';
@@ -11,6 +14,8 @@ import type { AskCell, AskInlinePart, AskPart, AskQuestionRow, SimStateLike } fr
 const w = (text: string): AskInlinePart => ({ t: 'word', text });
 const a = (fils: number): AskInlinePart => ({ t: 'amount', fils });
 const p = (signed: number): AskInlinePart => ({ t: 'pct', signed });
+/* DIAGNOSIS 219: قناة العدّ — الرقم في جزئه المستقل كما المبلغ، لا فوق كلمة. */
+const c = (n: number): AskInlinePart => ({ t: 'count', n });
 
 const cell = (text: string): AskCell => ({ text });
 const cellAmount = (fils: number): AskCell => ({ amount: fils });
@@ -48,14 +53,15 @@ function fundOf(s: SimStateLike, id: 'cash' | 'account'): number {
   return bal;
 }
 
-/** Party-count grammar: عميل واحد / عميلين / ثلاثة عملاء — بلا أرقام في
- *  أجزاء الكلمات (23.22: المبالغ في أجزاء المبلغ وحدها؛ والعدد الملفوظ هنا
- *  لا يصل رقمًا). */
-function partiesWord(n: number): string {
-  if (n === 1) return 'زبون واحد';
-  if (n === 2) return 'زبونين';
-  if (n === 3) return 'ثلاثة زبائن';
-  return `${n} زبائن`;
+/** Party-count grammar (DIAGNOSIS 219 — القناة المستقلة): زبون واحد /
+ *  زبونين / ثلاثة زبائن — والعدد الأكبر في جزء عدّ مستقل، لا رقم
+ *  فوق كلمة (23.22: المبالغ في أجزاء المبلغ وحدها، والعدد ليس
+ *  مبلغًا فلا يُخفى). */
+function partiesInline(n: number): AskInlinePart[] {
+  if (n === 1) return [w('زبون واحد')];
+  if (n === 2) return [w('زبونين')];
+  if (n === 3) return [w('ثلاثة زبائن')];
+  return [c(n), w(' زبائن')];
 }
 
 /** Open «لك» debts, oldest overdue first. */
@@ -72,21 +78,24 @@ const STATUS_WORDS: Record<string, string> = {
   cancelled: 'ملغى',
 };
 
-/** Arabic count sentence for «موعد»: 0/1/2/N. */
-function appointmentsSentence(n: number): string {
-  if (n === 0) return 'لا مواعيد اليوم.';
-  if (n === 1) return 'عندك موعد واحد اليوم.';
-  if (n === 2) return 'عندك موعدان اليوم.';
-  if (n <= 10) return `عندك ${n} مواعيد اليوم.`;
-  return `عندك ${n} موعدًا اليوم.`;
+/** Arabic count sentence for «موعد» (DIAGNOSIS 219 — القناة المستقلة):
+ *  العد في جزء عدّ مستقل، وصيغة الكلمة كما كانت (3-10 مواعيد،
+ *  11+ موعدًا) — لا رقم فوق كلمة. */
+function appointmentsParts(n: number): AskInlinePart[] {
+  if (n === 0) return [w('لا مواعيد اليوم.')];
+  if (n === 1) return [w('عندك موعد واحد اليوم.')];
+  if (n === 2) return [w('عندك موعدان اليوم.')];
+  if (n <= 10) return [w('عندك '), c(n), w(' مواعيد اليوم.')];
+  return [w('عندك '), c(n), w(' موعدًا اليوم.')];
 }
 
-/** Arabic count sentence for «مهمة جارية»: 0/1/2/N. */
-function missionsSentence(n: number): string {
-  if (n === 0) return 'لا مهام جارية.';
-  if (n === 1) return 'عندك مهمة جارية.';
-  if (n === 2) return 'عندك مهمتان جاريتان.';
-  return `عندك ${n} مهام جارية.`;
+/** Arabic count sentence for «مهمة جارية» (DIAGNOSIS 219 — القناة
+ *  المستقلة نفسها): 0/1/2 كلمات، و3+ العد في جزئه. */
+function missionsParts(n: number): AskInlinePart[] {
+  if (n === 0) return [w('لا مهام جارية.')];
+  if (n === 1) return [w('عندك مهمة جارية.')];
+  if (n === 2) return [w('عندك مهمتان جاريتان.')];
+  return [w('عندك '), c(n), w(' مهام جارية.')];
 }
 
 export const QUESTIONS: readonly AskQuestionRow[] = [
@@ -162,7 +171,8 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
           : [
               w('المستحقات لك '),
               a(total),
-              w(` د عند ${partiesWord(open.length)}`),
+              w(' د عند '),
+              ...partiesInline(open.length),
               ...overdue.slice(0, 1).flatMap((d) => [w(` مستحق ${d.party} متأخر.`)]),
             ];
       const rows = open.map((d) => [
@@ -189,7 +199,7 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
     build: (s, nowMinutes) => {
       const today = s.orders.filter((o) => o.project === 'yasmine' && o.dueDate === '2026-11-27');
       const sorted = [...today].sort((x, y) => (x.time ?? '').localeCompare(y.time ?? ''));
-      const inline: AskInlinePart[] = [w(appointmentsSentence(sorted.length))];
+      const inline: AskInlinePart[] = appointmentsParts(sorted.length);
       const rows = sorted.map((o) => [
         cell(time12(o.time) ?? '—'),
         cell(o.customer),
@@ -272,7 +282,7 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
       return [
         {
           kind: 'answer',
-          inline: [w(`${top.party}: `), a(top.total), w(` د من ${top.ids.length} حركات.`)],
+          inline: [w(`${top.party}: `), a(top.total), w(' د من '), c(top.ids.length), w(' حركات.')],
         },
         { kind: 'computed', fils: top.total, source: top.ids.join('، ') },
         { kind: 'table', headers: ['الزبون', 'المدفوع'], rows },
@@ -293,10 +303,7 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
     keys: ['مهام'],
     build: (s) => {
       const mine = s.deliveries.filter((d) => d.driver === 'عمر الزعبي' && d.status === 'inProgress');
-      const inline: AskInlinePart[] =
-        mine.length === 0
-          ? [w(missionsSentence(0))]
-          : [w(missionsSentence(mine.length))];
+      const inline: AskInlinePart[] = missionsParts(mine.length);
       const parts: AskPart[] = [{ kind: 'answer', inline }];
       if (mine[0]) {
         parts.push({ kind: 'nav', label: `توصيل ${mine[0].id}`, target: mine[0].id });
