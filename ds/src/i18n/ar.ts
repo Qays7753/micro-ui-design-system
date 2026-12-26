@@ -167,7 +167,7 @@ export const arBase = {
   'confirm.sampleTitle': { kind: 'title', text: 'حذف الحركة؟' },
   'confirm.sampleSentence': { kind: 'help', text: 'ستُحذف الحركة نهائياً ولا يمكن التراجع عنها.' },
   'title.confirmSheet': { kind: 'title', text: 'ورقة التأكيد' },
-  'row.sampleCaption': { kind: 'help', text: 'فستان سهرة · درج الكاش' },
+  'row.sampleCaption': { kind: 'help', text: 'فستان سهرة · الكاش' },
   'row.sampleTime': { kind: 'help', text: '10:24 ص' },
   'title.objectRow': { kind: 'title', text: 'الصف' },
   'state.oneLine': { kind: 'badge', text: 'سطر واحد' },

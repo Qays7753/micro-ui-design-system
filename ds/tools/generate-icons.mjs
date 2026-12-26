@@ -112,6 +112,11 @@ const ICONS = [
   { semantic: 'fund-bank', phosphor: 'bank', weights: ['regular'], size: 24, flip: false },
   { semantic: 'fund-wallet', phosphor: 'wallet', weights: ['regular'], size: 24, flip: false },
   { semantic: 'transfer', phosphor: 'arrows-left-right', weights: ['regular'], size: 24, flip: true },
+  /* MICRO-FUNDS-1.0 (F01 — رسم النموذج): ميزان «راجع فلوسك» وسهمُو
+     الداخل «ادمج الصندوقين» — الرسم من ملف النموذج نفسه (Phosphor
+     scales وarrows-merge بالوزن regular) — لا إعادة رسم ولا تقريب. */
+  { semantic: 'funds-review', phosphor: 'scales', weights: ['regular'], size: 24, flip: false },
+  { semantic: 'funds-merge', phosphor: 'arrows-merge', weights: ['regular'], size: 24, flip: false },
   { semantic: 'debt', phosphor: 'hand-coins', weights: ['regular'], size: 24, flip: false },
   { semantic: 'quote', phosphor: 'tag', weights: ['regular'], size: 24, flip: false },
   { semantic: 'job-failed', phosphor: 'warning-circle', weights: ['regular'], size: 24, flip: false },

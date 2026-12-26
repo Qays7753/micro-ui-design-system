@@ -388,12 +388,19 @@ export const tokens = {
     },
     "notification-notice-line": 21,
     "notification-row-line": 22,
-    "notifications-empty-line": 28
+    "notifications-empty-line": 28,
+    "movement-detail-amount": {
+      "font": "display",
+      "size": 30,
+      "line": 40,
+      "weight": 500
+    }
   },
   "space": [
     2,
     4,
     8,
+    10,
     12,
     16,
     20,
@@ -766,7 +773,8 @@ export const tokens = {
     "notifications-art": 120,
     "page-search-end": 104,
     "size-photo-crop-icon-small": 18,
-    "size-start-art-project-h": 262
+    "size-start-art-project-h": 262,
+    "movement-detail-row": 44
   },
   "motion": {
     "duration": {
