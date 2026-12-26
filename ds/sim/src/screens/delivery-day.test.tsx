@@ -265,7 +265,11 @@ describe('S-توصيل — O-14 ووضع الاختيار في الدليل', ()
     // القرار 75(د): جاهزية «الطلبات» كلمة «اليوم» في رأس قسمها المدمج.
     await screen.findByText('اليوم', { selector: '.sim-ordcal-hd__today' });
     await press(await screen.findByRole('button', { name: 'اعرض كقائمة' }));
-    const row = (await screen.findAllByText(/شمعة معطرة — قارورة كونكريت × 150/))[0]!;
+    // كثافة اليوم (26/12/2026): العنوان نفسه تحمله 1235 اليوم و1212 في
+    // يوم 1/12 — الصف المطلوب هو 1192 بعينه (رنا، تلاع العلي) فيُمسك
+    // بمعرّفه في سطر الصف الثاني.
+    const row = (await screen.findAllByText(/شمعة معطرة — قارورة كونكريت × 150/))
+      .find((el) => (el.closest('button')?.textContent ?? '').includes('طلب 1192'))!;
     await press(row);
     await press(screen.getByText('احجز توصيلاً'));
     await press(screen.getByRole('button', { name: 'كل السائقين' }));

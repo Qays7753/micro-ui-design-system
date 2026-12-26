@@ -191,7 +191,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(screen.getByText('طلبات اليوم والغد')).toBeTruthy();
     // القرار 75 (ج.2): سطح واحد بعنوانين فرعيين — «اليوم» بالتراكوتا
     //  (القرار 21) و«غداً» بلون النص الثانوي، حتى 3 صفوف لكل يوم
-    //  (بذرتها: 1175 و1210 اليوم، و1192 و1198 غداً).
+    //  (كثافة اليوم: 13 طلباً اليوم تظهر 3 منها، وغداً 1192 و1198).
     const todayGroup = body.querySelector('.sim-day-group--today');
     expect(todayGroup?.textContent).toBe('اليوم');
     const groupsSurface = todayGroup?.closest('.mds-surface--list');
@@ -199,7 +199,8 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     expect(groupsSurface?.querySelectorAll('.sim-day-group').length).toBe(2);
     expect(groupsSurface?.textContent).toContain('غداً');
     const dayRows = [...(groupsSurface?.querySelectorAll(':scope > .mds-order-row') ?? [])];
-    expect(dayRows.length).toBe(4);
+    // 3 لليوم (سقف القرار 75 ج.2) + 2 للغد = 5
+    expect(dayRows.length).toBe(5);
     // الترتيب (المرجع اقتراح #1): ما ينتظر قراراً قبل ما يُقرأ —
     //  «يحتاجك» و«المتأخرة» قبل «رصيدك» قبل «طلبات اليوم والغد».
     const labels = [...body.querySelectorAll('.mds-section-header')].map((h) => h.textContent ?? '');
@@ -448,7 +449,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     // و«N متأخرة» إن وُجدت وحدها (لا شارة «لا متأخرة» — 81أ/4)، والأزرار
     // الثلاثة على سطر المبدّل.
     expect(screen.getByText('اليوم', { selector: '.sim-ordcal-hd__today' })).toBeTruthy();
-    expect(screen.getByText('طلبان', { selector: '.sim-ordcal-hd__count' })).toBeTruthy();
+    expect(screen.getByText('13 طلبًا', { selector: '.sim-ordcal-hd__count' })).toBeTruthy();
     expect(screen.queryByText(/متأخرة/)).toBeNull();
     expect(screen.getByRole('button', { name: 'أضف طلباً ليوم 27/11/2026' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'المنتجات' })).toBeTruthy();

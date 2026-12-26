@@ -78,3 +78,16 @@
   outline: var(--mds-border-field-focus) solid var(--mds-color-brand-text);
   outline-offset: var(--mds-space-2);
 }
+
+/* conf98 رحلة الدخول (جولة التطابق، نموذج 2-start): السطر
+   الثاني تحت كلمات الخطوة — label حجم أصغر ثانوي، لا يغير
+   شيئًا في الاستعمالات القائمة (بلا line لا يرسم). */
+.mds-step-list-line {
+  display: block;
+  margin-block-start: var(--mds-space-2, 2px);
+  font-family: var(--mds-type-label-font);
+  font-size: var(--ds-type-label-size);
+  line-height: var(--ds-type-label-line);
+  font-weight: 500;
+  color: var(--mds-color-text-secondary);
+}

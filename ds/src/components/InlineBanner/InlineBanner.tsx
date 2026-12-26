@@ -1,3 +1,5 @@
+import type { ComponentType } from 'react';
+import type { IconSize } from '../../tokens/tokens';
 /**
  * InlineBanner — the network / permissions / info strip (BRIEF 517,
  * 658, 23.23, 23.17, 1649) + the manage alert cards (MANAGE §3.6).
@@ -9,7 +11,8 @@
  * the alert cards of «مشروعي الآن» — with up to two actions under the
  * text (ن-خ22): the first secondary sm, the second text.
  */
-import { ClockIcon } from '../../icons';
+import { ClockIcon ,
+  ToneDoneIcon} from '../../icons';
 import { IsolatedText } from '../../lib/isolate';
 import { InfoIcon } from '../../icons';
 import { LockedIcon } from '../../icons';
@@ -19,22 +22,22 @@ import { Button } from '../Button/index';
 import type { InlineBannerAction, InlineBannerProps, InlineBannerTone } from './InlineBanner.types';
 import './InlineBanner.css';
 
-const ICONS: Partial<Record<InlineBannerTone, typeof OfflineIcon>> = {
-  offline: OfflineIcon,
-  locked: LockedIcon,
-  info: InfoIcon,
-  // The waiting tone's own drawing (23.23's tone-waiting = Clock) at the
-  // banner's Regular 20 register.
-  waiting: ClockIcon,
-  /* The delivery reference's problem tone (O-16, DIAGNOSIS-PHONE #55):
-   * WarningCircle — the tone-problem drawing — at the banner's own
-   * Regular 20 register (the waiting-clock precedent; the Bold 14
-   * register belongs to the badges' F8). Never the waiting clock for a
-   * suspended state. */
-  problem: DangerIcon,
-  // neutral carries no icon (23.23's tone-neutral — the StatusBadge
-  // precedent): the reminder card's text starts the card.
-};
+/* conf98 جولة التطابق: أيقونة نغمة done (ToneDoneIcon bold)
+ * بجانب أيقونات regular — سجل واحد ب ComponentType كما في
+ * نمط TabBar's icon (كل أيقونة تُسند بنوعها المحدد). */
+type BannerIcon = ComponentType<{
+  size?: IconSize;
+  weight?: never;
+  className?: string;
+}>;
+const ICONS = {
+  offline: OfflineIcon as unknown as BannerIcon,
+  locked: LockedIcon as unknown as BannerIcon,
+  info: InfoIcon as unknown as BannerIcon,
+  waiting: ClockIcon as unknown as BannerIcon,
+  problem: DangerIcon as unknown as BannerIcon,
+  done: ToneDoneIcon as unknown as BannerIcon,
+} satisfies Partial<Record<InlineBannerTone, BannerIcon>>;
 
 export function InlineBanner({
   tone,
@@ -48,7 +51,9 @@ export function InlineBanner({
   ref,
   ...rest
 }: InlineBannerProps) {
-  const Icon = ICONS[tone];
+  /* neutral بلا أيقونة (كما كان) — السجل Partial فالنغمة
+   * المفقودة undefined. */
+  const Icon = (ICONS as Partial<Record<InlineBannerTone, BannerIcon>>)[tone];
 
   // ن-خ22: at most TWO actions — more warns in development and is cut
   // (criterion 2: never more than two buttons).

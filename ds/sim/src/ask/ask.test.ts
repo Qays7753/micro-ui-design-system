@@ -125,23 +125,25 @@ describe('SA4 · س3: مين عليه دين لي؟', () => {
 });
 
 describe('SA4 · س4: شو عندي اليوم؟', () => {
-  it('answers «عندك موعدان اليوم» with the two rows sorted by time', () => {
+  it('answers «عندك 13 موعدًا اليوم» with the rows sorted by time (كثافة اليوم 27/11)', () => {
     const r = askOwner(S(), 'شو عندي اليوم؟');
     expect(r.status).toBe('answer');
     if (r.status !== 'answer') return;
-    expect(wordParts(r.parts).join(' ')).toContain('عندك موعدان اليوم');
+    expect(wordParts(r.parts).join(' ')).toContain('عندك 13 موعدًا اليوم');
     const table = r.parts.find((p) => p.kind === 'table')!;
-    expect(table.rows).toEqual([
-      [{ text: '11:00 ص' }, { text: 'سلمى الحوراني' }, { text: 'جلسة اختيار — عينات الأعراس' }],
-      [{ text: '4:00 م' }, { text: 'سلمى الحوراني' }, { text: 'شمعة معطرة — قارورة كونكريت × 18' }],
-    ]);
+    // كثافة اليوم (أمر المالك 26/12/2026): 13 طلباً مجدولاً اليوم —
+    // الأصلان + 11 جديداً بكميات 150/200/300 وواحد 600.
+    expect(table.rows).toHaveLength(13);
+    expect(table.rows[0]).toEqual([{ text: '9:00 ص' }, { text: 'رنا العبادي' }, { text: 'توزيعة عصارية — عبوة كونكريت × 150' }]);
+    expect(table.rows[1]).toEqual([{ text: '9:30 ص' }, { text: 'سلمى الحوراني' }, { text: 'شمعة معطرة — قارورة كونكريت × 200' }]);
+    expect(table.rows[12]).toEqual([{ text: '4:00 م' }, { text: 'سلمى الحوراني' }, { text: 'شمعة معطرة — قارورة كونكريت × 18' }]);
   });
-  it('the nav follows the device clock: after noon it is 1175, before 11 it is 1210', () => {
+  it('the nav follows the device clock: after noon it is 1230, at 9 it is 1226 (كثافة اليوم)', () => {
     const after = askOwner(S(), 'شو عندي اليوم؟', 12 * 60);
     expect(after.status).toBe('answer');
-    expect((after as { parts: AskPart[] }).parts.find((p) => p.kind === 'nav')).toMatchObject({ target: '1175' });
+    expect((after as { parts: AskPart[] }).parts.find((p) => p.kind === 'nav')).toMatchObject({ target: '1230' });
     const before = askOwner(S(), 'شو عندي اليوم؟', 9 * 60);
-    expect((before as { parts: AskPart[] }).parts.find((p) => p.kind === 'nav')).toMatchObject({ target: '1210' });
+    expect((before as { parts: AskPart[] }).parts.find((p) => p.kind === 'nav')).toMatchObject({ target: '1226' });
   });
 });
 
@@ -311,7 +313,12 @@ describe('SA4 · المبالغ المخفية تسري على كل الأجوب
       const r = askOwner(S(), q);
       expect(r.status, q).toBe('answer');
       for (const word of wordParts((r as { parts: AskPart[] }).parts)) {
-        expect(word, `a word part carries digits: ${word}`).not.toMatch(/[0-9٠-٩]/);
+        // نمط س8 نفسه: عدّ المواعيد في جملة س4 ليس مبلغاً فيركب الكلمة
+        // (كثافة اليوم 27/11: «عندك 13 موعدًا اليوم.») — amountsOf لس4
+        // بلا أي مبلغ، فالإخفاء لا ينكشف بعدّه.
+        const isCountWord = q === 'شو عندي اليوم؟' && /^عندك [0-9٠-٩]+ موعد/.test(word);
+        expect(word, `a word part carries digits: ${word}`).not.toMatch(
+          isCountWord ? /\$^/ : /[0-9٠-٩]/);
       }
     }
     // س5's sentence carries only identifiers and a time — never an amount.
