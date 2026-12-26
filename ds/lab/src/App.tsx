@@ -2526,22 +2526,22 @@ const NOTIF_DEMO_IDS = {
                 {
                   value: 'amman',
                   label: t('filter.from'),
-                  menu: { clearLabel: t('filter.clearFrom'), options: GOVERNORATE_OPTIONS },
+                  menu: { clearLabel: t('filter.clearFrom'), options: GOVERNORATE_OPTIONS, size: 'standard' },
                 },
                 {
                   value: 'to',
                   label: t('filter.to'),
-                  menu: { clearLabel: t('filter.clearTo'), options: GOVERNORATE_OPTIONS },
+                  menu: { clearLabel: t('filter.clearTo'), options: GOVERNORATE_OPTIONS, size: 'standard' },
                 },
                 {
                   value: 'day',
                   label: t('filter.day'),
-                  menu: { clearLabel: t('filter.clearDay'), options: DAY_OPTIONS },
+                  menu: { clearLabel: t('filter.clearDay'), options: DAY_OPTIONS, size: 'standard' },
                 },
                 {
                   value: 'car',
                   label: t('filter.car'),
-                  menu: { clearLabel: t('filter.clearCar'), options: CAR_OPTIONS },
+                  menu: { clearLabel: t('filter.clearCar'), options: CAR_OPTIONS, size: 'wide' },
                 },
               ]}
               value={[]}
@@ -2560,24 +2560,24 @@ const NOTIF_DEMO_IDS = {
                   value: 'amman',
                   label: t('filter.from'),
                   selectedLabel: 'عمّان',
-                  menu: { clearLabel: t('filter.clearFrom'), options: GOVERNORATE_OPTIONS },
+                  menu: { clearLabel: t('filter.clearFrom'), options: GOVERNORATE_OPTIONS, size: 'standard' },
                 },
                 {
                   value: 'to',
                   label: t('filter.to'),
                   selectedLabel: 'إربد',
-                  menu: { clearLabel: t('filter.clearTo'), options: GOVERNORATE_OPTIONS },
+                  menu: { clearLabel: t('filter.clearTo'), options: GOVERNORATE_OPTIONS, size: 'standard' },
                 },
                 {
                   value: 'day',
                   label: t('filter.day'),
                   selectedLabel: t('filter.todayWord'),
-                  menu: { clearLabel: t('filter.clearDay'), options: DAY_OPTIONS },
+                  menu: { clearLabel: t('filter.clearDay'), options: DAY_OPTIONS, size: 'standard' },
                 },
                 {
                   value: 'car',
                   label: t('filter.car'),
-                  menu: { clearLabel: t('filter.clearCar'), options: CAR_OPTIONS },
+                  menu: { clearLabel: t('filter.clearCar'), options: CAR_OPTIONS, size: 'wide' },
                 },
               ]}
               value={['amman', 'to', 'day']}
