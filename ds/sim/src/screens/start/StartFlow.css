@@ -182,7 +182,9 @@
    لا يحجز صفًا. */
 .sim-start-back {
   position: absolute;
-  inset-block-start: var(--mds-space-56, 52px);
+  /* النموذج: أعلى 52 — لا رمز مسافة 52 (space-56=56 فالخليفة
+   * لا يُقرأ) — قيمة خام موثقة من النموذج. */
+  inset-block-start: 52px;
   /* النماذج: الزر على يمين الشاشة — في RTL يمين = بداية
    * الاتجاه (inline-start) لا نهايته. */
   inset-inline-start: var(--mds-space-16);
@@ -635,8 +637,8 @@
 /* ── J12: اللوحة الجانبية فوق خلفية معتمة (النموذج) ──── */
 
 /* القشرة الموحدة (AccountPanel) تحمل المعتم واللوحة والاستدارة —
-   هنا محتوى J12 وحده: حشو النموذج 20/60 وعمود الفجوات 12. القشرة
-   داخل شريحة تمتد فوق شريط «تجاوز» لا تحته (نموذج J12 كامل الارتفاع). */
+   هنا محتوى J12 وحده: حشو النموذج 20/60 وعمود الفجوات 12. اللوحة
+   كاملة الارتفاع كما في النموذج، و«تجاوز» العائم فوقها. */
 .sim-start-j12-shell {
   position: absolute;
   inset: 0;
@@ -863,35 +865,34 @@
   }
 }
 
-/* ── شريط المحاكاة: زر «تجاوز» (قرار المالك) ─────────── */
-
-/* شريط رفيع تحت الشاشة، لا يغطي زرًا ولا نصًا من التصميم:
-   الشاشة 844 كلها للتصميم، والشريط بعدها. */
-.sim-start-simbar {
-  /* الشريط دائمًا في قاع النافذة: يدفع نفسه بقاع العمود
-   * المرن مهما قصر المحتوى فوقه (margin-top auto) — إلا
-   * حين يوجد fixed قبله فيتولاه هو (has-fixed أدناه). */
-  margin-block-start: auto;
-  flex: none;
-  block-size: 48px;
-  /* «تجاوز» أسفل اليسار في كل الشاشات (قرار المالك) —
-     direction:ltr مع margin-inline-start يضبطه يسارًا
-     في RTL أيضًا. */
-  direction: ltr;
+/* ── حركة الشعار «أول مرة» (القرار 93): طبقة بيضاء كاملة فوق
+   الشاشة تحمل MicroLogo، والرمز يطير إلى رمز الشعار في J01 ── */
+.sim-start-flight {
+  position: absolute;
+  inset: 0;
+  background: var(--mds-color-surface);
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  padding-inline-start: var(--mds-space-16);
-  border-block-start: 1px solid var(--mds-color-surface-edge);
-  background: var(--mds-color-surface);
-  z-index: 3;
+  justify-content: center;
+  /* فوق «تجاوز» العائم — الحركة قبل الترحيب كلها. */
+  z-index: 6;
 }
 
-.sim-start-simbar .sim-start-skip {
-  direction: rtl;
-}
+/* ── «تجاوز»: زر عائم أعلى الشاشة يمينًا (قرار المالك 27/12) ── */
 
+/* لا يأخذ أي مساحة من التصميم: position absolute فوق الطبقات.
+   منطقة لمس 44 وبعده عن اليمين 16 ويعلو safe-area. مع زر الرجوع
+   على خط واحد: إلى يساره بمسافة 8 (الرجوع دائرة 48 عند 16 من
+   اليمين وحافة أعلى 52 — فاللمس عند 72 من اليمين وعلى 54). */
 .sim-start-skip {
+  position: absolute;
+  inset-block-start: calc(env(safe-area-inset-top, 0px) + 8px);
+  inset-inline-start: var(--mds-space-16);
+  inline-size: 44px;
+  block-size: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font-family: var(--mds-type-label-font);
   font-size: var(--mds-type-label-size);
   font-weight: 500;
@@ -899,8 +900,14 @@
   background: none;
   border: none;
   padding: 0;
-  min-block-size: 48px;
   cursor: pointer;
+  /* J07: فوق شريطها العلوي. J11/J12: فوق المعتم واللوحة والورقة. */
+  z-index: 5;
+}
+
+.sim-start-skip--with-back {
+  inset-block-start: 54px;
+  inset-inline-start: 72px;
 }
 
 /* ── إزالة أزرار dev من الشاشة (الوصول من لوحة المحاكاة) ── */
@@ -920,8 +927,6 @@
 
 .sim-start-j11-sheet {
   z-index: 2;
-  /* فوق الشريط لا تحته: الورقة تنتهي عند الشريط. */
-  inset-block-end: 48px;
 }
 
 /* ── StepList في شاشات الرحلة (نموذج J04/J09/J16) ────── */
@@ -1049,14 +1054,10 @@
   padding-block-start: 20px;
 }
 
-/* ── حين يوجد شريط أزرار مثبت: الزر يلتصق فوق simbar بmargin
-   auto، والشريط يتبعه فورًا (لا يتوزع الفضاء بينهما) ───── */
+/* الشريط السفلي المثبت يلتصق بقاع الشاشة بmargin-top auto
+   (الشاشة كلها للتصميم بعد حذف شريط المحاكاة). */
 .sim-start--has-fixed .sim-start-fixed {
   margin-block-start: auto;
-}
-
-.sim-start--has-fixed .sim-start-simbar {
-  margin-block-start: 0;
 }
 
 /* شاشات scroll (J05/J07): الجسم scrollable فوق fixed. */
@@ -1066,22 +1067,11 @@
   overflow-y: auto;
 }
 
-/* ── J13/J14/J15 (مع سطر الشروط): الرسم يأخذ الباقي بعد
-   المحتوى فيظهر المحتوى كاملًا فوق الشريط — النموذج: المحتوى
-   344 في قاع الشاشة والرسم 500، والشريط (48) يقصر الرسم 452.
-   J10 وحدها تبقى على رسم 500 الثابت (نموذجها يتسع فوق الشريط). */
-.sim-start[data-start-screen='signedOut'] .mds-start-art,
-.sim-start[data-start-screen='cancelled'] .mds-start-art,
-.sim-start[data-start-screen='offline'] .mds-start-art {
-  flex: 1 1 auto;
-  min-block-size: 0;
-  max-block-size: none;
-}
-
+/* J13/J14/J15: النموذج نفسه (رسم 500 والمحتوى 344 = 844) —
+   قاعدة الترحيب العامة تغني عن أي تعويض؛ يبقى أسفل المحتوى 14
+   من قاع الشاشة (النموذج). */
 .sim-start[data-start-screen='signedOut'] .sim-start-body,
 .sim-start[data-start-screen='cancelled'] .sim-start-body,
 .sim-start[data-start-screen='offline'] .sim-start-body {
-  flex: 0 0 auto;
-  /* النموذج J13: أسفل المحتوى 14 من قاع الشاشة (لا 24). */
   padding-block-end: 14px;
 }

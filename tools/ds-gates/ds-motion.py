@@ -83,6 +83,7 @@ def motion_durations(tokens):
         'caption-after', 'flight', 'layer-fade', 'total', 'wordmark-out',
         'tile-in', 'tile-in-at', 'label-in-at', 'enter-android',
         'attack', 'release', 'update',
+        'start-art-welcome-cycle',
         'left', 'top', 'bottom', 'right',
     }
 
