@@ -77,6 +77,25 @@ export type ExpenseCategory =
 
 export type MovementType = 'in' | 'out' | 'transfer';
 
+/** V07/V08 (MICRO-EDIT-MOVEMENT §5): نسخة واحدة من سجل التعديل —
+ *  وقت التعديل والقيم القديمة للحقول التي غيّرها وحدها. */
+export interface MovementEdit {
+  /** متى عُدّلت (ISO) — SIM_TODAY لحظة الحفظ. */
+  date: string;
+  /** وقت التعديل (24h). */
+  time: string;
+  /** القيم قبل التعديل — الحقول المتغيرة وحدها. */
+  before: {
+    amount?: number;
+    fund?: FundId;
+    from?: FundId;
+    to?: FundId;
+    note?: string;
+    date?: string;
+    time?: string;
+  };
+}
+
 export interface Movement {
   /** ح1 … ح21 (the addendum's own numbering). */
   id: string;
@@ -101,8 +120,19 @@ export interface Movement {
   linkedOrderId?: string;
   linkedDebtId?: string;
   linkedDeliveryId?: string;
-  /** false = the unsaved draft (never counted in any balance or sum). */
+  /** false = the unsaved draft (never counted in any balance or sum) —
+   *  and the cancelled movement too (V06: «تبقى ظاهرة في الحركات»
+   *  مشطوبة بلا أي رصيد، فتصير false مع cancelled — تسقط من كل مجتمع
+   *  قائم بلا مسّ مواضعه). */
   saved: boolean;
+  /** V06 (MICRO-EDIT-MOVEMENT §4): ملغاة — تبقى في القائمة بمبلغها
+   *  مشطوباً ودائرتها رمادية وشارة «ملغاة» (القرار 85 §2.1)، ولا
+   *  تدخل أي رصيد ولا ربحاً. */
+  cancelled?: boolean;
+  /** V07/V08 (§5): سجل التعديلات — كل تعديل بوقته والقيم التي كانت
+   *  قبل تغييرها؛ القائمة تعرض أحدثها أولاً، وكل نسخة تعرض ما اختلف
+   *  فيها وحده. */
+  edits?: ReadonlyArray<MovementEdit>;
   /**
    * Q19 — تسوية مطابقة بفرق غير مفسَّر (P-53): حركة op 'reconcile'
    * موسومة بهذا العلم يصحّح رصيد الصندوق ولا تدخل الربح أبدًا (الثابت
