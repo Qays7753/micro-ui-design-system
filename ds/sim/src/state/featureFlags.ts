@@ -28,3 +28,11 @@ export const START_FLOW_READY = false;
  * يصل إليها ولا يتغير شيء يراه المستخدم؛ يُقلب حين تُبنى الثلاث.
  */
 export const MONEY_NEXT_READY = false;
+
+/**
+ * القائمة الجانبية وشاشات ما بعدها (conf98 الجزء 3 — أمر المالك
+ * 26/12/2026): نماذج design-kit/3-panel (K01..K13). المفتاح مطفأ
+ * على main: لا مدخل يصل إليها؛ الإدخال للقياس ‎?panel=<id> وحده
+ * وهو مطفأ معه.
+ */
+export const PANEL_NEXT_READY = false;

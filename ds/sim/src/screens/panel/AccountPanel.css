@@ -1,0 +1,112 @@
+/**
+ * AccountPanel.css — قشرة اللوحة الجانبية الموحدة (نماذج J12 وK01).
+ * كل القيم من النماذج؛ أصناف sim-* للمحاكاة وحدها.
+ */
+
+/* الطبقة: المعتم على كل الشاشة، واللوحة فوقه، وشريط «تجاوز» فوق
+   الجميع (قرار الجولة: يُرى ويُضغط). */
+.sim-apanel-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 23, 25, 0.4);
+  z-index: 1;
+}
+
+.sim-apanel {
+  position: absolute;
+  inset-block: 0;
+  /* النموذجان: اللوحة على يمين الشاشة (RTL: بداية الاتجاه) والمعتم
+     يسارها — الاستدارة على حافتها اليسرى (نهاية الاتجاه). */
+  inset-inline-start: 0;
+  inline-size: 334px;
+  box-sizing: border-box;
+  background: var(--mds-color-canvas);
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+  border-start-end-radius: var(--mds-radius-xl, 24px);
+  border-end-end-radius: var(--mds-radius-xl, 24px);
+  z-index: 2;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── عناصر المحتوى المشتركة (K01 وK05..K10): بطاقة بيضاء 24
+   بلا حد، وصف عنوان 16/500 وسطر 13 وأيقونة 20، وعنوان قسم
+   14/600 رمادي بين البطاقات. ─────────────────────────────── */
+.sim-apanel-card {
+  background: var(--mds-color-surface);
+  border-radius: var(--mds-radius-xl, 24px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sim-apanel-section {
+  margin: var(--mds-space-20) var(--mds-space-16) 0;
+  font-family: var(--mds-type-label-font);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--mds-color-text-secondary);
+  text-align: start;
+}
+
+.sim-apanel-row {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-12);
+  padding: 0 var(--mds-space-16);
+  min-block-size: 56px;
+  text-align: start;
+  cursor: pointer;
+  background: none;
+  border: none;
+  inline-size: 100%;
+  font-family: inherit;
+  font-size: var(--mds-type-body-size);
+  line-height: 24px;
+  color: var(--mds-color-text-primary);
+}
+
+.sim-apanel-row-text {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.sim-apanel-row-title {
+  display: block;
+  font-size: var(--mds-type-body-size);
+  line-height: 24px;
+  font-weight: 500;
+}
+
+.sim-apanel-row-line {
+  display: block;
+  margin-block-start: 3px;
+  font-size: var(--mds-type-caption-size);
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-apanel-row-icon {
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mds-color-text-primary);
+}
+
+.sim-apanel-row-end {
+  flex: none;
+  display: flex;
+  align-items: center;
+}
+
+.sim-apanel-row-danger,
+.sim-apanel-row .sim-apanel-row-danger {
+  color: var(--mds-color-status-problem-fg);
+}
