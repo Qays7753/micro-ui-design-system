@@ -59,6 +59,7 @@ COMMENT_ALLOWLIST = [
     ("ds/sim/src/screens/owner/OrdersScreen.tsx", 581, "العميل"),
     ("ds/sim/src/screens/owner/OrdersScreen.tsx", 585, "العميل"),
     ("ds/sim/src/screens/owner/FinanceScreen.tsx", 307, "المستحقات والالتزامات"),
+    ("ds/sim/src/screens/owner/FinanceScreen.tsx", 326, "المستحقات والالتزامات"),
     ("ds/sim/src/screens/owner/DriverFileScreen.tsx", 252, "وثائق"),
     ("ds/sim/src/screens/owner/forms/SaleOrderForm.tsx", 389, "المطابقة"),
     ("ds/sim/src/screens/owner/forms/SaleOrderForm.tsx", 548, "المطابقة"),

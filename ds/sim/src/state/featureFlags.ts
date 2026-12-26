@@ -20,3 +20,11 @@ export const PAYMENTS_REVIEW_READY = true;
  * START_FLOW_READY=1 vite-mode للقياس على 360×640؛
  * الافتراضي على main يبقى false ثابتًا (لا مدخل). */
 export const START_FLOW_READY = false;
+
+/**
+ * شاشات المال الجديدة (أمر المالك 26/12/2026): «هذا الأسبوع»
+ * (design-kit/7-finance-week بـChartBalance) والصناديق (9-funds)
+ * وتعديل الحركة (8-edit-movement). المفتاح مطفأ على main: لا مدخل
+ * يصل إليها ولا يتغير شيء يراه المستخدم؛ يُقلب حين تُبنى الثلاث.
+ */
+export const MONEY_NEXT_READY = false;
