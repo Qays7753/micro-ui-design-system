@@ -56,7 +56,9 @@ describe('رموز الحركة 8.1', () => {
   });
 
   it('الضغط: مقاييس وإلغاء وأقصى استجابة', () => {
-    expect(MOTION['press-scale']).toEqual({ surface: 0.98, button: 0.96 });
+    // tile 0.97 (1.4 «الأقسام»: الضغط 0.97) — بطاقة القسم المرسومة، مثل
+    // سطح 0.98 وزر 0.96 — الأسرة الثلاثة في tokens.json نفسها.
+    expect(MOTION['press-scale']).toEqual({ surface: 0.98, button: 0.96, tile: 0.97 });
     expect(MOTION['press-cancel-px']).toBe(8);
     expect(MOTION['response-max-ms']).toBe(100);
   });
