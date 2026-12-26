@@ -47,18 +47,23 @@ MEASURE_MODEL = """() => {
       }
       if (c.tagName === 'path' || c.tagName === 'rect' || c.tagName === 'circle' || c.tagName === 'ellipse' || c.tagName === 'g' || c.tagName === 'defs' || c.tagName === 'style') continue;
       const cs = getComputedStyle(c);
-      const text = (c.childNodes.length && [...c.childNodes].every(n => n.nodeType === 3) ? c.textContent.trim() : '').slice(0, 30);
+      const hasElementChild = [...c.children].length > 0;
+      const direct = [...c.childNodes]
+        .filter((n) => n.nodeType === 3 && n.textContent.trim())
+        .map((n) => n.textContent.trim())
+        .join(' ');
+      const text = (!hasElementChild && direct) ? direct.slice(0, 30) : '';
       out.push({
         t: c.tagName, y: Math.round(r.y - rr.y), x: Math.round(r.x - rr.x),
         w: Math.round(r.width), h: Math.round(r.height),
         fs: cs.fontSize, fw: cs.fontWeight, col: cs.color,
         bg: cs.backgroundColor, txt: text || null, cls: (c.className && c.className.baseVal !== undefined ? c.className.baseVal : c.className || '').toString().slice(0, 40),
       });
-      if (c.children.length && c.tagName !== 'BUTTON' && c.tagName !== 'A') walk(c, top);
+      if (c.children.length) walk(c, top);
     }
   };
   walk(region, region);
-  return out.slice(0, 90);
+  return out;
 }"""
 
 MEASURE_SIM = """() => {
@@ -76,57 +81,136 @@ MEASURE_SIM = """() => {
       }
       if (['path', 'rect', 'circle', 'ellipse', 'g', 'defs', 'style'].includes(c.tagName.toLowerCase())) continue;
       const cs = getComputedStyle(c);
-      const text = (c.childNodes.length && [...c.childNodes].every(n => n.nodeType === 3) ? c.textContent.trim() : '').slice(0, 30);
+      const hasElementChild = [...c.children].length > 0;
+      const direct = [...c.childNodes]
+        .filter((n) => n.nodeType === 3 && n.textContent.trim())
+        .map((n) => n.textContent.trim())
+        .join(' ');
+      const text = (!hasElementChild && direct) ? direct.slice(0, 30) : '';
       out.push({
         t: c.tagName, y: Math.round(r.y - rr.y), x: Math.round(r.x - rr.x),
         w: Math.round(r.width), h: Math.round(r.height),
         fs: cs.fontSize, fw: cs.fontWeight, col: cs.color,
         bg: cs.backgroundColor, txt: text || null, cls: (c.className || '').toString().slice(0, 40),
       });
-      if (c.children.length && !['BUTTON', 'A'].includes(c.tagName)) walk(c);
+      if (c.children.length) walk(c);
     }
   };
   walk(root, root);
-  return out.slice(0, 90);
+  return out;
 }"""
 
 
 def pair_key(item):
-    """مفتاح مطابقة: النص إن وجد وإلا الصنف/الوسم."""
+    """مفتاح مطابقة: النص إن وجد (زرًا كان أو رابطًا أو نصًا)،
+    وإلا الصنف/الوسم. svg (رسم/أيقونة) بمفتاح الموضع في
+    compare — لا بالنص."""
     if item.get('txt'):
         return ('txt', item['txt'])
+    if item.get('t') == 'svg':
+        return ('svg',)
     cls = item.get('cls') or ''
+    # زر/رابط بلا نص ولا صنف: مفتاحه الوسم وحده مع الحجم —
+    # يلتقيان بالموضع (y القريب) في مقارنة الحاويات.
     return ('cls', item['t'], cls.split(' ')[0] if cls else '')
 
 
-def compare(model, sim, tol=2):
-    """قارن كل عنصر بنصه/صنفه، وأعد قائمة الفروق."""
-    diffs = []
-    sim_index = {}
-    for it in sim:
-        sim_index.setdefault(pair_key(it), []).append(it)
-    used = set()
-    for m in model:
-        k = pair_key(m)
-        cands = sim_index.get(k, [])
-        best = None
-        for idx, s in enumerate(cands):
-            if idx in used:
-                continue
-            best = s
-            used.add(idx)
-            break
-        if best is None:
-            diffs.append(('مفقود', k, m.get('y'), None))
-            continue
-        for field in ('y', 'h', 'w'):
-            d = abs((m.get(field) or 0) - (best.get(field) or 0))
-            if d > tol:
-                diffs.append(('فرق', f'{k} {field}', m.get(field), best.get(field)))
-        if m.get('fs') and best.get('fs') and m['fs'] != best['fs']:
-            diffs.append(('خط', k, m['fs'], best['fs']))
-    return diffs
+def identity(it):
+    """عنصر ذو هوية للقياس: نص ظاهر، أو زر/رابط/حقل، أو رسم
+    svg. الحاويات الفارغة تُتجاهل — موضعها تابع لأبنائها."""
+    if it.get('txt'):
+        return True
+    if it.get('t') == 'svg':
+        return True
+    if it.get('t') in ('H1', 'H2', 'H3', 'BUTTON', 'A', 'INPUT'):
+        return True
+    return False
 
+
+def compare(model_all, sim_all, tol=2):
+    """قارن العناصر ذات الهوية، بترتيبها، وأعد الفروق.
+    النص: مطابقة حرفية بالترتيب (زرًا كان أو رابطًا أو نصًا).
+    الرسم/الأيقونة svg: أقرب موضعًا. عنصر بلا نظير = مفقود."""
+    model = [m for m in model_all if identity(m)]
+    sim = [m for m in sim_all if identity(m)]
+    diffs = []
+
+    # 1) النصوص: طابق بالترتيب — قائمة نصوص النموذج مقابل
+    #    قائمة نصوص البناء (كل واحدة تلتقط أول نظير غير مستعمل).
+    m_txts = [m for m in model if m.get('txt')]
+    s_txts = [st for st in sim if st.get('txt')]
+    si = 0
+    used_s = set()
+    for m in m_txts:
+        best = None
+        for k in range(len(s_txts)):
+            if k in used_s:
+                continue
+            if s_txts[k]['txt'] == m['txt']:
+                best = k
+                break
+        if best is None:
+            diffs.append(('مفقود', ('txt', m['txt']), m.get('y'), None))
+            continue
+        used_s.add(best)
+        st = s_txts[best]
+        for field in ('y', 'h', 'w'):
+            d = abs((m.get(field) or 0) - (st.get(field) or 0))
+            if d > tol:
+                diffs.append(('فرق', f"{m['txt'][:24]} {field}", m.get(field), st.get(field)))
+        if m.get('fs') and st.get('fs') and m['fs'] != st['fs']:
+            diffs.append(('خط', m['txt'][:24], m['fs'], st['fs']))
+
+    # 2) svg: أقرب موضعًا (حد 60px).
+    m_svgs = [m for m in model if m.get('t') == 'svg']
+    s_svgs = [st for st in sim if st.get('t') == 'svg']
+    used_svg = set()
+    for m in m_svgs:
+        best = None
+        bd = 10 ** 9
+        for k, st in enumerate(s_svgs):
+            if k in used_svg:
+                continue
+            d = abs((m.get('y') or 0) - (st.get('y') or 0))
+            if d < bd:
+                bd = d
+                best = k
+        if best is None or bd > 60:
+            diffs.append(('مفقود', 'رسم/أيقونة svg', m.get('y'), None))
+            continue
+        used_svg.add(best)
+        st = s_svgs[best]
+        for field in ('y', 'h', 'w'):
+            d = abs((m.get(field) or 0) - (st.get(field) or 0))
+            if d > tol:
+                diffs.append(('فرق', f'رسم {field}', m.get(field), st.get(field)))
+
+    # 3) وسم فروق الشريط: كل فرق y حجمه 40-56 على عنصر قاعي
+    #    (قرب أسفل الشاشة) سببه شريط «تجاوز» داخل النافذة
+    #    (قرار المالك) — يسجل ولا يعد عيبًا.
+    for idx, (kind, what, m, b) in enumerate(diffs):
+        if kind == 'فرق' and isinstance(m, (int, float)) and (m or 0) >= 600:
+            try:
+                mv = float(m)
+                bv = float(b)
+            except (TypeError, ValueError):
+                continue
+            if 40 <= (mv - bv) <= 56:
+                diffs[idx] = ('فرق-شريط', what, m, b)
+
+    # 4) الأزرار/الروابط بلا نص (زر الرجوع): بالعدد والموضع —
+    #    أول زر A/BUTTON في النموذج مقابل مثيله في البناء.
+    m_btns = [m for m in model if not m.get('txt') and m.get('t') in ('A', 'BUTTON')]
+    s_btns = [st for st in sim if not st.get('txt') and st.get('t') in ('A', 'BUTTON')]
+    for idx, m in enumerate(m_btns):
+        if idx < len(s_btns):
+            st = s_btns[idx]
+            d = abs((m.get('y') or 0) - (st.get('y') or 0))
+            if d > tol:
+                diffs.append(('فرق', 'زر بلا نص y', m.get('y'), st.get('y')))
+        else:
+            diffs.append(('مفقود', 'زر بلا نص', m.get('y'), None))
+    return diffs
 
 def main():
     args = sys.argv[1:]
@@ -166,12 +250,7 @@ def main():
             if sim is None:
                 all_diffs[j] = [('بناء', 'الشاشة لا تُرسم', None, None)]
                 continue
-            # svg داخل الرسم توضيحية (تُقاس بفحوص StartArt
-            # نفسها) — صفّ القائمتين إلى العناصر النصية والبنيوية.
-            def structural(items):
-                return [it for it in (items or [])
-                        if it.get('t') != 'svg' and (it.get('txt') or it.get('t') in ('H1', 'H2', 'BUTTON', 'A', 'INPUT'))]
-            ds = compare(structural(model), structural(sim))
+            ds = compare(model, sim)
             if ds:
                 all_diffs[j] = ds
         b.close()

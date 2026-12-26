@@ -13,11 +13,36 @@ import { BAND_ART, WELCOME_TILES } from './StartArt.art';
 import type { StartArtProps } from './StartArt.types';
 import './StartArt.css';
 
+/** اسم المشروع داخل رسم «project»: النموذج J06 يرسم النص داخل
+ *  الـSVG نفسه (text 15.5 وسط البطاقة 114×32 على وجه الصندوق) —
+ *  فيتقلص مع الرسم كله على النوافذ القصيرة ولا يُقص الصندوق.
+ *  بلا projectName يُحذف النص (المكتبة لا تخبز اسمًا تجريبيًا)،
+ *  ومعه يُستبدل بعد تهريبه XML. */
+function projectSvg(
+  scene: 'account' | 'browser' | 'driver' | 'project' | 'review',
+  projectName?: string,
+): string {
+  const svg = BAND_ART[scene];
+  if (scene !== 'project') return svg;
+  if (!projectName) {
+    return svg.replace(
+      /<text x="131"[^>]*>ورشة الياسمين<\/text>/,
+      '',
+    );
+  }
+  const escaped = projectName
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+  return svg.replace('ورشة الياسمين', escaped);
+}
+
 export function StartArt({
   scene,
   label,
   space = 'default',
   paused = false,
+  projectName,
   className,
   ref,
   ...rest
@@ -44,11 +69,15 @@ export function StartArt({
           />
         ))
       ) : (
-        <div
-          key={scene}
-          className="mds-start-art-frame"
-          dangerouslySetInnerHTML={{ __html: BAND_ART[scene] }}
-        />
+        <div key={scene} className="mds-start-art-frame">
+          {/* conf98 جولة التطابق (نموذج J06): اسم المشروع على
+           * بطاقة الصندوق يُرسم داخل الـSVG نفسه (text 15.5 وسط
+           * البطاقة 114×32 على وجه الصندوق) — فيتقلص مع الرسم
+           * كله ولا يُقص الصندوق على النوافذ القصيرة. */}
+          <div
+            dangerouslySetInnerHTML={{ __html: projectSvg(scene, projectName) }}
+          />
+        </div>
       )}
     </div>
   );

@@ -10,15 +10,18 @@
  * 3 خطوات» ثم كل خطوة بموضعها.
  */
 import { t } from '../../i18n/ar';
+import { ToneDoneIcon } from '../../icons/ToneDoneIcon';
 import type { StepListProps, StepListStep, StepListStepState } from './StepList.types';
 import './StepList.css';
 
-/** حالات الخطوة الثلاث — الافتراضي next (§11.1 «بحالات»). */
-function stateOf(step: StepListStep): StepListStepState {
-  return step.state ?? 'next';
+/** حالات الخطوة الثلاث — بلا state لا صنف حالة (نموذج J04/J16:
+ *  عناوين الخطوات بلون النص الأساسي كلها، والرمادي لنحو القادمة
+ *  في J09 وحدها حيث تُمرر الحالات صراحةً). */
+function stateOf(step: StepListStep): StepListStepState | null {
+  return step.state ?? null;
 }
 
-export function StepList({ items, label, ref, ...rest }: StepListProps) {
+export function StepList({ items, label, marks = false, ref, ...rest }: StepListProps) {
   return (
     <ol
       ref={ref}
@@ -31,16 +34,30 @@ export function StepList({ items, label, ref, ...rest }: StepListProps) {
         return (
           <li
             key={i}
-            className={`mds-step-list-item mds-step-list-item--${st}`}
+            className={`mds-step-list-item${st ? ` mds-step-list-item--${st}` : ''}`}
             aria-current={st === 'now' ? 'step' : undefined}
           >
-            <span className="mds-step-list-circle" aria-hidden="true">
-              {i + 1}
+            <span
+              className={`mds-step-list-circle${marks ? ' mds-step-list-circle--mark' : ''}`}
+              data-state={st ?? undefined}
+              aria-hidden="true"
+            >
+              {marks ? (
+                /* النموذج J09: «بحالتي» done ✓ وnow دائرة بحد 8
+                 * (الوسط أبيض من الحد نفسه — لا نقطة داخلية) وnext
+                 * دائرة بحد 2. */
+                st === 'done' ? (
+                  <ToneDoneIcon size={16} />
+                ) : null
+              ) : (
+                i + 1
+              )}
             </span>
+            {/* conf98 جولة التطابق (نموذج 2-start): عنوان الخطوة
+             * وسطرها الثانوي عنصران منفصلان — كل واحد نص مستقل
+             * قابل للقياس. */}
             <span className="mds-step-list-label">
-              {step.label}
-              {/* conf98 جولة التطابق: سطر ثانٍ تحت الخطوة
-                  (J04/J09/J16) — بلا قيمة لا يرسم شيئًا. */}
+              <span className="mds-step-list-heading">{step.label}</span>
               {step.line ? (
                 <span className="mds-step-list-line">{step.line}</span>
               ) : null}

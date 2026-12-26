@@ -34,4 +34,5 @@ export interface StartArtProps extends Omit<HTMLAttributes<HTMLDivElement>, 'chi
     paused?: boolean;
     /** React 19: المرجع خاصية، على الجذر. */
     ref?: Ref<HTMLDivElement>;
+    projectName?: string;
 }
