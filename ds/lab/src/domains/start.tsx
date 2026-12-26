@@ -14,9 +14,6 @@ import optionDriver from '../art/option-driver.svg?raw';
 import optionProject from '../art/option-project.svg?raw';
 import optionSupplier from '../art/option-supplier.svg?raw';
 import tileOrder from '../art/tile-order.svg?raw';
-import welcomeBox from '../art/welcome-box.svg?raw';
-import bandBrowser from '../art/band-browser.svg?raw';
-import bandNoGoogle from '../art/band-no-google.svg?raw';
 import { STEPLIST_STATE_ITEMS } from '@micro/ds';
 
 const STEP_LABELS: Record<string, string> = {
@@ -160,5 +157,9 @@ function PhotoCropGarden() {
   );
 }
 
+export const startSections: DomainSection[] = [
+  { id: 'step-list', name: 'StepList — الخطوات المرقّمة', content: <StepListGarden /> },
+  { id: 'start-card', name: 'StartCard — بطاقتا البداية', content: <StartCardGarden /> },
+  { id: 'start-art', name: 'StartArt — لوحة الرسم', content: <StartArtGarden /> },
   { id: 'photo-crop', name: 'PhotoCrop — قص الصورة', content: <PhotoCropGarden /> },
 ];

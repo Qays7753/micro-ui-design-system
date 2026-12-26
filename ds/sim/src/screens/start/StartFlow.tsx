@@ -22,8 +22,6 @@ import {
   ar,
 } from '@micro/ds';
 import { START_TEXTS, type StartScreenId } from './startTexts';
-import welcomeBox from './art/welcome-box.svg?raw';
-import bandNoGoogle from './art/band-no-google.svg?raw';
 
 /* الرسومات من art/ كما هي (§1: تُستعمل كما هي). */
 import optionAsk from './art/option-ask.svg?raw';
@@ -64,7 +62,7 @@ export function StartFlow({ startScreen = 'welcome' }: { startScreen?: StartScre
     <div className="sim-start" data-sim-role-screen="start">
       {screen === 'welcome' && (
         <div className="sim-start-j01">
-          <StartArt variant="welcome" art={<ArtOf raw={welcomeBox} />} label="لوحة الترحيب" />
+          <StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
           <h1 className="mds-type-welcome-title">{START_TEXTS.welcome.title}</h1>
           <p className="sim-start-line">{START_TEXTS.welcome.line}</p>
           <GoogleSignInSlot size="md" />
@@ -85,7 +83,7 @@ export function StartFlow({ startScreen = 'welcome' }: { startScreen?: StartScre
 
       {screen === 'waiting' && (
         <div className="sim-start-j02">
-          <StartArt variant="welcome" art={<ArtOf raw={welcomeBox} />} label="لوحة الترحيب" />
+          <StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
           <div className="sim-start-waiting">
             <span className="mds-type-title-section">{START_TEXTS.waiting.label}</span>
             <Button variant="text" onPress={() => setScreen('cancelled')}>{START_TEXTS.waiting.cancel}</Button>
@@ -96,7 +94,7 @@ export function StartFlow({ startScreen = 'welcome' }: { startScreen?: StartScre
       {(screen === 'cancelled' || screen === 'offline') && (
         <div className="sim-start-j14">
           <BackButton onBack={back} />
-          <StartArt variant="welcome-banner" art={<ArtOf raw={welcomeBox} />} label="لوحة الترحيب" />
+          <StartArt scene="welcome" space="banner" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
           {screen === 'cancelled' ? (
             <InlineBanner tone="neutral" label={START_TEXTS.cancelled.banner} />
           ) : (
@@ -111,7 +109,7 @@ export function StartFlow({ startScreen = 'welcome' }: { startScreen?: StartScre
 
       {screen === 'return' && (
         <div className="sim-start-j10">
-          <StartArt variant="welcome" art={<ArtOf raw={welcomeBox} />} label="لوحة الترحيب" />
+          <StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
           <h1 className="mds-type-welcome-title">{START_TEXTS.return.title}</h1>
           <p className="sim-start-line">{START_TEXTS.return.line}</p>
           <GoogleSignInSlot size="md" />
@@ -123,7 +121,7 @@ export function StartFlow({ startScreen = 'welcome' }: { startScreen?: StartScre
 
       {screen === 'expired' && (
         <div className="sim-start-j11">
-          <StartArt variant="band" art={<ArtOf raw={bandNoGoogle} />} label="لوحة الخروج" />
+          <StartArt scene="browser" label="الانتقال من تطبيق آخر إلى المتصفح" />
           <h1 className="mds-type-welcome-title">{START_TEXTS.expired.title}</h1>
           <p className="sim-start-line">{START_TEXTS.expired.line}</p>
           <GoogleSignInSlot size="md" />
@@ -136,7 +134,7 @@ export function StartFlow({ startScreen = 'welcome' }: { startScreen?: StartScre
       {screen === 'browser' && (
         <div className="sim-start-j16">
           <BackButton onBack={back} />
-          <StartArt variant="band" art={<ArtOf raw={bandNoGoogle} />} label="لوحة المتصفح" />
+          <StartArt scene="browser" label="الانتقال من تطبيق آخر إلى المتصفح" />
           <h1 className="mds-type-title-section">{START_TEXTS.browser.title}</h1>
           <StepList
             label="خطوات فتح مايكرو"
@@ -194,7 +192,7 @@ export function StartFlow({ startScreen = 'welcome' }: { startScreen?: StartScre
       {screen === 'projectName' && (
         <div className="sim-start-j06">
           <BackButton onBack={() => setScreen('roles')} />
-          <StartArt variant="band" art={<ArtOf raw={bandNoGoogle} />} label="لوحة الاسم" />
+          <StartArt scene="project" label="صندوق فيه منتجات متنوعة" />
           <h1 className="mds-type-title-section">{START_TEXTS.projectName.title}</h1>
           <TextField
             label={START_TEXTS.projectName.title}
