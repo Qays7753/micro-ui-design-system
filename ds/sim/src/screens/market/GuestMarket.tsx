@@ -9,6 +9,7 @@
  * كما هي حتى جولتها؛ لا أرقام هواتف في السوق للزائر (2.1.7 ق1).
  */
 import { GuestShell, SegmentedControl } from '@micro/ds';
+import { guestMarkRef } from '../../motion/logoRefs';
 import type { SegmentOption } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
 import { MarketHomeBody } from './MarketScreen';
@@ -26,7 +27,12 @@ export function GuestMarket() {
   const segment = state.delivery.guestSegment;
 
   return (
-    <GuestShell className="sim-screen sim-screen--guest" data-sim-screen-body="market">
+    <GuestShell
+      className="sim-screen sim-screen--guest"
+      data-sim-screen-body="market"
+      /* MICRO-R6 §4: مرساة فتح الزائر — شعار الشريط الساكن. */
+      markRef={guestMarkRef}
+    >
       {/* L7/Y3: هيكل الزائر بلا مربع شريط — العنوان h1 باسم الجزء المعروض. */}
       <h1 className="sim-entity-title sim-guest-h1">
         {segment === 'directory' ? MK.guestDirectory : MK.market}

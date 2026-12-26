@@ -39,7 +39,7 @@ import type { RadioOption } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { SCREEN_NAMES } from '../../texts';
-import { MicroSymbol } from '../../motion/MicroSymbol';
+import { MicroLogo } from '@micro/ds';
 
 /* ── G-01: كيف تريد استعمال Micro؟ ──────────────────────────────────── */
 
@@ -73,7 +73,8 @@ export function UsageChoiceScreen() {
           بصري). */}
       <div className="sim-screen__body">
         <p className="sim-usage-symbol">
-          <MicroSymbol size={28} />
+          {/* MICRO-R6: المكان الساكن — MicroLogo بلا حركة. */}
+          <MicroLogo size={28} />
         </p>
         <h1 className="sim-entity-title">كيف تريد استعمال مايكرو؟</h1>
         <p className="sim-delivery-empty__line">يمكنك تغيير هذا الاختيار لاحقاً من الإعدادات.</p>

@@ -7,6 +7,7 @@
  */
 import { SIM_TODAY, orderPaid } from '../data';
 import type { Delivery, Debt, Listing, Movement, Order, OrderStatus } from '../data/types';
+import { tipDaysOk } from './inviteEligibility';
 import { initialState, initialTasks, initialUi } from './initial';
 import { TASKS } from '../tasks/tasks';
 import type { SimAction, SimState } from './types';
@@ -1489,13 +1490,30 @@ export function reducer(state: SimState, action: SimAction): SimState {
       if (state.askVoice.shortcut) return state;
       return { ...state, askVoice: { ...state.askVoice, shortcut: true } };
     case 'invite/arm':
-      // InviteGate يسلّح عند دخول «مشروعي الآن» (وضع التقييم: كل دخول —
-      // والقواعد الحقيقية: يفحص الأهلية قبل السلاح).
+      // MICRO-R6 §3: اكتمل الهدوء — الحركة تلعب الآن (وضع التقييم
+      // تخطى قواعد اليوم عند البوابة). ومع السلاح تفتح البطاقة إن
+      // كانت أهلها: أول يومين، مرة في اليوم — يومها يُسجّل لحظة
+      // فتحها فلا تعود (r6 §3: تحل محل inviteTip).
       if (state.ui.inviteArmed) return state;
-      return { ...state, ui: { ...state.ui, inviteArmed: true } };
+      const tipNow = tipDaysOk(state.installDay, action.day) && state.tipDay !== action.day;
+      return {
+        ...state,
+        ...(tipNow ? { tipDay: action.day } : {}),
+        ui: { ...state.ui, inviteArmed: true, tipOpen: tipNow },
+      };
     case 'invite/end':
-      // onInviteEnd (لُعبت أو أُلغيت) — «مرة واحدة في اليوم كحد أقصى».
-      return { ...state, lastInviteDay: action.day, ui: { ...state.ui, inviteArmed: false } };
+      // MICRO-R6 §3: onInviteEnd — آخر يوم للدعوة ولحظتها (الثانية بعد
+      // 6 ساعات على الأقل من الأولى).
+      return {
+        ...state,
+        lastInviteDay: action.day,
+        lastInviteAt: action.at ?? Date.now(),
+        ui: { ...state.ui, inviteArmed: false },
+      };
+    case 'tip/dismiss':
+      // MICRO-R6 §3: انقشعت (مدتها أو أي ضغطة) — سجل اليوم يمنع عودتها.
+      if (!state.ui.tipOpen) return state;
+      return { ...state, ui: { ...state.ui, tipOpen: false } };
 
     // ── ح26 «وصل هنا» — المعلّق يُفعّل عند onClosed ويُطفأ عند onLandedEnd ──
     // 2026-12-05 (الدمج الأخير): أوراق الحفظ صارت تفعّل المعلّق من خاصية

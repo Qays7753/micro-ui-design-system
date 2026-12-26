@@ -19,7 +19,7 @@ import {
 import type { SimRole } from '../data/types';
 import { useSimDispatch } from '../state/store';
 import type { Screen } from '../state/types';
-import { MicroSymbol } from '../motion/MicroSymbol';
+import { MicroLogo } from '@micro/ds';
 import { VersionBadge } from './VersionBadge';
 import { WhatsNewSheet } from './WhatsNewSheet';
 import { hasUnseenWhatsNew } from '../whatsNew';
@@ -68,11 +68,12 @@ export function RoleScreen({ onOpenPanel }: { onOpenPanel?: () => void } = {}) {
   return (
     <div className="sim-role" data-sim-role-screen="">
       <main className="sim-role__body">
-        {/* ت19 — الترحيب يشغّل ح34 التجمّع (وحدات الأركان الأربعة بإزاحة
-            32 بتأخيرات 0/60/120/200 في 440 والإجمالي 640) — ت4 يمنع
-            طبقة الوصول هنا، والتجمّع مكانها على شاشة الترحيب. */}
+        {/* MICRO-R6 (القرار 93): شعار شاشة الأدوار ساكن — ح34 التجمّع
+            أُلغي بما يذكره README القسم 7، والفتح open-* فوقه يغطي
+            اللحظة الأولى (طبقة الوصول نفسها لا تمسك اللمس فالصفحة
+            تعمل من أول لحظة). */}
         <div className="sim-role__mark">
-          <MicroSymbol size={64} motion="assemble" />
+          <MicroLogo size={64} />
         </div>
         <Surface>
           {ROWS.map((row) => (

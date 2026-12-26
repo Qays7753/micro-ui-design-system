@@ -845,62 +845,9 @@ export const tokens = {
       "receipt-hold": 420
     },
     "brand": {
-      "offset-max": 32,
-      "welcome": {
-        "ms": 900,
-        "ease": "cubic-bezier(.65,0,.35,1)"
-      },
-      "first-launch": {
-        "enter-android": 120,
-        "split": {
-          "ms": 240,
-          "offset": 16,
-          "ease": "move"
-        },
-        "join": {
-          "ms": 240,
-          "delay": {
-            "left": 0,
-            "top": 40,
-            "bottom": 80,
-            "right": 160
-          }
-        },
-        "wordmark-out": 120,
-        "flight": 360,
-        "layer-fade": 200,
-        "tile-in": 120,
-        "tile-in-at": 880,
-        "label-in-at": 1000,
-        "total": 1000
-      },
-      "handoff": {
-        "flight": 360,
-        "layer-fade": 200,
-        "total": 360
-      },
       "invite": {
         "idle": 3000,
-        "max-wait": 20000,
-        "turn": -360,
-        "ms": 1200,
-        "signal-extra": 80,
-        "offset": 24,
-        "open-at": 0.35,
-        "close-at": 0.65,
-        "tip-ms": 5000
-      },
-      "assemble": {
-        "ms": 440,
-        "offset": 32,
-        "opacity-end": 0.4,
-        "delay": {
-          "left": 0,
-          "top": 60,
-          "bottom": 120,
-          "right": 200
-        },
-        "total": 640
+        "max-wait": 20000
       },
       "think": {
         "step": 240,

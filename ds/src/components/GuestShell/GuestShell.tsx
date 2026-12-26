@@ -35,44 +35,32 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { GoogleSignInSlot } from '../GoogleSignInSlot/index';
+import { MicroLogo } from '../MicroLogo/index';
+import type { Ref } from 'react';
+import { getToken } from '../../tokens/tokens';
 import type { GuestShellProps } from './GuestShell.types';
 import './GuestShell.css';
 
-/** The delivered symbol (assets/brand/micro-logo/v2/platform-icons/
- *  favicon/favicon.svg — criterion 2): three modules on the brand
- *  tokens, geometry verbatim, viewBox 224. Rendered at 28. */
-const MARK_PATH =
-  'M36 0 H108 Q116 0 116 8 V56 Q116 64 108 64 H12 Q0 64 0 52 V36 C0 16.1 16.1 0 36 0 Z';
-
-function MicroMark() {
+/** MICRO-R6 (القرار 93): المكان الساكن — `<MicroLogo>` بلا حركة.
+ *  The delivered favicon's own geometry and the three module colors
+ *  live inside the component (the verbatim copy); rendered at 28
+ *  (size.logo-lockup — the symbol alone; the lockup is forbidden at
+ *  the bar's height). `markRef` is the app's single aim: the open-*
+ *  target of the visitor's opening. */
+function MicroMark({ markRef }: { markRef?: Ref<HTMLSpanElement> }) {
   return (
-    <svg
+    <MicroLogo
       className="mds-guest-mark"
-      viewBox="0 0 224 224"
-      role="img"
-      aria-label="Micro"
-      data-ds-check="guest-mark"
-    >
-      <g transform="translate(16 16)">
-        <g transform="rotate(0 96 96)">
-          <path d={MARK_PATH} fill="var(--mds-color-brand-logo)" />
-        </g>
-        <g transform="rotate(90 96 96)">
-          <path d={MARK_PATH} fill="var(--mds-color-brand-signal)" />
-        </g>
-        <g transform="rotate(180 96 96)">
-          <path d={MARK_PATH} fill="var(--mds-color-brand-logo)" />
-        </g>
-        <g transform="rotate(270 96 96)">
-          <path d={MARK_PATH} fill="var(--mds-color-brand-data)" />
-        </g>
-      </g>
-    </svg>
+      size={getToken('size.logo-lockup')}
+      label="Micro"
+      ref={markRef}
+    />
   );
 }
 
 export function GuestShell({
   children,
+  markRef,
   className,
   id,
   style,
@@ -109,7 +97,7 @@ export function GuestShell({
         className={'mds-guest-bar' + (scrolled ? ' mds-guest-bar--scrolled' : '')}
         role="banner"
       >
-        <MicroMark />
+        <MicroMark markRef={markRef} />
         {/* §1.24-2: the BAR form of Google's own slot at the end — the
             container only; Google draws the button itself (4.30). */}
         <GoogleSignInSlot size="sm" />

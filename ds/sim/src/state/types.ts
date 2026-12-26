@@ -276,10 +276,14 @@ export interface UiState {
   /** §7.10 — السؤال المعدّ من AskAboutThis: يصل حقل Ask قابلًا للتحرير
    *  بلا إرسال (ق1) — يُمسح بعد أول قراءة للورقة. */
   askPrefill: string | null;
-  /** ح41 (ملحق 1.1) — الدعوة مسلّحة على «مشروعي الآن» الآن: AskButton
-   *  ينتظر هدوء 3000 ثم يلعب مرة واحدة. يُسلَّح بواسطة InviteGate عند
-   *  الدخول، وينقشع عند onInviteEnd. عابر — لا يُحفظ. */
+  /** MICRO-R6 §3 (القرار 93) — الدعوة مسلّحة على «مشروعي الآن» الآن:
+   *  AskButton يلعب invite فوراً (انتظار الهدوء عند InviteGate)،
+   *  وينقشع عند onInviteEnd. عابر — لا يُحفظ. */
   inviteArmed: boolean;
+  /** MICRO-R6 §3 — البطاقة تحت الزر ظاهرة (MicroLogoTip في parts.tsx):
+   *  تفتح مع سلاح الدعوة إن كانت أهلها (أول يومين، مرة في اليوم —
+   *  يومها يُسجّل لحظة فتحها)، وتنقشع بمدتها أو بأي ضغطة. عابر. */
+  tipOpen: boolean;
   /** جولة الإعدادات (ACCOUNT-PANEL-1.0 §6، أمر المالك 2026-12-06):
    *  تعديلات الصفحات الثلاث التي تُعرض في هذه الجلسة — الحفظ وتغيير
    *  الصورة يُتظاهر بهما في المحاكاة فقط (المكتبة واجهة فقط) فتعيش
@@ -522,8 +526,14 @@ export interface SimState {
   /** أيام فتح Ask المختلفة — ح41: «لم يُفتح Ask في الأيام السبعة الماضية»
    *  و«فُتح Ask في أقل من 3 أيام مختلفة». */
   askOpenDays: string[];
-  /** آخر يوم لُعبت فيه الدعوة — ح41: «مرة واحدة في اليوم كحد أقصى». */
+  /** آخر يوم لُعبت فيه الدعوة — MICRO-R6 §3: «مرة أو مرتين في اليوم». */
   lastInviteDay: string | null;
+  /** MICRO-R6 §3 (أمر المالك): لحظة آخر دعوة لُعبت فعلاً (ms) — الثانية
+   *  بعد 6 ساعات على الأقل من الأولى. في المخزن لا في المكتبة (r6 §5:
+   *  المواعيد كلها من التطبيق). */
+  lastInviteAt: number | null;
+  /** MICRO-R6 §3: يوم ظهور البطاقة تحت الزر — «أول يومين، مرة في اليوم». */
+  tipDay: string | null;
   /** AskButton (ملحق 1.1 §2): showLabel=true حتى أول فتح لـAskPanel ثم
    *  false إلى الأبد — «يحفظ أنه حدث». */
   askLabelUsed: boolean;
@@ -718,8 +728,10 @@ export type SimAction =
   | { type: 'ask/voiceAsked' } // القرار 86 §4-8: طلب الإذن الأول ظهر (الجهاز يتذكر)
   | { type: 'ask/voiceHintShown' } // القرار 86 §5: التلميح ظهر — مرة واحدة في العمر
   | { type: 'ask/voiceShortcut' } // القرار 86 §5: استُعمل الاختصار قبل التلميح — لا يراه بعدها
-  | { type: 'invite/arm' } // ح41: InviteGate يسلّح الدعوة عند دخول «مشروعي الآن»
-  | { type: 'invite/end'; day: string } // ح41: onInviteEnd — آخر يوم للدعوة (مرة في اليوم)
+  | { type: 'invite/arm'; day: string } // MICRO-R6 §3: اكتمل الهدوء — الحركة تلعب، ومعها البطاقة إن كانت أهلها
+  | { type: 'invite/end'; day: string; at?: number } // MICRO-R6 §3: onInviteEnd — آخر يوم للدعوة ولحظتها
+  | { type: 'tip/shown'; day: string } // MICRO-R6 §3: البطاقة ظهرت اليوم — مرة في اليوم في أول يومين
+  | { type: 'tip/dismiss' } // MICRO-R6 §3: البطاقة انقشعت (مدتها أو ضغطة) — لا يعود اليوم
   | { type: 'order/track'; id: string } // P-21: OP-TRACKER-ADD
   | { type: 'paymentSchedule/add'; input: PaymentSchedule }
   | { type: 'paymentSchedule/stop'; id: string; stoppedOn: string }
