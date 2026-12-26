@@ -8,9 +8,12 @@ svg positioned كذلك، وكلاهما بلا ترتيب — والصوري آ
 ترتيب الشجرة فتُرسم الدائرة فوقه وتغطيه.
 
 الدليل المطلوب من المالك: لون البكسل في وسط الرمز من لقطة البناء،
-لا قيمة color. المسبار يفتح عيّنتي الإرسال والإيقاف في المختبر
-(المحركان)، يمرّر كل زر إلى داخل المنظر بيده، يقتطع لقطة viewport
-بإحداثيات rect الزر نفسها، ثم يعدّ داخل قرص الدائرة المرسومة
+لا قيمة color. حديقة AskPanel في الفهرس تعرض العينتين على عمق
+~111 ألف بكسل والقفزة إليها تُسقط رسم chromium المركّبي، فالمسبار
+يفتح المشهد المعزول ?askscene=glyph (سقالة الدليل، نمط r6scene)
+الذي يعرض العينتين نفسهما — قيمة جاهزة (زر الإرسال) وbusy (زر
+الإيقاف) — أعلى الصفحة، ثم يقتطع لقطة viewport عند rect كل زر
+من البناء نفسه، ويعدّ داخل قرص الدائرة المرسومة
 (size.bar-button داخل size.touch-min):
 
   - بكسلات on-anchor (#FFFFFF): ضربات المحرف فوق الدائرة.
@@ -20,7 +23,7 @@ svg positioned كذلك، وكلاهما بلا ترتيب — والصوري آ
     الحالتين — الإصلاح رتّب الطبقات ولم يحذف الدائرة.
 
 رمز الإيقاف حلقي أجوف الوسط — لذلك العدّ على القرص كله لا على
-بكسل المركز وحده، وبكسل مركز الإرسال يطبع أيضاً في التقرير.
+بكسل المركز وحده، وبكسل مركز كل زر يطبع أيضاً في التقرير.
 """
 import argparse
 import io
@@ -64,38 +67,35 @@ def _near(px, rgb, tol=12):
 
 
 def _measure(page, selector):
-    """تمرير يدوي + لقطة viewport بمنطقة الزر + عدّ داخل قرص الدائرة."""
+    """لقطة viewport كاملة ثم قصّ منطقة الزر بـPIL — لا مسلك clip في
+    Playwright (سقط على chromium بعد التمرير العميق) ولا لقطة عنصر
+    (scrollIntoView لا يعطي الرسم). الزران أعلى الصفحة في المشهد
+    المعزول فالمرور غير لازم."""
     found = page.evaluate(
         """(sel) => {
           const el = document.querySelector(sel);
           if (!el) return null;
-          el.scrollIntoView({ block: 'center', inline: 'nearest' });
-          return true;
-        }""",
-        selector,
-    )
-    if not found:
-        return None
-    page.wait_for_timeout(350)
-    rect = page.evaluate(
-        """(sel) => {
-          const r = document.querySelector(sel).getBoundingClientRect();
+          const r = el.getBoundingClientRect();
           return { x: r.x, y: r.y, w: r.width, h: r.height,
                    dpr: window.devicePixelRatio };
         }""",
         selector,
     )
-    png = page.screenshot(clip={'x': rect['x'], 'y': rect['y'],
-                                'width': rect['w'], 'height': rect['h']})
+    if not found:
+        return None
+    png = page.screenshot()
     from PIL import Image
     img = Image.open(io.BytesIO(png)).convert('RGB')
-    w, h = img.size
+    dpr = found['dpr']
+    crop = img.crop((int(found['x'] * dpr), int(found['y'] * dpr),
+                     int((found['x'] + found['w']) * dpr),
+                     int((found['y'] + found['h']) * dpr)))
+    w, h = crop.size
     on_anchor = _hex_to_rgb(ON_ANCHOR)
     signal = _hex_to_rgb(SIGNAL)
     # قرص الدائرة المرسومة: size.bar-button متمركزة داخل size.touch-min.
     # العدّ داخل نصف قطرها ناقص شعرة (حدود + تنعيم) حتى لا يمسّ
     # الخارج سطح الصندوق الأبيض فيُحسب للرمز.
-    dpr = rect.get('dpr') or 1
     r_dev = (SIZE_BAR_BUTTON / 2 - 0.75) * dpr
     cx_dev, cy_dev = w / 2, h / 2
     glyph_px = 0
@@ -106,13 +106,13 @@ def _measure(page, selector):
             dx = xx + 0.5 - cx_dev
             if dx * dx + dy * dy > r_dev * r_dev:
                 continue
-            px = img.getpixel((xx, yy))
+            px = crop.getpixel((xx, yy))
             if _near(px, on_anchor):
                 glyph_px += 1
             elif _near(px, signal):
                 circle_px += 1
-    center_hex = '#%02X%02X%02X' % img.getpixel((w // 2, h // 2))
-    return {'rect': {k: round(rect[k]) for k in ('x', 'y', 'w', 'h')},
+    center_hex = '#%02X%02X%02X' % crop.getpixel((w // 2, h // 2))
+    return {'rect': {k: round(found[k]) for k in ('x', 'y', 'w', 'h')},
             'imgSize': [w, h], 'centerPixel': center_hex,
             'glyphPixels': glyph_px, 'circlePixels': circle_px}
 
@@ -123,7 +123,7 @@ def main():
     args = parser.parse_args()
 
     server = LocalServer(ROOT / 'previews' / 'ds-lab')
-    url = server.start() + '/standalone.html?view=catalog&tools=1'
+    url = server.start() + '/standalone.html?askscene=glyph'
     results = {}
     problems = []
 
@@ -132,11 +132,11 @@ def main():
             with browser_session(engine) as session:
                 page = session.page(viewport={'width': 360, 'height': 780}, device_scale_factor=3)
                 page.goto(url, wait_until='domcontentloaded', timeout=30000)
-                page.wait_for_selector('[data-ds-check="ask-panel"]', state='attached', timeout=15000)
-                page.wait_for_timeout(500)
+                page.wait_for_selector('.mds-ask-panel-send', timeout=15000)
+                page.wait_for_timeout(900)
                 btn = {}
-                for role, sel in (('send', '[data-ds-check="ask-panel"] .mds-ask-panel-send'),
-                                  ('stop', '[data-ds-check="ask-panel"] .mds-ask-panel-stop')):
+                for role, sel in (('send', '.mds-ask-panel-send'),
+                                  ('stop', '.mds-ask-panel-stop')):
                     m = _measure(page, sel)
                     if m is None:
                         problems.append(f'{engine}: {role} button not on stage')
