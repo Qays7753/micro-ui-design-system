@@ -63,9 +63,9 @@ describe('StepList (micro-final/2-start §11.1)', () => {
     expect(container.querySelector('.mds-step-list')?.tagName).toBe('OL');
   });
 
-  it('defaults a bare step to the next state', () => {
+  it('a bare step carries no state class (نموذج J04/J16: العناوين بلون النص الأساسي)', () => {
     const { container } = render(<StepList label="خطوات" items={[{ label: 'خطوة' }]} />);
-    expect(container.querySelector('.mds-step-list-item')?.className).toContain('--next');
+    expect(container.querySelector('.mds-step-list-item')?.className).not.toContain('--next');
   });
 
   it('announces the list name and count for screen readers', () => {
