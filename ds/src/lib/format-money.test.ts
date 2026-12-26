@@ -139,17 +139,17 @@ describe('formatMoney', () => {
     const texts = getMoneyTexts();
     // الصفري فلس: الجزء العشري يسقط كله في display وفي الأجزاء معاً
     const w = formatMoney('1379.000', { whole: true, texts });
-    expect(w.display).toBe('1.379' + '\u00A0' + 'د');
-    expect(w.int).toBe('1.379');
+    expect(w.display).toBe('1,379' + '\u00A0' + 'د');
+    expect(w.int).toBe('1,379');
     expect(w.frac).toBe('');
     // وقراء الشاشة بالكلمات كالمعتاد (أصفار الفلس لا تُذكر أصلاً)
     expect(w.aria).toBe('1379 دينار');
     // الفلس الحقيقي باقٍ بثلاث خاناته — لا تقريب أبداً (ف2)
     const wf = formatMoney('1379.125', { whole: true, texts });
-    expect(wf.display).toBe('1.379.125' + '\u00A0' + 'د');
+    expect(wf.display).toBe('1,379.125' + '\u00A0' + 'د');
     expect(wf.frac).toBe('.125');
     // بلا الخيار: الشكل الواحد كما هو («1.379.000 د»)
-    expect(formatMoney('1379.000', { texts }).display).toBe('1.379.000' + '\u00A0' + 'د');
+    expect(formatMoney('1379.000', { texts }).display).toBe('1,379.000' + '\u00A0' + 'د');
     // الخفي والمفقود لا يمسه الخيار
     expect(formatMoney('1379.000', { whole: true, hidden: true, texts }).display).toBe('••••' + '\u00A0' + 'د');
     expect(formatMoney(null, { whole: true, texts }).display).toBe('—');
