@@ -414,6 +414,16 @@ export const arBase = {
   'voice.endedAtMinute': { kind: 'help', text: 'انتهى التسجيل بعد دقيقة.' },
   'voice.heardNothing': { kind: 'error', text: 'لم يُسمع كلام. حاول مرة أخرى.' },
   'voice.permission': { kind: 'error', text: 'الميكروفون غير مسموح لمايكرو. فعّله من إعدادات المتصفح.' },
+  // MICRO-ASK-VOICE-1.0 §4 حالة 11: المتصفح لا يدعم التسجيل — المحادثة
+  // للكتابة، ولا زر mic أصلاً، وهذا السطر يقول لماذا.
+  'voice.unsupported': { kind: 'error', text: 'التسجيل غير متاح في هذا المتصفح. اكتب طلبك.' },
+  // §4 حالة 9: سمح والمتصفح لم يبدأ وحده — mic ظاهر والسطر يدعو إليه
+  // (الضغطة الطويلة فتحت بلا تسجيل).
+  'voice.pressToRecord': { kind: 'help', text: 'اضغط الميكروفون للتسجيل.' },
+  // §5: التلميح مرة واحدة في العمر — بعد أول رسالة صوتية تُرسل من mic،
+  // سطر فوق مربع الكتابة يختفي مع أول لمسة (من استعمل الاختصار قبلها لا
+  // يراه). المضيف يحفظ أنه ظهر؛ المكتبة ترسمه فقط.
+  'ask.voiceHint': { kind: 'sentence', text: 'المرة القادمة: اضغط مطولاً على شعار مايكرو لتسجّل مباشرة.' },
   'voice.started': { kind: 'screen-reader', text: 'بدأ التسجيل' },
   'voice.ended': { kind: 'screen-reader', text: 'انتهى التسجيل. راجع النص قبل الإرسال.' },
   // MICRO-ASK-VOICE-1.0 (القرار 86، §3 الخطوة 3): حالة «لحظة…» قبل أن
@@ -424,6 +434,23 @@ export const arBase = {
   // ولا نصاً كان مكتوباً — ويُعالَج كإلغاء في تقارير بدأ/انتهى/أُلغي.
   'voice.cancel': { kind: 'button', text: 'ألغِ التسجيل' },
   'title.voiceInput': { kind: 'title', text: 'الإدخال الصوتي' },
+  // R6 (micro-r6، القرار 93): صفحة حركة الشعار في المختبر — كل كلماتها
+  // من هنا. «اللحظة بالميلي ثانية» صيغة صفحة التجربة نفسها.
+  'title.microLogo': { kind: 'title', text: 'حركة الشعار' },
+  'lab.h.microLogo': { kind: 'title', text: 'شعار مايكرو المتحرك' },
+  'microLogo.askButton': { kind: 'button', text: 'اسأل مايكرو' },
+  'microLogo.atLabel': { kind: 'help', text: 'اللحظة بالميلي ثانية' },
+  'microLogo.pinned': { kind: 'button', text: 'مثبّت' },
+  'microLogo.playLive': { kind: 'button', text: 'حرّر التثبيت' },
+  'microLogo.reduced': { kind: 'button', text: 'تقليل الحركة' },
+  'microLogo.unread': { kind: 'button', text: 'نقطة غير مقروء' },
+  'microLogo.splash': { kind: 'button', text: 'صورة البدء' },
+  'microLogo.replay': { kind: 'button', text: 'أعد الحركة' },
+  'microLogo.restLockup': { kind: 'caption', text: 'ساكن: الرمز والاسم' },
+  'microLogo.restSymbol': { kind: 'caption', text: 'ساكن: الرمز وحده' },
+  'microLogo.restUnread': { kind: 'caption', text: 'ساكن: مع غير مقروء' },
+  'microLogo.pressHint': { kind: 'sentence', text: 'زر الشريط في المسرح يُضغط فعلاً: اضغطه واستمر لترى press.' },
+  'microLogo.pressAndHold': { kind: 'button', text: 'اضغط زر الشريط' },
   'lab.h.voiceInput': { kind: 'title', text: 'تسجيل صوتي' },
   'lab.voiceInputHint': { kind: 'help', text: 'اضغط الميكروفون للتسجيل، ثم راجع النص.' },
   // SlideToConfirm (§1.13).
@@ -854,6 +881,7 @@ export const arBase = {
   'sr.collapse': { kind: 'screen-reader', text: 'طي' },
   'sr.dinar': { kind: 'screen-reader', text: 'دينار' },
   'sr.dinars': { kind: 'screen-reader', text: 'دنانير (للأعداد 3–10)' },
+  'sr.unknownAmount': { kind: 'screen-reader', text: 'غير معروف' },
   'sr.expand': { kind: 'screen-reader', text: 'توسيع' },
   'sr.fils': { kind: 'screen-reader', text: 'فلس' },
   'sr.has_orders': { kind: 'screen-reader', text: 'فيه طلبات' },

@@ -37,7 +37,16 @@
   outline: none;
   background: transparent;
   margin-inline-start: var(--mds-layout-button-icon-gap);
-  padding-block: var(--mds-space-3);
+  /* 1-تونغل §1: the old --mds-space-3 never existed, so this padding
+     computed 0 — and 0 is what the spec's anatomy dictates: the input
+     FILLS the size.search pill (align-self: stretch, م3: the whole pill
+     is the tap zone) and centers its own text, exactly like TextField's
+     input inside its 56 box (SearchField borrows TextField's
+     focus/disabled contract). The neutral zero is written EXPLICITLY so
+     the form control's UA padding-block (1px) never creeps in — the
+     value is not guessed from the ladder; the spec gives the 52 pill and
+     the input owns it whole. */
+  padding-block: 0;
   font-family: var(--mds-type-body-font);
   font-size: var(--mds-type-body-size);
   line-height: var(--mds-type-body-line);

@@ -325,6 +325,18 @@ export declare const tokens: {
         readonly "chart-ring-total-line": 32;
         readonly "chart-ring-total-size": 24;
         readonly "number-17-size": 17;
+        readonly "logo-tip-title": {
+            readonly font: "text";
+            readonly size: 15;
+            readonly line: 21;
+            readonly weight: 600;
+        };
+        readonly "logo-tip-text": {
+            readonly font: "text";
+            readonly size: 14;
+            readonly line: 21;
+            readonly weight: 400;
+        };
     };
     readonly space: readonly [2, 4, 8, 12, 16, 20, 24, 32, 40, 56];
     readonly layout: {
@@ -450,6 +462,7 @@ export declare const tokens: {
         readonly toast: 70;
         readonly "max-stacked-sheets": 2;
         readonly brand: 80;
+        readonly topmost: 90;
     };
     readonly size: {
         readonly "touch-min": 48;
@@ -625,6 +638,13 @@ export declare const tokens: {
         readonly "chart-tank-height-small": 46;
         readonly "chart-tank-wave": 6;
         readonly "chart-tank-width-small": 50;
+        readonly "logo-message": 40;
+        readonly "logo-tip-width": 236;
+        readonly "logo-tip-padding-inline": 14;
+        readonly "logo-tip-arrow": 12;
+        readonly "logo-tip-arrow-radius": 3;
+        readonly "logo-write-width": 3;
+        readonly "logo-write-height": 20;
     };
     readonly motion: {
         readonly duration: {
@@ -831,6 +851,195 @@ export declare const tokens: {
                 readonly release: 200;
                 readonly update: 80;
                 readonly "reduced-offset": 8;
+            };
+            readonly logo: {
+                readonly curve: {
+                    readonly power: 3;
+                    readonly "settle-decay": 6.2;
+                    readonly "settle-turns": 0.675;
+                    readonly "settle-soft-turns": 0.783;
+                };
+                readonly "join-ms": 220;
+                readonly "join-long-ms": 300;
+                readonly "max-frame-ms": 50;
+                readonly "pin-step-ms": 8;
+                readonly "listen-attack-ms": 50;
+                readonly travel: {
+                    readonly "start-ms": 400;
+                    readonly "arm-ms": 380;
+                    readonly "open-ms": 440;
+                    readonly "open-daily-ms": 360;
+                    readonly "follow-ms": 22;
+                    readonly spread: 10;
+                    readonly "spread-ratio": 0.6;
+                    readonly climb: 0.86;
+                    readonly land: 2.5;
+                    readonly "land-lead-ms": 60;
+                    readonly "land-step-ms": 35;
+                    readonly "land-tail-ms": 110;
+                };
+                readonly "open-first": {
+                    readonly seed: 32;
+                    readonly "seed-ms": 260;
+                    readonly "move-at-ms": 360;
+                    readonly "move-ms": 230;
+                    readonly "stretch-at-ms": 540;
+                    readonly "stretch-ms": 220;
+                    readonly "stretch-end-ms": 860;
+                    readonly "born-top-at-ms": 690;
+                    readonly "born-left-at-ms": 850;
+                    readonly "born-bottom-at-ms": 1010;
+                    readonly "born-ms": 270;
+                    readonly "born-widen-ms": 170;
+                    readonly "born-from": 134;
+                    readonly "born-over": 7;
+                    readonly "born-over-at-ms": 190;
+                    readonly "born-over-ms": 150;
+                    readonly "close-at-ms": 1200;
+                    readonly "close-ms": 190;
+                    readonly close: 5;
+                    readonly "close-top-at-ms": 1240;
+                    readonly "close-top-ms": 180;
+                    readonly "close-top": 3;
+                    readonly "symbol-ms": 1420;
+                    readonly "name-at-ms": 1180;
+                    readonly "name-ms": 420;
+                    readonly "name-reveal-ms": 440;
+                    readonly "name-shift": 90;
+                    readonly "name-hidden": 72;
+                    readonly "depart-at-ms": 1750;
+                };
+                readonly "open-return": {
+                    readonly "appear-ms": 110;
+                    readonly "open-at-ms": 230;
+                    readonly "open-ms": 490;
+                    readonly closed: 5;
+                    readonly slide: 10;
+                    readonly "slide-ms": 470;
+                    readonly "symbol-ms": 720;
+                    readonly "name-at-ms": 560;
+                    readonly "name-ms": 440;
+                    readonly "name-show-ms": 50;
+                    readonly "name-show-lead-ms": 30;
+                    readonly "name-shift": 860;
+                    readonly "name-back-lead-ms": 60;
+                    readonly "name-back-ms": 230;
+                    readonly "name-gone-at-ms": 150;
+                    readonly "name-gone-ms": 25;
+                    readonly "depart-at-ms": 1200;
+                };
+                readonly "open-daily": {
+                    readonly "name-fade-ms": 120;
+                    readonly "depart-at-ms": 60;
+                };
+                readonly opening: {
+                    readonly "dots-at-ms": 330;
+                    readonly "dots-ms": 150;
+                    readonly "dots-drop": 46;
+                    readonly "name-fade-ms": 170;
+                    readonly "name-edge": 25;
+                    readonly "page-at-ms": 90;
+                    readonly "page-ms": 260;
+                    readonly "reduced-depart-at-ms": 500;
+                    readonly "reduced-ms": 300;
+                    readonly "reduced-page-at": 0.4;
+                    readonly "splash-ms": 200;
+                };
+                readonly invite: {
+                    readonly tight: 21;
+                    readonly "tight-ms": 180;
+                    readonly "open-ms": 340;
+                    readonly burst: 17;
+                    readonly "burst-at-ms": 190;
+                    readonly "burst-ms": 350;
+                    readonly "burst-step-ms": 30;
+                    readonly "look-x": 22;
+                    readonly "look-y": 16;
+                    readonly "look-at-ms": 480;
+                    readonly "look-ms": 180;
+                    readonly "back-at-ms": 880;
+                    readonly "back-ms": 200;
+                };
+                readonly start: {
+                    readonly "look-y": 26;
+                    readonly "look-at-ms": 470;
+                    readonly "look-ms": 160;
+                    readonly "back-at-ms": 880;
+                    readonly "back-ms": 180;
+                };
+                readonly "hold-press": {
+                    readonly tight: 20;
+                    readonly "tight-ms": 300;
+                    readonly "long-ms": 420;
+                };
+                readonly arm: {
+                    readonly open: 42;
+                    readonly "open-ms": 340;
+                };
+                readonly wait: {
+                    readonly open: 40;
+                    readonly "open-ms": 340;
+                };
+                readonly saved: {
+                    readonly tight: 21;
+                    readonly "tight-ms": 170;
+                    readonly "open-ms": 350;
+                };
+                readonly answer: {
+                    readonly tight: 25;
+                    readonly "tight-ms": 140;
+                    readonly "open-ms": 280;
+                };
+                readonly think: {
+                    readonly "turn-ms": 860;
+                    readonly reach: 21;
+                    readonly "ramp-ms": 220;
+                    readonly phase: 0.6;
+                    readonly "reduced-step-ms": 600;
+                    readonly "reduced-tint": 0.45;
+                };
+                readonly listen: {
+                    readonly rest: 40;
+                    readonly talk: 29;
+                    readonly reach: 25;
+                    readonly push: 6;
+                    readonly "beat-ms": 640;
+                    readonly rise: 0.32;
+                    readonly "wake-ms": 240;
+                    readonly "calm-ms": 320;
+                    readonly floor: 0.06;
+                    readonly "ring-near": 9;
+                    readonly "ring-reach": 27;
+                    readonly "ring-gain": 0.85;
+                    readonly "ring-attack": 7;
+                    readonly "ring-rest": 13;
+                    readonly "ring-rest-opacity": 0.42;
+                    readonly "ring-stroke": 5;
+                    readonly "reduced-tint": 0.34;
+                };
+                readonly write: {
+                    readonly "show-at-ms": 140;
+                    readonly "show-ms": 120;
+                    readonly "first-at-ms": 220;
+                    readonly "first-ms": 480;
+                    readonly "next-at-ms": 770;
+                    readonly "next-ms": 380;
+                    readonly "hop-ms": 35;
+                    readonly "hop-show-ms": 50;
+                    readonly "leave-at-ms": 40;
+                    readonly "leave-ms": 130;
+                    readonly "ease-share": 0.35;
+                    readonly "overshoot-start": 3;
+                    readonly "overshoot-end": 4;
+                };
+                readonly tip: {
+                    readonly "appear-at-ms": 1000;
+                    readonly "appear-ms": 220;
+                    readonly "leave-ms": 130;
+                    readonly "stay-ms": 6000;
+                    readonly "shift-px": 6;
+                    readonly ease: "cubic-bezier(.3333, 1, .6667, 1)";
+                };
             };
         };
         readonly tier: {

@@ -1,0 +1,8 @@
+dist/styles.css                    287.64 kB │ gzip:  36.86 kB
+dist/index.js                      749.99 kB │ gzip: 164.83 kB
+✓ built in 1.75s
+=== DS BUILD EXIT: 0 ===
+../node_modules/.lab-dist/index.html                      1,234.68 kB │ gzip: 266.08 kB
+✓ built in 2.73s
+standalone: /home/z/my-project/previews/ds-lab/standalone.html
+=== STANDALONE EXIT: 0 ===

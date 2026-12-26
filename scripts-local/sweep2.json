@@ -1,0 +1,316 @@
+{
+ "360:owner": {
+  "first": {
+   "rows": 0,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  },
+  "المالية": {
+   "rows": 6,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 0.65,
+   "minTitle": "صيانة مكينة التطريز — ال"
+  },
+  "الطلبات": {
+   "rows": 0,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  },
+  "مشروعي الآن": {
+   "rows": 0,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  },
+  "التوصيل": {
+   "rows": 18,
+   "withBtn": 5,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  },
+  "السوق": {
+   "rows": 0,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  }
+ },
+ "360:driver": {
+  "first": {
+   "rows": 2,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  },
+  "1الطلبات": {
+   "rows": 2,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  },
+  "3عملي": {
+   "rows": 1,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  },
+  "سجلّي": {
+   "rows": 0,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  },
+  "ملفي": {
+   "rows": 8,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  }
+ },
+ "360:supplier": {
+  "first": {
+   "rows": 0,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  },
+  "السوق": {
+   "rows": 0,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  },
+  "12إعلاناتي": {
+   "rows": 2,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  },
+  "المحفوظة": {
+   "rows": 2,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  }
+ },
+ "360:reviewer": {
+  "first": {
+   "rows": 3,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  },
+  "3المراجعة": {
+   "rows": 3,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  },
+  "1البلاغات": {
+   "rows": 1,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  },
+  "السائقون": {
+   "rows": 10,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  },
+  "9التوصيل": {
+   "rows": 10,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  }
+ },
+ "360:guest": {
+  "first": {
+   "rows": 0,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  }
+ },
+ "320:owner": {
+  "first": {
+   "rows": 0,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  },
+  "المالية": {
+   "rows": 6,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 0.49,
+   "minTitle": "صيانة مكينة التطريز — ال"
+  },
+  "الطلبات": {
+   "rows": 0,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  },
+  "مشروعي الآن": {
+   "rows": 0,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  },
+  "التوصيل": {
+   "rows": 18,
+   "withBtn": 5,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  },
+  "السوق": {
+   "rows": 0,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  }
+ },
+ "320:driver": {
+  "first": {
+   "rows": 2,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  },
+  "1الطلبات": {
+   "rows": 2,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  },
+  "3عملي": {
+   "rows": 1,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 0.97,
+   "minTitle": "توصيل طبربور ← الزرقاء، "
+  },
+  "سجلّي": {
+   "rows": 0,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  },
+  "ملفي": {
+   "rows": 8,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  }
+ },
+ "320:supplier": {
+  "first": {
+   "rows": 0,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  },
+  "السوق": {
+   "rows": 0,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  },
+  "12إعلاناتي": {
+   "rows": 2,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  },
+  "المحفوظة": {
+   "rows": 2,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  }
+ },
+ "320:reviewer": {
+  "first": {
+   "rows": 3,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  },
+  "3المراجعة": {
+   "rows": 3,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  },
+  "1البلاغات": {
+   "rows": 1,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  },
+  "السائقون": {
+   "rows": 10,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  },
+  "9التوصيل": {
+   "rows": 10,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  }
+ },
+ "320:guest": {
+  "first": {
+   "rows": 0,
+   "withBtn": 0,
+   "issues": [],
+   "minRatio": 1,
+   "minTitle": ""
+  }
+ }
+}

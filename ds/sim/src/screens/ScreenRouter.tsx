@@ -6,8 +6,9 @@
  * screenPresence تثبّت الشاشة السابقة أثناء حركة خروجها.
  */
 
-import { useSim } from '../state/store';
+import { useSim, useSimDispatch } from '../state/store';
 import { useScreenKey } from '../motion/screenPresence';
+import { CloseIcon } from '@micro/ds';
 import { DriverScreen } from './driver/DriverScreen';
 import { DriverBookingScreen } from './driver/DriverBookingScreen';
 import { DriverApplyFormScreen, DriverApplyIntroScreen, DriverApplyStatusScreen, DriverWelcomeScreen } from './driver/DriverApplyScreens';
@@ -39,17 +40,42 @@ import { MarketAllCategoriesScreen, MarketCategoryScreen, MarketResultsScreen, M
 import { ListingDetailScreen } from './market/ListingDetailScreen';
 import { ListingEditorScreen } from './market/ListingEditorScreen';
 import { SupplierListingsScreen } from './market/SupplierListings';
+import { PricingScreen } from './tools/PricingScreen';
+import { ProductsScreen } from './owner/products/ProductsScreen';
+import { MoneyReviewScreen } from './owner/MoneyReviewScreen';
+import { PricingSavedScreen } from './tools/PricingSaved';
+import { IndicatorDashboardScreen } from './indicators/DashboardScreen';
+import { FinancialPositionScreen, IncomeListScreen, NetWorthSourcesScreen } from './indicators/IndicatorPages';
+import { HourScreen } from './tools/HourScreen';
+import { QuantityScreen } from './tools/QuantityScreen';
+import { ShareScreen } from './tools/ShareScreen';
+import { IdeaScreen } from './tools/IdeaScreen';
+import { ToolsScreen } from './tools/ToolsScreen';
+import { PaymentSchedulesScreen } from './owner/PaymentSchedulesScreen';
 import { GuestMarket } from './market/GuestMarket';
 import { ProjectSettingsScreen, AppSettingsScreen, AccountSettingsScreen } from './settings/SettingsScreens';
 
 export function ScreenRouter() {
   const { role } = useSim();
+  const dispatch = useSimDispatch();
   const screen = useScreenKey(useSim().ui.screen);
 
   if (role === 'guest') {
     // S-مراجع (خطة 1.4): شاشات ما بعد إنشاء الحساب للزائر — G-01 ثم
     // V-04 — قبل قوقعته الافتراضية.
-    if (screen === 'usageChoice') return <UsageChoiceScreen />;
+    if (screen === 'usageChoice')
+      return (
+        <>
+          <UsageChoiceScreen />
+          {/* R2-D11 (الوكيل الرابع — موضعه هنا وحده): مخرج ظاهر أعلى
+              شاشة «كيف تريد استعمال مايكرو؟» — زر إغلاق بمنطقة لمس 48
+              يعيد الزائر من حيث جاء (ui/back) — كان بلا رجوع ظاهر
+              وزرها الوحيد معطلاً قبل الاختيار. */}
+          <button type="button" className="sim-usage-exit" aria-label="إغلاق" onClick={() => dispatch({ type: 'ui/back' })}>
+            <CloseIcon size={20} />
+          </button>
+        </>
+      );
     if (screen === 'quickProject') return <QuickProjectScreen />;
     // S-سوق: شاشات السوق الفرعية للزائر (الرابط المشارك يفتح M-09 بلا
     // دخول — الكونسبت §3.4) بشريطها الفرعي داخل هيكله.
@@ -73,9 +99,50 @@ export function ScreenRouter() {
     case 'myListings':
       // S-سوق (S-01): إعلاناتي بشاشتها الجديدة.
       return <SupplierListingsScreen />;
+    case 'pricingTool':
+      // أدواتي-1 (MICRO-TOOLS-1.0 §5): «التكلفة والسعر» — المالك وحده.
+      return <PricingScreen />;
+    case 'pricingSaved':
+      // أدواتي-1 (5.7): حساباتي المحفوظة.
+      return <PricingSavedScreen />;
+    case 'hourTool':
+      // أدواتي-2 (§4.1): «قيمة ساعة عملك» — المالك وحده.
+      return <HourScreen />;
+    case 'quantityTool':
+      // أدواتي-3 (§4.2): «كم أحتاج أن أبيع؟» — المالك وحده.
+      return <QuantityScreen />;
+    case 'shareTool':
+      // أدواتي-4 (§4.3): «نصيب المشروع من فاتورة» — المالك وحده.
+      return <ShareScreen />;
+    case 'ideaTool':
+      // أدواتي-5 (§4.4): «راجع فكرتك» — المالك وحده.
+      return <IdeaScreen />;
+    case 'paymentSchedules':
+      // «مواعيد الدفع» (0.20.0 — القرار 81ج): لا مدخل هذه
+      // الجولة (تُفتح المداخل في 0.20.0) — تُفتح من الاختبار.
+      return <PaymentSchedulesScreen />;
+    case 'tools':
+      // شاشة «أدواتي» (MICRO-TOOLS-1.0 §2.2): الأدوات الخمس — المالك وحده.
+      return <ToolsScreen />;
     case 'savedListings':
       // S-سوق (M-11): المحفوظة.
       return <MarketSavedScreen />;
+    case 'products':
+      // «منتجاتي» (الكونسبت §9 — P-22): المنتجات التي تُقترح عند البيع.
+      return <ProductsScreen />;
+    case 'moneyReview':
+      // «راجع فلوسك» (الجزء 3 — القرار 81ج): أسئلة الطلبات والديون ثم
+      // العدّ والفرق في ورقة المطابقة القائمة.
+      return <MoneyReviewScreen />;
+    // لوحة المؤشرات (MICRO-DASHBOARD-1.0): اللوحة (§3) وصفحاتها الثلاث (§4).
+    case 'indicators':
+      return <IndicatorDashboardScreen />;
+    case 'incomeList':
+      return <IncomeListScreen />;
+    case 'financialPosition':
+      return <FinancialPositionScreen />;
+    case 'netWorthSources':
+      return <NetWorthSourcesScreen />;
     case 'marketAllCats':
       // S-سوق (M-02): كل الأقسام.
       return <MarketAllCategoriesScreen />;
@@ -174,6 +241,13 @@ export function ScreenRouter() {
     // S-مراجع (خطة 1.4): الشاشات المشتركة.
     case 'notificationsSetup':
       return <NotificationsSetupScreen />;
+    // البند 146 (مراجعة الهاتف): الشاشتان المشتركتان خارج فرع الزائر أيضاً —
+    // قرار 56 أضاف مدخل «ابدأ مشروعاً في مايكرو» إلى لوحة المورد فكان
+    // default: null يرسم له شاشة فارغة (قيس ثلاث مرات: طبقة صفر أبناد).
+    case 'usageChoice':
+      return <UsageChoiceScreen />;
+    case 'quickProject':
+      return <QuickProjectScreen />;
     default:
       return null;
   }

@@ -57,8 +57,16 @@ export function SimProvider({ children }: { children: ReactNode }) {
 
   // Persist every change the experimenter records (the store's own state only;
   // transient navigation lives outside it).
+  // أدواتي-1 (35): فشل الوصول للجهاز لا يُكسر به الأثر — يُخبر شريحة
+  // التسعير فتسحب الحفظ وتُظهر توست «لم يُحفظ الحساب. حاول مرة أخرى.»
+  // والمدخلات باقية. والنجاح يسقط لقطة ما قبل الحفظ فلا يسحبها فشلٌ لاحق.
   useEffect(() => {
-    saveState(state);
+    try {
+      saveState(state);
+      if (state.pricing.rollback != null) dispatch({ type: 'pricing/saveDone' });
+    } catch {
+      if (!state.pricing.saveFailed) dispatch({ type: 'pricing/saveFailed' });
+    }
   }, [state]);
 
   // البند 68: تغليف الإرسال — تفريغ التركيز قبل انتقال الشاشة الذي يفكك

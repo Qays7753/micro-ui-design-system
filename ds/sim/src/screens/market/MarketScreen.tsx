@@ -42,13 +42,14 @@ export function MarketHomeBody({ locked = false }: { locked?: boolean }) {
     .filter((l): l is MarketListing => l != null && l.status === 'published')
     .slice(0, 10);
 
-  // ب3: الفلاتر السريعة روابط تنقل إلى M-04 ولا تبقى محددة هنا.
+  // ب3: الفلاتر السريعة روابط تنقل إلى M-04 ولا تبقى محددة هنا
+  // (كلماتها من الكتالوج 0.4.7 — الموصوفة في §6/M-01 البند 4).
   const quickFilters: readonly ChipOption[] = [
-    { value: 'city', label: 'المدينة' },
-    { value: 'delivers', label: 'يوصّل لمنطقتي' },
-    { value: 'verified', label: 'موثّق' },
-    { value: 'credit', label: 'دفع آجل' },
-    { value: 'jordan', label: 'صنع في الأردن' },
+    { value: 'city', label: MK.quickLinks.city },
+    { value: 'delivers', label: MK.quickLinks.deliversMyArea },
+    { value: 'verified', label: MK.filter.verified },
+    { value: 'credit', label: MK.quickLinks.credit },
+    { value: 'jordan', label: MK.filter.jordan },
   ];
 
   const tiles = HOME_CATEGORY_ORDER.map((id) => marketCategoryById(id)).filter((c): c is NonNullable<typeof c> => c != null);
@@ -72,6 +73,40 @@ export function MarketHomeBody({ locked = false }: { locked?: boolean }) {
 
   const emptyMarket = published.length === 0;
 
+  // القرار 73ب (R2-D13): الزائر يرى التصفح أولاً (البحث والأقسام
+  // والإعلانات) وأفعال البائع بعدها — فشبكة الأفعال الثلاثة تنزل تحت
+  // «أحدث الإعلانات» لمن بلا حساب، وتبقى أول الجسم لمن يسوق فعلاً
+  // (المالك والمورد والمشتري المسجل — القرار 4 كما هو).
+  const sellerActions = (
+    <QuickActions
+      layout="grid"
+      label={MK.actionsLabel}
+      items={[
+        { value: 'add', label: MK.actions.add, icon: <AddIcon size={24} weight="fill" />, featured: true },
+        { value: 'mine', label: MK.actions.mine, icon: <ListingsIcon size={24} /> },
+        { value: 'saved', label: MK.actions.saved, icon: <SaveIcon size={24} weight="fill" /> },
+      ]}
+      onPress={(v) => {
+        if (v === 'add') {
+          if (isGuest && !state.buyer) dispatch({ type: 'ui/openSheet', id: 'market-login:add' });
+          else if (state.market.vendor.verification === 'verified' || state.market.vendor.termsAccepted) dispatch({ type: 'market/editorStart', mode: 'new' });
+          else dispatch({ type: 'ui/openSheet', id: 'market-vendor' });
+        } else if (v === 'mine') {
+          if (isGuest && !state.buyer) dispatch({ type: 'ui/openSheet', id: 'market-login:mine' });
+          // قرار 21 (سوق v1 — الجزء 5): S-01 شاشة فرعية برأسها بلا شريط
+          // تبويبات — دخولها forward بسهم رجوع حيّ مهما كان طريق الوصول
+          // والدور (البلاطة والتبويب كلاهما)؛ والمحفوظة (M-11) شاشة تصفح
+          // يبقى فيها الشريط.
+          else dispatch({ type: 'ui/navigate', screen: 'myListings', kind: 'forward' });
+        } else if (v === 'saved') {
+          if (isGuest && !state.buyer) dispatch({ type: 'ui/openSheet', id: 'market-login:saved' });
+          else dispatch({ type: 'ui/navigate', screen: 'savedListings', kind: state.role === 'supplier' ? 'tab' : 'forward' });
+        }
+      }}
+    />
+  );
+  const sellerActionsLast = isGuest && !state.buyer;
+
   return (
     <>
       {/* القرار 40: SearchField للزائر وحده تحت الهيكل (بلا بحث المورد 21.1). */}
@@ -81,33 +116,16 @@ export function MarketHomeBody({ locked = false }: { locked?: boolean }) {
         </div>
       ) : null}
 
-      {/* القرار 4: شبكة من ثلاث — المميزة «أضف إعلاناً» أولاً. */}
-      <QuickActions
-        layout="grid"
-        label="أفعال السوق"
-        items={[
-          { value: 'add', label: MK.actions.add, icon: <AddIcon size={24} weight="fill" />, featured: true },
-          { value: 'mine', label: MK.actions.mine, icon: <ListingsIcon size={24} /> },
-          { value: 'saved', label: MK.actions.saved, icon: <SaveIcon size={24} weight="fill" /> },
-        ]}
-        onPress={(v) => {
-          if (v === 'add') {
-            if (isGuest && !state.buyer) dispatch({ type: 'ui/openSheet', id: 'market-login:add' });
-            else if (state.market.vendor.verification === 'verified' || state.market.vendor.termsAccepted) dispatch({ type: 'market/editorStart', mode: 'new' });
-            else dispatch({ type: 'ui/openSheet', id: 'market-vendor' });
-          } else if (v === 'mine') {
-            if (isGuest && !state.buyer) dispatch({ type: 'ui/openSheet', id: 'market-login:mine' });
-            else dispatch({ type: 'ui/navigate', screen: 'myListings', kind: 'forward' });
-          } else if (v === 'saved') {
-            if (isGuest && !state.buyer) dispatch({ type: 'ui/openSheet', id: 'market-login:saved' });
-            else dispatch({ type: 'ui/navigate', screen: 'savedListings', kind: 'forward' });
-          }
-        }}
-      />
+      {/* القرار 4: شبكة من ثلاث — المميزة «أضف إعلاناً» أولاً (والزائر
+          يراها بعد التصفح — القرار 73ب). */}
+      {sellerActionsLast ? null : sellerActions}
 
-      {/* ب3: الفلاتر السريعة — روابط إلى M-04 (أو M-08 للموقع أولاً). */}
+      {/* ب3 ثم 75و: الفلاتر السريعة — روابط اختصار بلا حالة إلى M-04 (أو
+          M-08 للموقع أولاً)، شريط واحد يتمرر بطرف ظاهر لطرف الرقاقة
+          التالية (استثناء 75و من التفاف 65 لصف الاختصارات وحده). */}
       <div className="sim-market-quick" data-market-quick="">
         <FilterChips
+          layout="links"
           leading={quickFilters}
           value={[]}
           onChange={(next) => {
@@ -122,22 +140,34 @@ export function MarketHomeBody({ locked = false }: { locked?: boolean }) {
         />
       </div>
 
-      {/* القراران 17 و55: بلاطات 96 بالاسم المختصر وصفّان وثمانية عناصر. */}
-      <QuickActions
-        layout="grid"
-        rows={2}
-        label={MK.categoriesLabel}
-        items={categoryTiles}
-        onPress={(v) => {
-          if (v === 'all') dispatch({ type: 'ui/navigate', screen: 'marketAllCats', kind: 'forward' });
-          else if (v.startsWith('cat:')) dispatch({ type: 'market/openCategory', categoryId: v.slice(4) });
-        }}
-      />
+      {/* القراران 17 و55: بلاطات 96 بالاسم المختصر وصفّان وثمانية عناصر —
+          وR2-A9: رأس «الأقسام» الظاهر فوقها كرؤوس بقية الأقسام، فلا تنزل
+          البلاطات رأساً بلا تمهيد. */}
+      <Section label={MK.categoriesLabel}>
+        <QuickActions
+          layout="grid"
+          rows={2}
+          label={MK.categoriesLabel}
+          items={categoryTiles}
+          onPress={(v) => {
+            if (v === 'all') dispatch({ type: 'ui/navigate', screen: 'marketAllCats', kind: 'forward' });
+            else if (v.startsWith('cat:')) dispatch({ type: 'market/openCategory', categoryId: v.slice(4) });
+          }}
+        />
+      </Section>
 
       {emptyMarket ? (
         <div className="sim-market-empty">
           <EmptyState label={`${MK.results.marketEmpty} ${MK.results.addFirst}`} />
-          <Button variant="secondary" onPress={() => dispatch({ type: 'market/editorStart', mode: 'new' })}>
+          {/* R4-46: الحالة الفارغة نفسها مسوّرة — زائر بلا حساب يرى بوابة
+              الدخول (M-12) لا محرر النشر، كبقية أفعال الإضافة. */}
+          <Button
+            variant="secondary"
+            onPress={() => {
+              if (isGuest && !state.buyer) dispatch({ type: 'ui/openSheet', id: 'market-login:add' });
+              else dispatch({ type: 'market/editorStart', mode: 'new' });
+            }}
+          >
             {MK.actions.add}
           </Button>
         </div>
@@ -157,10 +187,12 @@ export function MarketHomeBody({ locked = false }: { locked?: boolean }) {
             </Section>
           ) : null}
 
-          {/* أحدث الإعلانات — الشبكة و«الكل» (رابط القسم الثابت في المكتبة). */}
+          {/* أحدث الإعلانات — الشبكة و«الكل» (رابط القسم الثابت في
+              المكتبة). R2-D15: العدد مرة واحدة — بصيغته الملفوظة في سطر
+              النتائج تحت الرأس (كما M-04)، لا رقماً عارياً في الرأس
+              فوقه سطر العدد نفسه. */}
           <Section
             label={MK.latestSection}
-            caption={visible.length}
             onPress={() => dispatch({ type: 'market/openResults', scope: 'latest', title: MK.latestSection })}
           >
             <div className="sim-result-line" role="status" aria-live="polite">
@@ -187,6 +219,9 @@ export function MarketHomeBody({ locked = false }: { locked?: boolean }) {
           </Section>
         </>
       )}
+
+      {/* القرار 73ب: أفعال البائع آخر جسم الزائر — بعد التصفح كله. */}
+      {sellerActionsLast ? sellerActions : null}
     </>
   );
 }

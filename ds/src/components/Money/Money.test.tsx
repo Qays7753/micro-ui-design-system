@@ -20,24 +20,24 @@ describe('Money (BRIEF 8)', () => {
     expect(container.querySelector('.mds-money-unit')?.textContent).toBe(getMoneyTexts().unit);
   });
 
-  it('keeps three fils digits when present and none when zero (BRIEF 8)', () => {
+  it('keeps three fils digits ALWAYS — zero fils included (79ز)', () => {
     const withFils = render(<Money value="12.500" />);
     expect(withFils.container.querySelector('.mds-money-fraction')?.textContent).toBe('.500');
     const whole = render(<Money value="150" />);
-    expect(whole.container.querySelector('.mds-money-fraction')).toBeNull();
-    expect(digitsOf(whole.container)).toBe('150');
+    expect(whole.container.querySelector('.mds-money-fraction')?.textContent).toBe('.000');
+    expect(digitsOf(whole.container)).toBe('150.000');
   });
 
   it('signs out with the real minus and never colors it (BRIEF 8)', () => {
     const { container } = render(<Money value="-35" />);
-    expect(digitsOf(container)).toBe('−35');
+    expect(digitsOf(container)).toBe('−35.000');
   });
 
-  it('signs in with + and transfers without a sign', () => {
+  it('renders in unsigned — no «+» anywhere (القرار 85 §1 rule 5)', () => {
     const incoming = render(<Money value="35" flow="in" />);
-    expect(digitsOf(incoming.container)).toBe('+35');
+    expect(digitsOf(incoming.container)).toBe('35.000');
     const moved = render(<Money value="1280" flow="transfer" />);
-    expect(digitsOf(moved.container)).toBe('1,280');
+    expect(digitsOf(moved.container)).toBe('1,280.000');
   });
 
   it('A2: the sign is the FIRST character inside the LTR isolation, adjacent to the integer', () => {
@@ -51,14 +51,14 @@ describe('Money (BRIEF 8)', () => {
     expect(integer.textContent?.indexOf('−')).toBe(0);
     const incoming = render(<Money value="2250" flow="in" />);
     const int2 = incoming.container.querySelector('.mds-money-integer')!;
-    expect(int2.textContent).toBe('+2,250');
-    expect(int2.textContent?.indexOf('+')).toBe(0);
+    expect(int2.textContent).toBe('2,250');
+    expect(int2.textContent?.indexOf('+')).toBe(-1);
   });
 
   it('renders the debt forms without a sign (BRIEF 8)', () => {
     const forYou = render(<Money value={45} debt="forYou" />);
     expect(forYou.container.querySelector('.mds-money-debt')?.textContent).toBe(getMoneyTexts().forYou);
-    expect(digitsOf(forYou.container)).toBe('45');
+    expect(digitsOf(forYou.container)).toBe('45.000');
     // Independently assembled from dictionary parts, not from formatMoney.
     expect(screen.getByText(`${getMoneyTexts().forYou} 45 ${getMoneyTexts().dinar}`)).not.toBeNull();
     const againstYou = render(<Money value={20} debt="againstYou" />);
@@ -69,7 +69,7 @@ describe('Money (BRIEF 8)', () => {
     render(<Money value="12.500" />);
     expect(screen.getByText(`12 ${getMoneyTexts().dinar} ${getMoneyTexts().and}500 ${getMoneyTexts().fils}`)).not.toBeNull();
     render(<Money value="-35" />);
-    expect(screen.getByText(`${getMoneyTexts().minus} 35 ${getMoneyTexts().dinar}`)).not.toBeNull();
+    expect(screen.getByText(`${getMoneyTexts().belowZero}35 ${getMoneyTexts().dinar}`)).not.toBeNull();
   });
 
   it('hides the visual part from the accessibility tree, with words kept aside', () => {
@@ -185,7 +185,7 @@ describe('Money — hidden amounts (BRIEF 23.22)', () => {
         <Money value="45" />
       </AmountVisibilityProvider>,
     );
-    expect(digitsOf(container)).toBe('45');
+    expect(digitsOf(container)).toBe('45.000');
   });
 });
 
@@ -200,45 +200,132 @@ describe('Money.states (BRIEF 9.0)', () => {
   });
 });
 
+describe('Money القرار 85 (MICRO-MONEY-3.0 — ألوان المال)', () => {
+  it('transfer colors terracotta and reads «تحويل …» (§3/§6)', () => {
+    const { container } = render(<Money value="20" direction="transfer" />);
+    expect(container.querySelector('.mds-money--transfer')).not.toBeNull();
+    expect(digitsOf(container)).toBe('20.000');
+    expect(container.querySelector('.mds-visually-hidden')?.textContent).toContain('تحويل 20 دينار');
+  });
+
+  it('loss colors red with NO sign — a positive value the label names (توضيح 1)', () => {
+    const { container } = render(<Money value="140" direction="loss" />);
+    expect(container.querySelector('.mds-money--loss')).not.toBeNull();
+    expect(digitsOf(container)).toBe('140.000');
+    // the reader text comes from the ADJACENT label — the amount reads bare
+    expect(container.querySelector('.mds-visually-hidden')?.textContent).toBe('140 دينار');
+  });
+
+  it('below zero without a direction renders «−» red (§2.2)', () => {
+    const { container } = render(<Money value="-3" />);
+    expect(container.querySelector('.mds-money--below')).not.toBeNull();
+    expect(digitsOf(container)).toBe('−3.000');
+    expect(container.querySelector('.mds-visually-hidden')?.textContent).toBe('تحت الصفر بـ3 دينار');
+  });
+
+  it('a KNOWN ZERO renders ordinary in every case — even with a direction (§2.2)', () => {
+    const { container } = render(<Money value="0" direction="out" />);
+    expect(container.querySelector('.mds-money--out')).toBeNull();
+    expect(container.querySelector('.mds-money--below')).toBeNull();
+    expect(digitsOf(container)).toBe('0.000');
+  });
+
+  it('hidden amounts lose EVERY color — «•••• د» in text-secondary (§6)', () => {
+    const { container } = render(
+      <AmountVisibilityProvider hidden>
+        <Money value="35" direction="in" />
+      </AmountVisibilityProvider>,
+    );
+    expect(container.querySelector('.mds-money--in')).toBeNull();
+    expect(container.querySelector('.mds-money--hidden')).not.toBeNull();
+    expect(digitsOf(container)).toBe('••••');
+  });
+
+  it('§5: the fils ride text-secondary for the ordinary number ALONE — one color when colored', () => {
+    const css = readFileSync(join(__dirname, 'Money.css'), 'utf8');
+    expect(css).toMatch(/\.mds-money \.mds-money-fraction\s*\{[^}]*--mds-color-text-secondary/s);
+    expect(css).toMatch(/\.mds-money--out \.mds-money-fraction,[^}]*color: inherit/s);
+    // the unit «د» is never colored: text-secondary, weight 400 (§5)
+    expect(css).toMatch(/\.mds-money-unit\s*\{[^}]*font-weight: 400/s);
+  });
+
+  it('§8 fix 1: a number above 7 خانات shrinks ONE step — 1,472.000 at lg', () => {
+    const { container } = render(<Money value="1472000" size="lg" />);
+    expect(container.querySelector('.mds-money--shrunk')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'Money.css'), 'utf8');
+    expect(css).toMatch(/\.mds-money--lg\.mds-money--shrunk\s*\{[^}]*--mds-type-title-section-size/s);
+    // 7 خانات exactly (445.250) does NOT shrink — the threshold is > 7
+    const short = render(<Money value="445.250" size="lg" />);
+    expect(short.container.querySelector('.mds-money--shrunk')).toBeNull();
+  });
+
+  it('§8-1 extended (rows/tiles): the md amount above 7 خانats steps to label-strong — «1,472.000 د» never leaves its tile', () => {
+    const { container } = render(<Money value="1472000" size="md" />);
+    expect(container.querySelector('.mds-money--md.mds-money--shrunk')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'Money.css'), 'utf8');
+    expect(css).toMatch(/\.mds-money--md\.mds-money--shrunk\s*\{[^}]*--mds-type-label-strong-size/s);
+    // the row's normal amounts (6-7 خانات: 445.250 و595.500) keep amount-row
+    const normal = render(<Money value="595.500" size="md" />);
+    expect(normal.container.querySelector('.mds-money--shrunk')).toBeNull();
+  });
+
+  it('size hero renders display-hero — the «اسأل» card value (MICRO-ASK-CHAT-1.0 §5.1)', () => {
+    const { container } = render(<Money value="275.750" size="hero" />);
+    expect(container.querySelector('.mds-money--hero')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'Money.css'), 'utf8');
+    // DIAGNOSIS #193: the old 0,1,0 rule lost to the base :not(.mds-number-lg)
+    // rule (0,2,0) — hero rendered 16. The compound selector reaches the
+    // base rule's specificity and sits later in the sheet, so it wins.
+    expect(css).toMatch(/\.mds-money\.mds-money--hero\s*\{[^}]*--mds-type-display-hero-size/s);
+    // and it must appear AFTER the base rule in the sheet (cascade order)
+    const baseIdx = css.indexOf('.mds-money:not(.mds-number-lg)');
+    const heroIdx = css.indexOf('.mds-money.mds-money--hero');
+    expect(heroIdx).toBeGreaterThan(baseIdx);
+    // hero + a long number steps down to number-lg (§8 fix 1)
+    const shrunk = render(<Money value="10697500" size="hero" />);
+    expect(shrunk.container.querySelector('.mds-money--hero.mds-money--shrunk')).not.toBeNull();
+    // the shrunk hero rule sits after the hero rule, so the step-down still wins
+    const shrunkIdx = css.indexOf('.mds-money--hero.mds-money--shrunk');
+    expect(shrunkIdx).toBeGreaterThan(heroIdx);
+  });
+});
+
 describe('Money MANAGE options (MANAGE-COMPONENTS-SPECS §3.1, PLAN-MANAGE MA3)', () => {
   afterEach(() => cleanup());
 
-  it('criterion 3: detailed renders 0 as «0.000 د» (ق3)', () => {
-    const { container } = render(<Money value="0" mode="detailed" />);
+  it('criterion 3 (79ز): 0 renders as «0.000 د» — the ONE shape (ق3)', () => {
+    const { container } = render(<Money value="0" />);
     expect(container.querySelector('.mds-money-integer')?.textContent).toBe('0');
     expect(container.querySelector('.mds-money-fraction')?.textContent).toBe('.000');
     expect(container.querySelector('.mds-money-unit')?.textContent).toBe('د');
   });
 
-  it('compact stays the brief behaviour: 0 carries no fraction', () => {
-    const { container } = render(<Money value="0" />);
-    expect(container.querySelector('.mds-money-fraction')).toBeNull();
-    const { container: c2 } = render(<Money value="12.35" mode="compact" />);
+  it('79ز repeals the old compact: whole amounts carry their .000 now', () => {
+    const { container } = render(<Money value="4" />);
+    expect(container.querySelector('.mds-money-fraction')?.textContent).toBe('.000');
+    const { container: c2 } = render(<Money value="12.35" />);
     expect(c2.querySelector('.mds-money-fraction')?.textContent).toBe('.350');
   });
 
-  it('compact keeps its fraction digits as stored (A13، القرار 25: معيار مال واحد)', () => {
-    // الافتراضي (compact بلا الخيار المهجور): الفلوس كما خُزنت — «.350» لا «.35»
-    const { container } = render(<Money value="12.35" mode="compact" />);
+  it('the fraction rides as stored (A13) and the reader keeps the full words', () => {
+    const { container } = render(<Money value="12.35" />);
     expect(container.querySelector('.mds-money-fraction')?.textContent).toBe('.350');
-    // والعدد الصحيح يبقى بلا كسر
-    const { container: c4 } = render(<Money value="4" mode="compact" />);
-    expect(c4.querySelector('.mds-money-fraction')).toBeNull();
     // وقارئ الشاشة يحتفظ بالكلمات الكاملة
-    const { container: c6 } = render(<Money value="3.500" mode="compact" />);
+    const { container: c6 } = render(<Money value="3.500" />);
     expect(c6.querySelector('.mds-visually-hidden')?.textContent).toBe('3 دينار و500 فلس');
   });
 
-  it('direction: in renders + in the money-in class, out renders − plain (د4)', () => {
+  it('direction: in colors green, out petrol — both unsigned (القرار 85 §8)', () => {
     const { container: cIn } = render(<Money value="35" direction="in" />);
-    expect(cIn.querySelector('.mds-money-integer')?.textContent).toBe('+35');
+    expect(cIn.querySelector('.mds-money-integer')?.textContent).toBe('35');
     expect(cIn.querySelector('.mds-money--in')).not.toBeNull();
     const { container: cOut } = render(<Money value="35" direction="out" />);
-    expect(cOut.querySelector('.mds-money-integer')?.textContent).toBe('−35');
+    expect(cOut.querySelector('.mds-money-integer')?.textContent).toBe('35');
+    expect(cOut.querySelector('.mds-money--out')).not.toBeNull();
     expect(cOut.querySelector('.mds-money--in')).toBeNull();
-    // The screen reader says داخل/خارج (§3.1-3).
-    expect(cIn.querySelector('.mds-visually-hidden')?.textContent).toContain('داخل');
-    expect(cOut.querySelector('.mds-visually-hidden')?.textContent).toContain('خارج');
+    // The screen reader says دخل/خرج (§6).
+    expect(cIn.querySelector('.mds-visually-hidden')?.textContent).toContain('دخل');
+    expect(cOut.querySelector('.mds-visually-hidden')?.textContent).toContain('خرج');
   });
 
   it('a negative value with a direction renders WITHOUT it (the ≥0 constraint)', () => {
@@ -250,9 +337,9 @@ describe('Money MANAGE options (MANAGE-COMPONENTS-SPECS §3.1, PLAN-MANAGE MA3)'
     warn.mockRestore();
   });
 
-  it('muted keeps the sign, rests the color (ن-خ14)', () => {
+  it('muted rests the color on the unsigned direction form (ن-خ14 + القرار 85)', () => {
     const { container } = render(<Money value="35" direction="in" muted />);
-    expect(container.querySelector('.mds-money-integer')?.textContent).toBe('+35');
+    expect(container.querySelector('.mds-money-integer')?.textContent).toBe('35');
     expect(container.querySelector('.mds-money--muted')).not.toBeNull();
     const css = readFileSync(join(__dirname, 'Money.css'), 'utf8');
     expect(css).toContain('.mds-money--muted {\n  color: var(--mds-color-text-secondary)');
@@ -280,13 +367,14 @@ describe('Money MANAGE options (MANAGE-COMPONENTS-SPECS §3.1, PLAN-MANAGE MA3)'
     expect(cMissing.querySelector('.mds-money-missing')).not.toBeNull();
   });
 
-  it('criterion 2: the in-green never rides the hero (ق2) — scoped away in CSS', () => {
+  it('criterion 2: NO direction color ever rides the hero (القرار 85 §2.6) — scoped away in CSS', () => {
     const css = readFileSync(join(__dirname, 'Money.css'), 'utf8');
-    expect(css).toContain('.mds-hero-surface .mds-money--in {');
+    // The number is ALWAYS white on the dark card — every color yields.
+    expect(css).toContain('.mds-hero-surface .mds-money {');
     expect(css).toContain('color: inherit');
     expect(css).toContain('.mds-hero-surface .mds-money-unknown-text {');
     expect(css).toContain('var(--mds-color-on-anchor-secondary)');
-    // The token itself exists (ن-ر6 = status-done-fg).
+    // The token itself exists (§7: role.money-in = status-done-fg #0E7550).
     const tokens = readFileSync(join(__dirname, '../../tokens/tokens.css'), 'utf8');
     expect(tokens).toContain('--mds-role-money-in: var(--mds-color-status-done-fg)');
   });
@@ -380,5 +468,111 @@ describe('Money ح17 — the value swap (A10, the addendum §5-ب)', () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+});
+
+describe('Money 79(ز)/ف2 — three decimals and grouping ALWAYS (MICRO-POLISH-R2-1.0)', () => {
+  afterEach(() => cleanup());
+
+  it('the default renders «9.000 د» — the fraction exists even at zero fils', () => {
+    const { container } = render(<Money value="9" />);
+    expect(container.querySelector('.mds-money-fraction')?.textContent).toBe('.000');
+    expect(container.querySelector('.mds-money-value')?.textContent).toBe('9.000');
+    expect(container.querySelector('.mds-money-unit')?.textContent).toBe('د');
+  });
+
+  it('«1,472.000 د»: grouping and three decimals together (عليك التي رآها المالك)', () => {
+    const { container } = render(<Money value="1472" />);
+    expect(container.querySelector('.mds-money-value')?.textContent).toBe('1,472.000');
+  });
+
+  it('«0.000 د» — the zero balance is a real balance with full digits', () => {
+    const { container } = render(<Money value="0" />);
+    expect(container.querySelector('.mds-money-fraction')?.textContent).toBe('.000');
+  });
+
+  it('a stored fraction keeps exactly three digits («12.500» stays, «12.35» → «.350»)', () => {
+    const a = render(<Money value="12.500" />);
+    expect(a.container.querySelector('.mds-money-fraction')?.textContent).toBe('.500');
+    const b = render(<Money value="12.35" />);
+    expect(b.container.querySelector('.mds-money-fraction')?.textContent).toBe('.350');
+  });
+
+  it('the negative keeps the real minus with the full digits («−3.000 د»)', () => {
+    const { container } = render(<Money value={-3} />);
+    expect(container.querySelector('.mds-money-value')?.textContent).toBe('−3.000');
+  });
+});
+
+describe('Money unit option (البند 191 — §2.1 MICRO-MONEY-3.0)', () => {
+  afterEach(() => cleanup());
+
+  it('unit="none" drops the «د» span alone — the number and the reader keep their shape', () => {
+    const { container } = render(<Money value="275.750" unit="none" />);
+    expect(container.querySelector('.mds-money-integer')?.textContent).toBe('275');
+    expect(container.querySelector('.mds-money-fraction')?.textContent).toBe('.750');
+    expect(container.querySelector('.mds-money-unit')).toBeNull();
+    // the reader keeps the FULL words with the currency
+    expect(container.querySelector('.mds-visually-hidden')?.textContent).toContain('دينار');
+  });
+
+  it('the default still renders the unit («275.750 د»)', () => {
+    const { container } = render(<Money value="275.750" />);
+    expect(container.querySelector('.mds-money-unit')?.textContent).toBe('د');
+  });
+
+  it('unit="none" drops the unit in the hidden state too — «••••» alone (the day-header form)', () => {
+    const { container } = render(
+      <AmountVisibilityProvider hidden>
+        <Money value="275.750" unit="none" />
+      </AmountVisibilityProvider>,
+    );
+    expect(container.querySelector('.mds-money-visual')?.textContent).toBe('••••');
+    expect(container.querySelector('.mds-money-unit')).toBeNull();
+  });
+
+  it('unit="none" with a direction keeps the meaning\'s color — the header totals may be colored', () => {
+    const { container } = render(<Money value="275.750" direction="in" unit="none" />);
+    expect(container.querySelector('.mds-money--in')).not.toBeNull();
+    expect(container.querySelector('.mds-money-unit')).toBeNull();
+  });
+});
+
+describe('Money — القرار 88 (بطاقات المال §6: fils="small" وsize="inherit")', () => {
+  it('fils="small" rides its own class on the fraction alone (§1: 68%، وزن 500، شفافية 90%)', () => {
+    const { container } = render(<Money value="271.250" fils="small" />);
+    expect(container.querySelector('.mds-money--fils-small')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'Money.css'), 'utf8');
+    const rule = css.match(/\.mds-money--fils-small \.mds-money-fraction \{[^}]*\}/s)?.[0] ?? '';
+    expect(rule).toContain('var(--mds-type-money-fils-small-size)');
+    expect(rule).toContain('var(--mds-type-money-fils-small-weight)');
+    expect(rule).toContain('var(--mds-type-money-fils-small-opacity)');
+    expect(rule).toContain('color: inherit');
+  });
+
+  it('the default keeps decision 85 §5 — the ordinary number\'s fils rest at text-secondary', () => {
+    const { container } = render(<Money value="271.250" />);
+    expect(container.querySelector('.mds-money--fils-small')).toBeNull();
+    expect(container.querySelector('.mds-money .mds-money-fraction')).not.toBeNull();
+  });
+
+  it('size="inherit" carries NO trio of its own — the host slot owns it (§6)', () => {
+    const { container } = render(<Money size="inherit" value="82.500" direction="in" />);
+    const money = container.querySelector('.mds-money')!;
+    expect(money.classList.contains('mds-money--inherit')).toBe(true);
+    // the colors still apply on top: in stays green
+    expect(money.classList.contains('mds-money--in')).toBe(true);
+    const css = readFileSync(join(__dirname, 'Money.css'), 'utf8');
+    const rule = css.match(/\.mds-money\.mds-money--inherit \{[^}]*\}/s)?.[0] ?? '';
+    expect(rule).toContain('font-size: inherit');
+    expect(rule).toContain('font-weight: inherit');
+  });
+
+  it('size="inherit" NEVER auto-shrinks — the tile BAND owns the fit (§2)', () => {
+    const { container } = render(<Money size="inherit" value="112,472.000" />);
+    expect(container.querySelector('.mds-money--shrunk')).toBeNull();
+    // the ladder sizes still shrink as before (§8-1 untouched)
+    const lg = render(<Money size="lg" value="112,472.000" />).container;
+    expect(lg.querySelector('.mds-money--shrunk')).not.toBeNull();
   });
 });

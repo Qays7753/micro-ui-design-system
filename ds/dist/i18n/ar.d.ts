@@ -1212,6 +1212,18 @@ export declare const arBase: {
         readonly kind: "error";
         readonly text: "الميكروفون غير مسموح لمايكرو. فعّله من إعدادات المتصفح.";
     };
+    readonly 'voice.unsupported': {
+        readonly kind: "error";
+        readonly text: "التسجيل غير متاح في هذا المتصفح. اكتب طلبك.";
+    };
+    readonly 'voice.pressToRecord': {
+        readonly kind: "help";
+        readonly text: "اضغط الميكروفون للتسجيل.";
+    };
+    readonly 'ask.voiceHint': {
+        readonly kind: "sentence";
+        readonly text: "المرة القادمة: اضغط مطولاً على شعار مايكرو لتسجّل مباشرة.";
+    };
     readonly 'voice.started': {
         readonly kind: "screen-reader";
         readonly text: "بدأ التسجيل";
@@ -1231,6 +1243,66 @@ export declare const arBase: {
     readonly 'title.voiceInput': {
         readonly kind: "title";
         readonly text: "الإدخال الصوتي";
+    };
+    readonly 'title.microLogo': {
+        readonly kind: "title";
+        readonly text: "حركة الشعار";
+    };
+    readonly 'lab.h.microLogo': {
+        readonly kind: "title";
+        readonly text: "شعار مايكرو المتحرك";
+    };
+    readonly 'microLogo.askButton': {
+        readonly kind: "button";
+        readonly text: "اسأل مايكرو";
+    };
+    readonly 'microLogo.atLabel': {
+        readonly kind: "help";
+        readonly text: "اللحظة بالميلي ثانية";
+    };
+    readonly 'microLogo.pinned': {
+        readonly kind: "button";
+        readonly text: "مثبّت";
+    };
+    readonly 'microLogo.playLive': {
+        readonly kind: "button";
+        readonly text: "حرّر التثبيت";
+    };
+    readonly 'microLogo.reduced': {
+        readonly kind: "button";
+        readonly text: "تقليل الحركة";
+    };
+    readonly 'microLogo.unread': {
+        readonly kind: "button";
+        readonly text: "نقطة غير مقروء";
+    };
+    readonly 'microLogo.splash': {
+        readonly kind: "button";
+        readonly text: "صورة البدء";
+    };
+    readonly 'microLogo.replay': {
+        readonly kind: "button";
+        readonly text: "أعد الحركة";
+    };
+    readonly 'microLogo.restLockup': {
+        readonly kind: "caption";
+        readonly text: "ساكن: الرمز والاسم";
+    };
+    readonly 'microLogo.restSymbol': {
+        readonly kind: "caption";
+        readonly text: "ساكن: الرمز وحده";
+    };
+    readonly 'microLogo.restUnread': {
+        readonly kind: "caption";
+        readonly text: "ساكن: مع غير مقروء";
+    };
+    readonly 'microLogo.pressHint': {
+        readonly kind: "sentence";
+        readonly text: "زر الشريط في المسرح يُضغط فعلاً: اضغطه واستمر لترى press.";
+    };
+    readonly 'microLogo.pressAndHold': {
+        readonly kind: "button";
+        readonly text: "اضغط زر الشريط";
     };
     readonly 'lab.h.voiceInput': {
         readonly kind: "title";
@@ -2799,6 +2871,10 @@ export declare const arBase: {
     readonly 'sr.dinars': {
         readonly kind: "screen-reader";
         readonly text: "دنانير (للأعداد 3–10)";
+    };
+    readonly 'sr.unknownAmount': {
+        readonly kind: "screen-reader";
+        readonly text: "غير معروف";
     };
     readonly 'sr.expand': {
         readonly kind: "screen-reader";
@@ -6638,6 +6714,18 @@ export declare const ar: {
         readonly kind: "title";
         readonly text: "ميزان الدخل والخرج";
     };
+    'lab.h.chartQuad': {
+        readonly kind: "title";
+        readonly text: "أرقام حول رقم";
+    };
+    'lab.h.chartRing': {
+        readonly kind: "title";
+        readonly text: "حلقة المصاريف";
+    };
+    'lab.h.chartTanks': {
+        readonly kind: "title";
+        readonly text: "نسب الإنجاز";
+    };
     'lab.h.chartsCompose': {
         readonly kind: "title";
         readonly text: "تركيب الرسوم";
@@ -8242,6 +8330,18 @@ export declare const ar: {
         readonly kind: "error";
         readonly text: "الميكروفون غير مسموح لمايكرو. فعّله من إعدادات المتصفح.";
     };
+    'voice.unsupported': {
+        readonly kind: "error";
+        readonly text: "التسجيل غير متاح في هذا المتصفح. اكتب طلبك.";
+    };
+    'voice.pressToRecord': {
+        readonly kind: "help";
+        readonly text: "اضغط الميكروفون للتسجيل.";
+    };
+    'ask.voiceHint': {
+        readonly kind: "sentence";
+        readonly text: "المرة القادمة: اضغط مطولاً على شعار مايكرو لتسجّل مباشرة.";
+    };
     'voice.started': {
         readonly kind: "screen-reader";
         readonly text: "بدأ التسجيل";
@@ -8261,6 +8361,66 @@ export declare const ar: {
     'title.voiceInput': {
         readonly kind: "title";
         readonly text: "الإدخال الصوتي";
+    };
+    'title.microLogo': {
+        readonly kind: "title";
+        readonly text: "حركة الشعار";
+    };
+    'lab.h.microLogo': {
+        readonly kind: "title";
+        readonly text: "شعار مايكرو المتحرك";
+    };
+    'microLogo.askButton': {
+        readonly kind: "button";
+        readonly text: "اسأل مايكرو";
+    };
+    'microLogo.atLabel': {
+        readonly kind: "help";
+        readonly text: "اللحظة بالميلي ثانية";
+    };
+    'microLogo.pinned': {
+        readonly kind: "button";
+        readonly text: "مثبّت";
+    };
+    'microLogo.playLive': {
+        readonly kind: "button";
+        readonly text: "حرّر التثبيت";
+    };
+    'microLogo.reduced': {
+        readonly kind: "button";
+        readonly text: "تقليل الحركة";
+    };
+    'microLogo.unread': {
+        readonly kind: "button";
+        readonly text: "نقطة غير مقروء";
+    };
+    'microLogo.splash': {
+        readonly kind: "button";
+        readonly text: "صورة البدء";
+    };
+    'microLogo.replay': {
+        readonly kind: "button";
+        readonly text: "أعد الحركة";
+    };
+    'microLogo.restLockup': {
+        readonly kind: "caption";
+        readonly text: "ساكن: الرمز والاسم";
+    };
+    'microLogo.restSymbol': {
+        readonly kind: "caption";
+        readonly text: "ساكن: الرمز وحده";
+    };
+    'microLogo.restUnread': {
+        readonly kind: "caption";
+        readonly text: "ساكن: مع غير مقروء";
+    };
+    'microLogo.pressHint': {
+        readonly kind: "sentence";
+        readonly text: "زر الشريط في المسرح يُضغط فعلاً: اضغطه واستمر لترى press.";
+    };
+    'microLogo.pressAndHold': {
+        readonly kind: "button";
+        readonly text: "اضغط زر الشريط";
     };
     'lab.h.voiceInput': {
         readonly kind: "title";
@@ -9813,6 +9973,10 @@ export declare const ar: {
     'sr.dinars': {
         readonly kind: "screen-reader";
         readonly text: "دنانير (للأعداد 3–10)";
+    };
+    'sr.unknownAmount': {
+        readonly kind: "screen-reader";
+        readonly text: "غير معروف";
     };
     'sr.fils': {
         readonly kind: "screen-reader";

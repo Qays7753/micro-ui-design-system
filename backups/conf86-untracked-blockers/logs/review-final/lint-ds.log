@@ -1,0 +1,10 @@
+
+> @micro/ds@0.1.0 lint
+> eslint src && stylelint "src/**/*.css" --max-warnings 0
+
+
+/home/z/my-project/ds/src/components/HeroSurface/HeroSurface.tsx
+  84:3  warning  React Hook useLayoutEffect contains a call to 'setWide'. Without a list of dependencies, this can lead to an infinite chain of updates. To fix this, pass [glyph, whole, cents] as a second argument to the useLayoutEffect Hook  react-hooks/exhaustive-deps
+
+✖ 1 problem (0 errors, 1 warning)
+

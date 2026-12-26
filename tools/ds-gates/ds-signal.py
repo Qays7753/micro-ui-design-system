@@ -69,6 +69,17 @@ SIGNAL_JS = """
     // scope — its svg is the origin's own frozen drawing, not the
     // generated master group (a first-agent file; not edited here).
     if (el.closest('.mds-guest-mark')) return true;
+    // R6 (micro-r6، القرار 93، 25/12/2026): شعار مايكرو الجديد — الرسم
+    // نفسه هو الشعار (أربعة قطع واسم)، والنسخة الحرفية بلا أي id
+    // (src/lib/micro-logo/art.tsx: «مطابق للملف، وبلا أي id»)، فربط
+    // الإعفاء برسمه عبر صنف الـsvg نفسه (mds-micro-logo-symbol) داخل
+    // حوامل الشعار وحدها — الجذر والفتح وطبقة الانتقال — كما رُبط
+    // القديم بمجموعة #micro-symbol-master-2. الشعار شعارٌ أينما رسمته
+    // المكتبة (هذا هو عقد الإعفاء أعلاه).
+    if (el.closest('.mds-micro-logo, .mds-micro-logo-opening, .mds-micro-logo-moving, .mds-micro-logo-layer')) {
+      const svgM = el.ownerSVGElement || (el.tagName && el.tagName.toLowerCase() === 'svg' ? el : null);
+      return !!svgM && !!svgM.classList.contains('mds-micro-logo-symbol');
+    }
     if (!el.closest('.mds-ask-button, .mds-ask-answer-symbol, .mds-ask-thinking-symbol, .mds-ask-about-this, .mds-ask-panel-symbol')) return false;
     const svg = el.ownerSVGElement || (el.tagName && el.tagName.toLowerCase() === 'svg' ? el : null);
     return !!svg && !!svg.querySelector('#micro-symbol-master-2');
@@ -81,7 +92,15 @@ SIGNAL_JS = """
   // BANNED (proven by the bad fixture: a non-chart svg with a signal
   // fill still fails m18/m20).
   const CHART_ROOTS = '.mds-chart-line-svg, .mds-chart-bars, .mds-chart-compare, .mds-chart-stacked, .mds-chart-ranked';
+  // القرار 91 (25/12/2026): رسوم chart-kit بلا svg — ChartQuad أعمدتها وChartRing
+  // أجزاؤها وعيّنتها (swatch) وChartTanks سوائلها وموجها spans/svg داخل
+  // جذورها وحدها، حبر بيانات §8.0 على حقل الرسم (status-neutral-bg/track —
+  // ملف النموذج نفسه §2.4/§2.5/§2.6 كما نُسخ حرفياً)، لا إشارة واجهة.
+  // الإعفاء يُلحق جذور الرسم الثلاثة بالقائمة نفسها حرفياً: عنصر داخل
+  // أحدها وحده يُعفى؛ وكل svg آخر وكل عنصر خارجها يبقى خاضعاً كما هو.
+  const CHART_HTML_ROOTS = '.mds-chart-quad, .mds-chart-ring, .mds-chart-tanks';
   const isChartData = (el) => {
+    if (el.closest && el.closest(CHART_HTML_ROOTS)) return true;
     const tag = el.tagName.toLowerCase();
     if (tag !== 'svg' && !(el.ownerSVGElement)) return false;   // svg elements only
     return !!el.closest(CHART_ROOTS);

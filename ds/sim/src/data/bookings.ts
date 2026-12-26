@@ -1151,7 +1151,7 @@ export const BOOKINGS_BY_STATE: Record<BookingState, Booking | undefined> = {
 
 /** اسم المشروع من معرّفه (بيانات المحاكاة نفسها). */
 function projectNameOf(b: Booking): string {
-  return b.project === 'yasmine' ? 'ورشة الياسمين' : 'صالون لمسة';
+  return b.project === 'yasmine' ? 'Zman Greens' : 'صالون لمسة';
 }
 
 /** نص سبب «لدى الإدارة» (ص12/س8 — «ثم:» في الشرح). */

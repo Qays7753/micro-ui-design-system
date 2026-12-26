@@ -68,7 +68,7 @@ async function openPricingTool() {
   await act(async () => {
     await new Promise((r) => setTimeout(r, 300));
   });
-  await press(screen.getByText('ورشة الياسمين للخياطة'));
+  await press(screen.getByText('Zman Greens'));
   const barBadge = document.querySelector('[data-sim-bar] [data-sim-version]')!;
   await act(async () => {
     fireEvent.pointerDown(barBadge, { pointerId: 1 });
@@ -577,7 +577,7 @@ describe('أدواتي-1 — إقفال معايير القسم 7', () => {
     await act(async () => {
       await new Promise((r) => setTimeout(r, 60));
     });
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     await press(screen.getByRole('button', { name: 'القائمة' }));
     await screen.findByText('مشاريعي');
     // إخفاء المبالغ شغّال (المفتاح هو الصف نفسه).

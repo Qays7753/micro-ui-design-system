@@ -1,0 +1,89 @@
+/*
+ * LedgerRow.css — MANAGE-SPECS 2.7. Every value is a token reference;
+ * no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* A grid row (two columns: the text grows, the amount fits) — the ds-dup
+   discipline: OrderRow owns the twin flex row. The amount's 50% cap lives
+   in the TRACK as fit-content(): a percentage max-inline-size on the
+   grid ITEM of an auto track is cyclic (the track sizes the item that
+   sizes the track), and Chromium resolves it to garbage — the amount cell
+   measured 9px/14px while the Money inside painted 42px/52px (the «LedgerRow
+   amount overflow» the second agent recorded for agent 1 in their finance
+   compose page), while WebKit tolerated the cycle at 41px/50px.
+   fit-content(calc(50% - gap)) hugs the amount's content and never exceeds
+   half the row, identically on both engines (post-fix probe: chromium
+   42px/52px = webkit 41px/50px, zero cell overflow, text column intact). */
+.mds-ledger-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) fit-content(calc(50% - var(--mds-layout-row-gap)));
+  align-items: center;
+  gap: var(--mds-layout-row-gap);
+  min-block-size: var(--mds-size-row-with-mark);
+  padding-inline: var(--mds-layout-row-padding-inline);
+  padding-block: var(--mds-layout-row-padding-block);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* A7 (`mark`†): the opted-in mark becomes the grid's FIRST column — the
+   ObjectRow 72 anatomy (mark → text → amount); the amount's own
+   fit-content track keeps its cap untouched. */
+.mds-ledger-row--with-mark {
+  grid-template-columns: auto minmax(0, 1fr) fit-content(calc(50% - var(--mds-layout-row-gap)));
+  /* القرار 75(أ): the divider lead this row hands its list surface —
+     the line starts after the 44 mark + its gap (the row-divider-inset
+     token pair's mark value), at the text's own start. The bare row
+     hands 0 (the Surface rule's fallback): its line starts at its own
+     text. */
+  --mds-row-divider-lead: calc(
+    var(--mds-layout-row-divider-inset-44) + var(--mds-layout-row-gap)
+  );
+}
+
+.mds-ledger-row--pressed {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-ledger-row-text {
+  display: grid;
+  row-gap: var(--mds-layout-row-line-gap);
+  min-inline-size: 0;
+}
+
+/* The first line: the title (one line, ellipsized) with the cancelled
+   badge 8 after it. */
+.mds-ledger-row-first {
+  display: inline-flex;
+  vertical-align: middle;
+  align-items: center;
+  gap: var(--mds-space-8);
+  min-inline-size: 0;
+}
+
+.mds-ledger-row-title {
+  color: var(--mds-color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-inline-size: 0;
+  justify-self: start;
+}
+
+.mds-ledger-row-first .mds-status-badge {
+  flex: none;
+}
+
+.mds-ledger-row-caption {
+  color: var(--mds-color-text-secondary);
+  min-inline-size: 0;
+}
+
+.mds-ledger-row-caption-part {
+  display: inline;
+}
+
+/* The amount at the END: its cap is the track's fit-content() above —
+   the old max-inline-size on this item was the cyclic percentage that
+   broke Chromium's track sizing (see the row rule's comment). The item
+   itself carries no sizing rule: auto-placement in column 2 and the
+   track's fit-content() own its geometry. */

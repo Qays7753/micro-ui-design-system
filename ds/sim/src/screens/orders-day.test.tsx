@@ -62,7 +62,7 @@ async function ownerOrders() {
       <App />
     </SimProvider>,
   );
-  await press(screen.getByText('ورشة الياسمين للخياطة'));
+  await press(screen.getByText('Zman Greens'));
   const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'الطلبات')!;
   await press(tab);
   // انتظار جاهزية الشاشة نفسها (انتقال التبويب يركّبها بعد اللمسة) —
@@ -165,10 +165,10 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
     // بند نصي بسعر، ثم غداً، ثم اسم العميل، ثم «حفظ».
     await press(screen.getByRole('button', { name: 'إضافة منتج' }));
     const search = (await screen.findByPlaceholderText('اكتب اسم المنتج أو الوصف')) as HTMLInputElement;
-    fireEvent.change(search, { target: { value: 'فستان سهرة' } });
-    // مطابقة تامة: يوم الـ15 طلباً أضاف وصفاً سابقاً «فستان سهرة مطرز —
-    // قصّ حر» فيقترح أيضاً عند البحث — نريد وصف البذرة نفسه
-    await press(screen.getByRole('button', { name: 'فستان سهرة' }));
+    fireEvent.change(search, { target: { value: 'شمعة معطرة' } });
+    // مطابقة تامة: وصف سابق من نوفمبر وطلبات يوم الـ15 معاً — نضغط
+    // وصف البذرة نفسه
+    await press(screen.getByRole('button', { name: 'شمعة معطرة — قارورة كونكريت' }));
     const priceField = screen.getByLabelText(/سعر البيع للوحدة/) as HTMLInputElement;
     fireEvent.change(priceField, { target: { value: '45' } });
     await press(screen.getByRole('button', { name: 'حفظ' }));
@@ -182,7 +182,7 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
     // نفسه — بند 183: «1 قطعة فستان سهرة») والسطر الثاني اسم العميل
     // ثم رقم الطلب. البحث يجده باسم العميل كما كان.
     await switchView('list');
-    expect(screen.getAllByText('1 قطعة فستان سهرة').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('1 قطعة شمعة معطرة — قارورة كونكريت').length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/سلمى الحوراني · طلب/).length).toBeGreaterThanOrEqual(1);
   });
 
@@ -257,7 +257,7 @@ test('المجموعة 2: اختيار يوم من الشبكة يبدّل طل�
         <App />
       </SimProvider>,
     );
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     // المجموعة 3: التبديل من لوحة الحساب (مربع الحساب → مشاريعي)
     await press(screen.getByRole('button', { name: 'القائمة' }));
     await screen.findByText('مشاريعي');

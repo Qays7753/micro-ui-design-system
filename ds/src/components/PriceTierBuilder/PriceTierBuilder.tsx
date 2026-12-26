@@ -358,10 +358,9 @@ export function PriceTierBuilder({
   const tailOpen = !fromModel && tiers.length > 0 && tiers[tiers.length - 1]?.to === undefined;
   const classes = [
     'mds-price-tier',
-    /* The state modifier rides the non-idle states only (its CSS rules
-     * are real; idle is the unmodified base — the registry's rule). */
-    state !== 'idle' ? `mds-price-tier--${state}` : '',
-    disabled ? 'mds-price-tier--disabled' : '',
+    /* الحارس (فحص المكوّنات 25/12/2026): صنفا الحالة والتعطيل على الجذر
+     * كانا ميتين — لا قاعدة لهما في CSS قط (الأشكال الحية على الأبناء:
+     * price-tier-loading/-skeleton عند التحميل) — فحُذفا. */
     className,
   ]
     .filter(Boolean)
@@ -417,7 +416,7 @@ export function PriceTierBuilder({
                   <span className="mds-price-tier-row-text mds-type-body-strong">
                     {rangeTitle(tier)}
                   </span>
-                  <Money value={tier.price} mode={fromModel ? 'detailed' : undefined} />
+                  <Money value={tier.price} />
                 </button>
                 {rowError(index) ? (
                   <span className="mds-price-tier-row-error mds-type-caption">{rowError(index)}</span>

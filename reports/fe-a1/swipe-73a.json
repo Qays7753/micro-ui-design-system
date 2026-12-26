@@ -1,0 +1,26 @@
+{
+ "before": {
+  "collapsed": false,
+  "weeks": 5,
+  "stored": "month",
+  "selectedWeekHasSelected": false
+ },
+ "after_up": {
+  "collapsed": true,
+  "weeks": 1,
+  "stored": "week",
+  "selectedWeekHasSelected": true
+ },
+ "after_down": {
+  "collapsed": false,
+  "weeks": 5,
+  "stored": "month",
+  "selectedWeekHasSelected": false
+ },
+ "after_reload": {
+  "collapsed": true,
+  "weeks": 1,
+  "stored": "week",
+  "selectedWeekHasSelected": true
+ }
+}

@@ -58,6 +58,7 @@ import type { Debt, Delivery, Movement, Order } from '../data/types';
 import { dateDisplay, filsToMoneyString, time12 } from '../format';
 import { useSim, useSimDispatch } from '../state/store';
 import type { SimState } from '../state/types';
+import { askVoiceLongPress } from '../ask/voice';
 import { MARKET_BROWSE_SCREENS } from '../state/types';
 import type { Screen } from '../state/types';
 import { useLiveExpiry } from '../motion/useLiveExpiry';
@@ -361,6 +362,7 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore, barAct
                 <AskButton
                   selected={ui.askUnread}
                   onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
+                  onLongPress={() => askVoiceLongPress(dispatch)}
                   showLabel={false}
                   invite={ui.inviteArmed}
                   inviteAllowed={() => ui.sheet === null && ui.askPending === null}

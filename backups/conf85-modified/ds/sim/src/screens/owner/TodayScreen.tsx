@@ -1,0 +1,506 @@
+/**
+ * TodayScreen — «مشروعي الآن» بالنصف العلوي الموحد (MAIN-SCREENS-1.1
+ * §2.1/2.3 — ج-محاكاة 1): الشريط الرئيسي (مربع الحساب)، ثم HeroSurface
+ * «مبيعات اليوم» (فرق أمس · رابط الحركات، وخط 14 يومًا)، ثم شبكة العمليات
+ * الأربع و«بيع» مميزة (§3.3)، ثم المحتوى — بلا PageHeader (§1.2).
+ * القرار 75 (الترتيب): ما ينتظر قراراً قبل ما يُقرأ — بطاقة الموقف إن
+ * وُجدت ثم «يحتاجك» والمتأخرة، ثم «رصيدك» خليتا P3 (ج.1) ثم «طلبات
+ * اليوم والغد» سطح واحد بعنواني «اليوم» و«غداً» (ج.2)، بلا بلاطات (ق2).
+ * كل المكوّنات من المكتبة: لا يُبتدع بدل.
+ */
+import {
+  BalanceRow,
+  Button,
+  DeltaDownIcon,
+  DeltaUpIcon,
+  HeroSurface,
+  InsightsIcon,
+  MetricSmall,
+  NextActionCard,
+  ObjectRow,
+  OrderRow,
+  Section,
+  Surface,
+  ToolsIcon,
+  pluralAr,
+  useAmountVisibility,
+} from '@micro/ds';
+import { useSim, useSimDispatch } from '../../state/store';
+import {
+  ContextBarShell,
+  QuoteExpiry,
+  QuickActionsGrid,
+  moneyText,
+  todayNeedsAfterManag,
+  projectView,
+} from '../parts';
+import { DEBT_KIND_WORDS, FUNDS, SIM_TODAY, debtAgeWord, fundBalance, orderStatusOf, totalBalance } from '../../data';
+import { dateDisplay, time12 } from '../../format';
+import { NOW_SECTIONS } from '../../texts';
+import { orderSearchText } from '../barSearch';
+
+/** كلمات الحالات الخمس ونغماتها (ج6: كل حالة شارة بأيقونة نغمتها —
+ *  النغمات نفسها في شاشة الطلبات §4.1: «مجدول» info بأيقونتها لا نص
+ *  رمادي محايد). */
+const STATUS_WORDS: Record<string, { label: string; tone: 'info' | 'problem' | 'waiting' | 'done' | 'neutral' }> = {
+  scheduled: { label: 'مجدول', tone: 'info' },
+  overdue: { label: 'متأخر', tone: 'problem' },
+  deliveredUnpaid: { label: 'مُسلّم – بانتظار الدفع', tone: 'waiting' },
+  completed: { label: 'مكتمل', tone: 'done' },
+  cancelled: { label: 'ملغى', tone: 'neutral' },
+};
+
+/** سطر الموعد لبطاقة يحتاجك (نفس صياغة شاشة الطلبات) — أرقام غربية DD/MM/YYYY (ف-ح4). */
+function appointmentLine(o: { dueDate: string | null; time: string | null }): string {
+  const t = o.time ? time12(o.time) : null;
+  if (o.dueDate === SIM_TODAY) return t ? `التسليم اليوم ${t}` : 'التسليم اليوم';
+  const tomorrow = new Date(`${SIM_TODAY}T00:00:00Z`);
+  tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
+  if (o.dueDate === tomorrow.toISOString().slice(0, 10)) return t ? `التسليم غداً ${t}` : 'التسليم غداً';
+  const d = o.dueDate ? dateDisplay(o.dueDate) : null;
+  if (d && t) return `التسليم ${d} · ${t}`;
+  if (d) return `التسليم ${d}`;
+  return t ? `التسليم ${t}` : '';
+}
+
+/** غد اليوم المثبت — «طلبات اليوم والغد» تنظر إلى اليوم وغده فقط. */
+function tomorrowIso(today: string): string {
+  const d = new Date(`${today}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString().slice(0, 10);
+}
+
+/** سطر مصدر بطل «مشروعي الآن» (2.3: «من 32 حركة» رابط) — عدّ مانج الصحيح. */
+function TODAY_SOURCE(count: number): string {
+  if (count === 0) return 'لا حركات اليوم';
+  if (count === 1) return 'من حركة واحدة';
+  if (count === 2) return 'من حركتين';
+  if (count <= 10) return `من ${count} حركات`;
+  return `من ${count} حركة`;
+}
+
+/** ف-ب1: صف واحد بلا سطح واحد له — يُرسم مباشرة (بطاقة موقف لها سببها). */
+function RowsOrBare({ count, surface, bare }: { count: number; surface: React.ReactNode; bare: React.ReactNode }) {
+  return count >= 2 ? <>{surface}</> : <>{bare}</>;
+}
+
+export function TodayScreen() {
+  const state = useSim();
+  const dispatch = useSimDispatch();
+  // ب5/د5 — إخفاء المبالغ يسري على كل رقم مالي في الشاشة (23.22).
+  const { hidden } = useAmountVisibility();
+  const hide = (fils: number): string => (hidden ? '••••' : moneyText(fils));
+
+  const view = projectView(state);
+  const viewOrders = view.orders;
+
+  // الأزرار السريعة تفتح ورقة الحركة بمفتاح العملية (C-07 بأ7).
+  // القرار 80ب — «بيع» في الأفعال السريعة يفتح نموذج «بيع أو طلب»
+  // P-60 (لا ورقة الحركة العامة — ملاحظة المالك). البقية كما كانت.
+  const quick = (value: string) =>
+    dispatch({ type: 'ui/openSheet', id: value === 'sale' ? 'saleOrder' : `movement:${value}` });
+
+  // MAIN-SCREENS 2.3 (P-10) — بطل «مبيعات اليوم»: مبيعات اليوم الحية
+  // (حركات البيع المسجّلة اليوم)، وفرقها عن أمس، وسطر المصدر يعدّ حركات
+  // اليوم (الرابط يفتح الحركات)، والخط الصغير مبيعات آخر 14 يومًا.
+  const daySales = (iso: string) =>
+    view.movements
+      .filter((m) => m.saved && m.date === iso && m.type === 'in' && m.op === 'sale')
+      .reduce((s, m) => s + m.amount, 0);
+  const yesterdayIso = (() => {
+    const d = new Date(`${SIM_TODAY}T00:00:00Z`);
+    d.setUTCDate(d.getUTCDate() - 1);
+    return d.toISOString().slice(0, 10);
+  })();
+  const todaySales = daySales(SIM_TODAY);
+  const yesterdaySales = daySales(yesterdayIso);
+  const salesDiff = todaySales - yesterdaySales;
+  const salesPercent = yesterdaySales === 0 ? null : Math.round((Math.abs(salesDiff) / yesterdaySales) * 100);
+  const salesUp = salesDiff >= 0;
+  const todayMovementsCount = view.movements.filter((m) => m.saved && m.date === SIM_TODAY).length;
+  const salesSpark = (() => {
+    const out: number[] = [];
+    const start = new Date(`${SIM_TODAY}T00:00:00Z`);
+    for (let i = 13; i >= 0; i--) {
+      const d = new Date(start);
+      d.setUTCDate(start.getUTCDate() - i);
+      out.push(daySales(d.toISOString().slice(0, 10)) / 1000);
+    }
+    return out;
+  })();
+
+  // القسم مانج الفارغ يختفي كله (مانج 3.6) — فالأقسام تُبنى من بيانات حية.
+  // S3 (K1.3): البحث المعتمد من مربع الشريط يفلتر طلبات الشاشة وقوائمها
+  // (نص الطلب المشترك نفسه — orderSearchText)؛ الأقسام الفارغة تختفي
+  // كعادتها (مانج 3.6) ولا يبقى إلا ما طابقه البحث.
+  const searchQuery = state.ui.search.trim();
+  const orderMatches = (o: { id: string; customer: string; content: string }) =>
+    !searchQuery || orderSearchText(o).includes(searchQuery);
+  const todayAndTomorrow = viewOrders
+    .filter((o) => orderStatusOf(o) === 'scheduled' && (o.dueDate === SIM_TODAY || o.dueDate === tomorrowIso(SIM_TODAY)))
+    .filter(orderMatches)
+    .sort((a, b) => (a.dueDate + (a.time ?? '')).localeCompare(b.dueDate + (b.time ?? '')));
+  const overdueOrders = viewOrders.filter((o) => orderStatusOf(o) === 'overdue').filter(orderMatches);
+  const openReceivables = view.debts.filter((d) => d.side === 'forYou' && !d.settled);
+  const overdueReceivables = openReceivables.filter((d) => d.overdue)
+    .filter((d) => !searchQuery || d.party.includes(searchQuery));
+  // القرار 75 (ج.2): مجموعتا اليوم وغد داخل السطح الواحد — حتى 3 صفوف
+  // لكل يوم ثم «الكل» ← «الطلبات».
+  const todayOrders = todayAndTomorrow.filter((o) => o.dueDate === SIM_TODAY);
+  const tomorrowOrders = todayAndTomorrow.filter((o) => o.dueDate !== SIM_TODAY);
+  // القرار 75 (ج.1): خليتا «رصيدك» — الإجمالي وعدد الصناديق، ومستحقاتك
+  // وعدّ المتأخر منها («متأخر واحد» في بذرة البيانات — د2).
+  const forYouTotal = openReceivables.reduce((s, d) => s + d.remaining, 0);
+  const overdueLine = overdueReceivables.length === 0
+    ? 'لا متأخر'
+    : pluralAr(overdueReceivables.length, { zero: 'لا متأخر', one: 'متأخر واحد', two: 'متأخران', few: 'متأخرة', many: 'متأخراً' });
+
+  // «يحتاجك» لجانب التوصيل وحده (العرض الساري ومقترح التعذّر والناقص).
+  // S3: يُفلتر بالبحث المعتمد كذلك (نص سطره هو نصه في سجلّ البحث).
+  const needs = todayNeedsAfterManag(state)
+    .filter((n) => !searchQuery || n.line.includes(searchQuery));
+  const visibleNeeds = needs.slice(0, 3);
+
+  // و-1/أ14: بطاقة الموقف (الرصيد السالب) هي سطح التركيز حين تُرى —
+  // وإلا فأول قسمَي المتأخرة يأخذه (سطح تركيز واحد في الشاشة، ف-ل2).
+  const situation = view.movements.some((m) => m.saved)
+    && FUNDS.some((f) => fundBalance(view.movements, f.id) < 0);
+  const focusFirstOverdue = !situation;
+  // ف-ل3 (مع و-1): إن لم تُرَ بطاقة موقف ولا سطح متأخرة (الصف المتأخر الوحيد
+  // يُرسم بلا سطح — استثناء ف-ب1/ر-09) والشاشة فيها قسم needs-you بعناصر،
+  // فرصيدك (قسم now الأعلى وdata-primary — ج-2 تسمح بالتركيز على now)
+  // يأخذ سطح التركيز — الشاشة المحورية لا تبقى بلا لون.
+  const overdueSurfaceFocused = !situation
+    && (overdueOrders.length >= 2 || (overdueOrders.length === 0 && overdueReceivables.length >= 2));
+  const focusBalance = !situation && !overdueSurfaceFocused && needs.length > 0;
+
+  // ق2 — البلاطات حُذفت من هذه الشاشة؛ تكرارها للرصيد وعدد الطلبات كان
+  // يطيل الشاشة ويمحو التسلسل البصري (ف-ت2/ف-ب4).
+
+  const total = totalBalance(view.movements);
+
+  /* لوحة المؤشرات §2.1/§2.3 (الأمر 12/2026): بطاقة «مبيعات اليوم»
+   * الجديدة بالتصميم المعتمد — الترتيب headline (الاسم 22/600 والفرق في
+   * صف، فالرقم والمصدر، فخط التراكوتا من الصفر «قاعدة المقارنة
+   * الصادقة»، فالفاصل، فالزران). الزران يظهران معاً فقط (لا أحدهما). */
+  /* الجزء 4 (22/12/2026، الوكيل الأول): اللوحة وصلت main (43c8774b —
+   * مساراتها في Router منذ الإنقاذ) وشاشة «أدواتي» وصلت من الرابع
+   * (tools/* كاملة بخمس أدوات حتى IdeaScreen) — فالزران يظهران معاً
+   * الآن. المسارَان مفحوصان في جولة أداة 13 وtouch للجزء 6. */
+  const SHORTCUTS_READY = true;
+
+  return (
+    <div className="sim-screen" data-sim-screen-body="today">
+      {/* MAIN-SCREENS 1.2/2.1: الشريط الرئيسي (مربع الحساب يملأ البداية)،
+          ولا PageHeader — اسم الشاشة في مربع الشريط (القرار 39) وهو h1
+          الوحيد. */}
+      <ContextBarShell variant="main" />
+      <div className="sim-screen__body">
+        {/* 2.3 (P-10) + لوحة المؤشرات §2.1: بطل «مبيعات اليوم» الجديد
+            بترتيب headline — الاسم والفرق في صف، فالرقم والمصدر، فخط
+            التراكوتا من صفر (قاعدة مقارنة صادقة)، فالفاصل، فزرا
+            «المؤشرات» و«أدواتي» (مخفيان حتى تصل الشاشة واللوحة). */}
+        <HeroSurface
+          data-section-kind="now"
+          data-primary=""
+          layout="headline"
+          label="مبيعات اليوم"
+          value={hidden ? '••••' : moneyText(todaySales)}
+          trailing="د"
+          draft={salesSpark}
+          draftScale="zero"
+          direction={
+            <span className="sim-hero-delta">
+              {salesUp ? <DeltaUpIcon /> : <DeltaDownIcon />}
+              <span>
+                {/* §2.2/قرار 14: مع إخفاء المبالغ يختفي الفرق النسبي —
+                    «أعلى من أمس» بلا نسبة، فلا يُعرف هامش الربح. */}
+                {hidden || salesPercent === null
+                  ? salesDiff === 0
+                    ? 'مثل أمس'
+                    : salesUp
+                      ? 'أعلى من أمس'
+                      : 'أدنى من أمس'
+                  : `${salesPercent}% ${salesUp ? 'أعلى' : 'أدنى'} من أمس`}
+              </span>
+            </span>
+          }
+          debt={TODAY_SOURCE(todayMovementsCount)}
+          /* إصلاح جولة المراجعة 0.10.4 (سجل #4): المدخل من «اليوم» forward —
+             كان يفتح «الحركات» بلا prevScreen فيصمت زر الرجوع ورجوع المتصفح
+             يخرج من التطبيق (ui/navigate: sub يتطلب kind:'forward'). */
+          onDismiss={() => dispatch({ type: 'ui/navigate', screen: 'movements', kind: 'forward' })}
+          onChange={(visible) => dispatch({ type: 'amountsHidden/set', hidden: !visible })}
+          actions={SHORTCUTS_READY ? [
+            {
+              /* §2.1: الزر الأول — يُقرأ «لوحة المؤشرات» ويفتحها. */
+              label: 'المؤشرات',
+              srLabel: 'لوحة المؤشرات',
+              icon: <InsightsIcon size={20} />,
+              onPress: () => dispatch({ type: 'ui/navigate', screen: 'indicators', kind: 'forward' }),
+            },
+            {
+              /* §2.1 + قرارات أدواتي: الزر الثاني — «أدواتي» (الاسم المعتمد
+               * في كل مكان) ويفتح شاشة أدواتي. */
+              label: 'أدواتي',
+              icon: <ToolsIcon size={20} />,
+              onPress: () => dispatch({ type: 'ui/navigate', screen: 'tools', kind: 'forward' }),
+            },
+          ] : undefined}
+        />
+        {/* §6.3 بند 10 + §3.3: الإجراءات جزء من الصفحة تحت البطل —
+            شبكة العمليات الأربع و«بيع» مميزة (تفتح ورقة الحركة). */}
+        <QuickActionsGrid onPress={quick} />
+        {/* و-1: بطاقة الموقف الوحيدة إن وُجدت — Surface focus: جملة body +
+            زر ثانوي (mode=focus داخل سطح التركيز، أ14) — هي سطح تركيز
+            الشاشة حين تُرى، فلا يأخذه قسم المتأخرة تحتها. */}
+        {situation ? (
+          <Surface focus className="sim-situation-card">
+            <p className="sim-situation-line">{NOW_SECTIONS.negativeBanner}</p>
+            <Button
+              size="sm"
+              variant="secondary"
+              mode="focus"
+              onPress={() => dispatch({ type: 'ui/openSheet', id: 'recon' })}
+            >
+              {NOW_SECTIONS.startRecon}
+            </Button>
+          </Surface>
+        ) : null}
+        {needs.length ? (
+          <Section
+            label="يحتاجك"
+            data-section-kind="needs-you"
+            onPress={() => dispatch({ type: 'ui/openSheet', id: 'needsYouAll' })}
+          >
+            {/* 3د/ر-09: بطاقتا الفعل (العرض بمقبله والمقترح بأزراره) بطاقتان
+                مبررتان (ف-ب2) — والبقية صفوف داخل سطح واحد: بين الطلبين 24
+                (حشوتا الصف) مقابل 4 داخل الطلب (ف-م5 ≤ 0.5) — والسعر
+                والموعد في ورقة الكائن عند الضغط. */}
+            <div className="sim-cards">
+              {visibleNeeds.filter((item) => item.kind === 'quote' || item.kind === 'proposal').map((item) => {
+                // ت18/ح23 — شارة العرض الحية تحت بطاقة العرض (الطور لا عدّاد).
+                const quoteDelivery = item.kind === 'quote'
+                  ? view.deliveries.find((d) => d.id === item.ref)
+                  : null;
+                const validQuote = quoteDelivery?.quotes.find((q) => q.state === 'valid');
+                const open = () => dispatch({ type: 'ui/openSheet', id: `object:${item.ref}` });
+                // بطاقات يحتاجك الحقيقية حسب نوع العنصر (خريطة needsCard):
+                // العرض والمقترح NextActionCard (S-نقل: QuoteCard
+                // وIssueProposalCard هُجرا — القرار 42)، وطلبات مانج
+                // OrderCard، والمسودة ObjectRow الحقيقي.
+                let card: React.ReactNode;
+                if (item.kind === 'quote') {
+                  // S-نقل (القرار 42، الجزء 20): QuoteCard هُجر — «الخطوة
+                  // التالية» NextActionCard: الفعل الأساسي يفتح ورقة
+                  // الكائن حيث المال والقبول (§4.2 — لا رفض قائمة فلا
+                  // دلالة رفض للعرض في المحاكاة، انتهاؤه بالزمن §5.2).
+                  card = (
+                    <NextActionCard
+                      status={{ label: 'عرض سعر ساري', tone: 'info' }}
+                      label="الخطوة التالية"
+                      sentence={`${quoteDelivery?.driver ?? 'سائق'} ${item.ref}`}
+                      explanation={validQuote ? `عرضه ${moneyText(validQuote.amount)} د` : 'بلا عرض ساري بعد'}
+                      primary={{ label: 'افتح التوصيلة', variant: 'primary', onPress: open }}
+                    />
+                  );
+                } else if (item.kind === 'proposal') {
+                  // S-نقل (القرار 42): IssueProposalCard هُجر — قرار
+                  // «بانتظار قرارك» في NextActionCard (2.2.6).
+                  card = (
+                    <NextActionCard
+                      status={{ label: 'بانتظار قرارك', tone: 'waiting' }}
+                      label="الخطوة التالية"
+                      sentence="مقترح تعذّر ينتظر موافقتك"
+                      primary={{ label: 'وافق', variant: 'primary', onPress: () => dispatch({ type: 'issue/resolve', deliveryId: item.ref, approve: true }) }}
+                      secondary={{ label: 'ارفض', variant: 'text', onPress: () => dispatch({ type: 'issue/resolve', deliveryId: item.ref, approve: false }) }}
+                    />
+                  );
+                }
+                return (
+                  <div key={item.ref} className="sim-card-expiry">
+                    {card}
+                    {item.kind === 'quote' ? <QuoteExpiry expiresInMinutes={validQuote?.expiresInMinutes} /> : null}
+                  </div>
+                );
+              })}
+            </div>
+            {/* الصفوف: المسودات والعناصر الناقصة — سطح واحد (ف-م5). */}
+            {visibleNeeds.some((item) => item.kind !== 'quote' && item.kind !== 'proposal') ? (
+              <Surface>
+                {visibleNeeds.filter((item) => item.kind !== 'quote' && item.kind !== 'proposal').map((item) => {
+                  const open = () => dispatch({ type: 'ui/openSheet', id: `object:${item.ref}` });
+                  if (item.kind === 'draft' || item.kind === 'negativeFund') {
+                    return <ObjectRow key={item.ref} label={item.line} onPress={open} />;
+                  }
+                  const o = viewOrders.find((x) => x.id === item.ref);
+                  const badge = item.kind === 'needsReview'
+                    ? { label: 'يحتاج مراجعة', tone: 'waiting' as const }
+                    : item.kind === 'incomplete'
+                      ? { label: 'بيانات غير مكتملة', tone: 'waiting' as const }
+                      : item.kind === 'deliveredUnpaid'
+                        ? { label: 'مُسلّم – بانتظار الدفع', tone: 'waiting' as const }
+                        : (o ? STATUS_WORDS[orderStatusOf(o)] ?? STATUS_WORDS.scheduled! : STATUS_WORDS.scheduled!);
+                  return (
+                    <OrderRow
+                      key={item.ref}
+
+                      label={o?.customer ?? item.line}
+                      caption={[o?.content ?? item.line.split(' · ')[0] ?? '', `طلب ${item.ref}`, o ? appointmentLine(o) : ''].filter(Boolean)}
+                      status={badge}
+                      onPress={open}
+                    />
+                  );
+                })}
+              </Surface>
+            ) : null}
+          </Section>
+        ) : null}
+        {overdueOrders.length ? (
+          <Section label={NOW_SECTIONS.overdueOrders} data-section-kind="needs-you">
+            {/* و-1/أ14: أول قسمَي المتأخرة يأخذ سطح التركيز إن لم تكن
+                بطاقة موقف فوقه (سطح واحد في الشاشة، ف-ل2). */}
+            <RowsOrBare
+              count={Math.min(overdueOrders.length, 3)}
+              surface={
+                <Surface focus={focusFirstOverdue}>
+                  {overdueOrders.slice(0, 3).map((o) => (
+                    <OrderRow
+                      key={o.id}
+
+                      label={o.customer}
+                      caption={[o.content, `طلب ${o.id}`, o.dueDate ? dateDisplay(o.dueDate)! : '—'].filter(Boolean)}
+                      status={{ label: 'متأخر', tone: 'waiting' }}
+                      onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
+                    />
+                  ))}
+                </Surface>
+              }
+              bare={
+                <Surface><OrderRow
+
+                  label={overdueOrders[0]!.customer}
+                  caption={[overdueOrders[0]!.content, `طلب ${overdueOrders[0]!.id}`, overdueOrders[0]!.dueDate ? dateDisplay(overdueOrders[0]!.dueDate)! : '—'].filter(Boolean)}
+                  status={{ label: 'متأخر', tone: 'waiting' }}
+                  onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${overdueOrders[0]!.id}` })}
+                />
+              </Surface>
+              }
+            />
+          </Section>
+        ) : null}
+        {overdueReceivables.length ? (
+          <Section label={NOW_SECTIONS.overdueReceivables} data-section-kind="needs-you">
+            <RowsOrBare
+              count={Math.min(overdueReceivables.length, 3)}
+              surface={
+                <Surface focus={focusFirstOverdue && !overdueOrders.length}>
+                  {overdueReceivables.slice(0, 3).map((d) => (
+                    <BalanceRow
+                      key={d.id}
+                      label={d.party}
+                      caption={`${DEBT_KIND_WORDS[d.kind]} · ${debtAgeWord(d.since)}`}
+                      amount={moneyText(d.remaining)}
+                      onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${d.id}` })}
+                    />
+                  ))}
+                </Surface>
+              }
+              bare={
+                <Surface><BalanceRow
+                  label={overdueReceivables[0]!.party}
+                  caption={`${DEBT_KIND_WORDS[overdueReceivables[0]!.kind]} · ${debtAgeWord(overdueReceivables[0]!.since)}`}
+                  amount={moneyText(overdueReceivables[0]!.remaining)}
+                  onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${overdueReceivables[0]!.id}` })}
+                />
+              </Surface>
+              }
+            />
+          </Section>
+        ) : null}
+        {/* القرار 75 (الترتيب): «ما ينتظر قراراً قبل ما يُقرأ» — يحتاجك
+            والمتأخرة أولاً ثم «رصيدك» ثم «طلبات اليوم والغد». ج.1:
+            «رصيدك» خليتا P3 في سطح واحد — «في الصناديق» (الإجمالي وعدد
+            الصناديق) و«لك وعليك» (مستحقاتك وعدّ المتأخر منها) — بلا
+            صفوف: ما يحتاج قراراً منها في «يحتاجك» أعلاه (المرجع:
+            «تُحذف BalanceRow من هذا السطح»)، وسطرا العدّ أزرار مصدر
+            تفتح «المالية» (المرجع: «والسطح كله يفتح المالية» — بند
+            DIAGNOSIS مفتوح للسطح القابل للضغط كله عند الوكيل الأول)،
+            و«الكل» في رأس القسم كذلك. */}
+        <Section
+          label={NOW_SECTIONS.balance}
+          data-section-kind="data"
+          onPress={() => dispatch({ type: 'ui/navigate', screen: 'finance' })}
+        >
+          {/* ف-ل3: سطح تركيز الرصيد — فقط حين لا بطاقة موقف ولا سطح
+              متأخرة والشاشة فيها needs-you (انظر أعلى: focusBalance). */}
+          <Surface focus={focusBalance}>
+            <div className="sim-p3-cells">
+              <MetricSmall
+                size="sm"
+                label="في الصناديق"
+                value={hide(total)}
+                trailing="د"
+                debt={pluralAr(FUNDS.length, { zero: 'صناديق', one: 'صندوق واحد', two: 'صندوقان', few: 'صناديق', many: 'صندوقاً' })}
+                onDismiss={() => dispatch({ type: 'ui/navigate', screen: 'finance' })}
+              />
+              <MetricSmall
+                size="sm"
+                label="لك وعليك"
+                value={hide(forYouTotal)}
+                trailing="د"
+                debt={overdueLine}
+                onDismiss={() => dispatch({ type: 'ui/navigate', screen: 'finance' })}
+              />
+            </div>
+          </Surface>
+        </Section>
+        {/* القرار 75 (ج.2): «طلبات اليوم والغد» سطح واحد بعنوانين فرعيين
+            داخل السطح — «اليوم» بالتراكوتا (القرار 21) و«غداً» بلون
+            النص الثانوي — حتى 3 صفوف لكل يوم ثم «الكل» ← «الطلبات»
+            (الانتقال باقٍ كما طلب المالك)، والفاصل الرفيع بين صفوف
+            اليوم الواحد من المكتبة (75أ) وبلا فاصل حول العنوان الفرعي
+            (العنصر ليس صفاً فينكسر المبدّل تلقائياً)، والقسم الفارغ
+            بسطر واحد لا EmptyState كبير (اقتراح المرجع #2). */}
+        <Section
+          label={NOW_SECTIONS.todayOrders}
+          data-section-kind="data"
+          onPress={() => dispatch({ type: 'ui/navigate', screen: 'orders' })}
+        >
+          {todayAndTomorrow.length ? (
+            <Surface density="list">
+              {todayOrders.length ? (
+                <div className="mds-type-label sim-day-group sim-day-group--today" role="heading" aria-level={3}>اليوم</div>
+              ) : null}
+              {todayOrders.slice(0, 3).map((o) => (
+                <OrderRow
+                  key={o.id}
+
+                  label={o.customer}
+                  caption={[o.content, `طلب ${o.id}`, o.time ? time12(o.time)! : '—'].filter(Boolean)}
+                  status={{ label: 'مجدول', tone: 'info' }}
+                  onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
+                />
+              ))}
+              {tomorrowOrders.length ? (
+                <div className="mds-type-label sim-day-group" role="heading" aria-level={3}>غداً</div>
+              ) : null}
+              {tomorrowOrders.slice(0, 3).map((o) => (
+                <OrderRow
+                  key={o.id}
+
+                  label={o.customer}
+                  caption={[o.content, `طلب ${o.id}`, o.time ? time12(o.time)! : '—'].filter(Boolean)}
+                  status={{ label: 'مجدول', tone: 'info' }}
+                  onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
+                />
+              ))}
+            </Surface>
+          ) : (
+            <p className="mds-type-caption sim-quiet-line">لا طلبات اليوم ولا غداً.</p>
+          )}
+        </Section>
+      </div>
+    </div>
+  );
+}

@@ -36,6 +36,8 @@ const DRIVER_PHOTO = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/
 /* Domains wing (plan B): one import, rendered as one block after the
    batch-1 sections (the sections join SECTIONS through domainSections). */
 import { domainSections } from './domains';
+/* R6 (micro-r6، القرار 93): صفحة حركة الشعار ومسرح مقارنتها. */
+import { MicroLogoBareStage, MicroLogoSection, microLogoBareParams } from './micro-logo';
 import './app.css';
 
 const FUND_ICONS = {
@@ -120,6 +122,7 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'side-panel', name: t('title.sidePanel') },
   { id: 'notifications-button', name: t('title.notificationsButton') },
   { id: 'ask-button', name: t('title.askButton') },
+  { id: 'micro-logo', name: t('title.microLogo') },
   { id: 'confirm-sheet', name: t('title.confirmSheet') },
   { id: 'checkbox', name: t('lab.h.checkbox') },
   { id: 'radio', name: t('lab.h.radio') },
@@ -1491,6 +1494,11 @@ export function App() {
 
     </>
   );
+
+  /* R6 (القرار 93): وضع مقارنة حركة الشعار — يُعرض فقط بوجود r6scene
+   * في العنوان (?r6scene=...&r6at=...)؛ المختبر وفهرسه لا يتغيران. */
+  const microLogoBare = microLogoBareParams();
+  if (microLogoBare) return <MicroLogoBareStage {...microLogoBare} />;
 
   return (
     <AmountVisibilityProvider hidden={hidden}>
@@ -3761,6 +3769,10 @@ export function App() {
             </Button>
           </div>
         </section>
+
+        {/* ---- MicroLogo (micro-r6، القرار 93): حركة الشعار — كل حركة
+            وكل حالة مع at والتقليل وunread، والساكن كما في الملف ---- */}
+        <MicroLogoSection />
 
         {/* ---- ConfirmSheet (BRIEF 9.3 + 23.24): destructive confirm ---- */}
         <section className="lab-section" id="confirm-sheet">

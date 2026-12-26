@@ -1,0 +1,63 @@
+/*
+ * AskComputedResult.css — BATCH2-SPECS §7.5. Every value is a token
+ * reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* The Surface with the surface-edge border (on the panel's white
+   background): the metric then 8 then the source link. */
+.mds-ask-computed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+}
+
+/* 79 (§6): الرقم أولًا بلا صندوق (ف7) — type.number-lg في text-primary،
+   والسياق caption في text-secondary تحته. */
+.mds-ask-computed-value {
+  color: var(--mds-color-text-primary);
+}
+
+.mds-ask-computed-context {
+  color: var(--mds-color-text-secondary);
+}
+
+/* 79 (§6، ف21): «كيف حُسبت؟» زر نصي بلون brand-text بلا خط تحته —
+   العنصر كله يُضغط. لمس 48 بحشوة سفلية مع هامش معاكس فلا يزحف
+   السطر (م3 نفسها). */
+.mds-ask-computed-link {
+  display: inline-grid;
+  justify-self: start;
+  border: none;
+  background: transparent;
+  padding-block: var(--mds-space-12);
+  margin-block: calc(-1 * var(--mds-space-12) + var(--mds-space-8)) calc(-1 * var(--mds-space-12));
+  padding-inline: 0;
+  font: inherit;
+  cursor: pointer;
+  color: var(--mds-color-brand-text);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-ask-computed-link:active {
+  /* 23.2 (الجنس المحال من جولة 117): الضغط يغيّر الخلفية/الشكل —
+     قناة اللون وحدها (#0E3E46→#0A2F35) لا تلتقطها الأداة؛ تعبئة
+     surface-pressed تصل قناة الخلفية كأزرار المكتبة كلها. */
+  background-color: var(--mds-color-surface-pressed);
+  color: var(--mds-color-brand-anchor-pressed);
+}
+
+.mds-ask-computed-link:disabled {
+  color: var(--mds-color-disabled-fg);
+  text-decoration: none;
+  cursor: default;
+}
+
+.mds-ask-computed-link:disabled:active {
+  color: var(--mds-color-disabled-fg);
+}
+
+/* The way line inside the source sheet. */
+.mds-ask-computed-way {
+  color: var(--mds-color-text-secondary);
+}

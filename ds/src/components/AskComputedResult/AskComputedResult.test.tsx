@@ -27,10 +27,21 @@ describe('AskComputedResult (BATCH2-SPECS §7.5)', () => {
     expect(container.querySelector('.mds-ask-computed')).toBeNull();
   });
 
-  it('the metric + the source link ride inside the bordered surface', () => {
-    render(<AskComputedResult label="مبيعات الأسبوع" value="1,280" items={SOURCE} trailing="د" />);
-    expect(screen.getByText('مبيعات الأسبوع')).not.toBeNull();
+    it('79 (§6 ف3/ف7): NO box and NO «النتيجة» label — the number alone first, the link with no underline', () => {
+    const { container } = render(
+      <AskComputedResult label="مبيعات الأسبوع" value="1,280" items={SOURCE} trailing="د" />,
+    );
+    /* ف3/ف7: لا صندوق ولا عنوان «النتيجة» — الرقم أولًا بلا Surface.
+       الجملة (label) لم تعد تُرسم إطلاقاً؛ جملة السياق caption تحتها. */
+    expect(container.querySelector('.mds-surface')).toBeNull();
+    expect(container.querySelector('.mds-metric')).toBeNull();
+    expect(screen.queryByText('النتيجة')).toBeNull();
+    expect(screen.queryByText('مبيعات الأسبوع')).toBeNull();
+    expect(container.querySelector('.mds-ask-computed-value')?.textContent).toContain('1,280');
     expect(screen.getByRole('button', { name: ar['sr.howCalculated'].text.replace('{label}', 'مبيعات الأسبوع') })).not.toBeNull();
+    /* ف21: «كيف حُسبت؟» بلا خط تحت — brand-text نصي. */
+    const link = container.querySelector('.mds-ask-computed-link') as HTMLElement;
+    expect(link.textContent).toBe(ar['ask.howCalculated'].text);
   });
 
   it('the link opens the source sheet: the way line + the rows', () => {
@@ -39,13 +50,103 @@ describe('AskComputedResult (BATCH2-SPECS §7.5)', () => {
     );
     press(screen.getByRole('button', { name: ar['sr.howCalculated'].text.replace('{label}', 'مبيعات الأسبوع') }));
     expect(screen.getByText(ar['ask.numberSource'].text)).not.toBeNull();
-    expect(screen.getByText(SOURCE.caption)).not.toBeNull();
+    /* 167: caption صار معزول المقاطع (bdi للتواريخ) فالمطابقة
+       تقرأ نص سطر الطريقة كاملًا بدل getByText المجزأ. */
+    const ways = [...container.querySelectorAll('.mds-ask-computed-way')]
+      .map((el) => el.textContent);
+    expect(ways.some((w) => w === SOURCE.caption)).toBe(true);
     expect(container.querySelectorAll('.mds-movement-row').length).toBe(2);
   });
 
-  it('the value renders through the Metric anatomy (number-lg)', () => {
+    it('79 (§6): the value paints in type.number-lg, the context caption under it', () => {
     const { container } = render(<AskComputedResult label="مبيعات الأسبوع" value="1,280" items={SOURCE} />);
-    expect(container.querySelector('.mds-metric')).not.toBeNull();
+    /* ع5 (التصليح 0.20.0): الصنف الحقيقي للنوع هو mds-number-lg (القاعد
+       الأساس) — «mds-type-number-lg» لم يكن له تعريف في المكتبة فرسم
+       الرقم بمقاس النص الموروث بدل number-lg. */
+    expect(container.querySelector('.mds-ask-computed-value.mds-number-lg')).not.toBeNull();
     expect(screen.getByText('1,280')).not.toBeNull();
+    expect(container.querySelector('.mds-ask-computed-context')).not.toBeNull();
+  });
+
+  it('ع5: العزل LTR للرقم وحده، والوحدة أخت خارج العزل يسار الرقم', () => {
+    /* ع5: «د 1,280» بدل «1,280 د» — سبب العيب أن العزل ltr كان يحيط
+       بالرقم ومعه الوحدة فتقلب جهتها في العرض. البنية الصحيحة (كما في
+       Money): الأرقام وحدها داخل bdi dir="ltr"، والوحدة عنصر أخ
+       خارج العزل فتضعها اتجاه السطر يسار الرقم. القياس البصري
+       (موضع «د» يسار الرقم) في مسبار المتصفح scripts-local
+       /a5-probe-ask-unit-order.py — هذا الاختبار يثبت البنية. */
+    const { container } = render(
+      <AskComputedResult label="مبيعات الأسبوع" value="1,280" items={SOURCE} trailing="د" />,
+    );
+    const cluster = container.querySelector('.mds-ask-computed-value')!;
+    const bdi = cluster.querySelector('bdi');
+    expect(bdi).not.toBeNull();
+    expect(bdi!.getAttribute('dir')).toBe('ltr');
+    /* الرقم وحده داخل العزل — الوحدة ليست جزءًا من نصه. */
+    expect(bdi!.textContent).toBe('1,280');
+    const unit = cluster.querySelector('.mds-ask-computed-unit');
+    expect(unit).not.toBeNull();
+    expect(unit!.textContent).toBe('د');
+    /* الوحدة أخت العزل بعده في الشجرة، لا ابنه. */
+    expect(bdi!.nextElementSibling).toBe(unit);
+    /* بلا وحدة (trailing محذوف) لا يُرسم عنصر الوحدة أصلًا. */
+    const { container: bare } = render(
+      <AskComputedResult label="مبيعات الأسبوع" value="1,280" items={SOURCE} />,
+    );
+    expect(bare.querySelector('.mds-ask-computed-unit')).toBeNull();
+  });
+});
+
+describe('AskComputedResult البند 167 (ف21 — عزل التاريخ في سطر السياق)', () => {
+  /* 167: سطر السياق caption نص عار — التاريخ «23/11» يبثوث في RTL
+   * بلا عزل فيفشل 13.21 في كتالوج المختبر (والمحاكاة تمرر النص
+   * نفسه). المكوّن يعزل مقاطع التاريخ تلقائيًا بbdi dir="ltr" —
+   * عزل بيانات أي مضيف مستقبلي لا إصلاح عرض واحد. */
+  it('ف21/167: التاريخ داخل caption يُعرض داخل bdi dir=ltr', () => {
+    const { container } = render(
+      <AskComputedResult
+        label="مبيعات الأسبوع"
+        value="1,280"
+        items={{ caption: 'مجموع حركات «داخل» من 23/11 إلى 29/11', rows: [] }}
+      />,
+    );
+    const ctx = container.querySelector('.mds-ask-computed-context');
+    expect(ctx).not.toBeNull();
+    const dates = ctx!.querySelectorAll('bdi[dir="ltr"]');
+    expect(dates.length).toBe(2);
+    expect(dates[0]!.textContent).toBe('23/11');
+    expect(dates[1]!.textContent).toBe('29/11');
+    /* النص العربي حول العزل يبقى كما هو */
+    expect(ctx!.textContent).toBe('مجموع حركات «داخل» من 23/11 إلى 29/11');
+  });
+
+  it('ف21/167: caption بلا تاريخ يبقى نصًّا واحدًا بلا bdi', () => {
+    const { container } = render(
+      <AskComputedResult
+        label="مبيعات الأسبوع"
+        value="1,280"
+        items={{ caption: 'مجموع حركات «داخل» هذا الشهر', rows: [] }}
+      />,
+    );
+    const ctx = container.querySelector('.mds-ask-computed-context');
+    expect(ctx!.querySelectorAll('bdi').length).toBe(0);
+  });
+});
+
+
+describe('AskComputedResult القرار 85 (§2.6/§8)', () => {
+  it('direction colors the result number through the role tokens; omitted stays ordinary', () => {
+    const { container: cIn } = render(
+      <AskComputedResult label="مبيعات الأسبوع" value="1,472.000" direction="in" trailing="د" items={{ caption: 'كذا', rows: [] }} />,
+    );
+    /* ع5: لون المعنى يركب الرقم داخل العزل — والوحدة خارج العزل فلا
+       تلوّن أبدًا (نمط Money §5). */
+    expect(cIn.querySelector('.mds-ask-computed-value bdi.mds-ask-computed-value--in')).not.toBeNull();
+    const inUnit = cIn.querySelector('.mds-ask-computed-unit');
+    expect(inUnit!.className).not.toContain('mds-ask-computed-value--in');
+    const { container: cLoss } = render(
+      <AskComputedResult label="خسارتك" value="140.000" direction="loss" items={{ caption: 'كذا', rows: [] }} />,
+    );
+    expect(cLoss.querySelector('.mds-ask-computed-value bdi.mds-ask-computed-value--loss')).not.toBeNull();
   });
 });
