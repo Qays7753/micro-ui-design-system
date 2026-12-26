@@ -1,0 +1,14 @@
+{
+ "engine": "webkit",
+ "shots": [],
+ "gate_on_role_screen_before_tap": false,
+ "gate_seen_after_tap_ms": 0,
+ "gate_gone_after_tap_ms": 4272,
+ "after": {
+  "screen": "today",
+  "gate": false,
+  "ask": true
+ },
+ "page_errors": [],
+ "ok": true
+}
