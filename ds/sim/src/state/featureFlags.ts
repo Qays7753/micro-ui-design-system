@@ -33,6 +33,7 @@ export const START_FLOW_READY = false;
  */
 export const MARKET_NEXT_READY = false;
 
+/**
  * شاشات المال الجديدة (أمر المالك 26/12/2026): «هذا الأسبوع»
  * (design-kit/7-finance-week بـChartBalance) والصناديق (9-funds)
  * وتعديل الحركة (8-edit-movement). المفتاح مطفأ على main: لا مدخل
@@ -47,4 +48,3 @@ export const MONEY_NEXT_READY = false;
  * وهو مطفأ معه.
  */
 export const PANEL_NEXT_READY = false;
-

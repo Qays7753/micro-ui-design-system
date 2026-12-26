@@ -583,7 +583,8 @@ describe('SA7أ — the owner screens (§5.1)', () => {
       expect(zeroRow.classList.contains('mds-checkbox--disabled')).toBeTruthy();
       expect(counts.slice(firstZero).every((t) => t === '(0)')).toBe(true);
     }
-    // اختيار قيمة فعالة: يحدّث زر «عرض {N} إعلاناً» بعددها ثم يطبق ويغلق.
+    // اختيار قيمة فعالة: يحدّث زر «اعرض {N} إعلانات» (نص S06 الحي —
+    // viewN في marketParts) بعددها ثم يطبق ويغلق.
     const activeRow = rows.find((r) => !r.className.includes('mds-checkbox--disabled'))!;
     const activeLabel = activeRow.querySelector('.mds-checkbox-label')!.textContent ?? '';
     const activeCount = activeRow.querySelector('.mds-checkbox-count')!.textContent ?? '';
@@ -591,7 +592,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     await act(async () => {
       await new Promise((r) => setTimeout(r, 80));
     });
-    const applyBtn = screen.getAllByRole('button').find((b) => new RegExp(`^عرض .*إعلان`).test(b.textContent ?? ''))!;
+    const applyBtn = screen.getAllByRole('button').find((b) => new RegExp(`^اعرض .*إعلان`).test(b.textContent ?? ''))!;
     expect(applyBtn.textContent).toContain(activeCount.slice(1, -1));
     void activeLabel;
     await press(applyBtn);
