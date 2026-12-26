@@ -1,0 +1,1915 @@
+{
+ "rows": [
+  {
+   "element": "notif.390.morning",
+   "field": "form",
+   "model": "— (لا نموذج في 11؛ الشكل من micro-r4/1 §9)",
+   "build": "بطاقة فوق القائمة 100px: «يومك في Zman Greens» — طلبان اليوم، وفلوس لك تأخرت عند زبون واحد",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.bar",
+   "field": "x",
+   "model": 0,
+   "build": 0,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.bar",
+   "field": "y",
+   "model": 0,
+   "build": 0,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.bar",
+   "field": "w",
+   "model": 390,
+   "build": 390,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.bar",
+   "field": "h",
+   "model": 56,
+   "build": 56,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.bar",
+   "field": "bg",
+   "model": "rgb(232, 236, 239)",
+   "build": "rgb(232, 236, 239)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.back",
+   "field": "x",
+   "model": 330,
+   "build": 330,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.back",
+   "field": "y",
+   "model": 4,
+   "build": 4,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.back",
+   "field": "w",
+   "model": 48,
+   "build": 48,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.back",
+   "field": "h",
+   "model": 48,
+   "build": 48,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.back-tile",
+   "field": "x",
+   "model": 334,
+   "build": 334,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.back-tile",
+   "field": "y",
+   "model": 8,
+   "build": 8,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.back-tile",
+   "field": "w",
+   "model": 40,
+   "build": 40,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.back-tile",
+   "field": "h",
+   "model": 40,
+   "build": 40,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.back-tile",
+   "field": "radius",
+   "model": "12px",
+   "build": "12px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.back-tile",
+   "field": "bg",
+   "model": "rgb(255, 255, 255)",
+   "build": "rgb(255, 255, 255)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.back-tile",
+   "field": "bw",
+   "model": "1px",
+   "build": "1px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.back-tile",
+   "field": "bc",
+   "model": "rgb(213, 220, 224)",
+   "build": "rgb(213, 220, 224)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.title",
+   "field": "x2",
+   "model": 326,
+   "build": 326,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.title",
+   "field": "yc",
+   "model": 28,
+   "build": 28,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.title",
+   "field": "fs",
+   "model": "17px",
+   "build": "17px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.title",
+   "field": "fw",
+   "model": "500",
+   "build": "500",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.title",
+   "field": "col",
+   "model": "rgb(16, 23, 25)",
+   "build": "rgb(16, 23, 25)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.ask",
+   "field": "x",
+   "model": 12,
+   "build": 12,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.ask",
+   "field": "y",
+   "model": 4,
+   "build": 2.5,
+   "diff": 1.5,
+   "ok": true
+  },
+  {
+   "element": "notif.390.ask",
+   "field": "w",
+   "model": 48,
+   "build": 48,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.ask",
+   "field": "h",
+   "model": 48,
+   "build": 48,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.list",
+   "field": "x",
+   "model": 0,
+   "build": 0,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.list",
+   "field": "y",
+   "model": 56,
+   "build": 56,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.list",
+   "field": "w",
+   "model": 390,
+   "build": 390,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.list",
+   "field": "h",
+   "model": 788,
+   "build": 788,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.day",
+   "field": "x",
+   "model": 16,
+   "build": 16,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.day",
+   "field": "y",
+   "model": -11,
+   "build": -11,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.day",
+   "field": "w",
+   "model": 358,
+   "build": 358,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.day",
+   "field": "h",
+   "model": 44,
+   "build": 44,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.day-title",
+   "field": "y",
+   "model": 0,
+   "build": 0,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.day-title",
+   "field": "fs",
+   "model": "15px",
+   "build": "15px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.day-title",
+   "field": "lh",
+   "model": "22px",
+   "build": "22px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.day-title",
+   "field": "fw",
+   "model": "600",
+   "build": "600",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.day-title",
+   "field": "col",
+   "model": "rgb(58, 70, 76)",
+   "build": "rgb(58, 70, 76)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.group",
+   "field": "x",
+   "model": 16,
+   "build": 16,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.group",
+   "field": "y",
+   "model": 33,
+   "build": 33,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.group",
+   "field": "w",
+   "model": 358,
+   "build": 358,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.group",
+   "field": "radius",
+   "model": "20px",
+   "build": "20px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.group",
+   "field": "bg",
+   "model": "rgb(255, 255, 255)",
+   "build": "rgb(255, 255, 255)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.group",
+   "field": "bw",
+   "model": "1px",
+   "build": "1px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.group",
+   "field": "bc",
+   "model": "rgb(213, 220, 224)",
+   "build": "rgb(213, 220, 224)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.media",
+   "field": "x",
+   "model": 311,
+   "build": 311,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.media",
+   "field": "y",
+   "model": 48,
+   "build": 48,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.media",
+   "field": "w",
+   "model": 48,
+   "build": 48,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.media",
+   "field": "h",
+   "model": 48,
+   "build": 48,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.photo",
+   "field": "x",
+   "model": 315,
+   "build": 315,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.photo",
+   "field": "y",
+   "model": 48,
+   "build": 48,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.photo",
+   "field": "w",
+   "model": 44,
+   "build": 44,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.photo",
+   "field": "h",
+   "model": 44,
+   "build": 44,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.photo",
+   "field": "radius",
+   "model": "12px",
+   "build": "12px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.stamp",
+   "field": "x",
+   "model": 310,
+   "build": 310,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.stamp",
+   "field": "y",
+   "model": 75,
+   "build": 75,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.stamp",
+   "field": "w",
+   "model": 22,
+   "build": 22,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.stamp",
+   "field": "h",
+   "model": 22,
+   "build": 22,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.stamp",
+   "field": "radius",
+   "model": "11px",
+   "build": "11px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.stamp",
+   "field": "bg",
+   "model": "rgb(22, 77, 89)",
+   "build": "rgb(22, 77, 89)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.stamp",
+   "field": "bw",
+   "model": "2px",
+   "build": "2px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.stamp",
+   "field": "bc",
+   "model": "rgb(255, 255, 255)",
+   "build": "rgb(255, 255, 255)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.text",
+   "field": "x2",
+   "model": 299,
+   "build": 299,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.text",
+   "field": "y",
+   "model": 48,
+   "build": 48,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.text",
+   "field": "fs",
+   "model": "15px",
+   "build": "15px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.text",
+   "field": "lh",
+   "model": "22px",
+   "build": "22px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.text",
+   "field": "fw",
+   "model": "500",
+   "build": "500",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.text",
+   "field": "col",
+   "model": "rgb(16, 23, 25)",
+   "build": "rgb(16, 23, 25)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.context",
+   "field": "x2",
+   "model": 299,
+   "build": 299,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.context",
+   "field": "fs",
+   "model": "13px",
+   "build": "13px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.context",
+   "field": "lh",
+   "model": "20px",
+   "build": "20px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.context",
+   "field": "col",
+   "model": "rgb(91, 102, 108)",
+   "build": "rgb(91, 102, 108)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.time",
+   "field": "x",
+   "model": 29,
+   "build": 29,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.time",
+   "field": "y",
+   "model": 48,
+   "build": 48,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.time",
+   "field": "fs",
+   "model": "12px",
+   "build": "12px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.time",
+   "field": "lh",
+   "model": "22px",
+   "build": "22px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.time",
+   "field": "col",
+   "model": "rgb(91, 102, 108)",
+   "build": "rgb(91, 102, 108)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.dot",
+   "field": "x",
+   "model": 29,
+   "build": 29,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.dot",
+   "field": "y",
+   "model": 78,
+   "build": 78,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.dot",
+   "field": "w",
+   "model": 10,
+   "build": 10,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.dot",
+   "field": "h",
+   "model": 10,
+   "build": 10,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.dot",
+   "field": "radius",
+   "model": "5px",
+   "build": "5px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.dot",
+   "field": "bg",
+   "model": "rgb(14, 62, 70)",
+   "build": "rgb(14, 62, 70)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.due",
+   "field": "x2",
+   "model": 299,
+   "build": 299,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.due",
+   "field": "y",
+   "model": 6,
+   "build": 6,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.due",
+   "field": "h",
+   "model": 24,
+   "build": 24,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.due",
+   "field": "radius",
+   "model": "6px",
+   "build": "6px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.due",
+   "field": "bg",
+   "model": "rgb(255, 243, 214)",
+   "build": "rgb(255, 243, 214)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.due",
+   "field": "fs",
+   "model": "13px",
+   "build": "13px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.due",
+   "field": "fw",
+   "model": "500",
+   "build": "500",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.due",
+   "field": "col",
+   "model": "rgb(138, 82, 0)",
+   "build": "rgb(138, 82, 0)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.actions",
+   "field": "x2",
+   "model": 299,
+   "build": 299,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.actions",
+   "field": "y",
+   "model": 43,
+   "build": 43,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.actions",
+   "field": "h",
+   "model": 40,
+   "build": 40,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.action-main",
+   "field": "x2",
+   "model": 299,
+   "build": 299,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.action-main",
+   "field": "y",
+   "model": 43,
+   "build": 43,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.action-main",
+   "field": "h",
+   "model": 40,
+   "build": 40,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.action-main",
+   "field": "radius",
+   "model": "12px",
+   "build": "12px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.action-main",
+   "field": "bg",
+   "model": "rgb(14, 62, 70)",
+   "build": "rgb(14, 62, 70)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.action-main",
+   "field": "fs",
+   "model": "14px",
+   "build": "14px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.action-main",
+   "field": "fw",
+   "model": "600",
+   "build": "600",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.action-main",
+   "field": "col",
+   "model": "rgb(255, 255, 255)",
+   "build": "rgb(255, 255, 255)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.action-quiet",
+   "field": "y",
+   "model": 43,
+   "build": 43,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.action-quiet",
+   "field": "h",
+   "model": 40,
+   "build": 40,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.action-quiet",
+   "field": "radius",
+   "model": "12px",
+   "build": "12px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.action-quiet",
+   "field": "bg",
+   "model": "rgb(238, 241, 243)",
+   "build": "rgb(238, 241, 243)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.action-quiet",
+   "field": "fs",
+   "model": "14px",
+   "build": "14px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.action-quiet",
+   "field": "fw",
+   "model": "600",
+   "build": "600",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.action-quiet",
+   "field": "col",
+   "model": "rgb(16, 23, 25)",
+   "build": "rgb(16, 23, 25)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.result",
+   "field": "x2",
+   "model": 299,
+   "build": 299,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.result",
+   "field": "y",
+   "model": 8,
+   "build": 8,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.result",
+   "field": "h",
+   "model": 22,
+   "build": 22,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.result",
+   "field": "fs",
+   "model": "14px",
+   "build": "14px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.result",
+   "field": "fw",
+   "model": "500",
+   "build": "500",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.result",
+   "field": "col",
+   "model": "rgb(14, 117, 80)",
+   "build": "rgb(14, 117, 80)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.footer",
+   "field": "fs",
+   "model": "13px",
+   "build": "13px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.390.footer",
+   "field": "col",
+   "model": "rgb(91, 102, 108)",
+   "build": "rgb(91, 102, 108)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.morning",
+   "field": "form",
+   "model": "— (لا نموذج في 11؛ الشكل من micro-r4/1 §9)",
+   "build": "بطاقة فوق القائمة 100px: «يومك في Zman Greens» — طلبان اليوم، وفلوس لك تأخرت عند زبون واحد",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.bar",
+   "field": "x",
+   "model": 0,
+   "build": 0,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.bar",
+   "field": "y",
+   "model": 0,
+   "build": 0,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.bar",
+   "field": "w",
+   "model": 360,
+   "build": 360,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.bar",
+   "field": "h",
+   "model": 56,
+   "build": 56,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.bar",
+   "field": "bg",
+   "model": "rgb(232, 236, 239)",
+   "build": "rgb(232, 236, 239)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.back",
+   "field": "x",
+   "model": 300,
+   "build": 300,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.back",
+   "field": "y",
+   "model": 4,
+   "build": 4,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.back",
+   "field": "w",
+   "model": 48,
+   "build": 48,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.back",
+   "field": "h",
+   "model": 48,
+   "build": 48,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.back-tile",
+   "field": "x",
+   "model": 304,
+   "build": 304,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.back-tile",
+   "field": "y",
+   "model": 8,
+   "build": 8,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.back-tile",
+   "field": "w",
+   "model": 40,
+   "build": 40,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.back-tile",
+   "field": "h",
+   "model": 40,
+   "build": 40,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.back-tile",
+   "field": "radius",
+   "model": "12px",
+   "build": "12px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.back-tile",
+   "field": "bg",
+   "model": "rgb(255, 255, 255)",
+   "build": "rgb(255, 255, 255)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.back-tile",
+   "field": "bw",
+   "model": "1px",
+   "build": "1px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.back-tile",
+   "field": "bc",
+   "model": "rgb(213, 220, 224)",
+   "build": "rgb(213, 220, 224)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.title",
+   "field": "x2",
+   "model": 296,
+   "build": 296,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.title",
+   "field": "yc",
+   "model": 28,
+   "build": 28,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.title",
+   "field": "fs",
+   "model": "17px",
+   "build": "17px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.title",
+   "field": "fw",
+   "model": "500",
+   "build": "500",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.title",
+   "field": "col",
+   "model": "rgb(16, 23, 25)",
+   "build": "rgb(16, 23, 25)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.ask",
+   "field": "x",
+   "model": 12,
+   "build": 12,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.ask",
+   "field": "y",
+   "model": 4,
+   "build": 2.5,
+   "diff": 1.5,
+   "ok": true
+  },
+  {
+   "element": "notif.360.ask",
+   "field": "w",
+   "model": 48,
+   "build": 48,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.ask",
+   "field": "h",
+   "model": 48,
+   "build": 48,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.list",
+   "field": "x",
+   "model": 0,
+   "build": 0,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.list",
+   "field": "y",
+   "model": 56,
+   "build": 56,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.list",
+   "field": "w",
+   "model": 360,
+   "build": 360,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.list",
+   "field": "h",
+   "model": 724,
+   "build": 724,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.day",
+   "field": "x",
+   "model": 16,
+   "build": 16,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.day",
+   "field": "y",
+   "model": -11,
+   "build": -11,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.day",
+   "field": "w",
+   "model": 328,
+   "build": 328,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.day",
+   "field": "h",
+   "model": 44,
+   "build": 44,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.day-title",
+   "field": "y",
+   "model": 0,
+   "build": 0,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.day-title",
+   "field": "fs",
+   "model": "15px",
+   "build": "15px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.day-title",
+   "field": "lh",
+   "model": "22px",
+   "build": "22px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.day-title",
+   "field": "fw",
+   "model": "600",
+   "build": "600",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.day-title",
+   "field": "col",
+   "model": "rgb(58, 70, 76)",
+   "build": "rgb(58, 70, 76)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.group",
+   "field": "x",
+   "model": 16,
+   "build": 16,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.group",
+   "field": "y",
+   "model": 33,
+   "build": 33,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.group",
+   "field": "w",
+   "model": 328,
+   "build": 328,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.group",
+   "field": "radius",
+   "model": "20px",
+   "build": "20px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.group",
+   "field": "bg",
+   "model": "rgb(255, 255, 255)",
+   "build": "rgb(255, 255, 255)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.group",
+   "field": "bw",
+   "model": "1px",
+   "build": "1px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.group",
+   "field": "bc",
+   "model": "rgb(213, 220, 224)",
+   "build": "rgb(213, 220, 224)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.media",
+   "field": "x",
+   "model": 281,
+   "build": 281,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.media",
+   "field": "y",
+   "model": 48,
+   "build": 48,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.media",
+   "field": "w",
+   "model": 48,
+   "build": 48,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.media",
+   "field": "h",
+   "model": 48,
+   "build": 48,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.photo",
+   "field": "x",
+   "model": 285,
+   "build": 285,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.photo",
+   "field": "y",
+   "model": 48,
+   "build": 48,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.photo",
+   "field": "w",
+   "model": 44,
+   "build": 44,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.photo",
+   "field": "h",
+   "model": 44,
+   "build": 44,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.photo",
+   "field": "radius",
+   "model": "12px",
+   "build": "12px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.stamp",
+   "field": "x",
+   "model": 280,
+   "build": 280,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.stamp",
+   "field": "y",
+   "model": 75,
+   "build": 75,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.stamp",
+   "field": "w",
+   "model": 22,
+   "build": 22,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.stamp",
+   "field": "h",
+   "model": 22,
+   "build": 22,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.stamp",
+   "field": "radius",
+   "model": "11px",
+   "build": "11px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.stamp",
+   "field": "bg",
+   "model": "rgb(22, 77, 89)",
+   "build": "rgb(22, 77, 89)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.stamp",
+   "field": "bw",
+   "model": "2px",
+   "build": "2px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.stamp",
+   "field": "bc",
+   "model": "rgb(255, 255, 255)",
+   "build": "rgb(255, 255, 255)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.text",
+   "field": "x2",
+   "model": 269,
+   "build": 269,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.text",
+   "field": "y",
+   "model": 48,
+   "build": 48,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.text",
+   "field": "fs",
+   "model": "15px",
+   "build": "15px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.text",
+   "field": "lh",
+   "model": "22px",
+   "build": "22px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.text",
+   "field": "fw",
+   "model": "500",
+   "build": "500",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.text",
+   "field": "col",
+   "model": "rgb(16, 23, 25)",
+   "build": "rgb(16, 23, 25)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.context",
+   "field": "x2",
+   "model": 269,
+   "build": 269,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.context",
+   "field": "fs",
+   "model": "13px",
+   "build": "13px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.context",
+   "field": "lh",
+   "model": "20px",
+   "build": "20px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.context",
+   "field": "col",
+   "model": "rgb(91, 102, 108)",
+   "build": "rgb(91, 102, 108)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.time",
+   "field": "x",
+   "model": 29,
+   "build": 29,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.time",
+   "field": "y",
+   "model": 48,
+   "build": 48,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.time",
+   "field": "fs",
+   "model": "12px",
+   "build": "12px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.time",
+   "field": "lh",
+   "model": "22px",
+   "build": "22px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.time",
+   "field": "col",
+   "model": "rgb(91, 102, 108)",
+   "build": "rgb(91, 102, 108)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.dot",
+   "field": "x",
+   "model": 29,
+   "build": 29,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.dot",
+   "field": "y",
+   "model": 78,
+   "build": 78,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.dot",
+   "field": "w",
+   "model": 10,
+   "build": 10,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.dot",
+   "field": "h",
+   "model": 10,
+   "build": 10,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.dot",
+   "field": "radius",
+   "model": "5px",
+   "build": "5px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.dot",
+   "field": "bg",
+   "model": "rgb(14, 62, 70)",
+   "build": "rgb(14, 62, 70)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.due",
+   "field": "x2",
+   "model": 269,
+   "build": 269,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.due",
+   "field": "y",
+   "model": 6,
+   "build": 6,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.due",
+   "field": "h",
+   "model": 24,
+   "build": 24,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.due",
+   "field": "radius",
+   "model": "6px",
+   "build": "6px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.due",
+   "field": "bg",
+   "model": "rgb(255, 243, 214)",
+   "build": "rgb(255, 243, 214)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.due",
+   "field": "fs",
+   "model": "13px",
+   "build": "13px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.due",
+   "field": "fw",
+   "model": "500",
+   "build": "500",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.due",
+   "field": "col",
+   "model": "rgb(138, 82, 0)",
+   "build": "rgb(138, 82, 0)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.actions",
+   "field": "x2",
+   "model": 269,
+   "build": 269,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.actions",
+   "field": "y",
+   "model": 43,
+   "build": 43,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.actions",
+   "field": "h",
+   "model": 40,
+   "build": 40,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.action-main",
+   "field": "x2",
+   "model": 269,
+   "build": 269,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.action-main",
+   "field": "y",
+   "model": 43,
+   "build": 43,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.action-main",
+   "field": "h",
+   "model": 40,
+   "build": 40,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.action-main",
+   "field": "radius",
+   "model": "12px",
+   "build": "12px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.action-main",
+   "field": "bg",
+   "model": "rgb(14, 62, 70)",
+   "build": "rgb(14, 62, 70)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.action-main",
+   "field": "fs",
+   "model": "14px",
+   "build": "14px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.action-main",
+   "field": "fw",
+   "model": "600",
+   "build": "600",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.action-main",
+   "field": "col",
+   "model": "rgb(255, 255, 255)",
+   "build": "rgb(255, 255, 255)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.action-quiet",
+   "field": "y",
+   "model": 43,
+   "build": 43,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.action-quiet",
+   "field": "h",
+   "model": 40,
+   "build": 40,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.action-quiet",
+   "field": "radius",
+   "model": "12px",
+   "build": "12px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.action-quiet",
+   "field": "bg",
+   "model": "rgb(238, 241, 243)",
+   "build": "rgb(238, 241, 243)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.action-quiet",
+   "field": "fs",
+   "model": "14px",
+   "build": "14px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.action-quiet",
+   "field": "fw",
+   "model": "600",
+   "build": "600",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.action-quiet",
+   "field": "col",
+   "model": "rgb(16, 23, 25)",
+   "build": "rgb(16, 23, 25)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.result",
+   "field": "x2",
+   "model": 269,
+   "build": 269,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.result",
+   "field": "y",
+   "model": 8,
+   "build": 8,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.result",
+   "field": "h",
+   "model": 22,
+   "build": 22,
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.result",
+   "field": "fs",
+   "model": "14px",
+   "build": "14px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.result",
+   "field": "fw",
+   "model": "500",
+   "build": "500",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.result",
+   "field": "col",
+   "model": "rgb(14, 117, 80)",
+   "build": "rgb(14, 117, 80)",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.footer",
+   "field": "fs",
+   "model": "13px",
+   "build": "13px",
+   "diff": 0,
+   "ok": true
+  },
+  {
+   "element": "notif.360.footer",
+   "field": "col",
+   "model": "rgb(91, 102, 108)",
+   "build": "rgb(91, 102, 108)",
+   "diff": 0,
+   "ok": true
+  }
+ ],
+ "worst_px": 1.5,
+ "documented_deviations": [
+  "title.h: نموذج 40 (تسريب ارتفاع .s) مقابل 24 — التمركز yc 28 في الاثنين",
+  "due.lh/action.lh: وراثة 24 من الجسم مقابل رمز 20 — شارة/زر ثابتا الارتفاع متمركزان",
+  "وجه اسأل: بلاطة 40+صورة 36 في النموذج مقابل شعار عارٍ 40 (قرار 78أ)"
+ ],
+ "fails": []
+}
