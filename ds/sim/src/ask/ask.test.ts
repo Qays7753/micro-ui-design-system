@@ -133,7 +133,7 @@ describe('SA4 · س4: شو عندي اليوم؟', () => {
      * جزء عدّ مستقل كما المبالغ — لا رقم فوق كلمة، وصيغة الكلمة
      * كما كانت (13 موعدًا — 11+ مفرد منصوب). الجملة المعروضة تُقرأ
      * «عندك 13 موعدًا اليوم.» (الرسم يصل الجزأين في سطر واحد). */
-    const answer = r.parts.find((p) => p.kind === 'answer') as { inline: AskInlinePart[] };
+    const answer = r.parts.find((p) => p.kind === 'answer') as { inline: readonly AskInlinePart[] };
     expect(answer.inline).toEqual([
       { t: 'word', text: 'عندك ' },
       { t: 'count', n: 13 },
@@ -209,7 +209,7 @@ describe('SA4 · س8: مين أكثر زبون دفع هالشهر؟', () => {
     });
     expect(wordParts(r.parts).join(' ')).toContain('رنا العبادي: ');
     /* DIAGNOSIS 219: عدّ الحركات في قناته المستقلة — لا رقم فوق كلمة. */
-    const s8Answer = (r as { parts: AskPart[] }).parts.find((p) => p.kind === 'answer') as { inline: AskInlinePart[] };
+    const s8Answer = (r as { parts: AskPart[] }).parts.find((p) => p.kind === 'answer') as { inline: readonly AskInlinePart[] };
     expect(s8Answer.inline).toEqual([
       { t: 'word', text: 'رنا العبادي: ' },
       { t: 'amount', fils: 630_000 },
@@ -344,7 +344,7 @@ describe('SA4 · المبالغ المخفية تسري على كل الأجوب
     const r = askOwner(S(), 'مين أكثر زبون دفع هالشهر؟');
     const digitWords = wordParts((r as { parts: AskPart[] }).parts).filter((x) => /[0-9٠-٩]/.test(x));
     expect(digitWords).toEqual([]);
-    const s8Answer = (r as { parts: AskPart[] }).parts.find((p) => p.kind === 'answer') as { inline: AskInlinePart[] };
+    const s8Answer = (r as { parts: AskPart[] }).parts.find((p) => p.kind === 'answer') as { inline: readonly AskInlinePart[] };
     expect(s8Answer.inline).toContainEqual({ t: 'count', n: 4 });
   });
   it('the ask delay is sim.ask-delay = 1200ms', async () => {

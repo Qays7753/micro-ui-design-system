@@ -156,10 +156,6 @@ export declare const MOTION: {
             readonly "max-wait": 20000;
         };
         readonly think: {
-            readonly step: 240;
-            readonly pause: 120;
-            readonly "finish-step": 160;
-            readonly angle: -90;
             readonly "caption-after": 6000;
         };
         readonly listen: {

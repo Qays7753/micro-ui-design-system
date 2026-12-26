@@ -379,6 +379,7 @@ describe('AskScreen — حركات الشعار في المحادثة (MICRO-R6 
       const dispatch = useSimDispatch();
       const s = useSim();
       const [open, setOpen] = useState(true);
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- dispatch ثابت من المخزن والدخول مرة واحدة (نمط الملف)
       useEffect(() => {
         dispatch({ type: 'role/change', role: 'owner' });
       }, []);
