@@ -5,6 +5,9 @@
  * الشاشة، هامش المحتوى 24، المحاذاة إلى البداية، الزر الأساسي
  * 342×52 مثبت أسفل، والشريط العلوي وزر التجاوز للمحاكاة وحدها.
  *
+ * كل محدد مرة واحدة — لا تكرار ولا !important: قواعد الشاشة
+ * تتقدم على المكتبة بالخصوصية والترتيب.
+ *
  * الأصناف sim-* (bar/dev) للمحاكاة وحدها ولا تحجب زرًا من
  * التصميم (الشريط تحت الشاشة بارتفاع لمس 48).
  */
@@ -23,46 +26,9 @@
   position: relative;
 }
 
-/* حين تقصر النافذة (360×640): الرسم يتقلص أولًا كي لا يُقص
-   نص ولا زر (min-block-size 0 على الجسم والرسم flex-shrink). */
-.sim-start-scroll {
-  flex: 1 1 auto;
-}
-
-.sim-start .mds-start-art {
-  /* الرسم ثابت الحجم افتراضيًا (نموذج 390×500/236)؛ التقلص
-     * عند النوافذ القصيرة فقط (media أدناه) كي لا يأكله
-     * العمود القابل للتمرير. */
-  flex: none;
-}
-
-/* حين تقصر النافذة (360×640): الرسم يتقلص حتى 55% كي يبقى
-   الزر والنص ظاهرين بلا قص. */
-@media (max-height: 800px) {
-  .sim-start .mds-start-art {
-    flex: 0 1 auto;
-    min-block-size: 0;
-    /* النوافذ القصيرة (360×640 و360×780): الرسم يتقلص أولًا
-       كي يبقى الزر والروابط و«تجاوز» ظاهرة بلا تمرير. */
-    max-block-size: 46%;
-  }
-}
-
-@media (max-height: 700px) {
-  .sim-start .mds-start-art {
-    max-block-size: 38%;
-  }
-}
-
-@media (max-height: 660px) {
-  .sim-start .mds-start-art {
-    max-block-size: 34%;
-  }
-}
-
 /* الرسم: من الحافة إلى الحافة ومن أعلى الشاشة (نموذج J01:
-   390×500 ثم المحتوى بعده). الرسم أول عنصر في المحتوى فيتمدد
-   خارج هامش 24 من الجانبين ومن الأعلى (bلا هامش فوقه). */
+   390×500 ثم المحتوى بعده). الرسم أول عنصر في العمود فيتمدد
+   خارج هامش 24 من الجانبين ومن الأعلى. */
 .sim-start .mds-start-art {
   inline-size: 100%;
   flex: none;
@@ -92,6 +58,36 @@
 
 .sim-start-scroll .sim-start-body {
   overflow: visible;
+}
+
+/* J07 وحدها (bare): بلا حشوة على الجسم — الرمادي بعرض الشاشة
+   ومن أعلاها، والشريط السفلي بعرضها (النموذج). */
+.sim-start--bare .sim-start-body {
+  padding: 0;
+}
+
+/* حين تقصر النافذة (360×640): الرسم يتقلص أولًا كي لا يُقص
+   نص ولا زر (min-block-size 0 على الجسم والرسم flex-shrink). */
+@media (max-height: 800px) {
+  .sim-start .mds-start-art {
+    flex: 0 1 auto;
+    min-block-size: 0;
+    /* النوافذ القصيرة (360×640 و360×780): الرسم يتقلص أولًا
+       كي يبقى الزر والروابط و«تجاوز» ظاهرة بلا تمرير. */
+    max-block-size: 46%;
+  }
+}
+
+@media (max-height: 700px) {
+  .sim-start .mds-start-art {
+    max-block-size: 38%;
+  }
+}
+
+@media (max-height: 660px) {
+  .sim-start .mds-start-art {
+    max-block-size: 34%;
+  }
 }
 
 /* ── الشعار (J01/J02/J10/J13/J14/J15) ────────────────── */
@@ -149,8 +145,9 @@
   text-align: start;
 }
 
+/* قسم «جهّز هذه قبل أن تبدأ» (J08): 16/24 وزن 600، فوقه 16. */
 .sim-start-section {
-  margin: 0;
+  margin: var(--mds-space-16) 0 0;
   font-family: var(--mds-type-body-font);
   font-weight: 600;
   font-size: var(--mds-type-body-size);
@@ -158,9 +155,20 @@
   text-align: start;
 }
 
-/* شروط المتابعة (caption 13/20 كما في النموذج). */
+/* سطر «نحو 10 دقائق» (J08): النموذج 14/20 تحت البنود بمسافة 14. */
+.sim-start-time {
+  margin: 14px 0 0;
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  color: var(--mds-color-text-secondary);
+  text-align: start;
+}
+
+/* شروط المتابعة (caption 13/20 كما في النموذج) — فاصل 0 بعد
+   الروابط (النموذج J01/J10/J13: سطر الشروط يلامس الروابط). */
 .sim-start-terms {
-  margin: var(--mds-space-8) 0 0;
+  margin: 0;
   font-family: var(--mds-type-label-font);
   font-size: var(--mds-type-caption-size);
   line-height: var(--mds-type-caption-line);
@@ -192,7 +200,8 @@
 /* ── الأزرار السفلية المثبتة ─────────────────────────── */
 
 /* النموذج: الزر الأساسي 342×52 (100% داخل هامش 24) مثبت أسفل
-   الشاشة، وتحته الروابط النصية بارتفاع لمس 48. */
+   الشاشة، وتحته الروابط النصية بارتفاع لمس 48. قاعدة واحدة
+   بلا !important — الخصوصية (0,2,0) تتقدم على نمط الزر. */
 .sim-start-fixed {
   flex: none;
   /* مثبت أسفل الشاشة: يدفع نفسه إلى القاع بmargin-top auto.
@@ -208,6 +217,20 @@
 .sim-start-fixed .mds-button--primary,
 .sim-start-fixed .mds-button--secondary {
   min-block-size: 52px;
+}
+
+/* الزر الأساسي: عرض كامل 342 (النموذج). Button بcontent-box:
+   100% تعطي المحتوى بلا padding — border-box يجعل 342 خارجية. */
+.sim-start-fixed .mds-button--primary {
+  inline-size: 100%;
+  box-sizing: border-box;
+}
+
+/* أيقونة الزر الأساسي 22 (النموذج J04/J09/J16) وفجوتها 8 من
+   رمز المكتبة (--mds-layout-button-icon-gap). */
+.sim-start-fixed .mds-button-icon svg {
+  width: 22px;
+  height: 22px;
 }
 
 .sim-start-links {
@@ -230,26 +253,50 @@
   text-decoration: none;
 }
 
-.sim-start-linkrow.mds-button {
+/* الروابط في الشريط المثبت: صف واحد عرض كامل لكل رابط
+   (النموذج J09/J03: رابط واحد 342). */
+.sim-start-fixed .sim-start-links {
+  flex-direction: column;
+}
+
+/* رابط نصي في الشريط المثبت (نموذج 2-start): 48 لمسًا عرض
+   كامل وزن 600 حجم الخط 16. */
+.sim-start-fixed .sim-start-linkrow {
+  inline-size: 100%;
+  block-size: 48px;
   min-block-size: 48px;
+  padding: 0;
+  font-weight: 600;
+  font-size: var(--mds-type-button-size);
+  line-height: var(--mds-type-button-line);
 }
 
 /* ── J02: انتظار Google ──────────────────────────────── */
 
-.sim-start-waiting {
+/* النموذج: 52 بحشو status-neutral-bg نص 600 ومؤشر 20 gap 12. */
+.sim-start-waiting-pill {
+  block-size: 52px;
+  flex: none;
+  box-sizing: border-box;
+  border-radius: var(--mds-radius-full);
+  background: var(--mds-color-status-neutral-bg);
+  color: var(--mds-color-text-primary);
+  font-weight: 600;
   display: flex;
-  flex-direction: column;
-  gap: var(--mds-space-8);
+  align-items: center;
+  justify-content: center;
+  gap: var(--mds-space-12);
+  margin-block-start: var(--mds-space-16);
 }
 
 /* ── J03: ثلاث بطاقات منفصلة ─────────────────────────── */
 
-/* نصف قطر 16، أيقونة 44 يسارًا وسهم يمينًا، الأولى مميزة
-   (خلفية brand-selected-bg). */
+/* نصف قطر 16، أيقونة 44 يمينًا وسهم 20 يسارًا، الأولى مميزة.
+   النموذج: فجوة 10 بين البطاقات، حشو 12×16 وحد 1. */
 .sim-start-cards {
   display: flex;
   flex-direction: column;
-  gap: var(--mds-space-12, 10px);
+  gap: 10px;
   margin-block-start: var(--mds-space-16);
 }
 
@@ -271,16 +318,23 @@
   background: var(--mds-color-brand-selected-bg);
 }
 
+/* مربع الأيقونة 44: الأولى داكن بأيقونة بيضاء، والبقية فاتح
+   بأيقونة anchor (النموذج J03). */
 .sim-start-card-icon {
   inline-size: 44px;
   block-size: 44px;
   flex: none;
   border-radius: var(--mds-radius-md);
-  background: var(--mds-color-brand-anchor);
-  color: var(--mds-color-on-anchor);
+  color: var(--mds-color-brand-anchor);
+  background: var(--mds-color-entity-bg, #EAEEF1);
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.sim-start-card-icon--dark {
+  background: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
 }
 
 .sim-start-card-text {
@@ -303,9 +357,16 @@
   color: var(--mds-color-text-secondary);
 }
 
+/* وصف البطاقة الأولى سطران على 390 (النموذج). */
+.sim-start-card--selected .sim-start-card-line {
+  white-space: normal;
+}
+
 .sim-start-card-arrow {
   flex: none;
-  color: var(--mds-color-text-primary);
+  color: var(--mds-color-text-secondary);
+  /* أسهم البطاقات تشير يسارًا (نهاية الاتجاه في RTL). */
+  transform: scaleX(-1);
 }
 
 /* ── J05: الأدوار ────────────────────────────────────── */
@@ -323,15 +384,119 @@
   border-color: var(--mds-color-brand-selected-bg);
 }
 
-/* ── J07: أول شاشة ───────────────────────────────────── */
+/* بطاقات الأدوار (النموذج: 104px، رسم 60×60، مربع 24). */
+.sim-start-role {
+  min-block-size: 104px;
+  block-size: auto;
+  padding: 0 var(--mds-space-16);
+  align-items: center;
+  gap: var(--mds-space-14, 14px);
+}
 
+/* المختارة: حد 2px brand-text وخلفية brand-selected-bg
+   (النموذج). */
+.sim-start-role[data-selected='true'] {
+  border: 2px solid var(--mds-color-brand-text);
+  background: var(--mds-color-brand-selected-bg);
+}
+
+.sim-start-role-art {
+  inline-size: 60px;
+  block-size: 60px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sim-start-role-art svg {
+  inline-size: 60px;
+  block-size: 60px;
+  display: block;
+}
+
+/* مربع الاختيار 24: داكن بعلامة عند الاختيار، حد وحده
+   حين لا (النموذج). */
+.sim-start-check {
+  inline-size: 24px;
+  block-size: 24px;
+  flex: none;
+  box-sizing: border-box;
+  border-radius: var(--mds-radius-xs);
+  border: 1px solid var(--mds-color-surface-edge);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--mds-color-surface);
+}
+
+.sim-start-check--on {
+  border: none;
+  background: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+}
+
+/* J05: زر الرجوع في التدفق — النموذج: صف 48 عند 52 (مثلث
+   أعلى الشاشة، محاذاة نهاية) ثم المحتوى padding 8. */
+.sim-start--inflow-back .sim-start-backflow {
+  /* النموذج J05: الزر يمين الشاشة عند 16 من اليمين —
+     margin-inline-end:auto في RTL يدفع لليمين. */
+  flex: none;
+  inline-size: fit-content;
+  margin-inline-end: auto;
+  margin-inline-start: var(--mds-space-16);
+  padding-block-start: var(--mds-space-56);
+  order: -1;
+}
+
+.sim-start--inflow-back .sim-start-body {
+  /* النموذج J05: زر الرجوع صف مستقل (48) فوق المحتوى —
+     * الجسم بعده بpadding 8. */
+  padding-block-start: var(--mds-space-8);
+}
+
+/* ── J07: أول شاشة صاحب مشروع ────────────────────────── */
+
+/* الشاشة بعرضها الكامل ومن أعلاها — لا إطار أبيض حولها
+   (النموذج: الرمادي من y=0). */
+.sim-start-j07 {
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  min-block-size: 100%;
+  background: var(--mds-color-canvas);
+  overflow: hidden;
+}
+
+/* الشريط العلوي (النموذج: أعلى 44 ثم صف 56، حشو 16 وفجوة 4). */
 .sim-start-j07-bar {
   display: flex;
   align-items: center;
+  gap: var(--mds-space-4);
   block-size: 56px;
   margin-block-start: var(--mds-space-40, 44px);
   padding: 0 var(--mds-space-16);
   flex: none;
+}
+
+.sim-start-j07-bar-title {
+  flex: 1;
+  font-weight: 600;
+}
+
+.sim-start-j07-icon {
+  inline-size: 44px;
+  block-size: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mds-color-text-primary);
+}
+
+/* هوامش المحتوى كالنموذج: أعلى 16 وجانباه 20 (h1 عند 116). */
+.sim-start-j07 .sim-start-body {
+  background: var(--mds-color-canvas);
+  padding: var(--mds-space-16) 20px var(--mds-space-24);
 }
 
 .sim-start-j07-tiles {
@@ -366,22 +531,38 @@
   max-inline-size: 100%;
 }
 
+.sim-start-j07-tile-title {
+  display: block;
+  font-weight: 600;
+  font-size: var(--mds-type-title-card-size);
+  line-height: var(--mds-type-title-card-line);
+}
+
+/* سطر البطاقة في J07: النموذج caption 13/400 (لا 14/500). */
+.sim-start-j07-tile .sim-start-card-line {
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  font-weight: 400;
+}
+
+/* بطاقة «كم معك الآن؟» بيضاء (النموذج: h 70 وفوقها 16). */
 .sim-start-j07-amount {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--mds-space-12);
-  margin-block-start: var(--mds-space-20);
+  margin-block-start: var(--mds-space-16);
   padding: var(--mds-space-12) var(--mds-space-16);
   border: 1px solid var(--mds-color-surface-edge);
   border-radius: var(--mds-radius-lg, 16px);
+  background: var(--mds-color-surface);
 }
 
 .sim-start-j07-amount-title {
   display: block;
   font-weight: 600;
-  font-size: var(--mds-type-title-card-size);
-  line-height: var(--mds-type-title-card-line);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
 }
 
 .sim-start-j07-amount-line {
@@ -392,19 +573,32 @@
   color: var(--mds-color-text-secondary);
 }
 
+/* زر «اكتبه» (النموذج: 30×44). */
+.sim-start-j07-amount .mds-button--text {
+  min-block-size: 44px;
+}
+
+.sim-start-j07-amount .mds-button--text .mds-button-label {
+  align-self: stretch;
+  display: inline-flex;
+  align-items: center;
+}
+
 /* ── J08: قائمة بأيقونات بلا بطاقة ───────────────────── */
 
+/* النموذج J08: ul فجوة 9 وفوقه 10، البنود 24 بلا حشو،
+   الأيقونات 24 بلون anchor. */
 .sim-start-gear {
   display: flex;
   flex-direction: column;
-  margin-block-start: var(--mds-space-16);
+  gap: 9px;
+  margin-block-start: 10px;
 }
 
 .sim-start-gear-row {
   display: flex;
   align-items: center;
   gap: var(--mds-space-12);
-  min-block-size: 56px;
   text-align: start;
   font-size: var(--mds-type-body-size);
   line-height: var(--mds-type-body-line);
@@ -414,30 +608,74 @@
   inline-size: 24px;
   block-size: 24px;
   flex: none;
-  color: var(--mds-color-text-primary);
+  color: var(--mds-color-brand-anchor);
 }
 
-/* ── J12: المجموعات ─────────────────────────────────── */
+/* ── J12: اللوحة الجانبية فوق خلفية معتمة (النموذج) ──── */
 
+.sim-start-j12-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 23, 25, 0.4);
+  z-index: 1;
+}
 
+.sim-start-j12 {
+  position: absolute;
+  inset-block-start: 0;
+  inset-block-end: 48px;
+  /* النموذج J12: اللوحة على يمين الشاشة (RTL: بداية الاتجاه)
+   * والمعتم يسارها — لا العكس. الاستدارة على حافتها اليسرى. */
+  inset-inline-start: 0;
+  inline-size: 334px;
+  box-sizing: border-box;
+  background: var(--mds-color-canvas);
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+  border-start-end-radius: var(--mds-radius-xl, 24px);
+  border-end-end-radius: var(--mds-radius-xl, 24px);
+  /* النموذج: بطاقة الحساب عند 60 من أعلى = 40+20، والأسفل 24. */
+  padding: calc(var(--mds-space-40) + var(--mds-space-20)) var(--mds-space-20) var(--mds-space-24);
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-12);
+  z-index: 2;
+  overflow-y: auto;
+}
+
+.sim-start-j12-spacer {
+  flex: 1;
+}
+
+/* بطاقة الحساب في J12: بلا هوامش — الفجوة 12 من اللوحة وحدها
+   (النموذج: البطاقة عند 60 والقسم بعدها عند 142). في J11 تبقى
+   هوامش الورقة كما هي. */
+.sim-start-j12 .sim-start-account-card {
+  margin-block: 0;
+}
+
+/* مجموعات J12: بطاقات بيضاء بحد 1 وحشو 4×16 — الصفوف متلاصقة
+   بلا خطوط بينها (النموذج: بلا فواصل). */
 .sim-start-j12-group {
   display: flex;
   flex-direction: column;
+  padding: var(--mds-space-4) var(--mds-space-16);
   border-radius: var(--mds-radius-lg, 16px);
   border: 1px solid var(--mds-color-surface-edge);
+  background: var(--mds-color-surface);
   overflow: hidden;
 }
 
 .sim-start-j12-row {
   display: flex;
   align-items: center;
-  gap: var(--mds-space-12);
-  padding: var(--mds-space-12) var(--mds-space-16);
-  min-block-size: 56px;
+  gap: 14px;
+  min-block-size: var(--mds-space-56);
+  padding: 0;
+  border: none;
   text-align: start;
   cursor: pointer;
   background: none;
-  border: none;
   inline-size: 100%;
   font-family: inherit;
   font-size: var(--mds-type-body-size);
@@ -445,13 +683,9 @@
   color: var(--mds-color-text-primary);
 }
 
-.sim-start-j12-row + .sim-start-j12-row {
-  border-block-start: 1px solid var(--mds-color-surface-edge);
-}
-
 .sim-start-j12-icon {
-  inline-size: 28px;
-  block-size: 28px;
+  inline-size: 24px;
+  block-size: 24px;
   flex: none;
   display: flex;
   align-items: center;
@@ -461,145 +695,6 @@
 
 .sim-start-j12-danger {
   color: var(--mds-color-status-problem-fg);
-}
-
-/* ── زر Google الشكلي (GoogleSlotSim) ─────────────────── */
-
-/* النموذج: حاوية 52، داخلها زر 40 كامل الاستدارة بحد #747775. */
-.sim-start-gslot {
-  block-size: 52px;
-  flex: none;
-  display: flex;
-  align-items: center;
-  margin-block-start: 14px; /* النموذج J01: gslot عند 694 — الفاصل المحسوب 14 */
-}
-
-.sim-start-gbutton {
-  inline-size: 100%;
-  block-size: 40px;
-  box-sizing: border-box;
-  border: 1px solid var(--mds-color-google-border, #747775);
-  border-radius: var(--mds-radius-full);
-  background: var(--mds-color-surface);
-  color: var(--mds-color-google-fg, #1F1F1F);
-  font-family: var(--mds-type-label-font);
-  font-weight: 500;
-  font-size: var(--mds-type-label-size);
-  line-height: var(--mds-type-label-line);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--mds-space-8, 10px);
-  cursor: pointer;
-}
-
-.sim-start-gbutton:disabled {
-  opacity: 0.38;
-  cursor: default;
-}
-
-.sim-start-gspinner {
-  inline-size: 18px;
-  block-size: 18px;
-  border-radius: var(--mds-radius-full);
-  border: 2px solid var(--mds-color-surface-edge);
-  border-block-start-color: var(--mds-color-text-secondary);
-  animation: sim-start-spin 1s linear infinite;
-}
-
-@keyframes sim-start-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sim-start-gspinner {
-    animation: none;
-  }
-}
-
-/* ── شريط المحاكاة: زر «تجاوز» (قرار المالك) ─────────── */
-
-/* شريط رفيع تحت الشاشة، لا يغطي زرًا ولا نصًا من التصميم:
-   الشاشة 844 كلها للتصميم، والشريط بعدها. */
-.sim-start-simbar {
-  /* الشريط دائمًا في قاع النافذة: يدفع نفسه بقاع العمود
-   * المرن مهما قصر المحتوى فوقه (margin-top auto) — إلا
-   * حين يوجد fixed قبله فيتولاه هو (has-fixed أدناه). */
-  margin-block-start: auto;
-  flex: none;
-  block-size: 48px;
-  /* «تجاوز» أسفل اليسار في كل الشاشات (قرار المالك) —
-     direction:ltr مع margin-inline-start يضبطه يسارًا
-     في RTL أيضًا. */
-  direction: ltr;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  padding-inline-start: var(--mds-space-16);
-  border-block-start: 1px solid var(--mds-color-surface-edge);
-  background: var(--mds-color-surface);
-}
-
-.sim-start-simbar .sim-start-skip {
-  direction: rtl;
-}
-
-.sim-start-skip {
-  font-family: var(--mds-type-label-font);
-  font-size: var(--mds-type-label-size);
-  font-weight: 500;
-  color: var(--mds-color-text-secondary);
-  background: none;
-  border: none;
-  padding: 0;
-  min-block-size: 48px;
-  cursor: pointer;
-}
-
-/* ── إزالة أزرار dev من الشاشة (الوصول من لوحة المحاكاة) ── */
-
-.sim-start-dev {
-  display: none;
-}
-
-/* ── J07: الشريط العلوي (النموذج: أعلى 44 ثم صف 56) ── */
-
-.sim-start-j07 {
-  display: flex;
-  flex-direction: column;
-  block-size: 100%;
-  background: var(--mds-color-canvas);
-  overflow: hidden;
-}
-
-.sim-start-j07-bar {
-  display: flex;
-  align-items: center;
-  block-size: 56px;
-  margin-block-start: var(--mds-space-40, 44px);
-  padding: 0 var(--mds-space-16);
-  flex: none;
-  gap: var(--mds-space-4);
-}
-
-.sim-start-j07-bar-title {
-  flex: 1;
-  font-weight: 600;
-}
-
-.sim-start-j07-icon {
-  inline-size: 44px;
-  block-size: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--mds-color-text-primary);
-}
-
-.sim-start-j07 .sim-start-body {
-  background: var(--mds-color-canvas);
 }
 
 /* ── J11: ورقة فوق شاشة معتمة ────────────────────────── */
@@ -693,203 +788,116 @@
   text-align: start;
 }
 
-/* ── J02: حاوية الانتظار (مكان زر Google) ───────────── */
+/* ── زر Google الشكلي (GoogleSlotSim) ─────────────────── */
 
-/* النموذج: 52 بحشو status-neutral-bg نص 600 ومؤشر 20 gap 12. */
-.sim-start-waiting-pill {
+/* النموذج: حاوية 52، داخلها زر 40 كامل الاستدارة بحد #747775. */
+.sim-start-gslot {
   block-size: 52px;
   flex: none;
-  box-sizing: border-box;
-  border-radius: var(--mds-radius-full);
-  background: var(--mds-color-status-neutral-bg);
-  color: var(--mds-color-text-primary);
-  font-weight: 600;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: var(--mds-space-12);
-  margin-block-start: var(--mds-space-16);
+  /* النموذج J01/J10: الفاصل 14 بعد السطر. بعد شريط رسالة
+     (J13/J14/J15) الفاصل من هامش الشريط 12 وحده — لا 14 فوقه. */
+  margin-block-start: 14px;
 }
 
-/* J06: السطر تحت الحقل (النموذج: label-size فوق الحافة
-   بmargin 8). */
-.sim-start-hint {
-  margin: var(--mds-space-8) 0 0;
+.sim-start .mds-inline-banner + .sim-start-gslot {
+  margin-block-start: 0;
+}
+
+.sim-start-gbutton {
+  inline-size: 100%;
+  block-size: 40px;
+  box-sizing: border-box;
+  border: 1px solid var(--mds-color-google-border, #747775);
+  border-radius: var(--mds-radius-full);
+  background: var(--mds-color-surface);
+  color: var(--mds-color-google-fg, #1F1F1F);
   font-family: var(--mds-type-label-font);
+  font-weight: 500;
   font-size: var(--mds-type-label-size);
   line-height: var(--mds-type-label-line);
-  color: var(--mds-color-text-secondary);
-  text-align: start;
-}
-
-/* J16/J04 (نموذج 2-start): دائرة رقم الخطوة 32/16 برمز
-   size.circle-step — أكبر من دائرة الحالة 28 المعتمدة
-   في MANAGE، والفرق داخل شاشات الرحلة وحدها. */
-.sim-start .mds-step-list-circle {
-  inline-size: var(--mds-size-circle-step);
-  block-size: var(--mds-size-circle-step);
-  font-size: calc(var(--mds-size-circle-step) / 2);
-}
-
-/* InlineBanner في شاشات الترحيب (J13/J14/J15): النموذج —
-   margin 8 أعلى 12 أسفل (حرفيًا كما قِيس). */
-.sim-start .mds-inline-banner {
-  margin-block: 8px 12px;
-}
-
-/* J05: زر الرجوع في التدفق — النموذج: صف 48 عند 52 (مثلث
-   أعلى الشاشة، محاذاة نهاية) ثم المحتوى padding 8. */
-.sim-start--inflow-back .sim-start-backflow {
-  /* النموذج J05: الزر يمين الشاشة عند 16 من اليمين —
-     margin-inline-end:auto في RTL يدفع لليمين. */
-  flex: none;
-  inline-size: fit-content;
-  margin-inline-end: auto;
-  margin-inline-start: var(--mds-space-16);
-  padding-block-start: var(--mds-space-56);
-  order: -1;
-}
-
-.sim-start--inflow-back .sim-start-body {
-  /* النموذج J05: زر الرجوع صف مستقل (48) فوق المحتوى —
-     * الجسم بعده بpadding 8. */
-  padding-block-start: var(--mds-space-8);
-}
-
-/* ── J05: بطاقات الأدوار (النموذج: 104px، رسم 60×60، مربع 24) ── */
-
-.sim-start-role {
-  min-block-size: 104px;
-  block-size: auto;
-  padding: 0 var(--mds-space-16);
-  align-items: center;
-  gap: var(--mds-space-14, 14px);
-}
-
-/* المختارة: حد 2px brand-text وخلفية brand-selected-bg
-   (النموذج). */
-.sim-start-role[data-selected='true'] {
-  border: 2px solid var(--mds-color-brand-text);
-  background: var(--mds-color-brand-selected-bg);
-}
-
-.sim-start-role-art {
-  inline-size: 60px;
-  block-size: 60px;
-  flex: none;
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: var(--mds-space-8, 10px);
+  cursor: pointer;
 }
 
-.sim-start-role-art svg {
-  inline-size: 60px;
-  block-size: 60px;
-  display: block;
+.sim-start-gbutton:disabled {
+  opacity: 0.38;
+  cursor: default;
 }
 
-/* مربع الاختيار 24: داكن بعلامة عند الاختيار، حد وحده
-   حين لا (النموذج). */
-.sim-start-check {
-  inline-size: 24px;
-  block-size: 24px;
+.sim-start-gspinner {
+  inline-size: 18px;
+  block-size: 18px;
+  border-radius: var(--mds-radius-full);
+  border: 2px solid var(--mds-color-surface-edge);
+  border-block-start-color: var(--mds-color-text-secondary);
+  animation: sim-start-spin 1s linear infinite;
+}
+
+@keyframes sim-start-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sim-start-gspinner {
+    animation: none;
+  }
+}
+
+/* ── شريط المحاكاة: زر «تجاوز» (قرار المالك) ─────────── */
+
+/* شريط رفيع تحت الشاشة، لا يغطي زرًا ولا نصًا من التصميم:
+   الشاشة 844 كلها للتصميم، والشريط بعدها. */
+.sim-start-simbar {
+  /* الشريط دائمًا في قاع النافذة: يدفع نفسه بقاع العمود
+   * المرن مهما قصر المحتوى فوقه (margin-top auto) — إلا
+   * حين يوجد fixed قبله فيتولاه هو (has-fixed أدناه). */
+  margin-block-start: auto;
   flex: none;
-  box-sizing: border-box;
-  border-radius: var(--mds-radius-xs);
-  border: 1px solid var(--mds-color-surface-edge);
+  block-size: 48px;
+  /* «تجاوز» أسفل اليسار في كل الشاشات (قرار المالك) —
+     direction:ltr مع margin-inline-start يضبطه يسارًا
+     في RTL أيضًا. */
+  direction: ltr;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+  padding-inline-start: var(--mds-space-16);
+  border-block-start: 1px solid var(--mds-color-surface-edge);
   background: var(--mds-color-surface);
+  z-index: 3;
 }
 
-.sim-start-check--on {
-  border: none;
-  background: var(--mds-color-brand-anchor);
-  color: var(--mds-color-on-anchor);
+.sim-start-simbar .sim-start-skip {
+  direction: rtl;
 }
 
-/* ── J03: مربع الأيقونة الداكن للأولى ─────────────────── */
-
-.sim-start-card-icon--dark {
-  background: var(--mds-color-brand-anchor);
-  color: var(--mds-color-on-anchor);
-}
-
-.sim-start-card-icon {
-  color: var(--mds-color-brand-anchor);
-  background: var(--mds-color-entity-bg, #EAEEF1);
-}
-
-.sim-start-card-arrow {
+.sim-start-skip {
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  font-weight: 500;
   color: var(--mds-color-text-secondary);
+  background: none;
+  border: none;
+  padding: 0;
+  min-block-size: 48px;
+  cursor: pointer;
 }
 
-/* ── J07: شعار الشريط في المنتصف ─────────────────────── */
+/* ── إزالة أزرار dev من الشاشة (الوصول من لوحة المحاكاة) ── */
 
-.sim-start-j07-logo {
-  inline-size: 44px;
-  block-size: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.sim-start-dev {
+  display: none;
 }
 
-.sim-start-j07-logo svg {
-  inline-size: 32px;
-  block-size: auto;
-  display: block;
-}
+/* ── الطبقات: J11/J12 فوقها والشريط فوق الجميع ────────── */
 
-/* عنوان البطاقة كاملًا في سطر مستقل (النموذج: «سجّل أول
-   طلب» يظهر كاملًا على 390 و360) — لا nowrap. */
-.sim-start-j07-tile-title {
-  display: block;
-  font-weight: 600;
-  font-size: var(--mds-type-title-card-size);
-  line-height: var(--mds-type-title-card-line);
-  white-space: normal;
-}
-
-/* ── J12: اللوحة الجانبية فوق خلفية معتمة (النموذج) ──── */
-
-.sim-start-j12-backdrop {
-  position: absolute;
-  inset: 0;
-  background: rgba(16, 23, 25, 0.4);
-  z-index: 1;
-}
-
-.sim-start-j12 {
-  position: absolute;
-  inset-block-start: 0;
-  inset-block-end: 48px;
-  /* النموذج J12: اللوحة على يمين الشاشة (RTL: بداية الاتجاه)
-   * والمعتم يسارها — لا العكس. الاستدارة على حافتها اليسرى. */
-  inset-inline-start: 0;
-  inline-size: 334px;
-  box-sizing: border-box;
-  background: var(--mds-color-canvas);
-  border-start-start-radius: 0;
-  border-end-start-radius: 0;
-  border-start-end-radius: var(--mds-radius-xl, 24px);
-  border-end-end-radius: var(--mds-radius-xl, 24px);
-  padding: calc(var(--mds-space-40) + var(--mds-space-16)) var(--mds-space-20) var(--mds-space-24);
-  display: flex;
-  flex-direction: column;
-  gap: var(--mds-space-12);
-  z-index: 2;
-  overflow-y: auto;
-}
-
-.sim-start-j12-spacer {
-  flex: 1;
-}
-
-/* ── J11: الخلفية تحت الورقة ─────────────────────────── */
-
-/* J11/J12: الشريط أسفل الشاشة وفوق الطبقة المعتمة — يُرى
-   ويُضغط (elementFromPoint). */
 .sim-start-j11-backdrop,
 .sim-start-j11-backtitle,
 .sim-start-j11-backrow,
@@ -903,60 +911,51 @@
   inset-block-end: 48px;
 }
 
-.sim-start-simbar {
-  z-index: 3;
-}
-
 /* ── StepList في شاشات الرحلة (نموذج J04/J09/J16) ────── */
 
-/* ul: margin 20 أعلى، li gap 14، الفاصل من padding-block
-   2/14 على label — لا gap على القائمة. */
+/* ul: فوقه 20 من السطر. العناصر بلا هوامش — الفجوة من gap الـol
+   وفق كل شاشة: J04 = 22، J16 = 20، J09 = متلاصقة 60 (النموذج). */
 .sim-start .mds-step-list {
-  gap: 0;
   margin-block-start: var(--mds-space-20);
 }
 
+/* فجوة عمود العلامات 14 (النموذج J04/J09/J16). */
 .sim-start .mds-step-list-item {
-  gap: var(--mds-space-14, 14px);
+  gap: 14px;
 }
 
-/* J09: خطوة now — الدائرة 28 بحد 8 داخل عمود العلامات بلا
-   زيادة ارتفاع الصف (النموذج: العمود flex column align
-   center والدائرة والحامل بنفس العرض 28). */
-.sim-start .mds-step-list-circle--mark[data-state='now'] {
-  inline-size: 28px;
-  block-size: 28px;
-  padding: 0;
+/* الدوائر المرقّمة 32 برمز size.circle-step — أكبر من دائرة
+   الحالة 28 المعتمدة في MANAGE، والفرق داخل شاشات الرحلة
+   وحدها. العلامات (J09) تبقى 28 من المكتبة. */
+.sim-start .mds-step-list-circle:not(.mds-step-list-circle--mark) {
+  inline-size: var(--mds-size-circle-step);
+  block-size: var(--mds-size-circle-step);
+  font-size: calc(var(--mds-size-circle-step) / 2);
 }
 
-/* الروابط النصية أسفل الزر: صف واحد عرض كامل لكل رابط
-   (النموذج J09: رابط واحد 342). */
-.sim-start-fixed .sim-start-links {
-  flex-direction: column;
+/* تسمية الخطوة: النموذج J04/J16 (مرقّمة) أعلى 4 بلا أسفل. */
+.sim-start[data-start-screen='createAccount'] .mds-step-list-label,
+.sim-start[data-start-screen='browser'] .mds-step-list-label {
+  padding-block: var(--mds-space-4) 0;
 }
 
-.sim-start-fixed .sim-start-linkrow {
-  inline-size: 100%;
+.sim-start[data-start-screen='createAccount'] .mds-step-list {
+  gap: 22px;
 }
 
-/* فاصل الخطوات في شاشات الرحلة: النموذج 12px بين الخطوات
-   (li h 60 = 48 محتوى + 12 فاصل). */
-.sim-start .mds-step-list-item + .mds-step-list-item {
-  margin-block-start: 12px;
+.sim-start[data-start-screen='browser'] .mds-step-list {
+  gap: 20px;
 }
 
-/* رابط نصي في الشريط المثبت (نموذج 2-start): 48 لمسًا عرض
-   كامل وزن 600 حجم الخط 16 — نمط النموذج الحرفي، فوق نمط
-   زر text الصغير. */
-.sim-start-fixed .sim-start-links .mds-button--text,
-.sim-start-fixed .sim-start-linkrow {
-  inline-size: 100%;
-  block-size: 48px;
-  min-block-size: 48px;
-  padding: 0;
-  font-weight: 600;
-  font-size: var(--mds-type-button-size);
-  line-height: var(--mds-type-button-line);
+.sim-start[data-start-screen='driverWait'] .mds-step-list {
+  gap: 0;
+}
+
+/* ── InlineBanner في شاشات الترحيب (J13/J14/J15): النموذج —
+   margin 8 أعلى 12 أسفل، واستدارة radius-md (12). ──────── */
+.sim-start .mds-inline-banner {
+  margin-block: 8px 12px;
+  border-radius: var(--mds-radius-md, 12px);
 }
 
 /* عناوين وأرقام شاشات الرحلة بخط Rubik (النموذج — العناوين
@@ -964,6 +963,7 @@
 .sim-start-title,
 .sim-start-title-welcome,
 .sim-start-sub,
+.sim-start-time,
 .mds-step-list-heading,
 .mds-step-list-line,
 .sim-start-card-title,
@@ -971,115 +971,8 @@
   font-family: 'Rubik', 'IBM Plex Sans Arabic', sans-serif;
 }
 
-/* ── J13/J14/J15: المحتوى أطول بـ12 — الرسم يقصر 12px
-   ليبقى الشريط والروابط وسطر الشروط ظاهرة كاملة. */
-.sim-start--with-terms .mds-start-art {
-  block-size: 224px;
-  max-block-size: 224px;
-}
-
-/* ── J03: تفاصيل البطاقات (النموذج) ──────────────────── */
-
-/* أسهم البطاقات تشير يسارًا (نهاية الاتجاه في RTL). */
-.sim-start-card-arrow {
-  transform: scaleX(-1);
-}
-
-/* وصف البطاقة الأولى سطران على 390 (النموذج). */
-.sim-start-card--selected .sim-start-card-line {
-  white-space: normal;
-}
-
-/* أيقونة البطاقة الأولى: مربع داكن وأيقونة بيضاء. */
-.sim-start-card-icon--dark {
-  background: var(--mds-color-brand-anchor);
-  color: var(--mds-color-on-anchor);
-}
-
-/* ── J08: مسافة البنود كالنموذج (نحو 33 لا 56) ───────── */
-
-.sim-start-gear {
-  gap: var(--mds-space-12, 12px);
-}
-
-.sim-start-gear-row {
-  margin-block: 0;
-  padding-block: var(--mds-space-4, 4px);
-}
-
-.sim-start-gear-row + .sim-start-gear-row {
-  margin-block-start: 10px;
-}
-
-/* ── J12: اللوحة يمين الشاشة (RTL: inline-end = يسار خطأ،
-   المطلوب يمين = بداية الاتجاه) ────────────────────────── */
-
-
-/* بطاقات القائمة بيضاء بلا خطوط فاصلة. */
-.sim-start-j12-row {
-  background: var(--mds-color-surface);
-  border-block-end: none;
-}
-
-.sim-start-j12-group {
-  background: var(--mds-color-surface);
-  border-radius: var(--mds-radius-lg, 16px);
-}
-
-/* ── J16/J04: مسافة بين أيقونة الزر ونصه (النموذج: gap 8). */
-.sim-start-fixed .mds-button--primary > span[aria-hidden='true'] {
-  margin-inline-end: var(--mds-space-8);
-  display: inline-flex;
-}
-
-/* ── J07: الملحوظات من المنسق ──────────────────────────── */
-
-/* الشاشة بعرضها الكامل — لا إطار أبيض حولها. */
-.sim-start-j07 {
-  inline-size: 100%;
-  background: var(--mds-color-canvas);
-}
-
-.sim-start-j07 .sim-start-body {
-  padding-inline: var(--mds-space-16);
-}
-
-/* بطاقة «كم معك الآن؟» بيضاء (النموذج). */
-.sim-start-j07-amount {
-  background: var(--mds-color-surface);
-  border: 1px solid var(--mds-color-surface-edge);
-}
-
-/* حين يوجد شريط أزرار مثبت: الزر يلتصق فوق simbar بمmargin
-   auto، والشريط يتبعه فورًا (لا يتوزع الفضاء بينهما). */
-.sim-start--has-fixed .sim-start-fixed {
-  margin-block-start: auto;
-}
-
-/* الزر الأساسي في الشريط المثبت: عرض كامل 342 (النموذج) —
-   فوق أي width صريح من نمط المكتبة (قاعدة الشاشة تتقدم). */
-.sim-start-fixed .mds-button--primary {
-  inline-size: 100% !important;
-  width: 100% !important;
-  max-inline-size: 100% !important;
-  /* Button بcontent-box: 100% تعطي المحتوى بلا padding —
-     border-box يجعل 342 خارجية صحيحة (النموذج). */
-  box-sizing: border-box !important;
-}
-
-.sim-start--has-fixed .sim-start-simbar {
-  margin-block-start: 0;
-}
-
-/* شاشات scroll (J05/J07): الجسم scrollable فوق fixed. */
-.sim-start--has-fixed .sim-start-scroll {
-  flex: 1 1 auto;
-  min-block-size: 0;
-  overflow-y: auto;
-}
-
-/* الترحيب (J01/J02) وشاشات بلا fixed: المحتوى يدخل قبل
-   الشريط — الرسم يتقلص قبل أن يصل النص الشريط. */
+/* ── الترحيب (J01/J02) وشاشات بلا fixed: المحتوى يدخل قبل
+   الشريط — الرسم يتقلص قبل أن يصل النص الشريط. ─────────── */
 .sim-start:not(.sim-start--has-fixed) .mds-start-art {
   flex: 0 1 auto;
   min-block-size: 0;
@@ -1119,4 +1012,36 @@
 .sim-start .sim-start-links .sim-start-linkrow[aria-disabled='true'] {
   opacity: 0.5;
   pointer-events: none;
+}
+
+/* ── حين يوجد شريط أزرار مثبت: الزر يلتصق فوق simbar بmargin
+   auto، والشريط يتبعه فورًا (لا يتوزع الفضاء بينهما) ───── */
+.sim-start--has-fixed .sim-start-fixed {
+  margin-block-start: auto;
+}
+
+.sim-start--has-fixed .sim-start-simbar {
+  margin-block-start: 0;
+}
+
+/* شاشات scroll (J05/J07): الجسم scrollable فوق fixed. */
+.sim-start--has-fixed .sim-start-scroll {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow-y: auto;
+}
+
+/* ── J13/J14/J15 (مع سطر الشروط): الرسم يأخذ الباقي بعد
+   المحتوى فيظهر المحتوى كاملًا فوق الشريط — النموذج: المحتوى
+   344 في قاع الشاشة والرسم 500، والشريط (48) يقصر الرسم 452. */
+.sim-start.sim-start--with-terms .mds-start-art {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  max-block-size: none;
+}
+
+.sim-start.sim-start--with-terms .sim-start-body {
+  flex: 0 0 auto;
+  /* النموذج J13: أسفل المحتوى 14 من قاع الشاشة (لا 24). */
+  padding-block-end: 14px;
 }
