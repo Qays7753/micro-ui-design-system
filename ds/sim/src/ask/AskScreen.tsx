@@ -257,7 +257,9 @@ function answerTextOf(
               ? piece.text
               : piece.t === 'amount'
                 ? `${hidden ? '—' : moneyText(piece.fils)} د`
-                : `${Math.abs(piece.signed)}`,
+                : piece.t === 'count'
+                  ? `${piece.n}`
+                  : `${Math.abs(piece.signed)}`,
           )
           .join(''),
       );
@@ -891,11 +893,16 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
                («د 1,280» لا «1,280 د»)، وكان كتابتها داخل العزل
                يقلبها يمين الرقم ويضاعفها مع كلمة المحرك. */
             <bdi key={k} dir="ltr">{hidden ? '—' : moneyText(piece.fils)}</bdi>
-          ) : (
+          ) : piece.t === 'pct' ? (
             /* §2.6: النسبة ليست مبلغاً — رقم مجرد بلا «+» ولا إشارة
                («18% أعلى من أمس»): علامة % تأتي من كلمة المحرك
                المجاورة لا من هنا (رُصد حياً: إضافتها هنا تضاعفها). */
             <bdi key={k} dir="ltr">{Math.abs(piece.signed)}</bdi>
+          ) : (
+            /* DIAGNOSIS 219 (القناة المستقلة): عدّ المواعيد/الأطراف/
+               الحركات/المهام في جزئه المستقل كما المبالغ — لا رقم فوق
+               كلمة، والعدد ليس مبلغاً فلا يُخفى مع «إخفاء المبالغ». */
+            <bdi key={k} dir="ltr">{piece.n}</bdi>
           ),
         );
         return (

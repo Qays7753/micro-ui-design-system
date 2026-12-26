@@ -9,7 +9,7 @@ import { reducer } from '../state/reducer';
 import { initialState } from '../state/initial';
 import type { SimState } from '../state/types';
 import { answerQuestion, askRoleOf, availableQuestions } from './ask';
-import type { AskPart, AskResult } from './types';
+import type { AskInlinePart, AskPart, AskResult } from './types';
 
 const S = () => initialState();
 
@@ -129,7 +129,16 @@ describe('SA4 · س4: شو عندي اليوم؟', () => {
     const r = askOwner(S(), 'شو عندي اليوم؟');
     expect(r.status).toBe('answer');
     if (r.status !== 'answer') return;
-    expect(wordParts(r.parts).join(' ')).toContain('عندك 13 موعدًا اليوم');
+    /* DIAGNOSIS 219 (الشكل النهائي — قناة العدّ المستقلة): العدّ في
+     * جزء عدّ مستقل كما المبالغ — لا رقم فوق كلمة، وصيغة الكلمة
+     * كما كانت (13 موعدًا — 11+ مفرد منصوب). الجملة المعروضة تُقرأ
+     * «عندك 13 موعدًا اليوم.» (الرسم يصل الجزأين في سطر واحد). */
+    const answer = r.parts.find((p) => p.kind === 'answer') as { inline: AskInlinePart[] };
+    expect(answer.inline).toEqual([
+      { t: 'word', text: 'عندك ' },
+      { t: 'count', n: 13 },
+      { t: 'word', text: ' موعدًا اليوم.' },
+    ]);
     const table = r.parts.find((p) => p.kind === 'table')!;
     // كثافة اليوم (أمر المالك 26/12/2026): 13 طلباً مجدولاً اليوم —
     // الأصلان + 11 جديداً بكميات 150/200/300 وواحد 600.
@@ -199,7 +208,15 @@ describe('SA4 · س8: مين أكثر زبون دفع هالشهر؟', () => {
       source: 'ح1، ح7، ح10، ح16',
     });
     expect(wordParts(r.parts).join(' ')).toContain('رنا العبادي: ');
-    expect(wordParts(r.parts).join(' ')).toContain('د من 4 حركات');
+    /* DIAGNOSIS 219: عدّ الحركات في قناته المستقلة — لا رقم فوق كلمة. */
+    const s8Answer = (r as { parts: AskPart[] }).parts.find((p) => p.kind === 'answer') as { inline: AskInlinePart[] };
+    expect(s8Answer.inline).toEqual([
+      { t: 'word', text: 'رنا العبادي: ' },
+      { t: 'amount', fils: 630_000 },
+      { t: 'word', text: ' د من ' },
+      { t: 'count', n: 4 },
+      { t: 'word', text: ' حركات.' },
+    ]);
   });
 });
 
@@ -313,22 +330,22 @@ describe('SA4 · المبالغ المخفية تسري على كل الأجوب
       const r = askOwner(S(), q);
       expect(r.status, q).toBe('answer');
       for (const word of wordParts((r as { parts: AskPart[] }).parts)) {
-        // نمط س8 نفسه: عدّ المواعيد في جملة س4 ليس مبلغاً فيركب الكلمة
-        // (كثافة اليوم 27/11: «عندك 13 موعدًا اليوم.») — amountsOf لس4
-        // بلا أي مبلغ، فالإخفاء لا ينكشف بعدّه.
-        const isCountWord = q === 'شو عندي اليوم؟' && /^عندك [0-9٠-٩]+ موعد/.test(word);
-        expect(word, `a word part carries digits: ${word}`).not.toMatch(
-          isCountWord ? /\$^/ : /[0-9٠-٩]/);
+        /* DIAGNOSIS 219 (حُسم): لا استثناء بعد اليوم — عدّ المواعيد
+         * (س4) والأطراف (س3) والحركات (س8) والمهام (س10) في قناة
+         * عدّ مستقلة (t:'count')، فلا رقم فوق كلمة في أي جزء نصي. */
+        expect(word, `a word part carries digits: ${word}`).not.toMatch(/[0-9٠-٩]/);
       }
     }
     // س5's sentence carries only identifiers and a time — never an amount.
     const s5 = askOwner(S(), 'وين طلب 1175؟');
     expect(amountsOf((s5 as { parts: AskPart[] }).parts)).toEqual([]);
   });
-  it('in س8 the only digits riding words are the movement count', () => {
+  it('in س8 the movement count rides its OWN part (DIAGNOSIS 219) — no digit on any word', () => {
     const r = askOwner(S(), 'مين أكثر زبون دفع هالشهر؟');
     const digitWords = wordParts((r as { parts: AskPart[] }).parts).filter((x) => /[0-9٠-٩]/.test(x));
-    expect(digitWords).toEqual([' د من 4 حركات.']);
+    expect(digitWords).toEqual([]);
+    const s8Answer = (r as { parts: AskPart[] }).parts.find((p) => p.kind === 'answer') as { inline: AskInlinePart[] };
+    expect(s8Answer.inline).toContainEqual({ t: 'count', n: 4 });
   });
   it('the ask delay is sim.ask-delay = 1200ms', async () => {
     const { ASK_DELAY_MS } = await import('./types');

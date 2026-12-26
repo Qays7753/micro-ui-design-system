@@ -8,11 +8,14 @@
  */
 import type { SimRole } from '../data/types';
 
-/** One inline piece of an answer sentence: words stay words, amounts stay amounts. */
+/** One inline piece of an answer sentence: words stay words, amounts stay
+ *  amounts — and counts ride their own part too (DIAGNOSIS 219: لا رقم
+ *  فوق كلمة؛ العدّ ليس مبلغًا فلا يُخفى مع «إخفاء المبالغ»). */
 export type AskInlinePart =
   | { t: 'word'; text: string }
   | { t: 'amount'; fils: number }
-  | { t: 'pct'; signed: number };
+  | { t: 'pct'; signed: number }
+  | { t: 'count'; n: number };
 
 /** A table cell: text or a dinar amount. */
 export type AskCell = { text: string } | { amount: number };
