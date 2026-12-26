@@ -150,7 +150,7 @@ describe('الرحلة خلف المفتاح: رئيسية → قسم → فلت
     const loginTitle = () => document.querySelector('.sim-login-sheet__title')?.textContent ?? '';
     await press(screen.getByRole('button', { name: 'أضف إعلاناً' }));
     expect(loginTitle()).toBe('سجّل دخولك لتضيف إعلاناً');
-    await press(document.querySelector('button[aria-label="إغلاق"]')!);
+    await press(screen.getByRole('button', { name: 'أغلق' }));
     /* «المحفوظة» كذلك — ورقة الدخول بعنوان المحفوظة. */
     await press(screen.getByRole('button', { name: 'المحفوظة' }));
     expect(loginTitle()).toBe('سجّل دخولك لترى المحفوظة');
