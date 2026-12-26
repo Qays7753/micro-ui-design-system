@@ -41,13 +41,17 @@ function scroller(el?: HTMLElement | null): HTMLElement | null {
  * `element` يوجّه الأداة إلى حاوي محلي (المختبر)؛ بلا عنصر يُستعمل التمرير
  * على النافذة كما في الشاشات الحقيقية.
  * `resetOnEnter` (عيب جولة التصليح 4): الوجهة الجديدة تبدأ من الأعلى —
- * الدخول الأمامي (ح08) لا يستعيد موضعًا محفوظًا مهما كان: ملف السائق
- * الذي زاره المستخدم قبل قليل كان يفتح عند موضعه القديم (608) فيبدو
- * وارثًا موضع الشاشة السابقة. التبويب والرجوع يظلان على ت9 كما هما.
+ * الدخول الأمامي (ح08) لا يستعيد موضعًا محفوظًا مهما كان.
+ * `enabled=false` (عيب رصد المنسق 26/12، تفاصيل الإعلان): نسخة الشاشة
+ * التي تُرسم داخل الطبقة الخارجة المثبّتة (useScreenPinned) لا تلمس
+ * الذاكرة إطلاقاً — لا استعادة عند تركيبها ولا حفظ عند تفكيكها؛
+ * إعادة تركيبها في نافذة الخروج كانت تستعيد/تُصفّر/تحفظ فوق ذاكرة
+ * الشاشة الحية فتحرق موضع المستخدم (كان يُحفظ 0 بعد رجوعٍ يفترض
+ * أن يعيد 200).
  */
 export function useScrollRestore(
   key: string,
-  opts?: { element?: () => HTMLElement | null; resetOnEnter?: boolean },
+  opts?: { element?: () => HTMLElement | null; resetOnEnter?: boolean; enabled?: boolean },
 ): void {
   // ت9 (إصلاح قصّ المغادرة): آخر موضع عاشه المستخدم على هذا المفتاح —
   // يُتتبع بحدث scroll طوال حياة الأثر نفسه. عند الانتقال إلى شاشة
@@ -60,6 +64,7 @@ export function useScrollRestore(
   const last = useRef<number | null>(null);
 
   useLayoutEffect(() => {
+    if (opts?.enabled === false) return;
     const el = scroller(opts?.element?.());
     const saved = memory.get(key);
     // البند 68 (DIAGNOSIS-PHONE): إجراء اللمسة الافتراضي يركّز بعد الإزالة —
@@ -130,5 +135,5 @@ export function useScrollRestore(
       }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key]);
+  }, [key, opts?.enabled]);
 }
