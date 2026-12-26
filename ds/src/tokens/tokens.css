@@ -59,6 +59,8 @@
   --mds-color-on-dark: #FFFFFF;
   --mds-color-on-dark-action: #8CCFD6;
   --mds-color-value-flash-on-anchor: rgb(255 255 255 / 14%);
+  --mds-color-art-bell-spark: #E9B55F;
+  --mds-color-notification-pressed: rgb(16 23 25 / 5%);
   --mds-color-color-art-anchor-deep: #0A3038;
   --mds-color-color-art-box: #DDAE82;
   --mds-color-color-art-box-fold: #D3A071;
@@ -304,6 +306,9 @@
   --mds-type-logo-tip-text-size: 0.875rem;
   --mds-type-logo-tip-text-line: 1.3125rem;
   --mds-type-logo-tip-text-weight: 400;
+  --mds-type-notification-notice-line: 1.3125rem;
+  --mds-type-notification-row-line: 1.375rem;
+  --mds-type-notifications-empty-line: 1.75rem;
 
   /* Spacing scale (BRIEF 7) — the only allowed spacing values. */
   --mds-space-2: 2px;
@@ -393,6 +398,15 @@
   --mds-layout-chart-quad-padding-top: 14px;
   --mds-layout-chart-tanks-gap: 10px;
   --mds-layout-chart-title-gap: 14px;
+  --mds-layout-notification-actions-gap: 10px;
+  --mds-layout-notification-banner-padding: 10px;
+  --mds-layout-notification-divider-start: 74px;
+  --mds-layout-notification-icon-gap: 6px;
+  --mds-layout-notification-row-padding: 14px;
+  --mds-layout-notification-stack-shift: 10px;
+  --mds-layout-notifications-empty-top: 96px;
+  --mds-layout-page-search-clear: 58px;
+  --mds-layout-page-search-padding: 14px;
 
   /* Corner radii (BRIEF 5.4). */
   --mds-radius-2xs: 4px;
@@ -430,6 +444,7 @@
   /* Elevations (BRIEF 6) — only floating layers get a shadow. */
   --mds-elevation-surface: none;
   --mds-elevation-float: 0 12px 32px rgb(16 23 25 / 12%);
+  --mds-elevation-notification-banner: 0 8px 24px rgb(16 23 25 / 18%);
 
   /* Layer z-index scale (BRIEF 23.15) — no value outside this table. */
   --mds-layer-content: 0;
@@ -443,6 +458,7 @@
   --mds-layer-max-stacked-sheets: 2;
   --mds-layer-brand: 80;
   --mds-layer-topmost: 90;
+  --mds-layer-notification-banner: 60;
 
   /* Component sizes (BRIEF 23.20 and component specs). */
   --mds-size-touch-min: 48px;
@@ -634,6 +650,17 @@
   --mds-size-logo-tip-arrow-radius: 3px;
   --mds-size-logo-write-width: 3px;
   --mds-size-logo-write-height: 20px;
+  --mds-size-notification-arrow: 18px;
+  --mds-size-notification-banner-max: 544px;
+  --mds-size-notification-count-text: 11px;
+  --mds-size-notification-day: 44px;
+  --mds-size-notification-due: 24px;
+  --mds-size-notification-media-box: 48px;
+  --mds-size-notification-result-icon: 18px;
+  --mds-size-notification-skeleton-line: 14px;
+  --mds-size-notification-stack: 36px;
+  --mds-size-notifications-art: 120px;
+  --mds-size-page-search-end: 104px;
   --mds-size-size-photo-crop-icon-small: 18px;
   --mds-size-size-start-art-project-h: 262px;
 
@@ -963,6 +990,9 @@
   --mds-motion-bell-swing-ms: 480ms;
   --mds-motion-bell-swing-from-deg: 14;
   --mds-motion-start-art-welcome-cycle: 10000ms;
+  --mds-motion-notification-returned: 1070ms;
+  --mds-motion-page-search-guest-return: 100ms;
+  --mds-motion-page-search-return: 140ms;
 
   /* Breakpoints (BRIEF 7) — unitless px values, used from tokens.ts. */
   --mds-breakpoint-phone-min: 360;
