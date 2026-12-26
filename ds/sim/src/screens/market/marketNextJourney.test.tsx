@@ -8,13 +8,14 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { App } from '../../App';
+import type * as featureFlagsModule from '../../state/featureFlags';
 import { SimProvider } from '../../state/store';
 
 // البقية من الأصل (importOriginal): كل مفتاح جديد (MONEY_NEXT_READY،
 // PANEL_NEXT_READY، …) يأتي بقيمته الحقيقية false فلا ينكسر الاختبار
 // مع كل مفتاح يضيفه وكيل آخر — المقلوب هنا وحده MARKET_NEXT_READY.
 vi.mock('../../state/featureFlags', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('../../state/featureFlags')>()),
+  ...(await importOriginal<typeof featureFlagsModule>()),
   MARKET_NEXT_READY: true,
 }));
 
