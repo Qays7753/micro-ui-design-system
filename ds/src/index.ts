@@ -79,6 +79,15 @@ export * from './components/ConfirmSheet';
 export * from './components/ActionBar';
 export * from './components/AskButton';
 export * from './components/NotificationsButton';
+/* micro-r5/2-notifications-search (القرار 91 — النسخ أولاً): إشعارات
+ * 0.21.0 الخمسة: الصفحة والصف والبطاقة والجرس ومربع بحث الصفحة.
+ * kit الإشعارات (lib/notification-kit) داخلي كchart-kit: تستهلكه
+ * المكوّنات وحدها ولا يُصدّر من الجذر. */
+export * from './components/NotificationsBell';
+export * from './components/NotificationBanner';
+export * from './components/NotificationRow';
+export * from './components/NotificationsPage';
+export * from './components/PageSearch';
 export * from './components/ProjectSwitcher';
 export * from './components/ContextBar';
 export * from './components/TabBar';

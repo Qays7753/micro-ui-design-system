@@ -26,7 +26,17 @@
  */
 import type { ReactNode, Ref } from 'react';
 
-export type InlineBannerTone = 'offline' | 'locked' | 'info' | 'waiting' | 'neutral' | 'problem';
+export type InlineBannerTone =
+  | 'offline'
+  | 'locked'
+  | 'info'
+  | 'waiting'
+  | 'neutral'
+  | 'problem'
+  /* conf98 رحلة الدخول (جولة التطابق): نغمة done للشريط
+   * الأخضر «خرجت. لا يظهر شيء من حسابك هنا.» (J13) — خيار
+   * إضافي، والافتراضي في كل الاستعمالات القائمة لا يتغير. */
+  | 'done';
 
 /** MANAGE §3.6 (ن-خ22): one action under the banner's text — the FIRST is
  *  a secondary sm button, every one after it a text button. */

@@ -74,13 +74,13 @@ describe('شاشة «الطلبات» (القرار 81أ) — تركيب مبا�
     const todayCell = document.querySelector('[data-day="27/11/2026"]') as HTMLElement;
     expect(todayCell.className).toContain('mds-month-cell-button--selected');
     expect(todayCell.className).toContain('mds-month-cell-button--today');
-    // العنوان (أ5): النقطة وكلمة «اليوم» والعدد العربي — طلبان
+    // العنوان (أ5): النقطة وكلمة «اليوم» والعدد العربي — 13 طلبًا (كثافة اليوم)
     const hd = document.querySelector('.sim-ordcal-hd') as HTMLElement;
     expect(hd).toBeTruthy();
     expect(hd.getAttribute('data-ds-signal-line')).toBe('l6-today');
     expect(hd.querySelector('.sim-today-dot')).toBeTruthy();
     expect(hd.textContent).toContain('اليوم');
-    expect(hd.textContent).toContain('طلبان');
+    expect(hd.textContent).toContain('13 طلبًا');
   });
 
   test('ج3/أ5: ضغط يوم آخر — ذلك اليوم مصدراً وحيداً، وزر «ارجع لليوم» يعيد', async () => {
@@ -203,7 +203,9 @@ describe('شاشة «الطلبات» (القرار 81أ) — تركيب مبا�
     const undo = await screen.findByRole('button', { name: 'تراجع' });
     await press(undo);
     await waitFor(() => {
-      expect(document.querySelectorAll('.mds-order-row').length).toBe(2);
+      // كثافة اليوم: 13 طلباً في يوم 27/11 — التراجع يعيد الصف فتعود
+      // القائمة كاملة كما كانت.
+      expect(document.querySelectorAll('.mds-order-row').length).toBe(13);
     });
   });
 

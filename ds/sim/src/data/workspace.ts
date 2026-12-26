@@ -56,54 +56,54 @@ export const MOVEMENTS: readonly Movement[] = [
   { id: 'ح23', op: 'opening', date: '2025-12-01', time: '09:05', type: 'in', fund: 'account', amount: 3014750, party: null, note: 'الرصيد الافتتاحي — الحساب قبل استخدام النظام', saved: true },
   // ── التاريخ: 12/2025 → 10/2026 (مالية كثيفة — القرار 92) ──
   // ── 2025-12: صافي 285_000 د ──
-  { id: 'ح24', op: 'deliver', date: '2025-12-08', time: '15:40', type: 'in', amount: 570000, party: null, note: 'تسليم — إيراد · توزيعات وشموع شهر 12/2025', saved: true },
+  { id: 'ح24', op: 'deliver', date: '2025-12-08', time: '15:40', type: 'in', amount: 570000, party: null, note: 'تسليم — إيراد · توزيعات وشموع كانون الأول 2025', saved: true },
   { id: 'ح25', op: 'expense', category: 'materials_packaging', date: '2025-12-31', time: '11:15', type: 'out', fund: 'cash', amount: 225000, party: 'مشتل الزيتونة للزرايع', note: 'زريعة وتربة وأحجار زينة — دفعة الشتاء', saved: true },
   { id: 'ح26', op: 'expense', category: 'rent', date: '2025-12-31', time: '11:15', type: 'out', fund: 'account', amount: 60000, party: null, note: 'إيجار المخزن — كانون الأول', saved: true },
   // ── 2026-01: صافي 435_000 د ──
-  { id: 'ح27', op: 'deliver', date: '2026-01-09', time: '15:40', type: 'in', amount: 742500, party: null, note: 'تسليم — إيراد · توزيعات وشموع شهر 01/2026', saved: true },
+  { id: 'ح27', op: 'deliver', date: '2026-01-09', time: '15:40', type: 'in', amount: 742500, party: null, note: 'تسليم — إيراد · توزيعات وشموع كانون الثاني 2026', saved: true },
   { id: 'ح28', op: 'expense', category: 'materials_packaging', date: '2026-01-31', time: '11:15', type: 'out', fund: 'account', amount: 270000, party: 'معمل النور للشمع الخام والفتائل والعطور', note: 'شمع خام وفتائل وعطور — فواتير كانون الثاني', saved: true },
   { id: 'ح29', op: 'expense', category: 'gas', date: '2026-01-31', time: '11:15', type: 'out', fund: 'cash', amount: 25000, party: null, note: 'اسطوانة غاز لصهر الشمع', saved: true },
   { id: 'ح30', op: 'expense', category: 'utilities', date: '2026-01-31', time: '11:15', type: 'out', fund: 'cash', amount: 12500, party: null, note: 'فاتورة كهرباء ومياه — كانون الثاني', saved: true },
   // ── 2026-02: صافي 15_000 د ──
-  { id: 'ح31', op: 'deliver', date: '2026-02-05', time: '15:40', type: 'in', amount: 390000, party: null, note: 'تسليم — إيراد · توزيعات وشموع شهر 02/2026', saved: true },
+  { id: 'ح31', op: 'deliver', date: '2026-02-05', time: '15:40', type: 'in', amount: 390000, party: null, note: 'تسليم — إيراد · توزيعات وشموع شباط 2026', saved: true },
   { id: 'ح32', op: 'expense', category: 'materials_packaging', date: '2026-02-28', time: '11:15', type: 'out', fund: 'cash', amount: 300000, party: 'مؤسسة الغلاف — علب وأكياس وشرائط', note: 'علب وأكياس وشرائط ورولات طباعة — دفعة الشتاء', saved: true },
   { id: 'ح33', op: 'expense', category: 'ads', date: '2026-02-14', time: '16:30', type: 'out', fund: 'cash', amount: 15000, party: null, note: 'إعلان المشروع على صفحة الحي', saved: true },
   { id: 'ح34', op: 'expense', category: 'rent', date: '2026-02-28', time: '11:15', type: 'out', fund: 'account', amount: 60000, party: null, note: 'إيجار المخزن — شباط', saved: true },
   // ── 2026-03: صافي 97_000 د ──
-  { id: 'ح35', op: 'deliver', date: '2026-03-04', time: '15:40', type: 'in', amount: 442500, party: null, note: 'تسليم — إيراد · توزيعات وشموع شهر 03/2026', saved: true },
+  { id: 'ح35', op: 'deliver', date: '2026-03-04', time: '15:40', type: 'in', amount: 442500, party: null, note: 'تسليم — إيراد · توزيعات وشموع آذار 2026', saved: true },
   { id: 'ح36', op: 'expense', category: 'materials_packaging', date: '2026-03-31', time: '11:15', type: 'out', fund: 'account', amount: 285000, party: 'مشتل الزيتونة للزرايع', note: 'زريعة وصباريات — دفعة الربيع', saved: true },
   { id: 'ح37', op: 'expense', category: 'tools', date: '2026-03-31', time: '11:15', type: 'out', fund: 'cash', amount: 48000, party: null, note: 'قوالب كونكريت جديدة ومجرفة تعبئة', saved: true },
   { id: 'ح38', op: 'expense', category: 'utilities', date: '2026-03-31', time: '11:15', type: 'out', fund: 'cash', amount: 12500, party: null, note: 'فاتورة كهرباء ومياه — آذار', saved: true },
   // ── 2026-04: صافي 82_500 د ──
-  { id: 'ح39', op: 'deliver', date: '2026-04-04', time: '15:40', type: 'in', amount: 622500, party: null, note: 'تسليم — إيراد · توزيعات وشموع شهر 04/2026', saved: true },
+  { id: 'ح39', op: 'deliver', date: '2026-04-04', time: '15:40', type: 'in', amount: 622500, party: null, note: 'تسليم — إيراد · توزيعات وشموع نيسان 2026', saved: true },
   { id: 'ح40', op: 'expense', category: 'materials_packaging', date: '2026-04-30', time: '11:15', type: 'out', fund: 'cash', amount: 330000, party: 'معمل النور للشمع الخام والفتائل والعطور', note: 'شمع وخلاله — موسم الأعراس', saved: true },
   { id: 'ح41', op: 'expense', category: 'gas', date: '2026-04-30', time: '11:15', type: 'out', fund: 'cash', amount: 30000, party: null, note: 'غاز — تشغيل كثيف لصهر الشمع', saved: true },
   { id: 'ح42', op: 'expense', category: 'materials_packaging', date: '2026-04-30', time: '11:15', type: 'out', fund: 'cash', amount: 180000, party: 'مؤسسة الغلاف — علب وأكياس وشرائط', note: 'علب تغليف فاخرة — طلبات الأعراس', saved: true },
   // ── 2026-05: صافي 60_000 د ──
-  { id: 'ح43', op: 'deliver', date: '2026-05-04', time: '15:40', type: 'in', amount: 510000, party: null, note: 'تسليم — إيراد · توزيعات وشموع شهر 05/2026', saved: true },
+  { id: 'ح43', op: 'deliver', date: '2026-05-04', time: '15:40', type: 'in', amount: 510000, party: null, note: 'تسليم — إيراد · توزيعات وشموع أيار 2026', saved: true },
   { id: 'ح44', op: 'expense', category: 'materials_packaging', date: '2026-05-31', time: '11:15', type: 'out', fund: 'account', amount: 360000, party: 'مشتل الزيتونة للزرايع', note: 'زريعة وتربة — ذروة الربيع', saved: true },
   { id: 'ح45', op: 'expense', category: 'equipment', date: '2026-05-18', time: '13:05', type: 'out', fund: 'cash', amount: 90000, party: null, note: 'خلاطة كونكريت جديدة — القسط الأول', saved: true },
   // ── 2026-06: صافي -95_000 د ──
-  { id: 'ح46', op: 'deliver', date: '2026-06-04', time: '15:40', type: 'in', amount: 292500, party: null, note: 'تسليم — إيراد · توزيعات وشموع شهر 06/2026', saved: true },
+  { id: 'ح46', op: 'deliver', date: '2026-06-04', time: '15:40', type: 'in', amount: 292500, party: null, note: 'تسليم — إيراد · توزيعات وشموع حزيران 2026', saved: true },
   { id: 'ح47', op: 'expense', category: 'materials_packaging', date: '2026-06-30', time: '11:15', type: 'out', fund: 'cash', amount: 315000, party: 'معمل النور للشمع الخام والفتائل والعطور', note: 'شمع خام — دفعة حزيران', saved: true },
   { id: 'ح48', op: 'expense', category: 'rent', date: '2026-06-30', time: '11:15', type: 'out', fund: 'account', amount: 60000, party: null, note: 'إيجار المخزن — حزيران', saved: true },
   { id: 'ح49', op: 'expense', category: 'utilities', date: '2026-06-30', time: '11:15', type: 'out', fund: 'cash', amount: 12500, party: null, note: 'فاتورة كهرباء ومياه — حزيران', saved: true },
   // ── 2026-07: صافي 270_000 د ──
-  { id: 'ح50', op: 'deliver', date: '2026-07-04', time: '15:40', type: 'in', amount: 930000, party: null, note: 'تسليم — إيراد · توزيعات وشموع شهر 07/2026', saved: true },
+  { id: 'ح50', op: 'deliver', date: '2026-07-04', time: '15:40', type: 'in', amount: 930000, party: null, note: 'تسليم — إيراد · توزيعات وشموع تموز 2026', saved: true },
   { id: 'ح51', op: 'expense', category: 'materials_packaging', date: '2026-07-31', time: '11:15', type: 'out', fund: 'cash', amount: 390000, party: 'مؤسسة الغلاف — علب وأكياس وشرائط', note: 'تغليف ورولات — ذروة الموسم', saved: true },
   { id: 'ح52', op: 'expense', category: 'ads', date: '2026-07-14', time: '16:30', type: 'out', fund: 'account', amount: 20000, party: null, note: 'إعلانات تموز — لوحات الطريق', saved: true },
   { id: 'ح53', op: 'expense', category: 'materials_packaging', date: '2026-07-31', time: '11:15', type: 'out', fund: 'account', amount: 250000, party: 'مشتل الزيتونة للزرايع', note: 'عصاريات — دفعة تموز', saved: true },
   // ── 2026-08: صافي 615_000 د ──
-  { id: 'ح54', op: 'deliver', date: '2026-08-04', time: '15:40', type: 'in', amount: 1080000, party: null, note: 'تسليم — إيراد · توزيعات وشموع شهر 08/2026', saved: true },
+  { id: 'ح54', op: 'deliver', date: '2026-08-04', time: '15:40', type: 'in', amount: 1080000, party: null, note: 'تسليم — إيراد · توزيعات وشموع آب 2026', saved: true },
   { id: 'ح55', op: 'expense', category: 'materials_packaging', date: '2026-08-31', time: '11:15', type: 'out', fund: 'cash', amount: 465000, party: 'معمل النور للشمع الخام والفتائل والعطور', note: 'شمع خام وعطور — دفعة آب', saved: true },
   { id: 'ح56', op: 'withdraw', date: '2026-08-20', time: '18:00', type: 'out', fund: 'cash', amount: 150000, party: null, note: 'سحب شخصي — مساعدة أهل البيت', saved: true },
   // ── 2026-09: صافي 295_000 د ──
-  { id: 'ح57', op: 'deliver', date: '2026-09-04', time: '15:40', type: 'in', amount: 682500, party: null, note: 'تسليم — إيراد · توزيعات وشموع شهر 09/2026', saved: true },
+  { id: 'ح57', op: 'deliver', date: '2026-09-04', time: '15:40', type: 'in', amount: 682500, party: null, note: 'تسليم — إيراد · توزيعات وشموع أيلول 2026', saved: true },
   { id: 'ح58', op: 'expense', category: 'materials_packaging', date: '2026-09-30', time: '11:15', type: 'out', fund: 'account', amount: 375000, party: 'مشتل الزيتونة للزرايع', note: 'زريعة خريفية وبودرة حجر تركي', saved: true },
   { id: 'ح59', op: 'expense', category: 'utilities', date: '2026-09-30', time: '11:15', type: 'out', fund: 'cash', amount: 12500, party: null, note: 'فاتورة كهرباء ومياه — أيلول', saved: true },
   { id: 'ح60', op: 'withdraw', date: '2026-09-20', time: '18:00', type: 'out', fund: 'account', amount: 120000, party: null, note: 'سحب شخصي — مصاريف المدارس', saved: true },
   // ── 2026-10: صافي 215_000 د ──
-  { id: 'ح61', op: 'deliver', date: '2026-10-04', time: '15:40', type: 'in', amount: 495000, party: null, note: 'تسليم — إيراد · توزيعات وشموع شهر 10/2026', saved: true },
+  { id: 'ح61', op: 'deliver', date: '2026-10-04', time: '15:40', type: 'in', amount: 495000, party: null, note: 'تسليم — إيراد · توزيعات وشموع تشرين الأول 2026', saved: true },
   { id: 'ح62', op: 'expense', category: 'materials_packaging', date: '2026-10-31', time: '11:15', type: 'out', fund: 'cash', amount: 255000, party: 'مؤسسة الغلاف — علب وأكياس وشرائط', note: 'علب وأكياس — دفعة تشرين', saved: true },
   { id: 'ح63', op: 'expense', category: 'gas', date: '2026-10-31', time: '11:15', type: 'out', fund: 'cash', amount: 25000, party: null, note: 'اسطوانة غاز', saved: true },
   { id: 'ح64', op: 'withdraw', date: '2026-10-20', time: '18:00', type: 'out', fund: 'account', amount: 100000, party: null, note: 'سحب شخصي', saved: true },
@@ -142,10 +142,10 @@ export const MOVEMENTS: readonly Movement[] = [
  * since = يوم فتح الرصيد، والعمر يُحسب منه بقواعد R-19 في المحددات.
  */
 export const DEBTS: readonly Debt[] = [
-  { id: 'د1', kind: 'saleRemainder', since: '2026-11-20', party: 'سلمى الحوراني', side: 'forYou', total: 337500, paid: 150000, paidByMovement: 'ح13', remaining: 187500, dueDate: '2026-11-30', overdue: false, settled: false, linkedOrderId: '1172', note: 'التوزيعات سُلّمت 20/11 — وعدت سلمى بسداد الباقي مطلع كانون الأول على دفعتين' },
+  { id: 'د1', kind: 'saleRemainder', since: '2026-11-20', party: 'سلمى الحوراني', side: 'forYou', total: 337500, paid: 150000, paidByMovement: 'ح13', remaining: 187500, dueDate: '2026-11-30', overdue: false, settled: false, linkedOrderId: '1172', note: 'التوزيعات سُلّمت يوم 20 تشرين الثاني — وعدت سلمى بسداد الباقي مطلع كانون الأول على دفعتين' },
   { id: 'د2', kind: 'priorReceivable', since: '2026-11-25', party: 'أبو محمد (محل النور للهدايا)', side: 'forYou', total: 45000, paid: 0, remaining: 45000, dueDate: '2026-11-25', overdue: true, settled: false, note: 'صباريات لمحله — وعد السداد بعد نهاية الشهر (طلب 1207 أُلغي قبله)' },
   { id: 'د3', kind: 'supplier', since: '2026-11-15', party: 'معمل النور للشمع الخام والفتائل والعطور', side: 'againstYou', total: 1280000, paid: 0, remaining: 1280000, dueDate: null, overdue: false, settled: false, note: 'فاتورة الشمع الخام والفتائل والعطور — نصفها عند الاستلام ونصفها عند التسليم' },
-  { id: 'د4', kind: 'priorReceivable', since: '2026-11-22', party: 'رنا العبادي', side: 'forYou', total: 30000, paid: 30000, paidByMovement: 'ح10', remaining: 0, dueDate: null, overdue: false, settled: true, note: 'سُدِّد كاملًا يوم 22/11' },
+  { id: 'د4', kind: 'priorReceivable', since: '2026-11-22', party: 'رنا العبادي', side: 'forYou', total: 30000, paid: 30000, paidByMovement: 'ح10', remaining: 0, dueDate: null, overdue: false, settled: true, note: 'سُدِّد كاملًا يوم 22 تشرين الثاني' },
   { id: 'د5', kind: 'loan', since: '2026-11-13', party: 'خالد الزعبي', side: 'forYou', total: 25000, paid: 0, remaining: 25000, dueDate: '2026-12-01', overdue: false, settled: false, note: 'سلفة لخالد الزعبي يردّها مطلع كانون الأول' },
   { id: 'د6', kind: 'priorPayable', since: '2026-10-28', party: 'أم جهاد', side: 'againstYou', total: 30000, paid: 0, remaining: 30000, dueDate: null, overdue: false, settled: false, note: 'أجور تغليف خارجي — سُجلت قبل استخدام النظام' },
   { id: 'د7', kind: 'borrowed', since: '2026-11-16', party: 'سامر (أخي)', side: 'againstYou', total: 150000, paid: 0, remaining: 150000, dueDate: '2026-12-20', overdue: false, settled: false, note: 'استدنتُه لتغطية فاتورة الشمع الخام — يُسدد بعد تحصيل مستحقات كانون الأول' },
@@ -187,6 +187,17 @@ export const ORDERS: readonly Order[] = [
   { id: '1223', project: 'yasmine', customer: 'خالد الزعبي', content: 'استيكر مخصص — شعار الزبون × 50', price: 75000, dueDate: '2026-12-01', time: '16:00', durationMinutes: null, status: 'scheduled', lines: [{ product: 'استيكر مخصص — شعار الزبون', qty: 50, unit: 'قطعة', price: 1500 }] },
   { id: '1224', project: 'yasmine', customer: 'رنا العبادي', content: 'صبار صغير — عبوة كونكريت × 100', price: 150000, dueDate: '2026-12-01', time: '16:30', durationMinutes: null, status: 'scheduled', lines: [{ product: 'صبار صغير — عبوة كونكريت', qty: 100, unit: 'قطعة', price: 1500 }], cost: 60000 },
   { id: '1225', project: 'yasmine', customer: 'أبو محمد (محل النور للهدايا)', content: 'توزيعة عصارية — عبوة كونكريت × 10', price: 22500, dueDate: '2026-12-01', time: '17:00', durationMinutes: null, status: 'scheduled', lines: [{ product: 'توزيعة عصارية — عبوة كونكريت', qty: 10, unit: 'قطعة', price: 2250 }], cost: 8000 },
+  { id: '1226', project: 'yasmine', customer: 'رنا العبادي', content: 'توزيعة عصارية — عبوة كونكريت × 150', price: 337500, dueDate: '2026-11-27', time: '09:00', durationMinutes: null, status: 'scheduled', lines: [{ product: 'توزيعة عصارية — عبوة كونكريت', qty: 150, unit: 'قطعة', price: 2250 }], cost: 150000 },
+  { id: '1227', project: 'yasmine', customer: 'سلمى الحوراني', content: 'شمعة معطرة — قارورة كونكريت × 200', price: 500000, dueDate: '2026-11-27', time: '09:30', durationMinutes: null, status: 'scheduled', lines: [{ product: 'شمعة معطرة — قارورة كونكريت', qty: 200, unit: 'قطعة', price: 2500 }], cost: 200000 },
+  { id: '1228', project: 'yasmine', customer: 'خالد الزعبي', content: 'صبارية — عبوة كونكريت × 300', price: 600000, dueDate: '2026-11-27', time: '10:00', durationMinutes: null, status: 'scheduled', lines: [{ product: 'صبارية — عبوة كونكريت', qty: 300, unit: 'قطعة', price: 2000 }], cost: 260000 },
+  { id: '1229', project: 'yasmine', customer: 'أبو محمد (محل النور للهدايا)', content: 'استيكر مخصص — شعار الزبون × 150', price: 225000, dueDate: '2026-11-27', time: '10:30', durationMinutes: null, status: 'scheduled', lines: [{ product: 'استيكر مخصص — شعار الزبون', qty: 150, unit: 'قطعة', price: 1500 }], cost: 45000 },
+  { id: '1230', project: 'yasmine', customer: 'رنا العبادي', content: 'توزيعة عصاريات وصباريات × 200', price: 400000, dueDate: '2026-11-27', time: '12:00', durationMinutes: null, status: 'scheduled', lines: [{ product: 'توزيعة عصاريات وصباريات', qty: 200, unit: 'قطعة', price: 2000 }], cost: 160000 },
+  { id: '1231', project: 'yasmine', customer: 'سلمى الحوراني', content: 'توزيعة مطبوعة UV DTF — عصارية × 300', price: 750000, dueDate: '2026-11-27', time: '12:30', durationMinutes: null, status: 'scheduled', lines: [{ product: 'توزيعة مطبوعة UV DTF — عصارية', qty: 300, unit: 'قطعة', price: 2500 }], cost: 330000 },
+  { id: '1232', project: 'yasmine', customer: 'خالد الزعبي', content: 'توزيعة كونكريت مخصصة — شكل الزبون × 150', price: 375000, dueDate: '2026-11-27', time: '13:00', durationMinutes: null, status: 'scheduled', lines: [{ product: 'توزيعة كونكريت مخصصة — شكل الزبون', qty: 150, unit: 'قطعة', price: 2500 }], cost: 165000 },
+  { id: '1233', project: 'yasmine', customer: 'أبو محمد (محل النور للهدايا)', content: 'صبار صغير — عبوة كونكريت × 200', price: 300000, dueDate: '2026-11-27', time: '13:30', durationMinutes: null, status: 'scheduled', lines: [{ product: 'صبار صغير — عبوة كونكريت', qty: 200, unit: 'قطعة', price: 1500 }], cost: 90000 },
+  { id: '1234', project: 'yasmine', customer: 'رنا العبادي', content: 'توزيعة عرس — عصاريات وشموع × 300', price: 750000, dueDate: '2026-11-27', time: '14:00', durationMinutes: 45, status: 'scheduled', lines: [{ product: 'توزيعة عرس — عصاريات وشموع', qty: 300, unit: 'قطعة', price: 2500 }], cost: 330000 },
+  { id: '1235', project: 'yasmine', customer: 'سلمى الحوراني', content: 'شمعة معطرة — قارورة كونكريت × 150', price: 375000, dueDate: '2026-11-27', time: '14:30', durationMinutes: null, status: 'scheduled', lines: [{ product: 'شمعة معطرة — قارورة كونكريت', qty: 150, unit: 'قطعة', price: 2500 }], cost: 150000 },
+  { id: '1236', project: 'yasmine', customer: 'خالد الزعبي', content: 'توزيعة شموع — طلب كبير × 600', price: 1050000, dueDate: '2026-11-27', time: '15:00', durationMinutes: 60, status: 'scheduled', lines: [{ product: 'توزيعة شموع — طلب كبير', qty: 600, unit: 'قطعة', price: 1750 }], cost: 570000 },
 ];
 
 /** §5.2.5 حلويات بيت الريف (للتبديل فقط) — صندوق واحد «نقد» (أ4: بصندوق
