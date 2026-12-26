@@ -23,6 +23,15 @@ Four automatic criteria on BOTH engines and BOTH views:
        tolerance ±0.5px). Bar rows are excluded — the ActionBar's
        secondary+primary pair differs by design (23.20's width table).
 
+  م26  a row's text column is never intersected by a side action
+       button (COMPONENTS-AUDIT-20261225 ع1): every visible
+       .mds-object-row-text's rect must not intersect any button /
+       [role=button] inside the same .mds-object-row unless one
+       contains the other (the transparent area button contains the
+       text and is exempt). The delivery «بانتظار قرارك» overlap
+       class — text pushed under the trailing button by
+       flex-basis:max-content without shrink — never returns.
+
   م25  a surface never overflows its container (VISUAL-REVIEW-B items
        1-2): every visible .mds-surface's layout width ≤ the client
        width of its nearest clipping ancestor (scroller/clipper; else
@@ -122,6 +131,12 @@ LAYOUT_JS = """
     // fixed/sticky chrome layers over content by design (23.15) — covering
     // is م23's center probe, not a text-overlap pair.
     if (insideFixedOrSticky(el)) continue;
+    // م21 protects READABLE text: a copy inside aria-hidden="true" is a
+    // decorative mirror, not a reading box (ChartQuad's halo layer,
+    // القرار 91: لون العمود يلتف حول الكلمة من طبقة ظل على شكلها، فتقع
+    // النسخة الزخرفية تحت النص المقروء في موضعه بالضبط — عمداً). كل زوج
+    // مقروء يبقى مرصوداً؛ الإسقاط يخرج المرآة الزخرفية وحدها من القائمة.
+    if (el.closest('[aria-hidden="true"]')) continue;
     textLeaves.push(el);
   }
   const lineBoxes = (el) => Array.from(el.getClientRects())
@@ -276,7 +291,28 @@ LAYOUT_JS = """
     }
   }
 
-  return { overlap, gaps, covered, heightIssues, surfaceOverflow };
+  // ---------- م26: a row's text column is never covered by a
+  // side action button (COMPONENTS-AUDIT-20261225 ع1) ----------
+  const rowTextCovered = [];
+  for (const text of document.querySelectorAll('.mds-object-row-text')) {
+    if (!visible(text)) continue;
+    const row = text.closest('.mds-object-row');
+    if (!row) continue;
+    const tr = text.getBoundingClientRect();
+    for (const el of row.querySelectorAll('button, [role="button"], .mds-button')) {
+      if (!visible(el) || el.disabled) continue;
+      if (text.contains(el) || el.contains(text)) continue;
+      const r = el.getBoundingClientRect();
+      const ix = Math.min(tr.right, r.right) - Math.max(tr.left, r.left);
+      const iy = Math.min(tr.bottom, r.bottom) - Math.max(tr.top, r.top);
+      if (ix > 0.5 && iy > 0.5) {
+        rowTextCovered.push(desc(text) + ' intersects ' + desc(el)
+          + ' (' + Math.round(ix) + 'x' + Math.round(iy) + 'px)');
+      }
+    }
+  }
+
+  return { overlap, gaps, covered, heightIssues, surfaceOverflow, rowTextCovered };
 }
 """
 
@@ -341,6 +377,9 @@ def run(gate: Gate, target, args):
                     if r["heightIssues"]:
                         problems.append(f"m24: {len(r['heightIssues'])} uneven same-type rows: "
                                         + "; ".join(r["heightIssues"][:5]))
+                    if r["rowTextCovered"]:
+                        problems.append(f"m26: {len(r['rowTextCovered'])} row-text/button overlaps:"
+                                        + "; ".join(r["rowTextCovered"][:5]))
                     if r["surfaceOverflow"]:
                         problems.append(f"m25: {len(r['surfaceOverflow'])} surface(s) overflowing their container: "
                                         + "; ".join(r["surfaceOverflow"][:5]))

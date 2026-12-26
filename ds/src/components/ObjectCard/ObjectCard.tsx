@@ -91,7 +91,9 @@ export function ObjectCard({
           {value !== undefined ? (
             <span className="mds-object-card-value mds-type-amount-row">
               {typeof value === 'string'
-                ? <bdi dir="ltr">{value}</bdi>
+                ? /* ع4: أرقام القيمة وحدها في العزل المشترك والحرف خارجه —
+                     عزل السطر كله بـbdi ltr كان يقلب «11:00 ص» إلى «ص 11:00». */
+                  IsolatedText({ text: value })
                 : /* A Money node renders itself (its own isolation, sign,
                      unit and hidden-amounts behaviour) — never re-wrapped. */
                   value}

@@ -77,7 +77,6 @@ export function DateQuickChips({
 
   const classes = [
     'mds-date-quick',
-    state === 'error' ? 'mds-date-quick--error' : '',
     className,
   ]
     .filter(Boolean)

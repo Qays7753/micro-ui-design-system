@@ -12,7 +12,7 @@ export function SymbolMark({ size = 64, className }: { size?: number; className?
       width={size}
       height={size}
       role="img"
-      aria-label="Micro"
+      aria-label="مايكرو"
     >
       <g transform="translate(16 16)">
         {SYMBOL_MODULES.map((m) => (

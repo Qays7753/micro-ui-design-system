@@ -48,6 +48,10 @@ export declare const arBase: {
         readonly kind: "button";
         readonly text: "رجوع";
     };
+    readonly 'button.cancel': {
+        readonly kind: "button";
+        readonly text: "إلغاء";
+    };
     readonly 'button.retry': {
         readonly kind: "button";
         readonly text: "أعد المحاولة";
@@ -184,6 +188,10 @@ export declare const arBase: {
         readonly kind: "title";
         readonly text: "سلمى الحوراني";
     };
+    readonly 'row.sampleProduct': {
+        readonly kind: "title";
+        readonly text: "فستان سهرة";
+    };
     readonly 'sheet.sampleTitle': {
         readonly kind: "title";
         readonly text: "تفاصيل الحركة";
@@ -198,7 +206,7 @@ export declare const arBase: {
     };
     readonly 'sheet.askTitle': {
         readonly kind: "title";
-        readonly text: "Ask Micro";
+        readonly text: "اسأل مايكرو";
     };
     readonly 'sheet.close': {
         readonly kind: "button";
@@ -244,13 +252,77 @@ export declare const arBase: {
         readonly kind: "title";
         readonly text: "سابقاً";
     };
+    readonly 'notify.yesterday': {
+        readonly kind: "title";
+        readonly text: "أمس";
+    };
+    readonly 'notify.markAllRead': {
+        readonly kind: "button";
+        readonly text: "اجعل الكل مقروءاً";
+    };
+    readonly 'notify.emptyPage': {
+        readonly kind: "empty";
+        readonly text: "لا إشعارات بعد";
+    };
+    readonly 'notifications.countBell': {
+        readonly kind: "badge";
+        readonly text: "جرس العدّ — الدائرة 18 والرنّة";
+    };
+    readonly 'notifications.arrive': {
+        readonly kind: "button";
+        readonly text: "وصل إشعار";
+    };
+    readonly 'toast.topCard': {
+        readonly kind: "badge";
+        readonly text: "البطاقة النازلة من الأعلى (§6)";
+    };
+    readonly 'notify.emptyOwnerHint': {
+        readonly kind: "help";
+        readonly text: "ما يصير من طلبات ودفعات يصلك هنا أولاً.";
+    };
+    readonly 'notify.pageDemo': {
+        readonly kind: "badge";
+        readonly text: "الصفحة — بلا ورقة (دفعة 0.21.0)";
+    };
+    readonly 'notify.pageReset': {
+        readonly kind: "button";
+        readonly text: "أعد العينة";
+    };
+    readonly 'notify.pageApproved': {
+        readonly kind: "sentence";
+        readonly text: "وافقت. تأكد الحجز.";
+    };
+    readonly 'notify.pageAllFine': {
+        readonly kind: "sentence";
+        readonly text: "كل شيء سليم.";
+    };
+    readonly 'notify.approveAt': {
+        readonly kind: "button";
+        readonly text: "وافق بـ {price} د";
+    };
+    readonly 'notify.reject': {
+        readonly kind: "button";
+        readonly text: "ارفض";
+    };
+    readonly 'notify.allFine': {
+        readonly kind: "button";
+        readonly text: "كل شيء سليم";
+    };
+    readonly 'notify.problem': {
+        readonly kind: "button";
+        readonly text: "فيه مشكلة";
+    };
+    readonly 'notify.dueIn': {
+        readonly kind: "badge";
+        readonly text: "ينتهي بعد {minutes} دقيقة";
+    };
     readonly 'notify.empty': {
         readonly kind: "empty";
         readonly text: "الإشعارات تظهر هنا.";
     };
     readonly 'ask.placeholder': {
         readonly kind: "placeholder";
-        readonly text: "اسأل Micro";
+        readonly text: "اسأل مايكرو";
     };
     readonly 'ask.amountLabel': {
         readonly kind: "badge";
@@ -892,6 +964,10 @@ export declare const arBase: {
         readonly kind: "screen-reader";
         readonly text: "{name}، فيه طلبات متأخرة";
     };
+    readonly 'month.srCellSelected': {
+        readonly kind: "screen-reader";
+        readonly text: "{name}، مختار";
+    };
     readonly 'month.collapseToWeek': {
         readonly kind: "button";
         readonly text: "اطوِ إلى أسبوع";
@@ -1116,6 +1192,10 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "يسجّل";
     };
+    readonly 'voice.reviewAnnouncement': {
+        readonly kind: "screen-reader";
+        readonly text: "{text}، راجع النص قبل الإرسال.";
+    };
     readonly 'voice.tenLeft': {
         readonly kind: "help";
         readonly text: "بقي 10 ثوانٍ";
@@ -1130,7 +1210,19 @@ export declare const arBase: {
     };
     readonly 'voice.permission': {
         readonly kind: "error";
-        readonly text: "الميكروفون غير مسموح لـMicro. فعّله من إعدادات المتصفح.";
+        readonly text: "الميكروفون غير مسموح لمايكرو. فعّله من إعدادات المتصفح.";
+    };
+    readonly 'voice.unsupported': {
+        readonly kind: "error";
+        readonly text: "التسجيل غير متاح في هذا المتصفح. اكتب طلبك.";
+    };
+    readonly 'voice.pressToRecord': {
+        readonly kind: "help";
+        readonly text: "اضغط الميكروفون للتسجيل.";
+    };
+    readonly 'ask.voiceHint': {
+        readonly kind: "sentence";
+        readonly text: "المرة القادمة: اضغط مطولاً على شعار مايكرو لتسجّل مباشرة.";
     };
     readonly 'voice.started': {
         readonly kind: "screen-reader";
@@ -1140,9 +1232,77 @@ export declare const arBase: {
         readonly kind: "screen-reader";
         readonly text: "انتهى التسجيل. راجع النص قبل الإرسال.";
     };
+    readonly 'voice.moment': {
+        readonly kind: "badge";
+        readonly text: "لحظة…";
+    };
+    readonly 'voice.cancel': {
+        readonly kind: "button";
+        readonly text: "ألغِ التسجيل";
+    };
     readonly 'title.voiceInput': {
         readonly kind: "title";
         readonly text: "الإدخال الصوتي";
+    };
+    readonly 'title.microLogo': {
+        readonly kind: "title";
+        readonly text: "حركة الشعار";
+    };
+    readonly 'lab.h.microLogo': {
+        readonly kind: "title";
+        readonly text: "شعار مايكرو المتحرك";
+    };
+    readonly 'microLogo.askButton': {
+        readonly kind: "button";
+        readonly text: "اسأل مايكرو";
+    };
+    readonly 'microLogo.atLabel': {
+        readonly kind: "help";
+        readonly text: "اللحظة بالميلي ثانية";
+    };
+    readonly 'microLogo.pinned': {
+        readonly kind: "button";
+        readonly text: "مثبّت";
+    };
+    readonly 'microLogo.playLive': {
+        readonly kind: "button";
+        readonly text: "حرّر التثبيت";
+    };
+    readonly 'microLogo.reduced': {
+        readonly kind: "button";
+        readonly text: "تقليل الحركة";
+    };
+    readonly 'microLogo.unread': {
+        readonly kind: "button";
+        readonly text: "نقطة غير مقروء";
+    };
+    readonly 'microLogo.splash': {
+        readonly kind: "button";
+        readonly text: "صورة البدء";
+    };
+    readonly 'microLogo.replay': {
+        readonly kind: "button";
+        readonly text: "أعد الحركة";
+    };
+    readonly 'microLogo.restLockup': {
+        readonly kind: "caption";
+        readonly text: "ساكن: الرمز والاسم";
+    };
+    readonly 'microLogo.restSymbol': {
+        readonly kind: "caption";
+        readonly text: "ساكن: الرمز وحده";
+    };
+    readonly 'microLogo.restUnread': {
+        readonly kind: "caption";
+        readonly text: "ساكن: مع غير مقروء";
+    };
+    readonly 'microLogo.pressHint': {
+        readonly kind: "sentence";
+        readonly text: "زر الشريط في المسرح يُضغط فعلاً: اضغطه واستمر لترى press.";
+    };
+    readonly 'microLogo.pressAndHold': {
+        readonly kind: "button";
+        readonly text: "اضغط زر الشريط";
     };
     readonly 'lab.h.voiceInput': {
         readonly kind: "title";
@@ -1572,13 +1732,181 @@ export declare const arBase: {
         readonly kind: "help";
         readonly text: "منذ {n} شهراً";
     };
-    readonly 'lab.modeDetailed': {
-        readonly kind: "badge";
-        readonly text: "تفصيلي";
+    readonly 'lab.money79zTitle': {
+        readonly kind: "title";
+        readonly text: "79ز: الشكل الواحد";
     };
-    readonly 'lab.modeCompact': {
+    readonly 'lab.money85Title': {
+        readonly kind: "title";
+        readonly text: "ألوان المال";
+    };
+    readonly 'lab.money85Loss': {
         readonly kind: "badge";
-        readonly text: "مختصر";
+        readonly text: "خسارة";
+    };
+    readonly 'lab.money85Below': {
+        readonly kind: "badge";
+        readonly text: "تحت الصفر";
+    };
+    readonly 'beforeAfter.idle': {
+        readonly kind: "sentence";
+        readonly text: "لم تغيّر شيئاً بعد.";
+    };
+    readonly 'beforeAfter.belowZero': {
+        readonly kind: "badge";
+        readonly text: "تحت الصفر";
+    };
+    readonly 'lab.money85Zero': {
+        readonly kind: "badge";
+        readonly text: "صفر باتجاه";
+    };
+    readonly 'lab.money85Hero': {
+        readonly kind: "badge";
+        readonly text: "مقاس 40";
+    };
+    readonly 'lab.money85Long': {
+        readonly kind: "badge";
+        readonly text: "رقم طويل";
+    };
+    readonly 'lab.money85Circles': {
+        readonly kind: "badge";
+        readonly text: "الدوائر الثلاث";
+    };
+    readonly 'lab.moneyUnitNone': {
+        readonly kind: "help";
+        readonly text: "بلا «د» — رأس اليوم";
+    };
+    readonly 'lab.periodCardRow': {
+        readonly kind: "help";
+        readonly text: "رأس البطاقة — الأسبوع الحالي";
+    };
+    readonly 'lab.periodCardFarRow': {
+        readonly kind: "help";
+        readonly text: "رأس البطاقة — قبل أسبوعين";
+    };
+    readonly 'lab.periodCardFarRowSub': {
+        readonly kind: "help";
+        readonly text: "قبل أسبوعين";
+    };
+    readonly 'lab.h.beforeAfter': {
+        readonly kind: "title";
+        readonly text: "جدول «بعد الحفظ»";
+    };
+    readonly 'lab.beforeAfterHint': {
+        readonly kind: "help";
+        readonly text: "ما الآن، ثم ما يصير بعد الحفظ.";
+    };
+    readonly 'lab.beforeAfterChanges': {
+        readonly kind: "help";
+        readonly text: "تغيّر الصندوقان";
+    };
+    readonly 'lab.beforeAfterBelow': {
+        readonly kind: "help";
+        readonly text: "عبور تحت الصفر";
+    };
+    readonly 'lab.beforeAfterIdle': {
+        readonly kind: "help";
+        readonly text: "لم يتغير شيء";
+    };
+    readonly 'lab.beforeAfterHidden': {
+        readonly kind: "help";
+        readonly text: "أرصدة مخفية";
+    };
+    readonly 'lab.metricMoneyNode': {
+        readonly kind: "title";
+        readonly text: "قيمة عقدة Money";
+    };
+    readonly 'lab.metricMoneyNodeLabel': {
+        readonly kind: "caption";
+        readonly text: "المجموع لديه";
+    };
+    readonly 'lab.reviewDirection': {
+        readonly kind: "badge";
+        readonly text: "مبلغ بمعنى";
+    };
+    readonly 'lab.money79zSep': {
+        readonly kind: "badge";
+        readonly text: "—";
+    };
+    readonly 'lab.tileContentHeight': {
+        readonly kind: "title";
+        readonly text: "ارتفاع المحتوى 79أ";
+    };
+    readonly 'lab.chipsKinds': {
+        readonly kind: "title";
+        readonly text: "الأنواع الثلاثة ف12";
+    };
+    readonly 'lab.filtersCounter': {
+        readonly kind: "button";
+        readonly text: "الفلاتر";
+    };
+    readonly 'lab.chipsOneLine': {
+        readonly kind: "title";
+        readonly text: "سطر واحد ف20";
+    };
+    readonly 'lab.tileAtCustomers': {
+        readonly kind: "caption";
+        readonly text: "عند 3 عملاء";
+    };
+    readonly 'lab.tileAtSuppliers': {
+        readonly kind: "caption";
+        readonly text: "عند 4 موردين";
+    };
+    readonly 'lab.moneyTilesGrid': {
+        readonly kind: "help";
+        readonly text: "بطاقات المال 88 — «فلوسك» الأربع";
+    };
+    readonly 'lab.moneyTilesBalance': {
+        readonly kind: "help";
+        readonly text: "«رصيدك» — بلاطتان";
+    };
+    readonly 'lab.moneyTilesBelowZero': {
+        readonly kind: "help";
+        readonly text: "تحت الصفر — الشارة مكان الكلمة";
+    };
+    readonly 'lab.moneyTilesHidden': {
+        readonly kind: "help";
+        readonly text: "المبالغ مخفية — الدائرتان رماديتان بشكلهما";
+    };
+    readonly 'lab.moneyTilesUnknown': {
+        readonly kind: "help";
+        readonly text: "رصيد غير معروف — لا صفر";
+    };
+    readonly 'lab.moneyTilesZero': {
+        readonly kind: "help";
+        readonly text: "صفر معروف ولا أحد عليه لك";
+    };
+    readonly 'lab.moneyTilesLoading': {
+        readonly kind: "help";
+        readonly text: "تحميل — هيكل للمبلغ والاسم والأيقونة ظاهران";
+    };
+    readonly 'lab.moneyTilesBig': {
+        readonly kind: "help";
+        readonly text: "أرقام كبيرة — الشريط c";
+    };
+    readonly 'lab.moneyTilesEmpty': {
+        readonly kind: "help";
+        readonly text: "صندوق واحد (89) — مكان الثاني إطار متقطع";
+    };
+    readonly 'lab.fundsGhostWord': {
+        readonly kind: "button";
+        readonly text: "أضف الحساب";
+    };
+    readonly 'lab.fundsGhostSub': {
+        readonly kind: "help";
+        readonly text: "بنك أو محفظة";
+    };
+    readonly 'lab.moneyTilesNoOne': {
+        readonly kind: "caption";
+        readonly text: "لا أحد";
+    };
+    readonly 'lab.moneyTilesWriteBalance': {
+        readonly kind: "caption";
+        readonly text: "اكتب رصيدك";
+    };
+    readonly 'lab.moneyTilesUnsaved': {
+        readonly kind: "caption";
+        readonly text: "حركة لم تُحفظ";
     };
     readonly 'lab.muted': {
         readonly kind: "badge";
@@ -2242,7 +2570,7 @@ export declare const arBase: {
     };
     readonly 'qa.collect_pay': {
         readonly kind: "button";
-        readonly text: "تحصيل وسداد";
+        readonly text: "تحصيل أو سداد";
     };
     readonly 'qa.expense': {
         readonly kind: "button";
@@ -2544,6 +2872,10 @@ export declare const arBase: {
         readonly kind: "screen-reader";
         readonly text: "دنانير (للأعداد 3–10)";
     };
+    readonly 'sr.unknownAmount': {
+        readonly kind: "screen-reader";
+        readonly text: "غير معروف";
+    };
     readonly 'sr.expand': {
         readonly kind: "screen-reader";
         readonly text: "توسيع";
@@ -2560,13 +2892,13 @@ export declare const arBase: {
         readonly kind: "screen-reader";
         readonly text: "المبلغ مخفي";
     };
+    readonly 'sr.transfer': {
+        readonly kind: "screen-reader";
+        readonly text: "تحويل";
+    };
     readonly 'sr.in': {
         readonly kind: "screen-reader";
-        readonly text: "داخل";
-    };
-    readonly 'sr.minus': {
-        readonly kind: "screen-reader";
-        readonly text: "سالب";
+        readonly text: "دخل";
     };
     readonly 'sr.month.1': {
         readonly kind: "screen-reader";
@@ -2626,7 +2958,7 @@ export declare const arBase: {
     };
     readonly 'sr.out': {
         readonly kind: "screen-reader";
-        readonly text: "خارج";
+        readonly text: "خرج";
     };
     readonly 'sr.prev_month': {
         readonly kind: "screen-reader";
@@ -2972,6 +3304,38 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "قابل للطيّ";
     };
+    readonly 'monthGrid.collapseP0': {
+        readonly kind: "badge";
+        readonly text: "تقدّم 0";
+    };
+    readonly 'monthGrid.collapsePHalf': {
+        readonly kind: "badge";
+        readonly text: "تقدّم ½";
+    };
+    readonly 'monthGrid.collapseP1': {
+        readonly kind: "badge";
+        readonly text: "تقدّم 1";
+    };
+    readonly 'monthGrid.collapseSweep': {
+        readonly kind: "badge";
+        readonly text: "اكتساح حي";
+    };
+    readonly 'monthGrid.tileStates': {
+        readonly kind: "badge";
+        readonly text: "مربعات الطلبات";
+    };
+    readonly 'monthGrid.tileTodaySelected': {
+        readonly kind: "badge";
+        readonly text: "اليوم والمختار";
+    };
+    readonly 'monthGrid.tileFold': {
+        readonly kind: "badge";
+        readonly text: "الشهر ينطوي";
+    };
+    readonly 'monthGrid.tileFoldHint': {
+        readonly kind: "help";
+        readonly text: "مرّر داخل الصندوق فينطوي الشهر لأسبوع اليوم المختار";
+    };
     readonly 'state.monthTitle': {
         readonly kind: "badge";
         readonly text: "عنوان الشهر";
@@ -3082,7 +3446,7 @@ export declare const arBase: {
     };
     readonly 'lab.h.askButton': {
         readonly kind: "title";
-        readonly text: "زر المساعد Micro";
+        readonly text: "زر المساعد مايكرو";
     };
     readonly 'lab.h.confirmSheet': {
         readonly kind: "title";
@@ -3138,7 +3502,7 @@ export declare const arBase: {
     };
     readonly 'account.versionLine': {
         readonly kind: "help";
-        readonly text: "Micro، الإصدار {version}";
+        readonly text: "مايكرو، الإصدار {version}";
     };
     readonly 'account.driverLine': {
         readonly kind: "help";
@@ -3212,6 +3576,10 @@ export declare const arBase: {
         readonly kind: "button";
         readonly text: "حاول مرة أخرى";
     };
+    readonly 'hero.shortcutsSr': {
+        readonly kind: "screen-reader";
+        readonly text: "اختصارات";
+    };
     readonly 'orders.showAsList': {
         readonly kind: "button";
         readonly text: "اعرض كقائمة";
@@ -3223,6 +3591,66 @@ export declare const arBase: {
     readonly 'orders.ordersOfDay': {
         readonly kind: "title";
         readonly text: "طلبات {day}";
+    };
+    readonly 'toolRow.group': {
+        readonly kind: "title";
+        readonly text: "أدوات الطلبات";
+    };
+    readonly 'toolRow.marketGroup': {
+        readonly kind: "title";
+        readonly text: "أدوات السوق";
+    };
+    readonly 'toolRow.calendarMode': {
+        readonly kind: "badge";
+        readonly text: "وضع التقويم";
+    };
+    readonly 'toolRow.listMode': {
+        readonly kind: "badge";
+        readonly text: "وضع القائمة";
+    };
+    readonly 'toolRow.viewMode': {
+        readonly kind: "screen-reader";
+        readonly text: "طريقة عرض الطلبات";
+    };
+    readonly 'toolRow.marketRow': {
+        readonly kind: "badge";
+        readonly text: "صف السوق";
+    };
+    readonly 'toolRow.location': {
+        readonly kind: "button";
+        readonly text: "كل الأردن";
+    };
+    readonly 'toolRow.saved': {
+        readonly kind: "button";
+        readonly text: "المحفوظة";
+    };
+    readonly 'toolRow.myAds': {
+        readonly kind: "button";
+        readonly text: "إعلاناتي";
+    };
+    readonly 'toolRow.products': {
+        readonly kind: "button";
+        readonly text: "المنتجات";
+    };
+    readonly 'toolRow.addOrder': {
+        readonly kind: "button";
+        readonly text: "أضف طلباً";
+    };
+    readonly 'filter.carTypes': {
+        readonly kind: "sentence";
+        readonly text: "أنواع السيارات السبع — القائمة 288 والاسم القصير في الخلية";
+    };
+    readonly 'filter.marketCells': {
+        readonly kind: "sentence";
+        readonly text: "فلاتر السوق — القائمة 216";
+    };
+    readonly 'filter.branch': {
+        readonly kind: "caption";
+        readonly text: "الفرع";
+    };
+    readonly 'filter.clearBranch': {
+        readonly kind: "option";
+        readonly text: "أي فرع";
     };
     readonly 'lab.h.objectRow': {
         readonly kind: "title";
@@ -3259,6 +3687,10 @@ export declare const arBase: {
     readonly 'title.money': {
         readonly kind: "title";
         readonly text: "المبلغ";
+    };
+    readonly 'title.beforeAfter': {
+        readonly kind: "title";
+        readonly text: "BeforeAfter";
     };
     readonly 'title.amountToggle': {
         readonly kind: "title";
@@ -3796,10 +4228,6 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "أرقام جدولية";
     };
-    readonly 'money.ariaMinus': {
-        readonly kind: "screen-reader";
-        readonly text: "سالب";
-    };
     readonly 'money.ariaDinar': {
         readonly kind: "screen-reader";
         readonly text: "دينار";
@@ -3816,9 +4244,17 @@ export declare const arBase: {
         readonly kind: "screen-reader";
         readonly text: "المبلغ مخفي";
     };
+    readonly 'money.ariaBelowZero': {
+        readonly kind: "screen-reader";
+        readonly text: "تحت الصفر بـ";
+    };
     readonly 'money.ariaMissing': {
         readonly kind: "screen-reader";
         readonly text: "القيمة غير متوفرة";
+    };
+    readonly 'money.badgeBelowZero': {
+        readonly kind: "badge";
+        readonly text: "تحت الصفر";
     };
     readonly 'sr.notifications': {
         readonly kind: "screen-reader";
@@ -3838,7 +4274,7 @@ export declare const arBase: {
     };
     readonly 'sr.askThinking': {
         readonly kind: "screen-reader";
-        readonly text: "يعمل Micro على الجواب";
+        readonly text: "يعمل مايكرو على الجواب";
     };
     readonly 'sr.askAnswered': {
         readonly kind: "screen-reader";
@@ -3871,6 +4307,14 @@ export declare const arBase: {
     readonly 'ask.showLabelAgain': {
         readonly kind: "button";
         readonly text: "أعد التسمية";
+    };
+    readonly 'ask.actions': {
+        readonly kind: "title";
+        readonly text: "أفعال الجواب";
+    };
+    readonly 'ask.copyAnswer': {
+        readonly kind: "button";
+        readonly text: "انسخ";
     };
     readonly 'ask.stateInvite': {
         readonly kind: "badge";
@@ -4184,6 +4628,14 @@ export declare const arBase: {
         readonly kind: "screen-reader";
         readonly text: "{count} نتائج في {screen}";
     };
+    readonly 'search.recentTitle': {
+        readonly kind: "title";
+        readonly text: "عمليات البحث الأخيرة";
+    };
+    readonly 'sr.removeRecent': {
+        readonly kind: "screen-reader";
+        readonly text: "إزالة «{text}» من عمليات البحث الأخيرة";
+    };
     readonly 'search.in': {
         readonly kind: "placeholder";
         readonly text: "ابحث في {area}";
@@ -4236,6 +4688,42 @@ export declare const arBase: {
         readonly kind: "title";
         readonly text: "مربع الاختيار";
     };
+    readonly 'steps-count': {
+        readonly kind: "screen-reader";
+        readonly text: "{n} خطوات";
+    };
+    readonly 'start.stepBrowser': {
+        readonly kind: "sentence";
+        readonly text: "افتح متصفحك واكتب العنوان";
+    };
+    readonly 'start.stepGoogle': {
+        readonly kind: "sentence";
+        readonly text: "اضغط زر Google";
+    };
+    readonly 'start.stepEmail': {
+        readonly kind: "sentence";
+        readonly text: "اكتب بريدك";
+    };
+    readonly 'startCard.selectedSr': {
+        readonly kind: "screen-reader";
+        readonly text: "{label}. مختار";
+    };
+    readonly 'photo.crop.hint': {
+        readonly kind: "screen-reader";
+        readonly text: "حرّك الصورة بإصبعك، والأسهم تحرّك، وزرا زائد وناقص يكبّران";
+    };
+    readonly 'photo.crop.zoom': {
+        readonly kind: "screen-reader";
+        readonly text: "التكبير";
+    };
+    readonly 'photo.crop.zoomIn': {
+        readonly kind: "screen-reader";
+        readonly text: "كبّر";
+    };
+    readonly 'photo.crop.zoomOut': {
+        readonly kind: "screen-reader";
+        readonly text: "صغّر";
+    };
 };
 export declare const ar: {
     'fund.lastMovement': {
@@ -4282,6 +4770,18 @@ export declare const ar: {
         readonly kind: "badge";
         readonly text: "سُدّد";
     };
+    'balance.withYouNow': {
+        readonly kind: "badge";
+        readonly text: "معك الآن";
+    };
+    'balance.inFundsCounted': {
+        readonly kind: "caption";
+        readonly text: "في {counted} صناديق";
+    };
+    'debt.oneOverdue': {
+        readonly kind: "badge";
+        readonly text: "متأخر واحد";
+    };
     'metric.weekIn': {
         readonly kind: "title";
         readonly text: "الداخل هذا الأسبوع";
@@ -4298,21 +4798,13 @@ export declare const ar: {
         readonly kind: "screen-reader";
         readonly text: "، ";
     };
-    'sr.movementRowOut': {
-        readonly kind: "screen-reader";
-        readonly text: "خارج";
-    };
-    'sr.movementRowIn': {
-        readonly kind: "screen-reader";
-        readonly text: "داخل";
-    };
     'transfer.arrow': {
         readonly kind: "badge";
         readonly text: "←";
     };
-    'sr.transferFrom': {
+    'sr.transferRoute': {
         readonly kind: "screen-reader";
-        readonly text: "تحويل من {from} إلى {to}";
+        readonly text: "من {from} إلى {to}";
     };
     'sr.fundHasDraft': {
         readonly kind: "screen-reader";
@@ -4345,6 +4837,22 @@ export declare const ar: {
     'lab.h.movementRow': {
         readonly kind: "title";
         readonly text: "صف حركة مالية";
+    };
+    'movement.badgeUnsaved': {
+        readonly kind: "badge";
+        readonly text: "لم يُحفظ";
+    };
+    'movement.badgeCancelled': {
+        readonly kind: "badge";
+        readonly text: "ملغاة";
+    };
+    'movement.badgeBelowZero': {
+        readonly kind: "badge";
+        readonly text: "صارت تحت الصفر";
+    };
+    'movement.wasAmount': {
+        readonly kind: "screen-reader";
+        readonly text: "كان المبلغ";
     };
     'lab.h.transferRow': {
         readonly kind: "title";
@@ -4672,7 +5180,7 @@ export declare const ar: {
     };
     'contact.marketNote': {
         readonly kind: "help";
-        readonly text: "الشراء والتواصل خارج Micro.";
+        readonly text: "الشراء والتواصل خارج مايكرو.";
     };
     'contact.copyNumber': {
         readonly kind: "button";
@@ -4808,11 +5316,11 @@ export declare const ar: {
     };
     'rating.w3': {
         readonly kind: "help";
-        readonly text: "جيد";
+        readonly text: "مقبول";
     };
     'rating.w4': {
         readonly kind: "help";
-        readonly text: "جيد جداً";
+        readonly text: "جيد";
     };
     'rating.w5': {
         readonly kind: "help";
@@ -5502,6 +6010,10 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "لم يعد متاحاً";
     };
+    'listing.unavailablePrice': {
+        readonly kind: "help";
+        readonly text: "غير متاح";
+    };
     'listing.remove': {
         readonly kind: "button";
         readonly text: "أزل";
@@ -5652,7 +6164,7 @@ export declare const ar: {
     };
     'market.bridgeNote': {
         readonly kind: "sentence";
-        readonly text: "Micro يربطك بالمورد فقط، ولا يتدخل في الاتفاق أو الدفع.";
+        readonly text: "مايكرو يربطك بالمورد فقط، ولا يتدخل في الاتفاق أو الدفع.";
     };
     'market.showMore': {
         readonly kind: "button";
@@ -5799,7 +6311,7 @@ export declare const ar: {
         readonly text: "اسأل مايكرو";
     };
     'ask.askMicro': {
-        readonly kind: "badge";
+        readonly kind: "screen-reader";
         readonly text: "اكتب سؤالك لمايكرو";
     };
     'ask.contextPrefix': {
@@ -5820,7 +6332,7 @@ export declare const ar: {
     };
     'ask.microPrefix': {
         readonly kind: "screen-reader";
-        readonly text: "Micro:";
+        readonly text: "مايكرو:";
     };
     'ask.incomplete': {
         readonly kind: "error";
@@ -5878,6 +6390,178 @@ export declare const ar: {
         readonly kind: "placeholder";
         readonly text: "اكتب سؤالك…";
     };
+    'ask.thinkingStill': {
+        readonly kind: "help";
+        readonly text: "ما زلت أبحث…";
+    };
+    'ask.jumpLatest': {
+        readonly kind: "screen-reader";
+        readonly text: "اذهب إلى آخر المحادثة";
+    };
+    'ask.hintNormal': {
+        readonly kind: "placeholder";
+        readonly text: "اسأل أو اطلب…";
+    };
+    'ask.hintQuestion': {
+        readonly kind: "placeholder";
+        readonly text: "أو اكتب جوابك…";
+    };
+    'ask.hintCard': {
+        readonly kind: "placeholder";
+        readonly text: "أو اكتب ما تريد تغييره…";
+    };
+    'ask.amountEntry': {
+        readonly kind: "screen-reader";
+        readonly text: "اكتب المبلغ";
+    };
+    'ask.amountPlaceholder': {
+        readonly kind: "placeholder";
+        readonly text: "0.000";
+    };
+    'ask.backToWriting': {
+        readonly kind: "button";
+        readonly text: "رجوع إلى الكتابة";
+    };
+    'askReplies.group': {
+        readonly kind: "screen-reader";
+        readonly text: "اختر جوابك";
+    };
+    'lab.h.askReplies': {
+        readonly kind: "title";
+        readonly text: "أزرار جواب مايكرو";
+    };
+    'askDraft.badgeUnsaved': {
+        readonly kind: "badge";
+        readonly text: "لم يُحفظ";
+    };
+    'askDraft.badgeSaved': {
+        readonly kind: "badge";
+        readonly text: "خُفظ";
+    };
+    'askDraft.badgeMissing': {
+        readonly kind: "badge";
+        readonly text: "ناقص";
+    };
+    'askDraft.badgeEditing': {
+        readonly kind: "badge";
+        readonly text: "تعديل";
+    };
+    'askDraft.badgeUnknown': {
+        readonly kind: "badge";
+        readonly text: "لم نتأكد";
+    };
+    'askDraft.badgeNotDone': {
+        readonly kind: "badge";
+        readonly text: "لم يُنفَّذ";
+    };
+    'askDraft.confirm': {
+        readonly kind: "button";
+        readonly text: "تأكيد";
+    };
+    'askDraft.confirmAll': {
+        readonly kind: "button";
+        readonly text: "تأكيد الكل ({count})";
+    };
+    'askDraft.completeMissing': {
+        readonly kind: "button";
+        readonly text: "أكمل الناقص";
+    };
+    'askDraft.done': {
+        readonly kind: "button";
+        readonly text: "تم";
+    };
+    'askDraft.saving': {
+        readonly kind: "button";
+        readonly text: "يحفظ…";
+    };
+    'askDraft.retryRest': {
+        readonly kind: "button";
+        readonly text: "أعد محاولة الباقي";
+    };
+    'askDraft.verify': {
+        readonly kind: "button";
+        readonly text: "تحقّق";
+    };
+    'askDraft.prepare': {
+        readonly kind: "button";
+        readonly text: "جهّزها";
+    };
+    'askDraft.open': {
+        readonly kind: "button";
+        readonly text: "افتحها";
+    };
+    'askDraft.undo': {
+        readonly kind: "button";
+        readonly text: "تراجع";
+    };
+    'askDraft.edit': {
+        readonly kind: "button";
+        readonly text: "تعديل";
+    };
+    'askDraft.cancel': {
+        readonly kind: "button";
+        readonly text: "إلغاء";
+    };
+    'askDraft.back': {
+        readonly kind: "button";
+        readonly text: "لا، ارجع";
+    };
+    'askDraft.undoEdit': {
+        readonly kind: "button";
+        readonly text: "تراجع عن التعديل";
+    };
+    'askDraft.choose': {
+        readonly kind: "button";
+        readonly text: "اختر";
+    };
+    'askDraft.allDetails': {
+        readonly kind: "button";
+        readonly text: "كل التفاصيل ({count})";
+    };
+    'askDraft.allThings': {
+        readonly kind: "button";
+        readonly text: "كل الأشياء ({count})";
+    };
+    'askDraft.confirmIt': {
+        readonly kind: "help";
+        readonly text: "تأكّد منه";
+    };
+    'askDraft.warningIrreversible': {
+        readonly kind: "help";
+        readonly text: "لا يمكن التراجع بعد التنفيذ.";
+    };
+    'askDraft.unknownLine': {
+        readonly kind: "help";
+        readonly text: "انقطع الاتصال. نتحقق هل حُفظت.";
+    };
+    'askDraft.offlineLine': {
+        readonly kind: "help";
+        readonly text: "لا يوجد اتصال. البطاقة تنتظرك، وتؤكّدها حين يرجع.";
+    };
+    'askDraft.failedLine': {
+        readonly kind: "error";
+        readonly text: "لم يكتمل الحفظ. لم يتغير شيء في أرقامك.";
+    };
+    'askDraft.receiptSaved': {
+        readonly kind: "help";
+        readonly text: "حُفظ";
+    };
+    'askDraft.receiptCancelled': {
+        readonly kind: "help";
+        readonly text: "أُلغي. لم يُحفظ شيء";
+    };
+    'askDraft.receiptUndone': {
+        readonly kind: "help";
+        readonly text: "تراجعت عنه";
+    };
+    'askDraft.receiptHeld': {
+        readonly kind: "help";
+        readonly text: "لم يُحفظ. ينتظر تأكيدك";
+    };
+    'askDraft.receiptExpired': {
+        readonly kind: "help";
+        readonly text: "لم يُؤكَّد في وقته";
+    };
     'ask.stopAnswer': {
         readonly kind: "button";
         readonly text: "أوقف الإجابة";
@@ -5900,7 +6584,7 @@ export declare const ar: {
     };
     'ask.thinkingSr': {
         readonly kind: "screen-reader";
-        readonly text: "يعمل Micro على الجواب";
+        readonly text: "يعمل مايكرو على الجواب";
     };
     'sr.howCalculated': {
         readonly kind: "screen-reader";
@@ -5918,13 +6602,17 @@ export declare const ar: {
         readonly kind: "title";
         readonly text: "رقاقة سياق السؤال";
     };
+    'lab.h.askContextChipCaption': {
+        readonly kind: "title";
+        readonly text: "سطران: المشروع والتعليق";
+    };
     'lab.h.askUserMessage': {
         readonly kind: "title";
         readonly text: "رسالة المستخدم";
     };
     'lab.h.askAnswer': {
         readonly kind: "title";
-        readonly text: "جواب Micro النصي";
+        readonly text: "جواب مايكرو النصي";
     };
     'lab.h.askComputedResult': {
         readonly kind: "title";
@@ -6022,6 +6710,22 @@ export declare const ar: {
         readonly kind: "title";
         readonly text: "مقارنة أسبوعين";
     };
+    'lab.h.chartBalance': {
+        readonly kind: "title";
+        readonly text: "ميزان الدخل والخرج";
+    };
+    'lab.h.chartQuad': {
+        readonly kind: "title";
+        readonly text: "أرقام حول رقم";
+    };
+    'lab.h.chartRing': {
+        readonly kind: "title";
+        readonly text: "حلقة المصاريف";
+    };
+    'lab.h.chartTanks': {
+        readonly kind: "title";
+        readonly text: "نسب الإنجاز";
+    };
     'lab.h.chartsCompose': {
         readonly kind: "title";
         readonly text: "تركيب الرسوم";
@@ -6080,11 +6784,11 @@ export declare const ar: {
     };
     'manage.aCollectNow': {
         readonly kind: "button";
-        readonly text: "حصّل الآن";
+        readonly text: "تحصيل";
     };
     'manage.aHideTracker': {
         readonly kind: "button";
-        readonly text: "إخفاء من المتتبّع";
+        readonly text: "حذف من المتتبّع";
     };
     'manage.stCancelled': {
         readonly kind: "badge";
@@ -6268,7 +6972,7 @@ export declare const ar: {
     };
     'manage.qaCollectPay': {
         readonly kind: "button";
-        readonly text: "تحصيل وسداد";
+        readonly text: "تحصيل أو سداد";
     };
     'manage.qaExpense': {
         readonly kind: "button";
@@ -6284,7 +6988,7 @@ export declare const ar: {
     };
     'manage.opCollectPay': {
         readonly kind: "help";
-        readonly text: "تحصيل وسداد";
+        readonly text: "تحصيل أو سداد";
     };
     'manage.opExpense': {
         readonly kind: "help";
@@ -6462,6 +7166,10 @@ export declare const ar: {
         readonly kind: "button";
         readonly text: "رجوع";
     };
+    'button.cancel': {
+        readonly kind: "button";
+        readonly text: "إلغاء";
+    };
     'button.retry': {
         readonly kind: "button";
         readonly text: "أعد المحاولة";
@@ -6598,6 +7306,10 @@ export declare const ar: {
         readonly kind: "title";
         readonly text: "سلمى الحوراني";
     };
+    'row.sampleProduct': {
+        readonly kind: "title";
+        readonly text: "فستان سهرة";
+    };
     'sheet.sampleTitle': {
         readonly kind: "title";
         readonly text: "تفاصيل الحركة";
@@ -6612,7 +7324,7 @@ export declare const ar: {
     };
     'sheet.askTitle': {
         readonly kind: "title";
-        readonly text: "Ask Micro";
+        readonly text: "اسأل مايكرو";
     };
     'sheet.close': {
         readonly kind: "button";
@@ -6658,13 +7370,77 @@ export declare const ar: {
         readonly kind: "title";
         readonly text: "سابقاً";
     };
+    'notify.yesterday': {
+        readonly kind: "title";
+        readonly text: "أمس";
+    };
+    'notify.markAllRead': {
+        readonly kind: "button";
+        readonly text: "اجعل الكل مقروءاً";
+    };
+    'notify.emptyPage': {
+        readonly kind: "empty";
+        readonly text: "لا إشعارات بعد";
+    };
+    'notifications.countBell': {
+        readonly kind: "badge";
+        readonly text: "جرس العدّ — الدائرة 18 والرنّة";
+    };
+    'notifications.arrive': {
+        readonly kind: "button";
+        readonly text: "وصل إشعار";
+    };
+    'toast.topCard': {
+        readonly kind: "badge";
+        readonly text: "البطاقة النازلة من الأعلى (§6)";
+    };
+    'notify.emptyOwnerHint': {
+        readonly kind: "help";
+        readonly text: "ما يصير من طلبات ودفعات يصلك هنا أولاً.";
+    };
+    'notify.pageDemo': {
+        readonly kind: "badge";
+        readonly text: "الصفحة — بلا ورقة (دفعة 0.21.0)";
+    };
+    'notify.pageReset': {
+        readonly kind: "button";
+        readonly text: "أعد العينة";
+    };
+    'notify.pageApproved': {
+        readonly kind: "sentence";
+        readonly text: "وافقت. تأكد الحجز.";
+    };
+    'notify.pageAllFine': {
+        readonly kind: "sentence";
+        readonly text: "كل شيء سليم.";
+    };
+    'notify.approveAt': {
+        readonly kind: "button";
+        readonly text: "وافق بـ {price} د";
+    };
+    'notify.reject': {
+        readonly kind: "button";
+        readonly text: "ارفض";
+    };
+    'notify.allFine': {
+        readonly kind: "button";
+        readonly text: "كل شيء سليم";
+    };
+    'notify.problem': {
+        readonly kind: "button";
+        readonly text: "فيه مشكلة";
+    };
+    'notify.dueIn': {
+        readonly kind: "badge";
+        readonly text: "ينتهي بعد {minutes} دقيقة";
+    };
     'notify.empty': {
         readonly kind: "empty";
         readonly text: "الإشعارات تظهر هنا.";
     };
     'ask.placeholder': {
         readonly kind: "placeholder";
-        readonly text: "اسأل Micro";
+        readonly text: "اسأل مايكرو";
     };
     'ask.amountLabel': {
         readonly kind: "badge";
@@ -7306,6 +8082,10 @@ export declare const ar: {
         readonly kind: "screen-reader";
         readonly text: "{name}، فيه طلبات متأخرة";
     };
+    'month.srCellSelected': {
+        readonly kind: "screen-reader";
+        readonly text: "{name}، مختار";
+    };
     'month.collapseToWeek': {
         readonly kind: "button";
         readonly text: "اطوِ إلى أسبوع";
@@ -7530,6 +8310,10 @@ export declare const ar: {
         readonly kind: "badge";
         readonly text: "يسجّل";
     };
+    'voice.reviewAnnouncement': {
+        readonly kind: "screen-reader";
+        readonly text: "{text}، راجع النص قبل الإرسال.";
+    };
     'voice.tenLeft': {
         readonly kind: "help";
         readonly text: "بقي 10 ثوانٍ";
@@ -7544,7 +8328,19 @@ export declare const ar: {
     };
     'voice.permission': {
         readonly kind: "error";
-        readonly text: "الميكروفون غير مسموح لـMicro. فعّله من إعدادات المتصفح.";
+        readonly text: "الميكروفون غير مسموح لمايكرو. فعّله من إعدادات المتصفح.";
+    };
+    'voice.unsupported': {
+        readonly kind: "error";
+        readonly text: "التسجيل غير متاح في هذا المتصفح. اكتب طلبك.";
+    };
+    'voice.pressToRecord': {
+        readonly kind: "help";
+        readonly text: "اضغط الميكروفون للتسجيل.";
+    };
+    'ask.voiceHint': {
+        readonly kind: "sentence";
+        readonly text: "المرة القادمة: اضغط مطولاً على شعار مايكرو لتسجّل مباشرة.";
     };
     'voice.started': {
         readonly kind: "screen-reader";
@@ -7554,9 +8350,77 @@ export declare const ar: {
         readonly kind: "screen-reader";
         readonly text: "انتهى التسجيل. راجع النص قبل الإرسال.";
     };
+    'voice.moment': {
+        readonly kind: "badge";
+        readonly text: "لحظة…";
+    };
+    'voice.cancel': {
+        readonly kind: "button";
+        readonly text: "ألغِ التسجيل";
+    };
     'title.voiceInput': {
         readonly kind: "title";
         readonly text: "الإدخال الصوتي";
+    };
+    'title.microLogo': {
+        readonly kind: "title";
+        readonly text: "حركة الشعار";
+    };
+    'lab.h.microLogo': {
+        readonly kind: "title";
+        readonly text: "شعار مايكرو المتحرك";
+    };
+    'microLogo.askButton': {
+        readonly kind: "button";
+        readonly text: "اسأل مايكرو";
+    };
+    'microLogo.atLabel': {
+        readonly kind: "help";
+        readonly text: "اللحظة بالميلي ثانية";
+    };
+    'microLogo.pinned': {
+        readonly kind: "button";
+        readonly text: "مثبّت";
+    };
+    'microLogo.playLive': {
+        readonly kind: "button";
+        readonly text: "حرّر التثبيت";
+    };
+    'microLogo.reduced': {
+        readonly kind: "button";
+        readonly text: "تقليل الحركة";
+    };
+    'microLogo.unread': {
+        readonly kind: "button";
+        readonly text: "نقطة غير مقروء";
+    };
+    'microLogo.splash': {
+        readonly kind: "button";
+        readonly text: "صورة البدء";
+    };
+    'microLogo.replay': {
+        readonly kind: "button";
+        readonly text: "أعد الحركة";
+    };
+    'microLogo.restLockup': {
+        readonly kind: "caption";
+        readonly text: "ساكن: الرمز والاسم";
+    };
+    'microLogo.restSymbol': {
+        readonly kind: "caption";
+        readonly text: "ساكن: الرمز وحده";
+    };
+    'microLogo.restUnread': {
+        readonly kind: "caption";
+        readonly text: "ساكن: مع غير مقروء";
+    };
+    'microLogo.pressHint': {
+        readonly kind: "sentence";
+        readonly text: "زر الشريط في المسرح يُضغط فعلاً: اضغطه واستمر لترى press.";
+    };
+    'microLogo.pressAndHold': {
+        readonly kind: "button";
+        readonly text: "اضغط زر الشريط";
     };
     'lab.h.voiceInput': {
         readonly kind: "title";
@@ -7978,13 +8842,181 @@ export declare const ar: {
         readonly kind: "help";
         readonly text: "منذ {n} شهراً";
     };
-    'lab.modeDetailed': {
-        readonly kind: "badge";
-        readonly text: "تفصيلي";
+    'lab.money79zTitle': {
+        readonly kind: "title";
+        readonly text: "79ز: الشكل الواحد";
     };
-    'lab.modeCompact': {
+    'lab.money85Title': {
+        readonly kind: "title";
+        readonly text: "ألوان المال";
+    };
+    'lab.money85Loss': {
         readonly kind: "badge";
-        readonly text: "مختصر";
+        readonly text: "خسارة";
+    };
+    'lab.money85Below': {
+        readonly kind: "badge";
+        readonly text: "تحت الصفر";
+    };
+    'beforeAfter.idle': {
+        readonly kind: "sentence";
+        readonly text: "لم تغيّر شيئاً بعد.";
+    };
+    'beforeAfter.belowZero': {
+        readonly kind: "badge";
+        readonly text: "تحت الصفر";
+    };
+    'lab.money85Zero': {
+        readonly kind: "badge";
+        readonly text: "صفر باتجاه";
+    };
+    'lab.money85Hero': {
+        readonly kind: "badge";
+        readonly text: "مقاس 40";
+    };
+    'lab.money85Long': {
+        readonly kind: "badge";
+        readonly text: "رقم طويل";
+    };
+    'lab.money85Circles': {
+        readonly kind: "badge";
+        readonly text: "الدوائر الثلاث";
+    };
+    'lab.moneyUnitNone': {
+        readonly kind: "help";
+        readonly text: "بلا «د» — رأس اليوم";
+    };
+    'lab.periodCardRow': {
+        readonly kind: "help";
+        readonly text: "رأس البطاقة — الأسبوع الحالي";
+    };
+    'lab.periodCardFarRow': {
+        readonly kind: "help";
+        readonly text: "رأس البطاقة — قبل أسبوعين";
+    };
+    'lab.periodCardFarRowSub': {
+        readonly kind: "help";
+        readonly text: "قبل أسبوعين";
+    };
+    'lab.h.beforeAfter': {
+        readonly kind: "title";
+        readonly text: "جدول «بعد الحفظ»";
+    };
+    'lab.beforeAfterHint': {
+        readonly kind: "help";
+        readonly text: "ما الآن، ثم ما يصير بعد الحفظ.";
+    };
+    'lab.beforeAfterChanges': {
+        readonly kind: "help";
+        readonly text: "تغيّر الصندوقان";
+    };
+    'lab.beforeAfterBelow': {
+        readonly kind: "help";
+        readonly text: "عبور تحت الصفر";
+    };
+    'lab.beforeAfterIdle': {
+        readonly kind: "help";
+        readonly text: "لم يتغير شيء";
+    };
+    'lab.beforeAfterHidden': {
+        readonly kind: "help";
+        readonly text: "أرصدة مخفية";
+    };
+    'lab.metricMoneyNode': {
+        readonly kind: "title";
+        readonly text: "قيمة عقدة Money";
+    };
+    'lab.metricMoneyNodeLabel': {
+        readonly kind: "caption";
+        readonly text: "المجموع لديه";
+    };
+    'lab.reviewDirection': {
+        readonly kind: "badge";
+        readonly text: "مبلغ بمعنى";
+    };
+    'lab.money79zSep': {
+        readonly kind: "badge";
+        readonly text: "—";
+    };
+    'lab.tileContentHeight': {
+        readonly kind: "title";
+        readonly text: "ارتفاع المحتوى 79أ";
+    };
+    'lab.chipsKinds': {
+        readonly kind: "title";
+        readonly text: "الأنواع الثلاثة ف12";
+    };
+    'lab.filtersCounter': {
+        readonly kind: "button";
+        readonly text: "الفلاتر";
+    };
+    'lab.chipsOneLine': {
+        readonly kind: "title";
+        readonly text: "سطر واحد ف20";
+    };
+    'lab.tileAtCustomers': {
+        readonly kind: "caption";
+        readonly text: "عند 3 عملاء";
+    };
+    'lab.tileAtSuppliers': {
+        readonly kind: "caption";
+        readonly text: "عند 4 موردين";
+    };
+    'lab.moneyTilesGrid': {
+        readonly kind: "help";
+        readonly text: "بطاقات المال 88 — «فلوسك» الأربع";
+    };
+    'lab.moneyTilesBalance': {
+        readonly kind: "help";
+        readonly text: "«رصيدك» — بلاطتان";
+    };
+    'lab.moneyTilesBelowZero': {
+        readonly kind: "help";
+        readonly text: "تحت الصفر — الشارة مكان الكلمة";
+    };
+    'lab.moneyTilesHidden': {
+        readonly kind: "help";
+        readonly text: "المبالغ مخفية — الدائرتان رماديتان بشكلهما";
+    };
+    'lab.moneyTilesUnknown': {
+        readonly kind: "help";
+        readonly text: "رصيد غير معروف — لا صفر";
+    };
+    'lab.moneyTilesZero': {
+        readonly kind: "help";
+        readonly text: "صفر معروف ولا أحد عليه لك";
+    };
+    'lab.moneyTilesLoading': {
+        readonly kind: "help";
+        readonly text: "تحميل — هيكل للمبلغ والاسم والأيقونة ظاهران";
+    };
+    'lab.moneyTilesBig': {
+        readonly kind: "help";
+        readonly text: "أرقام كبيرة — الشريط c";
+    };
+    'lab.moneyTilesEmpty': {
+        readonly kind: "help";
+        readonly text: "صندوق واحد (89) — مكان الثاني إطار متقطع";
+    };
+    'lab.fundsGhostWord': {
+        readonly kind: "button";
+        readonly text: "أضف الحساب";
+    };
+    'lab.fundsGhostSub': {
+        readonly kind: "help";
+        readonly text: "بنك أو محفظة";
+    };
+    'lab.moneyTilesNoOne': {
+        readonly kind: "caption";
+        readonly text: "لا أحد";
+    };
+    'lab.moneyTilesWriteBalance': {
+        readonly kind: "caption";
+        readonly text: "اكتب رصيدك";
+    };
+    'lab.moneyTilesUnsaved': {
+        readonly kind: "caption";
+        readonly text: "حركة لم تُحفظ";
     };
     'lab.muted': {
         readonly kind: "badge";
@@ -8648,7 +9680,7 @@ export declare const ar: {
     };
     'qa.collect_pay': {
         readonly kind: "button";
-        readonly text: "تحصيل وسداد";
+        readonly text: "تحصيل أو سداد";
     };
     'qa.expense': {
         readonly kind: "button";
@@ -8942,6 +9974,10 @@ export declare const ar: {
         readonly kind: "screen-reader";
         readonly text: "دنانير (للأعداد 3–10)";
     };
+    'sr.unknownAmount': {
+        readonly kind: "screen-reader";
+        readonly text: "غير معروف";
+    };
     'sr.fils': {
         readonly kind: "screen-reader";
         readonly text: "فلس";
@@ -8954,13 +9990,13 @@ export declare const ar: {
         readonly kind: "screen-reader";
         readonly text: "المبلغ مخفي";
     };
+    'sr.transfer': {
+        readonly kind: "screen-reader";
+        readonly text: "تحويل";
+    };
     'sr.in': {
         readonly kind: "screen-reader";
-        readonly text: "داخل";
-    };
-    'sr.minus': {
-        readonly kind: "screen-reader";
-        readonly text: "سالب";
+        readonly text: "دخل";
     };
     'sr.next_week': {
         readonly kind: "screen-reader";
@@ -8968,7 +10004,7 @@ export declare const ar: {
     };
     'sr.out': {
         readonly kind: "screen-reader";
-        readonly text: "خارج";
+        readonly text: "خرج";
     };
     'sr.prev_week': {
         readonly kind: "screen-reader";
@@ -9294,6 +10330,38 @@ export declare const ar: {
         readonly kind: "badge";
         readonly text: "قابل للطيّ";
     };
+    'monthGrid.collapseP0': {
+        readonly kind: "badge";
+        readonly text: "تقدّم 0";
+    };
+    'monthGrid.collapsePHalf': {
+        readonly kind: "badge";
+        readonly text: "تقدّم ½";
+    };
+    'monthGrid.collapseP1': {
+        readonly kind: "badge";
+        readonly text: "تقدّم 1";
+    };
+    'monthGrid.collapseSweep': {
+        readonly kind: "badge";
+        readonly text: "اكتساح حي";
+    };
+    'monthGrid.tileStates': {
+        readonly kind: "badge";
+        readonly text: "مربعات الطلبات";
+    };
+    'monthGrid.tileTodaySelected': {
+        readonly kind: "badge";
+        readonly text: "اليوم والمختار";
+    };
+    'monthGrid.tileFold': {
+        readonly kind: "badge";
+        readonly text: "الشهر ينطوي";
+    };
+    'monthGrid.tileFoldHint': {
+        readonly kind: "help";
+        readonly text: "مرّر داخل الصندوق فينطوي الشهر لأسبوع اليوم المختار";
+    };
     'state.monthTitle': {
         readonly kind: "badge";
         readonly text: "عنوان الشهر";
@@ -9404,7 +10472,7 @@ export declare const ar: {
     };
     'lab.h.askButton': {
         readonly kind: "title";
-        readonly text: "زر المساعد Micro";
+        readonly text: "زر المساعد مايكرو";
     };
     'lab.h.confirmSheet': {
         readonly kind: "title";
@@ -9460,7 +10528,7 @@ export declare const ar: {
     };
     'account.versionLine': {
         readonly kind: "help";
-        readonly text: "Micro، الإصدار {version}";
+        readonly text: "مايكرو، الإصدار {version}";
     };
     'account.driverLine': {
         readonly kind: "help";
@@ -9534,6 +10602,10 @@ export declare const ar: {
         readonly kind: "button";
         readonly text: "حاول مرة أخرى";
     };
+    'hero.shortcutsSr': {
+        readonly kind: "screen-reader";
+        readonly text: "اختصارات";
+    };
     'orders.showAsList': {
         readonly kind: "button";
         readonly text: "اعرض كقائمة";
@@ -9545,6 +10617,66 @@ export declare const ar: {
     'orders.ordersOfDay': {
         readonly kind: "title";
         readonly text: "طلبات {day}";
+    };
+    'toolRow.group': {
+        readonly kind: "title";
+        readonly text: "أدوات الطلبات";
+    };
+    'toolRow.marketGroup': {
+        readonly kind: "title";
+        readonly text: "أدوات السوق";
+    };
+    'toolRow.calendarMode': {
+        readonly kind: "badge";
+        readonly text: "وضع التقويم";
+    };
+    'toolRow.listMode': {
+        readonly kind: "badge";
+        readonly text: "وضع القائمة";
+    };
+    'toolRow.viewMode': {
+        readonly kind: "screen-reader";
+        readonly text: "طريقة عرض الطلبات";
+    };
+    'toolRow.marketRow': {
+        readonly kind: "badge";
+        readonly text: "صف السوق";
+    };
+    'toolRow.location': {
+        readonly kind: "button";
+        readonly text: "كل الأردن";
+    };
+    'toolRow.saved': {
+        readonly kind: "button";
+        readonly text: "المحفوظة";
+    };
+    'toolRow.myAds': {
+        readonly kind: "button";
+        readonly text: "إعلاناتي";
+    };
+    'toolRow.products': {
+        readonly kind: "button";
+        readonly text: "المنتجات";
+    };
+    'toolRow.addOrder': {
+        readonly kind: "button";
+        readonly text: "أضف طلباً";
+    };
+    'filter.carTypes': {
+        readonly kind: "sentence";
+        readonly text: "أنواع السيارات السبع — القائمة 288 والاسم القصير في الخلية";
+    };
+    'filter.marketCells': {
+        readonly kind: "sentence";
+        readonly text: "فلاتر السوق — القائمة 216";
+    };
+    'filter.branch': {
+        readonly kind: "caption";
+        readonly text: "الفرع";
+    };
+    'filter.clearBranch': {
+        readonly kind: "option";
+        readonly text: "أي فرع";
     };
     'lab.h.objectRow': {
         readonly kind: "title";
@@ -9581,6 +10713,10 @@ export declare const ar: {
     'title.money': {
         readonly kind: "title";
         readonly text: "المبلغ";
+    };
+    'title.beforeAfter': {
+        readonly kind: "title";
+        readonly text: "BeforeAfter";
     };
     'title.amountToggle': {
         readonly kind: "title";
@@ -10114,10 +11250,6 @@ export declare const ar: {
         readonly kind: "badge";
         readonly text: "أرقام جدولية";
     };
-    'money.ariaMinus': {
-        readonly kind: "screen-reader";
-        readonly text: "سالب";
-    };
     'money.ariaDinar': {
         readonly kind: "screen-reader";
         readonly text: "دينار";
@@ -10134,9 +11266,17 @@ export declare const ar: {
         readonly kind: "screen-reader";
         readonly text: "المبلغ مخفي";
     };
+    'money.ariaBelowZero': {
+        readonly kind: "screen-reader";
+        readonly text: "تحت الصفر بـ";
+    };
     'money.ariaMissing': {
         readonly kind: "screen-reader";
         readonly text: "القيمة غير متوفرة";
+    };
+    'money.badgeBelowZero': {
+        readonly kind: "badge";
+        readonly text: "تحت الصفر";
     };
     'sr.notifications': {
         readonly kind: "screen-reader";
@@ -10156,7 +11296,7 @@ export declare const ar: {
     };
     'sr.askThinking': {
         readonly kind: "screen-reader";
-        readonly text: "يعمل Micro على الجواب";
+        readonly text: "يعمل مايكرو على الجواب";
     };
     'sr.askAnswered': {
         readonly kind: "screen-reader";
@@ -10189,6 +11329,14 @@ export declare const ar: {
     'ask.showLabelAgain': {
         readonly kind: "button";
         readonly text: "أعد التسمية";
+    };
+    'ask.actions': {
+        readonly kind: "title";
+        readonly text: "أفعال الجواب";
+    };
+    'ask.copyAnswer': {
+        readonly kind: "button";
+        readonly text: "انسخ";
     };
     'ask.stateInvite': {
         readonly kind: "badge";
@@ -10498,6 +11646,14 @@ export declare const ar: {
         readonly kind: "screen-reader";
         readonly text: "{count} نتائج في {screen}";
     };
+    'search.recentTitle': {
+        readonly kind: "title";
+        readonly text: "عمليات البحث الأخيرة";
+    };
+    'sr.removeRecent': {
+        readonly kind: "screen-reader";
+        readonly text: "إزالة «{text}» من عمليات البحث الأخيرة";
+    };
     'search.in': {
         readonly kind: "placeholder";
         readonly text: "ابحث في {area}";
@@ -10549,6 +11705,42 @@ export declare const ar: {
     'title.checkbox': {
         readonly kind: "title";
         readonly text: "مربع الاختيار";
+    };
+    'steps-count': {
+        readonly kind: "screen-reader";
+        readonly text: "{n} خطوات";
+    };
+    'start.stepBrowser': {
+        readonly kind: "sentence";
+        readonly text: "افتح متصفحك واكتب العنوان";
+    };
+    'start.stepGoogle': {
+        readonly kind: "sentence";
+        readonly text: "اضغط زر Google";
+    };
+    'start.stepEmail': {
+        readonly kind: "sentence";
+        readonly text: "اكتب بريدك";
+    };
+    'startCard.selectedSr': {
+        readonly kind: "screen-reader";
+        readonly text: "{label}. مختار";
+    };
+    'photo.crop.hint': {
+        readonly kind: "screen-reader";
+        readonly text: "حرّك الصورة بإصبعك، والأسهم تحرّك، وزرا زائد وناقص يكبّران";
+    };
+    'photo.crop.zoom': {
+        readonly kind: "screen-reader";
+        readonly text: "التكبير";
+    };
+    'photo.crop.zoomIn': {
+        readonly kind: "screen-reader";
+        readonly text: "كبّر";
+    };
+    'photo.crop.zoomOut': {
+        readonly kind: "screen-reader";
+        readonly text: "صغّر";
     };
 };
 export type ArKey = keyof typeof ar;
@@ -10608,12 +11800,26 @@ export declare const pluralNouns: {
         readonly few: "غير مقروءة";
         readonly many: "غير مقروءة";
     };
+    readonly newNotifications: {
+        readonly zero: "لا جديدة";
+        readonly one: "واحد جديد";
+        readonly two: "اثنان جديدان";
+        readonly few: "جديدة";
+        readonly many: "جديدة";
+    };
     readonly dayItems: {
         readonly zero: "لا عناصر";
         readonly one: "عنصر واحد";
         readonly two: "عنصران";
         readonly few: "عناصر";
         readonly many: "عنصر";
+    };
+    readonly dayOrders: {
+        readonly zero: "لا طلبات";
+        readonly one: "طلب واحد";
+        readonly two: "طلبان";
+        readonly few: "طلبات";
+        readonly many: "طلبًا";
     };
     readonly tiers: {
         readonly zero: "شريحة";

@@ -23,6 +23,7 @@ import { MicroSymbol } from '../motion/MicroSymbol';
 import { VersionBadge } from './VersionBadge';
 import { WhatsNewSheet } from './WhatsNewSheet';
 import { hasUnseenWhatsNew } from '../whatsNew';
+import { START_FLOW_READY } from '../state/featureFlags';
 
 /** §5.8: each role's FIRST screen. */
 const FIRST_SCREEN: Record<SimRole, Screen> = {
@@ -42,14 +43,22 @@ interface RoleRow {
 }
 
 const ROWS: readonly RoleRow[] = [
-  { mark: 'و', name: 'ورشة الياسمين للخياطة', role: 'owner', roleLabel: 'مالك' },
+  { mark: 'و', name: 'Zman Greens', role: 'owner', roleLabel: 'مالك' },
   { mark: 'ع', name: 'عمر الزعبي', role: 'driver', roleLabel: 'سائق' },
   { mark: 'م', name: 'مخبز الأصيل للجملة', role: 'supplier', roleLabel: 'مورد' },
   { mark: '', name: 'مراجعة المنصة', role: 'reviewer', roleLabel: 'مراجع', icon: true },
   { mark: '', name: 'بلا حساب', role: 'guest', roleLabel: 'زائر', icon: true },
 ];
 
-export function RoleScreen({ onOpenPanel }: { onOpenPanel?: () => void } = {}) {
+export function RoleScreen({
+  onOpenPanel,
+  onStartFlow,
+}: {
+  onOpenPanel?: () => void;
+  /** conf98 الجزء 2: يُمرَّم حين يصير المفتاح true — زر
+   * «جرّب الدخول من أول مرة» يفتح الرحلة. بلا قيمة لا زر. */
+  onStartFlow?: () => void;
+} = {}) {
   const dispatch = useSimDispatch();
   const [confirmOpen, setConfirmOpen] = useState(false);
   // «ما الجديد» (طلب المالك، 0.3.19): زر بلون من ألوان الهوية تحت قائمة
@@ -101,6 +110,14 @@ export function RoleScreen({ onOpenPanel }: { onOpenPanel?: () => void } = {}) {
           ))}
         </Surface>
         <div className="sim-role__meta" data-sim-whatsnew-open="">
+          {/* conf98 الجزء 2 — المدخل حين يصير المفتاح true:
+              زر «جرّب الدخول من أول مرة» في شاشة الأدوار.
+              شاشة الأدوار نفسها أداة المحاكاة وتبقى كما هي. */}
+          {START_FLOW_READY && onStartFlow ? (
+            <Button variant="primary" onPress={onStartFlow}>
+              جرّب الدخول من أول مرة
+            </Button>
+          ) : null}
           <Button
             variant="secondary"
             trailing={

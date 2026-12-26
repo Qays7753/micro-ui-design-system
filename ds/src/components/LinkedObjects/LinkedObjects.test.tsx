@@ -5,6 +5,8 @@ import { join } from 'node:path';
 import { DebtIcon, NavDeliveryIcon, OrderIcon } from '../../icons';
 import { Money } from '../Money/index';
 import { StatusBadge } from '../StatusBadge/index';
+import { AmountVisibilityProvider } from '../../lib/amount-visibility';
+import { MoneyInIcon, MoneyOutIcon } from '../../icons';
 import { LinkedObjects } from './LinkedObjects';
 import { LinkedObjectsStates } from './LinkedObjects.states';
 import type { LinkedObject } from './LinkedObjects.types';
@@ -189,5 +191,27 @@ describe('LinkedObjects (BATCH2-SPECS-ADDENDUM §3.6)', () => {
     expect(css).toContain('mds-linked-fade');
     expect(css).toContain('var(--mds-motion-duration-sm)');
     expect(css).toContain('prefers-reduced-motion: reduce');
+  });
+});
+
+
+describe('LinkedObjects القرار 85 (§3/§6)', () => {
+  it('a linked movement rides its circle at 20 in the meaning color — gray shape when hidden', () => {
+    const items = [
+      { value: 'm1', leading: <MoneyInIcon size={20} />, direction: 'in' as const, label: 'حركة · تحصيل' },
+      { value: 'm2', leading: <MoneyOutIcon size={20} />, direction: 'out' as const, label: 'حركة · سداد' },
+    ];
+    const { container } = render(<LinkedObjects items={items} />);
+    expect(container.querySelector('.mds-linked-chip--in')).not.toBeNull();
+    expect(container.querySelector('.mds-linked-chip--out')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'LinkedObjects.css'), 'utf8');
+    expect(css).toMatch(/--in \.mds-linked-chip-icon,\n\.mds-linked-row--in \.mds-linked-row-icon\s*\{[^}]*--mds-role-money-in/s);
+    // §6: with the amounts hidden the circles keep their gray shape
+    const { container: hidden } = render(
+      <AmountVisibilityProvider hidden>
+        <LinkedObjects items={items} />
+      </AmountVisibilityProvider>,
+    );
+    expect(hidden.querySelector('.mds-linked-chip--in')).toBeNull();
   });
 });

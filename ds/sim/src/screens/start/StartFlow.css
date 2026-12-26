@@ -1,0 +1,173 @@
+/**
+ * StartFlow.css — تنسيق رحلة الدخول (خلف START_FLOW_READY).
+ * كل القيم من رموز المحاكاة القائمة في sim.css أو رموز ds.
+ */
+.sim-start {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100%;
+  background: var(--mds-color-surface);
+}
+
+.sim-start-j01,
+.sim-start-j02,
+.sim-start-j10,
+.sim-start-j11 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--mds-space-16);
+  padding: var(--mds-space-16);
+}
+
+.sim-start-j14,
+.sim-start-j16,
+.sim-start-j05,
+.sim-start-j06 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-16);
+  padding: var(--mds-space-16);
+}
+
+.sim-start-back {
+  display: flex;
+}
+
+.sim-start-line {
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  color: var(--mds-color-text-secondary);
+  text-align: center;
+}
+
+.sim-start-terms {
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  color: var(--mds-color-text-secondary);
+  text-align: center;
+}
+
+.sim-start-links {
+  display: flex;
+  gap: var(--mds-space-24);
+  justify-content: center;
+  align-items: center;
+}
+
+.sim-start-waiting {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--mds-space-8);
+}
+
+.sim-start-choices {
+  display: grid;
+  gap: var(--mds-space-12);
+}
+
+/* أزرار المحاكاة (تظهر في المحاكاة وحدها) */
+.sim-start-dev {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-space-8);
+  justify-content: center;
+  border-top: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  padding-block-start: var(--mds-space-12);
+}
+
+.sim-start .mds-start-art {
+  inline-size: 100%;
+}
+
+/* ── conf98 الجزء 2: الشاشات السبع (J03/J04/J07/J08/J09/J12/J13) ── */
+
+/* عمود الشاشة القابل للتمرير — عمود 2-start (8.4):
+   لا زر أساسي تحت حافة الشاشة على 360×640. */
+.sim-start-scroll {
+  flex: 1;
+  min-block-size: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.sim-start-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-16);
+  padding: var(--mds-space-16);
+  max-inline-size: var(--mds-size-content-max, 480px);
+  inline-size: 100%;
+  margin-inline: auto;
+}
+
+/* بطاقتا البداية في J07 — شبكة عمودين (نموذج 2-start):
+   تنكمشان لعمود واحد على الشاشات الضيقة. */
+.sim-start-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--mds-space-12);
+}
+
+@media (max-width: 319px) {
+  .sim-start-tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.sim-start-tile-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: var(--mds-radius-md);
+  background: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+  font-weight: 600;
+}
+
+/* شريط «كم معك الآن؟» في J07 (نموذج 2-start: صف واحد
+   بين النص وزر «اكتبه»). */
+.sim-start-amount-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-12);
+  padding: var(--mds-space-12) var(--mds-space-16);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-lg);
+}
+
+.sim-start-amount-title {
+  display: block;
+  font-weight: 600;
+}
+
+.sim-start-amount-line {
+  display: block;
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-start-line--start {
+  text-align: start;
+}
+
+/* J07: الشاشة كلها عمود + TabBar في الأسفل. */
+.sim-start-j07 {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100%;
+}
+
+/* J12: محتوى SidePanel. */
+.sim-start-panel-note {
+  display: flex;
+  flex-direction: column;
+}

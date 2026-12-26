@@ -305,6 +305,13 @@ def apply_webkit_env():
         "__EGL_VENDOR_LIBRARY_DIRS": egl_vendor,
         "LIBGL_DRIVERS_PATH": dri,
     }
+    # TLS (gh-pages HTTPS): the GIO gnutls module from glib-networking —
+    # placed inside the bundle by the constrained setup (0.19.0 session:
+    # sys/gio-modules/libgiognutls.so) — without it WebKit raises
+    # «TLS support is not available» on every https:// navigation.
+    gio_modules = os.path.join(sysdir, "gio-modules")
+    if os.path.isdir(gio_modules):
+        env["GIO_EXTRA_MODULES"] = gio_modules
     for key, value in env.items():
         os.environ.setdefault(key, value)
     return True
