@@ -3136,3 +3136,52 @@ button.sim-later--tap {
   margin: var(--mds-space-12) 0 0;
   color: var(--mds-color-text-secondary);
 }
+
+/* ── صفحة الإشعارات الكاملة (أمر المالك 26/12 الجزء 3-أ، خلف
+   NOTIFY_ORDERS_NEXT_READY) ── */
+
+/* §9 «رسالة الصباح»: بطاقة فوق القائمة، بلا أيقونة، اسم المشروع عريضاً
+   والسطر تحته — الضغط كله يفتح «مشروعي الآن». لا تدخل القائمة ولا
+   تزيد عدد الجرس. */
+.sim-morning-message {
+  margin: 0 0 var(--mds-space-12);
+}
+.sim-morning-message-button {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-2);
+  width: 100%;
+  padding: var(--mds-space-12) var(--mds-space-16);
+  border: none;
+  border-radius: inherit;
+  background: none;
+  font-family: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.sim-morning-message-title {
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  color: var(--mds-color-text-primary);
+}
+.sim-morning-message-line {
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+}
+
+/* توست «تراجع» قرار السعر من صفحة الإشعارات — طبقة التوست نفسها
+   (23.12: وجود الزر يمدها إلى 5000). */
+.sim-notifications-undo {
+  position: fixed;
+  inset-inline: 0;
+  bottom: var(--mds-space-24);
+  display: grid;
+  justify-items: center;
+  z-index: 70;
+  pointer-events: none;
+}
+.sim-notifications-undo .mds-toast {
+  pointer-events: auto;
+}

@@ -699,6 +699,7 @@ export type SimAction =
   | { type: 'delivery/create'; input: DeliveryInput }
   | { type: 'quote/submit'; deliveryId: string; amount: number }
   | { type: 'quote/accept'; deliveryId: string }
+  | { type: 'quote/undo'; deliveryId: string }
   | { type: 'delivery/start'; deliveryId: string }
   | { type: 'delivery/complete'; deliveryId: string; evidence: 'photo' }
   | { type: 'issue/propose'; deliveryId: string; reason: string; action: string }

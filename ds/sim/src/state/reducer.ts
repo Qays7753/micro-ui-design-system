@@ -1190,6 +1190,31 @@ export function reducer(state: SimState, action: SimAction): SimState {
         ),
       };
     }
+    case 'quote/undo': {
+      // أمر المالك 26/12 (الجزء 3-أ): «وافق» ثم «تراجع» خلال 5 ثوانٍ —
+      // يعكس القرار فوراً: العرض المقبول يعود سارياً، والطلب يعود
+      // بانتظار القرار، وإشعار العرض يعود غير مقروء. عروضُ قُبِضت قبل
+      // هذا القبول تبقى على حالها (لا حالة تعود لغير المقبول — بيانات
+      // التجربة عرض ساري واحد لكل طلب).
+      const d = state.deliveries.find((x) => x.id === action.deliveryId);
+      const accepted = d?.quotes.find((q) => q.state === 'accepted');
+      if (!d || !accepted || d.status !== 'accepted') return state;
+      return {
+        ...state,
+        deliveries: state.deliveries.map((x) =>
+          x.id === d.id
+            ? {
+                ...x,
+                quotes: x.quotes.map((q) => (q === accepted ? { ...q, state: 'valid' as const } : q)),
+                status: 'quoteArrived',
+              }
+            : x,
+        ),
+        notifications: state.notifications.map((n) =>
+          n.key === 'quote_submitted' && n.object === d.id ? { ...n, read: false } : n,
+        ),
+      };
+    }
     case 'delivery/start': {
       const d = state.deliveries.find((x) => x.id === action.deliveryId);
       if (!d || d.status !== 'accepted') return state;
