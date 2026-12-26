@@ -82,10 +82,17 @@
   }
 }
 
-/* كما في نموذج micro-r5/2 حرفياً. */
-.mds-notification-banner-context {
-  display: block;
-  color: var(--mds-color-text-secondary);
-  font-size: var(--mds-type-caption-size);
-  line-height: var(--mds-type-caption-line);
+/* سطر السياق: قيمه المشتركة في notification-kit.css على الصنف
+   المشترك mds-notification-kit-context (نُقلت من هنا — قاعدة ds-dup)،
+   واسم صنف النموذج حرفي كما هو على العنصر. */
+
+/* أمر المالك 26/12 (عيب المبلغ في زر القرار، «وفي NotificationBanner
+   أيضاً»): المبلغ داخل بطاقة البانر (زر) بلون البطاقة في كل حالاته —
+   العادي والمضغوط والمعطل والمخفي. النمط نفسه الذي في صف الإشعار
+   أعلاه: Money يلوّن نفسه فلا يُقرأ على السطح الملوّن؛ inherit يتبع
+   لون مضيفه، والنوع (0,3,0) يتقدم كل حالات Money وقناع
+   notification-kit-hidden. */
+.mds-notification-banner .mds-notification-banner-card .mds-money,
+.mds-notification-banner .mds-notification-banner-card .mds-notification-kit-hidden {
+  color: inherit;
 }

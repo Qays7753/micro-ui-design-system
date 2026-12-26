@@ -137,6 +137,7 @@ export const arBase = {
   'notify.noticeDemo': { kind: 'button', text: 'خبر الشبكة' },
   'notify.replayBanner': { kind: 'button', text: 'أعد البطاقة' },
   'notify.bannerDemo': { kind: 'badge', text: 'البطاقة النازلة' },
+  'notify.bannerAmountDemo': { kind: 'badge', text: 'البطاقة بمبلغ' },
   'state.waitingYou': { kind: 'badge', text: 'بانتظارك' },
   'state.decided': { kind: 'badge', text: 'مستحسم' },
   'state.gone': { kind: 'badge', text: 'محذوف الهدف' },
