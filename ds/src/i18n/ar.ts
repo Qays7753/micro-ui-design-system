@@ -1358,6 +1358,8 @@ export const arBase = {
   'lab.toolsTitle': { kind: 'title', text: 'أدوات المختبر' },
   'lab.h.toggle': { kind: 'title', text: 'إعداد يعمل فوراً' },
   'title.toggle': { kind: 'title', text: 'المفتاح' },
+  'lab.h.switch': { kind: 'title', text: 'زر التشغيل والإطفاء' },
+  'title.switch': { kind: 'title', text: 'الزر' },
   'title.radio': { kind: 'title', text: 'مجموعة الراديو' },
   'sr.clearSearch': { kind: 'screen-reader', text: 'امسح البحث' },
   // K1.2/K1.3 (DESIGN-STANDARD-4.0, A4): the bar's own search texts.

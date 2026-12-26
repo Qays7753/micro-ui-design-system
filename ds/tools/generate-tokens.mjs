@@ -69,6 +69,8 @@ const MOTION_MS_KEYS = new Set([
   // الحركات عند حساب القيمة (480 بلا ms زمنٌ غير صالح)، والنموذج يمررها
   // إلى transition/animation مباشرة فتوجب وحدة ms.
   'balance', 'change', 'grow', 'ring', 'wave',
+  // design-kit/1-toggle (القرار 91): دورة دولاب «ينتظر الحفظ» في Switch — النموذج .9s حرفياً، لا مساوٍ لها في السلم، فرمز جديد بقيمتها.
+  'switch-spin',
   // skeleton / toast
   'pulse', 'to-content',
   // dot / keyboard / time / tier

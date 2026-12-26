@@ -67,4 +67,19 @@ describe('ChoiceGrid', () => {
     fireEvent.click(screen.getByRole('radio', { name: 'كهرباء ومياه' }));
     expect(onChange).not.toHaveBeenCalled();
   });
+
+  it('the item caption renders under the label and joins the accessible name', () => {
+    render(
+      <ChoiceGrid
+        label="التصنيف"
+        items={[{ value: 'gas', label: 'غاز', caption: 'أنبوبة واحدة تكفي' }]}
+        onChange={() => {}}
+      />,
+    );
+    // the visible second line under the label
+    expect(document.querySelector('.mds-choice-cell-caption')?.textContent).toBe('أنبوبة واحدة تكفي');
+    // aria-label carries both the label and the caption (the button's
+    // visible text is shadowed by aria-label, so the caption rides it)
+    expect(screen.getByRole('radio', { name: 'غاز — أنبوبة واحدة تكفي' })).toBeTruthy();
+  });
 });
