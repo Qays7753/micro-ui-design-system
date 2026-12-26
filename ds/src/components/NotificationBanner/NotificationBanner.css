@@ -82,13 +82,9 @@
   }
 }
 
-/* كما في نموذج micro-r5/2 حرفياً. */
-.mds-notification-banner-context {
-  display: block;
-  color: var(--mds-color-text-secondary);
-  font-size: var(--mds-type-caption-size);
-  line-height: var(--mds-type-caption-line);
-}
+/* سطر السياق: قيمه المشتركة في notification-kit.css على الصنف
+   المشترك mds-notification-kit-context (نُقلت من هنا — قاعدة ds-dup)،
+   واسم صنف النموذج حرفي كما هو على العنصر. */
 
 /* أمر المالك 26/12 (عيب المبلغ في زر القرار، «وفي NotificationBanner
    أيضاً»): المبلغ داخل بطاقة البانر (زر) بلون البطاقة في كل حالاته —

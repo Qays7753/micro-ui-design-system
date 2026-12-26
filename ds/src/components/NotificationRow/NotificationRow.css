@@ -257,14 +257,9 @@
   background-color: var(--mds-color-brand-selected-pressed);
 }
 
-/* كما في نموذج micro-r5/2 حرفياً (كان صُنّف mds-notification-kit-context
-   خطأ نسخ — أُعيد اسم النموذج وقيمه). */
-.mds-notification-row-context {
-  display: block;
-  color: var(--mds-color-text-secondary);
-  font-size: var(--mds-type-caption-size);
-  line-height: var(--mds-type-caption-line);
-}
+/* سطر السياق: قيمه المشتركة في notification-kit.css على الصنف
+   المشترك mds-notification-kit-context (نُقلت من هنا — قاعدة ds-dup)،
+   واسم صنف النموذج حرفي كما هو على العنصر. */
 
 /* أمر المالك 26/12 (عيب المبلغ في زر القرار): المبلغ داخل زر القرار بلون
    الزر في كل حالاته — العادي والمضغوط والمعطل والمخفي. السبب: Money
