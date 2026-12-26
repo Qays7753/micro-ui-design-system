@@ -85,7 +85,7 @@ async function openRentPay() {
   return sheet!;
 }
 
-/** يملأ نموذج المصروف: المبلغ + التصنيف + «درج الكاش» ثم «حفظ». */
+/** يملأ نموذج المصروف: المبلغ + التصنيف + «الكاش» ثم «حفظ». */
 async function fillAndSave(sheet: HTMLElement, amount: string, category: string) {
   const amountInput = sheet.querySelector('input[aria-label="المبلغ"]') as HTMLInputElement;
   fireEvent.change(amountInput, { target: { value: amount } });
@@ -93,9 +93,9 @@ async function fillAndSave(sheet: HTMLElement, amount: string, category: string)
     (b) => (b.textContent ?? '').trim() === category,
   );
   if (catBtn) press(catBtn);
-  // مصدر الدفع: «درج الكاش» (صندوق النقد — سيناريو المنسق «نقدًا»)
+  // مصدر الدفع: «الكاش» (صندوق النقد — سيناريو المنسق «نقدًا»)
   const cashBtn = [...sheet.querySelectorAll('button')].find(
-    (b) => (b.textContent ?? '').trim() === 'درج الكاش',
+    (b) => (b.textContent ?? '').trim() === 'الكاش',
   );
   if (cashBtn) press(cashBtn);
   await settle(120);

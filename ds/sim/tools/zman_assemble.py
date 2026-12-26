@@ -141,7 +141,7 @@ export const OTHER_PARTIES = {
  *  مجموع الحركات: درج الكاش ''' + money(final['cash']) + ''' د، والحساب ''' + money(final['account']) + ''' د،
  *  والإجمالي ''' + money(total) + ''' د. */
 export const FUNDS: readonly Fund[] = [
-  { id: 'cash', name: 'درج الكاش', kind: 'fund-cash' },
+  { id: 'cash', name: 'الكاش', kind: 'fund-cash' },
   { id: 'account', name: 'الحساب', kind: 'fund-account' },
 ];
 

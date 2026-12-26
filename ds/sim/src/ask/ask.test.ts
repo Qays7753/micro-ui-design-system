@@ -82,7 +82,7 @@ describe('SA4 · س1: كم دخل هذا الأسبوع؟', () => {
 });
 
 describe('SA4 · س2: كم في الصناديق الآن؟', () => {
-  it('answers 2.271.750 with the two funds درج الكاش والحساب (قرار المالك 24/12/2026: صندوقان فقط)', () => {
+  it('answers 2.271.750 with the two funds الكاش والحساب (قرار المالك 24/12/2026: صندوقان فقط)', () => {
     const r = askOwner(S(), 'كم في الصناديق الآن؟');
     expect(r.status).toBe('answer');
     if (r.status !== 'answer') return;
@@ -109,7 +109,7 @@ describe('SA4 · س2: كم في الصناديق الآن؟', () => {
     expect(r.status).toBe('answer');
     if (r.status !== 'answer') return;
     const words = wordParts(r.parts).join(' ');
-    expect(words).toContain('درج الكاش رصيده سالب');
+    expect(words).toContain('الكاش رصيده سالب');
   });
 });
 
@@ -163,14 +163,14 @@ describe('SA4 · س5: وين طلب 1175؟', () => {
 });
 
 describe('SA4 · س6 / س7: the Ask drafts', () => {
-  it('س6 returns the existing draft: خارج، 7، درج الكاش، «طباعة»', () => {
+  it('س6 returns the existing draft: خارج، 7، الكاش، «طباعة»', () => {
     const r = askOwner(S(), 'سجّل مصروف 7 دنانير طباعة من الدرج');
     if (r.status !== 'answer') throw new Error('not an answer');
     expect(r.parts.find((p) => p.kind === 'draft')).toMatchObject({
       kind: 'draft',
       type: 'out',
       amount: 7_000,
-      fund: 'درج الكاش',
+      fund: 'الكاش',
       note: 'طباعة ملصق أسعار',
     });
     expect(wordParts(r.parts).join(' ')).toContain('هذه مسودة. راجعها واحفظها');

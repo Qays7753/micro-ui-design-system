@@ -322,12 +322,12 @@ describe('المشروعان — نطاق المشروع الحالي وحده (
     expect(screen.queryByText(/شمعة معطرة/)).toBeNull();
     // الريف بلا ديون (projectView) — لا خطوة ديون رغم الانقطاع 20 يوماً.
     expect(screen.queryByText('ديون مفتوحة')).toBeNull();
-    // والعدّ بنقد الريف وحده: 170.000 درج الكاش، بلا حساب ولا محفظة.
+    // والعدّ بنقد الريف وحده: 170.000 الكاش، بلا حساب ولا محفظة.
     await press(document.querySelector('.sim-review-count button')!);
     await waitFor(() => expect(screen.getByText(/رصيدك المسجَّل/)).toBeTruthy());
     const line = screen.getByText(/رصيدك المسجَّل/).textContent ?? '';
     expect(line).toContain('170.000');
-    expect(line).toContain('درج الكاش');
+    expect(line).toContain('الكاش');
     expect(line).not.toContain('الحساب');
     expect(line).not.toContain('المحفظة');
   });

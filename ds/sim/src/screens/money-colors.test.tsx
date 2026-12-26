@@ -40,7 +40,7 @@ async function settleTransition() {
   });
 }
 
-/** زرع حركة اختبار تنزل درج الكاش تحت الصفر (قرار المالك: بيانات
+/** زرع حركة اختبار تنزل الكاش تحت الصفر (قرار المالك: بيانات
  *  اختبار فيها صندوق سالب لاختبارات «تحت الصفر» — البذرة بعد حذف
  *  المحفظة بلا صندوق سالب). حركة خارج 350.000 د يوم 28/11 (بعد آخر
  *  حركة الكاش) تجعل رصيدَه النهائي −78.750 د، والشارة على صفها وحده.
@@ -121,7 +121,7 @@ describe('القرار 85 — الحركات (§2.1)', () => {
     expect(draftRow.className).toContain('mds-movement-row--out');
 
     // «صارت تحت الصفر» على حركة العبور وحدها (§2.1): بيانات الاختبار
-    // المزروعة أنزلت درج الكاش 271.250 ← −78.750 (قرار المالك: حُذفت
+    // المزروعة أنزلت الكاش 271.250 ← −78.750 (قرار المالك: حُذفت
     // المحفظة فلا صندوق سالب في البذرة — والحركة المزروعة تبقي الاختبار
     // قوياً) — شارة مشكلة واحدة في يومها على صفها وحده.
     const day28 = heads.find((h) => h.textContent?.includes('28/11/2026'))!;
@@ -362,7 +362,7 @@ describe('القرار 85 — الأوراق (ورقة الحركة والدين
   test('ورقة الحركة (§8): الدائرة بدل القلم — لا EntityMark حولها — والمبلغ الكبير بلون اتجاهه', async () => {
     const body = await enterMovements();
     expect(body).toBeTruthy();
-    // يوم 17/11: ح3 بيع داخل (خالد الزعبي · درج الكاش · 85.000)
+    // يوم 17/11: ح3 بيع داخل (خالد الزعبي · الكاش · 85.000)
     const head17 = [...body!.querySelectorAll('.sim-mov-head')].find((h) => h.textContent?.includes('17/11/2026'))!;
     const row3 = [...head17.closest('.sim-mov-group')!.querySelectorAll('.mds-movement-row')].find((r) =>
       r.textContent?.includes('خالد الزعبي'),
@@ -381,7 +381,7 @@ describe('القرار 85 — الأوراق (ورقة الحركة والدين
     expect([...sheet.querySelectorAll('.mds-object-row')].find((r) => r.textContent?.startsWith('مصروف أو شراء · داخل'))?.querySelector('.mds-money--in') ?? [...sheet.querySelectorAll('.mds-object-row')].find((r) => (r.textContent ?? '').includes('داخل'))?.querySelector('.mds-money--in')).toBeTruthy();
   });
 
-  test('ورقة الصندوق (§2.1/§2.2) وف10: حركاتها صفوف بألوانها وشارة العبور، وإيداع بعده يعيد درج الكاش فوق الصفر فتزول الشارة والحمرة (قرار المالك: لا محفظة — الصندوق السالب من بيانات الاختبار)', async () => {
+  test('ورقة الصندوق (§2.1/§2.2) وف10: حركاتها صفوف بألوانها وشارة العبور، وإيداع بعده يعيد الكاش فوق الصفر فتزول الشارة والحمرة (قرار المالك: لا محفظة — الصندوق السالب من بيانات الاختبار)', async () => {
     // الزرع بتاريخ 25/11 (قبل إيداع اليوم) حتى يأتي الإيداع بعده زمنياً
     // فيرفع الرصيد النهائي فوق الصفر وتزول الشارة (ف10 كما صمم).
     plantBelowZero('2026-11-25');
@@ -394,7 +394,7 @@ describe('القرار 85 — الأوراق (ورقة الحركة والدين
     const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'المالية')!;
     await press(tab);
     await settleTransition();
-    // درج الكاش تحت الصفر ببيانات الاختبار: رأس الورقة «−57.250» حمراء
+    // الكاش تحت الصفر ببيانات الاختبار: رأس الورقة «−57.250» حمراء
     // وشارة «تحت الصفر» (الورقة من بطاقة «الكاش» — لا صف محفظة بعد اليوم)
     const cashTile = [...document.querySelectorAll('#finance-funds .mds-tile')]
       .find((t) => t.querySelector('.mds-tile-header-label')?.textContent === 'الكاش')!;
@@ -411,7 +411,7 @@ describe('القرار 85 — الأوراق (ورقة الحركة والدين
     expect(crossed.length).toBe(1);
     expect(crossed[0]!.textContent).toContain('اختبار: عبور الصفر');
 
-    // ف10: إيداع 100.000 على درج الكاش — يعود «42.750» عادياً وتزول الشارة.
+    // ف10: إيداع 100.000 على الكاش — يعود «42.750» عادياً وتزول الشارة.
     // أزرار الدرج الأصلي click (لا pointer — QuickActions onClick).
     fireEvent.keyDown(document, { key: 'Escape' });
     await act(async () => {
@@ -423,7 +423,7 @@ describe('القرار 85 — الأوراق (ورقة الحركة والدين
     });
     const amount = screen.getByLabelText(/المبلغ/) as HTMLInputElement;
     fireEvent.change(amount, { target: { value: '100' } });
-    await press(sheetButtons(/^درج الكاش/)[0]!);
+    await press(sheetButtons(/^الكاش/)[0]!);
     const save = [...document.querySelectorAll('.mds-sheet .mds-action-bar button')].at(-1)!;
     await press(save);
     await act(async () => {

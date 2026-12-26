@@ -35,7 +35,7 @@ export const OTHER_PARTIES = {
  *  مجموع الحركات: درج الكاش 892_750 د، والحساب 1_379_000 د،
  *  والإجمالي 2_271_750 د. */
 export const FUNDS: readonly Fund[] = [
-  { id: 'cash', name: 'درج الكاش', kind: 'fund-cash' },
+  { id: 'cash', name: 'الكاش', kind: 'fund-cash' },
   { id: 'account', name: 'الحساب', kind: 'fund-account' },
 ];
 
