@@ -345,8 +345,8 @@ export function FinanceScreen() {
             ))}
             {overdue.length ? (
               <BalanceRow
-                label="المستحقات المتأخرة"
-                caption={pluralAr(overdue.length, { zero: 'لا عملاء', one: 'من عميل واحد', two: 'من عميلين', few: `من ${overdue.length} عملاء`, many: `من ${overdue.length} عميل` })}
+                label="فلوس لك تأخرت"
+                caption={pluralAr(overdue.length, { zero: 'لا زبائن', one: 'من زبون واحد', two: 'من زبونين', few: `من ${overdue.length} زبائن`, many: `من ${overdue.length} زبون` })}
                 amount={filsToMoneyString(overdue.reduce((sum, d) => sum + d.remaining, 0))}
                 direction="in"
                 onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${overdue[0]!.id}` })}

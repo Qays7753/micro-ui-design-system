@@ -84,7 +84,7 @@ const QUESTIONS = [
   'ماذا ستبيع أو تقدم؟',
   'من سيشتري؟',
   'كم تتوقع تكلفة الوحدة وسعرها؟',
-  'كيف ستصل لأول عميل؟',
+  'كيف ستصل لأول زبون؟',
   'ما الذي تحتاج التأكد منه قبل البدء؟',
 ];
 
@@ -123,7 +123,7 @@ describe('أدواتي-5 «راجع فكرتك»', () => {
     // بلا مشترٍ.
     await type(QUESTIONS[0], 'صناديق هدايا جاهزة');
     await review();
-    expect(screen.getByText('اسأل عميلاً محتملاً عن رأيه.')).toBeTruthy();
+    expect(screen.getByText('اسأل زبوناً محتملاً عن رأيه.')).toBeTruthy();
     expect(screen.queryByText('ما حددته')).toBeTruthy();
     // الإجابة في صف «ما حددته» تحت موضوعها.
     expect(screen.getByText('صناديق هدايا جاهزة', { selector: '.mds-object-row-caption' })).toBeTruthy();
@@ -131,7 +131,7 @@ describe('أدواتي-5 «راجع فكرتك»', () => {
     // بلا طريقة وصول.
     await type(QUESTIONS[1], 'أصدقاء المدرسة');
     await review();
-    expect(screen.getByText('اسأل عميلاً محتملاً عن رأيه.')).toBeTruthy();
+    expect(screen.getByText('اسأل زبوناً محتملاً عن رأيه.')).toBeTruthy();
 
     // بلا تكلفة وسعر — سطر الجدول الثالث فيه زر الأداة 1.
     await type(QUESTIONS[3], 'إنستغرام');
@@ -156,7 +156,7 @@ describe('أدواتي-5 «راجع فكرتك»', () => {
     // خطوة واحدة فقط: لا يظهر في الشاشة كلها سطر خطوة آخر.
     const sentences = [
       'أجب عن سؤال واحد الآن.',
-      'اسأل عميلاً محتملاً عن رأيه.',
+      'اسأل زبوناً محتملاً عن رأيه.',
       'احسب تكلفة أول نموذج في أداة «التكلفة والسعر».',
       'حدد أصغر معلومة تحتاج التأكد منها قبل أول التزام مالي.',
     ];
@@ -190,7 +190,7 @@ describe('أدواتي-5 «راجع فكرتك»', () => {
     expect(document.querySelector('[data-sim-screen-body="ideaTool"]')).toBeFalsy();
     await openIdeaTool();
     expect(area(QUESTIONS[0]).value).toBe('  صناديق هدايا  ');
-    expect(screen.getByText('اسأل عميلاً محتملاً عن رأيه.')).toBeTruthy();
+    expect(screen.getByText('اسأل زبوناً محتملاً عن رأيه.')).toBeTruthy();
   }, 20000);
 
   test('الضغط على صف «ما يحتاج توضيحاً» يعيد إلى سؤاله ويركّز عليه — و«مراجعة قديمة» فوق الجملة ثم تعود حديثة', async () => {
@@ -210,14 +210,14 @@ describe('أدواتي-5 «راجع فكرتك»', () => {
     // والمراجعة القديمة نفسها باقية.
     await type(QUESTIONS[1], 'أصدقاء المدرسة');
     expect(screen.getByText('مراجعة قديمة')).toBeTruthy();
-    expect(screen.getByText('اسأل عميلاً محتملاً عن رأيه.')).toBeTruthy();
+    expect(screen.getByText('اسأل زبوناً محتملاً عن رأيه.')).toBeTruthy();
     // الإعلال مرة واحدة.
     expect(screen.queryAllByText('تغيّرت الإجابات. المراجعة قديمة.').length).toBeLessThanOrEqual(1);
     // ضغط جديد يحدّث الخطوة ويزيل الشارة — والطريقة ما زالت ناقصة
     // (الجدول بالترتيب: بلا طريقة وصول قبل التكلفة).
     await review();
     expect(screen.queryByText('مراجعة قديمة')).toBeNull();
-    expect(screen.getByText('اسأل عميلاً محتملاً عن رأيه.')).toBeTruthy();
+    expect(screen.getByText('اسأل زبوناً محتملاً عن رأيه.')).toBeTruthy();
     await type(QUESTIONS[3], 'إنستغرام');
     await review();
     expect(screen.getByText('احسب تكلفة أول نموذج في أداة «التكلفة والسعر».')).toBeTruthy();
@@ -257,6 +257,6 @@ describe('أدواتي-5 «راجع فكرتك»', () => {
     expect(screen.queryByText('خطوتك التالية')).toBeNull();
     await press(screen.getByText('تراجع'));
     expect(area(QUESTIONS[0]).value).toBe('صناديق هدايا');
-    expect(screen.getByText('اسأل عميلاً محتملاً عن رأيه.')).toBeTruthy();
+    expect(screen.getByText('اسأل زبوناً محتملاً عن رأيه.')).toBeTruthy();
   }, 20000);
 });

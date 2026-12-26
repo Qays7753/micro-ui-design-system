@@ -141,7 +141,7 @@ describe('شاشة «أدواتي» ومدخلاها (MICRO-TOOLS-1.0 §2)', () 
     });
     expect(document.querySelector('[data-sim-screen-body="today"]')).toBeTruthy();
     // زر «المؤشرات» يُقرأ للقارئ باسم اللوحة (srLabel في TodayScreen).
-    await press(screen.getByRole('button', { name: 'لوحة المؤشرات' }));
+    await press(screen.getByRole('button', { name: 'أرقام مشروعك' }));
     await act(async () => {
       await new Promise((r) => setTimeout(r, 200));
     });

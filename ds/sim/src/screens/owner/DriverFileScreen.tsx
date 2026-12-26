@@ -251,7 +251,7 @@ export function DriverFileBody({ driver, guest = false }: { driver: BookingDrive
           حين تُوثّق (تُقرأ «موثّقة») وساعة حين تنتظر («قيد المراجعة»).
           الوثائق هنا من حالة السائق المتاحة (المحاكاة تُوثّق الكل
           للسائقين المدرجين — D-02.3 عند السائق نفسه). */}
-      <Section label="الوثائق">
+      <Section label="الأوراق">
         <Surface>
           <KeyValueList
             items={[

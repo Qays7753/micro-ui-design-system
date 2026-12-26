@@ -105,19 +105,19 @@ export function orderExpectedProfit(o: Pick<Order, 'price' | 'cost'>): number | 
 /** ورد نوع الرصيد حرفيًا (§4.2) — في بطاقة المستحق/الالتزام وفي فلاترها. */
 export const DEBT_KIND_WORDS: Record<DebtKind, string> = {
   saleRemainder: 'متبقٍ على طلب',
-  priorReceivable: 'مستحق سابق',
+  priorReceivable: 'دين قديم لك',
   loan: 'سلفة لشخص',
   supplier: 'مورد',
-  priorPayable: 'التزام سابق',
+  priorPayable: 'دين قديم عليك',
   borrowed: 'مبلغ مستدان من شخص',
-  customerRefund: 'رد لعميل',
+  customerRefund: 'رد لزبون',
 };
 
 /** ورد نوع العملية حرفيًا (§3) — أول ورد في صف الحركة. */
 export const MOVEMENT_OP_WORDS: Record<MovementOp, string> = {
   opening: 'الرصيد الافتتاحي',
-  priorReceivable: 'مستحق سابق',
-  priorPayable: 'التزام سابق',
+  priorReceivable: 'دين قديم لك',
+  priorPayable: 'دين قديم عليك',
   sale: 'بيع أو طلب',
   prepayment: 'دفعة مقدمة',
   deliver: 'تسليم',
@@ -133,7 +133,7 @@ export const MOVEMENT_OP_WORDS: Record<MovementOp, string> = {
   deposit: 'إيداع',
   withdraw: 'سحب',
   transfer: 'تحويل',
-  reconcile: 'المطابقة',
+  reconcile: 'راجع فلوسك',
 };
 
 /**
@@ -283,9 +283,9 @@ export function visibleListings(listings: readonly Listing[]): Listing[] {
 export function todayNeedsYou(): { kind: string; ref: string; reason: string }[] {
   return [
     { kind: 'quote', ref: 'ت1', reason: 'عروض أسعار سارية' },
-    { kind: 'overdueReceivable', ref: 'د2', reason: 'المستحقات المتأخرة' },
-    { kind: 'incomplete', ref: '1190', reason: 'بيانات غير مكتملة' },
-    { kind: 'deliveredUnpaid', ref: '1172', reason: 'طلبات بانتظار التحصيل' },
+    { kind: 'overdueReceivable', ref: 'د2', reason: 'فلوس لك تأخرت' },
+    { kind: 'incomplete', ref: '1190', reason: 'تسجيلك ناقص' },
+    { kind: 'deliveredUnpaid', ref: '1172', reason: 'طلبات بقيت لك' },
     { kind: 'proposal', ref: 'ت3', reason: 'مقترحات تعذّر' },
     { kind: 'draft', ref: 'draft-1', reason: 'مسودات' },
   ];

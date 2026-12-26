@@ -198,7 +198,7 @@ export const IDEA_QUESTIONS = [
   'ماذا ستبيع أو تقدم؟',
   'من سيشتري؟',
   'كم تتوقع تكلفة الوحدة وسعرها؟',
-  'كيف ستصل لأول عميل؟',
+  'كيف ستصل لأول زبون؟',
   'ما الذي تحتاج التأكد منه قبل البدء؟',
 ] as const;
 
@@ -207,7 +207,7 @@ export const IDEA_TOPICS = [
   'ما تبيعه',
   'من يشتري',
   'التكلفة والسعر',
-  'الوصول لأول عميل',
+  'الوصول لأول زبون',
   'ما تتأكد منه',
 ] as const;
 
@@ -225,7 +225,7 @@ export function ideaStep(answers: readonly string[]): IdeaStep {
 
 export const IDEA_STEP_SENTENCES: Record<IdeaStep, string> = {
   noAnswer: 'أجب عن سؤال واحد الآن.',
-  askCustomer: 'اسأل عميلاً محتملاً عن رأيه.',
+  askCustomer: 'اسأل زبوناً محتملاً عن رأيه.',
   calcCost: 'احسب تكلفة أول نموذج في أداة «التكلفة والسعر».',
   smallestInfo: 'حدد أصغر معلومة تحتاج التأكد منها قبل أول التزام مالي.',
   tryActual: 'جرّب حساب تكلفة أول نسخة فعلية وقارنها بتقديرك.',

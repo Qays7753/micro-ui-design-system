@@ -1822,7 +1822,7 @@ export declare const arDomains: {
     };
     readonly 'askDraft.offlineLine': {
         readonly kind: "help";
-        readonly text: "لا يوجد اتصال. البطاقة تنتظرك، وتؤكّدها حين يرجع.";
+        readonly text: "لا يوجد إنترنت. البطاقة تنتظرك، وتؤكّدها حين يرجع.";
     };
     readonly 'askDraft.failedLine': {
         readonly kind: "error";
@@ -1962,11 +1962,11 @@ export declare const arDomains: {
     };
     readonly 'chart.incomplete': {
         readonly kind: "help";
-        readonly text: "بيانات غير مكتملة";
+        readonly text: "تسجيلك ناقص";
     };
     readonly 'chart.incompleteSr': {
         readonly kind: "screen-reader";
-        readonly text: "بيانات غير مكتملة";
+        readonly text: "تسجيلك ناقص";
     };
     readonly 'lab.h.chartCard': {
         readonly kind: "title";
@@ -1982,7 +1982,7 @@ export declare const arDomains: {
     };
     readonly 'lab.h.chartRanked': {
         readonly kind: "title";
-        readonly text: "أعلى العملاء بالقيمة";
+        readonly text: "أعلى الزبائن بالقيمة";
     };
     readonly 'lab.h.chartLine': {
         readonly kind: "title";
@@ -2082,7 +2082,7 @@ export declare const arDomains: {
     };
     readonly 'manage.stScheduled': {
         readonly kind: "badge";
-        readonly text: "مجدول";
+        readonly text: "قادمة";
     };
     readonly 'manage.stLate': {
         readonly kind: "badge";
@@ -2358,7 +2358,7 @@ export declare const arDomains: {
     };
     readonly 'manage.fCustomer': {
         readonly kind: "help";
-        readonly text: "العميل";
+        readonly text: "الزبون";
     };
     readonly 'manage.fSupplier': {
         readonly kind: "help";
