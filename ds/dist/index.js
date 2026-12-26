@@ -16541,7 +16541,7 @@ function ai(e, n, a) {
 }
 function mm({ amount: e, hidden: n }) {
   const { hidden: a } = Oe();
-  return /* @__PURE__ */ t("span", { className: n || a ? "mds-notification-kit-hidden" : void 0, children: /* @__PURE__ */ t(mn, { hidden: a || n, children: /* @__PURE__ */ t(Me, { value: e, size: "inherit" }) }) });
+  return /* @__PURE__ */ t("span", { className: n || a ? "mds-notification-kit-hidden" : "mds-notification-kit-amount", children: /* @__PURE__ */ t(mn, { hidden: a || n, children: /* @__PURE__ */ t(Me, { value: e, size: "inherit" }) }) });
 }
 function Ra({ parts: e, hidden: n }) {
   return e.map((a, r) => typeof a == "string" ? /* @__PURE__ */ t("span", { children: a }, r) : "name" in a ? /* @__PURE__ */ t("b", { children: a.name }, r) : /* @__PURE__ */ t(mm, { amount: a.amount, hidden: n }, r));
@@ -16655,7 +16655,7 @@ function Mf({
             /* @__PURE__ */ t(ri, { media: y.media, stamp: y.stamp }),
             /* @__PURE__ */ d("span", { className: "mds-notification-banner-body", "aria-hidden": "true", children: [
               /* @__PURE__ */ t("span", { className: "mds-notification-banner-text", children: /* @__PURE__ */ t(Ra, { parts: y.text, hidden: n }) }),
-              y.context ? /* @__PURE__ */ t("span", { className: "mds-notification-kit-context", children: y.context }) : null
+              y.context ? /* @__PURE__ */ t("span", { className: "mds-notification-banner-context", children: y.context }) : null
             ] }),
             /* @__PURE__ */ t(Lt, { name: "caret-left", className: "mds-notification-banner-arrow" })
           ]
@@ -16714,7 +16714,7 @@ function pm({
           /* @__PURE__ */ t(ri, { media: e.media, stamp: e.stamp }),
           /* @__PURE__ */ d("div", { className: "mds-notification-row-body", "aria-hidden": "true", children: [
             /* @__PURE__ */ t("p", { className: "mds-notification-row-text", children: /* @__PURE__ */ t(Ra, { parts: e.text, hidden: r }) }),
-            e.context ? /* @__PURE__ */ t("span", { className: "mds-notification-kit-context", children: e.context }) : null
+            e.context ? /* @__PURE__ */ t("span", { className: "mds-notification-row-context", children: e.context }) : null
           ] }),
           /* @__PURE__ */ d("span", { className: "mds-notification-row-time", "aria-hidden": "true", children: [
             e.time,
@@ -17015,6 +17015,7 @@ function Cf({
                 "aria-label": o,
                 tabIndex: i && l ? 0 : -1,
                 "aria-hidden": !i || !l,
+                disabled: !i || !l,
                 onClick: () => {
                   b(""), I.current?.focus({ preventScroll: !0 });
                 },
@@ -17028,6 +17029,7 @@ function Cf({
                 className: "mds-page-search-cancel",
                 tabIndex: i ? 0 : -1,
                 "aria-hidden": !i,
+                disabled: !i,
                 onClick: (X) => {
                   J(X.detail > 0), y();
                 },
