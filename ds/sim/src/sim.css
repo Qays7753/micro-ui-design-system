@@ -3070,3 +3070,69 @@ button.sim-later--tap {
   gap: var(--mds-space-8);
   margin-block-start: var(--mds-space-12);
 }
+
+/* ═══ الصناديق (MICRO-FUNDS — خلف MONEY_NEXT_READY) — أنماط صفحة الثالث ═══ */
+
+.sim-funds-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-block-end: var(--mds-space-12);
+}
+
+.sim-funds-total small {
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-label-size);
+}
+
+.sim-funds-actions {
+  margin-block-start: var(--mds-space-16);
+}
+
+.sim-funds-merge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mds-space-12);
+}
+
+.sim-funds-merge--one {
+  margin-block-start: var(--mds-space-4);
+}
+
+.sim-funds-merge > b {
+  color: var(--mds-color-text-secondary);
+}
+
+.sim-funds-merge-down {
+  display: flex;
+  justify-content: center;
+  margin-block: var(--mds-space-4);
+}
+
+.sim-funds-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--mds-space-4);
+  padding: var(--mds-space-12);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-md);
+  min-inline-size: 96px;
+}
+
+.sim-funds-box small {
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-caption-size);
+}
+
+.sim-funds-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--mds-space-8);
+}
+
+.sim-funds-hint {
+  margin: var(--mds-space-12) 0 0;
+  color: var(--mds-color-text-secondary);
+}
