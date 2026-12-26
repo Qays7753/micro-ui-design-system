@@ -42,11 +42,11 @@
 ## ملكية الملفات
 | الوكيل | له |
 |---|---|
-| 1 | ContextBar وMoney وSwitch وToggle وCheckbox وChoiceGrid وSegmentedControl والرسوم وchart-kit وTodayScreen والمؤشرات وparts.tsx |
+| 1 | ContextBar وMoney وSwitch وToggle وCheckbox وChoiceGrid وSegmentedControl والرسوم وchart-kit وTodayScreen والمؤشرات وparts.tsx، و**السوق** (الرئيسية و«كل الأقسام» والفلاتر) وQuickActions |
 | 2 | ObjectRow وOrderRow وSheet وStartCard وStepList وStartArt وPhotoCrop، وشاشات الدخول والقائمة والإعدادات وصفحة الطلب ونماذج البيع ومواعيد الدفع و«منتجاتي» |
 | 3 | TransferRow وFundPicker وPeriodSwitcher والمالية وSheets.tsx وdata، والنشر |
 | 4 | الوقت وToolRow وFilterChips وToast والإشعارات وPageSearch و«الطلبات» والتوصيل، والكلمات، وhost-check |
-| 5 | «اسأل» وuse-press والشعار والفتح والسوق وQuickActions وGallery وPriceTierTable وContactBar |
+| 5 | «اسأل» وuse-press والشعار والفتح، وتفاصيل الإعلان في السوق وGallery وPriceTierTable وContactBar |
 
 مشتركة، تعديلها صغير ويُرفع فوراً: ar.ts وtokens.json وreducer.ts وsim.css وconfig.json وindex.ts وfeatureFlags.ts. عيب في مكوّن غيرك: سجّله له.
 
