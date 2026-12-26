@@ -33,6 +33,10 @@ export const SCREEN_NAMES = {
   savedListings: 'المحفوظة',
   products: 'منتجاتي',
   moneyReview: 'راجع فلوسك',
+  // المساعدة والقص (خلف PANEL_NEXT_READY — لا مدخل)
+  help: 'المساعدة',
+  cropProject: 'صورة المشروع',
+  cropPerson: 'صورتك',
   // الصناديق (خلف MONEY_NEXT_READY — لا مدخل والمفتاح مطفأ).
   funds: 'الصناديق',
   pricingTool: 'التكلفة والسعر',

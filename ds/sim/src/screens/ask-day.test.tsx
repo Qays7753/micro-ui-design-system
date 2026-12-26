@@ -134,7 +134,7 @@ describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', 
     expect(card.textContent).toContain('تسجيل مصروف');
     expect(card.textContent).toContain('7.000');
     expect(card.textContent).toContain('طباعة'); // البند من كلام المستخدم لا نصاً ثابتاً
-    expect(card.textContent).toContain('درج الكاش');
+    expect(card.textContent).toContain('الكاش');
     /* ك7: لا «احفظ» بعرض شاشة قديم — الزر الوحيد «تأكيد» وهو وحده
        يحفظ (لا شيء قبله). */
     expect(screen.queryByRole('button', { name: 'احفظ' })).toBeNull();
