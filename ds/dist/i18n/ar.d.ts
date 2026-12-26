@@ -320,6 +320,10 @@ export declare const arBase: {
         readonly kind: "badge";
         readonly text: "البطاقة النازلة";
     };
+    readonly 'notify.bannerAmountDemo': {
+        readonly kind: "badge";
+        readonly text: "البطاقة بمبلغ";
+    };
     readonly 'state.waitingYou': {
         readonly kind: "badge";
         readonly text: "بانتظارك";
@@ -7517,6 +7521,10 @@ export declare const ar: {
     'notify.bannerDemo': {
         readonly kind: "badge";
         readonly text: "البطاقة النازلة";
+    };
+    'notify.bannerAmountDemo': {
+        readonly kind: "badge";
+        readonly text: "البطاقة بمبلغ";
     };
     'state.waitingYou': {
         readonly kind: "badge";

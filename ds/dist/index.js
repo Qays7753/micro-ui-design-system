@@ -2037,6 +2037,7 @@ const Hi = {
   "notify.noticeDemo": { kind: "button", text: "خبر الشبكة" },
   "notify.replayBanner": { kind: "button", text: "أعد البطاقة" },
   "notify.bannerDemo": { kind: "badge", text: "البطاقة النازلة" },
+  "notify.bannerAmountDemo": { kind: "badge", text: "البطاقة بمبلغ" },
   "state.waitingYou": { kind: "badge", text: "بانتظارك" },
   "state.decided": { kind: "badge", text: "مستحسم" },
   "state.gone": { kind: "badge", text: "محذوف الهدف" },
@@ -16853,7 +16854,7 @@ function Uf({
             /* @__PURE__ */ t(hi, { media: y.media, stamp: y.stamp }),
             /* @__PURE__ */ d("span", { className: "mds-notification-banner-body", "aria-hidden": "true", children: [
               /* @__PURE__ */ t("span", { className: "mds-notification-banner-text", children: /* @__PURE__ */ t(Ia, { parts: y.text, hidden: n }) }),
-              y.context ? /* @__PURE__ */ t("span", { className: "mds-notification-banner-context", children: y.context }) : null
+              y.context ? /* @__PURE__ */ t("span", { className: "mds-notification-banner-context mds-notification-kit-context", children: y.context }) : null
             ] }),
             /* @__PURE__ */ t(Et, { name: "caret-left", className: "mds-notification-banner-arrow" })
           ]
@@ -16912,7 +16913,7 @@ function $m({
           /* @__PURE__ */ t(hi, { media: e.media, stamp: e.stamp }),
           /* @__PURE__ */ d("div", { className: "mds-notification-row-body", "aria-hidden": "true", children: [
             /* @__PURE__ */ t("p", { className: "mds-notification-row-text", children: /* @__PURE__ */ t(Ia, { parts: e.text, hidden: r }) }),
-            e.context ? /* @__PURE__ */ t("span", { className: "mds-notification-row-context", children: e.context }) : null
+            e.context ? /* @__PURE__ */ t("span", { className: "mds-notification-row-context mds-notification-kit-context", children: e.context }) : null
           ] }),
           /* @__PURE__ */ d("span", { className: "mds-notification-row-time", "aria-hidden": "true", children: [
             e.time,
