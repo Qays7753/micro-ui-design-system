@@ -523,6 +523,7 @@ export declare const tokens: {
         readonly "context-bar": 56;
         readonly "bar-button": 40;
         readonly "tab-bar": 64;
+        readonly "fixed-bar-reserve": 112;
         readonly "row-with-mark": 72;
         readonly "receipt-mark": 32;
         readonly "row-plain": 56;
