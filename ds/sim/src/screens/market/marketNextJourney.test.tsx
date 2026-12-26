@@ -1,0 +1,131 @@
+/**
+ * marketNextJourney.test.tsx — الرحلة خلف المفتاح (السوق 2.0،
+ * MICRO-MARKET-2.0): المفتاح يُفتح داخل هذا الملف وحده (vi.mock) —
+ * لا أثر له على main؛ من الرئيسية إلى قسم، ثم فلتر «المدينة» يغيّر
+ * النتائج، ثم «امسح الكل» يعيدها، ثم الرجوع يعيد الرئيسية إلى موضعها
+ * نفسه (ت9 — شرط الرحلة).
+ */
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, test, vi } from 'vitest';
+import { App } from '../../App';
+import { SimProvider } from '../../state/store';
+
+vi.mock('../../state/featureFlags', () => ({
+  MARKET_NEXT_READY: true,
+  PAYMENTS_REVIEW_READY: true,
+  START_FLOW_READY: false,
+}));
+
+afterEach(cleanup);
+
+async function press(el: Element) {
+  const target = el.closest('button') ?? el;
+  fireEvent.pointerDown(target, { pointerId: 1, pointerType: 'touch' });
+  fireEvent.pointerUp(target, { pointerId: 1, pointerType: 'touch' });
+  // بلاطات QuickActions تحمل التفعيل في click الأصلي (usePress للطلاء
+  // وحده) كما tabbar21 — وبقية usePress بلا onClick فلا ازدواج.
+  fireEvent.click(target);
+  await act(async () => {
+    await new Promise((r) => setTimeout(r, 60));
+  });
+}
+
+function renderApp() {
+  return render(
+    <SimProvider>
+      <App />
+    </SimProvider>,
+  );
+}
+
+async function openMarketTab() {
+  await press(screen.getByText('Zman Greens'));
+  await press(screen.getAllByRole('tab').find((b) => b.textContent === 'السوق')!);
+}
+
+describe('الرحلة خلف المفتاح: رئيسية → قسم → فلتر → إلغاء → الموضع نفسه', () => {
+  test('من الرئيسية إلى قسم، وفلتر المدينة يغيّر النتائج، وإلغاؤه يعيدها، والرجوع يعيد الموضع', async () => {
+    renderApp();
+    await openMarketTab();
+
+    /* الرئيسية القادمة: صف السوق والأقسام الثمانية المرسومة والشريط. */
+    expect(document.querySelector('[data-sim-screen-body="marketNext-home"]')).not.toBeNull();
+    expect(document.querySelector('.sim-next-toolrow')).not.toBeNull();
+    const homeGrid = document.querySelector('.mds-quick-actions-grid--art-home');
+    expect(homeGrid).not.toBeNull();
+    expect(homeGrid!.querySelectorAll('.mds-quick-actions-tile--art')).toHaveLength(8);
+
+    /* المستخدم ينزل على الرئيسية ثم يدخل قسماً (§1.4: المربع كله زر). */
+    document.documentElement.scrollTop = 0;
+    act(() => {
+      document.documentElement.scrollTop = 240;
+    });
+    await press(screen.getByRole('button', { name: 'التغليف' }));
+
+    /* القسم: اسمه الكامل عنوانه (1-words) وصف الخلايا الأربع (§2.1). */
+    expect(document.querySelector('[data-sim-screen-body="marketNext-section"]')).not.toBeNull();
+    expect(screen.getByText('التغليف والتعبئة')).toBeTruthy();
+    const cells = document.querySelector('[data-market-next-filters]');
+    expect(cells).not.toBeNull();
+    expect(screen.getByRole('button', { name: /الفرع/ })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /المدينة/ })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /يوصّل إلى/ })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /الفلاتر/ })).toBeTruthy();
+
+    /* سطر النتيجة قبل الفلتر (§2.4): العدد بصيغته الملفوظة. */
+    const countLine = () => document.querySelector('.sim-result-line__count')?.textContent ?? '';
+    const before = countLine();
+    expect(before).toMatch(/إعلان/);
+
+    /* الفلتر يغيّر النتائج: قائمة «المدينة» (اختيار واحد — §2.3) ثم
+     * «عمان»؛ الإعلانات المتبقية داخل عمان وحدها فالعدد يتغير. */
+    await press(screen.getByRole('button', { name: /المدينة/ }));
+    /* خيارات القائمة عناصر role=option بusePress (عقد المكوّن نفسه). */
+    const option = screen.getByRole('option', { name: 'عمان' });
+    await press(option);
+    const after = countLine();
+    expect(after).toMatch(/إعلان/);
+    expect(after).not.toBe(before);
+
+    /* «امسح الكل» (§2.4): يظهر مع الفلتر ويُعيدها. */
+    const clearAll = screen.getByRole('button', { name: 'امسح الكل' });
+    expect(clearAll).toBeTruthy();
+    await press(clearAll);
+    expect(countLine()).toBe(before);
+
+    /* الرجوع: الرئيسية إلى موضعها نفسه (ت9 — شرط الرحلة). */
+    await press(screen.getByRole('button', { name: 'رجوع' }));
+    expect(document.querySelector('[data-sim-screen-body="marketNext-home"]')).not.toBeNull();
+    expect(document.documentElement.scrollTop).toBe(240);
+  });
+
+  test('«كل الأقسام»: خمسة عشر ثم خمسة، ثلاثة في الصف (§1.4)', async () => {
+    renderApp();
+    await openMarketTab();
+    await press(screen.getByRole('button', { name: 'كل الأقسام' }));
+    expect(document.querySelector('[data-sim-screen-body="marketNext-allSections"]')).not.toBeNull();
+    expect(screen.getByText('مواد ومعدات')).toBeTruthy();
+    expect(screen.getByText('خدمات وغيرها')).toBeTruthy();
+    const catalog = document.querySelectorAll('.mds-quick-actions-grid--art-catalog');
+    expect(catalog).toHaveLength(2);
+    const tiles = document.querySelectorAll('.mds-quick-actions-grid--art-catalog .mds-quick-actions-tile--art');
+    expect(tiles).toHaveLength(20);
+    /* 3 في الصف دائماً (§1.4) — قالب الأعمدة الثابت في الشبكتين. */
+    const tracks = document.querySelectorAll('.mds-quick-actions-grid--art-catalog .mds-quick-actions-grid-track');
+    tracks.forEach((t) => expect((t as HTMLElement).style.gridTemplateColumns).toContain('repeat(3'));
+  });
+
+  test('«الفلاتر» تفتح شاشة كل الفلاتر (§2.3) والمفاتيح الأربعة أسطر تفتيش', async () => {
+    renderApp();
+    await openMarketTab();
+    await press(screen.getByRole('button', { name: 'التغليف' }));
+    await press(screen.getByRole('button', { name: /الفلاتر/ }));
+    expect(document.querySelector('[data-sim-screen-body="marketNext-filters"]')).not.toBeNull();
+    expect(screen.getByText('يوصّل لمنطقتي')).toBeTruthy();
+    expect(screen.getByText('موثّق فقط')).toBeTruthy();
+    expect(screen.getByText('دفع آجل')).toBeTruthy();
+    expect(screen.getByText('صنع في الأردن')).toBeTruthy();
+    /* زر «اعرض N إعلانات» (S06) — العد بصيغة حية. */
+    expect(screen.getByRole('button', { name: /اعرض \d+ إعلان/ })).toBeTruthy();
+  });
+});
