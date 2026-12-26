@@ -105,6 +105,62 @@
   background-color: var(--mds-color-brand-data);
 }
 
+/* 13-market S12/S13 (the kit): the dots ride ON the photo — the compact
+   pill from the model's .dt: bottom 12, centered, scrim-gallery pill
+   (r-full, padding 6 8), idle dot 6 in white/55, the active one a 14
+   solid surface bar. The strip mode (23.16) is untouched — the pill is
+   the market detail's literal look alone, purely visual (the row stays
+   aria-hidden as before). */
+.mds-gallery--dots-overlay {
+  position: relative;
+}
+
+.mds-gallery--dots-overlay .mds-gallery-dots {
+  position: absolute;
+  inset-block-end: var(--mds-space-12);
+  inset-inline: 0;
+  margin-inline: auto;
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 6 and the pill's block padding are the model's literal values
+     (.dt gap:6px; padding:6px 8px) — allowlisted (the space ladder owns
+     4 and 8 but never 6; Decision 91 copies them verbatim). */
+  gap: 6px;
+  margin: 0;
+  padding: 6px var(--mds-space-8);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-scrim-gallery);
+  z-index: var(--mds-layer-sticky);
+}
+
+.mds-gallery--dots-overlay .mds-gallery-dot {
+  min-inline-size: 0;
+  min-block-size: 0;
+  inline-size: var(--mds-size-dot-signal);
+  block-size: var(--mds-size-dot-signal);
+  padding: 0;
+  border-radius: var(--mds-radius-full);
+}
+
+.mds-gallery--dots-overlay .mds-gallery-dot::after {
+  inline-size: var(--mds-size-dot-signal);
+  block-size: var(--mds-size-dot-signal);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-gallery-dot-idle);
+}
+
+.mds-gallery--dots-overlay .mds-gallery-dot--active {
+  inline-size: var(--mds-size-icon-14);
+}
+
+.mds-gallery--dots-overlay .mds-gallery-dot--active::after {
+  inline-size: var(--mds-size-icon-14);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-surface);
+}
+
 /* The visually hidden prev/next buttons (§5.2 item 7): «مخفية بصرياً
    وظاهرة للوصول» — the hairline flow boxes measured 16×9 and sat under
    the 48px touch floor (ds-small-screen م3, VISUAL-REVIEW-B round 2).
@@ -410,3 +466,16 @@
   transform: none;
 }
 
+
+/* الكسر لقاعدة bleed الأقدم في ترتيب الملف (نفس الخصوصية 0,2,0):
+   الجُرمان معاً (overlay + bleed) يرفعان الخصوصية فوقها — التوسيط
+   فيزيائي كما في النموذج (.dt: left 50% وتحويل ‎-50%‎) بلا اعتماد على
+   هوامش auto في RTL، والحشوة 6/8 لا هامش الشاشة. */
+.mds-gallery--bleed.mds-gallery--dots-overlay .mds-gallery-dots {
+  padding: 6px var(--mds-space-8);
+  inset-inline: auto;
+  left: 50%;
+  right: auto;
+  margin-inline: 0;
+  transform: translateX(-50%);
+}

@@ -4668,6 +4668,18 @@ export declare const arBase: {
         readonly kind: "title";
         readonly text: "إعداد يعمل فوراً";
     };
+    readonly 'lab.h.marketKitTiers': {
+        readonly kind: "title";
+        readonly text: "أسعار الكمية — بطاقات S12";
+    };
+    readonly 'lab.h.marketKitStepper': {
+        readonly kind: "title";
+        readonly text: "عدّاد الكمية والمجموع تقريباً";
+    };
+    readonly 'lab.h.marketKitContact': {
+        readonly kind: "title";
+        readonly text: "زرّا الاتصال والواتساب — حالات S14";
+    };
     readonly 'title.toggle': {
         readonly kind: "title";
         readonly text: "المفتاح";
@@ -11765,6 +11777,18 @@ export declare const ar: {
     'lab.h.toggle': {
         readonly kind: "title";
         readonly text: "إعداد يعمل فوراً";
+    };
+    'lab.h.marketKitTiers': {
+        readonly kind: "title";
+        readonly text: "أسعار الكمية — بطاقات S12";
+    };
+    'lab.h.marketKitStepper': {
+        readonly kind: "title";
+        readonly text: "عدّاد الكمية والمجموع تقريباً";
+    };
+    'lab.h.marketKitContact': {
+        readonly kind: "title";
+        readonly text: "زرّا الاتصال والواتساب — حالات S14";
     };
     'title.toggle': {
         readonly kind: "title";

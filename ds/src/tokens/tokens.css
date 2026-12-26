@@ -91,6 +91,10 @@
   --mds-color-color-art-signal-halo: #E38C6E;
   --mds-color-color-art-sky: #E6EEF0;
   --mds-color-color-photo-crop-scrim: rgb(14 62 70 / 78%);
+  --mds-color-contact-whatsapp: #25D366;
+  --mds-color-contact-whatsapp-pressed: #1EB457;
+  --mds-color-scrim-gallery: rgb(16 23 25 / 56%);
+  --mds-color-gallery-dot-idle: rgb(255 255 255 / 55%);
 
   /* Semantic roles (BRIEF appendix A) — references into the color namespace. */
   --mds-role-focus-ring: var(--mds-color-brand-text);
