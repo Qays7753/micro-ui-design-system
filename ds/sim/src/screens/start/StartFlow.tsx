@@ -244,13 +244,20 @@ function StartShell({
         <div className="sim-start-body">{children}</div>
       )}
       {fixed}
-      {/* شريط المحاكاة: زر «تجاوز» أسفل اليسار تحت الشاشة
-          (48 لمسًا) — لا يغطي زرًا ولا نصًا من التصميم. */}
-      <div className="sim-start-simbar" data-sim-bar="">
-        <button type="button" className="sim-start-skip" onClick={onExit}>
-          تجاوز
-        </button>
-      </div>
+      {/* قرار المالك 27/12: «تجاوز» زر عائم أعلى الشاشة يمينًا لا
+          يأخذ أي مساحة — لمس 44 وبعده عن اليمين 16 ويحترم
+          safe-area؛ ومع زر الرجوع على خط واحد إلى يساره بمسافة 8.
+          J07: فوق الشريط العلوي. J11/J12: فوق الطبقة المعتمة. */}
+      <button
+        type="button"
+        className={
+          'sim-start-skip' +
+          (back || inFlowBack ? ' sim-start-skip--with-back' : '')
+        }
+        onClick={onExit}
+      >
+        تجاوز
+      </button>
     </div>
   );
 }
