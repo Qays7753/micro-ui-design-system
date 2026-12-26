@@ -153,13 +153,18 @@ describe('رموز الحركة 8.1', () => {
     // الدعوة: بقي انتظار الهدوء وسقفه وحدهما (r6 §5: مواعيد التطبيق —
     // InviteGate يقرؤهما)؛ اللفة نفسها في motion.brand.logo.invite.
     expect(MOTION.brand.invite).toEqual({ idle: 3000, 'max-wait': 20000 });
-    expect(MOTION.brand.think).toEqual({
-      step: 240,
-      pause: 120,
-      'finish-step': 160,
-      angle: -90,
-      'caption-after': 6000,
-    });
+    // MICRO-R6 (README §«ما حُذف» السطر 178): دورة التفكير بربع لفة
+    // أُلغيت مع رموزها — AskThinking ورأس AskPanel وmotion.brand.think
+    // (عدا caption-after، فهي للنص «ما زلت أبحث…»): حركة التفكير صارت
+    // في محرك MicroLogo نفسه (motion.brand.logo.think: turn-ms وreach
+    // وramp-ms وphase…). تحقق الحذف: step/pause/finish-step/angle لا
+    // يستعملها أحد في ds وds/sim (المحرك يقرأ عائلة logo.think،
+    // والوحيد الباقي caption-after في AskThinking.tsx وcss-vars).
+    expect('step' in MOTION.brand.think).toBe(false);
+    expect('pause' in MOTION.brand.think).toBe(false);
+    expect('finish-step' in MOTION.brand.think).toBe(false);
+    expect('angle' in MOTION.brand.think).toBe(false);
+    expect(MOTION.brand.think).toEqual({ 'caption-after': 6000 });
     expect(MOTION.brand.listen).toEqual({ attack: 50, release: 200, update: 80, 'reduced-offset': 8 });
     // حركة الشعار نفسها دخلت مع الدفعة السابقة (motion.brand.logo كاملاً).
     expect(MOTION.brand.logo['hold-press']['long-ms']).toBe(420);
