@@ -151,6 +151,30 @@
   text-overflow: ellipsis;
 }
 
+/* البندان 215 و216: صف يعرض منتجًا وكمية — الاسم وحده يُقص
+   بـ«…»، ونهاية العنوان («× 150») تبقى ظاهرة على السطر نفسه:
+   السطر واحد وارتفاع الصف كما هو. السابقة flex:0 لا تنكمش،
+   والجزء الرئيسي flex:1 min-inline-size:0 يأخذ القص. */
+.mds-object-row-title--with-end {
+  display: inline-flex;
+  align-items: baseline;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.mds-object-row-title-main {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mds-object-row-title-end {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
 .mds-object-row-caption {
   /* type trio shared via .mds-type-caption (base.css, ds-dup) */
   color: var(--mds-color-text-secondary);

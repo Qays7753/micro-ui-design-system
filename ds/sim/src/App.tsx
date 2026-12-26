@@ -102,6 +102,10 @@ function Shell() {
 
   const openPanel = useCallback(() => setPanelOpen(true), []);
   const openTasks = useCallback(() => setTasksOpen(true), []);
+  /* conf98 الجزء 2: فتح الرحلة من زر «جرّب الدخول من أول
+     مرة» في شاشة الأدوار (المفتاح مفتوح فقط). */
+  const [startOpen, setStartOpen] = useState(false);
+
   const openLab = useCallback(() => {
     setPanelOpen(false);
     setMotionPrefs({ labOpen: true });
@@ -112,6 +116,10 @@ function Shell() {
   /* conf98 الجزء 2 — رحلة الدخول الجديدة خلف المفتاح وحده:
      START_FLOW_READY = false على main فلا مدخل يصل إليها
      ولا يتغير شيء يراه المستخدم؛ تُشغَّل للأمر «شاشات 0.21.0». */
+  if (START_FLOW_READY && state.role === null && startOpen) {
+    return <StartFlow onExit={() => setStartOpen(false)} />;
+  }
+
   if (START_FLOW_READY && state.role === null) {
     return <StartFlow />;
   }
@@ -121,7 +129,10 @@ function Shell() {
     // فتُعرض هنا أيضًا لا في الهيكل فقط.
     return (
       <>
-        <RoleScreen onOpenPanel={openPanel} />
+        <RoleScreen
+            onOpenPanel={openPanel}
+            onStartFlow={START_FLOW_READY ? () => setStartOpen(true) : undefined}
+          />
         {panelOpen ? (
           <SimPanel onDismiss={closePanel} onOpenTasks={openTasks} onOpenLab={openLab} />
         ) : null}

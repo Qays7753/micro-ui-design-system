@@ -59,6 +59,36 @@
   --mds-color-on-dark: #FFFFFF;
   --mds-color-on-dark-action: #8CCFD6;
   --mds-color-value-flash-on-anchor: rgb(255 255 255 / 14%);
+  --mds-color-color-art-anchor-deep: #0A3038;
+  --mds-color-color-art-box: #DDAE82;
+  --mds-color-color-art-box-fold: #D3A071;
+  --mds-color-color-art-box-inside: #8F5F33;
+  --mds-color-color-art-box-light: #EBC7A3;
+  --mds-color-color-art-box-mark: #A9743F;
+  --mds-color-color-art-box-side: #C48F60;
+  --mds-color-color-art-city: #CFDEE1;
+  --mds-color-color-art-cream: #F6E4D3;
+  --mds-color-color-art-data-deep: #3F6B76;
+  --mds-color-color-art-data-halo: #5D8B97;
+  --mds-color-color-art-gold: #EDBE78;
+  --mds-color-color-art-gold-deep: #D29C4F;
+  --mds-color-color-art-gold-light: #F5D3A0;
+  --mds-color-color-art-leaf: #7E9A46;
+  --mds-color-color-art-leaf-dark: #6C883A;
+  --mds-color-color-art-leaf-deep: #5F7C33;
+  --mds-color-color-art-leaf-light: #8DAA54;
+  --mds-color-color-art-leaf-pale: #9DB765;
+  --mds-color-color-art-mist: #DCE8EA;
+  --mds-color-color-art-mist-deep: #9DBCC2;
+  --mds-color-color-art-mist-line: #CFDDE0;
+  --mds-color-color-art-olive-shine: #AFC476;
+  --mds-color-color-art-paper: #F1F5F6;
+  --mds-color-color-art-sack: #EFE6DA;
+  --mds-color-color-art-sack-side: #D8CBB9;
+  --mds-color-color-art-signal-deep: #BF5F40;
+  --mds-color-color-art-signal-halo: #E38C6E;
+  --mds-color-color-art-sky: #E6EEF0;
+  --mds-color-color-photo-crop-scrim: rgb(14 62 70 / 78%);
 
   /* Semantic roles (BRIEF appendix A) — references into the color namespace. */
   --mds-role-focus-ring: var(--mds-color-brand-text);
@@ -604,6 +634,8 @@
   --mds-size-logo-tip-arrow-radius: 3px;
   --mds-size-logo-write-width: 3px;
   --mds-size-logo-write-height: 20px;
+  --mds-size-size-photo-crop-icon-small: 18px;
+  --mds-size-size-start-art-project-h: 262px;
 
   /* Motion durations and parameters (BRIEF 7 / 23.14). */
   --mds-motion-duration-press: 80ms;
@@ -612,6 +644,17 @@
   --mds-motion-duration-sm: 200ms;
   --mds-motion-duration-md: 280ms;
   --mds-motion-duration-lg: 360ms;
+  --mds-motion-duration-start-art-arrow: 2400;
+  --mds-motion-duration-start-art-box-delay: 1500;
+  --mds-motion-duration-start-art-bump: 500;
+  --mds-motion-duration-start-art-clock: 8000;
+  --mds-motion-duration-start-art-items: 7000;
+  --mds-motion-duration-start-art-key: 4000;
+  --mds-motion-duration-start-art-star: 5000;
+  --mds-motion-duration-start-art-star-offset: 2000;
+  --mds-motion-duration-start-art-voice: 1500;
+  --mds-motion-duration-start-art-voice-step: 300;
+  --mds-motion-duration-start-art-wheel: 900;
   --mds-motion-exit-xs: 80ms;
   --mds-motion-exit-sm: 120ms;
   --mds-motion-exit-md: 200ms;

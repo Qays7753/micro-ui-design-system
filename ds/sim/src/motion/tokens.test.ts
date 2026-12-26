@@ -14,7 +14,27 @@ import { motionCssVars } from './css-vars';
 
 describe('رموز الحركة 8.1', () => {
   it('المدد الست للدخول', () => {
-    expect(MOTION.duration).toEqual({ press: 80, 'press-out': 160, xs: 120, sm: 200, md: 280, lg: 360 });
+    expect(MOTION.duration).toEqual({
+      press: 80,
+      'press-out': 160,
+      xs: 120,
+      sm: 200,
+      md: 280,
+      lg: 360,
+      /* مدد StartArt الإحدى عشرة (micro-r5 قسم 5) — من
+       * tokens.json كما هي، بلا تقريب (نمط chart-kit عند الأول). */
+      'start-art-arrow': 2400,
+      'start-art-box-delay': 1500,
+      'start-art-bump': 500,
+      'start-art-clock': 8000,
+      'start-art-items': 7000,
+      'start-art-key': 4000,
+      'start-art-star': 5000,
+      'start-art-star-offset': 2000,
+      'start-art-voice': 1500,
+      'start-art-voice-step': 300,
+      'start-art-wheel': 900,
+    });
   });
 
   it('مجموعة الخروج 80/120/200/250', () => {

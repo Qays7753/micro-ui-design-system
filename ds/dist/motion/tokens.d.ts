@@ -12,6 +12,17 @@ export declare const MOTION: {
         readonly sm: 200;
         readonly md: 280;
         readonly lg: 360;
+        readonly "start-art-arrow": 2400;
+        readonly "start-art-box-delay": 1500;
+        readonly "start-art-bump": 500;
+        readonly "start-art-clock": 8000;
+        readonly "start-art-items": 7000;
+        readonly "start-art-key": 4000;
+        readonly "start-art-star": 5000;
+        readonly "start-art-star-offset": 2000;
+        readonly "start-art-voice": 1500;
+        readonly "start-art-voice-step": 300;
+        readonly "start-art-wheel": 900;
     };
     readonly exit: {
         readonly xs: 80;
