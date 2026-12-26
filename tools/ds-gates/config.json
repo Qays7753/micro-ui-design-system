@@ -1713,6 +1713,23 @@
         "reason": "حدا الختم والصورتين المتداخلتين (border 2px) — من «حدود 2» المعلنة",
         "refs": "إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2»"
       }
+    ],
+    "ds/src/components/FilterChips/FilterChips.css": [
+      {
+        "value": "307px",
+        "reason": "شرط @container لحالة K1.2 الضيقة (إطار 339 − حاشية الصفحة 32 = 307 عرض الصف) — «أرقام شروط @media و@container (لا تقبل رمزاً)» إعلان المالك §5",
+        "refs": "docs/design-system/design-kit/13-market/styles.css @media (max-width:339px) — خلية الفلتر أمر المالك 26/12 الجزء 2: نسخ النموذج حرفياً (القياس probe-market-cells-compare يمرّ 390/360/320 محركين)"
+      },
+      {
+        "value": "6px",
+        "reason": "حشوة الخلية الضيقة عند 307 — النموذج .cl button padding-inline:6px عند ≤339؛ لا يوجد رمز space بمقدار 6 (2/4/8/12…) والنسخ حرفي من النموذج",
+        "refs": "docs/design-system/design-kit/13-market/styles.css .cl button @media 339 (السطر 28)"
+      },
+      {
+        "value": "1px",
+        "reason": "تعويض بكسل الحد في الخلية المفتوحة calc(الرمز − 1px) — النموذج .op يعوّض 8→7 و6→5 كي يثبت النص وتتساوى قاعدة flex؛ «حدود 1 و2» ليست رموزاً",
+        "refs": "docs/design-system/design-kit/13-market/styles.css .cl .op — وإعلان المالك micro-r5/1-components/README.md §5: «حدود 1 و2» ليست رموزاً"
+      }
     ]
   }
 }
