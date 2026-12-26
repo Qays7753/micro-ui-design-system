@@ -275,7 +275,7 @@ function ContextBarSearchGarden({ onMenu, onAsk }: { onMenu: () => void; onAsk: 
               onCancel: () => {},
             }}
             searchState="idle"
-            trailing={<AskButton onPress={() => {}} />}
+            trailing={<AskButton onPress={onAsk} />}
           />
         </div>
       </div>
