@@ -3,6 +3,9 @@ import { describe, expect, it } from 'vitest';
 import { AmountVisibilityProvider } from '../../lib/amount-visibility';
 import { ar } from '../../i18n/ar';
 import { Button } from '../Button/index';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { getMoneyTexts } from '../../i18n/ar';
 import { DebtCard } from './DebtCard';
 
 describe('DebtCard (BATCH2-SPECS §2.4)', () => {
@@ -90,5 +93,54 @@ describe('DebtCard mark† (A7 — C5)', () => {
     );
     expect(container.querySelector('.mds-entity-mark')).toBeNull();
     expect(screen.getByText('سلمى الحوراني')).not.toBeNull();
+  });
+});
+
+
+describe('DebtCard القرار 85 (§2.3/§3)', () => {
+  it('owed-to-you: the FILLED green circle beside «لك …» and a green amount', () => {
+    const { container } = render(<DebtCard label="سلمى الحوراني" value={45} debt="owed-to-you" caption="يستحق 30/11/2026" />);
+    expect(container.querySelector('.mds-debt-card-circle--in')).not.toBeNull();
+    expect(container.querySelector('.mds-money--in')).not.toBeNull();
+    expect(container.querySelector('.mds-money-debt')?.textContent).toBe(getMoneyTexts().forYou);
+    const css = readFileSync(join(__dirname, 'DebtCard.css'), 'utf8');
+    expect(css).toMatch(/--in\s*\{[^}]*--mds-role-money-in/s);
+  });
+
+  it('you-owe: the HOLLOW petrol circle beside «عليك …» and a petrol amount', () => {
+    const { container } = render(<DebtCard label="مورد الأقمشة" value={60} debt="you-owe" />);
+    expect(container.querySelector('.mds-debt-card-circle--out')).not.toBeNull();
+    expect(container.querySelector('.mds-money--out')).not.toBeNull();
+  });
+});
+
+
+describe('DebtCard §8-2 (القرار 85)', () => {
+  it('the long name breaks to TWO lines through the shared mds-clamp-2', () => {
+    const { container } = render(
+      <DebtCard label="مؤسسة الخطيب للأقمشة والخيوط — عمان" value="1,472.000" debt="you-owe" caption="يستحق 25/11/2026" />,
+    );
+    const name = container.querySelector('.mds-debt-card-id .mds-clamp-2');
+    expect(name).not.toBeNull();
+    expect(name?.textContent).toContain('مؤسسة الخطيب');
+    const baseCss = readFileSync(join(__dirname, '../../base.css'), 'utf8');
+    expect(baseCss).toMatch(/\.mds-clamp-2\s*\{[^}]*line-clamp:\s*2/s);
+  });
+
+  it('§6 (البند 192): hidden amounts — the debt circle beside the amount rests gray, its shape intact', () => {
+    const { container } = render(
+      <AmountVisibilityProvider hidden>
+        <DebtCard label="أ" value={5} debt="owed-to-you" paid={1} total={5} />
+      </AmountVisibilityProvider>,
+    );
+    expect(container.querySelector('.mds-debt-card--amounts-hidden')).not.toBeNull();
+    // the circle's own modifier stays — the filled shape still reads
+    expect(container.querySelector('.mds-debt-card-circle--in')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'DebtCard.css'), 'utf8');
+    const inIdx = css.indexOf('.mds-debt-card-circle--in');
+    const hiddenIdx = css.indexOf('.mds-debt-card--amounts-hidden .mds-debt-card-circle');
+    expect(inIdx).toBeGreaterThan(-1);
+    expect(hiddenIdx).toBeGreaterThan(inIdx);
+    expect(css).toMatch(/\.mds-debt-card--amounts-hidden \.mds-debt-card-circle\s*\{[^}]*--mds-color-text-secondary/s);
   });
 });

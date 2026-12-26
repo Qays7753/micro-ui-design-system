@@ -32,7 +32,7 @@ function renderApp() {
 describe('R2-D9 — القرار 73ج: هوية المورد قبل معلومات التعامل في M-09', () => {
   test('قسم «المورد» يسبق «معلومات التعامل» بعد بطاقة السعر', async () => {
     renderApp();
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     await press(screen.getAllByRole('tab').find((b) => b.textContent === 'السوق')!);
     const card = [...document.querySelectorAll('.mds-listing-card')].find((c) => c.textContent?.includes('شرنك تغليف شفاف 50 سم'));
     expect(card).toBeTruthy();
@@ -55,7 +55,7 @@ describe('R2-D9 — القرار 73ج: هوية المورد قبل معلوما
 
   test('القرار 73و (R2-D10): «مايكرو» بالعربية في نصوص السوق الظاهرة — لا «Micro» اللاتينية', async () => {
     renderApp();
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     await press(screen.getAllByRole('tab').find((b) => b.textContent === 'السوق')!);
     const card = [...document.querySelectorAll('.mds-listing-card')].find((c) => c.textContent?.includes('شرنك تغليف شفاف 50 سم'));
     await press(card!);
@@ -74,7 +74,7 @@ describe('R2-D9 — القرار 73ج: هوية المورد قبل معلوما
 
   test('R2-D5: سطر «تقدير غير ملزم» مع الحاسبة وحدها — لا مع «السعر عند التواصل»', async () => {
     renderApp();
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     await press(screen.getAllByRole('tab').find((b) => b.textContent === 'السوق')!);
     // إعلان بتسعير «عند التواصل» (زيت زيتون بكر — منشور): لا حاسبة ولا تقدير.
     const byRequest = [...document.querySelectorAll('.mds-listing-card')].find((c) => c.textContent?.includes('زيت زيتون بكر'));
@@ -113,7 +113,7 @@ describe('R2-D9 — القرار 73ج: هوية المورد قبل معلوما
 
 describe('هـ.3 (MICRO-VISUAL-POLISH-1.0) — ترتيب M-09: سطح أساسيات واحد وسطر مورد يُضغط ومعلومات تعامل بخليتين وعمودين', () => {
   async function openDetails(title: string) {
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     await press(screen.getAllByRole('tab').find((b) => b.textContent === 'السوق')!);
     const card = [...document.querySelectorAll('.mds-listing-card')].find((c) => c.textContent?.includes(title));
     expect(card).toBeTruthy();

@@ -23,8 +23,13 @@ export function SimActionBar({ children }: { children: ReactNode }) {
     // التفكيك بلا مسح.
     const host = el.closest('.sim-app');
     host?.setAttribute('data-sim-actionbar-live', '');
+    // المضيف بلا ارتفاع (الشريط داخله ثابت fixed خارج التدفق) — القياس
+    // على الشريط نفسه وإلا كتبنا 0px فبقي آخر المحتوى تحت الشريط حتى في
+    // قاع التمرير (قيسناه على «الحركات»: آخر عنصر 764 تحت قمة شريط 703).
+    // المراقبة تبقى على المضيف والشريط معاً فالالتفاف عند 200% يُلتقط.
+    const barEl = () => (el.querySelector<HTMLElement>('.mds-action-bar') ?? el);
     const set = () =>
-      document.documentElement.style.setProperty('--sim-actionbar-h', `${el.offsetHeight}px`);
+      document.documentElement.style.setProperty('--sim-actionbar-h', `${barEl().offsetHeight}px`);
     set();
     // jsdom (الجناح) بلا ResizeObserver — يكفي القياس الأول + حدث تغيّر
     // المنظر؛ المتصفح يراقب الشريط نفسه فالخط 200% ولفّ التسمية يُقاس.
@@ -38,6 +43,7 @@ export function SimActionBar({ children }: { children: ReactNode }) {
     }
     const ro = new ResizeObserver(set);
     ro.observe(el);
+    for (const child of el.children) ro.observe(child);
     return () => {
       ro.disconnect();
       document.documentElement.style.removeProperty('--sim-actionbar-h');

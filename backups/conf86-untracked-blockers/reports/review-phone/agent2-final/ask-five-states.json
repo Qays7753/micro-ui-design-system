@@ -1,0 +1,82 @@
+{
+ "ask-morning-chromium-f1": {
+  "md5": "e5e51d01a7",
+  "size": 23158
+ },
+ "ask-evening-chromium-f1": {
+  "md5": "fbe96f6696",
+  "size": 22982
+ },
+ "ask-answer-chromium-f1": {
+  "md5": "501a1285ad",
+  "size": 32555
+ },
+ "ask-table-chromium-f1": {
+  "md5": "070925a66a",
+  "size": 21153
+ },
+ "ask-draft-chromium-f1": {
+  "md5": "297c3af828",
+  "size": 25596
+ },
+ "ask-morning-chromium-f2": {
+  "md5": "f9df4d5b7e",
+  "size": 36022
+ },
+ "ask-evening-chromium-f2": {
+  "md5": "15cc67e2b5",
+  "size": 35043
+ },
+ "ask-answer-chromium-f2": {
+  "md5": "e93fb20151",
+  "size": 46291
+ },
+ "ask-table-chromium-f2": {
+  "md5": "89d371309d",
+  "size": 34317
+ },
+ "ask-draft-chromium-f2": {
+  "md5": "b4f476b864",
+  "size": 36509
+ },
+ "ask-morning-webkit-f1": {
+  "md5": "f7bc704805",
+  "size": 30853
+ },
+ "ask-evening-webkit-f1": {
+  "md5": "a942d73618",
+  "size": 31137
+ },
+ "ask-answer-webkit-f1": {
+  "md5": "c353ef92ee",
+  "size": 46850
+ },
+ "ask-table-webkit-f1": {
+  "md5": "253c632de1",
+  "size": 29371
+ },
+ "ask-draft-webkit-f1": {
+  "md5": "86fa27fc87",
+  "size": 33604
+ },
+ "ask-morning-webkit-f2": {
+  "md5": "6b015f58be",
+  "size": 44144
+ },
+ "ask-evening-webkit-f2": {
+  "md5": "4d29ffe871",
+  "size": 43597
+ },
+ "ask-answer-webkit-f2": {
+  "md5": "ff3a7e19ee",
+  "size": 59283
+ },
+ "ask-table-webkit-f2": {
+  "md5": "802d8ec83c",
+  "size": 43665
+ },
+ "ask-draft-webkit-f2": {
+  "md5": "f6aef6ad61",
+  "size": 47079
+ }
+}

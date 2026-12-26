@@ -27,7 +27,7 @@ async function openSwitcher() {
       <App />
     </SimProvider>,
   );
-  await press(screen.getByText('ورشة الياسمين للخياطة'));
+  await press(screen.getByText('Zman Greens'));
   // المجموعة 3 (§5.1): مربع الحساب يفتح لوحة الحساب الجانبية
   await press(screen.getByRole('button', { name: 'القائمة' }));
   // اللوحة تركب ويرسم جسمها (الرأس أولًا)
@@ -55,20 +55,20 @@ describe('صفحات الإعدادات الثلاث (ACCOUNT-PANEL-1.0 §6)', (
       ?? (screen.getByRole('textbox') as HTMLInputElement);
     fireEvent.change(input, { target: { value: '' } });
     expect(screen.getByText('أدخل الاسم')).toBeTruthy();
-    fireEvent.change(input, { target: { value: 'ورشة الياسمين' } });
+    fireEvent.change(input, { target: { value: 'Zman Greens للهدايا' } });
     await act(async () => {
       await new Promise((r) => setTimeout(r, 80));
     });
     expect(screen.getByText('حفظ')).toBeTruthy();
   });
 
-  test('إعدادات التطبيق: التثبيت وحول Micro والإشعارات', async () => {
+  test('إعدادات التطبيق: التثبيت وحول مايكرو والإشعارات (قرار 73و)', async () => {
     await openSettings('إعدادات التطبيق');
     expect(document.querySelector('[data-sim-settings-page="إعدادات التطبيق"]')).toBeTruthy();
     expect(screen.getByText('ابدأ والمبالغ مخفية')).toBeTruthy();
-    expect(screen.getByText('حول Micro')).toBeTruthy();
+    expect(screen.getByText('حول مايكرو')).toBeTruthy(); // قرار 73و
     // jsdom ليس مثبّتًا: صف التثبيت ظاهر ويفتح ورقة الخطوات
-    await press(screen.getByText('ثبّت Micro على هاتفك').closest('button')!);
+    await press(screen.getByText('ثبّت مايكرو على هاتفك').closest('button')!); // قرار 73و
     expect(screen.getByText(/افتح مايكرو في متصفح الهاتف/)).toBeTruthy();
     // «جرّب الإشعار» يظهر Toast المكتبة (عنوان القسم والصف يحملان الاسم)
     const notifRow = screen.getAllByText('الإشعارات').map((e) => e.closest('button')).find(Boolean)!;

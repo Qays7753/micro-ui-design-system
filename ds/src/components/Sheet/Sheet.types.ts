@@ -23,6 +23,10 @@ export interface SheetPage {
 }
 
 export interface SheetProps extends HTMLAttributes<HTMLDivElement> {
+  /** conf92 (صفحة الطلب): الاسم المقروء للقارئ حين يختلف عن
+   *  العنوان الظاهر. اختياري: بدونه الاسم المقروء هو label نفسه
+   *  (السلوك الافتراضي بلا تغيير). */
+  accessibilityLabel?: string;
   /** The sheet title (Rubik 22/30/600). For creation/edit sheets this is
    *  the OPENING BUTTON'S ACTION («سجّل حركة»), not a noun (1.7 ت7). */
   label: string;

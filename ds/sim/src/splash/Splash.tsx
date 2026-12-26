@@ -33,7 +33,7 @@ export function Splash({ onDone }: { onDone: () => void }) {
       className={`sim-splash${phase === 'fade' ? ' sim-splash--fade' : ''}`}
       data-sim-splash={phase}
       role="img"
-      aria-label="Micro"
+      aria-label="مايكرو"
     >
       <Lockup className="sim-splash__lockup" />
     </div>

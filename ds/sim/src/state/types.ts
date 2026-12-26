@@ -18,10 +18,47 @@ import type {
   SimNotification,
   SimRole,
 } from '../data/types';
+/* البند 212ج: استيراد الأنواع بimport type بدل شروح import() داخلية
+   (consistent-type-imports) — الأنواع وحدها فلا دورة تشغيل. */
+import type { PaymentOccurrence, PaymentSchedule } from './paymentSchedule';
 import type { AskResult } from '../ask/types';
 import type { Booking, BookingDriver } from '../data/bookings';
+import type { Product } from '../data/products';
 import type { DeliveryAction, DeliveryUiState, DriverApplyState, DriverProfileEdit, DriverPriceBook } from '../delivery/types';
 import type { MarketAvailability, MarketCondition, MarketListing, MarketOption, MarketPayment, MarketPricing, MarketTier } from '../data/marketTypes';
+import type { PricingInput } from '../tools/pricing';
+import type { CollectPayInput, ExpenseInput, OwnerMoneyInput, TransferInput } from './ownerForms';
+
+/** أدواتي-1 «التكلفة والسعر» (5.7): حساب محفوظ على الجهاز. */
+export interface PricingSavedAccount {
+  id: string;
+  /** وقت الحفظ للترتيب والعرض (الأحدث تعديلاً أولاً). */
+  savedAt: string;
+  /** مدخلات الحساب كاملة — منها المكونات وطريقة التكلفة (معيار 33). */
+  input: PricingInput;
+}
+
+/** شريحة أدوات التسعير: المحفوظات دائمة، والجلسة عابرة. */
+export interface PricingToolsState {
+  /** المحفوظة على الجهاز (قرار المالك: المحاكي وحده يخزن). */
+  saved: PricingSavedAccount[];
+  /** الحساب المحفوظ المفتوح الآن — null = حساب جديد. */
+  openSavedId: string | null;
+  /** المسودة الجارية (عابرة للجلسة: تُسقط عند الحفظ على الجهاز). */
+  draft: PricingInput | null;
+  /** تغيير لم يُحفظ منذ الفتح أو آخر حفظ (5.8: الخروج يسأل). */
+  dirty: boolean;
+  /** سؤال الخروج قائم (زر/نظام/حافة — 5.8). */
+  exitAsk: boolean;
+  /** فشل آخر وصول للتخزين ولم يُعرض توسته بعد (35). */
+  saveFailed: boolean;
+  /** «حُذف الحساب.» يرافق وجهة الحذف (5.7) — عابر ولا يُخزن. */
+  deletedNotice: boolean;
+  /** لقطة التسعير قبل آخر «حفظ» في الطريق — تُستعمل مرة واحدة لو فشل
+   *  الوصول للجهاز فيسحب الحفظ (الزر كما كان والمدخلات باقية)، وتُمسح
+   *  بأي فعل غيره. عابرة للجلسة ولا يُخزن. */
+  rollback: PricingToolsState | null;
+}
 
 /** A screen key (§5.1's map; navigation is plain internal state). */
 export type Screen =
@@ -40,6 +77,18 @@ export type Screen =
   | 'driverBooking' // تفاصيل الحجز للسائق (D-06/D-09)
   | 'driverFile' // ملف السائق (O-04 — المالك)
   | 'driverDirectory' // دليل السائقين (ب2 — شاشة فرعية بلا TabBar)
+  | 'pricingTool' // أدواتي-1: «التكلفة والسعر» (المالك — MICRO-TOOLS-1.0 §5)
+  | 'pricingSaved' // أدواتي-1: حساباتي المحفوظة (5.7 — المالك)
+  | 'hourTool' // أدواتي-2: «قيمة ساعة عملك» (MICRO-TOOLS-1.0 §4.1 — المالك)
+  | 'quantityTool' // أدواتي-3: «كم أحتاج أن أبيع؟» (§4.2 — المالك)
+  | 'shareTool' // أدواتي-4: «نصيب المشروع من فاتورة» (§4.3 — المالك)
+  | 'ideaTool' // أدواتي-5: «راجع فكرتك» (§4.4 — المالك)
+  | 'indicators' // لوحة المؤشرات (MICRO-DASHBOARD-1.0 §3) — الوكيل الأول
+  | 'incomeList' // قائمة الدخل (§4.2 — تتبع فترة اللوحة)
+  | 'financialPosition' // المركز المالي (§4.3)
+  | 'netWorthSources' // مصادر صافي القيمة (§4.4)
+  | 'paymentSchedules' // «مواعيد الدفع» (0.20.0) — بلا مدخل هذه الجولة
+  | 'tools' // شاشة «أدواتي» (MICRO-TOOLS-1.0 §2.2) — مفتاح مؤقت حتى تسجيل صاحبها (الوكيل الثالث)؛ زر البطل مخفي قبلها
   | 'bookingDetail' // تفاصيل الحجز (O-10 — المالك)
   | 'bookingForm' // نموذج الحجز بخطواته (O-05 — المالك، عمق: L1.1/خطة 1.2)
   | 'balances' // مبالغ لدى السائقين (O-15 — المالك)
@@ -52,6 +101,8 @@ export type Screen =
   | 'listingEditor' // محرر الإعلان (S-سوق S-05 — عمق بثلاث خطوات ومعاينة)
   | 'myListings' // عروضي (المورد)
   | 'savedListings' // المحفوظة (قرار 50 — المورد)
+  | 'products' // منتجاتي (P-22 — المالك، الكونسبت §9: تُقترح عند البيع)
+  | 'moneyReview' // «راجع فلوسك» (الجزء 3 — القرار 81ج: المالك، تجمع أسئلة الطلبات والديون والعدّ)
   | 'review' // المراجعة (المراجع)
   | 'reports' // البلاغات (المراجع)
   | 'driverPrices' // أسعاري (D-14 — السائق، خطة 1.3)
@@ -76,6 +127,27 @@ export type Screen =
   | 'notificationsSetup' // فعّل الإشعارات وجرّبها (G-05 — الإعدادات)
   | 'quickProject' // مشروع جديد بسرعة (V-04 — مستخدم بلا مشروع)
   | 'drivers'; // السائقون (المراجع)
+
+/**
+ * قرار 21 (سوق v1 — الجزء 5): شاشات تصفح السوق التي يبقى فيها شريط
+ * التبويبات (هذه القاعدة في السوق تُقدَّم على قرار 30 في المعيار).
+ * M-09 (شريط التواصل مكانه) وS-01 وS-05 خارجها — ولا شريطان سفليان.
+ */
+export const MARKET_BROWSE_SCREENS: readonly Screen[] = [
+  'market', // M-01
+  'marketAllCats', // M-02
+  'marketCategory', // M-03
+  'marketResults', // M-04
+  'savedListings', // M-11
+];
+
+/** كل شاشات السوق (تصفح وقراءة ونشر) — لضغط تبويب السوق «من داخل السوق». */
+export const MARKET_SCREENS: readonly Screen[] = [
+  ...MARKET_BROWSE_SCREENS,
+  'marketListing', // M-09
+  'myListings', // S-01
+  'listingEditor', // S-05
+];
 
 /** HOW the current screen arrived (M5 ح08/ح10: forward أو تبويب). */
 export type NavKind = 'tab' | 'forward' | 'back';
@@ -157,6 +229,10 @@ export interface UiState {
   openListing: string | null;
   /** The open object/form sheet id, or null. */
   sheet: string | null;
+  /** FLASH-AUDIT-1 (الوكيل الثالث): سلسلة الأوراق — ورقة فوق ورقة تُدفع
+   *  سابقتها هنا بدل استبدالها، وإغلاق العليا يكشف التحتية (عقد أوراق
+   *  السوق وحده يبقى استبدالًا: أوراقه الحية تقرأ ui.sheet مباشرة). */
+  sheetStack: string[];
   /** المجموعة 3 (MAIN-SCREENS §5): لوحة الحساب الجانبية مفتوحة — مدخلها
    *  مربع الحساب وحده، ولها مدخلها الخاص في التاريخ (ت6). */
   accountPanel: boolean;
@@ -168,6 +244,8 @@ export interface UiState {
   land: LandState | null;
   /** M8/ح38 — آخر «حذف من المتتبّع»: الطلب وموضعه للتراجع (ح27 «تراجع»). */
   lastDetrack: { order: Order; index: number } | null;
+  /** conf91 ج3 (PS-4): مفتاح منع التكرار لدفعة الموعد. */
+
   /** M8/ح16 — ما وصل والمستخدم بعيد عن الأعلى: محجوز حتى يضغط الشريط
    *  أو يعود للأعلى بنفسه (ت12). */
   heldNew: string[];
@@ -176,6 +254,14 @@ export interface UiState {
    *  «البحث المعتمد يبقى حتى clear في سطره، أو مغادرة الشاشة». الشاشة
    *  تقرؤه وتفلتر قوائمها به، والشريط يعرضه في سطر «بحث: {النص}». */
   search: string;
+  /** قرار 21 (سوق v1): المربع الموسّع يخفي شريط التبويبات (البحث صفحة
+   *  فوق الشاشة — K1.3). يفتح بui/searchOpen ويطوى بui/searchClose،
+   *  وكل انتقال يطويه. */
+  searchOpen: boolean;
+  /** قرار 21 (سوق v1 — سلوك TabBar): آخر شاشة تصفح سوق (M-01..M-04
+   *  وM-11) كان فيها — يرجع إليها تبويب السوق من تبويب آخر، كما
+   *  تُركت بفلاترها وترتيبها وموضع تمريرها. */
+  lastMarketScreen: Screen | null;
   /** M11/ت17 — طلب Ask جارٍ: السؤال حتى يحسمه AskWatcher — يعبر إغلاق
    *  اللوحة فتُظهر AskButton أن التفكير ما زال جاريًا (ت17). */
   askPending: string | null;
@@ -208,6 +294,33 @@ export interface UiState {
     /** اسم الحساب المحرَّر. */
     personName: string | null;
   };
+  /** المطابقة (P-50–P-53): جولة مطابقة جارية بمدخلات الموجود — عابر في
+   *  الجلسة (الإجابات المحفوظة حركات حقيقية تبقى؛ والخروج بالنص «لاحقاً»
+   *  يترك المطابقة نفسها غير محفوظة — §7.2). */
+  recon: ReconSession | null;
+}
+
+/** المطابقة (P-50–P-53) — جولة جارية: ما أدخله المستخدم لكل صندوق
+ *  (المسجّل يُحسب حيًّا من الحركات كل عرض)، والخطوة الحالية، والفرق
+ *  المتبقي للافتتاحي غير المعروف بعد أول «التالي» (§7.3). */
+export interface ReconSession {
+  /** خطوات التدفق: 50 الأرصدة ← 51 اقتراح التحويل ← 52 أسئلة الفرق ← 53 النتيجة. */
+  step: 50 | 51 | 52 | 53;
+  /** مدخلات الموجود لكل صندوق (null = «مطابق») — النقد أولًا. */
+  countings: { fund: FundId; counted: number | null }[];
+  /** اقتراح التحويل المعلّق في الخطوة 51 (بعد احتسابه من الفروق). */
+  proposal: { amount: number; from: FundId; to: FundId } | null;
+  /** الصندوق الجاري أسئلته في الخطوة 52 (النقد أولًا)، أو null بعد الفراغ. */
+  questionFund: FundId | null;
+  /** نتيجة الافتتاحي غير المعروف المحسوبة عند «التالي» (§7.3) — الفرق
+   *  السالب المتبقي لأسئلة «أقل». */
+  unknownRemaining: number;
+  /** سطور النتيجة (P-53): «يوجد نقص/توجد زيادة … غير مفسَّر/ة» لكل
+   *  صندوق بقي فيه فرق عند «إنهاء» (Q19). */
+  resultLines?: string[];
+  /** الجزء 3 (§8): عدد نماذج أسئلة الفرق المفتوحة في الجلسة — مراجعة
+   *  العودة «نظيفة» فقط إن انتهت بلا فرق غير مفسَّر وبلا أي منها. */
+  questionsAsked?: number;
 }
 
 /** ح26 — صفوف تُضاء مرساةً واحدة بعد إغلاق ورقة الحفظ. */
@@ -229,6 +342,13 @@ export interface TasksState {
   /** Error messages that appeared since it started. */
   errors: number;
 }
+
+/** الضغطة الطويلة (القرار 86): سيناريو «الهاتف» الذي تختاره لوحة
+ *  المحاكاة، والنص الجاهز الذي «يسمعه» الميكروفون المحاكى. تعريفهما
+ *  هنا لا في voice.ts كي لا يدور الاستيراد (المخزن يملك الأنواع،
+ *  وvoice.ts يستوردها). */
+export type AskVoiceScenario = 'allow' | 'deny' | 'unsupported' | 'silence' | 'nostart';
+export type AskVoiceScriptId = 'expense' | 'yes' | 'question';
 
 /** The simulation toggles (addendum §5.7 item 2 — amounts hidden rides its own field). */
 export interface SimToggles {
@@ -262,6 +382,25 @@ export interface SimToggles {
    * ما ينتقل إلى المكتبة.
    */
   evaluation: boolean;
+  /** المطابقة (P-50–P-53، أمر المالك 0.18.0): رصيد درج الكاش الافتتاحي
+   *  «غير معروف» — يعرض «غير معروف حتى المطابقة» في المطابقة وينطفئ
+   *  بعد أول مطابقة تُتم (§7.3: بعدها يصير الصندوق معروفًا). */
+  unknownOpening: boolean;
+  /* ── الضغطة الطويلة (القرار 86 — MICRO-ASK-VOICE-1.0، 25/12/2026):
+     لوحة المحاكاة وحدها تختار حالة «الهاتف» للصوت (VOICE-DECISIONS 2:
+     السماح والرفض وعدم الدعم والصمت وعدم البدء تُختار من اللوحة لا من
+     شاشات المستخدم) — المفتاح أداة تجربة لا حالة منتج. */
+  /** الهاتف يسمح للميكروفون (السماح الافتراضي)، أو يرفضه (سطر
+   *  voice.permission ولا تسجيل)، أو لا يدعم التسجيل أصلاً (لا زر mic
+   *  وسطر «التسجيل غير متاح»)، أو «الصمت» (التسجيل يعمل ولا يُسمع كلام —
+   *  حارس العشر ثوانٍ يوقفه وحده، القسم 4 حالة 14)، أو «عدم البدء»
+   *  (سمح لكن المتصفح لا يبدأ وحده: الضغطة الطويلة تفتح بلا تسجيل،
+   *  وسطر «اضغط الميكروفون للتسجيل.» — حالة 9). */
+  voice: AskVoiceScenario;
+  /** النص الجاهز الذي «يسمعه» الميكروفون المحاكى (القسم 4: بصوت محاكى
+   *  ونص جاهز): جملة نية س6/س7 للرحلة، أو «نعم» لحالة 7 (لا تؤكد)، أو
+   *  سؤال يرد عليه المحرك. */
+  voiceScript: AskVoiceScriptId;
 }
 
 /** The identity panel's live overrides (§5.6) — applied in memory only. */
@@ -280,6 +419,18 @@ export interface IdentityOverrides {
 }
 
 /** The store. */
+/** لقطة أعمدة «راجع فلوسك» قبل الجواب (ق3 «تراجع»): الحالة غير قابلة
+ *  للتغيير فالمراجع إلى المصفوفات القديمة لقطة ثابتة — استرجاعها يعكس
+ *  العملية ويعيد الرصيد وعدد العمليات كما كانا. */
+export interface ReviewSnapshot {
+  orders: readonly Order[];
+  debts: readonly Debt[];
+  movements: readonly Movement[];
+  /** أمر 24/12 (ج1): تراجع جواب الدفعات يعيد سجلاتها مع الحركات
+   *  — تعود الدفعات مفتوحة بعد التراجع (لا سجل مدفوع بلا حركته). */
+  paymentOccurrences: readonly PaymentOccurrence[];
+}
+
 export interface SimState {
   /** The data version this snapshot was written by (storage migration gate). */
   version: number;
@@ -287,10 +438,39 @@ export interface SimState {
   role: SimRole | null;
   /** The owner's active project (switching projects §04). */
   project: ProjectId;
-  /** Ephemeral — the guest pressed «دخول تجريبي» → a registered buyer with no project (§5.1/§5.8). */
+
+  /** «مواعيد الدفع» (0.20.0 — القرار 81ج): جدولا payment_schedule
+   *  وpayment_occurrence (بيانات عادية R-17، تذكير لا قيد — PS-2). */
+  paymentSchedules: PaymentSchedule[];
+  paymentOccurrences: PaymentOccurrence[];
+  /** «راجع فلوسك» (الجزء 3 — القرار 81ج): أجوبة الخطوات تُحفظ فوراً
+   *  بعمليتها (L15)، و«آخر مراجعة» عند «إنهاء» وحده (§3.4). */
+  reviews: {
+    /** جواب كل طلب متأخر (يُحفظ فوراً مع عمليته). */
+    orders: Record<string, 'delivered' | 'cancelled' | 'stillOpen'>;
+    /** جواب كل دين مفتوح. */
+    debts: Record<string, 'settled' | 'stillOpen'>;
+    /** جواب خطوة «دفعات فات موعدها» (§3.2-2 — خلف مفتاح 0.20.0):
+     *  المفتاح معرّف المجموعة (scheduleId)، والقيمة جواب السؤال
+     *  المجمّع (2.6) أو الفردي — الجواب يُحفظ والبطاقة تبقى منطوية
+     *  عليه (ق2) حتى إتمام العدّ فتبدأ مراجعة نظيفة. */
+    payments: Record<string, 'paidAll' | 'somePaid' | 'notPaid' | 'paid' | 'skipped'>;
+    /** تاريخ آخر مراجعة مكتملة (عدّ وصل «إنهاء») — ISO أو null. */
+    lastDone: string | null;
+    /** آخر مراجعة نظيفة: بلا فرق غير مفسَّر وبلا أسئلة فرق (§8). */
+    lastClean: boolean;
+    /** أسطر الفرق غير المفسَّر من آخر عدّ (نصوصها القائمة). */
+    lastResult: string[];
+    /** محاكاة الانقطاع (مفتاح اللوحة): > 0 = مرّ هذا العدد من الأيام
+     *  على آخر تسجيل بدل حسابه من آخر حركة. */
+    simAbsenceDays: number;
+  };  /** Ephemeral — the guest pressed «دخول تجريبي» → a registered buyer with no project (§5.1/§5.8). */
   buyer: boolean;
   /** Amounts hidden (ر2.4) — persists across sections and reopens. */
   amountsHidden: boolean;
+  /** فترة لوحة المؤشرات المختارة (§3.1: محفوظة بين الزيارات عند المضيف
+   *  — معيار 8: بعد «سنة» وإغلاق التطبيق وفتحه تبقى «سنة»). */
+  dashboardPeriod: 'week' | 'month' | 'year' | 'sinceStart';
   movements: Movement[];
   debts: Debt[];
   orders: Order[];
@@ -318,6 +498,14 @@ export interface SimState {
      والمشاهدة ومنطقتي وإعلاناتي وبيانات المورد والمحرر والأرقام
      المكشوفة والتواصل. ── */
   market: MarketState;
+  /** أدواتي (MICRO-TOOLS-1.0): الأداة 1 «التكلفة والسعر» — المحفوظات
+   *  على الجهاز (المحاكي وحده يخزن)، والمسودة الجارية عابرة للجلسة
+   *  وحدها (تُسقط عند الحفظ على الجهاز — 5.7). */
+  pricing: PricingToolsState;
+  /** «منتجاتي» (الكونسبت §9 — P-22/P-23/P-24): نسخ حية من بذرة
+   *  المنتجات. لا تسجّل حركة مالية، وتُقترح في P-61؛ تعديل منتج لا
+   *  يغيّر طلباً سابقاً (كل طلب يحفظ نسخة بنوده — INV-7). */
+  products: Product[];
   /** التبويبات (§5.7 item 4): أ = اليوم أولاً، ب = مشروع اليوم في الوسط (default). */
   tabOrder: 'a' | 'b';
   toggles: SimToggles;
@@ -339,6 +527,19 @@ export interface SimState {
   /** AskButton (ملحق 1.1 §2): showLabel=true حتى أول فتح لـAskPanel ثم
    *  false إلى الأبد — «يحفظ أنه حدث». */
   askLabelUsed: boolean;
+  /* ── الضغطة الطويلة (القرار 86 — MICRO-ASK-VOICE-1.0 §5/§4-8): حالة
+     صوت المضيف — «المضيف يحفظ أن التلميح ظهر. المكتبة لا تخزن». */
+  askVoice: {
+    /** §4 حالة 8: طلب الإذن الأول ظهر مرة (الجهاز يتذكر بعدها —
+     *  إعادة البيانات وحدها تعيده لتجربة الحالة من جديد). */
+    asked: boolean;
+    /** §5: التلميح ظهر — «مرة واحدة في العمر»: يسجل لحظة ظهوره فلا
+     *  يعود أبداً. */
+    hintDone: boolean;
+    /** §5: «من استعمل الاختصار قبلها لا يراه» — استُعملت الضغطة
+     *  الطويلة قبل ظهور التلميح فلا يظهر أبداً. */
+    shortcut: boolean;
+  };
 }
 
 /** What a new movement's save carries (ر2.1/ر2.2 and the Ask drafts س6/س7).
@@ -358,6 +559,8 @@ export interface MovementInput {
   party: string | null;
   note: string;
   date?: string;
+  /** القرار 80ب: الدفعة المقدمة من ورقة الطلب تربط به (Q4/Q15 يقرآنها). */
+  linkedOrderId?: string;
 }
 
 /** What a new order's save carries (ر3.1 — أ2: بداية الطلب «مجدول» دائمًا؛
@@ -370,7 +573,9 @@ export interface OrderInput {
   time: string | null;
   durationMinutes: number | null;
   /** أ9: بنود الطلب (من LineItemRow في النموذج) — اختيارية. */
-  lines?: readonly { product: string; qty: number; unit: string; price: number }[];
+  lines?: readonly { product: string; qty: number; unit: string; price: number | null }[];
+  /** ملاحظة حقيقية على الطلب (f.note) — مستقلة عن العنوان. */
+  note?: string;
 }
 
 /** What a new delivery request carries (ر4.1). */
@@ -399,12 +604,66 @@ export type SimAction =
   | { type: 'role/exit' }
   | { type: 'project/switch'; project: ProjectId }
   | { type: 'amountsHidden/set'; hidden: boolean }
+  | { type: 'dashboard/period'; period: 'week' | 'month' | 'year' | 'sinceStart' }
   | { type: 'movement/save'; input: MovementInput }
+  /* ك11 (رحلة اسأل §6): «تراجع» — من Toast ومن الإيصال سواء؛ يعكس
+   * عملية الرحلة الواحدة بالفعل نفسه فيعود الرصيم كما كان. */
+  | { type: 'movement/undo'; id: string }
+  /* ── نماذج العمليات (P-63/P-64/P-65/P-66 — الوكيل الثالث 0.18.0):
+   *  المنطق النقي في ownerForms.ts والتنفيذ بأسطر قليلة في reducer.ts. ── */
+  /* ── «راجع فلوسك» (الجزء 3 — القرار 81ج) ─────────────────────────── */
+  | { type: 'review/answerOrder'; id: string; value: 'delivered' | 'cancelled' | 'stillOpen' }
+  | { type: 'review/answerDebt'; id: string; value: 'settled' | 'stillOpen'; fund?: FundId }
+  | { type: 'review/answerPayment'; groupId: string; value: 'paidAll' | 'somePaid' | 'notPaid' | 'paid' | 'skipped' }
+  | { type: 'review/undo'; kind: 'order' | 'debt' | 'payment'; id: string; snapshot: ReviewSnapshot }
+  | { type: 'review/setSimAbsence'; days: number }
+  | {
+      type: 'form/collectPay';
+      input: CollectPayInput;
+      /** conf93 ج1: سداد دفعة دين «عليك» ذات dueDate — على
+       *  خط الدين نفسه (lockedDebtId) وفي المعاملة نفسها. */
+      occurrence?: { scheduleId: string; dueOn: string };
+    }
+  | {
+      type: 'form/expense';
+      input: ExpenseInput;
+      /** conf93 ج1: «دفعت» من المواعيد — الدفعة تُغلق مع
+       *  العملية في المعاملة نفسها (فعل واحد، لا ثانٍ من الواجهة). */
+      occurrence?: { scheduleId: string; dueOn: string };
+    }
+  | { type: 'form/ownerMoney'; input: OwnerMoneyInput }
+  | { type: 'form/transfer'; input: TransferInput }
+  /* ── «منتجاتي» (الكونسبت §9 — P-22/P-23/P-24): حفظ منتج جديد أو
+   *  تعديله (R-17: لا يمسّ طلباً سابقاً — الطلب يملك نسخته)، وأرشفة
+   *  وإلغاء أرشفة. لا حركة مالية البتة. ── */
+  | { type: 'products/save'; product: Product }
+  | { type: 'products/archive'; id: string; archived: boolean }
+  /* ── المطابقة (P-50–P-53): الجولة عابرة في الجلسة، والتطبيق حركات
+   *  حقيقية (Q1 الافتتاحي وQ19 الفرق غير المفسَّر). ── */
+  | { type: 'recon/start'; countings: { fund: FundId; counted: number | null }[] }
+  | { type: 'recon/step'; patch: Partial<ReconSession> }
+  | { type: 'recon/apply'; opening: Omit<Movement, 'id'> | null; unexplained: Omit<Movement, 'id'>[]; knownFund?: FundId }
+  | { type: 'recon/end' }
   | { type: 'draft/save' }
   | { type: 'draft/discard' }
   | { type: 'order/save'; input: OrderInput }
+  | { type: 'order/edit'; id: string; patch: Partial<{ customer: string | null; content: string | null; price: number | null; dueDate: string | null; lines: OrderInput['lines'] }> }
   | { type: 'order/deliver'; id: string }
-  | { type: 'order/status'; id: string } // جولة المستخدم: اعتماد طلب «يحتاج مراجعة» — يرفع العلم فقط
+  | { type: 'order/priceFix'; id: string; price: number } // P-76 — تصحيح السعر بعد التسليم
+  // القرار 80ب (الدفعة الأولى) — القيود من manageOps (Q15/Q16/Q17):
+  | {
+      type: 'order/cancelSale';
+      id: string;
+      kept: number;
+      refund: { mode: 'now'; fund: FundId } | { mode: 'later' };
+    }
+  | {
+      type: 'order/return';
+      id: string;
+      amount: number;
+      refund: { mode: 'now'; fund: FundId } | { mode: 'later' };
+    }
+  | { type: 'debt/writeoff'; debtId: string; amount: number } // Q17 «لن يُحصَّل».
   | { type: 'debt/pay'; debtId: string; amount: number; fund: FundId }
   | { type: 'delivery/create'; input: DeliveryInput }
   | { type: 'quote/submit'; deliveryId: string; amount: number }
@@ -438,6 +697,8 @@ export type SimAction =
   | { type: 'ui/back' }
   | { type: 'ui/searchApply'; query: string } // S3 (K1.3): البحث المعتمد في الشاشة الحالية
   | { type: 'ui/searchClear' }
+  | { type: 'ui/searchOpen' } // قرار 21: مربع البحث الموسّع يخفي شريط التبويبات
+  | { type: 'ui/searchClose' }
   | { type: 'ui/selectDate'; date: string | null }
   | { type: 'ui/ordersView'; view: 'list' | 'calendar' } // بند 1: طريقة عرض نفس الشاشة
   | { type: 'ui/askPrefill'; question: string | null } // §7.10: السؤال المعدّ من AskAboutThis
@@ -454,8 +715,20 @@ export type SimAction =
   | { type: 'ui/askClear' } // ت17: مسح الجواب المعروض
   | { type: 'ask/openedDay'; day: string } // ح41: فتح Ask يسجّل يومه (أهلية: 7 أيام و3 أيام)
   | { type: 'ask/labelUsed' } // ملحق 1.1 §2: أول فتح لـAskPanel — «اسأل» تنطوي إلى الأبد
+  | { type: 'ask/voiceAsked' } // القرار 86 §4-8: طلب الإذن الأول ظهر (الجهاز يتذكر)
+  | { type: 'ask/voiceHintShown' } // القرار 86 §5: التلميح ظهر — مرة واحدة في العمر
+  | { type: 'ask/voiceShortcut' } // القرار 86 §5: استُعمل الاختصار قبل التلميح — لا يراه بعدها
   | { type: 'invite/arm' } // ح41: InviteGate يسلّح الدعوة عند دخول «مشروعي الآن»
   | { type: 'invite/end'; day: string } // ح41: onInviteEnd — آخر يوم للدعوة (مرة في اليوم)
+  | { type: 'order/track'; id: string } // P-21: OP-TRACKER-ADD
+  | { type: 'paymentSchedule/add'; input: PaymentSchedule }
+  | { type: 'paymentSchedule/stop'; id: string; stoppedOn: string }
+  | { type: 'paymentSchedule/edit'; id: string; patch: Partial<PaymentSchedule> }
+  | { type: 'paymentOccurrence/skip'; scheduleId: string; dueOn: string }
+  | { type: 'paymentOccurrence/reopen'; scheduleId: string; dueOn: string }
+  /* ── conf91 ج3: الحساب الذري والفائتات (PS-4/PS-7) ── */
+  | { type: 'movement/delete'; id: string }
+  | { type: 'order/undoDelivery'; id: string } // P-75: إلغاء التسليم
   | { type: 'order/detrack'; id: string } // ح38: حذف من المتتبّع
   | { type: 'order/retrack'; id: string } // التراجع عن ح38
   | { type: 'task/start'; index: number }
@@ -467,6 +740,24 @@ export type SimAction =
      وحفظ ومشاهدة (M-09/M-11)، وتنقل الشاشات، وإعلاناتي (S-01)،
      والمحرر (S-05/S-06)، والتواصل (M-09/M-13/M-15)، والبلاغ (M-14). ── */
   | { type: 'market/openHome' }
+  | { type: 'market/pressTab' } // قرار 21 (سوق v1): ضغط تبويب السوق — سلوكه كامل هنا
+  /* ── أدواتي-1 «التكلفة والسعر» (MICRO-TOOLS-1.0 §5): المسودة
+     الجارية والمحفوظات والخروج — الشاشة تقرأ ولا تحسب (الحساب
+     في tools/pricing.ts دوال نقية). ── */
+  | { type: 'pricing/openTool' } // فتح الأداة: مسودة فارغة أو حساب محفوظ مفتوح
+  | { type: 'pricing/setDraft'; draft: PricingInput } // المسودة كلها بعد أي تعديل (والوسم dirty)
+  | { type: 'pricing/exitAsk'; ask: boolean } // سؤال الخروج (5.8)
+  | { type: 'pricing/exitDiscard' } // «تجاهل»: الخروج فعلاً
+  | { type: 'pricing/newAccount' } // «ابدأ من جديد» في محفوظ: حساب جديد فارغ والمحفوظ كما هو
+  | { type: 'pricing/save'; account: PricingSavedAccount } // حفظ أو تحديث المفتوح
+  | { type: 'pricing/saveCopy'; account: PricingSavedAccount } // «احفظ نسخة»: حساب جديد بقيم الظاهرة والأصل لا يتغير
+  | { type: 'pricing/saveDone' } // وصول الحفظ للتخزين نجح: لقطة ما قبل الحفظ تُسقط
+  | { type: 'pricing/saveFailed' } // فشل الوصول للتخزين (35): يسحب الحفظ ويرفع علم التوست
+  | { type: 'pricing/saveFailedSeen' } // توست فشل الحفظ عُرض — العلم ينزل
+  | { type: 'pricing/saveFailedSeen' } // توست فشل الحفظ عُرض — العلم ينزل
+  | { type: 'pricing/openSaved'; id: string }
+  | { type: 'pricing/delete'; id: string }
+  | { type: 'pricing/deleteNoticeSeen' } // توست «حُذف الحساب.» عُرض — العلم ينزل
   | { type: 'market/openCategory'; categoryId: string }
   | { type: 'market/openResults'; scope: MarketResultsScope; supplierId?: string; title?: string; seed?: Partial<MarketFilters> }
   | { type: 'market/openListing'; id: string }
@@ -478,7 +769,6 @@ export type SimAction =
   | { type: 'market/unsave'; id: string }
   | { type: 'market/seen'; id: string }
   | { type: 'market/setMyArea'; city: string; area?: string | null }
-  | { type: 'market/supplierTab'; tab: MarketSupplierTab }
   | { type: 'market/vendorSet'; patch: Partial<MarketVendorProfile> }
   | { type: 'market/vendorVerify'; docKind: 'registry' | 'license' }
   | { type: 'market/quickUpdate'; id: string; patch: { price?: number; minOrderQty?: number; multiple?: number; availability?: MarketAvailability; tierPrices?: Readonly<Record<number, number>> } }
@@ -531,9 +821,6 @@ export interface MarketFilters {
 
 /** مصدر شاشة النتائج (M-04 — الجدول). */
 export type MarketResultsScope = 'latest' | 'all' | 'search' | 'supplier';
-
-/** تبويبات إعلاناتي الخمسة (S-01). */
-export type MarketSupplierTab = 'published' | 'needsAction' | 'inReview' | 'drafts' | 'paused';
 
 /** بيانات المورد (S-03) — تظهر على كل الإعلانات. */
 export interface MarketVendorProfile {
@@ -601,7 +888,6 @@ export interface MarketState {
   seenIds: string[];
   /** منطقتي (3.8) — تُعرف من محافظة الحساب. */
   myArea: { city: string | null; area: string | null };
-  supplierTab: MarketSupplierTab;
   vendor: MarketVendorProfile;
   editor: ListingDraft | null;
   editorStep: 1 | 2 | 3 | 'preview';

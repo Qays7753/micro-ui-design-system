@@ -16,8 +16,8 @@ export interface ChartReaderWords {
     /** مكان الرقم الناقص. الافتراضي «غير معروف». */
     missingLabel?: string;
 }
-export declare const HIDDEN_LABEL = "\u0627\u0644\u0645\u0628\u0644\u063A \u0645\u062E\u0641\u064A";
-export declare const MISSING_LABEL = "\u063A\u064A\u0631 \u0645\u0639\u0631\u0648\u0641";
+export declare const HIDDEN_LABEL: string;
+export declare const MISSING_LABEL: string;
 interface ChartFigureProps extends Required<ChartReaderWords> {
     text: string;
     unit?: string;

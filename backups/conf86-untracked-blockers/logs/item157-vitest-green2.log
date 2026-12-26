@@ -1,0 +1,10 @@
+
+ RUN  v5.1.1 /home/z/my-project/ds
+
+ ✓ src/components/MonthGrid/MonthGrid.test.tsx (51 tests) 519ms
+
+ Test Files  1 passed (1)
+      Tests  51 passed (51)
+   Start at  15:56:11
+   Duration  1.29s (tests 44%, environment 36%, transform 11%, setup 6%, import 3%)
+

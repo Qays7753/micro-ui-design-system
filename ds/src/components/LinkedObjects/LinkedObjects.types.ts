@@ -34,9 +34,16 @@ export interface LinkedObject {
   /** The short title («توصيل · عرض سعر وصل») — an amount rides a Money
    *  node so it hides with the page (§3.6-6). */
   label: ReactNode;
-  /** The 16 type icon at the start (order · movement-in · debt ·
-   *  nav-delivery — the app passes it with its own mapping, rule 4). */
+  /** The type icon at the start (order · the money circles · debt ·
+   *  nav-delivery — the app passes it with its own mapping, rule 4);
+   *  the money circles ride 20 (القرار 85 §3: «20 في «مرتبط بـ». لا
+   *  أصغر»). */
   leading?: ReactNode;
+  /** The linked MOVEMENT's meaning (القرار 85 §3/§6): in → the leading
+   *  circle rides role.money-in, out → role.money-out, transfer → the
+   *  terracotta composite. With the amounts hidden the circle keeps its
+   *  gray shape (§6: «والدوائر تبقى بشكلها رمادية»). */
+  direction?: 'in' | 'out' | 'transfer';
   /** The row form's end slot — the object's StatusBadge in the sheet
    *  form (§3.6-2). */
   trailing?: ReactNode;

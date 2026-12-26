@@ -92,6 +92,12 @@
 /* The horizontal list the card rides in (§2.3 item 2, 23.16): the strip
    scrolls sideways INSIDE itself — the page never gets a horizontal
    scrollbar from it. */
+/* القرار 85 §5: the badge rides the caption line's END — a breath
+   before it, wrapping as one unit, never truncated. */
+.mds-fund-card-last .mds-status-badge {
+  margin-inline-start: var(--mds-space-2);
+}
+
 .mds-fund-card-list {
   display: flex;
   gap: var(--mds-space-12);
@@ -110,9 +116,20 @@
      contain: layout collapses documentElement.scrollWidth to the
      viewport on Chromium AND WebKit). */
   contain: layout;
+  /* 79/ف1 (MICRO-POLISH-R2-1.0): لا شريط تمرير ظاهر في أي عنصر يتمرر —
+     iOS Safari (16.4+, a target) ignores scrollbar-width, so the WebKit
+     rule below hides the bar there too; documented deviation like
+     FilterChips and TextField's ::selection (REPORT S4-3). */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
 }
+
 
 .mds-fund-card-list .mds-fund-card {
   flex-shrink: 0;
   scroll-snap-align: start;
+}
+
+.mds-fund-card-list::-webkit-scrollbar {
+  display: none;
 }

@@ -1,0 +1,112 @@
+{
+ "gate": "money-longname-85",
+ "total": 8,
+ "failed": 0,
+ "failures": [],
+ "rows": [
+  {
+   "engine": "chromium",
+   "font": 100,
+   "width": 320,
+   "movementRowHeight": 72,
+   "movementTitleLines": 1,
+   "amountBesideText": {
+    "movement": true,
+    "transfer": false,
+    "balance": true,
+    "debt": false
+   }
+  },
+  {
+   "engine": "chromium",
+   "font": 100,
+   "width": 360,
+   "movementRowHeight": 72,
+   "movementTitleLines": 1,
+   "amountBesideText": {
+    "movement": true,
+    "transfer": true,
+    "balance": true,
+    "debt": false
+   }
+  },
+  {
+   "engine": "chromium",
+   "font": 200,
+   "width": 320,
+   "movementRowHeight": 220,
+   "movementTitleLines": 1,
+   "amountBesideText": {
+    "movement": false,
+    "transfer": false,
+    "balance": true,
+    "debt": false
+   }
+  },
+  {
+   "engine": "chromium",
+   "font": 200,
+   "width": 360,
+   "movementRowHeight": 220,
+   "movementTitleLines": 1,
+   "amountBesideText": {
+    "movement": false,
+    "transfer": false,
+    "balance": true,
+    "debt": false
+   }
+  },
+  {
+   "engine": "webkit",
+   "font": 100,
+   "width": 320,
+   "movementRowHeight": 72,
+   "movementTitleLines": 1,
+   "amountBesideText": {
+    "movement": true,
+    "transfer": false,
+    "balance": true,
+    "debt": false
+   }
+  },
+  {
+   "engine": "webkit",
+   "font": 100,
+   "width": 360,
+   "movementRowHeight": 72,
+   "movementTitleLines": 1,
+   "amountBesideText": {
+    "movement": true,
+    "transfer": true,
+    "balance": true,
+    "debt": false
+   }
+  },
+  {
+   "engine": "webkit",
+   "font": 200,
+   "width": 320,
+   "movementRowHeight": 220,
+   "movementTitleLines": 1,
+   "amountBesideText": {
+    "movement": false,
+    "transfer": false,
+    "balance": true,
+    "debt": false
+   }
+  },
+  {
+   "engine": "webkit",
+   "font": 200,
+   "width": 360,
+   "movementRowHeight": 220,
+   "movementTitleLines": 1,
+   "amountBesideText": {
+    "movement": false,
+    "transfer": false,
+    "balance": true,
+    "debt": false
+   }
+  }
+ ]
+}

@@ -22,7 +22,7 @@ export function SimPanel({
   onOpenTasks: () => void;
   onOpenLab: () => void;
 }) {
-  const { toggles, amountsHidden, tabOrder, tasks, identity } = useSim();
+  const { toggles, amountsHidden, tabOrder, tasks, identity, reviews } = useSim();
   const { driverApply: apply, bookings } = useSim();
   /* S-سائق: أول اعتراض تقييم معلّق (إن وُجد) — عليه يعمل مفتاح قرار الإدارة. */
   const objectionBooking = bookings.find((b) => b.events.rating?.objection === 'pending')?.id ?? '';
@@ -121,6 +121,55 @@ export function SimPanel({
               selected={toggles.devBar}
               onChange={(v) => dispatch({ type: 'toggles/set', patch: { devBar: v } })}
             />
+            {/* الجزء 3 (راجع فلوسك): مفتاح يشغّل حالة الانقطاع (20 يوماً
+                بلا تسجيل) ليجربها المالك — تظهر بطاقة العودة في «مشروعي
+                الآن» وتفتح شاشة المراجعة. */}
+            <Toggle
+              label="حالة الانقطاع (20 يوماً)"
+              selected={reviews.simAbsenceDays > 0}
+              onChange={(v) => dispatch({ type: 'review/setSimAbsence', days: v ? 20 : 0 })}
+            />
+            {/* المطابقة (P-50–P-53، 0.18.0): رصيد درج الكاش الافتتاحي غير
+                معروف (§7.3) — «غير معروف حتى المطابقة» في المطابقة، وأول
+                مطابقة تُتم تحسب الافتتاحي وينطفئ المفتاح بعدها. (آخر
+                المقطع: لا يزيح مفتاحًا قائمًا عن موضعه في الجولات.) */}
+            <Toggle
+              label="افتتاحي غير معروف (النقد)"
+              selected={toggles.unknownOpening}
+              onChange={(v) => dispatch({ type: 'toggles/set', patch: { unknownOpening: v } })}
+            />
+            {/* القرار 86 (MICRO-ASK-VOICE-1.0 — VOICE-DECISIONS 2): حالة
+                «الهاتف» للصوت تُختار من هنا لا من شاشات المستخدم — السماح
+                (مع طلب الإذن الأول مرة على أول ضغطة طويلة)، الرفض (سطر
+                voice.permission ولا تسجيل)، عدم الدعم (لا زر mic وسطر
+                «التسجيل غير متاح»)، الصمت (تسجيل بلا كلام — حارس العشر
+                ثوانٍ يوقفه)، عدم البدء (سمح لكن المتصفح لا يبدأ وحده:
+                الضغطة الطويلة تفتح بلا تسجيل وسطر «اضغط الميكروفون»). */}
+            <Radio
+              label="الصوت (حالة الهاتف)"
+              value={toggles.voice}
+              onChange={(v) => dispatch({ type: 'toggles/set', patch: { voice: v as typeof toggles.voice } })}
+              items={[
+                { value: 'allow', label: 'السماح' },
+                { value: 'deny', label: 'الرفض' },
+                { value: 'unsupported', label: 'عدم الدعم' },
+                { value: 'silence', label: 'الصمت' },
+                { value: 'nostart', label: 'عدم البدء' },
+              ]}
+            />
+            {/* النص الجاهز الذي «يسمعه» الميكروفون المحاكى (القسم 4:
+                «بصوت محاكى ونص جاهز») — جملة نية س6/س7 للرحلة، أو «نعم»
+                لحالة 7 (لا تؤكد بطاقة)، أو سؤال يرده المحرك. */}
+            <Radio
+              label="نص التسجيل"
+              value={toggles.voiceScript}
+              onChange={(v) => dispatch({ type: 'toggles/set', patch: { voiceScript: v as typeof toggles.voiceScript } })}
+              items={[
+                { value: 'expense', label: 'سجّل مصروف مواصلات' },
+                { value: 'yes', label: 'نعم' },
+                { value: 'question', label: 'سؤال للمحرك' },
+              ]}
+            />
           </Surface>
         </Section>
 
@@ -167,6 +216,69 @@ export function SimPanel({
             <button type="button" className="sim-panel__row" onClick={onOpenLab} data-sim-open-motion-lab>
               <span>مختبر الحركة</span>
               <span className="sim-panel__row-end">ح01–ح41</span>
+            </button>
+            {/* أدواتي (اختبار حتى مدخل «أدواتي» الظاهر): لوحة المطوّر —
+                لا جزء من التجربة — تفتح الأدوات لجولات الأداة 13 واللمس
+                قبل بناء شاشة «أدواتي» (لا مدخل ظاهر قبل أن تعمل الشاشة). */}
+            <button
+              type="button"
+              className="sim-panel__row"
+              data-sim-open-pricing-tool=""
+              onClick={() => {
+                dispatch({ type: 'ui/navigate', screen: 'pricingTool', kind: 'forward' });
+                onDismiss();
+              }}
+            >
+              <span>أداة «التكلفة والسعر»</span>
+              <span className="sim-panel__row-end">أدواتي 1</span>
+            </button>
+            <button
+              type="button"
+              className="sim-panel__row"
+              data-sim-open-hour-tool=""
+              onClick={() => {
+                dispatch({ type: 'ui/navigate', screen: 'hourTool', kind: 'forward' });
+                onDismiss();
+              }}
+            >
+              <span>أداة «قيمة ساعة عملك»</span>
+              <span className="sim-panel__row-end">أدواتي 2</span>
+            </button>
+            <button
+              type="button"
+              className="sim-panel__row"
+              data-sim-open-quantity-tool=""
+              onClick={() => {
+                dispatch({ type: 'ui/navigate', screen: 'quantityTool', kind: 'forward' });
+                onDismiss();
+              }}
+            >
+              <span>أداة «كم أحتاج أن أبيع؟»</span>
+              <span className="sim-panel__row-end">أدواتي 3</span>
+            </button>
+            <button
+              type="button"
+              className="sim-panel__row"
+              data-sim-open-share-tool=""
+              onClick={() => {
+                dispatch({ type: 'ui/navigate', screen: 'shareTool', kind: 'forward' });
+                onDismiss();
+              }}
+            >
+              <span>أداة «نصيب المشروع من فاتورة»</span>
+              <span className="sim-panel__row-end">أدواتي 4</span>
+            </button>
+            <button
+              type="button"
+              className="sim-panel__row"
+              data-sim-open-idea-tool=""
+              onClick={() => {
+                dispatch({ type: 'ui/navigate', screen: 'ideaTool', kind: 'forward' });
+                onDismiss();
+              }}
+            >
+              <span>أداة «راجع فكرتك»</span>
+              <span className="sim-panel__row-end">أدواتي 5</span>
             </button>
             {/* عيب جولة التصليح 9: جملة أداة قياس الميكروفون انتقلت من
                 ورقة «اسأل» (خطاب مستخدم) إلى هنا — لوحة المطوّر مكانها

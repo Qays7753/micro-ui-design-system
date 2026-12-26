@@ -36,7 +36,7 @@ async function enterOwner() {
     </SimProvider>,
   );
   await waitFor(() => expect(document.querySelector('[data-sim-role-screen]')).toBeTruthy(), { timeout: 2500 });
-  await press(screen.getByText('ورشة الياسمين للخياطة'));
+  await press(screen.getByText('Zman Greens'));
   await act(async () => {
     await new Promise((r) => setTimeout(r, 300));
   });
@@ -84,33 +84,33 @@ describe('P-22 — قائمة منتجاتي', () => {
   it('الصف: الاسم والوحدة وسعر البيع وتكلفة الوحدة (مجموع المكونات) أو «غير معروفة»', async () => {
     await openProducts();
     const body = document.querySelector('[data-sim-screen-body="products"]')!;
-    // قميص رسمي (قطعة): 12.000 د وتكلفته 9.250 د (مجموع مكوناته).
-    const shirt = [...body.querySelectorAll('.mds-object-row')].find((r) => r.textContent?.includes('قميص رسمي'))!;
+    // توزيعة عصارية (قطعة): 2.250 د وتكلفته 1.100 د (مجموع مكوناته).
+    const shirt = [...body.querySelectorAll('.mds-object-row')].find((r) => r.textContent?.includes('توزيعة عصارية'))!;
     expect(shirt.textContent).toContain('قطعة');
-    expect(shirt.textContent).toContain('12.000');
-    expect(shirt.textContent).toContain('9.250');
+    expect(shirt.textContent).toContain('2.250');
+    expect(shirt.textContent).toContain('1.100');
     // الجزء 2 (ترتيب «منتجاتي»): السعر أهم رقم — في جهة القيمة من الصف.
-    expect(shirt.querySelector('.mds-object-row-value')!.textContent).toContain('12.000');
+    expect(shirt.querySelector('.mds-object-row-value')!.textContent).toContain('2.250');
     // والسطر الثاني «التكلفة {المبلغ}» وحده (لا «سعر البيع للوحدة» فيه —
     // قصير فلا يلتف؛ «9 دينار و250 فلس» نص القارئ المخفي داخل Money).
-    expect(shirt.querySelector('.mds-object-row-caption')!.textContent).toContain('التكلفة 9.250');
+    expect(shirt.querySelector('.mds-object-row-caption')!.textContent).toContain('التكلفة 1.100');
     expect(shirt.querySelector('.mds-object-row-caption')!.textContent).not.toContain('سعر البيع للوحدة');
-    // والوحدة لا تُكرر ما في الاسم («طقم عرس · طقم» — الوحدة داخل الاسم):
-    // طقم عرس بلا «· طقم»، وقميص رسمي بوحدته «قطعة».
-    const suit = [...body.querySelectorAll('.mds-object-row')].find((r) => r.textContent?.includes('طقم عرس'))!;
-    expect(suit.querySelector('.mds-object-row-title')!.textContent).toBe('طقم عرس');
-    expect(shirt.querySelector('.mds-object-row-title')!.textContent).toBe('قميص رسمي · قطعة');
+    // والوحدة لا تُكرر ما في الاسم («طقم شموع معطرة · طقم» — الوحدة داخل الاسم):
+    // طقم شموع بلا «· طقم»، وتوزيعة عصارية بوحدتها «قطعة».
+    const suit = [...body.querySelectorAll('.mds-object-row')].find((r) => r.textContent?.includes('طقم شموع معطرة'))!;
+    expect(suit.querySelector('.mds-object-row-title')!.textContent).toBe('طقم شموع معطرة — 3 عطور');
+    expect(shirt.querySelector('.mds-object-row-title')!.textContent).toBe('توزيعة عصارية — عبوة كونكريت · قطعة');
     // والعنوان غير مكرر: الشريط وحده (لا Section ثانٍ تحت الشريط).
     expect(body.querySelectorAll('.mds-section-title').length).toBe(0);
     // والصفوف النشطة كلها داخل سطح واحد.
     const surfaces = [...body.querySelectorAll('.mds-surface')];
-    const activeSurface = surfaces.find((s) => s.querySelector('.mds-object-row')?.textContent?.includes('قميص رسمي'));
+    const activeSurface = surfaces.find((s) => s.querySelector('.mds-object-row')?.textContent?.includes('توزيعة عصارية'));
     expect(activeSurface).toBeTruthy();
-    // جلسة قياس: بلا مكونات — «غير معروفة».
-    const measure = [...body.querySelectorAll('.mds-object-row')].find((r) => r.textContent?.includes('جلسة قياس'))!;
+    // طباعة UV DTF: بلا مكونات — «غير معروفة».
+    const measure = [...body.querySelectorAll('.mds-object-row')].find((r) => r.textContent?.includes('طباعة UV DTF'))!;
     expect(measure.textContent).toContain('غير معروفة');
-    // مؤرشفة البذرة (مرايل عمل) ليست في القائمة النشطة — في القسم المطوي.
-    expect([...body.querySelectorAll('.mds-object-row')].some((r) => r.textContent?.includes('مرايل عمل'))).toBe(false);
+    // مؤرشفة البذرة (صبار صغير) ليست في القائمة النشطة — في القسم المطوي.
+    expect([...body.querySelectorAll('.mds-object-row')].some((r) => r.textContent?.includes('صبار صغير'))).toBe(false);
   });
 
   it('المؤرشفة داخل قسم مطوي «المنتجات المؤرشفة» يفتح ويغلق، وصفها بوسم «مؤرشفة»', async () => {
@@ -122,7 +122,7 @@ describe('P-22 — قائمة منتجاتي', () => {
       await new Promise((r) => setTimeout(r, 80));
     });
     const body = document.querySelector('[data-sim-screen-body="products"]')!;
-    const archivedRow = [...body.querySelectorAll('.mds-object-row')].find((r) => r.textContent?.includes('مرايل عمل'));
+    const archivedRow = [...body.querySelectorAll('.mds-object-row')].find((r) => r.textContent?.includes('صبار صغير'));
     expect(archivedRow).toBeTruthy();
     expect(archivedRow!.textContent).toContain('مؤرشفة');
   });
@@ -210,16 +210,16 @@ describe('P-23 — المحرر: الحقول وتكلفة الوحدة الحي
   it('تعديل منتج: يفتح معبّى ويتحدث في القائمة بعد الحفظ', async () => {
     await openProducts();
     const body = document.querySelector('[data-sim-screen-body="products"]')!;
-    const shirt = [...body.querySelectorAll('.mds-object-row')].find((r) => r.textContent?.includes('قميص رسمي'))!;
+    const shirt = [...body.querySelectorAll('.mds-object-row')].find((r) => r.textContent?.includes('توزيعة عصارية'))!;
     await press(shirt);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 350));
     });
     const name = document.querySelector<HTMLInputElement>('input[aria-label="الاسم"]');
-    expect(name?.value).toBe('قميص رسمي');
-    // المكونات معبّأة (3 مكونات) وتكلفة الوحدة 9.250 د.
-    expect(document.querySelectorAll('input[aria-label="المكوّن"]').length).toBe(3);
-    expect(document.querySelector('.mds-sheet')!.textContent).toContain('9.250');
+    expect(name?.value).toBe('توزيعة عصارية — عبوة كونكريت');
+    // المكونات معبّأة (4 مكونات) وتكلفة الوحدة 1.100 د.
+    expect(document.querySelectorAll('input[aria-label="المكوّن"]').length).toBe(4);
+    expect(document.querySelector('.mds-sheet')!.textContent).toContain('1.100');
     setField('سعر البيع للوحدة', '15');
     // الزر الأساسي «حفظ» — الثانوي النصي «أرشفة» يسبقه في الشريط (RTL).
     await press(document.querySelector('.mds-sheet .mds-action-bar .mds-action-bar-primary')!);
@@ -228,7 +228,7 @@ describe('P-23 — المحرر: الحقول وتكلفة الوحدة الحي
     });
     await waitFor(() => expect(document.querySelector('.mds-sheet')).toBeNull(), { timeout: 1500 });
     const updated = [...document.querySelectorAll('[data-sim-screen-body="products"] .mds-object-row')].find((r) =>
-      r.textContent?.includes('قميص رسمي'),
+      r.textContent?.includes('توزيعة عصارية'),
     )!;
     expect(updated.textContent).toContain('15.000');
   });
@@ -238,7 +238,7 @@ describe('P-24 — الأرشفة بتأكيدها وإلغاؤها', () => {
   it('«أرشفة» نصي بجانب «حفظ»، ثم تأكيد P-44 بنص المرجع، والمنتج ينتقل للقسم المطوي', async () => {
     await openProducts();
     const body = document.querySelector('[data-sim-screen-body="products"]')!;
-    const shirt = [...body.querySelectorAll('.mds-object-row')].find((r) => r.textContent?.includes('قميص رسمي'))!;
+    const shirt = [...body.querySelectorAll('.mds-object-row')].find((r) => r.textContent?.includes('توزيعة عصارية'))!;
     await press(shirt);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 350));
@@ -258,14 +258,14 @@ describe('P-24 — الأرشفة بتأكيدها وإلغاؤها', () => {
     });
     await waitFor(() => expect(document.querySelector('.mds-sheet')).toBeNull(), { timeout: 1500 });
     const listBody = document.querySelector('[data-sim-screen-body="products"]')!;
-    expect([...listBody.querySelectorAll('.mds-object-row')].some((r) => r.textContent?.includes('قميص رسمي'))).toBe(false);
+    expect([...listBody.querySelectorAll('.mds-object-row')].some((r) => r.textContent?.includes('توزيعة عصارية'))).toBe(false);
     // القسم المطوي يحمله الآن بوسم «مؤرشفة».
     fireEvent.click(screen.getByText('المنتجات المؤرشفة').closest('button')!);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 80));
     });
     const archivedShirt = [...document.querySelectorAll('[data-sim-screen-body="products"] .mds-object-row')].find((r) =>
-      r.textContent?.includes('قميص رسمي'),
+      r.textContent?.includes('توزيعة عصارية'),
     );
     expect(archivedShirt).toBeTruthy();
     expect(archivedShirt!.textContent).toContain('مؤرشفة');
@@ -278,7 +278,7 @@ describe('P-24 — الأرشفة بتأكيدها وإلغاؤها', () => {
       await new Promise((r) => setTimeout(r, 80));
     });
     const apron = [...document.querySelectorAll('[data-sim-screen-body="products"] .mds-object-row')].find((r) =>
-      r.textContent?.includes('مرايل عمل'),
+      r.textContent?.includes('صبار صغير'),
     )!;
     await press(apron);
     await act(async () => {
@@ -292,7 +292,7 @@ describe('P-24 — الأرشفة بتأكيدها وإلغاؤها', () => {
     });
     await waitFor(() => expect(document.querySelector('.mds-sheet')).toBeNull(), { timeout: 1500 });
     const body = document.querySelector('[data-sim-screen-body="products"]')!;
-    expect([...body.querySelectorAll('.mds-object-row')].some((r) => r.textContent?.includes('مرايل عمل'))).toBe(true);
+    expect([...body.querySelectorAll('.mds-object-row')].some((r) => r.textContent?.includes('صبار صغير'))).toBe(true);
   });
 });
 
@@ -327,10 +327,10 @@ describe('P-61 — المنتجات في اختيار البند، والربح 
     // (P-61-3: الأوصاف النصية السابقة المطابقة — ليست منتجات).
     const picker = document.querySelector('[aria-label="إضافة منتج"]')!;
     expect(
-      [...picker.querySelectorAll('button')].some((b) => /مرايل عمل · [\d.]+ د/.test(b.textContent ?? '')),
+      [...picker.querySelectorAll('button')].some((b) => /صبار صغير — عبوة كونكريت · [\d.]+ د/.test(b.textContent ?? '')),
     ).toBe(false);
     // قميص رسمي بسعره.
-    const shirtBtn = screen.getByText(/قميص رسمي · 12\.000 د/);
+    const shirtBtn = screen.getByText(/توزيعة عصارية — عبوة كونكريت · 2\.250 د/);
     await press(shirtBtn);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 400));
@@ -343,13 +343,13 @@ describe('P-61 — المنتجات في اختيار البند، والربح 
     await act(async () => {
       await new Promise((r) => setTimeout(r, 300));
     });
-    // الربح المتوقع من تكلفة المنتج: 12.000 − 9.250 = 2.750.
-    expect(screen.getByText(/الربح المتوقع 2\.750 د/)).toBeTruthy();
+    // الربح المتوقع من تكلفة المنتج: 2.250 − 1.100 = 1.150.
+    expect(screen.getByText(/الربح المتوقع 1\.150 د/)).toBeTruthy();
   });
 
   it('منتج بلا مكونات: بند بلا تكلفة — الربح المتوقع يختفي (§5.1)', async () => {
     await openPicker();
-    await press(screen.getByText(/جلسة قياس · 10\.000 د/));
+    await press(screen.getByText(/طباعة UV DTF — شعار الزبون · 2\.500 د/));
     await act(async () => {
       await new Promise((r) => setTimeout(r, 400));
     });
@@ -367,7 +367,7 @@ describe('INV-7/R-17 — تعديل المنتج لا يغيّر طلباً سا
   it('بند من منتج ثم تعديل المنتج: الطلب القديم يبقى بسعره الأصلي في نسخته', async () => {
     await openPickerForOrder();
     // أنشئ طلباً بمنتج «قميص رسمي» (12.000 د) — غداً ثم العميل ثم «حفظ».
-    await press(screen.getByText(/قميص رسمي · 12\.000 د/));
+    await press(screen.getByText(/توزيعة عصارية — عبوة كونكريت · 2\.250 د/));
     await act(async () => {
       await new Promise((r) => setTimeout(r, 400));
     });
@@ -392,7 +392,7 @@ describe('INV-7/R-17 — تعديل المنتج لا يغيّر طلباً سا
     // الطلب وُجد على الجهاز: بند «قميص رسمي» بسعره الأصلي 12.000 د في نسخته.
     await waitFor(() => expect(deviceSnapshot()?.orders.some((o) => o.customer === 'سامي التميمي')).toBe(true), { timeout: 2500 });
     const orderBefore = deviceSnapshot()!.orders.find((o) => o.customer === 'سامي التميمي');
-    expect(orderBefore!.lines?.[0]).toMatchObject({ product: 'قميص رسمي', price: 12000 });
+    expect(orderBefore!.lines?.[0]).toMatchObject({ product: 'توزيعة عصارية — عبوة كونكريت', price: 2250 });
 
     // عدّل المنتج من منتجاتي: السعر 99 وبلا مكونات (تكلفة غير معروفة).
     const ordersTab2 = screen.getAllByRole('tab').find((b) => b.textContent === 'الطلبات')!;
@@ -405,7 +405,7 @@ describe('INV-7/R-17 — تعديل المنتج لا يغيّر طلباً سا
       await new Promise((r) => setTimeout(r, 400));
     });
     const body = document.querySelector('[data-sim-screen-body="products"]')!;
-    const shirt = [...body.querySelectorAll('.mds-object-row')].find((r) => r.textContent?.includes('قميص رسمي'))!;
+    const shirt = [...body.querySelectorAll('.mds-object-row')].find((r) => r.textContent?.includes('توزيعة عصارية'))!;
     await press(shirt);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 350));
@@ -421,12 +421,12 @@ describe('INV-7/R-17 — تعديل المنتج لا يغيّر طلباً سا
 
     // المنتج نفسه تغيّر (99 د وبلا مكونات)…
     await waitFor(
-      () => expect(deviceSnapshot()?.products.find((p) => p.name === 'قميص رسمي')).toMatchObject({ unitPrice: 99000, components: [] }),
+      () => expect(deviceSnapshot()?.products.find((p) => p.name === 'توزيعة عصارية — عبوة كونكريت')).toMatchObject({ unitPrice: 99000, components: [] }),
       { timeout: 2500 },
     );
     // …والطلب القديم لم يتغير: نسخته من البند باقية بسعرها الأصلي (INV-7).
     const orderAfter = deviceSnapshot()!.orders.find((o) => o.customer === 'سامي التميمي');
-    expect(orderAfter!.lines?.[0]).toMatchObject({ product: 'قميص رسمي', price: 12000 });
+    expect(orderAfter!.lines?.[0]).toMatchObject({ product: 'توزيعة عصارية — عبوة كونكريت', price: 2250 });
   }, 20000);
 });
 
@@ -468,7 +468,7 @@ describe('زر الأداة 1 — قرار المالك', () => {
 describe('productUnitCost — الدالة النقية', () => {
   it('مجموع المكونات، وبلا مكونات = غير معروفة (null)', () => {
     const p: Product = PRODUCTS[0]!;
-    expect(productUnitCost(p)).toBe(9250);
+    expect(productUnitCost(p)).toBe(1100);
     expect(productUnitCost({ ...p, components: [] })).toBeNull();
   });
 });

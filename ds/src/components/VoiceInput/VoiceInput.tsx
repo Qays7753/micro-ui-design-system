@@ -1,29 +1,58 @@
 /**
- * VoiceInput.tsx — the voice input (BATCH2-SPECS §1.12 + ADDENDUM §2.13).
+ * VoiceInput.tsx — the voice input (BATCH2-SPECS §1.12 + ADDENDUM §2.13,
+ * and the 0.20.0 ask rework: MICRO-ASK-CHAT-1.0 §3.2 + MICRO-ASK-VOICE-1.0
+ * — the owner decisions 84/86).
  *
  * - The MIC: an IconButton with the mic icon 24. The press STARTS the
- *   recording.
- * - RECORDING: a size.field bar on surface in the field's place — the
- *   5-bar wave (size.voice-bar-*) in voice-wave whose lengths follow the
- *   level and animate with transform: scaleY (reduced-motion: the bars
- *   rest at a mid length and the text says «يسجّل»); then the live text
- *   `body` in text-secondary truncated from the start; then the elapsed
- *   time `caption` in tabular digits («0:42») — at the warning seconds
- *   it turns status-waiting-fg with «بقي 10 ثوانٍ» (§2.13); at the end
- *   (60s) the recording stops BY ITSELF like stop was pressed; and the
- *   STOP IconButton at the row's end.
- * - AFTER: the transcript in a TextArea (editable, focused) with the
- *   send button — NO auto-send (criterion 1). Nothing heard: the empty
- *   text and «لم يُسمع كلام. حاول مرة أخرى.» under the field.
+ *   recording with the capture immediate (today's path, unchanged).
+ * - Decision 86: the host may ask the recording to start WITHOUT A PRESS
+ *   (`recording`). Until it reports the capture (`capture`, step 4) the
+ *   cluster shows the ARMING state — «ألغِ» and «لحظة…», NO wave, NO
+ *   clock, NO ✓ (rule 4: no wave before the microphone truly picks up).
+ * - The recording row (§3.2): «ألغِ» (X, bare) at the start, the wave +
+ *   the live word + the clock in the middle, and ✓ (RecordingDoneIcon in
+ *   the terracotta fill — decision 2: the fill belongs to the send, the
+ *   stop and FINISHING the recording alone) at the end. Raising the
+ *   finger never ends anything here — the buttons do (VOICE §3 step 5).
+ *   - «ألغِ» deletes the recording alone and reports `cancelled`; the
+ *     field's own text is never touched.
+ *   - ✓ places the text for REVIEW and never sends: the composed text
+ *     (the field's text + a space + the transcript; the transcript alone
+ *     when the field is empty) rides onChange, the polite line reads the
+ *     text then «راجع النص قبل الإرسال.», and the focus moves to the
+ *     send button — never into the field (BATCH2-SPECS 1.12-7 as amended
+ *     by decision 86: the field's focus opens the keyboard).
+ * - SHAPE ONLY (VOICE §7): no microphone, no network, no storage. The
+ *   transcript arrives through the prop; the reports leave through
+ *   onRecordingChange (the boolean = the visual state, the reason = the
+ *   three reports: started at the capture, ended at ✓ and the minute,
+ *   cancelled at «ألغِ» and a host stop).
+ * - The clock: from 0:00 at the CAPTURE, one second at a time; the 50s
+ *   warning («بقي 10 ثوانٍ»); the 60s stop BY ITSELF like ✓ (the text
+ *   for review, §2.13); and the 10-second silence guard (VOICE case 14,
+ *   the reference's † value to be tuned on a real device): a live
+ *   recording whose transcript stays empty stops by itself with the
+ *   heard-nothing line — a stray press never leaves the mic open.
+ * - AFTER (bar presentation): the composed text in a TextArea (editable)
+ *   with the send button — NO auto-send (criterion 1). Nothing heard:
+ *   the empty text and «لم يُسمع كلام. حاول مرة أخرى.» under the field.
  * - Permission denied: the notice line (§1.12-4). No speech recognition
  *   in the browser: no mic button at all.
- * - Screen reader (§1.12-7): «بدأ التسجيل» politely on start, «انتهى
- *   التسجيل. راجع النص قبل الإرسال.» politely on end, focus in the
- *   field.
+ * - Screen reader: «بدأ التسجيل» politely AT THE CAPTURE (step 4, never
+ *   before), then on ✓ the text itself and «راجع النص قبل الإرسال.»;
+ *   the focus lands on «ألغِ» in the arming state (the cluster's only
+ *   control — the keyboard must not open by itself) and on ✓ the moment
+ *   the live state enters.
+ *
+ * Lint discipline (react-hooks/set-state-in-effect, plugin 7.1.1 — the
+ * use-pending-delay house pattern): the visual state is DERIVED (the
+ * press session × the host's request × the capture report) and every
+ * setState runs inside a callback — the end handlers, the clock's timer,
+ * a scheduled stop — never synchronously in an effect body.
  */
 import { useEffect, useRef, useState } from 'react';
 import { t } from '../../i18n/ar';
-import { MicIcon, StopIcon } from '../../icons';
+import { CloseIcon, MicIcon, RecordingDoneIcon } from '../../icons';
 import { Button } from '../Button/index';
 import { IconButton } from '../IconButton/index';
 import { TextArea } from '../TextArea/index';
@@ -33,6 +62,9 @@ import './VoiceInput.css';
 /** ADDENDUM §2.13: 60s max, 50s warning (م-ر18). */
 const MAX_SECONDS = 60;
 const WARNING_SECONDS = 50;
+/** VOICE §4 case 14 (the reference's † value, tuned on a real device):
+ * a live recording with no speech stops by itself after 10 seconds. */
+const SILENCE_SECONDS = 10;
 const BAR_LEVELS: readonly number[] = [0.4, 0.7, 1, 0.6, 0.35];
 
 export function VoiceInput({
@@ -42,92 +74,315 @@ export function VoiceInput({
   disabled = false,
   permissionDenied = false,
   supported = true,
+  presentation = 'bar',
+  recording,
+  capture,
+  transcript,
+  onRecordingChange,
   className,
   id,
   style,
   ref,
   ...rest
 }: VoiceInputProps) {
-  const [recording, setRecording] = useState(false);
+  /* The PRESS session (the internal path's own truth — its transitions
+   * live in the button handlers): 'off' or 'live' (the press captures
+   * immediately, today's behaviour). */
+  const [pressed, setPressed] = useState<'off' | 'live'>('off');
+  /* The host's no-press request is consumed by the session's own end
+   * (✓ / «ألغِ» / the timed stops) so a still-true prop never re-arms a
+   * cluster the user just closed; the prop's fall re-opens it (the
+   * effect's cleanup — a callback). */
+  const [consumed, setConsumed] = useState(false);
   const [seconds, setSeconds] = useState(0);
   const [heard, setHeard] = useState(true);
   const [endedNote, setEndedNote] = useState<string | undefined>(undefined);
+  /** The AFTER-✓ polite line (the text itself then «راجع النص قبل
+   *  الإرسال.») — set by the ✓ handler, read while idle. */
+  const [endedAnnouncement, setEndedAnnouncement] = useState('');
   const field = useRef<HTMLTextAreaElement | null>(null);
-  const classes = ['mds-voice-input', disabled ? 'mds-voice-input--disabled' : '', className]
+  const cancelRef = useRef<HTMLButtonElement | null>(null);
+  const finishRef = useRef<HTMLButtonElement | null>(null);
+  const sendRef = useRef<HTMLButtonElement | null>(null);
+  /* The end handlers own their reports; a fall the handlers did NOT
+   * report (the prop dropped — the interrupted-call cases 16/17) is a
+   * host stop and says `cancelled` from the fall effect. */
+  const endReported = useRef(false);
+
+  /* The DERIVED visual state (the house pattern — no setState in the
+   * effect bodies below): the cluster is on while a press session runs
+   * or the host's request is live; the wave runs the moment the press
+   * captured or the host reported the capture (step 4). */
+  const requestActive = recording === true && !consumed;
+  const clusterOn = pressed !== 'off' || requestActive;
+  const live = pressed === 'live' || (requestActive && capture === true);
+  const speech = (transcript ?? '').trim();
+
+  const classes = [
+    'mds-voice-input',
+    disabled ? 'mds-voice-input--disabled' : '',
+    presentation === 'inline' ? 'mds-voice-input--inline' : '',
+    clusterOn ? 'mds-voice-input--recording' : '',
+    className,
+  ]
     .filter(Boolean)
     .join(' ');
-  /** The polite announcements (§1.12-7). */
-  const [announcement, setAnnouncement] = useState('');
 
-  /** The clock: one second at a time; 60 stops by itself (§2.13, q4). */
+  /* The request's lifecycle: the prop's fall re-opens the semaphore (the
+   * cleanup — a callback), so the NEXT rising edge arms a fresh session. */
   useEffect(() => {
-    if (!recording) return undefined;
-    const timer = window.setInterval(() => {
-      setSeconds((prev) => {
-        if (prev + 1 >= MAX_SECONDS) {
-          setRecording(false);
-          setEndedNote(t('voice.endedAtMinute'));
-          setAnnouncement(t('voice.endedAtMinute'));
-          return MAX_SECONDS;
-        }
-        return prev + 1;
-      });
-    }, 1000);
-    return () => window.clearInterval(timer);
+    if (recording !== true) return undefined;
+    return () => {
+      setConsumed(false);
+    };
   }, [recording]);
 
-  /** The focus lands in the review field when the recording ends. */
+  /* A fresh session starts its clock from 0:00 (a callback, never the
+   * effect body). */
   useEffect(() => {
-    if (!recording && seconds > 0) {
-      field.current?.focus();
-    }
-  }, [recording, seconds]);
+    if (!clusterOn) return undefined;
+    const reset = window.setTimeout(() => setSeconds(0), 0);
+    return () => window.clearTimeout(reset);
+  }, [clusterOn]);
 
-  const start = (): void => {
-    setSeconds(0);
-    setHeard(true);
-    setEndedNote(undefined);
-    setRecording(true);
-    setAnnouncement(t('voice.started'));
+  /* The cluster's rise and fall: the rise reports the visual state (no
+   * reason — the `started` report waits for the capture, step 4) and the
+   * ARMING cluster's only control («ألغِ») takes the focus (the field is
+   * hidden and its focus would open the keyboard by itself, VOICE §6);
+   * a fall the handlers did NOT report (the prop dropped mid-session —
+   * the interrupted-call cases 16/17) is a host stop and says
+   * `cancelled`. ONE effect owns both edges — the shared `wasOn` ref is
+   * read before either branch updates it. */
+  const wasOn = useRef(false);
+  useEffect(() => {
+    const rose = clusterOn && !wasOn.current;
+    const fell = !clusterOn && wasOn.current;
+    wasOn.current = clusterOn;
+    if (rose) {
+      endReported.current = false;
+      onRecordingChange?.(true);
+      if (!live) {
+        requestAnimationFrame(() => cancelRef.current?.focus());
+      }
+    } else if (fell && !endReported.current) {
+      onRecordingChange?.(false, 'cancelled');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [clusterOn]);
+
+  /* The capture (step 4): the `started` report fires HERE — never before
+   * (VOICE §6) — and the focus lands on ✓. No setState: the polite line
+   * is derived (live → «بدأ التسجيل»). */
+  const wasLive = useRef(false);
+  useEffect(() => {
+    const rose = live && !wasLive.current;
+    wasLive.current = live;
+    if (!rose) return;
+    onRecordingChange?.(true, 'started');
+    requestAnimationFrame(() => finishRef.current?.focus());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [live]);
+
+  /** Decision 74(هـ): an IDLE mount reports false harmlessly (one copy —
+   *  a mount that is already recording keeps its own honest report). */
+  const reportIdleOnce = useRef(false);
+  useEffect(() => {
+    if (!reportIdleOnce.current) {
+      reportIdleOnce.current = true;
+      if (!clusterOn) onRecordingChange?.(false);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  /* The clock: one second at a time, only while the wave runs (the
+   * timer's callback owns its setState). */
+  useEffect(() => {
+    if (!live) return undefined;
+    const timer = window.setInterval(() => {
+      setSeconds((prev) => Math.min(prev + 1, MAX_SECONDS));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [live]);
+
+  /** The composed review text (VOICE §4 case 3: the speech joins the
+   *  field's text with a space; the speech alone when it is empty — the
+   *  amount mode's fill rides the same channel). */
+  const compose = (): string => {
+    const original = value ?? '';
+    return original === '' ? speech : `${original} ${speech}`;
   };
 
-  const stop = (): void => {
-    setRecording(false);
-    if (value === undefined || value === '') {
+  /** ✓ — the recording ends with the text placed for REVIEW (never sent):
+   * the composed text rides onChange, the polite line reads it then
+   * «راجع النص قبل الإرسال.», and the focus moves to the send button
+   * (the bar's own; the inline host listens to the `ended` report).
+   * Nothing heard: the state-13 line and the mic back (case 13). */
+  const finish = (atMinute = false): void => {
+    setPressed('off');
+    setConsumed(true);
+    setSeconds(0);
+    if (atMinute) setEndedNote(t('voice.endedAtMinute'));
+    if (speech === '') {
       setHeard(false);
+    } else {
+      const composed = compose();
+      onChange?.(composed);
+      setHeard(true);
+      setEndedAnnouncement(t('voice.reviewAnnouncement').replace('{text}', composed));
+      if (presentation === 'bar') {
+        requestAnimationFrame(() => sendRef.current?.focus());
+      }
     }
-    setAnnouncement(t('voice.ended'));
+    endReported.current = true;
+    onRecordingChange?.(false, 'ended');
+  };
+
+  /* The thresholds: the minute's own stop (case 15 — like ✓, the text
+   * for review) and the silence guard (case 14) — scheduled stops, never
+   * a synchronous setState in the effect body. The handlers are
+   * declared above the effect that closes over them (the declaration
+   * order the immutability rule reads). */
+  useEffect(() => {
+    if (!live) return undefined;
+    if (seconds >= MAX_SECONDS) {
+      const stop = window.setTimeout(() => finish(true), 0);
+      return () => window.clearTimeout(stop);
+    }
+    if (seconds >= SILENCE_SECONDS && speech === '') {
+      const stop = window.setTimeout(() => {
+        setPressed('off');
+        setConsumed(true);
+        setSeconds(0);
+        setHeard(false);
+        endReported.current = true;
+        onRecordingChange?.(false, 'ended');
+      }, 0);
+      return () => window.clearTimeout(stop);
+    }
+    return undefined;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [seconds, live, speech]);
+
+  /* VOICE §4 case 17 (and 16's spirit — the mic DIED): the host disabled
+   * the input mid-session — a live cluster with dead buttons can never
+   * finish, so the session ends as a scheduled stop with the `cancelled`
+   * report. INTERNAL sessions alone (the host's own request sessions end
+   * through their prop's fall — a double path would double-report);
+   * never a synchronous setState in the effect body. */
+  const wasDisabled = useRef(false);
+  useEffect(() => {
+    const rose = disabled && !wasDisabled.current;
+    wasDisabled.current = disabled;
+    if (!rose || !live || requestActive) return undefined;
+    const stop = window.setTimeout(() => {
+      setPressed('off');
+      setConsumed(true);
+      setSeconds(0);
+      endReported.current = true;
+      onRecordingChange?.(false, 'cancelled');
+    }, 0);
+    return () => window.clearTimeout(stop);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [disabled, live]);
+
+  /** «ألغِ» — the recording dies alone: nothing is composed, the field's
+   *  text is untouched, the report says `cancelled`. */
+  const cancel = (): void => {
+    setPressed('off');
+    setConsumed(true);
+    setSeconds(0);
+    endReported.current = true;
+    onRecordingChange?.(false, 'cancelled');
+  };
+
+  /** The mic press (the internal path): the capture is immediate — the
+   *  wave, «يسجّل», the clock from 0:00, ✓, «بدأ التسجيل» politely, and
+   *  the focus on ✓ (the rise effects above carry the reports). */
+  const start = (): void => {
+    setHeard(true);
+    setEndedNote(undefined);
+    setEndedAnnouncement('');
+    setPressed('live');
   };
 
   const clock = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
   const pastWarning = seconds >= WARNING_SECONDS;
+  const liveWord = speech !== '' ? transcript : t('voice.recordingWord');
+  const statusLabel = live ? t('voice.recording') : t('voice.moment');
+  const announcement = live ? t('voice.started') : clusterOn ? '' : endedAnnouncement;
+
+  /** The shared recording cluster (§3.2): «ألغِ» at the start, the wave +
+   *  the live word + the clock while live («لحظة…» while arming), and ✓
+   *  at the end — live only (step 4). */
+  const recordingCluster = (flat: boolean) => (
+    <>
+      <IconButton
+        ref={cancelRef}
+        label={t('voice.cancel')}
+        onPress={cancel}
+        disabled={disabled}
+        className="mds-voice-cancel"
+      >
+        <CloseIcon size={24} />
+      </IconButton>
+      <div className={flat ? 'mds-voice-inline' : 'mds-voice-bar-body'} role="status" aria-label={statusLabel}>
+        {live ? (
+          <>
+            <span className="mds-voice-wave" aria-hidden="true">
+              {BAR_LEVELS.map((level, index) => (
+                <span key={index} className="mds-voice-wave-bar" style={{ height: 'var(--mds-size-voice-bar-max)' }} data-level={level} />
+              ))}
+            </span>
+            <span className="mds-voice-live mds-type-body" aria-hidden="true">{liveWord}</span>
+            <span
+              className={pastWarning ? 'mds-voice-clock mds-type-caption mds-voice-clock--warning' : 'mds-voice-clock mds-type-caption'}
+              aria-hidden="true"
+            >
+              {clock}
+              {pastWarning ? ` ${t('voice.tenLeft')}` : ''}
+            </span>
+          </>
+        ) : (
+          <span className="mds-voice-live mds-type-body" aria-hidden="true">{t('voice.moment')}</span>
+        )}
+      </div>
+      {live ? (
+        <IconButton
+          ref={finishRef}
+          label={t('voice.stop')}
+          onPress={() => finish(false)}
+          disabled={disabled}
+          className="mds-voice-finish"
+        >
+          <RecordingDoneIcon size={24} />
+        </IconButton>
+      ) : null}
+    </>
+  );
 
   return (
     <div ref={ref} id={id} style={style} className={classes} data-ds-check="voice-input" {...rest}>
-      {recording ? (
-        <div className="mds-voice-bar" role="status" aria-label={t('voice.recording')}>
-          <span className="mds-voice-wave" aria-hidden="true">
-            {BAR_LEVELS.map((level, index) => (
-              <span key={index} className="mds-voice-wave-bar" style={{ height: 'var(--mds-size-voice-bar-max)' }} data-level={level} />
-            ))}
-          </span>
-          <span className="mds-voice-live mds-type-body">{t('voice.recordingWord')}</span>
-          <span className={pastWarning ? 'mds-voice-clock mds-type-caption mds-voice-clock--warning' : 'mds-voice-clock mds-type-caption'}>
-            {clock}
-            {pastWarning ? ` ${t('voice.tenLeft')}` : ''}
-          </span>
-          <IconButton label={t('voice.stop')} onPress={stop}>
-            <StopIcon size={24} />
-          </IconButton>
-        </div>
+      {clusterOn ? (
+        presentation === 'inline' ? (
+          /* Decision 74(هـ) + §3.2: the FLAT cluster in the HOST's field
+           * place — the host's box is the surface (no bar floor). */
+          recordingCluster(true)
+        ) : (
+          <div className="mds-voice-bar" role="status" aria-label={statusLabel}>
+            {recordingCluster(false)}
+          </div>
+        )
       ) : (
         <div className="mds-voice-row">
           {supported ? (
-            <IconButton label={t('voice.start')} onPress={start} disabled={disabled || state === 'loading'}>
+            <IconButton label={t('voice.start')} onPress={start} disabled={disabled || permissionDenied || state === 'loading'}>
               <MicIcon size={24} />
             </IconButton>
           ) : null}
-          {value !== undefined || !heard || seconds > 0 ? (
+          {/* The review row is the BAR presentation's own (§1.12) — the
+              inline host seats the transcript in ITS field (AskPanel's
+              field reviews before send), so nothing renders here. */}
+          {presentation === 'bar' && (value !== undefined || !heard || seconds > 0) ? (
             <span className="mds-voice-review">
               <TextArea
                 label={t('voice.review')}
@@ -136,7 +391,7 @@ export function VoiceInput({
                 disabled={disabled}
                 ref={field}
               />
-              <Button variant="primary" onPress={() => undefined} disabled={value === undefined || value === ''}>
+              <Button variant="primary" ref={sendRef} onPress={() => undefined} disabled={value === undefined || value === ''}>
                 {t('voice.send')}
               </Button>
             </span>
@@ -146,6 +401,9 @@ export function VoiceInput({
       {!heard ? <span className="mds-voice-note mds-type-caption">{t('voice.heardNothing')}</span> : null}
       {endedNote ? <span className="mds-voice-note mds-type-caption">{endedNote}</span> : null}
       {permissionDenied ? <span className="mds-voice-note mds-type-caption">{t('voice.permission')}</span> : null}
+      {/* VOICE §4 حالة 11: المتصفح لا يدعم — لا زر أصلاً (supported=false)
+          وهذا السطر يقول لماذا المحادثة للكتابة. */}
+      {!supported ? <span className="mds-voice-note mds-type-caption">{t('voice.unsupported')}</span> : null}
       <span className="mds-visually-hidden" aria-live="polite">{announcement}</span>
     </div>
   );

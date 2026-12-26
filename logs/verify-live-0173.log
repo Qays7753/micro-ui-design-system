@@ -1,0 +1,12 @@
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+LIVE_VERSION: 0.17.3 · 19/12/2026
+ROLE owner: screen=True tabs=['المالية', 'الطلبات', 'مشروعي الآن', 'التوصيل', 'السوق'] head=رصيدك opens_ok=True
+ROLE driver: screen=True tabs=['1الطلبات', '3عملي', 'سجلّي', 'ملفي'] head=بانتظار موافقتهم على السعر opens_ok=True
+ROLE reviewer: screen=True tabs=['3المراجعة', '1البلاغات', 'السائقون', '9التوصيل'] head=طابور المراجعة opens_ok=True
+ROLE supplier: screen=True tabs=['السوق', '12إعلاناتي', 'المحفوظة'] head=الأقسام opens_ok=True
+ROLE guest: screen=True tabs=[] head=None opens_ok=True
+SEARCH_LENS: {'found': True, 'hasSvg': True, 'hidden': False, 'visible': True} — العدسة ظاهرة محققة
+CALENDAR_COLLAPSE: before= {'rows': 5, 'collapsed': False}  after_up= {'rows': 1, 'collapsed': True}  after_down= {'rows': 5, 'collapsed': False} — طي السحب محقق — عودة الشهر محققة
+ROLL_PRICE: {'found': True, 'text': 'صنع في الأردنصنع في الأردنشرنك تغليف شفاف 50 سم — رول 500 م18.900د18 دينار و900 فلس/ رولأقل طلب: 1 رولحي النزهة، الزرقاءمنذ ساعة'} — السعر الصحيح 18.900 د محقق
+GUEST_BROWSE_FIRST: {'search': True, 'sections': True, 'latest': True, 'addBtn': True, 'posSearch': 196, 'posLatest': 881, 'posAdd': 4260, 'browseFirst': True} — التصفح أولاً محقق
+CONSOLE_ERRORS: 0

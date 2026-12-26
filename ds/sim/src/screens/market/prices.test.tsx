@@ -41,7 +41,7 @@ function cardByTitle(title: string): Element | null {
 describe('R4-49 — أنبوب سعر السوق: الفلس لم يعد يصل Money خاماً', () => {
   test('«18.900 د» في البطاقة والمحفوظة والتفاصيل عند المالك', async () => {
     renderApp();
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     await press(screen.getAllByRole('tab').find((b) => b.textContent === 'السوق')!);
 
     // (1) البطاقة: شبكة «أحدث الإعلانات» تحمل السعر بالمقياس الصحيح.
@@ -168,7 +168,7 @@ describe('R4-49 — أنبوب سعر السوق: الفلس لم يعد يصل 
     // (قرار 21: شاشة تصفح للجميع).
     cleanup();
     renderApp();
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     await press(screen.getAllByRole('tab').find((b) => b.textContent === 'السوق')!);
     fireEvent.click(screen.getByText('المحفوظة'));
     await waitFor(() => {
