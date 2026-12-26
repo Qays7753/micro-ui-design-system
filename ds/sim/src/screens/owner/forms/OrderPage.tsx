@@ -275,7 +275,11 @@ export function OrderPage({ order, onDismiss }: { order: Order; onDismiss: () =>
               {order.lines.map((l, i) => (
                 <ObjectRow
                   key={i}
-                  label={`${l.product} — ${l.qty} ${l.unit}`}
+                  /* البندان 215 و216: الاسم يُقص بـ«…» وحده،
+                     والكمية والوحدة («— 2 قطعة») تبقيان ظاهرتين
+                     في نهاية العنوان أبدًا. */
+                  label={l.product}
+                  labelEnd={`— ${l.qty} ${l.unit}`}
                   value={l.price != null ? <Money value={fmt(l.price * l.qty)} /> : <span>—</span>}
                   leading={false}
                 />

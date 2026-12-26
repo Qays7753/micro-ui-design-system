@@ -1,34 +1,55 @@
 /**
- * StartArt.tsx — لوحة رسم البداية (micro-final/2-start §11.1/11.3).
+ * StartArt.tsx — لوحة الرسم في شاشات الدخول.
  *
- * لوحة بعرض الشاشة تستقبل الرسم كما هو (يصغر كاملًا بلا قص)،
- * ووصفًا واحدًا قصيرًا لقارئ الشاشة (11.4)، وpaused (نافذة
- * Google مفتوحة أو التطبيق في الخلفية — 11.3). الحركة دورة
- * هادئة تتوقف مع paused ومع «تقليل الحركة» — والرسم الثابت
- * باقٍ دائمًا. ارتفاعات اللوحة من نوعها (welcome ‏500 وband
- * ‏236، وقيم القصيرة تحت 700 من r3-2/7).
+ * - `welcome`: شبكة من سبعة أجزاء، كل جزء رسم مستقل يملأ خانته بلون
+ *   خلفيته، فلا يظهر بينها ولا حولها فراغ. دورة واحدة من 10 ثوانٍ.
+ * - غيرها: رسم واحد بعرض الشاشة. الخلفية والأرضية تمتدان إلى الحافتين.
+ * - الرسم يصغر كاملاً ويقف على أرضه. لا يُقص.
+ * - `paused` يجمّد كل جزء في مكانه فوراً، و«تقليل الحركة» يعرض الرسم ثابتاً.
+ *
+ * زر الرجوع فوق اللوحة من الشاشة، لا من هنا.
  */
+import { BAND_ART, WELCOME_TILES } from './StartArt.art';
 import type { StartArtProps } from './StartArt.types';
 import './StartArt.css';
 
 export function StartArt({
-  variant = 'band',
-  art,
+  scene,
   label,
+  space = 'default',
   paused = false,
+  className,
   ref,
   ...rest
 }: StartArtProps) {
+  const classes = [
+    'mds-start-art',
+    scene === 'welcome' ? 'mds-start-art--welcome' : 'mds-start-art--band',
+    `mds-start-art--${scene === 'welcome' ? 'tiles' : scene}`,
+    `mds-start-art--space-${space}`,
+    paused ? 'mds-start-art--paused' : '',
+    className ?? '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   return (
-    <div
-      ref={ref}
-      className={`mds-start-art mds-start-art--${variant}`}
-      data-paused={paused ? 'true' : 'false'}
-      {...rest}
-    >
-      <span className="mds-start-art-frame mds-art-fill" role="img" aria-label={label}>
-        {art}
-      </span>
+    <div {...rest} ref={ref} className={classes} role="img" aria-label={label}>
+      {scene === 'welcome' ? (
+        WELCOME_TILES.map(({ part, svg }) => (
+          <div
+            key={part}
+            className={`mds-start-art-tile mds-start-art-tile--${part}`}
+            dangerouslySetInnerHTML={{ __html: svg }}
+          />
+        ))
+      ) : (
+        <div
+          key={scene}
+          className="mds-start-art-frame"
+          dangerouslySetInnerHTML={{ __html: BAND_ART[scene] }}
+        />
+      )}
     </div>
   );
 }

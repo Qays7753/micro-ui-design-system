@@ -16,8 +16,9 @@ export default defineConfig({
   plugins: [react()],
   /* The test server's transform denies ids outside this package's root
      by default — but the '@micro/ds' alias reaches the library's SOURCE
-     one package up, and NotificationsPage imports its bell art as
-     `?raw` (conf97 ب2), so the library's whole source tree must stay
+     one package up, and the library's own ?raw imports reach files there
+     (NotificationsPage's bell art, conf97 ب2, and micro-r5 StartArt's
+     drawing files), so the library's whole source tree must stay
      readable by the transform. The BUILD was always fine (vite build
      walks the alias without the dev-server restriction); this is the
      test-server path alone. */

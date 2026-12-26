@@ -59,8 +59,36 @@ export const tokens = {
     "on-dark": "#FFFFFF",
     "on-dark-action": "#8CCFD6",
     "value-flash-on-anchor": "rgb(255 255 255 / 14%)",
-    "art-bell-spark": "#E9B55F",
-    "notification-pressed": "rgb(16 23 25 / 5%)"
+    "color-art-anchor-deep": "#0A3038",
+    "color-art-box": "#DDAE82",
+    "color-art-box-fold": "#D3A071",
+    "color-art-box-inside": "#8F5F33",
+    "color-art-box-light": "#EBC7A3",
+    "color-art-box-mark": "#A9743F",
+    "color-art-box-side": "#C48F60",
+    "color-art-city": "#CFDEE1",
+    "color-art-cream": "#F6E4D3",
+    "color-art-data-deep": "#3F6B76",
+    "color-art-data-halo": "#5D8B97",
+    "color-art-gold": "#EDBE78",
+    "color-art-gold-deep": "#D29C4F",
+    "color-art-gold-light": "#F5D3A0",
+    "color-art-leaf": "#7E9A46",
+    "color-art-leaf-dark": "#6C883A",
+    "color-art-leaf-deep": "#5F7C33",
+    "color-art-leaf-light": "#8DAA54",
+    "color-art-leaf-pale": "#9DB765",
+    "color-art-mist": "#DCE8EA",
+    "color-art-mist-deep": "#9DBCC2",
+    "color-art-mist-line": "#CFDDE0",
+    "color-art-olive-shine": "#AFC476",
+    "color-art-paper": "#F1F5F6",
+    "color-art-sack": "#EFE6DA",
+    "color-art-sack-side": "#D8CBB9",
+    "color-art-signal-deep": "#BF5F40",
+    "color-art-signal-halo": "#E38C6E",
+    "color-art-sky": "#E6EEF0",
+    "color-photo-crop-scrim": "rgb(14 62 70 / 78%)"
   },
   "role": {
     "focus-ring": "brand-text",
@@ -355,10 +383,7 @@ export const tokens = {
       "size": 14,
       "line": 21,
       "weight": 400
-    },
-    "notification-notice-line": 21,
-    "notification-row-line": 22,
-    "notifications-empty-line": 28
+    }
   },
   "space": [
     2,
@@ -449,16 +474,7 @@ export const tokens = {
     "chart-quad-gap-top": 10,
     "chart-quad-padding-top": 14,
     "chart-tanks-gap": 10,
-    "chart-title-gap": 14,
-    "notification-actions-gap": 10,
-    "notification-banner-padding": 10,
-    "notification-divider-start": 74,
-    "notification-icon-gap": 6,
-    "notification-row-padding": 14,
-    "notification-stack-shift": 10,
-    "notifications-empty-top": 96,
-    "page-search-clear": 58,
-    "page-search-padding": 14
+    "chart-title-gap": 14
   },
   "radius": {
     "2xs": 4,
@@ -495,8 +511,7 @@ export const tokens = {
   },
   "elevation": {
     "surface": "none",
-    "float": "0 12px 32px rgb(16 23 25 / 12%)",
-    "notification-banner": "0 8px 24px rgb(16 23 25 / 18%)"
+    "float": "0 12px 32px rgb(16 23 25 / 12%)"
   },
   "layer": {
     "content": 0,
@@ -509,8 +524,7 @@ export const tokens = {
     "toast": 70,
     "max-stacked-sheets": 2,
     "brand": 80,
-    "topmost": 90,
-    "notification-banner": 60
+    "topmost": 90
   },
   "size": {
     "touch-min": 48,
@@ -724,17 +738,8 @@ export const tokens = {
     "logo-tip-arrow-radius": 3,
     "logo-write-width": 3,
     "logo-write-height": 20,
-    "notification-arrow": 18,
-    "notification-banner-max": 544,
-    "notification-count-text": 11,
-    "notification-day": 44,
-    "notification-due": 24,
-    "notification-media-box": 48,
-    "notification-result-icon": 18,
-    "notification-skeleton-line": 14,
-    "notification-stack": 36,
-    "notifications-art": 120,
-    "page-search-end": 104
+    "size-photo-crop-icon-small": 18,
+    "size-start-art-project-h": 262
   },
   "motion": {
     "duration": {
@@ -743,7 +748,18 @@ export const tokens = {
       "xs": 120,
       "sm": 200,
       "md": 280,
-      "lg": 360
+      "lg": 360,
+      "start-art-arrow": 2400,
+      "start-art-box-delay": 1500,
+      "start-art-bump": 500,
+      "start-art-clock": 8000,
+      "start-art-items": 7000,
+      "start-art-key": 4000,
+      "start-art-star": 5000,
+      "start-art-star-offset": 2000,
+      "start-art-voice": 1500,
+      "start-art-voice-step": 300,
+      "start-art-wheel": 900
     },
     "exit": {
       "xs": 80,
@@ -1160,10 +1176,7 @@ export const tokens = {
       "ms": 480,
       "from-deg": 14
     },
-    "start-art-welcome-cycle": 10000,
-    "notification-returned": 1070,
-    "page-search-guest-return": 100,
-    "page-search-return": 140
+    "start-art-welcome-cycle": 10000
   },
   "breakpoint": {
     "phone-min": 360,

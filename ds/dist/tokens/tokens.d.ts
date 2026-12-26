@@ -52,8 +52,36 @@ export declare const tokens: {
         readonly "on-dark": "#FFFFFF";
         readonly "on-dark-action": "#8CCFD6";
         readonly "value-flash-on-anchor": "rgb(255 255 255 / 14%)";
-        readonly "art-bell-spark": "#E9B55F";
-        readonly "notification-pressed": "rgb(16 23 25 / 5%)";
+        readonly "color-art-anchor-deep": "#0A3038";
+        readonly "color-art-box": "#DDAE82";
+        readonly "color-art-box-fold": "#D3A071";
+        readonly "color-art-box-inside": "#8F5F33";
+        readonly "color-art-box-light": "#EBC7A3";
+        readonly "color-art-box-mark": "#A9743F";
+        readonly "color-art-box-side": "#C48F60";
+        readonly "color-art-city": "#CFDEE1";
+        readonly "color-art-cream": "#F6E4D3";
+        readonly "color-art-data-deep": "#3F6B76";
+        readonly "color-art-data-halo": "#5D8B97";
+        readonly "color-art-gold": "#EDBE78";
+        readonly "color-art-gold-deep": "#D29C4F";
+        readonly "color-art-gold-light": "#F5D3A0";
+        readonly "color-art-leaf": "#7E9A46";
+        readonly "color-art-leaf-dark": "#6C883A";
+        readonly "color-art-leaf-deep": "#5F7C33";
+        readonly "color-art-leaf-light": "#8DAA54";
+        readonly "color-art-leaf-pale": "#9DB765";
+        readonly "color-art-mist": "#DCE8EA";
+        readonly "color-art-mist-deep": "#9DBCC2";
+        readonly "color-art-mist-line": "#CFDDE0";
+        readonly "color-art-olive-shine": "#AFC476";
+        readonly "color-art-paper": "#F1F5F6";
+        readonly "color-art-sack": "#EFE6DA";
+        readonly "color-art-sack-side": "#D8CBB9";
+        readonly "color-art-signal-deep": "#BF5F40";
+        readonly "color-art-signal-halo": "#E38C6E";
+        readonly "color-art-sky": "#E6EEF0";
+        readonly "color-photo-crop-scrim": "rgb(14 62 70 / 78%)";
     };
     readonly role: {
         readonly "focus-ring": "brand-text";
@@ -339,9 +367,6 @@ export declare const tokens: {
             readonly line: 21;
             readonly weight: 400;
         };
-        readonly "notification-notice-line": 21;
-        readonly "notification-row-line": 22;
-        readonly "notifications-empty-line": 28;
     };
     readonly space: readonly [2, 4, 8, 12, 16, 20, 24, 32, 40, 56];
     readonly layout: {
@@ -418,15 +443,6 @@ export declare const tokens: {
         readonly "chart-quad-padding-top": 14;
         readonly "chart-tanks-gap": 10;
         readonly "chart-title-gap": 14;
-        readonly "notification-actions-gap": 10;
-        readonly "notification-banner-padding": 10;
-        readonly "notification-divider-start": 74;
-        readonly "notification-icon-gap": 6;
-        readonly "notification-row-padding": 14;
-        readonly "notification-stack-shift": 10;
-        readonly "notifications-empty-top": 96;
-        readonly "page-search-clear": 58;
-        readonly "page-search-padding": 14;
     };
     readonly radius: {
         readonly "2xs": 4;
@@ -464,7 +480,6 @@ export declare const tokens: {
     readonly elevation: {
         readonly surface: "none";
         readonly float: "0 12px 32px rgb(16 23 25 / 12%)";
-        readonly "notification-banner": "0 8px 24px rgb(16 23 25 / 18%)";
     };
     readonly layer: {
         readonly content: 0;
@@ -478,7 +493,6 @@ export declare const tokens: {
         readonly "max-stacked-sheets": 2;
         readonly brand: 80;
         readonly topmost: 90;
-        readonly "notification-banner": 60;
     };
     readonly size: {
         readonly "touch-min": 48;
@@ -661,17 +675,8 @@ export declare const tokens: {
         readonly "logo-tip-arrow-radius": 3;
         readonly "logo-write-width": 3;
         readonly "logo-write-height": 20;
-        readonly "notification-arrow": 18;
-        readonly "notification-banner-max": 544;
-        readonly "notification-count-text": 11;
-        readonly "notification-day": 44;
-        readonly "notification-due": 24;
-        readonly "notification-media-box": 48;
-        readonly "notification-result-icon": 18;
-        readonly "notification-skeleton-line": 14;
-        readonly "notification-stack": 36;
-        readonly "notifications-art": 120;
-        readonly "page-search-end": 104;
+        readonly "size-photo-crop-icon-small": 18;
+        readonly "size-start-art-project-h": 262;
     };
     readonly motion: {
         readonly duration: {
@@ -681,6 +686,17 @@ export declare const tokens: {
             readonly sm: 200;
             readonly md: 280;
             readonly lg: 360;
+            readonly "start-art-arrow": 2400;
+            readonly "start-art-box-delay": 1500;
+            readonly "start-art-bump": 500;
+            readonly "start-art-clock": 8000;
+            readonly "start-art-items": 7000;
+            readonly "start-art-key": 4000;
+            readonly "start-art-star": 5000;
+            readonly "start-art-star-offset": 2000;
+            readonly "start-art-voice": 1500;
+            readonly "start-art-voice-step": 300;
+            readonly "start-art-wheel": 900;
         };
         readonly exit: {
             readonly xs: 80;
@@ -1098,9 +1114,6 @@ export declare const tokens: {
             readonly "from-deg": 14;
         };
         readonly "start-art-welcome-cycle": 10000;
-        readonly "notification-returned": 1070;
-        readonly "page-search-guest-return": 100;
-        readonly "page-search-return": 140;
     };
     readonly breakpoint: {
         readonly "phone-min": 360;

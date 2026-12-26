@@ -21,15 +21,20 @@ import {
   TextField,
   ar,
 } from '@micro/ds';
-import { START_TEXTS, type StartScreenId } from './startTexts';
-import welcomeBox from './art/welcome-box.svg?raw';
-import bandNoGoogle from './art/band-no-google.svg?raw';
-
-/* الرسومات من art/ كما هي (§1: تُستعمل كما هي). */
 import optionAsk from './art/option-ask.svg?raw';
 import optionDriver from './art/option-driver.svg?raw';
 import optionProject from './art/option-project.svg?raw';
 import optionSupplier from './art/option-supplier.svg?raw';
+import { START_TEXTS, type StartScreenId } from './startTexts';
+import {
+  J03Screen,
+  J04Screen,
+  J07Screen,
+  J08Screen,
+  J09Screen,
+  J12Screen,
+  J13Screen,
+} from './StartFlowScreens';
 
 const ART: Record<(typeof START_TEXTS.roles.choices)[number]['art'], string> = {
   'option-ask': optionAsk,
@@ -42,6 +47,8 @@ function ArtOf({ raw }: { raw: string }) {
   return <span dangerouslySetInnerHTML={{ __html: raw }} />;
 }
 
+/* الرسومات من art/ كما هي (§1: تُستعمل كما هي). */
+
 function BackButton({ onBack }: { onBack: () => void }) {
   return (
     <div className="sim-start-back">
@@ -50,7 +57,15 @@ function BackButton({ onBack }: { onBack: () => void }) {
   );
 }
 
-export function StartFlow({ startScreen = 'welcome' }: { startScreen?: StartScreenId }) {
+export function StartFlow({
+  startScreen = 'welcome',
+  onExit,
+}: {
+  startScreen?: StartScreenId;
+  /** conf98 الجزء 2: زر خروج من الرحلة (زر «جرّب») يعيد
+   * إلى شاشة الأدوار. بلا قيمة لا زر خروج. */
+  onExit?: () => void;
+}) {
   const [screen, setScreen] = useState<StartScreenId>(startScreen);
   const [picked, setPicked] = useState<readonly string[]>([]);
   const [copied, setCopied] = useState(false);
@@ -64,17 +79,24 @@ export function StartFlow({ startScreen = 'welcome' }: { startScreen?: StartScre
     <div className="sim-start" data-sim-role-screen="start">
       {screen === 'welcome' && (
         <div className="sim-start-j01">
-          <StartArt variant="welcome" art={<ArtOf raw={welcomeBox} />} label="لوحة الترحيب" />
+          <StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
           <h1 className="mds-type-welcome-title">{START_TEXTS.welcome.title}</h1>
           <p className="sim-start-line">{START_TEXTS.welcome.line}</p>
           <GoogleSignInSlot size="md" />
           <div className="sim-start-links">
             <Button variant="text" onPress={() => setScreen('browser')}>{START_TEXTS.welcome.browse}</Button>
-            <Button variant="text" onPress={() => setScreen('roles')}>{START_TEXTS.welcome.noAccount}</Button>
+            {/* رحلة الدخول (conf98 الجزء 2): «ليس عندي حساب»
+                يفتح J03 — الشاشة الحقيقية للرحلة. */}
+            <Button variant="text" onPress={() => setScreen('noAccount')}>{START_TEXTS.welcome.noAccount}</Button>
           </div>
           <p className="sim-start-terms">{START_TEXTS.welcome.terms}</p>
           {/* محاكاة الحالات: أزرار وصول لا تظهر إلا في المحاكاة */}
           <div className="sim-start-dev">
+            {onExit ? (
+              <Button variant="text" size="sm" onPress={onExit}>
+                أغلق الرحلة
+              </Button>
+            ) : null}
             <Button variant="text" size="sm" onPress={() => setScreen('waiting')}>ننتظر Google (J02)</Button>
             <Button variant="text" size="sm" onPress={() => setScreen('offline')}>بلا إنترنت (J15)</Button>
             <Button variant="text" size="sm" onPress={() => setScreen('return')}>العائد (J10)</Button>
@@ -85,7 +107,7 @@ export function StartFlow({ startScreen = 'welcome' }: { startScreen?: StartScre
 
       {screen === 'waiting' && (
         <div className="sim-start-j02">
-          <StartArt variant="welcome" art={<ArtOf raw={welcomeBox} />} label="لوحة الترحيب" />
+          <StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
           <div className="sim-start-waiting">
             <span className="mds-type-title-section">{START_TEXTS.waiting.label}</span>
             <Button variant="text" onPress={() => setScreen('cancelled')}>{START_TEXTS.waiting.cancel}</Button>
@@ -96,7 +118,7 @@ export function StartFlow({ startScreen = 'welcome' }: { startScreen?: StartScre
       {(screen === 'cancelled' || screen === 'offline') && (
         <div className="sim-start-j14">
           <BackButton onBack={back} />
-          <StartArt variant="welcome-banner" art={<ArtOf raw={welcomeBox} />} label="لوحة الترحيب" />
+          <StartArt scene="welcome" space="banner" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
           {screen === 'cancelled' ? (
             <InlineBanner tone="neutral" label={START_TEXTS.cancelled.banner} />
           ) : (
@@ -111,7 +133,7 @@ export function StartFlow({ startScreen = 'welcome' }: { startScreen?: StartScre
 
       {screen === 'return' && (
         <div className="sim-start-j10">
-          <StartArt variant="welcome" art={<ArtOf raw={welcomeBox} />} label="لوحة الترحيب" />
+          <StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
           <h1 className="mds-type-welcome-title">{START_TEXTS.return.title}</h1>
           <p className="sim-start-line">{START_TEXTS.return.line}</p>
           <GoogleSignInSlot size="md" />
@@ -123,7 +145,9 @@ export function StartFlow({ startScreen = 'welcome' }: { startScreen?: StartScre
 
       {screen === 'expired' && (
         <div className="sim-start-j11">
-          <StartArt variant="band" art={<ArtOf raw={bandNoGoogle} />} label="لوحة الخروج" />
+          {/* J11 خارج جدول 2.1 (شاشة انتهاء الجلسة) — browser
+              لـJ16 وحدها؛ هذه شاشة عودة فتأخذ welcome. */}
+          <StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
           <h1 className="mds-type-welcome-title">{START_TEXTS.expired.title}</h1>
           <p className="sim-start-line">{START_TEXTS.expired.line}</p>
           <GoogleSignInSlot size="md" />
@@ -136,7 +160,7 @@ export function StartFlow({ startScreen = 'welcome' }: { startScreen?: StartScre
       {screen === 'browser' && (
         <div className="sim-start-j16">
           <BackButton onBack={back} />
-          <StartArt variant="band" art={<ArtOf raw={bandNoGoogle} />} label="لوحة المتصفح" />
+          <StartArt scene="browser" label="الانتقال من تطبيق آخر إلى المتصفح" />
           <h1 className="mds-type-title-section">{START_TEXTS.browser.title}</h1>
           <StepList
             label="خطوات فتح مايكرو"
@@ -184,7 +208,18 @@ export function StartFlow({ startScreen = 'welcome' }: { startScreen?: StartScre
           <Button
             variant="primary"
             disabled={picked.length === 0}
-            onPress={() => setScreen(picked.includes('owner') ? 'projectName' : 'browser')}
+            /* رحلة الدخول (conf98 الجزء 2): صاحب المشروع ينشئ
+               مشروعه (J06) ثم أول شاشة (J07)، والسائق يفتح
+               تجهيزاته (J08) ثم انتظار القبول (J09). */
+            onPress={() =>
+              setScreen(
+                picked.includes('owner')
+                  ? 'projectName'
+                  : picked.includes('driver')
+                    ? 'driverStart'
+                    : 'browser',
+              )
+            }
           >
             {START_TEXTS.roles.continue}
           </Button>
@@ -194,7 +229,7 @@ export function StartFlow({ startScreen = 'welcome' }: { startScreen?: StartScre
       {screen === 'projectName' && (
         <div className="sim-start-j06">
           <BackButton onBack={() => setScreen('roles')} />
-          <StartArt variant="band" art={<ArtOf raw={bandNoGoogle} />} label="لوحة الاسم" />
+          <StartArt scene="project" label="صندوق فيه منتجات متنوعة" />
           <h1 className="mds-type-title-section">{START_TEXTS.projectName.title}</h1>
           <TextField
             label={START_TEXTS.projectName.title}
@@ -210,14 +245,62 @@ export function StartFlow({ startScreen = 'welcome' }: { startScreen?: StartScre
             onPress={() => {
               setCreating(true);
               setFailed(false);
-              // محاكاة: لا شبكة — نجاح فوري
-              window.setTimeout(() => setCreating(false), 600);
+              // محاكاة: لا شبكة — نجاح فوري، ثم أول شاشة
+              // (J07) تفتح الرحلة الحقيقية بعد إنشاء المشروع.
+              window.setTimeout(() => {
+                setCreating(false);
+                setScreen('firstOpen');
+              }, 600);
             }}
           >
             {creating ? START_TEXTS.projectName.creating : START_TEXTS.projectName.create}
           </Button>
         </div>
       )}
+      {screen === 'noAccount' ? (
+        <J03Screen
+          onBack={back}
+          onBrowse={() => setScreen('browser')}
+          onCreate={() => setScreen('createAccount')}
+        />
+      ) : null}
+
+      {screen === 'createAccount' ? (
+        <J04Screen onBack={() => setScreen('noAccount')} />
+      ) : null}
+
+      {screen === 'firstOpen' ? (
+        <J07Screen
+          onFirstOrder={() => undefined}
+          onAsk={() => undefined}
+        />
+      ) : null}
+
+      {screen === 'driverStart' ? (
+        <J08Screen
+          onBack={() => setScreen('roles')}
+          onApply={() => setScreen('driverWait')}
+        />
+      ) : null}
+
+      {screen === 'driverWait' ? (
+        <J09Screen onBack={() => setScreen('roles')} />
+      ) : null}
+
+      {screen === 'sharedPhone' ? (
+        <J12Screen
+          onBack={() => setScreen('welcome')}
+          onSignedOut={() => setScreen('signedOut')}
+        />
+      ) : null}
+
+      {screen === 'signedOut' ? (
+        <J13Screen
+          onSignedIn={() => setScreen('welcome')}
+          onBrowse={() => setScreen('browser')}
+          onNoAccount={() => setScreen('noAccount')}
+        />
+      ) : null}
     </div>
   );
 }

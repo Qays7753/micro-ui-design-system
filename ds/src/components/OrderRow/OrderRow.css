@@ -65,6 +65,27 @@
   min-inline-size: 0;
 }
 
+/* البندان 215 و216: الاسم وحده يُقص بـ«…» والنهاية («× 150»)
+   تبقى ظاهرة على السطر نفسه — سطر واحد وارتفاع الصف كما هو. */
+.mds-order-row-name--with-end {
+  display: inline-flex;
+  align-items: baseline;
+  min-inline-size: 0;
+}
+
+.mds-order-row-name-main {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mds-order-row-name-end {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
 .mds-order-row-name {
   color: var(--mds-color-text-primary);
   white-space: nowrap;
