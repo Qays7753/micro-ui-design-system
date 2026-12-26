@@ -54,7 +54,7 @@ export function DriverBookingScreen() {
     );
   }
 
-  const project = b.project === 'yasmine' ? 'ورشة الياسمين للخياطة' : 'حلويات بيت الريف';
+  const project = b.project === 'yasmine' ? 'Zman Greens' : 'حلويات بيت الريف';
   const driver = liveDriver(state.bookingDrivers, b.driverId);
   const driverName = driver?.name ?? driverNumber(b.driverId);
   const kindLabel = b.kind === 'toCustomer' ? 'توصيل لعميل' : b.kind === 'pickup' ? 'إحضار أغراض' : 'يوم كامل';

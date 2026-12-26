@@ -159,7 +159,7 @@ export function DriverDeclineSheet({ bookingId, onDismiss }: { bookingId: string
   const [reason, setReason] = useState<string | undefined>(undefined);
   const [note, setNote] = useState('');
   if (!b) return null;
-  const project = b.project === 'yasmine' ? 'ورشة الياسمين للخياطة' : 'حلويات بيت الريف';
+  const project = b.project === 'yasmine' ? 'Zman Greens' : 'حلويات بيت الريف';
   return (
     <Sheet label="لماذا تعتذر؟" onDismiss={onDismiss}>
       <div className="sim-sheet__body">
@@ -201,7 +201,7 @@ export function DriverAcceptAllSheet({ day, project, onDismiss }: { day: string;
   );
   const [price, setPrice] = useState(items[0]?.expectedPrice != null ? moneyText(items[0].expectedPrice) : '');
   const [pickup, setPickup] = useState('11:00');
-  const projectName = project === 'yasmine' ? 'ورشة الياسمين للخياطة' : 'حلويات بيت الريف';
+  const projectName = project === 'yasmine' ? 'Zman Greens' : 'حلويات بيت الريف';
   return (
     <Sheet label={`وافق على طلبات ${projectName}`} variant="detail" onDismiss={onDismiss}>
       <div className="sim-sheet__body">
@@ -358,7 +358,7 @@ export function DriverFailSheet({ bookingId, onDismiss }: { bookingId: string; o
   const [note, setNote] = useState('');
   if (!b) return null;
   const fullDay = b.kind === 'fullDay';
-  const project = b.project === 'yasmine' ? 'ورشة الياسمين للخياطة' : 'حلويات بيت الريف';
+  const project = b.project === 'yasmine' ? 'Zman Greens' : 'حلويات بيت الريف';
   return (
     <Sheet label={fullDay ? 'لماذا تعذّر إكمال اليوم؟' : 'ماذا حدث؟'} onDismiss={onDismiss}>
       <div className="sim-sheet__body">

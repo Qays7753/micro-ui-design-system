@@ -27,7 +27,7 @@ describe('جولة المستخدم — الجرس يقرأ', () => {
         <App />
       </SimProvider>,
     );
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     await press(screen.getByRole('button', { name: 'الإشعارات، 3 غير مقروءة' }));
     // §5.2.9 + عيب جولة التصليح 7هـ: عناوين إنسانية بلا رموز داخلية —
     // مثال BRIEF §12: «وصل عرض سعر من عمر الزعبي» حرفًا (إصلاح سجل #6:

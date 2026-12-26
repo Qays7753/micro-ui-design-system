@@ -63,7 +63,7 @@ async function openPricingTool() {
   await act(async () => {
     await new Promise((r) => setTimeout(r, 300));
   });
-  await press(screen.getByText('ورشة الياسمين للخياطة'));
+  await press(screen.getByText('Zman Greens'));
   // لوحة المطوّر من شارة شريطه.
   const barBadge = document.querySelector('[data-sim-bar] [data-sim-version]')!;
   await act(async () => {

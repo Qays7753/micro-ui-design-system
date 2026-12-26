@@ -881,6 +881,7 @@ export const arBase = {
   'sr.collapse': { kind: 'screen-reader', text: 'طي' },
   'sr.dinar': { kind: 'screen-reader', text: 'دينار' },
   'sr.dinars': { kind: 'screen-reader', text: 'دنانير (للأعداد 3–10)' },
+  'sr.unknownAmount': { kind: 'screen-reader', text: 'غير معروف' },
   'sr.expand': { kind: 'screen-reader', text: 'توسيع' },
   'sr.fils': { kind: 'screen-reader', text: 'فلس' },
   'sr.has_orders': { kind: 'screen-reader', text: 'فيه طلبات' },

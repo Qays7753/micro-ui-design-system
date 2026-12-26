@@ -59,7 +59,7 @@ async function askQuestion(q: string) {
 
 describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', () => {
   test('§2.2/K2.4: المحادثة الفارغة — البداية في الوسط (الرمز 64) واقتراحات الدور فوق مربع الكتابة', async () => {
-    await openAsk('ورشة الياسمين للخياطة');
+    await openAsk('Zman Greens');
     // §2.2 (MICRO-ASK-CHAT-1.0): البداية — الرمز 64 ثم «كيف أساعدك اليوم؟»
     // بنمط title-screen (المشروع صار في سطر الرأس الأول) لا جواب AskAnswer.
     expect(
@@ -72,11 +72,11 @@ describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', 
     expect(chips[0]?.closest('.mds-ask-panel-writing')).not.toBeNull();
   });
 
-  test('س1: دخل هذا الأسبوع 294.750 د من 7 حركات + الجدول اليومي', async () => {
-    await openAsk('ورشة الياسمين للخياطة');
+  test('س1: دخل هذا الأسبوع 409.750 د من 7 حركات + الجدول اليومي', async () => {
+    await openAsk('Zman Greens');
     await askQuestion('كم دخل هذا الأسبوع؟');
     expect(screen.getAllByText(/دخل هذا الأسبوع/).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText(/294\.750/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/409\.750/).length).toBeGreaterThanOrEqual(1);
     // AskComputedResult الحقيقي: المصدر خلف «كيف حُسبت؟» في ورقة ثانية
     //  (رابط onClick — نقرة توافقية، لا لمس usePress)
     fireEvent.click(screen.getByRole('button', { name: /كيف حُسبت/ }));
@@ -89,7 +89,7 @@ describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', 
   });
 
   test('س3: المستحقات تجيب بأبو محمد المتأخر وصف يفتح المتبقٍ عليه', async () => {
-    await openAsk('ورشة الياسمين للخياطة');
+    await openAsk('Zman Greens');
     await askQuestion('مين عليه دين لي؟');
     expect(screen.getAllByText(/عند ثلاثة عملاء/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/متأخر/).length).toBeGreaterThanOrEqual(1);
@@ -97,13 +97,13 @@ describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', 
   });
 
   test('س9: «كم ربحت؟» يُجاب بالرفض المهذب', async () => {
-    await openAsk('ورشة الياسمين للخياطة');
+    await openAsk('Zman Greens');
     await askQuestion('كم ربحت هالشهر؟');
     expect(screen.getByText('لا أملك بيانات كافية لهذا السؤال.')).toBeTruthy();
   });
 
   test('سؤال غير موجود: يعرض 3 اقتراحات للدور — والضغط يُرسلها مباشرة (K2.4)', async () => {
-    await openAsk('ورشة الياسمين للخياطة');
+    await openAsk('Zman Greens');
     await askQuestion('كيف الطقس اليوم؟');
     expect(screen.getAllByText('لا أعرف جواب هذا السؤال في هذه النسخة.').length).toBeGreaterThanOrEqual(1);
     const chips = document.querySelectorAll('.mds-ask-suggestion');
@@ -119,7 +119,7 @@ describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', 
   });
 
   test('س6: «سجّل مصروف 7 دنانير طباعة من الدرج» → رحلة كاملة: بطاقة ثم تأكيد واحد', async () => {
-    await openAsk('ورشة الياسمين للخياطة');
+    await openAsk('Zman Greens');
     await askQuestion('سجّل مصروف 7 دنانير طباعة من الدرج');
     /* الرحلة (§5): النية كاملة من الرسالة نفسها (المبلغ والصندوق
        والبند من كلام المستخدم) — بطاقة AskDraftCard مباشرة بلا أسئلة،
@@ -153,7 +153,7 @@ describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', 
   });
 
   test('إخفاء المبالغ يسري على الأجوبة', async () => {
-    await openAsk('ورشة الياسمين للخياطة');
+    await openAsk('Zman Greens');
     // المجموعة 3 مع 115/K4: زر القائمة يفتح اللوحة (مربع الحساب حُذف
     // من الشريط). أخفِ المبالغ منها (Toggle هو الصف نفسه — checkbox
     // حقيقي يقلبه click واحد)

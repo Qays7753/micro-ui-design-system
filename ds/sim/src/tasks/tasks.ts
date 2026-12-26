@@ -87,7 +87,7 @@ export const TASKS: readonly TaskDef[] = [
     startScreen: 'finance',
     steps: ['«لك وعليك» ← صف سلمى في مجموعة «لك» ← «تحصيل»', '35 من درج الكاش ← «تحصيل»'],
     expectedErrors: ['مبلغ أكبر من المتبقي: «اكتب مبلغاً حتى 45 د»'],
-    condition: (s) => s.debts.find((d) => d.id === 'د1')?.remaining === 10_000,
+    condition: (s) => s.debts.find((d) => d.id === 'د1')?.remaining === 152_500,
   },
   {
     id: 'ر2.4',

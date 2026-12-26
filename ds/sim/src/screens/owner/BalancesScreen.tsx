@@ -76,7 +76,7 @@ export function BalancesScreen() {
     const net = driverList.reduce((s, b) => s + (pendingCod(b) ?? 0), 0);
     const waNumbers = driverList.map((b) => bookingNumber(b.id)).join('، ');
     // 13.4.3: رسالة المبالغ.
-    const waMessage = `مرحبا ${driverName}، معك صاحب مشروع ${state.project === 'yasmine' ? 'ورشة الياسمين للخياطة' : 'حلويات بيت الريف'}. بخصوص المبالغ اللي معك من توصيلاتنا على مايكرو: ${moneyD(net)} دينار، من الطلبات رقم ${waNumbers}.\n`;
+    const waMessage = `مرحبا ${driverName}، معك صاحب مشروع ${state.project === 'yasmine' ? 'Zman Greens' : 'حلويات بيت الريف'}. بخصوص المبالغ اللي معك من توصيلاتنا على مايكرو: ${moneyD(net)} دينار، من الطلبات رقم ${waNumbers}.\n`;
     return (
       <div className="sim-screen" data-sim-screen-body="balances">
         <ContextBar

@@ -266,7 +266,7 @@ export function BookingDetailScreen() {
 }
 
 function projectNameOf(b: Booking): string {
-  return b.project === 'yasmine' ? 'ورشة الياسمين للخياطة' : 'حلويات بيت الريف';
+  return b.project === 'yasmine' ? 'Zman Greens' : 'حلويات بيت الريف';
 }
 
 function ScheduleBlockWithLabel({ b }: { b: Booking }) {

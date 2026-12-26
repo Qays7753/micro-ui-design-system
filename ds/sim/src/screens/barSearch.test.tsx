@@ -40,7 +40,7 @@ async function enterOwner() {
       <App />
     </SimProvider>,
   );
-  await press(screen.getByText('ورشة الياسمين للخياطة'));
+  await press(screen.getByText('Zman Greens'));
 }
 
 /** دخول السائق → تبويب «الطلبات». */

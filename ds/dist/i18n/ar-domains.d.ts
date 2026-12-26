@@ -2000,6 +2000,18 @@ export declare const arDomains: {
         readonly kind: "title";
         readonly text: "ميزان الدخل والخرج";
     };
+    readonly 'lab.h.chartQuad': {
+        readonly kind: "title";
+        readonly text: "أرقام حول رقم";
+    };
+    readonly 'lab.h.chartRing': {
+        readonly kind: "title";
+        readonly text: "حلقة المصاريف";
+    };
+    readonly 'lab.h.chartTanks': {
+        readonly kind: "title";
+        readonly text: "نسب الإنجاز";
+    };
     readonly 'lab.h.chartsCompose': {
         readonly kind: "title";
         readonly text: "تركيب الرسوم";

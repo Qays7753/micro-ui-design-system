@@ -35,7 +35,7 @@ function renderApp() {
 describe('R2-A9 + R2-D15 — سوق المالك', () => {
   test('رأس «الأقسام» ظاهر فوق البلاطات، وعدد «أحدث الإعلانات» يُقرأ مرة', async () => {
     renderApp();
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     await press(screen.getAllByRole('tab').find((b) => b.textContent === 'السوق')!);
 
     // R2-A9: «الأقسام» رأس قسم ظاهر (h2 بطباعة title-section) فوق بلاطاته.
@@ -75,7 +75,7 @@ describe('ملاحظتا المالك على شريط السوق الأفقي ب
 describe('R2 §2 — بطاقة إعلان السوق (شبكة M-01): صورة 1:1 حتى الحواف وسعر أولاً وثلاثة أسطر', () => {
   test('السعر قبل العنوان، والميتا «{المدينة} · {منذ}» وحدها، وبلا اسم المورد — و«موثّق» أيقونة فوق الصورة', async () => {
     renderApp();
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     await press(screen.getAllByRole('tab').find((b) => b.textContent === 'السوق')!);
 
     const card = [...document.querySelectorAll('.sim-market-grid2 .mds-listing-card')].find((c) =>

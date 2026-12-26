@@ -64,10 +64,10 @@ describe('لوحة المؤشرات §8 — الفترة شهر 11/2026 على �
 
   it('منذ البداية: التاريخ كله + الشهر، والمعدات والسحوبات فيهما', () => {
     const f = periodFigures(input, sinceStart(), { unknownOpening: false });
-    expect(f.sales).toBe(4_924_750);
-    expect(f.expenses).toBe(3_323_000);
-    expect(f.netProfit).toBe(1_601_750);
-    expect(f.per10).toBe(3.3);
+    expect(f.sales).toBe(7_472_250);
+    expect(f.expenses).toBe(4_943_000);
+    expect(f.netProfit).toBe(2_529_250);
+    expect(f.per10).toBe(3.4);
     expect(f.equipment).toBe(90_000); // مكينة أيار
     expect(f.withdrawals).toBe(370_000); // آب + أيلول + تشرين
     expect(f.netSales).toBe(f.sales); // لا مرتجعات في المحاكاة اليوم
@@ -89,7 +89,7 @@ describe('لوحة المؤشرات §8 — الفترة شهر 11/2026 على �
     const bars = profitBars('month', SIM_TODAY, FIRST);
     const values = bars.map((b) => periodFigures(input, b.range, { unknownOpening: false }).netProfit);
     expect(values).toEqual([
-      170_000, 202_500, 75_000, 49_500, 10_000, 80_000, -102_500, 240_000, 300_000, 187_500, 135_000, 254_750,
+      285_000, 435_000, 15_000, 97_000, 82_500, 60_000, -95_000, 270_000, 615_000, 295_000, 215_000, 254_750,
     ]);
     // التاريخ لا يمس نافذة خط الرصيد الثابتة: أعمدة ما بعد 10-19
     // (تشرين الثاني وحده) من حركات البذرة الأصلية.
@@ -288,18 +288,18 @@ describe('لوحة المؤشرات §8 — البيع المباشر والمر
 });
 
 describe('لوحة المؤشرات §8 — الأعلى مبيعاً والأعلى ربحاً', () => {
-  it('شهر البذرة: طقم العرس ثم تقصير البدلة — والأعلى ربحاً فارغ (كل التكاليف مجهولة)', () => {
+  it('شهر البذرة: توزيعة العرس ثم الصبارية — والأعلى ربحاً فارغ (كل التكاليف مجهولة)', () => {
     const { topSellers, topProfit } = topSellersAndProfit(input, month());
     expect(topSellers.map((t) => [t.product, t.value, t.qty])).toEqual([
-      ['طقم عرس — 7 قطع', 450_000, 1],
-      ['تقصير بدلة', 85_000, 1],
+      ['توزيعة عرس — عصاريات وشموع', 450_000, 200],
+      ['صبارية — عبوة كونكريت', 85_000, 34],
     ]);
     // معيار 15: كل التكاليف غير معروفة ⇒ يختفي «الأعلى ربحاً» وحده.
     expect(topProfit).toEqual([]);
   });
 
   it('طلب بمندوب واحد وتكلفة معروفة: الربح والوحدة — وطالبات اليوم تعرف الكمية (§8: Σ line value)', () => {
-    // 1198 مرايل عمل: 6 قطع بـ6.000 د وتكلفة الطلب 21.000 ⇒ للوحدة 3.500.
+    // 1198 صبار صغير: 24 قطعة بـ1.500 د وتكلفة الطلب 14.400 ⇒ للوحدة 600.
     const synthetic: FiguresInput = {
       movements: [
         { ...MOVEMENTS[0]!, id: 'تج1', op: 'deliver', type: 'in', amount: 36_000, date: SIM_TODAY, fund: undefined, linkedOrderId: '1198', party: null, note: '' },
@@ -311,11 +311,11 @@ describe('لوحة المؤشرات §8 — الأعلى مبيعاً والأع
     };
     const { topSellers, topProfit } = topSellersAndProfit(synthetic, month());
     expect(topSellers).toHaveLength(1);
-    expect(topSellers[0]!.qty).toBe(6);
+    expect(topSellers[0]!.qty).toBe(24);
     expect(topSellers[0]!.value).toBe(36_000);
     expect(topProfit).toHaveLength(1);
-    expect(topProfit[0]!.profit).toBe(36_000 - 21_000); // 15.000 د
-    expect(topProfit[0]!.unitCost).toBe(3_500); // 21.000 ÷ 6
+    expect(topProfit[0]!.profit).toBe(36_000 - 14_400); // 21.600 د
+    expect(topProfit[0]!.unitCost).toBe(600); // 14.400 ÷ 24
   });
 
   it('أي مرتجع فعّال يستثني الطلب من الترتيبين (قرار المالك)', () => {
@@ -339,11 +339,11 @@ describe('لوحة المؤشرات §8.2 — ما لديك وما عليك وص
   it('الصندوقان بأسمائهما والمستحقات لك (البند 16: صف لكل صندوق مفعّل — قرار المالك 24/12/2026: حُذفت المحفظة وح8/ح9 في الحساب)', () => {
     const h = holdings(input);
     expect(h.boxes.map((b) => [b.name, b.balance])).toEqual([
-      ['درج الكاش', 271_250],
-      ['الحساب', 324_250],
+      ['درج الكاش', 892_750],
+      ['الحساب', 1_379_000],
     ]);
-    expect(h.receivables).toBe(82_500);
-    expect(h.whatYouHave).toBe(678_000);
+    expect(h.receivables).toBe(257_500);
+    expect(h.whatYouHave).toBe(2_529_250);
   });
 
   it('صندوق تحت الصفر يظهر رصيده السالب في «ما لديك» (قرار المالك: اختبارات تحت الصفر ببيانات اختبار فيها صندوق سالب)', () => {
@@ -384,8 +384,8 @@ describe('لوحة المؤشرات §8.2 — ما لديك وما عليك وص
     const nw = netWorthFigures(input, { unknownOpening: false });
     const h = holdings(input);
     expect(nw.netWorth).toBe(h.whatYouHave - h.whatYouOwe);
-    expect(nw.netWorth).toBe(-1_069_750);
-    expect(nw.sources!.netProfitSinceStart).toBe(1_601_750);
+    expect(nw.netWorth).toBe(781_500);
+    expect(nw.sources!.netProfitSinceStart).toBe(2_529_250);
     expect(nw.sources!.personalWithdrawals).toBe(370_000);
     expect(nw.sources!.personalDeposits).toBe(0);
     expect(nw.sources!.unexplained).toBe(0);
@@ -397,12 +397,12 @@ describe('لوحة المؤشرات §8.2 — ما لديك وما عليك وص
     );
   });
 
-  it('تاريخ اللوحة غيّر «منذ البداية» وأبقى كل أرصدة اليوم كما كانت', () => {
-    // الرصيد الكلي (595.500 د) وأرصدة الصناديق ومستحقات اليوم: لم تتغير
-    // — سدّادتا التاريخ (ح22/ح23) تعادلان أثر أشهر التجربة على الصندوقين.
+  it('تاريخ اللوحة (القرار 92): «منذ البداية» يشمل كل الأشهر الكثيفة', () => {
+    // الرصيد الكلي (2.271.750 د) وأرصدة الصناديق: من مجموع الحركات —
+    // سدّادتا التاريخ (ح22/ح23) تضبطان الأرصدة النهائية.
     const h = holdings(input);
-    expect(h.boxes.reduce((s, b) => s + b.balance, 0)).toBe(595_500);
-    // صافي الربح منذ البداية يشمل الأشهر التجريبية (1.347.000) + تشرين.
-    expect(periodFigures(input, sinceStart(), { unknownOpening: false }).netProfit).toBe(1_601_750);
+    expect(h.boxes.reduce((s, b) => s + b.balance, 0)).toBe(2_271_750);
+    // صافي الربح منذ البداية يشمل الأشهر التجريبية (2.274.500) + تشرين.
+    expect(periodFigures(input, sinceStart(), { unknownOpening: false }).netProfit).toBe(2_529_250);
   });
 });
