@@ -919,9 +919,9 @@ def main():
 # 0.18.0 — المطابقة P-50: زر «ابدأ المطابقة» من بطاقة الرصيد
             # السالب يفتح ورقة المطابقة (الأرصدة: المسجَّل وراديو مطابق/
             # غير مطابق لكل صندوق).
-            a.tap('button:has-text("ابدأ المطابقة")', "زر «ابدأ المطابقة» (بطاقة السالب)")
+            a.tap('button:has-text("ابدأ المراجعة")', "زر «ابدأ المراجعة» (بطاقة السالب — كلمة الرابع)")
             s = a.wait_sheet()
-            recon_ok = bool(s and s["label"] == "المطابقة")
+            recon_ok = bool(s and s["label"] == "راجع فلوسك")
             a.record("اليوم", "«ابدأ المطابقة» ← ورقة المطابقة (P-50)", f"ورقة «{s['label'] if s else '—'}»", recon_ok)
             if recon_ok:
                 # conf97 ب1-4 (قرار «صندوقان فقط» 9ffdf23c8): أرضية
@@ -1434,7 +1434,7 @@ def main():
                      # حُذف بقرار، وأقسام الصفحة: السيارة والوثائق ومتى
                      # وأين والأسعار (صفوف ObjectRow) والتقييمات — الرحلة
                      # تفحص الأربعة الجديدة بلا إرخاء (لا تنتظر القديم).
-                     a.body() == "driverFile" and a.has("السيارة") and a.has("الوثائق")
+                     a.body() == "driverFile" and a.has("السيارة") and a.has("الأوراق")
                      and a.has("متى وأين") and a.has("الأسعار") and a.has("التقييمات")
                      and entity_header["present"] and entity_header["mark64"] and no_pageheader_dup["titles"] == 0)
             # «احجز توصيلاً» يفتح نموذج الحجز (O-05) — قياس موضع الشريط
@@ -1575,7 +1575,7 @@ def main():
             # اختيار سائد: O-05 شاشة بثلاث خطوات معبأة من الطلب (بلا مبلغ — §0.6).
             a.tap('.mds-object-row:has-text("سائد الحوراني")', "اختيار سائد الحوراني")
             time.sleep(0.9)
-            banner_ok = a.has("من الطلب 1192. معلومات العميل معبّأة.")
+            banner_ok = a.has("من الطلب 1192. معلومات الزبون معبّأة.")
             a.record("S-توصيل", "O-05 معبأة من الطلب (O-14)",
                    f"الشاشة {a.body()} · سياق «من الطلب 1192» ({banner_ok}) · الخطوة 1 من 3",
                    a.body() == "bookingForm" and banner_ok and a.has("الخطوة 1 من 3"))
@@ -1722,7 +1722,7 @@ def main():
             a.record("G-09", "«ألغِ الحجز» — ورقة الأسباب", f"ورقة «{s['label'] if s else '—'}» و«متابعة» معطلة بلا سبب ({cont_disabled})",
                      bool(s and s["label"] == "لماذا تريد الإلغاء؟" and cont_disabled is True))
             a.shot("owner-sheet-cancel")
-            a.tap('.mds-sheet label.mds-radio-row:has-text("ألغى العميل الطلب")', "سبب: «ألغى العميل الطلب»")
+            a.tap('.mds-sheet label.mds-radio-row:has-text("ألغى الزبون الطلب")', "سبب: «ألغى الزبون الطلب»")
             time.sleep(0.4)
             a.tap('.mds-sheet button:has-text("متابعة")', "«متابعة» إلى التأكيد")
             time.sleep(0.6)
@@ -1732,7 +1732,7 @@ def main():
             a.tap('.mds-sheet button:has-text("نعم، ألغِ الحجز")', "«نعم، ألغِ الحجز»")
             time.sleep(0.9)
             a.record("G-09", "إلغاء الحجز على خطوتيه", f"البطاقة: «{a.first_text('.mds-next-action-card')}»",
-                     a.has("أُلغي الحجز") and a.has("ألغيته أنت") and a.has("ألغى العميل الطلب"))
+                     a.has("أُلغي الحجز") and a.has("ألغيته أنت") and a.has("ألغى الزبون الطلب"))
             a.tap('.mds-context-bar button[aria-label*="رجوع"]', "رجوع إلى «حجوزاتي»")
             time.sleep(0.5)
             # «ألغِ الطلب» قبل رد السائق: خطوة واحدة بلا سبب (قرار 11) — B-20931.

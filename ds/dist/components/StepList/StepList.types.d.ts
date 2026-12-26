@@ -26,6 +26,7 @@ export interface StepListProps extends Omit<HTMLAttributes<HTMLOListElement>, 'c
     items: readonly StepListStep[];
     /** The list's name for screen readers («خطوات إنشاء الحساب»). */
     label: string;
+    marks?: boolean;
     /** React 19 ref-as-prop on the root element. */
     ref?: Ref<HTMLOListElement>;
 }

@@ -348,6 +348,9 @@ describe('FilterChips onCellOpen (P4.1 جدول 1ب, DIAGNOSIS #107)', () => {
     expect(onCellOpen).toHaveBeenCalledWith(SHEET_CELL);
     // never a dropdown from the sheet-path cell
     expect(screen.queryByRole('listbox')).toBeNull();
+    // أمر المالك 26/12: the arrow rides EVERY cell that opens a list or
+    // a sheet — the sheet cell carries its caret too (13-market S05/S07–S10).
+    expect(screen.getByRole('button', { name: `الموقع، ${ALL}` }).querySelector('.mds-filter-cell-caret')).not.toBeNull();
   });
 
   it('a cell with MORE THAN 15 options fires onCellOpen too (M-08 many/search)', () => {
