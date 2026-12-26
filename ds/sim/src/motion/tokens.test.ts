@@ -21,12 +21,16 @@ describe('رموز الحركة 8.1', () => {
     expect(MOTION.exit).toEqual({ xs: 80, sm: 120, md: 200, lg: 250 });
   });
 
-  it('المنحنيات الأربعة', () => {
+  it('المنحنيات السبع: الأصل الأربع وثلاث chart من chart-kit (30bbb8aab)', () => {
     expect(MOTION.ease).toEqual({
       micro: 'cubic-bezier(.22,1,.36,1)',
       exit: 'cubic-bezier(.4,0,1,1)',
       move: 'cubic-bezier(.65,0,.35,1)',
       linear: 'linear',
+      /* منحنيات الرسوم الثلاثة من chart-kit — القيم من tokens.json حرفياً. */
+      'chart-balance': 'cubic-bezier(.2, 0, 0, 1)',
+      'chart-draw': 'cubic-bezier(.5, 0, .2, 1)',
+      'chart-grow': 'cubic-bezier(.3, .9, .4, 1)',
     });
   });
 
@@ -61,7 +65,20 @@ describe('رموز الحركة 8.1', () => {
 
   it('تبدّل الأرقام والرسوم والمسار', () => {
     expect(MOTION.value).toEqual({ shift: 6, out: 120, in: 200, overlap: 60, flash: 800 });
-    expect(MOTION.chart).toEqual({ appear: 200, morph: 280, 'labels-in': 120 });
+    expect(MOTION.chart).toEqual({
+      appear: 200,
+      morph: 280,
+      'labels-in': 120,
+      /* مدد الرسوم السبعة من chart-kit (30bbb8aab) — القيم من
+         tokens.json حرفياً، بلا تقريب. */
+      balance: 480,
+      change: 600,
+      detail: 150,
+      grow: 900,
+      ring: 1000,
+      step: 80,
+      wave: 6000,
+    });
     expect(MOTION.track).toEqual({
       fill: 280,
       dot: 160,

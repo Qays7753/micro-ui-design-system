@@ -1,0 +1,5 @@
+TestingLibraryElementError: Unable to find an element with the text: أبلغ عن الإعلان. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m

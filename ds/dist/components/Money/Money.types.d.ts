@@ -21,10 +21,16 @@ import type { DataState } from '../../lib/types';
  * Money sizes (BRIEF 23.18 + القرار 85 §8): md = amount-row 16/24/600
  * (rows, debts), lg = number-lg 28/36/500 with digit tracking (large
  * figures outside Metric), hero = display-hero 40/48/500 (the «اسأل»
- * card's prominent value, MICRO-ASK-CHAT-1.0 §5.1 — one per card, and
- * the one step down when the number exceeds 7 خانات is number-lg).
+ * card's prominent value, MICRO-ASK-CHAT-1.0 §5.1 — one per card).
+ * §8-1: when the number exceeds 7 خانات («1,472.000») EVERY size steps
+ * down one step: md 16→14 (label-strong), lg 28→22 (title-section),
+ * hero 40→28 (number-lg).
+ * القرار 88 (بطاقات المال §6): `inherit` carries NO trio of its own —
+ * family, size, line and weight all come from the host slot (the money
+ * TILE's band container sets them); the money tiles' six band sizes are
+ * host CSS, so the size ladder here stays three trios + the escape.
  */
-export type MoneySize = 'md' | 'lg' | 'hero';
+export type MoneySize = 'md' | 'lg' | 'hero' | 'inherit';
 /**
  * Money data states (BRIEF 8: a missing value shows «—», a loading one the
  * gray skeleton — never a zero). `error`/`empty` do not apply to a bare
@@ -75,10 +81,27 @@ export interface MoneyProps extends HTMLAttributes<HTMLSpanElement> {
      *  first, then unknown, then the missing «—», then the value. */
     unknown?: boolean;
     /** md (default) = amount-row; lg = number-lg with digit tracking
-     *  (BRIEF 5.3); hero = display-hero 40 («اسأل» card §5.1). §8 fix 1:
-     *  a number above 7 خانات shrinks ONE step (lg → 22, hero → 28) and
-     *  never leaves its tile. */
+     *  (BRIEF 5.3); hero = display-hero 40 («اسأل» card §5.1); inherit =
+     *  the host slot's own trio (القرار 88 §6 — the money tiles' band).
+     *  §8 fix 1: a number above 7 خانات shrinks ONE step (lg → 22, hero →
+     *  28) and never leaves its tile. */
     size?: MoneySize;
+    /** القرار 88 (بطاقات المال §6 + §2.3 «هذا الأسبوع»): 'small' renders
+     *  the fils (with their leading dot) at 68% of the amount's size,
+     *  weight 500 and 90% opacity — «جزء من المبلغ», ONE color with the
+     *  sign and the dinars in every state (§5's text-secondary rest for
+     *  the ordinary number's fils steps aside here; the opacity carries
+     *  the lightness). For the money tiles and «هذا الأسبوع»'s card
+     *  ALONE; the default keeps decision 85 §5's own rule. */
+    fils?: 'default' | 'small';
+    /** §2.1 (MICRO-MONEY-3.0 — البند 191): 'shown' (the default) renders
+     *  the unit «د» after the number; 'none' drops the VISUAL unit alone
+     *  — the day-header totals in «الحركات» read «دخل 12.500» with no «د»
+     *  — and it drops it in every visual state (the hidden bullets render
+     *  «••••» alone). The reader keeps the full words WITH the currency
+     *  from formatMoney (23.17 — the visual drop is not a reader drop);
+     *  the missing «—» never carried a unit anyway (§3.1). */
+    unit?: 'shown' | 'none';
     /** loading renders the skeleton block and sets aria-busy (BRIEF 8, 23.17). */
     state?: MoneyState;
     /** Disabled look: disabled-fg text (BRIEF 23.2). */

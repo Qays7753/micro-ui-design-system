@@ -1,0 +1,212 @@
+/**
+ * ChartBalance.css — منقول من MICRO-FINANCE-WEEK.html.
+ * الميزان 220 × 126: نصف القطر 92، والسمك 18، والأطراف مدوّرة.
+ */
+.mds-chart-kit-card.mds-chart-balance {
+  padding: var(--mds-space-12, 12px) var(--mds-space-16, 16px) var(--mds-space-16, 16px);
+  border: 1px solid var(--mds-color-surface-edge, #D5DCE0);
+}
+
+.mds-chart-balance-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: var(--mds-size-touch-min, 48px);
+}
+
+.mds-chart-balance-title {
+  margin: 0;
+  font-size: var(--mds-type-title-card-size, 1.125rem);
+  font-weight: 600;
+  line-height: var(--mds-type-chart-balance-line, 1.75rem);
+}
+
+.mds-chart-balance-caption {
+  margin: 0;
+  color: var(--mds-color-text-secondary, #5B666C);
+  font-size: var(--mds-type-caption-size, .8125rem);
+  line-height: var(--mds-type-caption-line, 1.25rem);
+}
+
+.mds-chart-balance-steps {
+  display: flex;
+  flex: none;
+  margin-inline-end: calc(-1 * var(--mds-space-12, 12px));
+}
+
+.mds-chart-kit-card .mds-chart-balance-step {
+  display: grid;
+  place-items: center;
+  inline-size: var(--mds-size-touch-min, 48px);
+  block-size: var(--mds-size-touch-min, 48px);
+  border-radius: var(--mds-radius-md, 12px);
+}
+
+.mds-chart-kit-card .mds-chart-balance-step:disabled {
+  cursor: default;
+  opacity: .35;
+}
+
+.mds-chart-balance-arrow {
+  display: block;
+  inline-size: var(--mds-size-icon-20, 20px);
+  block-size: var(--mds-size-icon-20, 20px);
+}
+
+/* ── الميزان ── */
+.mds-chart-balance-scale {
+  position: relative;
+  margin-block-start: var(--mds-space-8, 8px);
+}
+
+.mds-chart-balance-art {
+  display: block;
+  inline-size: min(100%, var(--mds-size-chart-balance, 220px));
+  block-size: auto;
+  margin-inline: auto;
+}
+
+.mds-chart-balance-track,
+.mds-chart-balance-arc {
+  fill: none;
+  stroke-width: 18;
+  stroke-linecap: round;
+}
+
+.mds-chart-balance-track { stroke: var(--mds-color-track, #DDE2E6); }
+.mds-chart-balance-arc--income { stroke: var(--mds-role-money-in, #0E7550); }
+.mds-chart-balance-arc--expense { stroke: var(--mds-role-money-out, #1A5A66); }
+.mds-chart-balance-half { fill: var(--mds-color-text-secondary, #5B666C); }
+
+.mds-chart-balance-arc {
+  transition:
+    stroke-dasharray var(--mds-motion-chart-balance, 480ms) var(--mds-motion-ease-chart-balance, cubic-bezier(.2, 0, 0, 1)),
+    opacity var(--mds-motion-duration-sm, 200ms);
+}
+
+.mds-chart-balance-center {
+  position: absolute;
+  inset-block-end: var(--mds-space-4, 4px);
+  inset-inline: 0;
+  text-align: center;
+}
+
+.mds-chart-balance-center p {
+  margin: 0;
+}
+
+.mds-chart-balance-word {
+  color: var(--mds-color-text-secondary, #5B666C);
+  font-size: var(--mds-type-label-size, .875rem);
+  line-height: var(--mds-type-label-line, 1.25rem);
+}
+
+.mds-chart-balance-center--empty {
+  padding-block-end: var(--mds-layout-chart-balance-empty-gap, 14px);
+}
+
+.mds-chart-balance-center--empty .mds-chart-balance-word {
+  max-inline-size: var(--mds-size-chart-balance-empty, 5.25rem);
+  margin-inline: auto;
+}
+
+.mds-chart-balance-difference,
+.mds-chart-balance-amount {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mds-chart-balance-difference {
+  font-size: var(--mds-type-money-tile-amount-a-size, 1.625rem);
+  line-height: var(--mds-type-money-tile-amount-a-line, 2.125rem);
+}
+
+/* 10 آلاف فأكثر، ثم 100 ألف فأكثر. */
+.mds-chart-balance-difference--step-2 { font-size: var(--mds-type-title-section-size, 1.375rem); }
+.mds-chart-balance-difference--step-3 { font-size: var(--mds-type-number-17-size, 1.0625rem); }
+
+.mds-chart-balance--hidden .mds-chart-kit-number {
+  color: var(--mds-color-text-secondary, #5B666C);
+}
+
+/* ── دخل يميناً، وخرج يساراً ── */
+.mds-chart-balance-sides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: var(--mds-space-12, 12px) 0 0;
+  text-align: center;
+}
+
+.mds-chart-balance-side + .mds-chart-balance-side {
+  border-inline-start: 1px solid var(--mds-color-line-table, #E3E7EA);
+}
+
+.mds-chart-balance-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mds-layout-chart-legend-gap, 6px);
+  color: var(--mds-color-text-secondary, #5B666C);
+  font-size: var(--mds-type-caption-size, .8125rem);
+  line-height: var(--mds-type-caption-line, 1.25rem);
+}
+
+.mds-chart-balance-swatch {
+  flex: none;
+  inline-size: var(--mds-size-chart-balance-swatch, 10px);
+  block-size: var(--mds-size-chart-balance-swatch, 10px);
+  border-radius: var(--mds-radius-chart-swatch, 3px);
+}
+
+.mds-chart-balance-swatch--income { background-color: var(--mds-role-money-in, #0E7550); }
+.mds-chart-balance-swatch--expense { background-color: var(--mds-role-money-out, #1A5A66); }
+
+.mds-chart-balance-amount {
+  margin: 0;
+  font-size: var(--mds-type-chart-balance-amount-size, 1.25rem);
+  line-height: var(--mds-type-chart-balance-line, 1.75rem);
+}
+
+/* المليون فأكثر على هاتف 320. */
+@container (max-width: 285px) {
+  .mds-chart-balance-amount--step-3 { font-size: var(--mds-type-body-size, 1rem); }
+}
+
+/* الوحدة هنا بحجم ثابت 13، كما في كل مبالغ «المالية». */
+.mds-chart-balance .mds-chart-kit-unit {
+  display: inline-block; /* المسافة قبلها من الهامش وحده: 4. */
+  margin-inline-start: var(--mds-space-4, 4px);
+  color: var(--mds-color-text-secondary, #5B666C);
+  font-size: var(--mds-type-caption-size, .8125rem);
+  font-weight: 400;
+  opacity: 1;
+}
+
+/* ── الخط الكبير: الكلمة والفرق تحت الميزان، والمبلغان تحت بعضهما ── */
+@container (max-width: 13.5rem) {
+  .mds-chart-balance-center {
+    position: static;
+    padding: 0;
+  }
+
+  .mds-chart-balance-center--empty .mds-chart-balance-word {
+    max-inline-size: none;
+  }
+
+  .mds-chart-balance-sides {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--mds-space-12, 12px);
+  }
+
+  .mds-chart-balance-side + .mds-chart-balance-side {
+    padding-block-start: var(--mds-space-12, 12px);
+    border-block-start: 1px solid var(--mds-color-line-table, #E3E7EA);
+    border-inline-start: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-chart-balance-arc {
+    transition: none;
+  }
+}

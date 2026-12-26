@@ -91,3 +91,15 @@
 .mds-key-value-trailing {
   display: inline-flex;
 }
+
+/* هـ.3 (MICRO-VISUAL-POLISH-1.0): the two-column cell arrangement — the
+   pairs as P3-like CELLS in a two-column grid (the market's dealing-info
+   short values: التوصيل والدفع والحد الأدنى). The grid rides the root;
+   each pair keeps its own anatomy (the icon variant's icon + value cell,
+   the default's term-over-value cell). Row gap keeps the list's own
+   pair rhythm; the column gap is the surface's own 12. */
+.mds-key-value--cols-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--mds-layout-row-gap) var(--mds-space-12);
+}

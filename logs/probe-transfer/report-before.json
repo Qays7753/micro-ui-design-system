@@ -1,0 +1,476 @@
+{
+  "location-filter-360": {
+    "shot": "location-filter-360.png",
+    "viewport": {
+      "w": 360,
+      "h": 780
+    },
+    "scrollWidth": 360,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "shot-360": "account-settings-360.png",
+  "viewport-360": {
+    "w": 360,
+    "h": 780
+  },
+  "scrollWidth-360": 360,
+  "horizontalScroll-360": false,
+  "wideElements-360": [],
+  "location-filter-city-360": {
+    "shot": "location-filter-city-360.png",
+    "viewport": {
+      "w": 360,
+      "h": 780
+    },
+    "scrollWidth": 360,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "location-search-360": {
+    "shot": "location-search-360.png",
+    "viewport": {
+      "w": 360,
+      "h": 780
+    },
+    "scrollWidth": 360,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "more-360": {
+    "shot": "more-360.png",
+    "viewport": {
+      "w": 360,
+      "h": 780
+    },
+    "scrollWidth": 360,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "editor-step1-360": {
+    "shot": "editor-step1-360.png",
+    "viewport": {
+      "w": 360,
+      "h": 780
+    },
+    "scrollWidth": 360,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "categorypicker-360": {
+    "shot": "categorypicker-360.png",
+    "viewport": {
+      "w": 360,
+      "h": 780
+    },
+    "scrollWidth": 360,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "categorypicker-sub-360": {
+    "shot": "categorypicker-sub-360.png",
+    "viewport": {
+      "w": 360,
+      "h": 780
+    },
+    "scrollWidth": 360,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "editor-step2-360": {
+    "shot": "editor-step2-360.png",
+    "viewport": {
+      "w": 360,
+      "h": 780
+    },
+    "scrollWidth": 360,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "unitpicker-360": {
+    "shot": "unitpicker-360.png",
+    "viewport": {
+      "w": 360,
+      "h": 780
+    },
+    "scrollWidth": 360,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "location-picker-area-360": {
+    "shot": "location-picker-area-360.png",
+    "viewport": {
+      "w": 360,
+      "h": 780
+    },
+    "scrollWidth": 360,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "driver-prices-360": {
+    "shot": "driver-prices-360.png",
+    "viewport": {
+      "w": 360,
+      "h": 780
+    },
+    "scrollWidth": 360,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "driver-addprice-360": {
+    "shot": "driver-addprice-360.png",
+    "viewport": {
+      "w": 360,
+      "h": 780
+    },
+    "scrollWidth": 360,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "driver-toast-360": {
+    "shot": "driver-toast-360.png",
+    "viewport": {
+      "w": 360,
+      "h": 780
+    },
+    "scrollWidth": 360,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "reached-360": {
+    "shot": "reached-360.png",
+    "viewport": {
+      "w": 360,
+      "h": 780
+    },
+    "scrollWidth": 360,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "account-settings-360": {
+    "shot": "account-settings-360.png",
+    "viewport": {
+      "w": 360,
+      "h": 780
+    },
+    "scrollWidth": 360,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "location-filter-320": {
+    "shot": "location-filter-320.png",
+    "viewport": {
+      "w": 320,
+      "h": 780
+    },
+    "scrollWidth": 320,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "shot-320": "account-settings-320.png",
+  "viewport-320": {
+    "w": 320,
+    "h": 780
+  },
+  "scrollWidth-320": 320,
+  "horizontalScroll-320": false,
+  "wideElements-320": [],
+  "location-filter-city-320": {
+    "shot": "location-filter-city-320.png",
+    "viewport": {
+      "w": 320,
+      "h": 780
+    },
+    "scrollWidth": 320,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "location-search-320": {
+    "shot": "location-search-320.png",
+    "viewport": {
+      "w": 320,
+      "h": 780
+    },
+    "scrollWidth": 320,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "more-320": {
+    "shot": "more-320.png",
+    "viewport": {
+      "w": 320,
+      "h": 780
+    },
+    "scrollWidth": 320,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "editor-step1-320": {
+    "shot": "editor-step1-320.png",
+    "viewport": {
+      "w": 320,
+      "h": 780
+    },
+    "scrollWidth": 320,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "categorypicker-320": {
+    "shot": "categorypicker-320.png",
+    "viewport": {
+      "w": 320,
+      "h": 780
+    },
+    "scrollWidth": 320,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "categorypicker-sub-320": {
+    "shot": "categorypicker-sub-320.png",
+    "viewport": {
+      "w": 320,
+      "h": 780
+    },
+    "scrollWidth": 320,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "editor-step2-320": {
+    "shot": "editor-step2-320.png",
+    "viewport": {
+      "w": 320,
+      "h": 780
+    },
+    "scrollWidth": 320,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "unitpicker-320": {
+    "shot": "unitpicker-320.png",
+    "viewport": {
+      "w": 320,
+      "h": 780
+    },
+    "scrollWidth": 320,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "location-picker-area-320": {
+    "shot": "location-picker-area-320.png",
+    "viewport": {
+      "w": 320,
+      "h": 780
+    },
+    "scrollWidth": 348,
+    "horizontalScroll": true,
+    "wideElements": []
+  },
+  "driver-prices-320": {
+    "shot": "driver-prices-320.png",
+    "viewport": {
+      "w": 320,
+      "h": 780
+    },
+    "scrollWidth": 320,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "driver-addprice-320": {
+    "shot": "driver-addprice-320.png",
+    "viewport": {
+      "w": 320,
+      "h": 780
+    },
+    "scrollWidth": 320,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "driver-toast-320": {
+    "shot": "driver-toast-320.png",
+    "viewport": {
+      "w": 320,
+      "h": 780
+    },
+    "scrollWidth": 320,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "reached-320": {
+    "shot": "reached-320.png",
+    "viewport": {
+      "w": 320,
+      "h": 780
+    },
+    "scrollWidth": 320,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "account-settings-320": {
+    "shot": "account-settings-320.png",
+    "viewport": {
+      "w": 320,
+      "h": 780
+    },
+    "scrollWidth": 320,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "location-filter-360-200": {
+    "shot": "location-filter-360-200.png",
+    "viewport": {
+      "w": 360,
+      "h": 780
+    },
+    "scrollWidth": 360,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "shot-360-200": "account-settings-360-200.png",
+  "viewport-360-200": {
+    "w": 360,
+    "h": 780
+  },
+  "scrollWidth-360-200": 360,
+  "horizontalScroll-360-200": false,
+  "wideElements-360-200": [],
+  "location-filter-city-360-200": {
+    "shot": "location-filter-city-360-200.png",
+    "viewport": {
+      "w": 360,
+      "h": 780
+    },
+    "scrollWidth": 360,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "location-search-360-200": {
+    "shot": "location-search-360-200.png",
+    "viewport": {
+      "w": 360,
+      "h": 780
+    },
+    "scrollWidth": 360,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "more-360-200": {
+    "shot": "more-360-200.png",
+    "viewport": {
+      "w": 360,
+      "h": 780
+    },
+    "scrollWidth": 360,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "editor-step1-360-200": {
+    "shot": "editor-step1-360-200.png",
+    "viewport": {
+      "w": 360,
+      "h": 780
+    },
+    "scrollWidth": 360,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "categorypicker-360-200": {
+    "shot": "categorypicker-360-200.png",
+    "viewport": {
+      "w": 360,
+      "h": 780
+    },
+    "scrollWidth": 360,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "categorypicker-sub-360-200": {
+    "shot": "categorypicker-sub-360-200.png",
+    "viewport": {
+      "w": 360,
+      "h": 780
+    },
+    "scrollWidth": 360,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "editor-step2-360-200": {
+    "shot": "editor-step2-360-200.png",
+    "viewport": {
+      "w": 360,
+      "h": 780
+    },
+    "scrollWidth": 360,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "unitpicker-360-200": {
+    "shot": "unitpicker-360-200.png",
+    "viewport": {
+      "w": 360,
+      "h": 780
+    },
+    "scrollWidth": 360,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "location-picker-area-360-200": {
+    "shot": "location-picker-area-360-200.png",
+    "viewport": {
+      "w": 360,
+      "h": 780
+    },
+    "scrollWidth": 360,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "driver-prices-360-200": {
+    "shot": "driver-prices-360-200.png",
+    "viewport": {
+      "w": 360,
+      "h": 780
+    },
+    "scrollWidth": 360,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "driver-addprice-360-200": {
+    "shot": "driver-addprice-360-200.png",
+    "viewport": {
+      "w": 360,
+      "h": 780
+    },
+    "scrollWidth": 360,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "driver-toast-360-200": {
+    "shot": "driver-toast-360-200.png",
+    "viewport": {
+      "w": 360,
+      "h": 780
+    },
+    "scrollWidth": 360,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "reached-360-200": {
+    "shot": "reached-360-200.png",
+    "viewport": {
+      "w": 360,
+      "h": 780
+    },
+    "scrollWidth": 360,
+    "horizontalScroll": false,
+    "wideElements": []
+  },
+  "account-settings-360-200": {
+    "shot": "account-settings-360-200.png",
+    "viewport": {
+      "w": 360,
+      "h": 780
+    },
+    "scrollWidth": 360,
+    "horizontalScroll": false,
+    "wideElements": []
+  }
+}

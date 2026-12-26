@@ -35,7 +35,7 @@
 /* القرار 85 §5: «تحت الصفر» قبل زر الإخفاء في سطر «رصيدك» — a breath
    between the label, the badge and the toggle. */
 .mds-hero-header .mds-status-badge {
-  margin-inline-start: var(--mds-space-2xs);
+  margin-inline-start: var(--mds-space-2);
 }
 
 .mds-hero-header {

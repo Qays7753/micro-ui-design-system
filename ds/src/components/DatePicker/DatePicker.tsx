@@ -46,7 +46,6 @@ export function DatePicker({
   const [open, setOpen] = useState(false);
   const classes = [
     'mds-date-field',
-    state === 'error' ? 'mds-date-field--error' : '',
     disabled ? 'mds-date-field--disabled' : '',
     className,
   ]

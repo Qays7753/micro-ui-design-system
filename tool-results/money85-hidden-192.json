@@ -1,0 +1,71 @@
+{
+ "gray": "rgb(91, 102, 108)",
+ "hiddenHero": null,
+ "screens": {
+  "finance": {
+   "circles": 14,
+   "allGray": true,
+   "coloredMoney": 0,
+   "belowBadges": [],
+   "lossWords": []
+  },
+  "movements": {
+   "circles": 65,
+   "allGray": true,
+   "coloredMoney": 0,
+   "belowBadges": [],
+   "lossWords": []
+  },
+  "today": {
+   "circles": 1,
+   "allGray": true,
+   "coloredMoney": 0,
+   "belowBadges": [],
+   "lossWords": []
+  },
+  "indicators": {
+   "circles": 0,
+   "allGray": false,
+   "coloredMoney": 0,
+   "belowBadges": [],
+   "lossWords": []
+  },
+  "tools": {
+   "circles": 0,
+   "allGray": false,
+   "coloredMoney": 0,
+   "belowBadges": [],
+   "lossWords": []
+  },
+  "orders": {
+   "circles": 0,
+   "allGray": false,
+   "coloredMoney": 0,
+   "belowBadges": [],
+   "lossWords": []
+  },
+  "delivery": {
+   "circles": 0,
+   "allGray": false,
+   "coloredMoney": 0,
+   "belowBadges": [],
+   "lossWords": []
+  },
+  "balances": {
+   "circles": 1,
+   "allGray": true,
+   "coloredMoney": 0,
+   "belowBadges": [],
+   "lossWords": []
+  },
+  "market": {
+   "circles": 0,
+   "allGray": false,
+   "coloredMoney": 0,
+   "belowBadges": [],
+   "lossWords": []
+  }
+ },
+ "violations": [],
+ "pass": true
+}

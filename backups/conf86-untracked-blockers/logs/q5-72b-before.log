@@ -1,0 +1,8 @@
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+  [before] chromium v390 f130 owner:marketCategory: reached=True switcher=نعم(77px) name=كامل w=62
+  [before] chromium v390 f130 owner:movements: reached=True switcher=نعم(91px) name=مقصوص w=22
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+  [before] webkit v390 f130 owner:marketCategory: reached=True switcher=نعم(78px) name=كامل w=60
+  [before] webkit v390 f130 owner:movements: reached=True switcher=نعم(91px) name=مقصوص w=22
+
+BEFORE DONE: 4 cases, switcher present in 4 -> /home/z/my-project/reports/review-phone/q5-72b-before.json

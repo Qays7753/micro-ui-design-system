@@ -42,7 +42,7 @@ interface RoleRow {
 }
 
 const ROWS: readonly RoleRow[] = [
-  { mark: 'و', name: 'ورشة الياسمين للخياطة', role: 'owner', roleLabel: 'مالك' },
+  { mark: 'و', name: 'Zman Greens', role: 'owner', roleLabel: 'مالك' },
   { mark: 'ع', name: 'عمر الزعبي', role: 'driver', roleLabel: 'سائق' },
   { mark: 'م', name: 'مخبز الأصيل للجملة', role: 'supplier', roleLabel: 'مورد' },
   { mark: '', name: 'مراجعة المنصة', role: 'reviewer', roleLabel: 'مراجع', icon: true },

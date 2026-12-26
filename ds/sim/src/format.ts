@@ -14,6 +14,28 @@ export function filsToMoneyString(fils: number): string {
   return `${sign}${int}.${String(frac).padStart(3, '0')}`;
 }
 
+/** القرار 88 (بطاقات المال §2 — MICRO-MONEY-TILES-1.0): شريط حجم المبلغ
+ *  للصف كله — الأربعة (أو البطاقتين) بحجم واحد دائماً يحدده أطولها:
+ *  'a' حتى 9,999 د، و'b' حتى 99,999 د، و'c' فوقهما (المقاسات نفسها في
+ *  Tile.css — الحاوية الضيقة ≤310 تبدّلها وحدها)، والسالب من 1,000 د
+ *  فأكثر ينزل درجة (إشارة «−» تطيل العرض). المبالغ بالفلس كما في بيانات
+ *  المحاكاة كلها، والشريط الأعرض من الجميع يسود على الصف. */
+export type MoneyBand = 'a' | 'b' | 'c';
+
+export function moneyBandOf(amounts: readonly number[]): MoneyBand {
+  let worst: MoneyBand = 'a';
+  for (const fils of amounts) {
+    const abs = Math.abs(fils);
+    let band: MoneyBand = abs <= 9_999_999 ? 'a' : abs <= 99_999_999 ? 'b' : 'c';
+    if (fils < 0 && abs >= 1_000_000 && band !== 'c') {
+      band = band === 'a' ? 'b' : 'c';
+    }
+    if (band === 'c') return 'c';
+    if (band === 'b') worst = 'b';
+  }
+  return worst;
+}
+
 /** 24h 'HH:MM' → the addendum's 12-hour display with ص/م. */
 export function time12(time: string | null | undefined): string | null {
   if (!time) return null;
@@ -24,7 +46,10 @@ export function time12(time: string | null | undefined): string | null {
   const period = h < 12 ? 'ص' : 'م';
   h = h % 12;
   if (h === 0) h = 12;
-  return `${h}:${String(m).padStart(2, '0')} ${period}`;
+  // ب1-4 (بند 213 جولة المنسق): مسافة غير قابلة للكسر (U+00A0)
+  // بين الوقت وحرفه — «8:00 م» انكسرت على 320 في صفوف «قيّم»،
+  // والحرف لا يعيش وحده في سطر. المكان المشترك الوحيد لكل وقت.
+  return `${h}:${String(m).padStart(2, '0')}` + '\u00A0' + period;
 }
 
 /** ISO 'YYYY-MM-DD' → 'DD/MM/YYYY' (ف-ح4: صيغة كاملة بأرقام غربية 0–9).
@@ -79,4 +104,19 @@ export function displayToIso(display: string): string {
 export function isoToDisplay(iso: string): string {
   const [y, m, d] = iso.split('-');
   return `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y}`;
+}
+
+/**
+ * القرار 75(د): اسم اليوم العربي الكامل لرأس قسم اليوم في «الطلبات» حين
+ * يُختار يوماً غير اليوم («الخميس 24/12 · طلبان») — خريطة ثابتة بلا Intl
+ * (المحاكي يبقى حتمياً في كل بيئة). أسماء الأيام خارج رؤوس الأعمدة كانت
+ * محصورة بالقرار 36، وقرار 75(د) نفسه فتح هذا الرأس وحده.
+ */
+const WEEKDAYS_AR = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'] as const;
+
+export function weekdayAr(iso: string | null | undefined): string {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  return WEEKDAYS_AR[d.getDay()] ?? '';
 }

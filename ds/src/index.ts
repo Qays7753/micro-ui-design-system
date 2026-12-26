@@ -37,6 +37,7 @@ export * from './components/VoiceInput';
 export * from './components/SlideToConfirm';
 export * from './components/PriceTierBuilder';
 export * from './components/KeyValueList';
+export * from './components/BeforeAfter';
 export * from './components/DataTable';
 export * from './components/Disclosure';
 export * from './components/ActivityLog';
@@ -58,6 +59,10 @@ export * from './components/Button';
 export * from './components/IconButton';
 export * from './components/TextField';
 export * from './components/SegmentedControl';
+export * from './components/StepList';
+export * from './components/StartCard';
+export * from './components/StartArt';
+export * from './components/PhotoCrop';
 export * from './components/FilterChips';
 export * from './components/Surface';
 export * from './components/Well';
@@ -80,9 +85,14 @@ export * from './components/TabBar';
 export * from './components/PageHeader';
 export * from './components/SaveState';
 export * from './components/Toast';
+export * from './components/ToolRow';
 export * from './components/InlineBanner';
 export * from './components/EmptyState';
 export * from './components/Skeleton';
+/* R6 (القرار 93): حركة شعار مايكرو — نسخ حرفي من مرجع المنسق في
+ * docs/design-system/micro-r6؛ الثلاثة (MicroLogo وTip وWrite) ومعها
+ * captureMicroLogo وأنواعها، والحساب كله في src/lib/micro-logo. */
+export * from './components/MicroLogo';
 /* Domains (plan B, stage 5) — agent-2 components, one linking line (PLAN-B). */
 export * from './domains';
 
@@ -104,3 +114,12 @@ export type { PresenceState, PresenceApi, PresenceOpts } from './motion/use-pres
  * الطاشة الداخلة فتفتح ما تحتها. الدرع يبتلع كل نقرة بلا زوج هبوطها
  * على طبقتها (نمط شواهد Sheet #17 محصوراً بالطبقة). */
 export { useGhostClickShield } from './motion/use-ghost-click-shield';
+/* ح38 (جرد النقل — الجزء 5ج): خطاف سحب صف الإجراء المكشوف — انقل كما هو
+ * من المحاكاة (كان ds/sim/src/motion/useSwipeAction.ts)؛ قاعدة الإفلات
+ * §3.5-3 معه في motion/motion-math لأنه اعتماده الوحيد في المكتبة.
+ * عقد الواجهة نفسه: translateX وactionOpacity وsettle وactionPress
+ * وrowPress — المستدعي يكتب transition بقاعدة الإفلات (micro). */
+export { useSwipeAction, swipeTransitionStyle } from './motion/use-swipe-action';
+export type { SwipeActionOptions, SwipeBindings } from './motion/use-swipe-action';
+export { releaseDuration } from './motion/motion-math';
+export type { ReleaseInput } from './motion/motion-math';

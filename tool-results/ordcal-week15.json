@@ -1,0 +1,160 @@
+{
+ "states": {
+  "A_month": {
+   "scrollY": 0,
+   "maxScroll": 863,
+   "pageH": 1643,
+   "vh": 780,
+   "cal": {
+    "t": 112,
+    "b": 380,
+    "h": 268
+   },
+   "grid": {
+    "t": 112,
+    "b": 380,
+    "h": 268
+   },
+   "clip": "inset(0px)",
+   "isFoldWeek": false,
+   "hd": {
+    "t": 388,
+    "b": 448,
+    "h": 60
+   },
+   "rowCount": 15,
+   "firstRow": {
+    "t": 465,
+    "b": 537,
+    "h": 72
+   },
+   "lastRow": {
+    "t": 1473,
+    "b": 1545,
+    "h": 72
+   },
+   "lastRowVisible": false
+  },
+  "B_week_swipe_up": {
+   "scrollY": 176,
+   "maxScroll": 863,
+   "pageH": 1643,
+   "vh": 780,
+   "cal": {
+    "t": 112,
+    "b": 380,
+    "h": 268
+   },
+   "grid": {
+    "t": 112,
+    "b": 380,
+    "h": 268
+   },
+   "clip": "inset(0px 0px 176px)",
+   "isFoldWeek": true,
+   "hd": {
+    "t": 212,
+    "b": 272,
+    "h": 60
+   },
+   "rowCount": 15,
+   "firstRow": {
+    "t": 289,
+    "b": 361,
+    "h": 72
+   },
+   "lastRow": {
+    "t": 1297,
+    "b": 1369,
+    "h": 72
+   },
+   "lastRowVisible": false
+  },
+  "C_deep": {
+   "scrollY": 863,
+   "maxScroll": 863,
+   "pageH": 1643,
+   "vh": 780,
+   "cal": {
+    "t": 112,
+    "b": 380,
+    "h": 268
+   },
+   "grid": {
+    "t": 112,
+    "b": 380,
+    "h": 268
+   },
+   "clip": "inset(0px 0px 176px)",
+   "isFoldWeek": true,
+   "hd": {
+    "t": 204,
+    "b": 264,
+    "h": 60
+   },
+   "rowCount": 15,
+   "firstRow": {
+    "t": -398,
+    "b": -326,
+    "h": 72
+   },
+   "lastRow": {
+    "t": 610,
+    "b": 682,
+    "h": 72
+   },
+   "lastRowVisible": true
+  },
+  "D_swipe_down_top": {
+   "scrollY": 0,
+   "maxScroll": 863,
+   "pageH": 1643,
+   "vh": 780,
+   "cal": {
+    "t": 112,
+    "b": 380,
+    "h": 268
+   },
+   "grid": {
+    "t": 112,
+    "b": 380,
+    "h": 268
+   },
+   "clip": "inset(0px)",
+   "isFoldWeek": false,
+   "hd": {
+    "t": 388,
+    "b": 448,
+    "h": 60
+   },
+   "rowCount": 15,
+   "firstRow": {
+    "t": 465,
+    "b": 537,
+    "h": 72
+   },
+   "lastRow": {
+    "t": 1473,
+    "b": 1545,
+    "h": 72
+   },
+   "lastRowVisible": false
+  }
+ },
+ "summary": {
+  "foldAfterSwipeUp": true,
+  "listStartsUnderBand": {
+   "bandBottom": 204,
+   "hdTop": 212,
+   "firstRowTop": 289
+  },
+  "reachesLastOrder": true,
+  "lastRowAtMax": {
+   "t": 610,
+   "b": 682,
+   "h": 72
+  },
+  "rowsDisappearAtMonthEdge": false,
+  "swipeDownRestoresMonth": true
+ }
+}

@@ -1,0 +1,462 @@
+{
+  "chromium": {
+    "360@100": {
+      "shown": {
+        "unitNone": {
+          "visual": "12.500",
+          "color": "rgb(14, 117, 80)",
+          "size": "16px",
+          "hasIn": true,
+          "hasOut": false,
+          "hasHidden": false,
+          "hasUnitEl": false,
+          "reader": "دخل 12 دينار و500 فلس"
+        },
+        "outNone": {
+          "visual": "3.250",
+          "color": "rgb(26, 90, 102)",
+          "size": "16px",
+          "hasIn": false,
+          "hasOut": true,
+          "hasHidden": false,
+          "hasUnitEl": false,
+          "reader": "خرج 3 دينار و250 فلس"
+        },
+        "metricNodeMoney": {
+          "visual": "980.000د",
+          "color": "rgb(14, 117, 80)",
+          "size": "28px",
+          "hasIn": true,
+          "hasOut": false,
+          "hasHidden": false,
+          "hasUnitEl": true,
+          "reader": "دخل 980 دينار"
+        },
+        "metricNodeWhole": false,
+        "metricNodeSwap": false,
+        "plainMoney": {
+          "visual": "18.000د",
+          "color": "rgb(16, 23, 25)",
+          "size": "16px",
+          "hasIn": false,
+          "hasOut": false,
+          "hasHidden": false,
+          "hasUnitEl": true,
+          "reader": "18 دينار"
+        },
+        "dirMoney": {
+          "visual": "275.750د",
+          "color": "rgb(14, 117, 80)",
+          "size": "16px",
+          "hasIn": true,
+          "hasOut": false,
+          "hasHidden": false,
+          "hasUnitEl": true,
+          "reader": "دخل 275 دينار و750 فلس"
+        }
+      },
+      "hidden": {
+        "unitNone": {
+          "visual": "••••",
+          "color": "rgb(91, 102, 108)",
+          "size": "16px",
+          "hasIn": false,
+          "hasOut": false,
+          "hasHidden": true,
+          "hasUnitEl": false,
+          "reader": "المبلغ مخفي"
+        },
+        "outNone": {
+          "visual": "••••",
+          "color": "rgb(91, 102, 108)",
+          "size": "16px",
+          "hasIn": false,
+          "hasOut": false,
+          "hasHidden": true,
+          "hasUnitEl": false,
+          "reader": "المبلغ مخفي"
+        },
+        "metricNodeMoney": {
+          "visual": "••••د",
+          "color": "rgb(91, 102, 108)",
+          "size": "28px",
+          "hasIn": false,
+          "hasOut": false,
+          "hasHidden": true,
+          "hasUnitEl": true,
+          "reader": "المبلغ مخفي"
+        },
+        "metricNodeWhole": false,
+        "metricNodeSwap": false,
+        "plainMoney": {
+          "visual": "••••د",
+          "color": "rgb(91, 102, 108)",
+          "size": "16px",
+          "hasIn": false,
+          "hasOut": false,
+          "hasHidden": true,
+          "hasUnitEl": true,
+          "reader": "المبلغ مخفي"
+        },
+        "dirMoney": {
+          "visual": "••••د",
+          "color": "rgb(91, 102, 108)",
+          "size": "16px",
+          "hasIn": false,
+          "hasOut": false,
+          "hasHidden": true,
+          "hasUnitEl": true,
+          "reader": "المبلغ مخفي"
+        },
+        "metricBlock": {
+          "metricHiddenBlock": false
+        },
+        "clicked": true
+      }
+    },
+    "320@200": {
+      "shown": {
+        "unitNone": {
+          "visual": "12.500",
+          "color": "rgb(14, 117, 80)",
+          "size": "32px",
+          "hasIn": true,
+          "hasOut": false,
+          "hasHidden": false,
+          "hasUnitEl": false,
+          "reader": "دخل 12 دينار و500 فلس"
+        },
+        "outNone": {
+          "visual": "3.250",
+          "color": "rgb(26, 90, 102)",
+          "size": "32px",
+          "hasIn": false,
+          "hasOut": true,
+          "hasHidden": false,
+          "hasUnitEl": false,
+          "reader": "خرج 3 دينار و250 فلس"
+        },
+        "metricNodeMoney": {
+          "visual": "980.000د",
+          "color": "rgb(14, 117, 80)",
+          "size": "56px",
+          "hasIn": true,
+          "hasOut": false,
+          "hasHidden": false,
+          "hasUnitEl": true,
+          "reader": "دخل 980 دينار"
+        },
+        "metricNodeWhole": false,
+        "metricNodeSwap": false,
+        "plainMoney": {
+          "visual": "18.000د",
+          "color": "rgb(16, 23, 25)",
+          "size": "32px",
+          "hasIn": false,
+          "hasOut": false,
+          "hasHidden": false,
+          "hasUnitEl": true,
+          "reader": "18 دينار"
+        },
+        "dirMoney": {
+          "visual": "275.750د",
+          "color": "rgb(14, 117, 80)",
+          "size": "32px",
+          "hasIn": true,
+          "hasOut": false,
+          "hasHidden": false,
+          "hasUnitEl": true,
+          "reader": "دخل 275 دينار و750 فلس"
+        }
+      },
+      "hidden": {
+        "unitNone": {
+          "visual": "••••",
+          "color": "rgb(91, 102, 108)",
+          "size": "32px",
+          "hasIn": false,
+          "hasOut": false,
+          "hasHidden": true,
+          "hasUnitEl": false,
+          "reader": "المبلغ مخفي"
+        },
+        "outNone": {
+          "visual": "••••",
+          "color": "rgb(91, 102, 108)",
+          "size": "32px",
+          "hasIn": false,
+          "hasOut": false,
+          "hasHidden": true,
+          "hasUnitEl": false,
+          "reader": "المبلغ مخفي"
+        },
+        "metricNodeMoney": {
+          "visual": "••••د",
+          "color": "rgb(91, 102, 108)",
+          "size": "56px",
+          "hasIn": false,
+          "hasOut": false,
+          "hasHidden": true,
+          "hasUnitEl": true,
+          "reader": "المبلغ مخفي"
+        },
+        "metricNodeWhole": false,
+        "metricNodeSwap": false,
+        "plainMoney": {
+          "visual": "••••د",
+          "color": "rgb(91, 102, 108)",
+          "size": "32px",
+          "hasIn": false,
+          "hasOut": false,
+          "hasHidden": true,
+          "hasUnitEl": true,
+          "reader": "المبلغ مخفي"
+        },
+        "dirMoney": {
+          "visual": "••••د",
+          "color": "rgb(91, 102, 108)",
+          "size": "32px",
+          "hasIn": false,
+          "hasOut": false,
+          "hasHidden": true,
+          "hasUnitEl": true,
+          "reader": "المبلغ مخفي"
+        },
+        "metricBlock": {
+          "metricHiddenBlock": false
+        },
+        "clicked": true
+      }
+    }
+  },
+  "webkit": {
+    "360@100": {
+      "shown": {
+        "unitNone": {
+          "visual": "12.500",
+          "color": "rgb(14, 117, 80)",
+          "size": "16px",
+          "hasIn": true,
+          "hasOut": false,
+          "hasHidden": false,
+          "hasUnitEl": false,
+          "reader": "دخل 12 دينار و500 فلس"
+        },
+        "outNone": {
+          "visual": "3.250",
+          "color": "rgb(26, 90, 102)",
+          "size": "16px",
+          "hasIn": false,
+          "hasOut": true,
+          "hasHidden": false,
+          "hasUnitEl": false,
+          "reader": "خرج 3 دينار و250 فلس"
+        },
+        "metricNodeMoney": {
+          "visual": "980.000د",
+          "color": "rgb(14, 117, 80)",
+          "size": "28px",
+          "hasIn": true,
+          "hasOut": false,
+          "hasHidden": false,
+          "hasUnitEl": true,
+          "reader": "دخل 980 دينار"
+        },
+        "metricNodeWhole": false,
+        "metricNodeSwap": false,
+        "plainMoney": {
+          "visual": "18.000د",
+          "color": "rgb(16, 23, 25)",
+          "size": "16px",
+          "hasIn": false,
+          "hasOut": false,
+          "hasHidden": false,
+          "hasUnitEl": true,
+          "reader": "18 دينار"
+        },
+        "dirMoney": {
+          "visual": "275.750د",
+          "color": "rgb(14, 117, 80)",
+          "size": "16px",
+          "hasIn": true,
+          "hasOut": false,
+          "hasHidden": false,
+          "hasUnitEl": true,
+          "reader": "دخل 275 دينار و750 فلس"
+        }
+      },
+      "hidden": {
+        "unitNone": {
+          "visual": "••••",
+          "color": "rgb(91, 102, 108)",
+          "size": "16px",
+          "hasIn": false,
+          "hasOut": false,
+          "hasHidden": true,
+          "hasUnitEl": false,
+          "reader": "المبلغ مخفي"
+        },
+        "outNone": {
+          "visual": "••••",
+          "color": "rgb(91, 102, 108)",
+          "size": "16px",
+          "hasIn": false,
+          "hasOut": false,
+          "hasHidden": true,
+          "hasUnitEl": false,
+          "reader": "المبلغ مخفي"
+        },
+        "metricNodeMoney": {
+          "visual": "••••د",
+          "color": "rgb(91, 102, 108)",
+          "size": "28px",
+          "hasIn": false,
+          "hasOut": false,
+          "hasHidden": true,
+          "hasUnitEl": true,
+          "reader": "المبلغ مخفي"
+        },
+        "metricNodeWhole": false,
+        "metricNodeSwap": false,
+        "plainMoney": {
+          "visual": "••••د",
+          "color": "rgb(91, 102, 108)",
+          "size": "16px",
+          "hasIn": false,
+          "hasOut": false,
+          "hasHidden": true,
+          "hasUnitEl": true,
+          "reader": "المبلغ مخفي"
+        },
+        "dirMoney": {
+          "visual": "••••د",
+          "color": "rgb(91, 102, 108)",
+          "size": "16px",
+          "hasIn": false,
+          "hasOut": false,
+          "hasHidden": true,
+          "hasUnitEl": true,
+          "reader": "المبلغ مخفي"
+        },
+        "metricBlock": {
+          "metricHiddenBlock": false
+        },
+        "clicked": true
+      }
+    },
+    "320@200": {
+      "shown": {
+        "unitNone": {
+          "visual": "12.500",
+          "color": "rgb(14, 117, 80)",
+          "size": "32px",
+          "hasIn": true,
+          "hasOut": false,
+          "hasHidden": false,
+          "hasUnitEl": false,
+          "reader": "دخل 12 دينار و500 فلس"
+        },
+        "outNone": {
+          "visual": "3.250",
+          "color": "rgb(26, 90, 102)",
+          "size": "32px",
+          "hasIn": false,
+          "hasOut": true,
+          "hasHidden": false,
+          "hasUnitEl": false,
+          "reader": "خرج 3 دينار و250 فلس"
+        },
+        "metricNodeMoney": {
+          "visual": "980.000د",
+          "color": "rgb(14, 117, 80)",
+          "size": "56px",
+          "hasIn": true,
+          "hasOut": false,
+          "hasHidden": false,
+          "hasUnitEl": true,
+          "reader": "دخل 980 دينار"
+        },
+        "metricNodeWhole": false,
+        "metricNodeSwap": false,
+        "plainMoney": {
+          "visual": "18.000د",
+          "color": "rgb(16, 23, 25)",
+          "size": "32px",
+          "hasIn": false,
+          "hasOut": false,
+          "hasHidden": false,
+          "hasUnitEl": true,
+          "reader": "18 دينار"
+        },
+        "dirMoney": {
+          "visual": "275.750د",
+          "color": "rgb(14, 117, 80)",
+          "size": "32px",
+          "hasIn": true,
+          "hasOut": false,
+          "hasHidden": false,
+          "hasUnitEl": true,
+          "reader": "دخل 275 دينار و750 فلس"
+        }
+      },
+      "hidden": {
+        "unitNone": {
+          "visual": "••••",
+          "color": "rgb(91, 102, 108)",
+          "size": "32px",
+          "hasIn": false,
+          "hasOut": false,
+          "hasHidden": true,
+          "hasUnitEl": false,
+          "reader": "المبلغ مخفي"
+        },
+        "outNone": {
+          "visual": "••••",
+          "color": "rgb(91, 102, 108)",
+          "size": "32px",
+          "hasIn": false,
+          "hasOut": false,
+          "hasHidden": true,
+          "hasUnitEl": false,
+          "reader": "المبلغ مخفي"
+        },
+        "metricNodeMoney": {
+          "visual": "••••د",
+          "color": "rgb(91, 102, 108)",
+          "size": "56px",
+          "hasIn": false,
+          "hasOut": false,
+          "hasHidden": true,
+          "hasUnitEl": true,
+          "reader": "المبلغ مخفي"
+        },
+        "metricNodeWhole": false,
+        "metricNodeSwap": false,
+        "plainMoney": {
+          "visual": "••••د",
+          "color": "rgb(91, 102, 108)",
+          "size": "32px",
+          "hasIn": false,
+          "hasOut": false,
+          "hasHidden": true,
+          "hasUnitEl": true,
+          "reader": "المبلغ مخفي"
+        },
+        "dirMoney": {
+          "visual": "••••د",
+          "color": "rgb(91, 102, 108)",
+          "size": "32px",
+          "hasIn": false,
+          "hasOut": false,
+          "hasHidden": true,
+          "hasUnitEl": true,
+          "reader": "المبلغ مخفي"
+        },
+        "metricBlock": {
+          "metricHiddenBlock": false
+        },
+        "clicked": true
+      }
+    }
+  }
+}

@@ -1,0 +1,162 @@
+/*
+ * Surface.css — BRIEF 9.2 + 23.1(5) + 23.19 + 23.21. Every value is a token
+ * reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-surface {
+  box-sizing: border-box;
+  /* 23.20's floor (size.surface-min-width 320) CAPPED by the container:
+     min() never exceeds 100% of the containing block, so a surface
+     inside a narrow container (a 240–280px sheet body — the
+     VISUAL-REVIEW-B items 1-2 breakage: AskComputedResult,
+     DecisionCard, DriverApprovalCard pushed off-screen by up to 60px,
+     and part of the lab's horizontal scroll) rests AT the container's
+     width instead of overflowing it. Where the container allows it
+     the floor still applies — the normal screens are unchanged. */
+  min-width: min(var(--mds-size-surface-min-width), 100%);
+  padding: var(--mds-layout-surface-padding-phone);
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-lg);
+  /* 9.2: بلا ظل — separation is border + spacing, never elevation. */
+  box-shadow: none;
+}
+
+/* Tablet: padding 20 (9.2; breakpoint.tablet-min = 744 at the 16px root
+   = 46.5rem). A CSS @media condition cannot reference custom properties
+   (var() is unresolved there — verified in Chromium/WebKit), so the
+   breakpoint is expressed in rem: gate-clean (ds-raw-values flags px only)
+   and zoom-correct — if the app scales the root font, the breakpoint
+   scales with the type. */
+@media (min-width: 46.5rem) {
+  .mds-surface {
+    padding: var(--mds-layout-surface-padding-tablet);
+  }
+}
+
+/* The focus surface (VISUAL-REVIEW-1.0 ق1 + ج2, unit أ14): ONE per screen,
+   on the top needs-you/now section of a hub screen. The background rides
+   role.surface-focus (brand-selected-bg — a middle step between white and
+   brand-anchor); the hairline border rides color.surface-focus-edge
+   because brand-selected-bg is 1.02:1 against canvas — without
+   the edge the surface reads as nothing. Allowed: «مشروعي الآن»، «المالية»،
+   «الطلبات»، «التوصيل» tops. Forbidden: data lists, history, creation
+   sheets, tiles, the empty surface. Inside it the secondary Button rides
+   mode="focus" (its own CSS) and EntityMark takes entity-bg-canvas
+   (EntityMark.css's own descendant rule). */
+.mds-surface--focus {
+  background-color: var(--mds-role-surface-focus);
+  border-color: var(--mds-color-surface-focus-edge);
+}
+
+/* A pressable focus surface presses to role.surface-focus-pressed
+   (brand-selected-pressed) — the focus pair, not the neutral
+   surface-pressed. */
+.mds-surface--focus.mds-surface--pressable:active {
+  background-color: var(--mds-role-surface-focus-pressed);
+}
+
+/* List mode (23.1(5)): vertical padding 8, inline padding 0 — the rows
+   carry their own 16. */
+.mds-surface--list {
+  padding-block: var(--mds-layout-list-surface-padding-block);
+  padding-inline: 0;
+}
+
+/* القرار 75(أ) — الخط الشعري الداخلي: between the rows of a LIST
+   surface ALONE (One UI/HIG's own group divider): border.hairline in
+   color.line-table, drawn by the SECOND row of every consecutive ROW
+   pair — so nothing sits above the first row, nothing after the last
+   (no line belongs to a lone row), and nothing anywhere else: cards
+   keep their border+spacing separation, non-row children (a group's
+   sub-header, a well) never draw one, and regular surfaces stay
+   untouched. The line starts AFTER the row's lead — at the TEXT's own
+   start (layout.row-padding-inline + the lead's width + its gap) and
+   never under the mark/icon: each row KNOWS its own lead and carries
+   --mds-row-divider-lead itself (the row-divider-inset token pair
+   44/20 is the lead's width half; the rows compose it with row-gap —
+   mark rows calc(inset-44 + gap), icon rows calc(inset-20 + gap),
+   bare rows 0). The line ends at the row's content end (one
+   row-padding-inline short of the edge) — content to content, never
+   edge to edge, so the surface still reads as ONE group. ::before
+   paints the line: no DOM node, so row FLIP measuring never sees it;
+   the paint rides above the pressed background (surface-pressed), and
+   inset-inline-start flips with the direction (RTL native). */
+.mds-surface--list > [data-ds-row] + [data-ds-row] {
+  /* The ::before's containing block — every row that draws a divider
+     gets it (rows have no absolutely positioned children of their
+     own; the rows that DO — OrderRow — already carry it). */
+  position: relative;
+}
+
+.mds-surface--list > [data-ds-row] + [data-ds-row]::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: calc(
+    var(--mds-layout-row-padding-inline) + var(--mds-row-divider-lead, 0px)
+  );
+  inline-size: calc(
+    100% - 2 * var(--mds-layout-row-padding-inline) - var(--mds-row-divider-lead, 0px)
+  );
+  border-top: var(--mds-border-hairline) solid var(--mds-color-line-table);
+  pointer-events: none;
+}
+
+/* Header: the optional title-card + one action (9.2, 23.21). */
+.mds-surface-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-12);
+  margin-block-end: var(--mds-space-12);
+}
+
+.mds-surface-title {
+  margin: 0;
+  font-family: var(--mds-type-title-card-font);
+  font-size: var(--mds-type-title-card-size);
+  line-height: var(--mds-type-title-card-line);
+  font-weight: var(--mds-type-title-card-weight);
+  color: var(--mds-color-text-primary);
+}
+
+.mds-surface-action {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+/* Pressable surface (23.2: Surface القابلة للضغط) — البند 154: the
+   component itself now owns the contract through `onPress` (ج.1
+   «رصيدك» — والسطح كله يفتح المالية): scale(.98) + the neutral
+   surface-pressed fill (the ROLE — pressed-on-surface, not the raw
+   color); the app's own --pressable class usage keeps working. */
+.mds-surface--pressable {
+  cursor: pointer;
+  transition: background-color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro),
+              transform var(--mds-motion-duration-press) ease-out;
+}
+
+.mds-surface--pressable:active,
+.mds-surface--pressable.mds-surface--pressed {
+  background-color: var(--mds-role-pressed-on-surface);
+  transform: scale(0.98);
+}
+
+/* البند 154 (check 22): the pressable surface reaches the keyboard and
+   shows its ring — the shared focus-role pair. */
+.mds-surface--pressable:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-surface--pressable {
+    transition: none;
+  }
+
+  .mds-surface--pressable:active,
+  .mds-surface--pressable.mds-surface--pressed {
+    transform: none;
+  }
+}

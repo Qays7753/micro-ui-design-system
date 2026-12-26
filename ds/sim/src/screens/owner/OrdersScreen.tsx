@@ -179,8 +179,14 @@ export function OrdersScreen() {
    * «الوضع أسبوع» يُقرأ قبل تغيير اليوم لا بعده: isWeek آخر قيمة
    * عاشها التمرير، والوضع الراهن للشبكة قبل الالتزام. أول تركيب
    * (فتح الشاشة/الرجوع إليها) لا ينقض شيئاً — ت9 يعيد المكان (م8). */
+  /* البند 212ج: إسناد المرجع أثناء الرسم ممنوع (react-compiler) —
+     المزامنة في useLayoutEffect قبل أثر selected (ترتيب الإعلان) فلا
+     يتغير المعنى: عند تغير fold وselected معاً في الإطار نفسه تسبق
+     المزامنةُ الأثرَ فيرى القيمة الجديدة كما كان. */
   const foldRef = useRef(fold);
-  foldRef.current = fold;
+  useLayoutEffect(() => {
+    foldRef.current = fold;
+  }, [fold]);
   const selectedSnapRef = useRef<string | null>(null);
   useLayoutEffect(() => {
     if (selectedSnapRef.current === null) {
@@ -685,16 +691,18 @@ export function OrdersScreen() {
           label="حُذف من المتتبّع"
           onDismiss={toastExit.dismiss}
           trailing={
-            <button
-              type="button"
-              className="sim-toast-undo"
-              onClick={() => {
+            /* 1ج (الجزء 3، بند 1): زر التراجع من المكتبة (text/sm) —
+             * مقعد التوست يملك on-dark فالشكل كما هو. */
+            <Button
+              variant="text"
+              size="sm"
+              onPress={() => {
                 dispatch({ type: 'order/retrack', id: detrackToast });
                 setDetrackToast(null);
               }}
             >
               تراجع
-            </button>
+            </Button>
           }
           className={toastExit.closing ? 'mds-toast--closing' : undefined}
         />

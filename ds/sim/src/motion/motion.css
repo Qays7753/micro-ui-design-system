@@ -440,48 +440,15 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
   border: 0;
 }
 
-/* ح26 — شيم «وصل هنا»: المكتبة (1.7 ت12) تُضاء بـbrand-selected-bg وتلاشٍ
-   1200 واحد؛ الملحق: brand-selected-pressed بثبات ثم تلاشٍ — فريكونت
-   200+600 ورير 400+800 وتقليل الحركة 1000+150 (تعارض 12). حركتان
-   متتاليتان من الرموز بلا نسب خام. عند النقل تتحدث ObjectRow.css نفسها. */
-@keyframes sim-landed-hold {
-  from {
-    background-color: var(--mds-color-brand-selected-pressed);
-  }
-  to {
-    background-color: var(--mds-color-brand-selected-pressed);
-  }
-}
-
-@keyframes sim-landed-fade {
-  from {
-    background-color: var(--mds-color-brand-selected-pressed);
-  }
-  to {
-    background-color: transparent;
-  }
-}
-
-[data-ds-motion-tier] .mds-object-row--landed {
-  animation: sim-landed-hold calc(var(--ds-motion-landed-frequent-hold) * var(--ds-motion-scale))
-      linear both,
-    sim-landed-fade calc(var(--ds-motion-landed-frequent-fade) * var(--ds-motion-scale))
-      ease-out calc(var(--ds-motion-landed-frequent-hold) * var(--ds-motion-scale)) both;
-}
-
-[data-ds-motion-tier][data-sim-landed='rare'] .mds-object-row--landed {
-  animation: sim-landed-hold calc(var(--ds-motion-landed-rare-hold) * var(--ds-motion-scale))
-      linear both,
-    sim-landed-fade calc(var(--ds-motion-landed-rare-fade) * var(--ds-motion-scale)) ease-out
-      calc(var(--ds-motion-landed-rare-hold) * var(--ds-motion-scale)) both;
-}
-
-[data-ds-motion-reduced='true'] .mds-object-row--landed {
-  animation: sim-landed-hold
-      calc(var(--ds-motion-landed-reduced-hold) * var(--ds-motion-scale)) linear both,
-    sim-landed-fade calc(var(--ds-motion-landed-reduced-fade) * var(--ds-motion-scale)) ease-out
-      calc(var(--ds-motion-landed-reduced-hold) * var(--ds-motion-scale)) both;
-}
+/* ح26 — «وصل هنا» (الجزء 2ج2، 24/12/2026): حُسم بالتاريخ — القرار 20
+   (DESIGN-STANDARD-4.0، 2026-12-11: motion.landed.color =
+   brand-signal-tint بدل brand-selected-pressed ويحل محل قيمة ملحق
+   الحركة 8.1) أحدث من قيمة الملحق ح26 (2026-11-28). المعتمد
+   brand-signal-tint، وهو في المكتبة وحدها منذ A10 (ds/src/motion/
+   motion.css: mds-landed-hold/mds-landed-fade بـdata-ds-landed،
+   واختبار ObjectRow يثبّت اللون). نسخة المحاكاة هذه (sim-landed-*
+   بلون الملحق الأقدم، تسلسلها الأوقات نفسها من الرموز) حُذفت —
+   فالصفوف والمختبر يضيئان بقواعد المكتبة مثل تطبيق Micro تماماً. */
 
 /* ح27 — Toast: النقل (الجزء 2، بعد الورقة): الدخول (opacity+رفع 16 في
    toast.in 200 ميكرو) والخروج (تلاشٍ toast.out 120 exit على صنف طور
@@ -1069,28 +1036,11 @@ html[data-sim-motion='off'] .ds-motion-root :not(.mds-button-spinner):not(.mds-b
   }
 }
 
-/* بلاطة AskButton وتسمية «اسأل» مخفيتان طوال الطبقة (ق1: الزر الهدف
-   مخفي حتى النهاية): البلاطة opacity 0→1 في xs عند 880 (ح33: 240–360)،
-   والتسمية opacity 0→1 في sm بعد 1000 — الصفات على غلاف الزر من الأداة.
-   الزر نفسه الآن مكوّن المكتبة (‎.mds-ask-button‎) — الانتقال على أصنافه. */
-[data-sim-ask-tile][data-sim-ask-tile-in='hidden'] .mds-ask-button {
-  opacity: 0;
-}
-
-[data-sim-ask-tile][data-sim-ask-tile-in='enter'] .mds-ask-button {
-  animation: ds-ask-tile-in var(--ds-motion-duration-xs, 120ms) var(--ds-motion-ease-micro, ease) both;
-}
-
-@keyframes ds-ask-tile-in {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
+/* بلاطة AskButton: حركة دخولها (hidden/enter) نُقلت إلى المكتبة كما هي
+   (ds/src/motion/motion.css — عقد data-ds-ask-tile-in على أي سلف للزر)
+   فتصل مايكرو مع المكوّن، وحُذفت من هنا (نقل التصليح — AskButton).
+   تسمية «اسأل» (تليها) بقاؤها هنا: توقيتها من طبقة الوصول نفسها
+   (بعد 1000 — ح32 وحدها) والبلاطة 40 بلا تسمية في المرساة الحالية. */
 [data-sim-ask-tile][data-sim-ask-label-in='enter'] .mds-ask-label {
   animation: ds-ask-label-in var(--ds-motion-duration-sm, 200ms) var(--ds-motion-ease-micro, ease) both;
 }

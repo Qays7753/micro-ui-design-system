@@ -184,6 +184,14 @@ const ICONS = [
   { semantic: 'share', phosphor: 'share-network', weights: ['regular'], size: 24, flip: false },
   { semantic: 'filters', phosphor: 'sliders-horizontal', weights: ['regular'], size: 16, flip: false },
   { semantic: 'sort', phosphor: 'arrows-down-up', weights: ['regular'], size: 16, flip: false },
+  // القرار 89 (MICRO-EDIT-MOVEMENT-1.0 §3 — BeforeAfter): سهم «بعد
+  // الحفظ» بين الآن والقيمة الجديدة — تحوّلي لا تنقلي: يشير جهة النهاية
+  // («بعد الحفظ») كما في النموذج العربي (يساراً في RTL)، فلا انقلاب
+  // (flip:false): دلالته التحوّل نحو القيمة الآتية لا اتجاه تنقل.
+  // المرجع قال 18 وسلم أيقونات النظام (رموز المكتبة، وتتقدم على
+  // النموذج) يقفز من 16 إلى 20 — 16 الأقرب من الأسفل: زينة أدنى من
+  // رقم «بعد الحفظ» (18/600) كما أراد المرجع بصرياً.
+  { semantic: 'becomes', phosphor: 'arrow-left', weights: ['regular'], size: 16, flip: false },
   { semantic: 'safety', phosphor: 'shield-check', weights: ['regular'], size: 24, flip: false },
   // --- recent-search DELETED (2026-12-14, القسم 6): the recent searches'
   //     rows use `history` at 20 (market K1.3) — ClockCounterClockwise is
@@ -302,6 +310,15 @@ const ICONS = [
   { semantic: 'hand-arrow-down', phosphor: 'hand-arrow-down', weights: ['regular'], size: 24, flip: false },
   { semantic: 'hand-arrow-up', phosphor: 'hand-arrow-up', weights: ['regular'], size: 24, flip: false },
   { semantic: 'swap-funds', aliasOf: 'sort', size: 24 },
+  // --- conf97 ب2 (micro-final/2-start §11.1): أيقونات شاشات
+  //     الدخول الست — أسماء Phosphor من المواصفة عبر المولد
+  //     وحده (القرار 87)، بوزن regular و24 كما الأغلب.
+  { semantic: 'open-out', phosphor: 'arrow-square-out', weights: ['regular'], size: 24 },
+  { semantic: 'car', phosphor: 'car-profile', weights: ['regular'], size: 24 },
+  { semantic: 'id-card', phosphor: 'identification-card', weights: ['regular'], size: 24 },
+  { semantic: 'key', phosphor: 'key', weights: ['regular'], size: 24 },
+  { semantic: 'user-plus', phosphor: 'user-plus', weights: ['regular'], size: 24 },
+  { semantic: 'user-switch', phosphor: 'user-switch', weights: ['regular'], size: 24 },
 ];
 
 // Aliases resolve from their source: the flip rides the source's own

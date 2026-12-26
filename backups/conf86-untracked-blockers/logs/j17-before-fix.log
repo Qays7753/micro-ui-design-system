@@ -1,0 +1,37 @@
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+== chromium: 0/8 green
+  [FAIL] mds-up-normal :: max-old-after-120=1, max-new-before-60=1, old-start=1, new-end=1, frames=86
+  [FAIL] mds-down-normal :: max-old-after-120=1, max-new-before-60=1, old-start=1, new-end=1, frames=86
+  [FAIL] mds-up-attr :: max-old-after-120=1, max-new-before-60=0.927, old-start=1, new-end=1, frames=86
+  [FAIL] mds-up-media :: max-old-after-120=1, max-new-before-60=0.927, old-start=1, new-end=1, frames=86
+  [FAIL] sim-up-normal :: max-old-after-120=1, max-new-before-60=1, old-start=1, new-end=1, frames=85
+  [FAIL] sim-down-normal :: max-old-after-120=1, max-new-before-60=1, old-start=1, new-end=1, frames=85
+  [FAIL] sim-up-attr :: max-old-after-120=1, max-new-before-60=0.927, old-start=1, new-end=1, frames=85
+  [FAIL] sim-up-media :: max-old-after-120=1, max-new-before-60=1, old-start=1, new-end=1, frames=85
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+== webkit: 0/8 green
+  [FAIL] mds-up-normal :: max-old-after-120=1, max-new-before-60=1, old-start=0.993, new-end=1, frames=83
+  [FAIL] mds-down-normal :: max-old-after-120=1, max-new-before-60=1, old-start=0.992, new-end=1, frames=85
+  [FAIL] mds-up-attr :: max-old-after-120=1, max-new-before-60=0.961, old-start=1, new-end=1, frames=84
+  [FAIL] mds-up-media :: max-old-after-120=1, max-new-before-60=0.507, old-start=1, new-end=1, frames=83
+  [FAIL] sim-up-normal :: max-old-after-120=1, max-new-before-60=1, old-start=1, new-end=1, frames=70
+  [FAIL] sim-down-normal :: max-old-after-120=1, max-new-before-60=1, old-start=1, new-end=1, frames=72
+  [FAIL] sim-up-attr :: max-old-after-120=1, max-new-before-60=0.907, old-start=1, new-end=1, frames=75
+  [FAIL] sim-up-media :: max-old-after-120=1, max-new-before-60=1, old-start=1, new-end=1, frames=68
+J17 VALUE-SWAP: FAIL
+  - chromium/mds-up-normal: القديم عاد ظاهراً بعد 120ms: أقصى شفافية 1 (الحد 0.05); الجديد ظاهر قبل بدء حركته (60ms): أقصى 1 (المطلوب 0)
+  - chromium/mds-down-normal: القديم عاد ظاهراً بعد 120ms: أقصى شفافية 1 (الحد 0.05); الجديد ظاهر قبل بدء حركته (60ms): أقصى 1 (المطلوب 0)
+  - chromium/mds-up-attr: القديم عاد ظاهراً بعد 120ms: أقصى شفافية 1 (الحد 0.05); الجديد ظاهر قبل بدء حركته (60ms): أقصى 0.927 (المطلوب 0)
+  - chromium/mds-up-media: القديم عاد ظاهراً بعد 120ms: أقصى شفافية 1 (الحد 0.05); الجديد ظاهر قبل بدء حركته (60ms): أقصى 0.927 (المطلوب 0)
+  - chromium/sim-up-normal: القديم عاد ظاهراً بعد 120ms: أقصى شفافية 1 (الحد 0.05); الجديد ظاهر قبل بدء حركته (60ms): أقصى 1 (المطلوب 0)
+  - chromium/sim-down-normal: القديم عاد ظاهراً بعد 120ms: أقصى شفافية 1 (الحد 0.05); الجديد ظاهر قبل بدء حركته (60ms): أقصى 1 (المطلوب 0)
+  - chromium/sim-up-attr: القديم عاد ظاهراً بعد 120ms: أقصى شفافية 1 (الحد 0.05); الجديد ظاهر قبل بدء حركته (60ms): أقصى 0.927 (المطلوب 0)
+  - chromium/sim-up-media: القديم عاد ظاهراً بعد 120ms: أقصى شفافية 1 (الحد 0.05); الجديد ظاهر قبل بدء حركته (60ms): أقصى 1 (المطلوب 0)
+  - webkit/mds-up-normal: القديم عاد ظاهراً بعد 120ms: أقصى شفافية 1 (الحد 0.05); الجديد ظاهر قبل بدء حركته (60ms): أقصى 1 (المطلوب 0)
+  - webkit/mds-down-normal: القديم عاد ظاهراً بعد 120ms: أقصى شفافية 1 (الحد 0.05); الجديد ظاهر قبل بدء حركته (60ms): أقصى 1 (المطلوب 0)
+  - webkit/mds-up-attr: القديم عاد ظاهراً بعد 120ms: أقصى شفافية 1 (الحد 0.05); الجديد ظاهر قبل بدء حركته (60ms): أقصى 0.961 (المطلوب 0)
+  - webkit/mds-up-media: القديم عاد ظاهراً بعد 120ms: أقصى شفافية 1 (الحد 0.05); الجديد ظاهر قبل بدء حركته (60ms): أقصى 0.507 (المطلوب 0)
+  - webkit/sim-up-normal: القديم عاد ظاهراً بعد 120ms: أقصى شفافية 1 (الحد 0.05); الجديد ظاهر قبل بدء حركته (60ms): أقصى 1 (المطلوب 0)
+  - webkit/sim-down-normal: القديم عاد ظاهراً بعد 120ms: أقصى شفافية 1 (الحد 0.05); الجديد ظاهر قبل بدء حركته (60ms): أقصى 1 (المطلوب 0)
+  - webkit/sim-up-attr: القديم عاد ظاهراً بعد 120ms: أقصى شفافية 1 (الحد 0.05); الجديد ظاهر قبل بدء حركته (60ms): أقصى 0.907 (المطلوب 0)
+  - webkit/sim-up-media: القديم عاد ظاهراً بعد 120ms: أقصى شفافية 1 (الحد 0.05); الجديد ظاهر قبل بدء حركته (60ms): أقصى 1 (المطلوب 0)

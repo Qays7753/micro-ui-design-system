@@ -17,6 +17,8 @@ import { EntityMark } from '../EntityMark/index';
 import { ForwardIcon } from '../../icons';
 import { Skeleton } from '../Skeleton/index';
 import { IsolatedText } from '../../lib/isolate';
+import { usePress } from '../../lib/use-press';
+import type { KeyboardEvent } from 'react';
 import type { SupplierHeaderProps } from './SupplierHeader.types';
 import './SupplierHeader.css';
 
@@ -37,6 +39,8 @@ export function SupplierHeader({
   size = 'md',
   link,
   state = 'idle',
+  onPress,
+  actionLabel,
   className,
   id,
   style,
@@ -44,11 +48,15 @@ export function SupplierHeader({
   ...rest
 }: SupplierHeaderProps) {
   const loading = state === 'loading';
+  /* هـ.3: ضغطة الصف بنمط المكتبة نفسه (23.2/K5) — أحداث المؤشر،
+   * وإلغاء فوق 8px (تمرير لا ضغط)، وdata-pressed للحالة المرئية. */
+  const { isPressed, pressProps } = usePress({ onPress });
   const ariaLabel = [
     label,
     approved ? t('quote.approved') : '',
     caption ?? '',
     items !== undefined ? offersCountWord(items) : '',
+    onPress && actionLabel ? actionLabel : '',
   ].filter(Boolean).join(t('sr.listSeparator'));
 
   return (
@@ -61,11 +69,29 @@ export function SupplierHeader({
         'mds-supplier-header',
         size === 'sm' ? 'mds-supplier-header--sm' : '',
         loading ? 'mds-supplier-header--loading' : '',
+        /* هـ.3: الصف الواحد الذي يُضغط — مساس كامل ولمس 48 وذيل الفعل. */
+        onPress ? 'mds-supplier-header--pressable' : '',
+        isPressed ? 'mds-supplier-header--pressed' : '',
         className,
       ]
         .filter(Boolean)
         .join(' ')}
       data-ds-check="supplier-header"
+      {...(onPress
+        ? {
+            role: 'button' as const,
+            tabIndex: 0,
+            'data-pressed': isPressed || undefined,
+            onKeyDown: (e: KeyboardEvent<HTMLDivElement>) => {
+              // مساس لوحة المفاتيح: Enter وSpace كلاهما يفتح — ومرة واحدة.
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onPress();
+              }
+            },
+            ...pressProps,
+          }
+        : {})}
       {...rest}
     >
       {loading ? (
@@ -110,6 +136,14 @@ export function SupplierHeader({
                   </a>
                 ) : null}
               </span>
+              {onPress && actionLabel ? (
+                /* هـ.3: ذيل الفعل في نهاية الصف — التسمية والسهم معاً،
+                 * والصف كله فوقهما زر واحد. */
+                <span className="mds-supplier-header-action" aria-hidden="true">
+                  <span className="mds-supplier-header-action-label">{actionLabel}</span>
+                  <ForwardIcon size={16} />
+                </span>
+              ) : null}
             </>
           ) : (
             <>
