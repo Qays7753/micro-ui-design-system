@@ -137,6 +137,7 @@ export const MOTION = {
     "to-content": 200
   },
   "spinner": 800,
+  "switch-spin": 900,
   "dot": 120,
   "opened-fade": 600,
   "time": {

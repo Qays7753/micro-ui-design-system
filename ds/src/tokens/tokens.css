@@ -695,6 +695,7 @@
   --mds-motion-skeleton-to: 0.55;
   --mds-motion-skeleton-to-content: 200ms;
   --mds-motion-spinner: 800;
+  --mds-motion-switch-spin: 900ms;
   --mds-motion-dot: 120ms;
   --mds-motion-opened-fade: 600ms;
   --mds-motion-time-tick: 60000ms;
