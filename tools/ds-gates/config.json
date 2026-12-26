@@ -1730,6 +1730,13 @@
         "reason": "تعويض بكسل الحد في الخلية المفتوحة calc(الرمز − 1px) — النموذج .op يعوّض 8→7 و6→5 كي يثبت النص وتتساوى قاعدة flex؛ «حدود 1 و2» ليست رموزاً",
         "refs": "docs/design-system/design-kit/13-market/styles.css .cl .op — وإعلان المالك micro-r5/1-components/README.md §5: «حدود 1 و2» ليست رموزاً"
       }
+    ],
+    "ds/src/components/StepList/StepList.css": [
+      {
+        "value": "14px",
+        "reason": "قياس النموذج حرفيًا: تسمية الخطوة padding 2 أعلى و14 أسفل (2-start J04/J09/J16) — لا رمز مسافة 14 في tokens.json (سلّم 2/4/8/12/16) والنسخ حرفيًا لا تقريب إلى 12",
+        "refs": "micro-final/2-start/screens J04.html J09.html (القرار 87 النسخ حرفياً)؛ سابقة إعفاء FilterChips"
+      }
     ]
   }
 }

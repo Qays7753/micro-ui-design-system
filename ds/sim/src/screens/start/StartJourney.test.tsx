@@ -54,9 +54,10 @@ describe('الشاشات الست عشرة — كلمات النموذج', () =>
     render(<StartFlow startScreen="offline" />);
     expect(screen.getByText(START_TEXTS.offline.banner)).toBeTruthy();
     const g = screen.getByText('المتابعة باستخدام Google').closest('button');
-    expect(g.closest('button, a')?.hasAttribute('disabled')).toBe(true);
-    const browse = screen.getByText(START_TEXTS.welcome.browse).closest('button');
-    expect(browse.closest('a')?.hasAttribute('aria-disabled')).toBe(true);
+    expect(g?.closest('button, a')?.hasAttribute('disabled')).toBe(true);
+    /* روابط الرحلة عنصر <a> (نموذج 2-start) — التعطيل aria-disabled. */
+    const browse = screen.getByText(START_TEXTS.welcome.browse).closest('a, button');
+    expect(browse?.getAttribute('aria-disabled')).toBe('true');
   });
 
   it('J10: «أهلاً بعودتك» وسطره', () => {
@@ -227,7 +228,8 @@ describe('الرحلة متصلة: كل طريق إلى نهايته', () => {
     press('تابع');
     expect(screen.getByText(START_TEXTS.supplierStart.title)).toBeTruthy();
     press(START_TEXTS.supplierStart.enter);
-    expect(onEnter).toHaveBeenCalledWith('supplier');
+    /* حساب المورد يدخله في السوق (at: 'market'). */
+    expect(onEnter).toHaveBeenCalledWith('supplier', 'market');
   });
 
   it('زائر: أدوار ← «أتصفّح وأسأل» ← تابع ← J16', () => {
@@ -273,7 +275,7 @@ describe('«لا زر بلا نتيجة»', () => {
     const send = screen.getByText(START_TEXTS.createAccount.send).closest('a, button');
     /* رابط «أرسل...» عنصر <a> (نموذج 2-start) — بلا disabled. */
     expect((open as HTMLButtonElement).disabled).toBe(false);
-    expect(send.closest('a, button')).toBeTruthy();
+    expect(send?.closest('a, button')).toBeTruthy();
   });
 
   it('J08: «ابدأ التقديم» يقود إلى J09 و«ليست معي الآن» يعيد الأدوار', () => {

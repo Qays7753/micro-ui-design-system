@@ -7,7 +7,7 @@ import { StepList } from './StepList';
 const STEPS = [
   { label: 'افتح متصفحك واكتب العنوان', state: 'done' as const },
   { label: 'اضغط زر Google', state: 'now' as const },
-  { label: 'اكتب بريدك وكلمة السر' },
+  { label: 'اكتب بريدك وكلمة السر', state: 'next' as const },
 ];
 
 describe('StepList (micro-final/2-start §11.1)', () => {
@@ -19,9 +19,11 @@ describe('StepList (micro-final/2-start §11.1)', () => {
       );
       expect(container.querySelector(`.mds-step-list-item--${state}`)).toBeTruthy();
     }
-    // القاعدتان المرئيتان (done يرسم كالأصل — لا قاعدة له)
+    // القواعد المرئية (النموذج J09): next رمادي على العنصر،
+    // وnow/done ترسمان على دائرة العلامة بdata-state.
     expect(css).toContain('.mds-step-list-item--next');
-    expect(css).toContain('.mds-step-list-item--now');
+    expect(css).toContain(".mds-step-list-circle--mark[data-state='now']");
+    expect(css).toContain(".mds-step-list-circle--mark[data-state='done']");
   });
 
   it('renders every step label exactly once', () => {
@@ -63,9 +65,9 @@ describe('StepList (micro-final/2-start §11.1)', () => {
     expect(container.querySelector('.mds-step-list')?.tagName).toBe('OL');
   });
 
-  it('defaults a bare step to the next state', () => {
+  it('a bare step carries no state class (نموذج J04/J16: العناوين بلون النص الأساسي)', () => {
     const { container } = render(<StepList label="خطوات" items={[{ label: 'خطوة' }]} />);
-    expect(container.querySelector('.mds-step-list-item')?.className).toContain('--next');
+    expect(container.querySelector('.mds-step-list-item')?.className).not.toContain('--next');
   });
 
   it('announces the list name and count for screen readers', () => {

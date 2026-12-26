@@ -78,8 +78,7 @@
      that actually stack. */
   background-color: var(--mds-color-surface);
   border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
-  /* النموذج J13: استدارة الشريط radius-md (12). */
-  border-radius: var(--mds-radius-md, 12px);
+  border-radius: var(--mds-radius-lg);
   padding: var(--mds-layout-surface-padding-phone);
   color: var(--mds-color-text-primary);
   box-shadow: none;
