@@ -14,6 +14,9 @@ const dsDir = resolve(simDir, '..');
 
 export default defineConfig({
   plugins: [react()],
+  // micro-r5: ملفات رسم StartArt (?raw) تعيش في المكتبة خارج
+  // مجلد المحاكاة — اسمح لخادم vite بقراءة جذر ds كله.
+  server: { fs: { allow: [dsDir] } },
   resolve: {
     // Exact-match aliases (object aliases prefix-match and would also
     // rewrite '@micro/ds/styles.css' into 'index.ts/styles.css').
