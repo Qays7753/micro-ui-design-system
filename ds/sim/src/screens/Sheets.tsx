@@ -325,10 +325,21 @@ function landedOnClosed(dispatch: (a: { type: 'ui/land/activate' }) => void) {
 }
 
 /** V01 (MICRO-EDIT-MOVEMENT §2 — .ln في النموذج): سطر تفصيل واحد —
- *  التسمية (label 14 ثانوي) في البداية والقيمة (16/500) في النهاية. */
-function DetailLine({ label, value }: { label: string; value: string }) {
+ *  التسمية (label 14 ثانوي) في البداية والقيمة (16/500) في النهاية،
+ *  وارتفاعه 44 بفاصل شعري فوقه. مع onPress يصير الصف زراً بنفس الشكل
+ *  (افتح الطلب/كيف كانت — صفاً مفهوماً كبقية الصفوف). */
+function DetailLine({ label, value, onPress }: { label: string; value: string; onPress?: () => void }) {
+  const cls = 'sim-edit-ln';
+  if (onPress) {
+    return (
+      <button type="button" className={`${cls} ${cls}--press`} onClick={onPress}>
+        <small>{label}</small>
+        <b>{value}</b>
+      </button>
+    );
+  }
   return (
-    <div className="sim-edit-ln">
+    <div className={cls}>
       <small>{label}</small>
       <b>{value}</b>
     </div>
@@ -362,6 +373,69 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
   const debt = state.debts.find((d) => d.id === refId);
   const fund = FUNDS.find((f) => f.id === refId);
 
+  if (movement && MONEY_NEXT_READY && !sticky.draft) {
+    /* V01 (MICRO-EDIT-MOVEMENT §2 — شكل النموذج حرفياً): العنوان على سطر
+     *  زر الإغلاق (عنوان الورقة عقد المكتبة 22 بإذن المالك)، والدائرة
+     *  بجانب المبلغ تحته (.bg)، ثم أسطر النوع/من/متى/ملاحظة (.ln — سطر
+     *  واحد، التسمية في البداية والقيمة في النهاية، فاصل شعري فوق كل
+     *  سطر)، وصف «افتح الطلب» للمرتبطة كأي سطر، والزران في الشريط
+     *  السفلي الأبيض بعرضين متساويين. المسودة تحتفظ بشكلها القائم. */
+    const Circle = movement.type === 'transfer' ? MoneyBetweenIcon : movement.type === 'in' ? MoneyInIcon : MoneyOutIcon;
+    const fundLine =
+      movement.type === 'transfer'
+        ? `من ${FUND_CARD_NAME[movement.from!]} إلى ${FUND_CARD_NAME[movement.to!]}`
+        : (FUND_CARD_NAME[movement.fund!] ?? '');
+    const typeLine =
+      movement.category
+        ? `${MOVEMENT_OP_WORDS[movement.op]}، ${EXPENSE_CATEGORIES.find((c) => c.value === movement.category)?.label ?? ''}`
+        : MOVEMENT_OP_WORDS[movement.op];
+    const whenLine = `${dateDisplay(movement.date)}، ${time12(movement.time)}`;
+    return (
+      <Sheet label={title} onDismiss={onDismiss} {...landedOnClosed(dispatch)}>
+        <div className="sim-edit-amount">
+          <span className="sim-edit-amount-icon" aria-hidden="true">
+            <Circle size={32} />
+          </span>
+          <span className="sim-edit-amount-value">
+            <Money size="inherit" fils="small" value={moneyText(movement.amount)} direction={movement.type === 'transfer' ? 'transfer' : movement.type} />
+          </span>
+        </div>
+        <div className="sim-edit-lines">
+          <DetailLine label="النوع" value={typeLine} />
+          <DetailLine label="من" value={fundLine} />
+          <DetailLine label="متى" value={whenLine} />
+          {movement.note ? <DetailLine label="ملاحظة" value={movement.note} /> : null}
+          {movement.linkedOrderId ? (
+            <DetailLine
+              label="مرتبط بـ"
+              value="افتح الطلب"
+              onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${movement.linkedOrderId}` })}
+            />
+          ) : null}
+          {movement.edits?.length ? (
+            <DetailLine
+              label="التعديل"
+              value={`كيف كانت${movement.edits.length > 1 ? `، عُدّلت ${pluralArEdits(movement.edits.length)}` : ''}`}
+              onPress={() => dispatch({ type: 'ui/openSheet', id: `history:${movement.id}` })}
+            />
+          ) : null}
+        </div>
+        {isEditableMovement(movement) ? (
+          /* §2: «ألغِ الحركة» بحد ونص أحمر، و«عدّل» ممتلئ — بعرضين
+           *  متساويين في الشريط السفلي الأبيض. */
+          <div className="sim-edit-act">
+            <Button variant="danger" onPress={() => dispatch({ type: 'ui/openSheet', id: `cancelMove:${movement.id}` })}>
+              ألغِ الحركة
+            </Button>
+            <Button variant="primary" onPress={() => dispatch({ type: 'ui/openSheet', id: editEntryFor(state, movement) })}>
+              عدّل
+            </Button>
+          </div>
+        ) : null}
+      </Sheet>
+    );
+  }
+
   if (movement) {
     const isDraft = sticky.draft;
     // C2.4/البند 104 (الفحص 9): فاصلا سطر النوع ملحومان بما حولهما nbsp
@@ -373,17 +447,6 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
        مركّبة تراكوتا للتحويل — بلا EntityMark حولها (§3)، والشاشة تمرر
        الاتجاه فتختار الدائرة واللون من المصدر الواحد. */
     const Circle = movement.type === 'transfer' ? MoneyBetweenIcon : movement.type === 'in' ? MoneyInIcon : MoneyOutIcon;
-    /* V01: «من» — الصندوق، أو الطرفان للتحويل؛ و«متى» تاريخ ووقتاً. */
-    const fundLine =
-      movement.type === 'transfer'
-        ? `من ${FUND_CARD_NAME[movement.from!]} إلى ${FUND_CARD_NAME[movement.to!]}`
-        : (FUND_CARD_NAME[movement.fund!] ?? '');
-    /* V01: «النوع» ورد العملية وتصنيفه — الصندوق سطر «من» وحده. */
-    const typeLine =
-      movement.category
-        ? `${MOVEMENT_OP_WORDS[movement.op]}، ${EXPENSE_CATEGORIES.find((c) => c.value === movement.category)?.label ?? ''}`
-        : MOVEMENT_OP_WORDS[movement.op];
-    const whenLine = `${dateDisplay(movement.date)}، ${time12(movement.time)}`;
     return (
       <ObjectSheet
         label={title}
@@ -394,34 +457,6 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
         {...landedOnClosed(dispatch)}
       >
         <SheetBody>
-          {MONEY_NEXT_READY && !isDraft ? (
-            /* V01 (MICRO-EDIT-MOVEMENT §2 — خلف المفتاح): أربعة أسطر —
-               النوع، ومن، ومتى، وملاحظة. السطر الفارغ لا يظهر (لا «—»)
-               ولا رقم داخلي، ومرتبطة بطلب: صف «افتح الطلب»، والمعدَّلة
-               تحمل صف «كيف كانت قبل التعديل». */
-            <Surface>
-              {/* V01 (.ln في النموذج): سطر واحد — التسمية في البداية
-                  والقيمة في النهاية، بفاصل شعري فوق كل سطر. */}
-              <DetailLine label="النوع" value={typeLine} />
-              <DetailLine label="من" value={fundLine} />
-              <DetailLine label="متى" value={whenLine} />
-              {movement.note ? <DetailLine label="ملاحظة" value={movement.note} /> : null}
-              {movement.linkedOrderId ? (
-                <ObjectRow
-                  label="افتح الطلب"
-                  caption="مرتبط بـ"
-                  onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${movement.linkedOrderId}` })}
-                />
-              ) : null}
-              {movement.edits?.length ? (
-                <ObjectRow
-                  label={`كيف كانت قبل التعديل${movement.edits.length > 1 ? `، عُدّلت ${pluralArEdits(movement.edits.length)}` : ''}`}
-                  caption="التعديل"
-                  onPress={() => dispatch({ type: 'ui/openSheet', id: `history:${movement.id}` })}
-                />
-              ) : null}
-            </Surface>
-          ) : (
           <Surface>
             {/* 78د (قرار المالك بعد مراجعة 0.17.5): التاريخ وحده في
                 الصف، والوقت تفصيل مكانه هذه الورقة — صفان صريحان
@@ -437,23 +472,6 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
             {movement.linkedDeliveryId ? <ObjectRow label={movement.linkedDeliveryId} caption="مرتبط بتوصيل" /> : null}
             {movement.linkedDebtId ? <ObjectRow label={movement.linkedDebtId} caption="مرتبط بمستحق" /> : null}
           </Surface>
-          )}
-          {MONEY_NEXT_READY && !isDraft ? (
-            /* V01: «ألغِ الحركة» بحد ونص أحمر، و«عدّل» ممتلئ — والأنواع
-               التي لا تُعدَّل (التسليم والمراجعة والدمج) بلا الزرين. */
-            <div className="sim-edit-details__actions">
-              {isEditableMovement(movement) ? (
-                <>
-                  <Button variant="danger" onPress={() => dispatch({ type: 'ui/openSheet', id: `cancelMove:${movement.id}` })}>
-                    ألغِ الحركة
-                  </Button>
-                  <Button variant="primary" onPress={() => dispatch({ type: 'ui/openSheet', id: editEntryFor(state, movement) })}>
-                    عدّل
-                  </Button>
-                </>
-              ) : null}
-            </div>
-          ) : null}
           {isDraft ? (
             <>
               <p className="sim-form-help">مسودة لم تُحفظ — لا تدخل في أي رصيد.</p>

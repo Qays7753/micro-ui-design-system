@@ -91,7 +91,7 @@ export interface AskVoiceSessionOpts {
 
 export const VOICE_SCRIPTS: Record<AskVoiceScriptId, string> = {
   /** نية س6/س7 بحروفها (رحلة كاملة إلى بطاقة تأكيد تنتظر). */
-  expense: 'سجّل مصروف 3 دنانير مواصلات من درج الكاش',
+  expense: 'سجّل مصروف 3 دنانير مواصلات من الكاش',
   /** §4 حالة 7: «نعم» منطوقة لا تؤكد — تترك البطاقة وتدير للسؤال. */
   yes: 'نعم',
   /** سؤال يرده محرك answers.ts (بلا نية فعل). */
