@@ -442,7 +442,7 @@ export declare const arBase: {
     };
     readonly 'row.sampleCaption': {
         readonly kind: "help";
-        readonly text: "فستان سهرة · درج الكاش";
+        readonly text: "فستان سهرة · الكاش";
     };
     readonly 'row.sampleTime': {
         readonly kind: "help";
@@ -4684,6 +4684,14 @@ export declare const arBase: {
         readonly kind: "title";
         readonly text: "المفتاح";
     };
+    readonly 'lab.h.switch': {
+        readonly kind: "title";
+        readonly text: "زر التشغيل والإطفاء";
+    };
+    readonly 'title.switch': {
+        readonly kind: "title";
+        readonly text: "الزر";
+    };
     readonly 'title.radio': {
         readonly kind: "title";
         readonly text: "مجموعة الراديو";
@@ -7652,7 +7660,7 @@ export declare const ar: {
     };
     'row.sampleCaption': {
         readonly kind: "help";
-        readonly text: "فستان سهرة · درج الكاش";
+        readonly text: "فستان سهرة · الكاش";
     };
     'row.sampleTime': {
         readonly kind: "help";
@@ -11793,6 +11801,14 @@ export declare const ar: {
     'title.toggle': {
         readonly kind: "title";
         readonly text: "المفتاح";
+    };
+    'lab.h.switch': {
+        readonly kind: "title";
+        readonly text: "زر التشغيل والإطفاء";
+    };
+    'title.switch': {
+        readonly kind: "title";
+        readonly text: "الزر";
     };
     'title.radio': {
         readonly kind: "title";

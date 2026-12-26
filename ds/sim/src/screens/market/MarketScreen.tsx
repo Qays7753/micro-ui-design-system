@@ -13,6 +13,8 @@ import type { ChipOption } from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell } from '../parts';
+import { MARKET_NEXT_READY } from '../../state/featureFlags';
+import { MarketNextFlow } from './MarketNextFlow';
 import { MARKET_SEARCH } from '../../texts';
 import { AddIcon, SaveIcon, ListingsIcon, ViewListIcon } from '@micro/ds';
 import { HOME_CATEGORY_ORDER, marketCategoryById } from '../../data/marketCategories';
@@ -228,6 +230,14 @@ export function MarketHomeBody({ locked = false }: { locked?: boolean }) {
 
 /** M-01 — شاشة تبويب السوق: الشريط الرئيسي ثم الجسم. */
 export function MarketScreen() {
+  /* السوق 2.0 (MICRO-MARKET-2.0، أمر المنسق 26/12/2026): الجولة
+   * القادمة كلها خلف MARKET_NEXT_READY — سطر الربط وحده هنا؛ الشاشات
+   * في ملفاتها الجديدة (MarketNext*.tsx) والمفتاح مطفأ على main فلا
+   * مدخل يصل إليها ولا يتغير شيء يراه المستخدم (يفتحه المنسق وحده
+   * بعد فحص الصور). */
+  if (MARKET_NEXT_READY) {
+    return <MarketNextFlow />;
+  }
   return (
     <div className="sim-screen" data-sim-screen-body="market">
       <ContextBarShell variant="main" />

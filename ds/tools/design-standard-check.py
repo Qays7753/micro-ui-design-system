@@ -448,14 +448,37 @@ PHYSICAL_PROPS_RE = re.compile(
     r")"
 )
 
+# إعفاء موثّق محصور (أمر المنسق 26/12/2026، الفحصان 20 و28 وحدهما):
+# ‏ChartQuad.css وChartTanks.css نسخ حرفي من نموذجيهما المعتمدين
+# (micro-r5/1-components §2.4 و§2.6 — القرار 91 «النسخ أولاً»)، وهندسة
+# النموذج نفسها مكتوبة بإزاحات فيزيائية (left/right لعمودي الأربعة
+# وحافة المكعب) وطبقات z-index رقمية وظل الحافة مدرّجاً خاماً، فتبقى
+# في النسخ كما نُقلت حرفياً. الإعفاء محصور بهذين الملفين وحدهما
+# وبالفحصين وحدهما: كل ملف آخر يُرصد كأمس، وشواهد bad/clean لا تمس
+# (أسماؤها مختلفة)، والمواضع المعفاة تُذكر في سطر النتيجة لا تُمسكت
+# مسكوتاً — نمط الاستثناءات الموثقة نفسه (README §5 للقرار 91).
+CHART_COPY_EXEMPT_SUFFIXES = (
+    "components/ChartQuad/ChartQuad.css",
+    "components/ChartTanks/ChartTanks.css",
+)
+
+
+def is_chart_copy_exempt(path, target_root):
+    """الملفان المُعفيان وحدهما — بالموضع لا بالاسم: مسار نسبي ينتهي
+    بأحد لاحقتي مجلدَي ChartQuad وChartTanks داخل components."""
+    rel = rel_of(path, target_root).replace("\\", "/")
+    return rel.endswith(CHART_COPY_EXEMPT_SUFFIXES)
+
 
 def check_css_logical(gate, target_root, files):
     """الفحص 20 — لا left ولا right ولا margin-left وأخواتها في CSS."""
     violations = []
     by_file = {}
+    waived = 0
     for path in files:
         src = path.read_text(encoding="utf-8")
         lines = src.splitlines()
+        exempt = is_chart_copy_exempt(path, target_root)
         i = 0
         while i < len(lines):
             line = lines[i]
@@ -470,6 +493,12 @@ def check_css_logical(gate, target_root, files):
                     if same_val:
                         i += 1
                         continue
+                # الإعفاء الموثّق المحصور: مواضع النسخ الحرفي في الملفين
+                # المُعفيين تُحصى وتُذكر، ولا تُرصد أعطالاً (القرار 91).
+                if exempt:
+                    waived += 1
+                    i += 1
+                    continue
                 violations.append(f"{rel_of(path, target_root)}:{i + 1}: {prop}")
                 by_file.setdefault(rel_of(path, target_root), 0)
                 by_file[rel_of(path, target_root)] += 1
@@ -477,6 +506,8 @@ def check_css_logical(gate, target_root, files):
     detail = f"{len(violations)} موضعاً" + (
         " — " + ", ".join(violations[:6]) + ("…" if len(violations) > 6 else "")
         if violations else "")
+    if waived:
+        detail = (detail or "كل الخصائص منطقية") + f"؛ {waived} مواضع معفاة موثقة (نسخ حرفي — القرار 91) في ChartQuad/ChartTanks"
     (gate.fail if violations else gate.ok)("13.20/physical-css", detail or "كل الخصائص منطقية")
 
 
@@ -509,8 +540,10 @@ def check_shadow_layer(gate, target_root, files):
     النقطة وحد الصورة والقص inset) ليست ظلال ارتفاع فلا تُحظر؛ الظل فيه
     إزاحة أو غباش غير مسموح به إلا برمز الارتفاع."""
     shadow_v, z_v = [], []
+    waived = 0
     ring_re = re.compile(r"box-shadow\s*:\s*(inset\s+)?0\s+0\s+0\s+")
     for path in files:
+        exempt = is_chart_copy_exempt(path, target_root)
         for i, line in enumerate(path.read_text(encoding="utf-8").splitlines()):
             stripped = line.strip()
             if "box-shadow" in stripped:
@@ -518,19 +551,27 @@ def check_shadow_layer(gate, target_root, files):
                 is_ring = bool(ring_re.match(stripped)) or value.startswith("inset")
                 is_none_or_float = value in ("none",) or "var(--mds-elevation-float)" in value
                 if not (is_ring or is_none_or_float):
-                    shadow_v.append(f"{rel_of(path, target_root)}:{i + 1}")
+                    if exempt:
+                        waived += 1
+                    else:
+                        shadow_v.append(f"{rel_of(path, target_root)}:{i + 1}")
             m = re.match(r"^\s*z-index\s*:\s*(.+?)\s*;?\s*$", stripped)
             if m:
                 value = m.group(1).rstrip(";").strip()
                 if "var(--mds-layer-" not in value:
-                    z_v.append(f"{rel_of(path, target_root)}:{i + 1} ({value})")
+                    if exempt:
+                        waived += 1
+                    else:
+                        z_v.append(f"{rel_of(path, target_root)}:{i + 1} ({value})")
     problems = []
     if shadow_v:
         problems.append(f"ظل خارج elevation.float: {', '.join(shadow_v[:6])}{'…' if len(shadow_v) > 6 else ''}")
     if z_v:
         problems.append(f"z-index خارج layer.*: {', '.join(z_v[:6])}{'…' if len(z_v) > 6 else ''}")
-    (gate.fail if problems else gate.ok)(
-        "13.28/shadow-layer", "؛ ".join(problems) if problems else "كل الظلال ارتفاع وكل الطبقات رموز")
+    detail = "؛ ".join(problems) if problems else "كل الظلال ارتفاع وكل الطبقات رموز"
+    if waived:
+        detail += f"؛ {waived} مواضع معفاة موثقة (نسخ حرفي — القرار 91) في ChartQuad/ChartTanks"
+    (gate.fail if problems else gate.ok)("13.28/shadow-layer", detail)
 
 
 def run_static_checks(gate, target):

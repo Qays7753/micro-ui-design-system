@@ -42,6 +42,7 @@ export declare const MOTION: {
     readonly "press-scale": {
         readonly surface: 0.98;
         readonly button: 0.96;
+        readonly tile: 0.97;
     };
     readonly "press-cancel-px": 8;
     readonly "response-max-ms": 100;
@@ -141,6 +142,7 @@ export declare const MOTION: {
         readonly "to-content": 200;
     };
     readonly spinner: 800;
+    readonly "switch-spin": 900;
     readonly dot: 120;
     readonly "opened-fade": 600;
     readonly time: {

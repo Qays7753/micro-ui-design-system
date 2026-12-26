@@ -17,6 +17,16 @@ export interface QuickActionItem {
     fullLabel?: string;
     /** The bound icon element (§8.2). */
     icon?: ReactNode;
+    /**
+     * MARKET 2.0 §1.4.1 (القرار 91 — النسخ أولاً): the section DRAWING
+     * (raw svg markup — the library's own CATEGORY_ART from
+     * QuickActions.art.ts, copied as-is from micro-r3-2/3-market/
+     * category-art). In a grid tile it REPLACES the icon: the tile becomes
+     * the drawn category box (§1.4) when the QuickActions `art` option is
+     * on. The tile never scales or recolors the drawing — it renders it
+     * as-is and sizes its svg through the tokens.
+     */
+    art?: string;
     disabled?: boolean;
     /**
      * MAIN-SCREENS 3.3: the ONE primary tile of the grid — a petroleum
@@ -71,6 +81,23 @@ export interface QuickActionsProps {
      * the tile keeps the sheet behavior.
      */
     moreHref?: string;
+    /**
+     * MARKET 2.0 §1.4: the drawn category boxes — grid layout with items
+     * carrying `art` (the drawing replaces the icon):
+     * - `'home'`: the market main page's eight boxes — 4 per row × 2 rows
+     *   (the rows=2 capacity logic: 8 or fewer show them ALL, more shows
+     *   7 + «المزيد»), box 96 high r-lg, drawing 44, the word 13/18/500
+     *   ONE line, press 0.97.
+     * - `'catalog'`: «كل الأقسام» — 3 per row, every item shows (no
+     *   «المزيد», the rows flow), box 112 high r-money-tile, drawing 56,
+     *   the word 14/20/500 one line.
+     * On ≤339px containers (size.category-narrow) the home word drops to
+     * 12 with the drawing 40, and the catalog word to 13 (the model's own
+     * max-width:339 rule). Not passed (or with art-less items): the tile
+     * keeps its §3.3 anatomy — the option changes nothing for the
+     * existing grids.
+     */
+    art?: 'home' | 'catalog';
     onPress?: (value: string) => void;
     className?: string;
     id?: string;

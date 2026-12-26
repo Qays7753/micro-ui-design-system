@@ -20,7 +20,10 @@
  *   same western grouping rule, no decimals.
  * - Unit 'د' after the number; the component draws the 4px gap from
  *   --mds-layout-amount-unit-gap, this function returns parts (and a
- *   plain-space `display` assembly for tests and non-React callers).
+ *   `display` assembly for tests and non-React callers — the number and
+ *   the unit join in a NON-BREAKING space, U+00A0, so «د» never leaves
+ *   its number at a wrap point; the debt word and the words of the aria
+ *   sentence stay in plain spaces).
  * - Debts: «لك 45 د» / «عليك 20 د» (word + amount, no sign).
  * - Hidden: '•••• د' (4 × U+2022), no sign, no fils, debt word kept.
  * - Missing (null/undefined): '—', never a zero.
@@ -94,6 +97,12 @@ export interface MoneyFormatOptions {
     readonly debt?: DebtSide;
     /** Hidden amounts: bullets + unit, no sign, no fils (BRIEF 23.22). */
     readonly hidden?: boolean;
+    /** Whole dinars (لوحة المؤشرات، micro-final/4-dashboard): an amount
+     *  whose fils are exactly zero renders WITHOUT its decimal part —
+     *  «1.379 د» not «1.379.000 د». An amount WITH fils keeps its three
+     *  decimals (ف2: never rounded, never hidden). Hidden and missing are
+     *  untouched by this option. */
+    readonly whole?: boolean;
     /** 79(ز): the shape is ONE — three decimals and grouping ALWAYS.
     *  The old `mode` ('compact' | 'detailed') is repealed; there is
     *  nothing to choose anymore. */
@@ -111,7 +120,8 @@ export interface MoneyResult {
     readonly sign: '' | '+' | '−';
     /** Grouped integer digits, e.g. '12,450' ('' when hidden/missing). */
     readonly int: string;
-    /** Fraction with dot, e.g. '.125' ('' when zero fils, hidden or missing). */
+    /** Fraction with dot, e.g. '.125' ('' when zero fils with `whole`,
+     *  hidden or missing). */
     readonly frac: string;
     /** The unit word ('' when missing). */
     readonly unit: string;
@@ -131,9 +141,10 @@ export declare function formatCount(input: number | string): string;
  * Format one money value. Pure: same input, same output.
  *
  * ```ts
- * formatMoney('-35', { texts: getMoneyTexts() }).display   // '−35 د'
+ * formatMoney('-35', { texts: getMoneyTexts() }).display   // '−35' + NBSP + 'د'
  * formatMoney('12.500', { texts: getMoneyTexts() }).aria    // '12 دينار و500 فلس'
- * formatMoney(45, { debt: 'forYou', texts }).display   // 'لك 45 د'
+ * formatMoney(45, { debt: 'forYou', texts }).display   // 'لك 45' + NBSP + 'د'
+ * formatMoney('1379000', { whole: true, texts }).display // '1.379' + NBSP + 'د'
  * ```
  */
 export declare function formatMoney(input: MoneyInput, opts: MoneyFormatOptions): MoneyResult;

@@ -12,6 +12,11 @@ export interface CheckboxProps {
     label: string;
     /** The optional second line: caption 13/20 text-secondary. */
     caption?: string;
+    /** The trailing counter (M-05 filter values): the app's ready text
+     *  «(3)» at the row's end — caption 13/20 text-secondary; a disabled
+     *  row shows it in disabled-fg. The component displays it; it does not
+     *  compute or format it. */
+    count?: string;
     /** Ticked state (controlled). */
     selected?: boolean;
     /** Fires with the NEXT state; the whole row is the press zone. */

@@ -2,19 +2,27 @@
  * Toggle — the instant setting row (ADDENDUM §1.7, BRIEF 9.4).
  *
  * - A row of size.row-plain with the row padding: the label (body 16/26)
- *   + optional caption, and at the END the switch: the track
- *   (size.toggle-track 52×32, r-full) and the thumb (size.toggle-thumb 24)
- *   offset 4 inside it. ON: the track brand-anchor and the thumb at the
- *   END carrying the selected check 14 in brand-anchor — a NON-COLOR
- *   signal (ق3: the state reads in grayscale via the thumb position).
+ *   + optional caption, and at the END the switch.
+ * - The button at the end is the Switch drawing ITSELF (1-toggle §4 —
+ *   Switch's own types: «هذه هي رسمته التي يحملها»): the composed
+ *   SwitchDrawing part (Switch.tsx) — the same track/thumb/check tree
+ *   and the same CSS (Switch.css — input:checked + track), imported so
+ *   the drawing's one file rides into every build that uses either
+ *   control (the simulation build included — the import, not the class
+ *   name, is what carries Switch.css); a standalone Switch and the
+ *   row's switch read as ONE control in every state — including ON+disabled:
+ *   the track grays to handle with a white thumb and a faded check
+ *   (the model's .on.di). The row carries the model's row contract itself:
+ *   ONE label, ONE input right before the track — never a nested control.
  * - A REAL role="switch" input (checkbox input visually hidden) named by
  *   the label; aria-checked follows (ق2).
- * - The WHOLE row presses (ق1); the thumb slides motion.quick and the
- *   track recolors motion.quick (ADDENDUM §1.7-5).
+ * - The WHOLE row presses (ق1): the thumb grows under the finger and the
+ *   track darkens for the press instant (the row-scoped copy of the
+ *   model's label:active rules — Toggle.css).
  * - 200%: the label wraps, the switch stays vertically centered.
  */
-import { SelectedIcon } from '../../icons';
 import type { ToggleProps } from './Toggle.types';
+import { SwitchDrawing } from '../Switch/index';
 import './Toggle.css';
 
 export function Toggle({
@@ -42,26 +50,25 @@ export function Toggle({
 
   return (
     <label ref={ref} id={id} style={style} className={classes} data-ds-check="toggle" {...rest}>
+      <span className="mds-toggle-text mds-control-text">
+        <span className="mds-toggle-label mds-type-body">{label}</span>
+        {caption ? <span className="mds-toggle-caption mds-type-caption">{caption}</span> : null}
+      </span>
+      {/* The model's row contract (1-toggle §3): the text, then the input,
+          then the drawing — the input directly precedes the track so
+          Switch.css's input:checked + .mds-switch-track drives the same
+          drawing the standalone Switch rides (SwitchDrawing — the one
+          exported part, and its Switch.css with it). */}
       <input
         type="checkbox"
-        className="mds-toggle-input mds-sr-input"
+        className="mds-toggle-input mds-switch-input mds-sr-input"
         role="switch"
         checked={selected}
         disabled={disabled}
         onChange={(e) => onChange?.(e.target.checked)}
         aria-checked={selected}
       />
-      <span className="mds-toggle-text mds-control-text">
-        <span className="mds-toggle-label mds-type-body">{label}</span>
-        {caption ? <span className="mds-toggle-caption mds-type-caption">{caption}</span> : null}
-      </span>
-      <span className="mds-toggle-switch" aria-hidden="true">
-        <span className="mds-toggle-track">
-          <span className="mds-toggle-thumb">
-            <SelectedIcon size={14} />
-          </span>
-        </span>
-      </span>
+      <SwitchDrawing />
     </label>
   );
 }
