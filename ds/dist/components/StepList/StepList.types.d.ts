@@ -17,6 +17,7 @@ export type StepListStepState = 'done' | 'now' | 'next';
 export interface StepListStep {
     /** The step's words from the app («افتح متصفحك واكتب micro.iq»). */
     label: string;
+    line?: string;
     /** `done` | `now` | `next` — defaults to `next`. */
     state?: StepListStepState;
 }

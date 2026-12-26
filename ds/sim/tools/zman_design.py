@@ -94,12 +94,19 @@ HIST = [
 ]
 
 _hn = 24
+# أسماء الأشهر بالعربية (13.21 — لا تاريخ بصيغة رقم/رقم في نص عربي
+# غير معزول: «شهر 12/2025» كانت تُرسم معكوسة في RTL ويقبضها الفحص 13.21)
+MONTHS_AR = {
+    '01': 'كانون الثاني', '02': 'شباط', '03': 'آذار', '04': 'نيسان',
+    '05': 'أيار', '06': 'حزيران', '07': 'تموز', '08': 'آب',
+    '09': 'أيلول', '10': 'تشرين الأول', '11': 'تشرين الثاني', '12': 'كانون الأول',
+}
 for month, revenue, expenses, _profit in HIST:
     # حركة التسليم: أول يوم عمل معقول في الشهر
     day = {'2025-12': '08', '2026-02': '05'}.get(month, '04')
     if month == '2026-01':
         day = '09'
-    note = f'تسليم — إيراد · توزيعات وشموع شهر {month[5:]}/{month[:4]}'
+    note = f"تسليم — إيراد · توزيعات وشموع {MONTHS_AR[month[5:]]} {month[:4]}"
     mv(f'ح{_hn}', f'{month}-{day}', '15:40', 'deliver', 'in', None, revenue, None, note)
     _hn += 1
     for (op, cat, fund, amount, party, enote) in expenses:
@@ -212,14 +219,31 @@ ORDERS = [
     dict(id='1223', customer='خالد الزعبي', content='استيكر مخصص — شعار الزبون × 50', price=75000, dueDate='2026-12-01', time='16:00', durationMinutes=None, status='scheduled', lines=[dict(product='استيكر مخصص — شعار الزبون', qty=50, unit='قطعة', price=1500)]),
     dict(id='1224', customer='رنا العبادي', content='صبار صغير — عبوة كونكريت × 100', price=150000, dueDate='2026-12-01', time='16:30', durationMinutes=None, status='scheduled', lines=[dict(product='صبار صغير — عبوة كونكريت', qty=100, unit='قطعة', price=1500)], cost=60000),
     dict(id='1225', customer='أبو محمد (محل النور للهدايا)', content='توزيعة عصارية — عبوة كونكريت × 10', price=22500, dueDate='2026-12-01', time='17:00', durationMinutes=None, status='scheduled', lines=[dict(product='توزيعة عصارية — عبوة كونكريت', qty=10, unit='قطعة', price=2250)], cost=8000),
+    # كثافة اليوم (أمر المالك 26/12/2026): الجمعة 27/11/2026 — اليوم الحالي
+    # في المحاكاة كان فيه طلبين فقط والمالك يريد النظام مزدحماً من أول
+    # شاشة. أحد عشر طلباً مجدولاً جدداً بلا أي linked* (لا حركة ولا دين
+    # ولا توصيل) فتبقى المطابقة كما هي ولا يتغير رصيد: الكميات أغلبها
+    # 150 أو 200 أو 300 وواحد 600 (القرار 92)، والسعر = الكمية × سعر
+    # القطعة فلساً كما البذرة.
+    dict(id='1226', customer='رنا العبادي', content='توزيعة عصارية — عبوة كونكريت × 150', price=337500, dueDate='2026-11-27', time='09:00', durationMinutes=None, status='scheduled', lines=[dict(product='توزيعة عصارية — عبوة كونكريت', qty=150, unit='قطعة', price=2250)], cost=150000),
+    dict(id='1227', customer='سلمى الحوراني', content='شمعة معطرة — قارورة كونكريت × 200', price=500000, dueDate='2026-11-27', time='09:30', durationMinutes=None, status='scheduled', lines=[dict(product='شمعة معطرة — قارورة كونكريت', qty=200, unit='قطعة', price=2500)], cost=200000),
+    dict(id='1228', customer='خالد الزعبي', content='صبارية — عبوة كونكريت × 300', price=600000, dueDate='2026-11-27', time='10:00', durationMinutes=None, status='scheduled', lines=[dict(product='صبارية — عبوة كونكريت', qty=300, unit='قطعة', price=2000)], cost=260000),
+    dict(id='1229', customer='أبو محمد (محل النور للهدايا)', content='استيكر مخصص — شعار الزبون × 150', price=225000, dueDate='2026-11-27', time='10:30', durationMinutes=None, status='scheduled', lines=[dict(product='استيكر مخصص — شعار الزبون', qty=150, unit='قطعة', price=1500)], cost=45000),
+    dict(id='1230', customer='رنا العبادي', content='توزيعة عصاريات وصباريات × 200', price=400000, dueDate='2026-11-27', time='12:00', durationMinutes=None, status='scheduled', lines=[dict(product='توزيعة عصاريات وصباريات', qty=200, unit='قطعة', price=2000)], cost=160000),
+    dict(id='1231', customer='سلمى الحوراني', content='توزيعة مطبوعة UV DTF — عصارية × 300', price=750000, dueDate='2026-11-27', time='12:30', durationMinutes=None, status='scheduled', lines=[dict(product='توزيعة مطبوعة UV DTF — عصارية', qty=300, unit='قطعة', price=2500)], cost=330000),
+    dict(id='1232', customer='خالد الزعبي', content='توزيعة كونكريت مخصصة — شكل الزبون × 150', price=375000, dueDate='2026-11-27', time='13:00', durationMinutes=None, status='scheduled', lines=[dict(product='توزيعة كونكريت مخصصة — شكل الزبون', qty=150, unit='قطعة', price=2500)], cost=165000),
+    dict(id='1233', customer='أبو محمد (محل النور للهدايا)', content='صبار صغير — عبوة كونكريت × 200', price=300000, dueDate='2026-11-27', time='13:30', durationMinutes=None, status='scheduled', lines=[dict(product='صبار صغير — عبوة كونكريت', qty=200, unit='قطعة', price=1500)], cost=90000),
+    dict(id='1234', customer='رنا العبادي', content='توزيعة عرس — عصاريات وشموع × 300', price=750000, dueDate='2026-11-27', time='14:00', durationMinutes=45, status='scheduled', lines=[dict(product='توزيعة عرس — عصاريات وشموع', qty=300, unit='قطعة', price=2500)], cost=330000),
+    dict(id='1235', customer='سلمى الحوراني', content='شمعة معطرة — قارورة كونكريت × 150', price=375000, dueDate='2026-11-27', time='14:30', durationMinutes=None, status='scheduled', lines=[dict(product='شمعة معطرة — قارورة كونكريت', qty=150, unit='قطعة', price=2500)], cost=150000),
+    dict(id='1236', customer='خالد الزعبي', content='توزيعة شموع — طلب كبير × 600', price=1050000, dueDate='2026-11-27', time='15:00', durationMinutes=60, status='scheduled', lines=[dict(product='توزيعة شموع — طلب كبير', qty=600, unit='قطعة', price=1750)], cost=570000),
 ]
 
 # ── الديون ──
 DEBTS = [
-    dict(id='د1', kind='saleRemainder', since='2026-11-20', party='سلمى الحوراني', side='forYou', total=337500, paid=150000, paidByMovement='ح13', remaining=187500, dueDate='2026-11-30', overdue=False, settled=False, linkedOrderId='1172', note='التوزيعات سُلّمت 20/11 — وعدت سلمى بسداد الباقي مطلع كانون الأول على دفعتين'),
+    dict(id='د1', kind='saleRemainder', since='2026-11-20', party='سلمى الحوراني', side='forYou', total=337500, paid=150000, paidByMovement='ح13', remaining=187500, dueDate='2026-11-30', overdue=False, settled=False, linkedOrderId='1172', note='التوزيعات سُلّمت يوم 20 تشرين الثاني — وعدت سلمى بسداد الباقي مطلع كانون الأول على دفعتين'),
     dict(id='د2', kind='priorReceivable', since='2026-11-25', party='أبو محمد (محل النور للهدايا)', side='forYou', total=45000, paid=0, remaining=45000, dueDate='2026-11-25', overdue=True, settled=False, note='صباريات لمحله — وعد السداد بعد نهاية الشهر (طلب 1207 أُلغي قبله)'),
     dict(id='د3', kind='supplier', since='2026-11-15', party=SUPPLIERS['wax'], side='againstYou', total=1280000, paid=0, remaining=1280000, dueDate=None, overdue=False, settled=False, note='فاتورة الشمع الخام والفتائل والعطور — نصفها عند الاستلام ونصفها عند التسليم'),
-    dict(id='د4', kind='priorReceivable', since='2026-11-22', party='رنا العبادي', side='forYou', total=30000, paid=30000, paidByMovement='ح10', remaining=0, dueDate=None, overdue=False, settled=True, note='سُدِّد كاملًا يوم 22/11'),
+    dict(id='د4', kind='priorReceivable', since='2026-11-22', party='رنا العبادي', side='forYou', total=30000, paid=30000, paidByMovement='ح10', remaining=0, dueDate=None, overdue=False, settled=True, note='سُدِّد كاملًا يوم 22 تشرين الثاني'),
     dict(id='د5', kind='loan', since='2026-11-13', party='خالد الزعبي', side='forYou', total=25000, paid=0, remaining=25000, dueDate='2026-12-01', overdue=False, settled=False, note='سلفة لخالد الزعبي يردّها مطلع كانون الأول'),
     dict(id='د6', kind='priorPayable', since='2026-10-28', party='أم جهاد', side='againstYou', total=30000, paid=0, remaining=30000, dueDate=None, overdue=False, settled=False, note='أجور تغليف خارجي — سُجلت قبل استخدام النظام'),
     dict(id='د7', kind='borrowed', since='2026-11-16', party='سامر (أخي)', side='againstYou', total=150000, paid=0, remaining=150000, dueDate='2026-12-20', overdue=False, settled=False, note='استدنتُه لتغطية فاتورة الشمع الخام — يُسدد بعد تحصيل مستحقات كانون الأول'),
