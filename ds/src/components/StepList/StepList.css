@@ -108,28 +108,36 @@
 }
 
 .mds-step-list-circle--mark[data-state='done'] {
+  /* النموذج J09: دائرة خضراء ممتلئة و✓ بيضاء فيها. */
   background: var(--mds-color-status-done-bg);
-  color: var(--mds-color-status-done-fg);
+  color: var(--mds-color-on-anchor, #fff);
 }
 
 .mds-step-list-circle--mark[data-state='now'] {
+  /* النموذج J09: دائرة برتقالية ممتلئة فيها نقطة بيضاء —
+     بلا حلقة خارجية. */
   inline-size: 28px;
   block-size: 28px;
-  border: 8px solid var(--mds-color-brand-signal);
-  background: var(--mds-color-surface);
+  border: none;
+  background: var(--mds-color-brand-signal);
   box-sizing: border-box;
 }
 
 .mds-step-list-circle--mark[data-state='next'] {
   border: 1px solid var(--mds-color-surface-edge);
-  background: var(--mds-color-surface);
+  background: transparent;
+}
+
+/* عنوان الخطوة القادمة رمادي (النموذج J09). */
+.mds-step-list-item--next .mds-step-list-heading {
+  color: var(--mds-color-text-secondary);
 }
 
 .mds-step-list-dot {
-  inline-size: 8px;
-  block-size: 8px;
+  inline-size: 10px;
+  block-size: 10px;
   border-radius: var(--mds-radius-full);
-  background: var(--mds-color-brand-anchor);
+  background: var(--mds-color-surface, #fff);
 }
 
 /* عنوان الخطوة غامق (النموذج J04/J09) — عنصر مستقل بعرض

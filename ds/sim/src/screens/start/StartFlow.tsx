@@ -26,8 +26,8 @@ import {
   BackIcon,
   Button,
   CarIcon,
-  ClearIcon,
   CopyIcon,
+  ProfileIcon,
   DriverIcon,
   IdCardIcon,
   IconButton,
@@ -59,7 +59,6 @@ import './StartFlow.css';
 import { START_TEXTS, type StartScreenId } from './startTexts';
 import { GoogleSlotSim } from './GoogleSlotSim';
 import microLogo from './art/micro-logo.svg';
-import microLogoMark from './art/micro-logo-arabic.svg?raw';
 import tileAsk from './art/tile-ask.svg?raw';
 import tileDelivery from './art/tile-delivery.svg?raw';
 import tileMarket from './art/tile-market.svg?raw';
@@ -210,6 +209,7 @@ function StartShell({
         'sim-start',
         inFlowBack ? 'sim-start--inflow-back' : '',
         terms ? 'sim-start--with-terms' : '',
+        fixed ? 'sim-start--has-fixed' : '',
       ]
         .filter(Boolean)
         .join(' ')}
@@ -256,7 +256,9 @@ export function StartFlow({
   ) => void;
 }) {
   const [screen, setScreen] = useState<StartScreenId>(startScreen);
-  const [picked, setPicked] = useState<readonly string[]>([]);
+  /* النموذج J05: «أدير مشروعي» مختارة عند الفتح — حد وخلفية
+   * ومربع بعلامة، و«تابع» مفعّل. */
+  const [picked, setPicked] = useState<readonly string[]>(['owner']);
   const [copied, setCopied] = useState(false);
   const [name, setName] = useState('');
   const [creating, setCreating] = useState(false);
@@ -380,11 +382,7 @@ export function StartFlow({
           onExit={onExit}
           back={<BackButton onBack={() => setScreen('welcome')} />}
           art={<StartArt scene="browser" label="الانتقال من تطبيق آخر إلى المتصفح" />}
-        >
-          <h1 className="sim-start-title">{START_TEXTS.browser.title}</h1>
-          <p className="sim-start-sub">{START_TEXTS.browser.line}</p>
-          <StepList label="خطوات فتح مايكرو" items={START_TEXTS.browser.steps} />
-        fixed={
+          fixed={
             <FixedBottom
             primary={{
               label: copied ? START_TEXTS.browser.copied : START_TEXTS.browser.copy,
@@ -401,7 +399,11 @@ export function StartFlow({
               },
             ]}
           />
-        }
+          }
+        >
+          <h1 className="sim-start-title">{START_TEXTS.browser.title}</h1>
+          <p className="sim-start-sub">{START_TEXTS.browser.line}</p>
+          <StepList label="خطوات فتح مايكرو" items={START_TEXTS.browser.steps} />
         </StartShell>
       )}
 
@@ -412,10 +414,29 @@ export function StartFlow({
         <StartShell
           onExit={onExit}
           inFlowBack
+          scroll
           back={
             <div className="sim-start-backflow">
               <IconButton label={ar['button.back'].text} onPress={() => setScreen('welcome')} />
             </div>
+          }
+          fixed={
+            <FixedBottom
+            primary={{
+              label: START_TEXTS.roles.continue,
+              disabled: picked.length === 0,
+              onPress: () =>
+                setScreen(
+                  picked.includes('owner')
+                    ? 'projectName'
+                    : picked.includes('driver')
+                      ? 'driverStart'
+                      : picked.includes('supplier')
+                        ? 'supplierStart'
+                        : 'browser',
+                ),
+            }}
+          />
           }
         >
           <h1 className="sim-start-title">{START_TEXTS.roles.title}</h1>
@@ -462,24 +483,6 @@ export function StartFlow({
               );
             })}
           </div>
-        fixed={
-            <FixedBottom
-            primary={{
-              label: START_TEXTS.roles.continue,
-              disabled: picked.length === 0,
-              onPress: () =>
-                setScreen(
-                  picked.includes('owner')
-                    ? 'projectName'
-                    : picked.includes('driver')
-                      ? 'driverStart'
-                      : picked.includes('supplier')
-                        ? 'supplierStart'
-                        : 'browser',
-                ),
-            }}
-          />
-        }
         </StartShell>
       )}
 
@@ -495,22 +498,7 @@ export function StartFlow({
               projectName={projectName}
             />
           }
-        >
-          <h1 className="sim-start-title">{START_TEXTS.projectName.title}</h1>
-          <div className="sim-start-input">
-            {/* الحقل بلا عنوان مكرر فوقه (النموذج J06): العنوان
-             * في h1 وحده، والحقل placeholder وحده. */}
-            <TextField
-              label=" "
-              placeholder="اسم مشروعك"
-              value={name}
-              maxLength={40}
-              onChange={setName}
-            />
-          </div>
-          <p className="sim-start-hint">{START_TEXTS.projectName.hint}</p>
-          {failed ? <InlineBanner tone="problem" label={START_TEXTS.projectName.failed} /> : null}
-        fixed={
+          fixed={
             <FixedBottom
             primary={{
               label: creating ? START_TEXTS.projectName.creating : START_TEXTS.projectName.create,
@@ -528,7 +516,24 @@ export function StartFlow({
               },
             }}
           />
-        }
+          }
+        >
+          <h1 className="sim-start-title">{START_TEXTS.projectName.title}</h1>
+          <div className="sim-start-input">
+            {/* الحقل بلا عنوان مكرر فوقه (النموذج J06): العنوان
+             * في h1 وحده، والحقل placeholder وحده. */}
+            <TextField
+              label=" "
+              placeholder="اسم مشروعك"
+              value={name}
+              maxLength={40}
+              onChange={setName}
+              /* النموذج J06: الحقل مفتوح وعليه التركيز. */
+              autoFocus
+            />
+          </div>
+          <p className="sim-start-hint">{START_TEXTS.projectName.hint}</p>
+          {failed ? <InlineBanner tone="problem" label={START_TEXTS.projectName.failed} /> : null}
         </StartShell>
       )}
 
@@ -544,6 +549,15 @@ export function StartFlow({
               space="three-cards"
               label="هاتف عليه حساب، وبجانبه مفتاح"
             />
+          }
+          fixed={
+          <FixedBottom
+            links={[
+              /* النموذج J03: «تصفّح بلا حساب» رابط نصي أسفل
+               * الشاشة — لا زر أساسي. */
+              { label: START_TEXTS.noAccount.browse, onPress: () => setScreen('browser') },
+            ]}
+          />
           }
         >
           <h1 className="sim-start-title">{START_TEXTS.noAccount.title}</h1>
@@ -592,14 +606,6 @@ export function StartFlow({
               </button>
             ))}
           </div>
-        fixed={
-            <FixedBottom
-            primary={{
-              label: START_TEXTS.noAccount.browse,
-              onPress: () => setScreen('browser'),
-            }}
-          />
-        }
         </StartShell>
       )}
 
@@ -610,6 +616,14 @@ export function StartFlow({
           scroll
           back={<BackButton onBack={() => setScreen('noAccount')} />}
           art={<StartArt scene="account" label="هاتف عليه حساب، وبجانبه مفتاح" />}
+          fixed={
+            <FixedBottom
+            primary={{ label: START_TEXTS.createAccount.open, onPress: () => undefined }}
+            links={[
+              { label: START_TEXTS.createAccount.send, onPress: () => undefined },
+            ]}
+          />
+          }
         >
           <h1 className="sim-start-title">{START_TEXTS.createAccount.title}</h1>
           <p className="sim-start-sub">{START_TEXTS.createAccount.line}</p>
@@ -618,20 +632,15 @@ export function StartFlow({
             label={START_TEXTS.createAccount.title}
             items={START_TEXTS.createAccount.steps}
           />
-        fixed={
-            <FixedBottom
-            primary={{ label: START_TEXTS.createAccount.open, onPress: () => undefined }}
-            links={[
-              { label: START_TEXTS.createAccount.send, onPress: () => undefined },
-            ]}
-          />
-        }
         </StartShell>
       )}
 
       {/* ── J07: أول شاشة صاحب مشروع — نهاية الرحلة ── */}
       {screen === 'firstOpen' && (
-        <StartShell onExit={onExit}>
+        <StartShell
+          onExit={onExit}
+          scroll
+        >
           <div className="sim-start-j07">
             {/* الشريط العلوي: 44 فوق (safe-area) ثم صف 56:
                 قائمة (44) + «مشروعي الآن» (600) + اسأل (44) +
@@ -644,11 +653,6 @@ export function StartFlow({
                 <MenuIcon />
               </span>
               <span className="sim-start-j07-bar-title">مشروعي الآن</span>
-              <span
-                className="sim-start-j07-logo"
-                aria-hidden="true"
-                dangerouslySetInnerHTML={{ __html: microLogoMark }}
-              />
               <span className="sim-start-j07-icon" role="img" aria-label="اسأل مايكرو">
                 <AskSymbolIcon />
               </span>
@@ -719,6 +723,14 @@ export function StartFlow({
           scroll
           back={<BackButton onBack={() => setScreen('roles')} />}
           art={<StartArt scene="driver" label="سيارة توصيل وبطاقة سائق" />}
+          fixed={
+            <FixedBottom
+            primary={{ label: START_TEXTS.driverStart.apply, onPress: () => setScreen('driverWait') }}
+            links={[
+              { label: START_TEXTS.driverStart.later, onPress: () => setScreen('roles') },
+            ]}
+          />
+          }
         >
           <h1 className="sim-start-title">{START_TEXTS.driverStart.title}</h1>
           <p className="sim-start-sub">{START_TEXTS.driverStart.line}</p>
@@ -731,7 +743,7 @@ export function StartFlow({
                  * صورة شخصية، هوية، نقطة، تقويم. */}
                 <span className="sim-start-gear-icon" aria-hidden="true">
                   {gi === 0 ? (
-                    <ClearIcon />
+                    <ProfileIcon />
                   ) : gi === 1 ? (
                     <IdCardIcon />
                   ) : gi === 2 ? (
@@ -745,14 +757,6 @@ export function StartFlow({
             ))}
           </ul>
           <p className="sim-start-sub">{START_TEXTS.driverStart.time}</p>
-        fixed={
-            <FixedBottom
-            primary={{ label: START_TEXTS.driverStart.apply, onPress: () => setScreen('driverWait') }}
-            links={[
-              { label: START_TEXTS.driverStart.later, onPress: () => setScreen('roles') },
-            ]}
-          />
-        }
         </StartShell>
       )}
 
@@ -763,7 +767,12 @@ export function StartFlow({
           art={<StartArt scene="review" label="لوح مراجعة وساعة" />}
           fixed={
             <FixedBottom
-              primary={{ label: START_TEXTS.driverWait.notify, onPress: () => undefined }}
+              primary={{
+                label: START_TEXTS.driverWait.notify,
+                /* النموذج J09: أيقونة الجرس على الزر. */
+                icon: <NotificationsIcon />,
+                onPress: () => undefined,
+              }}
               links={[
                 { label: START_TEXTS.driverWait.browse, onPress: () => onEnter('visitor', 'market') },
               ]}
@@ -911,19 +920,22 @@ export function StartFlow({
 
       {/* ── المورد: حسابه في المحاكاة (نهاية الرحلة) ── */}
       {screen === 'supplierStart' && (
-        <StartShell onExit={onExit} art={(
+        <StartShell
+          onExit={onExit}
+          art={(
             <StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
-          )}>
+          )}
+          fixed={
+            <FixedBottom
+              primary={{ label: START_TEXTS.supplierStart.enter, onPress: () => onEnter('supplier', 'market') }}
+              links={[
+                { label: START_TEXTS.roles.continue, onPress: () => setScreen('roles') },
+              ]}
+            />
+          }
+        >
           <h1 className="sim-start-title">{START_TEXTS.supplierStart.title}</h1>
           <p className="sim-start-sub">{START_TEXTS.supplierStart.line}</p>
-        fixed={
-            <FixedBottom
-            primary={{ label: START_TEXTS.supplierStart.enter, onPress: () => onEnter('supplier') }}
-            links={[
-              { label: START_TEXTS.roles.continue, onPress: () => setScreen('roles') },
-            ]}
-          />
-        }
         </StartShell>
       )}
     </>
