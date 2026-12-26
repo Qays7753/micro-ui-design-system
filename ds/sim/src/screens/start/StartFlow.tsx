@@ -21,7 +21,22 @@ import {
   TextField,
   ar,
 } from '@micro/ds';
+import optionAsk from './art/option-ask.svg?raw';
+import optionDriver from './art/option-driver.svg?raw';
+import optionProject from './art/option-project.svg?raw';
+import optionSupplier from './art/option-supplier.svg?raw';
 import { START_TEXTS, type StartScreenId } from './startTexts';
+
+const ART: Record<(typeof START_TEXTS.roles.choices)[number]['art'], string> = {
+  'option-ask': optionAsk,
+  'option-driver': optionDriver,
+  'option-project': optionProject,
+  'option-supplier': optionSupplier,
+};
+
+function ArtOf({ raw }: { raw: string }) {
+  return <span dangerouslySetInnerHTML={{ __html: raw }} />;
+}
 
 /* الرسومات من art/ كما هي (§1: تُستعمل كما هي). */
 
@@ -106,7 +121,9 @@ export function StartFlow({ startScreen = 'welcome' }: { startScreen?: StartScre
 
       {screen === 'expired' && (
         <div className="sim-start-j11">
-          <StartArt scene="browser" label="الانتقال من تطبيق آخر إلى المتصفح" />
+          {/* J11 خارج جدول 2.1 (شاشة انتهاء الجلسة) — browser
+              لـJ16 وحدها؛ هذه شاشة عودة فتأخذ welcome. */}
+          <StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
           <h1 className="mds-type-welcome-title">{START_TEXTS.expired.title}</h1>
           <p className="sim-start-line">{START_TEXTS.expired.line}</p>
           <GoogleSignInSlot size="md" />
@@ -153,7 +170,7 @@ export function StartFlow({ startScreen = 'welcome' }: { startScreen?: StartScre
                   key={c.id}
                   label={c.label}
                   line={c.line}
-                  art={undefined}
+                  art={<ArtOf raw={ART[c.art]} />}
                   selected={on}
                   onPress={() => {
                     // «أتصفّح وأسأل» وحده يلغي الباقي، واختيار غيره يلغيه
