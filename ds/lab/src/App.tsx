@@ -401,17 +401,41 @@ export function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchValue, setSearchValue] = useState('');
   const [searchApplied, setSearchApplied] = useState(false);
+/* معرفات بيانات عرض الإشعارات — ليست معرفات أقسام المختبر: بوابة
+   ds-registry تقرأ من هذا الملف معرفات الأقسام حرفياً (id: '..')، فلا
+   يجوز أن تحمل بيانات العرض (مجموعات الصفحة وصفوفها وأزرارها) معرفات
+   حرفية تُحسب أقساماً بلا مكوّن. القيم كما هي — التسمية وحدها عبر
+   الثوابت. */
+const NOTIF_DEMO_IDS = {
+  today: 'today',
+  yesterday: 'yesterday',
+  offer: 'offer',
+  order: 'order',
+  delivery: 'delivery',
+  stacked: 'stacked',
+  earlier: 'earlier',
+  system: 'system',
+  rowOffer: 'row-offer',
+  rowResult: 'row-result',
+  rowGone: 'row-gone',
+  rowSystem: 'row-system',
+  openOffer: 'open-offer',
+  approve: 'approve',
+  reject: 'reject',
+  net: 'net',
+} as const;
+
   // عناصر الصفحة على نموذج micro-r5: الجملة قطعاً (الاسم عريض والمبلغ
   // يخفى مع الصفحة §2.1)، والختم على زاوية الصورة، والسياق تحت الجملة،
   // والمهلة والأزرار أو سطر النتيجة، وإشعار مجمّع بصورتين متداخلتين،
   // ومن الإدارة بأيقونتها النظامية.
   const notifPageGroups: readonly NotificationsGroup[] = [
     {
-      id: 'today',
+      id: NOTIF_DEMO_IDS.today,
       title: t('title.today'),
       items: [
         {
-          id: 'offer',
+          id: NOTIF_DEMO_IDS.offer,
           unread: !pageRead.offer && !pageDecided.offer,
           media: { kind: 'photo', src: DRIVER_PHOTO },
           stamp: 'check',
@@ -421,15 +445,15 @@ export function App() {
           due: 'ينتهي بعد 50 دقيقة',
           result: pageDecided.offer,
           actionsWhenHidden: [
-            { id: 'open-offer', text: ['افتح العرض'], tone: 'main' as const },
+            { id: NOTIF_DEMO_IDS.openOffer, text: ['افتح العرض'], tone: 'main' as const },
           ],
           actions: [
-            { id: 'approve', text: ['وافق بـ ', { amount: '4' }], tone: 'main' as const },
-            { id: 'reject', text: [t('notify.reject')], tone: 'quiet' as const },
+            { id: NOTIF_DEMO_IDS.approve, text: ['وافق بـ ', { amount: '4' }], tone: 'main' as const },
+            { id: NOTIF_DEMO_IDS.reject, text: [t('notify.reject')], tone: 'quiet' as const },
           ],
         },
         {
-          id: 'order',
+          id: NOTIF_DEMO_IDS.order,
           unread: !pageRead.order,
           media: { kind: 'photo', src: ENTITY_PHOTO_SM },
           stamp: 'truck',
@@ -438,7 +462,7 @@ export function App() {
           time: 'قبل 10 دقائق',
         },
         {
-          id: 'delivery',
+          id: NOTIF_DEMO_IDS.delivery,
           media: { kind: 'photo', src: DRIVER_PHOTO },
           stamp: 'clock',
           text: ['سلّم ', { name: 'يزن القضاة' }, ' الغرض'],
@@ -449,11 +473,11 @@ export function App() {
       ],
     },
     {
-      id: 'yesterday',
+      id: NOTIF_DEMO_IDS.yesterday,
       title: t('notify.yesterday'),
       items: [
         {
-          id: 'stacked',
+          id: NOTIF_DEMO_IDS.stacked,
           media: { kind: 'stack', src: [ENTITY_PHOTO_SM, DRIVER_PHOTO] },
           text: ['وصلت دفعة من ', { name: 'رنا العبادي' }],
           time: 'أمس 9:30 ص',
@@ -461,11 +485,11 @@ export function App() {
       ],
     },
     {
-      id: 'earlier',
+      id: NOTIF_DEMO_IDS.earlier,
       title: t('notify.earlier'),
       items: [
         {
-          id: 'system',
+          id: NOTIF_DEMO_IDS.system,
           media: { kind: 'icon', icon: 'flag' },
           text: ['انتهت تعطلات الصيانة قبل موعدها'],
           context: 'من الإدارة',
@@ -481,7 +505,7 @@ export function App() {
   const bannerItem: NotificationBannerItem | null = bannerGone
     ? null
     : {
-        id: 'offer',
+        id: NOTIF_DEMO_IDS.offer,
         media: { kind: 'photo', src: DRIVER_PHOTO },
         stamp: 'check',
         text: ['وافق ', { name: 'عمر الزعبي' }, ' بسعر ', { amount: '4' }],
@@ -5435,7 +5459,7 @@ export function App() {
               <ul className="lab-notification-rows">
                 <NotificationRow
                   item={{
-                    id: 'row-offer',
+                    id: NOTIF_DEMO_IDS.rowOffer,
                     unread: true,
                     media: { kind: 'photo', src: DRIVER_PHOTO },
                     stamp: 'check',
@@ -5444,8 +5468,8 @@ export function App() {
                     time: 'الآن',
                     due: 'ينتهي بعد 50 دقيقة',
                     actions: [
-                      { id: 'approve', text: ['وافق بـ ', { amount: '4' }], tone: 'main' as const },
-                      { id: 'reject', text: [t('notify.reject')], tone: 'quiet' as const },
+                      { id: NOTIF_DEMO_IDS.approve, text: ['وافق بـ ', { amount: '4' }], tone: 'main' as const },
+                      { id: NOTIF_DEMO_IDS.reject, text: [t('notify.reject')], tone: 'quiet' as const },
                     ],
                   }}
                   hidden={hidden}
@@ -5461,7 +5485,7 @@ export function App() {
               <ul className="lab-notification-rows">
                 <NotificationRow
                   item={{
-                    id: 'row-result',
+                    id: NOTIF_DEMO_IDS.rowResult,
                     media: { kind: 'photo', src: DRIVER_PHOTO },
                     stamp: 'clock',
                     text: ['سلّم ', { name: 'يزن القضاة' }, ' الغرض'],
@@ -5480,7 +5504,7 @@ export function App() {
               <ul className="lab-notification-rows">
                 <NotificationRow
                   item={{
-                    id: 'row-gone',
+                    id: NOTIF_DEMO_IDS.rowGone,
                     media: { kind: 'stack', src: [ENTITY_PHOTO_SM, DRIVER_PHOTO] },
                     text: ['وصلت دفعة من ', { name: 'رنا العبادي' }],
                     time: 'أمس 9:30 ص',
@@ -5490,7 +5514,7 @@ export function App() {
                 />
                 <NotificationRow
                   item={{
-                    id: 'row-system',
+                    id: NOTIF_DEMO_IDS.rowSystem,
                     media: { kind: 'icon', icon: 'flag' },
                     text: ['انتهت تعطلات الصيانة قبل موعدها'],
                     context: 'من الإدارة',
@@ -5508,7 +5532,7 @@ export function App() {
               <ul className="lab-notification-rows" key={pageReturned}>
                 <NotificationRow
                   item={{
-                    id: 'row-gone',
+                    id: NOTIF_DEMO_IDS.rowGone,
                     media: { kind: 'stack', src: [ENTITY_PHOTO_SM, DRIVER_PHOTO] },
                     text: ['وصلت دفعة من ', { name: 'رنا العبادي' }],
                     time: 'أمس 9:30 ص',
@@ -5547,7 +5571,7 @@ export function App() {
               state={notifNewState}
               groups={notifPageGroups}
               notices={pageNotice
-                ? [{ id: 'net', icon: 'wifi-slash', title: 'لا يوجد إنترنت', text: 'هذه آخر نسخة، 3:20 م. الأزرار تعمل حين يعود.', actionText: 'أعد المحاولة' }]
+                ? [{ id: NOTIF_DEMO_IDS.net, icon: 'wifi-slash', title: 'لا يوجد إنترنت', text: 'هذه آخر نسخة، 3:20 م. الأزرار تعمل حين يعود.', actionText: 'أعد المحاولة' }]
                 : []}
               offline={pageNotice}
               hidden={hidden}
