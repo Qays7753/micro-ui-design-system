@@ -89,6 +89,10 @@ export * from './components/ToolRow';
 export * from './components/InlineBanner';
 export * from './components/EmptyState';
 export * from './components/Skeleton';
+/* R6 (القرار 93): حركة شعار مايكرو — نسخ حرفي من مرجع المنسق في
+ * docs/design-system/micro-r6؛ الثلاثة (MicroLogo وTip وWrite) ومعها
+ * captureMicroLogo وأنواعها، والحساب كله في src/lib/micro-logo. */
+export * from './components/MicroLogo';
 /* Domains (plan B, stage 5) — agent-2 components, one linking line (PLAN-B). */
 export * from './domains';
 

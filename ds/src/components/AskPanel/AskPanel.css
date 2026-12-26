@@ -670,6 +670,17 @@
   flex: none;
 }
 
+/* §4-9 حالتا 10 و11 (الرفض وعدم الدعم): سطر الحالة الطويل تحت
+   الميكروفون داخل العمود — بلا سقف يحدد المحتوى الأقصى للسطر عرضَ
+   العمود كله فيبتلع حقل الكتابة (0-20px مقيساً على 360 في المختبر
+   والمحاكاة معاً)، وتفقد «المحادثة للكتابة» معناها. السقف نصف
+   المربع فيبقى للحقل النصف الآخر (أرضية 48 محفوظة)، والسطر يلتف
+   تحت الميكروفون. التسجيل يمدّد العمود كاملاً كعادته فوقه فلا
+   يمسّه السقف. */
+.mds-ask-panel-box:not([data-ask-recording]) .mds-ask-panel-actions {
+  max-inline-size: 50%;
+}
+
 /* القرار 74(هـ) — while the inline recording plays, the VoiceInput
    cluster (the wave + «يسجّل» + the clock + its trailing stop) takes
    the FIELD's own place: the textarea steps out of the row (the wave

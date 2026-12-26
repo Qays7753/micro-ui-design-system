@@ -434,6 +434,23 @@ export const arBase = {
   // ولا نصاً كان مكتوباً — ويُعالَج كإلغاء في تقارير بدأ/انتهى/أُلغي.
   'voice.cancel': { kind: 'button', text: 'ألغِ التسجيل' },
   'title.voiceInput': { kind: 'title', text: 'الإدخال الصوتي' },
+  // R6 (micro-r6، القرار 93): صفحة حركة الشعار في المختبر — كل كلماتها
+  // من هنا. «اللحظة بالميلي ثانية» صيغة صفحة التجربة نفسها.
+  'title.microLogo': { kind: 'title', text: 'حركة الشعار' },
+  'lab.h.microLogo': { kind: 'title', text: 'شعار مايكرو المتحرك' },
+  'microLogo.askButton': { kind: 'button', text: 'اسأل مايكرو' },
+  'microLogo.atLabel': { kind: 'help', text: 'اللحظة بالميلي ثانية' },
+  'microLogo.pinned': { kind: 'button', text: 'مثبّت' },
+  'microLogo.playLive': { kind: 'button', text: 'حرّر التثبيت' },
+  'microLogo.reduced': { kind: 'button', text: 'تقليل الحركة' },
+  'microLogo.unread': { kind: 'button', text: 'نقطة غير مقروء' },
+  'microLogo.splash': { kind: 'button', text: 'صورة البدء' },
+  'microLogo.replay': { kind: 'button', text: 'أعد الحركة' },
+  'microLogo.restLockup': { kind: 'caption', text: 'ساكن: الرمز والاسم' },
+  'microLogo.restSymbol': { kind: 'caption', text: 'ساكن: الرمز وحده' },
+  'microLogo.restUnread': { kind: 'caption', text: 'ساكن: مع غير مقروء' },
+  'microLogo.pressHint': { kind: 'sentence', text: 'زر الشريط في المسرح يُضغط فعلاً: اضغطه واستمر لترى press.' },
+  'microLogo.pressAndHold': { kind: 'button', text: 'اضغط زر الشريط' },
   'lab.h.voiceInput': { kind: 'title', text: 'تسجيل صوتي' },
   'lab.voiceInputHint': { kind: 'help', text: 'اضغط الميكروفون للتسجيل، ثم راجع النص.' },
   // SlideToConfirm (§1.13).

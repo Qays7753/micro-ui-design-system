@@ -1,0 +1,200 @@
+/* MicroLogo.css — الشعار وما حوله. كل قيمة رمز. الحركة نفسها في
+ * src/lib/micro-logo/engine.ts (الشكل يتغير، فلا تكفيها CSS). */
+
+.mds-micro-logo {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  line-height: 0;
+  pointer-events: none;
+}
+
+.mds-micro-logo-symbol {
+  display: block;
+  overflow: visible;
+}
+
+.mds-micro-logo-name {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--mds-color-brand-logo);
+}
+
+.mds-micro-logo-spot {
+  position: absolute;
+  top: 0;
+  /* المكان محسوب من يسار لوحة الشعار، كما في ملفه. لا يُعكس. */
+  left: 0;
+  transform-origin: 0 0;
+}
+
+.mds-micro-logo-piece--base {
+  fill: var(--mds-color-brand-logo);
+}
+
+.mds-micro-logo-piece--signal {
+  fill: var(--mds-color-brand-signal);
+}
+
+.mds-micro-logo-piece--data {
+  fill: var(--mds-color-brand-data);
+}
+
+.mds-micro-logo-ring {
+  fill: none;
+  stroke: var(--mds-color-brand-data);
+  stroke-width: var(--mds-motion-brand-logo-listen-ring-stroke);
+  opacity: 0;
+}
+
+/* «جواب غير مقروء»: في مركز الفراغ، ومع السكون وحركة الزر وحدهما. */
+.mds-micro-logo-unread {
+  fill: var(--mds-color-brand-anchor);
+  opacity: 0;
+}
+
+.mds-micro-logo[data-motion='none'] .mds-micro-logo-unread,
+.mds-micro-logo[data-motion='invite'] .mds-micro-logo-unread {
+  opacity: 1;
+}
+
+/* الرسم انتقل إلى مكان آخر، ومكانه وزرّه باقيان. */
+.mds-micro-logo--away {
+  opacity: 0;
+}
+
+/* ── الانتقال ── */
+.mds-micro-logo-layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--mds-layer-brand);
+  line-height: 0;
+  pointer-events: none;
+}
+
+.mds-micro-logo-moving {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+/* ── فتح التطبيق ── */
+.mds-micro-logo-opening {
+  position: fixed;
+  inset: 0;
+  z-index: var(--mds-layer-brand);
+  overflow: hidden;
+  line-height: 0;
+  pointer-events: none;
+}
+
+.mds-micro-logo-back {
+  position: absolute;
+  inset: 0;
+  background-color: var(--mds-color-canvas);
+}
+
+.mds-micro-logo-board {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* ── البطاقة تحت الزر ── */
+.mds-micro-logo-tip {
+  position: absolute;
+  z-index: var(--mds-layer-bars);
+  box-sizing: border-box;
+  width: min(var(--mds-size-logo-tip-width), 100% - 2 * var(--mds-space-12));
+  padding: var(--mds-space-12) var(--mds-size-logo-tip-padding-inline);
+  color: var(--mds-color-text-secondary);
+  font-family: var(--mds-type-logo-tip-text-font);
+  font-size: var(--mds-type-logo-tip-text-size);
+  font-weight: var(--mds-type-logo-tip-text-weight);
+  line-height: var(--mds-type-logo-tip-text-line);
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-lg);
+  box-shadow: var(--mds-elevation-float);
+  pointer-events: none;
+}
+
+.mds-micro-logo-tip::before {
+  position: absolute;
+  top: calc(var(--mds-size-logo-tip-arrow) / -2 - var(--mds-border-hairline));
+  left: calc(var(--mds-micro-logo-tip-point) - var(--mds-size-logo-tip-arrow) / 2 - var(--mds-border-hairline));
+  box-sizing: border-box;
+  width: var(--mds-size-logo-tip-arrow);
+  height: var(--mds-size-logo-tip-arrow);
+  background-color: var(--mds-color-surface);
+  border: solid var(--mds-color-surface-edge);
+  border-width: var(--mds-border-hairline) 0 0 var(--mds-border-hairline);
+  border-radius: var(--mds-size-logo-tip-arrow-radius) 0 0;
+  transform: rotate(45deg);
+  content: '';
+}
+
+.mds-micro-logo-tip-title {
+  display: block;
+  color: var(--mds-color-text-primary);
+  font-size: var(--mds-type-logo-tip-title-size);
+  font-weight: var(--mds-type-logo-tip-title-weight);
+  line-height: var(--mds-type-logo-tip-title-line);
+}
+
+.mds-micro-logo-tip--in {
+  animation: mds-micro-logo-tip-in var(--mds-motion-brand-logo-tip-appear-ms) var(--mds-motion-brand-logo-tip-ease)
+    var(--mds-motion-brand-logo-tip-appear-at-ms) both;
+}
+
+.mds-micro-logo-tip--out {
+  animation: mds-micro-logo-tip-out var(--mds-motion-brand-logo-tip-leave-ms) linear both;
+}
+
+.mds-micro-logo-tip--calm {
+  animation: none;
+}
+
+.mds-micro-logo-tip--calm.mds-micro-logo-tip--out {
+  opacity: 0;
+}
+
+@keyframes mds-micro-logo-tip-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--mds-motion-brand-logo-tip-shift-px)));
+  }
+}
+
+@keyframes mds-micro-logo-tip-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* ── الجواب يُكتب ── */
+.mds-micro-logo-write {
+  position: relative;
+  display: block;
+}
+
+.mds-micro-logo-write-text {
+  display: block;
+}
+
+.mds-micro-logo-write-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--mds-size-logo-write-width);
+  height: var(--mds-size-logo-write-height);
+  background-color: var(--mds-color-brand-signal);
+  border-radius: var(--mds-radius-full);
+  opacity: 0;
+  pointer-events: none;
+}

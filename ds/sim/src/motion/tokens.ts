@@ -216,6 +216,195 @@ export const MOTION = {
       "release": 200,
       "update": 80,
       "reduced-offset": 8
+    },
+    "logo": {
+      "curve": {
+        "power": 3,
+        "settle-decay": 6.2,
+        "settle-turns": 0.675,
+        "settle-soft-turns": 0.783
+      },
+      "join-ms": 220,
+      "join-long-ms": 300,
+      "max-frame-ms": 50,
+      "pin-step-ms": 8,
+      "listen-attack-ms": 50,
+      "travel": {
+        "start-ms": 400,
+        "arm-ms": 380,
+        "open-ms": 440,
+        "open-daily-ms": 360,
+        "follow-ms": 22,
+        "spread": 10,
+        "spread-ratio": 0.6,
+        "climb": 0.86,
+        "land": 2.5,
+        "land-lead-ms": 60,
+        "land-step-ms": 35,
+        "land-tail-ms": 110
+      },
+      "open-first": {
+        "seed": 32,
+        "seed-ms": 260,
+        "move-at-ms": 360,
+        "move-ms": 230,
+        "stretch-at-ms": 540,
+        "stretch-ms": 220,
+        "stretch-end-ms": 860,
+        "born-top-at-ms": 690,
+        "born-left-at-ms": 850,
+        "born-bottom-at-ms": 1010,
+        "born-ms": 270,
+        "born-widen-ms": 170,
+        "born-from": 134,
+        "born-over": 7,
+        "born-over-at-ms": 190,
+        "born-over-ms": 150,
+        "close-at-ms": 1200,
+        "close-ms": 190,
+        "close": 5,
+        "close-top-at-ms": 1240,
+        "close-top-ms": 180,
+        "close-top": 3,
+        "symbol-ms": 1420,
+        "name-at-ms": 1180,
+        "name-ms": 420,
+        "name-reveal-ms": 440,
+        "name-shift": 90,
+        "name-hidden": 72,
+        "depart-at-ms": 1750
+      },
+      "open-return": {
+        "appear-ms": 110,
+        "open-at-ms": 230,
+        "open-ms": 490,
+        "closed": 5,
+        "slide": 10,
+        "slide-ms": 470,
+        "symbol-ms": 720,
+        "name-at-ms": 560,
+        "name-ms": 440,
+        "name-show-ms": 50,
+        "name-show-lead-ms": 30,
+        "name-shift": 860,
+        "name-back-lead-ms": 60,
+        "name-back-ms": 230,
+        "name-gone-at-ms": 150,
+        "name-gone-ms": 25,
+        "depart-at-ms": 1200
+      },
+      "open-daily": {
+        "name-fade-ms": 120,
+        "depart-at-ms": 60
+      },
+      "opening": {
+        "dots-at-ms": 330,
+        "dots-ms": 150,
+        "dots-drop": 46,
+        "name-fade-ms": 170,
+        "name-edge": 25,
+        "page-at-ms": 90,
+        "page-ms": 260,
+        "reduced-depart-at-ms": 500,
+        "reduced-ms": 300,
+        "reduced-page-at": 0.4,
+        "splash-ms": 200
+      },
+      "invite": {
+        "tight": 21,
+        "tight-ms": 180,
+        "open-ms": 340,
+        "burst": 17,
+        "burst-at-ms": 190,
+        "burst-ms": 350,
+        "burst-step-ms": 30,
+        "look-x": 22,
+        "look-y": 16,
+        "look-at-ms": 480,
+        "look-ms": 180,
+        "back-at-ms": 880,
+        "back-ms": 200
+      },
+      "start": {
+        "look-y": 26,
+        "look-at-ms": 470,
+        "look-ms": 160,
+        "back-at-ms": 880,
+        "back-ms": 180
+      },
+      "hold-press": {
+        "tight": 20,
+        "tight-ms": 300,
+        "long-ms": 420
+      },
+      "arm": {
+        "open": 42,
+        "open-ms": 340
+      },
+      "wait": {
+        "open": 40,
+        "open-ms": 340
+      },
+      "saved": {
+        "tight": 21,
+        "tight-ms": 170,
+        "open-ms": 350
+      },
+      "answer": {
+        "tight": 25,
+        "tight-ms": 140,
+        "open-ms": 280
+      },
+      "think": {
+        "turn-ms": 860,
+        "reach": 21,
+        "ramp-ms": 220,
+        "phase": 0.6,
+        "reduced-step-ms": 600,
+        "reduced-tint": 0.45
+      },
+      "listen": {
+        "rest": 40,
+        "talk": 29,
+        "reach": 25,
+        "push": 6,
+        "beat-ms": 640,
+        "rise": 0.32,
+        "wake-ms": 240,
+        "calm-ms": 320,
+        "floor": 0.06,
+        "ring-near": 9,
+        "ring-reach": 27,
+        "ring-gain": 0.85,
+        "ring-attack": 7,
+        "ring-rest": 13,
+        "ring-rest-opacity": 0.42,
+        "ring-stroke": 5,
+        "reduced-tint": 0.34
+      },
+      "write": {
+        "show-at-ms": 140,
+        "show-ms": 120,
+        "first-at-ms": 220,
+        "first-ms": 480,
+        "next-at-ms": 770,
+        "next-ms": 380,
+        "hop-ms": 35,
+        "hop-show-ms": 50,
+        "leave-at-ms": 40,
+        "leave-ms": 130,
+        "ease-share": 0.35,
+        "overshoot-start": 3,
+        "overshoot-end": 4
+      },
+      "tip": {
+        "appear-at-ms": 1000,
+        "appear-ms": 220,
+        "leave-ms": 130,
+        "stay-ms": 6000,
+        "shift-px": 6,
+        "ease": "cubic-bezier(.3333, 1, .6667, 1)"
+      }
     }
   },
   "tier": {
