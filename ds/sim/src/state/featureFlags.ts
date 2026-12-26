@@ -34,7 +34,7 @@ export const START_FLOW_READY = false;
  * وحده بعد فحص الصور («لا تفتح المفتاح: يفتحه المنسق») — ويُشغَّل
  * داخل اختبارات السوق وحدها. الإدخال للقياس ‎?detail=<معرف الإعلان>.
  */
-export const MARKET_NEXT_READY = true;
+export const MARKET_NEXT_READY = false;
 
 /**
  * شاشات المال الجديدة (أمر المالك 26/12/2026): «هذا الأسبوع»

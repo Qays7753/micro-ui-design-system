@@ -33,6 +33,11 @@ async function press(el: Element) {
   const target = el.closest('button') ?? el;
   fireEvent.pointerDown(target, { pointerId: 1 });
   fireEvent.pointerUp(target, { pointerId: 1 });
+  // بلاطات QuickActions تحمل التفعيل في click الأصلي (usePress للطلاء
+  // وحده) كما رحلة السوق القادمة — وبقية usePress بلا onClick فلا ازدواج
+  // (بلا هذه النقرة ظل الاختبار على رئيسية الجولة يضغط أول بطاقة منها
+  // ففشل فتح القسم أصلاً).
+  fireEvent.click(target);
   await act(async () => {
     await new Promise((r) => setTimeout(r, 60));
   });
@@ -160,20 +165,27 @@ describe('شاشة تفاصيل الإعلان من نماذج 13-market — ا�
     expect(style.display).not.toBe('-webkit-box');
   });
 
-  test('الرجوع يعيد إلى شاشة القائمة نفسها (ت9): ذاكرة موضع القائمة باقية', async () => {
+  test('الرجوع يعيد إلى شاشة القسم نفسها (ت9): سلسلة الجولة وذاكرة الموضع باقيتان', async () => {
     await openKit('20944', 'Zman Greens', true);
-    const listScreen = document.querySelector('.sim-screen')?.getAttribute('data-sim-screen') ?? '';
-    const before = scrollPositionOf(listScreen);
+    /* نحن على التفاصيل الآن: القسم الذي فتحنا منه ترك ذاكرة موضعه
+     * تحت مفتاحه — ونسخ الطبقة الخارجة المثبّتة (نافذة الخروج) لا
+     * تمسّها (كانت تصفّرها فصار الرجوع إلى أول الرئيسية عند 0 —
+     * رصد المنسق: التمرير 200 صار 0، واختبار المتصفح المرفوع
+     * scripts-local/a5-1227-back-scroll-repro.py يقيسه محركين). */
+    const sectionKey = 'marketNext:section:packaging';
+    const saved = scrollPositionOf(sectionKey);
+    expect(saved).toBeDefined();
+    expect(document.querySelector('[data-sim-screen-body="marketListing-kit"]')).toBeTruthy();
     await press(screen.getByRole('button', { name: 'رجوع' }));
     await act(async () => {
       await new Promise((r) => setTimeout(r, 200));
     });
-    // التفاصيل زالت، والقائمة التي فتحت منها رجعت بنفسها
+    // التفاصيل زالت، والقسم الذي فتحنا منه رجع بنفسه — لا الرئيسية
     expect(document.querySelector('[data-sim-screen-body="marketListing-kit"]')).toBeNull();
-    const backRoot = document.querySelector('.sim-screen');
-    expect(backRoot).toBeTruthy();
-    const backScreen = backRoot?.getAttribute('data-sim-screen') ?? '';
-    expect(backScreen).toBe(listScreen);
-    expect(scrollPositionOf(backScreen)).toBe(before);
+    const backBody = document.querySelector('[data-sim-screen-body]');
+    expect(backBody?.getAttribute('data-sim-screen-body')).toBe('marketNext-section');
+    expect(document.querySelector('.sim-next-topbar__title')?.textContent).toBe('التغليف');
+    // ذاكرة موضع القسم باقية كما كانت عبر فتح التفاصيل والرجوع
+    expect(scrollPositionOf(sectionKey)).toBe(saved);
   });
 });
