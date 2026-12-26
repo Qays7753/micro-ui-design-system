@@ -1,13 +1,15 @@
 /**
  * NotificationsButton — the bell (BRIEF 9.1, 23.23, 23.24(2)).
  *
- * - Bell Regular 24 inside the 48 touch zone; the circular press
- *   treatment like IconButton (23.2) through the shared use-press.
- * - Unread: the 8px `brand-anchor` dot with its 2px ring of the bar's
- *   own background, in the corner FARTHEST from the icon's center
- *   (23.24(2)); hidden at 0.
- * - The count rides the accessible name: «الإشعارات، {counted}»
- *   (23.17) — the dot is the only visual, no visible number.
+ * The 8px `brand-anchor` unread dot with its 2px ring of the bar's own
+ * background, in the corner FARTHEST from the icon's center (23.24(2));
+ * the count rides the accessible name alone — the reader hears
+ * «الإشعارات، 3 غير مقروءة» (the dot's unread plural).
+ *
+ * micro-r4/1-notifications §2 (دفعة 0.21.0) — the bell tile with the
+ * count circle and the one-swing arrival — moved to its OWN component
+ * `NotificationsBell` (micro-r5/2-notifications-search، القرار 91:
+ * النسخ أولاً); the `count` variant was deleted from here with it.
  */
 import { usePress } from '../../lib/use-press';
 import { NotificationsIcon } from '../../icons';
@@ -29,7 +31,7 @@ export function NotificationsButton({
 }: NotificationsButtonProps) {
   const { isPressed, pressProps } = usePress({ onPress });
 
-  // 23.17: the count rides the name only when there ARE unread items;
+  // 23.17: the count rides the name only when there IS something new;
   // at 0 the dot hides and the name stays plain «الإشعارات».
   const counted = pluralAr(value, pluralNouns.unread);
   const name = label ?? (value > 0 ? t('sr.notificationsCount', { counted }) : t('sr.notifications'));

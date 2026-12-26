@@ -1,0 +1,498 @@
+/**
+ * PageSearch.css — منقول من MICRO-SEARCH.html، بمدده ومنحنياته.
+ * القاعدة: ما في `.mds-page-search` زمن الإغلاق، وما في `--open` زمن الفتح.
+ * لا يتحرك إلا transform وopacity.
+ */
+.mds-page-search {
+  --mds-page-search-ease: var(--mds-motion-ease-micro);
+  --mds-page-search-in: var(--mds-motion-duration-md);
+  --mds-page-search-out: var(--mds-motion-exit-md);
+  --mds-page-search-fast: var(--mds-motion-exit-xs);
+  --mds-page-search-appear: var(--mds-motion-duration-sm);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--mds-color-canvas);
+  color: var(--mds-color-text-primary);
+  direction: rtl;
+  font-family: var(--mds-font-text);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-strong-line);
+}
+
+.mds-page-search-bar {
+  position: relative;
+  z-index: 3;
+  flex: none;
+  block-size: var(--mds-size-control-lg);
+}
+
+/* ── الأزرار حول المربع: تختفي وتبتعد 12 نحو حافتها ── */
+.mds-page-search-start,
+.mds-page-search-end {
+  position: absolute;
+  inset-block-start: var(--mds-space-4);
+  display: flex;
+  gap: var(--mds-space-4);
+  transition:
+    opacity var(--mds-page-search-fast) linear var(--mds-motion-page-search-return),
+    transform var(--mds-page-search-out) var(--mds-page-search-ease);
+}
+
+.mds-page-search-start { right: var(--mds-space-12); }
+.mds-page-search-end { left: var(--mds-space-12); }
+
+.mds-page-search--open .mds-page-search-start,
+.mds-page-search--open .mds-page-search-end {
+  opacity: 0;
+  transition:
+    opacity var(--mds-page-search-fast) linear,
+    transform var(--mds-page-search-in) var(--mds-page-search-ease);
+}
+
+.mds-page-search--open .mds-page-search-start { transform: translateX(12px); }
+.mds-page-search--open .mds-page-search-end { transform: translateX(-12px); }
+
+.mds-page-search-guest {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--mds-space-16);
+  transition: opacity var(--mds-page-search-fast) linear var(--mds-motion-page-search-guest-return);
+}
+
+.mds-page-search--open .mds-page-search-guest {
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+/* ── المربع: مكانه الدائم هو المفتوح، والمغلق إزاحة منه ── */
+.mds-page-search-field {
+  position: absolute;
+  inset-block-start: var(--mds-space-8);
+  right: var(--mds-space-12);
+  left: var(--mds-space-12);
+  block-size: var(--mds-size-control-xs);
+  pointer-events: none;
+  transform: translateY(var(--mds-page-search-down));
+  transition: transform var(--mds-page-search-out) var(--mds-page-search-ease);
+}
+
+.mds-page-search-cap,
+.mds-page-search-middle {
+  position: absolute;
+  top: 0;
+  box-sizing: border-box;
+  block-size: 100%;
+  border: 0 solid var(--mds-color-surface-edge);
+  border-width: 1px 0;
+  background-color: var(--mds-color-surface);
+  transition: transform var(--mds-page-search-out) var(--mds-page-search-ease);
+}
+
+/* الطرف 21: يدخل بكسلاً تحت الوسط، فلا يظهر خط بينهما. */
+.mds-page-search-cap--right {
+  right: 0;
+  inline-size: 21px;
+  border-right-width: 1px;
+  border-radius: 0 20px 20px 0;
+  transform: translateX(calc(-1 * var(--mds-page-search-right)));
+}
+
+.mds-page-search-cap--left {
+  left: 0;
+  inline-size: 21px;
+  border-left-width: 1px;
+  border-radius: 20px 0 0 20px;
+  transform: translateX(var(--mds-page-search-left));
+}
+
+.mds-page-search-middle {
+  right: 20px;
+  left: 20px;
+  transform: translateX(calc(-1 * var(--mds-page-search-right))) scaleX(var(--mds-page-search-scale));
+  transform-origin: 100% 50%;
+}
+
+.mds-page-search--applied .mds-page-search-cap,
+.mds-page-search--applied .mds-page-search-middle {
+  border-color: var(--mds-color-brand-text);
+}
+
+.mds-page-search-content {
+  position: absolute;
+  inset-block: 0;
+  right: var(--mds-layout-page-search-padding);
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  transform: translateX(calc(-1 * var(--mds-page-search-right)));
+  transition: transform var(--mds-page-search-out) var(--mds-page-search-ease);
+}
+
+.mds-page-search--open .mds-page-search-field,
+.mds-page-search--open .mds-page-search-cap,
+.mds-page-search--open .mds-page-search-middle,
+.mds-page-search--open .mds-page-search-content {
+  transform: none;
+  transition-duration: var(--mds-page-search-in);
+}
+
+.mds-page-search-lens {
+  flex: none;
+  inline-size: var(--mds-size-icon-20);
+  block-size: var(--mds-size-icon-20);
+  color: var(--mds-color-text-secondary);
+  transition: opacity var(--mds-motion-duration-xs);
+}
+
+.mds-page-search--applied .mds-page-search-lens {
+  color: var(--mds-color-brand-text);
+}
+
+/* ── «ابحث في» + اسم الصفحة ── */
+.mds-page-search-words {
+  position: relative;
+  flex: 1;
+  block-size: var(--mds-size-control-xs);
+  margin-left: calc(var(--mds-page-search-right) + var(--mds-page-search-left) + var(--mds-layout-page-search-padding));
+  overflow: hidden;
+}
+
+.mds-page-search--open .mds-page-search-words {
+  margin-left: var(--mds-size-page-search-end);
+}
+
+.mds-page-search-phrase {
+  position: absolute;
+  inset: 0;
+  line-height: var(--mds-size-control-xs);
+  white-space: nowrap;
+}
+
+.mds-page-search--typed.mds-page-search--open .mds-page-search-phrase {
+  visibility: hidden;
+}
+
+.mds-page-search-prefix {
+  display: inline-block;
+  color: var(--mds-color-text-secondary);
+  opacity: 0;
+  transition: opacity var(--mds-page-search-fast) linear;
+  white-space: pre;
+}
+
+.mds-page-search--open .mds-page-search-prefix {
+  opacity: 1;
+  transition: opacity var(--mds-motion-duration-xs) linear var(--mds-motion-duration-xs);
+}
+
+/* الزائر: الجملة كاملة من البداية. */
+.mds-page-search.mds-page-search--below .mds-page-search-prefix {
+  opacity: 1;
+  transition: none;
+}
+
+.mds-page-search-name {
+  position: relative;
+  display: inline-block;
+  font-weight: 500;
+  transform: translateX(var(--mds-page-search-prefix));
+  transition: transform var(--mds-page-search-out) var(--mds-page-search-ease);
+}
+
+.mds-page-search--open .mds-page-search-name {
+  transform: none;
+  transition-duration: var(--mds-page-search-in);
+}
+
+/* لون الاسم يتبدل بالشفافية: الغامق فوقه نسخة رمادية. */
+.mds-page-search-name-strong { transition: none; }
+
+.mds-page-search-name-quiet {
+  position: absolute;
+  inset: 0;
+  color: var(--mds-color-text-secondary);
+  opacity: 0;
+  transition: opacity var(--mds-motion-duration-xs);
+}
+
+.mds-page-search--open .mds-page-search-name-strong {
+  opacity: 0;
+  transition: opacity 0s linear var(--mds-motion-duration-xs);
+}
+
+.mds-page-search--open .mds-page-search-name-quiet { opacity: 1; }
+
+/* الاسم أطول من المربع مع العدسة: العدسة تختفي وهو مغلق، والاسم يأخذ مكانها. */
+.mds-page-search--tight:not(.mds-page-search--open) .mds-page-search-lens { opacity: 0; }
+
+.mds-page-search--tight:not(.mds-page-search--open) .mds-page-search-name {
+  transform: translateX(calc(var(--mds-page-search-prefix) + 24px));
+}
+
+.mds-page-search--tight:not(.mds-page-search--open) .mds-page-search-words { overflow: visible; }
+
+/* ── الحقل: موجود دائماً، وشفاف وهو مغلق ── */
+.mds-page-search-input {
+  position: absolute;
+  /* عيب مُثبت بالقياس أُصلح (القرار 91: «وعيب مثبت بالقياس يُصلح ويُكتب"):
+     م3 أرضية اللمس 48 — الحقل مرسوم 40 كما في النموذج تماماً، وصندوق
+     الحقل الشفاف وحده يمتد إلى 48 (متساوي الطرفين)، وارتفاع سطر النص
+     يتبع الصندوق الممتد فبقى نصه في مركزه المرسوم نفسه: لا حد ولا
+     خلفية ولا موضع نص تغيّر، والمغلق pointer-events:none فلا يلتقط
+     شيئاً. */
+  inset-block: calc((var(--mds-size-control-sm) - var(--mds-size-control-xs)) / -2);
+  inset-inline: 0;
+  box-sizing: border-box;
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: none;
+  caret-color: var(--mds-role-caret);
+  color: var(--mds-color-text-primary);
+  font-family: inherit;
+  font-size: max(16px, var(--mds-type-body-size));
+  font-weight: 500;
+  line-height: var(--mds-size-control-sm);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--mds-page-search-fast) linear;
+}
+
+.mds-page-search-input::-webkit-search-cancel-button { display: none; }
+
+.mds-page-search--open .mds-page-search-input {
+  opacity: 1;
+  pointer-events: auto;
+  transition: none;
+}
+
+/* ── «✕» و«إلغاء» ── */
+.mds-page-search-clear,
+.mds-page-search-cancel {
+  position: absolute;
+  top: -4px;
+  box-sizing: border-box;
+  block-size: var(--mds-size-touch-min);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--mds-color-text-secondary);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-page-search-clear {
+  left: var(--mds-layout-page-search-clear);
+  display: grid;
+  place-items: center;
+  inline-size: var(--mds-size-touch-min);
+  transition: opacity var(--mds-page-search-fast) linear;
+}
+
+.mds-page-search-clear-icon {
+  display: block;
+  inline-size: var(--mds-size-icon-20);
+  block-size: var(--mds-size-icon-20);
+}
+
+.mds-page-search--open.mds-page-search--typed .mds-page-search-clear {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mds-page-search-cancel {
+  left: var(--mds-space-4);
+  padding-inline: var(--mds-space-12);
+  color: var(--mds-color-brand-text);
+  font-family: inherit;
+  font-size: var(--mds-type-notification-line-size);
+  font-weight: 600;
+  transform: translateX(calc(var(--mds-page-search-left) * .5));
+  transition:
+    opacity var(--mds-page-search-fast) linear,
+    transform var(--mds-page-search-out) var(--mds-page-search-ease);
+  white-space: nowrap;
+}
+
+.mds-page-search--open .mds-page-search-cancel {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  transition:
+    opacity var(--mds-page-search-appear) linear var(--mds-motion-value-overlap),
+    transform var(--mds-page-search-in) var(--mds-page-search-ease);
+}
+
+/* ── الضغط: زر شفاف فوق المربع المغلق، لمسه 48 ── */
+.mds-page-search-heading {
+  margin: 0;
+  font: inherit;
+}
+
+.mds-page-search-opener {
+  position: absolute;
+  inset-block-start: var(--mds-space-4);
+  right: calc(var(--mds-space-12) + var(--mds-page-search-right));
+  left: calc(var(--mds-space-12) + var(--mds-page-search-left));
+  block-size: var(--mds-size-touch-min);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--mds-radius-full);
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-page-search--below .mds-page-search-opener {
+  inset-block-start: calc(var(--mds-space-4) + var(--mds-page-search-down));
+}
+
+.mds-page-search--open .mds-page-search-opener {
+  visibility: hidden;
+}
+
+.mds-page-search-opener:not(.mds-page-search-opener--calm):focus-visible,
+.mds-page-search-clear:focus-visible,
+.mds-page-search-cancel:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: calc(-1 * var(--mds-border-focus-ring-offset));
+}
+
+/* أُغلق بالإصبع: التركيز رجع إلى المربع، بلا إطار حوله. */
+.mds-page-search-opener--calm:focus-visible {
+  outline: none;
+}
+
+/* ── الصفحة والتبويبات ── */
+.mds-page-search-page {
+  flex: 1;
+  min-block-size: 0;
+  overflow: hidden auto;
+  /* لا شريط تمرير ظاهر (القرار 79)، بالنمط المعتمد في AskPanel وFilterChips. */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
+}
+
+.mds-page-search-page::-webkit-scrollbar {
+  display: none;
+}
+
+.mds-page-search-navigation { flex: none; }
+
+.mds-page-search-page,
+.mds-page-search-navigation {
+  transition: opacity var(--mds-page-search-appear) linear var(--mds-motion-presence-enter-delay);
+}
+
+.mds-page-search--open .mds-page-search-page,
+.mds-page-search--open .mds-page-search-navigation {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--mds-page-search-fast) linear;
+}
+
+/* ── شاشة البحث: من تحت الشريط، ولوحة المفاتيح تغطي أسفلها ── */
+.mds-page-search-results {
+  position: absolute;
+  z-index: 2;
+  inset: var(--mds-size-control-lg) 0 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  padding: var(--mds-space-4) var(--mds-space-16)
+    calc(var(--mds-space-32) + var(--mds-page-search-keyboard));
+  opacity: 0;
+  /* عيب مُثبت بالقياس أُصلح (القرار 91: «وعيب مثبت بالقياس يُصلح ويُكتب"):
+     m21 في بوابة ds-layout — نسخة داخل لوحة opacity:0 تُحسب مرئية لأن
+     العتامة لا تُورّث في getComputedStyle، فتتقاطع مع نص الصفحة خلفها.
+     النمط نفسه الذي سلّمه النموذج للبطاقة النازلة (NotificationBanner):
+     visibility يُخفي عند الإغلاق بعد التلاشي، ويعود فوراً عند الفتح — لا
+     تغيير في شكل أو حركة. */
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(var(--mds-motion-tab-shift));
+  transition:
+    opacity var(--mds-page-search-fast) linear,
+    visibility 0s linear var(--mds-page-search-fast),
+    transform 0s linear var(--mds-page-search-fast);
+  /* لا شريط تمرير ظاهر (القرار 79)، بالنمط المعتمد في AskPanel وFilterChips. */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
+}
+
+.mds-page-search-results::-webkit-scrollbar {
+  display: none;
+}
+
+.mds-page-search--open .mds-page-search-results {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition:
+    opacity var(--mds-page-search-appear) linear var(--mds-motion-presence-enter-delay),
+    transform var(--mds-page-search-appear) var(--mds-page-search-ease) var(--mds-motion-presence-enter-delay);
+}
+
+/* قبل القياس الأول: بلا حركة. */
+.mds-page-search--measuring *,
+.mds-page-search--measuring {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-page-search[class] * {
+    transition: none;
+  }
+}
+
+/* عيب مُثبت بالقياس أُصلح (القرار 91: زر المسح ساكن اللمس في النموذج —
+   بوابة ds-states 23.2): الضغط بـsurface-pressed بنمط IconButton،
+   والتعطيل بلون disabled-fg. السكون بلا تغيير. */
+.mds-page-search-clear:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-page-search-clear:disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: transparent;
+  cursor: default;
+}
+
+/* عيب مُثبت بالقياس أُصلح (القرار 91: مربع الفتح وزر الإلغاء ساكنا اللمس
+   في النموذج — بوابة ds-states 23.2): مربع الفتح بsurface-pressed بنمط
+   أربعين-بأربعين في المختبر (صندوق اللمس 48 يملأ والمربع المرسوم فوقه)،
+   والإلغاء كزر نص بsurface-pressed كنمط أزرار النص في المكتبة، وتعطيله
+   بلون disabled-fg. السكون بلا تغيير. */
+.mds-page-search-opener:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-page-search-cancel:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-page-search-cancel:disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: transparent;
+  cursor: default;
+}

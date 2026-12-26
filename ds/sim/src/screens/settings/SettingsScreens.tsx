@@ -14,10 +14,9 @@
  *   ورقة)، الهاتف وطريقة الدخول للقراءة، و«احذف الحساب» بخطوتين
  *   (ConfirmSheet) — معطَّل للسائق عنده تسليم معلّق مع السبب.
  *
- * الفتح مؤقتًا من ورقة ProjectSwitcher الحالية (9.1): اللوحة الجانبية
- * نفسها (SidePanel ومدخلها المدمج والرأس والأقسام) تنتظر أ16 من الوكيل
- * الأول ولا تُقلَّد هنا (قرار المالك) — والصفحات نفسها مستقلة عنها فتبقى
- * صحيحة بعد وصولها. الحفظ وتغيير الصورة يُتظاهر بهما في المحاكاة فقط
+ * الفتح من لوحة الحساب الجانبية (أ16 وصلت): مدخلها زر القائمة في
+ * الشاشات الرئيسية وحده (القرار 72ب — لا مبدّل في الشريط الفرعي)،
+ * والصفحات نفسها مستقلة عنها فتبقى صحيحة في كل حال. الحفظ وتغيير الصورة يُتظاهر بهما في المحاكاة فقط
  * («المكتبة واجهة فقط») — التعديلات تعيش في شريط ui العابر.
  */
 import {
@@ -39,12 +38,15 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell, simPhotoDataUrl } from '../parts';
 import { PROJECTS } from '../../data';
+import { OWNER_CONTACT_PHONE } from '../../data/contact';
 import { SIM_VERSION } from '../../version';
 import { SCREEN_NAMES } from '../../texts';
 import { SaveButton } from '../../motion/saveButton';
 
-/** رقم هاتف المحاكاة للحساب (للقراءة — «غيّر الرقم» إلى مسار التحقق). */
-const ACCOUNT_PHONE = '079 123 4567';
+/** رقم هاتف المحاكاة للحساب (للقراءة — «غيّر الرقم» إلى مسار التحقق) —
+ *  رقم المالك المشترك للتواصل (قرار المالك)، منسقاً بفارغات العرض
+ *  نفسها (0.5.8). */
+const ACCOUNT_PHONE = OWNER_CONTACT_PHONE.replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3');
 
 /** اسم الحساب للدور الحالي (الشخص حيث يُسمّى، والمشروع لدور المشروع).
  *  عيب جولة التصليح 10: المالك شخص (مها الفايز) لا اسم ورشته — يطابق
@@ -109,7 +111,7 @@ function PhotoSheet({ label, hasPhoto, onPick, onRemove, onDismiss }: {
       <div className="sim-sheet__body">
         <Surface>
           <ObjectRow
-            label="اختر من الهاتف"
+            label="اختر من الصور"
             caption="صورة من معرض الجهاز"
             onPress={() => {
               onPick();
@@ -222,7 +224,9 @@ export function AppSettingsScreen() {
   return (
     <SettingsPage title="إعدادات التطبيق">
       <Section label="الإشعارات" data-section-kind="data">
-        <Surface>
+        {/* القرار 75 (ح): سطح القائمة — الفاصل الرفيع بين الصفوف (75أ).
+            الToast طبقة عابرة لا صف. */}
+        <Surface density="list">
           <ObjectRow
             label="الإشعارات"
             caption={permission === 'granted' ? 'تعمل على هذا الجهاز' : 'الحالة من إعدادات الهاتف'}
@@ -238,7 +242,7 @@ export function AppSettingsScreen() {
         <Section label="التثبيت" data-section-kind="data">
           <Surface>
             <ObjectRow
-              label="ثبّت Micro على هاتفك"
+              label="نزّل مايكرو على هاتفك"
               caption="الإشعارات تعمل للتطبيق المثبّت فقط"
               onPress={() => setInstallSheet(true)}
             />
@@ -255,15 +259,15 @@ export function AppSettingsScreen() {
           />
         </Surface>
       </Section>
-      <Section label="حول Micro" data-section-kind="data">
-        <Surface>
+      <Section label="عن مايكرو" data-section-kind="data">
+        <Surface density="list">
           <ObjectRow label="الإصدار" trailing={<span className="sim-settings-value">{SIM_VERSION.split(' · ')[0]}</span>} />
           <ObjectRow label="شروط الاستخدام" onPress={() => setAboutSheet('شروط الاستخدام')} />
           <ObjectRow label="سياسة الخصوصية" onPress={() => setAboutSheet('سياسة الخصوصية')} />
         </Surface>
       </Section>
       {installSheet ? (
-        <Sheet label="ثبّت Micro على هاتفك" onDismiss={() => setInstallSheet(false)}>
+        <Sheet label="نزّل مايكرو على هاتفك" onDismiss={() => setInstallSheet(false)}>
           <div className="sim-sheet__body">
             <Surface>
               {INSTALL_STEPS.map((step, i) => (
@@ -339,10 +343,13 @@ export function AccountSettingsScreen() {
       </Section>
       <Section label="رقم الهاتف" data-section-kind="data">
         <Surface>
+          {/* الجرد (الوكيل الخامس): زر «غيّر الرقم» الخام صار Button
+              نصياً sm — نص المواصفة M-08/3.3 حرفياً («وفي نهايته Button
+              variant="text" size="sm"»)، والسابقة ResultsLine نفسها. */}
           <ObjectRow
-            label={ACCOUNT_PHONE}
+            label={<bdi className="mds-isolated-value" dir="ltr">{ACCOUNT_PHONE}</bdi>}
             caption="للتواصل — للقراءة"
-            trailing={<button type="button" className="sim-settings-link" onClick={() => setPhoneSheet(true)}>غيّر الرقم</button>}
+            trailing={<Button variant="text" size="sm" onPress={() => setPhoneSheet(true)}>غيّر الرقم</Button>}
           />
         </Surface>
       </Section>

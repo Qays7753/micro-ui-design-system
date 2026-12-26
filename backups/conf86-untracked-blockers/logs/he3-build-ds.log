@@ -1,0 +1,16 @@
+
+> @micro/ds@0.1.0 build
+> vite build && tsc -p tsconfig.build.json
+
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 653 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/assets/plex-arabic-400.woff2   48.55 kB
+dist/assets/plex-arabic-500.woff2   51.68 kB
+dist/assets/plex-arabic-600.woff2   52.14 kB
+dist/assets/rubik-var.woff2         56.40 kB
+dist/styles.css                    295.20 kB │ gzip:  37.95 kB
+dist/index.js                      760.16 kB │ gzip: 167.83 kB
+✓ built in 1.82s

@@ -1,0 +1,37 @@
+{
+ "engine": "chromium",
+ "font": 100,
+ "views": {
+  "bookingBody": "driverBooking",
+  "acceptSheet": [
+   {
+    "i": 0,
+    "label": "وقت خطك",
+    "clientW": 350,
+    "scrollW": 350,
+    "overflow": false,
+    "children": 1,
+    "h": 48
+   }
+  ],
+  "afterBack": "driverBooking",
+  "acceptAllSheet": "no-button",
+  "mineBody": "driverMine",
+  "driverPrices": {
+   "body": null,
+   "rows": []
+  },
+  "applyProvinces": [
+   {
+    "i": 0,
+    "label": "المحافظات التي توصّل إليها",
+    "clientW": 358,
+    "scrollW": 358,
+    "overflow": false,
+    "children": 12,
+    "h": 160
+   }
+  ]
+ },
+ "error": null
+}

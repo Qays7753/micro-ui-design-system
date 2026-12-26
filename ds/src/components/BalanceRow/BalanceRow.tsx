@@ -15,6 +15,7 @@
 import { t } from '../../i18n/ar';
 import { MoneyInIcon, MoneyOutIcon } from '../../icons';
 import { IsolatedText } from '../../lib/isolate';
+import { useAmountVisibility } from '../../lib/amount-visibility';
 import { usePress } from '../../lib/use-press';
 import { rowMotionAttrs, useRowLandedEnd } from '../../motion/row-motion';
 import { EntityMark } from '../EntityMark/index';
@@ -60,6 +61,9 @@ export function BalanceRow({
   ...rest
 }: BalanceRowProps) {
   const { isPressed, pressProps } = usePress({ onPress: () => onPress?.(), disabled: false });
+  // §6 (القرار 85 — البند 192): with the amounts hidden the debt circle
+  // keeps its shape (filled/hollow) but rests gray.
+  const { hidden: amountsHidden } = useAmountVisibility();
   // ح26 (البند 153 — the light DebtCard carried): the shared ladder and
   // timer; the light itself lives in motion.css keyed by data-ds-landed.
   useRowLandedEnd(landed, onLandedEnd);
@@ -102,6 +106,9 @@ export function BalanceRow({
         direction === 'in' ? 'mds-balance-row--in' : '',
         direction === 'out' ? 'mds-balance-row--out' : '',
         isPressed ? 'mds-balance-row--pressed' : '',
+        /* §6 (القرار 85 — البند 192): hidden amounts — the circle grays
+           with them, its shape intact. */
+        amountsHidden ? 'mds-balance-row--amounts-hidden' : '',
         className,
       ]
         .filter(Boolean)

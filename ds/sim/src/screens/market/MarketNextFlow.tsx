@@ -1,70 +1,66 @@
 /**
  * MarketNextFlow.tsx — حاوية جولة السوق 2.0: ملفات الشاشات الجديدة
  * (MarketNext*.tsx) خلف MARKET_NEXT_READY في featureFlags.ts، وتركيبها من
- * MarketScreen.tsx وحده (سطر الربط). التنقل داخل الجولة سلسلة محلية:
- * الرئيسية أصلها، و«كل الأقسام» والقسم والنتائج و«كل الفلاتر» تدخل
- * أماماً وترجع بسهم الرأس — وكل شاشة تعيد موضع تمريرها بمفتاحها عبر
- * useScrollRestore (ت9)، فالرجوع من القسم يعيد الرئيسية إلى موضعها
+ * MarketScreen.tsx وحده (سطر الربط — المالك والمورد) وGuestMarket.tsx
+ * (الزائر: أمر المطابقة 26/12 «الزائر يرى السوق الجديد نفسه»). التنقل
+ * داخل الجولة سلسلة في المخفض (market.next — لا حالة محلية) كي يقرأها
+ * ضغط تبويب «السوق» فيعيدها إلى الرئيسية من أي عمق (قرار 21 مع
+ * الجولة): الرئيسية أصلها، و«كل الأقسام» والقسم والنتائج و«كل الفلاتر»
+ * تدخل أماماً وترجع بسهم الرأس، وكل شاشة تعيد موضع تمريرها بمفتاحها
+ * عبر useScrollRestore (ت9)، فالرجوع من القسم يعيد الرئيسية إلى موضعها
  * نفسه (شرط الرحلة: «الرجوع إلى الموضع نفسه»).
  */
-import { useCallback, useState } from 'react';
+import { useCallback } from 'react';
 import { AskButton, BackIcon } from '@micro/ds';
-import { useSimDispatch } from '../../state/store';
+import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell } from '../parts';
 import { useScrollRestore } from '../../motion/scrollRestore';
-import { MarketNextHomeBody } from './MarketNextHome';
+import { MarketNextHomeBody, MarketNextGuestHome } from './MarketNextHome';
 import { MarketNextAllSections } from './MarketNextAllSections';
 import { MarketNextSectionBody } from './MarketNextSection';
+import type { MarketNextView } from '../../state/types';
+
+export type { MarketNextView } from '../../state/types';
 
 /** مفتاح قسم بيانات السوق (id في marketCategories). */
 export type NextCategoryId = string;
 
-/** شاشات الجولة: الرئيسية أصل السلسلة دائماً. */
-export type MarketNextView =
-  | { name: 'home' }
-  | { name: 'allSections' }
-  | { name: 'section'; categoryId: NextCategoryId }
-  | { name: 'results'; scope: 'latest' | 'search' }
-  | { name: 'filters'; from: 'section' | 'results' };
-
 /** رأس الشاشة الفرعية (S05/S15): رجوع + العنوان + اسأل مايكرو —
- *  نموذج 13-market نفسه؛ الرجوع سلسلة الجولة المحلية لا شريط المحاكاة. */
+ *  نموذج 13-market نفسه؛ الرجوع سلسلة الجولة لا شريط المحاكاة،
+ *  والزائر بلا «اسأل» (البند 127: شاشات الزائر الفرعية تُسقط
+ *  الإشعارات و«اسأل» كليهما). */
 export function MarketNextTopBar({ title, onBack }: { title: string; onBack: () => void }) {
+  const state = useSim();
   const dispatch = useSimDispatch();
+  const isGuest = state.role === 'guest';
   return (
     <header className="sim-next-topbar">
       <button type="button" className="sim-next-topbar__back" aria-label="رجوع" onClick={onBack}>
         <BackIcon size={22} />
       </button>
       <h1 className="sim-next-topbar__title">{title}</h1>
-      <AskButton onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })} />
+      {isGuest ? null : <AskButton onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })} />}
     </header>
   );
 }
 
-/** الجولة كلها — تركبها MarketScreen.tsx خلف المفتاح وحده. */
-export function MarketNextFlow() {
+/** الجولة كلها — تركبها MarketScreen.tsx (المالك والمورد) و
+ *  GuestMarket.tsx (الزائر) خلف المفتاح وحده. */
+export function MarketNextFlow({ variant = 'owner' }: { variant?: 'owner' | 'guest' }) {
+  const state = useSim();
   const dispatch = useSimDispatch();
-  /* السلسلة + ح08: كل دخول أمامي وجهة جديدة تبدأ من الأعلى، وكل رجوع
-   * يعيد موضع شاشته المحفوظ (ت9 — كما سلوك الشاشات في App.tsx). */
-  const [stack, setStack] = useState<{ views: MarketNextView[]; forward: boolean }>({
-    views: [{ name: 'home' }],
-    forward: true,
-  });
-  const view = stack.views[stack.views.length - 1];
+  const { views, forward } = state.market.next;
+  const view = views[views.length - 1] ?? { name: 'home' as const };
   const onNavigate = useCallback(
     (v: MarketNextView) => {
-      /* بذرة سياق القسم كما market/openCategory في الرئيسية القائمة:
-       * دخول شاشة القسم يثبّت القسم ويصفّر فرعه — بلا انتقال حقيقي. */
-      if (v.name === 'section') {
-        dispatch({ type: 'market/setFilters', patch: { category: v.categoryId, sub: null } });
-      }
-      setStack((s) => ({ views: [...s.views, v], forward: true }));
+      /* بذرة سياق القسم صارت في المخفض (market/nextNavigate) — لا
+       * انتقال حقيقي ولا كتابة مزدوجة. */
+      dispatch({ type: 'market/nextNavigate', view: v });
     },
     [dispatch],
   );
   const onBack = useCallback(() => {
-    setStack((s) => (s.views.length > 1 ? { views: s.views.slice(0, -1), forward: false } : s));
+    dispatch({ type: 'market/nextBack' });
   }, []);
 
   switch (view.name) {
@@ -85,12 +81,23 @@ export function MarketNextFlow() {
           view={view}
           onBack={onBack}
           onNavigate={onNavigate}
-          enteredForward={stack.forward}
+          enteredForward={forward}
         />
       );
     default:
-      /* الرئيسية: شريط السوق الرئيسي نفسه (مربع البحث تحت الشريط كما
-       * اليوم) ثم جسم 1.2. */
+      /* الرئيسية: المالك والمورد بشريط السوق الرئيسي (مربع البحث تحت
+       * الشريط كما اليوم) ثم جسم 1.2؛ والزائر بهيكل الزائر نفسه
+       * (GuestShell: h1 ومبدّل السوق/الدليل وخانة Google في شريطه)
+       * وجسمه الجديد — الجولة واحدة والعقد واحد. */
+      if (variant === 'guest') {
+        return (
+          <>
+            {/* ت9: استعادة موضع رئيسية الزائر — المفتاح نفسه. */}
+            <HomeRestore resetOnEnter={forward} />
+            <MarketNextGuestHome onNavigate={onNavigate} />
+          </>
+        );
+      }
       return (
         <>
           <ContextBarShell variant="main" />
@@ -98,7 +105,7 @@ export function MarketNextFlow() {
             {/* ت9: استعادة موضع الرئيسية القادمة — مسار النافذة كما
                 بقية الشاشات؛ يُحفظ عند مغادرتها ويُعاد قبل أول رسم عند
                 الرجوع إليها (شرط الرحلة)، والدخول إليها تبويب دائماً. */}
-            <HomeRestore resetOnEnter={stack.forward} />
+            <HomeRestore resetOnEnter={forward} />
             <MarketNextHomeBody onNavigate={onNavigate} />
           </div>
         </>

@@ -13,6 +13,9 @@
  */
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
+/* البند 212ج: قراءة الملف بimport عقدة بدل require(). */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { SimProvider, useSimDispatch } from '../../state/store';
 import { PaymentSchedulesScreen } from './PaymentSchedulesScreen';
 import { SIM_TODAY } from '../../data';
@@ -30,12 +33,6 @@ async function settle(ms = 200) {
   await act(async () => {
     await new Promise((r) => setTimeout(r, ms));
   });
-}
-function press(el: Element) {
-  const target = el.closest('button') ?? el;
-  fireEvent.pointerDown(target, { pointerId: 1, pointerType: 'touch' });
-  fireEvent.pointerUp(target, { pointerId: 1, pointerType: 'touch' });
-  fireEvent.click(target);
 }
 
 describe('conf93 ج3 — شكل مواعيد الدفع (§3)', () => {
@@ -55,6 +52,34 @@ describe('conf93 ج3 — شكل مواعيد الدفع (§3)', () => {
     );
     expect(back).toBeTruthy();
     expect(document.body.textContent).toContain('مواعيد الدفع');
+    /* conf94 ب2-1: الرأس وحده — عنوان section الكبير تحته
+       محذوف (لا تكرار). */
+    const titles = [...document.querySelectorAll('.mds-type-title-section, h2')]
+      .filter((t) => (t.textContent ?? '').trim() === 'مواعيد الدفع');
+    expect(titles.length).toBe(0);
+    /* ب2-2: الجسم بصنف الشاشات الفرعية (هامشها ومسافاتها). */
+    expect(document.querySelector('.sim-screen__body')).toBeTruthy();
+  });
+
+  test('P1ب: صفوف كل مجموعة داخل Surface واحدة بفواصل المكتبة', async () => {
+    await act(async () => {
+      render(
+        <SimProvider>
+          <PaymentSchedulesScreen />
+        </SimProvider>,
+      );
+    });
+    await settle(300);
+    /* conf94 ب2-3: كل Section يحوي Surface واحدة داخلها الصفوف
+       (بلا سطح لكل صف). */
+    const sections = [...document.querySelectorAll('section.mds-section')];
+    expect(sections.length).toBeGreaterThanOrEqual(1);
+    for (const sec of sections) {
+      const surfaces = sec.querySelectorAll('.mds-surface');
+      expect(surfaces.length).toBe(1);
+      expect(surfaces[0]!.querySelectorAll('[data-ds-check="object-row"]').length)
+        .toBeGreaterThanOrEqual(1);
+    }
   });
 
   test('P2: ضغط الصف يفتح التفاصيل وفيها «عدّل»', async () => {
@@ -70,8 +95,12 @@ describe('conf93 ج3 — شكل مواعيد الدفع (§3)', () => {
       (r) => (r.textContent ?? '').includes('إيجار المحل') && (r.textContent ?? '').includes('1/10/2026'),
     ) as HTMLElement;
     expect(row).toBeTruthy();
-    fireEvent.pointerDown(row!, { pointerId: 1, pointerType: 'touch' });
-    fireEvent.pointerUp(row!, { pointerId: 1, pointerType: 'touch' });
+    /* conf95 ب1 (2b3e3a03): مع trailing تفاعلي («دفعت») صار الضغط على
+       زر منطقة الصف الداخلي لا على الجذر — الجذر div بلا معالجات. */
+    const area = row!.querySelector('.mds-object-row-area') as HTMLElement;
+    const pressTarget = area ?? row!;
+    fireEvent.pointerDown(pressTarget, { pointerId: 1, pointerType: 'touch' });
+    fireEvent.pointerUp(pressTarget, { pointerId: 1, pointerType: 'touch' });
     await settle(300);
     expect(document.body.textContent).toContain('لن أدفعه هذه المرة');
     const edit = [...document.querySelectorAll('button')].find(
@@ -199,10 +228,7 @@ describe('conf93 ج3 — شكل مواعيد الدفع (§3)', () => {
     // الحد الأدنى المطلوب: النص الفارغ يظهر حين لا مواعيد ولا
     // ديون فائتة معروضة. نفحص وجود النص في الكود المصدر أيضًا
     // (البذرة الحالية فيها ديون فائتة فلا يظهر عمليًا).
-    const src = require('fs').readFileSync(
-      require('path').join(__dirname, 'PaymentSchedulesScreen.tsx'),
-      'utf-8',
-    );
+    const src = readFileSync(join(__dirname, 'PaymentSchedulesScreen.tsx'), 'utf-8');
     expect(src).toContain('لا مواعيد دفع. أضف الإيجار أو الكهرباء لتعرف كم يبقى معك بعدها.');
     const body = document.body.textContent ?? '';
     // إن بقيت ديون فائتة فالنص لا يظهر (سلوك صحيح)؛ وإن خلت — ظهر.

@@ -1,0 +1,31 @@
+[0.17.3-live] LIVE_VERSION: 0.17.3 · 19/12/2026
+[0.17.3-live] MAIN(finance): box=173x40 askLabel='اسأل مايكرو' askW=89 askText='اسأل' vw=390
+[0.17.3-live] SUB(movements): box=173x40 askLabel='اسأل مايكرو' askW=89 askText='اسأل' vw=390
+[0.17.4-local] LIVE_VERSION: NOT_FOUND
+Traceback (most recent call last):
+  File "/home/z/my-project/micro-ui-design-system/scripts-local/measure-searchbox-0174.py", line 63, in <module>
+    loc_main, loc_sub = measure(page, local_url, "0.17.4-local")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/my-project/micro-ui-design-system/scripts-local/measure-searchbox-0174.py", line 42, in measure
+    dsc.enter_role(page, "owner", 100)
+  File "/home/z/my-project/micro-ui-design-system/ds/tools/design-standard-check.py", line 2013, in enter_role
+    page.wait_for_selector("[data-sim-role-screen]", timeout=15000)
+  File "/home/z/.venv/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 8213, in wait_for_selector
+    self._sync(
+  File "/home/z/.venv/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/home/z/.venv/lib/python3.12/site-packages/playwright/_impl/_page.py", line 419, in wait_for_selector
+    return await self._main_frame.wait_for_selector(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/.venv/lib/python3.12/site-packages/playwright/_impl/_frame.py", line 369, in wait_for_selector
+    await self._channel.send(
+  File "/home/z/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Page.wait_for_selector: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator("[data-sim-role-screen]") to be visible
+

@@ -13,7 +13,7 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { ObjectRow } from './ObjectRow';
-import { Button } from '../Button/Button';
+import { Button } from '../Button/index';
 
 afterEach(cleanup);
 
@@ -35,12 +35,13 @@ describe('conf94 ب1-1 — trailing تفاعلي داخل ObjectRow', () => {
     // (الـwrapper الوسيط يعزل التداخل).
     const buttons = row.querySelectorAll('button');
     expect(buttons.length).toBeGreaterThanOrEqual(1);
-    const innerIsDescendantOfRowButton = row.tagName === 'BUTTON'
-      && inner !== row
-      && row.contains(inner);
-    // بعد الإصلاح: الجذر ليس <button> عندما يحمل trailing تفاعليًا،
-    // أو الزر الداخلي معزول — المهم أن HTML لا يضم button داخل button.
-    expect(innerIsDescendantOfRowButton).toBe(false);
+    /* conf95 ب1: الجذر div، ومنطقة الصف زر مستقل، والزر الجانبي
+       شقيق خارج منطقة الصف — لا button داخل button أبدًا. */
+    expect(row.tagName).toBe('DIV');
+    const area = row.querySelector('button.mds-object-row-area')!;
+    expect(area).toBeTruthy();
+    expect(area.contains(inner)).toBe(false);
+    expect(inner.closest('button')).toBe(inner);
   });
 
   test('T2: الضغط على زر الـtrailing لا يطلق onPress الصف', () => {
@@ -71,7 +72,11 @@ describe('conf94 ب1-1 — trailing تفاعلي داخل ObjectRow', () => {
         trailing={<Button variant="secondary" size="sm" onPress={() => {}}>دفعت</Button>}
       />,
     );
-    const row = screen.getByText('إيجار المحل').closest('[data-ds-check="object-row"]')!;
+    /* conf95 ب1: منطقة الصف القابلة للضغط زر mds-object-row-area
+       داخل الجذر (الزر الجانبي شقيق). */
+    const row = screen.getByText('إيجار المحل')
+      .closest('button.mds-object-row-area') as HTMLElement;
+    expect(row).toBeTruthy();
     fireEvent.pointerDown(row, { pointerId: 1, pointerType: 'touch' });
     fireEvent.pointerUp(row, { pointerId: 1, pointerType: 'touch' });
     expect(rowPress).toHaveBeenCalledTimes(1);

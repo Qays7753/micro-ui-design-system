@@ -40,7 +40,7 @@ export function ChartCard({
       ref={ref}
       id={id}
       style={style}
-      className={['mds-chart-card', `mds-chart-card--${state}`, className]
+      className={['mds-chart-card', className]
         .filter(Boolean)
         .join(' ')}
       data-ds-check="chart-card"

@@ -9,6 +9,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, test } from 'vitest';
 import { App } from '../../App';
 import { SimProvider } from '../../state/store';
+import { DATA_VERSION } from '../../state/storage';
 
 afterEach(cleanup);
 
@@ -70,7 +71,7 @@ describe('المجموعة 4 — واجهة السائق (الجزء 9)', () => 
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
-    expect(screen.getByText('طلب جديد من ورشة الياسمين.')).toBeTruthy();
+    expect(screen.getByText('طلب جديد من Zman Greens.')).toBeTruthy();
     expect(screen.getAllByText('وافق').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('اعتذر')).toBeTruthy();
     // قسم المشروع أولًا (13.4.2).
@@ -101,7 +102,10 @@ describe('المجموعة 4 — واجهة السائق (الجزء 9)', () => 
     expect(screen.getAllByText('الحالة').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('تستقبل الطلبات')).toBeTruthy();
     expect(screen.getByText('أوقف الاستقبال')).toBeTruthy();
-    expect(screen.getByText('خطوطي الثابتة')).toBeTruthy();
+    /* 165 (D-15 §2719): القائمة صارت صفًّا لكل خط وزر «أضف خطاً» —
+       العنوان الواحد بقي لحالة «لا خطوط ثابتة» فقط. */
+    expect(screen.getByText('عمّان ← الزرقاء')).toBeTruthy();
+    expect(screen.getByText('أضف خطاً')).toBeTruthy();
     expect(screen.getByText('أسعاري')).toBeTruthy();
     expect(screen.getByText('معلوماتي')).toBeTruthy();
   });
@@ -134,11 +138,11 @@ test('D-05 (خطة 1.3): طلبان في مجموعة واحدة — صف أفع
   // المالك يحجز توصيلاً ثانياً عند عمر — الطلب الأول B-20931 (الياسمين،
   // اليوم 27/11) في البذرة، والحجز الجديد بنفس المشروع واليوم.
   renderApp();
-  await press(screen.getByText('ورشة الياسمين للخياطة'));
+  await press(screen.getByText('Zman Greens'));
   await press(screen.getAllByRole('tab').find((b) => b.textContent === 'التوصيل')!);
   await press(screen.getByRole('button', { name: 'دليل السائقين' }));
   await press(screen.getByText('عمر الزعبي'));
-  await press(screen.getByText('احجز عمر الزعبي'));
+  await press(screen.getByText('احجز'));
   const type = (label: RegExp, value: string) => {
     const field = screen.getByLabelText(label) as HTMLInputElement;
     fireEvent.change(field, { target: { value } });
@@ -177,10 +181,10 @@ test('D-05 (خطة 1.3): طلبان في مجموعة واحدة — صف أفع
   // المشروع «2 طلبات» بلا ضغط (الفعل في مكان واحد).
   const approveAll = screen.getAllByText('وافق على الكل').find((b) => b.closest('button'));
   expect(approveAll).toBeTruthy();
-  expect(screen.getByText('2 طلبات')).toBeTruthy();
+  expect(screen.getByText('طلبان')).toBeTruthy();
   // الضغط يفتح D-07 لمجموعة الياسمين.
   await press(approveAll!);
-  expect(screen.getByText('وافق على طلبات ورشة الياسمين للخياطة')).toBeTruthy();
+  expect(screen.getByText('وافق على طلبات Zman Greens')).toBeTruthy();
 });
 
 test('D-03/D-04 (إصلاح الأسلاك): بعد الإرسال المقدمة تعرض الحالة، والقبول يفتح «مرحباً بك» بمهام أول يوم — كانت D-04 بلا طريق إليها', async () => {
@@ -193,9 +197,9 @@ test('D-03/D-04 (إصلاح الأسلاك): بعد الإرسال المقدم�
     acceptMicro: true, pledge: true, status, reason: null,
   });
   // (1) قيد المراجعة: «قدّم كسائق» يفتح D-03 لا صفحة البدء.
-  window.localStorage.setItem('micro-sim:v2', JSON.stringify({ version: 2, state: { driverApply: applyOf('review') } }));
+  window.localStorage.setItem(`micro-sim:v${DATA_VERSION}`, JSON.stringify({ version: DATA_VERSION, state: { driverApply: applyOf('review') } }));
   renderApp();
-  await press(screen.getByText('ورشة الياسمين للخياطة'));
+  await press(screen.getByText('Zman Greens'));
   await press(screen.getByRole('button', { name: 'القائمة' }));
   await press(screen.getByText('قدّم كسائق'));
   expect(screen.getByText('طلبك لدى الإدارة')).toBeTruthy();
@@ -203,12 +207,12 @@ test('D-03/D-04 (إصلاح الأسلاك): بعد الإرسال المقدم�
   cleanup();
   window.localStorage.clear();
   // (2) القبول: نفس المدخل يفتح D-04 «مرحباً بك» برقمه ومهام أول يوم.
-  window.localStorage.setItem('micro-sim:v2', JSON.stringify({ version: 2, state: { driverApply: applyOf('accepted') } }));
+  window.localStorage.setItem(`micro-sim:v${DATA_VERSION}`, JSON.stringify({ version: DATA_VERSION, state: { driverApply: applyOf('accepted') } }));
   renderApp();
-  await press(screen.getByText('ورشة الياسمين للخياطة'));
+  await press(screen.getByText('Zman Greens'));
   await press(screen.getByRole('button', { name: 'القائمة' }));
   await press(screen.getByText('قدّم كسائق'));
-  expect(screen.getByText('أنت سائق في Micro')).toBeTruthy();
+  expect(screen.getByText('أنت سائق في مايكرو')).toBeTruthy();
   expect(screen.getAllByText(/رقمك/).length).toBeGreaterThanOrEqual(1);
   expect(screen.getByText('مهام يومك الأول')).toBeTruthy();
   // أول مهمة تفتح صفحة الإشعارات (G-05 — خطة 1.4؛ تعمل افتراضياً فخطوة

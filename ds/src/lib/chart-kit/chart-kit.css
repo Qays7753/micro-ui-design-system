@@ -1,0 +1,75 @@
+/**
+ * chart-kit.css — البطاقة والرقم المشتركان في الرسوم الأربعة.
+ */
+.mds-chart-kit-card {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--mds-layout-chart-card-padding-block) var(--mds-space-16);
+  border-radius: var(--mds-radius-money-tile);
+  background-color: var(--mds-color-surface);
+  color: var(--mds-color-text-primary);
+  container-type: inline-size;
+  font-family: var(--mds-font-text);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-strong-line);
+}
+
+.mds-chart-kit-title {
+  margin: 0;
+  font-size: var(--mds-type-body-size);
+  font-weight: 600;
+  line-height: var(--mds-type-body-strong-line);
+}
+
+.mds-chart-kit-number {
+  font-family: var(--mds-font-display);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.mds-chart-kit-unit {
+  font-family: var(--mds-font-text);
+  font-size: .5em;
+  font-weight: 500;
+  line-height: 1;
+  opacity: .7;
+}
+
+.mds-chart-kit-fils {
+  font-size: .68em;
+  font-weight: 500;
+  opacity: .9;
+}
+
+.mds-chart-kit-reader {
+  position: absolute;
+  inline-size: var(--mds-border-hairline);
+  block-size: var(--mds-border-hairline);
+  margin: calc(-1 * var(--mds-border-hairline));
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.mds-chart-kit-card button {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-chart-kit-card button:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: calc(-1 * var(--mds-border-focus-ring-offset));
+}
+
+/* قبل أن يصل المستخدم إلى الرسم: حركة الدخول واقفة عند بدايتها. */
+.mds-chart-kit-waiting * {
+  animation-play-state: paused;
+}

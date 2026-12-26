@@ -1,0 +1,3186 @@
+{
+ "chromium/360-f100": {
+  "model": {
+   "card": {
+    "w": 328,
+    "h": 274,
+    "pad": "12px 16px 16px 16px",
+    "border": "1px rgb(213, 220, 224)",
+    "radius": "20px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   "header": {
+    "x": 17,
+    "y": 13,
+    "w": 294,
+    "h": 48
+   },
+   "title": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "18px",
+    "weight": "600",
+    "lh": "28px",
+    "color": "rgb(16, 23, 25)",
+    "x": 227,
+    "y": 13,
+    "w": 84,
+    "h": 28,
+    "text": "هذا الأسبوع"
+   },
+   "caption": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "13px",
+    "weight": "400",
+    "lh": "20px",
+    "color": "rgb(91, 102, 108)",
+    "x": 227,
+    "y": 41,
+    "w": 84,
+    "h": 20,
+    "text": "22 إلى 28/11"
+   },
+   "steps": [
+    {
+     "x": 53,
+     "y": 13,
+     "w": 48,
+     "h": 48,
+     "radius": "12px",
+     "disabled": false,
+     "opacity": "1",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "x": 5,
+     "y": 13,
+     "w": 48,
+     "h": 48,
+     "radius": "12px",
+     "disabled": true,
+     "opacity": "0.35",
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ],
+   "arrow": {
+    "x": 67,
+    "y": 27,
+    "w": 20,
+    "h": 20
+   },
+   "svg": {
+    "x": 54,
+    "y": 69,
+    "w": 220,
+    "h": 126
+   },
+   "svgStrokeWidth": "18px",
+   "trackColor": "rgb(221, 226, 230)",
+   "incomeArc": {
+    "dash": "186.4,",
+    "color": "rgb(14, 117, 80)",
+    "opacity": "1"
+   },
+   "expenseArc": {
+    "dash": "80.6,",
+    "color": "rgb(26, 90, 102)",
+    "opacity": "1"
+   },
+   "center": {
+    "x": 17,
+    "y": 135,
+    "w": 294,
+    "h": 56
+   },
+   "word": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "14px",
+    "weight": "400",
+    "lh": "20px",
+    "color": "rgb(91, 102, 108)",
+    "x": 17,
+    "y": 135,
+    "w": 294,
+    "h": 20,
+    "text": "زاد معك"
+   },
+   "difference": {
+    "family": "Rubik",
+    "size": "26px",
+    "weight": "600",
+    "lh": "34px",
+    "color": "rgb(14, 117, 80)",
+    "x": 17,
+    "y": 155,
+    "w": 294,
+    "h": 36,
+    "text": "158.000 د"
+   },
+   "unit": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "13px",
+    "weight": "400",
+    "lh": "13px",
+    "color": "rgb(91, 102, 108)",
+    "x": 114.5,
+    "y": 169,
+    "w": 6,
+    "h": 13,
+    "text": " د"
+   },
+   "names": [
+    {
+     "family": "IBM Plex Sans Arabic",
+     "size": "13px",
+     "weight": "400",
+     "lh": "20px",
+     "color": "rgb(91, 102, 108)",
+     "x": 164,
+     "y": 207,
+     "w": 147,
+     "h": 20,
+     "text": "دخل"
+    },
+    {
+     "family": "IBM Plex Sans Arabic",
+     "size": "13px",
+     "weight": "400",
+     "lh": "20px",
+     "color": "rgb(91, 102, 108)",
+     "x": 17,
+     "y": 207,
+     "w": 146,
+     "h": 20,
+     "text": "خرج"
+    }
+   ],
+   "swatches": [
+    {
+     "x": 247,
+     "y": 212,
+     "w": 10,
+     "h": 10,
+     "radius": "3px",
+     "bg": "rgb(14, 117, 80)"
+    },
+    {
+     "x": 98,
+     "y": 212,
+     "w": 10,
+     "h": 10,
+     "radius": "3px",
+     "bg": "rgb(26, 90, 102)"
+    }
+   ],
+   "amounts": [
+    {
+     "family": "Rubik",
+     "size": "20px",
+     "weight": "600",
+     "lh": "28px",
+     "color": "rgb(16, 23, 25)",
+     "x": 164,
+     "y": 227,
+     "w": 147,
+     "h": 30,
+     "text": "294.750 د"
+    },
+    {
+     "family": "Rubik",
+     "size": "20px",
+     "weight": "600",
+     "lh": "28px",
+     "color": "rgb(16, 23, 25)",
+     "x": 17,
+     "y": 227,
+     "w": 146,
+     "h": 30,
+     "text": "136.750 د"
+    }
+   ]
+  },
+  "build": {
+   "card": {
+    "w": 328,
+    "h": 274,
+    "pad": "12px 16px 16px 16px",
+    "border": "1px rgb(213, 220, 224)",
+    "radius": "20px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   "header": {
+    "x": 17,
+    "y": 13,
+    "w": 294,
+    "h": 48
+   },
+   "title": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "18px",
+    "weight": "600",
+    "lh": "28px",
+    "color": "rgb(16, 23, 25)",
+    "x": 227,
+    "y": 13,
+    "w": 84,
+    "h": 28,
+    "text": "هذا الأسبوع"
+   },
+   "caption": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "13px",
+    "weight": "400",
+    "lh": "20px",
+    "color": "rgb(91, 102, 108)",
+    "x": 227,
+    "y": 41,
+    "w": 84,
+    "h": 20,
+    "text": "22 إلى 28/11"
+   },
+   "steps": [
+    {
+     "x": 53,
+     "y": 13,
+     "w": 48,
+     "h": 48,
+     "radius": "12px",
+     "disabled": false,
+     "opacity": "1",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "x": 5,
+     "y": 13,
+     "w": 48,
+     "h": 48,
+     "radius": "12px",
+     "disabled": true,
+     "opacity": "0.35",
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ],
+   "arrow": {
+    "x": 67,
+    "y": 27,
+    "w": 20,
+    "h": 20
+   },
+   "svg": {
+    "x": 54,
+    "y": 69,
+    "w": 220,
+    "h": 126
+   },
+   "svgStrokeWidth": "18px",
+   "trackColor": "rgb(221, 226, 230)",
+   "incomeArc": {
+    "dash": "186.4,",
+    "color": "rgb(14, 117, 80)",
+    "opacity": "1"
+   },
+   "expenseArc": {
+    "dash": "80.6,",
+    "color": "rgb(26, 90, 102)",
+    "opacity": "1"
+   },
+   "center": {
+    "x": 17,
+    "y": 135,
+    "w": 294,
+    "h": 56
+   },
+   "word": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "14px",
+    "weight": "400",
+    "lh": "20px",
+    "color": "rgb(91, 102, 108)",
+    "x": 17,
+    "y": 135,
+    "w": 294,
+    "h": 20,
+    "text": "زاد معك"
+   },
+   "difference": {
+    "family": "Rubik",
+    "size": "26px",
+    "weight": "600",
+    "lh": "34px",
+    "color": "rgb(14, 117, 80)",
+    "x": 17,
+    "y": 155,
+    "w": 294,
+    "h": 36,
+    "text": "158.000 د"
+   },
+   "unit": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "13px",
+    "weight": "400",
+    "lh": "13px",
+    "color": "rgb(91, 102, 108)",
+    "x": 114.5,
+    "y": 169,
+    "w": 6,
+    "h": 13,
+    "text": " د"
+   },
+   "names": [
+    {
+     "family": "IBM Plex Sans Arabic",
+     "size": "13px",
+     "weight": "400",
+     "lh": "20px",
+     "color": "rgb(91, 102, 108)",
+     "x": 164,
+     "y": 207,
+     "w": 147,
+     "h": 20,
+     "text": "دخل"
+    },
+    {
+     "family": "IBM Plex Sans Arabic",
+     "size": "13px",
+     "weight": "400",
+     "lh": "20px",
+     "color": "rgb(91, 102, 108)",
+     "x": 17,
+     "y": 207,
+     "w": 146,
+     "h": 20,
+     "text": "خرج"
+    }
+   ],
+   "swatches": [
+    {
+     "x": 247,
+     "y": 212,
+     "w": 10,
+     "h": 10,
+     "radius": "3px",
+     "bg": "rgb(14, 117, 80)"
+    },
+    {
+     "x": 98,
+     "y": 212,
+     "w": 10,
+     "h": 10,
+     "radius": "3px",
+     "bg": "rgb(26, 90, 102)"
+    }
+   ],
+   "amounts": [
+    {
+     "family": "Rubik",
+     "size": "20px",
+     "weight": "600",
+     "lh": "28px",
+     "color": "rgb(16, 23, 25)",
+     "x": 164,
+     "y": 227,
+     "w": 147,
+     "h": 30,
+     "text": "294.750 د"
+    },
+    {
+     "family": "Rubik",
+     "size": "20px",
+     "weight": "600",
+     "lh": "28px",
+     "color": "rgb(16, 23, 25)",
+     "x": 17,
+     "y": 227,
+     "w": 146,
+     "h": 30,
+     "text": "136.750 د"
+    }
+   ]
+  }
+ },
+ "chromium/360-f200": {
+  "model": {
+   "card": {
+    "w": 328,
+    "h": 611,
+    "pad": "12px 16px 16px 16px",
+    "border": "1px rgb(213, 220, 224)",
+    "radius": "20px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   "header": {
+    "x": 17,
+    "y": 13,
+    "w": 294,
+    "h": 96
+   },
+   "title": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "36px",
+    "weight": "600",
+    "lh": "56px",
+    "color": "rgb(16, 23, 25)",
+    "x": 143,
+    "y": 13,
+    "w": 168,
+    "h": 56,
+    "text": "هذا الأسبوع"
+   },
+   "caption": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "26px",
+    "weight": "400",
+    "lh": "40px",
+    "color": "rgb(91, 102, 108)",
+    "x": 143,
+    "y": 69,
+    "w": 168,
+    "h": 40,
+    "text": "22 إلى 28/11"
+   },
+   "steps": [
+    {
+     "x": 53,
+     "y": 37,
+     "w": 48,
+     "h": 48,
+     "radius": "12px",
+     "disabled": false,
+     "opacity": "1",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "x": 5,
+     "y": 37,
+     "w": 48,
+     "h": 48,
+     "radius": "12px",
+     "disabled": true,
+     "opacity": "0.35",
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ],
+   "arrow": {
+    "x": 67,
+    "y": 51,
+    "w": 20,
+    "h": 20
+   },
+   "svg": {
+    "x": 54,
+    "y": 117,
+    "w": 220,
+    "h": 126
+   },
+   "svgStrokeWidth": "18px",
+   "trackColor": "rgb(221, 226, 230)",
+   "incomeArc": {
+    "dash": "186.4,",
+    "color": "rgb(14, 117, 80)",
+    "opacity": "1"
+   },
+   "expenseArc": {
+    "dash": "80.6,",
+    "color": "rgb(26, 90, 102)",
+    "opacity": "1"
+   },
+   "center": {
+    "x": 17,
+    "y": 243,
+    "w": 294,
+    "h": 114
+   },
+   "word": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "28px",
+    "weight": "400",
+    "lh": "40px",
+    "color": "rgb(91, 102, 108)",
+    "x": 17,
+    "y": 243,
+    "w": 294,
+    "h": 40,
+    "text": "زاد معك"
+   },
+   "difference": {
+    "family": "Rubik",
+    "size": "52px",
+    "weight": "600",
+    "lh": "68px",
+    "color": "rgb(14, 117, 80)",
+    "x": 17,
+    "y": 283,
+    "w": 294,
+    "h": 74,
+    "text": "158.000 د"
+   },
+   "unit": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "26px",
+    "weight": "400",
+    "lh": "26px",
+    "color": "rgb(91, 102, 108)",
+    "x": 66,
+    "y": 314,
+    "w": 12,
+    "h": 26,
+    "text": " د"
+   },
+   "names": [
+    {
+     "family": "IBM Plex Sans Arabic",
+     "size": "26px",
+     "weight": "400",
+     "lh": "40px",
+     "color": "rgb(91, 102, 108)",
+     "x": 17,
+     "y": 369,
+     "w": 294,
+     "h": 40,
+     "text": "دخل"
+    },
+    {
+     "family": "IBM Plex Sans Arabic",
+     "size": "26px",
+     "weight": "400",
+     "lh": "40px",
+     "color": "rgb(91, 102, 108)",
+     "x": 17,
+     "y": 494,
+     "w": 294,
+     "h": 40,
+     "text": "خرج"
+    }
+   ],
+   "swatches": [
+    {
+     "x": 185,
+     "y": 384,
+     "w": 10,
+     "h": 10,
+     "radius": "3px",
+     "bg": "rgb(14, 117, 80)"
+    },
+    {
+     "x": 182.5,
+     "y": 509,
+     "w": 10,
+     "h": 10,
+     "radius": "3px",
+     "bg": "rgb(26, 90, 102)"
+    }
+   ],
+   "amounts": [
+    {
+     "family": "Rubik",
+     "size": "40px",
+     "weight": "600",
+     "lh": "56px",
+     "color": "rgb(16, 23, 25)",
+     "x": 17,
+     "y": 409,
+     "w": 294,
+     "h": 60,
+     "text": "294.750 د"
+    },
+    {
+     "family": "Rubik",
+     "size": "40px",
+     "weight": "600",
+     "lh": "56px",
+     "color": "rgb(16, 23, 25)",
+     "x": 17,
+     "y": 534,
+     "w": 294,
+     "h": 60,
+     "text": "136.750 د"
+    }
+   ]
+  },
+  "build": {
+   "card": {
+    "w": 328,
+    "h": 611,
+    "pad": "12px 16px 16px 16px",
+    "border": "1px rgb(213, 220, 224)",
+    "radius": "20px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   "header": {
+    "x": 17,
+    "y": 13,
+    "w": 294,
+    "h": 96
+   },
+   "title": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "36px",
+    "weight": "600",
+    "lh": "56px",
+    "color": "rgb(16, 23, 25)",
+    "x": 143,
+    "y": 13,
+    "w": 168,
+    "h": 56,
+    "text": "هذا الأسبوع"
+   },
+   "caption": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "26px",
+    "weight": "400",
+    "lh": "40px",
+    "color": "rgb(91, 102, 108)",
+    "x": 143,
+    "y": 69,
+    "w": 168,
+    "h": 40,
+    "text": "22 إلى 28/11"
+   },
+   "steps": [
+    {
+     "x": 53,
+     "y": 37,
+     "w": 48,
+     "h": 48,
+     "radius": "12px",
+     "disabled": false,
+     "opacity": "1",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "x": 5,
+     "y": 37,
+     "w": 48,
+     "h": 48,
+     "radius": "12px",
+     "disabled": true,
+     "opacity": "0.35",
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ],
+   "arrow": {
+    "x": 67,
+    "y": 51,
+    "w": 20,
+    "h": 20
+   },
+   "svg": {
+    "x": 54,
+    "y": 117,
+    "w": 220,
+    "h": 126
+   },
+   "svgStrokeWidth": "18px",
+   "trackColor": "rgb(221, 226, 230)",
+   "incomeArc": {
+    "dash": "186.4,",
+    "color": "rgb(14, 117, 80)",
+    "opacity": "1"
+   },
+   "expenseArc": {
+    "dash": "80.6,",
+    "color": "rgb(26, 90, 102)",
+    "opacity": "1"
+   },
+   "center": {
+    "x": 17,
+    "y": 243,
+    "w": 294,
+    "h": 114
+   },
+   "word": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "28px",
+    "weight": "400",
+    "lh": "40px",
+    "color": "rgb(91, 102, 108)",
+    "x": 17,
+    "y": 243,
+    "w": 294,
+    "h": 40,
+    "text": "زاد معك"
+   },
+   "difference": {
+    "family": "Rubik",
+    "size": "52px",
+    "weight": "600",
+    "lh": "68px",
+    "color": "rgb(14, 117, 80)",
+    "x": 17,
+    "y": 283,
+    "w": 294,
+    "h": 74,
+    "text": "158.000 د"
+   },
+   "unit": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "26px",
+    "weight": "400",
+    "lh": "26px",
+    "color": "rgb(91, 102, 108)",
+    "x": 66,
+    "y": 314,
+    "w": 12,
+    "h": 26,
+    "text": " د"
+   },
+   "names": [
+    {
+     "family": "IBM Plex Sans Arabic",
+     "size": "26px",
+     "weight": "400",
+     "lh": "40px",
+     "color": "rgb(91, 102, 108)",
+     "x": 17,
+     "y": 369,
+     "w": 294,
+     "h": 40,
+     "text": "دخل"
+    },
+    {
+     "family": "IBM Plex Sans Arabic",
+     "size": "26px",
+     "weight": "400",
+     "lh": "40px",
+     "color": "rgb(91, 102, 108)",
+     "x": 17,
+     "y": 494,
+     "w": 294,
+     "h": 40,
+     "text": "خرج"
+    }
+   ],
+   "swatches": [
+    {
+     "x": 185,
+     "y": 384,
+     "w": 10,
+     "h": 10,
+     "radius": "3px",
+     "bg": "rgb(14, 117, 80)"
+    },
+    {
+     "x": 182.5,
+     "y": 509,
+     "w": 10,
+     "h": 10,
+     "radius": "3px",
+     "bg": "rgb(26, 90, 102)"
+    }
+   ],
+   "amounts": [
+    {
+     "family": "Rubik",
+     "size": "40px",
+     "weight": "600",
+     "lh": "56px",
+     "color": "rgb(16, 23, 25)",
+     "x": 17,
+     "y": 409,
+     "w": 294,
+     "h": 60,
+     "text": "294.750 د"
+    },
+    {
+     "family": "Rubik",
+     "size": "40px",
+     "weight": "600",
+     "lh": "56px",
+     "color": "rgb(16, 23, 25)",
+     "x": 17,
+     "y": 534,
+     "w": 294,
+     "h": 60,
+     "text": "136.750 د"
+    }
+   ]
+  }
+ },
+ "chromium/320-f100": {
+  "model": {
+   "card": {
+    "w": 288,
+    "h": 274,
+    "pad": "12px 16px 16px 16px",
+    "border": "1px rgb(213, 220, 224)",
+    "radius": "20px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   "header": {
+    "x": 17,
+    "y": 13,
+    "w": 254,
+    "h": 48
+   },
+   "title": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "18px",
+    "weight": "600",
+    "lh": "28px",
+    "color": "rgb(16, 23, 25)",
+    "x": 187,
+    "y": 13,
+    "w": 84,
+    "h": 28,
+    "text": "هذا الأسبوع"
+   },
+   "caption": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "13px",
+    "weight": "400",
+    "lh": "20px",
+    "color": "rgb(91, 102, 108)",
+    "x": 187,
+    "y": 41,
+    "w": 84,
+    "h": 20,
+    "text": "22 إلى 28/11"
+   },
+   "steps": [
+    {
+     "x": 53,
+     "y": 13,
+     "w": 48,
+     "h": 48,
+     "radius": "12px",
+     "disabled": false,
+     "opacity": "1",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "x": 5,
+     "y": 13,
+     "w": 48,
+     "h": 48,
+     "radius": "12px",
+     "disabled": true,
+     "opacity": "0.35",
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ],
+   "arrow": {
+    "x": 67,
+    "y": 27,
+    "w": 20,
+    "h": 20
+   },
+   "svg": {
+    "x": 34,
+    "y": 69,
+    "w": 220,
+    "h": 126
+   },
+   "svgStrokeWidth": "18px",
+   "trackColor": "rgb(221, 226, 230)",
+   "incomeArc": {
+    "dash": "186.4,",
+    "color": "rgb(14, 117, 80)",
+    "opacity": "1"
+   },
+   "expenseArc": {
+    "dash": "80.6,",
+    "color": "rgb(26, 90, 102)",
+    "opacity": "1"
+   },
+   "center": {
+    "x": 17,
+    "y": 135,
+    "w": 254,
+    "h": 56
+   },
+   "word": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "14px",
+    "weight": "400",
+    "lh": "20px",
+    "color": "rgb(91, 102, 108)",
+    "x": 17,
+    "y": 135,
+    "w": 254,
+    "h": 20,
+    "text": "زاد معك"
+   },
+   "difference": {
+    "family": "Rubik",
+    "size": "26px",
+    "weight": "600",
+    "lh": "34px",
+    "color": "rgb(14, 117, 80)",
+    "x": 17,
+    "y": 155,
+    "w": 254,
+    "h": 36,
+    "text": "158.000 د"
+   },
+   "unit": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "13px",
+    "weight": "400",
+    "lh": "13px",
+    "color": "rgb(91, 102, 108)",
+    "x": 94.5,
+    "y": 169,
+    "w": 6,
+    "h": 13,
+    "text": " د"
+   },
+   "names": [
+    {
+     "family": "IBM Plex Sans Arabic",
+     "size": "13px",
+     "weight": "400",
+     "lh": "20px",
+     "color": "rgb(91, 102, 108)",
+     "x": 144,
+     "y": 207,
+     "w": 127,
+     "h": 20,
+     "text": "دخل"
+    },
+    {
+     "family": "IBM Plex Sans Arabic",
+     "size": "13px",
+     "weight": "400",
+     "lh": "20px",
+     "color": "rgb(91, 102, 108)",
+     "x": 17,
+     "y": 207,
+     "w": 126,
+     "h": 20,
+     "text": "خرج"
+    }
+   ],
+   "swatches": [
+    {
+     "x": 217,
+     "y": 212,
+     "w": 10,
+     "h": 10,
+     "radius": "3px",
+     "bg": "rgb(14, 117, 80)"
+    },
+    {
+     "x": 88,
+     "y": 212,
+     "w": 10,
+     "h": 10,
+     "radius": "3px",
+     "bg": "rgb(26, 90, 102)"
+    }
+   ],
+   "amounts": [
+    {
+     "family": "Rubik",
+     "size": "20px",
+     "weight": "600",
+     "lh": "28px",
+     "color": "rgb(16, 23, 25)",
+     "x": 144,
+     "y": 227,
+     "w": 127,
+     "h": 30,
+     "text": "294.750 د"
+    },
+    {
+     "family": "Rubik",
+     "size": "20px",
+     "weight": "600",
+     "lh": "28px",
+     "color": "rgb(16, 23, 25)",
+     "x": 17,
+     "y": 227,
+     "w": 126,
+     "h": 30,
+     "text": "136.750 د"
+    }
+   ]
+  },
+  "build": {
+   "card": {
+    "w": 288,
+    "h": 274,
+    "pad": "12px 16px 16px 16px",
+    "border": "1px rgb(213, 220, 224)",
+    "radius": "20px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   "header": {
+    "x": 17,
+    "y": 13,
+    "w": 254,
+    "h": 48
+   },
+   "title": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "18px",
+    "weight": "600",
+    "lh": "28px",
+    "color": "rgb(16, 23, 25)",
+    "x": 187,
+    "y": 13,
+    "w": 84,
+    "h": 28,
+    "text": "هذا الأسبوع"
+   },
+   "caption": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "13px",
+    "weight": "400",
+    "lh": "20px",
+    "color": "rgb(91, 102, 108)",
+    "x": 187,
+    "y": 41,
+    "w": 84,
+    "h": 20,
+    "text": "22 إلى 28/11"
+   },
+   "steps": [
+    {
+     "x": 53,
+     "y": 13,
+     "w": 48,
+     "h": 48,
+     "radius": "12px",
+     "disabled": false,
+     "opacity": "1",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "x": 5,
+     "y": 13,
+     "w": 48,
+     "h": 48,
+     "radius": "12px",
+     "disabled": true,
+     "opacity": "0.35",
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ],
+   "arrow": {
+    "x": 67,
+    "y": 27,
+    "w": 20,
+    "h": 20
+   },
+   "svg": {
+    "x": 34,
+    "y": 69,
+    "w": 220,
+    "h": 126
+   },
+   "svgStrokeWidth": "18px",
+   "trackColor": "rgb(221, 226, 230)",
+   "incomeArc": {
+    "dash": "186.4,",
+    "color": "rgb(14, 117, 80)",
+    "opacity": "1"
+   },
+   "expenseArc": {
+    "dash": "80.6,",
+    "color": "rgb(26, 90, 102)",
+    "opacity": "1"
+   },
+   "center": {
+    "x": 17,
+    "y": 135,
+    "w": 254,
+    "h": 56
+   },
+   "word": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "14px",
+    "weight": "400",
+    "lh": "20px",
+    "color": "rgb(91, 102, 108)",
+    "x": 17,
+    "y": 135,
+    "w": 254,
+    "h": 20,
+    "text": "زاد معك"
+   },
+   "difference": {
+    "family": "Rubik",
+    "size": "26px",
+    "weight": "600",
+    "lh": "34px",
+    "color": "rgb(14, 117, 80)",
+    "x": 17,
+    "y": 155,
+    "w": 254,
+    "h": 36,
+    "text": "158.000 د"
+   },
+   "unit": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "13px",
+    "weight": "400",
+    "lh": "13px",
+    "color": "rgb(91, 102, 108)",
+    "x": 94.5,
+    "y": 169,
+    "w": 6,
+    "h": 13,
+    "text": " د"
+   },
+   "names": [
+    {
+     "family": "IBM Plex Sans Arabic",
+     "size": "13px",
+     "weight": "400",
+     "lh": "20px",
+     "color": "rgb(91, 102, 108)",
+     "x": 144,
+     "y": 207,
+     "w": 127,
+     "h": 20,
+     "text": "دخل"
+    },
+    {
+     "family": "IBM Plex Sans Arabic",
+     "size": "13px",
+     "weight": "400",
+     "lh": "20px",
+     "color": "rgb(91, 102, 108)",
+     "x": 17,
+     "y": 207,
+     "w": 126,
+     "h": 20,
+     "text": "خرج"
+    }
+   ],
+   "swatches": [
+    {
+     "x": 217,
+     "y": 212,
+     "w": 10,
+     "h": 10,
+     "radius": "3px",
+     "bg": "rgb(14, 117, 80)"
+    },
+    {
+     "x": 88,
+     "y": 212,
+     "w": 10,
+     "h": 10,
+     "radius": "3px",
+     "bg": "rgb(26, 90, 102)"
+    }
+   ],
+   "amounts": [
+    {
+     "family": "Rubik",
+     "size": "20px",
+     "weight": "600",
+     "lh": "28px",
+     "color": "rgb(16, 23, 25)",
+     "x": 144,
+     "y": 227,
+     "w": 127,
+     "h": 30,
+     "text": "294.750 د"
+    },
+    {
+     "family": "Rubik",
+     "size": "20px",
+     "weight": "600",
+     "lh": "28px",
+     "color": "rgb(16, 23, 25)",
+     "x": 17,
+     "y": 227,
+     "w": 126,
+     "h": 30,
+     "text": "136.750 د"
+    }
+   ]
+  }
+ },
+ "chromium/320-f200": {
+  "model": {
+   "card": {
+    "w": 288,
+    "h": 611,
+    "pad": "12px 16px 16px 16px",
+    "border": "1px rgb(213, 220, 224)",
+    "radius": "20px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   "header": {
+    "x": 17,
+    "y": 13,
+    "w": 254,
+    "h": 96
+   },
+   "title": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "36px",
+    "weight": "600",
+    "lh": "56px",
+    "color": "rgb(16, 23, 25)",
+    "x": 103,
+    "y": 13,
+    "w": 168,
+    "h": 56,
+    "text": "هذا الأسبوع"
+   },
+   "caption": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "26px",
+    "weight": "400",
+    "lh": "40px",
+    "color": "rgb(91, 102, 108)",
+    "x": 103,
+    "y": 69,
+    "w": 168,
+    "h": 40,
+    "text": "22 إلى 28/11"
+   },
+   "steps": [
+    {
+     "x": 53,
+     "y": 37,
+     "w": 48,
+     "h": 48,
+     "radius": "12px",
+     "disabled": false,
+     "opacity": "1",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "x": 5,
+     "y": 37,
+     "w": 48,
+     "h": 48,
+     "radius": "12px",
+     "disabled": true,
+     "opacity": "0.35",
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ],
+   "arrow": {
+    "x": 67,
+    "y": 51,
+    "w": 20,
+    "h": 20
+   },
+   "svg": {
+    "x": 34,
+    "y": 117,
+    "w": 220,
+    "h": 126
+   },
+   "svgStrokeWidth": "18px",
+   "trackColor": "rgb(221, 226, 230)",
+   "incomeArc": {
+    "dash": "186.4,",
+    "color": "rgb(14, 117, 80)",
+    "opacity": "1"
+   },
+   "expenseArc": {
+    "dash": "80.6,",
+    "color": "rgb(26, 90, 102)",
+    "opacity": "1"
+   },
+   "center": {
+    "x": 17,
+    "y": 243,
+    "w": 254,
+    "h": 114
+   },
+   "word": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "28px",
+    "weight": "400",
+    "lh": "40px",
+    "color": "rgb(91, 102, 108)",
+    "x": 17,
+    "y": 243,
+    "w": 254,
+    "h": 40,
+    "text": "زاد معك"
+   },
+   "difference": {
+    "family": "Rubik",
+    "size": "52px",
+    "weight": "600",
+    "lh": "68px",
+    "color": "rgb(14, 117, 80)",
+    "x": 17,
+    "y": 283,
+    "w": 254,
+    "h": 74,
+    "text": "158.000 د"
+   },
+   "unit": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "26px",
+    "weight": "400",
+    "lh": "26px",
+    "color": "rgb(91, 102, 108)",
+    "x": 46,
+    "y": 314,
+    "w": 12,
+    "h": 26,
+    "text": " د"
+   },
+   "names": [
+    {
+     "family": "IBM Plex Sans Arabic",
+     "size": "26px",
+     "weight": "400",
+     "lh": "40px",
+     "color": "rgb(91, 102, 108)",
+     "x": 17,
+     "y": 369,
+     "w": 254,
+     "h": 40,
+     "text": "دخل"
+    },
+    {
+     "family": "IBM Plex Sans Arabic",
+     "size": "26px",
+     "weight": "400",
+     "lh": "40px",
+     "color": "rgb(91, 102, 108)",
+     "x": 17,
+     "y": 494,
+     "w": 254,
+     "h": 40,
+     "text": "خرج"
+    }
+   ],
+   "swatches": [
+    {
+     "x": 165,
+     "y": 384,
+     "w": 10,
+     "h": 10,
+     "radius": "3px",
+     "bg": "rgb(14, 117, 80)"
+    },
+    {
+     "x": 162.5,
+     "y": 509,
+     "w": 10,
+     "h": 10,
+     "radius": "3px",
+     "bg": "rgb(26, 90, 102)"
+    }
+   ],
+   "amounts": [
+    {
+     "family": "Rubik",
+     "size": "40px",
+     "weight": "600",
+     "lh": "56px",
+     "color": "rgb(16, 23, 25)",
+     "x": 17,
+     "y": 409,
+     "w": 254,
+     "h": 60,
+     "text": "294.750 د"
+    },
+    {
+     "family": "Rubik",
+     "size": "40px",
+     "weight": "600",
+     "lh": "56px",
+     "color": "rgb(16, 23, 25)",
+     "x": 17,
+     "y": 534,
+     "w": 254,
+     "h": 60,
+     "text": "136.750 د"
+    }
+   ]
+  },
+  "build": {
+   "card": {
+    "w": 288,
+    "h": 611,
+    "pad": "12px 16px 16px 16px",
+    "border": "1px rgb(213, 220, 224)",
+    "radius": "20px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   "header": {
+    "x": 17,
+    "y": 13,
+    "w": 254,
+    "h": 96
+   },
+   "title": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "36px",
+    "weight": "600",
+    "lh": "56px",
+    "color": "rgb(16, 23, 25)",
+    "x": 103,
+    "y": 13,
+    "w": 168,
+    "h": 56,
+    "text": "هذا الأسبوع"
+   },
+   "caption": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "26px",
+    "weight": "400",
+    "lh": "40px",
+    "color": "rgb(91, 102, 108)",
+    "x": 103,
+    "y": 69,
+    "w": 168,
+    "h": 40,
+    "text": "22 إلى 28/11"
+   },
+   "steps": [
+    {
+     "x": 53,
+     "y": 37,
+     "w": 48,
+     "h": 48,
+     "radius": "12px",
+     "disabled": false,
+     "opacity": "1",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "x": 5,
+     "y": 37,
+     "w": 48,
+     "h": 48,
+     "radius": "12px",
+     "disabled": true,
+     "opacity": "0.35",
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ],
+   "arrow": {
+    "x": 67,
+    "y": 51,
+    "w": 20,
+    "h": 20
+   },
+   "svg": {
+    "x": 34,
+    "y": 117,
+    "w": 220,
+    "h": 126
+   },
+   "svgStrokeWidth": "18px",
+   "trackColor": "rgb(221, 226, 230)",
+   "incomeArc": {
+    "dash": "186.4,",
+    "color": "rgb(14, 117, 80)",
+    "opacity": "1"
+   },
+   "expenseArc": {
+    "dash": "80.6,",
+    "color": "rgb(26, 90, 102)",
+    "opacity": "1"
+   },
+   "center": {
+    "x": 17,
+    "y": 243,
+    "w": 254,
+    "h": 114
+   },
+   "word": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "28px",
+    "weight": "400",
+    "lh": "40px",
+    "color": "rgb(91, 102, 108)",
+    "x": 17,
+    "y": 243,
+    "w": 254,
+    "h": 40,
+    "text": "زاد معك"
+   },
+   "difference": {
+    "family": "Rubik",
+    "size": "52px",
+    "weight": "600",
+    "lh": "68px",
+    "color": "rgb(14, 117, 80)",
+    "x": 17,
+    "y": 283,
+    "w": 254,
+    "h": 74,
+    "text": "158.000 د"
+   },
+   "unit": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "26px",
+    "weight": "400",
+    "lh": "26px",
+    "color": "rgb(91, 102, 108)",
+    "x": 46,
+    "y": 314,
+    "w": 12,
+    "h": 26,
+    "text": " د"
+   },
+   "names": [
+    {
+     "family": "IBM Plex Sans Arabic",
+     "size": "26px",
+     "weight": "400",
+     "lh": "40px",
+     "color": "rgb(91, 102, 108)",
+     "x": 17,
+     "y": 369,
+     "w": 254,
+     "h": 40,
+     "text": "دخل"
+    },
+    {
+     "family": "IBM Plex Sans Arabic",
+     "size": "26px",
+     "weight": "400",
+     "lh": "40px",
+     "color": "rgb(91, 102, 108)",
+     "x": 17,
+     "y": 494,
+     "w": 254,
+     "h": 40,
+     "text": "خرج"
+    }
+   ],
+   "swatches": [
+    {
+     "x": 165,
+     "y": 384,
+     "w": 10,
+     "h": 10,
+     "radius": "3px",
+     "bg": "rgb(14, 117, 80)"
+    },
+    {
+     "x": 162.5,
+     "y": 509,
+     "w": 10,
+     "h": 10,
+     "radius": "3px",
+     "bg": "rgb(26, 90, 102)"
+    }
+   ],
+   "amounts": [
+    {
+     "family": "Rubik",
+     "size": "40px",
+     "weight": "600",
+     "lh": "56px",
+     "color": "rgb(16, 23, 25)",
+     "x": 17,
+     "y": 409,
+     "w": 254,
+     "h": 60,
+     "text": "294.750 د"
+    },
+    {
+     "family": "Rubik",
+     "size": "40px",
+     "weight": "600",
+     "lh": "56px",
+     "color": "rgb(16, 23, 25)",
+     "x": 17,
+     "y": 534,
+     "w": 254,
+     "h": 60,
+     "text": "136.750 د"
+    }
+   ]
+  }
+ },
+ "webkit/360-f100": {
+  "model": {
+   "card": {
+    "w": 328,
+    "h": 274,
+    "pad": "12px 16px 16px 16px",
+    "border": "1px rgb(213, 220, 224)",
+    "radius": "20px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   "header": {
+    "x": 17,
+    "y": 13,
+    "w": 294,
+    "h": 48
+   },
+   "title": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "18px",
+    "weight": "600",
+    "lh": "28px",
+    "color": "rgb(16, 23, 25)",
+    "x": 227.1,
+    "y": 13,
+    "w": 83.9,
+    "h": 28,
+    "text": "هذا الأسبوع"
+   },
+   "caption": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "13px",
+    "weight": "400",
+    "lh": "20px",
+    "color": "rgb(91, 102, 108)",
+    "x": 227.1,
+    "y": 41,
+    "w": 83.9,
+    "h": 20,
+    "text": "22 إلى 28/11"
+   },
+   "steps": [
+    {
+     "x": 53,
+     "y": 13,
+     "w": 48,
+     "h": 48,
+     "radius": "12px",
+     "disabled": false,
+     "opacity": "1",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "x": 5,
+     "y": 13,
+     "w": 48,
+     "h": 48,
+     "radius": "12px",
+     "disabled": true,
+     "opacity": "0.35",
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ],
+   "arrow": {
+    "x": 67,
+    "y": 27,
+    "w": 20,
+    "h": 20
+   },
+   "svg": {
+    "x": 54,
+    "y": 69,
+    "w": 220,
+    "h": 126
+   },
+   "svgStrokeWidth": "18px",
+   "trackColor": "rgb(221, 226, 230)",
+   "incomeArc": {
+    "dash": "186.4,",
+    "color": "rgb(14, 117, 80)",
+    "opacity": "1"
+   },
+   "expenseArc": {
+    "dash": "80.6,",
+    "color": "rgb(26, 90, 102)",
+    "opacity": "1"
+   },
+   "center": {
+    "x": 17,
+    "y": 135,
+    "w": 294,
+    "h": 56
+   },
+   "word": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "14px",
+    "weight": "400",
+    "lh": "20px",
+    "color": "rgb(91, 102, 108)",
+    "x": 17,
+    "y": 135,
+    "w": 294,
+    "h": 20,
+    "text": "زاد معك"
+   },
+   "difference": {
+    "family": "Rubik",
+    "size": "26px",
+    "weight": "600",
+    "lh": "34px",
+    "color": "rgb(14, 117, 80)",
+    "x": 17,
+    "y": 155,
+    "w": 294,
+    "h": 36,
+    "text": "158.000 د"
+   },
+   "unit": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "13px",
+    "weight": "400",
+    "lh": "13px",
+    "color": "rgb(91, 102, 108)",
+    "x": 114.2,
+    "y": 169.5,
+    "w": 6.1,
+    "h": 13,
+    "text": " د"
+   },
+   "names": [
+    {
+     "family": "IBM Plex Sans Arabic",
+     "size": "13px",
+     "weight": "400",
+     "lh": "20px",
+     "color": "rgb(91, 102, 108)",
+     "x": 164,
+     "y": 207,
+     "w": 147,
+     "h": 20,
+     "text": "دخل"
+    },
+    {
+     "family": "IBM Plex Sans Arabic",
+     "size": "13px",
+     "weight": "400",
+     "lh": "20px",
+     "color": "rgb(91, 102, 108)",
+     "x": 17,
+     "y": 207,
+     "w": 146,
+     "h": 20,
+     "text": "خرج"
+    }
+   ],
+   "swatches": [
+    {
+     "x": 247.2,
+     "y": 212,
+     "w": 10,
+     "h": 10,
+     "radius": "3px",
+     "bg": "rgb(14, 117, 80)"
+    },
+    {
+     "x": 98.2,
+     "y": 212,
+     "w": 10,
+     "h": 10,
+     "radius": "3px",
+     "bg": "rgb(26, 90, 102)"
+    }
+   ],
+   "amounts": [
+    {
+     "family": "Rubik",
+     "size": "20px",
+     "weight": "600",
+     "lh": "28px",
+     "color": "rgb(16, 23, 25)",
+     "x": 164,
+     "y": 227,
+     "w": 147,
+     "h": 30,
+     "text": "294.750 د"
+    },
+    {
+     "family": "Rubik",
+     "size": "20px",
+     "weight": "600",
+     "lh": "28px",
+     "color": "rgb(16, 23, 25)",
+     "x": 17,
+     "y": 227,
+     "w": 146,
+     "h": 30,
+     "text": "136.750 د"
+    }
+   ]
+  },
+  "build": {
+   "card": {
+    "w": 328,
+    "h": 274,
+    "pad": "12px 16px 16px 16px",
+    "border": "1px rgb(213, 220, 224)",
+    "radius": "20px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   "header": {
+    "x": 17,
+    "y": 13,
+    "w": 294,
+    "h": 48
+   },
+   "title": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "18px",
+    "weight": "600",
+    "lh": "28px",
+    "color": "rgb(16, 23, 25)",
+    "x": 227.1,
+    "y": 13,
+    "w": 83.9,
+    "h": 28,
+    "text": "هذا الأسبوع"
+   },
+   "caption": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "13px",
+    "weight": "400",
+    "lh": "20px",
+    "color": "rgb(91, 102, 108)",
+    "x": 227.1,
+    "y": 41,
+    "w": 83.9,
+    "h": 20,
+    "text": "22 إلى 28/11"
+   },
+   "steps": [
+    {
+     "x": 53,
+     "y": 13,
+     "w": 48,
+     "h": 48,
+     "radius": "12px",
+     "disabled": false,
+     "opacity": "1",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "x": 5,
+     "y": 13,
+     "w": 48,
+     "h": 48,
+     "radius": "12px",
+     "disabled": true,
+     "opacity": "0.35",
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ],
+   "arrow": {
+    "x": 67,
+    "y": 27,
+    "w": 20,
+    "h": 20
+   },
+   "svg": {
+    "x": 54,
+    "y": 69,
+    "w": 220,
+    "h": 126
+   },
+   "svgStrokeWidth": "18px",
+   "trackColor": "rgb(221, 226, 230)",
+   "incomeArc": {
+    "dash": "186.4,",
+    "color": "rgb(14, 117, 80)",
+    "opacity": "1"
+   },
+   "expenseArc": {
+    "dash": "80.6,",
+    "color": "rgb(26, 90, 102)",
+    "opacity": "1"
+   },
+   "center": {
+    "x": 17,
+    "y": 135,
+    "w": 294,
+    "h": 56
+   },
+   "word": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "14px",
+    "weight": "400",
+    "lh": "20px",
+    "color": "rgb(91, 102, 108)",
+    "x": 17,
+    "y": 135,
+    "w": 294,
+    "h": 20,
+    "text": "زاد معك"
+   },
+   "difference": {
+    "family": "Rubik",
+    "size": "26px",
+    "weight": "600",
+    "lh": "34px",
+    "color": "rgb(14, 117, 80)",
+    "x": 17,
+    "y": 155,
+    "w": 294,
+    "h": 36,
+    "text": "158.000 د"
+   },
+   "unit": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "13px",
+    "weight": "400",
+    "lh": "13px",
+    "color": "rgb(91, 102, 108)",
+    "x": 114.2,
+    "y": 169.5,
+    "w": 6.1,
+    "h": 13,
+    "text": " د"
+   },
+   "names": [
+    {
+     "family": "IBM Plex Sans Arabic",
+     "size": "13px",
+     "weight": "400",
+     "lh": "20px",
+     "color": "rgb(91, 102, 108)",
+     "x": 164,
+     "y": 207,
+     "w": 147,
+     "h": 20,
+     "text": "دخل"
+    },
+    {
+     "family": "IBM Plex Sans Arabic",
+     "size": "13px",
+     "weight": "400",
+     "lh": "20px",
+     "color": "rgb(91, 102, 108)",
+     "x": 17,
+     "y": 207,
+     "w": 146,
+     "h": 20,
+     "text": "خرج"
+    }
+   ],
+   "swatches": [
+    {
+     "x": 247.2,
+     "y": 212,
+     "w": 10,
+     "h": 10,
+     "radius": "3px",
+     "bg": "rgb(14, 117, 80)"
+    },
+    {
+     "x": 98.2,
+     "y": 212,
+     "w": 10,
+     "h": 10,
+     "radius": "3px",
+     "bg": "rgb(26, 90, 102)"
+    }
+   ],
+   "amounts": [
+    {
+     "family": "Rubik",
+     "size": "20px",
+     "weight": "600",
+     "lh": "28px",
+     "color": "rgb(16, 23, 25)",
+     "x": 164,
+     "y": 227,
+     "w": 147,
+     "h": 30,
+     "text": "294.750 د"
+    },
+    {
+     "family": "Rubik",
+     "size": "20px",
+     "weight": "600",
+     "lh": "28px",
+     "color": "rgb(16, 23, 25)",
+     "x": 17,
+     "y": 227,
+     "w": 146,
+     "h": 30,
+     "text": "136.750 د"
+    }
+   ]
+  }
+ },
+ "webkit/360-f200": {
+  "model": {
+   "card": {
+    "w": 328,
+    "h": 612,
+    "pad": "12px 16px 16px 16px",
+    "border": "1px rgb(213, 220, 224)",
+    "radius": "20px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   "header": {
+    "x": 17,
+    "y": 13,
+    "w": 294,
+    "h": 96
+   },
+   "title": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "36px",
+    "weight": "600",
+    "lh": "56px",
+    "color": "rgb(16, 23, 25)",
+    "x": 143.2,
+    "y": 13,
+    "w": 167.8,
+    "h": 56,
+    "text": "هذا الأسبوع"
+   },
+   "caption": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "26px",
+    "weight": "400",
+    "lh": "40px",
+    "color": "rgb(91, 102, 108)",
+    "x": 143.2,
+    "y": 69,
+    "w": 167.8,
+    "h": 40,
+    "text": "22 إلى 28/11"
+   },
+   "steps": [
+    {
+     "x": 53,
+     "y": 37,
+     "w": 48,
+     "h": 48,
+     "radius": "12px",
+     "disabled": false,
+     "opacity": "1",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "x": 5,
+     "y": 37,
+     "w": 48,
+     "h": 48,
+     "radius": "12px",
+     "disabled": true,
+     "opacity": "0.35",
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ],
+   "arrow": {
+    "x": 67,
+    "y": 51,
+    "w": 20,
+    "h": 20
+   },
+   "svg": {
+    "x": 54,
+    "y": 117,
+    "w": 220,
+    "h": 126
+   },
+   "svgStrokeWidth": "18px",
+   "trackColor": "rgb(221, 226, 230)",
+   "incomeArc": {
+    "dash": "186.4,",
+    "color": "rgb(14, 117, 80)",
+    "opacity": "1"
+   },
+   "expenseArc": {
+    "dash": "80.6,",
+    "color": "rgb(26, 90, 102)",
+    "opacity": "1"
+   },
+   "center": {
+    "x": 17,
+    "y": 243,
+    "w": 294,
+    "h": 114
+   },
+   "word": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "28px",
+    "weight": "400",
+    "lh": "40px",
+    "color": "rgb(91, 102, 108)",
+    "x": 17,
+    "y": 243,
+    "w": 294,
+    "h": 40,
+    "text": "زاد معك"
+   },
+   "difference": {
+    "family": "Rubik",
+    "size": "52px",
+    "weight": "600",
+    "lh": "68px",
+    "color": "rgb(14, 117, 80)",
+    "x": 17,
+    "y": 283,
+    "w": 294,
+    "h": 74,
+    "text": "158.000 د"
+   },
+   "unit": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "26px",
+    "weight": "400",
+    "lh": "26px",
+    "color": "rgb(91, 102, 108)",
+    "x": 66.4,
+    "y": 313.5,
+    "w": 12.2,
+    "h": 26,
+    "text": " د"
+   },
+   "names": [
+    {
+     "family": "IBM Plex Sans Arabic",
+     "size": "26px",
+     "weight": "400",
+     "lh": "40px",
+     "color": "rgb(91, 102, 108)",
+     "x": 17,
+     "y": 369,
+     "w": 294,
+     "h": 40,
+     "text": "دخل"
+    },
+    {
+     "family": "IBM Plex Sans Arabic",
+     "size": "26px",
+     "weight": "400",
+     "lh": "40px",
+     "color": "rgb(91, 102, 108)",
+     "x": 17,
+     "y": 494.5,
+     "w": 294,
+     "h": 40,
+     "text": "خرج"
+    }
+   ],
+   "swatches": [
+    {
+     "x": 185.5,
+     "y": 384,
+     "w": 10,
+     "h": 10,
+     "radius": "3px",
+     "bg": "rgb(14, 117, 80)"
+    },
+    {
+     "x": 182.5,
+     "y": 509.5,
+     "w": 10,
+     "h": 10,
+     "radius": "3px",
+     "bg": "rgb(26, 90, 102)"
+    }
+   ],
+   "amounts": [
+    {
+     "family": "Rubik",
+     "size": "40px",
+     "weight": "600",
+     "lh": "56px",
+     "color": "rgb(16, 23, 25)",
+     "x": 17,
+     "y": 409,
+     "w": 294,
+     "h": 60.5,
+     "text": "294.750 د"
+    },
+    {
+     "family": "Rubik",
+     "size": "40px",
+     "weight": "600",
+     "lh": "56px",
+     "color": "rgb(16, 23, 25)",
+     "x": 17,
+     "y": 534.5,
+     "w": 294,
+     "h": 60.5,
+     "text": "136.750 د"
+    }
+   ]
+  },
+  "build": {
+   "card": {
+    "w": 328,
+    "h": 612,
+    "pad": "12px 16px 16px 16px",
+    "border": "1px rgb(213, 220, 224)",
+    "radius": "20px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   "header": {
+    "x": 17,
+    "y": 13,
+    "w": 294,
+    "h": 96
+   },
+   "title": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "36px",
+    "weight": "600",
+    "lh": "56px",
+    "color": "rgb(16, 23, 25)",
+    "x": 143.2,
+    "y": 13,
+    "w": 167.8,
+    "h": 56,
+    "text": "هذا الأسبوع"
+   },
+   "caption": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "26px",
+    "weight": "400",
+    "lh": "40px",
+    "color": "rgb(91, 102, 108)",
+    "x": 143.2,
+    "y": 69,
+    "w": 167.8,
+    "h": 40,
+    "text": "22 إلى 28/11"
+   },
+   "steps": [
+    {
+     "x": 53,
+     "y": 37,
+     "w": 48,
+     "h": 48,
+     "radius": "12px",
+     "disabled": false,
+     "opacity": "1",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "x": 5,
+     "y": 37,
+     "w": 48,
+     "h": 48,
+     "radius": "12px",
+     "disabled": true,
+     "opacity": "0.35",
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ],
+   "arrow": {
+    "x": 67,
+    "y": 51,
+    "w": 20,
+    "h": 20
+   },
+   "svg": {
+    "x": 54,
+    "y": 117,
+    "w": 220,
+    "h": 126
+   },
+   "svgStrokeWidth": "18px",
+   "trackColor": "rgb(221, 226, 230)",
+   "incomeArc": {
+    "dash": "186.4,",
+    "color": "rgb(14, 117, 80)",
+    "opacity": "1"
+   },
+   "expenseArc": {
+    "dash": "80.6,",
+    "color": "rgb(26, 90, 102)",
+    "opacity": "1"
+   },
+   "center": {
+    "x": 17,
+    "y": 243,
+    "w": 294,
+    "h": 114
+   },
+   "word": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "28px",
+    "weight": "400",
+    "lh": "40px",
+    "color": "rgb(91, 102, 108)",
+    "x": 17,
+    "y": 243,
+    "w": 294,
+    "h": 40,
+    "text": "زاد معك"
+   },
+   "difference": {
+    "family": "Rubik",
+    "size": "52px",
+    "weight": "600",
+    "lh": "68px",
+    "color": "rgb(14, 117, 80)",
+    "x": 17,
+    "y": 283,
+    "w": 294,
+    "h": 74,
+    "text": "158.000 د"
+   },
+   "unit": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "26px",
+    "weight": "400",
+    "lh": "26px",
+    "color": "rgb(91, 102, 108)",
+    "x": 66.4,
+    "y": 313.5,
+    "w": 12.2,
+    "h": 26,
+    "text": " د"
+   },
+   "names": [
+    {
+     "family": "IBM Plex Sans Arabic",
+     "size": "26px",
+     "weight": "400",
+     "lh": "40px",
+     "color": "rgb(91, 102, 108)",
+     "x": 17,
+     "y": 369,
+     "w": 294,
+     "h": 40,
+     "text": "دخل"
+    },
+    {
+     "family": "IBM Plex Sans Arabic",
+     "size": "26px",
+     "weight": "400",
+     "lh": "40px",
+     "color": "rgb(91, 102, 108)",
+     "x": 17,
+     "y": 494.5,
+     "w": 294,
+     "h": 40,
+     "text": "خرج"
+    }
+   ],
+   "swatches": [
+    {
+     "x": 185.5,
+     "y": 384,
+     "w": 10,
+     "h": 10,
+     "radius": "3px",
+     "bg": "rgb(14, 117, 80)"
+    },
+    {
+     "x": 182.5,
+     "y": 509.5,
+     "w": 10,
+     "h": 10,
+     "radius": "3px",
+     "bg": "rgb(26, 90, 102)"
+    }
+   ],
+   "amounts": [
+    {
+     "family": "Rubik",
+     "size": "40px",
+     "weight": "600",
+     "lh": "56px",
+     "color": "rgb(16, 23, 25)",
+     "x": 17,
+     "y": 409,
+     "w": 294,
+     "h": 60.5,
+     "text": "294.750 د"
+    },
+    {
+     "family": "Rubik",
+     "size": "40px",
+     "weight": "600",
+     "lh": "56px",
+     "color": "rgb(16, 23, 25)",
+     "x": 17,
+     "y": 534.5,
+     "w": 294,
+     "h": 60.5,
+     "text": "136.750 د"
+    }
+   ]
+  }
+ },
+ "webkit/320-f100": {
+  "model": {
+   "card": {
+    "w": 288,
+    "h": 274,
+    "pad": "12px 16px 16px 16px",
+    "border": "1px rgb(213, 220, 224)",
+    "radius": "20px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   "header": {
+    "x": 17,
+    "y": 13,
+    "w": 254,
+    "h": 48
+   },
+   "title": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "18px",
+    "weight": "600",
+    "lh": "28px",
+    "color": "rgb(16, 23, 25)",
+    "x": 187.1,
+    "y": 13,
+    "w": 83.9,
+    "h": 28,
+    "text": "هذا الأسبوع"
+   },
+   "caption": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "13px",
+    "weight": "400",
+    "lh": "20px",
+    "color": "rgb(91, 102, 108)",
+    "x": 187.1,
+    "y": 41,
+    "w": 83.9,
+    "h": 20,
+    "text": "22 إلى 28/11"
+   },
+   "steps": [
+    {
+     "x": 53,
+     "y": 13,
+     "w": 48,
+     "h": 48,
+     "radius": "12px",
+     "disabled": false,
+     "opacity": "1",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "x": 5,
+     "y": 13,
+     "w": 48,
+     "h": 48,
+     "radius": "12px",
+     "disabled": true,
+     "opacity": "0.35",
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ],
+   "arrow": {
+    "x": 67,
+    "y": 27,
+    "w": 20,
+    "h": 20
+   },
+   "svg": {
+    "x": 34,
+    "y": 69,
+    "w": 220,
+    "h": 126
+   },
+   "svgStrokeWidth": "18px",
+   "trackColor": "rgb(221, 226, 230)",
+   "incomeArc": {
+    "dash": "186.4,",
+    "color": "rgb(14, 117, 80)",
+    "opacity": "1"
+   },
+   "expenseArc": {
+    "dash": "80.6,",
+    "color": "rgb(26, 90, 102)",
+    "opacity": "1"
+   },
+   "center": {
+    "x": 17,
+    "y": 135,
+    "w": 254,
+    "h": 56
+   },
+   "word": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "14px",
+    "weight": "400",
+    "lh": "20px",
+    "color": "rgb(91, 102, 108)",
+    "x": 17,
+    "y": 135,
+    "w": 254,
+    "h": 20,
+    "text": "زاد معك"
+   },
+   "difference": {
+    "family": "Rubik",
+    "size": "26px",
+    "weight": "600",
+    "lh": "34px",
+    "color": "rgb(14, 117, 80)",
+    "x": 17,
+    "y": 155,
+    "w": 254,
+    "h": 36,
+    "text": "158.000 د"
+   },
+   "unit": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "13px",
+    "weight": "400",
+    "lh": "13px",
+    "color": "rgb(91, 102, 108)",
+    "x": 94.2,
+    "y": 169.5,
+    "w": 6.1,
+    "h": 13,
+    "text": " د"
+   },
+   "names": [
+    {
+     "family": "IBM Plex Sans Arabic",
+     "size": "13px",
+     "weight": "400",
+     "lh": "20px",
+     "color": "rgb(91, 102, 108)",
+     "x": 144,
+     "y": 207,
+     "w": 127,
+     "h": 20,
+     "text": "دخل"
+    },
+    {
+     "family": "IBM Plex Sans Arabic",
+     "size": "13px",
+     "weight": "400",
+     "lh": "20px",
+     "color": "rgb(91, 102, 108)",
+     "x": 17,
+     "y": 207,
+     "w": 126,
+     "h": 20,
+     "text": "خرج"
+    }
+   ],
+   "swatches": [
+    {
+     "x": 217.2,
+     "y": 212,
+     "w": 10,
+     "h": 10,
+     "radius": "3px",
+     "bg": "rgb(14, 117, 80)"
+    },
+    {
+     "x": 88.2,
+     "y": 212,
+     "w": 10,
+     "h": 10,
+     "radius": "3px",
+     "bg": "rgb(26, 90, 102)"
+    }
+   ],
+   "amounts": [
+    {
+     "family": "Rubik",
+     "size": "20px",
+     "weight": "600",
+     "lh": "28px",
+     "color": "rgb(16, 23, 25)",
+     "x": 144,
+     "y": 227,
+     "w": 127,
+     "h": 30,
+     "text": "294.750 د"
+    },
+    {
+     "family": "Rubik",
+     "size": "20px",
+     "weight": "600",
+     "lh": "28px",
+     "color": "rgb(16, 23, 25)",
+     "x": 17,
+     "y": 227,
+     "w": 126,
+     "h": 30,
+     "text": "136.750 د"
+    }
+   ]
+  },
+  "build": {
+   "card": {
+    "w": 288,
+    "h": 274,
+    "pad": "12px 16px 16px 16px",
+    "border": "1px rgb(213, 220, 224)",
+    "radius": "20px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   "header": {
+    "x": 17,
+    "y": 13,
+    "w": 254,
+    "h": 48
+   },
+   "title": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "18px",
+    "weight": "600",
+    "lh": "28px",
+    "color": "rgb(16, 23, 25)",
+    "x": 187.1,
+    "y": 13,
+    "w": 83.9,
+    "h": 28,
+    "text": "هذا الأسبوع"
+   },
+   "caption": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "13px",
+    "weight": "400",
+    "lh": "20px",
+    "color": "rgb(91, 102, 108)",
+    "x": 187.1,
+    "y": 41,
+    "w": 83.9,
+    "h": 20,
+    "text": "22 إلى 28/11"
+   },
+   "steps": [
+    {
+     "x": 53,
+     "y": 13,
+     "w": 48,
+     "h": 48,
+     "radius": "12px",
+     "disabled": false,
+     "opacity": "1",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "x": 5,
+     "y": 13,
+     "w": 48,
+     "h": 48,
+     "radius": "12px",
+     "disabled": true,
+     "opacity": "0.35",
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ],
+   "arrow": {
+    "x": 67,
+    "y": 27,
+    "w": 20,
+    "h": 20
+   },
+   "svg": {
+    "x": 34,
+    "y": 69,
+    "w": 220,
+    "h": 126
+   },
+   "svgStrokeWidth": "18px",
+   "trackColor": "rgb(221, 226, 230)",
+   "incomeArc": {
+    "dash": "186.4,",
+    "color": "rgb(14, 117, 80)",
+    "opacity": "1"
+   },
+   "expenseArc": {
+    "dash": "80.6,",
+    "color": "rgb(26, 90, 102)",
+    "opacity": "1"
+   },
+   "center": {
+    "x": 17,
+    "y": 135,
+    "w": 254,
+    "h": 56
+   },
+   "word": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "14px",
+    "weight": "400",
+    "lh": "20px",
+    "color": "rgb(91, 102, 108)",
+    "x": 17,
+    "y": 135,
+    "w": 254,
+    "h": 20,
+    "text": "زاد معك"
+   },
+   "difference": {
+    "family": "Rubik",
+    "size": "26px",
+    "weight": "600",
+    "lh": "34px",
+    "color": "rgb(14, 117, 80)",
+    "x": 17,
+    "y": 155,
+    "w": 254,
+    "h": 36,
+    "text": "158.000 د"
+   },
+   "unit": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "13px",
+    "weight": "400",
+    "lh": "13px",
+    "color": "rgb(91, 102, 108)",
+    "x": 94.2,
+    "y": 169.5,
+    "w": 6.1,
+    "h": 13,
+    "text": " د"
+   },
+   "names": [
+    {
+     "family": "IBM Plex Sans Arabic",
+     "size": "13px",
+     "weight": "400",
+     "lh": "20px",
+     "color": "rgb(91, 102, 108)",
+     "x": 144,
+     "y": 207,
+     "w": 127,
+     "h": 20,
+     "text": "دخل"
+    },
+    {
+     "family": "IBM Plex Sans Arabic",
+     "size": "13px",
+     "weight": "400",
+     "lh": "20px",
+     "color": "rgb(91, 102, 108)",
+     "x": 17,
+     "y": 207,
+     "w": 126,
+     "h": 20,
+     "text": "خرج"
+    }
+   ],
+   "swatches": [
+    {
+     "x": 217.2,
+     "y": 212,
+     "w": 10,
+     "h": 10,
+     "radius": "3px",
+     "bg": "rgb(14, 117, 80)"
+    },
+    {
+     "x": 88.2,
+     "y": 212,
+     "w": 10,
+     "h": 10,
+     "radius": "3px",
+     "bg": "rgb(26, 90, 102)"
+    }
+   ],
+   "amounts": [
+    {
+     "family": "Rubik",
+     "size": "20px",
+     "weight": "600",
+     "lh": "28px",
+     "color": "rgb(16, 23, 25)",
+     "x": 144,
+     "y": 227,
+     "w": 127,
+     "h": 30,
+     "text": "294.750 د"
+    },
+    {
+     "family": "Rubik",
+     "size": "20px",
+     "weight": "600",
+     "lh": "28px",
+     "color": "rgb(16, 23, 25)",
+     "x": 17,
+     "y": 227,
+     "w": 126,
+     "h": 30,
+     "text": "136.750 د"
+    }
+   ]
+  }
+ },
+ "webkit/320-f200": {
+  "model": {
+   "card": {
+    "w": 288,
+    "h": 612,
+    "pad": "12px 16px 16px 16px",
+    "border": "1px rgb(213, 220, 224)",
+    "radius": "20px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   "header": {
+    "x": 17,
+    "y": 13,
+    "w": 254,
+    "h": 96
+   },
+   "title": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "36px",
+    "weight": "600",
+    "lh": "56px",
+    "color": "rgb(16, 23, 25)",
+    "x": 103.2,
+    "y": 13,
+    "w": 167.8,
+    "h": 56,
+    "text": "هذا الأسبوع"
+   },
+   "caption": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "26px",
+    "weight": "400",
+    "lh": "40px",
+    "color": "rgb(91, 102, 108)",
+    "x": 103.2,
+    "y": 69,
+    "w": 167.8,
+    "h": 40,
+    "text": "22 إلى 28/11"
+   },
+   "steps": [
+    {
+     "x": 53,
+     "y": 37,
+     "w": 48,
+     "h": 48,
+     "radius": "12px",
+     "disabled": false,
+     "opacity": "1",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "x": 5,
+     "y": 37,
+     "w": 48,
+     "h": 48,
+     "radius": "12px",
+     "disabled": true,
+     "opacity": "0.35",
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ],
+   "arrow": {
+    "x": 67,
+    "y": 51,
+    "w": 20,
+    "h": 20
+   },
+   "svg": {
+    "x": 34,
+    "y": 117,
+    "w": 220,
+    "h": 126
+   },
+   "svgStrokeWidth": "18px",
+   "trackColor": "rgb(221, 226, 230)",
+   "incomeArc": {
+    "dash": "186.4,",
+    "color": "rgb(14, 117, 80)",
+    "opacity": "1"
+   },
+   "expenseArc": {
+    "dash": "80.6,",
+    "color": "rgb(26, 90, 102)",
+    "opacity": "1"
+   },
+   "center": {
+    "x": 17,
+    "y": 243,
+    "w": 254,
+    "h": 114
+   },
+   "word": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "28px",
+    "weight": "400",
+    "lh": "40px",
+    "color": "rgb(91, 102, 108)",
+    "x": 17,
+    "y": 243,
+    "w": 254,
+    "h": 40,
+    "text": "زاد معك"
+   },
+   "difference": {
+    "family": "Rubik",
+    "size": "52px",
+    "weight": "600",
+    "lh": "68px",
+    "color": "rgb(14, 117, 80)",
+    "x": 17,
+    "y": 283,
+    "w": 254,
+    "h": 74,
+    "text": "158.000 د"
+   },
+   "unit": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "26px",
+    "weight": "400",
+    "lh": "26px",
+    "color": "rgb(91, 102, 108)",
+    "x": 46.4,
+    "y": 313.5,
+    "w": 12.2,
+    "h": 26,
+    "text": " د"
+   },
+   "names": [
+    {
+     "family": "IBM Plex Sans Arabic",
+     "size": "26px",
+     "weight": "400",
+     "lh": "40px",
+     "color": "rgb(91, 102, 108)",
+     "x": 17,
+     "y": 369,
+     "w": 254,
+     "h": 40,
+     "text": "دخل"
+    },
+    {
+     "family": "IBM Plex Sans Arabic",
+     "size": "26px",
+     "weight": "400",
+     "lh": "40px",
+     "color": "rgb(91, 102, 108)",
+     "x": 17,
+     "y": 494.5,
+     "w": 254,
+     "h": 40,
+     "text": "خرج"
+    }
+   ],
+   "swatches": [
+    {
+     "x": 165.5,
+     "y": 384,
+     "w": 10,
+     "h": 10,
+     "radius": "3px",
+     "bg": "rgb(14, 117, 80)"
+    },
+    {
+     "x": 162.5,
+     "y": 509.5,
+     "w": 10,
+     "h": 10,
+     "radius": "3px",
+     "bg": "rgb(26, 90, 102)"
+    }
+   ],
+   "amounts": [
+    {
+     "family": "Rubik",
+     "size": "40px",
+     "weight": "600",
+     "lh": "56px",
+     "color": "rgb(16, 23, 25)",
+     "x": 17,
+     "y": 409,
+     "w": 254,
+     "h": 60.5,
+     "text": "294.750 د"
+    },
+    {
+     "family": "Rubik",
+     "size": "40px",
+     "weight": "600",
+     "lh": "56px",
+     "color": "rgb(16, 23, 25)",
+     "x": 17,
+     "y": 534.5,
+     "w": 254,
+     "h": 60.5,
+     "text": "136.750 د"
+    }
+   ]
+  },
+  "build": {
+   "card": {
+    "w": 288,
+    "h": 612,
+    "pad": "12px 16px 16px 16px",
+    "border": "1px rgb(213, 220, 224)",
+    "radius": "20px",
+    "bg": "rgb(255, 255, 255)"
+   },
+   "header": {
+    "x": 17,
+    "y": 13,
+    "w": 254,
+    "h": 96
+   },
+   "title": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "36px",
+    "weight": "600",
+    "lh": "56px",
+    "color": "rgb(16, 23, 25)",
+    "x": 103.2,
+    "y": 13,
+    "w": 167.8,
+    "h": 56,
+    "text": "هذا الأسبوع"
+   },
+   "caption": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "26px",
+    "weight": "400",
+    "lh": "40px",
+    "color": "rgb(91, 102, 108)",
+    "x": 103.2,
+    "y": 69,
+    "w": 167.8,
+    "h": 40,
+    "text": "22 إلى 28/11"
+   },
+   "steps": [
+    {
+     "x": 53,
+     "y": 37,
+     "w": 48,
+     "h": 48,
+     "radius": "12px",
+     "disabled": false,
+     "opacity": "1",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "x": 5,
+     "y": 37,
+     "w": 48,
+     "h": 48,
+     "radius": "12px",
+     "disabled": true,
+     "opacity": "0.35",
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ],
+   "arrow": {
+    "x": 67,
+    "y": 51,
+    "w": 20,
+    "h": 20
+   },
+   "svg": {
+    "x": 34,
+    "y": 117,
+    "w": 220,
+    "h": 126
+   },
+   "svgStrokeWidth": "18px",
+   "trackColor": "rgb(221, 226, 230)",
+   "incomeArc": {
+    "dash": "186.4,",
+    "color": "rgb(14, 117, 80)",
+    "opacity": "1"
+   },
+   "expenseArc": {
+    "dash": "80.6,",
+    "color": "rgb(26, 90, 102)",
+    "opacity": "1"
+   },
+   "center": {
+    "x": 17,
+    "y": 243,
+    "w": 254,
+    "h": 114
+   },
+   "word": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "28px",
+    "weight": "400",
+    "lh": "40px",
+    "color": "rgb(91, 102, 108)",
+    "x": 17,
+    "y": 243,
+    "w": 254,
+    "h": 40,
+    "text": "زاد معك"
+   },
+   "difference": {
+    "family": "Rubik",
+    "size": "52px",
+    "weight": "600",
+    "lh": "68px",
+    "color": "rgb(14, 117, 80)",
+    "x": 17,
+    "y": 283,
+    "w": 254,
+    "h": 74,
+    "text": "158.000 د"
+   },
+   "unit": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "26px",
+    "weight": "400",
+    "lh": "26px",
+    "color": "rgb(91, 102, 108)",
+    "x": 46.4,
+    "y": 313.5,
+    "w": 12.2,
+    "h": 26,
+    "text": " د"
+   },
+   "names": [
+    {
+     "family": "IBM Plex Sans Arabic",
+     "size": "26px",
+     "weight": "400",
+     "lh": "40px",
+     "color": "rgb(91, 102, 108)",
+     "x": 17,
+     "y": 369,
+     "w": 254,
+     "h": 40,
+     "text": "دخل"
+    },
+    {
+     "family": "IBM Plex Sans Arabic",
+     "size": "26px",
+     "weight": "400",
+     "lh": "40px",
+     "color": "rgb(91, 102, 108)",
+     "x": 17,
+     "y": 494.5,
+     "w": 254,
+     "h": 40,
+     "text": "خرج"
+    }
+   ],
+   "swatches": [
+    {
+     "x": 165.5,
+     "y": 384,
+     "w": 10,
+     "h": 10,
+     "radius": "3px",
+     "bg": "rgb(14, 117, 80)"
+    },
+    {
+     "x": 162.5,
+     "y": 509.5,
+     "w": 10,
+     "h": 10,
+     "radius": "3px",
+     "bg": "rgb(26, 90, 102)"
+    }
+   ],
+   "amounts": [
+    {
+     "family": "Rubik",
+     "size": "40px",
+     "weight": "600",
+     "lh": "56px",
+     "color": "rgb(16, 23, 25)",
+     "x": 17,
+     "y": 409,
+     "w": 254,
+     "h": 60.5,
+     "text": "294.750 د"
+    },
+    {
+     "family": "Rubik",
+     "size": "40px",
+     "weight": "600",
+     "lh": "56px",
+     "color": "rgb(16, 23, 25)",
+     "x": 17,
+     "y": 534.5,
+     "w": 254,
+     "h": 60.5,
+     "text": "136.750 د"
+    }
+   ]
+  }
+ }
+}

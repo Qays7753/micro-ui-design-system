@@ -1,0 +1,412 @@
+/*
+ * Gallery.css — BATCH2-SPECS §5.2. Every value is a token reference; no
+ * raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* The region: strip + dots (23.16).
+   R2-D12 (العين الجديدة، جزء المكتبة): gap 8→4 — the measured 104px of
+   silence between the photo and M-09's content was a STACK: strip 48-min
+   dots row + this gap + the screen's section-to-section + the tags'
+   own margins. The strip→dots halving rides HERE (the tags margin and
+   the section gap belong to the screen's own files); the 48 touch
+   floor of the dots row stays (23.16's own contract). */
+.mds-gallery {
+  display: grid;
+  gap: var(--mds-space-4);
+  width: 100%;
+  position: relative;
+}
+
+/* The snap strip: each photo the container's width at 4:3, r-md. */
+.mds-gallery-strip {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  /* 79/ف1 (MICRO-POLISH-R2-1.0): لا شريط تمرير ظاهر في أي عنصر يتمرر —
+     iOS Safari (16.4+, a target) ignores scrollbar-width, so the WebKit
+     rule below hides the bar there too; documented deviation like
+     FilterChips and TextField's ::selection (REPORT S4-3). */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
+}
+
+
+.mds-gallery-strip::-webkit-scrollbar {
+  display: none;
+}
+
+/* A single photo: no scroll at all. */
+.mds-gallery--single .mds-gallery-strip {
+  overflow-x: hidden;
+}
+
+.mds-gallery-item {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: calc(var(--mds-radius-lg) - var(--mds-space-8));
+  background-color: var(--mds-color-surface-well);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mds-gallery-photo {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* The 23.16 dots. */
+.mds-gallery-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mds-space-8);
+}
+
+.mds-gallery-dot {
+  inline-size: var(--mds-size-dot-event);
+  block-size: var(--mds-size-dot-event);
+  border-radius: var(--mds-radius-full);
+  /* نقطة 8 ومنطقة لمس 48 شفافة (أمر المالك 12/2026، ب-7 من مراجعة
+     الوكيل الخامس): الزر نفسه هو منطقة اللمس 48 فيبقى شفافاً —
+     الرسم القديم كان يدهن --mds-color-track على الزر كله فظهرت
+     دوائر رمادية 48 تحت الصورة بدل نقاط. المرئي هو ::after وحده
+     (نقطة 8 بـ--mds-size-dot-gallery)؛ واللمس 48 باقٍ عبر
+     min-inline/min-block-size أدناه. */
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  /* 23.16: the dot's touch target is the 48 row it sits in. */
+  min-inline-size: var(--mds-size-touch-min);
+  min-block-size: var(--mds-size-touch-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mds-gallery-dot::after {
+  content: '';
+  inline-size: var(--mds-size-dot-gallery);
+  block-size: var(--mds-size-dot-gallery);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-track);
+}
+
+.mds-gallery-dot:active::after {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-gallery-dot--active::after {
+  background-color: var(--mds-color-brand-data);
+}
+
+/* The visually hidden prev/next buttons (§5.2 item 7): «مخفية بصرياً
+   وظاهرة للوصول» — the hairline flow boxes measured 16×9 and sat under
+   the 48px touch floor (ds-small-screen م3, VISUAL-REVIEW-B round 2).
+   They are now transparent 48×48 hit zones pinned to the strip's start
+   and end edges: no visual change (the spec shows no arrows), real touch
+   targets, each on its own edge (m21) and on top of the stack, under no
+   overlay (m23). The words stay for assistive tech, clipped and
+   colorless to the eye. */
+.mds-gallery-nav {
+  position: absolute;
+  /* m23: never under an overlay — the strip's item links (anchors) paint
+     over absolutely-positioned siblings, so the zones ride the
+     content layer token (F12.4: no value outside layer.*). */
+  z-index: var(--mds-layer-content);
+  inline-size: var(--mds-size-touch-min);
+  block-size: var(--mds-size-touch-min);
+  overflow: hidden;
+  white-space: nowrap;
+  display: inline-block;
+  border: none;
+  background-color: transparent;
+  color: transparent;
+  /* centered on the strip's band: the section's top 48px slide under any
+     sticky bar (the lab index, the app header) when scrolled to top — the
+     middle of the photo stays pressable everywhere. */
+  inset-block-start: calc(50% - var(--mds-size-touch-min) / 2);
+  padding: 0;
+}
+.mds-gallery-nav:first-of-type {
+  inset-inline-start: 0;
+}
+.mds-gallery-nav:last-of-type {
+  inset-inline-end: 0;
+}
+
+/* 23.2: the sr-only arrows answer a press — the clipped box still
+   computes a pressed background — and disable reads the disabled word
+   color (the arrows carry the same words for assistive tech). */
+.mds-gallery-nav:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-gallery-nav:disabled {
+  color: var(--mds-color-disabled-fg);
+}
+
+/* --- The fullscreen viewer (ADDENDUM §1.2) --------------------------- */
+
+/* The layer: fullscreen at sheet-2. The background rides its own child
+   so the drag-down can fade it with the distance; the root itself stays
+   the fixed frame (ق4: layer.sheet-2). */
+.mds-gallery-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--mds-layer-sheet-2);
+  display: flex;
+  flex-direction: column;
+  /* R2-D8 (العين الجديدة): the viewer ENTERS on the library's own
+     micro curve — was `linear` while its exit already rode
+     ease-exit, two curves for one layer against معيار الحركة 0.7
+     («الحركة تستعير منحنياتها من نظام واحد»). Same duration-sm. */
+  animation: mds-gallery-viewer-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro);
+}
+
+.mds-gallery-viewer--closing {
+  animation: mds-gallery-viewer-out var(--mds-motion-exit-sm)
+    var(--mds-motion-ease-exit) forwards;
+}
+
+@keyframes mds-gallery-viewer-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes mds-gallery-viewer-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* toast-bg, full opacity, no transparency (§1.2 item 2). 130 (البند 130):
+   the layer ORDER is said with the layer tokens, not left to DOM order —
+   the bg paints at layer.content and the bars at layer.bars, so the
+   close button can never end up UNDER the background on any engine. */
+.mds-gallery-viewer-bg {
+  position: absolute;
+  inset: 0;
+  z-index: var(--mds-layer-content);
+  background-color: var(--mds-color-toast-bg);
+}
+
+/* The top bar: safe-area top padding, context-bar height, the counter
+   at the start, the close button at the end. */
+.mds-gallery-viewer-topbar {
+  /* DOM order puts this bar after the stage/bottombar (the close button's
+     press unmounts the viewer — probing it LAST); order restores the
+     visual place at the top. 130: the bar rides ABOVE the background by
+     its layer token (layer.bars), not by DOM luck. */
+  order: -1;
+  z-index: var(--mds-layer-bars);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--mds-layout-sheet-padding);
+  padding-block-start: env(safe-area-inset-top);
+  block-size: var(--mds-size-context-bar);
+  box-sizing: content-box;
+  color: var(--mds-color-on-dark);
+  flex: none;
+  position: relative;
+}
+
+.mds-gallery-viewer-count {
+  color: var(--mds-color-on-dark);
+}
+
+.mds-gallery-viewer .mds-icon-button {
+  color: var(--mds-color-on-dark);
+}
+
+/* The stage: the photo centered at contain; the gestures own it
+   (touch-action none, §1.2 item 5). */
+.mds-gallery-viewer-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  touch-action: none;
+  min-block-size: 0;
+  overflow: hidden;
+}
+
+.mds-gallery-viewer-photo {
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  object-fit: contain;
+  transition: transform var(--mds-motion-duration-md) var(--mds-motion-ease-micro);
+  will-change: transform;
+}
+
+/* The loading skeleton: the photo's frame pulses (motion.skeleton-pulse). */
+.mds-gallery-viewer-skeleton {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  inline-size: 75%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-surface);
+  animation: mds-skeleton-pulse var(--mds-motion-skeleton-pulse)
+    ease-in-out infinite;
+}
+
+/* The failed photo: the danger icon on-dark and the sentence. */
+.mds-gallery-viewer-failed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--mds-space-8);
+  color: var(--mds-color-on-dark);
+}
+
+/* The bottom bar: safe-area bottom padding, the zoom buttons centered
+   with the chip gap. */
+.mds-gallery-viewer-bottombar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mds-layout-chip-gap);
+  padding-block-end: env(safe-area-inset-bottom);
+  flex: none;
+  position: relative;
+  /* 130: same layer token as the top bar — both bars above the bg. */
+  z-index: var(--mds-layer-bars);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-gallery-viewer,
+  .mds-gallery-viewer--closing {
+    animation: none;
+  }
+  .mds-gallery-viewer-photo {
+    transition: none;
+  }
+  .mds-gallery-viewer-skeleton {
+    animation: none;
+  }
+}
+
+/* A9 (market §2.1.3): the bleed strip — full screen width, no radius,
+   the 4:3 ratio stays, and the dots sit under the photo INSIDE the
+   screen margins. */
+.mds-gallery--bleed {
+  padding-inline: 0;
+  margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
+  /* auto لا 100%: الجذر عنده width:100% من عمود المحتوى المحشوّ، فالهامش
+     السالب مع 100% يزيح المعرض ولا يوسّعه (الصورة 296 على 328)؛ auto
+     يملأ عرض العمود كاملاً مع الهامشين السالبين = عرض الشاشة (2.1.3:
+     الصورة بعرض الشاشة). */
+  width: auto;
+}
+
+.mds-gallery--bleed .mds-gallery-photo,
+.mds-gallery--bleed .mds-gallery-item {
+  border-radius: 0;
+}
+
+.mds-gallery--bleed .mds-gallery-dots {
+  padding-inline: var(--mds-layout-screen-margin-phone);
+}
+
+/* A9 (§2.1.3): the overlay buttons — each rides its own circle slot
+   (the host's node), placed space-8 from the top OF THE PHOTO and the
+   screen margin from the sides: M-09's gallery rides UNDER the sub
+   bar (the bar owns the top safe area), so the overlays measure from
+   the image's own top — never the viewport's safe-area. They live
+   INSIDE the scrolling surface's parent and move WITH the photo
+   (never fixed). The circle shape itself rides the overlay slot so
+   the host passes a real button node with its 24 icon. */
+.mds-gallery-overlays {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--mds-space-8);
+  /* الحلقة (40) هي التي تلامس موضع المواصفة — من أعلى الصورة
+     space-8 ومن الجانبين هامش الشاشة — وصندوق اللمس 48 يتمركز
+     عليها فينزل نصف الفرق (4) من كل جهة، فحشوة الصف تنقصه
+     (سابقة زر الحفظ في بطاقة السوق). */
+  padding-block-start: calc(var(--mds-space-8) - (var(--mds-size-touch-min) - var(--mds-size-bar-button)) / 2);
+  padding-inline: calc(var(--mds-layout-screen-margin-phone) - (var(--mds-size-touch-min) - var(--mds-size-bar-button)) / 2);
+  /* مطلقة فوق الجذر (position: relative عليه): الجذر شبكة — صورة
+     فنقاط — والصفوف لا تُلغى هوامشها السالبة في الشبكة، فالوضع
+     الثابت كان يضيف صفاً بارتفاع الصندوق (48+8) فوق الصورة. */
+  pointer-events: none;
+  position: absolute;
+  inset-inline: 0;
+  /* The ring buttons must paint ABOVE the photos: each .mds-gallery-item
+     carries will-change: transform (its own stacking context), so the
+     LATER-in-DOM strip items beat a content (0) rung and elementFromPoint
+     at the button's center reads IMG.mds-gallery-photo — the button never
+     answers its press (ds-states, the m09-detail «احفظ الإعلان» probe:
+     cover IMG rect=[362,608]). The sticky rung (10) puts the row above
+     every photo; FilterChips' #28 precedent (a later ::after needed a
+     positive rung — 427a3c84/ContextBar). */
+  z-index: var(--mds-layer-sticky);
+}
+
+.mds-gallery-overlay {
+  display: inline-flex;
+  gap: var(--mds-space-8);
+  pointer-events: auto;
+}
+
+.mds-gallery-overlay > * {
+  /* الحلقة: قطر size.bar-button (40) بخلفية toast-bg — وصندوق اللمس
+     48 يتمركز عليها (م3: منطقة اللمس أكبر من المرئي؛ سابقة زر الحفظ
+     في بطاقة السوق). الصندوق يرسم الضغط والتعطيل (#70: الصندوق يملك
+     طلاء الضغط) والحلقة تسكن فيه، فالمضيف يمرر زراً حقيقياً
+     بأيقونته 24. */
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--mds-size-touch-min);
+  block-size: var(--mds-size-touch-min);
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--mds-color-on-dark);
+  cursor: pointer;
+}
+
+.mds-gallery-overlay > *::before {
+  /* الحلقة المرئية 40 داخل الصندوق 48 — الحلقة في موضعها الحرفي:
+     من أعلى الصورة space-8 ومن الجانبين هامش الشاشة (حشوة الصف
+     أعلاه تنقص نصف الفرق من كل جهة). */
+  content: '';
+  position: absolute;
+  inset: calc((var(--mds-size-touch-min) - var(--mds-size-bar-button)) / 2);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-toast-bg);
+  transition: transform var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+}
+
+.mds-gallery-overlay > *:active::before {
+  transform: scale(var(--mds-motion-press-scale-button));
+}
+
+.mds-gallery-overlay > *:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-gallery-overlay > *:disabled {
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
+.mds-gallery-overlay > *:disabled::before {
+  background-color: var(--mds-color-disabled-bg);
+}
+
+.mds-gallery-overlay > *:disabled:active::before {
+  transform: none;
+}
+

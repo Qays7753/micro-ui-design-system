@@ -131,10 +131,15 @@
 
 .mds-chart-compare-label {
   position: absolute;
-  inset-block-end: 0;
+  /* ع12 (فحص المكوّنات 25/12/2026): التسمية تحت الأعمدة لا فوقها —
+     تبدأ عند أسفل الخانة (100%) فتقع في حزام chart-label-height المحجوز
+     أسفل منطقة الرسم (نفس نمط ChartBars خ3)، بينما كانت inset-block-end: 0
+     ترسمها على قاعدة الأعمدة نفسها. */
+  inset-block-start: 100%;
   inset-inline: 0;
   display: flex;
   justify-content: center;
+  min-inline-size: 0;
 }
 
 .mds-chart-compare-label-text {

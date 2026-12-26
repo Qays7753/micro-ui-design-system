@@ -1,0 +1,5426 @@
+[
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "movements",
+  "viewport": 390,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "الحركات",
+    "w": 46,
+    "scrollW": 46,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "none",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "settingsProject",
+  "viewport": 390,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات المشروع",
+    "w": 102,
+    "scrollW": 102,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "settingsApp",
+  "viewport": 390,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات التطبيق",
+    "w": 98,
+    "scrollW": 98,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "settingsAccount",
+  "viewport": 390,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات الحساب",
+    "w": 102,
+    "scrollW": 102,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "driverFile",
+  "viewport": 390,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى دليل السائقين",
+   "hasBell": false,
+   "hasAsk": true,
+   "name": {
+    "text": "ملف السائق",
+    "w": 72,
+    "scrollW": 72,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "bookingDetail",
+  "viewport": 390,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى التوصيل",
+   "hasBell": false,
+   "hasAsk": true,
+   "name": {
+    "text": "تفاصيل الحجز",
+    "w": 84,
+    "scrollW": 84,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "bookingForm",
+  "viewport": 390,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "احجز توصيلاً",
+    "w": 73,
+    "scrollW": 73,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "balances",
+  "viewport": 390,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى التوصيل",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "مبالغ لدى السائقين",
+    "w": 115,
+    "scrollW": 115,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "marketAllCats",
+  "viewport": 390,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "كل الأقسام",
+    "w": 65,
+    "scrollW": 65,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "marketCategory",
+  "viewport": 390,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "التغليف والتعبئة",
+    "w": 96,
+    "scrollW": 96,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "marketResults",
+  "viewport": 390,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "أحدث الإعلانات",
+    "w": 90,
+    "scrollW": 90,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "marketListing",
+  "viewport": 390,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "تفاصيل الإعلان",
+    "w": 89,
+    "scrollW": 89,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "savedListings",
+  "viewport": 390,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "المحفوظة",
+    "w": 60,
+    "scrollW": 60,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "driverApply",
+  "viewport": 390,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "قدّم كسائق",
+    "w": 66,
+    "scrollW": 66,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "driverApplyForm",
+  "viewport": 390,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "التقديم",
+    "w": 43,
+    "scrollW": 43,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "notificationsSetup",
+  "viewport": 390,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "الإشعارات",
+    "w": 57,
+    "scrollW": 57,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "movements",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "الحركات",
+    "w": 63,
+    "scrollW": 63,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "none",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "settingsProject",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات المشروع",
+    "w": 136,
+    "scrollW": 136,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "settingsApp",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات التطبيق",
+    "w": 130,
+    "scrollW": 130,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "settingsAccount",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات الحساب",
+    "w": 135,
+    "scrollW": 135,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "driverFile",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى دليل السائقين",
+   "hasBell": false,
+   "hasAsk": true,
+   "name": {
+    "text": "ملف السائق",
+    "w": 96,
+    "scrollW": 96,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "bookingDetail",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى التوصيل",
+   "hasBell": false,
+   "hasAsk": true,
+   "name": {
+    "text": "تفاصيل الحجز",
+    "w": 111,
+    "scrollW": 111,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "bookingForm",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "احجز توصيلاً",
+    "w": 95,
+    "scrollW": 95,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "balances",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى التوصيل",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "مبالغ لدى السائقين",
+    "w": 115,
+    "scrollW": 115,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "marketAllCats",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "كل الأقسام",
+    "w": 65,
+    "scrollW": 65,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "marketCategory",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "التغليف والتعبئة",
+    "w": 96,
+    "scrollW": 96,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "marketResults",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "أحدث الإعلانات",
+    "w": 90,
+    "scrollW": 90,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "marketListing",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "تفاصيل الإعلان",
+    "w": 89,
+    "scrollW": 89,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "savedListings",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "المحفوظة",
+    "w": 60,
+    "scrollW": 60,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "driverApply",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "قدّم كسائق",
+    "w": 66,
+    "scrollW": 66,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "driverApplyForm",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "التقديم",
+    "w": 43,
+    "scrollW": 43,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "notificationsSetup",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "الإشعارات",
+    "w": 57,
+    "scrollW": 57,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "movements",
+  "viewport": 390,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "الحركات",
+    "w": 94,
+    "scrollW": 94,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "none",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "settingsProject",
+  "viewport": 390,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 32,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات المشروع",
+    "w": 137,
+    "scrollW": 137,
+    "h": 104,
+    "scrollH": 104,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "settingsApp",
+  "viewport": 390,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 34,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات التطبيق",
+    "w": 135,
+    "scrollW": 135,
+    "h": 104,
+    "scrollH": 104,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "settingsAccount",
+  "viewport": 390,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 32,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات الحساب",
+    "w": 137,
+    "scrollW": 137,
+    "h": 104,
+    "scrollH": 104,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "driverFile",
+  "viewport": 390,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 45,
+   "backBtn": "رجوع إلى دليل السائقين",
+   "hasBell": false,
+   "hasAsk": true,
+   "name": {
+    "text": "ملف السائق",
+    "w": 137,
+    "scrollW": 137,
+    "h": 104,
+    "scrollH": 104,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "bookingDetail",
+  "viewport": 390,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى التوصيل",
+   "hasBell": false,
+   "hasAsk": true,
+   "name": {
+    "text": "تفاصيل الحجز",
+    "w": 166,
+    "scrollW": 166,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "bookingForm",
+  "viewport": 390,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "احجز توصيلاً",
+    "w": 143,
+    "scrollW": 143,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "balances",
+  "viewport": 390,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى التوصيل",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "مبالغ لدى السائقين",
+    "w": 230,
+    "scrollW": 230,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "marketAllCats",
+  "viewport": 390,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 45,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "كل الأقسام",
+    "w": 124,
+    "scrollW": 124,
+    "h": 104,
+    "scrollH": 104,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "marketCategory",
+  "viewport": 390,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 34,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "التغليف والتعبئة",
+    "w": 135,
+    "scrollW": 135,
+    "h": 104,
+    "scrollH": 104,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "marketResults",
+  "viewport": 390,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 36,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "أحدث الإعلانات",
+    "w": 133,
+    "scrollW": 133,
+    "h": 104,
+    "scrollH": 104,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "marketListing",
+  "viewport": 390,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 24,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "تفاصيل الإعلان",
+    "w": 90,
+    "scrollW": 90,
+    "h": 104,
+    "scrollH": 104,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "savedListings",
+  "viewport": 390,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "المحفوظة",
+    "w": 119,
+    "scrollW": 119,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "driverApply",
+  "viewport": 390,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "قدّم كسائق",
+    "w": 134,
+    "scrollW": 134,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "driverApplyForm",
+  "viewport": 390,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "التقديم",
+    "w": 86,
+    "scrollW": 86,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "notificationsSetup",
+  "viewport": 390,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "الإشعارات",
+    "w": 114,
+    "scrollW": 114,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "movements",
+  "viewport": 384,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "الحركات",
+    "w": 46,
+    "scrollW": 46,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "none",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "settingsProject",
+  "viewport": 384,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات المشروع",
+    "w": 102,
+    "scrollW": 102,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "settingsApp",
+  "viewport": 384,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات التطبيق",
+    "w": 98,
+    "scrollW": 98,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "settingsAccount",
+  "viewport": 384,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات الحساب",
+    "w": 102,
+    "scrollW": 102,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "driverFile",
+  "viewport": 384,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى دليل السائقين",
+   "hasBell": false,
+   "hasAsk": true,
+   "name": {
+    "text": "ملف السائق",
+    "w": 72,
+    "scrollW": 72,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "bookingDetail",
+  "viewport": 384,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى التوصيل",
+   "hasBell": false,
+   "hasAsk": true,
+   "name": {
+    "text": "تفاصيل الحجز",
+    "w": 84,
+    "scrollW": 84,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "bookingForm",
+  "viewport": 384,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "احجز توصيلاً",
+    "w": 73,
+    "scrollW": 73,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "balances",
+  "viewport": 384,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى التوصيل",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "مبالغ لدى السائقين",
+    "w": 115,
+    "scrollW": 115,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "marketAllCats",
+  "viewport": 384,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "كل الأقسام",
+    "w": 65,
+    "scrollW": 65,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "marketCategory",
+  "viewport": 384,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "التغليف والتعبئة",
+    "w": 96,
+    "scrollW": 96,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "marketResults",
+  "viewport": 384,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "أحدث الإعلانات",
+    "w": 90,
+    "scrollW": 90,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "marketListing",
+  "viewport": 384,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 47,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "تفاصيل الإعلان",
+    "w": 88,
+    "scrollW": 88,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "savedListings",
+  "viewport": 384,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "المحفوظة",
+    "w": 60,
+    "scrollW": 60,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "driverApply",
+  "viewport": 384,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "قدّم كسائق",
+    "w": 66,
+    "scrollW": 66,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "driverApplyForm",
+  "viewport": 384,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "التقديم",
+    "w": 43,
+    "scrollW": 43,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "notificationsSetup",
+  "viewport": 384,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "الإشعارات",
+    "w": 57,
+    "scrollW": 57,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "movements",
+  "viewport": 384,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "الحركات",
+    "w": 63,
+    "scrollW": 63,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "none",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "settingsProject",
+  "viewport": 384,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات المشروع",
+    "w": 135,
+    "scrollW": 135,
+    "h": 68,
+    "scrollH": 68,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "settingsApp",
+  "viewport": 384,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات التطبيق",
+    "w": 130,
+    "scrollW": 130,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "settingsAccount",
+  "viewport": 384,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات الحساب",
+    "w": 135,
+    "scrollW": 135,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "driverFile",
+  "viewport": 384,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى دليل السائقين",
+   "hasBell": false,
+   "hasAsk": true,
+   "name": {
+    "text": "ملف السائق",
+    "w": 96,
+    "scrollW": 96,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "bookingDetail",
+  "viewport": 384,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى التوصيل",
+   "hasBell": false,
+   "hasAsk": true,
+   "name": {
+    "text": "تفاصيل الحجز",
+    "w": 111,
+    "scrollW": 111,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "bookingForm",
+  "viewport": 384,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "احجز توصيلاً",
+    "w": 95,
+    "scrollW": 95,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "balances",
+  "viewport": 384,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى التوصيل",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "مبالغ لدى السائقين",
+    "w": 115,
+    "scrollW": 115,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "marketAllCats",
+  "viewport": 384,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "كل الأقسام",
+    "w": 65,
+    "scrollW": 65,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "marketCategory",
+  "viewport": 384,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "التغليف والتعبئة",
+    "w": 96,
+    "scrollW": 96,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "marketResults",
+  "viewport": 384,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "أحدث الإعلانات",
+    "w": 90,
+    "scrollW": 90,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "marketListing",
+  "viewport": 384,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 47,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "تفاصيل الإعلان",
+    "w": 88,
+    "scrollW": 88,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "savedListings",
+  "viewport": 384,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "المحفوظة",
+    "w": 60,
+    "scrollW": 60,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "driverApply",
+  "viewport": 384,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "قدّم كسائق",
+    "w": 66,
+    "scrollW": 66,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "driverApplyForm",
+  "viewport": 384,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "التقديم",
+    "w": 43,
+    "scrollW": 43,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "notificationsSetup",
+  "viewport": 384,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "الإشعارات",
+    "w": 57,
+    "scrollW": 57,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "movements",
+  "viewport": 384,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 47,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "الحركات",
+    "w": 90,
+    "scrollW": 94,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "none",
+    "truncated": true
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "settingsProject",
+  "viewport": 384,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 31,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات المشروع",
+    "w": 132,
+    "scrollW": 132,
+    "h": 104,
+    "scrollH": 104,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "settingsApp",
+  "viewport": 384,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 32,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات التطبيق",
+    "w": 131,
+    "scrollW": 131,
+    "h": 104,
+    "scrollH": 104,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "settingsAccount",
+  "viewport": 384,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 31,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات الحساب",
+    "w": 132,
+    "scrollW": 132,
+    "h": 104,
+    "scrollH": 104,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "driverFile",
+  "viewport": 384,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 44,
+   "backBtn": "رجوع إلى دليل السائقين",
+   "hasBell": false,
+   "hasAsk": true,
+   "name": {
+    "text": "ملف السائق",
+    "w": 132,
+    "scrollW": 132,
+    "h": 104,
+    "scrollH": 104,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "bookingDetail",
+  "viewport": 384,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى التوصيل",
+   "hasBell": false,
+   "hasAsk": true,
+   "name": {
+    "text": "تفاصيل الحجز",
+    "w": 166,
+    "scrollW": 166,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "bookingForm",
+  "viewport": 384,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "احجز توصيلاً",
+    "w": 143,
+    "scrollW": 143,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "balances",
+  "viewport": 384,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى التوصيل",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "مبالغ لدى السائقين",
+    "w": 230,
+    "scrollW": 230,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "marketAllCats",
+  "viewport": 384,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 43,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "كل الأقسام",
+    "w": 120,
+    "scrollW": 120,
+    "h": 104,
+    "scrollH": 104,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "marketCategory",
+  "viewport": 384,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 33,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "التغليف والتعبئة",
+    "w": 130,
+    "scrollW": 130,
+    "h": 104,
+    "scrollH": 104,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "marketResults",
+  "viewport": 384,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 34,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "أحدث الإعلانات",
+    "w": 129,
+    "scrollW": 129,
+    "h": 104,
+    "scrollH": 104,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "marketListing",
+  "viewport": 384,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 23,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "تفاصيل الإعلان",
+    "w": 90,
+    "scrollW": 90,
+    "h": 104,
+    "scrollH": 104,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "savedListings",
+  "viewport": 384,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 47,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "المحفوظة",
+    "w": 119,
+    "scrollW": 119,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "driverApply",
+  "viewport": 384,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "قدّم كسائق",
+    "w": 134,
+    "scrollW": 134,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "driverApplyForm",
+  "viewport": 384,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "التقديم",
+    "w": 86,
+    "scrollW": 86,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "notificationsSetup",
+  "viewport": 384,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "الإشعارات",
+    "w": 114,
+    "scrollW": 114,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "driver",
+  "screen": "driverBooking",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": true,
+   "name": {
+    "text": "تفاصيل الحجز",
+    "w": 111,
+    "scrollW": 111,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "supplier",
+  "screen": "listingEditor",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "missing": true
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "reviewer",
+  "screen": "adminDocs",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "الوثائق",
+    "w": 51,
+    "scrollW": 51,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "marketCategory",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "التغليف والتعبئة",
+    "w": 129,
+    "scrollW": 129,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "chromium",
+  "role": "owner",
+  "screen": "movements",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "الحركات",
+    "w": 63,
+    "scrollW": 63,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "none",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "movements",
+  "viewport": 390,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "الحركات",
+    "w": 47,
+    "scrollW": 47,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "none",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "settingsProject",
+  "viewport": 390,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات المشروع",
+    "w": 101,
+    "scrollW": 101,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "settingsApp",
+  "viewport": 390,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات التطبيق",
+    "w": 97,
+    "scrollW": 97,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "settingsAccount",
+  "viewport": 390,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات الحساب",
+    "w": 101,
+    "scrollW": 101,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "driverFile",
+  "viewport": 390,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى دليل السائقين",
+   "hasBell": false,
+   "hasAsk": true,
+   "name": {
+    "text": "ملف السائق",
+    "w": 73,
+    "scrollW": 73,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "bookingDetail",
+  "viewport": 390,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى التوصيل",
+   "hasBell": false,
+   "hasAsk": true,
+   "name": {
+    "text": "تفاصيل الحجز",
+    "w": 83,
+    "scrollW": 83,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "bookingForm",
+  "viewport": 390,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "احجز توصيلاً",
+    "w": 72,
+    "scrollW": 72,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "balances",
+  "viewport": 390,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى التوصيل",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "مبالغ لدى السائقين",
+    "w": 115,
+    "scrollW": 115,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "marketAllCats",
+  "viewport": 390,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "كل الأقسام",
+    "w": 66,
+    "scrollW": 66,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "marketCategory",
+  "viewport": 390,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "التغليف والتعبئة",
+    "w": 95,
+    "scrollW": 95,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "marketResults",
+  "viewport": 390,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "أحدث الإعلانات",
+    "w": 90,
+    "scrollW": 90,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "marketListing",
+  "viewport": 390,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "تفاصيل الإعلان",
+    "w": 88,
+    "scrollW": 88,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "savedListings",
+  "viewport": 390,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "المحفوظة",
+    "w": 60,
+    "scrollW": 60,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "driverApply",
+  "viewport": 390,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "قدّم كسائق",
+    "w": 67,
+    "scrollW": 67,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "driverApplyForm",
+  "viewport": 390,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "التقديم",
+    "w": 43,
+    "scrollW": 43,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "notificationsSetup",
+  "viewport": 390,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "الإشعارات",
+    "w": 57,
+    "scrollW": 57,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "movements",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "الحركات",
+    "w": 61,
+    "scrollW": 61,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "none",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "settingsProject",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات المشروع",
+    "w": 131,
+    "scrollW": 131,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "settingsApp",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات التطبيق",
+    "w": 126,
+    "scrollW": 126,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "settingsAccount",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات الحساب",
+    "w": 131,
+    "scrollW": 131,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "driverFile",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى دليل السائقين",
+   "hasBell": false,
+   "hasAsk": true,
+   "name": {
+    "text": "ملف السائق",
+    "w": 95,
+    "scrollW": 95,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "bookingDetail",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى التوصيل",
+   "hasBell": false,
+   "hasAsk": true,
+   "name": {
+    "text": "تفاصيل الحجز",
+    "w": 108,
+    "scrollW": 108,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "bookingForm",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "احجز توصيلاً",
+    "w": 94,
+    "scrollW": 94,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "balances",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى التوصيل",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "مبالغ لدى السائقين",
+    "w": 115,
+    "scrollW": 115,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "marketAllCats",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "كل الأقسام",
+    "w": 66,
+    "scrollW": 66,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "marketCategory",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "التغليف والتعبئة",
+    "w": 95,
+    "scrollW": 95,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "marketResults",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "أحدث الإعلانات",
+    "w": 90,
+    "scrollW": 90,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "marketListing",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "تفاصيل الإعلان",
+    "w": 88,
+    "scrollW": 88,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "savedListings",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "المحفوظة",
+    "w": 60,
+    "scrollW": 60,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "driverApply",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "قدّم كسائق",
+    "w": 67,
+    "scrollW": 67,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "driverApplyForm",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "التقديم",
+    "w": 43,
+    "scrollW": 43,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "notificationsSetup",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "الإشعارات",
+    "w": 57,
+    "scrollW": 57,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "movements",
+  "viewport": 390,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "الحركات",
+    "w": 93,
+    "scrollW": 93,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "none",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "settingsProject",
+  "viewport": 390,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 33,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات المشروع",
+    "w": 137,
+    "scrollW": 137,
+    "h": 104,
+    "scrollH": 104,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "settingsApp",
+  "viewport": 390,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 34,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات التطبيق",
+    "w": 136,
+    "scrollW": 136,
+    "h": 104,
+    "scrollH": 104,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "settingsAccount",
+  "viewport": 390,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 33,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات الحساب",
+    "w": 137,
+    "scrollW": 137,
+    "h": 104,
+    "scrollH": 104,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "driverFile",
+  "viewport": 390,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 45,
+   "backBtn": "رجوع إلى دليل السائقين",
+   "hasBell": false,
+   "hasAsk": true,
+   "name": {
+    "text": "ملف السائق",
+    "w": 137,
+    "scrollW": 137,
+    "h": 104,
+    "scrollH": 104,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "bookingDetail",
+  "viewport": 390,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى التوصيل",
+   "hasBell": false,
+   "hasAsk": true,
+   "name": {
+    "text": "تفاصيل الحجز",
+    "w": 167,
+    "scrollW": 167,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "bookingForm",
+  "viewport": 390,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "احجز توصيلاً",
+    "w": 144,
+    "scrollW": 144,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "balances",
+  "viewport": 390,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى التوصيل",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "مبالغ لدى السائقين",
+    "w": 229,
+    "scrollW": 229,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "marketAllCats",
+  "viewport": 390,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 45,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "كل الأقسام",
+    "w": 125,
+    "scrollW": 125,
+    "h": 104,
+    "scrollH": 104,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "marketCategory",
+  "viewport": 390,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 34,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "التغليف والتعبئة",
+    "w": 136,
+    "scrollW": 136,
+    "h": 104,
+    "scrollH": 104,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "marketResults",
+  "viewport": 390,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 36,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "أحدث الإعلانات",
+    "w": 134,
+    "scrollW": 134,
+    "h": 104,
+    "scrollH": 104,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "marketListing",
+  "viewport": 390,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 24,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "تفاصيل الإعلان",
+    "w": 91,
+    "scrollW": 91,
+    "h": 104,
+    "scrollH": 104,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "savedListings",
+  "viewport": 390,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "المحفوظة",
+    "w": 119,
+    "scrollW": 119,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "driverApply",
+  "viewport": 390,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "قدّم كسائق",
+    "w": 133,
+    "scrollW": 133,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "driverApplyForm",
+  "viewport": 390,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "التقديم",
+    "w": 86,
+    "scrollW": 86,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "notificationsSetup",
+  "viewport": 390,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "الإشعارات",
+    "w": 114,
+    "scrollW": 114,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "movements",
+  "viewport": 384,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "الحركات",
+    "w": 47,
+    "scrollW": 47,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "none",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "settingsProject",
+  "viewport": 384,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات المشروع",
+    "w": 101,
+    "scrollW": 101,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "settingsApp",
+  "viewport": 384,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات التطبيق",
+    "w": 97,
+    "scrollW": 97,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "settingsAccount",
+  "viewport": 384,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات الحساب",
+    "w": 101,
+    "scrollW": 101,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "driverFile",
+  "viewport": 384,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى دليل السائقين",
+   "hasBell": false,
+   "hasAsk": true,
+   "name": {
+    "text": "ملف السائق",
+    "w": 73,
+    "scrollW": 73,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "bookingDetail",
+  "viewport": 384,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى التوصيل",
+   "hasBell": false,
+   "hasAsk": true,
+   "name": {
+    "text": "تفاصيل الحجز",
+    "w": 83,
+    "scrollW": 83,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "bookingForm",
+  "viewport": 384,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "احجز توصيلاً",
+    "w": 72,
+    "scrollW": 72,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "balances",
+  "viewport": 384,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى التوصيل",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "مبالغ لدى السائقين",
+    "w": 115,
+    "scrollW": 115,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "marketAllCats",
+  "viewport": 384,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "كل الأقسام",
+    "w": 66,
+    "scrollW": 66,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "marketCategory",
+  "viewport": 384,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "التغليف والتعبئة",
+    "w": 95,
+    "scrollW": 95,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "marketResults",
+  "viewport": 384,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "أحدث الإعلانات",
+    "w": 90,
+    "scrollW": 90,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "marketListing",
+  "viewport": 384,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "تفاصيل الإعلان",
+    "w": 87,
+    "scrollW": 87,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "savedListings",
+  "viewport": 384,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "المحفوظة",
+    "w": 60,
+    "scrollW": 60,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "driverApply",
+  "viewport": 384,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "قدّم كسائق",
+    "w": 67,
+    "scrollW": 67,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "driverApplyForm",
+  "viewport": 384,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "التقديم",
+    "w": 43,
+    "scrollW": 43,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "notificationsSetup",
+  "viewport": 384,
+  "font": 100,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "الإشعارات",
+    "w": 57,
+    "scrollW": 57,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "movements",
+  "viewport": 384,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "الحركات",
+    "w": 61,
+    "scrollW": 61,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "none",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "settingsProject",
+  "viewport": 384,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات المشروع",
+    "w": 131,
+    "scrollW": 131,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "settingsApp",
+  "viewport": 384,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات التطبيق",
+    "w": 126,
+    "scrollW": 126,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "settingsAccount",
+  "viewport": 384,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات الحساب",
+    "w": 131,
+    "scrollW": 131,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "driverFile",
+  "viewport": 384,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى دليل السائقين",
+   "hasBell": false,
+   "hasAsk": true,
+   "name": {
+    "text": "ملف السائق",
+    "w": 95,
+    "scrollW": 95,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "bookingDetail",
+  "viewport": 384,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى التوصيل",
+   "hasBell": false,
+   "hasAsk": true,
+   "name": {
+    "text": "تفاصيل الحجز",
+    "w": 108,
+    "scrollW": 108,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "bookingForm",
+  "viewport": 384,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "احجز توصيلاً",
+    "w": 94,
+    "scrollW": 94,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "balances",
+  "viewport": 384,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى التوصيل",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "مبالغ لدى السائقين",
+    "w": 115,
+    "scrollW": 115,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "marketAllCats",
+  "viewport": 384,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "كل الأقسام",
+    "w": 66,
+    "scrollW": 66,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "marketCategory",
+  "viewport": 384,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "التغليف والتعبئة",
+    "w": 95,
+    "scrollW": 95,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "marketResults",
+  "viewport": 384,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "أحدث الإعلانات",
+    "w": 90,
+    "scrollW": 90,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "marketListing",
+  "viewport": 384,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "تفاصيل الإعلان",
+    "w": 87,
+    "scrollW": 87,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "savedListings",
+  "viewport": 384,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "المحفوظة",
+    "w": 60,
+    "scrollW": 60,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "driverApply",
+  "viewport": 384,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "قدّم كسائق",
+    "w": 67,
+    "scrollW": 67,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "driverApplyForm",
+  "viewport": 384,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "التقديم",
+    "w": 43,
+    "scrollW": 43,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "notificationsSetup",
+  "viewport": 384,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "الإشعارات",
+    "w": 57,
+    "scrollW": 57,
+    "h": 26,
+    "scrollH": 26,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "movements",
+  "viewport": 384,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 47,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "الحركات",
+    "w": 91,
+    "scrollW": 93,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "none",
+    "truncated": true
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "settingsProject",
+  "viewport": 384,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 31,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات المشروع",
+    "w": 132,
+    "scrollW": 132,
+    "h": 104,
+    "scrollH": 104,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "settingsApp",
+  "viewport": 384,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 33,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات التطبيق",
+    "w": 131,
+    "scrollW": 131,
+    "h": 104,
+    "scrollH": 104,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "settingsAccount",
+  "viewport": 384,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 31,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "إعدادات الحساب",
+    "w": 132,
+    "scrollW": 132,
+    "h": 104,
+    "scrollH": 104,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "driverFile",
+  "viewport": 384,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 44,
+   "backBtn": "رجوع إلى دليل السائقين",
+   "hasBell": false,
+   "hasAsk": true,
+   "name": {
+    "text": "ملف السائق",
+    "w": 132,
+    "scrollW": 132,
+    "h": 104,
+    "scrollH": 104,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "bookingDetail",
+  "viewport": 384,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى التوصيل",
+   "hasBell": false,
+   "hasAsk": true,
+   "name": {
+    "text": "تفاصيل الحجز",
+    "w": 167,
+    "scrollW": 167,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "bookingForm",
+  "viewport": 384,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "احجز توصيلاً",
+    "w": 144,
+    "scrollW": 144,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "balances",
+  "viewport": 384,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى التوصيل",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "مبالغ لدى السائقين",
+    "w": 229,
+    "scrollW": 229,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "marketAllCats",
+  "viewport": 384,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 44,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "كل الأقسام",
+    "w": 120,
+    "scrollW": 120,
+    "h": 104,
+    "scrollH": 104,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "marketCategory",
+  "viewport": 384,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 33,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "التغليف والتعبئة",
+    "w": 131,
+    "scrollW": 131,
+    "h": 104,
+    "scrollH": 104,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "marketResults",
+  "viewport": 384,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 35,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "أحدث الإعلانات",
+    "w": 129,
+    "scrollW": 129,
+    "h": 104,
+    "scrollH": 104,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "marketListing",
+  "viewport": 384,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 23,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "تفاصيل الإعلان",
+    "w": 91,
+    "scrollW": 91,
+    "h": 104,
+    "scrollH": 104,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "savedListings",
+  "viewport": 384,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 47,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "المحفوظة",
+    "w": 119,
+    "scrollW": 119,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "driverApply",
+  "viewport": 384,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "قدّم كسائق",
+    "w": 133,
+    "scrollW": 133,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "driverApplyForm",
+  "viewport": 384,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "التقديم",
+    "w": 86,
+    "scrollW": 86,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "notificationsSetup",
+  "viewport": 384,
+  "font": 200,
+  "reached": true,
+  "data": {
+   "vw": 384,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "الإشعارات",
+    "w": 114,
+    "scrollW": 114,
+    "h": 52,
+    "scrollH": 52,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "driver",
+  "screen": "driverBooking",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": true,
+   "name": {
+    "text": "تفاصيل الحجز",
+    "w": 108,
+    "scrollW": 108,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "supplier",
+  "screen": "listingEditor",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "missing": true
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "reviewer",
+  "screen": "adminDocs",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع",
+   "hasBell": false,
+   "hasAsk": false,
+   "name": {
+    "text": "الوثائق",
+    "w": 51,
+    "scrollW": 51,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "marketCategory",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى السوق",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "التغليف والتعبئة",
+    "w": 124,
+    "scrollW": 124,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "2",
+    "truncated": false
+   }
+  }
+ },
+ {
+  "phase": "after",
+  "engine": "webkit",
+  "role": "owner",
+  "screen": "movements",
+  "viewport": 390,
+  "font": 130,
+  "reached": true,
+  "data": {
+   "vw": 390,
+   "hscroll": 0,
+   "switcher": null,
+   "startW": 48,
+   "backBtn": "رجوع إلى المالية",
+   "hasBell": true,
+   "hasAsk": true,
+   "name": {
+    "text": "الحركات",
+    "w": 61,
+    "scrollW": 61,
+    "h": 34,
+    "scrollH": 34,
+    "clamp": "none",
+    "truncated": false
+   }
+  }
+ }
+]

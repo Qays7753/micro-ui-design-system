@@ -100,19 +100,18 @@ export interface ListingCardProps
    *  without `saved`) NO button at all (the DriverCard #39 rule: never
    *  a dead focusable). Does not fire `onPress` (ق2). */
   onSave?: () => void;
-  /** MARKET 2.1.1: the entity-approved badge over the photo (the
-   *  EntityMark badge shape with its ring; not a button). */
+  /** MARKET 2.1.1 + 75هـ.2: the entity-approved word — rides INLINE in
+   *  the one meta row under the price (with the supplier and city),
+   *  the card's single badge, never over the photo. */
   verified?: boolean;
-  /** MARKET 2.1.1: the single status tag over the photo (neutral). */
+  /** MARKET 2.1.1 — the single status tag over the photo (neutral;
+   *  75هـ.2 kept it for the FUNCTIONAL states — unavailable/busy/mine —
+   *  the informational used/jordan badges moved to M-09 alone). */
   tag?: ListingTag;
-  /** MARKET 2.1.1: caption lines under the price («أقل طلب: 10
-   *  كراتين», «خلدا، عمان») — one line each. The area truncates first,
-   *  the city never (the app's order in its line). */
+  /** MARKET 2.1.1 + 75هـ.2: the city captions («خلدا، عمان») — they
+   *  ride IN the one meta row under the price with the supplier and
+   *  the single «موثّق» badge, never as rows of their own. */
   lines?: readonly string[];
-  /** MARKET 2.1.1: the time word «منذ 3 ساعات» (the app formats it). */
-  postedAt?: string;
-  /** MARKET 2.1.1: the delivery icon (Truck 16) at the time row's end. */
-  delivers?: boolean;
   /** MARKET 2.1.1: the «قد لا يكون محدّثاً» hint row (concept §9). */
   stale?: boolean;
   /** MARKET 2.1.1: the StatusBadge under the price. */
@@ -125,6 +124,14 @@ export interface ListingCardProps
    *  saved listing that is no longer available — renders the «أزل»
    *  text button; without it only the tag and grayscale stay. */
   onRemove?: () => void;
+  /** القرار 72أ (2026-12-17): بطاقة الشبكة لا تنقلب أبداً — عمودية بعرض
+   *  المحتوى عند أي خط، والقرار يحل محل «البطاقة الأفقية عند الخط
+   *  الكبير» في 2.1.1 للشبكة. `flip`† هو نمط القوائم خارج الشبكة
+   *  وحدها (بطاقة بعرض المحتوى في قائمة): حين يهبط عمود النص دون
+   *  `size.listing-card-text-min` (6em من body) تقلب الصورة إلى صف
+   *  — دون الصنف لا تنقلب بطاقة في أي مكان (الشبكة لا تمرّره أبداً).
+   *  لا أثر مع `size="mini"` ولا مع بطاقة الدفعة الثانية. */
+  flip?: boolean;
   /** React 19 ref-as-prop on the root element. */
   ref?: Ref<HTMLElement>;
   /** Arbitrary data attributes ride the root (the gates' data-ds-check). */

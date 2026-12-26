@@ -50,7 +50,7 @@ describe('PeriodSwitcher (BATCH2-SPECS §1.27)', () => {
     expect((container.querySelector('.mds-period-label-text') as HTMLElement).textContent).toBe('10/2026');
   });
 
-  it('the week label «22/11 – 28/11» and the week starts at weekStart (criterion 4)', () => {
+  it('the week label «22/11/2026 – 28/11/2026» (السنة كاملة) and the week starts at weekStart (criterion 4)', () => {
     pinToday();
     // 27/11/2026 is a FRIDAY; weekStart 0 (Sunday, the owner's decision
     // 1.1) → the week 22/11–28/11. The spec's «23/11 – 29/11» is the
@@ -59,12 +59,12 @@ describe('PeriodSwitcher (BATCH2-SPECS §1.27)', () => {
     const { container } = render(
       <PeriodSwitcher value={{ size: 'week', start: '27/11/2026' }} weekStart={0} />,
     );
-    expect((container.querySelector('.mds-period-label-text') as HTMLElement).textContent).toBe('22/11 – 28/11');
+    expect((container.querySelector('.mds-period-label-text') as HTMLElement).textContent).toBe('22/11/2026 – 28/11/2026');
     const { container: c2 } = render(
       <PeriodSwitcher value={{ size: 'week', start: '27/11/2026' }} weekStart={6} />,
     );
     // weekStart 6 (Saturday): the week containing Friday 27/11 starts Saturday 21/11
-    expect((c2.querySelector('.mds-period-label-text') as HTMLElement).textContent).toBe('21/11 – 27/11');
+    expect((c2.querySelector('.mds-period-label-text') as HTMLElement).textContent).toBe('21/11/2026 – 27/11/2026');
     expect(weekStartOf({ year: 2026, month: 11, day: 27 }, 0)).toEqual({ year: 2026, month: 11, day: 22 });
   });
 
@@ -204,7 +204,7 @@ describe('PeriodSwitcher (BATCH2-SPECS §1.27)', () => {
     pinToday();
     const week = formatPeriod({ size: 'week', start: '23/11/2026' }, 0);
     // 23/11 is a Monday — the grid snaps the week to its Sunday 22/11
-    expect(week.text).toBe('22/11 – 28/11');
+    expect(week.text).toBe('22/11/2026 – 28/11/2026');
     expect(week.spoken).toBe('22 تشرين الثاني إلى 28 تشرين الثاني 2026');
     const custom = formatPeriod({ size: 'custom', start: '01/11/2026', end: '15/11/2026' }, 0);
     expect(custom.spoken).toBe('1 تشرين الثاني إلى 15 تشرين الثاني 2026');
@@ -336,5 +336,58 @@ describe('PeriodSwitcher 200% starvation guard (the repair round, item 7)', () =
     expect(label.slice(0, 400)).toContain(
       'max-width: calc(100% - 2 * var(--mds-size-touch-min) - 2 * var(--mds-space-4))',
     );
+  });
+});
+
+describe('PeriodSwitcher MICRO-ORDERS-CALENDAR options (أ4/ج5)', () => {
+  it('hideJump stops the jump-to-current-period button — «ارجع لليوم» lives elsewhere (decision 3)', () => {
+    pinToday();
+    const away: PeriodValue = { size: 'month', start: '01/12/2026' };
+    const { container, rerender } = render(
+      <PeriodSwitcher value={away} items={['month']} today="2026-11-27" />,
+    );
+    // away from today's month the jump normally shows
+    expect(container.querySelector('.mds-period-jump')).not.toBeNull();
+    rerender(<PeriodSwitcher value={away} items={['month']} today="2026-11-27" hideJump />);
+    expect(container.querySelector('.mds-period-jump')).toBeNull();
+  });
+
+  it('weekArrows: the arrows carry the WEEK words and report ±1 steps — the label keeps the month form (ج5)', () => {
+    pinToday();
+    const onStep = vi.fn();
+    const { container } = render(
+      <PeriodSwitcher
+        value={{ size: 'month', start: '01/12/2026' }}
+        items={['month']}
+        today="2026-12-22"
+        hideJump
+        weekArrows={{ from: '2026-12-29', onStep }}
+      />,
+    );
+    const buttons = container.querySelectorAll<HTMLButtonElement>('.mds-icon-button');
+    expect(buttons[0]!.getAttribute('aria-label')).toBe('الأسبوع السابق');
+    expect(buttons[1]!.getAttribute('aria-label')).toBe('الأسبوع التالي');
+    // the label keeps the month's own form
+    expect(container.querySelector('.mds-period-label-text')?.textContent).toContain('12/2026');
+    press(buttons[1]!);
+    expect(onStep).toHaveBeenCalledWith(1);
+    press(buttons[0]!);
+    expect(onStep).toHaveBeenCalledWith(-1);
+  });
+
+  it('weekArrows: «التالي» disables when from + 7 days would pass max (ج3)', () => {
+    pinToday();
+    const onStep = vi.fn();
+    const { container } = render(
+      <PeriodSwitcher
+        value={{ size: 'month', start: '01/12/2027' }}
+        items={['month']}
+        max="31/12/2027"
+        today="2026-12-22"
+        weekArrows={{ from: '2027-12-29', onStep }}
+      />,
+    );
+    const buttons = container.querySelectorAll('.mds-icon-button');
+    expect(buttons[1]!.hasAttribute('disabled')).toBe(true);
   });
 });

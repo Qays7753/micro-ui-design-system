@@ -14,6 +14,7 @@
  */
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { t, getMoneyTexts } from '../../i18n/ar';
+import { useAmountVisibility } from '../../lib/amount-visibility';
 import { formatMoney } from '../../lib/format-money';
 import { MoneyInIcon, MoneyOutIcon } from '../../icons';
 import { Money } from '../Money/index';
@@ -77,6 +78,9 @@ export function DebtSummary({
   ...rest
 }: DebtSummaryProps) {
   const loading = state === 'loading';
+  // §6 (القرار 85 — البند 192): with the amounts hidden the two tiles'
+  // circles keep their shapes but rest gray.
+  const { hidden: amountsHidden } = useAmountVisibility();
   const [compact, setCompact] = useState<[boolean, boolean]>([false, false]);
   const colRefs = useRef<(HTMLSpanElement | null)[]>([null, null]);
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -160,7 +164,10 @@ export function DebtSummary({
       }}
       id={id}
       style={style}
-      className={['mds-debt-summary', loading ? 'mds-debt-summary--loading' : '', className]
+      className={['mds-debt-summary', loading ? 'mds-debt-summary--loading' : '',
+        /* §6 (القرار 85 — البند 192): hidden amounts — the circles gray
+           with them, their shapes intact. */
+        amountsHidden ? 'mds-debt-summary--amounts-hidden' : '', className]
         .filter(Boolean)
         .join(' ')}
       role="group"

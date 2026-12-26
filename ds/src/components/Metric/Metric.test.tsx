@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { AmountVisibilityProvider } from '../../lib/amount-visibility';
 import { ar } from '../../i18n/ar';
 import { Metric } from './Metric';
+import { Money } from '../Money/index';
 import { MetricSmall } from '../MetricSmall/index';
 import { MetricStates } from './Metric.states';
 
@@ -117,5 +118,38 @@ describe('Metric (BRIEF 9.3, 23.8 on white)', () => {
     );
     expect(container.querySelector('[data-ds-check="amount-hidden"]')).toBeNull();
     expect(container.querySelector('.mds-metric-value-whole')?.textContent).toBe('—');
+  });
+
+  it('البند 191: a Money NODE value renders as-is — its own color and unit, none of Metric\'s number machinery', () => {
+    const { container } = render(
+      <Metric label={LABEL} value={<Money value="1280.000" direction="in" size="lg" />} />,
+    );
+    // the node is there, colored by its own meaning
+    const money = container.querySelector('.mds-money');
+    expect(money).not.toBeNull();
+    expect(money?.classList.contains('mds-money--in')).toBe(true);
+    expect(money?.classList.contains('mds-money--lg')).toBe(true);
+    expect(money?.textContent).toContain('د');
+    // and Metric\'s own value machinery did NOT wrap it
+    expect(container.querySelector('.mds-metric-value-whole')).toBeNull();
+    expect(container.querySelector('.mds-value-swap')).toBeNull();
+    // no trailing unit duplication when the node draws its own
+    expect(container.querySelectorAll('.mds-metric-unit')).toHaveLength(0);
+  });
+
+  it('البند 191: a Money NODE value hides through Money itself — Metric writes no hidden block of its own', () => {
+    const { container } = render(
+      <AmountVisibilityProvider hidden>
+        <Metric label={LABEL} value={<Money value="1280.000" direction="in" size="lg" />} />
+      </AmountVisibilityProvider>,
+    );
+    expect(container.querySelector('[data-ds-check="amount-hidden"]')).toBeNull();
+    expect(container.querySelector('.mds-money-visual')?.textContent).toContain('••••');
+  });
+
+  it('البند 191: the STRING path is untouched — cents split and the hidden block keep working', () => {
+    const { container } = render(<Metric label={LABEL} value="1,280.750" />);
+    expect(container.querySelector('.mds-metric-value-whole')?.textContent).toBe('1,280');
+    expect(container.querySelector('.mds-metric-value-cents')?.textContent).toBe('.750');
   });
 });

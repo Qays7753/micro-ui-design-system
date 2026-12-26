@@ -145,3 +145,70 @@ describe('Section (BRIEF 9.2, 23.24(16), owner decision 2026-11-25)', () => {
     expect(plain.container.querySelector('.mds-section-title bdi')).toBeNull();
   });
 });
+
+describe('142 (مراجعة الهاتف): the section header wraps only on a real deficit', () => {
+  it('the header rule carries flex-wrap: wrap — «الكل» drops a line instead of escaping the edge', () => {
+    const css = readFileSync(join(__dirname, 'Section.css'), 'utf8');
+    // before #142, on 320@200% the latest-ads head's minimum sizes summed
+    // to 293 > 288 content (title 150 + count 26 + «الكل» 101 with its
+    // touch padding + the two gaps) and the see-all escaped to −5 past
+    // the document edge on both engines.
+    expect(css).toMatch(/\.mds-section-header\s*\{[^}]*flex-wrap:\s*wrap/s);
+  });
+});
+
+describe('القرار 79 (MICRO-POLISH-R2 §1): the header end action («حوّل»)', () => {
+  it('renders the action button with its own label and icon, riding the see-all anatomy, and fires on press', () => {
+    const onAction = vi.fn();
+    render(
+      <Section
+        label="فلوسك"
+        action={{ label: 'حوّل', icon: <span data-testid="swap-icon" />, onPress: onAction }}
+      >
+        <p>{BODY}</p>
+      </Section>,
+    );
+    const btn = screen.getByRole('button', { name: 'حوّل' });
+    expect(btn.className).toContain('mds-section-see-all');
+    // the action's own icon rides in the icon slot (the «الكل» forward
+    // caret is the fallback only)
+    expect(btn.querySelector('[data-testid="swap-icon"]')).not.toBeNull();
+    expect(btn.querySelector('.mds-section-see-all-icon')?.contains(screen.getByTestId('swap-icon'))).toBe(true);
+    fireEvent.pointerDown(btn);
+    fireEvent.pointerUp(btn);
+    expect(onAction).toHaveBeenCalledTimes(1);
+    expect(SectionStates).toContain('withAction');
+  });
+
+  it('the action REPLACES «الكل» — one end action per header line, even with onPress also passed', () => {
+    const onAction = vi.fn();
+    const onSeeAll = vi.fn();
+    render(
+      <Section
+        label="فلوسك"
+        caption={3}
+        onPress={onSeeAll}
+        action={{ label: 'حوّل', onPress: onAction }}
+      >
+        <p>{BODY}</p>
+      </Section>,
+    );
+    expect(screen.queryByRole('button', { name: ALL })).toBeNull();
+    expect(screen.getByRole('button', { name: 'حوّل' })).not.toBeNull();
+  });
+
+  it('without an icon the action keeps the see-all forward caret (the slot\'s own default)', () => {
+    render(
+      <Section label="فلوسك" action={{ label: 'حوّل', onPress: () => {} }}>
+        <p>{BODY}</p>
+      </Section>,
+    );
+    const btn = screen.getByRole('button', { name: 'حوّل' });
+    expect(btn.querySelector('.mds-section-see-all-icon svg')).not.toBeNull();
+  });
+
+  it('the action button stays inside the header on the title\'s line (the anatomy pin: margin-inline-start auto)', () => {
+    const css = readFileSync(join(__dirname, 'Section.css'), 'utf8');
+    expect(css).toMatch(/\.mds-section-see-all\s*\{[^}]*margin-inline-start:\s*auto/s);
+  });
+});

@@ -1,0 +1,237 @@
+{
+ "results": {
+  "chromium-320-f100": {
+   "ghost": {
+    "w": 138,
+    "h": 136,
+    "borderWidth": "2px",
+    "borderStyle": "dashed",
+    "borderColor": "rgb(168, 196, 201)",
+    "background": "rgba(0, 0, 0, 0)",
+    "disabled": false,
+    "overflowX": false,
+    "wordColor": "rgb(11, 106, 117)",
+    "wordSize": "15px",
+    "wordWeight": "600",
+    "iconSize": [
+     "22px",
+     "22px"
+    ],
+    "iconColor": "rgb(11, 106, 117)",
+    "subText": "بنك أو محفظة",
+    "wordText": "أضف الحساب",
+    "centered": 0
+   },
+   "cash": {
+    "w": 138,
+    "h": 136
+   },
+   "sameWidth": true,
+   "gridOverflow": false
+  },
+  "chromium-320-f200": {
+   "ghost": {
+    "w": 288,
+    "h": 120,
+    "borderWidth": "2px",
+    "borderStyle": "dashed",
+    "borderColor": "rgb(168, 196, 201)",
+    "background": "rgba(0, 0, 0, 0)",
+    "disabled": false,
+    "overflowX": false,
+    "wordColor": "rgb(11, 106, 117)",
+    "wordSize": "30px",
+    "wordWeight": "600",
+    "iconSize": [
+     "22px",
+     "22px"
+    ],
+    "iconColor": "rgb(11, 106, 117)",
+    "subText": "بنك أو محفظة",
+    "wordText": "أضف الحساب",
+    "centered": 0
+   },
+   "cash": {
+    "w": 288,
+    "h": 181
+   },
+   "sameWidth": true,
+   "gridOverflow": false
+  },
+  "chromium-360-f100": {
+   "ghost": {
+    "w": 158,
+    "h": 136,
+    "borderWidth": "2px",
+    "borderStyle": "dashed",
+    "borderColor": "rgb(168, 196, 201)",
+    "background": "rgba(0, 0, 0, 0)",
+    "disabled": false,
+    "overflowX": false,
+    "wordColor": "rgb(11, 106, 117)",
+    "wordSize": "15px",
+    "wordWeight": "600",
+    "iconSize": [
+     "22px",
+     "22px"
+    ],
+    "iconColor": "rgb(11, 106, 117)",
+    "subText": "بنك أو محفظة",
+    "wordText": "أضف الحساب",
+    "centered": 0
+   },
+   "cash": {
+    "w": 158,
+    "h": 136
+   },
+   "sameWidth": true,
+   "gridOverflow": false
+  },
+  "chromium-360-f200": {
+   "ghost": {
+    "w": 328,
+    "h": 120,
+    "borderWidth": "2px",
+    "borderStyle": "dashed",
+    "borderColor": "rgb(168, 196, 201)",
+    "background": "rgba(0, 0, 0, 0)",
+    "disabled": false,
+    "overflowX": false,
+    "wordColor": "rgb(11, 106, 117)",
+    "wordSize": "30px",
+    "wordWeight": "600",
+    "iconSize": [
+     "22px",
+     "22px"
+    ],
+    "iconColor": "rgb(11, 106, 117)",
+    "subText": "بنك أو محفظة",
+    "wordText": "أضف الحساب",
+    "centered": 0
+   },
+   "cash": {
+    "w": 328,
+    "h": 184
+   },
+   "sameWidth": true,
+   "gridOverflow": false
+  },
+  "webkit-320-f100": {
+   "ghost": {
+    "w": 138,
+    "h": 136,
+    "borderWidth": "2px",
+    "borderStyle": "dashed",
+    "borderColor": "rgb(168, 196, 201)",
+    "background": "rgba(0, 0, 0, 0)",
+    "disabled": false,
+    "overflowX": false,
+    "wordColor": "rgb(11, 106, 117)",
+    "wordSize": "15px",
+    "wordWeight": "600",
+    "iconSize": [
+     "22px",
+     "22px"
+    ],
+    "iconColor": "rgb(11, 106, 117)",
+    "subText": "بنك أو محفظة",
+    "wordText": "أضف الحساب",
+    "centered": 0
+   },
+   "cash": {
+    "w": 138,
+    "h": 136
+   },
+   "sameWidth": true,
+   "gridOverflow": false
+  },
+  "webkit-320-f200": {
+   "ghost": {
+    "w": 288,
+    "h": 120,
+    "borderWidth": "2px",
+    "borderStyle": "dashed",
+    "borderColor": "rgb(168, 196, 201)",
+    "background": "rgba(0, 0, 0, 0)",
+    "disabled": false,
+    "overflowX": false,
+    "wordColor": "rgb(11, 106, 117)",
+    "wordSize": "30px",
+    "wordWeight": "600",
+    "iconSize": [
+     "22px",
+     "22px"
+    ],
+    "iconColor": "rgb(11, 106, 117)",
+    "subText": "بنك أو محفظة",
+    "wordText": "أضف الحساب",
+    "centered": 0
+   },
+   "cash": {
+    "w": 288,
+    "h": 180.5
+   },
+   "sameWidth": true,
+   "gridOverflow": false
+  },
+  "webkit-360-f100": {
+   "ghost": {
+    "w": 158,
+    "h": 136,
+    "borderWidth": "2px",
+    "borderStyle": "dashed",
+    "borderColor": "rgb(168, 196, 201)",
+    "background": "rgba(0, 0, 0, 0)",
+    "disabled": false,
+    "overflowX": false,
+    "wordColor": "rgb(11, 106, 117)",
+    "wordSize": "15px",
+    "wordWeight": "600",
+    "iconSize": [
+     "22px",
+     "22px"
+    ],
+    "iconColor": "rgb(11, 106, 117)",
+    "subText": "بنك أو محفظة",
+    "wordText": "أضف الحساب",
+    "centered": 0
+   },
+   "cash": {
+    "w": 158,
+    "h": 136
+   },
+   "sameWidth": true,
+   "gridOverflow": false
+  },
+  "webkit-360-f200": {
+   "ghost": {
+    "w": 328,
+    "h": 120,
+    "borderWidth": "2px",
+    "borderStyle": "dashed",
+    "borderColor": "rgb(168, 196, 201)",
+    "background": "rgba(0, 0, 0, 0)",
+    "disabled": false,
+    "overflowX": false,
+    "wordColor": "rgb(11, 106, 117)",
+    "wordSize": "30px",
+    "wordWeight": "600",
+    "iconSize": [
+     "22px",
+     "22px"
+    ],
+    "iconColor": "rgb(11, 106, 117)",
+    "subText": "بنك أو محفظة",
+    "wordText": "أضف الحساب",
+    "centered": 0
+   },
+   "cash": {
+    "w": 328,
+    "h": 183.5
+   },
+   "sameWidth": true,
+   "gridOverflow": false
+  }
+ },
+ "problems": []
+}

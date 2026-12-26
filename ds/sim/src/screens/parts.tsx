@@ -8,6 +8,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { scrollToTopOf } from '../motion/scrollRestore';
+import { NOTIFY_ORDERS_NEXT_READY } from '../state/featureFlags';
 import { useScreenKey, useScreenPinned } from '../motion/screenPresence';
 import type { ComponentType, ReactNode } from 'react';
 import {
@@ -62,6 +63,7 @@ import type { SimState } from '../state/types';
 import { askVoiceLongPress } from '../ask/voice';
 import { askMarkRef } from '../motion/logoRefs';
 import { MARKET_BROWSE_SCREENS } from '../state/types';
+import { MARKET_NEXT_READY } from '../state/featureFlags';
 import type { Screen } from '../state/types';
 import { useLiveExpiry } from '../motion/useLiveExpiry';
 import { SIM_OPENED_AT } from '../clock';
@@ -336,7 +338,13 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore, barAct
               <IconButton
                 variant="secondary"
                 label={unread ? `الإشعارات، ${unread} غير مقروءة` : 'الإشعارات'}
-                onPress={() => dispatch({ type: 'ui/openSheet', id: 'notifications' })}
+                onPress={() =>
+                  // أمر المالك 26/12 (الجزء 3-أ): خلف المفتاح الجرس يفتح
+                  // الصفحة الكاملة؛ على main يبقى على ورقة NotificationCenter.
+                  NOTIFY_ORDERS_NEXT_READY
+                    ? dispatch({ type: 'ui/navigate', screen: 'notifications', kind: 'forward' })
+                    : dispatch({ type: 'ui/openSheet', id: 'notifications' })
+                }
               >
                 <NotificationsIcon />
                 {/* R2-B10: لغة شارات واحدة — الجرس بشارة عددية بنمط شارة
@@ -353,7 +361,13 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore, barAct
               <NotificationsButton
                 value={unread}
                 label={unread ? `الإشعارات، ${unread} غير مقروءة` : 'الإشعارات'}
-                onPress={() => dispatch({ type: 'ui/openSheet', id: 'notifications' })}
+                onPress={() =>
+                  // أمر المالك 26/12 (الجزء 3-أ): خلف المفتاح الجرس يفتح
+                  // الصفحة الكاملة؛ على main يبقى على ورقة NotificationCenter.
+                  NOTIFY_ORDERS_NEXT_READY
+                    ? dispatch({ type: 'ui/navigate', screen: 'notifications', kind: 'forward' })
+                    : dispatch({ type: 'ui/openSheet', id: 'notifications' })
+                }
               />
             )}
             {/* ت17 — التفكير يعبر إغلاق اللوحة: الجسر يظهر التحميل على
@@ -410,7 +424,8 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore, barAct
 /** The owner's TabBar (§5.1: خمسة عناصر بترتيب اللوحة أ/ب) — K7
  *  (القرار 49): المكوّن نفسه يختار وزن الأيقونة من selected. */
 export function OwnerTabBar() {
-  const { tabOrder, ui } = useSim();
+  const state = useSim();
+  const { tabOrder, ui } = state;
   const dispatch = useSimDispatch();
   const items: Array<{ key: Screen; label: string; icon: ComponentType<{ size?: IconSize; weight?: 'regular' | 'fill'; className?: string }> }> = [
     { key: 'finance', label: 'المالية', icon: NavFinanceIcon },
@@ -429,7 +444,15 @@ export function OwnerTabBar() {
     if (key === 'market') {
       /* قرار 21 (سوق v1 — سلوك TabBar): في M-01 إعادة التمرير إلى
        * الأعلى، ومن أي شاشة سوق أخرى العودة إلى M-01 بمسح الفلاتر،
-       * ومن تبويب آخر آخر شاشة سوق كما تُركت. */
+       * ومن تبويب آخر آخر شاشة سوق كما تُركت.
+       * السوق 2.0 (عيبة المنسق 26/12): داخل جولة السوق القادمة
+       * (قسم أو كل الأقسام أو نتائج) يبقى ui.screen=market فكان
+       * التبويب يمرّر فقط ولا يعيد — السلسلة صارت في المخفض فيقرؤها
+       * التبويب ويعيدها إلى رئيسية الجولة بالتصفير التام. */
+      if (MARKET_NEXT_READY && state.market.next.views.length > 1) {
+        dispatch({ type: 'market/nextReset' });
+        return;
+      }
       if (ui.screen === 'market') scrollToTopOf('market');
       else dispatch({ type: 'market/pressTab' });
       return;
@@ -617,7 +640,10 @@ export function todayNeedsYouList(s: SimState): NeedsItem[] {
   const proposal = view.deliveries.find((d) => d.status === 'failed' && !d.issueClosed);
   // عيب جولة التصليح 7هـ: بلا رمز البطاقة الداخلي في السطر.
   if (proposal) out.push({ kind: 'proposal', ref: proposal.id, line: 'مقترح تعذّر ينتظر موافقتك' });
-  for (const m of view.movements.filter((m) => !m.saved)) {
+  /* V06 (MICRO-EDIT-MOVEMENT خلف MONEY_NEXT_READY، سطر واحد عند
+   *  الثالث): الملغاة saved=false كذلك فلا تُعدّ مسودة — حراسة وحدها
+   *  لا تغير شيئاً ما دام المفتاح مطفأاً (لا ملغاة في البذرة). */
+  for (const m of view.movements.filter((m) => !m.saved && !m.cancelled)) {
     out.push({ kind: 'draft', ref: m.id, line: `مسودة ${m.type === 'out' ? 'خارج' : m.type === 'in' ? 'داخل' : 'تحويل'} ${moneyText(m.amount)} د · ${m.note}` });
   }
   return out;

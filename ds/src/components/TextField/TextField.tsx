@@ -70,8 +70,11 @@ export function TextField({
         <span className={state === 'error' ? 'mds-text-field-caption mds-text-field-caption--error' : 'mds-text-field-caption'}>
           {state === 'error' ? <ToneProblemIcon size={14} /> : null}
           {/* 125(ج)/#106: المضيف يمرر العداد الحي «0/80» في caption
-              (S-05) — الأرقام تعزل LTR بأداة #61، والنص العربي كما هو. */}
-          {IsolatedText({ text: caption })}
+              (S-05) — الأرقام تعزل LTR بأداة #61، والنص العربي كما هو.
+              جولة 0.20.0 (الفراغ الضائع): السطر inline-flex — النص في
+              عنصر واحد داخله حتى لا يُقصّ فراغ ما بعد bdi (نمط TextArea
+              ونفس علة «9:00ص» في SlotPicker). */}
+          <span>{IsolatedText({ text: caption })}</span>
         </span>
       ) : null}
     </span>

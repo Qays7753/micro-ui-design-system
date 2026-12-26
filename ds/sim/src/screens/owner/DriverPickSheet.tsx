@@ -96,7 +96,7 @@ function PickRow({
     <ObjectRow
       label={d.name}
       caption={rating}
-      value={price != null ? <Money value={moneyText(price)} mode="compact" /> : undefined}
+      value={price != null ? <Money value={moneyText(price)} /> : undefined}
       trailing={price != null ? <span className="sim-driverpick-route">لهذا الطريق</span> : undefined}
       onPress={() => {
         // O-05 بنوع «توصيل لعميل»: الاسم والعنوان وحدهما من الطلب (§0.6).

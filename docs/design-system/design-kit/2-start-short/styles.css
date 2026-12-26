@@ -1,0 +1,32 @@
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;padding:24px;background:#C9D0D4;color:#101719;font-family:'IBM Plex Sans Arabic',sans-serif}
+section{margin:0 0 48px}section>h2{margin:0 0 16px;font:600 22px/30px 'IBM Plex Sans Arabic',sans-serif}
+.mj-row{display:flex;flex-wrap:wrap;gap:32px}figure{margin:0;width:390px;scroll-margin-top:16px}
+figcaption{font:600 16px/24px 'IBM Plex Sans Arabic',sans-serif;margin:0 0 8px}figcaption b{color:#5B666C;font-weight:500}
+figure a{color:#0B6A75}
+@media(max-width:437px){body{padding:12px}}
+@media(max-width:380px){figure{zoom:.86}}@media(min-width:381px) and (max-width:437px){figure{zoom:.92}}
+@keyframes k-bar{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.45)}}
+@keyframes k-star{0%,70%,100%{transform:none}85%{transform:scale(.6) rotate(45deg)}}
+@keyframes k-box{0%,4%{transform:none;opacity:1}8%{transform:translateY(-10px);opacity:0}14%{transform:translateY(-26px);opacity:0;animation-timing-function:cubic-bezier(.5,0,.8,.4)}19%{transform:none;opacity:1}21%{transform:translateY(-3px)}23%,100%{transform:none;opacity:1}}
+@keyframes k-day{0%,40%,100%{transform:none}43%{transform:scale(.82)}47%{transform:scale(1.140)}51%{transform:none}}
+@keyframes k-tick{0%,40%{stroke-dashoffset:0}40.010%,45%{stroke-dashoffset:14}51%,100%{stroke-dashoffset:0}}
+@keyframes k-drop{0%,82%{transform:none;opacity:1}84%{transform:none;opacity:0}84.010%{transform:translateY(-24px);opacity:0;animation-timing-function:cubic-bezier(.5,0,.8,.4)}90%{transform:none;opacity:1}92%{transform:translateY(-3px)}94%,100%{transform:none;opacity:1}}
+.a-bar,.a-star,.a-day{transform-box:fill-box;transform-origin:center}
+.a-bar{animation:k-bar 1.500s ease-in-out infinite}.b1{animation-delay:-.300s}.b2{animation-delay:-.600s}.b3{animation-delay:-.900s}.b4{animation-delay:-1.200s}
+.a-star{animation:k-star 5s ease-in-out infinite}.s2{animation-delay:-2s}
+.a-box{animation:k-box 10s linear 1.500s infinite}.a-day{animation:k-day 10s ease-in-out infinite}.a-tick{stroke-dasharray:14;animation:k-tick 10s linear infinite}.a-drop{animation:k-drop 10s linear infinite}
+@keyframes k-p{0%,3%{transform:none}6%{transform:translateY(-9px)}10%,100%{transform:none}}
+@keyframes k-parcel{0%,56%{transform:none;opacity:1;animation-timing-function:cubic-bezier(.45,0,.3,1)}71%{transform:translateX(-116px);opacity:1}74%{transform:translateX(-126px) scale(.7);opacity:0}74.010%{transform:translateX(100px);opacity:1;animation-timing-function:cubic-bezier(.1,.8,.2,1)}84%,100%{transform:none;opacity:1}}
+@keyframes k-pin{0%,71%{transform:none}73%{transform:scale(1.080,.9)}76%{transform:translateY(-9px)}79%{transform:none}81%{transform:translateY(-3px)}83%,100%{transform:none}}
+.a-p{animation:k-p 10s ease-in-out infinite}.p2{animation-delay:.250s}.p3{animation-delay:.500s}.p4{animation-delay:.750s}.p5{animation-delay:1s}.p6{animation-delay:1.250s}
+.a-parcel{transform-box:fill-box;transform-origin:center bottom;animation:k-parcel 10s linear infinite}.a-pin{transform-origin:52px 109px;animation:k-pin 10s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.art *{animation:none !important}}
+@keyframes sp{to{transform:rotate(360deg)}}.spin{animation:sp 1s linear infinite}
+@keyframes kf{0%,100%{transform:none}50%{transform:translateY(-7px)}}.k-float{animation:kf 4s ease-in-out infinite}
+@keyframes ks{0%,60%,100%{transform:none}80%{transform:translateX(7px)}}.k-slide{animation:ks 2.4s ease-in-out infinite}
+@keyframes kr{to{transform:translateX(42px)}}.k-road{animation:kr .9s linear infinite}@keyframes kw{to{transform:rotate(-360deg)}}.k-wheel{animation:kw .9s linear infinite}@keyframes kb{0%,100%{transform:none}50%{transform:translateY(-1.2px)}}.k-bump{animation:kb .5s ease-in-out infinite}
+@keyframes kh{to{transform:rotate(360deg)}}.k-hand{transform-origin:268px 166px;animation:kh 8s linear infinite}
+@keyframes kp{0%,3%{transform:none}8%{transform:translateY(-8px)}14%,100%{transform:none}}.k-p{animation:kp 7s ease-in-out infinite}.p2{animation-delay:.2s}.p3{animation-delay:.4s}.p4{animation-delay:.6s}.p5{animation-delay:.8s}.p6{animation-delay:1s}
+@media (prefers-reduced-motion: reduce){.k-float,.k-slide,.k-road,.k-wheel,.k-bump,.k-hand,.k-p{animation:none}}
+figure{width:360px!important}

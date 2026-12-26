@@ -2,42 +2,15 @@
  * motion/motionMath.ts — أدوات القطع والاستئناف وقاعدة الإفلات (الملحق
  * §3.5)، الدليل الرقمي الوحيد للحركات التي تتبع الإصبع:
  *
- * 1. قاعدة الإفلات (3.5-3): المدة = `release-slope` 4.55 × المسافة
- *    المتبقية ÷ |السرعة|، محصورة بين `release-min` 160 و`release-max`
- *    420 — 4.55 ميل بداية ease.micro فتستمر الحركة بسرعة الإصبع نفسها.
- *    وإن كانت السرعة أقل من `velocity-floor` 0.3px/ms: المدة الأساسية ×
- *    النسبة المتبقية، ولا تقل عن `release-min` 160.
+ * قاعدة الإفلات (3.5-3) انتقلت إلى المكتبة (الجزء 5ج من جرد النقل):
+ * ds/src/motion/motion-math.ts — لأن useSwipeAction المكتبية تعتمد عليها.
  * 2. الاستئناف بعد القطع (3.5-2): مدة = الأساسية × (المتبقي ÷ الكامل)،
  *    ولا تقل عن 120.
  * 3. قراءة الموضع الحالي عبر getComputedStyle().transform (للاستئناف
  *    من موضع الحركة المقطوعة فعلًا).
  */
 
-import { MOTION } from './tokens';
-
-export interface ReleaseInput {
-  /** المسافة المتبقية إلى الهدف (px، موجبة). */
-  distanceLeft: number;
-  /** المسافة الكاملة للحركة (px، موجبة). */
-  distanceFull: number;
-  /** سرعة الإفلات (px/ms، إشارتها اتجاه الحركة فقط). */
-  velocityPxMs: number;
-  /** المدة الأساسية للحركة كاملة (ms). */
-  baseMs: number;
-}
-
-/** قاعدة الإفلات §3.5-3 بالأرقام الحرفية من الرموز. */
-export function releaseDuration({ distanceLeft, distanceFull, velocityPxMs, baseMs }: ReleaseInput): number {
-  const speed = Math.abs(velocityPxMs);
-  const { 'release-min': min, 'release-max': max, 'velocity-floor': floor, 'release-slope': slope } = MOTION.gesture;
-  if (speed >= floor && distanceLeft > 0) {
-    const byVelocity = Math.round((slope * distanceLeft) / speed);
-    return Math.min(max, Math.max(min, byVelocity));
-  }
-  if (distanceFull <= 0) return Math.max(min, Math.round(baseMs));
-  const byRatio = Math.round((baseMs * Math.min(1, Math.max(0, distanceLeft / distanceFull))));
-  return Math.max(min, byRatio);
-}
+import type { ReleaseInput } from '@micro/ds'; // العقد انتقل مع قاعدة الإفلات إلى المكتبة (الجزء 5ج)
 
 /** الاستئناف بعد القطع §3.5-2: الأساسية × المتبقي÷الكامل، بحد أدنى 120. */
 export function resumeDuration({ distanceLeft, distanceFull, baseMs }: Omit<ReleaseInput, 'velocityPxMs'>): number {

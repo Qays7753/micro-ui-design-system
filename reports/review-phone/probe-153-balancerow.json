@@ -1,0 +1,54 @@
+{
+ "rows": [
+  {
+   "engine": "chromium",
+   "section": {
+    "unisolated": [],
+    "bdis": [
+     {
+      "text": "30/11",
+      "dir": "ltr"
+     },
+     {
+      "text": "14/07/2026",
+      "dir": "ltr"
+     }
+    ]
+   },
+   "rawRepro": {
+    "unisolated": [
+     "يستحق 30/11 · طلب 1175"
+    ],
+    "bdis": []
+   },
+   "landedArmed": 1,
+   "landedCleared": 0
+  },
+  {
+   "engine": "webkit",
+   "section": {
+    "unisolated": [],
+    "bdis": [
+     {
+      "text": "30/11",
+      "dir": "ltr"
+     },
+     {
+      "text": "14/07/2026",
+      "dir": "ltr"
+     }
+    ]
+   },
+   "rawRepro": {
+    "unisolated": [
+     "يستحق 30/11 · طلب 1175"
+    ],
+    "bdis": []
+   },
+   "landedArmed": 1,
+   "landedCleared": 0
+  }
+ ],
+ "bad": [],
+ "verdict": "PASS"
+}

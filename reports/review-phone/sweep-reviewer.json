@@ -1,0 +1,7939 @@
+[
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "settingsApp",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "settingsAccount",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "deliveryAdmin",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 30
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 179.9,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "review",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "مقلوبة مجمدة — صينية 4 أشخاص",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 16
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "المراجعة",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 173,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "reports",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [
+    {
+     "t": "البلاغات",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 173,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "drivers",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "سائد الحوراني · السائق 1055",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 19
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "السائقون",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 173,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "notificationsSetup",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "adminDriverRequests",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "adminDriverReview",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "adminDriverRecord",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "adminSuspend",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "adminHoldings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "adminBooking",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "adminSignals",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "adminDocs",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "adminRoad",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "adminProject",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "ask",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": true,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 30
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 179.9,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "settingsApp",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "settingsAccount",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "deliveryAdmin",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 50
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 179.5,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "review",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "مقلوبة مجمدة — صينية 4 أشخاص",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 52
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "المراجعة",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 169,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "reports",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [
+    {
+     "t": "البلاغات",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 169,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "drivers",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "سائد الحوراني · السائق 1055",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 43
+    },
+    {
+     "t": "عمر الزعبي · السائق 1042",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 24
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "السائقون",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 169,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "notificationsSetup",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "adminDriverRequests",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "adminDriverReview",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "adminDriverRecord",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "بانتظار الموافقة على السعر",
+     "cls": "mds-status-badge-label",
+     "over": 18
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "adminSuspend",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "adminHoldings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "adminBooking",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "adminSignals",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "adminDocs",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "عمر الزعبي · رخصة القيادة",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 25
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "adminRoad",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "adminProject",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "ask",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": true,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 50
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 179.5,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "settingsApp",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "settingsAccount",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "deliveryAdmin",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 83
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 180.1,
+     "h": 43.8
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "review",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "خبز صاج طازج — ربطة 10",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 31
+    },
+    {
+     "t": "مقلوبة مجمدة — صينية 4 أشخاص",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 103
+    },
+    {
+     "t": "كعك بالسمسم — كيس 1 كغ",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 27
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "المراجعة",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 165,
+     "h": 43.8
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "reports",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "قماش ساتان أبيض — لفّة 25 م",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 47
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "البلاغات",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 165,
+     "h": 43.8
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "drivers",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "سائد الحوراني · السائق 1055",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 87
+    },
+    {
+     "t": "عمر الزعبي · السائق 1042",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 64
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "السائقون",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 165,
+     "h": 43.8
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "notificationsSetup",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "adminDriverRequests",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "adminDriverReview",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "adminDriverRecord",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "بانتظار الموافقة على السعر",
+     "cls": "mds-status-badge-label",
+     "over": 40
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "adminSuspend",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "adminHoldings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "adminBooking",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "adminSignals",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "adminDocs",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "عمر الزعبي · رخصة القيادة",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 67
+    },
+    {
+     "t": "سائد الحوراني · الهوية",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 20
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "adminRoad",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "adminProject",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "ask",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": true,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 83
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 180.1,
+     "h": 43.8
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "settingsApp",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "settingsAccount",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "079 123 4567",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 22
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "deliveryAdmin",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 197
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "review",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "خبز صاج طازج — ربطة 10",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 186
+    },
+    {
+     "t": "مقلوبة مجمدة — صينية 4 أشخاص",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 296
+    },
+    {
+     "t": "كعك بالسمسم — كيس 1 كغ",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 179
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "reports",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "قماش ساتان أبيض — لفّة 25 م",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 219
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "drivers",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "السائقون",
+     "cls": "mds-context-bar-name",
+     "over": 13
+    },
+    {
+     "t": "سائد الحوراني · السائق 1055",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 224
+    },
+    {
+     "t": "عمر الزعبي · السائق 1042",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 192
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "notificationsSetup",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "adminDriverRequests",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "مهند العامري",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 41
+    },
+    {
+     "t": "بانتظار المراجعة",
+     "cls": "mds-status-badge-label",
+     "over": 21
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "adminDriverReview",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "adminDriverRecord",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "يستقبل الطلبات",
+     "cls": "mds-status-badge-label",
+     "over": 25
+    },
+    {
+     "t": "الحجز 20931",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 52
+    },
+    {
+     "t": "بانتظار السائق",
+     "cls": "mds-status-badge-label",
+     "over": 5
+    },
+    {
+     "t": "الحجز 20925",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 52
+    },
+    {
+     "t": "بانتظار الموافقة على السعر",
+     "cls": "mds-status-badge-label",
+     "over": 122
+    },
+    {
+     "t": "الحجز 20876",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 24
+    },
+    {
+     "t": "الحجز 20844",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 24
+    },
+    {
+     "t": "الحجز 20770",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 14
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "adminSuspend",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "adminHoldings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "الحجز 20815",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 47
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "adminBooking",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "adminSignals",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "سائد الحوراني",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 55
+    },
+    {
+     "t": "حلويات بيت الريف",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 67
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "adminDocs",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "عمر الزعبي · رخصة القيادة",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 199
+    },
+    {
+     "t": "سائد الحوراني · الهوية",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 130
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "adminRoad",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "adminProject",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "الحجوزات (2)",
+     "cls": "mds-segmented-segment-label.mds-one-line",
+     "over": 36
+    },
+    {
+     "t": "الإشارات (2)",
+     "cls": "mds-segmented-segment-label.mds-one-line",
+     "over": 18
+    },
+    {
+     "t": "السجل (0)",
+     "cls": "mds-segmented-segment-label.mds-one-line",
+     "over": 6
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "ask",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": true,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 197
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "settingsApp",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "settingsAccount",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "deliveryAdmin",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 35
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 175,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "review",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "مقلوبة مجمدة — صينية 4 أشخاص",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 22
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "المراجعة",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 167,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "reports",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [
+    {
+     "t": "البلاغات",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 167,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "drivers",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "سائد الحوراني · السائق 1055",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 25
+    },
+    {
+     "t": "عمر الزعبي · السائق 1042",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 7
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "السائقون",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 167,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "notificationsSetup",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "adminDriverRequests",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "adminDriverReview",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "adminDriverRecord",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "adminSuspend",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "adminHoldings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "adminBooking",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "adminSignals",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "adminDocs",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "عمر الزعبي · رخصة القيادة",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 5
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "adminRoad",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "adminProject",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "ask",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": true,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 35
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 175,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "settingsApp",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "settingsAccount",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "deliveryAdmin",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 55
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 174.6,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "review",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "مقلوبة مجمدة — صينية 4 أشخاص",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 58
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "المراجعة",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 163,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "reports",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "قماش ساتان أبيض — لفّة 25 م",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 3
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "البلاغات",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 163,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "drivers",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "سائد الحوراني · السائق 1055",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 49
+    },
+    {
+     "t": "عمر الزعبي · السائق 1042",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 30
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "السائقون",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 163,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "notificationsSetup",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "adminDriverRequests",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "adminDriverReview",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "adminDriverRecord",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "بانتظار الموافقة على السعر",
+     "cls": "mds-status-badge-label",
+     "over": 18
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "adminSuspend",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "adminHoldings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "adminBooking",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "adminSignals",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "adminDocs",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "عمر الزعبي · رخصة القيادة",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 31
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "adminRoad",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "adminProject",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "ask",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": true,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 55
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 174.6,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "settingsApp",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "settingsAccount",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "deliveryAdmin",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 88
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 175,
+     "h": 43.8
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "review",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "خبز صاج طازج — ربطة 10",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 37
+    },
+    {
+     "t": "مقلوبة مجمدة — صينية 4 أشخاص",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 109
+    },
+    {
+     "t": "كعك بالسمسم — كيس 1 كغ",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 33
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "المراجعة",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 159,
+     "h": 43.8
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "reports",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "قماش ساتان أبيض — لفّة 25 م",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 53
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "البلاغات",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 159,
+     "h": 43.8
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "drivers",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "سائد الحوراني · السائق 1055",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 93
+    },
+    {
+     "t": "عمر الزعبي · السائق 1042",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 70
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "السائقون",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 159,
+     "h": 43.8
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "notificationsSetup",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "adminDriverRequests",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "adminDriverReview",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "adminDriverRecord",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "الحجز 20925",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 2
+    },
+    {
+     "t": "بانتظار الموافقة على السعر",
+     "cls": "mds-status-badge-label",
+     "over": 40
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "adminSuspend",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "adminHoldings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "adminBooking",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "adminSignals",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "adminDocs",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "عمر الزعبي · رخصة القيادة",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 73
+    },
+    {
+     "t": "سائد الحوراني · الهوية",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 26
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "adminRoad",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "adminProject",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "ask",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": true,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 88
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 175,
+     "h": 43.8
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "settingsApp",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "settingsAccount",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "079 123 4567",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 28
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "deliveryAdmin",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 203
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "review",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "المراجعة",
+     "cls": "mds-context-bar-name",
+     "over": 11
+    },
+    {
+     "t": "خبز صاج طازج — ربطة 10",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 189
+    },
+    {
+     "t": "مقلوبة مجمدة — صينية 4 أشخاص",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 299
+    },
+    {
+     "t": "كعك بالسمسم — كيس 1 كغ",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 185
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "reports",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "قماش ساتان أبيض — لفّة 25 م",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 225
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "drivers",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "السائقون",
+     "cls": "mds-context-bar-name",
+     "over": 18
+    },
+    {
+     "t": "سائد الحوراني · السائق 1055",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 230
+    },
+    {
+     "t": "عمر الزعبي · السائق 1042",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 198
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "notificationsSetup",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "adminDriverRequests",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "مهند العامري",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 47
+    },
+    {
+     "t": "بانتظار المراجعة",
+     "cls": "mds-status-badge-label",
+     "over": 21
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "adminDriverReview",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "adminDriverRecord",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "يستقبل الطلبات",
+     "cls": "mds-status-badge-label",
+     "over": 25
+    },
+    {
+     "t": "الحجز 20931",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 58
+    },
+    {
+     "t": "بانتظار السائق",
+     "cls": "mds-status-badge-label",
+     "over": 5
+    },
+    {
+     "t": "الحجز 20925",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 58
+    },
+    {
+     "t": "بانتظار الموافقة على السعر",
+     "cls": "mds-status-badge-label",
+     "over": 122
+    },
+    {
+     "t": "الحجز 20876",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 30
+    },
+    {
+     "t": "الحجز 20844",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 30
+    },
+    {
+     "t": "الحجز 20770",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 20
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "adminSuspend",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "adminHoldings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "الحجز 20815",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 53
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "adminBooking",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "adminSignals",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "سائد الحوراني",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 61
+    },
+    {
+     "t": "حلويات بيت الريف",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 73
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "adminDocs",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "عمر الزعبي · رخصة القيادة",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 205
+    },
+    {
+     "t": "سائد الحوراني · الهوية",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 136
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "adminRoad",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "adminProject",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "الحجوزات (2)",
+     "cls": "mds-segmented-segment-label.mds-one-line",
+     "over": 38
+    },
+    {
+     "t": "الإشارات (2)",
+     "cls": "mds-segmented-segment-label.mds-one-line",
+     "over": 20
+    },
+    {
+     "t": "السجل (0)",
+     "cls": "mds-segmented-segment-label.mds-one-line",
+     "over": 8
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "ask",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": true,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 203
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "settingsApp",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "settingsAccount",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [
+    {
+     "t": "غيّر الرقم",
+     "cls": "sim-settings-link",
+     "w": 47.8,
+     "h": 48
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "deliveryAdmin",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 30
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 179.9,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "review",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "مقلوبة مجمدة — صينية 4 أشخاص",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 15
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "المراجعة",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 172.9,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "reports",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [
+    {
+     "t": "البلاغات",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 172.9,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "drivers",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "سائد الحوراني · السائق 1055",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 16
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "السائقون",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 172.9,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "notificationsSetup",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "adminDriverRequests",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "adminDriverReview",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "adminDriverRecord",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "adminSuspend",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "adminHoldings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "adminBooking",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "adminSignals",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "adminDocs",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "عمر الزعبي · رخصة القيادة",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "adminRoad",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "adminProject",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "ask",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": true,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 30
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 179.9,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "settingsApp",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "settingsAccount",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "deliveryAdmin",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 53
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 179.9,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "review",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "مقلوبة مجمدة — صينية 4 أشخاص",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 56
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "المراجعة",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 168.9,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "reports",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "قماش ساتان أبيض — لفّة 25 م",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 4
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "البلاغات",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 168.9,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "drivers",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "سائد الحوراني · السائق 1055",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 48
+    },
+    {
+     "t": "عمر الزعبي · السائق 1042",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 28
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "السائقون",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 168.9,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "notificationsSetup",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "adminDriverRequests",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "adminDriverReview",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "adminDriverRecord",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "بانتظار الموافقة على السعر",
+     "cls": "mds-status-badge-label",
+     "over": 15
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "adminSuspend",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "adminHoldings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "adminBooking",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "adminSignals",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "adminDocs",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "عمر الزعبي · رخصة القيادة",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 31
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "adminRoad",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "adminProject",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "ask",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": true,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 53
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 179.9,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "settingsApp",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "settingsAccount",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "deliveryAdmin",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 78
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 179.3,
+     "h": 43.8
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "review",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "خبز صاج طازج — ربطة 10",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 27
+    },
+    {
+     "t": "مقلوبة مجمدة — صينية 4 أشخاص",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 99
+    },
+    {
+     "t": "كعك بالسمسم — كيس 1 كغ",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 23
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "المراجعة",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 164.8,
+     "h": 43.8
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "reports",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "قماش ساتان أبيض — لفّة 25 م",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 41
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "البلاغات",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 164.8,
+     "h": 43.8
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "drivers",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "سائد الحوراني · السائق 1055",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 79
+    },
+    {
+     "t": "عمر الزعبي · السائق 1042",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 57
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "السائقون",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 164.8,
+     "h": 43.8
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "notificationsSetup",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "adminDriverRequests",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "adminDriverReview",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "adminDriverRecord",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "بانتظار الموافقة على السعر",
+     "cls": "mds-status-badge-label",
+     "over": 33
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "adminSuspend",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "adminHoldings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "adminBooking",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "adminSignals",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "adminDocs",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "عمر الزعبي · رخصة القيادة",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 60
+    },
+    {
+     "t": "سائد الحوراني · الهوية",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 17
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "adminRoad",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "adminProject",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "ask",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": true,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 78
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 179.3,
+     "h": 43.8
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "settingsApp",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "settingsAccount",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "079 123 4567",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 23
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "deliveryAdmin",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 195
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "review",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "المراجعة",
+     "cls": "mds-context-bar-name",
+     "over": 7
+    },
+    {
+     "t": "خبز صاج طازج — ربطة 10",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 183
+    },
+    {
+     "t": "مقلوبة مجمدة — صينية 4 أشخاص",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 293
+    },
+    {
+     "t": "كعك بالسمسم — كيس 1 كغ",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 177
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "reports",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "قماش ساتان أبيض — لفّة 25 م",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 215
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "drivers",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "سائد الحوراني · السائق 1055",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 224
+    },
+    {
+     "t": "عمر الزعبي · السائق 1042",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 190
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "notificationsSetup",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "adminDriverRequests",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "مهند العامري",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 39
+    },
+    {
+     "t": "بانتظار المراجعة",
+     "cls": "mds-status-badge-label",
+     "over": 19
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "adminDriverReview",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "adminDriverRecord",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "يستقبل الطلبات",
+     "cls": "mds-status-badge-label",
+     "over": 24
+    },
+    {
+     "t": "الحجز 20931",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 53
+    },
+    {
+     "t": "بانتظار السائق",
+     "cls": "mds-status-badge-label",
+     "over": 3
+    },
+    {
+     "t": "الحجز 20925",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 53
+    },
+    {
+     "t": "بانتظار الموافقة على السعر",
+     "cls": "mds-status-badge-label",
+     "over": 119
+    },
+    {
+     "t": "الحجز 20876",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 23
+    },
+    {
+     "t": "الحجز 20844",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 23
+    },
+    {
+     "t": "الحجز 20770",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 13
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "adminSuspend",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "adminHoldings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "الحجز 20815",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 45
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "adminBooking",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "adminSignals",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "سائد الحوراني",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 54
+    },
+    {
+     "t": "حلويات بيت الريف",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 64
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "adminDocs",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "عمر الزعبي · رخصة القيادة",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 195
+    },
+    {
+     "t": "سائد الحوراني · الهوية",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 129
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "adminRoad",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "adminProject",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "الحجوزات (2)",
+     "cls": "mds-segmented-segment-label.mds-one-line",
+     "over": 35
+    },
+    {
+     "t": "الإشارات (2)",
+     "cls": "mds-segmented-segment-label.mds-one-line",
+     "over": 18
+    },
+    {
+     "t": "السجل (0)",
+     "cls": "mds-segmented-segment-label.mds-one-line",
+     "over": 6
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "ask",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": true,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 195
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "settingsApp",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "settingsAccount",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [
+    {
+     "t": "غيّر الرقم",
+     "cls": "sim-settings-link",
+     "w": 47.8,
+     "h": 48
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "deliveryAdmin",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 35
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 175,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "review",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "مقلوبة مجمدة — صينية 4 أشخاص",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 21
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "المراجعة",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 166.9,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "reports",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [
+    {
+     "t": "البلاغات",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 166.9,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "drivers",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "سائد الحوراني · السائق 1055",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 22
+    },
+    {
+     "t": "عمر الزعبي · السائق 1042",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 5
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "السائقون",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 166.9,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "notificationsSetup",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "adminDriverRequests",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "adminDriverReview",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "adminDriverRecord",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "adminSuspend",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "adminHoldings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "adminBooking",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "adminSignals",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "adminDocs",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "عمر الزعبي · رخصة القيادة",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 8
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "adminRoad",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "adminProject",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "ask",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": true,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 35
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 175,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "settingsApp",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "settingsAccount",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "deliveryAdmin",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 58
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 174.9,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "review",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "مقلوبة مجمدة — صينية 4 أشخاص",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 62
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "المراجعة",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 162.9,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "reports",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "قماش ساتان أبيض — لفّة 25 م",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 10
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "البلاغات",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 162.9,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "drivers",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "سائد الحوراني · السائق 1055",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 54
+    },
+    {
+     "t": "عمر الزعبي · السائق 1042",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 34
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "السائقون",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 162.9,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "notificationsSetup",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "adminDriverRequests",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "adminDriverReview",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "adminDriverRecord",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "بانتظار الموافقة على السعر",
+     "cls": "mds-status-badge-label",
+     "over": 15
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "adminSuspend",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "adminHoldings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "adminBooking",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "adminSignals",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "adminDocs",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "عمر الزعبي · رخصة القيادة",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 37
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "adminRoad",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "adminProject",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "ask",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": true,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 58
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 174.9,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "settingsApp",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "settingsAccount",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "deliveryAdmin",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 83
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 174.3,
+     "h": 43.8
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "review",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "خبز صاج طازج — ربطة 10",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 33
+    },
+    {
+     "t": "مقلوبة مجمدة — صينية 4 أشخاص",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 105
+    },
+    {
+     "t": "كعك بالسمسم — كيس 1 كغ",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 29
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "المراجعة",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 158.8,
+     "h": 43.8
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "reports",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "قماش ساتان أبيض — لفّة 25 م",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 47
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "البلاغات",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 158.8,
+     "h": 43.8
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "drivers",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "سائد الحوراني · السائق 1055",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 85
+    },
+    {
+     "t": "عمر الزعبي · السائق 1042",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 63
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "السائقون",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 158.8,
+     "h": 43.8
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "notificationsSetup",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "adminDriverRequests",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "adminDriverReview",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "adminDriverRecord",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "بانتظار الموافقة على السعر",
+     "cls": "mds-status-badge-label",
+     "over": 33
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "adminSuspend",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "adminHoldings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "adminBooking",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "adminSignals",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "adminDocs",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "عمر الزعبي · رخصة القيادة",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 66
+    },
+    {
+     "t": "سائد الحوراني · الهوية",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 23
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "adminRoad",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "adminProject",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "ask",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": true,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 83
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 174.3,
+     "h": 43.8
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "settingsApp",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "settingsAccount",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "079 123 4567",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 29
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "deliveryAdmin",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 200
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "review",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "خبز صاج طازج — ربطة 10",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 186
+    },
+    {
+     "t": "مقلوبة مجمدة — صينية 4 أشخاص",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 296
+    },
+    {
+     "t": "كعك بالسمسم — كيس 1 كغ",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 183
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "reports",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "قماش ساتان أبيض — لفّة 25 م",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 221
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "drivers",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "سائد الحوراني · السائق 1055",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 230
+    },
+    {
+     "t": "عمر الزعبي · السائق 1042",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 196
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "notificationsSetup",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "adminDriverRequests",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "مهند العامري",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 45
+    },
+    {
+     "t": "بانتظار المراجعة",
+     "cls": "mds-status-badge-label",
+     "over": 19
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "adminDriverReview",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "adminDriverRecord",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "يستقبل الطلبات",
+     "cls": "mds-status-badge-label",
+     "over": 24
+    },
+    {
+     "t": "الحجز 20931",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 59
+    },
+    {
+     "t": "بانتظار السائق",
+     "cls": "mds-status-badge-label",
+     "over": 3
+    },
+    {
+     "t": "الحجز 20925",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 59
+    },
+    {
+     "t": "بانتظار الموافقة على السعر",
+     "cls": "mds-status-badge-label",
+     "over": 119
+    },
+    {
+     "t": "الحجز 20876",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 29
+    },
+    {
+     "t": "الحجز 20844",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 29
+    },
+    {
+     "t": "الحجز 20770",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 19
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "adminSuspend",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "adminHoldings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "الحجز 20815",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 51
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "adminBooking",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "adminSignals",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "سائد الحوراني",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 60
+    },
+    {
+     "t": "حلويات بيت الريف",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 70
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "adminDocs",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "عمر الزعبي · رخصة القيادة",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 201
+    },
+    {
+     "t": "سائد الحوراني · الهوية",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 135
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "adminRoad",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "adminProject",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "الحجوزات (2)",
+     "cls": "mds-segmented-segment-label.mds-one-line",
+     "over": 37
+    },
+    {
+     "t": "الإشارات (2)",
+     "cls": "mds-segmented-segment-label.mds-one-line",
+     "over": 20
+    },
+    {
+     "t": "السجل (0)",
+     "cls": "mds-segmented-segment-label.mds-one-line",
+     "over": 8
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "reviewer",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "ask",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": true,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التوصيل — المهام والبحث",
+     "cls": "mds-context-bar-name",
+     "over": 200
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ }
+]

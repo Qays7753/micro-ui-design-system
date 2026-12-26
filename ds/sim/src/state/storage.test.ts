@@ -45,7 +45,7 @@ describe('SA3 · storage: what the experimenter records is saved on the device',
     expect(loaded!.amountsHidden).toBe(true);
     expect(loaded!.toggles.offline).toBe(true);
     expect(loaded!.tabOrder).toBe('a');
-    expect(loaded!.movements).toHaveLength(23);
+    expect(loaded!.movements).toHaveLength(68) // 65 + المضافة (تاريخ اللوحة);
   });
 
   it('the version rides the snapshot, not the state body', () => {
@@ -78,6 +78,50 @@ describe('SA3 · storage: migration when the data version changes', () => {
     window.localStorage.setItem('micro-sim:v0', JSON.stringify({ version: 0, state: {} }));
     expect(storedVersions()).toEqual([0, DATA_VERSION]);
     expect(loadState()).not.toBeNull();
+  });
+});
+
+describe('SA3 · ترحيل v4→v5 (القرار 92، 26/12/2026 — عالم Zman Greens): لا سلسلة من v4 — أي لقطة قديمة تبدأ من البذرة الجديدة', () => {
+  /** لقطة قديمة على هاتف المالك (عالم v3: حركات على المحفظة وتحويل منها). */
+  function v3SnapshotWithWallet() {
+    const base = initialState();
+    const state = [
+      { type: 'role/enter', role: 'owner' },
+      { type: 'movement/save', input: { type: 'in', fund: 'wallet' as never, amount: 20_000, party: 'خالد الزعبي', note: 'قميص' } },
+      { type: 'movement/save', input: { type: 'out', fund: 'wallet' as never, amount: 23_000, party: null, note: 'توصيل' } },
+      { type: 'movement/save', input: { type: 'transfer', from: 'cash', to: 'wallet' as never, amount: 5_000, party: null, note: 'تعبئة محفظة' } },
+      { type: 'movement/save', input: { type: 'transfer', from: 'wallet' as never, to: 'account', amount: 2_000, party: null, note: 'سحب من المحفظة للحساب' } },
+    ].reduce((s, a) => reducer(s, a as SimAction), base);
+    return state;
+  }
+
+  it('لقطة v3 القديمة (عالم المحفظة) تُفتح بلا كسر وتبدأ من البذرة الجديدة — عالم البيانات تغيّر كله', () => {
+    const old = v3SnapshotWithWallet();
+    window.localStorage.setItem('micro-sim:v3', JSON.stringify({ version: 3, state: old }));
+    // لا سلسلة من v4 (نمط v2 نفسه): null ← المتصل يفتح initialState()
+    // (البذرة الجديدة) فلا كسر ولا نصف حالة، وتظهر بيانات Zman Greens.
+    expect(loadState()).toBeNull();
+    const fresh = initialState();
+    expect(fresh.movements.length).toBeGreaterThan(0);
+    expect(fresh.movements.some((m) => m.party === 'معمل النور للشمع الخام والفتائل والعطور')).toBe(true);
+  });
+
+  it('لقطة v4 (عالم الياسمين بعد حذف المحفظة) كذلك تبدأ من البذرة الجديدة — لا ترحيل من v4', () => {
+    const v4State = reducer(initialState(), { type: 'role/enter', role: 'owner' });
+    window.localStorage.setItem('micro-sim:v4', JSON.stringify({ version: 4, state: v4State }));
+    expect(loadState()).toBeNull();
+  });
+
+  it('جلسة المطابقة عابرة لا تُحفظ أصلاً — والبذرة الجديدة تفتح نظيفة', () => {
+    const snap = v3SnapshotWithWallet();
+    window.localStorage.setItem('micro-sim:v3', JSON.stringify({ version: 3, state: snap }));
+    expect(loadState()).toBeNull();
+    expect(initialState().ui.recon).toBeNull(); // الشريحة العابرة تبدأ نظيفة
+  });
+
+  it('لقطة v2 القديمة (قبل المحفظة أصلاً) ما زالت تبدأ من البذرة — لا سلسلة لها', () => {
+    window.localStorage.setItem('micro-sim:v2', JSON.stringify({ version: 2, state: { role: 'owner', movements: [] } }));
+    expect(loadState()).toBeNull();
   });
 });
 

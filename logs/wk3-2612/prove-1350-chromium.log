@@ -1,0 +1,10 @@
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+PASS design-standard-check/prove/bad | tools/ds-gates/fixtures/design-standard-check/bad -> exit 1 (expected 1); FAIL 13.20/physical-css | 4 موضعاً — styles.css:3: margin-left, styles.css:11: border-top-left-radius, styles.css:12: border-bottom-right-radius, styles.css:13:
+PASS design-standard-check/prove/clean | tools/ds-gates/fixtures/design-standard-check/clean -> exit 0 (expected 0)
+PASS design-standard-check/prove/subscreen | tools/ds-gates/fixtures/design-standard-check/subscreen -> exit 0 (expected 0)
+PASS design-standard-check/prove/guest | tools/ds-gates/fixtures/design-standard-check/guest -> exit 0 (expected 0)
+PASS design-standard-check/prove/lone-toggle | tools/ds-gates/fixtures/design-standard-check/lone-toggle -> exit 1 (expected 1); FAIL 13.41/chromium@fixture@fixture-360-f100 | label.mds-toggle.mds-toggle--selected وحالته المضادة (استنساخ بلا شقيق) تفرقان بقناة واحدة (1: backgroundColor)
+PASS design-standard-check/prove/money-tiles-clean | tools/ds-gates/fixtures/design-standard-check/money-tiles-clean -> exit 0 (expected 0)
+PASS design-standard-check/prove/money-tiles-bad | tools/ds-gates/fixtures/design-standard-check/money-tiles-bad -> exit 1 (expected 1); FAIL 13.50/chromium@fixture@fixture-360-f100 | div.mds-tile.mds-tile--center زاوية top-right محسوبة 28 والمطلوب 20 (بلاطة مال — radius.money-tile في زواياها الأ
+total: 7 ok, 0 failed
+PROVEN design-standard-check — fails on its violation fixture and passes the clean one

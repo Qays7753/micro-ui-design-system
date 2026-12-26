@@ -442,7 +442,7 @@ export declare const arBase: {
     };
     readonly 'row.sampleCaption': {
         readonly kind: "help";
-        readonly text: "فستان سهرة · درج الكاش";
+        readonly text: "فستان سهرة · الكاش";
     };
     readonly 'row.sampleTime': {
         readonly kind: "help";
@@ -7648,7 +7648,7 @@ export declare const ar: {
     };
     'row.sampleCaption': {
         readonly kind: "help";
-        readonly text: "فستان سهرة · درج الكاش";
+        readonly text: "فستان سهرة · الكاش";
     };
     'row.sampleTime': {
         readonly kind: "help";

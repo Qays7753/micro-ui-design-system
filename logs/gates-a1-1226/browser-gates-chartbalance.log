@@ -1,0 +1,21 @@
+== ds-lab-fresh
+PASS ds-lab-fresh/freshness | previews/ds-lab/standalone.html byte-identical to a fresh 'build:standalone' build (1790928 bytes)
+total: 1 ok, 0 failed
+== ds-hidden-amounts
+PASS ds-hidden-amounts/hidden/webkit | 4 hidden amounts: •••• + د, zero digit leaks
+total: 2 ok, 0 failed
+== ds-motion
+FAIL ds-motion/violation/webkit | <button .mds-start-card mds-start-card--tile> transition [80.0, 80.0]ms survives reduced-motion (only 0 or the fade token 120ms allowed)
+total: 0 ok, 14 failed
+== ds-small-screen
+FAIL ds-small-screen/violation/webkit | horizontal scroll: documentElement.scrollWidth 715px > 360px (K21)
+total: 0 ok, 4 failed
+== ds-layout
+FAIL ds-layout/violation/webkit | m24: 11 uneven same-type rows: g row: heights 22.8/20.1px; path row: heights 9.7/3.9px; path row: heights 19.7/1.7/18.0/18.0/18.0px; path row: heights 21.7/4.2/7.1/7.1/17.5/17.5/10.2px; rect row: heights 1.0/2.9/2.3px
+total: 0 ok, 4 failed
+== ds-signal
+FAIL ds-signal/violation/webkit | m18: 2 signal(s) off surface/brand-anchor: rect (fill) on rgb(230, 239, 241); rect (fill) on rgb(230, 239, 241)
+total: 0 ok, 4 failed
+== ds-a11y
+PASS ds-a11y/floor/webkit | named buttons 1320/1320, 1594 focusables, 3 contrast probes — clean
+total: 2 ok, 0 failed

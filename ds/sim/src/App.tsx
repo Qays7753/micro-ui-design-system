@@ -1,7 +1,9 @@
 /**
- * App — the simulation shell (SA6): the splash (§9.ب 2) hands over to the
- * first screen; the role picker (§5.8) while no role is chosen, then the
- * app shell — the sim bar (§5.4) above the screen area, with the identity
+ * App — the simulation shell (SA6): the opening logo (MICRO-R6) rides
+ * ABOVE the first screen as it renders at once (the page answers touch
+ * from the first moment); the role picker (§5.8) while no role is
+ * chosen, then the app shell — the sim bar (§5.4) above the screen area,
+ * with the identity
  * overrides applied live through CSS variables (§5.6) and the amount
  * visibility bound to the store (ر2.4). SA7: the screen area carries the
  * §5.1 screens and the shared sheets. PLAN-MOTION: the whole shell lives
@@ -15,6 +17,34 @@ import { SimBar } from './shell/SimBar';
 import { SimPanel } from './shell/SimPanel';
 import { SimTabBar } from './shell/SimTabBar';
 import { RoleScreen } from './shell/RoleScreen';
+import { StartFlow } from './screens/start/StartFlow';
+import type { StartScreenId } from './screens/start/startTexts';
+import { START_FLOW_READY, PANEL_NEXT_READY } from './state/featureFlags';
+import { PanelScreen } from './screens/panel/PanelScreens';
+/* شاشات المساعدة والقص والتنزيل (MICRO-HELP-PHOTO-INSTALL) — الثالث */
+import { HelpScreen } from './screens/help/HelpScreen';
+import { PhotoCropScreen } from './screens/help/PhotoCropScreen';
+import { InstallSheet } from './screens/help/InstallSheet';
+
+/** مدخل قياس شاشات المساعدة والقص: دخول المالك ثم انتقال forward
+ *  حقيقي كي يعقد الشريط زر رجوعه (prevScreen مضبوط) كما في الاستعمال. */
+function ExtraScreenEntry({ screen }: { screen: 'help' | 'cropProject' | 'cropPerson' }) {
+  const dispatch = useSimDispatch();
+  const role = useSim().role;
+  useEffect(() => {
+    if (role === null) {
+      dispatch({ type: 'role/enter', role: 'owner' });
+      dispatch({ type: 'ui/navigate', screen, kind: 'forward' });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  if (role === null) return null;
+  return screen === 'help' ? (
+    <HelpScreen />
+  ) : (
+    <PhotoCropScreen target={screen === 'cropProject' ? 'project' : 'person'} />
+  );
+}
 import { TasksSheet } from './shell/TasksSheet';
 import { applyRootFontScale, identityStyle } from './shell/identityStyle';
 import { SimProvider, useSim, useSimDispatch } from './state/store';
@@ -32,11 +62,11 @@ import { readSavedLight, saveTierLight, setMotionPrefs, useMotionPrefs } from '.
 import { installReducedSim } from './motion/reducedSim';
 import { useScrollRestore } from './motion/scrollRestore';
 import { AskWatcher } from './motion/askWatcher';
+import { AskJourneyToast } from './ask/AskScreen';
 import { MarketReachedWatcher } from './screens/market/MarketSheets';
 import { InviteGate } from './motion/inviteGate';
 import { HistoryBridge } from './motion/historyBridge';
-import { SymbolArrivalGate } from './motion/arrivalGate';
-import { Splash } from './splash/Splash';
+import { LogoGate, installAppUseTracking } from './motion/logoGate';
 
 // «تقليل الحركة» المحاكى يعاد توجيه استعلامه قبل أول رسم (main.tsx يستدعيها
 // أيضًا — الاستدعاء هنا ضمانة للمسارات البديلة كالاختبارات).
@@ -99,6 +129,35 @@ function Shell() {
 
   const openPanel = useCallback(() => setPanelOpen(true), []);
   const openTasks = useCallback(() => setTasksOpen(true), []);
+  /* conf98 الجزء 2: فتح الرحلة من زر «جرّب الدخول من أول
+     مرة» في شاشة الأدوار (المفتاح مفتوح فقط). فحص القياس
+     * يفتح شاشة بعينها عبر ?start=<screen> (بلا مدخل مستخدم). */
+  const [startOpen, setStartOpen] = useState(() => {
+    if (!START_FLOW_READY) return false;
+    const q = new URLSearchParams(window.location.search).get('start');
+    return q !== null;
+  });
+  const [startScreen] = useState<StartScreenId | undefined>(() => {
+    if (!START_FLOW_READY) return undefined;
+    const q = new URLSearchParams(window.location.search).get('start');
+    return (q as StartScreenId | null) ?? undefined;
+  });
+
+  /* شاشات القائمة الجانبية (3-panel) — للقياس وحده خلف
+     PANEL_NEXT_READY: ‎?panel=k01 يعرضها بلا مدخل مستخدم. */
+  const [panelId] = useState<string | undefined>(() => {
+    if (!PANEL_NEXT_READY) return undefined;
+    return new URLSearchParams(window.location.search).get('panel') ?? undefined;
+  });
+
+  /* شاشات المساعدة والقص والتنزيل (MICRO-HELP-PHOTO-INSTALL — الثالث)
+     — للقياس وحده خلف PANEL_NEXT_READY كذلك: ‎?extra=<id> بلا مدخل
+     مستخدم. المداخل الحية صفوف اللوحة الحية حين تُبنى. */
+  const [extraId] = useState<string | undefined>(() => {
+    if (!PANEL_NEXT_READY) return undefined;
+    return new URLSearchParams(window.location.search).get('extra') ?? undefined;
+  });
+
   const openLab = useCallback(() => {
     setPanelOpen(false);
     setMotionPrefs({ labOpen: true });
@@ -106,12 +165,63 @@ function Shell() {
   const closeTasks = useCallback(() => setTasksOpen(false), []);
   const closePanel = useCallback(() => setPanelOpen(false), []);
 
+  /* conf98 الجزء 2 — رحلة الدخول الجديدة خلف المفتاح وحده:
+     START_FLOW_READY = false على main فلا مدخل يصل إليها
+     ولا يتغير شيء يراه المستخدم؛ تُشغَّل للأمر «شاشات 0.21.0». */
+  /* نهايات رحلة الدخول (قرار المالك، conf98 جولة التطابق):
+   * بطاقات J07 تفتح حساب المالك في مكانها — «سجّل أول طلب»
+   * الطلبات، «ابحث عن مورّد» السوق، «احجز توصيلاً» التوصيل،
+   * «اسأل مايكرو» اسأل — والمورد إلى حسابه، وكل زائر
+   * («أتصفح وأسأل»/«تصفّح بلا حساب»/«تصفّح السوق») إلى
+   * الزائر. لا زر بلا نتيجة. */
+  const enterFromStart = useCallback(
+    (role: 'owner' | 'supplier' | 'visitor', at?: 'orders' | 'market' | 'delivery' | 'ask') => {
+      const r = role === 'visitor' ? 'guest' : role;
+      dispatch({ type: 'role/enter', role: r });
+      const first = at === 'orders' ? 'orders' : at === 'market' ? 'market' : at === 'delivery' ? 'delivery' : 'today';
+      dispatch({ type: 'ui/navigate', screen: first });
+      setStartOpen(false);
+    },
+    [dispatch],
+  );
+
+  if (PANEL_NEXT_READY && state.role === null && panelId) {
+    return <PanelScreen id={panelId} />;
+  }
+
+  if (PANEL_NEXT_READY && state.role === null && extraId === 'install') {
+    return <InstallSheet onDismiss={() => undefined} />;
+  }
+  /* شاشات المساعدة والقص: تدخل بمسار حقيقي (دخول المالك ثم ui/navigate
+     forward) فيُرسم زر الرجوع بعقد الشريط نفسه — لا تركيب مباشر يفقده
+     prevScreen (بلاغ المنسق: زر الرجوع كان غائباً في صورة القياس). */
+  if (PANEL_NEXT_READY && state.role === null && (extraId === 'help' || extraId === 'cropProject' || extraId === 'cropPerson')) {
+    return (
+      <ExtraScreenEntry
+        screen={extraId === 'help' ? 'help' : extraId === 'cropProject' ? 'cropProject' : 'cropPerson'}
+      />
+    );
+  }
+
+  if (START_FLOW_READY && state.role === null && startOpen) {
+    return (
+      <StartFlow
+        startScreen={startScreen}
+        onExit={() => setStartOpen(false)}
+        onEnter={enterFromStart}
+      />
+    );
+  }
+
   if (state.role === null) {
     // م4 — اللوحة تُفتح من شارة النسخة أسفل شاشة الأدوار (ضغطة مطوّلة):
     // فتُعرض هنا أيضًا لا في الهيكل فقط.
     return (
       <>
-        <RoleScreen onOpenPanel={openPanel} />
+        <RoleScreen
+            onOpenPanel={openPanel}
+            onStartFlow={START_FLOW_READY ? () => setStartOpen(true) : undefined}
+          />
         {panelOpen ? (
           <SimPanel onDismiss={closePanel} onOpenTasks={openTasks} onOpenLab={openLab} />
         ) : null}
@@ -130,6 +240,9 @@ function Shell() {
         style={identityStyle(state.identity)}
         data-sim-app="ready"
         data-sim-font={state.identity.fontScale === 200 ? '200' : undefined}
+        /* خط 200% لل مكوّنات المكتبة (الجزء 2ج3): قواعد OrderRow وFilterChips
+           تقرأ data-text-scale — التطبيق يزرعها مع مفتاح المحاكاة نفسه. */
+        data-text-scale={state.identity.fontScale === 200 ? '200' : undefined}
         /* أداء (0.3.14): صفة الجذر بدل `:has(.sim-bar)` في sim.css —
            الشريط يعرف حالته المالك (المفتاح نفسه) فتُكتب هنا بلا مسح شجرة. */
         data-sim-dev-bar={state.toggles.devBar ? '' : undefined}
@@ -138,17 +251,19 @@ function Shell() {
             يظهر فقط بمفتاح «إظهار شريط المطوّر» من لوحة المحاكاة — واللوحة
             تُفتح من ضغطة مطوّلة على رقم النسخة أسفل شاشة الأدوار فقط. */}
         {state.toggles.devBar ? <SimBar onOpenTasks={openTasks} onOpenPanel={openPanel} /> : null}
-        {/* ت4 — طبقة الوصول ح32/ح33: مرة واحدة لكل تحميل بارد حين أول شاشة
-            بـAskButton ظاهرة (شاشة الأدوار لا تمرر شيئًا)، first-launch
-            بعد التثبيت وhandoff بعده، والعودة من الخلفية لا تُركّب شيئًا. */}
-        <SymbolArrivalGate />
+        {/* ت4 بعد MICRO-R6 — فتح التطبيق: open-first/open-daily/
+            open-return مرة واحدة لكل تحميل بارد، فوق أي شاشة تُرسم
+            تحتها (شاشة الأدوار ساكنة تحتها واللمس يصل إليها من أول
+            لحظة — الطبقة لا تمسك اللمس). العودة من الخلفية لا تُركّب
+            شيئًا. */}
+        <LogoGate />
         <main className="sim-shell-screen" data-sim-screen={state.ui.screen}>
           {/* S-مراجع (خطة 1.4 — G-07): الانقطاع حالة ظاهرة في سطر واحد —
               InlineBanner pinned في أول المحتوى ما دام المفتاح مضاء، ويختفي
               وحده عند عودة الاتصال (U4). */}
           {state.toggles.offline ? (
             <div className="sim-status-banner" role="status">
-              <InlineBanner tone="waiting" label="لا يوجد اتصال بالإنترنت. تعرض آخر نسخة محفوظة." />
+              <InlineBanner tone="waiting" label="لا يوجد إنترنت. تعرض آخر نسخة محفوظة." />
             </div>
           ) : null}
           {/* S-مراجع (G-05): لافتة السائق ما دامت إشعاراته مغلقة — لا تُغلق. */}
@@ -190,6 +305,9 @@ function Shell() {
       {/* ت17 — مراقب Ask: يحسم الطلب بعد ASK_DELAY_MS فور أن يُقدّم —
           إغلاق اللوحة أثناء التفكير لا يلغي الطلب. */}
       <AskWatcher />
+      {/* §6 خطوة 9 (رحلة اسأل): Toast الهبوط فوق الشاشات — المحادثة نزلت
+          فتركبه الشاشة الأم لا ورقة اسأل: «سُجّل المصروف» وفيه «تراجع». */}
+      <AskJourneyToast />
       {/* M-15 — مراقب «هل وصلت للمورد؟»: عودة التطبيق للواجهة بعد
           تواصل بثلاثين ثانية، مرة لكل إعلان يومياً، فوق أي شاشة. */}
       <MarketReachedWatcher />
@@ -264,8 +382,12 @@ function MotionGate({ children }: { children: ReactNode }) {
 }
 
 export function App() {
-  const [splashDone, setSplashDone] = useState(false);
-  const onSplashDone = useCallback(() => setSplashDone(true), []);
+  // MICRO-R6/القرار 93 — «شعار واحد في الفتح»: Splash.tsx القديم حُذف
+  // (لا صورة ساكنة ثم الحركة بعدها)؛ الحركة نفسها open-* هي الفتح،
+  // والصفحة تحتها تركب من أول لحظة وتعمل باللمس (الطبقة لا تمسكه).
+  // و«آخر استعمال» (لا آخر فتح) يُسجّل من أول لمسة/مفتاح — نوع الفتح
+  // القادم يقرؤه.
+  useEffect(() => installAppUseTracking(), []);
 
   // M4 — جسر الأوراق: تركيز العنوان بعد حركة الدخول (ح05)، ونظيف قاعدة
   // الإفلات §3.5-3 على السحب (ح07) — إشارة onClosed (ح06) انتقلت إلى
@@ -277,7 +399,6 @@ export function App() {
   return (
     <SimProvider>
       <MotionGate>
-        {!splashDone ? <Splash onDone={onSplashDone} /> : null}
         <Shell />
       </MotionGate>
     </SimProvider>

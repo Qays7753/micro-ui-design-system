@@ -399,3 +399,139 @@ describe('Tile 79(أ)/ف8 — height by content, logical corners only (MICRO-POL
     expect(base_rule).not.toContain('radius-md');
   });
 });
+
+describe('Tile — القرار 88 (بطاقات المال، MICRO-MONEY-TILES-1.0 §6)', () => {
+  const FOR_YOU = getMoneyTexts().forYou;
+
+  it('align="center" carries the variant class and the RESERVED word line (§1)', () => {
+    const { container } = render(
+      <Tile align="center" label={LABEL} value={<Money size="inherit" value="327.250" />} />,
+    );
+    const tile = container.querySelector('.mds-tile')!;
+    expect(tile.classList.contains('mds-tile--center')).toBe(true);
+    // the word line exists with NOTHING in it — its 24-high box is reserved
+    const line = tile.querySelector('.mds-tile-line');
+    expect(line).not.toBeNull();
+    expect(line!.textContent).toBe('');
+    expect(TileStates).toContain('moneyCenter');
+  });
+
+  it('the start mode keeps today\'s behavior — no reserved line without a word', () => {
+    const { container } = render(<Tile {...base()} />);
+    expect(container.querySelector('.mds-tile-line')).toBeNull();
+    expect(container.querySelector('.mds-tile')!.classList.contains('mds-tile--center')).toBe(false);
+  });
+
+  it('direction="in"/"out" draws the money circle (filled for in, outline for out) §1/§6', () => {
+    const { container } = render(
+      <Tile align="center" direction="in" label={FOR_YOU} value={<Money size="inherit" value="82.500" />} />,
+    );
+    const circle = container.querySelector('.mds-tile-money-circle')!;
+    expect(circle).not.toBeNull();
+    expect(circle.className).toContain('mds-tile-money-circle--in');
+    // the FILLED money-in icon (arrow-circle-down-left fill) — لك
+    expect(circle.querySelector('svg path')?.getAttribute('d')).toContain('232,128');
+    // a passed leading icon wins — the circle never wraps a box icon
+    const withIcon = render(
+      <Tile align="center" direction="in" label={LABEL} leading={<NavTodayIcon />} value="1" />,
+    ).container;
+    expect(withIcon.querySelector('.mds-tile-money-circle')).toBeNull();
+    expect(withIcon.querySelector('.mds-tile-header-icon svg')).not.toBeNull();
+  });
+
+  it('the circle turns text-secondary gray with hidden amounts — the SHAPE stays (§5/البند 192)', () => {
+    const { container } = render(
+      <AmountVisibilityProvider hidden>
+        <Tile align="center" direction="out" label={FOR_YOU} value={<Money size="inherit" value="1,472.000" />} />
+      </AmountVisibilityProvider>,
+    );
+    const circle = container.querySelector('.mds-tile-money-circle')!;
+    expect(circle.className).toContain('mds-tile-money-circle--hidden');
+    expect(circle.className).toContain('mds-tile-money-circle--out');
+  });
+
+  it('status renders the StatusBadge inside the reserved line and wins over the word (§6)', () => {
+    const { container } = render(
+      <Tile
+        align="center"
+        direction="in"
+        label={FOR_YOU}
+        value={<Money size="inherit" value="82.500" />}
+        trailing="كلمة"
+        status={<span className="mds-status-badge">متأخر واحد</span>}
+      />,
+    );
+    const line = container.querySelector('.mds-tile-line')!;
+    expect(line.querySelector('.mds-status-badge')?.textContent).toBe('متأخر واحد');
+    expect(line.textContent).not.toContain('كلمة');
+    expect(TileStates).toContain('moneyWithStatus');
+  });
+
+  it('amountBand rides its own class — one size for the whole row (§2)', () => {
+    const css = readFileSync(join(__dirname, 'Tile.css'), 'utf8');
+    for (const band of ['a', 'b', 'c'] as const) {
+      const { container } = render(
+        <Tile align="center" amountBand={band} label={LABEL} value={<Money size="inherit" value="1.000" />} />,
+      );
+      expect(container.querySelector('.mds-tile')!.classList.contains(`mds-tile--amount-${band}`)).toBe(true);
+      // the band's own trio token rides the value slot
+      expect(css).toContain(`var(--mds-type-money-tile-amount-${band}-size)`);
+      // and its compact twin exists for the ≤310px container query
+      expect(css).toContain(`var(--mds-type-money-tile-amount-${band}-compact-size)`);
+    }
+  });
+
+  it('§1 anatomy from the tokens: height 136, padding 14, radius 20 on all four corners', () => {
+    const css = readFileSync(join(__dirname, 'Tile.css'), 'utf8');
+    const root = css.match(/\.mds-tile\.mds-tile--center \{[^}]*\}/s)?.[0] ?? '';
+    expect(root).toContain('var(--mds-size-money-tile-height)');
+    expect(root).toContain('var(--mds-layout-money-tile-padding)');
+    expect(root).toContain('border-radius: var(--mds-radius-money-tile)');
+  });
+
+  it('§5/خط 200%: the single-column stack drops the 136 floor (height from content)', () => {
+    const css = readFileSync(join(__dirname, 'Tile.css'), 'utf8');
+    const stack = css.match(/@container \(max-width: 13rem\) \{[\s\S]*?\.mds-tile-grid > \.mds-tile\.mds-tile--center \{[^}]*\}/)?.[0] ?? '';
+    expect(stack).toContain('min-height: 0');
+  });
+
+  it('القرار 89 §2: empty draws the dashed ghost — the icon and the word centered, the sub-line under, no value slot and no name row', () => {
+    const onPress = vi.fn();
+    const { container } = render(
+      <Tile
+        align="center"
+        corner="none"
+        empty
+        label="أضف الحساب"
+        leading={<NavTodayIcon />}
+        trailing="بنك أو محفظة"
+        onPress={onPress}
+      />,
+    );
+    const tile = container.querySelector('.mds-tile')!;
+    expect(tile.classList.contains('mds-tile--empty')).toBe(true);
+    // the ghost anatomy: icon + word on one row, the sub-line under it
+    expect(container.querySelector('.mds-tile-ghost-word')?.textContent).toBe('أضف الحساب');
+    expect(container.querySelector('.mds-tile-ghost-icon svg')).toBeTruthy();
+    expect(container.querySelector('.mds-tile-ghost-sub')?.textContent).toContain('بنك أو محفظة');
+    // no name row, no value slot, no reserved word line — the ghost reads nothing
+    expect(container.querySelector('.mds-tile-header')).toBeNull();
+    expect(container.querySelector('.mds-tile-value')).toBeNull();
+    expect(container.querySelector('.mds-tile-line')).toBeNull();
+    // pressable — the ghost IS the action (no separate add/split button)
+    fireEvent.click(tile);
+    expect(onPress).toHaveBeenCalled();
+    expect(TileStates).toContain('moneyEmpty');
+  });
+
+  it('القرار 89 §2: the ghost frame from the tokens — 2 dashed on-anchor-secondary with no background', () => {
+    const css = readFileSync(join(__dirname, 'Tile.css'), 'utf8');
+    const root = css.match(/\.mds-tile\.mds-tile--empty \{[^}]*\}/s)?.[0] ?? '';
+    expect(root).toContain('background: none');
+    expect(root).toContain('var(--mds-border-money-tile-empty) dashed var(--mds-color-on-anchor-secondary)');
+    // the word's own trio rides the ghost word (brand-text in CSS)
+    const word = css.match(/\.mds-tile--empty \.mds-tile-ghost-word \{[^}]*\}/s)?.[0] ?? '';
+    expect(word).toContain('var(--mds-type-money-tile-ghost-size)');
+    expect(word).toContain('var(--mds-color-brand-text)');
+  });
+});

@@ -1,0 +1,160 @@
+{
+  "when": "2026-12-23 12:29:41",
+  "results": [
+    {
+      "engine": "chromium",
+      "component": "IconButton",
+      "step": "Enter",
+      "ok": true,
+      "detail": "toast='رجوع' (المتوقع «رجوع»)"
+    },
+    {
+      "engine": "chromium",
+      "component": "IconButton",
+      "step": "Space",
+      "ok": true,
+      "detail": "toast='رجوع' (المتوقع «رجوع»)"
+    },
+    {
+      "engine": "chromium",
+      "component": "IconButton",
+      "step": "mouse-once",
+      "ok": true,
+      "detail": "mouse toast='رجوع'"
+    },
+    {
+      "engine": "chromium",
+      "component": "IconButton",
+      "step": "mouse-single",
+      "ok": true,
+      "detail": "second mouse click toast='رجوع'"
+    },
+    {
+      "engine": "chromium",
+      "component": "ObjectRow",
+      "step": "Enter",
+      "ok": true,
+      "detail": "sheets 4->5"
+    },
+    {
+      "engine": "chromium",
+      "component": "ObjectRow",
+      "step": "Space",
+      "ok": true,
+      "detail": "sheets 4->5"
+    },
+    {
+      "engine": "chromium",
+      "component": "Chip",
+      "step": "Enter",
+      "ok": true,
+      "detail": "aria-pressed 'true'->'false'"
+    },
+    {
+      "engine": "chromium",
+      "component": "Chip",
+      "step": "Space",
+      "ok": true,
+      "detail": "aria-pressed 'false'->'true'"
+    },
+    {
+      "engine": "chromium",
+      "component": "Button",
+      "step": "Enter",
+      "ok": true,
+      "detail": "toast='حُفظت الحركة' (المتوقع «حُفظت الحركة»)"
+    },
+    {
+      "engine": "chromium",
+      "component": "Button",
+      "step": "Space",
+      "ok": true,
+      "detail": "toast='حُفظت الحركة' (المتوقع «حُفظت الحركة»)"
+    },
+    {
+      "engine": "chromium",
+      "component": "LongPress",
+      "step": "hold600-clear",
+      "ok": true,
+      "detail": "'11.000' → long-press backspace → '' (≠'11.00' يعني onPress لم يُنادَ)"
+    },
+    {
+      "engine": "webkit",
+      "component": "IconButton",
+      "step": "Enter",
+      "ok": true,
+      "detail": "toast='رجوع' (المتوقع «رجوع»)"
+    },
+    {
+      "engine": "webkit",
+      "component": "IconButton",
+      "step": "Space",
+      "ok": true,
+      "detail": "toast='رجوع' (المتوقع «رجوع»)"
+    },
+    {
+      "engine": "webkit",
+      "component": "IconButton",
+      "step": "mouse-once",
+      "ok": true,
+      "detail": "mouse toast='رجوع'"
+    },
+    {
+      "engine": "webkit",
+      "component": "IconButton",
+      "step": "mouse-single",
+      "ok": true,
+      "detail": "second mouse click toast='رجوع'"
+    },
+    {
+      "engine": "webkit",
+      "component": "ObjectRow",
+      "step": "Enter",
+      "ok": true,
+      "detail": "sheets 4->5"
+    },
+    {
+      "engine": "webkit",
+      "component": "ObjectRow",
+      "step": "Space",
+      "ok": true,
+      "detail": "sheets 4->5"
+    },
+    {
+      "engine": "webkit",
+      "component": "Chip",
+      "step": "Enter",
+      "ok": true,
+      "detail": "aria-pressed 'true'->'false'"
+    },
+    {
+      "engine": "webkit",
+      "component": "Chip",
+      "step": "Space",
+      "ok": true,
+      "detail": "aria-pressed 'false'->'true'"
+    },
+    {
+      "engine": "webkit",
+      "component": "Button",
+      "step": "Enter",
+      "ok": true,
+      "detail": "toast='حُفظت الحركة' (المتوقع «حُفظت الحركة»)"
+    },
+    {
+      "engine": "webkit",
+      "component": "Button",
+      "step": "Space",
+      "ok": true,
+      "detail": "toast='حُفظت الحركة' (المتوقع «حُفظت الحركة»)"
+    },
+    {
+      "engine": "webkit",
+      "component": "LongPress",
+      "step": "hold600-clear",
+      "ok": true,
+      "detail": "'11.000' → long-press backspace → '' (≠'11.00' يعني onPress لم يُنادَ)"
+    }
+  ],
+  "fails": 0
+}

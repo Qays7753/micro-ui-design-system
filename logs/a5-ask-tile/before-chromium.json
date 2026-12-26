@@ -1,0 +1,38 @@
+{
+ "chromium/w360": {
+  "w": 360,
+  "flightStart": {
+   "layerUp": true,
+   "anchorMark": null,
+   "tileOpacity": "1"
+  },
+  "tileEnter": {
+   "layerUp": false,
+   "anchorMark": null,
+   "tileOpacity": "1"
+  },
+  "shots": [
+   "/home/z/my-project/micro-ui/logs/a5-ask-tile/shots/chromium-before-w360-flight-start.webp",
+   "/home/z/my-project/micro-ui/logs/a5-ask-tile/shots/chromium-before-w360-tile-enter.webp"
+  ],
+  "pageErrors": []
+ },
+ "chromium/w320": {
+  "w": 320,
+  "flightStart": {
+   "layerUp": true,
+   "anchorMark": null,
+   "tileOpacity": "1"
+  },
+  "tileEnter": {
+   "layerUp": false,
+   "anchorMark": null,
+   "tileOpacity": "1"
+  },
+  "shots": [
+   "/home/z/my-project/micro-ui/logs/a5-ask-tile/shots/chromium-before-w320-flight-start.webp",
+   "/home/z/my-project/micro-ui/logs/a5-ask-tile/shots/chromium-before-w320-tile-enter.webp"
+  ],
+  "pageErrors": []
+ }
+}

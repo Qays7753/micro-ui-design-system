@@ -79,3 +79,14 @@ describe('PriceTierTable market options (A9 — السوق 2.1.4 + القرار 
     expect(container.querySelector('.mds-money')).toBeTruthy();
   });
 });
+
+describe('143 (مراجعة الهاتف): the tier table is FIXED — two equal columns, never an edge escape', () => {
+  it('the table rule carries table-layout: fixed', () => {
+    const css = readFileSync(join(__dirname, 'PriceTierTable.css'), 'utf8');
+    // at 320@200% the auto layout preferred a ONE-LINE header («سعر الوحدة»
+    // unwrapped) and rendered the table 290 wide in a 288 line — 3px past
+    // the edge on webkit; fixed layout keeps the honest 50/50 and wraps
+    // the header at the big scale.
+    expect(css).toMatch(/\.mds-price-tier-table\s*\{[^}]*table-layout:\s*fixed/s);
+  });
+});

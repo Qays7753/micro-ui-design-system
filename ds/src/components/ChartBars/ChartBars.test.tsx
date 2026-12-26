@@ -193,7 +193,7 @@ describe('ChartBars (BATCH2-SPECS §8.1/8.2 + MANAGE 3.12)', () => {
   it('the sr name reads the incomplete triple (3.12 item 3)', () => {
     render(<ChartBars items={[{ label: '22/11', value: 5 }, { label: 'ب', value: 3, incomplete: true }]} />);
     const img = screen.getByRole('img');
-    expect(img.getAttribute('aria-label')).toContain('بيانات غير مكتملة');
+    expect(img.getAttribute('aria-label')).toContain('تسجيلك ناقص');
   });
 
   it('the scrub: a drag highlights the bar and its value badge (23.13)', () => {

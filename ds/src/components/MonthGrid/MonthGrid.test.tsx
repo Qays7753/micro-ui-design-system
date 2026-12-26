@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ar } from '../../i18n/ar';
 import { MonthGrid } from './MonthGrid';
 import { MonthGridStates } from './MonthGrid.states';
+import type { MonthGridFoldHandle } from './MonthGrid.types';
 
 afterEach(() => {
   cleanup();
@@ -574,5 +575,427 @@ describe('MonthGrid collapsible + collapsed (DESIGN-STANDARD-4.0 K3.2)', () => {
     const lastReduced = css.lastIndexOf('@media (prefers-reduced-motion: reduce)');
     const reducedBlock = css.slice(lastReduced, lastReduced + 400);
     expect(reducedBlock).toContain('transition: none');
+  });
+});
+
+describe('القرار 73أ (العين الجديدة): الشهر المضغوط — صفوف plain على درجة weekstrip-cell-44 فوق 360، و48 تحت (حراسة البعدين)', () => {
+  it('the plain strip compacts to 44 per row from 360 up — the same rung the collapsed week strip reads', () => {
+    // Measured before (390×844, the orders screen): the month block 314
+    // (names 24 + 5×48 + the 48 handle) and the selected day's first
+    // order ended at 760 of a 779 fold — 19px of luck, 7px on 384. The
+    // decision's compact month rides WeekStrip's own compact rung
+    // (size.weekstrip-cell-44) so the month and the collapsed week read
+    // one calendar system.
+    const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
+    expect(css).toMatch(
+      /@media \(min-width: 22\.5rem\) \{\s*\.mds-month-grid--plain \.mds-month-cell,[^}]*\.mds-month-grid--plain \.mds-month-cell-button,[^}]*\.mds-month-grid--plain \.mds-month-cell-static \{[^}]*min-height:\s*var\(--mds-size-weekstrip-cell-44\)/s,
+    );
+  });
+
+  it('the 320 guard: the plain strip keeps the touch-min 48 row below the media gate (a 41px-wide cell may not shrink on BOTH axes)', () => {
+    const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
+    // the compact rule lives ONLY inside the ≥22.5rem media block
+    const gate = css.indexOf('@media (min-width: 22.5rem)');
+    const before = css.slice(0, gate);
+    expect(before).not.toMatch(/\.mds-month-grid--plain \.mds-month-cell[^{]*\{[^}]*weekstrip-cell-44/s);
+    // the base cell rule (outside any media) still floors at touch-min
+    expect(before).toMatch(/\.mds-month-cell \{[^}]*min-height:\s*var\(--mds-size-touch-min\)/s);
+  });
+
+  it('the collapsed week strip keeps its OWN 56 rung — the compact month never touches it', () => {
+    const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
+    expect(css).toMatch(/\.mds-month-week--collapsed \{[^}]*var\(--mds-size-weekstrip-cell-56\)/s);
+  });
+});
+
+describe('MonthGrid collapseProgress — الطي المتتبع بالإصبع (البند 157، القرار 73أ)', () => {
+  /* November 2026 (rows: 1-7, 8-14, 15-21, 22-28, 29-30), the selected
+     day 16/11/2026 rides week 2 (15-21) — the anchor. The fold ladder
+     depth D=2: rank 0 = the two EDGE rows (0 and 4) fold first (the
+     reference's own mid frame: the rows clip and fade from BOTH edges
+     together), rank 1 = rows 1 and 3, and the anchor week never folds. */
+  const SELECTED = '16/11/2026';
+
+  it('0 and 1 are TODAY\'S anatomy exactly: no collapsing class, no fold plumbing on the rows', () => {
+    pinToday();
+    const { container: openTree } = render(
+      <MonthGrid month={NOVEMBER} mode="single" cellShape="plain" collapsible value={SELECTED} today="2026-11-27" collapseProgress={0} />,
+    );
+    const openGrid = openTree.querySelector('.mds-month-grid') as HTMLElement;
+    expect(openGrid.className).not.toContain('mds-month-grid--collapsing');
+    expect(openGrid.className).not.toContain('mds-month-grid--collapsed');
+    expect(openGrid.getAttribute('data-collapse-progress')).toBe('0');
+    expect(openTree.querySelectorAll('.mds-month-week')).toHaveLength(5);
+    expect(openTree.querySelector('.mds-month-week--anchor, .mds-month-week--folding, .mds-month-week--folded')).toBeNull();
+
+    const { container: shutTree } = render(
+      <MonthGrid month={NOVEMBER} mode="single" cellShape="plain" collapsible value={SELECTED} today="2026-11-27" collapseProgress={1} />,
+    );
+    const shutGrid = shutTree.querySelector('.mds-month-grid') as HTMLElement;
+    expect(shutGrid.className).toContain('mds-month-grid--collapsed');
+    expect(shutGrid.className).not.toContain('mds-month-grid--collapsing');
+    expect(shutGrid.getAttribute('data-collapse-progress')).toBe('1');
+    expect(shutTree.querySelectorAll('.mds-month-week')).toHaveLength(1);
+    expect(shutTree.querySelector('.mds-month-week--collapsed')).not.toBeNull();
+    expect(shutTree.querySelector('[data-day="16/11/2026"]')).not.toBeNull();
+  });
+
+  it('the mid ladder at 0.5: the far edge rows fully folded, the near rows open, the anchor week growing — all rows still mounted', () => {
+    pinToday();
+    const { container } = render(
+      <MonthGrid month={NOVEMBER} mode="single" cellShape="plain" collapsible value={SELECTED} today="2026-11-27" collapseProgress={0.5} />,
+    );
+    const grid = container.querySelector('.mds-month-grid') as HTMLElement;
+    expect(grid.className).toContain('mds-month-grid--collapsing');
+    expect(grid.className).not.toContain('mds-month-grid--collapsed');
+    expect(grid.style.getPropertyValue('--mds-month-progress')).toBe('0.5');
+    const rows = Array.from(container.querySelectorAll('.mds-month-week'));
+    expect(rows).toHaveLength(5);
+    expect(rows[0].className).toContain('mds-month-week--folded');
+    expect(rows[4].className).toContain('mds-month-week--folded');
+    expect(rows[1].className).not.toContain('mds-month-week--folding');
+    expect(rows[1].className).not.toContain('mds-month-week--folded');
+    expect(rows[3].className).not.toContain('mds-month-week--folding');
+    expect(rows[2].className).toContain('mds-month-week--anchor');
+    // the folded rows leave the tab order (visibility hidden), not unmounted ghosts
+    expect((rows[0] as HTMLElement).style.getPropertyValue('--mds-month-fold')).toBe('');
+  });
+
+  it('the partial rung at 0.25: the edge rows ride the fold fraction 0.5, the anchor keeps its seat', () => {
+    pinToday();
+    const { container } = render(
+      <MonthGrid month={NOVEMBER} mode="single" cellShape="plain" collapsible value={SELECTED} today="2026-11-27" collapseProgress={0.25} />,
+    );
+    const rows = Array.from(container.querySelectorAll('.mds-month-week'));
+    expect(rows[0].className).toContain('mds-month-week--folding');
+    expect((rows[0] as HTMLElement).style.getPropertyValue('--mds-month-fold')).toBe('0.5');
+    expect(rows[4].className).toContain('mds-month-week--folding');
+    expect((rows[4] as HTMLElement).style.getPropertyValue('--mds-month-fold')).toBe('0.5');
+    expect(rows[2].className).toContain('mds-month-week--anchor');
+    expect(rows[1].className).not.toContain('mds-month-week--folding');
+  });
+
+  it('the ladder obeys the clamp: 1.5 draws the strip, -0.5 draws the month', () => {
+    pinToday();
+    const { container: overTree } = render(
+      <MonthGrid month={NOVEMBER} mode="single" value={SELECTED} today="2026-11-27" collapsible collapseProgress={1.5} />,
+    );
+    expect(overTree.querySelectorAll('.mds-month-week')).toHaveLength(1);
+    expect(overTree.querySelector('.mds-month-grid')?.getAttribute('data-collapse-progress')).toBe('1');
+    const { container: underTree } = render(
+      <MonthGrid month={NOVEMBER} mode="single" value={SELECTED} today="2026-11-27" collapsible collapseProgress={-0.5} />,
+    );
+    expect(underTree.querySelectorAll('.mds-month-week')).toHaveLength(5);
+    expect(underTree.querySelector('.mds-month-grid')?.getAttribute('data-collapse-progress')).toBe('0');
+  });
+
+  it('the component does not own the gesture: the handle keeps the K3.2 host contract mid-fold', () => {
+    pinToday();
+    const onCollapsedChange = vi.fn();
+    const { container } = render(
+      <MonthGrid month={NOVEMBER} mode="single" cellShape="plain" collapsible collapsed={false} onCollapsedChange={onCollapsedChange}
+        value={SELECTED} today="2026-11-27" collapseProgress={0.5} />,
+    );
+    const handle = container.querySelector('.mds-month-collapse') as HTMLButtonElement;
+    // the SEMANTIC state stays the host's (false mid-drag) — the drawing is the progress's
+    expect(handle.getAttribute('aria-expanded')).toBe('true');
+    press(handle);
+    expect(onCollapsedChange).toHaveBeenCalledWith(true);
+  });
+
+  it('the CSS contract: the ladder rides tokens BY NAME — clip + fade on the folding rows, the anchor grows toward the strip, no raw px', () => {
+    const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
+    const start = css.indexOf('البند 157');
+    expect(start).toBeGreaterThan(0);
+    const section = css.slice(start);
+    // the folding row: height from the row rung, clip + fade — every value a token name
+    expect(section).toMatch(/--folding[^{]*\{[^}]*block-size:\s*calc\(var\(--mds-month-row-h[^)]*\)\s*\*\s*\(1 - var\(--mds-month-fold/s);
+    expect(section).toMatch(/--folding[^{]*\{[^}]*overflow: hidden/s);
+    expect(section).toMatch(/--folding[^{]*\{[^}]*opacity:\s*calc\(1 - var\(--mds-month-fold/s);
+    // the anchor grows toward WeekStrip's own rung — by name, never beyond it
+    expect(section).toMatch(/--anchor[^{]*\{[\s\S]*?min-block-size:\s*calc\([\s\S]*?var\(--mds-month-row-h\)[\s\S]*?var\(--mds-size-weekstrip-cell-56\)[\s\S]*?var\(--mds-month-progress\)[\s\S]*?\}/s);
+    // the folded row leaves the tab order and the layout
+    expect(section).toMatch(/--folded[^{]*\{[^}]*visibility:\s*hidden/s);
+    // the row rung itself: touch-min at large, WeekStrip's 44 for the plain strip from 360 up
+    expect(section).toMatch(/--mds-month-row-h:\s*var\(--mds-size-touch-min\)/);
+    expect(section).toMatch(/min-width: 22\.5rem[^}]*--collapsing[^{]*--plain[^{]*\{[^}]*--mds-month-row-h:\s*var\(--mds-size-weekstrip-cell-44\)/s);
+    // no internal motion anywhere in the tracked fold — the host's finger is the animation
+    expect(section).not.toContain('transition');
+    expect(section).not.toContain('animation');
+    expect(section).not.toMatch(/\b\d+px\b/);
+  });
+});
+
+/** MICRO-ORDERS-CALENDAR-1.0 — cellShape="tile" + the fold by clipping
+ *  (أ2/أ3/ب2/ب3/ج5). The fixed fold geometry: jsdom reports every
+ *  offsetHeight as 0, so the fold block pins the row rung (44 — the
+ *  tile cell's own) on the prototype for the measurements, exactly as
+ *  the browser would measure the live row. */
+describe('MonthGrid tile — MICRO-ORDERS-CALENDAR-1.0 (أ2/أ3)', () => {
+  it('the tile: the number at the top and the dot track ALWAYS reserved — every number on one line (أ2)', () => {
+    pinToday();
+    const { container } = render(
+      <MonthGrid month={NOVEMBER} mode="view" cellShape="tile" items={{ '20/11/2026': 2 }} />,
+    );
+    const day20 = container.querySelector('[data-day="20/11/2026"]') as HTMLElement;
+    const day21 = container.querySelector('[data-day="21/11/2026"]') as HTMLElement;
+    const tile20 = day20.querySelector('.mds-month-tile') as HTMLElement;
+    expect(tile20).not.toBeNull();
+    expect(tile20.querySelector('.mds-month-mark-number')?.textContent).toBe('20');
+    expect(tile20.querySelector('.mds-month-dots')).not.toBeNull();
+    // أ2: the track stays even without a dot — the number never shifts
+    expect(day21.querySelector('.mds-month-tile .mds-month-dots')).not.toBeNull();
+    expect(day21.querySelector('.mds-month-dot')).toBeNull();
+  });
+
+  it('ONE dot whatever the count — 9 orders draw one dot, in role.dot-attention for the late day (أ2/أ3)', () => {
+    pinToday();
+    const { container } = render(
+      <MonthGrid
+        month={NOVEMBER}
+        mode="view"
+        cellShape="tile"
+        items={{ '20/11/2026': { count: 9 }, '27/11/2026': { attention: true } }}
+      />,
+    );
+    const day20 = container.querySelector('[data-day="20/11/2026"]') as HTMLElement;
+    expect(day20.querySelectorAll('.mds-month-dot')).toHaveLength(1);
+    expect(day20.querySelector('.mds-month-dots')?.className).not.toContain('mds-month-dots--attention');
+    const day27 = container.querySelector('[data-day="27/11/2026"]') as HTMLElement;
+    expect(day27.querySelectorAll('.mds-month-dot')).toHaveLength(1);
+    expect(day27.querySelector('.mds-month-dots')?.className).toContain('mds-month-dots--attention');
+  });
+
+  it('selected fills its tile brand-anchor, the number and dot on-anchor (أ3 state 4) — CSS contract', () => {
+    const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
+    expect(css).toMatch(/--tile \.mds-month-cell-button--selected \.mds-month-tile \{[^}]*var\(--mds-color-brand-anchor\)/s);
+    expect(css).toMatch(/--tile \.mds-month-cell-button--selected \.mds-month-tile \{[^}]*var\(--mds-color-on-anchor\)/s);
+    expect(css).toMatch(/--tile \.mds-month-cell-button--selected \.mds-month-dot \{[^}]*var\(--mds-color-on-anchor\)/s);
+  });
+
+  it('today rides the terracotta ring OUTSIDE the tile (state 5), staying when today is selected (state 6)', () => {
+    const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
+    expect(css).toMatch(
+      /--tile \.mds-month-cell-button--today \.mds-month-tile \{[^}]*box-shadow: 0 0 0 var\(--mds-border-signal-line\) var\(--mds-role-today-ring\)/s,
+    );
+    // state 6 needs no separate rule: the box-shadow and the fill ride
+    // different properties — both draw at once
+    pinToday();
+    const { container } = render(
+      <MonthGrid month={NOVEMBER} mode="single" cellShape="tile" value="27/11/2026" today="2026-11-27" />,
+    );
+    const both = container.querySelector('[data-day="27/11/2026"]') as HTMLElement;
+    expect(both.className).toContain('mds-month-cell-button--today');
+    expect(both.className).toContain('mds-month-cell-button--selected');
+  });
+
+  it('the press states ride surface-pressed / brand-anchor-pressed (state 9) and the focus ring INSIDE the tile (state 10)', () => {
+    const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
+    expect(css).toMatch(/--tile \.mds-month-cell-button--pressed \.mds-month-tile,[^{]*\{[^}]*var\(--mds-role-pressed-on-surface\)/s);
+    expect(css).toMatch(/--selected\.mds-month-cell-button--pressed \.mds-month-tile,[^{]*\{[^}]*var\(--mds-role-pressed-on-anchor\)/s);
+    expect(css).toMatch(
+      /--tile \.mds-month-cell-button:focus-visible \.mds-month-tile \{[^}]*outline-offset: calc\(-1 \* var\(--mds-border-focus-ring-offset\)\)/s,
+    );
+  });
+
+  it('the adjacent-month days of the selected week render their own numbers gray at the fold\'s opacity; every other out-of-month cell is NOTHING (أ3 states 7/8)', () => {
+    pinToday();
+    const { container } = render(
+      <MonthGrid month="12/2026" mode="single" cellShape="tile" value="31/12/2026" today="2026-12-22" />,
+    );
+    // the selected week (the last): 27–31/12 + 1–2/1/2027 — seven tiles
+    const jan1 = container.querySelector('[data-day="01/01/2027"]') as HTMLElement;
+    const jan2 = container.querySelector('[data-day="02/01/2027"]') as HTMLElement;
+    expect(jan1).not.toBeNull();
+    expect(jan1.textContent).toContain('1');
+    expect(jan1.className).toContain('mds-month-cell-button--adjacent');
+    expect(jan2.className).toContain('mds-month-cell-button--adjacent');
+    // the first week's 29–30/11 are NOT the anchor: no tile, no number, no touch (state 8)
+    const nov30 = container.querySelector('[data-day="30/11/2026"]');
+    expect(nov30).toBeNull();
+    const firstRow = container.querySelector('.mds-month-week') as HTMLElement;
+    expect((firstRow.children[0] as HTMLElement).className).toContain('mds-month-cell--empty');
+    // the CSS contract: gray at the fold's own opacity, not touchable
+    // except at the full fold (ب2)
+    const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
+    expect(css).toMatch(/--tile \.mds-month-cell-button--adjacent \{[^}]*var\(--mds-color-text-secondary\)/s);
+    expect(css).toMatch(/--tile \.mds-month-cell-button--adjacent \{[^}]*opacity: var\(--mds-month-p, 0\)/s);
+    expect(css).toMatch(/--tile\[data-fold-week\] \.mds-month-cell-button--adjacent \{[^}]*pointer-events: auto/s);
+  });
+
+  it('the tile\'s cell name: the date, the weekday, today, «مختار», the orders count, and the late word (ج5)', () => {
+    pinToday();
+    const { container } = render(
+      <MonthGrid
+        month={NOVEMBER}
+        mode="single"
+        cellShape="tile"
+        value="27/11/2026"
+        today="2026-11-27"
+        items={{ '27/11/2026': { attention: true, count: 9 } }}
+      />,
+    );
+    const day27 = container.querySelector('[data-day="27/11/2026"]') as HTMLButtonElement;
+    expect(day27.getAttribute('aria-label'))
+      .toBe('27 تشرين الثاني، جمعة، اليوم، مختار، 9 طلبات، فيه طلبات متأخرة');
+  });
+
+  it('the fold handle: a real button named by the standard, the 24 zone — and NOTHING below the fold edge (أ1-5/ب3-2)', () => {
+    pinToday();
+    const onToggle = vi.fn();
+    const { container } = render(
+      <MonthGrid month={NOVEMBER} mode="single" cellShape="tile" onToggle={onToggle} today="2026-11-27" />,
+    );
+    const handle = container.querySelector('.mds-month-collapse') as HTMLButtonElement;
+    expect(handle.tagName).toBe('BUTTON');
+    expect(handle.getAttribute('aria-label')).toBe('اطوِ إلى أسبوع');
+    expect(handle.getAttribute('aria-expanded')).toBe('true');
+    press(handle);
+    expect(onToggle).toHaveBeenCalledTimes(1);
+    const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
+    expect(css).toMatch(/--tile \.mds-month-collapse \{[^}]*block-size: var\(--mds-space-24\)/s);
+    // ب3-2 — the ROOT clips at the fold edge (the handle's translated
+    // hairline = root height − c): what sits below paints nothing and
+    // catches no touch at every fold degree — the week mode's void fix.
+    expect(css).toMatch(/--tile \{[^}]*clip-path: inset\(0 0 var\(--mds-month-clip, 0\) 0\)/s);
+    // NO continuation below the fold edge: the owner's elementFromPoint
+    // ruling — the day title's middle stays the title's own hits, so the
+    // old invisible 24 extension under the handle is GONE by design.
+    expect(css).not.toMatch(/collapse--fold::after/s);
+    // the root reserves the handle zone's height (ب3-2: the full month stays)
+    expect(css).toMatch(/\.mds-month-grid--tile \{[^}]*padding-block-end: var\(--mds-space-24\)/s);
+  });
+
+  it('the fold API: setFold writes the clip, the ratio, the shared shift and the handle\'s shift; data-fold-week and the handle\'s aria flip at the full fold (ب2/ج5)', () => {
+    pinToday();
+    const heightSpy = vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(44);
+    try {
+      const foldRef: { current: MonthGridFoldHandle | null } = { current: null };
+      const view = render(
+        <MonthGrid
+          month={NOVEMBER}
+          mode="single"
+          cellShape="tile"
+          value="27/11/2026"
+          today="2026-11-27"
+          foldRef={foldRef}
+        />,
+      );
+      const container = view.container;
+      const root = container.querySelector('.mds-month-grid') as HTMLElement;
+      const handle = foldRef.current!;
+      // November 2026: 5 weeks → D = 4 × 44 = 176; the selected 27/11 sits in row 3
+      expect(handle.foldDistance()).toBe(176);
+      handle.setFold(88);
+      expect(root.style.getPropertyValue('--mds-month-clip')).toBe('88px');
+      expect(root.style.getPropertyValue('--mds-month-p')).toBe('0.5');
+      expect(root.style.getPropertyValue('--mds-month-shift')).toBe('-66px');
+      expect(root.style.getPropertyValue('--mds-month-handle-shift')).toBe('-88px');
+      expect(root.hasAttribute('data-fold-week')).toBe(false);
+      const handleEl = container.querySelector('.mds-month-collapse') as HTMLElement;
+      expect(handleEl.getAttribute('aria-label')).toBe('اطوِ إلى أسبوع');
+      expect(handleEl.getAttribute('aria-expanded')).toBe('true');
+      handle.setFold(176);
+      expect(root.hasAttribute('data-fold-week')).toBe(true);
+      expect(handle.isFolded()).toBe(true);
+      expect(handleEl.getAttribute('aria-label')).toBe('اعرض الشهر كاملاً');
+      expect(handleEl.getAttribute('aria-expanded')).toBe('false');
+      // the clamp: beyond D draws D, and below 0 draws 0
+      handle.setFold(999);
+      expect(root.style.getPropertyValue('--mds-month-clip')).toBe('176px');
+      handle.setFold(-10);
+      expect(root.style.getPropertyValue('--mds-month-clip')).toBe('0px');
+      expect(handle.root()).toBe(root);
+
+      /* Coordinator point 3: the month changes while the fold holds —
+       * 12/2026 (5 weeks, D 176) folded to the week, then 2/2026 (4
+       * weeks, D 132). The grid re-renders with the new geometry and the
+       * LAST drawn fold re-draws CLAMPED to the new D in the same
+       * commit (م3: no half fold) — not the stale clip of the month
+       * that just left. */
+      handle.setFold(176);
+      expect(root.style.getPropertyValue('--mds-month-clip')).toBe('176px');
+      view.rerender(
+        <MonthGrid
+          month="02/2026"
+          mode="single"
+          cellShape="tile"
+          value="01/02/2026"
+          today="2026-11-27"
+          foldRef={foldRef}
+        />,
+      );
+      const rootAfter = foldRef.current!.root() as HTMLElement;
+      expect(foldRef.current!.foldDistance()).toBe(132);
+      expect(rootAfter.style.getPropertyValue('--mds-month-clip')).toBe('132px');
+      // still the week fold — data-fold-week holds (no half fold)
+      expect(foldRef.current!.isFolded()).toBe(true);
+      // and the growth the other way: 1/2027 (6 weeks, D 220) — the
+      // drawn clip re-clamps to the last drawn px (132 → mid fold of
+      // the taller month), the drawn state consistent with what was
+      // last on screen
+      view.rerender(
+        <MonthGrid
+          month="01/2027"
+          mode="single"
+          cellShape="tile"
+          value="15/01/2027"
+          today="2026-11-27"
+          foldRef={foldRef}
+        />,
+      );
+      expect(foldRef.current!.foldDistance()).toBe(220);
+      const rootJan = foldRef.current!.root() as HTMLElement;
+      expect(rootJan.style.getPropertyValue('--mds-month-clip')).toBe('132px');
+      expect(foldRef.current!.isFolded()).toBe(false);
+      // the anchor row change (the selection moved to 15/1's row 2)
+      // re-draws the shared shift with the new anchor:
+      // 132/220 = 0.6 → −0.6 × 2 × 44 = −52.8
+      expect(rootJan.style.getPropertyValue('--mds-month-shift')).toBe('-52.8px');
+    } finally {
+      heightSpy.mockRestore();
+    }
+  });
+
+  it('the arrow walk skips the adjacent days outside the week fold and reaches them at the full fold (ج5/م4)', () => {
+    pinToday();
+    const heightSpy = vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(44);
+    try {
+      const foldRef: { current: MonthGridFoldHandle | null } = { current: null };
+      const { container } = render(
+        <MonthGrid month="12/2026" mode="single" cellShape="tile" value="31/12/2026" today="2026-12-22" foldRef={foldRef} />,
+      );
+      const root = container.querySelector('.mds-month-grid') as HTMLElement;
+      const dec31 = container.querySelector('[data-day="31/12/2026"]') as HTMLElement;
+      const jan1 = container.querySelector('[data-day="01/01/2027"]') as HTMLElement;
+      dec31.focus();
+      // at the open month the adjacent 1/1 is outside the walk — the focus stays
+      fireEvent.keyDown(root, { key: 'ArrowLeft' });
+      expect(document.activeElement).toBe(dec31);
+      // at the full fold the same key lands on it — «و1 و2 من يناير رماديان ويُضغطان» (م4)
+      foldRef.current!.setFold(176);
+      dec31.focus();
+      fireEvent.keyDown(root, { key: 'ArrowLeft' });
+      expect(document.activeElement).toBe(jan1);
+    } finally {
+      heightSpy.mockRestore();
+    }
+  });
+
+  it('the fold\'s CSS contract: the clip on the static body, the one shared shift on the week rows, no transition on the finger-driven handle (ب3-2/ب3-6)', () => {
+    const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
+    const start = css.indexOf('MICRO-ORDERS-CALENDAR-1.0');
+    const end = css.indexOf('K3.2 — the collapse');
+    const section = css.slice(start, end);
+    expect(section).toMatch(/--tile \.mds-month-body--fold \{[^}]*clip-path: inset\(0 0 var\(--mds-month-clip, 0\) 0\)/s);
+    expect(section).toMatch(/--tile \.mds-month-week \{[^}]*transform: translateY\(var\(--mds-month-shift, 0\)\)/s);
+    expect(section).toMatch(/--tile \.mds-month-collapse \{[^}]*transition: none/s);
+    expect(section).toMatch(/--tile \.mds-month-collapse \{[^}]*transform: translateY\(var\(--mds-month-handle-shift, 0\)\)/s);
+    // the tile itself: the cell minus 2 a side, radius.sm on surface — no border, no shadow
+    expect(section).toMatch(/--tile \.mds-month-tile \{[^}]*margin: var\(--mds-space-2\)/s);
+    expect(section).toMatch(/--tile \.mds-month-tile \{[^}]*border-radius: var\(--mds-radius-sm\)/s);
+    expect(section).toMatch(/--tile \.mds-month-tile \{[^}]*background-color: var\(--mds-color-surface\)/s);
+    // no raw px in the tile section — every size rides its token
+    expect(section).not.toMatch(/\b\d+px\b/);
   });
 });

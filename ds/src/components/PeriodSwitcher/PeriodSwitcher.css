@@ -165,3 +165,43 @@
     animation: none;
   }
 }
+
+/* ── placement="card" (MICRO-FINANCE-WEEK-1.0 §2.1 — القرار 89):
+      رأس بطاقة «هذا الأسبوع» في «المالية»: سطران في البداية (العنوان
+      الكبير والسطر التحتاني) والسهمان في النهاية. بلا أرضية السطر
+      الواحد 48 — ارتفاع الرأس من محتواه، والسهمان يحملان أرضية اللمس
+      بأناتوميا الخاص بهما. التبديل key=النص يعيد حركة التلاشي
+      (motion.fade) كما في تسمية السطر. */
+.mds-period-switcher--card {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  min-height: 0;
+  gap: var(--mds-space-4);
+}
+
+.mds-period-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-2);
+  flex: 1 1 auto;
+  min-width: 0;
+  /* السهمان بجانب الرأس لا تحته: الرأس يملأ البداية والسهمان
+     النهاية — بلا حشوة عمودية: ارتفاع الجذر من سطري الرأس وحدهما
+     (والسهمان 48 بطبيعتها) فلا يتجاوز أرضية السطر 48 (بوابة
+     ds-measure تقيس الجذر). */
+}
+
+.mds-period-card-title {
+  color: var(--mds-color-text-primary);
+}
+
+.mds-period-card-sub {
+  color: var(--mds-color-text-secondary);
+  /* ع11 (فحص المكوّنات 25/12/2026): حُذف direction: ltr — كان يعكس
+     ترتيب القطع («22 إلى 28/11» يظهر معكوساً: الرقم الأول في الجهة
+     الخطأ) ويحاذي السطر التحتاني من اليسار بينما العنوان يبدأ من
+     اليمين. عزل R3 (IsolatedText) يعزل كل تاريخ وحده (bdi dir=ltr)
+     فلا ينقلب رقم، والكلمة العربية تبقى في مجرى القراءة — والسطر
+     يرث اتجاه الصفحة فيحاذي عنوانه. الأرقام متساوية العرض (ج7). */
+  font-variant-numeric: tabular-nums;
+}

@@ -87,4 +87,25 @@ describe('TransferRow §8-2 المصحّح (قياس المنسق عند 08ccf49
     // the movement rows' two-line clamp is MovementRow's alone).
     expect(css).not.toMatch(/--money-text \.mds-object-row-title/s);
   });
+
+  it('§6 (البند 192): hidden amounts — the composite circle rests gray (the root modifier beats the brand-signal base)', () => {
+    const { container } = render(
+      <AmountVisibilityProvider hidden>
+        <TransferRow from="المحفظة" to="الصندوق" value="250" />
+      </AmountVisibilityProvider>,
+    );
+    expect(container.querySelector('.mds-transfer-row--amounts-hidden')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'TransferRow.css'), 'utf8');
+    // 13.34 (جولة WebKit 26/12/2026): لون الإشارة صار على الـsvg نفسه لا
+    // على الحاوية — الحاوية الملونة تُحصى موضعين (span + svg الوارث)
+    // والقرار 85 §3 يرسم دائرة واحدة مركّبة، فالوحدة واحدة مفتاحها
+    // الـsvg. الترتيب نفسه يُحرس: الأساس قبل المخفي فيغلب الإخفاء.
+    const baseIdx = css.indexOf('.mds-transfer-row-icon > svg {');
+    const hiddenIdx = css.indexOf('.mds-transfer-row--amounts-hidden .mds-transfer-row-icon > svg');
+    expect(baseIdx).toBeGreaterThan(-1);
+    expect(hiddenIdx).toBeGreaterThan(baseIdx);
+    expect(css).toMatch(/\.mds-transfer-row--amounts-hidden \.mds-transfer-row-icon > svg\s*\{[^}]*--mds-color-text-secondary/s);
+    // والحاوية نفسها بلا لون إشارة (وحدة واحدة لا موضعين)
+    expect(css).not.toMatch(/^\.mds-transfer-row-icon\s*\{[^}]*brand-signal/m);
+  });
 });

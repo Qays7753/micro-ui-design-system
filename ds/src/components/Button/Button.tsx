@@ -152,13 +152,16 @@ export function Button({
     .join(' ');
 
   return (
+    /* ف1: pressProps BEFORE rest — the caller's own onClick (if any) is
+       the single activation path for that instance and must win over the
+       hook's keyboard fallback (one press, one call). */
     <button
       ref={ref}
       id={id}
       style={style}
       data-ds-check="button"
-      {...rest}
       {...pressProps}
+      {...rest}
       type="button"
       className={classes}
       disabled={disabled}

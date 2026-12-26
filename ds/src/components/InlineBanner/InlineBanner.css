@@ -57,6 +57,13 @@
   color: var(--mds-color-status-info-fg);
 }
 
+/* conf98 رحلة الدخول: نغمة done (J13) — الشريط الأخضر
+   «خرجت. لا يظهر شيء من حسابك هنا.» بنمط info نفسه. */
+.mds-inline-banner--done {
+  background-color: var(--mds-color-status-done-bg);
+  color: var(--mds-color-status-done-fg);
+}
+
 /* ---- MANAGE §3.6 ---- */
 
 /* ن-خ21: the INLINE placement — a Surface in the page flow (the alert

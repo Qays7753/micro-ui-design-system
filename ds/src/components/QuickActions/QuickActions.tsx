@@ -313,11 +313,10 @@ function GridActions({
     // عمودين في نموذج الأقسام أصلاً). قاعدة الطي القديمة — قياس أعرض
     // اسم مختصر مقابل ميزانية العمود — كانت تُطبّق على الرسومات
     // فتنطوي الرئيسية عمودين وأربعة صفوف؛ تُركت لبلاطات الأيقونات
-    // وحدها (rows=2) كما كانت، والرسمة لا تدخلها أصلاً.
-    if (art) {
-      setCollapsed(false);
-      return;
-    }
+    // وحدها (rows=2) كما كانت، والرسمة لا تدخلها أصلاً — والحالة
+    // نفسها مستمدة عند الاستعمال (collapsed لا يُطبّق إلا بلا رسمة:
+    // ‏`!art && collapsed` أدناه) فلا كتابة حالة داخل الأثر أصلاً.
+    if (art) return;
     // #35 (DIAGNOSIS-PHONE): the OLD check measured the TILE's width —
     // the tile's width is an OUTPUT of this very decision (4 columns →
     // narrow tiles → collapse to 2 → wide tiles → back to 4…), so the
@@ -400,7 +399,9 @@ function GridActions({
   // MARKET 2.0 §1.4 (أمر المطابقة 26/12): الشبكتان المرسومتان ثابتتان
   // دائماً — 'home' أربعة في الصف في صفّين و'catalog' ثلاثة في الصف
   // (جدول النموذج نفسه) على كل عرض؛ الانهيار بلاطات الأيقونات وحدها.
-  const columns = collapsed
+  // الحالة مستمدة: القيمة المخزنة من عهد بلاطات الأيقونات لا تظهر على
+  // الشبكة المرسومة — `!art &&` يحجبها (لا كتابة حالة داخل الأثر).
+  const columns = !art && collapsed
     ? 2
     : art === 'catalog'
       ? 3

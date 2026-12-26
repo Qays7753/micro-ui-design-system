@@ -1,0 +1,185 @@
+{
+  "results": {
+    "chromium-320-f100": {
+      "heads": [
+        "اليوم",
+        "أمس"
+      ],
+      "headCounts": 0,
+      "markAll": "اجعل الكل مقروءاً",
+      "dots": 2,
+      "rows": 4,
+      "cards": 2,
+      "action": {
+        "touchH": 48,
+        "pillH": 40,
+        "sameLine": true
+      },
+      "mediaSize": 44,
+      "rowH": 198,
+      "rowOverflowX": false,
+      "lineClamp3": "3"
+    },
+    "chromium-320-f200": {
+      "heads": [
+        "اليوم",
+        "أمس"
+      ],
+      "headCounts": 0,
+      "markAll": "اجعل الكل مقروءاً",
+      "dots": 2,
+      "rows": 4,
+      "cards": 2,
+      "action": {
+        "touchH": 48,
+        "pillH": 40,
+        "sameLine": false
+      },
+      "mediaSize": 44,
+      "rowH": 536,
+      "rowOverflowX": false,
+      "lineClamp3": "3"
+    },
+    "chromium-360-f100": {
+      "heads": [
+        "اليوم",
+        "أمس"
+      ],
+      "headCounts": 0,
+      "markAll": "اجعل الكل مقروءاً",
+      "dots": 2,
+      "rows": 4,
+      "cards": 2,
+      "action": {
+        "touchH": 48,
+        "pillH": 40,
+        "sameLine": true
+      },
+      "mediaSize": 44,
+      "rowH": 170,
+      "rowOverflowX": false,
+      "lineClamp3": "3"
+    },
+    "chromium-360-f200": {
+      "heads": [
+        "اليوم",
+        "أمس"
+      ],
+      "headCounts": 0,
+      "markAll": "اجعل الكل مقروءاً",
+      "dots": 2,
+      "rows": 4,
+      "cards": 2,
+      "action": {
+        "touchH": 48,
+        "pillH": 40,
+        "sameLine": true
+      },
+      "mediaSize": 44,
+      "rowH": 388,
+      "rowOverflowX": false,
+      "lineClamp3": "3"
+    },
+    "chromium-decide": {
+      "actionsLeft": 2,
+      "results": [
+        "كل شيء سليم."
+      ],
+      "notes": [
+        "الجرس يفتحها: مجموعتان مثبتتان، والنقطة تنطفئ بعد القراءة.",
+        "وافقت. تأكد الحجز."
+      ]
+    },
+    "webkit-320-f100": {
+      "heads": [
+        "اليوم",
+        "أمس"
+      ],
+      "headCounts": 0,
+      "markAll": "اجعل الكل مقروءاً",
+      "dots": 2,
+      "rows": 4,
+      "cards": 2,
+      "action": {
+        "touchH": 48,
+        "pillH": 40,
+        "sameLine": true
+      },
+      "mediaSize": 44,
+      "rowH": 198,
+      "rowOverflowX": false,
+      "lineClamp3": "3"
+    },
+    "webkit-320-f200": {
+      "heads": [
+        "اليوم",
+        "أمس"
+      ],
+      "headCounts": 0,
+      "markAll": "اجعل الكل مقروءاً",
+      "dots": 2,
+      "rows": 4,
+      "cards": 2,
+      "action": {
+        "touchH": 48,
+        "pillH": 40,
+        "sameLine": false
+      },
+      "mediaSize": 44,
+      "rowH": 536,
+      "rowOverflowX": false,
+      "lineClamp3": "3"
+    },
+    "webkit-360-f100": {
+      "heads": [
+        "اليوم",
+        "أمس"
+      ],
+      "headCounts": 0,
+      "markAll": "اجعل الكل مقروءاً",
+      "dots": 2,
+      "rows": 4,
+      "cards": 2,
+      "action": {
+        "touchH": 48,
+        "pillH": 40,
+        "sameLine": true
+      },
+      "mediaSize": 44,
+      "rowH": 170,
+      "rowOverflowX": false,
+      "lineClamp3": "3"
+    },
+    "webkit-360-f200": {
+      "heads": [
+        "اليوم",
+        "أمس"
+      ],
+      "headCounts": 0,
+      "markAll": "اجعل الكل مقروءاً",
+      "dots": 2,
+      "rows": 4,
+      "cards": 2,
+      "action": {
+        "touchH": 48,
+        "pillH": 40,
+        "sameLine": true
+      },
+      "mediaSize": 44,
+      "rowH": 388,
+      "rowOverflowX": false,
+      "lineClamp3": "3"
+    },
+    "webkit-decide": {
+      "actionsLeft": 2,
+      "results": [
+        "كل شيء سليم."
+      ],
+      "notes": [
+        "الجرس يفتحها: مجموعتان مثبتتان، والنقطة تنطفئ بعد القراءة.",
+        "وافقت. تأكد الحجز."
+      ]
+    }
+  },
+  "problems": []
+}

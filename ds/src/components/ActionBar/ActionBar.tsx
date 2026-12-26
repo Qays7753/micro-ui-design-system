@@ -28,6 +28,7 @@ export function ActionBar({
   saveState,
   onSaveShown,
   disabled = false,
+  emphasis = 'primary',
   describedBy,
   caption,
   onRetry,
@@ -91,7 +92,12 @@ export function ActionBar({
         )
       ) : null}
       <Button
-        variant="primary"
+        /* «أدواتي» (MICRO-TOOLS-1.0 §1.2 item 1): emphasis=secondary
+           swaps the ONE action button's visual weight to Button's
+           secondary variant — the leadingContent profit line is the
+           hero of that bar, not «احفظ الحساب». Default primary keeps
+           every existing bar untouched. */
+        variant={emphasis === 'secondary' ? 'secondary' : 'primary'}
         onPress={onPress}
         loading={loading}
         saveState={saveState}

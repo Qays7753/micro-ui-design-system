@@ -27,7 +27,7 @@ import { getMoneyTexts } from '../../i18n/ar';
 import { useAmountVisibility } from '../../lib/amount-visibility';
 import { amountComparable, useValueSwap } from '../../motion/use-value-swap';
 import { usePress } from '../../lib/use-press';
-import type { ReactNode } from 'react';
+import { isValidElement, type ReactNode } from 'react';
 import type { MetricProps } from './Metric.types';
 import './Metric.css';
 
@@ -54,16 +54,22 @@ export function Metric({
 }: MetricProps) {
   const { isPressed, pressProps } = usePress({ onPress: () => onDismiss?.() });
   const { hidden: contextHidden } = useAmountVisibility();
+  // البند 191: a NODE value (a Money node) owns its own rendering — its
+  // meaning's color, its hiding (Money reads the context itself) and its
+  // swap; Metric's number machinery (cents split, swap layers, the
+  // Metric-side hidden block) applies to the STRING value alone.
+  const valueIsNode = isValidElement(value);
   // 23.22 (batch-2 1.3): the metric reads the context itself. Missing
   // values («—») are NOT hidden — they carry no amount to hide.
-  const hidden = contextHidden && value !== undefined && value !== null && !loading;
+  const hidden = contextHidden && !valueIsNode && value !== undefined && value !== null && !loading;
   // ح17 (A10): the swap arms only on a real value change after the first
   // paint, with the amount visible and not loading (the hidden round and
   // the skeleton own their own rendering). The old layer paints the
   // PREVIOUS raw string — the comparable only reads the direction.
-  const swap = useValueSwap<string | null | undefined>(amountComparable(value), {
-    enabled: !hidden && !loading,
-    raw: value,
+  const swapRaw = valueIsNode ? null : (value as string | null | undefined);
+  const swap = useValueSwap<string | null | undefined>(amountComparable(swapRaw), {
+    enabled: !hidden && !loading && !valueIsNode,
+    raw: swapRaw,
   });
   const classes = ['mds-metric', className].filter(Boolean).join(' ');
 
@@ -93,6 +99,13 @@ export function Metric({
             </span>
             <span className="mds-visually-hidden">{getMoneyTexts().hidden}</span>
           </>
+        ) : valueIsNode ? (
+          <>
+            {/* البند 191: the node value renders as-is — the host's Money
+                carries its own size, color, unit, hiding and swap. */}
+            {value}
+            {trailing ? <span className="mds-metric-unit">{trailing}</span> : null}
+          </>
         ) : (
           <>
             <span
@@ -111,7 +124,7 @@ export function Metric({
                 </span>
               ) : null}
               <span className="mds-metric-value mds-value-swap-new" key={`n${swap.n ?? 0}`}>
-                {renderMetricNumber(value)}
+                {renderMetricNumber(swapRaw)}
               </span>
               {swap.n !== null ? <span className="mds-value-swap-flash" key={`f${swap.n}`} /> : null}
             </span>

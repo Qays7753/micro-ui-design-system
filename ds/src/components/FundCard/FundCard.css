@@ -95,7 +95,7 @@
 /* القرار 85 §5: the badge rides the caption line's END — a breath
    before it, wrapping as one unit, never truncated. */
 .mds-fund-card-last .mds-status-badge {
-  margin-inline-start: var(--mds-space-2xs);
+  margin-inline-start: var(--mds-space-2);
 }
 
 .mds-fund-card-list {

@@ -1,0 +1,331 @@
+/**
+ * StartArt.css — لوحة الرسم في شاشات الدخول.
+ * الحركات منقولة كما هي من MICRO-START-journey.html. القيم داخل @keyframes
+ * بوحدات الرسم نفسه (viewBox)، فتكبر وتصغر معه.
+ */
+.mds-start-art {
+  position: relative;
+  box-sizing: border-box;
+  inline-size: 100%;
+  flex: none;
+  overflow: hidden;
+}
+
+.mds-start-art svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* ── الارتفاع ── */
+.mds-start-art--welcome {
+  block-size: var(--mds-size-start-art-welcome-h, 500px);
+}
+
+.mds-start-art--band {
+  block-size: var(--mds-size-start-art-h, 236px);
+}
+
+.mds-start-art--project {
+  block-size: var(--mds-size-start-art-project-h, 262px);
+}
+
+/* الشاشة الأقصر من 700 (size.start-short-viewport): شرط @media لا يقبل رمزاً. */
+@media (max-height: 699px) {
+  .mds-start-art--welcome {
+    block-size: var(--mds-size-start-art-welcome-short-h, 316px);
+  }
+
+  .mds-start-art--welcome.mds-start-art--space-banner {
+    block-size: var(--mds-size-start-art-welcome-banner-short-h, 304px);
+  }
+
+  .mds-start-art--band {
+    block-size: var(--mds-size-start-art-short-h, 160px);
+  }
+
+  .mds-start-art--project {
+    block-size: var(--mds-size-start-art-keyboard-short-h, 148px);
+  }
+
+  .mds-start-art--band.mds-start-art--space-three-cards {
+    block-size: var(--mds-size-start-art-three-cards-short-h, 116px);
+  }
+}
+
+/* ── الترحيب: سبعة أجزاء في شبكة 3 × 4 ── */
+.mds-start-art--tiles {
+  display: grid;
+  direction: ltr; /* ترتيب الأجزاء ثابت، لا ينقلب مع اتجاه الصفحة. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+}
+
+.mds-start-art-tile {
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: hidden;
+}
+
+.mds-start-art-tile--ask {
+  grid-area: 1 / 1 / span 1 / span 1;
+  background-color: var(--mds-color-brand-anchor, #0E3E46);
+}
+
+.mds-start-art-tile--products {
+  grid-area: 1 / 2 / span 2 / span 2;
+  background-color: var(--mds-color-brand-signal, #D97757);
+}
+
+.mds-start-art-tile--calendar {
+  grid-area: 2 / 1 / span 1 / span 1;
+  background-color: var(--mds-color-brand-data, #507F8B);
+}
+
+.mds-start-art-tile--delivery {
+  grid-area: 3 / 1 / span 1 / span 2;
+  background-color: var(--mds-color-art-sky, #E6EEF0);
+}
+
+.mds-start-art-tile--materials {
+  grid-area: 3 / 3 / span 2 / span 1;
+  background-color: var(--mds-color-brand-data, #507F8B);
+}
+
+.mds-start-art-tile--embroidery {
+  grid-area: 4 / 1 / span 1 / span 1;
+  background-color: var(--mds-color-art-cream, #F6E4D3);
+}
+
+.mds-start-art-tile--money {
+  grid-area: 4 / 2 / span 1 / span 1;
+  background-color: var(--mds-color-brand-logo, #164D59);
+}
+
+/* ── الرسوم الأخرى: إطار واحد بعرض الشاشة ── */
+.mds-start-art-frame {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.mds-start-art--account {
+  background-color: var(--mds-color-brand-data, #507F8B);
+}
+
+.mds-start-art--browser,
+.mds-start-art--project {
+  background-color: var(--mds-color-brand-signal, #D97757);
+}
+
+.mds-start-art--driver {
+  background-color: var(--mds-color-art-sky, #E6EEF0);
+}
+
+.mds-start-art--review {
+  background-color: var(--mds-color-brand-anchor, #0E3E46);
+}
+
+/* ── حركة الترحيب: دورة 10 ثوانٍ. المنتجات، ثم الموعد، ثم الطرد إلى الدبوس، ثم النقود ── */
+@keyframes mds-start-art-bar {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(.45); }
+}
+
+@keyframes mds-start-art-star {
+  0%, 70%, 100% { transform: none; }
+  85% { transform: scale(.6) rotate(45deg); }
+}
+
+@keyframes mds-start-art-product {
+  0%, 3% { transform: none; }
+  6% { transform: translateY(-9px); }
+  10%, 100% { transform: none; }
+}
+
+@keyframes mds-start-art-day {
+  0%, 40%, 100% { transform: none; }
+  43% { transform: scale(.82); }
+  47% { transform: scale(1.14); }
+  51% { transform: none; }
+}
+
+@keyframes mds-start-art-tick {
+  0%, 40% { stroke-dashoffset: 0; }
+  40.01%, 45% { stroke-dashoffset: 14; }
+  51%, 100% { stroke-dashoffset: 0; }
+}
+
+@keyframes mds-start-art-parcel {
+  0%, 56% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  71% { transform: translateX(-116px); opacity: 1; }
+  74% { transform: translateX(-126px) scale(.7); opacity: 0; }
+  74.01% { transform: translateX(100px); opacity: 1; animation-timing-function: cubic-bezier(.1, .8, .2, 1); }
+  84%, 100% { transform: none; opacity: 1; }
+}
+
+@keyframes mds-start-art-pin {
+  0%, 71% { transform: none; }
+  73% { transform: scale(1.08, .9); }
+  76% { transform: translateY(-9px); }
+  79% { transform: none; }
+  81% { transform: translateY(-3px); }
+  83%, 100% { transform: none; }
+}
+
+@keyframes mds-start-art-box {
+  0%, 4% { transform: none; opacity: 1; }
+  8% { transform: translateY(-10px); opacity: 0; }
+  14% { transform: translateY(-26px); opacity: 0; animation-timing-function: cubic-bezier(.5, 0, .8, .4); }
+  19% { transform: none; opacity: 1; }
+  21% { transform: translateY(-3px); }
+  23%, 100% { transform: none; opacity: 1; }
+}
+
+@keyframes mds-start-art-drop {
+  0%, 82% { transform: none; opacity: 1; }
+  84% { transform: none; opacity: 0; }
+  84.01% { transform: translateY(-24px); opacity: 0; animation-timing-function: cubic-bezier(.5, 0, .8, .4); }
+  90% { transform: none; opacity: 1; }
+  92% { transform: translateY(-3px); }
+  94%, 100% { transform: none; opacity: 1; }
+}
+
+.mds-start-art-bar,
+.mds-start-art-star,
+.mds-start-art-day {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mds-start-art-bar {
+  animation: mds-start-art-bar var(--mds-motion-start-art-voice, 1500ms) ease-in-out infinite;
+}
+
+.mds-start-art-bar--1 { animation-delay: calc(-1 * var(--mds-motion-start-art-voice-step, 300ms)); }
+.mds-start-art-bar--2 { animation-delay: calc(-2 * var(--mds-motion-start-art-voice-step, 300ms)); }
+.mds-start-art-bar--3 { animation-delay: calc(-3 * var(--mds-motion-start-art-voice-step, 300ms)); }
+.mds-start-art-bar--4 { animation-delay: calc(-4 * var(--mds-motion-start-art-voice-step, 300ms)); }
+
+.mds-start-art-star {
+  animation: mds-start-art-star var(--mds-motion-start-art-star, 5000ms) ease-in-out infinite;
+}
+
+.mds-start-art-star--2 { animation-delay: calc(-1 * var(--mds-motion-start-art-star-offset, 2000ms)); }
+
+.mds-start-art-product {
+  animation: mds-start-art-product var(--mds-motion-start-art-welcome-cycle, 10000ms) ease-in-out infinite;
+}
+
+.mds-start-art-product--2 { animation-delay: calc(1 * var(--mds-motion-duration-sm, 200ms)); }
+.mds-start-art-product--3 { animation-delay: calc(2 * var(--mds-motion-duration-sm, 200ms)); }
+.mds-start-art-product--4 { animation-delay: calc(3 * var(--mds-motion-duration-sm, 200ms)); }
+.mds-start-art-product--5 { animation-delay: calc(4 * var(--mds-motion-duration-sm, 200ms)); }
+.mds-start-art-product--6 { animation-delay: calc(5 * var(--mds-motion-duration-sm, 200ms)); }
+
+.mds-start-art-day {
+  animation: mds-start-art-day var(--mds-motion-start-art-welcome-cycle, 10000ms) ease-in-out infinite;
+}
+
+.mds-start-art-tick {
+  stroke-dasharray: 14;
+  animation: mds-start-art-tick var(--mds-motion-start-art-welcome-cycle, 10000ms) linear infinite;
+}
+
+.mds-start-art-parcel {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: mds-start-art-parcel var(--mds-motion-start-art-welcome-cycle, 10000ms) linear infinite;
+}
+
+.mds-start-art-pin {
+  transform-origin: 52px 109px;
+  animation: mds-start-art-pin var(--mds-motion-start-art-welcome-cycle, 10000ms) ease-in-out infinite;
+}
+
+.mds-start-art-box {
+  animation: mds-start-art-box var(--mds-motion-start-art-welcome-cycle, 10000ms) linear var(--mds-motion-start-art-box-delay, 1500ms) infinite;
+}
+
+.mds-start-art-drop {
+  animation: mds-start-art-drop var(--mds-motion-start-art-welcome-cycle, 10000ms) linear infinite;
+}
+
+/* ── حركة الرسوم الأخرى ── */
+@keyframes mds-start-art-key {
+  0%, 100% { transform: none; }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes mds-start-art-arrow {
+  0%, 60%, 100% { transform: none; }
+  80% { transform: translateX(7px); }
+}
+
+@keyframes mds-start-art-road {
+  to { transform: translateX(42px); }
+}
+
+@keyframes mds-start-art-wheel {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes mds-start-art-car {
+  0%, 100% { transform: none; }
+  50% { transform: translateY(-1.2px); }
+}
+
+@keyframes mds-start-art-hand {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes mds-start-art-item {
+  0%, 3% { transform: none; }
+  8% { transform: translateY(-8px); }
+  14%, 100% { transform: none; }
+}
+
+.mds-start-art-key {
+  animation: mds-start-art-key var(--mds-motion-start-art-key, 4000ms) ease-in-out infinite;
+}
+
+.mds-start-art-arrow {
+  animation: mds-start-art-arrow var(--mds-motion-start-art-arrow, 2400ms) ease-in-out infinite;
+}
+
+.mds-start-art-road {
+  animation: mds-start-art-road var(--mds-motion-start-art-wheel, 900ms) linear infinite;
+}
+
+.mds-start-art-wheel {
+  animation: mds-start-art-wheel var(--mds-motion-start-art-wheel, 900ms) linear infinite;
+}
+
+.mds-start-art-car {
+  animation: mds-start-art-car var(--mds-motion-start-art-bump, 500ms) ease-in-out infinite;
+}
+
+.mds-start-art-hand {
+  transform-origin: 268px 166px;
+  animation: mds-start-art-hand var(--mds-motion-start-art-clock, 8000ms) linear infinite;
+}
+
+.mds-start-art-item {
+  animation: mds-start-art-item var(--mds-motion-start-art-items, 7000ms) ease-in-out infinite;
+}
+
+.mds-start-art-item--2 { animation-delay: calc(1 * var(--mds-motion-duration-sm, 200ms)); }
+.mds-start-art-item--3 { animation-delay: calc(2 * var(--mds-motion-duration-sm, 200ms)); }
+.mds-start-art-item--4 { animation-delay: calc(3 * var(--mds-motion-duration-sm, 200ms)); }
+.mds-start-art-item--5 { animation-delay: calc(4 * var(--mds-motion-duration-sm, 200ms)); }
+.mds-start-art-item--6 { animation-delay: calc(5 * var(--mds-motion-duration-sm, 200ms)); }
+
+/* ── التوقف ── */
+.mds-start-art--paused svg * {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-start-art svg * {
+    animation: none;
+  }
+}

@@ -18,6 +18,9 @@ import type {
   SimNotification,
   SimRole,
 } from '../data/types';
+/* البند 212ج: استيراد الأنواع بimport type بدل شروح import() داخلية
+   (consistent-type-imports) — الأنواع وحدها فلا دورة تشغيل. */
+import type { PaymentOccurrence, PaymentSchedule } from './paymentSchedule';
 import type { AskResult } from '../ask/types';
 import type { Booking, BookingDriver } from '../data/bookings';
 import type { Product } from '../data/products';
@@ -63,6 +66,11 @@ export type Screen =
   | 'finance' // المالية
   | 'orders' // الطلبات — القائمة والتقويم طريقتا عرض لنفس الشاشة (بند 1)
   | 'movements' // الحركات — المجموعة الكاملة (10.2 (3))، شاشة فرعية من المالية
+  | 'funds' // الصناديق (MICRO-FUNDS — خلف MONEY_NEXT_READY، شاشة فرعية من المالية)
+  // المساعدة وقص الصورة (MICRO-HELP-PHOTO-INSTALL — خلف PANEL_NEXT_READY)
+  | 'help' // المساعدة (H01/H02)
+  | 'cropProject' // قص صورة المشروع — مربع (H03)
+  | 'cropPerson' // قص صورتك — دائرة (H04)
   | 'delivery' // التوصيل
   | 'settingsProject' // إعدادات المشروع (P-11 — ACCOUNT-PANEL-1.0 §6)
   | 'settingsApp' // إعدادات التطبيق (ACCOUNT-PANEL-1.0 §6)
@@ -123,7 +131,8 @@ export type Screen =
   | 'usageChoice' // كيف تريد استعمال Micro؟ (G-01 — المستخدم الجديد)
   | 'notificationsSetup' // فعّل الإشعارات وجرّبها (G-05 — الإعدادات)
   | 'quickProject' // مشروع جديد بسرعة (V-04 — مستخدم بلا مشروع)
-  | 'drivers'; // السائقون (المراجع)
+  | 'drivers' // السائقون (المراجع)
+  | 'notifications'; // صفحة الإشعارات الكاملة (micro-r4/1 §1 — خلف NOTIFY_ORDERS_NEXT_READY، أمر المالك 26/12)
 
 /**
  * قرار 21 (سوق v1 — الجزء 5): شاشات تصفح السوق التي يبقى فيها شريط
@@ -236,6 +245,10 @@ export interface UiState {
   /** M7/ح26 — الوصل المعلّق: الحفظ يسجّله، وLandedWatcher يفعّله لحظة
    *  onClosed (ت11 الجديد: بعد onSaveShown ثم إغلاق الورقة). */
   landPending: LandState | null;
+  /** V05 (MICRO-EDIT-MOVEMENT — خلف MONEY_NEXT_READY): حركة أُلغيت
+   *  للتو — توست «تراجع» في الشاشة تحتها يعيدها كاملة (أمر المالك
+   *  26/12/2026: الإلغاء ثم «تراجع» يعيد كل شيء). */
+  cancelToast: string | null;
   /** M7/ح26 — الإضاءة النشطة على الصفوف (فريكونت افتراضيًا) — تُطفأ عند
    *  onLandedEnd من LandedWatcher. */
   land: LandState | null;
@@ -273,10 +286,21 @@ export interface UiState {
   /** §7.10 — السؤال المعدّ من AskAboutThis: يصل حقل Ask قابلًا للتحرير
    *  بلا إرسال (ق1) — يُمسح بعد أول قراءة للورقة. */
   askPrefill: string | null;
-  /** ح41 (ملحق 1.1) — الدعوة مسلّحة على «مشروعي الآن» الآن: AskButton
-   *  ينتظر هدوء 3000 ثم يلعب مرة واحدة. يُسلَّح بواسطة InviteGate عند
-   *  الدخول، وينقشع عند onInviteEnd. عابر — لا يُحفظ. */
+  /** MICRO-R6 §3 (القرار 93) — الدعوة مسلّحة على «مشروعي الآن» الآن:
+   *  AskButton يلعب invite فوراً (انتظار الهدوء عند InviteGate)،
+   *  وينقشع عند onInviteEnd. عابر — لا يُحفظ. */
   inviteArmed: boolean;
+  /** MICRO-R6 §3 — البطاقة تحت الزر ظاهرة (MicroLogoTip في parts.tsx):
+   *  تفتح مع سلاح الدعوة إن كانت أهلها (أول يومين، مرة في اليوم —
+   *  يومها يُسجّل لحظة فتحها)، وتنقشع بمدتها أو بأي ضغطة. عابر. */
+  tipOpen: boolean;
+  /** MICRO-R6 §4 (القرار 93) — عودة الشعار إلى الزر: لقطة مكان
+   *  المحادثة لحظة الإغلاق (شعار الوسط إن كانت فارغة، وإلا لقطة
+   *  السؤال الأول) — منها يعود شعار الزر. عابرة — لا تُحفظ. */
+  askReturnShot: { left: number; top: number; size: number; shape?: unknown } | null;
+  /** MICRO-R6 §4 — يُرفع مرة لكل إغلاق فتعيد AskButton الشعار من
+   *  اللقطة نفسها (run يعيد الحركة الواحدة). */
+  askReturnRun: number;
   /** جولة الإعدادات (ACCOUNT-PANEL-1.0 §6، أمر المالك 2026-12-06):
    *  تعديلات الصفحات الثلاث التي تُعرض في هذه الجلسة — الحفظ وتغيير
    *  الصورة يُتظاهر بهما في المحاكاة فقط (المكتبة واجهة فقط) فتعيش
@@ -340,6 +364,13 @@ export interface TasksState {
   errors: number;
 }
 
+/** الضغطة الطويلة (القرار 86): سيناريو «الهاتف» الذي تختاره لوحة
+ *  المحاكاة، والنص الجاهز الذي «يسمعه» الميكروفون المحاكى. تعريفهما
+ *  هنا لا في voice.ts كي لا يدور الاستيراد (المخزن يملك الأنواع،
+ *  وvoice.ts يستوردها). */
+export type AskVoiceScenario = 'allow' | 'deny' | 'unsupported' | 'silence' | 'nostart';
+export type AskVoiceScriptId = 'expense' | 'yes' | 'question';
+
 /** The simulation toggles (addendum §5.7 item 2 — amounts hidden rides its own field). */
 export interface SimToggles {
   /** بلا اتصال — every save fails and stays a draft. */
@@ -376,6 +407,21 @@ export interface SimToggles {
    *  «غير معروف» — يعرض «غير معروف حتى المطابقة» في المطابقة وينطفئ
    *  بعد أول مطابقة تُتم (§7.3: بعدها يصير الصندوق معروفًا). */
   unknownOpening: boolean;
+  /* ── الضغطة الطويلة (القرار 86 — MICRO-ASK-VOICE-1.0، 25/12/2026):
+     لوحة المحاكاة وحدها تختار حالة «الهاتف» للصوت (VOICE-DECISIONS 2:
+     السماح والرفض وعدم الدعم والصمت وعدم البدء تُختار من اللوحة لا من
+     شاشات المستخدم) — المفتاح أداة تجربة لا حالة منتج. */
+  /** الهاتف يسمح للميكروفون (السماح الافتراضي)، أو يرفضه (سطر
+   *  voice.permission ولا تسجيل)، أو لا يدعم التسجيل أصلاً (لا زر mic
+   *  وسطر «التسجيل غير متاح»)، أو «الصمت» (التسجيل يعمل ولا يُسمع كلام —
+   *  حارس العشر ثوانٍ يوقفه وحده، القسم 4 حالة 14)، أو «عدم البدء»
+   *  (سمح لكن المتصفح لا يبدأ وحده: الضغطة الطويلة تفتح بلا تسجيل،
+   *  وسطر «اضغط الميكروفون للتسجيل.» — حالة 9). */
+  voice: AskVoiceScenario;
+  /** النص الجاهز الذي «يسمعه» الميكروفون المحاكى (القسم 4: بصوت محاكى
+   *  ونص جاهز): جملة نية س6/س7 للرحلة، أو «نعم» لحالة 7 (لا تؤكد)، أو
+   *  سؤال يرد عليه المحرك. */
+  voiceScript: AskVoiceScriptId;
 }
 
 /** The identity panel's live overrides (§5.6) — applied in memory only. */
@@ -403,7 +449,7 @@ export interface ReviewSnapshot {
   movements: readonly Movement[];
   /** أمر 24/12 (ج1): تراجع جواب الدفعات يعيد سجلاتها مع الحركات
    *  — تعود الدفعات مفتوحة بعد التراجع (لا سجل مدفوع بلا حركته). */
-  paymentOccurrences: readonly import('./paymentSchedule').PaymentOccurrence[];
+  paymentOccurrences: readonly PaymentOccurrence[];
 }
 
 export interface SimState {
@@ -414,10 +460,29 @@ export interface SimState {
   /** The owner's active project (switching projects §04). */
   project: ProjectId;
 
+  /** الصناديق (MICRO-FUNDS — خلف MONEY_NEXT_READY): بعد الدمج يصير
+   *  المال كله في الكاش ومكان الحساب إطار متقطع «افصل الحساب» —
+   *  حركات الحساب القديمة تبقى باسمه. */
+  fundsMerged?: boolean;
+  /** F02/F03: الحساب لم يُضَف بعد — مكانه إطار متقطع «أضف الحساب»
+   *  والصفحة تعمل بالكاش وحده. */
+  fundsAccountMissing?: boolean;
+  /** F07: رصيد الحساب غير معروف (أُضيف بـ«لا أعرف الآن») — بطاقته
+   *  «غير معروف» والمجموع كذلك، و«ادمج الصندوقين» يفتح المراجعة. */
+  fundsAccountUnknown?: boolean;
+  /** قص الصورة (MICRO-HELP-PHOTO-INSTALL §2 — أمر المالك 27/12/2026):
+   *  الصورة المقصوصة 512×512 تُحفظ على الجهاز (data URL) وتبقى بعد
+   *  إعادة الفتح — شريحة محفوظة (لا تُمسح مع ui العابر). */
+  photos: {
+    /** شعار المشروع المقصوص (مربع 22%). */
+    project: string | null;
+    /** صورة الحساب الشخصية المقصوصة (دائرة). */
+    person: string | null;
+  };
   /** «مواعيد الدفع» (0.20.0 — القرار 81ج): جدولا payment_schedule
    *  وpayment_occurrence (بيانات عادية R-17، تذكير لا قيد — PS-2). */
-  paymentSchedules: import('./paymentSchedule').PaymentSchedule[];
-  paymentOccurrences: import('./paymentSchedule').PaymentOccurrence[];
+  paymentSchedules: PaymentSchedule[];
+  paymentOccurrences: PaymentOccurrence[];
   /** «راجع فلوسك» (الجزء 3 — القرار 81ج): أجوبة الخطوات تُحفظ فوراً
    *  بعمليتها (L15)، و«آخر مراجعة» عند «إنهاء» وحده (§3.4). */
   reviews: {
@@ -497,11 +562,30 @@ export interface SimState {
   /** أيام فتح Ask المختلفة — ح41: «لم يُفتح Ask في الأيام السبعة الماضية»
    *  و«فُتح Ask في أقل من 3 أيام مختلفة». */
   askOpenDays: string[];
-  /** آخر يوم لُعبت فيه الدعوة — ح41: «مرة واحدة في اليوم كحد أقصى». */
+  /** آخر يوم لُعبت فيه الدعوة — MICRO-R6 §3: «مرة أو مرتين في اليوم». */
   lastInviteDay: string | null;
+  /** MICRO-R6 §3 (أمر المالك): لحظة آخر دعوة لُعبت فعلاً (ms) — الثانية
+   *  بعد 6 ساعات على الأقل من الأولى. في المخزن لا في المكتبة (r6 §5:
+   *  المواعيد كلها من التطبيق). */
+  lastInviteAt: number | null;
+  /** MICRO-R6 §3: يوم ظهور البطاقة تحت الزر — «أول يومين، مرة في اليوم». */
+  tipDay: string | null;
   /** AskButton (ملحق 1.1 §2): showLabel=true حتى أول فتح لـAskPanel ثم
    *  false إلى الأبد — «يحفظ أنه حدث». */
   askLabelUsed: boolean;
+  /* ── الضغطة الطويلة (القرار 86 — MICRO-ASK-VOICE-1.0 §5/§4-8): حالة
+     صوت المضيف — «المضيف يحفظ أن التلميح ظهر. المكتبة لا تخزن». */
+  askVoice: {
+    /** §4 حالة 8: طلب الإذن الأول ظهر مرة (الجهاز يتذكر بعدها —
+     *  إعادة البيانات وحدها تعيده لتجربة الحالة من جديد). */
+    asked: boolean;
+    /** §5: التلميح ظهر — «مرة واحدة في العمر»: يسجل لحظة ظهوره فلا
+     *  يعود أبداً. */
+    hintDone: boolean;
+    /** §5: «من استعمل الاختصار قبلها لا يراه» — استُعملت الضغطة
+     *  الطويلة قبل ظهور التلميح فلا يظهر أبداً. */
+    shortcut: boolean;
+  };
 }
 
 /** What a new movement's save carries (ر2.1/ر2.2 and the Ask drafts س6/س7).
@@ -568,6 +652,9 @@ export type SimAction =
   | { type: 'amountsHidden/set'; hidden: boolean }
   | { type: 'dashboard/period'; period: 'week' | 'month' | 'year' | 'sinceStart' }
   | { type: 'movement/save'; input: MovementInput }
+  /* ك11 (رحلة اسأل §6): «تراجع» — من Toast ومن الإيصال سواء؛ يعكس
+   * عملية الرحلة الواحدة بالفعل نفسه فيعود الرصيم كما كان. */
+  | { type: 'movement/undo'; id: string }
   /* ── نماذج العمليات (P-63/P-64/P-65/P-66 — الوكيل الثالث 0.18.0):
    *  المنطق النقي في ownerForms.ts والتنفيذ بأسطر قليلة في reducer.ts. ── */
   /* ── «راجع فلوسك» (الجزء 3 — القرار 81ج) ─────────────────────────── */
@@ -605,6 +692,26 @@ export type SimAction =
   | { type: 'recon/end' }
   | { type: 'draft/save' }
   | { type: 'draft/discard' }
+  /* ── تعديل الحركة وإلغاؤها (MICRO-EDIT-MOVEMENT — خلف
+   *  MONEY_NEXT_READY): التعديل تحديث مباشر بسجل نسخه، والإلغاء
+   *  يسقطها من كل رصيد (saved: false) وتبقى ظاهرة، و«تراجع» يعيد
+   *  كل شيء. ── */
+  | { type: 'movement/edit'; id: string; values: { amount?: number; fund?: FundId; note?: string } }
+  | { type: 'movement/cancel'; id: string }
+  | { type: 'movement/undoCancel'; id: string }
+  | { type: 'movement/cancelToastDismiss' }
+  /* ── الصناديق (MICRO-FUNDS — خلف MONEY_NEXT_READY): الدمج تحويل
+   *  رصيد الحساب كله إلى الكاش، والفصل تحويل بالمبلغ الذي تكتبه. ── */
+  | { type: 'funds/merge' }
+  | { type: 'funds/split'; amount: number }
+  /* قص الصورة (MICRO-HELP-PHOTO-INSTALL §2): حفظ المقصوص — يبقى بعد
+   *  إعادة الفتح (شريحة محفوظة). */
+  | { type: 'photos/set'; target: 'project' | 'person'; dataUrl: string | null }
+  /* F03: إضافة الحساب — بمبلغ معلوم (حركة افتتاح على الحساب) أو بلا
+   *  (رصيد غير معروف F07). */
+  | { type: 'funds/addAccount'; amount: number | null }
+  /* F07: كتابة رصيد الحساب بعد «غير معروف» — حركة افتتاح تحسمه. */
+  | { type: 'funds/writeAccountBalance'; amount: number }
   | { type: 'order/save'; input: OrderInput }
   | { type: 'order/edit'; id: string; patch: Partial<{ customer: string | null; content: string | null; price: number | null; dueDate: string | null; lines: OrderInput['lines'] }> }
   | { type: 'order/deliver'; id: string }
@@ -627,6 +734,7 @@ export type SimAction =
   | { type: 'delivery/create'; input: DeliveryInput }
   | { type: 'quote/submit'; deliveryId: string; amount: number }
   | { type: 'quote/accept'; deliveryId: string }
+  | { type: 'quote/undo'; deliveryId: string }
   | { type: 'delivery/start'; deliveryId: string }
   | { type: 'delivery/complete'; deliveryId: string; evidence: 'photo' }
   | { type: 'issue/propose'; deliveryId: string; reason: string; action: string }
@@ -674,12 +782,18 @@ export type SimAction =
   | { type: 'ui/askClear' } // ت17: مسح الجواب المعروض
   | { type: 'ask/openedDay'; day: string } // ح41: فتح Ask يسجّل يومه (أهلية: 7 أيام و3 أيام)
   | { type: 'ask/labelUsed' } // ملحق 1.1 §2: أول فتح لـAskPanel — «اسأل» تنطوي إلى الأبد
-  | { type: 'invite/arm' } // ح41: InviteGate يسلّح الدعوة عند دخول «مشروعي الآن»
-  | { type: 'invite/end'; day: string } // ح41: onInviteEnd — آخر يوم للدعوة (مرة في اليوم)
+  | { type: 'ask/voiceAsked' } // القرار 86 §4-8: طلب الإذن الأول ظهر (الجهاز يتذكر)
+  | { type: 'ask/voiceHintShown' } // القرار 86 §5: التلميح ظهر — مرة واحدة في العمر
+  | { type: 'ask/voiceShortcut' } // القرار 86 §5: استُعمل الاختصار قبل التلميح — لا يراه بعدها
+  | { type: 'ask/return'; shot: { left: number; top: number; size: number; shape?: unknown } } // MICRO-R6 §4: الإغلاق يسلّم لقطة المحادثة إلى شعار الزر
+  | { type: 'invite/arm'; day: string } // MICRO-R6 §3: اكتمل الهدوء — الحركة تلعب، ومعها البطاقة إن كانت أهلها
+  | { type: 'invite/end'; day: string; at?: number } // MICRO-R6 §3: onInviteEnd — آخر يوم للدعوة ولحظتها
+  | { type: 'tip/shown'; day: string } // MICRO-R6 §3: البطاقة ظهرت اليوم — مرة في اليوم في أول يومين
+  | { type: 'tip/dismiss' } // MICRO-R6 §3: البطاقة انقشعت (مدتها أو ضغطة) — لا يعود اليوم
   | { type: 'order/track'; id: string } // P-21: OP-TRACKER-ADD
-  | { type: 'paymentSchedule/add'; input: import('./paymentSchedule').PaymentSchedule }
+  | { type: 'paymentSchedule/add'; input: PaymentSchedule }
   | { type: 'paymentSchedule/stop'; id: string; stoppedOn: string }
-  | { type: 'paymentSchedule/edit'; id: string; patch: Partial<import('./paymentSchedule').PaymentSchedule> }
+  | { type: 'paymentSchedule/edit'; id: string; patch: Partial<PaymentSchedule> }
   | { type: 'paymentOccurrence/skip'; scheduleId: string; dueOn: string }
   | { type: 'paymentOccurrence/reopen'; scheduleId: string; dueOn: string }
   /* ── conf91 ج3: الحساب الذري والفائتات (PS-4/PS-7) ── */
@@ -697,6 +811,12 @@ export type SimAction =
      والمحرر (S-05/S-06)، والتواصل (M-09/M-13/M-15)، والبلاغ (M-14). ── */
   | { type: 'market/openHome' }
   | { type: 'market/pressTab' } // قرار 21 (سوق v1): ضغط تبويب السوق — سلوكه كامل هنا
+  /* ── السوق 2.0 (MICRO-MARKET-2.0): تنقّل جولة السوق القادمة في
+     المخفّض — ضغط التبويب يقرأ السلسلة ويعيدها إلى الرئيسية من أي
+     عمق (قرار 21 مع الجولة القادمة؛ العيبة رصدها المنسق 26/12). ── */
+  | { type: 'market/nextNavigate'; view: MarketNextView } // دخول أمامي: يثبّت القسم إن كان قسماً
+  | { type: 'market/nextBack' } // سهم الرأس: خطوة إلى الوراء ويستعيد موضع الشاشة (ت9)
+  | { type: 'market/nextReset' } // التبويب داخل الجولة: الرئيسية وتصفير تام للفلاتر
   /* ── أدواتي-1 «التكلفة والسعر» (MICRO-TOOLS-1.0 §5): المسودة
      الجارية والمحفوظات والخروج — الشاشة تقرأ ولا تحسب (الحساب
      في tools/pricing.ts دوال نقية). ── */
@@ -824,6 +944,26 @@ export interface ListingDraft {
   hoursTo: string | null;
 }
 
+/** عرض من جولة السوق القادمة (خلف MARKET_NEXT_READY في
+ * featureFlags.ts): الرئيسية أصل السلسلة دائماً، و«كل الأقسام» والقسم
+ * والنتائج و«كل الفلاتر» تدخل أماماً وترجع بسهم الرأس. السلسلة في
+ * المخفض لا حالة محلية كي يقرأها ضغط تبويب «السوق» (قرار 21: من أي
+ * عمق يعيد إلى الرئيسية). */
+export type MarketNextView =
+  | { name: 'home' }
+  | { name: 'allSections' }
+  | { name: 'section'; categoryId: string }
+  | { name: 'results'; scope: 'latest' | 'search' }
+  | { name: 'filters'; from: 'section' | 'results' };
+
+/** سلسلة جولة السوق القادمة — آخر views هو المعروض، وforward يميّز
+ * الدخول الأمامي (يبدأ التمرير من الأعلى) من الرجوع (يستعيد موضعه
+ * المحفوظ — ت9). */
+export interface MarketNextStack {
+  views: MarketNextView[];
+  forward: boolean;
+}
+
 /** شريحة السوق. */
 export interface MarketState {
   /** الإعلانات الحية — نسخة عميقة من MARKET_LISTINGS تطبّق عليها أفعال
@@ -866,4 +1006,7 @@ export interface MarketState {
   reachedAsked: string[];
   /** M-15: إعلان السؤال المفتوح (عنوانه في الورقة). */
   reachedFor: string | null;
+  /** جولة السوق القادمة (S01..S15 خلف MARKET_NEXT_READY) — الرئيسية
+   *  أصل سلسلتها، وسلسلتها هنا كي يصح عودة التبويب منها (قرار 21). */
+  next: MarketNextStack;
 }

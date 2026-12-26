@@ -1,0 +1,248 @@
+
+ RUN  v5.1.1 /home/z/my-project/ds
+
+ ❯ src/components/Money/Money.test.tsx (42 tests | 4 failed) 156ms
+   ✓ Money (BRIEF 8) (15)
+     ✓ renders the grouped amount with the unit and an LTR isolation 22ms
+     ✓ keeps three fils digits when present and none when zero (BRIEF 8) 6ms
+     ✓ signs out with the real minus and never colors it (BRIEF 8) 3ms
+     ✓ signs in with + and transfers without a sign 4ms
+     ✓ A2: the sign is the FIRST character inside the LTR isolation, adjacent to the integer 4ms
+     ✓ renders the debt forms without a sign (BRIEF 8) 8ms
+     ✓ announces the amount in full words to the screen reader (23.17) 4ms
+     ✓ hides the visual part from the accessibility tree, with words kept aside 2ms
+     ✓ shows «—» for a missing value, never a zero (BRIEF 8) 2ms
+     ✓ renders the missing glyph in the NUMBER typography, never a caption (rule 9 / owner decision) 2ms
+     ✓ spaces the unit from the number with the amount-unit-gap token (rule 4) 0ms
+     ✓ renders the loading skeleton with aria-busy, never a zero (BRIEF 8, 23.17) 8ms
+     ✓ supports the disabled look (BRIEF 23.2) 2ms
+     ✓ documents its size subset: md (default) and lg with tracking 3ms
+     ✓ passes data attributes through to the root (the lab check hooks) 2ms
+   ✓ Money — hidden amounts (BRIEF 23.22) (5)
+     ✓ renders exactly four bullets plus the unit, with zero digits in the DOM 3ms
+     ✓ keeps the debt word while hidden, with four bullets 2ms
+     ✓ announces the hidden amount without any digit (23.17, 23.22) 2ms
+     ✓ still shows «—» for a missing value when amounts are hidden 2ms
+     ✓ shows the real value again when the provider turns visible 4ms
+   ✓ Money.states (BRIEF 9.0) (1)
+     ✓ lists the applicable states the lab must render 1ms
+   ✓ Money MANAGE options (MANAGE-COMPONENTS-SPECS §3.1, PLAN-MANAGE MA3) (8)
+     ✓ criterion 3: detailed renders 0 as «0.000 د» (ق3) 2ms
+     ✓ compact stays the brief behaviour: 0 carries no fraction 3ms
+     ✓ compact keeps its fraction digits as stored (A13، القرار 25: معيار مال واحد) 4ms
+     ✓ direction: in renders + in the money-in class, out renders − plain (د4) 4ms
+     ✓ a negative value with a direction renders WITHOUT it (the ≥0 constraint) 4ms
+     ✓ muted keeps the sign, rests the color (ن-خ14) 2ms
+     ✓ criterion 1: the priority table — hidden > unknown > missing > value 5ms
+     ✓ criterion 2: the in-green never rides the hero (ق2) — scoped away in CSS 1ms
+   ✓ Money ح17 — the value swap (A10, the addendum §5-ب) (8)
+     ✓ arms no swap on the first paint (ق3: no motion on mount) 2ms
+     ✓ swaps on a real increase: the old layer paints the PREVIOUS value, the direction reads up (ق2) 4ms
+     ✓ swaps down on a decrease (ق2: the decrease comes from above) 3ms
+     ✓ never re-arms on an equal value (ق1: the text records the old and the new only) 3ms
+     ✓ keeps the previous FORMATTED value in the old layer — never the comparable number 3ms
+     ✓ does not swap while the amounts are hidden — ح18 owns that round (the trigger: «والمبالغ ظاهرة») 2ms
+     ✓ a value that changed while hidden swaps from the CURRENT shown value, not the stale one 3ms
+     ✓ clears the layers after the flash window — no old number stays in the DOM 7ms
+   ❯ Money 79(ز)/ف2 — three decimals and grouping ALWAYS (MICRO-POLISH-R2-1.0) (5)
+     × the default renders «9.000 د» — the fraction exists even at zero fils 7ms
+     × «1,472.000 د»: grouping and three decimals together (عليك التي رآها المالك) 3ms
+     × «0.000 د» — the zero balance is a real balance with full digits 2ms
+     ✓ a stored fraction keeps exactly three digits («12.500» stays, «12.35» → «.350») 3ms
+     × the negative keeps the real minus with the full digits («−3.000 د») 2ms
+ ❯ src/lib/format-money.79z.test.ts (9 tests | 7 failed) 14ms
+   ❯ 79(ز)/ف2 — three decimals and grouping ALWAYS, one function (6)
+     × whole amounts carry .000 always (القرار 79ز يعدّل القرار 25) 7ms
+     × thousands separator ALWAYS with the three decimals 1ms
+     × the fraction part is always the full three digits (.000 included) 2ms
+     × signs and debts ride the same rule («+9.000 د»، «−9.000 د»، «لك 45.000 د») 1ms
+     ✓ hidden and missing keep their own shapes (no digits to format) 0ms
+     ✓ the screen-reader words stay the full words (12 دينار و500 فلس) 0ms
+   ❯ formatCount — العدد بفاصل آلاف (ف2: «1,554») (3)
+     × groups western digits every three, no decimals 1ms
+     × accepts numeric strings and keeps a leading minus for negatives 0ms
+     × is pure: same input, same output 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/format-money.79z.test.ts > 79(ز)/ف2 — three decimals and grouping ALWAYS, one function > whole amounts carry .000 always (القرار 79ز يعدّل القرار 25)
+AssertionError: expected '9 د' to be '9.000 د' // Object.is equality
+
+Expected: "9.000 د"
+Received: "9 د"
+
+ ❯ src/lib/format-money.79z.test.ts:21:64
+     19| describe('79(ز)/ف2 — three decimals and grouping ALWAYS, one function'…
+     20|   it('whole amounts carry .000 always (القرار 79ز يعدّل القرار 25)', (…
+     21|     expect(formatMoney(9, { texts: getMoneyTexts() }).display).toBe('9…
+       |                                                                ^
+     22|     expect(formatMoney('150', { texts: getMoneyTexts() }).display).toB…
+     23|     expect(formatMoney(0, { texts: getMoneyTexts() }).display).toBe('0…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  src/lib/format-money.79z.test.ts > 79(ز)/ف2 — three decimals and grouping ALWAYS, one function > thousands separator ALWAYS with the three decimals
+AssertionError: expected '1,472 د' to be '1,472.000 د' // Object.is equality
+
+Expected: "1,472.000 د"
+Received: "1,472 د"
+
+ ❯ src/lib/format-money.79z.test.ts:29:69
+     27|   it('thousands separator ALWAYS with the three decimals', () => {
+     28|     // «عليك 1,472 د» التي رآها المالك — الشكل الصحيح بعد القرار:
+     29|     expect(formatMoney('1472', { texts: getMoneyTexts() }).display).to…
+       |                                                                     ^
+     30|     expect(formatMoney('1250000.125', { texts: getMoneyTexts() }).disp…
+     31|     expect(formatMoney('1280', { texts: getMoneyTexts() }).display).to…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  src/lib/format-money.79z.test.ts > 79(ز)/ف2 — three decimals and grouping ALWAYS, one function > the fraction part is always the full three digits (.000 included)
+AssertionError: expected '' to be '.000' // Object.is equality
+
+- Expected
++ Received
+
+- .000
+
+ ❯ src/lib/format-money.79z.test.ts:35:69
+     33|
+     34|   it('the fraction part is always the full three digits (.000 included…
+     35|     expect(formatMoney('150.000', { texts: getMoneyTexts() }).frac).to…
+       |                                                                     ^
+     36|     expect(formatMoney('150', { texts: getMoneyTexts() }).frac).toBe('…
+     37|     expect(formatMoney('12450', { texts: getMoneyTexts() }).int).toBe(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  src/lib/format-money.79z.test.ts > 79(ز)/ف2 — three decimals and grouping ALWAYS, one function > signs and debts ride the same rule («+9.000 د»، «−9.000 د»، «لك 45.000 د»)
+AssertionError: expected '+9 د' to be '+9.000 د' // Object.is equality
+
+Expected: "+9.000 د"
+Received: "+9 د"
+
+ ❯ src/lib/format-money.79z.test.ts:42:76
+     40|
+     41|   it('signs and debts ride the same rule («+9.000 د»، «−9.000 د»، «لك …
+     42|     expect(formatMoney(9, { flow: 'in', texts: getMoneyTexts() }).disp…
+       |                                                                            ^
+     43|     expect(formatMoney(9, { flow: 'out', texts: getMoneyTexts() }).dis…
+     44|     expect(formatMoney(45, { debt: 'forYou', texts: getMoneyTexts() })…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  src/lib/format-money.79z.test.ts > formatCount — العدد بفاصل آلاف (ف2: «1,554») > groups western digits every three, no decimals
+TypeError: formatCount is not a function
+ ❯ src/lib/format-money.79z.test.ts:61:12
+     59| describe('formatCount — العدد بفاصل آلاف (ف2: «1,554»)', () => {
+     60|   it('groups western digits every three, no decimals', () => {
+     61|     expect(formatCount(1554)).toBe('1,554');
+       |            ^
+     62|     expect(formatCount(6)).toBe('6');
+     63|     expect(formatCount(0)).toBe('0');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  src/lib/format-money.79z.test.ts > formatCount — العدد بفاصل آلاف (ف2: «1,554») > accepts numeric strings and keeps a leading minus for negatives
+TypeError: formatCount is not a function
+ ❯ src/lib/format-money.79z.test.ts:70:12
+     68|
+     69|   it('accepts numeric strings and keeps a leading minus for negatives'…
+     70|     expect(formatCount('1554')).toBe('1,554');
+       |            ^
+     71|     expect(formatCount(-12345)).toBe('−12,345');
+     72|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  src/lib/format-money.79z.test.ts > formatCount — العدد بفاصل آلاف (ف2: «1,554») > is pure: same input, same output
+TypeError: formatCount is not a function
+ ❯ src/lib/format-money.79z.test.ts:75:12
+     73|
+     74|   it('is pure: same input, same output', () => {
+     75|     expect(formatCount(1554)).toBe(formatCount(1554));
+       |            ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  src/components/Money/Money.test.tsx > Money 79(ز)/ف2 — three decimals and grouping ALWAYS (MICRO-POLISH-R2-1.0) > the default renders «9.000 د» — the fraction exists even at zero fils
+AssertionError: expected undefined to be '.000' // Object.is equality
+
+- Expected:
+".000"
+
++ Received:
+undefined
+
+ ❯ src/components/Money/Money.test.tsx:391:73
+    389|   it('the default renders «9.000 د» — the fraction exists even at zero…
+    390|     const { container } = render(<Money value="9" />);
+    391|     expect(container.querySelector('.mds-money-fraction')?.textContent…
+       |                                                                         ^
+    392|     expect(container.querySelector('.mds-money-value')?.textContent).t…
+    393|     expect(container.querySelector('.mds-money-unit')?.textContent).to…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  src/components/Money/Money.test.tsx > Money 79(ز)/ف2 — three decimals and grouping ALWAYS (MICRO-POLISH-R2-1.0) > «1,472.000 د»: grouping and three decimals together (عليك التي رآها المالك)
+AssertionError: expected '1,472' to be '1,472.000' // Object.is equality
+
+Expected: "1,472.000"
+Received: "1,472"
+
+ ❯ src/components/Money/Money.test.tsx:398:70
+    396|   it('«1,472.000 د»: grouping and three decimals together (عليك التي ر…
+    397|     const { container } = render(<Money value="1472" />);
+    398|     expect(container.querySelector('.mds-money-value')?.textContent).t…
+       |                                                                      ^
+    399|   });
+    400|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  src/components/Money/Money.test.tsx > Money 79(ز)/ف2 — three decimals and grouping ALWAYS (MICRO-POLISH-R2-1.0) > «0.000 د» — the zero balance is a real balance with full digits
+AssertionError: expected undefined to be '.000' // Object.is equality
+
+- Expected:
+".000"
+
++ Received:
+undefined
+
+ ❯ src/components/Money/Money.test.tsx:403:73
+    401|   it('«0.000 د» — the zero balance is a real balance with full digits'…
+    402|     const { container } = render(<Money value="0" />);
+    403|     expect(container.querySelector('.mds-money-fraction')?.textContent…
+       |                                                                         ^
+    404|   });
+    405|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+ FAIL  src/components/Money/Money.test.tsx > Money 79(ز)/ف2 — three decimals and grouping ALWAYS (MICRO-POLISH-R2-1.0) > the negative keeps the real minus with the full digits («−3.000 د»)
+AssertionError: expected '−3' to be '−3.000' // Object.is equality
+
+Expected: "−3.000"
+Received: "−3"
+
+ ❯ src/components/Money/Money.test.tsx:415:70
+    413|   it('the negative keeps the real minus with the full digits («−3.000 …
+    414|     const { container } = render(<Money value={-3} />);
+    415|     expect(container.querySelector('.mds-money-value')?.textContent).t…
+       |                                                                      ^
+    416|   });
+    417| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  11 failed | 40 passed (51)
+   Start at  19:48:55
+   Duration  1.58s (environment 65%, tests 13%, setup 11%, transform 8%, import 3%, worker 1%)
+
+    Isolate  2 workers spawned · ~525ms startup each (spawn + environment, per file)
+             at least ~525ms faster with isolate: false — reuses workers across files instead of one per file
+

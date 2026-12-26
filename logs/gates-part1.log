@@ -1,0 +1,54 @@
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+=== ds gate: ds-raw-values (static) -> FAIL | current exit 1 | total: 311 ok, 2 failed
+aw-values/allowlisted | ds/src/lib/notification-kit/notification-kit.css:31 '1px' — إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2» — ونمط القارئ المخفي بصرياً في نموذج notification-kit نفسه
+PASS ds-raw-values/allowlisted | ds/src/lib/notification-kit/notification-kit.css:37 '2px' — إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2»
+PASS ds-raw-values/allowlisted | ds/src/lib/notification-kit/notification-kit.css:56 '2px' — إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2»
+PASS ds-raw-values/allowlisted | ds/src/lib/notification-kit/notification-kit.css:72 '1px' — إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2» — ونمط القارئ المخفي بصرياً في نموذج notification-kit نفسه
+PASS ds-raw-values/allowlisted | ds/src/lib/notification-kit/notification-kit.css:73 '1px' — إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2» — ونمط القارئ المخفي بصرياً في نموذج notification-kit نفسه
+PASS ds-raw-values/allowlisted | ds/src/lib/notification-kit/notification-kit.css:74 '1px' — إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2» — ونمط القارئ المخفي بصرياً في نموذج notification-kit نفسه
+PASS ds-raw-values/allowlisted | ds/src/lib/notification-kit/notification-kit.css:101 '1px' — إعلان نموذج micro-r5/2-notifications-search §5 (القرار 91: النسخ حرفياً): «ليست رموزاً: زوايا اهتزاز الجرس، والإزاحات داخل الحركة، وأطراف مربع البحث (20 و21)، وحدود 1 و2» — ونمط القارئ المخفي بصرياً في نموذج notification-kit نفسه
+PASS ds-raw-values/allowlisted | ds/src/list-divider.css:39 '0px' — القرار 75أ و78ج؛ البند 158
+PASS ds-raw-values/allowlisted | ds/src/list-divider.css:42 '0px' — القرار 75أ و78ج؛ البند 158
+FAIL ds-raw-values/violation | ds/src/components/StepList/StepList.css:87 raw px value '2px' — …ock-start: var(--mds-space-2, 2px);   font-family: va…
+total: 311 ok, 2 failed
+
+
+=== ds gate: ds-banned (static) -> FAIL | current exit 1 | total: 4 ok, 2 failed
+PASS ds-banned/deps | no banned packages in dependencies/devDependencies
+PASS ds-banned/imports | 1104 files scanned, no banned imports
+PASS ds-banned/tailwind-classes | 4140 default classes watched, none used
+PASS ds-banned/code-patterns | 1104 files scanned, 2 patterns watched, none used
+FAIL ds-banned/machine-paths | 1968 files scanned, 1 machine-absolute paths
+FAIL ds-banned/machine-path | tools/ds-gates/probe-a1-states-slices.py:12 machine-absolute path: "BASE_JS = Path('/tmp/states_base.js').read_text(encoding='utf-8')"
+total: 4 ok, 2 failed
+
+
+=== ds gate: ds-structure (static) -> OK | current exit 0 | total: 2 ok, 0 failed
+=== ds gate: ds-props (static) -> FAIL | current exit 1 | total: 1 ok, 8 failed
+PASS ds-props/banned-aliases | no aliases among ['backgroundColor', 'color', 'height', 'kind', 'onClick', 'onLongTap', 'onTap', 'onTouchTap', 'padding', 'pressDelay', 'textColor', 'type', 'width']
+FAIL ds-props/unified | 7 props outside the 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/AskButton/AskButton.types.ts:44 prop 'markRef' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/AskButton/AskButton.types.ts:47 prop 'returnFrom' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/AskButton/AskButton.types.ts:49 prop 'returnRun' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/AskPanel/AskPanel.types.ts:42 prop 'landingFrom' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/AskPanel/AskPanel.types.ts:47 prop 'landingRef' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/AskPanel/AskPanel.types.ts:51 prop 'voiceLevel' is outside the unified 23.18 vocabulary
+FAIL ds-props/unknown-prop | ds/src/components/GuestShell/GuestShell.types.ts:20 prop 'markRef' is outside the unified 23.18 vocabulary
+total: 1 ok, 8 failed
+
+
+=== ds gate: ds-imports (static) -> OK | current exit 0 | total: 4 ok, 0 failed
+=== ds gate: ds-dup (static) -> FAIL | current exit 1 | total: 0 ok, 2 failed
+FAIL ds-dup/css | 139 component css files, 1 duplicated blocks (>3 declarations)
+FAIL ds-dup/duplicate | ds/src/components/ObjectRow/ObjectRow.css:107, ds/src/components/OrderRow/OrderRow.css:57 — shared block 5 declarations: flex: 1 1 auto; min-inline-size: 0; overflow: hidden…
+total: 0 ok, 2 failed
+
+
+=== ds gate: ds-copy (static) -> OK | current exit 0 | total: 3 ok, 0 failed
+=== ds gate: ds-browsers (static) -> OK | current exit 0 | total: 3 ok, 0 failed
+=== ds gate: ds-consumer (static) -> OK | current exit 0 | total: 6 ok, 0 failed
+=== ds gate: ds-lowend (static) -> OK | current exit 0 | total: 3 ok, 0 failed
+=== ds gate: ds-standalone-mode (browser) -> OK | current exit 0 | total: 2 ok, 0 failed
+=== ds gate: ds-lab-fresh (static) -> OK | current exit 0 | total: 1 ok, 0 failed
+=== ds gate: ds-measure (browser) -> OK | current exit 0 | total: 2 ok, 0 failed
+=== ds gate: ds-a11y (browser) -> OK | current exit 0 | total: 2 ok, 0 failed

@@ -1,0 +1,5 @@
+
+> @micro/ui@0.3.0 build
+> node tools/build-package.mjs
+
+package build: OK (dist/ 464 files: esm 33, iife 25, css 21+)

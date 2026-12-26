@@ -34,7 +34,7 @@ export type MarketCondition = 'new' | 'used';
 export interface MarketTier {
   /** «من 10 كراتين» — الكمية الدنيا للشريحة. */
   from: number;
-  /** سعر الوحدة بالفلس. */
+  /** سعر الوحدة بالدينار العشري (وحدة نظام المال Money — R4-49). */
   price: number;
 }
 
@@ -81,7 +81,7 @@ export interface MarketListing {
   minOrderQty?: number;
   /** المضاعف — الافتراضي 1. */
   multiple?: number;
-  /** السعر بالفلس (ثابت ويبدأ من). */
+  /** السعر بالدينار العشري (ثابت ويبدأ من) — وحدة Money نفسها (R4-49). */
   price?: number;
   /** الشرائح (حسب الكمية) مرتبة تصاعدياً. */
   tiers?: readonly MarketTier[];
@@ -114,6 +114,6 @@ export interface MarketListing {
   saves: number;
   /** وقت النشر النسبي الجاهز (0.5.7). */
   postedAt: string;
-  /** في المحفوظة: السعر وقت الحفظ (وسم «تغيّر السعر»). */
+  /** في المحفوظة: السعر وقت الحفظ بالدينار العشري (وسم «تغيّر السعر»). */
   savedAtPrice?: number;
 }

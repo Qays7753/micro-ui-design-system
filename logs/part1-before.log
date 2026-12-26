@@ -1,0 +1,26 @@
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+
+===== before @ 360 =====
+e2-measure: {"routeText": "درج الكاش←الحساب", "routeW": 152, "routeScrollW": 152, "routeClientW": 152, "textW": 176, "endW": 66, "kids": [{"text": "درج الكاش", "type": 3, "left": 222, "right": 287, "w": 65}, {"text": "←", "type": 1, "left": 193, "right": 214, "w": 21}, {"text": "الحساب", "type": 3, "left": 135, "right": 185, "w": 50}], "rowW": 326, "ellipsis": "ellipsis", "overflowed": false}
+shot: e2-transfer-row-before-360.webp
+sheet-title: {"text": "حركة ح21"}
+shot: movement-sheet-title-before-360.webp
+e3-measure: {"count": 2, "rowClientW": 320, "rowScrollW": 341, "icon": {"pos": "static", "z": "auto"}, "label": {"pos": "relative", "z": "10"}, "balance": {"pos": "static", "z": "auto"}, "chipRects": [{"w": 173, "right": 340, "clipped": false}, {"w": 160, "right": 159, "clipped": false}], "rowRight": 340}
+shot: e3-fund-picker-before-360.webp
+e5-buttons: {"payDates": false, "review": false}
+shot: payments-review-buttons-before-360.webp
+e11-measure: {"subText": "22 إلى 28/11", "subDirection": "ltr", "subTextAlign": "start", "titleRight": 344, "subRight": 344, "bdiLeft": 155, "bdiText": "28/11"}
+shot: e11-period-card-before-360.webp
+
+===== before @ 320 =====
+e2-measure: {"routeText": "درج الكاش←الحساب", "routeW": 136, "routeScrollW": 152, "routeClientW": 136, "textW": 136, "endW": 66, "kids": [{"text": "درج الكاش", "type": 3, "left": 182, "right": 247, "w": 65}, {"text": "←", "type": 1, "left": 153, "right": 174, "w": 21}, {"text": "الحساب", "type": 3, "left": 95, "right": 145, "w": 50}], "rowW": 286, "ellipsis": "ellipsis", "overflowed": true}
+shot: e2-transfer-row-before-320.webp
+sheet-title: {"text": "حركة ح21"}
+shot: movement-sheet-title-before-320.webp
+e3-measure: {"count": 2, "rowClientW": 280, "rowScrollW": 341, "icon": {"pos": "static", "z": "auto"}, "label": {"pos": "relative", "z": "10"}, "balance": {"pos": "static", "z": "auto"}, "chipRects": [{"w": 173, "right": 300, "clipped": false}, {"w": 160, "right": 119, "clipped": false}], "rowRight": 300}
+shot: e3-fund-picker-before-320.webp
+e5-buttons: {"payDates": false, "review": false}
+shot: payments-review-buttons-before-320.webp
+e11-measure: {"subText": "22 إلى 28/11", "subDirection": "ltr", "subTextAlign": "start", "titleRight": 304, "subRight": 304, "bdiLeft": 155, "bdiText": "28/11"}
+shot: e11-period-card-before-320.webp
+done.

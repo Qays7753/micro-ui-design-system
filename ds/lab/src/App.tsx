@@ -276,7 +276,7 @@ function ContextBarSearchGarden({ onMenu, onAsk }: { onMenu: () => void; onAsk: 
               onCancel: () => {},
             }}
             searchState="idle"
-            trailing={<AskButton onPress={() => {}} />}
+            trailing={<AskButton onPress={onAsk} />}
           />
         </div>
       </div>
@@ -1619,8 +1619,8 @@ const NOTIF_DEMO_IDS = {
             </span>
             <button type="button" className={scale === 100 ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => applyScale(100)}>{t('lab.scale100')}</button>
             <button type="button" className={scale === 200 ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => applyScale(200)}>{t('lab.scale200')}</button>
-            <button type="button" className={pageState === 'loading' ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => setNotifNewState('loading')}>{t('state.loading')}</button>
-            <button type="button" className={pageState === 'empty' ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => setNotifNewState('empty')}>{t('state.empty')}</button>
+            <button type="button" className={pageState === 'loading' ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => setPageState('loading')}>{t('state.loading')}</button>
+            <button type="button" className={pageState === 'empty' ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => setPageState('empty')}>{t('state.empty')}</button>
             <button type="button" className={pageState === 'normal' ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => setPageState('normal')}>{t('state.normal')}</button>
 
     </>
@@ -2529,22 +2529,22 @@ const NOTIF_DEMO_IDS = {
                 {
                   value: 'amman',
                   label: t('filter.from'),
-                  menu: { clearLabel: t('filter.clearFrom'), options: GOVERNORATE_OPTIONS },
+                  menu: { clearLabel: t('filter.clearFrom'), options: GOVERNORATE_OPTIONS, size: 'standard' },
                 },
                 {
                   value: 'to',
                   label: t('filter.to'),
-                  menu: { clearLabel: t('filter.clearTo'), options: GOVERNORATE_OPTIONS },
+                  menu: { clearLabel: t('filter.clearTo'), options: GOVERNORATE_OPTIONS, size: 'standard' },
                 },
                 {
                   value: 'day',
                   label: t('filter.day'),
-                  menu: { clearLabel: t('filter.clearDay'), options: DAY_OPTIONS },
+                  menu: { clearLabel: t('filter.clearDay'), options: DAY_OPTIONS, size: 'standard' },
                 },
                 {
                   value: 'car',
                   label: t('filter.car'),
-                  menu: { clearLabel: t('filter.clearCar'), options: CAR_OPTIONS },
+                  menu: { clearLabel: t('filter.clearCar'), options: CAR_OPTIONS, size: 'wide' },
                 },
               ]}
               value={[]}
@@ -2563,24 +2563,24 @@ const NOTIF_DEMO_IDS = {
                   value: 'amman',
                   label: t('filter.from'),
                   selectedLabel: 'عمّان',
-                  menu: { clearLabel: t('filter.clearFrom'), options: GOVERNORATE_OPTIONS },
+                  menu: { clearLabel: t('filter.clearFrom'), options: GOVERNORATE_OPTIONS, size: 'standard' },
                 },
                 {
                   value: 'to',
                   label: t('filter.to'),
                   selectedLabel: 'إربد',
-                  menu: { clearLabel: t('filter.clearTo'), options: GOVERNORATE_OPTIONS },
+                  menu: { clearLabel: t('filter.clearTo'), options: GOVERNORATE_OPTIONS, size: 'standard' },
                 },
                 {
                   value: 'day',
                   label: t('filter.day'),
                   selectedLabel: t('filter.todayWord'),
-                  menu: { clearLabel: t('filter.clearDay'), options: DAY_OPTIONS },
+                  menu: { clearLabel: t('filter.clearDay'), options: DAY_OPTIONS, size: 'standard' },
                 },
                 {
                   value: 'car',
                   label: t('filter.car'),
-                  menu: { clearLabel: t('filter.clearCar'), options: CAR_OPTIONS },
+                  menu: { clearLabel: t('filter.clearCar'), options: CAR_OPTIONS, size: 'wide' },
                 },
               ]}
               value={['amman', 'to', 'day']}

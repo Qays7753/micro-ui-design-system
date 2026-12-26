@@ -1,0 +1,85 @@
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+  [سليم] اختيار الدور · صف «ورشة الياسمين للخياطة» (مالك) — دخل «مشروعي الآن» (today)
+  [سليم] اليوم · لوحة الحساب تفتح من زر القائمة (115/K4) — اللوحة مفتوحة (True) · مشاريعي (True) · الريف (True) · الإعدادات (True) · الخروج (True) · الإصدار (True)
+  [سليم] اليوم · صف «حلويات بيت الريف» داخل اللوحة — سطر الواجهة في رأس اللوحة اسمه الحلويات (115/K4: h2 اسم الشخص، والمشروع في السطر تحته — 5.4)
+  [سليم] اليوم · «إخفاء المبالغ» داخل اللوحة — المفتاح مفعّل الآن (True)
+  [سليم] اليوم · الجرس — ورقة الإشعارات: None
+  [سليم] اليوم · زر اسأل مايكرو — شاشة «اسأل مايكرو» بعمق screen (1) وحقل سؤال (1)
+  [سليم] اليوم · زر المهام — ورقة «المهام» — «لا مهمة حالية» قبل أي بداية
+  [سليم] المهام · بداية مهمة من القائمة — الشريط: «0/17 · سجّل دفعة مقدمة بـ145.750 د دخلت حساب من سلمى الحوراني» وأزرار الفعل (True)
+  [سليم] المهام · إغلاق ورقة المهام — أُغلقت (True)
+  [سليم] المهام · «تخطَّ المهمة» — انتقلت الحالية (الشريط: «1/17 · حوّل 45 د من درج الكاش إلى الحساب»)
+  [سليم] اليوم · ضغطة مطوّلة على رقم النسخة — لوحة المحاكاة: لوحة المحاكاة
+  [سليم] لوحة المحاكاة · مفتاح «خط 200%» — حجم جذر الصفحة 200%
+  [سليم] شريط التبويبات · تبويب المالية — الشاشة finance
+  [سليم] شريط التبويبات · تبويب الطلبات — الشاشة orders
+  [سليم] شريط التبويبات · تبويب مشروعي الآن — الشاشة today
+  [سليم] شريط التبويبات · تبويب التوصيل — الشاشة delivery
+  [سليم] شريط التبويبات · تبويب السوق — الشاشة market
+  [سليم] شريط التبويبات · تبويب مشروعي الآن (عودة) — الشاشة today
+  [سليم] مشروعي الآن · الزر السريع — ورقة الحركة «سجّل حركة»
+  [سليم] مشروعي الآن · قسم «رصيدك» — خليتا P3 (2)
+  [سليم] مشروعي الآن · زر مصدر الرصيد — التنقل إلى «finance»
+  [سليم] اليوم · ترويسة «يحتاجك» (الكل) — ورقة «كل ما يحتاجك»
+  [سليم] المالية · لا زر «سجّل حركة» في الترويسة (بند 4) — أزرار العملية في المالية (0)
+  [سليم] المالية · الزر السريع ← ورقة الحركة — ورقة «سجّل حركة»
+  [سليم] المالية · «في 3 صناديق» (البطل) — ينزل إلى قسم الصناديق (ظاهر: True) بلا ورقة
+  [سليم] المالية · ترويسة «الحركات» — الشاشة movements
+  [سليم] الحركات · زر الرجوع — الشاشة finance
+  [سليم] الحركات · نتائج حية «دفعة» في لوحة المربع (K1.3) — 3 نتيجة (الطرف والملاحظة والرقم)
+  [سليم] الحركات · البحث المعتمد «دفعة» يفلتر القائمة — سطر البحث المعتمد (1) والصفوف بعد الفلترة 3
+  [سليم] الحركات · فلتر «داخل» — الشاشة حية (movements)
+  [سليم] الحركات · ActionBar «عملية جديدة» (P6.2) — الشريط (1) بلا زر إنشاء في الترويسة
+  [سليم] الحركات · فتح ورقة العمليات من الشريط — ورقة «عملية جديدة»
+  [سليم] الطلبات · رأس قسم اليوم المدمج (L6) — الرأس: نقطة + «اليوم» + العدد (1) وبلا سطر منفصل
+  [معطوب] الطلبات · سطر المبدّل الموحد (القرار 77) — صف مستقل 0 زر، بلاطات السطر 5 (+ والمنتجات والتبديل)
+  [سليم] الطلبات · «أضف طلباً لليوم» — ورقة «طلب جديد» بتاريخ اليوم معبأً
+  [سليم] الطلبات · التقويم الافتراضي — الشاشة orders · شبكة المربعات (1) · لا WeekStrip (0) · بلا رجوع (0) · التبويب منتحل (page)
+  [سليم] الطلبات · يوم محدد من الشبكة — طلبات اليوم المحدد تحته بصف OrderRow (1)
+  [سليم] الطلبات · اليوم ذو المواعيد بمدة بلا خط ساعات (قرار 2026-12-08) — طلبات 27/11 صفوف OrderRow تحته (2) · لا DayTimeline (0)
+  [معطوب] الطلبات · قذفة لأعلى تطوي الشهر إلى صف أسبوع (القرار 73أ) — الشبكة مطوية (0) · أسبوع واحد ظاهر (0)
+  [سليم] الطلبات · قذفة لأسفل تعيد الشهر كاملاً (القرار 73أ) — أسابيع الشهر ظاهرة (5)
+  [سليم] الطلبات · بلاطة «اعرض كقائمة» — الشاشة orders · أجندة من اليوم فصاعدًا ظاهرة (1)
+  [سليم] الطلبات · صف طلب من الأجندة — ورقة الكائن «طلب 1210»
+  [معطوب] التوصيل · حجوزاتي أولًا وأفعالها الثلاثة (ب2) — الشاشة delivery · 3 بلاطات والمميزة 0 · بطل بانتظار قرارك (True)
+  [معطوب] التوصيل · دليل السائقين شاشة فرعية (ب2/O-01) — الشاشة driverDirectory · 8 بطاقة · 4 خلايا ثابتة بلا تمرير
+  [سليم] التوصيل · قائمة «من» المنسدلة (ب5) — 13 خياراً (أي محافظة + 12) ومحافظة المشروع ثانية بشرحها (True)
+  [سليم] التوصيل · الاختيار يغلق ويحدّث فوراً — القائمة أغلقت (True) والنتيجة 4 بطاقة
+  [سليم] التوصيل · قائمة «اليوم» مفردة (ب6) — 8 خيارات — «اليوم» على الجمعة (True) و«غداً» على السبت (True)
+!! tap[فتح قائمة «السيارة» ثم ضغطة خارجها] unstable — لمسة إحداثيات بعد سكون
+  [معطوب] التوصيل · الضغطة خارج القائمة لا تمرّ (1ج) — القائمة أغلقت فقط (True) والشاشة driverFile كما كانت (driverDirectory)
+!! tap[بطاقة سائق → O-04] failed - {"screen": "driverFile", "body": "driverFile", "layers": ["enter-forward"], "sheets": [], "tabbar": 0, "seg": []}
+Traceback (most recent call last):
+  File "/home/z/my-project/ds/sim/tools/touch_audit.py", line 2450, in <module>
+    main()
+  File "/home/z/my-project/ds/sim/tools/touch_audit.py", line 832, in main
+    a.tap('.sim-delivery-grid .mds-driver-card >> nth=0', "بطاقة سائق → O-04")
+  File "/home/z/my-project/ds/sim/tools/touch_audit.py", line 74, in tap
+    box = el.bounding_box(timeout=4000)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/my-project/.venv/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 17867, in bounding_box
+    self._sync(self._impl_obj.bounding_box(timeout=to_milliseconds(timeout)))
+  File "/home/z/my-project/.venv/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/home/z/my-project/.venv/lib/python3.12/site-packages/playwright/_impl/_locator.py", line 133, in bounding_box
+    return await self._with_element(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/my-project/.venv/lib/python3.12/site-packages/playwright/_impl/_locator.py", line 114, in _with_element
+    handle = await self.element_handle(timeout=timeout)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/my-project/.venv/lib/python3.12/site-packages/playwright/_impl/_locator.py", line 325, in element_handle
+    handle = await self._frame.wait_for_selector(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/my-project/.venv/lib/python3.12/site-packages/playwright/_impl/_frame.py", line 395, in wait_for_selector
+    await self._channel.send(
+  File "/home/z/my-project/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/my-project/.venv/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Locator.bounding_box: Timeout 4000ms exceeded.
+Call log:
+  - waiting for locator(".sim-delivery-grid .mds-driver-card").first.first
+

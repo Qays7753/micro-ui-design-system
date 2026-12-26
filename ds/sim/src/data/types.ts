@@ -23,12 +23,14 @@ export interface SimProject {
   role: string;
 }
 
-/** أ4 — صندوقان كحد أقصى: «نقد» و«حساب» (بنك أو محفظة إلكترونية = حساب). */
+/** قرار المالك 24/12/2026 — صندوقان فقط: درج الكاش والحساب (حُذفت
+ *  «المحفظة» من المحاكاة كلها). الرقم القديم المحفوظ يُقرأ حساباً عند
+ *  الفتح (storage.ts يهجره) فلا يضيع من بيانات المالك شيء. */
 export type FundId = 'cash' | 'account';
 
 export interface Fund {
   id: FundId;
-  /** مانج حرفيًا: «نقد» / «حساب» — لا أسماء بنوك أو محافظ. */
+  /** أسماء مانج §5.2.2: «درج الكاش» / «الحساب». */
   name: string;
   /** The catalog kind: fund-cash / fund-account. */
   kind: string;
@@ -75,6 +77,25 @@ export type ExpenseCategory =
 
 export type MovementType = 'in' | 'out' | 'transfer';
 
+/** V07/V08 (MICRO-EDIT-MOVEMENT §5): نسخة واحدة من سجل التعديل —
+ *  وقت التعديل والقيم القديمة للحقول التي غيّرها وحدها. */
+export interface MovementEdit {
+  /** متى عُدّلت (ISO) — SIM_TODAY لحظة الحفظ. */
+  date: string;
+  /** وقت التعديل (24h). */
+  time: string;
+  /** القيم قبل التعديل — الحقول المتغيرة وحدها. */
+  before: {
+    amount?: number;
+    fund?: FundId;
+    from?: FundId;
+    to?: FundId;
+    note?: string;
+    date?: string;
+    time?: string;
+  };
+}
+
 export interface Movement {
   /** ح1 … ح21 (the addendum's own numbering). */
   id: string;
@@ -99,8 +120,28 @@ export interface Movement {
   linkedOrderId?: string;
   linkedDebtId?: string;
   linkedDeliveryId?: string;
-  /** false = the unsaved draft (never counted in any balance or sum). */
+  /** false = the unsaved draft (never counted in any balance or sum) —
+   *  and the cancelled movement too (V06: «تبقى ظاهرة في الحركات»
+   *  مشطوبة بلا أي رصيد، فتصير false مع cancelled — تسقط من كل مجتمع
+   *  قائم بلا مسّ مواضعه). */
   saved: boolean;
+  /** V06 (MICRO-EDIT-MOVEMENT §4): ملغاة — تبقى في القائمة بمبلغها
+   *  مشطوباً ودائرتها رمادية وشارة «ملغاة» (القرار 85 §2.1)، ولا
+   *  تدخل أي رصيد ولا ربحاً. */
+  cancelled?: boolean;
+  /** V07/V08 (§5): سجل التعديلات — كل تعديل بوقته والقيم التي كانت
+   *  قبل تغييرها؛ القائمة تعرض أحدثها أولاً، وكل نسخة تعرض ما اختلف
+   *  فيها وحده. */
+  edits?: ReadonlyArray<MovementEdit>;
+  /**
+   * Q19 — تسوية مطابقة بفرق غير مفسَّر (P-53): حركة op 'reconcile'
+   * موسومة بهذا العلم يصحّح رصيد الصندوق ولا تدخل الربح أبدًا (الثابت
+   * I5)، وتُعرض في لوحة المؤشرات بجانب الربح بصيغة «يوجد نقص/توجد زيادة
+   * {amount} غير مفسَّر/ة» (§13.8). عقد البيانات للوحة المؤشرات (الوكيل
+   * الأول يقرؤه من هنا): مجموع إشارات هذه الحركات وحدها = الفرق غير
+   * المفسَّر للفترة.
+   */
+  unexplained?: boolean;
 }
 
 export type DebtSide = 'forYou' | 'againstYou';
@@ -193,6 +234,13 @@ export interface Order {
   missing?: readonly string[];
   /** سبب التأجيل (1205). */
   reason?: string;
+  /** ملاحظة حقيقية على الطلب (f.note — P-21 قسم 8) — مستقلة
+   *  عن content الذي هو عنوان الطلب؛ لا تُعرض قسمًا يكرر
+   *  العنوان (conf90 ج1-8). */
+  note?: string;
+  /** ح38/T31 — إخفاء من المتتبّع فقط: يبقى الطلب وحركاته
+   *  وأرقامه المالية كما هي، ويختفي من قوائم المتتبّع. */
+  hiddenFromTracker?: boolean;
   linkedDebtId?: string;
   linkedMovementId?: string;
   linkedDeliveryId?: string;

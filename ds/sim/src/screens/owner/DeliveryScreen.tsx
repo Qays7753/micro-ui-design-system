@@ -30,13 +30,12 @@ import {
   DriverIcon,
   EntityMark,
   FilterChips,
-  HeroSurface,
   InlineBanner,
   ObjectRow,
   PlusIcon,
   QuickActions,
-  RatingStars,
   Section,
+  StatusBadge,
   Surface,
 } from '@micro/ds';
 import { useState } from 'react';
@@ -44,6 +43,7 @@ import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell } from '../parts';
 import { bookingSearchText } from '../barSearch';
 import { bookingNumber, directoryDrivers, driverNumber, resolveTimes } from '../../data/bookings';
+import { arabicCount } from '../../lib/arabicCount';
 import { time12 } from '../../format';
 import type { BookingDriver } from '../../data/bookings';
 import {
@@ -281,15 +281,17 @@ function DriversDirectory() {
             امسح الكل
           </Button>
         ) : null}
-        <button
-          type="button"
-          className={`sim-fav-toggle${filters.favoritesOnly ? ' sim-fav-toggle--on' : ''}`}
-          aria-pressed={filters.favoritesOnly === true}
-          aria-label="المفضلون"
-          onClick={() => dispatch({ type: 'delivery/filters', patch: { favoritesOnly: !filters.favoritesOnly } })}
-        >
-          ♡ المفضلون
-        </button>
+        {/* 1ج (الجزء 3، بند 2): رقاقة «المفضلون» من المكتبة — رقاقة
+            تبديل واحدة (on/off بعلامة Check، القلب في نصها)؛ الصنف
+            الخام sim-fav-toggle حُذف. */}
+        <FilterChips
+          label="المفضلون"
+          leading={[{ value: 'favorites', label: '♡ المفضلون' }]}
+          value={filters.favoritesOnly ? ['favorites'] : []}
+          onChange={(values) =>
+            dispatch({ type: 'delivery/filters', patch: { favoritesOnly: values.includes('favorites') } })
+          }
+        />
       </div>
 
       {matched.length === 0 ? (
@@ -316,17 +318,9 @@ function DriversDirectory() {
 
       )}
 
-      {/* آخر القائمة (البند 7): هل تعمل سائقاً؟ */}
-      <Surface className="sim-delivery-cta">
-        <p>هل تعمل سائقاً؟</p>
-        <Button
-          variant="text"
-          size="sm"
-          onPress={() => dispatch({ type: 'ui/openSheet', id: 'driverApply' })}
-        >
-          قدّم كسائق
-        </Button>
-      </Surface>
+      {/* القرار 73د (R2-A11): بطاقة «هل تعمل سائقاً؟» حُذفت من دليل
+          السائقين — دعوة التقدم للمالك تبقى من لوحة الحساب وحدها
+          (مسارها هناك لم يتغير). */}
     </>
   );
 }
@@ -499,14 +493,17 @@ function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDe
   const finished = finishedBookings(mine);
   const needsIds = new Set(needs.map((n) => n.bookingId));
 
+  /* R2-A5 (قرار المنسّق): صياغة العدد بالدالة المشتركة — «حجز قادم
+     واحد»، و«حجزان قادمان»، و«3 حجوزات قادمة»، و«11 حجزاً قادماً»
+     (كانت 11+ تُجمع خطأً «11 حجوزات قادمة»). */
   const upcomingWord =
     upcomingCount === 0
       ? 'لا حجوزات قادمة'
-      : upcomingCount === 1
-        ? 'حجز قادم واحد'
-        : upcomingCount === 2
-          ? 'حجزان قادمان'
-          : `${upcomingCount} حجوزات قادمة`;
+      : arabicCount(
+          upcomingCount,
+          { one: 'حجز', two: 'حجزان', few: 'حجوزات', many: 'حجزاً' },
+          { one: 'قادم', two: 'قادمان', few: 'قادمة', many: 'قادماً' },
+        );
 
   if (mine.length === 0) {
     return (
@@ -530,23 +527,35 @@ function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDe
       {suspended ? (
         <InlineBanner tone="waiting" label="أُوقف حجز التوصيل لمشروعك: مراجعة بيانات المشروع." />
       ) : null}
-      <HeroSurface
+      {/* ملاحظة المالك على 0.17.5 + د.1 (75هـ): سطر الملخص (L6) سطر
+          واحد مرتب بدرجة الملخص المعتمدة type.label (14/20 — لا درجة
+          بطل ولا body 16 الذي لفّه سطرين): النقطة، ثم العدد، ثم
+          الكلمة، ثم «·» ثم القادمة. بلا Surface ولا شارة — سطر نصي
+          خفيف على الأرضية، والقرارات تحته مباشرة (القرار 37 يسقط
+          بزوال البطل). الاسم الكامل للقارئ عبر الروبان اللفظي p. */}
+      <p
+        className="sim-delivery-summary"
         data-section-kind="now"
+        data-ds-signal-line="l6-delivery"
         data-primary=""
-        label="بانتظار قرارك"
-        value={String(needs.length)}
-        direction={<span className="sim-hero-delta"><span>{upcomingWord}</span></span>}
-      />
+        aria-label={`ملخص التوصيل: ${arabicCount(needs.length, { one: 'حجز', two: 'حجزان', few: 'حجوزات', many: 'حجزاً' }, { one: 'بانتظار قرارك', two: 'بانتظار قرارك', few: 'بانتظار قرارك', many: 'بانتظار قرارك' })}${upcomingWord}`}
+      >
+        <span className="sim-today-dot" aria-hidden="true" />
+        {arabicCount(needs.length, { one: 'حجز', two: 'حجزان', few: 'حجوزات', many: 'حجزاً' }, { one: 'بانتظار قرارك', two: 'بانتظار قرارك', few: 'بانتظار قرارك', many: 'بانتظار قرارك' })}
+        {' · '}
+        <span className="sim-delivery-summary__next">{upcomingWord}</span>
+      </p>
       {/* ب2 (الملحق ب): أفعال التوصيل QuickActions grid من 3 — «احجز
-          توصيلاً» المميز أولًا (يفتح الدليل لاختيار سائق)، و«دليل
-          السائقين» بأيقونة driver† بلا شارة (العدد في البطل)، و«مبالغ
-          لدى السائقين» بلاطة دائمة (لا تختفي بذهاب الرصيد). الحجز
-          معطّل حين الإيقاف، وبلاطة المبالغ تعمل دائماً. */}
+          توصيلاً» أولًا (يفتح الدليل لاختيار سائق)، و«دليل السائقين»
+          بأيقونة driver† بلا شارة (العدد في سطر الملخص)، و«مبالغ
+          لدى السائقين» بلاطة دائمة. القرار 37 (featured/anchor) يسقط
+          بزوال البطل (د.1) — البلاطات الثلاث متساوية. الحجز معطّل حين
+          الإيقاف، وبلاطة المبالغ تعمل دائماً. */}
       <QuickActions
         layout="grid"
         label="إجراءات التوصيل"
         items={[
-          { value: 'book', label: 'احجز توصيلاً', icon: <PlusIcon />, featured: !suspended, disabled: suspended },
+          { value: 'book', label: 'احجز توصيلاً', icon: <PlusIcon />, disabled: suspended },
           { value: 'directory', label: 'دليل السائقين', icon: <DriverIcon /> },
           { value: 'balances', label: 'مبالغ لدى السائقين' },
         ]}
@@ -560,44 +569,50 @@ function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDe
         }}
       />
 
+      {/* رأس القسم (R2-A4 = R4-10، ود.1): التسمية وحدها — العدد في سطر
+          الملخص فوقه، فلا يتكرر الرقم نفسه مرتين في أول الشاشة. */}
       {needs.length ? (
         <Section
           label="بانتظار قرارك"
-          caption={String(needs.length)}
           data-section-kind="needs-you"
         >
-          <Surface>
-            <div className="sim-rows">
-              {needs.map((n) => {
-                const d = liveDriver(state.bookingDrivers, state.bookings.find((b) => b.id === n.bookingId)!.driverId);
-                return (
-                  <NeedsRow key={`${n.bookingId}-${n.card}`} row={n} driver={d} decision={decision} />
-                );
-              })}
-            </div>
+          {/* فاصل قوائم التوصيل (الجزء 1 بند 2): الصفوف أبناء السطح
+              مباشرة بلا غلاف sim-rows — فجوة الغلاف الـ12 تفصل الصفوف
+              فيفقد الفاصل عقد «الخط الشعري بين كل صفين» (القرار 78ج)،
+              وفاصل المكتبة العام يرسمه بين الصفوف المتلاصقة كما في
+              «الحركات» بالمالية. */}
+          {/* ج1-2 (فحص المنسق): density=list كباقي القوائم — حشوة
+              السطح الأفقية صفر فيتسع النص، والفواصل تُرسم بين
+              الصفوف (القرار 75أ). */}
+          <Surface density="list">
+            {needs.map((n) => {
+              const d = liveDriver(state.bookingDrivers, state.bookings.find((b) => b.id === n.bookingId)!.driverId);
+              return (
+                <NeedsRow key={`${n.bookingId}-${n.card}`} row={n} driver={d} decision={decision} />
+              );
+            })}
           </Surface>
         </Section>
       ) : null}
 
       {past.length ? (
         <Section label="مضى يومها">
-          {/* L4/P1 (الفحص 6): الصفوف داخل سطح — لا صف يتيم خارج Surface. */}
+          {/* L4/P1 (الفحص 6): الصفوف داخل سطح — لا صف يتيم خارج Surface.
+              وفاصل المكتبة بين الصفوف المتلاصقة (بند 2 من الجزء 1). */}
           <Surface>
-            <div className="sim-rows">
-              {past.map((b) => (
-                <BookingRowView
-                  key={b.id}
-                  b={b}
-                  viewer="owner"
-                  drivers={state.bookingDrivers}
-                  attention={needsIds.has(b.id)}
-                  onPress={() => {
-                    dispatch({ type: 'delivery/openBooking', id: b.id });
-                    dispatch({ type: 'ui/navigate', screen: 'bookingDetail', kind: 'forward' });
-                  }}
-                />
-              ))}
-            </div>
+            {past.map((b) => (
+              <BookingRowView
+                key={b.id}
+                b={b}
+                viewer="owner"
+                drivers={state.bookingDrivers}
+                attention={needsIds.has(b.id)}
+                onPress={() => {
+                  dispatch({ type: 'delivery/openBooking', id: b.id });
+                  dispatch({ type: 'ui/navigate', screen: 'bookingDetail', kind: 'forward' });
+                }}
+              />
+            ))}
           </Surface>
         </Section>
       ) : null}
@@ -625,6 +640,7 @@ function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDe
               })),
             }))}
             initialDate="2026-11-27"
+            highlight="اليوم"
           />
         )}
       </Section>
@@ -632,20 +648,18 @@ function MyBookings({ needs, upcomingCount }: { needs: ReturnType<typeof needsDe
       {finished.length ? (
         <Disclosure label="المنتهية" caption={String(finished.length)} selected={finishedOpen} onChange={setFinishedOpen}>
           {finishedOpen ? (
-            <div className="sim-rows">
-              {finished.map((b) => (
-                <BookingRowView
-                  key={b.id}
-                  b={b}
-                  viewer="owner"
-                  drivers={state.bookingDrivers}
-                  onPress={() => {
-                    dispatch({ type: 'delivery/openBooking', id: b.id });
-                    dispatch({ type: 'ui/navigate', screen: 'bookingDetail', kind: 'forward' });
-                  }}
-                />
-              ))}
-            </div>
+            finished.map((b) => (
+              <BookingRowView
+                key={b.id}
+                b={b}
+                viewer="owner"
+                drivers={state.bookingDrivers}
+                onPress={() => {
+                  dispatch({ type: 'delivery/openBooking', id: b.id });
+                  dispatch({ type: 'ui/navigate', screen: 'bookingDetail', kind: 'forward' });
+                }}
+              />
+            ))
           ) : null}
         </Disclosure>
       ) : null}
@@ -684,41 +698,44 @@ function NeedsRow({ row, driver, decision }: { row: ReturnType<typeof needsDecis
   // السائق) والسطر يحمل رقم الحجز و«قبل {الوقت}» — لا نجوم مكان السطر
   // فتتطابق الصفوف المتكررة للسائق نفسه.
   const isRatingRow = row.action === null && row.card === 'ص13';
+  /* فاصل قوائم التوصيل (الجزء 1 بند 2): الصف هو ObjectRow نفسه بلا غلاف
+   * sim-needs-row — الغلاف كان يحجب علامة data-ds-row عن تجاور الصفوف
+   * فيبطل فاصل المكتبة (78ج)، وزر الفعل المباشر انتقل إلى trailing
+   * العمود الأخير — عقد المكتبة نفسه لزر جانبي في صف (conf95 ب1:
+   * منطقة الصف زر داخلي شفاف والزر الجانبي شقيق له، لا زر داخل زر)،
+   * كما في زر «دفعت» في مواعيد الدفع. */
+  const trailing = isRatingRow
+    ? <StatusBadge tone="info" label="قيّم التوصيل" />
+    : direct
+      ? <Button variant="secondary" size="sm" onPress={direct.run}>{direct.label}</Button>
+      : row.action === 'show'
+        ? (
+          <Button
+            variant="secondary"
+            size="sm"
+            onPress={() => {
+              dispatch({ type: 'delivery/openBooking', id: b.id });
+              dispatch({ type: 'ui/navigate', screen: 'bookingDetail', kind: 'forward' });
+            }}
+          >
+            اعرض
+          </Button>
+        )
+        : undefined;
   return (
-    <div className="sim-needs-row">
-      {/* C5/القرار 33 (الفحص 10): صورة الشخص في صفوف القرار هي الاستثناء
-          الموثق — وبلا صورة لا علامة أصلا (لا حرفا): العلامة الحرفية
-          احتُسبت مخالفة في الجولة الختامية. */}
-      <ObjectRow
-        leading={driver ? <EntityMark src={driverPhoto(driver)} value={name} /> : undefined}
-        label={row.sentence}
-        caption={row.under ?? undefined}
-        trailing={isRatingRow ? <RatingStars mode="display" value={0} /> : undefined}
-        onPress={() => {
-          if (isRatingRow) {
-            dispatch({ type: 'ui/openSheet', id: `rate:${b.id}` });
-            return;
-          }
-          dispatch({ type: 'delivery/openBooking', id: b.id });
-          dispatch({ type: 'ui/navigate', screen: 'bookingDetail', kind: 'forward' });
-        }}
-      />
-      {direct ? (
-        <Button variant="secondary" size="sm" onPress={direct.run}>
-          {direct.label}
-        </Button>
-      ) : row.action === 'show' ? (
-        <Button
-          variant="secondary"
-          size="sm"
-          onPress={() => {
-            dispatch({ type: 'delivery/openBooking', id: b.id });
-            dispatch({ type: 'ui/navigate', screen: 'bookingDetail', kind: 'forward' });
-          }}
-        >
-          اعرض
-        </Button>
-      ) : null}
-    </div>
+    <ObjectRow
+      leading={driver && driverPhoto(driver) ? <EntityMark src={driverPhoto(driver)} value={name} /> : undefined}
+      label={row.sentence}
+      caption={row.under ?? undefined}
+      trailing={trailing}
+      onPress={() => {
+        if (isRatingRow) {
+          dispatch({ type: 'ui/openSheet', id: `rate:${b.id}` });
+          return;
+        }
+        dispatch({ type: 'delivery/openBooking', id: b.id });
+        dispatch({ type: 'ui/navigate', screen: 'bookingDetail', kind: 'forward' });
+      }}
+    />
   );
 }

@@ -1,0 +1,13 @@
+=== touch chromium --only owner 09:00:15 ===
+touch chromium owner exit=1 09:03:28
+=== touch chromium --only supplier 09:03:28 ===
+touch chromium supplier exit=0 09:03:59
+=== touch chromium --only guest 09:03:59 ===
+touch chromium guest exit=0 09:04:24
+=== touch webkit --only owner 09:04:24 ===
+touch webkit owner exit=1 09:07:44
+=== touch webkit --only supplier 09:07:44 ===
+touch webkit supplier exit=0 09:08:18
+=== touch webkit --only guest 09:08:18 ===
+touch webkit guest exit=0 09:08:43
+=== ALL DONE 09:08:43 ===

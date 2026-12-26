@@ -9,6 +9,9 @@
  *   is opt-in via countTone for the «يحتاجك» composition only.
  * - «الكل» never renders for an empty section (owner decision
  *   2026-11-25): a "see everything" link with nothing to see is noise.
+ * - القرار 79 (MICRO-POLISH-R2 §1): `action` — the header's END
+ *   action («حوّل» with its icon 20) replaces «الكل» while passed,
+ *   riding the same anatomy (label-strong brand-text, 48 zone).
  * - Spacing: header → surface 12 (layout.section-title-to-surface);
  *   section → section 32 (layout.section-to-section) applied by the
  *   consuming screen's vertical rhythm via the --mds-space-block token.
@@ -18,7 +21,7 @@ import { ForwardIcon } from '../../icons';
 import { t } from '../../i18n/ar';
 import { IsolatedText } from '../../lib/isolate';
 import { amountComparable, useValueSwap } from '../../motion/use-value-swap';
-import type { SectionProps } from './Section.types';
+import type { SectionAction, SectionProps } from './Section.types';
 import './Section.css';
 
 export function Section({
@@ -26,6 +29,7 @@ export function Section({
   caption,
   countTone = 'neutral',
   onPress,
+  action,
   children,
   className,
   id,
@@ -34,9 +38,12 @@ export function Section({
   ...rest
 }: SectionProps) {
   const empty = children === undefined || children === null;
-  const { isPressed, pressProps } = usePress({ onPress: () => onPress?.(), disabled: empty });
+  /* القرار 79: the ACTION replaces «الكل» while passed — its own
+   * press fires, and the end slot reads the action's label/icon. */
+  const endAction: SectionAction | undefined = action;
+  const { isPressed, pressProps } = usePress({ onPress: () => (endAction ? endAction.onPress() : onPress?.()), disabled: empty });
   // Owner decision 2026-11-25: no «الكل» for an empty section.
-  const showSeeAll = !empty && onPress !== undefined;
+  const showSeeAll = endAction !== undefined || (!empty && onPress !== undefined);
   // ح17 (A10, the addendum §5-ب — «مجاميع العناوين المثبتة»): the sticky
   // header's total swaps on a real change after the first paint; the old
   // count fades out and the new one slides in (never a count-up).
@@ -84,8 +91,8 @@ export function Section({
             data-ds-exempt=""
             {...pressProps}
           >
-            <span className="mds-section-see-all-label">{t('button.all')}</span>
-            <ForwardIcon size={16} className="mds-section-see-all-icon" />
+            <span className="mds-section-see-all-label">{endAction ? endAction.label : t('button.all')}</span>
+            <span className="mds-section-see-all-icon">{endAction?.icon ?? <ForwardIcon size={16} />}</span>
           </button>
         ) : null}
       </header>

@@ -1,0 +1,147 @@
+{
+ "panel_normal": {
+  "screen": "indicators",
+  "heroText": "صافي ربحك254.750دمن كل 10 دنانير مبيعات يتبقى لك 3.6 ربحاً",
+  "periodChecked": [
+   "شهر"
+  ],
+  "netWorthCard": "صافي قيمة المشروعحتى اليوم، ولا يتغير مع الفترة.إذا حصّلت مستحقاتك وسددت التزاماتك، يتبقى لك −1,069.750دسالب 1069 دينار و750 فلس",
+  "hasArrow": false,
+  "percentOutsideCharts": [],
+  "hasCompare": false,
+  "moneyInText": [
+   "254.750",
+   "373.500",
+   "450.000",
+   "85.000",
+   "460.000",
+   "373.500",
+   "45.000",
+   "26.000",
+   "15.500",
+   "1,069.750"
+  ],
+  "moneyInAria": [],
+  "incompleteLine": [],
+  "emptyState": null,
+  "bodyLen": 642
+ },
+ "incomeList": {
+  "screen": "incomeList",
+  "netWorthRows": [],
+  "lastMoney": null,
+  "hasUnknown": false,
+  "hasIncomplete": false,
+  "hasEmpty": false,
+  "moneyInText": [
+   "714.750",
+   "0.000",
+   "714.750",
+   "460.000",
+   "373.500",
+   "45.000",
+   "26.000",
+   "12.500",
+   "3.000",
+   "254.750"
+  ]
+ },
+ "financialPosition": {
+  "screen": "financialPosition",
+  "netWorthRows": [
+   "المجموعصافي قيمة المشروع−1,069.750دسالب 1069 دينار و750 فلس",
+   "المجموعصافي قيمة المشروع−1,069.750دسالب 1069 دينار و750 فلس"
+  ],
+  "lastMoney": null,
+  "hasUnknown": false,
+  "hasIncomplete": false,
+  "hasEmpty": false,
+  "moneyInText": [
+   "271.250",
+   "327.250",
+   "3.000",
+   "82.500",
+   "678.000",
+   "1,280.000",
+   "150.000",
+   "12.000",
+   "30.000",
+   "275.750",
+   "1,747.750",
+   "1,069.750"
+  ]
+ },
+ "netWorthSources": {
+  "screen": "netWorthSources",
+  "netWorthRows": [
+   "الرصيد الافتتاحي−2,301.500دسالب 2301 دينار و500 فلسالإيداعات الشخصية0.000د0 دينارالسحوبات الشخصية−370.000دسالب 370 دينار",
+   "المجموعصافي قيمة المشروع−1,069.750دسالب 1069 دينار و750 فلس"
+  ],
+  "lastMoney": null,
+  "hasUnknown": false,
+  "hasIncomplete": false,
+  "hasEmpty": false,
+  "moneyInText": [
+   "2,301.500",
+   "0.000",
+   "370.000",
+   "1,601.750",
+   "1,069.750"
+  ]
+ },
+ "networth_consistency": {
+  "panel": [
+   "−1,069.750"
+  ],
+  "position": [
+   "−1,069.750"
+  ],
+  "sources": [
+   "−1,069.750"
+  ],
+  "positionLastMoney": null,
+  "sourcesLastMoney": null,
+  "equal": true
+ },
+ "negative_wording": {
+  "sentence": "صافي قيمة المشروعحتى اليوم، ولا يتغير مع الفترة.إذا حصّلت مستحقاتك وسددت التزاماتك، يتبقى لك −1,069.750دسالب 1069 دينار و750 فلس",
+  "unitOnce": false,
+  "hasMinus": true,
+  "noDashBeforeUnit": true
+ },
+ "hidden_amounts": {
+  "moneyInText": [],
+  "moneyInAria": [],
+  "ok": true
+ },
+ "losing_month": {
+  "heroText": "صافي ربحك−345.250دمصاريفك في هذه الفترة أكبر من مبيعاتك",
+  "sentence": true,
+  "negativeNumber": true,
+  "heroColor": "rgb(255, 255, 255)"
+ },
+ "new_project": {
+  "emptyState": "سجّل أول عملية بيع، وستظهر مؤشراتك هناسجّل بيعاً",
+  "sellButton": true,
+  "periodGone": true
+ },
+ "unknown_opening": {
+  "netWorthCard": "صافي قيمة المشروعحتى اليوم، ولا يتغير مع الفترة.إذا حصّلت مستحقاتك وسددت التزاماتك، يتبقى لك غير معروف حتى المطابقة",
+  "unknown": true,
+  "incompleteLine": [
+   "بيانات غير مكتملة"
+  ],
+  "incompleteLineShown": true
+ },
+ "absence_gap": {
+  "heroUnresolved": "صافي ربحك−9.000دمصاريفك في هذه الفترة أكبر من مبيعاتك",
+  "heroResolved": "صافي ربحك−9.000دمصاريفك في هذه الفترة أكبر من مبيعاتك",
+  "numbersSame": true,
+  "incompleteUnresolved": [
+   "بيانات غير مكتملة"
+  ],
+  "incompleteResolved": [],
+  "markAlone": true
+ },
+ "pageerrors": []
+}

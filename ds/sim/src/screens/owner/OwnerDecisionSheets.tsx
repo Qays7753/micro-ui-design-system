@@ -33,7 +33,7 @@ import { GOVERNORATES, WEEK_DAYS } from '../../delivery/types';
 
 /** أسباب 11.2 — إلغاء صاحب المشروع (قبل الجلب). */
 const OWNER_CANCEL_REASONS = [
-  'ألغى العميل الطلب',
+  'ألغى الزبون الطلب',
   'الغرض غير جاهز',
   'تغيّر الموعد لديّ',
   'طلب السائق الإلغاء',
@@ -51,7 +51,7 @@ const PROBLEM_REASONS = [
 ];
 /** أسباب 11.7 — الغرض لم يصل. */
 const NOT_ARRIVED_REASONS = [
-  'قال العميل إنه لم يستلم',
+  'قال الزبون إنه لم يستلم',
   'السائق لا يرد',
   'قال السائق إن الغرض ضاع أو تضرر',
   'سبب آخر',
@@ -198,10 +198,10 @@ export function ArrivedSheet({ bookingId, onDismiss }: { bookingId: string; onDi
   return (
     <Sheet label="هل وصل الغرض؟" onDismiss={onDismiss}>
       <div className="sim-sheet__body">
-        <p className="sim-form-section__caption">سجّل هذا إن أكّد لك العميل أنه استلم.</p>
+        <p className="sim-form-section__caption">سجّل هذا إن أكّد لك الزبون أنه استلم.</p>
         {b.cod ? (
           <>
-            <AmountField label="كم دفع العميل؟" value={paid} onChange={setPaid} caption="إن لم يدفع شيئاً، اكتب 0." />
+            <AmountField label="كم دفع الزبون؟" value={paid} onChange={setPaid} caption="إن لم يدفع شيئاً، اكتب 0." />
             <p className="sim-form-section__caption">
               يصل {driverName} إشعارًا بالمبلغ، ويمكنه الاعتراض عبر الإدارة.
             </p>
@@ -500,7 +500,7 @@ export function ReportBookingSheet({ bookingId, onDismiss }: { bookingId?: strin
     <Sheet label="بلّغ الإدارة" onDismiss={onDismiss}>
       <div className="sim-sheet__body">
         {bookingId ? <p className="sim-form-section__caption">{`الحجز ${bookingId.replace(/^B-/, '')}`}</p> : null}
-        {state.toggles.offline ? <InlineBanner tone="waiting" label="لا يوجد اتصال بالإنترنت. تعرض آخر نسخة محفوظة." /> : null}
+        {state.toggles.offline ? <InlineBanner tone="waiting" label="لا يوجد إنترنت. تعرض آخر نسخة محفوظة." /> : null}
         <Radio label="السبب" items={REPORT_REASONS.map((r) => ({ value: r, label: r }))} value={reason} onChange={setReason} />
         {reason === 'سبب آخر' ? (
           <TextArea label="ملاحظة" value={note} onChange={setNote} caption="الملاحظة إلزامية مع «سبب آخر»." />

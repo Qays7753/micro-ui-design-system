@@ -94,4 +94,22 @@ describe('DebtSummary القرار 85 (§2.3/§3)', () => {
     expect(moneys[0]?.classList.contains('mds-money--in')).toBe(true);
     expect(moneys[1]?.classList.contains('mds-money--out')).toBe(true);
   });
+
+  it('§6 (البند 192): hidden amounts — both tiles’ circles rest gray, their shapes intact', () => {
+    const { container } = render(
+      <AmountVisibilityProvider hidden>
+        <DebtSummary forYou={{ value: 45, counted: 'عميل واحد' }} againstYou={{ value: 1280, counted: 'مورد واحد' }} />
+      </AmountVisibilityProvider>,
+    );
+    expect(container.querySelector('.mds-debt-summary--amounts-hidden')).not.toBeNull();
+    // the circles' own modifiers stay — filled/hollow still read
+    expect(container.querySelector('.mds-debt-summary-circle--for-you')).not.toBeNull();
+    expect(container.querySelector('.mds-debt-summary-circle--against-you')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'DebtSummary.css'), 'utf8');
+    const forYouIdx = css.indexOf('.mds-debt-summary-circle--for-you');
+    const hiddenIdx = css.indexOf('.mds-debt-summary--amounts-hidden .mds-debt-summary-circle');
+    expect(forYouIdx).toBeGreaterThan(-1);
+    expect(hiddenIdx).toBeGreaterThan(forYouIdx);
+    expect(css).toMatch(/\.mds-debt-summary--amounts-hidden \.mds-debt-summary-circle\s*\{[^}]*--mds-color-text-secondary/s);
+  });
 });
