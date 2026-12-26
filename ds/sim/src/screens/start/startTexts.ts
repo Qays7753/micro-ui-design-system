@@ -15,7 +15,7 @@ export const START_TEXTS = {
     terms: 'بالمتابعة توافق على الشروط وسياسة الخصوصية',
   },
   waiting: {
-    title: 'ننتظر Google',
+    title: 'ننتظر Google…',
     cancel: 'ألغِ',
   },
   cancelled: {

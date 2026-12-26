@@ -89,7 +89,8 @@
    شيئًا في الاستعمالات القائمة (بلا line لا يرسم). */
 .mds-step-list-line {
   display: block;
-  margin-block-start: var(--mds-space-2);
+  /* النموذج J04/J09: السطر يلامس العنوان (لا فاصل فوقه). */
+  margin-block-start: 0;
   /* نموذج 2-start (J09): السطر الثانوي 14/20 وزن 500 — رمزا
      label-size/label-line (0.875/1.25rem) نفسيهما. */
   font-family: var(--mds-type-body-font);

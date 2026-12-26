@@ -22,6 +22,7 @@
 import { useState } from 'react';
 import {
   AmountsHiddenIcon,
+  ArrowUpRightIcon,
   AskSymbolIcon,
   BackIcon,
   Button,
