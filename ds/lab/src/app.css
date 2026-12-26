@@ -1934,7 +1934,7 @@ button.lab-pending:disabled {
   display: grid;
   gap: var(--mds-space-16);
   padding: var(--mds-space-16);
-  inline-size: 360px;
+  max-inline-size: 360px;
   margin-inline: auto;
   background-color: var(--mds-color-canvas);
   min-block-size: 100vh;
