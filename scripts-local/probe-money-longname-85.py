@@ -4,9 +4,15 @@
 عند 08ccf493: الصف الطويل «توصيل قماش للمتعاونة — من المحفظة» ارتفاعه 132
 والصفوف السليمة 72 على عرض 360).
 
+ع2 (فحص المكوّنات 25/12/2026) عدّل عقد التحويل وحده: اسما التحويل
+كاملان دائماً — الاسم الثاني يلتف سطراً تحته عند الضيق و«…» ملاذ
+الأخير داخل الاسم الواحد الطويل من السطر كله — وعمود النهاية ينزل
+تحت النص إن لم يتسع الاسمان معه (سلوك 104 الموثق) فلا يُطلب جوار
+المبلغ له. الحركة والرصيد والدين بعقودهم الموثقة كما كانت.
+
 المبدأ الذي يقيسه المسبار في المتصفحين، على عرضي 320 و360 وبخطي 100% و200%:
-المبلغ (والتاريخ) يبقى بجانب النص في عموده — عمود النهاية لا ينزل تحت
-النص أبداً — والاسم الطويل ينكسر إلى سطرين داخل عموده (حجز .mds-clamp-2
+المبلغ (والتاريخ) يبقى بجانب النص في عموده (ما عدا التحويل أعلاه)،
+والاسم الطويل ينكسر إلى سطرين داخل عموده (حجز .mds-clamp-2
 المشترك)، ولا شيء يفيض أفقياً (ف18).
 
 الصفوف الأربعة التي تستعمل القاعدة أو مثلها (حديقة money-longname-85):
@@ -45,9 +51,25 @@ MEASURE_JS = """() => {
     const money = (end || row).querySelector('.mds-money');
     const title = row.querySelector('.mds-object-row-title, .mds-balance-row-name, .mds-debt-card-name');
     const cs = title ? getComputedStyle(title) : null;
+    /* ع2 (25/12/2026): اسما التحويل كاملان دائماً — كل اسم في صنفه
+       الخاص و«…» ملاذ الأخير وحده داخل الاسم نفسه (الاسم المقصوص
+       بلا «…» هو العيب — scrollWidth الأكبر مع ellipsis مشرّع). */
+    const nameComplete = (sel) => {
+      const el = row.querySelector(sel);
+      if (!el) return null;
+      const squeezed = el.scrollWidth > el.clientWidth + 1;
+      return {
+        w: el.getBoundingClientRect().width,
+        complete: !squeezed,
+        /* الملاذ الأخير المشروع: ضيّق + «…» — لا قصص أعمى. */
+        ellipsized: squeezed && getComputedStyle(el).textOverflow === 'ellipsis',
+      };
+    };
     return {
       row: rect(row), text: rect(text), end: rect(end), money: rect(money),
       title: rect(title),
+      transferFrom: nameComplete('.mds-transfer-row-from'),
+      transferTo: nameComplete('.mds-transfer-row-to'),
       titleLineHeight: cs ? cs.lineHeight : null,
       rowScrollW: row.scrollWidth, rowClientW: row.clientWidth,
     };
@@ -130,15 +152,27 @@ def judge(row):
             bad.append(f"{tag}/{name}-row-missing")
             continue
         dis = inline_disjoint(r["money"], r["text"])
-        # (1) المبلغ بجانب النص: في عموده السطحي الخاص — لا نطاق النص
-        if not dis:
+        # (1) المبلغ بجانب النص: في عموده السطحي الخاص — لا نطاق النص.
+        #     ع2 (25/12/2026) للتحويل وحده: الاسمان كاملان يتقدّمان على
+        #     جوار المبلغ — إن لم يتّسع الاسمان مع عمود النهاية نزلت
+        #     النهاية تحت النص (سلوك 104 الموثق) فلا يُطلب الجوار له.
+        if not dis and name != "transfer":
             bad.append(f"{tag}/{name}-amount-not-beside-text (inline-overlap)")
-        # (2) عمود النهاية لا ينزل تحت عمود النص (الحركة والتحويل)
-        if r["end"] and r["text"] and r["end"]["top"] >= r["text"]["bottom"] - 1:
+        # (2) عمود النهاية لا ينزل تحت عمود النص — الحركة وحدها الآن
+        #     (التحويل: نزوله الموثق عند ضيق الاسمين — ع2).
+        if name != "transfer" and r["end"] and r["text"] and r["end"]["top"] >= r["text"]["bottom"] - 1:
             bad.append(f"{tag}/{name}-end-wrapped-below")
         # (3) لا فيض أفقي ولا هروب (ف18) — صارم على كل الصفوف دائماً
         if r["rowScrollW"] > r["rowClientW"] + 1:
             bad.append(f"{tag}/{name}-h-overflow ({r['rowScrollW']}>{r['rowClientW']})")
+        # (ع2) اسما التحويل كاملان أو بـ«…» الملاذ الأخير داخل الاسم
+        #     نفسه — الاسم مقطوعاً بلا «…» عيب مسجّل (فحص المكوّنات
+        #     25/12): scrollWidth الأكبر مع text-overflow: clip هو العطب.
+        if name == "transfer":
+            for key in ("transferFrom", "transferTo"):
+                nm = r.get(key)
+                if nm and not nm.get("complete") and not nm.get("ellipsized"):
+                    bad.append(f"{tag}/transfer-name-cut-no-ellipsis ({key})")
     # اللفوف الموثقة (لا تُعد عطلاً): الحركة/التحويل عند 200% (#104)،
     # والدين الاصطناعي فوق 7 خانات (§2.4-6) — والحراس الصارمة (لا هروب،
     # لا انهيار) باقية أدناه لا يمسّها هذا الإعفاء.

@@ -1,5 +1,7 @@
 {
   "subscreen": 0,
   "guest": 0,
-  "lone-toggle": 1
+  "lone-toggle": 1,
+  "money-tiles-clean": 0,
+  "money-tiles-bad": 1
 }

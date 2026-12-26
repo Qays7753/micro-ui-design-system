@@ -25,7 +25,7 @@
  * واحفظ» (658). Free design-value props banned (23.18).
  */
 import type { ReactNode, Ref } from 'react';
-export type InlineBannerTone = 'offline' | 'locked' | 'info' | 'waiting' | 'neutral' | 'problem';
+export type InlineBannerTone = 'offline' | 'locked' | 'info' | 'waiting' | 'neutral' | 'problem' | 'done';
 /** MANAGE §3.6 (ن-خ22): one action under the banner's text — the FIRST is
  *  a secondary sm button, every one after it a text button. */
 export interface InlineBannerAction {

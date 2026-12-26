@@ -4,9 +4,16 @@
  * §3.3/§4.2 + MICRO-ASK-VOICE-1.0 — decisions 84/86).
  */
 import type { HTMLAttributes, ReactNode, Ref } from 'react';
+import type { MicroLogoPlace } from '../../lib/micro-logo';
 export interface AskPanelProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'value' | 'inputMode'> {
     /** The context words the header chip carries («المالية · ورشة الياسمين · مالك»). */
     label: string;
+    /** MICRO-ASK-CHAT-1.0 §2.1/§7 (decision 84's option): the header's
+     *  SECOND line — «من: مشروعي الآن» — forwarded to AskContextChip;
+     *  a non-empty value switches the header to its TWO-LINE shape (the
+     *  project in label-strong with caret 16 above, this line in micro's
+     *  size at weight 400 below). Absent: today's one-line header. */
+    caption?: string;
     /** The prepared question (from AskAboutThis) — lands in the field
      *  EDITABLE, never sent (ق1 of §7.10). */
     value?: string;
@@ -31,6 +38,19 @@ export interface AskPanelProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onC
      *  bottom glue. The app owns the words («كيف أساعدك في {المشروع}
      *  اليوم؟»). */
     welcome?: ReactNode;
+    /** MICRO-R6 §4: the landing's origin — the place the empty
+     *  conversation's MicroLogo travels FROM (the bar mark's ref or a
+     *  captured snapshot). `from` is consumed by the first motion alone;
+     *  every later motion change continues in place. */
+    landingFrom?: MicroLogoPlace;
+    /** The ref on the landing MicroLogo's root — the app captures its
+     *  snapshot (captureMicroLogo) before the first message unmounts it,
+     *  so the conversation's think mark continues from where it stood. */
+    landingRef?: Ref<HTMLSpanElement>;
+    /** MICRO-R6 §3 «يستمع»: the mic level 0..1 — a number, or a function
+     *  read every frame (the better shape: no React re-render). Under
+     *  motion.brand.logo.listen.floor (0.06) reads as silence. */
+    voiceLevel?: number | ((elapsedMs: number) => number);
     /** القرار 79د (MICRO-POLISH-R2 §6): the suggestions — ONE
      *  horizontal scrolling row of chips above the writing capsule, up
      *  to 6, each a NEUTRAL chip (surface-well, no border, radius.full)
@@ -89,15 +109,34 @@ export interface AskPanelProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onC
      *  the panel moves the focus to its SEND button — never the field
      *  (VOICE §6: the field's focus would open the keyboard). */
     onRecordingChange?: (recording: boolean, reason?: 'started' | 'ended' | 'cancelled') => void;
+    /** Decision 86 §4 case 11: the browser has no speech recognition — the
+     *  host reports it and the mic never renders in the box (VoiceInput's
+     *  own `supported=false`: no button, and its «التسجيل غير متاح…» note
+     *  under it, the same seat as the permission line). Default true. */
+    supported?: boolean;
+    /** Decision 86 §4 case 10: the permission was denied now or before —
+     *  forwarded to the box's VoiceInput: the mic dims (it cannot record)
+     *  and its existing voice.permission line shows. The conversation
+     *  stays for writing. */
+    permissionDenied?: boolean;
+    /** Decision 86 §4-9/§5: ONE line ABOVE the writing box, semantic (the
+     *  library owns its words from the dictionary): `hint` — the
+     *  once-in-a-lifetime hint «المرة القادمة: اضغط مطولاً…» (§5: the
+     *  host owns the shown-once flag — the library never stores; it
+     *  paints while true and the host's first-touch hide flips it off);
+     *  `press` — case 9's standing line «اضغط الميكروفون للتسجيل.»
+     *  (granted, but the browser never auto-starts). Absent: no line. */
+    voiceNotice?: 'hint' | 'press';
     /** Reports the field's text as it changes. */
     onChange?: (value: string) => void;
     /** The send press («أرسل») — the ONLY send path (no auto-send). In
      *  the amount mode the payload is the formatted money display
      *  («7.000 د», §4.2's three-part message). */
     onSend?: (value: string) => void;
-    /** K2.1: Micro is working right now — the header symbol plays the
-     *  quarter-turn think rotation (motion.brand.think; reduced motion:
-     *  an opacity pulse). The app owns the truth of this flag. */
+    /** K2.1 (0.20.0): Micro is working right now — the header carries
+     *  NO symbol; the busy box shows the STOP button alone, and the app
+     *  composes the conversation's own think mark. The app owns the
+     *  truth of this flag. */
     busy?: boolean;
     /** K2.1/K2.6: the history IconButton press — the host opens its own
      *  «المحادثات السابقة» Sheet (variant detail). Absent: no button. */

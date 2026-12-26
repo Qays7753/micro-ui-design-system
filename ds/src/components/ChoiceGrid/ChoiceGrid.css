@@ -79,6 +79,19 @@
   font-weight: var(--mds-type-label-strong-weight);
 }
 
+/* The item's optional second line (caption لبند ChoiceGrid): caption
+   13/20 text-secondary centered under the label — the selected cell keeps
+   it secondary (the ✓ and the border are the non-color cues, not the
+   caption). */
+.mds-choice-cell-caption {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  font-weight: var(--mds-type-caption-weight);
+  color: var(--mds-color-text-secondary);
+  text-align: center;
+}
+
 .mds-choice-cell-check {
   position: absolute;
   inset-block-start: var(--mds-space-8);
@@ -109,6 +122,10 @@
   color: var(--mds-color-disabled-fg);
 }
 
+.mds-choice-grid--disabled .mds-choice-cell-caption {
+  color: var(--mds-color-disabled-fg);
+}
+
 /* The error line: under the grid at field-to-help, the bold caption in
    status-problem-fg (C-08) with the 16 bold error icon — the shared
    mds-field-error-row + mds-type-caption-strong (base.css) own the
@@ -119,8 +136,11 @@
 .mds-choice-cell:disabled {
   color: var(--mds-color-disabled-fg);
   background-color: var(--mds-color-disabled-bg);
-  border-color: var(--mds-color-border-faint);
+  border-color: var(--mds-color-surface-edge);
 }
 .mds-choice-cell:disabled .mds-choice-cell-mark {
+  color: var(--mds-color-disabled-fg);
+}
+.mds-choice-cell:disabled .mds-choice-cell-caption {
   color: var(--mds-color-disabled-fg);
 }

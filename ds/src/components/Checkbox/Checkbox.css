@@ -58,10 +58,26 @@
   margin-block-start: var(--mds-space-4);
 }
 
+/* The trailing counter (M-05 filter values): the app's ready text «(3)» at
+   the row's end — caption type, text-secondary; the auto margin pushes it
+   to the far end whatever the label's length. A disabled row (the zero
+   counts) shows it in disabled-fg, as the market sheet's own rule did. */
+.mds-checkbox-count {
+  flex: none;
+  margin-inline-start: auto;
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-checkbox--disabled .mds-checkbox-count {
+  color: var(--mds-color-disabled-fg);
+}
+
 /* The fix-it line under the row (error state). */
 .mds-checkbox-error {
   color: var(--mds-color-status-problem-fg);
-  margin-inline-start: var(--mds-space-3);
+  /* 1-تونغل §1: the box→label gap is space-12 — the old --mds-space-3
+     never existed on the ladder (the addendum's «ثم 12، ثم التسمية»). */
+  margin-inline-start: var(--mds-space-12);
   align-self: center;
 }
 
