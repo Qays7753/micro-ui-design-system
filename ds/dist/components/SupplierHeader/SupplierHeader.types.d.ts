@@ -26,6 +26,17 @@ export interface SupplierHeaderProps extends HTMLAttributes<HTMLDivElement> {
      *  never pressable — the link alone is (it opens M-04, never a store
      *  page). Default `md` keeps the page/sheet header exactly as it was. */
     size?: 'md' | 'sm';
+    /** هـ.3 (MICRO-VISUAL-POLISH-1.0): `onPress` makes the WHOLE row one
+     *  pressable control — the market's M-09 supplier surface: one row
+     *  presses and opens the supplier's M-04 results. role=button, the
+     *  keyboard (Enter + Space), the touch minimum, and the trailing
+     *  action label + forward icon ride with it. Default (no `onPress`)
+     *  keeps the row exactly as it was — never pressable. */
+    onPress?: () => void;
+    /** The trailing action label at the row's END beside the forward icon
+     *  («إعلانات أخرى») — reads where the press goes. Rides ONLY with
+     *  `onPress`; without it the row renders no action tail. */
+    actionLabel?: string;
     /** Market §2.1.6 (A9): a link UNDER the caption — the app's label and
      *  destination («إعلانات أخرى من {الاسم} ({N})»). */
     link?: SupplierHeaderLink;

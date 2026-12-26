@@ -206,7 +206,7 @@ describe('SA5 · «ابدأ المهمة» (§5.4.2)', () => {
     expect(started.role).toBe('driver');
     expect(started.ui.screen).toBe('myJobs');
     // The data is back to the original.
-    expect(started.movements).toHaveLength(22);
+    expect(started.movements).toHaveLength(65); // 64 saved + draft (تاريخ اللوحة)
     expect(started.amountsHidden).toBe(false);
     expect(started.tasks.current).toBe(9);
     expect(started.tasks.startedAt).not.toBeNull();

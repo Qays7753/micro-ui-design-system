@@ -11,7 +11,7 @@
  */
 import { useState } from 'react';
 import {
-  AmountVisibilityProvider, AskAnswer, ChartBars, ChartCard, ChartCompare, ChartLine, ChartRanked, ChartStacked,
+  AmountVisibilityProvider, AskAnswer, ChartBalance, ChartBars, ChartCard, ChartCompare, ChartLine, ChartRanked, ChartStacked,
   ContextBar, HeroSurface, Metric, MetricSmall, Money, NotificationsButton, ProjectSwitcher,
   Surface, Tile,
   ar, t,
@@ -53,6 +53,14 @@ const TOP5 = [
   { label: 'مطعم الديوان', value: 860 },
   { label: 'صيدلية النهر', value: 540 },
   { label: 'مكتبة الياسمين', value: 300 },
+];
+
+/* 79/ف21: سبعة عملاء (بقية عدد > 0) يُظهرون رابط «عرض الكل» —
+   الرابط النصي بلا خط تحت النص وبلون brand-text وحده (R2 §6). */
+const TOP7 = [
+  ...TOP5,
+  { label: 'مقهى الحصن', value: 240 },
+  { label: 'بقالة النور', value: 180 },
 ];
 
 const YEAR = Array.from({ length: 12 }, (_, i) => ({
@@ -115,6 +123,21 @@ function ChartBarsGarden() {
           <ChartBars items={DAYS} />
         </ChartCard>
       </div>
+      {/* لوحة المؤشرات §1.2 البند 5: التسمية القصيرة تحت المحور حين لا
+          يتسع الاسم الكامل — 12 خانة شهر، «11» قصيرة و«11/2026» كاملة
+          لقارئ الشاشة ولشارة اللمس (المس أي عمود). */}
+      <div className="lab-row lab-row--full" data-ds-check="chart-bars-short"><span className="lab-label">التسمية القصيرة تحت المحور (لوحة المؤشرات)</span>
+        <ChartCard label={<>ربح 12 شهراً: <Money value="1,900" /></>} caption="ربح شهراً بشهر" onPress={() => {}}>
+          <ChartBars
+            items={Array.from({ length: 12 }, (_, i) => ({
+              label: `${i + 1}/2026`,
+              shortLabel: String(i + 1),
+              value: 40 + i * 12 + (i % 3) * 8,
+            }))}
+            latest={11}
+          />
+        </ChartCard>
+      </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['lab.h.chartNegative'].text}</span>
         <ChartCard label="صافي 6 أسابيع: أسبوع خاسر واحد" caption="صافي الأسابيع" onPress={() => {}}>
           <ChartBars items={NET_WEEKS} />
@@ -131,9 +154,12 @@ function ChartBarsGarden() {
 
 function ChartRankedGarden() {
   return (
-    <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
+    <div className="lab-row lab-row--full" data-ds-check="chart-ranked-all"><span className="lab-label">{t('state.normal')}</span>
       <ChartCard label="أعلى 5 عملاء بالقيمة هذا الشهر" caption="أعلى العملاء" onPress={() => {}}>
         <ChartRanked items={TOP5} onPress={() => {}} />
+      </ChartCard>
+      <ChartCard label="أعلى العملاء هذا الشهر" caption="أعلى العملاء" onPress={() => {}}>
+        <ChartRanked items={TOP7} onPress={() => {}} />
       </ChartCard>
     </div>
   );
@@ -165,6 +191,95 @@ function ChartCompareGarden() {
       <ChartCard label="هذا الأسبوع أعلى من الماضي في 6 من 7 أيام" caption="مقارنة الأسبوعين" onPress={() => {}}>
         <ChartCompare items={TWO_WEEKS} />
       </ChartCard>
+    </div>
+  );
+}
+
+/* ── ChartBalance (micro-r5/1-components §2.7 — القرار 91: النسخ أولاً) ──
+   عينة المختبر تعكس حالات MICRO-R5-demo.html نفسها بالبيانات نفسها
+   حرفياً: بطاقة حيّة تتنقل بين أسابيع b1، وثماني بطاقات حالة من nv.
+   التنسيق كما في النموذج (Rs): en-US بثلاث خانات والسالب بإشارة − —
+   العينة تنسّق والرسم لا ينسّق (عقد §2.7: «المكوّن لا ينسّق»). */
+type BalanceWeek = { title: string; caption: string; income: number | null; expense: number | null };
+
+const BALANCE_WEEKS: BalanceWeek[] = [
+  { title: 'هذا الأسبوع', caption: '22 إلى 28/11', income: 294.75, expense: 136.75 },
+  { title: 'الأسبوع الماضي', caption: '15 إلى 21/11', income: 180, expense: 262.5 },
+  { title: '8 إلى 14/11', caption: 'قبل أسبوعين', income: 150, expense: 150 },
+  { title: '1 إلى 7/11', caption: 'قبل 3 أسابيع', income: 0, expense: 0 },
+];
+
+const balanceText = (v: number | null): string =>
+  v === null ? '' : v.toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 }).replace('-', '−');
+
+function balanceProps(
+  w: BalanceWeek,
+  hidden: boolean,
+  live: boolean,
+  onStep?: (dir: 'previous' | 'next') => void,
+  atEdge?: { previous?: boolean; next?: boolean },
+) {
+  const d = w.income === null || w.expense === null ? null : Math.round((w.income - w.expense) * 1000) / 1000;
+  return {
+    title: w.title,
+    caption: w.caption,
+    hidden,
+    income: { name: 'دخل', value: w.income, text: balanceText(w.income), unit: 'د' },
+    expense: { name: 'خرج', value: w.expense, text: balanceText(w.expense), unit: 'د' },
+    center: {
+      label: d === null ? 'زاد أو نقص' : d > 0 ? 'زاد معك' : d < 0 ? 'نقص معك' : 'لا زاد ولا نقص',
+      text: d === null ? null : balanceText(Math.abs(d)),
+      unit: 'د',
+      color: d ? (d > 0 ? 'var(--mds-role-money-in)' : 'var(--mds-role-money-out)') : undefined,
+    },
+    emptyText: 'لا شيء مسجّل في هذا الأسبوع',
+    hiddenCenterLabel: 'زاد أو نقص',
+    /* الفرق الموثق الوحيد عن النموذج في بطاقات الحالة: زر السابق في
+       العرض التجريبي مفعّل بلا أثر (سلك ميت — قاعدة المختبر 23.24(15)
+       وبوابة ds-lab-live تمنعه)، فالزران هنا معطّلان معاً — الهندسة
+       كما في النموذج بالضبط والفرق تعتيم الزر وحده؛ والبطاقة الحية
+       أعلاه تثبت الخطوتين تعملان بالإمالة الحقيقية. */
+    previous: live
+      ? { label: 'الأسبوع السابق', onPress: () => onStep?.('previous'), disabled: atEdge?.previous }
+      : { label: 'الأسبوع السابق', onPress: () => {}, disabled: true },
+    next: live
+      ? { label: 'الأسبوع التالي', onPress: () => onStep?.('next'), disabled: atEdge?.next }
+      : { label: 'الأسبوع التالي', onPress: () => {}, disabled: true },
+  };
+}
+
+function BalanceLiveCard() {
+  const [w, setW] = useState(0);
+  return (
+    <ChartBalance
+      {...balanceProps(BALANCE_WEEKS[w], false, true, (dir) => {
+        setW((cur) => Math.min(3, Math.max(0, cur + (dir === 'previous' ? 1 : -1))));
+      }, { previous: w === 3, next: w === 0 })}
+    />
+  );
+}
+
+function ChartBalanceGarden() {
+  const STATES: Array<[string, BalanceWeek, boolean?]> = [
+    ['نقص معك', { title: 'الأسبوع الماضي', caption: '15 إلى 21/11', income: 180, expense: 262.5 }],
+    ['تساويا', { title: '8 إلى 14/11', caption: 'قبل أسبوعين', income: 150, expense: 150 }],
+    ['صفر وصفر', { title: '1 إلى 7/11', caption: 'قبل 3 أسابيع', income: 0, expense: 0 }],
+    ['مبالغ مخفية: رمادي كله', { title: 'هذا الأسبوع', caption: '22 إلى 28/11', income: 294.75, expense: 136.75 }, true],
+    ['رقم ناقص', { title: 'هذا الأسبوع', caption: '22 إلى 28/11', income: 294.75, expense: null }],
+    ['خرج قليل جداً: نقطة', { title: 'هذا الأسبوع', caption: '22 إلى 28/11', income: 900, expense: 0.25 }],
+    ['دخل فقط', { title: 'هذا الأسبوع', caption: '22 إلى 28/11', income: 120, expense: 0 }],
+    ['أرقام كبيرة جداً', { title: 'هذا الأسبوع', caption: '22 إلى 28/11', income: 9999999.75, expense: 1234567.5 }],
+  ];
+  return (
+    <div>
+      <div className="lab-row lab-row--full" data-ds-check="chart-balance-live"><span className="lab-label">زاد معك. اضغط السهمين: الميزان يميل</span>
+        <BalanceLiveCard />
+      </div>
+      {STATES.map(([label, w, hidden]) => (
+        <div key={label} className="lab-row lab-row--full"><span className="lab-label">{label}</span>
+          <ChartBalance {...balanceProps(w, hidden === true, false)} />
+        </div>
+      ))}
     </div>
   );
 }
@@ -221,5 +336,6 @@ export const chartSections: DomainSection[] = [
   { id: 'chart-line', name: t('lab.h.chartLine'), content: <ChartLineGarden /> },
   { id: 'chart-stacked', name: t('lab.h.chartStacked'), content: <ChartStackedGarden /> },
   { id: 'chart-compare', name: t('lab.h.chartCompare'), content: <ChartCompareGarden /> },
+  { id: 'chart-balance', name: t('lab.h.chartBalance'), content: <ChartBalanceGarden /> },
   { id: 'charts-compose', name: t('lab.h.chartsCompose'), content: <ChartsCompose /> },
 ];

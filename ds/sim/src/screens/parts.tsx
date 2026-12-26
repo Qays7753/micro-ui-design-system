@@ -6,13 +6,15 @@
  * the app owns (BATCH2-SPECS §8: the chart is a PATTERN the app draws inside
  * a library Surface, not a library component).
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { scrollToTopOf } from '../motion/scrollRestore';
+import { useScreenKey, useScreenPinned } from '../motion/screenPresence';
 import type { ComponentType, ReactNode } from 'react';
 import {
   AskAboutThis,
   AskButton,
   BackIcon,
+  CalendarPlusIcon,
   ChartIcon,
   ContextBar,
   DataTable,
@@ -22,18 +24,26 @@ import {
   NotificationsButton,
   MenuIcon,
   NotificationsIcon,
+  HandArrowDownIcon,
+  HandArrowUpIcon,
   OpCollectPayIcon,
   OpExpenseIcon,
   OpOwnerIcon,
   OpSaleIcon,
-  ProjectSwitcher,
   QuickActions,
+  TransferIcon,
+  UserCircleMinusIcon,
+  UserCirclePlusIcon,
   ReportIcon,
   ReviewIcon,
   Surface,
   TabBar,
   TabBarTab,
   TableIcon,
+  ChartBars,
+  formatMoney,
+  getMoneyTexts,
+  useAmountVisibility,
 } from '@micro/ds';
 import {
   NavDeliveryIcon,
@@ -43,20 +53,22 @@ import {
   NavTodayIcon,
 } from '@micro/ds';
 import type { IconSize } from '@micro/ds';
-import { PROJECTS, REEF, SIM_TODAY, FUNDS, debtAgeWord, fundBalance, orderStatusOf, totalBalance, visibleListings } from '../data';
+import { REEF, SIM_TODAY, FUNDS, debtAgeWord, fundBalance, orderStatusOf, totalBalance, visibleListings } from '../data';
 import type { Debt, Delivery, Movement, Order } from '../data/types';
-import { dateDisplay, time12 } from '../format';
+import { dateDisplay, filsToMoneyString, time12 } from '../format';
 import { useSim, useSimDispatch } from '../state/store';
 import type { SimState } from '../state/types';
+import { MARKET_BROWSE_SCREENS } from '../state/types';
 import type { Screen } from '../state/types';
 import { useLiveExpiry } from '../motion/useLiveExpiry';
 import { SIM_OPENED_AT } from '../clock';
-import { QUICK_ACTIONS, SCREEN_NAMES, TODAY_LINE } from '../texts';
+import { QUICK_ACTIONS, QUICK_DRAWER, SCREEN_NAMES, TODAY_LINE } from '../texts';
 // AskButton من المكتبة كما هو (ملحق 1.1 §2/§3 — الدفعة الثانية، البند 8):
 // النموذج المؤقت ds/sim/src/motion/askButton حُذف بعد دخول المكوّن
 // ds/src/components/AskButton — الغلاف يبقى هنا للجسور المحاكاة فقط
 // (data-sim-ask-target لطبقة الوصول و data-sim-ask-loading للتفكير ت17).
 import { todayISO } from '../state/clock';
+import { ADMIN_DOCS, ADMIN_SIGNALS, ROAD_REQUESTS, docDaysLeft } from '../data/admin';
 import { baseBarSearchItems, useBarSearch } from './barSearch';
 import type { BarSearchItem } from './barSearch';
 import type { SimAction, SimState as SimStateT } from '../state/types';
@@ -64,9 +76,11 @@ import type { SimAction, SimState as SimStateT } from '../state/types';
 /** S3 (K1.3، 21.1): سجلّ بحث الشريط الكامل — عناصر «مشروعي الآن»
  *  مصادرها هنا (todayNeedsYouList وprojectView)، والباقي من
  *  baseBarSearchItems في barSearch.tsx (بلا استيراد دائري). الشاشة
- *  الغائبة لا بحث في شريطها. */
-function simBarSearchItems(state: SimStateT): BarSearchItem[] | null {
-  if (state.role === 'owner' && state.ui.screen === 'today') {
+ *  الغائبة لا بحث في شريطها. الجزء 1: الشاشة تُمرَّر من الشريط
+ *  (بمفتاح التثبيت في طبقة الخروج) لا من المخزن — فلا يتبدّل سجلّ
+ *  بحث الصفحة المغادَرة إلى سجلّ الجديدة أثناء خروجها. */
+function simBarSearchItems(state: SimStateT, screen: string): BarSearchItem[] | null {
+  if (state.role === 'owner' && screen === 'today') {
     const needs = todayNeedsYouList(state);
     const soon = projectView(state)
       .orders.filter((o) => o.dueDate === '2026-11-27' || o.dueDate === '2026-11-28')
@@ -81,15 +95,17 @@ function simBarSearchItems(state: SimStateT): BarSearchItem[] | null {
       })),
       ...soon.map((o) => ({
         key: `order:${o.id}`,
+        // القرار 83 (المنتج أولاً): العنوان المنتج والاسم ثانوي إن وُجد؛
+        // text يبقى يحصد الاسم فالبحث يجد الطلب باسم العميل.
         text: `${o.customer} ${o.content} ${o.id}`,
-        label: o.customer,
-        caption: o.content,
+        label: o.content,
+        caption: o.customer || undefined,
         open: { type: 'ui/navigate', screen: 'orders' } as SimAction,
       })),
     ];
     return todayItems;
   }
-  return baseBarSearchItems(state, []);
+  return baseBarSearchItems(state, [], screen);
 }
 
 /** The internal marker at an unbuilt component's place (SA7's rule).
@@ -155,21 +171,6 @@ export function ScreenDate() {
   return <p className="sim-screen__date"> {TODAY_LINE} </p>;
 }
 
-/** The role's line in the switcher (the driver serves one project — locked). */
-const ROLE_CAPTIONS: Record<string, string> = {
-  owner: 'مالك',
-  driver: 'سائق',
-  supplier: 'مورد',
-  reviewer: 'مراجعة المنصة',
-  guest: 'زائر',
-};
-
-/** القرار 56 (الملحق أ، 2026-12-11): المورد بلا مشروع — مربع حسابه يحمل
- *  اسم عمله «مخبز الأصيل للجملة» لا مشروع المالك الذي تتركه الحالة
- *  عليه (كان يعرض «ورشة الياسمين للخياطة»). يبقى علامة كيان لا صورة
- *  شخص (المورد عمل لا شخص — الفرق عن السائق والمراجع في 1.2). */
-const SUPPLIER_BUSINESS_NAME = 'مخبز الأصيل للجملة';
-
 /** The shared ContextBar (§5.1: المشترك لكل الأدوار) + MAIN-SCREENS-1.1 §1.2
  *  (ج-محاكاة 1): الشاشات الرئيسية بـvariant="main" — مربع الحساب يملأ
  *  البداية، ثم الإشعارات على البلاطة الثانوية، ثم «اسأل» في الزاوية،
@@ -185,19 +186,25 @@ const SUPPLIER_BUSINESS_NAME = 'مخبز الأصيل للجملة';
  * والضغط خارجه يعيده كما كان، والصفحة التي لا بحث فيها لا بحث في
  * شريطها (سجلّ simBarSearchItems هو الحكم). البحث المعتمد (ui.search)
  * يفلتر الشاشة ويعرض سطره تحت الشريط حتى المسح أو مغادرة الشاشة. */
-export function ContextBarShell({ backTo, variant = 'sub', title, onMore }: { backTo?: string; variant?: 'main' | 'sub'; title?: string; onMore?: () => void } = {}) {
+export function ContextBarShell({ backTo, variant = 'sub', title, onMore, barAction }: { backTo?: string; variant?: 'main' | 'sub'; title?: string; onMore?: () => void; barAction?: { label: string; icon: ReactNode; onPress: () => void } } = {}) {
   const dispatch = useSimDispatch();
-  const { notifications, project, role, ui, toggles, askLabelUsed } = useSim();
+  const { notifications, role, ui } = useSim();
+  /* الجزء 1 (خيال الصفحة السابقة، بلاغ المالك 22/12/2026): الشاشة
+     تُقرأ بمفتاح التثبيت لا من المخزن مباشرة — طبقة الخروج في
+     screenPresence تعيد رسم الصفحة المغادَرة أثناء حركتها، وكان
+     شريطها يقلب عنوانه إلى اسم الشاشة الجديدة ويفقد بحثه (قيس:
+     «السوق» صارت «تفاصيل الإعلان» واختلف ارتفاع الشريط 59px في أول
+     إطار) فتتحرك الصفحة القديمة وهي تخرج. بالمفتاح المثبّت يبقى
+     الشريط كما رآه المستخدم. */
+  const screenKey = useScreenKey(ui.screen);
   // S3: ربط البحث — null حين الشاشة الحالية بلا بحث (K1.3).
-  const barSearch = useBarSearch(simBarSearchItems);
-  // اسم الشاشة الحالية للمربع (القرار 39) — احتياط «Micro» إن خرج المفتاح.
+  const barSearch = useBarSearch(simBarSearchItems, screenKey);
+  // اسم الشاشة الحالية للمربع (القرار 39) — احتياط «مايكرو» (القرار 73و)
+  //  إن خرج المفتاح.
   // S-سوق (M-03/M-04/S-05): اسم الشاشة الحالي — التجاوز من الشاشة نفسها
   // حين يكون الاسم سياقاً (اسم القسم، أو عنوان النتائج، أو خطوة المحرر).
   const barName =
-    title ?? SCREEN_NAMES[ui.screen as keyof typeof SCREEN_NAMES] ?? 'Micro';
-  const current = PROJECTS.find((p) => p.id === project) ?? PROJECTS[0]!;
-  // جولة الإعدادات: الاسم المحرَّر (P-11) في هذه الجلسة يظهر في المبدّل.
-  const currentName = ui.settingsEdits.nameOverrides[current.id] ?? current.name;
+    title ?? SCREEN_NAMES[screenKey as keyof typeof SCREEN_NAMES] ?? 'مايكرو';
   // المجموعة 3 (§5.1): مربع الحساب يفتح لوحة الحساب لكل الأدوار (كان
   // تلميح القفل ا-11 للدور الواحد — رجعت الإجابة لوحةً حقيقية بأقسامها).
   // §5.2.9: the notifications carry their own role — the bell shows the
@@ -207,8 +214,6 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore }: { ba
   // آخر غير الحالي (بيانات المحاكاة تحمل الدور لا المشروع، فالنقطة
   // على غير المقروء في دور آخر).
   const otherRoleUnread = notifications.some((n) => !n.read && n.role !== role);
-  // القرار 56: المورد بلا مشروع — مربعه باسم عمله لا مشروع المالك.
-  const ownBusiness = role === 'supplier' ? SUPPLIER_BUSINESS_NAME : null;
   // البند 127 (القرار 35، والجدول 21.1): الزائر بلا إشعارات وبلا «اسأل»
   // في شريطه الفرعي — الشاشات الفرعية للزائر (M-09 وM-03 وM-04 وM-02)
   // تدخل هنا فتُسقط الزرين؛ فرع الشريط الرئيسي وزر القائمة كما هما
@@ -216,9 +221,20 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore }: { ba
   const isGuest = role === 'guest';
 
   // 23.16: the bottom hairline shows ONLY while content scrolled under.
+  // الجزء 1: داخل طبقة الخروج (مثبّتة) يتجمّد الحد عند آخر قيمة عاشها —
+  // النافذة تُصفّر للشاشة الداخلة (ت9) فيصل حدث تمرير لا يعني الصفحة
+  // الخارجة، فلا يومض حدُّ شريطها أثناء خروجها.
   const [scrolled, setScrolled] = useState(false);
+  const pinned = useScreenPinned();
+  const pinnedRef = useRef(false);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 0);
+    pinnedRef.current = pinned;
+  }, [pinned]);
+  useEffect(() => {
+    const onScroll = () => {
+      if (pinnedRef.current) return;
+      setScrolled(window.scrollY > 0);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -255,7 +271,13 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore }: { ba
                كانت على المربع تنتقل إلى الزر بالشكل نفسه (K4:
                size.dot-unread، الموجز §23.24 البند 2) — والصورة
                الشخصية واسم المشروع والدور أصبحوا في رأس اللوحة
-               (K4/21.1)، فلا شيء منها في الشريط. */
+               (K4/21.1)، فلا شيء منها في الشريط.
+               القرار 35 (ملاحظة البند 127 عند إغلاقه): «الزائر: لا
+               رقم هاتف في DOM، ولا NotificationsButton ولا AskButton
+               ولا زر قائمة» — الزائر شاشاته الرئيسية GuestShell بلا
+               شريط أصلاً، وهذا الحارس يطبق النص لو دخل الزائر يومًا
+               شاشة رئيسية من هنا. */
+            isGuest ? null : (
             <IconButton
               variant="secondary"
               label="القائمة"
@@ -266,6 +288,7 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore }: { ba
               <MenuIcon />
               {otherRoleUnread ? <span className="sim-bell-dot" aria-hidden="true" /> : null}
             </IconButton>
+            )
           ) : (
             <>
               {ui.prevScreen !== null && backTo ? (
@@ -276,18 +299,27 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore }: { ba
                   <BackIcon size={20} />
                 </IconButton>
               ) : null}
-              <ProjectSwitcher
-                label={ownBusiness ?? currentName}
-                caption={ROLE_CAPTIONS[role ?? 'owner'] ?? current.role}
-                target="panel"
-                expanded={ui.accountPanel}
-                onPress={() => dispatch({ type: 'ui/accountPanel', open: true })}
-              />
+              {/* القرار 72ب (17/12/2026، البند 145-ب): مبدّل المشروع لا
+                 يظهر في الشريط الفرعي لأي دور — مدخل لوحة الحساب في
+                 الشاشات الرئيسية وحدها (زر القائمة في فرع main أعلاه).
+                 البند 134 أسقطه للزائر (قرار 35)؛ هذا عمّمه لكل الأدوار:
+                 خانة البداية في الفرعي زر الرجوع وحده، فاسم الشاشة يأخذ
+                 عرضه كاملاً (المالكان 91px اللذان كانا للمبدّل عادا
+                 للاسم). */}
             </>
           )
         }
         trailing={
           <>
+            {/* R2 §5 («إعلاناتي»): فعل الشاشة أيقونة في الشريط — قبل
+                الإشعارات و«اسأل» (يبقى اسأل في الزاوية — عقدها المؤكد)،
+                وباسمه لقارئ الشاشة. الفرع الرئيسي بلا فعل (أفعاله
+                في المحتوى). */}
+            {variant !== 'main' && barAction ? (
+              <IconButton variant="secondary" label={barAction.label} onPress={barAction.onPress}>
+                {barAction.icon}
+              </IconButton>
+            ) : null}
             {variant === 'main' ? (
               /* MAIN-SCREENS 1.2.2: الجرس على البلاطة الثانوية (ج2) مع
                  نقطة غير المقروء على زاوية البلاطة العليا عند البداية. */
@@ -297,7 +329,15 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore }: { ba
                 onPress={() => dispatch({ type: 'ui/openSheet', id: 'notifications' })}
               >
                 <NotificationsIcon />
-                {unread ? <span className="sim-bell-dot" aria-hidden="true" /> : null}
+                {/* R2-B10: لغة شارات واحدة — الجرس بشارة عددية بنمط شارة
+                    التبويبات نفسه (كانت نقطة بلا عدد بينما التبويبات تحمل
+                    الأعداد). نقطة «واجهة أخرى» على زر القائمة فوق تبقى
+                    نقطة فهي بلا عدد حقاً. */}
+                {unread ? (
+                  <span className="mds-tab-badge" aria-hidden="true">
+                    <span className="mds-tab-badge-text">{unread}</span>
+                  </span>
+                ) : null}
               </IconButton>
             ) : isGuest ? null : (
               <NotificationsButton
@@ -309,8 +349,10 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore }: { ba
             {/* ت17 — التفكير يعبر إغلاق اللوحة: الجسر يظهر التحميل على
                 الزر، ونقطة غير المقروء (4.2) بعد جواب وصل واللوحة مغلقة.
                 data-sim-ask-target: هدف طبقة الوصول ح32/ح33 (ت4).
-                ملحق 1.1: البلاطة 40 والتسمية «اسأل» (showLabel — تنطوي
-                بعد أول فتح Ask، ووضع التقييم يبقيها دائمًا)، و ح41
+                ملحق 1.1 ثم القرار 74(أ): البلاطة 40 بالرمز وحده
+                من أول يوم (showLabel=false دائماً) والتعريف بالفقاعة
+                K1.5 وحدها — حلّ محل «التسمية حتى أول فتح» في §2 (لا
+                استثناء للتقييم أيضاً)، و ح41
                 الدعوة بسلح InviteGate (الأهلية عند التقييم مُخطّاة).
                 البند 127 (القرار 35): لا «اسأل» للزائر — المرساة كلها
                 تسقط في فرعه (طبقة الوصول تعالج غيابها). */}
@@ -319,7 +361,7 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore }: { ba
                 <AskButton
                   selected={ui.askUnread}
                   onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
-                  showLabel={toggles.evaluation || !askLabelUsed}
+                  showLabel={false}
                   invite={ui.inviteArmed}
                   inviteAllowed={() => ui.sheet === null && ui.askPending === null}
                   onInviteEnd={() => dispatch({ type: 'invite/end', day: todayISO() })}
@@ -349,22 +391,36 @@ export function OwnerTabBar() {
   const order = tabOrder === 'a' ? [items[2]!, items[0]!, items[1]!, items[3]!, items[4]!] : items;
   // بند 1 — القائمة والتقويم طريقتا عرض لنفس شاشة الطلبات: ui.screen يبقى orders.
   const index = order.findIndex((i) => i.key === ui.screen);
-  // ر-17: الضغط على التبويب النشط يعيد إلى الأعلى (ويمسح موضع الشاشة).
+  // قرار 21 (سوق v1 — الجزء 5): في شاشات تصفح السوق الفرعية يبقى الشريط
+  // وتبويب «السوق» مختاراً (السوق آخر التبويبات في الترتيبين).
+  const fallback = MARKET_BROWSE_SCREENS.includes(ui.screen) ? order.length - 1 : 2;
   const active = (key: Screen) => () => {
+    if (key === 'market') {
+      /* قرار 21 (سوق v1 — سلوك TabBar): في M-01 إعادة التمرير إلى
+       * الأعلى، ومن أي شاشة سوق أخرى العودة إلى M-01 بمسح الفلاتر،
+       * ومن تبويب آخر آخر شاشة سوق كما تُركت. */
+      if (ui.screen === 'market') scrollToTopOf('market');
+      else dispatch({ type: 'market/pressTab' });
+      return;
+    }
+    // ر-17: الضغط على التبويب النشط يعيد إلى الأعلى (ويمسح موضع الشاشة).
     if (key === ui.screen) scrollToTopOf(key);
     else dispatch({ type: 'ui/navigate', screen: key });
   };
   return (
     <TabBar
-      value={index < 0 ? 2 : index}
-      onChange={(i) => dispatch({ type: 'ui/navigate', screen: order[i]!.key })}
+      value={index < 0 ? fallback : index}
+      /* قرار 21 (سوق v1): المعالجة كلها في onPress — onChange يُطلق
+       * من المكتبة بعده مباشرة (23.18) فلا يعيد التنقل الأعمى فوق
+       * سلوك التبويب (pressTab/الوجهة). */
+      onChange={() => undefined}
     >
       {order.map((item, i) => (
         <TabBarTab
           key={item.key}
           label={item.label}
           icon={item.icon}
-          selected={i === (index < 0 ? 2 : index)}
+          selected={i === (index < 0 ? fallback : index)}
           onPress={active(item.key)}
         />
       ))}
@@ -384,6 +440,30 @@ export function ReviewerTabBar() {
   const dispatch = useSimDispatch();
   const reviewCount = state.reviewQueue.length;
   const reportsCount = state.reportsQueue.length;
+  // R4-27: شارة تبويب «التوصيل» بمجموع مهامه المفتوحة — المصدر نفسه الذي
+  //  تحسب منه شاشة إدارة التوصيل مهامها الثماني (A-01)، فترى المهام
+  //  العاجلة من أي تبويب كما يرى السائق شارات شاشاته.
+  const deliveryTasks = (() => {
+    const withAdmin = state.bookings.filter((b) => b.state === 'withAdmin').length;
+    const objections = state.bookings.filter(
+      (b) => (b.state === 'notDone' && b.events.driverObjectionAt) || b.events.rating?.objection === 'pending',
+    ).length;
+    const driverRequests =
+      state.bookingDrivers.filter((d) => d.status === 'pendingReview').length +
+      state.driversQueue.length +
+      (state.driverApply.status === 'review' ? 1 : 0);
+    const fileEdits = state.driverProfileEdit ? 1 : 0;
+    const signals = ADMIN_SIGNALS.filter((s) => !state.admin.ignoredSignals.includes(s.ref)).length;
+    const docs = ADMIN_DOCS.filter((d) => {
+      const driver = state.bookingDrivers.find((x) => x.id === d.driverId);
+      return driver && driver.status !== 'pendingReview' && driver.status !== 'rejected' && docDaysLeft(d) <= 30;
+    }).length;
+    const roadRequests = ROAD_REQUESTS.length + state.admin.roadRequests.length;
+    return (
+      state.admin.reports.length + withAdmin + objections + driverRequests +
+      fileEdits + signals + docs + roadRequests
+    );
+  })();
   const items: Array<{
     key: Screen;
     label: string;
@@ -406,7 +486,13 @@ export function ReviewerTabBar() {
       badgeLabel: reportsCount ? `البلاغات، ${reportsCount} بلاغاً مفتوحاً` : undefined,
     },
     { key: 'drivers', label: 'السائقون', icon: DriverIcon },
-    { key: 'deliveryAdmin', label: 'التوصيل', icon: NavDeliveryIcon },
+    {
+      key: 'deliveryAdmin',
+      label: 'التوصيل',
+      icon: NavDeliveryIcon,
+      badge: deliveryTasks || undefined,
+      badgeLabel: deliveryTasks ? `التوصيل، ${deliveryTasks} مهمة مفتوحة` : undefined,
+    },
   ];
   const index = Math.max(0, items.findIndex((i) => i.key === ui.screen));
   // ر-17: الضغط على التبويب النشط يعيد إلى الأعلى.
@@ -462,7 +548,7 @@ export function projectView(s: SimState): ProjectView {
 // ── The live «يحتاجك» selectors (§5.1's fixed order, from the live state) ─
 
 export interface NeedsItem {
-  kind: 'quote' | 'needsReview' | 'overdueReceivable' | 'negativeFund' | 'incomplete' | 'deliveredUnpaid' | 'proposal' | 'draft';
+  kind: 'quote' | 'overdueReceivable' | 'negativeFund' | 'incomplete' | 'deliveredUnpaid' | 'proposal' | 'draft';
   ref: string;
   /** The object's display line (e.g. «ت1 · عرض سعر ساري 3 د»). */
   line: string;
@@ -482,9 +568,6 @@ export function todayNeedsYouList(s: SimState): NeedsItem[] {
       ref: quote.id,
       line: `عرض سعر ساري من ${quote.driver ?? 'السائق'} ${valid ? moneyText(valid.amount) : ''} د`,
     });
-  }
-  for (const o of view.orders.filter((o) => o.needsReview)) {
-    out.push({ kind: 'needsReview', ref: o.id, line: `طلب ${o.id} · ${o.content}` });
   }
   for (const d of view.debts.filter((d) => d.side === 'forYou' && d.overdue && !d.settled)) {
     out.push({ kind: 'overdueReceivable', ref: d.id, line: `${d.party}: ${moneyText(d.remaining)} د · ${debtAgeWord(d.since)}` });
@@ -522,7 +605,10 @@ export function QuickActionsRow({ onPress }: { onPress: (value: string) => void 
         fullLabel: a.fullLabel,
         icon:
           a.value === 'sale' ? (
-            <OpSaleIcon />
+            /* MAIN-SCREENS 3.3: البلاطة المميزة بوزن Fill (القرار 12/2026 —
+               كان Regular حتى يولد وزن Fill، فولد الآن فتُستبدل خاصية واحدة
+               كما وعد التعليق القديم). */
+            <OpSaleIcon weight="fill" />
           ) : a.value === 'collect_pay' ? (
             <OpCollectPayIcon />
           ) : a.value === 'expense' ? (
@@ -536,46 +622,88 @@ export function QuickActionsRow({ onPress }: { onPress: (value: string) => void 
   );
 }
 
-/** MAIN-SCREENS 3.3/3.5 (ج9) — شبكة العمليات للشاشتين الرئيسيتين
- *  (مشروعي الآن والمالية): الأربع بالترتيب نفسه دائمًا، و«بيع» مميزة
- *  واحدة أولًا (حد وحبر بتروليان من المكوّن). التسميات القصيرة من
- *  MAIN-SCREENS 3.5 («بيع» و«تحصيل وسداد» و«مصروف» و«إيداع وسحب»)،
- *  والتسمية الكاملة (fullLabel — للورقة وقارئ الشاشة) من قاموس مانج.
- *  ملاحظة الأيقونة المميزة: 3.3 يطلب Fill لسلة البيع، وOpSaleIcon في
- *  المكتبة بوزن regular فقط (DIAGNOSIS-PHONE #34 للوكيل الأول) —
- *  تُركت Regular حتى يصل وزن Fill فتُستبدل خاصية واحدة. */
-const GRID_ACTION_LABELS: Record<string, { label: string; fullLabel: string }> = {
-  sale: { label: 'بيع', fullLabel: 'بيع أو طلب' },
-  collect_pay: { label: 'تحصيل وسداد', fullLabel: 'تحصيل وسداد' },
-  expense: { label: 'مصروف', fullLabel: 'مصروف أو شراء' },
-  owner: { label: 'إيداع وسحب', fullLabel: 'إيداع أو سحب شخصي' },
+/** القرار 81ب (22/12/2026 — MICRO-FINANCE-UI-1.1 §2): درج
+ *  الأزرار السريعة للشاشتين («مشروعي الآن» و«المالية»)
+ *  — ثمانية بالترتيب الثابت والتسمية كلمة واحدة،
+ *  و«بيع» المميزة أولًا بأيقونة وزن Fill (القرار
+ *  12/2026). كل زر يفتح نموذجه القائم على الخيار الصحيح
+ *  مباشرةً: «طلب» نموذج البيع بتاريخ الغد (الطلب
+ *  بموعد ما بعد اليوم — P-60)، و«تحصيل»/«سداد»
+ *  نموذج التحصيل مقفولاً على اتجاهه،
+ *  و«سحب»/«إيداع» نموذج المالك على
+ *  اتجاهه، و«تحويل» نموذج التحويل. «تحويل»
+ *  يظهر بصندوقين فأكثر (بصندوق واحد:
+ *  سبعة بلا «تحويل»). */
+const QUICK_DRAWER_ICONS: Record<string, ReactNode> = {
+  sale: <OpSaleIcon weight="fill" />,
+  /* القرار 85 §4: الزر يقول العملية لا الاتجاه — «تحصيل» اليدَين
+     إلى اليد (hand-arrow-down) و«سداد» من اليد (hand-arrow-up)،
+     ولا تنعكسان مع RTL. «تحويل» كما هي (سهمان متقابلان). */
+  collect: <HandArrowDownIcon />,
+  expense: <OpExpenseIcon />,
+  order: <CalendarPlusIcon />,
+  pay: <HandArrowUpIcon />,
+  withdraw: <UserCircleMinusIcon />,
+  deposit: <UserCirclePlusIcon />,
+  transfer: <TransferIcon />,
 };
 
-export function QuickActionsGrid({ onPress }: { onPress: (value: string) => void }) {
+/** أيام المحاكاة بالعد المحلي لا UTC — toISOString
+ *  يزحف يومًا عند إزاحة المنطقة الزمنية. */
+function localIso(d: Date): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+/** مفتاح ورقة كل زر من الدرج — دالة نقية
+ *  للاختبار: «طلب» يفتح نموذج البيع بتاريخ
+ *  الغد (الطلب = ما بعد اليوم — P-60) و«بيع» على
+ *  اليوم النفسه، والباقي على مفتاح الحركة
+ *  المطلق. */
+export function quickDrawerSheetOf(value: string, today = SIM_TODAY): string {
+  if (value === 'sale') return 'saleOrder';
+  if (value === 'order') {
+    const d = new Date(`${today}T00:00:00`);
+    d.setDate(d.getDate() + 1);
+    return `newOrder:${localIso(d)}`;
+  }
+  return `movement:${value}`;
+}
+
+/** عناصر الدرج لعدد صناديق معطى: «تحويل»
+ *  بصندقين فأكثر، وبصندق واحد سبعة
+ *  بلا تحويل (ق2). دالة نقية للاختبار مع
+ *  مجموعات صناديق مختلفة. */
+export function drawerItemsFor(fundsCount: number): (typeof QUICK_DRAWER)[number][] {
+  return QUICK_DRAWER.filter((a) => a.value !== 'transfer' || fundsCount >= 2);
+}
+
+/** الدرج المركّب: الدرج من المكتبة ثمانية
+ *  أزرار، والضغط يفتح نموذجه على خياره
+ *  مباشرةً. ثمانية مجاميعات في§2.2 بدون
+ *  فرق بين الشاشتين. */
+export function QuickActionsDrawer() {
+  const dispatch = useSimDispatch();
   return (
     <QuickActions
-      layout="grid"
+      layout="drawer"
       label="العمليات السريعة"
-      items={QUICK_ACTIONS.map((a) => ({
+      items={drawerItemsFor(FUNDS.length).map((a) => ({
         value: a.value,
-        label: GRID_ACTION_LABELS[a.value]?.label ?? a.label,
-        fullLabel: GRID_ACTION_LABELS[a.value]?.fullLabel ?? a.fullLabel,
+        label: a.label,
+        fullLabel: a.fullLabel,
         featured: a.value === 'sale',
-        icon:
-          a.value === 'sale' ? (
-            <OpSaleIcon />
-          ) : a.value === 'collect_pay' ? (
-            <OpCollectPayIcon />
-          ) : a.value === 'expense' ? (
-            <OpExpenseIcon />
-          ) : (
-            <OpOwnerIcon />
-          ),
+        icon: QUICK_DRAWER_ICONS[a.value],
       }))}
-      onPress={onPress}
+      onPress={(value) => dispatch({ type: 'ui/openSheet', id: quickDrawerSheetOf(value) })}
     />
   );
 }
+
+/* القرار 81ب (22/12/2026): شبكة العمليات الأربع (QuickActionsGrid
+ *  وGRID_ACTION_LABELS) حُذفت من هنا — الشاشتان الرئيسيتان صارتا
+ *  بالدرج (QuickActionsDrawer أعلاه)، فلم يبقَ مستهلك لها في
+ *  المحاكاة. شبكة المكتبة نفسها (layout="grid" وmaxVisible و«المزيد»)
+ *  باقية في ds/src كما أمر §2.3 — لا تُحذف. */
 
 /** MC3 — «يحتاجك» في «مشروعي الآن»: كل الأنواع ما عدا ما صار له قسم مانج
  *  خاص (المستحقات المتأخرة لها قسمها، والسالب له بطاقته) — بقيت الرحلات:
@@ -596,7 +724,6 @@ export function needsCard(kind: NeedsItem['kind']): string {
       return 'FundCard';
     case 'proposal':
       return 'IssueProposalCard';
-    case 'needsReview':
     case 'incomplete':
     case 'deliveredUnpaid':
       return 'OrderCard';
@@ -612,15 +739,28 @@ export function financeNeedsYou(s: SimState): NeedsItem[] {
   return [...drafts, ...overdue].slice(0, 3);
 }
 
-/** A money string for Money's input (fils → the western-decimal string). */
-export function moneyText(fils: number): string {
-  const sign = fils < 0 ? '-' : '';
-  const abs = Math.abs(fils);
-  const int = Math.floor(abs / 1000);
-  const frac = abs % 1000;
-  if (frac === 0) return `${sign}${int}`;
-  return `${sign}${int}.${String(frac).padStart(3, '0')}`;
+/** A money string for Money's input (fils → the western-decimal string).
+ * صدق المبالغ (79ز / ف2): القاعدة مصدرها الوحيد منسّق المكتبة formatMoney
+ * — الشكل واحد لا وضع له: كل مبلغ بثلاث خانات عشرية وفاصل آلاف دائماً
+ * («82.500 د» و«1,472.000 د» و«9.000 د») — والقيمة الحقيقية لعليك من
+ * البيانات (1,472,000 فلساً = 1,472 ديناراً لا 1.472). كانت المحاكاة
+ * تكرر القاعدة بيدٍ موازية فمكن أن تنفصل عن المكتبة فقُطعت اليد —
+ * الوحدة «د» عند من يستدعيها، والناتج رقم مجرد بكسوره كما خرج من
+ * المنسّق. */
+/** ب1-4 (بند 213 جولة المنسق): المبلغ مع وحدته «د» في مسافة
+ * غير قابلة للكسر (U+00A0) — لا ينفصل الحرف عن رقمه عند
+ * الالتفاف (المكان المشترك الوحيد لكل «مبلغ د» في الجُمل). */
+export function dinarText(amountText: string): string {
+  return `${amountText}` + '\u00A0' + 'د';
 }
+
+export function moneyText(fils: number): string {
+  const r = formatMoney(filsToMoneyString(fils), { texts: getMoneyTexts() });
+  // الإشارة حقل مستقل في نتيجة المنسّق (سالب الإدخال بلا تدفق: إشارة
+  // الطرح الحقيقية U+2212) — تركب قبل الأرقام كما يرسمها Money نفسه.
+  return `${r.sign}${r.int}${r.frac}`;
+}
+
 
 /** صورة المحاكاة (SVG بيانات 4:3) — تملأ عناصر الإثبات والصور الحقيقية
  *  (EvidenceSlot وPhotoUploader وGallery) بلا ملفات: المحاكاة بلا كاميرا
@@ -670,7 +810,9 @@ export function moneyNode(fils: number): ReactNode {
 
 // ── The 8.1 weekly-bars drawing (BATCH2-SPECS §8 — the app owns the chart) ─
 
-const DAY_LABELS = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة'];
+/** أسماء أيام الأسبوع الأردني (أحد–سبت) — R2-A1: السبعة كاملة حتى
+ *  لا يقف العمود المضيء (اليوم) بلا اسم في رسم الأسبوع. */
+const DAY_LABELS = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
 
 export interface WeekBarsProps {
   /** The week's per-day values, fils (the latest bar = today, highlighted). */
@@ -681,6 +823,12 @@ export interface WeekBarsProps {
   ariaLabel: string;
   /** يفتح لوحة Ask بالسؤال المعدّ من AskAboutThis. */
   onAskAbout: (metric: string) => void;
+  /** الجزء 3 (مراجعة هاتف المالك 18/12): فتحة «اليوم» في الأسبوع الظاهر —
+   *  التراكوتا توقُف فوق اسم اليوم نفسه، لا فوق آخر فتحة عمياءً؛ واليوم
+   *  يُرسم دائماً ولو كان دخلُه صفراً (قاعدة ٦٪ له وحده). لا اليوم في
+   *  هذا الأسبوع (أسبوع ماضٍ): الإضاءة لأحدث يوم فيه دخل فعلاً (§8.0
+   *  «الأحدث»)، ولا إضاءة إن خلا الرسم من دخل. */
+  todayIndex?: number;
 }
 
 /**
@@ -690,21 +838,19 @@ export interface WeekBarsProps {
  * table toggle swaps to the DataTable marker (unbuilt). Hidden amounts: the
  * bars stay, no value is written anywhere (8.0).
  */
-export function WeekBars({ values, label, ariaLabel, onAskAbout }: WeekBarsProps) {
+export function WeekBars({ values, label, ariaLabel, onAskAbout, todayIndex }: WeekBarsProps) {
   const [table, setTable] = useState(false);
-  const [scrub, setScrub] = useState<number | null>(null);
-  const max = Math.max(...values, 1);
-  // م3 — القصّ الأفقي (مواصفة §8.0: «السحب يبرز العنصر تحت الإصبع
-  // وشارة القيمة» — قصّ أفقي): خريطة x→عمود، والعنصر يلتقط المؤشر فتستمر
-  // السحبة الأفقية ولو خرجت عن الرسم. `touch-action: pan-y` في sim.css
-  // يسلّم العمودي للمتصفح فيمرر الصفحة، والإلغاء (pointercancel) يصفّر
-  // القصّ — لا قفل للتمرير تحت الإصبع.
-  const scrubAt = (el: HTMLElement, clientX: number) => {
-    const rect = el.getBoundingClientRect();
-    const x = clientX - rect.left;
-    const cell = rect.width / values.length;
-    setScrub(Math.min(values.length - 1, Math.max(0, Math.floor((rect.width - x) / cell))));
-  };
+  const { hidden } = useAmountVisibility();
+  // الجزء 3: الإضاءة الجذرية — اليوم إن كان في الأسبوع الظاهر؛ وإلا
+  // فأحدث يوم فيه دخل فعلاً (لا آخر فتحة بلا دخل فتختفي التراكوتا).
+  const todayIdx = typeof todayIndex === 'number' ? todayIndex : -1;
+  const lastDataIdx = (() => {
+    for (let i = values.length - 1; i >= 0; i -= 1) {
+      if ((values[i] ?? 0) > 0) return i;
+    }
+    return -1;
+  })();
+  const highlightIdx = todayIdx >= 0 ? todayIdx : lastDataIdx;
   return (
     <Surface>
       <div className="sim-chart">
@@ -729,49 +875,26 @@ export function WeekBars({ values, label, ariaLabel, onAskAbout }: WeekBarsProps
               label={`جدول ${label}`}
               items={[
                 ['اليوم', 'الدخل'] as const,
-                ...values.map((v, i) => [DAY_LABELS[i] ?? String(i + 1), `${moneyText(v)} د`] as const),
+                ...values.map((v, i) => [DAY_LABELS[i] ?? String(i + 1), `${dinarText(moneyText(v))}`] as const),
               ]}
             />
           </div>
         ) : (
-          <div
-            className="sim-bars"
-            role="img"
+          /* تحسينات 12/2026 (الوكيل الأول): الرسم كله من ChartBars
+             المكتبة — الشارة اللمسية والمحور والسالب وخط الصفر عندها
+             (§8.0/§8.2)، وأرضيات الـ٦٪ المحلية رحلت مع رسم sim-bars:
+             صفرُ الدخل صادق بلا عمود عند المكتبة، والإضاءة توقُف فوق
+             اسم اليوم بlatest. القيم بالدينار (عقد Money رقماً). */
+          <ChartBars
+            className="sim-week-bars"
             aria-label={ariaLabel}
-            onPointerDown={(e) => {
-              e.currentTarget.setPointerCapture?.(e.pointerId);
-              scrubAt(e.currentTarget, e.clientX);
-            }}
-            onPointerMove={(e) => {
-              if (e.buttons === 0) return;
-              scrubAt(e.currentTarget, e.clientX);
-            }}
-            onPointerUp={() => setScrub(null)}
-            onPointerCancel={() => setScrub(null)}
-            onPointerLeave={() => setScrub(null)}
-          >
-            {values.map((v, i) => {
-              const latest = i === values.length - 1;
-              const active = scrub === i;
-              const ratio = v / max;
-              return (
-                <div key={i} className="sim-bars__cell">
-                  <span className="sim-bars__stack">
-                    {active ? (
-                      <span className="sim-bars__badge">
-                        <Money value={moneyText(v)} size="md" />
-                      </span>
-                    ) : null}
-                    <div
-                      className={`sim-bars__bar${latest ? ' sim-bars__bar--latest' : ''}${active ? ' sim-bars__bar--active' : ''}`}
-                      style={{ height: `${Math.max(ratio * 100, v === 0 ? 0 : 6)}%` }}
-                    />
-                  </span>
-                  <span className="sim-bars__day">{DAY_LABELS[i]}</span>
-                </div>
-              );
-            })}
-          </div>
+            items={values.map((v, i) => ({
+              label: DAY_LABELS[i] ?? String(i + 1),
+              value: (v ?? 0) / 1000,
+            }))}
+            latest={highlightIdx}
+            hidden={hidden}
+          />
         )}
       </div>
     </Surface>
