@@ -448,8 +448,13 @@
   box-shadow: var(--mds-elevation-float);
 }
 
+/* The arrow paints above the drawn circle the same way send/stop do
+   above: the ::after rides a later paint rung than every real child
+   (tree order), so the glyph takes the explicit layer.sticky rung
+   (28/F12, the FilterChips precedent). */
 .mds-ask-panel-jump.mds-icon-button svg {
   position: relative;
+  z-index: var(--mds-layer-sticky);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -646,13 +651,12 @@
 /* §3.1 (0.20.0): the composer's trailing action — touch 48, its DRAWN
    circle size.bar-button (40) inside the box (the أ17/FilterChips
    pattern: the touch box stays transparent, the drawn circle rides a
-   positioned ::after, the re-positioned icon paints above it) — the
-   circle lands 8 from the box's OUTER edge (the derived wall + the
-   inset). The FILL is the composer's three alone (the owner's Decision
-   2: الإرسال والإيقاف والإنهاء): send and stop here, the recording's ✓
-   in VoiceInput's own sheet — the mic and the keyboard stay
-   TRANSPARENT circles in text-primary (§3.2: «فارغ: mic، بلا تعبئة،
-   text-primary»). */
+   positioned ::after) — the circle lands 8 from the box's OUTER edge
+   (the derived wall + the inset). The FILL is the composer's three
+   alone (the owner's Decision 2: الإرسال والإيقاف والإنهاء): send and
+   stop here, the recording's ✓ in VoiceInput's own sheet — the mic
+   and the keyboard stay TRANSPARENT circles in text-primary (§3.2:
+   «فارغ: mic، بلا تعبئة، text-primary»). */
 .mds-ask-panel-send.mds-icon-button,
 .mds-ask-panel-stop.mds-icon-button {
   position: relative;
@@ -667,9 +671,20 @@
   background-color: var(--mds-color-brand-signal-text);
 }
 
+/* The glyph paints above the drawn circle. position: relative ALONE
+   could never win: the ::after is a positioned layer painted AFTER
+   every real child (tree order — the pseudo is the element's last
+   child), so the orange circle covered the glyph and both buttons
+   rendered as an EMPTY circle (FilterChips' repair round documented
+   the same trap, and 28/F12 fixed it there). The explicit
+   layer.sticky rung keeps the glyph on top exactly as raw 1 did, by
+   name — the same precedent IconButton's tile cannot lean on, because
+   its positioned tile is a real child the later-svg trick CAN
+   out-order, while a ::after never can. */
 .mds-ask-panel-send.mds-icon-button svg,
 .mds-ask-panel-stop.mds-icon-button svg {
   position: relative;
+  z-index: var(--mds-layer-sticky);
   color: var(--mds-color-on-anchor);
 }
 
