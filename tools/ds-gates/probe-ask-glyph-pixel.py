@@ -60,17 +60,25 @@ def _hex_to_rgb(h):
 
 
 def _pixel(page, selector):
-    """rect الزر + لقطة مقصوصة + البكسل في المركز (وفي نقاط متعددة حوله)."""
-    return page.evaluate(
-        """(sel) => {
-          const el = document.querySelector(sel);
-          if (!el) return { found: false };
-          const r = el.getBoundingClientRect();
-          return { found: true, x: r.x, y: r.y, w: r.width, h: r.height,
-                   dpr: window.devicePixelRatio };
-        }""",
-        selector,
-    )
+    """لقطة العنصر نفسه (تُمرّر تلقائياً) + مركز المحرف في وسط الزر."""
+    loc = page.locator(selector)
+    if loc.count() == 0:
+        return None
+    png = loc.first.screenshot()
+    from PIL import Image
+    img = Image.open(io.BytesIO(png)).convert('RGB')
+    w, h = img.size
+    pts = []
+    # البكسل في المركز ونقاط حوله — المحرف يتوسط الدائرة فيتقاطع
+    # المركزان، وحول المركز ضربات المحرف الأعرض من نقطة.
+    for dx, dy in ((w // 2, h // 2), (w // 2 - 1, h // 2),
+                   (w // 2 + 1, h // 2), (w // 2, h // 2 - 1),
+                   (w // 2, h // 2 + 1), (w // 4, h // 2),
+                   (w // 2, h // 4)):
+        pts.append('#%02X%02X%02X' % img.getpixel((dx, dy)))
+    box = loc.first.bounding_box()
+    return {'rect': {k: round(box[k]) for k in ('x', 'y', 'width', 'height')},
+            'imgSize': [w, h], 'centerPixels': pts}
 
 
 def main():
@@ -92,29 +100,14 @@ def main():
                 page.wait_for_timeout(500)
                 # زر الإرسال: عيّنة الحالة الطبيعية (value جاهز)؛ زر الإيقاف: عيّنة busy
                 btn = {}
-                for role, sel in (('send', '.mds-ask-panel-send'),
-                                  ('stop', '.mds-ask-panel-stop')):
-                    m = _pixel(page, f'[data-ds-check="ask-panel"] {sel}')
-                    if not m or not m.get('found'):
+                for role, sel in (('send', '[data-ds-check="ask-panel"] .mds-ask-panel-send'),
+                                  ('stop', '[data-ds-check="ask-panel"] .mds-ask-panel-stop')):
+                    m = _pixel(page, sel)
+                    if m is None:
                         problems.append(f'{engine}: {role} button not on stage')
                         btn[role] = None
                         continue
-                    cx = m['x'] + m['w'] / 2
-                    cy = m['y'] + m['h'] / 2
-                    pad = 2  # البكسل في المركز ونقاط حوله (المحرف أوسع من نقطة)
-                    scale = m.get('dpr') or 1
-                    png = page.screenshot(clip={'x': cx - pad, 'y': cy - pad,
-                                               'width': 2 * pad, 'height': 2 * pad})
-                    from PIL import Image
-                    img = Image.open(io.BytesIO(png)).convert('RGB')
-                    pts = []
-                    w, h = img.size
-                    for dx, dy in ((w // 2, h // 2), (w // 2 - 1, h // 2),
-                                   (w // 2 + 1, h // 2), (w // 2, h // 2 - 1),
-                                   (w // 2, h // 2 + 1), (w // 4, h // 2)):
-                        pts.append('#%02X%02X%02X' % img.getpixel((dx, dy)))
-                    btn[role] = {'rect': {k: round(m[k]) for k in ('x', 'y', 'w', 'h')},
-                                 'dpr': scale, 'centerPixels': pts}
+                    btn[role] = m
                 results[engine] = btn
                 page.close()
     finally:
