@@ -232,6 +232,9 @@
   /* type.chart-ring-total-2-size: no single size (see --mds-type-chart-ring-total-2-size-size-by-mark-*). */
   /* type.chart-ring-total-line: no single size (see --mds-type-chart-ring-total-line-size-by-mark-*). */
   /* type.chart-ring-total-size: no single size (see --mds-type-chart-ring-total-size-size-by-mark-*). */
+  --text-category-home: var(--mds-type-category-home-size);
+  --text-category-home--line-height: var(--mds-type-category-home-line);
+  --text-category-home--font-weight: var(--mds-type-category-home-weight);
   /* type.number-17-size: no single size (see --mds-type-number-17-size-size-by-mark-*). */
   --text-logo-tip-title: var(--mds-type-logo-tip-title-size);
   --text-logo-tip-title--line-height: var(--mds-type-logo-tip-title-line);

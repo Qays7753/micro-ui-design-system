@@ -295,6 +295,10 @@
   --mds-type-chart-ring-total-2-size: 1.25rem;
   --mds-type-chart-ring-total-line: 2rem;
   --mds-type-chart-ring-total-size: 1.5rem;
+  --mds-type-category-home-font: var(--mds-font-text);
+  --mds-type-category-home-size: 0.8125rem;
+  --mds-type-category-home-line: 1.125rem;
+  --mds-type-category-home-weight: 500;
   --mds-type-number-17-size: 1.0625rem;
   --mds-type-logo-tip-title-font: var(--mds-font-text);
   --mds-type-logo-tip-title-size: 0.9375rem;
@@ -628,6 +632,12 @@
   --mds-size-chart-tank-height-small: 46px;
   --mds-size-chart-tank-wave: 6px;
   --mds-size-chart-tank-width-small: 50px;
+  --mds-size-category-tile-home: 96px;
+  --mds-size-category-tile-catalog: 112px;
+  --mds-size-category-art-home: 44px;
+  --mds-size-category-art-home-small: 40px;
+  --mds-size-category-art-catalog: 56px;
+  --mds-size-category-narrow: 339px;
   --mds-size-logo-message: 40px;
   --mds-size-logo-tip-width: 236px;
   --mds-size-logo-tip-padding-inline: 14px;
@@ -669,6 +679,7 @@
   --mds-motion-ease-chart-grow: cubic-bezier(.3, .9, .4, 1);
   --mds-motion-press-scale-surface: 0.98;
   --mds-motion-press-scale-button: 0.96;
+  --mds-motion-press-scale-tile: 0.97;
   --mds-motion-press-cancel-px: 8px;
   --mds-motion-response-max-ms: 100ms;
   --mds-motion-gesture-release-slope: 4.55;
