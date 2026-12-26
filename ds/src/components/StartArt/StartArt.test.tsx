@@ -8,10 +8,18 @@ describe('StartArt', () => {
     expect(container.querySelectorAll('.mds-start-art-tile svg')).toHaveLength(7);
     expect(screen.getAllByRole('img')).toHaveLength(1);
   });
-  it('الصندوق بلا أي كلمة عليه', () => {
+  it('الصندوق بلا أي كلمة عليه (بلا projectName)', () => {
     const { container } = render(<StartArt scene="project" label="وصف" />);
     expect(container.textContent?.trim()).toBe('');
     expect(container.querySelector('text')).toBeNull();
+  });
+  it('الاسم على بطاقة الصندوق داخل الرسم (نموذج J06)', () => {
+    const { container } = render(<StartArt scene="project" label="وصف" projectName="Zman Greens" />);
+    const t = container.querySelector('text');
+    expect(t?.textContent).toBe('Zman Greens');
+    /* البطاقة داخل مجموعة الرسم (تحويلها 52/-4 بحجم 1.09) —
+       فتتمركز على وجه الصندوق وتتقلص معه. */
+    expect(t?.getAttribute('x')).toBe('131');
   });
   it('paused', () => {
     render(<StartArt scene="driver" label="وصف" paused />);

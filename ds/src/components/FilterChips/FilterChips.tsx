@@ -20,19 +20,27 @@
  *   owns the selection (BRIEF 11). The row is a labelled group and each
  *   chip an aria-pressed button (23.17).
  *
- * Cells layout `layout="cells"`† (ADDENDUM-B 1أ, P4.1):
+ * Cells layout `layout="cells"`† (ADDENDUM-B 1أ, P4.1 + 13-market):
  * - Four content-width cells in ONE row, gap layout.chip-gap (8), NO
- *   horizontal scroll; each is size.filter-cell (56) high with
+ *   horizontal scroll; each is a WHITE CARD — surface fill with its
+ *   hairline surface-edge border and radius-md 12 (13-market .cl
+ *   button) — size.filter-cell (56) high with
  *   layout.filter-cell-padding (8) inline padding.
  * - Two lines: the filter name in `caption` + text-secondary with a
- *   CaretDown 14 (the spec's 12 is not a token size — the coordinator
- *   ruled the smallest token size rides; see README) at the end, and
- *   under it the value in `label-strong` or «الكل».
+ *   caret at the end (the spec's 12 is not a token size — the
+ *   coordinator ruled the smallest token icon size 14 rides; see
+ *   README), and under it the value in `label-strong` or «الكل».
  *   The caret hides when the cell's inner width drops below 56 (K1.2's
  *   hide pattern, the 320 case).
- * - Chosen cell: brand-anchor fill, both lines on-anchor; value one line
- *   then «…» (Y7). NO «✕» in the cell — clearing happens through the
- *   menu's first option «أي…» (1ج).
+ * - Every cell carries the arrow (أمر المالك 26/12: سهم في كل خلية
+ *   تفتح قائمة أو ورقة — كل خلية تفتح أحدهما؛ النموذج 13-market
+ *   S05/S07–S10 يحمله في الخلايا كلها).
+ * - Chosen cell (S07 .on): brand-anchor fill AND border, the name line
+ *   on-anchor-secondary (#A8C4C9) and the value on-anchor (#fff);
+ *   value one line then «…» (Y7). NO «✕» in the cell — clearing
+ *   happens through the menu's first option «أي…» (1ج).
+ * - Open cell (S08 .op): the 2px field-focus brand-text border with the
+ *   inline padding giving back its pixel — the text holds its place.
  * - More than 4 filters: the first 3 cells + «كل الفلاتر · {N}» — a
  *   filter is never hidden by scroll.
  * - 200% text scale: when a cell's width can't hold the name, the row
@@ -715,15 +723,13 @@ function Cell({
       >
         <span className="mds-filter-cell-name">
           <span className="mds-filter-cell-name-text">{name}</span>
-          {/* ف12 (79/القسم 3): the arrow rides ONLY the cell that opens a
-              list — a cell without a menu fires onCellOpen (the app's
-              sheet) and carries no caret. The ADDENDUM-B text names 12,
-              which is not a token size — size.icon's smallest, 14, rides
-              instead (coordinator ruling 2026-12-13); it rotates 180°
-              while the menu is open (--open, FilterChips.css). */}
-          {canOpen ? (
-            <ExpandIcon size={14} className="mds-filter-cell-caret" aria-hidden="true" />
-          ) : null}
+          {/* أمر المالك 26/12 (خلية الفلتر): سهم في كل خلية تفتح قائمة أو
+              ورقة — كل خلية تفتح أحدهما (القائمة داخلها حين menu ≤ 15،
+              وإلا onCellOpen فورقة التطبيق)، والنموذج 13-market S05/S07–S10
+              يحمل السهم في الخلايا كلها. نص ADDENDUM-B يسمّي 12، وهو ليس
+              مقاس رمز — أصغر مقاسات الرموز، 14، يسري (حكم المنسق
+              2026-12-13)؛ ويدور 180° والقائمة مفتوحة (--open). */}
+          <ExpandIcon size={14} className="mds-filter-cell-caret" aria-hidden="true" />
         </span>
         <span className="mds-filter-cell-value">
           {/* MICRO-CARS-1.0: the cell's VISIBLE line is the short name

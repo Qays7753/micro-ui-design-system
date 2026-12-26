@@ -21,25 +21,70 @@
  */
 import { useState } from 'react';
 import {
+  AmountsHiddenIcon,
+  ArrowUpRightIcon,
+  AskSymbolIcon,
+  BackIcon,
   Button,
+  CarIcon,
+  CopyIcon,
+  ProfileIcon,
+  DriverIcon,
+  IdCardIcon,
   IconButton,
+  InstallIcon,
+  KeyIcon,
   InlineBanner,
   NavDeliveryIcon,
   NavFinanceIcon,
   NavMarketIcon,
   NavOrdersIcon,
   NavTodayIcon,
+  HelpIcon,
+  MenuIcon,
+  SettingsAppIcon,
+  NotificationsIcon,
+  SelectedIcon,
+  SignOutIcon,
+  UserPlusIcon,
+  UserSwitchIcon,
   StartArt,
   StepList,
   TabBar,
   TabBarTab,
   TextField,
+  ToneDoneIcon,
   ar,
 } from '@micro/ds';
 import './StartFlow.css';
 import { START_TEXTS, type StartScreenId } from './startTexts';
 import { GoogleSlotSim } from './GoogleSlotSim';
+import { AccountPanel } from '../panel/AccountPanel';
 import microLogo from './art/micro-logo.svg';
+import tileAsk from './art/tile-ask.svg?raw';
+import tileDelivery from './art/tile-delivery.svg?raw';
+import tileMarket from './art/tile-market.svg?raw';
+import tileOrder from './art/tile-order.svg?raw';
+import optionAsk from './art/option-ask.svg?raw';
+import optionDriver from './art/option-driver.svg?raw';
+import optionProject from './art/option-project.svg?raw';
+import optionSupplier from './art/option-supplier.svg?raw';
+
+/* رسوم بطاقات J07 الأربع من ملفات النموذج. */
+const TILE_ART: Record<'orders' | 'market' | 'delivery' | 'ask', string> = {
+  orders: tileOrder,
+  market: tileMarket,
+  delivery: tileDelivery,
+  ask: tileAsk,
+};
+
+/* رسوم بطاقات الأدوار (J05) من ملفات النموذج. */
+const ROLE_ART: Record<string, string> = {
+  owner: optionProject,
+  supplier: optionSupplier,
+  driver: optionDriver,
+  visitor: optionAsk,
+};
 
 /* ── عناصر مشتركة (قيم النموذج) ──────────────────────── */
 
@@ -61,7 +106,10 @@ function LogoLockup() {
 function BackButton({ onBack }: { onBack: () => void }) {
   return (
     <div className="sim-start-back">
-      <IconButton label={ar['button.back'].text} onPress={onBack} />
+      <IconButton label={ar['button.back'].text} onPress={onBack}>
+        {/* السهم من مكتبة ds (Phosphor) — لا حروف مكان الأيقونات. */}
+        <BackIcon />
+      </IconButton>
     </div>
   );
 }
@@ -85,27 +133,41 @@ function TextLinks({
 }) {
   return (
     <div className="sim-start-links">
+      {/* النموذج: رابط <a> مباشر flex:1 h48 — النص في العنصر
+       * نفسه (لا span داخلي) كي يطابق القياس. */}
       {items.map((it) => (
-        <Button
+        <a
           key={it.label}
-          variant="text"
-          disabled={it.disabled}
+          href="#"
           className="sim-start-linkrow"
-          onPress={it.onPress}
+          aria-disabled={it.disabled || undefined}
+          onClick={(e) => {
+            e.preventDefault();
+            if (!it.disabled) it.onPress();
+          }}
         >
           {it.label}
-        </Button>
+        </a>
       ))}
     </div>
   );
 }
 
-/** الشريط السفلي المثبت: الزر الأساسي 52 ثم الروابط. */
+/** الشريط السفلي المثبت: الزر الأساسي 52 ثم الروابط. الأيقونة
+ *  عبر leading في Button (فجوة 8 من رمز المكتبة بين الأيقونة
+ *  والنص — نموذج J04/J09/J16)، لا span مخصوص. */
 function FixedBottom({
   primary,
   links,
 }: {
-  primary?: { label: string; onPress: () => void; disabled?: boolean; busy?: boolean };
+  primary?: {
+    label: string;
+    onPress: () => void;
+    disabled?: boolean;
+    busy?: boolean;
+    /* أيقونة الزر الأساسي من المكتبة (J04/J09/J16 في النموذج). */
+    leading?: React.ReactNode;
+  };
   links?: ReadonlyArray<{ label: string; onPress: () => void; disabled?: boolean }>;
 }) {
   return (
@@ -116,6 +178,7 @@ function FixedBottom({
           disabled={primary.disabled}
           aria-busy={primary.busy || undefined}
           onPress={primary.onPress}
+          leading={primary.leading}
         >
           {primary.label}
         </Button>
@@ -133,10 +196,21 @@ function StartShell({
   fixed,
   art,
   inFlowBack = false,
+  terms = false,
+  bare = false,
+  screen,
   children,
 }: {
   onExit: () => void;
   scroll?: boolean;
+  /** J13/J14/J15: سطر الشروط تحت الروابط — يقصر الرسم 12px. */
+  terms?: boolean;
+  /** J07 وحدها: بلا حشوة على الجسم — الرسم الرمادي والشريط
+   *  السفلي بعرض الشاشة كله ومن أعلاها (النموذج). */
+  bare?: boolean;
+  /** معرّف الشاشة (J0x) — يستهدفه CSS لقيم النموذج الخاصة
+   *  (فجوات StepList في J04/J16/J09). */
+  screen?: string;
   back?: React.ReactNode;
   fixed?: React.ReactNode;
   /** الرسم من الحافة إلى الحافة من أعلى الشاشة — خارج هامش
@@ -148,8 +222,17 @@ function StartShell({
 }) {
   return (
     <div
-      className={inFlowBack ? 'sim-start sim-start--inflow-back' : 'sim-start'}
+      className={[
+        'sim-start',
+        inFlowBack ? 'sim-start--inflow-back' : '',
+        terms ? 'sim-start--with-terms' : '',
+        fixed ? 'sim-start--has-fixed' : '',
+        bare ? 'sim-start--bare' : '',
+      ]
+        .filter(Boolean)
+        .join(' ')}
       data-sim-role-screen="start"
+      data-start-screen={screen}
     >
       {back}
       {art}
@@ -192,7 +275,9 @@ export function StartFlow({
   ) => void;
 }) {
   const [screen, setScreen] = useState<StartScreenId>(startScreen);
-  const [picked, setPicked] = useState<readonly string[]>([]);
+  /* النموذج J05: «أدير مشروعي» مختارة عند الفتح — حد وخلفية
+   * ومربع بعلامة، و«تابع» مفعّل. */
+  const [picked, setPicked] = useState<readonly string[]>(['owner']);
   const [copied, setCopied] = useState(false);
   const [name, setName] = useState('');
   const [creating, setCreating] = useState(false);
@@ -207,7 +292,7 @@ export function StartFlow({
     <>
       {/* ── J01: الترحيب — من أول فتح ───────────────── */}
       {screen === 'welcome' && (
-        <StartShell onExit={onExit} art={(
+        <StartShell onExit={onExit} screen="welcome" art={(
             <StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
           )}>
           <LogoLockup />
@@ -226,7 +311,7 @@ export function StartFlow({
 
       {/* ── J02: ننتظر Google… ──────────────────────── */}
       {screen === 'waiting' && (
-        <StartShell onExit={onExit} art={(
+        <StartShell onExit={onExit} screen="waiting" art={(
             <StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
           )}>
           <LogoLockup />
@@ -247,13 +332,18 @@ export function StartFlow({
 
       {/* ── J14: أُلغي الدخول / J15: بلا إنترنت ─────── */}
       {(screen === 'cancelled' || screen === 'offline') && (
-        <StartShell onExit={onExit} art={(
+        <StartShell
+          onExit={onExit}
+          terms
+          screen={screen === 'cancelled' ? 'cancelled' : 'offline'}
+          art={(
             <StartArt
-            scene="welcome"
-            space="banner"
-            label="مساعد ذكي، وموعد طلبك، وحركاتك المالية"
-          />
-          )}>
+              scene="welcome"
+              space="banner"
+              label="مساعد ذكي، وموعد طلبك، وحركاتك المالية"
+            />
+          )}
+        >
           <LogoLockup />
           <WelcomeTitle a={START_TEXTS.welcome.titleA} b={START_TEXTS.welcome.titleB} />
           {screen === 'cancelled' ? (
@@ -287,9 +377,12 @@ export function StartFlow({
 
       {/* ── J10: أهلاً بعودتك (العائد بعد خروج) ──────── */}
       {screen === 'return' && (
-        <StartShell onExit={onExit} art={(
-            <StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
-          )}>
+        <StartShell
+          onExit={onExit}
+          terms
+          screen="return"
+          art={<StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />}
+        >
           <LogoLockup />
           <h1 className="sim-start-title-welcome">{START_TEXTS.return.title}</h1>
           <p className="sim-start-sub">{START_TEXTS.return.line}</p>
@@ -308,15 +401,14 @@ export function StartFlow({
       {screen === 'browser' && (
         <StartShell
           onExit={onExit}
+          screen="browser"
           back={<BackButton onBack={() => setScreen('welcome')} />}
           art={<StartArt scene="browser" label="الانتقال من تطبيق آخر إلى المتصفح" />}
-        >
-          <h1 className="sim-start-title">{START_TEXTS.browser.title}</h1>
-          <p className="sim-start-sub">{START_TEXTS.browser.line}</p>
-          <StepList label="خطوات فتح مايكرو" items={START_TEXTS.browser.steps} />
-          <FixedBottom
+          fixed={
+            <FixedBottom
             primary={{
-              label: copied ? `✓ ${START_TEXTS.browser.copied}` : START_TEXTS.browser.copy,
+              label: copied ? START_TEXTS.browser.copied : START_TEXTS.browser.copy,
+              leading: copied ? <ToneDoneIcon /> : <CopyIcon />,
               onPress: () => {
                 setCopied(true);
                 window.setTimeout(() => setCopied(false), 2000);
@@ -329,6 +421,11 @@ export function StartFlow({
               },
             ]}
           />
+          }
+        >
+          <h1 className="sim-start-title">{START_TEXTS.browser.title}</h1>
+          <p className="sim-start-sub">{START_TEXTS.browser.line}</p>
+          <StepList label="خطوات فتح مايكرو" items={START_TEXTS.browser.steps} />
         </StartShell>
       )}
 
@@ -338,47 +435,16 @@ export function StartFlow({
          * absolute) — شاشة الأدوار وحدها هكذا. */
         <StartShell
           onExit={onExit}
+          screen="roles"
           inFlowBack
+          scroll
           back={
             <div className="sim-start-backflow">
               <IconButton label={ar['button.back'].text} onPress={() => setScreen('welcome')} />
             </div>
           }
-        >
-          <h1 className="sim-start-title">{START_TEXTS.roles.title}</h1>
-          <p className="sim-start-sub">{START_TEXTS.roles.line}</p>
-          <div className="sim-start-choices" role="group" aria-label={START_TEXTS.roles.title}>
-            {START_TEXTS.roles.choices.map((c) => {
-              const on = picked.includes(c.id);
-              return (
-                <button
-                  key={c.id}
-                  type="button"
-                  className="sim-start-card"
-                  data-selected={on}
-                  aria-pressed={on}
-                  onClick={() => {
-                    /* «أتصفّح وأسأل» وحده يلغي ما قبله (منطق J05
-                     * القائم — لا تغيير). */
-                    if (c.id === 'visitor') setPicked(on ? [] : [c.id]);
-                    else setPicked(on ? picked.filter((p) => p !== c.id) : [...picked, c.id]);
-                  }}
-                >
-                  <span className="sim-start-card-icon" aria-hidden="true">
-                    {c.label.slice(0, 1)}
-                  </span>
-                  <span className="sim-start-card-text">
-                    <span className="sim-start-card-title">{c.label}</span>
-                    <span className="sim-start-card-line">{c.line}</span>
-                  </span>
-                  <span className="sim-start-card-check" aria-hidden="true">
-                    {on ? '✓' : ''}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-          <FixedBottom
+          fixed={
+            <FixedBottom
             primary={{
               label: START_TEXTS.roles.continue,
               disabled: picked.length === 0,
@@ -394,6 +460,52 @@ export function StartFlow({
                 ),
             }}
           />
+          }
+        >
+          <h1 className="sim-start-title">{START_TEXTS.roles.title}</h1>
+          <p className="sim-start-sub">{START_TEXTS.roles.line}</p>
+          <div className="sim-start-choices" role="group" aria-label={START_TEXTS.roles.title}>
+            {START_TEXTS.roles.choices.map((c) => {
+              const on = picked.includes(c.id);
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  className="sim-start-card sim-start-role"
+                  data-selected={on}
+                  aria-pressed={on}
+                  onClick={() => {
+                    /* «أتصفّح وأسأل» وحده يلغي ما قبله (منطق J05
+                     * القائم — لا تغيير). */
+                    if (c.id === 'visitor') setPicked(on ? [] : [c.id]);
+                    else setPicked(on ? picked.filter((p) => p !== c.id) : [...picked, c.id]);
+                  }}
+                >
+                  {/* رسم كل بطاقة من ملفات النموذج (60×60) —
+                   * لا حروف مكان الرسوم. */}
+                  {/* رسم svg inline كما في النموذج — svg
+                   * قابل للقياس لا صورة. */}
+                  <span
+                    className="sim-start-role-art"
+                    aria-hidden="true"
+                    dangerouslySetInnerHTML={{ __html: ROLE_ART[c.id] }}
+                  />
+                  <span className="sim-start-card-text">
+                    <span className="sim-start-card-title">{c.label}</span>
+                    <span className="sim-start-card-line">{c.line}</span>
+                  </span>
+                  {/* مربع الاختيار: داكن بعلامة SelectedIcon حين
+                   * تُختار، وفارغ بحد وحدها حين لا (النموذج). */}
+                  <span
+                    className={on ? 'sim-start-check sim-start-check--on' : 'sim-start-check'}
+                    aria-hidden="true"
+                  >
+                    {on ? <SelectedIcon /> : null}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </StartShell>
       )}
 
@@ -401,24 +513,17 @@ export function StartFlow({
       {screen === 'projectName' && (
         <StartShell
           onExit={onExit}
+          screen="projectName"
           back={<BackButton onBack={() => setScreen('roles')} />}
-          art={<StartArt scene="project" label="صندوق فيه منتجات متنوعة، وعليه اسم مشروعك" />}
-        >
-          <h1 className="sim-start-title">{START_TEXTS.projectName.title}</h1>
-          <div className="sim-start-input">
-            {/* الحقل بلا عنوان مكرر فوقه (النموذج J06): العنوان
-             * في h1 وحده، والحقل placeholder وحده. */}
-            <TextField
-              label=" "
-              placeholder="اسم مشروعك"
-              value={name}
-              maxLength={40}
-              onChange={setName}
+          art={
+            <StartArt
+              scene="project"
+              label={`صندوق فيه منتجات متنوعة، وعليه اسم مشروعك: ${projectName}`}
+              projectName={projectName}
             />
-          </div>
-          <p className="sim-start-hint">{START_TEXTS.projectName.hint}</p>
-          {failed ? <InlineBanner tone="problem" label={START_TEXTS.projectName.failed} /> : null}
-          <FixedBottom
+          }
+          fixed={
+            <FixedBottom
             primary={{
               label: creating ? START_TEXTS.projectName.creating : START_TEXTS.projectName.create,
               disabled: name.trim().length === 0 || creating,
@@ -435,6 +540,24 @@ export function StartFlow({
               },
             }}
           />
+          }
+        >
+          <h1 className="sim-start-title">{START_TEXTS.projectName.title}</h1>
+          <div className="sim-start-input">
+            {/* الحقل بلا عنوان مكرر فوقه (النموذج J06): العنوان
+             * في h1 وحده، والحقل placeholder وحده. */}
+            <TextField
+              label=" "
+              placeholder="اسم مشروعك"
+              value={name}
+              maxLength={40}
+              onChange={setName}
+              /* النموذج J06: الحقل مفتوح وعليه التركيز. */
+              autoFocus
+            />
+          </div>
+          <p className="sim-start-hint">{START_TEXTS.projectName.hint}</p>
+          {failed ? <InlineBanner tone="problem" label={START_TEXTS.projectName.failed} /> : null}
         </StartShell>
       )}
 
@@ -442,6 +565,7 @@ export function StartFlow({
       {screen === 'noAccount' && (
         <StartShell
           onExit={onExit}
+          screen="noAccount"
           scroll
           back={<BackButton onBack={() => setScreen('welcome')} />}
           art={
@@ -450,6 +574,15 @@ export function StartFlow({
               space="three-cards"
               label="هاتف عليه حساب، وبجانبه مفتاح"
             />
+          }
+          fixed={
+          <FixedBottom
+            links={[
+              /* النموذج J03: «تصفّح بلا حساب» رابط نصي أسفل
+               * الشاشة — لا زر أساسي. */
+              { label: START_TEXTS.noAccount.browse, onPress: () => setScreen('browser') },
+            ]}
+          />
           }
         >
           <h1 className="sim-start-title">{START_TEXTS.noAccount.title}</h1>
@@ -467,25 +600,38 @@ export function StartFlow({
                   if (i === 1) setScreen('createAccount');
                 }}
               >
-                <span className="sim-start-card-icon" aria-hidden="true">
-                  {i === 0 ? '؟' : i === 1 ? '+' : '!'}
+                {/* أيقونات المكتبة كما في النموذج: هاتف
+                 * (InstallIcon) وجرس (UserPlusIcon) ومفتاح
+                 * (KeyIcon) — الأولى وحدها بمربع داكن. */}
+                <span
+                  className={
+                    i === 0
+                      ? 'sim-start-card-icon sim-start-card-icon--dark'
+                      : 'sim-start-card-icon'
+                  }
+                  aria-hidden="true"
+                >
+                  {i === 0 ? (
+                    <InstallIcon />
+                  ) : i === 1 ? (
+                    <UserPlusIcon />
+                  ) : (
+                    <KeyIcon />
+                  )}
                 </span>
                 <span className="sim-start-card-text">
                   <span className="sim-start-card-title">{r.title}</span>
                   <span className="sim-start-card-line">{r.line}</span>
                 </span>
+                {/* السهم من المكتبة (BackIcon — سهم الرجوع في RTL
+                 * يشير يمينًا كما في النموذج). */}
                 <span className="sim-start-card-arrow" aria-hidden="true">
-                  ←
+                  {/* النموذج J03: سهم 20 من مكتبة ds. */}
+                  <BackIcon size={20} />
                 </span>
               </button>
             ))}
           </div>
-          <FixedBottom
-            primary={{
-              label: START_TEXTS.noAccount.browse,
-              onPress: () => setScreen('browser'),
-            }}
-          />
         </StartShell>
       )}
 
@@ -493,9 +639,23 @@ export function StartFlow({
       {screen === 'createAccount' && (
         <StartShell
           onExit={onExit}
+          screen="createAccount"
           scroll
           back={<BackButton onBack={() => setScreen('noAccount')} />}
           art={<StartArt scene="account" label="هاتف عليه حساب، وبجانبه مفتاح" />}
+          fixed={
+            <FixedBottom
+            primary={{
+              /* النموذج J04: أيقونة سهم صاعد يمين على الزر. */
+              label: START_TEXTS.createAccount.open,
+              leading: <ArrowUpRightIcon />,
+              onPress: () => undefined,
+            }}
+            links={[
+              { label: START_TEXTS.createAccount.send, onPress: () => undefined },
+            ]}
+          />
+          }
         >
           <h1 className="sim-start-title">{START_TEXTS.createAccount.title}</h1>
           <p className="sim-start-sub">{START_TEXTS.createAccount.line}</p>
@@ -504,29 +664,37 @@ export function StartFlow({
             label={START_TEXTS.createAccount.title}
             items={START_TEXTS.createAccount.steps}
           />
-          <FixedBottom
-            primary={{ label: START_TEXTS.createAccount.open, onPress: () => undefined }}
-            links={[
-              { label: START_TEXTS.createAccount.send, onPress: () => undefined },
-            ]}
-          />
         </StartShell>
       )}
 
       {/* ── J07: أول شاشة صاحب مشروع — نهاية الرحلة ── */}
       {screen === 'firstOpen' && (
-        <StartShell onExit={onExit}>
+        /* النموذج J07: بلا حشوة على الجسم — الرمادي من أعلى
+         * الشاشة وبعرضها كله، والشريط السفلي بعرضها. */
+        <StartShell
+          onExit={onExit}
+          screen="firstOpen"
+          bare
+          scroll
+        >
           <div className="sim-start-j07">
             {/* الشريط العلوي: 44 فوق (safe-area) ثم صف 56:
                 قائمة (44) + «مشروعي الآن» (600) + اسأل (44) +
                 إشعارات (44). */}
             <div className="sim-start-j07-bar">
-              <span className="sim-start-j07-icon" aria-hidden="true">☰</span>
+              {/* الشريط بمكوّناته كما في النموذج: قائمة (MenuIcon)
+               * والاسم وشعار مايكرو في المنتصف واسأل (Sparkle)
+               * وإشعارات (NotificationsIcon). */}
+              <span className="sim-start-j07-icon" aria-hidden="true">
+                <MenuIcon />
+              </span>
               <span className="sim-start-j07-bar-title">مشروعي الآن</span>
               <span className="sim-start-j07-icon" role="img" aria-label="اسأل مايكرو">
-                ✦
+                <AskSymbolIcon />
               </span>
-              <span className="sim-start-j07-icon" aria-hidden="true">🔔</span>
+              <span className="sim-start-j07-icon" aria-hidden="true">
+                <NotificationsIcon />
+              </span>
             </div>
             <div className="sim-start-body">
               <h1 className="sim-start-title">{projectName}</h1>
@@ -541,11 +709,16 @@ export function StartFlow({
                     className="sim-start-j07-tile"
                     onClick={() => onEnter('owner', t.at)}
                   >
-                    <span className="sim-start-j07-tile-art" aria-hidden="true">
-                      {t.art}
-                    </span>
+                    {/* رسوم البطاقة من ملفات النموذج (60px) —
+                     * لا emoji. */}
+                    <span
+                      className="sim-start-j07-tile-art"
+                      aria-hidden="true"
+                      dangerouslySetInnerHTML={{ __html: TILE_ART[t.at] }}
+                    />
+                    {/* عنوان البطاقة في سطر واحد ثم سطرها. */}
                     <span>
-                      <span className="sim-start-card-title">{t.label}</span>
+                      <span className="sim-start-j07-tile-title">{t.label}</span>
                       <span className="sim-start-card-line">{t.line}</span>
                     </span>
                   </button>
@@ -583,59 +756,83 @@ export function StartFlow({
       {screen === 'driverStart' && (
         <StartShell
           onExit={onExit}
+          screen="driverStart"
           scroll
           back={<BackButton onBack={() => setScreen('roles')} />}
           art={<StartArt scene="driver" label="سيارة توصيل وبطاقة سائق" />}
+          fixed={
+            <FixedBottom
+            primary={{ label: START_TEXTS.driverStart.apply, onPress: () => setScreen('driverWait') }}
+            links={[
+              { label: START_TEXTS.driverStart.later, onPress: () => setScreen('roles') },
+            ]}
+          />
+          }
         >
           <h1 className="sim-start-title">{START_TEXTS.driverStart.title}</h1>
           <p className="sim-start-sub">{START_TEXTS.driverStart.line}</p>
           {/* النموذج J08: قائمة صفوف بأيقونات 24، بلا بطاقة. */}
           <div className="sim-start-section">{START_TEXTS.driverStart.gearTitle}</div>
           <ul className="sim-start-gear">
-            {START_TEXTS.driverStart.gear.map((g) => (
+            {START_TEXTS.driverStart.gear.map((g, gi) => (
               <li key={g} className="sim-start-gear-row">
+                {/* أيقونة كل بند من المكتبة كما في النموذج:
+                 * صورة شخصية، هوية، نقطة، تقويم. */}
                 <span className="sim-start-gear-icon" aria-hidden="true">
-                  ✓
+                  {gi === 0 ? (
+                    <ProfileIcon />
+                  ) : gi === 1 ? (
+                    <IdCardIcon />
+                  ) : gi === 2 ? (
+                    <DriverIcon />
+                  ) : (
+                    <CarIcon />
+                  )}
                 </span>
                 <span>{g}</span>
               </li>
             ))}
           </ul>
-          <p className="sim-start-sub">{START_TEXTS.driverStart.time}</p>
-          <FixedBottom
-            primary={{ label: START_TEXTS.driverStart.apply, onPress: () => setScreen('driverWait') }}
-            links={[
-              { label: START_TEXTS.driverStart.later, onPress: () => setScreen('roles') },
-            ]}
-          />
+          {/* النموذج J08: سطر الوقت 14/20 تحت البنود بمسافة 14. */}
+          <p className="sim-start-time">{START_TEXTS.driverStart.time}</p>
         </StartShell>
       )}
 
       {/* ── J09: السائق ينتظر القبول — علامات الخطوات ── */}
       {screen === 'driverWait' && (
-        <StartShell onExit={onExit} scroll art={(
-            <StartArt scene="review" label="لوح مراجعة وساعة" />
-          )}>
+        <StartShell
+          onExit={onExit}
+          screen="driverWait"
+          art={<StartArt scene="review" label="لوح مراجعة وساعة" />}
+          fixed={
+            <FixedBottom
+              primary={{
+                label: START_TEXTS.driverWait.notify,
+                /* النموذج J09: أيقونة الجرس على الزر (22 وفجوة 8). */
+                leading: <NotificationsIcon />,
+                onPress: () => undefined,
+              }}
+              links={[
+                { label: START_TEXTS.driverWait.browse, onPress: () => onEnter('visitor', 'market') },
+              ]}
+            />
+          }
+        >
           <h1 className="sim-start-title">{START_TEXTS.driverWait.title}</h1>
           <p className="sim-start-sub">{START_TEXTS.driverWait.line}</p>
-          {/* النموذج J09: ✓ خضراء للمنجزة، نقطة تراكوتا للحالية،
-              دائرة فارغة للقادمة — عبر state في StepList. */}
+          {/* النموذج J09: علامات لا أرقام — ✓ خضراء ثم
+           * نقطة تراكوتا ثم دائرة فارغة. */}
           <StepList
+            marks
             label={START_TEXTS.driverWait.title}
             items={START_TEXTS.driverWait.steps}
-          />
-          <FixedBottom
-            primary={{ label: START_TEXTS.driverWait.notify, onPress: () => undefined }}
-            links={[
-              { label: START_TEXTS.driverWait.browse, onPress: () => onEnter('visitor', 'market') },
-            ]}
           />
         </StartShell>
       )}
 
       {/* ── J11: انتهت الجلسة — ورقة فوق شاشة معتمة ──── */}
       {screen === 'expired' && (
-        <StartShell onExit={onExit}>
+        <StartShell onExit={onExit} screen="expired">
           {/* الشاشة الخلفية: canvas معتمة 40% تحتها صفوف الطلب
               (طلب جديد). */}
           <div className="sim-start-j11-backdrop" aria-hidden="true">
@@ -668,8 +865,14 @@ export function StartFlow({
 
       {/* ── J12: هاتف مشترك — لوحة جانبية بمجموعات ── */}
       {screen === 'sharedPhone' && (
-        <StartShell onExit={onExit}>
-          <div className="sim-start-j12">
+        /* النموذج J12: SidePanel يمين الشاشة (RTL) فوق خلفية
+         * معتمة rgba(16,23,25,.4) — اللوحة 334px بحد 24
+         * على جانبها الأيسر. */
+        <StartShell onExit={onExit} screen="sharedPhone">
+          {/* القشرة الموحدة (مكوّن واحد لا نسختان) — والمحتوى من
+           * نموذج J12: بطاقة الحساب والمجموعتان بخلفية معتمة. */}
+          <div className="sim-start-j12-shell">
+          <AccountPanel label="لوحة الحساب" bottom={48}>
             {/* بطاقة الحساب أولًا */}
             <div className="sim-start-account-card">
               <span className="sim-start-account-avatar" aria-hidden="true">س</span>
@@ -678,51 +881,71 @@ export function StartFlow({
                 <span className="sim-start-account-email" dir="ltr">sa•••@gmail.com</span>
               </span>
             </div>
-            {/* المجموعة الأولى (مشروع/إخفاء/إعدادات/مساعدة) */}
+            {/* المجموعة الأولى (مشروع/إخفاء/إعدادات/مساعدة) —
+             * أيقونات المكتبة كما في النموذج. */}
             <div className="sim-start-j12-group">
               <button type="button" className="sim-start-j12-row">
-                <span className="sim-start-j12-icon" aria-hidden="true">▣</span>
-                <span>ورشة الياسمين</span>
+                <span className="sim-start-j12-icon" aria-hidden="true">
+                  <NavTodayIcon />
+                </span>
+                <span>Zman Greens</span>
               </button>
               <button type="button" className="sim-start-j12-row">
-                <span className="sim-start-j12-icon" aria-hidden="true">👁</span>
+                <span className="sim-start-j12-icon" aria-hidden="true">
+                  <AmountsHiddenIcon />
+                </span>
                 <span>أخفِ المبالغ</span>
               </button>
               <button type="button" className="sim-start-j12-row">
-                <span className="sim-start-j12-icon" aria-hidden="true">⚙</span>
+                <span className="sim-start-j12-icon" aria-hidden="true">
+                  <SettingsAppIcon />
+                </span>
                 <span>إعدادات الحساب</span>
               </button>
               <button type="button" className="sim-start-j12-row">
-                <span className="sim-start-j12-icon" aria-hidden="true">؟</span>
+                <span className="sim-start-j12-icon" aria-hidden="true">
+                  <HelpIcon />
+                </span>
                 <span>المساعدة</span>
               </button>
             </div>
-            <div style={{ flex: 1 }} />
-            {/* المجموعة السفلى: التبديل والخروج (بلون الخطر) */}
+            <div className="sim-start-j12-spacer" />
+            {/* المجموعة الأخيرة أسفل اللوحة: التبديل والخروج
+             * بلون الخطر. */}
             <div className="sim-start-j12-group">
               <button type="button" className="sim-start-j12-row" onClick={() => setScreen('noAccount')}>
-                <span className="sim-start-j12-icon" aria-hidden="true">⇄</span>
+                <span className="sim-start-j12-icon" aria-hidden="true">
+                  <UserSwitchIcon />
+                </span>
                 <span>بدّل الحساب</span>
               </button>
               <button type="button" className="sim-start-j12-row" onClick={() => setScreen('signedOut')}>
-                <span className="sim-start-j12-icon sim-start-j12-danger" aria-hidden="true">←</span>
+                <span className="sim-start-j12-icon sim-start-j12-danger" aria-hidden="true">
+                  <SignOutIcon />
+                </span>
                 <span className="sim-start-j12-danger">سجّل الخروج</span>
               </button>
             </div>
             <p className="sim-start-terms">هاتف مشترك؟ سجّل الخروج حين تنتهي.</p>
+          </AccountPanel>
           </div>
         </StartShell>
       )}
 
       {/* ── J13: بعد الخروج — الشريط الأخضر done ───── */}
       {screen === 'signedOut' && (
-        <StartShell onExit={onExit} art={(
+        <StartShell
+          onExit={onExit}
+          screen="signedOut"
+          terms
+          art={(
             <StartArt
-            scene="welcome"
-            space="banner"
-            label="مساعد ذكي، وموعد طلب، وصندوق فيه منتجات مشاريع متنوعة، وطرد في طريقه إلى الزبون، ومواد خام على رفوف، وتطريز، ونقود"
-          />
-          )}>
+              scene="welcome"
+              space="banner"
+              label="مساعد ذكي، وموعد طلب، وصندوق فيه منتجات مشاريع متنوعة، وطرد في طريقه إلى الزبون، ومواد خام على رفوف، وتطريز، ونقود"
+            />
+          )}
+        >
           <LogoLockup />
           <WelcomeTitle a={START_TEXTS.signedOut.title} b={START_TEXTS.signedOut.title2} />
           {/* النموذج J13: الشريط أخضر نغمة done. */}
@@ -740,17 +963,23 @@ export function StartFlow({
 
       {/* ── المورد: حسابه في المحاكاة (نهاية الرحلة) ── */}
       {screen === 'supplierStart' && (
-        <StartShell onExit={onExit} art={(
+        <StartShell
+          onExit={onExit}
+          screen="supplierStart"
+          art={(
             <StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
-          )}>
+          )}
+          fixed={
+            <FixedBottom
+              primary={{ label: START_TEXTS.supplierStart.enter, onPress: () => onEnter('supplier', 'market') }}
+              links={[
+                { label: START_TEXTS.roles.continue, onPress: () => setScreen('roles') },
+              ]}
+            />
+          }
+        >
           <h1 className="sim-start-title">{START_TEXTS.supplierStart.title}</h1>
           <p className="sim-start-sub">{START_TEXTS.supplierStart.line}</p>
-          <FixedBottom
-            primary={{ label: START_TEXTS.supplierStart.enter, onPress: () => onEnter('supplier') }}
-            links={[
-              { label: START_TEXTS.roles.continue, onPress: () => setScreen('roles') },
-            ]}
-          />
         </StartShell>
       )}
     </>

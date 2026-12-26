@@ -1,0 +1,237 @@
+/**
+ * FundsScreen — الصناديق (MICRO-FUNDS-1.0 — القرار 89، خلف
+ * MONEY_NEXT_READY): «معك الآن» والمجموع، وبطاقتا الكاش والحساب بشكل
+ * بطاقات «فلوسك» نفسه (F01)، ومكان الحساب محفوظ دائماً — رصيده مع
+ * الصندوقين، وبعد الدمج إطار متقطع «افصل الحساب» (F05/F06 — Tile
+ * empty)، والأفعال في بطاقة: «حوّل بينهما» و«راجع فلوسك» و«ادمج
+ * الصندوقين» آخرها، وبعد الدمج «راجع فلوسك» وحده.
+ *
+ * الدمج والفصل تحويلان حقيقيان (P-38/P-40): الدمج يحوّل رصيد الحساب
+ * كله إلى الكاش فيصير المجموع فيه، والفصل يسأل «كم في الحساب الآن؟»
+ * فيرجع بالمبلغ الذي تكتبه — حركات الحساب القديمة تبقى باسمه، ومجموع
+ * فلوسك لا يتغير، والربح لا يمسّه شيء (التحويل لا يدخل الربح).
+ * تُفتح من «في صندوقين» في بطاقة «رصيدك».
+ */
+import {
+  FundBankIcon,
+  FundCashIcon,
+  Money,
+  MoneyReviewIcon,
+  ObjectRow,
+  Surface,
+  Tile,
+  TransferIcon,
+  MoneyBetweenIcon,
+  Button,
+  AmountField,
+  Sheet,
+  MoneyInIcon,
+} from '@micro/ds';
+import { useMemo, useState } from 'react';
+import { useSim, useSimDispatch } from '../../state/store';
+import { SimEdgeBack } from '../../motion/edgeBack';
+import { ContextBarShell } from '../parts';
+import { FUNDS, fundBalance, totalBalance } from '../../data';
+import { filsToMoneyString, moneyBandOf } from '../../format';
+import { moneyText } from '../parts';
+
+/** مدخل الصفحة من بطاقة «رصيدك» (خلف المفتاح). */
+export function FundsScreen() {
+  const state = useSim();
+  const dispatch = useSimDispatch();
+  const merged = state.fundsMerged === true;
+  const [mergeAsk, setMergeAsk] = useState(false);
+  const [splitAsk, setSplitAsk] = useState(false);
+
+  const balances = useMemo(
+    () => FUNDS.map((f) => fundBalance(state.movements, f.id)),
+    [state.movements],
+  );
+  const total = totalBalance(state.movements);
+  const band = moneyBandOf(balances);
+
+  return (
+    <SimEdgeBack>
+      <div className="sim-screen" data-sim-screen-body="funds">
+        <ContextBarShell backTo="المالية" title="الصناديق" />
+        <div className="sim-screen__body">
+          {/* F01: «معك الآن» والمجموع 30 */}
+          <div className="sim-funds-total">
+            <small>معك الآن</small>
+            <Money size="lg" value={filsToMoneyString(total)} />
+          </div>
+          <div className="mds-tile-grid">
+            {/* الكاش يميناً — ضغطها يفتح حركاتها (ورقة الصندوق) */}
+            <Tile
+              align="center"
+              corner="none"
+              amountBand={band}
+              label="الكاش"
+              leading={<FundCashIcon />}
+              value={<Money size="inherit" fils="small" value={filsToMoneyString(merged ? total : balances[0]!)} />}
+              onPress={() => dispatch({ type: 'ui/openSheet', id: 'object:cash' })}
+            />
+            {merged ? (
+              /* F05: بعد الدمج — إطار متقطع «افصل الحساب» في مكانها */
+              <Tile
+                align="center"
+                corner="none"
+                empty
+                label="افصل الحساب"
+                leading={<MoneyBetweenIcon size={28} />}
+                trailing="يرجع صندوقين كما كان"
+                onPress={() => setSplitAsk(true)}
+              />
+            ) : (
+              <Tile
+                align="center"
+                corner="none"
+                amountBand={band}
+                label="الحساب"
+                leading={<FundBankIcon />}
+                value={<Money size="inherit" fils="small" value={filsToMoneyString(balances[1]!)} />}
+                onPress={() => dispatch({ type: 'ui/openSheet', id: 'object:account' })}
+              />
+            )}
+          </div>
+          {/* الأفعال في بطاقة (F01) — «ادمج الصندوقين» آخرها، وبعد الدمج
+              «راجع فلوسك» وحده (F06). */}
+          <Surface density="list" className="sim-funds-actions">
+            {!merged ? (
+              <>
+                <ObjectRow
+                  label="حوّل بينهما"
+                  leading={<TransferIcon />}
+                  onPress={() => dispatch({ type: 'ui/openSheet', id: 'movement:transfer' })}
+                />
+                <ObjectRow
+                  label="راجع فلوسك"
+                  caption="عدّ ما معك وقارنه"
+                  leading={<MoneyReviewIcon size={22} />}
+                  onPress={() => dispatch({ type: 'ui/navigate', screen: 'moneyReview', kind: 'forward' })}
+                />
+                <ObjectRow
+                  label="ادمج الصندوقين"
+                  caption="يصير كله في الكاش"
+                  leading={<MoneyInIcon size={22} />}
+                  onPress={() => setMergeAsk(true)}
+                />
+              </>
+            ) : (
+              <ObjectRow
+                label="راجع فلوسك"
+                caption="عدّ ما معك وقارنه"
+                leading={<MoneyReviewIcon size={22} />}
+                onPress={() => dispatch({ type: 'ui/navigate', screen: 'moneyReview', kind: 'forward' })}
+              />
+            )}
+          </Surface>
+        </div>
+        {mergeAsk ? (
+          <MergeConfirmSheet
+            cash={balances[0]!}
+            account={balances[1]!}
+            onDismiss={() => setMergeAsk(false)}
+          />
+        ) : null}
+        {splitAsk ? <SplitSheet total={total} onDismiss={() => setSplitAsk(false)} /> : null}
+      </div>
+    </SimEdgeBack>
+  );
+}
+
+/** F04: «تدمج الصندوقين؟» — الصندوقان ثم السهم ثم الكاش بالمجموع. */
+function MergeConfirmSheet({ cash, account, onDismiss }: { cash: number; account: number; onDismiss: () => void }) {
+  const dispatch = useSimDispatch();
+  const total = cash + account;
+  return (
+    <Sheet label="تدمج الصندوقين؟" onDismiss={onDismiss}>
+      <div className="sim-funds-merge">
+        <MergeBox label="الكاش" amount={cash} icon={<FundCashIcon />} />
+        <b>+</b>
+        <MergeBox label="الحساب" amount={account} icon={<FundBankIcon />} />
+      </div>
+      {/* السهم من ملف النموذج نفسه (F04 .dn) — رسم لا حرف */}
+      <div className="sim-funds-merge-down" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 256 256" fill="var(--mds-color-text-secondary)">
+          <path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z" />
+        </svg>
+      </div>
+      <div className="sim-funds-merge sim-funds-merge--one">
+        <MergeBox label="الكاش" amount={total} icon={<FundCashIcon />} />
+      </div>
+      <p className="sim-funds-hint">مجموع فلوسك لا يتغير. تفصلهما متى شئت.</p>
+      <div className="sim-sheet__actions">
+        <Button variant="secondary" onPress={onDismiss}>رجوع</Button>
+        <Button variant="primary" onPress={() => { dispatch({ type: 'funds/merge' }); onDismiss(); }}>
+          ادمجهما
+        </Button>
+      </div>
+    </Sheet>
+  );
+}
+
+function MergeBox({ label, amount, icon }: { label: string; amount: number; icon: React.ReactNode }) {
+  return (
+    <div className="sim-funds-box">
+      {icon}
+      <small>{label}</small>
+      <Money value={filsToMoneyString(amount)} />
+    </div>
+  );
+}
+
+/** F06: «كم في الحساب الآن؟» — مربعان يتبدلان مع الكتابة، وصفر مقبول،
+ *  وأكثر مما معك خطأ والزر معطل والمربعان على آخر رقم صحيح. */
+function SplitSheet({ total, onDismiss }: { total: number; onDismiss: () => void }) {
+  const dispatch = useSimDispatch();
+  const [raw, setRaw] = useState('');
+  const [lastGood, setLastGood] = useState<number | null>(null);
+  const fils = Math.round(Number.parseFloat(raw) * 1000);
+  const valid = Number.isFinite(fils) && fils >= 0 && raw.trim() !== '';
+  const tooMuch = valid && fils > total;
+  if (valid && !tooMuch && fils !== lastGood) setLastGood(fils);
+  /* المربعان يبقيان على آخر رقم صحيح (F06) */
+  const shown = lastGood;
+
+  return (
+    <Sheet label="كم في الحساب الآن؟" onDismiss={onDismiss}>
+      <AmountField
+        label="المبلغ في الحساب"
+        value={raw}
+        onChange={setRaw}
+        /* F06: «صفر مقبول» — الحساب يرجع فارغاً (تتحقق hasAttr
+           الإعاقة من tooMuch وحده). */
+        allowZero
+        state={raw.trim() !== '' && !valid ? 'error' : 'idle'}
+        caption={tooMuch ? `أكثر مما معك. اكتب حتى ${moneyText(total)} د.` : undefined}
+      />
+      <div className="sim-sheet__gap" />
+      <div className="sim-funds-split">
+        <SplitBox label="يبقى في الكاش" amount={shown === null ? null : total - shown} icon={<FundCashIcon />} />
+        <SplitBox label="في الحساب" amount={shown} icon={<FundBankIcon />} />
+      </div>
+      <div className="sim-sheet__gap" />
+      <Button
+        variant="primary"
+        disabled={!valid || tooMuch}
+        onPress={() => {
+          dispatch({ type: 'funds/split', amount: fils });
+          onDismiss();
+        }}
+      >
+        افصل الحساب
+      </Button>
+    </Sheet>
+  );
+}
+
+function SplitBox({ label, amount, icon }: { label: string; amount: number | null; icon: React.ReactNode }) {
+  return (
+    <div className="sim-funds-box">
+      {icon}
+      <small>{label}</small>
+      {amount !== null ? <Money value={filsToMoneyString(amount)} /> : null}
+    </div>
+  );
+}

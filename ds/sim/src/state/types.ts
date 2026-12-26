@@ -66,6 +66,7 @@ export type Screen =
   | 'finance' // المالية
   | 'orders' // الطلبات — القائمة والتقويم طريقتا عرض لنفس الشاشة (بند 1)
   | 'movements' // الحركات — المجموعة الكاملة (10.2 (3))، شاشة فرعية من المالية
+  | 'funds' // الصناديق (MICRO-FUNDS — خلف MONEY_NEXT_READY، شاشة فرعية من المالية)
   | 'delivery' // التوصيل
   | 'settingsProject' // إعدادات المشروع (P-11 — ACCOUNT-PANEL-1.0 §6)
   | 'settingsApp' // إعدادات التطبيق (ACCOUNT-PANEL-1.0 §6)
@@ -239,6 +240,10 @@ export interface UiState {
   /** M7/ح26 — الوصل المعلّق: الحفظ يسجّله، وLandedWatcher يفعّله لحظة
    *  onClosed (ت11 الجديد: بعد onSaveShown ثم إغلاق الورقة). */
   landPending: LandState | null;
+  /** V05 (MICRO-EDIT-MOVEMENT — خلف MONEY_NEXT_READY): حركة أُلغيت
+   *  للتو — توست «تراجع» في الشاشة تحتها يعيدها كاملة (أمر المالك
+   *  26/12/2026: الإلغاء ثم «تراجع» يعيد كل شيء). */
+  cancelToast: string | null;
   /** M7/ح26 — الإضاءة النشطة على الصفوف (فريكونت افتراضيًا) — تُطفأ عند
    *  onLandedEnd من LandedWatcher. */
   land: LandState | null;
@@ -443,6 +448,10 @@ export interface SimState {
   /** The owner's active project (switching projects §04). */
   project: ProjectId;
 
+  /** الصناديق (MICRO-FUNDS — خلف MONEY_NEXT_READY): بعد الدمج يصير
+   *  المال كله في الكاش ومكان الحساب إطار متقطع «افصل الحساب» —
+   *  حركات الحساب القديمة تبقى باسمه. */
+  fundsMerged?: boolean;
   /** «مواعيد الدفع» (0.20.0 — القرار 81ج): جدولا payment_schedule
    *  وpayment_occurrence (بيانات عادية R-17، تذكير لا قيد — PS-2). */
   paymentSchedules: PaymentSchedule[];
@@ -656,6 +665,18 @@ export type SimAction =
   | { type: 'recon/end' }
   | { type: 'draft/save' }
   | { type: 'draft/discard' }
+  /* ── تعديل الحركة وإلغاؤها (MICRO-EDIT-MOVEMENT — خلف
+   *  MONEY_NEXT_READY): التعديل تحديث مباشر بسجل نسخه، والإلغاء
+   *  يسقطها من كل رصيد (saved: false) وتبقى ظاهرة، و«تراجع» يعيد
+   *  كل شيء. ── */
+  | { type: 'movement/edit'; id: string; values: { amount?: number; fund?: FundId; note?: string } }
+  | { type: 'movement/cancel'; id: string }
+  | { type: 'movement/undoCancel'; id: string }
+  | { type: 'movement/cancelToastDismiss' }
+  /* ── الصناديق (MICRO-FUNDS — خلف MONEY_NEXT_READY): الدمج تحويل
+   *  رصيد الحساب كله إلى الكاش، والفصل تحويل بالمبلغ الذي تكتبه. ── */
+  | { type: 'funds/merge' }
+  | { type: 'funds/split'; amount: number }
   | { type: 'order/save'; input: OrderInput }
   | { type: 'order/edit'; id: string; patch: Partial<{ customer: string | null; content: string | null; price: number | null; dueDate: string | null; lines: OrderInput['lines'] }> }
   | { type: 'order/deliver'; id: string }

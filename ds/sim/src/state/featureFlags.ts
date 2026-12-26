@@ -32,3 +32,19 @@ export const START_FLOW_READY = false;
  * السوق وحدها.
  */
 export const MARKET_NEXT_READY = false;
+
+ * شاشات المال الجديدة (أمر المالك 26/12/2026): «هذا الأسبوع»
+ * (design-kit/7-finance-week بـChartBalance) والصناديق (9-funds)
+ * وتعديل الحركة (8-edit-movement). المفتاح مطفأ على main: لا مدخل
+ * يصل إليها ولا يتغير شيء يراه المستخدم؛ يُقلب حين تُبنى الثلاث.
+ */
+export const MONEY_NEXT_READY = false;
+
+/**
+ * القائمة الجانبية وشاشات ما بعدها (conf98 الجزء 3 — أمر المالك
+ * 26/12/2026): نماذج design-kit/3-panel (K01..K13). المفتاح مطفأ
+ * على main: لا مدخل يصل إليها؛ الإدخال للقياس ‎?panel=<id> وحده
+ * وهو مطفأ معه.
+ */
+export const PANEL_NEXT_READY = false;
+

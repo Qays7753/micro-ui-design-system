@@ -13,7 +13,7 @@
  * والمسودة صفّ بين صفوف يومها بشارة «لم يُحفظ» (§2.1)، وشارة «صارت تحت
  * الصفر» على الحركة التي عبرت الصفر وحدها ما دام صندوقها تحته (§2.1).
  */
-import { ActionBar, FilterChips, IsolatedText, Money, MovementRow, Surface, TransferRow } from '@micro/ds';
+import { ActionBar, Button, FilterChips, IsolatedText, Money, MovementRow, Surface, Toast, TransferRow } from '@micro/ds';
 import type { ChipOption } from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { movementSearchText } from '../barSearch';
@@ -21,6 +21,7 @@ import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell } from '../parts';
 import { dateDisplay, filsToMoneyString } from '../../format';
 import { SimActionBar } from '../../shell/SimActionBar';
+import { useToastExit } from '../../motion/toastMotion';
 import { SCREEN_NAMES } from '../../texts';
 import { FUNDS, MOVEMENT_OP_WORDS } from '../../data';
 import type { Movement } from '../../data/types';
@@ -76,6 +77,10 @@ export function crossedZeroIds(movements: readonly Movement[]): Set<string> {
 export function MovementsScreen() {
   const state = useSim();
   const dispatch = useSimDispatch();
+  /* V05 (خلف المفتاح): توست «تراجع» بعد الإلغاء — يعيد الحركة كاملة
+   *  (أمر المالك: الإلغاء ثم «تراجع» يعيد كل شيء). */
+  const cancelToast = state.ui.cancelToast;
+  const toastExit = useToastExit(cancelToast !== null ? 5000 : Infinity);
   // إصلاح جولة المراجعة 0.10.4 (سجل #4): تسمية الرجوع من الشاشة التي جاء
   // منها فعليًا (اليوم أو المالية) — نمط SettingsScreens نفسه.
   const prevName = SCREEN_NAMES[state.ui.prevScreen ?? 'finance'] ?? 'المالية';
@@ -175,7 +180,7 @@ export function MovementsScreen() {
                     key={m.id}
                     from={FUNDS.find((f) => f.id === m.from)?.name ?? '—'}
                     to={FUNDS.find((f) => f.id === m.to)?.name ?? '—'}
-                    caption={m.note || MOVEMENT_OP_WORDS[m.op]}
+                    caption={[m.note || MOVEMENT_OP_WORDS[m.op], m.edits?.length ? 'معدَّلة' : null].filter(Boolean).join(' · ')}
                     value={filsToMoneyString(m.amount)}
                     onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
                   />
@@ -183,10 +188,11 @@ export function MovementsScreen() {
                   <MovementRow
                     key={m.id}
                     label={m.party ?? m.note ?? MOVEMENT_OP_WORDS[m.op]}
-                    caption={FUNDS.find((f) => f.id === m.fund)?.name}
+                    caption={[FUNDS.find((f) => f.id === m.fund)?.name, m.edits?.length ? 'معدَّلة' : null].filter(Boolean).join(' · ')}
                     value={filsToMoneyString(m.amount)}
                     direction={m.type === 'in' ? 'in' : 'out'}
-                    draft={!m.saved}
+                    draft={!m.saved && !m.cancelled}
+                    cancelled={m.cancelled}
                     badge={
                       crossed.has(m.id) && !amountsHidden
                         ? { label: 'صارت تحت الصفر', tone: 'problem' }
@@ -211,6 +217,27 @@ export function MovementsScreen() {
         />
       </SimActionBar>
       </div>
+      {cancelToast !== null && toastExit.visible ? (
+        <Toast
+          label="أُلغيت الحركة"
+          onDismiss={() => {
+            toastExit.dismiss();
+            dispatch({ type: 'movement/cancelToastDismiss' });
+          }}
+          trailing={
+            <Button
+              variant="text"
+              size="sm"
+              onPress={() => {
+                dispatch({ type: 'movement/undoCancel', id: cancelToast });
+              }}
+            >
+              تراجع
+            </Button>
+          }
+          className={toastExit.closing ? 'mds-toast--closing' : undefined}
+        />
+      ) : null}
     </div>
     </SimEdgeBack>
   );

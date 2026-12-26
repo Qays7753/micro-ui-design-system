@@ -617,7 +617,10 @@ export function todayNeedsYouList(s: SimState): NeedsItem[] {
   const proposal = view.deliveries.find((d) => d.status === 'failed' && !d.issueClosed);
   // عيب جولة التصليح 7هـ: بلا رمز البطاقة الداخلي في السطر.
   if (proposal) out.push({ kind: 'proposal', ref: proposal.id, line: 'مقترح تعذّر ينتظر موافقتك' });
-  for (const m of view.movements.filter((m) => !m.saved)) {
+  /* V06 (MICRO-EDIT-MOVEMENT خلف MONEY_NEXT_READY، سطر واحد عند
+   *  الثالث): الملغاة saved=false كذلك فلا تُعدّ مسودة — حراسة وحدها
+   *  لا تغير شيئاً ما دام المفتاح مطفأاً (لا ملغاة في البذرة). */
+  for (const m of view.movements.filter((m) => !m.saved && !m.cancelled)) {
     out.push({ kind: 'draft', ref: m.id, line: `مسودة ${m.type === 'out' ? 'خارج' : m.type === 'in' ? 'داخل' : 'تحويل'} ${moneyText(m.amount)} د · ${m.note}` });
   }
   return out;
