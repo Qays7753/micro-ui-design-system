@@ -129,6 +129,24 @@ function orderTitle(o: Pick<Order, 'content' | 'lines'>): string {
   return lines.length === 1 ? base : `${base} و${lines.length - 1} غيره`;
 }
 
+/** البندان 215 و216: فصل الكمية من نهاية عنوان الطلب —
+ *  «شمعة معطرة — قارورة كونكريت × 150» يعرض الاسم (يُقص
+ *  بـ«…» وحده) و«× 150» في labelEnd (تبقى ظاهرة أبدًا).
+ *  لا كمية في النهاية → لا فصل (الصف كما كان). */
+function orderTitleEnd(o: Pick<Order, 'content' | 'lines'>): string | undefined {
+  const title = orderTitle(o);
+  const m = title.match(/\s×\s(\d+)$/u);
+  if (!m) return undefined;
+  return `× ${m[1]}`;
+}
+
+/** عنوان الطلب بلا الكمية المفصولة (إن انفصلت). */
+function orderTitleBase(o: Pick<Order, 'content' | 'lines'>): string {
+  const title = orderTitle(o);
+  const end = orderTitleEnd(o);
+  return end ? title.slice(0, title.length - end.length).trimEnd() : title;
+}
+
 /** ISO ± أيام (أسبوع ج3 بخطوة ±7) — UTC فلا تعتمد ساعة الجهاز (م9). */
 function isoPlusDays(iso: string, days: number): string {
   const [y, m, d] = iso.split('-').map(Number);
@@ -568,7 +586,13 @@ export function OrdersScreen() {
                             والاسم المقروء بالترتيب المرسوم نفسه (label
                             ثم caption — بناء sr في OrderRow). */}
                         <OrderRow
-                          label={orderTitle(o)}
+                          /* البندان 215 و216: الاسم وحده يُقص
+                             بـ«…»، والكمية («× 150») في نهاية
+                             العنوان تبقى ظاهرة أبدًا على السطر
+                             نفسه؛ وقارئ الشاشة يسمع الكامل مرة
+                             واحدة (sr في OrderRow يحملهما معًا). */
+                          label={orderTitleBase(o)}
+                          labelEnd={orderTitleEnd(o)}
                           caption={o.customer ? [o.customer, `طلب ${o.id}`] : [`طلب ${o.id}`]}
                           swipeAction={{ label: 'إخفاء من المتتبّع', onPress: () => setDetrackId(o.id) }}
                           onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}

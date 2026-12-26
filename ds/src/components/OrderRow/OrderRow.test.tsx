@@ -497,3 +497,30 @@ describe('OrderRow market R2 §5 — صف «إعلاناتي» المجمّعة:
     );
   });
 });
+
+  it('البندان 215 و216: labelEnd — الاسم يُقص وحده والكمية تبقى، وقارئ الشاشة يسمع «الاسم × 150» مرة واحدة', () => {
+    const { container } = render(
+      <OrderRow label="مرايل عمل — شعار المحل يُطرّز بالخيط الأحمر" labelEnd="× 150" caption={[]} />,
+    );
+    const name = container.querySelector('.mds-order-row-name--with-end');
+    expect(name).not.toBeNull();
+    const main = name!.querySelector('.mds-order-row-name-main');
+    const end = name!.querySelector('.mds-order-row-name-end');
+    expect(main!.textContent).toContain('شعار المحل');
+    expect(end!.textContent).toContain('× 150');
+    // قارئ الشاشة: النص المسموع (sr — نص مخفي) يحمل الاسم
+    // والكمية معًا مرة واحدة.
+    const hidden = container.querySelector('.mds-visually-hidden');
+    const heard = (hidden?.textContent ?? '').replace(/[\u200f\u200e]/g, '');
+    expect(heard).toContain('مرايل عمل');
+    expect(heard).toContain('150');
+    // CSS: الرئيسي يأخذ القص وحده والنهاية بلا انكماش
+    const css = readFileSync(join(__dirname, 'OrderRow.css'), 'utf8');
+    const mainBlock = css.split('.mds-order-row-name-main {')[1] ?? '';
+    expect(mainBlock).toMatch(/text-overflow:\s*ellipsis/);
+    const endBlock = css.split('.mds-order-row-name-end {')[1] ?? '';
+    expect(endBlock).toMatch(/flex:\s*0 0 auto/);
+    // بلا labelEnd: لا بنية مفصولة
+    const plain = render(<OrderRow label="طلب عادي" caption={[]} />);
+    expect(plain.container.querySelector('.mds-order-row-name--with-end')).toBeNull();
+  });
