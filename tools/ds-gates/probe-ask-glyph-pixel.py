@@ -67,10 +67,11 @@ def _near(px, rgb, tol=12):
 
 
 def _measure(page, selector):
-    """لقطة viewport كاملة ثم قصّ منطقة الزر بـPIL — لا مسلك clip في
-    Playwright (سقط على chromium بعد التمرير العميق) ولا لقطة عنصر
-    (scrollIntoView لا يعطي الرسم). الزران أعلى الصفحة في المشهد
-    المعزول فالمرور غير لازم."""
+    """الدليل من الطلاء لا من rect: لقطة viewport كاملة، ثم العثور على
+    قرص الدائرة البرتقالية قرب الزر (توسع ±56CSS لأن رصف المختبر قد
+    يزيح الطلاء عن rect في chromium — عيب سقالة لا مكوّن؛ الأنماط
+    المحسوبة متطابقة على المحركين)، ثم عدّ بكسلات المحرف داخل القرص
+    الموجود فعلاً — بكسل وسط الرمز من لقطة البناء حرفياً."""
     found = page.evaluate(
         """(sel) => {
           const el = document.querySelector(sel);
@@ -87,33 +88,54 @@ def _measure(page, selector):
     from PIL import Image
     img = Image.open(io.BytesIO(png)).convert('RGB')
     dpr = found['dpr']
-    crop = img.crop((int(found['x'] * dpr), int(found['y'] * dpr),
-                     int((found['x'] + found['w']) * dpr),
-                     int((found['y'] + found['h']) * dpr)))
-    w, h = crop.size
-    on_anchor = _hex_to_rgb(ON_ANCHOR)
+    # نافذة البحث: rect موسّع 56CSS لكل جانب (يلتقط قرص الدائرة أينما
+    # رصفه المركّب)، ولا شيء آخر برتقالي في هذه النافذة (الاقتراحات
+    # والعلامات خارجها — عيّنات المحرر وحدها في المشهد).
+    win_x0 = max(0, int((found['x'] - 56) * dpr))
+    win_y0 = max(0, int((found['y'] - 56) * dpr))
+    win_x1 = min(img.size[0], int((found['x'] + found['w'] + 56) * dpr))
+    win_y1 = min(img.size[1], int((found['y'] + found['h'] + 56) * dpr))
     signal = _hex_to_rgb(SIGNAL)
-    # قرص الدائرة المرسومة: size.bar-button متمركزة داخل size.touch-min.
-    # العدّ داخل نصف قطرها ناقص شعرة (حدود + تنعيم) حتى لا يمسّ
-    # الخارج سطح الصندوق الأبيض فيُحسب للرمز.
-    r_dev = (SIZE_BAR_BUTTON / 2 - 0.75) * dpr
-    cx_dev, cy_dev = w / 2, h / 2
+    on_anchor = _hex_to_rgb(ON_ANCHOR)
+    obox = [None, None, None, None]
+    for yy in range(win_y0, win_y1):
+        for xx in range(win_x0, win_x1):
+            if _near(img.getpixel((xx, yy)), signal):
+                if obox[0] is None:
+                    obox = [xx, yy, xx, yy]
+                else:
+                    obox[0] = min(obox[0], xx); obox[1] = min(obox[1], yy)
+                    obox[2] = max(obox[2], xx); obox[3] = max(obox[3], yy)
+    if obox[0] is None:
+        return {'rect': {k: round(found[k]) for k in ('x', 'y', 'w', 'h')},
+                'circle': None, 'error': 'no orange circle in the window'}
+    bw = (obox[2] - obox[0] + 1) / dpr
+    bh = (obox[3] - obox[1] + 1) / dpr
+    cx = (obox[0] + obox[2] + 1) / 2
+    cy = (obox[1] + obox[3] + 1) / 2
+    # القرص: دائرة size.bar-button — الالتقاط داخل نصف قطرها ناقص شعرة.
+    # المركز من مركز البقعة نفسها (لا من rect).
+    r_dev = (min(bw, bh) / 2 - 0.75) * dpr
     glyph_px = 0
     circle_px = 0
-    for yy in range(0, h):
-        dy = yy + 0.5 - cy_dev
-        for xx in range(0, w):
-            dx = xx + 0.5 - cx_dev
+    for yy in range(int(cy - r_dev), int(cy + r_dev) + 1):
+        dy = yy + 0.5 - cy
+        for xx in range(int(cx - r_dev), int(cx + r_dev) + 1):
+            dx = xx + 0.5 - cx
             if dx * dx + dy * dy > r_dev * r_dev:
                 continue
-            px = crop.getpixel((xx, yy))
+            px = img.getpixel((xx, yy))
             if _near(px, on_anchor):
                 glyph_px += 1
             elif _near(px, signal):
                 circle_px += 1
-    center_hex = '#%02X%02X%02X' % crop.getpixel((w // 2, h // 2))
+    cc = img.getpixel((int(cx), int(cy)))
+    center_hex = '#%02X%02X%02X' % cc
     return {'rect': {k: round(found[k]) for k in ('x', 'y', 'w', 'h')},
-            'imgSize': [w, h], 'centerPixel': center_hex,
+            'circle': {'bboxCss': [round(obox[0] / dpr, 1), round(obox[1] / dpr, 1),
+                                   round(obox[2] / dpr, 1), round(obox[3] / dpr, 1)],
+                       'sizeCss': [round(bw, 1), round(bh, 1)]},
+            'centerPixel': center_hex,
             'glyphPixels': glyph_px, 'circlePixels': circle_px}
 
 
@@ -153,8 +175,17 @@ def main():
             m = btn.get(role) if btn else None
             if not m:
                 continue
+            if m.get('error') or not m.get('circle'):
+                problems.append(f"{engine}/{role}: {m.get('error') or 'no circle measured'}")
+                continue
             glyph = m['glyphPixels']
             circle = m['circlePixels']
+            size = m['circle']['sizeCss']
+            # الدائرة الحيّة: قرص size.bar-button (40) — سماحية تنعيم ±3
+            if not (SIZE_BAR_BUTTON - 3 <= max(size) <= SIZE_BAR_BUTTON + 3):
+                problems.append(
+                    f"{engine}/{role}: the drawn circle measured {size} CSS px, "
+                    f"expected size.bar-button ({SIZE_BAR_BUTTON})")
             if circle <= 0:
                 problems.append(
                     f"{engine}/{role}: the drawn circle is GONE "
@@ -168,7 +199,8 @@ def main():
                 else:
                     print(f"  {engine}/{role}: glyph paints above the circle — "
                           f"on-anchor pixels in disk={glyph}, circle pixels={circle}, "
-                          f"center={m['centerPixel']}")
+                          f"disk center={m['centerPixel']}, circle at "
+                          f"{m['circle']['bboxCss']} (button rect {m['rect']})")
             else:
                 if glyph > 0:
                     problems.append(f"{engine}/{role}: glyph already visible — defect not live?")
