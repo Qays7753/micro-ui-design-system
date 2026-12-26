@@ -67,6 +67,10 @@ export type Screen =
   | 'orders' // الطلبات — القائمة والتقويم طريقتا عرض لنفس الشاشة (بند 1)
   | 'movements' // الحركات — المجموعة الكاملة (10.2 (3))، شاشة فرعية من المالية
   | 'funds' // الصناديق (MICRO-FUNDS — خلف MONEY_NEXT_READY، شاشة فرعية من المالية)
+  // المساعدة وقص الصورة (MICRO-HELP-PHOTO-INSTALL — خلف PANEL_NEXT_READY)
+  | 'help' // المساعدة (H01/H02)
+  | 'cropProject' // قص صورة المشروع — مربع (H03)
+  | 'cropPerson' // قص صورتك — دائرة (H04)
   | 'delivery' // التوصيل
   | 'settingsProject' // إعدادات المشروع (P-11 — ACCOUNT-PANEL-1.0 §6)
   | 'settingsApp' // إعدادات التطبيق (ACCOUNT-PANEL-1.0 §6)
