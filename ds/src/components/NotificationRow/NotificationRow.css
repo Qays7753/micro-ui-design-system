@@ -176,6 +176,18 @@
   color: var(--mds-color-on-anchor);
 }
 
+/* جولة عيوب الإشعارات 27/12 — الكسور والوحدة على الزر الداكن: هذا الزر
+   ليس .mds-button بل سطح الصف الخاص، فقاعدة §5 عند Money (الكسور
+   text-secondary للرقم العادي #5B666C) تركتها رمادية فوق الداكن
+   #0E3E46 فلا تُقرأ. كما فُعل مع .mds-button في ملف Money نفسه:
+   الكسر والوحدة بلون نص الزر كله (on-anchor). المحدِّدات (0,4,0)
+   هنا تغلب قاعدة Money (0,2,0) أياً كان ترتيب الملفين. */
+.mds-notification-row .mds-notification-row-action--main .mds-money,
+.mds-notification-row .mds-notification-row-action--main .mds-money .mds-money-fraction,
+.mds-notification-row .mds-notification-row-action--main .mds-money .mds-money-unit {
+  color: inherit;
+}
+
 .mds-notification-row .mds-notification-row-action--quiet {
   background-color: var(--mds-color-status-neutral-bg);
   color: var(--mds-color-text-primary);

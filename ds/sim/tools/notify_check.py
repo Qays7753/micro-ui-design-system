@@ -340,10 +340,13 @@ def run_mode_page(browser):
         check('7-defects-amount', False, 'زر «وافق بـ» غير موجود')
     else:
         # (أ) المبلغ: بيانات العرض 3000 فلس = «3.000 د» (لا «3,000.000 د»
-        #     ولا «3000 دينار» مقروءة — الفلوس ليست دنانير).
+        #     ولا «3000 دينار» مقروءة — الفلوس ليست دنانير). الرسم يبني
+        #     الأجزاء عقداً متجاورة (فجوة الوحدة من CSS لا حرف مسافة)،
+        #     فالمقارنة على النص بعد نزع الفراغات كله.
+        flat = ''.join(money['text'].split())
         check('7-defects-amount',
-              '3.000 د' in money['text'] and '3,000.000' not in money['text']
-              and '3 دينار' in money['text'] and '3000 دينار' not in money['text'],
+              '3.000د' in flat and '3,000.000' not in flat
+              and '3دينار' in flat and '3000دينار' not in flat,
               f'المعروض «{money["text"].strip()}»')
         # (ب) الكسور والوحدة على الزر الداكن بلون نص الزر كله (لا رمادية).
         check('7-defects-fraction-color',
