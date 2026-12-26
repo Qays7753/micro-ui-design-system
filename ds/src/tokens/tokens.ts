@@ -525,6 +525,7 @@ export const tokens = {
     "context-bar": 56,
     "bar-button": 40,
     "tab-bar": 64,
+    "fixed-bar-reserve": 112,
     "row-with-mark": 72,
     "receipt-mark": 32,
     "row-plain": 56,

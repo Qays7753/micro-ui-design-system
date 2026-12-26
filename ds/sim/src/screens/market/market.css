@@ -148,9 +148,10 @@
   color: var(--mds-color-text-secondary);
   margin-block: var(--mds-space-8);
 }
-/* مساحة شريط التواصل الثابت (2.1.7: حتى لا يغطي آخر المحتوى). */
+/* مساحة شريط التواصل الثابت (2.1.7: حتى لا يغطي آخر المحتوى) — الحجز
+   برمز الشريط الثابت لا بقيمة خام. */
 .sim-market-contact-space {
-  height: calc(112px + var(--mds-safe-bottom));
+  height: calc(var(--mds-size-fixed-bar-reserve) + var(--mds-safe-bottom));
 }
 
 /* بطاقة السعر والحاسبة. */
@@ -363,8 +364,8 @@
   flex-direction: column;
   gap: var(--mds-space-16);
   /* R2-D7: حجز شريط فعل المحرر بصيغة M-09 نفسها (calc بالرمزين)
-     بدل 120px ثابتة تختلف عن حجز شريط التواصل بـ8. */
-  padding-bottom: calc(112px + var(--mds-safe-bottom));
+     — رمز الحجز بدل القيمة الخام. */
+  padding-bottom: calc(var(--mds-size-fixed-bar-reserve) + var(--mds-safe-bottom));
 }
 .sim-editor-photos__tools {
   display: flex;
