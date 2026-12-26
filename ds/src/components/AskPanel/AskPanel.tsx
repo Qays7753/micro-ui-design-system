@@ -4,16 +4,12 @@
  * - Sheet 92% (the phone): surface background (ق1). The header: the
  *   handle (Sheet's own) + a row of AskContextChip at the start and
  *   the close IconButton at the end.
- * - presentation="screen" (K2.1/K2.2): the full-screen depth — the
- *   header's FIRST item is the Micro symbol (AskSymbolIcon at
- *   size.ask-symbol, a solid decorative body — aria-hidden, the panel
- *   keeps the reader's name, K2.7) with the K2.2 motion table riding
- *   the wrapper's classes: a ONE-cycle welcome on the open
- *   (motion.brand.welcome, inside the 1000 symbol-moment budget), the
- *   busy quarter-turn steps REUSING AskThinking's own class/logic
- *   (motion.brand.think — one copy in the codebase), and reduced
- *   motion: no rotation at all, the busy opacity pulse
- *   (motion.skeleton.pulse).
+ * - presentation="screen" (K2.1/K2.2, 0.20.0 + MICRO-R6): the full-screen
+ *   depth — the header carries NO logo (the thinking symbol lives in
+ *   the conversation itself, §2.4). The landing at the empty
+ *   conversation's center is the MicroLogo itself (MICRO-R6 §4): it
+ *   travels from the bar mark (`start`) on a short-press open, arms and
+ *   listens on the long-press entry, and rests in place afterwards.
  * - The conversation scrolls (overscroll contained): the app's message
  *   nodes as children, section-spaced between question and answer.
  * - The writing area at the panel's bottom: the hairline top border in
@@ -33,7 +29,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { getMoneyTexts, t } from '../../i18n/ar';
 import { formatMoney } from '../../lib/format-money';
 import { normalizeAmount } from '../../lib/normalize-amount';
-import { AskSymbolIcon, CalendarIcon, ChartIcon, CloseIcon, DebtIcon, ExpandIcon, FundCashIcon, HistoryIcon, KeyboardIcon, NoteIcon, SendIcon, StopIcon } from '../../icons';
+import { CalendarIcon, ChartIcon, CloseIcon, DebtIcon, ExpandIcon, FundCashIcon, HistoryIcon, KeyboardIcon, NoteIcon, SendIcon, StopIcon } from '../../icons';
 import { motionReduced } from '../../motion/motion-level';
 import { useVisualViewport } from '../../lib/use-visual-viewport';
 import { getToken, tokens } from '../../tokens/tokens';
@@ -45,20 +41,13 @@ import { InlineBanner } from '../InlineBanner/index';
 import { Sheet } from '../Sheet/index';
 import { VoiceInput } from '../VoiceInput/index';
 import type { VoiceInputReportReason } from '../VoiceInput/index';
-// K2.2 (117): the busy rotation REUSES AskThinking's logic — one copy
-// in the codebase, never a second. The folder index is the sanctioned
-// door (ds-imports): it loads AskThinking's module and with it
-// AskThinking.css, where BOTH halves of the think motion live — the
-// quarter-turn steps (motion.brand.think) and the reduced-motion dim
-// (motion.skeleton.pulse). The header's symbol carries the CLASS below.
-import '../AskThinking/index';
+import { MicroLogo } from '../MicroLogo/index';
+import type { MicroLogoPlace, MicroLogoSymbolMotion } from '../../lib/micro-logo';
+// MICRO-R6/القرار 93: the landing logo is the MicroLogo itself (the
+// AskThinking rotation retired with it); the panel stays shape-only —
+// the app owns the conversation's think/answer/wait/saved marks.
 import type { AskPanelProps } from './AskPanel.types';
 import './AskPanel.css';
-
-/* The generated AskSymbolIcon's own geometry (icons/AskSymbolIcon.tsx —
- * viewBox="0 0 224 224"): the §2.2 assemble converts the token's
- * screen-space offset into the icon's user units against it. */
-const ASK_SYMBOL_VIEWBOX = 224;
 
 export function AskPanel({
   label,
@@ -75,6 +64,9 @@ export function AskPanel({
   recording,
   capture,
   transcript,
+  landingFrom,
+  landingRef,
+  voiceLevel,
   onRecordingChange,
   supported = true,
   permissionDenied = false,
@@ -115,6 +107,25 @@ export function AskPanel({
     setKeypadOpen(amountMode);
   }
   const keypadPointer = useRef(false);
+  /* MICRO-R6 §3/§4 — the landing logo's motion: `start` on a
+   * short-press open (it travels from the bar mark via `from`), `arm`
+   * on the long-press entry, `listen` only once the capture truly
+   * begins (never before — §3), and after any recording the baseline
+   * rests (`none`): `start` never replays. The flag rides a ref read
+   * in render and written in an effect AFTER the commit (the house
+   * pattern: no setState in render; the first recording render already
+   * answers `arm`/`listen` from the `recording` arm itself). */
+  const everRecordedRef = useRef(recording);
+  useEffect(() => {
+    if (recording) everRecordedRef.current = true;
+  });
+  const landingMotion: MicroLogoSymbolMotion = recording
+    ? capture
+      ? 'listen'
+      : 'arm'
+    : everRecordedRef.current
+      ? 'none'
+      : 'start';
   /* 162 (ف38 — الحافة الظاهرة): الإطلالة مضمونة بالقياس لا بالاسم
    * — نفس آلة FilterChips (79/القسم 3): لو الرقاقة العابرة عند حافة
    * الفيض تُظهر أقل من scroll-peek-min تُزحزح scrollLeft بقدرها
@@ -526,40 +537,32 @@ export function AskPanel({
           {state === 'offline' ? (
             <InlineBanner tone="offline" label={t('ask.offline')} />
           ) : null}
-          {/* §2.2 (0.20.0) — البداية: the landing at the conversation's
-           * center, slightly raised — the Micro symbol 64
-           * (size.ask-landing-symbol, decorative; its four units ASSEMBLE
-           * at the open, motion.brand.assemble, then rest forever) then
+          {/* §2.2 (0.20.0) + MICRO-R6 §4 — البداية: the landing at the
+           * conversation's center, slightly raised — the MicroLogo 64
+           * (size.ask-landing-symbol, decorative; it travels from the
+           * bar mark at the open, then rests forever) then
            * the app's words in title-screen (one line on 360). The --empty
            * auto margins hold the cluster in the middle; the first message
            * returns the K2.3 bottom glue. */}
           {empty && welcome !== undefined ? (
             <div className="mds-ask-panel-welcome" data-ds-exempt="">
-              {/* §2.2's assemble: the CSS `translate` property on an SVG
-               * <g> interprets px lengths in the ICON'S OWN user space
-               * (viewBox 224 rendered at 64 — every px weighs 64/224 on
-               * screen), so the token's screen-space offset is converted
-               * to the icon's units HERE, from the tokens alone: the
-               * flight covers exactly motion.brand.assemble.offset
-               * screen px whatever the rendered size. The property
-               * composes BEFORE the modules' own rotate attributes — no
-               * transform-origin, no reproduced rotations. */}
-              <span
-                className="mds-ask-panel-welcome-mark"
-                aria-hidden="true"
-                style={
-                  {
-                    /* البند 198: الوحدة داخل الرمز نفسه — القيمة «Npx» لا
-                     * عددًا مجردًا، فيسقط حامل ‏1px من ملف CSS (قيمة الرمز
-                     * نفسها لم تتغير قيد أنملة). */
-                    '--mds-ask-landing-unit': `${
-                      (getToken('motion.brand.assemble.offset') * ASK_SYMBOL_VIEWBOX)
-                      / getToken('size.ask-landing-symbol')
-                    }px`,
-                  } as React.CSSProperties
-                }
-              >
-                <AskSymbolIcon size={getToken('size.ask-landing-symbol')} />
+              {/* MICRO-R6 §4 — the landing, a single copy at the empty
+               * conversation's center: it travels from the bar mark
+               * (`start`) on a short-press open, and on the long-press
+               * entry arms (`arm`) and listens (`listen`) once the
+               * capture truly begins — never listen before it (§3).
+               * `from` is consumed by the first motion alone; every
+               * later change continues in place. After any recording
+               * the baseline rests (`none`) — `start` never replays.
+               * The mark never holds a touch (r6 §5). */}
+              <span className="mds-ask-panel-welcome-mark" aria-hidden="true">
+                <MicroLogo
+                  ref={landingRef}
+                  size={getToken('size.ask-landing-symbol')}
+                  from={landingFrom}
+                  motion={landingMotion}
+                  level={voiceLevel}
+                />
               </span>
               <div className="mds-ask-panel-welcome-text mds-type-title-screen">{welcome}</div>
             </div>
