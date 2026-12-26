@@ -460,6 +460,16 @@ a.mds-quick-actions-tile {
   text-overflow: ellipsis;
 }
 
+/* مربع القسم المرسوم نفسه (1.4 «الأقسام»): ارتفاع الرئيسية 96
+   واستدارتها 16 — البطاقة السطح وحدّها يرثانها من القاعدة
+   (.mds-quick-actions-tile: surface وsurface-edge والفراغان)،
+   والضغط 0.97 فوق في قاعدة الشبكة. «كل الأقسام» (112/20) تخصّص
+   بقاعدة الشبكة أدناه — خصوصيتها أعلى فتفوز. */
+.mds-quick-actions-tile--art {
+  block-size: var(--mds-size-category-tile-home);
+  border-radius: var(--mds-radius-lg);
+}
+
 /* الضغط 0.97 وحده — خلفية المربع لا تتبدل في النموذج (البلاطة ذات
    الأيقونة تبدّلها؛ هذه القاعدة بعد تلك فتفوز بالتعادل على الخصوصية). */
 .mds-quick-actions-grid--art .mds-quick-actions-tile:active,
