@@ -827,6 +827,7 @@ const Re = {
       "to-content": 200
     },
     spinner: 800,
+    "switch-spin": 900,
     dot: 120,
     "opened-fade": 600,
     time: {
@@ -3174,6 +3175,8 @@ const mi = {
   "lab.toolsTitle": { kind: "title", text: "أدوات المختبر" },
   "lab.h.toggle": { kind: "title", text: "إعداد يعمل فوراً" },
   "title.toggle": { kind: "title", text: "المفتاح" },
+  "lab.h.switch": { kind: "title", text: "زر التشغيل والإطفاء" },
+  "title.switch": { kind: "title", text: "الزر" },
   "title.radio": { kind: "title", text: "مجموعة الراديو" },
   "sr.clearSearch": { kind: "screen-reader", text: "امسح البحث" },
   // K1.2/K1.3 (DESIGN-STANDARD-4.0, A4): the bar's own search texts.
@@ -22746,6 +22749,47 @@ function W6({
     }
   );
 }
+function U6({
+  selected: e = !1,
+  busy: n = !1,
+  disabled: a = !1,
+  onChange: r,
+  switchLabel: s,
+  className: i,
+  id: o,
+  style: l,
+  ref: u,
+  ...p
+}) {
+  const c = ["mds-switch", n ? "mds-switch--busy" : "", i].filter(Boolean).join(" ");
+  return /* @__PURE__ */ m(
+    "label",
+    {
+      ref: u,
+      id: o,
+      style: l,
+      className: c,
+      "data-ds-check": "switch",
+      ...p,
+      children: [
+        /* @__PURE__ */ t(
+          "input",
+          {
+            type: "checkbox",
+            role: "switch",
+            className: "mds-switch-input mds-sr-input",
+            checked: e,
+            disabled: a,
+            "aria-checked": e,
+            "aria-label": s,
+            onChange: (h) => r?.(h.target.checked)
+          }
+        ),
+        /* @__PURE__ */ t("span", { className: "mds-switch-track", "aria-hidden": "true", children: /* @__PURE__ */ t("span", { className: "mds-switch-thumb", children: /* @__PURE__ */ t("svg", { "aria-hidden": "true", width: "16", height: "16", viewBox: "0 0 256 256", focusable: "false", children: /* @__PURE__ */ t("path", { d: "M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z" }) }) }) })
+      ]
+    }
+  );
+}
 const Bu = "https://www.google.com/maps/search/?api=1&query=", Tu = "https://www.google.com/maps/search/?api=1&query=";
 function _a(e) {
   return typeof e == "string" ? { title: e } : e;
@@ -22900,7 +22944,7 @@ function $u({
   );
 }
 const nn = 96, ju = 0.5, Na = /* @__PURE__ */ new Set();
-function U6({
+function Y6({
   label: e,
   caption: n,
   route: a,
@@ -23138,7 +23182,7 @@ function Zu(e) {
 function Ru(e) {
   return typeof e == "string" ? e : e.label ?? "";
 }
-const Y6 = ["now", "tracker", "cancelled"];
+const G6 = ["now", "tracker", "cancelled"];
 function os(e, n) {
   return e[`w${n}`] ?? "";
 }
@@ -23149,7 +23193,7 @@ const Eu = {
   w4: d("rating.w4"),
   w5: d("rating.w5")
 };
-function G6({
+function X6({
   mode: e = "display",
   value: n = 0,
   onChange: a,
@@ -23219,7 +23263,7 @@ function G6({
     }
   );
 }
-function X6({
+function K6({
   name: e,
   photo: n,
   initial: a,
@@ -23326,7 +23370,7 @@ function Aa(e, n, a = !1) {
     }
   );
 }
-function K6({
+function Q6({
   status: e,
   label: n,
   sentence: a,
@@ -23387,7 +23431,7 @@ function K6({
     }
   );
 }
-function Q6({ section: e }) {
+function J6({ section: e }) {
   return /* @__PURE__ */ m(rr, { className: "mds-next-action-suggestion", children: [
     /* @__PURE__ */ t("span", { className: "mds-next-action-suggestion-sentence mds-type-body-strong", children: e.sentence }),
     e.rows && e.rows.length ? /* @__PURE__ */ t(
@@ -23408,7 +23452,7 @@ function Q6({ section: e }) {
     ) : e.ownSentence ? /* @__PURE__ */ t("span", { className: "mds-next-action-suggestion-own mds-type-caption", children: e.ownSentence }) : null
   ] });
 }
-function J6({
+function eg({
   label: e,
   caption: n,
   amount: a,
@@ -23480,14 +23524,14 @@ function Vu(e) {
     /* @__PURE__ */ t(Ne, { value: e.money })
   ] });
 }
-const eg = ["active", "cancelled", "reversal"];
+const tg = ["active", "cancelled", "reversal"];
 function Iu(e) {
   return e <= 0 ? d("manage.ageToday") : e === 1 ? d("manage.ageYesterday") : e === 2 ? d("manage.ageTwoDays") : e < 11 ? d("manage.ageDays", { days: String(e) }) : d("manage.ageDaysAcc", { days: String(e) });
 }
 function Du(e) {
   return e <= 0 ? d("manage.ageToday") : e === 1 ? d("manage.ageYesterday") : e === 2 ? d("manage.ageBeforeTwoDays") : e < 11 ? d("manage.ageBeforeDays", { days: String(e) }) : d("manage.ageBeforeDaysAcc", { days: String(e) });
 }
-function tg({
+function ng({
   label: e,
   caption: n,
   amount: a,
@@ -23581,8 +23625,8 @@ function tg({
     }
   );
 }
-const ng = ["row", "sentence", "hidden"];
-function ag({
+const ag = ["row", "sentence", "hidden"];
+function rg({
   title: e,
   note: n,
   sentence: a,
@@ -23676,8 +23720,8 @@ function ls(e) {
 function Fu(e) {
   return typeof e == "string" ? e : e.label ?? "";
 }
-const rg = ["plain", "expandable", "loading"];
-function sg({
+const sg = ["plain", "expandable", "loading"];
+function ig({
   items: e,
   state: n = "idle",
   className: a,
@@ -23761,7 +23805,7 @@ function _u({ row: e }) {
     }
   );
 }
-const ig = ["income", "loading", "empty"];
+const og = ["income", "loading", "empty"];
 function Ou(e) {
   if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
   const n = e.currentTarget, a = Array.from(
@@ -24112,7 +24156,7 @@ function Ku({
     }
   );
 }
-function og({
+function lg({
   label: e,
   items: n,
   value: a = null,
@@ -24222,7 +24266,7 @@ function Ju({
   );
 }
 const eh = 5;
-function lg({
+function dg({
   label: e,
   value: n,
   onChange: a,
@@ -24305,7 +24349,7 @@ function ds(e) {
   if (!(!Number.isFinite(i) || !Number.isFinite(o) || !Number.isFinite(l)))
     return { year: i, month: o, day: l };
 }
-function dg({
+function cg({
   value: e,
   today: n,
   onChange: a,
@@ -24387,7 +24431,7 @@ function dg({
 function $n(e) {
   e.stopPropagation();
 }
-function cg({
+function mg({
   label: e,
   quantity: n,
   onQuantityChange: a,
@@ -24456,7 +24500,7 @@ function cg({
     }
   );
 }
-function mg({
+function ug({
   label: e,
   caption: n,
   amount: a,
@@ -24550,7 +24594,7 @@ function mg({
   );
 }
 const th = He.presence["enter-delay"] + He.presence.enter, nh = He.presence.leave;
-function ug(e, n) {
+function hg(e, n) {
   const [a, r] = R(null), [s, i] = R(/* @__PURE__ */ new Map()), o = Xe(() => e.map((A) => A.id), [e]);
   if (!(a !== null && a.ids.length === o.length && a.ids.every((A, M) => A === o[M]))) {
     const A = a?.index ?? /* @__PURE__ */ new Map(), M = a ? o.filter((N) => !a.ids.includes(N)) : [], H = a ? a.ids.filter((N) => !o.includes(N)) : [], P = new Map(s);
@@ -24623,7 +24667,7 @@ function ug(e, n) {
   return { held: w, presenceOf: y, onPresenceEnd: f, leavingCount: b, enteringCount: x };
 }
 const ah = 1e3;
-function hg(e) {
+function pg(e) {
   const n = L(null), a = L({
     pairs: /* @__PURE__ */ new Map(),
     lastDown: null,
@@ -24666,7 +24710,7 @@ function rh({ distanceLeft: e, distanceFull: n, velocityPxMs: a, baseMs: r }) {
   return Math.max(i, p);
 }
 const it = 96, Ma = () => typeof performance < "u" && typeof performance.now == "function" ? performance.now() : Date.now(), qa = He.gesture["overdrag-max"], cs = it + qa;
-function pg({ onAction: e, openId: n, setOpenId: a, id: r, disabled: s = !1 }) {
+function fg({ onAction: e, openId: n, setOpenId: a, id: r, disabled: s = !1 }) {
   const [i, o] = R(0), [l, u] = R(!1), [p, c] = R(null), h = L(null), f = L("none"), g = L(null), v = L(0), k = n === r, w = l ? i : k ? it : 0, y = ue((S) => {
     const C = Math.abs(S - w), B = Math.max(v.current, He.gesture["velocity-floor"]), j = rh({
       distanceLeft: Math.max(C, 1),
@@ -24742,7 +24786,7 @@ function pg({ onAction: e, openId: n, setOpenId: a, id: r, disabled: s = !1 }) {
     settle: p
   };
 }
-function fg(e) {
+function gg(e) {
   if (e)
     return { transition: `transform ${e.dur}ms var(--ds-motion-ease-micro, ease)` };
 }
@@ -24794,8 +24838,8 @@ export {
   vp as AvailabilityIcon,
   zt as BackIcon,
   el as BackspaceIcon,
-  tg as BalanceRow,
-  ng as BalanceRowStates,
+  ng as BalanceRow,
+  ag as BalanceRowStates,
   id as BecomesIcon,
   mf as BeforeAfter,
   uf as BeforeAfterStates,
@@ -24853,7 +24897,7 @@ export {
   W6 as ChartTanks,
   f2 as Checkbox,
   g2 as CheckboxStates,
-  og as ChoiceGrid,
+  lg as ChoiceGrid,
   Tt as ClearIcon,
   Qn as ClockIcon,
   Ut as CloseIcon,
@@ -24867,7 +24911,7 @@ export {
   Kn as DangerIcon,
   hf as DataTable,
   pf as DataTableStates,
-  dg as DateLine,
+  cg as DateLine,
   R2 as DatePicker,
   E2 as DatePickerStates,
   V2 as DateQuickChips,
@@ -24892,7 +24936,7 @@ export {
   d6 as DriverApprovalCardStates,
   q8 as DriverApprovalStatus,
   z8 as DriverApprovalStatusStates,
-  X6 as DriverCard,
+  K6 as DriverCard,
   cp as DriverIcon,
   _2 as DurationPicker,
   O2 as DurationPickerStates,
@@ -24938,8 +24982,8 @@ export {
   xs as InfoIcon,
   qs as InlineBanner,
   yf as InlineBannerStates,
-  ag as InsightCard,
-  rg as InsightCardStates,
+  rg as InsightCard,
+  sg as InsightCardStates,
   Jp as InsightsIcon,
   Np as InstallIcon,
   pe as IsolatedText,
@@ -24950,9 +24994,9 @@ export {
   bc as KeyboardIcon,
   wi as LONG_PRESS_MS,
   hh as LayersProvider,
-  J6 as LedgerRow,
-  eg as LedgerRowStates,
-  cg as LineItemRow,
+  eg as LedgerRow,
+  tg as LedgerRowStates,
+  mg as LineItemRow,
   Hl as LinkIcon,
   vf as LinkedObjects,
   xf as LinkedObjectsStates,
@@ -25002,13 +25046,13 @@ export {
   y8 as MovementRowStates,
   M2 as MovementTypeControl,
   S2 as MovementTypeControlStates,
-  lg as NameField,
+  dg as NameField,
   wh as NavDeliveryIcon,
   xh as NavFinanceIcon,
   Nh as NavMarketIcon,
   yh as NavOrdersIcon,
   vh as NavTodayIcon,
-  K6 as NextActionCard,
+  Q6 as NextActionCard,
   Tl as NoteIcon,
   Hf as NotificationCenter,
   Bf as NotificationCenterStates,
@@ -25030,8 +25074,8 @@ export {
   T8 as OrderCard,
   L8 as OrderCardStates,
   zh as OrderIcon,
-  U6 as OrderRow,
-  Y6 as OrderRowStates,
+  Y6 as OrderRow,
+  G6 as OrderRowStates,
   th as PRESENCE_ENTER_TOTAL,
   nh as PRESENCE_LEAVE_MS,
   d8 as PageHeader,
@@ -25069,7 +25113,7 @@ export {
   b2 as Radio,
   k2 as RadioStates,
   Ba as RatingIcon,
-  G6 as RatingStars,
+  X6 as RatingStars,
   Ns as RecordingDoneIcon,
   Gh as ReportIcon,
   c6 as ReportItem,
@@ -25077,7 +25121,7 @@ export {
   e6 as ReportSheet,
   t6 as ReportSheetStates,
   Xa as RetryIcon,
-  mg as ReviewCard,
+  ug as ReviewCard,
   Yh as ReviewIcon,
   r6 as ReviewQueueItem,
   s6 as ReviewQueueItemStates,
@@ -25117,8 +25161,8 @@ export {
   fp as SortIcon,
   Ef as StartArt,
   Rf as StartCard,
-  sg as Statement,
-  ig as StatementStates,
+  ig as Statement,
+  og as StatementStates,
   Le as StatusBadge,
   J2 as StatusBadgeStates,
   Eh as StatusScheduledIcon,
@@ -25127,12 +25171,13 @@ export {
   $f as StepList,
   jf as StepListStates,
   dl as StopIcon,
-  Q6 as SuggestionWell,
+  J6 as SuggestionWell,
   Q8 as SupplierHeader,
   J8 as SupplierHeaderStates,
   qe as Surface,
   sf as SurfaceStates,
   fp as SwapFundsIcon,
+  U6 as Switch,
   o8 as TabBar,
   l8 as TabBarStates,
   i8 as TabBarTab,
@@ -25224,20 +25269,20 @@ export {
   Si as splitIsolatedRuns,
   fn as startOfToday,
   oa as stepPeriod,
-  fg as swipeTransitionStyle,
+  gg as swipeTransitionStyle,
   d as t,
   Pn as toInternational,
   Re as tokens,
   ze as useAmountVisibility,
   Ua as useDensity,
-  hg as useGhostClickShield,
+  pg as useGhostClickShield,
   L2 as useMonthFold,
   fh as useOpenSheetCount,
   gs as usePendingDelay,
-  ug as usePresence,
+  hg as usePresence,
   te as usePress,
   ph as useSheetLayer,
-  pg as useSwipeAction,
+  fg as useSwipeAction,
   fs as useVisualViewport,
   Ls as weekStartOf
 };

@@ -570,25 +570,12 @@
   z-index: var(--mds-layer-bars, 20);
 }
 
-/* صفوف قيم الفلتر (M-05): المربع في البداية والقيمة ثم العدد في
-   النهاية — والصف الصفري معطيل (العدد (0) بعد القيمة). */
-.sim-filter-row {
-  display: flex;
-  align-items: center;
-  gap: var(--mds-space-8);
-  min-height: var(--mds-size-row-plain);
-}
-.sim-filter-row .mds-checkbox {
-  flex: 1 1 auto;
-  min-width: 0;
+/* صفوف قيم الفلتر (M-05): المربع في البداية والقيمة ثم العدّاد في النهاية
+   — العدّاد خيار المكتبة في نهاية Checkbox (count، بدل القواعد اليدوية
+   القديمة هنا)، والصف الصفري معطيل (عداده «(0)» بلون disabled-fg من
+   عقد المكوّن نفسه). تبقى للورقة حصة واحدة: صفر الحشوة الداخلية. */
+.sim-filter-check {
   padding-inline: 0;
-}
-.sim-filter-row__count {
-  color: var(--mds-color-text-secondary);
-  flex: none;
-}
-.sim-filter-row--zero .sim-filter-row__count {
-  color: var(--mds-color-disabled-fg);
 }
 
 /* M-08: رقائق المختار تحت البحث (2.2.3) وعناوين الحروف المثبتة. */
