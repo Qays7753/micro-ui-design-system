@@ -79,7 +79,15 @@
 
 /* سطر السياق تحت الجملة (micro-r5/2 §2.2/§2.4): المشترك بين صف
    الإشعار والبطاقة النازلة — كان مكرراً في ملفيهما قبل نقله هنا
-   (قاعدة ds-dup). */
+   (قاعدة ds-dup). صنف النموذج الحرفي (mds-notification-row-context
+   وmds-notification-banner-context) يبقى أولَ الأصناف على العنصر
+   (النسخ المقيس يقرأه) والقيم نفسها من النموذج هنا مرة واحدة. */
+.mds-notification-kit-context {
+  display: block;
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+}
 
 /* الخط الخفيف بين الصفوف، يبدأ من تحت الجملة (micro-r5/2 §2.2/§2.3):
    المشترك بين صفوف الإشعار وصفوف الهيكل في الصفحة — كان مكرراً في

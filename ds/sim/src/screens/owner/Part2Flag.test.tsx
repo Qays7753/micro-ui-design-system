@@ -182,7 +182,7 @@ describe('الجزء 2 — مفتاح واحد مضاء لزرّي البطاق�
       .map((r) => r.closest('label')?.querySelector('input') ?? r);
     for (const m of matches) await press(m);
     await press(screen.getByText('التالي'));
-    await waitFor(() => expect(screen.getByText('اكتملت المطابقة')).toBeTruthy());
+    await waitFor(() => expect(screen.getByText('فلوسك مطابقة')).toBeTruthy());
     await press(screen.getByText('حسناً'));
     // الرجوع إلى «المالية» (زر رجوع المراجعة «رجوع إلى مشروعي الآن» —
     // ui/back يعود إلى الشاشة التي فتحتها: المالية).

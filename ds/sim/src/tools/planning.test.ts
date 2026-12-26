@@ -138,10 +138,10 @@ describe('الأداة 5 «راجع فكرتك» — معيار 41', () => {
     expect(ideaStep(['   ', '', '', '', ''])).toBe('noAnswer');
   });
 
-  test('بلا مشترٍ أو بلا طريقة وصول ⇒ «اسأل عميلاً محتملاً عن رأيه.»', () => {
+  test('بلا مشترٍ أو بلا طريقة وصول ⇒ «اسأل زبوناً محتملاً عن رأيه.»', () => {
     expect(ideaStep(['صناديق', '', 'تكلفة وسعر', 'إنستغرام', 'شيء'])).toBe('askCustomer');
     expect(ideaStep(['صناديق', 'أصدقاء', 'تكلفة وسعر', '', 'شيء'])).toBe('askCustomer');
-    expect(IDEA_STEP_SENTENCES.askCustomer).toBe('اسأل عميلاً محتملاً عن رأيه.');
+    expect(IDEA_STEP_SENTENCES.askCustomer).toBe('اسأل زبوناً محتملاً عن رأيه.');
   });
 
   test('بلا تكلفة وسعر ⇒ جملة الأداة 1 وبزرها', () => {

@@ -342,7 +342,7 @@ describe('3.4 — بطاقة الخطوة التالية (صاحب المشرو�
   it('ص10: تعذّر — السبب في الجملة والتواصل رئيسيًا', () => {
     const card = nextActionCard(byId('B-20830'), 'owner');
     expect(card.id).toBe('ص10');
-    expect(card.sentence).toBe('تعذّر على عمر الزعبي التسليم: العميل غير موجود في العنوان ورقمه لا يرد.');
+    expect(card.sentence).toBe('تعذّر على عمر الزعبي التسليم: الزبون غير موجود في العنوان ورقمه لا يرد.');
     expect(card.primary?.kind).toBe('contact');
   });
 
@@ -490,7 +490,7 @@ describe('3.4.2 — بطاقة الخطوة التالية (السائق س1–�
   it('س6: تعذّر — «وصّلت» و«أرجعت الغرض»', () => {
     const card = nextActionCard(byId('B-20830'), 'driver');
     expect(card.id).toBe('س6');
-    expect(card.sentence).toBe('سجّلت أن التسليم تعذّر: العميل غير موجود في العنوان ورقمه لا يرد.');
+    expect(card.sentence).toBe('سجّلت أن التسليم تعذّر: الزبون غير موجود في العنوان ورقمه لا يرد.');
     expect(card.primary).toEqual({ kind: 'action', label: 'وصّلت' });
     expect(card.secondary).toEqual(['أرجعت الغرض']);
   });

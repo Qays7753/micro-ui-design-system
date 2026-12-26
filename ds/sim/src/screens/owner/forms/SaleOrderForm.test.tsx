@@ -88,7 +88,7 @@ describe('P-60 — بيع أو طلب (نموذج واحد)', () => {
     // f.prepayment_q حرفياً
     expect(screen.getByText('هل استلمت دفعة؟')).toBeTruthy();
     // اسم العميل ظاهر (للطلب)
-    expect(screen.getByLabelText(/اسم العميل/)).toBeTruthy();
+    expect(screen.getByLabelText(/اسم الزبون/)).toBeTruthy();
     // الزر الأساسي: حفظ
     expect(screen.getByRole('button', { name: /^حفظ$/ })).toBeTruthy();
   });

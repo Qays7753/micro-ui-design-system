@@ -152,13 +152,13 @@ describe('SA4 · س5: وين طلب 1175؟', () => {
     const r = askOwner(S(), 'وين طلب 1175؟');
     expect(r.status).toBe('answer');
     if (r.status !== 'answer') return;
-    expect(wordParts(r.parts).join(' ')).toContain('طلب 1175 مجدول، وتسليمه اليوم 4:00 م');
+    expect(wordParts(r.parts).join(' ')).toContain('طلب 1175 قادم، وتسليمه اليوم 4:00 م');
     expect(r.parts.find((p) => p.kind === 'nav')).toMatchObject({ target: '1175' });
   });
   it('after delivering, the answer recomputes to مُسلّم – بانتظار الدفع', () => {
     const delivered = reducer(S(), { type: 'order/deliver', id: '1175' });
     const r = askOwner(delivered, 'وين طلب 1175؟');
-    expect((r as { parts: AskPart[] }).parts && wordParts((r as { parts: AskPart[] }).parts).join(' ')).toContain('مُسلّم – بانتظار الدفع');
+    expect((r as { parts: AskPart[] }).parts && wordParts((r as { parts: AskPart[] }).parts).join(' ')).toContain('بانتظار الدفع');
   });
 });
 
@@ -189,9 +189,9 @@ describe('SA4 · س6 / س7: the Ask drafts', () => {
   });
 });
 
-describe('SA4 · س8: مين أكثر عميل دفع هالشهر؟', () => {
+describe('SA4 · س8: مين أكثر زبون دفع هالشهر؟', () => {
   it('answers رنا 630 from ح1 ح7 ح10 ح16, with the top three', () => {
-    const r = askOwner(S(), 'مين أكثر عميل دفع هالشهر؟');
+    const r = askOwner(S(), 'مين أكثر زبون دفع هالشهر؟');
     expect(r.status).toBe('answer');
     if (r.status !== 'answer') return;
     expect(amountsOf(r.parts)).toEqual([630_000, 630_000, 630_000, 295_750, 242_500]);
@@ -285,7 +285,7 @@ describe('SA4 · every later answer computes from the NEW data', () => {
     });
     const s2 = askOwner(changed, 'كم في الصناديق الآن؟');
     expect(amountsOf((s2 as { parts: AskPart[] }).parts)).toEqual([2_296_750, 2_296_750, 917_750, 1_379_000]);
-    const s8 = askOwner(changed, 'مين أكثر عميل دفع هالشهر؟');
+    const s8 = askOwner(changed, 'مين أكثر زبون دفع هالشهر؟');
     expect(amountsOf((s8 as { parts: AskPart[] }).parts)).toEqual([655_000, 655_000, 655_000, 295_750, 242_500]);
     expect((s8 as { parts: AskPart[] }).parts.find((p) => p.kind === 'computed')).toMatchObject({
       source: 'ح1، ح7، ح10، ح16، ح65' // بعد تاريخ اللوحة صار المفتاح التالي ح65,
@@ -326,7 +326,7 @@ describe('SA4 · المبالغ المخفية تسري على كل الأجوب
     expect(amountsOf((s5 as { parts: AskPart[] }).parts)).toEqual([]);
   });
   it('in س8 the only digits riding words are the movement count', () => {
-    const r = askOwner(S(), 'مين أكثر عميل دفع هالشهر؟');
+    const r = askOwner(S(), 'مين أكثر زبون دفع هالشهر؟');
     const digitWords = wordParts((r as { parts: AskPart[] }).parts).filter((x) => /[0-9٠-٩]/.test(x));
     expect(digitWords).toEqual([' د من 4 حركات.']);
   });

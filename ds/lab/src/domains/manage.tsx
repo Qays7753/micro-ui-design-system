@@ -46,7 +46,7 @@ function OrderRowGarden() {
           <OrderRow
             label="سلمى الحوراني"
             caption={['فستان سهرة · ', { label: 'المدفوع', money: 10 }]}
-            status={{ label: 'مجدول', tone: 'neutral' }}
+            status={{ label: 'قادم', tone: 'neutral' }}
             action={{ label: 'تم التسليم', onPress: () => setDone((d) => [...d, 'سلمى']) }}
           />
         </Surface>
@@ -136,7 +136,7 @@ function LedgerRowGarden() {
     <div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.normal')}</span>
         <Surface>
-          <LedgerRow label="بيع أو طلب" caption={['سلمى الحوراني', 'نقد']} amount={{ value: 25, direction: 'in' }} />
+          <LedgerRow label="بيع أو طلب" caption={['سلمى الحوراني', 'الكاش']} amount={{ value: 25, direction: 'in' }} />
         </Surface>
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{ar['manage.cancelledOn'].text.replace('{date}', '')}</span>
@@ -153,7 +153,7 @@ function LedgerRowGarden() {
           row-with-mark anatomy (the default keeps NO mark exactly, C5). */}
       <div className="lab-row lab-row--full"><span className="lab-label">{t('state.markOn')}</span>
         <Surface>
-          <LedgerRow label="بيع أو طلب" caption={['سلمى الحوراني', 'نقد']} amount={{ value: 25, direction: 'in' }} />
+          <LedgerRow label="بيع أو طلب" caption={['سلمى الحوراني', 'الكاش']} amount={{ value: 25, direction: 'in' }} />
         </Surface>
       </div>
     </div>
@@ -222,7 +222,7 @@ function InsightCardGarden() {
         <InsightCard
           title="صافي الربح"
           note="حسب تكلفة منتجاتك"
-          sentence={['صافي ربحك ', { money: 312 }, ' د']}
+          sentence={['ربحك ', { money: 312 }, ' د']}
           lines={[{ parts: ['منها معدات بقيمة ', { money: 90 }, ' د'] }]}
           expandable="inline"
           onToggle={() => setOpen((o) => (o === 'net' ? null : 'net'))}
@@ -232,7 +232,7 @@ function InsightCardGarden() {
       </div>
       <div className="lab-row lab-row--full"><span className="lab-label">{t('lab.variant.navigate')}</span>
         <InsightCard
-          title="الأعلى ربحاً"
+          title="الأكثر ربحاً"
           sentence={['قمة الأرباح ', { money: 400 }, ' د']}
           expandable="navigate"
           onNavigate={() => setOpen('nav')}
@@ -243,7 +243,7 @@ function InsightCardGarden() {
           line under it (§2.8). */}
       <div className="lab-row lab-row--full"><span className="lab-label">ينقصك — استثناء الجمل (القرار 85)</span>
         <InsightCard
-          title="صافي قيمة المشروع"
+          title="قيمة مشروعك"
           sentence={['إذا حصّلت ما لك ودفعت ما عليك، ينقصك ', { money: '1,069.750', direction: 'loss' }, ' د.']}
           lines={[{ parts: ['منها ', { money: '275.750', direction: 'out' }, ' د دفعها زبائن لطلبات لم تُسلَّم'] }]}
         />
@@ -259,13 +259,13 @@ function StatementGarden() {
       <Statement
         items={[
           {
-            title: 'قائمة الدخل',
+            title: 'كيف حُسب ربحك',
             rows: [
               // القرار 85 §2.4: قائمة الدخل كاملة — المبيعات والمردودات
               // خضراء والمصاريف بترولية بلا «−» و«خسارتك» حمراء بلا
               // إشارة والصفر والمجاميع العادية عادية.
               { mode: 'item', label: 'المبيعات', amount: { value: '720.000', direction: 'in' } },
-              { mode: 'item', label: 'المرتجعات والخصومات', amount: { value: '20.000', direction: 'out' } },
+              { mode: 'item', label: 'المرجّع والخصم', amount: { value: '20.000', direction: 'out' } },
               { mode: 'subtotal', label: 'صافي المبيعات', amount: { value: '700.000', direction: 'in' } },
               { mode: 'item', label: 'المصاريف', amount: { value: '445.250', direction: 'out' } },
               { mode: 'item', label: 'نفقات صفر', amount: { value: '0.000', direction: 'out' } },
@@ -390,7 +390,7 @@ function ManageFinanceCompose() {
                OpCollectPayIcon يدَين بعملة (hand-coins) لصاحبيها،
                أصبح سهم التحويل من TransferIcon وحده. */
             { value: 'transfer', label: 'تحويل', fullLabel: 'تحويل بين الحسابات', icon: <TransferIcon /> },
-            { value: 'withdraw', label: 'سحب', fullLabel: 'سحب نقدي', icon: <OpOwnerIcon /> },
+            { value: 'withdraw', label: 'سحب', fullLabel: 'سحب كاش', icon: <OpOwnerIcon /> },
           ]}
           onPress={(v) => setGridMsg(v)}
         />
@@ -398,7 +398,7 @@ function ManageFinanceCompose() {
       <InsightCard
         title="صافي الربح"
         note="حسب تكلفة منتجاتك"
-        sentence={['صافي ربحك ', { money: 312 }, ' د']}
+        sentence={['ربحك ', { money: 312 }, ' د']}
         lines={[{ parts: ['منها معدات بقيمة ', { money: 90 }, ' د'] }]}
         expandable="inline"
         onToggle={() => setExpanded((v) => !v)}
@@ -407,18 +407,18 @@ function ManageFinanceCompose() {
           <ChartBars items={[{ label: 'أ', value: 2 }, { label: 'ب', value: 3 }]} />
         </ChartCard>
       </InsightCard>
-      <Surface label="المستحقات والالتزامات">
+      <Surface label="لك وعليك">
         <BalanceRow label="سلمى الحوراني" caption="متبقٍ على طلب" amount={15} ageDays={5} />
         <BalanceRow label="مؤسسة الخطيب" caption="التزام مورد" amount={40} ageDays={2} />
       </Surface>
       <Surface label="الحركات">
-        <LedgerRow label="بيع أو طلب" caption={['سلمى · نقد']} amount={{ value: 25, direction: 'in' }} />
+        <LedgerRow label="بيع أو طلب" caption={['سلمى · الكاش']} amount={{ value: 25, direction: 'in' }} />
         <LedgerRow label="إيجار" caption={['حساب']} amount={{ value: 150, direction: 'out' }} />
       </Surface>
       <Statement
         items={[
           {
-            title: 'قائمة الدخل',
+            title: 'كيف حُسب ربحك',
             rows: [
               { mode: 'item', label: 'المبيعات', amount: { value: 1420 } },
               { mode: 'subtotal', label: 'صافي المبيعات', amount: { value: 1385 } },
@@ -548,7 +548,7 @@ function Decision75DividerGarden() {
       <div className="lab-row lab-row--full"><span className="lab-label">صفوف بأيقونة 20 — الخط من بداية النص (48)</span>
         <Surface density="list">
           <ObjectRow leading={<NavTodayIcon size={20} />} label="بياناتي" caption="الاسم ورقم الهاتف" />
-          <ObjectRow leading={<NavFinanceIcon size={20} />} label="الإشعارات" caption="مفعّلة" />
+          <ObjectRow leading={<NavFinanceIcon size={20} />} label="الإشعارات" caption="تعمل" />
           <ObjectRow leading={<NavOrdersIcon size={20} />} label="اللغة" caption="العربية" />
         </Surface>
       </div>
@@ -709,7 +709,7 @@ export const manageSections: DomainSection[] = [
   { id: 'balance-row', name: 'صف المستحق (مانج)', content: <BalanceRowGarden /> },
   { id: 'decision-75-divider', name: 'القرار 75 — الخط الداخلي بين الصفوف', content: <Decision75DividerGarden /> },
   { id: 'insight-card', name: 'بطاقة المؤشر (مانج)', content: <InsightCardGarden /> },
-  { id: 'statement', name: 'قائمة الدخل (مانج)', content: <StatementGarden /> },
+  { id: 'statement', name: 'كيف حُسب ربحك (مانج)', content: <StatementGarden /> },
   { id: 'manage-options', name: 'خيارات مانج (3.9)', content: <ManageOptionsGarden /> },
   { id: 'tiles-boxes-152', name: 'بلطات الصناديق — عقد البند 152 (الفعل بلا «—»، الزوايا الأربع، ووصل هنا)', content: <BoxesGridGarden /> },
   { id: 'surface-press-154', name: 'السطح القابل للضغط — عقد البند 154 (ج.1 «رصيدك»)', content: <PressableSurfaceGarden /> },

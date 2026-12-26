@@ -1771,35 +1771,106 @@ button.lab-pending:disabled {
 
 /* صفحة الإشعارات في المختبر (micro-r4/1-notifications): ميدان بشاشة
    هاتف — الصفحة وحدها بلا ContextBar (تركيب الشاشات من شأن الجزء 5). */
-.lab-notification-page-stage {
+/* micro-r5/2-notifications-search (القرار 91): مسارح مكوّنات الإشعارات
+   والبحث الخمسة. */
+
+/* صفحة الإشعارات: هاتف بارتفاع ثابت — الصفحة نفسها تدير التمرير
+   (mds-notifications-page-list) وبتثبيت عناوين المجموعات. */
+.lab-notifications-page-stage {
   position: relative;
   width: 100%;
   max-width: 360px;
+  /* 642 بإطارها: 640 محتوى كإطار صفحة المالك في نموذج micro-r5/2
+     (dm-f بلا حد) — لتتطابق أبعاد المقارنة مع النموذج. */
+  height: 642px;
   margin-inline: auto;
   border-radius: 24px;
   border: 1px solid var(--mds-color-surface-edge);
   background-color: var(--mds-color-canvas);
   box-sizing: border-box;
-  overflow-y: auto;
-  max-height: 560px;
+  overflow: hidden;
 }
 
-.lab-notification-page-stage .mds-notification-center--page {
+/* البطاقة النازلة: هاتف قصير — البطاقة fixed فتُحوَّل absolute داخل
+   المسرح كما فعل مسرح توست الأعلى القديم. */
+.lab-banner-stage {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  height: 220px;
+  margin-inline: auto;
+  border-radius: 24px;
+  border: 1px solid var(--mds-color-surface-edge);
+  background-color: var(--mds-color-canvas);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.lab-banner-stage .mds-notification-banner {
+  position: absolute;
+}
+
+/* البطاقة بمبلغ (عيب المبلغ — أمر المالك 26/12): نفس مسرح البطاقة
+   حرفياً لكن باسم مختلف كي يبقى مسرح القياس ضد النموذج هو الأول
+   وحده في منتقيات المسبارات. */
+.lab-banner-amount-stage {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  height: 220px;
+  margin-inline: auto;
+  border-radius: 24px;
+  border: 1px solid var(--mds-color-surface-edge);
+  background-color: var(--mds-color-canvas);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.lab-banner-amount-stage .mds-notification-banner {
+  position: absolute;
+}
+
+/* صفوف الإشعار المعزولة: قائمة بلا هامش (الصف نفسه يحمل جردته). */
+.lab-notification-rows {
+  margin: 0;
+  padding: 0;
+}
+
+/* مربع بحث الصفحة: هاتف بارتفاع ثابت — المربع يملأ الشريط والصفحة
+   داخله تحفظ موضع تمريرها (B03: الحقل دائماً موجود ولا يُنشأ عند
+   الضغط — لوحة مفاتيح iPhone من أول ضغطة). */
+.lab-search-page-stage {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  /* 642 بإطارها: 640 محتوى كإطار النموذج (dm-f بلا حد). */
+  height: 642px;
+  margin-inline: auto;
+  border-radius: 24px;
+  border: 1px solid var(--mds-color-surface-edge);
+  background-color: var(--mds-color-canvas);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* لوحة نتائج البحث: يركّبها التطبيق (السابقة والنتائج والحالات). */
+.lab-search-panel {
   padding: var(--mds-space-16);
 }
 
-/* ميدان البطاقة النازلة: هاتف قصير تقف البطاقة في أعلاه كما تنزل
-   فوق شاشة حقيقية. */
-.lab-toast-stage--top {
-  position: relative;
-  height: 190px;
-  border-radius: 24px;
-  background-color: var(--mds-color-canvas);
+.lab-search-panel-note {
+  margin: 0;
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-notification-line-line);
 }
 
-.lab-toast-stage--top .mds-toast--top {
-  position: absolute;
-  inset-inline: 0;
+/* جسم الصفحة داخل مربع البحث: حشوة الهاتف. */
+.lab-search-page-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-12);
+  padding: var(--mds-space-16);
 }
 
 /* AskPanelOptionsGarden — سطور الصوت (القرار 86 §4-9/§5/10/11): أربع
@@ -1938,4 +2009,25 @@ button.lab-pending:disabled {
   margin-inline: auto;
   background-color: var(--mds-color-canvas);
   min-block-size: 100vh;
+}
+
+/* شريط تنقل مربع البحث (محتوى التطبيق في النموذج dm-nav): أسفل المسرح
+   كالنموذج — 64 بارتفاعه، خلفه بيضاء وحد أعلى. */
+.lab-search-nav {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  align-items: center;
+  height: 64px;
+  background: var(--mds-color-surface);
+  border-top: 1px solid var(--mds-color-surface-edge);
+}
+
+.lab-search-nav button {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: var(--mds-type-label-size);
+  color: var(--mds-color-text-primary);
 }

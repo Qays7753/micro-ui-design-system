@@ -268,7 +268,7 @@ function NeedsYouCard({ item }: { item: ReturnType<typeof todayNeedsYouList>[num
       value={o?.price !== null && o?.price !== undefined ? moneyText(o.price) : undefined}
       badge={
         item.kind === 'incomplete' ? (
-          <StatusBadge tone="waiting" label="بيانات غير مكتملة" />
+          <StatusBadge tone="waiting" label="تسجيلك ناقص" />
         ) : (
           <StatusBadge tone="waiting" label="مُسلّم – بانتظار الدفع" />
         )
