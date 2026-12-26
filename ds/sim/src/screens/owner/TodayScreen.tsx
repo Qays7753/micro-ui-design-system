@@ -48,7 +48,7 @@ import { orderSearchText } from '../barSearch';
  *  النغمات نفسها في شاشة الطلبات §4.1: «مجدول» info بأيقونتها لا نص
  *  رمادي محايد). */
 const STATUS_WORDS: Record<string, { label: string; tone: 'info' | 'problem' | 'waiting' | 'done' | 'neutral' }> = {
-  scheduled: { label: 'مجدول', tone: 'info' },
+  scheduled: { label: 'قادم', tone: 'info' },
   overdue: { label: 'متأخر', tone: 'problem' },
   deliveredUnpaid: { label: 'مُسلّم – بانتظار الدفع', tone: 'waiting' },
   completed: { label: 'مكتمل', tone: 'done' },
@@ -279,7 +279,7 @@ export function TodayScreen() {
             {
               /* §2.1: الزر الأول — يُقرأ «لوحة المؤشرات» ويفتحها. */
               label: 'المؤشرات',
-              srLabel: 'لوحة المؤشرات',
+              srLabel: 'أرقام مشروعك',
               icon: <InsightsIcon size={20} />,
               onPress: () => dispatch({ type: 'ui/navigate', screen: 'indicators', kind: 'forward' }),
             },
@@ -383,7 +383,7 @@ export function TodayScreen() {
                   }
                   const o = viewOrders.find((x) => x.id === item.ref);
                   const badge = item.kind === 'incomplete'
-                      ? { label: 'بيانات غير مكتملة', tone: 'waiting' as const }
+                      ? { label: 'تسجيلك ناقص', tone: 'waiting' as const }
                       : item.kind === 'deliveredUnpaid'
                         ? { label: 'مُسلّم – بانتظار الدفع', tone: 'waiting' as const }
                         : (o ? STATUS_WORDS[orderStatusOf(o)] ?? STATUS_WORDS.scheduled! : STATUS_WORDS.scheduled!);
@@ -547,7 +547,7 @@ export function TodayScreen() {
 
                   label={o.content}
                   caption={[o.customer, `طلب ${o.id}`, o.time ? time12(o.time)! : '—'].filter(Boolean)}
-                  status={{ label: 'مجدول', tone: 'info' }}
+                  status={{ label: 'قادم', tone: 'info' }}
                   onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
                 />
               ))}
@@ -561,7 +561,7 @@ export function TodayScreen() {
 
                   label={o.content}
                   caption={[o.customer, `طلب ${o.id}`, o.time ? time12(o.time)! : '—'].filter(Boolean)}
-                  status={{ label: 'مجدول', tone: 'info' }}
+                  status={{ label: 'قادم', tone: 'info' }}
                   onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${o.id}` })}
                 />
               ))}

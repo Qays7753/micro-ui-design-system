@@ -151,62 +151,9 @@ export declare const MOTION: {
         readonly "receipt-hold": 420;
     };
     readonly brand: {
-        readonly "offset-max": 32;
-        readonly welcome: {
-            readonly ms: 900;
-            readonly ease: "cubic-bezier(.65,0,.35,1)";
-        };
-        readonly "first-launch": {
-            readonly "enter-android": 120;
-            readonly split: {
-                readonly ms: 240;
-                readonly offset: 16;
-                readonly ease: "move";
-            };
-            readonly join: {
-                readonly ms: 240;
-                readonly delay: {
-                    readonly left: 0;
-                    readonly top: 40;
-                    readonly bottom: 80;
-                    readonly right: 160;
-                };
-            };
-            readonly "wordmark-out": 120;
-            readonly flight: 360;
-            readonly "layer-fade": 200;
-            readonly "tile-in": 120;
-            readonly "tile-in-at": 880;
-            readonly "label-in-at": 1000;
-            readonly total: 1000;
-        };
-        readonly handoff: {
-            readonly flight: 360;
-            readonly "layer-fade": 200;
-            readonly total: 360;
-        };
         readonly invite: {
             readonly idle: 3000;
             readonly "max-wait": 20000;
-            readonly turn: -360;
-            readonly ms: 1200;
-            readonly "signal-extra": 80;
-            readonly offset: 24;
-            readonly "open-at": 0.35;
-            readonly "close-at": 0.65;
-            readonly "tip-ms": 5000;
-        };
-        readonly assemble: {
-            readonly ms: 440;
-            readonly offset: 32;
-            readonly "opacity-end": 0.4;
-            readonly delay: {
-                readonly left: 0;
-                readonly top: 60;
-                readonly bottom: 120;
-                readonly right: 200;
-            };
-            readonly total: 640;
         };
         readonly think: {
             readonly step: 240;
@@ -440,23 +387,14 @@ export declare const MOTION: {
         readonly "from-deg": 14;
     };
     readonly "start-art-welcome-cycle": 10000;
+    readonly "notification-returned": 1070;
+    readonly "page-search-guest-return": 100;
+    readonly "page-search-return": 140;
 };
-/** ح41 — the invite (K1.5): the ladder's brand.invite family verbatim. */
-export declare const MOTION_INVITE: {
-    readonly idle: 3000;
-    readonly "max-wait": 20000;
-    readonly turn: -360;
-    readonly ms: 1200;
-    readonly "signal-extra": 80;
-    readonly offset: 24;
-    readonly "open-at": 0.35;
-    readonly "close-at": 0.65;
-    readonly "tip-ms": 5000;
-};
-/** §8.1 exit.sm — the label fold (the capsule collapses after the first Ask
- *  open, §2-3). */
+/**
+ * MICRO-R6/القرار 93: the invite roll (ح41) retired with its keyframes —
+ * the motion is MicroLogo's own now. The quiet-wait pair (idle/max-wait)
+ * stays in the ladder for the app's gate; MOTION_EXIT_SM stays (the
+ * label's fold — §2-3).
+ */
 export declare const MOTION_EXIT_SM: 120;
-/** The CSS vars the invite keyframes read (the component plants them on its
- *  own root; the --ds- names are the app-level MotionProvider contract —
- *  values here, ownership there). */
-export declare function inviteCssVars(): Record<string, string>;

@@ -119,7 +119,7 @@ export function AdminDocsScreen() {
   return (
     <div className="sim-screen" data-sim-screen-body="adminDocs">
       <ContextBar
-        label="الوثائق"
+        label="الأوراق"
         leading={
           <IconButton label="رجوع" onPress={() => dispatch({ type: 'ui/back' })}>
             <BackIcon size={20} />
@@ -131,7 +131,7 @@ export function AdminDocsScreen() {
             الحرفي في نص JSX يُرسم نصاً مرئياً لا مسافة). */}
         <p className="sim-delivery-empty__line">تنتهي خلال 30 يوماً أو منتهية — لا إيقاف تلقائي،{'\u00A0'}التواصل بيد الإدارة.</p>
         <div className="sim-result-line" role="status" aria-live="polite">
-          <p className="sim-result-line__count">{show.length === 0 ? 'لا وثائق' : show.length === 1 ? 'وثيقة واحدة' : show.length === 2 ? 'وثيقتان' : `${show.length} وثائق`}</p>
+          <p className="sim-result-line__count">{show.length === 0 ? 'لا أوراق' : show.length === 1 ? 'ورقة واحدة' : show.length === 2 ? 'ورقتان' : `${show.length} أوراق`}</p>
           <FilterChips
             leading={[]}
             layout="cells"
@@ -143,8 +143,8 @@ export function AdminDocsScreen() {
                 menu: {
                   clearLabel: 'الكل',
                   options: [
-                    { value: 'status:تنتهي قريباً', label: 'تنتهي خلال 30 يوماً', caption: `${soon.length} وثيقة` },
-                    { value: 'status:المنتهية', label: 'المنتهية', caption: `${expired.length} وثيقة` },
+                    { value: 'status:تنتهي قريباً', label: 'تنتهي خلال 30 يوماً', caption: `${soon.length} ورقة` },
+                    { value: 'status:المنتهية', label: 'المنتهية', caption: `${expired.length} ورقة` },
                   ],
                 },
               },
@@ -154,12 +154,12 @@ export function AdminDocsScreen() {
               const hit = next.find((x) => x.startsWith('status:'));
               setStatusFilter(hit ? hit.slice('status:'.length) : 'الكل');
             }}
-            label="فلتر حالة الوثائق"
+            label="فلتر حالة الأوراق"
             allLabel="الكل"
           />
         </div>
         {show.length === 0 ? (
-          <EmptyState label="لا وثائق في هذا الفلتر." />
+          <EmptyState label="لا أوراق في هذا الفلتر." />
         ) : (
           <Surface>
             <div className="sim-rows">
@@ -181,7 +181,7 @@ export function AdminDocsScreen() {
         )}
       </div>
       {openDoc !== null && show[openDoc] ? (
-        <Sheet label={`وثيقة ${show[openDoc]!.kind}`} onDismiss={() => setOpenDoc(null)}>
+        <Sheet label={`ورقة ${show[openDoc]!.kind}`} onDismiss={() => setOpenDoc(null)}>
           <div className="sim-sheet__body">
             <ContactBar
               value={state.bookingDrivers.find((x) => x.id === show[openDoc]!.driverId)?.phone ?? ''}

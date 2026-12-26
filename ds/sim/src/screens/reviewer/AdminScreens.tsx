@@ -294,7 +294,7 @@ export function AdminDriverRequestsScreen() {
 /* ── A-03/A-04: مراجعة تقديم وتعديل ─────────────────────────────────── */
 
 /** أسباب رفض التقديم الجاهزة (التطبيق يملؤها — ر-أ1). */
-const APPLY_REJECT_REASONS = ['الوثائق غير واضحة', 'المعلومات غير مكتملة', 'رقم مكرر لسائق آخر', 'سبب آخر'] as const;
+const APPLY_REJECT_REASONS = ['الأوراق غير واضحة', 'المعلومات غير مكتملة', 'رقم مكرر لسائق آخر', 'سبب آخر'] as const;
 
 export function AdminDriverReviewScreen() {
   const state = useSim();
@@ -494,7 +494,7 @@ export function AdminDriverReviewScreen() {
         </Section>
 
         {/* البند 4: الوثائق (P10) — لكل وثيقة قرار وتاريخ انتهاء. */}
-        <Section label="الوثائق">
+        <Section label="الأوراق">
           <Well>
             {docs.map((d, i) => (
               <Radio
@@ -511,7 +511,7 @@ export function AdminDriverReviewScreen() {
               />
             ))}
             <p className="sim-form-help" id="admin-docs-note">
-              {allAccepted ? 'كل الوثائق مقبولة.' : 'افحص كل وثائقه وقبلها قبل قبول السائق.'}
+              {allAccepted ? 'كل الأوراق مقبولة.' : 'افحص كل أوراقه وقبلها قبل قبول السائق.'}
             </p>
           </Well>
         </Section>

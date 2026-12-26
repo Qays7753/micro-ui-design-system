@@ -67,7 +67,7 @@ export function BookingDetailScreen() {
   const driver = liveDriver(state.bookingDrivers, b.driverId);
   const driverName = driver?.name ?? driverNumber(b.driverId);
   const t = resolveTimes(b);
-  const kindLabel = b.kind === 'toCustomer' ? 'توصيل لعميل' : b.kind === 'pickup' ? 'إحضار أغراض' : 'يوم كامل';
+  const kindLabel = b.kind === 'toCustomer' ? 'توصيل لزبون' : b.kind === 'pickup' ? 'إحضار أغراض' : 'يوم كامل';
   // 13.4.1: الرسالة الجاهزة برقم الحجز.
   const waMessage = `مرحبا ${driverName}، معك صاحب مشروع ${projectNameOf(b)}. بخصوص طلب التوصيل رقم ${bookingNumber(b.id)} على مايكرو، من ${b.from.area} ${b.to ? `لـ${b.to.area} ` : ''}يوم ${dayDisplay(t.arrivalStart)}.\n`;
 

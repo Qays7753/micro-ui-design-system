@@ -264,25 +264,9 @@ export declare const arBase: {
         readonly kind: "empty";
         readonly text: "لا إشعارات بعد";
     };
-    readonly 'notifications.countBell': {
-        readonly kind: "badge";
-        readonly text: "جرس العدّ — الدائرة 18 والرنّة";
-    };
     readonly 'notifications.arrive': {
         readonly kind: "button";
         readonly text: "وصل إشعار";
-    };
-    readonly 'toast.topCard': {
-        readonly kind: "badge";
-        readonly text: "البطاقة النازلة من الأعلى (§6)";
-    };
-    readonly 'notify.emptyOwnerHint': {
-        readonly kind: "help";
-        readonly text: "ما يصير من طلبات ودفعات يصلك هنا أولاً.";
-    };
-    readonly 'notify.pageDemo': {
-        readonly kind: "badge";
-        readonly text: "الصفحة — بلا ورقة (دفعة 0.21.0)";
     };
     readonly 'notify.pageReset': {
         readonly kind: "button";
@@ -296,10 +280,6 @@ export declare const arBase: {
         readonly kind: "sentence";
         readonly text: "كل شيء سليم.";
     };
-    readonly 'notify.approveAt': {
-        readonly kind: "button";
-        readonly text: "وافق بـ {price} د";
-    };
     readonly 'notify.reject': {
         readonly kind: "button";
         readonly text: "ارفض";
@@ -312,13 +292,109 @@ export declare const arBase: {
         readonly kind: "button";
         readonly text: "فيه مشكلة";
     };
-    readonly 'notify.dueIn': {
-        readonly kind: "badge";
-        readonly text: "ينتهي بعد {minutes} دقيقة";
-    };
     readonly 'notify.empty': {
         readonly kind: "empty";
         readonly text: "الإشعارات تظهر هنا.";
+    };
+    readonly 'notify.newItem': {
+        readonly kind: "button";
+        readonly text: "إشعار جديد";
+    };
+    readonly 'notify.footerLine': {
+        readonly kind: "sentence";
+        readonly text: "تبقى الإشعارات 30 يوماً";
+    };
+    readonly 'notify.emptyDriver': {
+        readonly kind: "help";
+        readonly text: "هنا تصلك ردود السائقين، وأخبار التوصيل.";
+    };
+    readonly 'notify.noticeDemo': {
+        readonly kind: "button";
+        readonly text: "خبر الشبكة";
+    };
+    readonly 'notify.replayBanner': {
+        readonly kind: "button";
+        readonly text: "أعد البطاقة";
+    };
+    readonly 'notify.bannerDemo': {
+        readonly kind: "badge";
+        readonly text: "البطاقة النازلة";
+    };
+    readonly 'notify.bannerAmountDemo': {
+        readonly kind: "badge";
+        readonly text: "البطاقة بمبلغ";
+    };
+    readonly 'state.waitingYou': {
+        readonly kind: "badge";
+        readonly text: "بانتظارك";
+    };
+    readonly 'state.decided': {
+        readonly kind: "badge";
+        readonly text: "مستحسم";
+    };
+    readonly 'state.gone': {
+        readonly kind: "badge";
+        readonly text: "محذوف الهدف";
+    };
+    readonly 'state.returnedRow': {
+        readonly kind: "badge";
+        readonly text: "راجع إليه";
+    };
+    readonly 'title.notificationsBell': {
+        readonly kind: "title";
+        readonly text: "جرس الإشعارات";
+    };
+    readonly 'title.notificationBanner': {
+        readonly kind: "title";
+        readonly text: "بطاقة الإشعار";
+    };
+    readonly 'title.notificationsPage': {
+        readonly kind: "title";
+        readonly text: "صفحة الإشعارات";
+    };
+    readonly 'title.notificationRow': {
+        readonly kind: "title";
+        readonly text: "صف الإشعار";
+    };
+    readonly 'title.pageSearch': {
+        readonly kind: "title";
+        readonly text: "بحث الصفحة";
+    };
+    readonly 'lab.h.notificationsBell': {
+        readonly kind: "title";
+        readonly text: "جرس العدد";
+    };
+    readonly 'lab.h.notificationBanner': {
+        readonly kind: "title";
+        readonly text: "البطاقة النازلة";
+    };
+    readonly 'lab.h.notificationsPage': {
+        readonly kind: "title";
+        readonly text: "صفحة الإشعارات";
+    };
+    readonly 'lab.h.notificationRow': {
+        readonly kind: "title";
+        readonly text: "صف الإشعار";
+    };
+    readonly 'lab.h.pageSearch': {
+        readonly kind: "title";
+        readonly text: "مربع بحث الصفحة";
+    };
+    readonly 'lab.notificationBannerHint': {
+        readonly kind: "help";
+        readonly text: "تبقى خمس ثوانٍ ثم تصعد، وسحبها لأعلى يخفيها.";
+    };
+    readonly 'lab.notificationRowHint': {
+        readonly kind: "help";
+        readonly text: "الاسم عريض والمبلغ يخفى مع الصفحة.";
+    };
+    readonly 'lab.notificationsPageHint': {
+        readonly kind: "help";
+        readonly text: "مجموعات زمنية وبطاقة شبكة وفارغة برسم الجرس.";
+    };
+    readonly 'lab.pageSearchHint': {
+        readonly kind: "help";
+        readonly text: "الحقل دائماً موجود فلوحة المفاتيح تفتح فوراً.";
     };
     readonly 'ask.placeholder': {
         readonly kind: "placeholder";
@@ -338,7 +414,7 @@ export declare const arBase: {
     };
     readonly 'kv.customer': {
         readonly kind: "badge";
-        readonly text: "العميل";
+        readonly text: "الزبون";
     };
     readonly 'kv.delivery': {
         readonly kind: "badge";
@@ -690,7 +766,7 @@ export declare const arBase: {
     };
     readonly 'field.party': {
         readonly kind: "badge";
-        readonly text: "اختر العميل";
+        readonly text: "اختر الزبون";
     };
     readonly 'field.supplierParty': {
         readonly kind: "badge";
@@ -982,7 +1058,7 @@ export declare const arBase: {
     };
     readonly 'party.roleClient': {
         readonly kind: "badge";
-        readonly text: "عميلاً";
+        readonly text: "زبوناً";
     };
     readonly 'party.roleSupplier': {
         readonly kind: "badge";
@@ -1010,7 +1086,7 @@ export declare const arBase: {
     };
     readonly 'party.empty': {
         readonly kind: "empty";
-        readonly text: "العملاء يظهرون هنا. اكتب اسماً لإضافته.";
+        readonly text: "الزبائن يظهرون هنا. اكتب اسماً لإضافته.";
     };
     readonly 'party.choose': {
         readonly kind: "help";
@@ -1078,7 +1154,7 @@ export declare const arBase: {
     };
     readonly 'photo.pickFromPhone': {
         readonly kind: "button";
-        readonly text: "اختر من الهاتف";
+        readonly text: "اختر من الصور";
     };
     readonly 'photo.changePhoto': {
         readonly kind: "button";
@@ -1844,9 +1920,13 @@ export declare const arBase: {
         readonly kind: "title";
         readonly text: "سطر واحد ف20";
     };
+    readonly 'lab.chipsApplied': {
+        readonly kind: "title";
+        readonly text: "المطبقة، تُزال بضغطها";
+    };
     readonly 'lab.tileAtCustomers': {
         readonly kind: "caption";
-        readonly text: "عند 3 عملاء";
+        readonly text: "عند 3 زبائن";
     };
     readonly 'lab.tileAtSuppliers': {
         readonly kind: "caption";
@@ -1938,11 +2018,11 @@ export declare const arBase: {
     };
     readonly 'a.add_prior': {
         readonly kind: "title";
-        readonly text: "إضافة مستحق سابق";
+        readonly text: "إضافة دين قديم لك";
     };
     readonly 'a.add_prior_payable': {
         readonly kind: "title";
-        readonly text: "إضافة التزام سابق";
+        readonly text: "إضافة دين قديم عليك";
     };
     readonly 'a.add_product': {
         readonly kind: "badge";
@@ -2050,7 +2130,7 @@ export declare const arBase: {
     };
     readonly 'a.start_recon': {
         readonly kind: "badge";
-        readonly text: "ابدأ المطابقة";
+        readonly text: "ابدأ المراجعة";
     };
     readonly 'a.tomorrow': {
         readonly kind: "badge";
@@ -2078,7 +2158,7 @@ export declare const arBase: {
     };
     readonly 'c.empty': {
         readonly kind: "help";
-        readonly text: "سجّل أول عملية بيع، وستظهر مؤشراتك هنا";
+        readonly text: "سجّل أول عملية بيع، وستظهر أرقامك هنا";
     };
     readonly 'c.equipment': {
         readonly kind: "help";
@@ -2094,11 +2174,11 @@ export declare const arBase: {
     };
     readonly 'c.networth_unknown': {
         readonly kind: "help";
-        readonly text: "صافي قيمة المشروع: غير معروف حتى المطابقة";
+        readonly text: "قيمة مشروعك: غير معروف. راجع فلوسك";
     };
     readonly 'c.profit': {
         readonly kind: "title";
-        readonly text: "صافي ربحك {amount}";
+        readonly text: "ربحك {amount}";
     };
     readonly 'c.ratio': {
         readonly kind: "error";
@@ -2114,11 +2194,11 @@ export declare const arBase: {
     };
     readonly 'c.title_top_profit': {
         readonly kind: "badge";
-        readonly text: "الأعلى ربحاً";
+        readonly text: "الأكثر ربحاً";
     };
     readonly 'c.title_top_sales': {
         readonly kind: "badge";
-        readonly text: "الأعلى مبيعاً";
+        readonly text: "الأكثر مبيعاً";
     };
     readonly 'c.top_profit': {
         readonly kind: "error";
@@ -2178,7 +2258,7 @@ export declare const arBase: {
     };
     readonly 'd.merge': {
         readonly kind: "help";
-        readonly text: "سيصبح رصيد النقد {amount}.";
+        readonly text: "سيصبح رصيد الكاش {amount}.";
     };
     readonly 'd.price_hint': {
         readonly kind: "help";
@@ -2186,7 +2266,7 @@ export declare const arBase: {
     };
     readonly 'd.recon_done': {
         readonly kind: "badge";
-        readonly text: "اكتملت المطابقة";
+        readonly text: "فلوسك مطابقة";
     };
     readonly 'd.recon_later': {
         readonly kind: "badge";
@@ -2198,7 +2278,7 @@ export declare const arBase: {
     };
     readonly 'd.undo_delivery': {
         readonly kind: "sentence";
-        readonly text: "سيُلغى الإيراد ويعود الطلب «مجدولاً»، وتتحول المبالغ المحصَّلة إلى دفعات مقدمة. لن يتغير رصيد الصندوق.";
+        readonly text: "سيُلغى الإيراد ويعود الطلب «قادماً»، وتتحول المبالغ المحصَّلة إلى دفعات مقدمة. لن يتغير رصيد الصندوق.";
     };
     readonly 'd.writeoff_loan': {
         readonly kind: "help";
@@ -2226,7 +2306,7 @@ export declare const arBase: {
     };
     readonly 'e.empty_period': {
         readonly kind: "error";
-        readonly text: "لا توجد بيانات لهذه الفترة";
+        readonly text: "لا شيء مسجّل في هذه الفترة";
     };
     readonly 'e.empty_products': {
         readonly kind: "error";
@@ -2250,7 +2330,7 @@ export declare const arBase: {
     };
     readonly 'f.account': {
         readonly kind: "badge";
-        readonly text: "حساب";
+        readonly text: "الحساب";
     };
     readonly 'f.actual_date': {
         readonly kind: "title";
@@ -2270,7 +2350,7 @@ export declare const arBase: {
     };
     readonly 'f.cash': {
         readonly kind: "badge";
-        readonly text: "نقد";
+        readonly text: "الكاش";
     };
     readonly 'f.category': {
         readonly kind: "badge";
@@ -2286,7 +2366,7 @@ export declare const arBase: {
     };
     readonly 'f.customer': {
         readonly kind: "badge";
-        readonly text: "اسم العميل";
+        readonly text: "اسم الزبون";
     };
     readonly 'f.delivery_cost': {
         readonly kind: "badge";
@@ -2354,11 +2434,11 @@ export declare const arBase: {
     };
     readonly 'f.prior_payable': {
         readonly kind: "badge";
-        readonly text: "التزام سابق";
+        readonly text: "دين قديم عليك";
     };
     readonly 'f.prior_receivable': {
         readonly kind: "badge";
-        readonly text: "مستحق سابق";
+        readonly text: "دين قديم لك";
     };
     readonly 'f.quantity': {
         readonly kind: "badge";
@@ -2458,11 +2538,11 @@ export declare const arBase: {
     };
     readonly 'l.incomplete': {
         readonly kind: "title";
-        readonly text: "بيانات غير مكتملة";
+        readonly text: "تسجيلك ناقص";
     };
     readonly 'l.kind_customer_refund': {
         readonly kind: "badge";
-        readonly text: "رد لعميل";
+        readonly text: "رد لزبون";
     };
     readonly 'l.kind_sale_remainder': {
         readonly kind: "title";
@@ -2510,7 +2590,7 @@ export declare const arBase: {
     };
     readonly 'l.unknown_balance': {
         readonly kind: "help";
-        readonly text: "غير معروف حتى المطابقة";
+        readonly text: "غير معروف. راجع فلوسك";
     };
     readonly materials_packaging: {
         readonly kind: "badge";
@@ -2550,7 +2630,7 @@ export declare const arBase: {
     };
     readonly 'op.reconcile': {
         readonly kind: "badge";
-        readonly text: "المطابقة";
+        readonly text: "راجع فلوسك";
     };
     readonly 'op.sale': {
         readonly kind: "title";
@@ -2726,11 +2806,11 @@ export declare const arBase: {
     };
     readonly 'rep.income': {
         readonly kind: "badge";
-        readonly text: "قائمة الدخل";
+        readonly text: "كيف حُسب ربحك";
     };
     readonly 'rep.income_open': {
         readonly kind: "badge";
-        readonly text: "قائمة الدخل";
+        readonly text: "كيف حُسب ربحك";
     };
     readonly 'rep.net_profit': {
         readonly kind: "badge";
@@ -2742,7 +2822,7 @@ export declare const arBase: {
     };
     readonly 'rep.networth': {
         readonly kind: "title";
-        readonly text: "صافي قيمة المشروع";
+        readonly text: "قيمة مشروعك";
     };
     readonly 'rep.opening': {
         readonly kind: "badge";
@@ -2754,7 +2834,7 @@ export declare const arBase: {
     };
     readonly 'rep.position': {
         readonly kind: "badge";
-        readonly text: "المركز المالي";
+        readonly text: "ما لك وما عليك";
     };
     readonly 'rep.profit_since': {
         readonly kind: "help";
@@ -2762,7 +2842,7 @@ export declare const arBase: {
     };
     readonly 'rep.returns': {
         readonly kind: "badge";
-        readonly text: "المرتجعات والخصومات";
+        readonly text: "المرجّع والخصم";
     };
     readonly 'rep.sales': {
         readonly kind: "badge";
@@ -2770,7 +2850,7 @@ export declare const arBase: {
     };
     readonly 'rep.sources': {
         readonly kind: "title";
-        readonly text: "مصادر صافي القيمة";
+        readonly text: "من أين جاءت قيمة مشروعك";
     };
     readonly 'rep.unexplained': {
         readonly kind: "title";
@@ -2790,11 +2870,11 @@ export declare const arBase: {
     };
     readonly 's.balance_unknown': {
         readonly kind: "help";
-        readonly text: "رصيدك غير معروف حتى المطابقة";
+        readonly text: "رصيدك غير معروف. راجع فلوسك";
     };
     readonly 's.balances': {
         readonly kind: "badge";
-        readonly text: "المستحقات والالتزامات";
+        readonly text: "لك وعليك";
     };
     readonly 's.boxes': {
         readonly kind: "badge";
@@ -2802,7 +2882,7 @@ export declare const arBase: {
     };
     readonly 's.dashboard': {
         readonly kind: "badge";
-        readonly text: "لوحة المؤشرات";
+        readonly text: "أرقام مشروعك";
     };
     readonly 's.now': {
         readonly kind: "badge";
@@ -2818,15 +2898,15 @@ export declare const arBase: {
     };
     readonly 's.overdue_receivables': {
         readonly kind: "badge";
-        readonly text: "المستحقات المتأخرة";
+        readonly text: "فلوس لك تأخرت";
     };
     readonly 's.payables': {
         readonly kind: "error";
-        readonly text: "الالتزامات عليك {amount} (منها {pre} دفعات مقدمة لطلبات قادمة)";
+        readonly text: "عليك {amount} (منها {pre} دفعات مقدمة لطلبات قادمة)";
     };
     readonly 's.payables_no_pre': {
         readonly kind: "title";
-        readonly text: "الالتزامات عليك {amount}";
+        readonly text: "عليك {amount}";
     };
     readonly 's.products': {
         readonly kind: "badge";
@@ -3022,7 +3102,7 @@ export declare const arBase: {
     };
     readonly 'st.delivered_unpaid': {
         readonly kind: "help";
-        readonly text: "مُسلَّم – بانتظار الدفع";
+        readonly text: "بانتظار الدفع";
     };
     readonly 'st.overdue': {
         readonly kind: "badge";
@@ -3030,7 +3110,7 @@ export declare const arBase: {
     };
     readonly 'st.scheduled': {
         readonly kind: "badge";
-        readonly text: "مجدول";
+        readonly text: "قادم";
     };
     readonly 't.all': {
         readonly kind: "badge";
@@ -3050,11 +3130,11 @@ export declare const arBase: {
     };
     readonly 't.cash_account': {
         readonly kind: "title";
-        readonly text: "نقد + حساب";
+        readonly text: "الكاش + الحساب";
     };
     readonly 't.cash_only': {
         readonly kind: "badge";
-        readonly text: "نقد فقط";
+        readonly text: "الكاش فقط";
     };
     readonly 't.collected_now': {
         readonly kind: "help";
@@ -3122,7 +3202,7 @@ export declare const arBase: {
     };
     readonly 't.unknown_hint': {
         readonly kind: "help";
-        readonly text: "يمكنك تحديده لاحقاً من المطابقة";
+        readonly text: "يمكنك تحديده لاحقاً من «راجع فلوسك»";
     };
     readonly 't.unknown_now': {
         readonly kind: "title";
@@ -3150,7 +3230,7 @@ export declare const arBase: {
     };
     readonly 'w.negative_box': {
         readonly kind: "error";
-        readonly text: "أصبح رصيدك بالسالب، قد تكون هناك عملية غير مسجّلة";
+        readonly text: "رصيدك تحت الصفر. ربما نسيت تسجيل شيء.";
     };
     readonly 'title.notificationCenter': {
         readonly kind: "title";
@@ -3462,7 +3542,7 @@ export declare const arBase: {
     };
     readonly 'account.myProjects': {
         readonly kind: "title";
-        readonly text: "مشاريعي وأدواري";
+        readonly text: "مشاريعي وأعمالي";
     };
     readonly 'account.settingsProject': {
         readonly kind: "badge";
@@ -3815,6 +3895,10 @@ export declare const arBase: {
     readonly 'filter.allFilters': {
         readonly kind: "title";
         readonly text: "كل الفلاتر";
+    };
+    readonly 'filter.remove': {
+        readonly kind: "button";
+        readonly text: "أزل";
     };
     readonly 'ask.suggestions': {
         readonly kind: "title";
@@ -6536,7 +6620,7 @@ export declare const ar: {
     };
     'askDraft.offlineLine': {
         readonly kind: "help";
-        readonly text: "لا يوجد اتصال. البطاقة تنتظرك، وتؤكّدها حين يرجع.";
+        readonly text: "لا يوجد إنترنت. البطاقة تنتظرك، وتؤكّدها حين يرجع.";
     };
     'askDraft.failedLine': {
         readonly kind: "error";
@@ -6676,11 +6760,11 @@ export declare const ar: {
     };
     'chart.incomplete': {
         readonly kind: "help";
-        readonly text: "بيانات غير مكتملة";
+        readonly text: "تسجيلك ناقص";
     };
     'chart.incompleteSr': {
         readonly kind: "screen-reader";
-        readonly text: "بيانات غير مكتملة";
+        readonly text: "تسجيلك ناقص";
     };
     'lab.h.chartCard': {
         readonly kind: "title";
@@ -6696,7 +6780,7 @@ export declare const ar: {
     };
     'lab.h.chartRanked': {
         readonly kind: "title";
-        readonly text: "أعلى العملاء بالقيمة";
+        readonly text: "أعلى الزبائن بالقيمة";
     };
     'lab.h.chartLine': {
         readonly kind: "title";
@@ -6796,7 +6880,7 @@ export declare const ar: {
     };
     'manage.stScheduled': {
         readonly kind: "badge";
-        readonly text: "مجدول";
+        readonly text: "قادمة";
     };
     'manage.stLate': {
         readonly kind: "badge";
@@ -7072,7 +7156,7 @@ export declare const ar: {
     };
     'manage.fCustomer': {
         readonly kind: "help";
-        readonly text: "العميل";
+        readonly text: "الزبون";
     };
     'manage.fSupplier': {
         readonly kind: "help";
@@ -7382,25 +7466,9 @@ export declare const ar: {
         readonly kind: "empty";
         readonly text: "لا إشعارات بعد";
     };
-    'notifications.countBell': {
-        readonly kind: "badge";
-        readonly text: "جرس العدّ — الدائرة 18 والرنّة";
-    };
     'notifications.arrive': {
         readonly kind: "button";
         readonly text: "وصل إشعار";
-    };
-    'toast.topCard': {
-        readonly kind: "badge";
-        readonly text: "البطاقة النازلة من الأعلى (§6)";
-    };
-    'notify.emptyOwnerHint': {
-        readonly kind: "help";
-        readonly text: "ما يصير من طلبات ودفعات يصلك هنا أولاً.";
-    };
-    'notify.pageDemo': {
-        readonly kind: "badge";
-        readonly text: "الصفحة — بلا ورقة (دفعة 0.21.0)";
     };
     'notify.pageReset': {
         readonly kind: "button";
@@ -7414,10 +7482,6 @@ export declare const ar: {
         readonly kind: "sentence";
         readonly text: "كل شيء سليم.";
     };
-    'notify.approveAt': {
-        readonly kind: "button";
-        readonly text: "وافق بـ {price} د";
-    };
     'notify.reject': {
         readonly kind: "button";
         readonly text: "ارفض";
@@ -7430,13 +7494,105 @@ export declare const ar: {
         readonly kind: "button";
         readonly text: "فيه مشكلة";
     };
-    'notify.dueIn': {
-        readonly kind: "badge";
-        readonly text: "ينتهي بعد {minutes} دقيقة";
-    };
     'notify.empty': {
         readonly kind: "empty";
         readonly text: "الإشعارات تظهر هنا.";
+    };
+    'notify.newItem': {
+        readonly kind: "button";
+        readonly text: "إشعار جديد";
+    };
+    'notify.footerLine': {
+        readonly kind: "sentence";
+        readonly text: "تبقى الإشعارات 30 يوماً";
+    };
+    'notify.emptyDriver': {
+        readonly kind: "help";
+        readonly text: "هنا تصلك ردود السائقين، وأخبار التوصيل.";
+    };
+    'notify.noticeDemo': {
+        readonly kind: "button";
+        readonly text: "خبر الشبكة";
+    };
+    'notify.replayBanner': {
+        readonly kind: "button";
+        readonly text: "أعد البطاقة";
+    };
+    'notify.bannerDemo': {
+        readonly kind: "badge";
+        readonly text: "البطاقة النازلة";
+    };
+    'notify.bannerAmountDemo': {
+        readonly kind: "badge";
+        readonly text: "البطاقة بمبلغ";
+    };
+    'state.waitingYou': {
+        readonly kind: "badge";
+        readonly text: "بانتظارك";
+    };
+    'state.gone': {
+        readonly kind: "badge";
+        readonly text: "محذوف الهدف";
+    };
+    'state.returnedRow': {
+        readonly kind: "badge";
+        readonly text: "راجع إليه";
+    };
+    'title.notificationsBell': {
+        readonly kind: "title";
+        readonly text: "جرس الإشعارات";
+    };
+    'title.notificationBanner': {
+        readonly kind: "title";
+        readonly text: "بطاقة الإشعار";
+    };
+    'title.notificationsPage': {
+        readonly kind: "title";
+        readonly text: "صفحة الإشعارات";
+    };
+    'title.notificationRow': {
+        readonly kind: "title";
+        readonly text: "صف الإشعار";
+    };
+    'title.pageSearch': {
+        readonly kind: "title";
+        readonly text: "بحث الصفحة";
+    };
+    'lab.h.notificationsBell': {
+        readonly kind: "title";
+        readonly text: "جرس العدد";
+    };
+    'lab.h.notificationBanner': {
+        readonly kind: "title";
+        readonly text: "البطاقة النازلة";
+    };
+    'lab.h.notificationsPage': {
+        readonly kind: "title";
+        readonly text: "صفحة الإشعارات";
+    };
+    'lab.h.notificationRow': {
+        readonly kind: "title";
+        readonly text: "صف الإشعار";
+    };
+    'lab.h.pageSearch': {
+        readonly kind: "title";
+        readonly text: "مربع بحث الصفحة";
+    };
+    'lab.notificationBannerHint': {
+        readonly kind: "help";
+        readonly text: "تبقى خمس ثوانٍ ثم تصعد، وسحبها لأعلى يخفيها.";
+    };
+    'lab.notificationRowHint': {
+        readonly kind: "help";
+        readonly text: "الاسم عريض والمبلغ يخفى مع الصفحة.";
+    };
+    'lab.notificationsPageHint': {
+        readonly kind: "help";
+        readonly text: "مجموعات زمنية وبطاقة شبكة وفارغة برسم الجرس.";
+    };
+    'lab.pageSearchHint': {
+        readonly kind: "help";
+        readonly text: "الحقل دائماً موجود فلوحة المفاتيح تفتح فوراً.";
     };
     'ask.placeholder': {
         readonly kind: "placeholder";
@@ -7456,7 +7612,7 @@ export declare const ar: {
     };
     'kv.customer': {
         readonly kind: "badge";
-        readonly text: "العميل";
+        readonly text: "الزبون";
     };
     'kv.delivery': {
         readonly kind: "badge";
@@ -7808,7 +7964,7 @@ export declare const ar: {
     };
     'field.party': {
         readonly kind: "badge";
-        readonly text: "اختر العميل";
+        readonly text: "اختر الزبون";
     };
     'field.supplierParty': {
         readonly kind: "badge";
@@ -8100,7 +8256,7 @@ export declare const ar: {
     };
     'party.roleClient': {
         readonly kind: "badge";
-        readonly text: "عميلاً";
+        readonly text: "زبوناً";
     };
     'party.roleSupplier': {
         readonly kind: "badge";
@@ -8128,7 +8284,7 @@ export declare const ar: {
     };
     'party.empty': {
         readonly kind: "empty";
-        readonly text: "العملاء يظهرون هنا. اكتب اسماً لإضافته.";
+        readonly text: "الزبائن يظهرون هنا. اكتب اسماً لإضافته.";
     };
     'party.choose': {
         readonly kind: "help";
@@ -8196,7 +8352,7 @@ export declare const ar: {
     };
     'photo.pickFromPhone': {
         readonly kind: "button";
-        readonly text: "اختر من الهاتف";
+        readonly text: "اختر من الصور";
     };
     'photo.changePhoto': {
         readonly kind: "button";
@@ -8954,9 +9110,13 @@ export declare const ar: {
         readonly kind: "title";
         readonly text: "سطر واحد ف20";
     };
+    'lab.chipsApplied': {
+        readonly kind: "title";
+        readonly text: "المطبقة، تُزال بضغطها";
+    };
     'lab.tileAtCustomers': {
         readonly kind: "caption";
-        readonly text: "عند 3 عملاء";
+        readonly text: "عند 3 زبائن";
     };
     'lab.tileAtSuppliers': {
         readonly kind: "caption";
@@ -9048,11 +9208,11 @@ export declare const ar: {
     };
     'a.add_prior': {
         readonly kind: "title";
-        readonly text: "إضافة مستحق سابق";
+        readonly text: "إضافة دين قديم لك";
     };
     'a.add_prior_payable': {
         readonly kind: "title";
-        readonly text: "إضافة التزام سابق";
+        readonly text: "إضافة دين قديم عليك";
     };
     'a.add_product': {
         readonly kind: "badge";
@@ -9160,7 +9320,7 @@ export declare const ar: {
     };
     'a.start_recon': {
         readonly kind: "badge";
-        readonly text: "ابدأ المطابقة";
+        readonly text: "ابدأ المراجعة";
     };
     'a.tomorrow': {
         readonly kind: "badge";
@@ -9188,7 +9348,7 @@ export declare const ar: {
     };
     'c.empty': {
         readonly kind: "help";
-        readonly text: "سجّل أول عملية بيع، وستظهر مؤشراتك هنا";
+        readonly text: "سجّل أول عملية بيع، وستظهر أرقامك هنا";
     };
     'c.equipment': {
         readonly kind: "help";
@@ -9204,11 +9364,11 @@ export declare const ar: {
     };
     'c.networth_unknown': {
         readonly kind: "help";
-        readonly text: "صافي قيمة المشروع: غير معروف حتى المطابقة";
+        readonly text: "قيمة مشروعك: غير معروف. راجع فلوسك";
     };
     'c.profit': {
         readonly kind: "title";
-        readonly text: "صافي ربحك {amount}";
+        readonly text: "ربحك {amount}";
     };
     'c.ratio': {
         readonly kind: "error";
@@ -9224,11 +9384,11 @@ export declare const ar: {
     };
     'c.title_top_profit': {
         readonly kind: "badge";
-        readonly text: "الأعلى ربحاً";
+        readonly text: "الأكثر ربحاً";
     };
     'c.title_top_sales': {
         readonly kind: "badge";
-        readonly text: "الأعلى مبيعاً";
+        readonly text: "الأكثر مبيعاً";
     };
     'c.top_profit': {
         readonly kind: "error";
@@ -9288,7 +9448,7 @@ export declare const ar: {
     };
     'd.merge': {
         readonly kind: "help";
-        readonly text: "سيصبح رصيد النقد {amount}.";
+        readonly text: "سيصبح رصيد الكاش {amount}.";
     };
     'd.price_hint': {
         readonly kind: "help";
@@ -9296,7 +9456,7 @@ export declare const ar: {
     };
     'd.recon_done': {
         readonly kind: "badge";
-        readonly text: "اكتملت المطابقة";
+        readonly text: "فلوسك مطابقة";
     };
     'd.recon_later': {
         readonly kind: "badge";
@@ -9308,7 +9468,7 @@ export declare const ar: {
     };
     'd.undo_delivery': {
         readonly kind: "sentence";
-        readonly text: "سيُلغى الإيراد ويعود الطلب «مجدولاً»، وتتحول المبالغ المحصَّلة إلى دفعات مقدمة. لن يتغير رصيد الصندوق.";
+        readonly text: "سيُلغى الإيراد ويعود الطلب «قادماً»، وتتحول المبالغ المحصَّلة إلى دفعات مقدمة. لن يتغير رصيد الصندوق.";
     };
     'd.writeoff_loan': {
         readonly kind: "help";
@@ -9336,7 +9496,7 @@ export declare const ar: {
     };
     'e.empty_period': {
         readonly kind: "error";
-        readonly text: "لا توجد بيانات لهذه الفترة";
+        readonly text: "لا شيء مسجّل في هذه الفترة";
     };
     'e.empty_products': {
         readonly kind: "error";
@@ -9360,7 +9520,7 @@ export declare const ar: {
     };
     'f.account': {
         readonly kind: "badge";
-        readonly text: "حساب";
+        readonly text: "الحساب";
     };
     'f.actual_date': {
         readonly kind: "title";
@@ -9380,7 +9540,7 @@ export declare const ar: {
     };
     'f.cash': {
         readonly kind: "badge";
-        readonly text: "نقد";
+        readonly text: "الكاش";
     };
     'f.category': {
         readonly kind: "badge";
@@ -9396,7 +9556,7 @@ export declare const ar: {
     };
     'f.customer': {
         readonly kind: "badge";
-        readonly text: "اسم العميل";
+        readonly text: "اسم الزبون";
     };
     'f.delivery_cost': {
         readonly kind: "badge";
@@ -9464,11 +9624,11 @@ export declare const ar: {
     };
     'f.prior_payable': {
         readonly kind: "badge";
-        readonly text: "التزام سابق";
+        readonly text: "دين قديم عليك";
     };
     'f.prior_receivable': {
         readonly kind: "badge";
-        readonly text: "مستحق سابق";
+        readonly text: "دين قديم لك";
     };
     'f.quantity': {
         readonly kind: "badge";
@@ -9568,11 +9728,11 @@ export declare const ar: {
     };
     'l.incomplete': {
         readonly kind: "title";
-        readonly text: "بيانات غير مكتملة";
+        readonly text: "تسجيلك ناقص";
     };
     'l.kind_customer_refund': {
         readonly kind: "badge";
-        readonly text: "رد لعميل";
+        readonly text: "رد لزبون";
     };
     'l.kind_sale_remainder': {
         readonly kind: "title";
@@ -9620,7 +9780,7 @@ export declare const ar: {
     };
     'l.unknown_balance': {
         readonly kind: "help";
-        readonly text: "غير معروف حتى المطابقة";
+        readonly text: "غير معروف. راجع فلوسك";
     };
     materials_packaging: {
         readonly kind: "badge";
@@ -9660,7 +9820,7 @@ export declare const ar: {
     };
     'op.reconcile': {
         readonly kind: "badge";
-        readonly text: "المطابقة";
+        readonly text: "راجع فلوسك";
     };
     'op.sale': {
         readonly kind: "title";
@@ -9836,11 +9996,11 @@ export declare const ar: {
     };
     'rep.income': {
         readonly kind: "badge";
-        readonly text: "قائمة الدخل";
+        readonly text: "كيف حُسب ربحك";
     };
     'rep.income_open': {
         readonly kind: "badge";
-        readonly text: "قائمة الدخل";
+        readonly text: "كيف حُسب ربحك";
     };
     'rep.net_profit': {
         readonly kind: "badge";
@@ -9852,7 +10012,7 @@ export declare const ar: {
     };
     'rep.networth': {
         readonly kind: "title";
-        readonly text: "صافي قيمة المشروع";
+        readonly text: "قيمة مشروعك";
     };
     'rep.opening': {
         readonly kind: "badge";
@@ -9864,7 +10024,7 @@ export declare const ar: {
     };
     'rep.position': {
         readonly kind: "badge";
-        readonly text: "المركز المالي";
+        readonly text: "ما لك وما عليك";
     };
     'rep.profit_since': {
         readonly kind: "help";
@@ -9872,7 +10032,7 @@ export declare const ar: {
     };
     'rep.returns': {
         readonly kind: "badge";
-        readonly text: "المرتجعات والخصومات";
+        readonly text: "المرجّع والخصم";
     };
     'rep.sales': {
         readonly kind: "badge";
@@ -9880,7 +10040,7 @@ export declare const ar: {
     };
     'rep.sources': {
         readonly kind: "title";
-        readonly text: "مصادر صافي القيمة";
+        readonly text: "من أين جاءت قيمة مشروعك";
     };
     'rep.unexplained': {
         readonly kind: "title";
@@ -9900,11 +10060,11 @@ export declare const ar: {
     };
     's.balance_unknown': {
         readonly kind: "help";
-        readonly text: "رصيدك غير معروف حتى المطابقة";
+        readonly text: "رصيدك غير معروف. راجع فلوسك";
     };
     's.balances': {
         readonly kind: "badge";
-        readonly text: "المستحقات والالتزامات";
+        readonly text: "لك وعليك";
     };
     's.boxes': {
         readonly kind: "badge";
@@ -9912,7 +10072,7 @@ export declare const ar: {
     };
     's.dashboard': {
         readonly kind: "badge";
-        readonly text: "لوحة المؤشرات";
+        readonly text: "أرقام مشروعك";
     };
     's.now': {
         readonly kind: "badge";
@@ -9928,15 +10088,15 @@ export declare const ar: {
     };
     's.overdue_receivables': {
         readonly kind: "badge";
-        readonly text: "المستحقات المتأخرة";
+        readonly text: "فلوس لك تأخرت";
     };
     's.payables': {
         readonly kind: "error";
-        readonly text: "الالتزامات عليك {amount} (منها {pre} دفعات مقدمة لطلبات قادمة)";
+        readonly text: "عليك {amount} (منها {pre} دفعات مقدمة لطلبات قادمة)";
     };
     's.payables_no_pre': {
         readonly kind: "title";
-        readonly text: "الالتزامات عليك {amount}";
+        readonly text: "عليك {amount}";
     };
     's.products': {
         readonly kind: "badge";
@@ -10056,7 +10216,7 @@ export declare const ar: {
     };
     'st.delivered_unpaid': {
         readonly kind: "help";
-        readonly text: "مُسلَّم – بانتظار الدفع";
+        readonly text: "بانتظار الدفع";
     };
     'st.overdue': {
         readonly kind: "badge";
@@ -10064,7 +10224,7 @@ export declare const ar: {
     };
     'st.scheduled': {
         readonly kind: "badge";
-        readonly text: "مجدول";
+        readonly text: "قادم";
     };
     't.all': {
         readonly kind: "badge";
@@ -10084,11 +10244,11 @@ export declare const ar: {
     };
     't.cash_account': {
         readonly kind: "title";
-        readonly text: "نقد + حساب";
+        readonly text: "الكاش + الحساب";
     };
     't.cash_only': {
         readonly kind: "badge";
-        readonly text: "نقد فقط";
+        readonly text: "الكاش فقط";
     };
     't.collected_now': {
         readonly kind: "help";
@@ -10148,7 +10308,7 @@ export declare const ar: {
     };
     't.unknown_hint': {
         readonly kind: "help";
-        readonly text: "يمكنك تحديده لاحقاً من المطابقة";
+        readonly text: "يمكنك تحديده لاحقاً من «راجع فلوسك»";
     };
     't.unknown_now': {
         readonly kind: "title";
@@ -10176,7 +10336,7 @@ export declare const ar: {
     };
     'w.negative_box': {
         readonly kind: "error";
-        readonly text: "أصبح رصيدك بالسالب، قد تكون هناك عملية غير مسجّلة";
+        readonly text: "رصيدك تحت الصفر. ربما نسيت تسجيل شيء.";
     };
     'title.notificationCenter': {
         readonly kind: "title";
@@ -10488,7 +10648,7 @@ export declare const ar: {
     };
     'account.myProjects': {
         readonly kind: "title";
-        readonly text: "مشاريعي وأدواري";
+        readonly text: "مشاريعي وأعمالي";
     };
     'account.settingsProject': {
         readonly kind: "badge";
@@ -10841,6 +11001,10 @@ export declare const ar: {
     'filter.allFilters': {
         readonly kind: "title";
         readonly text: "كل الفلاتر";
+    };
+    'filter.remove': {
+        readonly kind: "button";
+        readonly text: "أزل";
     };
     'ask.suggestions': {
         readonly kind: "title";

@@ -158,8 +158,8 @@ export function ReconSheet({ onDismiss }: { onDismiss: () => void }) {
     const lines = session.resultLines ?? [];
     return (
       <ConfirmSheet
-        label="المطابقة"
-        caption={lines.length > 0 ? `اكتملت المطابقة. ${lines.join(' ')}` : 'اكتملت المطابقة'}
+        label="راجع فلوسك"
+        caption={lines.length > 0 ? `فلوسك مطابقة. ${lines.join(' ')}` : 'فلوسك مطابقة'}
         value="حسناً"
         destructive={false}
         onPress={() => {
@@ -177,7 +177,7 @@ export function ReconSheet({ onDismiss }: { onDismiss: () => void }) {
   // ── P-51 — اقتراح التحويل (فرقان متعاكسان). ────────────────────────
   if (session && session.step === 51 && proposal) {
     return (
-      <Sheet label="المطابقة" variant="form" onDismiss={leave}>
+      <Sheet label="راجع فلوسك" variant="form" onDismiss={leave}>
         <div className="sim-sheet__body">
           <p>
             هل حوّلت {moneyNode(proposal.amount)} من {FUNDS.find((f) => f.id === proposal.from)!.name} إلى{' '}
@@ -208,8 +208,8 @@ export function ReconSheet({ onDismiss }: { onDismiss: () => void }) {
       // انتهت الفروق كلها قبل «إنهاء»: النتيجة مباشرة.
       return (
         <ConfirmSheet
-          label="المطابقة"
-          caption="اكتملت المطابقة"
+          label="راجع فلوسك"
+          caption="فلوسك مطابقة"
           value="حسناً"
           destructive={false}
           onPress={() => {
@@ -226,7 +226,7 @@ export function ReconSheet({ onDismiss }: { onDismiss: () => void }) {
     const questions = questionsFor(current.diff, hasOpenPayables);
     const absDiff = Math.abs(current.diff);
     return (
-      <Sheet label="المطابقة" variant="form" onDismiss={leave}>
+      <Sheet label="راجع فلوسك" variant="form" onDismiss={leave}>
         <div className="sim-sheet__body sim-recon-questions">
           {/* رأس الفرق اللاصق (§4.9-2): يتبدل المبلغ بعد كل سؤال (ح17). */}
           <Surface className="sim-recon-diff-head">
@@ -296,14 +296,14 @@ export function ReconSheet({ onDismiss }: { onDismiss: () => void }) {
     return choice[fund] === 'match';
   });
   return (
-    <Sheet label="المطابقة" variant="form" onDismiss={leave}>
+    <Sheet label="راجع فلوسك" variant="form" onDismiss={leave}>
       <div className="sim-sheet__body">
         {/* لاحقًا (d.recon_later): خروج بلا حفظ — أعلى الصفحة دائمًا. */}
         <Button variant="text" onPress={leave}>
           لاحقاً
         </Button>
         {unknownFund ? (
-          <p>رصيد درج الكاش المسجَّل غير معروف حتى المطابقة. أدخل الموجود في الصناديق.</p>
+          <p>رصيد درج الكاش المسجَّل غير معروف. راجع فلوسك. أدخل الموجود في الصناديق.</p>
         ) : (
           <p>
             رصيدك المسجَّل {moneyText(total)} ({breakdown}). هل يطابق الموجود فعلاً؟
@@ -328,7 +328,7 @@ export function ReconSheet({ onDismiss }: { onDismiss: () => void }) {
                 />
               ) : (
                 <Radio
-                  label="المطابقة"
+                  label="راجع فلوسك"
                   items={[
                     { value: 'match', label: 'مطابق' },
                     {

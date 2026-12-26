@@ -954,7 +954,7 @@ export const BOOKINGS: readonly Booking[] = [
     cod: null,
     load: { category: 'أقمشة', weight: 'نحو 9 كغ', pieces: 1 },
     state: 'failed',
-    events: { requestedAt: '2026-11-26T09:00', driverRespondedAt: '2026-11-26T10:00', pickupAt: '2026-11-27T08:00', failedAt: '2026-11-27T10:00', failedReason: 'العميل غير موجود في العنوان ورقمه لا يرد' },
+    events: { requestedAt: '2026-11-26T09:00', driverRespondedAt: '2026-11-26T10:00', pickupAt: '2026-11-27T08:00', failedAt: '2026-11-27T10:00', failedReason: 'الزبون غير موجود في العنوان ورقمه لا يرد' },
   },
   // وصل — بانتظار تأكيد صاحب المشروع — ص11/س7. استلم المبلغ من العميل.
   {
@@ -1050,7 +1050,7 @@ export const BOOKINGS: readonly Booking[] = [
     load: { category: 'إكسسوارات', weight: 'نحو 5 كغ', pieces: 1 },
     state: 'notDone',
     notDoneReason: 'goodsReturned',
-    events: { requestedAt: '2026-11-25T13:00', driverRespondedAt: '2026-11-25T15:00', pickupAt: '2026-11-26T12:00', failedAt: '2026-11-26T16:00', failedReason: 'العنوان مغلق والعميل مسافر', returnedAt: '2026-11-26T17:00', closedAt: '2026-11-26T17:00' },
+    events: { requestedAt: '2026-11-25T13:00', driverRespondedAt: '2026-11-25T15:00', pickupAt: '2026-11-26T12:00', failedAt: '2026-11-26T16:00', failedReason: 'العنوان مغلق والزبون مسافر', returnedAt: '2026-11-26T17:00', closedAt: '2026-11-26T17:00' },
   },
   // لم يكتمل: «لم يحضر» واعتراض السائق قيد المهلة (48 ساعة) — ص15/س9.
   {
@@ -1257,7 +1257,7 @@ export function nextActionCard(b: Booking, viewer: 'owner' | 'driver', now: stri
         }
         // ص6 — بعد بداية_الوصول
         const closeAt = shiftIso(t.arrivalEnd, DAY_H);
-        return card('ص6', 'لم يسجّل السائق استلاماً ولا تسليماً.', `إن استلم العميل الغرض، أكّد وصوله. وإن لم يتحرك أحد، يُغلق الحجز «لم يكتمل» ${dayDisplay(closeAt)} ${clockOf(closeAt)}.`, { kind: 'action', label: 'وصل الغرض' }, noShowPassed ? ['لم يحضر السائق'] : [], ['اقترح تغيير السعر أو الموعد', 'ألغِ الحجز', 'بلّغ الإدارة']);
+        return card('ص6', 'لم يسجّل السائق استلاماً ولا تسليماً.', `إن استلم الزبون الغرض، أكّد وصوله. وإن لم يتحرك أحد، يُغلق الحجز «لم يكتمل» ${dayDisplay(closeAt)} ${clockOf(closeAt)}.`, { kind: 'action', label: 'وصل الغرض' }, noShowPassed ? ['لم يحضر السائق'] : [], ['اقترح تغيير السعر أو الموعد', 'ألغِ الحجز', 'بلّغ الإدارة']);
       }
       case 'withDriver': {
         if (fullDay) {
