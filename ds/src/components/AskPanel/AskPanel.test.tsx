@@ -230,6 +230,16 @@ describe('AskPanel A6 (K2.1 + K2.5)', () => {
     expect(css).toMatch(/\.mds-ask-panel-send\.mds-icon-button::after[^}]*size-bar-button/s);
     expect(css).toContain('background-color: var(--mds-color-brand-signal-text)');
     expect(css).toContain('color: var(--mds-color-on-anchor)');
+    // الدائرة بلا رمز (عيب الزر البرتقالي الأجوف): position: relative
+    // وحده لا يغلب ::after — الصوري آخر أبناء العنصر في ترتيب الشجرة،
+    // فغطّت الدائرة المحرفَ. المحرف يأخذ درجة layer.sticky صريحة
+    // (نمط 28/F12 في FilterChips)، والإرسال والإيقاف وسهم التمرير سواء.
+    expect(css).toMatch(
+      /\.mds-ask-panel-send\.mds-icon-button svg,\s*\.mds-ask-panel-stop\.mds-icon-button svg \{[^}]*z-index: var\(--mds-layer-sticky\)/s,
+    );
+    expect(css).toMatch(
+      /\.mds-ask-panel-jump\.mds-icon-button svg \{[^}]*z-index: var\(--mds-layer-sticky\)/s,
+    );
     // §3.2: the empty pair — the mic and the keyboard in text-primary, no fill
     expect(css).toMatch(/\.mds-ask-panel-actions \.mds-voice-row > \.mds-icon-button[^{]*\{[^}]*text-primary/s);
     expect(css).toMatch(/\.mds-ask-panel-keyboard\.mds-icon-button[^{]*\{[^}]*text-primary/s);

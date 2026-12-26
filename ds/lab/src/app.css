@@ -1924,3 +1924,18 @@ button.lab-pending:disabled {
 .r6-stage-row {
   justify-content: center;
 }
+
+/* ── مشهد دليل محرف الإرسال/الإيقاف (جولة الخامس، عيب الجزء 1) ──────
+   صفحة معزولة (?askscene=glyph) تعرض عينتَي محرر «اسأل» أعلى الصفحة:
+   قيمة جاهزة (زر الإرسال) وbusy (زر الإيقاف) — الدليل لون بكسل وسط
+   الرمز من لقطة البناء، فلا قفزات تمرير عميقة تُسقط رسم المركّب.
+   الحديقة نفسها في الفهرس لا تتغير؛ هذه سقالة صفحة الدليل وحدها. */
+.ask-glyph-stage {
+  display: grid;
+  gap: var(--mds-space-16);
+  padding: var(--mds-space-16);
+  max-inline-size: 360px;
+  margin-inline: auto;
+  background-color: var(--mds-color-canvas);
+  min-block-size: 100vh;
+}

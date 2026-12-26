@@ -62,22 +62,29 @@ export function AskButton({
   /* ── r6 §3 — the invite: the motion plays while `invite` holds; its
    * natural end reports once so the app lowers the arm and records the
    * day. A cut (invite→false) simply joins back to rest inside the
-   * engine (join-ms) — no second callback for it: the app made it. */
-  const inviteEndedRef = useRef(false);
-  const prevInviteRef = useRef(invite);
-  if (prevInviteRef.current !== invite) {
-    prevInviteRef.current = invite;
-    if (invite) inviteEndedRef.current = false;
+   * engine (join-ms) — no second callback for it: the app made it.
+   *
+   * The once-guard is STATE adjusted during render — the documented
+   * compare-and-adjust pattern (AskPanel's own wasAmountMode rides it
+   * too): a rising `invite` resets the guard, and the end callback (an
+   * event, where setState is at home) latches it before reporting.
+   * react-hooks v7 (refs/immutability) forbade the old prevRef
+   * render-phase reset, and the state keeps the exact same
+   * per-session once contract. */
+  const [inviteEnded, setInviteEnded] = useState(false);
+  const [wasInvite, setWasInvite] = useState(invite);
+  if (wasInvite !== invite) {
+    setWasInvite(invite);
+    if (invite) setInviteEnded(false);
   }
   const onLogoEnd = useCallback(
     (motion: string) => {
-      if (motion === 'invite') {
-        if (inviteEndedRef.current) return;
-        inviteEndedRef.current = true;
-        onInviteEnd?.(true);
-      }
+      if (motion !== 'invite') return;
+      if (inviteEnded) return;
+      setInviteEnded(true);
+      onInviteEnd?.(true);
     },
-    [onInviteEnd],
+    [inviteEnded, onInviteEnd],
   );
 
   // §2-2 (ق2) — the label rides only a bar wide enough: measured at
