@@ -21,9 +21,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { GOVERNORATE_OPTIONS, DAY_OPTIONS, CAR_OPTIONS, CAR_TYPES, BRANCH_OPTIONS } from './filter-options';
 import type { KeypadKey } from '@micro/ds';
 import type { MovementTypeValue } from '@micro/ds';
-import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, NotificationsBell, NotificationBanner, NotificationRow, NotificationsPage, PageSearch, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, t, overrideTexts, resetTextOverrides } from '@micro/ds';
+import { IsolatedText, getMoneyTexts, AmountKeypad, ActionBar, AmountVisibilityProvider, BeforeAfter, AmountVisibilityToggle, DensityProvider, AskButton, AskSymbolIcon, BackIcon, BalanceRow, CalendarIcon, Button, Checkbox, CopyIcon, FavoriteIcon, RatingIcon, RouteIcon, AmountField, Radio, SearchField, TextArea, Toggle, ConfirmSheet, ContextBar, DangerIcon, DebtCard, DebtIcon, DeltaUpIcon, ArrowDownLeftIcon, ArrowUpRightIcon, EmptyState, EntityMark, FilterChips, FundBankIcon, FundCashIcon, FundWalletIcon, HeroSurface, IconButton, InlineBanner, LinkedObjects, Metric, MetricSmall, MovementInIcon, MovementRow, MovementTypeControl, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, OrderIcon, QuantityStepper, DateQuickChips, DurationPicker, TimePicker, PeriodSwitcher, NavDeliveryIcon, NavFinanceIcon, NavMarketIcon, NavOrdersIcon, NavTodayIcon, NotificationsButton, ObjectCard, ObjectRow, PageHeader, ProjectSwitcher, RetryIcon, SaveState, Section, SelectedIcon, SegmentedControl, Sheet, Skeleton, SlidersIcon, MenuIcon, AmountsHiddenIcon, AmountsShownIcon, ExpandIcon, MoreIcon, NoteIcon, PlusIcon, TrashIcon, SettingsProjectIcon, SettingsAppIcon, SettingsAccountIcon, HelpIcon, SignOutIcon, CameraIcon, CloseIcon, NotificationsIcon, ToneDoneIcon, DeliveryIcon, ClockIcon, StatusBadge, Surface, TabBar, TabBarTab, TextField, Tile, Toast, TransferRow, Well, SidePanel, AppointmentIcon, ViewListIcon, InsightsIcon, ToolsIcon, t, overrideTexts, resetTextOverrides } from '@micro/ds';
 import { formatDateParts, weekStartOf, fromEpochDays, epochDays, MonthGrid, DatePicker, PartyPicker, FundPicker, PhotoUploader, VoiceInput, SlideToConfirm, PriceTierBuilder, KeyValueList, DataTable, Disclosure, ActivityLog, ErrorState, PermissionNotice, ObjectSheet, GoogleSignInSlot, LockedDetails, NotificationCenter, GuestShell, AgendaList, useMonthFold } from '@micro/ds';
-import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, NotificationsGroup, NotificationBannerItem, SidePanelHandle, MonthGridFoldHandle } from '@micro/ds';
+import type { PeriodValue, MonthGridRange, PartyOption, FundOption, PhotoItem, PriceTier, LinkedObject, NotificationItem, SidePanelHandle, MonthGridFoldHandle } from '@micro/ds';
 import { pluralAr, pluralNouns } from '@micro/ds';
 import { amounts, drivers, edgeCases, funds, parties, projects, suppliers } from './data';
 /* أ4 — inline data-URI SVG portraits for the EntityMark src and the driver
@@ -33,8 +33,6 @@ const ENTITY_PHOTO_SM = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/20
 const ENTITY_PHOTO_MD = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 96 96%27%3E%3Crect width=%2796%27 height=%2796%27 fill=%27%234a8a7a%27/%3E%3Ccircle cx=%2748%27 cy=%2736%27 r=%2714%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 96h96V63c-16-8-32-8-48-4s-32-6-48-4z%27 fill=%27%232f5a4e%27/%3E%3C/svg%3E';
 const ENTITY_PHOTO_LG = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 96 96%27%3E%3Crect width=%2796%27 height=%2796%27 fill=%27%235a6a9e%27/%3E%3Ccircle cx=%2748%27 cy=%2736%27 r=%2714%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 96h96V63c-16-8-32-8-48-4s-32-6-48-4z%27 fill=%27%2339466b%27/%3E%3C/svg%3E';
 const DRIVER_PHOTO = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 320 400%27%3E%3Crect width=%27320%27 height=%27400%27 fill=%27%237a9e9f%27/%3E%3Ccircle cx=%27160%27 cy=%27152%27 r=%2760%27 fill=%27%23f2e5c9%27/%3E%3Cpath d=%27M0 400h320V264c-54-32-106-32-160-16s-106-24-160-16z%27 fill=%27%234a6a6b%27/%3E%3C/svg%3E';
-const YOUSEF_PHOTO = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 320 400%27%3E%3Crect width=%27320%27 height=%27400%27 fill=%27%235a7a9e%27%3E%3Ccircle cx=%27160%27 cy=%27152%27 r=%2760%27 fill=%27%23f2e5c9%27%3E%3Cpath d=%27M0 400h320V264c-54-32-106-32-160-16s-106-24-160-16z%27 fill=%27%23395068%27%3E%3C/svg%3E';
-const RAMI_PHOTO = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 320 400%27%3E%3Crect width=%27320%27 height=%27400%27 fill=%27%239e7a5a%27%3E%3Ccircle cx=%27160%27 cy=%27152%27 r=%2760%27 fill=%27%23f2e5c9%27%3E%3Cpath d=%27M0 400h320V264c-54-32-106-32-160-16s-106-24-160-16z%27 fill=%27%23685039%27%3E%3C/svg%3E';
 /* Domains wing (plan B): one import, rendered as one block after the
    batch-1 sections (the sections join SECTIONS through domainSections). */
 import { domainSections } from './domains';
@@ -123,11 +121,6 @@ const SECTIONS: { id: string; name: string }[] = [
   { id: 'project-switcher', name: t('title.projectSwitcher') },
   { id: 'side-panel', name: t('title.sidePanel') },
   { id: 'notifications-button', name: t('title.notificationsButton') },
-  { id: 'notifications-bell', name: t('title.notificationsBell') },
-  { id: 'notification-banner', name: t('title.notificationBanner') },
-  { id: 'notification-row', name: t('title.notificationRow') },
-  { id: 'notifications-page', name: t('title.notificationsPage') },
-  { id: 'page-search', name: t('title.pageSearch') },
   { id: 'ask-button', name: t('title.askButton') },
   { id: 'micro-logo', name: t('title.microLogo') },
   { id: 'confirm-sheet', name: t('title.confirmSheet') },
@@ -294,8 +287,6 @@ export function App() {
 
   const [chips, setChips] = useState<string[]>(['in']);
   const [chipsMulti, setChipsMulti] = useState<string[]>(['in', 'transfer']);
-  /* M-08 §2.2.3 — سطر المختار/الفلاتر المطبقة: رقائق تُزال بضغطها. */
-  const [chipsApplied, setChipsApplied] = useState<string[]>(['in', 'out', 'transfer']);
   // ADDENDUM-B cells garden: the driver-directory filter row (1أ/1ج).
   const [filterFrom, setFilterFrom] = useState<string[]>([]);
   const [filterDay, setFilterDay] = useState<string[]>([]);
@@ -384,159 +375,61 @@ export function App() {
   // payment line carries a real Money node — it hides with the page
   // (§1.23-6).
   const [notifState, setNotifState] = useState<'idle' | 'loading' | 'empty'>('idle');
-  /* micro-r5/2-notifications-search (القرار 91 — النسخ أولاً): عينة
-     مكوّنات الإشعارات والبحث الخمسة — الحالات حية: أزرار القرار تحسم
-     فوراً (تختفي ويحل سطر النتيجة)، و«اجعل الكل مقروءاً» يطفئ النقاط
-     معاً، والفارغة برسم الجرس وسطر الدور، والتحميل خمسة صفوف هيكل،
-     وفتح الإشعار يضيء الصف بالرجوع إليه. */
-  const [notifNewState, setNotifNewState] = useState<'ready' | 'loading' | 'empty'>('ready');
-  const [pageRead, setPageRead] = useState<Record<string, boolean>>({});
-  const [pageReturned, setPageReturned] = useState<string | null>(null);
-  const [pageRound, setPageRound] = useState(0);
-  const [pageNotice, setPageNotice] = useState(false);
-  // البطاقة لا تنزل عند تحميل الصفحة (m23 على ويبكِت: قلب الصفحة أثناء
-  // دخولها يفحص والمركز في الهواء) — نمط حديقة توست نفسه: الدخول بالضغط.
-  const [bannerGone, setBannerGone] = useState(true);
-  const [bannerRound, setBannerRound] = useState(0);
-  const [bellArrival, setBellArrival] = useState(0);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [searchValue, setSearchValue] = useState('');
-  const [searchApplied, setSearchApplied] = useState(false);
-/* معرفات بيانات عرض الإشعارات — ليست معرفات أقسام المختبر: بوابة
-   ds-registry تقرأ من هذا الملف معرفات الأقسام حرفياً (id: '..')، فلا
-   يجوز أن تحمل بيانات العرض (مجموعات الصفحة وصفوفها وأزرارها) معرفات
-   حرفية تُحسب أقساماً بلا مكوّن. القيم كما هي — التسمية وحدها عبر
-   الثوابت. */
-const NOTIF_DEMO_IDS = {
-  today: 'today',
-  yesterday: 'yesterday',
-  offer: 'offer',
-  order: 'order',
-  delivery: 'delivery',
-  stacked: 'stacked',
-  earlier: 'earlier',
-  system: 'system',
-  rowOffer: 'row-offer',
-  rowResult: 'row-result',
-  rowGone: 'row-gone',
-  rowSystem: 'row-system',
-  openOffer: 'open-offer',
-  approve: 'approve',
-  reject: 'reject',
-  net: 'net',
-} as const;
-
-  // عناصر الصفحة على نموذج micro-r5: الجملة قطعاً (الاسم عريض والمبلغ
-  // يخفى مع الصفحة §2.1)، والختم على زاوية الصورة، والسياق تحت الجملة،
-  // والمهلة والأزرار أو سطر النتيجة، وإشعار مجمّع بصورتين متداخلتين،
-  // ومن الإدارة بأيقونتها النظامية.
-  const notifPageGroups: readonly NotificationsGroup[] = [
-    /* بيانات نموذج micro-r5/2 حرفياً (صفحة المالك في MICRO-R5-2-demo):
-       نفس الجمل والصور والختم والوقت والسياق والمهلة والأزرار، ليتسنى
-       قياس المكوّنات الخمسة مقابل النموذج بالعرض والبيانات نفسها
-       (أمر المالك 26/12: أكبر فرق مسموح بكسل واحد). */
+  /* 0.21.0 (micro-r4/1-notifications): عينة صفحة الإشعارات — الحالات
+     كلها حية: الأزرار والنتيجة والمهلة، و«اجعل الكل مقروءاً»، والفارغة
+     والتحميل. */
+  const [notifPageState, setNotifPageState] = useState<'idle' | 'loading' | 'empty'>('idle');
+  const [notifPageDecided, setNotifPageDecided] = useState<string | null>(null);
+  const [notifPageRound, setNotifPageRound] = useState(0);
+  // عناصر الصفحة: عرض بأزراره (الأول ممتلئ والثاني رمادي) مع مهلة، وطلب
+  // جديد خبر بلا أزرار، وسليم الغرض بأزراره، ومستحسم يظهر سطر النتيجة
+  // (N04)، ودفعة أمس. أزرار العينة حية لكن ثابتة (الضغط يظهر الملاحظة —
+  // القرار الحقيقي يخفيها في الشاشة الحقيقية، وهنا يبقى العرض قابلاً
+  // للفحص) وسطر النتيجة ظاهر في صفّه.
+  const notifPageItems: readonly NotificationItem[] = [
     {
-      id: NOTIF_DEMO_IDS.today,
-      title: t('title.today'),
-      items: [
-        {
-          id: NOTIF_DEMO_IDS.offer,
-          unread: !pageRead.offer,
-          media: { kind: 'photo', src: DRIVER_PHOTO },
-          stamp: 'tag',
-          text: ['وافق ', { name: 'عمر الزعبي' }, ' بسعر ', { amount: '4 د' }],
-          context: 'فستان سهرة، إلى الزرقاء',
-          time: 'قبل 10 دقائق',
-          due: 'ينتهي بعد 50 دقيقة',
-          actionsWhenHidden: [
-            { id: NOTIF_DEMO_IDS.openOffer, text: ['افتح العرض'], tone: 'main' as const },
-          ],
-          actions: [
-            { id: NOTIF_DEMO_IDS.approve, text: ['وافق بـ ', { amount: '4 د' }], tone: 'main' as const },
-            { id: NOTIF_DEMO_IDS.reject, text: ['ارفض'], tone: 'quiet' as const },
-          ],
-        },
-        {
-          id: NOTIF_DEMO_IDS.order,
-          unread: !pageRead.order,
-          media: { kind: 'photo', src: ENTITY_PHOTO_MD },
-          stamp: 'check',
-          text: ['سلّم ', { name: 'خالد الشوابكة' }, ' الغرض إلى أم أحمد'],
-          context: 'ستائر صالون، 4 قطع',
-          time: '1:15 م',
-          actions: [
-            { id: NOTIF_DEMO_IDS.approve, text: ['كل شيء سليم'], tone: 'main' as const },
-            { id: NOTIF_DEMO_IDS.reject, text: ['فيه مشكلة'], tone: 'quiet' as const },
-          ],
-        },
-        {
-          id: NOTIF_DEMO_IDS.delivery,
-          unread: !pageRead.delivery,
-          media: { kind: 'photo', src: YOUSEF_PHOTO },
-          stamp: 'truck',
-          text: ['استلم ', { name: 'يوسف الخطيب' }, ' الغرض، وهو في الطريق'],
-          context: 'مرايل عمل × 6، إلى إربد',
-          time: '11:55 ص',
-        },
+      value: 'page-offer',
+      label: <>وافق <strong>عمر الزعبي</strong> بسعر 4 د</>,
+      media: drivers[0],
+      stamp: <ToneDoneIcon />,
+      context: 'طحين أبيض 50 كغ · عمّان',
+      time: 'الآن',
+      mode: 'today',
+      unread: true,
+      actions: [
+        { label: t('notify.approveAt', { price: '4' }), onPress: () => setNotifPageDecided('page-offer') },
+        { label: t('notify.reject'), onPress: () => setNotifPageDecided('page-offer') },
       ],
+      due: t('notify.dueIn', { minutes: '50' }),
     },
     {
-      id: NOTIF_DEMO_IDS.yesterday,
-      title: t('notify.yesterday'),
-      items: [
-        {
-          id: NOTIF_DEMO_IDS.stacked,
-          media: { kind: 'photo', src: RAMI_PHOTO },
-          stamp: 'check',
-          text: ['أكّد ', { name: 'رامي الدلابيح' }, ' الحجز'],
-          context: 'كراتين شحن، الجلب السبت 10:00 ص',
-          time: '5:10 م',
-        },
-        {
-          id: NOTIF_DEMO_IDS.system,
-          media: { kind: 'icon', icon: 'flag' },
-          text: ['ردّت الإدارة على بلاغك'],
-          context: 'التوصيل إلى مدبا',
-          time: '2:00 م',
-        },
-      ],
+      value: 'page-order',
+      label: <>طلب جديد من <strong>سلمى الحوراني</strong></>,
+      media: parties[0],
+      stamp: <DeliveryIcon />,
+      context: 'الزبالة · غداً',
+      time: 'قبل 10 دقائق',
+      mode: 'today',
+      unread: true,
     },
     {
-      id: NOTIF_DEMO_IDS.earlier,
-      title: t('notify.earlier'),
-      items: [
-        {
-          id: NOTIF_DEMO_IDS.rowGone,
-          media: { kind: 'photo', src: ENTITY_PHOTO_MD },
-          stamp: 'x',
-          text: ['اعتذر ', { name: 'خالد الشوابكة' }, ' عن طلبك: السيارة في الصيانة'],
-          context: 'قميص رسمي × 2، إلى السلط',
-          time: '24/11',
-        },
-        {
-          id: NOTIF_DEMO_IDS.rowResult,
-          media: { kind: 'icon', icon: 'prohibit' },
-          text: ['ألغى ', { name: 'عمر الزعبي' }, ' الحجز'],
-          context: 'هذا الحجز لم يعد موجوداً',
-          time: '22/11',
-          gone: true,
-        },
-      ],
+      value: 'page-decided',
+      label: <>سلّم <strong>يزن القضاة</strong> الغرض</>,
+      media: drivers[1],
+      stamp: <ClockIcon />,
+      context: 'طلب 1198 · الرصيفة',
+      time: '1:15 م',
+      mode: 'today',
+      result: t('notify.pageAllFine'),
+    },
+    {
+      value: 'page-payment',
+      label: <>وصلت دفعة من <strong>رنا العبادي</strong></>,
+      media: parties[2],
+      time: 'أمس 9:30 ص',
+      mode: 'yesterday',
     },
   ];
-  // بطاقة النازلة: الإشعار الذي ينتظرك وأنت داخل مايكرو (N16) —
-  // تدخل بالضغط على «أعدها» في قسمها، وتبقى 5 ثوانٍ ثم تصعد، وسحبها
-  // لأعلى يخفيها (السحب نفسه قياس المسبار الخاص بها).
-  const bannerItem: NotificationBannerItem | null = bannerGone
-    ? null
-    : {
-        /* نموذج micro-r5/2 (NEW.owner) حرفياً. */
-        id: NOTIF_DEMO_IDS.offer,
-        media: { kind: 'photo', src: YOUSEF_PHOTO },
-        stamp: 'check',
-        text: ['سلّم ', { name: 'يوسف الخطيب' }, ' الغرض إلى متجر الندى'],
-        context: 'مرايل عمل × 6',
-      };
   const [notifItems, setNotifItems] = useState<readonly NotificationItem[]>([
     {
       value: 'quote-1',
@@ -1595,8 +1488,8 @@ const NOTIF_DEMO_IDS = {
             </span>
             <button type="button" className={scale === 100 ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => applyScale(100)}>{t('lab.scale100')}</button>
             <button type="button" className={scale === 200 ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => applyScale(200)}>{t('lab.scale200')}</button>
-            <button type="button" className={pageState === 'loading' ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => setNotifNewState('loading')}>{t('state.loading')}</button>
-            <button type="button" className={pageState === 'empty' ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => setNotifNewState('empty')}>{t('state.empty')}</button>
+            <button type="button" className={pageState === 'loading' ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => setPageState('loading')}>{t('state.loading')}</button>
+            <button type="button" className={pageState === 'empty' ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => setPageState('empty')}>{t('state.empty')}</button>
             <button type="button" className={pageState === 'normal' ? 'lab-key lab-key--on' : 'lab-key'} onClick={() => setPageState('normal')}>{t('state.normal')}</button>
 
     </>
@@ -2473,22 +2366,6 @@ const NOTIF_DEMO_IDS = {
               onChange={() => {}}
               counter={{ label: t('lab.filtersCounter') }}
               appliedCount={1}
-            />
-          </div>
-          {/* M-08 §2.2.3 — سطر الفلاتر المطبقة/المختار: رقائق «label ✕»
-              بضغط يزيلها، والصف يلفّ أسطراً ولا يتمرر. */}
-          <div className="lab-row lab-row--full" data-ds-check="filter-chips-applied">
-            <span className="lab-label">{t('lab.chipsApplied')}</span>
-            <FilterChips
-              layout="applied"
-              label={t('filter.groupName')}
-              leading={[
-                { value: 'in', label: t('movement.in') },
-                { value: 'out', label: t('movement.out') },
-                { value: 'transfer', label: t('movement.transfer') },
-              ]}
-              value={chipsApplied}
-              onChange={setChipsApplied}
             />
           </div>
         </section>
@@ -3392,8 +3269,20 @@ const NOTIF_DEMO_IDS = {
               <Toast key={toastUndoKey} label={t('toast.quoteAccepted')} trailing={<Button variant="text" size="sm" onClick={() => setToastUndoKey(k => k + 1)}>{t('button.undo')}</Button>} onDismiss={() => {}} />
             </div>
           </div>
-          {/* §6 (دفعة 0.21.0) انتقل إلى مكوّنه الخاص NotificationBanner
-              (قسمه أدناه) — خيار top حُذف من Toast معه. */}
+          {/* §6 (دفعة 0.21.0): البطاقة النازلة من الأعلى — الصورة والجملة
+              والسياق، بلا أزرار، خمس ثوانٍ. */}
+          <div className="lab-row lab-row--full" data-ds-check="toast-top">
+            <span className="lab-label">{t('toast.topCard')}</span>
+            <div className="lab-toast-stage lab-toast-stage--top">
+              <Toast
+                placement="top"
+                label="وافق عمر الزعبي بسعر 4 د"
+                caption="طحين أبيض 50 كغ · عمّان"
+                media={<EntityMark size="md" value={drivers[0] as string} />}
+                onDismiss={() => {}}
+              />
+            </div>
+          </div>
         </section>
 
         {/* ---- SaveState (BRIEF 9.4 + 656 + 23.17): the four save states ---- */}
@@ -3773,8 +3662,14 @@ const NOTIF_DEMO_IDS = {
             <span className="lab-label">{t('state.unread')}</span>
             <NotificationsButton value={notifUnread} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} />
           </div>
-          {/* §2 (دفعة 0.21.0) انتقل إلى مكوّنه الخاص NotificationsBell
-              (قسمه أدناه) — خيار count حُذف من NotificationsButton معه. */}
+          {/* §2 (دفعة 0.21.0): جرس العدّ — الدائرة 18 برقم أبيض من 1 إلى 9
+              ثم «9+»، والجرس يرن مرة عند وصول إشعار، والفتح يمسح العد. */}
+          <div className="lab-row lab-bar-stage" data-ds-check="notifications-button-count">
+            <span className="lab-label">{t('notifications.countBell')}</span>
+            <NotificationsButton variant="count" value={bellCount} onPress={() => setBellCount(0)} />
+            <Button variant="secondary" size="sm" data-ds-exempt="" onClick={() => setBellCount((v) => Math.min(12, v + 1))}>{t('notifications.arrive')}</Button>
+            <NotificationsButton variant="count" value={12} onPress={() => {}} />
+          </div>
         </section>
 
         {/* ---- AskButton (MAIN-SCREENS-1.1 §1.2 + ملحق الحركة 1.1 §2/§3): the Ask Micro bar tile ---- */}
@@ -5431,264 +5326,36 @@ const NOTIF_DEMO_IDS = {
             <span className="lab-label">{t('state.empty')}</span>
             <Button variant="secondary" size="sm" onPress={() => { setNotifState('empty'); setNotifOpen(true); }}>{t('state.empty')}</Button>
           </div>
-          {/* micro-r4/1 §1–§7 (دفعة 0.21.0) انتقل إلى مكوّنه الخاص
-              NotificationsPage (قسمه أدناه) — خيار page حُذف من
-              NotificationCenter معه. */}
-        </section>
-
-        {/* ---- NotificationsBell (micro-r5/2 §2.5): جرس العدّ ذو الرنّة ---- */}
-        <section className="lab-section" id="notifications-bell">
-          <h2 className="lab-title">{t('lab.h.notificationsBell')}<span className="lab-tech">{t('title.notificationsBell')}</span></h2>
-          {/* العدد من 1 إلى 9 ثم «9+»، و«وصل إشعار» يزيد العدد فيرنّ
-              الجرس مرة (motion.bell-swing من 14° تنازلياً)، والفتح
-              يمسح العد. المفتاح arrivalKey: كل تغيير فيه يعيد الرنّة. */}
-          <div className="lab-row lab-bar-stage" data-ds-check="notifications-bell">
-            <span className="lab-label">{t('state.withCount')}</span>
-            <NotificationsBell
-              count={bellCount}
-              arrivalKey={`a${bellArrival}`}
-              label={bellCount > 0 ? t('sr.notificationsCount', { counted: String(bellCount) }) : t('sr.notifications')}
-              onPress={() => setBellCount(0)}
-            />
-            <Button variant="secondary" size="sm" data-ds-exempt="" onClick={() => { setBellCount((v) => Math.min(12, v + 1)); setBellArrival((k) => k + 1); }}>{t('notifications.arrive')}</Button>
-          </div>
-        </section>
-
-        {/* ---- NotificationBanner (micro-r5/2 §2.4): البطاقة النازلة ---- */}
-        <section className="lab-section" id="notification-banner">
-          <h2 className="lab-title">{t('lab.h.notificationBanner')}<span className="lab-tech">{t('title.notificationBanner')}</span></h2>
-          <p className="lab-note">{t('lab.notificationBannerHint')}</p>
+          {/* micro-r4/1-notifications §1–§7 (دفعة 0.21.0): الصفحة — بلا
+              Sheet. الحالات كلها حية: زر وافق يعمل فوراً (يقرأ الإشعار
+              ويظهر سطر النتيجة)، و«اجعل الكل مقروءاً» يطفئ النقاط معاً،
+              والفارغة برسم الجرس وسطر الدور، والتحميل خمسة صفوف هيكل. */}
           <div className="lab-row lab-row--full">
-            <span className="lab-label">{t('notify.bannerDemo')}</span>
-            <Button variant="secondary" size="sm" onClick={() => { setBannerGone(false); setBannerRound((r) => r + 1); }}>{t('notify.replayBanner')}</Button>
+            <span className="lab-label">{t('notify.pageDemo')}</span>
+            <div className="lab-notification-page-stage" data-ds-check="notification-center-page" key={notifPageRound}>
+              <NotificationCenter
+                variant="page"
+                state={notifPageState}
+                items={notifPageItems}
+                emptyHint={t('notify.emptyOwnerHint')}
+                onDismiss={() => {}}
+                /* العينة تعيد نفسها فور «اجعل الكل مقروءاً» (إعادة تركيب
+                   فورية): الفعل يعمل — النقاط تنطفئ معاً ثم تُعاد الصفحة
+                   في الإطار نفسه كي يبقى العرض كله قابلاً للفحص في
+                   الجولات المتتالية (انطفاء النقاط معاً مثبت في
+                   اختبارات المكوّن). */
+                onMarkAllRead={() => setNotifPageRound((r) => r + 1)}
+              />
+            </div>
+            {notifPageDecided ? <span className="lab-note">{t('notify.pageApproved')}</span> : null}
           </div>
-          {/* المسرح: طبقة fixed داخل إطار بارتفاع 220 — البطاقة تنزل من
-              أعلاه وتصعد بعد 5 ثوانٍ (أو بسحبها لأعلى — المسبار الخاص
-              بها يقيس السحب والضغط). */}
-          <div className="lab-banner-stage" data-ds-check="notification-banner" key={bannerRound}>
-            <NotificationBanner
-              item={bannerItem}
-              hidden={hidden}
-              onOpen={() => setToastText(t('notif.quoteArrived'))}
-              onDismiss={() => setBannerGone(true)}
-            />
-          </div>
-        </section>
-
-        {/* ---- NotificationRow (micro-r5/2 §2.2): الصف بمشابهاته ---- */}
-        <section className="lab-section" id="notification-row">
-          <h2 className="lab-title">{t('lab.h.notificationRow')}<span className="lab-tech">{t('title.notificationRow')}</span></h2>
-          <p className="lab-note">{t('lab.notificationRowHint')}</p>
-          <div className="lab-row lab-row--full" data-ds-check="notification-row">
-            <span className="lab-label">{t('state.waitingYou')}</span>
-            <Surface>
-              <ul className="lab-notification-rows">
-                <NotificationRow
-                  item={{
-                    id: NOTIF_DEMO_IDS.rowOffer,
-                    unread: true,
-                    media: { kind: 'photo', src: DRIVER_PHOTO },
-                    stamp: 'check',
-                    text: ['وافق ', { name: 'عمر الزعبي' }, ' بسعر ', { amount: '4' }],
-                    context: 'طحين أبيض 50 كغ · عمّان',
-                    time: 'الآن',
-                    due: 'ينتهي بعد 50 دقيقة',
-                    actions: [
-                      { id: NOTIF_DEMO_IDS.approve, text: ['وافق بـ ', { amount: '4' }], tone: 'main' as const },
-                      { id: NOTIF_DEMO_IDS.reject, text: [t('notify.reject')], tone: 'quiet' as const },
-                    ],
-                  }}
-                  hidden={hidden}
-                  onOpen={() => setToastText(t('notif.quoteArrived'))}
-                  onAction={() => setToastText(t('notify.pageApproved'))}
-                />
-              </ul>
-            </Surface>
-          </div>
-          <div className="lab-row lab-row--full">
-            <span className="lab-label">{t('state.decided')}</span>
-            <Surface>
-              <ul className="lab-notification-rows">
-                <NotificationRow
-                  item={{
-                    id: NOTIF_DEMO_IDS.rowResult,
-                    media: { kind: 'photo', src: DRIVER_PHOTO },
-                    stamp: 'clock',
-                    text: ['سلّم ', { name: 'يزن القضاة' }, ' الغرض'],
-                    context: 'طلب 1198 · الرصيفة',
-                    time: '1:15 م',
-                    result: t('notify.pageAllFine'),
-                  }}
-                  onOpen={() => setToastText(t('notif.quoteArrived'))}
-                />
-              </ul>
-            </Surface>
-          </div>
-          <div className="lab-row lab-row--full">
-            <span className="lab-label">{t('state.gone')}</span>
-            <Surface>
-              <ul className="lab-notification-rows">
-                <NotificationRow
-                  item={{
-                    id: NOTIF_DEMO_IDS.rowGone,
-                    media: { kind: 'stack', src: [ENTITY_PHOTO_SM, DRIVER_PHOTO] },
-                    text: ['وصلت دفعة من ', { name: 'رنا العبادي' }],
-                    time: 'أمس 9:30 ص',
-                    gone: true,
-                  }}
-                  onOpen={() => setToastText(t('notify.pageApproved'))}
-                />
-                <NotificationRow
-                  item={{
-                    id: NOTIF_DEMO_IDS.rowSystem,
-                    media: { kind: 'icon', icon: 'flag' },
-                    text: ['انتهت تعطلات الصيانة قبل موعدها'],
-                    context: 'من الإدارة',
-                    time: '24/11',
-                  }}
-                  onOpen={() => setToastText(t('notif.quoteArrived'))}
-                />
-              </ul>
-            </Surface>
-          </div>
-          <div className="lab-row lab-row--full">
-            <span className="lab-label">{t('state.returnedRow')}</span>
-            <Button variant="secondary" size="sm" onClick={() => setPageReturned('row-gone')}>{t('state.returnedRow')}</Button>
-            <Surface>
-              <ul className="lab-notification-rows" key={pageReturned}>
-                <NotificationRow
-                  item={{
-                    id: NOTIF_DEMO_IDS.rowGone,
-                    media: { kind: 'stack', src: [ENTITY_PHOTO_SM, DRIVER_PHOTO] },
-                    text: ['وصلت دفعة من ', { name: 'رنا العبادي' }],
-                    time: 'أمس 9:30 ص',
-                    gone: true,
-                  }}
-                  returned={pageReturned === 'row-gone'}
-                  onOpen={() => setPageReturned(null)}
-                />
-              </ul>
-            </Surface>
-          </div>
-        </section>
-
-        {/* ---- NotificationsPage (micro-r5/2 §2.3): الصفحة بحالاتها ---- */}
-        <section className="lab-section" id="notifications-page">
-          <h2 className="lab-title">{t('lab.h.notificationsPage')}<span className="lab-tech">{t('title.notificationsPage')}</span></h2>
-          <p className="lab-note">{t('lab.notificationsPageHint')}</p>
           <div className="lab-row">
             <span className="lab-label">{t('state.loading')}</span>
-            <Button variant="secondary" size="sm" onClick={() => setNotifNewState('loading')}>{t('state.loading')}</Button>
+            <Button variant="secondary" size="sm" onPress={() => setNotifPageState('loading')}>{t('state.loading')}</Button>
             <span className="lab-label">{t('state.empty')}</span>
-            <Button variant="secondary" size="sm" onClick={() => setNotifNewState('empty')}>{t('state.empty')}</Button>
-            <span className="lab-label">{t('notify.noticeDemo')}</span>
-            <Button variant="secondary" size="sm" onClick={() => setPageNotice((v) => !v)}>{t('notify.noticeDemo')}</Button>
+            <Button variant="secondary" size="sm" onPress={() => setNotifPageState('empty')}>{t('state.empty')}</Button>
             <span className="lab-label">{t('notify.pageReset')}</span>
-            <Button variant="secondary" size="sm" onClick={() => { setNotifNewState('ready'); setPageRead({}); setPageReturned(null); setPageNotice(false); setPageRound((r) => r + 1); }}>{t('notify.pageReset')}</Button>
-          </div>
-          {/* المسرح: هاتف بارتفاع 520 — الصفحة كاملة: شريطها برجوعها
-              وزر اسأل، ومجموعاتها الزمنية، وبطاقة الشبكة فوق القائمة،
-              والفارغة برسم الجرس، والتحميل خمسة صفوف هيكل. */}
-          {/* القرار في المختبر لا يُحسم بالضغط: الحسم يرفع الزرين من
-              الصفحة فتفقدهم بوابة ds-states عيّنتهم (المسح قبل فحص
-              التعطيل) — والقرار المحسوم مُعرض ساكناً في صف التوصيل
-              بسطر نتيجته. الضغط هنا يقرأ الصف ويومض نتيجة في التوست:
-              أثر مرئي حقيقي والعيّنة باقية. */}
-          <div className="lab-notifications-page-stage" data-ds-check="notifications-page" key={pageRound}>
-            <NotificationsPage
-              title={t('sheet.notificationsTitle')}
-              backLabel={t('button.back')}
-              end={<AskButton onPress={() => setAskOpen(true)} />}
-              state={notifNewState}
-              groups={notifPageGroups}
-              notices={pageNotice
-                ? [{ id: NOTIF_DEMO_IDS.net, icon: 'wifi-slash', title: 'لا يوجد إنترنت', text: 'هذه آخر نسخة، 3:20 م. الأزرار تعمل حين يعود.', actionText: 'أعد المحاولة' }]
-                : []}
-              offline={pageNotice}
-              hidden={hidden}
-              loadingTitle={t('title.today')}
-              emptyTitle={t('notify.emptyPage')}
-              emptyText={t('notify.emptyDriver')}
-              markAllText={t('notify.markAllRead')}
-              newItemText={t('notify.newItem')}
-              footer={t('notify.footerLine')}
-              returnedId={pageReturned ?? undefined}
-              onBack={() => setToastText(t('button.back'))}
-              onOpen={(id) => { setPageRead((r) => ({ ...r, [id]: true })); setPageReturned(id); }}
-              onAction={(id, actionId) => {
-                setPageRead((r) => ({ ...r, [id]: true }));
-                setToastText(actionId === NOTIF_DEMO_IDS.approve ? t('notify.pageApproved') : t('notify.reject'));
-              }}
-              onMarkAllRead={() => setToastText(t('notify.markAllRead'))}
-              onNoticeAction={() => setPageNotice(false)}
-            />
-          </div>
-        </section>
-
-        {/* ---- PageSearch (micro-r5/2 §2.6): مربع اسم الصفحة الذي يكبر ---- */}
-        <section className="lab-section" id="page-search">
-          <h2 className="lab-title">{t('lab.h.pageSearch')}<span className="lab-tech">{t('title.pageSearch')}</span></h2>
-          <p className="lab-note">{t('lab.pageSearchHint')}</p>
-          <div className="lab-row lab-row--full">
-            <span className="lab-label">{t('state.default')}</span>
-            {/* الحقل موجود دائماً ولا يُنشأ عند الضغط (B03 — لوحة مفاتيح
-                iPhone من أول ضغطة): الحالة المغلقة هي الراحة، والفتح
-                بضغط المربع يفتح الحقل في الضغطة نفسها، والنتائج من
-                التطبيق (السابقة والنتائج والحالات)، وapplied يلوّن الحد
-                بعد اعتماد كلمة. */}
-            <div className="lab-search-page-stage" data-ds-check="page-search">
-              <PageSearch
-                title="السوق"
-                prefix="ابحث في"
-                openLabel="السوق. اضغط للبحث في السوق"
-                inputLabel="ابحث في السوق"
-                cancelText="إلغاء"
-                clearLabel="امسح"
-                open={searchOpen}
-                value={searchValue}
-                applied={searchApplied}
-                start={<IconButton label="القائمة" onPress={() => setToastText('القائمة')}><MenuIcon /></IconButton>}
-                end={<><NotificationsBell count={bellCount} arrivalKey={`a${bellArrival}`} label={t('sr.notifications')} onPress={() => setBellCount(0)} /><AskButton onPress={() => setAskOpen(true)} /></>}
-                results={
-                  <div className="lab-search-panel">
-                    {searchValue.trim()
-                      ? <p className="lab-search-panel-note">النتائج عن «{searchValue.trim()}» — تُركّبها شاشة التطبيق (results من التطبيق)</p>
-                      : <p className="lab-search-panel-note">عمليات البحث الأخيرة وحالاتها — تُركّبها شاشة التطبيق</p>}
-                  </div>
-                }
-                navigation={(
-                  <nav className="lab-search-nav" aria-label={t('lab.variant.navigate')}>
-                    <button type="button">{t('nav.market')}</button>
-                    <button type="button">{t('nav.finance')}</button>
-                    <button type="button">{t('nav.orders')}</button>
-                    <button type="button">{t('nav.delivery')}</button>
-                    <button type="button">{t('nav.todayLong')}</button>
-                  </nav>
-                )}
-                onOpen={() => setSearchOpen(true)}
-                onCancel={() => { setSearchOpen(false); setSearchApplied(false); }}
-                onValueChange={setSearchValue}
-                onSubmit={() => setSearchApplied(true)}
-              >
-                <div className="lab-search-page-body">
-                  <FilterChips
-                    label={t('nav.market')}
-                    leading={[
-                      { value: 'all', label: t('button.all') },
-                      { value: 'dresses', label: 'فساتين' },
-                      { value: 'flour', label: 'طحين' },
-                    ]}
-                    value={['all']}
-                    onChange={() => {}}
-                  />
-                  <Surface>
-                    {['فستان سهرة سلمى الحوراني', 'دقيق قمح فاخر 50 كغ', 'خيمة أعراس شمال عمّان'].map((listing) => (
-                      <ObjectRow key={listing} label={listing} onPress={() => setToastText(listing)} />
-                    ))}
-                  </Surface>
-                </div>
-              </PageSearch>
-            </div>
+            <Button variant="secondary" size="sm" onPress={() => { setNotifPageState('idle'); setNotifPageDecided(null); setNotifPageRound((r) => r + 1); }}>{t('notify.pageReset')}</Button>
           </div>
         </section>
 

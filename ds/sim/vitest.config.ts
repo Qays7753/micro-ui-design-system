@@ -14,19 +14,9 @@ const dsDir = resolve(simDir, '..');
 
 export default defineConfig({
   plugins: [react()],
-  /* The test server's transform denies ids outside this package's root
-     by default — but the '@micro/ds' alias reaches the library's SOURCE
-     one package up, and the library's own ?raw imports reach files there
-     (NotificationsPage's bell art, conf97 ب2, and micro-r5 StartArt's
-     drawing files), so the library's whole source tree must stay
-     readable by the transform. The BUILD was always fine (vite build
-     walks the alias without the dev-server restriction); this is the
-     test-server path alone. */
-  server: {
-    fs: {
-      allow: [simDir, dsDir],
-    },
-  },
+  // micro-r5: ملفات رسم StartArt (?raw) تعيش في المكتبة خارج
+  // مجلد المحاكاة — اسمح لخادم vite بقراءة جذر ds كله.
+  server: { fs: { allow: [dsDir] } },
   resolve: {
     // Exact-match aliases (object aliases prefix-match and would also
     // rewrite '@micro/ds/styles.css' into 'index.ts/styles.css').

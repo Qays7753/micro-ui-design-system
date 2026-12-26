@@ -705,37 +705,3 @@
 .mds-filter-menu-list::-webkit-scrollbar {
   display: none;
 }
-
-/* ══════════════════════════════════════════════════════════════════
-   layout="applied"† (M-08 §2.2.3 — سطر الفلاتر المطبقة/المختار):
-   «ينكسر أسطراً ولا يتمرر» — the wrapping of decision 65 stays in
-   force (an applied value is a result the user must SEE; only the
-   stateless shortcut strip of 75(و) and the filter strip of ف20
-   scroll). The row's own block spacing belongs to the host.
-   ══════════════════════════════════════════════════════════════════ */
-.mds-filter-chips--applied {
-  flex-wrap: wrap;
-  overflow-x: visible;
-  min-height: 0;
-}
-
-/* The applied chip: the pill is the chip's FULL touch box — the shipped
-   M-08 shape (measured pixel-for-pixel from the simulation's
-   hand-drawn row before the transfer: box 98 = content 72 + padding 24
-   + the 1px border the pill paints, hairline surface-edge, surface
-   fill, radius full, padding 4/12, text at the body weight). The
-   transparent border RESERVES the same room the hand-drawn border
-   consumed inside the box — the ::after pill then covers the whole
-   box, border and all, so the pill's edges and the row's gaps land on
-   the exact pixels the simulation shipped.
-   The applied chip is a summary being REMOVED, not a filter being
-   toggled, so its text rides the body weight — lighter than every
-   toggled chip, exactly as the simulation shipped it. */
-.mds-filter-chips--applied .mds-filter-chip--applied-chip {
-  border: var(--mds-border-hairline) solid transparent;
-  font-weight: var(--mds-type-body-weight);
-}
-
-.mds-filter-chips--applied .mds-filter-chip--applied-chip::after {
-  inset-block: 0;
-}

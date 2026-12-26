@@ -62,7 +62,7 @@
  *   (owner decision ب1).
  */
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import type { CSSProperties, ReactNode, Ref } from 'react';
+import type { CSSProperties, Ref } from 'react';
 import { usePress } from '../../lib/use-press';
 import { SelectedIcon, ExpandIcon, FiltersIcon } from '../../icons';
 import { tokens } from '../../tokens/tokens';
@@ -88,7 +88,6 @@ export function FilterChips({
   onCellOpen,
   onChipOpen,
   counter,
-  trailing,
   className,
   id,
   style,
@@ -112,25 +111,6 @@ export function FilterChips({
         appliedCount={appliedCount}
         onAllFilters={onAllFilters}
         onCellOpen={onCellOpen}
-        className={className}
-        id={id}
-        style={style}
-        rest={rest}
-      />
-    );
-  }
-  // M-08 §2.2.3 — سطر المختار/الفلاتر المطبقة: رقائق تُزال بضغطها،
-  // تنكسر أسطراً ولا تتمرر. الخيار الثالث، قبل مسار الشريط الافتراضي.
-  if (layout === 'applied') {
-    return (
-      <AppliedRow
-        ref={ref}
-        leading={leading}
-        value={value}
-        onChange={onChange}
-        disabled={disabled}
-        label={label}
-        trailing={trailing}
         className={className}
         id={id}
         style={style}
@@ -424,110 +404,6 @@ function CounterChip({
     >
       <FiltersIcon size={16} className="mds-filter-chip-counter-icon" aria-hidden="true" />
       <span className="mds-filter-chip-label">{applied ? `${label} · ${count}` : label}</span>
-    </button>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* layout="applied"† (M-08 §2.2.3 — سطر الفلاتر المطبقة/المختار).      */
-/* ------------------------------------------------------------------ */
-
-/** The applied-values row: one «label ✕» chip per applied value — its
- *  press REMOVES it from the row's own value array. The row wraps onto
- *  more lines («ينكسر أسطراً ولا يتمرر») — a summary being removed, not
- *  a filter being toggled, so the wrapping of decision 65 stays in
- *  force here: nothing may hide an applied value. The row's own block
- *  spacing belongs to the host (the sheet's own rhythm), exactly as
- *  the hand-drawn simulation it replaces measured. */
-function AppliedRow({
-  leading,
-  value,
-  onChange,
-  disabled,
-  label,
-  trailing,
-  className,
-  id,
-  style,
-  rest,
-  ref,
-}: {
-  leading: readonly ChipOption[];
-  value: readonly string[];
-  onChange: (values: string[]) => void;
-  disabled: boolean;
-  label: string;
-  trailing?: ReactNode;
-  className?: string;
-  id?: string;
-  style?: CSSProperties;
-  rest: Record<string, unknown>;
-  ref?: Ref<HTMLDivElement>;
-}) {
-  const remove = (chipValue: string) => {
-    onChange(value.filter((v) => v !== chipValue));
-  };
-  return (
-    <div
-      ref={ref}
-      id={id}
-      style={style}
-      className={['mds-filter-chips', 'mds-filter-chips--applied', className]
-        .filter(Boolean)
-        .join(' ')}
-      role="group"
-      aria-label={label}
-      data-ds-check="filter-chips"
-      {...rest}
-    >
-      {leading.map((chip) => (
-        <AppliedChip
-          key={chip.value}
-          chip={chip}
-          disabled={disabled || chip.disabled === true}
-          onRemove={remove}
-        />
-      ))}
-      {trailing}
-    </div>
-  );
-}
-
-/** One applied chip — «label ✕». The ✕ rides INSIDE the label's own
- *  text (M-08 §2.2.3's literal «عمان ✕»), so it truncates with the
- *  label under the 200 cap and never renders as a separate glyph box;
- *  the accessible name is the REMOVE verb plus the value («أزل عمان»)
- *  — the press's own meaning, per 23.17. */
-function AppliedChip({
-  chip,
-  disabled,
-  onRemove,
-}: {
-  chip: ChipOption;
-  disabled: boolean;
-  onRemove: (value: string) => void;
-}) {
-  const { isPressed, pressProps } = usePress({
-    onPress: () => onRemove(chip.value),
-    disabled,
-  });
-  const classes = [
-    'mds-filter-chip',
-    'mds-filter-chip--applied-chip',
-    isPressed ? 'mds-filter-chip--pressed' : '',
-  ]
-    .filter(Boolean)
-    .join(' ');
-  return (
-    <button
-      type="button"
-      className={classes}
-      aria-label={`${t('filter.remove')} ${chip.label}`}
-      disabled={disabled}
-      data-ds-exempt={disabled ? undefined : ''}
-      {...pressProps}
-    >
-      <span className="mds-filter-chip-label">{chip.label} ✕</span>
     </button>
   );
 }

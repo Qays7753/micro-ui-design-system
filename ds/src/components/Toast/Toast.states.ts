@@ -1,10 +1,10 @@
-/** Toast.states.ts — applicable states (BRIEF 9.0 + 23.12 + 23.17).
- * micro-r4/1 §6's top-card states (topCard وtopCardWithMedia) moved to
- * the `NotificationBanner` component (micro-r5/2-notifications-search،
- * القرار 91) — deleted from here with the placement itself. */
+/** Toast.states.ts — applicable states (BRIEF 9.0 + 23.12 +
+ *  micro-r4/1-notifications §6, دفعة 0.21.0). */
 export const ToastStates = [
   'default',
   'withAction',
   'focusedPaused',
+  'topCard',
+  'topCardWithMedia',
 ] as const;
 export type ToastStateId = (typeof ToastStates)[number];

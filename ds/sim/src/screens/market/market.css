@@ -591,12 +591,22 @@
   color: var(--mds-color-disabled-fg);
 }
 
-/* M-08: سطر المختار تحت البحث (2.2.3) وعناوين الحروف المثبتة.
-   رقائق المختار نفسها صارت خيار layout="applied" في مكتبة
-   FilterChips (قواعد اليد sim-location-chips/sim-location-chip حُذفت
-   مع النقل) — بقي هنا حاشية الصف وحدها: مسافة الورقة فوقه وتحته. */
-.sim-location-selected {
+/* M-08: رقائق المختار تحت البحث (2.2.3) وعناوين الحروف المثبتة. */
+.sim-location-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-space-8);
   margin-block: var(--mds-space-8);
+}
+.sim-location-chip {
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  background: var(--mds-color-surface);
+  border-radius: var(--mds-radius-full);
+  padding: var(--mds-space-4) var(--mds-space-12);
+  font-size: var(--mds-type-label-size);
+  min-height: var(--mds-size-touch-min);
+  display: inline-flex;
+  align-items: center;
 }
 .sim-location-section {
   margin-block: var(--mds-space-8);

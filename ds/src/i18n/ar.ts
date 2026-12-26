@@ -115,46 +115,24 @@ export const arBase = {
   // NotificationCenter (BATCH2-SPECS §1.23): the «سابقاً» group title
   // and the empty sheet's one sentence (§1.23-8: اليوم، سابقاً).
   'notify.earlier': { kind: 'title', text: 'سابقاً' },
-  /* micro-r5/2-notifications-search (القرار 91 — النسخ أولاً): نصوص
-     مكوّنات الإشعارات والبحث الخمسة. مفاتيح الدفعة القديمة التي
-     استبدلتها (countBell وtopCard وpageDemo وdueIn وapproveAt
-     وemptyOwnerHint) حُذفت مع الخيارات الميتة التي كانت تخدمها،
-     وبند 206 (سقف كلمات approveAt) أُغلق بالحذف لا بالصياغة. */
+  /* micro-r4/1-notifications §3/§7 (دفعة 0.21.0): صفحة الإشعارات. */
   'notify.yesterday': { kind: 'title', text: 'أمس' },
   'notify.markAllRead': { kind: 'button', text: 'اجعل الكل مقروءاً' },
   'notify.emptyPage': { kind: 'empty', text: 'لا إشعارات بعد' },
+  'notifications.countBell': { kind: 'badge', text: 'جرس العدّ — الدائرة 18 والرنّة' },
   'notifications.arrive': { kind: 'button', text: 'وصل إشعار' },
+  'toast.topCard': { kind: 'badge', text: 'البطاقة النازلة من الأعلى (§6)' },
+  'notify.emptyOwnerHint': { kind: 'help', text: 'ما يصير من طلبات ودفعات يصلك هنا أولاً.' },
+  'notify.pageDemo': { kind: 'badge', text: 'الصفحة — بلا ورقة (دفعة 0.21.0)' },
   'notify.pageReset': { kind: 'button', text: 'أعد العينة' },
   'notify.pageApproved': { kind: 'sentence', text: 'وافقت. تأكد الحجز.' },
   'notify.pageAllFine': { kind: 'sentence', text: 'كل شيء سليم.' },
+  'notify.approveAt': { kind: 'button', text: 'وافق بـ {price} د' },
   'notify.reject': { kind: 'button', text: 'ارفض' },
   'notify.allFine': { kind: 'button', text: 'كل شيء سليم' },
   'notify.problem': { kind: 'button', text: 'فيه مشكلة' },
+  'notify.dueIn': { kind: 'badge', text: 'ينتهي بعد {minutes} دقيقة' },
   'notify.empty': { kind: 'empty', text: 'الإشعارات تظهر هنا.' },
-  'notify.newItem': { kind: 'button', text: 'إشعار جديد' },
-  'notify.footerLine': { kind: 'sentence', text: 'تبقى الإشعارات 30 يوماً' },
-  'notify.emptyDriver': { kind: 'help', text: 'هنا تصلك ردود السائقين، وأخبار التوصيل.' },
-  'notify.noticeDemo': { kind: 'button', text: 'خبر الشبكة' },
-  'notify.replayBanner': { kind: 'button', text: 'أعد البطاقة' },
-  'notify.bannerDemo': { kind: 'badge', text: 'البطاقة النازلة' },
-  'state.waitingYou': { kind: 'badge', text: 'بانتظارك' },
-  'state.decided': { kind: 'badge', text: 'مستحسم' },
-  'state.gone': { kind: 'badge', text: 'محذوف الهدف' },
-  'state.returnedRow': { kind: 'badge', text: 'راجع إليه' },
-  'title.notificationsBell': { kind: 'title', text: 'جرس الإشعارات' },
-  'title.notificationBanner': { kind: 'title', text: 'بطاقة الإشعار' },
-  'title.notificationsPage': { kind: 'title', text: 'صفحة الإشعارات' },
-  'title.notificationRow': { kind: 'title', text: 'صف الإشعار' },
-  'title.pageSearch': { kind: 'title', text: 'بحث الصفحة' },
-  'lab.h.notificationsBell': { kind: 'title', text: 'جرس العدد' },
-  'lab.h.notificationBanner': { kind: 'title', text: 'البطاقة النازلة' },
-  'lab.h.notificationsPage': { kind: 'title', text: 'صفحة الإشعارات' },
-  'lab.h.notificationRow': { kind: 'title', text: 'صف الإشعار' },
-  'lab.h.pageSearch': { kind: 'title', text: 'مربع بحث الصفحة' },
-  'lab.notificationBannerHint': { kind: 'help', text: 'تبقى خمس ثوانٍ ثم تصعد، وسحبها لأعلى يخفيها.' },
-  'lab.notificationRowHint': { kind: 'help', text: 'الاسم عريض والمبلغ يخفى مع الصفحة.' },
-  'lab.notificationsPageHint': { kind: 'help', text: 'مجموعات زمنية وبطاقة شبكة وفارغة برسم الجرس.' },
-  'lab.pageSearchHint': { kind: 'help', text: 'الحقل دائماً موجود فلوحة المفاتيح تفتح فوراً.' },
   'ask.placeholder': { kind: 'placeholder', text: 'اسأل مايكرو' },
   'ask.amountLabel': { kind: 'badge', text: 'السؤال' },
   'button.askSend': { kind: 'button', text: 'أرسل' },
@@ -634,8 +612,6 @@ export const arBase = {
   'lab.chipsKinds': { kind: 'title', text: 'الأنواع الثلاثة ف12' },
   'lab.filtersCounter': { kind: 'button', text: 'الفلاتر' },
   'lab.chipsOneLine': { kind: 'title', text: 'سطر واحد ف20' },
-  /* M-08 §2.2.3: عنوان عينة سطر الفلاتر المطبقة في المختبر. */
-  'lab.chipsApplied': { kind: 'title', text: 'المطبقة، تُزال بضغطها' },
   'lab.tileAtCustomers': { kind: 'caption', text: 'عند 3 عملاء' },
   'lab.tileAtSuppliers': { kind: 'caption', text: 'عند 4 موردين' },
   // القرار 88 (بطاقات المال — MICRO-MONEY-TILES-1.0): حديقة البطاقات
@@ -1165,8 +1141,6 @@ export const arBase = {
   'state.fourSegments': { kind: 'badge', text: 'أربعة أجزاء' },
   'title.filterChips': { kind: 'title', text: 'رقائق التصفية' },
   'filter.allFilters': { kind: 'title', text: 'كل الفلاتر' },
-  /* M-08 §2.2.3: فعل إزالة رقاقة المختار — اسم الوصول لكل رقاقة مطبقة. */
-  'filter.remove': { kind: 'button', text: 'أزل' },
   'ask.suggestions': { kind: 'title', text: 'اقتراحات' },
   'filter.clearFrom': { kind: 'option', text: 'أي محافظة' },
   'filter.clearTo': { kind: 'option', text: 'أي محافظة' },

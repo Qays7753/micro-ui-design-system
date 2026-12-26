@@ -1,20 +1,17 @@
 /**
  * FilterChips.types.ts — props of the FilterChips row (BRIEF 9.1, 23.16,
  * 23.18) + the cells layout and per-cell menu (DESIGN-STANDARD-4.0
- * ADDENDUM-B, owner decisions 2026-12-13: ب1/ب5) + the applied-values
- * row (M-08 §2.2.3 — رقائق المختار القابلة للإزالة).
+ * ADDENDUM-B, owner decisions 2026-12-13: ب1/ب5).
  *
- * Three layouts beside the default chip row:
+ * Two modes:
  * - default (BRIEF 9.1): the horizontally scrolling multi-select chip row.
  * - `layout="cells"`† (ADDENDUM-B 1أ): four content-width cells in one row,
  *   no horizontal scroll; more than 4 filters render 3 + «كل الفلاتر · N».
  *   Each cell is a single-select filter opening a `menu`† dropdown (1ج).
- * - `layout="applied"`† (M-08 §2.2.3): the wrapping applied-values row —
- *   «label ✕» chips whose press removes them; ينكسر أسطراً ولا يتمرر.
  *
  * Free design-value props banned (23.18); every value comes from tokens.
  */
-import type { ReactNode, Ref } from 'react';
+import type { Ref } from 'react';
 export interface ChipOption {
     /** The chip's stable identity — a value inside the selected array. */
     value: string;
@@ -135,25 +132,8 @@ export interface FilterChipsProps {
      * alone (a hidden filter is a result the user can't see; a hidden
      * shortcut is just a shortcut). No snap (L9: chips never snap), the
      * next edge peeks (layout.scroll-peek-min), at most 6 links.
-     * `applied`† (M-08 §2.2.3 — سطر الفلاتر المطبقة/المختار) renders the
-     * APPLIED-VALUES row: one «label ✕» chip per applied value, its press
-     * REMOVES that value from the row's own value array (onChange), and
-     * the row WRAPS onto more lines instead of scrolling («ينكسر أسطراً
-     * ولا يتمرر»). The pill is the chip's FULL touch box (the applied
-     * chip is a summary being removed, not a filter being toggled) and
-     * the text rides label-size at the body weight — the shipped M-08
-     * shape, measured pixel-for-pixel from the simulation before the
-     * transfer. The optional `trailing` slot rides inside the row after
-     * the chips — the host's «امسح الكل» text Button (M-08 §2.2.3).
      */
-    layout?: 'cells' | 'links' | 'applied';
-    /**
-     * `layout="applied"` — the host's trailing node inside the wrapping
-     * row, after the chips: M-08 §2.2.3's `Button variant="text"
-     * size="sm"` «امسح الكل». Wraps WITH the chips (it is part of the
-     * line). Unused by the other layouts.
-     */
-    trailing?: ReactNode;
+    layout?: 'cells' | 'links';
     /**
      * The cells (ADDENDUM-B 1أ) — required when `layout="cells"`. More
      * than 4 render 3 + «كل الفلاتر · N» (never hidden by scrolling).
