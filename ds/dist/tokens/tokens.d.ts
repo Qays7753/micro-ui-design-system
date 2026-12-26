@@ -52,6 +52,36 @@ export declare const tokens: {
         readonly "on-dark": "#FFFFFF";
         readonly "on-dark-action": "#8CCFD6";
         readonly "value-flash-on-anchor": "rgb(255 255 255 / 14%)";
+        readonly "color-art-anchor-deep": "#0A3038";
+        readonly "color-art-box": "#DDAE82";
+        readonly "color-art-box-fold": "#D3A071";
+        readonly "color-art-box-inside": "#8F5F33";
+        readonly "color-art-box-light": "#EBC7A3";
+        readonly "color-art-box-mark": "#A9743F";
+        readonly "color-art-box-side": "#C48F60";
+        readonly "color-art-city": "#CFDEE1";
+        readonly "color-art-cream": "#F6E4D3";
+        readonly "color-art-data-deep": "#3F6B76";
+        readonly "color-art-data-halo": "#5D8B97";
+        readonly "color-art-gold": "#EDBE78";
+        readonly "color-art-gold-deep": "#D29C4F";
+        readonly "color-art-gold-light": "#F5D3A0";
+        readonly "color-art-leaf": "#7E9A46";
+        readonly "color-art-leaf-dark": "#6C883A";
+        readonly "color-art-leaf-deep": "#5F7C33";
+        readonly "color-art-leaf-light": "#8DAA54";
+        readonly "color-art-leaf-pale": "#9DB765";
+        readonly "color-art-mist": "#DCE8EA";
+        readonly "color-art-mist-deep": "#9DBCC2";
+        readonly "color-art-mist-line": "#CFDDE0";
+        readonly "color-art-olive-shine": "#AFC476";
+        readonly "color-art-paper": "#F1F5F6";
+        readonly "color-art-sack": "#EFE6DA";
+        readonly "color-art-sack-side": "#D8CBB9";
+        readonly "color-art-signal-deep": "#BF5F40";
+        readonly "color-art-signal-halo": "#E38C6E";
+        readonly "color-art-sky": "#E6EEF0";
+        readonly "color-photo-crop-scrim": "rgb(14 62 70 / 78%)";
     };
     readonly role: {
         readonly "focus-ring": "brand-text";
@@ -645,6 +675,8 @@ export declare const tokens: {
         readonly "logo-tip-arrow-radius": 3;
         readonly "logo-write-width": 3;
         readonly "logo-write-height": 20;
+        readonly "size-photo-crop-icon-small": 18;
+        readonly "size-start-art-project-h": 262;
     };
     readonly motion: {
         readonly duration: {
@@ -654,6 +686,17 @@ export declare const tokens: {
             readonly sm: 200;
             readonly md: 280;
             readonly lg: 360;
+            readonly "start-art-arrow": 2400;
+            readonly "start-art-box-delay": 1500;
+            readonly "start-art-bump": 500;
+            readonly "start-art-clock": 8000;
+            readonly "start-art-items": 7000;
+            readonly "start-art-key": 4000;
+            readonly "start-art-star": 5000;
+            readonly "start-art-star-offset": 2000;
+            readonly "start-art-voice": 1500;
+            readonly "start-art-voice-step": 300;
+            readonly "start-art-wheel": 900;
         };
         readonly exit: {
             readonly xs: 80;

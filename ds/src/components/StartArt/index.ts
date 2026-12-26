@@ -1,2 +1,2 @@
 export { StartArt } from './StartArt';
-export type { StartArtProps, StartArtVariant } from './StartArt.types';
+export type { StartArtProps, StartArtScene, StartArtSpace } from './StartArt.types';

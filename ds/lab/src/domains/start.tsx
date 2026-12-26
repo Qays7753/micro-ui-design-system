@@ -88,29 +88,42 @@ function StartArtGarden() {
   return (
     <div>
       <div className="lab-row">
-        <Button variant="text" size="sm" aria-pressed={paused} onPress={() => setPaused((p) => !p)}>
+        <Button variant="text" size="sm" aria-pressed={paused} onPress={() => setPaused(!paused)}>
           {paused ? 'استئناف الحركة' : 'أوقف الحركة (paused)'}
         </Button>
       </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">welcome (J01) — 500</span>
-        <StartArt variant="welcome" art={<ArtOf raw={welcomeBox} />} label="لوحة الترحيب" paused={paused} />
+      {/* النسخ المعتمد (micro-r5): كل مشهد له scene وspace، والرسم
+          داخل المكوّن — لا art خارجي ولا variant. */}
+      <div className="lab-row lab-row--full"><span className="lab-label">welcome</span>
+        <StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" paused={paused} />
       </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">band (J03/J16) — 236</span>
-        <StartArt variant="band" art={<ArtOf raw={bandBrowser} />} label="لوحة المتصفح" paused={paused} />
+      <div className="lab-row lab-row--full"><span className="lab-label">welcome + banner</span>
+        <StartArt scene="welcome" space="banner" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" paused={paused} />
       </div>
-      <div className="lab-row lab-row--full"><span className="lab-label">band-three-cards (J03 القصيرة) + keyboard (J06)</span>
-        <StartArt variant="band-three-cards" art={<ArtOf raw={bandNoGoogle} />} label="لوحة بلا حساب Google" paused={paused} />
+      <div className="lab-row lab-row--full"><span className="lab-label">account</span>
+        <StartArt scene="account" label="هاتف عليه حساب، وبجانبه مفتاح" paused={paused} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">browser</span>
+        <StartArt scene="browser" label="الانتقال من تطبيق آخر إلى المتصفح" paused={paused} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">project</span>
+        <StartArt scene="project" label="صندوق فيه منتجات متنوعة" paused={paused} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">driver</span>
+        <StartArt scene="driver" label="سيارة توصيل وبطاقة سائق" paused={paused} />
+      </div>
+      <div className="lab-row lab-row--full"><span className="lab-label">review</span>
+        <StartArt scene="review" label="لوح مراجعة وساعة" paused={paused} />
       </div>
     </div>
   );
 }
 
-
 const CROP_SRC = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 120 90%27%3E%3Crect width=%27120%27 height=%2790%27 fill=%27%23E38C6E%27/%3E%3Ccircle cx=%2730%27 cy=%2730%27 r=%2718%27 fill=%27%23F2B49B%27/%3E%3Crect x=%2770%27 y=%2740%27 width=%2736%27 height=%2736%27 rx=%278%27 fill=%27%230E3E46%27/%3E%3C/svg%3E';
 
 function PhotoCropGarden() {
   const [shape, setShape] = useState<'square' | 'circle'>('square');
-  const [log, setLog] = useState('{x:0, y:0, scale:1}');
+  const [log, setLog] = useState('لم يُغيَّر شيء بعد');
   return (
     <div>
       <div className="lab-row">
@@ -122,26 +135,30 @@ function PhotoCropGarden() {
         </Button>
       </div>
       <div className="lab-row lab-row--full">
-        <div style={{ maxWidth: 'var(--mds-size-photo-crop-frame)' }}>
-          <PhotoCrop
-            shape={shape}
-            label="قص صورة المشروع"
-            src={CROP_SRC}
-            alt="عينة غلاف"
-            onChange={(v) => setLog(`{x:${v.x.toFixed(2)}, y:${v.y.toFixed(2)}, scale:${v.scale.toFixed(2)}}`)}
-          />
-        </div>
+        {/* النسخ المعتمد (micro-r5): عنوان وأزرار وlabels
+            كلها خصائص نصية للمكوّن، والشاشة كاملة فيه. */}
+        <PhotoCrop
+          shape={shape}
+          src={CROP_SRC}
+          title="صورة المشروع"
+          hint="حرّك الصورة بإصبعك حتى تستقيم"
+          stageLabel="موضع الصورة"
+          zoomLabel="تكبير الصورة"
+          closeLabel="إغلاق"
+          changeText="صورة أخرى"
+          confirmText="استعملها"
+          onChange={(v) => setLog(`{x:${Math.round(v.x)}, y:${Math.round(v.y)}, size:${Math.round(v.size)}, zoom:${v.zoom.toFixed(2)}}`)}
+          onConfirm={(v) => setLog(`استُعملت: {x:${Math.round(v.x)}, y:${Math.round(v.y)}, size:${Math.round(v.size)}}`)}
+          onChangePhoto={() => setLog('صورة أخرى — تُختار من جهازك')}
+          onClose={() => setLog('أغلِقت')}
+        />
       </div>
       <div className="lab-row lab-row--full">
-        <span className="lab-label">موضع القص المعطى للتطبيق: {log}</span>
+        <span className="lab-label">موضع القص المعطى للشاشة: {log}</span>
       </div>
     </div>
   );
 }
 
-export const startSections: DomainSection[] = [
-  { id: 'step-list', name: 'StepList — الخطوات المرقّمة', content: <StepListGarden /> },
-  { id: 'start-card', name: 'StartCard — بطاقتا البداية', content: <StartCardGarden /> },
-  { id: 'start-art', name: 'StartArt — لوحة الرسم', content: <StartArtGarden /> },
   { id: 'photo-crop', name: 'PhotoCrop — قص الصورة', content: <PhotoCropGarden /> },
 ];

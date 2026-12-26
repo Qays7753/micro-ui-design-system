@@ -1,67 +1,35 @@
-import { render, screen, fireEvent } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
-import { PhotoCrop } from './PhotoCrop';
+import { describe, expect, it } from 'vitest';
+import { clampView, fromValue, toValue, zoomAt } from './PhotoCrop.math';
 
-const SRC = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%23e38c6e%27/%3E%3C/svg%3E';
+const boxes = [
+  { naturalWidth: 760, naturalHeight: 1000, stage: 360, frame: 296 },
+  { naturalWidth: 2000, naturalHeight: 300, stage: 320, frame: 272 },
+  { naturalWidth: 300, naturalHeight: 300, stage: 390, frame: 296 },
+];
 
-describe('PhotoCrop (micro-r3-2/6 §2)', () => {
-  it('renders the frame over a movable photo', () => {
-    const { container } = render(<PhotoCrop label="قص صورة المشروع" src={SRC} alt="غلاف الورشة" />);
-    expect(container.querySelector('.mds-photo-crop-frame')).toBeTruthy();
-    const img = container.querySelector('.mds-photo-crop-photo') as HTMLImageElement;
-    expect(img.getAttribute('src')).toBe(SRC);
+describe('PhotoCrop', () => {
+  it('لا فراغ: المربع داخل الصورة دائماً', () => {
+    for (const box of boxes)
+      for (const zoom of [0, 1, 1.7, 3, 9])
+        for (const dx of [-9999, -40, 0, 9999])
+          for (const dy of [-9999, 13, 9999]) {
+            const v = toValue(clampView({ zoom, dx, dy }, box), box);
+            expect(v.x).toBeGreaterThanOrEqual(0);
+            expect(v.y).toBeGreaterThanOrEqual(0);
+            expect(v.x + v.size).toBeLessThanOrEqual(box.naturalWidth + 1e-6);
+            expect(v.y + v.size).toBeLessThanOrEqual(box.naturalHeight + 1e-6);
+            expect(v.zoom).toBeGreaterThanOrEqual(1);
+            expect(v.zoom).toBeLessThanOrEqual(3);
+          }
   });
-
-  it('square rides the 22% radius class, circle rides the circle class', () => {
-    const { container, rerender } = render(<PhotoCrop label="قص" src={SRC} alt="صورة" />);
-    expect(container.querySelector('.mds-photo-crop--square')).toBeTruthy();
-    rerender(<PhotoCrop shape="circle" label="قص" src={SRC} alt="صورة" />);
-    expect(container.querySelector('.mds-photo-crop--circle')).toBeTruthy();
+  it('الموضع يرجع كما حُفظ', () => {
+    const box = boxes[0]!;
+    const view = clampView({ zoom: 2, dx: 60, dy: -90 }, box);
+    const back = fromValue(toValue(view, box), box);
+    expect(back.dx).toBeCloseTo(60);
+    expect(back.dy).toBeCloseTo(-90);
   });
-
-  it('zoom buttons move the scale within 1..3 and report it via onChange', () => {
-    const onChange = vi.fn();
-    const { container } = render(<PhotoCrop label="قص" src={SRC} alt="صورة" onChange={onChange} />);
-    const [minus, plus] = [...container.querySelectorAll('.mds-photo-crop-zoom button')];
-    fireEvent.click(plus);
-    expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ scale: 1.2 }));
-    fireEvent.click(minus);
-    expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ scale: 1 }));
-  });
-
-  it('the scale never exceeds 3 or drops under 1 (§2: من 1 إلى 3)', () => {
-    const onChange = vi.fn();
-    const { container } = render(<PhotoCrop label="قص" src={SRC} alt="صورة" onChange={onChange} />);
-    const [, plus] = [...container.querySelectorAll('.mds-photo-crop-zoom button')];
-    for (let i = 0; i < 15; i++) fireEvent.click(plus);
-    expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ scale: 3 }));
-  });
-
-  it('keyboard arrows move the crop and +/− zoom (§2: الأسهم 8 و±)', () => {
-    const onChange = vi.fn();
-    const { container } = render(<PhotoCrop label="قص" src={SRC} alt="صورة" onChange={onChange} />);
-    const stage = container.querySelector('.mds-photo-crop-stage') as HTMLElement;
-    fireEvent.keyDown(stage, { key: '+' });
-    expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ scale: 1.1 }));
-    fireEvent.keyDown(stage, { key: 'ArrowUp' });
-    const last = onChange.mock.calls[onChange.mock.calls.length - 1][0];
-    expect(last.y).toBeLessThan(0);
-    expect(last.scale).toBeCloseTo(1.1);
-  });
-
-  it('never shows a gap inside the frame: offset clamps to 0.5(scale−1)', () => {
-    const onChange = vi.fn();
-    const { container } = render(
-      <PhotoCrop label="قص" src={SRC} alt="صورة" onChange={onChange} value={{ x: 0, y: 0, scale: 1 }} />,
-    );
-    const stage = container.querySelector('.mds-photo-crop-stage') as HTMLElement;
-    // عند scale=1 القيد صفر — أي سهم لا يحرك إطلاقًا (لا فراغ ممكن)
-    fireEvent.keyDown(stage, { key: 'ArrowRight' });
-    expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ x: 0, y: 0 }));
-  });
-
-  it('screen reader hears the name and the one hint (11.4-style)', () => {
-    render(<PhotoCrop label="قص صورة المشروع" src={SRC} alt="غلاف الورشة" />);
-    expect(screen.getByRole('application', { name: /قص صورة المشروع/ })).toBeTruthy();
+  it('التكبير حول نقطة يبقيها مكانها', () => {
+    expect(zoomAt({ zoom: 1, dx: 0, dy: 0 }, 2, 50, 20)).toEqual({ zoom: 2, dx: -50, dy: -20 });
   });
 });
