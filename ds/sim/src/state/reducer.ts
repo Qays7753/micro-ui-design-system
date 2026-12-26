@@ -563,9 +563,19 @@ export function reducer(state: SimState, action: SimAction): SimState {
        *  مشطوبة بشارة «ملغاة» في مكانها. */
       const m = state.movements.find((x) => x.id === action.id);
       if (!m || !m.saved || m.cancelled) return state;
+      /* V06: وقت الإلغاء يُسجَّل في سجل الحركة (سطر «أُلغيت» بوقته) —
+       *  edit بلا before (لا شيء تغيّر: سُحبت من الرصيد). */
+      const now = new Date();
+      const cancelEdit: MovementEdit = {
+        date: SIM_TODAY,
+        time: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
+        before: {},
+      };
       return {
         ...state,
-        movements: state.movements.map((x) => (x.id === action.id ? { ...x, saved: false, cancelled: true } : x)),
+        movements: state.movements.map((x) =>
+          x.id === action.id ? { ...x, saved: false, cancelled: true, edits: [...(x.edits ?? []), cancelEdit] } : x,
+        ),
         ui: { ...state.ui, cancelToast: action.id },
       };
     }
@@ -583,6 +593,53 @@ export function reducer(state: SimState, action: SimAction): SimState {
             ...(target === 'project' ? { projectLogo: dataUrl } : { personPhoto: dataUrl }),
           },
         },
+      };
+    }
+    case 'funds/addAccount': {
+      /* F03 (§3): إضافة الحساب — «كم فيه الآن؟» يفتتحه برصيده، و«لا
+       *  أعرف الآن» تتركه غير معروف (F07). حركة الافتتاح باسمه. */
+      const now = new Date();
+      const opening: Movement | null =
+        action.amount !== null && action.amount > 0
+          ? {
+              id: nextMovementId(state.movements),
+              op: 'opening',
+              date: SIM_TODAY,
+              time: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
+              type: 'in',
+              fund: 'account',
+              amount: Math.round(action.amount),
+              party: null,
+              note: 'رصيد الحساب عند إضافته',
+              saved: true,
+            }
+          : null;
+      return {
+        ...state,
+        movements: opening ? [...state.movements, opening] : state.movements,
+        fundsAccountMissing: false,
+        fundsAccountUnknown: action.amount === null,
+      };
+    }
+    case 'funds/writeAccountBalance': {
+      /* F07: «اكتب رصيدك» — حركة افتتاح تحسم الرصيد غير المعروف. */
+      const now = new Date();
+      const opening: Movement = {
+        id: nextMovementId(state.movements),
+        op: 'opening',
+        date: SIM_TODAY,
+        time: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
+        type: 'in',
+        fund: 'account',
+        amount: Math.max(0, Math.round(action.amount)),
+        party: null,
+        note: 'رصيد الحساب',
+        saved: true,
+      };
+      return {
+        ...state,
+        movements: [...state.movements, opening],
+        fundsAccountUnknown: false,
       };
     }
     case 'funds/merge': {
