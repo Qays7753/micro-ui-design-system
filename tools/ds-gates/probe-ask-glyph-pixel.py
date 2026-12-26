@@ -8,18 +8,19 @@ svg positioned كذلك، وكلاهما بلا ترتيب — والصوري آ
 ترتيب الشجرة فتُرسم الدائرة فوقه وتغطيه.
 
 الدليل المطلوب من المالك: لون البكسل في وسط الرمز من لقطة البناء،
-لا قيمة color. المسبار يفتح حديقة AskPanel في المختبر (المحركان)،
-يحدد rect الزرين من البناء نفسه، يقتطع لقطة زر كل منهما بحجم
-المقياس الفعلي، ثم يقرأ البكسل في مركز الزر — مركز المحرف نفسه:
+لا قيمة color. المسبار يفتح عيّنتي الإرسال والإيقاف في المختبر
+(المحركان)، يمرّر كل زر إلى داخل المنظر بيده، يقتطع لقطة viewport
+بإحداثيات rect الزر نفسها، ثم يعدّ داخل قرص الدائرة المرسومة
+(size.bar-button داخل size.touch-min):
 
-  send  : on-anchor (#FFFFFF) فوق دائرة brand-signal-text — قبل
-          الإصلاح كان البكسل برتقالياً (#AF4928) لأن الدائرة تغطي
-          المحرف.
-  stop  : النمط نفسه — on-anchor فوق brand-signal-text.
-  jump  : سهم القفز text-primary فوق دائرة surface (إن وُجد على
-          المسرح) — نفس النمط الذي أمر المالك بفحصه.
+  - بكسلات on-anchor (#FFFFFF): ضربات المحرف فوق الدائرة.
+    قبل الإصلاح صفر (الدائرة تغطي كل شيء)، بعده عشرات إلى
+    مئات (مستوى الطائرة للإرسال، ضربتا حلقة الإيقاف).
+  - بكسلات brand-signal-text (#AF4928): الدائرة موجودة حيّة في
+    الحالتين — الإصلاح رتّب الطبقات ولم يحذف الدائرة.
 
-القراءة من getComputedStyle (قيمة color) ليست دليلاً — البكسل وحده.
+رمز الإيقاف حلقي أجوف الوسط — لذلك العدّ على القرص كله لا على
+بكسل المركز وحده، وبكسل مركز الإرسال يطبع أيضاً في التقرير.
 """
 import argparse
 import io
@@ -45,13 +46,12 @@ sys.path.insert(0, str(ROOT / 'tools' / 'ds-gates'))
 
 from common import LocalServer, browser_session  # noqa: E402
 
-# ألوان الرموز تُقرأ من tokens.json (لا شيء مثبّت في المسبار)
-import json as _json  # noqa: E402
-TOKENS = _json.loads((ROOT / 'docs' / 'design-system' / 'tokens.json').read_text(encoding='utf-8'))
-def _tok(name):
-    return TOKENS['color'][name]
-ON_ANCHOR = _tok('on-anchor')
-SIGNAL = _tok('brand-signal-text')
+# ألوان الرموز والدوائر من tokens.json — لا شيء مثبّت في المسبار
+TOKENS = json.loads((ROOT / 'docs' / 'design-system' / 'tokens.json').read_text(encoding='utf-8'))
+ON_ANCHOR = TOKENS['color']['on-anchor']
+SIGNAL = TOKENS['color']['brand-signal-text']
+SIZE_TOUCH_MIN = TOKENS['size']['touch-min']
+SIZE_BAR_BUTTON = TOKENS['size']['bar-button']
 
 
 def _hex_to_rgb(h):
@@ -59,26 +59,62 @@ def _hex_to_rgb(h):
     return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 
 
-def _pixel(page, selector):
-    """لقطة العنصر نفسه (تُمرّر تلقائياً) + مركز المحرف في وسط الزر."""
-    loc = page.locator(selector)
-    if loc.count() == 0:
+def _near(px, rgb, tol=12):
+    return all(abs(c - t) <= tol for c, t in zip(px, rgb))
+
+
+def _measure(page, selector):
+    """تمرير يدوي + لقطة viewport بمنطقة الزر + عدّ داخل قرص الدائرة."""
+    found = page.evaluate(
+        """(sel) => {
+          const el = document.querySelector(sel);
+          if (!el) return null;
+          el.scrollIntoView({ block: 'center', inline: 'nearest' });
+          return true;
+        }""",
+        selector,
+    )
+    if not found:
         return None
-    png = loc.first.screenshot()
+    page.wait_for_timeout(350)
+    rect = page.evaluate(
+        """(sel) => {
+          const r = document.querySelector(sel).getBoundingClientRect();
+          return { x: r.x, y: r.y, w: r.width, h: r.height,
+                   dpr: window.devicePixelRatio };
+        }""",
+        selector,
+    )
+    png = page.screenshot(clip={'x': rect['x'], 'y': rect['y'],
+                                'width': rect['w'], 'height': rect['h']})
     from PIL import Image
     img = Image.open(io.BytesIO(png)).convert('RGB')
     w, h = img.size
-    pts = []
-    # البكسل في المركز ونقاط حوله — المحرف يتوسط الدائرة فيتقاطع
-    # المركزان، وحول المركز ضربات المحرف الأعرض من نقطة.
-    for dx, dy in ((w // 2, h // 2), (w // 2 - 1, h // 2),
-                   (w // 2 + 1, h // 2), (w // 2, h // 2 - 1),
-                   (w // 2, h // 2 + 1), (w // 4, h // 2),
-                   (w // 2, h // 4)):
-        pts.append('#%02X%02X%02X' % img.getpixel((dx, dy)))
-    box = loc.first.bounding_box()
-    return {'rect': {k: round(box[k]) for k in ('x', 'y', 'width', 'height')},
-            'imgSize': [w, h], 'centerPixels': pts}
+    on_anchor = _hex_to_rgb(ON_ANCHOR)
+    signal = _hex_to_rgb(SIGNAL)
+    # قرص الدائرة المرسومة: size.bar-button متمركزة داخل size.touch-min.
+    # العدّ داخل نصف قطرها ناقص شعرة (حدود + تنعيم) حتى لا يمسّ
+    # الخارج سطح الصندوق الأبيض فيُحسب للرمز.
+    dpr = rect.get('dpr') or 1
+    r_dev = (SIZE_BAR_BUTTON / 2 - 0.75) * dpr
+    cx_dev, cy_dev = w / 2, h / 2
+    glyph_px = 0
+    circle_px = 0
+    for yy in range(0, h):
+        dy = yy + 0.5 - cy_dev
+        for xx in range(0, w):
+            dx = xx + 0.5 - cx_dev
+            if dx * dx + dy * dy > r_dev * r_dev:
+                continue
+            px = img.getpixel((xx, yy))
+            if _near(px, on_anchor):
+                glyph_px += 1
+            elif _near(px, signal):
+                circle_px += 1
+    center_hex = '#%02X%02X%02X' % img.getpixel((w // 2, h // 2))
+    return {'rect': {k: round(rect[k]) for k in ('x', 'y', 'w', 'h')},
+            'imgSize': [w, h], 'centerPixel': center_hex,
+            'glyphPixels': glyph_px, 'circlePixels': circle_px}
 
 
 def main():
@@ -98,11 +134,10 @@ def main():
                 page.goto(url, wait_until='domcontentloaded', timeout=30000)
                 page.wait_for_selector('[data-ds-check="ask-panel"]', state='attached', timeout=15000)
                 page.wait_for_timeout(500)
-                # زر الإرسال: عيّنة الحالة الطبيعية (value جاهز)؛ زر الإيقاف: عيّنة busy
                 btn = {}
                 for role, sel in (('send', '[data-ds-check="ask-panel"] .mds-ask-panel-send'),
                                   ('stop', '[data-ds-check="ask-panel"] .mds-ask-panel-stop')):
-                    m = _pixel(page, sel)
+                    m = _measure(page, sel)
                     if m is None:
                         problems.append(f'{engine}: {role} button not on stage')
                         btn[role] = None
@@ -113,35 +148,33 @@ def main():
     finally:
         server.stop()
 
-    on_anchor = _hex_to_rgb(ON_ANCHOR)
-    signal = _hex_to_rgb(SIGNAL)
-
-    def _near(hexs, rgb, tol=10):
-        r, g, b = _hex_to_rgb(hexs)
-        return all(abs(c - t) <= tol for c, t in zip((r, g, b), rgb))
-
     for engine, btn in results.items():
         for role in ('send', 'stop'):
             m = btn.get(role) if btn else None
             if not m:
                 continue
-            pts = m['centerPixels']
-            # الدليل: بكسل المركز محرف on-anchor، لا دائرة brand-signal
-            has_glyph = any(_near(p, on_anchor) for p in pts)
-            # دليل الحياة: البكسل عند حافة الدائرة (خارج المحرف) برتقالي
-            # — الدائرة موجودة والمحرف فوقها، لا غياب الدائرة كلها.
+            glyph = m['glyphPixels']
+            circle = m['circlePixels']
+            if circle <= 0:
+                problems.append(
+                    f"{engine}/{role}: the drawn circle is GONE "
+                    f"(glyph={glyph}, circle={circle}) — the fix over-reached")
             if args.phase == 'after':
-                if not has_glyph:
+                if glyph < 30:
                     problems.append(
-                        f"{engine}/{role}: GLYPH STILL COVERED — center pixels {pts} "
-                        f"show the bare circle, no on-anchor glyph")
+                        f"{engine}/{role}: GLYPH STILL COVERED — only {glyph} on-anchor "
+                        f"pixels inside the circle disk (center {m['centerPixel']}); "
+                        f"expected the glyph's strokes on top")
                 else:
-                    print(f"  {engine}/{role}: glyph on-anchor pixel found {pts}")
+                    print(f"  {engine}/{role}: glyph paints above the circle — "
+                          f"on-anchor pixels in disk={glyph}, circle pixels={circle}, "
+                          f"center={m['centerPixel']}")
             else:
-                if has_glyph:
+                if glyph > 0:
                     problems.append(f"{engine}/{role}: glyph already visible — defect not live?")
                 else:
-                    print(f"  {engine}/{role}: DEFECT LIVE — {pts}")
+                    print(f"  {engine}/{role}: DEFECT LIVE — {glyph} glyph pixels "
+                          f"inside the disk, center {m['centerPixel']}")
 
     out = ROOT / 'reports' / 'agent5-part1' / f'ask-glyph-pixel-{args.phase}.json'
     out.parent.mkdir(parents=True, exist_ok=True)
