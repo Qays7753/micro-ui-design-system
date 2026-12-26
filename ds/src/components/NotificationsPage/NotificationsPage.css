@@ -31,6 +31,10 @@
   gap: var(--mds-space-4);
   min-block-size: var(--mds-size-control-lg);
   padding-inline: var(--mds-space-12);
+  /* النموذج (11-notifications ‎.tb): خلفية الشريط قماشة الرسم نفسها —
+     كانت شفافة فتظهر من تحتها أرضية الصفحة، والنتيجة واحدة بصرياً،
+     لكنها هنا صريحة كما في النموذج. */
+  background-color: var(--mds-color-canvas);
 }
 
 .mds-notifications-page-back {

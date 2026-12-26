@@ -37,4 +37,4 @@ export const MONEY_NEXT_READY = false;
  * وmicro-r4/3). المفتاح مطفأ على main: لا مدخل يصل إليها ولا يتغير
  * شيء يراه المستخدم؛ يفتحه المنسق بعد فحصه.
  */
-export const NOTIFY_ORDERS_NEXT_READY = true; // TEMP-BUILD-FOR-MEASUREMENT
+export const NOTIFY_ORDERS_NEXT_READY = false;

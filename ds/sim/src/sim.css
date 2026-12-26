@@ -2980,6 +2980,8 @@ button.sim-later--tap {
 .sim-edit-hint {
   margin: var(--mds-space-12) 0 0;
   color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
 }
 
 .sim-edit-reason {
@@ -3073,11 +3075,12 @@ button.sim-later--tap {
 
 /* ═══ الصناديق (MICRO-FUNDS — خلف MONEY_NEXT_READY) — أنماط صفحة الثالث ═══ */
 
+/* F01 (.tt2 في النموذج): التسمية سطر والرقم تحته */
 .sim-funds-total {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-block-end: var(--mds-space-12);
+  flex-direction: column;
+  gap: var(--mds-space-4);
+  margin-block: var(--mds-space-8) var(--mds-space-12);
 }
 
 .sim-funds-total small {
@@ -3135,10 +3138,71 @@ button.sim-later--tap {
 .sim-funds-hint {
   margin: var(--mds-space-12) 0 0;
   color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+}
+
+/* V02: «متى؟» صندوق ساكن كحقول النموذج (fd/in في النموذج) */
+.sim-edit-when-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-4);
+}
+
+.sim-edit-when-field small {
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+}
+
+.sim-edit-when-box {
+  display: flex;
+  align-items: center;
+  block-size: var(--mds-size-amount-field);
+  padding: 0 var(--mds-space-12);
+  border: var(--mds-border-field) solid var(--mds-color-field-border);
+  border-radius: var(--mds-radius-md);
+  background: var(--mds-color-surface);
+  color: var(--mds-color-text-primary);
+}
+
+/* V01 (.ln في النموذج): سطر التفصيل — سطر واحد بفاصل شعري */
+.sim-edit-ln {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-12);
+  min-block-size: var(--mds-size-row-min);
+  border-top: var(--mds-border-hairline) solid var(--mds-color-line-table);
+}
+
+.sim-edit-ln small {
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+}
+
+.sim-edit-ln b {
+  font-weight: 500;
 }
 
 /* ── صفحة الإشعارات الكاملة (أمر المالك 26/12 الجزء 3-أ، خلف
    NOTIFY_ORDERS_NEXT_READY) ── */
+
+/* ‎.sim-screen غلاف الشاشة عمود flex بارتفاع الشاشة نفسه (100dvh لا
+   min-height): الصفحة مكوّن تمرير ذاتي (الشريط يثبت والقائمة تتمرر
+   داخلياً كما الهاتف في النموذج) — بmin-height وحدها تكبر الشاشة
+   بالمحتوى فيتمرر الوجه كله، والصفحة (block-size 100%) لا ترث ارتفاع
+   auto بmin-height، فتُحدّد هنا وتمتلئ بها flex:1. */
+.sim-screen[data-sim-screen-body='notifications'] {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  block-size: 100dvh;
+}
+.sim-screen[data-sim-screen-body='notifications'] > .mds-notifications-page {
+  flex: 1 1 auto;
+  min-block-size: 0;
+}
 
 /* §9 «رسالة الصباح»: بطاقة فوق القائمة، بلا أيقونة، اسم المشروع عريضاً
    والسطر تحته — الضغط كله يفتح «مشروعي الآن». لا تدخل القائمة ولا
