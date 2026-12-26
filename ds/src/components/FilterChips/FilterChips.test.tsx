@@ -321,7 +321,7 @@ describe('FilterChips 79(…) / القسم 3 + ف12 + ف20 (MICRO-POLISH-R2-1.0)
     expect(all[all.length - 1]!.classList.contains('mds-filter-chip--selected')).toBe(false);
   });
 
-  it('ف12 (cells) — the caret rides ONLY the cell that opens a list', () => {
+  it('أمر المالك 26/12 (cells) — the caret rides EVERY cell that opens a list or a sheet', () => {
     const cells: FilterCell[] = [
       {
         value: 'city',
@@ -341,9 +341,12 @@ describe('FilterChips 79(…) / القسم 3 + ف12 + ف20 (MICRO-POLISH-R2-1.0)
         allLabel="الكل"
       />,
     );
-    const [withMenu, withoutMenu] = [...container.querySelectorAll('.mds-filter-cell')];
-    expect(withMenu.querySelectorAll('.mds-filter-cell-caret')).toHaveLength(1);
-    expect(withoutMenu.querySelectorAll('.mds-filter-cell-caret')).toHaveLength(0);
+    // 13-market S05/S07–S10: every cell carries the arrow — each cell
+    // opens a list (its own menu) or a sheet (onCellOpen); ف12's
+    // menu-only rule was superseded by the owner order of 26/12.
+    for (const cell of container.querySelectorAll('.mds-filter-cell')) {
+      expect(cell.querySelectorAll('.mds-filter-cell-caret')).toHaveLength(1);
+    }
   });
 
   it('القسم 3 (cells) — the caret rotates 180° while the menu is open', () => {

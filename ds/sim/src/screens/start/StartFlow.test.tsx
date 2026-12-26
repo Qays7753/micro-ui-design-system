@@ -57,7 +57,8 @@ describe('StartFlow خلف START_FLOW_READY (conf98 الجزء 2)', () => {
     const owner = screen.getByText(START_TEXTS.roles.choices[0].label);
     const visitor = screen.getByText(START_TEXTS.roles.choices[3].label);
     const cont = screen.getByText(START_TEXTS.roles.continue).closest('button') as HTMLButtonElement;
-    expect((cont as HTMLButtonElement).disabled).toBe(true);
+    /* النموذج J05: «أدير مشروعي» مختارة عند الفتح — «تابع» مفعّل. */
+    expect((cont as HTMLButtonElement).disabled).toBe(false);
     fireEvent.click(visitor);
     expect((cont as HTMLButtonElement).disabled).toBe(false);
     fireEvent.click(owner); // يلغي الزائر
@@ -66,7 +67,7 @@ describe('StartFlow خلف START_FLOW_READY (conf98 الجزء 2)', () => {
 
   it('J05: اختيار المشروع أولًا يقود إلى J06 (اسم المشروع)', () => {
     render(<StartFlow startScreen="roles" />);
-    fireEvent.click(screen.getByText(START_TEXTS.roles.choices[0].label));
+    /* «أدير مشروعي» مختارة افتراضيًا (النموذج) — «تابع» مباشرة. */
     fireEvent.click(screen.getByText(START_TEXTS.roles.continue));
     // العنوان يظهر مرتين (h1 + label الحقل)
     expect(screen.getAllByText(START_TEXTS.projectName.title).length).toBeGreaterThan(0);

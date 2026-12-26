@@ -15,7 +15,7 @@ export const START_TEXTS = {
     terms: 'بالمتابعة توافق على الشروط وسياسة الخصوصية',
   },
   waiting: {
-    title: 'ننتظر Google…',
+    title: 'ننتظر Google',
     cancel: 'ألغِ',
   },
   cancelled: {
@@ -40,8 +40,8 @@ export const START_TEXTS = {
   browser: {
     /* جولة التطابق (نموذج J16 حرفيًا): العنوان والسطر
      * الافتتاحي وخطوة ثانية تحت كل خطوة. */
-    title: 'افتح مايكرو من Chrome.',
-    titleIos: 'افتح مايكرو من Safari.',
+    title: 'افتح مايكرو من Chrome',
+    titleIos: 'افتح مايكرو من Safari',
     line: 'أنت داخل تطبيق آخر، وGoogle لا يقبل الدخول منه.',
     steps: [
       { label: 'انسخ الرابط' },
