@@ -131,16 +131,21 @@ function TextLinks({
 }) {
   return (
     <div className="sim-start-links">
+      {/* النموذج: رابط <a> مباشر flex:1 h48 — النص في العنصر
+       * نفسه (لا span داخلي) كي يطابق القياس. */}
       {items.map((it) => (
-        <Button
+        <a
           key={it.label}
-          variant="text"
-          disabled={it.disabled}
+          href="#"
           className="sim-start-linkrow"
-          onPress={it.onPress}
+          aria-disabled={it.disabled || undefined}
+          onClick={(e) => {
+            e.preventDefault();
+            if (!it.disabled) it.onPress();
+          }}
         >
           {it.label}
-        </Button>
+        </a>
       ))}
     </div>
   );

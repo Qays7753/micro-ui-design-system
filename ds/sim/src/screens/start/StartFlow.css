@@ -1090,3 +1090,33 @@
   min-block-size: 0;
   overflow: hidden;
 }
+
+/* ── روابط الرحلة كلها (النموذج): صف 48 لمسًا عرض كامل ── */
+
+.sim-start .sim-start-links {
+  /* النموذج: الروابط في صف أفقي (gap 8)، كل رابط flex:1
+     بارتفاع 48 — رابطان جنبا إلى جنب. */
+  display: flex;
+  flex-direction: row;
+  gap: var(--mds-space-8);
+  inline-size: 100%;
+}
+
+.sim-start .sim-start-links .sim-start-linkrow {
+  flex: 1;
+  block-size: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: var(--mds-type-button-size);
+  line-height: var(--mds-type-button-line);
+  text-decoration: none;
+  color: var(--mds-color-text-primary);
+  cursor: pointer;
+}
+
+.sim-start .sim-start-links .sim-start-linkrow[aria-disabled='true'] {
+  opacity: 0.5;
+  pointer-events: none;
+}
