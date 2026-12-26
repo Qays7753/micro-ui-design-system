@@ -19,7 +19,8 @@ import { SimTabBar } from './shell/SimTabBar';
 import { RoleScreen } from './shell/RoleScreen';
 import { StartFlow } from './screens/start/StartFlow';
 import type { StartScreenId } from './screens/start/startTexts';
-import { START_FLOW_READY } from './state/featureFlags';
+import { START_FLOW_READY, PANEL_NEXT_READY } from './state/featureFlags';
+import { PanelScreen } from './screens/panel/PanelScreens';
 import { TasksSheet } from './shell/TasksSheet';
 import { applyRootFontScale, identityStyle } from './shell/identityStyle';
 import { SimProvider, useSim, useSimDispatch } from './state/store';
@@ -118,6 +119,13 @@ function Shell() {
     return (q as StartScreenId | null) ?? undefined;
   });
 
+  /* شاشات القائمة الجانبية (3-panel) — للقياس وحده خلف
+     PANEL_NEXT_READY: ‎?panel=k01 يعرضها بلا مدخل مستخدم. */
+  const [panelId] = useState<string | undefined>(() => {
+    if (!PANEL_NEXT_READY) return undefined;
+    return new URLSearchParams(window.location.search).get('panel') ?? undefined;
+  });
+
   const openLab = useCallback(() => {
     setPanelOpen(false);
     setMotionPrefs({ labOpen: true });
@@ -144,6 +152,10 @@ function Shell() {
     },
     [dispatch],
   );
+
+  if (PANEL_NEXT_READY && state.role === null && panelId) {
+    return <PanelScreen id={panelId} />;
+  }
 
   if (START_FLOW_READY && state.role === null && startOpen) {
     return (

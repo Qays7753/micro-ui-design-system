@@ -59,6 +59,7 @@ import {
 import './StartFlow.css';
 import { START_TEXTS, type StartScreenId } from './startTexts';
 import { GoogleSlotSim } from './GoogleSlotSim';
+import { AccountPanel } from '../panel/AccountPanel';
 import microLogo from './art/micro-logo.svg';
 import tileAsk from './art/tile-ask.svg?raw';
 import tileDelivery from './art/tile-delivery.svg?raw';
@@ -868,8 +869,10 @@ export function StartFlow({
          * معتمة rgba(16,23,25,.4) — اللوحة 334px بحد 24
          * على جانبها الأيسر. */
         <StartShell onExit={onExit} screen="sharedPhone">
-          <div className="sim-start-j12-backdrop" aria-hidden="true" />
-          <div className="sim-start-j12" role="complementary" aria-label="لوحة الحساب">
+          {/* القشرة الموحدة (مكوّن واحد لا نسختان) — والمحتوى من
+           * نموذج J12: بطاقة الحساب والمجموعتان بخلفية معتمة. */}
+          <div className="sim-start-j12-shell">
+          <AccountPanel label="لوحة الحساب" bottom={48}>
             {/* بطاقة الحساب أولًا */}
             <div className="sim-start-account-card">
               <span className="sim-start-account-avatar" aria-hidden="true">س</span>
@@ -924,6 +927,7 @@ export function StartFlow({
               </button>
             </div>
             <p className="sim-start-terms">هاتف مشترك؟ سجّل الخروج حين تنتهي.</p>
+          </AccountPanel>
           </div>
         </StartShell>
       )}

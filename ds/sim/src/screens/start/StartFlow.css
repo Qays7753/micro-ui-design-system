@@ -634,34 +634,21 @@
 
 /* ── J12: اللوحة الجانبية فوق خلفية معتمة (النموذج) ──── */
 
-.sim-start-j12-backdrop {
+/* القشرة الموحدة (AccountPanel) تحمل المعتم واللوحة والاستدارة —
+   هنا محتوى J12 وحده: حشو النموذج 20/60 وعمود الفجوات 12. القشرة
+   داخل شريحة تمتد فوق شريط «تجاوز» لا تحته (نموذج J12 كامل الارتفاع). */
+.sim-start-j12-shell {
   position: absolute;
   inset: 0;
-  background: rgba(16, 23, 25, 0.4);
-  z-index: 1;
+  z-index: 2;
 }
 
 .sim-start-j12 {
-  position: absolute;
-  inset-block-start: 0;
-  inset-block-end: 48px;
-  /* النموذج J12: اللوحة على يمين الشاشة (RTL: بداية الاتجاه)
-   * والمعتم يسارها — لا العكس. الاستدارة على حافتها اليسرى. */
-  inset-inline-start: 0;
-  inline-size: 334px;
-  box-sizing: border-box;
-  background: var(--mds-color-canvas);
-  border-start-start-radius: 0;
-  border-end-start-radius: 0;
-  border-start-end-radius: var(--mds-radius-xl, 24px);
-  border-end-end-radius: var(--mds-radius-xl, 24px);
   /* النموذج: بطاقة الحساب عند 60 من أعلى = 40+20، والأسفل 24. */
   padding: calc(var(--mds-space-40) + var(--mds-space-20)) var(--mds-space-20) var(--mds-space-24);
   display: flex;
   flex-direction: column;
   gap: var(--mds-space-12);
-  z-index: 2;
-  overflow-y: auto;
 }
 
 .sim-start-j12-spacer {
