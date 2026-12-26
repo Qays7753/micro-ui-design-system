@@ -54,9 +54,9 @@ describe('الشاشات الست عشرة — كلمات النموذج', () =>
     render(<StartFlow startScreen="offline" />);
     expect(screen.getByText(START_TEXTS.offline.banner)).toBeTruthy();
     const g = screen.getByText('المتابعة باستخدام Google').closest('button');
-    expect(g.closest('button, a')?.hasAttribute('disabled')).toBe(true);
+    expect(g?.closest('button, a')?.hasAttribute('disabled')).toBe(true);
     const browse = screen.getByText(START_TEXTS.welcome.browse).closest('button');
-    expect(browse.closest('a')?.hasAttribute('aria-disabled')).toBe(true);
+    expect(browse?.closest('a')?.hasAttribute('aria-disabled')).toBe(true);
   });
 
   it('J10: «أهلاً بعودتك» وسطره', () => {
@@ -273,7 +273,7 @@ describe('«لا زر بلا نتيجة»', () => {
     const send = screen.getByText(START_TEXTS.createAccount.send).closest('a, button');
     /* رابط «أرسل...» عنصر <a> (نموذج 2-start) — بلا disabled. */
     expect((open as HTMLButtonElement).disabled).toBe(false);
-    expect(send.closest('a, button')).toBeTruthy();
+    expect(send?.closest('a, button')).toBeTruthy();
   });
 
   it('J08: «ابدأ التقديم» يقود إلى J09 و«ليست معي الآن» يعيد الأدوار', () => {

@@ -324,6 +324,17 @@ function landedOnClosed(dispatch: (a: { type: 'ui/land/activate' }) => void) {
   return { onClosed: () => dispatch({ type: 'ui/land/activate' }) };
 }
 
+/** V01 (MICRO-EDIT-MOVEMENT §2 — .ln في النموذج): سطر تفصيل واحد —
+ *  التسمية (label 14 ثانوي) في البداية والقيمة (16/500) في النهاية. */
+function DetailLine({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="sim-edit-ln">
+      <small>{label}</small>
+      <b>{value}</b>
+    </div>
+  );
+}
+
 /** V07: «عُدّلت مرتين» — كلمة العدّ لسجل التعديل. */
 function pluralArEdits(n: number): string {
   return n === 2 ? 'مرتين' : `${n} مرات`;
@@ -367,6 +378,11 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
       movement.type === 'transfer'
         ? `من ${FUND_CARD_NAME[movement.from!]} إلى ${FUND_CARD_NAME[movement.to!]}`
         : (FUND_CARD_NAME[movement.fund!] ?? '');
+    /* V01: «النوع» ورد العملية وتصنيفه — الصندوق سطر «من» وحده. */
+    const typeLine =
+      movement.category
+        ? `${MOVEMENT_OP_WORDS[movement.op]}، ${EXPENSE_CATEGORIES.find((c) => c.value === movement.category)?.label ?? ''}`
+        : MOVEMENT_OP_WORDS[movement.op];
     const whenLine = `${dateDisplay(movement.date)}، ${time12(movement.time)}`;
     return (
       <ObjectSheet
@@ -384,13 +400,15 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
                ولا رقم داخلي، ومرتبطة بطلب: صف «افتح الطلب»، والمعدَّلة
                تحمل صف «كيف كانت قبل التعديل». */
             <Surface>
-              <ObjectRow label={kindLine} caption="النوع" />
-              <ObjectRow label={fundLine} caption="من" />
-              <ObjectRow label={whenLine} caption="متى" />
-              {movement.note ? <ObjectRow label={movement.note} caption="ملاحظة" /> : null}
+              {/* V01 (.ln في النموذج): سطر واحد — التسمية في البداية
+                  والقيمة في النهاية، بفاصل شعري فوق كل سطر. */}
+              <DetailLine label="النوع" value={typeLine} />
+              <DetailLine label="من" value={fundLine} />
+              <DetailLine label="متى" value={whenLine} />
+              {movement.note ? <DetailLine label="ملاحظة" value={movement.note} /> : null}
               {movement.linkedOrderId ? (
                 <ObjectRow
-                  label={`افتح الطلب`}
+                  label="افتح الطلب"
                   caption="مرتبط بـ"
                   onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${movement.linkedOrderId}` })}
                 />

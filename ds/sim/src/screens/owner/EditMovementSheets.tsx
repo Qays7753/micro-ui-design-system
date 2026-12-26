@@ -14,7 +14,6 @@ import {
   MovementRow,
   Sheet,
   Surface,
-  TextArea,
   type BeforeAfterRow,
 } from '@micro/ds';
 import { useMemo, useState } from 'react';
@@ -138,7 +137,7 @@ export function EditMovementSheet({ id, onDismiss }: { id: string; onDismiss: ()
   const movement = state.movements.find((m) => m.id === id);
   const [amount, setAmount] = useState(() => moneyText(movement?.amount ?? 0));
   const [fund, setFund] = useState<FundId>(() => movement?.fund ?? 'cash');
-  const [note, setNote] = useState(movement?.note ?? '');
+  const [note] = useState(movement?.note ?? '');
   const debts = state.debts;
   const orders = state.orders;
   const movements = state.movements;
@@ -175,12 +174,12 @@ export function EditMovementSheet({ id, onDismiss }: { id: string; onDismiss: ()
         <FundSegment label="من أين؟" value={fund} onChange={setFund} />
       ) : null}
       <div className="sim-sheet__gap" />
-      <p className="sim-edit-when">
-        متى؟ {dateDisplay(movement.date)}، {time12(movement.time)}
-      </p>
+      <div className="sim-edit-when-field">
+        <small>متى؟</small>
+        <div className="sim-edit-when-box">{dateDisplay(movement.date)}، {time12(movement.time)}</div>
+      </div>
       <div className="sim-sheet__gap" />
-      <TextArea label="ملاحظة" value={note} onChange={setNote} />
-      <div className="sim-sheet__gap" />
+
       {/* §1: لا يُحفظ شيء قبل أن ترى أثره — يتبدل مع كل رقم تكتبه */}
       <BeforeAfter
         heading="بعد الحفظ"
