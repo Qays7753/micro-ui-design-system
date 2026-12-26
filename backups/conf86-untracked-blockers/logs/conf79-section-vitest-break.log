@@ -1,0 +1,22 @@
+stderr | src/components/Section/Section.test.tsx > القرار 79 (MICRO-POLISH-R2 §1): the header end action («حوّل») > the action REPLACES «الكل» — one end action per header line, even with onPress also passed
+ ❯ src/components/Section/Section.test.tsx (15 tests | 3 failed) 141ms
+   ✓ Section (BRIEF 9.2, 23.24(16), owner decision 2026-11-25) (10)
+     ✓ renders the title-section header with a body 71ms
+     ✓ renders the count after the title (caption-strong, 8 away) 5ms
+     ✓ the count is NEUTRAL by default — caption-strong in text-secondary, no badge anatomy (ر-05/ف-ت6, DIAGNOSIS-PHONE #19) 1ms
+     ✓ countTone="waiting" opts into the waiting badge anatomy where the composition means «يحتاجك» 3ms
+     ✓ keeps the count a SEPARATE sibling the component decorates with nothing (rule 14: no brackets, no separator dot) 4ms
+     ✓ renders the see-all link with the forward icon in a 48 zone (23.24(16)) 15ms
+     ✓ hides the see-all link for an empty section (owner decision) 3ms
+     ✓ keeps the three header texts on one baseline (23.24(16)) 3ms
+     ✓ passes data attributes through (lab hooks) 3ms
+     ✓ R3 (DIAGNOSIS #106): a date label («27/11» — a calendar day header, decision 36) isolates its digits LTR 4ms
+   ✓ 142 (مراجعة الهاتف): the section header wraps only on a real deficit (1)
+     ✓ the header rule carries flex-wrap: wrap — «الكل» drops a line instead of escaping the edge 0ms
+     × renders the action button with its own label and icon, riding the see-all anatomy, and fires on press 14ms
+     × the action REPLACES «الكل» — one end action per header line, even with onPress also passed 8ms
+     × without an icon the action keeps the see-all forward caret (the slot's own default) 5ms
+     ✓ the action button stays inside the header on the title's line (the anatomy pin: margin-inline-start auto) 0ms
+ FAIL  src/components/Section/Section.test.tsx > القرار 79 (MICRO-POLISH-R2 §1): the header end action («حوّل») > the action REPLACES «الكل» — one end action per header line, even with onPress also passed
+ Test Files  1 failed (1)
+      Tests  3 failed | 12 passed (15)

@@ -9,24 +9,49 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { MOTION, MOTION_EXTRAS } from './tokens';
-import { MICRO_SYMBOL_SIZE, MOTION_SYMBOL_U } from './symbol-metrics';
+// MICRO-R6 (القرار 93): symbol-metrics حُذف مع MicroSymbol — وحدة
+// الشبكة صارت في محرك المكتبة (ds/src/lib/micro-logo).
 import { motionCssVars } from './css-vars';
 
 describe('رموز الحركة 8.1', () => {
   it('المدد الست للدخول', () => {
-    expect(MOTION.duration).toEqual({ press: 80, 'press-out': 160, xs: 120, sm: 200, md: 280, lg: 360 });
+    expect(MOTION.duration).toEqual({
+      press: 80,
+      'press-out': 160,
+      xs: 120,
+      sm: 200,
+      md: 280,
+      lg: 360,
+      /* مدد StartArt الإحدى عشرة (micro-r5 قسم 5) — من
+       * tokens.json كما هي، بلا تقريب (نمط chart-kit عند الأول). */
+      'start-art-arrow': 2400,
+      'start-art-box-delay': 1500,
+      'start-art-bump': 500,
+      'start-art-clock': 8000,
+      'start-art-items': 7000,
+      'start-art-key': 4000,
+      'start-art-star': 5000,
+      'start-art-star-offset': 2000,
+      'start-art-voice': 1500,
+      'start-art-voice-step': 300,
+      'start-art-wheel': 900,
+    });
   });
 
   it('مجموعة الخروج 80/120/200/250', () => {
     expect(MOTION.exit).toEqual({ xs: 80, sm: 120, md: 200, lg: 250 });
   });
 
-  it('المنحنيات الأربعة', () => {
+  it('المنحنيات السبع: الأصل الأربع وثلاث chart من chart-kit (30bbb8aab)', () => {
     expect(MOTION.ease).toEqual({
       micro: 'cubic-bezier(.22,1,.36,1)',
       exit: 'cubic-bezier(.4,0,1,1)',
       move: 'cubic-bezier(.65,0,.35,1)',
       linear: 'linear',
+      /* منحنيات الرسوم الثلاثة من chart-kit — القيم من tokens.json حرفياً. */
+      'chart-balance': 'cubic-bezier(.2, 0, 0, 1)',
+      'chart-draw': 'cubic-bezier(.5, 0, .2, 1)',
+      'chart-grow': 'cubic-bezier(.3, .9, .4, 1)',
     });
   });
 
@@ -61,7 +86,20 @@ describe('رموز الحركة 8.1', () => {
 
   it('تبدّل الأرقام والرسوم والمسار', () => {
     expect(MOTION.value).toEqual({ shift: 6, out: 120, in: 200, overlap: 60, flash: 800 });
-    expect(MOTION.chart).toEqual({ appear: 200, morph: 280, 'labels-in': 120 });
+    expect(MOTION.chart).toEqual({
+      appear: 200,
+      morph: 280,
+      'labels-in': 120,
+      /* مدد الرسوم السبعة من chart-kit (30bbb8aab) — القيم من
+         tokens.json حرفياً، بلا تقريب. */
+      balance: 480,
+      change: 600,
+      detail: 150,
+      grow: 900,
+      ring: 1000,
+      step: 80,
+      wave: 6000,
+    });
     expect(MOTION.track).toEqual({
       fill: 280,
       dot: 160,
@@ -103,42 +141,18 @@ describe('رموز الحركة 8.1', () => {
     expect(MOTION.keyboard).toBe(280);
   });
 
-  it('حركات الرمز brand', () => {
-    expect(MOTION.brand['offset-max']).toBe(32);
-    // ملحق الحركة 1.1 — ح32/ح33 المعدّلتان و ح41 (§4 الرموز الجديدة).
-    expect(MOTION.brand['first-launch']).toEqual({
-      'enter-android': 120,
-      split: { ms: 240, offset: 16, ease: 'move' },
-      join: { ms: 240, delay: { left: 0, top: 40, bottom: 80, right: 160 } },
-      'wordmark-out': 120,
-      flight: 360,
-      'layer-fade': 200,
-      'tile-in': 120,
-      'tile-in-at': 880,
-      'label-in-at': 1000,
-      total: 1000,
-    });
-    expect(MOTION.brand.handoff).toEqual({ flight: 360, 'layer-fade': 200, total: 360 });
-    expect(MOTION.brand.invite).toEqual({
-      idle: 3000,
-      'max-wait': 20000,
-      turn: -360,
-      ms: 1200,
-      'signal-extra': 80,
-      offset: 24,
-      'open-at': 0.35,
-      'close-at': 0.65,
-      /* المعيار §T3 (سطر «motion.brand.invite.tip-ms† 5000»): بقاء تلميح
-         «اسأل مايكرو» (K1.5) داخل عائلة الدعوة — ليس في ملحق 8.1. */
-      'tip-ms': 5000,
-    });
-    expect(MOTION.brand.assemble).toEqual({
-      ms: 440,
-      offset: 32,
-      'opacity-end': 0.4,
-      delay: { left: 0, top: 60, bottom: 120, right: 200 },
-      total: 640,
-    });
+  it('حركات الرمز brand بعد MICRO-R6 (القرار 93)', () => {
+    // MICRO-R6/القسم 7: ح32/ح33 (first-launch/handoff) والتجمّع
+    // (assemble) والمروحة (لفة ح41) أُلغيت — الفتح والدعوة في MicroLogo
+    // نفسه، فلا رموز لها هنا أصلاً.
+    expect('first-launch' in MOTION.brand).toBe(false);
+    expect('handoff' in MOTION.brand).toBe(false);
+    expect('assemble' in MOTION.brand).toBe(false);
+    expect('welcome' in MOTION.brand).toBe(false);
+    expect('offset-max' in MOTION.brand).toBe(false);
+    // الدعوة: بقي انتظار الهدوء وسقفه وحدهما (r6 §5: مواعيد التطبيق —
+    // InviteGate يقرؤهما)؛ اللفة نفسها في motion.brand.logo.invite.
+    expect(MOTION.brand.invite).toEqual({ idle: 3000, 'max-wait': 20000 });
     expect(MOTION.brand.think).toEqual({
       step: 240,
       pause: 120,
@@ -147,6 +161,9 @@ describe('رموز الحركة 8.1', () => {
       'caption-after': 6000,
     });
     expect(MOTION.brand.listen).toEqual({ attack: 50, release: 200, update: 80, 'reduced-offset': 8 });
+    // حركة الشعار نفسها دخلت مع الدفعة السابقة (motion.brand.logo كاملاً).
+    expect(MOTION.brand.logo['hold-press']['long-ms']).toBe(420);
+    expect(MOTION.brand.logo.invite['back-at-ms'] + MOTION.brand.logo.invite['back-ms']).toBe(1080);
   });
 
   it('قياس المستوى والسائق والحدود العامة', () => {
@@ -168,9 +185,12 @@ describe('رموز الحركة 8.1', () => {
     expect('sync-max' in MOTION).toBe(false);
   });
 
-  it('وحدة الرمز U=64 والحد 32', () => {
-    expect(MOTION_SYMBOL_U).toBe(64);
-    expect(MOTION.brand['offset-max']).toBe(MOTION_SYMBOL_U / 2);
+  it('MICRO-R6: هندسة الرمز القديمة حُذفت مع MicroSymbol — والإزاحة في محرك المكتبة', () => {
+    // symbol-metrics (MOTION_SYMBOL_U وoffset-max) حُذف مع MicroSymbol:
+    // إزاحة «يستمع» صارت في محرك MicroLogo نفسه (motion.brand.logo.listen).
+    expect('offset-max' in MOTION.brand).toBe(false);
+    expect(MOTION.brand.logo.listen['beat-ms']).toBe(640);
+    expect(MOTION.brand.logo.listen['ring-stroke']).toBe(5);
   });
 
   it('رموز 8.3', () => {
@@ -180,7 +200,6 @@ describe('رموز الحركة 8.1', () => {
     expect(MOTION_EXTRAS['size.ask-button']).toBe(40);
     expect(MOTION_EXTRAS['size.ask-button-symbol']).toBe(24);
     expect(MOTION_EXTRAS['size.micro-symbol']).toEqual({ sm: 28, lg: 96 });
-    expect(MICRO_SYMBOL_SIZE).toEqual({ sm: 28, lg: 96 });
     expect(MOTION_EXTRAS['layer.brand']).toBe(80);
     expect(MOTION_EXTRAS['color.value-flash-on-anchor']).toBe('rgb(255 255 255 / 14%)');
   });

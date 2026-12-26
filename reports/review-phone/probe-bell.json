@@ -1,0 +1,101 @@
+{
+  "results": {
+    "chromium-320": {
+      "touchH": 48,
+      "touchW": 48,
+      "tile": [
+        40,
+        40
+      ],
+      "bell": [
+        22,
+        22
+      ],
+      "count": [
+        18,
+        18
+      ],
+      "countBg": "rgb(14, 62, 70)",
+      "countText": "3",
+      "ninePlus": "9+",
+      "bellAnim": "none",
+      "swingClass": false
+    },
+    "chromium-360": {
+      "touchH": 48,
+      "touchW": 48,
+      "tile": [
+        40,
+        40
+      ],
+      "bell": [
+        22,
+        22
+      ],
+      "count": [
+        18,
+        18
+      ],
+      "countBg": "rgb(14, 62, 70)",
+      "countText": "3",
+      "ninePlus": "9+",
+      "bellAnim": "none",
+      "swingClass": false
+    },
+    "chromium-swing": {
+      "swingClass": true,
+      "anim": "mds-notifications-bell-swing",
+      "countText": "4"
+    },
+    "chromium-cleared": null,
+    "webkit-320": {
+      "touchH": 48,
+      "touchW": 48,
+      "tile": [
+        40,
+        40
+      ],
+      "bell": [
+        22,
+        22
+      ],
+      "count": [
+        18,
+        18
+      ],
+      "countBg": "rgb(14, 62, 70)",
+      "countText": "3",
+      "ninePlus": "9+",
+      "bellAnim": "none",
+      "swingClass": false
+    },
+    "webkit-360": {
+      "touchH": 48,
+      "touchW": 48,
+      "tile": [
+        40,
+        40
+      ],
+      "bell": [
+        22,
+        22
+      ],
+      "count": [
+        18,
+        18
+      ],
+      "countBg": "rgb(14, 62, 70)",
+      "countText": "3",
+      "ninePlus": "9+",
+      "bellAnim": "none",
+      "swingClass": false
+    },
+    "webkit-swing": {
+      "swingClass": true,
+      "anim": "mds-notifications-bell-swing",
+      "countText": "4"
+    },
+    "webkit-cleared": null
+  },
+  "problems": []
+}

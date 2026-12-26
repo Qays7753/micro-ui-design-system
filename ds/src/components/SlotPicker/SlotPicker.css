@@ -59,6 +59,14 @@
     border-color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
 }
 
+/* جولة 0.20.0 (الفراغ الضائع «9:00ص»): النص كله في عنصر واحد داخل الزر —
+   الزر نفسه flex، فالنص الخام بعد bdi يصبح بند flex مستقلاً يُقصّ فراغه
+   الافتتاحي. العنصر واحد بلا شكل: دوره الوحيد إعادة سياق inline فيبقى
+   الفراغ بين الرقم والحرف. */
+.mds-slot-picker-slot-label {
+  display: inline;
+}
+
 .mds-slot-picker-slot:focus-visible {
   outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
   outline-offset: var(--mds-border-focus-ring-offset);

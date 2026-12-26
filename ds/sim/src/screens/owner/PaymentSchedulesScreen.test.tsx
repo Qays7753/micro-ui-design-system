@@ -73,14 +73,14 @@ describe('شاشة «مواعيد الدفع» — 3.1 التركيب', () => {
     expect(screen.getAllByRole('button', { name: 'أضف موعداً' }).length).toBeGreaterThanOrEqual(1);
   });
 
-  test('«يبقى بعدها» من البذرة الحية: 595.500 − 295.000 = 300.500 (conf91 ج3: دين المورّد PS4 خرج من الجدول إلى state.debts) موجبة', async () => {
+  test('«يبقى بعدها» من البذرة الحية: 2.271.750 − 295.000 = 1.976.750 (conf91 ج3: دين المورّد PS4 خرج من الجدول إلى state.debts) موجبة', async () => {
     await openScreen();
-    // البذرة الحية: الرصيد 595.500 والمفتوح المستحق حتى آخر
+    // البذرة الحية: الرصيد 2.271.750 والمفتوح المستحق حتى آخر
     // نوفمبر (إيجار شهرين + كهرباء) 295.000 — دين المورّد د3 بلا dueDate فلا يدخل (L8)
     // ⇒ «يبقى بعدها» 50.500 موجبة. الحالة السالبة «ينقصك»
     // يغطيها كاسر المنطق L7 في paymentSchedule.test.
     expect(has('يبقى بعدها')).toBe(true);
-    expect(document.body.textContent).toContain('300.500');
+    expect(document.body.textContent).toContain('1,976.750');
   });
 });
 
@@ -140,8 +140,12 @@ describe('سؤال الانقطاع — 2.6', () => {
     // هو الذي يحمل شرط o.dueOn === w.lastDueOn.
     const rows = [...document.querySelectorAll('[data-ds-check="object-row"]')].filter((b) => (b.textContent ?? '').includes('إيجار المحل'));
     expect(rows.length).toBeGreaterThanOrEqual(2);
-    fireEvent.pointerDown(rows[1]!, { pointerId: 1, pointerType: 'touch' });
-    fireEvent.pointerUp(rows[1]!, { pointerType: 'touch' });
+    /* conf95 ب1 (2b3e3a03): مع trailing تفاعلي («دفعت») صار الضغط على
+       زر منطقة الصف الداخلي لا على الجذر — الجذر div بلا معالجات. */
+    const area = rows[1]!.querySelector('.mds-object-row-area') as HTMLElement;
+    const pressTarget = area ?? rows[1]!;
+    fireEvent.pointerDown(pressTarget, { pointerId: 1, pointerType: 'touch' });
+    fireEvent.pointerUp(pressTarget, { pointerType: 'touch' });
     await settle();
     expect(document.body.textContent).toContain('فاتت منه');
     expect(document.body.textContent).toContain('دفعتها كلها');

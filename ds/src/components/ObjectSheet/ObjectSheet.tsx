@@ -41,6 +41,7 @@ import './ObjectSheet.css';
 
 export function ObjectSheet({
   label,
+  accessibilityLabel,
   leading,
   value,
   trailing,
@@ -186,6 +187,7 @@ export function ObjectSheet({
   return (
     <Sheet
       label={label}
+      accessibilityLabel={accessibilityLabel ?? label}
       header={header}
       headerActions={headerActions}
       onDismiss={onDismiss}

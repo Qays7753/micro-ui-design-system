@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { ar } from '../../i18n/ar';
 import { FilterChips } from './FilterChips';
 import { FilterChipsStates } from './FilterChips.states';
+import type { FilterCell } from './FilterChips.types';
 
 // Labels come from the dictionary (no Arabic literals here — ds-copy).
 const IN = ar['movement.in'].text;
@@ -209,5 +210,205 @@ describe('FilterChips paint order (the repair round — the label above the pill
     // same box (the closure round), never the label's raised layer
     const afterRule = css.match(/\.mds-filter-chip::after \{[^}]*\}/s)?.[0] ?? '';
     expect(afterRule).not.toMatch(/z-index/);
+  });
+});
+
+describe('FilterChips 79(…) / القسم 3 + ف12 + ف20 (MICRO-POLISH-R2-1.0)', () => {
+  it('ف20 — the default strip is ONE line that scrolls: no wrapping at any width', () => {
+    const css = readFileSync(join(__dirname, 'FilterChips.css'), 'utf8');
+    const base = css.match(/\n\.mds-filter-chips \{[^}]*\}/s)?.[0] ?? '';
+    expect(base).toContain('flex-wrap: nowrap');
+    expect(base).toContain('overflow-x: auto');
+  });
+
+  it('ف20 — the hidden scrollbar and the peek guarantee ride the base strip (ف1)', () => {
+    const css = readFileSync(join(__dirname, 'FilterChips.css'), 'utf8');
+    const base = css.match(/\n\.mds-filter-chips \{[^}]*\}/s)?.[0] ?? '';
+    expect(base).toContain('scrollbar-width: none');
+    expect(css).toContain('.mds-filter-chips::-webkit-scrollbar');
+  });
+
+  it('القسم 3 — the chip\'s own inline padding is space.12 (not the old 16)', () => {
+    const css = readFileSync(join(__dirname, 'FilterChips.css'), 'utf8');
+    const chip = css.match(/\n\.mds-filter-chip \{[^}]*\}/s)?.[0] ?? '';
+    expect(chip).toContain('padding-inline: var(--mds-space-12)');
+  });
+
+  it('ف12 — a select chip carries the caret at the END and opens a list, never toggles', () => {
+    const onChange = vi.fn();
+    const onChipOpen = vi.fn();
+    const chips = [
+      { value: 'city', label: 'المدينة', variant: 'select' as const, selectedLabel: 'عمّان', open: false },
+      { value: 'verified', label: 'موثّق' },
+    ];
+    const { container } = render(
+      <FilterChips leading={chips} value={[]} onChange={onChange} label={GROUP} onChipOpen={onChipOpen} />,
+    );
+    const [city, verified] = [...container.querySelectorAll('.mds-filter-chip')];
+    // select: the caret at the END, no Check glyph, the VALUE rides after choosing
+    expect(city.querySelectorAll('.mds-filter-chip-caret')).toHaveLength(1);
+    expect(city.querySelector('.mds-filter-chip-check')).toBeNull();
+    expect(city.textContent).toContain('عمّان');
+    expect(city.classList.contains('mds-filter-chip--selected')).toBe(true);
+    // toggle: NO caret (the arrow means «opens a list» alone — ف12)
+    expect(verified.querySelectorAll('.mds-filter-chip-caret')).toHaveLength(0);
+    // the press OPENS (onChipOpen), never toggles
+    fireEvent.pointerDown(city);
+    fireEvent.pointerUp(city);
+    expect(onChipOpen).toHaveBeenCalledTimes(1);
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('ف12 — an unchosen select chip shows the FILTER NAME and stays unselected', () => {
+    const onChipOpen = vi.fn();
+    const chips = [{ value: 'city', label: 'المدينة', variant: 'select' as const }];
+    const { container } = render(
+      <FilterChips leading={chips} value={[]} onChange={() => {}} label={GROUP} onChipOpen={onChipOpen} />,
+    );
+    const [city] = [...container.querySelectorAll('.mds-filter-chip')];
+    expect(city.textContent).toContain('المدينة');
+    expect(city.classList.contains('mds-filter-chip--selected')).toBe(false);
+    expect(city.querySelectorAll('.mds-filter-chip-caret')).toHaveLength(1);
+  });
+
+  it('القسم 3 — the caret rotates 180° while the list is open (motion.duration.xs)', () => {
+    const css = readFileSync(join(__dirname, 'FilterChips.css'), 'utf8');
+    const rotated = css.match(/--open \.mds-filter-chip-caret[^{]*\{[^}]*\}/s)?.[0] ?? '';
+    expect(rotated).toContain('rotate(180deg)');
+    // the transition rides the caret's base rule (the open state turns it)
+    const base = css.match(/\n\.mds-filter-chip-caret \{[^}]*\}/s)?.[0] ?? '';
+    expect(base).toContain('transform var(--mds-motion-duration-xs)');
+  });
+
+  it('القسم 3 — the counter chip: «الفلاتر» with the filters icon, selected + «· N» when applied, opens the full screen', () => {
+    const onAllFilters = vi.fn();
+    const chips = [{ value: 'verified', label: 'موثّق' }];
+    const { container } = render(
+      <FilterChips
+        leading={chips}
+        value={[]}
+        onChange={() => {}}
+        label={GROUP}
+        counter={{ label: 'الفلاتر' }}
+        appliedCount={2}
+        onAllFilters={onAllFilters}
+      />,
+    );
+    const all = [...container.querySelectorAll('.mds-filter-chip')];
+    const last = all[all.length - 1]!;
+    expect(all.length).toBe(2);
+    expect(last.querySelector('.mds-filter-chip-counter-icon')).not.toBeNull();
+    expect(last.textContent).toContain('الفلاتر · 2');
+    expect(last.classList.contains('mds-filter-chip--selected')).toBe(true);
+    fireEvent.pointerDown(last);
+    fireEvent.pointerUp(last);
+    expect(onAllFilters).toHaveBeenCalledTimes(1);
+  });
+
+  it('القسم 3 — the counter chip with no applied filters stays unselected with no «· N»', () => {
+    const { container } = render(
+      <FilterChips
+        leading={[{ value: 'v', label: 'موثّق' }]}
+        value={[]}
+        onChange={() => {}}
+        label={GROUP}
+        counter={{ label: 'الفلاتر' }}
+      />,
+    );
+    const all = [...container.querySelectorAll('.mds-filter-chip')];
+    expect(all[all.length - 1]!.textContent).toContain('الفلاتر');
+    expect(all[all.length - 1]!.textContent).not.toContain('·');
+    expect(all[all.length - 1]!.classList.contains('mds-filter-chip--selected')).toBe(false);
+  });
+
+  it('ف12 (cells) — the caret rides ONLY the cell that opens a list', () => {
+    const cells: FilterCell[] = [
+      {
+        value: 'city',
+        label: 'المدينة',
+        menu: { options: [{ value: 'amman', label: 'عمّان' }], clearLabel: 'أي محافظة' },
+      },
+      { value: 'since', label: 'منذ' },
+    ];
+    const { container } = render(
+      <FilterChips
+        layout="cells"
+        cells={cells}
+        leading={[]}
+        value={[]}
+        onChange={() => {}}
+        label={GROUP}
+        allLabel="الكل"
+      />,
+    );
+    const [withMenu, withoutMenu] = [...container.querySelectorAll('.mds-filter-cell')];
+    expect(withMenu.querySelectorAll('.mds-filter-cell-caret')).toHaveLength(1);
+    expect(withoutMenu.querySelectorAll('.mds-filter-cell-caret')).toHaveLength(0);
+  });
+
+  it('القسم 3 (cells) — the caret rotates 180° while the menu is open', () => {
+    const css = readFileSync(join(__dirname, 'FilterChips.css'), 'utf8');
+    const rotated = css.match(/--open \.mds-filter-cell-caret[^{]*\{[^}]*\}/s)?.[0] ?? '';
+    expect(rotated).toContain('rotate(180deg)');
+  });
+});
+
+describe('FilterChips layout="applied" (M-08 §2.2.3 — سطر الفلاتر المطبقة)', () => {
+  it('renders one «label ✕» chip per applied value inside a wrapping row', () => {
+    const { container } = render(
+      <FilterChips layout="applied" leading={threeChips()} value={['in', 'out', 'transfer']} onChange={() => {}} label={GROUP} />,
+    );
+    const row = container.querySelector('.mds-filter-chips--applied') as HTMLElement;
+    expect(row).not.toBeNull();
+    expect(row.getAttribute('role')).toBe('group');
+    const chips = [...row.querySelectorAll('button.mds-filter-chip--applied-chip')];
+    expect(chips).toHaveLength(3);
+    // The ✕ rides INSIDE the label's own text — one string, one node.
+    expect(chips[0].querySelector('.mds-filter-chip-label')?.textContent).toBe(`${IN} ✕`);
+    // Wraps, never scrolls: decision 65 stays in force for applied values.
+    const css = readFileSync(join(__dirname, 'FilterChips.css'), 'utf8');
+    expect(css).toMatch(/\.mds-filter-chips--applied \{[^}]*flex-wrap: wrap/s);
+    expect(css).toMatch(/\.mds-filter-chips--applied \{[^}]*overflow-x: visible/s);
+  });
+
+  it('a press REMOVES that value alone — the row never toggles', () => {
+    const onChange = vi.fn();
+    const { container } = render(
+      <FilterChips layout="applied" leading={threeChips()} value={['in', 'out']} onChange={onChange} label={GROUP} />,
+    );
+    const chips = [...container.querySelectorAll('button.mds-filter-chip--applied-chip')];
+    fireEvent.pointerDown(chips[0], { pointerId: 1, clientX: 5, clientY: 5 });
+    fireEvent.pointerUp(chips[0], { pointerId: 1 });
+    expect(onChange).toHaveBeenCalledWith(['out']);
+  });
+
+  it('the accessible name is the REMOVE verb plus the value (23.17)', () => {
+    const { container } = render(
+      <FilterChips layout="applied" leading={threeChips()} value={['in']} onChange={() => {}} label={GROUP} />,
+    );
+    const chip = container.querySelector('button.mds-filter-chip--applied-chip') as HTMLElement;
+    expect(chip.getAttribute('aria-label')).toBe(`${ar['filter.remove'].text} ${IN}`);
+  });
+
+  it('the pill is the chip\'s FULL touch box — the shipped M-08 shape, body weight', () => {
+    const css = readFileSync(join(__dirname, 'FilterChips.css'), 'utf8');
+    expect(css).toMatch(/--applied-chip::after \{[^}]*inset-block: 0/s);
+    expect(css).toMatch(/--applied-chip \{[^}]*font-weight: var\(--mds-type-body-weight\)/s);
+  });
+
+  it('the host\'s trailing node rides inside the row after the chips (امسح الكل)', () => {
+    const { container } = render(
+      <FilterChips
+        layout="applied"
+        leading={threeChips()}
+        value={['in']}
+        onChange={() => {}}
+        label={GROUP}
+        trailing={<span data-testid="clear-all" />}
+      />,
+    );
+    const row = container.querySelector('.mds-filter-chips--applied') as HTMLElement;
+    expect(row.querySelector('[data-testid="clear-all"]')).not.toBeNull();
+    expect(row.lastElementChild?.getAttribute('data-testid')).toBe('clear-all');
   });
 });

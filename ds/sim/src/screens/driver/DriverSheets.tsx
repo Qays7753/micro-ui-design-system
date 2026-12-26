@@ -47,10 +47,10 @@ const DRIVER_CANCEL_REASONS = [
 ];
 /** أسباب 11.4 — تعذّر التسليم. */
 const FAIL_REASONS = [
-  'العميل لم يرد',
+  'الزبون لم يرد',
   'العنوان خاطئ أو ناقص',
-  'رفض العميل الاستلام',
-  'لم يدفع العميل المبلغ',
+  'رفض الزبون الاستلام',
+  'لم يدفع الزبون المبلغ',
   'الطريق مغلق',
   'مشكلة في السيارة',
   'سبب آخر',
@@ -58,7 +58,7 @@ const FAIL_REASONS = [
 /** أسباب 11.5 — لم أستلم المبلغ. */
 const NOT_RECEIVED_REASONS = [
   'سمح لي المشروع',
-  'دفع العميل للمشروع مباشرة',
+  'دفع الزبون للمشروع مباشرة',
   'سبب آخر',
 ];
 
@@ -159,7 +159,7 @@ export function DriverDeclineSheet({ bookingId, onDismiss }: { bookingId: string
   const [reason, setReason] = useState<string | undefined>(undefined);
   const [note, setNote] = useState('');
   if (!b) return null;
-  const project = b.project === 'yasmine' ? 'ورشة الياسمين للخياطة' : 'حلويات بيت الريف';
+  const project = b.project === 'yasmine' ? 'Zman Greens' : 'حلويات بيت الريف';
   return (
     <Sheet label="لماذا تعتذر؟" onDismiss={onDismiss}>
       <div className="sim-sheet__body">
@@ -201,23 +201,26 @@ export function DriverAcceptAllSheet({ day, project, onDismiss }: { day: string;
   );
   const [price, setPrice] = useState(items[0]?.expectedPrice != null ? moneyText(items[0].expectedPrice) : '');
   const [pickup, setPickup] = useState('11:00');
-  const projectName = project === 'yasmine' ? 'ورشة الياسمين للخياطة' : 'حلويات بيت الريف';
+  const projectName = project === 'yasmine' ? 'Zman Greens' : 'حلويات بيت الريف';
   return (
     <Sheet label={`وافق على طلبات ${projectName}`} variant="detail" onDismiss={onDismiss}>
       <div className="sim-sheet__body">
         {/* عيب جولة التصليح 7: يوم الأسبوع والتاريخ الكامل لا ISO الخام. */}
         <p className="sim-form-section__caption">{weekdayDateDisplay(day)} · {items.length} طلبات — وقت جلب واحد للكل.</p>
         <FilterChips
-          leading={['10:00', '10:15', '10:30', '11:00', '11:30', '12:00'].map((m) => ({ value: m, label: m }))}
+          leading={['10:00', '10:15', '10:30', '11:00', '11:30', '12:00'].map((m) => ({ value: m, label: time12(m)! }))}
           value={[pickup]}
           onChange={(v) => setPickup(v[v.length - 1] ?? pickup)}
           label="وقت الجلب"
         />
+        {/* R4-21: حقل السعر واحد للكل (الحالة واحدة بالفعل) — صار معلنًا
+            بسطره فوق القائمة، وأرقام الحجوزات قائمة قراءة بلا حقول
+            توهم سعرًا مستقلًا لكل حجز. */}
+        <AmountField label="سعر واحد لكل الطلبات" value={price} onChange={setPrice} />
         <div className="sim-rows">
           {items.map((b) => (
             <div key={b.id} className="sim-driver-acceptall">
               <span>{bookingNumber(b.id)}</span>
-              <AmountField label={`سعر ${bookingNumber(b.id)}`} value={price} onChange={setPrice} />
             </div>
           ))}
         </div>
@@ -355,7 +358,7 @@ export function DriverFailSheet({ bookingId, onDismiss }: { bookingId: string; o
   const [note, setNote] = useState('');
   if (!b) return null;
   const fullDay = b.kind === 'fullDay';
-  const project = b.project === 'yasmine' ? 'ورشة الياسمين للخياطة' : 'حلويات بيت الريف';
+  const project = b.project === 'yasmine' ? 'Zman Greens' : 'حلويات بيت الريف';
   return (
     <Sheet label={fullDay ? 'لماذا تعذّر إكمال اليوم؟' : 'ماذا حدث؟'} onDismiss={onDismiss}>
       <div className="sim-sheet__body">

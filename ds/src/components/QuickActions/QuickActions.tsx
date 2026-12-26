@@ -42,6 +42,9 @@ function onToolbarKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
 function RowChip({ item, onPress }: { item: QuickActionItem; onPress?: (value: string) => void }) {
   // The native click carries the activation (touch + Space + Enter through
   // one path); usePress only paints the pressed state (no double fire).
+  // ف1: pressProps must spread BEFORE the tile's own onClick so that onClick
+  // stays the single activation path — the hook's keyboard fallback would
+  // otherwise override it (one press, one call). Same order at all tiles.
   const { pressProps } = usePress({ disabled: item.disabled });
   return (
     <button
@@ -52,8 +55,8 @@ function RowChip({ item, onPress }: { item: QuickActionItem; onPress?: (value: s
       ].join(' ')}
       aria-label={item.fullLabel ?? item.label}
       disabled={item.disabled}
-      onClick={item.disabled ? undefined : () => onPress?.(item.value)}
       {...pressProps}
+      onClick={item.disabled ? undefined : () => onPress?.(item.value)}
     >
       {item.icon ? <span className="mds-quick-actions-chip-icon" aria-hidden="true">{item.icon}</span> : null}
       <span className="mds-quick-actions-chip-label mds-type-label-strong mds-truncate">{item.label}</span>
@@ -91,6 +94,7 @@ function GridTile({
   more,
   moreHref,
   categorized,
+  art,
 }: {
   item: QuickActionItem;
   onPress?: (value: string) => void;
@@ -100,6 +104,10 @@ function GridTile({
    * inside the shared K6 mark circle (.mds-mark-circle, base.css); the
    * operations tile (rows=1) keeps its plain icon. */
   categorized?: boolean;
+  /** MARKET 2.0 §1.4: the drawn category box — the item's `art` drawing
+   * replaces the icon and the tile takes the box anatomy. The drawing
+   * is the library's own raw svg (QuickActions.art.ts) rendered as-is. */
+  art?: 'home' | 'catalog';
 }) {
   const { pressProps } = usePress({ disabled: item.disabled });
   // MARKET 2.1.2: with moreHref the «المزيد» tile is a NAVIGATION LINK
@@ -114,10 +122,24 @@ function GridTile({
     item.featured ? 'mds-quick-actions-tile--featured' : '',
     item.disabled ? 'mds-quick-actions-tile--disabled' : '',
     more ? 'mds-quick-actions-tile--more' : '',
+    art ? 'mds-quick-actions-tile--art' : '',
   ].filter(Boolean).join(' ');
+  // MARKET 2.0 §1.4: the drawn box's word — ONE line (nowrap), ellipsis as
+  // the overflow guard the model never needed at 200% (13.1's no-overflow
+  // reads the box, so the label clips to the box instead of painting past
+  // it); the icon tiles keep their two-line clamp.
+  const labelClass = art
+    ? 'mds-quick-actions-tile-label mds-quick-actions-tile-label--art'
+    : 'mds-quick-actions-tile-label mds-type-label-strong mds-clamp-2';
   const content = (
     <>
-      {item.icon ? (
+      {art && item.art ? (
+        <span
+          className="mds-quick-actions-tile-art"
+          aria-hidden="true"
+          dangerouslySetInnerHTML={{ __html: item.art }}
+        />
+      ) : item.icon ? (
         <span
           className={['mds-quick-actions-tile-icon', categorized ? 'mds-mark-circle' : '']
             .filter(Boolean)
@@ -127,7 +149,7 @@ function GridTile({
           {item.icon}
         </span>
       ) : null}
-      <span className="mds-quick-actions-tile-label mds-type-label-strong">
+      <span className={labelClass}>
         {more ? more.label : item.label}
       </span>
     </>
@@ -150,12 +172,71 @@ function GridTile({
       className={classes}
       aria-label={name}
       disabled={item.disabled}
-      onClick={item.disabled ? undefined : () => onPress?.(item.value)}
       {...pressProps}
+      onClick={item.disabled ? undefined : () => onPress?.(item.value)}
     >
       {content}
     </button>
   );
+}
+
+/** MEASURE 2.1.2 + أمر «مراجعة الهاتف الحقيقي» (#136): أعرض عرض
+ * لتسمية بلاطة الأقسام (بلا لفّ) — بأخذ عنصر مستنسخ nowrap مطلق
+ * مخفي؛ إزالة فورية. القرار يقرأ عروضاً لا يستطيع هو نفسه تغييرها
+ * (نقطة ثابتة بمعنى #35). jsdom بلا تخطيط فيُرَجَّع صفر — قرار jsdom
+ * لا يمر هنا أصلاً (الانسحاق يركب ResizeObserver وهو غير معرّف
+ * فيها، فالحالة المستقرة ترسم دائماً). */
+function widestLabelPx(node: HTMLElement): number {
+  const labels = node.querySelectorAll('.mds-quick-actions-tile-label');
+  let widest = 0;
+  labels.forEach((l) => {
+    const host = l.parentElement;
+    if (!host) return;
+    const clone = l.cloneNode(true) as HTMLElement;
+    clone.style.setProperty('position', 'absolute');
+    clone.style.setProperty('visibility', 'hidden');
+    clone.style.setProperty('white-space', 'nowrap');
+    clone.style.setProperty('-webkit-line-clamp', 'unset');
+    clone.style.setProperty('line-clamp', 'unset');
+    clone.style.setProperty('width', 'auto');
+    clone.style.setProperty('max-width', 'none');
+    clone.style.setProperty('overflow', 'visible');
+    host.appendChild(clone);
+    const w = clone.getBoundingClientRect().width;
+    clone.remove();
+    if (w > widest) widest = w;
+  });
+  return widest;
+}
+
+/** MARKET 2.1.2 + أمر «مراجعة الهاتف الحقيقي» (البند 136): قرار انهيار
+ * شبكة الأقسام (rows=2) دالة نقية في مدخلاتها وحدها (اختبارية
+ * بالأرقام المقيسة). الحالة المستقرة صفان × ceil(n/2) عموداً،
+ * والانهيار إلى عمودين فقط حين (1) لا يتسع أعرض اسم مختصر فعلاً في
+ * بلاطة عمود الصف بسطرين — عرضه بلا لفّ أوسع من ضعف المتاح فتنقص
+ * «…» (وهو معنى «نحو 200%»: الأسماء لا تتسع)، أو (2) حين يكسر العمود
+ * أرضية اللمس size.touch-min (عمود أضيق من 48 لا يُلمس). مدخلات
+ * القرار كله عروضٌ لا يغيرها القرار نفسه — نقطة ثابتة لا تتأرجح
+ * (بمعنى #35). مسار rows=1 (1.1) وعتبته size.quick-action-min
+ * لا يدخل هنا إطلاقاً. */
+export function categoriesCollapse(input: {
+  container: number;
+  perRow: number;
+  nTiles: number;
+  gap: number;
+  padInline: number;
+  touchMin: number;
+  widestLabel: number;
+}): boolean {
+  const { container, perRow, nTiles, gap, padInline, touchMin, widestLabel } = input;
+  if (nTiles <= 2) return false;
+  const colWidth = (container - (perRow - 1) * gap) / perRow;
+  // أرضية اللمس أولاً: عمود دون 48 لا يصلح راحةً مهما قصرت الأسماء.
+  if (colWidth < touchMin) return true;
+  // ثم اتساع الاسم المختصر فعلاً: المتاح داخل البلاطة بعد حشوتها
+  // (space-4 على كل جانب)، وسطران ميزانية الاسم (ش3: سطران ثم «…»). 
+  const usable = colWidth - 2 * padInline;
+  return widestLabel > 2 * usable;
 }
 
 function GridActions({
@@ -165,6 +246,7 @@ function GridActions({
   moreLabel,
   rows = 1,
   moreHref,
+  art,
   onPress,
   className,
   id,
@@ -177,6 +259,7 @@ function GridActions({
   moreLabel?: string;
   rows?: 1 | 2;
   moreHref?: string;
+  art?: 'home' | 'catalog';
   onPress?: (value: string) => void;
   className?: string;
   id?: string;
@@ -197,17 +280,23 @@ function GridActions({
             .map((i) => ({ ...i, featured: false })),
         ]
       : items;
-  // MARKET 2.1.2: rows=2 — TWO rows of 4 (the M-01 categories): up to
-  // 8 items show them ALL; more than 8 show the first 7 + «المزيد».
-  // rows=1 keeps MAIN-SCREENS 3.3's rule: more than maxVisible shows
-  // the first 3 + «المزيد» — never a second row, never scroll.
-  const capacity = rows === 2 ? 8 : maxVisible;
+  // MARKET 2.0 §1.4: the drawn grids' capacity — 'catalog' shows EVERY
+  // item (three per row, the rows flow: «كل الأقسام» is a page, not a
+  // teaser); 'home' keeps MARKET 2.1.2's rows=2 rule verbatim: up to 8
+  // items show them ALL; more than 8 show the first 7 + «المزيد».
+  const capacity = art === 'catalog' ? ordered.length : rows === 2 ? 8 : maxVisible;
   const overflow = ordered.length > capacity;
   const visibleCount = overflow ? capacity - 1 : ordered.length;
   const visible = overflow ? ordered.slice(0, visibleCount) : ordered;
   const [sheetOpen, setSheetOpen] = useState(false);
   const moreTileLabel = moreLabel ?? t('qa.more');
   const gridRef = useRef<HTMLDivElement>(null);
+  // MARKET 2.1.2 (#136): الحالة المستقرة لrows=2 صفان متوازنان —
+  // عمود الصف ceil(nTiles/2): الثماني بلاطات (سبعة أقسام + «كل الأقسام»)
+  // أربعة أعمدة × صفّان كما في المواصفة، والسبعة كذلك (4+3). rows=1
+  // يبقى شبكة العمليات بلا صف ثانٍ (3.3).
+  const nTiles = overflow ? visible.length + 1 : visible.length;
+  const perRow = art === 'catalog' ? 3 : rows === 2 ? Math.max(1, Math.ceil(nTiles / 2)) : nTiles;
   // 200%: measured collapse — when a column's width falls under
   // size.quick-action-min the grid is a 2×2 (never 3 columns).
   const [collapsed, setCollapsed] = useState(false);
@@ -227,16 +316,23 @@ function GridActions({
     // The decision reads only inputs the decision cannot change (the
     // container's width and the label's font), so the outcome is a
     // fixed point — it cannot oscillate.
+    //
+    // #136 (مراجعة الهاتف): rows=2 has its OWN arithmetic — two rows,
+    // so the column count is the PER-ROW count (never all tiles in one
+    // row: colWidth(8) was always under the threshold, so the grid
+    // collapsed to 2 columns everywhere — عمودان ببلاطات ضخمة على
+    // هاتف المالك). Its collapse test is the task's own rule: two
+    // columns only when the widest SHORT NAME really does not fit the
+    // per-row tile within its two-line budget (نحو 200%), or when the
+    // column breaks the touch floor. rows=1 keeps 1.1's exact rule
+    // (size.quick-action-min) untouched.
     const GAP = 8; // layout.chip-gap
-    // The full count INCLUDING the «المزيد» tile when present.
-    const nTiles = overflow ? visible.length + 1 : visible.length;
     const check = () => {
       const track = node.querySelector('.mds-quick-actions-grid-track') as HTMLElement | null;
       const label = node.querySelector('.mds-quick-actions-tile-label');
+      const tile = node.querySelector('.mds-quick-actions-tile') as HTMLElement | null;
       if (!track) return;
       const container = track.parentElement?.clientWidth ?? track.clientWidth;
-      const font = parseFloat(getComputedStyle(label ?? track).fontSize);
-      const threshold = 4.5 * font; // size.quick-action-min
       // The per-tile width the CONTAINER's arithmetic gives at count c:
       const colWidth = (c: number) => (container - (c - 1) * GAP) / c;
       // The count itself: decided from the container's arithmetic, never
@@ -246,7 +342,48 @@ function GridActions({
       let collapsedNow: boolean;
       if (nTiles <= 2) {
         collapsedNow = false;
+      } else if (art && art === 'home') {
+        // MARKET 2.0 §1.4: the drawn home grid keeps #136's fixed-point
+        // discipline with the box's OWN budget — the word is ONE line
+        // (nowrap), so the collapse fires when the widest name really
+        // does not fit the per-row tile on a single line (نحو 200%).
+        const cs = getComputedStyle(track);
+        const tileCs = tile ? getComputedStyle(tile) : null;
+        const gap = parseFloat(cs.columnGap) || GAP; // layout.chip-gap
+        const touchMin =
+          parseFloat(cs.getPropertyValue('--mds-size-touch-min')) || 48; // size.touch-min
+        const padInline = tileCs ? parseFloat(tileCs.paddingInlineStart) || 4 : 4;
+        collapsedNow = categoriesCollapse({
+          container,
+          perRow,
+          nTiles,
+          gap,
+          padInline,
+          touchMin,
+          widestLabel: 2 * widestLabelPx(node), // §1.4: one line — 2× the measured single line matches the two-line budget of the shared rule with the SAME inputs
+        });
+      } else if (rows === 2) {
+        // tokens بالاسم من CSS (القيمة الحرفية الاحتياطية هي الرمز نفسه):
+        const cs = getComputedStyle(track);
+        const tileCs = tile ? getComputedStyle(tile) : null;
+        const gap = parseFloat(cs.columnGap) || GAP; // layout.chip-gap
+        const touchMin =
+          parseFloat(cs.getPropertyValue('--mds-size-touch-min')) || 48; // size.touch-min
+        const padInline = tileCs
+          ? parseFloat(tileCs.paddingInlineStart) || 4
+          : 4; // space-4 (بلاطة الأقسام)
+        collapsedNow = categoriesCollapse({
+          container,
+          perRow,
+          nTiles,
+          gap,
+          padInline,
+          touchMin,
+          widestLabel: widestLabelPx(node),
+        });
       } else {
+        const font = parseFloat(getComputedStyle(label ?? track).fontSize);
+        const threshold = 4.5 * font; // size.quick-action-min
         collapsedNow = colWidth(nTiles) < threshold;
       }
       setCollapsed(collapsedNow);
@@ -265,8 +402,19 @@ function GridActions({
       observer.disconnect();
       window.removeEventListener('resize', check);
     };
-  }, [visible.length, overflow]);
-  const columns = collapsed ? 2 : visible.length + (overflow ? 1 : 0);
+  }, [visible.length, overflow, rows, perRow, nTiles, art]);
+  // MARKET 2.1.2 (#136): الحالة المستقرة — rows=2: صفان × perRow (الثماني
+  // 4×2)؛ rows=1: كل المرئي في صف واحد (3.3 كما كان). الانهيار عمودان.
+  // MARKET 2.0 §1.4: 'catalog' is ALWAYS three per row (the spec's own
+  // table — «3 في الصف») — no collapse; 'home' collapses by the one-line
+  // rule above.
+  const columns = collapsed
+    ? 2
+    : art === 'catalog'
+      ? 3
+      : rows === 2
+        ? perRow
+        : visible.length + (overflow ? 1 : 0);
   return (
     <div
       data-ds-check="quick-actions"
@@ -280,6 +428,9 @@ function GridActions({
       className={[
         'mds-quick-actions-grid',
         rows === 2 ? 'mds-quick-actions-grid--rows-2' : '',
+        art ? 'mds-quick-actions-grid--art' : '',
+        art === 'home' ? 'mds-quick-actions-grid--art-home' : '',
+        art === 'catalog' ? 'mds-quick-actions-grid--art-catalog' : '',
         className,
       ].filter(Boolean).join(' ')}
     >
@@ -290,7 +441,7 @@ function GridActions({
         style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
       >
         {visible.map((item) => (
-          <GridTile key={item.value} item={item} onPress={onPress} categorized={rows === 2} />
+          <GridTile key={item.value} item={item} onPress={onPress} categorized={rows === 2} art={art} />
         ))}
         {overflow ? (
           <GridTile
@@ -298,6 +449,7 @@ function GridActions({
             more={{ count: ordered.length, label: moreTileLabel }}
             moreHref={moreHref}
             categorized={rows === 2}
+            art={art}
             onPress={() => setSheetOpen(true)}
           />
         ) : null}
@@ -309,6 +461,81 @@ function GridActions({
           <QuickActions items={ordered} layout="list" label={groupName} onPress={onPress} />
         </Sheet>
       ) : null}
+    </div>
+  );
+}
+
+/**
+ * القرار 81ب (22/12/2026 — MICRO-FINANCE-UI-1.1 §2.3): درج الأزرار
+ * السريعة — صف أفقي بثمانية أزرار، أول أربعة كاملة وظهور
+ * scroll-peek-min من الخامس. طرف الخامس الظاهر هو الإشارة إلى الحركة:
+ * لا سهم ولا نقاط ولا تدرّج ولا شريط تمرير. كل عنصر زر مباشر — لا
+ * «المزيد» ولا ورقة «كل العمليات» ولا maxVisible هنا (أدوات الشبكة تبقى في
+ * المكتبة، لا تُحذف). العرض يُحسب من الرموز (CSS calc على cqw
+ * في QuickActions.css) فتظهر أربعة كاملة على كل مقاس. يقف على أول زر
+ * (proximity)؛ الرجوع إلى الشاشة يعيده إلى أوله (إعادة تركيبه
+ * تصفّر التمرير)؛ ولا حركة تعريف تلقائية. القارئ: قائمة
+ * من 8، والتركيز يظهر الزر كاملاً (nearest). السحب الأفقي
+ * يمرّل الدرج وحده (overscroll-x contain) ولا يفعّل زراً (التفعيل بالنقرة
+ * وحدها في usePress)، والعمودي يمرّل الصفحة (touch-action: pan-y).
+ */
+function DrawerActions({
+  items,
+  groupName,
+  onPress,
+  className,
+  id,
+  style,
+  ref,
+}: {
+  items: QuickActionItem[];
+  groupName: string;
+  onPress?: (value: string) => void;
+  className?: string;
+  id?: string;
+  style?: React.CSSProperties;
+  ref?: React.Ref<HTMLDivElement>;
+}) {
+  // واحد مميز وأول دائماً — قاعدة الشبكة نفسها (§3.3): ترتيب المصفوفة لا
+  // يحركه؛ ثاني مميز يُهمل.
+  const featuredIndex = items.findIndex((i) => i.featured);
+  const ordered =
+    featuredIndex >= 0
+      ? [
+          items[featuredIndex],
+          ...items
+            .filter((_, i) => i !== featuredIndex)
+            .map((i) => ({ ...i, featured: false })),
+        ]
+      : items;
+  return (
+    <div
+      data-ds-check="quick-actions"
+      id={id}
+      style={style}
+      ref={ref}
+      className={['mds-quick-actions-drawer', className].filter(Boolean).join(' ')}
+    >
+      {/* التركيز يظهر الزر كاملاً: nearest لا يحرك الصفحة عمودياً إلاحجة،
+          والأفقي يجلب الزر داخل المنظر — مع قرب
+          المحاذية يقف على أوله. */}
+      <div
+        className="mds-quick-actions-drawer-scroller"
+        onFocusCapture={(e) => {
+          const el = e.target;
+          if (el instanceof HTMLElement && typeof el.scrollIntoView === 'function') {
+            el.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+          }
+        }}
+      >
+        <ul className="mds-quick-actions-drawer-track" role="list" aria-label={groupName}>
+          {ordered.map((item) => (
+            <li role="listitem" key={item.value}>
+              <GridTile item={item} onPress={onPress} />
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }
@@ -325,8 +552,8 @@ function ListRow({ item, onPress }: { item: QuickActionItem; onPress?: (value: s
         ].join(' ')}
         aria-label={item.fullLabel ?? item.label}
         disabled={item.disabled}
-        onClick={item.disabled ? undefined : () => onPress?.(item.value)}
         {...pressProps}
+        onClick={item.disabled ? undefined : () => onPress?.(item.value)}
       >
         {item.icon ? <span className="mds-quick-actions-row-icon" aria-hidden="true">{item.icon}</span> : null}
         <span className="mds-quick-actions-row-label">{item.fullLabel ?? item.label}</span>
@@ -343,6 +570,7 @@ export function QuickActions({
   moreLabel,
   rows = 1,
   moreHref,
+  art,
   onPress,
   className,
   id,
@@ -355,6 +583,19 @@ export function QuickActions({
     return null;
   }
   const groupName = label ?? t('s.quick_actions');
+  if (layout === 'drawer') {
+    return (
+      <DrawerActions
+        items={items}
+        groupName={groupName}
+        onPress={onPress}
+        className={className}
+        id={id}
+        style={style}
+        ref={ref}
+      />
+    );
+  }
   if (layout === 'grid') {
     return (
       <GridActions
@@ -364,6 +605,7 @@ export function QuickActions({
         moreLabel={moreLabel}
         rows={rows}
         moreHref={moreHref}
+        art={art}
         onPress={onPress}
         className={className}
         id={id}

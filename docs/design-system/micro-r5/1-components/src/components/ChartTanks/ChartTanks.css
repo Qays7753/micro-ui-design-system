@@ -1,0 +1,189 @@
+/**
+ * ChartTanks.css — منقول من MICRO-DASHBOARD.html.
+ * المكعب 56 × 50، وعلى هاتف 320: ‏50 × 46. وحافته 4 نحو اليسار والأسفل.
+ */
+.mds-chart-tanks-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--mds-layout-chart-tanks-gap, 10px);
+  margin: var(--mds-layout-chart-title-gap, 14px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mds-chart-tanks-item {
+  --mds-chart-tanks-color: var(--mds-color-brand-logo, #164D59);
+  --mds-chart-tanks-edge: var(--mds-color-brand-anchor, #0E3E46);
+
+  position: relative;
+  min-inline-size: 0;
+}
+
+.mds-chart-kit-card .mds-chart-tanks-button {
+  display: block;
+  inline-size: 100%;
+  min-block-size: var(--mds-size-touch-min, 48px);
+  border-radius: var(--mds-radius-md, 12px);
+  text-align: center;
+}
+
+.mds-chart-kit-card .mds-chart-tanks-button:focus-visible {
+  outline-offset: var(--mds-border-focus-ring-offset, 2px);
+}
+
+.mds-chart-tanks-box {
+  position: relative;
+  left: 2px; /* نصف الحافة: المكعب مع حافته في الوسط. */
+  display: block;
+  inline-size: var(--mds-size-control-lg, 56px);
+  block-size: var(--mds-size-chart-tank-height, 50px);
+  margin: 0 auto var(--mds-layout-chart-tanks-gap, 10px);
+  border-radius: var(--mds-radius-md, 12px);
+  background-color: var(--mds-color-track, #DDE2E6);
+  box-shadow:
+    -1px 1px 0 var(--mds-chart-tanks-edge),
+    -2px 2px 0 var(--mds-chart-tanks-edge),
+    -3px 3px 0 var(--mds-chart-tanks-edge),
+    -4px 4px 0 var(--mds-chart-tanks-edge);
+}
+
+.mds-chart-tanks-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+@keyframes mds-chart-tanks-fill {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+
+@keyframes mds-chart-tanks-wave {
+  to { transform: translateX(-50%); }
+}
+
+.mds-chart-tanks-liquid {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  block-size: max(0px, calc(var(--mds-chart-tanks-level) - 3px));
+  background-color: var(--mds-chart-tanks-color);
+  animation: mds-chart-tanks-fill var(--mds-motion-chart-grow, 900ms) var(--mds-motion-ease-chart-grow, cubic-bezier(.3, .9, .4, 1)) both;
+}
+
+.mds-chart-tanks-item:nth-child(2) .mds-chart-tanks-liquid { animation-delay: var(--mds-motion-chart-step, 80ms); }
+.mds-chart-tanks-item:nth-child(3) .mds-chart-tanks-liquid { animation-delay: calc(2 * var(--mds-motion-chart-step, 80ms)); }
+.mds-chart-tanks-item:nth-child(4) .mds-chart-tanks-liquid { animation-delay: calc(3 * var(--mds-motion-chart-step, 80ms)); }
+
+.mds-chart-tanks-wave {
+  position: absolute;
+  left: 0;
+  inset-block-end: calc(100% - 1px);
+  display: block;
+  inline-size: 200%;
+  block-size: var(--mds-size-chart-tank-wave, 6px);
+  fill: var(--mds-chart-tanks-color);
+  animation: mds-chart-tanks-wave var(--mds-motion-chart-wave, 6000ms) linear infinite;
+}
+
+.mds-chart-tanks--still .mds-chart-tanks-wave {
+  animation-play-state: paused;
+}
+
+.mds-chart-tanks-value {
+  display: block;
+  font-size: var(--mds-type-title-card-size, 1.125rem);
+  line-height: var(--mds-type-body-strong-line, 1.5rem);
+  white-space: nowrap;
+}
+
+/* أكثر من 999%: أصغر، كي لا يلمس جاره. */
+.mds-chart-tanks-value--long {
+  font-size: var(--mds-type-caption-size, .8125rem);
+}
+
+.mds-chart-tanks-name {
+  display: block;
+  font-size: var(--mds-type-label-strong-size, .875rem);
+  font-weight: 600;
+  line-height: var(--mds-type-label-strong-line, 1.25rem);
+}
+
+/* ── التفصيل: شارة داكنة فوق المكعب ── */
+.mds-chart-tanks-detail {
+  position: absolute;
+  z-index: 2;
+  inset-block-end: calc(100% + var(--mds-layout-chart-legend-gap, 6px));
+  left: 50%;
+  padding: var(--mds-layout-chart-detail-padding-block, 5px) var(--mds-layout-chart-detail-padding-inline, 9px);
+  border-radius: var(--mds-radius-chart-detail, 9px);
+  background-color: var(--mds-color-toast-bg, #101719);
+  color: var(--mds-color-on-dark, #FFFFFF);
+  font-size: var(--mds-type-caption-size, .8125rem);
+  line-height: var(--mds-type-chart-detail-line, 1.125rem);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity var(--mds-motion-chart-detail, 150ms);
+  white-space: nowrap;
+}
+
+.mds-chart-tanks-detail--open {
+  opacity: 1;
+}
+
+/* الطرفان: الشارة لا تخرج من البطاقة. */
+.mds-chart-tanks-item:first-child .mds-chart-tanks-detail {
+  inset-inline: 0 auto;
+  transform: none;
+}
+
+.mds-chart-tanks-item:last-child .mds-chart-tanks-detail {
+  inset-inline: auto 0;
+  transform: none;
+}
+
+/* ── هاتف أقل من 360 ── */
+@container (max-width: 295px) {
+  .mds-chart-tanks-list {
+    gap: var(--mds-space-4, 4px);
+  }
+
+  .mds-chart-tanks-box {
+    inline-size: var(--mds-size-chart-tank-width-small, 50px);
+    block-size: var(--mds-size-chart-tank-height-small, 46px);
+  }
+}
+
+/* ── الخط الكبير: اثنان في الصف ── */
+@container (max-width: 15.9rem) {
+  .mds-chart-tanks-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--mds-space-24, 24px) var(--mds-space-8, 8px);
+  }
+
+  /* الشارة تحت الاسم هنا، كي لا تغطي الصف الذي فوقها. */
+  .mds-chart-tanks-item .mds-chart-tanks-detail {
+    position: static;
+    display: block;
+    text-align: center;
+    transform: none;
+    white-space: normal;
+  }
+
+  .mds-chart-tanks-item .mds-chart-tanks-detail:not(.mds-chart-tanks-detail--open) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-chart-tanks-liquid,
+  .mds-chart-tanks-wave {
+    animation: none;
+  }
+
+  .mds-chart-tanks-detail {
+    transition: none;
+  }
+}

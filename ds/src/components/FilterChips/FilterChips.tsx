@@ -62,8 +62,9 @@
  *   (owner decision ب1).
  */
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type { CSSProperties, ReactNode, Ref } from 'react';
 import { usePress } from '../../lib/use-press';
-import { SelectedIcon, ExpandIcon } from '../../icons';
+import { SelectedIcon, ExpandIcon, FiltersIcon } from '../../icons';
 import { tokens } from '../../tokens/tokens';
 import { t } from '../../i18n/ar';
 import type { ChipOption, FilterCell, FilterCellMenu, FilterMenuOption } from './FilterChips.types';
@@ -85,6 +86,9 @@ export function FilterChips({
   appliedCount,
   onAllFilters,
   onCellOpen,
+  onChipOpen,
+  counter,
+  trailing,
   className,
   id,
   style,
@@ -115,6 +119,30 @@ export function FilterChips({
       />
     );
   }
+  // M-08 §2.2.3 — سطر المختار/الفلاتر المطبقة: رقائق تُزال بضغطها،
+  // تنكسر أسطراً ولا تتمرر. الخيار الثالث، قبل مسار الشريط الافتراضي.
+  if (layout === 'applied') {
+    return (
+      <AppliedRow
+        ref={ref}
+        leading={leading}
+        value={value}
+        onChange={onChange}
+        disabled={disabled}
+        label={label}
+        trailing={trailing}
+        className={className}
+        id={id}
+        style={style}
+        rest={rest}
+      />
+    );
+  }
+  // القرار 75(و): شريط الاختصارات — روابط بلا حالة، حتى 6 فقط (ما
+  // منحه المالك لصف الاختصارات وحده؛ أكثر من ذلك يبقى صف الفلاتر).
+  if (layout === 'links' && leading.length > 6) {
+    throw new Error('FilterChips: layout="links" is for up to 6 quick links (the links cap of decision 75 links).');
+  }
   const toggle = (chipValue: string) => {
     const next = value.includes(chipValue)
       ? value.filter((v) => v !== chipValue)
@@ -122,12 +150,150 @@ export function FilterChips({
     onChange(next);
   };
 
+  // 79(…) / القسم 3 + ف20: الصف الواحد الذي يتمرر صار عقد الشريط
+  // نفسه — «سطر واحد يتحرك أفقياً، بلا شريط تمرير، ولا لفّ على
+  // سطرين» — فالشريطان (الفلاتر ذو الحالة، والاختصارات بلا حالة)
+  // نفس الآلة: حافة ظاهرة ≥ scroll-peek-min وبلا لف. الروابط تبقى
+  // بلا رقاقة عدّاد (لا فلاتر تُعدّ).
   return (
-    <div
+    <Strip
       ref={ref}
+      leading={leading}
+      value={value}
+      disabled={disabled}
+      label={label}
+      toggle={toggle}
+      links={layout === 'links'}
+      counter={layout === 'links' ? undefined : counter}
+      appliedCount={appliedCount}
+      onAllFilters={onAllFilters}
+      onChipOpen={onChipOpen}
+      className={className}
       id={id}
       style={style}
-      className={['mds-filter-chips', className].filter(Boolean).join(' ')}
+      rest={rest}
+    />
+  );
+}
+
+/** الشريط (75و ثم 79/القسم 3 + ف20): الرقاقات في صف واحد يتمرر —
+ *  الصف الواحد صار عقد كل شريط الفلاتر نفسه (إلغاء التفاف القرار 65
+ *  هنا: «سطر واحد يتحرك أفقياً... لا لفّ على سطرين»)، وبضمان الطرف
+ *  الظاهر: إن كان القطع الطبيعي عند حافة الشريط أقل من
+ *  layout.scroll-peek-min يزحزح الشريط تمريره بمقدار الناقص فقط،
+ *  والرقاقة الأولى تستوعب الزحزحة في حشوتها الافتتاحية
+ *  (`--peek-lead`: chip-padding + scroll-peek-min) فلا يُقصّ نصها أبداً —
+ *  الحشوة الظاهرة تبقى ≥ حشوة الرقاقة نفسها. القياس بعد التخطيط
+ *  وعند كل تغيير مقاس (ResizeObserver) وبعد تحميل الخطوط، والتنفيذ
+ *  غائب في بيئات بلا تخطيط (jsdom: scrollWidth = 0 فلا شيء يُزحزح).
+ *  `links` = صف الاختصارات بلا حالة (75و كما كان)؛ وإلا فهو صف
+ *  الفلاتر: رقاقات تحديد وفتح + رقاقة العدّاد الأخيرة إن مرّرت. */
+function Strip({
+  leading,
+  value,
+  disabled,
+  label,
+  toggle,
+  links,
+  counter,
+  appliedCount,
+  onAllFilters,
+  onChipOpen,
+  className,
+  id,
+  style,
+  rest,
+  ref,
+}: {
+  leading: readonly ChipOption[];
+  value: readonly string[];
+  disabled?: boolean;
+  label: string;
+  toggle: (v: string) => void;
+  links: boolean;
+  counter?: { label: string };
+  appliedCount?: number;
+  onAllFilters?: () => void;
+  onChipOpen?: (chip: ChipOption) => void;
+  className?: string;
+  id?: string;
+  style?: CSSProperties;
+  rest: Record<string, unknown>;
+  ref?: Ref<HTMLDivElement>;
+}) {
+  const rowRef = useRef<HTMLDivElement>(null);
+  const setRefs = (el: HTMLDivElement | null) => {
+    rowRef.current = el;
+    if (typeof ref === 'function') ref(el);
+    else if (ref && typeof ref === 'object') ref.current = el;
+  };
+
+  const guaranteePeek = () => {
+    const row = rowRef.current;
+    if (!row) return;
+    const peek = tokens.layout['scroll-peek-min'];
+    const gap = tokens.layout['chip-gap'];
+    const first = row.querySelector<HTMLElement>(':scope > .mds-filter-chip');
+    if (!first || row.scrollWidth <= row.clientWidth + 1) {
+      if (first) first.classList.remove('mds-filter-chip--peek-lead');
+      row.scrollLeft = 0;
+      return;
+    }
+    // حجز سعة الزحزحة أولاً (الحشوة الافتتاحية للرقاقة الأولى: peek+gap
+    // — الحد الأقصى الممكن حسابياً 24+8) ثم القياس على التخطيط الجديد.
+    first.classList.add('mds-filter-chip--peek-lead');
+    const r = row.getBoundingClientRect();
+    const rtl = getComputedStyle(row).direction === 'rtl';
+    const rects = [...row.querySelectorAll<HTMLElement>(':scope > .mds-filter-chip')]
+      .map((c) => c.getBoundingClientRect());
+    // الرقاقة العابرة: ما ينطبق على حافة الفيض من الصف — واحدة على الأكثر
+    // (المتتالية التي بعدها خارجاً بالكلية).
+    const cross = rects.filter((ri) => (rtl ? ri.left < r.left - 1 && ri.right > r.left
+                                           : ri.right > r.right + 1 && ri.left < r.right))[0];
+    // الجولة دلتا لا كتابة مطلقة: الضمان يُعاد (خط 200% عبر مراقبة
+    // الرقاقات نفسها، وتحميل الخطوط، وكل تغيير مقاس) — والجولتان
+    // المتتاليتان كانتا تلغيان بعضهما: الأولى تزحزح إلى peek والثانية
+    // تقرأ الحافة محققة فتحسب nudge=0 وتكتب scrollLeft=0 فتُبطل
+    // الضمان كله (كشفه المسبار: 19.8 على ويبكِت بخط 200%). الحافة
+    // المحققة تُترك كما هي، والمطلوب يُزحزح من الموضع الحالي.
+    if (cross) {
+      const visible = rtl ? cross.right - r.left : r.right - cross.left;
+      if (visible >= peek - 0.5) return;
+      const nudge = Math.ceil(peek - visible);
+      row.scrollLeft = row.scrollLeft + (rtl ? -nudge : nudge);
+    } else {
+      const inside = rects.filter((ri) => (rtl ? ri.left >= r.left && ri.right <= r.right
+                                               : ri.left >= r.left && ri.right <= r.right));
+      const last = inside[inside.length - 1];
+      const s = last ? (rtl ? last.left - r.left : r.right - last.right) : 0;
+      const nudge = Math.ceil(Math.min(peek + s, peek + gap));
+      row.scrollLeft = row.scrollLeft + (rtl ? -nudge : nudge);
+    }
+  };
+
+  useLayoutEffect(guaranteePeek, [leading, value]);
+  useEffect(() => {
+    const row = rowRef.current;
+    if (!row || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => requestAnimationFrame(guaranteePeek));
+    ro.observe(row);
+    // خط 200% (79/القسم 3): صندوق الصف نفسه لا يتغير حين يكبر الجذر —
+    // رقاقاته تتغير. مراقبة الرقاقات نفسها تعيد الضمان عند كل تغيير
+    // مقاس يغير التخطيط (المسبار كشف حافة 4px على خط 200% قبلها).
+    for (const chip of row.querySelectorAll(':scope > .mds-filter-chip')) {
+      ro.observe(chip);
+    }
+    const fonts = (document as Document & { fonts?: { ready: Promise<unknown> } }).fonts;
+    if (fonts) void fonts.ready.then(() => guaranteePeek());
+    return () => ro.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={setRefs}
+      id={id}
+      style={style}
+      className={['mds-filter-chips', links ? 'mds-filter-chips--links' : '', className].filter(Boolean).join(' ')}
       role="group"
       aria-label={label}
       data-ds-check="filter-chips"
@@ -140,29 +306,57 @@ export function FilterChips({
           selected={value.includes(chip.value)}
           disabled={disabled || chip.disabled === true}
           onToggle={toggle}
+          onChipOpen={onChipOpen}
         />
       ))}
+      {counter ? (
+        <CounterChip
+          label={counter.label}
+          count={appliedCount ?? 0}
+          disabled={disabled === true}
+          onPress={onAllFilters}
+        />
+      ) : null}
     </div>
   );
 }
 
-/** One chip button: the selected look (fill + ✓) + press. */
+/** One chip button — the variant decides the anatomy (79/القسم 3 + ف12):
+ *  `toggle` (default): the ✓ 16 at the start when selected, NO arrow,
+ *  and the press toggles the row's value array (unchanged).
+ *  `select`: the caret at the END, the VALUE rides after choosing
+ *  (`selectedLabel`), and the press OPENS the host's list — the row
+ *  never toggles a select chip. */
 function Chip({
   chip,
   selected,
   disabled,
   onToggle,
+  onChipOpen,
 }: {
   chip: ChipOption;
   selected: boolean;
   disabled: boolean;
   onToggle: (value: string) => void;
+  onChipOpen?: (chip: ChipOption) => void;
 }) {
-  const { isPressed, pressProps } = usePress({ onPress: () => onToggle(chip.value), disabled });
+  const isSelect = chip.variant === 'select';
+  const chosen = isSelect && chip.selectedLabel !== undefined;
+  const chipSelected = isSelect ? chosen === true : selected;
+  const { isPressed, pressProps } = usePress({
+    onPress: () => {
+      // ف12: the select chip OPENS — the toggle path belongs to the
+      // toggle variant alone. The host owns the list/sheet (M-05/M-06/M-08).
+      if (isSelect) onChipOpen?.(chip);
+      else onToggle(chip.value);
+    },
+    disabled,
+  });
   const classes = [
     'mds-filter-chip',
-    selected ? 'mds-filter-chip--selected' : '',
+    chipSelected ? 'mds-filter-chip--selected' : '',
     isPressed ? 'mds-filter-chip--pressed' : '',
+    isSelect && chip.open ? 'mds-filter-chip--open' : '',
   ]
     .filter(Boolean)
     .join(' ');
@@ -171,7 +365,7 @@ function Chip({
     <button
       type="button"
       className={classes}
-      aria-pressed={selected === true}
+      aria-pressed={isSelect ? undefined : selected === true}
       disabled={disabled}
       // The 48-high row (with its 4 block padding) is the touch zone; the
       // chip visual height is 40 (9.1) — the documented exemption pattern
@@ -179,10 +373,161 @@ function Chip({
       data-ds-exempt={disabled ? undefined : ''}
       {...pressProps}
     >
-      {selected ? (
+      {chipSelected && !isSelect ? (
         <SelectedIcon size={16} className="mds-filter-chip-check" />
       ) : null}
-      <span className="mds-filter-chip-label">{chip.label}</span>
+      <span className="mds-filter-chip-label">{isSelect && chip.selectedLabel !== undefined ? chip.selectedLabel : chip.label}</span>
+      {isSelect ? (
+        // ف12: the arrow means «opens a list» alone — and rotates 180°
+        // while that list is open (motion.duration.xs, FilterChips.css).
+        // §3 names CaretDown 12 which is not a token size — the smallest
+        // token size rides (14), the coordinator's own caret ruling.
+        <ExpandIcon size={14} className="mds-filter-chip-caret" aria-hidden="true" />
+      ) : null}
+    </button>
+  );
+}
+
+/** رقاقة العدّاد (79/القسم 3): آخر رقاقة في الشريط — أيقونة الفلاتر
+ *  16 مع «الفلاتر»، وبعد التطبيق «الفلاتر · N» بشكل المختار؛ تفتح
+ *  شاشة الفلاتر الكاملة (M-06) عبر onAllFilters — لا تُعدّ ولا
+ *  تُبدّل قيمة الصف أبداً. */
+function CounterChip({
+  label,
+  count,
+  disabled,
+  onPress,
+}: {
+  label: string;
+  count: number;
+  disabled: boolean;
+  onPress?: () => void;
+}) {
+  const applied = count > 0;
+  const { isPressed, pressProps } = usePress({ onPress: () => onPress?.(), disabled });
+  const classes = [
+    'mds-filter-chip',
+    applied ? 'mds-filter-chip--selected' : '',
+    isPressed ? 'mds-filter-chip--pressed' : '',
+    'mds-filter-chip--counter',
+  ]
+    .filter(Boolean)
+    .join(' ');
+  return (
+    <button
+      type="button"
+      className={classes}
+      aria-pressed={applied === true}
+      disabled={disabled}
+      data-ds-exempt={disabled ? undefined : ''}
+      {...pressProps}
+    >
+      <FiltersIcon size={16} className="mds-filter-chip-counter-icon" aria-hidden="true" />
+      <span className="mds-filter-chip-label">{applied ? `${label} · ${count}` : label}</span>
+    </button>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* layout="applied"† (M-08 §2.2.3 — سطر الفلاتر المطبقة/المختار).      */
+/* ------------------------------------------------------------------ */
+
+/** The applied-values row: one «label ✕» chip per applied value — its
+ *  press REMOVES it from the row's own value array. The row wraps onto
+ *  more lines («ينكسر أسطراً ولا يتمرر») — a summary being removed, not
+ *  a filter being toggled, so the wrapping of decision 65 stays in
+ *  force here: nothing may hide an applied value. The row's own block
+ *  spacing belongs to the host (the sheet's own rhythm), exactly as
+ *  the hand-drawn simulation it replaces measured. */
+function AppliedRow({
+  leading,
+  value,
+  onChange,
+  disabled,
+  label,
+  trailing,
+  className,
+  id,
+  style,
+  rest,
+  ref,
+}: {
+  leading: readonly ChipOption[];
+  value: readonly string[];
+  onChange: (values: string[]) => void;
+  disabled: boolean;
+  label: string;
+  trailing?: ReactNode;
+  className?: string;
+  id?: string;
+  style?: CSSProperties;
+  rest: Record<string, unknown>;
+  ref?: Ref<HTMLDivElement>;
+}) {
+  const remove = (chipValue: string) => {
+    onChange(value.filter((v) => v !== chipValue));
+  };
+  return (
+    <div
+      ref={ref}
+      id={id}
+      style={style}
+      className={['mds-filter-chips', 'mds-filter-chips--applied', className]
+        .filter(Boolean)
+        .join(' ')}
+      role="group"
+      aria-label={label}
+      data-ds-check="filter-chips"
+      {...rest}
+    >
+      {leading.map((chip) => (
+        <AppliedChip
+          key={chip.value}
+          chip={chip}
+          disabled={disabled || chip.disabled === true}
+          onRemove={remove}
+        />
+      ))}
+      {trailing}
+    </div>
+  );
+}
+
+/** One applied chip — «label ✕». The ✕ rides INSIDE the label's own
+ *  text (M-08 §2.2.3's literal «عمان ✕»), so it truncates with the
+ *  label under the 200 cap and never renders as a separate glyph box;
+ *  the accessible name is the REMOVE verb plus the value («أزل عمان»)
+ *  — the press's own meaning, per 23.17. */
+function AppliedChip({
+  chip,
+  disabled,
+  onRemove,
+}: {
+  chip: ChipOption;
+  disabled: boolean;
+  onRemove: (value: string) => void;
+}) {
+  const { isPressed, pressProps } = usePress({
+    onPress: () => onRemove(chip.value),
+    disabled,
+  });
+  const classes = [
+    'mds-filter-chip',
+    'mds-filter-chip--applied-chip',
+    isPressed ? 'mds-filter-chip--pressed' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+  return (
+    <button
+      type="button"
+      className={classes}
+      aria-label={`${t('filter.remove')} ${chip.label}`}
+      disabled={disabled}
+      data-ds-exempt={disabled ? undefined : ''}
+      {...pressProps}
+    >
+      <span className="mds-filter-chip-label">{chip.label} ✕</span>
     </button>
   );
 }
@@ -205,7 +550,7 @@ type CellsRowProps = {
   onCellOpen?: (cell: FilterCell) => void;
   className?: string;
   id?: string;
-  style?: React.CSSProperties;
+  style?: CSSProperties;
   rest: Record<string, unknown>;
 };
 
@@ -337,6 +682,9 @@ function Cell({
   // filter needs — multi/count → M-05, many/search → M-08).
   const canOpen = !disabled && menu !== undefined && menu.options.length <= MENU_MAX;
   const chosen = selectedValue !== null;
+  if (cell.shortLabel !== undefined && cell.selectedLabel === undefined) {
+    throw new Error('FilterChips: shortLabel needs its full name — set selectedLabel too (the reader hears it).');
+  }
   const name = cell.label;
   // The accessible name joins through the dictionary's own list separator
   // (24.2: no Arabic literal inside the component).
@@ -367,13 +715,21 @@ function Cell({
       >
         <span className="mds-filter-cell-name">
           <span className="mds-filter-cell-name-text">{name}</span>
-          {/* The cell caret: the ADDENDUM-B text names 12, which is not a
-              token size — size.icon's smallest, 14, rides instead
-              (coordinator ruling 2026-12-13). */}
-          <ExpandIcon size={14} className="mds-filter-cell-caret" aria-hidden="true" />
+          {/* ف12 (79/القسم 3): the arrow rides ONLY the cell that opens a
+              list — a cell without a menu fires onCellOpen (the app's
+              sheet) and carries no caret. The ADDENDUM-B text names 12,
+              which is not a token size — size.icon's smallest, 14, rides
+              instead (coordinator ruling 2026-12-13); it rotates 180°
+              while the menu is open (--open, FilterChips.css). */}
+          {canOpen ? (
+            <ExpandIcon size={14} className="mds-filter-cell-caret" aria-hidden="true" />
+          ) : null}
         </span>
         <span className="mds-filter-cell-value">
-          {chosen && selectedLabel ? selectedLabel : allLabel}
+          {/* MICRO-CARS-1.0: the cell's VISIBLE line is the short name
+              (the cell is 76 wide on 360) — the reader hears the FULL
+              name through accessibleName above. */}
+          {chosen && cell.shortLabel ? cell.shortLabel : chosen && selectedLabel ? selectedLabel : allLabel}
         </span>
       </button>
       {canOpen && open ? (
@@ -405,8 +761,20 @@ function CellMenu({
 }) {
   const menuRef = useRef<HTMLDivElement | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
-  const [placement, setPlacement] = useState<{ inline: number; block: number; above: boolean } | null>(null);
+  const [placement, setPlacement] = useState<{ left: number; block: number; above: boolean } | null>(null);
   const [sheet, setSheet] = useState(false);
+
+  // MICRO-MARKET-2.0 §2.2 + MICRO-CARS-1.0 (decision 90): the fixed-width
+  // menus — standard 216 (the market's filters) and wide 288 (the car
+  // types, on every size). Unset keeps the current content-sized form.
+  // البند 205: الاسم size لا width — عرض حر ممنوع في 23.18، وصنف
+  // مغلق على 'standard' | 'wide' كما size في Sheet.
+  const menuSize = menu.size;
+  const fixedWidth = menuSize === 'wide'
+    ? tokens.size['menu-width-wide']
+    : menuSize === 'standard'
+      ? tokens.size['menu-width']
+      : null;
 
   // Position: below the cell +8 aligned to its start, at least
   // size.menu-min-width (200) and shifted to stay inside the screen
@@ -421,18 +789,56 @@ function CellMenu({
     const margin = tokens.layout['screen-margin-phone'];
     const minWidth = tokens.size['menu-min-width'];
     const gap = tokens.layout['chip-gap'];
-    let inline = cr.left;
-    const width = Math.max(cr.width, minWidth);
-    if (inline + width > vw - margin) inline = Math.max(margin, vw - margin - width);
+    /* The menu's OWN content width joins the calculation: the dropdown is
+     * content-sized (its captions can make it far wider than the 200
+     * minimum — the 200% font probe caught «من»'s menu overflowing the
+     * screen's far edge by 112px). The box is measured in this very
+     * layout pass — it already renders hidden (--placing) with its final
+     * natural width, and its CSS max-width caps it inside the screen.
+     * A fixed width rides alone: the token's own value IS the width. */
+    const width = fixedWidth ?? Math.max(cr.width, minWidth, container.offsetWidth);
+    /* 1ج + أمر المنسق (الجزء 1 بند 3): القائمة تفتح تحت زرها ومن
+     * حافته — حافة البداية. الحساب القديم كان يجمع حسابًا فيزيائيًا
+     * على cr.left ثم يكتبه في insetInlineStart (خاصية منطقية تنعكس
+     * في RTL) فانعكست القائمة: قائمة «من» تفتح أقصى اليسار وزرها
+     * أقصى اليمين، و«السيارة» بالعكس. الآن: في RTL حافة القائمة
+     * اليمنى = حافة الخلية اليمنى وتمتد يسارًا محصورة في الهامش،
+     * وفي LTR كما كان (حافة يسرى إلى يسرى). والكتابة فيزيائية
+     * (left) لأن القيمة محسوبة باتجاه المستند نفسه. §2.2: الإزاحة
+     * بقدر ما يلزم فقط حتى هامش 16 — لا حساب من يسار الشاشة أبداً. */
+    const rtl = (cell.ownerDocument.documentElement.dir || 'ltr') === 'rtl';
+    let left: number;
+    if (rtl) {
+      let right = Math.min(cr.right, vw - margin);
+      if (right - width < margin) right = Math.min(vw - margin, margin + width);
+      left = right - width;
+    } else {
+      left = cr.left;
+      if (left + width > vw - margin) left = Math.max(margin, vw - margin - width);
+    }
     const roomBelow = vh - cr.bottom;
     const height = container.offsetHeight;
     const above = roomBelow < height + gap && cr.top > height + gap;
     const block = above ? vh - cr.top + gap : cr.bottom + gap;
-    setPlacement({ inline, block, above });
+    setPlacement({ left, block, above });
     // 200% text scale: taller than 70% of the screen → the same
-    // content in a bottom sheet (1ج).
-    setSheet(height > vh * 0.7);
-  }, [cellRef, menu]);
+    // content in a bottom sheet (1ج) — the CONTENT-SIZED form alone;
+    // the fixed-width menus never sheet: MICRO-CARS-1.0 «على شاشة أقصر
+    // تتمرر القائمة داخلها» — the list scrolls inside, capped below
+    // (the cap writes on the list itself right under this).
+    setSheet(fixedWidth === null && height > vh * 0.7);
+    if (fixedWidth !== null && listRef.current) {
+      // The last option 16 before the screen's edge (MICRO-CARS-1.0):
+      // the list caps to what's left below the cell — the menu scrolls
+      // INSIDE, everything stays reachable, and the natural cap of
+      // quality.menu-visible-rows stays for the content-sized form.
+      const available = Math.max(0, vh - cr.bottom - gap - margin);
+      listRef.current.style.maxHeight = `${Math.min(
+        available,
+        parseFloat(getComputedStyle(listRef.current).maxHeight) || available,
+      )}px`;
+    }
+  }, [cellRef, menu, fixedWidth]);
 
   // Focus lands on the chosen option at OPEN (1ج) — AFTER the placement
   // pass: the menu renders its first frame visibility:hidden (--placing)
@@ -477,6 +883,7 @@ function CellMenu({
               key={option.value}
               option={option}
               selected={selected}
+              stacked={fixedWidth !== null}
               onChoose={() => choose(option.value)}
             />
           );
@@ -513,6 +920,9 @@ function CellMenu({
           'mds-filter-menu',
           placement ? '' : 'mds-filter-menu--placing',
           placement?.above ? 'mds-filter-menu--above' : '',
+          fixedWidth !== null ? 'mds-filter-menu--fixed' : '',
+          menuSize === 'standard' ? 'mds-filter-menu--width-standard' : '',
+          menuSize === 'wide' ? 'mds-filter-menu--width-wide' : '',
         ]
           .filter(Boolean)
           .join(' ')}
@@ -520,7 +930,7 @@ function CellMenu({
         role="presentation"
         style={
           placement
-            ? { insetInlineStart: placement.inline, insetBlockStart: placement.block }
+            ? { left: placement.left, insetBlockStart: placement.block }
             : undefined
         }
       >
@@ -530,14 +940,20 @@ function CellMenu({
   );
 }
 
-/** One dropdown row: value line + caption line; the chosen one bold. */
+/** One dropdown row: value line + caption line; the chosen one bold.
+ *  The `stacked`† anatomy (§2.2 + MICRO-CARS-1.0, the fixed-width
+ *  menus): the NAME on its own line — a full line, it wraps and is
+ *  NEVER truncated — and the explanation UNDER it (up to two lines,
+ *  never truncated), so «شاحنة صغيرة» never reads «شاحنة ص…». */
 function MenuOption({
   option,
   selected,
+  stacked,
   onChoose,
 }: {
   option: FilterMenuOption;
   selected: boolean;
+  stacked: boolean;
   onChoose: () => void;
 }) {
   const { isPressed, pressProps } = usePress({ onPress: onChoose, disabled: option.disabled === true });
@@ -545,6 +961,7 @@ function MenuOption({
     'mds-filter-menu-option',
     selected ? 'mds-filter-menu-option--selected' : '',
     isPressed ? 'mds-filter-menu-option--pressed' : '',
+    stacked ? 'mds-filter-menu-option--stacked' : '',
   ]
     .filter(Boolean)
     .join(' ');
@@ -557,24 +974,51 @@ function MenuOption({
       className={classes}
       {...pressProps}
     >
-      <span
-        className={[
-          'mds-filter-menu-option-value',
-          // #89-ب: the chosen option's body-strong type rides the shared
-          // class (ds/src/strong-line.css — صنف مشترك، لا نسخ).
-          selected ? 'mds-strong-line' : '',
-        ]
-          .filter(Boolean)
-          .join(' ')}
-      >
-        {option.label}
-      </span>
-      {option.caption ? (
-        <span className="mds-filter-menu-option-caption">{option.caption}</span>
-      ) : null}
-      {selected ? (
-        <SelectedIcon size={20} className="mds-filter-menu-option-check" aria-hidden="true" />
-      ) : null}
+      {stacked ? (
+        /* §2.2: الاسم، وتحته الشرح — the name's line carries the chosen
+           mark at its end, the explanation spans under it. */
+        <>
+          <span className="mds-filter-menu-option-line">
+            <span
+              className={[
+                'mds-filter-menu-option-value',
+                selected ? 'mds-strong-line' : '',
+              ]
+                .filter(Boolean)
+                .join(' ')}
+            >
+              {option.label}
+            </span>
+            {selected ? (
+              <SelectedIcon size={20} className="mds-filter-menu-option-check" aria-hidden="true" />
+            ) : null}
+          </span>
+          {option.caption ? (
+            <span className="mds-filter-menu-option-caption">{option.caption}</span>
+          ) : null}
+        </>
+      ) : (
+        <>
+          <span
+            className={[
+              'mds-filter-menu-option-value',
+              // #89-ب: the chosen option's body-strong type rides the shared
+              // class (ds/src/strong-line.css — صنف مشترك، لا نسخ).
+              selected ? 'mds-strong-line' : '',
+            ]
+              .filter(Boolean)
+              .join(' ')}
+          >
+            {option.label}
+          </span>
+          {option.caption ? (
+            <span className="mds-filter-menu-option-caption">{option.caption}</span>
+          ) : null}
+          {selected ? (
+            <SelectedIcon size={20} className="mds-filter-menu-option-check" aria-hidden="true" />
+          ) : null}
+        </>
+      )}
     </div>
   );
 }

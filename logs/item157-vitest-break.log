@@ -1,0 +1,158 @@
+
+ RUN  v5.1.1 /home/z/my-project/ds
+
+stderr | src/components/MonthGrid/MonthGrid.test.tsx > MonthGrid collapseProgress — الطي المتتبع بالإصبع (البند 157، القرار 73أ) > 0 and 1 are TODAY'S anatomy exactly: no collapsing class, no fold plumbing on the rows
+React does not recognize the `collapseProgress` prop on a DOM element. If you intentionally want it to appear in the DOM as a custom attribute, spell it as lowercase `collapseprogress` instead. If you accidentally passed it from a parent component, remove it from the DOM element.
+
+ ❯ src/components/MonthGrid/MonthGrid.test.tsx (51 tests | 5 failed) 508ms
+   ✓ MonthGrid (BATCH2-SPECS §3.5) (16)
+     ✓ the grid is named by the month, Levantine (§3.5-7) 70ms
+     ✓ criterion 3: no leading zero — the 1st reads «1» 16ms
+     ✓ the spec's data: 30 days in 11/2026, today 27, selected 30 (§3.5-10) 18ms
+     ✓ out-of-month days render EMPTY cells (the grid structure kept) 12ms
+     ✓ up to three dots under the day, and the dot row keeps its height 14ms
+     ✓ a cell press reports its date (single mode) 51ms
+     ✓ days outside min/max disable with disabled-fg (§3.5-4) 9ms
+     ✓ range mode: a press starts, the second completes, a third restarts (§3.5-2) 36ms
+     ✓ range mode: a day before the start restarts the draft there 16ms
+     ✓ range visuals: the start and end circles fill, the band joins the in-range cells 9ms
+     ✓ view mode: NO buttons at all — nothing selectable 7ms
+     ✓ the arrow keys walk the cells (§3.5-7) — right = the earlier day in RTL 26ms
+     ✓ the first day cell owns the tab stop, the rest are roving 7ms
+     ✓ weekStart aligns the first column (criterion 4 through the grid) 6ms
+     ✓ an invalid month falls back to the current month 6ms
+     ✓ the cell name counts its items through the plural rules (§3.5-7) 11ms
+   ✓ MonthGrid month title (MANAGE §3.10) (3)
+     ✓ ق1: NO month name in the visible text — numbers and day names only 6ms
+     ✓ the NAME is the grid's OWN aria-label — the screen reader's word (§3.10) 4ms
+     ✓ the month title form where it shows is MM/YYYY (data-month) 5ms
+   ✓ MonthGrid cellShape="square" + items[].attention (MAIN-SCREENS-1.1 §4.2, unit ج6) (8)
+     ✓ renders the square anatomy: the number and ONE dot INSIDE the square (§4.2) 7ms
+     ✓ ONE presence dot never a count — even a count of three draws one (§4.2) 5ms
+     ✓ items[].attention: the dot rides --attention and the name says «فيه طلبات متأخرة» (§4.2) 5ms
+     ✓ a plain number keeps the attention axis off (the default behavior is untouched) 5ms
+     ✓ the circle default keeps its count dots beside the circle (nothing changes) 5ms
+     ✓ the square geometry by tokens: side 44 (or cell − 4), radius.md, surface-well, the ring, the fill (§4.2) 1ms
+     ✓ today rides body-strong inside the square (§4.2) 7ms
+     ✓ view mode + squares renders the static square with the dot inside (§4.1–4.2) 6ms
+   ✓ MonthGrid today prop (#36 — the repair round) (3)
+     ✓ the host may PIN today (ISO) — the ring shows in the pinned month, not the device's 9ms
+     ✓ omitted (or unparseable): the DEVICE CLOCK exactly as before 12ms
+     ✓ the invalid-month fallback anchors to the PINNED today's month 5ms
+   ✓ MonthGrid day names at 200% (the repair round, item 7) (2)
+     ✓ the names row grows with the text: 24 is a minimum, never a cap 0ms
+     ✓ a name wider than its column wraps inside it — never a column reshuffle nor a painted neighbor 0ms
+   ✓ MonthGrid cellShape="plain" (DESIGN-STANDARD-4.0 K3.1) (4)
+     ✓ no fill and no border for any day: the number sits in its day-mark SPACE 5ms
+     ✓ today rides the today-ring role, exactly as the circle's 5ms
+     ✓ selected fills brand-anchor with the number on-anchor 5ms
+     ✓ the dots ONLY on days with items — a day with no items carries no dot row at all 4ms
+   ✓ MonthGrid collapsible + collapsed (DESIGN-STANDARD-4.0 K3.2) (6)
+     ✓ the handle: a real button under the grid, aria-expanded, named by the standard's words 6ms
+     ✓ pressing the handle collapses: the name flips, aria-expanded flips, onCollapsedChange fires 13ms
+     ✓ the collapsed strip: the SELECTED day's week alone, in WeekStrip's own cell height 8ms
+     ✓ collapsed with no selection rides TODAY's week 3ms
+     ✓ the host OWNS the state: controlled collapsed stays until the host flips it 9ms
+     ✓ the transition rides clip-path + transform only — no width/height/top in any frame (M4) 0ms
+   ✓ القرار 73أ (العين الجديدة): الشهر المضغوط — صفوف plain على درجة weekstrip-cell-44 فوق 360، و48 تحت (حراسة البعدين) (3)
+     ✓ the plain strip compacts to 44 per row from 360 up — the same rung the collapsed week strip reads 0ms
+     ✓ the 320 guard: the plain strip keeps the touch-min 48 row below the media gate (a 41px-wide cell may not shrink on BOTH axes) 0ms
+     ✓ the collapsed week strip keeps its OWN 56 rung — the compact month never touches it 0ms
+   ❯ MonthGrid collapseProgress — الطي المتتبع بالإصبع (البند 157، القرار 73أ) (6)
+     × 0 and 1 are TODAY'S anatomy exactly: no collapsing class, no fold plumbing on the rows 12ms
+     × the mid ladder at 0.5: the far edge rows fully folded, the near rows open, the anchor week growing — all rows still mounted 15ms
+     × the partial rung at 0.25: the edge rows ride the fold fraction 0.5, the anchor keeps its seat 8ms
+     × the ladder obeys the clamp: 1.5 draws the strip, -0.5 draws the month 8ms
+     ✓ the component does not own the gesture: the handle keeps the K3.2 host contract mid-fold 6ms
+     × the CSS contract: the ladder rides tokens BY NAME — clip + fade on the folding rows, the anchor grows toward the strip, no raw px 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/MonthGrid/MonthGrid.test.tsx > MonthGrid collapseProgress — الطي المتتبع بالإصبع (البند 157، القرار 73أ) > 0 and 1 are TODAY'S anatomy exactly: no collapsing class, no fold plumbing on the rows
+AssertionError: expected null to be '0' // Object.is equality
+
+- Expected:
+"0"
+
++ Received:
+null
+
+ ❯ src/components/MonthGrid/MonthGrid.test.tsx:626:61
+    624|     expect(openGrid.className).not.toContain('mds-month-grid--collapsi…
+    625|     expect(openGrid.className).not.toContain('mds-month-grid--collapse…
+    626|     expect(openGrid.getAttribute('data-collapse-progress')).toBe('0');
+       |                                                             ^
+    627|     expect(openTree.querySelectorAll('.mds-month-week')).toHaveLength(…
+    628|     expect(openTree.querySelector('.mds-month-week--anchor, .mds-month…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/components/MonthGrid/MonthGrid.test.tsx > MonthGrid collapseProgress — الطي المتتبع بالإصبع (البند 157، القرار 73أ) > the mid ladder at 0.5: the far edge rows fully folded, the near rows open, the anchor week growing — all rows still mounted
+AssertionError: expected 'mds-month-grid mds-month-grid--single…' to contain 'mds-month-grid--collapsing'
+
+Expected: "mds-month-grid--collapsing"
+Received: "mds-month-grid mds-month-grid--single mds-month-grid--plain mds-month-grid--collapsible"
+
+ ❯ src/components/MonthGrid/MonthGrid.test.tsx:648:28
+    646|     );
+    647|     const grid = container.querySelector('.mds-month-grid') as HTMLEle…
+    648|     expect(grid.className).toContain('mds-month-grid--collapsing');
+       |                            ^
+    649|     expect(grid.className).not.toContain('mds-month-grid--collapsed');
+    650|     expect(grid.style.getPropertyValue('--mds-month-progress')).toBe('…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/components/MonthGrid/MonthGrid.test.tsx > MonthGrid collapseProgress — الطي المتتبع بالإصبع (البند 157، القرار 73أ) > the partial rung at 0.25: the edge rows ride the fold fraction 0.5, the anchor keeps its seat
+AssertionError: expected 'mds-month-week' to contain 'mds-month-week--folding'
+
+Expected: "mds-month-week--folding"
+Received: "mds-month-week"
+
+ ❯ src/components/MonthGrid/MonthGrid.test.tsx:669:31
+    667|     );
+    668|     const rows = Array.from(container.querySelectorAll('.mds-month-wee…
+    669|     expect(rows[0].className).toContain('mds-month-week--folding');
+       |                               ^
+    670|     expect((rows[0] as HTMLElement).style.getPropertyValue('--mds-mont…
+    671|     expect(rows[4].className).toContain('mds-month-week--folding');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/components/MonthGrid/MonthGrid.test.tsx > MonthGrid collapseProgress — الطي المتتبع بالإصبع (البند 157، القرار 73أ) > the ladder obeys the clamp: 1.5 draws the strip, -0.5 draws the month
+AssertionError: expected …(5) to have a length of 1 but got 5
+
+- Expected
++ Received
+
+- 1
++ 5
+
+ ❯ src/components/MonthGrid/MonthGrid.test.tsx:682:58
+    680|       <MonthGrid month={NOVEMBER} mode="single" value={SELECTED} today…
+    681|     );
+    682|     expect(overTree.querySelectorAll('.mds-month-week')).toHaveLength(…
+       |                                                          ^
+    683|     expect(overTree.querySelector('.mds-month-grid')?.getAttribute('da…
+    684|     const { container: underTree } = render(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/components/MonthGrid/MonthGrid.test.tsx > MonthGrid collapseProgress — الطي المتتبع بالإصبع (البند 157، القرار 73أ) > the CSS contract: the ladder rides tokens BY NAME — clip + fade on the folding rows, the anchor grows toward the strip, no raw px
+AssertionError: expected -1 to be greater than 0
+ ❯ src/components/MonthGrid/MonthGrid.test.tsx:708:19
+    706|     const css = readFileSync(join(__dirname, 'MonthGrid.css'), 'utf8');
+    707|     const start = css.indexOf('البند 157');
+    708|     expect(start).toBeGreaterThan(0);
+       |                   ^
+    709|     const section = css.slice(start);
+    710|     // the folding row: height from the row rung, clip + fade — every …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 46 passed (51)
+   Start at  15:54:10
+   Duration  2.04s (environment 47%, tests 28%, transform 15%, setup 9%, import 1%)
+

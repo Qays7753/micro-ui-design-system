@@ -41,6 +41,7 @@ import {
   TabBarTab,
   TableIcon,
   ChartBars,
+  MicroLogoTip,
   formatMoney,
   getMoneyTexts,
   useAmountVisibility,
@@ -58,6 +59,8 @@ import type { Debt, Delivery, Movement, Order } from '../data/types';
 import { dateDisplay, filsToMoneyString, time12 } from '../format';
 import { useSim, useSimDispatch } from '../state/store';
 import type { SimState } from '../state/types';
+import { askVoiceLongPress } from '../ask/voice';
+import { askMarkRef } from '../motion/logoRefs';
 import { MARKET_BROWSE_SCREENS } from '../state/types';
 import type { Screen } from '../state/types';
 import { useLiveExpiry } from '../motion/useLiveExpiry';
@@ -240,6 +243,13 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore, barAct
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // MICRO-R6 §3 — البطاقة تحت الزر: أول يومين، مرة في اليوم، تفتح في
+  // اللحظة نفسها التي تبدأ فيها الدعوة (المكوّن يؤخّر ظهورها إلى 1000
+  // ويمسك بقاءها 6000 وأي ضغطة تخفيها) — تحل محل inviteTip القديم.
+  // فتحها وسجل يومها عند سلاح الدعوة في الموزّع (invite/arm) — تعيش
+  // بعد انتهاء الدعوة نفسها، وonDismiss وحده يطفئها.
+  const tipOpen = !isGuest && ui.tipOpen;
+
   return (
     <>
       <ContextBar
@@ -361,10 +371,18 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore, barAct
                 <AskButton
                   selected={ui.askUnread}
                   onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
+                  onLongPress={() => askVoiceLongPress(dispatch)}
                   showLabel={false}
+                  /* MICRO-R6 §3: السلاح يلعب الحركة فوراً (الهدوء عند
+                     البوابة)؛ النهاية الطبيعية وحدها تسجل اليوم ولحظته
+                     (الثانية بعد 6 ساعات من هذه اللحظة). */
                   invite={ui.inviteArmed}
-                  inviteAllowed={() => ui.sheet === null && ui.askPending === null}
-                  onInviteEnd={() => dispatch({ type: 'invite/end', day: todayISO() })}
+                  onInviteEnd={(played) => {
+                    if (played) dispatch({ type: 'invite/end', day: todayISO(), at: Date.now() });
+                  }}
+                  /* r6 §4: مرجع الشعار الواحد — هدف الفتح ومرساة البطاقة
+                     ومنطلق الرحلة ومقصد العودة. */
+                  markRef={askMarkRef}
                 />
               </span>
             )}
@@ -372,6 +390,19 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore, barAct
         }
         caption={scrolled}
       />
+      {/* r6 §4: البطاقة في عنصر position:relative بعرض الشاشة (بلا ارتفاع
+          فلا يحرك التخطيط) — سهمها على مركز الشعار وتختفي بأي ضغطة تصل
+          إلى هدفها. */}
+      <span className="sim-ask-tip-host" aria-hidden="true">
+        <MicroLogoTip
+          open={tipOpen}
+          anchor={askMarkRef}
+          title="اسأل مايكرو عن مشروعك"
+          onDismiss={() => dispatch({ type: 'tip/dismiss' })}
+        >
+          اضغط للكتابة، واضغط مطولاً للكلام.
+        </MicroLogoTip>
+      </span>
     </>
   );
 }
@@ -747,6 +778,15 @@ export function financeNeedsYou(s: SimState): NeedsItem[] {
  * تكرر القاعدة بيدٍ موازية فمكن أن تنفصل عن المكتبة فقُطعت اليد —
  * الوحدة «د» عند من يستدعيها، والناتج رقم مجرد بكسوره كما خرج من
  * المنسّق. */
+/** ب1-4 (بند 213) ثم النقل (أمر المكتبة، خيار 4): القاعدة نفسها — المبلغ
+ * مع وحدته «د» في مسافة غير قابلة للكسر (U+00A0) — انتقلت إلى المكتبة:
+ * display في formatMoney يفصل «د» عن الرقم بـU+00A0، فلم تعد هنا يدٌ
+ * موازية تكررها. المدخل رقم المكتبة المجرد (كما تخرجه moneyText —
+ * «1,250.000») والمنسّق يعيد تركيبه بوحدته في مسافة واحدة. */
+export function dinarText(amountText: string): string {
+  return formatMoney(amountText, { texts: getMoneyTexts() }).display;
+}
+
 export function moneyText(fils: number): string {
   const r = formatMoney(filsToMoneyString(fils), { texts: getMoneyTexts() });
   // الإشارة حقل مستقل في نتيجة المنسّق (سالب الإدخال بلا تدفق: إشارة
@@ -868,7 +908,7 @@ export function WeekBars({ values, label, ariaLabel, onAskAbout, todayIndex }: W
               label={`جدول ${label}`}
               items={[
                 ['اليوم', 'الدخل'] as const,
-                ...values.map((v, i) => [DAY_LABELS[i] ?? String(i + 1), `${moneyText(v)} د`] as const),
+                ...values.map((v, i) => [DAY_LABELS[i] ?? String(i + 1), `${dinarText(moneyText(v))}`] as const),
               ]}
             />
           </div>

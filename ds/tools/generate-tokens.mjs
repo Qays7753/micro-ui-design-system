@@ -64,10 +64,21 @@ const MOTION_MS_KEYS = new Set([
   'overlap', 'flash', 'appear', 'morph', 'labels-in',
   'fill', 'dot', 'dot-delay', 'text', 'text-delay',
   'step', 'duration',
+  // chart-kit durations (micro-r5/1-components, القرار 91 — batch 25/12):
+  // balance وchange وgrow وring وwave — كانت تولَّد بلا وحدة فماتت
+  // الحركات عند حساب القيمة (480 بلا ms زمنٌ غير صالح)، والنموذج يمررها
+  // إلى transition/animation مباشرة فتوجب وحدة ms.
+  'balance', 'change', 'grow', 'ring', 'wave',
+  // design-kit/1-toggle (القرار 91): دورة دولاب «ينتظر الحفظ» في Switch — النموذج .9s حرفياً، لا مساوٍ لها في السلم، فرمز جديد بقيمتها.
+  'switch-spin',
   // skeleton / toast
   'pulse', 'to-content',
   // dot / keyboard / time / tier
   'keyboard', 'tick', 'slow-frame', 'opened-fade',
+  // conf98 (micro-final/2-start §11.3): دورة لوحة الترحيب 10 ثوانٍ
+  'start-art-welcome-cycle',
+  // micro-r5/2-notifications-search: مدة إضاءة الراجع إليه وعودتا البحث
+  'notification-returned', 'page-search-return', 'page-search-guest-return',
   // brand.* time markers (launch/flight/hold/listen/think/invite)
   'hold', 'fade', 'idle', 'max-wait', 'signal-extra', 'finish-step',
   'caption-after', 'flight', 'layer-fade', 'total', 'wordmark-out',
@@ -76,6 +87,9 @@ const MOTION_MS_KEYS = new Set([
   'left', 'top', 'bottom', 'right',
 ]);
 const MOTION_PX_KEYS = new Set(['tab-shift', 'enter-shift', 'press-cancel-px', 'shift', 'slop']);
+// A9 (micro-r5/1-components §2.5، القرار 91): size keys the model contracts
+// in rem (README §3 token table) — see cssValue()'s size case.
+const SIZE_REM_KEYS = new Set(['chart-ring', 'chart-ring-amount']);
 
 function motionLeafUnit(key) {
   // velocity-px-per-ms is a ratio (px per ms), not a duration.
@@ -112,6 +126,14 @@ function cssValue(path, value) {
       case 'radius':
       case 'border':
       case 'size':
+        // A9 (micro-r5/1-components §2.5، القرار 91، 25/12/2026): أحجام يعقدها
+        // النموذج بrem (جدول رموز README §3: --mds-size-chart-ring ‏10rem —
+        // «القطر بوحدة rem: يكبر مع الخط الكبير، حتى عرض البطاقة» —
+        // وchart-ring-amount ‏4.375rem). القياس عند خط 200% بين النموذج
+        // والبناء فرّقها بعينها فأُثبتت. كل ما سواها في size.* يبقى px.
+        if (section === 'size' && SIZE_REM_KEYS.has(leafKey)) {
+          return `${value / 16}rem`;
+        }
         return `${value}px`;
       case 'layer':
       case 'breakpoint':
@@ -357,26 +379,13 @@ function generateLibMotionTokensTs(json) {
  */
 export const MOTION = ${JSON.stringify(motionLadder(json), null, 2)} as const;
 
-/** ح41 — the invite (K1.5): the ladder's brand.invite family verbatim. */
-export const MOTION_INVITE = MOTION.brand.invite;
-
-/** §8.1 exit.sm — the label fold (the capsule collapses after the first Ask
- *  open, §2-3). */
+/**
+ * MICRO-R6/القرار 93: the invite roll (ح41) retired with its keyframes —
+ * the motion is MicroLogo's own now. The quiet-wait pair (idle/max-wait)
+ * stays in the ladder for the app's gate; MOTION_EXIT_SM stays (the
+ * label's fold — §2-3).
+ */
 export const MOTION_EXIT_SM = MOTION.exit.sm;
-
-/** The CSS vars the invite keyframes read (the component plants them on its
- *  own root; the --ds- names are the app-level MotionProvider contract —
- *  values here, ownership there). */
-export function inviteCssVars(): Record<string, string> {
-  return {
-    '--ds-motion-invite-idle': \`\${MOTION_INVITE.idle}ms\`,
-    '--ds-motion-invite-max-wait': \`\${MOTION_INVITE['max-wait']}ms\`,
-    '--ds-motion-invite-ms': \`\${MOTION_INVITE.ms}ms\`,
-    '--ds-motion-invite-signal-extra': \`\${MOTION_INVITE['signal-extra']}ms\`,
-    '--ds-motion-invite-offset': \`\${MOTION_INVITE.offset}px\`,
-    '--ds-motion-exit-sm': \`\${MOTION_EXIT_SM}ms\`,
-  };
-}
 `;
 }
 

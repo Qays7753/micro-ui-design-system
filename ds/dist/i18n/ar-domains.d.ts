@@ -56,6 +56,18 @@ export declare const arDomains: {
         readonly kind: "badge";
         readonly text: "سُدّد";
     };
+    readonly 'balance.withYouNow': {
+        readonly kind: "badge";
+        readonly text: "معك الآن";
+    };
+    readonly 'balance.inFundsCounted': {
+        readonly kind: "caption";
+        readonly text: "في {counted} صناديق";
+    };
+    readonly 'debt.oneOverdue': {
+        readonly kind: "badge";
+        readonly text: "متأخر واحد";
+    };
     readonly 'metric.weekIn': {
         readonly kind: "title";
         readonly text: "الداخل هذا الأسبوع";
@@ -454,7 +466,7 @@ export declare const arDomains: {
     };
     readonly 'contact.marketNote': {
         readonly kind: "help";
-        readonly text: "الشراء والتواصل خارج Micro.";
+        readonly text: "الشراء والتواصل خارج مايكرو.";
     };
     readonly 'contact.copyNumber': {
         readonly kind: "button";
@@ -1438,7 +1450,7 @@ export declare const arDomains: {
     };
     readonly 'market.bridgeNote': {
         readonly kind: "sentence";
-        readonly text: "Micro يربطك بالمورد فقط، ولا يتدخل في الاتفاق أو الدفع.";
+        readonly text: "مايكرو يربطك بالمورد فقط، ولا يتدخل في الاتفاق أو الدفع.";
     };
     readonly 'market.showMore': {
         readonly kind: "button";
@@ -1606,7 +1618,7 @@ export declare const arDomains: {
     };
     readonly 'ask.microPrefix': {
         readonly kind: "screen-reader";
-        readonly text: "Micro:";
+        readonly text: "مايكرو:";
     };
     readonly 'ask.incomplete': {
         readonly kind: "error";
@@ -1663,6 +1675,26 @@ export declare const arDomains: {
     readonly 'ask.fieldPlaceholder': {
         readonly kind: "placeholder";
         readonly text: "اكتب سؤالك…";
+    };
+    readonly 'ask.thinkingStill': {
+        readonly kind: "help";
+        readonly text: "ما زلت أبحث…";
+    };
+    readonly 'ask.jumpLatest': {
+        readonly kind: "screen-reader";
+        readonly text: "اذهب إلى آخر المحادثة";
+    };
+    readonly 'ask.hintNormal': {
+        readonly kind: "placeholder";
+        readonly text: "اسأل أو اطلب…";
+    };
+    readonly 'ask.hintQuestion': {
+        readonly kind: "placeholder";
+        readonly text: "أو اكتب جوابك…";
+    };
+    readonly 'ask.hintCard': {
+        readonly kind: "placeholder";
+        readonly text: "أو اكتب ما تريد تغييره…";
     };
     readonly 'ask.amountEntry': {
         readonly kind: "screen-reader";
@@ -1790,7 +1822,7 @@ export declare const arDomains: {
     };
     readonly 'askDraft.offlineLine': {
         readonly kind: "help";
-        readonly text: "لا يوجد اتصال. البطاقة تنتظرك، وتؤكّدها حين يرجع.";
+        readonly text: "لا يوجد إنترنت. البطاقة تنتظرك، وتؤكّدها حين يرجع.";
     };
     readonly 'askDraft.failedLine': {
         readonly kind: "error";
@@ -1838,7 +1870,7 @@ export declare const arDomains: {
     };
     readonly 'ask.thinkingSr': {
         readonly kind: "screen-reader";
-        readonly text: "يعمل Micro على الجواب";
+        readonly text: "يعمل مايكرو على الجواب";
     };
     readonly 'sr.howCalculated': {
         readonly kind: "screen-reader";
@@ -1856,13 +1888,17 @@ export declare const arDomains: {
         readonly kind: "title";
         readonly text: "رقاقة سياق السؤال";
     };
+    readonly 'lab.h.askContextChipCaption': {
+        readonly kind: "title";
+        readonly text: "سطران: المشروع والتعليق";
+    };
     readonly 'lab.h.askUserMessage': {
         readonly kind: "title";
         readonly text: "رسالة المستخدم";
     };
     readonly 'lab.h.askAnswer': {
         readonly kind: "title";
-        readonly text: "جواب Micro النصي";
+        readonly text: "جواب مايكرو النصي";
     };
     readonly 'lab.h.askComputedResult': {
         readonly kind: "title";
@@ -1926,11 +1962,11 @@ export declare const arDomains: {
     };
     readonly 'chart.incomplete': {
         readonly kind: "help";
-        readonly text: "بيانات غير مكتملة";
+        readonly text: "تسجيلك ناقص";
     };
     readonly 'chart.incompleteSr': {
         readonly kind: "screen-reader";
-        readonly text: "بيانات غير مكتملة";
+        readonly text: "تسجيلك ناقص";
     };
     readonly 'lab.h.chartCard': {
         readonly kind: "title";
@@ -1946,7 +1982,7 @@ export declare const arDomains: {
     };
     readonly 'lab.h.chartRanked': {
         readonly kind: "title";
-        readonly text: "أعلى العملاء بالقيمة";
+        readonly text: "أعلى الزبائن بالقيمة";
     };
     readonly 'lab.h.chartLine': {
         readonly kind: "title";
@@ -1959,6 +1995,22 @@ export declare const arDomains: {
     readonly 'lab.h.chartCompare': {
         readonly kind: "title";
         readonly text: "مقارنة أسبوعين";
+    };
+    readonly 'lab.h.chartBalance': {
+        readonly kind: "title";
+        readonly text: "ميزان الدخل والخرج";
+    };
+    readonly 'lab.h.chartQuad': {
+        readonly kind: "title";
+        readonly text: "أرقام حول رقم";
+    };
+    readonly 'lab.h.chartRing': {
+        readonly kind: "title";
+        readonly text: "حلقة المصاريف";
+    };
+    readonly 'lab.h.chartTanks': {
+        readonly kind: "title";
+        readonly text: "نسب الإنجاز";
     };
     readonly 'lab.h.chartsCompose': {
         readonly kind: "title";
@@ -2030,7 +2082,7 @@ export declare const arDomains: {
     };
     readonly 'manage.stScheduled': {
         readonly kind: "badge";
-        readonly text: "مجدول";
+        readonly text: "قادمة";
     };
     readonly 'manage.stLate': {
         readonly kind: "badge";
@@ -2306,7 +2358,7 @@ export declare const arDomains: {
     };
     readonly 'manage.fCustomer': {
         readonly kind: "help";
-        readonly text: "العميل";
+        readonly text: "الزبون";
     };
     readonly 'manage.fSupplier': {
         readonly kind: "help";

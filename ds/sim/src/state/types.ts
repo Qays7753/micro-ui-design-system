@@ -18,6 +18,9 @@ import type {
   SimNotification,
   SimRole,
 } from '../data/types';
+/* البند 212ج: استيراد الأنواع بimport type بدل شروح import() داخلية
+   (consistent-type-imports) — الأنواع وحدها فلا دورة تشغيل. */
+import type { PaymentOccurrence, PaymentSchedule } from './paymentSchedule';
 import type { AskResult } from '../ask/types';
 import type { Booking, BookingDriver } from '../data/bookings';
 import type { Product } from '../data/products';
@@ -273,10 +276,14 @@ export interface UiState {
   /** §7.10 — السؤال المعدّ من AskAboutThis: يصل حقل Ask قابلًا للتحرير
    *  بلا إرسال (ق1) — يُمسح بعد أول قراءة للورقة. */
   askPrefill: string | null;
-  /** ح41 (ملحق 1.1) — الدعوة مسلّحة على «مشروعي الآن» الآن: AskButton
-   *  ينتظر هدوء 3000 ثم يلعب مرة واحدة. يُسلَّح بواسطة InviteGate عند
-   *  الدخول، وينقشع عند onInviteEnd. عابر — لا يُحفظ. */
+  /** MICRO-R6 §3 (القرار 93) — الدعوة مسلّحة على «مشروعي الآن» الآن:
+   *  AskButton يلعب invite فوراً (انتظار الهدوء عند InviteGate)،
+   *  وينقشع عند onInviteEnd. عابر — لا يُحفظ. */
   inviteArmed: boolean;
+  /** MICRO-R6 §3 — البطاقة تحت الزر ظاهرة (MicroLogoTip في parts.tsx):
+   *  تفتح مع سلاح الدعوة إن كانت أهلها (أول يومين، مرة في اليوم —
+   *  يومها يُسجّل لحظة فتحها)، وتنقشع بمدتها أو بأي ضغطة. عابر. */
+  tipOpen: boolean;
   /** جولة الإعدادات (ACCOUNT-PANEL-1.0 §6، أمر المالك 2026-12-06):
    *  تعديلات الصفحات الثلاث التي تُعرض في هذه الجلسة — الحفظ وتغيير
    *  الصورة يُتظاهر بهما في المحاكاة فقط (المكتبة واجهة فقط) فتعيش
@@ -340,6 +347,13 @@ export interface TasksState {
   errors: number;
 }
 
+/** الضغطة الطويلة (القرار 86): سيناريو «الهاتف» الذي تختاره لوحة
+ *  المحاكاة، والنص الجاهز الذي «يسمعه» الميكروفون المحاكى. تعريفهما
+ *  هنا لا في voice.ts كي لا يدور الاستيراد (المخزن يملك الأنواع،
+ *  وvoice.ts يستوردها). */
+export type AskVoiceScenario = 'allow' | 'deny' | 'unsupported' | 'silence' | 'nostart';
+export type AskVoiceScriptId = 'expense' | 'yes' | 'question';
+
 /** The simulation toggles (addendum §5.7 item 2 — amounts hidden rides its own field). */
 export interface SimToggles {
   /** بلا اتصال — every save fails and stays a draft. */
@@ -376,6 +390,21 @@ export interface SimToggles {
    *  «غير معروف» — يعرض «غير معروف حتى المطابقة» في المطابقة وينطفئ
    *  بعد أول مطابقة تُتم (§7.3: بعدها يصير الصندوق معروفًا). */
   unknownOpening: boolean;
+  /* ── الضغطة الطويلة (القرار 86 — MICRO-ASK-VOICE-1.0، 25/12/2026):
+     لوحة المحاكاة وحدها تختار حالة «الهاتف» للصوت (VOICE-DECISIONS 2:
+     السماح والرفض وعدم الدعم والصمت وعدم البدء تُختار من اللوحة لا من
+     شاشات المستخدم) — المفتاح أداة تجربة لا حالة منتج. */
+  /** الهاتف يسمح للميكروفون (السماح الافتراضي)، أو يرفضه (سطر
+   *  voice.permission ولا تسجيل)، أو لا يدعم التسجيل أصلاً (لا زر mic
+   *  وسطر «التسجيل غير متاح»)، أو «الصمت» (التسجيل يعمل ولا يُسمع كلام —
+   *  حارس العشر ثوانٍ يوقفه وحده، القسم 4 حالة 14)، أو «عدم البدء»
+   *  (سمح لكن المتصفح لا يبدأ وحده: الضغطة الطويلة تفتح بلا تسجيل،
+   *  وسطر «اضغط الميكروفون للتسجيل.» — حالة 9). */
+  voice: AskVoiceScenario;
+  /** النص الجاهز الذي «يسمعه» الميكروفون المحاكى (القسم 4: بصوت محاكى
+   *  ونص جاهز): جملة نية س6/س7 للرحلة، أو «نعم» لحالة 7 (لا تؤكد)، أو
+   *  سؤال يرد عليه المحرك. */
+  voiceScript: AskVoiceScriptId;
 }
 
 /** The identity panel's live overrides (§5.6) — applied in memory only. */
@@ -403,7 +432,7 @@ export interface ReviewSnapshot {
   movements: readonly Movement[];
   /** أمر 24/12 (ج1): تراجع جواب الدفعات يعيد سجلاتها مع الحركات
    *  — تعود الدفعات مفتوحة بعد التراجع (لا سجل مدفوع بلا حركته). */
-  paymentOccurrences: readonly import('./paymentSchedule').PaymentOccurrence[];
+  paymentOccurrences: readonly PaymentOccurrence[];
 }
 
 export interface SimState {
@@ -416,8 +445,8 @@ export interface SimState {
 
   /** «مواعيد الدفع» (0.20.0 — القرار 81ج): جدولا payment_schedule
    *  وpayment_occurrence (بيانات عادية R-17، تذكير لا قيد — PS-2). */
-  paymentSchedules: import('./paymentSchedule').PaymentSchedule[];
-  paymentOccurrences: import('./paymentSchedule').PaymentOccurrence[];
+  paymentSchedules: PaymentSchedule[];
+  paymentOccurrences: PaymentOccurrence[];
   /** «راجع فلوسك» (الجزء 3 — القرار 81ج): أجوبة الخطوات تُحفظ فوراً
    *  بعمليتها (L15)، و«آخر مراجعة» عند «إنهاء» وحده (§3.4). */
   reviews: {
@@ -497,11 +526,30 @@ export interface SimState {
   /** أيام فتح Ask المختلفة — ح41: «لم يُفتح Ask في الأيام السبعة الماضية»
    *  و«فُتح Ask في أقل من 3 أيام مختلفة». */
   askOpenDays: string[];
-  /** آخر يوم لُعبت فيه الدعوة — ح41: «مرة واحدة في اليوم كحد أقصى». */
+  /** آخر يوم لُعبت فيه الدعوة — MICRO-R6 §3: «مرة أو مرتين في اليوم». */
   lastInviteDay: string | null;
+  /** MICRO-R6 §3 (أمر المالك): لحظة آخر دعوة لُعبت فعلاً (ms) — الثانية
+   *  بعد 6 ساعات على الأقل من الأولى. في المخزن لا في المكتبة (r6 §5:
+   *  المواعيد كلها من التطبيق). */
+  lastInviteAt: number | null;
+  /** MICRO-R6 §3: يوم ظهور البطاقة تحت الزر — «أول يومين، مرة في اليوم». */
+  tipDay: string | null;
   /** AskButton (ملحق 1.1 §2): showLabel=true حتى أول فتح لـAskPanel ثم
    *  false إلى الأبد — «يحفظ أنه حدث». */
   askLabelUsed: boolean;
+  /* ── الضغطة الطويلة (القرار 86 — MICRO-ASK-VOICE-1.0 §5/§4-8): حالة
+     صوت المضيف — «المضيف يحفظ أن التلميح ظهر. المكتبة لا تخزن». */
+  askVoice: {
+    /** §4 حالة 8: طلب الإذن الأول ظهر مرة (الجهاز يتذكر بعدها —
+     *  إعادة البيانات وحدها تعيده لتجربة الحالة من جديد). */
+    asked: boolean;
+    /** §5: التلميح ظهر — «مرة واحدة في العمر»: يسجل لحظة ظهوره فلا
+     *  يعود أبداً. */
+    hintDone: boolean;
+    /** §5: «من استعمل الاختصار قبلها لا يراه» — استُعملت الضغطة
+     *  الطويلة قبل ظهور التلميح فلا يظهر أبداً. */
+    shortcut: boolean;
+  };
 }
 
 /** What a new movement's save carries (ر2.1/ر2.2 and the Ask drafts س6/س7).
@@ -568,6 +616,9 @@ export type SimAction =
   | { type: 'amountsHidden/set'; hidden: boolean }
   | { type: 'dashboard/period'; period: 'week' | 'month' | 'year' | 'sinceStart' }
   | { type: 'movement/save'; input: MovementInput }
+  /* ك11 (رحلة اسأل §6): «تراجع» — من Toast ومن الإيصال سواء؛ يعكس
+   * عملية الرحلة الواحدة بالفعل نفسه فيعود الرصيم كما كان. */
+  | { type: 'movement/undo'; id: string }
   /* ── نماذج العمليات (P-63/P-64/P-65/P-66 — الوكيل الثالث 0.18.0):
    *  المنطق النقي في ownerForms.ts والتنفيذ بأسطر قليلة في reducer.ts. ── */
   /* ── «راجع فلوسك» (الجزء 3 — القرار 81ج) ─────────────────────────── */
@@ -674,12 +725,17 @@ export type SimAction =
   | { type: 'ui/askClear' } // ت17: مسح الجواب المعروض
   | { type: 'ask/openedDay'; day: string } // ح41: فتح Ask يسجّل يومه (أهلية: 7 أيام و3 أيام)
   | { type: 'ask/labelUsed' } // ملحق 1.1 §2: أول فتح لـAskPanel — «اسأل» تنطوي إلى الأبد
-  | { type: 'invite/arm' } // ح41: InviteGate يسلّح الدعوة عند دخول «مشروعي الآن»
-  | { type: 'invite/end'; day: string } // ح41: onInviteEnd — آخر يوم للدعوة (مرة في اليوم)
+  | { type: 'ask/voiceAsked' } // القرار 86 §4-8: طلب الإذن الأول ظهر (الجهاز يتذكر)
+  | { type: 'ask/voiceHintShown' } // القرار 86 §5: التلميح ظهر — مرة واحدة في العمر
+  | { type: 'ask/voiceShortcut' } // القرار 86 §5: استُعمل الاختصار قبل التلميح — لا يراه بعدها
+  | { type: 'invite/arm'; day: string } // MICRO-R6 §3: اكتمل الهدوء — الحركة تلعب، ومعها البطاقة إن كانت أهلها
+  | { type: 'invite/end'; day: string; at?: number } // MICRO-R6 §3: onInviteEnd — آخر يوم للدعوة ولحظتها
+  | { type: 'tip/shown'; day: string } // MICRO-R6 §3: البطاقة ظهرت اليوم — مرة في اليوم في أول يومين
+  | { type: 'tip/dismiss' } // MICRO-R6 §3: البطاقة انقشعت (مدتها أو ضغطة) — لا يعود اليوم
   | { type: 'order/track'; id: string } // P-21: OP-TRACKER-ADD
-  | { type: 'paymentSchedule/add'; input: import('./paymentSchedule').PaymentSchedule }
+  | { type: 'paymentSchedule/add'; input: PaymentSchedule }
   | { type: 'paymentSchedule/stop'; id: string; stoppedOn: string }
-  | { type: 'paymentSchedule/edit'; id: string; patch: Partial<import('./paymentSchedule').PaymentSchedule> }
+  | { type: 'paymentSchedule/edit'; id: string; patch: Partial<PaymentSchedule> }
   | { type: 'paymentOccurrence/skip'; scheduleId: string; dueOn: string }
   | { type: 'paymentOccurrence/reopen'; scheduleId: string; dueOn: string }
   /* ── conf91 ج3: الحساب الذري والفائتات (PS-4/PS-7) ── */

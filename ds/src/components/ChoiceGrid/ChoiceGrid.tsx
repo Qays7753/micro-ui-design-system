@@ -45,20 +45,21 @@ function Cell({
       type="button"
       role="radio"
       aria-checked={selected}
-      aria-label={item.label}
+      aria-label={item.caption ? `${item.label} — ${item.caption}` : item.label}
       disabled={disabled}
+      {...pressProps}
       onClick={disabled ? undefined : () => onSelect?.(item.value)}
       className={[
         'mds-choice-cell',
         selected ? 'mds-choice-cell--selected' : '',
       ].join(' ')}
-      {...pressProps}
     >
       <span className="mds-choice-cell-check" aria-hidden="true">
         <SelectedIcon size={14} weight="bold" />
       </span>
       {item.icon ? <span className="mds-choice-cell-icon" aria-hidden="true">{item.icon}</span> : null}
       <span className="mds-choice-cell-label">{item.label}</span>
+      {item.caption ? <span className="mds-choice-cell-caption">{item.caption}</span> : null}
     </button>
   );
 }

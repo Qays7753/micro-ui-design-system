@@ -1,65 +1,53 @@
 /**
- * AskButton.types.ts — props of the Ask Micro bar tile (MAIN-SCREENS-1.1
- * §1.2 + ملحق الحركة 1.1 §2/§3 — the repair round, item 8).
+ * AskButton.types.ts — props of the Ask Micro bar mark (MAIN-SCREENS-1.1
+ * §1.2 + MICRO-R6/القرار 93: the mark is the MicroLogo itself).
  *
- * The names and properties are the sim's interim model's OWN contract
- * (ds/sim/src/motion/askButton.tsx — «بنفس الأسماء والخصائص التي ستدخل
- * المكتبة», REPORT-MOTION سجل النقل: the model deletes itself once the
- * library carries this form):
- * - The VISIBLE tile: 40 (size.bar-button — MAIN-SCREENS 7.2: ask-button
- *   is bar-button's alias name) inside a real 48 touch zone; surface
- *   fill, hairline surface-edge border, radius-md; the Micro symbol at
- *   24 in its original colors.
- * - showLabel: the «اسأل» capsule (§2-2) — height 40, start padding 8,
- *   end 12, the symbol then 8 then label-strong text-primary; the label
- *   never rides a bar narrower than 360 (ق2). The APP owns the memory
- *   («showLabel until the first Ask open» — it passes false after).
- * - invite (§3): armed — the button waits for the page's quiet, then
- *   plays the ONE-turn invite; onInviteEnd(played) reports the end.
- * - inviteAllowed: the APP's momentary conditions, re-checked at the
- *   play moment (false → back to waiting).
- * - Long-press = direct voice recording (9.1; the recording itself is
- *   the host app's). Free design-value props banned (23.18).
+ * - القرار 78(أ) + r6 §4: the visible mark is `<MicroLogo>` at
+ *   size.ask-button (40) inside the SAME real 48 touch zone
+ *   (size.touch-min) as before — the logo paints alone, no box.
+ * - motion (r6 §3/§4): `press` while the finger is down, `invite` when
+ *   the app arms it (the quiet wait is the APP's now — r6 §5: «المواعيد
+ *   كلها من التطبيق»), `none` at rest. The press shrink (0.96) is gone
+ *   from this button ALONE (r6 §5: the `press` motion is the reply).
+ * - unread (r6 §8): the dot is MicroLogo's own — `.mds-ask-dot` is
+ *   deleted so it is never drawn twice.
+ * - long-press = 420 (motion.brand.logo.hold-press.long-ms, القرار 93:
+ *   «يعدّل القرار 86») for this button ALONE; every other place keeps
+ *   use-press's 500.
+ * - markRef: the ref on the INTERNAL MicroLogo root — the app's single
+ *   handle for everything that aims at the bar mark: the open-* `to`
+ *   target, MicroLogoTip's anchor, the landing `start`/`arm` travel's
+ *   `from`, and the close return's own logo.
+ * - returnFrom/returnRun (r6 §4 «إغلاق المحادثة»): on close the mark
+ *   itself travels back from the conversation's last logo — the app
+ *   passes the snapshot it captured (`captureMicroLogo`) and bumps
+ *   returnRun once per close so the same `from` may replay.
+ * - showLabel: the «اسأل» capsule (§2-2) — unchanged capability.
+ * - Free design-value props banned (23.18).
  */
 import type { Ref } from 'react';
+import type { MicroLogoPlace } from '../../lib/micro-logo';
 
 export interface AskButtonProps {
-  /** True when an Ask answer is unread: the 6px center dot shows. */
+  /** True when an Ask answer is unread: MicroLogo's own center dot shows. */
   selected?: boolean;
   /** The press (opens the Ask panel — a sheet the host owns). */
   onPress: () => void;
-  /** Long-press: direct voice recording (9.1). */
+  /** Long-press: direct voice recording (9.1) — fires at 420 (القرار 93). */
   onLongPress?: () => void;
   /** §2-2: the «اسأل» label beside the symbol — the app stops it after the first Ask open. */
   showLabel?: boolean;
-  /** §3: the invite armed — the button waits for quiet, then plays it once. */
+  /** r6 §3: the invite plays NOW (the app owns the when/how often — r6 §5). */
   invite?: boolean;
-  /** §3: the invite's end (played true / cancelled false). */
+  /** r6 §4: the invite ended on its own (`true`) — the app records its day. */
   onInviteEnd?: (played: boolean) => void;
-  /** §3 (app): momentary conditions re-checked at the play moment (no open sheet, not thinking) — false goes back to waiting. */
-  inviteAllowed?: () => boolean;
-  /**
-   * K1.5 (DESIGN-STANDARD-4.0, A4): the invite tip's text — the host's
-   * own copy (ask.invite_tip = «اسأل مايكرو»). Absent → the tip never
-   * shows (and onInviteTipEnd never fires for it).
-   */
-  inviteTip?: string;
-  /**
-   * K1.5.2: the host's own gates — per-day/per-week counts, the pause
-   * after dismissals, the first-open stop, the install-total cap.
-   * Checked once, at the roll's end (onInviteEnd(true)); the library
-   * stores NOTHING.
-   */
-  inviteTipAllowed?: boolean;
-  /**
-   * K1.5: fires ONCE per bubble, when it leaves — `reason`:
-   * `timeout` (motion.brand.invite.tip-ms passed) · `dismissed` (a
-   * touch outside / scroll / key / a press before the tap-guard) ·
-   * `opened` (an intentional press on it or on AskButton) · `blocked`
-   * (a K1.5.1 blocker or the rect protection refused the show) ·
-   * `interrupted` (a blocker appeared while it showed).
-   */
-  onInviteTipEnd?: (reason: 'timeout' | 'dismissed' | 'opened' | 'blocked' | 'interrupted') => void;
+  /** The ref on the internal MicroLogo root — the app's single aim for
+   *  the open motions, MicroLogoTip, the landing travel, and the close return. */
+  markRef?: Ref<HTMLSpanElement>;
+  /** r6 §4 «إغلاق المحادثة»: the place the mark returns from on close. */
+  returnFrom?: MicroLogoPlace;
+  /** Bump once per close to replay the return from `returnFrom`. */
+  returnRun?: number | string;
   /** React 19 ref-as-prop on the button element. */
   ref?: Ref<HTMLButtonElement>;
   /** Standard pass-throughs. */

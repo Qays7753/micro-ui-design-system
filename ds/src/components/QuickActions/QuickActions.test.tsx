@@ -4,7 +4,8 @@
 import { join } from 'node:path';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { QuickActions } from './QuickActions';
+import { QuickActions, categoriesCollapse } from './QuickActions';
+import { CATEGORY_ART } from './QuickActions.art';
 import type { QuickActionItem } from './QuickActions.types';
 
 const ITEMS: QuickActionItem[] = [
@@ -279,6 +280,88 @@ describe('QuickActions categories grid (MARKET 2.1.2, B3)', () => {
     const tiles = container.querySelectorAll('.mds-quick-actions-tile');
     expect(tiles.length).toBe(7);
   });
+
+  // البند 136 (مراجعة الهاتف الحقيقي): الحالة المستقرة صفّان من 4 —
+  // في jsdom لا ResizeObserver فالانسحاق لا يعمل والقرار المرسوم هو
+  // المستقر دائماً: الثماني 4 أعمدة × صفان (لا 8 في صف ولا عمودين).
+  it('#136: rows=2 rests at TWO ROWS of 4 — repeat(4), never one row of 8 and never 2 columns', () => {
+    const { container } = render(
+      <QuickActions items={cats(8)} layout="grid" rows={2} onPress={() => {}} />,
+    );
+    const track = container.querySelector('.mds-quick-actions-grid-track') as HTMLElement;
+    expect(track.style.gridTemplateColumns).toContain('repeat(4');
+    expect(track.querySelectorAll('.mds-quick-actions-tile').length).toBe(8);
+  });
+
+  it('#136: rows=2 with 7 items keeps the per-row count 4 (a 4+3 grid, not 7-in-a-row)', () => {
+    const { container } = render(
+      <QuickActions items={cats(7)} layout="grid" rows={2} onPress={() => {}} />,
+    );
+    const track = container.querySelector('.mds-quick-actions-grid-track') as HTMLElement;
+    expect(track.style.gridTemplateColumns).toContain('repeat(4');
+  });
+
+  it('#136: rows=2 with more than 8 (7 + «المزيد») still rests at repeat(4)', () => {
+    const { container } = render(
+      <QuickActions items={cats(20)} layout="grid" rows={2} onPress={() => {}} />,
+    );
+    const track = container.querySelector('.mds-quick-actions-grid-track') as HTMLElement;
+    expect(track.querySelectorAll('.mds-quick-actions-tile').length).toBe(8);
+    expect(track.style.gridTemplateColumns).toContain('repeat(4');
+  });
+});
+
+/** البند 136 (مراجعة الهاتف الحقيقي): قرار انهيار شبكة الأقسام — الحالات
+ * الثلاث بأرقام مقيسة من المسبار على المحركين
+ * (reports/review-phone/probe-135-before.json: أعرض اسم مختصر
+ * «معدات صناعية» 81px بخط 100% و105px بخط 130% و162px بخط 200%؛
+ * الحاويات 328/352/358 على 360/384/390 والفجوة 8 والحشوة 4 والأرض 48). */
+describe('categoriesCollapse (#136: عمودان فقط حين لا يتسع الاسم المختصر فعلاً)', () => {
+  const base = { perRow: 4, nTiles: 8, gap: 8, padInline: 4, touchMin: 48 };
+
+  it('الحالة 1 — خط 100%: أربعة أعمدة على 360 و384 و390 (الاسم يتسع بسطرين)', () => {
+    // 360: العمود (328−24)/4=76، المتاح 68، السطران 136 ≥ 81
+    expect(categoriesCollapse({ ...base, container: 328, widestLabel: 81 })).toBe(false);
+    // 384: العمود 82، المتاح 74، السطران 148 ≥ 81
+    expect(categoriesCollapse({ ...base, container: 352, widestLabel: 81 })).toBe(false);
+    // 390: العمود 83.5، المتاح 75.5، السطران 151 ≥ 81
+    expect(categoriesCollapse({ ...base, container: 358, widestLabel: 81 })).toBe(false);
+  });
+
+  it('الحالة 2 — خط 130%: أربعة أعمدة ما تزال (105 ≤ 136 على 360)', () => {
+    // عين المالك: أمر المراجعة يثبّت 4 أعمدة على 360+ حتى 130%.
+    expect(categoriesCollapse({ ...base, container: 328, widestLabel: 105 })).toBe(false);
+    expect(categoriesCollapse({ ...base, container: 352, widestLabel: 105 })).toBe(false);
+    expect(categoriesCollapse({ ...base, container: 358, widestLabel: 105 })).toBe(false);
+    // و320 كذلك: المتاح 58، السطران 116 ≥ 105
+    expect(categoriesCollapse({ ...base, container: 288, widestLabel: 105 })).toBe(false);
+  });
+
+  it('الحالة 3 — خط 200%: عمودان فقط (162 > 136: الاسم لا يتسع فعلاً)', () => {
+    expect(categoriesCollapse({ ...base, container: 328, widestLabel: 162 })).toBe(true);
+    expect(categoriesCollapse({ ...base, container: 352, widestLabel: 162 })).toBe(true);
+    expect(categoriesCollapse({ ...base, container: 358, widestLabel: 162 })).toBe(true);
+    expect(categoriesCollapse({ ...base, container: 288, widestLabel: 162 })).toBe(true);
+  });
+
+  it('أرضية اللمس: عمود دون size.touch-min (48) ينهار ولو قصرت الأسماء', () => {
+    // 240 عرضاً: العمود (208−24)/4=46 < 48 → عمودان (96 ≥ 48)
+    expect(categoriesCollapse({ ...base, container: 208, widestLabel: 40 })).toBe(true);
+    // 320: العمود 66 ≥ 48 → لا انهيار بالأرضية
+    expect(categoriesCollapse({ ...base, container: 288, widestLabel: 40 })).toBe(false);
+  });
+
+  it('n ≤ 2 لا ينهار أبداً (عمودان هما الحالة المستقرة أصلاً)', () => {
+    expect(categoriesCollapse({ ...base, perRow: 1, nTiles: 2, container: 0, widestLabel: 999 })).toBe(false);
+  });
+
+  it('نقطة ثابتة: المدخلات لا تعتمد على القرار — الدالة نفسها لا تتأرجح', () => {
+    const input = { ...base, container: 328, widestLabel: 162 };
+    const first = categoriesCollapse(input);
+    for (let i = 0; i < 5; i += 1) {
+      expect(categoriesCollapse(input)).toBe(first);
+    }
+  });
 });
 
 describe('QuickActions category mark (decision 55 — M-01/M-02)', () => {
@@ -293,14 +376,17 @@ describe('QuickActions category mark (decision 55 — M-01/M-02)', () => {
   it('rows=2: the section icon rides the K6 circle — the shared disc + the 32 forced', () => {
     // ds-dup: تشريح الدائرة مرة واحدة في base.css (.mds-mark-circle) — دائرة
     // K6 نفسها التي تركبها علامة EmptyState (القرار 55: «الدائرة نفسها»)؛
-    // هنا يبقى حبر زوج K6 (لأن قاعدة أيقونة العمليات تُحمَّل بعده وتحمل
-    // brand-text) والأيقونة 32 المفروضة وحدهما.
+    // ودائرة K6 للفراغ تحتفظ بزوج الإشارة (base.css أدناه)، أما دائرة
+    // القسم فيقررها 75(ز): خلفية brand-selected-bg وحبر brand-text —
+    // «التراكوتا إشارة، و16 دائرة قسْم ليست 16 نداء انتباه» (يغلق
+    // البند 124/150 بلا استثناء للفحص 34). القاعدة هنا بصفّين فوق
+    // .mds-mark-circle فتتغلب على خلفيته وحبره معاً للأقسام وحدهم.
     const baseCss = readFileSync(join(__dirname, '../../base.css'), 'utf8');
     expect(baseCss).toMatch(
       /\.mds-mark-circle\s*\{[^}]*var\(--mds-size-empty-mark\)[^}]*var\(--mds-color-brand-signal-tint\)[^}]*var\(--mds-color-brand-signal-text\)/,
     );
     expect(css).toMatch(
-      /\.mds-quick-actions-grid--rows-2 \.mds-quick-actions-tile-icon\s*\{[^}]*var\(--mds-color-brand-signal-text\)/,
+      /\.mds-quick-actions-grid--rows-2 \.mds-quick-actions-tile-icon\s*\{[^}]*var\(--mds-color-brand-selected-bg\)[^}]*var\(--mds-color-brand-text\)/,
     );
     expect(css).toMatch(
       /\.mds-quick-actions-grid--rows-2 \.mds-quick-actions-tile-icon svg\s*\{[^}]*var\(--mds-size-category-icon\)/,
@@ -336,5 +422,161 @@ describe('QuickActions category mark (decision 55 — M-01/M-02)', () => {
     // anchored at line start: the rows-2 rule's selector is longer, so
     // an unanchored match would read its substring
     expect(css).not.toMatch(/^\.mds-quick-actions-tile-icon\s*\{[^}]*brand-signal-tint/m);
+  });
+});
+
+describe('QuickActions drawer (القرار 81ب — MICRO-FINANCE-UI-1.1 §2.3)', () => {
+  const EIGHT: QuickActionItem[] = [
+    { value: 'sale', label: 'بيع', featured: true },
+    { value: 'collect', label: 'تحصيل' },
+    { value: 'expense', label: 'مصروف' },
+    { value: 'order', label: 'طلب' },
+    { value: 'pay', label: 'سداد' },
+    { value: 'withdraw', label: 'سحب' },
+    { value: 'deposit', label: 'إيداع' },
+    { value: 'transfer', label: 'تحويل' },
+  ];
+
+  it('ثمانية أزرار مباشرة في قائمة واحدة — لا «المزيد» ولا ورقة مهما كثرت العناصر', () => {
+    render(<QuickActions layout="drawer" label="العمليات السريعة" items={EIGHT} onPress={() => {}} />);
+    const list = screen.getByRole('list', { name: 'العمليات السريعة' });
+    const items = list.querySelectorAll('[role="listitem"]');
+    expect(items.length).toBe(8);
+    // كل عنصر زر مباشر باسمه — لا بلاطة «المزيد» أصلاً (maxVisible لا يدخل الدرج).
+    const buttons = list.querySelectorAll('button.mds-quick-actions-tile');
+    expect(buttons.length).toBe(8);
+    expect(list.querySelector('.mds-quick-actions-tile--more')).toBeNull();
+    // والورقة لا تُفتح: لا Sheet في الشجرة بعد الضغط على زر.
+    fireEvent.click(buttons[1]!);
+    expect(document.querySelector('[data-ds-check="sheet"]')).toBeNull();
+  });
+
+  it('«بيع» المميزة أولًا دائماً مهما كان ترتيب المصفوفة، وثاني مميزة تُهمل', () => {
+    const shuffled = [
+      { value: 'collect', label: 'تحصيل' },
+      { value: 'sale', label: 'بيع', featured: true },
+      { value: 'expense', label: 'مصروف', featured: true },
+      ...EIGHT.slice(3),
+    ];
+    render(<QuickActions layout="drawer" items={shuffled} onPress={() => {}} />);
+    const tiles = document.querySelectorAll('.mds-quick-actions-tile');
+    expect(tiles[0].getAttribute('aria-label')).toBe('بيع');
+    expect(tiles[0].className).toContain('mds-quick-actions-tile--featured');
+    // الثانية المميزة هُملت: بقية الأزرار بلا تمييز.
+    const featured = document.querySelectorAll('.mds-quick-actions-tile--featured');
+    expect(featured.length).toBe(1);
+  });
+
+  it('الضغط يسلّم قيمة الزر وحده — والزر المعطّل لا يضغط', () => {
+    const onPress = vi.fn();
+    const withDisabled = EIGHT.map((i) => (i.value === 'pay' ? { ...i, disabled: true } : i));
+    render(<QuickActions layout="drawer" items={withDisabled} onPress={onPress} />);
+    const buttons = document.querySelectorAll('button.mds-quick-actions-tile');
+    fireEvent.click(buttons[0]!);
+    expect(onPress).toHaveBeenCalledWith('sale');
+    fireEvent.click(buttons[4]!);
+    expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it('الدرج بلا عناصر لا يرسم شيئاً (§2.1 item 4 — عقد المكوّن نفسه)', () => {
+    render(<QuickActions layout="drawer" items={[]} />);
+    expect(document.querySelector('.mds-quick-actions-drawer')).toBeNull();
+  });
+});
+
+describe('QuickActions — MARKET 2.0 §1.4 (الأقسام المرسومة، القرار 91)', () => {
+  const artItem = (key: string, label: string): QuickActionItem => ({ value: key, label, art: CATEGORY_ART[key] });
+  const HOME = [
+    artItem('01-packaging', 'التغليف'),
+    artItem('02-food', 'مواد غذائية'),
+    artItem('11-restaurant', 'معدات مطاعم'),
+    artItem('10-tools', 'العدد'),
+    artItem('08-cleaning', 'التنظيف'),
+    artItem('16-maintenance', 'الصيانة'),
+    artItem('12-industrial', 'معدات صناعية'),
+    artItem('all', 'كل الأقسام'),
+  ];
+  const MATERIALS = [
+    '01-packaging', '02-food', '03-produce', '04-fabric', '05-wood', '06-building',
+    '07-printing', '08-cleaning', '09-beauty', '10-tools', '11-restaurant',
+    '12-industrial', '13-shop-fitting', '14-salon-clinic', '15-devices',
+  ];
+  const SERVICES = ['16-maintenance', '17-transport', '18-contracting', '19-business', '20-other'];
+
+  it('الرسمة تحل محل الأيقونة كما هي — svg خام داخل المربع، بلا أيقونة', () => {
+    render(<QuickActions layout="grid" art="home" rows={2} items={HOME} />);
+    const tile = document.querySelector('.mds-quick-actions-tile--art') as HTMLElement;
+    expect(tile).not.toBeNull();
+    // the drawing is the raw svg from QuickActions.art, rendered as-is
+    const art = tile.querySelector('.mds-quick-actions-tile-art svg');
+    expect(art).not.toBeNull();
+    expect(art!.getAttribute('viewBox')).toBe('0 0 64 64');
+    // the icon slot is GONE for art tiles (the drawing replaces it)
+    expect(tile.querySelector('.mds-quick-actions-tile-icon')).toBeNull();
+    // and the grid carries the variant markers the CSS keys on
+    const grid = document.querySelector('.mds-quick-actions-grid') as HTMLElement;
+    expect(grid.className).toContain('mds-quick-actions-grid--art-home');
+  });
+
+  it('الرئيسية: الثمانية كلها في 4×2 — لا «المزيد» ولا انزلاق، والكلمة سطر واحد', () => {
+    render(<QuickActions layout="grid" art="home" rows={2} items={HOME} />);
+    const track = document.querySelector('.mds-quick-actions-grid-track') as HTMLElement;
+    // jsdom يوحّد minmax(0) إلى 0px — التوكيد على العدد لا على الصياغة
+    expect(track.style.gridTemplateColumns).toContain('repeat(4');
+    expect(track.querySelectorAll('.mds-quick-actions-tile')).toHaveLength(8);
+    expect(track.querySelector('.mds-quick-actions-tile--more')).toBeNull();
+    // the word: ONE line — the art label class, never the two-line clamp
+    const label = track.querySelector('.mds-quick-actions-tile-label--art') as HTMLElement;
+    expect(label).not.toBeNull();
+    expect(label.className).not.toContain('mds-clamp-2');
+    const css = readFileSync(join(__dirname, 'QuickActions.css'), 'utf8');
+    expect(css).toMatch(/\.mds-quick-actions-tile-label--art\s*\{[^}]*white-space: nowrap/s);
+    expect(css).toMatch(/\.mds-quick-actions-tile-label--art\s*\{[^}]*text-overflow: ellipsis/s);
+  });
+
+  it('«كل الأقسام»: العشرون كلها ثلاثة في الصف — 15 ثم 5، بلا «المزيد»', () => {
+    const twenty = [
+      ...MATERIALS.map((k) => artItem(k, k)),
+      ...SERVICES.map((k) => artItem(k, k)),
+    ];
+    render(<QuickActions layout="grid" art="catalog" items={twenty} />);
+    const track = document.querySelector('.mds-quick-actions-grid-track') as HTMLElement;
+    expect(track.style.gridTemplateColumns).toContain('repeat(3');
+    expect(track.querySelectorAll('.mds-quick-actions-tile')).toHaveLength(20);
+    expect(track.querySelector('.mds-quick-actions-tile--more')).toBeNull();
+  });
+
+  it('الكلمة والضغط من النموذج على الرموز — 13/18/500 بوزنها، و0.97 بلا تبديل خلفية', () => {
+    const css = readFileSync(join(__dirname, 'QuickActions.css'), 'utf8');
+    // §1.4: the home word 13/18/500 rides type.category-home's own tokens
+    expect(css).toContain('font-size: var(--mds-type-category-home-size)');
+    expect(css).toContain('line-height: var(--mds-type-category-home-line)');
+    expect(css).toContain('font-weight: var(--mds-type-category-home-weight)');
+    // the boxes: 96/112 on their tokens, radius 16 (lg) and 20 (money-tile)
+    expect(css).toContain('block-size: var(--mds-size-category-tile-home)');
+    expect(css).toContain('block-size: var(--mds-size-category-tile-catalog)');
+    expect(css).toMatch(/--art .*border-radius: var\(--mds-radius-lg\)/s);
+    // the press: the model's 0.97 alone — the drawn box never swaps its bg
+    expect(css).toMatch(
+      /\.mds-quick-actions-grid--art \.mds-quick-actions-tile:active,\s*\.mds-quick-actions-grid--art \.mds-quick-actions-tile\[data-pressed\]\s*\{[^}]*transform: scale\(var\(--mds-motion-press-scale-tile\)\)/s,
+    );
+    // the ≤339 narrow variant is the model's own rule as a container query
+    expect(css).toMatch(/@container \(max-width: var\(--mds-size-category-narrow\)\)/);
+  });
+
+  it('رسومات الأقسام العشرين + «كل الأقسام» في CATEGORY_ART — كما نُقلت من category-art', () => {
+    const keys = [...MATERIALS, ...SERVICES, 'all'];
+    expect(Object.keys(CATEGORY_ART).sort()).toEqual([...keys].sort());
+    for (const key of keys) {
+      const svg = CATEGORY_ART[key];
+      expect(svg.startsWith('<svg')).toBe(true);
+      expect(svg).toContain('viewBox="0 0 64 64"');
+      // §1.4.1 rule 2: FLAT — no outer outline, no shadow, no gradient,
+      // no text (strokes INSIDE a drawing — ساق الخضرة في 03-produce — are
+      // part of the drawing, not an outline; the files pass as copied).
+      expect(svg.toLowerCase()).not.toContain('filter');
+      expect(svg.toLowerCase()).not.toContain('gradient');
+      expect(svg).not.toMatch(/<text/);
+    }
   });
 });

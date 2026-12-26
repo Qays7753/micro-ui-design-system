@@ -1,0 +1,93 @@
+/**
+ * StepList.css — الخطوات المرقّمة (micro-final/2-start §11.1).
+ * كل قيمة مرجع رمز؛ لا hex ولا px ولا ms خام.
+ *
+ * التشريح: <ol> من الخطوات؛ كل <li> صف شبكة — الدائرة ثم
+ * الكلمات. الترقيم: دائرة 32 (circle-step) بلون brand-anchor
+ * والرقم Rubik. «بحالات done/now/next»: الخطوة في هذه الحالات
+ * ترسم بدائرة 28 (step-state-circle) والخط الواصل يصلها
+ * (hairline من أسفل الدائرة إلى أعلى التي تليها؛ الأخيرة بلا
+ * خط). now بحلقة brand-text رفيعة، next هادئة (text-secondary).
+ */
+.mds-step-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mds-step-list-item {
+  display: grid;
+  grid-template-columns: var(--mds-size-circle-step) 1fr;
+  gap: 0 var(--mds-space-12);
+  align-items: start;
+}
+
+.mds-step-list-circle {
+  /* دائرة الحالة (28) في عمود الدائرة المرقّمة (32) —
+     محاذاة مركزية فلا يهتز العمود بين الخطوات. */
+  justify-self: center;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--mds-size-step-state-circle);
+  block-size: var(--mds-size-step-state-circle);
+  border-radius: 50%;
+  position: relative;
+  background: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+  font-family: var(--mds-font-display);
+  font-size: var(--mds-type-label-strong-size);
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* الخط الواصل: من أسفل دائرة الخطوة إلى أعلى التي تليها —
+   عمود الدائرة ثابت 32 فالخط في منتصفه. */
+.mds-step-list-item:not(:last-child) .mds-step-list-circle::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 50%;
+  top: calc(100% + var(--mds-space-2));
+  block-size: calc(var(--mds-space-16) + var(--mds-size-step-state-circle) - var(--mds-space-2) * 2);
+  border-inline-start: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+}
+
+
+.mds-step-list-label {
+  align-self: center;
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  color: var(--mds-color-text-primary);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* الحالات (§11.1 «بحالات»): now بحلقة brand-text (الحد 2
+   من تشريح StartCard المختار نفس عائلة الحد)، next هادئة،
+   done كالأصل بعد الاجتياز. */
+.mds-step-list-item--next .mds-step-list-label {
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-step-list-item--now .mds-step-list-circle {
+  outline: var(--mds-border-field-focus) solid var(--mds-color-brand-text);
+  outline-offset: var(--mds-space-2);
+}
+
+/* conf98 رحلة الدخول (جولة التطابق، نموذج 2-start): السطر
+   الثاني تحت كلمات الخطوة — label حجم أصغر ثانوي، لا يغير
+   شيئًا في الاستعمالات القائمة (بلا line لا يرسم). */
+.mds-step-list-line {
+  display: block;
+  margin-block-start: var(--mds-space-2, 2px);
+  font-family: var(--mds-type-label-font);
+  font-size: var(--ds-type-label-size);
+  line-height: var(--ds-type-label-line);
+  font-weight: 500;
+  color: var(--mds-color-text-secondary);
+}

@@ -57,3 +57,16 @@ export function inviteEligible(today: string, rec: InviteRecord, m: InviteMoment
   if (m.sheetOpen || m.askLoading) return false;
   return inviteDayRulesOk(today, rec);
 }
+
+/* ── MICRO-R6 §3 (القرار 93): البطاقة تحت الزر — أول يومين، مرة في اليوم ── */
+
+/** أول يومين (يوم التثبيت والذي بعده): البطاقة تحل محل inviteTip.
+ *  نقية كالأهلية نفسها — الاختبارات تمرر التواريخ صراحة. */
+export function tipDaysOk(installDay: string | null, today: string): boolean {
+  if (installDay === null) return false;
+  const parse = (s: string): number => {
+    const [y, m, d] = s.split('-').map(Number);
+    return Date.UTC(y, (m ?? 1) - 1, d ?? 1);
+  };
+  return Math.abs(Math.round((parse(today) - parse(installDay)) / 86400000)) < 2;
+}

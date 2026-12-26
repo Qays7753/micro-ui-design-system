@@ -1,0 +1,186 @@
+/**
+ * StartCard.css — بطاقتا البداية (micro-final/2-start §11.1).
+ * كل قيمة مرجع رمز؛ لا hex ولا px ولا ms خام.
+ *
+ * choice: صف واحد — الرسم 60 ثم النصان، ومربع 24 عند النهاية
+ * (selected فقط يملؤه). الأدنى 104. المختار: brand-selected-bg
+ * وحد 2 brand-text (radius-lg كباقي البطاقات الحية).
+ * tile: عمود — الرسم أعلى (يملأ عرض البطاقة) والنص أسفل،
+ * والأدنى 172.
+ * الشاشات الأقصر من 700 (r3-2/7): choice يهبط إلى 76 والرسم
+ * باقٍ 60 — عبر media (max-height).
+ */
+.mds-start-card {
+  display: flex;
+  align-items: center;
+  text-align: start;
+  inline-size: 100%;
+  border: var(--mds-border-field) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-lg);
+  background: var(--mds-color-surface);
+  color: var(--mds-color-text-primary);
+  font-family: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background var(--mds-motion-duration-press) ease, border-color var(--mds-motion-duration-press) ease;
+}
+
+.mds-start-card:active,
+.mds-start-card--pressed {
+  background: var(--mds-color-surface-pressed);
+  transform: scale(var(--mds-motion-press-scale-surface));
+}
+
+.mds-start-card:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+/* Disabled (23.24(15)): يخفت ولا حركة ضغط — كالبلاطة. */
+.mds-start-card:disabled {
+  cursor: default;
+  background: var(--mds-color-disabled-bg);
+  border-color: var(--mds-color-disabled-fg);
+}
+
+.mds-start-card:disabled .mds-start-card-label,
+.mds-start-card:disabled .mds-start-card-line {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-start-card:disabled:active,
+.mds-start-card:disabled.mds-start-card--pressed {
+  transform: none;
+  background: var(--mds-color-disabled-bg);
+}
+
+/* ── choice (J05) ─────────────────────────────── */
+.mds-start-card--choice {
+  flex-direction: row;
+  gap: var(--mds-space-12);
+  min-height: var(--mds-size-start-choice-min-h);
+  padding: var(--mds-space-16);
+}
+
+.mds-start-card-art {
+  /* ع7 تابع: الصندوق نافذة الرسم — أي رسم خارج مقاسه يُقص
+     ولا يخطف لمس ما يجاور البطاقة. */
+  overflow: hidden;
+}
+
+.mds-start-card-art--choice {
+  flex-shrink: 0;
+  inline-size: var(--mds-size-start-card-art);
+  block-size: var(--mds-size-start-card-art);
+}
+
+.mds-start-card-art svg,
+.mds-start-card-art img {
+  /* ع7 تابع: كل رسم داخل البطاقة مقيد بصندوقه — الملفات
+     الخام ترسم خارج viewBox (overflow visible) فتتسرب فوق ما
+     يجاورها وتخطف الضغط؛ الصندوق نافذة القص. */
+  overflow: hidden;
+  display: block;
+}
+
+.mds-start-card-art--choice svg,
+.mds-start-card-art--choice img {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* ع7: رسم البلاطة كالنموذج — صندوق 60×60 والرسم يملؤه عبر
+   viewBox (meet يصغّره كاملًا بالنسبة)، فلا فيض فوق الجيران
+   مهما كان حجم ملفه الخام. */
+.mds-start-card-art--tile {
+  inline-size: var(--mds-size-start-card-art);
+  /* بند 212(أ): محدد مكرر دُمج هنا (كان في الأسفل: block-size
+     وdisplay وalign-items) — القيم نفسها بلا تغيير في الشكل. */
+  block-size: var(--mds-size-start-card-art);
+  display: flex;
+  align-items: center;
+}
+
+.mds-start-card-art--tile svg,
+.mds-start-card-art--tile img {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.mds-start-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-2);
+  flex: 1;
+  min-inline-size: 0;
+}
+
+/* تسمية البطاقة تركب صنف النوع mds-type-title-card نفسه (base.css) — البند 205: الكتلة الرباعية كانت نسخة حرفية من استعلام الحاوية في HeroSurface. */
+
+.mds-start-card-line {
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  color: var(--mds-color-text-secondary);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.mds-start-card-mark {
+  /* مربع 24 عند النهاية — يُرسم دائمًا (موضعه ثابت)،
+     ويمتلئ بعلامة selected عند الاختيار (§11.1). */
+  flex-shrink: 0;
+  inline-size: var(--mds-size-badge);
+  block-size: var(--mds-size-badge);
+  border-radius: var(--mds-radius-xs);
+  border: var(--mds-border-field) solid var(--mds-color-surface-edge);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mds-color-on-anchor);
+}
+
+.mds-start-card-mark svg {
+  inline-size: var(--mds-size-icon-16);
+  block-size: var(--mds-size-icon-16);
+  opacity: 0;
+}
+
+/* ── المختار (§11.1): brand-selected-bg وحد 2 brand-text ── */
+.mds-start-card--selected {
+  background: var(--mds-color-brand-selected-bg);
+  border: var(--mds-border-field-focus) solid var(--mds-color-brand-text);
+}
+
+.mds-start-card--selected .mds-start-card-mark {
+  background: var(--mds-color-brand-text);
+  border-color: var(--mds-color-brand-text);
+}
+
+.mds-start-card--selected .mds-start-card-mark svg {
+  opacity: 1;
+}
+
+/* ── tile (J07): الرسم أعلى والنص أسفل ───────── */
+.mds-start-card--tile {
+  flex-direction: column;
+  align-items: flex-start;
+  /* ع7 (COMPONENTS-AUDIT-20261225) — كما في نموذج J07:
+     الرسم أعلى والنص أسفل، والبين مسافة space-between. */
+  justify-content: space-between;
+  gap: var(--mds-space-12);
+  min-height: var(--mds-size-start-tile-min-h);
+  padding: var(--mds-space-16);
+}
+
+
+/* رسم البلاطة يركب التشريك mds-art-fill (base.css — البند 205). */
+
+/* ── الشاشات الأقصر من 700 (r3-2/7 يحل محل 11.2):
+     choice يهبط إلى 76 والرسم باقٍ 60؛ المحتوى يُتمرر
+     والزر ثابت — البطاقة نفسها تتمرر مع الصفحة. ── */
+@media (max-height: 699px) { /* size.start-short-viewport = 700 — القيمة المجردة إلزام في media */
+  .mds-start-card--choice {
+    min-height: var(--mds-size-start-choice-short-h);
+  }
+}

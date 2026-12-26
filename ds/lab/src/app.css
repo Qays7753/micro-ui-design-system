@@ -332,6 +332,16 @@
   min-height: 0;
 }
 
+/* K2.3 + القرار 74(ب) — the ask screen's own rule (height:100%,
+   max-height:none) would strip the stage's clamp and let the specimen
+   grow past it; the ask panel NEEDS the bounded stage exactly like the
+   app's bounded window (the conversation alone scrolls — the pass's
+   seat). The stage's clamp wins for every ask specimen too. */
+.lab-sheet-stage .mds-ask-panel-sheet--screen.mds-sheet .mds-sheet-panel {
+  block-size: 480px;
+  max-block-size: 480px;
+}
+
 /* Lab-only: the specimen's honest close flow (exit motion THEN remount)
    is compressed — the remount is immediate on dismiss, so the next
    press scan never races a mid-flight enter transition. The component's
@@ -1262,9 +1272,12 @@ button.lab-pending:disabled {
 /* A9 (السوق 2.1.1): the market grid — two columns at tile-gap 12
    (the spec's own geometry: 158-wide cards on 360, 138 on 320). The
    200% collapse reads the GRID's container: two cards that just fit
-   are 2×(6em+24)+12 — under that the grid is one column and the cards
-   answer with their horizontal shape (their own query). The em tracks
-   the inherited font, so the two decisions always agree. */
+   are 2×(6em+24)+12 — under that the grid is one column and the card
+   STAYS VERTICAL at content width (القرار 72أ, 17/12/2026: بطاقة
+   الشبكة لا تنقلب أبداً — the horizontal shape is the LIST pattern
+   outside the grid, opt-in via the flip† class, which the grid never
+   passes). The em tracks the inherited font, so the grid's own
+   collapse decision keeps its exact boundary. */
 .lab-grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1517,4 +1530,504 @@ button.lab-pending:disabled {
   display: flex;
   flex-direction: column;
   gap: var(--mds-space-8);
+}
+
+/* القرار 75(أ) — the sub-header specimen INSIDE a list surface: a
+   plain non-row element between two row groups. The divider never
+   draws around it (only consecutive rows pair up), so the group's
+   first row carries no line above it. type.label in text-secondary —
+   the composition the screens' grouped lists use. */
+.lab-divider-group-label {
+  margin: 0;
+  padding-inline: var(--mds-layout-row-padding-inline);
+  padding-block: var(--mds-space-8);
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: var(--mds-type-label-weight);
+  color: var(--mds-color-text-secondary);
+}
+
+/* القرار 75(ز4) — عينة القياس العريضة: قياس القراءة (layout.ask-measure
+   328) لا يُرى على المسرح الهاتفي (320): هذه العينة تفتح المسرح لعرض
+   الحاوية كله، فتُقاس الرسائل محدودة عند 328 على عرض التابلت (744)
+   بينما يعتم عمودها الطبيعي على الهاتف. */
+.lab-sheet-stage--wide {
+  max-width: none;
+}
+
+/* البند 154 — خلايا P3 في المختبر (نفس قاعدة المحاكاة للقرار
+   75 أ.2/ج.1): عمودان بفجوة layout.tile-gap داخل السطح، والتواء إلى
+   صفوف حين لا يتسع الرقم مع أرضية fit-content (سابقة ق1 — الرقم
+   لا يُقص أبداً). */
+.lab-p3-cells {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--mds-layout-tile-gap);
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.lab-p3-cells > * {
+  flex: 1 1 auto;
+  min-width: fit-content;
+}
+
+/* البند 168 (جولة متابعة 79) — بطاقات داخل سطح واحد (P1: مجموعة
+   واحدة تُدمج في سطح واحد): العمود بفجوة space-12، نفس تركيب الصفوف
+   داخل أسطح المحاكاة (sim-rows/sim-cards) — فلا فجوة 8 بين سطحين
+   متجاورين (13.4: على الأقل layout.surface-to-surface). */
+.lab-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-12);
+}
+
+/* البند 168 (جولة متابعة 79) — سطحان مجموعتان لا واحدة: فجوة العرض
+   بين آخر مجموعات الأجندة وسطح صفوف الحجز بعدها ترتقي من فجوة العمود
+   (layout.section-title-to-surface) إلى layout.surface-to-surface:
+   الهامش هو الفرق بين الرمزين، فمجموع الفجوة والهامش هو الرمز نفسه
+   بالضبط — بالرموز وحدها بلا قيم خام، ويتبع الرمزين لو تغيّر أيّ منهما. */
+.lab-surface-after-agenda {
+  margin-block-start: calc(var(--mds-layout-surface-to-surface) - var(--mds-layout-section-title-to-surface));
+}
+
+/* ============================================================
+ * MICRO-ORDERS-CALENDAR-1.0 — the LIVE fold garden (Part B):
+ * the lab's own scroller hosts the page's scroll: the grid sticks
+ * to the scroller's top, the day title sticks under the folded
+ * band (names + one row + the handle zone), and the list scrolls
+ * under both. The library's useMonthFold engine drives the draw —
+ * the same wiring the orders screen rides.
+ * ========================================================== */
+.lab-tile-fold {
+  height: calc(10 * var(--mds-space-56));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  border-radius: var(--mds-radius-sm);
+  background-color: var(--mds-color-canvas);
+}
+
+/* The sticky stack: the grid over the title (ب3-1 — both sticky in the
+   page's own scroll, no inner scroll zone). */
+.lab-tile-fold .lab-tile-fold__grid {
+  position: sticky;
+  top: 0;
+  z-index: var(--mds-layer-sticky);
+}
+
+/* The title sticks at the folded band's own bottom (ب3-3: bar + month
+   row + names + one row + the handle — this garden's band has no bar or
+   month row of its own, so its top is names + row + handle). */
+.lab-tile-fold .lab-tile-fold__title {
+  position: sticky;
+  top: calc(var(--mds-space-24) + var(--mds-size-weekstrip-cell-44) + var(--mds-space-24));
+  z-index: calc(var(--mds-layer-sticky) - 1);
+  background-color: var(--mds-color-canvas);
+  display: flex;
+  align-items: center;
+  min-height: calc(2 * var(--mds-space-24));
+  padding-inline: var(--mds-layout-screen-margin-phone);
+  font-family: var(--mds-type-title-section-font);
+  font-size: var(--mds-type-title-section-size);
+  line-height: var(--mds-type-title-section-line);
+  font-weight: var(--mds-type-title-section-weight);
+}
+
+/* The list: enough height to scroll both ways (ب3-5) on the card's own
+   margins, the rows tight inside their surface (أ6). */
+.lab-tile-fold .lab-tile-fold__list {
+  min-height: calc(100% - var(--mds-space-8));
+  padding: var(--mds-space-8) var(--mds-layout-screen-margin-phone) calc(6 * var(--mds-space-24));
+}
+
+.lab-tile-fold .lab-tile-fold__rows {
+  display: flex;
+  flex-direction: column;
+}
+
+/* VoiceInputGarden (القرار 86): مضيف المحاكاة لطريق الضغطة الطويلة —
+   أزرار المضيف الثلاثة فوق صندوق يستعير شكل صندوق كتابة AskPanel
+   (سطح وأطراف فقط؛ الصندوق الحقيقي يقاس في قسم لوحة المساعد نفسه)،
+   ثم سطر الحقل بعد ✓ وسطر تقارير بدأ/انتهى/أُلغي. */
+.lab-voice-host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  inline-size: 100%;
+}
+
+.lab-voice-host-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-space-8);
+}
+
+.lab-voice-host-box {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--mds-size-field);
+  box-sizing: border-box;
+  padding-inline: var(--mds-space-12);
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-field) solid var(--mds-color-border-field);
+  border-radius: var(--mds-radius-md);
+}
+
+.lab-voice-host-field,
+.lab-voice-host-events {
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+}
+
+/* ── ToolRow (design-kit/6-orders + micro-r3-2/3-market §1.3): ميدان الصف —
+   شريط الهاتف بعرض الجهاز كاملاً كما المرجع .tr (حشيته 12)، فيلغي هامش
+   شاشة المختبر ويمتد من الحافة إلى الحافة، والصف على أرضه بلا تثبيت. */
+.lab-tool-row-stage {
+  position: relative;
+  width: calc(100% + 2 * var(--mds-layout-screen-margin-phone));
+  max-width: calc(360px + 2 * var(--mds-layout-screen-margin-phone));
+  margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
+  border-radius: 24px;
+  /* الإطار بظل صلب لا بحد: الحد يأخذ 2px من عرض المحتوى فيكسر تسعّع الصف
+     على 320 (160 + 144 = 304 + 24 − 8 = 320 بالضبط). */
+  box-shadow: 0 0 0 var(--mds-border-hairline) var(--mds-color-surface-edge);
+  background-color: var(--mds-color-canvas);
+  padding-inline: var(--mds-space-12);
+  box-sizing: border-box;
+}
+
+/* مجموعة الشهر في صف الطلبات وحدها: المرجع O01 يشدّها 8px إلى داخل حشوة
+   الصف (margin-inline-start:-8px على .g الأولى) فتتسع الأزرار الست
+   والشهر على 320 سطراً واحداً بالضبط. صف السوق (S01) لا يشدّ مكانه. */
+.lab-tool-row-stage--orders .mds-tool-row-start {
+  margin-inline-start: calc(-1 * var(--mds-space-8));
+}
+
+/* شهر الصف في عينة المختبر: نسخ المرجع .mo — عرض أدنى 64 (رمز
+   size.tool-row-month-min)، توسيط، ولا التفاف؛ النوع mds-type-tool-row-month
+   (600 بخط العرض 16/24) على العنصر في TSX. */
+.lab-tool-row-month {
+  min-width: var(--mds-size-tool-row-month-min);
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* زر المكان في صف السوق (§1.3): خريطة واسم وسهم، بلمس 48 وظاهر 40 —
+   بلاطة ثانوية كبلاطة الجرس في الشريط. */
+.lab-tool-row-location {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  box-sizing: border-box;
+  min-width: var(--mds-size-bar-button);
+  min-height: var(--mds-size-touch-min);
+  padding-inline: var(--mds-space-12);
+  border: none;
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-surface);
+  color: var(--mds-color-text-primary);
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: var(--mds-type-label-weight);
+  cursor: pointer;
+}
+
+/* الضغط يغيّر الخلفية (23.2) — والمعطّل يخفت بلون المعطّل */
+.lab-tool-row-location:active,
+.lab-tool-row-location[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.lab-tool-row-location:disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: var(--mds-color-disabled-bg);
+  cursor: default;
+}
+
+/* عدد إعلاناتي فوق البلاطة (§1.3 «وعليها العدد») — دائرة الجرس نفسها
+   من رموز الإشعارات: 18 بلون brand-anchor. */
+.lab-tool-row-ads-count {
+  position: absolute;
+  top: calc(var(--mds-space-4) - 2px);
+  inset-inline-end: calc(var(--mds-space-4) - 2px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--mds-size-notification-count);
+  block-size: var(--mds-size-notification-count);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-on-anchor);
+  font-family: var(--mds-type-tab-badge-font);
+  font-size: var(--mds-type-tab-badge-size);
+  line-height: var(--mds-type-tab-badge-line);
+  font-weight: var(--mds-type-tab-badge-weight);
+}
+
+/* صفحة الإشعارات في المختبر (micro-r4/1-notifications): ميدان بشاشة
+   هاتف — الصفحة وحدها بلا ContextBar (تركيب الشاشات من شأن الجزء 5). */
+/* micro-r5/2-notifications-search (القرار 91): مسارح مكوّنات الإشعارات
+   والبحث الخمسة. */
+
+/* صفحة الإشعارات: هاتف بارتفاع ثابت — الصفحة نفسها تدير التمرير
+   (mds-notifications-page-list) وبتثبيت عناوين المجموعات. */
+.lab-notifications-page-stage {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  /* 642 بإطارها: 640 محتوى كإطار صفحة المالك في نموذج micro-r5/2
+     (dm-f بلا حد) — لتتطابق أبعاد المقارنة مع النموذج. */
+  height: 642px;
+  margin-inline: auto;
+  border-radius: 24px;
+  border: 1px solid var(--mds-color-surface-edge);
+  background-color: var(--mds-color-canvas);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* البطاقة النازلة: هاتف قصير — البطاقة fixed فتُحوَّل absolute داخل
+   المسرح كما فعل مسرح توست الأعلى القديم. */
+.lab-banner-stage {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  height: 220px;
+  margin-inline: auto;
+  border-radius: 24px;
+  border: 1px solid var(--mds-color-surface-edge);
+  background-color: var(--mds-color-canvas);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.lab-banner-stage .mds-notification-banner {
+  position: absolute;
+}
+
+/* البطاقة بمبلغ (عيب المبلغ — أمر المالك 26/12): نفس مسرح البطاقة
+   حرفياً لكن باسم مختلف كي يبقى مسرح القياس ضد النموذج هو الأول
+   وحده في منتقيات المسبارات. */
+.lab-banner-amount-stage {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  height: 220px;
+  margin-inline: auto;
+  border-radius: 24px;
+  border: 1px solid var(--mds-color-surface-edge);
+  background-color: var(--mds-color-canvas);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.lab-banner-amount-stage .mds-notification-banner {
+  position: absolute;
+}
+
+/* صفوف الإشعار المعزولة: قائمة بلا هامش (الصف نفسه يحمل جردته). */
+.lab-notification-rows {
+  margin: 0;
+  padding: 0;
+}
+
+/* مربع بحث الصفحة: هاتف بارتفاع ثابت — المربع يملأ الشريط والصفحة
+   داخله تحفظ موضع تمريرها (B03: الحقل دائماً موجود ولا يُنشأ عند
+   الضغط — لوحة مفاتيح iPhone من أول ضغطة). */
+.lab-search-page-stage {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  /* 642 بإطارها: 640 محتوى كإطار النموذج (dm-f بلا حد). */
+  height: 642px;
+  margin-inline: auto;
+  border-radius: 24px;
+  border: 1px solid var(--mds-color-surface-edge);
+  background-color: var(--mds-color-canvas);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* لوحة نتائج البحث: يركّبها التطبيق (السابقة والنتائج والحالات). */
+.lab-search-panel {
+  padding: var(--mds-space-16);
+}
+
+.lab-search-panel-note {
+  margin: 0;
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-notification-line-line);
+}
+
+/* جسم الصفحة داخل مربع البحث: حشوة الهاتف. */
+.lab-search-page-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-12);
+  padding: var(--mds-space-16);
+}
+
+/* AskPanelOptionsGarden — سطور الصوت (القرار 86 §4-9/§5/10/11): أربع
+   عينات جنبًا إلى جنب — التلميح مرة، وسطر «اضغط الميكروفون»، والرفض
+   (زر مكتوم + سطر voice.permission)، وعدم الدعم (لا زر + سطر «التسجيل
+   غير متاح») — صف مزدوج على المختبر العريض وأعمدة عند الضيق. */
+.lab-voice-lines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-space-16);
+  justify-content: center;
+  inline-size: 100%;
+}
+
+/* ── R6 (micro-r6، القرار 93): مسرح حركة الشعار ── تركيبة مطابقة لصفحة
+   التجربة MICRO-R6-demo.html (?scene=...&bare=1) على 390×844: زر الشريط
+   48 عند (8,8) والرمز 40 داخله عند (12,12)، ورمز المحادثة 64 عند
+   (163,144)، ورمز الرسالة 40 عند (336,130). المسافات الخام مقيسة من
+   صفحة التجربة (تمثيلها للمكان) وليست قيم تصميم للمكوّن — المكوّن نفسه
+   لا يحمل شيئاً منها. الـtransform يحصر الطبقات الثابتة (الفتح
+   والانتقال والبطاقة) داخل صندوق المسرح في صفحة المختبر، وفي وضع
+   المقارنة يملأ المسرحُ الشاشةَ فلا فرق. */
+.r6-stage {
+  position: relative;
+  width: 390px;
+  height: 600px;
+  overflow: hidden;
+  background-color: var(--mds-color-canvas);
+}
+
+.r6-stage--bare {
+  position: fixed;
+  inset: 0;
+  width: auto;
+  height: auto;
+}
+
+/* ق21 وds-small-screen: لا تمرير أفقي على 360 ولا على 320 — إطار العرض
+   يتقلص والمسرح نفسه يبقى 390×600 بتركيبته كاملة (transform لا يغيّر
+   أي موضع داخلي)، فتبقى الحركة كما هي وإن صغرت الصورة. */
+.r6-stage-frame {
+  position: relative;
+  overflow: hidden;
+  width: 390px;
+  height: 600px;
+}
+
+.r6-stage-frame > .r6-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+@media (max-width: 409px) {
+  .r6-stage-frame {
+    width: 312px;
+    height: 480px;
+  }
+
+  .r6-stage-frame > .r6-stage {
+    transform: scale(0.8);
+  }
+}
+
+@media (max-width: 336px) {
+  .r6-stage-frame {
+    width: 273px;
+    height: 420px;
+  }
+
+  .r6-stage-frame > .r6-stage {
+    transform: scale(0.7);
+  }
+}
+
+/* زر التمثيل داخل المسرح: منطقة لمس الزر الحقيقي في صفحة ask-button هو
+   (عنصر المكتبة)، وهنا تمثيل مقيّس فحسب (معفوّ من فحص اللمس)، لكن
+   ضغطته حقيقية (23.2): الخلفية تتغير، وحركة press تعمل من المؤشرات. */
+.r6-bar-btn {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.r6-bar-btn:active {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.r6-spot {
+  position: absolute;
+  line-height: 0;
+}
+
+.r6-write {
+  position: absolute;
+  display: block;
+}
+
+.r6-controls {
+  flex-wrap: wrap;
+  gap: var(--mds-space-8);
+  justify-content: flex-start;
+}
+
+.r6-at {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+}
+
+.r6-at input {
+  width: 5.5em;
+  min-height: var(--mds-size-touch-min);
+}
+
+.r6-stage-row {
+  justify-content: center;
+}
+
+/* ── مشهد دليل محرف الإرسال/الإيقاف (جولة الخامس، عيب الجزء 1) ──────
+   صفحة معزولة (?askscene=glyph) تعرض عينتَي محرر «اسأل» أعلى الصفحة:
+   قيمة جاهزة (زر الإرسال) وbusy (زر الإيقاف) — الدليل لون بكسل وسط
+   الرمز من لقطة البناء، فلا قفزات تمرير عميقة تُسقط رسم المركّب.
+   الحديقة نفسها في الفهرس لا تتغير؛ هذه سقالة صفحة الدليل وحدها. */
+.ask-glyph-stage {
+  display: grid;
+  gap: var(--mds-space-16);
+  padding: var(--mds-space-16);
+  max-inline-size: 360px;
+  margin-inline: auto;
+  background-color: var(--mds-color-canvas);
+  min-block-size: 100vh;
+}
+
+/* شريط تنقل مربع البحث (محتوى التطبيق في النموذج dm-nav): أسفل المسرح
+   كالنموذج — 64 بارتفاعه، خلفه بيضاء وحد أعلى. */
+.lab-search-nav {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  align-items: center;
+  height: 64px;
+  background: var(--mds-color-surface);
+  border-top: 1px solid var(--mds-color-surface-edge);
+}
+
+.lab-search-nav button {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: var(--mds-type-label-size);
+  color: var(--mds-color-text-primary);
 }

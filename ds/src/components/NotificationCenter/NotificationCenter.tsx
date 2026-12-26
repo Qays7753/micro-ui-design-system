@@ -1,59 +1,35 @@
 /**
- * NotificationCenter.tsx — the notifications sheet (BATCH2-SPECS §1.23).
+ * NotificationCenter — the notifications sheet (BATCH2-SPECS §1.23 +
+ * micro-r4/1-notifications, decisions 87–90).
  *
- * - Composes Sheet (the new `full` variant: ت6's always-92% list —
- *   creation sheets, AskPanel and NotificationCenter — with the detail
- *   anatomy kept: canvas with white Surfaces). The title is the spec's
- *   «الإشعارات» (sheet.notificationsTitle).
- * - Temporal groups with PINNED titles (23.24(5)): canvas background
- *   full-bleed over the body's gutters, label-strong title with the
- *   group's OWN item count in amount-row at the end (the reader's
- *   expectation over its rows — the unread signal stays on the rows
- *   and the bell), and a 1px surface-edge bottom border that appears
- *   ONLY while the title is pinned (a passive scroll listener on the
- *   sheet's own body toggles the class; the listener dies with the
- *   component). The group the app assigned rides the item's `mode`;
- *   groups with no items render nothing.
- * - Each group: a Surface of ObjectRow rows (composition, not
- *   redrawing) — the mark (party EntityMark or type icon), the text
- *   (the sentence keeps the width it needs — the time rides the
- *   caption line under it, the 2.1أ mock's approved layout), and the
- *   unread dot alone in the end column's first line, top-aligned so
- *   its line shares the title's own baseline (23.4's baseline rule
- *   for a one-line end column against a two-line text column).
- * - A press opens the target object (the app's job through onPress)
- *   and makes the notification read: the component owns the read
- *   transition — the dot extinguishes with motion.quick (the opacity
- *   token read from the computed style; reduced motion extinguishes
- *   it at once), then the element leaves the DOM (criterion 1: no dot
- *   in a read row), and the title drops to body weight.
- * - States: loading rests two skeleton groups (23.10 — the header bars
- *   and row shapes of the content); empty composes EmptyState with NO
- *   button (§1.23-4) — the sentence alone in the fixed sheet.
- * - Screen reader (§1.23-7): the unread state rides the row's own
- *   NAME — a visually-hidden prefix inside the title (the DataTable
- *   caption pattern), so a Money node inside the line keeps reading
- *   its own words in the name. Criterion 2 (the bell's count equals
- *   the dots) is the app's composition rule — the lab garden wires
- *   the bell to the same items.
- * - 200%: the rows grow (23.4 heights are minimums). 320: as the rows.
- *   Hidden amounts: Money nodes inside the line hide with the page
- *   (§1.23-6).
+ * The bell (NotificationsButton) opens it — the always-92%-full Sheet
+ * with the temporal groups of ObjectRow notifications:
+ * «أمس» joins «سابقاً» — the sheet's own two-group form (§3).
+ *
+ * micro-r4/1 §1–§7 (دفعة 0.21.0) — the page form — moved to its OWN
+ * component `NotificationsPage` (micro-r5/2-notifications-search،
+ * القرار 91: النسخ أولاً); the `page` variant was deleted from here with
+ * it. The sheet keeps everything it always had, unchanged.
+ *
+ * - States: loading rests the two skeleton groups (23.10); empty composes
+ *   EmptyState with no button (§1.23-4).
+ * - §1.23-2: a row press opens the target object and makes the
+ *   notification read — the dot plays its opacity exit at motion.quick.
+ * - 23.24(5): the pinned group titles read the scroll (Sheet's own body
+ *   scroller) — label-strong, canvas full-bleed, the border only while
+ *   stuck.
  */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { EmptyState } from '../EmptyState/index';
 import { ObjectRow } from '../ObjectRow/index';
 import { Sheet } from '../Sheet/index';
 import { Skeleton } from '../Skeleton/index';
 import { Surface } from '../Surface/index';
 import { t } from '../../i18n/ar';
-import type {
-  NotificationItem,
-  NotificationCenterProps,
-} from './NotificationCenter.types';
+import type { NotificationItem, NotificationCenterProps } from './NotificationCenter.types';
 import './NotificationCenter.css';
 
-const GROUP_KEYS = ['today', 'earlier'] as const;
+const SHEET_GROUPS = ['today', 'earlier'] as const;
 
 /** The skeleton row of the loading state: the mark, the two text lines
  *  and the end bar (23.10 — the content's own shapes). */
@@ -85,9 +61,9 @@ export function NotificationCenter({
 }: NotificationCenterProps) {
   // §1.23-2: the press makes the notification read. The component owns
   // the read transition for the press it receives — `read` (the dot is
-  // gone and the title drops to body) and `fading` (the dot is still
-  // mounted, playing its opacity exit at motion.quick before it
-  // leaves the DOM — criterion 1 keeps its literal reading).
+  //  gone and the title drops to body) and `fading` (the dot is still
+  //  mounted, playing its opacity exit at motion.quick before it
+  //  leaves the DOM — criterion 1 keeps its literal reading).
   const [read, setRead] = useState<ReadonlySet<string>>(() => new Set());
   const [fading, setFading] = useState<ReadonlySet<string>>(() => new Set());
   const timers = useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
@@ -99,52 +75,54 @@ export function NotificationCenter({
     [],
   );
 
-  const press = (item: NotificationItem) => {
-    if (item.unread === true && !read.has(item.value)) {
-      const nextRead = new Set(read);
-      nextRead.add(item.value);
-      setRead(nextRead);
-      // The dot's exit at motion.quick — the token read from the
-      // computed style (no raw value in the source, the FLIP
-      // precedent); reduced motion never starts the fade.
-      const reduced =
-        typeof window.matchMedia === 'function' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!reduced) {
-        const nextFading = new Set(fading);
-        nextFading.add(item.value);
-        setFading(nextFading);
-        const ms =
-          typeof document !== 'undefined'
-            ? parseFloat(
-                getComputedStyle(document.documentElement).getPropertyValue('--mds-motion-duration-xs'),
-              ) || 120
-            : 120;
-        const timer = setTimeout(() => {
-          timers.current.delete(timer);
-          setFading((cur) => {
-            const settled = new Set(cur);
-            settled.delete(item.value);
-            return settled;
-          });
-        }, ms);
-        timers.current.add(timer);
-      }
+  const markRead = (value: string) => {
+    if (read.has(value)) return;
+    const nextRead = new Set(read);
+    nextRead.add(value);
+    setRead(nextRead);
+    // The dot's exit at motion.quick — the token read from the
+    // computed style (no raw value in the source, the FLIP
+    // precedent); reduced motion never starts the fade.
+    const reduced =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduced) {
+      const nextFading = new Set(fading);
+      nextFading.add(value);
+      setFading(nextFading);
+      const ms =
+        typeof document !== 'undefined'
+          ? parseFloat(
+              getComputedStyle(document.documentElement).getPropertyValue('--mds-motion-duration-xs'),
+            ) || 120
+          : 120;
+      const timer = setTimeout(() => {
+        timers.current.delete(timer);
+        setFading((cur) => {
+          const settled = new Set(cur);
+          settled.delete(value);
+          return settled;
+        });
+      }, ms);
+      timers.current.add(timer);
     }
+  };
+
+  const press = (item: NotificationItem) => {
+    if (item.unread === true) markRead(item.value);
     onPress?.(item);
   };
 
-  // The sheet body is Sheet's own scroller; the pinned titles read it
-  // through the closest ancestor and toggle their stuck class in a
-  // passive listener (23.24(5): the border ONLY while pinned).
+  // The pinned titles read the scroll: the sheet body (Sheet's own
+  // scroller). The border appears ONLY while pinned (23.24(5)).
   const contentRef = useRef<HTMLDivElement | null>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (state === 'loading') return;
     const root = contentRef.current;
     if (!root) return;
     const body = root.closest('.mds-sheet-body') as HTMLElement | null;
-    if (!body) return;
     const update = () => {
+      if (!body) return;
       const top = body.getBoundingClientRect().top;
       for (const head of root.querySelectorAll<HTMLElement>('.mds-notification-head')) {
         const stuck = body.scrollTop > 0 && head.getBoundingClientRect().top <= top + 1;
@@ -152,15 +130,24 @@ export function NotificationCenter({
       }
     };
     update();
-    body.addEventListener('scroll', update, { passive: true });
+    body?.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
     return () => {
-      body.removeEventListener('scroll', update);
+      body?.removeEventListener('scroll', update);
       window.removeEventListener('resize', update);
     };
   }, [state, items]);
 
   const classes = ['mds-notification-center', className].filter(Boolean).join(' ');
+
+  // ── the SHEET (its only form): «أمس» joins «سابقاً» — the sheet's
+  //    own two-group form.
+  const groups = SHEET_GROUPS.map((key) => ({
+    key,
+    items: items.filter(
+      (item) => (item.mode === 'yesterday' ? 'earlier' : item.mode ?? 'today') === key,
+    ),
+  })).filter((group) => group.items.length > 0);
 
   // §1.23-4: empty — EmptyState with NO button, in the fixed sheet.
   if (state === 'empty') {
@@ -196,7 +183,7 @@ export function NotificationCenter({
         {...(rest as Record<string, unknown>)}
       >
         <div aria-busy="true" className="mds-notification-center-content">
-          {GROUP_KEYS.map((key) => (
+          {SHEET_GROUPS.map((key) => (
             <div className="mds-notification-group" key={key}>
               <div className="mds-notification-head mds-notification-head--skeleton" aria-hidden="true">
                 <Skeleton variant="caption" />
@@ -211,13 +198,6 @@ export function NotificationCenter({
       </Sheet>
     );
   }
-
-  // The groups in the spec's order («اليوم» then «سابقاً»); a group
-  // with no items renders nothing — no header, no surface.
-  const groups = GROUP_KEYS.map((key) => ({
-    key,
-    items: items.filter((item) => (item.mode ?? 'today') === key),
-  })).filter((group) => group.items.length > 0);
 
   return (
     <Sheet

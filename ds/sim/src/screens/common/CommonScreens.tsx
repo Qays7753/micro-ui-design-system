@@ -21,23 +21,25 @@ import {
   ActionBar,
   BackIcon,
   Button,
-  Checkbox,
   ContextBar,
   IconButton,
   InlineBanner,
+  ObjectRow,
   PageHeader,
   Radio,
   Section,
   Sheet,
+  StatusBadge,
   Surface,
   TextField,
+  Toast,
   Well,
 } from '@micro/ds';
 import type { RadioOption } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { SCREEN_NAMES } from '../../texts';
-import { MicroSymbol } from '../../motion/MicroSymbol';
+import { MicroLogo } from '@micro/ds';
 
 /* ── G-01: كيف تريد استعمال Micro؟ ──────────────────────────────────── */
 
@@ -71,11 +73,12 @@ export function UsageChoiceScreen() {
           بصري). */}
       <div className="sim-screen__body">
         <p className="sim-usage-symbol">
-          <MicroSymbol size={28} />
+          {/* MICRO-R6: المكان الساكن — MicroLogo بلا حركة. */}
+          <MicroLogo size={28} />
         </p>
-        <h1 className="sim-entity-title">كيف تريد استعمال Micro؟</h1>
+        <h1 className="sim-entity-title">كيف تريد استعمال مايكرو؟</h1>
         <p className="sim-delivery-empty__line">يمكنك تغيير هذا الاختيار لاحقاً من الإعدادات.</p>
-        <Radio label="استعمال Micro" items={USAGE_OPTIONS} value={choice} onChange={setChoice} />
+        <Radio label="استعمال مايكرو" items={USAGE_OPTIONS} value={choice} onChange={setChoice} />
         <ActionBar label="متابعة" disabled={choice === undefined} onPress={proceed} />
       </div>
     </div>
@@ -84,9 +87,10 @@ export function UsageChoiceScreen() {
 
 /* ── G-02: مسؤولية Micro ────────────────────────────────────────────── */
 
-/** نص المسؤولية (13.1) — كما يظهر للمالك قبل أول حجز. */
+/** نص المسؤولية (13.1) — كما يظهر للمالك قبل أول حجز. (قرار 73و: مايكرو
+ *  بالعربية في كل نص ظاهر — الشعار وحده رمز.) */
 export const RESPONSIBILITY_TEXT =
-  'Micro وسيط يوصل أصحاب المشاريع بالسائقين والموردين. التوصيل والجودة والأسعار اتفاق مباشر بينك وبين الطرف الآخر، وMicro لا يضمنها ولا طرفاً في النزاع. أبلغنا عن أي مشكلة ونتابعها معك.';
+  'مايكرو وسيط يوصل أصحاب المشاريع بالسائقين والموردين. التوصيل والجودة والأسعار اتفاق مباشر بينك وبين الطرف الآخر، ومايكرو لا يضمنها ولا طرفاً في النزاع. أبلغنا عن أي مشكلة ونتابعها معك.';
 
 export function ResponsibilitySheet({ onAgree, onDismiss }: { onAgree: () => void; onDismiss: () => void }) {
   return (
@@ -123,6 +127,14 @@ export function NotificationsSetupScreen() {
   const enabled = state.admin.notificationsEnabled;
   const prevName = SCREEN_NAMES[state.ui.prevScreen ?? 'today'] ?? 'الرئيسية';
   const [asked, setAsked] = useState(false);
+  // R4-34: الإجابة المختارة — راديو لا مربعات اختيار، والسلبية تبقي
+  //  الإرشاد وتوسّعه (كانت تمحو القسم كله لحظة الحاجة إليه).
+  const [answered, setAnswered] = useState<string | undefined>(undefined);
+  // حالة الجهاز الحقيقية (كما في إعدادات التطبيق — R4-8: تُعرض هنا أيضاً).
+  const permission =
+    typeof Notification !== 'undefined' && typeof Notification.permission === 'string'
+      ? Notification.permission
+      : 'default';
 
   return (
     <div className="sim-screen" data-sim-screen-body="notificationsSetup">
@@ -151,35 +163,87 @@ export function NotificationsSetupScreen() {
           </>
         ) : (
           <>
-            {/* الخطوة 2: تجربة الإشعار — إشعار حقيقي يصل المركز. */}
+            {/* الخطوة 2: تجربة الإشعار — R4-8/R2-B9: المحتوى من الأعلى —
+                حالة الجهاز الحقيقية ثم الشرح ثم الفعل، والفراغ إلى نهاية
+                الشاشة لا وسطها (كان ثلثاها صمتاً بين العنوان والزر). */}
             <PageHeader label="جرّب الإشعار" />
-            <p className="sim-delivery-empty__line">سنرسل إشعار تجربة إلى هاتفك.</p>
+            <Surface>
+              <ObjectRow
+                label="الإشعارات"
+                caption={permission === 'granted' ? 'تعمل على هذا الجهاز' : 'الحالة من إعدادات الهاتف'}
+                trailing={
+                  permission === 'granted' ? (
+                    <span className="sim-settings-value">تعمل</span>
+                  ) : (
+                    <StatusBadge tone="waiting" label="مغلقة" />
+                  )
+                }
+              />
+            </Surface>
+            <p className="sim-delivery-empty__line">
+              أرسل إشعار تجربة فيصلك في مركز إشعارات هذا الجهاز — إن وصلك فالإعداد سليم وعملك يوصل إليك.
+            </p>
             <ActionBar
               label="أرسل إشعار تجربة"
               onPress={() => {
                 dispatch({ type: 'admin/testNotification' });
                 setAsked(true);
+                setAnswered(undefined);
               }}
             />
             {asked ? (
               <Section label="هل وصلك الإشعار؟">
-                <Surface>
-                  <div className="sim-rows">
-                    <Checkbox
-                      label="نعم، وصل"
-                      selected
-                      onChange={() => {
-                        /* النجاح يعود إلى عمله (D-05 للسائق). */
-                        dispatch({ type: 'ui/back' });
-                      }}
-                    />
-                    <Checkbox label="لا، لم يصل" selected={false} onChange={() => setAsked(false)} />
-                  </div>
-                </Surface>
-                <p className="sim-form-help">
-                  لم يصل؟ تأكد أن إشعارات المتصفح غير مغلقة من إعدادات الهاتف، ثم حاول مرة أخرى.
-                </p>
+                <Radio
+                  label="اختر إجابتك"
+                  items={[
+                    {
+                      value: 'yes',
+                      label: 'نعم، وصل',
+                      reveal: (
+                        <p className="sim-form-help">تمام — إشعاراتك تعمل، وسنعيدك إلى عملك.</p>
+                      ),
+                    },
+                    {
+                      value: 'no',
+                      label: 'لا، لم يصل',
+                      reveal: (
+                        <>
+                          {/* R4-34: خطوات الإصلاح تبقى ظاهرة مع الإجابة
+                              السلبية وتتوسع — كانت تُمحى بالضبط وقت
+                              الحاجة إليها. */}
+                          <p className="sim-form-help">
+                            افتح إعدادات الهاتف ← التطبيقات ← هذا التطبيق، وتأكد أن الإشعارات تعمل.
+                          </p>
+                          <p className="sim-form-help">
+                            إن كانت تعمل ولم يصل الإشعار، فالمتصفح قد يؤخرها — حاول مرة أخرى الآن.
+                          </p>
+                          <Button
+                            variant="secondary"
+                            size="sm"
+                            onPress={() => {
+                              dispatch({ type: 'admin/testNotification' });
+                              setAnswered(undefined);
+                            }}
+                          >
+                            حاول مرة أخرى
+                          </Button>
+                        </>
+                      ),
+                    },
+                  ]}
+                  value={answered}
+                  onChange={(v) => {
+                    setAnswered(v);
+                    // الإيجابية: Toast نجاح ثم العودة إلى العمل (R4-34).
+                    if (v === 'yes') {
+                      window.setTimeout(() => dispatch({ type: 'ui/back' }), 2200);
+                    }
+                  }}
+                />
               </Section>
+            ) : null}
+            {answered === 'yes' ? (
+              <Toast label="وصلتك التجربة — إشعاراتك تعمل" onDismiss={() => dispatch({ type: 'ui/back' })} />
             ) : null}
           </>
         )}

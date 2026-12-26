@@ -26,12 +26,24 @@ export interface ObjectRowProps extends RowMotionProps {
     leading?: ReactNode | false;
     /** The mark's verification tone when it carries one (23.24(4)). */
     tone?: 'done' | 'waiting';
+    /** ع5 (COMPONENTS-AUDIT-20261225): صف تدميري («سجّل الخروج»،
+     * «احذف الحساب») — العنوان بلون status-problem-fg، كما كان
+     * يرسم في المحاكاة عبر قواعد جانبية (نُقلت إلى المكتبة).
+     * الشكل وحده؛ السلوك يبقى للعينة/التطبيق. */
+    danger?: boolean;
     /** The title: body-strong 16/24 text-primary, one line, ellipsized. A
      *  plain string always; a ReactNode rides it only for a line whose
      *  AMOUNTS hide with the page (batch-2 §1.23: the notification line —
      *  Money nodes inside, the ActivityLog text precedent; a string stays
      *  a string for every other row). */
     label: string | ReactNode;
+    /** البندان 215 و216 (فحص المنسق): نهاية العنوان التي لا تُقص —
+     * الكمية مثل «× 150». الاسم (label) وحده يُقص بـ«…»، وهذه
+     * النهاية تبقى ظاهرة دائمًا على السطر نفسه، وسطر واحد
+     * وارتفاع الصف كما هو. قارئ الشاشة يسمع العنوان كاملًا مرة
+     * واحدة (النهاية تُرى بصريًا منفصلة لكنها داخل النص المسموع
+     * نفسه). نص عادي أو عقدة، بلا افتراضي — الصف كما كان دونها. */
+    labelEnd?: string | ReactNode;
     /** The second line: caption 13/20 text-secondary; must NOT repeat the
      *  title (23.4). A string, or a node when the line carries amounts:
      *  و-2 item 8 lets an amount ride Money inside a sentence (the products

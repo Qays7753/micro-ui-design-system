@@ -61,14 +61,14 @@
 .mds-debt-card-value {
   display: inline-flex;
   align-items: center;
-  gap: var(--mds-space-2xs);
+  gap: var(--mds-space-2);
   /* §8-2/ف18 (القرار 85): the value line (circle + the debt Money) wraps
      UNDER ITSELF under extreme pressure (200% with a >7-khanat amount) —
      the Money drops below the circle INSIDE the end column instead of
      escaping the card's edge; at normal widths nothing wraps. */
   flex-wrap: wrap;
   justify-content: flex-end;
-  row-gap: var(--mds-space-2xs);
+  row-gap: var(--mds-space-2);
 }
 
 .mds-debt-card-circle {
@@ -82,6 +82,14 @@
 
 .mds-debt-card-circle--out {
   color: var(--mds-role-money-out);
+}
+
+/* §6 (القرار 85 — البند 192): hidden amounts — the debt circle beside
+   the amount keeps its shape (filled/hollow) but rests text-secondary;
+   the meaning's color goes with the amount, the shape stays for the
+   color-blind reading (§3). */
+.mds-debt-card--amounts-hidden .mds-debt-card-circle {
+  color: var(--mds-color-text-secondary);
 }
 
 .mds-debt-card-progress {

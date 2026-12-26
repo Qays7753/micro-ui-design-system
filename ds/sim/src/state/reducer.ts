@@ -7,6 +7,7 @@
  */
 import { SIM_TODAY, orderPaid } from '../data';
 import type { Delivery, Debt, Listing, Movement, Order, OrderStatus } from '../data/types';
+import { tipDaysOk } from './inviteEligibility';
 import { initialState, initialTasks, initialUi } from './initial';
 import { TASKS } from '../tasks/tasks';
 import type { SimAction, SimState } from './types';
@@ -15,6 +16,8 @@ import type { OpEffect, RefundChoice } from './manageOps';
 import { collectPay, expense, ownerMoney, transfer } from './ownerForms';
 import type { CollectPayInput, ExpenseInput, NewDebt, OwnerMoneyInput, TransferInput } from './ownerForms';
 import { MARKET_BROWSE_SCREENS } from './types';
+/* البند 212ج: النوع بimport type بدل شرح import() الداخلي. */
+import type { PaymentOccurrence } from './paymentSchedule';
 import { deliveryReducer } from '../delivery/reducer';
 import { marketReducer } from './marketReducer';
 import { occurrencesOf } from './paymentSchedule';
@@ -124,7 +127,7 @@ function withClosedOccurrence(
   // الحارس: دفعة مدفوعة لا تُدفع ثانية (منع التكرار من الحالة).
   if (existing?.state === 'paid') return state;
   void movementIds;
-  const rec: import('./paymentSchedule').PaymentOccurrence = existing
+  const rec: PaymentOccurrence = existing
     ? { ...existing, state: 'paid', linkedMovementId: payMovementId }
     : {
         id: `${occurrence.scheduleId}:${occurrence.dueOn}`,
@@ -519,6 +522,14 @@ export function reducer(state: SimState, action: SimAction): SimState {
         },
       };
     }
+    case 'movement/undo': {
+      /* ك11 (رحلة اسأل §6): «تراجع» يعكس عملية الرحلة الواحدة — الحركة
+       * نفسها تُرفع فتعود الأرصدة كما كانت (فعل واحد، عكس واحد). لا
+       * يمسّ ديناً ولا طلباً: حركات الرحلة بلا ربط. */
+      const m = state.movements.find((x) => x.id === action.id);
+      if (!m || !m.saved) return state;
+      return { ...state, movements: state.movements.filter((x) => x.id !== action.id) };
+    }
     case 'draft/save': {
       // Promoting the unsaved draft (س6: after saving the AskDraftCard the
       // movement joins the data and every balance changes).
@@ -660,7 +671,7 @@ export function reducer(state: SimState, action: SimAction): SimState {
                 ...o,
                 state: 'open' as const,
                 linkedMovementId: null,
-              } as import('./paymentSchedule').PaymentOccurrence)
+              } as PaymentOccurrence)
             : o,
         ),
       };
@@ -670,7 +681,7 @@ export function reducer(state: SimState, action: SimAction): SimState {
       const existing = state.paymentOccurrences.find(
         (o) => o.scheduleId === action.scheduleId && o.dueOn === action.dueOn,
       );
-      const rec: import('./paymentSchedule').PaymentOccurrence = existing
+      const rec: PaymentOccurrence = existing
         ? { ...existing, state: 'skipped' }
         : {
             id: `${action.scheduleId}:${action.dueOn}`,
@@ -1013,7 +1024,7 @@ export function reducer(state: SimState, action: SimAction): SimState {
     case 'delivery/create': {
       const d: SimState['deliveries'][number] = {
         id: nextDeliveryId(state.deliveries),
-        owner: state.project === 'reef' ? 'حلويات بيت الريف' : 'ورشة الياسمين',
+        owner: state.project === 'reef' ? 'حلويات بيت الريف' : 'Zman Greens',
         from: action.input.from,
         to: action.input.to,
         date: action.input.date,
@@ -1466,14 +1477,43 @@ export function reducer(state: SimState, action: SimAction): SimState {
     case 'ask/labelUsed':
       if (state.askLabelUsed) return state;
       return { ...state, askLabelUsed: true };
+    // ── الضغطة الطويلة (القرار 86 — MICRO-ASK-VOICE-1.0 §5/§4-8): حالة
+    //    صوت المضيف — «المضيف يحفظ أن التلميح ظهر. المكتبة لا تخزن». كل
+    //    سطر يسجّل مرة ولا يعود (idempotent كask/labelUsed نفسه).
+    case 'ask/voiceAsked':
+      if (state.askVoice.asked) return state;
+      return { ...state, askVoice: { ...state.askVoice, asked: true } };
+    case 'ask/voiceHintShown':
+      if (state.askVoice.hintDone) return state;
+      return { ...state, askVoice: { ...state.askVoice, hintDone: true } };
+    case 'ask/voiceShortcut':
+      if (state.askVoice.shortcut) return state;
+      return { ...state, askVoice: { ...state.askVoice, shortcut: true } };
     case 'invite/arm':
-      // InviteGate يسلّح عند دخول «مشروعي الآن» (وضع التقييم: كل دخول —
-      // والقواعد الحقيقية: يفحص الأهلية قبل السلاح).
+      // MICRO-R6 §3: اكتمل الهدوء — الحركة تلعب الآن (وضع التقييم
+      // تخطى قواعد اليوم عند البوابة). ومع السلاح تفتح البطاقة إن
+      // كانت أهلها: أول يومين، مرة في اليوم — يومها يُسجّل لحظة
+      // فتحها فلا تعود (r6 §3: تحل محل inviteTip).
       if (state.ui.inviteArmed) return state;
-      return { ...state, ui: { ...state.ui, inviteArmed: true } };
+      const tipNow = tipDaysOk(state.installDay, action.day) && state.tipDay !== action.day;
+      return {
+        ...state,
+        ...(tipNow ? { tipDay: action.day } : {}),
+        ui: { ...state.ui, inviteArmed: true, tipOpen: tipNow },
+      };
     case 'invite/end':
-      // onInviteEnd (لُعبت أو أُلغيت) — «مرة واحدة في اليوم كحد أقصى».
-      return { ...state, lastInviteDay: action.day, ui: { ...state.ui, inviteArmed: false } };
+      // MICRO-R6 §3: onInviteEnd — آخر يوم للدعوة ولحظتها (الثانية بعد
+      // 6 ساعات على الأقل من الأولى).
+      return {
+        ...state,
+        lastInviteDay: action.day,
+        lastInviteAt: action.at ?? Date.now(),
+        ui: { ...state.ui, inviteArmed: false },
+      };
+    case 'tip/dismiss':
+      // MICRO-R6 §3: انقشعت (مدتها أو أي ضغطة) — سجل اليوم يمنع عودتها.
+      if (!state.ui.tipOpen) return state;
+      return { ...state, ui: { ...state.ui, tipOpen: false } };
 
     // ── ح26 «وصل هنا» — المعلّق يُفعّل عند onClosed ويُطفأ عند onLandedEnd ──
     // 2026-12-05 (الدمج الأخير): أوراق الحفظ صارت تفعّل المعلّق من خاصية

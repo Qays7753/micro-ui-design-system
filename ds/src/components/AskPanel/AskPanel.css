@@ -15,28 +15,32 @@
   position: relative;
 }
 
-/* Header: the LEAD cluster (symbol + chip) at the start, the TRAIL group
+/* Header: the LEAD cluster (the chip) at the start, the TRAIL group
    (history then close) at the end — K2.1's two zones. space-between now
-   spaces exactly the two zones, so the symbol can never drift from the
-   chip on a wide row (the old flat 3-item spread did at free space). */
+   spaces exactly the two zones, so the chip never drifts on a wide row.
+   MICRO-ASK-CHAT-1.0 §2.1 (0.20.0): the header's height is
+   size.context-bar (56) — NO logo, NO title, NO line under it. */
 .mds-ask-panel-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--mds-space-8);
-  padding: var(--mds-layout-sheet-padding);
-  padding-block-end: 0;
+  /* §2.1: the 56 floor is the header's WHOLE box — border-box, NO block
+     padding (the 48 trail buttons and the two-line chip center inside
+     the floor: 4 and 10 above/below), the sheet padding carries the
+     INLINE rhythm alone. A 200% font still grows it (a floor, never a
+     ceiling — ك13). */
+  box-sizing: border-box;
+  min-block-size: var(--mds-size-context-bar);
+  padding-inline: var(--mds-layout-sheet-padding);
+  padding-block: 0;
 }
 
-/* The lead cluster: the chip shrinks with its ellipsis (its own
-   min-inline-size: 0) when the row is tight; the symbol never flexes.
-   The symbol-chip gap rides layout.chip-gap — the chip-row token (8),
-   the region's own semantic: it is a chip cluster beside the symbol,
-   not free spacing (ds-dup keeps one identity per component). */
+/* The lead cluster: the chip (its two-line caption mode included)
+   shrinks with its ellipsis when the row is tight. */
 .mds-ask-panel-header-lead {
   display: flex;
   align-items: center;
-  gap: var(--mds-layout-chip-gap);
   min-inline-size: 0;
 }
 
@@ -47,72 +51,15 @@
   flex: none;
 }
 
-/* K2.1 (117): the header's Micro symbol — the screen's FIRST item at the
-   start (rightmost in RTL), beside the chip. Solid body at
-   size.ask-symbol, decorative (aria-hidden; the reader's name stays
-   with the panel's own title, K2.7). */
-.mds-ask-panel-symbol {
-  display: inline-flex;
-  flex: none;
-}
-
-/* K2.2 (117) — the welcome: ONE full cycle on the panel's OPEN, then the
-   symbol rests. The class mounts with the panel («مرة لكل فتح، لا مع كل
-   رسالة» — a re-render never restarts a CSS animation that never
-   changed) and the component retires it on animationend. The welcome
-   pair (900ms) rides inside the symbol-moment budget
-   (motion.brand.first-launch.total = 1000). */
-.mds-ask-panel-symbol--welcome {
-  animation: mds-ask-symbol-welcome
-    var(--mds-motion-brand-welcome-ms) var(--mds-motion-brand-welcome-ease) 1 both;
-}
-
-@keyframes mds-ask-symbol-welcome {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-/* K2.2 (117) — busy rides the header's OWN hook (the busy class the
-   header already paints): its symbol then carries AskThinking's class —
-   the ONE think logic in the codebase (imported with AskThinking's
-   index): the quarter-turn steps at motion.brand.think, and reduced
-   motion the opacity pulse at motion.skeleton.pulse (AskThinking.css's
-   own media rule + the owner's §12-1 dim). The steps(1,end) quarters
-   land only on multiples of 90 at every instant, so busy ending never
-   cuts a step mid-flight: the 4-fold symmetric body rests looking
-   exactly like 0 (K2.2: «يُكمل الخطوة الجارية ثم يسكن. لا قفز»). */
-
-/* The FORCED reduce channel (§3.6 — degrade on either signal): the
-   provider plants data-ds-motion-reduced on an ancestor (the sim's
-   MotionProvider root); the OS channel is the media rule below and
-   AskThinking.css's own media rule for the busy pulse. The welcome
-   never plays under either. */
-[data-ds-motion-reduced='true'] .mds-ask-panel-symbol--welcome {
-  animation: none;
-}
-
-/* K2.2 (117) — reduced motion (the OS channel, BRIEF 23.14): NO
-   rotation — the welcome never starts. */
-@media (prefers-reduced-motion: reduce) {
-  .mds-ask-panel-symbol--welcome {
-    animation: none;
-  }
-}
-
-/* K2.2 (117) — busy under the FORCED reduce channel: AskThinking's own
-   media query covers the OS query; this rule carries the SAME dim
-   (AskThinking's keyframes — still one copy) when the APP forces reduce
-   without the OS. The 3-class selector outweighs the step rule in
-   AskThinking.css, so the busy rotation never survives a forced
-   reduce; the opacity pulse (motion.skeleton.pulse) rides instead. */
-[data-ds-motion-reduced='true'] .mds-ask-panel-header--busy .mds-ask-thinking-symbol {
-  animation: mds-ask-thinking-dim var(--mds-motion-skeleton-pulse) ease-in-out infinite;
-}
+/* MICRO-ASK-CHAT-1.0 §2.1 (0.20.0): «لا شعار، ولا عنوان، ولا خط أسفله»
+   — the header's busy symbol is GONE (the thinking symbol lives in the
+   conversation itself, §2.4: 24 in the answer's first line place). The
+   old welcome rotation and the busy hooks below it retired with it;
+   the landing is the MicroLogo itself (MICRO-R6 §4). */
 
 .mds-ask-panel-close {
   flex: none;
 }
-
 /* The conversation: scrolls alone, contained (§7.1 item 2). K2.3: the
    conversation rides GLUED to the BOTTOM of its area while it FITS —
    and the القرار 74(ب) seat needs the honest DOCUMENT flow the moment
@@ -243,28 +190,86 @@
   pointer-events: none;
 }
 
-/* القرار 75(ز1) — the empty conversation's greeting cluster: the
-   Micro symbol 48 then the app's words in title-section, ONE column at
-   the center (--empty's auto margins seat it), the cluster itself
-   inert (the mark is decorative; the suggestions live in the writing
-   zone). */
+/* MICRO-ASK-CHAT-1.0 §2.2 (0.20.0) — البداية: the landing cluster (the
+   Micro symbol 64 then the app's words in title-screen), ONE column at
+   the conversation's center RAISED SLIGHTLY (§2.2's «وسط المنطقة،
+   مرفوعاً قليلاً» — the raise rides the space scale), the cluster
+   itself inert (the mark is decorative; the suggestions live in the
+   writing zone). The question fits ONE line on 360 (the app's words);
+   nothing clips at 200% — it wraps instead (ك13). */
 .mds-ask-panel-welcome {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--mds-space-16);
+  gap: var(--mds-space-20);
   padding-inline: var(--mds-layout-sheet-padding);
   text-align: center;
+  translate: 0 calc(-1 * var(--mds-space-24));
 }
 
+/* MICRO-R6 §4 — the landing mark: MicroLogo itself at
+   size.ask-landing-symbol (64), painted by its own engine (the
+   verbatim copy); the panel only centers it. It never holds a touch
+   (r6 §5: the press reaches the conversation under it). */
 .mds-ask-panel-welcome-mark {
   display: inline-flex;
   color: var(--mds-color-text-primary);
 }
 
+/* §2.2's moment 2: THEN the question appears (motion.duration.md) —
+   after the start motion's own end (back-at + back — the same numbers
+   the engine's motionEnd('start') reads; no assembled token remains). */
 .mds-ask-panel-welcome-text {
   margin: 0;
   color: var(--mds-color-text-primary);
+  animation: mds-ask-landing-question
+    var(--mds-motion-duration-md) var(--mds-motion-ease-micro)
+    calc(
+      var(--mds-motion-brand-logo-start-back-at-ms)
+      + var(--mds-motion-brand-logo-start-back-ms)
+    )
+    both;
+}
+
+@keyframes mds-ask-landing-question {
+  from {
+    opacity: 0;
+    translate: 0 var(--mds-space-8);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* ك14 (تقليل الحركة): «لا دوران، ولا طيران، ولا انزلاق» — the landing
+   is MicroLogo's own reduced form (the verbatim copy carries it) and
+   the question appears in place; the suggestions' slide rests with the
+   suggestion rules below (both channels already cover them). The
+   FORCED channel (data-ds-motion-reduced on an ancestor — the sim's
+   MotionProvider) and the OS channel both rest the landing's text. */
+[data-ds-motion-reduced='true'] .mds-ask-panel-welcome-text {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-ask-panel-welcome-text {
+    animation: none;
+  }
+}
+
+/* Decision 86 §4-9/§5 — ONE semantic line above the box: the
+   once-in-a-lifetime hint (the host owns the shown-once flag; the
+   library paints while true) or case 9's «اضغط الميكروفون…» standing
+   line. A quiet caption row in text-secondary — the same seat as the
+   suggestions row (the box's own line, above the capsule) with the
+   same space.12 breathing room below it. Measured on the build: the
+   hint wraps to TWO caption lines at 390 and 320 (52px tall — no
+   clipping; the probe scripts-local/probe-j5-voice-measure.py). */
+.mds-ask-panel-voice-notice {
+  margin: 0;
+  padding-block-end: var(--mds-space-12);
+  color: var(--mds-color-text-secondary);
 }
 
 /* القرار 75(ز1) — the empty state's suggestions, ABOVE the box inside
@@ -295,7 +300,6 @@
   scroll-snap-type: x proximity;
   scroll-padding-inline: var(--mds-layout-screen-margin-phone);
   padding-inline-end: calc(var(--mds-layout-chip-gap) + var(--mds-layout-scroll-peek-min));
-  animation: mds-ask-panel-suggestions-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro) both;
 }
 
 .mds-ask-panel-suggestions::-webkit-scrollbar {
@@ -330,7 +334,17 @@
   font-weight: var(--mds-type-label-weight);
   color: var(--mds-color-text-primary);
   -webkit-tap-highlight-color: transparent;
-  animation: mds-ask-panel-suggestions-in var(--mds-motion-duration-sm) var(--mds-motion-ease-micro) both;
+  /* §2.2 moment 3 (0.20.0): «والاقتراحات تنزلق من جهة النهاية إلى
+     مكانها» (motion.duration.lg، وتأخير بين كل اثنين) — the chip slides
+     in from the inline-end side once at the open; the pair delays ride
+     the nth-child rules below. The distance rides the space scale. */
+  animation: mds-ask-suggestion-slide
+    var(--mds-motion-duration-lg) var(--mds-motion-ease-micro) both;
+  --mds-ask-sugg-from: calc(-1 * var(--mds-space-16));
+}
+
+[dir='ltr'] .mds-ask-suggestion {
+  --mds-ask-sugg-from: var(--mds-space-16);
 }
 
 .mds-ask-suggestion:active {
@@ -376,9 +390,71 @@
   color: var(--mds-color-text-secondary);
 }
 
-@keyframes mds-ask-panel-suggestions-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+/* §2.2 moment 3 — the PAIRS' stagger (a delay between every two): the
+   first pair at once, the second after half the xs duration, the third
+   after a whole xs. */
+.mds-ask-panel-suggestions > .mds-ask-suggestion:nth-child(3),
+.mds-ask-panel-suggestions > .mds-ask-suggestion:nth-child(4) {
+  animation-delay: calc(var(--mds-motion-duration-xs) / 2);
+}
+
+.mds-ask-panel-suggestions > .mds-ask-suggestion:nth-child(5),
+.mds-ask-panel-suggestions > .mds-ask-suggestion:nth-child(6) {
+  animation-delay: var(--mds-motion-duration-xs);
+}
+
+@keyframes mds-ask-suggestion-slide {
+  from {
+    opacity: 0;
+    translate: var(--mds-ask-sugg-from) 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* §2.3 (التمرير) — the jump-to-latest arrow: «المستخدم بعيد عن الآخر
+   بأكثر من 160: زر سهم 40 فوق المربع. لا نعيده بالقوة» — a 40 circle
+   (size.bar-button) in the 48 touch pattern (أ17: the touch box stays
+   transparent, the drawn circle rides a positioned ::after, the icon
+   above it), floating at the end side above the writing zone: surface
+   fill + surface-edge hairline + elevation.float so it stands over the
+   passing content and the fade. Pressing scrolls ONE smooth pass to the
+   bottom; nothing else ever forces the scroll back. */
+.mds-ask-panel-jump {
+  position: absolute;
+  inset-block-end: calc(var(--mds-ask-writing-size, 0px) + var(--mds-space-8));
+  inset-inline-end: var(--mds-layout-screen-margin-phone);
+  /* 13.28 (الخامس): a positioned element at layer.content (0) still
+     paints above every non-positioned sibling in the same sheet — the
+     raw 1 was never a layer of its own; now it is the symbol it always
+     meant. */
+  z-index: var(--mds-layer-content);
+}
+
+.mds-ask-panel-jump.mds-icon-button {
+  position: relative;
+  color: var(--mds-color-text-primary);
+}
+
+.mds-ask-panel-jump.mds-icon-button::after {
+  content: '';
+  position: absolute;
+  inset: calc((var(--mds-size-touch-min) - var(--mds-size-bar-button)) / 2);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  box-shadow: var(--mds-elevation-float);
+}
+
+/* The arrow paints above the drawn circle the same way send/stop do
+   above: the ::after rides a later paint rung than every real child
+   (tree order), so the glyph takes the explicit layer.sticky rung
+   (28/F12, the FilterChips precedent). */
+.mds-ask-panel-jump.mds-icon-button svg {
+  position: relative;
+  z-index: var(--mds-layer-sticky);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -393,35 +469,64 @@
   animation: none;
 }
 
-/* The box (K2.5 + 75(ز5)): surface floor, surface-edge hairline,
-   radius.xl, FLOATING — elevation.float over the conversation (it
-   passes under with the short fade); the screen's margins ride the
-   writing area's own padding (layout.sheet-padding = the screen
-   margin floor). One row: the field grows inside, the trailing
-   button glued to the box's bottom end. */
+/* The box (K2.5 + 75(ز5) + §3.1 of the 0.20.0 spec): ONE border —
+   border.field in border-field on the surface floor, radius.signature-
+   outer (28), FLOATING — elevation.float over the conversation (it
+   passes under with the short fade). §3.1's one-line height is
+   size.field (56): the touch row (48) between walls derived from the
+   tokens themselves — (56 − the two hairlines − 48) / 2 each side. The
+   focus answers on the SAME border (no second ring): it turns the
+   role's focus-ring color while the field is touched. */
 .mds-ask-panel-box {
+  --mds-ask-box-pad: calc(
+    (var(--mds-size-field) - 2 * var(--mds-border-field) - var(--mds-size-touch-min)) / 2
+  );
   display: flex;
   align-items: flex-end;
-  gap: var(--mds-space-8);
+  gap: var(--mds-space-4);
   background-color: var(--mds-color-surface);
-  border: var(--mds-border-field) solid var(--mds-color-surface-edge);
-  border-radius: var(--mds-radius-xl);
+  border: var(--mds-border-field) solid var(--mds-color-border-field);
+  border-radius: var(--mds-radius-signature-outer);
   /* القرار 75(ز5): the box FLOATS — elevation.float over the
      conversation that passes under it (K2.5's «بلا ظل» steps aside for
      the decision's own letter: العائم يحمل الظل). */
   box-shadow: var(--mds-elevation-float);
-  padding: var(--mds-space-8);
+  min-block-size: var(--mds-size-field);
+  box-sizing: border-box;
+  padding: var(--mds-ask-box-pad);
 }
 
-/* The composed field: 1 → quality.ask-input-max-lines lines, the
-   growth capped by the line-height token (no JS px math), NO resize
-   handle (the iOS Safari support lint). 16px floor rides type.body. */
+/* §3.1: the focus is the SAME border — role.focus-ring, no second
+   ring anywhere on the composer. */
+.mds-ask-panel-box:focus-within {
+  border-color: var(--mds-role-focus-ring);
+}
+
+/* The composed field (§3.1): ONE line at type.body's own line — the
+   reading margins center it in the touch row (48), so the helper text
+   rides the middle of the box's height (ك1: ±1); the words start at
+   the screen margin (layout.sheet-padding = 20) from the box's edge;
+   growth 1 → quality.ask-input-max-lines lines capped by the line
+   token, NO resize handle (the iOS Safari support lint), no scrollbar
+   painted. The field's own anatomy — the forms' text-field class is
+   NOT borrowed anymore (one border, no inner frame, nothing
+   counter-ruled). */
 .mds-ask-panel-field {
   flex: 1 1 auto;
-  inline-size: 100%;
+  min-inline-size: 0;
   box-sizing: border-box;
-  min-block-size: var(--mds-type-body-line);
-  max-block-size: calc(4 * var(--mds-type-body-line));
+  /* م3 (جولة ما قبل النشر): الحقل نفسه هو هدف اللمس 48 — الحشوة
+     العمودية تركز السطر في أرضية اللمس حيث كانت الهامش (نمط حقل
+     المبلغ نفسه أعلاه)، فالمس 26px فقط من السطر صار لمس الحقل
+     كله، والشكل لم يتغير قيد أنملة (المجموع 48 كما كان). */
+  min-block-size: var(--mds-size-touch-min);
+  max-block-size: calc(3 * var(--mds-type-body-line) + var(--mds-size-touch-min));
+  margin-inline-start: calc(var(--mds-layout-sheet-padding) - var(--mds-ask-box-pad));
+  border: none;
+  background: transparent;
+  padding-block: calc((var(--mds-size-touch-min) - var(--mds-type-body-line)) / 2);
+  padding-inline: 0;
+  color: var(--mds-color-text-primary);
   overflow-y: auto;
   /* stylelint-disable-next-line plugin/no-unsupported-browser-features --
      iOS Safari ignores `resize` (feature flagged): the grip is unwanted
@@ -440,14 +545,17 @@
    the number alone in type.number-lg («فيكبر الرقم»), the unit at the
    row's END in text-secondary. The input is the DISPLAY (readOnly,
    inputmode="none" — the ds AmountKeypad under the box is the entry);
-   the field's press toggles the pad, never opening anything by
-   itself (DECISIONS treatment 4). */
+   pre-0.20.0 item 2: OUR pad opens WITH the amount question itself —
+   the field's touch re-opens it when closed. */
 .mds-ask-panel-amount {
   flex: 1 1 auto;
   display: flex;
   align-items: baseline;
   gap: var(--mds-space-4);
   min-inline-size: 0;
+  /* §3.1: the words start at the screen margin from the box's edge —
+     the same 20 the text field rides. */
+  padding-inline-start: calc(var(--mds-layout-sheet-padding) - var(--mds-ask-box-pad));
 }
 
 .mds-ask-panel-amount-input {
@@ -455,18 +563,37 @@
   min-inline-size: 0;
   /* م3: the field's press opens the keypad — an interactive control, so
      its own box carries the 48 touch floor (the number-lg line is 36;
-     the padding centers the glyphs inside the floor). */
+     the padding centers the glyphs inside the floor — §3.1: the entry
+     text sits in the middle of the box's height, ك1's ±1 rule here
+     too). */
   min-block-size: var(--mds-size-touch-min);
   box-sizing: border-box;
   border: none;
   background: transparent;
-  padding: 0;
+  padding-block: calc((var(--mds-size-touch-min) - var(--mds-type-number-lg-line)) / 2);
+  padding-inline: 0;
   color: var(--mds-color-text-primary);
   text-align: start;
 }
 
 .mds-ask-panel-amount-input::placeholder {
   color: var(--mds-color-text-secondary);
+}
+
+/* Pre-0.20.0 item 3: the focus mark is the ROUNDED BOX's border ALONE.
+   Browsers treat an input's every focus (the touch included) as
+   :focus-visible, so the native outline painted a SHARP rectangle
+   inside the rounded box — a second ring §3.1 never allows. It goes;
+   the box's own :focus-within border (role.focus-ring above) stays the
+   one focus mark, and it REMAINS VISIBLE for the keyboard user too
+   (the flag pattern in the tsx keeps focus on the input). The text
+   field rides the same single-border rule — no second ring anywhere
+   on the composer. */
+.mds-ask-panel-amount-input:focus,
+.mds-ask-panel-amount-input:focus-visible,
+.mds-ask-panel-field:focus,
+.mds-ask-panel-field:focus-visible {
+  outline: none;
 }
 
 .mds-ask-panel-amount-unit {
@@ -495,6 +622,17 @@
   flex: none;
 }
 
+/* §4-9 حالتا 10 و11 (الرفض وعدم الدعم): سطر الحالة الطويل تحت
+   الميكروفون داخل العمود — بلا سقف يحدد المحتوى الأقصى للسطر عرضَ
+   العمود كله فيبتلع حقل الكتابة (0-20px مقيساً على 360 في المختبر
+   والمحاكاة معاً)، وتفقد «المحادثة للكتابة» معناها. السقف نصف
+   المربع فيبقى للحقل النصف الآخر (أرضية 48 محفوظة)، والسطر يلتف
+   تحت الميكروفون. التسجيل يمدّد العمود كاملاً كعادته فوقه فلا
+   يمسّه السقف. */
+.mds-ask-panel-box:not([data-ask-recording]) .mds-ask-panel-actions {
+  max-inline-size: 50%;
+}
+
 /* القرار 74(هـ) — while the inline recording plays, the VoiceInput
    cluster (the wave + «يسجّل» + the clock + its trailing stop) takes
    the FIELD's own place: the textarea steps out of the row (the wave
@@ -510,29 +648,73 @@
   justify-content: flex-end;
 }
 
-/* The K2.5 trailing buttons: mic and stop ride the SAME terracotta
-   fill (Decision 17); send fills brand-signal-text with an on-anchor
-   icon. The 48 touch stays the IconButton's own. */
+/* §3.1 (0.20.0): the composer's trailing action — touch 48, its DRAWN
+   circle size.bar-button (40) inside the box (the أ17/FilterChips
+   pattern: the touch box stays transparent, the drawn circle rides a
+   positioned ::after) — the circle lands 8 from the box's OUTER edge
+   (the derived wall + the inset). The FILL is the composer's three
+   alone (the owner's Decision 2: الإرسال والإيقاف والإنهاء): send and
+   stop here, the recording's ✓ in VoiceInput's own sheet — the mic
+   and the keyboard stay TRANSPARENT circles in text-primary (§3.2:
+   «فارغ: mic، بلا تعبئة، text-primary»). */
 .mds-ask-panel-send.mds-icon-button,
 .mds-ask-panel-stop.mds-icon-button {
+  position: relative;
+}
+
+.mds-ask-panel-send.mds-icon-button::after,
+.mds-ask-panel-stop.mds-icon-button::after {
+  content: '';
+  position: absolute;
+  inset: calc((var(--mds-size-touch-min) - var(--mds-size-bar-button)) / 2);
+  border-radius: var(--mds-radius-full);
   background-color: var(--mds-color-brand-signal-text);
-  border-color: var(--mds-color-brand-signal-text);
 }
 
-.mds-ask-panel-send.mds-icon-button:active,
-.mds-ask-panel-stop.mds-icon-button:active,
-.mds-ask-panel-send.mds-icon-button[data-pressed],
-.mds-ask-panel-stop.mds-icon-button[data-pressed] {
-  /* The terracotta family carries no pressed step (its roles are marks,
-     not actions — F6); the press answers on the rim instead: the border
-     flashes the pressed-on-canvas token. 23.2: a computed change, honest
-     and token-pure. */
-  border-color: var(--mds-role-pressed-on-canvas);
-}
-
+/* The glyph paints above the drawn circle. position: relative ALONE
+   could never win: the ::after is a positioned layer painted AFTER
+   every real child (tree order — the pseudo is the element's last
+   child), so the orange circle covered the glyph and both buttons
+   rendered as an EMPTY circle (FilterChips' repair round documented
+   the same trap, and 28/F12 fixed it there). The explicit
+   layer.sticky rung keeps the glyph on top exactly as raw 1 did, by
+   name — the same precedent IconButton's tile cannot lean on, because
+   its positioned tile is a real child the later-svg trick CAN
+   out-order, while a ::after never can. */
 .mds-ask-panel-send.mds-icon-button svg,
 .mds-ask-panel-stop.mds-icon-button svg {
+  position: relative;
+  z-index: var(--mds-layer-sticky);
   color: var(--mds-color-on-anchor);
+}
+
+/* §3.2: the empty composer's pair — the mic (inside VoiceInput's idle
+   row) and the amount mode's keyboard — transparent circles, the glyph
+   in text-primary. */
+.mds-ask-panel-actions .mds-voice-row > .mds-icon-button,
+.mds-ask-panel-keyboard.mds-icon-button {
+  color: var(--mds-color-text-primary);
+}
+
+/* 23.2 (ds-states بالشريحة): التعطيل لا تبتلعه الدوائر الشفافة — قاعدة
+   اللون أعلاه (خصوصية متساوية متأخرة في المصدر) كانت تلغي لون
+   disabled-fg من IconButton فلا يتغير شيء عند التعطيل (المخالفة
+   القائمة «رجوع إلى الكتابة» و«ابدأ التسجيل» في مختبر main). هنا
+   يعود لون التعطيل فوقها، والإرسال/الإيقاف كذلك: دائرة disabled-bg
+   ومحرف disabled-fg (المحرف كان مثبتًا على on-anchor فوق التوريث). */
+.mds-ask-panel-actions .mds-voice-row > .mds-icon-button:disabled,
+.mds-ask-panel-keyboard.mds-icon-button:disabled {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-ask-panel-send.mds-icon-button:disabled::after,
+.mds-ask-panel-stop.mds-icon-button:disabled::after {
+  background-color: var(--mds-color-disabled-bg);
+}
+
+.mds-ask-panel-send.mds-icon-button:disabled svg,
+.mds-ask-panel-stop.mds-icon-button:disabled svg {
+  color: var(--mds-color-disabled-fg);
 }
 
 /* K2.1 presentation="screen" (A6): the ask SHEET becomes the full-screen

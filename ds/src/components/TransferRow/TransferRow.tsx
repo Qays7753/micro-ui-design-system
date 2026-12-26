@@ -95,6 +95,10 @@ export function TransferRow({
        divider's lead (44 + gap) can follow it in CSS; the circle 28
        lead is the default (القرار 85 §3). */
     mark !== undefined ? 'mds-transfer-row--with-mark' : '',
+    /* §6 (القرار 85 — البند 192): hidden amounts — the transfer circle
+       keeps its composite shape but rests gray like every meaning's
+       color. */
+    hiddenForReader ? 'mds-transfer-row--amounts-hidden' : '',
     className,
   ]
     .filter(Boolean)
@@ -141,12 +145,16 @@ export function TransferRow({
       )}
       <span className="mds-object-row-text">
         <span className="mds-object-row-title mds-type-body-strong">
-          {/* One line, ellipsized from the END: the first fund name stays
-              whole (§2.2 item 6) — direction-aware overflow. */}
+          {/* ع2 (فحص المكوّنات 25/12/2026): الاسمان كاملان دائماً — على 360
+              بسطر واحد، وإن ضاق السطر على 320 ينزل اسم الصندوق الثاني إلى
+              سطر تحته كاملاً (الالتفاف لا القص). «…» ملاذ أخير وحده: اسم
+              أطول من سطر كامل — كل اسم في صنفه الخاص كي يلتف كوحدة
+              (الاتجاه مدرك من النهاية: المحطة الأولى تبقى كاملة، §2.2
+              بند 6). */}
           <span className="mds-transfer-row-route">
-            {from}
+            <span className="mds-transfer-row-from">{from}</span>
             <span className="mds-transfer-row-arrow" aria-hidden="true">{t('transfer.arrow')}</span>
-            {to}
+            <span className="mds-transfer-row-to">{to}</span>
           </span>
         </span>
         {caption ? <span className="mds-object-row-caption mds-type-caption">{caption}</span> : null}

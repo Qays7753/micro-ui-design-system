@@ -8,4 +8,4 @@
  * 27/11/2026 (BATCH2-SPECS-ADDENDUM §5) — the version date is the build
  * date, not the sim calendar.
  */
-export const SIM_VERSION = '0.17.1 · 17/12/2026';
+export const SIM_VERSION = '0.20.2 · 26/12/2026';

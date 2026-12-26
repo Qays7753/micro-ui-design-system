@@ -1,0 +1,314 @@
+/**
+ * base.css — global element defaults (BRIEF 23.24 + 27). Hand-written; every
+ * design value comes from tokens.css as var(--mds-*); no raw hex/px/ms.
+ */
+
+:root {
+  /* BRIEF 23.24(12): never let browsers flip to a dark scheme. */
+  color-scheme: light;
+}
+
+html {
+  /* BRIEF 23.24(13): no automatic text inflation on rotate. */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--mds-font-text);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+  color: var(--mds-color-text-primary);
+  background-color: var(--mds-color-canvas);
+}
+
+button,
+[role='button'] {
+  /* BRIEF 27.1: the touch highlight is replaced by the pressed state (23.2). */
+  -webkit-tap-highlight-color: transparent;
+  /* BRIEF 27.2: remove double-tap delay. */
+  touch-action: manipulation;
+  /* BRIEF 27.2: labels are not selectable text. */
+  user-select: none;
+}
+
+/* BRIEF 27.11 / 23.2: the focus ring is keyboard-only. */
+:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+/* The K6 object mark circle (ت6, Decision 48; reused verbatim by the
+   category tiles — Decision 55's «الدائرة نفسها»): a size.empty-mark
+   round brand-signal-tint disc with the icon riding in
+   brand-signal-text (the K6 contrast pair, F7/F8). One owner here —
+   EmptyState's mark and QuickActions' category tile icon keep only
+   their own svg sizing (ds-dup). */
+.mds-mark-circle {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--mds-size-empty-mark);
+  height: var(--mds-size-empty-mark);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-brand-signal-tint);
+  color: var(--mds-color-brand-signal-text);
+}
+
+/* The number-lg type quartet (BRIEF 23.8/23.6): shared by Money--lg and
+   HeroSurface's long-number drop so component CSS keeps no duplicated
+   type blocks (ds-dup). */
+.mds-media-fill {
+  /* The shared 4:3 photo fill: absolute, all edges, cover crop — used by
+     the listing figure and the evidence photo (ds-dup: one owner). */
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.mds-truncate {
+  /* The one-line ellipsis quartet — shared on purpose (ds-dup: one owner
+     in base.css next to the .mds-type-* utilities). */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.mds-number-lg {
+  font-family: var(--mds-type-number-lg-font);
+  font-size: var(--mds-type-number-lg-size);
+  line-height: var(--mds-type-number-lg-line);
+  font-weight: var(--mds-type-number-lg-weight);
+  /* DIAGNOSIS #47 (ل10.3): the large numbers are MONEY — equal-width
+     digits so the columns align across rows (FundCard's balance and
+     DebtSummary's two readings ride Money lg through this shared class;
+     the md sizes already carry it on Money's own root). The token is
+     tabular-nums (BRIEF 27.8/29.3-د9's own rule, wrapper-level too). */
+  font-variant-numeric: var(--mds-font-numeric);
+}
+
+/* The caption type trio (BRIEF 23.x): shared by Tile, ObjectRow and
+   ObjectCard second lines (ds-dup). */
+.mds-type-micro {
+  font-family: var(--mds-type-micro-font);
+  font-size: var(--mds-type-micro-size);
+  line-height: var(--mds-type-micro-line);
+}
+
+.mds-type-caption {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+}
+
+/* The amount-row quartet: shared by ObjectRow and ObjectCard values. */
+.mds-type-amount-row {
+  font-family: var(--mds-type-amount-row-font);
+  font-size: var(--mds-type-amount-row-size);
+  line-height: var(--mds-type-amount-row-line);
+  font-weight: var(--mds-type-amount-row-weight);
+}
+
+/* The display-hero quartet (BRIEF 23.8): shared by HeroSurface and
+   Metric (ds-dup). */
+.mds-type-display-hero {
+  font-family: var(--mds-type-display-hero-font);
+  font-size: var(--mds-type-display-hero-size);
+  line-height: var(--mds-type-display-hero-line);
+  font-weight: var(--mds-type-display-hero-weight);
+}
+
+/* The label trio (BRIEF 23.x): shared by Metric labels and Tile headers
+   (ds-dup). Weight varies by consumer (500 both, per 23.8/23.9). */
+.mds-type-label {
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+}
+
+/* The title-section quartet (BRIEF 23.x): shared by Section titles and
+   Sheet headers (ds-dup). */
+.mds-type-title-section {
+  font-family: var(--mds-type-title-section-font);
+  font-size: var(--mds-type-title-section-size);
+  line-height: var(--mds-type-title-section-line);
+  font-weight: var(--mds-type-title-section-weight);
+}
+
+/* خ6 (لوحة المؤشرات §3.8): رباعية عنوان البطاقة — الفئة كانت تُستعمل
+   في InsightCard وStatement وChartCard وProjectSwitcher بلا تعريف لها
+   في المكتبة، فالعناوين والمجاميع تظهر بحجم الجسم العادي 16 بلا وزن.
+   التعريف كما في رموزها: 18/26 بوزن 600. */
+.mds-type-title-card {
+  font-family: var(--mds-type-title-card-font);
+  font-size: var(--mds-type-title-card-size);
+  line-height: var(--mds-type-title-card-line);
+  font-weight: var(--mds-type-title-card-weight);
+}
+
+/* The body-strong quartet (BRIEF 23.x): shared by ObjectRow titles and
+   ProjectSwitcher names (ds-dup). */
+.mds-type-body-strong {
+  font-family: var(--mds-type-body-strong-font);
+  font-size: var(--mds-type-body-strong-size);
+  line-height: var(--mds-type-body-strong-line);
+  font-weight: var(--mds-type-body-strong-weight);
+}
+
+/* The label-strong quartet (BRIEF 23.x): shared by PageHeader collapsed
+   titles, SegmentedControl selected labels and FilterChips (ds-dup). */
+.mds-type-label-strong {
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+}
+
+/* The caption-strong quartet (BRIEF 23.x): the bold caption of the field
+   error lines (ChoiceGrid/DateLine/NameField/ReviewCard/LineItemRow, the
+   C-08 pattern), the collapsed ReviewCard result and the chart links
+   (ds-dup: one owner here, the components keep only their extras). */
+.mds-type-caption-strong {
+  font-family: var(--mds-type-caption-strong-font);
+  font-size: var(--mds-type-caption-strong-size);
+  line-height: var(--mds-type-caption-strong-line);
+  font-weight: var(--mds-type-caption-strong-weight);
+}
+
+/* The body trio (BRIEF 23.x): the default reading rhythm — shared by the
+   suggestion-row values and the locked quantity text (ds-dup). */
+.mds-type-body {
+  font-family: var(--mds-type-body-font);
+  font-size: var(--mds-type-body-size);
+  line-height: var(--mds-type-body-line);
+}
+
+/* The field error-line row (C-08): the 16 bold error icon + the bold
+   caption at field-to-help under a field, in status-problem-fg — the one
+   pattern every MB5 field family draws (ds-dup: one owner here; a
+   component adds only its own extras, e.g. LineItemRow's row padding). */
+.mds-field-error-row {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  margin-block-start: var(--mds-layout-field-to-help);
+  color: var(--mds-color-status-problem-fg);
+}
+
+/* The visually hidden REAL input of custom controls (Checkbox, Radio,
+   Toggle — plan rule 4-7: a repeated pattern lives once, here): hairline
+   sized and transparent, still focusable and fully functional for the
+   keyboard and the a11y tree. Focus rings ride the custom visual via
+   .mds-<control>-input:focus-visible + … rules in the component sheets. */
+.mds-sr-input {
+  position: absolute;
+  width: var(--mds-border-hairline);
+  height: var(--mds-border-hairline);
+  margin: 0;
+  opacity: 0;
+}
+
+/* The control row anatomy (BRIEF 23.x row-plain): shared by Radio rows and
+   the Toggle row (Checkbox keeps its own start-aligned variant — it rides
+   .mds-control-row and overrides alignment). */
+.mds-control-row {
+  display: flex;
+  align-items: center;
+  min-height: var(--mds-size-row-plain);
+  padding-inline: var(--mds-layout-row-padding-inline);
+  padding-block: var(--mds-layout-row-line-gap);
+  box-sizing: border-box;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* The label column inside a control row: shared by Checkbox, Radio and
+   Toggle text blocks. Radio/Checkbox addendum references: the circle /
+   the box, «then 12, then the label» — the control→text gap is
+   --mds-space-12 (the old --mds-space-3 never existed on the ladder, so
+   the margin computed 0 and the option text sat glued to the circle and
+   the square). Toggle overrides it to 0: its anatomy starts the label at
+   the row's own padding and puts the switch at the end (addendum §1.7). */
+.mds-control-text {
+  display: flex;
+  flex-direction: column;
+  margin-inline-start: var(--mds-space-12);
+  min-width: 0;
+}
+
+/* The disabled treatment of a field input (BRIEF 23.2), shared by TextField
+   and TextArea (later fields join it): components put .mds-field-input on
+   the input element and .mds-field--disabled on the field root. */
+.mds-field--disabled .mds-field-input {
+  background-color: var(--mds-color-disabled-bg);
+  color: var(--mds-color-disabled-fg);
+  border-color: var(--mds-color-disabled-bg);
+  cursor: default;
+}
+
+/* The field root anatomy (BRIEF 9.3/ADDENDUM §1.2): the label column with
+   the label-to-field gap, the field's min width, and the
+   fills-its-container width (1.7 kh9) — shared by TextField and TextArea
+   (ds-dup, plan rule 4-7). */
+.mds-field {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--mds-layout-label-to-field);
+  min-width: var(--mds-size-textfield-min-width);
+  inline-size: 100%;
+}
+
+/* The display-only picker field (BATCH2-SPECS §1.9 + ADDENDUM §3.3, the
+   shared anatomy — ds-dup, plan rule 4-7): TimePicker and DurationPicker
+   render a TextField-look TRIGGER (a real button riding the
+   .mds-text-field-input class) with the clear IconButton at its end. The
+   row, the box layout, the press/focus/disabled treatments, and the
+   sheet's centered head live HERE once; the pickers own only their own
+   grids and words. */
+.mds-picker-field-row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  width: 100%;
+}
+
+.mds-picker-field-box {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+  cursor: pointer;
+  text-align: start;
+  font-family: inherit;
+}
+
+.mds-picker-field-box:active,
+.mds-picker-field-box[data-pressed],
+.mds-picker-field-box--pressed {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-picker-field-box:focus-visible {
+  border-color: var(--mds-color-brand-text);
+  border-width: var(--mds-border-field-focus);
+  box-shadow: 0 0 0 var(--mds-border-field-focus-halo) var(--mds-role-field-focus-halo);
+  outline: none;
+}
+
+.mds-picker-field-box:disabled {
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
+.mds-picker-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: var(--mds-space-8);
+}

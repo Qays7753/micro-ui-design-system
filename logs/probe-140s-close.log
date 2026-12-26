@@ -1,0 +1,86 @@
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+  chromium owner v320 f100 marketCategory: reached=True hscroll=0 titleClip=0
+  chromium owner v320 f100 marketResults: reached=True hscroll=0 titleClip=0
+  chromium owner v320 f100 market: reached=True hscroll=0
+  chromium owner v320 f100 movements: reached=True hscroll=0
+  chromium owner v320 f100 marketListing: reached=True hscroll=0
+  chromium owner v320 f100 settingsAccount: reached=True hscroll=0
+  chromium owner v320 f200 marketCategory: reached=True hscroll=0 titleClip=0
+  chromium owner v320 f200 marketResults: reached=True hscroll=0 titleClip=0
+  chromium owner v320 f200 market: reached=True hscroll=0
+  chromium owner v320 f200 movements: reached=True hscroll=0
+  chromium owner v320 f200 marketListing: reached=True hscroll=0
+  chromium owner v320 f200 settingsAccount: reached=True hscroll=0
+  chromium owner v360 f100 marketCategory: reached=True hscroll=0 titleClip=0
+  chromium owner v360 f100 marketResults: reached=True hscroll=0 titleClip=0
+  chromium owner v360 f100 market: reached=True hscroll=0
+  chromium owner v360 f100 movements: reached=True hscroll=0
+  chromium owner v360 f100 marketListing: reached=True hscroll=0
+  chromium owner v360 f100 settingsAccount: reached=True hscroll=0
+  chromium owner v360 f200 marketCategory: reached=True hscroll=0 titleClip=0
+  chromium owner v360 f200 marketResults: reached=True hscroll=0 titleClip=0
+  chromium owner v360 f200 market: reached=True hscroll=0
+  chromium owner v360 f200 movements: reached=False
+  chromium owner v360 f200 marketListing: reached=True hscroll=0
+  chromium owner v360 f200 settingsAccount: reached=True hscroll=0
+  chromium guest v320 f100 marketCategory: reached=True hscroll=0 titleClip=0
+  chromium guest v320 f200 marketCategory: reached=True hscroll=0 titleClip=0
+  chromium guest v360 f100 marketCategory: reached=True hscroll=0 titleClip=0
+  chromium guest v360 f200 marketCategory: reached=True hscroll=0 titleClip=0
+  chromium driver v320 f100 settingsAccount: reached=True hscroll=0
+  chromium driver v320 f200 settingsAccount: reached=True hscroll=0
+  chromium driver v360 f100 settingsAccount: reached=True hscroll=0
+  chromium driver v360 f200 settingsAccount: reached=True hscroll=0
+  chromium reviewer v320 f100 settingsAccount: reached=True hscroll=0
+  chromium reviewer v320 f200 settingsAccount: reached=True hscroll=0
+  chromium reviewer v360 f100 settingsAccount: reached=True hscroll=0
+  chromium reviewer v360 f200 settingsAccount: reached=True hscroll=0
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+  webkit owner v320 f100 marketCategory: reached=True hscroll=0 titleClip=0
+  webkit owner v320 f100 marketResults: reached=True hscroll=0 titleClip=0
+  webkit owner v320 f100 market: reached=True hscroll=0
+  webkit owner v320 f100 movements: reached=True hscroll=0
+  webkit owner v320 f100 marketListing: reached=True hscroll=0
+  webkit owner v320 f100 settingsAccount: reached=True hscroll=0
+  webkit owner v320 f200 marketCategory: reached=True hscroll=0 titleClip=0
+  webkit owner v320 f200 marketResults: reached=True hscroll=0 titleClip=0
+  webkit owner v320 f200 market: reached=True hscroll=0
+  webkit owner v320 f200 movements: reached=True hscroll=0
+  webkit owner v320 f200 marketListing: reached=True hscroll=0
+  webkit owner v320 f200 settingsAccount: reached=True hscroll=0
+  webkit owner v360 f100 marketCategory: reached=True hscroll=0 titleClip=0
+  webkit owner v360 f100 marketResults: reached=True hscroll=0 titleClip=0
+  webkit owner v360 f100 market: reached=True hscroll=0
+  webkit owner v360 f100 movements: reached=True hscroll=0
+  webkit owner v360 f100 marketListing: reached=True hscroll=0
+  webkit owner v360 f100 settingsAccount: reached=True hscroll=0
+  webkit owner v360 f200 marketCategory: reached=True hscroll=0 titleClip=0
+  webkit owner v360 f200 marketResults: reached=True hscroll=0 titleClip=0
+  webkit owner v360 f200 market: reached=True hscroll=0
+  webkit owner v360 f200 movements: reached=True hscroll=0
+  webkit owner v360 f200 marketListing: reached=True hscroll=0
+  webkit owner v360 f200 settingsAccount: reached=True hscroll=0
+  webkit guest v320 f100 marketCategory: reached=True hscroll=0 titleClip=0
+  webkit guest v320 f200 marketCategory: reached=True hscroll=0 titleClip=0
+  webkit guest v360 f100 marketCategory: reached=True hscroll=0 titleClip=0
+  webkit guest v360 f200 marketCategory: reached=True hscroll=0 titleClip=0
+  webkit driver v320 f100 settingsAccount: reached=True hscroll=0
+  webkit driver v320 f200 settingsAccount: reached=True hscroll=0
+  webkit driver v360 f100 settingsAccount: reached=True hscroll=0
+  webkit driver v360 f200 settingsAccount: reached=True hscroll=0
+  webkit reviewer v320 f100 settingsAccount: reached=True hscroll=0
+  webkit reviewer v320 f200 settingsAccount: reached=True hscroll=0
+  webkit reviewer v360 f100 settingsAccount: reached=True hscroll=0
+  webkit reviewer v360 f200 settingsAccount: reached=True hscroll=0
+WROTE /home/z/my-project/reports/review-phone/probe-140s-close.json
+VERDICT: {"140_cases": 24, "140_bad": [], "141_cases": 24, "141_bad": [], "142_bad": [], "142_heads": 160, "143a_bad": [], "143a_heads": 84, "143b_bad": [], "143b_cases": 8, "144_bad": [], "144_ends": 84}
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+  chromium v320 f200: ends=20 found=True maxEscape=0.0 clipped=0 slotOvers=0
+  chromium v320 f100: ends=20 found=True maxEscape=0.0 clipped=0 slotOvers=0
+  chromium v360 f100: ends=20 found=True maxEscape=0.0 clipped=0 slotOvers=0
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+  webkit v320 f200: ends=20 found=True maxEscape=0.0 clipped=0 slotOvers=0
+  webkit v360 f200: ends=20 found=True maxEscape=0.0 clipped=0 slotOvers=0
+  webkit v320 f100: ends=20 found=True maxEscape=0.0 clipped=0 slotOvers=0
+  webkit v360 f100: ends=20 found=True maxEscape=0.0 clipped=0 slotOvers=0
+WROTE /home/z/my-project/reports/review-phone/probe-144-target.json

@@ -1,0 +1,136 @@
+{
+ "chromium/w360": {
+  "sentence": "دخل هذا الأسبوع 294.750 د د، أقل بـ 5% من الأسبوع الماضي.",
+  "computed": [
+   {
+    "classes": "mds-ask-computed-value mds-type-number-lg mds-ask-computed-value--in",
+    "fontSize": "16px",
+    "fontFamily": "\"IBM Plex Sans Arabic\", \"MDS Fallback Te",
+    "chars": [
+     {
+      "ch": "2",
+      "x": 266.7,
+      "w": 9.7
+     },
+     {
+      "ch": "9",
+      "x": 276.3,
+      "w": 9.7
+     },
+     {
+      "ch": "4",
+      "x": 286,
+      "w": 9.7
+     },
+     {
+      "ch": ".",
+      "x": 295.7,
+      "w": 4.3
+     },
+     {
+      "ch": "7",
+      "x": 300,
+      "w": 9.7
+     },
+     {
+      "ch": "5",
+      "x": 309.7,
+      "w": 9.7
+     },
+     {
+      "ch": "0",
+      "x": 319.3,
+      "w": 9.7
+     },
+     {
+      "ch": "د",
+      "x": 332.7,
+      "w": 7.3
+     }
+    ],
+    "text": "294.750 د"
+   }
+  ],
+  "doubledD": true,
+  "sentenceBdis": [
+   {
+    "text": "294.750 د",
+    "dir": "ltr"
+   },
+   {
+    "text": "5",
+    "dir": "ltr"
+   }
+  ],
+  "verdict": "FAIL: unit at x=[332.7] is NOT left of first digit x=266.7",
+  "pageErrors": [],
+  "shot": "/home/z/my-project/micro-ui/logs/a5-ask-unit/shots/chromium-before-w360.webp"
+ },
+ "chromium/w320": {
+  "sentence": "دخل هذا الأسبوع 294.750 د د، أقل بـ 5% من الأسبوع الماضي.",
+  "computed": [
+   {
+    "classes": "mds-ask-computed-value mds-type-number-lg mds-ask-computed-value--in",
+    "fontSize": "16px",
+    "fontFamily": "\"IBM Plex Sans Arabic\", \"MDS Fallback Te",
+    "chars": [
+     {
+      "ch": "2",
+      "x": 226.7,
+      "w": 9.7
+     },
+     {
+      "ch": "9",
+      "x": 236.3,
+      "w": 9.7
+     },
+     {
+      "ch": "4",
+      "x": 246,
+      "w": 9.7
+     },
+     {
+      "ch": ".",
+      "x": 255.7,
+      "w": 4.3
+     },
+     {
+      "ch": "7",
+      "x": 260,
+      "w": 9.7
+     },
+     {
+      "ch": "5",
+      "x": 269.7,
+      "w": 9.7
+     },
+     {
+      "ch": "0",
+      "x": 279.3,
+      "w": 9.7
+     },
+     {
+      "ch": "د",
+      "x": 292.7,
+      "w": 7.3
+     }
+    ],
+    "text": "294.750 د"
+   }
+  ],
+  "doubledD": true,
+  "sentenceBdis": [
+   {
+    "text": "294.750 د",
+    "dir": "ltr"
+   },
+   {
+    "text": "5",
+    "dir": "ltr"
+   }
+  ],
+  "verdict": "FAIL: unit at x=[292.7] is NOT left of first digit x=226.7",
+  "pageErrors": [],
+  "shot": "/home/z/my-project/micro-ui/logs/a5-ask-unit/shots/chromium-before-w320.webp"
+ }
+}

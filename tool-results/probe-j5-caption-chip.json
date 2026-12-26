@@ -1,0 +1,94 @@
+{
+  "chromium": {
+    "capClass": "mds-ask-context-chip mds-ask-context-chip--caption",
+    "label": {
+      "size": "14px",
+      "line": "20px",
+      "weight": "600",
+      "color": "rgb(16, 23, 25)"
+    },
+    "caption": {
+      "size": "12px",
+      "line": "16px",
+      "weight": "400",
+      "color": "rgb(91, 102, 108)",
+      "text": "من: مشروعي الآن"
+    },
+    "geometry": {
+      "labelY": 372.09375,
+      "captionY": 392.09375,
+      "captionBelow": true,
+      "sameStart": true,
+      "chipH": 36
+    },
+    "caretSize": {
+      "w": 16,
+      "h": 16
+    },
+    "oneLine": {
+      "weight": "500",
+      "size": "14px",
+      "caret": 14,
+      "aria": "تسأل عن: المالية · ورشة الياسمين للخياطة · مالك"
+    },
+    "capAria": null,
+    "hero": {
+      "sampleHero": {
+        "size": "16px",
+        "weight": "600",
+        "hasClass": true
+      },
+      "cardValue": {
+        "size": "28px",
+        "weight": "500",
+        "klass": "mds-money mds-money--lg mds-number-lg"
+      }
+    }
+  },
+  "webkit": {
+    "capClass": "mds-ask-context-chip mds-ask-context-chip--caption",
+    "label": {
+      "size": "14px",
+      "line": "20px",
+      "weight": "600",
+      "color": "rgb(16, 23, 25)"
+    },
+    "caption": {
+      "size": "12px",
+      "line": "16px",
+      "weight": "400",
+      "color": "rgb(91, 102, 108)",
+      "text": "من: مشروعي الآن"
+    },
+    "geometry": {
+      "labelY": 372.09375,
+      "captionY": 392.09375,
+      "captionBelow": true,
+      "sameStart": true,
+      "chipH": 36
+    },
+    "caretSize": {
+      "w": 16,
+      "h": 16
+    },
+    "oneLine": {
+      "weight": "500",
+      "size": "14px",
+      "caret": 14,
+      "aria": "تسأل عن: المالية · ورشة الياسمين للخياطة · مالك"
+    },
+    "capAria": null,
+    "hero": {
+      "sampleHero": {
+        "size": "16px",
+        "weight": "600",
+        "hasClass": true
+      },
+      "cardValue": {
+        "size": "28px",
+        "weight": "500",
+        "klass": "mds-money mds-money--lg mds-number-lg"
+      }
+    }
+  }
+}

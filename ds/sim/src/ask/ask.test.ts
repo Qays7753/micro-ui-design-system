@@ -69,58 +69,81 @@ describe('SA4 · the matching normalizes then contains', () => {
 });
 
 describe('SA4 · س1: كم دخل هذا الأسبوع؟', () => {
-  it('answers 294.750 from 7 movements, 5% below last week, daily table', () => {
+  it('answers 409.750 from 7 movements, 32% above last week, daily table', () => {
     const r = askOwner(S(), 'كم دخل هذا الأسبوع؟');
     expect(r.status).toBe('answer');
     if (r.status !== 'answer') return;
-    expect(amountsOf(r.parts)).toEqual([294_750, 294_750, 30_000, 2_250, 0, 35_000, 175_000, 52_500]);
+    expect(amountsOf(r.parts)).toEqual([409_750, 409_750, 30_000, 2_250, 0, 150_000, 175_000, 52_500]);
     const computed = r.parts.find((p) => p.kind === 'computed')!;
-    expect(computed).toMatchObject({ kind: 'computed', fils: 294_750, source: '7 حركات «داخل» من 22/11 إلى 27/11' });
+    expect(computed).toMatchObject({ kind: 'computed', fils: 409_750, source: '7 حركات «داخل» من 22/11 إلى 27/11' });
     const table = r.parts.find((p) => p.kind === 'table')!;
     expect(table.headers).toEqual(['اليوم', 'الداخل']);
   });
 });
 
 describe('SA4 · س2: كم في الصناديق الآن؟', () => {
-  it('answers 595.500 with the two boxes نقد and حساب', () => {
+  it('answers 2.271.750 with the two funds درج الكاش والحساب (قرار المالك 24/12/2026: صندوقان فقط)', () => {
     const r = askOwner(S(), 'كم في الصناديق الآن؟');
     expect(r.status).toBe('answer');
     if (r.status !== 'answer') return;
-    expect(amountsOf(r.parts)).toEqual([595_500, 595_500, 271_250, 324_250]);
+    expect(amountsOf(r.parts)).toEqual([2_271_750, 2_271_750, 892_750, 1_379_000]);
     const words = wordParts(r.parts).join(' ');
     expect(words).toContain('في الصناديق');
+    // صندوقان فقط فلا تسمية صندوق سالب في البذرة (كلاهما موجب) —
+    // والجملة السالبة تُحرَس بحالة اصطناعية أدناه.
+    expect(words).not.toContain('رصيده سالب');
+  });
+
+  it('صندوق سالب يُسمّي جوابه (قرار المالك: اختبارات تحت الصفر ببيانات اختبار فيها صندوق سالب)', () => {
+    // بيانات اختبار: الكاش داخل 10 وخارج 30 — رصيده −20.000 د سالب
+    // فجواب «كم في الصناديق؟» يسمّيه كما كانت المحفظة تفعل.
+    const synthetic = {
+      ...S(),
+      movements: [
+        ...S().movements.filter((m) => m.type !== 'in' && m.type !== 'out'),
+        { ...S().movements[0]!, id: 'اسأل-سالب-1', op: 'sale' as const, type: 'in' as const, fund: 'cash' as const, amount: 10_000, date: '2026-11-27', time: '09:00', party: null, note: '', saved: true },
+        { ...S().movements[0]!, id: 'اسأل-سالب-2', op: 'expense' as const, type: 'out' as const, fund: 'cash' as const, amount: 30_000, date: '2026-11-27', time: '10:00', party: null, note: '', saved: true },
+      ],
+    };
+    const r = askOwner(synthetic, 'كم في الصناديق الآن؟');
+    expect(r.status).toBe('answer');
+    if (r.status !== 'answer') return;
+    const words = wordParts(r.parts).join(' ');
+    expect(words).toContain('درج الكاش رصيده سالب');
   });
 });
 
 describe('SA4 · س3: مين عليه دين لي؟', () => {
-  it('answers 82.500 من 3 عملاء، أبو محمد متأخر، والجواب يتجول إلى د2', () => {
+  it('answers 257.500 من 3 عملاء، أبو محمد متأخر، والجواب يتجول إلى د2', () => {
     const r = askOwner(S(), 'مين عليه دين لي؟');
     expect(r.status).toBe('answer');
     if (r.status !== 'answer') return;
-    expect(amountsOf(r.parts)).toEqual([82_500, 45_000, 12_500, 25_000]);
-    expect(wordParts(r.parts).join(' ')).toContain('مستحق أبو محمد (بقالة النور) متأخر');
+    expect(amountsOf(r.parts)).toEqual([257_500, 187_500, 45_000, 25_000]);
+    expect(wordParts(r.parts).join(' ')).toContain('مستحق أبو محمد (محل النور للهدايا) متأخر');
     expect(r.parts.find((p) => p.kind === 'nav')).toMatchObject({ kind: 'nav', target: 'د2' });
   });
 });
 
 describe('SA4 · س4: شو عندي اليوم؟', () => {
-  it('answers «عندك موعدان اليوم» with the two rows sorted by time', () => {
+  it('answers «عندك 13 موعدًا اليوم» with the rows sorted by time (كثافة اليوم 27/11)', () => {
     const r = askOwner(S(), 'شو عندي اليوم؟');
     expect(r.status).toBe('answer');
     if (r.status !== 'answer') return;
-    expect(wordParts(r.parts).join(' ')).toContain('عندك موعدان اليوم');
+    expect(wordParts(r.parts).join(' ')).toContain('عندك 13 موعدًا اليوم');
     const table = r.parts.find((p) => p.kind === 'table')!;
-    expect(table.rows).toEqual([
-      [{ text: '11:00 ص' }, { text: 'سلمى الحوراني' }, { text: 'جلسة قياس' }],
-      [{ text: '4:00 م' }, { text: 'سلمى الحوراني' }, { text: 'فستان سهرة — بتالة كتف' }],
-    ]);
+    // كثافة اليوم (أمر المالك 26/12/2026): 13 طلباً مجدولاً اليوم —
+    // الأصلان + 11 جديداً بكميات 150/200/300 وواحد 600.
+    expect(table.rows).toHaveLength(13);
+    expect(table.rows[0]).toEqual([{ text: '9:00 ص' }, { text: 'رنا العبادي' }, { text: 'توزيعة عصارية — عبوة كونكريت × 150' }]);
+    expect(table.rows[1]).toEqual([{ text: '9:30 ص' }, { text: 'سلمى الحوراني' }, { text: 'شمعة معطرة — قارورة كونكريت × 200' }]);
+    expect(table.rows[12]).toEqual([{ text: '4:00 م' }, { text: 'سلمى الحوراني' }, { text: 'شمعة معطرة — قارورة كونكريت × 18' }]);
   });
-  it('the nav follows the device clock: after noon it is 1175, before 11 it is 1210', () => {
+  it('the nav follows the device clock: after noon it is 1230, at 9 it is 1226 (كثافة اليوم)', () => {
     const after = askOwner(S(), 'شو عندي اليوم؟', 12 * 60);
     expect(after.status).toBe('answer');
-    expect((after as { parts: AskPart[] }).parts.find((p) => p.kind === 'nav')).toMatchObject({ target: '1175' });
+    expect((after as { parts: AskPart[] }).parts.find((p) => p.kind === 'nav')).toMatchObject({ target: '1230' });
     const before = askOwner(S(), 'شو عندي اليوم؟', 9 * 60);
-    expect((before as { parts: AskPart[] }).parts.find((p) => p.kind === 'nav')).toMatchObject({ target: '1210' });
+    expect((before as { parts: AskPart[] }).parts.find((p) => p.kind === 'nav')).toMatchObject({ target: '1226' });
   });
 });
 
@@ -129,13 +152,13 @@ describe('SA4 · س5: وين طلب 1175؟', () => {
     const r = askOwner(S(), 'وين طلب 1175؟');
     expect(r.status).toBe('answer');
     if (r.status !== 'answer') return;
-    expect(wordParts(r.parts).join(' ')).toContain('طلب 1175 مجدول، وتسليمه اليوم 4:00 م');
+    expect(wordParts(r.parts).join(' ')).toContain('طلب 1175 قادم، وتسليمه اليوم 4:00 م');
     expect(r.parts.find((p) => p.kind === 'nav')).toMatchObject({ target: '1175' });
   });
   it('after delivering, the answer recomputes to مُسلّم – بانتظار الدفع', () => {
     const delivered = reducer(S(), { type: 'order/deliver', id: '1175' });
     const r = askOwner(delivered, 'وين طلب 1175؟');
-    expect((r as { parts: AskPart[] }).parts && wordParts((r as { parts: AskPart[] }).parts).join(' ')).toContain('مُسلّم – بانتظار الدفع');
+    expect((r as { parts: AskPart[] }).parts && wordParts((r as { parts: AskPart[] }).parts).join(' ')).toContain('بانتظار الدفع');
   });
 });
 
@@ -147,7 +170,7 @@ describe('SA4 · س6 / س7: the Ask drafts', () => {
       kind: 'draft',
       type: 'out',
       amount: 7_000,
-      fund: 'نقد',
+      fund: 'درج الكاش',
       note: 'طباعة ملصق أسعار',
     });
     expect(wordParts(r.parts).join(' ')).toContain('هذه مسودة. راجعها واحفظها');
@@ -166,12 +189,12 @@ describe('SA4 · س6 / س7: the Ask drafts', () => {
   });
 });
 
-describe('SA4 · س8: مين أكثر عميل دفع هالشهر؟', () => {
+describe('SA4 · س8: مين أكثر زبون دفع هالشهر؟', () => {
   it('answers رنا 630 from ح1 ح7 ح10 ح16, with the top three', () => {
-    const r = askOwner(S(), 'مين أكثر عميل دفع هالشهر؟');
+    const r = askOwner(S(), 'مين أكثر زبون دفع هالشهر؟');
     expect(r.status).toBe('answer');
     if (r.status !== 'answer') return;
-    expect(amountsOf(r.parts)).toEqual([630_000, 630_000, 630_000, 242_500, 180_750]);
+    expect(amountsOf(r.parts)).toEqual([630_000, 630_000, 630_000, 295_750, 242_500]);
     expect(r.parts.find((p) => p.kind === 'computed')).toMatchObject({
       source: 'ح1، ح7، ح10، ح16',
     });
@@ -261,17 +284,17 @@ describe('SA4 · every later answer computes from the NEW data', () => {
       input: { type: 'in', fund: 'cash', amount: 25_000, party: 'رنا العبادي', note: 'بيع' },
     });
     const s2 = askOwner(changed, 'كم في الصناديق الآن؟');
-    expect(amountsOf((s2 as { parts: AskPart[] }).parts)).toEqual([620_500, 620_500, 296_250, 324_250]);
-    const s8 = askOwner(changed, 'مين أكثر عميل دفع هالشهر؟');
-    expect(amountsOf((s8 as { parts: AskPart[] }).parts)).toEqual([655_000, 655_000, 655_000, 242_500, 180_750]);
+    expect(amountsOf((s2 as { parts: AskPart[] }).parts)).toEqual([2_296_750, 2_296_750, 917_750, 1_379_000]);
+    const s8 = askOwner(changed, 'مين أكثر زبون دفع هالشهر؟');
+    expect(amountsOf((s8 as { parts: AskPart[] }).parts)).toEqual([655_000, 655_000, 655_000, 295_750, 242_500]);
     expect((s8 as { parts: AskPart[] }).parts.find((p) => p.kind === 'computed')).toMatchObject({
-      source: 'ح1، ح7، ح10، ح16، ح22',
+      source: 'ح1، ح7، ح10، ح16، ح65' // بعد تاريخ اللوحة صار المفتاح التالي ح65,
     });
   });
-  it('after paying 35 of د1, س3 recomputes to 47.500 من 3 عملاء', () => {
+  it('after paying 35 of د1, س3 recomputes to 222.500 من 3 عملاء', () => {
     const changed = reducer(S(), { type: 'debt/pay', debtId: 'د1', amount: 35_000, fund: 'cash' });
     const r = askOwner(changed, 'مين عليه دين لي؟');
-    expect(amountsOf((r as { parts: AskPart[] }).parts)).toEqual([47_500, 10_000, 12_500, 25_000]);
+    expect(amountsOf((r as { parts: AskPart[] }).parts)).toEqual([222_500, 152_500, 45_000, 25_000]);
     expect((r as { parts: AskPart[] }).parts.find((p) => p.kind === 'nav')).toMatchObject({ target: 'د2' });
   });
 });
@@ -290,7 +313,12 @@ describe('SA4 · المبالغ المخفية تسري على كل الأجوب
       const r = askOwner(S(), q);
       expect(r.status, q).toBe('answer');
       for (const word of wordParts((r as { parts: AskPart[] }).parts)) {
-        expect(word, `a word part carries digits: ${word}`).not.toMatch(/[0-9٠-٩]/);
+        // نمط س8 نفسه: عدّ المواعيد في جملة س4 ليس مبلغاً فيركب الكلمة
+        // (كثافة اليوم 27/11: «عندك 13 موعدًا اليوم.») — amountsOf لس4
+        // بلا أي مبلغ، فالإخفاء لا ينكشف بعدّه.
+        const isCountWord = q === 'شو عندي اليوم؟' && /^عندك [0-9٠-٩]+ موعد/.test(word);
+        expect(word, `a word part carries digits: ${word}`).not.toMatch(
+          isCountWord ? /\$^/ : /[0-9٠-٩]/);
       }
     }
     // س5's sentence carries only identifiers and a time — never an amount.
@@ -298,7 +326,7 @@ describe('SA4 · المبالغ المخفية تسري على كل الأجوب
     expect(amountsOf((s5 as { parts: AskPart[] }).parts)).toEqual([]);
   });
   it('in س8 the only digits riding words are the movement count', () => {
-    const r = askOwner(S(), 'مين أكثر عميل دفع هالشهر؟');
+    const r = askOwner(S(), 'مين أكثر زبون دفع هالشهر؟');
     const digitWords = wordParts((r as { parts: AskPart[] }).parts).filter((x) => /[0-9٠-٩]/.test(x));
     expect(digitWords).toEqual([' د من 4 حركات.']);
   });

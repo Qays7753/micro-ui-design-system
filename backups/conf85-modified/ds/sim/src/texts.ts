@@ -1,0 +1,199 @@
+/**
+ * The simulation's own texts (PLAN-SIM: «نصوص المحاكاة الخاصة … في
+ * ds/sim/texts.ts بالعربي، بحدود كلمات القسم 24.1 من الموجز»).
+ *
+ * Library-owned words come from the library dictionary (`ar`/`t`); only the
+ * strings the specs assign to the simulation screens live here. Screen names
+ * and section titles are names (≤ 4 words), buttons are imperative + object
+ * (≤ 3 words), success is past passive — 24.1.
+ */
+
+/** §5.1 screen names (the §5.1 tables verbatim) — MC2/MC3: الشاشة الأولى
+ *  «مشروعي الآن» بأ8 وس.now (والرئيسية ممنوعة كاسم تبويب §7). */
+export const SCREEN_NAMES = {
+  today: 'مشروعي الآن',
+  finance: 'المالية',
+  orders: 'الطلبات',
+  delivery: 'التوصيل',
+  driverOrders: 'التوصيل — الطلبات',
+  myJobs: 'التوصيل — عملي',
+  // المجموعة 4 (التوصيل 3.3 — التبويبات الأربعة 9.0 والشاشات الفرعية).
+  driverLog: 'التوصيل — سجلّي',
+  driverMine: 'التوصيل — ملفي',
+  driverBooking: 'تفاصيل الحجز',
+  // S-سائق (خطة 1.3): شاشات التقديم والأسعار والتعديل.
+  driverApply: 'قدّم كسائق',
+  driverApplyForm: 'التقديم',
+  driverApplyStatus: 'حالة التقديم',
+  driverWelcome: 'مرحباً بك',
+  driverPrices: 'أسعاري',
+  driverEdit: 'عدّل معلوماتي',
+  driverFile: 'ملف السائق',
+  driverDirectory: 'دليل السائقين',
+  savedListings: 'المحفوظة',
+  pricingTool: 'التكلفة والسعر',
+  pricingSaved: 'حساباتي المحفوظة',
+  hourTool: 'قيمة ساعة عملك',
+  quantityTool: 'كم أحتاج أن أبيع؟',
+  shareTool: 'نصيب المشروع من فاتورة',
+  ideaTool: 'راجع فكرتك',
+  // لوحة المؤشرات (MICRO-DASHBOARD-1.0 §3) + شاشة «أدواتي» (MICRO-TOOLS-1.0
+  // §2.2 باسمه المعتمد «أدواتي» في كل مكان — قرارات أدواتي) — الشاشة
+  // نفسها تُبنى في الجزء 4 / عند صاحبها.
+  indicators: 'لوحة المؤشرات',
+  incomeList: 'قائمة الدخل',
+  financialPosition: 'المركز المالي',
+  netWorthSources: 'مصادر صافي القيمة',
+  tools: 'أدواتي',
+  bookingDetail: 'تفاصيل الحجز',
+  bookingForm: 'احجز توصيلاً',
+  balances: 'مبالغ لدى السائقين',
+  deliveryAdmin: 'التوصيل — المهام والبحث',
+  market: 'السوق',
+  // S-سوق (مواصفة السوق): أسماء الشاشات الجديدة — الثابتة منها؛ أما
+  // اسم القسم (M-03) وعنوان النتائج (M-04) وخطوة المحرر (S-05) فتجاوزها
+  // الشاشة نفسها بوسيط title (القرار 39: المربع يحمل اسم الشاشة).
+  marketAllCats: 'كل الأقسام',
+  marketCategory: 'القسم',
+  marketResults: 'النتائج',
+  marketListing: 'تفاصيل الإعلان',
+  listingEditor: 'إعلان جديد',
+  myListings: 'إعلاناتي',
+  review: 'المراجعة',
+  reports: 'البلاغات',
+  drivers: 'السائقون',
+  // S-مراجع (خطة 1.5): شاشات الإدارة الفرعية.
+  adminDriverRequests: 'طلبات السائقين',
+  adminDriverReview: 'مراجعة السائق',
+  adminDriverRecord: 'سجل السائق',
+  adminSuspend: 'إيقاف السائق',
+  adminHoldings: 'لدى الإدارة',
+  adminBooking: 'الحجز لدى الإدارة',
+  adminSignals: 'الإشارات المتكررة',
+  adminDocs: 'الوثائق',
+  adminRoad: 'طلبات سائق لطريق',
+  adminProject: 'المشروع',
+  // S-مراجع (خطة 1.4): الشاشات المشتركة والزائر.
+  usageChoice: 'كيف تريد استعمال Micro؟',
+  notificationsSetup: 'الإشعارات',
+  quickProject: 'مشروع جديد بسرعة',
+  movements: 'الحركات',
+  settingsProject: 'إعدادات المشروع',
+  settingsApp: 'إعدادات التطبيق',
+  settingsAccount: 'إعدادات الحساب',
+} as const;
+
+/** Section titles (10.2 / §5.1). */
+export const SECTIONS = {
+  now: 'الآن',
+  needsYou: 'يحتاجك',
+  funds: 'الصناديق',
+  movements: 'الحركات',
+  debts: 'الديون',
+  running: 'الجارية',
+  log: 'السجل',
+  list: 'القائمة',
+  calendar: 'التقويم',
+  myOrders: 'الطلبات',
+  myJobs: 'مهامي',
+  myListings: 'إعلاناتي',
+  market: 'السوق',
+} as const;
+
+/** Sheet titles (the §5.1 actions' destinations + MC3's «عملية جديدة»). */
+export const SHEETS = {
+  project: 'تبديل المشروع',
+  notifications: 'الإشعارات',
+  ask: 'Ask Micro',
+  needsYouAll: 'كل ما يحتاجك',
+  movement: 'سجّل حركة',
+  newOperation: 'عملية جديدة',
+  newOrder: 'طلب جديد',
+  newDelivery: 'اطلب توصيلاً',
+  newListing: 'أضف إعلاناً',
+  report: 'أبلغ عن الإعلان',
+} as const;
+
+/**
+ * MC3 — الأزرار السريعة الأربعة (C-07) بنفس الترتيب دائمًا، وتسمياتها
+ * القصيرة في الصف وكلماتها الكاملة في ورقة «عملية جديدة» (أ7/د1).
+ */
+/** تصنيفات المصروف (§10.2) بكلماتها — صندوق مغلق بلا «توصيل طلب». */
+export const EXPENSE_CATEGORIES = [
+  { value: 'materials_packaging', label: 'مواد وتغليف' },
+  { value: 'utilities', label: 'كهرباء ومياه' },
+  { value: 'gas', label: 'غاز' },
+  { value: 'rent', label: 'إيجار' },
+  { value: 'transport', label: 'تنقّل' },
+  { value: 'ads', label: 'إعلانات' },
+  { value: 'tools', label: 'أدوات' },
+  { value: 'equipment', label: 'معدات' },
+  { value: 'other', label: 'أخرى' },
+];
+
+export const QUICK_ACTIONS = [
+  { value: 'sale', label: 'بيع أو طلب', fullLabel: 'بيع أو طلب', op: 'sale', type: 'in' },
+  { value: 'collect_pay', label: 'تحصيل أو سداد', fullLabel: 'تحصيل أو سداد', op: 'collect', type: 'in' },
+  { value: 'expense', label: 'مصروف أو شراء', fullLabel: 'مصروف أو شراء', op: 'expense', type: 'out' },
+  { value: 'owner', label: 'إيداع أو سحب', fullLabel: 'إيداع أو سحب شخصي', op: 'deposit', type: 'in' },
+] as const;
+
+/** أقسام «مشروعي الآن» بمانج (P-10 / 4.13) — كلمات العناوين حرفيًا. */
+export const NOW_SECTIONS = {
+  balance: 'رصيدك',
+  todayOrders: 'طلبات اليوم والغد',
+  overdueOrders: 'الطلبات المتأخرة',
+  overdueReceivables: 'المستحقات المتأخرة',
+  receivables: (amount: string) => `المستحقات لك ${amount} د`,
+  payables: (amount: string) => `الالتزامات عليك ${amount} د`,
+  negativeBanner: 'أصبح رصيدك بالسالب، قد تكون هناك عملية غير مسجّلة',
+  startRecon: 'ابدأ المطابقة',
+} as const;
+
+/** The fixed simulation date line under the اليوم header (10.2 (1)). */
+export const TODAY_LINE = 'الجمعة 27/11/2026';
+
+/** The sim market search placeholder («ابحث في السوق»). */
+export const MARKET_SEARCH = 'ابحث في السوق';
+
+/** The «الكل» chip label (§2.2.5). */
+export const ALL = 'الكل';
+
+/** Order-list filter chips (§2.2.5 item 4): الكل، يحتاجك، الجارية، السجل. */
+export const ORDER_FILTERS = [
+  { value: 'all', label: 'الكل' },
+  { value: 'needsYou', label: 'يحتاجك' },
+  { value: 'running', label: 'الجارية' },
+  { value: 'log', label: 'السجل' },
+] as const;
+
+/** The finance hero (§5.1 البلاطات + HeroSurface المالية) + MAIN-SCREENS 2.3. */
+export const FINANCE_HERO = {
+  /** MAIN-SCREENS 2.3 (P-30): تسمية البطل «رصيدك». */
+  balanceLabel: 'رصيدك',
+  /** MAIN-SCREENS 2.3 (P-30): «في 3 صناديق» — رابط إلى الصناديق. */
+  fundsCount: (count: number) => (count === 1 ? 'في صندوق واحد' : count === 2 ? 'في صندوقين' : `في ${count} صناديق`),
+  label: 'في الصناديق الآن',
+  higher: (percent: string) => `${percent} أعلى من أمس`,
+  lower: (percent: string) => `${percent} أدنى من أمس`,
+  higherHidden: 'أعلى من أمس',
+  lowerHidden: 'أدنى من أمس',
+  source: (counted: string) => `من ${counted}`,
+  /** 24.8 counted forms for «حركة». */
+  counted: { zero: 'لا حركات', one: 'حركة واحدة', two: 'حركتان', few: 'حركات', many: 'حركة' },
+} as const;
+
+/** The needs-you reasons — MC2: كلمات مانج في مكانها (المستحقات المتأخرة
+ *  s.overdue_receivables، وبيانات غير مكتملة l.incomplete، وطلبات بانتظار
+ *  التحصيل من مُسلّم – بانتظار الدفع). عروض التوصيل والمقترحات تبقى على
+ *  كلماتها (ما ليس في مانج يبقى على المراجع السابقة). */
+export const NEEDS_YOU_REASONS = {
+  quote: 'عروض أسعار سارية',
+  needsReview: 'طلبات «يحتاج مراجعة»',
+  overdueReceivable: 'المستحقات المتأخرة',
+  negativeFund: 'صناديق برصيد سالب',
+  incomplete: 'بيانات غير مكتملة',
+  deliveredUnpaid: 'طلبات بانتظار التحصيل',
+  proposal: 'مقترحات تعذّر',
+  draft: 'مسودات',
+} as const;

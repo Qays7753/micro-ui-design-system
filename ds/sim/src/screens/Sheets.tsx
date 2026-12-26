@@ -12,55 +12,7 @@
  * كاملة منذ S4 (AskScreen في ../ask تركّب في الموزع أدناه على المسار
  * نفسه) — والورقة القديمة AskSheet حُذفت في جولة الثالث (بلا مستهلك).
  */
-import {
-  ActionBar,
-  AmountField,
-  KeyValueList,
-  ConfirmSheet,
-  FilterChips,
-  AmountKeypad,
-  Button,
-  ContactBar,
-  DateQuickChips,
-  DatePicker,
-  DebtCard,
-  DraftIcon,
-  EmptyState,
-  ChoiceGrid,
-  DateLine,
-  Disclosure,
-  EntityMark,
-  FundCard,
-  FundPicker,
-  Gallery,
-  LineItemRow,
-  Money,
-  MovementTypeControl,
-  OrderCard,
-  PartyPicker,
-  NotificationCenter,
-  NextActionCard,
-  ObjectRow,
-  ObjectSheet,
-  OpCollectPayIcon,
-  OpExpenseIcon,
-  OpOwnerIcon,
-  OpSaleIcon,
-  PhotoUploader,
-  PriceTierTable,
-  QuickActions,
-  ReportSheet,
-  ReviewCard,
-  StatusBadge,
-  SaveState,
-  SegmentedControl,
-  Sheet,
-  SupplierHeader,
-  Surface,
-  TextArea,
-  TextField,
-  TimePicker,
-} from '@micro/ds';
+import { ActionBar, AmountField, KeyValueList, ConfirmSheet, FilterChips, AmountKeypad, Button, ContactBar, DateQuickChips, DebtCard, EmptyState, ChoiceGrid, DateLine, EntityMark, FundCard, FundPicker, Gallery, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, MovementRow, MovementTypeControl, OrderCard, PartyPicker, NotificationCenter, NextActionCard, ObjectRow, ObjectSheet, OpCollectPayIcon, OpExpenseIcon, OpOwnerIcon, OpSaleIcon, PhotoUploader, PriceTierTable, QuickActions, ReportSheet, ReviewCard, StatusBadge, SaveState, SegmentedControl, Sheet, SupplierHeader, Surface, TextArea, TextField, TimePicker, TransferRow,  } from '@micro/ds';
 import type { SegmentOption } from '@micro/ds';
 import { useEffect, useState } from 'react';
 import { Fragment, type ReactNode } from 'react';
@@ -72,8 +24,8 @@ import { WEEK_DAYS } from '../delivery/types';
 import type { Movement } from '../data/types';
 import { EXPENSE_CATEGORIES, QUICK_ACTIONS } from '../texts';
 import type { FundId, Listing } from '../data/types';
-import type { MovementInput, OrderInput, DeliveryInput, SimState } from '../state/types';
-import { LaterMark, moneyText, simPhotoDataUrl, todayNeedsYouList } from './parts';
+import type { MovementInput, DeliveryInput, SimState } from '../state/types';
+import { dinarText, LaterMark, moneyText, simPhotoDataUrl, todayNeedsYouList } from './parts';
 import { PanelLaterSheet, PanelPhotoSheet } from './AccountPanel';
 import { SaveButton } from '../motion/saveButton';
 import { ShortfallChoice } from './owner/forms/ShortfallChoice';
@@ -89,6 +41,7 @@ import { AdminAlertSheet, DriverInvitesSheet } from './reviewer/AdminTasks';
 import { liveDriver } from '../delivery/parts';
 import { CollectPayForm, ExpenseForm, OwnerMoneyForm, TransferForm, parseFormSheetId } from './owner/forms';
 import { fieldToFils } from './owner/forms/shared';
+import { crossedZeroIds } from './owner/MovementsScreen';
 import { ReconSheet } from './owner/ReconSheet';
 import { dateDisplay, minutesToClock, displayToIso, isoToDisplay, time12, filsToMoneyString } from '../format';
 
@@ -257,7 +210,7 @@ function NeedsYouCard({ item }: { item: ReturnType<typeof todayNeedsYouList>[num
         status={{ label: 'عرض سعر ساري', tone: 'info' }}
         label="الخطوة التالية"
         sentence={`${quoteDelivery?.driver ?? 'سائق'} ${item.ref}`}
-        explanation={valid ? `عرضه ${moneyText(valid.amount)} د` : 'بلا عرض ساري بعد'}
+        explanation={valid ? `عرضه ${dinarText(moneyText(valid.amount))}` : 'بلا عرض ساري بعد'}
         primary={{ label: 'افتح التوصيلة', variant: 'primary', onPress: open }}
       />
     );
@@ -315,7 +268,7 @@ function NeedsYouCard({ item }: { item: ReturnType<typeof todayNeedsYouList>[num
       value={o?.price !== null && o?.price !== undefined ? moneyText(o.price) : undefined}
       badge={
         item.kind === 'incomplete' ? (
-          <StatusBadge tone="waiting" label="بيانات غير مكتملة" />
+          <StatusBadge tone="waiting" label="تسجيلك ناقص" />
         ) : (
           <StatusBadge tone="waiting" label="مُسلّم – بانتظار الدفع" />
         )
@@ -325,18 +278,24 @@ function NeedsYouCard({ item }: { item: ReturnType<typeof todayNeedsYouList>[num
   );
 }
 
-/** An object's display title for its sheet («طلب 1175»، «درج الكاش»…). */
+/** An object's display title for its sheet («طلب 1175»، «درج الكاش»…).
+ *  القرار 83 (ملاحظة شاشات فحص المكوّنات 25/12/2026): عنوان ورقة
+ *  الحركة هو المنتج أو وصف الحركة — الطرف ثم الملاحظة ثم ورد العملية
+ *  (نمط عنوان الصف نفسه في «الحركات» و«راجع فلوسك») — ولا يظهر رقم
+ *  داخلي للمستخدم في أي ورقة: ح9 وdraft-1 ود2 وت3 معرّفات داخلية
+ *  تُحذف من العناوين كلها (الأرقام الظاهرة للمستخدم — كرقم الطلب —
+ *  تبقى). */
 export function objectTitle(ref: string, state: SimState): string {
   const order = state.orders.find((o) => o.id === ref);
   if (order) return `طلب ${order.id}`;
   const debt = state.debts.find((d) => d.id === ref);
-  if (debt) return `${debt.id} · ${debt.party}`;
+  if (debt) return debt.party;
   const delivery = state.deliveries.find((d) => d.id === ref);
-  if (delivery) return `${delivery.id} · إلى ${delivery.to}`;
+  if (delivery) return `إلى ${delivery.to}`;
   const fund = FUNDS.find((f) => f.id === ref);
   if (fund) return fund.name;
   const movement = state.movements.find((m) => m.id === ref);
-  if (movement) return `حركة ${movement.id}`;
+  if (movement) return movement.party ?? movement.note ?? MOVEMENT_OP_WORDS[movement.op];
   return ref;
 }
 
@@ -376,11 +335,17 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
     // C2.4/البند 104 (الفحص 9): فاصلا سطر النوع ملحومان بما حولهما nbsp
     // (فشل movements f200: «مصروف أو شراء ·» ينهي سطراً و«·» يبدأ آخر).
     const kindLine = movement.type === 'transfer' ? `${MOVEMENT_OP_WORDS[movement.op]}\u00A0·\u00A0${FUNDS.find((f) => f.id === movement.from)?.name} ← ${FUNDS.find((f) => f.id === movement.to)?.name}` : `${MOVEMENT_OP_WORDS[movement.op]}\u00A0·\u00A0${movement.type === 'in' ? 'داخل' : 'خارج'}\u00A0·\u00A0${FUNDS.find((f) => f.id === movement.fund)?.name}`;
+    /* القرار 85 §3/§8: الدائرة بدل القلم — قلم المسودة كان لكل حركة ولو
+       لم تكن مسودة. الدائرة 28 (size.icon-movement) هي العلامة الوحيدة
+       التي يحملها مبلغ: ممتلئة خضراء للداخل، مفرّغة بترولية للخارج،
+       مركّبة تراكوتا للتحويل — بلا EntityMark حولها (§3)، والشاشة تمرر
+       الاتجاه فتختار الدائرة واللون من المصدر الواحد. */
+    const Circle = movement.type === 'transfer' ? MoneyBetweenIcon : movement.type === 'in' ? MoneyInIcon : MoneyOutIcon;
     return (
       <ObjectSheet
         label={title}
-        leading={<EntityMark size="lg"><DraftIcon size={28} /></EntityMark>}
-        value={<Money size="lg" value={moneyText(movement.amount)} flow={movement.type} />}
+        leading={<Circle aria-hidden="true" />}
+        value={<Money size="lg" value={moneyText(movement.amount)} direction={movement.type === 'transfer' ? 'transfer' : movement.type} />}
         trailing={isDraft ? <StatusBadge tone="waiting" label="مسودة" /> : undefined}
         onDismiss={onDismiss}
         {...landedOnClosed(dispatch)}
@@ -390,8 +355,9 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
             {/* 78د (قرار المالك بعد مراجعة 0.17.5): التاريخ وحده في
                 الصف، والوقت تفصيل مكانه هذه الورقة — صفان صريحان
                 أحدهما للتاريخ والآخر للوقت (كانا ملحمين في سطر واحد
-                مع سطر النوع). */}
-            <ObjectRow label={kindLine} caption="النوع" value={<Money value={moneyText(movement.amount)} />} />
+                مع سطر النوع). ف4: المبلغ بلون اتجاهه في ورقته كما في
+                «الحركات» ورأس اليوم وقائمة الدخل. */}
+            <ObjectRow label={kindLine} caption="النوع" value={<Money value={moneyText(movement.amount)} direction={movement.type === 'transfer' ? 'transfer' : movement.type} />} />
             <ObjectRow label={dateDisplay(movement.date) ?? '—'} caption="التاريخ" />
             <ObjectRow label={time12(movement.time) ?? '—'} caption="الوقت" />
             <ObjectRow label={movement.party ?? '—'} caption={movement.party ? 'الطرف' : 'الطرف: —'} />
@@ -431,21 +397,30 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
 
   if (debt) {
     const settled = !sticky.payable && debt.settled;
+    /* القرار 85 §2.3/ف5: الدين نفسه بلونه الواحد في البلاطة والصف
+       والورقة — جهته هي المعنى: «لك» أخضر و«عليك» بترولي من
+       direction، والقارئ يسمع كلمة الدين («لك 45 ديناراً») من srDebt
+       لأن المرئي رقم مجرد. */
+    const debtDirection = debt.side === 'forYou' ? 'in' : 'out';
     return (
       <ObjectSheet
         label={title}
         leading={<EntityMark size="lg" value={debt.party} />}
-        value={<Money size="lg" value={moneyText(debt.remaining)} debt={debt.side} />}
-        trailing={settled ? <StatusBadge tone="done" label="سُدّد" /> : debt.overdue ? <StatusBadge tone="problem" label="متأخر" /> : undefined}
+        value={<Money size="lg" value={moneyText(debt.remaining)} direction={debtDirection} srDebt={debt.side} />}
+        /* §5: «متأخر» شارة انتظار كهرمانية (كانت problem — الكهرماني
+           للشارات وحدها ولا رقم كهرماني). */
+        trailing={settled ? <StatusBadge tone="done" label="سُدّد" /> : debt.overdue ? <StatusBadge tone="waiting" label="متأخر" /> : undefined}
         onDismiss={onDismiss}
       >
         <SheetBody>
           <Surface>
             <ObjectRow label={debt.party} caption={debt.side === 'forYou' ? 'مستحق لك' : 'التزام عليك'} />
             <ObjectRow label={DEBT_KIND_WORDS[debt.kind]} caption="النوع" />
+            {/* §2.3: الإجمالي عادي، والمدفوع والمتبقي بلون الجهة (لك
+                أخضر / عليك بترولي) — في الورقة كما في البطاقة والصف. */}
             <ObjectRow label="الإجمالي" value={<Money value={moneyText(debt.total)} />} />
-            <ObjectRow label="المدفوع" value={<Money value={moneyText(debt.paid)} />} />
-            <ObjectRow label="المتبقي" value={<Money value={moneyText(debt.remaining)} />} />
+            <ObjectRow label="المدفوع" value={<Money value={moneyText(debt.paid)} direction={debtDirection} srDebt={debt.side} />} />
+            <ObjectRow label="المتبقي" value={<Money value={moneyText(debt.remaining)} direction={debtDirection} srDebt={debt.side} />} />
             <ObjectRow label="الاستحقاق" value={<span>{debt.dueDate ? dateDisplay(debt.dueDate) : '—'}</span>} />
             <ObjectRow
               label={settled ? 'سُدّد' : debt.overdue ? 'متأخر' : '—'}
@@ -558,29 +533,81 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
   if (fund) {
     const draft = state.movements.find((m) => !m.saved && (m.fund === fund.id || m.from === fund.id));
     const fundMovements = state.movements.filter((m) => m.saved && (m.fund === fund.id || m.from === fund.id || m.to === fund.id)).slice(-6).reverse();
+    /* القرار 85 §2.2: صندوق تحت الصفر — رصيد «−» أحمر من Money نفسها،
+       وشارة «تحت الصفر» (problem) في رأس الورقة وصف «الرصيد الآن»،
+       وتختفي مع الإخفاء (§6/ف17). شارة واحدة في الرأس: المشكلة قبل
+       الانتظار (§5) — «تحت الصفر» تغلب شارة المسودة. */
+    const balance = fundBalance(state.movements, fund.id);
+    const belowZero = balance < 0 && !state.amountsHidden;
+    /* §2.1: شارة «صارت تحت الصفر» على حركة العبور في ورقة الصندوق
+       أيضاً — المحدّد المشترك نفسه (ح9 — كانت المحفظة قبل حذفها بقرار المالك 24/12/2026)، وتختفي مع الإخفاء. */
+    const crossed = crossedZeroIds(state.movements);
     return (
       <ObjectSheet
         label={title}
         leading={<EntityMark size="lg" value={fund.name} />}
         value={<Money size="lg" value={moneyText(fundBalance(state.movements, fund.id))} />}
-        trailing={draft ? <StatusBadge tone="waiting" label="مسودة" /> : undefined}
+        trailing={
+          belowZero ? (
+            <StatusBadge tone="problem" label="تحت الصفر" />
+          ) : draft ? (
+            <StatusBadge tone="waiting" label="مسودة" />
+          ) : undefined
+        }
         onDismiss={onDismiss}
       >
         <SheetBody>
           <Surface>
-            <ObjectRow label="الرصيد الآن" value={<Money value={moneyText(fundBalance(state.movements, fund.id))} />} />
-            {draft ? <ObjectRow label={<><Money value={moneyText(draft.amount)} /> مسودة</>} caption="حركة لم تُحفظ على هذا الصندوق" leading={<DraftIcon size={24} />} onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${draft.id}` })} /> : null}
-            {fundMovements.map((m) => (
-              <ObjectRow
-                key={m.id}
-                label={`${m.type === 'in' ? 'داخل' : m.type === 'out' ? 'خارج' : 'تحويل'} · ${m.party ?? m.note ?? '—'}`}
-                /* 78د: التاريخ وحده في الصف — الوقت في ورقة الحركة
-                    نفسها عند الضغط عليها (كان whenLine يلحمهما). */
-                caption={`${m.id} · ${dateDisplay(m.date) ?? '—'}`}
-                value={<Money value={moneyText(m.amount)} />}
-                onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
+            <ObjectRow
+              label="الرصيد الآن"
+              value={<Money value={moneyText(fundBalance(state.movements, fund.id))} />}
+              trailing={belowZero ? <StatusBadge tone="problem" label="تحت الصفر" /> : undefined}
+            />
+            {/* §2.1: مسودة الصندوق صفّها MovementRow — دائرة اتجاهها
+                ولونه وشارة «لم يُحفظ» (كانت ObjectRow بقلم وكلمة
+                ملحومة). */}
+            {draft ? (
+              <MovementRow
+                label={draft.note || MOVEMENT_OP_WORDS[draft.op]}
+                caption={`${MOVEMENT_OP_WORDS[draft.op]} · ${FUNDS.find((f) => f.id === draft.fund)?.name ?? FUNDS.find((f) => f.id === draft.from)?.name}`}
+                value={filsToMoneyString(draft.amount)}
+                direction={draft.type === 'in' ? 'in' : 'out'}
+                draft
+                onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${draft.id}` })}
               />
-            ))}
+            ) : null}
+            {/* §8 (ورقة الصندوق ← 2.1): حركاته بالصف نفسه الذي ترسم به
+                «الحركات» — الدائرة واللون من direction/TransferRow،
+                والتاريخ وحده تحت المبلغ (78د)، وشارة العبور على
+                صاحبها. */}
+            {fundMovements.map((m) =>
+              m.type === 'transfer' ? (
+                <TransferRow
+                  key={m.id}
+                  from={FUNDS.find((f) => f.id === m.from)?.name ?? '—'}
+                  to={FUNDS.find((f) => f.id === m.to)?.name ?? '—'}
+                  caption={m.note || MOVEMENT_OP_WORDS[m.op]}
+                  value={filsToMoneyString(m.amount)}
+                  time={dateDisplay(m.date) ?? undefined}
+                  onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
+                />
+              ) : (
+                <MovementRow
+                  key={m.id}
+                  label={m.party ?? m.note ?? MOVEMENT_OP_WORDS[m.op]}
+                  caption={m.party ? `${MOVEMENT_OP_WORDS[m.op]} · ${FUNDS.find((f) => f.id === m.fund)?.name}` : FUNDS.find((f) => f.id === m.fund)?.name}
+                  value={filsToMoneyString(m.amount)}
+                  direction={m.type === 'in' ? 'in' : 'out'}
+                  time={dateDisplay(m.date) ?? undefined}
+                  badge={
+                    crossed.has(m.id) && !state.amountsHidden
+                      ? { label: 'صارت تحت الصفر', tone: 'problem' }
+                      : undefined
+                  }
+                  onPress={() => dispatch({ type: 'ui/openSheet', id: `object:${m.id}` })}
+                />
+              ),
+            )}
           </Surface>
         </SheetBody>
       </ObjectSheet>
@@ -618,7 +645,7 @@ export function PaymentSheet({ debtId, onDismiss }: { debtId: string; onDismiss:
           label="المبلغ"
           value={form.amount}
           onChange={(v) => setForm((f) => ({ ...f, amount: v }))}
-          caption={`المتبقي ${moneyText(debt.remaining)} د`}
+          caption={`المتبقي ${dinarText(moneyText(debt.remaining))}`}
         />
         {tooMuch ? <p className="sim-form-help sim-form-help--error">{`اكتب مبلغاً حتى ${moneyText(debt.remaining)} د.`}</p> : null}
         <FundPicker
@@ -989,160 +1016,6 @@ export function MovementSheet({ onDismiss, preset }: { onDismiss: () => void; pr
   );
 }
 
-/** The order form (مانج P-60's ورقة الطلب — أعادتها MC3) — جولة المستخدم:
- *  the form WORKS with the REAL pickers: العميل بـPartyPicker (وضع العميل:
- *  العملاء المعروفون من بيانات المحاكاة + صف الإضافة)، والموعد بـDatePicker
- *  (يوم من شبكة الشهر — أقرب يوم قابل للاختيار اليوم نفسه)، والوقت
- *  بـTimePicker (ساعة ودقائق وص/م في ورقته). بلا سعر تُحفظ بيانات غير
- *  مكتملة (أ2: بداية الطلب «مجدول»). */
-export function NewOrderSheet({ onDismiss }: { onDismiss: () => void }) {
-  /* التنظيف (الجدول 1ج في TRANSFER-CLEANUP — «مفتاح إظهار المزيد/أطوِ
-   * اليدوي sim-expand__toggle يصير Disclosure»): ح39 بنصه وسهمه وحركته
-   * من المكتبة (بلا حركة ارتفاع — §1.26-5)، والمفتاح اليدوي حُذف من
-   * هنا (أداة useExpandInPlace بقيت لمختبر الحركة وحده). */
-  const [noteOpen, setNoteOpen] = useState(false);
-  const dispatch = useSimDispatch();
-  const state = useSim();
-  // K3.3 «الضغط يفتح نموذج الطلب بتاريخ اليوم المحدد»: صف الأفعال فوق
-  // الشبكة يفتح الورقة بتاريخ اليوم المحدد في التقويم (وباليوم في
-  // القائمة — لا يوم محدد فيها). القيمة بصيغة حقل التاريخ DD/MM/YYYY.
-  // (رابط «طلب جديد لهذا اليوم» القديم حُذف — L3 بند 2 — وهذا مكانه.)
-  const prefillDate = dateDisplay(
-    state.ui.ordersView === 'calendar' ? (state.ui.selectedDate ?? SIM_TODAY) : SIM_TODAY,
-  ) ?? undefined;
-  const [form, setForm] = useState<{
-    customer: string;
-    content: string;
-    price: string;
-    /** DD/MM/YYYY — صيغة حقل التاريخ (الشبكة تعيده هكذا). */
-    dueDate: string | undefined;
-    /** دقائق من منتصف الليل — صيغة حقل الوقت. */
-    minutes: number | undefined;
-    note: string;
-    /** أ9: بنود الطلب — من LineItemRow (المنتج والكمية والسعر). */
-    lines: readonly { product: string; qty: number; unit: string; price: number }[];
-  }>({ customer: '', content: '', price: '', dueDate: prefillDate, minutes: undefined, note: '', lines: [] });
-  const customerOptions = [...new Set(state.orders.map((o) => o.customer))].map((c) => ({ value: c, label: c }));
-  const timeIso = form.minutes !== undefined ? minutesToClock(form.minutes) : null;
-  const missingCustomer = !form.customer.trim();
-  const missingDate = form.dueDate === undefined;
-  const priceValue = form.price.trim() === '' ? null : Math.round(Number.parseFloat(form.price) * 1000);
-  const priceInvalid = priceValue !== null && (!Number.isFinite(priceValue) || priceValue <= 0);
-  // ر3.1's expected error: بلا سعر تُحفظ بيانات غير مكتملة — النقص لا يمنع الحفظ.
-  const blocked = missingCustomer || missingDate || priceInvalid;
-  const blockedReason = missingCustomer
-    ? 'اكتب اسم العميل.'
-    : missingDate
-      ? 'اختر موعد التسليم.'
-      : priceInvalid
-        ? 'اكتب سعرًا صحيحًا — أو اتركه فارغًا ليُحفظ ببيانات غير مكتملة.'
-        : null;
-  return (
-    <Sheet label="طلب جديد" variant="form" onDismiss={onDismiss}>
-      <SheetBody>
-        <PartyPicker
-          label="العميل"
-          mode="client"
-          items={customerOptions}
-          value={form.customer ? { value: form.customer, label: form.customer } : undefined}
-          onChange={(p) => setForm((f) => ({ ...f, customer: p?.label ?? '' }))}
-        />
-        <TextArea
-          label="المحتوى"
-          value={form.content}
-          onChange={(content) => setForm((f) => ({ ...f, content }))}
-          placeholder="مثال: جلسة قياس"
-        />
-        <AmountField
-          label="السعر"
-          value={form.price}
-          onChange={(price) => setForm((f) => ({ ...f, price }))}
-        />
-        <DatePicker
-          label="موعد التسليم"
-          value={form.dueDate}
-          min={isoToDisplay(SIM_TODAY)}
-          onChange={(v) => setForm((f) => ({ ...f, dueDate: v }))}
-        />
-        <TimePicker
-          label="وقت التسليم"
-          value={form.minutes}
-          onChange={(v) => setForm((f) => ({ ...f, minutes: v }))}
-        />
-        {/* الجدول 1ج: Disclosure المكتبة — رأسه «إظهار المزيد/أطوِ»
-            وسهمه يدور من عندها، والمحتوى يظهر بتلاشٍها (بلا حركة
-            ارتفاع §1.26-5). */}
-        <Disclosure
-          label={noteOpen ? 'أطوِ' : 'إظهار المزيد'}
-          selected={noteOpen}
-          onChange={setNoteOpen}
-        >
-          <TextArea
-            label="ملاحظة"
-            value={form.note}
-            onChange={(note) => setForm((f) => ({ ...f, note }))}
-            caption="اختياري"
-            placeholder="مثال: الباب الخلفي"
-          />
-        </Disclosure>
-        {blocked && blockedReason ? <p className="sim-form-help">{blockedReason}</p> : null}
-        {!blocked && priceValue === null ? (
-          <p className="sim-form-help">بلا سعر تُحفظ بيانات الطلب غير مكتملة، ويظهر في «يحتاجك» بخطوة أكمل السعر.</p>
-        ) : null}
-        {/* أ9 — بنود الطلب: LineItemRow الحقيقية (السحب والتعديل من
-            ورقة P-62 لاحقًا؛ هنا الكمية بالعدّاد والسعر في نهايتها). */}
-        {form.lines.length ? (
-          <Surface label="البنود">
-            {form.lines.map((line, i) => (
-              <LineItemRow
-                key={i}
-                label={line.product || 'بند'}
-                quantity={line.qty}
-                onQuantityChange={(qty) =>
-                  setForm((f) => ({ ...f, lines: f.lines.map((l, j) => (j === i ? { ...l, qty } : l)) }))
-                }
-                unit={line.unit || 'قطعة'}
-                caption={line.price ? `${moneyText(line.price)} د` : undefined}
-                onEdit={() => setForm((f) => ({ ...f, lines: f.lines.filter((_, j) => j !== i) }))}
-              />
-            ))}
-          </Surface>
-        ) : null}
-        <Button
-          variant="text"
-          onPress={() =>
-            setForm((f) => ({
-              ...f,
-              lines: [...f.lines, { product: f.content || 'بند', qty: 1, unit: 'قطعة', price: f.price ? Math.round(Number.parseFloat(f.price) * 1000) : 0 }],
-            }))
-          }
-        >
-          أضف بندًا
-        </Button>
-        <SaveState saveState="draft" />
-        <SaveButton
-          label="احفظ الطلب"
-          disabled={blocked}
-          save={() => {
-            if (blocked || !form.dueDate) return;
-            const input: OrderInput = {
-              customer: form.customer.trim(),
-              content: form.content,
-              price: priceValue,
-              dueDate: displayToIso(form.dueDate),
-              time: timeIso,
-              durationMinutes: null,
-              ...(form.lines.length ? { lines: form.lines } : {}),
-            };
-            dispatch({ type: 'order/save', input });
-          }}
-          closeSheetOnShown
-        />
-      </SheetBody>
-    </Sheet>
-  );
-}
-
 /** The delivery form (م1 §4.10's ورقة «اطلب توصيلاً») — جولة المستخدم: the
  *  form WORKS with its real parts: من/إلى حقلا نص (مواصفة §4.10 نفسها —
  *  «LocationSlot «من» و«إلى» (حقلا نص)»)، واليوم بـDateQuickChips الحقيقية
@@ -1337,30 +1210,8 @@ import { GuestLoginSheet } from './market/GuestDelivery';
 import { MarketSheets } from './market/MarketSheets';
 import { ReturnFeeSheet, SuggestSheet } from './owner/SuggestSheet';
 import { ReceivedMultiSheet } from './owner/BalancesScreen';
-import {
-  DriverAcceptAllSheet,
-  DriverAcceptSheet,
-  DriverCancelSheet,
-  DriverDeclineSheet,
-  DriverDeliverSheet,
-  DriverFailSheet,
-  DriverHandedMoneySheet,
-  DriverObjectionSheet,
-  DriverPickupSheet,
-  DriverReturnSheet,
-} from './driver/DriverSheets';
-import {
-  ApprovePriceSheet,
-  ArrivedSheet,
-  CancelBookingSheet,
-  NoShowSheet,
-  NotArrivedSheet,
-  ProblemSheet,
-  RateSheet,
-  RejectPriceSheet,
-  ReportBookingSheet,
-  RoadRequestSheet,
-} from './owner/OwnerDecisionSheets';
+import { DriverAcceptAllSheet, DriverAcceptSheet, DriverCancelSheet, DriverDeclineSheet, DriverDeliverSheet, DriverFailSheet, DriverHandedMoneySheet, DriverObjectionSheet, DriverPickupSheet, DriverReturnSheet,  } from './driver/DriverSheets';
+import { ApprovePriceSheet, ArrivedSheet, CancelBookingSheet, NoShowSheet, NotArrivedSheet, ProblemSheet, RateSheet, RejectPriceSheet, ReportBookingSheet, RoadRequestSheet,  } from './owner/OwnerDecisionSheets';
 
 /** جسر توافق: أي مسار ما زال يفتح «bookingForm» ورقةً يُحوَّل إلى
  *  الشاشة (خطة 1.2 — L1.1 قاعدة 2: الورقة تُغلق ثم تُفتح الوجهة). */

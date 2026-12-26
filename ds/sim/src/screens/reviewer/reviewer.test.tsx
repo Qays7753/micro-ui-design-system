@@ -42,10 +42,11 @@ describe('SA7د — the reviewer screens (§5.1)', () => {
     const queue = document.querySelectorAll('.mds-review-queue-item');
     expect(queue.length).toBe(3);
     expect(screen.getByText('خبز صاج طازج — ربطة 10')).toBeTruthy();
-    // السطر الثاني مقسوم: caption «عرض جديد 1.5 د مخبز الأصيل للجملة»
+    // السطر الثاني مقسوم: caption «إعلان جديد 1.500 د مخبز الأصيل للجملة»
+    // (moneyText وفق قرار 25: بلا تقريب — فلوس الع3 1500 تظهر «1.500»)
     //  (بلا فواصل — البند 104: الوحدة الملحومة أعرض من عمود caption على f200)
     //  والعمر نهاية الصف «منذ 5 ساعات» (ReviewQueueItem الحقيقي)
-    expect(screen.getByText('عرض جديد 1.5 د مخبز الأصيل للجملة')).toBeTruthy();
+    expect(screen.getByText('إعلان جديد 1.500 د مخبز الأصيل للجملة')).toBeTruthy();
     expect(screen.getByText(/منذ 5 ساعات/)).toBeTruthy();
     expect(screen.getByText('مقلوبة مجمدة — صينية 4 أشخاص')).toBeTruthy();
     expect(screen.getByText('كعك بالسمسم — كيس 1 كغ')).toBeTruthy();
@@ -67,8 +68,8 @@ describe('SA7د — the reviewer screens (§5.1)', () => {
     expect(screen.getByText(/السبب الأكثر تكرارًا: معلومات مضللة/)).toBeTruthy();
     expect(screen.getByText('3 بلاغات')).toBeTruthy();
     await press(screen.getByText(/قماش ساتان أبيض — لفّة 25 م/));
-    expect(screen.getByText('أبقِ العرض')).toBeTruthy();
-    expect(screen.getByText('أوقف العرض')).toBeTruthy();
+    expect(screen.getByText('أبقِ الإعلان')).toBeTruthy();
+    expect(screen.getByText('أوقف الإعلان')).toBeTruthy();
     expect(screen.getAllByText('معلومات مضللة').length).toBeGreaterThanOrEqual(1); // السبب في القائمة خلف الورقة وفي صفوفها
   });
 
@@ -76,13 +77,14 @@ describe('SA7د — the reviewer screens (§5.1)', () => {
     await enterReviewer();
     const tab = screen.getAllByRole('tab').find((b) => b.textContent?.endsWith('السائقون'))!;
     await press(tab);
-    // الدليل كاملاً بحالاته (مواصفة A-05): عمر وسائد ومهند — وفلتر الحالة
-    // خلية «الحالة ▾» في سطر النتيجة (الملحق ب) مختارة «مقبول» افتراضاً.
+    // الدليل كاملاً بحالاته (مواصفة A-05 + R4-31): عمر وسائد ومهند —
+    // والفلتر يفتح على «الكل» (عنوان «كل السائقين» يصدق من أول نظرة)،
+    // وخلية «الحالة ▾» في سطر النتيجة بلا اختيار بعد.
     expect(screen.getAllByText(/عمر الزعبي/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/سائد الحوراني/).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByRole('button', { name: 'الحالة، مقبول' })).toBeTruthy();
-    // خيار «قيد المراجعة»: مهند المتقدم في طابور A-02 ويظهر هنا بحالته.
-    await press(screen.getByRole('button', { name: 'الحالة، مقبول' }));
+    expect(screen.getByRole('button', { name: /الحالة/ })).toBeTruthy();
+    // «قيد المراجعة»: مهند المتقدم في طابور A-02 يظهر هنا بحالته.
+    await press(screen.getByRole('button', { name: /الحالة/ }));
     await press(screen.getByRole('option', { name: /قيد المراجعة/ }));
     expect(screen.getAllByText(/مهند العامري/).length).toBeGreaterThanOrEqual(1);
     // الاختيار أغلق القائمة — إعادة فتحها للمسح من أول خيار (الكل).
@@ -97,14 +99,37 @@ describe('SA7د — the reviewer screens (§5.1)', () => {
     expect(screen.getByText('أوقف السائق')).toBeTruthy();
   });
 
+  test('السائقون (A-05, البند 149): صف السائق بلا صورة لا يحمل علامة كيان — أيقونة على مربّع العلامة فتبقى المحاذاة (C5/القرار 33 + 13.37)', async () => {
+    await enterReviewer();
+    const tab = screen.getAllByRole('tab').find((b) => b.textContent?.endsWith('السائقون'))!;
+    await press(tab);
+    // مهند D-1061 بلا صورة عمدًا (DRIVERS_WITHOUT_PHOTO): صفه التشغيلي
+    // لا يحمل EntityMark — الحرف يكرر الاسم المكتوب بجانبه (C5)،
+    // والاستثناء في القرار 33 للصورة وحدها.
+    const mohandRow = screen.getByText(/مهند العامري/).closest('button')!;
+    expect(mohandRow.querySelector('.mds-entity-mark')).toBeNull();
+    // ويبدأ صفه بأيقونة ProfileIcon على مربّع عرض العلامة 44
+    // (sim-driver-lead-icon — حل الوكيل الرابع في القرار 76 ب3:
+    // الفتحة تمتد بمحتواها فتبقى نصوص الصفوف على خط واحد 13.37).
+    expect(mohandRow.querySelector('.sim-driver-lead-icon')).not.toBeNull();
+    // والسائقون ذوو الصور (عمر وسائد من DELIVERY-PHOTOS-R4) تحتفظ
+    // صفوفهم بالعلامة-الصورة المسموحة استثناءً.
+    const saedRow = screen.getByText(/سائد الحوراني/).closest('button')!;
+    expect(saedRow.querySelector('.mds-entity-mark')).not.toBeNull();
+    const omarRow = screen.getByText(/عمر الزعبي/).closest('button')!;
+    expect(omarRow.querySelector('.mds-entity-mark')).not.toBeNull();
+  });
+
   test('A-02/A-03: يزن — من «طلبات السائقين» إلى مراجعته بوثائقه وقرارها', async () => {
     await enterReviewer();
-    const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'التوصيل')!;
+    const tab = screen.getAllByRole('tab').find((b) => b.textContent?.includes('التوصيل'))!; // R4-27: الشارة تلحق عدد المهام قبل الاسم
     await press(tab);
     // A-01: صف «طلبات السائقين» يفتح A-02.
     await press(screen.getByText('طلبات السائقين'));
     expect(screen.getAllByText(/يزن القضاة/).length).toBeGreaterThanOrEqual(1);
-    // شارة التكرار حقيقية: هاتف يزن مسجّل لسائد (بيانات البذرة نفسها).
+    // شارة التكرار حقيقية: لوحة يزن مسجّلة لسائد (بيانات البذرة نفسها) —
+    // هاتف يزن رقم المالك المشترك فلا يميّزه (قرار المالك)، والتمييز
+    // بالمعرّف واللوحة.
     expect(screen.getByText('تكرار')).toBeTruthy();
     await press(screen.getAllByText(/يزن القضاة/)[0]!);
     // A-03 بترتيب ر-أ1: تنبيه التكرار أولًا، ثم المعلومات، ثم الوثائق الثلاث.
@@ -115,7 +140,7 @@ describe('SA7د — the reviewer screens (§5.1)', () => {
     expect(screen.getAllByText(/إثبات المركبة/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('اتصل')).toBeTruthy();
     // «اقبل السائق» لا يعمل حتى تُقبل كل الوثائق.
-    expect(screen.getByText('افحص كل وثائقه وقبلها قبل قبول السائق.')).toBeTruthy();
+    expect(screen.getByText('افحص كل أوراقه وقبلها قبل قبول السائق.')).toBeTruthy();
   });
 
   test('the reviewer has no notifications — the real EmptyState', async () => {

@@ -1,0 +1,327 @@
+/*
+ * Sheet.css — BRIEF 23.11 + 23.15. Every value is a token reference; no
+ * raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-sheet {
+  position: fixed;
+  inset: 0;
+  /* 23.15: the first sheet sits at layer.sheet(40) over layer.scrim(30). */
+  z-index: var(--mds-layer-sheet);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.mds-sheet--stacked {
+  /* 23.15: a sheet opened from inside a sheet is sheet-2(60) over
+     scrim-2(50). */
+  z-index: var(--mds-layer-sheet-2);
+}
+
+/* The scrim (layer.scrim / scrim-2 under its sheet). */
+.mds-sheet-scrim {
+  position: absolute;
+  inset: 0;
+  background-color: var(--mds-color-scrim);
+}
+
+/* The panel: canvas background, rounded top corners (the Surface family
+   radius on the top pair), elevation-float shadow; full width on phone,
+   560 max on tablet (width table). */
+/* R2-A2 (العين الجديدة؛ قرار المنسّق التنفيذي): the full sheet's focus
+   lands on its CONTAINER — the same contract as SidePanel; the container
+   is never a Tab target (tabIndex=-1), so it paints no ring while the
+   keyboard rings stay on the real focusables inside. */
+.mds-sheet-panel:focus-visible {
+  outline: none;
+}
+
+.mds-sheet-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--mds-size-sheet-tablet-width);
+  background-color: var(--mds-color-canvas);
+  border-radius: var(--mds-radius-lg) var(--mds-radius-lg) 0 0;
+  box-shadow: var(--mds-elevation-float);
+  overflow: hidden;
+  /* A8/F5.6 (ح05): the open rides duration.lg (was standard 240 — +120). */
+  transition: transform var(--mds-motion-duration-lg) var(--mds-motion-ease-micro);
+  /* ت6 (1.7): content height between the sheet-height pair — 50% floor,
+     92% ceiling (size.sheet-height = ["50%","92%"], not emitted as CSS
+     vars; the panel's containing block is the full-viewport sheet root). */
+  min-height: 50%;
+  max-height: 92%;
+}
+
+/* The creation/edit sheet (ت7): surface background, fields directly on it
+   — and ALWAYS 92% tall (ت6: creation, AskPanel, NotificationCenter). */
+.mds-sheet--form .mds-sheet-panel {
+  height: 92%;
+  background-color: var(--mds-color-surface);
+}
+
+/* The full sheet (batch-2 §1.23, ت6's list): the DETAIL anatomy — canvas
+   with white surfaces — at a FIXED 92% height. NotificationCenter rides
+   it: its pinned group titles and surfaces need the tall body; the empty
+   state rests inside the same fixed frame. */
+.mds-sheet--full .mds-sheet-panel {
+  height: 92%;
+}
+
+/* MANAGE §3.5 (ن-خ20): the FULLSCREEN FORM sheet — 100% of the window.
+   The top pair goes FLAT (fullscreen, no rounded crown), the safe area
+   rides above the header, and the surface background carries the fields
+   DIRECTLY (1.7 ت7 — the form anatomy). The t6 height pair does not
+   apply: nothing is taller than the window. */
+.mds-sheet--size-full .mds-sheet-panel {
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  padding-block-start: env(safe-area-inset-top);
+  /* 13.20 (ف9 — R2 §8ب): الخصائص المنطقية وحدها — زاويتا الأعلى
+     بالتهجئة المنطقية (block-start)، لا بالفيزيائية. */
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+  background-color: var(--mds-color-surface);
+}
+
+/* §3.5-2: the context-bar header — size.context-bar tall, the «رجوع»
+   text button at the inline start, then the label-strong title with the
+   rest of the row (the context-bar's own phone margin, 23.16). */
+.mds-sheet-contextbar {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  height: var(--mds-size-context-bar);
+  padding-inline: var(--mds-layout-screen-margin-phone);
+  background-color: var(--mds-color-surface);
+  flex: 0 0 auto;
+}
+
+/* 23.16 (the system's own rule for top bars, the GuestShell and
+   NotificationCenter precedent): the bottom hairline appears ONLY while
+   content scrolls under the header. */
+.mds-sheet-contextbar--scrolled {
+  border-bottom: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+}
+
+/* The title takes the rest of the row and truncates (§3.5-2). */
+.mds-sheet-title-full {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--mds-color-text-primary);
+}
+
+/* The back button never shrinks out (23.20's own rule for the bar's
+   start side). */
+.mds-sheet-contextbar .mds-sheet-back {
+  flex: 0 0 auto;
+}
+
+/* §3.5: the full sheet's body — the same scroll containment and the
+   direct-child ActionBar reservation (the ت6/ت7 contract). The body
+   itself keeps the sheet padding; the ActionBar rides the panel's
+   bottom edge. */
+.mds-sheet--size-full .mds-sheet-body {
+  padding-block-start: var(--mds-layout-sheet-padding);
+}
+
+
+.mds-sheet--dragging .mds-sheet-panel {
+  /* The drag is 1:1 and interruptible: no transition while the finger
+     is down (23.11). */
+  transition: none;
+}
+
+/* Closing (و-2 item 30): the panel plays its own exit — slides the rest
+   of the way below the fold with the exit motion, the scrim fades with
+   it — THEN the sheet calls onDismiss and the app removes it. The
+   inline transform (drag offset or the closing target) is managed by
+   the component; the class only supplies the exit transition. */
+.mds-sheet--closing .mds-sheet-panel {
+  /* A8/F5.6 (ح06): sheets close on exit.lg with the exit curve. */
+  transition: transform var(--mds-motion-exit-lg) var(--mds-motion-ease-exit);
+}
+
+.mds-sheet--closing .mds-sheet-scrim {
+  opacity: 0;
+  transition: opacity var(--mds-motion-exit-lg) var(--mds-motion-ease-exit);
+}
+
+/* Closed: the sheet rests fully below the fold without transition when
+   not mounted open — the caller usually unmounts it instead. */
+.mds-sheet--closed {
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* The grab zone: handle + header; the drag starts here (or a scrolled-
+   to-top body). */
+.mds-sheet-grab {
+  touch-action: none;
+}
+
+/* The handle: 36×5, full radius, `handle` color, 8 from the top edge
+   (23.11). */
+.mds-sheet-handle {
+  display: block;
+  width: var(--mds-size-handle-width);
+  height: var(--mds-size-handle-height);
+  margin: var(--mds-size-handle-offset) auto 0;
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-handle);
+}
+
+/* The header: title Rubik 22/30/600, padding 20, close IconButton at
+   the end (23.11). */
+.mds-sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mds-space-8);
+  padding: var(--mds-layout-sheet-padding);
+  padding-top: calc(var(--mds-size-handle-offset) + var(--mds-size-handle-height) + var(--mds-space-4));
+}
+
+.mds-sheet-title {
+  /* type quartet shared via .mds-type-title-section (base.css, ds-dup) */
+  margin: 0;
+  color: var(--mds-color-text-primary);
+}
+
+/* The body: scrollable with the scroll contained inside (23.11). */
+/* The close button sits at the header's end corner OUTSIDE the drag
+   zone (the grab area's pointer capture would swallow its :active). */
+.mds-sheet-close {
+  position: absolute;
+  top: calc(var(--mds-size-handle-offset) + var(--mds-size-handle-height) + var(--mds-space-4));
+  inset-inline-end: var(--mds-layout-sheet-padding);
+  /* F12 (13.28): the escape hatch rides above the body's content — the
+     sticky rung (10) keeps it over every content-level peer exactly as
+     the old raw 1 did, and loses only to token users above it (scrim,
+     sheet, toast) as before. */
+  z-index: var(--mds-layer-sticky);
+}
+
+.mds-sheet-body {
+  /* flex: 1 + min-height 0 — the body scrolls INSIDE the clamped panel
+     (the panel never grows past its 92% ceiling; ت6). */
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  /* البند 104/7 (فحص 38): الجسم كومة عمودية أبداً — overflow-y: auto
+     وحده يجعل المحور الأفقي auto محسوبة (قاعدة «المرئي يصير auto»)،
+     فصناديق absolute غير المرئية (نص المال المقروء للقارئ داخل مكونات
+     المحتوى) تنزلق 19px خارج الجسم فيصير «ممراً» بلا توقف ولا محاذاة
+     ولا padding على 320-f200. المحور الأفقي مقصوص: كل محتوى الجسم
+     المرئي داخل عرضه بالقياس، والمقصوص صناديق لا ترسم. */
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding: var(--mds-layout-sheet-padding);
+  padding-top: 0;
+  /* ت6: between two surfaces (and between the body's blocks) the
+     surface-to-surface rhythm. */
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-surface-to-surface);
+  /* 79/ف1 (MICRO-POLISH-R2-1.0): لا شريط تمرير ظاهر في أي عنصر يتمرر —
+     iOS Safari (16.4+, a target) ignores scrollbar-width, so the WebKit
+     rule below hides the bar there too; documented deviation like
+     FilterChips and TextField's ::selection (REPORT S4-3). */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
+}
+
+/* ت6: the sheet's ActionBar rides at the panel's bottom edge (its own
+   fixed layer inside the sheet's stacking context) — the LAST content
+   stays clear of it by scroll-end-padding, so the bar never covers a
+   field. ANY descendant of the body (DIAGNOSIS-PHONE #1's defect: the
+   direct-child-only match dropped the reservation silently whenever a
+   wrapper hosted the content — the sim's .sim-sheet__body composition,
+   a save-flow wrapper, a «يُركَّب لاحقًا» slot); the direct child is
+   merely the simple case of the same rule. The form sheet still puts
+   the bar directly in the body (ت7 drops the inner Surface). */
+.mds-sheet-body:has(.mds-action-bar) {
+  padding-block-end: calc(
+    var(--mds-size-button) + 2 * var(--mds-layout-action-bar-padding-block) +
+    env(safe-area-inset-bottom) + var(--mds-layout-scroll-end-padding)
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-sheet-panel {
+    transition: none;
+  }
+  .mds-sheet--closing .mds-sheet-panel {
+    transition: none;
+  }
+  .mds-sheet--closing .mds-sheet-scrim {
+    transition: none;
+  }
+}
+
+/* headerActions (batch-2 §1.14): the extra header affordance beside the
+ * CLOSE at the inline end (the title starts at the inline start — a
+ * start-side slot would ride over it): the same top, the same escape
+ * from the drag zone, one touch-width apart. */
+.mds-sheet-actions {
+  position: absolute;
+  top: calc(var(--mds-size-handle-offset) + var(--mds-size-handle-height) + var(--mds-space-4));
+  inset-inline-end: calc(var(--mds-layout-sheet-padding) + var(--mds-size-touch-min) + var(--mds-space-4));
+  /* F12 (13.28): the same sticky rung as the close escape hatch beside it. */
+  z-index: var(--mds-layer-sticky);
+}
+
+/* A9 (market §2.1.12): the inner navigation stack — all pages ride one
+   grid cell (the sheet's HEIGHT stays put: the cell is the tallest page),
+   the current page sits flat, the others slide off by their offset.
+   The slide is horizontal within the sheet's bounds: motion.duration.md
+   in, motion.exit.md back; reduced motion: a fade instead. */
+.mds-sheet-pages {
+  display: grid;
+  overflow: hidden;
+}
+
+.mds-sheet-page {
+  grid-area: 1 / 1;
+  transform: translateX(calc(var(--ds-page-offset, 0) * 100% * var(--mds-page-dir, -1)));
+  transition: transform var(--mds-motion-duration-md) var(--mds-motion-ease-micro),
+    opacity var(--mds-motion-duration-md) var(--mds-motion-ease-micro);
+  visibility: hidden;
+}
+
+.mds-sheet-page--current {
+  visibility: visible;
+}
+
+.mds-sheet-page--before {
+  visibility: visible;
+  transition-duration: var(--mds-motion-exit-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-sheet-page {
+    transform: none;
+    transition: opacity var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
+  }
+}
+
+/* §2.1.12: the page-back button rides the header's start corner (the
+   close keeps its own end corner). */
+.mds-sheet-page-back {
+  position: absolute;
+  inset-inline-start: var(--mds-space-8);
+  z-index: var(--mds-layer-content);
+}
+
+
+.mds-sheet-body::-webkit-scrollbar {
+  display: none;
+}

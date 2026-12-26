@@ -10,6 +10,7 @@
  * مشكلة، التقييم، الإلغاء) تعيش في OwnerDecisionSheets وتُفتح من هنا
  * بمعرّفاتها.
  */
+import { dinarText } from '../parts';
 import {
   ContextBar,
   ContactBar,
@@ -39,6 +40,7 @@ import {
   ScheduleBlock,
   liveDriver,
 } from '../../delivery/parts';
+import { askVoiceLongPress } from '../../ask/voice';
 import { initialDraftFor } from './DriverFileScreen';
 import { useDecisionToast } from '../../delivery/decisionToast';
 
@@ -65,9 +67,9 @@ export function BookingDetailScreen() {
   const driver = liveDriver(state.bookingDrivers, b.driverId);
   const driverName = driver?.name ?? driverNumber(b.driverId);
   const t = resolveTimes(b);
-  const kindLabel = b.kind === 'toCustomer' ? 'توصيل لعميل' : b.kind === 'pickup' ? 'إحضار أغراض' : 'يوم كامل';
+  const kindLabel = b.kind === 'toCustomer' ? 'توصيل لزبون' : b.kind === 'pickup' ? 'إحضار أغراض' : 'يوم كامل';
   // 13.4.1: الرسالة الجاهزة برقم الحجز.
-  const waMessage = `مرحبا ${driverName}، معك صاحب مشروع ${projectNameOf(b)}. بخصوص طلب التوصيل رقم ${bookingNumber(b.id)} على Micro، من ${b.from.area} ${b.to ? `لـ${b.to.area} ` : ''}يوم ${dayDisplay(t.arrivalStart)}.\n`;
+  const waMessage = `مرحبا ${driverName}، معك صاحب مشروع ${projectNameOf(b)}. بخصوص طلب التوصيل رقم ${bookingNumber(b.id)} على مايكرو، من ${b.from.area} ${b.to ? `لـ${b.to.area} ` : ''}يوم ${dayDisplay(t.arrivalStart)}.\n`;
 
   // قرارات مباشرة (بلا ورقة) وأوراق (بمعرفاتها في SharedSheets).
   const actions: Record<string, () => void> = {
@@ -84,7 +86,7 @@ export function BookingDetailScreen() {
   };
   // الرئيسي المسمّى بسعر (ص2/ص3): وافق بـ X د — قرار 34: ورقة تأكيد
   // تسمي المبلغ (U3 «يُلزم طرفاً آخر») لا تنفيذ مباشر.
-  const approveLabel = `وافق بـ ${moneyD(b.offeredPrice ?? 0)} د`;
+  const approveLabel = `وافق بـ ${dinarText(moneyD(b.offeredPrice ?? 0))}`;
   if (b.state === 'awaitingPriceApproval') {
     actions[approveLabel] = () => dispatch({ type: 'ui/openSheet', id: `approvePrice:${b.id}` });
   }
@@ -172,6 +174,7 @@ export function BookingDetailScreen() {
           <AskButton
             selected={state.ui.askUnread}
             onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
+            onLongPress={() => askVoiceLongPress(dispatch)}
           />
         }
         onMore={() => setMenuOpen(true)}
@@ -263,7 +266,7 @@ export function BookingDetailScreen() {
 }
 
 function projectNameOf(b: Booking): string {
-  return b.project === 'yasmine' ? 'ورشة الياسمين للخياطة' : 'حلويات بيت الريف';
+  return b.project === 'yasmine' ? 'Zman Greens' : 'حلويات بيت الريف';
 }
 
 function ScheduleBlockWithLabel({ b }: { b: Booking }) {

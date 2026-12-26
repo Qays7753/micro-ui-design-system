@@ -30,3 +30,8 @@ import { NotificationsButton } from '@micro/ds';
 
 <NotificationsButton value={3} onPress={openNotifications} />
 ```
+
+
+## ما حُذف
+
+خيار `variant="count"` (micro-r4/1-notifications §2، دفعة 0.21.0) انتقل إلى مكوّنه الخاص `NotificationsBell` (micro-r5/2-notifications-search، القرار 91: النسخ أولاً) مع مربعه وعدده ورنّته وحالاته الثلاث — حُذف من هنا كله. الجرس (نقطة `dot` وحدها) كما كان تماماً: النقطة 8px والعدد في الاسم المقروء وحده.

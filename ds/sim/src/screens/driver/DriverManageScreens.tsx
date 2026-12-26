@@ -35,6 +35,7 @@ import { moneyText } from '../parts';
 import { filsToMoneyString } from '../../format';
 import { SimActionBar } from '../../shell/SimActionBar';
 import { liveDriver } from '../../delivery/parts';
+import { askVoiceLongPress } from '../../ask/voice';
 import { useToastExit } from '../../motion/toastMotion';
 import { SIM_DRIVER_ID } from '../../delivery/reducer';
 import { APPLY_VEHICLES } from './DriverApplyScreens';
@@ -79,6 +80,7 @@ export function DriverPricesScreen() {
           <AskButton
             selected={state.ui.askUnread}
             onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
+            onLongPress={() => askVoiceLongPress(dispatch)}
           />
         }
       />
@@ -101,7 +103,7 @@ export function DriverPricesScreen() {
         {rows.length ? (
           /* L4/P1 (الفحص 6): الصفوف داخل سطح — لا صف يتيم خارج Surface. */
           <Surface>
-            <div className="sim-rows">
+            {/* فاصل قوائم التوصيل (الجزء 1 بند 2): الصفوف أبناء السطح مباشرة — فجوة sim-rows الـ12 تُبطل فاصل المكتبة (78ج) */}
               {rows.map((r, i) => (
                 <ObjectRow
                   key={`${r.from}-${r.to}-${i}`}
@@ -126,7 +128,6 @@ export function DriverPricesScreen() {
                   }
                 />
               ))}
-            </div>
           </Surface>
         ) : (
           <p className="sim-apply-line">لا أسعار لطرق بعد.</p>
@@ -260,6 +261,7 @@ export function DriverEditScreen() {
           <AskButton
             selected={state.ui.askUnread}
             onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
+            onLongPress={() => askVoiceLongPress(dispatch)}
           />
         }
       />
