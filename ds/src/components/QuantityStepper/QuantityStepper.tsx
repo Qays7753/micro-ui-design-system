@@ -147,7 +147,6 @@ export function QuantityStepper({
   const classes = [
     'mds-quantity-stepper',
     disabled ? 'mds-quantity-stepper--disabled' : '',
-    variant === 'face' ? 'mds-quantity-stepper--face' : '',
     total !== undefined ? 'mds-quantity-stepper--with-total' : '',
     className,
   ]

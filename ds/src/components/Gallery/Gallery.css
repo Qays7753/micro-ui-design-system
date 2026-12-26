@@ -119,6 +119,8 @@
   position: absolute;
   inset-block-end: var(--mds-space-12);
   inset-inline: 0;
+  margin-inline: auto;
+  width: fit-content;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -464,3 +466,16 @@
   transform: none;
 }
 
+
+/* الكسر لقاعدة bleed الأقدم في ترتيب الملف (نفس الخصوصية 0,2,0):
+   الجُرمان معاً (overlay + bleed) يرفعان الخصوصية فوقها — التوسيط
+   فيزيائي كما في النموذج (.dt: left 50% وتحويل ‎-50%‎) بلا اعتماد على
+   هوامش auto في RTL، والحشوة 6/8 لا هامش الشاشة. */
+.mds-gallery--bleed.mds-gallery--dots-overlay .mds-gallery-dots {
+  padding: 6px var(--mds-space-8);
+  inset-inline: auto;
+  left: 50%;
+  right: auto;
+  margin-inline: 0;
+  transform: translateX(-50%);
+}
