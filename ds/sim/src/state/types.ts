@@ -786,6 +786,12 @@ export type SimAction =
      والمحرر (S-05/S-06)، والتواصل (M-09/M-13/M-15)، والبلاغ (M-14). ── */
   | { type: 'market/openHome' }
   | { type: 'market/pressTab' } // قرار 21 (سوق v1): ضغط تبويب السوق — سلوكه كامل هنا
+  /* ── السوق 2.0 (MICRO-MARKET-2.0): تنقّل جولة السوق القادمة في
+     المخفّض — ضغط التبويب يقرأ السلسلة ويعيدها إلى الرئيسية من أي
+     عمق (قرار 21 مع الجولة القادمة؛ العيبة رصدها المنسق 26/12). ── */
+  | { type: 'market/nextNavigate'; view: MarketNextView } // دخول أمامي: يثبّت القسم إن كان قسماً
+  | { type: 'market/nextBack' } // سهم الرأس: خطوة إلى الوراء ويستعيد موضع الشاشة (ت9)
+  | { type: 'market/nextReset' } // التبويب داخل الجولة: الرئيسية وتصفير تام للفلاتر
   /* ── أدواتي-1 «التكلفة والسعر» (MICRO-TOOLS-1.0 §5): المسودة
      الجارية والمحفوظات والخروج — الشاشة تقرأ ولا تحسب (الحساب
      في tools/pricing.ts دوال نقية). ── */
@@ -913,6 +919,26 @@ export interface ListingDraft {
   hoursTo: string | null;
 }
 
+/** عرض من جولة السوق القادمة (خلف MARKET_NEXT_READY في
+ * featureFlags.ts): الرئيسية أصل السلسلة دائماً، و«كل الأقسام» والقسم
+ * والنتائج و«كل الفلاتر» تدخل أماماً وترجع بسهم الرأس. السلسلة في
+ * المخفض لا حالة محلية كي يقرأها ضغط تبويب «السوق» (قرار 21: من أي
+ * عمق يعيد إلى الرئيسية). */
+export type MarketNextView =
+  | { name: 'home' }
+  | { name: 'allSections' }
+  | { name: 'section'; categoryId: string }
+  | { name: 'results'; scope: 'latest' | 'search' }
+  | { name: 'filters'; from: 'section' | 'results' };
+
+/** سلسلة جولة السوق القادمة — آخر views هو المعروض، وforward يميّز
+ * الدخول الأمامي (يبدأ التمرير من الأعلى) من الرجوع (يستعيد موضعه
+ * المحفوظ — ت9). */
+export interface MarketNextStack {
+  views: MarketNextView[];
+  forward: boolean;
+}
+
 /** شريحة السوق. */
 export interface MarketState {
   /** الإعلانات الحية — نسخة عميقة من MARKET_LISTINGS تطبّق عليها أفعال
@@ -955,4 +981,7 @@ export interface MarketState {
   reachedAsked: string[];
   /** M-15: إعلان السؤال المفتوح (عنوانه في الورقة). */
   reachedFor: string | null;
+  /** جولة السوق القادمة (S01..S15 خلف MARKET_NEXT_READY) — الرئيسية
+   *  أصل سلسلتها، وسلسلتها هنا كي يصح عودة التبويب منها (قرار 21). */
+  next: MarketNextStack;
 }

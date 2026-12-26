@@ -201,6 +201,9 @@ export function initialMarket(): MarketState {
     contactedAt: {},
     reachedAsked: [],
     reachedFor: null,
+    /* جولة السوق القادمة: الرئيسية أصل السلسلة (أول عرض دائماً) —
+     * المفتاح مطفأ على main فلا تُقرأ إلا خلف MARKET_NEXT_READY. */
+    next: { views: [{ name: 'home' }], forward: true },
   };
 }
 

@@ -194,6 +194,36 @@ export function marketReducer(state: SimState, action: MarketAction): SimState {
         },
       };
     }
+    /* ── السوق 2.0 (MICRO-MARKET-2.0): تنقّل الجولة القادمة. السلسلة
+       في المخفض كي يقرأها ضغط تبويب «السوق» — عيبة المنسق 26/12: كان
+       التبويب داخل قسم لا يعيد إلى رئيسية الجولة (حالة محلية لا يراها
+       الشريط). قراراتها قرارات السوق نفسها (قرار 21 وت9). ── */
+    case 'market/nextNavigate': {
+      /* بذرة سياق القسم كما market/openCategory في الرئيسية القائمة:
+       * دخول شاشة القسم يثبّت القسم ويصفّر فرعه — بلا انتقال حقيقي. */
+      const seed: Partial<MarketState> =
+        action.view.name === 'section'
+          ? { filters: { ...state.market.filters, category: action.view.categoryId, sub: null } }
+          : {};
+      return withMarket(state, {
+        ...seed,
+        next: { views: [...state.market.next.views, action.view], forward: true },
+      });
+    }
+    case 'market/nextBack':
+      /* سهم الرأس: خطوة إلى الوراء — والرئيسية أصل السلسلة فلا أخذ
+       * منها (الحالة تُقرأ كما كانت حين length=1). */
+      return state.market.next.views.length > 1
+        ? withMarket(state, { next: { views: state.market.next.views.slice(0, -1), forward: false } })
+        : state;
+    case 'market/nextReset':
+      /* قرار 21 مع الجولة القادمة: «العودة إلى الرئيسية تصفير تام» —
+       * الفلاتر كلها (القسم أيضاً) والسلسلة إلى الرئيسية وحدها،
+       * والرجوع (forward=false) يستعيد موضع الرئيسية المحفوظ (ت9). */
+      return withMarket(state, {
+        filters: clearedFilters(state.market.filters),
+        next: { views: [{ name: 'home' }], forward: false },
+      });
     case 'market/openCategory':
       // M-03 يفتح بفلاتر القسم نفسها: قسم محدد وبلا فرع وبلا فلاتر أخرى.
       return forwardTo(
