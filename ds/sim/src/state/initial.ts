@@ -25,7 +25,7 @@ export function initialUi(): UiState {
   return { screen: 'today', navKind: 'tab', prevScreen: null, navStack: [], selectedDate: null, ordersView: savedView, openListing: null, sheet: null, sheetStack: [],
     accountPanel: false, landPending: null,
   cancelToast: null, land: null, lastDetrack: null, heldNew: [], askPending: null, askResult: null, askUnread: false,
-    driverRatingsUnread: false, askPrefill: null, inviteArmed: false, tipOpen: false, responsibilitySeen: false, search: '', searchOpen: false, lastMarketScreen: null,
+    driverRatingsUnread: false, askPrefill: null, inviteArmed: false, tipOpen: false, askReturnShot: null, askReturnRun: 0, responsibilitySeen: false, search: '', searchOpen: false, lastMarketScreen: null,
     settingsEdits: { nameOverrides: {}, projectLogo: null, personPhoto: null, personName: null }, recon: null };
 }
 
@@ -224,6 +224,7 @@ export function initialState(): SimState {
     project: 'yasmine',
     buyer: false,
     amountsHidden: false,
+    photos: { project: null, person: null },
     // §3.1: أول فتح «شهر» (معيار 8: الاختيار محفوظ بين الزيارات).
     dashboardPeriod: 'month',
     movements: MOVEMENTS.map((m) => ({ ...m })),

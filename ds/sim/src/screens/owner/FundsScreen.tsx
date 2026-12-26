@@ -15,8 +15,9 @@
 import {
   FundBankIcon,
   FundCashIcon,
+  FundsMergeIcon,
+  FundsReviewIcon,
   Money,
-  MoneyReviewIcon,
   ObjectRow,
   Surface,
   Tile,
@@ -25,7 +26,7 @@ import {
   Button,
   AmountField,
   Sheet,
-  MoneyInIcon,
+  BackIcon,
 } from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
@@ -97,23 +98,29 @@ export function FundsScreen() {
           {/* الأفعال في بطاقة (F01) — «ادمج الصندوقين» آخرها، وبعد الدمج
               «راجع فلوسك» وحده (F06). */}
           <Surface density="list" className="sim-funds-actions">
+            {/* F01 (.rw في النموذج): أيقونة 22 في البداية والسهم في
+                النهاية — ميزان «راجع فلوسك» وسهمُو «ادمج الصندوقين»
+                رسما النموذج نفسه (FundsReviewIcon/FundsMergeIcon). */}
             {!merged ? (
               <>
                 <ObjectRow
                   label="حوّل بينهما"
-                  leading={<TransferIcon />}
+                  leading={<TransferIcon size={22} />}
+                  trailing={<BackIcon size={16} />}
                   onPress={() => dispatch({ type: 'ui/openSheet', id: 'movement:transfer' })}
                 />
                 <ObjectRow
                   label="راجع فلوسك"
                   caption="عدّ ما معك وقارنه"
-                  leading={<MoneyReviewIcon size={22} />}
+                  leading={<FundsReviewIcon size={22} />}
+                  trailing={<BackIcon size={16} />}
                   onPress={() => dispatch({ type: 'ui/navigate', screen: 'moneyReview', kind: 'forward' })}
                 />
                 <ObjectRow
                   label="ادمج الصندوقين"
                   caption="يصير كله في الكاش"
-                  leading={<MoneyInIcon size={22} />}
+                  leading={<FundsMergeIcon size={22} />}
+                  trailing={<BackIcon size={16} />}
                   onPress={() => setMergeAsk(true)}
                 />
               </>
@@ -121,7 +128,8 @@ export function FundsScreen() {
               <ObjectRow
                 label="راجع فلوسك"
                 caption="عدّ ما معك وقارنه"
-                leading={<MoneyReviewIcon size={22} />}
+                leading={<FundsReviewIcon size={22} />}
+                trailing={<BackIcon size={16} />}
                 onPress={() => dispatch({ type: 'ui/navigate', screen: 'moneyReview', kind: 'forward' })}
               />
             )}

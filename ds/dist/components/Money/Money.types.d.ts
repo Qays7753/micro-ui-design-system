@@ -102,6 +102,12 @@ export interface MoneyProps extends HTMLAttributes<HTMLSpanElement> {
      *  from formatMoney (23.17 — the visual drop is not a reader drop);
      *  the missing «—» never carried a unit anyway (§3.1). */
     unit?: 'shown' | 'none';
+    /** Whole dinars (لوحة المؤشرات، micro-final/4-dashboard): an amount
+     *  whose fils are exactly zero renders WITHOUT its decimal part —
+     *  «1.379 د» not «1.379.000 د»; an amount WITH fils keeps its three
+     *  decimals (ف2: never rounded). Rides formatMoney's own `whole`
+     *  option straight through. */
+    whole?: boolean;
     /** loading renders the skeleton block and sets aria-busy (BRIEF 8, 23.17). */
     state?: MoneyState;
     /** Disabled look: disabled-fg text (BRIEF 23.2). */

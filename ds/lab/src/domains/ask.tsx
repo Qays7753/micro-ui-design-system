@@ -362,13 +362,17 @@ function AskPanelGarden() {
 }
 
 function AskCompose() {
-  // Frozen like every compose page: the AskButton and the panel's wing.
+  // Frozen like every compose page: the panel's wing. The ask button
+  // itself is live (the owner's 26/12 order: no inert ask-button samples
+  // in the lab) — its press lands on the page as a visible count, the
+  // same live-counter discipline as the market bar's specimens.
+  const [askHits, setAskHits] = useState(0);
   return (
     <div className="lab-compose-screen" data-ds-check="ask-compose">
       <ContextBar
         label={t('sr.switchProject')}
         leading={<ProjectSwitcher label="ورشة الياسمين للخياطة" caption={ar['role.owner'].text} onPress={() => {}} />}
-        trailing={<><NotificationsButton value={3} onPress={() => {}} /><AskButton onPress={() => {}} /></>}
+        trailing={<><NotificationsButton value={3} onPress={() => {}} /><AskButton onPress={() => setAskHits((n) => n + 1)} /></>}
       />
       <Surface>
         <AskUserMessage label="كم بعت هذا الأسبوع؟" />
@@ -381,6 +385,9 @@ function AskCompose() {
           <Button variant="secondary" size="sm" onPress={() => {}}>{ar['ask.title'].text}</Button>
         </div>
       </div>
+      {askHits > 0 ? (
+        <div className="lab-row lab-row--full"><span className="lab-label">زر «اسأل» — نُقر {askHits}</span></div>
+      ) : null}
     </div>
   );
 }

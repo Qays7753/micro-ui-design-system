@@ -19,10 +19,9 @@
  * بطاقات J07 إلى حساب المالك، والمورد إلى حسابه، والزائر
  * («أتصفح وأسأل»/«تصفّح بلا حساب»/«تصفّح السوق») إلى الزائر.
  */
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   AmountsHiddenIcon,
-  ArrowUpRightIcon,
   AskSymbolIcon,
   BackIcon,
   Button,
@@ -37,6 +36,9 @@ import {
   InlineBanner,
   NavDeliveryIcon,
   NavFinanceIcon,
+  ArrowBackIcon,
+  ArrowSquareOutIcon,
+  MicroLogo,
   NavMarketIcon,
   NavOrdersIcon,
   NavTodayIcon,
@@ -91,9 +93,20 @@ const ROLE_ART: Record<string, string> = {
 /** شعار مايكرو مع الاسم (J01/J02/J10/J13/J14/J15): نافذة
  * 120×28 تقص من شعار 144×45 — MicroLogo lockup بلا motion
  * (الشعار بلا حركة: حركة الفتح عند الوكيل الخامس). */
-function LogoLockup() {
+function LogoLockup({
+  ref,
+  hidden = false,
+}: {
+  ref?: React.Ref<HTMLDivElement>;
+  /* حركة «أول مرة»: الشعار الثابت مخفي حتى تصل الحركة. */
+  hidden?: boolean;
+}) {
   return (
-    <div className="sim-start-logo">
+    <div
+      ref={ref}
+      className="sim-start-logo"
+      style={hidden ? { visibility: 'hidden' } : undefined}
+    >
       {/* المحاكاة: اسم العلامة نص مباشر (ar بلا مفتاح
           للعلامة في هذا الإصدار). */}
       <img src={microLogo} alt="مايكرو" />
@@ -107,8 +120,9 @@ function BackButton({ onBack }: { onBack: () => void }) {
   return (
     <div className="sim-start-back">
       <IconButton label={ar['button.back'].text} onPress={onBack}>
-        {/* السهم من مكتبة ds (Phosphor) — لا حروف مكان الأيقونات. */}
-        <BackIcon />
+        {/* النموذج (2-start J04/J05): سهم كامل «→» من Phosphor
+            (arrow-right خام — في RTL يشير يمينًا)، لا caret. */}
+        <ArrowBackIcon />
       </IconButton>
     </div>
   );
@@ -244,13 +258,20 @@ function StartShell({
         <div className="sim-start-body">{children}</div>
       )}
       {fixed}
-      {/* شريط المحاكاة: زر «تجاوز» أسفل اليسار تحت الشاشة
-          (48 لمسًا) — لا يغطي زرًا ولا نصًا من التصميم. */}
-      <div className="sim-start-simbar" data-sim-bar="">
-        <button type="button" className="sim-start-skip" onClick={onExit}>
-          تجاوز
-        </button>
-      </div>
+      {/* قرار المالك 27/12: «تجاوز» زر عائم أعلى الشاشة يمينًا لا
+          يأخذ أي مساحة — لمس 44 وبعده عن اليمين 16 ويحترم
+          safe-area؛ ومع زر الرجوع على خط واحد إلى يساره بمسافة 8.
+          J07: فوق الشريط العلوي. J11/J12: فوق الطبقة المعتمة. */}
+      <button
+        type="button"
+        className={
+          'sim-start-skip' +
+          (back || inFlowBack ? ' sim-start-skip--with-back' : '')
+        }
+        onClick={onExit}
+      >
+        تجاوز
+      </button>
     </div>
   );
 }
@@ -275,6 +296,19 @@ export function StartFlow({
   ) => void;
 }) {
   const [screen, setScreen] = useState<StartScreenId>(startScreen);
+
+  /* قرار المالك 27/12 — حركة الشعار «أول مرة» (القرار 93):
+     open-first من المكتبة كما هي بلا حركة جديدة، وهدفها رمز
+     الشعار في J01، والشعار الثابت مخفي حتى تصل الحركة. تعمل عند
+     فتح الرحلة من أولها فقط (لا عند الرجوع إلى J01)، و«تقليل
+     الحركة» يعني شعارًا ساكنًا من أول إطار. splash على iPhone
+     وحده كما في القرار 93. */
+  const [logoFlight, setLogoFlight] = useState(
+    startScreen === 'welcome' &&
+      !(typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches),
+  );
+  const j01LogoRef = useRef<HTMLDivElement>(null);
   /* النموذج J05: «أدير مشروعي» مختارة عند الفتح — حد وخلفية
    * ومربع بعلامة، و«تابع» مفعّل. */
   const [picked, setPicked] = useState<readonly string[]>(['owner']);
@@ -295,7 +329,7 @@ export function StartFlow({
         <StartShell onExit={onExit} screen="welcome" art={(
             <StartArt scene="welcome" label="مساعد ذكي، وموعد طلبك، وحركاتك المالية" />
           )}>
-          <LogoLockup />
+          <LogoLockup ref={j01LogoRef} hidden={logoFlight} />
           <WelcomeTitle a={START_TEXTS.welcome.titleA} b={START_TEXTS.welcome.titleB} />
           <p className="sim-start-sub">{START_TEXTS.welcome.line}</p>
           <GoogleSlotSim onPress={() => setScreen('waiting')} />
@@ -306,6 +340,24 @@ export function StartFlow({
             ]}
           />
           <p className="sim-start-terms">{START_TEXTS.welcome.terms}</p>
+          {logoFlight ? (
+            <div className="sim-start-flight" aria-hidden="true">
+              <MicroLogo
+                shape="lockup"
+                motion="open-first"
+                size={210}
+                to={j01LogoRef}
+                splash={
+                  typeof navigator !== 'undefined' &&
+                  (/iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+                    (navigator.platform === 'MacIntel' &&
+                      navigator.maxTouchPoints > 1))
+                }
+                label="مايكرو"
+                onEnd={() => setLogoFlight(false)}
+              />
+            </div>
+          ) : null}
         </StartShell>
       )}
 
@@ -440,7 +492,10 @@ export function StartFlow({
           scroll
           back={
             <div className="sim-start-backflow">
-              <IconButton label={ar['button.back'].text} onPress={() => setScreen('welcome')} />
+              <IconButton label={ar['button.back'].text} onPress={() => setScreen('welcome')}>
+                {/* النموذج J05: سهم الرجوع نفسه «→». */}
+                <ArrowBackIcon />
+              </IconButton>
             </div>
           }
           fixed={
@@ -648,7 +703,8 @@ export function StartFlow({
             primary={{
               /* النموذج J04: أيقونة سهم صاعد يمين على الزر. */
               label: START_TEXTS.createAccount.open,
-              leading: <ArrowUpRightIcon />,
+              /* النموذج J04: مربع يخرج منه سهم (ArrowSquareOut). */
+              leading: <ArrowSquareOutIcon />,
               onPress: () => undefined,
             }}
             links={[
@@ -872,7 +928,8 @@ export function StartFlow({
           {/* القشرة الموحدة (مكوّن واحد لا نسختان) — والمحتوى من
            * نموذج J12: بطاقة الحساب والمجموعتان بخلفية معتمة. */}
           <div className="sim-start-j12-shell">
-          <AccountPanel label="لوحة الحساب" bottom={48}>
+          <AccountPanel label="لوحة الحساب">
+          <div className="sim-start-j12">
             {/* بطاقة الحساب أولًا */}
             <div className="sim-start-account-card">
               <span className="sim-start-account-avatar" aria-hidden="true">س</span>
@@ -927,6 +984,7 @@ export function StartFlow({
               </button>
             </div>
             <p className="sim-start-terms">هاتف مشترك؟ سجّل الخروج حين تنتهي.</p>
+          </div>
           </AccountPanel>
           </div>
         </StartShell>

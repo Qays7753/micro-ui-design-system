@@ -167,7 +167,7 @@ export const arBase = {
   'confirm.sampleTitle': { kind: 'title', text: 'حذف الحركة؟' },
   'confirm.sampleSentence': { kind: 'help', text: 'ستُحذف الحركة نهائياً ولا يمكن التراجع عنها.' },
   'title.confirmSheet': { kind: 'title', text: 'ورقة التأكيد' },
-  'row.sampleCaption': { kind: 'help', text: 'فستان سهرة · درج الكاش' },
+  'row.sampleCaption': { kind: 'help', text: 'فستان سهرة · الكاش' },
   'row.sampleTime': { kind: 'help', text: '10:24 ص' },
   'title.objectRow': { kind: 'title', text: 'الصف' },
   'state.oneLine': { kind: 'badge', text: 'سطر واحد' },
@@ -1385,6 +1385,8 @@ export const arBase = {
   'lab.toolsTitle': { kind: 'title', text: 'أدوات المختبر' },
   'lab.h.toggle': { kind: 'title', text: 'إعداد يعمل فوراً' },
   'title.toggle': { kind: 'title', text: 'المفتاح' },
+  'lab.h.switch': { kind: 'title', text: 'زر التشغيل والإطفاء' },
+  'title.switch': { kind: 'title', text: 'الزر' },
   'title.radio': { kind: 'title', text: 'مجموعة الراديو' },
   'sr.clearSearch': { kind: 'screen-reader', text: 'امسح البحث' },
   // K1.2/K1.3 (DESIGN-STANDARD-4.0, A4): the bar's own search texts.

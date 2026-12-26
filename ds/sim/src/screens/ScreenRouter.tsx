@@ -7,7 +7,12 @@
  */
 
 import { useSim, useSimDispatch } from '../state/store';
-import { MONEY_NEXT_READY, NOTIFY_ORDERS_NEXT_READY } from '../state/featureFlags';
+import { MONEY_NEXT_READY, NOTIFY_ORDERS_NEXT_READY, PANEL_NEXT_READY } from '../state/featureFlags';
+/* المساعدة وقص الصورة وتنزيل مايكرو (MICRO-HELP-PHOTO-INSTALL) خلف
+   PANEL_NEXT_READY — لا مدخل ما دام المفتاح مطفأاً؛ مداخلها صفوف
+   اللوحة التي تركها الثاني للثالث. */
+import { HelpScreen } from './help/HelpScreen';
+import { PhotoCropScreen } from './help/PhotoCropScreen';
 import { useScreenKey } from '../motion/screenPresence';
 import { CloseIcon } from '@micro/ds';
 import { DriverScreen } from './driver/DriverScreen';
@@ -188,6 +193,13 @@ export function ScreenRouter() {
     // الصناديق خلف المفتاح (لا مدخل): المفتاح مطفأ فلا تُرسم.
     case 'funds':
       return MONEY_NEXT_READY ? <FundsScreen /> : null;
+    // المساعدة وقص الصورة خلف PANEL_NEXT_READY (لا مدخل)
+    case 'help':
+      return PANEL_NEXT_READY ? <HelpScreen /> : null;
+    case 'cropProject':
+      return PANEL_NEXT_READY ? <PhotoCropScreen target="project" /> : null;
+    case 'cropPerson':
+      return PANEL_NEXT_READY ? <PhotoCropScreen target="person" /> : null;
     case 'orders':
       // بند 1 (ملاحظات المالك 0.3.14): القائمة والتقويم طريقتا عرض لنفس
       // الشاشة داخل OrdersScreen — ordersCalendar لم يعد شاشة.
