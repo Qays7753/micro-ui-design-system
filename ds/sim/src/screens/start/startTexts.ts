@@ -5,18 +5,23 @@
  */
 export const START_TEXTS = {
   welcome: {
-    title: 'شغلك كله، في مكان واحد',
+    /* جولة التطابق: العنوان سطران كما في النموذج
+     * (J01: «شغلك كله،» ثم «في مكان واحد»). */
+    titleA: 'شغلك كله،',
+    titleB: 'في مكان واحد',
     line: 'مشاريع، ومورّدون، وتوصيل، ومساعد ذكي يجاوبك.',
     browse: 'تصفّح بلا حساب',
     noAccount: 'ليس عندي حساب',
     terms: 'بالمتابعة توافق على الشروط وسياسة الخصوصية',
   },
   waiting: {
-    label: 'ننتظر Google…',
+    title: 'ننتظر Google…',
     cancel: 'ألغِ',
   },
   cancelled: {
-    banner: 'ألغيت الدخول. تابع متى شئت.',
+    /* جولة التطابق (نموذج J14): «لم يكتمل الدخول. جرّب
+     * متى شئت.» — كلمات النموذج هنا تعلو. */
+    banner: 'لم يكتمل الدخول. جرّب متى شئت.',
   },
   offline: {
     banner: 'لا يوجد إنترنت. يعمل الزر حين يعود.',
@@ -26,8 +31,10 @@ export const START_TEXTS = {
     line: 'ادخل بحسابك، وتكمل من حيث توقفت.',
   },
   expired: {
+    /* جولة التطابق (نموذج J11): «ادخل بحسابك نفسه. ما
+     * كتبته باقٍ كما هو.» */
     title: 'خرجت من حسابك',
-    line: 'اضغط لتكمل ما كنت فيه.',
+    line: 'ادخل بحسابك نفسه. ما كتبته باقٍ كما هو.',
     notMine: 'هذا ليس حسابي',
   },
   browser: {
@@ -39,11 +46,14 @@ export const START_TEXTS = {
       { label: 'افتح الإنترنت في هاتفك' },
       { label: 'الصق الرابط وادخل' },
     ],
+    copy: 'انسخ رابط مايكرو',
     copied: 'نُسخ الرابط',
     keepBrowsing: 'أكمل التصفّح هنا',
   },
   roles: {
+    /* جولة التطابق (نموذج J05). */
     title: 'ماذا تريد من مايكرو؟',
+    line: 'اختر كل ما يناسبك. تغيّره متى شئت.',
     choices: [
       { id: 'owner', label: 'أدير مشروعي', line: 'الطلبات والمالية والتوصيل.', art: 'option-project' },
       { id: 'supplier', label: 'أبيع للمشاريع', line: 'أعرض موادي وخدماتي في السوق.', art: 'option-supplier' },
@@ -76,6 +86,7 @@ export const START_SCREEN_ORDER = [
   'createAccount',
   'firstOpen',
   'driverStart',
+  'supplierStart',
   'driverWait',
   'sharedPhone',
   'signedOut',

@@ -15,7 +15,7 @@ import { START_TEXTS } from './startTexts';
 describe('StartFlow خلف START_FLOW_READY (conf98 الجزء 2)', () => {
   it('J01: الترحيب يعرض العنوان والسطر والرابطين والشروط', () => {
     render(<StartFlow />);
-    expect(screen.getByText(START_TEXTS.welcome.title)).toBeTruthy();
+    expect(screen.getByText(START_TEXTS.welcome.titleA)).toBeTruthy();
     expect(screen.getByText(START_TEXTS.welcome.line)).toBeTruthy();
     expect(screen.getByText(START_TEXTS.welcome.browse)).toBeTruthy();
     expect(screen.getByText(START_TEXTS.welcome.noAccount)).toBeTruthy();
@@ -73,7 +73,7 @@ describe('StartFlow خلف START_FLOW_READY (conf98 الجزء 2)', () => {
 
   it('J02: «ننتظر Google…» مع «ألغِ» يقود إلى J14 (ألغيت الدخول)', () => {
     render(<StartFlow startScreen="waiting" />);
-    expect(screen.getByText(START_TEXTS.waiting.label)).toBeTruthy();
+    expect(screen.getByText(START_TEXTS.waiting.title)).toBeTruthy();
     fireEvent.click(screen.getByText(START_TEXTS.waiting.cancel));
     expect(screen.getByText(START_TEXTS.cancelled.banner)).toBeTruthy();
   });
