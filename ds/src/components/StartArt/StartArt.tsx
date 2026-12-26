@@ -18,6 +18,7 @@ export function StartArt({
   label,
   space = 'default',
   paused = false,
+  projectName,
   className,
   ref,
   ...rest
@@ -44,11 +45,15 @@ export function StartArt({
           />
         ))
       ) : (
-        <div
-          key={scene}
-          className="mds-start-art-frame"
-          dangerouslySetInnerHTML={{ __html: BAND_ART[scene] }}
-        />
+        <div key={scene} className="mds-start-art-frame">
+          <div dangerouslySetInnerHTML={{ __html: BAND_ART[scene] }} />
+          {/* conf98 جولة التطابق (نموذج J06): اسم المشروع على
+           * بطاقة الصندوق في رسم «project» — طبقة نص فوق
+           * موضع البطاقة، يتغير مع كتابة المستخدم. */}
+          {scene === 'project' && projectName ? (
+            <span className="mds-start-art-project-name">{projectName}</span>
+          ) : null}
+        </div>
       )}
     </div>
   );

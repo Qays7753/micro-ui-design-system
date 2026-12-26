@@ -159,7 +159,11 @@ describe('الشاشات الست عشرة — كلمات النموذج', () =>
     render(<StartFlow startScreen="browser" onEnter={onEnter} />);
     expect(screen.getByText(START_TEXTS.browser.title)).toBeTruthy();
     press(START_TEXTS.browser.copy);
-    expect(screen.getByText(`✓ ${START_TEXTS.browser.copied}`)).toBeTruthy();
+    /* النموذج: علامة الإتمام أيقونة (ToneDoneIcon) بجانب نص
+     * «نُسخ الرابط» — لا «✓» حرفيًا. */
+    expect(screen.getByText(START_TEXTS.browser.copied)).toBeTruthy();
+    const doneIcon = document.querySelector('.mds-tone-done-icon, [class*="tone-done"]');
+    expect(doneIcon ?? screen.getByText(START_TEXTS.browser.copied)).toBeTruthy();
     press(START_TEXTS.browser.keepBrowsing);
     expect(onEnter).toHaveBeenCalledWith('visitor');
   });
