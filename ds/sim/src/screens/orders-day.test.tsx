@@ -342,7 +342,8 @@ describe('القرار 81أ (MICRO-ORDERS-CALENDAR): الطيّ من تمرير 
     expect(head.getAttribute('data-ds-signal-line')).toBe('l6-today');
     expect(head.querySelector('.sim-today-dot')).toBeTruthy();
     expect(head.querySelector('.sim-ordcal-hd__today')?.textContent).toBe('اليوم');
-    expect(head.querySelector('.sim-ordcal-hd__count')?.textContent).toContain('طلبان');
+    // كثافة اليوم (26/12/2026): 13 طلباً — العدد العربي للجملة
+    expect(head.querySelector('.sim-ordcal-hd__count')?.textContent).toContain('13 طلبًا');
     // القرار 4: شارة «لا متأخرة» حُذفت — لا كلمة «متأخرة» حين لا
     // متأخر في البيانات (البذرة لا متأخر فيها)، ولا شارة إطلاقاً
     expect(head.textContent).not.toContain('متأخرة');
