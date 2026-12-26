@@ -41,7 +41,8 @@ export interface AskButtonProps {
   invite?: boolean;
   /** r6 §4: the invite ended on its own (`true`) — the app records its day. */
   onInviteEnd?: (played: boolean) => void;
-  /** The ref on the internal MicroLogo root — the app's aim for open-*/tip/start/close. */
+  /** The ref on the internal MicroLogo root — the app's single aim for
+   *  the open motions, MicroLogoTip, the landing travel, and the close return. */
   markRef?: Ref<HTMLSpanElement>;
   /** r6 §4 «إغلاق المحادثة»: the place the mark returns from on close. */
   returnFrom?: MicroLogoPlace;

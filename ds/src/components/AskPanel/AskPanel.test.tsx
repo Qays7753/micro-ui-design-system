@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -252,7 +253,7 @@ describe('AskPanel 117 (K2.1/K2.2 — the header symbol and its motions)', () =>
     expect(trail.lastElementChild?.className).toContain('mds-ask-panel-close');
   });
 
-    it('§2.2 (0.20.0): no welcome cycle anywhere — the landing\'s ASSEMBLE lives on the empty screen\'s centered mark alone', () => {
+    it('§2.2 (0.20.0 + MICRO-R6 §4): no welcome cycle anywhere — the landing is the MicroLogo itself at the empty screen\'s center', () => {
     const { container } = render(<AskPanel label="المالية" onDismiss={() => {}} />);
     expect(container.querySelector('.mds-ask-panel-symbol--welcome')).toBeNull();
     expect(container.querySelector('.mds-ask-panel-welcome-mark')).toBeNull();
@@ -261,9 +262,62 @@ describe('AskPanel 117 (K2.1/K2.2 — the header symbol and its motions)', () =>
     );
     const mark = empty.querySelector('.mds-ask-panel-welcome-mark') as HTMLElement;
     expect(mark).not.toBeNull();
+    const logo = mark.querySelector('.mds-micro-logo') as HTMLElement;
+    expect(logo).not.toBeNull();
+    expect(logo.getAttribute('data-motion')).toBe('start');
+    expect(logo.style.width).toBe('64px');
     const svg = mark.querySelector('svg') as SVGSVGElement;
     expect(svg.getAttribute('width')).toBe('64');
     expect((empty.querySelector('.mds-ask-panel-welcome-text') as HTMLElement).className).toContain('mds-type-title-screen');
+  });;
+
+  it('MICRO-R6 §3/§4 — the landing answers the voice: arm at the long-press entry, listen only once the capture truly begins, and never start again after', () => {
+    // the long-press entry arms at once (no start ever played — the
+    // first motion carries `from` and it is `arm`)
+    const armed = render(
+      <AskPanel label="المالية" onDismiss={() => {}} empty welcome="كيف أساعدك اليوم؟" recording />,
+    );
+    const armedLogo = armed.container.querySelector('.mds-micro-logo') as HTMLElement;
+    expect(armedLogo.getAttribute('data-motion')).toBe('arm');
+    // the capture begins: listen — never a frame before
+    armed.rerender(
+      <AskPanel label="المالية" onDismiss={() => {}} empty welcome="كيف أساعدك اليوم؟" recording capture voiceLevel={0.7} />,
+    );
+    expect((armed.container.querySelector('.mds-micro-logo') as HTMLElement).getAttribute('data-motion')).toBe('listen');
+    // the recording ends: the baseline rests — start never replays
+    armed.rerender(
+      <AskPanel label="المالية" onDismiss={() => {}} empty welcome="كيف أساعدك اليوم؟" />,
+    );
+    expect((armed.container.querySelector('.mds-micro-logo') as HTMLElement).getAttribute('data-motion')).toBe('none');
+    // and a second recording arms again from the resting baseline
+    armed.rerender(
+      <AskPanel label="المالية" onDismiss={() => {}} empty welcome="كيف أساعدك اليوم؟" recording />,
+    );
+    expect((armed.container.querySelector('.mds-micro-logo') as HTMLElement).getAttribute('data-motion')).toBe('arm');
+    armed.unmount();
+    // the short-press entry starts (it traveled from the bar via from)
+    const started = render(
+      <AskPanel label="المالية" onDismiss={() => {}} empty welcome="كيف أساعدك اليوم؟" />,
+    );
+    expect((started.container.querySelector('.mds-micro-logo') as HTMLElement).getAttribute('data-motion')).toBe('start');
+  });
+
+  it('MICRO-R6 §4 — landingRef and landingFrom pass to the mark: the app aims at it and captures its place', () => {
+    const landingRef = createRef<HTMLSpanElement>();
+    const from = createRef<HTMLSpanElement>();
+    const { container } = render(
+      <AskPanel
+        label="المالية"
+        onDismiss={() => {}}
+        empty
+        welcome="كيف أساعدك اليوم؟"
+        landingRef={landingRef}
+        landingFrom={from}
+      />,
+    );
+    const logo = container.querySelector('.mds-micro-logo') as HTMLElement;
+    expect(landingRef.current).toBe(logo);
+    expect(from.current).not.toBe(logo);
   });;
 
     it("§2.4 (0.20.0): the think logic lives in AskThinking alone — the panel mounts no symbol anywhere and carries no think copy", () => {
@@ -285,29 +339,23 @@ describe('AskPanel 117 (K2.1/K2.2 — the header symbol and its motions)', () =>
     expect(container.querySelector('.mds-ask-panel-jump')).toBeNull();
   });;
 
-  it('§2.2 css (0.20.0): the landing assemble rides the brand assemble tokens — the four units, the per-unit delays, the question after the total; reduce stops it on BOTH channels; no think copies here', () => {
+  it('§2.2 css (MICRO-R6/القرار 93): the landing is MicroLogo itself — the assemble keyframes left with the retired motion, and the question waits for the start motion’s own end', () => {
     const css = readFileSync(join(__dirname, 'AskPanel.css'), 'utf8');
-    // the assemble: the four units on their per-unit delays, the offset
-    // and opacity from the token, the brand welcome ease
-    expect(css).toContain('@keyframes mds-ask-landing-assemble');
-    expect(css).toContain('var(--mds-motion-brand-assemble-ms) var(--mds-motion-brand-welcome-ease)');
-    expect(css).toContain('var(--mds-motion-brand-assemble-delay-left)');
-    expect(css).toContain('var(--mds-motion-brand-assemble-delay-top)');
-    expect(css).toContain('var(--mds-motion-brand-assemble-delay-bottom)');
-    expect(css).toContain('var(--mds-motion-brand-assemble-delay-right)');
-    // the distance: the token's SCREEN offset converted to the icon's
-    // user units by the tsx (--mds-ask-landing-unit) — px inside an SVG
-    // element weighs the viewBox scale, not screen px. Item 198: the
-    // unit rides INSIDE the token («Npx»), so the keyframe carries no
-    // raw 1px carrier (ds-raw-values green without any exception).
-    expect(css).toContain('calc(var(--mds-ask-landing-dx) * var(--mds-ask-landing-unit))');
-    expect(css).not.toContain('* 1px');
-    expect(css).toContain('var(--mds-motion-brand-assemble-opacity-end)');
-    // the question appears after the assemble's total
-    expect(css).toMatch(/mds-ask-landing-question[\s\S]*?var\(--mds-motion-brand-assemble-total\)/);
-    // the OS channel and the provider channel both stop the landing
-    expect(css).toContain("[data-ds-motion-reduced='true'] .mds-ask-panel-welcome-mark [id='module-left']");
-    expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.mds-ask-panel-welcome-mark \[id='module-left'\][\s\S]*?animation: none/);
+    // the assemble retired with its motion (r6 §7): no keyframes, no
+    // unit carrier, no per-module ids anywhere in the landing
+    expect(css).not.toContain('mds-ask-landing-assemble');
+    expect(css).not.toContain('--mds-ask-landing-unit');
+    expect(css).not.toContain("[id='module-left']");
+    expect(css).not.toContain('var(--mds-motion-brand-assemble-ms)');
+    // the question appears after the start motion's own end — the same
+    // two numbers the engine's motionEnd('start') reads (back-at + back)
+    expect(css).toMatch(
+      /mds-ask-landing-question[\s\S]*?calc\([\s\S]*?--mds-motion-brand-logo-start-back-at-ms[\s\S]*?--mds-motion-brand-logo-start-back-ms[\s\S]*?\)[\s\S]*?both;/,
+    );
+    // the OS channel and the provider channel both stop the landing's
+    // text (the logo carries its own reduced form inside the copy)
+    expect(css).toContain("[data-ds-motion-reduced='true'] .mds-ask-panel-welcome-text");
+    expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.mds-ask-panel-welcome-text[\s\S]*?animation: none/);
     // the retired header hooks stay retired
     expect(css).not.toContain('mds-ask-symbol-welcome');
     expect(css).not.toContain('mds-ask-panel-header--busy');

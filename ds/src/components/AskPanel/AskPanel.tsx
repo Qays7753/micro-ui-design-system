@@ -42,7 +42,7 @@ import { Sheet } from '../Sheet/index';
 import { VoiceInput } from '../VoiceInput/index';
 import type { VoiceInputReportReason } from '../VoiceInput/index';
 import { MicroLogo } from '../MicroLogo/index';
-import type { MicroLogoPlace, MicroLogoSymbolMotion } from '../../lib/micro-logo';
+import type { MicroLogoSymbolMotion } from '../../lib/micro-logo';
 // MICRO-R6/القرار 93: the landing logo is the MicroLogo itself (the
 // AskThinking rotation retired with it); the panel stays shape-only —
 // the app owns the conversation's think/answer/wait/saved marks.

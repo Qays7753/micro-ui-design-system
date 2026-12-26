@@ -38,6 +38,7 @@ const DRIVER_PHOTO = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/
 import { domainSections } from './domains';
 /* R6 (micro-r6، القرار 93): صفحة حركة الشعار ومسرح مقارنتها. */
 import { MicroLogoBareStage, MicroLogoSection, microLogoBareParams } from './micro-logo';
+import { MicroLogoTip } from '@micro/ds';
 import './app.css';
 
 const FUND_ICONS = {
@@ -504,6 +505,8 @@ export function App() {
      (§3) stays the app's state exactly as the host owns it. */
   const [askLabelShown, setAskLabelShown] = useState(true);
   const [askInviteArmed, setAskInviteArmed] = useState(false);
+  /** r6 §4: the mark's own ref — the tip's anchor (and the probe's aim). */
+  const askMarkRef = useRef<HTMLSpanElement | null>(null);
   /* K1.5 (A4): the tip's reason log — the host-side memory the rule
      demands (the library stores nothing). */
   const [askTipReasons, setAskTipReasons] = useState<string[]>([]);
@@ -1522,19 +1525,12 @@ export function App() {
               trailing={
                 <>
                   <NotificationsButton value={notifUnread} onPress={() => { setNotifState('idle'); setNotifOpen(true); }} />
-                  {/* K1.5 (A4): the invite tip rides the compose bar — the
-                      honest K1.5.4 world (the strip under the bar, first
-                      content 16 below it). The reason lands in the page
-                      toast (the bubble is already gone by then). */}
+                  {/* MICRO-R6 §4/§5: the invite plays NOW (the app owns
+                      the when); the bubble under the bar is MicroLogoTip
+                      in the app — the K1.5 bubble left with the roll. */}
                   <AskButton
                     invite={composeInvite}
                     onInviteEnd={() => setComposeInvite(false)}
-                    inviteTip={t('ask.inviteTip')}
-                    inviteTipAllowed
-                    onInviteTipEnd={(reason) => {
-                      setToastText(`التلميح: ${reason}`);
-                      if (reason === 'opened') setAskOpen(true);
-                    }}
                     onPress={() => setAskOpen(true)}
                   />
                 </>
@@ -3732,29 +3728,36 @@ export function App() {
               {askLabelShown ? t('ask.foldAfterOpen') : t('ask.showLabelAgain')}
             </Button>
           </div>
-          {/* the invite (§3): armed — the button waits for the page's
-              quiet then plays once; the flip re-arms a fresh round. */}
+          {/* MICRO-R6 §3/§4 — the invite plays NOW (the app owns the
+              when: the quiet wait is the host's), and the card under
+              the bar is MicroLogoTip anchored at the mark's own ref —
+              the same wiring the app rides (the flip re-arms a fresh
+              round). */}
           <div className="lab-row">
             <span className="lab-label">{t('ask.stateInvite')}</span>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, width: 'fit-content' }}>
+            <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: 8, width: 'fit-content' }}>
               <AskButton
                 invite={askInviteArmed}
                 onInviteEnd={() => setAskInviteArmed(false)}
-                inviteTip="اسأل مايكرو"
-                inviteTipAllowed
-                onInviteTipEnd={(reason) => {
-                  setAskTipReasons((list) => [...list, reason]);
-                  if (reason === 'opened') setAskOpen(true);
-                }}
+                markRef={askMarkRef}
                 onPress={() => setAskOpen(true)}
               />
-              {/* K1.5.4: الشريط الضعيف — الفراغ تحت الشريط الذي تجلس فيه
-                  الفقاعة (سهم 8 + جسم 24). بلا هذه المساحة تمنعها الحماية
-                  لأن أول المحتوى تحتها مباشرة — وهو سلوك القاعدة الصحيح
-                  في كل شاشة مكتظة. */}
+              {/* r6 §4: البطاقة تحت الزر — تُوضع في عنصر position:relative
+                  بعرض الشاشة؛ تظهر عند 1000 من بدء الدعوة وتبقى 6000، وأي
+                  ضغطة على الشاشة تخفيها والضغطة تصل إلى هدفها. */}
+              <MicroLogoTip
+                open={askInviteArmed}
+                anchor={askMarkRef}
+                title="اسأل مايكرو عن مشروعك"
+                onDismiss={() => setAskTipReasons((list) => [...list, 'dismissed'])}
+              >
+                اضغط للكتابة، واضغط مطولاً للكلام.
+              </MicroLogoTip>
+              {/* الشريط الضعيف — الفراغ تحت الشريط الذي تجلس فيه البطاقة
+                  (السهم وجسمها). */}
               <div aria-hidden="true" data-ds-exempt="" style={{ height: 40 }} />
-              {/* K1.5: the host's own memory of the bubble's reasons —
-                  the exact contract onInviteTipEnd gives it. */}
+              {/* the host's own memory of the card's leaves — the exact
+                  contract MicroLogoTip's onDismiss gives it. */}
               <span className="lab-label" data-ds-exempt="">
                 {askTipReasons.length ? askTipReasons.slice(-4).join(' · ') : '—'}
               </span>
@@ -3762,7 +3765,10 @@ export function App() {
             <Button
               variant="text"
               size="sm"
-              onClick={() => setAskInviteArmed((v) => !v)}
+              onClick={() => {
+                setAskTipReasons([]);
+                setAskInviteArmed((v) => !v);
+              }}
               data-ds-exempt=""
             >
               {askInviteArmed ? t('ask.disarmInvite') : t('ask.armInvite')}
