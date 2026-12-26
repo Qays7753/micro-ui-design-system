@@ -306,20 +306,28 @@
    ================================================================== */
 
 /* The cells row (1أ): four content-width cells in ONE row, gap 8, no
-   horizontal scroll. The row is 56-high cells (size.filter-cell). */
+   horizontal scroll. The row is 56-high cells (size.filter-cell). It
+   carries the inline-size container for K1.2's narrow case below. */
 .mds-filter-cells {
   display: flex;
   align-items: stretch;
   gap: var(--mds-layout-chip-gap);
   box-sizing: border-box;
   width: 100%;
+  /* K1.2's narrow case rides the inline-size container at the end of
+     the cell section. */
+  container-type: inline-size;
   /* أ24 (#63, my share): no raw z-index anywhere in this file — the
      dropdown rides the layer token. */
   overflow: visible;
 }
 
 /* 200% text scale: when a cell can no longer hold its name, two
-   columns in two rows (1أ — ListingCard's container check pattern). */
+   columns in two rows (1أ — ListingCard's container check pattern).
+   The attr rides on ANY ancestor — the app plants data-text-scale on
+   its root with its font-scale key (OrderRow's 2ج3 contract: «يعرفها
+   المكوّن من أي سلف») — or on the row itself. */
+[data-text-scale='200'] .mds-filter-cells,
 .mds-filter-cells[data-text-scale='200'] {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -337,10 +345,16 @@
   min-width: 0;
   flex-direction: column;
   align-items: stretch;
+  /* 13-market .cl button: padding 7px 8px 0 — the block flow 18+20
+     rides centered in the asymmetric padding box (name lands y≈12.5).
+     space-8 top + 0 bottom + gap 0 reproduces the same stack with the
+     library's caption type (13/20): name y≈12.0/value y≈32.0 — both
+     within the 2px tolerance of the model's 12.5/30.5. */
   justify-content: center;
-  gap: var(--mds-space-2);
+  gap: 0;
   box-sizing: border-box;
   min-height: var(--mds-size-filter-cell);
+  padding-block: var(--mds-space-8) 0;
   padding-inline: var(--mds-layout-filter-cell-padding);
   border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
   border-radius: var(--mds-radius-md);
@@ -423,6 +437,30 @@
 .mds-filter-cell--open {
   border: var(--mds-border-field-focus) solid var(--mds-color-brand-text);
   padding-inline: calc(var(--mds-layout-filter-cell-padding) - 1px);
+}
+
+/* K1.2's narrow case — the model's ≤339 media (13-market styles.css):
+   when the row itself narrows to the 339-viewport width (339−32 = 307)
+   the cells squeeze their inline padding to 6 and the value line drops
+   to the caption size (13). The CARET STAYS (the model's own svg carries
+   an inline `display: block` that beats its media query — measured at
+   320: svg 12x12 visible, small 52 wide). ListingCard's container check
+   pattern — the component never knows the viewport. The block rides
+   AFTER the --open rule: same specificity, the later file order wins.
+   The narrow open padding (5) keeps the flex basis equal to the closed
+   cell (6+1 borders = 5+2) — the model's .op 6px→5px same arithmetic. */
+@container (max-width: 307px) {
+  .mds-filter-cell {
+    padding-inline: 6px;
+  }
+
+  .mds-filter-cell--open {
+    padding-inline: calc(6px - 1px);
+  }
+
+  .mds-filter-cell-value {
+    font-size: var(--mds-type-caption-size);
+  }
 }
 
 /* Pressed (23.2): the hook state + native :active paint the cell box. */
