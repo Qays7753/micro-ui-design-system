@@ -7,6 +7,7 @@
  */
 
 import { useSim, useSimDispatch } from '../state/store';
+import { MONEY_NEXT_READY } from '../state/featureFlags';
 import { useScreenKey } from '../motion/screenPresence';
 import { CloseIcon } from '@micro/ds';
 import { DriverScreen } from './driver/DriverScreen';
@@ -33,6 +34,9 @@ import { BalancesScreen } from './owner/BalancesScreen';
 import { DeliveryAdminScreen } from './reviewer/DeliveryAdminScreen';
 import { FinanceScreen } from './owner/FinanceScreen';
 import { MovementsScreen } from './owner/MovementsScreen';
+/* شاشات المال الجديدة (أمر المالك 26/12/2026) — خلف MONEY_NEXT_READY:
+   لا مدخل إليها من أي شاشة ما دام المفتاح مطفأًا. */
+import { FinanceWeekScreen } from './owner/FinanceWeekScreen';
 import { OrdersScreen } from './owner/OrdersScreen';
 import { TodayScreen } from './owner/TodayScreen';
 import { MarketScreen } from './market/MarketScreen';
@@ -175,6 +179,10 @@ export function ScreenRouter() {
       return <FinanceScreen />;
     case 'movements':
       return <MovementsScreen />;
+    // شاشات المال خلف المفتاح (لا مدخل): «هذا الأسبوع» — بطاقة الميزان
+    // بأسبوع حي. المفتاح مطفأ فلا تُرسم أصلاً حتى لو وصلها مفتاح ما.
+    case 'financeWeek':
+      return MONEY_NEXT_READY ? <FinanceWeekScreen /> : null;
     case 'orders':
       // بند 1 (ملاحظات المالك 0.3.14): القائمة والتقويم طريقتا عرض لنفس
       // الشاشة داخل OrdersScreen — ordersCalendar لم يعد شاشة.
