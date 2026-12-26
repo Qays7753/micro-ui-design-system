@@ -21,10 +21,11 @@
  * والمراجع فارغ حقيقة (EmptyState بسرده §7).
  */
 import { useState } from 'react';
-import { Button, NotificationsPage, Surface, Toast } from '@micro/ds';
+import { AskButton, Button, NotificationsPage, Surface, Toast } from '@micro/ds';
 import { useSim, useSimDispatch } from '../state/store';
 import { useScrollRestore } from '../motion/scrollRestore';
 import { simPhotoDataUrl, todayNeedsYouList } from './parts';
+import { askVoiceLongPress } from '../ask/voice';
 import type { NotificationData } from '@micro/ds';
 import type { SimNotification } from '../data';
 
@@ -257,10 +258,27 @@ export function NotificationsScreen() {
   };
 
   return (
-    <>
+    <div className="sim-screen" data-sim-screen-body="notifications">
       <NotificationsPage
         title="الإشعارات"
         backLabel="رجوع"
+        end={
+          /* §1: رجوع، و«الإشعارات»، وشعار «اسأل» — زر اسأل نفسه من
+             شريط السياق (القرار 78أ: الشعار وحده في صندوق 40 داخل
+             منطقة 48)، والمرساة ذاتها لطبقة الوصول (ت17). */
+          <span
+            className="sim-ask-anchor"
+            data-sim-ask-target=""
+            data-sim-ask-loading={state.ui.askPending ? '' : undefined}
+          >
+            <AskButton
+              selected={state.ui.askUnread}
+              onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
+              onLongPress={() => askVoiceLongPress(dispatch)}
+              showLabel={false}
+            />
+          </span>
+        }
         groups={groups}
         state={rows.length ? 'ready' : 'empty'}
         loadingTitle="اليوم"
@@ -316,6 +334,6 @@ export function NotificationsScreen() {
           />
         </div>
       ) : null}
-    </>
+    </div>
   );
 }
