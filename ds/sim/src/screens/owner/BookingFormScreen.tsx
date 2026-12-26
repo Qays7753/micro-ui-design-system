@@ -23,38 +23,12 @@
  *   «تغيّر».
  * - **O-13:** ورقة الاختيار بين السائق نفسه ولسائق آخر.
  */
-import {
-  ActionBar,
-  AmountField,
-  BackIcon,
-  Checkbox,
-  ConfirmSheet,
-  ContextBar,
-  DateQuickChips,
-  FilterChips,
-  IconButton,
-  InlineBanner,
-  KeyValueList,
-  Money,
-  ObjectRow,
-  PageHeader,
-  QuantityStepper,
-  Radio,
-  SegmentedControl,
-  SelectedIcon,
-  Sheet,
-  StatusBadge,
-  Surface,
-  TextArea,
-  TextField,
-  TimePicker,
-  Well,
-} from '@micro/ds';
+import { ActionBar, AmountField, BackIcon, Checkbox, ConfirmSheet, ContextBar, DateQuickChips, FilterChips, IconButton, InlineBanner, KeyValueList, Money, ObjectRow, PageHeader, QuantityStepper, Radio, SegmentedControl, SelectedIcon, Sheet, StatusBadge, Surface, TextArea, TextField, TimePicker, Well,  } from '@micro/ds';
 import type { SegmentOption } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { bookingNumber, driverNumber, moneyD } from '../../data/bookings';
-import { moneyText } from '../parts';
+import { dinarText, moneyText } from '../parts';
 import type { Booking } from '../../data/bookings';
 import { liveDriver, ScheduleBlock, loadSentence, RouteLineOf } from '../../delivery/parts';
 import { draftSameAgain } from '../../delivery/drafts';
@@ -240,7 +214,7 @@ export function BookingFormScreen() {
   const priceCaption = (() => {
     if (draft.kind === 'fullDay') return 'يحدد السائق السعر';
     if (!draft.to?.governorate) return 'اختر المحافظتين لترى السعر';
-    return expected != null ? `السعر المتوقع ${moneyD(expected)} د` : 'يحدد السائق السعر';
+    return expected != null ? `السعر المتوقع ${dinarText(moneyD(expected))}` : 'يحدد السائق السعر';
   })();
 
   return (
@@ -311,11 +285,11 @@ export function BookingFormScreen() {
               <p className="sim-form-section__title">المسار</p>
               <RouteLineOf b={draftToBooking(draft)} variant="full" />
               {draft.from.isProjectLocation && draft.kind !== 'pickup' ? (
-                draft.from.governorate ? (
-                  <p className="sim-form-section__caption">
-                    موقع مشروعك: {draft.from.governorate}، {draft.from.area}. {draft.from.address}
-                  </p>
-                ) : (
+                // R4-13: سطر المسار الكامل فوقه يعرض المحافظة والمنطقة
+                //  والعنوان — فلا يكررها الشرح تحته (كان «موقع مشروعك: …»
+                //  بنفس القيم حرفياً). يبقى شطر النقص وحده فهو معلومة
+                //  لا يحمّلها السطر.
+                draft.from.governorate ? null : (
                   // O-06: الموقع ناقص — يُطلب قبل الإرسال لا هنا.
                   <p className="sim-form-section__caption">
                     موقع مشروعك غير محفوظ بعد — سنطلبه منك قبل إرسال الطلب.
@@ -792,7 +766,7 @@ function ReviewSheet({
           {expected != null ? (
             <KeyValueList
               items={[
-                { label: 'السعر المتوقع', value: <Money value={moneyText(expected)} mode="compact" /> },
+                { label: 'السعر المتوقع', value: <Money value={moneyText(expected)} /> },
                 { label: '', value: `يُثبَّت عند الإرسال. إن غيّره ${driverName}، يعود إليك للموافقة.` },
               ]}
             />

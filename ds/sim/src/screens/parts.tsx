@@ -58,6 +58,7 @@ import type { Debt, Delivery, Movement, Order } from '../data/types';
 import { dateDisplay, filsToMoneyString, time12 } from '../format';
 import { useSim, useSimDispatch } from '../state/store';
 import type { SimState } from '../state/types';
+import { askVoiceLongPress } from '../ask/voice';
 import { MARKET_BROWSE_SCREENS } from '../state/types';
 import type { Screen } from '../state/types';
 import { useLiveExpiry } from '../motion/useLiveExpiry';
@@ -361,6 +362,7 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore, barAct
                 <AskButton
                   selected={ui.askUnread}
                   onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
+                  onLongPress={() => askVoiceLongPress(dispatch)}
                   showLabel={false}
                   invite={ui.inviteArmed}
                   inviteAllowed={() => ui.sheet === null && ui.askPending === null}
@@ -747,6 +749,13 @@ export function financeNeedsYou(s: SimState): NeedsItem[] {
  * تكرر القاعدة بيدٍ موازية فمكن أن تنفصل عن المكتبة فقُطعت اليد —
  * الوحدة «د» عند من يستدعيها، والناتج رقم مجرد بكسوره كما خرج من
  * المنسّق. */
+/** ب1-4 (بند 213 جولة المنسق): المبلغ مع وحدته «د» في مسافة
+ * غير قابلة للكسر (U+00A0) — لا ينفصل الحرف عن رقمه عند
+ * الالتفاف (المكان المشترك الوحيد لكل «مبلغ د» في الجُمل). */
+export function dinarText(amountText: string): string {
+  return `${amountText}` + '\u00A0' + 'د';
+}
+
 export function moneyText(fils: number): string {
   const r = formatMoney(filsToMoneyString(fils), { texts: getMoneyTexts() });
   // الإشارة حقل مستقل في نتيجة المنسّق (سالب الإدخال بلا تدفق: إشارة
@@ -868,7 +877,7 @@ export function WeekBars({ values, label, ariaLabel, onAskAbout, todayIndex }: W
               label={`جدول ${label}`}
               items={[
                 ['اليوم', 'الدخل'] as const,
-                ...values.map((v, i) => [DAY_LABELS[i] ?? String(i + 1), `${moneyText(v)} د`] as const),
+                ...values.map((v, i) => [DAY_LABELS[i] ?? String(i + 1), `${dinarText(moneyText(v))}`] as const),
               ]}
             />
           </div>

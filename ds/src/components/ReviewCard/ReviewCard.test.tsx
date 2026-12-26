@@ -141,4 +141,43 @@ describe('ReviewCard', () => {
     const grid = document.querySelector('.mds-review-card-buttons');
     expect(grid?.children.length).toBe(2);
   });
+
+  it('\u0627\u0644\u0642\u0631\u0627\u0631 79(\u0632) (\u0627\u0644\u0628\u0646\u062f 159 \u0644\u0644\u062b\u0627\u0644\u062b): \u0627\u0644\u0645\u0628\u0644\u063a \u064a\u0642\u0628\u0644 \u0645\u062f\u062e\u0644 \u0627\u0644\u0645\u0627\u0644 \u0627\u0644\u0642\u064a\u0627\u0633\u064a (MoneyInput) \u2014 \u0627\u0644\u0633\u0644\u0633\u0644\u0629 \u0645\u062b\u0644 \u0627\u0644\u0631\u0642\u0645 \u060c \u0648\u0644\u0627 \u0642\u0633\u0645\u0629 \u064a\u062f\u0648\u064a\u0629 \u0641\u064a \u0627\u0644\u0645\u0636\u064a\u0641', () => {
+    const { container } = render(
+      <ReviewCard
+        label="\u0645\u0633\u0648\u062f\u0629 \u00b7 \u062e\u0627\u0631\u062c"
+        amount={{ value: '7.000' }}
+        choices={[{ value: 'a', label: '\u0623' }]}
+      />,
+    );
+    expect(container.querySelector('.mds-money')?.textContent).toContain('7.000');
+  });
+
+  it('البند 191: amount.direction reaches the inner Money — «لك» green and «عليك» petrol; omitted stays plain', () => {
+    const a = render(
+      <ReviewCard
+        label="مسودة · خارج"
+        amount={{ value: '275.750', direction: 'in' }}
+        choices={[{ value: 'a', label: 'أ' }]}
+      />,
+    );
+    expect(a.container.querySelector('.mds-money--in')).not.toBeNull();
+    const b = render(
+      <ReviewCard
+        label="مسودة · خارج"
+        amount={{ value: '275.750', direction: 'out' }}
+        choices={[{ value: 'a', label: 'أ' }]}
+      />,
+    );
+    expect(b.container.querySelector('.mds-money--out')).not.toBeNull();
+    const c = render(
+      <ReviewCard
+        label="مسودة · خارج"
+        amount={{ value: '275.750' }}
+        choices={[{ value: 'a', label: 'أ' }]}
+      />,
+    );
+    expect(c.container.querySelector('.mds-money--in')).toBeNull();
+    expect(c.container.querySelector('.mds-money--out')).toBeNull();
+  });
 });

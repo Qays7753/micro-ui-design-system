@@ -15,6 +15,8 @@ import { SimBar } from './shell/SimBar';
 import { SimPanel } from './shell/SimPanel';
 import { SimTabBar } from './shell/SimTabBar';
 import { RoleScreen } from './shell/RoleScreen';
+import { StartFlow } from './screens/start/StartFlow';
+import { START_FLOW_READY } from './state/featureFlags';
 import { TasksSheet } from './shell/TasksSheet';
 import { applyRootFontScale, identityStyle } from './shell/identityStyle';
 import { SimProvider, useSim, useSimDispatch } from './state/store';
@@ -32,6 +34,7 @@ import { readSavedLight, saveTierLight, setMotionPrefs, useMotionPrefs } from '.
 import { installReducedSim } from './motion/reducedSim';
 import { useScrollRestore } from './motion/scrollRestore';
 import { AskWatcher } from './motion/askWatcher';
+import { AskJourneyToast } from './ask/AskScreen';
 import { MarketReachedWatcher } from './screens/market/MarketSheets';
 import { InviteGate } from './motion/inviteGate';
 import { HistoryBridge } from './motion/historyBridge';
@@ -106,6 +109,13 @@ function Shell() {
   const closeTasks = useCallback(() => setTasksOpen(false), []);
   const closePanel = useCallback(() => setPanelOpen(false), []);
 
+  /* conf98 الجزء 2 — رحلة الدخول الجديدة خلف المفتاح وحده:
+     START_FLOW_READY = false على main فلا مدخل يصل إليها
+     ولا يتغير شيء يراه المستخدم؛ تُشغَّل للأمر «شاشات 0.21.0». */
+  if (START_FLOW_READY && state.role === null) {
+    return <StartFlow />;
+  }
+
   if (state.role === null) {
     // م4 — اللوحة تُفتح من شارة النسخة أسفل شاشة الأدوار (ضغطة مطوّلة):
     // فتُعرض هنا أيضًا لا في الهيكل فقط.
@@ -130,6 +140,9 @@ function Shell() {
         style={identityStyle(state.identity)}
         data-sim-app="ready"
         data-sim-font={state.identity.fontScale === 200 ? '200' : undefined}
+        /* خط 200% لل مكوّنات المكتبة (الجزء 2ج3): قواعد OrderRow وFilterChips
+           تقرأ data-text-scale — التطبيق يزرعها مع مفتاح المحاكاة نفسه. */
+        data-text-scale={state.identity.fontScale === 200 ? '200' : undefined}
         /* أداء (0.3.14): صفة الجذر بدل `:has(.sim-bar)` في sim.css —
            الشريط يعرف حالته المالك (المفتاح نفسه) فتُكتب هنا بلا مسح شجرة. */
         data-sim-dev-bar={state.toggles.devBar ? '' : undefined}
@@ -190,6 +203,9 @@ function Shell() {
       {/* ت17 — مراقب Ask: يحسم الطلب بعد ASK_DELAY_MS فور أن يُقدّم —
           إغلاق اللوحة أثناء التفكير لا يلغي الطلب. */}
       <AskWatcher />
+      {/* §6 خطوة 9 (رحلة اسأل): Toast الهبوط فوق الشاشات — المحادثة نزلت
+          فتركبه الشاشة الأم لا ورقة اسأل: «سُجّل المصروف» وفيه «تراجع». */}
+      <AskJourneyToast />
       {/* M-15 — مراقب «هل وصلت للمورد؟»: عودة التطبيق للواجهة بعد
           تواصل بثلاثين ثانية، مرة لكل إعلان يومياً، فوق أي شاشة. */}
       <MarketReachedWatcher />

@@ -43,7 +43,6 @@ export function MovementTypeControl({
 }: MovementTypeControlProps) {
   const classes = [
     'mds-movement-type',
-    state === 'error' ? 'mds-movement-type--error' : '',
     className,
   ]
     .filter(Boolean)

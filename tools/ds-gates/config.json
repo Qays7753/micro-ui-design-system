@@ -92,22 +92,28 @@
   },
   "unified_props": [
     "accept",
+    "accessibilityLabel",
     "action",
     "actionLabel",
     "actions",
     "address",
+    "after",
     "againstYou",
     "age",
     "ageDays",
+    "align",
     "allFiltersLabel",
     "allLabel",
     "allowZero",
+    "alt",
     "amount",
+    "amountBand",
     "appearance",
     "applied",
     "appliedCount",
     "approve",
     "approved",
+    "art",
     "aspect",
     "attention",
     "audience",
@@ -115,14 +121,21 @@
     "badge",
     "badgeLabel",
     "balance",
+    "balancesHidden",
+    "belowZeroHint",
     "bleed",
     "busy",
     "byRequest",
     "canCall",
     "cancelled",
     "caption",
+    "capture",
+    "change",
+    "cardSubtitle",
+    "cardTitle",
     "cellShape",
     "cells",
+    "center",
     "channels",
     "checks",
     "children",
@@ -137,15 +150,19 @@
     "contactLabel",
     "content",
     "contentHeight",
+    "context",
     "corner",
     "countTone",
     "counted",
     "counter",
+    "danger",
     "date",
     "day",
     "deadline",
     "debt",
     "decided",
+    "defaultSelectedId",
+    "detail",
     "defined",
     "delivers",
     "density",
@@ -161,52 +178,67 @@
     "draft",
     "draftScale",
     "driver",
+    "due",
+    "edgeColor",
     "editing",
     "emphasis",
     "empty",
+    "emptyHint",
+    "emptyText",
     "end",
     "error",
     "evidence",
     "expandable",
     "expanded",
+    "expense",
     "explanation",
     "extraStatus",
     "favorite",
     "featured",
+    "fils",
     "firstFrom",
     "flip",
     "flow",
     "focus",
+    "foldDistance",
+    "foldRef",
     "forYou",
     "fractional",
     "from",
     "fullDayLabel",
     "fullLabel",
     "gone",
-    "header",
+    "grid",
     "header",
     "headerActions",
     "headerFormat",
+    "heading",
     "hidden",
+    "hiddenCenterLabel",
     "hideClose",
+    "hideJump",
     "highlight",
     "hour",
     "href",
-    "icon",
     "icon",
     "id",
     "image",
     "inList",
     "incomplete",
+    "income",
     "indent",
     "initial",
     "initialDate",
+    "inputMode",
     "invite",
     "inviteAllowed",
     "inviteTip",
     "inviteTipAllowed",
+    "irreversible",
     "isCurrentWeek",
+    "isFolded",
     "isSelf",
+    "isWeek",
     "items",
     "key",
     "label",
@@ -218,6 +250,7 @@
     "layout",
     "leading",
     "leadingContent",
+    "line",
     "lines",
     "link",
     "linkable",
@@ -232,6 +265,7 @@
     "max",
     "maxItems",
     "maxVisible",
+    "media",
     "menu",
     "message",
     "meta",
@@ -249,6 +283,7 @@
     "moreLabel",
     "muted",
     "name",
+    "next",
     "note",
     "notice",
     "now",
@@ -275,7 +310,11 @@
     "onLandedEnd",
     "onLockedPress",
     "onLongPress",
+    "onMarkAllRead",
+    "onModeChange",
+    "onSelectItem",
     "onMonthPress",
+    "onMonthStep",
     "onMore",
     "onNavigate",
     "onNext",
@@ -296,11 +335,14 @@
     "onSaveShown",
     "onSelect",
     "onSend",
+    "onStep",
     "onStop",
     "onSubmit",
     "onSuggestion",
     "onToday",
     "onToggle",
+    "onUndo",
+    "onWeekStep",
     "open",
     "optional",
     "options",
@@ -311,6 +353,7 @@
     "pages",
     "paid",
     "parts",
+    "paused",
     "percent",
     "permissionDenied",
     "phone",
@@ -337,12 +380,14 @@
     "readOnly",
     "reasons",
     "recent",
+    "recording",
     "ref",
     "reject",
     "result",
     "resultLabel",
     "results",
     "reveal",
+    "root",
     "route",
     "routeHint",
     "rows",
@@ -350,12 +395,18 @@
     "saveState",
     "saved",
     "saving",
+    "scale",
+    "scrollTo",
+    "scroller",
     "search",
     "searchState",
     "secondary",
     "selected",
+    "shareText",
     "selectedLabel",
     "sentence",
+    "setFold",
+    "shape",
     "shortLabel",
     "showLabel",
     "showNumber",
@@ -363,10 +414,12 @@
     "singular",
     "size",
     "slots",
+    "srDebt",
     "srLabel",
     "src",
     "stage",
     "stale",
+    "stamp",
     "start",
     "startMinutes",
     "state",
@@ -381,6 +434,7 @@
     "supplier",
     "supported",
     "swipeAction",
+    "switchLabel",
     "tag",
     "target",
     "testID",
@@ -390,9 +444,12 @@
     "title",
     "to",
     "today",
+    "toggle",
     "tone",
+    "tools",
     "total",
     "trailing",
+    "transcript",
     "trimZeros",
     "types",
     "unavailable",
@@ -409,35 +466,15 @@
     "variant",
     "verified",
     "voice",
+    "voiceNotice",
+    "weekArrows",
     "weekStart",
     "weight",
     "welcome",
     "whatsAppLabel",
-    "year",
-    "foldRef",
-    "setFold",
-    "foldDistance",
-    "isFolded",
-    "root",
-    "grid",
-    "onMonthStep",
-    "onWeekStep",
-    "scroller",
-    "isWeek",
-    "toggle",
-    "scrollTo",
-    "hideJump",
-    "weekArrows",
-    "onStep",
-    "recording",
-    "capture",
-    "transcript",
-    "inputMode",
-    "onModeChange",
-    "onUndo",
-    "irreversible",
-    "accessibilityLabel",
-    "srDebt"
+    "x",
+    "y",
+    "year"
   ],
   "banned_props_jsx": [
     "onLongTap",
@@ -462,7 +499,16 @@
     "backgroundColor",
     "textColor"
   ],
-  "_props_note": "banned_props_types applies to component prop interfaces (*.types.ts and interface/type blocks in component .tsx) — BRIEF 23.18: no aliases (color for tone, type for variant) and no free design-value props. HTML attribute pass-through on real elements (e.g. type=\"button\") is not a component prop. flow/debt: Money's signed forms (BRIEF 8: داخل/خارج/تحويل، لك/عليك) — flow renamed from direction per BRIEF-ADDENDUM-1.6 و-1 item 31; direction REMAINS the Metric/HeroSurface diff-line node (BRIEF 23.8). placeholder: TextField format hint (23.24(10)). optional: TextField's optional-field mark (lesson rule 67: only optional fields carry «اختياري» after the label). || batch-2 3.3 (م-خ1..م-خ3): items/min/max/step/weekStart/mode/useSystemKeyboard — mode NOT kind (owner decision 1.3; kind stays banned in JSX). || 1.7 ت12 (3ب.4): landed — ObjectRow's one-shot arrival state after a save closes its sheet (motion.landed). || batch-2 4.13 (§1.27): start/end — PeriodValue's OWN date fields (the value carries الحجم والبداية, and the custom range its end), data fields of a value object, not design-value props. || batch-2 4.14 (§3.5): month/year/day/date — MonthGrid's own date fields (the displayed month and the CellDay record), data fields of value objects, not design-value props. || batch-2 4.17 (§3.5): balance — FundOption's own data field (the fund's balance rendered through Money), a value-object field, not a design-value prop. || batch-2 4.18 (§1.11): url — PhotoItem's own preview field (the file/object URL), a value-object field, not a design-value prop. || batch-2 4.19 (§1.12): permissionDenied/supported — VoiceInput's own capability states (the mic's permission and the browser's speech support), state flags, not design-value props. || B5 (§6.1–§6.4): age/unread — ReviewQueueItem's queue-age and unopened data fields; checks/reasons/preview/details/describedBy — DecisionCard/DriverApprovalCard's app-supplied lists and nodes (ActionBar's describedBy binds §6.2-7's aria-describedby). || 2026-11-29 vocabulary audit (agent-2): the 67 pre-existing props of the merged tree (rows/badge/hour/startMinutes/minutes/time/now/market/paid/... — the value-object and data fields of the shipped phase-1..4.19 components) joined the list at once: the tree at 4c1152f6 measured 67 ds-props violations despite its green claim; each is a data field of a shipped component, none is a design-value prop — agent-1 verifies their own at the final round. || B6 (§7.1): onSend — AskPanel's single send callback (the ONLY send path; no auto-send, ق1 of §7.10). || batch-2 4.19 (§1.12): permissionDenied/supported — VoiceInput's own capability states (the mic's permission and the browser's speech support), state flags, not design-value props. 'unit' joined at 4.21: PriceTierBuilder's range-unit word from the app (BATCH2-SPECS §1.14 data «عبوات»); MANAGE's LineItemRow (ن-خ18) reuses it later. 'from'/'to'/'price' joined at 4.21: PriceTier's quantity-range and price data fields (BATCH2-SPECS §1.14 — the app's tier list items). 'headerActions' joined at 4.21: Sheet's additive header-start slot (§1.14's in-header delete; never in the drag zone). || B6 (§7.3/§7.7): voice — the spoken-question mic prefix flag; gone — the deleted-object state. || B7 (§8.0/§8.2/§8.5/§8.7): hidden — the charts' hidden-amounts flag (the written values hide, the drawing stays, §8.0 المخفية); incomplete — MANAGE 3.12's ن-خ28 data flag; percent — ChartStacked's part share; previous — ChartCompare's paired period. All data/state flags, none a design value. || Section ب (MANAGE 2.6-2.11, 3.9, 3.11): the manage vocabulary — OrderRow's status/swipeAction, LedgerRow/BalanceRow/Statement's amount objects, InsightCard's expandable/expanded/lines/note/sentence/onToggle/onNavigate, StatusBadge's icon (3.7), WeekStrip's header bundle (monthLabel/monthSr/isCurrentWeek/onPrev/onNext/onToday/onMonthPress/dots), AgendaList's headerFormat/pinned/initialDate/onReachStart, and the shared caption-part fields money/parts/muted. All data/state fields and the spec's own handler names, none a design value. || Section ب: `title` — MANAGE's own name for InsightCard's and Statement's heading prop (2.10, 2.11); it left the banned-alias list (the specs win over the generic alias rule). || MB5 (MANAGE-COMPONENTS-SPECS §2.2–§2.9, agent-2's six): LineItemRow's quantity/onQuantityChange/onEdit/onLockedPress (ن-خ18/ن-خ30 — §2.5's own fields and handlers), NameField's suggestions/onSelect (§2.3 ن-خ3 — the app-ordered suggestion list and its selection), QuickActions' fullLabel (§2.2 — the row's full spoken name), ReviewCard's choices/resultLabel/onChoose/onReopen (§2.9 ن-خ9 — the two-three choice list, the result caption and its handlers). All data fields and the specs' own handler names, none a design value. || 2026-12-06 (agent-1, the fixes round): countTone — Section's count tone (DIAGNOSIS-PHONE #19 fix, ر-05/ف-ت6 of VISUAL-REVIEW-1.0): neutral caption-strong number by default, the waiting badge opt-in where the composition means «يحتاجك». || أ14 (2026-12-06, VISUAL-REVIEW-1.0 ق1/ج2): focus — Surface's logical focus-surface flag (role.surface-focus + color.surface-focus-edge; one per screen, on the top needs-you/now section). || القرار 85 (توضيح 2، 23/12/2026): direction is the UNIFIED meaning name in every money component (in|out|transfer|loss, MICRO-MONEY-3.0 §8) — the screen passes the meaning once and the circle, the color and the reader text all follow it; flow stays Money’s old alias with the SAME new behavior (no signs) until its call sites are replaced, then it is deleted.",
+  "banned_props_types_exceptions": {
+    "_note": "القرار 91 «النسخ أولاً» (25/12/2026): رسوم micro-r5 تُنسخ حرفياً وواجهتها تحمل color كحقل بيانات (لون سلسلة الرسم يمرره التطبيق — قيمة CSS خام: var(--mds-…) كما في README §2.3/§2.7، ليس بديل اسم tone ولا قيمة تصميم للمكوّن)، فتُعفى ملفات أنواعها المذكورة وحدها من منع اسم color. المنع باقٍ في كل ملف آخر وكل مكوّن جديد — البوابة لم تُضعف بل صار استثناؤها موثقاً محصوراً كمثل registry_exceptions وraw_values_allowlist.",
+    "color": {
+      "ds/src/components/ChartBalance/ChartBalance.types.ts": "ChartBalanceSide.color وChartBalanceCenter.color (micro-r5/1-components §2.7، القرار 91): لون الجانب ولون الفرق من التطبيق — بيانات الرسم، لا اسم tone",
+      "ds/src/components/ChartQuad/ChartQuad.types.ts": "ChartQuadItem.color (micro-r5/1-components §2.4، القرار 91): لون عمود السلسلة من التطبيق («أي لون CSS، الأفضل رمز») — بيانات الرسم، لا اسم tone",
+      "ds/src/components/ChartRing/ChartRing.types.ts": "ChartRingItem.color (micro-r5/1-components §2.5، القرار 91): لون جزء الحلقة من التطبيق («أي لون CSS، الأفضل رمز») — بيانات الرسم، لا اسم tone",
+      "ds/src/components/ChartTanks/ChartTanks.types.ts": "ChartTanksItem.color وChartTanksItem.edgeColor (micro-r5/1-components §2.6، القرار 91): لونا السائل وحافته من التطبيق («لون السائل» و«لون الحافة» — ألوان بيانات الرسم، لا أسماء tone)"
+    }
+  },
+  "_props_note": "banned_props_types applies to component prop interfaces (*.types.ts and interface/type blocks in component .tsx) — BRIEF 23.18: no aliases (color for tone, type for variant) and no free design-value props. HTML attribute pass-through on real elements (e.g. type=\"button\") is not a component prop. flow/debt: Money's signed forms (BRIEF 8: داخل/خارج/تحويل، لك/عليك) — flow renamed from direction per BRIEF-ADDENDUM-1.6 و-1 item 31; direction REMAINS the Metric/HeroSurface diff-line node (BRIEF 23.8). placeholder: TextField format hint (23.24(10)). optional: TextField's optional-field mark (lesson rule 67: only optional fields carry «اختياري» after the label). || batch-2 3.3 (م-خ1..م-خ3): items/min/max/step/weekStart/mode/useSystemKeyboard — mode NOT kind (owner decision 1.3; kind stays banned in JSX). || 1.7 ت12 (3ب.4): landed — ObjectRow's one-shot arrival state after a save closes its sheet (motion.landed). || batch-2 4.13 (§1.27): start/end — PeriodValue's OWN date fields (the value carries الحجم والبداية, and the custom range its end), data fields of a value object, not design-value props. || batch-2 4.14 (§3.5): month/year/day/date — MonthGrid's own date fields (the displayed month and the CellDay record), data fields of value objects, not design-value props. || batch-2 4.17 (§3.5): balance — FundOption's own data field (the fund's balance rendered through Money), a value-object field, not a design-value prop. || batch-2 4.18 (§1.11): url — PhotoItem's own preview field (the file/object URL), a value-object field, not a design-value prop. || batch-2 4.19 (§1.12): permissionDenied/supported — VoiceInput's own capability states (the mic's permission and the browser's speech support), state flags, not design-value props. || B5 (§6.1–§6.4): age/unread — ReviewQueueItem's queue-age and unopened data fields; checks/reasons/preview/details/describedBy — DecisionCard/DriverApprovalCard's app-supplied lists and nodes (ActionBar's describedBy binds §6.2-7's aria-describedby). || 2026-11-29 vocabulary audit (agent-2): the 67 pre-existing props of the merged tree (rows/badge/hour/startMinutes/minutes/time/now/market/paid/... — the value-object and data fields of the shipped phase-1..4.19 components) joined the list at once: the tree at 4c1152f6 measured 67 ds-props violations despite its green claim; each is a data field of a shipped component, none is a design-value prop — agent-1 verifies their own at the final round. || B6 (§7.1): onSend — AskPanel's single send callback (the ONLY send path; no auto-send, ق1 of §7.10). || batch-2 4.19 (§1.12): permissionDenied/supported — VoiceInput's own capability states (the mic's permission and the browser's speech support), state flags, not design-value props. 'unit' joined at 4.21: PriceTierBuilder's range-unit word from the app (BATCH2-SPECS §1.14 data «عبوات»); MANAGE's LineItemRow (ن-خ18) reuses it later. 'from'/'to'/'price' joined at 4.21: PriceTier's quantity-range and price data fields (BATCH2-SPECS §1.14 — the app's tier list items). 'headerActions' joined at 4.21: Sheet's additive header-start slot (§1.14's in-header delete; never in the drag zone). || B6 (§7.3/§7.7): voice — the spoken-question mic prefix flag; gone — the deleted-object state. || B7 (§8.0/§8.2/§8.5/§8.7): hidden — the charts' hidden-amounts flag (the written values hide, the drawing stays, §8.0 المخفية); incomplete — MANAGE 3.12's ن-خ28 data flag; percent — ChartStacked's part share; previous — ChartCompare's paired period. All data/state flags, none a design value. || Section ب (MANAGE 2.6-2.11, 3.9, 3.11): the manage vocabulary — OrderRow's status/swipeAction, LedgerRow/BalanceRow/Statement's amount objects, InsightCard's expandable/expanded/lines/note/sentence/onToggle/onNavigate, StatusBadge's icon (3.7), WeekStrip's header bundle (monthLabel/monthSr/isCurrentWeek/onPrev/onNext/onToday/onMonthPress/dots), AgendaList's headerFormat/pinned/initialDate/onReachStart, and the shared caption-part fields money/parts/muted. All data/state fields and the spec's own handler names, none a design value. || Section ب: `title` — MANAGE's own name for InsightCard's and Statement's heading prop (2.10, 2.11); it left the banned-alias list (the specs win over the generic alias rule). || MB5 (MANAGE-COMPONENTS-SPECS §2.2–§2.9, agent-2's six): LineItemRow's quantity/onQuantityChange/onEdit/onLockedPress (ن-خ18/ن-خ30 — §2.5's own fields and handlers), NameField's suggestions/onSelect (§2.3 ن-خ3 — the app-ordered suggestion list and its selection), QuickActions' fullLabel (§2.2 — the row's full spoken name), ReviewCard's choices/resultLabel/onChoose/onReopen (§2.9 ن-خ9 — the two-three choice list, the result caption and its handlers). All data fields and the specs' own handler names, none a design value. || 2026-12-06 (agent-1, the fixes round): countTone — Section's count tone (DIAGNOSIS-PHONE #19 fix, ر-05/ف-ت6 of VISUAL-REVIEW-1.0): neutral caption-strong number by default, the waiting badge opt-in where the composition means «يحتاجك». || أ14 (2026-12-06, VISUAL-REVIEW-1.0 ق1/ج2): focus — Surface's logical focus-surface flag (role.surface-focus + color.surface-focus-edge; one per screen, on the top needs-you/now section). || القرار 85 (توضيح 2، 23/12/2026): direction is the UNIFIED meaning name in every money component (in|out|transfer|loss, MICRO-MONEY-3.0 §8) — the screen passes the meaning once and the circle, the color and the reader text all follow it; flow stays Money’s old alias with the SAME new behavior (no signs) until its call sites are replaced, then it is deleted. || القرار 89 (MICRO-R3-2، 24/12/2026، الوكيل الثالث — مكوّنات 0.21.0): after/now-balancesHidden — BeforeAfter's own data fields (MICRO-EDIT-MOVEMENT-1.0 §3: the row's two computed numbers, both MONEY data the app supplies ready — §7 «الأرقام يحسبها التطبيق»; balancesHidden — §3's own flag: the EDITED amounts show in the form while the BALANCES alone stay «••••», a state flag not a design value). heading — the table's own moment word («بعد الحفظ»/«بعد الإلغاء» — the rule's own words, §1). belowZeroHint — the app's V04 hint sentence («ربما نسيت تسجيل شيء دخل الكاش.» — a data string, not a design value). cardTitle/cardSubtitle — PeriodSwitcher placement-card's two app words (MICRO-FINANCE-WEEK-1.0 §2.1: «هذا الأسبوع» + «22 إلى 28/11», and after stepping away the date itself the title — the app computes the words, the component renders; placement rode the existing variant-style list). All data/state fields and the spec's own words, none a design value. || 0.21.0 (الوكيل الرابع، micro-r3-2/1-orders §1): tools — ToolRow's own slot list after the start tool; host-supplied ReactNode buttons (IconButton), not a design value. || 0.21.0 (الوكيل الرابع، micro-r4/1-notifications §4/§6): media — the 44 image node the app supplies (NotificationCenter's page row and Toast's top card); a content node, not a design value.",
   "copy": {
     "kinds": [
       "button",
@@ -532,6 +578,7 @@
       "manage.qaExpense": "MANAGE-TEXT-REFERENCE verbatim (PLAN-MANAGE MA2 rule 3: manage's finance/orders defaults are manage's words literally — the manage specs win over BRIEF 24.3's lexicon and 24.2's generic phrase; the conflict documented in MANAGE-VS-UI-CONFLICTS.md)",
       "manage.opExpense": "MANAGE-TEXT-REFERENCE verbatim (PLAN-MANAGE MA2 rule 3: manage's finance/orders defaults are manage's words literally — the manage specs win over BRIEF 24.3's lexicon and 24.2's generic phrase; the conflict documented in MANAGE-VS-UI-CONFLICTS.md)",
       "fund.walletName": "BRIEF 66 names the fund types «درج الكاش، الحساب البنكي، المحفظة» and the terminology table (BRIEF 1488) bans «محفظة» EXCEPT as a fund type — fund.walletName IS the fund type's own name, the sanctioned «إلا كنوع صندوق» case; the manage-banned check yields to the brief here exactly as the lexicon check does for the manage verbatim keys",
+      "lab.fundsGhostSub": "MICRO-FUNDS-1.0 §2/F02 verbatim (القرار 89، micro-r3-2/5-funds، معتمد 24/12/2026): the funds page's own sub-line under the dashed ghost «أضف الحساب» is literally «بنك أو محفظة» — the ACCOUNT's own kind words (the spec's own clarification: «المحفظة الإلكترونية هي الحساب» — the e-wallet IS the account, a bank/wallet account kind, NOT the deleted wallet fund). The owner-approved reference's words; the brief yields to its own later approved references exactly as it did for fund.walletName's sanctioned fund-type case.",
       "qa.expense": "MANAGE-TEXT-REFERENCE verbatim (PLAN-MANAGE MA2 rule 3: manage's finance/orders defaults are manage's words literally — the manage specs win over BRIEF 24.3's lexicon and 24.2's generic phrase; the conflict documented in MANAGE-VS-UI-CONFLICTS.md)",
       "op.expense": "MANAGE-TEXT-REFERENCE verbatim (PLAN-MANAGE MA2 rule 3: manage's finance/orders defaults are manage's words literally — the manage specs win over BRIEF 24.3's lexicon and 24.2's generic phrase; the conflict documented in MANAGE-VS-UI-CONFLICTS.md)",
       "button.cancel": "R2 §7 (القرار 79ج، MICRO-POLISH-R2-1.0، معتمد كاملاً) يقرر حرفياً: زر «إلغاء» النصي بدل سهم الرجوع — «تُقرأ على المنصتين، وتقول بالضبط ماذا يحدث (K1.3: الخروج بلا اعتماد = إلغاء)». حدّ الكلمة الواحدة العامة يفسح للمرجع المعتمد كما فسح لصيغ الموجز قبله (saveState.draft).",
@@ -690,6 +737,18 @@
     "ask-panel-options": "AskPanel"
   },
   "_unified_props_notes": {
+    "danger": "ObjectRow's destructive-row tone switch (COMPONENTS-AUDIT ع5: the title paints in the problem color — the sign-out/delete-your-account rows; a library-prop style flag like muted/hidden, 23.18's unified shape).",
+    "change": "ChartRingChange bundle (micro-r5/1-components §2.5، القرار 91): the row's ready change record — text («45%») and direction for the arrow, tone (bad/good) for its color, label for the reader («زاد 45%») — all data fields of a value object the app supplies (§2.5: لمن زاد 20% أو أكثر فقط), not a design value.",
+    "defaultSelectedId": "ChartRing's opening pressed row id (§2.5): the app names which row starts pressed — a data string, not a design value.",
+    "detail": "ChartTanksItem's press-revealed line (micro-r5/1-components §2.6، القرار 91): «20 من 25 طلباً» — the app's ready sentence shown on the tank's press, a data string, not a design value.",
+    "edgeColor": "ChartTanksItem's edge color (§2.6): لون الحافة الافتراضي brand-anchor — a drawing-data color from the app, like color, not a design value.",
+    "onSelectItem": "ChartRing's row-press callback (§2.5): (id | null) — null is the second press returning the total; the spec's own handler name.",
+    "shareText": "ChartRingItem's ready share text (§2.5): «45%» shown in the center when the row is pressed — the app formats it («المكوّن لا ينسّق»), a data string, not a design value.",
+    "busy": "Switch's waiting-for-save flag (design-kit/1-toggle «ينتظر الحفظ»، القرار 91): the thumb parks and spins its loader while the save actually runs — the control is NOT disabled (the model's own contract: «انتقل فوراً، ويُحفظ الآن»), a state flag, not a design value.",
+    "switchLabel": "Switch's standalone accessible name (design-kit/1-toggle): the input's aria-label («إشعارات الطلبات») when the control stands alone — inside a row the wrapping text names it, a data string, not a design value.",
+    "align": "Tile's money-tile variant switch (القرار 88 — MICRO-MONEY-TILES-1.0 §6: 'center' is the tiles' own anatomy — name row on top, centered amount, the reserved word line)",
+    "amountBand": "Tile's amount size band (القرار 88 §2: ONE size for the whole row by its longest amount — a ≤9,999, b ≤99,999, c more; the ≤310px container swaps the compact sizes)",
+    "fils": "Money's small-fils option (القرار 88 §6: 68% of the amount's size, weight 500, opacity 0.9, one color with the amount — the money tiles and «هذا الأسبوع»'s card alone)",
     "text": "ActivityLog's event line field (BATCH2-SPECS §1.18: the actor + the action — an item data field like from/to/price)",
     "time": "ActivityLog's event time («10:42 ص» — an item data field)",
     "types": "LinkedObjects' allowed-kind segments for the link sheet (ADDENDUM §3.6-2: كما يمررها التطبيق)",
@@ -775,7 +834,20 @@
     "valueTone": "Tile's value tone (75ج): 'problem' rides status-problem-fg for the negative balance with NO background",
     "valueVariant": "Tile's value typography (75ج): 'amount-row' renders the Money line at 16/24/600 instead of the number-lg quartet — the «المالية» fund tiles' own anatomy",
     "welcome": "AskPanel's welcome/greeting block slot (79د, R2 §6): the centered greeting over the composer",
-    "contentHeight": "Tile's fixed-floor switch (79أ/ف8, MICRO-POLISH-R2-1.0 §1): true drops the 152 min-height (size.tile-height) so the height follows the content and the row's squares stretch to the tallest (align-items: stretch written on .mds-tile-grid); the default keeps BRIEF 23.9 untouched. Named a behavior switch — the bare `height` alias is banned by 23.18 (a free-value height is what the vocabulary forbids)"
+    "contentHeight": "Tile's fixed-floor switch (79أ/ف8, MICRO-POLISH-R2-1.0 §1): true drops the 152 min-height (size.tile-height) so the height follows the content and the row's squares stretch to the tallest (align-items: stretch written on .mds-tile-grid); the default keeps BRIEF 23.9 untouched. Named a behavior switch — the bare `height` alias is banned by 23.18 (a free-value height is what the vocabulary forbids)",
+    "x": "PhotoCropValue's own offset field (micro-r3-2, القرار 89): the crop window's center offset from the photo's center as a 0..1 ratio of the frame — a DATA field of the value object the component hands the app (the PeriodValue start/end precedent), not a design value",
+    "y": "PhotoCropValue's own offset field (micro-r3-2, القرار 89) — the vertical half of x, same data-field rule",
+    "scale": "PhotoCropValue's own zoom field (micro-r3-2, القرار 89): 1..3, 1 = the frame filled by the photo's shorter side — a data field of the value object",
+    "shape": "PhotoCrop's crop-frame shape (micro-r3-2, القرار 89): square 22% (the project's photo) or circle (your own) — the spec's own closed form, not a free design value",
+    "alt": "PhotoCrop's alt text for the photo itself («صورة غلاف الورشة») — like label, the app's descriptive string for the reader (24), not a design value",
+    "art": "StartArt's and StartCard's passed drawing node (micro-final/2-start §11.1, القرار 87): the art arrives as-is from art/ and shrinks whole with no clipping — a content node like NotificationCenter's media, not a design value",
+    "paused": "StartArt's freeze flag (micro-final/2-start §11.3, القرار 87): an open Google window or the backgrounded app freezes the cycle at once — a state flag, not a design value",
+    "line": "StartCard's second line (micro-final/2-start §11.1, القرار 87): the choice card's label line under the name in text-secondary — the app's own sentence, not a design value",
+    "stamp": "NotificationCenter variant=page's stamp node (micro-r4/1-notifications §4, القرار 90): the 22 brand-logo circle with the app's white 12 icon on the media's corner — a content node, aria-hidden, not a design value",
+    "context": "NotificationCenter variant=page's context line (micro-r4/1-notifications §4, القرار 90): the product first then the place/appointment, 13 text-secondary — the app's node, not a design value",
+    "due": "NotificationCenter variant=page's due line (micro-r4/1-notifications §4, القرار 90): the waiting badge above the buttons — the app's node, not a design value",
+    "onMarkAllRead": "NotificationCenter variant=page's mark-all-read callback (micro-r4/1-notifications §3, القرار 90): «اجعل الكل مقروءاً» fires after the component marks its own rows — the spec's own handler name",
+    "emptyHint": "NotificationCenter variant=page's empty-state role line (micro-r4/1-notifications §7/N10, القرار 90): «وسطر بحسب الدور» — the app's string, not a design value"
   },
   "unified_props_notes": {
     "showNumber": "ContactBar's number line toggle (spec 3.1 §2.3.1, PLAN-DELIVERY أ5)",
@@ -829,14 +901,212 @@
     "recording": "Decision 86 (MICRO-ASK-VOICE-1.0 §3/§7, 23/12/2026): the host's request that VoiceInput/AskPanel start the recording WITHOUT A PRESS — the logo's long press opens the conversation recording; the false→true edge arms the «لحظة…» state until `capture`. No 23.18 name exists for a recording request.",
     "capture": "Decision 86 (MICRO-ASK-VOICE-1.0 §3 step 4): the host's report that the microphone actually picks up — the wave/clock/✓ begin and «بدأ التسجيل» is announced AT THIS MOMENT, never before (rule 4: no wave before real capture). No 23.18 name exists for the pickup report.",
     "transcript": "Decision 86 (§7 «المكتبة شكل فقط»): the host-fed live speech text — the library opens no microphone and stores nothing; the speech service is the app's. On ✓ the composed text (the field's text + a space + the transcript) rides onChange for review, never sent. No 23.18 name exists for the speech text.",
+    "voiceNotice": "Decision 86 (MICRO-ASK-VOICE-1.0 §4-9/§5, 26/12/2026): AskPanel's ONE semantic line above the writing box — `hint` the once-in-a-lifetime hint (the host owns the shown-once flag; the library paints while true — «المضيف يحفظ أن التلميح ظهر. المكتبة لا تخزن»), `press` case 9's standing «اضغط الميكروفون للتسجيل.». The permission/unsupported lines stay VoiceInput's own notes under the mic, so they never duplicate here. No 23.18 name exists for the notice channel.",
     "inputMode": "MICRO-ASK-CHAT-1.0 §4.2 (decision 84): AskPanel's amount mode — `inputMode=\"amount\"` writes the amount in the composer's own box (type.number-lg, the unit at the end, the decimal keypad). The spec's own † name; no 23.18 equivalent exists.",
     "onModeChange": "MICRO-ASK-CHAT-1.0 §4.2: the keyboard button in the empty-amount mode returns to normal writing («يرجع إلى الكتابة العادية، لمن يريد «مش متذكر»») — the mode is the app's, so the exit reports to it. No 23.18 event name covers a mode exit.",
     "onUndo": "MICRO-ASK-CHAT-1.0 §5.4: the receipt's «تراجع» — after a save the card folds to a receipt whose trailing action reverts it («تراجع» stays while the conversation is open). `onCancel` is the BEFORE-save discard — a different meaning, so a second name is required.",
     "irreversible": "MICRO-ASK-CHAT-1.0 §5.5 (decision 6): the card's option for the action with NO undo — five differences (the «لم يُنفَّذ» badge, the warning line, the action's own name on a danger button, «لا، ارجع», and ConfirmSheet). The spec's own † name; no 23.18 equivalent exists.",
     "accessibilityLabel": "ObjectSheet/Sheet's reader-facing name when it differs from the visible title (owner-approved conf92 order page: «{title}، طلب {id}» — aria-label only, default behavior unchanged)",
-    "srDebt": "القرار 85 §6 (ج1-ج): كلمة الدين للقارئ وحدها — «لك 45 ديناراً» — بينما العين ترى الرقم الملوّن بلا كلمة (عناوين أقسام الديون تحمل المعنى). حقل إتاحة على Money، لا قيمة تصميم."
+    "srDebt": "Money's screen-reader debt word («لك 45 ديناراً» — القرار 85 §6: العين ترى الرقم الملوّن بلا كلمة والعناوين تحمل المعنى؛ كلمة الدين للقارئ وحده) — نص بيانات من التطبيق، لا قيمة تصميم. وصل في 9e3c983a0 ونُسي في القاموس فاحمرّت بوابة ds-props على main.",
+    "tools": "ToolRow's tools after the start tool (micro-r3-2/1-orders §1: «+» الممتلئ and «المنتجات» — host-supplied button nodes, no design value)",
+    "media": "NotificationCenter's page row and Toast's top card media (micro-r4/1-notifications §4/§6 — the app-supplied 44 image node; a content node, not a design value)",
+    "income": "ChartBalance's income side (micro-r5/1-components §2.7، القرار 91 — النسخ أولاً): {name,value,text,unit,color} — the app-supplied side data of the balance drawing, a value object, not a design value",
+    "expense": "ChartBalance's expense side (micro-r5/1-components §2.7، القرار 91): {name,value,text,unit,color} — the app-supplied side data of the balance drawing, a value object, not a design value",
+    "center": "ChartBalance's center (micro-r5/1-components §2.7، القرار 91): {label,text,unit,color} — the app-supplied center words and difference of the balance, a value object, not a design value",
+    "emptyText": "ChartBalance's both-zero center sentence (micro-r5/1-components §2.7، القرار 91): «لا شيء مسجّل في هذا الأسبوع» — the app's string, not a design value",
+    "hiddenCenterLabel": "ChartBalance's hidden-amounts center word (micro-r5/1-components §2.7، القرار 91): «زاد أو نقص» — the app's sentence that reveals neither side, a data string, not a design value",
+    "next": "ChartBalance's forward-period step button (micro-r5/1-components §2.7، القرار 91): {label,onPress,disabled} — the app-supplied step bundle; the mirror of the already-unified previous"
   },
   "raw_values_allowlist": {
+    "ds/src/components/ChartBalance/ChartBalance.css": [
+      {
+        "value": "1px",
+        "reason": "حدود الجدول الفاصلة (3 مواضع) — إعلان المالك micro-r5 README §5 نصاً: «حدود 1 و2» ليست رموزاً (القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91، 25/12/2026): «حدود 1 و2» ليست رموزاً — حد الجدول يكفيه حرف hairline الافتراضي للمتصفح"
+      },
+      {
+        "value": "285px",
+        "reason": "شرط @container للمليون فأكثر على 320 — إعلان المالك §5 نفسه: «أرقام شروط @media و@container (لا تقبل رمزاً)»",
+        "refs": "micro-r5/1-components/README.md §5 نفسه: «أرقام شروط @media و@container (لا تقبل رمزاً)» — شرط عمود المليون على 320"
+      }
+    ],    "ds/src/components/ChartTanks/ChartTanks.css": [
+      {
+        "value": "1px",
+        "reason": "إحداثيات حافة المكعب (ظل الصندوق المدرّج -1px 1px … -4px 4px نحو اليسار والأسفل — «حافته 4 نحو اليسار والأسفل») ونصفها left: 2px لحفظ المكعب في الوسط — إحداثيات رسم الحافة",
+        "refs": "micro-r5/1-components/README.md §5 («إحداثيات الرسم» و«حافة المكعب» ليست رموزاً) — القرار 91، 25/12/2026"
+      },
+      {
+        "value": "2px",
+        "reason": "إحداثيات حافة المكعب المدرّجة (الدرجة الثانية) ونصفها left: 2px — إحداثيات رسم الحافة",
+        "refs": "micro-r5/1-components/README.md §5 — القرار 91، 25/12/2026"
+      },
+      {
+        "value": "3px",
+        "reason": "إحداثيات حافة المكعب المدرّجة (الدرجة الثالثة) — إحداثيات رسم الحافة",
+        "refs": "micro-r5/1-components/README.md §5 — القرار 91، 25/12/2026"
+      },
+      {
+        "value": "4px",
+        "reason": "إحداثيات حافة المكعب المدرّجة (الدرجة الرابعة والأخيرة — «حافته 4») — إحداثيات رسم الحافة",
+        "refs": "micro-r5/1-components/README.md §4/§5 — القرار 91، 25/12/2026"
+      },
+      {
+        "value": "0px",
+        "reason": "أرضية دالة max() لارتفاع السائل (قيمة حسابية لا رمز) — رياضيا الرسم لا تصميماً",
+        "refs": "micro-r5/1-components/README.md §5 («إحداثيات الرسم») — القرار 91، 25/12/2026"
+      },
+      {
+        "value": "295px",
+        "reason": "حدّ استعلام الحاوية للمكعبات الصغيرة على الهاتف («وعلى هاتف 320: 50 × 46») — أرقام شروط @container لا تقبل رمزاً",
+        "refs": "micro-r5/1-components/README.md §5 («أرقام شروط @media و@container لا تقبل رمزاً») — القرار 91، 25/12/2026"
+      }
+    ],
+    "ds/src/components/ChartRing/ChartRing.css": [
+      {
+        "value": "#FFFFFF",
+        "reason": "أبيض قناع حركة الدخول (mask: أبيض = ظاهر) — ليس لوناً يظهر في الشاشة قط",
+        "refs": "micro-r5/1-components/README.md §4 («الأبيض في قناع ChartRing ليس لوناً يظهر») — القرار 91، 25/12/2026"
+      },
+      {
+        "value": "1px",
+        "reason": "حدّ فاصل الصفوف (border-block-start) — حدود 1 ليست رمزاً",
+        "refs": "micro-r5/1-components/README.md §5 («حدود 1 و2 ليست رموزاً») — القرار 91، 25/12/2026"
+      }
+    ],
+    "ds/src/components/ChartQuad/ChartQuad.css": [
+    {
+        "value": "1.0px",
+        "reason": "إحداثي هالة الالتفاف (32 ظلاً خارجياً و10 داخلية على بيضوي 7×5) — إحداثيات رسم الحلقة حول الكلمة، القرار 91: النسخ حرفياً",
+        "refs": "micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026"
+    },
+    {
+        "value": "1px",
+        "reason": "1px حدّ الظل هالة الالتفاف (32 ظلاً خارجياً و10 داخلية على بيضوي 7×5) — إحداثيات رسم الحلقة حول الكلمة، القرار 91: النسخ حرفياً",
+        "refs": "micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026"
+    },
+    {
+        "value": "1.2px",
+        "reason": "إحداثي هالة الالتفاف (32 ظلاً خارجياً و10 داخلية على بيضوي 7×5) — إحداثيات رسم الحلقة حول الكلمة، القرار 91: النسخ حرفياً",
+        "refs": "micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026"
+    },
+    {
+        "value": "1.4px",
+        "reason": "إحداثي هالة الالتفاف (32 ظلاً خارجياً و10 داخلية على بيضوي 7×5) — إحداثيات رسم الحلقة حول الكلمة، القرار 91: النسخ حرفياً",
+        "refs": "micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026"
+    },
+    {
+        "value": "1.5px",
+        "reason": "إحداثي هالة الالتفاف (32 ظلاً خارجياً و10 داخلية على بيضوي 7×5) — إحداثيات رسم الحلقة حول الكلمة، القرار 91: النسخ حرفياً",
+        "refs": "micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026"
+    },
+    {
+        "value": "1.9px",
+        "reason": "إحداثي هالة الالتفاف (32 ظلاً خارجياً و10 داخلية على بيضوي 7×5) — إحداثيات رسم الحلقة حول الكلمة، القرار 91: النسخ حرفياً",
+        "refs": "micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026"
+    },
+    {
+        "value": "2.4px",
+        "reason": "إحداثي هالة الالتفاف (32 ظلاً خارجياً و10 داخلية على بيضوي 7×5) — إحداثيات رسم الحلقة حول الكلمة، القرار 91: النسخ حرفياً",
+        "refs": "micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026"
+    },
+    {
+        "value": "2.7px",
+        "reason": "إحداثي هالة الالتفاف (32 ظلاً خارجياً و10 داخلية على بيضوي 7×5) — إحداثيات رسم الحلقة حول الكلمة، القرار 91: النسخ حرفياً",
+        "refs": "micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026"
+    },
+    {
+        "value": "2.8px",
+        "reason": "إحداثي هالة الالتفاف (32 ظلاً خارجياً و10 داخلية على بيضوي 7×5) — إحداثيات رسم الحلقة حول الكلمة، القرار 91: النسخ حرفياً",
+        "refs": "micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026"
+    },
+    {
+        "value": "3.2px",
+        "reason": "إحداثي هالة الالتفاف (32 ظلاً خارجياً و10 داخلية على بيضوي 7×5) — إحداثيات رسم الحلقة حول الكلمة، القرار 91: النسخ حرفياً",
+        "refs": "micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026"
+    },
+    {
+        "value": "3.5px",
+        "reason": "إحداثي هالة الالتفاف (32 ظلاً خارجياً و10 داخلية على بيضوي 7×5) — إحداثيات رسم الحلقة حول الكلمة، القرار 91: النسخ حرفياً",
+        "refs": "micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026"
+    },
+    {
+        "value": "3.9px",
+        "reason": "إحداثي هالة الالتفاف (32 ظلاً خارجياً و10 داخلية على بيضوي 7×5) — إحداثيات رسم الحلقة حول الكلمة، القرار 91: النسخ حرفياً",
+        "refs": "micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026"
+    },
+    {
+        "value": "4.0px",
+        "reason": "إحداثي هالة الالتفاف (32 ظلاً خارجياً و10 داخلية على بيضوي 7×5) — إحداثيات رسم الحلقة حول الكلمة، القرار 91: النسخ حرفياً",
+        "refs": "micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026"
+    },
+    {
+        "value": "4.2px",
+        "reason": "إحداثي هالة الالتفاف (32 ظلاً خارجياً و10 داخلية على بيضوي 7×5) — إحداثيات رسم الحلقة حول الكلمة، القرار 91: النسخ حرفياً",
+        "refs": "micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026"
+    },
+    {
+        "value": "4.6px",
+        "reason": "إحداثي هالة الالتفاف (32 ظلاً خارجياً و10 داخلية على بيضوي 7×5) — إحداثيات رسم الحلقة حول الكلمة، القرار 91: النسخ حرفياً",
+        "refs": "micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026"
+    },
+    {
+        "value": "4.9px",
+        "reason": "إحداثي هالة الالتفاف (32 ظلاً خارجياً و10 داخلية على بيضوي 7×5) — إحداثيات رسم الحلقة حول الكلمة، القرار 91: النسخ حرفياً",
+        "refs": "micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026"
+    },
+    {
+        "value": "5.0px",
+        "reason": "إحداثي هالة الالتفاف (32 ظلاً خارجياً و10 داخلية على بيضوي 7×5) — إحداثيات رسم الحلقة حول الكلمة، القرار 91: النسخ حرفياً",
+        "refs": "micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026"
+    },
+    {
+        "value": "5.8px",
+        "reason": "إحداثي هالة الالتفاف (32 ظلاً خارجياً و10 داخلية على بيضوي 7×5) — إحداثيات رسم الحلقة حول الكلمة، القرار 91: النسخ حرفياً",
+        "refs": "micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026"
+    },
+    {
+        "value": "6.5px",
+        "reason": "إحداثي هالة الالتفاف (32 ظلاً خارجياً و10 داخلية على بيضوي 7×5) — إحداثيات رسم الحلقة حول الكلمة، القرار 91: النسخ حرفياً",
+        "refs": "micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026"
+    },
+    {
+        "value": "6.9px",
+        "reason": "إحداثي هالة الالتفاف (32 ظلاً خارجياً و10 داخلية على بيضوي 7×5) — إحداثيات رسم الحلقة حول الكلمة، القرار 91: النسخ حرفياً",
+        "refs": "micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026"
+    },
+    {
+        "value": "7.0px",
+        "reason": "إحداثي هالة الالتفاف (32 ظلاً خارجياً و10 داخلية على بيضوي 7×5) — إحداثيات رسم الحلقة حول الكلمة، القرار 91: النسخ حرفياً",
+        "refs": "micro-r5/1-components/README.md §4 (حافة البقعة: «رُسمت بظل CSS بدل فلتر SVG») و§5 («إحداثيات الرسم» و«حدود 1» ليست رموزاً) — القرار 91، 25/12/2026"
+    },
+    {
+        "value": "285px",
+        "reason": "شرط @container لدرجات العرض (320 و285 وأدق) — إعلان المالك §5: «أرقام شروط @media و@container (لا تقبل رمزاً)»",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91، 25/12/2026): أرقام شروط @container لا تقبل رمزاً — سابقة إعفاء 8px/350px في ListingCard وPhotoCrop نفسها"
+    },
+    {
+        "value": "285.1px",
+        "reason": "شرط @container لدرجات العرض (320 و285 وأدق) — إعلان المالك §5: «أرقام شروط @media و@container (لا تقبل رمزاً)»",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91، 25/12/2026): أرقام شروط @container لا تقبل رمزاً — سابقة إعفاء 8px/350px في ListingCard وPhotoCrop نفسها"
+    },
+    {
+        "value": "320px",
+        "reason": "شرط @container لدرجات العرض (320 و285 وأدق) — إعلان المالك §5: «أرقام شروط @media و@container (لا تقبل رمزاً)»",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91، 25/12/2026): أرقام شروط @container لا تقبل رمزاً — سابقة إعفاء 8px/350px في ListingCard وPhotoCrop نفسها"
+    }
+],
+    "ds/src/components/ChartBalance/ChartBalance.css": [
+      {
+        "value": "1px",
+        "reason": "حدود الجدول الفاصلة (3 مواضع) — إعلان المالك micro-r5 README §5 نصاً: «حدود 1 و2» ليست رموزاً (القرار 91: النسخ حرفياً)",
+        "refs": "micro-r5/1-components/README.md §5 (القرار 91، 25/12/2026): «حدود 1 و2» ليست رموزاً — حد الجدول يكفيه حرف hairline الافتراضي للمتصفح"
+      },
+      {
+        "value": "285px",
+        "reason": "شرط @container للمليون فأكثر على 320 — إعلان المالك §5 نفسه: «أرقام شروط @media و@container (لا تقبل رمزاً)»",
+        "refs": "micro-r5/1-components/README.md §5 نفسه: «أرقام شروط @media و@container (لا تقبل رمزاً)» — شرط عمود المليون على 320"
+      }
+    ],
     "ds/src/components/ListingCard/ListingCard.css": [
       {
         "value": "8px",
@@ -875,6 +1145,41 @@
         "value": "240px",
         "reason": "The loading skeleton row's width CAP — a min() half-measure of the bar's content width, not a layout number: the row reads shorter than the real box whatever the screen. size.search (52) is the box height; the skeleton's 60% carries the width story and this cap keeps it under the type width on wide tablets.",
         "refs": "ContextBar loading (BRIEF 9.x skeleton); محكوم بmin(60%, …) لا قيمة تخطيط"
+      }
+    ],
+    "ds/src/components/Money/Money.css": [
+      {
+        "value": "350px",
+        "reason": "The @media (max-width: 350px) CONDITION of the second shrink step — a VIEWPORT BREAKPOINT, not a design value: breakpoints are not on the token scale (tokens.json carries no breakpoints) and the container-query lesson (ListingCard ق5) does not apply to a viewport media query. The rule itself is scoped to .mds-tile .mds-money--lg.mds-money--shrunk ALONE — the 2×2 tile's own second step to amount-row 16 so «1,472.000 د» never leaves the «عليك» tile on narrow screens; money outside tiles never touches it.",
+        "refs": "القرار 85 ف18 + §8-1 (MICRO-MONEY-3.0)؛ قياس المسبار tile-money-escapes (122px في منطقة قيمة 104px على عرض 320) في reports/money-longname-85؛ النمط: إعفاء ContextBar ‏240px بنفس السبب (شرط لا قيمة)"
+      }
+    ],
+    "ds/src/components/Tile/Tile.css": [
+      {
+        "value": "310px",
+        "reason": "The @container (max-width: 310px) CONDITION of the money-tile compact switch — a CONTAINER-WIDTH BREAKPOINT the spec names literally («حتى 310 (هاتف 320)», القرار 88 §2), not a design value: breakpoints are not on the token scale, and var() does not resolve inside @container conditions on the supported engines (the tile-grid-stack-max/13rem lesson, Tile.css's own note). The token size.money-tile-compact-max documents the literal for docs/TS. rem is WRONG here on purpose: the threshold keys on the GRID'S PHYSICAL width (it must NOT scale with the font), unlike the 13rem stack threshold that scales.",
+        "refs": "القرار 88 §1/§2 (MICRO-MONEY-TILES-1.0 — بطاقات المال، ضمن 0.20.0)؛ النمط: إعفاء Money ‏350px بنفس السبب (شرط لا قيمة)"
+      }
+    ],
+    "ds/src/components/PhotoCrop/PhotoCrop.css": [
+      {
+        "value": "320px",
+        "reason": "A screen-width MEDIA CONDITION, not a design value (the 350px exemption's own reason): §2 of the photo-crop reference pins the short-screen form at 320 — the stage becomes 100vw − size.photo-crop-frame-short (48) — and a media feature cannot read a custom property, so the literal is forced exactly like ListingCard's 8px literal",
+        "refs": "micro-r3-2 (القرار 89) §2؛ size.photo-crop-frame-short=48؛ سابقة إعفاء 350px و8px في ListingCard"
+      }
+    ],
+    "ds/src/components/StartArt/StartArt.css": [
+      {
+        "value": "699px",
+        "reason": "A screen-height MEDIA CONDITION, not a design value: r3-2/7 pins the short form to viewports under 700 — size.start-short-viewport=700 and the literal max-height must be 700−1=699 (a media feature cannot read a custom property)",
+        "refs": "micro-r3-2/7 (القرار 87)؛ size.start-short-viewport=700؛ سابقة إعفاء 350px"
+      }
+    ],
+    "ds/src/components/StartCard/StartCard.css": [
+      {
+        "value": "699px",
+        "reason": "The same screen-height MEDIA CONDITION as StartArt's — r3-2/7's under-700 rule for the choice card (min-height drops to 76, the art stays 60); size.start-short-viewport=700, literal 699 forced in media",
+        "refs": "micro-r3-2/7 (القرار 87)؛ size.start-choice-short-h؛ سابقة إعفاء 350px"
       }
     ]
   }

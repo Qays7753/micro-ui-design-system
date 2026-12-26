@@ -42,26 +42,28 @@
 
 /* Pressed: the filled circle of 23.2 — background swap only, no scale, no
    ripple. Both the hook state (data-pressed, with the 8px move cancel) and
-   the native :active drive the same styles. The secondary variant (ج2)
-   presses on its OWN tile below — the touch box stays transparent. */
-.mds-icon-button:not(.mds-icon-button--secondary):active,
-.mds-icon-button:not(.mds-icon-button--secondary)[data-pressed],
-.mds-icon-button:not(.mds-icon-button--secondary).mds-icon-button--pressed {
+   the native :active drive the same styles. The secondary and primary
+   variants (ج2 / MICRO-ORDERS-CALENDAR أ4) press on their OWN tiles
+   below — the touch box stays transparent. */
+.mds-icon-button:not(.mds-icon-button--secondary):not(.mds-icon-button--primary):active,
+.mds-icon-button:not(.mds-icon-button--secondary):not(.mds-icon-button--primary)[data-pressed],
+.mds-icon-button:not(.mds-icon-button--secondary):not(.mds-icon-button--primary).mds-icon-button--pressed {
   background-color: var(--mds-color-surface-pressed);
 }
 
 /* Hover only on fine pointers, same color as the press (23.2) — plain
-   variant only; the secondary tile hovers on its own rule below. */
+   variant only; the secondary and primary tiles hover on their own rules
+   below. */
 @media (hover: hover) and (pointer: fine) {
-  .mds-icon-button:not(.mds-icon-button--secondary):hover {
+  .mds-icon-button:not(.mds-icon-button--secondary):not(.mds-icon-button--primary):hover {
     background-color: var(--mds-color-surface-pressed);
   }
 }
 
 /* Circular focus ring: 2px brand-text, offset 2, keyboard only (23.2); the
-   full radius keeps the outline round. The secondary ring tracks its tile
-   instead (radius.md, §1.1). */
-.mds-icon-button:not(.mds-icon-button--secondary):focus-visible {
+   full radius keeps the outline round. The secondary and primary rings
+   track their tile instead (radius.md, §1.1). */
+.mds-icon-button:not(.mds-icon-button--secondary):not(.mds-icon-button--primary):focus-visible {
   outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
   outline-offset: var(--mds-border-focus-ring-offset);
 }
@@ -152,4 +154,60 @@
 .mds-icon-button--secondary:disabled[data-pressed] .mds-icon-button-tile {
   background-color: var(--mds-color-surface);
   transform: none;
+}
+
+/* MICRO-ORDERS-CALENDAR أ4 (decision 5 «زر + ممتلئ»): variant primary —
+   the orders month-row's FILLED +: the same size.bar-button (40) square
+   tile as the secondary's (radius.md, centered in the 48 touch circle),
+   filled brand-anchor with the icon 24 in on-anchor; pressed the tile
+   fills brand-anchor-pressed and scales by the button press scale; the
+   focus ring tracks the tile exactly as the secondary's. */
+.mds-icon-button--primary {
+  color: var(--mds-color-on-anchor);
+}
+
+.mds-icon-button--primary .mds-icon-button-tile {
+  background-color: var(--mds-color-brand-anchor);
+  border-color: var(--mds-color-brand-anchor);
+}
+
+.mds-icon-button--primary:active,
+.mds-icon-button--primary[data-pressed],
+.mds-icon-button--primary.mds-icon-button--pressed {
+  transform: scale(var(--mds-motion-press-scale-button));
+}
+
+.mds-icon-button--primary:active .mds-icon-button-tile,
+.mds-icon-button--primary[data-pressed] .mds-icon-button-tile,
+.mds-icon-button--primary.mds-icon-button--pressed .mds-icon-button-tile {
+  background-color: var(--mds-role-pressed-on-anchor);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mds-icon-button--primary:hover .mds-icon-button-tile {
+    background-color: var(--mds-role-pressed-on-anchor);
+  }
+}
+
+/* The primary's icon paints above the positioned tile (the secondary's
+   own DOM-order rule). */
+.mds-icon-button--primary > svg {
+  position: relative;
+}
+
+.mds-icon-button--primary:disabled {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-icon-button--primary:disabled:active .mds-icon-button-tile,
+.mds-icon-button--primary:disabled[data-pressed] .mds-icon-button-tile {
+  background-color: var(--mds-color-brand-anchor);
+  transform: none;
+}
+
+/* The primary's focus ring tracks the visible tile (the secondary's own
+   rule, radius.md). */
+.mds-icon-button--primary:focus-visible .mds-icon-button-tile {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
 }

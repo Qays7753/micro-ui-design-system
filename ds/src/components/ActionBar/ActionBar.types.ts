@@ -31,6 +31,15 @@ export interface ActionBarProps {
   onSaveShown?: () => void;
   /** The primary button is disabled (23.2). */
   disabled?: boolean;
+  /** «أدواتي» (MICRO-TOOLS-1.0 §1.2 item 1): `secondary` = the bar's ONE
+   *  action button carries the SECONDARY visual weight (Button
+   *  variant=secondary: brand-selected-bg fill, brand-anchor ink) instead
+   *  of the filled primary — the tools' live result (the leadingContent
+   *  profit line) is what matters in that bar, and «احفظ الحساب» must
+   *  recede. Everything else — the 23.20 fill, touch size, states, the
+   *  optional text secondary — is unchanged. Default `primary` keeps
+   *  every existing bar pixel-identical. */
+  emphasis?: 'primary' | 'secondary';
   /** The id of the element that describes the primary button (batch-2
    *  §6.2 item 7: the disabled reason rides aria-describedby). */
   describedBy?: string;

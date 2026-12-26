@@ -26,6 +26,15 @@ function TryRow({ where }: { where: WhatsNewTryWhere }) {
   );
 }
 
+/** سطر العرض بلا لاحقة الوكيل (أمر ما-قبل-0.20.0 البند 4): سطور
+ *  whatsNew.ts تحمل «— الوكيل …» توثيقاً داخلياً لمن كتب السطر — والشاشة
+ *  تعرض على المالك النص وحده. whatsNew.ts نفسه لا يُعدّل: الإزالة هنا
+ *  فقط، وتصيب آخر السطر حيث ترد اللائقة في السجلّ كله (98/98 سطراً
+ *  يحملها تحملها آخراً، ولا سطر يذكر الوكيل في وسطه). */
+function displayLine(line: string): string {
+  return line.replace(/\s*—\s*الوكيل\s+[^]*$/, '').trimEnd();
+}
+
 function Entry({ entry, latest }: { entry: WhatsNewEntry; latest: boolean }) {
   return (
     <article className="sim-whatsnew__entry" data-sim-whatsnew-entry={entry.version}>
@@ -43,7 +52,7 @@ function Entry({ entry, latest }: { entry: WhatsNewEntry; latest: boolean }) {
         <h4 className="mds-type-label sim-whatsnew__section-title">ما الجديد</h4>
         <ul className="sim-whatsnew__list">
           {entry.added.map((line, i) => (
-            <li key={i}>{line}</li>
+            <li key={i}>{displayLine(line)}</li>
           ))}
         </ul>
       </section>
@@ -53,7 +62,7 @@ function Entry({ entry, latest }: { entry: WhatsNewEntry; latest: boolean }) {
           <h4 className="mds-type-label sim-whatsnew__section-title">ما أُصلح</h4>
           <ul className="sim-whatsnew__list">
             {entry.fixed.map((line, i) => (
-              <li key={i}>{line}</li>
+              <li key={i}>{displayLine(line)}</li>
             ))}
           </ul>
         </section>
@@ -66,7 +75,7 @@ function Entry({ entry, latest }: { entry: WhatsNewEntry; latest: boolean }) {
           </h4>
           <ul className="sim-whatsnew__list">
             {entry.incomplete.map((line, i) => (
-              <li key={i}>{line}</li>
+              <li key={i}>{displayLine(line)}</li>
             ))}
           </ul>
         </section>

@@ -119,7 +119,7 @@ describe('SidePanel (ACCOUNT-PANEL-1.0 §ج, ب2, ب3)', () => {
     await waitFor(() => expect(container.querySelector('.mds-side-panel')).toBeNull());
   });
 
-  it('focus lands on the labelledBy title after the entrance, back on the opener after the close (ب3)', async () => {
+  it('focus lands on the panel CONTAINER after the entrance (R2-A2 — never the titled heading), back on the opener after the close (ب3)', async () => {
     const opener = document.createElement('button');
     document.body.appendChild(opener);
     opener.focus();
@@ -129,7 +129,13 @@ describe('SidePanel (ACCOUNT-PANEL-1.0 §ج, ب2, ب3)', () => {
         <TitleLine />
       </SidePanel>,
     );
-    await waitFor(() => expect(document.activeElement?.id).toBe(TITLE_ID));
+    await waitFor(() => {
+      const panel = container.querySelector('.mds-side-panel-panel') as HTMLElement;
+      expect(document.activeElement).toBe(panel);
+      // the titled heading NEVER holds focus — the touch-opened panel
+      // painted the keyboard ring around «اسم الحساب» (R2-A2 measured)
+      expect(document.activeElement?.tagName).not.toBe('H2');
+    });
     const scrim = container.querySelector('.mds-side-panel-scrim') as HTMLElement;
     fireEvent.pointerDown(scrim, { pointerId: 9 });
     fireEvent.pointerUp(scrim, { pointerId: 9 });

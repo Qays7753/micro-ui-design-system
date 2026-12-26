@@ -14,7 +14,7 @@
 
 .mds-date-field-label {
   font-weight: var(--mds-type-label-weight);
-  color: var(--mds-type-label-color, var(--mds-color-text-primary));
+  color: var(--mds-color-text-primary);
   margin-block-end: var(--mds-layout-label-to-field);
 }
 

@@ -58,7 +58,7 @@ export function Statement({
         ref={ref}
         id={id}
         style={style}
-        className={['mds-statement', 'mds-statement--empty', className].filter(Boolean).join(' ')}
+        className={['mds-statement', className].filter(Boolean).join(' ')}
         data-ds-check="statement"
         {...rest}
       >

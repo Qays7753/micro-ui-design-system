@@ -14,19 +14,22 @@
  * Market form (MARKET 2.1.1, A9 — any market option present) — a
  * div role="link" root (the spec reads the card as a link with the full
  * composed name) so the save button can nest over the photo:
- * - aspect square: the square photo, ratio reserved before load (ق1);
- *   failure/absence: the category icon 32 on the well — no empty space
- *   (concept §8.6); at most THREE elements over the photo (decision 5):
- *   the save button (top end, DriverCard's favorite pattern — 32
- *   toast-bg circle, 48 touch zone, Fill alone carries the state, ق2:
- *   never fires onPress), the verified badge (top start, the EntityMark
- *   badge shape with its ring), the tag (bottom start, StatusBadge
- *   neutral with the short label).
+ * - The FIXED anatomy from the top (75هـ.2): the 4:3 photo, the title
+ *   (body-strong, 2 lines), the price (ONE line, Money — 79ز: the ONE
+ *   most prominent text), then the ONE meta row: supplier + city
+ *   captions in text-secondary with AT MOST ONE badge («موثّق») riding
+ *   IN that line — never a standalone row (the badges were competing
+ *   with the price). Rows gap layout.row-line-gap; photo-to-title
+ *   layout.card-media-padding. The time row, the min-order line and
+ *   the informational used/jordan tags left the card with 75هـ.2 (they
+ *   live in M-09); the functional tag states (unavailable/busy/mine)
+ *   stay over the photo (bottom start, StatusBadge neutral) beside the
+ *   save button (top end, DriverCard's favorite pattern — 48 touch
+ *   zone, Fill alone carries the state, ق2: never fires onPress).
  * - The price line's parts keep to themselves: the unit drops to its
  *   own line alone, the amount is never clipped (ق3); «السعر عند
- *   التواصل» replaces the whole line; `lines` ride one-line captions;
- *   the time row ends with Truck 16 when it delivers; `stale` carries
- *   ToneWaiting 14 + the hint; `notice` is a StatusBadge under.
+ *   التواصل» replaces the whole line; `stale` carries ToneWaiting 14 +
+ *   the hint; `notice` is a StatusBadge under (M-11's price change).
  * - `state="unavailable"`: the saved listing that is gone — grayscale
  *   photo, the «لم يعد متاحاً» Prohibit tag, the price/lines/time rows
  *   disappear, and «أزل» (a text sm button, only with `onRemove` — never
@@ -39,18 +42,18 @@
  *   size.listing-card-text-min (6em) — practically 360 at 150% and 320
  *   at 125% (ق5); the em inside the query tracks the card's own
  *   inherited font, proven on both engines.
- * - Screen reader: «{title}، {price in words}، {lines}، {time}، {tag
- *   fullLabel}، موثّق، يوصّل»; the save button: «احفظ الإعلان، {title}»
+ * - Screen reader: «{title}، {price in words}، {supplier}، {lines}،
+ *   {tag fullLabel}، موثّق»; the save button: «احفظ الإعلان، {title}»
  *   with aria-pressed.
  */
 import { useState } from 'react';
 import { t, getMoneyTexts } from '../../i18n/ar';
 import { AmountVisibilityProvider } from '../../lib/amount-visibility';
+import { IsolatedText } from '../../lib/isolate';
 import { Money } from '../Money/index';
 import { formatMoney } from '../../lib/format-money';
 import { usePress } from '../../lib/use-press';
-import { IsolatedText } from '../../lib/isolate';
-import { CameraIcon, DeliveryIcon, EntityApprovedIcon, ProhibitIcon, SaveIcon, ToneWaitingIcon } from '../../icons';
+import { CameraIcon, ProhibitIcon, SaveIcon, ToneWaitingIcon, VerifiedIcon } from '../../icons';
 import { Button } from '../Button/index';
 import { EntityMark } from '../EntityMark/index';
 import { Skeleton } from '../Skeleton/index';
@@ -83,11 +86,10 @@ export function ListingCard({
   verified = false,
   tag,
   lines,
-  postedAt,
-  delivers = false,
   stale = false,
   notice,
   size = 'md',
+  flip = false,
   onRemove,
   className,
   id,
@@ -110,16 +112,28 @@ export function ListingCard({
     || onSave
     || verified
     || lines !== undefined
-    || postedAt !== undefined
-    || delivers
     || stale
     || mini
     || marketUnavailable
     || preview,
   );
+  /* R2-D3 (العين الجديدة): the mini card's money — the digits ride ALONE
+   * in their LTR island and «د» flows after them as plain text, exactly
+   * the full card's Money anatomy (measured live: the whole-display
+   * island glued «د» INSIDE, so RTL read «من د 35,000» with the unit
+   * stuck between the prefix and the number). The VALUE is the host's
+   * own — passed to formatMoney as-is (the fils→dinars conversion is
+   * the data layer's contract, R4-49 — never the card's). */
+  const miniMoney =
+    mini && price && price.amount !== undefined
+      ? formatMoney(price.amount, { texts: getMoneyTexts() })
+      : null;
   const { isPressed, pressProps } = usePress({
     onPress: () => onPress?.(),
-    disabled: loading || preview || marketUnavailable,
+    /* R2 §2 («وتبقى البطاقة قابلة للفتح»): البطاقة غير المتاحة تُفتح
+     * كغيرها — التشبع والشفافية والشارة والسعر المستبدل تشريح بصري
+     * فقط. يبقى الإرسال معطلاً في التحميل والمعاينة فقط. */
+    disabled: loading || preview,
   });
 
   if (loading && !market) {
@@ -141,14 +155,15 @@ export function ListingCard({
       'mds-listing-card--market',
       aspect === 'square' || mini ? 'mds-listing-card--square' : '',
       mini ? 'mds-listing-card--mini' : '',
+      flip ? 'mds-listing-card--flip' : '',
       marketUnavailable ? 'mds-listing-card--unavailable' : '',
       preview ? 'mds-listing-card--preview' : '',
       isPressed ? 'mds-listing-card--pressed' : '',
       className,
     ].filter(Boolean).join(' ');
 
-    /* Market loading: the square pulses in skeleton color, then FOUR
-       skeleton lines at the 72/48% widths (size.skeleton-widths). */
+    /* R2 §2 (التحميل): المربع 1:1 بئر الهيكل ثم ثلاثة مستطيلات بعرض
+       50% و90% و60% — لا أربعة أسطر. */
     if (loading) {
       return (
         <div className={rootClasses} aria-busy="true" id={id} style={style} data-ds-check="listing-card" {...rest}>
@@ -156,23 +171,23 @@ export function ListingCard({
             <Skeleton variant="body" className="mds-listing-card-figure-filler" />
           </span>
           <span className="mds-listing-card-body">
-            <Skeleton variant="body" />
-            <Skeleton variant="body" />
-            <Skeleton variant="caption" />
-            <Skeleton variant="caption" />
+            <Skeleton variant="body" className="mds-listing-card-skeleton-1" />
+            <Skeleton variant="body" className="mds-listing-card-skeleton-2" />
+            <Skeleton variant="caption" className="mds-listing-card-skeleton-3" />
           </span>
         </div>
       );
     }
 
+    /* R2 §2: سطر الميتا «{المدينة} · {منذ}» وحده بعد السعر والعنوان —
+     * اسم المورد غاب عن البطاقة (في M-09)، و«موثّق» أيقونة فوق الصورة
+     * تُقرأ للقارئ لا تُرى نصاً. */
     const ariaName = [
       label,
-      marketUnavailable ? t('listing.noLonger') : price ? priceAria(price) : '',
+      marketUnavailable ? t('listing.unavailablePrice') : price ? priceAria(price) : '',
       ...(marketUnavailable ? [] : (lines ?? [])),
-      marketUnavailable ? '' : (postedAt ?? ''),
       tag && !marketUnavailable ? (tag.fullLabel ?? tag.label) : '',
       verified ? t('listing.verifiedWord') : '',
-      delivers && !marketUnavailable ? t('listing.deliversWord') : '',
     ].filter(Boolean).join(t('sr.listSeparator'));
 
     /* The save button (the DriverCard favorite pattern): renders only
@@ -209,14 +224,14 @@ export function ListingCard({
         style={style}
         className={rootClasses}
         data-ds-check="listing-card"
-        {...(onPress && !marketUnavailable && !preview ? {
+        {...(onPress && !preview ? {
           role: 'link',
           tabIndex: 0,
           'aria-label': ariaName,
         } : {})}
         {...pressProps}
         onKeyDown={(e) => {
-          if (e.key === 'Enter' && onPress && !marketUnavailable && !preview) {
+          if (e.key === 'Enter' && onPress && !preview) {
             e.preventDefault();
             onPress?.();
           }
@@ -228,16 +243,19 @@ export function ListingCard({
             the container ITSELF — so the axis switch rides this inner
             stack (the card keeps its padded shell around the row). */}
         <span className="mds-listing-card-stack">
-          <span className={['mds-listing-card-figure', aspect === 'square' || mini ? 'mds-listing-card-figure--square' : ''].filter(Boolean).join(' ')}>
+          {/* R2 §2: الصورة مربعة (1:1) في نمط السوق دائماً — خيار
+              aspect يبقى لعقد نمط الدفعة الثانية (4:3 الافتراضي). */}
+          <span className={['mds-listing-card-figure', 'mds-listing-card-figure--square'].filter(Boolean).join(' ')}>
           <MarketPhoto image={image} categoryIcon={icon} />
-          {saveButton}
-          {verified && !marketUnavailable && !preview && !mini ? (
-            /* The entity-approved badge — the EntityMark badge shape
-               (white circle + Fill 14 + surface ring), not a button. */
-            <span className="mds-listing-card-verified" aria-hidden="true">
-              <EntityApprovedIcon size={14} weight="fill" />
+          {/* R2 §2: موثّق — أيقونة SealCheck 16 Fill بلون brand-text في
+              دائرة 24 بخلفية surface، على الصورة في الزاوية العليا من
+              جهة البداية (انتقل من سطر الميتا إلى الصورة). */}
+          {verified && !mini ? (
+            <span className="mds-listing-card-verified">
+              <VerifiedIcon size={16} aria-hidden="true" />
             </span>
           ) : null}
+          {saveButton}
           {(tag || marketUnavailable) && !preview && !mini ? (
             <span className="mds-listing-card-tag">
               <StatusBadge
@@ -258,56 +276,81 @@ export function ListingCard({
               <StatusBadge tone="neutral" label={tag.label} icon={tag.icon} />
             </span>
           ) : null}
-          <span className="mds-listing-card-title">{label}</span>
           {mini ? (
-            /* Mini: the prefix + amount alone (no unit) in label-strong. */
-            <span className="mds-listing-card-price mds-listing-card-price--mini">
-              {price?.prefix ? <span className="mds-listing-card-price-prefix mds-type-label-strong">{price.prefix}</span> : null}
-              {price?.amount !== undefined ? (
-                <span className="mds-listing-card-price-amount mds-type-label-strong" dir="ltr">
-                  {formatMoney(price.amount, { texts: getMoneyTexts() }).display}
+            /* Mini: keeps its own anatomy — the one-line title FIRST,
+               then the prefix + digits island (R2 §2 is the GRID card;
+               the strip's mini rides the 75هـ.2+R2-D3 contract). */
+            <>
+              <span className="mds-listing-card-title">{label}</span>
+              <span className="mds-listing-card-price mds-listing-card-price--mini">
+                {price?.prefix ? <span className="mds-listing-card-price-prefix mds-type-label-strong">{price.prefix}</span> : null}
+                {miniMoney ? (
+                  <span className="mds-listing-card-price-amount mds-type-label-strong">
+                    <bdi className="mds-listing-card-price-digits" dir="ltr">
+                      {miniMoney.sign}
+                      {miniMoney.int}
+                      {miniMoney.frac ? <span className="mds-listing-card-price-frac">{miniMoney.frac}</span> : null}
+                    </bdi>
+                    {miniMoney.unit ? <span className="mds-listing-card-price-unit-mini">{miniMoney.unit}</span> : null}
+                  </span>
+                ) : null}
+              </span>
+            </>
+          ) : (
+            /* R2 §2: السعر أول شيء تحت الصورة (قرار السوق)، ثم العنوان
+               سطرين، ثم سطر الميتا الواحد «{المدينة} · {منذ}». */
+            <>
+              {marketUnavailable ? (
+                /* «غير متاح» بلون ثانوي بلا خط السعر العريض — مثل «السعر
+                   عند التواصل» لا «—» (R2 §2 «غير متاح»). */
+                <span className="mds-listing-card-price mds-listing-card-price--unavailable mds-type-label">{t('listing.unavailablePrice')}</span>
+              ) : price ? (
+                <span className="mds-listing-card-price mds-listing-card-price--market">
+                  {price.byRequest || price.amount === undefined ? (
+                    /* «السعر عند التواصل» replaces the whole line. */
+                    <span className="mds-listing-card-price-onrequest mds-type-label-strong">{t('listing.priceOnRequest')}</span>
+                  ) : (
+                    <>
+                      {price.prefix ? <span className="mds-listing-card-price-prefix mds-type-caption">{price.prefix}</span> : null}
+                      {/* و-2 item 8: every amount rides Money — and market
+                          prices are NOT project amounts (9.9), so the
+                          provider reset keeps them visible (23.22). */}
+                      <AmountVisibilityProvider hidden={false}>
+                        <Money value={price.amount} size="md" />
+                      </AmountVisibilityProvider>
+                      {price.unit ? <span className="mds-listing-card-price-unit mds-type-caption">{t('listing.perUnit', { unit: price.unit })}</span> : null}
+                    </>
+                  )}
                 </span>
               ) : null}
-            </span>
-          ) : marketUnavailable ? (
-            /* The saved listing that is gone: the price/lines/time rows
-               disappear and «أزل» takes their place (concept §13.1) —
-               only with the app's action (#39). */
-            onRemove ? (
-              <Button variant="text" size="sm" className="mds-listing-card-remove" onPress={onRemove}>
-                {t('listing.remove')}
-              </Button>
-            ) : null
-          ) : price ? (
-            <span className="mds-listing-card-price mds-listing-card-price--market">
-              {price.byRequest || price.amount === undefined ? (
-                /* «السعر عند التواصل» replaces the whole line. */
-                <span className="mds-listing-card-price-onrequest mds-type-label-strong">{t('listing.priceOnRequest')}</span>
-              ) : (
-                <>
-                  {price.prefix ? <span className="mds-listing-card-price-prefix mds-type-caption">{price.prefix}</span> : null}
-                  {/* و-2 item 8: every amount rides Money — and market
-                      prices are NOT project amounts (9.9), so the
-                      provider reset keeps them visible (23.22). */}
-                  <AmountVisibilityProvider hidden={false}>
-                    <Money value={price.amount} mode="detailed" size="md" />
-                  </AmountVisibilityProvider>
-                  {price.unit ? <span className="mds-listing-card-price-unit mds-type-caption">{t('listing.perUnit', { unit: price.unit })}</span> : null}
-                </>
-              )}
-            </span>
-          ) : null}
-          {!mini && !marketUnavailable && lines ? lines.map((line, i) => (
-            <span className="mds-listing-card-line mds-type-caption" key={i}>{line}</span>
-          )) : null}
-          {!mini && !marketUnavailable && postedAt ? (
-            <span className="mds-listing-card-time mds-type-caption">
-              {/* 125(أ)/#106: التاريخ بعد 7 أيام نص في المواصفة (0.5.7.6) —
-                  القيمة تعزل LTR بأداة #61 المشتركة، لا خامًا. */}
-              {IsolatedText({ text: postedAt })}
-              {delivers ? <DeliveryIcon size={16} className="mds-listing-card-time-icon" aria-hidden="true" /> : null}
-            </span>
-          ) : null}
+              <span className="mds-listing-card-title">{label}</span>
+              {/* R2 §2 — سطر الميتا الواحد: «{المدينة} · {منذ}» وحده،
+                  واسم المورد في M-09. الفاصل «·» ملتصق بفراغين غير
+                  قابلين للكسر (C2.4) فلا يبدأ سطراً عند الخط الكبير. */}
+              {lines?.length ? (
+                <span className="mds-listing-card-meta mds-type-caption">
+                  {lines.map((line, i) => (
+                    <span className="mds-listing-card-meta-part" key={i}>
+                      {/* البند 163/فحص 21: التاريخ في سطر الميتا (نصاً خاماً
+                          مثل «· 08/12/2026») كان بلا عزل LTR — الأجزاء
+                          تمرّ بالعزل المشترك نفسه (bdi dir="ltr" على كل
+                          تشغيلة أرقام، R3)، والنص العربي يبقى خاماً. */}
+                      {`${i > 0 ? '\u00A0·\u00A0' : ''}`}
+                      {IsolatedText({ text: line })}
+                    </span>
+                  ))}
+                </span>
+              ) : null}
+              {marketUnavailable && onRemove ? (
+                /* «أزل» فعل البطاقة غير المتاحة في المحفوظة (concept
+                   §13.1) — تحت السطرين، والبطاقة تبقى قابلة للفتح
+                   (R2 §2). */
+                <Button variant="text" size="sm" className="mds-listing-card-remove" onPress={onRemove}>
+                  {t('listing.remove')}
+                </Button>
+              ) : null}
+            </>
+          )}
           {!mini && !marketUnavailable && stale ? (
             <span className="mds-listing-card-stale mds-type-caption">
               <ToneWaitingIcon size={14} className="mds-listing-card-stale-icon" aria-hidden="true" />
@@ -395,9 +438,12 @@ export function ListingCard({
   );
 }
 
-/** The market photo: rides until it FAILS; failure/absence carries the
- *  category icon 32 on the well (concept §8.6: no empty space) — the
- *  camera glyph only when the app passed no icon. */
+/** The market photo (R2 §2 الحركة): the well (surface-well + the category
+ * icon 32 / the camera glyph) is the BASE layer the figure always paints
+ * — the img rides ON TOP of it and appears with an opacity fade over
+ * motion.duration.sm once it LOADS (over the skeleton/well), so the box
+ * never jumps and never flashes empty. A failed load leaves the well
+ * alone (the error state IS the no-photo state per R2 §2). */
 function MarketPhoto({ image, categoryIcon }: { image?: string; categoryIcon?: React.ReactNode }) {
   const [photoState, setPhotoState] = useState<'loading' | 'loaded' | 'failed'>(
     image ? 'loading' : 'failed',
@@ -407,26 +453,29 @@ function MarketPhoto({ image, categoryIcon }: { image?: string; categoryIcon?: R
     setLastSrc(image);
     setPhotoState(image ? 'loading' : 'failed');
   }
-  if (image && photoState !== 'failed') {
-    return (
-      <img
-        className="mds-media-fill"
-        src={image}
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        onLoad={() => setPhotoState('loaded')}
-        onError={() => setPhotoState('failed')}
-      />
-    );
-  }
   return (
-    <span className="mds-listing-card-figure-fallback" aria-hidden="true">
-      {categoryIcon ? (
-        <span className="mds-listing-card-figure-category">{categoryIcon}</span>
-      ) : (
-        <CameraIcon size={24} className="mds-listing-card-figure-empty" />
-      )}
-    </span>
+    <>
+      <span className="mds-listing-card-figure-fallback" aria-hidden="true">
+        {categoryIcon ? (
+          <span className="mds-listing-card-figure-category">{categoryIcon}</span>
+        ) : (
+          <CameraIcon size={24} className="mds-listing-card-figure-empty" />
+        )}
+      </span>
+      {image && photoState !== 'failed' ? (
+        <img
+          className={[
+            'mds-listing-card-photo',
+            photoState === 'loaded' ? 'mds-listing-card-photo--loaded' : '',
+          ].filter(Boolean).join(' ')}
+          src={image}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          onLoad={() => setPhotoState('loaded')}
+          onError={() => setPhotoState('failed')}
+        />
+      ) : null}
+    </>
   );
 }

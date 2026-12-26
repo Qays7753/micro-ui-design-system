@@ -41,7 +41,7 @@ describe('SA3 · the store provider', () => {
     window.localStorage.clear();
     renderProbe();
     expect(screen.getByTestId('role').textContent).toBe('none');
-    expect(screen.getByTestId('movements').textContent).toBe('22');
+    expect(screen.getByTestId('movements').textContent).toBe('67'); // 66 saved + draft (تاريخ اللوحة)
     await act(async () => {
       screen.getByText('enter').click();
     });
@@ -49,7 +49,7 @@ describe('SA3 · the store provider', () => {
     await act(async () => {
       screen.getByText('save').click();
     });
-    expect(screen.getByTestId('movements').textContent).toBe('23');
+    expect(screen.getByTestId('movements').textContent).toBe('68');
   });
 
   it('persists on change and rehydrates on the next mount, then resets', async () => {
@@ -63,14 +63,14 @@ describe('SA3 · the store provider', () => {
 
     const second = renderProbe();
     // The device state came back: the recorded movement is still there.
-    expect(screen.getByTestId('movements').textContent).toBe('23');
+    expect(screen.getByTestId('movements').textContent).toBe('68');
     await act(async () => {
       screen.getByText('reset').click();
     });
-    expect(screen.getByTestId('movements').textContent).toBe('22');
+    expect(screen.getByTestId('movements').textContent).toBe('67'); // 66 saved + draft (تاريخ اللوحة)
     second.unmount();
     const third = renderProbe();
-    expect(screen.getByTestId('movements').textContent).toBe('22');
+    expect(screen.getByTestId('movements').textContent).toBe('67'); // 66 saved + draft (تاريخ اللوحة)
     third.unmount();
   });
 });

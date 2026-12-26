@@ -8,6 +8,8 @@ import './sim.css';
 import './motion/motion.css';
 import { App } from './App';
 import { installReducedSim } from './motion/reducedSim';
+// نصوص المكتبة المستبدَلة من المضيف (3ج.1) — مرة واحدة قبل أول رسم.
+import './hostTexts';
 
 // «تقليل الحركة» المحاكى يجب أن يعاد توجيهه قبل أول mount ليلتقطه المزوّد.
 installReducedSim();
