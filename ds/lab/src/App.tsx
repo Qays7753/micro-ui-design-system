@@ -393,7 +393,9 @@ export function App() {
   const [pageReturned, setPageReturned] = useState<string | null>(null);
   const [pageRound, setPageRound] = useState(0);
   const [pageNotice, setPageNotice] = useState(false);
-  const [bannerGone, setBannerGone] = useState(false);
+  // البطاقة لا تنزل عند تحميل الصفحة (m23 على ويبكِت: قلب الصفحة أثناء
+  // دخولها يفحص والمركز في الهواء) — نمط حديقة توست نفسه: الدخول بالضغط.
+  const [bannerGone, setBannerGone] = useState(true);
   const [bannerRound, setBannerRound] = useState(0);
   const [bellArrival, setBellArrival] = useState(0);
   const [searchOpen, setSearchOpen] = useState(false);

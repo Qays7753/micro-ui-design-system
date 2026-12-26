@@ -415,10 +415,18 @@
   padding: var(--mds-space-4) var(--mds-space-16)
     calc(var(--mds-space-32) + var(--mds-page-search-keyboard));
   opacity: 0;
+  /* عيب مُثبت بالقياس أُصلح (القرار 91: «وعيب مثبت بالقياس يُصلح ويُكتب"):
+     m21 في بوابة ds-layout — نسخة داخل لوحة opacity:0 تُحسب مرئية لأن
+     العتامة لا تُورّث في getComputedStyle، فتتقاطع مع نص الصفحة خلفها.
+     النمط نفسه الذي سلّمه النموذج للبطاقة النازلة (NotificationBanner):
+     visibility يُخفي عند الإغلاق بعد التلاشي، ويعود فوراً عند الفتح — لا
+     تغيير في شكل أو حركة. */
+  visibility: hidden;
   pointer-events: none;
   transform: translateY(var(--mds-motion-tab-shift));
   transition:
     opacity var(--mds-page-search-fast) linear,
+    visibility 0s linear var(--mds-page-search-fast),
     transform 0s linear var(--mds-page-search-fast);
   /* لا شريط تمرير ظاهر (القرار 79)، بالنمط المعتمد في AskPanel وFilterChips. */
   /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
@@ -431,6 +439,7 @@
 
 .mds-page-search--open .mds-page-search-results {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
   transform: none;
   transition:
