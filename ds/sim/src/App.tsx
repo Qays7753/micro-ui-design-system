@@ -120,10 +120,6 @@ function Shell() {
     return <StartFlow onExit={() => setStartOpen(false)} />;
   }
 
-  if (START_FLOW_READY && state.role === null) {
-    return <StartFlow />;
-  }
-
   if (state.role === null) {
     // م4 — اللوحة تُفتح من شارة النسخة أسفل شاشة الأدوار (ضغطة مطوّلة):
     // فتُعرض هنا أيضًا لا في الهيكل فقط.

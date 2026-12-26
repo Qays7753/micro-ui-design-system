@@ -25,6 +25,7 @@ import optionAsk from './art/option-ask.svg?raw';
 import optionDriver from './art/option-driver.svg?raw';
 import optionProject from './art/option-project.svg?raw';
 import optionSupplier from './art/option-supplier.svg?raw';
+import './StartFlow.css';
 import { START_TEXTS, type StartScreenId } from './startTexts';
 import {
   J03Screen,
