@@ -193,4 +193,24 @@ describe('عيبان للمالك في SIM-PENDING: التبويب يعيد ال
     expect(document.querySelector('[data-sim-screen-body="marketNext-home"]')).not.toBeNull();
     expect(document.querySelector('[data-sim-screen-body="marketNext-section"]')).toBeNull();
   });
+
+  test('الزائر بلا حساب: صف السوق بلا «إعلاناتي» وبلا عدده، و«+» و«المحفوظة» يقودانه إلى ورقة الدخول (بلاغ المالك 26/12)', async () => {
+    renderApp();
+    await press(screen.getByText('بلا حساب'));
+    expect(document.querySelector('[data-sim-screen-body="marketNext-home"]')).not.toBeNull();
+    expect(document.querySelector('.sim-next-toolrow')).not.toBeNull();
+    /* زر «إعلاناتي» وشارة عدده محذوفان للزائر — ليست له إعلانات،
+     * والشارة كانت تعرض «4» إعلانات الأصيل عليه بلا حساب. */
+    expect(screen.queryByRole('button', { name: /إعلاناتي/ })).toBeNull();
+    expect(document.querySelector('.sim-next-toolrow__count')).toBeNull();
+    /* «+» يقوده إلى ورقة الدخول بعنوان فعله (M-12) — العنوان في
+     * جسم الورقة (عنوان الورقة نفسه يكرره فنقيد الاستعلام به). */
+    const loginTitle = () => document.querySelector('.sim-login-sheet__title')?.textContent ?? '';
+    await press(screen.getByRole('button', { name: 'أضف إعلاناً' }));
+    expect(loginTitle()).toBe('سجّل دخولك لتضيف إعلاناً');
+    await press(screen.getByRole('button', { name: 'أغلق' }));
+    /* «المحفوظة» كذلك — ورقة الدخول بعنوان المحفوظة. */
+    await press(screen.getByRole('button', { name: 'المحفوظة' }));
+    expect(loginTitle()).toBe('سجّل دخولك لترى المحفوظة');
+  });
 });

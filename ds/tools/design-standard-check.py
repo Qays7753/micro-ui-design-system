@@ -2449,9 +2449,14 @@ def wait_screen(page, key, ms=6000):
 
 def current_body(page):
     """جسم شاشة المحاكاة (data-sim-screen-body) — هوية شاشات جولة السوق
-    القادمة (البند 221): كلها data-sim-screen=market فيتميّزها الجسم."""
+    القادمة (البند 221): كلها data-sim-screen=market فيتميّزها الجسم.
+    هيكل الزائر يحمل جسم «market» خارجياً فوق جسم الجولة الداخلي (شوكة
+    الخامس 26/12) فتُفضّل أجسام الجولة عند وجودها."""
     return page.evaluate(
-        "() => document.querySelector('[data-sim-screen-body]')?.getAttribute('data-sim-screen-body') ?? null")
+        """() => { const all = [...document.querySelectorAll('[data-sim-screen-body]')];
+          const nxt = all.find((el) => (el.getAttribute('data-sim-screen-body') || '').startsWith('marketNext-'));
+          return nxt ? nxt.getAttribute('data-sim-screen-body')
+                     : (all[0]?.getAttribute('data-sim-screen-body') ?? null); }""")
 
 
 def wait_body(page, body, ms=6000):

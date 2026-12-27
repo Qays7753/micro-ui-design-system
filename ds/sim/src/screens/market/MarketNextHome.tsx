@@ -6,8 +6,11 @@
  *
  * - صف السوق (§1.3): تركيب ToolRow لا مكوّن — من اليمين «كل الأردن»
  *   بmap-pin وسهم يفتح ورقة الموقع، ومن اليسار «+» ممتلئة ثم إعلاناتي
- *   بعددها ثم المحفوظة؛ المقاسات نفسها: لمس 48 وظاهر 40 (عقد IconButton
- *   نفسه: secondary وprimary — قرار «زر + ممتلئ»).
+ *   بعددها ثم المحفوظة (الزائر بلا حساب: «إعلاناتي» بعدده محذوفان —
+ *   بلاغ المالك 26/12 — و«+» و«المحفوظة» يقودانه إلى ورقة الدخول)؛
+ *   المقاسات نفسها: لمس 48 وظاهر 40 (عقد IconButton نفسه: secondary
+ *   وprimary — قرار «زر + ممتلئ»)، والصف يتحرك مع المحتوى (أُزيل
+ *   تثبيته ببلاغ المالك 26/12).
  * - الأقسام (§1.4): QuickActions بخيار art — سبعة أقسام الإدارة و«كل
  *   الأقسام» ثامنة، الرسومات من CATEGORY_ART كما نُقلت (القرار 91).
  * - «شاهدتها مؤخراً» (§1.5): الصورة 104 والاسم والسعر بلا بطاقة بيضاء
@@ -111,8 +114,11 @@ function MarketToolRow({ onOpenCity }: { onOpenCity: () => void }) {
     (l) => l.supplierId === 'aseel' && l.status === 'published',
   ).length;
 
-  const loginOr = (then: () => void) => {
-    if (isGuest) dispatch({ type: 'ui/openSheet', id: 'market-login:add' });
+  /* كل فعل يحتاج حساباً يقود الزائر إلى ورقة الدخول بعنوان فعله
+   * (M-12: add وsaved) — بلاغ المالك 26/12: زرا «+» و«المحفوظة»
+   * يقودانه إلى الدخول، وزر «إعلاناتي» محذوف له مع عدده كلياً. */
+  const loginOr = (loginSheet: string, then: () => void) => {
+    if (isGuest) dispatch({ type: 'ui/openSheet', id: loginSheet });
     else then();
   };
 
@@ -124,14 +130,15 @@ function MarketToolRow({ onOpenCity }: { onOpenCity: () => void }) {
         <span>{NEXT_WORDS.city}</span>
         <ExpandIcon size={14} className="sim-next-toolrow__caret" aria-hidden="true" />
       </button>
-      {/* من اليسار: «+» ممتلئة، ثم إعلاناتي بعددها، ثم المحفوظة —
-          المقاسات نفسها (§1.3): لمس 48 وظاهر 40. */}
+      {/* من اليسار: «+» ممتلئة، ثم إعلاناتي بعددها (للزائر بلا حساب
+          محذوف الزر والعدد كلياً — بلاغ المالك 26/12: ليست له إعلانات)،
+          ثم المحفوظة — المقاسات نفسها (§1.3): لمس 48 وظاهر 40. */}
       <div className="sim-next-toolrow__group">
         <IconButton
           label={MK.actions.add}
           variant="primary"
           onPress={() =>
-            loginOr(() => {
+            loginOr('market-login:add', () => {
               if (state.market.vendor.verification === 'verified' || state.market.vendor.termsAccepted) {
                 dispatch({ type: 'market/editorStart', mode: 'new' });
               } else {
@@ -142,19 +149,21 @@ function MarketToolRow({ onOpenCity }: { onOpenCity: () => void }) {
         >
           <AddIcon size={24} weight="fill" />
         </IconButton>
-        <IconButton
-          label={mineCount > 0 ? `${MK.actions.mine} · ${mineCount}` : MK.actions.mine}
-          variant="secondary"
-          onPress={() => loginOr(() => dispatch({ type: 'ui/navigate', screen: 'myListings', kind: 'forward' }))}
-        >
-          <ListingsIcon size={24} />
-          {mineCount > 0 ? <i className="sim-next-toolrow__count">{mineCount}</i> : null}
-        </IconButton>
+        {isGuest ? null : (
+          <IconButton
+            label={mineCount > 0 ? `${MK.actions.mine} · ${mineCount}` : MK.actions.mine}
+            variant="secondary"
+            onPress={() => loginOr('market-login:mine', () => dispatch({ type: 'ui/navigate', screen: 'myListings', kind: 'forward' }))}
+          >
+            <ListingsIcon size={24} />
+            {mineCount > 0 ? <i className="sim-next-toolrow__count">{mineCount}</i> : null}
+          </IconButton>
+        )}
         <IconButton
           label={MK.actions.saved}
           variant="secondary"
           onPress={() =>
-            loginOr(() =>
+            loginOr('market-login:saved', () =>
               dispatch({ type: 'ui/navigate', screen: 'savedListings', kind: state.role === 'supplier' ? 'tab' : 'forward' }),
             )
           }

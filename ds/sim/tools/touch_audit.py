@@ -234,8 +234,13 @@ class Audit:
         # جسم الشاشة (data-sim-screen-body): هوية شاشات جولة السوق
         # القادمة (البند 221) — مفاتيح الشاشة كلها market فتميّزها الجسم،
         # وعقود الشاشات القديمة جسمها اسمها نفسه (market وmarketAllCats…).
+        # هيكل الزائر يحمل جسم «market» خارجياً فوق جسم الجولة الداخلي
+        # (شوكة الخامس 26/12) فتُفضّل أجسام الجولة عند وجودها.
         return self.page.evaluate(
-            "(() => document.querySelector('[data-sim-screen-body]')?.getAttribute('data-sim-screen-body') ?? null)()"
+            "(() => { const all = [...document.querySelectorAll('[data-sim-screen-body]')];"
+            " const nxt = all.find((el) => (el.getAttribute('data-sim-screen-body') || '').startsWith('marketNext-'));"
+            " return nxt ? nxt.getAttribute('data-sim-screen-body')"
+            " : (all[0]?.getAttribute('data-sim-screen-body') ?? null); })()"
         )
 
     def has(self, text):
@@ -2149,7 +2154,10 @@ def main():
                      a.body() == "marketListing")
             a.shot("owner-listing-detail")
             # ⋮ (شارك وأبلغ — قرار المالك: المشاركة في ⋮) ثم ورقة البلاغ.
-            a.tap('.mds-context-bar button[aria-label*="المزيد"]', "قائمة ⋮ (شارك وأبلغ)")
+            if nxt:
+                a.tap('button[aria-label="المزيد"]', "قائمة ⋮ (شارك وأبلغ — رأس Kit)")
+            else:
+                a.tap('.mds-context-bar button[aria-label*="المزيد"]', "قائمة ⋮ (شارك وأبلغ)")
             s2 = a.wait_sheet()
             time.sleep(0.5)
             # جرد الوكيل الخامس: صفوف ورقة ⋮ صارت ObjectRow — المحدد تبعها.
@@ -2157,7 +2165,10 @@ def main():
             s3 = a.wait_sheet()
             a.record("السوق", "«أبلغ عن الإعلان»", f"ورقة البلاغ «{s3['label'] if s3 else '—'}»", bool(s3 and s3["label"] == "أبلغ عن الإعلان"))
             a.close_by_scrim("إغلاق ورقة البلاغ")
-            a.tap('button[aria-label="رجوع إلى السوق"]', "رجوع إلى تبويب السوق")
+            if nxt:
+                a.tap('button[aria-label="رجوع"]', "رجوع من تفاصيل الجولة إلى تبويب السوق (سهم الرأس)")
+            else:
+                a.tap('button[aria-label="رجوع إلى السوق"]', "رجوع إلى تبويب السوق")
             time.sleep(0.7)
             # البند 120 (نمط #34 — نقرة شبحية): النقرة المصنّعة بعد touchend
             # لزر الرجوع قد تسقط على بلاطة قسم في الرئيسية الجديدة فتفتحها
@@ -2652,22 +2663,39 @@ def main():
             a.record("M-09", "تفاصيل الإعلان — بلا شريط (قرار 21: شريط التواصل مكانه)",
                      f"الشاشة {a.body()} — شريط ({m09_bar})",
                      a.body() == "marketListing" and m09_bar == 0)
-            a.tap('.sim-market-gallery', "صورة المعرض (M-10 العارض)")
-            time.sleep(0.8)
-            viewer = a.count('.mds-gallery-viewer')
-            # البند 130 أُغلق (طبقات العارض بالرموز): الزر نفسه يستقبل
-            # اللمسة — hit-test عند مركزه يرد داخله (أيقونته SVG داخل
-            # الزر)، فاللمسة الحقيقية تغلق العارض (ق3 يبقى للطوارئ).
-            close_hit = page.evaluate("(() => { const b = document.querySelector('.mds-gallery-viewer-close');"
-                                     " if (!b) return null; const r = b.getBoundingClientRect();"
-                                     " const el = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);"
-                                     " return !!el && (el === b || b.contains(el)); })()")
-            a.record("M-10", "العارض بملء الشاشة وزر إغلاقه يُلمس (بعد إصلاح 130)",
-                     f"العارض مفتوح ({viewer == 1}) وزر الإغلاق يستقبل اللمسة (hit-test: {close_hit})",
-                     viewer == 1 and close_hit is True)
-            page.keyboard.press("Escape")
-            time.sleep(0.8)
-            a.tap('button[aria-label="رجوع إلى السوق"]', "رجوع من التفاصيل")
+            # M-10: عقدان — عقد v1: غلاف المعرض يفتح العارض بملء الشاشة
+            # وزر إغلاقه يستقبل اللمسة. عقد الجولة (Kit/S12): النموذج
+            # أسقط العارض كلياً (لا عارض في S12/S13/S14) — عقد المعرض
+            # الجديد: صور المقال بفريدها ونقاطها فوقها، وزر حفظ الدائرة
+            # للغير وحده (إعلان المورد نفسه: إحصاءاته بدله لا حفظ عليه).
+            if nxt:
+                kit_gallery = a.count('.mds-gallery')
+                kit_photos = a.count('.mds-gallery-item')
+                kit_dots = a.count('.mds-gallery-dot')
+                kit_save = a.count('.kit-save')
+                a.record("M-10", "معرض Kit بعقد S12 — لا عارض ملء شاشة (أسقطه النموذج)",
+                         f"المعرض ({kit_gallery}) وصوره ({kit_photos}) ونقاطه ({kit_dots}) وبلا حفظ على إعلانه ({kit_save})",
+                         kit_gallery == 1 and kit_photos >= 1 and kit_dots >= 1 and kit_save == 0)
+            else:
+                a.tap('.sim-market-gallery', "صورة المعرض (M-10 العارض)")
+                time.sleep(0.8)
+                viewer = a.count('.mds-gallery-viewer')
+                # البند 130 أُغلق (طبقات العارض بالرموز): الزر نفسه يستقبل
+                # اللمسة — hit-test عند مركزه يرد داخله (أيقونته SVG داخل
+                # الزر)، فاللمسة الحقيقية تغلق العارض (ق3 يبقى للطوارئ).
+                close_hit = page.evaluate("(() => { const b = document.querySelector('.mds-gallery-viewer-close');"
+                                         " if (!b) return null; const r = b.getBoundingClientRect();"
+                                         " const el = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);"
+                                         " return !!el && (el === b || b.contains(el)); })()")
+                a.record("M-10", "العارض بملء الشاشة وزر إغلاقه يُلمس (بعد إصلاح 130)",
+                         f"العارض مفتوح ({viewer == 1}) وزر الإغلاق يستقبل اللمسة (hit-test: {close_hit})",
+                         viewer == 1 and close_hit is True)
+                page.keyboard.press("Escape")
+                time.sleep(0.8)
+            if nxt:
+                a.tap('button[aria-label="رجوع"]', "رجوع من تفاصيل الجولة (سهم الرأس)")
+            else:
+                a.tap('button[aria-label="رجوع إلى السوق"]', "رجوع من التفاصيل")
             time.sleep(0.7)
             normalize_market_entry(a, page)
             a.record("M-09/M-10", "الرجوع إلى السوق", f"الشاشة {a.view()}",
@@ -3397,7 +3425,11 @@ def main():
             # الرحلة في marketListing حيث لا مبدّل الزائر (V-01).
             page.wait_for_selector('[data-sim-screen="marketListing"]', timeout=6000)
             a.record("سوق الزائر", "بطاقة العرض", "شاشة التفاصيل marketListing دخلت", a.body() == "marketListing")
-            a.tap('[aria-label="رجوع إلى السوق"]', "رجوع إلى السوق (إغلاق التفاصيل — M-10)")
+            # البند 221 (شوكة الخامس): تفاصيل الإعلان في الجولة القادمة
+            # شاشة MarketDetailKit جديدة (marketListing-kit) — رجوعها
+            # سهم «رجوع» في رأسها لا «رجوع إلى السوق» القديم.
+            a.tap('[aria-label="رجوع إلى السوق"]' if not nxt else 'button[aria-label="رجوع"]',
+                  "رجوع إلى السوق (إغلاق التفاصيل — M-10)" if not nxt else "رجوع من تفاصيل الجولة (سهم الرأس)")
             time.sleep(0.6)
             normalize_market_entry(a, page)
             back_ok = a.view() in ("market", "marketNext-home")
