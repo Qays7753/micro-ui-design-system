@@ -794,6 +794,14 @@ body {
   color: var(--mds-color-brand-signal-text);
 }
 
+/* جولة عيوب 28/12 بند 3: العدد الكلي بجانب عنوان اليوم/غداً — نفس
+   معاملة عنوان اليوم في «الطلبات» (mds-agenda-list-count): نص ثانوي
+   بحجم caption وفجوة 8، فيبقى لون عنوان «اليوم» على كلمته وحده. */
+.sim-day-group-count {
+  color: var(--mds-color-text-secondary);
+  margin-inline-start: var(--mds-space-8);
+}
+
 /* القرار 75 (ج.2 — اقتراح المرجع #2): سطر «طلبات اليوم والغد» الفارغ
    الواحد — سطر هادئ بلون النص الثانوي، لا EmptyState كبير. */
 .sim-quiet-line {
