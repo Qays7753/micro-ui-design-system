@@ -152,9 +152,16 @@ function SupplierTabBar() {
                * السوق 2.0 (عيبة المنسق 26/12): داخل جولة السوق
                * القادمة يبقى ui.screen=market فكان التبويب يمرّر
                * فقط — السلسلة في المخفض فيعيدةا التبويب إلى
-               * رئيسية الجولة بالتصفير التام. */
-              if (MARKET_NEXT_READY && state.market.next.views.length > 1) {
-                dispatch({ type: 'market/nextReset' });
+               * رئيسية الجولة بالتصفير التام. وشرط ui.screen=market
+               * لازم (كما OwnerTabBar في parts.tsx): من تبويب آخر مع
+               * عمق جولة كان التصفير يعمل وحده ولا يفتح السوق أصلاً —
+               * ومن تبويب آخر آخر شاشة سوق كما تُركت (pressTab). */
+              if (MARKET_NEXT_READY && state.ui.screen === 'market') {
+                if (state.market.next.views.length > 1) {
+                  dispatch({ type: 'market/nextReset' });
+                } else {
+                  scrollToTopOf('market');
+                }
               } else if (state.ui.screen === 'market') scrollToTopOf('market');
               else dispatch({ type: 'market/pressTab' });
             } else if (item.key === state.ui.screen) scrollToTopOf(item.key);

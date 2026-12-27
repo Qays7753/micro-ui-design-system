@@ -1847,10 +1847,34 @@ def main():
             time.sleep(0.4)
             a.tap('.mds-context-bar-cancel', "طي الحقل (اعتماد البحث)")
             time.sleep(0.8)
+            # عقد البناء (البند 221): مفتاح MARKET_NEXT_READY مفتوح في بناء
+            # الفحص = جولة السوق القادمة (marketNext-home)، مطفأ = عقد v1
+            # (market). الأداة تتبع عقد بنائها — لا فحص يُحذف ولا يُضعف:
+            # لكل عقد أسطره القوية المكافئة.
+            nxt = a.body() == "marketNext-home"
             cells = a.count(".sim-market-grid2 .mds-listing-card")
-            a.record("السوق", "البحث المعتمد «طحين» يفلتر الشبكة",
-                     f"{cells} بطاقات بعد الفلترة وسطر النتيجة معها",
-                     0 < cells < 5 and a.has("امسح الفلتر"))
+            if nxt:
+                a.record("السوق", "البحث المعتمد «طحين» يفلتر الشبكة",
+                         f"{cells} بطاقات بعد الفلترة في رئيسية الجولة القادمة",
+                         0 < cells < 5)
+                # التصفير من المربع نفسه — لا رابط «امسح الفلتر» في جسم
+                # رئيسية الجولة (النموذج S01): تفريغ الحقل واعتماده يعيدان
+                # الشبكة كاملة — الدليل المقابل لسطر «امسح الفلتر».
+                a.tap('.mds-context-bar-box--search', "مربع البحث (تصفير البحث)")
+                time.sleep(0.4)
+                a.fill('.mds-context-bar-input', "")
+                page.keyboard.press("Enter")
+                time.sleep(0.4)
+                a.tap('.mds-context-bar-cancel', "طي الحقل (اعتماد التصفير)")
+                time.sleep(0.8)
+                cleared = a.count(".sim-market-grid2 .mds-listing-card")
+                a.record("السوق", "تصفير البحث يعيد الشبكة كاملة",
+                         f"{cleared} بطاقات بعد التصفير (كانت {cells})",
+                         cleared > cells and cleared >= 5)
+            else:
+                a.record("السوق", "البحث المعتمد «طحين» يفلتر الشبكة",
+                         f"{cells} بطاقات بعد الفلترة وسطر النتيجة معها",
+                         0 < cells < 5 and a.has("امسح الفلتر"))
             a.shot("owner-market-search")
             a.tap('.sim-market-grid2 .mds-listing-card >> nth=0', "بطاقة العرض الأولى (M-09)")
             time.sleep(0.9)
@@ -1873,7 +1897,7 @@ def main():
             # تسقط خلفه على بلاطة قسم فتفتح المختار — تُسجّل معطوبة
             # بالإحالة ويكمل المشي برجوع شاشة القسم نفسها (النقرة هناك
             # تسقط على مربع البحث فلا ضرر — مقيسًا).
-            if a.body() != "market":
+            if a.body() not in ("market", "marketNext-home"):
                 a.record("السوق", "الرجوع من التفاصيل — نقرة شبحية (البند 120، نمط #34)",
                          f"الشاشة بعد الرجوع {a.body()} — النقرة المصنّعة سقطت على بلاطة قسم ففتحته",
                          False)
@@ -1892,11 +1916,13 @@ def main():
                 " return b ? b.getAttribute('aria-selected') : null; }")
             a.record("قرار 21 (المالك)", "M-02 بشريطه وتبويب السوق مختار",
                      f"الشاشة {a.body()} — شريط ({owner_m02_bar}) والسوق مختار ({owner_m02_sel})",
-                     a.body() == "marketAllCats" and owner_m02_bar == 1 and owner_m02_sel == "true")
+                     a.body() == ("marketNext-allSections" if nxt else "marketAllCats")
+                     and owner_m02_bar == 1 and owner_m02_sel == "true")
             a.tap('.mds-tab-bar button:has-text("السوق")', "تبويب «السوق» من M-02 (قرار 21)")
             time.sleep(0.8)
             a.record("قرار 21 (المالك)", "تبويب السوق من M-02 يعود إلى M-01",
-                     f"الشاشة {a.body()}", a.body() == "market")
+                     f"الشاشة {a.body()}",
+                     a.body() == ("marketNext-home" if nxt else "market"))
 
             #.persistence (owner decision 2): the DATA saves on the device;
             # the role screen opens at every open (§5.8). Leave a real trace:
@@ -2197,7 +2223,14 @@ def main():
         # ═══ المورد ═══════════════════════════════════════════════════════
         if only in (None, "supplier"):
             enter_role(page, "مخبز الأصيل")
-            a.record("اختيار الدور", "صف «مخبز الأصيل للجملة» (مورد)", f"دخل {a.body()} (قرار 50: أولًا «السوق»)", a.body() == "market")
+            # عقد البناء (البند 221): مفتاح MARKET_NEXT_READY مفتوح في بناء
+            # الفحص = جولة السوق القادمة (marketNext-home) — أدوات الفحص
+            # تتبع عقد بنائها (لا فحص يُحذف ولا يُضعف: لكل عقد أسطره
+            # القوية المكافئة).
+            nxt = a.body() == "marketNext-home"
+            a.record("اختيار الدور", "صف «مخبز الأصيل للجملة» (مورد)",
+                     f"دخل {a.body()} (قرار 50: أولًا «السوق»)",
+                     a.body() == ("marketNext-home" if nxt else "market"))
             a.record("السوق (مورد)", "ثلاثة تبويبات (قرار 50)",
                      f"التبويبات {page.locator('.mds-tab-bar button').count()}",
                      page.locator('.mds-tab-bar button').count() == 3)
@@ -2275,21 +2308,25 @@ def main():
             a.tap('button[aria-label="رجوع إلى السوق"]', "رجوع من إعلاناتي (S-01 فرعية — قرار 21)")
             time.sleep(0.8)
             a.record("إعلاناتي", "سهم الرجوع من S-01 إلى السوق",
-                     f"الشاشة {a.body()}", a.body() == "market")
+                     f"الشاشة {a.body()}",
+                     a.body() == ("marketNext-home" if nxt else "market"))
             # ── شاشات السوق الجديدة: رحلة لكل شاشة (M-02/M-03/M-04/M-09/M-10) ──
             a.tap('button:has-text("كل الأقسام")', "بلاطة «كل الأقسام» (M-02)")
             time.sleep(0.9)
             m02_rows = a.count('.sim-rows .mds-object-row')
+            m02_tiles = a.count('.mds-quick-actions-grid--art-catalog .mds-quick-actions-tile--art')
             # قرار 21: الشريط يبقى في شاشات تصفح السوق — M-02.
             m02_bar = a.count('.mds-tab-bar')
             a.record("M-02", "كل الأقسام — والشريط ظاهر (قرار 21)",
-                     f"الشاشة {a.body()} — {m02_rows} قسماً بشريط ({m02_bar})",
-                     a.body() == "marketAllCats" and m02_rows >= 20 and m02_bar == 1)
+                     f"الشاشة {a.body()} — {m02_tiles if nxt else m02_rows} قسماً بشريط ({m02_bar})",
+                     a.body() == ("marketNext-allSections" if nxt else "marketAllCats")
+                     and (m02_tiles == 20 if nxt else m02_rows >= 20) and m02_bar == 1)
             # قرار 21: تبويب السوق من داخل السوق يعود إلى M-01.
             a.tap('.mds-tab-bar button:has-text("السوق")', "تبويب «السوق» من M-02 (قرار 21)")
             time.sleep(0.8)
             a.record("قرار 21", "تبويب السوق من M-02 يعود إلى M-01",
-                     f"الشاشة {a.body()}", a.body() == "market")
+                     f"الشاشة {a.body()}",
+                     a.body() == ("marketNext-home" if nxt else "market"))
             a.tap('button:has-text("التغليف")', "بلاطة قسم «التغليف» (M-03)")
             time.sleep(0.9)
             m03_cells = a.count('.sim-market-filters .mds-filter-cell')
@@ -2297,18 +2334,34 @@ def main():
             m03_bar = a.count('.mds-tab-bar')
             a.record("M-03", "شاشة القسم — والشريط ظاهر (قرار 21)",
                      f"الشاشة {a.body()} — {m03_cells} خلايا و{m03_cards} بطاقات وشريط ({m03_bar})",
-                     a.body() == "marketCategory" and m03_cells >= 2 and m03_cards >= 1 and m03_bar == 1)
-            a.tap('button[aria-label="رجوع إلى السوق"]', "رجوع من القسم")
+                     a.body() == ("marketNext-section" if nxt else "marketCategory")
+                     and m03_cells >= 2 and m03_cards >= 1 and m03_bar == 1)
+            if nxt:
+                a.tap('button[aria-label="رجوع"]', "رجوع من القسم (سهم رأس الجولة)")
+            else:
+                a.tap('button[aria-label="رجوع إلى السوق"]', "رجوع من القسم")
             time.sleep(0.7)
-            # M-04 من فلتر سريع (ب3: الروابط تنقل إلى النتائج).
-            a.tap('.sim-market-quick .mds-filter-chip:has-text("موثّق")', "فلتر «موثّق» السريع (M-04)")
-            time.sleep(0.9)
-            m04_cells = a.count('.sim-market-filters .mds-filter-cell')
-            m04_bar = a.count('.mds-tab-bar')
-            a.record("M-04", "شاشة النتائج من الفلتر السريع — والشريط ظاهر (قرار 21)",
-                     f"الشاشة {a.body()} — {m04_cells} خلايا وشريط ({m04_bar})",
-                     a.body() == "marketResults" and m04_cells >= 3 and m04_bar == 1)
-            a.tap('button[aria-label="رجوع إلى السوق"]', "رجوع من النتائج")
+            # M-04: عقد v1 من فلتر سريع (ب3)؛ وجولة السوق القادمة من
+            # رابط «الكل» في «أحدث الإعلانات» (S05: النتائج وجهتها الأحدث).
+            if nxt:
+                a.tap('.mds-section:has-text("أحدث الإعلانات") .mds-section-see-all',
+                      "رابط «الكل» في «أحدث الإعلانات» (نتائج الجولة — M-04)")
+                time.sleep(0.9)
+                m04_cells = a.count('.sim-market-filters .mds-filter-cell')
+                m04_bar = a.count('.mds-tab-bar')
+                a.record("M-04", "شاشة النتائج من «الكل» — والشريط ظاهر (قرار 21)",
+                         f"الشاشة {a.body()} — {m04_cells} خلايا وشريط ({m04_bar})",
+                         a.body() == "marketNext-results" and m04_cells >= 3 and m04_bar == 1)
+                a.tap('button[aria-label="رجوع"]', "رجوع من النتائج (سهم رأس الجولة)")
+            else:
+                a.tap('.sim-market-quick .mds-filter-chip:has-text("موثّق")', "فلتر «موثّق» السريع (M-04)")
+                time.sleep(0.9)
+                m04_cells = a.count('.sim-market-filters .mds-filter-cell')
+                m04_bar = a.count('.mds-tab-bar')
+                a.record("M-04", "شاشة النتائج من الفلتر السريع — والشريط ظاهر (قرار 21)",
+                         f"الشاشة {a.body()} — {m04_cells} خلايا وشريط ({m04_bar})",
+                         a.body() == "marketResults" and m04_cells >= 3 and m04_bar == 1)
+                a.tap('button[aria-label="رجوع إلى السوق"]', "رجوع من النتائج")
             time.sleep(0.7)
             # M-09 من أول بطاقة، ثم M-10 العارض من المعرض.
             a.tap('.sim-market-grid2 .mds-listing-card >> nth=0', "أول بطاقة (M-09)")
@@ -2334,7 +2387,8 @@ def main():
             time.sleep(0.8)
             a.tap('button[aria-label="رجوع إلى السوق"]', "رجوع من التفاصيل")
             time.sleep(0.7)
-            a.record("M-09/M-10", "الرجوع إلى السوق", f"الشاشة {a.body()}", a.body() == "market")
+            a.record("M-09/M-10", "الرجوع إلى السوق", f"الشاشة {a.body()}",
+                     a.body() == ("marketNext-home" if nxt else "market"))
             # قرار 21: S-01 وجهة تبويبه من شاشات التصفح — الشريط ظاهر في
             # market فالضغط ممكن، ويخفى بعد الدخول (فرعية برأسها).
             a.tap('.mds-tab-bar button:has-text("إعلاناتي")', "تبويب «إعلاناتي» من السوق")
@@ -2982,8 +3036,13 @@ def main():
         # ═══ الزائر ═══════════════════════════════════════════════════════
         if only in (None, "guest"):
             # The guest market has NO ContextBar by design — wait for the body.
-            enter_role(page, "بلا حساب", wait='[data-sim-screen-body="market"]')
+            enter_role(page, "بلا حساب",
+                       wait='[data-sim-screen-body="market"], [data-sim-screen-body="marketNext-home"]')
             time.sleep(0.4)
+            # عقد البناء (البند 221): مفتاح MARKET_NEXT_READY مفتوح = جولة
+            # السوق القادمة بهيكل الزائر نفسه (GuestShell) — والأداة تتبع
+            # عقد بنائها (لا فحص يُحذف ولا يُضعف).
+            nxt = a.body() == "marketNext-home"
             no_chrome = page.evaluate("(() => ({ ctx: !!document.querySelector('.mds-context-bar'), tabs: !!document.querySelector('.mds-tab-bar') }))()")
             a.record("سوق الزائر", "البنية قبل الدخول", f"لا ContextBar ولا TabBar ({no_chrome})", not no_chrome["ctx"] and not no_chrome["tabs"])
             cells = a.count(".sim-market-grid2 .mds-listing-card")
@@ -3015,7 +3074,12 @@ def main():
             a.record("سوق الزائر", "مدخل دخول واحد (73ز/R4-48)",
                      f"خانة Google في الرأس ({header_slot}) ولا زر «دخول تجريبي» مكرراً ({btn_gone})",
                      bool(header_slot) and btn_gone)
-            a.tap('button:has-text("أضف إعلاناً")', "«أضف إعلاناً» مسوّراً (زائر — M-12)")
+            # البند 221: صف السوق في الجولة القادمة أزراره أيقونات
+            # (aria-label) لا بلاطات نصية — المحدد يتبع عقد البناء.
+            if nxt:
+                a.tap('button[aria-label="أضف إعلاناً"]', "«أضف إعلاناً» مسوّراً (زائر — M-12)")
+            else:
+                a.tap('button:has-text("أضف إعلاناً")', "«أضف إعلاناً» مسوّراً (زائر — M-12)")
             s = a.wait_sheet()
             m12 = bool(s and s["label"] == "سجّل دخولك لتضيف إعلاناً" and a.has("نكمل من حيث توقفت"))
             create_link = a.has("أنشئ حسابًا")
@@ -3024,13 +3088,23 @@ def main():
                      m12 and create_link)
             a.tap('.mds-sheet button:has-text("تابع")', "«تابع» → مشترٍ مسجّل")
             time.sleep(0.8)
-            order = page.evaluate(
-                "(() => { const t = document.body.innerText;"
-                " const act = t.indexOf('أضف إعلاناً'); const latest = t.indexOf('أحدث الإعلانات');"
-                " return (act === -1 || latest === -1) ? null : act < latest; })()")
-            a.record("سوق الزائر", "«تابع» تقلب الزائر إلى مشترٍ مسجّل",
-                     f"أفعال البائع فوق «أحدث الإعلانات» بعد الدخول ({order})",
-                     order is True)
+            if nxt:
+                # الجولة القادمة: أفعال البائع أزرار صف السوق (§1.3) — زر
+                # «إعلاناتي» وعدده محذوفان للزائر بلا حساب (بلاغ المالك
+                # 26/12) فعودتهما بعد «تابع» هي دليل القلب إلى مشترٍ.
+                mine_btn = page.locator('.sim-next-toolrow button[aria-label*="إعلاناتي"]').count()
+                mine_badge = a.count('.sim-next-toolrow__count')
+                a.record("سوق الزائر", "«تابع» تقلب الزائر إلى مشترٍ مسجّل",
+                         f"زر «إعلاناتي» في صف السوق بعد الدخول ({mine_btn}) وعدده معه ({mine_badge})",
+                         mine_btn == 1 and mine_badge == 1)
+            else:
+                order = page.evaluate(
+                    "(() => { const t = document.body.innerText;"
+                    " const act = t.indexOf('أضف إعلاناً'); const latest = t.indexOf('أحدث الإعلانات');"
+                    " return (act === -1 || latest === -1) ? null : act < latest; })()")
+                a.record("سوق الزائر", "«تابع» تقلب الزائر إلى مشترٍ مسجّل",
+                         f"أفعال البائع فوق «أحدث الإعلانات» بعد الدخول ({order})",
+                         order is True)
             a.tap(".sim-market-grid2 .mds-listing-card >> nth=0", "بطاقة عرض (كزائر)")
             # S-سوق: التفاصيل صارت شاشة كاملة (M-10) لا ورقة — إغلاقها
             # الصادق زر «رجوع إلى السوق» في الشريط الفرعي، وإلا بقيت
@@ -3039,7 +3113,7 @@ def main():
             a.record("سوق الزائر", "بطاقة العرض", "شاشة التفاصيل marketListing دخلت", a.body() == "marketListing")
             a.tap('[aria-label="رجوع إلى السوق"]', "رجوع إلى السوق (إغلاق التفاصيل — M-10)")
             time.sleep(0.6)
-            back_ok = a.body() == "market"
+            back_ok = a.body() in ("market", "marketNext-home")
             if not back_ok:
                 # نمط #34 (النقرة الشبحية — البند 120): الرجوع وقع أثناء
                 # حركة الدخول فانزلق إلى الشاشة التي تحتها في الذاكرة
@@ -3051,10 +3125,11 @@ def main():
                          False)
                 # إعادة الدخول الصادقة: الجلسة الحية لا تعيش التحميل
                 # (شاشة الأدوار تعود — §5.8)، فيُلمس صف «بلا حساب» ثانية.
-                enter_role(page, "بلا حساب", wait='[data-sim-screen-body="market"]')
+                enter_role(page, "بلا حساب",
+                           wait='[data-sim-screen-body="market"], [data-sim-screen-body="marketNext-home"]')
                 time.sleep(0.8)
             else:
-                a.record("سوق الزائر", "الرجوع إلى السوق", "عاد إلى السوق (market)", True)
+                a.record("سوق الزائر", "الرجوع إلى السوق", f"عاد إلى السوق ({a.body()})", True)
             a.shot("guest-market")
 
             # ── S-مراجع (خطة 1.4): G-01/V-04 — الزائر ينشئ حسابًا ─────────

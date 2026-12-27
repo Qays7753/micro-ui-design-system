@@ -203,11 +203,28 @@ ROLE_TAB_SCREENS = {
 # تبويبه (TAB_BAR_HIDDEN_ON) — دخوله forward بسهم رجوع في رأسها، فالفحص
 # 40 يطالب بغيابه هناك تشديداً.
 MARKET_BROWSE_TABS = {
-    "owner": ("marketAllCats", "marketCategory", "marketResults", "savedListings"),
-    "supplier": ("marketAllCats", "marketCategory", "marketResults", "savedListings"),
+    "owner": ("marketAllCats", "marketCategory", "marketResults", "savedListings",
+              # البند 221: شاشات تصفح جولة السوق القادمة — الشريط باقٍ
+              # فيها كذلك (قرار 21: الجولة كلها ui.screen=market).
+              "marketNext-allSections", "marketNext-section", "marketNext-results",
+              "marketNext-filters"),
+    "supplier": ("marketAllCats", "marketCategory", "marketResults", "savedListings",
+                 "marketNext-allSections", "marketNext-section", "marketNext-results",
+                 "marketNext-filters"),
 }
 TAB_BAR_HIDDEN_ON = {
     "supplier": ("myListings",),
+}
+
+# البند 221 (DIAGNOSIS-PHONE): خريطة شاشات السوق بين العقدين. بناءٌ
+# بمفتاح MARKET_NEXT_READY مفتوح يعرض جولة السوق القادمة، وجميع
+# شاشاتها data-sim-screen=market (لا مفاتيح شاشة مستقلة)، فتمشي الأداة
+# نظيراتها من جسم الشاشة (data-sim-screen-body=marketNext-*) — لا يُحذف
+# شاشة ولا يُضعف فحص: عقد v1 المطفي يسير القائمة القديمة كما هي.
+MARKET_NEXT_VIEW_MAP = {
+    "marketAllCats": "marketNext-allSections",
+    "marketCategory": "marketNext-section",
+    "marketResults": "marketNext-results",
 }
 
 # رحلات الوصول إلى الشاشات غير التبويبية بلمسات نصية (محددات Playwright).
@@ -2398,6 +2415,40 @@ def wait_screen(page, key, ms=6000):
     return False
 
 
+def current_body(page):
+    """جسم شاشة المحاكاة (data-sim-screen-body) — هوية شاشات جولة السوق
+    القادمة (البند 221): كلها data-sim-screen=market فيتميّزها الجسم."""
+    return page.evaluate(
+        "() => document.querySelector('[data-sim-screen-body]')?.getAttribute('data-sim-screen-body') ?? null")
+
+
+def wait_body(page, body, ms=6000):
+    import time as _t
+    t0 = _t.time()
+    while _t.time() - t0 < ms / 1000:
+        if current_body(page) == body:
+            page.wait_for_timeout(700)
+            return True
+        page.wait_for_timeout(120)
+    return False
+
+
+def _market_next_build(page, role):
+    """عقد بناء السوق (البند 221): هل رئيسية الجولة القادمة (مفتاح
+    MARKET_NEXT_READY مفتوح في هذا البناء) أم عقد v1؟ يُقرأ من البناء
+    نفسه بعد دخول الدور: المورد والزائر أول شاشاتهما السوق، والمالك
+    يُدخل من تبويبه (رئيسيته عنده أولًا)."""
+    try:
+        if "market" in ROLE_TAB_SCREENS.get(role, {}) and current_screen(page) != "market":
+            tap(page, '.mds-tab-bar button:has-text("السوق")',
+                "تبويب السوق (اكتشاف عقد بناء السوق)")
+            page.wait_for_timeout(800)
+        page.wait_for_timeout(400)
+        return current_body(page) == "marketNext-home"
+    except Exception:
+        return False
+
+
 def sim_data_version():
     """إصدار بيانات المحاكاة (مفتاح التخزين micro-sim:vN) — يُقرأ من مصدر
     المحاكاة نفسه (DATA_VERSION في storage.ts) فلا تنكسر كتابة خط 200%
@@ -2508,6 +2559,15 @@ def run_sim(gate, page, tokens, classes, args, engine):
                     screens = [s for s in SIM_SCREENS if _role_has_screen(role, s)]
                     if args.screens:
                         screens = [s for s in screens if s in args.screens]
+                    # البند 221: عقد البناء يقود قائمة شاشات السوق — بناء
+                    # بمفتاح مفتوح يجول شاشات الجولة القادمة (نظيراتها من
+                    # MARKET_NEXT_VIEW_MAP) وتُضاف شاشة كل الفلاتر الجديدة
+                    # (§2.3) لمن كان يمشي القسم — عقد v1 المطفي كما هو.
+                    nxt = _market_next_build(page, role)
+                    if nxt:
+                        screens = [MARKET_NEXT_VIEW_MAP.get(s, s) for s in screens]
+                        if "marketNext-section" in screens and "marketNext-filters" not in screens:
+                            screens.append("marketNext-filters")
                     unreached = []
                     for screen in screens:
                         # رحلة قد ترمي استثناءً (عنصر لا يستقبل اللمس أصلاً
@@ -2679,14 +2739,64 @@ def _goto_screen(page, role, screen):
                 return False
         return wait_screen(page, screen)
     # ── S-سوق (مواصفة السوق): رحلات شاشات السوق ──
-    if screen in ("marketAllCats", "marketCategory", "marketResults", "marketListing", "savedListings"):
+    if screen in ("marketAllCats", "marketCategory", "marketResults", "marketListing", "savedListings",
+                  "marketNext-allSections", "marketNext-section", "marketNext-results", "marketNext-filters"):
         # من تبويب السوق نفسه (أو شاشة الزائر الأساسية).
         base_tab = "market" if "market" in tab_map else (tab_keys[0] if tab_keys else "market")
         if current_screen(page) != base_tab:
             if not _goto_screen(page, role, base_tab):
                 return False
         page.wait_for_timeout(600)
-        if screen == "marketAllCats":
+        nxt = current_body(page) == "marketNext-home" or screen.startswith("marketNext-")
+        if nxt:
+            # البند 221: رئيسية الجولة القادمة أولاً — تبويب «السوق» يصفّر
+            # عمقها (قرار 21: من داخل السوق تصفير تام؛ من تبويب آخر آخر
+            # شاشة كما تُركت، والجولة تفتح على ما تركته الجولة السابقة)،
+            # والزائر بلا تبويب فيرقى سهم رأس الجولة خطوة خطوة.
+            for _ in range(6):
+                b = current_body(page)
+                if b == "marketNext-home":
+                    break
+                if not (b and b.startswith("marketNext-")):
+                    break   # لسنا في عمق جولة السوق — ما قبلها تكفّل به
+                if "market" in tab_map:
+                    try:
+                        tap(page, f'.mds-tab-bar button:has-text("{tab_map["market"]}")',
+                            "تبويب السوق (تصفير عمق الجولة)")
+                    except Exception:
+                        return False
+                else:
+                    try:
+                        tap(page, '[aria-label="رجوع"]', "سهم رأس الجولة (رجوع)")
+                    except Exception:
+                        return False
+                page.wait_for_timeout(700)
+            if current_body(page) != "marketNext-home":
+                return False
+            page.wait_for_timeout(300)
+        if screen == "marketNext-allSections":
+            page.evaluate(
+                "() => { const b = [...document.querySelectorAll('button')]"
+                ".find((x) => x.textContent === 'كل الأقسام'); if (b) b.click(); }")
+        elif screen == "marketNext-section":
+            page.evaluate(
+                "() => { const b = [...document.querySelectorAll('button')]"
+                ".find((x) => (x.textContent || '').includes('التغليف')); if (b) b.click(); }")
+        elif screen == "marketNext-results":
+            tap(page, '.mds-section:has-text("أحدث الإعلانات") .mds-section-see-all',
+                "رابط «الكل» في «أحدث الإعلانات»")
+        elif screen == "marketNext-filters":
+            # من القسم: خلية «الفلاتر» تفتح شاشة كل الفلاتر (§2.3).
+            page.evaluate(
+                "() => { const b = [...document.querySelectorAll('button')]"
+                ".find((x) => (x.textContent || '').includes('التغليف')); if (b) b.click(); }")
+            if not wait_body(page, "marketNext-section", 6000):
+                return False
+            page.wait_for_timeout(400)
+            tap(page, '[data-market-next-filters] button[aria-label*="الفلاتر"], '
+                      '[data-market-next-filters] button:has-text("الفلاتر")',
+                "خلية «الفلاتر» (شاشة كل الفلاتر)")
+        elif screen == "marketAllCats":
             page.evaluate(
                 "() => { const b = [...document.querySelectorAll('button')]"
                 ".find((x) => x.textContent === 'كل الأقسام'); if (b) b.click(); }")
@@ -2705,10 +2815,18 @@ def _goto_screen(page, role, screen):
             tap(page, '.sim-market-grid2 .mds-listing-card',
                 "أول بطاقة إعلان في «أحدث الإعلانات»")
         elif screen == "savedListings":
-            page.evaluate(
-                "() => { const b = [...document.querySelectorAll('button')]"
-                ".find((x) => x.textContent === 'المحفوظة'); if (b) b.click(); }")
+            if nxt:
+                # صف السوق في الجولة القادمة: أزراره أيقونات باسم
+                # قارئ الشاشة (§1.3) — لا بلاطة نصية كما في عقد v1.
+                tap(page, 'button[aria-label="المحفوظة"]',
+                    "زر «المحفوظة» (صف السوق — §1.3)")
+            else:
+                page.evaluate(
+                    "() => { const b = [...document.querySelectorAll('button')]"
+                    ".find((x) => x.textContent === 'المحفوظة'); if (b) b.click(); }")
         page.wait_for_timeout(900)
+        if screen.startswith("marketNext-"):
+            return wait_body(page, screen)
         return wait_screen(page, screen)
     if screen == "listingEditor":
         # المورد وحده: «أضف إعلاناً» من إعلاناتي يفتح المحرر (عمق S-05) —
