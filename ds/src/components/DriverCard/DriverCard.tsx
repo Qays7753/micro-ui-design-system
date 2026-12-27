@@ -1,23 +1,26 @@
 /**
- * DriverCard — DELIVERY 3.1 §2.1.1 (أ9).
+ * DriverCard — the drivers-guide card, شكل نموذج 13-market ‏S07 حرفياً
+ * (دليل السائقين انتقل إلى الثالث 27/12؛ DELIVERY 3.1 §2.1.1 أ9 قبله):
  *
  * - The ObjectCard shell: surface, radius.lg, no border, no shadow.
- * - The 4:5 photo (height = width × 1.25) with the top corners
+ * - The SQUARE photo (aspect-ratio 1 — نموذج .im) with the top corners
  *   radius.lg and the bottom 0; the space is reserved by the ratio.
- * - The favorite button OVER the photo: the 32 toast-bg circle at
- *   overlay-inset 4, its 48 touch zone centered on it and extending
- *   into the photo; Heart Regular/Fill 20 on-dark; registered-with-
- *   project owners only, never opens the file. DIAGNOSIS-PHONE #39
- *   (the repair round): the heart is drawn ONLY when onFavorite (or
- *   favorite — a read-only favorites list) is passed — a card without
- *   them carries NO heart at all (the guest's guide, DELIVERY 3.3 part
- *   7: «ولا نجمة مفضلين»), and it stays fully pressable: the press
- *   opens the file.
- * - The content padded card-media-padding 12 on the three sides; after
- *   space-12 from the photo: the name body-strong one line; then 4,
- *   the reputation line (Star Fill 14 text-primary + «4.8» label-strong
- *   + «(23)» caption secondary) — the new driver: the info badge
- *   instead; then 4, the meta caption one line.
+ * - The favorite button OVER the photo: the 32 WHITE circle (نموذج .sv —
+ *   surface fill) at inset 8, its 48 touch zone centered on it and
+ *   extending into the photo; Heart Regular/Fill 20 in brand-text (نموذج
+ *   18 — ليس مقاس رمز؛ أقرب مقاسات الرموز 20 يسري كحكم المنسق نفسه مع
+ *   سهم 12→14); registered-with-project owners only, never opens the
+ *   file. DIAGNOSIS-PHONE #39 (the repair round): the heart is drawn
+ *   ONLY when onFavorite (or favorite — a read-only favorites list) is
+ *   passed — a card without them carries NO heart at all (the guest's
+ *   guide, DELIVERY 3.3 part 7: «ولا نجمة مفضلين»), and it stays fully
+ *   pressable: the press opens the file.
+ * - The content padded 12 on the three sides and 8 above (نموذج .tx:
+ *   8px 12px 12px); the name label 14/20/500 clamped at TWO lines
+ *   (نموذج .tx b — mds-clamp-2 المشترك); then the reputation line
+ *   (Star Fill 14 text-primary + «4.8 (23)» caption secondary — سطر
+ *   واحد كنص النموذج) — the new driver: the info badge instead; then
+ *   the meta caption one line.
  * - routeHint: after space-8, the info StatusBadge «خط ثابت» + the
  *   caption «الثلاثاء 10:00 ص».
  * - isSelf: «أنت» (neutral badge) in the overlay's place; preview: no
@@ -116,15 +119,16 @@ export function DriverCard({
         ) : null}
       </div>
       <div className="mds-driver-card-content">
-        <span className="mds-driver-card-name mds-type-body-strong">{name}</span>
+        <span className="mds-driver-card-name mds-type-label mds-clamp-2">{name}</span>
         <span className="mds-driver-card-reputation">
           {rating && 'isNew' in rating && rating.isNew ? (
             <StatusBadge tone="info" label={t('driver.newDriver')} />
           ) : rating && !('isNew' in rating) ? (
             <>
               <RatingIcon size={14} aria-hidden="true" />
-              <span className="mds-driver-card-rating mds-type-label-strong">{rating.value}</span>
-              <span className="mds-driver-card-count mds-type-caption">({rating.count})</span>
+              <span className="mds-driver-card-rating mds-type-caption">
+                {rating.value} ({rating.count})
+              </span>
             </>
           ) : null}
         </span>

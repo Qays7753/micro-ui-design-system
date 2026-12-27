@@ -1,0 +1,1953 @@
+{
+ "tol": 2.0,
+ "cases": [
+  {
+   "case": "owner360/S07",
+   "model": {
+    "cells": {
+     "row": {
+      "x": 16,
+      "y": 84,
+      "w": 328,
+      "h": 56
+     },
+     "cells": [
+      {
+       "x": 268,
+       "y": 84,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(14, 62, 70)",
+       "border": "rgb(14, 62, 70)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "12px",
+       "valText": "عمّان",
+       "valColor": "rgb(255, 255, 255)",
+       "label": null
+      },
+      {
+       "x": 184,
+       "y": 84,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(14, 62, 70)",
+       "border": "rgb(14, 62, 70)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "12px",
+       "valText": "إربد",
+       "valColor": "rgb(255, 255, 255)",
+       "label": null
+      },
+      {
+       "x": 100,
+       "y": 84,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "12px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": null
+      },
+      {
+       "x": 16,
+       "y": 84,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "12px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": null
+      }
+     ]
+    },
+    "line": {
+     "x": 16,
+     "y": 140,
+     "w": 328,
+     "h": 56,
+     "parts": [
+      {
+       "kind": "امسح الكل",
+       "x": 141,
+       "y": 144,
+       "w": 64,
+       "h": 48,
+       "text": "امسح الكل"
+      },
+      {
+       "kind": "المفضلون",
+       "x": 16,
+       "y": 148,
+       "w": 109,
+       "h": 40,
+       "text": "المفضلون"
+      },
+      {
+       "kind": "امسح الكل",
+       "x": 141,
+       "y": 144,
+       "w": 64,
+       "h": 48,
+       "text": "امسح الكل"
+      }
+     ],
+     "count": {
+      "x": 284,
+      "y": 156,
+      "h": 24,
+      "size": "16px",
+      "weight": "600",
+      "color": "rgb(16, 23, 25)",
+      "text": "3 سائقين"
+     },
+     "fav": {
+      "x": 16,
+      "y": 148,
+      "w": 109,
+      "h": 40,
+      "radius": "999px",
+      "bg": "rgb(255, 255, 255)",
+      "border": "rgb(213, 220, 224)",
+      "hasIcon": true
+     }
+    },
+    "cards": {
+     "grid": {
+      "x": 16,
+      "w": 328,
+      "cols": 2,
+      "gap": "12px"
+     },
+     "cards": [
+      {
+       "w": 158,
+       "h": 244,
+       "radius": "16px",
+       "photo": {
+        "w": 158,
+        "h": 158
+       },
+       "fav": {
+        "x": 194,
+        "y": 204,
+        "w": 32,
+        "h": 32
+       },
+       "circle": {
+        "bg": "rgb(255, 255, 255)",
+        "w": "32px",
+        "heartFill": "var(--mds-color-brand-text, #0B6A75)"
+       },
+       "name": {
+        "text": "عمر الزعبي",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "clamp": "2"
+       },
+       "rating": null,
+       "meta": {
+        "text": "بكب · 47 توصيلة"
+       }
+      },
+      {
+       "w": 158,
+       "h": 244,
+       "radius": "16px",
+       "photo": {
+        "w": 158,
+        "h": 158
+       },
+       "fav": {
+        "x": 24,
+        "y": 204,
+        "w": 32,
+        "h": 32
+       },
+       "circle": {
+        "bg": "rgb(255, 255, 255)",
+        "w": "32px",
+        "heartFill": "var(--mds-color-brand-text, #0B6A75)"
+       },
+       "name": {
+        "text": "خالد الشوابكة",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "clamp": "2"
+       },
+       "rating": null,
+       "meta": {
+        "text": "بكب · 39 توصيلة"
+       }
+      }
+     ]
+    }
+   },
+   "build": {
+    "cells": {
+     "row": {
+      "x": 16,
+      "y": 64,
+      "w": 328,
+      "h": 56
+     },
+     "cells": [
+      {
+       "x": 268,
+       "y": 64,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "13px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": "من، الكل"
+      },
+      {
+       "x": 184,
+       "y": 64,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "13px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": "إلى، الكل"
+      },
+      {
+       "x": 100,
+       "y": 64,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "13px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": "اليوم، الكل"
+      },
+      {
+       "x": 16,
+       "y": 64,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "13px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": "السيارة، الكل"
+      }
+     ]
+    },
+    "line": {
+     "x": 16,
+     "y": 152,
+     "w": 328,
+     "h": 56,
+     "parts": [
+      {
+       "kind": "المفضلون",
+       "x": 16,
+       "y": 160,
+       "w": 106,
+       "h": 40,
+       "text": "المفضلون"
+      }
+     ],
+     "count": {
+      "x": 285,
+      "y": 167,
+      "h": 26,
+      "size": "16px",
+      "weight": "600",
+      "color": "rgb(16, 23, 25)",
+      "text": "8 سائقين"
+     },
+     "fav": {
+      "x": 16,
+      "y": 160,
+      "w": 106,
+      "h": 40,
+      "radius": "999px",
+      "bg": "rgb(255, 255, 255)",
+      "border": "rgb(213, 220, 224)",
+      "hasIcon": true
+     }
+    },
+    "cards": {
+     "grid": {
+      "x": 16,
+      "w": 328,
+      "cols": 2,
+      "gap": "12px"
+     },
+     "cards": [
+      {
+       "w": 158,
+       "h": 246,
+       "radius": "16px",
+       "photo": {
+        "w": 158,
+        "h": 158
+       },
+       "fav": {
+        "x": 194,
+        "y": 248,
+        "w": 48,
+        "h": 48
+       },
+       "circle": {
+        "bg": "rgb(255, 255, 255)",
+        "w": "32",
+        "heartColor": "rgb(11, 106, 117)"
+       },
+       "name": {
+        "text": "عمر الزعبي",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "clamp": "2"
+       },
+       "rating": {
+        "text": "4.8 (23)",
+        "color": "rgb(16, 23, 25)",
+        "size": "16px"
+       },
+       "meta": {
+        "text": "بكب · 47 توصيلة"
+       }
+      },
+      {
+       "w": 158,
+       "h": 246,
+       "radius": "16px",
+       "photo": {
+        "w": 158,
+        "h": 158
+       },
+       "fav": {
+        "x": 24,
+        "y": 248,
+        "w": 48,
+        "h": 48
+       },
+       "circle": {
+        "bg": "rgb(255, 255, 255)",
+        "w": "32",
+        "heartColor": "rgb(11, 106, 117)"
+       },
+       "name": {
+        "text": "خالد الشوابكة",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "clamp": "2"
+       },
+       "rating": {
+        "text": "4.6 (18)",
+        "color": "rgb(16, 23, 25)",
+        "size": "16px"
+       },
+       "meta": {
+        "text": "بكب · 39 توصيلة"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "case": "owner360/S08",
+   "model": {
+    "cells": {
+     "row": {
+      "x": 16,
+      "y": 84,
+      "w": 328,
+      "h": 56
+     },
+     "cells": [
+      {
+       "x": 268,
+       "y": 84,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(11, 106, 117)",
+       "radius": "12px",
+       "bw": "2px",
+       "nameSize": "12px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": null
+      },
+      {
+       "x": 184,
+       "y": 84,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "12px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": null
+      },
+      {
+       "x": 100,
+       "y": 84,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "12px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": null
+      },
+      {
+       "x": 16,
+       "y": 84,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "12px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": null
+      }
+     ]
+    },
+    "line": {
+     "x": 16,
+     "y": 140,
+     "w": 328,
+     "h": 56,
+     "parts": [
+      {
+       "kind": "المفضلون",
+       "x": 16,
+       "y": 148,
+       "w": 109,
+       "h": 40,
+       "text": "المفضلون"
+      },
+      {
+       "kind": "المفضلون",
+       "x": 16,
+       "y": 148,
+       "w": 109,
+       "h": 40,
+       "text": "المفضلون"
+      }
+     ],
+     "count": {
+      "x": 284,
+      "y": 156,
+      "h": 24,
+      "size": "16px",
+      "weight": "600",
+      "color": "rgb(16, 23, 25)",
+      "text": "8 سائقين"
+     },
+     "fav": {
+      "x": 16,
+      "y": 148,
+      "w": 109,
+      "h": 40,
+      "radius": "999px",
+      "bg": "rgb(255, 255, 255)",
+      "border": "rgb(213, 220, 224)",
+      "hasIcon": true
+     }
+    },
+    "cards": {
+     "grid": {
+      "x": 16,
+      "w": 328,
+      "cols": 2,
+      "gap": "12px"
+     },
+     "cards": [
+      {
+       "w": 158,
+       "h": 244,
+       "radius": "16px",
+       "photo": {
+        "w": 158,
+        "h": 158
+       },
+       "fav": {
+        "x": 194,
+        "y": 204,
+        "w": 32,
+        "h": 32
+       },
+       "circle": {
+        "bg": "rgb(255, 255, 255)",
+        "w": "32px",
+        "heartFill": "var(--mds-color-brand-text, #0B6A75)"
+       },
+       "name": {
+        "text": "عمر الزعبي",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "clamp": "2"
+       },
+       "rating": null,
+       "meta": {
+        "text": "بكب · 47 توصيلة"
+       }
+      },
+      {
+       "w": 158,
+       "h": 244,
+       "radius": "16px",
+       "photo": {
+        "w": 158,
+        "h": 158
+       },
+       "fav": {
+        "x": 24,
+        "y": 204,
+        "w": 32,
+        "h": 32
+       },
+       "circle": {
+        "bg": "rgb(255, 255, 255)",
+        "w": "32px",
+        "heartFill": "var(--mds-color-brand-text, #0B6A75)"
+       },
+       "name": {
+        "text": "خالد الشوابكة",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "clamp": "2"
+       },
+       "rating": null,
+       "meta": {
+        "text": "بكب · 39 توصيلة"
+       }
+      }
+     ]
+    },
+    "menu": {
+     "x": 128,
+     "y": 148,
+     "w": 216,
+     "h": 476,
+     "firstOption": {
+      "y": 153,
+      "h": 56
+     },
+     "firstName": "أي محافظة",
+     "firstNameClamped": false
+    }
+   },
+   "build": {
+    "menu": {
+     "x": 128,
+     "y": 128,
+     "w": 216,
+     "h": 482,
+     "firstOption": {
+      "y": 131,
+      "h": 56
+     },
+     "firstName": "أي محافظة",
+     "firstNameClamped": false
+    }
+   }
+  },
+  {
+   "case": "owner360/S10",
+   "model": {
+    "cells": {
+     "row": {
+      "x": 16,
+      "y": 84,
+      "w": 328,
+      "h": 56
+     },
+     "cells": [
+      {
+       "x": 268,
+       "y": 84,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "12px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": null
+      },
+      {
+       "x": 184,
+       "y": 84,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "12px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": null
+      },
+      {
+       "x": 100,
+       "y": 84,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(11, 106, 117)",
+       "radius": "12px",
+       "bw": "2px",
+       "nameSize": "12px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": null
+      },
+      {
+       "x": 16,
+       "y": 84,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "12px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": null
+      }
+     ]
+    },
+    "line": {
+     "x": 16,
+     "y": 140,
+     "w": 328,
+     "h": 56,
+     "parts": [
+      {
+       "kind": "المفضلون",
+       "x": 16,
+       "y": 148,
+       "w": 109,
+       "h": 40,
+       "text": "المفضلون"
+      },
+      {
+       "kind": "المفضلون",
+       "x": 16,
+       "y": 148,
+       "w": 109,
+       "h": 40,
+       "text": "المفضلون"
+      }
+     ],
+     "count": {
+      "x": 284,
+      "y": 156,
+      "h": 24,
+      "size": "16px",
+      "weight": "600",
+      "color": "rgb(16, 23, 25)",
+      "text": "8 سائقين"
+     },
+     "fav": {
+      "x": 16,
+      "y": 148,
+      "w": 109,
+      "h": 40,
+      "radius": "999px",
+      "bg": "rgb(255, 255, 255)",
+      "border": "rgb(213, 220, 224)",
+      "hasIcon": true
+     }
+    },
+    "cards": {
+     "grid": {
+      "x": 16,
+      "w": 328,
+      "cols": 2,
+      "gap": "12px"
+     },
+     "cards": [
+      {
+       "w": 158,
+       "h": 244,
+       "radius": "16px",
+       "photo": {
+        "w": 158,
+        "h": 158
+       },
+       "fav": {
+        "x": 194,
+        "y": 204,
+        "w": 32,
+        "h": 32
+       },
+       "circle": {
+        "bg": "rgb(255, 255, 255)",
+        "w": "32px",
+        "heartFill": "var(--mds-color-brand-text, #0B6A75)"
+       },
+       "name": {
+        "text": "عمر الزعبي",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "clamp": "2"
+       },
+       "rating": null,
+       "meta": {
+        "text": "بكب · 47 توصيلة"
+       }
+      },
+      {
+       "w": 158,
+       "h": 244,
+       "radius": "16px",
+       "photo": {
+        "w": 158,
+        "h": 158
+       },
+       "fav": {
+        "x": 24,
+        "y": 204,
+        "w": 32,
+        "h": 32
+       },
+       "circle": {
+        "bg": "rgb(255, 255, 255)",
+        "w": "32px",
+        "heartFill": "var(--mds-color-brand-text, #0B6A75)"
+       },
+       "name": {
+        "text": "خالد الشوابكة",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "clamp": "2"
+       },
+       "rating": null,
+       "meta": {
+        "text": "بكب · 39 توصيلة"
+       }
+      }
+     ]
+    },
+    "menu": {
+     "x": 16,
+     "y": 148,
+     "w": 216,
+     "h": 458,
+     "firstOption": {
+      "y": 153,
+      "h": 56
+     },
+     "firstName": "أي يوم",
+     "firstNameClamped": false
+    }
+   },
+   "build": {
+    "menu": {
+     "x": 16,
+     "y": 128,
+     "w": 216,
+     "h": 454,
+     "firstOption": {
+      "y": 131,
+      "h": 56
+     },
+     "firstName": "أي يوم",
+     "firstNameClamped": false
+    }
+   }
+  },
+  {
+   "case": "owner360/S11",
+   "model": {
+    "cells": {
+     "row": {
+      "x": 16,
+      "y": 84,
+      "w": 328,
+      "h": 56
+     },
+     "cells": [
+      {
+       "x": 268,
+       "y": 84,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "12px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": null
+      },
+      {
+       "x": 184,
+       "y": 84,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "12px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": null
+      },
+      {
+       "x": 100,
+       "y": 84,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "12px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": null
+      },
+      {
+       "x": 16,
+       "y": 84,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(11, 106, 117)",
+       "radius": "12px",
+       "bw": "2px",
+       "nameSize": "12px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": null
+      }
+     ]
+    },
+    "line": {
+     "x": 16,
+     "y": 140,
+     "w": 328,
+     "h": 56,
+     "parts": [
+      {
+       "kind": "المفضلون",
+       "x": 16,
+       "y": 148,
+       "w": 109,
+       "h": 40,
+       "text": "المفضلون"
+      },
+      {
+       "kind": "المفضلون",
+       "x": 16,
+       "y": 148,
+       "w": 109,
+       "h": 40,
+       "text": "المفضلون"
+      }
+     ],
+     "count": {
+      "x": 284,
+      "y": 156,
+      "h": 24,
+      "size": "16px",
+      "weight": "600",
+      "color": "rgb(16, 23, 25)",
+      "text": "8 سائقين"
+     },
+     "fav": {
+      "x": 16,
+      "y": 148,
+      "w": 109,
+      "h": 40,
+      "radius": "999px",
+      "bg": "rgb(255, 255, 255)",
+      "border": "rgb(213, 220, 224)",
+      "hasIcon": true
+     }
+    },
+    "cards": {
+     "grid": {
+      "x": 16,
+      "w": 328,
+      "cols": 2,
+      "gap": "12px"
+     },
+     "cards": [
+      {
+       "w": 158,
+       "h": 244,
+       "radius": "16px",
+       "photo": {
+        "w": 158,
+        "h": 158
+       },
+       "fav": {
+        "x": 194,
+        "y": 204,
+        "w": 32,
+        "h": 32
+       },
+       "circle": {
+        "bg": "rgb(255, 255, 255)",
+        "w": "32px",
+        "heartFill": "var(--mds-color-brand-text, #0B6A75)"
+       },
+       "name": {
+        "text": "عمر الزعبي",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "clamp": "2"
+       },
+       "rating": null,
+       "meta": {
+        "text": "بكب · 47 توصيلة"
+       }
+      },
+      {
+       "w": 158,
+       "h": 244,
+       "radius": "16px",
+       "photo": {
+        "w": 158,
+        "h": 158
+       },
+       "fav": {
+        "x": 24,
+        "y": 204,
+        "w": 32,
+        "h": 32
+       },
+       "circle": {
+        "bg": "rgb(255, 255, 255)",
+        "w": "32px",
+        "heartFill": "var(--mds-color-brand-text, #0B6A75)"
+       },
+       "name": {
+        "text": "خالد الشوابكة",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "clamp": "2"
+       },
+       "rating": null,
+       "meta": {
+        "text": "بكب · 39 توصيلة"
+       }
+      }
+     ]
+    },
+    "menu": {
+     "x": 16,
+     "y": 148,
+     "w": 288,
+     "h": 468,
+     "firstOption": {
+      "y": 153,
+      "h": 56
+     },
+     "firstName": "أي سيارة",
+     "firstNameClamped": false
+    }
+   },
+   "build": {
+    "menu": {
+     "x": 16,
+     "y": 128,
+     "w": 288,
+     "h": 472,
+     "firstOption": {
+      "y": 131,
+      "h": 56
+     },
+     "firstName": "أي سيارة",
+     "firstNameClamped": false
+    }
+   }
+  },
+  {
+   "case": "owner360/S19",
+   "model": {
+    "cells": {
+     "row": {
+      "x": 16,
+      "y": 84,
+      "w": 328,
+      "h": 56
+     },
+     "cells": [
+      {
+       "x": 268,
+       "y": 84,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(14, 62, 70)",
+       "border": "rgb(14, 62, 70)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "12px",
+       "valText": "عمّان",
+       "valColor": "rgb(255, 255, 255)",
+       "label": null
+      },
+      {
+       "x": 184,
+       "y": 84,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(14, 62, 70)",
+       "border": "rgb(14, 62, 70)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "12px",
+       "valText": "إربد",
+       "valColor": "rgb(255, 255, 255)",
+       "label": null
+      },
+      {
+       "x": 100,
+       "y": 84,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(14, 62, 70)",
+       "border": "rgb(14, 62, 70)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "12px",
+       "valText": "السبت",
+       "valColor": "rgb(255, 255, 255)",
+       "label": null
+      },
+      {
+       "x": 16,
+       "y": 84,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(14, 62, 70)",
+       "border": "rgb(14, 62, 70)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "12px",
+       "valText": "شاحنة",
+       "valColor": "rgb(255, 255, 255)",
+       "label": null
+      }
+     ]
+    },
+    "line": {
+     "x": 16,
+     "y": 140,
+     "w": 328,
+     "h": 56,
+     "parts": [
+      {
+       "kind": "امسح الكل",
+       "x": 141,
+       "y": 144,
+       "w": 64,
+       "h": 48,
+       "text": "امسح الكل"
+      },
+      {
+       "kind": "المفضلون",
+       "x": 16,
+       "y": 148,
+       "w": 109,
+       "h": 40,
+       "text": "المفضلون"
+      },
+      {
+       "kind": "امسح الكل",
+       "x": 141,
+       "y": 144,
+       "w": 64,
+       "h": 48,
+       "text": "امسح الكل"
+      }
+     ],
+     "count": {
+      "x": 275,
+      "y": 156,
+      "h": 24,
+      "size": "16px",
+      "weight": "600",
+      "color": "rgb(16, 23, 25)",
+      "text": "سائق واحد"
+     },
+     "fav": {
+      "x": 16,
+      "y": 148,
+      "w": 109,
+      "h": 40,
+      "radius": "999px",
+      "bg": "rgb(255, 255, 255)",
+      "border": "rgb(213, 220, 224)",
+      "hasIcon": true
+     }
+    },
+    "cards": {
+     "grid": {
+      "x": 16,
+      "w": 328,
+      "cols": 2,
+      "gap": "12px"
+     },
+     "cards": [
+      {
+       "w": 158,
+       "h": 244,
+       "radius": "16px",
+       "photo": {
+        "w": 158,
+        "h": 158
+       },
+       "fav": {
+        "x": 194,
+        "y": 204,
+        "w": 32,
+        "h": 32
+       },
+       "circle": {
+        "bg": "rgb(255, 255, 255)",
+        "w": "32px",
+        "heartFill": "var(--mds-color-brand-text, #0B6A75)"
+       },
+       "name": {
+        "text": "عمر الزعبي",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "clamp": "2"
+       },
+       "rating": null,
+       "meta": {
+        "text": "بكب · 47 توصيلة"
+       }
+      }
+     ]
+    }
+   },
+   "build": {
+    "cells": {
+     "row": {
+      "x": 16,
+      "y": 64,
+      "w": 328,
+      "h": 56
+     },
+     "cells": [
+      {
+       "x": 268,
+       "y": 64,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "13px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": "من، الكل"
+      },
+      {
+       "x": 184,
+       "y": 64,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "13px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": "إلى، الكل"
+      },
+      {
+       "x": 100,
+       "y": 64,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "13px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": "اليوم، الكل"
+      },
+      {
+       "x": 16,
+       "y": 64,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(14, 62, 70)",
+       "border": "rgb(14, 62, 70)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "13px",
+       "valText": "شاحنة",
+       "valColor": "rgb(255, 255, 255)",
+       "label": "السيارة، شاحنة صغيرة"
+      }
+     ]
+    },
+    "line": {
+     "x": 16,
+     "y": 152,
+     "w": 328,
+     "h": 56,
+     "parts": [
+      {
+       "kind": "امسح الكل",
+       "x": 138,
+       "y": 156,
+       "w": 90,
+       "h": 48,
+       "text": "امسح الكل"
+      }
+     ],
+     "count": {
+      "x": 299,
+      "y": 167,
+      "h": 26,
+      "size": "16px",
+      "weight": "600",
+      "color": "rgb(16, 23, 25)",
+      "text": "سائقان"
+     },
+     "fav": {
+      "x": 16,
+      "y": 160,
+      "w": 106,
+      "h": 40,
+      "radius": "999px",
+      "bg": "rgb(255, 255, 255)",
+      "border": "rgb(213, 220, 224)",
+      "hasIcon": true
+     }
+    }
+   }
+  },
+  {
+   "case": "owner390/S17",
+   "model": {
+    "menu": {
+     "x": 16,
+     "y": 148,
+     "w": 288,
+     "h": 468,
+     "firstOption": {
+      "y": 153,
+      "h": 56
+     },
+     "firstName": "أي سيارة",
+     "firstNameClamped": false
+    },
+    "cells": {
+     "row": {
+      "x": 16,
+      "y": 84,
+      "w": 358,
+      "h": 56
+     },
+     "cells": [
+      {
+       "x": 291,
+       "y": 84,
+       "w": 84,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "12px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": null
+      },
+      {
+       "x": 199,
+       "y": 84,
+       "w": 84,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "12px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": null
+      },
+      {
+       "x": 108,
+       "y": 84,
+       "w": 84,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "12px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": null
+      },
+      {
+       "x": 16,
+       "y": 84,
+       "w": 84,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(11, 106, 117)",
+       "radius": "12px",
+       "bw": "2px",
+       "nameSize": "12px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": null
+      }
+     ]
+    }
+   },
+   "build": {
+    "menu": {
+     "x": 16,
+     "y": 128,
+     "w": 288,
+     "h": 472,
+     "firstOption": {
+      "y": 131,
+      "h": 56
+     },
+     "firstName": "أي سيارة",
+     "firstNameClamped": false
+    },
+    "cells": {
+     "row": {
+      "x": 16,
+      "y": 64,
+      "w": 358,
+      "h": 56
+     },
+     "cells": [
+      {
+       "x": 291,
+       "y": 64,
+       "w": 84,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "13px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": "من، الكل"
+      },
+      {
+       "x": 199,
+       "y": 64,
+       "w": 84,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "13px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": "إلى، الكل"
+      },
+      {
+       "x": 108,
+       "y": 64,
+       "w": 84,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "13px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": "اليوم، الكل"
+      },
+      {
+       "x": 16,
+       "y": 64,
+       "w": 84,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(11, 106, 117)",
+       "radius": "12px",
+       "bw": "2px",
+       "nameSize": "13px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": "السيارة، الكل"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "case": "owner320/S18",
+   "model": {
+    "menu": {
+     "x": 16,
+     "y": 148,
+     "w": 288,
+     "h": 468,
+     "firstOption": {
+      "y": 153,
+      "h": 56
+     },
+     "firstName": "أي سيارة",
+     "firstNameClamped": false
+    },
+    "cells": {
+     "row": {
+      "x": 16,
+      "y": 84,
+      "w": 288,
+      "h": 56
+     },
+     "cells": [
+      {
+       "x": 238,
+       "y": 84,
+       "w": 66,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "12px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": null
+      },
+      {
+       "x": 164,
+       "y": 84,
+       "w": 66,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "12px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": null
+      },
+      {
+       "x": 90,
+       "y": 84,
+       "w": 66,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "12px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": null
+      },
+      {
+       "x": 16,
+       "y": 84,
+       "w": 66,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(11, 106, 117)",
+       "radius": "12px",
+       "bw": "2px",
+       "nameSize": "12px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": null
+      }
+     ]
+    }
+   },
+   "build": {
+    "menu": {
+     "x": 16,
+     "y": 128,
+     "w": 288,
+     "h": 472,
+     "firstOption": {
+      "y": 131,
+      "h": 56
+     },
+     "firstName": "أي سيارة",
+     "firstNameClamped": false
+    },
+    "cells": {
+     "row": {
+      "x": 16,
+      "y": 64,
+      "w": 288,
+      "h": 56
+     },
+     "cells": [
+      {
+       "x": 238,
+       "y": 64,
+       "w": 66,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "13px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": "من، الكل"
+      },
+      {
+       "x": 164,
+       "y": 64,
+       "w": 66,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "13px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": "إلى، الكل"
+      },
+      {
+       "x": 90,
+       "y": 64,
+       "w": 66,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "13px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": "اليوم، الكل"
+      },
+      {
+       "x": 16,
+       "y": 64,
+       "w": 66,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(11, 106, 117)",
+       "radius": "12px",
+       "bw": "2px",
+       "nameSize": "13px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": "السيارة، الكل"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "case": "guest360/S07",
+   "model": {
+    "cells": {
+     "row": {
+      "x": 16,
+      "y": 84,
+      "w": 328,
+      "h": 56
+     },
+     "cells": [
+      {
+       "x": 268,
+       "y": 84,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(14, 62, 70)",
+       "border": "rgb(14, 62, 70)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "12px",
+       "valText": "عمّان",
+       "valColor": "rgb(255, 255, 255)",
+       "label": null
+      },
+      {
+       "x": 184,
+       "y": 84,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(14, 62, 70)",
+       "border": "rgb(14, 62, 70)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "12px",
+       "valText": "إربد",
+       "valColor": "rgb(255, 255, 255)",
+       "label": null
+      },
+      {
+       "x": 100,
+       "y": 84,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "12px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": null
+      },
+      {
+       "x": 16,
+       "y": 84,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "12px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": null
+      }
+     ]
+    },
+    "line": {
+     "x": 16,
+     "y": 140,
+     "w": 328,
+     "h": 56,
+     "parts": [
+      {
+       "kind": "امسح الكل",
+       "x": 141,
+       "y": 144,
+       "w": 64,
+       "h": 48,
+       "text": "امسح الكل"
+      },
+      {
+       "kind": "المفضلون",
+       "x": 16,
+       "y": 148,
+       "w": 109,
+       "h": 40,
+       "text": "المفضلون"
+      },
+      {
+       "kind": "امسح الكل",
+       "x": 141,
+       "y": 144,
+       "w": 64,
+       "h": 48,
+       "text": "امسح الكل"
+      }
+     ],
+     "count": {
+      "x": 284,
+      "y": 156,
+      "h": 24,
+      "size": "16px",
+      "weight": "600",
+      "color": "rgb(16, 23, 25)",
+      "text": "3 سائقين"
+     },
+     "fav": {
+      "x": 16,
+      "y": 148,
+      "w": 109,
+      "h": 40,
+      "radius": "999px",
+      "bg": "rgb(255, 255, 255)",
+      "border": "rgb(213, 220, 224)",
+      "hasIcon": true
+     }
+    },
+    "cards": {
+     "grid": {
+      "x": 16,
+      "w": 328,
+      "cols": 2,
+      "gap": "12px"
+     },
+     "cards": [
+      {
+       "w": 158,
+       "h": 244,
+       "radius": "16px",
+       "photo": {
+        "w": 158,
+        "h": 158
+       },
+       "fav": {
+        "x": 194,
+        "y": 204,
+        "w": 32,
+        "h": 32
+       },
+       "circle": {
+        "bg": "rgb(255, 255, 255)",
+        "w": "32px",
+        "heartFill": "var(--mds-color-brand-text, #0B6A75)"
+       },
+       "name": {
+        "text": "عمر الزعبي",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "clamp": "2"
+       },
+       "rating": null,
+       "meta": {
+        "text": "بكب · 47 توصيلة"
+       }
+      },
+      {
+       "w": 158,
+       "h": 244,
+       "radius": "16px",
+       "photo": {
+        "w": 158,
+        "h": 158
+       },
+       "fav": {
+        "x": 24,
+        "y": 204,
+        "w": 32,
+        "h": 32
+       },
+       "circle": {
+        "bg": "rgb(255, 255, 255)",
+        "w": "32px",
+        "heartFill": "var(--mds-color-brand-text, #0B6A75)"
+       },
+       "name": {
+        "text": "خالد الشوابكة",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "clamp": "2"
+       },
+       "rating": null,
+       "meta": {
+        "text": "بكب · 39 توصيلة"
+       }
+      }
+     ]
+    }
+   },
+   "build": {
+    "cells": {
+     "row": {
+      "x": 16,
+      "y": 302,
+      "w": 328,
+      "h": 56
+     },
+     "cells": [
+      {
+       "x": 268,
+       "y": 302,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "13px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": "من، الكل"
+      },
+      {
+       "x": 184,
+       "y": 302,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "13px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": "إلى، الكل"
+      },
+      {
+       "x": 100,
+       "y": 302,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "13px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": "اليوم، الكل"
+      },
+      {
+       "x": 16,
+       "y": 302,
+       "w": 76,
+       "h": 56,
+       "bg": "rgb(255, 255, 255)",
+       "border": "rgb(213, 220, 224)",
+       "radius": "12px",
+       "bw": "1px",
+       "nameSize": "13px",
+       "valText": "الكل",
+       "valColor": "rgb(16, 23, 25)",
+       "label": "السيارة، الكل"
+      }
+     ]
+    },
+    "line": {
+     "x": 16,
+     "y": 358,
+     "w": 328,
+     "h": 56,
+     "parts": [],
+     "count": {
+      "x": 285,
+      "y": 373,
+      "h": 26,
+      "size": "16px",
+      "weight": "600",
+      "color": "rgb(16, 23, 25)",
+      "text": "8 سائقين"
+     }
+    },
+    "cards": {
+     "grid": {
+      "x": 16,
+      "w": 328,
+      "cols": 2,
+      "gap": "12px"
+     },
+     "cards": [
+      {
+       "w": 158,
+       "h": 246,
+       "radius": "16px",
+       "photo": {
+        "w": 158,
+        "h": 158
+       },
+       "fav": null,
+       "circle": null,
+       "name": {
+        "text": "عمر الزعبي",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "clamp": "2"
+       },
+       "rating": {
+        "text": "4.8 (23)",
+        "color": "rgb(16, 23, 25)",
+        "size": "16px"
+       },
+       "meta": {
+        "text": "بكب · 47 توصيلة"
+       }
+      },
+      {
+       "w": 158,
+       "h": 246,
+       "radius": "16px",
+       "photo": {
+        "w": 158,
+        "h": 158
+       },
+       "fav": null,
+       "circle": null,
+       "name": {
+        "text": "خالد الشوابكة",
+        "size": "14px",
+        "line": "20px",
+        "weight": "500",
+        "clamp": "2"
+       },
+       "rating": {
+        "text": "4.6 (18)",
+        "color": "rgb(16, 23, 25)",
+        "size": "16px"
+       },
+       "meta": {
+        "text": "بكب · 39 توصيلة"
+       }
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "guest_no_fav": true,
+ "guest_count_word": "8 سائقين",
+ "diffs": []
+}

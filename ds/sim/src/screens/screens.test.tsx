@@ -470,10 +470,16 @@ describe('SA7أ — the owner screens (§5.1)', () => {
     await press(screen.getByRole('button', { name: 'اعرض كقائمة' }));
     await settleTransition();
     expect(document.querySelector('.mds-agenda-list, [data-ds-check="agenda-list"]')).toBeTruthy();
-    // أيام الأجندة من اليوم (27) فصاعدًا (قرار 36): «اليوم» ثم «28/11»
-    // رقماً — لا أسماء أيام في رؤوس المجموعات.
+    // أيام الأجندة من اليوم (27) فصاعدًا — عناوين O02 (أمر 27/12):
+    // «اليوم» بلا تاريخ ثم «غداً» بلا تاريخ فاليوم والتاريخ بلا سنة.
+    // التاريخ معزول LTR (R3) فيُطابق النص الكامل للعنوان لا عقد النص
+    // المباشرة وحدها.
     expect(screen.getAllByText(/اليوم/).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText(/28\/11/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/غداً/).length).toBeGreaterThanOrEqual(1);
+    expect(
+      [...document.querySelectorAll('.mds-agenda-list-heading--day')]
+        .some((h) => (h.textContent ?? '').includes('الأحد 29/11')),
+    ).toBe(true);
     // العودة إلى التقويم ببلاطة القائمة نفسها.
     await press(screen.getByRole('button', { name: 'اعرض كتقويم' }));
     await settleTransition();
@@ -508,7 +514,7 @@ describe('SA7أ — the owner screens (§5.1)', () => {
       await new Promise((r) => setTimeout(r, 60));
     });
     expect(screen.getByRole('button', { name: 'من، الكل' })).toBeTruthy();
-    expect(screen.getByText('8 سائقين يطابقون')).toBeTruthy();
+    expect(screen.getByText('8 سائقين')).toBeTruthy();
     // القرار 76: ثماني بطاقات مستقبِلين (الموقوف والجديد خارجا الدليل).
     expect(document.querySelectorAll('.mds-driver-card').length).toBe(8);
     expect(screen.queryByText('هل تعمل سائقاً؟')).toBeNull(); // القرار 73د
