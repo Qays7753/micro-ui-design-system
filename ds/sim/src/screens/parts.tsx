@@ -253,7 +253,13 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore, barAct
   // ويمسك بقاءها 6000 وأي ضغطة تخفيها) — تحل محل inviteTip القديم.
   // فتحها وسجل يومها عند سلاح الدعوة في الموزّع (invite/arm) — تعيش
   // بعد انتهاء الدعوة نفسها، وonDismiss وحده يطفئها.
-  const tipOpen = !isGuest && ui.tipOpen;
+  // فقاعة المنسق (27/12/2026 — «اسأل مايكرو عن مشروعك» فوق محتوى
+  // الشاشات الفرعية: غطّت فلاتر دليل السائقين وأول صف في المساعدة
+  // ومبدّل الفترة في «أرقام مشروعك»): البطاقة لشاشات التبويبات الخمس
+  // وحدها (variant="main") — لا تُرسم في شاشة فرعية أصلاً، والانتقال
+  // يطفئها (tipOpen: false في ui/navigate وui/back عند الموزّع) فلا
+  // تعود مع الرجوع إلى التبويب. شكلها وحركتها كما هما.
+  const tipOpen = variant === 'main' && !isGuest && ui.tipOpen;
 
   return (
     <>
