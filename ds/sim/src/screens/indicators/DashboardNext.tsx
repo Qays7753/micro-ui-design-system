@@ -350,6 +350,43 @@ function HeroValueRow({ value, chip, id }: { value: ReactNode; chip: ReactNode |
   );
 }
 
+/** الرقم الكبير في البطل (44px — D01): يتقلّص بعد الرسم ليسع بطاقته
+ *  (عيب المالك 27/12 — مبلغ السبع خانات «1,471,745.250 د» كان يفيض
+ *  البطاقة فتُقصّ) — أرضية 12px: يقرأ صغيراً ولا يُقصّ أبداً. */
+function HeroBig({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    let alive = true;
+    const measure = () => {
+      if (!alive) return;
+      el.style.fontSize = '';
+      if (el.clientWidth <= 0 || el.scrollWidth <= 0) return;
+      if (el.scrollWidth > el.clientWidth + 0.5) {
+        const fs = parseFloat(getComputedStyle(el).fontSize) || 44;
+        const fit = Math.max(12, Math.floor((fs * el.clientWidth) / el.scrollWidth));
+        el.style.fontSize = `${Math.min(fs, fit)}px`;
+      }
+    };
+    measure();
+    if (typeof document !== 'undefined' && document.fonts?.ready) {
+      document.fonts.ready.then(() => measure()).catch(() => undefined);
+    }
+    let ro: ResizeObserver | undefined;
+    if (typeof ResizeObserver === 'function') {
+      ro = new ResizeObserver(measure);
+      ro.observe(el);
+    }
+    return () => {
+      alive = false;
+      ro?.disconnect();
+      el.style.fontSize = '';
+    };
+  }, [children]);
+  return <div ref={ref} className="sim-dash-hero-big mds-chart-kit-number">{children}</div>;
+}
+
 type SheetKind = 'sales' | 'profit' | null;
 
 /* ── الشاشة ─────────────────────────────────────────────────────────── */
@@ -682,9 +719,9 @@ export function DashboardNextScreen() {
                     />
                   </span>
                 </div>
-                <div className="sim-dash-hero-big mds-chart-kit-number">
+                <HeroBig>
                   <BigValue text={moneyText(Math.abs(f.netProfit))} hidden={hidden} />
-                </div>
+                </HeroBig>
                 <div className="sim-dash-sub sim-dash-hero-note">{heroNote}</div>
                 <div className="sim-dash-hero-chart">
                   <svg

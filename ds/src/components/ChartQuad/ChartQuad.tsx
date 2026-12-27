@@ -110,14 +110,22 @@ export function ChartQuad({
       });
       const centerNum = ul.querySelector<HTMLElement>('.mds-chart-quad-center-number');
       if (centerNum) {
-        const over = centerNum.scrollWidth - centerNum.clientWidth;
+        /* رقم المربع عنصر nowrap داخل عمود flex: يتسع لعرض محتواه هو
+         * نفسه (scrollWidth == clientWidth عنده) فالمقارنة الصادقة مع
+         * صندوق المربع الحامل له، لا مع نفسه. */
+        const centerBox = centerNum.closest<HTMLElement>('.mds-chart-quad-center');
+        const boxW = centerBox ? centerBox.clientWidth : centerNum.clientWidth;
+        const over = centerNum.scrollWidth - boxW;
         if (over > 0.5) {
           const fs = parseFloat(getComputedStyle(centerNum).fontSize);
-          const fit = fs * (centerNum.clientWidth / centerNum.scrollWidth);
+          const fit = fs * (boxW / centerNum.scrollWidth);
           if (fit < CENTER_MIN_FS) {
             cramped = true; // المربع لا يتسع ولو بأصغر خط — القائمة
           } else {
             centerNum.style.fontSize = `${fit}px`;
+            /* وحدة « د» لا تتحجم مع الرقم: أعد القياس بعد التطبيق —
+             * إن بقي فيض فالمربع لا يسعه أصلاً: القائمة. */
+            if (centerNum.scrollWidth - boxW > 0.5) cramped = true;
           }
         } else {
           centerNum.style.fontSize = '';
