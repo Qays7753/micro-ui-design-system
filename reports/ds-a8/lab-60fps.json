@@ -1,0 +1,68 @@
+{
+ "engine": "chromium",
+ "lab_rows": "ح05/ح06/ح07 — the library Sheet windows (shared frame counter)",
+ "throttled_x4": [
+  {
+   "row": "ح05",
+   "stats": {
+    "frames": 6,
+    "slow": 5,
+    "longestMs": "150",
+    "totalMs": "596"
+   }
+  },
+  {
+   "row": "ح06",
+   "stats": {
+    "frames": 10,
+    "slow": 8,
+    "longestMs": "117",
+    "totalMs": "841"
+   }
+  },
+  {
+   "row": "ح07",
+   "stats": {
+    "frames": 10,
+    "slow": 9,
+    "longestMs": "150",
+    "totalMs": "975"
+   }
+  }
+ ],
+ "reference_unthrottled": [
+  {
+   "row": "ح05",
+   "stats": {
+    "frames": 35,
+    "slow": 0,
+    "longestMs": "33",
+    "totalMs": "594"
+   }
+  },
+  {
+   "row": "ح06",
+   "stats": {
+    "frames": 50,
+    "slow": 0,
+    "longestMs": "33",
+    "totalMs": "843"
+   }
+  },
+  {
+   "row": "ح07",
+   "stats": {
+    "frames": 61,
+    "slow": 0,
+    "longestMs": "33",
+    "totalMs": "1029"
+   }
+  }
+ ],
+ "tier_thresholds": {
+  "slow_frame_ms": 34,
+  "slow_max": 3,
+  "min_frames": 15
+ },
+ "hardware_note": "software-GL sandbox: the throttled counter measures the box ceiling; the property scan (26c) is the compositor guarantee; the unthrottled reference isolates the throttle."
+}

@@ -1,0 +1,86 @@
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+{
+  "engines": {
+    "chromium": [
+      {
+        "journey": "delivery",
+        "requested": 900,
+        "departure": 900,
+        "deeperScreenScroll": 0,
+        "restoredRightAfterBack": 900,
+        "finalScroll": 900,
+        "finalActive": "BODY.",
+        "finalActiveDocY": 0,
+        "maxScroll": 1759,
+        "pass": true
+      },
+      {
+        "journey": "delivery-max",
+        "requested": 1700,
+        "departure": 1700,
+        "deeperScreenScroll": 0,
+        "restoredRightAfterBack": 810,
+        "finalScroll": 810,
+        "finalActive": "BODY.",
+        "finalActiveDocY": 0,
+        "maxScroll": 1759,
+        "pass": true
+      },
+      {
+        "journey": "finance",
+        "requested": 900,
+        "departure": 2311,
+        "deeperScreenScroll": 0,
+        "restoredRightAfterBack": 2081,
+        "finalScroll": 2081,
+        "finalActive": "BODY.",
+        "finalActiveDocY": 0,
+        "maxScroll": 2467,
+        "pass": true
+      }
+    ],
+    "webkit": [
+      {
+        "journey": "delivery",
+        "requested": 900,
+        "departure": 900,
+        "deeperScreenScroll": 0,
+        "restoredRightAfterBack": 900,
+        "finalScroll": 900,
+        "finalActive": "BODY.",
+        "finalActiveDocY": 0,
+        "maxScroll": 1757,
+        "pass": true
+      },
+      {
+        "journey": "delivery-max",
+        "requested": 1700,
+        "departure": 1700,
+        "deeperScreenScroll": 0,
+        "restoredRightAfterBack": 810,
+        "finalScroll": 810,
+        "finalActive": "BODY.",
+        "finalActiveDocY": 0,
+        "maxScroll": 1757,
+        "pass": true
+      },
+      {
+        "journey": "finance",
+        "requested": 900,
+        "departure": 2313,
+        "deeperScreenScroll": 0,
+        "restoredRightAfterBack": 2313,
+        "finalScroll": 2313,
+        "finalActive": "BODY.",
+        "finalActiveDocY": 0,
+        "maxScroll": 2469,
+        "pass": true
+      }
+    ]
+  },
+  "pass": true
+}
+PROBE-68: PASS

@@ -1,0 +1,6040 @@
+[
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "settingsApp",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "settingsAccount",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "market",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 105
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 250
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 115
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "myListings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "بسكويت شاي مغطى — كرتونة 12 ",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 65
+    },
+    {
+     "t": "أكواب ورقية 7 أونصة — رول 10",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 33
+    },
+    {
+     "t": "مربى تمر بالسمسم — علبة 12 م",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 65
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "إعلاناتي",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 197,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "marketAllCats",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "marketCategory",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "marketResults",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "marketListing",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "listingEditor",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "savedListings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 4,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "ask",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": true,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 4,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "settingsApp",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "settingsAccount",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "market",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 126
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 289
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 140
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "myListings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "بسكويت شاي مغطى — كرتونة 12 ",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 111
+    },
+    {
+     "t": "أكواب ورقية 7 أونصة — رول 10",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 63
+    },
+    {
+     "t": "مربى تمر بالسمسم — علبة 12 م",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 108
+    },
+    {
+     "t": "سكر ناعم للتزيين — كيس 10 كغ",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 34
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "إعلاناتي",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 193,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "marketAllCats",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "الخضار والفواكه والمنتجات ال",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 9
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "marketCategory",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "marketResults",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "marketListing",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "listingEditor",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "savedListings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 4,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "ask",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": true,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 4,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "settingsApp",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "settingsAccount",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "market",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 166
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 356
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 181
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "myListings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "بسكويت شاي مغطى — كرتونة 12 ",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 169
+    },
+    {
+     "t": "أكواب ورقية 7 أونصة — رول 10",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 122
+    },
+    {
+     "t": "مربى تمر بالسمسم — علبة 12 م",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 171
+    },
+    {
+     "t": "سكر ناعم للتزيين — كيس 10 كغ",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 81
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "إعلاناتي",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 189,
+     "h": 43.8
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "marketAllCats",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التنظيف ومستلزمات التشغيل",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 15
+    },
+    {
+     "t": "الخضار والفواكه والمنتجات ال",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 55
+    },
+    {
+     "t": "تجهيزات المتاجر والمستودعات",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 22
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "marketCategory",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 12
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "marketResults",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "marketListing",
+  "reached": true,
+  "flagged": true,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [
+    {
+     "t": "السابق",
+     "cls": "mds-gallery-nav",
+     "over": 6
+    }
+   ],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "listingEditor",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "savedListings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 4,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "ask",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": true,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 4,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "settingsApp",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "settingsAccount",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "079 123 4567",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 22
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "market",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 305
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 593
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 327
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 2,
+     "nTiles": 3,
+     "template": "repeat(2, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 2,
+     "nTiles": 8,
+     "template": "repeat(2, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "myListings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تحتاج إجراء (4)",
+     "cls": "mds-filter-chip-label",
+     "over": 20
+    },
+    {
+     "t": "قيد المراجعة (1)",
+     "cls": "mds-filter-chip-label",
+     "over": 10
+    },
+    {
+     "t": "بسكويت شاي مغطى — كرتونة 12 ",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 352
+    },
+    {
+     "t": "يحتاج تأكيد التوفر",
+     "cls": "mds-status-badge-label",
+     "over": 39
+    },
+    {
+     "t": "أكواب ورقية 7 أونصة — رول 10",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 312
+    },
+    {
+     "t": "مربى تمر بالسمسم — علبة 12 م",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 340
+    },
+    {
+     "t": "مخفي لعدم التأكيد",
+     "cls": "mds-status-badge-label",
+     "over": 51
+    },
+    {
+     "t": "سكر ناعم للتزيين — كيس 10 كغ",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 254
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "marketAllCats",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "المواد الغذائية والمشروبات",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 100
+    },
+    {
+     "t": "معدات المطاعم والمقاهي",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 98
+    },
+    {
+     "t": "التنظيف ومستلزمات التشغيل",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 136
+    },
+    {
+     "t": "المعدات الصناعية والإنتاجية",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 114
+    },
+    {
+     "t": "الخضار والفواكه والمنتجات ال",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 194
+    },
+    {
+     "t": "الأقمشة والجلود والخياطة",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 94
+    },
+    {
+     "t": "مواد التجميل والعناية",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 35
+    },
+    {
+     "t": "تجهيزات المتاجر والمستودعات",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 146
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "marketCategory",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 55
+    },
+    {
+     "t": "يوصّل إلى",
+     "cls": "mds-filter-cell-name-text",
+     "over": 14
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "marketResults",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "يوصّل إلى",
+     "cls": "mds-filter-cell-name-text",
+     "over": 14
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "marketListing",
+  "reached": true,
+  "flagged": true,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [
+    {
+     "t": "السابق",
+     "cls": "mds-gallery-nav",
+     "over": 34
+    },
+    {
+     "t": "التالي",
+     "cls": "mds-gallery-nav",
+     "over": 10
+    }
+   ],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "listingEditor",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "savedListings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 4,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "ask",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": true,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 4,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "settingsApp",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "settingsAccount",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "market",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 105
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 250
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 115
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "myListings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "بسكويت شاي مغطى — كرتونة 12 ",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 71
+    },
+    {
+     "t": "أكواب ورقية 7 أونصة — رول 10",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 39
+    },
+    {
+     "t": "مربى تمر بالسمسم — علبة 12 م",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 71
+    },
+    {
+     "t": "سكر ناعم للتزيين — كيس 10 كغ",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 6
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "إعلاناتي",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 191,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "marketAllCats",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "marketCategory",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "marketResults",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "marketListing",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "listingEditor",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "savedListings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 4,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "ask",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": true,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 4,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "settingsApp",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "settingsAccount",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "market",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 126
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 289
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 140
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "myListings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "بسكويت شاي مغطى — كرتونة 12 ",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 117
+    },
+    {
+     "t": "أكواب ورقية 7 أونصة — رول 10",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 69
+    },
+    {
+     "t": "مربى تمر بالسمسم — علبة 12 م",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 114
+    },
+    {
+     "t": "سكر ناعم للتزيين — كيس 10 كغ",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 40
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "إعلاناتي",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 187,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "marketAllCats",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "الخضار والفواكه والمنتجات ال",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 15
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "marketCategory",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "marketResults",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "marketListing",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "listingEditor",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "savedListings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 4,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "ask",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": true,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 4,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "settingsApp",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "settingsAccount",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "market",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 166
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 356
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 181
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "myListings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "بسكويت شاي مغطى — كرتونة 12 ",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 175
+    },
+    {
+     "t": "أكواب ورقية 7 أونصة — رول 10",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 128
+    },
+    {
+     "t": "مربى تمر بالسمسم — علبة 12 م",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 177
+    },
+    {
+     "t": "سكر ناعم للتزيين — كيس 10 كغ",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 87
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "إعلاناتي",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 183,
+     "h": 43.8
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "marketAllCats",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التنظيف ومستلزمات التشغيل",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 21
+    },
+    {
+     "t": "المعدات الصناعية والإنتاجية",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 7
+    },
+    {
+     "t": "الخضار والفواكه والمنتجات ال",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 61
+    },
+    {
+     "t": "تجهيزات المتاجر والمستودعات",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 28
+    },
+    {
+     "t": "معدات الصالونات والعيادات",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 6
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "marketCategory",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 14
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "marketResults",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "marketListing",
+  "reached": true,
+  "flagged": true,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [
+    {
+     "t": "السابق",
+     "cls": "mds-gallery-nav",
+     "over": 6
+    }
+   ],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "listingEditor",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "savedListings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 4,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "ask",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": true,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 4,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "settingsApp",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "settingsAccount",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "079 123 4567",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 28
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "market",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 305
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 593
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 327
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 2,
+     "nTiles": 3,
+     "template": "repeat(2, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 2,
+     "nTiles": 8,
+     "template": "repeat(2, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "myListings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تحتاج إجراء (4)",
+     "cls": "mds-filter-chip-label",
+     "over": 20
+    },
+    {
+     "t": "قيد المراجعة (1)",
+     "cls": "mds-filter-chip-label",
+     "over": 10
+    },
+    {
+     "t": "بسكويت شاي مغطى — كرتونة 12 ",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 358
+    },
+    {
+     "t": "يحتاج تأكيد التوفر",
+     "cls": "mds-status-badge-label",
+     "over": 39
+    },
+    {
+     "t": "أكواب ورقية 7 أونصة — رول 10",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 318
+    },
+    {
+     "t": "مربى تمر بالسمسم — علبة 12 م",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 346
+    },
+    {
+     "t": "مخفي لعدم التأكيد",
+     "cls": "mds-status-badge-label",
+     "over": 51
+    },
+    {
+     "t": "سكر ناعم للتزيين — كيس 10 كغ",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 260
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "marketAllCats",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "المواد الغذائية والمشروبات",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 106
+    },
+    {
+     "t": "معدات المطاعم والمقاهي",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 104
+    },
+    {
+     "t": "التنظيف ومستلزمات التشغيل",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 142
+    },
+    {
+     "t": "المعدات الصناعية والإنتاجية",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 120
+    },
+    {
+     "t": "الخضار والفواكه والمنتجات ال",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 200
+    },
+    {
+     "t": "الأقمشة والجلود والخياطة",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 100
+    },
+    {
+     "t": "مواد التجميل والعناية",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 41
+    },
+    {
+     "t": "تجهيزات المتاجر والمستودعات",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 152
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "marketCategory",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 57
+    },
+    {
+     "t": "يوصّل إلى",
+     "cls": "mds-filter-cell-name-text",
+     "over": 16
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "marketResults",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "يوصّل إلى",
+     "cls": "mds-filter-cell-name-text",
+     "over": 16
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "marketListing",
+  "reached": true,
+  "flagged": true,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [
+    {
+     "t": "السابق",
+     "cls": "mds-gallery-nav",
+     "over": 34
+    },
+    {
+     "t": "التالي",
+     "cls": "mds-gallery-nav",
+     "over": 10
+    }
+   ],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "listingEditor",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "savedListings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 4,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "ask",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": true,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 4,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "settingsApp",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "settingsAccount",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [
+    {
+     "t": "غيّر الرقم",
+     "cls": "sim-settings-link",
+     "w": 47.8,
+     "h": 48
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "market",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 103
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 247
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 114
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "myListings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "بسكويت شاي مغطى — كرتونة 12 ",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 66
+    },
+    {
+     "t": "أكواب ورقية 7 أونصة — رول 10",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 30
+    },
+    {
+     "t": "مربى تمر بالسمسم — علبة 12 م",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 67
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "إعلاناتي",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 196.9,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "marketAllCats",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "marketCategory",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "marketResults",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "marketListing",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "listingEditor",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "savedListings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 4,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "ask",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": true,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 4,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "settingsApp",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "settingsAccount",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "market",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 132
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 298
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 146
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "myListings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "بسكويت شاي مغطى — كرتونة 12 ",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 113
+    },
+    {
+     "t": "أكواب ورقية 7 أونصة — رول 10",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 73
+    },
+    {
+     "t": "مربى تمر بالسمسم — علبة 12 م",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 114
+    },
+    {
+     "t": "سكر ناعم للتزيين — كيس 10 كغ",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 36
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "إعلاناتي",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 192.9,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "marketAllCats",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "الخضار والفواكه والمنتجات ال",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 17
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "marketCategory",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "marketResults",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "marketListing",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "listingEditor",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "savedListings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 4,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "ask",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": true,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 4,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "settingsApp",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "settingsAccount",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "market",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 162
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 349
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 177
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "myListings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "بسكويت شاي مغطى — كرتونة 12 ",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 161
+    },
+    {
+     "t": "أكواب ورقية 7 أونصة — رول 10",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 114
+    },
+    {
+     "t": "مربى تمر بالسمسم — علبة 12 م",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 162
+    },
+    {
+     "t": "سكر ناعم للتزيين — كيس 10 كغ",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 74
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "إعلاناتي",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 188.8,
+     "h": 43.8
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "marketAllCats",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التنظيف ومستلزمات التشغيل",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 10
+    },
+    {
+     "t": "الخضار والفواكه والمنتجات ال",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 49
+    },
+    {
+     "t": "تجهيزات المتاجر والمستودعات",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 16
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "marketCategory",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 9
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "marketResults",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "marketListing",
+  "reached": true,
+  "flagged": true,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [
+    {
+     "t": "السابق",
+     "cls": "mds-gallery-nav",
+     "over": 5
+    }
+   ],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "listingEditor",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "savedListings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 4,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "ask",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": true,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 4,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "settingsApp",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "settingsAccount",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "079 123 4567",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 23
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "market",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 301
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 589
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 324
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 2,
+     "nTiles": 3,
+     "template": "repeat(2, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 2,
+     "nTiles": 8,
+     "template": "repeat(2, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "myListings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تحتاج إجراء (4)",
+     "cls": "mds-filter-chip-label",
+     "over": 19
+    },
+    {
+     "t": "قيد المراجعة (1)",
+     "cls": "mds-filter-chip-label",
+     "over": 10
+    },
+    {
+     "t": "بسكويت شاي مغطى — كرتونة 12 ",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 346
+    },
+    {
+     "t": "يحتاج تأكيد التوفر",
+     "cls": "mds-status-badge-label",
+     "over": 36
+    },
+    {
+     "t": "أكواب ورقية 7 أونصة — رول 10",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 311
+    },
+    {
+     "t": "مربى تمر بالسمسم — علبة 12 م",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 334
+    },
+    {
+     "t": "مخفي لعدم التأكيد",
+     "cls": "mds-status-badge-label",
+     "over": 50
+    },
+    {
+     "t": "سكر ناعم للتزيين — كيس 10 كغ",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 249
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "marketAllCats",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "المواد الغذائية والمشروبات",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 99
+    },
+    {
+     "t": "معدات المطاعم والمقاهي",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 95
+    },
+    {
+     "t": "التنظيف ومستلزمات التشغيل",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 135
+    },
+    {
+     "t": "المعدات الصناعية والإنتاجية",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 114
+    },
+    {
+     "t": "الخضار والفواكه والمنتجات ال",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 195
+    },
+    {
+     "t": "الأقمشة والجلود والخياطة",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 94
+    },
+    {
+     "t": "مواد التجميل والعناية",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 34
+    },
+    {
+     "t": "تجهيزات المتاجر والمستودعات",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 145
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "marketCategory",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 56
+    },
+    {
+     "t": "يوصّل إلى",
+     "cls": "mds-filter-cell-name-text",
+     "over": 14
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "marketResults",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "يوصّل إلى",
+     "cls": "mds-filter-cell-name-text",
+     "over": 14
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "marketListing",
+  "reached": true,
+  "flagged": true,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [
+    {
+     "t": "السابق",
+     "cls": "mds-gallery-nav",
+     "over": 34
+    },
+    {
+     "t": "التالي",
+     "cls": "mds-gallery-nav",
+     "over": 10
+    }
+   ],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "listingEditor",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "savedListings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 4,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "ask",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": true,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 4,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "settingsApp",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "settingsAccount",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [
+    {
+     "t": "غيّر الرقم",
+     "cls": "sim-settings-link",
+     "w": 47.8,
+     "h": 48
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "market",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 103
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 247
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 114
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "myListings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "بسكويت شاي مغطى — كرتونة 12 ",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 72
+    },
+    {
+     "t": "أكواب ورقية 7 أونصة — رول 10",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 36
+    },
+    {
+     "t": "مربى تمر بالسمسم — علبة 12 م",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 73
+    },
+    {
+     "t": "سكر ناعم للتزيين — كيس 10 كغ",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 5
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "إعلاناتي",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 190.9,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "marketAllCats",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "marketCategory",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "marketResults",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "marketListing",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "listingEditor",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "savedListings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 4,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "ask",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": true,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 4,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "settingsApp",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "settingsAccount",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "market",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 132
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 298
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 146
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "myListings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "بسكويت شاي مغطى — كرتونة 12 ",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 119
+    },
+    {
+     "t": "أكواب ورقية 7 أونصة — رول 10",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 79
+    },
+    {
+     "t": "مربى تمر بالسمسم — علبة 12 م",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 120
+    },
+    {
+     "t": "سكر ناعم للتزيين — كيس 10 كغ",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 42
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "إعلاناتي",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 186.9,
+     "h": 40
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "marketAllCats",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "الخضار والفواكه والمنتجات ال",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 23
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "marketCategory",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "marketResults",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "marketListing",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "listingEditor",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "savedListings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 4,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "ask",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": true,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 4,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "settingsApp",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "settingsAccount",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "market",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 162
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 349
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 177
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "myListings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "بسكويت شاي مغطى — كرتونة 12 ",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 167
+    },
+    {
+     "t": "أكواب ورقية 7 أونصة — رول 10",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 120
+    },
+    {
+     "t": "مربى تمر بالسمسم — علبة 12 م",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 168
+    },
+    {
+     "t": "سكر ناعم للتزيين — كيس 10 كغ",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 80
+    }
+   ],
+   "smallTargets": [
+    {
+     "t": "إعلاناتي",
+     "cls": "mds-context-bar-box.mds-context-bar-box--search",
+     "w": 182.8,
+     "h": 43.8
+    }
+   ],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "marketAllCats",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "التنظيف ومستلزمات التشغيل",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 16
+    },
+    {
+     "t": "المعدات الصناعية والإنتاجية",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 2
+    },
+    {
+     "t": "الخضار والفواكه والمنتجات ال",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 55
+    },
+    {
+     "t": "تجهيزات المتاجر والمستودعات",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 22
+    },
+    {
+     "t": "معدات الصالونات والعيادات",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "marketCategory",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 11
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "marketResults",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "marketListing",
+  "reached": true,
+  "flagged": true,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [
+    {
+     "t": "السابق",
+     "cls": "mds-gallery-nav",
+     "over": 5
+    }
+   ],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "listingEditor",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "savedListings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 4,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "ask",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": true,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 4,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "settingsApp",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "settingsAccount",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "079 123 4567",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 29
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "market",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 301
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 589
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 324
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 2,
+     "nTiles": 3,
+     "template": "repeat(2, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 2,
+     "nTiles": 8,
+     "template": "repeat(2, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "myListings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تحتاج إجراء (4)",
+     "cls": "mds-filter-chip-label",
+     "over": 19
+    },
+    {
+     "t": "قيد المراجعة (1)",
+     "cls": "mds-filter-chip-label",
+     "over": 10
+    },
+    {
+     "t": "بسكويت شاي مغطى — كرتونة 12 ",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 352
+    },
+    {
+     "t": "يحتاج تأكيد التوفر",
+     "cls": "mds-status-badge-label",
+     "over": 36
+    },
+    {
+     "t": "أكواب ورقية 7 أونصة — رول 10",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 317
+    },
+    {
+     "t": "مربى تمر بالسمسم — علبة 12 م",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 340
+    },
+    {
+     "t": "مخفي لعدم التأكيد",
+     "cls": "mds-status-badge-label",
+     "over": 50
+    },
+    {
+     "t": "سكر ناعم للتزيين — كيس 10 كغ",
+     "cls": "mds-order-row-name.mds-type-body-strong",
+     "over": 255
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "marketAllCats",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "المواد الغذائية والمشروبات",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 105
+    },
+    {
+     "t": "معدات المطاعم والمقاهي",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 101
+    },
+    {
+     "t": "التنظيف ومستلزمات التشغيل",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 141
+    },
+    {
+     "t": "المعدات الصناعية والإنتاجية",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 120
+    },
+    {
+     "t": "الخضار والفواكه والمنتجات ال",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 201
+    },
+    {
+     "t": "الأقمشة والجلود والخياطة",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 100
+    },
+    {
+     "t": "مواد التجميل والعناية",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 40
+    },
+    {
+     "t": "تجهيزات المتاجر والمستودعات",
+     "cls": "mds-object-row-title.mds-type-body-strong",
+     "over": 151
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "marketCategory",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 58
+    },
+    {
+     "t": "يوصّل إلى",
+     "cls": "mds-filter-cell-name-text",
+     "over": 16
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "marketResults",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "يوصّل إلى",
+     "cls": "mds-filter-cell-name-text",
+     "over": 16
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "marketListing",
+  "reached": true,
+  "flagged": true,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [
+    {
+     "t": "السابق",
+     "cls": "mds-gallery-nav",
+     "over": 34
+    },
+    {
+     "t": "التالي",
+     "cls": "mds-gallery-nav",
+     "over": 10
+    }
+   ],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "listingEditor",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "savedListings",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 4,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "supplier",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "ask",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": true,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 4,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ }
+]

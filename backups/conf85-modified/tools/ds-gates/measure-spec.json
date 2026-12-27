@@ -1,0 +1,438 @@
+{
+  "_comment": "ds-measure spec (@micro/ds S3). Staged per unit (builder decision, REPORT 2026-11-23): each unit adds its own checks here — the S2 seed ids return with their components (amount-visibility-toggle: unit 2, status-badge-height: unit 3, icon-button: S4 IconButton). Expectations reference docs/design-system/tokens.json by dotted path, or a fixed px number.",
+  "checks": [
+    {
+      "id": "money-md",
+      "height": {
+        "token": "type.amount-row.line"
+      }
+    },
+    {
+      "id": "money-lg",
+      "height": {
+        "token": "type.number-lg.line"
+      }
+    },
+    {
+      "id": "amount-visibility-toggle",
+      "width": {
+        "any_token": [
+          "size.touch-min",
+          "size.touch-driver"
+        ]
+      },
+      "height": {
+        "any_token": [
+          "size.touch-min",
+          "size.touch-driver"
+        ]
+      },
+      "_note": " | أ15 follow-up: the driver-density garden (56) rides size.touch-driver."
+    },
+    {
+      "id": "status-badge-height",
+      "height": {
+        "px": 24
+      }
+    },
+    {
+      "id": "entity-mark-sm",
+      "width": {
+        "px": 32
+      },
+      "height": {
+        "px": 32
+      },
+      "center": {
+        "child": ".mds-entity-mark-initial"
+      }
+    },
+    {
+      "id": "entity-mark-md",
+      "width": {
+        "px": 44
+      },
+      "height": {
+        "px": 44
+      },
+      "center": {
+        "child": ".mds-entity-mark-initial"
+      }
+    },
+    {
+      "id": "entity-mark-lg",
+      "width": {
+        "px": 64
+      },
+      "height": {
+        "px": 64
+      },
+      "center": {
+        "child": ".mds-entity-mark-initial"
+      }
+    },
+    {
+      "id": "button-md",
+      "height": {
+        "token": "size.button"
+      }
+    },
+    {
+      "id": "button-sm",
+      "height": {
+        "token": "size.control-sm"
+      },
+      "_note": "A11 (القرار 47) + f47944b4: Button sm = size.control-sm (48) — the plan's A11 line «Button sm = size.control-sm (48)»; size.button-compact (44) is a temporary synonym until A13 deletes it. The gate followed the new token (was following the synonym)."
+    },
+    {
+      "id": "icon-button",
+      "width": {
+        "any_token": [
+          "size.touch-min",
+          "size.touch-driver"
+        ]
+      },
+      "height": {
+        "any_token": [
+          "size.touch-min",
+          "size.touch-driver"
+        ]
+      },
+      "_note": " | أ15 follow-up: the [data-ds-check=icon-button] probe now also catches the driver-density garden (mds-icon-button--large, size.touch-driver 56) — a legit state, not a defect."
+    },
+    {
+      "id": "text-field",
+      "height": {
+        "any_px": [
+          84,
+          116
+        ]
+      },
+      "_note": "field root = label 20 (type.label.line) + gap 8 (layout.label-to-field) + input 56 (size.field) | أ15 follow-up: the ERROR state (label+gap+input+caption) is 116 — a legit state."
+    },
+    {
+      "id": "segmented-control",
+      "height": {
+        "token": "size.segmented"
+      },
+      "center": {
+        "child": ".mds-segmented-segment-label",
+        "of": "parent"
+      },
+      "_note": "Rule 72/ج1: every segment centers its label horizontally AND vertically (of:parent — each label against its own segment box); icon-prefixed segments center the GROUP, which the label+icon flex row already does. | أ15 follow-up: the sm-variant segments (40) ride data-ds-exempt gardens already; the probe now skips exempt."
+    },
+    {
+      "id": "filter-chips",
+      "height": {
+        "any_px": [
+          48,
+          104
+        ]
+      },
+      "_note": "بند 102 (تحديث قياس العينة — ارتفاع السطرين): بعد قرار #84/الملحق ب (لا صف فلاتر يتمرر أفقياً — الرقاقات تلتف عند الضيق) صار للصف ارتفاعان شرعيان: سطر واحد 48 (size.touch-min — نمط 9.1 «الحركات: ثلاث رقائق تتسع في صف بلا تمرير»)، وسطران 104 (2×48 + فجوة layout.chip-gap 8) حين تلتف الرقاقات في 360 (عينة الاختيار المتعدد بأربع رقائق بعد توسع الحديقة ec677cfc/1d8b511a). أي ارتفاع آخر — سطر بشطارة ناقصة أو ثلاثة أسطر في 360/100% — مخالفة تبقى حمراء. نمط any_px نفسه كسابقة الحقول (84/116). لا إعفاء ولا إضعاف."
+    },
+    {
+      "id": "action-bar",
+      "min_height": {
+        "px": 76
+      },
+      "_note": "ActionBar min height = primary button 52 (size.button) + 2x12 block padding. The 24 padding is space.12 (no layout token; documented S7 value with the brief's 9.2 'safe area' text on top)."
+    },
+    {
+      "id": "checkbox",
+      "height": {
+        "any_px": [
+          56,
+          58
+        ]
+      },
+      "_note": "rule 4-7 shared row anatomy; the label-only sample sits at row-plain | أ15 follow-up: the caption-bearing garden row grows the box to 58 (56 row + the caption line) — a legit state; the probe accepts the caption-grown heights. | ملحق §3.1: المربع ثم 12 ثم التسمية — ملاصقة 0.18.0: ‎--mds-space-3 لم يوجد على السلم فحسبت 0، فالنص التصق بالمربع. الفجوة تقاس بخطي 100% و200%.",
+      "gap": {
+        "from": ".mds-checkbox-box",
+        "to": ".mds-checkbox-text",
+        "px": 12
+      }
+    },
+    {
+      "id": "toggle",
+      "height": {
+        "any_px": [
+          56,
+          58,
+          60
+        ]
+      },
+      "_note": "rule 4-7 shared row anatomy; the label-only sample sits at row-plain | a15 follow-up: the caption-bearing garden row grows the box to 58 (56 row + the caption line) — a legit state; the probe accepts the caption-grown heights | big-merge-2 follow-up (a16): the account quick group composes the Toggle inside ObjectRow's caption-typed trailing slot — the toggle's own label wraps there (52) and the composed row grows to 60 (label 52 + padding 2x4), measured on both engines; the toggle alone rides 56 in every plain garden"
+    },
+    {
+      "id": "search-field",
+      "height": {
+        "token": "size.search"
+      },
+      "_note": "the search pill is size.search high (q1, ADDENDUM §1.1)"
+    },
+    {
+      "id": "text-area",
+      "height": {
+        "any_px": [
+          88,
+          116,
+          118
+        ]
+      },
+      "_note": "root = label 20 (type.label.line) + gap 8 (layout.label-to-field) + input 60: min size.field 56 (q1, §1.2-2) with the 1-row content taller — padding-block 2x16 + body line 26 + hairline borders 2 = 60 (the 16 padding keeps the first line aligned with TextField, §1.2-2) | أ15 follow-up: 116/118 = the 2-line content and the error state."
+    },
+    {
+      "id": "amount-field",
+      "height": {
+        "any_px": [
+          100,
+          128
+        ]
+      },
+      "_note": "root = label 20 + gap 8 + size.amount-field 72 (q1, §1.3) | أ15 follow-up: 128 = the error state (caption line)."
+    },
+    {
+      "id": "movement-type-control",
+      "height": {
+        "token": "size.segmented"
+      }
+    },
+    {
+      "id": "quantity-stepper",
+      "height": {
+        "token": "size.icon-button"
+      }
+    },
+    {
+      "id": "date-quick-chips",
+      "height": {
+        "any_px": [
+          48,
+          56
+        ]
+      },
+      "_note": "48 = the row's touch-min floor with the chips at their natural 40 | big-merge-2 follow-up: every chip now rides FilterChips' own 48 touch box (DIAGNOSIS-PHONE #24, cc642e51 + 372b7de1 — the composed anatomy 1.8-2 inherits the fix), so the wrapped row grows to 56 (48 chip + the row's segmented padding 2x4) — a legit composed state, measured on both engines"
+    },
+    {
+      "id": "time-picker",
+      "height": {
+        "px": 84
+      },
+      "_note": "root = label 20 (type.label.line) + gap 8 (layout.label-to-field) + box 56 (size.field) — the TextField anatomy"
+    },
+    {
+      "id": "period-switcher",
+      "height": {
+        "token": "size.touch-min"
+      },
+      "_note": "rule 4-7: the ONE control row at size.touch-min (criterion 1)"
+    },
+    {
+      "id": "month-grid",
+      "height": {
+        "px": 266
+      },
+      "_note": "§3.5-10's month 11/2026: names row 24 (space) + 5 week rows × size.touch-min 48 + the strip's own 2 hairline borders = 266 (November 2026 starts Sunday, 30 days → 5 rows)"
+    },
+    {
+      "id": "date-picker",
+      "height": {
+        "px": 84
+      },
+      "_note": "addendum §3.4: root = label 20 (type.label.line) + gap 8 (layout.label-to-field) + box 56 (size.field) — the shared TextField anatomy (the time-picker entry)"
+    },
+    {
+      "id": "party-picker",
+      "height": {
+        "px": 84
+      },
+      "_note": "§1.10: root = label 20 + gap 8 + box 56 — the shared TextField anatomy (the picker entries)"
+    },
+    {
+      "id": "fund-picker",
+      "height": {
+        "any_px": [
+          56,
+          76,
+          84
+        ]
+      },
+      "_note": "addendum §3.5: the ONE-fund plain row at size.row-plain (criterion 1's first form) | أ15 follow-up: the #1 garden (76) carries the caption line under the chips row — a legit state. (84 = the longer caption garden)"
+    },
+    {
+      "id": "photo-uploader",
+      "width": {
+        "px": 104
+      },
+      "_note": "§1.11-2: the square tile side = (container 328 − 16 gaps) ÷ 3 = 104 (م-ر2), measured at the catalog's 328 container"
+    },
+    {
+      "id": "slide-to-confirm",
+      "height": {
+        "token": "size.touch-driver"
+      },
+      "_note": "§1.13-2: the track's height is the driver touch size (the handle circle rides the same 56 inside it)"
+    },
+    {
+      "id": "price-tier-row",
+      "height": {
+        "token": "size.row-plain"
+      },
+      "_note": "§1.14-2: the tier row at size.row-plain (the builder's own row, data-ds-check on the first row — the PhotoUploader precedent)"
+    },
+    {
+      "id": "key-value-pair",
+      "height": {
+        "px": 50
+      },
+      "_note": "§1.15-2's rhythm: caption line 20 + row-line-gap 4 + body line 26 (type.body-line 1.625rem) = 50 per pair (criterion 2's spacing, verified as the pair's own height)"
+    },
+    {
+      "id": "key-value-pair-icon",
+      "height": {
+        "token": "type.body.line"
+      },
+      "_note": "بند 103 (قياس مستقل موثق لنمط الأيقونة، خيار البند نفسه الأول): نمط icon للزوج سطر واحد بطبيعته — مواصفة السوق §2.1.5 : «في البداية الأيقونة 20 بلون text-secondary ثم space-12 ثم القيمة body» — فالزوج (أيقونة 20 من سلّم الأيقونات size.icon بحجمها الرمزي، وعينة M-09 في المختبر على الحرف) ارتفاعه سطر القيمة نفسه (type.body.line = 26 عند 100%، يتبع الخط عند 200%) لا إيقاع الزوج الافتراضي 50 (كابتن 20 + فجوة 4 + جسم 26). الهوية المستقلة key-value-pair-icon تحفظ القياسين صارمين معاً: الافتراضي على 50 حرفياً كما كان، والأيقونة على سطر القيمة — بلا data-ds-exempt ولا إضعاف؛ أي انحراف (سطر مشطور أو قيمة مقصوصة) يبقى أحمر."
+    },
+    {
+      "id": "hero",
+      "height": {
+        "px": 192
+      },
+      "_note": "1.7 t2 stack exact (the withSparkline sample carries the marker): padding 2x20 + label line 20 + 8 + value 48 + 8 + one line 20 + 16 + sparkline hero-sparkline-height 32 = 192 - the addendum's own estimate. The one line is CENTER-aligned (a baseline row would synthesize the diff's baseline from its icon svg and grow 3px) and the source's underline rides an out-of-flow ::after, so the line is a deterministic 20 on both engines, both views, and however the app wraps its icon node. The sparkline rides the content's full width (svg width 100%)."
+    },
+    {
+      "id": "data-table-row",
+      "height": {
+        "px": 48
+      },
+      "_note": "§1.16-2's own arithmetic: cell padding 2×12 (row padding tokens) + the amount-row line 24 (numbers ride the shared amount-row quartet, BRIEF 5.3) = 48 — the NUMERIC row of the tier table (data-ds-check on the first data row); body text cells ride the body line 26 so a text-only row stands at 50 (measured), the 48 lands on the spec's numeric table"
+    },
+    {
+      "id": "activity-item",
+      "height": {
+        "px": 50
+      },
+      "_note": "§1.18-2's event block: body line 26 + row-line-gap 4 + caption line 20 = 50 (the dot hangs beside it on the line; the day headers ride their own label-strong line)"
+    },
+    {
+      "id": "linked-chip",
+      "height": {
+        "token": "size.chip"
+      },
+      "_note": "§3.6-2: the linked chip rides size.chip (40 visual) inside its 48 touch row (the FilterChips 40-in-48 pattern); data-ds-check rides the first chip of the sm row"
+    },
+    {
+      "id": "google-slot",
+      "height": {
+        "token": "size.touch-min"
+      },
+      "_note": "§1.25-2: the container's own row — size.touch-min (48) with the 40 button centered vertically; the lab garden loads in the loading state so the row is exactly 48"
+    },
+    {
+      "id": "google-slot-skeleton",
+      "height": {
+        "token": "size.google-button"
+      },
+      "_note": "§1.25-4: the loading skeleton rests at the BUTTON's own shape — size.google-button tall (40), full radius; BOTH gardens (md at the container's 328, sm at the standard-button approximation calc 40x5=200) carry the marker, so the shared invariant is the height — the widths are asserted in the unit tests"
+    },
+    {
+      "id": "icon-button-secondary",
+      "width": {
+        "token": "size.bar-button"
+      },
+      "height": {
+        "token": "size.bar-button"
+      },
+      "_comment": "ج2 (MAIN-SCREENS 1.1): the secondary variant's visible tile = size.bar-button (40), centered inside the 48 touch button; the touch box itself keeps the icon-button entry's 48/56."
+    },
+    {
+      "id": "side-panel-entry",
+      "height": {
+        "token": "size.touch-min"
+      },
+      "_comment": "ACCOUNT-PANEL ب1: the entry's touch area is size.touch-min tall."
+    },
+    {
+      "id": "side-panel-gap",
+      "width": {
+        "token": "size.side-panel-gap"
+      },
+      "_comment": "ACCOUNT-PANEL ب2: the scrim strip beside the specimen panel measures size.side-panel-gap — the width formula's own leftover, wider than size.touch-min (the closing press)."
+    },
+    {
+      "id": "context-bar-main",
+      "height": {
+        "token": "size.context-bar"
+      },
+      "_comment": "ج4 (MAIN-SCREENS 1.2): the main screens' bar is size.context-bar (56) high; its start slot grows so the account box fills the remaining width and the touch boxes sit flush."
+    },
+    {
+      "id": "context-bar-bell-dot",
+      "width": {
+        "token": "size.dot-unread"
+      },
+      "height": {
+        "token": "size.dot-unread"
+      },
+      "_comment": "ج4 (MAIN-SCREENS 1.2.2): the bell's unread dot = size.dot-unread (8) on the secondary tile's top-START corner with its surface ring."
+    },
+    {
+      "id": "hero-status",
+      "height": {
+        "px": 132
+      },
+      "_comment": "ج5 (MAIN-SCREENS 2.2): the status hero's own height contract — 20 padding + 20 label line + 8 + 36 title-screen line + 8 + 20 one line + 20 padding = 132 (the number kind's min-height 152 yields for the status variant alone)."
+    },
+    {
+      "id": "hero-loading",
+      "height": {
+        "px": 152
+      },
+      "_comment": "ج5 (MAIN-SCREENS 2.2's loading state): the loading hero keeps the number kind's own min-height (152) — inside it the value skeleton (32) and the caption-line skeleton (10)."
+    },
+    {
+      "id": "month-grid-day-square",
+      "width": {
+        "token": "size.day-square"
+      },
+      "height": {
+        "token": "size.day-square"
+      },
+      "_comment": "ج6 (MAIN-SCREENS 4.2): the ORDERS strip's visible square = size.day-square (44) at 360 (min(44, cell−4): the cell is 51.4) — radius.md on surface-well with the number at its top and the ONE presence dot inside."
+    },
+    {
+      "id": "radio",
+      "gap": {
+        "from": ".mds-radio-circle",
+        "to": ".mds-radio-text",
+        "px": 12
+      },
+      "_note": " | ملحق §3.2: الدائرة ثم 12 ثم التسمية — ملاصقة 0.18.0: ‎--mds-space-3 لم يوجد على السلم قط فحسبت 0، فالنص التصق بالدائرة. يقاس بخطي 100% و200%."
+    }
+  ],
+  "views": {
+    "_comment": "Per-view specs (G2, owner request: every gate on BOTH views). The demo-compose view carries no catalog specimens, so it declares its own entries: only REAL elements of the compose page (marked on the page itself), same missing-element-is-a-fail discipline — a check that finds nothing proves nothing, on every view.",
+    "_domains_extends": "tools/ds-gates/measure-spec-domains.json",
+    "compose": [
+      {
+        "id": "status-badge-height",
+        "height": {
+          "px": 24
+        },
+        "_note": "The waiting StatusBadge trailing the second ObjectRow of «تحتاج منك»."
+      },
+      {
+        "id": "amount-visibility-toggle",
+        "width": {
+          "token": "size.touch-min"
+        },
+        "height": {
+          "token": "size.touch-min"
+        },
+        "_note": "The compose view's master visibility toggle in the lab strip (a real AmountVisibilityToggle instance on the page)."
+      }
+    ]
+  }
+}

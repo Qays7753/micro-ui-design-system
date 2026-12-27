@@ -1,0 +1,54 @@
+=== ds-props
+total: 2 ok, 0 failed
+=== ds-structure
+total: 1 ok, 2 failed
+=== ds-copy
+total: 3 ok, 0 failed
+=== ds-raw-values
+total: 1 ok, 0 failed
+=== ds-banned
+total: 5 ok, 0 failed
+=== ds-imports
+total: 4 ok, 0 failed
+=== ds-dup
+total: 1 ok, 0 failed
+=== ds-a11y
+total: 2 ok, 0 failed
+=== ds-lab-fresh
+total: 1 ok, 0 failed
+=== ds-small-screen
+total: 2 ok, 0 failed
+=== ds-layout
+total: 0 ok, 4 failed
+=== ds-measure
+total: 0 ok, 42 failed
+=== ds-standalone-mode
+total: 2 ok, 0 failed
+=== ds-bidi
+total: 2 ok, 0 failed
+=== ds-motion
+total: 2 ok, 0 failed
+=== ds-money
+total: 2 ok, 0 failed
+=== ds-tabular
+total: 2 ok, 0 failed
+=== ds-registry
+total: 2 ok, 2 failed
+=== ds-signal
+total: 2 ok, 0 failed
+=== ds-font-shift
+total: 2 ok, 0 failed
+=== ds-hidden-amounts
+total: 2 ok, 0 failed
+=== ds-lowend
+total: 3 ok, 0 failed
+=== ds-browsers
+total: 3 ok, 0 failed
+=== ds-consumer
+total: 6 ok, 0 failed
+=== ds-compose
+total: 2 ok, 0 failed
+=== ds-layout
+total: 0 ok, 4 failed
+=== ds-states
+total: 3 ok, 0 failed

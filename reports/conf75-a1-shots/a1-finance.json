@@ -1,0 +1,47 @@
+{
+ "shots": [
+  "/home/z/my-project/micro-ui-design-system/reports/conf75-a1-shots/a1-finance-f100.png",
+  "/home/z/my-project/micro-ui-design-system/reports/conf75-a1-shots/a1-finance-f200.png"
+ ],
+ "checks": {
+  "f100": {
+   "screen": "finance",
+   "tiles": {
+    "count": 4,
+    "labels": [
+     "درج الكاش",
+     "الحساب",
+     "المحفظة",
+     "تحويل"
+    ],
+    "walletProblem": true,
+    "walletAmountRow": true,
+    "draftDot": true,
+    "heroFunds": "في 3 صناديق",
+    "noFundCard": true
+   }
+  },
+  "f200": {
+   "screen": "finance",
+   "tiles": {
+    "count": 4,
+    "labels": [
+     "درج الكاش",
+     "الحساب",
+     "المحفظة",
+     "تحويل"
+    ],
+    "walletProblem": true,
+    "walletAmountRow": true,
+    "draftDot": true,
+    "heroFunds": "في 3 صناديق",
+    "noFundCard": true
+   }
+  }
+ },
+ "md5": {
+  "f100": "a514533bced022fa9f30c5580871b0da",
+  "f200": "a1e58e7fd8701cc2132a7c9f90a7b9df"
+ },
+ "VERDICT": "PASS"
+}

@@ -1,0 +1,198 @@
+{
+  "engine": "chromium",
+  "goto_ok": true,
+  "measure_f200": {
+    "vw": 360,
+    "dir": "rtl",
+    "chain": [
+      {
+        "sel": "div.mds-sheet-panel",
+        "x": 0,
+        "right": 360,
+        "w": 360,
+        "maxw": "560px",
+        "minw": "auto",
+        "scrollW": 360
+      },
+      {
+        "sel": "div.mds-sheet-scrim",
+        "x": 0,
+        "right": 360,
+        "w": 360,
+        "maxw": "none",
+        "minw": "0px",
+        "scrollW": 360
+      },
+      {
+        "sel": "div.mds-ask-panel",
+        "x": 20,
+        "right": 340,
+        "w": 320,
+        "maxw": "none",
+        "minw": "auto",
+        "scrollW": 320
+      },
+      {
+        "sel": "div.mds-ask-panel-header",
+        "x": 20,
+        "right": 340,
+        "w": 320,
+        "maxw": "none",
+        "minw": "auto",
+        "scrollW": 320
+      },
+      {
+        "sel": "div.mds-ask-panel-header-lead",
+        "x": 152,
+        "right": 320,
+        "w": 168,
+        "maxw": "none",
+        "minw": "0px",
+        "scrollW": 168
+      },
+      {
+        "sel": "span.mds-ask-panel-symbol",
+        "x": 292,
+        "right": 320,
+        "w": 28,
+        "maxw": "none",
+        "minw": "auto",
+        "scrollW": 28
+      },
+      {
+        "sel": "div.mds-ask-context-chip",
+        "x": 152,
+        "right": 284,
+        "w": 132,
+        "maxw": "100%",
+        "minw": "0px",
+        "scrollW": 132
+      },
+      {
+        "sel": "span.mds-ask-context-chip-text.mds-type-caption-strong",
+        "x": 168,
+        "right": 268,
+        "w": 100,
+        "maxw": "none",
+        "minw": "0px",
+        "scrollW": 494
+      },
+      {
+        "sel": "div.mds-ask-panel-header-trail",
+        "x": 40,
+        "right": 144,
+        "w": 104,
+        "maxw": "none",
+        "minw": "auto",
+        "scrollW": 104
+      },
+      {
+        "sel": "div.mds-ask-panel-box",
+        "x": 40,
+        "right": 320,
+        "w": 280,
+        "maxw": "none",
+        "minw": "0px",
+        "scrollW": 278
+      }
+    ],
+    "overflows": []
+  },
+  "measure_f100": {
+    "vw": 360,
+    "dir": "rtl",
+    "chain": [
+      {
+        "sel": "div.mds-sheet-panel",
+        "x": 0,
+        "right": 360,
+        "w": 360,
+        "maxw": "560px",
+        "minw": "auto",
+        "scrollW": 360
+      },
+      {
+        "sel": "div.mds-sheet-scrim",
+        "x": 0,
+        "right": 360,
+        "w": 360,
+        "maxw": "none",
+        "minw": "0px",
+        "scrollW": 360
+      },
+      {
+        "sel": "div.mds-ask-panel",
+        "x": 20,
+        "right": 340,
+        "w": 320,
+        "maxw": "none",
+        "minw": "auto",
+        "scrollW": 320
+      },
+      {
+        "sel": "div.mds-ask-panel-header",
+        "x": 20,
+        "right": 340,
+        "w": 320,
+        "maxw": "none",
+        "minw": "auto",
+        "scrollW": 320
+      },
+      {
+        "sel": "div.mds-ask-panel-header-lead",
+        "x": 152,
+        "right": 320,
+        "w": 168,
+        "maxw": "none",
+        "minw": "0px",
+        "scrollW": 168
+      },
+      {
+        "sel": "span.mds-ask-panel-symbol",
+        "x": 292,
+        "right": 320,
+        "w": 28,
+        "maxw": "none",
+        "minw": "auto",
+        "scrollW": 28
+      },
+      {
+        "sel": "div.mds-ask-context-chip",
+        "x": 152,
+        "right": 284,
+        "w": 132,
+        "maxw": "100%",
+        "minw": "0px",
+        "scrollW": 132
+      },
+      {
+        "sel": "span.mds-ask-context-chip-text.mds-type-caption-strong",
+        "x": 168,
+        "right": 268,
+        "w": 100,
+        "maxw": "none",
+        "minw": "0px",
+        "scrollW": 254
+      },
+      {
+        "sel": "div.mds-ask-panel-header-trail",
+        "x": 40,
+        "right": 144,
+        "w": 104,
+        "maxw": "none",
+        "minw": "auto",
+        "scrollW": 104
+      },
+      {
+        "sel": "div.mds-ask-panel-box",
+        "x": 40,
+        "right": 320,
+        "w": 280,
+        "maxw": "none",
+        "minw": "0px",
+        "scrollW": 278
+      }
+    ],
+    "overflows": []
+  }
+}

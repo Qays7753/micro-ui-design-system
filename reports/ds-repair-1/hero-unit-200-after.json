@@ -1,0 +1,188 @@
+{
+  "chromium": {
+    "390": {
+      "mid": {
+        "100": {
+          "valueW": 138.6,
+          "unitW": 8,
+          "oneLine": true,
+          "cls": "mds-hero-value--hero mds-type-display-hero"
+        },
+        "200": {
+          "valueW": 271.2,
+          "unitW": 16,
+          "oneLine": true,
+          "cls": "mds-hero-value--hero mds-type-display-hero"
+        }
+      },
+      "long": {
+        "100": {
+          "valueW": 200.4,
+          "unitW": 8,
+          "oneLine": true,
+          "cls": "mds-hero-value--hero mds-type-display-hero"
+        },
+        "200": {
+          "valueW": 277,
+          "unitW": 16,
+          "oneLine": true,
+          "cls": "mds-hero-value--lg mds-number-lg"
+        }
+      }
+    },
+    "360": {
+      "mid": {
+        "100": {
+          "valueW": 138.6,
+          "unitW": 8,
+          "oneLine": true,
+          "cls": "mds-hero-value--hero mds-type-display-hero"
+        },
+        "200": {
+          "valueW": 191.6,
+          "unitW": 16,
+          "oneLine": true,
+          "cls": "mds-hero-value--lg mds-number-lg"
+        }
+      },
+      "long": {
+        "100": {
+          "valueW": 200.4,
+          "unitW": 8,
+          "oneLine": true,
+          "cls": "mds-hero-value--hero mds-type-display-hero"
+        },
+        "200": {
+          "valueW": 277,
+          "unitW": 16,
+          "oneLine": false,
+          "cls": "mds-hero-value--lg mds-number-lg"
+        }
+      }
+    },
+    "320": {
+      "mid": {
+        "100": {
+          "valueW": 138.6,
+          "unitW": 8,
+          "oneLine": true,
+          "cls": "mds-hero-value--hero mds-type-display-hero"
+        },
+        "200": {
+          "valueW": 191.6,
+          "unitW": 16,
+          "oneLine": true,
+          "cls": "mds-hero-value--lg mds-number-lg"
+        }
+      },
+      "long": {
+        "100": {
+          "valueW": 200.4,
+          "unitW": 8,
+          "oneLine": true,
+          "cls": "mds-hero-value--hero mds-type-display-hero"
+        },
+        "200": {
+          "valueW": 277,
+          "unitW": 16,
+          "oneLine": false,
+          "cls": "mds-hero-value--lg mds-number-lg"
+        }
+      }
+    }
+  },
+  "webkit": {
+    "390": {
+      "mid": {
+        "100": {
+          "valueW": 136.4,
+          "unitW": 7.8,
+          "oneLine": true,
+          "cls": "mds-hero-value--hero mds-type-display-hero"
+        },
+        "200": {
+          "valueW": 272.7,
+          "unitW": 15.6,
+          "oneLine": true,
+          "cls": "mds-hero-value--hero mds-type-display-hero"
+        }
+      },
+      "long": {
+        "100": {
+          "valueW": 197.2,
+          "unitW": 7.8,
+          "oneLine": true,
+          "cls": "mds-hero-value--hero mds-type-display-hero"
+        },
+        "200": {
+          "valueW": 276,
+          "unitW": 15.6,
+          "oneLine": true,
+          "cls": "mds-hero-value--lg mds-number-lg"
+        }
+      }
+    },
+    "360": {
+      "mid": {
+        "100": {
+          "valueW": 136.4,
+          "unitW": 7.8,
+          "oneLine": true,
+          "cls": "mds-hero-value--hero mds-type-display-hero"
+        },
+        "200": {
+          "valueW": 190.9,
+          "unitW": 15.6,
+          "oneLine": true,
+          "cls": "mds-hero-value--lg mds-number-lg"
+        }
+      },
+      "long": {
+        "100": {
+          "valueW": 197.2,
+          "unitW": 7.8,
+          "oneLine": true,
+          "cls": "mds-hero-value--hero mds-type-display-hero"
+        },
+        "200": {
+          "valueW": 276,
+          "unitW": 15.6,
+          "oneLine": false,
+          "cls": "mds-hero-value--lg mds-number-lg"
+        }
+      }
+    },
+    "320": {
+      "mid": {
+        "100": {
+          "valueW": 136.4,
+          "unitW": 7.8,
+          "oneLine": true,
+          "cls": "mds-hero-value--hero mds-type-display-hero"
+        },
+        "200": {
+          "valueW": 190.9,
+          "unitW": 15.6,
+          "oneLine": true,
+          "cls": "mds-hero-value--lg mds-number-lg"
+        }
+      },
+      "long": {
+        "100": {
+          "valueW": 197.2,
+          "unitW": 7.8,
+          "oneLine": true,
+          "cls": "mds-hero-value--hero mds-type-display-hero"
+        },
+        "200": {
+          "valueW": 276,
+          "unitW": 15.6,
+          "oneLine": false,
+          "cls": "mds-hero-value--lg mds-number-lg"
+        }
+      }
+    }
+  },
+  "problems": [],
+  "out": "/home/z/my-project/repo/reports/ds-repair-1/hero-unit-200-after.json"
+}

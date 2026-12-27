@@ -1,0 +1,51 @@
+{
+ "fonts": {
+  "100": {
+   "panel": {
+    "listCount": 5,
+    "projectsDivider": true,
+    "helpOwnSurface": true,
+    "signoutAlone": true,
+    "separateParents": true,
+    "signoutColor": "rgb(179, 38, 30)",
+    "helpColor": "rgb(16, 23, 25)",
+    "titleToSurface": 8,
+    "singleRowRuns": []
+   },
+   "appSettings": {
+    "aboutList": true,
+    "rows": 3,
+    "divider": true
+   }
+  },
+  "200": {
+   "panel": {
+    "listCount": 5,
+    "projectsDivider": true,
+    "helpOwnSurface": true,
+    "signoutAlone": true,
+    "separateParents": true,
+    "signoutColor": "rgb(179, 38, 30)",
+    "helpColor": "rgb(16, 23, 25)",
+    "titleToSurface": 8,
+    "singleRowRuns": []
+   },
+   "appSettings": {
+    "aboutList": true,
+    "rows": 3,
+    "divider": true
+   }
+  }
+ },
+ "md5": {
+  "100": "5b9ee5d5f930812b7cbf73df00231d62",
+  "200": "44147f2c2082e1ac837cec9cc8b96894"
+ },
+ "shots": [
+  "/home/z/my-project/micro-ui-design-system/reports/conf75-h/h-panel-f100.png",
+  "/home/z/my-project/micro-ui-design-system/reports/conf75-h/h-appsettings-f100.png",
+  "/home/z/my-project/micro-ui-design-system/reports/conf75-h/h-panel-f200.png",
+  "/home/z/my-project/micro-ui-design-system/reports/conf75-h/h-appsettings-f200.png"
+ ],
+ "VERDICT": "PASS"
+}

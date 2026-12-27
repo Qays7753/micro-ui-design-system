@@ -1,0 +1,309 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/product-context-check.py --out /tmp/ds-big-merge-out/product
+[exit 0 after 41.0s]
+
+--- stdout ---
+PASS Read-only replay: baseline Fields reproduces focusable-host gutter defect
+PASS context / business 360 RTL
+PASS context / business renders text and no unintended pending
+PASS context / supplier 360 RTL
+PASS context / supplier renders text and no unintended pending
+PASS context / driver 360 RTL
+PASS context / driver renders text and no unintended pending
+PASS context / reviewer 360 RTL
+PASS context / reviewer renders text and no unintended pending
+PASS context state ready
+PASS context state empty
+PASS context state loading
+PASS context state success
+PASS context state error
+PASS context state rejected
+PASS context state disabled
+PASS context state pending
+PASS context state uncertain
+PASS context state denied
+PASS context state expired
+PASS context state signed-out
+PASS context state conflict
+PASS context connection weak blocks connected mutations
+PASS context connection offline blocks connected mutations
+PASS context connection local blocks connected mutations
+PASS state / remote 360 RTL
+PASS state / remote renders text and no unintended pending
+PASS state / local 360 RTL
+PASS state / local renders text and no unintended pending
+PASS state state ready
+PASS state state empty
+PASS state state loading
+PASS state state success
+PASS state state error
+PASS state state rejected
+PASS state state disabled
+PASS state state pending
+PASS state state uncertain
+PASS state state denied
+PASS state state expired
+PASS state state signed-out
+PASS state state conflict
+PASS state connection weak blocks connected mutations
+PASS state connection offline blocks connected mutations
+PASS state connection local blocks connected mutations
+PASS market / card 360 RTL
+PASS market / card renders text and no unintended pending
+PASS market / editor 360 RTL
+PASS market / editor renders text and no unintended pending
+PASS market / editor-append 360 RTL
+PASS market / editor-append renders text and no unintended pending
+PASS market / search 360 RTL
+PASS market / search renders text and no unintended pending
+PASS market / results 360 RTL
+PASS market / results renders text and no unintended pending
+PASS market / rejected 360 RTL
+PASS market / rejected renders text and no unintended pending
+PASS market / no-media 360 RTL
+PASS market / no-media renders text and no unintended pending
+PASS market state ready
+PASS market state empty
+PASS market state loading
+PASS market state success
+PASS market state error
+PASS market state rejected
+PASS market state disabled
+PASS market state pending
+PASS market state uncertain
+PASS market state denied
+PASS market state expired
+PASS market state signed-out
+PASS market state conflict
+PASS market connection weak blocks connected mutations
+PASS market connection offline blocks connected mutations
+PASS market connection local blocks connected mutations
+PASS delivery / offer 360 RTL
+PASS delivery / offer renders text and no unintended pending
+PASS delivery / request 360 RTL
+PASS delivery / request renders text and no unintended pending
+PASS delivery / tracking 360 RTL
+PASS delivery / tracking renders text and no unintended pending
+PASS delivery / change 360 RTL
+PASS delivery / change renders text and no unintended pending
+PASS delivery / proof 360 RTL
+PASS delivery / proof renders text and no unintended pending
+PASS delivery / return 360 RTL
+PASS delivery / return renders text and no unintended pending
+PASS delivery / driver 360 RTL
+PASS delivery / driver renders text and no unintended pending
+PASS delivery state ready
+PASS delivery state empty
+PASS delivery state loading
+PASS delivery state success
+PASS delivery state error
+PASS delivery state rejected
+PASS delivery state disabled
+PASS delivery state pending
+PASS delivery state uncertain
+PASS delivery state denied
+PASS delivery state expired
+PASS delivery state signed-out
+PASS delivery state conflict
+PASS delivery connection weak blocks connected mutations
+PASS delivery connection offline blocks connected mutations
+PASS delivery connection local blocks connected mutations
+PASS assistant / chat 360 RTL
+PASS assistant / chat renders text and no unintended pending
+PASS assistant / reading 360 RTL
+PASS assistant / reading renders text and no unintended pending
+PASS assistant / fill 360 RTL
+PASS assistant / fill renders text and no unintended pending
+PASS assistant / actions 360 RTL
+PASS assistant / actions renders text and no unintended pending
+PASS assistant / searching 360 RTL
+PASS assistant / searching renders text and no unintended pending
+PASS assistant / expired-actions 360 RTL
+PASS assistant / expired-actions renders text and no unintended pending
+PASS assistant / driver 360 RTL
+PASS assistant / driver renders text and no unintended pending
+PASS assistant / proposal 360 RTL
+PASS assistant / proposal renders text and no unintended pending
+PASS assistant / retry 360 RTL
+PASS assistant / retry renders text and no unintended pending
+PASS assistant state ready
+PASS assistant state empty
+PASS assistant state loading
+PASS assistant state success
+PASS assistant state error
+PASS assistant state rejected
+PASS assistant state disabled
+PASS assistant state pending
+PASS assistant state uncertain
+PASS assistant state denied
+PASS assistant state expired
+PASS assistant state signed-out
+PASS assistant state conflict
+PASS assistant connection weak blocks connected mutations
+PASS assistant connection offline blocks connected mutations
+PASS assistant connection local blocks connected mutations
+PASS review / listing 360 RTL
+PASS review / listing renders text and no unintended pending
+PASS review / report 360 RTL
+PASS review / report renders text and no unintended pending
+PASS review / flag 360 RTL
+PASS review / flag renders text and no unintended pending
+PASS review / driver-application 360 RTL
+PASS review / driver-application renders text and no unintended pending
+PASS review / queue 360 RTL
+PASS review / queue renders text and no unintended pending
+PASS review state ready
+PASS review state empty
+PASS review state loading
+PASS review state success
+PASS review state error
+PASS review state rejected
+PASS review state disabled
+PASS review state pending
+PASS review state uncertain
+PASS review state denied
+PASS review state expired
+PASS review state signed-out
+PASS review state conflict
+PASS review connection weak blocks connected mutations
+PASS review connection offline blocks connected mutations
+PASS review connection local blocks connected mutations
+PASS manage / operations 360 RTL
+PASS manage / operations renders text and no unintended pending
+PASS manage / form-only 360 RTL
+PASS manage / form-only renders text and no unintended pending
+PASS manage state ready
+PASS manage state empty
+PASS manage state loading
+PASS manage state success
+PASS manage state error
+PASS manage state rejected
+PASS manage state disabled
+PASS manage state pending
+PASS manage state uncertain
+PASS manage state denied
+PASS manage state expired
+PASS manage state signed-out
+PASS manage state conflict
+PASS manage connection weak blocks connected mutations
+PASS manage connection offline blocks connected mutations
+PASS manage connection local blocks connected mutations
+PASS Driver gets Delivery/Ask only even when fixture offers all four
+PASS Navigation intent is scoped and has no implicit role union
+PASS Repeat mount reuses one owner
+PASS Context change is pending, old scope remains until acknowledged
+PASS Context response with target id but wrong workspace/role is rejected
+PASS Exact approved target context can resolve
+PASS Switched driver360
+PASS Role name grants neither data nor commands
+PASS Signed-out unified access intent works without former workspace
+PASS R-D11: no storage action renders in any destination even with a legacy grant
+PASS R-D11: legacy local-saved phase renders as uncertain with no success claim
+PASS R-D11: offline disables connected actions in C08
+PASS Unknown state/connection fail closed
+PASS R-D11: local connection disables submit in C14 (Online-only)
+PASS Existing Carousel actually navigates source images
+PASS Carousel previous restores index and availability
+PASS Unsafe image URL is replaced by explicit unavailable UI
+PASS Image failure gets a readable fallback
+PASS Opening a report form is an intent; final submission owns confirmation
+PASS Price input isolates numbers and shows its explicit unit
+PASS Known zero stays a number, not a missing price
+PASS Required fields validated without opening confirmation or losing zero
+PASS Same-scope refresh preserves draft, focus and caret
+PASS Local selected image previews without upload
+PASS Publish confirmation opens with current scope
+PASS Cancel leaves draft/files and emits nothing
+PASS Confirmed publish emits raw values/files once and remains pending
+PASS Error acknowledgement preserves draft and allows explicit correction
+PASS Scope switch revokes local files and old draft, rejects late response
+PASS Driver addresses and contact are not rendered
+PASS Hidden addresses do not leak through prefilled request inputs
+PASS Proposed change remains a request; both parties/data unchanged
+PASS Host-required proof is checked before sensitive intent
+PASS Offer revision update invalidates open confirmation and restores page
+PASS New price confirmation emits new revision only, no financial instruction
+PASS Repeated pending tap cannot send twice
+PASS Ask messages are plain text and cannot inject markup
+PASS AI proposal cannot bypass missing grant
+PASS Ask action requires separate confirmation
+PASS Ask execute carries proposal id/revision, not inferred text command
+PASS Late Ask response and detached action do not reach new role/workspace
+PASS Expired session purges messages and draft
+PASS New session never recovers old sensitive draft
+PASS Retry references the failed message and waits for acknowledgement
+PASS market mismatched response context hides private data
+PASS delivery mismatched response context hides private data
+PASS assistant mismatched response context hides private data
+PASS review mismatched response context hides private data
+PASS manage mismatched response context hides private data
+PASS Review evidence is gated independently from queue visibility
+PASS Required review reason cannot be skipped
+PASS Review rejection is confirmed intent, not automatic removal
+PASS Driver cannot access market private/admin data even with injected grants
+PASS Driver cannot access review private/admin data even with injected grants
+PASS Driver cannot access manage private/admin data even with injected grants
+PASS Driver can report in Delivery with an explicit report grant
+PASS Manage renders host rows with type as text, unit and dates
+PASS Manage summary shows host-passed values verbatim, never computed
+PASS Manage missing unit stays explicitly undefined, never invented
+PASS Manage required fields validated before any confirmation or intent
+PASS Manage add-operation needs explicit confirmation
+PASS Manage submit waits for host: loading button, disabled, no success
+PASS Manage pending blocks repeat submit and local clear
+PASS Manage host failure keeps values and offers explicit retry
+PASS Manage retry resends the same values as a new pending intent
+PASS Manage success appears only after host resolve and records the operation
+PASS Manage form is cleared after acknowledged success
+PASS Manage offline disables submit with an explicit online-only note
+PASS Manage with no operations keeps the entry form and an honest empty line
+PASS Results rows render host fields as text with unit and status
+PASS Results optional image is a bounded thumb; absent image renders none
+PASS Results image load failure falls back to a stable placeholder
+PASS Unsafe result image URL becomes a stable placeholder, not an img
+PASS Results state no-ads is distinct and names the source
+PASS Results state no-results names this search, not the source
+PASS Results read failure shows retry only when the host grants it
+PASS Results retry is a host intent, never an automatic refetch
+PASS Queue renders three typed items in exact host order as visible text
+PASS Selecting a queue item emits an id intent and decides nothing
+PASS Host resolve reuses the existing C12 item as the details view
+PASS Queue empty state is the shared honest empty phase
+PASS Queue read failure offers host retry without rendering the list
+PASS Correcting one field preserves remaining validation message references
+PASS Last correction clears the shared validation notice
+PASS Different record in same workspace starts its own draft
+PASS Different record revokes previous attachments instead of transferring them
+PASS New-record publication contains only new-record input/files
+PASS Different form mode does not inherit a same-record note
+PASS Same draft owner retains edits across revision updates
+PASS Explicit new conversation key clears old composer in same workspace
+PASS Revoking address visibility clears previously prefilled address inputs
+PASS Hidden cleared addresses cannot be submitted as an old draft
+PASS Existing Fields owns shell tap focus
+PASS Invalid attachment is rejected without an upload or sensitive intent
+PASS Destroy revokes attachment URLs and disconnects Fields
+PASS Keyboard focus remains inside confirmation
+PASS Escape cancels without command and returns focus
+PASS Keyboard Enter confirms once after close
+PASS Ask source without preview styles360
+PASS Reduced motion is inherited by existing controls
+PASS Second instance pending does not lock first
+PASS Destroyed instance rejects late resolution and releases content
+PASS Normal motion waits for actual close before command
+PASS Normal motion yields exactly one confirmed intent and unlocks page
+PASS Destroy during animated confirmation cancels command, overlay and locks
+PASS market targeted320 RTL
+PASS delivery targeted320 RTL
+PASS assistant targeted320 RTL
+PASS context targeted320 RTL
+PASS market targeted320 RTL
+PASS review targeted320 RTL
+PASS manage targeted320 RTL
+PASS Media directional360 LTR
+PASS LTR media navigation preserves logical index
+PASS Ask directional360 LTR
+PASS No browser exceptions or failed resources
+Product context: 301 PASS / 0 FAIL
+
+--- stderr ---
+(empty)

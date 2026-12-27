@@ -1,0 +1,178 @@
+{
+ "tag": "before",
+ "url": "http://127.0.0.1:44947/micro-ui-design-system/",
+ "engines": {
+  "chromium": {
+   "f100:owner": {
+    "radios": [
+     {
+      "label": "من مالي الشخصي",
+      "gap": 0
+     },
+     {
+      "label": "مبلغ مستدان من شخص",
+      "gap": 0
+     }
+    ],
+    "checkboxes": [],
+    "controlTextMargin": "0px"
+   },
+   "f100:expense": {
+    "radios": [
+     {
+      "label": "مدفوع بالكامل",
+      "gap": 0
+     },
+     {
+      "label": "آجل",
+      "gap": 0
+     },
+     {
+      "label": "مدفوع جزئياً",
+      "gap": 0
+     }
+    ],
+    "checkboxes": [],
+    "controlTextMargin": "0px"
+   },
+   "f100:collect_pay": {
+    "radios": [],
+    "checkboxes": [
+     {
+      "label": "مستحق سابقلا يؤثر على ربح ال",
+      "gap": 0
+     }
+    ],
+    "controlTextMargin": "0px"
+   },
+   "f200:owner": {
+    "radios": [
+     {
+      "label": "من مالي الشخصي",
+      "gap": 0
+     },
+     {
+      "label": "مبلغ مستدان من شخص",
+      "gap": 0
+     }
+    ],
+    "checkboxes": [],
+    "controlTextMargin": "0px"
+   },
+   "f200:expense": {
+    "radios": [
+     {
+      "label": "مدفوع بالكامل",
+      "gap": 0
+     },
+     {
+      "label": "آجل",
+      "gap": 0
+     },
+     {
+      "label": "مدفوع جزئياً",
+      "gap": 0
+     }
+    ],
+    "checkboxes": [],
+    "controlTextMargin": "0px"
+   },
+   "f200:collect_pay": {
+    "radios": [],
+    "checkboxes": [
+     {
+      "label": "مستحق سابقلا يؤثر على ربح ال",
+      "gap": 0
+     }
+    ],
+    "controlTextMargin": "0px"
+   }
+  },
+  "webkit": {
+   "f100:owner": {
+    "radios": [
+     {
+      "label": "من مالي الشخصي",
+      "gap": 0
+     },
+     {
+      "label": "مبلغ مستدان من شخص",
+      "gap": 0
+     }
+    ],
+    "checkboxes": [],
+    "controlTextMargin": "0px"
+   },
+   "f100:expense": {
+    "radios": [
+     {
+      "label": "مدفوع بالكامل",
+      "gap": 0
+     },
+     {
+      "label": "آجل",
+      "gap": 0
+     },
+     {
+      "label": "مدفوع جزئياً",
+      "gap": 0
+     }
+    ],
+    "checkboxes": [],
+    "controlTextMargin": "0px"
+   },
+   "f100:collect_pay": {
+    "radios": [],
+    "checkboxes": [
+     {
+      "label": "مستحق سابقلا يؤثر على ربح ال",
+      "gap": 0
+     }
+    ],
+    "controlTextMargin": "0px"
+   },
+   "f200:owner": {
+    "radios": [
+     {
+      "label": "من مالي الشخصي",
+      "gap": 0
+     },
+     {
+      "label": "مبلغ مستدان من شخص",
+      "gap": 0
+     }
+    ],
+    "checkboxes": [],
+    "controlTextMargin": "0px"
+   },
+   "f200:expense": {
+    "radios": [
+     {
+      "label": "مدفوع بالكامل",
+      "gap": 0
+     },
+     {
+      "label": "آجل",
+      "gap": 0
+     },
+     {
+      "label": "مدفوع جزئياً",
+      "gap": 0
+     }
+    ],
+    "checkboxes": [],
+    "controlTextMargin": "0px"
+   },
+   "f200:collect_pay": {
+    "radios": [],
+    "checkboxes": [
+     {
+      "label": "مستحق سابقلا يؤثر على ربح ال",
+      "gap": 0
+     }
+    ],
+    "controlTextMargin": "0px"
+   }
+  }
+ }
+}

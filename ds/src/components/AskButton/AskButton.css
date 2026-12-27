@@ -1,0 +1,116 @@
+/*
+ * AskButton.css — MAIN-SCREENS-1.1 §1.2 (the bar tile form) + MICRO-R6/
+ * القرار 93: the mark is MicroLogo itself. Every value is a token
+ * reference; no raw hex/px/ms in this file (ds-raw-values).
+ *
+ * القرار 78(أ): the VISIBLE mark is the Micro LOGO ALONE — no box, no
+ * background, no border — filling the adjacent notifications tile's own
+ * box: size.ask-button (40) riding the SAME real 48 touch zone
+ * (size.touch-min) as before. The face span keeps the 40 box only as
+ * the layout/capability frame (the labeled capsule's own paddings live
+ * on it); it paints NOTHING.
+ *
+ * MICRO-R6 §5: the press shrink (0.96) is GONE from this button alone —
+ * the `press` motion is the touch's reply here, so the two must never
+ * meet. The touched control itself still answers: the ROOT 48-zone
+ * flashes surface-pressed exactly like IconButton's zone (23.2,
+ * ds-states: the pressed element is never silent to the touch).
+ *
+ * MICRO-R6 §8: the unread dot is MicroLogo's own (unread prop) —
+ * `.mds-ask-dot` is deleted from here so the dot is never drawn twice.
+ */
+
+.mds-ask-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--mds-size-touch-min);
+  min-width: var(--mds-size-touch-min);
+  margin: 0;
+  /* The tile is 40; the padding pair makes the ZONE the full 48. */
+  padding: var(--mds-space-4);
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* القرار 78(أ): the bare logo's frame — 40 (the bell tile's own box,
+   size.bar-button) riding the real 48 zone (space-4 × 2 padding, the
+   owner's 2026-12-06 actual-touch ruling). NO surface fill, NO hairline
+   edge, NO radius: the logo paints alone (the old interim tile is
+   gone); the face stays the labeled capsule's own layout box. r6 §5:
+   the press scale left with the face's transition — the press motion
+   owns the reply now. */
+.mds-ask-face {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  height: var(--mds-size-bar-button);
+  min-width: var(--mds-size-bar-button);
+  padding-inline: 0;
+  background-color: transparent;
+}
+
+/* القرار 78(أ) + r6 §4: the MicroLogo FILLS the bell tile's own 40 box —
+   «الشعار يملأ ذلك الصندوق» — at size.ask-button. The rule keeps the
+   svg at the tile's own 40 box whatever a host's CSS drags in (the
+   logo's own attributes already carry the same size). */
+.mds-ask-face svg {
+  width: var(--mds-size-bar-button);
+  height: var(--mds-size-bar-button);
+  flex: none;
+}
+
+/* The «اسأل» capsule (§2-2): height 40, start padding 8, end 12 — the
+   tile stays exactly 40×40 unlabeled (ق1 §2). */
+.mds-ask-button[data-ds-ask-labeled] .mds-ask-face {
+  padding-inline: var(--mds-space-8) var(--mds-space-12);
+}
+
+/* Press ح02 (23.2): the TOUCHED CONTROL ITSELF answers — the ROOT
+   48-zone flashes surface-pressed. r6 §5: NO scale on this button
+   alone — the press motion (MicroLogo 'press') is the reply, and the
+   two must never meet. */
+.mds-ask-button:active,
+.mds-ask-button[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* Focus ring (23.2): :focus-visible only. */
+.mds-ask-button:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: var(--mds-border-focus-ring-offset);
+}
+
+/* The label: label-strong in text-primary, one line (§2-2). */
+.mds-ask-label {
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  color: var(--mds-color-text-primary);
+  white-space: nowrap;
+}
+
+/* Disabled (23.24(15)): the symbol dims; no motion, no fill. */
+.mds-ask-button:disabled {
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
+}
+
+.mds-ask-button:disabled:active,
+.mds-ask-button:disabled[data-pressed] {
+  background-color: transparent;
+}
+
+/* 23.14: reduced motion turns every movement into a fade — nothing of
+   the press's own remains here (the scale left with r6 §5), and
+   MicroLogo carries its own reduced forms. */
+@media (prefers-reduced-motion: reduce) {
+  .mds-ask-face {
+    transition: none;
+  }
+}

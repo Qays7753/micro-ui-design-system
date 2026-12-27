@@ -1,0 +1,54 @@
+{
+  "chromium": [
+    {
+      "amtW": 42,
+      "amtDx": 0,
+      "moneyW": 42,
+      "textW": 208
+    },
+    {
+      "amtW": 52,
+      "amtDx": 0,
+      "moneyW": 52,
+      "textW": 198
+    },
+    {
+      "amtW": 42,
+      "amtDx": 0,
+      "moneyW": 42,
+      "textW": 208
+    },
+    {
+      "amtW": 52,
+      "amtDx": 0,
+      "moneyW": 52,
+      "textW": 198
+    }
+  ],
+  "webkit": [
+    {
+      "amtW": 41,
+      "amtDx": 0,
+      "moneyW": 41,
+      "textW": 209
+    },
+    {
+      "amtW": 50,
+      "amtDx": 0,
+      "moneyW": 50,
+      "textW": 200
+    },
+    {
+      "amtW": 41,
+      "amtDx": 0,
+      "moneyW": 41,
+      "textW": 209
+    },
+    {
+      "amtW": 50,
+      "amtDx": 0,
+      "moneyW": 50,
+      "textW": 200
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/build-ui-system-showcase-standalone.py --check
+[exit 0 after 0.4s]
+
+--- stdout ---
+ICON CHECK OK: 24 رمزًا يطابق أصول assets/icons (المحتوى وfill)
+CHECK OK: standalone.html مطابق لإعادة التوليد بايت-ببايت
+
+--- stderr ---
+(empty)

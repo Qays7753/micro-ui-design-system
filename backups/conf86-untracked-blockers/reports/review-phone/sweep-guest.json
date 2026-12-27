@@ -1,0 +1,3544 @@
+[
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "market",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 105
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 250
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 115
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "marketCategory",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "marketResults",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "marketListing",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "صواني تغليف مفرغة الهواء — ع",
+     "cls": "mds-listing-card-title",
+     "over": 174
+    },
+    {
+     "t": "شرنك تغليف شفاف 50 سم — رول ",
+     "cls": "mds-listing-card-title",
+     "over": 163
+    },
+    {
+     "t": "ملصقات مطبوعة باركود — رول 1",
+     "cls": "mds-listing-card-title",
+     "over": 175
+    },
+    {
+     "t": "أكياس كرتون للمعمول — رزمة 5",
+     "cls": "mds-listing-card-title",
+     "over": 152
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "usageChoice",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "quickProject",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "market",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 126
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 289
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 140
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "marketCategory",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "marketResults",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "marketListing",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "صواني تغليف مفرغة الهواء — ع",
+     "cls": "mds-listing-card-title",
+     "over": 174
+    },
+    {
+     "t": "شرنك تغليف شفاف 50 سم — رول ",
+     "cls": "mds-listing-card-title",
+     "over": 163
+    },
+    {
+     "t": "ملصقات مطبوعة باركود — رول 1",
+     "cls": "mds-listing-card-title",
+     "over": 175
+    },
+    {
+     "t": "أكياس كرتون للمعمول — رزمة 5",
+     "cls": "mds-listing-card-title",
+     "over": 152
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "usageChoice",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "quickProject",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "market",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 166
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 356
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 181
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "marketCategory",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 12
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "marketResults",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "marketListing",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "صواني تغليف مفرغة الهواء — ع",
+     "cls": "mds-listing-card-title",
+     "over": 174
+    },
+    {
+     "t": "شرنك تغليف شفاف 50 سم — رول ",
+     "cls": "mds-listing-card-title",
+     "over": 163
+    },
+    {
+     "t": "ملصقات مطبوعة باركود — رول 1",
+     "cls": "mds-listing-card-title",
+     "over": 175
+    },
+    {
+     "t": "أكياس كرتون للمعمول — رزمة 5",
+     "cls": "mds-listing-card-title",
+     "over": 152
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "usageChoice",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "quickProject",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "market",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 305
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 593
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 327
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 2,
+     "nTiles": 3,
+     "template": "repeat(2, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 2,
+     "nTiles": 8,
+     "template": "repeat(2, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "marketCategory",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 55
+    },
+    {
+     "t": "يوصّل إلى",
+     "cls": "mds-filter-cell-name-text",
+     "over": 14
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "marketResults",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "يوصّل إلى",
+     "cls": "mds-filter-cell-name-text",
+     "over": 14
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "marketListing",
+  "reached": true,
+  "flagged": true,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [
+    {
+     "t": "السابق",
+     "cls": "mds-gallery-nav",
+     "over": 34
+    },
+    {
+     "t": "التالي",
+     "cls": "mds-gallery-nav",
+     "over": 10
+    }
+   ],
+   "ellipsized": [
+    {
+     "t": "صواني تغليف مفرغة الهواء — ع",
+     "cls": "mds-listing-card-title",
+     "over": 443
+    },
+    {
+     "t": "شرنك تغليف شفاف 50 سم — رول ",
+     "cls": "mds-listing-card-title",
+     "over": 423
+    },
+    {
+     "t": "ملصقات مطبوعة باركود — رول 1",
+     "cls": "mds-listing-card-title",
+     "over": 447
+    },
+    {
+     "t": "أكياس كرتون للمعمول — رزمة 5",
+     "cls": "mds-listing-card-title",
+     "over": 398
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "usageChoice",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "quickProject",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "market",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 105
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 250
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 115
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "marketCategory",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "marketResults",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "marketListing",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "صواني تغليف مفرغة الهواء — ع",
+     "cls": "mds-listing-card-title",
+     "over": 174
+    },
+    {
+     "t": "شرنك تغليف شفاف 50 سم — رول ",
+     "cls": "mds-listing-card-title",
+     "over": 163
+    },
+    {
+     "t": "ملصقات مطبوعة باركود — رول 1",
+     "cls": "mds-listing-card-title",
+     "over": 175
+    },
+    {
+     "t": "أكياس كرتون للمعمول — رزمة 5",
+     "cls": "mds-listing-card-title",
+     "over": 152
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "usageChoice",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "quickProject",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "market",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 126
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 289
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 140
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "marketCategory",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "marketResults",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "marketListing",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "صواني تغليف مفرغة الهواء — ع",
+     "cls": "mds-listing-card-title",
+     "over": 174
+    },
+    {
+     "t": "شرنك تغليف شفاف 50 سم — رول ",
+     "cls": "mds-listing-card-title",
+     "over": 163
+    },
+    {
+     "t": "ملصقات مطبوعة باركود — رول 1",
+     "cls": "mds-listing-card-title",
+     "over": 175
+    },
+    {
+     "t": "أكياس كرتون للمعمول — رزمة 5",
+     "cls": "mds-listing-card-title",
+     "over": 152
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "usageChoice",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "quickProject",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "market",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 166
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 356
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 181
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "marketCategory",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 14
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "marketResults",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "marketListing",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "صواني تغليف مفرغة الهواء — ع",
+     "cls": "mds-listing-card-title",
+     "over": 174
+    },
+    {
+     "t": "شرنك تغليف شفاف 50 سم — رول ",
+     "cls": "mds-listing-card-title",
+     "over": 163
+    },
+    {
+     "t": "ملصقات مطبوعة باركود — رول 1",
+     "cls": "mds-listing-card-title",
+     "over": 175
+    },
+    {
+     "t": "أكياس كرتون للمعمول — رزمة 5",
+     "cls": "mds-listing-card-title",
+     "over": 152
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "usageChoice",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "quickProject",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "market",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 305
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 593
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 327
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 2,
+     "nTiles": 3,
+     "template": "repeat(2, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 2,
+     "nTiles": 8,
+     "template": "repeat(2, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "marketCategory",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 57
+    },
+    {
+     "t": "يوصّل إلى",
+     "cls": "mds-filter-cell-name-text",
+     "over": 16
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "marketResults",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "يوصّل إلى",
+     "cls": "mds-filter-cell-name-text",
+     "over": 16
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    },
+    {
+     "t": "صنع في الأردن",
+     "cls": "mds-status-badge-label",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "marketListing",
+  "reached": true,
+  "flagged": true,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [
+    {
+     "t": "السابق",
+     "cls": "mds-gallery-nav",
+     "over": 34
+    },
+    {
+     "t": "التالي",
+     "cls": "mds-gallery-nav",
+     "over": 10
+    }
+   ],
+   "ellipsized": [
+    {
+     "t": "صواني تغليف مفرغة الهواء — ع",
+     "cls": "mds-listing-card-title",
+     "over": 443
+    },
+    {
+     "t": "شرنك تغليف شفاف 50 سم — رول ",
+     "cls": "mds-listing-card-title",
+     "over": 423
+    },
+    {
+     "t": "ملصقات مطبوعة باركود — رول 1",
+     "cls": "mds-listing-card-title",
+     "over": 447
+    },
+    {
+     "t": "أكياس كرتون للمعمول — رزمة 5",
+     "cls": "mds-listing-card-title",
+     "over": 398
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "usageChoice",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "chromium",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "quickProject",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "market",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 103
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 247
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 114
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "marketCategory",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "marketResults",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "marketListing",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "صواني تغليف مفرغة الهواء — ع",
+     "cls": "mds-listing-card-title",
+     "over": 172
+    },
+    {
+     "t": "شرنك تغليف شفاف 50 سم — رول ",
+     "cls": "mds-listing-card-title",
+     "over": 161
+    },
+    {
+     "t": "ملصقات مطبوعة باركود — رول 1",
+     "cls": "mds-listing-card-title",
+     "over": 175
+    },
+    {
+     "t": "أكياس كرتون للمعمول — رزمة 5",
+     "cls": "mds-listing-card-title",
+     "over": 150
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "usageChoice",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 100,
+  "screen": "quickProject",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "market",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 132
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 298
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 146
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "marketCategory",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "marketResults",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "marketListing",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "صواني تغليف مفرغة الهواء — ع",
+     "cls": "mds-listing-card-title",
+     "over": 172
+    },
+    {
+     "t": "شرنك تغليف شفاف 50 سم — رول ",
+     "cls": "mds-listing-card-title",
+     "over": 161
+    },
+    {
+     "t": "ملصقات مطبوعة باركود — رول 1",
+     "cls": "mds-listing-card-title",
+     "over": 175
+    },
+    {
+     "t": "أكياس كرتون للمعمول — رزمة 5",
+     "cls": "mds-listing-card-title",
+     "over": 150
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "usageChoice",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 115,
+  "screen": "quickProject",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "market",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 162
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 349
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 177
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "marketCategory",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 9
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "marketResults",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "marketListing",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "صواني تغليف مفرغة الهواء — ع",
+     "cls": "mds-listing-card-title",
+     "over": 172
+    },
+    {
+     "t": "شرنك تغليف شفاف 50 سم — رول ",
+     "cls": "mds-listing-card-title",
+     "over": 161
+    },
+    {
+     "t": "ملصقات مطبوعة باركود — رول 1",
+     "cls": "mds-listing-card-title",
+     "over": 175
+    },
+    {
+     "t": "أكياس كرتون للمعمول — رزمة 5",
+     "cls": "mds-listing-card-title",
+     "over": 150
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "usageChoice",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 130,
+  "screen": "quickProject",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "market",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 301
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 589
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 324
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 2,
+     "nTiles": 3,
+     "template": "repeat(2, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 2,
+     "nTiles": 8,
+     "template": "repeat(2, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "marketCategory",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 56
+    },
+    {
+     "t": "يوصّل إلى",
+     "cls": "mds-filter-cell-name-text",
+     "over": 14
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "marketResults",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "يوصّل إلى",
+     "cls": "mds-filter-cell-name-text",
+     "over": 14
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "marketListing",
+  "reached": true,
+  "flagged": true,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [
+    {
+     "t": "السابق",
+     "cls": "mds-gallery-nav",
+     "over": 34
+    },
+    {
+     "t": "التالي",
+     "cls": "mds-gallery-nav",
+     "over": 10
+    }
+   ],
+   "ellipsized": [
+    {
+     "t": "صواني تغليف مفرغة الهواء — ع",
+     "cls": "mds-listing-card-title",
+     "over": 440
+    },
+    {
+     "t": "شرنك تغليف شفاف 50 سم — رول ",
+     "cls": "mds-listing-card-title",
+     "over": 419
+    },
+    {
+     "t": "ملصقات مطبوعة باركود — رول 1",
+     "cls": "mds-listing-card-title",
+     "over": 445
+    },
+    {
+     "t": "أكياس كرتون للمعمول — رزمة 5",
+     "cls": "mds-listing-card-title",
+     "over": 396
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "usageChoice",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v390",
+  "font": 200,
+  "screen": "quickProject",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 390,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "market",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 103
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 247
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 114
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "marketCategory",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "marketResults",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "marketListing",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "صواني تغليف مفرغة الهواء — ع",
+     "cls": "mds-listing-card-title",
+     "over": 172
+    },
+    {
+     "t": "شرنك تغليف شفاف 50 سم — رول ",
+     "cls": "mds-listing-card-title",
+     "over": 161
+    },
+    {
+     "t": "ملصقات مطبوعة باركود — رول 1",
+     "cls": "mds-listing-card-title",
+     "over": 175
+    },
+    {
+     "t": "أكياس كرتون للمعمول — رزمة 5",
+     "cls": "mds-listing-card-title",
+     "over": 150
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "usageChoice",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 100,
+  "screen": "quickProject",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "market",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 132
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 298
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 146
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "marketCategory",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 2
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "marketResults",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "marketListing",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "صواني تغليف مفرغة الهواء — ع",
+     "cls": "mds-listing-card-title",
+     "over": 172
+    },
+    {
+     "t": "شرنك تغليف شفاف 50 سم — رول ",
+     "cls": "mds-listing-card-title",
+     "over": 161
+    },
+    {
+     "t": "ملصقات مطبوعة باركود — رول 1",
+     "cls": "mds-listing-card-title",
+     "over": 175
+    },
+    {
+     "t": "أكياس كرتون للمعمول — رزمة 5",
+     "cls": "mds-listing-card-title",
+     "over": 150
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "usageChoice",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 115,
+  "screen": "quickProject",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "market",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 162
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 349
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 177
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 3,
+     "nTiles": 3,
+     "template": "repeat(3, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 4,
+     "nTiles": 8,
+     "template": "repeat(4, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "marketCategory",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 11
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "marketResults",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 2,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "marketListing",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "صواني تغليف مفرغة الهواء — ع",
+     "cls": "mds-listing-card-title",
+     "over": 172
+    },
+    {
+     "t": "شرنك تغليف شفاف 50 سم — رول ",
+     "cls": "mds-listing-card-title",
+     "over": 161
+    },
+    {
+     "t": "ملصقات مطبوعة باركود — رول 1",
+     "cls": "mds-listing-card-title",
+     "over": 175
+    },
+    {
+     "t": "أكياس كرتون للمعمول — رزمة 5",
+     "cls": "mds-listing-card-title",
+     "over": 150
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "usageChoice",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 130,
+  "screen": "quickProject",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "market",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "تمر مجهول ممتاز — كرتونة 10 ",
+     "cls": "mds-listing-card-title",
+     "over": 301
+    },
+    {
+     "t": "كراتين شحن مضلعة 40×30 سم — ",
+     "cls": "mds-listing-card-title",
+     "over": 589
+    },
+    {
+     "t": "قوالب إسمنتية مفرغة — متر مك",
+     "cls": "mds-listing-card-title",
+     "over": 324
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "qa-rows1",
+     "columns": 2,
+     "nTiles": 3,
+     "template": "repeat(2, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "qa-rows2",
+     "columns": 2,
+     "nTiles": 8,
+     "template": "repeat(2, minmax(0px, 1fr))",
+     "expect": "ok"
+    },
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "marketCategory",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "القسم الفرعي",
+     "cls": "mds-filter-cell-name-text",
+     "over": 58
+    },
+    {
+     "t": "يوصّل إلى",
+     "cls": "mds-filter-cell-name-text",
+     "over": 16
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 5,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "marketResults",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [
+    {
+     "t": "يوصّل إلى",
+     "cls": "mds-filter-cell-name-text",
+     "over": 16
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [
+    {
+     "kind": "market-cards",
+     "columns": 1,
+     "nTiles": 19,
+     "expect": "ok"
+    }
+   ],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "marketListing",
+  "reached": true,
+  "flagged": true,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [
+    {
+     "t": "السابق",
+     "cls": "mds-gallery-nav",
+     "over": 34
+    },
+    {
+     "t": "التالي",
+     "cls": "mds-gallery-nav",
+     "over": 10
+    }
+   ],
+   "ellipsized": [
+    {
+     "t": "صواني تغليف مفرغة الهواء — ع",
+     "cls": "mds-listing-card-title",
+     "over": 440
+    },
+    {
+     "t": "شرنك تغليف شفاف 50 سم — رول ",
+     "cls": "mds-listing-card-title",
+     "over": 419
+    },
+    {
+     "t": "ملصقات مطبوعة باركود — رول 1",
+     "cls": "mds-listing-card-title",
+     "over": 445
+    },
+    {
+     "t": "أكياس كرتون للمعمول — رزمة 5",
+     "cls": "mds-listing-card-title",
+     "over": 396
+    }
+   ],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "usageChoice",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ },
+ {
+  "role": "guest",
+  "engine": "webkit",
+  "viewport": "v384",
+  "font": 200,
+  "screen": "quickProject",
+  "reached": true,
+  "flagged": false,
+  "data": {
+   "vw": 384,
+   "sx": 0,
+   "hscrollDoc": 0,
+   "hscrollBody": 0,
+   "sheetOpen": false,
+   "clipped": [],
+   "ellipsized": [],
+   "smallTargets": [],
+   "offscreen": [],
+   "grids": [],
+   "tinyTargets": []
+  }
+ }
+]

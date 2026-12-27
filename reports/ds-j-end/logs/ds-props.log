@@ -1,0 +1,3 @@
+PASS ds-props/banned-aliases | no aliases among ['backgroundColor', 'color', 'height', 'kind', 'onClick', 'onLongTap', 'onTap', 'onTouchTap', 'padding', 'pressDelay', 'textColor', 'type', 'width']
+PASS ds-props/unified | 633 component files, every prop unified or passthrough
+total: 2 ok, 0 failed

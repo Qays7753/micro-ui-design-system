@@ -1,0 +1,24 @@
+{
+  "chromium": {
+    "hasDialog": true,
+    "ariaLabel": "حذف الحركة؟",
+    "centeredTitle": "حذف الحركة؟",
+    "sheetTitleText": null,
+    "paintedTwice": 1,
+    "handle": true,
+    "closeButton": true,
+    "backFocused": false
+  },
+  "webkit": {
+    "hasDialog": true,
+    "ariaLabel": "حذف الحركة؟",
+    "centeredTitle": "حذف الحركة؟",
+    "sheetTitleText": null,
+    "paintedTwice": 1,
+    "handle": true,
+    "closeButton": true,
+    "backFocused": false
+  },
+  "problems": [],
+  "out": "/home/z/my-project/repo/reports/ds-repair-1/confirm-once-after.json"
+}

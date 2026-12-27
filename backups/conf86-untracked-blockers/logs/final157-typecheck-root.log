@@ -1,0 +1,4 @@
+
+> @micro/ui@0.3.0 typecheck
+> tsc -p tools/package/tsconfig.json --noEmit
+

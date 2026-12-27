@@ -1,0 +1,168 @@
+{
+ "chromium": {
+  "360x780@100%": {
+   "barBottom": 56,
+   "gridTop": 92,
+   "gapBarToGrid": 36,
+   "firstOrderTop": 481,
+   "switcherH": 48,
+   "tiles": [
+    48,
+    48,
+    48,
+    48,
+    48
+   ],
+   "hOverflow": 0,
+   "switcherWrapped": "wrap"
+  },
+  "360x780@200%": {
+   "barBottom": 63,
+   "gridTop": 151,
+   "gapBarToGrid": 88,
+   "firstOrderTop": 618,
+   "switcherH": 100,
+   "tiles": [
+    48,
+    48,
+    48,
+    48,
+    48
+   ],
+   "hOverflow": 0,
+   "switcherWrapped": "wrap"
+  },
+  "390x844@100%": {
+   "barBottom": 56,
+   "gridTop": 92,
+   "gapBarToGrid": 36,
+   "firstOrderTop": 481,
+   "switcherH": 48,
+   "tiles": [
+    48,
+    48,
+    48,
+    48,
+    48
+   ],
+   "hOverflow": 0,
+   "switcherWrapped": "wrap"
+  },
+  "390x844@200%": {
+   "barBottom": 63,
+   "gridTop": 99,
+   "gapBarToGrid": 36,
+   "firstOrderTop": 566,
+   "switcherH": 48,
+   "tiles": [
+    48,
+    48,
+    48,
+    48,
+    48
+   ],
+   "hOverflow": 0,
+   "switcherWrapped": "wrap"
+  },
+  "320x780@200%": {
+   "barBottom": 63,
+   "gridTop": 151,
+   "gapBarToGrid": 88,
+   "firstOrderTop": 690,
+   "switcherH": 100,
+   "tiles": [
+    48,
+    48,
+    48,
+    48,
+    48
+   ],
+   "hOverflow": 0,
+   "switcherWrapped": "wrap",
+   "tilesVisible": 5
+  }
+ },
+ "webkit": {
+  "360x780@100%": {
+   "barBottom": 56,
+   "gridTop": 92,
+   "gapBarToGrid": 36,
+   "firstOrderTop": 481.5,
+   "switcherH": 48,
+   "tiles": [
+    48,
+    48,
+    48,
+    48,
+    48
+   ],
+   "hOverflow": 0,
+   "switcherWrapped": "wrap"
+  },
+  "360x780@200%": {
+   "barBottom": 63,
+   "gridTop": 151,
+   "gapBarToGrid": 88,
+   "firstOrderTop": 618,
+   "switcherH": 100,
+   "tiles": [
+    48,
+    48,
+    48,
+    48,
+    48
+   ],
+   "hOverflow": 0,
+   "switcherWrapped": "wrap"
+  },
+  "390x844@100%": {
+   "barBottom": 56,
+   "gridTop": 92,
+   "gapBarToGrid": 36,
+   "firstOrderTop": 481.5,
+   "switcherH": 48,
+   "tiles": [
+    48,
+    48,
+    48,
+    48,
+    48
+   ],
+   "hOverflow": 0,
+   "switcherWrapped": "wrap"
+  },
+  "390x844@200%": {
+   "barBottom": 63,
+   "gridTop": 99,
+   "gapBarToGrid": 36,
+   "firstOrderTop": 566,
+   "switcherH": 48,
+   "tiles": [
+    48,
+    48,
+    48,
+    48,
+    48
+   ],
+   "hOverflow": 0,
+   "switcherWrapped": "wrap"
+  },
+  "320x780@200%": {
+   "barBottom": 63,
+   "gridTop": 151,
+   "gapBarToGrid": 88,
+   "firstOrderTop": 690,
+   "switcherH": 100,
+   "tiles": [
+    48,
+    48,
+    48,
+    48,
+    48
+   ],
+   "hOverflow": 0,
+   "switcherWrapped": "wrap",
+   "tilesVisible": 5
+  }
+ }
+}

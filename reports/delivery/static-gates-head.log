@@ -1,0 +1,13 @@
+== static failures comparison: my HEAD vs merge-base 462665fb
+--- ds-props (HEAD):
+total: 1 ok, 39 failed
+--- ds-copy (HEAD):
+total: 1 ok, 10 failed
+--- ds-raw-values (HEAD):
+total: 0 ok, 9 failed
+--- ds-imports (HEAD):
+total: 3 ok, 2 failed
+--- ds-motion (HEAD):
+total: 0 ok, 10 failed
+--- ds-money (HEAD):
+total: 0 ok, 12 failed

@@ -1,0 +1,76 @@
+/*
+ * Toggle.css — ADDENDUM §1.7. Every value is a token reference; no raw
+ * hex/px/ms in this file (ds-raw-values).
+ *
+ * The button at the end is the Switch drawing itself (1-toggle §4: the row
+ * carries the same .sw contract — «هذه هي رسمته التي يحملها»): the track,
+ * the thumb, the check, the ON/OFF/disabled/focus/reduced-motion colors and
+ * the slide all ride Switch.css (.mds-switch-* — input:checked + track),
+ * so this file keeps the ROW alone: the text column, the row's gap, the
+ * row-scoped press and the disabled text colors.
+ */
+
+/* The row rides the shared .mds-control-row anatomy (base.css); the real
+   switch input is visually hidden via the shared .mds-sr-input (base.css). */
+
+/* Addendum §1.7 (merged into the one selector — stylelint
+   no-duplicate-selectors): the label starts at the row's own padding
+   (no inset) — the shared .mds-control-text margin belongs to rows with
+   a leading control visual (Radio circle / Checkbox box), not to
+   Toggle's label-first anatomy. */
+.mds-toggle-text {
+  /* The label column rides the shared .mds-control-text (base.css). */
+  /* 320: the label takes the row minus the paddings, the track and 12 (§1.7-6). */
+  flex: 1;
+  margin-inline-start: 0;
+}
+
+.mds-toggle-label {
+  color: var(--mds-color-text-primary);
+}
+
+.mds-toggle-caption {
+  color: var(--mds-color-text-secondary);
+  margin-block-start: var(--mds-space-4);
+}
+
+/* The drawing's place in the row: the track sits at the row's END with the
+   ladder's own text→switch gap — 1-تونغل §1: space-12 (the addendum's
+   «ثم 12، ثم التسمية»); the pre-Switch wrapper span is gone, so the gap
+   rides the track itself. */
+.mds-toggle .mds-switch-track {
+  flex: none;
+  margin-inline-start: var(--mds-space-12);
+}
+
+/* مضغوط: الكرة تكبر تحت الإصبع والمسار يغمق للحظة — the ROW's whole
+   label is the press zone (ق1), the model's own row rules
+   (1-toggle §3: label:active input:enabled+.sw) scoped here while the
+   drawing stays one file with the standalone Switch. */
+.mds-toggle:active .mds-switch-input:enabled + .mds-switch-track {
+  background: var(--mds-color-surface-pressed);
+}
+
+.mds-toggle:active .mds-switch-input:enabled:checked + .mds-switch-track {
+  background: var(--mds-color-brand-anchor-pressed);
+  border-color: var(--mds-color-brand-anchor-pressed);
+}
+
+.mds-toggle:active .mds-switch-input:enabled + .mds-switch-track .mds-switch-thumb {
+  transform: scale(0.8);
+}
+
+.mds-toggle:active .mds-switch-input:enabled:checked + .mds-switch-track .mds-switch-thumb {
+  transform: translateX(var(--mds-switch-slide)) scale(1.08);
+}
+
+.mds-toggle--disabled {
+  cursor: default;
+}
+
+/* The row's own text grays with the state; the drawing's disabled colors
+   (and the ON+disabled gray track — the model's .on.di) ride Switch.css. */
+.mds-toggle--disabled .mds-toggle-label,
+.mds-toggle--disabled .mds-toggle-caption {
+  color: var(--mds-color-disabled-fg);
+}

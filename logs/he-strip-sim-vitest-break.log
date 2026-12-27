@@ -1,0 +1,49 @@
+
+ RUN  v5.1.2 /home/z/my-project/micro-ui-design-system/ds/sim
+
+ ❯ src/screens/market/market.test.tsx (2 tests | 1 failed) 431ms
+   ✓ R2-A9 + R2-D15 — سوق المالك (1)
+     ✓ رأس «الأقسام» ظاهر فوق البلاطات، وعدد «أحدث الإعلانات» يُقرأ مرة 423ms
+   ❯ ملاحظتا المالك على شريط السوق الأفقي بعد 0.17.5 (1)
+     × لا شريط تمرير مرئي: شرائط السوق الأفقية تخفي مقبض التمرير محركي المتصفح مع بقاء التمرير 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/screens/market/market.test.tsx > ملاحظتا المالك على شريط السوق الأفقي بعد 0.17.5 > لا شريط تمرير مرئي: شرائط السوق الأفقية تخفي مقبض التمرير محركي المتصفح مع بقاء التمرير
+AssertionError: expected '.sim-market-strip {\n  display: flex;…' to match /scrollbar-width:\s*none/
+
+- Expected:
+/scrollbar-width:\s*none/
+
++ Received:
+".sim-market-strip {
+  display: flex;
+  gap: var(--mds-layout-surface-to-surface);
+  overflow-x: auto;
+  max-width: 100%;
+  scroll-snap-type: x mandatory;
+  /* L9 (#66): حافة البطاقة الأولى على سطر المحتوى — والبطاقة المطلّة
+     تحفظ حافتها المرئية (وصفة c366ae51 — نمط fund-card-list نفسه). */
+  scroll-padding-inline: var(--mds-layout-screen-margin-phone);
+  padding-block: var(--mds-space-4);
+  /* حارس الفيض الأيسر RTL (K21): الاحتواء يبقي المحتوى المتمرر خارج
+     منطقة تمرير المستند. */
+  contain: layout;
+}"
+
+ ❯ src/screens/market/market.test.tsx:67:24
+     65|     // مع بقاء التمرير باللمس ولوحة المفاتيح.
+     66|     const stripBlock = css.match(/\.sim-market-strip\s*\{[^}]*\}/s)?.[…
+     67|     expect(stripBlock).toMatch(/scrollbar-width:\s*none/);
+       |                        ^
+     68|     expect(css).toMatch(/\.sim-market-strip::-webkit-scrollbar\s*\{[^}…
+     69|     // والتمرير نفسه باقٍ (الحاوية تتمرر أفقياً).
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  19:17:51
+   Duration  2.21s (transform 31%, import 24%, tests 21%, environment 20%, setup 4%)
+

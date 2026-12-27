@@ -1,0 +1,78 @@
+{
+  "chromium": {
+    "survey": {
+      "guest": {
+        "hasCard": true,
+        "heart": false,
+        "heartPressed": null,
+        "heartLabel": null,
+        "photoButtons": 0,
+        "isPreview": false,
+        "initial": null
+      },
+      "normal": {
+        "hasCard": true,
+        "heart": true,
+        "heartPressed": "false",
+        "heartLabel": "أضف عمر الزعبي إلى المفضلين",
+        "photoButtons": 1,
+        "isPreview": false,
+        "initial": null
+      },
+      "failedPhoto": {
+        "hasCard": true,
+        "heart": false,
+        "heartPressed": null,
+        "heartLabel": null,
+        "photoButtons": 0,
+        "isPreview": false,
+        "initial": "خ"
+      }
+    },
+    "normal": {
+      "found": true,
+      "heart": true,
+      "pressed": "false"
+    },
+    "tapFlipped": true
+  },
+  "webkit": {
+    "survey": {
+      "guest": {
+        "hasCard": true,
+        "heart": false,
+        "heartPressed": null,
+        "heartLabel": null,
+        "photoButtons": 0,
+        "isPreview": false,
+        "initial": null
+      },
+      "normal": {
+        "hasCard": true,
+        "heart": true,
+        "heartPressed": "false",
+        "heartLabel": "أضف عمر الزعبي إلى المفضلين",
+        "photoButtons": 1,
+        "isPreview": false,
+        "initial": null
+      },
+      "failedPhoto": {
+        "hasCard": true,
+        "heart": false,
+        "heartPressed": null,
+        "heartLabel": null,
+        "photoButtons": 0,
+        "isPreview": false,
+        "initial": "خ"
+      }
+    },
+    "normal": {
+      "found": true,
+      "heart": true,
+      "pressed": "false"
+    },
+    "tapFlipped": true
+  },
+  "problems": [],
+  "out": "/home/z/my-project/repo/reports/ds-repair-1/driver-heart-after.json"
+}

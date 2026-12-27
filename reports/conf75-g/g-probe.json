@@ -1,0 +1,83 @@
+{
+ "fonts": {
+  "100": {
+   "p3": [
+    "في الصناديق595.500د3 صناديق",
+    "لك وعليك82.500دمتأخر واحد"
+   ],
+   "p3Buttons": [
+    true,
+    true
+   ],
+   "noBalanceRows": true,
+   "situation": true,
+   "todayGroup": "اليوم",
+   "tomorrowGroup": "غداً",
+   "todayColor": "rgb(175, 73, 40)",
+   "tomorrowColor": "rgb(91, 102, 108)",
+   "todayIsTerracotta": true,
+   "oneSurface": true,
+   "groupCount": 2,
+   "rowCount": 4,
+   "dividerBetweenToday": true,
+   "noDividerAroundTomorrow": true,
+   "order": {
+    "needs": 0,
+    "balance": 2,
+    "todayOrders": 3
+   },
+   "sectionsOrder": [
+    "يحتاجكالكل",
+    "المستحقات المتأخرة",
+    "رصيدكالكل",
+    "طلبات اليوم والغدالكل"
+   ],
+   "rootFontSize": "16px",
+   "sourceOpensFinance": true
+  },
+  "200": {
+   "p3": [
+    "في الصناديق595.500د3 صناديق",
+    "لك وعليك82.500دمتأخر واحد"
+   ],
+   "p3Buttons": [
+    true,
+    true
+   ],
+   "noBalanceRows": true,
+   "situation": true,
+   "todayGroup": "اليوم",
+   "tomorrowGroup": "غداً",
+   "todayColor": "rgb(175, 73, 40)",
+   "tomorrowColor": "rgb(91, 102, 108)",
+   "todayIsTerracotta": true,
+   "oneSurface": true,
+   "groupCount": 2,
+   "rowCount": 4,
+   "dividerBetweenToday": true,
+   "noDividerAroundTomorrow": true,
+   "order": {
+    "needs": 0,
+    "balance": 2,
+    "todayOrders": 3
+   },
+   "sectionsOrder": [
+    "يحتاجكالكل",
+    "المستحقات المتأخرة",
+    "رصيدكالكل",
+    "طلبات اليوم والغدالكل"
+   ],
+   "rootFontSize": "32px",
+   "sourceOpensFinance": true
+  }
+ },
+ "md5": {
+  "100": "3b36123249ee43cf392c7cdac616bff1",
+  "200": "4efe0d68632cf7dff4933ca15c04a9eb"
+ },
+ "shots": [
+  "/home/z/my-project/micro-ui-design-system/reports/conf75-g/g-today-f100.png",
+  "/home/z/my-project/micro-ui-design-system/reports/conf75-g/g-today-f200.png"
+ ],
+ "VERDICT": "PASS"
+}

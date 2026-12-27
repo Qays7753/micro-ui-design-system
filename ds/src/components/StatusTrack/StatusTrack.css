@@ -1,0 +1,140 @@
+/*
+ * StatusTrack.css — BATCH2-SPECS §1.17. Every value is a token reference;
+ * no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-status-track {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+  width: 100%;
+}
+
+/* The dots-and-line row: dots 10 (done/current 16), lines flex between. */
+.mds-status-track-row {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+}
+
+.mds-status-track-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--mds-space-4);
+  min-width: 0;
+  flex: 1;
+  /* m24: siblings share one height. Every label is exactly ONE line
+     (nowrap + ellipsis), so no step grows by word count. */
+  block-size: fit-content;
+}
+
+.mds-status-track-dot-row {
+  /* m24: every step's dot row is the SAME fixed height; the current's
+     bigger dot is CENTERED inside it, never growing the step box.
+     ح21's connector is absolute inside it — the row is its anchor, so it
+     STRETCHES to the step's full width (the step centers its column
+     children, which would otherwise shrink the row to the dot's own
+     width and the connector's 50%+gap+50% would resolve against 8px). */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: var(--mds-size-dot-attention);
+  flex-shrink: 0;
+  align-self: stretch;
+  position: relative;
+}
+
+.mds-status-track-dot {
+  width: var(--mds-size-dot-event);
+  height: var(--mds-size-dot-event);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-track);
+  flex-shrink: 0;
+}
+
+.mds-status-track-step--done .mds-status-track-dot {
+  background-color: var(--mds-color-brand-data);
+}
+
+.mds-status-track-step--current .mds-status-track-dot {
+  width: var(--mds-size-dot-attention);
+  height: var(--mds-size-dot-attention);
+  /* ح21 (A10): the advancement lands the new current dot in the DONE
+     color (ولونها إلى لون المكتمل) — so the static paint IS the
+     motion's end state: the completed ones and the live one read
+     brand-data, the coming ones stay track. */
+  background-color: var(--mds-color-brand-data);
+}
+
+.mds-status-track-step--problem .mds-status-track-dot {
+  background-color: var(--mds-color-status-problem-fg);
+}
+
+/* The connectors (rendered with ح21, A10): the segment from THIS step's
+   dot center to the NEXT one — absolute inside the dot row, so it takes
+   no layout space: the steps keep their equal flex shares (m24) and
+   their one-line labels (a row-sibling line squeezed every step to a
+   seventh of the row and the labels reflowed — the ds-layout catch of
+   this round). Equal step boxes make the next box's half exactly this
+   one's half, so the span is precisely 50% + the row gap + 50%. */
+.mds-status-track-line {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-inline-end: calc(-50% - var(--mds-space-8));
+  top: calc(var(--mds-size-dot-attention) / 2 - var(--mds-border-track-line) / 2);
+  height: 0;
+  border-top: var(--mds-border-track-line) solid var(--mds-color-track);
+  pointer-events: none;
+}
+
+.mds-status-track-line--done {
+  border-top-color: var(--mds-color-brand-data);
+}
+
+/* The current label sits UNDER its dot (label-strong); past ones micro.
+   m24: every label BOX floors at the label-strong line — the TALLEST of
+   the two label styles — with the text centered inside, so all sibling
+   steps measure identical (the micro floor let the current/problem
+   steps' stronger line outrun the done steps' box: 28 vs 32).
+   VISUAL-REVIEW-B item 20: a fixed height with nowrap truncated the
+   labels at the 200% zoom; the box still grows to the text (min-block-
+   size) and the text wraps — identical one-line boxes at 100%, reflowed
+   steps when the zoom needs the room. */
+.mds-status-track-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-block-size: var(--mds-type-label-strong-line);
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  color: var(--mds-color-text-primary);
+}
+
+.mds-status-track-step--done .mds-status-track-label {
+  font-family: var(--mds-type-micro-font);
+  font-size: var(--mds-type-micro-size);
+  line-height: var(--mds-type-micro-line);
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-status-track-step--problem .mds-status-track-label {
+  color: var(--mds-color-status-problem-fg);
+}
+
+/* The ح21 settle overlay's paint box — geometry only: it paints the
+   PREVIOUS track absolutely over the new one while the two crossfade
+   (the fades are motion.css's, data-ds-track='settling'); it never
+   joins the layout and never takes a pointer. */
+.mds-status-track[data-ds-track='settling'] {
+  position: relative;
+}
+
+.mds-status-track-settle-old {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}

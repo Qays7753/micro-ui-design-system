@@ -1,0 +1,5298 @@
+{
+ "chromium/360-f100": {
+  "model": {
+   "card": {
+    "w": 328,
+    "h": 178,
+    "padTop": "18px",
+    "padInline": "16px",
+    "radius": "20px",
+    "bg": "rgb(255, 255, 255)",
+    "cls": "mds-chart-kit-card mds-chart-tanks"
+   },
+   "title": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "16px",
+    "weight": "600",
+    "lh": "24px",
+    "color": "rgb(16, 23, 25)",
+    "x": 16,
+    "y": 18,
+    "w": 296,
+    "h": 24,
+    "text": "إنجازك هذا الشهر"
+   },
+   "list": {
+    "x": 16,
+    "y": 56,
+    "w": 296,
+    "h": 104,
+    "cls": "mds-chart-tanks-list",
+    "gap": "10px",
+    "cols": "66.5px 66.5px 66.5px 66.5px"
+   },
+   "items": [
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "80%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 245.5,
+      "y": 56,
+      "w": 66.5,
+      "h": 104,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 252.8,
+      "y": 56,
+      "w": 56,
+      "h": 50,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 252.8,
+      "y": 69,
+      "w": 56,
+      "h": 37,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "18px",
+      "weight": "500",
+      "lh": "24px",
+      "color": "rgb(16, 23, 25)",
+      "x": 245.5,
+      "y": 116,
+      "w": 66.5,
+      "h": 24,
+      "text": "80%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "14px",
+      "weight": "600",
+      "lh": "20px",
+      "color": "rgb(16, 23, 25)",
+      "x": 245.5,
+      "y": 140,
+      "w": 66.5,
+      "h": 20,
+      "text": "سلّمت"
+     },
+     "detail": {
+      "x": 294,
+      "y": 40,
+      "w": 18,
+      "h": 10,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "13px",
+       "lh": "18px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "75%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 169,
+      "y": 56,
+      "w": 66.5,
+      "h": 104,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 176.3,
+      "y": 56,
+      "w": 56,
+      "h": 50,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 176.3,
+      "y": 71.5,
+      "w": 56,
+      "h": 34.5,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "18px",
+      "weight": "500",
+      "lh": "24px",
+      "color": "rgb(16, 23, 25)",
+      "x": 169,
+      "y": 116,
+      "w": 66.5,
+      "h": 24,
+      "text": "75%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "14px",
+      "weight": "600",
+      "lh": "20px",
+      "color": "rgb(16, 23, 25)",
+      "x": 169,
+      "y": 140,
+      "w": 66.5,
+      "h": 20,
+      "text": "بالموعد"
+     },
+     "detail": {
+      "x": 193.3,
+      "y": 40,
+      "w": 18,
+      "h": 10,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "13px",
+       "lh": "18px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "68%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 92.5,
+      "y": 56,
+      "w": 66.5,
+      "h": 104,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 99.8,
+      "y": 56,
+      "w": 56,
+      "h": 50,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 99.8,
+      "y": 75,
+      "w": 56,
+      "h": 31,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "18px",
+      "weight": "500",
+      "lh": "24px",
+      "color": "rgb(16, 23, 25)",
+      "x": 92.5,
+      "y": 116,
+      "w": 66.5,
+      "h": 24,
+      "text": "68%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "14px",
+      "weight": "600",
+      "lh": "20px",
+      "color": "rgb(16, 23, 25)",
+      "x": 92.5,
+      "y": 140,
+      "w": 66.5,
+      "h": 20,
+      "text": "سدّدت"
+     },
+     "detail": {
+      "x": 116.8,
+      "y": 40,
+      "w": 18,
+      "h": 10,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "13px",
+       "lh": "18px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "65%",
+     "color": "var(--mds-color-brand-signal)",
+     "edge": "var(--mds-color-brand-signal-text)",
+     "button": {
+      "x": 16,
+      "y": 56,
+      "w": 66.5,
+      "h": 104,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 23.3,
+      "y": 56,
+      "w": 56,
+      "h": 50,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(175, 73, 40) -1px 1px 0px 0px, rgb(175, 73, 40) -2px 2px 0px 0px, rgb(175, 73, 40) -3p"
+     },
+     "liquid": {
+      "x": 23.3,
+      "y": 76.5,
+      "w": 56,
+      "h": 29.5,
+      "bg": "rgb(217, 119, 87)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(217, 119, 87)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "18px",
+      "weight": "500",
+      "lh": "24px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 116,
+      "w": 66.5,
+      "h": 24,
+      "text": "65%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "14px",
+      "weight": "600",
+      "lh": "20px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 140,
+      "w": 66.5,
+      "h": 20,
+      "text": "حصّلت"
+     },
+     "detail": {
+      "x": 16,
+      "y": 40,
+      "w": 18,
+      "h": 10,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "13px",
+       "lh": "18px"
+      }
+     }
+    }
+   ]
+  },
+  "build": {
+   "card": {
+    "w": 328,
+    "h": 178,
+    "padTop": "18px",
+    "padInline": "16px",
+    "radius": "20px",
+    "bg": "rgb(255, 255, 255)",
+    "cls": "mds-chart-kit-card mds-chart-tanks"
+   },
+   "title": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "16px",
+    "weight": "600",
+    "lh": "24px",
+    "color": "rgb(16, 23, 25)",
+    "x": 16,
+    "y": 18,
+    "w": 296,
+    "h": 24,
+    "text": "إنجازك هذا الشهر"
+   },
+   "list": {
+    "x": 16,
+    "y": 56,
+    "w": 296,
+    "h": 104,
+    "cls": "mds-chart-tanks-list",
+    "gap": "10px",
+    "cols": "66.5px 66.5px 66.5px 66.5px"
+   },
+   "items": [
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "80%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 245.5,
+      "y": 56,
+      "w": 66.5,
+      "h": 104,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 252.8,
+      "y": 56,
+      "w": 56,
+      "h": 50,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 252.8,
+      "y": 69,
+      "w": 56,
+      "h": 37,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "18px",
+      "weight": "500",
+      "lh": "24px",
+      "color": "rgb(16, 23, 25)",
+      "x": 245.5,
+      "y": 116,
+      "w": 66.5,
+      "h": 24,
+      "text": "80%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "14px",
+      "weight": "600",
+      "lh": "20px",
+      "color": "rgb(16, 23, 25)",
+      "x": 245.5,
+      "y": 140,
+      "w": 66.5,
+      "h": 20,
+      "text": "سلّمت"
+     },
+     "detail": {
+      "x": 294,
+      "y": 40,
+      "w": 18,
+      "h": 10,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "13px",
+       "lh": "18px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "75%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 169,
+      "y": 56,
+      "w": 66.5,
+      "h": 104,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 176.3,
+      "y": 56,
+      "w": 56,
+      "h": 50,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 176.3,
+      "y": 71.5,
+      "w": 56,
+      "h": 34.5,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "18px",
+      "weight": "500",
+      "lh": "24px",
+      "color": "rgb(16, 23, 25)",
+      "x": 169,
+      "y": 116,
+      "w": 66.5,
+      "h": 24,
+      "text": "75%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "14px",
+      "weight": "600",
+      "lh": "20px",
+      "color": "rgb(16, 23, 25)",
+      "x": 169,
+      "y": 140,
+      "w": 66.5,
+      "h": 20,
+      "text": "بالموعد"
+     },
+     "detail": {
+      "x": 193.3,
+      "y": 40,
+      "w": 18,
+      "h": 10,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "13px",
+       "lh": "18px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "68%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 92.5,
+      "y": 56,
+      "w": 66.5,
+      "h": 104,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 99.8,
+      "y": 56,
+      "w": 56,
+      "h": 50,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 99.8,
+      "y": 75,
+      "w": 56,
+      "h": 31,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "18px",
+      "weight": "500",
+      "lh": "24px",
+      "color": "rgb(16, 23, 25)",
+      "x": 92.5,
+      "y": 116,
+      "w": 66.5,
+      "h": 24,
+      "text": "68%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "14px",
+      "weight": "600",
+      "lh": "20px",
+      "color": "rgb(16, 23, 25)",
+      "x": 92.5,
+      "y": 140,
+      "w": 66.5,
+      "h": 20,
+      "text": "سدّدت"
+     },
+     "detail": {
+      "x": 116.8,
+      "y": 40,
+      "w": 18,
+      "h": 10,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "13px",
+       "lh": "18px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "65%",
+     "color": "var(--mds-color-brand-signal)",
+     "edge": "var(--mds-color-brand-signal-text)",
+     "button": {
+      "x": 16,
+      "y": 56,
+      "w": 66.5,
+      "h": 104,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 23.3,
+      "y": 56,
+      "w": 56,
+      "h": 50,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(175, 73, 40) -1px 1px 0px 0px, rgb(175, 73, 40) -2px 2px 0px 0px, rgb(175, 73, 40) -3p"
+     },
+     "liquid": {
+      "x": 23.3,
+      "y": 76.5,
+      "w": 56,
+      "h": 29.5,
+      "bg": "rgb(217, 119, 87)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(217, 119, 87)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "18px",
+      "weight": "500",
+      "lh": "24px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 116,
+      "w": 66.5,
+      "h": 24,
+      "text": "65%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "14px",
+      "weight": "600",
+      "lh": "20px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 140,
+      "w": 66.5,
+      "h": 20,
+      "text": "حصّلت"
+     },
+     "detail": {
+      "x": 16,
+      "y": 40,
+      "w": 18,
+      "h": 10,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "13px",
+       "lh": "18px"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "chromium/360-f200": {
+  "model": {
+   "card": {
+    "w": 328,
+    "h": 418,
+    "padTop": "18px",
+    "padInline": "16px",
+    "radius": "20px",
+    "bg": "rgb(255, 255, 255)",
+    "cls": "mds-chart-kit-card mds-chart-tanks"
+   },
+   "title": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "32px",
+    "weight": "600",
+    "lh": "48px",
+    "color": "rgb(16, 23, 25)",
+    "x": 16,
+    "y": 18,
+    "w": 296,
+    "h": 48,
+    "text": "إنجازك هذا الشهر"
+   },
+   "list": {
+    "x": 16,
+    "y": 80,
+    "w": 296,
+    "h": 320,
+    "cls": "mds-chart-tanks-list",
+    "gap": "24px 8px",
+    "cols": "144px 144px"
+   },
+   "items": [
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "80%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 168,
+      "y": 80,
+      "w": 144,
+      "h": 148,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 214,
+      "y": 80,
+      "w": 56,
+      "h": 50,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 214,
+      "y": 93,
+      "w": 56,
+      "h": 37,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "36px",
+      "weight": "500",
+      "lh": "48px",
+      "color": "rgb(16, 23, 25)",
+      "x": 168,
+      "y": 140,
+      "w": 144,
+      "h": 48,
+      "text": "80%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "28px",
+      "weight": "600",
+      "lh": "40px",
+      "color": "rgb(16, 23, 25)",
+      "x": 168,
+      "y": 188,
+      "w": 144,
+      "h": 40,
+      "text": "سلّمت"
+     },
+     "detail": {
+      "x": -16,
+      "y": -387,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "26px",
+       "lh": "36px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "75%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 16,
+      "y": 80,
+      "w": 144,
+      "h": 148,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 62,
+      "y": 80,
+      "w": 56,
+      "h": 50,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 62,
+      "y": 95.5,
+      "w": 56,
+      "h": 34.5,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "36px",
+      "weight": "500",
+      "lh": "48px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 140,
+      "w": 144,
+      "h": 48,
+      "text": "75%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "28px",
+      "weight": "600",
+      "lh": "40px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 188,
+      "w": 144,
+      "h": 40,
+      "text": "بالموعد"
+     },
+     "detail": {
+      "x": -16,
+      "y": -387,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "26px",
+       "lh": "36px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "68%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 168,
+      "y": 252,
+      "w": 144,
+      "h": 148,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 214,
+      "y": 252,
+      "w": 56,
+      "h": 50,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 214,
+      "y": 271,
+      "w": 56,
+      "h": 31,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "36px",
+      "weight": "500",
+      "lh": "48px",
+      "color": "rgb(16, 23, 25)",
+      "x": 168,
+      "y": 312,
+      "w": 144,
+      "h": 48,
+      "text": "68%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "28px",
+      "weight": "600",
+      "lh": "40px",
+      "color": "rgb(16, 23, 25)",
+      "x": 168,
+      "y": 360,
+      "w": 144,
+      "h": 40,
+      "text": "سدّدت"
+     },
+     "detail": {
+      "x": -16,
+      "y": -387,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "26px",
+       "lh": "36px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "65%",
+     "color": "var(--mds-color-brand-signal)",
+     "edge": "var(--mds-color-brand-signal-text)",
+     "button": {
+      "x": 16,
+      "y": 252,
+      "w": 144,
+      "h": 148,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 62,
+      "y": 252,
+      "w": 56,
+      "h": 50,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(175, 73, 40) -1px 1px 0px 0px, rgb(175, 73, 40) -2px 2px 0px 0px, rgb(175, 73, 40) -3p"
+     },
+     "liquid": {
+      "x": 62,
+      "y": 272.5,
+      "w": 56,
+      "h": 29.5,
+      "bg": "rgb(217, 119, 87)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(217, 119, 87)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "36px",
+      "weight": "500",
+      "lh": "48px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 312,
+      "w": 144,
+      "h": 48,
+      "text": "65%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "28px",
+      "weight": "600",
+      "lh": "40px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 360,
+      "w": 144,
+      "h": 40,
+      "text": "حصّلت"
+     },
+     "detail": {
+      "x": -16,
+      "y": -387,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "26px",
+       "lh": "36px"
+      }
+     }
+    }
+   ]
+  },
+  "build": {
+   "card": {
+    "w": 328,
+    "h": 418,
+    "padTop": "18px",
+    "padInline": "16px",
+    "radius": "20px",
+    "bg": "rgb(255, 255, 255)",
+    "cls": "mds-chart-kit-card mds-chart-tanks"
+   },
+   "title": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "32px",
+    "weight": "600",
+    "lh": "48px",
+    "color": "rgb(16, 23, 25)",
+    "x": 16,
+    "y": 18,
+    "w": 296,
+    "h": 48,
+    "text": "إنجازك هذا الشهر"
+   },
+   "list": {
+    "x": 16,
+    "y": 80,
+    "w": 296,
+    "h": 320,
+    "cls": "mds-chart-tanks-list",
+    "gap": "24px 8px",
+    "cols": "144px 144px"
+   },
+   "items": [
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "80%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 168,
+      "y": 80,
+      "w": 144,
+      "h": 148,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 214,
+      "y": 80,
+      "w": 56,
+      "h": 50,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 214,
+      "y": 93,
+      "w": 56,
+      "h": 37,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "36px",
+      "weight": "500",
+      "lh": "48px",
+      "color": "rgb(16, 23, 25)",
+      "x": 168,
+      "y": 140,
+      "w": 144,
+      "h": 48,
+      "text": "80%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "28px",
+      "weight": "600",
+      "lh": "40px",
+      "color": "rgb(16, 23, 25)",
+      "x": 168,
+      "y": 188,
+      "w": 144,
+      "h": 40,
+      "text": "سلّمت"
+     },
+     "detail": {
+      "x": -16,
+      "y": -402.3,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "26px",
+       "lh": "36px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "75%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 16,
+      "y": 80,
+      "w": 144,
+      "h": 148,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 62,
+      "y": 80,
+      "w": 56,
+      "h": 50,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 62,
+      "y": 95.5,
+      "w": 56,
+      "h": 34.5,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "36px",
+      "weight": "500",
+      "lh": "48px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 140,
+      "w": 144,
+      "h": 48,
+      "text": "75%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "28px",
+      "weight": "600",
+      "lh": "40px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 188,
+      "w": 144,
+      "h": 40,
+      "text": "بالموعد"
+     },
+     "detail": {
+      "x": -16,
+      "y": -402.3,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "26px",
+       "lh": "36px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "68%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 168,
+      "y": 252,
+      "w": 144,
+      "h": 148,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 214,
+      "y": 252,
+      "w": 56,
+      "h": 50,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 214,
+      "y": 271,
+      "w": 56,
+      "h": 31,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "36px",
+      "weight": "500",
+      "lh": "48px",
+      "color": "rgb(16, 23, 25)",
+      "x": 168,
+      "y": 312,
+      "w": 144,
+      "h": 48,
+      "text": "68%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "28px",
+      "weight": "600",
+      "lh": "40px",
+      "color": "rgb(16, 23, 25)",
+      "x": 168,
+      "y": 360,
+      "w": 144,
+      "h": 40,
+      "text": "سدّدت"
+     },
+     "detail": {
+      "x": -16,
+      "y": -402.3,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "26px",
+       "lh": "36px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "65%",
+     "color": "var(--mds-color-brand-signal)",
+     "edge": "var(--mds-color-brand-signal-text)",
+     "button": {
+      "x": 16,
+      "y": 252,
+      "w": 144,
+      "h": 148,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 62,
+      "y": 252,
+      "w": 56,
+      "h": 50,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(175, 73, 40) -1px 1px 0px 0px, rgb(175, 73, 40) -2px 2px 0px 0px, rgb(175, 73, 40) -3p"
+     },
+     "liquid": {
+      "x": 62,
+      "y": 272.5,
+      "w": 56,
+      "h": 29.5,
+      "bg": "rgb(217, 119, 87)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(217, 119, 87)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "36px",
+      "weight": "500",
+      "lh": "48px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 312,
+      "w": 144,
+      "h": 48,
+      "text": "65%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "28px",
+      "weight": "600",
+      "lh": "40px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 360,
+      "w": 144,
+      "h": 40,
+      "text": "حصّلت"
+     },
+     "detail": {
+      "x": -16,
+      "y": -402.3,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "26px",
+       "lh": "36px"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "chromium/320-f100": {
+  "model": {
+   "card": {
+    "w": 288,
+    "h": 174,
+    "padTop": "18px",
+    "padInline": "16px",
+    "radius": "20px",
+    "bg": "rgb(255, 255, 255)",
+    "cls": "mds-chart-kit-card mds-chart-tanks"
+   },
+   "title": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "16px",
+    "weight": "600",
+    "lh": "24px",
+    "color": "rgb(16, 23, 25)",
+    "x": 16,
+    "y": 18,
+    "w": 256,
+    "h": 24,
+    "text": "إنجازك هذا الشهر"
+   },
+   "list": {
+    "x": 16,
+    "y": 56,
+    "w": 256,
+    "h": 100,
+    "cls": "mds-chart-tanks-list",
+    "gap": "4px",
+    "cols": "61px 61px 61px 61px"
+   },
+   "items": [
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "80%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 211,
+      "y": 56,
+      "w": 61,
+      "h": 100,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 218.5,
+      "y": 56,
+      "w": 50,
+      "h": 46,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 218.5,
+      "y": 68.2,
+      "w": 50,
+      "h": 33.8,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "18px",
+      "weight": "500",
+      "lh": "24px",
+      "color": "rgb(16, 23, 25)",
+      "x": 211,
+      "y": 112,
+      "w": 61,
+      "h": 24,
+      "text": "80%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "14px",
+      "weight": "600",
+      "lh": "20px",
+      "color": "rgb(16, 23, 25)",
+      "x": 211,
+      "y": 136,
+      "w": 61,
+      "h": 20,
+      "text": "سلّمت"
+     },
+     "detail": {
+      "x": 254,
+      "y": 40,
+      "w": 18,
+      "h": 10,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "13px",
+       "lh": "18px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "75%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 146,
+      "y": 56,
+      "w": 61,
+      "h": 100,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 153.5,
+      "y": 56,
+      "w": 50,
+      "h": 46,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 153.5,
+      "y": 70.5,
+      "w": 50,
+      "h": 31.5,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "18px",
+      "weight": "500",
+      "lh": "24px",
+      "color": "rgb(16, 23, 25)",
+      "x": 146,
+      "y": 112,
+      "w": 61,
+      "h": 24,
+      "text": "75%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "14px",
+      "weight": "600",
+      "lh": "20px",
+      "color": "rgb(16, 23, 25)",
+      "x": 146,
+      "y": 136,
+      "w": 61,
+      "h": 20,
+      "text": "بالموعد"
+     },
+     "detail": {
+      "x": 167.5,
+      "y": 40,
+      "w": 18,
+      "h": 10,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "13px",
+       "lh": "18px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "68%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 81,
+      "y": 56,
+      "w": 61,
+      "h": 100,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 88.5,
+      "y": 56,
+      "w": 50,
+      "h": 46,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 88.5,
+      "y": 73.7,
+      "w": 50,
+      "h": 28.3,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "18px",
+      "weight": "500",
+      "lh": "24px",
+      "color": "rgb(16, 23, 25)",
+      "x": 81,
+      "y": 112,
+      "w": 61,
+      "h": 24,
+      "text": "68%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "14px",
+      "weight": "600",
+      "lh": "20px",
+      "color": "rgb(16, 23, 25)",
+      "x": 81,
+      "y": 136,
+      "w": 61,
+      "h": 20,
+      "text": "سدّدت"
+     },
+     "detail": {
+      "x": 102.5,
+      "y": 40,
+      "w": 18,
+      "h": 10,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "13px",
+       "lh": "18px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "65%",
+     "color": "var(--mds-color-brand-signal)",
+     "edge": "var(--mds-color-brand-signal-text)",
+     "button": {
+      "x": 16,
+      "y": 56,
+      "w": 61,
+      "h": 100,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 23.5,
+      "y": 56,
+      "w": 50,
+      "h": 46,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(175, 73, 40) -1px 1px 0px 0px, rgb(175, 73, 40) -2px 2px 0px 0px, rgb(175, 73, 40) -3p"
+     },
+     "liquid": {
+      "x": 23.5,
+      "y": 75.1,
+      "w": 50,
+      "h": 26.9,
+      "bg": "rgb(217, 119, 87)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(217, 119, 87)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "18px",
+      "weight": "500",
+      "lh": "24px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 112,
+      "w": 61,
+      "h": 24,
+      "text": "65%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "14px",
+      "weight": "600",
+      "lh": "20px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 136,
+      "w": 61,
+      "h": 20,
+      "text": "حصّلت"
+     },
+     "detail": {
+      "x": 16,
+      "y": 40,
+      "w": 18,
+      "h": 10,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "13px",
+       "lh": "18px"
+      }
+     }
+    }
+   ]
+  },
+  "build": {
+   "card": {
+    "w": 288,
+    "h": 174,
+    "padTop": "18px",
+    "padInline": "16px",
+    "radius": "20px",
+    "bg": "rgb(255, 255, 255)",
+    "cls": "mds-chart-kit-card mds-chart-tanks"
+   },
+   "title": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "16px",
+    "weight": "600",
+    "lh": "24px",
+    "color": "rgb(16, 23, 25)",
+    "x": 16,
+    "y": 18,
+    "w": 256,
+    "h": 24,
+    "text": "إنجازك هذا الشهر"
+   },
+   "list": {
+    "x": 16,
+    "y": 56,
+    "w": 256,
+    "h": 100,
+    "cls": "mds-chart-tanks-list",
+    "gap": "4px",
+    "cols": "61px 61px 61px 61px"
+   },
+   "items": [
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "80%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 211,
+      "y": 56,
+      "w": 61,
+      "h": 100,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 218.5,
+      "y": 56,
+      "w": 50,
+      "h": 46,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 218.5,
+      "y": 68.2,
+      "w": 50,
+      "h": 33.8,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "18px",
+      "weight": "500",
+      "lh": "24px",
+      "color": "rgb(16, 23, 25)",
+      "x": 211,
+      "y": 112,
+      "w": 61,
+      "h": 24,
+      "text": "80%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "14px",
+      "weight": "600",
+      "lh": "20px",
+      "color": "rgb(16, 23, 25)",
+      "x": 211,
+      "y": 136,
+      "w": 61,
+      "h": 20,
+      "text": "سلّمت"
+     },
+     "detail": {
+      "x": 254,
+      "y": 40,
+      "w": 18,
+      "h": 10,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "13px",
+       "lh": "18px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "75%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 146,
+      "y": 56,
+      "w": 61,
+      "h": 100,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 153.5,
+      "y": 56,
+      "w": 50,
+      "h": 46,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 153.5,
+      "y": 70.5,
+      "w": 50,
+      "h": 31.5,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "18px",
+      "weight": "500",
+      "lh": "24px",
+      "color": "rgb(16, 23, 25)",
+      "x": 146,
+      "y": 112,
+      "w": 61,
+      "h": 24,
+      "text": "75%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "14px",
+      "weight": "600",
+      "lh": "20px",
+      "color": "rgb(16, 23, 25)",
+      "x": 146,
+      "y": 136,
+      "w": 61,
+      "h": 20,
+      "text": "بالموعد"
+     },
+     "detail": {
+      "x": 167.5,
+      "y": 40,
+      "w": 18,
+      "h": 10,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "13px",
+       "lh": "18px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "68%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 81,
+      "y": 56,
+      "w": 61,
+      "h": 100,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 88.5,
+      "y": 56,
+      "w": 50,
+      "h": 46,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 88.5,
+      "y": 73.7,
+      "w": 50,
+      "h": 28.3,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "18px",
+      "weight": "500",
+      "lh": "24px",
+      "color": "rgb(16, 23, 25)",
+      "x": 81,
+      "y": 112,
+      "w": 61,
+      "h": 24,
+      "text": "68%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "14px",
+      "weight": "600",
+      "lh": "20px",
+      "color": "rgb(16, 23, 25)",
+      "x": 81,
+      "y": 136,
+      "w": 61,
+      "h": 20,
+      "text": "سدّدت"
+     },
+     "detail": {
+      "x": 102.5,
+      "y": 40,
+      "w": 18,
+      "h": 10,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "13px",
+       "lh": "18px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "65%",
+     "color": "var(--mds-color-brand-signal)",
+     "edge": "var(--mds-color-brand-signal-text)",
+     "button": {
+      "x": 16,
+      "y": 56,
+      "w": 61,
+      "h": 100,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 23.5,
+      "y": 56,
+      "w": 50,
+      "h": 46,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(175, 73, 40) -1px 1px 0px 0px, rgb(175, 73, 40) -2px 2px 0px 0px, rgb(175, 73, 40) -3p"
+     },
+     "liquid": {
+      "x": 23.5,
+      "y": 75.1,
+      "w": 50,
+      "h": 26.9,
+      "bg": "rgb(217, 119, 87)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(217, 119, 87)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "18px",
+      "weight": "500",
+      "lh": "24px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 112,
+      "w": 61,
+      "h": 24,
+      "text": "65%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "14px",
+      "weight": "600",
+      "lh": "20px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 136,
+      "w": 61,
+      "h": 20,
+      "text": "حصّلت"
+     },
+     "detail": {
+      "x": 16,
+      "y": 40,
+      "w": 18,
+      "h": 10,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "13px",
+       "lh": "18px"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "chromium/320-f200": {
+  "model": {
+   "card": {
+    "w": 288,
+    "h": 410,
+    "padTop": "18px",
+    "padInline": "16px",
+    "radius": "20px",
+    "bg": "rgb(255, 255, 255)",
+    "cls": "mds-chart-kit-card mds-chart-tanks"
+   },
+   "title": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "32px",
+    "weight": "600",
+    "lh": "48px",
+    "color": "rgb(16, 23, 25)",
+    "x": 16,
+    "y": 18,
+    "w": 256,
+    "h": 48,
+    "text": "إنجازك هذا الشهر"
+   },
+   "list": {
+    "x": 16,
+    "y": 80,
+    "w": 256,
+    "h": 312,
+    "cls": "mds-chart-tanks-list",
+    "gap": "24px 8px",
+    "cols": "124px 124px"
+   },
+   "items": [
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "80%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 148,
+      "y": 80,
+      "w": 124,
+      "h": 144,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 187,
+      "y": 80,
+      "w": 50,
+      "h": 46,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 187,
+      "y": 92.2,
+      "w": 50,
+      "h": 33.8,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "36px",
+      "weight": "500",
+      "lh": "48px",
+      "color": "rgb(16, 23, 25)",
+      "x": 148,
+      "y": 136,
+      "w": 124,
+      "h": 48,
+      "text": "80%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "28px",
+      "weight": "600",
+      "lh": "40px",
+      "color": "rgb(16, 23, 25)",
+      "x": 148,
+      "y": 184,
+      "w": 124,
+      "h": 40,
+      "text": "سلّمت"
+     },
+     "detail": {
+      "x": -16,
+      "y": -497,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "26px",
+       "lh": "36px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "75%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 16,
+      "y": 80,
+      "w": 124,
+      "h": 144,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 55,
+      "y": 80,
+      "w": 50,
+      "h": 46,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 55,
+      "y": 94.5,
+      "w": 50,
+      "h": 31.5,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "36px",
+      "weight": "500",
+      "lh": "48px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 136,
+      "w": 124,
+      "h": 48,
+      "text": "75%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "28px",
+      "weight": "600",
+      "lh": "40px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 184,
+      "w": 124,
+      "h": 40,
+      "text": "بالموعد"
+     },
+     "detail": {
+      "x": -16,
+      "y": -497,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "26px",
+       "lh": "36px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "68%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 148,
+      "y": 248,
+      "w": 124,
+      "h": 144,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 187,
+      "y": 248,
+      "w": 50,
+      "h": 46,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 187,
+      "y": 265.7,
+      "w": 50,
+      "h": 28.3,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "36px",
+      "weight": "500",
+      "lh": "48px",
+      "color": "rgb(16, 23, 25)",
+      "x": 148,
+      "y": 304,
+      "w": 124,
+      "h": 48,
+      "text": "68%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "28px",
+      "weight": "600",
+      "lh": "40px",
+      "color": "rgb(16, 23, 25)",
+      "x": 148,
+      "y": 352,
+      "w": 124,
+      "h": 40,
+      "text": "سدّدت"
+     },
+     "detail": {
+      "x": -16,
+      "y": -497,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "26px",
+       "lh": "36px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "65%",
+     "color": "var(--mds-color-brand-signal)",
+     "edge": "var(--mds-color-brand-signal-text)",
+     "button": {
+      "x": 16,
+      "y": 248,
+      "w": 124,
+      "h": 144,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 55,
+      "y": 248,
+      "w": 50,
+      "h": 46,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(175, 73, 40) -1px 1px 0px 0px, rgb(175, 73, 40) -2px 2px 0px 0px, rgb(175, 73, 40) -3p"
+     },
+     "liquid": {
+      "x": 55,
+      "y": 267.1,
+      "w": 50,
+      "h": 26.9,
+      "bg": "rgb(217, 119, 87)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(217, 119, 87)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "36px",
+      "weight": "500",
+      "lh": "48px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 304,
+      "w": 124,
+      "h": 48,
+      "text": "65%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "28px",
+      "weight": "600",
+      "lh": "40px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 352,
+      "w": 124,
+      "h": 40,
+      "text": "حصّلت"
+     },
+     "detail": {
+      "x": -16,
+      "y": -497,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "26px",
+       "lh": "36px"
+      }
+     }
+    }
+   ]
+  },
+  "build": {
+   "card": {
+    "w": 288,
+    "h": 410,
+    "padTop": "18px",
+    "padInline": "16px",
+    "radius": "20px",
+    "bg": "rgb(255, 255, 255)",
+    "cls": "mds-chart-kit-card mds-chart-tanks"
+   },
+   "title": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "32px",
+    "weight": "600",
+    "lh": "48px",
+    "color": "rgb(16, 23, 25)",
+    "x": 16,
+    "y": 18,
+    "w": 256,
+    "h": 48,
+    "text": "إنجازك هذا الشهر"
+   },
+   "list": {
+    "x": 16,
+    "y": 80,
+    "w": 256,
+    "h": 312,
+    "cls": "mds-chart-tanks-list",
+    "gap": "24px 8px",
+    "cols": "124px 124px"
+   },
+   "items": [
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "80%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 148,
+      "y": 80,
+      "w": 124,
+      "h": 144,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 187,
+      "y": 80,
+      "w": 50,
+      "h": 46,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 187,
+      "y": 92.2,
+      "w": 50,
+      "h": 33.8,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "36px",
+      "weight": "500",
+      "lh": "48px",
+      "color": "rgb(16, 23, 25)",
+      "x": 148,
+      "y": 136,
+      "w": 124,
+      "h": 48,
+      "text": "80%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "28px",
+      "weight": "600",
+      "lh": "40px",
+      "color": "rgb(16, 23, 25)",
+      "x": 148,
+      "y": 184,
+      "w": 124,
+      "h": 40,
+      "text": "سلّمت"
+     },
+     "detail": {
+      "x": -16,
+      "y": -451.7,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "26px",
+       "lh": "36px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "75%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 16,
+      "y": 80,
+      "w": 124,
+      "h": 144,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 55,
+      "y": 80,
+      "w": 50,
+      "h": 46,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 55,
+      "y": 94.5,
+      "w": 50,
+      "h": 31.5,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "36px",
+      "weight": "500",
+      "lh": "48px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 136,
+      "w": 124,
+      "h": 48,
+      "text": "75%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "28px",
+      "weight": "600",
+      "lh": "40px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 184,
+      "w": 124,
+      "h": 40,
+      "text": "بالموعد"
+     },
+     "detail": {
+      "x": -16,
+      "y": -451.7,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "26px",
+       "lh": "36px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "68%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 148,
+      "y": 248,
+      "w": 124,
+      "h": 144,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 187,
+      "y": 248,
+      "w": 50,
+      "h": 46,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 187,
+      "y": 265.7,
+      "w": 50,
+      "h": 28.3,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "36px",
+      "weight": "500",
+      "lh": "48px",
+      "color": "rgb(16, 23, 25)",
+      "x": 148,
+      "y": 304,
+      "w": 124,
+      "h": 48,
+      "text": "68%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "28px",
+      "weight": "600",
+      "lh": "40px",
+      "color": "rgb(16, 23, 25)",
+      "x": 148,
+      "y": 352,
+      "w": 124,
+      "h": 40,
+      "text": "سدّدت"
+     },
+     "detail": {
+      "x": -16,
+      "y": -451.7,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "26px",
+       "lh": "36px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "65%",
+     "color": "var(--mds-color-brand-signal)",
+     "edge": "var(--mds-color-brand-signal-text)",
+     "button": {
+      "x": 16,
+      "y": 248,
+      "w": 124,
+      "h": 144,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 55,
+      "y": 248,
+      "w": 50,
+      "h": 46,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(175, 73, 40) -1px 1px 0px 0px, rgb(175, 73, 40) -2px 2px 0px 0px, rgb(175, 73, 40) -3p"
+     },
+     "liquid": {
+      "x": 55,
+      "y": 267.1,
+      "w": 50,
+      "h": 26.9,
+      "bg": "rgb(217, 119, 87)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(217, 119, 87)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "36px",
+      "weight": "500",
+      "lh": "48px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 304,
+      "w": 124,
+      "h": 48,
+      "text": "65%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "28px",
+      "weight": "600",
+      "lh": "40px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 352,
+      "w": 124,
+      "h": 40,
+      "text": "حصّلت"
+     },
+     "detail": {
+      "x": -16,
+      "y": -451.7,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "26px",
+       "lh": "36px"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "webkit/360-f100": {
+  "model": {
+   "card": {
+    "w": 328,
+    "h": 178,
+    "padTop": "18px",
+    "padInline": "16px",
+    "radius": "20px",
+    "bg": "rgb(255, 255, 255)",
+    "cls": "mds-chart-kit-card mds-chart-tanks"
+   },
+   "title": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "16px",
+    "weight": "600",
+    "lh": "24px",
+    "color": "rgb(16, 23, 25)",
+    "x": 16,
+    "y": 18,
+    "w": 296,
+    "h": 24,
+    "text": "إنجازك هذا الشهر"
+   },
+   "list": {
+    "x": 16,
+    "y": 56,
+    "w": 296,
+    "h": 104,
+    "cls": "mds-chart-tanks-list",
+    "gap": "10px",
+    "cols": "66.5px 66.5px 66.5px 66.5px"
+   },
+   "items": [
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "80%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 245.5,
+      "y": 56,
+      "w": 66.5,
+      "h": 104,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 252.8,
+      "y": 56,
+      "w": 56,
+      "h": 50,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 252.8,
+      "y": 69,
+      "w": 56,
+      "h": 37,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "18px",
+      "weight": "500",
+      "lh": "24px",
+      "color": "rgb(16, 23, 25)",
+      "x": 245.5,
+      "y": 116,
+      "w": 66.5,
+      "h": 24,
+      "text": "80%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "14px",
+      "weight": "600",
+      "lh": "20px",
+      "color": "rgb(16, 23, 25)",
+      "x": 245.5,
+      "y": 140,
+      "w": 66.5,
+      "h": 20,
+      "text": "سلّمت"
+     },
+     "detail": {
+      "x": 294,
+      "y": 40,
+      "w": 18,
+      "h": 10,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "13px",
+       "lh": "18px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "75%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 169,
+      "y": 56,
+      "w": 66.5,
+      "h": 104,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 176.3,
+      "y": 56,
+      "w": 56,
+      "h": 50,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 176.3,
+      "y": 71.5,
+      "w": 56,
+      "h": 34.5,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "18px",
+      "weight": "500",
+      "lh": "24px",
+      "color": "rgb(16, 23, 25)",
+      "x": 169,
+      "y": 116,
+      "w": 66.5,
+      "h": 24,
+      "text": "75%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "14px",
+      "weight": "600",
+      "lh": "20px",
+      "color": "rgb(16, 23, 25)",
+      "x": 169,
+      "y": 140,
+      "w": 66.5,
+      "h": 20,
+      "text": "بالموعد"
+     },
+     "detail": {
+      "x": 193.3,
+      "y": 40,
+      "w": 18,
+      "h": 10,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "13px",
+       "lh": "18px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "68%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 92.5,
+      "y": 56,
+      "w": 66.5,
+      "h": 104,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 99.8,
+      "y": 56,
+      "w": 56,
+      "h": 50,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 99.8,
+      "y": 75,
+      "w": 56,
+      "h": 31,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "18px",
+      "weight": "500",
+      "lh": "24px",
+      "color": "rgb(16, 23, 25)",
+      "x": 92.5,
+      "y": 116,
+      "w": 66.5,
+      "h": 24,
+      "text": "68%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "14px",
+      "weight": "600",
+      "lh": "20px",
+      "color": "rgb(16, 23, 25)",
+      "x": 92.5,
+      "y": 140,
+      "w": 66.5,
+      "h": 20,
+      "text": "سدّدت"
+     },
+     "detail": {
+      "x": 116.8,
+      "y": 40,
+      "w": 18,
+      "h": 10,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "13px",
+       "lh": "18px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "65%",
+     "color": "var(--mds-color-brand-signal)",
+     "edge": "var(--mds-color-brand-signal-text)",
+     "button": {
+      "x": 16,
+      "y": 56,
+      "w": 66.5,
+      "h": 104,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 23.3,
+      "y": 56,
+      "w": 56,
+      "h": 50,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(175, 73, 40) -1px 1px 0px 0px, rgb(175, 73, 40) -2px 2px 0px 0px, rgb(175, 73, 40) -3p"
+     },
+     "liquid": {
+      "x": 23.3,
+      "y": 76.5,
+      "w": 56,
+      "h": 29.5,
+      "bg": "rgb(217, 119, 87)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(217, 119, 87)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "18px",
+      "weight": "500",
+      "lh": "24px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 116,
+      "w": 66.5,
+      "h": 24,
+      "text": "65%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "14px",
+      "weight": "600",
+      "lh": "20px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 140,
+      "w": 66.5,
+      "h": 20,
+      "text": "حصّلت"
+     },
+     "detail": {
+      "x": 16,
+      "y": 40,
+      "w": 18,
+      "h": 10,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "13px",
+       "lh": "18px"
+      }
+     }
+    }
+   ]
+  },
+  "build": {
+   "card": {
+    "w": 328,
+    "h": 178,
+    "padTop": "18px",
+    "padInline": "16px",
+    "radius": "20px",
+    "bg": "rgb(255, 255, 255)",
+    "cls": "mds-chart-kit-card mds-chart-tanks"
+   },
+   "title": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "16px",
+    "weight": "600",
+    "lh": "24px",
+    "color": "rgb(16, 23, 25)",
+    "x": 16,
+    "y": 18,
+    "w": 296,
+    "h": 24,
+    "text": "إنجازك هذا الشهر"
+   },
+   "list": {
+    "x": 16,
+    "y": 56,
+    "w": 296,
+    "h": 104,
+    "cls": "mds-chart-tanks-list",
+    "gap": "10px",
+    "cols": "66.5px 66.5px 66.5px 66.5px"
+   },
+   "items": [
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "80%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 245.5,
+      "y": 56,
+      "w": 66.5,
+      "h": 104,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 252.8,
+      "y": 56,
+      "w": 56,
+      "h": 50,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 252.8,
+      "y": 69,
+      "w": 56,
+      "h": 37,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "18px",
+      "weight": "500",
+      "lh": "24px",
+      "color": "rgb(16, 23, 25)",
+      "x": 245.5,
+      "y": 116,
+      "w": 66.5,
+      "h": 24,
+      "text": "80%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "14px",
+      "weight": "600",
+      "lh": "20px",
+      "color": "rgb(16, 23, 25)",
+      "x": 245.5,
+      "y": 140,
+      "w": 66.5,
+      "h": 20,
+      "text": "سلّمت"
+     },
+     "detail": {
+      "x": 294,
+      "y": 40,
+      "w": 18,
+      "h": 10,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "13px",
+       "lh": "18px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "75%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 169,
+      "y": 56,
+      "w": 66.5,
+      "h": 104,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 176.3,
+      "y": 56,
+      "w": 56,
+      "h": 50,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 176.3,
+      "y": 71.5,
+      "w": 56,
+      "h": 34.5,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "18px",
+      "weight": "500",
+      "lh": "24px",
+      "color": "rgb(16, 23, 25)",
+      "x": 169,
+      "y": 116,
+      "w": 66.5,
+      "h": 24,
+      "text": "75%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "14px",
+      "weight": "600",
+      "lh": "20px",
+      "color": "rgb(16, 23, 25)",
+      "x": 169,
+      "y": 140,
+      "w": 66.5,
+      "h": 20,
+      "text": "بالموعد"
+     },
+     "detail": {
+      "x": 193.3,
+      "y": 40,
+      "w": 18,
+      "h": 10,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "13px",
+       "lh": "18px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "68%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 92.5,
+      "y": 56,
+      "w": 66.5,
+      "h": 104,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 99.8,
+      "y": 56,
+      "w": 56,
+      "h": 50,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 99.8,
+      "y": 75,
+      "w": 56,
+      "h": 31,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "18px",
+      "weight": "500",
+      "lh": "24px",
+      "color": "rgb(16, 23, 25)",
+      "x": 92.5,
+      "y": 116,
+      "w": 66.5,
+      "h": 24,
+      "text": "68%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "14px",
+      "weight": "600",
+      "lh": "20px",
+      "color": "rgb(16, 23, 25)",
+      "x": 92.5,
+      "y": 140,
+      "w": 66.5,
+      "h": 20,
+      "text": "سدّدت"
+     },
+     "detail": {
+      "x": 116.8,
+      "y": 40,
+      "w": 18,
+      "h": 10,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "13px",
+       "lh": "18px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "65%",
+     "color": "var(--mds-color-brand-signal)",
+     "edge": "var(--mds-color-brand-signal-text)",
+     "button": {
+      "x": 16,
+      "y": 56,
+      "w": 66.5,
+      "h": 104,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 23.3,
+      "y": 56,
+      "w": 56,
+      "h": 50,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(175, 73, 40) -1px 1px 0px 0px, rgb(175, 73, 40) -2px 2px 0px 0px, rgb(175, 73, 40) -3p"
+     },
+     "liquid": {
+      "x": 23.3,
+      "y": 76.5,
+      "w": 56,
+      "h": 29.5,
+      "bg": "rgb(217, 119, 87)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(217, 119, 87)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "18px",
+      "weight": "500",
+      "lh": "24px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 116,
+      "w": 66.5,
+      "h": 24,
+      "text": "65%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "14px",
+      "weight": "600",
+      "lh": "20px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 140,
+      "w": 66.5,
+      "h": 20,
+      "text": "حصّلت"
+     },
+     "detail": {
+      "x": 16,
+      "y": 40,
+      "w": 18,
+      "h": 10,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "13px",
+       "lh": "18px"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "webkit/360-f200": {
+  "model": {
+   "card": {
+    "w": 328,
+    "h": 418,
+    "padTop": "18px",
+    "padInline": "16px",
+    "radius": "20px",
+    "bg": "rgb(255, 255, 255)",
+    "cls": "mds-chart-kit-card mds-chart-tanks mds-chart-tanks--still"
+   },
+   "title": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "32px",
+    "weight": "600",
+    "lh": "48px",
+    "color": "rgb(16, 23, 25)",
+    "x": 16,
+    "y": 18,
+    "w": 296,
+    "h": 48,
+    "text": "إنجازك هذا الشهر"
+   },
+   "list": {
+    "x": 16,
+    "y": 80,
+    "w": 296,
+    "h": 320,
+    "cls": "mds-chart-tanks-list",
+    "gap": "24px 8px",
+    "cols": "144px 144px"
+   },
+   "items": [
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "80%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 168,
+      "y": 80,
+      "w": 144,
+      "h": 148,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 214,
+      "y": 80,
+      "w": 56,
+      "h": 50,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 214,
+      "y": 93,
+      "w": 56,
+      "h": 37,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "36px",
+      "weight": "500",
+      "lh": "48px",
+      "color": "rgb(16, 23, 25)",
+      "x": 168,
+      "y": 140,
+      "w": 144,
+      "h": 48,
+      "text": "80%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "28px",
+      "weight": "600",
+      "lh": "40px",
+      "color": "rgb(16, 23, 25)",
+      "x": 168,
+      "y": 188,
+      "w": 144,
+      "h": 40,
+      "text": "سلّمت"
+     },
+     "detail": {
+      "x": -16,
+      "y": -5364,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "26px",
+       "lh": "36px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "75%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 16,
+      "y": 80,
+      "w": 144,
+      "h": 148,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 62,
+      "y": 80,
+      "w": 56,
+      "h": 50,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 62,
+      "y": 95.5,
+      "w": 56,
+      "h": 34.5,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "36px",
+      "weight": "500",
+      "lh": "48px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 140,
+      "w": 144,
+      "h": 48,
+      "text": "75%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "28px",
+      "weight": "600",
+      "lh": "40px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 188,
+      "w": 144,
+      "h": 40,
+      "text": "بالموعد"
+     },
+     "detail": {
+      "x": -16,
+      "y": -5364,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "26px",
+       "lh": "36px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "68%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 168,
+      "y": 252,
+      "w": 144,
+      "h": 148,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 214,
+      "y": 252,
+      "w": 56,
+      "h": 50,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 214,
+      "y": 271,
+      "w": 56,
+      "h": 31,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "36px",
+      "weight": "500",
+      "lh": "48px",
+      "color": "rgb(16, 23, 25)",
+      "x": 168,
+      "y": 312,
+      "w": 144,
+      "h": 48,
+      "text": "68%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "28px",
+      "weight": "600",
+      "lh": "40px",
+      "color": "rgb(16, 23, 25)",
+      "x": 168,
+      "y": 360,
+      "w": 144,
+      "h": 40,
+      "text": "سدّدت"
+     },
+     "detail": {
+      "x": -16,
+      "y": -5364,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "26px",
+       "lh": "36px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "65%",
+     "color": "var(--mds-color-brand-signal)",
+     "edge": "var(--mds-color-brand-signal-text)",
+     "button": {
+      "x": 16,
+      "y": 252,
+      "w": 144,
+      "h": 148,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 62,
+      "y": 252,
+      "w": 56,
+      "h": 50,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(175, 73, 40) -1px 1px 0px 0px, rgb(175, 73, 40) -2px 2px 0px 0px, rgb(175, 73, 40) -3p"
+     },
+     "liquid": {
+      "x": 62,
+      "y": 272.5,
+      "w": 56,
+      "h": 29.5,
+      "bg": "rgb(217, 119, 87)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(217, 119, 87)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "36px",
+      "weight": "500",
+      "lh": "48px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 312,
+      "w": 144,
+      "h": 48,
+      "text": "65%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "28px",
+      "weight": "600",
+      "lh": "40px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 360,
+      "w": 144,
+      "h": 40,
+      "text": "حصّلت"
+     },
+     "detail": {
+      "x": -16,
+      "y": -5364,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "26px",
+       "lh": "36px"
+      }
+     }
+    }
+   ]
+  },
+  "build": {
+   "card": {
+    "w": 328,
+    "h": 418,
+    "padTop": "18px",
+    "padInline": "16px",
+    "radius": "20px",
+    "bg": "rgb(255, 255, 255)",
+    "cls": "mds-chart-kit-card mds-chart-tanks"
+   },
+   "title": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "32px",
+    "weight": "600",
+    "lh": "48px",
+    "color": "rgb(16, 23, 25)",
+    "x": 16,
+    "y": 18,
+    "w": 296,
+    "h": 48,
+    "text": "إنجازك هذا الشهر"
+   },
+   "list": {
+    "x": 16,
+    "y": 80,
+    "w": 296,
+    "h": 320,
+    "cls": "mds-chart-tanks-list",
+    "gap": "24px 8px",
+    "cols": "144px 144px"
+   },
+   "items": [
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "80%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 168,
+      "y": 80,
+      "w": 144,
+      "h": 148,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 214,
+      "y": 80,
+      "w": 56,
+      "h": 50,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 214,
+      "y": 93,
+      "w": 56,
+      "h": 37,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "36px",
+      "weight": "500",
+      "lh": "48px",
+      "color": "rgb(16, 23, 25)",
+      "x": 168,
+      "y": 140,
+      "w": 144,
+      "h": 48,
+      "text": "80%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "28px",
+      "weight": "600",
+      "lh": "40px",
+      "color": "rgb(16, 23, 25)",
+      "x": 168,
+      "y": 188,
+      "w": 144,
+      "h": 40,
+      "text": "سلّمت"
+     },
+     "detail": {
+      "x": -16,
+      "y": -401.8,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "26px",
+       "lh": "36px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "75%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 16,
+      "y": 80,
+      "w": 144,
+      "h": 148,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 62,
+      "y": 80,
+      "w": 56,
+      "h": 50,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 62,
+      "y": 95.5,
+      "w": 56,
+      "h": 34.5,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "36px",
+      "weight": "500",
+      "lh": "48px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 140,
+      "w": 144,
+      "h": 48,
+      "text": "75%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "28px",
+      "weight": "600",
+      "lh": "40px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 188,
+      "w": 144,
+      "h": 40,
+      "text": "بالموعد"
+     },
+     "detail": {
+      "x": -16,
+      "y": -401.8,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "26px",
+       "lh": "36px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "68%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 168,
+      "y": 252,
+      "w": 144,
+      "h": 148,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 214,
+      "y": 252,
+      "w": 56,
+      "h": 50,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 214,
+      "y": 271,
+      "w": 56,
+      "h": 31,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "36px",
+      "weight": "500",
+      "lh": "48px",
+      "color": "rgb(16, 23, 25)",
+      "x": 168,
+      "y": 312,
+      "w": 144,
+      "h": 48,
+      "text": "68%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "28px",
+      "weight": "600",
+      "lh": "40px",
+      "color": "rgb(16, 23, 25)",
+      "x": 168,
+      "y": 360,
+      "w": 144,
+      "h": 40,
+      "text": "سدّدت"
+     },
+     "detail": {
+      "x": -16,
+      "y": -401.8,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "26px",
+       "lh": "36px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "65%",
+     "color": "var(--mds-color-brand-signal)",
+     "edge": "var(--mds-color-brand-signal-text)",
+     "button": {
+      "x": 16,
+      "y": 252,
+      "w": 144,
+      "h": 148,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 62,
+      "y": 252,
+      "w": 56,
+      "h": 50,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(175, 73, 40) -1px 1px 0px 0px, rgb(175, 73, 40) -2px 2px 0px 0px, rgb(175, 73, 40) -3p"
+     },
+     "liquid": {
+      "x": 62,
+      "y": 272.5,
+      "w": 56,
+      "h": 29.5,
+      "bg": "rgb(217, 119, 87)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(217, 119, 87)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "36px",
+      "weight": "500",
+      "lh": "48px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 312,
+      "w": 144,
+      "h": 48,
+      "text": "65%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "28px",
+      "weight": "600",
+      "lh": "40px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 360,
+      "w": 144,
+      "h": 40,
+      "text": "حصّلت"
+     },
+     "detail": {
+      "x": -16,
+      "y": -401.8,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "26px",
+       "lh": "36px"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "webkit/320-f100": {
+  "model": {
+   "card": {
+    "w": 288,
+    "h": 174,
+    "padTop": "18px",
+    "padInline": "16px",
+    "radius": "20px",
+    "bg": "rgb(255, 255, 255)",
+    "cls": "mds-chart-kit-card mds-chart-tanks"
+   },
+   "title": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "16px",
+    "weight": "600",
+    "lh": "24px",
+    "color": "rgb(16, 23, 25)",
+    "x": 16,
+    "y": 18,
+    "w": 256,
+    "h": 24,
+    "text": "إنجازك هذا الشهر"
+   },
+   "list": {
+    "x": 16,
+    "y": 56,
+    "w": 256,
+    "h": 100,
+    "cls": "mds-chart-tanks-list",
+    "gap": "4px",
+    "cols": "61px 61px 61px 61px"
+   },
+   "items": [
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "80%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 211,
+      "y": 56,
+      "w": 61,
+      "h": 100,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 218.5,
+      "y": 56,
+      "w": 50,
+      "h": 46,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 218.5,
+      "y": 68.2,
+      "w": 50,
+      "h": 33.8,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "18px",
+      "weight": "500",
+      "lh": "24px",
+      "color": "rgb(16, 23, 25)",
+      "x": 211,
+      "y": 112,
+      "w": 61,
+      "h": 24,
+      "text": "80%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "14px",
+      "weight": "600",
+      "lh": "20px",
+      "color": "rgb(16, 23, 25)",
+      "x": 211,
+      "y": 136,
+      "w": 61,
+      "h": 20,
+      "text": "سلّمت"
+     },
+     "detail": {
+      "x": 254,
+      "y": 40,
+      "w": 18,
+      "h": 10,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "13px",
+       "lh": "18px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "75%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 146,
+      "y": 56,
+      "w": 61,
+      "h": 100,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 153.5,
+      "y": 56,
+      "w": 50,
+      "h": 46,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 153.5,
+      "y": 70.5,
+      "w": 50,
+      "h": 31.5,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "18px",
+      "weight": "500",
+      "lh": "24px",
+      "color": "rgb(16, 23, 25)",
+      "x": 146,
+      "y": 112,
+      "w": 61,
+      "h": 24,
+      "text": "75%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "14px",
+      "weight": "600",
+      "lh": "20px",
+      "color": "rgb(16, 23, 25)",
+      "x": 146,
+      "y": 136,
+      "w": 61,
+      "h": 20,
+      "text": "بالموعد"
+     },
+     "detail": {
+      "x": 167.5,
+      "y": 40,
+      "w": 18,
+      "h": 10,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "13px",
+       "lh": "18px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "68%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 81,
+      "y": 56,
+      "w": 61,
+      "h": 100,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 88.5,
+      "y": 56,
+      "w": 50,
+      "h": 46,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 88.5,
+      "y": 73.7,
+      "w": 50,
+      "h": 28.3,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "18px",
+      "weight": "500",
+      "lh": "24px",
+      "color": "rgb(16, 23, 25)",
+      "x": 81,
+      "y": 112,
+      "w": 61,
+      "h": 24,
+      "text": "68%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "14px",
+      "weight": "600",
+      "lh": "20px",
+      "color": "rgb(16, 23, 25)",
+      "x": 81,
+      "y": 136,
+      "w": 61,
+      "h": 20,
+      "text": "سدّدت"
+     },
+     "detail": {
+      "x": 102.5,
+      "y": 40,
+      "w": 18,
+      "h": 10,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "13px",
+       "lh": "18px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "65%",
+     "color": "var(--mds-color-brand-signal)",
+     "edge": "var(--mds-color-brand-signal-text)",
+     "button": {
+      "x": 16,
+      "y": 56,
+      "w": 61,
+      "h": 100,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 23.5,
+      "y": 56,
+      "w": 50,
+      "h": 46,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(175, 73, 40) -1px 1px 0px 0px, rgb(175, 73, 40) -2px 2px 0px 0px, rgb(175, 73, 40) -3p"
+     },
+     "liquid": {
+      "x": 23.5,
+      "y": 75.1,
+      "w": 50,
+      "h": 26.9,
+      "bg": "rgb(217, 119, 87)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(217, 119, 87)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "18px",
+      "weight": "500",
+      "lh": "24px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 112,
+      "w": 61,
+      "h": 24,
+      "text": "65%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "14px",
+      "weight": "600",
+      "lh": "20px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 136,
+      "w": 61,
+      "h": 20,
+      "text": "حصّلت"
+     },
+     "detail": {
+      "x": 16,
+      "y": 40,
+      "w": 18,
+      "h": 10,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "13px",
+       "lh": "18px"
+      }
+     }
+    }
+   ]
+  },
+  "build": {
+   "card": {
+    "w": 288,
+    "h": 174,
+    "padTop": "18px",
+    "padInline": "16px",
+    "radius": "20px",
+    "bg": "rgb(255, 255, 255)",
+    "cls": "mds-chart-kit-card mds-chart-tanks"
+   },
+   "title": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "16px",
+    "weight": "600",
+    "lh": "24px",
+    "color": "rgb(16, 23, 25)",
+    "x": 16,
+    "y": 18,
+    "w": 256,
+    "h": 24,
+    "text": "إنجازك هذا الشهر"
+   },
+   "list": {
+    "x": 16,
+    "y": 56,
+    "w": 256,
+    "h": 100,
+    "cls": "mds-chart-tanks-list",
+    "gap": "4px",
+    "cols": "61px 61px 61px 61px"
+   },
+   "items": [
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "80%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 211,
+      "y": 56,
+      "w": 61,
+      "h": 100,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 218.5,
+      "y": 56,
+      "w": 50,
+      "h": 46,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 218.5,
+      "y": 68.2,
+      "w": 50,
+      "h": 33.8,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "18px",
+      "weight": "500",
+      "lh": "24px",
+      "color": "rgb(16, 23, 25)",
+      "x": 211,
+      "y": 112,
+      "w": 61,
+      "h": 24,
+      "text": "80%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "14px",
+      "weight": "600",
+      "lh": "20px",
+      "color": "rgb(16, 23, 25)",
+      "x": 211,
+      "y": 136,
+      "w": 61,
+      "h": 20,
+      "text": "سلّمت"
+     },
+     "detail": {
+      "x": 254,
+      "y": 40,
+      "w": 18,
+      "h": 10,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "13px",
+       "lh": "18px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "75%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 146,
+      "y": 56,
+      "w": 61,
+      "h": 100,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 153.5,
+      "y": 56,
+      "w": 50,
+      "h": 46,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 153.5,
+      "y": 70.5,
+      "w": 50,
+      "h": 31.5,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "18px",
+      "weight": "500",
+      "lh": "24px",
+      "color": "rgb(16, 23, 25)",
+      "x": 146,
+      "y": 112,
+      "w": 61,
+      "h": 24,
+      "text": "75%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "14px",
+      "weight": "600",
+      "lh": "20px",
+      "color": "rgb(16, 23, 25)",
+      "x": 146,
+      "y": 136,
+      "w": 61,
+      "h": 20,
+      "text": "بالموعد"
+     },
+     "detail": {
+      "x": 167.5,
+      "y": 40,
+      "w": 18,
+      "h": 10,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "13px",
+       "lh": "18px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "68%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 81,
+      "y": 56,
+      "w": 61,
+      "h": 100,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 88.5,
+      "y": 56,
+      "w": 50,
+      "h": 46,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 88.5,
+      "y": 73.7,
+      "w": 50,
+      "h": 28.3,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "18px",
+      "weight": "500",
+      "lh": "24px",
+      "color": "rgb(16, 23, 25)",
+      "x": 81,
+      "y": 112,
+      "w": 61,
+      "h": 24,
+      "text": "68%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "14px",
+      "weight": "600",
+      "lh": "20px",
+      "color": "rgb(16, 23, 25)",
+      "x": 81,
+      "y": 136,
+      "w": 61,
+      "h": 20,
+      "text": "سدّدت"
+     },
+     "detail": {
+      "x": 102.5,
+      "y": 40,
+      "w": 18,
+      "h": 10,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "13px",
+       "lh": "18px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "65%",
+     "color": "var(--mds-color-brand-signal)",
+     "edge": "var(--mds-color-brand-signal-text)",
+     "button": {
+      "x": 16,
+      "y": 56,
+      "w": 61,
+      "h": 100,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 23.5,
+      "y": 56,
+      "w": 50,
+      "h": 46,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(175, 73, 40) -1px 1px 0px 0px, rgb(175, 73, 40) -2px 2px 0px 0px, rgb(175, 73, 40) -3p"
+     },
+     "liquid": {
+      "x": 23.5,
+      "y": 75.1,
+      "w": 50,
+      "h": 26.9,
+      "bg": "rgb(217, 119, 87)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(217, 119, 87)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "18px",
+      "weight": "500",
+      "lh": "24px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 112,
+      "w": 61,
+      "h": 24,
+      "text": "65%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "14px",
+      "weight": "600",
+      "lh": "20px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 136,
+      "w": 61,
+      "h": 20,
+      "text": "حصّلت"
+     },
+     "detail": {
+      "x": 16,
+      "y": 40,
+      "w": 18,
+      "h": 10,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "13px",
+       "lh": "18px"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "webkit/320-f200": {
+  "model": {
+   "card": {
+    "w": 288,
+    "h": 410,
+    "padTop": "18px",
+    "padInline": "16px",
+    "radius": "20px",
+    "bg": "rgb(255, 255, 255)",
+    "cls": "mds-chart-kit-card mds-chart-tanks mds-chart-tanks--still"
+   },
+   "title": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "32px",
+    "weight": "600",
+    "lh": "48px",
+    "color": "rgb(16, 23, 25)",
+    "x": 16,
+    "y": 18,
+    "w": 256,
+    "h": 48,
+    "text": "إنجازك هذا الشهر"
+   },
+   "list": {
+    "x": 16,
+    "y": 80,
+    "w": 256,
+    "h": 312,
+    "cls": "mds-chart-tanks-list",
+    "gap": "24px 8px",
+    "cols": "124px 124px"
+   },
+   "items": [
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "80%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 148,
+      "y": 80,
+      "w": 124,
+      "h": 144,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 187,
+      "y": 80,
+      "w": 50,
+      "h": 46,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 187,
+      "y": 92.2,
+      "w": 50,
+      "h": 33.8,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "36px",
+      "weight": "500",
+      "lh": "48px",
+      "color": "rgb(16, 23, 25)",
+      "x": 148,
+      "y": 136,
+      "w": 124,
+      "h": 48,
+      "text": "80%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "28px",
+      "weight": "600",
+      "lh": "40px",
+      "color": "rgb(16, 23, 25)",
+      "x": 148,
+      "y": 184,
+      "w": 124,
+      "h": 40,
+      "text": "سلّمت"
+     },
+     "detail": {
+      "x": -16,
+      "y": -6370,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "26px",
+       "lh": "36px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "75%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 16,
+      "y": 80,
+      "w": 124,
+      "h": 144,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 55,
+      "y": 80,
+      "w": 50,
+      "h": 46,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 55,
+      "y": 94.5,
+      "w": 50,
+      "h": 31.5,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "36px",
+      "weight": "500",
+      "lh": "48px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 136,
+      "w": 124,
+      "h": 48,
+      "text": "75%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "28px",
+      "weight": "600",
+      "lh": "40px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 184,
+      "w": 124,
+      "h": 40,
+      "text": "بالموعد"
+     },
+     "detail": {
+      "x": -16,
+      "y": -6370,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "26px",
+       "lh": "36px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "68%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 148,
+      "y": 248,
+      "w": 124,
+      "h": 144,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 187,
+      "y": 248,
+      "w": 50,
+      "h": 46,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 187,
+      "y": 265.7,
+      "w": 50,
+      "h": 28.3,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "36px",
+      "weight": "500",
+      "lh": "48px",
+      "color": "rgb(16, 23, 25)",
+      "x": 148,
+      "y": 304,
+      "w": 124,
+      "h": 48,
+      "text": "68%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "28px",
+      "weight": "600",
+      "lh": "40px",
+      "color": "rgb(16, 23, 25)",
+      "x": 148,
+      "y": 352,
+      "w": 124,
+      "h": 40,
+      "text": "سدّدت"
+     },
+     "detail": {
+      "x": -16,
+      "y": -6370,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "26px",
+       "lh": "36px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "65%",
+     "color": "var(--mds-color-brand-signal)",
+     "edge": "var(--mds-color-brand-signal-text)",
+     "button": {
+      "x": 16,
+      "y": 248,
+      "w": 124,
+      "h": 144,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 55,
+      "y": 248,
+      "w": 50,
+      "h": 46,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(175, 73, 40) -1px 1px 0px 0px, rgb(175, 73, 40) -2px 2px 0px 0px, rgb(175, 73, 40) -3p"
+     },
+     "liquid": {
+      "x": 55,
+      "y": 267.1,
+      "w": 50,
+      "h": 26.9,
+      "bg": "rgb(217, 119, 87)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(217, 119, 87)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "36px",
+      "weight": "500",
+      "lh": "48px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 304,
+      "w": 124,
+      "h": 48,
+      "text": "65%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "28px",
+      "weight": "600",
+      "lh": "40px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 352,
+      "w": 124,
+      "h": 40,
+      "text": "حصّلت"
+     },
+     "detail": {
+      "x": -16,
+      "y": -6370,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "26px",
+       "lh": "36px"
+      }
+     }
+    }
+   ]
+  },
+  "build": {
+   "card": {
+    "w": 288,
+    "h": 410,
+    "padTop": "18px",
+    "padInline": "16px",
+    "radius": "20px",
+    "bg": "rgb(255, 255, 255)",
+    "cls": "mds-chart-kit-card mds-chart-tanks"
+   },
+   "title": {
+    "family": "IBM Plex Sans Arabic",
+    "size": "32px",
+    "weight": "600",
+    "lh": "48px",
+    "color": "rgb(16, 23, 25)",
+    "x": 16,
+    "y": 18,
+    "w": 256,
+    "h": 48,
+    "text": "إنجازك هذا الشهر"
+   },
+   "list": {
+    "x": 16,
+    "y": 80,
+    "w": 256,
+    "h": 312,
+    "cls": "mds-chart-tanks-list",
+    "gap": "24px 8px",
+    "cols": "124px 124px"
+   },
+   "items": [
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "80%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 148,
+      "y": 80,
+      "w": 124,
+      "h": 144,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 187,
+      "y": 80,
+      "w": 50,
+      "h": 46,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 187,
+      "y": 92.2,
+      "w": 50,
+      "h": 33.8,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "36px",
+      "weight": "500",
+      "lh": "48px",
+      "color": "rgb(16, 23, 25)",
+      "x": 148,
+      "y": 136,
+      "w": 124,
+      "h": 48,
+      "text": "80%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "28px",
+      "weight": "600",
+      "lh": "40px",
+      "color": "rgb(16, 23, 25)",
+      "x": 148,
+      "y": 184,
+      "w": 124,
+      "h": 40,
+      "text": "سلّمت"
+     },
+     "detail": {
+      "x": -16,
+      "y": -451.2,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "26px",
+       "lh": "36px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "75%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 16,
+      "y": 80,
+      "w": 124,
+      "h": 144,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 55,
+      "y": 80,
+      "w": 50,
+      "h": 46,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 55,
+      "y": 94.5,
+      "w": 50,
+      "h": 31.5,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "36px",
+      "weight": "500",
+      "lh": "48px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 136,
+      "w": 124,
+      "h": 48,
+      "text": "75%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "28px",
+      "weight": "600",
+      "lh": "40px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 184,
+      "w": 124,
+      "h": 40,
+      "text": "بالموعد"
+     },
+     "detail": {
+      "x": -16,
+      "y": -451.2,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "26px",
+       "lh": "36px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "68%",
+     "color": null,
+     "edge": null,
+     "button": {
+      "x": 148,
+      "y": 248,
+      "w": 124,
+      "h": 144,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 187,
+      "y": 248,
+      "w": 50,
+      "h": 46,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(14, 62, 70) -1px 1px 0px 0px, rgb(14, 62, 70) -2px 2px 0px 0px, rgb(14, 62, 70) -3px 3"
+     },
+     "liquid": {
+      "x": 187,
+      "y": 265.7,
+      "w": 50,
+      "h": 28.3,
+      "bg": "rgb(22, 77, 89)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(22, 77, 89)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "36px",
+      "weight": "500",
+      "lh": "48px",
+      "color": "rgb(16, 23, 25)",
+      "x": 148,
+      "y": 304,
+      "w": 124,
+      "h": 48,
+      "text": "68%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "28px",
+      "weight": "600",
+      "lh": "40px",
+      "color": "rgb(16, 23, 25)",
+      "x": 148,
+      "y": 352,
+      "w": 124,
+      "h": 40,
+      "text": "سدّدت"
+     },
+     "detail": {
+      "x": -16,
+      "y": -451.2,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "26px",
+       "lh": "36px"
+      }
+     }
+    },
+    {
+     "cls": "mds-chart-tanks-item",
+     "level": "65%",
+     "color": "var(--mds-color-brand-signal)",
+     "edge": "var(--mds-color-brand-signal-text)",
+     "button": {
+      "x": 16,
+      "y": 248,
+      "w": 124,
+      "h": 144,
+      "radius": "12px",
+      "minH": "48px"
+     },
+     "box": {
+      "x": 55,
+      "y": 248,
+      "w": 50,
+      "h": 46,
+      "bg": "rgb(221, 226, 230)",
+      "radius": "12px",
+      "shadow": "rgb(175, 73, 40) -1px 1px 0px 0px, rgb(175, 73, 40) -2px 2px 0px 0px, rgb(175, 73, 40) -3p"
+     },
+     "liquid": {
+      "x": 55,
+      "y": 267.1,
+      "w": 50,
+      "h": 26.9,
+      "bg": "rgb(217, 119, 87)",
+      "anim": "mds-chart-tanks-fill"
+     },
+     "wave": {
+      "h": 6,
+      "fill": "rgb(217, 119, 87)"
+     },
+     "value": {
+      "family": "Rubik",
+      "size": "36px",
+      "weight": "500",
+      "lh": "48px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 304,
+      "w": 124,
+      "h": 48,
+      "text": "65%",
+      "cls": "mds-chart-kit-number mds-chart-tanks-value"
+     },
+     "name": {
+      "family": "IBM Plex Sans Arabic",
+      "size": "28px",
+      "weight": "600",
+      "lh": "40px",
+      "color": "rgb(16, 23, 25)",
+      "x": 16,
+      "y": 352,
+      "w": 124,
+      "h": 40,
+      "text": "حصّلت"
+     },
+     "detail": {
+      "x": -16,
+      "y": -451.2,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(16, 23, 25)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "9px",
+      "opacity": "0",
+      "font": {
+       "size": "26px",
+       "lh": "36px"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

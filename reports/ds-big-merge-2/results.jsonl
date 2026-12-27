@@ -1,0 +1,66 @@
+{"gate": "build", "status": "OK", "rc": 0, "tail": "package build: OK (dist/ 464 files: esm 33, iife 25, css 21+)", "seconds": 0.4}
+{"gate": "standalone", "status": "OK", "rc": 0, "tail": "CHECK OK: standalone.html مطابق لإعادة التوليد بايت-ببايت", "seconds": 0.4}
+{"gate": "catalog", "status": "OK", "rc": 0, "tail": "Catalog: 15 families, 8 explicit variants, 15 compositions, paths and inventory OK", "seconds": 0.0}
+{"gate": "manifest", "status": "OK", "rc": 0, "tail": "CHECK OK: MANIFEST.json مطابق للمصدر (850 مدخلًا، قراءة فقط)", "seconds": 1.8}
+{"gate": "package", "status": "OK", "rc": 0, "tail": "package check: OK (24 entries build, ESM exports verified, no side effects at import, types for every entry)", "seconds": 0.4}
+{"gate": "static", "status": "FAIL", "rc": 1, "tail": "FAIL git diff --check (repository-owned files)", "seconds": 5.2}
+{"gate": "lint", "status": "OK", "rc": 0, "tail": "> eslint components shared", "seconds": 1.0}
+{"gate": "link-check", "status": "OK", "rc": 0, "tail": "link-check: 344 files, 0 with broken links", "seconds": 0.2}
+{"gate": "hardcoded-text", "status": "OK", "rc": 0, "tail": "hardcoded-text: PASS — صفر نصوص مثبتة، الاستيراد والمفاتيح والأنواع مكتملة", "seconds": 0.2}
+{"gate": "labels-doc", "status": "OK", "rc": 0, "tail": "CHECK OK: docs/LABELS.md مطابق للمصدر", "seconds": 0.0}
+{"gate": "ds-raw-values", "status": "OK", "rc": 0, "tail": "total: 1 ok, 0 failed", "seconds": 0.3}
+{"gate": "ds-banned", "status": "OK", "rc": 0, "tail": "total: 5 ok, 0 failed", "seconds": 4.4}
+{"gate": "ds-structure", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 0.1}
+{"gate": "ds-props", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 0.3}
+{"gate": "ds-imports", "status": "FAIL", "rc": 1, "tail": "total: 3 ok, 3 failed", "seconds": 0.5}
+{"gate": "ds-dup", "status": "FAIL", "rc": 1, "tail": "total: 0 ok, 2 failed", "seconds": 0.1}
+{"gate": "ds-copy", "status": "OK", "rc": 0, "tail": "total: 3 ok, 0 failed", "seconds": 0.5}
+{"gate": "ds-browsers", "status": "OK", "rc": 0, "tail": "total: 3 ok, 0 failed", "seconds": 0.1}
+{"gate": "ds-consumer", "status": "OK", "rc": 0, "tail": "total: 6 ok, 0 failed", "seconds": 14.3}
+{"gate": "ds-lowend", "status": "OK", "rc": 0, "tail": "total: 3 ok, 0 failed", "seconds": 0.1}
+{"gate": "device-lab-standalone", "status": "OK", "rc": 0, "tail": "CHECK OK: standalone.html مطابق لإعادة التوليد بايت-ببايت", "seconds": 0.1}
+{"gate": "static", "status": "FAIL", "rc": 1, "tail": "PASS git diff --check (repository-owned files)", "seconds": 4.8}
+{"gate": "ds-imports", "status": "OK", "rc": 0, "tail": "total: 4 ok, 0 failed", "seconds": 0.5}
+{"gate": "ds-dup", "status": "OK", "rc": 0, "tail": "total: 1 ok, 0 failed", "seconds": 0.1}
+{"gate": "static", "status": "FAIL", "rc": 1, "tail": "PASS git diff --check (repository-owned files)", "seconds": 4.9}
+{"gate": "static", "status": "FAIL", "rc": 1, "tail": "PASS git diff --check (repository-owned files)", "seconds": 4.8}
+{"gate": "static", "status": "FAIL", "rc": 1, "tail": "1133/1134 PASS", "seconds": 5.4}
+{"gate": "static", "status": "OK", "rc": 0, "tail": "1134/1134 PASS", "seconds": 5.3}
+{"gate": "package-install", "status": "OK", "rc": 0, "tail": "package-install: OK (7 خطوات)", "seconds": 54.4}
+{"gate": "labels-override", "status": "OK", "rc": 0, "tail": "43 PASS / 0 FAIL", "seconds": 5.0}
+{"gate": "audit", "status": "OK", "rc": 0, "tail": "68 PASS / 0 FAIL — /tmp/bigmerge2-out/audit", "seconds": 6.8}
+{"gate": "product-context", "status": "OK", "rc": 0, "tail": "Product context: 301 PASS / 0 FAIL", "seconds": 40.7}
+{"gate": "light-release", "status": "OK", "rc": 0, "tail": "35 PASS / 0 FAIL; 1 matrix cases; output /tmp/bigmerge2-out/release", "seconds": 4.1}
+{"gate": "mobile-experience", "status": "OK", "rc": 0, "tail": "126 PASS / 0 FAIL", "seconds": 6.6}
+{"gate": "light-calendar", "status": "OK", "rc": 0, "tail": "164 PASS / 0 FAIL — report /tmp/micro-light-calendar-check.json", "seconds": 7.2}
+{"gate": "light-data", "status": "OK", "rc": 0, "tail": "185 PASS / 0 FAIL; output /tmp/bigmerge2-out/light-data", "seconds": 9.7}
+{"gate": "component-consumption", "status": "OK", "rc": 0, "tail": "50 PASS / 0 FAIL", "seconds": 7.0}
+{"gate": "integration-boundaries", "status": "OK", "rc": 0, "tail": "{\"passed\": 77, \"failed\": 0, \"browser\": \"153.0.8010.12\"}", "seconds": 7.4}
+{"gate": "clone-lifecycle", "status": "OK", "rc": 0, "tail": "31 PASS / 0 FAIL", "seconds": 1.3}
+{"gate": "api-lifecycle", "status": "OK", "rc": 0, "tail": "197 PASS / 0 FAIL", "seconds": 3.6}
+{"gate": "screen", "status": "OK", "rc": 0, "tail": "19 PASS / 0 FAIL; output /tmp/bigmerge2-out/screen", "seconds": 1.8}
+{"gate": "text-scale", "status": "OK", "rc": 0, "tail": "21 PASS / 0 FAIL; output /tmp/bigmerge2-out/text-scale", "seconds": 4.8}
+{"gate": "device-lab", "status": "OK", "rc": 0, "tail": "44 PASS / 0 FAIL; output /tmp/bigmerge2-out/device-lab", "seconds": 20.5}
+{"gate": "numeric-geometry", "status": "OK", "rc": 0, "tail": "RESULT 51/51 passed; 0 failed", "seconds": 4.9}
+{"gate": "ui-system-showcase", "status": "OK", "rc": 0, "tail": "VERIFICATION: 126 PASS / 0 FAIL -> /tmp/micro-showcase-check-hwfk798e/verification.txt", "seconds": 74.0}
+{"gate": "preview-runtime", "status": "OK", "rc": 0, "tail": "119/119 PASS", "seconds": 117.3}
+{"gate": "ds-standalone-mode", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 3.4}
+{"gate": "ds-lab-fresh", "status": "OK", "rc": 0, "tail": "total: 1 ok, 0 failed", "seconds": 2.8}
+{"gate": "ds-measure", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 7.2}
+{"gate": "ds-a11y", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 4.7}
+{"gate": "ds-motion", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 8.0}
+{"gate": "ds-hidden-amounts", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 4.5}
+{"gate": "ds-lab-open", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 38.5}
+{"gate": "ds-font-shift", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 3.2}
+{"gate": "ds-tabular", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 4.6}
+{"gate": "ds-bidi", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 4.7}
+{"gate": "ds-small-screen", "status": "FAIL", "rc": 1, "tail": "total: 0 ok, 8 failed", "seconds": 5.3}
+{"gate": "ds-signal", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 5.3}
+{"gate": "ds-layout", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 79.6}
+{"gate": "ds-small-screen", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 5.3}
+{"gate": "ds-states-chromium", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 822.4}
+{"gate": "ds-states-webkit", "status": "OK", "rc": 0, "tail": "total: 1 ok, 0 failed", "seconds": 868.4}
+{"gate": "ds-lab-live-chromium", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 717.4}
+{"gate": "ds-lab-live-webkit", "status": "OK", "rc": 0, "tail": "total: 2 ok, 0 failed", "seconds": 779.0}
+{"gate": "visual-regression", "status": "OK", "rc": 0, "tail": "report: /tmp/bigmerge2-out/visual/report.json", "seconds": 129.2}
+{"gate": "git-diff-check", "status": "OK", "rc": 0, "tail": "", "seconds": 0.0}

@@ -1,0 +1,214 @@
+{
+  "chromium": {
+    "360@100": {
+      "hero": {
+        "size": "40px",
+        "line": "48px",
+        "weight": "500",
+        "klass": "mds-money mds-money--hero"
+      },
+      "heroShrunk": {
+        "size": "28px",
+        "line": "36px",
+        "weight": "500",
+        "klass": "mds-money mds-money--hero mds-money--shrunk"
+      },
+      "lgShrunk": {
+        "size": "22px",
+        "line": "30px",
+        "weight": "500",
+        "klass": "mds-money mds-money--lg mds-number-lg mds-money--shrunk"
+      },
+      "md": {
+        "size": "16px",
+        "line": "24px",
+        "weight": "600",
+        "klass": "mds-money mds-money--md"
+      }
+    },
+    "360@200": {
+      "hero": {
+        "size": "80px",
+        "line": "96px",
+        "weight": "500",
+        "klass": "mds-money mds-money--hero"
+      },
+      "heroShrunk": {
+        "size": "56px",
+        "line": "72px",
+        "weight": "500",
+        "klass": "mds-money mds-money--hero mds-money--shrunk"
+      },
+      "lgShrunk": {
+        "size": "44px",
+        "line": "60px",
+        "weight": "500",
+        "klass": "mds-money mds-money--lg mds-number-lg mds-money--shrunk"
+      },
+      "md": {
+        "size": "32px",
+        "line": "48px",
+        "weight": "600",
+        "klass": "mds-money mds-money--md"
+      }
+    },
+    "320@100": {
+      "hero": {
+        "size": "40px",
+        "line": "48px",
+        "weight": "500",
+        "klass": "mds-money mds-money--hero"
+      },
+      "heroShrunk": {
+        "size": "28px",
+        "line": "36px",
+        "weight": "500",
+        "klass": "mds-money mds-money--hero mds-money--shrunk"
+      },
+      "lgShrunk": {
+        "size": "22px",
+        "line": "30px",
+        "weight": "500",
+        "klass": "mds-money mds-money--lg mds-number-lg mds-money--shrunk"
+      },
+      "md": {
+        "size": "16px",
+        "line": "24px",
+        "weight": "600",
+        "klass": "mds-money mds-money--md"
+      }
+    },
+    "320@200": {
+      "hero": {
+        "size": "80px",
+        "line": "96px",
+        "weight": "500",
+        "klass": "mds-money mds-money--hero"
+      },
+      "heroShrunk": {
+        "size": "56px",
+        "line": "72px",
+        "weight": "500",
+        "klass": "mds-money mds-money--hero mds-money--shrunk"
+      },
+      "lgShrunk": {
+        "size": "44px",
+        "line": "60px",
+        "weight": "500",
+        "klass": "mds-money mds-money--lg mds-number-lg mds-money--shrunk"
+      },
+      "md": {
+        "size": "32px",
+        "line": "48px",
+        "weight": "600",
+        "klass": "mds-money mds-money--md"
+      }
+    }
+  },
+  "webkit": {
+    "360@100": {
+      "hero": {
+        "size": "40px",
+        "line": "48px",
+        "weight": "500",
+        "klass": "mds-money mds-money--hero"
+      },
+      "heroShrunk": {
+        "size": "28px",
+        "line": "36px",
+        "weight": "500",
+        "klass": "mds-money mds-money--hero mds-money--shrunk"
+      },
+      "lgShrunk": {
+        "size": "22px",
+        "line": "30px",
+        "weight": "500",
+        "klass": "mds-money mds-money--lg mds-number-lg mds-money--shrunk"
+      },
+      "md": {
+        "size": "16px",
+        "line": "24px",
+        "weight": "600",
+        "klass": "mds-money mds-money--md"
+      }
+    },
+    "360@200": {
+      "hero": {
+        "size": "80px",
+        "line": "96px",
+        "weight": "500",
+        "klass": "mds-money mds-money--hero"
+      },
+      "heroShrunk": {
+        "size": "56px",
+        "line": "72px",
+        "weight": "500",
+        "klass": "mds-money mds-money--hero mds-money--shrunk"
+      },
+      "lgShrunk": {
+        "size": "44px",
+        "line": "60px",
+        "weight": "500",
+        "klass": "mds-money mds-money--lg mds-number-lg mds-money--shrunk"
+      },
+      "md": {
+        "size": "32px",
+        "line": "48px",
+        "weight": "600",
+        "klass": "mds-money mds-money--md"
+      }
+    },
+    "320@100": {
+      "hero": {
+        "size": "40px",
+        "line": "48px",
+        "weight": "500",
+        "klass": "mds-money mds-money--hero"
+      },
+      "heroShrunk": {
+        "size": "28px",
+        "line": "36px",
+        "weight": "500",
+        "klass": "mds-money mds-money--hero mds-money--shrunk"
+      },
+      "lgShrunk": {
+        "size": "22px",
+        "line": "30px",
+        "weight": "500",
+        "klass": "mds-money mds-money--lg mds-number-lg mds-money--shrunk"
+      },
+      "md": {
+        "size": "16px",
+        "line": "24px",
+        "weight": "600",
+        "klass": "mds-money mds-money--md"
+      }
+    },
+    "320@200": {
+      "hero": {
+        "size": "80px",
+        "line": "96px",
+        "weight": "500",
+        "klass": "mds-money mds-money--hero"
+      },
+      "heroShrunk": {
+        "size": "56px",
+        "line": "72px",
+        "weight": "500",
+        "klass": "mds-money mds-money--hero mds-money--shrunk"
+      },
+      "lgShrunk": {
+        "size": "44px",
+        "line": "60px",
+        "weight": "500",
+        "klass": "mds-money mds-money--lg mds-number-lg mds-money--shrunk"
+      },
+      "md": {
+        "size": "32px",
+        "line": "48px",
+        "weight": "600",
+        "klass": "mds-money mds-money--md"
+      }
+    }
+  }
+}

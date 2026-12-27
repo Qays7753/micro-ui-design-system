@@ -1,0 +1,345 @@
+{
+  "verdict": "PASS",
+  "probe": "79-fchips",
+  "rows": [
+    {
+      "engine": "chromium",
+      "font": 100,
+      "rootFont": "16px",
+      "one": {
+        "rowH": 48,
+        "wrap": "nowrap",
+        "overflowX": "auto",
+        "scrollbarWidth": "none",
+        "scrolls": true,
+        "chipCount": 9,
+        "chipTops": [
+          -5933,
+          -5933,
+          -5933,
+          -5933,
+          -5933,
+          -5933,
+          -5933,
+          -5933,
+          -5933
+        ],
+        "peek": 24
+      },
+      "kinds": {
+        "chips": [
+          {
+            "text": "عمّان",
+            "hasCaret": true,
+            "caretSize": 14,
+            "hasCounterIcon": false,
+            "selected": true,
+            "bg": "rgba(0, 0, 0, 0)",
+            "h": 48
+          },
+          {
+            "text": "اليوم",
+            "hasCaret": true,
+            "caretSize": 14,
+            "hasCounterIcon": false,
+            "selected": false,
+            "bg": "rgba(0, 0, 0, 0)",
+            "h": 48
+          },
+          {
+            "text": "موثّق",
+            "hasCaret": false,
+            "caretSize": null,
+            "hasCounterIcon": false,
+            "selected": true,
+            "bg": "rgba(0, 0, 0, 0)",
+            "h": 48
+          },
+          {
+            "text": "الكل",
+            "hasCaret": false,
+            "caretSize": null,
+            "hasCounterIcon": false,
+            "selected": false,
+            "bg": "rgba(0, 0, 0, 0)",
+            "h": 48
+          },
+          {
+            "text": "الفلاتر · 2",
+            "hasCaret": false,
+            "caretSize": null,
+            "hasCounterIcon": true,
+            "selected": true,
+            "bg": "rgba(0, 0, 0, 0)",
+            "h": 48
+          }
+        ]
+      },
+      "at320": {
+        "rowH": 48,
+        "wrap": "nowrap",
+        "overflowX": "auto",
+        "scrollbarWidth": "none",
+        "scrolls": true,
+        "chipCount": 9,
+        "chipTops": [
+          -5945,
+          -5945,
+          -5945,
+          -5945,
+          -5945,
+          -5945,
+          -5945,
+          -5945,
+          -5945
+        ],
+        "peek": 42
+      }
+    },
+    {
+      "engine": "chromium",
+      "font": 200,
+      "rootFont": "32px",
+      "one": {
+        "rowH": 48,
+        "wrap": "nowrap",
+        "overflowX": "auto",
+        "scrollbarWidth": "none",
+        "scrolls": true,
+        "chipCount": 9,
+        "chipTops": [
+          -8917,
+          -8917,
+          -8917,
+          -8917,
+          -8917,
+          -8917,
+          -8917,
+          -8917,
+          -8917
+        ],
+        "peek": 28
+      },
+      "kinds": {
+        "chips": [
+          {
+            "text": "عمّان",
+            "hasCaret": true,
+            "caretSize": 14,
+            "hasCounterIcon": false,
+            "selected": true,
+            "bg": "rgba(0, 0, 0, 0)",
+            "h": 48
+          },
+          {
+            "text": "اليوم",
+            "hasCaret": true,
+            "caretSize": 14,
+            "hasCounterIcon": false,
+            "selected": false,
+            "bg": "rgba(0, 0, 0, 0)",
+            "h": 48
+          },
+          {
+            "text": "موثّق",
+            "hasCaret": false,
+            "caretSize": null,
+            "hasCounterIcon": false,
+            "selected": true,
+            "bg": "rgba(0, 0, 0, 0)",
+            "h": 48
+          },
+          {
+            "text": "الكل",
+            "hasCaret": false,
+            "caretSize": null,
+            "hasCounterIcon": false,
+            "selected": false,
+            "bg": "rgba(0, 0, 0, 0)",
+            "h": 48
+          },
+          {
+            "text": "الفلاتر · 2",
+            "hasCaret": false,
+            "caretSize": null,
+            "hasCounterIcon": true,
+            "selected": true,
+            "bg": "rgba(0, 0, 0, 0)",
+            "h": 48
+          }
+        ]
+      },
+      "at320": null
+    },
+    {
+      "engine": "webkit",
+      "font": 100,
+      "rootFont": "16px",
+      "one": {
+        "rowH": 48,
+        "wrap": "nowrap",
+        "overflowX": "auto",
+        "scrollbarWidth": "none",
+        "scrolls": true,
+        "chipCount": 9,
+        "chipTops": [
+          -5933,
+          -5933,
+          -5933,
+          -5933,
+          -5933,
+          -5933,
+          -5933,
+          -5933,
+          -5933
+        ],
+        "peek": 41.046875
+      },
+      "kinds": {
+        "chips": [
+          {
+            "text": "عمّان",
+            "hasCaret": true,
+            "caretSize": 14,
+            "hasCounterIcon": false,
+            "selected": true,
+            "bg": "rgba(0, 0, 0, 0)",
+            "h": 48
+          },
+          {
+            "text": "اليوم",
+            "hasCaret": true,
+            "caretSize": 14,
+            "hasCounterIcon": false,
+            "selected": false,
+            "bg": "rgba(0, 0, 0, 0)",
+            "h": 48
+          },
+          {
+            "text": "موثّق",
+            "hasCaret": false,
+            "caretSize": null,
+            "hasCounterIcon": false,
+            "selected": true,
+            "bg": "rgba(0, 0, 0, 0)",
+            "h": 48
+          },
+          {
+            "text": "الكل",
+            "hasCaret": false,
+            "caretSize": null,
+            "hasCounterIcon": false,
+            "selected": false,
+            "bg": "rgba(0, 0, 0, 0)",
+            "h": 48
+          },
+          {
+            "text": "الفلاتر · 2",
+            "hasCaret": false,
+            "caretSize": null,
+            "hasCounterIcon": true,
+            "selected": true,
+            "bg": "rgba(0, 0, 0, 0)",
+            "h": 48
+          }
+        ]
+      },
+      "at320": {
+        "rowH": 48,
+        "wrap": "nowrap",
+        "overflowX": "auto",
+        "scrollbarWidth": "none",
+        "scrolls": true,
+        "chipCount": 9,
+        "chipTops": [
+          -5885,
+          -5885,
+          -5885,
+          -5885,
+          -5885,
+          -5885,
+          -5885,
+          -5885,
+          -5885
+        ],
+        "peek": 24.046875
+      }
+    },
+    {
+      "engine": "webkit",
+      "font": 200,
+      "rootFont": "32px",
+      "one": {
+        "rowH": 48,
+        "wrap": "nowrap",
+        "overflowX": "auto",
+        "scrollbarWidth": "none",
+        "scrolls": true,
+        "chipCount": 9,
+        "chipTops": [
+          -8934,
+          -8934,
+          -8934,
+          -8934,
+          -8934,
+          -8934,
+          -8934,
+          -8934,
+          -8934
+        ],
+        "peek": 25.828125
+      },
+      "kinds": {
+        "chips": [
+          {
+            "text": "عمّان",
+            "hasCaret": true,
+            "caretSize": 14,
+            "hasCounterIcon": false,
+            "selected": true,
+            "bg": "rgba(0, 0, 0, 0)",
+            "h": 48
+          },
+          {
+            "text": "اليوم",
+            "hasCaret": true,
+            "caretSize": 14,
+            "hasCounterIcon": false,
+            "selected": false,
+            "bg": "rgba(0, 0, 0, 0)",
+            "h": 48
+          },
+          {
+            "text": "موثّق",
+            "hasCaret": false,
+            "caretSize": null,
+            "hasCounterIcon": false,
+            "selected": true,
+            "bg": "rgba(0, 0, 0, 0)",
+            "h": 48
+          },
+          {
+            "text": "الكل",
+            "hasCaret": false,
+            "caretSize": null,
+            "hasCounterIcon": false,
+            "selected": false,
+            "bg": "rgba(0, 0, 0, 0)",
+            "h": 48
+          },
+          {
+            "text": "الفلاتر · 2",
+            "hasCaret": false,
+            "caretSize": null,
+            "hasCounterIcon": true,
+            "selected": true,
+            "bg": "rgba(0, 0, 0, 0)",
+            "h": 48
+          }
+        ]
+      },
+      "at320": null
+    }
+  ],
+  "bad": []
+}

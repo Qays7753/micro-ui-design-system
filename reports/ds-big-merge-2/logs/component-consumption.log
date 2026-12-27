@@ -1,0 +1,58 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/component-consumption-contract-check.py
+[exit 0 after 7.0s]
+
+--- stdout ---
+PASS single icon-close modal traps Tab in both directions
+PASS modal restores its opener
+PASS picker clone selects and emits exactly once
+PASS picker reconnect remains single-bound
+PASS replacement loading hides its visible label
+PASS default loading preserves its text
+PASS recovery action uses library font and no native button chrome
+PASS signed: negative sign precedes digits / rtl
+PASS metric: negative sign precedes digits / rtl
+PASS circles: negative sign precedes digits / rtl
+PASS packed: negative sign precedes digits / rtl
+PASS visible time reading: explicit ISO year-month-day order / rtl
+PASS time table label: explicit ISO year-month-day order / rtl
+PASS signed: negative sign precedes digits / ltr
+PASS metric: negative sign precedes digits / ltr
+PASS circles: negative sign precedes digits / ltr
+PASS packed: negative sign precedes digits / ltr
+PASS visible time reading: explicit ISO year-month-day order / ltr
+PASS time table label: explicit ISO year-month-day order / ltr
+PASS data table retains invalid raw input and state
+PASS sheet drag beyond threshold closes it via the same close path
+PASS haptics disabled by default — drag close does not vibrate
+PASS enabled haptics: drag close vibrates 10ms and refocuses into parent
+PASS sheet drag below threshold bounces back and stays open
+PASS metric table retains zero and Arabic state
+PASS circles invalid value without display/raw renders invalid text, no throw
+PASS filter panel change updates summary (no-undef target path)
+PASS enterkeyhint defaults: next/search computed, consumer value preserved
+PASS Enter on a next field moves focus to the following field
+PASS back closes the top layer only (nested order) and refocus stays inside parent
+PASS back again closes the parent and refocuses its opener
+PASS closing by button consumes the pushed history state (no leftovers)
+PASS destroy() removes the binding — opening writes no history
+PASS haptics: pulse is suppressed under prefers-reduced-motion
+PASS toast appearance never steals focus
+PASS focused toast survives its original expiry
+PASS manual close returns focus to declared target once
+PASS manual close cancels pending expiry
+PASS focus movement between toast children stays paused
+PASS focus exit resumes remaining lifetime
+PASS resumed expiry hides without stealing outside focus
+PASS programmatic close never steals outside focus
+PASS disconnect cleans paused toast and leaves no late expiry
+PASS caller can declare a dynamic Element return target
+PASS re-show while focused starts a paused fresh lifetime
+PASS fresh lifetime is not shortened by old callbacks
+PASS fresh session expires normally after focus leaves
+PASS explicit close-button return target overrides root target
+PASS disabled return target is never focused
+PASS no source JavaScript or resource errors
+50 PASS / 0 FAIL
+
+--- stderr ---
+(empty)

@@ -1,0 +1,146 @@
+[
+ {
+  "shot": "chromium-360-cells-row",
+  "label": "الملحق-ب",
+  "check": "صف الخلايا بلا تمرير",
+  "body": "driverDirectory",
+  "scrollWidth": 328,
+  "clientWidth": 328,
+  "cellCount": 4,
+  "ok": true
+ },
+ {
+  "shot": "chromium-360-menu-from",
+  "label": "الملحق-ب",
+  "check": "خلية «من» وحدها 13 خياراً",
+  "menus": 1,
+  "options": 13,
+  "ok": true
+ },
+ {
+  "shot": "chromium-360-outside-press",
+  "label": "الملحق-ب",
+  "check": "الضغطة خارج القائمة لا تمرّ",
+  "before": "driverDirectory",
+  "after": "driverDirectory",
+  "menusLeft": 1,
+  "ok": false
+ },
+ {
+  "shot": "chromium-day-menu",
+  "label": "الملحق-ب",
+  "check": "اليوم 8 مفردة واليوم/غداً",
+  "options": 8,
+  "today": true,
+  "tomorrow": true,
+  "ok": true
+ },
+ {
+  "shot": "chromium-320-cells-row",
+  "label": "الملحق-ب",
+  "check": "صف الخلايا بلا تمرير",
+  "body": "driverDirectory",
+  "scrollWidth": 288,
+  "clientWidth": 288,
+  "cellCount": 4,
+  "ok": true
+ },
+ {
+  "shot": "chromium-320-menu-from",
+  "label": "الملحق-ب",
+  "check": "خلية «من» وحدها 13 خياراً",
+  "menus": 1,
+  "options": 13,
+  "ok": true
+ },
+ {
+  "shot": "chromium-320-outside-press",
+  "label": "الملحق-ب",
+  "check": "الضغطة خارج القائمة لا تمرّ",
+  "before": "driverDirectory",
+  "after": "driverFile",
+  "menusLeft": 0,
+  "ok": false
+ },
+ {
+  "shot": "chromium-log-status-cell",
+  "label": "الملحق-ب",
+  "check": "سجلّي: الحالة ▾ في سطر النتيجة",
+  "line": true,
+  "segments": 3,
+  "statusCell": true,
+  "ok": true
+ },
+ {
+  "shot": "webkit-360-cells-row",
+  "label": "الملحق-ب",
+  "check": "صف الخلايا بلا تمرير",
+  "body": "driverDirectory",
+  "scrollWidth": 328,
+  "clientWidth": 328,
+  "cellCount": 4,
+  "ok": true
+ },
+ {
+  "shot": "webkit-360-menu-from",
+  "label": "الملحق-ب",
+  "check": "خلية «من» وحدها 13 خياراً",
+  "menus": 1,
+  "options": 13,
+  "ok": true
+ },
+ {
+  "shot": "webkit-360-outside-press",
+  "label": "الملحق-ب",
+  "check": "الضغطة خارج القائمة لا تمرّ",
+  "before": "driverDirectory",
+  "after": "driverDirectory",
+  "menusLeft": 1,
+  "ok": false
+ },
+ {
+  "shot": "webkit-day-menu",
+  "label": "الملحق-ب",
+  "check": "اليوم 8 مفردة واليوم/غداً",
+  "options": 8,
+  "today": true,
+  "tomorrow": true,
+  "ok": true
+ },
+ {
+  "shot": "webkit-320-cells-row",
+  "label": "الملحق-ب",
+  "check": "صف الخلايا بلا تمرير",
+  "body": "driverDirectory",
+  "scrollWidth": 288,
+  "clientWidth": 288,
+  "cellCount": 4,
+  "ok": true
+ },
+ {
+  "shot": "webkit-320-menu-from",
+  "label": "الملحق-ب",
+  "check": "خلية «من» وحدها 13 خياراً",
+  "menus": 1,
+  "options": 13,
+  "ok": true
+ },
+ {
+  "shot": "webkit-320-outside-press",
+  "label": "الملحق-ب",
+  "check": "الضغطة خارج القائمة لا تمرّ",
+  "before": "driverDirectory",
+  "after": "driverFile",
+  "menusLeft": 0,
+  "ok": false
+ },
+ {
+  "shot": "webkit-log-status-cell",
+  "label": "الملحق-ب",
+  "check": "سجلّي: الحالة ▾ في سطر النتيجة",
+  "line": true,
+  "segments": 3,
+  "statusCell": true,
+  "ok": true
+ }
+]

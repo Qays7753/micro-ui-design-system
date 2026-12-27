@@ -1,0 +1,5 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS ds-registry/catalog | catalog covers all 128 component folders (139 sections, exceptions documented in config)
+PASS ds-registry/page-roots/chromium | every mds-* class on the page is library-defined (1814 known classes)
+PASS ds-registry/page-roots/webkit | every mds-* class on the page is library-defined (1814 known classes)
+total: 3 ok, 0 failed

@@ -1,0 +1,3 @@
+PASS ds-lab-live/catalog/chromium | 653 presses, every one changed its element or the page, view toggle flips
+PASS ds-lab-live/compose/chromium | 21 presses, every one changed its element or the page, view toggle flips
+total: 2 ok, 0 failed

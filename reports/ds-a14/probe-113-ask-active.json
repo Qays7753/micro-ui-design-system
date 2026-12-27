@@ -1,0 +1,96 @@
+{
+  "engines": {
+    "chromium": {
+      "before": {
+        "found": true,
+        "tag": "BUTTON",
+        "cls": "mds-ask-button",
+        "bg": "rgba(0, 0, 0, 0)",
+        "faceTransform": "none",
+        "faceBg": "rgb(255, 255, 255)"
+      },
+      "samples": [
+        {
+          "found": true,
+          "tag": "BUTTON",
+          "cls": "mds-ask-button",
+          "bg": "rgb(238, 241, 243)",
+          "faceTransform": "matrix(0.987127, 0, 0, 0.987127, 0, 0)",
+          "faceBg": "rgb(252, 253, 253)"
+        },
+        {
+          "found": true,
+          "tag": "BUTTON",
+          "cls": "mds-ask-button",
+          "bg": "rgb(238, 241, 243)",
+          "faceTransform": "matrix(0.961758, 0, 0, 0.961758, 0, 0)",
+          "faceBg": "rgb(245, 247, 248)"
+        },
+        {
+          "found": true,
+          "tag": "BUTTON",
+          "cls": "mds-ask-button",
+          "bg": "rgb(238, 241, 243)",
+          "faceTransform": "matrix(0.96, 0, 0, 0.96, 0, 0)",
+          "faceBg": "rgb(238, 241, 243)"
+        }
+      ],
+      "after": {
+        "found": true,
+        "tag": "BUTTON",
+        "cls": "mds-ask-button",
+        "bg": "rgba(0, 0, 0, 0)",
+        "faceTransform": "none",
+        "faceBg": "rgb(252, 252, 253)"
+      }
+    },
+    "webkit": {
+      "before": {
+        "found": true,
+        "tag": "BUTTON",
+        "cls": "mds-ask-button",
+        "bg": "rgba(0, 0, 0, 0)",
+        "faceTransform": "none",
+        "faceBg": "rgb(255, 255, 255)"
+      },
+      "samples": [
+        {
+          "found": true,
+          "tag": "BUTTON",
+          "cls": "mds-ask-button",
+          "bg": "rgb(238, 241, 243)",
+          "faceTransform": "matrix(0.975981, 0, 0, 0.975981, 0, 0)",
+          "faceBg": "rgb(250, 251, 252)"
+        },
+        {
+          "found": true,
+          "tag": "BUTTON",
+          "cls": "mds-ask-button",
+          "bg": "rgb(238, 241, 243)",
+          "faceTransform": "matrix(0.960102, 0, 0, 0.960102, 0, 0)",
+          "faceBg": "rgb(245, 247, 248)"
+        },
+        {
+          "found": true,
+          "tag": "BUTTON",
+          "cls": "mds-ask-button",
+          "bg": "rgb(238, 241, 243)",
+          "faceTransform": "matrix(0.96, 0, 0, 0.96, 0, 0)",
+          "faceBg": "rgb(238, 241, 243)"
+        }
+      ],
+      "after": {
+        "found": true,
+        "tag": "BUTTON",
+        "cls": "mds-ask-button",
+        "bg": "rgba(0, 0, 0, 0)",
+        "faceTransform": "none",
+        "faceBg": "rgb(255, 255, 255)"
+      }
+    }
+  },
+  "changedUnderHold": {
+    "chromium": true,
+    "webkit": true
+  }
+}

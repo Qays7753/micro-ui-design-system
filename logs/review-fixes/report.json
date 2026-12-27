@@ -1,0 +1,60 @@
+{
+  "q1_amounts": {
+    "has_45_dinar": true,
+    "no_45000_raw": true,
+    "has_1280_dinar": true,
+    "no_1280_raw": true
+  },
+  "q6_shape": {
+    "cardsNotInSurface": true,
+    "headNotInSurface": true,
+    "headText": "ديون مفتوحة (7)",
+    "countBesideName": true,
+    "headButtons": 1,
+    "headValueCell": false
+  },
+  "q7_product_first": {
+    "orderTitleIsProduct": true,
+    "orderCaption": "سلمى الحوراني · الطلب 1175 · موعده 25/11/2026",
+    "noPriceHasNoAmount": true,
+    "debtTitle": "سلمى الحوراني",
+    "debtCaption": "متبقٍ على طلب · لك",
+    "noBdunIsm": true
+  },
+  "q5_no_price": {
+    "sheet_open": true,
+    "sheet_is_order_page": true,
+    "still_on_review": true,
+    "card_still_open": true
+  },
+  "q4_p14": {
+    "sheet_title": true,
+    "name_and_amount": true,
+    "no_amount_input": true,
+    "fund_chips": 3
+  },
+  "q3_toast": {
+    "undo_button_after_settle": true,
+    "settle_buttons_before_undo": 6,
+    "settle_buttons_after_undo": 7,
+    "undo_reopened_card": true
+  },
+  "after_answers": {
+    "doneBadges": 2,
+    "collapsed": 10,
+    "openButtons": 0,
+    "headsText": [
+      "طلبات فات موعدها (2)تمّ",
+      "ديون مفتوحة (8)تمّ"
+    ]
+  },
+  "after_return": {
+    "doneBadges": 2,
+    "collapsed": 10,
+    "headsText": [
+      "طلبات فات موعدها (2)تمّ",
+      "ديون مفتوحة (8)تمّ"
+    ]
+  },
+  "page_errors": []
+}

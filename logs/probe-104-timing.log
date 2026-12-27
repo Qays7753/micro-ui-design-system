@@ -1,0 +1,31 @@
+goto: True
+t+50ms: vw=360 host=13..373 layerT=none bad=5
+     {'tag': 'DIV.sim-screen-host', 'left': 13, 'right': 373, 'w': 360, 'transform': None, 'text': 'سجل السائقعمر الزعبي\xa0·\xa0السائق '}
+     {'tag': 'DIV.sim-screen-layer', 'left': 13, 'right': 373, 'w': 360, 'transform': None, 'text': 'سجل السائقعمر الزعبي\xa0·\xa0السائق '}
+     {'tag': 'DIV.sim-screen', 'left': 13, 'right': 373, 'w': 360, 'transform': None, 'text': 'سجل السائقعمر الزعبي\xa0·\xa0السائق '}
+     {'tag': 'DIV.mds-context-bar', 'left': 13, 'right': 373, 'w': 360, 'transform': None, 'text': 'سجل السائق'}
+t+300ms: vw=360 host=13..373 layerT=none bad=5
+     {'tag': 'DIV.sim-screen-host', 'left': 13, 'right': 373, 'w': 360, 'transform': None, 'text': 'سجل السائقعمر الزعبي\xa0·\xa0السائق '}
+     {'tag': 'DIV.sim-screen-layer', 'left': 13, 'right': 373, 'w': 360, 'transform': None, 'text': 'سجل السائقعمر الزعبي\xa0·\xa0السائق '}
+     {'tag': 'DIV.sim-screen', 'left': 13, 'right': 373, 'w': 360, 'transform': None, 'text': 'سجل السائقعمر الزعبي\xa0·\xa0السائق '}
+     {'tag': 'DIV.mds-context-bar', 'left': 13, 'right': 373, 'w': 360, 'transform': None, 'text': 'سجل السائق'}
+t+700ms: vw=360 host=13..373 layerT=none bad=5
+     {'tag': 'DIV.sim-screen-host', 'left': 13, 'right': 373, 'w': 360, 'transform': None, 'text': 'سجل السائقعمر الزعبي\xa0·\xa0السائق '}
+     {'tag': 'DIV.sim-screen-layer', 'left': 13, 'right': 373, 'w': 360, 'transform': None, 'text': 'سجل السائقعمر الزعبي\xa0·\xa0السائق '}
+     {'tag': 'DIV.sim-screen', 'left': 13, 'right': 373, 'w': 360, 'transform': None, 'text': 'سجل السائقعمر الزعبي\xa0·\xa0السائق '}
+     {'tag': 'DIV.mds-context-bar', 'left': 13, 'right': 373, 'w': 360, 'transform': None, 'text': 'سجل السائق'}
+t+1200ms: vw=360 host=13..373 layerT=none bad=5
+     {'tag': 'DIV.sim-screen-host', 'left': 13, 'right': 373, 'w': 360, 'transform': None, 'text': 'سجل السائقعمر الزعبي\xa0·\xa0السائق '}
+     {'tag': 'DIV.sim-screen-layer', 'left': 13, 'right': 373, 'w': 360, 'transform': None, 'text': 'سجل السائقعمر الزعبي\xa0·\xa0السائق '}
+     {'tag': 'DIV.sim-screen', 'left': 13, 'right': 373, 'w': 360, 'transform': None, 'text': 'سجل السائقعمر الزعبي\xa0·\xa0السائق '}
+     {'tag': 'DIV.mds-context-bar', 'left': 13, 'right': 373, 'w': 360, 'transform': None, 'text': 'سجل السائق'}
+t+2000ms: vw=360 host=13..373 layerT=none bad=5
+     {'tag': 'DIV.sim-screen-host', 'left': 13, 'right': 373, 'w': 360, 'transform': None, 'text': 'سجل السائقعمر الزعبي\xa0·\xa0السائق '}
+     {'tag': 'DIV.sim-screen-layer', 'left': 13, 'right': 373, 'w': 360, 'transform': None, 'text': 'سجل السائقعمر الزعبي\xa0·\xa0السائق '}
+     {'tag': 'DIV.sim-screen', 'left': 13, 'right': 373, 'w': 360, 'transform': None, 'text': 'سجل السائقعمر الزعبي\xa0·\xa0السائق '}
+     {'tag': 'DIV.mds-context-bar', 'left': 13, 'right': 373, 'w': 360, 'transform': None, 'text': 'سجل السائق'}
+t+3000ms: vw=360 host=13..373 layerT=none bad=5
+     {'tag': 'DIV.sim-screen-host', 'left': 13, 'right': 373, 'w': 360, 'transform': None, 'text': 'سجل السائقعمر الزعبي\xa0·\xa0السائق '}
+     {'tag': 'DIV.sim-screen-layer', 'left': 13, 'right': 373, 'w': 360, 'transform': None, 'text': 'سجل السائقعمر الزعبي\xa0·\xa0السائق '}
+     {'tag': 'DIV.sim-screen', 'left': 13, 'right': 373, 'w': 360, 'transform': None, 'text': 'سجل السائقعمر الزعبي\xa0·\xa0السائق '}
+     {'tag': 'DIV.mds-context-bar', 'left': 13, 'right': 373, 'w': 360, 'transform': None, 'text': 'سجل السائق'}

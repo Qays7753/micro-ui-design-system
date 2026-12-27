@@ -1,0 +1,98 @@
+{
+  "chromium": {
+    "reviewCardChips": [
+      {
+        "text": "تم التسليم",
+        "clipped": 0,
+        "wraps": true,
+        "h": 60,
+        "w": 71
+      },
+      {
+        "text": "ملغى",
+        "clipped": 0,
+        "wraps": true,
+        "h": 60,
+        "w": 71
+      },
+      {
+        "text": "ما زال قائماً",
+        "clipped": 0,
+        "wraps": true,
+        "h": 60,
+        "w": 71
+      }
+    ],
+    "sheetFirst": {
+      "texts": [
+        "فستان سهرة · درج الكاش",
+        "فستان سهرة · درج الكاش"
+      ],
+      "clippedChildren": [
+        {
+          "cls": "mds-entity-mark-initial",
+          "dy": 4,
+          "dx": 0
+        },
+        {
+          "cls": "mds-object-row-title mds-type-body-strong",
+          "dy": 0,
+          "dx": 22
+        },
+        {
+          "cls": "mds-entity-mark-initial",
+          "dy": 4,
+          "dx": 0
+        }
+      ]
+    },
+    "insight": {
+      "checked": true,
+      "overlaps": [],
+      "sentenceText": "صافي ربحك 312د312 دينار د"
+    }
+  },
+  "webkit": {
+    "reviewCardChips": [
+      {
+        "text": "تم التسليم",
+        "clipped": 0,
+        "wraps": true,
+        "h": 60,
+        "w": 71
+      },
+      {
+        "text": "ملغى",
+        "clipped": 0,
+        "wraps": true,
+        "h": 60,
+        "w": 71
+      },
+      {
+        "text": "ما زال قائماً",
+        "clipped": 0,
+        "wraps": true,
+        "h": 60,
+        "w": 71
+      }
+    ],
+    "sheetFirst": {
+      "texts": [
+        "فستان سهرة · درج الكاش",
+        "فستان سهرة · درج الكاش"
+      ],
+      "clippedChildren": [
+        {
+          "cls": "mds-object-row-title mds-type-body-strong",
+          "dy": 0,
+          "dx": 19
+        }
+      ]
+    },
+    "insight": {
+      "checked": true,
+      "overlaps": [],
+      "sentenceText": "صافي ربحك 312د312 دينار د"
+    }
+  }
+}

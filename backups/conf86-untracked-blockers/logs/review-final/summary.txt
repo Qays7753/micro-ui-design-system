@@ -1,0 +1,39 @@
+== review-final START 2026-12-17T22:11:07Z
+== builds START 2026-12-17T22:11:07Z
+build-ds: exit=0 2026-12-17T22:11:15Z
+build-standalone-ds-lab: exit=0 2026-12-17T22:11:18Z
+build-sim: exit=0 2026-12-17T22:11:35Z
+build-device-lab: exit=0 2026-12-17T22:11:35Z
+device-lab-check: exit=0 2026-12-17T22:11:35Z
+manifest-build: exit=0 2026-12-17T22:11:38Z
+== builds DONE 2026-12-17T22:11:38Z
+== static gates START 2026-12-17T22:11:38Z
+vitest-ds: exit=0 2026-12-17T22:13:35Z
+vitest-sim: exit=0 2026-12-17T22:15:51Z
+typecheck-ds: exit=0 2026-12-17T22:16:02Z
+typecheck-sim: exit=0 2026-12-17T22:16:14Z
+typecheck-root: exit=0 2026-12-17T22:16:15Z
+lint-ds: exit=0 2026-12-17T22:16:30Z
+lint-sim: exit=0 2026-12-17T22:16:44Z
+== static gates DONE 2026-12-17T22:16:44Z
+== tool-13 sim START 2026-12-17T22:16:44Z
+13-sim-chromium: exit=1 2026-12-17T22:29:55Z
+13-sim-webkit: exit=1 2026-12-17T22:43:09Z
+== tool-13 sim DONE 2026-12-17T22:43:09Z
+== touch_audit START 2026-12-17T22:43:09Z
+touch-audit-chromium: exit=0 2026-12-17T22:51:07Z
+touch-audit-webkit: exit=0 2026-12-17T22:59:25Z
+== touch_audit DONE 2026-12-17T22:59:25Z
+== ds gates START 2026-12-17T22:59:25Z
+ds-small-screen: exit=0 2026-12-17T22:59:31Z
+ds-states: exit=1 2026-12-17T23:38:29Z
+ds-motion: exit=0 2026-12-17T23:38:39Z
+== ds gates DONE 2026-12-17T23:38:39Z
+== sweep probe START 2026-12-17T23:38:39Z
+sweep-owner: exit=0 2026-12-18T00:05:16Z
+sweep-driver: exit=0 2026-12-18T00:13:45Z
+sweep-supplier: exit=0 2026-12-18T00:33:30Z
+sweep-reviewer: exit=0 2026-12-18T00:49:23Z
+sweep-guest: exit=0 2026-12-18T01:10:05Z
+== sweep probe DONE 2026-12-18T01:10:05Z
+== review-final ALL DONE 2026-12-18T01:10:05Z

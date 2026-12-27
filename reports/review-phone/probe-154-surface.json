@@ -1,0 +1,100 @@
+{
+ "lab": [
+  {
+   "engine": "chromium",
+   "contract": {
+    "role": "button",
+    "tabIndex": "0",
+    "ariaLabel": "افتح المالية",
+    "pressableClass": true,
+    "counter": "فتح المالية من جسد السطح: 0 مرة — ومن زر المصدر المدمج: 0 مرة",
+    "hasRing": false
+   },
+   "bodyPress": {
+    "role": "button",
+    "tabIndex": "0",
+    "ariaLabel": "افتح المالية",
+    "pressableClass": true,
+    "counter": "فتح المالية من جسد السطح: 1 مرة — ومن زر المصدر المدمج: 0 مرة",
+    "hasRing": false
+   },
+   "keyboard": {
+    "role": "button",
+    "tabIndex": "0",
+    "ariaLabel": "افتح المالية",
+    "pressableClass": true,
+    "counter": "فتح المالية من جسد السطح: 2 مرة — ومن زر المصدر المدمج: 0 مرة",
+    "hasRing": true
+   },
+   "nestedPress": {
+    "role": "button",
+    "tabIndex": "0",
+    "ariaLabel": "افتح المالية",
+    "pressableClass": true,
+    "counter": "فتح المالية من جسد السطح: 2 مرة — ومن زر المصدر المدمج: 1 مرة",
+    "hasRing": false
+   }
+  },
+  {
+   "engine": "webkit",
+   "contract": {
+    "role": "button",
+    "tabIndex": "0",
+    "ariaLabel": "افتح المالية",
+    "pressableClass": true,
+    "counter": "فتح المالية من جسد السطح: 0 مرة — ومن زر المصدر المدمج: 0 مرة",
+    "hasRing": false
+   },
+   "bodyPress": {
+    "role": "button",
+    "tabIndex": "0",
+    "ariaLabel": "افتح المالية",
+    "pressableClass": true,
+    "counter": "فتح المالية من جسد السطح: 1 مرة — ومن زر المصدر المدمج: 0 مرة",
+    "hasRing": false
+   },
+   "keyboard": {
+    "role": "button",
+    "tabIndex": "0",
+    "ariaLabel": "افتح المالية",
+    "pressableClass": true,
+    "counter": "فتح المالية من جسد السطح: 2 مرة — ومن زر المصدر المدمج: 0 مرة",
+    "hasRing": true
+   },
+   "nestedPress": {
+    "role": "button",
+    "tabIndex": "0",
+    "ariaLabel": "افتح المالية",
+    "pressableClass": true,
+    "counter": "فتح المالية من جسد السطح: 2 مرة — ومن زر المصدر المدمج: 1 مرة",
+    "hasRing": false
+   }
+  }
+ ],
+ "sim": {
+  "chromium": {
+   "reached": true,
+   "balanceSurfaceFound": true,
+   "surface": {
+    "x": 24,
+    "y": 1386.5,
+    "role": null,
+    "screen": "today"
+   },
+   "screenAfterBodyPress": "today"
+  },
+  "webkit": {
+   "reached": true,
+   "balanceSurfaceFound": true,
+   "surface": {
+    "x": 24,
+    "y": 1386.5,
+    "role": null,
+    "screen": "today"
+   },
+   "screenAfterBodyPress": "today"
+  }
+ },
+ "bad": [],
+ "verdict": "PASS"
+}

@@ -1,0 +1,120 @@
+{
+ "engine": "webkit",
+ "rows": [
+  {
+   "screen": "اختيار الدور",
+   "button": "صف «مخبز الأصيل للجملة» (مورد)",
+   "happened": "دخل market (قرار 50: أولًا «السوق»)",
+   "ok": true
+  },
+  {
+   "screen": "السوق (مورد)",
+   "button": "ثلاثة تبويبات (قرار 50)",
+   "happened": "التبويبات 3",
+   "ok": true
+  },
+  {
+   "screen": "إعلاناتي",
+   "button": "قائمة إعلاناتي (S-سوق/S-01 — البند 122)",
+   "happened": "2 صفوف بيانات (المورد والتوثيق) بعد إعادة البناء",
+   "ok": true
+  },
+  {
+   "screen": "إعلاناتي",
+   "button": "صف بيانات المورد",
+   "happened": "ورقة «بيانات المورد»",
+   "ok": true
+  },
+  {
+   "screen": "إعلاناتي",
+   "button": "التبويبات بأعدادها — «الكل» وافتراضياً (هـ.4)",
+   "happened": "6 تبويبات («الكل» + خمسة حالات) والافتراضي «الكل»",
+   "ok": true
+  },
+  {
+   "screen": "إعلاناتي",
+   "button": "قائمة «منشورة»",
+   "happened": "4 صفوف — زر سريع واحد لكل صف (قرار 11)",
+   "ok": true
+  },
+  {
+   "screen": "إعلاناتي",
+   "button": "التحديث السريع (S-02)",
+   "happened": "ورقة «تحديث سريع» من الصف",
+   "ok": true
+  },
+  {
+   "screen": "إعلاناتي",
+   "button": "قائمة «⋯»",
+   "happened": "ورقة «خيارات أخرى» و«شارك» فيها",
+   "ok": true
+  },
+  {
+   "screen": "إعلاناتي",
+   "button": "«أضف إعلاناً» يفتح المحرر شاشةً (S-05)",
+   "happened": "الشاشة listingEditor",
+   "ok": true
+  },
+  {
+   "screen": "إعلاناتي",
+   "button": "رجوع المحرر بلا تغييرات (لا S-07 — لا شيء متغير)",
+   "happened": "الشاشة myListings",
+   "ok": true
+  },
+  {
+   "screen": "إعلاناتي",
+   "button": "تبويب «السوق»",
+   "happened": "الشاشة market",
+   "ok": true
+  },
+  {
+   "screen": "M-02",
+   "button": "كل الأقسام",
+   "happened": "الشاشة marketAllCats — 20 قسماً بقائمة صفوف",
+   "ok": true
+  },
+  {
+   "screen": "M-03",
+   "button": "شاشة القسم",
+   "happened": "الشاشة marketCategory — 3 خلايا فلاتر و5 بطاقات",
+   "ok": true
+  },
+  {
+   "screen": "M-04",
+   "button": "شاشة النتائج من الفلتر السريع",
+   "happened": "الشاشة marketResults — 3 خلايا فلاتر",
+   "ok": true
+  },
+  {
+   "screen": "M-09",
+   "button": "تفاصيل الإعلان",
+   "happened": "الشاشة marketListing",
+   "ok": true
+  },
+  {
+   "screen": "M-10",
+   "button": "العارض بملء الشاشة وزر إغلاقه يُلمس (بعد إصلاح 130)",
+   "happened": "العارض مفتوح (True) وزر الإغلاق يستقبل اللمسة (hit-test: True)",
+   "ok": true
+  },
+  {
+   "screen": "M-09/M-10",
+   "button": "الرجوع إلى السوق",
+   "happened": "الشاشة market",
+   "ok": true
+  },
+  {
+   "screen": "إعلاناتي",
+   "button": "تبويب «إعلاناتي»",
+   "happened": "الشاشة myListings",
+   "ok": true
+  },
+  {
+   "screen": "المحفوظة (M-11)",
+   "button": "المحفوظة الحقيقية (S-سوق)",
+   "happened": "الشاشة savedListings و4 بطاقات محفوظة",
+   "ok": true
+  }
+ ],
+ "console_errors": []
+}

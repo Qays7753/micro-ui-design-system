@@ -1,0 +1,189 @@
+{
+ "engine": {},
+ "chromium": {
+  "vars": {
+   "--mds-motion-duration-press": "",
+   "--mds-motion-duration-press-out": "",
+   "--mds-motion-duration-xs": "",
+   "--mds-motion-duration-sm": "",
+   "--mds-motion-duration-md": "",
+   "--mds-motion-duration-lg": "",
+   "--mds-motion-exit-xs": "",
+   "--mds-motion-exit-sm": "",
+   "--mds-motion-exit-md": "",
+   "--mds-motion-exit-lg": "",
+   "--mds-motion-ease-micro": "",
+   "--mds-motion-ease-exit": "",
+   "--mds-motion-ease-move": "",
+   "--mds-motion-ease-linear": "",
+   "--mds-motion-press-scale-surface": "",
+   "--mds-motion-press-scale-button": "",
+   "--mds-motion-chart-appear": "",
+   "--mds-motion-skeleton-pulse": "",
+   "--mds-motion-value-in": "",
+   "--mds-motion-brand-listen-update": "",
+   "--mds-motion-landed-color": "",
+   "--mds-motion-quick-ms": ".16s",
+   "--mds-motion-quick-ease": "cubic-bezier(.2,0,0,1)",
+   "--mds-motion-standard-ms": ".24s",
+   "--mds-motion-fade-ms": ".15s",
+   "--mds-motion-emphasized-ms": ".36s",
+   "--mds-motion-exit-ms": ".2s"
+  },
+  "elements": {
+   "amount-keypad-key": {
+    "transitionDuration": "0s",
+    "transitionTimingFunction": "ease",
+    "transitionProperty": "all",
+    "animationDuration": "0s"
+   },
+   "checkbox-input": {
+    "transitionDuration": "0s",
+    "transitionTimingFunction": "ease",
+    "transitionProperty": "all",
+    "animationDuration": "0s"
+   },
+   "search-field-input": {
+    "transitionDuration": "0s",
+    "transitionTimingFunction": "ease",
+    "transitionProperty": "all",
+    "animationDuration": "0s"
+   },
+   "status-badge": {
+    "transitionDuration": "0s",
+    "transitionTimingFunction": "ease",
+    "transitionProperty": "all",
+    "animationDuration": "0s"
+   },
+   "segmented-segment": {
+    "transitionDuration": "0.16s, 0.16s",
+    "transitionTimingFunction": "cubic-bezier(0.2, 0, 0, 1), cubic-bezier(0.2, 0, 0, 1)",
+    "transitionProperty": "background-color, border-color",
+    "animationDuration": "0s"
+   },
+   "icon-button": {
+    "transitionDuration": "0s",
+    "transitionTimingFunction": "ease",
+    "transitionProperty": "all",
+    "animationDuration": "0s"
+   },
+   "month-grid-day": {
+    "transitionDuration": "0s",
+    "transitionTimingFunction": "ease",
+    "transitionProperty": "all",
+    "animationDuration": "0s"
+   },
+   "radio-input": {
+    "transitionDuration": "0s",
+    "transitionTimingFunction": "ease",
+    "transitionProperty": "all",
+    "animationDuration": "0s"
+   },
+   "disclosure-caret": {
+    "transitionDuration": "0s",
+    "transitionTimingFunction": "ease",
+    "transitionProperty": "all",
+    "animationDuration": "0s"
+   },
+   "week-strip-chip": {
+    "transitionDuration": "0s",
+    "transitionTimingFunction": "ease",
+    "transitionProperty": "all",
+    "animationDuration": "0s"
+   }
+  }
+ },
+ "webkit": {
+  "vars": {
+   "--mds-motion-duration-press": "",
+   "--mds-motion-duration-press-out": "",
+   "--mds-motion-duration-xs": "",
+   "--mds-motion-duration-sm": "",
+   "--mds-motion-duration-md": "",
+   "--mds-motion-duration-lg": "",
+   "--mds-motion-exit-xs": "",
+   "--mds-motion-exit-sm": "",
+   "--mds-motion-exit-md": "",
+   "--mds-motion-exit-lg": "",
+   "--mds-motion-ease-micro": "",
+   "--mds-motion-ease-exit": "",
+   "--mds-motion-ease-move": "",
+   "--mds-motion-ease-linear": "",
+   "--mds-motion-press-scale-surface": "",
+   "--mds-motion-press-scale-button": "",
+   "--mds-motion-chart-appear": "",
+   "--mds-motion-skeleton-pulse": "",
+   "--mds-motion-value-in": "",
+   "--mds-motion-brand-listen-update": "",
+   "--mds-motion-landed-color": "",
+   "--mds-motion-quick-ms": ".16s",
+   "--mds-motion-quick-ease": "cubic-bezier(.2,0,0,1)",
+   "--mds-motion-standard-ms": ".24s",
+   "--mds-motion-fade-ms": ".15s",
+   "--mds-motion-emphasized-ms": ".36s",
+   "--mds-motion-exit-ms": ".2s"
+  },
+  "elements": {
+   "amount-keypad-key": {
+    "transitionDuration": "0s",
+    "transitionTimingFunction": "ease",
+    "transitionProperty": "all",
+    "animationDuration": "0s"
+   },
+   "checkbox-input": {
+    "transitionDuration": "0s",
+    "transitionTimingFunction": "ease",
+    "transitionProperty": "all",
+    "animationDuration": "0s"
+   },
+   "search-field-input": {
+    "transitionDuration": "0s",
+    "transitionTimingFunction": "ease",
+    "transitionProperty": "all",
+    "animationDuration": "0s"
+   },
+   "status-badge": {
+    "transitionDuration": "0s",
+    "transitionTimingFunction": "ease",
+    "transitionProperty": "all",
+    "animationDuration": "0s"
+   },
+   "segmented-segment": {
+    "transitionDuration": "0.16s, 0.16s",
+    "transitionTimingFunction": "cubic-bezier(0.2, 0, 0, 1), cubic-bezier(0.2, 0, 0, 1)",
+    "transitionProperty": "background-color, border-color",
+    "animationDuration": "0s"
+   },
+   "icon-button": {
+    "transitionDuration": "0s",
+    "transitionTimingFunction": "ease",
+    "transitionProperty": "all",
+    "animationDuration": "0s"
+   },
+   "month-grid-day": {
+    "transitionDuration": "0s",
+    "transitionTimingFunction": "ease",
+    "transitionProperty": "all",
+    "animationDuration": "0s"
+   },
+   "radio-input": {
+    "transitionDuration": "0s",
+    "transitionTimingFunction": "ease",
+    "transitionProperty": "all",
+    "animationDuration": "0s"
+   },
+   "disclosure-caret": {
+    "transitionDuration": "0s",
+    "transitionTimingFunction": "ease",
+    "transitionProperty": "all",
+    "animationDuration": "0s"
+   },
+   "week-strip-chip": {
+    "transitionDuration": "0s",
+    "transitionTimingFunction": "ease",
+    "transitionProperty": "all",
+    "animationDuration": "0s"
+   }
+  }
+ }
+}

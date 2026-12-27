@@ -1,0 +1,35 @@
+{
+ "engine": "webkit",
+ "font": 100,
+ "screens": {
+  "الطلبات": {
+   "body": "driverOrders",
+   "rows": [],
+   "flick": null
+  },
+  "عملي": {
+   "body": "myJobs",
+   "rows": [
+    {
+     "i": 0,
+     "label": "فلتر العمل",
+     "clientW": 358,
+     "scrollW": 358,
+     "overflow": false,
+     "children": 1,
+     "wraps": false
+    }
+   ],
+   "flick": {
+    "before": 0,
+    "after": 0
+   }
+  },
+  "سجلّي": {
+   "body": "driverLog",
+   "rows": [],
+   "flick": null
+  }
+ },
+ "error": null
+}

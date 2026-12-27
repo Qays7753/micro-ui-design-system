@@ -1,0 +1,10 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/ds-gates/ds-layout.py
+[exit 0 after 79.6s]
+
+--- stdout ---
+PASS ds-layout/geometry/chromium | m21-m24 clean
+PASS ds-layout/geometry/webkit | m21-m24 clean
+total: 2 ok, 0 failed
+
+--- stderr ---
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.

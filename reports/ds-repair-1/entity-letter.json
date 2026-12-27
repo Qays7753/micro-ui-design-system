@@ -1,0 +1,30 @@
+{
+  "chromium": {
+    "entity": {
+      "failedHasImg": false,
+      "failedInitial": "ع",
+      "failedText": "ع",
+      "failedBg": "rgb(234, 238, 241)",
+      "objectHasIcon": true
+    },
+    "driver": {
+      "failedHasImg": false,
+      "initial": "خ"
+    }
+  },
+  "webkit": {
+    "entity": {
+      "failedHasImg": false,
+      "failedInitial": "ع",
+      "failedText": "ع",
+      "failedBg": "rgb(234, 238, 241)",
+      "objectHasIcon": true
+    },
+    "driver": {
+      "failedHasImg": false,
+      "initial": "خ"
+    }
+  },
+  "problems": [],
+  "out": "/home/z/my-project/repo/reports/ds-repair-1/entity-letter.json"
+}

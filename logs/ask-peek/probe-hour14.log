@@ -1,0 +1,9 @@
+== hour(faked): 14 ==
+page-hour: 14 | container: {'w': 320, 'left': 20, 'right': 340} | scrollW: 951 | clientW: 320 | overflow: 631
+padEnd: 32px | snap: x | PEEK: True
+  chip: {'text': 'كم دخل هذا الأسبوع؟', 'w': 165, 'left': 175, 'right': 340, 'cutLeft': False, 'cutRight': False}
+  chip: {'text': 'كم ربحت هالشهر؟', 'w': 147, 'left': 16, 'right': 163, 'cutLeft': True, 'cutRight': False}
+  chip: {'text': 'كم في الصناديق الآن؟', 'w': 155, 'left': -151, 'right': 4, 'cutLeft': False, 'cutRight': False}
+  chip: {'text': 'مين عليه دين لي؟', 'w': 139, 'left': -302, 'right': -163, 'cutLeft': False, 'cutRight': False}
+  chip: {'text': 'شو عندي اليوم؟', 'w': 135, 'left': -449, 'right': -314, 'cutLeft': False, 'cutRight': False}
+  chip: {'text': 'وين طلب 1175؟', 'w': 118, 'left': -579, 'right': -461, 'cutLeft': False, 'cutRight': False}

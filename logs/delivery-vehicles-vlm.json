@@ -1,0 +1,50 @@
+{
+ "D-1042-2.webp": {
+  "ok": false,
+  "answer": "ERR: 🚀 Initializing Z-AI SDK...\n🚀 Sending vision chat request...\n       at async main (/home/z/.bun/install/global/node_modules/z-ai-web-dev-sdk/dist/cli.js:1068:23)\n\n❌ Error: API request failed with status 429: {\"error\":\"Too many requests, please try again later\"}\n"
+ },
+ "D-1042.webp": {
+  "ok": false,
+  "answer": "ERR: 🚀 Initializing Z-AI SDK...\n🚀 Sending vision chat request...\n       at async main (/home/z/.bun/install/global/node_modules/z-ai-web-dev-sdk/dist/cli.js:1068:23)\n\n❌ Error: API request failed with status 429: {\"error\":\"Too many requests, please try again later\"}\n"
+ },
+ "D-1047.webp": {
+  "ok": false,
+  "answer": "ERR: 🚀 Initializing Z-AI SDK...\n🚀 Sending vision chat request...\n       at async main (/home/z/.bun/install/global/node_modules/z-ai-web-dev-sdk/dist/cli.js:1068:23)\n\n❌ Error: API request failed with status 429: {\"error\":\"Too many requests, please try again later\"}\n"
+ },
+ "D-1050.webp": {
+  "ok": false,
+  "answer": "ERR: 🚀 Initializing Z-AI SDK...\n🚀 Sending vision chat request...\n       at async main (/home/z/.bun/install/global/node_modules/z-ai-web-dev-sdk/dist/cli.js:1068:23)\n\n❌ Error: API request failed with status 429: {\"error\":\"Too many requests, please try again later\"}\n"
+ },
+ "D-1053-2.webp": {
+  "ok": false,
+  "answer": "ERR: 🚀 Initializing Z-AI SDK...\n🚀 Sending vision chat request...\n       at async main (/home/z/.bun/install/global/node_modules/z-ai-web-dev-sdk/dist/cli.js:1068:23)\n\n❌ Error: API request failed with status 429: {\"error\":\"Too many requests, please try again later\"}\n"
+ },
+ "D-1053.webp": {
+  "ok": false,
+  "answer": "ERR: 🚀 Initializing Z-AI SDK...\n🚀 Sending vision chat request...\n       at async main (/home/z/.bun/install/global/node_modules/z-ai-web-dev-sdk/dist/cli.js:1068:23)\n\n❌ Error: API request failed with status 429: {\"error\":\"Too many requests, please try again later\"}\n"
+ },
+ "D-1055-2.webp": {
+  "ok": false,
+  "answer": "ERR: 🚀 Initializing Z-AI SDK...\n🚀 Sending vision chat request...\n       at async main (/home/z/.bun/install/global/node_modules/z-ai-web-dev-sdk/dist/cli.js:1068:23)\n\n❌ Error: API request failed with status 429: {\"error\":\"Too many requests, please try again later\"}\n"
+ },
+ "D-1055.webp": {
+  "ok": false,
+  "answer": "ERR: 🚀 Initializing Z-AI SDK...\n🚀 Sending vision chat request...\n       at async main (/home/z/.bun/install/global/node_modules/z-ai-web-dev-sdk/dist/cli.js:1068:23)\n\n❌ Error: API request failed with status 429: {\"error\":\"Too many requests, please try again later\"}\n"
+ },
+ "D-1058.webp": {
+  "ok": false,
+  "answer": "ERR: 🚀 Initializing Z-AI SDK...\n🚀 Sending vision chat request...\n       at async main (/home/z/.bun/install/global/node_modules/z-ai-web-dev-sdk/dist/cli.js:1068:23)\n\n❌ Error: API request failed with status 429: {\"error\":\"Too many requests, please try again later\"}\n"
+ },
+ "D-1064.webp": {
+  "ok": false,
+  "answer": "ERR: 🚀 Initializing Z-AI SDK...\n🚀 Sending vision chat request...\n       at async main (/home/z/.bun/install/global/node_modules/z-ai-web-dev-sdk/dist/cli.js:1068:23)\n\n❌ Error: API request failed with status 429: {\"error\":\"Too many requests, please try again later\"}\n"
+ },
+ "D-1068.webp": {
+  "ok": false,
+  "answer": "ERR: 🚀 Initializing Z-AI SDK...\n🚀 Sending vision chat request...\n       at async main (/home/z/.bun/install/global/node_modules/z-ai-web-dev-sdk/dist/cli.js:1068:23)\n\n❌ Error: API request failed with status 429: {\"error\":\"Too many requests, please try again later\"}\n"
+ },
+ "D-1072.webp": {
+  "ok": false,
+  "answer": "ERR: 🚀 Initializing Z-AI SDK...\n🚀 Sending vision chat request...\n       at async main (/home/z/.bun/install/global/node_modules/z-ai-web-dev-sdk/dist/cli.js:1068:23)\n\n❌ Error: API request failed with status 429: {\"error\":\"Too many requests, please try again later\"}\n"
+ }
+}

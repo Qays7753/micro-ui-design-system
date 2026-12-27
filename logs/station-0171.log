@@ -1,0 +1,19 @@
+=== root typecheck 13:30:37 ===
+root typecheck exit=0
+=== root lint 13:30:38 ===
+root lint exit=0
+=== ds typecheck 13:30:39 ===
+ds typecheck exit=0
+=== ds lint 13:30:49 ===
+ds lint exit=0
+=== ds tests 13:31:05 ===
+ds tests exit=1
+=== sim typecheck 13:33:08 ===
+sim typecheck exit=0
+=== sim lint 13:33:20 ===
+sim lint exit=1
+=== sim tests 13:33:35 ===
+sim tests exit=1
+=== sim build (dist) 13:35:49 ===
+sim build exit=0
+=== STATION 0171 DONE 13:36:07 ===

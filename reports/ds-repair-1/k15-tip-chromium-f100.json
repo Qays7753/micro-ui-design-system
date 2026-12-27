@@ -1,0 +1,47 @@
+{
+ "engine": "chromium",
+ "font": "100",
+ "tip": {
+  "shown": true,
+  "text": "اسأل مايكرو",
+  "tipRect": {
+   "x": 28.5,
+   "y": 293,
+   "w": 68.5,
+   "h": 24
+  },
+  "bodyRect": {
+   "x": 28.5,
+   "y": 297,
+   "w": 68.5,
+   "h": 20
+  },
+  "symbol": {
+   "cx": 63,
+   "bottom": 285
+  },
+  "underTile": 8,
+  "arrow": {
+   "cx": 62.5,
+   "top": 293
+  },
+  "clamp": {
+   "leftIn": true,
+   "rightIn": true
+  },
+  "pointerEvents": {
+   "wrap": "none",
+   "body": "auto"
+  },
+  "style": {
+   "bg": "rgb(14, 62, 70)",
+   "color": "rgb(255, 255, 255)",
+   "radius": "0px 0px 8px 8px",
+   "shadow": "rgba(16, 23, 25, 0.12) 0px 12p",
+   "pe": "auto"
+  },
+  "ariaHidden": "true",
+  "under": []
+ },
+ "openedAsk": true
+}

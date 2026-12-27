@@ -1,0 +1,1734 @@
+
+> micro-ds-sim@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /home/z/my-project/ds/sim
+
+ ✓ src/data/bookings.test.ts (63 tests) 39ms
+stderr | src/screens/delivery-day.test.tsx > المجموعة 4 — يوم التوصيل على نموذج 3.3 > ر-ص1: الدليل يعرض المستقبِلين، وضغط البطاقة يفتح ملف السائق (O-04)
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > المجموعة 4 — يوم التوصيل على نموذج 3.3 > ر-ص1: الدليل يعرض المستقبِلين، وضغط البطاقة يفتح ملف السائق (O-04)
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > المجموعة 4 — يوم التوصيل على نموذج 3.3 > ر-ص1: الدليل يعرض المستقبِلين، وضغط البطاقة يفتح ملف السائق (O-04)
+In HTML, <div> cannot be a descendant of <p>.
+This will cause a hydration error.
+
+  ...
+    <Shell>
+      <AmountVisibilityProvider hidden={false}>
+        <div className="sim-app si..." style={{}} data-sim-app="ready" data-sim-font={undefined} ...>
+          <SymbolArrivalGate>
+          <main className="sim-shell-..." data-sim-screen="driverFile">
+            <ScreenPresence screenKey="driverFile" navKind="forward" labScale={1}>
+              <div className="sim-screen...">
+                <div>
+                <div className="sim-screen..." data-ds-screen="enter-forward">
+                  <ScreenRouter>
+                    <DriverFileScreen>
+                      <div className="sim-screen" data-sim-screen-body="driverFile">
+                        <ContextBar>
+                        <div className="sim-screen...">
+                          <DriverFileBody driver={{id:"D-1042", ...}}>
+                            <div className="sim-entity...">
+                              <EntityMark>
+                              <div className="sim-entity...">
+                                <p>
+>                               <p className="sim-entity-header__rating">
+                                  <RatingStars mode="display" value={4.8}>
+>                                   <div
+>                                     ref={undefined}
+>                                     id={undefined}
+>                                     style={undefined}
+>                                     className="mds-rating-stars mds-rating-stars--display"
+>                                     data-ds-check="rating-stars"
+>                                     role="img"
+>                                     aria-label="4.8 من 5"
+>                                   >
+                                  ...
+                                ...
+                            ...
+          ...
+        ...
+
+<p> cannot contain a nested <div>.
+See this log for the ancestor stack trace.
+
+stderr | src/screens/delivery-day.test.tsx > المجموعة 4 — يوم التوصيل على نموذج 3.3 > ر-ص1: نموذج الحجز من ملف السائق — شاشة عمق بثلاث خطوات (P9.1/القرار 28) حتى راجع الطلب
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > المجموعة 4 — يوم التوصيل على نموذج 3.3 > ر-ص1: نموذج الحجز من ملف السائق — شاشة عمق بثلاث خطوات (P9.1/القرار 28) حتى راجع الطلب
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > المجموعة 4 — يوم التوصيل على نموذج 3.3 > ر-ص2 (قرار 34): «وافق» في حجوزاتي يفتح ورقة تأكيد تسمي المبلغ، وبها يقبل سعر 3.5 د — الحجز يصير مؤكدًا (ص2→ص4)
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > المجموعة 4 — يوم التوصيل على نموذج 3.3 > ر-ص2 (قرار 34): «وافق» في حجوزاتي يفتح ورقة تأكيد تسمي المبلغ، وبها يقبل سعر 3.5 د — الحجز يصير مؤكدًا (ص2→ص4)
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > المجموعة 4 — يوم التوصيل على نموذج 3.3 > ر-ص2 (قرار 34): «وافق» في حجوزاتي يفتح ورقة تأكيد تسمي المبلغ، وبها يقبل سعر 3.5 د — الحجز يصير مؤكدًا (ص2→ص4)
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > المجموعة 4 — يوم التوصيل على نموذج 3.3 > ر-ص3 (قرار 34): «كل شيء سليم» فوري وToast «تراجع» يعيد الصف في مكانه، ثم التقييم يبقى
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > المجموعة 4 — يوم التوصيل على نموذج 3.3 > ر-ص3 (قرار 34): «كل شيء سليم» فوري وToast «تراجع» يعيد الصف في مكانه، ثم التقييم يبقى
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > المجموعة 4 — يوم التوصيل على نموذج 3.3 > ر-ص3 (قرار 34): «كل شيء سليم» فوري وToast «تراجع» يعيد الصف في مكانه، ثم التقييم يبقى
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > المجموعة 4 — يوم التوصيل على نموذج 3.3 > ر-ص3 (قرار 34): «كل شيء سليم» فوري وToast «تراجع» يعيد الصف في مكانه، ثم التقييم يبقى
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > المجموعة 4 — يوم التوصيل على نموذج 3.3 > ر-ص3 (قرار 34): «كل شيء سليم» فوري وToast «تراجع» يعيد الصف في مكانه، ثم التقييم يبقى
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > المجموعة 4 — يوم التوصيل على نموذج 3.3 > ر-ص12 (قرار 34): «استلمت» في حجوزاتي فوري وToast «تراجع» يعيد صفه
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > المجموعة 4 — يوم التوصيل على نموذج 3.3 > ر-ص12 (قرار 34): «استلمت» في حجوزاتي فوري وToast «تراجع» يعيد صفه
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > المجموعة 4 — يوم التوصيل على نموذج 3.3 > ر-ص12 (قرار 34): «استلمت» في حجوزاتي فوري وToast «تراجع» يعيد صفه
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > S-توصيل — خلايا الفلاتر (الملحق ب: ب1/ب5/ب6 — بدل ورقة O-02 الموحدة) > كل خلية تفتح قائمتها وحدها: المحافظات 13 واليوم 8 مفرداً والسيارة 7، والاختيار يغلق ويحدّث فوراً، وامسح الكل عند فلترين
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > S-توصيل — خلايا الفلاتر (الملحق ب: ب1/ب5/ب6 — بدل ورقة O-02 الموحدة) > كل خلية تفتح قائمتها وحدها: المحافظات 13 واليوم 8 مفرداً والسيارة 7، والاختيار يغلق ويحدّث فوراً، وامسح الكل عند فلترين
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > S-توصيل — خلايا الفلاتر (الملحق ب: ب1/ب5/ب6 — بدل ورقة O-02 الموحدة) > «المفضلون» رقاقة تبديل في سطر النتيجة: تشغيلها يقصّ الدليل إلى المفضلين
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > S-توصيل — خلايا الفلاتر (الملحق ب: ب1/ب5/ب6 — بدل ورقة O-02 الموحدة) > «المفضلون» رقاقة تبديل في سطر النتيجة: تشغيلها يقصّ الدليل إلى المفضلين
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > S-توصيل — O-06 وO-16 > O-16: مفتاح إيقاف حجز التوصيل — الشريط في الدليل وحجوزاتي، وزر الحجز معطل بنصه
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > S-توصيل — O-06 وO-16 > O-16: مفتاح إيقاف حجز التوصيل — الشريط في الدليل وحجوزاتي، وزر الحجز معطل بنصه
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > S-توصيل — O-06 وO-16 > O-16: مفتاح إيقاف حجز التوصيل — الشريط في الدليل وحجوزاتي، وزر الحجز معطل بنصه
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+ ✓ src/screens/delivery-day.test.tsx (12 tests) 9609ms
+   ✓ المجموعة 4 — يوم التوصيل على نموذج 3.3 (6)
+     ✓ ر-ص1: الدليل يعرض المستقبِلين، وضغط البطاقة يفتح ملف السائق (O-04) 666ms
+     ✓ ر-ص1: نموذج الحجز من ملف السائق — شاشة عمق بثلاث خطوات (P9.1/القرار 28) حتى راجع الطلب 992ms
+     ✓ ر-ص2 (قرار 34): «وافق» في حجوزاتي يفتح ورقة تأكيد تسمي المبلغ، وبها يقبل سعر 3.5 د — الحجز يصير مؤكدًا (ص2→ص4) 504ms
+     ✓ ر-ص3 (قرار 34): «كل شيء سليم» فوري وToast «تراجع» يعيد الصف في مكانه، ثم التقييم يبقى 836ms
+     ✓ ر-ص12 (قرار 34): «استلمت» في حجوزاتي فوري وToast «تراجع» يعيد صفه 604ms
+     ✓ ر-س3/ر-س4: السائق يوافق على الطلب الجديد بوقت جلب — ثم يستلم ويسلّم (س1→س3→س5) 1080ms
+   ✓ S-توصيل — O-14 ووضع الاختيار في الدليل (2)
+     ✓ ر-ص10/O-14: «احجز توصيلاً» على طلب مانج يفتح ورقة الاختيار بقسميها، واختيار سائق يفتح النموذج معبّأ الاسم والعنوان بلا مبلغ (§0.6) 554ms
+     ✓ O-14 «كل السائقين»: الدليل بوضع الاختيار بلافتته، والبطاقة تختار (لا تفتح الملف)، والاختيار يفتح النموذج بسياق الطلب 613ms
+   ✓ S-توصيل — خلايا الفلاتر (الملحق ب: ب1/ب5/ب6 — بدل ورقة O-02 الموحدة) (2)
+     ✓ كل خلية تفتح قائمتها وحدها: المحافظات 13 واليوم 8 مفرداً والسيارة 7، والاختيار يغلق ويحدّث فوراً، وامسح الكل عند فلترين 1105ms
+     ✓ «المفضلون» رقاقة تبديل في سطر النتيجة: تشغيلها يقصّ الدليل إلى المفضلين 444ms
+   ✓ S-توصيل — O-06 وO-16 (2)
+     ✓ O-06: موقع مشروع الريف ناقص — الإرسال يفتح «نحتاج بعض المعلومات»، والحفظ يعبّئ المسودة ويكمل إلى O-07 ولا يُسأل ثانية 1157ms
+     ✓ O-16: مفتاح إيقاف حجز التوصيل — الشريط في الدليل وحجوزاتي، وزر الحجز معطل بنصه 1051ms
+ ✓ src/state/reducer.test.ts (48 tests) 28ms
+ ✓ src/screens/orders-day.test.tsx (9 tests) 7954ms
+   ✓ جولة المستخدم — الطلبات تعمل من أولها لآخرها (9)
+     ✓ بند 1 + المجموعة 2: التقويم الافتراضي بشبكة المربعات، وبلاطة التبديل نفس الشاشة، ورجوع أندرويد يعود للقائمة 977ms
+     ✓ المجموعة 2: اختيار يوم من الشبكة يبدّل طلبات اليوم المحدد تحتها بلا تمرير تلقائي، وسطر اليوم الفارغ وحده 1083ms
+     ✓ ر3.1: طلب جديد لسلمى 45 د غدًا 4:00 م بحالة مؤكد 1104ms
+     ✓ الوقت منتقي لا كتابة: م + 4 + 00 تصير 16:00، ولا خطأ وقت ممكن 981ms
+     ✓ الحفظ معطّل بلا عميل، والموعد يصل معبأ باليوم المحدد (K3.3)، والسبب مكتوب 1855ms
+     ✓ ر3.3: تسليم طلب 1175 من ورقته — حالته صارت «مُسلّم – بانتظار الدفع» وتظهر بأجندة يومها بشارة الحالة 467ms
+     ✓ اعتماد طلب «يحتاج مراجعة» (1203) يرفع العلم ويبقى مجدولًا في يومه 571ms
+     ✓ ورقة الطلب تحمل بياناته كاملة (السعر، الموعد، الحالة، الارتباط) 378ms
+     ✓ ا-12: طلبا حلويات بيت الريف يظهران بعد التبديل وطلبا ياسمين يختفيان 536ms
+stderr | src/screens/screens.test.tsx > SA7أ — the owner screens (§5.1) > التوصيل (المجموعة 4): حجوزاتي أولًا بأفعالها الثلاثة، والدليل شاشة فرعية بخلاياه (ب2/ب1)
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/screens.test.tsx > SA7أ — the owner screens (§5.1) > التوصيل (المجموعة 4): حجوزاتي أولًا بأفعالها الثلاثة، والدليل شاشة فرعية بخلاياه (ب2/ب1)
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+ ✓ src/screens/screens.test.tsx (10 tests) 4751ms
+   ✓ SA7أ — the owner screens (§5.1) (10)
+     ✓ مشروعي الآن (MAIN-SCREENS-1.1 — النصف العلوي الموحد + و-1): بطل مبيعات اليوم وشبكة الأربع و«بيع» مميزة، ورصيدك بالمقياس، و«يحتاجك» حتى 3 بترتيبه، وبلا بلاطات (ق2)، والمتأخرة قبل اليوم والغد (ق3) 458ms
+     ✓ المالية: the hero with the live total and diff, the draft row, the markers at the batch-2 places 746ms
+     ✓ الطلبات: المجموعة 2 — التقويم الافتراضي (شبكة المربعات واليوم المحدد تحته)، وبلاطة التبديل، والقائمة أجندة من اليوم 1165ms
+     ✓ التوصيل (المجموعة 4): حجوزاتي أولًا بأفعالها الثلاثة، والدليل شاشة فرعية بخلاياه (ب2/ب1) 460ms
+     ✓ السوق (مواصفة السوق M-01): الأفعال الثلاثة والفلاتر السريعة والأقسام بصفين والشبكة، وبحث المربع يفلتر 1146ms
+     ✓ المجموعة 3: لوحة الحساب (مربع الحساب وحده) — مشاريع المالك وإخفاء المبالغ والإعدادات والخروج والإصدار 764ms
+stderr | src/screens/barSearch.test.tsx > S3 — بحث مربع الشريط (K1.3) في المحاكاة > الصفحة التي لا بحث فيها: لا بحث في شريطها — دليل السائقين (O-01) مربعه عنوان عارٍ لا زر
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/barSearch.test.tsx > S3 — بحث مربع الشريط (K1.3) في المحاكاة > الصفحة التي لا بحث فيها: لا بحث في شريطها — دليل السائقين (O-01) مربعه عنوان عارٍ لا زر
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+ ✓ src/screens/barSearch.test.tsx (13 tests) 10441ms
+   ✓ S3 — بحث مربع الشريط (K1.3) في المحاكاة (7)
+     ✓ الضغط على المربع يفتح البحث في الصفحة نفسها: الحقل بالاسم، والكتابة تعرض النتائج الحية، والمطابق بوزن 600 1368ms
+     ✓ لا نتائج: حالة empty بلغة المكتبة — «لا نتائج لـ«…» في السوق.» 750ms
+     ✓ الاعتماد يفلتر الشاشة ويسطر «بحث: …»، والمسح من السطر يعيدها كاملة، ومغادرة الشاشة تمسح البحث 1598ms
+     ✓ الكتابة بلا اعتماد ثم الخروج = إلغاء: لا فلترة صامتة تخفي البيانات 543ms
+     ✓ الصفحة التي لا بحث فيها: لا بحث في شريطها — دليل السائقين (O-01) مربعه عنوان عارٍ لا زر 619ms
+     ✓ عمليات البحث الأخيرة على الجهاز: لكل شاشة، تُحفظ بالاعتماد، و× لكل صف، و«امسح الكل» (قرار 62) 1087ms
+   ✓ S3 — السائق والمراجع (21.1 عموداهما) (6)
+     ✓ السائق «الطلبات»: النتائج الحية بالمستلم (21.1: رقم الحجز أو المشروع أو المستلم)، والاعتماد يفلتر ويُسطر، والمسح يعيد 895ms
+     ✓ السائق «عملي» و«سجلّي»: الاعتماد برقم الحجز يفلترهما بالنص المشترك نفسه 1419ms
+     ✓ المراجع «المراجعة»: الاعتماد بعنوان الإعلان يفلتر الطابور، والمسح يعيده 628ms
+     ✓ المراجع «البلاغات»: الاعتماد بعنوان الإعلان المبلَّغ عنه يفلتر البلاغات 616ms
+     ✓ المراجع «السائقون»: لا SearchField في المحتوى (L8/القرار 27)، والاعتماد بالاسم يفلتر الدليل (21.1: الاسم أو الهاتف أو اللوحة أو الرقم) 703ms
+ ✓ src/data/index.test.ts (38 tests) 35ms
+ ✓ src/ask/ask.test.ts (37 tests) 83ms
+ ✓ src/tasks/tasks.test.ts (28 tests) 86ms
+stderr | src/screens/driver/driver.test.tsx > D-05 (خطة 1.3): طلبان في مجموعة واحدة — صف أفعال بزر «وافق على الكل» وحده يفتح D-07، ورأس المجموعة بلا ضغط
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/driver/driver.test.tsx > D-05 (خطة 1.3): طلبان في مجموعة واحدة — صف أفعال بزر «وافق على الكل» وحده يفتح D-07، ورأس المجموعة بلا ضغط
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/driver/driver.test.tsx > D-05 (خطة 1.3): طلبان في مجموعة واحدة — صف أفعال بزر «وافق على الكل» وحده يفتح D-07، ورأس المجموعة بلا ضغط
+In HTML, <div> cannot be a descendant of <p>.
+This will cause a hydration error.
+
+  ...
+    <Shell>
+      <AmountVisibilityProvider hidden={false}>
+        <div className="sim-app si..." style={{}} data-sim-app="ready" data-sim-font={undefined} ...>
+          <SymbolArrivalGate>
+          <main className="sim-shell-..." data-sim-screen="driverFile">
+            <ScreenPresence screenKey="driverFile" navKind="forward" labScale={1}>
+              <div className="sim-screen...">
+                <div>
+                <div className="sim-screen..." data-ds-screen="enter-forward">
+                  <ScreenRouter>
+                    <DriverFileScreen>
+                      <div className="sim-screen" data-sim-screen-body="driverFile">
+                        <ContextBar>
+                        <div className="sim-screen...">
+                          <DriverFileBody driver={{id:"D-1042", ...}}>
+                            <div className="sim-entity...">
+                              <EntityMark>
+                              <div className="sim-entity...">
+                                <p>
+>                               <p className="sim-entity-header__rating">
+                                  <RatingStars mode="display" value={4.8}>
+>                                   <div
+>                                     ref={undefined}
+>                                     id={undefined}
+>                                     style={undefined}
+>                                     className="mds-rating-stars mds-rating-stars--display"
+>                                     data-ds-check="rating-stars"
+>                                     role="img"
+>                                     aria-label="4.8 من 5"
+>                                   >
+                                  ...
+                                ...
+                            ...
+          ...
+        ...
+
+<p> cannot contain a nested <div>.
+See this log for the ancestor stack trace.
+
+stderr | src/screens/driver/driver.test.tsx > D-05 (خطة 1.3): طلبان في مجموعة واحدة — صف أفعال بزر «وافق على الكل» وحده يفتح D-07، ورأس المجموعة بلا ضغط
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/driver/driver.test.tsx > D-05 (خطة 1.3): طلبان في مجموعة واحدة — صف أفعال بزر «وافق على الكل» وحده يفتح D-07، ورأس المجموعة بلا ضغط
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+ ✓ src/screens/driver/driver.test.tsx (7 tests) 5722ms
+   ✓ المجموعة 4 — واجهة السائق (الجزء 9) (5)
+     ✓ D-05 الطلبات: البطل والأربعة تبويبات، وطلب جديد بانتظار رده (س1)، وبانتظار موافقتهم (س2) 443ms
+     ✓ D-06: تفاصيل الطلب الجديد — بطاقة س1 بزرّيها «وافق» و«اعتذر»، وقسم المشروع، والمسار 539ms
+     ✓ D-08 عملي: بطل عمل اليوم، والحجز المؤكد بزره في الصف (س3 «استلمت») 477ms
+     ✓ D-11 سجلّي: التقييم والأجزاء الثلاثة، وD-13 ملفي: الحالة والاستقبال 449ms
+     ✓ D-13: إيقاف الاستقبال بالتأكيد ثم استئنافه — والشريط المثبت يظهر 801ms
+   ✓ D-05 (خطة 1.3): طلبان في مجموعة واحدة — صف أفعال بزر «وافق على الكل» وحده يفتح D-07، ورأس المجموعة بلا ضغط 1849ms
+   ✓ D-03/D-04 (إصلاح الأسلاك): بعد الإرسال المقدمة تعرض الحالة، والقبول يفتح «مرحباً بك» بمهام أول يوم — كانت D-04 بلا طريق إليها 1162ms
+stderr | src/screens/finance-day.test.tsx > جولة المستخدم — المالية تعمل من أولها لآخرها > ر2.1: تسجيل حركة داخل 145.750 في حساب من سلمى الحوراني
+Encountered two children with the same key, `مؤسسة الخطيب للأقمشة والأستك`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `سلمى الحوراني`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `أبو محمد (بقالة النور)`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `مؤسسة الخطيب للأقمشة والأستك`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `رنا العبادي`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `خالد الزعبي`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/finance-day.test.tsx > جولة المستخدم — المالية تعمل من أولها لآخرها > ر2.1: تسجيل حركة داخل 145.750 في حساب من سلمى الحوراني
+Encountered two children with the same key, `مؤسسة الخطيب للأقمشة والأستك`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `سلمى الحوراني`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `أبو محمد (بقالة النور)`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `مؤسسة الخطيب للأقمشة والأستك`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `رنا العبادي`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `خالد الزعبي`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/finance-day.test.tsx > جولة المستخدم — المالية تعمل من أولها لآخرها > ر2.1: تسجيل حركة داخل 145.750 في حساب من سلمى الحوراني
+Encountered two children with the same key, `سلمى الحوراني`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/finance-day.test.tsx > جولة المستخدم — المالية تعمل من أولها لآخرها > ر2.1: تسجيل حركة داخل 145.750 في حساب من سلمى الحوراني
+Encountered two children with the same key, `سلمى الحوراني`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+ ✓ src/screens/finance-day.test.tsx (7 tests) 5061ms
+   ✓ جولة المستخدم — المالية تعمل من أولها لآخرها (7)
+     ✓ ر2.1: تسجيل حركة داخل 145.750 في حساب من سلمى الحوراني 1171ms
+     ✓ ر2.2: تحويل 45 من نقد إلى حساب — ومن وإلى لا يكونان الصندوق نفسه 1026ms
+     ✓ الحفظ معطّل بلا نوع أو مبلغ، والسبب مكتوب للمستخدم 413ms
+     ✓ ر2.3: تحصيل على د1 — المبلغ الأكبر يُرفض برسالة المواصفة، والصحيح يُحصّل 635ms
+     ✓ ورقة الصندوق تحمل رصيده وحركاته، والمسودة تُجاهل من ورقتها 458ms
+     ✓ حفظ المسودة من ورقتها يرفعها للحركات (س6) 1167ms
+ ✓ src/motion/sheetMotionBridge.test.tsx (10 tests) 208ms
+ ✓ src/motion/tokens.test.ts (20 tests) 11ms
+ ✓ src/motion/m8.test.tsx (9 tests) 190ms
+ ✓ src/whatsNew.test.tsx (6 tests) 441ms
+   ✓ زر «ما الجديد» على شاشة الأدوار (2)
+     ✓ الضغط يفتح صفحة السجلّ: الأحدث أولًا بفقراتها، والفتح يحفظ على الجهاز فيطفئ العلامة عند العودة 320ms
+ ✓ src/ask/AskScreen.test.tsx (7 tests) 310ms
+ ✓ src/motion/m11.test.tsx (9 tests) 95ms
+ ✓ src/motion/m11d.test.tsx (7 tests) 78ms
+stderr | src/screens/common/common.test.tsx > S-مراجع — الشاشات المشتركة (خطة 1.4) > G-01/V-04: الزائر ينشئ حسابًا فيختار استعماله ويبني مشروعه بسرعة
+In HTML, <div> cannot be a descendant of <p>.
+This will cause a hydration error.
+
+  ...
+    <div className="sim-app si..." style={{}} data-sim-app="ready" data-sim-font={undefined} data-sim-dev-bar={undefined}>
+      <SymbolArrivalGate>
+      <main className="sim-shell-..." data-sim-screen="market">
+        <ScreenPresence screenKey="market" navKind="tab" labScale={1}>
+          <div className="sim-screen...">
+            <div className="sim-screen..." data-ds-screen="idle">
+              <ScreenRouter>
+                <GuestMarket>
+                  <GuestShell className="sim-screen..." data-sim-screen-body="market">
+                    <div ref={undefined} id={undefined} style={undefined} className="mds-guest-..." ...>
+                      <header>
+                      <div className="mds-guest-..." ref={{...}}>
+                        <h1>
+                        <div>
+                        <div>
+                        <GuestDelivery>
+                          <DriverFileBody driver={{id:"D-1042", ...}} guest={true}>
+                            <div className="sim-entity...">
+                              <EntityMark>
+                              <div className="sim-entity...">
+                                <p>
+>                               <p className="sim-entity-header__rating">
+                                  <RatingStars mode="display" value={4.8}>
+>                                   <div
+>                                     ref={undefined}
+>                                     id={undefined}
+>                                     style={undefined}
+>                                     className="mds-rating-stars mds-rating-stars--display"
+>                                     data-ds-check="rating-stars"
+>                                     role="img"
+>                                     aria-label="4.8 من 5"
+>                                   >
+                                  ...
+                                ...
+                            ...
+      ...
+    ...
+
+<p> cannot contain a nested <div>.
+See this log for the ancestor stack trace.
+
+stderr | src/screens/common/common.test.tsx > S-مراجع — الشاشات المشتركة (خطة 1.4) > G-02: نص المسؤولية عند أول «راجع الطلب» ثم لا يتكرر
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/common/common.test.tsx > S-مراجع — الشاشات المشتركة (خطة 1.4) > G-02: نص المسؤولية عند أول «راجع الطلب» ثم لا يتكرر
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+ ❯ src/screens/common/common.test.tsx (4 tests | 2 failed) 3820ms
+   ❯ S-مراجع — الشاشات المشتركة (خطة 1.4) (4)
+     × G-01/V-04: الزائر ينشئ حسابًا فيختار استعماله ويبني مشروعه بسرعة 909ms
+     ✓ G-02: نص المسؤولية عند أول «راجع الطلب» ثم لا يتكرر 1007ms
+     × G-05: من لوحة الحساب إلى «جرّب الإشعار» بإشعار حقيقي يصل المركز 137ms
+     ✓ G-06/G-07: البلاغ يسجل لدى الإدارة — وبلا اتصال يفشل ويبقى بأعد المحاولة 1766ms
+ ✓ src/delivery/apply.test.ts (9 tests) 12ms
+ ❯ src/screens/ask-day.test.tsx (8 tests | 1 failed) 2220ms
+   ❯ جولة المستخدم — اسأل مايكرو (K2 كاملة) (8)
+     ✓ K2.4: المحادثة الفارغة — الترحيب واقتراحات الدور 416ms
+     ✓ س1: دخل هذا الأسبوع 294.750 د من 7 حركات + الجدول اليومي 330ms
+     ✓ س3: المستحقات تجيب بأبو محمد المتأخر وصف يفتح المتبقٍ عليه 260ms
+     ✓ س9: «كم ربحت؟» يُجاب بالرفض المهذب 240ms
+     ✓ سؤال غير موجود: يعرض 3 اقتراحات للدور — والضغط يُرسلها مباشرة (K2.4) 258ms
+     ✓ س6: «سجّل مصروف 7 دنانير طباعة» → بطاقة مسودة تُحفظ فتُغلق الشاشة 294ms
+     ✓ السائق يسأل عن المالية: خارج صلاحياتك 209ms
+     × إخفاء المبالغ يسري على الأجوبة 213ms
+ ✓ src/screens/supplier/supplier-day.test.tsx (3 tests) 3017ms
+   ✓ جولة المورد — محرر S-05 ونشره (3)
+     ✓ S-05: ثلاث خطوات — «التالي» لا يعبر الناقص، وبعد إكمالها المعاينة والنشر الفوري للموثوق 1944ms
+     ✓ S-05: «احفظ كمسودة» بلا تحقيق — إلى تبويب «مسودات» بآخر تعديل 587ms
+     ✓ S-02: «تحديث سريع» من صف المنشور يفتح ورقته بسعر الإعلان ويحفظ فوراً 484ms
+ ✓ src/motion/useEdgeBack.test.tsx (8 tests) 105ms
+ ✓ src/screens/reviewer/reviewer.test.tsx (5 tests) 1758ms
+   ✓ SA7د — the reviewer screens (§5.1) (5)
+     ✓ المراجعة: the queue oldest-first — real rows that open the decision sheets 355ms
+     ✓ السائقون (A-05): كل السائقين بالدليل — الصف يفتح سجل السائق (A-06) 584ms
+     ✓ A-02/A-03: يزن — من «طلبات السائقين» إلى مراجعته بوثائقه وقرارها 357ms
+ ✓ src/screens/reviewer/admin-day.test.tsx (3 tests) 3125ms
+   ✓ جولة الإدارة — S-مراجع (خطة 1.5) (3)
+     ✓ A-08→A-09: الحجز لدى الإدارة يُغلق بورقته بترتيبها وقراره يصل الطرفين 950ms
+     ✓ A-11→A-06/A-16: الإشارات تفتح السجل، والتنبيه يصل، والتجاهل يخرج الطرف 1036ms
+     ✓ A-15: المشروع من البحث — معلوماته وحجوزاته وإيقاف حجز التوصيل بفحصه 1138ms
+ ✓ src/motion/MotionLab.test.tsx (8 tests) 1138ms
+   ✓ مختبر الحركة (§10) (5)
+     ✓ ح06 — شغّل الإغلاق يفتح الورقة ثم يغلقها تلقائيًا بعد دخولها 563ms
+ ✓ src/motion/MotionProvider.test.tsx (12 tests) 296ms
+ ✓ src/screens/reviewer/reviewer-day.test.tsx (5 tests) 2791ms
+   ✓ جولة المستخدم — المراجع يبتّ في كل شيء (5)
+     ✓ ر6.1: ع8 معتمد بعد تأشير البنود السبعة واتصال التحقق — والزر معطّل قبلهما بسببه 808ms
+     ✓ ر6.2: ع3 مرفوض بسبب جاهز غير فارغ 534ms
+     ✓ تعديل ع4: اعتماد التعديل يجعل 2.750 المنشور 369ms
+     ✓ البلاغات: أبقِ العرض يمحو البلاغات، وأوقف العرض يخفيه من السوق 374ms
+     ✓ ر6.3: يزن معتمد بعد رؤية حقوله ووثائقه الثلاث — من A-01 إلى A-03 704ms
+ ✓ src/motion/m9.test.tsx (8 tests) 188ms
+ ✓ src/motion/m11b.test.tsx (5 tests) 79ms
+ ✓ src/screens/account-panel.test.tsx (5 tests) 4071ms
+   ✓ المجموعة 3 — لوحة الحساب (MAIN-SCREENS §5) (5)
+     ✓ رجوع أندرويد (popstate) يغلق اللوحة 930ms
+     ✓ علامة المالك تفتح ورقة الصورة (صوّر الآن/اختر من الهاتف/احذف الصورة)، والسائق لا ورقة رفع له — تحريرها في D-16 (خطة 1.3) 982ms
+     ✓ سجّل الخروج يعيد شاشة الأدوار والبيانات تبقى (غيّر الدور يعيدها) 887ms
+     ✓ الإشعارات في السريعة تقود إلى شاشة G-05 نفسها وتغلق اللوحة مع دخول الصفحة معًا 1044ms
+ ✓ src/screens/supplier/supplier.test.tsx (4 tests) 1560ms
+   ✓ SA7ج — المورد في مواصفة السوق (S-01) (4)
+     ✓ إعلاناتي: التبويبات الخمسة بأعدادها وصفوفه بشاراتها وأزرارها السريعة (قرار 11) 561ms
+     ✓ «أضف إعلاناً» يفتح محرر S-05 بثلاث خطوات (القرار 10)، والصور أولاً 533ms
+ ✓ src/App.test.tsx (4 tests) 1804ms
+   ✓ App (the SA6 shell) (4)
+     ✓ م4: the dev bar is hidden by default in the experience — the panel key alone shows it 928ms
+     ✓ the version badge (below the roles screen only, م4) opens the panel on a long press (decision 4) 657ms
+ ✓ src/screens/settings-day.test.tsx (5 tests) 2136ms
+   ✓ صفحات الإعدادات الثلاث (ACCOUNT-PANEL-1.0 §6) (5)
+     ✓ لوحة الحساب تحمل صفوف الإعدادات الثلاثة وتفتح صفحة المشروع (P-11) 484ms
+     ✓ P-11: الاسم الإلزامي — الخطأ «أدخل الاسم»، و«حفظ» يظهر مع التغيير 392ms
+     ✓ إعدادات التطبيق: التثبيت وحول Micro والإشعارات 424ms
+     ✓ إعدادات الحساب: الحذف بخطوتين (ConfirmSheet) ثم العودة لشاشة الأدوار 476ms
+     ✓ زر الرجوع يعيد إلى الشاشة التي جاءت منها (ح09) 358ms
+ ✓ src/motion/m12.test.tsx (6 tests) 108ms
+ ✓ src/motion/inviteGate.test.tsx (5 tests) 97ms
+ ✓ src/motion/m11c.test.tsx (6 tests) 87ms
+ ✓ src/motion/screenPresence.test.tsx (4 tests) 82ms
+ ✓ src/motion/saveButton.test.tsx (4 tests) 99ms
+ ✓ src/motion/valueSwap.test.tsx (7 tests) 49ms
+ ✓ src/screens/market/guest.test.tsx (4 tests) 943ms
+   ✓ SA7هـ — the visitor market (مواصفة السوق) (4)
+     ✓ الحفظ قبل الدخول يفتح ورقة الدخول (M-12) ثم ينفذ الفعل بعده 328ms
+ ✓ src/state/storage.test.ts (8 tests) 27ms
+ ✓ src/motion/useKeyboardOffset.test.tsx (6 tests) 37ms
+ ✓ src/motion/landed.test.tsx (5 tests) 30ms
+ ✓ src/state/inviteEligibility.test.ts (8 tests) 6ms
+ ✓ src/screens/notifications-day.test.tsx (3 tests) 874ms
+   ✓ جولة المستخدم — الجرس يقرأ (3)
+     ✓ جرس المالك: 5 إشعارات بنصوصها، وغير المقروء بنقطة، والضغط يفتح الكائن 487ms
+ ✓ src/screens/reportToast.test.tsx (1 test) 88ms
+ ✓ src/motion/motionMath.test.ts (9 tests) 36ms
+ ✓ src/motion/useOpenedMark.test.tsx (4 tests) 33ms
+ ✓ src/state/store.test.tsx (2 tests) 54ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/screens/ask-day.test.tsx > جولة المستخدم — اسأل مايكرو (K2 كاملة) > إخفاء المبالغ يسري على الأجوبة
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name `/ورشة الياسمين/`
+
+Here are the accessible roles:
+
+  img:
+
+  Name "Micro":
+  [36m<div[39m
+    [33maria-label[39m=[32m"Micro"[39m
+    [33mclass[39m=[32m"sim-splash"[39m
+    [33mdata-sim-splash[39m=[32m"hold"[39m
+    [33mrole[39m=[32m"img"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  main:
+
+  Name "":
+  [36m<main[39m
+    [33mclass[39m=[32m"sim-shell-screen"[39m
+    [33mdata-sim-screen[39m=[32m"today"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  banner:
+
+  Name "مشروعي الآن":
+  [36m<div[39m
+    [33maria-label[39m=[32m"مشروعي الآن"[39m
+    [33mclass[39m=[32m"mds-context-bar mds-context-bar--main"[39m
+    [33mdata-ds-check[39m=[32m"context-bar"[39m
+    [33mrole[39m=[32m"banner"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<header[39m
+    [33mclass[39m=[32m"mds-hero-header"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<header[39m
+    [33mclass[39m=[32m"mds-section-header"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<header[39m
+    [33mclass[39m=[32m"mds-section-header"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<header[39m
+    [33mclass[39m=[32m"mds-section-header"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<header[39m
+    [33mclass[39m=[32m"mds-section-header"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<header[39m
+    [33mclass[39m=[32m"mds-sheet-header"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "القائمة":
+  [36m<button[39m
+    [33maria-expanded[39m=[32m"false"[39m
+    [33maria-haspopup[39m=[32m"dialog"[39m
+    [33maria-label[39m=[32m"القائمة"[39m
+    [33mclass[39m=[32m"mds-icon-button mds-icon-button--secondary"[39m
+    [33mdata-ds-check[39m=[32m"icon-button"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "مشروعي الآن":
+  [36m<button[39m
+    [33maria-describedby[39m=[32m"_r_j_"[39m
+    [33maria-label[39m=[32m"مشروعي الآن"[39m
+    [33mclass[39m=[32m"mds-context-bar-box mds-context-bar-box--search"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "الإشعارات، 3 غير مقروءة":
+  [36m<button[39m
+    [33maria-label[39m=[32m"الإشعارات، 3 غير مقروءة"[39m
+    [33mclass[39m=[32m"mds-icon-button mds-icon-button--secondary"[39m
+    [33mdata-ds-check[39m=[32m"icon-button"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "اسأل مايكرو":
+  [36m<button[39m
+    [33maria-label[39m=[32m"اسأل مايكرو"[39m
+    [33mclass[39m=[32m"mds-ask-button"[39m
+    [33mdata-ds-check[39m=[32m"ask-button"[39m
+    [33mdata-ds-invite[39m=[32m"waiting"[39m
+    [33mstyle[39m=[32m"--ds-motion-invite-idle: 3000ms; --ds-motion-invite-max-wait: 20000ms; --ds-motion-invite-ms: 1200ms; --ds-motion-invite-signal-extra: 80ms; --ds-motion-invite-offset: 24px; --ds-motion-exit-sm: 120ms;"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "إخفاء المبالغ":
+  [36m<button[39m
+    [33maria-label[39m=[32m"إخفاء المبالغ"[39m
+    [33mclass[39m=[32m"mds-amount-visibility-toggle mds-hero-toggle"[39m
+    [33mdata-ds-check[39m=[32m"amount-visibility-toggle"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "من 4 حركات":
+  [36m<button[39m
+    [33mclass[39m=[32m"mds-hero-source"[39m
+    [33mdata-ds-exempt[39m=[32m""[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "بيع أو طلب":
+  [36m<button[39m
+    [33maria-label[39m=[32m"بيع أو طلب"[39m
+    [33mclass[39m=[32m"mds-quick-actions-tile mds-quick-actions-tile--featured"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "تحصيل وسداد":
+  [36m<button[39m
+    [33maria-label[39m=[32m"تحصيل وسداد"[39m
+    [33mclass[39m=[32m"mds-quick-actions-tile"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "مصروف أو شراء":
+  [36m<button[39m
+    [33maria-label[39m=[32m"مصروف أو شراء"[39m
+    [33mclass[39m=[32m"mds-quick-actions-tile"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "إيداع أو سحب شخصي":
+  [36m<button[39m
+    [33maria-label[39m=[32m"إيداع أو سحب شخصي"[39m
+    [33mclass[39m=[32m"mds-quick-actions-tile"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "الكل":
+  [36m<button[39m
+    [33mclass[39m=[32m"mds-section-see-all"[39m
+    [33mdata-ds-exempt[39m=[32m""[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "افتح التوصيلة":
+  [36m<button[39m
+    [33mclass[39m=[32m"mds-button mds-button--primary mds-button--md mds-next-action-button"[39m
+    [33mdata-ds-check[39m=[32m"button"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "الكل":
+  [36m<button[39m
+    [33mclass[39m=[32m"mds-section-see-all"[39m
+    [33mdata-ds-exempt[39m=[32m""[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "المحادثات السابقة":
+  [36m<button[39m
+    [33maria-label[39m=[32m"المحادثات السابقة"[39m
+    [33mclass[39m=[32m"mds-icon-button mds-ask-panel-history"[39m
+    [33mdata-ds-check[39m=[32m"icon-button"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "أغلق اسأل مايكرو":
+  [36m<button[39m
+    [33maria-label[39m=[32m"أغلق اسأل مايكرو"[39m
+    [33mclass[39m=[32m"mds-icon-button mds-ask-panel-close"[39m
+    [33mdata-ds-check[39m=[32m"icon-button"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "كم دخل هذا الأسبوع؟":
+  [36m<button[39m
+    [33mclass[39m=[32m"mds-ask-suggestion mds-button mds-button--secondary mds-button--sm"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "كم في الصناديق الآن؟":
+  [36m<button[39m
+    [33mclass[39m=[32m"mds-ask-suggestion mds-button mds-button--secondary mds-button--sm"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "مين عليه دين لي؟":
+  [36m<button[39m
+    [33mclass[39m=[32m"mds-ask-suggestion mds-button mds-button--secondary mds-button--sm"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "شو عندي اليوم؟":
+  [36m<button[39m
+    [33mclass[39m=[32m"mds-ask-suggestion mds-button mds-button--secondary mds-button--sm"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "ابدأ التسجيل":
+  [36m<button[39m
+    [33maria-label[39m=[32m"ابدأ التسجيل"[39m
+    [33mclass[39m=[32m"mds-icon-button"[39m
+    [33mdata-ds-check[39m=[32m"icon-button"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "مشروعي الآناضغط للبحث في مشروعي الآن":
+  [36m<h1[39m
+    [33mclass[39m=[32m"mds-context-bar-h1"[39m
+  [36m/>[39m
+
+  Name "رصيدك":
+  [36m<h2[39m
+    [33mclass[39m=[32m"mds-section-title mds-type-title-section"[39m
+  [36m/>[39m
+
+  Name "يحتاجك":
+  [36m<h2[39m
+    [33mclass[39m=[32m"mds-section-title mds-type-title-section"[39m
+  [36m/>[39m
+
+  Name "عمر الزعبي ت1":
+  [36m<h3[39m
+    [33mclass[39m=[32m"mds-next-action-sentence mds-type-title-section"[39m
+  [36m/>[39m
+
+  Name "المستحقات المتأخرة":
+  [36m<h2[39m
+    [33mclass[39m=[32m"mds-section-title mds-type-title-section"[39m
+  [36m/>[39m
+
+  Name "طلبات اليوم والغد":
+  [36m<h2[39m
+    [33mclass[39m=[32m"mds-section-title mds-type-title-section"[39m
+  [36m/>[39m
+
+  Name "اسأل مايكرو":
+  [36m<h2[39m
+    [33mclass[39m=[32m"mds-sheet-title mds-type-title-section"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"mds-hero-amount"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"mds-hero-line"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"mds-metric-amount"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"sim-balance-line"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"mds-next-action-explanation mds-type-body"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  group:
+
+  Name "العمليات السريعة":
+  [36m<div[39m
+    [33maria-label[39m=[32m"العمليات السريعة"[39m
+    [33mclass[39m=[32m"mds-quick-actions-grid-track"[39m
+    [33mrole[39m=[32m"group"[39m
+    [33mstyle[39m=[32m"grid-template-columns: repeat(4, minmax(0px, 1fr));"[39m
+  [36m/>[39m
+
+  Name "اقتراحات":
+  [36m<div[39m
+    [33maria-label[39m=[32m"اقتراحات"[39m
+    [33mclass[39m=[32m"mds-ask-suggestions"[39m
+    [33mrole[39m=[32m"group"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  region:
+
+  Name "الخطوة التالية":
+  [36m<section[39m
+    [33maria-label[39m=[32m"الخطوة التالية"[39m
+    [33mclass[39m=[32m"mds-next-action-card"[39m
+    [33mdata-ds-check[39m=[32m"next-action-card"[39m
+    [33mrole[39m=[32m"region"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  tablist:
+
+  Name "":
+  [36m<div[39m
+    [33mclass[39m=[32m"mds-tab-bar"[39m
+    [33mdata-ds-check[39m=[32m"tab-bar"[39m
+    [33mrole[39m=[32m"tablist"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  tab:
+
+  Name "المالية":
+  [36m<button[39m
+    [33maria-selected[39m=[32m"false"[39m
+    [33mclass[39m=[32m"mds-tab"[39m
+    [33mrole[39m=[32m"tab"[39m
+    [33mtabindex[39m=[32m"-1"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "الطلبات":
+  [36m<button[39m
+    [33maria-selected[39m=[32m"false"[39m
+    [33mclass[39m=[32m"mds-tab"[39m
+    [33mrole[39m=[32m"tab"[39m
+    [33mtabindex[39m=[32m"-1"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "مشروعي الآن":
+  [36m<button[39m
+    [33maria-current[39m=[32m"page"[39m
+    [33maria-selected[39m=[32m"true"[39m
+    [33mclass[39m=[32m"mds-tab mds-tab--active"[39m
+    [33mrole[39m=[32m"tab"[39m
+    [33mtabindex[39m=[32m"0"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "التوصيل":
+  [36m<button[39m
+    [33maria-selected[39m=[32m"false"[39m
+    [33mclass[39m=[32m"mds-tab"[39m
+    [33mrole[39m=[32m"tab"[39m
+    [33mtabindex[39m=[32m"-1"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "السوق":
+  [36m<button[39m
+    [33maria-selected[39m=[32m"false"[39m
+    [33mclass[39m=[32m"mds-tab"[39m
+    [33mrole[39m=[32m"tab"[39m
+    [33mtabindex[39m=[32m"-1"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  dialog:
+
+  Name "اسأل مايكرو":
+  [36m<div[39m
+    [33maria-label[39m=[32m"اسأل مايكرو"[39m
+    [33maria-modal[39m=[32m"true"[39m
+    [33mclass[39m=[32m"mds-sheet mds-ask-panel-sheet--screen"[39m
+    [33mdata-ds-check[39m=[32m"ask-panel"[39m
+    [33mdata-ds-sheet-level[39m=[32m"1"[39m
+    [33mrole[39m=[32m"dialog"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  textbox:
+
+  Name "اكتب سؤالك لمايكرو":
+  [36m<textarea[39m
+    [33maria-label[39m=[32m"اكتب سؤالك لمايكرو"[39m
+    [33mclass[39m=[32m"mds-ask-panel-field mds-text-field-input mds-type-body"[39m
+    [33menterkeyhint[39m=[32m"send"[39m
+    [33mplaceholder[39m=[32m"اكتب سؤالك…"[39m
+    [33mrows[39m=[32m"1"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"ds-motion-root"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33maria-label[39m=[32m"Micro"[39m
+        [33mclass[39m=[32m"sim-splash"[39m
+        [33mdata-sim-splash[39m=[32m"hold"[39m
+        [33mrole[39m=[32m"img"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"sim-lockup sim-splash__lockup"[39m
+          [33mdata-sim-lockup[39m=[32m""[39m
+        [36m>[39m
+          [0m
+[0m
+          [36m<svg[39m
+            [33maria-labelledby[39m=[32m"title desc"[39m
+            [33mdata-approved-concept[39m=[32m"option-02"[39m
+            [33mdata-geometry[39m=[32m"Outside R36 C8 G12"[39m
+            [33mdata-selected-option[39m=[32m"02"[39m
+            [33mdata-source-role[39m=[32m"master-source"[39m
+            [33mheight[39m=[32m"450"[39m
+            [33mid[39m=[32m"micro-ar-master"[39m
+            [33mrole[39m=[32m"img"[39m
+            [33mversion[39m=[32m"1.1"[39m
+            [33mviewBox[39m=[32m"0 0 1440 450"[39m
+            [33mwidth[39m=[32m"1440"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [33mxmlns:inkscape[39m=[32m"http://www.inkscape.org/namespaces/inkscape"[39m
+          [36m>[39m
+            [36m<title[39m
+              [33mid[39m=[32m"title"[39m
+            [36m>[39m
+              [0mMicro — Arabic lockup master — Option 02[0m
+            [36m</title>[39m
+            [36m<desc[39m
+              [33mid[39m=[32m"desc"[39m
+            [36m>[39m
+              [0mEditable vector master for the approved Arabic Micro lockup. Geometry and outlined wordmark paths are fixed: Outside R36, other corners C8, gap G12.[0m
+            [36m</desc>[39m
+            [36m<metadata>[39m
+              [0m{"role":"master-source","option":"02","geometry":"Outside R36 C8 G12","language":"ar","paths":"outlined","wordmark_editable_as_paths":true,"module_order":["top","right","bottom","left"],"palette":{"petrol":"#164D59","terracotta":"#D97757","blue_petrol":"#507F8B"},"edit_rule":"Do not alter geometry without brand approval"}[0m
+            [36m</metadata>[39m
+            [36m<g[39m
+              [33mid[39m=[32m"lockup-ar"[39m
+              [33minkscape:groupmode[39m=[32m"layer"[39m
+              [33minkscape:label[39m=[32m"Arabic / مايكرو"[39m
+              [33mtransform[39m=[32m"translate(80 50) scale(1.041497)"[39m
+            [36m>[39m
+              [0m
+    [0m
+              [36m<g[39m
+                [33mid[39m=[32m"ar-lettering-position"[39m
+                [33minkscape:label[39m=[32m"Wordmark placement"[39m
+                [33mtransform[39m=[32m"translate(40 40.00)"[39m
+              [36m>[39m
+                [0m
+      [0m
+                [36m<g[39m
+                  [33mdata-native-height[39m=[32m"268"[39m
+                  [33mdata-native-width[39m=[32m"833"[39m
+                  [33mid[39m=[32m"wordmark-ar"[39m
+                  [33minkscape:label[39m=[32m"Arabic / مايكرو"[39m
+                [36m>[39m
+                  [0m
+        [0m
+                  [36m<g[39m
+                    [33mid[39m=[32m"ar-letter-meem"[39m
+                    [33minkscape:label[39m=[32m"meem"[39m
+                    [33mtransform[39m=[32m"translate(10 0)"[39m
+                  [36m>[39m
+                    [0m
+          [0m
+                    [36m<path[39m
+                      [33md[39m=[32m"M5.9,128.1 C3.6,126.2 3.5,125.7 3.2,109.8 C2.9,94.7 3,93.2 4.8,90.9 C6.8,88.5 6.8,88.5 58.2,88 C86.4,87.7 110.1,87.1 110.9,86.6 C113.8,84.7 115,79.1 115,67.7 C115,55.4 113.9,50.6 110.8,48.9 C109.6,48.2 100.4,47.8 86.2,47.9 C63.7,47.9 63.7,47.9 61.1,50.5 C58.6,53 58.5,53.5 58.2,67.3 C58,75.1 57.3,82.1 56.8,82.8 C56,83.7 49.4,84 30,84 C8.9,84 4,83.7 3.1,82.6 C2.2,81.5 2,73.9 2.2,54.3 C2.5,29.2 2.7,27.2 4.7,22.8 C7.4,17 14.3,9.9 20,7 C28.9,2.4 34.3,2 86.7,2 C119.4,2 137.7,2.4 141.2,3.1 C152.7,5.6 161.7,12.7 166.7,23.5 C169.5,29.5 169.5,29.5 169.5,67 C169.5,104.4 169.5,104.5 167.1,109.8 C164.1,116.5 155.8,124.1 148.2,127.2 C142.5,129.5 142.5,129.5 75.4,129.8 C10.2,130.1 8.2,130 5.9,128.1 Z"[39m
+                      [33mdata-color-role[39m=[32m"petrol"[39m
+                      [33mfill[39m=[32m"#164D59"[39m
+                      [33mfill-rule[39m=[32m"evenodd"[39m
+                      [33mid[39m=[32m"ar-meem-part-4"[39m
+                      [33mtransform[39m=[32m"translate(653 88)"[39m
+                    [36m/>[39m
+                    [0m
+        [0m
+                  [36m</g>[39m
+                  [0m
+        [0m
+                  [36m<g[39m
+                    [33mid[39m=[32m"ar-letter-alif"[39m
+                    [33minkscape:label[39m=[32m"alif"[39m
+                    [33mtransform[39m=[32m"translate(9 0)"[39m
+                  [36m>[39m
+                    [0m
+          [0m
+                    [36m<path[39m
+                      [33md[39m=[32m"M33.1,218.4 C21,215.2 12.6,208.2 7,196.6 C5.4,193.2 3.6,187.6 3,184 C2.3,179.6 2,150.2 2.2,94.8 C2.5,12.6 2.5,12.1 4.6,9.3 C5.8,7.8 8.2,5.6 10.1,4.5 C13.1,2.8 15.7,2.5 30.1,2.2 C43.4,1.9 47.4,2.1 50.4,3.4 C57.3,6.3 57,2.8 57,90.3 C57,165 57.1,168.8 58.8,170.3 C60.3,171.7 62.9,172 72.9,172 C84.5,172 85.2,172.1 87.5,174.5 C90,176.9 90,177.1 90,196 C90,222 92.4,220 61.8,219.9 C44.8,219.9 37,219.5 33.1,218.4 Z"[39m
+                      [33mdata-color-role[39m=[32m"petrol"[39m
+                      [33mfill[39m=[32m"#164D59"[39m
+                      [33mfill-rule[39m=[32m"evenodd"[39m
+                      [33mid[39m=[32m"ar-alif-part-1"[39m
+                      [33mtransform[39m=[32m"translate(560 -2)"[39m
+                    [36m/>[39m
+                    [0m
+        [0m
+                  [36m</g>[39m
+                  [0m
+        [0m
+                  [36m<g[39m
+                    [33mid[39m=[32m"ar-letter-yaa"[39m
+                    [33minkscape:label[39m=[32m"yaa"[39m
+                    [33mtransform[39m=[32m"translate(9 0)"[39m
+                  [36m>[39m
+                    [0m
+          [0m
+                    [36m<path[39m
+                      [33md[39m=[32m"M7.4,127 C2.1,124.9 0.5,116.8 3.6,108 C4.5,105.5 5.6,99.1 5.9,93.7 C6.5,86.5 7.1,83.5 8.4,82.2 C9.8,80.7 13,80.4 30,80 C44.4,79.6 50.3,79.1 51.2,78.2 C52.2,77.2 52.6,69.1 53,44 C53.5,11.1 53.5,11.1 57,7.5 C58.9,5.6 62,3.5 64,3 C65.9,2.5 75.3,2 84.8,2 C110.1,2 108,-2.2 108,48 C108,81.3 107.7,89.3 106.4,94.4 C104.5,101.7 101.2,107.8 95.6,113.8 C90.1,119.8 84.5,123.5 77.2,125.9 C71.5,127.9 68.8,128 40.3,127.9 C23.4,127.9 8.5,127.5 7.4,127 Z"[39m
+                      [33mdata-color-role[39m=[32m"petrol"[39m
+                      [33mfill[39m=[32m"#164D59"[39m
+                      [33mfill-rule[39m=[3...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:109:15
+ ❯ src/screens/ask-day.test.tsx:136:24
+    134|     // المجموعة 3: أخفِ المبالغ من لوحة الحساب (Toggle هو الصف نفسه —
+    135|     // checkbox حقيقي يقلبه click واحد)
+    136|     await press(screen.getAllByRole('button', { name: /ورشة الياسمين/ …
+       |                        ^
+    137|     await screen.findByText('مشاريعي');
+    138|     fireEvent.click(document.querySelector('.mds-side-panel .mds-toggl…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/screens/common/common.test.tsx > S-مراجع — الشاشات المشتركة (خطة 1.4) > G-01/V-04: الزائر ينشئ حسابًا فيختار استعماله ويبني مشروعه بسرعة
+TestingLibraryElementError: Unable to find an element with the text: /مخبز الساحل/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"ds-motion-root"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"sim-app sim-app--shell"[39m
+        [33mdata-sim-app[39m=[32m"ready"[39m
+        [33mdata-sim-tabbar-live[39m=[32m""[39m
+      [36m>[39m
+        [36m<div[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"sim-arrival"[39m
+          [33mdata-sim-arrival[39m=[32m"first-launch"[39m
+          [33mdata-sim-arrival-android[39m=[32m""[39m
+          [33mdata-sim-arrival-host[39m=[32m"ask"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"sim-arrival__bg"[39m
+            [33mstyle[39m=[32m"animation: ds-arrival-bg-fade 200ms var(--ds-motion-ease-micro, ease) 760ms both;"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"sim-lockup sim-arrival__lockup"[39m
+            [33mdata-sim-lockup[39m=[32m""[39m
+          [36m>[39m
+            [0m
+[0m
+            [36m<svg[39m
+              [33maria-labelledby[39m=[32m"title desc"[39m
+              [33mdata-approved-concept[39m=[32m"option-02"[39m
+              [33mdata-geometry[39m=[32m"Outside R36 C8 G12"[39m
+              [33mdata-selected-option[39m=[32m"02"[39m
+              [33mdata-source-role[39m=[32m"master-source"[39m
+              [33mheight[39m=[32m"450"[39m
+              [33mid[39m=[32m"micro-ar-master"[39m
+              [33mrole[39m=[32m"img"[39m
+              [33mversion[39m=[32m"1.1"[39m
+              [33mviewBox[39m=[32m"0 0 1440 450"[39m
+              [33mwidth[39m=[32m"1440"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [33mxmlns:inkscape[39m=[32m"http://www.inkscape.org/namespaces/inkscape"[39m
+            [36m>[39m
+              [36m<title[39m
+                [33mid[39m=[32m"title"[39m
+              [36m>[39m
+                [0mMicro — Arabic lockup master — Option 02[0m
+              [36m</title>[39m
+              [36m<desc[39m
+                [33mid[39m=[32m"desc"[39m
+              [36m>[39m
+                [0mEditable vector master for the approved Arabic Micro lockup. Geometry and outlined wordmark paths are fixed: Outside R36, other corners C8, gap G12.[0m
+              [36m</desc>[39m
+              [36m<metadata>[39m
+                [0m{"role":"master-source","option":"02","geometry":"Outside R36 C8 G12","language":"ar","paths":"outlined","wordmark_editable_as_paths":true,"module_order":["top","right","bottom","left"],"palette":{"petrol":"#164D59","terracotta":"#D97757","blue_petrol":"#507F8B"},"edit_rule":"Do not alter geometry without brand approval"}[0m
+              [36m</metadata>[39m
+              [36m<g[39m
+                [33mid[39m=[32m"lockup-ar"[39m
+                [33minkscape:groupmode[39m=[32m"layer"[39m
+                [33minkscape:label[39m=[32m"Arabic / مايكرو"[39m
+                [33mtransform[39m=[32m"translate(80 50) scale(1.041497)"[39m
+              [36m>[39m
+                [0m
+    [0m
+                [36m<g[39m
+                  [33mid[39m=[32m"ar-lettering-position"[39m
+                  [33minkscape:label[39m=[32m"Wordmark placement"[39m
+                  [33mtransform[39m=[32m"translate(40 40.00)"[39m
+                [36m>[39m
+                  [0m
+      [0m
+                  [36m<g[39m
+                    [33mdata-native-height[39m=[32m"268"[39m
+                    [33mdata-native-width[39m=[32m"833"[39m
+                    [33mid[39m=[32m"wordmark-ar"[39m
+                    [33minkscape:label[39m=[32m"Arabic / مايكرو"[39m
+                  [36m>[39m
+                    [0m
+        [0m
+                    [36m<g[39m
+                      [33mid[39m=[32m"ar-letter-meem"[39m
+                      [33minkscape:label[39m=[32m"meem"[39m
+                      [33mtransform[39m=[32m"translate(10 0)"[39m
+                    [36m>[39m
+                      [0m
+          [0m
+                      [36m<path[39m
+                        [33md[39m=[32m"M5.9,128.1 C3.6,126.2 3.5,125.7 3.2,109.8 C2.9,94.7 3,93.2 4.8,90.9 C6.8,88.5 6.8,88.5 58.2,88 C86.4,87.7 110.1,87.1 110.9,86.6 C113.8,84.7 115,79.1 115,67.7 C115,55.4 113.9,50.6 110.8,48.9 C109.6,48.2 100.4,47.8 86.2,47.9 C63.7,47.9 63.7,47.9 61.1,50.5 C58.6,53 58.5,53.5 58.2,67.3 C58,75.1 57.3,82.1 56.8,82.8 C56,83.7 49.4,84 30,84 C8.9,84 4,83.7 3.1,82.6 C2.2,81.5 2,73.9 2.2,54.3 C2.5,29.2 2.7,27.2 4.7,22.8 C7.4,17 14.3,9.9 20,7 C28.9,2.4 34.3,2 86.7,2 C119.4,2 137.7,2.4 141.2,3.1 C152.7,5.6 161.7,12.7 166.7,23.5 C169.5,29.5 169.5,29.5 169.5,67 C169.5,104.4 169.5,104.5 167.1,109.8 C164.1,116.5 155.8,124.1 148.2,127.2 C142.5,129.5 142.5,129.5 75.4,129.8 C10.2,130.1 8.2,130 5.9,128.1 Z"[39m
+                        [33mdata-color-role[39m=[32m"petrol"[39m
+                        [33mfill[39m=[32m"#164D59"[39m
+                        [33mfill-rule[39m=[32m"evenodd"[39m
+                        [33mid[39m=[32m"ar-meem-part-4"[39m
+                        [33mtransform[39m=[32m"translate(653 88)"[39m
+                      [36m/>[39m
+                      [0m
+        [0m
+                    [36m</g>[39m
+                    [0m
+        [0m
+                    [36m<g[39m
+                      [33mid[39m=[32m"ar-letter-alif"[39m
+                      [33minkscape:label[39m=[32m"alif"[39m
+                      [33mtransform[39m=[32m"translate(9 0)"[39m
+                    [36m>[39m
+                      [0m
+          [0m
+                      [36m<path[39m
+                        [33md[39m=[32m"M33.1,218.4 C21,215.2 12.6,208.2 7,196.6 C5.4,193.2 3.6,187.6 3,184 C2.3,179.6 2,150.2 2.2,94.8 C2.5,12.6 2.5,12.1 4.6,9.3 C5.8,7.8 8.2,5.6 10.1,4.5 C13.1,2.8 15.7,2.5 30.1,2.2 C43.4,1.9 47.4,2.1 50.4,3.4 C57.3,6.3 57,2.8 57,90.3 C57,165 57.1,168.8 58.8,170.3 C60.3,171.7 62.9,172 72.9,172 C84.5,172 85.2,172.1 87.5,174.5 C90,176.9 90,177.1 90,196 C90,222 92.4,220 61.8,219.9 C44.8,219.9 37,219.5 33.1,218.4 Z"[39m
+                        [33mdata-color-role[39m=[32m"petrol"[39m
+                        [33mfill[39m=[32m"#164D59"[39m
+                        [33mfill-rule[39m=[32m"evenodd"[39m
+                        [33mid[39m=[32m"ar-alif-part-1"[39m
+                        [33mtransform[39m=[32m"translate(560 -2)"[39m
+                      [36m/>[39m
+                      [0m
+        [0m
+                    [36m</g>[39m
+                    [0m
+        [0m
+                    [36m<g[39m
+                      [33mid[39m=[32m"ar-letter-yaa"[39m
+                      [33minkscape:label[39m=[32m"yaa"[39m
+                      [33mtransform[39m=[32m"translate(9 0)"[39m
+                    [36m>[39m
+                      [...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:109:15
+ ❯ src/screens/common/common.test.tsx:62:21
+     60|       // دخل واجهة المالك باسم مشروعه الجديد.
+     61|       expect(screen.getAllByText('مشروعي الآن').length).toBeGreaterTha…
+     62|       expect(screen.getAllByText(/مخبز الساحل/).length).toBeGreaterTha…
+       |                     ^
+     63|     }
+     64|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/screens/common/common.test.tsx > S-مراجع — الشاشات المشتركة (خطة 1.4) > G-05: من لوحة الحساب إلى «جرّب الإشعار» بإشعار حقيقي يصل المركز
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name `/الحساب/`
+
+Here are the accessible roles:
+
+  img:
+
+  Name "Micro":
+  [36m<div[39m
+    [33maria-label[39m=[32m"Micro"[39m
+    [33mclass[39m=[32m"sim-splash"[39m
+    [33mdata-sim-splash[39m=[32m"hold"[39m
+    [33mrole[39m=[32m"img"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  main:
+
+  Name "":
+  [36m<main[39m
+    [33mclass[39m=[32m"sim-shell-screen"[39m
+    [33mdata-sim-screen[39m=[32m"driverOrders"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  banner:
+
+  Name "التوصيل — الطلبات":
+  [36m<div[39m
+    [33maria-label[39m=[32m"التوصيل — الطلبات"[39m
+    [33mclass[39m=[32m"mds-context-bar mds-context-bar--main"[39m
+    [33mdata-ds-check[39m=[32m"context-bar"[39m
+    [33mrole[39m=[32m"banner"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<header[39m
+    [33mclass[39m=[32m"mds-hero-header"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<header[39m
+    [33mclass[39m=[32m"mds-section-header"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "القائمة":
+  [36m<button[39m
+    [33maria-expanded[39m=[32m"false"[39m
+    [33maria-haspopup[39m=[32m"dialog"[39m
+    [33maria-label[39m=[32m"القائمة"[39m
+    [33mclass[39m=[32m"mds-icon-button mds-icon-button--secondary"[39m
+    [33mdata-ds-check[39m=[32m"icon-button"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "التوصيل — الطلبات":
+  [36m<button[39m
+    [33maria-describedby[39m=[32m"_r_k_"[39m
+    [33maria-label[39m=[32m"التوصيل — الطلبات"[39m
+    [33mclass[39m=[32m"mds-context-bar-box mds-context-bar-box--search"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "الإشعارات، 2 غير مقروءة":
+  [36m<button[39m
+    [33maria-label[39m=[32m"الإشعارات، 2 غير مقروءة"[39m
+    [33mclass[39m=[32m"mds-icon-button mds-icon-button--secondary"[39m
+    [33mdata-ds-check[39m=[32m"icon-button"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "اسأل مايكرو":
+  [36m<button[39m
+    [33maria-label[39m=[32m"اسأل مايكرو"[39m
+    [33mclass[39m=[32m"mds-ask-button"[39m
+    [33mdata-ds-check[39m=[32m"ask-button"[39m
+    [33mstyle[39m=[32m"--ds-motion-invite-idle: 3000ms; --ds-motion-invite-max-wait: 20000ms; --ds-motion-invite-ms: 1200ms; --ds-motion-invite-signal-extra: 80ms; --ds-motion-invite-offset: 24px; --ds-motion-exit-sm: 120ms;"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "إخفاء المبالغ":
+  [36m<button[39m
+    [33maria-label[39m=[32m"إخفاء المبالغ"[39m
+    [33mclass[39m=[32m"mds-amount-visibility-toggle mds-hero-toggle"[39m
+    [33mdata-ds-check[39m=[32m"amount-visibility-toggle"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "209313:00 م":
+  [36m<button[39m
+    [33mclass[39m=[32m"mds-object-row mds-object-row--icon"[39m
+    [33mdata-ds-check[39m=[32m"object-row"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "التوصيل — الطلباتاضغط للبحث في التوصيل — الطلبات":
+  [36m<h1[39m
+    [33mclass[39m=[32m"mds-context-bar-h1"[39m
+  [36m/>[39m
+
+  Name "اليوم، 2":
+  [36m<h4[39m
+    [33mclass[39m=[32m"mds-agenda-list-heading"[39m
+  [36m/>[39m
+
+  Name "بانتظار موافقتهم على السعر":
+  [36m<h2[39m
+    [33mclass[39m=[32m"mds-section-title mds-type-title-section"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"mds-hero-amount"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"mds-hero-line"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  tablist:
+
+  Name "":
+  [36m<div[39m
+    [33mclass[39m=[32m"mds-tab-bar"[39m
+    [33mdata-ds-check[39m=[32m"tab-bar"[39m
+    [33mrole[39m=[32m"tablist"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  tab:
+
+  Name "الطلبات، 1 جديدة لم تُرد عليها":
+  [36m<button[39m
+    [33maria-current[39m=[32m"page"[39m
+    [33maria-label[39m=[32m"الطلبات، 1 جديدة لم تُرد عليها"[39m
+    [33maria-selected[39m=[32m"true"[39m
+    [33mclass[39m=[32m"mds-tab mds-tab--active"[39m
+    [33mdata-badge[39m=[32m"number"[39m
+    [33mrole[39m=[32m"tab"[39m
+    [33mtabindex[39m=[32m"0"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "عملي، 3 تحتاج تحديثاً":
+  [36m<button[39m
+    [33maria-label[39m=[32m"عملي، 3 تحتاج تحديثاً"[39m
+    [33maria-selected[39m=[32m"false"[39m
+    [33mclass[39m=[32m"mds-tab"[39m
+    [33mdata-badge[39m=[32m"number"[39m
+    [33mrole[39m=[32m"tab"[39m
+    [33mtabindex[39m=[32m"-1"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "سجلّي":
+  [36m<button[39m
+    [33maria-selected[39m=[32m"false"[39m
+    [33mclass[39m=[32m"mds-tab"[39m
+    [33mrole[39m=[32m"tab"[39m
+    [33mtabindex[39m=[32m"-1"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "ملفي":
+  [36m<button[39m
+    [33maria-selected[39m=[32m"false"[39m
+    [33mclass[39m=[32m"mds-tab"[39m
+    [33mrole[39m=[32m"tab"[39m
+    [33mtabindex[39m=[32m"-1"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"ds-motion-root"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33maria-label[39m=[32m"Micro"[39m
+        [33mclass[39m=[32m"sim-splash"[39m
+        [33mdata-sim-splash[39m=[32m"hold"[39m
+        [33mrole[39m=[32m"img"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"sim-lockup sim-splash__lockup"[39m
+          [33mdata-sim-lockup[39m=[32m""[39m
+        [36m>[39m
+          [0m
+[0m
+          [36m<svg[39m
+            [33maria-labelledby[39m=[32m"title desc"[39m
+            [33mdata-approved-concept[39m=[32m"option-02"[39m
+            [33mdata-geometry[39m=[32m"Outside R36 C8 G12"[39m
+            [33mdata-selected-option[39m=[32m"02"[39m
+            [33mdata-source-role[39m=[32m"master-source"[39m
+            [33mheight[39m=[32m"450"[39m
+            [33mid[39m=[32m"micro-ar-master"[39m
+            [33mrole[39m=[32m"img"[39m
+            [33mversion[39m=[32m"1.1"[39m
+            [33mviewBox[39m=[32m"0 0 1440 450"[39m
+            [33mwidth[39m=[32m"1440"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [33mxmlns:inkscape[39m=[32m"http://www.inkscape.org/namespaces/inkscape"[39m
+          [36m>[39m
+            [36m<title[39m
+              [33mid[39m=[32m"title"[39m
+            [36m>[39m
+              [0mMicro — Arabic lockup master — Option 02[0m
+            [36m</title>[39m
+            [36m<desc[39m
+              [33mid[39m=[32m"desc"[39m
+            [36m>[39m
+              [0mEditable vector master for the approved Arabic Micro lockup. Geometry and outlined wordmark paths are fixed: Outside R36, other corners C8, gap G12.[0m
+            [36m</desc>[39m
+            [36m<metadata>[39m
+              [0m{"role":"master-source","option":"02","geometry":"Outside R36 C8 G12","language":"ar","paths":"outlined","wordmark_editable_as_paths":true,"module_order":["top","right","bottom","left"],"palette":{"petrol":"#164D59","terracotta":"#D97757","blue_petrol":"#507F8B"},"edit_rule":"Do not alter geometry without brand approval"}[0m
+            [36m</metadata>[39m
+            [36m<g[39m
+              [33mid[39m=[32m"lockup-ar"[39m
+              [33minkscape:groupmode[39m=[32m"layer"[39m
+              [33minkscape:label[39m=[32m"Arabic / مايكرو"[39m
+              [33mtransform[39m=[32m"translate(80 50) scale(1.041497)"[39m
+            [36m>[39m
+              [0m
+    [0m
+              [36m<g[39m
+                [33mid[39m=[32m"ar-lettering-position"[39m
+                [33minkscape:label[39m=[32m"Wordmark placement"[39m
+                [33mtransform[39m=[32m"translate(40 40.00)"[39m
+              [36m>[39m
+                [0m
+      [0m
+                [36m<g[39m
+                  [33mdata-native-height[39m=[32m"268"[39m
+                  [33mdata-native-width[39m=[32m"833"[39m
+                  [33mid[39m=[32m"wordmark-ar"[39m
+                  [33minkscape:label[39m=[32m"Arabic / مايكرو"[39m
+                [36m>[39m
+                  [0m
+        [0m
+                  [36m<g[39m
+                    [33mid[39m=[32m"ar-letter-meem"[39m
+                    [33minkscape:label[39m=[32m"meem"[39m
+                    [33mtransform[39m=[32m"translate(10 0)"[39m
+                  [36m>[39m
+                    [0m
+          [0m
+                    [36m<path[39m
+                      [33md[39m=[32m"M5.9,128.1 C3.6,126.2 3.5,125.7 3.2,109.8 C2.9,94.7 3,93.2 4.8,90.9 C6.8,88.5 6.8,88.5 58.2,88 C86.4,87.7 110.1,87.1 110.9,86.6 C113.8,84.7 115,79.1 115,67.7 C115,55.4 113.9,50.6 110.8,48.9 C109.6,48.2 100.4,47.8 86.2,47.9 C63.7,47.9 63.7,47.9 61.1,50.5 C58.6,53 58.5,53.5 58.2,67.3 C58,75.1 57.3,82.1 56.8,82.8 C56,83.7 49.4,84 30,84 C8.9,84 4,83.7 3.1,82.6 C2.2,81.5 2,73.9 2.2,54.3 C2.5,29.2 2.7,27.2 4.7,22.8 C7.4,17 14.3,9.9 20,7 C28.9,2.4 34.3,2 86.7,2 C119.4,2 137.7,2.4 141.2,3.1 C152.7,5.6 161.7,12.7 166.7,23.5 C169.5,29.5 169.5,29.5 169.5,67 C169.5,104.4 169.5,104.5 167.1,109.8 C164.1,116.5 155.8,124.1 148.2,127.2 C142.5,129.5 142.5,129.5 75.4,129.8 C10.2,130.1 8.2,130 5.9,128.1 Z"[39m
+                      [33mdata-color-role[39m=[32m"petrol"[39m
+                      [33mfill[39m=[32m"#164D59"[39m
+                      [33mfill-rule[39m=[32m"evenodd"[39m
+                      [33mid[39m=[32m"ar-meem-part-4"[39m
+                      [33mtransform[39m=[32m"translate(653 88)"[39m
+                    [36m/>[39m
+                    [0m
+        [0m
+                  [36m</g>[39m
+                  [0m
+        [0m
+                  [36m<g[39m
+                    [33mid[39m=[32m"ar-letter-alif"[39m
+                    [33minkscape:label[39m=[32m"alif"[39m
+                    [33mtransform[39m=[32m"translate(9 0)"[39m
+                  [36m>[39m
+                    [0m
+          [0m
+                    [36m<path[39m
+                      [33md[39m=[32m"M33.1,218.4 C21,215.2 12.6,208.2 7,196.6 C5.4,193.2 3.6,187.6 3,184 C2.3,179.6 2,150.2 2.2,94.8 C2.5,12.6 2.5,12.1 4.6,9.3 C5.8,7.8 8.2,5.6 10.1,4.5 C13.1,2.8 15.7,2.5 30.1,2.2 C43.4,1.9 47.4,2.1 50.4,3.4 C57.3,6.3 57,2.8 57,90.3 C57,165 57.1,168.8 58.8,170.3 C60.3,171.7 62.9,172 72.9,172 C84.5,172 85.2,172.1 87.5,174.5 C90,176.9 90,177.1 90,196 C90,222 92.4,220 61.8,219.9 C44.8,219.9 37,219.5 33.1,218.4 Z"[39m
+                      [33mdata-color-role[39m=[32m"petrol"[39m
+                      [33mfill[39m=[32m"#164D59"[39m
+                      [33mfill-rule[39m=[32m"evenodd"[39m
+                      [33mid[39m=[32m"ar-alif-part-1"[39m
+                      [33mtransform[39m=[32m"translate(560 -2)"[39m
+                    [36m/>[39m
+                    [0m
+        [0m
+                  [36m</g>[39m
+                  [0m
+        [0m
+                  [36m<g[39m
+                    [33mid[39m=[32m"ar-letter-yaa"[39m
+                    [33minkscape:label[39m=[32m"yaa"[39m
+                    [33mtransform[39m=[32m"translate(9 0)"[39m
+                  [36m>[39m
+                    [0m
+          [0m
+                    [36m<path[39m
+                      [33md[39m=[32m"M7.4,127 C2.1,124.9 0.5,116.8 3.6,108 C4.5,105.5 5.6,99.1 5.9,93.7 C6.5,86.5 7.1,83.5 8.4,82.2 C9.8,80.7 13,80.4 30,80 C44.4,79.6 50.3,79.1 51.2,78.2 C52.2,77.2 52.6,69.1 53,44 C53.5,11.1 53.5,11.1 57,7.5 C58.9,5.6 62,3.5 64,3 C65.9,2.5 75.3,2 84.8,2 C110.1,2 108,-2.2 108,48 C108,81.3 107.7,89.3 106.4,94.4 C104.5,101.7 101.2,107.8 95.6,113.8 C90.1,119.8 84.5,123.5 77.2,125.9 C71.5,127.9 68.8,128 40.3,127.9 C23.4,127.9 8.5,127.5 7.4,127 Z"[39m
+                      [33mdata-color-role[39m=[32m"petrol"[39m
+                      [33mfill[39m=[32m"#164D59"[39m
+                      [33mfill-rule[39m=[3...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/screens/common/common.test.tsx:113:24
+    111|     await enterRole('عمر الزعبي');
+    112|     // اللوحة ← صف «الإشعارات» (تعمل افتراضاً فالخطوة الثانية).
+    113|     await press(screen.getByRole('button', { name: /الحساب/ }));
+       |                        ^
+    114|     await press(screen.getAllByText('الإشعارات')[0]!);
+    115|     expect(screen.getByText('جرّب الإشعار')).toBeTruthy();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 11 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: el?.scrollIntoView is not a function
+ ❯ onStepAction src/screens/owner/BookingFormScreen.tsx:221:11
+    219|       // تنزل الشاشة إلى قسم الخطوة المعني (الزر لا يُعطَّل قبل الضغط).
+    220|       const el = document.querySelector('[data-form-step="current"]');
+    221|       el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+       |           ^
+    222|       return;
+    223|     }
+ ❯ ../src/lib/use-press.ts:123:39
+ ❯ executeDispatch node_modules/react-dom/cjs/react-dom-client.development.js:19116:9
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ processDispatchQueue node_modules/react-dom/cjs/react-dom-client.development.js:19166:19
+ ❯ node_modules/react-dom/cjs/react-dom-client.development.js:19767:9
+ ❯ batchedUpdates$1 node_modules/react-dom/cjs/react-dom-client.development.js:3255:40
+ ❯ dispatchEventForPluginEventSystem node_modules/react-dom/cjs/react-dom-client.development.js:19320:7
+ ❯ dispatchEvent node_modules/react-dom/cjs/react-dom-client.development.js:23585:11
+ ❯ dispatchDiscreteEvent node_modules/react-dom/cjs/react-dom-client.development.js:23553:11
+
+This error originated in "src/screens/delivery-day.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "ر-ص1: نموذج الحجز من ملف السائق — شاشة عمق بثلاث خطوات (P9.1/القرار 28) حتى راجع الطلب". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: document.querySelector(...)?.scrollTo is not a function
+ ❯ onStepAction src/screens/owner/BookingFormScreen.tsx:227:89
+    225|       setStep(step + 1);
+    226|       setErrors([]);
+    227|       document.querySelector('[data-sim-screen-body="bookingForm"] .si…
+       |                                                                                         ^
+    228|     } else if (draft.from.isProjectLocation && !draft.from.governorate…
+    229|       // سلوك «أرسل الطلب» (3.3): نقصت معلومات المشروع → O-06 أولاً.
+ ❯ ../src/lib/use-press.ts:123:39
+ ❯ executeDispatch node_modules/react-dom/cjs/react-dom-client.development.js:19116:9
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ processDispatchQueue node_modules/react-dom/cjs/react-dom-client.development.js:19166:19
+ ❯ node_modules/react-dom/cjs/react-dom-client.development.js:19767:9
+ ❯ batchedUpdates$1 node_modules/react-dom/cjs/react-dom-client.development.js:3255:40
+ ❯ dispatchEventForPluginEventSystem node_modules/react-dom/cjs/react-dom-client.development.js:19320:7
+ ❯ dispatchEvent node_modules/react-dom/cjs/react-dom-client.development.js:23585:11
+ ❯ dispatchDiscreteEvent node_modules/react-dom/cjs/react-dom-client.development.js:23553:11
+
+This error originated in "src/screens/delivery-day.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "ر-ص1: نموذج الحجز من ملف السائق — شاشة عمق بثلاث خطوات (P9.1/القرار 28) حتى راجع الطلب". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: el?.scrollIntoView is not a function
+ ❯ onStepAction src/screens/owner/BookingFormScreen.tsx:221:11
+    219|       // تنزل الشاشة إلى قسم الخطوة المعني (الزر لا يُعطَّل قبل الضغط).
+    220|       const el = document.querySelector('[data-form-step="current"]');
+    221|       el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+       |           ^
+    222|       return;
+    223|     }
+ ❯ ../src/lib/use-press.ts:123:39
+ ❯ executeDispatch node_modules/react-dom/cjs/react-dom-client.development.js:19116:9
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ processDispatchQueue node_modules/react-dom/cjs/react-dom-client.development.js:19166:19
+ ❯ node_modules/react-dom/cjs/react-dom-client.development.js:19767:9
+ ❯ batchedUpdates$1 node_modules/react-dom/cjs/react-dom-client.development.js:3255:40
+ ❯ dispatchEventForPluginEventSystem node_modules/react-dom/cjs/react-dom-client.development.js:19320:7
+ ❯ dispatchEvent node_modules/react-dom/cjs/react-dom-client.development.js:23585:11
+ ❯ dispatchDiscreteEvent node_modules/react-dom/cjs/react-dom-client.development.js:23553:11
+
+This error originated in "src/screens/delivery-day.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "ر-ص1: نموذج الحجز من ملف السائق — شاشة عمق بثلاث خطوات (P9.1/القرار 28) حتى راجع الطلب". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: document.querySelector(...)?.scrollTo is not a function
+ ❯ onStepAction src/screens/owner/BookingFormScreen.tsx:227:89
+    225|       setStep(step + 1);
+    226|       setErrors([]);
+    227|       document.querySelector('[data-sim-screen-body="bookingForm"] .si…
+       |                                                                                         ^
+    228|     } else if (draft.from.isProjectLocation && !draft.from.governorate…
+    229|       // سلوك «أرسل الطلب» (3.3): نقصت معلومات المشروع → O-06 أولاً.
+ ❯ ../src/lib/use-press.ts:123:39
+ ❯ executeDispatch node_modules/react-dom/cjs/react-dom-client.development.js:19116:9
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ processDispatchQueue node_modules/react-dom/cjs/react-dom-client.development.js:19166:19
+ ❯ node_modules/react-dom/cjs/react-dom-client.development.js:19767:9
+ ❯ batchedUpdates$1 node_modules/react-dom/cjs/react-dom-client.development.js:3255:40
+ ❯ dispatchEventForPluginEventSystem node_modules/react-dom/cjs/react-dom-client.development.js:19320:7
+ ❯ dispatchEvent node_modules/react-dom/cjs/react-dom-client.development.js:23585:11
+ ❯ dispatchDiscreteEvent node_modules/react-dom/cjs/react-dom-client.development.js:23553:11
+
+This error originated in "src/screens/delivery-day.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "ر-ص1: نموذج الحجز من ملف السائق — شاشة عمق بثلاث خطوات (P9.1/القرار 28) حتى راجع الطلب". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: document.querySelector(...)?.scrollTo is not a function
+ ❯ onStepAction src/screens/owner/BookingFormScreen.tsx:227:89
+    225|       setStep(step + 1);
+    226|       setErrors([]);
+    227|       document.querySelector('[data-sim-screen-body="bookingForm"] .si…
+       |                                                                                         ^
+    228|     } else if (draft.from.isProjectLocation && !draft.from.governorate…
+    229|       // سلوك «أرسل الطلب» (3.3): نقصت معلومات المشروع → O-06 أولاً.
+ ❯ ../src/lib/use-press.ts:123:39
+ ❯ executeDispatch node_modules/react-dom/cjs/react-dom-client.development.js:19116:9
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ processDispatchQueue node_modules/react-dom/cjs/react-dom-client.development.js:19166:19
+ ❯ node_modules/react-dom/cjs/react-dom-client.development.js:19767:9
+ ❯ batchedUpdates$1 node_modules/react-dom/cjs/react-dom-client.development.js:3255:40
+ ❯ dispatchEventForPluginEventSystem node_modules/react-dom/cjs/react-dom-client.development.js:19320:7
+ ❯ dispatchEvent node_modules/react-dom/cjs/react-dom-client.development.js:23585:11
+ ❯ dispatchDiscreteEvent node_modules/react-dom/cjs/react-dom-client.development.js:23553:11
+
+This error originated in "src/screens/delivery-day.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "O-06: موقع مشروع الريف ناقص — الإرسال يفتح «نحتاج بعض المعلومات»، والحفظ يعبّئ المسودة ويكمل إلى O-07 ولا يُسأل ثانية". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: document.querySelector(...)?.scrollTo is not a function
+ ❯ onStepAction src/screens/owner/BookingFormScreen.tsx:227:89
+    225|       setStep(step + 1);
+    226|       setErrors([]);
+    227|       document.querySelector('[data-sim-screen-body="bookingForm"] .si…
+       |                                                                                         ^
+    228|     } else if (draft.from.isProjectLocation && !draft.from.governorate…
+    229|       // سلوك «أرسل الطلب» (3.3): نقصت معلومات المشروع → O-06 أولاً.
+ ❯ ../src/lib/use-press.ts:123:39
+ ❯ executeDispatch node_modules/react-dom/cjs/react-dom-client.development.js:19116:9
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ processDispatchQueue node_modules/react-dom/cjs/react-dom-client.development.js:19166:19
+ ❯ node_modules/react-dom/cjs/react-dom-client.development.js:19767:9
+ ❯ batchedUpdates$1 node_modules/react-dom/cjs/react-dom-client.development.js:3255:40
+ ❯ dispatchEventForPluginEventSystem node_modules/react-dom/cjs/react-dom-client.development.js:19320:7
+ ❯ dispatchEvent node_modules/react-dom/cjs/react-dom-client.development.js:23585:11
+ ❯ dispatchDiscreteEvent node_modules/react-dom/cjs/react-dom-client.development.js:23553:11
+
+This error originated in "src/screens/delivery-day.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "O-06: موقع مشروع الريف ناقص — الإرسال يفتح «نحتاج بعض المعلومات»، والحفظ يعبّئ المسودة ويكمل إلى O-07 ولا يُسأل ثانية". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: document.querySelector(...)?.scrollTo is not a function
+ ❯ onStepAction src/screens/owner/BookingFormScreen.tsx:227:89
+    225|       setStep(step + 1);
+    226|       setErrors([]);
+    227|       document.querySelector('[data-sim-screen-body="bookingForm"] .si…
+       |                                                                                         ^
+    228|     } else if (draft.from.isProjectLocation && !draft.from.governorate…
+    229|       // سلوك «أرسل الطلب» (3.3): نقصت معلومات المشروع → O-06 أولاً.
+ ❯ ../src/lib/use-press.ts:123:39
+ ❯ executeDispatch node_modules/react-dom/cjs/react-dom-client.development.js:19116:9
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ processDispatchQueue node_modules/react-dom/cjs/react-dom-client.development.js:19166:19
+ ❯ node_modules/react-dom/cjs/react-dom-client.development.js:19767:9
+ ❯ batchedUpdates$1 node_modules/react-dom/cjs/react-dom-client.development.js:3255:40
+ ❯ dispatchEventForPluginEventSystem node_modules/react-dom/cjs/react-dom-client.development.js:19320:7
+ ❯ dispatchEvent node_modules/react-dom/cjs/react-dom-client.development.js:23585:11
+ ❯ dispatchDiscreteEvent node_modules/react-dom/cjs/react-dom-client.development.js:23553:11
+
+This error originated in "src/screens/driver/driver.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "D-05 (خطة 1.3): طلبان في مجموعة واحدة — صف أفعال بزر «وافق على الكل» وحده يفتح D-07، ورأس المجموعة بلا ضغط". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: el?.scrollIntoView is not a function
+ ❯ onStepAction src/screens/owner/BookingFormScreen.tsx:221:11
+    219|       // تنزل الشاشة إلى قسم الخطوة المعني (الزر لا يُعطَّل قبل الضغط).
+    220|       const el = document.querySelector('[data-form-step="current"]');
+    221|       el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+       |           ^
+    222|       return;
+    223|     }
+ ❯ ../src/lib/use-press.ts:123:39
+ ❯ executeDispatch node_modules/react-dom/cjs/react-dom-client.development.js:19116:9
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ processDispatchQueue node_modules/react-dom/cjs/react-dom-client.development.js:19166:19
+ ❯ node_modules/react-dom/cjs/react-dom-client.development.js:19767:9
+ ❯ batchedUpdates$1 node_modules/react-dom/cjs/react-dom-client.development.js:3255:40
+ ❯ dispatchEventForPluginEventSystem node_modules/react-dom/cjs/react-dom-client.development.js:19320:7
+ ❯ dispatchEvent node_modules/react-dom/cjs/react-dom-client.development.js:23585:11
+ ❯ dispatchDiscreteEvent node_modules/react-dom/cjs/react-dom-client.development.js:23553:11
+
+This error originated in "src/screens/driver/driver.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "D-05 (خطة 1.3): طلبان في مجموعة واحدة — صف أفعال بزر «وافق على الكل» وحده يفتح D-07، ورأس المجموعة بلا ضغط". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: document.querySelector(...)?.scrollTo is not a function
+ ❯ onStepAction src/screens/owner/BookingFormScreen.tsx:227:89
+    225|       setStep(step + 1);
+    226|       setErrors([]);
+    227|       document.querySelector('[data-sim-screen-body="bookingForm"] .si…
+       |                                                                                         ^
+    228|     } else if (draft.from.isProjectLocation && !draft.from.governorate…
+    229|       // سلوك «أرسل الطلب» (3.3): نقصت معلومات المشروع → O-06 أولاً.
+ ❯ ../src/lib/use-press.ts:123:39
+ ❯ executeDispatch node_modules/react-dom/cjs/react-dom-client.development.js:19116:9
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ processDispatchQueue node_modules/react-dom/cjs/react-dom-client.development.js:19166:19
+ ❯ node_modules/react-dom/cjs/react-dom-client.development.js:19767:9
+ ❯ batchedUpdates$1 node_modules/react-dom/cjs/react-dom-client.development.js:3255:40
+ ❯ dispatchEventForPluginEventSystem node_modules/react-dom/cjs/react-dom-client.development.js:19320:7
+ ❯ dispatchEvent node_modules/react-dom/cjs/react-dom-client.development.js:23585:11
+ ❯ dispatchDiscreteEvent node_modules/react-dom/cjs/react-dom-client.development.js:23553:11
+
+This error originated in "src/screens/driver/driver.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "D-05 (خطة 1.3): طلبان في مجموعة واحدة — صف أفعال بزر «وافق على الكل» وحده يفتح D-07، ورأس المجموعة بلا ضغط". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: document.querySelector(...)?.scrollTo is not a function
+ ❯ onStepAction src/screens/owner/BookingFormScreen.tsx:227:89
+    225|       setStep(step + 1);
+    226|       setErrors([]);
+    227|       document.querySelector('[data-sim-screen-body="bookingForm"] .si…
+       |                                                                                         ^
+    228|     } else if (draft.from.isProjectLocation && !draft.from.governorate…
+    229|       // سلوك «أرسل الطلب» (3.3): نقصت معلومات المشروع → O-06 أولاً.
+ ❯ ../src/lib/use-press.ts:123:39
+ ❯ executeDispatch node_modules/react-dom/cjs/react-dom-client.development.js:19116:9
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ processDispatchQueue node_modules/react-dom/cjs/react-dom-client.development.js:19166:19
+ ❯ node_modules/react-dom/cjs/react-dom-client.development.js:19767:9
+ ❯ batchedUpdates$1 node_modules/react-dom/cjs/react-dom-client.development.js:3255:40
+ ❯ dispatchEventForPluginEventSystem node_modules/react-dom/cjs/react-dom-client.development.js:19320:7
+ ❯ dispatchEvent node_modules/react-dom/cjs/react-dom-client.development.js:23585:11
+ ❯ dispatchDiscreteEvent node_modules/react-dom/cjs/react-dom-client.development.js:23553:11
+
+This error originated in "src/screens/common/common.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "G-02: نص المسؤولية عند أول «راجع الطلب» ثم لا يتكرر". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: document.querySelector(...)?.scrollTo is not a function
+ ❯ onStepAction src/screens/owner/BookingFormScreen.tsx:227:89
+    225|       setStep(step + 1);
+    226|       setErrors([]);
+    227|       document.querySelector('[data-sim-screen-body="bookingForm"] .si…
+       |                                                                                         ^
+    228|     } else if (draft.from.isProjectLocation && !draft.from.governorate…
+    229|       // سلوك «أرسل الطلب» (3.3): نقصت معلومات المشروع → O-06 أولاً.
+ ❯ ../src/lib/use-press.ts:123:39
+ ❯ executeDispatch node_modules/react-dom/cjs/react-dom-client.development.js:19116:9
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ processDispatchQueue node_modules/react-dom/cjs/react-dom-client.development.js:19166:19
+ ❯ node_modules/react-dom/cjs/react-dom-client.development.js:19767:9
+ ❯ batchedUpdates$1 node_modules/react-dom/cjs/react-dom-client.development.js:3255:40
+ ❯ dispatchEventForPluginEventSystem node_modules/react-dom/cjs/react-dom-client.development.js:19320:7
+ ❯ dispatchEvent node_modules/react-dom/cjs/react-dom-client.development.js:23585:11
+ ❯ dispatchDiscreteEvent node_modules/react-dom/cjs/react-dom-client.development.js:23553:11
+
+This error originated in "src/screens/common/common.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "G-02: نص المسؤولية عند أول «راجع الطلب» ثم لا يتكرر". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  2 failed | 48 passed (50)
+      Tests  3 failed | 515 passed (518)
+     Errors  11 errors
+   Start at  04:52:55
+   Duration  132.73s (tests 60%, environment 20%, import 12%, transform 5%, setup 3%)
+
+    Isolate  50 workers spawned · ~610ms startup each (spawn + environment, per file)
+             at least ~29.90s faster with isolate: false — reuses workers across files instead of one per file
+

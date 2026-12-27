@@ -1,0 +1,13 @@
+{
+  "gate": "ds-states",
+  "target": "/home/z/my-project",
+  "exit": 0,
+  "checks": [
+    {
+      "id": "ds-states/interaction/webkit",
+      "ok": true,
+      "detail": "843 interactive elements, every :active and :disabled differs from rest"
+    }
+  ],
+  "failed": 0
+}

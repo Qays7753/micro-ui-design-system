@@ -1,0 +1,177 @@
+{
+  "results": {
+    "chromium-320-car": {
+      "cell": {
+        "right": 304,
+        "value": "الكل",
+        "aria": "السيارة، الكل"
+      },
+      "menu": {
+        "width": 288,
+        "left": 16,
+        "right": 304,
+        "listScrolls": true,
+        "listClientH": 338,
+        "listScrollH": 466,
+        "options": 8,
+        "valueOverflow": 0,
+        "captionOverflow": 0,
+        "firstValueText": "دراجة نارية"
+      }
+    },
+    "chromium-320-chosen": {
+      "right": 304,
+      "value": "شاحنة",
+      "aria": "السيارة، شاحنة صغيرة"
+    },
+    "chromium-320-branch": {
+      "cell": {
+        "right": 304,
+        "value": "الكل",
+        "aria": "الفرع، الكل"
+      },
+      "menu": {
+        "width": 216,
+        "left": 88,
+        "right": 304,
+        "listScrolls": false,
+        "listClientH": 224,
+        "listScrollH": 224,
+        "options": 4,
+        "valueOverflow": 0,
+        "captionOverflow": 0,
+        "firstValueText": "مواد ومعدات"
+      }
+    },
+    "chromium-360-car": {
+      "cell": {
+        "right": 344,
+        "value": "الكل",
+        "aria": "السيارة، الكل"
+      },
+      "menu": {
+        "width": 288,
+        "left": 56,
+        "right": 344,
+        "listScrolls": true,
+        "listClientH": 338,
+        "listScrollH": 466,
+        "options": 8,
+        "valueOverflow": 0,
+        "captionOverflow": 0,
+        "firstValueText": "دراجة نارية"
+      }
+    },
+    "chromium-360-chosen": {
+      "right": 344,
+      "value": "شاحنة",
+      "aria": "السيارة، شاحنة صغيرة"
+    },
+    "chromium-360-branch": {
+      "cell": {
+        "right": 344,
+        "value": "الكل",
+        "aria": "الفرع، الكل"
+      },
+      "menu": {
+        "width": 216,
+        "left": 128,
+        "right": 344,
+        "listScrolls": false,
+        "listClientH": 224,
+        "listScrollH": 224,
+        "options": 4,
+        "valueOverflow": 0,
+        "captionOverflow": 0,
+        "firstValueText": "مواد ومعدات"
+      }
+    },
+    "webkit-320-car": {
+      "cell": {
+        "right": 304,
+        "value": "الكل",
+        "aria": "السيارة، الكل"
+      },
+      "menu": {
+        "width": 288,
+        "left": 16,
+        "right": 304,
+        "listScrolls": true,
+        "listClientH": 338,
+        "listScrollH": 466,
+        "options": 8,
+        "valueOverflow": 0,
+        "captionOverflow": 0,
+        "firstValueText": "دراجة نارية"
+      }
+    },
+    "webkit-320-chosen": {
+      "right": 304,
+      "value": "شاحنة",
+      "aria": "السيارة، شاحنة صغيرة"
+    },
+    "webkit-320-branch": {
+      "cell": {
+        "right": 304,
+        "value": "الكل",
+        "aria": "الفرع، الكل"
+      },
+      "menu": {
+        "width": 216,
+        "left": 88,
+        "right": 304,
+        "listScrolls": false,
+        "listClientH": 224,
+        "listScrollH": 224,
+        "options": 4,
+        "valueOverflow": 0,
+        "captionOverflow": 0,
+        "firstValueText": "مواد ومعدات"
+      }
+    },
+    "webkit-360-car": {
+      "cell": {
+        "right": 344,
+        "value": "الكل",
+        "aria": "السيارة، الكل"
+      },
+      "menu": {
+        "width": 288,
+        "left": 56,
+        "right": 344,
+        "listScrolls": true,
+        "listClientH": 338,
+        "listScrollH": 466,
+        "options": 8,
+        "valueOverflow": 0,
+        "captionOverflow": 0,
+        "firstValueText": "دراجة نارية"
+      }
+    },
+    "webkit-360-chosen": {
+      "right": 344,
+      "value": "شاحنة",
+      "aria": "السيارة، شاحنة صغيرة"
+    },
+    "webkit-360-branch": {
+      "cell": {
+        "right": 344,
+        "value": "الكل",
+        "aria": "الفرع، الكل"
+      },
+      "menu": {
+        "width": 216,
+        "left": 128,
+        "right": 344,
+        "listScrolls": false,
+        "listClientH": 224,
+        "listScrollH": 224,
+        "options": 4,
+        "valueOverflow": 0,
+        "captionOverflow": 0,
+        "firstValueText": "مواد ومعدات"
+      }
+    }
+  },
+  "problems": []
+}

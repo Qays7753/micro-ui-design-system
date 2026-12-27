@@ -1,0 +1,155 @@
+{
+ "view_model": {
+  "width": 326,
+  "height": 780
+ },
+ "view_mine": {
+  "width": 360,
+  "height": 780
+ },
+ "content_width_both_sides": 326,
+ "worst_px": 29,
+ "documented_deviations": {
+  "money_rule": "amounts 4.000 د (ف2/ds-money) vs model free 4 د — 29px on the row with the amount; masked state identical 0.0px",
+  "touch_floor": "search input box 48 instead of 40 (م3) — text center identical at y=28",
+  "disabled_colors": "closed clear/cancel show disabled-fg (ds-states honest-press adaptation) — invisible at rest (opacity 0)"
+ },
+ "failures": [
+  "page-search-closed: 4 style mismatches (e.g. header.mds-page-search-bar/div.mds-page-search-field/button.mds-page-search-clear)"
+ ],
+ "states": [
+  {
+   "state": "notifications-page-owner",
+   "model_elements": 144,
+   "mine_elements": 144,
+   "max_px": 29,
+   "style_mismatches": [],
+   "missing": [],
+   "extra": [],
+   "amount_rows_documented": [
+    "o1 sentence/action widths: Money 4.000 د vs model 4 د"
+   ]
+  },
+  {
+   "state": "notifications-page-hidden",
+   "model_elements": 142,
+   "mine_elements": 142,
+   "max_px": 0.0,
+   "style_mismatches": [],
+   "missing": [],
+   "extra": [],
+   "amount_rows_documented": [
+    "o1 sentence/action widths: Money 4.000 د vs model 4 د"
+   ]
+  },
+  {
+   "state": "notification-banner-open",
+   "model_elements": 15,
+   "mine_elements": 15,
+   "max_px": 0.0,
+   "style_mismatches": [],
+   "missing": [],
+   "extra": [],
+   "amount_rows_documented": [
+    "o1 sentence/action widths: Money 4.000 د vs model 4 د"
+   ]
+  },
+  {
+   "state": "page-search-closed",
+   "model_elements": 33,
+   "mine_elements": 33,
+   "max_px": 8,
+   "style_mismatches": [
+    {
+     "path": "header.mds-page-search-bar/div.mds-page-search-field/button.mds-page-search-clear",
+     "model": {
+      "fs": "13.3333px",
+      "fw": "400",
+      "col": "rgb(91, 102, 108)",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     "mine": {
+      "fs": "13.3333px",
+      "fw": "400",
+      "col": "rgb(138, 149, 155)",
+      "bg": "rgba(0, 0, 0, 0)"
+     }
+    },
+    {
+     "path": "header.mds-page-search-bar/div.mds-page-search-field/button.mds-page-search-clear/svg",
+     "model": {
+      "fs": "13.3333px",
+      "fw": "400",
+      "col": "rgb(91, 102, 108)",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     "mine": {
+      "fs": "13.3333px",
+      "fw": "400",
+      "col": "rgb(138, 149, 155)",
+      "bg": "rgba(0, 0, 0, 0)"
+     }
+    },
+    {
+     "path": "header.mds-page-search-bar/div.mds-page-search-field/button.mds-page-search-clear/svg/path",
+     "model": {
+      "fs": "13.3333px",
+      "fw": "400",
+      "col": "rgb(91, 102, 108)",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     "mine": {
+      "fs": "13.3333px",
+      "fw": "400",
+      "col": "rgb(138, 149, 155)",
+      "bg": "rgba(0, 0, 0, 0)"
+     }
+    },
+    {
+     "path": "header.mds-page-search-bar/div.mds-page-search-field/button.mds-page-search-cancel",
+     "model": {
+      "fs": "15px",
+      "fw": "600",
+      "col": "rgb(11, 106, 117)",
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     "mine": {
+      "fs": "15px",
+      "fw": "600",
+      "col": "rgb(138, 149, 155)",
+      "bg": "rgba(0, 0, 0, 0)"
+     }
+    }
+   ],
+   "missing": [],
+   "extra": [],
+   "amount_rows_documented": [
+    "o1 sentence/action widths: Money 4.000 د vs model 4 د"
+   ]
+  },
+  {
+   "state": "page-search-open-typed",
+   "model_elements": 33,
+   "mine_elements": 33,
+   "max_px": 8,
+   "style_mismatches": [],
+   "missing": [],
+   "extra": [],
+   "amount_rows_documented": [
+    "o1 sentence/action widths: Money 4.000 د vs model 4 د"
+   ]
+  },
+  {
+   "state": "notifications-bell-rest",
+   "model_elements": 6,
+   "mine_elements": 6,
+   "max_px": 0.01,
+   "style_mismatches": [],
+   "missing": [],
+   "extra": [],
+   "amount_rows_documented": [
+    "o1 sentence/action widths: Money 4.000 د vs model 4 د"
+   ]
+  }
+ ]
+}

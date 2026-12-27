@@ -1,0 +1,4 @@
+PASS ds-motion/prove/bad | tools/ds-gates/fixtures/ds-motion/bad -> exit 1 (expected 1); FAIL ds-motion/tokens/chromium | 1 animated elements, 10 token durations, 2 violations
+PASS ds-motion/prove/clean | tools/ds-gates/fixtures/ds-motion/clean -> exit 0 (expected 0)
+total: 2 ok, 0 failed
+PROVEN ds-motion — fails on its violation fixture and passes the clean one

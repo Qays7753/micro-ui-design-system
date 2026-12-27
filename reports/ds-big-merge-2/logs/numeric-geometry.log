@@ -1,0 +1,60 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/numeric-geometry-check.py
+[exit 0 after 4.9s]
+
+--- stdout ---
+Chromium 153.0.8010.12
+PASS 320px rtl (component 280.0px): every source row has one visible exact reading
+PASS 320px rtl (component 280.0px): common external label/value columns stay aligned
+PASS 320px rtl (component 280.0px): circle artwork is decorative and has no duplicate text
+PASS 320px rtl (component 280.0px): full list and drawing do not overflow
+PASS 320px rtl (component 280.0px): separated circle area ratios remain 64:25:9 — [18713.4, 7310.2, 2631.4]
+PASS 320px rtl (component 280.0px): overlap keeps area scale and complete external key
+PASS 320px rtl (component 280.0px): signed values retain absolute-area ratios and exact minus sign
+PASS 320px rtl (component 280.0px): rejected scale keeps all exact readings without plotting
+PASS 320px rtl (component 280.0px): negative, zero, unavailable, invalid, and long values all remain in key
+PASS 320px rtl (component 280.0px): state marks and wrapped readings remain overflow-safe
+PASS 360px rtl (component 320.0px): every source row has one visible exact reading
+PASS 360px rtl (component 320.0px): common external label/value columns stay aligned
+PASS 360px rtl (component 320.0px): circle artwork is decorative and has no duplicate text
+PASS 360px rtl (component 320.0px): full list and drawing do not overflow
+PASS 360px rtl (component 320.0px): separated circle area ratios remain 64:25:9 — [20736, 8100, 2916]
+PASS 360px rtl (component 320.0px): overlap keeps area scale and complete external key
+PASS 360px rtl (component 320.0px): signed values retain absolute-area ratios and exact minus sign
+PASS 360px rtl (component 320.0px): rejected scale keeps all exact readings without plotting
+PASS 360px rtl (component 320.0px): negative, zero, unavailable, invalid, and long values all remain in key
+PASS 360px rtl (component 320.0px): state marks and wrapped readings remain overflow-safe
+PASS 390px rtl (component 350.0px): every source row has one visible exact reading
+PASS 390px rtl (component 350.0px): common external label/value columns stay aligned
+PASS 390px rtl (component 350.0px): circle artwork is decorative and has no duplicate text
+PASS 390px rtl (component 350.0px): full list and drawing do not overflow
+PASS 390px rtl (component 350.0px): separated circle area ratios remain 64:25:9 — [20736, 8100, 2916]
+PASS 390px rtl (component 350.0px): overlap keeps area scale and complete external key
+PASS 390px rtl (component 350.0px): signed values retain absolute-area ratios and exact minus sign
+PASS 390px rtl (component 350.0px): rejected scale keeps all exact readings without plotting
+PASS 390px rtl (component 350.0px): negative, zero, unavailable, invalid, and long values all remain in key
+PASS 390px rtl (component 350.0px): state marks and wrapped readings remain overflow-safe
+PASS 430px rtl (component 390.0px): every source row has one visible exact reading
+PASS 430px rtl (component 390.0px): common external label/value columns stay aligned
+PASS 430px rtl (component 390.0px): circle artwork is decorative and has no duplicate text
+PASS 430px rtl (component 390.0px): full list and drawing do not overflow
+PASS 430px rtl (component 390.0px): separated circle area ratios remain 64:25:9 — [20736, 8100, 2916]
+PASS 430px rtl (component 390.0px): overlap keeps area scale and complete external key
+PASS 430px rtl (component 390.0px): signed values retain absolute-area ratios and exact minus sign
+PASS 430px rtl (component 390.0px): rejected scale keeps all exact readings without plotting
+PASS 430px rtl (component 390.0px): negative, zero, unavailable, invalid, and long values all remain in key
+PASS 430px rtl (component 390.0px): state marks and wrapped readings remain overflow-safe
+PASS 390px ltr (component 350.0px): every source row has one visible exact reading
+PASS 390px ltr (component 350.0px): common external label/value columns stay aligned
+PASS 390px ltr (component 350.0px): circle artwork is decorative and has no duplicate text
+PASS 390px ltr (component 350.0px): full list and drawing do not overflow
+PASS 390px ltr (component 350.0px): separated circle area ratios remain 64:25:9 — [20736, 8100, 2916]
+PASS 390px ltr (component 350.0px): overlap keeps area scale and complete external key
+PASS 390px ltr (component 350.0px): signed values retain absolute-area ratios and exact minus sign
+PASS 390px ltr (component 350.0px): rejected scale keeps all exact readings without plotting
+PASS 390px ltr (component 350.0px): negative, zero, unavailable, invalid, and long values all remain in key
+PASS 390px ltr (component 350.0px): state marks and wrapped readings remain overflow-safe
+PASS Chromium reports no uncaught page errors
+RESULT 51/51 passed; 0 failed
+
+--- stderr ---
+(empty)

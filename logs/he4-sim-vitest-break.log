@@ -1,0 +1,466 @@
+
+ RUN  v5.1.2 /home/z/my-project/micro-ui-design-system/ds/sim
+
+ ❯ src/screens/market/mine.test.tsx (7 tests | 4 failed) 3936ms
+   ❯ R4-37 — ترتيب «إعلاناتي» زمني لا أبجدي (1)
+     × تبويب «منشورة» بالأحدث أولاً (3 ساعات ثم يومين ثم 4 أيام ثم 12 يوماً) 1490ms
+   ✓ R4-41 — بحث «إعلاناتي» بتطبيع السوق (1)
+     ✓ «اكواب» بلا همزة تجد «أكواب ورقية» (كانت لا تُرى) 495ms
+   ✓ R4-39 — نصوص البدء الصادقة (1)
+     ✓ زر بطاقة البدء «ابدأ البيع» (يفتح بيانات المورد) وسياق الورقة أول مرة 1ms
+   ✓ R2-D4 — فاصل المقاطع في صفوف بيانات المورد (1)
+     ✓ وصف صف «بيانات المورد» مفصول بـ« · » — «مخبز الأصيل للجملة · منتج محلي» — والفاصل غير قابل لكسر السطر (13.9) 219ms
+   ❯ هـ.4 (MICRO-VISUAL-POLISH-1.0) — «إعلاناتي» ترتيب احترافي (3)
+     × تبويب «الكل» أولاً وافتراضياً بأعداده، و«تحتاج إجراء» في مقدمته 215ms
+     × تشريح الصف: عنوان بسطرين وسطر واحد «… · شوهد N مرة» والشارة في النهاية بلا زر سريع ولا «⋯» 1288ms
+     × تبويبات الحالة بأعدادها كما كانت — و«الكل» يجمعها 225ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/screens/market/mine.test.tsx > R4-37 — ترتيب «إعلاناتي» زمني لا أبجدي > تبويب «منشورة» بالأحدث أولاً (3 ساعات ثم يومين ثم 4 أيام ثم 12 يوماً)
+TestingLibraryElementError: Unable to find an element with the text: كراتين شحن. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"ds-motion-root"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"sim-app sim-app--shell"[39m
+        [33mdata-sim-app[39m=[32m"ready"[39m
+        [33mdata-sim-tabbar-live[39m=[32m""[39m
+      [36m>[39m
+        [36m<main[39m
+          [33mclass[39m=[32m"sim-shell-screen"[39m
+          [33mdata-sim-screen[39m=[32m"myListings"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"sim-screen-host"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"sim-screen-layer"[39m
+              [33mdata-ds-screen[39m=[32m"enter-tab"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"sim-screen sim-screen--sub"[39m
+                [33mdata-sim-screen-body[39m=[32m"myListings"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33maria-label[39m=[32m"إعلاناتي"[39m
+                  [33mclass[39m=[32m"mds-context-bar"[39m
+                  [33mdata-ds-check[39m=[32m"context-bar"[39m
+                  [33mrole[39m=[32m"banner"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"mds-context-bar-start"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"mds-context-bar-center"[39m
+                  [36m>[39m
+                    [36m<h1[39m
+                      [33mclass[39m=[32m"mds-context-bar-h1"[39m
+                    [36m>[39m
+                      [36m<button[39m
+                        [33maria-describedby[39m=[32m"_r_2_"[39m
+                        [33maria-label[39m=[32m"إعلاناتي"[39m
+                        [33mclass[39m=[32m"mds-context-bar-box mds-context-bar-box--search"[39m
+                        [33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [36m<svg[39m
+                          [33maria-hidden[39m=[32m"true"[39m
+                          [33mclass[39m=[32m"mds-icon"[39m
+                          [33mfill[39m=[32m"currentColor"[39m
+                          [33mheight[39m=[32m"20"[39m
+                          [33mviewBox[39m=[32m"0 0 256 256"[39m
+                          [33mwidth[39m=[32m"20"[39m
+                        [36m>[39m
+                          [36m<path[39m
+                            [33md[39m=[32m"M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"[39m
+                          [36m/>[39m
+                        [36m</svg>[39m
+                        [36m<span[39m
+                          [33mclass[39m=[32m"mds-context-bar-name"[39m
+                        [36m>[39m
+                          [0mإعلاناتي[0m
+                        [36m</span>[39m
+                        [36m<span[39m
+                          [33mclass[39m=[32m"mds-context-bar-hint"[39m
+                          [33mid[39m=[32m"_r_2_"[39m
+                        [36m>[39m
+                          [0mاضغط للبحث في إعلاناتي[0m
+                        [36m</span>[39m
+                      [36m</button>[39m
+                    [36m</h1>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"mds-context-bar-end"[39m
+                  [36m>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"الإشعارات، 2 غير مقروءة"[39m
+                      [33mclass[39m=[32m"mds-notifications-button mds-notifications-button--unread"[39m
+                      [33mdata-ds-check[39m=[32m"notifications-button"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [36m<svg[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"mds-icon"[39m
+                        [33mfill[39m=[32m"currentColor"[39m
+                        [33mheight[39m=[32m"24"[39m
+                        [33mviewBox[39m=[32m"0 0 256 256"[39m
+                        [33mwidth[39m=[32m"24"[39m
+                      [36m>[39m
+                        [36m<path[39m
+                          [33md[39m=[32m"M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"[39m
+                        [36m/>[39m
+                      [36m</svg>[39m
+                      [36m<span[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"mds-notifications-dot"[39m
+                      [36m/>[39m
+                    [36m</button>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"sim-ask-anchor"[39m
+                      [33mdata-sim-ask-target[39m=[32m""[39m
+                    [36m>[39m
+                      [36m<button[39m
+                        [33maria-label[39m=[32m"اسأل مايكرو"[39m
+                        [33mclass[39m=[32m"mds-ask-button"[39m
+                        [33mdata-ds-check[39m=[32m"ask-button"[39m
+                        [33mstyle[39m=[32m"--ds-motion-invite-idle: 3000ms; --ds-motion-invite-max-wait: 20000ms; --ds-motion-invite-ms: 1200ms; --ds-motion-invite-signal-extra: 80ms; --ds-motion-invite-offset: 24px; --ds-motion-exit-sm: 120ms;"[39m
+                        [33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [36m<span[39m
+                          [33mclass[39m=[32m"mds-ask-face"[39m
+                        [36m>[39m
+                          [36m<span[39m
+                            [33mclass[39m=[32m"mds-ask-symbol"[39m
+                          [36m>[39m
+                            [36m<svg[39m
+                              [33maria-hidden[39m=[32m"true"[39m
+                              [33mclass[39m=[32m"mds-icon"[39m
+                              [33mheight[39m=[32m"24"[39m
+                              [33mviewBox[39m=[32m"0 0 224 224"[39m
+                              [33mwidth[39m=[32m"24"[39m
+                            [36m>[39m
+                              [36m<g[39m
+                                [33mid[39m=[32m"micro-symbol-master-2"[39m
+                                [33mtransform[39m=[32m"translate(16 16)"[39m
+                              [36m>[39m
+                                [36m<g[39m
+                                  [33mid[39m=[32m"module-top"[39m
+                        ...
+
+Ignored nodes: comments, script, style
+[36m<html[39m
+  [33mdata-ds-motion-paused[39m=[32m"false"[39m
+  [33mdata-ds-motion-profile[39m=[32m"standard"[39m
+  [33mdata-ds-motion-reduced[39m=[32m"false"[39m
+  [33mdata-ds-motion-scale[39m=[32m"1"[39m
+  [33mdata-ds-motion-tier[39m=[32m"full"[39m
+  [33mstyle[39m=[32m"font-size: 100%; --ds-motion-scale: 1; --ds-motion-duration-press: 80ms; --ds-motion-duration-press-out: 160ms; --ds-motion-duration-xs: 120ms; --ds-motion-duration-sm: 200ms; --ds-motion-duration-md: 280ms; --ds-motion-duration-lg: 360ms; --ds-motion-exit-xs: 80ms; --ds-motion-exit-sm: 120ms; --ds-motion-exit-md: 200ms; --ds-motion-exit-lg: 250ms; --ds-motion-ease-micro: cubic-bezier(.22,1,.36,1); --ds-motion-ease-exit: cubic-bezier(.4,0,1,1); --ds-motion-ease-move: cubic-bezier(.65,0,.35,1); --ds-motion-ease-linear: linear; --ds-motion-press-scale-surface: 0.98; --ds-motion-press-scale-button: 0.96; --ds-motion-press-cancel-px: 8px; --ds-motion-screen-forward: 280ms; --ds-motion-screen-back: 200ms; --ds-motion-screen-underlay-shift: 0.3; --ds-motion-screen-underlay-opacity: 0.6; --ds-motion-tab-out: 120ms; --ds-motion-tab-in: 200ms; --ds-motion-tab-shift: 8px; --ds-motion-stagger-step: 30ms; --ds-motion-stagger-max-index: 5; --ds-motion-stagger-shift: 8px; --ds-motion-stagger-duration: 200ms; --ds-motion-presence-enter: 200ms; --ds-motion-presence-enter-delay: 80ms; --ds-motion-presence-leave: 120ms; --ds-motion-presence-reflow: 200ms; --ds-motion-value-shift: 6px; --ds-motion-value-out: 120ms; --ds-motion-value-in: 200ms; --ds-motion-value-overlap: 60ms; --ds-motion-value-flash: 800ms; --ds-motion-chart-appear: 200ms; --ds-motion-chart-morph: 280ms; --ds-motion-chart-labels-in: 120ms; --ds-motion-track-fill: 280ms; --ds-motion-track-dot: 160ms; --ds-motion-track-dot-delay: 200ms; --ds-motion-track-dot-from-scale: 0.6; --ds-motion-track-text: 160ms; --ds-motion-track-text-delay: 280ms; --ds-motion-pending-delay: 300ms; --ds-motion-check-draw: 300ms; --ds-motion-landed-frequent-hold: 200ms; --ds-motion-landed-frequent-fade: 600ms; --ds-motion-landed-rare-hold: 400ms; --ds-motion-landed-rare-fade: 800ms; --ds-motion-landed-reduced-hold: 1000ms; --ds-motion-landed-reduced-fade: 150ms; --ds-motion-toast-in: 200ms; --ds-motion-toast-out: 120ms; --ds-motion-toast-shift: 16px; --ds-motion-skeleton-show-after: 300ms; --ds-motion-skeleton-min-visible: 500ms; --ds-motion-skeleton-pulse: 1400ms; --ds-motion-skeleton-to-content: 200ms; --ds-motion-spinner: 800ms; --ds-motion-dot: 120ms; --ds-motion-opened-fade: 600ms; --ds-motion-time-tick: 60000ms; --ds-motion-keyboard: 280ms; --ds-motion-brand-offset-max: 32; --ds-motion-brand-split-ms: 240ms; --ds-motion-brand-split-offset: 16; --ds-motion-brand-join-ms: 240ms; --ds-motion-brand-join-delay-left: 0ms; --ds-motion-brand-join-delay-top: 40ms; --ds-motion-brand-join-delay-bottom: 80ms; --ds-motion-brand-join-delay-right: 160ms; --ds-motion-brand-flight: 360ms; --ds-motion-brand-layer-fade: 200ms; --ds-motion-brand-first-launch-total: 1000ms; --ds-motion-brand-handoff-flight: 360ms; --ds-motion-brand-assemble-ms: 440ms; --ds-motion-brand-assemble-offset: 32; --ds-motion-brand-assemble-opacity-end: 0.4; --ds-motion-brand-assemble-delay-left: 0ms; --ds-motion-brand-assemble-delay-top: 60ms; --ds-motion-brand-assemble-delay-bottom: 120ms; --ds-motion-brand-assemble-delay-right: 200ms; --ds-motion-brand-assemble-total: 640ms; --ds-motion-brand-think-step: 240ms; --ds-motion-brand-think-pause: 120ms; --ds-motion-brand-think-finish-step: 160ms; --ds-motion-brand-think-angle: -90deg; --ds-motion-brand-think-caption-after: 6000ms; --ds-motion-brand-listen-attack: 50ms; --ds-motion-brand-listen-release: 200ms; --ds-motion-brand-listen-update: 80ms; --ds-motion-brand-listen-reduced-offset: 8; --ds-motion-save-hold: 200ms; --ds-motion-save-hold-reduced: 500ms; --ds-motion-swipe-slop: 8px; --ds-motion-swipe-axis-ratio: 1.5; --ds-motion-swipe-open-ratio: 0.5; --ds-motion-swipe-velocity: 0.5; --ds-motion-splash-lockup: 240px; --ds-motion-ask-button: 40px; --ds-motion-ask-button-symbol: 24px; --ds-motion-micro-symbol-sm: 28px; --ds-motion-micro-symbol-lg: 96px; --ds-motion-layer-brand: 80; --ds-motion-brand-first-launch-enter-android: 120ms; --ds-motion-brand-wordmark-out: 120ms; --ds-motion-brand-tile-in: 120ms; --ds-motion-brand-tile-in-at: 880ms; --ds-motion-brand-label-in-at: 1000ms; --ds-motion-brand-handoff-total: 360ms; --ds-motion-invite-idle: 3000ms; --ds-motion-invite-max-wait: 20000ms; --ds-motion-invite-ms: 1200ms; --ds-motion-invite-signal-extra: 80ms; --ds-motion-invite-offset: 24; --ds-motion-value-flash-on-anchor: rgb(255 255 255 / 14%); --ds-motion-driver-factor: 0.75; --ds-motion-tier-slow-frame: 34ms; --ds-motion-tier-min-frames: 15; --sim-tabbar-h: 0px;"[39m
+[36m>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"ds-motion-root"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"sim-app sim-app--shell"[39m
+          [33mdata-sim-app[39m=[32m"ready"[39m
+          [33mdata-sim-tabbar-live[39m=[32m""[39m
+        [36m>[39m
+          [36m<main[39m
+            [33mclass[39m=[32m"sim-shell-screen"[39m
+            [33mdata-sim-screen[39m=[32m"myListings"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"sim-screen-host"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"sim-screen-layer"[39m
+                [33mdata-ds-screen[39m=[32m"enter-tab"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"sim-screen sim-screen--sub"[39m
+                  [33mdata-sim-screen-body[39m=[32m"myListings"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33maria-label[39m=[32m"إعلاناتي"[39m
+                    [33mclass[39m=[32m"mds-context-bar"[39m
+                    [33mdata-ds-check[39m=[32m"context-bar"[39m
+                    [33mrole[39m=[32m"banner"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"mds-context-bar-start"[39m
+                    [36m/>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"mds-context-bar-center"[39m
+                    [36m>[39m
+                      [36m<h1[39m
+                        [33mclass[39m=[32m"mds-context-bar-h1"[39m
+                      [36m>[39m
+                        [36m<button[39m
+                          [33maria-describedby[39m=[32m"_r_2_"[39m
+                          [33maria-label[39m=[32m"إعلاناتي"[39m
+                          [33mclass[39m=[32m"mds-context-bar-box mds-context-bar-box--search"[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<svg[39m
+                            [33mari...
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ src/screens/market/mine.test.tsx:51:11
+     49|     await enterSupplierMine();
+     50|     await press(screen.getByText(/منشورة \(/).closest('button')!);
+     51|     await waitFor(() => {
+       |           ^
+     52|       expect(screen.getAllByText('كراتين شحن').length).toBeGreaterThan…
+     53|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/screens/market/mine.test.tsx > هـ.4 (MICRO-VISUAL-POLISH-1.0) — «إعلاناتي» ترتيب احترافي > تبويب «الكل» أولاً وافتراضياً بأعداده، و«تحتاج إجراء» في مقدمته
+AssertionError: expected 5 to be 6 // Object.is equality
+
+- Expected
++ Received
+
+- 6
++ 5
+
+ ❯ src/screens/market/mine.test.tsx:120:25
+    118|     // «الكل (12)» أول رقاقة والافتراضي المفتوح.
+    119|     const tabs = [...document.querySelectorAll('.sim-market-tabs .mds-…
+    120|     expect(tabs.length).toBe(6);
+       |                         ^
+    121|     expect(tabs[0]).toContain('الكل');
+    122|     expect(tabs[0]).toContain('(');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/screens/market/mine.test.tsx > هـ.4 (MICRO-VISUAL-POLISH-1.0) — «إعلاناتي» ترتيب احترافي > تشريح الصف: عنوان بسطرين وسطر واحد «… · شوهد N مرة» والشارة في النهاية بلا زر سريع ولا «⋯»
+TestingLibraryElementError: Unable to find an element with the text: كراتين شحن. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"ds-motion-root"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"sim-app sim-app--shell"[39m
+        [33mdata-sim-app[39m=[32m"ready"[39m
+        [33mdata-sim-tabbar-live[39m=[32m""[39m
+      [36m>[39m
+        [36m<main[39m
+          [33mclass[39m=[32m"sim-shell-screen"[39m
+          [33mdata-sim-screen[39m=[32m"myListings"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"sim-screen-host"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"sim-screen-layer"[39m
+              [33mdata-ds-screen[39m=[32m"enter-tab"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"sim-screen sim-screen--sub"[39m
+                [33mdata-sim-screen-body[39m=[32m"myListings"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33maria-label[39m=[32m"إعلاناتي"[39m
+                  [33mclass[39m=[32m"mds-context-bar"[39m
+                  [33mdata-ds-check[39m=[32m"context-bar"[39m
+                  [33mrole[39m=[32m"banner"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"mds-context-bar-start"[39m
+                  [36m/>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"mds-context-bar-center"[39m
+                  [36m>[39m
+                    [36m<h1[39m
+                      [33mclass[39m=[32m"mds-context-bar-h1"[39m
+                    [36m>[39m
+                      [36m<button[39m
+                        [33maria-describedby[39m=[32m"_r_e_"[39m
+                        [33maria-label[39m=[32m"إعلاناتي"[39m
+                        [33mclass[39m=[32m"mds-context-bar-box mds-context-bar-box--search"[39m
+                        [33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [36m<svg[39m
+                          [33maria-hidden[39m=[32m"true"[39m
+                          [33mclass[39m=[32m"mds-icon"[39m
+                          [33mfill[39m=[32m"currentColor"[39m
+                          [33mheight[39m=[32m"20"[39m
+                          [33mviewBox[39m=[32m"0 0 256 256"[39m
+                          [33mwidth[39m=[32m"20"[39m
+                        [36m>[39m
+                          [36m<path[39m
+                            [33md[39m=[32m"M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"[39m
+                          [36m/>[39m
+                        [36m</svg>[39m
+                        [36m<span[39m
+                          [33mclass[39m=[32m"mds-context-bar-name"[39m
+                        [36m>[39m
+                          [0mإعلاناتي[0m
+                        [36m</span>[39m
+                        [36m<span[39m
+                          [33mclass[39m=[32m"mds-context-bar-hint"[39m
+                          [33mid[39m=[32m"_r_e_"[39m
+                        [36m>[39m
+                          [0mاضغط للبحث في إعلاناتي[0m
+                        [36m</span>[39m
+                      [36m</button>[39m
+                    [36m</h1>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"mds-context-bar-end"[39m
+                  [36m>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"الإشعارات، 2 غير مقروءة"[39m
+                      [33mclass[39m=[32m"mds-notifications-button mds-notifications-button--unread"[39m
+                      [33mdata-ds-check[39m=[32m"notifications-button"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [36m<svg[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"mds-icon"[39m
+                        [33mfill[39m=[32m"currentColor"[39m
+                        [33mheight[39m=[32m"24"[39m
+                        [33mviewBox[39m=[32m"0 0 256 256"[39m
+                        [33mwidth[39m=[32m"24"[39m
+                      [36m>[39m
+                        [36m<path[39m
+                          [33md[39m=[32m"M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"[39m
+                        [36m/>[39m
+                      [36m</svg>[39m
+                      [36m<span[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"mds-notifications-dot"[39m
+                      [36m/>[39m
+                    [36m</button>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"sim-ask-anchor"[39m
+                      [33mdata-sim-ask-target[39m=[32m""[39m
+                    [36m>[39m
+                      [36m<button[39m
+                        [33maria-label[39m=[32m"اسأل مايكرو"[39m
+                        [33mclass[39m=[32m"mds-ask-button"[39m
+                        [33mdata-ds-check[39m=[32m"ask-button"[39m
+                        [33mstyle[39m=[32m"--ds-motion-invite-idle: 3000ms; --ds-motion-invite-max-wait: 20000ms; --ds-motion-invite-ms: 1200ms; --ds-motion-invite-signal-extra: 80ms; --ds-motion-invite-offset: 24px; --ds-motion-exit-sm: 120ms;"[39m
+                        [33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [36m<span[39m
+                          [33mclass[39m=[32m"mds-ask-face"[39m
+                        [36m>[39m
+                          [36m<span[39m
+                            [33mclass[39m=[32m"mds-ask-symbol"[39m
+                          [36m>[39m
+                            [36m<svg[39m
+                              [33maria-hidden[39m=[32m"true"[39m
+                              [33mclass[39m=[32m"mds-icon"[39m
+                              [33mheight[39m=[32m"24"[39m
+                              [33mviewBox[39m=[32m"0 0 224 224"[39m
+                              [33mwidth[39m=[32m"24"[39m
+                            [36m>[39m
+                              [36m<g[39m
+                                [33mid[39m=[32m"micro-symbol-master-2"[39m
+                                [33mtransform[39m=[32m"translate(16 16)"[39m
+                              [36m>[39m
+                                [36m<g[39m
+                                  [33mid[39m=[32m"module-top"[39m
+                        ...
+
+Ignored nodes: comments, script, style
+[36m<html[39m
+  [33mdata-ds-motion-paused[39m=[32m"false"[39m
+  [33mdata-ds-motion-profile[39m=[32m"standard"[39m
+  [33mdata-ds-motion-reduced[39m=[32m"false"[39m
+  [33mdata-ds-motion-scale[39m=[32m"1"[39m
+  [33mdata-ds-motion-tier[39m=[32m"full"[39m
+  [33mstyle[39m=[32m"font-size: 100%; --ds-motion-scale: 1; --ds-motion-duration-press: 80ms; --ds-motion-duration-press-out: 160ms; --ds-motion-duration-xs: 120ms; --ds-motion-duration-sm: 200ms; --ds-motion-duration-md: 280ms; --ds-motion-duration-lg: 360ms; --ds-motion-exit-xs: 80ms; --ds-motion-exit-sm: 120ms; --ds-motion-exit-md: 200ms; --ds-motion-exit-lg: 250ms; --ds-motion-ease-micro: cubic-bezier(.22,1,.36,1); --ds-motion-ease-exit: cubic-bezier(.4,0,1,1); --ds-motion-ease-move: cubic-bezier(.65,0,.35,1); --ds-motion-ease-linear: linear; --ds-motion-press-scale-surface: 0.98; --ds-motion-press-scale-button: 0.96; --ds-motion-press-cancel-px: 8px; --ds-motion-screen-forward: 280ms; --ds-motion-screen-back: 200ms; --ds-motion-screen-underlay-shift: 0.3; --ds-motion-screen-underlay-opacity: 0.6; --ds-motion-tab-out: 120ms; --ds-motion-tab-in: 200ms; --ds-motion-tab-shift: 8px; --ds-motion-stagger-step: 30ms; --ds-motion-stagger-max-index: 5; --ds-motion-stagger-shift: 8px; --ds-motion-stagger-duration: 200ms; --ds-motion-presence-enter: 200ms; --ds-motion-presence-enter-delay: 80ms; --ds-motion-presence-leave: 120ms; --ds-motion-presence-reflow: 200ms; --ds-motion-value-shift: 6px; --ds-motion-value-out: 120ms; --ds-motion-value-in: 200ms; --ds-motion-value-overlap: 60ms; --ds-motion-value-flash: 800ms; --ds-motion-chart-appear: 200ms; --ds-motion-chart-morph: 280ms; --ds-motion-chart-labels-in: 120ms; --ds-motion-track-fill: 280ms; --ds-motion-track-dot: 160ms; --ds-motion-track-dot-delay: 200ms; --ds-motion-track-dot-from-scale: 0.6; --ds-motion-track-text: 160ms; --ds-motion-track-text-delay: 280ms; --ds-motion-pending-delay: 300ms; --ds-motion-check-draw: 300ms; --ds-motion-landed-frequent-hold: 200ms; --ds-motion-landed-frequent-fade: 600ms; --ds-motion-landed-rare-hold: 400ms; --ds-motion-landed-rare-fade: 800ms; --ds-motion-landed-reduced-hold: 1000ms; --ds-motion-landed-reduced-fade: 150ms; --ds-motion-toast-in: 200ms; --ds-motion-toast-out: 120ms; --ds-motion-toast-shift: 16px; --ds-motion-skeleton-show-after: 300ms; --ds-motion-skeleton-min-visible: 500ms; --ds-motion-skeleton-pulse: 1400ms; --ds-motion-skeleton-to-content: 200ms; --ds-motion-spinner: 800ms; --ds-motion-dot: 120ms; --ds-motion-opened-fade: 600ms; --ds-motion-time-tick: 60000ms; --ds-motion-keyboard: 280ms; --ds-motion-brand-offset-max: 32; --ds-motion-brand-split-ms: 240ms; --ds-motion-brand-split-offset: 16; --ds-motion-brand-join-ms: 240ms; --ds-motion-brand-join-delay-left: 0ms; --ds-motion-brand-join-delay-top: 40ms; --ds-motion-brand-join-delay-bottom: 80ms; --ds-motion-brand-join-delay-right: 160ms; --ds-motion-brand-flight: 360ms; --ds-motion-brand-layer-fade: 200ms; --ds-motion-brand-first-launch-total: 1000ms; --ds-motion-brand-handoff-flight: 360ms; --ds-motion-brand-assemble-ms: 440ms; --ds-motion-brand-assemble-offset: 32; --ds-motion-brand-assemble-opacity-end: 0.4; --ds-motion-brand-assemble-delay-left: 0ms; --ds-motion-brand-assemble-delay-top: 60ms; --ds-motion-brand-assemble-delay-bottom: 120ms; --ds-motion-brand-assemble-delay-right: 200ms; --ds-motion-brand-assemble-total: 640ms; --ds-motion-brand-think-step: 240ms; --ds-motion-brand-think-pause: 120ms; --ds-motion-brand-think-finish-step: 160ms; --ds-motion-brand-think-angle: -90deg; --ds-motion-brand-think-caption-after: 6000ms; --ds-motion-brand-listen-attack: 50ms; --ds-motion-brand-listen-release: 200ms; --ds-motion-brand-listen-update: 80ms; --ds-motion-brand-listen-reduced-offset: 8; --ds-motion-save-hold: 200ms; --ds-motion-save-hold-reduced: 500ms; --ds-motion-swipe-slop: 8px; --ds-motion-swipe-axis-ratio: 1.5; --ds-motion-swipe-open-ratio: 0.5; --ds-motion-swipe-velocity: 0.5; --ds-motion-splash-lockup: 240px; --ds-motion-ask-button: 40px; --ds-motion-ask-button-symbol: 24px; --ds-motion-micro-symbol-sm: 28px; --ds-motion-micro-symbol-lg: 96px; --ds-motion-layer-brand: 80; --ds-motion-brand-first-launch-enter-android: 120ms; --ds-motion-brand-wordmark-out: 120ms; --ds-motion-brand-tile-in: 120ms; --ds-motion-brand-tile-in-at: 880ms; --ds-motion-brand-label-in-at: 1000ms; --ds-motion-brand-handoff-total: 360ms; --ds-motion-invite-idle: 3000ms; --ds-motion-invite-max-wait: 20000ms; --ds-motion-invite-ms: 1200ms; --ds-motion-invite-signal-extra: 80ms; --ds-motion-invite-offset: 24; --ds-motion-value-flash-on-anchor: rgb(255 255 255 / 14%); --ds-motion-driver-factor: 0.75; --ds-motion-tier-slow-frame: 34ms; --ds-motion-tier-min-frames: 15; --sim-tabbar-h: 0px;"[39m
+[36m>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"ds-motion-root"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"sim-app sim-app--shell"[39m
+          [33mdata-sim-app[39m=[32m"ready"[39m
+          [33mdata-sim-tabbar-live[39m=[32m""[39m
+        [36m>[39m
+          [36m<main[39m
+            [33mclass[39m=[32m"sim-shell-screen"[39m
+            [33mdata-sim-screen[39m=[32m"myListings"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"sim-screen-host"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"sim-screen-layer"[39m
+                [33mdata-ds-screen[39m=[32m"enter-tab"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"sim-screen sim-screen--sub"[39m
+                  [33mdata-sim-screen-body[39m=[32m"myListings"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33maria-label[39m=[32m"إعلاناتي"[39m
+                    [33mclass[39m=[32m"mds-context-bar"[39m
+                    [33mdata-ds-check[39m=[32m"context-bar"[39m
+                    [33mrole[39m=[32m"banner"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"mds-context-bar-start"[39m
+                    [36m/>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"mds-context-bar-center"[39m
+                    [36m>[39m
+                      [36m<h1[39m
+                        [33mclass[39m=[32m"mds-context-bar-h1"[39m
+                      [36m>[39m
+                        [36m<button[39m
+                          [33maria-describedby[39m=[32m"_r_e_"[39m
+                          [33maria-label[39m=[32m"إعلاناتي"[39m
+                          [33mclass[39m=[32m"mds-context-bar-box mds-context-bar-box--search"[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<svg[39m
+                            [33mari...
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ src/screens/market/mine.test.tsx:136:11
+    134|     await enterSupplierMine();
+    135|     await press(screen.getByText(/منشورة \(/).closest('button')!);
+    136|     await waitFor(() => {
+       |           ^
+    137|       expect(screen.getAllByText('كراتين شحن').length).toBeGreaterThan…
+    138|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/screens/market/mine.test.tsx > هـ.4 (MICRO-VISUAL-POLISH-1.0) — «إعلاناتي» ترتيب احترافي > تبويبات الحالة بأعدادها كما كانت — و«الكل» يجمعها
+AssertionError: expected 'تحتاج إجراء (4)' to contain 'منشورة'
+
+Expected: "منشورة"
+Received: "تحتاج إجراء (4)"
+
+ ❯ src/screens/market/mine.test.tsx:158:21
+    156|     await enterSupplierMine();
+    157|     const tabs = [...document.querySelectorAll('.sim-market-tabs .mds-…
+    158|     expect(tabs[1]).toContain('منشورة');
+       |                     ^
+    159|     expect(tabs[2]).toContain('تحتاج إجراء');
+    160|     expect(tabs[3]).toContain('قيد المراجعة');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 3 passed (7)
+   Start at  19:36:38
+   Duration  5.75s (tests 70%, transform 12%, import 9%, environment 8%, setup 1%)
+

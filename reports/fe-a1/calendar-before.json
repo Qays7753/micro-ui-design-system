@@ -1,0 +1,128 @@
+{
+ "v390": {
+  "vh": 844,
+  "foldY": 779,
+  "scrollY": 0,
+  "sections": {
+   "l6": {
+    "top": 64,
+    "bottom": 159,
+    "h": 95
+   },
+   "actions": {
+    "top": 191,
+    "bottom": 239,
+    "h": 48
+   },
+   "switcher": {
+    "top": 271,
+    "bottom": 319,
+    "h": 48
+   },
+   "grid": {
+    "top": 319,
+    "bottom": 633,
+    "h": 314
+   },
+   "dayNames": {
+    "top": 320,
+    "bottom": 344,
+    "h": 24
+   },
+   "collapse": {
+    "top": 584,
+    "bottom": 632,
+    "h": 48
+   },
+   "dayHead": {
+    "top": 633,
+    "bottom": 671,
+    "h": 38
+   },
+   "dayBody": {
+    "top": 671,
+    "bottom": 861,
+    "h": 190
+   },
+   "firstOrder": {
+    "top": 688,
+    "bottom": 760,
+    "h": 72
+   },
+   "weekRows": [
+    48,
+    48,
+    48,
+    48,
+    48
+   ],
+   "weekCount": 5
+  },
+  "firstOrderAboveFold": true,
+  "firstOrderFullyAboveFold": true,
+  "collapsed": false
+ },
+ "v384": {
+  "vh": 832,
+  "foldY": 767,
+  "scrollY": 0,
+  "sections": {
+   "l6": {
+    "top": 64,
+    "bottom": 159,
+    "h": 95
+   },
+   "actions": {
+    "top": 191,
+    "bottom": 239,
+    "h": 48
+   },
+   "switcher": {
+    "top": 271,
+    "bottom": 319,
+    "h": 48
+   },
+   "grid": {
+    "top": 319,
+    "bottom": 633,
+    "h": 314
+   },
+   "dayNames": {
+    "top": 320,
+    "bottom": 344,
+    "h": 24
+   },
+   "collapse": {
+    "top": 584,
+    "bottom": 632,
+    "h": 48
+   },
+   "dayHead": {
+    "top": 633,
+    "bottom": 671,
+    "h": 38
+   },
+   "dayBody": {
+    "top": 671,
+    "bottom": 861,
+    "h": 190
+   },
+   "firstOrder": {
+    "top": 688,
+    "bottom": 760,
+    "h": 72
+   },
+   "weekRows": [
+    48,
+    48,
+    48,
+    48,
+    48
+   ],
+   "weekCount": 5
+  },
+  "firstOrderAboveFold": true,
+  "firstOrderFullyAboveFold": true,
+  "collapsed": false
+ }
+}

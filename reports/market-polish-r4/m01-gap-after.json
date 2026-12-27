@@ -1,0 +1,92 @@
+{
+ "engine": "chromium",
+ "tag": "after",
+ "viewport": {
+  "width": 390,
+  "height": 844
+ },
+ "owner": {
+  "actionsBottom": 144,
+  "filtersTop": 160,
+  "gapActionsToFilters": 16,
+  "chipRowCount": 2,
+  "chipRows": [
+   {
+    "top": 160,
+    "bottom": 208,
+    "chips": 4
+   },
+   {
+    "top": 216,
+    "bottom": 264,
+    "chips": 1
+   }
+  ],
+  "chipTouchHeights": [
+   48,
+   48,
+   48,
+   48,
+   48
+  ],
+  "chipTouchWidths": [
+   70,
+   113,
+   60,
+   79,
+   102
+  ],
+  "chipOverlapArea": 0,
+  "rowOverflowsViewport": 0,
+  "labels": [
+   "المدينة",
+   "يوصّل لمنطقتي",
+   "موثّق",
+   "دفع آجل",
+   "صنع في الأردن"
+  ],
+  "bodyGap": "32px"
+ },
+ "supplier": {
+  "actionsBottom": 144,
+  "filtersTop": 160,
+  "gapActionsToFilters": 16,
+  "chipRowCount": 2,
+  "chipRows": [
+   {
+    "top": 160,
+    "bottom": 208,
+    "chips": 4
+   },
+   {
+    "top": 216,
+    "bottom": 264,
+    "chips": 1
+   }
+  ],
+  "chipTouchHeights": [
+   48,
+   48,
+   48,
+   48,
+   48
+  ],
+  "chipTouchWidths": [
+   70,
+   113,
+   60,
+   79,
+   102
+  ],
+  "chipOverlapArea": 0,
+  "rowOverflowsViewport": 0,
+  "labels": [
+   "المدينة",
+   "يوصّل لمنطقتي",
+   "موثّق",
+   "دفع آجل",
+   "صنع في الأردن"
+  ],
+  "bodyGap": "32px"
+ }
+}

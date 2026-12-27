@@ -1,0 +1,26 @@
+{
+ "vw": 360,
+ "scrollX": -13,
+ "htmlSW": 373,
+ "bodySW": 373,
+ "bodyL": 13,
+ "rootKids": [
+  {
+   "tag": "DIV.",
+   "l": 13,
+   "rgt": 373,
+   "sw": 373
+  }
+ ],
+ "wideCount": 1,
+ "wide": [
+  {
+   "l": 13,
+   "rgt": 373,
+   "w": 360,
+   "ovx": "visible",
+   "tag": "DIV.mds-context-bar",
+   "text": "سجل السائق"
+  }
+ ]
+}

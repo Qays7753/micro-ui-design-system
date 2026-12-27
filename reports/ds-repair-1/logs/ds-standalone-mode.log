@@ -1,0 +1,4 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS ds-standalone-mode/file://-alone/chromium | opened file:// with 0 subresource requests, no absolute paths
+PASS ds-standalone-mode/file://-alone/webkit | opened file:// with 0 subresource requests, no absolute paths
+total: 2 ok, 0 failed

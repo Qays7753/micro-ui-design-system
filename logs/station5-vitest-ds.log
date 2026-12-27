@@ -1,0 +1,248 @@
+
+ RUN  v5.1.1 /home/z/my-project/micro-ui-design-system/ds
+
+ ✓ src/components/Sheet/Sheet.test.tsx (32 tests) 1428ms
+   ✓ Sheet (BRIEF 23.11, 23.15) (17)
+     ✓ DIAGNOSIS #16 (the owner's decision): a fast second tap on the opener — landing on the newborn scrim inside the settle window — is ignored; after the window the scrim closes on its own pair 524ms
+     ✓ DIAGNOSIS #21: the exit settles on ANY property's transitionend — an opacity-only close never hangs the sheet 360ms
+ ✓ src/components/MonthGrid/MonthGrid.test.tsx (42 tests) 425ms
+ ✓ src/components/ContextBar/ContextBar.test.tsx (32 tests) 894ms
+   ✓ ContextBar title+search box (DESIGN-STANDARD-4.0 K1.2/K1.3, A4) (18)
+     ✓ K1.3: Escape and the scrim CANCEL — unsubmitted typing never filters silently 331ms
+     ✓ K1.4: closing reverses over motion.exit then unmounts — Escape keeps the field mounted in the closing phase first 361ms
+ ✓ src/components/PriceTierBuilder/PriceTierBuilder.test.tsx (35 tests) 324ms
+ ✓ src/components/SidePanel/SidePanel.test.tsx (19 tests) 695ms
+ ✓ src/components/Button/Button.test.tsx (31 tests) 166ms
+ ✓ src/components/AskButton/AskButton.test.tsx (26 tests) 198ms
+ ✓ src/components/AskPanel/AskPanel.test.tsx (22 tests) 221ms
+ ✓ src/components/Money/Money.test.tsx (37 tests) 139ms
+ ✓ src/components/HeroSurface/HeroSurface.test.tsx (29 tests) 122ms
+Not implemented: navigation to another Document
+ ✓ src/components/QuickActions/QuickActions.test.tsx (23 tests) 166ms
+ ✓ src/components/ObjectRow/ObjectRow.test.tsx (21 tests) 131ms
+ ✓ src/components/ListingCard/ListingCard.test.tsx (33 tests) 197ms
+ ✓ src/components/PeriodSwitcher/PeriodSwitcher.test.tsx (23 tests) 192ms
+ ✓ src/components/SlideToConfirm/SlideToConfirm.test.tsx (18 tests) 224ms
+ ✓ src/components/PhotoUploader/PhotoUploader.test.tsx (23 tests) 232ms
+ ✓ src/components/FilterChips/FilterChips.cells.test.tsx (17 tests) 216ms
+ ✓ src/components/Gallery/Gallery.test.tsx (19 tests) 601ms
+ ✓ src/components/OrderRow/OrderRow.test.tsx (20 tests) 149ms
+stderr | src/components/AgendaList/AgendaList.test.tsx > AgendaList overscroll (DIAGNOSIS-PHONE #48 — L9) > the component measures and gates the class on the region
+Encountered two children with the same key, `اليوم · خميس 27/11`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `غداً · جمعة 28/11`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `اليوم · خميس 27/11`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `غداً · جمعة 28/11`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `اليوم · خميس 27/11`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `غداً · جمعة 28/11`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+ ✓ src/components/AgendaList/AgendaList.test.tsx (17 tests) 142ms
+ ✓ src/components/FilterChips/FilterChips.test.tsx (15 tests) 117ms
+ ✓ src/components/NotificationCenter/NotificationCenter.test.tsx (12 tests) 133ms
+Not implemented: Window's open() method
+ ✓ src/components/ContactBar/ContactBar.test.tsx (21 tests) 245ms
+ ✓ src/components/QuantityStepper/QuantityStepper.test.tsx (13 tests) 159ms
+ ✓ src/components/EntityMark/EntityMark.test.tsx (19 tests) 74ms
+ ✓ src/components/DatePicker/DatePicker.test.tsx (13 tests) 279ms
+ ✓ src/components/PartyPicker/PartyPicker.test.tsx (13 tests) 205ms
+ ✓ src/components/LinkedObjects/LinkedObjects.test.tsx (11 tests) 130ms
+ ✓ src/components/Radio/Radio.test.tsx (13 tests) 86ms
+ ✓ src/components/ObjectSheet/ObjectSheet.test.tsx (11 tests) 138ms
+ ✓ src/lib/use-visual-viewport.test.tsx (6 tests) 33ms
+ ✓ src/components/InlineBanner/InlineBanner.test.tsx (15 tests) 53ms
+ ✓ src/components/ProjectSwitcher/ProjectSwitcher.test.tsx (12 tests) 58ms
+ ✓ src/components/SegmentedControl/SegmentedControl.test.tsx (12 tests) 112ms
+ ✓ src/components/NextActionCard/NextActionCard.test.tsx (12 tests) 75ms
+ ✓ src/components/IconButton/IconButton.test.tsx (13 tests) 99ms
+ ✓ src/components/TabBar/TabBar.test.tsx (13 tests) 55ms
+ ✓ src/icons/icons.test.tsx (9 tests) 191ms
+ ✓ src/components/FundPicker/FundPicker.test.tsx (12 tests) 214ms
+ ✓ src/components/ActivityLog/ActivityLog.test.tsx (11 tests) 86ms
+ ✓ src/components/DataTable/DataTable.test.tsx (14 tests) 83ms
+ ✓ src/components/Tile/Tile.test.tsx (14 tests) 125ms
+ ✓ src/components/AmountKeypad/AmountKeypad.test.tsx (11 tests) 174ms
+ ✓ src/components/ConfirmSheet/ConfirmSheet.test.tsx (8 tests) 100ms
+ ✓ src/components/ActionBar/ActionBar.test.tsx (10 tests) 47ms
+ ✓ src/components/StatusTrack/StatusTrack.test.tsx (13 tests) 103ms
+ ✓ src/components/TimePicker/TimePicker.test.tsx (10 tests) 173ms
+ ✓ src/components/DateQuickChips/DateQuickChips.test.tsx (10 tests) 183ms
+ ✓ src/components/PageHeader/PageHeader.test.tsx (8 tests) 51ms
+ ✓ src/components/Section/Section.test.tsx (10 tests) 101ms
+ ✓ src/components/ReviewCard/ReviewCard.test.tsx (9 tests) 158ms
+ ✓ src/components/Metric/Metric.test.tsx (10 tests) 59ms
+ ✓ src/components/GuestShell/GuestShell.test.tsx (7 tests) 46ms
+ ✓ src/components/StatusBadge/StatusBadge.test.tsx (11 tests) 73ms
+ ✓ src/components/DurationPicker/DurationPicker.test.tsx (8 tests) 147ms
+ ✓ src/components/DriverCard/DriverCard.test.tsx (11 tests) 56ms
+ ✓ src/components/KeyValueList/KeyValueList.test.tsx (10 tests) 48ms
+ ✓ src/components/GoogleSignInSlot/GoogleSignInSlot.test.tsx (9 tests) 44ms
+ ✓ src/components/WeekStrip/WeekStrip.test.tsx (12 tests) 133ms
+ ✓ src/lib/use-press.test.tsx (10 tests) 109ms
+ ✓ src/motion/use-expand-in-place.test.tsx (5 tests) 65ms
+ ✓ src/lib/format-money.test.ts (11 tests) 7ms
+ ✓ src/components/AmountField/AmountField.test.tsx (13 tests) 48ms
+ ✓ src/components/ChartBars/ChartBars.test.tsx (9 tests) 120ms
+stderr | src/components/OrderCard/OrderCard.test.tsx > OrderCard (BATCH2-SPECS §3.1) > at most one button, never primary (ق1)
+In HTML, <button> cannot be a descendant of <button>.
+This will cause a hydration error.
+
+  <OrderCard label="أ" value={5} time="t" action={<Button>}>
+>   <button
+>     ref={undefined}
+>     type="button"
+>     id={undefined}
+>     style={undefined}
+>     className="mds-card-shell mds-order-card"
+>     aria-label="أ، 5 دينار، t"
+>     data-ds-check="order-card"
+>     onAnimationEnd={function}
+>     disabled={undefined}
+>     onPointerDown={function}
+>     onPointerMove={function}
+>     onPointerUp={function}
+>     onPointerCancel={function}
+>   >
+      <span>
+      <span>
+      <span className="mds-order-...">
+        <Button variant="secondary" size="sm">
+>         <button
+>           ref={undefined}
+>           id={undefined}
+>           style={undefined}
+>           data-ds-check="button"
+>           onPointerDown={function}
+>           onPointerMove={function}
+>           onPointerUp={function}
+>           onPointerCancel={function}
+>           type="button"
+>           className="mds-button mds-button--secondary mds-button--sm"
+>           disabled={false}
+>           aria-busy={undefined}
+>         >
+
+<button> cannot contain a nested <button>.
+See this log for the ancestor stack trace.
+
+ ✓ src/components/OrderCard/OrderCard.test.tsx (8 tests) 118ms
+ ✓ src/components/LockedDetails/LockedDetails.test.tsx (10 tests) 40ms
+ ✓ src/components/ObjectCard/ObjectCard.test.tsx (9 tests) 104ms
+ ✓ src/components/EmptyState/EmptyState.test.tsx (7 tests) 33ms
+ ✓ src/components/Disclosure/Disclosure.test.tsx (9 tests) 38ms
+ ✓ src/components/VoiceInput/VoiceInput.test.tsx (8 tests) 132ms
+ ✓ src/components/RouteLine/RouteLine.test.tsx (10 tests) 46ms
+ ✓ src/components/SaveState/SaveState.test.tsx (8 tests) 45ms
+stderr | src/components/DebtCard/DebtCard.test.tsx > DebtCard (BATCH2-SPECS §2.4) > at most one button: the action renders once (ق1)
+In HTML, <button> cannot be a descendant of <button>.
+This will cause a hydration error.
+
+  <DebtCard label="أ" value={5} debt="owed-to-you" paid={1} total={5} action={<Button>}>
+>   <button
+>     ref={undefined}
+>     type="button"
+>     id={undefined}
+>     style={undefined}
+>     className="mds-card-shell mds-debt-card"
+>     aria-label="أ، لك 5 دينار، دُفع 1 دينار من 5 دينار"
+>     data-ds-check="debt-card"
+>     onAnimationEnd={function}
+>     onPointerDown={function}
+>     onPointerMove={function}
+>     onPointerUp={function}
+>     onPointerCancel={function}
+>   >
+      <span>
+      <span>
+      <span className="mds-debt-c...">
+        <Button variant="secondary" size="sm">
+>         <button
+>           ref={undefined}
+>           id={undefined}
+>           style={undefined}
+>           data-ds-check="button"
+>           onPointerDown={function}
+>           onPointerMove={function}
+>           onPointerUp={function}
+>           onPointerCancel={function}
+>           type="button"
+>           className="mds-button mds-button--secondary mds-button--sm"
+>           disabled={false}
+>           aria-busy={undefined}
+>         >
+
+<button> cannot contain a nested <button>.
+See this log for the ancestor stack trace.
+
+ ✓ src/components/DebtCard/DebtCard.test.tsx (10 tests) 112ms
+ ✓ src/components/PermissionNotice/PermissionNotice.test.tsx (10 tests) 38ms
+ ✓ src/components/Statement/Statement.test.tsx (9 tests) 67ms
+ ✓ src/components/DecisionCard/DecisionCard.test.tsx (6 tests) 172ms
+ ✓ src/components/MovementRow/MovementRow.test.tsx (9 tests) 93ms
+ ✓ src/components/DriverApprovalCard/DriverApprovalCard.test.tsx (5 tests) 163ms
+ ✓ src/components/ErrorState/ErrorState.test.tsx (9 tests) 43ms
+ ✓ src/components/SupplierHeader/SupplierHeader.test.tsx (7 tests) 44ms
+ ✓ src/components/NameField/NameField.test.tsx (7 tests) 109ms
+ ✓ src/lib/isolate.test.tsx (11 tests) 32ms
+ ✓ src/components/BalanceRow/BalanceRow.test.tsx (9 tests) 57ms
+ ✓ src/components/PaymentProgress/PaymentProgress.test.tsx (8 tests) 90ms
+ ✓ src/components/PriceTierTable/PriceTierTable.test.tsx (8 tests) 114ms
+ ✓ src/components/DateLine/DateLine.test.tsx (6 tests) 132ms
+ ✓ src/components/DebtSummary/DebtSummary.test.tsx (7 tests) 86ms
+ ✓ src/components/InsightCard/InsightCard.test.tsx (6 tests) 55ms
+ ✓ src/components/TextField/TextField.test.tsx (11 tests) 58ms
+ ✓ src/lib/format-manage.test.ts (24 tests) 8ms
+ ✓ src/i18n/ar.test.ts (10 tests) 145ms
+ ✓ src/components/Checkbox/Checkbox.test.tsx (6 tests) 44ms
+ ✓ src/components/FundCard/FundCard.test.tsx (7 tests) 85ms
+ ✓ src/components/ListingStatusBadge/ListingStatusBadge.test.tsx (7 tests) 94ms
+ ✓ src/components/ReportSheet/ReportSheet.test.tsx (7 tests) 150ms
+ ✓ src/components/MovementTypeControl/MovementTypeControl.test.tsx (7 tests) 91ms
+ ✓ src/components/DayTimeline/DayTimeline.test.tsx (8 tests) 114ms
+ ✓ src/components/LineItemRow/LineItemRow.test.tsx (6 tests) 103ms
+ ✓ src/components/AskAnswer/AskAnswer.test.tsx (8 tests) 108ms
+ ✓ src/components/TransferRow/TransferRow.test.tsx (7 tests) 87ms
+ ✓ src/components/Toggle/Toggle.test.tsx (6 tests) 43ms
+ ✓ src/i18n/override.test.tsx (8 tests) 27ms
+ ✓ src/components/AmountVisibilityToggle/AmountVisibilityToggle.test.tsx (8 tests) 90ms
+ ✓ src/components/Surface/Surface.test.tsx (7 tests) 37ms
+ ✓ src/components/ChoiceGrid/ChoiceGrid.test.tsx (6 tests) 87ms
+ ✓ src/components/NotificationsButton/NotificationsButton.test.tsx (6 tests) 40ms
+ ✓ src/lib/use-pending-delay.test.tsx (6 tests) 37ms
+ ✓ src/components/LedgerRow/LedgerRow.test.tsx (6 tests) 54ms
+ ✓ src/components/ChartRanked/ChartRanked.test.tsx (5 tests) 69ms
+ ✓ src/components/SearchField/SearchField.test.tsx (5 tests) 44ms
+ ✓ src/lib/layers.test.tsx (4 tests) 33ms
+ ✓ src/components/ReportItem/ReportItem.test.tsx (4 tests) 86ms
+ ✓ src/components/ReviewQueueItem/ReviewQueueItem.test.tsx (4 tests) 85ms
+ ✓ src/components/TextArea/TextArea.test.tsx (6 tests) 37ms
+ ✓ src/components/ChartCompare/ChartCompare.test.tsx (4 tests) 67ms
+ ✓ src/components/AskComputedResult/AskComputedResult.test.tsx (4 tests) 108ms
+ ✓ src/components/AskThinking/AskThinking.test.tsx (4 tests) 65ms
+ ✓ src/components/RatingStars/RatingStars.test.tsx (6 tests) 76ms
+ ✓ src/components/ChartLine/ChartLine.test.tsx (5 tests) 55ms
+ ✓ src/components/AskNavResult/AskNavResult.test.tsx (5 tests) 77ms
+ ✓ src/components/SlotPicker/SlotPicker.test.tsx (6 tests) 82ms
+ ✓ src/components/Skeleton/Skeleton.test.tsx (4 tests) 19ms
+ ✓ src/components/ChartStacked/ChartStacked.test.tsx (5 tests) 57ms
+ ✓ src/components/AskUserMessage/AskUserMessage.test.tsx (4 tests) 84ms
+ ✓ src/components/ChartCard/ChartCard.test.tsx (4 tests) 80ms
+ ✓ src/components/AskAboutThis/AskAboutThis.test.tsx (3 tests) 87ms
+ ✓ src/lib/density.test.tsx (4 tests) 29ms
+ ✓ src/components/MetricSmall/MetricSmall.test.tsx (3 tests) 30ms
+ ✓ src/tokens/tokens.test.ts (3 tests) 6ms
+ ✓ src/components/AskContextChip/AskContextChip.test.tsx (3 tests) 53ms
+ ✓ src/lib/amount-visibility.test.tsx (3 tests) 24ms
+ ✓ src/i18n/plural.test.ts (10 tests) 5ms
+ ✓ src/components/AskLimit/AskLimit.test.tsx (4 tests) 59ms
+ ✓ src/components/DriverApprovalStatus/DriverApprovalStatus.test.tsx (3 tests) 32ms
+ ✓ src/components/Well/Well.test.tsx (3 tests) 24ms
+ ✓ src/i18n/time.test.ts (8 tests) 4ms
+
+ Test Files  136 passed (136)
+      Tests  1501 passed (1501)
+   Start at  15:39:08
+   Duration  115.94s (environment 58%, tests 16%, setup 10%, import 9%, transform 7%)
+
+Environment  jsdom was created 136 times · 58.66s total, 58% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

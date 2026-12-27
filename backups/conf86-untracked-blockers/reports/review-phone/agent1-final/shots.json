@@ -1,0 +1,434 @@
+[
+ {
+  "file": "money-79z-cases-chromium-f1.png",
+  "engine": "chromium",
+  "font": 100,
+  "anchor": "money-79z-grouped",
+  "title": "Money 79ز: ثلاث خانات وفاصل آلاف (المجمّعة والسالب والتسعة والصفر في حديقة واحدة)",
+  "md5": "0bdc0746ca",
+  "bytes": 3764
+ },
+ {
+  "file": "money-79z-negative-chromium-f1.png",
+  "engine": "chromium",
+  "font": 100,
+  "anchor": "money-79z-negative",
+  "title": "Money: السالب بإشارته الحقيقية وبلون ثانوي",
+  "md5": "dae87fa6d4",
+  "bytes": 2789
+ },
+ {
+  "file": "money-sizes-chromium-f1.png",
+  "engine": "chromium",
+  "font": 100,
+  "anchor": "money-lg",
+  "title": "Money: المقاسان lg وmd والوحدة",
+  "md5": "7ba1d1a5d6",
+  "bytes": 6458
+ },
+ {
+  "file": "tile-corners-chromium-f1.png",
+  "engine": "chromium",
+  "font": 100,
+  "anchor": "tile-auto-corners",
+  "title": "Tile 78ب: زوايا الشبكة الخارجية 28 والداخلية 8 (corner=auto)",
+  "md5": "2f7a4c955f",
+  "bytes": 47537
+ },
+ {
+  "file": "tile-content-height-chromium-f1.png",
+  "engine": "chromium",
+  "font": 100,
+  "anchor": "tile-height-content",
+  "title": "Tile 79أ: contentHeight يسقط الأرضية 152 (ف8)",
+  "md5": "d5cec92302",
+  "bytes": 61534
+ },
+ {
+  "file": "filter-chips-section3-chromium-f1.png",
+  "engine": "chromium",
+  "font": 100,
+  "anchor": "filter-chips-oneline",
+  "title": "FilterChips §3/ف20: السطر الواحد المتحرك بعقد الحافة",
+  "md5": "5f2e3cede8",
+  "bytes": 25709
+ },
+ {
+  "file": "filter-chips-kinds-chromium-f1.png",
+  "engine": "chromium",
+  "font": 100,
+  "anchor": "filter-chips-kinds",
+  "title": "FilterChips §3: الأنواع الثلاثة ورقاقة العدّاد (ف12)",
+  "md5": "934584b79c",
+  "bytes": 26922
+ },
+ {
+  "file": "filter-chips-base-chromium-f1.png",
+  "engine": "chromium",
+  "font": 100,
+  "anchor": "filter-chips",
+  "title": "FilterChips: القاعدة والروابط (75و) والقائمة",
+  "md5": "6e56c28efd",
+  "bytes": 15124
+ },
+ {
+  "file": "lists-hairline-chromium-f1.png",
+  "engine": "chromium",
+  "font": 100,
+  "anchor": "list-divider-78",
+  "title": "القوائم بالخط الرفيع 78ج: الفاصل بين الصفوف (لاسطر العلامات)",
+  "md5": "7a40c20ce9",
+  "bytes": 54986
+ },
+ {
+  "file": "lists-hairline-surface-chromium-f1.png",
+  "engine": "chromium",
+  "font": 100,
+  "anchor": "list-divider-78-surface",
+  "title": "القوائم بالخط الرفيع داخل سطح (78ج)",
+  "md5": "69af6a3307",
+  "bytes": 44088
+ },
+ {
+  "file": "month-grid-chromium-f1.png",
+  "engine": "chromium",
+  "font": 100,
+  "anchor": "month-grid",
+  "title": "MonthGrid 78ج: التقويم بفاصله الرفيع",
+  "md5": "cbec869256",
+  "bytes": 46669
+ },
+ {
+  "file": "movement-row-78d-chromium-f1.png",
+  "engine": "chromium",
+  "font": 100,
+  "anchor": "movement-row-78d",
+  "title": "MovementRow 78د: التاريخ وحده (لا ساعة)",
+  "md5": "ce528ff5b7",
+  "bytes": 34209
+ },
+ {
+  "file": "money-79z-cases-chromium-f2.png",
+  "engine": "chromium",
+  "font": 200,
+  "anchor": "money-79z-grouped",
+  "title": "Money 79ز: ثلاث خانات وفاصل آلاف (المجمّعة والسالب والتسعة والصفر في حديقة واحدة)",
+  "md5": "3b73243aec",
+  "bytes": 5325
+ },
+ {
+  "file": "money-79z-negative-chromium-f2.png",
+  "engine": "chromium",
+  "font": 200,
+  "anchor": "money-79z-negative",
+  "title": "Money: السالب بإشارته الحقيقية وبلون ثانوي",
+  "md5": "5a1b02ae7e",
+  "bytes": 2932
+ },
+ {
+  "file": "money-sizes-chromium-f2.png",
+  "engine": "chromium",
+  "font": 200,
+  "anchor": "money-lg",
+  "title": "Money: المقاسان lg وmd والوحدة",
+  "md5": "a00d1f6eeb",
+  "bytes": 9991
+ },
+ {
+  "file": "tile-corners-chromium-f2.png",
+  "engine": "chromium",
+  "font": 200,
+  "anchor": "tile-auto-corners",
+  "title": "Tile 78ب: زوايا الشبكة الخارجية 28 والداخلية 8 (corner=auto)",
+  "md5": "b4ab625882",
+  "bytes": 51975
+ },
+ {
+  "file": "tile-content-height-chromium-f2.png",
+  "engine": "chromium",
+  "font": 200,
+  "anchor": "tile-height-content",
+  "title": "Tile 79أ: contentHeight يسقط الأرضية 152 (ف8)",
+  "md5": "7e23925100",
+  "bytes": 97824
+ },
+ {
+  "file": "filter-chips-section3-chromium-f2.png",
+  "engine": "chromium",
+  "font": 200,
+  "anchor": "filter-chips-oneline",
+  "title": "FilterChips §3/ف20: السطر الواحد المتحرك بعقد الحافة",
+  "md5": "5f6ad23cc1",
+  "bytes": 24124
+ },
+ {
+  "file": "filter-chips-kinds-chromium-f2.png",
+  "engine": "chromium",
+  "font": 200,
+  "anchor": "filter-chips-kinds",
+  "title": "FilterChips §3: الأنواع الثلاثة ورقاقة العدّاد (ف12)",
+  "md5": "e716b1a7d4",
+  "bytes": 27278
+ },
+ {
+  "file": "filter-chips-base-chromium-f2.png",
+  "engine": "chromium",
+  "font": 200,
+  "anchor": "filter-chips",
+  "title": "FilterChips: القاعدة والروابط (75و) والقائمة",
+  "md5": "28c944ac14",
+  "bytes": 13400
+ },
+ {
+  "file": "lists-hairline-chromium-f2.png",
+  "engine": "chromium",
+  "font": 200,
+  "anchor": "list-divider-78",
+  "title": "القوائم بالخط الرفيع 78ج: الفاصل بين الصفوف (لاسطر العلامات)",
+  "md5": "6a2fad4484",
+  "bytes": 92500
+ },
+ {
+  "file": "lists-hairline-surface-chromium-f2.png",
+  "engine": "chromium",
+  "font": 200,
+  "anchor": "list-divider-78-surface",
+  "title": "القوائم بالخط الرفيع داخل سطح (78ج)",
+  "md5": "cd6303e263",
+  "bytes": 73241
+ },
+ {
+  "file": "month-grid-chromium-f2.png",
+  "engine": "chromium",
+  "font": 200,
+  "anchor": "month-grid",
+  "title": "MonthGrid 78ج: التقويم بفاصله الرفيع",
+  "md5": "39acae4ba5",
+  "bytes": 65249
+ },
+ {
+  "file": "movement-row-78d-chromium-f2.png",
+  "engine": "chromium",
+  "font": 200,
+  "anchor": "movement-row-78d",
+  "title": "MovementRow 78د: التاريخ وحده (لا ساعة)",
+  "md5": "98d2b9e3cc",
+  "bytes": 58122
+ },
+ {
+  "file": "money-79z-cases-webkit-f1.png",
+  "engine": "webkit",
+  "font": 100,
+  "anchor": "money-79z-grouped",
+  "title": "Money 79ز: ثلاث خانات وفاصل آلاف (المجمّعة والسالب والتسعة والصفر في حديقة واحدة)",
+  "md5": "8eb638a23d",
+  "bytes": 5381
+ },
+ {
+  "file": "money-79z-negative-webkit-f1.png",
+  "engine": "webkit",
+  "font": 100,
+  "anchor": "money-79z-negative",
+  "title": "Money: السالب بإشارته الحقيقية وبلون ثانوي",
+  "md5": "a2647c49da",
+  "bytes": 4126
+ },
+ {
+  "file": "money-sizes-webkit-f1.png",
+  "engine": "webkit",
+  "font": 100,
+  "anchor": "money-lg",
+  "title": "Money: المقاسان lg وmd والوحدة",
+  "md5": "105af4e9b3",
+  "bytes": 8867
+ },
+ {
+  "file": "tile-corners-webkit-f1.png",
+  "engine": "webkit",
+  "font": 100,
+  "anchor": "tile-auto-corners",
+  "title": "Tile 78ب: زوايا الشبكة الخارجية 28 والداخلية 8 (corner=auto)",
+  "md5": "b99147137a",
+  "bytes": 57186
+ },
+ {
+  "file": "tile-content-height-webkit-f1.png",
+  "engine": "webkit",
+  "font": 100,
+  "anchor": "tile-height-content",
+  "title": "Tile 79أ: contentHeight يسقط الأرضية 152 (ف8)",
+  "md5": "6283aed0c0",
+  "bytes": 74998
+ },
+ {
+  "file": "filter-chips-section3-webkit-f1.png",
+  "engine": "webkit",
+  "font": 100,
+  "anchor": "filter-chips-oneline",
+  "title": "FilterChips §3/ف20: السطر الواحد المتحرك بعقد الحافة",
+  "md5": "f9a2848eef",
+  "bytes": 33795
+ },
+ {
+  "file": "filter-chips-kinds-webkit-f1.png",
+  "engine": "webkit",
+  "font": 100,
+  "anchor": "filter-chips-kinds",
+  "title": "FilterChips §3: الأنواع الثلاثة ورقاقة العدّاد (ف12)",
+  "md5": "e4afa97e83",
+  "bytes": 35882
+ },
+ {
+  "file": "filter-chips-base-webkit-f1.png",
+  "engine": "webkit",
+  "font": 100,
+  "anchor": "filter-chips",
+  "title": "FilterChips: القاعدة والروابط (75و) والقائمة",
+  "md5": "083bbc05e9",
+  "bytes": 18692
+ },
+ {
+  "file": "lists-hairline-webkit-f1.png",
+  "engine": "webkit",
+  "font": 100,
+  "anchor": "list-divider-78",
+  "title": "القوائم بالخط الرفيع 78ج: الفاصل بين الصفوف (لاسطر العلامات)",
+  "md5": "d3ec45538f",
+  "bytes": 68915
+ },
+ {
+  "file": "lists-hairline-surface-webkit-f1.png",
+  "engine": "webkit",
+  "font": 100,
+  "anchor": "list-divider-78-surface",
+  "title": "القوائم بالخط الرفيع داخل سطح (78ج)",
+  "md5": "3775ee5d5f",
+  "bytes": 54296
+ },
+ {
+  "file": "month-grid-webkit-f1.png",
+  "engine": "webkit",
+  "font": 100,
+  "anchor": "month-grid",
+  "title": "MonthGrid 78ج: التقويم بفاصله الرفيع",
+  "md5": "924c9f7e1c",
+  "bytes": 61912
+ },
+ {
+  "file": "movement-row-78d-webkit-f1.png",
+  "engine": "webkit",
+  "font": 100,
+  "anchor": "movement-row-78d",
+  "title": "MovementRow 78د: التاريخ وحده (لا ساعة)",
+  "md5": "f9f13d59be",
+  "bytes": 44846
+ },
+ {
+  "file": "money-79z-cases-webkit-f2.png",
+  "engine": "webkit",
+  "font": 200,
+  "anchor": "money-79z-grouped",
+  "title": "Money 79ز: ثلاث خانات وفاصل آلاف (المجمّعة والسالب والتسعة والصفر في حديقة واحدة)",
+  "md5": "90c4bfcb70",
+  "bytes": 10844
+ },
+ {
+  "file": "money-79z-negative-webkit-f2.png",
+  "engine": "webkit",
+  "font": 200,
+  "anchor": "money-79z-negative",
+  "title": "Money: السالب بإشارته الحقيقية وبلون ثانوي",
+  "md5": "4e0fc57444",
+  "bytes": 8332
+ },
+ {
+  "file": "money-sizes-webkit-f2.png",
+  "engine": "webkit",
+  "font": 200,
+  "anchor": "money-lg",
+  "title": "Money: المقاسان lg وmd والوحدة",
+  "md5": "03d503a535",
+  "bytes": 18002
+ },
+ {
+  "file": "tile-corners-webkit-f2.png",
+  "engine": "webkit",
+  "font": 200,
+  "anchor": "tile-auto-corners",
+  "title": "Tile 78ب: زوايا الشبكة الخارجية 28 والداخلية 8 (corner=auto)",
+  "md5": "d64a9fc089",
+  "bytes": 118974
+ },
+ {
+  "file": "tile-content-height-webkit-f2.png",
+  "engine": "webkit",
+  "font": 200,
+  "anchor": "tile-height-content",
+  "title": "Tile 79أ: contentHeight يسقط الأرضية 152 (ف8)",
+  "md5": "b25c5e0e90",
+  "bytes": 157527
+ },
+ {
+  "file": "filter-chips-section3-webkit-f2.png",
+  "engine": "webkit",
+  "font": 200,
+  "anchor": "filter-chips-oneline",
+  "title": "FilterChips §3/ف20: السطر الواحد المتحرك بعقد الحافة",
+  "md5": "412e213021",
+  "bytes": 39282
+ },
+ {
+  "file": "filter-chips-kinds-webkit-f2.png",
+  "engine": "webkit",
+  "font": 200,
+  "anchor": "filter-chips-kinds",
+  "title": "FilterChips §3: الأنواع الثلاثة ورقاقة العدّاد (ف12)",
+  "md5": "b1eb34f98a",
+  "bytes": 43951
+ },
+ {
+  "file": "filter-chips-base-webkit-f2.png",
+  "engine": "webkit",
+  "font": 200,
+  "anchor": "filter-chips",
+  "title": "FilterChips: القاعدة والروابط (75و) والقائمة",
+  "md5": "44014c1984",
+  "bytes": 22051
+ },
+ {
+  "file": "lists-hairline-webkit-f2.png",
+  "engine": "webkit",
+  "font": 200,
+  "anchor": "list-divider-78",
+  "title": "القوائم بالخط الرفيع 78ج: الفاصل بين الصفوف (لاسطر العلامات)",
+  "md5": "889d219c8f",
+  "bytes": 142112
+ },
+ {
+  "file": "lists-hairline-surface-webkit-f2.png",
+  "engine": "webkit",
+  "font": 200,
+  "anchor": "list-divider-78-surface",
+  "title": "القوائم بالخط الرفيع داخل سطح (78ج)",
+  "md5": "aa99145caf",
+  "bytes": 106076
+ },
+ {
+  "file": "month-grid-webkit-f2.png",
+  "engine": "webkit",
+  "font": 200,
+  "anchor": "month-grid",
+  "title": "MonthGrid 78ج: التقويم بفاصله الرفيع",
+  "md5": "ac0699ed6a",
+  "bytes": 107557
+ },
+ {
+  "file": "movement-row-78d-webkit-f2.png",
+  "engine": "webkit",
+  "font": 200,
+  "anchor": "movement-row-78d",
+  "title": "MovementRow 78د: التاريخ وحده (لا ساعة)",
+  "md5": "a445a9dd0c",
+  "bytes": 86815
+ }
+]

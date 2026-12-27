@@ -1,0 +1,50 @@
+{
+ "before-chromium-f1": {
+  "md5": "91aaba2518f04c027a8e7daae51c3746",
+  "font": 16,
+  "h1": true,
+  "file": "reports/review-phone/conf78-delivery-before-chromium-390x844-f1.png"
+ },
+ "after-chromium-f1": {
+  "md5": "83b7cad505ed799ed210ccf2f6c0537f",
+  "font": 16,
+  "h1": true,
+  "file": "reports/review-phone/conf78-delivery-after-chromium-390x844-f1.png"
+ },
+ "before-chromium-f2": {
+  "md5": "0aac999b1bf8314d959ed773115a9dc3",
+  "font": 32,
+  "h1": true,
+  "file": "reports/review-phone/conf78-delivery-before-chromium-390x844-f2.png"
+ },
+ "after-chromium-f2": {
+  "md5": "d12f2f40907b2c22bd8f9b8c079bcd9a",
+  "font": 32,
+  "h1": true,
+  "file": "reports/review-phone/conf78-delivery-after-chromium-390x844-f2.png"
+ },
+ "before-webkit-f1": {
+  "md5": "cfaf3ddebdc5470f4e6b40a8bbe51e55",
+  "font": 16,
+  "h1": true,
+  "file": "reports/review-phone/conf78-delivery-before-webkit-390x844-f1.png"
+ },
+ "after-webkit-f1": {
+  "md5": "176c8cd507217ac0d77bfd8c1032657b",
+  "font": 16,
+  "h1": true,
+  "file": "reports/review-phone/conf78-delivery-after-webkit-390x844-f1.png"
+ },
+ "before-webkit-f2": {
+  "md5": "58d4c9b9631b6527e15e82356922b430",
+  "font": 32,
+  "h1": true,
+  "file": "reports/review-phone/conf78-delivery-before-webkit-390x844-f2.png"
+ },
+ "after-webkit-f2": {
+  "md5": "5ddd6b788a7846941a009fade8bdd9d3",
+  "font": 32,
+  "h1": true,
+  "file": "reports/review-phone/conf78-delivery-after-webkit-390x844-f2.png"
+ }
+}

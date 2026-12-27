@@ -1,0 +1,274 @@
+{
+  "gates": {
+    "tabularNumbersMaxDiffPx": 0.1,
+    "tabularNumbersRelativeTolerance": 0.006,
+    "layoutShiftMaxPx": 2,
+    "layoutShiftAxes": [
+      "height",
+      "top"
+    ]
+  },
+  "viewport": {
+    "width": 360,
+    "height": 780
+  },
+  "fontMetrics": {
+    "rubik-var": {
+      "digitAdvanceWidthsPerMil": {
+        "0": 616.0,
+        "1": 398.0,
+        "2": 560.0,
+        "3": 576.0,
+        "4": 595.0,
+        "5": 572.0,
+        "6": 582.0,
+        "7": 487.0,
+        "8": 618.0,
+        "9": 572.0
+      },
+      "digitsTabularByDesign": false,
+      "hasTnumFeature": true
+    },
+    "plex-arabic-400": {
+      "digitAdvanceWidthsPerMil": {
+        "0": 600.0,
+        "1": 600.0,
+        "2": 600.0,
+        "3": 600.0,
+        "4": 600.0,
+        "5": 600.0,
+        "6": 600.0,
+        "7": 600.0,
+        "8": 600.0,
+        "9": 600.0
+      },
+      "digitsTabularByDesign": true,
+      "hasTnumFeature": false
+    },
+    "plex-arabic-500": {
+      "digitAdvanceWidthsPerMil": {
+        "0": 600.0,
+        "1": 600.0,
+        "2": 600.0,
+        "3": 600.0,
+        "4": 600.0,
+        "5": 600.0,
+        "6": 600.0,
+        "7": 600.0,
+        "8": 600.0,
+        "9": 600.0
+      },
+      "digitsTabularByDesign": true,
+      "hasTnumFeature": false
+    },
+    "plex-arabic-600": {
+      "digitAdvanceWidthsPerMil": {
+        "0": 600.0,
+        "1": 600.0,
+        "2": 600.0,
+        "3": 600.0,
+        "4": 600.0,
+        "5": 600.0,
+        "6": 600.0,
+        "7": 600.0,
+        "8": 600.0,
+        "9": 600.0
+      },
+      "digitsTabularByDesign": true,
+      "hasTnumFeature": false
+    }
+  },
+  "engines": {
+    "chromium": {
+      "engine": "chromium",
+      "fontsLoaded": {
+        "rubik": true,
+        "plex400": true,
+        "plex500": true,
+        "plex600": true
+      },
+      "tabular": {
+        "rubik-500": {
+          "width111": 167,
+          "width888": 167,
+          "width888Repeat": 167,
+          "diffPx": 0,
+          "tolerancePx": 1.002,
+          "unstable": false,
+          "pass": true
+        },
+        "plex-400": {
+          "width111": 64,
+          "width888": 64,
+          "width888Repeat": 64,
+          "diffPx": 0,
+          "tolerancePx": 0.384,
+          "unstable": false,
+          "pass": true
+        },
+        "plex-600": {
+          "width111": 65,
+          "width888": 65,
+          "width888Repeat": 65,
+          "diffPx": 0,
+          "tolerancePx": 0.39,
+          "unstable": false,
+          "pass": true
+        }
+      },
+      "shift": {
+        "display": {
+          "before": {
+            "width": 127,
+            "height": 47,
+            "top": 0
+          },
+          "after": {
+            "width": 132,
+            "height": 47,
+            "top": 0
+          },
+          "deltas": {
+            "widthPx": 5,
+            "heightPx": 0,
+            "topPx": 0
+          },
+          "pass": true
+        },
+        "display-arabic": {
+          "before": {
+            "width": 259,
+            "height": 33,
+            "top": 0
+          },
+          "after": {
+            "width": 260,
+            "height": 33,
+            "top": 0
+          },
+          "deltas": {
+            "widthPx": 1,
+            "heightPx": 0,
+            "topPx": 0
+          },
+          "pass": true
+        },
+        "text": {
+          "before": {
+            "width": 154,
+            "height": 24,
+            "top": 0
+          },
+          "after": {
+            "width": 128,
+            "height": 24,
+            "top": 0
+          },
+          "deltas": {
+            "widthPx": 26,
+            "heightPx": 0,
+            "topPx": 0
+          },
+          "pass": true
+        }
+      },
+      "pass": true
+    },
+    "webkit": {
+      "engine": "webkit",
+      "fontsLoaded": {
+        "rubik": true,
+        "plex400": true,
+        "plex500": true,
+        "plex600": true
+      },
+      "tabular": {
+        "rubik-500": {
+          "width111": 164.562,
+          "width888": 164.562,
+          "width888Repeat": 164.562,
+          "diffPx": 0.0,
+          "tolerancePx": 0.987,
+          "unstable": false,
+          "pass": true
+        },
+        "plex-400": {
+          "width111": 61.953,
+          "width888": 61.953,
+          "width888Repeat": 61.953,
+          "diffPx": 0.0,
+          "tolerancePx": 0.372,
+          "unstable": false,
+          "pass": true
+        },
+        "plex-600": {
+          "width111": 62.375,
+          "width888": 62.375,
+          "width888Repeat": 62.375,
+          "diffPx": 0.0,
+          "tolerancePx": 0.374,
+          "unstable": false,
+          "pass": true
+        }
+      },
+      "shift": {
+        "display": {
+          "before": {
+            "width": 129.766,
+            "height": 47,
+            "top": 0
+          },
+          "after": {
+            "width": 131.375,
+            "height": 47,
+            "top": 0
+          },
+          "deltas": {
+            "widthPx": 1.609,
+            "heightPx": 0,
+            "topPx": 0
+          },
+          "pass": true
+        },
+        "display-arabic": {
+          "before": {
+            "width": 310.203,
+            "height": 33.078,
+            "top": 0
+          },
+          "after": {
+            "width": 257.406,
+            "height": 33,
+            "top": 0
+          },
+          "deltas": {
+            "widthPx": 52.797,
+            "heightPx": 0.078,
+            "topPx": 0
+          },
+          "pass": true
+        },
+        "text": {
+          "before": {
+            "width": 154.375,
+            "height": 24,
+            "top": 0
+          },
+          "after": {
+            "width": 129.875,
+            "height": 24,
+            "top": 0
+          },
+          "deltas": {
+            "widthPx": 24.5,
+            "heightPx": 0,
+            "topPx": 0
+          },
+          "pass": true
+        }
+      },
+      "pass": true
+    }
+  },
+  "pass": true
+}

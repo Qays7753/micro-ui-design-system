@@ -1,0 +1,5 @@
+
+> @micro/ds@0.1.0 typecheck
+> tsc --noEmit
+
+src/components/ListingCard/ListingCard.test.tsx(30,60): error TS2559: Type 'number' has no properties in common with type 'ListingPrice'.

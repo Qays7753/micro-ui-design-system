@@ -1,0 +1,9 @@
+=== driver / chromium start 14:13:00 ===
+driver chromium exit=0
+=== driver / webkit start 14:13:59 ===
+driver webkit exit=0
+=== reviewer / chromium start 14:14:59 ===
+reviewer chromium exit=0
+=== reviewer / webkit start 14:17:54 ===
+reviewer webkit exit=0
+=== DRIVER+REVIEWER TOUCH DONE 14:20:52 ===

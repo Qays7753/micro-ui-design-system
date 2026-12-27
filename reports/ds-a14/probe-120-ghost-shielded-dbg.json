@@ -1,0 +1,197 @@
+{
+  "chromium": {
+    "goto_market": true,
+    "m09": {
+      "vw": 360,
+      "screen": "marketListing",
+      "layerAttr": "enter-forward",
+      "h1": "تفاصيل الإعلان",
+      "tiles": [],
+      "barText": "وورشة الياسمين للخياطةمالكتفاصيل الإعلاناسأل"
+    },
+    "back_visible": true,
+    "after_back": {
+      "vw": 360,
+      "screen": "marketCategory",
+      "layerAttr": "enter-forward",
+      "h1": "التنظيف ومستلزمات التشغيل",
+      "tiles": [],
+      "barText": "وورشة الياسمين للخياطةمالكالتنظيف ومستلزمات التشغيلاسأل"
+    },
+    "events": [
+      {
+        "type": "pointerdown",
+        "cls": "[object SVGAnimatedString]",
+        "pid": 5,
+        "x": 320,
+        "y": 28,
+        "t": 7773,
+        "dt": 7773
+      },
+      {
+        "type": "touchstart",
+        "cls": "[object SVGAnimatedString]",
+        "pid": null,
+        "x": NaN,
+        "y": NaN,
+        "t": 7773,
+        "dt": 7773
+      },
+      {
+        "type": "pointerup",
+        "cls": "[object SVGAnimatedString]",
+        "pid": 5,
+        "x": 320,
+        "y": 28,
+        "t": 7774,
+        "dt": 7774
+      },
+      {
+        "type": "mousedown",
+        "cls": "mds-quick-actions-tile",
+        "pid": null,
+        "x": 320,
+        "y": 28,
+        "t": 7821,
+        "dt": 7821
+      },
+      {
+        "type": "mouseup",
+        "cls": "mds-quick-actions-tile",
+        "pid": null,
+        "x": 320,
+        "y": 28,
+        "t": 7821,
+        "dt": 7821
+      },
+      {
+        "type": "click",
+        "cls": "mds-quick-actions-tile",
+        "pid": 5,
+        "x": 320,
+        "y": 28,
+        "t": 7821,
+        "dt": 7821
+      }
+    ],
+    "t0": 7734.700000000186
+  },
+  "webkit": {
+    "goto_market": true,
+    "m09": {
+      "vw": 360,
+      "screen": "marketListing",
+      "layerAttr": "enter-forward",
+      "h1": "تفاصيل الإعلان",
+      "tiles": [],
+      "barText": "وورشة الياسمين للخياطةمالكتفاصيل الإعلاناسأل"
+    },
+    "back_visible": true,
+    "after_back": {
+      "vw": 360,
+      "screen": "market",
+      "layerAttr": "enter-back",
+      "h1": "السوقاضغط للبحث في السوق",
+      "tiles": [
+        {
+          "label": "أضف إعلاناً",
+          "pressed": false
+        },
+        {
+          "label": "إعلاناتي",
+          "pressed": false
+        },
+        {
+          "label": "المحفوظة",
+          "pressed": false
+        },
+        {
+          "label": "التغليف",
+          "pressed": false
+        },
+        {
+          "label": "مواد غذائية",
+          "pressed": false
+        },
+        {
+          "label": "معدات مطاعم",
+          "pressed": false
+        },
+        {
+          "label": "العدد",
+          "pressed": false
+        },
+        {
+          "label": "التنظيف",
+          "pressed": false
+        },
+        {
+          "label": "الصيانة",
+          "pressed": false
+        },
+        {
+          "label": "معدات صناعية",
+          "pressed": false
+        }
+      ],
+      "barText": "السوقاضغط للبحث في السوقاسأل"
+    },
+    "events": [
+      {
+        "type": "pointerdown",
+        "cls": "[object SVGAnimatedString]",
+        "pid": 2,
+        "x": 320,
+        "y": 27,
+        "t": 8064,
+        "dt": 8064
+      },
+      {
+        "type": "touchstart",
+        "cls": "[object SVGAnimatedString]",
+        "pid": null,
+        "x": NaN,
+        "y": NaN,
+        "t": 8064,
+        "dt": 8064
+      },
+      {
+        "type": "pointerup",
+        "cls": "[object SVGAnimatedString]",
+        "pid": 2,
+        "x": 320,
+        "y": 27,
+        "t": 8065,
+        "dt": 8065
+      },
+      {
+        "type": "mousedown",
+        "cls": "mds-quick-actions-tile",
+        "pid": null,
+        "x": 320,
+        "y": 27,
+        "t": 8245,
+        "dt": 8245
+      },
+      {
+        "type": "mouseup",
+        "cls": "mds-quick-actions-tile",
+        "pid": null,
+        "x": 320,
+        "y": 27,
+        "t": 8247,
+        "dt": 8247
+      },
+      {
+        "type": "click",
+        "cls": "mds-quick-actions-tile",
+        "pid": 1,
+        "x": 320,
+        "y": 27,
+        "t": 8247,
+        "dt": 8247
+      }
+    ],
+    "t0": 8032
+  }
+}

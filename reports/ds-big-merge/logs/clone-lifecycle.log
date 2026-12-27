@@ -1,0 +1,39 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/clone-lifecycle-check.py
+[exit 0 after 1.3s]
+
+--- stdout ---
+PASS group clone and repeat init / clone
+PASS group clone and repeat init / reconnect
+PASS segmented clone dispatches exactly once / clone
+PASS segmented clone dispatches exactly once / reconnect
+PASS cloned section opens exactly once / clone
+PASS cloned section opens exactly once / reconnect
+PASS cloned message can close / clone
+PASS cloned message can close / reconnect
+PASS cloned tabs switch real panels / clone
+PASS cloned tabs switch real panels / reconnect
+PASS cloned layer open/close bindings / clone
+PASS cloned layer open/close bindings / reconnect
+PASS cloned account composition opens / clone
+PASS cloned account composition opens / reconnect
+PASS cloned strip advances to second reading / clone
+PASS cloned strip advances to second reading / reconnect
+PASS cloned metric acquires its own responsive observer / clone
+PASS cloned metric acquires its own responsive observer / reconnect
+PASS cloned metric acquires its own responsive observer / independent generated IDs
+PASS cloned generated table disclosure / clone
+PASS cloned generated table disclosure / reconnect
+PASS cloned generated table disclosure / independent generated IDs
+PASS cloned generated table disclosure / clone
+PASS cloned generated table disclosure / reconnect
+PASS cloned generated table disclosure / independent generated IDs
+PASS cloned generated table disclosure / clone
+PASS cloned generated table disclosure / reconnect
+PASS cloned generated table disclosure / independent generated IDs
+PASS init handles the matching root itself / clone
+PASS disconnect releases its width observers / clone
+PASS no runtime errors / clone
+31 PASS / 0 FAIL
+
+--- stderr ---
+(empty)

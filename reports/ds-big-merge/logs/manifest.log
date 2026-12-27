@@ -1,0 +1,8 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/manifest-build.py --check
+[exit 0 after 2.1s]
+
+--- stdout ---
+CHECK OK: MANIFEST.json مطابق للمصدر (834 مدخلًا، قراءة فقط)
+
+--- stderr ---
+(empty)

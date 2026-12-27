@@ -1,0 +1,192 @@
+{
+  "chromium": {
+    "360": {
+      "100": {
+        "askButton": {
+          "w": 48,
+          "h": 48,
+          "background": "rgba(0, 0, 0, 0)",
+          "display": "flex",
+          "tile": "none (transparent — no 40 tile)"
+        },
+        "askSymbol": {
+          "w": 28,
+          "h": 28
+        },
+        "viewListIcon": {
+          "w": 24
+        },
+        "tokens": {
+          "barButton": "40px",
+          "daySquare": "44px",
+          "touchMin": "48px",
+          "askSymbolToken": "28px"
+        }
+      },
+      "200": {
+        "askButton": {
+          "w": 48,
+          "h": 48,
+          "background": "rgba(0, 0, 0, 0)",
+          "display": "flex",
+          "tile": "none (transparent — no 40 tile)"
+        },
+        "askSymbol": {
+          "w": 28,
+          "h": 28
+        },
+        "viewListIcon": {
+          "w": 24
+        },
+        "tokens": {
+          "barButton": "40px",
+          "daySquare": "44px",
+          "touchMin": "48px",
+          "askSymbolToken": "28px"
+        }
+      }
+    },
+    "320": {
+      "100": {
+        "askButton": {
+          "w": 48,
+          "h": 48,
+          "background": "rgba(0, 0, 0, 0)",
+          "display": "flex",
+          "tile": "none (transparent — no 40 tile)"
+        },
+        "askSymbol": {
+          "w": 28,
+          "h": 28
+        },
+        "viewListIcon": {
+          "w": 24
+        },
+        "tokens": {
+          "barButton": "40px",
+          "daySquare": "44px",
+          "touchMin": "48px",
+          "askSymbolToken": "28px"
+        }
+      },
+      "200": {
+        "askButton": {
+          "w": 48,
+          "h": 48,
+          "background": "rgba(0, 0, 0, 0)",
+          "display": "flex",
+          "tile": "none (transparent — no 40 tile)"
+        },
+        "askSymbol": {
+          "w": 28,
+          "h": 28
+        },
+        "viewListIcon": {
+          "w": 24
+        },
+        "tokens": {
+          "barButton": "40px",
+          "daySquare": "44px",
+          "touchMin": "48px",
+          "askSymbolToken": "28px"
+        }
+      }
+    }
+  },
+  "webkit": {
+    "360": {
+      "100": {
+        "askButton": {
+          "w": 48,
+          "h": 48,
+          "background": "rgba(0, 0, 0, 0)",
+          "display": "flex",
+          "tile": "none (transparent — no 40 tile)"
+        },
+        "askSymbol": {
+          "w": 28,
+          "h": 28
+        },
+        "viewListIcon": {
+          "w": 24
+        },
+        "tokens": {
+          "barButton": "40px",
+          "daySquare": "44px",
+          "touchMin": "48px",
+          "askSymbolToken": "28px"
+        }
+      },
+      "200": {
+        "askButton": {
+          "w": 48,
+          "h": 48,
+          "background": "rgba(0, 0, 0, 0)",
+          "display": "flex",
+          "tile": "none (transparent — no 40 tile)"
+        },
+        "askSymbol": {
+          "w": 28,
+          "h": 28
+        },
+        "viewListIcon": {
+          "w": 24
+        },
+        "tokens": {
+          "barButton": "40px",
+          "daySquare": "44px",
+          "touchMin": "48px",
+          "askSymbolToken": "28px"
+        }
+      }
+    },
+    "320": {
+      "100": {
+        "askButton": {
+          "w": 48,
+          "h": 48,
+          "background": "rgba(0, 0, 0, 0)",
+          "display": "flex",
+          "tile": "none (transparent — no 40 tile)"
+        },
+        "askSymbol": {
+          "w": 28,
+          "h": 28
+        },
+        "viewListIcon": {
+          "w": 24
+        },
+        "tokens": {
+          "barButton": "40px",
+          "daySquare": "44px",
+          "touchMin": "48px",
+          "askSymbolToken": "28px"
+        }
+      },
+      "200": {
+        "askButton": {
+          "w": 48,
+          "h": 48,
+          "background": "rgba(0, 0, 0, 0)",
+          "display": "flex",
+          "tile": "none (transparent — no 40 tile)"
+        },
+        "askSymbol": {
+          "w": 28,
+          "h": 28
+        },
+        "viewListIcon": {
+          "w": 24
+        },
+        "tokens": {
+          "barButton": "40px",
+          "daySquare": "44px",
+          "touchMin": "48px",
+          "askSymbolToken": "28px"
+        }
+      }
+    }
+  },
+  "problems": [],
+  "verdict": "AskButton الفعلي: صندوق 48 (size.touch-min) شفاف بلا بلاطة 40، ورمزه 28 (size.ask-symbol) لا 24 — لا يطابق وصف عائلة البلاطة في 1.1؛ size.ask-button غير موجود في tokens.json؛ فـsize.bar-button (40) هو مصدر بلاطة الشريط للعائلة (ج2/ج3)، وAskButton باقٍ كما هو (1.2.3)"
+}

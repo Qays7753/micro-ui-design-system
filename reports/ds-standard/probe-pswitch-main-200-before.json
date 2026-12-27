@@ -1,0 +1,1182 @@
+{
+ "check": "pswitch-main-200 — the main bar's account box at 200%",
+ "results": [
+  {
+   "engine": "chromium",
+   "width": 360,
+   "screens": [
+    {
+     "font": 100,
+     "screen": "today",
+     "data": {
+      "docScrollW": 360,
+      "vw": 360,
+      "bar": {
+       "x": 0,
+       "y": 0,
+       "w": 360,
+       "h": 56
+      },
+      "start": {
+       "x": 160,
+       "y": 3.5,
+       "w": 184,
+       "h": 48
+      },
+      "box": {
+       "x": 160,
+       "y": 3.5,
+       "w": 184,
+       "h": 48
+      },
+      "center": {
+       "x": 153,
+       "y": 1.5,
+       "w": 7,
+       "h": 52
+      },
+      "h1Rect": {
+       "x": 153,
+       "y": 1.5,
+       "w": 7,
+       "h": 52
+      },
+      "h1Visible": true,
+      "h1Count": 1,
+      "startFlex": "0 0 auto",
+      "boxMinWidth": "120px",
+      "wideInBar": [],
+      "wideInPage": [],
+      "hitChainAtBoxCenter": [
+       "span.mds-project-switcher-text",
+       "button.mds-project-switcher",
+       "div.mds-context-bar-start",
+       "div.mds-context-bar",
+       "div.sim-screen"
+      ],
+      "chainHitsBox": true,
+      "boxCenter": {
+       "x": 252,
+       "y": 27.5
+      }
+     }
+    },
+    {
+     "font": 100,
+     "screen": "finance",
+     "data": {
+      "docScrollW": 360,
+      "vw": 360,
+      "bar": {
+       "x": 0,
+       "y": 0,
+       "w": 360,
+       "h": 56
+      },
+      "start": {
+       "x": 160,
+       "y": 3.5,
+       "w": 184,
+       "h": 48
+      },
+      "box": {
+       "x": 160,
+       "y": 3.5,
+       "w": 184,
+       "h": 48
+      },
+      "center": {
+       "x": 153,
+       "y": 14.5,
+       "w": 7,
+       "h": 26
+      },
+      "h1Rect": {
+       "x": 153,
+       "y": 14.5,
+       "w": 7,
+       "h": 26
+      },
+      "h1Visible": true,
+      "h1Count": 1,
+      "startFlex": "0 0 auto",
+      "boxMinWidth": "120px",
+      "wideInBar": [],
+      "wideInPage": [],
+      "hitChainAtBoxCenter": [
+       "span.mds-project-switcher-text",
+       "button.mds-project-switcher",
+       "div.mds-context-bar-start",
+       "div.mds-context-bar",
+       "div.sim-screen"
+      ],
+      "chainHitsBox": true,
+      "boxCenter": {
+       "x": 252,
+       "y": 27.5
+      }
+     }
+    },
+    {
+     "font": 200,
+     "screen": "today",
+     "data": {
+      "docScrollW": 490,
+      "vw": 490,
+      "bar": {
+       "x": 130,
+       "y": 0,
+       "w": 360,
+       "h": 105
+      },
+      "start": {
+       "x": 165,
+       "y": 28,
+       "w": 309,
+       "h": 48
+      },
+      "box": {
+       "x": 165,
+       "y": 28,
+       "w": 309,
+       "h": 48
+      },
+      "center": {
+       "x": 165,
+       "y": 0,
+       "w": 0,
+       "h": 104
+      },
+      "h1Rect": {
+       "x": 165,
+       "y": 0,
+       "w": 0,
+       "h": 104
+      },
+      "h1Visible": false,
+      "h1Count": 0,
+      "startFlex": "0 0 auto",
+      "boxMinWidth": "120px",
+      "wideInBar": [
+       "div.mds-context-bar-start (165→474 من 360)",
+       "button.mds-project-switcher (165→474 من 360)",
+       "span.mds-project-switcher-tile (169→470 من 360)",
+       "span.mds-project-switcher-mark (438→470 من 360)",
+       "span.mds-entity-mark (438→470 من 360)",
+       "span.mds-entity-mark-initial (448→461 من 360)",
+       "span.mds-project-switcher-dot (436→444 من 360)",
+       "span.mds-project-switcher-text (177→430 من 360)",
+       "span.mds-project-switcher-name (177→430 من 360)"
+      ],
+      "wideInPage": [
+       "div. (130→490 من 360)",
+       "div.ds-motion-root (130→490 من 360)",
+       "div.sim-app (130→490 من 360)",
+       "main.sim-shell-screen (130→490 من 360)",
+       "div.sim-screen-host (130→490 من 360)",
+       "div.sim-screen-layer (130→490 من 360)",
+       "div.sim-screen (130→490 من 360)",
+       "div.mds-context-bar (130→490 من 360)",
+       "div.mds-context-bar-start (165→474 من 360)",
+       "button.mds-project-switcher (165→474 من 360)",
+       "span.mds-project-switcher-tile (169→470 من 360)",
+       "span.mds-project-switcher-mark (438→470 من 360)"
+      ],
+      "hitChainAtBoxCenter": [
+       "span.mds-project-switcher-name",
+       "span.mds-project-switcher-text",
+       "button.mds-project-switcher",
+       "div.mds-context-bar-start",
+       "div.mds-context-bar"
+      ],
+      "chainHitsBox": true,
+      "boxCenter": {
+       "x": 319.5,
+       "y": 52
+      }
+     },
+     "press": {
+      "expanded": "true",
+      "panel": true
+     }
+    },
+    {
+     "font": 200,
+     "screen": "finance",
+     "data": {
+      "docScrollW": 490,
+      "vw": 490,
+      "bar": {
+       "x": 130,
+       "y": 0,
+       "w": 360,
+       "h": 105
+      },
+      "start": {
+       "x": 165,
+       "y": 28,
+       "w": 309,
+       "h": 48
+      },
+      "box": {
+       "x": 165,
+       "y": 28,
+       "w": 309,
+       "h": 48
+      },
+      "center": {
+       "x": 165,
+       "y": 0,
+       "w": 0,
+       "h": 104
+      },
+      "h1Rect": {
+       "x": 165,
+       "y": 0,
+       "w": 0,
+       "h": 104
+      },
+      "h1Visible": false,
+      "h1Count": 0,
+      "startFlex": "0 0 auto",
+      "boxMinWidth": "120px",
+      "wideInBar": [
+       "div.mds-context-bar-start (165→474 من 360)",
+       "button.mds-project-switcher (165→474 من 360)",
+       "span.mds-project-switcher-tile (169→470 من 360)",
+       "span.mds-project-switcher-mark (438→470 من 360)",
+       "span.mds-entity-mark (438→470 من 360)",
+       "span.mds-entity-mark-initial (448→461 من 360)",
+       "span.mds-project-switcher-dot (436→444 من 360)",
+       "span.mds-project-switcher-text (177→430 من 360)",
+       "span.mds-project-switcher-name (177→430 من 360)"
+      ],
+      "wideInPage": [
+       "div. (130→490 من 360)",
+       "div.ds-motion-root (130→490 من 360)",
+       "div.sim-app (130→490 من 360)",
+       "main.sim-shell-screen (130→490 من 360)",
+       "div.sim-screen-host (130→490 من 360)",
+       "div.sim-screen-layer (130→490 من 360)",
+       "div.sim-screen (130→490 من 360)",
+       "div.mds-context-bar (130→490 من 360)",
+       "div.mds-context-bar-start (165→474 من 360)",
+       "button.mds-project-switcher (165→474 من 360)",
+       "span.mds-project-switcher-tile (169→470 من 360)",
+       "span.mds-project-switcher-mark (438→470 من 360)"
+      ],
+      "hitChainAtBoxCenter": [
+       "div.mds-sheet-scrim",
+       "div.mds-sheet",
+       "span.mds-entity-mark-initial",
+       "span.mds-entity-mark",
+       "button.sim-account-mark"
+      ],
+      "chainHitsBox": true,
+      "boxCenter": {
+       "x": 319.5,
+       "y": 52
+      }
+     },
+     "press": {
+      "expanded": "true",
+      "panel": true
+     }
+    }
+   ],
+   "problems": [
+    "chromium@360/today@200%: 13.1 bar spills — ['div.mds-context-bar-start (165→474 من 360)', 'button.mds-project-switcher (165→474 من 360)', 'span.mds-project-switcher-tile (169→470 من 360)', 'span.mds-project-switcher-mark (438→470 من 360)', 'span.mds-entity-mark (438→470 من 360)', 'span.mds-entity-mark-initial (448→461 من 360)', 'span.mds-project-switcher-dot (436→444 من 360)', 'span.mds-project-switcher-text (177→430 من 360)', 'span.mds-project-switcher-name (177→430 من 360)']",
+    "chromium@360/today@200%: 13.1 page spills — ['div. (130→490 من 360)', 'div.ds-motion-root (130→490 من 360)', 'div.sim-app (130→490 من 360)']",
+    "chromium@360/today@200%: 13.2 h1 count 0",
+    "chromium@360/finance@200%: 13.1 bar spills — ['div.mds-context-bar-start (165→474 من 360)', 'button.mds-project-switcher (165→474 من 360)', 'span.mds-project-switcher-tile (169→470 من 360)', 'span.mds-project-switcher-mark (438→470 من 360)', 'span.mds-entity-mark (438→470 من 360)', 'span.mds-entity-mark-initial (448→461 من 360)', 'span.mds-project-switcher-dot (436→444 من 360)', 'span.mds-project-switcher-text (177→430 من 360)', 'span.mds-project-switcher-name (177→430 من 360)']",
+    "chromium@360/finance@200%: 13.1 page spills — ['div. (130→490 من 360)', 'div.ds-motion-root (130→490 من 360)', 'div.sim-app (130→490 من 360)']",
+    "chromium@360/finance@200%: 13.2 h1 count 0"
+   ],
+   "ok": false
+  },
+  {
+   "engine": "chromium",
+   "width": 320,
+   "screens": [
+    {
+     "font": 100,
+     "screen": "today",
+     "data": {
+      "docScrollW": 320,
+      "vw": 320,
+      "bar": {
+       "x": 0,
+       "y": 0,
+       "w": 320,
+       "h": 56
+      },
+      "start": {
+       "x": 120,
+       "y": 3.5,
+       "w": 184,
+       "h": 48
+      },
+      "box": {
+       "x": 120,
+       "y": 3.5,
+       "w": 184,
+       "h": 48
+      },
+      "center": {
+       "x": 112,
+       "y": 1.5,
+       "w": 8,
+       "h": 52
+      },
+      "h1Rect": {
+       "x": 112,
+       "y": 1.5,
+       "w": 8,
+       "h": 52
+      },
+      "h1Visible": true,
+      "h1Count": 1,
+      "startFlex": "0 0 auto",
+      "boxMinWidth": "120px",
+      "wideInBar": [],
+      "wideInPage": [],
+      "hitChainAtBoxCenter": [
+       "span.mds-project-switcher-text",
+       "button.mds-project-switcher",
+       "div.mds-context-bar-start",
+       "div.mds-context-bar",
+       "div.sim-screen"
+      ],
+      "chainHitsBox": true,
+      "boxCenter": {
+       "x": 212,
+       "y": 27.5
+      }
+     }
+    },
+    {
+     "font": 100,
+     "screen": "finance",
+     "data": {
+      "docScrollW": 320,
+      "vw": 320,
+      "bar": {
+       "x": 0,
+       "y": 0,
+       "w": 320,
+       "h": 56
+      },
+      "start": {
+       "x": 120,
+       "y": 3.5,
+       "w": 184,
+       "h": 48
+      },
+      "box": {
+       "x": 120,
+       "y": 3.5,
+       "w": 184,
+       "h": 48
+      },
+      "center": {
+       "x": 112,
+       "y": 14.5,
+       "w": 8,
+       "h": 26
+      },
+      "h1Rect": {
+       "x": 112,
+       "y": 14.5,
+       "w": 8,
+       "h": 26
+      },
+      "h1Visible": true,
+      "h1Count": 1,
+      "startFlex": "0 0 auto",
+      "boxMinWidth": "120px",
+      "wideInBar": [],
+      "wideInPage": [],
+      "hitChainAtBoxCenter": [
+       "span.mds-project-switcher-text",
+       "button.mds-project-switcher",
+       "div.mds-context-bar-start",
+       "div.mds-context-bar",
+       "div.sim-screen"
+      ],
+      "chainHitsBox": true,
+      "boxCenter": {
+       "x": 212,
+       "y": 27.5
+      }
+     }
+    },
+    {
+     "font": 200,
+     "screen": "today",
+     "data": {
+      "docScrollW": 422,
+      "vw": 422,
+      "bar": {
+       "x": 101,
+       "y": 0,
+       "w": 320,
+       "h": 105
+      },
+      "start": {
+       "x": 96,
+       "y": 28,
+       "w": 309,
+       "h": 48
+      },
+      "box": {
+       "x": 96,
+       "y": 28,
+       "w": 309,
+       "h": 48
+      },
+      "center": {
+       "x": 96,
+       "y": 0,
+       "w": 0,
+       "h": 104
+      },
+      "h1Rect": {
+       "x": 96,
+       "y": 0,
+       "w": 0,
+       "h": 104
+      },
+      "h1Visible": false,
+      "h1Count": 0,
+      "startFlex": "0 0 auto",
+      "boxMinWidth": "120px",
+      "wideInBar": [
+       "div.mds-context-bar-start (96→405 من 320)",
+       "button.mds-project-switcher (96→405 من 320)",
+       "span.mds-project-switcher-tile (100→401 من 320)",
+       "span.mds-project-switcher-mark (369→401 من 320)",
+       "span.mds-entity-mark (369→401 من 320)",
+       "span.mds-entity-mark-initial (379→392 من 320)",
+       "span.mds-project-switcher-dot (367→375 من 320)",
+       "span.mds-project-switcher-text (108→361 من 320)",
+       "span.mds-project-switcher-name (108→361 من 320)"
+      ],
+      "wideInPage": [
+       "div. (101→421 من 320)",
+       "div.ds-motion-root (101→421 من 320)",
+       "div.sim-app (101→421 من 320)",
+       "main.sim-shell-screen (101→421 من 320)",
+       "div.sim-screen-host (101→421 من 320)",
+       "div.sim-screen-layer (101→421 من 320)",
+       "div.sim-screen (101→421 من 320)",
+       "div.mds-context-bar (101→421 من 320)",
+       "div.mds-context-bar-start (96→405 من 320)",
+       "button.mds-project-switcher (96→405 من 320)",
+       "span.mds-project-switcher-tile (100→401 من 320)",
+       "span.mds-project-switcher-mark (369→401 من 320)"
+      ],
+      "hitChainAtBoxCenter": [
+       "span.mds-project-switcher-name",
+       "span.mds-project-switcher-text",
+       "button.mds-project-switcher",
+       "div.mds-context-bar-start",
+       "div.mds-context-bar"
+      ],
+      "chainHitsBox": true,
+      "boxCenter": {
+       "x": 250.5,
+       "y": 52
+      }
+     },
+     "press": {
+      "expanded": "true",
+      "panel": true
+     }
+    },
+    {
+     "font": 200,
+     "screen": "finance",
+     "data": {
+      "docScrollW": 422,
+      "vw": 422,
+      "bar": {
+       "x": 101,
+       "y": 0,
+       "w": 320,
+       "h": 105
+      },
+      "start": {
+       "x": 96,
+       "y": 28,
+       "w": 309,
+       "h": 48
+      },
+      "box": {
+       "x": 96,
+       "y": 28,
+       "w": 309,
+       "h": 48
+      },
+      "center": {
+       "x": 96,
+       "y": 0,
+       "w": 0,
+       "h": 104
+      },
+      "h1Rect": {
+       "x": 96,
+       "y": 0,
+       "w": 0,
+       "h": 104
+      },
+      "h1Visible": false,
+      "h1Count": 0,
+      "startFlex": "0 0 auto",
+      "boxMinWidth": "120px",
+      "wideInBar": [
+       "div.mds-context-bar-start (96→405 من 320)",
+       "button.mds-project-switcher (96→405 من 320)",
+       "span.mds-project-switcher-tile (100→401 من 320)",
+       "span.mds-project-switcher-mark (369→401 من 320)",
+       "span.mds-entity-mark (369→401 من 320)",
+       "span.mds-entity-mark-initial (379→392 من 320)",
+       "span.mds-project-switcher-dot (367→375 من 320)",
+       "span.mds-project-switcher-text (108→361 من 320)",
+       "span.mds-project-switcher-name (108→361 من 320)"
+      ],
+      "wideInPage": [
+       "div. (101→421 من 320)",
+       "div.ds-motion-root (101→421 من 320)",
+       "div.sim-app (101→421 من 320)",
+       "main.sim-shell-screen (101→421 من 320)",
+       "div.sim-screen-host (101→421 من 320)",
+       "div.sim-screen-layer (101→421 من 320)",
+       "div.sim-screen (101→421 من 320)",
+       "div.mds-context-bar (101→421 من 320)",
+       "div.mds-context-bar-start (96→405 من 320)",
+       "button.mds-project-switcher (96→405 من 320)",
+       "span.mds-project-switcher-tile (100→401 من 320)",
+       "span.mds-project-switcher-mark (369→401 من 320)"
+      ],
+      "hitChainAtBoxCenter": [
+       "div.mds-sheet-scrim",
+       "div.mds-sheet",
+       "span.mds-entity-mark",
+       "button.sim-account-mark",
+       "div.sim-account-head-row"
+      ],
+      "chainHitsBox": true,
+      "boxCenter": {
+       "x": 250.5,
+       "y": 52
+      }
+     },
+     "press": {
+      "expanded": "true",
+      "panel": true
+     }
+    }
+   ],
+   "problems": [
+    "chromium@320/today@200%: 13.1 bar spills — ['div.mds-context-bar-start (96→405 من 320)', 'button.mds-project-switcher (96→405 من 320)', 'span.mds-project-switcher-tile (100→401 من 320)', 'span.mds-project-switcher-mark (369→401 من 320)', 'span.mds-entity-mark (369→401 من 320)', 'span.mds-entity-mark-initial (379→392 من 320)', 'span.mds-project-switcher-dot (367→375 من 320)', 'span.mds-project-switcher-text (108→361 من 320)', 'span.mds-project-switcher-name (108→361 من 320)']",
+    "chromium@320/today@200%: 13.1 page spills — ['div. (101→421 من 320)', 'div.ds-motion-root (101→421 من 320)', 'div.sim-app (101→421 من 320)']",
+    "chromium@320/today@200%: 13.2 h1 count 0",
+    "chromium@320/finance@200%: 13.1 bar spills — ['div.mds-context-bar-start (96→405 من 320)', 'button.mds-project-switcher (96→405 من 320)', 'span.mds-project-switcher-tile (100→401 من 320)', 'span.mds-project-switcher-mark (369→401 من 320)', 'span.mds-entity-mark (369→401 من 320)', 'span.mds-entity-mark-initial (379→392 من 320)', 'span.mds-project-switcher-dot (367→375 من 320)', 'span.mds-project-switcher-text (108→361 من 320)', 'span.mds-project-switcher-name (108→361 من 320)']",
+    "chromium@320/finance@200%: 13.1 page spills — ['div. (101→421 من 320)', 'div.ds-motion-root (101→421 من 320)', 'div.sim-app (101→421 من 320)']",
+    "chromium@320/finance@200%: 13.2 h1 count 0"
+   ],
+   "ok": false
+  },
+  {
+   "engine": "webkit",
+   "width": 360,
+   "screens": [
+    {
+     "font": 100,
+     "screen": "today",
+     "data": {
+      "docScrollW": 360,
+      "vw": 360,
+      "bar": {
+       "x": 0,
+       "y": 0,
+       "w": 360,
+       "h": 56
+      },
+      "start": {
+       "x": 161.265625,
+       "y": 3.5,
+       "w": 182.734375,
+       "h": 48
+      },
+      "box": {
+       "x": 161.265625,
+       "y": 3.5,
+       "w": 182.734375,
+       "h": 48
+      },
+      "center": {
+       "x": 153.0625,
+       "y": 1.5,
+       "w": 8.203125,
+       "h": 52
+      },
+      "h1Rect": {
+       "x": 153.0625,
+       "y": 1.5,
+       "w": 8.203125,
+       "h": 52
+      },
+      "h1Visible": true,
+      "h1Count": 1,
+      "startFlex": "0 0 auto",
+      "boxMinWidth": "120px",
+      "wideInBar": [],
+      "wideInPage": [],
+      "hitChainAtBoxCenter": [
+       "span.mds-project-switcher-text",
+       "button.mds-project-switcher",
+       "div.mds-context-bar-start",
+       "div.mds-context-bar",
+       "div.sim-screen"
+      ],
+      "chainHitsBox": true,
+      "boxCenter": {
+       "x": 252.6328125,
+       "y": 27.5
+      }
+     }
+    },
+    {
+     "font": 100,
+     "screen": "finance",
+     "data": {
+      "docScrollW": 360,
+      "vw": 360,
+      "bar": {
+       "x": 0,
+       "y": 0,
+       "w": 360,
+       "h": 56
+      },
+      "start": {
+       "x": 161.265625,
+       "y": 3.5,
+       "w": 182.734375,
+       "h": 48
+      },
+      "box": {
+       "x": 161.265625,
+       "y": 3.5,
+       "w": 182.734375,
+       "h": 48
+      },
+      "center": {
+       "x": 153.0625,
+       "y": 14.5,
+       "w": 8.203125,
+       "h": 26
+      },
+      "h1Rect": {
+       "x": 153.0625,
+       "y": 14.5,
+       "w": 8.203125,
+       "h": 26
+      },
+      "h1Visible": true,
+      "h1Count": 1,
+      "startFlex": "0 0 auto",
+      "boxMinWidth": "120px",
+      "wideInBar": [],
+      "wideInPage": [],
+      "hitChainAtBoxCenter": [
+       "span.mds-project-switcher-text",
+       "button.mds-project-switcher",
+       "div.mds-context-bar-start",
+       "div.mds-context-bar",
+       "div.sim-screen"
+      ],
+      "chainHitsBox": true,
+      "boxCenter": {
+       "x": 252.6328125,
+       "y": 27.5
+      }
+     }
+    },
+    {
+     "font": 200,
+     "screen": "today",
+     "data": {
+      "docScrollW": 490,
+      "vw": 360,
+      "bar": {
+       "x": 0,
+       "y": 0,
+       "w": 360,
+       "h": 105
+      },
+      "start": {
+       "x": 34.53125,
+       "y": 28,
+       "w": 309.46875,
+       "h": 48
+      },
+      "box": {
+       "x": 34.53125,
+       "y": 28,
+       "w": 309.46875,
+       "h": 48
+      },
+      "center": {
+       "x": 34.53125,
+       "y": 0,
+       "w": 0,
+       "h": 104
+      },
+      "h1Rect": {
+       "x": 34.53125,
+       "y": 0,
+       "w": 0,
+       "h": 104
+      },
+      "h1Visible": false,
+      "h1Count": 0,
+      "startFlex": "0 0 auto",
+      "boxMinWidth": "120px",
+      "wideInBar": [
+       "div.mds-context-bar-end (-130→35 من 360)",
+       "button.mds-icon-button (-13→35 من 360)",
+       "span.mds-icon-button-tile (-9→31 من 360)",
+       "svg.[object (-1→23 من 360)",
+       "span.sim-ask-anchor (-130→-13 من 360)",
+       "button.mds-ask-button (-130→-13 من 360)",
+       "span.mds-ask-face (-126→-17 من 360)",
+       "span.mds-ask-symbol (-50→-26 من 360)",
+       "svg.[object (-54→-23 من 360)",
+       "span.mds-ask-label (-113→-58 من 360)"
+      ],
+      "wideInPage": [
+       "div.mds-context-bar-end (-130→35 من 360)",
+       "button.mds-icon-button (-13→35 من 360)",
+       "span.mds-icon-button-tile (-9→31 من 360)",
+       "svg.[object (-1→23 من 360)",
+       "span.sim-ask-anchor (-130→-13 من 360)",
+       "button.mds-ask-button (-130→-13 من 360)",
+       "span.mds-ask-face (-126→-17 من 360)",
+       "span.mds-ask-symbol (-50→-26 من 360)",
+       "svg.[object (-54→-23 من 360)",
+       "span.mds-ask-label (-113→-58 من 360)"
+      ],
+      "hitChainAtBoxCenter": [
+       "span.mds-project-switcher-name",
+       "span.mds-project-switcher-text",
+       "button.mds-project-switcher",
+       "div.mds-context-bar-start",
+       "div.mds-context-bar"
+      ],
+      "chainHitsBox": true,
+      "boxCenter": {
+       "x": 189.265625,
+       "y": 52
+      }
+     },
+     "press": {
+      "expanded": "true",
+      "panel": true
+     }
+    },
+    {
+     "font": 200,
+     "screen": "finance",
+     "data": {
+      "docScrollW": 490,
+      "vw": 360,
+      "bar": {
+       "x": 0,
+       "y": 0,
+       "w": 360,
+       "h": 105
+      },
+      "start": {
+       "x": 34.53125,
+       "y": 28,
+       "w": 309.46875,
+       "h": 48
+      },
+      "box": {
+       "x": 34.53125,
+       "y": 28,
+       "w": 309.46875,
+       "h": 48
+      },
+      "center": {
+       "x": 34.53125,
+       "y": 0,
+       "w": 0,
+       "h": 104
+      },
+      "h1Rect": {
+       "x": 34.53125,
+       "y": 0,
+       "w": 0,
+       "h": 104
+      },
+      "h1Visible": false,
+      "h1Count": 0,
+      "startFlex": "0 0 auto",
+      "boxMinWidth": "120px",
+      "wideInBar": [
+       "div.mds-context-bar-end (-130→35 من 360)",
+       "button.mds-icon-button (-13→35 من 360)",
+       "span.mds-icon-button-tile (-9→31 من 360)",
+       "svg.[object (-1→23 من 360)",
+       "span.sim-ask-anchor (-130→-13 من 360)",
+       "button.mds-ask-button (-130→-13 من 360)",
+       "span.mds-ask-face (-126→-17 من 360)",
+       "span.mds-ask-symbol (-50→-26 من 360)",
+       "svg.[object (-50→-26 من 360)",
+       "span.mds-ask-label (-113→-58 من 360)"
+      ],
+      "wideInPage": [
+       "div.mds-context-bar-end (-130→35 من 360)",
+       "button.mds-icon-button (-13→35 من 360)",
+       "span.mds-icon-button-tile (-9→31 من 360)",
+       "svg.[object (-1→23 من 360)",
+       "span.sim-ask-anchor (-130→-13 من 360)",
+       "button.mds-ask-button (-130→-13 من 360)",
+       "span.mds-ask-face (-126→-17 من 360)",
+       "span.mds-ask-symbol (-50→-26 من 360)",
+       "svg.[object (-50→-26 من 360)",
+       "span.mds-ask-label (-113→-58 من 360)"
+      ],
+      "hitChainAtBoxCenter": [
+       "div.mds-sheet-scrim",
+       "div.mds-sheet",
+       "div.sim-account-head-row",
+       "div.sim-account-head",
+       "div.sim-account-body"
+      ],
+      "chainHitsBox": true,
+      "boxCenter": {
+       "x": 189.265625,
+       "y": 52
+      }
+     },
+     "press": {
+      "expanded": "true",
+      "panel": true
+     }
+    }
+   ],
+   "problems": [
+    "webkit@360/today@200%: 13.1 bar spills — ['div.mds-context-bar-end (-130→35 من 360)', 'button.mds-icon-button (-13→35 من 360)', 'span.mds-icon-button-tile (-9→31 من 360)', 'svg.[object (-1→23 من 360)', 'span.sim-ask-anchor (-130→-13 من 360)', 'button.mds-ask-button (-130→-13 من 360)', 'span.mds-ask-face (-126→-17 من 360)', 'span.mds-ask-symbol (-50→-26 من 360)', 'svg.[object (-54→-23 من 360)', 'span.mds-ask-label (-113→-58 من 360)']",
+    "webkit@360/today@200%: 13.1 page spills — ['div.mds-context-bar-end (-130→35 من 360)', 'button.mds-icon-button (-13→35 من 360)', 'span.mds-icon-button-tile (-9→31 من 360)']",
+    "webkit@360/today@200%: 13.2 h1 count 0",
+    "webkit@360/finance@200%: 13.1 bar spills — ['div.mds-context-bar-end (-130→35 من 360)', 'button.mds-icon-button (-13→35 من 360)', 'span.mds-icon-button-tile (-9→31 من 360)', 'svg.[object (-1→23 من 360)', 'span.sim-ask-anchor (-130→-13 من 360)', 'button.mds-ask-button (-130→-13 من 360)', 'span.mds-ask-face (-126→-17 من 360)', 'span.mds-ask-symbol (-50→-26 من 360)', 'svg.[object (-50→-26 من 360)', 'span.mds-ask-label (-113→-58 من 360)']",
+    "webkit@360/finance@200%: 13.1 page spills — ['div.mds-context-bar-end (-130→35 من 360)', 'button.mds-icon-button (-13→35 من 360)', 'span.mds-icon-button-tile (-9→31 من 360)']",
+    "webkit@360/finance@200%: 13.2 h1 count 0"
+   ],
+   "ok": false
+  },
+  {
+   "engine": "webkit",
+   "width": 320,
+   "screens": [
+    {
+     "font": 100,
+     "screen": "today",
+     "data": {
+      "docScrollW": 320,
+      "vw": 320,
+      "bar": {
+       "x": 0,
+       "y": 0,
+       "w": 320,
+       "h": 56
+      },
+      "start": {
+       "x": 121.265625,
+       "y": 3.5,
+       "w": 182.734375,
+       "h": 48
+      },
+      "box": {
+       "x": 121.265625,
+       "y": 3.5,
+       "w": 182.734375,
+       "h": 48
+      },
+      "center": {
+       "x": 112,
+       "y": 1.5,
+       "w": 9.265625,
+       "h": 52
+      },
+      "h1Rect": {
+       "x": 112,
+       "y": 1.5,
+       "w": 9.265625,
+       "h": 52
+      },
+      "h1Visible": true,
+      "h1Count": 1,
+      "startFlex": "0 0 auto",
+      "boxMinWidth": "120px",
+      "wideInBar": [],
+      "wideInPage": [],
+      "hitChainAtBoxCenter": [
+       "span.mds-project-switcher-text",
+       "button.mds-project-switcher",
+       "div.mds-context-bar-start",
+       "div.mds-context-bar",
+       "div.sim-screen"
+      ],
+      "chainHitsBox": true,
+      "boxCenter": {
+       "x": 212.6328125,
+       "y": 27.5
+      }
+     }
+    },
+    {
+     "font": 100,
+     "screen": "finance",
+     "data": {
+      "docScrollW": 320,
+      "vw": 320,
+      "bar": {
+       "x": 0,
+       "y": 0,
+       "w": 320,
+       "h": 56
+      },
+      "start": {
+       "x": 121.265625,
+       "y": 3.5,
+       "w": 182.734375,
+       "h": 48
+      },
+      "box": {
+       "x": 121.265625,
+       "y": 3.5,
+       "w": 182.734375,
+       "h": 48
+      },
+      "center": {
+       "x": 112,
+       "y": 14.5,
+       "w": 9.265625,
+       "h": 26
+      },
+      "h1Rect": {
+       "x": 112,
+       "y": 14.5,
+       "w": 9.265625,
+       "h": 26
+      },
+      "h1Visible": true,
+      "h1Count": 1,
+      "startFlex": "0 0 auto",
+      "boxMinWidth": "120px",
+      "wideInBar": [],
+      "wideInPage": [],
+      "hitChainAtBoxCenter": [
+       "span.mds-project-switcher-text",
+       "button.mds-project-switcher",
+       "div.mds-context-bar-start",
+       "div.mds-context-bar",
+       "div.sim-screen"
+      ],
+      "chainHitsBox": true,
+      "boxCenter": {
+       "x": 212.6328125,
+       "y": 27.5
+      }
+     }
+    },
+    {
+     "font": 200,
+     "screen": "today",
+     "data": {
+      "docScrollW": 421,
+      "vw": 320,
+      "bar": {
+       "x": 0,
+       "y": 0,
+       "w": 320,
+       "h": 105
+      },
+      "start": {
+       "x": -5.46875,
+       "y": 28,
+       "w": 309.46875,
+       "h": 48
+      },
+      "box": {
+       "x": -5.46875,
+       "y": 28,
+       "w": 309.46875,
+       "h": 48
+      },
+      "center": {
+       "x": -5.46875,
+       "y": 0,
+       "w": 0,
+       "h": 104
+      },
+      "h1Rect": {
+       "x": -5.46875,
+       "y": 0,
+       "w": 0,
+       "h": 104
+      },
+      "h1Visible": false,
+      "h1Count": 0,
+      "startFlex": "0 0 auto",
+      "boxMinWidth": "120px",
+      "wideInBar": [
+       "div.mds-context-bar-start (-5→304 من 320)",
+       "button.mds-project-switcher (-5→304 من 320)",
+       "span.mds-project-switcher-tile (-1→300 من 320)",
+       "div.mds-context-bar-end (-101→-5 من 320)",
+       "button.mds-icon-button (-53→-5 من 320)",
+       "span.mds-icon-button-tile (-49→-9 من 320)",
+       "svg.[object (-41→-17 من 320)",
+       "span.sim-bell-dot (-15→-7 من 320)",
+       "span.sim-ask-anchor (-101→-53 من 320)",
+       "button.mds-ask-button (-101→-53 من 320)",
+       "span.mds-ask-face (-97→-57 من 320)",
+       "span.mds-ask-symbol (-82→-58 من 320)"
+      ],
+      "wideInPage": [
+       "div.mds-context-bar-start (-5→304 من 320)",
+       "button.mds-project-switcher (-5→304 من 320)",
+       "span.mds-project-switcher-tile (-1→300 من 320)",
+       "div.mds-context-bar-end (-101→-5 من 320)",
+       "button.mds-icon-button (-53→-5 من 320)",
+       "span.mds-icon-button-tile (-49→-9 من 320)",
+       "svg.[object (-41→-17 من 320)",
+       "span.sim-bell-dot (-15→-7 من 320)",
+       "span.sim-ask-anchor (-101→-53 من 320)",
+       "button.mds-ask-button (-101→-53 من 320)",
+       "span.mds-ask-face (-97→-57 من 320)",
+       "span.mds-ask-symbol (-82→-58 من 320)"
+      ],
+      "hitChainAtBoxCenter": [
+       "span.mds-project-switcher-name",
+       "span.mds-project-switcher-text",
+       "button.mds-project-switcher",
+       "div.mds-context-bar-start",
+       "div.mds-context-bar"
+      ],
+      "chainHitsBox": true,
+      "boxCenter": {
+       "x": 149.265625,
+       "y": 52
+      }
+     },
+     "press": {
+      "expanded": "true",
+      "panel": true
+     }
+    },
+    {
+     "font": 200,
+     "screen": "finance",
+     "data": {
+      "docScrollW": 421,
+      "vw": 320,
+      "bar": {
+       "x": 0,
+       "y": 0,
+       "w": 320,
+       "h": 105
+      },
+      "start": {
+       "x": -5.46875,
+       "y": 28,
+       "w": 309.46875,
+       "h": 48
+      },
+      "box": {
+       "x": -5.46875,
+       "y": 28,
+       "w": 309.46875,
+       "h": 48
+      },
+      "center": {
+       "x": -5.46875,
+       "y": 0,
+       "w": 0,
+       "h": 104
+      },
+      "h1Rect": {
+       "x": -5.46875,
+       "y": 0,
+       "w": 0,
+       "h": 104
+      },
+      "h1Visible": false,
+      "h1Count": 0,
+      "startFlex": "0 0 auto",
+      "boxMinWidth": "120px",
+      "wideInBar": [
+       "div.mds-context-bar-start (-5→304 من 320)",
+       "button.mds-project-switcher (-5→304 من 320)",
+       "span.mds-project-switcher-tile (-1→300 من 320)",
+       "div.mds-context-bar-end (-101→-5 من 320)",
+       "button.mds-icon-button (-53→-5 من 320)",
+       "span.mds-icon-button-tile (-49→-9 من 320)",
+       "svg.[object (-41→-17 من 320)",
+       "span.sim-bell-dot (-15→-7 من 320)",
+       "span.sim-ask-anchor (-101→-53 من 320)",
+       "button.mds-ask-button (-101→-53 من 320)",
+       "span.mds-ask-face (-97→-57 من 320)",
+       "span.mds-ask-symbol (-82→-58 من 320)"
+      ],
+      "wideInPage": [
+       "div.mds-context-bar-start (-5→304 من 320)",
+       "button.mds-project-switcher (-5→304 من 320)",
+       "span.mds-project-switcher-tile (-1→300 من 320)",
+       "div.mds-context-bar-end (-101→-5 من 320)",
+       "button.mds-icon-button (-53→-5 من 320)",
+       "span.mds-icon-button-tile (-49→-9 من 320)",
+       "svg.[object (-41→-17 من 320)",
+       "span.sim-bell-dot (-15→-7 من 320)",
+       "span.sim-ask-anchor (-101→-53 من 320)",
+       "button.mds-ask-button (-101→-53 من 320)",
+       "span.mds-ask-face (-97→-57 من 320)",
+       "span.mds-ask-symbol (-82→-58 من 320)"
+      ],
+      "hitChainAtBoxCenter": [
+       "div.mds-sheet-scrim",
+       "div.mds-sheet",
+       "div.sim-account-head-row",
+       "div.sim-account-head",
+       "div.sim-account-body"
+      ],
+      "chainHitsBox": true,
+      "boxCenter": {
+       "x": 149.265625,
+       "y": 52
+      }
+     },
+     "press": {
+      "expanded": "true",
+      "panel": true
+     }
+    }
+   ],
+   "problems": [
+    "webkit@320/today@200%: 13.1 bar spills — ['div.mds-context-bar-start (-5→304 من 320)', 'button.mds-project-switcher (-5→304 من 320)', 'span.mds-project-switcher-tile (-1→300 من 320)', 'div.mds-context-bar-end (-101→-5 من 320)', 'button.mds-icon-button (-53→-5 من 320)', 'span.mds-icon-button-tile (-49→-9 من 320)', 'svg.[object (-41→-17 من 320)', 'span.sim-bell-dot (-15→-7 من 320)', 'span.sim-ask-anchor (-101→-53 من 320)', 'button.mds-ask-button (-101→-53 من 320)', 'span.mds-ask-face (-97→-57 من 320)', 'span.mds-ask-symbol (-82→-58 من 320)']",
+    "webkit@320/today@200%: 13.1 page spills — ['div.mds-context-bar-start (-5→304 من 320)', 'button.mds-project-switcher (-5→304 من 320)', 'span.mds-project-switcher-tile (-1→300 من 320)']",
+    "webkit@320/today@200%: 13.2 h1 count 0",
+    "webkit@320/finance@200%: 13.1 bar spills — ['div.mds-context-bar-start (-5→304 من 320)', 'button.mds-project-switcher (-5→304 من 320)', 'span.mds-project-switcher-tile (-1→300 من 320)', 'div.mds-context-bar-end (-101→-5 من 320)', 'button.mds-icon-button (-53→-5 من 320)', 'span.mds-icon-button-tile (-49→-9 من 320)', 'svg.[object (-41→-17 من 320)', 'span.sim-bell-dot (-15→-7 من 320)', 'span.sim-ask-anchor (-101→-53 من 320)', 'button.mds-ask-button (-101→-53 من 320)', 'span.mds-ask-face (-97→-57 من 320)', 'span.mds-ask-symbol (-82→-58 من 320)']",
+    "webkit@320/finance@200%: 13.1 page spills — ['div.mds-context-bar-start (-5→304 من 320)', 'button.mds-project-switcher (-5→304 من 320)', 'span.mds-project-switcher-tile (-1→300 من 320)']",
+    "webkit@320/finance@200%: 13.2 h1 count 0"
+   ],
+   "ok": false
+  }
+ ],
+ "ok": false
+}

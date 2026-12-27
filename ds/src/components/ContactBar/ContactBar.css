@@ -1,0 +1,285 @@
+/*
+ * ContactBar.css — BATCH2-SPECS §4.5. Every value is a token reference;
+ * no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-contact-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-field-to-help);
+  width: 100%;
+}
+
+/* Two equal buttons, chip-gap apart; two rows at 200% (§4.5 item 6). */
+.mds-contact-bar-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mds-layout-chip-gap);
+}
+
+.mds-contact-bar-row > * {
+  /* #90 (probe-contactbar-sticky): the 50% basis rode a CONTENT box —
+     the button's 16×2 inline padding pushed the default size to 192
+     and the two buttons wrapped into two full-width rows in 100%.
+     border-box makes the basis the final box: 140 on 320, two equal
+     buttons side by side (التوصيل 4.5-2), and 200% wraps them. */
+  box-sizing: border-box;
+  flex: 1 1 calc(50% - var(--mds-layout-chip-gap) / 2);
+  min-width: 0;
+  /* The 48 touch floor (م3) for the compact row; driver mode grows to
+     touch-driver (56). */
+  min-height: var(--mds-size-touch-min);
+  align-items: center;
+}
+
+.mds-contact-bar--large .mds-contact-bar-row > * {
+  min-height: var(--mds-size-touch-driver);
+}
+
+.mds-contact-bar-note {
+  color: var(--mds-color-text-secondary);
+}
+
+/* ---- DELIVERY 3.1 §2.3.1 additions ---- */
+
+/* The number line (showNumber): touch-min tall — the copy IconButton
+   rides it and the whole row is the target's touch floor. */
+.mds-contact-bar-number {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-chip-gap);
+  min-height: var(--mds-size-touch-min);
+}
+
+.mds-contact-bar--large .mds-contact-bar-number {
+  min-height: var(--mds-size-touch-driver);
+}
+
+.mds-contact-bar-number-text {
+  color: var(--mds-color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.mds-contact-bar-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--mds-size-touch-min);
+  height: var(--mds-size-touch-min);
+  /* The copy target HOLDS its 48 ground under flex-row pressure (the أ17/#25
+     idiom, DIAGNOSIS-PHONE #25: a long number beside it squeezed the button
+     to 44×48 — measured at the big merge #2 on both engines). No shrink,
+     and the floors keep the box at touch-min whatever the row does. */
+  flex: 0 0 auto;
+  min-inline-size: var(--mds-size-touch-min);
+  min-block-size: var(--mds-size-touch-min);
+  margin-inline-start: auto;
+  border: none;
+  background: none;
+  color: var(--mds-color-text-secondary);
+  cursor: pointer;
+}
+
+.mds-contact-bar--large .mds-contact-bar-copy {
+  width: var(--mds-size-touch-driver);
+  height: var(--mds-size-touch-driver);
+}
+
+/* Pressed (23.2): the filled circle — background swap only, no scale.
+   The sheet variant's dark canvas keeps its own contrast pair below. */
+.mds-contact-bar-copy:active,
+.mds-contact-bar-copy[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+/* Hover on fine pointers only, same color as the press (23.2). */
+@media (hover: hover) and (pointer: fine) {
+  .mds-contact-bar-copy:hover {
+    background-color: var(--mds-color-surface-pressed);
+  }
+}
+
+/* Disabled (23.2): the icon dims, background stays empty, cursor resets. */
+.mds-contact-bar-copy:disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: transparent;
+  cursor: default;
+}
+
+/* The copied confirmation rides the number line (caption, secondary). */
+.mds-contact-bar-copied {
+  color: var(--mds-color-text-secondary);
+}
+
+/* channels="call": the single button is full width (secondary sm). */
+.mds-contact-bar--call-only .mds-contact-bar-row > * {
+  flex: 1 1 100%;
+}
+
+/* Stacking (ق6): at the narrow view a long label must not wrap mid-word —
+   the row becomes a column. The class rides the row itself. */
+.mds-contact-bar-row--stack {
+  flex-direction: column;
+}
+.mds-contact-bar-row--stack > * {
+  flex: 1 1 auto;
+  width: 100%;
+}
+
+/* The cannot-call sheet (canCall=false): the library's Sheet styling is
+   component-scoped; this inline dialog rides the bar's own surface
+   tokens (the app's Sheet remains the app's choice at the screen level;
+   ق4 demands the LINK opens a sheet, not tel:). */
+.mds-contact-bar-sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-field-to-help);
+  margin-top: var(--mds-layout-label-to-field);
+  padding: var(--mds-layout-surface-padding-phone);
+  background-color: var(--mds-color-surface);
+  border-radius: var(--mds-radius-xl);
+  border: var(--mds-border-hairline) solid var(--mds-color-line-table);
+}
+
+.mds-contact-bar-sheet-number {
+  color: var(--mds-color-text-primary);
+  letter-spacing: var(--mds-font-digit-tracking);
+}
+
+.mds-contact-bar-sheet-hint {
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-contact-bar-sheet-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-chip-gap);
+}
+.mds-contact-bar-sheet-actions > * {
+  min-height: var(--mds-size-touch-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---- MARKET 2.1.7 (B3) additions ---- */
+
+/* placement="sticky" (القرار 29): the M-09 sub-screen's ONE fixed
+   element — the ActionBar's own shell: the surface background, the
+   top hairline (ح11), the bar's paddings, fixed to the bottom inline
+   edges, the safe area below. No TabBar under it in the sub-screen.
+   The gap column stays (the status line and the number line ride
+   it); the market note never rides the sticky bar (2.1.7: M-09
+   passes no `market` — the details carry their own line). */
+/* #90 (M-09/2.1.7): the STICKY bar's two buttons ride size.md (52) —
+   12+52+12 = the documented 76 row height; the inline secondary row
+   keeps sm (48) = 72 (التوصيل 4.5-6). */
+.mds-contact-bar--sticky .mds-contact-bar-row .mds-button {
+  min-height: var(--mds-size-control-md);
+  font-size: var(--mds-type-label-strong-size);
+}
+
+.mds-contact-bar--sticky {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: var(--mds-layer-bars);
+  padding-block: var(--mds-layout-action-bar-padding-block);
+  padding-inline: var(--mds-layout-action-bar-padding-inline);
+  /* 27.3: the safe area below the bar (home indicator) — env() with
+     no fallback, as the ActionBar rule itself. */
+  padding-bottom: calc(var(--mds-layout-action-bar-padding-block) + env(safe-area-inset-bottom));
+  background-color: var(--mds-color-surface);
+  border-top: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+}
+
+/* The status line above the buttons: icon 16 text-secondary, 4, the
+   sentence caption text-secondary up to two lines, then space-8. */
+.mds-contact-bar-status {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--mds-space-4);
+  margin: 0;
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-contact-bar-status-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-contact-bar-status-icon svg {
+  width: var(--mds-size-icon-16);
+  height: var(--mds-size-icon-16);
+}
+
+/* numberLine="bottom" (M-09): space-12 above the row; a 24-visible
+   line — the number caption-strong tabular in a bdi at the start,
+   the «انسخ الرقم» text button (sm) at the end. The copy button's own sm box
+   stays 44; its 48 touch zone extends 12 above and 12 below the row
+   (ق5: it touches neither the buttons nor the TabBar) — the row's
+   24 line centers inside a 48-tall zone with the same 12 padding,
+   and the zone is the only thing that grows. */
+.mds-contact-bar-number--bottom {
+  min-height: var(--mds-size-touch-min);
+  padding-block: var(--mds-space-12);
+  margin-top: var(--mds-space-12);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mds-contact-bar-number--bottom .mds-contact-bar-number-text {
+  color: var(--mds-color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 13-market S14 (the kit): the channel pair — each button wears ITS OWN
+   channel's color (not the primary/secondary swap): اتصل = brand-anchor
+   bg with surface text, واتساب = the WhatsApp green bg with text-primary.
+   The pair keeps the action bar's 52 floor (control-md) with the model's
+   radius 14 (the entity-64 token's value) and the 8 icon gap; a press
+   swaps the WhatsApp green to its darker pressed green (the model's
+   #1EB457) and the call's anchor to brand-anchor-pressed. primaryChannel
+   swaps the two buttons' PLACES alone — «يتبدل المكان، لا اللون». */
+.mds-contact-bar--channel .mds-contact-bar-link {
+  min-height: var(--mds-size-control-md);
+  border-radius: var(--mds-radius-entity-64);
+  border: none;
+  font-weight: var(--mds-type-button-weight);
+  white-space: nowrap;
+}
+
+.mds-contact-bar-channel-call {
+  background-color: var(--mds-color-brand-anchor);
+  color: var(--mds-color-surface);
+}
+
+.mds-contact-bar-channel-call:active {
+  background-color: var(--mds-color-brand-anchor-pressed);
+}
+
+.mds-contact-bar-channel-whatsapp {
+  background-color: var(--mds-color-contact-whatsapp);
+  color: var(--mds-color-text-primary);
+}
+
+.mds-contact-bar-channel-whatsapp:active {
+  background-color: var(--mds-color-contact-whatsapp-pressed);
+}
+
+/* S14 «بلا اتصال بالإنترنت»: both buttons sit on status-neutral-bg in
+   text-secondary — the links never open (the anchors carry no href). */
+.mds-contact-bar--offline .mds-contact-bar-link {
+  background-color: var(--mds-color-status-neutral-bg);
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-contact-bar--offline .mds-contact-bar-link:active {
+  background-color: var(--mds-color-status-neutral-bg);
+}
+
+.mds-contact-bar--offline .mds-contact-bar-icon {
+  color: var(--mds-color-text-secondary);
+}

@@ -1,0 +1,89 @@
+{
+ "ع9-قبل": {
+  "lab-360-أول-عنوان": {
+   "text": "الشريط العلوي الثا",
+   "fontSize": "32px",
+   "lineHeight": "26px",
+   "fontWeight": "700",
+   "clippedPx": 37
+  },
+  "عدد-العناوين-360": 15,
+  "صفحة-العدو-h1-2em": {
+   "hostileRule": "32px",
+   "nameSize": "32px",
+   "nameLine": "26px",
+   "nameWeight": "700",
+   "clippedPx": 11
+  }
+ },
+ "ع9-بعد": {
+  "lab-360-أول-عنوان": {
+   "text": "الشريط العلوي الثا",
+   "fontSize": "16px",
+   "lineHeight": "24px",
+   "fontWeight": "500",
+   "clippedPx": 0
+  },
+  "عدد-العناوين-360": 15,
+  "صفحة-العدو-h1-2em": {
+   "hostileRule": "32px",
+   "nameSize": "16px",
+   "nameLine": "24px",
+   "nameWeight": "500",
+   "clippedPx": 0
+  }
+ },
+ "ع10-قبل": {
+  "button": "mds-button--primary mds-button--md mds-c",
+  "buttonColor": "rgb(255, 255, 255)",
+  "moneyColor": "rgb(16, 23, 25)",
+  "fractionColor": "rgb(91, 102, 108)",
+  "unitColor": "rgb(91, 102, 108)",
+  "sameAsButton": false
+ },
+ "ع10-بعد": {
+  "button": "mds-button--primary mds-button--md mds-c",
+  "buttonColor": "rgb(255, 255, 255)",
+  "moneyColor": "rgb(255, 255, 255)",
+  "fractionColor": "rgb(255, 255, 255)",
+  "unitColor": "rgb(255, 255, 255)",
+  "sameAsButton": true
+ },
+ "ع12-قبل": {
+  "slotBottom": 101168,
+  "barBottom": 101168,
+  "labelTop": 101148,
+  "labelBottom": 101168,
+  "labelBelowBars": false,
+  "labelOverlapsBars": true
+ },
+ "ع12-بعد": {
+  "slotBottom": 101168,
+  "barBottom": 101168,
+  "labelTop": 101168,
+  "labelBottom": 101188,
+  "labelBelowBars": true,
+  "labelOverlapsBars": false
+ },
+ "الحارس": {
+  "الإثبات-على-c2f17f36c": "فشل: 16 عدم تطابق — منها هروبا StartCard (mds-start-card-art--${variant}) وStepList (mds-step-list-item--${st})",
+  "الإثبات-بعد-الإصلاح": "نجاح: صفر عدم تطابق (مع صنفين مسجلين لصاحبيهما: mds-fund-picker--error للثالث وmds-time-field--error للرابع)",
+  "ع7": "TSX صار mds-start-card-art-${variant} كما في CSS (أحكام الرسوم صارت تطبق)",
+  "ع8": "TSX صار mds-step-list-item-${st} كما في CSS (شكل now/next صار يطبق)"
+ },
+ "البند-204-نصيب-الأول": {
+  "Sheet-قبل": "تحت prefers-reduced-motion: animationName=mds-sheet-in-reduced قيد التشغيل (running 0.12s) — 7 مواضع بالمحركين",
+  "Sheet-بعد": "animationName=none وopacity=1 فوراً — صفر حركة (المكوّن يسد مسار الإغلاق غير المتحرك بنفسه)",
+  "Toast-قبل": "عند 60ms من الظهور: mds-toast-fade-in قيد التشغيل وopacity 0.867/0.765 (يتحرك تحت التقليل)",
+  "Toast-بعد": "animationName=none وopacity=1 عند 60ms — ظهور فوري (الخروج بقي تلاشي 120 المسموح)",
+  "أيام-MonthGrid-المضغوطة": "bg=rgb(238,241,243) surface-pressed مقابل شفاف في السكون — بضغطة فأرة حقيقية (360 و320)",
+  "أيام-MonthGrid-المعطلة": "color=rgb(138,149,155) disabled-fg مقابل rgb(16,23,25)",
+  "أيام-DatePicker-الورقة": "القياس المباشر داخل ورقة الشهر: الضغط يغير الخلفية والتعطيل يغير اللون — عبر شريحة ds-states 250:330 خضراء على المحركين (80 عنصراً: كل :active و:disabled يختلف عن السكون)",
+  "m21": "أزواج ds-layout الثلاثة كلها داخل صفوف ObjectRow (البند ع1 يمنع النشر عند الثاني — ملفه): money-unit×button-label وtitle×button-label وcaption×button-label — مسجلة له في فحص المكوّنات ع1 وDIAGNOSIS 204، ولا تُصلح من ملف غيري"
+ },
+ "مصفوفة-العرض-والخط": {
+  "ع9": "الاسم 16/24/500 عند 100% و32/48/500 عند 200% على 360 و320 — خطه معه في الحالتين (قبل الإصلاح: 32 على سطر 26 مقصوصاً)",
+  "ع10": "لون المال داخل الزر الأساسي = لون نصه (255,255,255) في الأربع تركيبات",
+  "ع12": "التسميات تحت الأعمدة في الأربع تركيبات (below=true, overlap=false)"
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "raw_summary": {
+  "full": {
+   "A_idle": {
+    "samples": 30,
+    "moving": {}
+   },
+   "B_open": {
+    "samples": 30,
+    "moving": {}
+   },
+   "C_typing": {
+    "samples": 9,
+    "moving": {
+     "results": {
+      "unique_positions": 2,
+      "values": [
+       [
+        16,
+        63,
+        358,
+        72
+       ],
+       [
+        16,
+        63,
+        358,
+        156
+       ]
+      ]
+     }
+    }
+   }
+  },
+  "light": {
+   "A_idle": {
+    "samples": 30,
+    "moving": {}
+   },
+   "B_open": {
+    "samples": 30,
+    "moving": {}
+   },
+   "C_typing": {
+    "samples": 9,
+    "moving": {
+     "results": {
+      "unique_positions": 2,
+      "values": [
+       [
+        16,
+        63,
+        358,
+        72
+       ],
+       [
+        16,
+        63,
+        358,
+        156
+       ]
+      ]
+     }
+    }
+   }
+  }
+ },
+ "press_events": null,
+ "error": null
+}

@@ -1,0 +1,136 @@
+{
+ "chromium/w360": {
+  "sentence": "دخل هذا الأسبوع 294.750 د، أقل بـ 5% من الأسبوع الماضي.",
+  "computed": [
+   {
+    "classes": "mds-ask-computed-value mds-number-lg",
+    "fontSize": "28px",
+    "fontFamily": "Rubik, \"MDS Fallback Display\", \"IBM Plex",
+    "chars": [
+     {
+      "ch": "2",
+      "x": 224.3,
+      "w": 18
+     },
+     {
+      "ch": "9",
+      "x": 242.3,
+      "w": 18
+     },
+     {
+      "ch": "4",
+      "x": 260.3,
+      "w": 18
+     },
+     {
+      "ch": ".",
+      "x": 278.3,
+      "w": 7.7
+     },
+     {
+      "ch": "7",
+      "x": 286,
+      "w": 18
+     },
+     {
+      "ch": "5",
+      "x": 304,
+      "w": 18
+     },
+     {
+      "ch": "0",
+      "x": 322,
+      "w": 18
+     },
+     {
+      "ch": "د",
+      "x": 207.3,
+      "w": 13
+     }
+    ],
+    "text": "294.750د"
+   }
+  ],
+  "doubledD": false,
+  "sentenceBdis": [
+   {
+    "text": "294.750",
+    "dir": "ltr"
+   },
+   {
+    "text": "5",
+    "dir": "ltr"
+   }
+  ],
+  "verdict": "PASS",
+  "pageErrors": [],
+  "shot": "/home/z/my-project/micro-ui/logs/a5-ask-unit/shots/chromium-after-w360.webp"
+ },
+ "chromium/w320": {
+  "sentence": "دخل هذا الأسبوع 294.750 د، أقل بـ 5% من الأسبوع الماضي.",
+  "computed": [
+   {
+    "classes": "mds-ask-computed-value mds-number-lg",
+    "fontSize": "28px",
+    "fontFamily": "Rubik, \"MDS Fallback Display\", \"IBM Plex",
+    "chars": [
+     {
+      "ch": "2",
+      "x": 184.3,
+      "w": 18
+     },
+     {
+      "ch": "9",
+      "x": 202.3,
+      "w": 18
+     },
+     {
+      "ch": "4",
+      "x": 220.3,
+      "w": 18
+     },
+     {
+      "ch": ".",
+      "x": 238.3,
+      "w": 7.7
+     },
+     {
+      "ch": "7",
+      "x": 246,
+      "w": 18
+     },
+     {
+      "ch": "5",
+      "x": 264,
+      "w": 18
+     },
+     {
+      "ch": "0",
+      "x": 282,
+      "w": 18
+     },
+     {
+      "ch": "د",
+      "x": 167.3,
+      "w": 13
+     }
+    ],
+    "text": "294.750د"
+   }
+  ],
+  "doubledD": false,
+  "sentenceBdis": [
+   {
+    "text": "294.750",
+    "dir": "ltr"
+   },
+   {
+    "text": "5",
+    "dir": "ltr"
+   }
+  ],
+  "verdict": "PASS",
+  "pageErrors": [],
+  "shot": "/home/z/my-project/micro-ui/logs/a5-ask-unit/shots/chromium-after-w320.webp"
+ }
+}

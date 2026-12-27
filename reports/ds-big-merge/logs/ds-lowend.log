@@ -1,0 +1,11 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/ds-gates/ds-lowend.py
+[exit 0 after 0.1s]
+
+--- stdout ---
+PASS ds-lowend/fonts | 8 woff2 <= 65KB each (max 55.1KB)
+PASS ds-lowend/dist | index.js gzip 106.7KB / 1000.0KB, styles.css gzip 25.7KB / 254.0KB
+PASS ds-lowend/component-chunks | not applicable yet: 123 components — K12 per-component builds are exercised by the lab/consumer builds
+total: 3 ok, 0 failed
+
+--- stderr ---
+(empty)

@@ -1,0 +1,125 @@
+{
+ "checks": [
+  {
+   "name": "390-closed",
+   "ok": true,
+   "detail": "المربع {'boxW': 210, 'boxH': 40, 'boxX': 116, 'boxRight': 326, 'barW': 390, 'open': False, 'typed': False}"
+  },
+  {
+   "name": "390-open",
+   "ok": true,
+   "detail": "المفتوح {'boxW': 366, 'boxH': 40, 'boxX': 12, 'boxRight': 378, 'barW': 390, 'open': True, 'typed': True} (المغلق 210)"
+  },
+  {
+   "name": "390-focus",
+   "ok": true,
+   "detail": "التركيز «ابحث في الطلبات»"
+  },
+  {
+   "name": "390-results",
+   "ok": true,
+   "detail": "المجموعة «طلبات» و4 صفوف"
+  },
+  {
+   "name": "390-no-results",
+   "ok": true,
+   "detail": "«لا يوجد «زربرشن» في الطلبات»"
+  },
+  {
+   "name": "390-applied",
+   "ok": true,
+   "detail": "{'expanded': 'false', 'chip': 'عصارية✕', 'count': '6 طلبات'}"
+  },
+  {
+   "name": "390-cancel-keeps",
+   "ok": true,
+   "detail": "بعد الإلغاء «عصارية✕»"
+  },
+  {
+   "name": "390-chip-clear",
+   "ok": true,
+   "detail": "الشارة مسحت والصفحة كاملة"
+  },
+  {
+   "name": "390-scroll-restore",
+   "ok": true,
+   "detail": "الموضع قبل 220 بعد 220 (فرق 0)"
+  },
+  {
+   "name": "390-market-cats",
+   "ok": true,
+   "detail": "الأقسام في الفارغ=1"
+  },
+  {
+   "name": "390-market-groups",
+   "ok": true,
+   "detail": "المجموعات ['إعلانات']"
+  },
+  {
+   "name": "390-guest-below",
+   "ok": true,
+   "detail": "بحث الزائر تحت الشريط (below)=True"
+  },
+  {
+   "name": "360-closed",
+   "ok": true,
+   "detail": "المربع {'boxW': 180, 'boxH': 40, 'boxX': 116, 'boxRight': 296, 'barW': 360, 'open': False, 'typed': False}"
+  },
+  {
+   "name": "360-open",
+   "ok": true,
+   "detail": "المفتوح {'boxW': 336, 'boxH': 40, 'boxX': 12, 'boxRight': 348, 'barW': 360, 'open': True, 'typed': True} (المغلق 180)"
+  },
+  {
+   "name": "360-focus",
+   "ok": true,
+   "detail": "التركيز «ابحث في الطلبات»"
+  },
+  {
+   "name": "360-results",
+   "ok": true,
+   "detail": "المجموعة «طلبات» و4 صفوف"
+  },
+  {
+   "name": "360-no-results",
+   "ok": true,
+   "detail": "«لا يوجد «زربرشن» في الطلبات»"
+  },
+  {
+   "name": "360-applied",
+   "ok": true,
+   "detail": "{'expanded': 'false', 'chip': 'عصارية✕', 'count': '6 طلبات'}"
+  },
+  {
+   "name": "360-cancel-keeps",
+   "ok": true,
+   "detail": "بعد الإلغاء «عصارية✕»"
+  },
+  {
+   "name": "360-chip-clear",
+   "ok": true,
+   "detail": "الشارة مسحت والصفحة كاملة"
+  },
+  {
+   "name": "360-scroll-restore",
+   "ok": true,
+   "detail": "الموضع قبل 220 بعد 220 (فرق 0)"
+  },
+  {
+   "name": "360-market-cats",
+   "ok": true,
+   "detail": "الأقسام في الفارغ=1"
+  },
+  {
+   "name": "360-market-groups",
+   "ok": true,
+   "detail": "المجموعات ['إعلانات']"
+  },
+  {
+   "name": "360-guest-below",
+   "ok": true,
+   "detail": "بحث الزائر تحت الشريط (below)=True"
+  }
+ ],
+ "failed": 0
+}

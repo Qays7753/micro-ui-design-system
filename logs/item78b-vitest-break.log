@@ -1,0 +1,6 @@
+     ✓ the 2×2 block carries FOUR outer corners — tone start/start-end/end-start/end (23.9) 4ms
+     × القرار 78ب — corner="auto" overrides the manual tone and rides the grid position rules 8ms
+     × القرار 78ب — the single column reads the owner letter: الأولى أعلى اليمين، الأخيرة أسفل اليسار، وما بينهما بلا زاوية 1ms
+     × القرار 78ب — the explicit corner values carry the physical corner alone, and none drops it 3ms
+ Test Files  1 failed (1)
+      Tests  3 failed | 21 passed (24)

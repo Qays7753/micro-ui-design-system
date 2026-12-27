@@ -1,0 +1,8 @@
+$ /home/z/my-project/ds-work/.venv/bin/python tools/integration-boundaries-check.py
+[exit 0 after 7.5s]
+
+--- stdout ---
+{"passed": 77, "failed": 0, "browser": "153.0.8010.12"}
+
+--- stderr ---
+(empty)

@@ -1,0 +1,9 @@
+=== CATALOG chromium 11:55:33 ===
+catalog chromium exit=0 11:57:22
+=== CATALOG webkit 11:57:22 ===
+catalog webkit exit=0 11:59:24
+=== COMPOSE chromium 11:59:24 ===
+compose chromium exit=0 11:59:26
+=== COMPOSE webkit 11:59:26 ===
+compose webkit exit=0 11:59:30
+=== ALL DONE 11:59:30 ===

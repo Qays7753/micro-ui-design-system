@@ -1,0 +1,13 @@
+{
+  "gate": "ds-motion",
+  "target": "/home/z/my-project",
+  "exit": 0,
+  "checks": [
+    {
+      "id": "ds-motion/tokens/chromium",
+      "ok": true,
+      "detail": "1107 animated elements, 34 token durations; reduce stops everything or fades"
+    }
+  ],
+  "failed": 0
+}

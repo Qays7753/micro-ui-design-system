@@ -1,0 +1,4 @@
+     × the shared rule: hairline line-table between every consecutive data-ds-row pair — the whole library, any host 4ms
+     × LineItemRow: the rows carry the marker (a bare row — the 0 lead rides the fallback) 7ms
+ Test Files  1 failed (1)
+      Tests  2 failed | 7 passed (9)

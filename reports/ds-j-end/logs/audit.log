@@ -1,0 +1,69 @@
+PASS review selector covers every catalog family exactly once
+PASS buttons: review is isolated, rendered and within 360px
+PASS fields: review is isolated, rendered and within 360px
+PASS selection: review is isolated, rendered and within 360px
+PASS organization: review is isolated, rendered and within 360px
+PASS data: review is isolated, rendered and within 360px
+PASS messages: review is isolated, rendered and within 360px
+PASS navigation: review is isolated, rendered and within 360px
+PASS surfaces: review is isolated, rendered and within 360px
+PASS info-strip: review is isolated, rendered and within 360px
+PASS metric-comparison: review is isolated, rendered and within 360px
+PASS account-settings: review is isolated, rendered and within 360px
+PASS access-gateway: review is isolated, rendered and within 360px
+PASS order-schedule: review is isolated, rendered and within 360px
+PASS carousel: review is isolated, rendered and within 360px
+PASS screen: review is isolated, rendered and within 360px
+PASS donut: actual opt-in example is visible and drawn
+PASS main-metric-featured: actual opt-in example is visible and drawn
+PASS bubbles: actual opt-in example is visible and drawn
+PASS metric-circles: actual opt-in example is visible and drawn
+PASS packed-circle: actual opt-in example is visible and drawn
+PASS info-strip-peek: actual opt-in example is visible and drawn
+PASS data-readable: actual opt-in example is visible and drawn
+PASS metric-readable: actual opt-in example is visible and drawn
+PASS buttons: busy blocks keyboard and pointer without losing focus or size
+PASS buttons: completion restores exact accessible name and activation
+PASS buttons: disabled never becomes a loading action
+PASS fields: clear empties search and returns focus
+PASS fields: quantity follows declared step
+PASS fields: error preserves text and associates an accessible message
+PASS fields: native disabled and readonly remain distinct
+PASS picker: no-results stays outside listbox and offers no active option
+PASS picker: keyboard moves to a real option
+PASS picker: Enter selects a value
+PASS picker: Escape restores trigger focus
+PASS organization: disclosure opens its real body
+PASS organization: failed image is replaced with readable initials
+PASS messages: manual close hides note and restores declared target
+PASS messages: toast opens visibly with manual dismissal
+PASS messages: manual dismissal actually hides toast
+PASS messages: empty and no-results are separate visible states
+PASS navigation: End activates last actual tab and panel
+PASS navigation: sheet is visible, modal and focus stays inside
+PASS navigation: Escape releases modal and returns focus
+PASS preview: wrapped actionbar option is reachable by internal scroll
+PASS data: #sc-chart-bars exposes visible complete table
+PASS data: #sc-chart-line exposes visible complete table
+PASS data: #sc-chart-donut exposes visible complete table
+PASS data: #sc-chart-bubbles exposes visible complete table
+PASS data: #sc-review-packed exposes visible complete table
+PASS data: #sc-signed-bars exposes visible complete table
+PASS data: #sc-signed-time exposes visible complete table
+PASS data: #sc-chart-empty-bars is empty without zero geometry
+PASS data: #sc-chart-empty-donut is empty without zero geometry
+PASS metric variant 0: visible table includes source values
+PASS metric variant 1: visible table includes source values
+PASS metric variant 2: visible table includes source values
+PASS metric variant 3: visible table includes source values
+PASS account: real application view and title are visible
+PASS account: Escape closes layer and restores opener
+PASS gateway: invalid submit focuses first invalid credential
+PASS gateway: reveal updates real input type
+PASS gateway: rejected callback produces safe visible error
+PASS #sc-strip: next changes visible position
+PASS #sc-strip-peek: next changes visible position
+PASS carousel: inline expansion displays full details
+PASS carousel: next collapses previous details and changes accessible position
+PASS runtime: no uncaught JavaScript or failed requests
+68 PASS / 0 FAIL — /tmp/jend-out/audit

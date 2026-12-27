@@ -1,0 +1,160 @@
+HEAD is now at db7ce1b7 docs(round2): close R5-R8 with clean-copy evidence (25/25 + typecheck + lint at e984444) and complete R9 final report
+visual-regression: building package inside worktree (v0.2.0)
+package build: OK (dist/ 451 files: esm 29, iife 22, css 20+)
+visual-regression: capturing baseline (/tmp/micro-visual-ref-q620p567) -> /tmp/jend-out/visual/baseline
+captured components/access-gateway/example-usage.html
+captured components/access-gateway/google-sign-in-usage.html
+captured components/access-gateway/google-welcome-usage.html
+captured components/access-gateway/new-user-welcome-usage.html
+captured components/access-gateway/returning-user-welcome-usage.html
+captured components/access-gateway/splash-usage.html
+captured components/account-settings/example-usage.html
+captured components/data/example-usage.html
+captured components/info-strip/example-usage.html
+captured components/metric-comparison/example-usage.html
+captured components/order-schedule/example-usage.html
+captured examples/esm-app/index.html
+captured previews/brand/index.html
+captured previews/buttons/example-usage.html
+captured previews/buttons/index.html
+captured previews/carousel/example-usage.html
+captured previews/carousel/index.html
+captured previews/compositions/form-example.html
+captured previews/compositions/index.html
+captured previews/compositions/row-example.html
+captured previews/compositions/summary-example.html
+captured previews/concepts/index.html
+captured previews/data/example-usage.html
+captured previews/data/index.html
+captured previews/design-direction/actions.html
+captured previews/design-direction/density.html
+captured previews/design-direction/index.html
+captured previews/fields/example-usage.html
+captured previews/fields/index.html
+captured previews/index.html
+captured previews/info-strip/comparison.html
+captured previews/info-strip/index.html
+captured previews/integration-boundaries/containers.html
+captured previews/integration-boundaries/index.html
+captured previews/integration-boundaries/layers.html
+captured previews/integration-boundaries/lifecycle.html
+captured previews/messages/example-usage.html
+captured previews/messages/index.html
+captured previews/mobile-capabilities/actions.html
+captured previews/mobile-capabilities/calendar-summary.html
+captured previews/mobile-capabilities/calendar-tasks.html
+captured previews/mobile-capabilities/index.html
+captured previews/mobile-capabilities/protected-form.html
+captured previews/mobile-experience/index.html
+captured previews/mobile-experience/login.html
+captured previews/mobile-experience/menu.html
+captured previews/mobile-experience/tasks.html
+captured previews/navigation/example-usage.html
+captured previews/navigation/index.html
+captured previews/organization/example-usage.html
+captured previews/organization/index.html
+captured previews/product-context/index.html
+captured previews/product-context/lab.html
+captured previews/readable-acceptance/index.html
+captured previews/readable-source/index.html
+captured previews/selection/example-usage.html
+captured previews/selection/index.html
+captured previews/surfaces/approved-curves.html
+captured previews/surfaces/example-usage.html
+captured previews/surfaces/index.html
+captured previews/system/index.html
+captured previews/ui-system-showcase/index.html
+captured previews/ui-system-showcase/standalone.html
+63 pages, errors=0 -> /tmp/jend-out/visual/baseline
+visual-regression: capturing capture (/home/z/my-project/repo) -> /tmp/jend-out/visual/capture
+captured components/access-gateway/example-usage.html
+captured components/access-gateway/google-sign-in-usage.html
+captured components/access-gateway/google-welcome-usage.html
+captured components/access-gateway/new-user-welcome-usage.html
+captured components/access-gateway/returning-user-welcome-usage.html
+captured components/access-gateway/splash-usage.html
+captured components/account-settings/example-usage.html
+captured components/data/example-usage.html
+captured components/info-strip/example-usage.html
+captured components/metric-comparison/example-usage.html
+captured components/order-schedule/example-usage.html
+captured components/screen/example-usage.html
+captured examples/esm-app/index.html
+captured previews/brand/index.html
+captured previews/buttons/example-usage.html
+captured previews/buttons/index.html
+captured previews/carousel/example-usage.html
+captured previews/carousel/index.html
+captured previews/compositions/error-retry-example.html
+captured previews/compositions/form-example.html
+captured previews/compositions/index.html
+captured previews/compositions/row-example.html
+captured previews/compositions/summary-example.html
+captured previews/concepts/index.html
+captured previews/data/example-usage.html
+captured previews/data/index.html
+captured previews/design-direction/actions.html
+captured previews/design-direction/density.html
+captured previews/design-direction/index.html
+captured previews/device-lab/index.html
+captured previews/device-lab/standalone.html
+captured previews/ds-lab/standalone.html
+captured previews/fields/example-usage.html
+captured previews/fields/index.html
+captured previews/index.html
+captured previews/info-strip/comparison.html
+captured previews/info-strip/index.html
+captured previews/integration-boundaries/containers.html
+captured previews/integration-boundaries/index.html
+captured previews/integration-boundaries/layers.html
+captured previews/integration-boundaries/lifecycle.html
+captured previews/messages/example-usage.html
+captured previews/messages/index.html
+captured previews/mobile-capabilities/actions.html
+captured previews/mobile-capabilities/calendar-summary.html
+captured previews/mobile-capabilities/calendar-tasks.html
+captured previews/mobile-capabilities/index.html
+captured previews/mobile-capabilities/protected-form.html
+captured previews/mobile-experience/index.html
+captured previews/mobile-experience/login.html
+captured previews/mobile-experience/menu.html
+captured previews/mobile-experience/tasks.html
+captured previews/navigation/example-usage.html
+captured previews/navigation/index.html
+captured previews/organization/example-usage.html
+captured previews/organization/index.html
+captured previews/product-context/index.html
+captured previews/product-context/lab.html
+captured previews/readable-acceptance/index.html
+captured previews/readable-source/index.html
+captured previews/screen/index.html
+captured previews/selection/example-usage.html
+captured previews/selection/index.html
+captured previews/surfaces/approved-curves.html
+captured previews/surfaces/example-usage.html
+captured previews/surfaces/index.html
+captured previews/system/index.html
+captured previews/ui-system-showcase/index.html
+captured previews/ui-system-showcase/standalone.html
+69 pages, errors=0 -> /tmp/jend-out/visual/capture
+visual-regression: reference=v0.2.0 (worktree)
+  compared: 63  passed: 53  allowed: 10  failed: 0
+  no reference -- new: 6  deleted: 0
+    new: components/screen/example-usage.html
+    new: previews/compositions/error-retry-example.html
+    new: previews/device-lab/index.html
+    new: previews/device-lab/standalone.html
+    new: previews/ds-lab/standalone.html
+    new: previews/screen/index.html
+    allowed difference: components/order-schedule/example-usage.html (18.9182% <= 25%, docs/DECISIONS.md — الجولة الثالثة T9)
+    allowed difference: previews/carousel/example-usage.html (0.1229% <= 15%, docs/DECISIONS.md — الجولة الثالثة T4/N-D9)
+    allowed difference: previews/carousel/index.html (0.1317% <= 15%, docs/DECISIONS.md — الجولة الثالثة T4/N-D9)
+    allowed difference: previews/info-strip/comparison.html (0.5506% <= 15%, docs/DECISIONS.md — الجولة الثالثة T4/N-D9)
+    allowed difference: previews/mobile-capabilities/calendar-summary.html (9.6253% <= 15%, docs/DECISIONS.md — الجولة الثالثة T9)
+    allowed difference: previews/mobile-capabilities/calendar-tasks.html (13.7349% <= 15%, docs/DECISIONS.md — الجولة الثالثة T9)
+    allowed difference: previews/selection/example-usage.html (5.401% <= 15%, docs/DECISIONS.md — الجولة الثالثة T4/N-D9)
+    allowed difference: previews/selection/index.html (9.601% <= 25%, docs/DECISIONS.md — الجولة الثالثة T9)
+    allowed difference: previews/ui-system-showcase/index.html (26.6959% <= 35%, docs/DECISIONS.md — الجولة الثالثة T3)
+    allowed difference: previews/ui-system-showcase/standalone.html (26.6959% <= 35%, docs/DECISIONS.md — الجولة الثالثة T3/T5)
+  report: /tmp/jend-out/visual/report.json
+Preparing worktree (detached HEAD db7ce1b7)

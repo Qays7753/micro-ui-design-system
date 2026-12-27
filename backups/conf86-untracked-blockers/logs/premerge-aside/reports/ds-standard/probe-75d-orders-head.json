@@ -1,0 +1,636 @@
+{
+  "target": "sim dist / القرار 75(د) رأس قسم اليوم المدمج",
+  "engines": {
+    "chromium": {
+      "pass": true,
+      "results": {
+        "today-100%": {
+          "raw": {
+            "gapActionsToCal": 12,
+            "gapCalToHead": 32,
+            "head": {
+              "marker": "l6-today",
+              "text": "اليوم·طلبانلا متأخرة",
+              "dot": true,
+              "today": "اليوم",
+              "count": "طلبان",
+              "badge": "لا متأخرة",
+              "todayColor": "rgb(175, 73, 40)",
+              "countColor": "rgb(175, 73, 40)",
+              "dotColor": "rgb(217, 119, 87)"
+            },
+            "oldL6": false,
+            "dotCount": 1,
+            "countNodes": 1,
+            "collapse": {
+              "collapsed": false,
+              "stripPosition": "static",
+              "stripTop": "auto",
+              "stripRectTop": 172,
+              "headPosition": "static",
+              "headRectTop": 506,
+              "headToStrip": 32,
+              "stripH": 302
+            }
+          },
+          "problems": []
+        },
+        "other-day-100%": {
+          "raw": {
+            "gapActionsToCal": 12,
+            "gapCalToHead": 32,
+            "head": {
+              "marker": null,
+              "text": "الاثنين 30/11·طلب واحد",
+              "dot": false,
+              "today": null,
+              "count": "طلب واحد",
+              "badge": null,
+              "todayColor": null,
+              "countColor": null,
+              "dotColor": null
+            },
+            "oldL6": false,
+            "dotCount": 0,
+            "countNodes": 1,
+            "collapse": {
+              "collapsed": false,
+              "stripPosition": "static",
+              "stripTop": "auto",
+              "stripRectTop": 172,
+              "headPosition": "static",
+              "headRectTop": 506,
+              "headToStrip": 32,
+              "stripH": 302
+            }
+          },
+          "problems": []
+        },
+        "back-today-100%": {
+          "raw": {
+            "gapActionsToCal": 12,
+            "gapCalToHead": 32,
+            "head": {
+              "marker": "l6-today",
+              "text": "اليوم·طلبانلا متأخرة",
+              "dot": true,
+              "today": "اليوم",
+              "count": "طلبان",
+              "badge": "لا متأخرة",
+              "todayColor": "rgb(175, 73, 40)",
+              "countColor": "rgb(175, 73, 40)",
+              "dotColor": "rgb(217, 119, 87)"
+            },
+            "oldL6": false,
+            "dotCount": 1,
+            "countNodes": 1,
+            "collapse": {
+              "collapsed": false,
+              "stripPosition": "static",
+              "stripTop": "auto",
+              "stripRectTop": 172,
+              "headPosition": "static",
+              "headRectTop": 506,
+              "headToStrip": 32,
+              "stripH": 302
+            }
+          },
+          "problems": []
+        },
+        "collapsed-100%": {
+          "raw": {
+            "gapActionsToCal": 12,
+            "gapCalToHead": 32,
+            "head": {
+              "marker": "l6-today",
+              "text": "اليوم·طلبانلا متأخرة",
+              "dot": true,
+              "today": "اليوم",
+              "count": "طلبان",
+              "badge": "لا متأخرة",
+              "todayColor": "rgb(175, 73, 40)",
+              "countColor": "rgb(175, 73, 40)",
+              "dotColor": "rgb(217, 119, 87)"
+            },
+            "oldL6": false,
+            "dotCount": 1,
+            "countNodes": 1,
+            "collapse": {
+              "collapsed": true,
+              "stripPosition": "sticky",
+              "stripTop": "48px",
+              "stripRectTop": 172,
+              "headPosition": "sticky",
+              "headRectTop": 334,
+              "headToStrip": 32,
+              "stripH": 130
+            }
+          },
+          "problems": []
+        },
+        "collapsed-scrolled-100%": {
+          "raw": {
+            "gapActionsToCal": 12,
+            "gapCalToHead": 0,
+            "head": {
+              "marker": "l6-today",
+              "text": "اليوم·طلبانلا متأخرة",
+              "dot": true,
+              "today": "اليوم",
+              "count": "طلبان",
+              "badge": "لا متأخرة",
+              "todayColor": "rgb(175, 73, 40)",
+              "countColor": "rgb(175, 73, 40)",
+              "dotColor": "rgb(217, 119, 87)"
+            },
+            "oldL6": false,
+            "dotCount": 1,
+            "countNodes": 1,
+            "collapse": {
+              "collapsed": true,
+              "stripPosition": "sticky",
+              "stripTop": "48px",
+              "stripRectTop": 48,
+              "headPosition": "sticky",
+              "headRectTop": 178,
+              "headToStrip": 0,
+              "stripH": 130
+            }
+          },
+          "problems": []
+        },
+        "today-130%": {
+          "raw": {
+            "gapActionsToCal": 12,
+            "gapCalToHead": 32,
+            "head": {
+              "marker": "l6-today",
+              "text": "اليوم·طلبانلا متأخرة",
+              "dot": true,
+              "today": "اليوم",
+              "count": "طلبان",
+              "badge": "لا متأخرة",
+              "todayColor": "rgb(175, 73, 40)",
+              "countColor": "rgb(175, 73, 40)",
+              "dotColor": "rgb(217, 119, 87)"
+            },
+            "oldL6": false,
+            "dotCount": 1,
+            "countNodes": 1,
+            "collapse": {
+              "collapsed": false,
+              "stripPosition": "static",
+              "stripTop": "auto",
+              "stripRectTop": 172,
+              "headPosition": "static",
+              "headRectTop": 510.8,
+              "headToStrip": 32,
+              "stripH": 306.8
+            }
+          },
+          "problems": []
+        },
+        "other-day-130%": {
+          "raw": {
+            "gapActionsToCal": 12,
+            "gapCalToHead": 32,
+            "head": {
+              "marker": null,
+              "text": "الاثنين 30/11·طلب واحد",
+              "dot": false,
+              "today": null,
+              "count": "طلب واحد",
+              "badge": null,
+              "todayColor": null,
+              "countColor": null,
+              "dotColor": null
+            },
+            "oldL6": false,
+            "dotCount": 0,
+            "countNodes": 1,
+            "collapse": {
+              "collapsed": false,
+              "stripPosition": "static",
+              "stripTop": "auto",
+              "stripRectTop": 172,
+              "headPosition": "static",
+              "headRectTop": 510.8,
+              "headToStrip": 32,
+              "stripH": 306.8
+            }
+          },
+          "problems": []
+        },
+        "back-today-130%": {
+          "raw": {
+            "gapActionsToCal": 12,
+            "gapCalToHead": 32,
+            "head": {
+              "marker": "l6-today",
+              "text": "اليوم·طلبانلا متأخرة",
+              "dot": true,
+              "today": "اليوم",
+              "count": "طلبان",
+              "badge": "لا متأخرة",
+              "todayColor": "rgb(175, 73, 40)",
+              "countColor": "rgb(175, 73, 40)",
+              "dotColor": "rgb(217, 119, 87)"
+            },
+            "oldL6": false,
+            "dotCount": 1,
+            "countNodes": 1,
+            "collapse": {
+              "collapsed": false,
+              "stripPosition": "static",
+              "stripTop": "auto",
+              "stripRectTop": 172,
+              "headPosition": "static",
+              "headRectTop": 510.8,
+              "headToStrip": 32,
+              "stripH": 306.8
+            }
+          },
+          "problems": []
+        },
+        "collapsed-130%": {
+          "raw": {
+            "gapActionsToCal": 12,
+            "gapCalToHead": 32,
+            "head": {
+              "marker": "l6-today",
+              "text": "اليوم·طلبانلا متأخرة",
+              "dot": true,
+              "today": "اليوم",
+              "count": "طلبان",
+              "badge": "لا متأخرة",
+              "todayColor": "rgb(175, 73, 40)",
+              "countColor": "rgb(175, 73, 40)",
+              "dotColor": "rgb(217, 119, 87)"
+            },
+            "oldL6": false,
+            "dotCount": 1,
+            "countNodes": 1,
+            "collapse": {
+              "collapsed": true,
+              "stripPosition": "sticky",
+              "stripTop": "48px",
+              "stripRectTop": 172,
+              "headPosition": "sticky",
+              "headRectTop": 338.8,
+              "headToStrip": 32,
+              "stripH": 134.8
+            }
+          },
+          "problems": []
+        },
+        "collapsed-scrolled-130%": {
+          "raw": {
+            "gapActionsToCal": 12,
+            "gapCalToHead": 0.2,
+            "head": {
+              "marker": "l6-today",
+              "text": "اليوم·طلبانلا متأخرة",
+              "dot": true,
+              "today": "اليوم",
+              "count": "طلبان",
+              "badge": "لا متأخرة",
+              "todayColor": "rgb(175, 73, 40)",
+              "countColor": "rgb(175, 73, 40)",
+              "dotColor": "rgb(217, 119, 87)"
+            },
+            "oldL6": false,
+            "dotCount": 1,
+            "countNodes": 1,
+            "collapse": {
+              "collapsed": true,
+              "stripPosition": "sticky",
+              "stripTop": "48px",
+              "stripRectTop": 48,
+              "headPosition": "sticky",
+              "headRectTop": 183,
+              "headToStrip": 0.2,
+              "stripH": 134.8
+            }
+          },
+          "problems": []
+        }
+      }
+    },
+    "webkit": {
+      "pass": true,
+      "results": {
+        "today-100%": {
+          "raw": {
+            "gapActionsToCal": 12,
+            "gapCalToHead": 32,
+            "head": {
+              "marker": "l6-today",
+              "text": "اليوم·طلبانلا متأخرة",
+              "dot": true,
+              "today": "اليوم",
+              "count": "طلبان",
+              "badge": "لا متأخرة",
+              "todayColor": "rgb(175, 73, 40)",
+              "countColor": "rgb(175, 73, 40)",
+              "dotColor": "rgb(217, 119, 87)"
+            },
+            "oldL6": false,
+            "dotCount": 1,
+            "countNodes": 1,
+            "collapse": {
+              "collapsed": false,
+              "stripPosition": "static",
+              "stripTop": "auto",
+              "stripRectTop": 172,
+              "headPosition": "static",
+              "headRectTop": 506,
+              "headToStrip": 32,
+              "stripH": 302
+            }
+          },
+          "problems": []
+        },
+        "other-day-100%": {
+          "raw": {
+            "gapActionsToCal": 12,
+            "gapCalToHead": 32,
+            "head": {
+              "marker": null,
+              "text": "الاثنين 30/11·طلب واحد",
+              "dot": false,
+              "today": null,
+              "count": "طلب واحد",
+              "badge": null,
+              "todayColor": null,
+              "countColor": null,
+              "dotColor": null
+            },
+            "oldL6": false,
+            "dotCount": 0,
+            "countNodes": 1,
+            "collapse": {
+              "collapsed": false,
+              "stripPosition": "static",
+              "stripTop": "auto",
+              "stripRectTop": 172,
+              "headPosition": "static",
+              "headRectTop": 506,
+              "headToStrip": 32,
+              "stripH": 302
+            }
+          },
+          "problems": []
+        },
+        "back-today-100%": {
+          "raw": {
+            "gapActionsToCal": 12,
+            "gapCalToHead": 32,
+            "head": {
+              "marker": "l6-today",
+              "text": "اليوم·طلبانلا متأخرة",
+              "dot": true,
+              "today": "اليوم",
+              "count": "طلبان",
+              "badge": "لا متأخرة",
+              "todayColor": "rgb(175, 73, 40)",
+              "countColor": "rgb(175, 73, 40)",
+              "dotColor": "rgb(217, 119, 87)"
+            },
+            "oldL6": false,
+            "dotCount": 1,
+            "countNodes": 1,
+            "collapse": {
+              "collapsed": false,
+              "stripPosition": "static",
+              "stripTop": "auto",
+              "stripRectTop": 172,
+              "headPosition": "static",
+              "headRectTop": 506,
+              "headToStrip": 32,
+              "stripH": 302
+            }
+          },
+          "problems": []
+        },
+        "collapsed-100%": {
+          "raw": {
+            "gapActionsToCal": 12,
+            "gapCalToHead": 32,
+            "head": {
+              "marker": "l6-today",
+              "text": "اليوم·طلبانلا متأخرة",
+              "dot": true,
+              "today": "اليوم",
+              "count": "طلبان",
+              "badge": "لا متأخرة",
+              "todayColor": "rgb(175, 73, 40)",
+              "countColor": "rgb(175, 73, 40)",
+              "dotColor": "rgb(217, 119, 87)"
+            },
+            "oldL6": false,
+            "dotCount": 1,
+            "countNodes": 1,
+            "collapse": {
+              "collapsed": true,
+              "stripPosition": "sticky",
+              "stripTop": "48px",
+              "stripRectTop": 172,
+              "headPosition": "sticky",
+              "headRectTop": 334,
+              "headToStrip": 32,
+              "stripH": 130
+            }
+          },
+          "problems": []
+        },
+        "collapsed-scrolled-100%": {
+          "raw": {
+            "gapActionsToCal": 12,
+            "gapCalToHead": 0,
+            "head": {
+              "marker": "l6-today",
+              "text": "اليوم·طلبانلا متأخرة",
+              "dot": true,
+              "today": "اليوم",
+              "count": "طلبان",
+              "badge": "لا متأخرة",
+              "todayColor": "rgb(175, 73, 40)",
+              "countColor": "rgb(175, 73, 40)",
+              "dotColor": "rgb(217, 119, 87)"
+            },
+            "oldL6": false,
+            "dotCount": 1,
+            "countNodes": 1,
+            "collapse": {
+              "collapsed": true,
+              "stripPosition": "sticky",
+              "stripTop": "48px",
+              "stripRectTop": 48,
+              "headPosition": "sticky",
+              "headRectTop": 178,
+              "headToStrip": 0,
+              "stripH": 130
+            }
+          },
+          "problems": []
+        },
+        "today-130%": {
+          "raw": {
+            "gapActionsToCal": 12,
+            "gapCalToHead": 32,
+            "head": {
+              "marker": "l6-today",
+              "text": "اليوم·طلبانلا متأخرة",
+              "dot": true,
+              "today": "اليوم",
+              "count": "طلبان",
+              "badge": "لا متأخرة",
+              "todayColor": "rgb(175, 73, 40)",
+              "countColor": "rgb(175, 73, 40)",
+              "dotColor": "rgb(217, 119, 87)"
+            },
+            "oldL6": false,
+            "dotCount": 1,
+            "countNodes": 1,
+            "collapse": {
+              "collapsed": false,
+              "stripPosition": "static",
+              "stripTop": "auto",
+              "stripRectTop": 172,
+              "headPosition": "static",
+              "headRectTop": 510.8,
+              "headToStrip": 32,
+              "stripH": 306.8
+            }
+          },
+          "problems": []
+        },
+        "other-day-130%": {
+          "raw": {
+            "gapActionsToCal": 12,
+            "gapCalToHead": 32,
+            "head": {
+              "marker": null,
+              "text": "الاثنين 30/11·طلب واحد",
+              "dot": false,
+              "today": null,
+              "count": "طلب واحد",
+              "badge": null,
+              "todayColor": null,
+              "countColor": null,
+              "dotColor": null
+            },
+            "oldL6": false,
+            "dotCount": 0,
+            "countNodes": 1,
+            "collapse": {
+              "collapsed": false,
+              "stripPosition": "static",
+              "stripTop": "auto",
+              "stripRectTop": 172,
+              "headPosition": "static",
+              "headRectTop": 510.8,
+              "headToStrip": 32,
+              "stripH": 306.8
+            }
+          },
+          "problems": []
+        },
+        "back-today-130%": {
+          "raw": {
+            "gapActionsToCal": 12,
+            "gapCalToHead": 32,
+            "head": {
+              "marker": "l6-today",
+              "text": "اليوم·طلبانلا متأخرة",
+              "dot": true,
+              "today": "اليوم",
+              "count": "طلبان",
+              "badge": "لا متأخرة",
+              "todayColor": "rgb(175, 73, 40)",
+              "countColor": "rgb(175, 73, 40)",
+              "dotColor": "rgb(217, 119, 87)"
+            },
+            "oldL6": false,
+            "dotCount": 1,
+            "countNodes": 1,
+            "collapse": {
+              "collapsed": false,
+              "stripPosition": "static",
+              "stripTop": "auto",
+              "stripRectTop": 172,
+              "headPosition": "static",
+              "headRectTop": 510.8,
+              "headToStrip": 32,
+              "stripH": 306.8
+            }
+          },
+          "problems": []
+        },
+        "collapsed-130%": {
+          "raw": {
+            "gapActionsToCal": 12,
+            "gapCalToHead": 32,
+            "head": {
+              "marker": "l6-today",
+              "text": "اليوم·طلبانلا متأخرة",
+              "dot": true,
+              "today": "اليوم",
+              "count": "طلبان",
+              "badge": "لا متأخرة",
+              "todayColor": "rgb(175, 73, 40)",
+              "countColor": "rgb(175, 73, 40)",
+              "dotColor": "rgb(217, 119, 87)"
+            },
+            "oldL6": false,
+            "dotCount": 1,
+            "countNodes": 1,
+            "collapse": {
+              "collapsed": true,
+              "stripPosition": "sticky",
+              "stripTop": "48px",
+              "stripRectTop": 172,
+              "headPosition": "sticky",
+              "headRectTop": 338.8,
+              "headToStrip": 32,
+              "stripH": 134.8
+            }
+          },
+          "problems": []
+        },
+        "collapsed-scrolled-130%": {
+          "raw": {
+            "gapActionsToCal": 12,
+            "gapCalToHead": 0.2,
+            "head": {
+              "marker": "l6-today",
+              "text": "اليوم·طلبانلا متأخرة",
+              "dot": true,
+              "today": "اليوم",
+              "count": "طلبان",
+              "badge": "لا متأخرة",
+              "todayColor": "rgb(175, 73, 40)",
+              "countColor": "rgb(175, 73, 40)",
+              "dotColor": "rgb(217, 119, 87)"
+            },
+            "oldL6": false,
+            "dotCount": 1,
+            "countNodes": 1,
+            "collapse": {
+              "collapsed": true,
+              "stripPosition": "sticky",
+              "stripTop": "48px",
+              "stripRectTop": 48,
+              "headPosition": "sticky",
+              "headRectTop": 183,
+              "headToStrip": 0.2,
+              "stripH": 134.8
+            }
+          },
+          "problems": []
+        }
+      }
+    }
+  },
+  "pass": true
+}

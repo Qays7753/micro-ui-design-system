@@ -1,0 +1,24 @@
+
+> @micro/ds@0.1.0 build:standalone
+> vite build --config lab/vite.config.ts && node tools/build-standalone.mjs
+
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 695 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-BSVYJx-J.js
+[plugin vite:singlefile] Inlining: style-Dibn8kt4.css
+[plugin vite:singlefile] NOTE: asset not inlined: rubik-var-B1pdkv-F.woff2
+[plugin vite:singlefile] NOTE: asset not inlined: plex-arabic-400-LKaNGYxW.woff2
+[plugin vite:singlefile] NOTE: asset not inlined: plex-arabic-500-CI4p0xhr.woff2
+[plugin vite:singlefile] NOTE: asset not inlined: plex-arabic-600-l3E0dGFD.woff2
+computing gzip size...
+../node_modules/.lab-dist/plex-arabic-400-LKaNGYxW.woff2     48.55 kB
+../node_modules/.lab-dist/plex-arabic-500-CI4p0xhr.woff2     51.68 kB
+../node_modules/.lab-dist/plex-arabic-600-l3E0dGFD.woff2     52.14 kB
+../node_modules/.lab-dist/rubik-var-B1pdkv-F.woff2           56.40 kB
+../node_modules/.lab-dist/index.html                      1,248.97 kB │ gzip: 268.54 kB
+✓ built in 2.67s
+standalone: /home/z/my-project/previews/ds-lab/standalone.html

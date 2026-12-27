@@ -1,0 +1,229 @@
+{
+ "today": {
+  "screen": "today",
+  "scroller": {
+   "x": 0,
+   "y": 297,
+   "w": 360,
+   "h": 68
+  },
+  "rootH": 68,
+  "scrollLeft": 0,
+  "scrollWidth": 648,
+  "clientWidth": 360,
+  "tiles": [
+   {
+    "x": 272,
+    "w": 72,
+    "h": 68,
+    "label": "بيع",
+    "labelH": 20,
+    "labelLines": 1,
+    "peekLeft": 344,
+    "inside": true
+   },
+   {
+    "x": 192,
+    "w": 72,
+    "h": 66,
+    "label": "تحصيل",
+    "labelH": 20,
+    "labelLines": 1,
+    "peekLeft": 264,
+    "inside": true
+   },
+   {
+    "x": 112,
+    "w": 72,
+    "h": 66,
+    "label": "مصروف",
+    "labelH": 20,
+    "labelLines": 1,
+    "peekLeft": 184,
+    "inside": true
+   },
+   {
+    "x": 32,
+    "w": 72,
+    "h": 66,
+    "label": "طلب",
+    "labelH": 20,
+    "labelLines": 1,
+    "peekLeft": 104,
+    "inside": true
+   },
+   {
+    "x": -48,
+    "w": 72,
+    "h": 66,
+    "label": "سداد",
+    "labelH": 20,
+    "labelLines": 1,
+    "peekLeft": 24,
+    "inside": false
+   },
+   {
+    "x": -128,
+    "w": 72,
+    "h": 66,
+    "label": "سحب",
+    "labelH": 20,
+    "labelLines": 1,
+    "peekLeft": -56,
+    "inside": false
+   },
+   {
+    "x": -208,
+    "w": 72,
+    "h": 66,
+    "label": "إيداع",
+    "labelH": 20,
+    "labelLines": 1,
+    "peekLeft": -136,
+    "inside": false
+   },
+   {
+    "x": -288,
+    "w": 72,
+    "h": 66,
+    "label": "تحويل",
+    "labelH": 20,
+    "labelLines": 1,
+    "peekLeft": -216,
+    "inside": false
+   }
+  ],
+  "windowScrollY": 0,
+  "screenNow": "today",
+  "sheets": []
+ },
+ "hswipe": {
+  "before": {
+   "screen": "today",
+   "sheets": [],
+   "scrollY": 0,
+   "drawerScroll": 0
+  },
+  "after": {
+   "screen": "today",
+   "sheets": [],
+   "scrollY": 0,
+   "drawerScroll": -160
+  },
+  "scrolled": true,
+  "ok": true
+ },
+ "vswipe": {
+  "beforeY": 400,
+  "afterY": 619,
+  "ok": true
+ },
+ "back_restore": {
+  "drawerScroll": 0,
+  "ok": true
+ },
+ "sadad": {
+  "title": "تحصيل أو سداد",
+  "hasDirectionQ": false,
+  "hasTazamud": true
+ },
+ "finance": {
+  "screen": "finance",
+  "scroller": {
+   "x": 0,
+   "y": 288,
+   "w": 360,
+   "h": 68
+  },
+  "rootH": 68,
+  "scrollLeft": 0,
+  "scrollWidth": 648,
+  "clientWidth": 360,
+  "tiles": [
+   {
+    "x": 272,
+    "w": 72,
+    "h": 68,
+    "label": "بيع",
+    "labelH": 20,
+    "labelLines": 1,
+    "peekLeft": 344,
+    "inside": true
+   },
+   {
+    "x": 192,
+    "w": 72,
+    "h": 66,
+    "label": "تحصيل",
+    "labelH": 20,
+    "labelLines": 1,
+    "peekLeft": 264,
+    "inside": true
+   },
+   {
+    "x": 112,
+    "w": 72,
+    "h": 66,
+    "label": "مصروف",
+    "labelH": 20,
+    "labelLines": 1,
+    "peekLeft": 184,
+    "inside": true
+   },
+   {
+    "x": 32,
+    "w": 72,
+    "h": 66,
+    "label": "طلب",
+    "labelH": 20,
+    "labelLines": 1,
+    "peekLeft": 104,
+    "inside": true
+   },
+   {
+    "x": -48,
+    "w": 72,
+    "h": 66,
+    "label": "سداد",
+    "labelH": 20,
+    "labelLines": 1,
+    "peekLeft": 24,
+    "inside": false
+   },
+   {
+    "x": -128,
+    "w": 72,
+    "h": 66,
+    "label": "سحب",
+    "labelH": 20,
+    "labelLines": 1,
+    "peekLeft": -56,
+    "inside": false
+   },
+   {
+    "x": -208,
+    "w": 72,
+    "h": 66,
+    "label": "إيداع",
+    "labelH": 20,
+    "labelLines": 1,
+    "peekLeft": -136,
+    "inside": false
+   },
+   {
+    "x": -288,
+    "w": 72,
+    "h": 66,
+    "label": "تحويل",
+    "labelH": 20,
+    "labelLines": 1,
+    "peekLeft": -216,
+    "inside": false
+   }
+  ],
+  "windowScrollY": 0,
+  "screenNow": "finance",
+  "sheets": []
+ },
+ "pageerrors": []
+}

@@ -1,0 +1,4 @@
+PASS ds-layout/geometry/chromium | m21-m24 clean
+PASS ds-layout/geometry/webkit | m21-m24 clean
+total: 2 ok, 0 failed
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.

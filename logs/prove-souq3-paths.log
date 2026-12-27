@@ -1,0 +1,6 @@
+PASS design-standard-check/prove/bad | tools/ds-gates/fixtures/design-standard-check/bad -> exit 1 (expected 1); FAIL 13.20/physical-css | 1 موضعاً — styles.css:3: margin-left
+PASS design-standard-check/prove/clean | tools/ds-gates/fixtures/design-standard-check/clean -> exit 0 (expected 0)
+PASS design-standard-check/prove/subscreen | tools/ds-gates/fixtures/design-standard-check/subscreen -> exit 0 (expected 0)
+PASS design-standard-check/prove/guest | tools/ds-gates/fixtures/design-standard-check/guest -> exit 0 (expected 0)
+total: 4 ok, 0 failed
+PROVEN design-standard-check — fails on its violation fixture and passes the clean one

@@ -1,0 +1,6 @@
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+PASS ds-imports/legacy | zero imports from components/ shared/ previews/
+PASS ds-imports/self-contained | every relative import stays inside ds/
+PASS ds-imports/react-dom | no react-dom in component files
+PASS ds-imports/deep | icons and fonts via their indexes, components via folder indexes
+total: 4 ok, 0 failed

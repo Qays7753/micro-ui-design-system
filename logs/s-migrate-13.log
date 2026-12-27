@@ -1,0 +1,9 @@
+usage: design-standard-check.py [-h] [--target TARGET] [--prove] [--out OUT]
+                                [--engine {both,chromium,webkit}]
+                                [--mode {lab,sim}]
+                                [--views {catalog,compose} [{catalog,compose} ...]]
+                                [--widths WIDTHS]
+                                [--roles {owner,driver,supplier,reviewer,guest} [{owner,driver,supplier,reviewer,guest} ...]]
+                                [--screens SCREENS] [--sim-dist SIM_DIST]
+                                [--list]
+design-standard-check.py: error: unrecognized arguments: finance orders

@@ -1,0 +1,55 @@
+/*
+ * MovementRow.css — BATCH2-SPECS §2.1 on the ObjectRow anatomy. Every
+ * value is a token reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+/* The row rides ObjectRow's own classes (mds-object-row) for the anatomy,
+   the baselines and the press treatment; only the movement specifics live
+   here. The mark: the movement icon 24 on the entity surface (§2.1).
+   The loading state (§0.2 item 1) reuses the same anatomy classes —
+   ObjectRow.css carries the whole layout once. */
+/* The party's real EntityMark (A7 `mark`†) keeps its shrink guard. */
+.mds-movement-row .mds-entity-mark {
+  flex-shrink: 0;
+}
+
+/* C5 (owner decision 2026-12-13, DIAGNOSIS #62): the movement icon is
+   information — it rides bare, NO EntityMark around it, size 20 in
+   text-secondary. The icon carries no state of its own (the row's own
+   press paints); it only names the direction the text doesn't spell
+   out at a glance. */
+.mds-movement-row-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-movement-row--disabled .mds-movement-row-icon {
+  color: var(--mds-color-disabled-fg);
+}
+
+/* Loading end block (VISUAL-REVIEW-B item 6): the % skeleton inside the
+   content-sized end span collapsed to 0 (only the 44 mark rendered).
+   The block sizes to the real amount shape (23.10) — a percentage of
+   the row, no raw px. */
+.mds-movement-row--loading .mds-object-row-end {
+  inline-size: 30%;
+}
+
+/* القرار 75(أ) — the divider lead this row hands its list surface: the
+   bare icon lead (20 + its gap, the row-divider-inset token pair's icon
+   value) is the default; the mark lead composes the 44 half below. The
+   line starts at the text's own start, never under the icon. */
+.mds-movement-row {
+  --mds-row-divider-lead: calc(
+    var(--mds-layout-row-divider-inset-20) + var(--mds-layout-row-gap)
+  );
+}
+
+/* A7 (mark) + 75(أ): the party's EntityMark leads — the divider lead
+   follows the 44 mark + its gap. */
+.mds-movement-row--with-mark {
+  --mds-row-divider-lead: calc(
+    var(--mds-layout-row-divider-inset-44) + var(--mds-layout-row-gap)
+  );
+}

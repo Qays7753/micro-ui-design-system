@@ -1,0 +1,6 @@
+vw=360 docW=360 scrollX=0
+  {'l': 308, 'rgt': 340, 'w': 32, 'sw': 34, 'scrollOf': True, 'tag': 'SPAN.mds-project-switcher-mark', 'text': ''}
+  {'l': 255, 'rgt': 300, 'w': 45, 'sw': 118, 'scrollOf': True, 'tag': 'SPAN.mds-project-switcher-name', 'text': 'يزن القضاة'}
+  {'l': 181, 'rgt': 243, 'w': 62, 'sw': 108, 'scrollOf': True, 'tag': 'SPAN.mds-context-bar-name', 'text': 'السائقون'}
+  {'l': 154, 'rgt': 255, 'w': 101, 'sw': 355, 'scrollOf': True, 'tag': 'SPAN.mds-object-row-title', 'text': 'سائد الحوراني\xa0·\xa0السائق 1055'}
+  {'l': 154, 'rgt': 255, 'w': 101, 'sw': 323, 'scrollOf': True, 'tag': 'SPAN.mds-object-row-title', 'text': 'عمر الزعبي\xa0·\xa0السائق 1042'}

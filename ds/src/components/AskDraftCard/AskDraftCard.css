@@ -1,0 +1,439 @@
+/*
+ * AskDraftCard.css — MICRO-ASK-CHAT-1.0 §5 (decision 84's first new
+ * component). Every value rides a token; no raw hex/px/ms
+ * (ds-raw-values).
+ */
+
+/* §5.1 — the surface: color.surface, border.field in border-field,
+   radius.lg, padding 16, NO shadow. §5.7: the appear rides duration.md
+   (opacity + an 8 shift). */
+.mds-ask-draft-card {
+  display: block;
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-field) solid var(--mds-color-border-field);
+  border-radius: var(--mds-radius-lg);
+  padding: var(--mds-space-16);
+  box-sizing: border-box;
+  animation: mds-ask-draft-appear var(--mds-motion-duration-md) var(--mds-motion-ease-micro) both;
+}
+
+@keyframes mds-ask-draft-appear {
+  from {
+    opacity: 0;
+    transform: translateY(var(--mds-space-8));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* §5.7: pending↔editing swaps the content through the presence channel
+   — the card never jumps from its place (the standard presence rule
+   carries the transition; the block below only keys it per view). */
+.mds-ask-draft-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-12);
+}
+
+/* The header: the icon 20, the title label-strong, StatusBadge at the
+   end (§5.1). */
+.mds-ask-draft-header {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-button-icon-gap);
+}
+
+.mds-ask-draft-header-icon {
+  display: inline-flex;
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-ask-draft-title {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  color: var(--mds-color-text-primary);
+}
+
+/* The ONE prominent value (§5.1): the amount through Money (size lg —
+   the hero 40 of §5.1 awaits Money's own cascade fix, DIAGNOSIS item
+   193; the switch is one line in the tsx), or the text in
+   title-section up to two lines. §5.7: a value changed after an edit
+   flashes (motion.value.flash) on the value ALONE. */
+.mds-ask-draft-value--text {
+  max-inline-size: 100%;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.mds-ask-draft-value--flash {
+  animation: mds-value-flash var(--mds-motion-value-flash) ease-out;
+}
+
+/* The irreversible warning line (§5.5) and the problem line (§5.3 —
+   NO shake, the line simply appears). */
+.mds-ask-draft-warning,
+.mds-ask-draft-problem {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  margin: 0;
+}
+
+.mds-ask-draft-warning {
+  color: var(--mds-color-status-problem-fg);
+}
+
+.mds-ask-draft-problem {
+  color: var(--mds-color-status-problem-fg);
+  background-color: var(--mds-color-status-problem-bg);
+  border-radius: var(--mds-radius-md);
+  padding: var(--mds-space-8) var(--mds-space-12);
+}
+
+/* The unknown/offline notes (§5.3) — «لم يُحفظ» is NEVER shown before
+   the check; the lines carry their own words. */
+.mds-ask-draft-note {
+  margin: 0;
+  color: var(--mds-color-text-secondary);
+  background-color: var(--mds-color-surface-well);
+  border-radius: var(--mds-radius-md);
+  padding: var(--mds-space-8) var(--mds-space-12);
+}
+
+/* §5.1 — the rows: the label type.label text-secondary at the start,
+   the value body-strong at the end (wrapping, never truncating); the
+   reading height 40 falls out of the metrics (the body-strong line 24
+   + 8×2 padding) and the pressed row grows to 48 (12×2) — never an
+   invented number; line-table between. */
+.mds-ask-draft-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.mds-ask-draft-row {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  padding-block: var(--mds-space-8);
+  border: none;
+  background-color: transparent;
+  text-align: start;
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  color: inherit;
+}
+
+button.mds-ask-draft-row:active,
+button.mds-ask-draft-row[data-pressed] {
+  padding-block: var(--mds-space-12);
+  /* 23.2: the press answers in the checked channels too — a neutral
+     pressed tint on the row (the height growth alone is geometry). */
+  background-color: var(--mds-color-surface-pressed);
+}
+
+button.mds-ask-draft-row:disabled,
+button.mds-ask-draft-row:disabled .mds-ask-draft-row-label,
+button.mds-ask-draft-row:disabled .mds-ask-draft-row-caption,
+button.mds-ask-draft-row:disabled .mds-ask-draft-row-value,
+button.mds-ask-draft-row:disabled .mds-ask-draft-row-icon,
+button.mds-ask-draft-row:disabled .mds-ask-draft-row-missing-note,
+button.mds-ask-draft-row:disabled .mds-ask-draft-row-result {
+  /* 23.2 (ds-states): the disabled row dims through the cascade — the
+     row's own painted words and icons carry explicit colors, so the
+     disabled pair must reach them (the app disables a row's tool while
+     the card is saving — §5.3's «لا شيء يُضغط»). */
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-ask-draft-row + .mds-ask-draft-row,
+.mds-ask-draft-rows > .mds-ask-draft-row + .mds-ask-draft-row {
+  border-block-start: var(--mds-border-hairline) solid var(--mds-color-line-table);
+}
+
+.mds-ask-draft-row-words {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-2);
+}
+
+.mds-ask-draft-row-label {
+  color: var(--mds-color-text-secondary);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: var(--mds-type-label-weight);
+}
+
+.mds-ask-draft-row--item .mds-ask-draft-row-label {
+  color: var(--mds-color-text-primary);
+  font-size: var(--mds-type-body-strong-size);
+  line-height: var(--mds-type-body-strong-line);
+  font-weight: var(--mds-type-body-strong-weight);
+}
+
+.mds-ask-draft-row-caption {
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-ask-draft-row-icon {
+  display: inline-flex;
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-ask-draft-row-value {
+  flex: 0 1 auto;
+  max-inline-size: 60%;
+  overflow-wrap: anywhere;
+  color: var(--mds-color-text-primary);
+  text-align: end;
+}
+
+/* §5.2 — the MISSING row: the whole row status-waiting-bg from edge to
+   edge with «اختر» + the arrow; the word always rides the color.
+   187 (الوكيل الخامس، أمر الجزء 1 البند 2): edge to edge means the
+   CARD's edges — the row's own 100% width plus these two negative
+   margins shifts the box toward the start side (RTL: it reaches the
+   card's start edge but stops 32 short at the end edge), so the
+   missing row stretches instead (width auto — the flex row's stretch
+   PLUS the negative margins spans exactly edge to edge), and the
+   color carries NO rounding of its own (بلا استدارة، §5.2/SPEC F2):
+   the flat band runs into the card's own walls. */
+.mds-ask-draft-row--missing {
+  background-color: var(--mds-color-status-waiting-bg);
+  margin-inline: calc(-1 * var(--mds-space-16));
+  width: auto;
+  padding-inline: var(--mds-space-16);
+}
+
+.mds-ask-draft-row--missing .mds-ask-draft-row-label {
+  color: var(--mds-color-text-primary);
+}
+
+.mds-ask-draft-row-missing-note {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  flex: none;
+  color: var(--mds-color-status-waiting-fg);
+}
+
+/* §5.2 — the UNCERTAIN row: the value shows with «تأكّد منه» in
+   status-waiting-fg under it (confirming means agreeing with it). */
+.mds-ask-draft-row-uncertain-note {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--mds-space-2);
+}
+
+.mds-ask-draft-row--uncertain .mds-ask-draft-row-value {
+  text-align: start;
+  max-inline-size: none;
+}
+
+.mds-ask-draft-confirm-note {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  color: var(--mds-color-status-waiting-fg);
+}
+
+/* §5.6 — the item rows' own results (the partial save): every row with
+   its own outcome, a word with the color always. */
+.mds-ask-draft-row-result {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  flex: none;
+}
+
+.mds-ask-draft-row-result--saved {
+  color: var(--mds-color-status-done-fg);
+}
+
+.mds-ask-draft-row-result--failed {
+  color: var(--mds-color-status-problem-fg);
+}
+
+/* The «كل التفاصيل ({count})» fold row. */
+.mds-ask-draft-row--all .mds-ask-draft-row-label {
+  color: var(--mds-color-brand-text);
+}
+
+/* §5.1 — the actions: «تأكيد» primary md at the card's FULL width, and
+   the two text buttons 48 equal widths under it. */
+.mds-ask-draft-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+}
+
+.mds-ask-draft-primary {
+  width: 100%;
+}
+
+.mds-ask-draft-secondaries {
+  display: flex;
+  gap: var(--mds-space-8);
+}
+
+.mds-ask-draft-secondaries > * {
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+
+.mds-ask-draft-back {
+  align-self: center;
+}
+
+/* §5.4 — the receipt: size.row-with-mark (72) high, the mark 32, the
+   title + amount body-strong, the sub-line under, and the trailing
+   action at the end. The saved receipt enters through
+   presence.reflow with the mark's check-draw; the gray receipts carry
+   their neutral marks. */
+.mds-ask-draft-card--receipt {
+  padding: 0;
+  border-color: var(--mds-color-surface-edge);
+  animation: mds-ask-draft-refold var(--mds-motion-presence-reflow) var(--mds-motion-ease-micro) both;
+}
+
+@keyframes mds-ask-draft-refold {
+  from {
+    opacity: 0;
+    transform: scaleY(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.mds-ask-draft-receipt {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-8);
+  min-block-size: var(--mds-size-row-with-mark);
+  padding: var(--mds-space-8) var(--mds-space-16);
+}
+
+.mds-ask-draft-receipt-body {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-12);
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-align: start;
+  font: inherit;
+  color: inherit;
+  border-radius: var(--mds-radius-md);
+}
+
+.mds-ask-draft-receipt-body:active,
+.mds-ask-draft-receipt-body[data-pressed] {
+  /* 23.2: the receipt's press answers (it opens the motion). */
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-ask-draft-receipt-body:disabled,
+.mds-ask-draft-receipt-body:disabled .mds-ask-draft-receipt-title,
+.mds-ask-draft-receipt-body:disabled .mds-ask-draft-receipt-value,
+.mds-ask-draft-receipt-body:disabled .mds-ask-draft-receipt-note {
+  /* 23.2 (ds-states): the disabled receipt dims through the cascade
+     too — its words carry their own colors (the motion it opens is
+     gone; the gray says so in the checked channels). */
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-ask-draft-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--mds-size-receipt-mark);
+  block-size: var(--mds-size-receipt-mark);
+  flex: none;
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-surface-well);
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-ask-draft-mark--done {
+  background-color: var(--mds-color-status-done-bg);
+  color: var(--mds-color-status-done-fg);
+  animation: mds-ask-draft-check-draw var(--mds-motion-check-draw) ease-out both;
+}
+
+@keyframes mds-ask-draft-check-draw {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.mds-ask-draft-receipt-words {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-inline-size: 0;
+  flex: 1 1 auto;
+}
+
+.mds-ask-draft-receipt-title {
+  color: var(--mds-color-text-primary);
+}
+
+.mds-ask-draft-receipt-value {
+  color: var(--mds-color-text-primary);
+}
+
+.mds-ask-draft-receipt-note {
+  color: var(--mds-color-text-secondary);
+}
+
+/* DIAGNOSIS 209 (الوكيل الخامس): the body rides the standard presence
+   channel (data-ds-presence='entering'), and that channel under reduced
+   motion only SHORTENS the fade to xs — it never stops it, so the card
+   painted a 0.12s moving fade under «تقليل الحركة» (9 violations per
+   engine in ds-motion, the only gate exception being AskThinking alone).
+   The owner decision: both channels stop the body's motion entirely —
+   the card appears complete at once, as Sheet and Toast already do (the
+   First's own fix pattern). The card/root rules below were already
+   stopped; the body was the one riding the presence channel. */
+[data-ds-motion-reduced='true'] .mds-ask-draft-body {
+  animation: none;
+}
+
+/* BRIEF 23.14: reduced motion — everything fades or lands at once. */
+@media (prefers-reduced-motion: reduce) {
+  .mds-ask-draft-body {
+    animation: none;
+  }
+
+  .mds-ask-draft-card {
+    animation: none;
+  }
+
+  .mds-ask-draft-card--receipt {
+    animation: none;
+  }
+
+  .mds-ask-draft-mark--done {
+    animation: none;
+  }
+
+  .mds-ask-draft-value--flash {
+    animation: none;
+  }
+}
