@@ -19915,8 +19915,14 @@ function x4({
             className: ["mds-agenda-list-scroll", N ? "mds-agenda-list-scroll--scrolls" : ""].filter(Boolean).join(" "),
             ref: v,
             onScroll: k,
-            children: x.map((b) => /* @__PURE__ */ d("div", { className: "mds-agenda-list-group", "data-agenda-date": b.label, children: [
-              /* @__PURE__ */ t("h4", { className: "mds-agenda-list-heading", children: /* @__PURE__ */ d("span", { children: [
+            children: x.map((b) => /* @__PURE__ */ d("div", { className: "mds-agenda-list-group", "data-agenda-date": b.date ?? b.label, children: [
+              b.count !== void 0 ? /* @__PURE__ */ d("h4", { className: "mds-agenda-list-heading mds-agenda-list-heading--day", children: [
+                b.today ? /* @__PURE__ */ t("i", { className: "mds-agenda-list-heading-dot", "aria-hidden": "true" }) : null,
+                /* @__PURE__ */ d("span", { children: [
+                  b.today ? /* @__PURE__ */ t("span", { className: "mds-agenda-list-hl", children: b.label }) : pe({ text: b.label }),
+                  b.count ? /* @__PURE__ */ t("span", { className: "mds-agenda-list-count mds-type-caption", children: b.count }) : null
+                ] })
+              ] }) : /* @__PURE__ */ t("h4", { className: "mds-agenda-list-heading", children: /* @__PURE__ */ d("span", { children: [
                 typeof b.label == "string" && o && b.label.startsWith(o) ? /* @__PURE__ */ d(ee, { children: [
                   /* @__PURE__ */ t("span", { className: "mds-agenda-list-hl", children: o }),
                   pe({ text: b.label.slice(o.length) })
@@ -19938,6 +19944,7 @@ function x4({
                   wt,
                   {
                     label: w.label,
+                    labelEnd: w.labelEnd,
                     caption: w.caption,
                     value: w.time ? /* @__PURE__ */ t("span", { className: "mds-agenda-list-time", children: pe({ text: w.time }) }) : void 0,
                     layout: "share",
