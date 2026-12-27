@@ -303,8 +303,10 @@ button.mds-ask-draft-row:disabled .mds-ask-draft-row-result {
   min-inline-size: 0;
 }
 
+/* النموذج (.b2 .b width:100%): زر التراجع عن التعديل الوحيد بعرض
+   البطاقة كالثانويات المتساويات — لا زرًا قصيرًا في الوسط. */
 .mds-ask-draft-back {
-  align-self: center;
+  inline-size: 100%;
 }
 
 /* §5.4 — the receipt: size.row-with-mark (72) high, the mark 32, the
