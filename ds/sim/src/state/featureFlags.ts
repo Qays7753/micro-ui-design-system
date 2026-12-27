@@ -77,7 +77,7 @@ export const SEARCH_NEXT_READY = false;
  * على main: لا مدخل يصل إليها؛ الإدخال للقياس ‎?panel=<id> وحده
  * وهو مطفأ معه.
  */
-export const PANEL_NEXT_READY = false;
+export const PANEL_NEXT_READY = true;
 
 /**
  * «أرقام مشروعك» القادمة (أمر المالك 27/12/2026 — الجزء 1): لوحة
