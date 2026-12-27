@@ -413,16 +413,9 @@ button.mds-ask-draft-row:disabled .mds-ask-draft-row-result {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  column-gap: var(--mds-space-4);
-  min-inline-size: 0;
-}
-
-/* §5.4/النموذج (.rc b): العنوان والمبلغ سطر واحد — والسياق سطر ثانٍ،
-   فالإيصال 72 (size.row-with-mark أرضية) كما في الرحلة. */
-.mds-ask-draft-receipt-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
+  /* column-gap هنا فجوة صف flex لا أعمدة متعددة — تعطيل السطر بنمط
+     الملف نفسه (AskAnswer وAskPanel قبله). */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
   column-gap: var(--mds-space-4);
   min-inline-size: 0;
 }
