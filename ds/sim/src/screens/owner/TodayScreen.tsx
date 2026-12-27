@@ -32,13 +32,13 @@ import {
 import { useSim, useSimDispatch } from '../../state/store';
 import { absenceDaysOf, isAbsence, weeklyReminderDue } from '../../state/review';
 import {
-  ContextBarShell,
   QuoteExpiry,
   QuickActionsDrawer,
   moneyText, dinarText,
   todayNeedsAfterManag,
   projectView,
 } from '../parts';
+import { SearchNextHost } from '../search/SearchNext';
 import { DEBT_KIND_WORDS, FUNDS, SIM_TODAY, debtAgeWord, fundBalance, orderStatusOf, totalBalance } from '../../data';
 import { dateDisplay, time12, moneyBandOf } from '../../format';
 import { NOW_SECTIONS } from '../../texts';
@@ -202,11 +202,10 @@ export function TodayScreen() {
   const SHORTCUTS_READY = true;
 
   return (
-    <div className="sim-screen" data-sim-screen-body="today">
-      {/* MAIN-SCREENS 1.2/2.1: الشريط الرئيسي (مربع الحساب يملأ البداية)،
-          ولا PageHeader — اسم الشاشة في مربع الشريط (القرار 39) وهو h1
-          الوحيد. */}
-      <ContextBarShell variant="main" />
+    /* الجزء 2 (البحث الجديد — أمر المالك 27/12): المضيف يرسم الشكل
+       القائم نفسه خلف SEARCH_NEXT_READY=false، وPageSearch عند فتحه —
+       الشريط الرئيسي انتقل إلى المضيف (سطر الربط هذا وحده). */
+    <SearchNextHost screen="today">
       <div className="sim-screen__body">
         {/* الجزء 3 — بطاقة العودة بعد الانقطاع (R-6): أول الصفحة، جملة
             المحايدة الوحيدة عن الغياب (r.absence_intro) وزر «ابدأ» يفتح
@@ -571,6 +570,6 @@ export function TodayScreen() {
           )}
         </Section>
       </div>
-    </div>
+    </SearchNextHost>
   );
 }

@@ -25,6 +25,10 @@ vi.mock('../../state/featureFlags', () => ({
   MONEY_NEXT_READY: false,
   PANEL_NEXT_READY: false,
   MARKET_NEXT_READY: true,
+  /* مفتاحا الرابع الجديدان (جولة البحث 27/12) — مطفأان في هذه
+     الجولة كما على main. */
+  SEARCH_NEXT_READY: false,
+  NOTIFY_ORDERS_NEXT_READY: false,
 }));
 
 afterEach(cleanup);

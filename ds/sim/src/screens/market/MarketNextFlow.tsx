@@ -30,6 +30,8 @@ import { AskButton, BackIcon, GuestShell, SegmentedControl } from '@micro/ds';
 import type { SegmentOption } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell } from '../parts';
+import { SearchNextGuest, SearchNextHost } from '../search/SearchNext';
+import { SEARCH_NEXT_READY } from '../../state/featureFlags';
 import { guestMarkRef } from '../../motion/logoRefs';
 import { useScrollRestore } from '../../motion/scrollRestore';
 import { useScreenPinned } from '../../motion/screenPresence';
@@ -129,13 +131,8 @@ export function MarketNextFlow({ guest = false }: { guest?: boolean }) {
          * (L7/Y3)، ومبدّل «السوق / دليل السائقين» (استثناء مكتوب يبقى)،
          * وبحث المحتوى أول الجسم (القرار 40 — في MarketNextHomeBody)،
          * ومرساة الشعار الساكن للبوابة (R6 §4). */
-        return (
-          <GuestShell
-            className="sim-screen sim-screen--guest"
-            data-sim-screen-body="market"
-            /* MICRO-R6 §4: مرساة فتح الزائر — شعار الشريط الساكن. */
-            markRef={guestMarkRef}
-          >
+        const guestHome = (
+          <>
             <h1 className="sim-entity-title sim-guest-h1">{MK.market}</h1>
             <div className="sim-guest-seg" data-market-switch-exception="دليل السائقين — خارج مواصفة السوق، يبقى حتى جولته">
               <SegmentedControl
@@ -152,11 +149,38 @@ export function MarketNextFlow({ guest = false }: { guest?: boolean }) {
               <HomeRestore resetOnEnter={stack.forward} enabled={!pinned} />
               <MarketNextHomeBody onNavigate={onNavigate} />
             </div>
+          </>
+        );
+        /* الجزء 2 (البحث الجديد — أمر المالك 27/12): بحث الزائر حقه تحت
+         * الشريط يصعد 60 إلى مكانه (§8) خلف SEARCH_NEXT_READY وحده. */
+        if (SEARCH_NEXT_READY) {
+          return <SearchNextGuest screen="market">{guestHome}</SearchNextGuest>;
+        }
+        return (
+          <GuestShell
+            className="sim-screen sim-screen--guest"
+            data-sim-screen-body="market"
+            /* MICRO-R6 §4: مرساة فتح الزائر — شعار الشريط الساكن. */
+            markRef={guestMarkRef}
+          >
+            {guestHome}
           </GuestShell>
         );
       }
       /* الرئيسية: شريط السوق الرئيسي نفسه (مربع البحث تحت الشريط كما
-       * اليوم) ثم جسم 1.2. */
+       * اليوم) ثم جسم 1.2 — والبحث الجديد خلف مفتاحه في المضيف (أمر
+       * المالك 27/12 الجزء 2: لا تعدَّل ملفات MarketNextHome إلا
+       * الربط، وهذا ملف الربط). */
+      if (SEARCH_NEXT_READY) {
+        return (
+          <SearchNextHost screen="market">
+            <div className="sim-screen__body" data-sim-screen-body="marketNext-home">
+              <HomeRestore resetOnEnter={stack.forward} enabled={!pinned} />
+              <MarketNextHomeBody onNavigate={onNavigate} />
+            </div>
+          </SearchNextHost>
+        );
+      }
       return (
         <>
           <ContextBarShell variant="main" />
