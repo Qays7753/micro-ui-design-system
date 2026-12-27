@@ -45,7 +45,9 @@ import { useSim, useSimDispatch } from '../../state/store';
 import { PROJECTS } from '../../data/workspace';
 import { PERSON_OF_ROLE, ROLE_CAPTIONS } from '../AccountPanel';
 import { StartFlow } from '../start/StartFlow';
-import { useEffect, useState } from 'react';
+import { HelpScreen } from '../help/HelpScreen';
+import { InstallSheet } from '../help/InstallSheet';
+import { useEffect, useRef, useState } from 'react';
 import { Sheet } from '@micro/ds';
 import { AccountPanel } from './AccountPanel';
 import optionProject from '../start/art/option-project.svg?raw';
@@ -192,40 +194,36 @@ function PanelSection({ title }: { title: string }) {
  *  ui/accountPanel (نفس إجراء زر القائمة فجسر رجوع الهاتف يبقى). */
 function K01Body({
   onClose,
-  onNavigate,
   initial,
-  onPage,
 }: {
   onClose?: () => void;
-  /** فتح صف شاشته (القياس: setPage؛ الحي: الربط في الجزء 3). */
-  onNavigate?: (id: string) => void;
   /** الحالة الابتدائية للقياس (‎?panel=k03/k04). */
   initial?: 'k03' | 'k04';
-  /** الصفحة المفتوحة من المضيف (القياس يمرر setPage) — والحية
-      تحملها بنفسها فلا يمرر شيء. */
-  onPage?: (id: string | null) => void;
 }) {
   const dispatch = useSimDispatch();
-  const { amountsHidden, project, role, photos } = useSim();
+  const { amountsHidden, project, role, photos, ui } = useSim();
   const current = PROJECTS.find((pr) => pr.id === project) ?? PROJECTS[0]!;
   const person = PERSON_OF_ROLE[role ?? 'owner']?.name ?? 'مها الفايز';
   const caption = ROLE_CAPTIONS[role ?? 'owner'] ?? 'مالك';
   /** K03: قسم «مشاريعي وأعمالي» مفتوح — قائمة تبديل المشروع في مكانه.
    *  K04: ورقة «صورة المشروع» مفتوحة فوق القائمة. الصفحات الفرعية
-   *  (k05..k10) حالة الجسم نفسها فيلحى الحي والقياس سويًا، والرجوع
-   *  يعيد إلى المكان نفسه في القائمة (اللوحة محملة مخفية). */
+   *  (k05..k10) في الحالة (ui.panelPage) للحي والقياس سويًا — الجسر
+   *  يغلق الطبقة بالرجوع قبل اللوحة، والعودة تعيد القائمة في موضعها. */
   const projectsOpen = initial === 'k03';
   const [photoOpen, setPhotoOpen] = useState(initial === 'k04');
-  const [ownPage, setOwnPage] = useState<string | null>(null);
-  const page = onPage !== undefined ? onPage : ownPage;
-  const openPage = (id: string) => {
-    if (onNavigate) onNavigate(id);
-    else setOwnPage(id);
-  };
-  const closePage = () => {
-    if (onNavigate) onNavigate(null as unknown as string);
-    else setOwnPage(null);
-  };
+  const page = ui.panelPage;
+  const openPage = (id: string) => dispatch({ type: 'ui/panelPage', id });
+  const closePage = () => dispatch({ type: 'ui/panelPage', id: null });
+  /** موضع التمرير: يحفظ عند الإخفاء أو الإغلاق ويستعاد عند الفتح —
+      رجوع الهاتف من شاشة فُتحت من القائمة يعيدها في الموضع نفسه. */
+  const scrollRef = useRef(0);
+  const shellRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (ui.accountPanel && !page) {
+      const el = shellRef.current?.querySelector('.sim-apanel');
+      if (el) el.scrollTop = scrollRef.current;
+    }
+  }, [ui.accountPanel, page]);
   /* ألوان دوائر المجموعات من الرموز (النموذج K01): مرجاني للمشروع،
      داكن للحساب، أزرق رمادي للتطبيق. */
   const CIRCLE = {
@@ -233,10 +231,17 @@ function K01Body({
     account: 'var(--mds-color-brand-anchor)',
     app: 'var(--mds-color-brand-data)',
   };
-  const hideShell = onPage === undefined && page !== null;
+  const hideShell = page !== null;
   return (
     <>
-      <div className={hideShell ? 'sim-apanel-hidden' : undefined}>
+      <div
+        ref={shellRef}
+        className={hideShell ? 'sim-apanel-hidden' : undefined}
+        onScrollCapture={(e) => {
+          const t = e.target as HTMLElement;
+          if (t.classList.contains('sim-apanel')) scrollRef.current = t.scrollTop;
+        }}
+      >
       <AccountPanel label="حسابي">
         <div className="sim-apanel-pad">
           {/* الرأس: «حسابي» 22 بداية الاتجاه والإغلاق نهايته. */}
@@ -343,7 +348,7 @@ function K01Body({
                   line="الاسم والصورة"
                   circleBg={CIRCLE.project}
                   icon={<NavMarketIcon size={20} weight="fill" />}
-                  onPress={() => setPhotoOpen(true)}
+                  onPress={() => openPage('k08')}
                 />
                 <PanelRow
                   title="أدواتي"
@@ -404,7 +409,7 @@ function K01Body({
                   {role === 'supplier' ? 'مغلقة' : 'تعمل'}
                 </span>
               }
-              onPress={onNavigate ? () => onNavigate('k09') : undefined}
+              onPress={() => openPage('k09')}
             />
             {/* مداخل الثالث (أمر المالك): «نزّل مايكرو» ورقة install
                 والصف يخفى في التطبيق المثبّت (standalone)، و«المساعدة»
@@ -417,10 +422,7 @@ function K01Body({
                 line="ليفتح مثل أي تطبيق"
                 circleBg={CIRCLE.app}
                 icon={<InstallFillIcon size={20} />}
-                onPress={() => {
-                  dispatch({ type: 'ui/openSheet', id: 'install' });
-                  dispatch({ type: 'ui/accountPanel', open: false });
-                }}
+                onPress={() => openPage('install')}
               />
             )}
             <PanelRow
@@ -428,10 +430,7 @@ function K01Body({
               line="أسئلة شائعة، وتواصل معنا"
               circleBg={CIRCLE.app}
               icon={<HelpFillIcon size={20} />}
-              onPress={() => {
-                dispatch({ type: 'ui/navigate', screen: 'help', kind: 'forward' });
-                dispatch({ type: 'ui/accountPanel', open: false });
-              }}
+              onPress={() => openPage('help')}
             />
             <PanelRow
               title="عن مايكرو"
@@ -495,9 +494,10 @@ function K01Body({
       </Sheet>
       ) : null}
       </div>
-      {/* الحي: الصفحات الفرعية داخل الجسم — والقياس يرسمها مضيفه.
-          الرجوع يعيد إلى المكان نفسه في القائمة. */}
-      {onPage === undefined && page ? (
+      {/* الطبقات داخل الجسم دائمًا (قياسًا وحيًا) — الرجوع زر
+          الشاشة يعيد إلى المكان نفسه، ورجوع الهاتف يغلق الطبقة ثم
+          اللوحة (سطر الجسر المتفق معه). */}
+      {page ? (
         <>
           {page === 'k05' ? <K05 onBack={closePage} /> : null}
           {page === 'k06' ? <K06 onBack={closePage} /> : null}
@@ -505,6 +505,19 @@ function K01Body({
           {page === 'k08' ? <K08 onBack={closePage} /> : null}
           {page === 'k09' ? <K09 onBack={closePage} /> : null}
           {page === 'k10' ? <K10 onBack={closePage} /> : null}
+          {/* الثالث: المساعدة ونزّل مايكرو كطبقتين داخل القائمة —
+              رجوع الهاتف يعيد القائمة (فرع panelPage في الجسر) بلا
+              مساس بتوازن الجسر الداخلي. */}
+          {page === 'help' ? (
+            <div className="sim-apanel-layer" role="region" aria-label="المساعدة">
+              <HelpScreen />
+            </div>
+          ) : null}
+          {page === 'install' ? (
+            <div className="sim-apanel-layer" role="region" aria-label="نزّل مايكرو على هاتفك">
+              <InstallSheet onDismiss={closePage} />
+            </div>
+          ) : null}
         </>
       ) : null}
     </>
@@ -514,8 +527,13 @@ function K01Body({
 /** K01 الحي: اللوحة نفسها فوق الشاشة الحية — بلا خلفية قياس. */
 export function SidePanelLive() {
   const { ui } = useSim();
-  if (!ui.accountPanel) return null;
-  return <K01Body />;
+  /* مركّب دائمًا (مخفي عند الإغلاق): موضع التمرير يبقى في DOM —
+     رجوع الهاتف يعيد القائمة في الموضع نفسه. */
+  return (
+    <div style={ui.accountPanel ? undefined : { display: 'none' }} aria-hidden={!ui.accountPanel}>
+      <K01Body />
+    </div>
+  );
 }
 
 /** K01/K02 للقياس: اللسان مفتوح على شاشة اليوم، وK02 حالته
@@ -523,7 +541,6 @@ export function SidePanelLive() {
  *  شاشته (k05..k10) والرجوع يعيد إلى اللوحة في المكان نفسه —
  *  اللوحة تبقى محملة مخفية فلا يفقد التمرير مكانه. */
 function K01Measure({ variant }: { variant?: 'k02' | 'k03' | 'k04' }) {
-  const [page, setPage] = useState<string | null>(null);
   const dispatch = useSimDispatch();
   useEffect(() => {
     if (variant === 'k02') dispatch({ type: 'amountsHidden/set', hidden: true });
@@ -532,15 +549,8 @@ function K01Measure({ variant }: { variant?: 'k02' | 'k03' | 'k04' }) {
     <div className="sim-pscreen">
       {/* الخلفية: شاشة اليوم (النموذج: بنية J07 نفسها). */}
       <StartFlow startScreen="firstOpen" />
-      <div className={page ? 'sim-apanel-hidden' : ''}>
-        <K01Body onNavigate={setPage} initial={variant === 'k03' || variant === 'k04' ? variant : undefined} />
-      </div>
-      {page === 'k05' ? <K05 onBack={() => setPage(null)} /> : null}
-      {page === 'k06' ? <K06 onBack={() => setPage(null)} /> : null}
-      {page === 'k07' ? <K07 onBack={() => setPage(null)} /> : null}
-      {page === 'k08' ? <K08 onBack={() => setPage(null)} /> : null}
-      {page === 'k09' ? <K09 onBack={() => setPage(null)} /> : null}
-      {page === 'k10' ? <K10 onBack={() => setPage(null)} /> : null}
+      {/* الطبقات داخل K01Body من الحالة — القياس والحي نفس الطريق. */}
+      <K01Body initial={variant === 'k03' || variant === 'k04' ? variant : undefined} />
     </div>
   );
 }
@@ -552,7 +562,7 @@ function K01Measure({ variant }: { variant?: 'k02' | 'k03' | 'k04' }) {
  *  بطاقتان عند 160 h88 و260 h192، والصفوف بحشو 16). */
 function K05({ onBack }: { onBack: () => void }) {
   const dispatch = useSimDispatch();
-  const { photos } = useSim();
+  const { photos, role } = useSim();
   return (
     <SubPage title="معلوماتي">
       <SubPageBack onBack={onBack} />
@@ -572,7 +582,7 @@ function K05({ onBack }: { onBack: () => void }) {
               {photos?.person ? (
                 <img src={photos.person} alt="" width={56} height={56} />
               ) : (
-                <span className="sim-apanel-avatar-art" dangerouslySetInnerHTML={{ __html: optionProject }} />
+                <span className="sim-apanel-avatar-letter">{PERSON_OF_ROLE[role ?? 'owner']?.name?.slice(0, 1) ?? 'م'}</span>
               )}
               <span className="sim-apanel-avatar-badge">
                 <CameraIcon size={14} />
