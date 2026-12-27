@@ -12,6 +12,7 @@ import type { ListingDraft, MarketState, SimAction, SimState } from './types';
 import { MARKET_BROWSE_SCREENS, MARKET_SCREENS } from './types';
 import { emptyListingDraft } from './initial';
 import { MARKET_CITY_NAMES } from '../data/marketLocations';
+import { MARKET_NEXT_READY } from './featureFlags';
 
 /** كل أفعال السوق (market/*). */
 export type MarketAction = Extract<SimAction, { type: `market/${string}` }>;
@@ -160,6 +161,32 @@ export function marketReducer(state: SimState, action: MarketAction): SimState {
        * - من تبويب آخر: العودة إلى آخر شاشة سوق كما تُركت بفلاترها
        *   وترتيبها وموضع تمريرها (ت9 يعيد الموضع بkind=tab).
        */
+      /* السوق 2.0 (عيب المالك في SIM-PENDING): ضغط التبويب داخل
+       * الجولة نفسها — الشاشة تبقى 'market' (سلسلة الجولة محلية)
+       * فيزيده العدّاد لتعود الجولة إلى رئيسيتها، مع تصفير قرار 21
+       * نفسه («العودة إلى الرئيسية تصفير»). لا يُرسله هذا المسار إلا
+       * وMARKET_NEXT_READY مفتوحة (شريطا المالك والمورد وحدهما)، فلا
+       * يُمسّ سلوك M-01 القديم والمفتاح مطفأ. */
+      if (MARKET_NEXT_READY && state.ui.screen === 'market') {
+        return {
+          ...withMarket(state, {
+            filters: clearedFilters(state.market.filters),
+            /* السلسلة في المخزن: تُصفّر إلى الرئيسية (والحاوية تركبها
+             * من جديد بمفتاح العدّاد فتبدأ من الأعلى — ر-17). */
+            nextFlow: { views: [{ name: 'home' }], forward: true },
+            nextHomePress: state.market.nextHomePress + 1,
+          }),
+          ui: {
+            ...state.ui,
+            navKind: 'tab',
+            search: '',
+            searchOpen: false,
+            lastMarketScreen: 'market',
+            sheet: null,
+            sheetStack: [],
+          },
+        };
+      }
       if (MARKET_SCREENS.includes(state.ui.screen) && state.ui.screen !== 'market') {
         return {
           ...withMarket(state, { filters: clearedFilters(state.market.filters) }),
@@ -194,36 +221,6 @@ export function marketReducer(state: SimState, action: MarketAction): SimState {
         },
       };
     }
-    /* ── السوق 2.0 (MICRO-MARKET-2.0): تنقّل الجولة القادمة. السلسلة
-       في المخفض كي يقرأها ضغط تبويب «السوق» — عيبة المنسق 26/12: كان
-       التبويب داخل قسم لا يعيد إلى رئيسية الجولة (حالة محلية لا يراها
-       الشريط). قراراتها قرارات السوق نفسها (قرار 21 وت9). ── */
-    case 'market/nextNavigate': {
-      /* بذرة سياق القسم كما market/openCategory في الرئيسية القائمة:
-       * دخول شاشة القسم يثبّت القسم ويصفّر فرعه — بلا انتقال حقيقي. */
-      const seed: Partial<MarketState> =
-        action.view.name === 'section'
-          ? { filters: { ...state.market.filters, category: action.view.categoryId, sub: null } }
-          : {};
-      return withMarket(state, {
-        ...seed,
-        next: { views: [...state.market.next.views, action.view], forward: true },
-      });
-    }
-    case 'market/nextBack':
-      /* سهم الرأس: خطوة إلى الوراء — والرئيسية أصل السلسلة فلا أخذ
-       * منها (الحالة تُقرأ كما كانت حين length=1). */
-      return state.market.next.views.length > 1
-        ? withMarket(state, { next: { views: state.market.next.views.slice(0, -1), forward: false } })
-        : state;
-    case 'market/nextReset':
-      /* قرار 21 مع الجولة القادمة: «العودة إلى الرئيسية تصفير تام» —
-       * الفلاتر كلها (القسم أيضاً) والسلسلة إلى الرئيسية وحدها،
-       * والرجوع (forward=false) يستعيد موضع الرئيسية المحفوظ (ت9). */
-      return withMarket(state, {
-        filters: clearedFilters(state.market.filters),
-        next: { views: [{ name: 'home' }], forward: false },
-      });
     case 'market/openCategory':
       // M-03 يفتح بفلاتر القسم نفسها: قسم محدد وبلا فرع وبلا فلاتر أخرى.
       return forwardTo(
@@ -466,6 +463,14 @@ export function marketReducer(state: SimState, action: MarketAction): SimState {
       // M-15: فتح السؤال — يُسجَّل فوراً (مرة لكل إعلان في اليوم).
       const asked = state.market.reachedAsked.includes(action.id) ? state.market.reachedAsked : [...state.market.reachedAsked, action.id];
       return withMarket(state, { reachedAsked: asked, reachedFor: action.id });
+    }
+    case 'market/nextFlow': {
+      /* جولة السوق 2.0: السلسلة في المخزن لا في الحاوية — فتح تفاصيل
+       * الإعلان شاشة ui حقيقية يفكك الحاوية فيضيع الرجوع إلى القسم
+       * نفسه بموضعه (رصد المنسق: التمرير 200 صار 0)، فالحاوية تكتب
+       * سلسلتها هنا وتقرأها عند عودتها (ت9 يعيد موضع كل شاشة
+       * بمفتاحها كما كانت). */
+      return withMarket(state, { nextFlow: { views: action.views, forward: action.forward } });
     }
     case 'market/contact': {
       const contactedToday = state.market.contactedToday.includes(action.id) ? state.market.contactedToday : [...state.market.contactedToday, action.id];

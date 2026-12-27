@@ -7,7 +7,7 @@
  * lost). «ابدأ من جديد» clears the storage completely.
  */
 import { initialState } from './initial';
-import type { MarketNextStack, SimState } from './types';
+import type { SimState } from './types';
 
 /** The trial data version — bump when the §5.2 data shape changes.
  *  v2 (MC2): صندوقان «نقد»/«حساب»، حالات الطلب الخمس، أنواع العمليات،
@@ -70,9 +70,6 @@ interface Snapshot {
   state?: unknown;
 }
 
-/** بذرة جولة السوق القادمة — الرئيسية وحدها (نفس بذرة initial.ts). */
-const JOURNEY_HOME: MarketNextStack = { views: [{ name: 'home' }], forward: true };
-
 /** The stored envelope: { version, state } with the ephemeral slices stripped. */
 export function saveState(state: SimState): void {
   const { version: _version, role: _role, buyer: _buyer, ui: _ui, tasks: _tasks, ...rest } = state;
@@ -83,13 +80,13 @@ export function saveState(state: SimState): void {
   // م4 — شريط المطوّر أداة وليس جزءًا التجربة: لا يُحفظ — يبدأ مخفيًا عند
   // كل فتح ويظهر فقط بمفتاح لوحة المحاكاة.
   const toggles = { ...rest.toggles, devBar: false };
-  /* السوق 2.0: سلسلة الجولة القادمة (market.next) تمرير جلسة لا
-   * بيانات مالك — كui لا تُخزن: فتح الجهاز بعد جلسة توقفت أثناء
-   * القسم يبدأ الجولة من رئيسيتها («الرئيسية أصل السلسلة دائماً» —
-   * types.ts)، ولا تسرب لقطة جلسة إلى جلسة تليها (سبب عيبة
-   * الاختبار تحت الحمل 26/12). اللقطة تحمل البذرة كاملة الشكل. */
-  const market = rest.market ? { ...rest.market, next: JOURNEY_HOME } : rest.market;
-  const snap: Snapshot = { version: DATA_VERSION, state: { ...rest, market, toggles, pricing: { saved: pricingSaved, openSavedId: null, draft: null, dirty: false, exitAsk: false, saveFailed: false, deletedNotice: false, rollback: null } } };
+  /* السوق 2.0: سلسلة الجولة (nextFlow) وعدّاد تبويبها (nextHomePress)
+   * عابرة للجلسة (كui — وقال المنسق «المخزن يبقيها عبر الجولة» أي داخل
+   * الجلسة): لا تُحفظان على الجهاز — فتح جديد يبدأ الرئيسية (ف-ح9:
+   * التبويب الذي يُفتح أول مرة يبدأ من صفر)، لا القسم الذي غادرته
+   * جلسة غابرة. رصده اختبار الجولة المدموجة (تلوث الجلسة التالية). */
+  const { nextFlow: _nextFlow, nextHomePress: _nextHomePress, ...marketRest } = rest.market;
+  const snap: Snapshot = { version: DATA_VERSION, state: { ...rest, market: marketRest, toggles, pricing: { saved: pricingSaved, openSavedId: null, draft: null, dirty: false, exitAsk: false, saveFailed: false, deletedNotice: false, rollback: null } } };
   window.localStorage.setItem(keyFor(DATA_VERSION), JSON.stringify(snap));
 }
 
@@ -118,11 +115,12 @@ function hydrate(state: unknown): SimState {
     buyer: false,
     ui: base.ui,
     tasks: base.tasks,
-    /* السوق 2.0: الجولة القادمة تمرير لا بيانات — بذرة الرئيسية
-     * دائماً حتى لو حملت لقطة قديمة سلسلة من جلسة سابقة. */
-    market: { ...base.market, ...(s.market ?? {}), next: base.market.next },
     toggles: { ...base.toggles, ...(s.toggles ?? {}) },
     identity: { ...base.identity, ...(s.identity ?? {}) },
+    // السوق 2.0: سلسلة الجولة وعدّاد تبويبها عابرة للجلسة — تُروى من
+    // البذرة دائماً مهما حملت اللقطة (اللقطات القديمة بلا الحقلين
+    // أصلاً، والجديدة يطرحهما الحفظ نفسه).
+    market: { ...base.market, ...(s.market ?? {}), nextFlow: base.market.nextFlow, nextHomePress: base.market.nextHomePress },
     // أدواتي-1: اللقطات القديمة قد تنقص حقول التسعير العابرة الجديدة —
     // تُدمج على الافتراضي كي تبقى المحفوظات القديمة مقروءة (معيار 33).
     pricing: { ...base.pricing, ...(s.pricing ?? {}) },

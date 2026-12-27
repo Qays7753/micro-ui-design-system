@@ -16,8 +16,8 @@ import { useEffect, useRef, type ComponentType, type ReactNode } from 'react';
 import { useSim, useSimDispatch } from '../state/store';
 import { OwnerTabBar, ReviewerTabBar } from '../screens/parts';
 import { MARKET_BROWSE_SCREENS } from '../state/types';
-import { MARKET_NEXT_READY } from '../state/featureFlags';
 import type { Screen } from '../state/types';
+import { MARKET_NEXT_READY } from '../state/featureFlags';
 import { TabBar, TabBarTab, HistoryIcon, ListingsIcon, NavDeliveryIcon, NavMarketIcon, NavOrdersIcon, ProfileIcon, SaveIcon } from '@micro/ds';
 import type { IconSize } from '@micro/ds';
 import { needsDriverUpdate } from '../delivery/parts';
@@ -148,22 +148,16 @@ function SupplierTabBar() {
             if (item.key === 'market') {
               /* قرار 21 (سوق v1 — سلوك TabBar): في M-01 إعادة التمرير
                * إلى الأعلى، ومن أي شاشة سوق أخرى العودة إلى M-01
-               * بمسح الفلاتر، ومن تبويب آخر آخر شاشة سوق كما تُركت.
-               * السوق 2.0 (عيبة المنسق 26/12): داخل جولة السوق
-               * القادمة يبقى ui.screen=market فكان التبويب يمرّر
-               * فقط — السلسلة في المخفض فيعيدةا التبويب إلى
-               * رئيسية الجولة بالتصفير التام. وشرط ui.screen=market
-               * لازم (كما OwnerTabBar في parts.tsx): من تبويب آخر مع
-               * عمق جولة كان التصفير يعمل وحده ولا يفتح السوق أصلاً —
-               * ومن تبويب آخر آخر شاشة سوق كما تُركت (pressTab). */
-              if (MARKET_NEXT_READY && state.ui.screen === 'market') {
-                if (state.market.next.views.length > 1) {
-                  dispatch({ type: 'market/nextReset' });
-                } else {
-                  scrollToTopOf('market');
-                }
-              } else if (state.ui.screen === 'market') scrollToTopOf('market');
-              else dispatch({ type: 'market/pressTab' });
+               * بمسح الفلاتر، ومن تبويب آخر آخر شاشة سوق كما تُركت. */
+              if (state.ui.screen === 'market') {
+                /* السوق 2.0 (عيب المالك في SIM-PENDING): سلسلة الجولة
+                 * محلية (القسم/النتائج/الفلاتر) فإعادة التمرير لا تكفي —
+                 * الضغط يمر من المخزن (pressTab يوقظ الجولة إلى
+                 * رئيسيتها ويصفّر فلاترها كما قرار 21). المفتاح مطفأ
+                 * فسلوك M-01 القديم كما هو تماماً. */
+                if (MARKET_NEXT_READY) dispatch({ type: 'market/pressTab' });
+                else scrollToTopOf('market');
+              } else dispatch({ type: 'market/pressTab' });
             } else if (item.key === state.ui.screen) scrollToTopOf(item.key);
             else if (item.key === 'myListings') {
               /* قرار 21: S-01 شاشة فرعية بلا شريط — دخولها forward

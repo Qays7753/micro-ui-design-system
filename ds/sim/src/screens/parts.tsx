@@ -8,7 +8,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { scrollToTopOf } from '../motion/scrollRestore';
-import { NOTIFY_ORDERS_NEXT_READY } from '../state/featureFlags';
+import { NOTIFY_ORDERS_NEXT_READY, MARKET_NEXT_READY } from '../state/featureFlags';
 import { useScreenKey, useScreenPinned } from '../motion/screenPresence';
 import type { ComponentType, ReactNode } from 'react';
 import {
@@ -63,7 +63,6 @@ import type { SimState } from '../state/types';
 import { askVoiceLongPress } from '../ask/voice';
 import { askMarkRef } from '../motion/logoRefs';
 import { MARKET_BROWSE_SCREENS } from '../state/types';
-import { MARKET_NEXT_READY } from '../state/featureFlags';
 import type { Screen } from '../state/types';
 import { useLiveExpiry } from '../motion/useLiveExpiry';
 import { SIM_OPENED_AT } from '../clock';
@@ -424,8 +423,7 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore, barAct
 /** The owner's TabBar (§5.1: خمسة عناصر بترتيب اللوحة أ/ب) — K7
  *  (القرار 49): المكوّن نفسه يختار وزن الأيقونة من selected. */
 export function OwnerTabBar() {
-  const state = useSim();
-  const { tabOrder, ui } = state;
+  const { tabOrder, ui } = useSim();
   const dispatch = useSimDispatch();
   const items: Array<{ key: Screen; label: string; icon: ComponentType<{ size?: IconSize; weight?: 'regular' | 'fill'; className?: string }> }> = [
     { key: 'finance', label: 'المالية', icon: NavFinanceIcon },
@@ -444,25 +442,18 @@ export function OwnerTabBar() {
     if (key === 'market') {
       /* قرار 21 (سوق v1 — سلوك TabBar): في M-01 إعادة التمرير إلى
        * الأعلى، ومن أي شاشة سوق أخرى العودة إلى M-01 بمسح الفلاتر،
-       * ومن تبويب آخر آخر شاشة سوق كما تُركت.
-       * السوق 2.0 (عيبة المنسق 26/12): داخل جولة السوق القادمة
-       * (قسم أو كل الأقسام أو نتائج) يبقى ui.screen=market فكان
-       * التبويب يمرّر فقط ولا يعيد — السلسلة صارت في المخفض فيقرؤها
-       * التبويب ويعيدها إلى رئيسية الجولة بالتصفير التام. وشرط
-       * ui.screen=market لازم (سبب الاختبار المكسور تحت الحمل 26/12):
-       * من تبويب آخر مع عمق جولة كان التصفير يعمل ولا يفتح السوق
-       * أصلاً — ومن تبويب آخر آخر شاشة سوق كما تُركت (pressTab). */
-      if (MARKET_NEXT_READY && ui.screen === 'market') {
-        if (state.market.next.views.length > 1) {
-          dispatch({ type: 'market/nextReset' });
-          return;
-        }
-        scrollToTopOf('market');
+       * ومن تبويب آخر آخر شاشة سوق كما تُركت. */
+      if (ui.screen === 'market') {
+        /* السوق 2.0 (عيب المالك في SIM-PENDING): داخل الجولة سلسلة
+         * الشاشات محلية (القسم/النتائج/الفلاتر) فإعادة التمرير لا
+         * تكفي — الضغط يمر من المخزن (pressTab يوقظ الجولة إلى
+         * رئيسيتها ويصفّر فلاترها كما قرار 21). المفتاح مطفأ فسلوك
+         * M-01 القديم كما هو تماماً. */
+        if (MARKET_NEXT_READY) dispatch({ type: 'market/pressTab' });
+        else scrollToTopOf('market');
         return;
       }
-      /* المفتاح مطفأ (main): سلوك القرار 21 نفسه بلا مساس. */
-      if (ui.screen === 'market') scrollToTopOf('market');
-      else dispatch({ type: 'market/pressTab' });
+      dispatch({ type: 'market/pressTab' });
       return;
     }
     // ر-17: الضغط على التبويب النشط يعيد إلى الأعلى (ويمسح موضع الشاشة).

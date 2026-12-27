@@ -8,10 +8,11 @@
  * مكتوب: شاشات دليل السائقين القديمة (V-01) خارج مواصفة السوق، وتبقى
  * كما هي حتى جولتها؛ لا أرقام هواتف في السوق للزائر (2.1.7 ق1).
  *
- * السوق 2.0 (أمر المطابقة 26/12): الزائر «بلا حساب» يرى السوق الجديد
- * نفسه — خلف MARKET_NEXT_READY تركّب MarketNextFlow بهيكل الزائر
- * (MarketNextGuestHome في MarketNextHome.tsx) والجولة كاملة: الرئيسية
- * والقسم والفلاتر و«كل الأقسام»؛ المفتاح مطفأ فالعقد القديم كما هو.
+ * السوق 2.0 (عيب المالك في SIM-PENDING — «الزائر ما زال يرى السوق
+ * القديم»): خلف MARKET_NEXT_READY جولة السوق الجديدة تركب للزائر
+ * هنا — رئيسيتها في هيكل الزائر نفسه (h1 والمبدّل وبحث القرار 40)،
+ * وشاشاتها الفرعية برأسها (بلا «اسأل» — البند 127). المفتاح مطفأ
+ * فسلوك الزائر كما هو حرفياً.
  */
 import { GuestShell, SegmentedControl } from '@micro/ds';
 import { guestMarkRef } from '../../motion/logoRefs';
@@ -33,10 +34,11 @@ export function GuestMarket() {
   const dispatch = useSimDispatch();
   const segment = state.delivery.guestSegment;
 
-  /* السوق 2.0: الزائر يرى السوق الجديد نفسه — وجهة الدليل (الاستثناء
-   * المكتوب) تبقى كما هي، والجولة القادمة شاشة كاملة بهيكل الزائر. */
-  if (MARKET_NEXT_READY && segment !== 'directory') {
-    return <MarketNextFlow variant="guest" />;
+  /* السوق 2.0 خلف المفتاح: الجولة الجديدة بديلة guest (رئيسية بهيكل
+   * الزائر وشاشات فرعية برأسها). المبدّل باقٍ على الرئيسية (استثناء
+   * دليل السائقين) — واختيار الدليل يعيد هذا العرض القائم كما هو. */
+  if (MARKET_NEXT_READY && segment === 'market') {
+    return <MarketNextFlow guest />;
   }
 
   return (

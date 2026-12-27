@@ -1579,6 +1579,12 @@ export function reducer(state: SimState, action: SimAction): SimState {
           sheet: null,
           sheetStack: [],
         },
+        /* جولة السوق 2.0: الرجوع INTO السوق (من تفاصيل الإعلان — شاشة ui
+         * حقيقية فوق الحاوية) رجوعٌ داخل الجولة أيضاً: علم forward في
+         * سلسلتها يطفأ وإلا صفرت الشاشة العائدة تمريرها المحفوظ عند
+         * تركيبها (عيب رصد المنسق: التمرير 200 صار 0). الرجوع في وجهة
+         * غير السوق لا يمس السلسلة — حقل بيانات خامل حينها. */
+        market: { ...state.market, nextFlow: { ...state.market.nextFlow, forward: false } },
       };
     }
     case 'ui/searchApply':

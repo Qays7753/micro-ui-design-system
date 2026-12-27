@@ -284,3 +284,35 @@ describe('العين الجديدة — Gallery: النقاط المرئية و�
     expect(container.querySelector('.mds-gallery-dot--active')).not.toBeNull();
   });
 });
+
+describe('Gallery dots="overlay" (13-market S12/S13)', () => {
+  const TWO = [
+    { value: 'a.png', caption: 'الأول' },
+    { value: 'b.png', caption: 'الثاني' },
+  ];
+
+  it('the overlay mode rides the pill class and keeps every dot', () => {
+    const { container, rerender } = render(<Gallery items={TWO} value={0} dots="overlay" />);
+    const root = container.querySelector('.mds-gallery');
+    expect(root?.className).toContain('mds-gallery--dots-overlay');
+    expect(container.querySelectorAll('.mds-gallery-dot').length).toBe(2);
+    expect(container.querySelector('.mds-gallery-dot--active')).not.toBeNull();
+    rerender(<Gallery items={TWO} value={1} dots="overlay" />);
+    const dots = container.querySelectorAll('.mds-gallery-dot');
+    expect(dots[0].className).not.toContain('mds-gallery-dot--active');
+    expect(dots[1].className).toContain('mds-gallery-dot--active');
+  });
+
+  it('the default keeps the strip EXACTLY as it was (no overlay class)', () => {
+    const { container } = render(<Gallery items={TWO} value={0} />);
+    expect(container.querySelector('.mds-gallery')?.className).not.toContain('mds-gallery--dots-overlay');
+  });
+
+  it('the overlay pill measurements ride the tokens (S12 .dt literal)', () => {
+    const css = readFileSync(join(__dirname, 'Gallery.css'), 'utf8');
+    expect(css).toContain('.mds-gallery--dots-overlay .mds-gallery-dots');
+    expect(css).toContain('var(--mds-color-scrim-gallery)');
+    expect(css).toContain('var(--mds-color-gallery-dot-idle)');
+    expect(css).toContain('var(--mds-space-12)');
+  });
+});

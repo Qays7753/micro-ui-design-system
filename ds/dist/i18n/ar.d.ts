@@ -4668,6 +4668,18 @@ export declare const arBase: {
         readonly kind: "title";
         readonly text: "إعداد يعمل فوراً";
     };
+    readonly 'lab.h.marketKitTiers': {
+        readonly kind: "title";
+        readonly text: "بطاقات الشرائح S12";
+    };
+    readonly 'lab.h.marketKitStepper': {
+        readonly kind: "title";
+        readonly text: "الكمية والمجموع";
+    };
+    readonly 'lab.h.marketKitContact': {
+        readonly kind: "title";
+        readonly text: "حالات الاتصال S14";
+    };
     readonly 'title.toggle': {
         readonly kind: "title";
         readonly text: "المفتاح";
@@ -11773,6 +11785,18 @@ export declare const ar: {
     'lab.h.toggle': {
         readonly kind: "title";
         readonly text: "إعداد يعمل فوراً";
+    };
+    'lab.h.marketKitTiers': {
+        readonly kind: "title";
+        readonly text: "بطاقات الشرائح S12";
+    };
+    'lab.h.marketKitStepper': {
+        readonly kind: "title";
+        readonly text: "الكمية والمجموع";
+    };
+    'lab.h.marketKitContact': {
+        readonly kind: "title";
+        readonly text: "حالات الاتصال S14";
     };
     'title.toggle': {
         readonly kind: "title";

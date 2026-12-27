@@ -49,7 +49,11 @@ export const NOTIFICATIONS: readonly SimNotification[] = [
   { key: 'quote_expiring', role: 'owner', object: 'ت1', time: 'قبل الانتهاء بساعة', read: false },
   { key: 'status_changed', role: 'owner', object: 'ت3', time: '11:55 ص', read: false },
   { key: 'booking_outcome', role: 'owner', object: 'ت2', time: 'أمس 5:10 م', read: true },
-  { key: 'report_replied', role: 'owner', object: 'ع6', time: 'أمس 2:00 م', read: true },
+  // جولة عيوب الإشعارات 27/12: بلاغ المالك كان على ع6 (قماش المورّد) —
+  // بقايا المشروع القديم وسط عالم المالك. صار على ع1 (مواد خام) وإعلان
+  // ع6 وأقمشة المورّدين في السوق كما هي لغير المالك (بلاغات المراجعة
+  // الثلاثة عند ع6 من مستخدمي السوق الآخرين).
+  { key: 'report_replied', role: 'owner', object: 'ع1', time: 'أمس 2:00 م', read: true },
   { key: 'booking_request_received', role: 'driver', object: 'ت4', time: '9:10 ص', read: false },
   { key: 'evidence_expiry_reminder', role: 'driver', object: 'ت3', time: '11:30 ص', read: false },
   { key: 'driver_review_decision', role: 'driver', object: 'اعتماد عمر الزعبي', time: '24/11 10:00 ص', read: true },

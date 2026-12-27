@@ -1,67 +1,106 @@
 /**
  * MarketNextFlow.tsx — حاوية جولة السوق 2.0: ملفات الشاشات الجديدة
  * (MarketNext*.tsx) خلف MARKET_NEXT_READY في featureFlags.ts، وتركيبها من
- * MarketScreen.tsx وحده (سطر الربط — المالك والمورد) وGuestMarket.tsx
- * (الزائر: أمر المطابقة 26/12 «الزائر يرى السوق الجديد نفسه»). التنقل
- * داخل الجولة سلسلة في المخفض (market.next — لا حالة محلية) كي يقرأها
- * ضغط تبويب «السوق» فيعيدها إلى الرئيسية من أي عمق (قرار 21 مع
- * الجولة): الرئيسية أصلها، و«كل الأقسام» والقسم والنتائج و«كل الفلاتر»
- * تدخل أماماً وترجع بسهم الرأس، وكل شاشة تعيد موضع تمريرها بمفتاحها
- * عبر useScrollRestore (ت9)، فالرجوع من القسم يعيد الرئيسية إلى موضعها
- * نفسه (شرط الرحلة: «الرجوع إلى الموضع نفسه»).
+ * MarketScreen.tsx وحده (سطر الربط). التنقل داخل الجولة سلسلة محلية:
+ * الرئيسية أصلها، و«كل الأقسام» والقسم والنتائج و«كل الفلاتر» تدخل
+ * أماماً وترجع بسهم الرأس — وكل شاشة تعيد موضع تمريرها بمفتاحها عبر
+ * useScrollRestore (ت9)، فالرجوع من القسم يعيد الرئيسية إلى موضعها
+ * نفسه (شرط الرحلة: «الرجوع إلى الموضع نفسه»). والسلسلة في المخزن
+ * (state.market.nextFlow — عيب رصد المنسق 26/12: فتح تفاصيل الإعلان
+ * شاشة ui حقيقية يفكك هذه الحاوية، فبقيت السلسلة المحلية فإنطفأت
+ * معها — وصار الرجوع من التفاصيل إلى أول الرئيسية عند تمرير 0
+ * بدل القسم الذي غادره المستخدم عند 200) — فتستعيد الحاوية سلسلتها
+ * وموضع شاشتها عند العودة كما كانت.
+ *
+ * - دعمة guest (عيب المالك في SIM-PENDING — «الزائر ما زال يرى السوق
+ *   القديم»): الجولة نفسها تركب للزائر من GuestMarket.tsx (خلف المفتاح)،
+ *   فرئيسيتها في هيكل الزائر (h1 والمبدّل بقرار 40 — بلا شريط السياق)،
+ *   وشاشاتها الفرعية برأسها كما كل الأدوار (البند 127: بلا «اسأل»
+ *   للزائر في الشريط الفرعي).
+ * - عدّاد nextHomePress (عيب المالك — «ضغط تبويب «السوق» لا يعيد إلى
+ *   رئيسية السوق الجديدة»): سلسلة الجولة في المخزن فتبويب الشريط
+ *   (خارجها) لا يصل إليها؛ الشريطان (المالك والمورد) يرسلان pressTab
+ *   والمخفّض يصفّر السلسلة إلى الرئيسية ويزيد العدّاد — وهو مفتاح
+ *   تركيب الحاوية في MarketScreen.tsx فتركب من جديد وتقرأ سلسلتها
+ *   المصفّرة من الأعلى (حالة مستمدة عند الاستعمال لا كتابة داخل أثر —
+ *   قاعدة react-hooks/set-state-in-effect نفسها في QuickActions).
  */
 import { useCallback } from 'react';
-import { AskButton, BackIcon } from '@micro/ds';
+import { AskButton, BackIcon, GuestShell, SegmentedControl } from '@micro/ds';
+import type { SegmentOption } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
 import { ContextBarShell } from '../parts';
+import { guestMarkRef } from '../../motion/logoRefs';
 import { useScrollRestore } from '../../motion/scrollRestore';
-import { MarketNextHomeBody, MarketNextGuestHome } from './MarketNextHome';
+import { useScreenPinned } from '../../motion/screenPresence';
+import { MarketNextHomeBody } from './MarketNextHome';
 import { MarketNextAllSections } from './MarketNextAllSections';
 import { MarketNextSectionBody } from './MarketNextSection';
-import type { MarketNextView } from '../../state/types';
-
-export type { MarketNextView } from '../../state/types';
+import type { NextFlowView } from '../../state/types';
+import { MK } from './marketParts';
 
 /** مفتاح قسم بيانات السوق (id في marketCategories). */
 export type NextCategoryId = string;
 
+/** شاشات الجولة — عقد types.ts نفسه (يصدّر للتوافق). */
+export type MarketNextView = NextFlowView;
+
+/** أجزاء مبدّل الزائر (الاستثناء المكتوب: دليل السائقين القديم يبقى
+ *  كما هو حتى جولته — نفس أجزاء GuestMarket.tsx). */
+const GUEST_SEGMENTS: readonly SegmentOption[] = [
+  { value: 'market', label: MK.market },
+  { value: 'directory', label: MK.guestDirectory },
+];
+
 /** رأس الشاشة الفرعية (S05/S15): رجوع + العنوان + اسأل مايكرو —
- *  نموذج 13-market نفسه؛ الرجوع سلسلة الجولة لا شريط المحاكاة،
- *  والزائر بلا «اسأل» (البند 127: شاشات الزائر الفرعية تُسقط
- *  الإشعارات و«اسأل» كليهما). */
+ *  نموذج 13-market نفسه؛ الرجوع سلسلة الجولة المحلية لا شريط المحاكاة.
+ *  البند 127 (قرار 35): الزائر بلا «اسأل» في شريطه الفرعي — أسقط له
+ *  وحده كما شاشات السوق الفرعية القائمة. */
 export function MarketNextTopBar({ title, onBack }: { title: string; onBack: () => void }) {
-  const state = useSim();
   const dispatch = useSimDispatch();
-  const isGuest = state.role === 'guest';
+  const role = useSim().role;
   return (
     <header className="sim-next-topbar">
       <button type="button" className="sim-next-topbar__back" aria-label="رجوع" onClick={onBack}>
         <BackIcon size={22} />
       </button>
       <h1 className="sim-next-topbar__title">{title}</h1>
-      {isGuest ? null : <AskButton onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })} />}
+      {role !== 'guest' ? <AskButton onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })} /> : null}
     </header>
   );
 }
 
-/** الجولة كلها — تركبها MarketScreen.tsx (المالك والمورد) و
- *  GuestMarket.tsx (الزائر) خلف المفتاح وحده. */
-export function MarketNextFlow({ variant = 'owner' }: { variant?: 'owner' | 'guest' }) {
-  const state = useSim();
+/** الجولة كلها — تركبها MarketScreen.tsx (الأدوار المسجلة) وGuestMarket.tsx
+ *  (الزائر — دعمة guest) خلف المفتاح وحده. */
+export function MarketNextFlow({ guest = false }: { guest?: boolean }) {
   const dispatch = useSimDispatch();
-  const { views, forward } = state.market.next;
-  const view = views[views.length - 1] ?? { name: 'home' as const };
+  /* السلسلة + ح08: كل دخول أمامي وجهة جديدة تبدأ من الأعلى، وكل رجوع
+   * يعيد موضع شاشته المحفوظ (ت9 — كما سلوك الشاشات في App.tsx). السلسلة
+   * في المخزن (market/nextFlow) لا هنا: الحاوية تُفكك عند فتح تفاصيل
+   * الإعلان (شاشة ui حقيقية) فبقاؤها هنا يفقدها — وتقرأ من المخزن عند
+   * كل تركيب فتعود الجولة من التفاصيل إلى شاشتها نفسها بموضعها. */
+  const stack = useSim().market.nextFlow;
+  /* نسخة الطبقة الخارجة المثبّتة لا تلمس ذاكرة التمرير (ت9):
+   * إعادة تركيبها في نافذة الخروج كانت تُصفّر موضع الشاشة الحية
+   * فيُفقد الرجوع موضع المستخدم (عيب رصد المنسق). */
+  const pinned = useScreenPinned();
+  const view = stack.views[stack.views.length - 1];
   const onNavigate = useCallback(
     (v: MarketNextView) => {
-      /* بذرة سياق القسم صارت في المخفض (market/nextNavigate) — لا
-       * انتقال حقيقي ولا كتابة مزدوجة. */
-      dispatch({ type: 'market/nextNavigate', view: v });
+      /* بذرة سياق القسم كما market/openCategory في الرئيسية القائمة:
+       * دخول شاشة القسم يثبّت القسم ويصفّر فرعه — بلا انتقال حقيقي. */
+      if (v.name === 'section') {
+        dispatch({ type: 'market/setFilters', patch: { category: v.categoryId, sub: null } });
+      }
+      dispatch({ type: 'market/nextFlow', views: [...stack.views, v], forward: true });
     },
-    [dispatch],
+    [dispatch, stack.views],
   );
   const onBack = useCallback(() => {
-    dispatch({ type: 'market/nextBack' });
-  }, [dispatch]);
+    if (stack.views.length > 1) {
+      dispatch({ type: 'market/nextFlow', views: stack.views.slice(0, -1), forward: false });
+    }
+  }, [dispatch, stack.views]);
 
   switch (view.name) {
     case 'allSections':
@@ -81,23 +120,43 @@ export function MarketNextFlow({ variant = 'owner' }: { variant?: 'owner' | 'gue
           view={view}
           onBack={onBack}
           onNavigate={onNavigate}
-          enteredForward={forward}
+          enteredForward={stack.forward}
         />
       );
     default:
-      /* الرئيسية: المالك والمورد بشريط السوق الرئيسي (مربع البحث تحت
-       * الشريط كما اليوم) ثم جسم 1.2؛ والزائر بهيكل الزائر نفسه
-       * (GuestShell: h1 ومبدّل السوق/الدليل وخانة Google في شريطه)
-       * وجسمه الجديد — الجولة واحدة والعقد واحد. */
-      if (variant === 'guest') {
+      if (guest) {
+        /* رئيسية الزائر (عيب المالك): هيكل الزائر نفسه — h1 باسم الجزء
+         * (L7/Y3)، ومبدّل «السوق / دليل السائقين» (استثناء مكتوب يبقى)،
+         * وبحث المحتوى أول الجسم (القرار 40 — في MarketNextHomeBody)،
+         * ومرساة الشعار الساكن للبوابة (R6 §4). */
         return (
-          <>
-            {/* ت9: استعادة موضع رئيسية الزائر — المفتاح نفسه. */}
-            <HomeRestore resetOnEnter={forward} />
-            <MarketNextGuestHome onNavigate={onNavigate} />
-          </>
+          <GuestShell
+            className="sim-screen sim-screen--guest"
+            data-sim-screen-body="market"
+            /* MICRO-R6 §4: مرساة فتح الزائر — شعار الشريط الساكن. */
+            markRef={guestMarkRef}
+          >
+            <h1 className="sim-entity-title sim-guest-h1">{MK.market}</h1>
+            <div className="sim-guest-seg" data-market-switch-exception="دليل السائقين — خارج مواصفة السوق، يبقى حتى جولته">
+              <SegmentedControl
+                leading={GUEST_SEGMENTS}
+                value="market"
+                onChange={(v) => dispatch({ type: 'delivery/guestSegment', segment: v as 'market' | 'directory' })}
+                label={MK.guestSegmentsLabel}
+              />
+            </div>
+            <div className="sim-screen__body" data-sim-screen-body="marketNext-home">
+              {/* ت9: استعادة موضع الرئيسية — مسار النافذة كما
+                  بقية الشاشات؛ يُحفظ عند مغادرتها ويُعاد قبل أول رسم عند
+                  الرجوع إليها (شرط الرحلة)، والدخول إليها تبويب دائماً. */}
+              <HomeRestore resetOnEnter={stack.forward} enabled={!pinned} />
+              <MarketNextHomeBody onNavigate={onNavigate} />
+            </div>
+          </GuestShell>
         );
       }
+      /* الرئيسية: شريط السوق الرئيسي نفسه (مربع البحث تحت الشريط كما
+       * اليوم) ثم جسم 1.2. */
       return (
         <>
           <ContextBarShell variant="main" />
@@ -105,7 +164,7 @@ export function MarketNextFlow({ variant = 'owner' }: { variant?: 'owner' | 'gue
             {/* ت9: استعادة موضع الرئيسية القادمة — مسار النافذة كما
                 بقية الشاشات؛ يُحفظ عند مغادرتها ويُعاد قبل أول رسم عند
                 الرجوع إليها (شرط الرحلة)، والدخول إليها تبويب دائماً. */}
-            <HomeRestore resetOnEnter={forward} />
+            <HomeRestore resetOnEnter={stack.forward} enabled={!pinned} />
             <MarketNextHomeBody onNavigate={onNavigate} />
           </div>
         </>
@@ -114,7 +173,7 @@ export function MarketNextFlow({ variant = 'owner' }: { variant?: 'owner' | 'gue
 }
 
 /** استعادة موضع الرئيسية (ت9) — مفتاح خاص بالجولة القادمة. */
-function HomeRestore({ resetOnEnter }: { resetOnEnter: boolean }) {
-  useScrollRestore('marketNext:home', { resetOnEnter });
+function HomeRestore({ resetOnEnter, enabled }: { resetOnEnter: boolean; enabled: boolean }) {
+  useScrollRestore('marketNext:home', { resetOnEnter, enabled });
   return null;
 }

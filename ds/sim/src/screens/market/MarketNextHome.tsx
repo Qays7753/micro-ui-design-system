@@ -6,11 +6,8 @@
  *
  * - صف السوق (§1.3): تركيب ToolRow لا مكوّن — من اليمين «كل الأردن»
  *   بmap-pin وسهم يفتح ورقة الموقع، ومن اليسار «+» ممتلئة ثم إعلاناتي
- *   بعددها ثم المحفوظة (الزائر بلا حساب: «إعلاناتي» بعدده محذوفان —
- *   بلاغ المالك 26/12 — و«+» و«المحفوظة» يقودانه إلى ورقة الدخول)؛
- *   المقاسات نفسها: لمس 48 وظاهر 40 (عقد IconButton نفسه: secondary
- *   وprimary — قرار «زر + ممتلئ»)، والصف يتحرك مع المحتوى (أُزيل
- *   تثبيته ببلاغ المالك 26/12).
+ *   بعددها ثم المحفوظة؛ المقاسات نفسها: لمس 48 وظاهر 40 (عقد IconButton
+ *   نفسه: secondary وprimary — قرار «زر + ممتلئ»).
  * - الأقسام (§1.4): QuickActions بخيار art — سبعة أقسام الإدارة و«كل
  *   الأقسام» ثامنة، الرسومات من CATEGORY_ART كما نُقلت (القرار 91).
  * - «شاهدتها مؤخراً» (§1.5): الصورة 104 والاسم والسعر بلا بطاقة بيضاء
@@ -25,7 +22,6 @@ import {
   CATEGORY_ART,
   ExpandIcon,
   ForwardIcon,
-  GuestShell,
   IconButton,
   ListingCard,
   ListingsIcon,
@@ -34,12 +30,9 @@ import {
   SaveIcon,
   SearchField,
   Section,
-  SegmentedControl,
 } from '@micro/ds';
-import type { SegmentOption } from '@micro/ds';
 import { useMemo, useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
-import { guestMarkRef } from '../../motion/logoRefs';
 import { MARKET_SEARCH } from '../../texts';
 import { MK, marketCardProps, marketListingSearchText, normalizeMarketText } from './marketParts';
 import { HOME_CATEGORY_ORDER } from '../../data/marketCategories';
@@ -118,11 +111,8 @@ function MarketToolRow({ onOpenCity }: { onOpenCity: () => void }) {
     (l) => l.supplierId === 'aseel' && l.status === 'published',
   ).length;
 
-  /* كل فعل يحتاج حساباً يقود الزائر إلى ورقة الدخول بعنوان فعله
-   * (M-12: add وsaved) — بلاغ المالك 26/12: زرا «+» و«المحفوظة»
-   * يقودانه إلى الدخول، وزر «إعلاناتي» محذوف له مع عدده كلياً. */
-  const loginOr = (loginSheet: string, then: () => void) => {
-    if (isGuest) dispatch({ type: 'ui/openSheet', id: loginSheet });
+  const loginOr = (then: () => void) => {
+    if (isGuest) dispatch({ type: 'ui/openSheet', id: 'market-login:add' });
     else then();
   };
 
@@ -134,15 +124,14 @@ function MarketToolRow({ onOpenCity }: { onOpenCity: () => void }) {
         <span>{NEXT_WORDS.city}</span>
         <ExpandIcon size={14} className="sim-next-toolrow__caret" aria-hidden="true" />
       </button>
-      {/* من اليسار: «+» ممتلئة، ثم إعلاناتي بعددها (للزائر بلا حساب
-          محذوف الزر والعدد كلياً — بلاغ المالك 26/12: ليست له إعلانات)،
-          ثم المحفوظة — المقاسات نفسها (§1.3): لمس 48 وظاهر 40. */}
+      {/* من اليسار: «+» ممتلئة، ثم إعلاناتي بعددها، ثم المحفوظة —
+          المقاسات نفسها (§1.3): لمس 48 وظاهر 40. */}
       <div className="sim-next-toolrow__group">
         <IconButton
           label={MK.actions.add}
           variant="primary"
           onPress={() =>
-            loginOr('market-login:add', () => {
+            loginOr(() => {
               if (state.market.vendor.verification === 'verified' || state.market.vendor.termsAccepted) {
                 dispatch({ type: 'market/editorStart', mode: 'new' });
               } else {
@@ -153,21 +142,19 @@ function MarketToolRow({ onOpenCity }: { onOpenCity: () => void }) {
         >
           <AddIcon size={24} weight="fill" />
         </IconButton>
-        {isGuest ? null : (
-          <IconButton
-            label={mineCount > 0 ? `${MK.actions.mine} · ${mineCount}` : MK.actions.mine}
-            variant="secondary"
-            onPress={() => loginOr('market-login:mine', () => dispatch({ type: 'ui/navigate', screen: 'myListings', kind: 'forward' }))}
-          >
-            <ListingsIcon size={24} />
-            {mineCount > 0 ? <i className="sim-next-toolrow__count">{mineCount}</i> : null}
-          </IconButton>
-        )}
+        <IconButton
+          label={mineCount > 0 ? `${MK.actions.mine} · ${mineCount}` : MK.actions.mine}
+          variant="secondary"
+          onPress={() => loginOr(() => dispatch({ type: 'ui/navigate', screen: 'myListings', kind: 'forward' }))}
+        >
+          <ListingsIcon size={24} />
+          {mineCount > 0 ? <i className="sim-next-toolrow__count">{mineCount}</i> : null}
+        </IconButton>
         <IconButton
           label={MK.actions.saved}
           variant="secondary"
           onPress={() =>
-            loginOr('market-login:saved', () =>
+            loginOr(() =>
               dispatch({ type: 'ui/navigate', screen: 'savedListings', kind: state.role === 'supplier' ? 'tab' : 'forward' }),
             )
           }
@@ -250,8 +237,7 @@ export function MarketNextHomeBody({ onNavigate }: { onNavigate: (view: MarketNe
         </div>
       ) : null}
 
-      {/* 1.2-2: صف السوق — 56 يتحرك مع المحتوى (بلاغ المالك 26/12:
-          أُزيل تثبيته فلا يبقى معلقاً عند التمرير). */}
+      {/* 1.2-2: صف السوق — 56 ثابت تحت الشريط (§1.3). */}
       <MarketToolRow onOpenCity={() => dispatch({ type: 'ui/openSheet', id: 'market-location:tool' })} />
 
       {/* 1.2-3: الأقسام الثمانية المرسومة — المربع كله زر (§1.4). */}
@@ -319,48 +305,5 @@ export function MarketNextHomeBody({ onNavigate }: { onNavigate: (view: MarketNe
         </div>
       </Section>
     </>
-  );
-}
-
-/* ── هيكل الزائر للجولة القادمة (أمر المطابقة 26/12: «الزائر بلا
- *  حساب يرى السوق الجديد نفسه») — بنية GuestMarket القديمة نفسها:
- *  GuestShell بلا TabBar ولا مربع شريط، وh1 باسم الجزء، ومبدّل
- *  «السوق / دليل السائقين» (الاستثناء المكتوب)، وخانة Google في شريط
- *  الهيكل وحدها (73ز) — وجسمها جسم الجولة الجديد، وجسم الزائر
- *  وحده يبني حقل بحثه في المحتوى (القرار 40) ويسوّر الحفظ بورقة
- *  الدخول — عقد GuestMarket نفسه بلا مساس. ── */
-const GUEST_SEGMENTS: readonly SegmentOption[] = [
-  { value: 'market', label: MK.market },
-  { value: 'directory', label: MK.guestDirectory },
-];
-
-export function MarketNextGuestHome({ onNavigate }: { onNavigate: (v: MarketNextView) => void }) {
-  const dispatch = useSimDispatch();
-  return (
-    <GuestShell
-      className="sim-screen sim-screen--guest"
-      data-sim-screen-body="marketNext-home"
-      /* MICRO-R6 §4: مرساة فتح الزائر — شعار الشريط الساكن. */
-      markRef={guestMarkRef}
-    >
-      {/* L7/Y3: هيكل الزائر بلا مربع شريط — العنوان h1 باسم الجزء. */}
-      <h1 className="sim-entity-title sim-guest-h1">{MK.market}</h1>
-      <div
-        className="sim-guest-seg"
-        data-market-switch-exception="دليل السائقين — خارج مواصفة السوق، يبقى حتى جولته"
-      >
-        <SegmentedControl
-          leading={GUEST_SEGMENTS}
-          value="market"
-          onChange={(v) => {
-            /* المبدّل يبقى للاستثناء المكتوب وحده: وجهة الدليل تُدار من
-             * GuestMarket (delivery/guestSegment) لا من داخل الجولة. */
-            if (v === 'directory') dispatch({ type: 'delivery/guestSegment', segment: 'directory' });
-          }}
-          label={MK.guestSegmentsLabel}
-        />
-      </div>
-      <MarketNextHomeBody onNavigate={onNavigate} />
-    </GuestShell>
   );
 }

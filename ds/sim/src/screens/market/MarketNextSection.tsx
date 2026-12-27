@@ -13,11 +13,11 @@
  * خلف MARKET_NEXT_READY.
  */
 import { Button, EmptyState, FilterChips, ListingCard, Toggle } from '@micro/ds';
-import { ListingsIcon } from '@micro/ds';
 import type { FilterChipsProps } from '@micro/ds';
 import { useMemo } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { useScrollRestore } from '../../motion/scrollRestore';
+import { useScreenPinned } from '../../motion/screenPresence';
 import { MARKET_CITY_NAMES } from '../../data/marketLocations';
 import { MK, applyMarketFilters, countedListings, marketCardProps } from './marketParts';
 import { marketCategoryById } from '../../data/marketCategories';
@@ -88,11 +88,8 @@ function NextFilterCells({ withCategory, onOpenFilters }: { withCategory: boolea
       /* متعدد بأعداد (S06) — بلا قائمة: onCellOpen يفتح ورقة M-05. */
       selectedLabel: deliversCellLabel(filters.delivers, myArea.city),
     });
-    /* «الفلاتر» — بلا قائمة: تفتح شاشة كل الفلاتر (§2.3)؛ خلية
-     * manual بـall:true فتحمل علامة العقد --all (تتخطاها أداة 46 —
-     * «خلية كل الفلاتر وحدها تفتح الشاشة الكاملة») وقراء الشاشة
-     * يسمعون اسمها وحده، والمظهر المعتمد كما هو. */
-    list.push({ value: 'all', label: NEXT_FILTER_WORDS.filtersCell, all: true });
+    /* «الفلاتر» — بلا قائمة: تفتح شاشة كل الفلاتر (§2.3). */
+    list.push({ value: 'all', label: NEXT_FILTER_WORDS.filtersCell });
     return list;
   }, [withCategory, cat, filters.sub, filters.locations, filters.delivers, myArea.city]);
 
@@ -193,10 +190,7 @@ function NextListings() {
     dispatch({ type: 'market/toggleSave', id });
   };
   if (visible.length === 0) {
-    /* 13.39/K6: علامة الحالة الفارغة (المعيار 4.0 — لا EmptyState بلا
-     * علامة)؛ النموذج بلا حالة فارغة فالعلامة من معيار المكتبة نفسها
-     * بأيقونة إعلانات السوق. */
-    return <EmptyState label={MK.results.marketEmpty} icon={<ListingsIcon size={24} />} />;
+    return <EmptyState label={MK.results.marketEmpty} />;
   }
   return (
     <div className="sim-market-grid2" role="list">
@@ -274,14 +268,18 @@ export function MarketNextSectionBody({
 
   /* ت9: كل شاشة بمفتاحها — الدخول الأمامي يبدأ من الأعلى كما بقية
    * الشاشات الفرعية (resetOnEnter عند forward)، والرجوع يعيد موضع
-   * الشاشة نفسها المحفوظ. */
+   * الشاشة نفسها المحفوظ. نسخة الطبقة الخارجة المثبّتة لا تلمس الذاكرة
+   * (enabled=false): إعادة تركيبها في نافذة الخروج كانت تصفّر موضع
+   * الشاشة الحية فيضيع رجوع المستخدم إلى موضعه (عيب رصد المنسق —
+   * التمرير 200 صار 0). */
+  const pinned = useScreenPinned();
   const restoreKey =
     view.name === 'section'
       ? `marketNext:section:${view.categoryId}`
       : view.name === 'results'
         ? 'marketNext:results'
         : 'marketNext:filters';
-  useScrollRestore(restoreKey, { resetOnEnter: enteredForward });
+  useScrollRestore(restoreKey, { resetOnEnter: enteredForward, enabled: !pinned });
 
   const count = useMemo(() => applyMarketFilters(listings, filters, myArea).length, [listings, filters, myArea]);
 
