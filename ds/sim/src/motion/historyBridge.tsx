@@ -61,6 +61,7 @@ export function HistoryBridge() {
   const prevSheetRef = useRef<string | null>(state.ui.sheet);
   // المجموعة 3 (§5): لوحة الحساب مدخلها الخاص — مثل الأوراق تمامًا.
   const prevPanelRef = useRef(false);
+  const prevPanelPageRef = useRef<string | null>(null);
   // لوحة الحساب تغلق بتركيب شاشة فرعية (ح06: اللوحة تُغلق والصفحة تدخل
   // معًا): مدخل اللوحة يُستبدل بمدخل الشاشة بدل دفعة فوقه، فلا يبقى في
   // التاريخ مدخل لوحة ميّت يستدعي رجوعًا ثانيًا عند الخروج من الصفحة
@@ -91,6 +92,9 @@ export function HistoryBridge() {
   // المخزن؟ عند العودة بالتبويب تُدفع من جديد كلها.
   const flowStrandedRef = useRef(false);
   const calStrandedRef = useRef(false);
+  // عدد مدخلات السلسلة فوق الجذر الآن (التنظيف لا يطلق إلا إن وُجدت —
+  // فلا go على جذر بلا مدخلات لو تعمّقت السلسلة وهي غير مرئية).
+  const flowPushedRef = useRef(0);
 
   // ت6 — popstate: الورقة العليا أولًا، ثم قصة العرض، ثم الشاشة، ثم التقويم.
   useEffect(() => {
@@ -118,7 +122,8 @@ export function HistoryBridge() {
           window.history.back();
         } else if (queued !== null && queued.startsWith('__screen__:')) {
           window.history.pushState({ simScreen: queued.slice('__screen__:'.length) }, '');
-        } else if (queued !== null && queued.startsWith('__listing__:')) {
+        } else if (queued === '__panelPage__') window.history.pushState({ simPanelPage: 1 }, '');
+        else if (queued !== null && queued.startsWith('__listing__:')) {
           window.history.pushState({ simListing: queued.slice('__listing__:'.length) }, '');
         } else if (queued !== null) window.history.pushState({ simSheet: queued }, '');
         return;
@@ -142,6 +147,14 @@ export function HistoryBridge() {
           closedByPopRef.current = 1;
           dispatch({ type: 'ui/openListing', id: null });
         }
+        return;
+      }
+      // القائمة الجديدة (سطر الربط المتفق مع صاحب الجسر): الطبقة
+      // الداخلية تُغلق بالرجوع أولاً واللوحة تبقى في موضعها — والرجوع
+      // التالي يغلقها. وشاشة فتحت من القائمة تعيد اللوحة بالعلم.
+      if (s.ui.panelPage) {
+        closedByPopRef.current = 1;
+        dispatch({ type: 'ui/panelPage', id: null });
         return;
       }
       if (s.ui.accountPanel) {
@@ -237,6 +250,30 @@ export function HistoryBridge() {
     ignorePopRef.current += 1;
     window.history.back();
   }, [state.ui.accountPanel]);
+
+  // القائمة الجديدة (سطر الربط المتفق مع صاحب الجسر): الطبقة الداخلية
+  // تدفع مدخلًا وتعود به كالأوراق — الرجوع يغلق الطبقة واللوحة تبقى في
+  // موضعها، والرجوع التالي يغلق اللوحة.
+  useEffect(() => {
+    const pp = state.ui.panelPage;
+    const prev = prevPanelPageRef.current;
+    prevPanelPageRef.current = pp;
+    if (prev === pp) return;
+    if (pp !== null) {
+      if (ignorePopRef.current > 0) {
+        pendingPushRef.current = '__panelPage__';
+      } else {
+        window.history.pushState({ simPanelPage: 1 }, '');
+      }
+      return;
+    }
+    if (closedByPopRef.current > 0) {
+      closedByPopRef.current -= 1;
+      return;
+    }
+    ignorePopRef.current += 1;
+    window.history.back();
+  }, [state.ui.panelPage]);
 
   // قصة عرض السوق: نفس التوازن.
   useEffect(() => {
@@ -350,10 +387,11 @@ export function HistoryBridge() {
     // إعلان — لا تغيّر «مرئية» فتفوت الانتقال): كل تنقل بنوع tab إلى
     // غير السوق هو مغادرة تبويب، والعودة إليه بنوع tab هي الاستعادة.
     const visible = state.ui.screen === 'market';
-    if (state.ui.navKind === 'tab' && !visible && depth > 1 && !flowStrandedRef.current) {
+    if (state.ui.navKind === 'tab' && !visible && depth > 1 && !flowStrandedRef.current && flowPushedRef.current > 0) {
       // المغادرة: مدخلات المستويات (depth-1) فوق الجذر تُنظف معاً —
       // فوراً إن لم يكن رجوع في الطريق، وإلا بعد صداه (درس ح39).
       flowStrandedRef.current = true;
+      flowPushedRef.current = 0;
       if (ignorePopRef.current > 0) {
         pendingPushRef.current = `__flowclean__:${depth - 1}`;
       } else {
@@ -365,6 +403,7 @@ export function HistoryBridge() {
     if (state.ui.navKind === 'tab' && visible && depth > 1 && flowStrandedRef.current) {
       // العودة: السلسلة كما تُركت (ت9) ومدخلاتها تعمل من جديد.
       flowStrandedRef.current = false;
+      flowPushedRef.current = depth - 1;
       if (ignorePopRef.current > 0) {
         pendingPushRef.current = `__flowrestore__:${depth}`;
       } else {
@@ -381,6 +420,7 @@ export function HistoryBridge() {
         pendingPushRef.current = '__flow__';
       } else {
         window.history.pushState({ simFlow: depth }, '');
+        flowPushedRef.current += 1;
       }
       return;
     }
@@ -395,10 +435,12 @@ export function HistoryBridge() {
       if (steps > 0) {
         ignorePopRef.current += 1;
         window.history.go(-steps);
+        flowPushedRef.current = depth - 1;
       }
       return;
     }
     ignorePopRef.current += 1;
+    flowPushedRef.current = depth - 1;
     window.history.back();
   }, [state.market.nextFlow.views.length, state.market.nextFlow.forward, state.ui.screen, state.ui.navKind]);
 
