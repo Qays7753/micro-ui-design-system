@@ -79,7 +79,7 @@ describe('المجموعة 4 — يوم التوصيل على نموذج 3.3', (
     expect(screen.queryByText('خطوطه الثابتة')).toBeNull();
     expect(screen.getByText('الأسعار')).toBeTruthy();
     expect(screen.getByText('متى وأين')).toBeTruthy();
-    expect(screen.getByText('الأوراق')).toBeTruthy();
+    expect(screen.getByText('الوثائق')).toBeTruthy();
     expect(screen.getByText('التقييمات')).toBeTruthy();
     // زر الحجز باسم السائق (خطة 1.2: «احجز {الاسم}»).
     expect(screen.getByText('احجز')).toBeTruthy();
