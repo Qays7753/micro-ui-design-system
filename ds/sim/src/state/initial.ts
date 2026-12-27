@@ -23,7 +23,7 @@ export function initialUi(): UiState {
     // بيئة بلا تخزين: الافتراضي التقويم.
   }
   return { screen: 'today', navKind: 'tab', prevScreen: null, navStack: [], selectedDate: null, ordersView: savedView, openListing: null, sheet: null, sheetStack: [],
-    accountPanel: false, landPending: null,
+    accountPanel: false, panelPage: null, landPending: null,
   cancelToast: null, land: null, lastDetrack: null, heldNew: [], askPending: null, askResult: null, askUnread: false,
     driverRatingsUnread: false, askPrefill: null, inviteArmed: false, tipOpen: false, askReturnShot: null, askReturnRun: 0, responsibilitySeen: false, search: '', searchOpen: false, lastMarketScreen: null,
     settingsEdits: { nameOverrides: {}, projectLogo: null, personPhoto: null, personName: null }, recon: null };
