@@ -1,0 +1,222 @@
+[
+ {
+  "name": "A: دخول الطلبات (الافتراضي تقويم)",
+  "ok": true,
+  "detail": "view=calendar"
+ },
+ {
+  "name": "A: زر «اعرض كقائمة» مكشوف اللمس",
+  "ok": true,
+  "detail": "hit={'hit': True}"
+ },
+ {
+  "name": "A: «اعرض كقائمة» بدّل العرض",
+  "ok": true,
+  "detail": "view=list"
+ },
+ {
+  "name": "A: زر «اعرض كتقويم» مكشوف اللمس (في القائمة)",
+  "ok": true,
+  "detail": "hit={'hit': True}"
+ },
+ {
+  "name": "A: «اعرض كتقويم» بدّل العرض",
+  "ok": true,
+  "detail": "view=calendar"
+ },
+ {
+  "name": "A: التقويم دفع مدخل simOrdersView",
+  "ok": true,
+  "detail": "state={\"simOrdersView\":1}"
+ },
+ {
+  "name": "A: رجوع الهاتف يبقى في التطبيق",
+  "ok": true,
+  "detail": "alive=True"
+ },
+ {
+  "name": "A: رجوع الهاتف يعود إلى القائمة",
+  "ok": true,
+  "detail": "view=list · state=null"
+ },
+ {
+  "name": "B: الوضع الحالي قائمة",
+  "ok": true,
+  "detail": "view=list"
+ },
+ {
+  "name": "B: زر «اعرض كتقويم» مكشوف بعد تمرير 420",
+  "ok": true,
+  "detail": "scrolled={'sel': '.mds-page-search-page', 'y': 420} · hit={'hit': True}"
+ },
+ {
+  "name": "B: التبديل يعمل بعد التمرير",
+  "ok": true,
+  "detail": "tapped=True · view=calendar"
+ },
+ {
+  "name": "B: المدخل مدفوع بعد التمرير",
+  "ok": true,
+  "detail": "state={\"simOrdersView\":1}"
+ },
+ {
+  "name": "B: رجوع الهاتف يعود إلى القائمة (بعد التمرير)",
+  "ok": true,
+  "detail": "view=list · alive=True"
+ },
+ {
+  "name": "C: الدخول بعرض قائمة محفوظ",
+  "ok": true,
+  "detail": "view=list · state=null"
+ },
+ {
+  "name": "C: «اعرض كتقويم» من قائمة محفوظة",
+  "ok": true,
+  "detail": "view=calendar"
+ },
+ {
+  "name": "C: المدخل مدفوع",
+  "ok": true,
+  "detail": "state={\"simOrdersView\":1}"
+ },
+ {
+  "name": "C: رجوع الهاتف يعود إلى القائمة المحفوظة",
+  "ok": true,
+  "detail": "view=list"
+ },
+ {
+  "name": "D: البحث فتح والحقل مركز",
+  "ok": true,
+  "detail": "focused=True"
+ },
+ {
+  "name": "D: الإغلاق لم يقفز بموضع الصفحة",
+  "ok": true,
+  "detail": "y 0→0"
+ },
+ {
+  "name": "D: المبدّل يعمل بعد البحث",
+  "ok": true,
+  "detail": "view=calendar"
+ },
+ {
+  "name": "D: التبديل بعد البحث يدفع المدخل",
+  "ok": true,
+  "detail": "state={\"simOrdersView\":1}"
+ },
+ {
+  "name": "D: الرجوع الأخير يعود إلى القائمة",
+  "ok": true,
+  "detail": "view=list"
+ },
+ {
+  "name": "A: دخول الطلبات (الافتراضي تقويم)",
+  "ok": true,
+  "detail": "view=calendar"
+ },
+ {
+  "name": "A: زر «اعرض كقائمة» مكشوف اللمس",
+  "ok": true,
+  "detail": "hit={'hit': True}"
+ },
+ {
+  "name": "A: «اعرض كقائمة» بدّل العرض",
+  "ok": true,
+  "detail": "view=list"
+ },
+ {
+  "name": "A: زر «اعرض كتقويم» مكشوف اللمس (في القائمة)",
+  "ok": true,
+  "detail": "hit={'hit': True}"
+ },
+ {
+  "name": "A: «اعرض كتقويم» بدّل العرض",
+  "ok": true,
+  "detail": "view=calendar"
+ },
+ {
+  "name": "A: التقويم دفع مدخل simOrdersView",
+  "ok": true,
+  "detail": "state={\"simOrdersView\":1}"
+ },
+ {
+  "name": "A: رجوع الهاتف يبقى في التطبيق",
+  "ok": true,
+  "detail": "alive=True"
+ },
+ {
+  "name": "A: رجوع الهاتف يعود إلى القائمة",
+  "ok": true,
+  "detail": "view=list · state=null"
+ },
+ {
+  "name": "B: الوضع الحالي قائمة",
+  "ok": true,
+  "detail": "view=list"
+ },
+ {
+  "name": "B: زر «اعرض كتقويم» مكشوف بعد تمرير 420",
+  "ok": true,
+  "detail": "scrolled={'sel': '.mds-page-search-page', 'y': 420} · hit={'hit': True}"
+ },
+ {
+  "name": "B: التبديل يعمل بعد التمرير",
+  "ok": true,
+  "detail": "tapped=True · view=calendar"
+ },
+ {
+  "name": "B: المدخل مدفوع بعد التمرير",
+  "ok": true,
+  "detail": "state={\"simOrdersView\":1}"
+ },
+ {
+  "name": "B: رجوع الهاتف يعود إلى القائمة (بعد التمرير)",
+  "ok": true,
+  "detail": "view=list · alive=True"
+ },
+ {
+  "name": "C: الدخول بعرض قائمة محفوظ",
+  "ok": true,
+  "detail": "view=list · state=null"
+ },
+ {
+  "name": "C: «اعرض كتقويم» من قائمة محفوظة",
+  "ok": true,
+  "detail": "view=calendar"
+ },
+ {
+  "name": "C: المدخل مدفوع",
+  "ok": true,
+  "detail": "state={\"simOrdersView\":1}"
+ },
+ {
+  "name": "C: رجوع الهاتف يعود إلى القائمة المحفوظة",
+  "ok": true,
+  "detail": "view=list"
+ },
+ {
+  "name": "D: البحث فتح والحقل مركز",
+  "ok": true,
+  "detail": "focused=True"
+ },
+ {
+  "name": "D: الإغلاق لم يقفز بموضع الصفحة",
+  "ok": true,
+  "detail": "y 0→0"
+ },
+ {
+  "name": "D: المبدّل يعمل بعد البحث",
+  "ok": true,
+  "detail": "view=calendar"
+ },
+ {
+  "name": "D: التبديل بعد البحث يدفع المدخل",
+  "ok": true,
+  "detail": "state={\"simOrdersView\":1}"
+ },
+ {
+  "name": "D: الرجوع الأخير يعود إلى القائمة",
+  "ok": true,
+  "detail": "view=list"
+ }
+]

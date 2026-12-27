@@ -483,13 +483,16 @@ def tap_tour(page, sel=None, role=None, name=None, index=0, wait_ms=650):
 
 
 def read_state(page):
-    """(body, screen, sheet, hist) — أو None إن غادر المستند."""
+    """(body, screen, sheet, view, hist) — أو None إن غادر المستند.
+    view: طريقة عرض الطلبات (data-sim-orders-view) — البند 234: الفيصل
+    بين القائمة والتقويم لا اسم الشاشة (واحد للعرضين)."""
     try:
         return page.evaluate(
             "(() => ({"
             " body: (document.querySelector('[data-sim-screen-body^=\"marketNext-\"]') ?? document.querySelector('[data-sim-screen-body]'))?.getAttribute('data-sim-screen-body') ?? null,"
             " screen: document.querySelector('[data-sim-screen]')?.getAttribute('data-sim-screen') ?? null,"
             " sheet: !!document.querySelector('.mds-sheet-panel'),"
+            " view: document.querySelector('[data-sim-orders-view]')?.getAttribute('data-sim-orders-view') ?? null,"
             " hist: JSON.stringify(history.state)"
             "}))()"
         )
@@ -573,6 +576,27 @@ def exp_screen(name):
     return f
 
 
+def exp_orders_view(name, want_push=None):
+    """البند 234: طريقة عرض الطلبات نفسها هي الفيصل (اسم الشاشة واحد
+    للعرضين — exp_screen كان يمر للعرضين معاً). want_push: يجب أن يحمل
+    تاريخ المدخل simOrdersView عند التقويم المُبدَّل إليه بلمسة."""
+    def f(st):
+        pushed = st["hist"].find("simOrdersView") >= 0
+        ok = st["view"] == name and (want_push is None or pushed == want_push)
+        return (f"view={st['view']} state={st['hist']}", ok)
+    return f
+
+
+def root_orders_state():
+    """جذر تبويب الطلبات بعد رجعة التقويم: شاشة الطلبات في القائمة بلا
+    مدخلات فوق الجذر (البند 234: الرجوع من التقويم يعيد القائمة لا
+    يخرج من التطبيق)."""
+    def f(st):
+        return (f"screen={st['screen']} view={st['view']} state={st['hist']}",
+                st["screen"] == "orders" and st["view"] == "list" and st["hist"] == "null")
+    return f
+
+
 def exp_flow(name):
     def f(st):
         return (f"body={st['body']}", st["body"] == name)
@@ -615,12 +639,15 @@ TOURS = {
             (None, "tab", "المال", lambda st: (f"screen={st['screen']}", True)),
             ('button:has-text("مواعيد الدفع")', None, None, exp_body("paymentSchedules")),
         ], [exp_screen("finance")], root_screen_state("finance")),
-        # الطلبات: التقويم (بند 1) — رجوع واحد يعيد القائمة
-        ("الطلبات ← التقويم (بند 1)", [
+        # الطلبات: التقويم (البند 234 — أمر المالك 28/12) — المبدّل يصل
+        # فعلاً إلى ui/ordersView في بناء البحث (أزرار المضيف لا نسخ
+        # خاصة)، فالتقويم يدفع مدخله ورجوع الهاتف يعيد القائمة لا يخرج
+        # من التطبيق. الفيصل طريقة العرض نفسها (view) لا اسم الشاشة.
+        ("الطلبات ← التقويم (البند 234)", [
             (None, "tab", "الطلبات", lambda st: (f"screen={st['screen']}", True)),
-            ('button[aria-label="اعرض كقائمة"]', None, None, exp_screen("orders")),
-            ('button[aria-label="اعرض كتقويم"]', None, None, exp_screen("orders")),
-        ], [exp_screen("orders")], None),
+            ('button[aria-label="اعرض كقائمة"]', None, None, exp_orders_view("list")),
+            ('button[aria-label="اعرض كتقويم"]', None, None, exp_orders_view("calendar", want_push=True)),
+        ], [exp_orders_view("list")], root_orders_state()),
         # مشروعي الآن: المؤشرات
         ("اليوم ← المؤشرات", [
             (None, "tab", "مشروعي الآن", lambda st: (f"screen={st['screen']}", True)),
