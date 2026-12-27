@@ -3916,3 +3916,17 @@ button.sim-later--tap {
 .sim-searchnext-guest .mds-page-search-page {
   padding-block-start: 64px;
 }
+
+/* صفوف نتائج البحث بطول نموذج 12-search (rs0: 64 وإبهام 48): حشوة الصف
+   8 عمودياً كالنموذج لا حشوة ObjectRow العامة — السياق وحده. */
+.sim-searchnext-group .mds-object-row {
+  padding-block: 8px;
+}
+
+/* عمود النص في صفوف نتائج البحث يبقى بجانب الإبهام (النموذج rs0: إبهام
+   48 ونص بجانبه) — عمود النص العام عريض فيلتف تحته فتصير الصفوف مضاعفة
+   الطول؛ السياق وحده: flex: 1 وأرضية صفر. */
+.sim-searchnext-group .mds-object-row > .mds-object-row-text {
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
