@@ -17,6 +17,7 @@ import { useSim, useSimDispatch } from '../state/store';
 import { OwnerTabBar, ReviewerTabBar } from '../screens/parts';
 import { MARKET_BROWSE_SCREENS } from '../state/types';
 import type { Screen } from '../state/types';
+import { MARKET_NEXT_READY } from '../state/featureFlags';
 import { TabBar, TabBarTab, HistoryIcon, ListingsIcon, NavDeliveryIcon, NavMarketIcon, NavOrdersIcon, ProfileIcon, SaveIcon } from '@micro/ds';
 import type { IconSize } from '@micro/ds';
 import { needsDriverUpdate } from '../delivery/parts';
@@ -148,8 +149,15 @@ function SupplierTabBar() {
               /* قرار 21 (سوق v1 — سلوك TabBar): في M-01 إعادة التمرير
                * إلى الأعلى، ومن أي شاشة سوق أخرى العودة إلى M-01
                * بمسح الفلاتر، ومن تبويب آخر آخر شاشة سوق كما تُركت. */
-              if (state.ui.screen === 'market') scrollToTopOf('market');
-              else dispatch({ type: 'market/pressTab' });
+              if (state.ui.screen === 'market') {
+                /* السوق 2.0 (عيب المالك في SIM-PENDING): سلسلة الجولة
+                 * محلية (القسم/النتائج/الفلاتر) فإعادة التمرير لا تكفي —
+                 * الضغط يمر من المخزن (pressTab يوقظ الجولة إلى
+                 * رئيسيتها ويصفّر فلاترها كما قرار 21). المفتاح مطفأ
+                 * فسلوك M-01 القديم كما هو تماماً. */
+                if (MARKET_NEXT_READY) dispatch({ type: 'market/pressTab' });
+                else scrollToTopOf('market');
+              } else dispatch({ type: 'market/pressTab' });
             } else if (item.key === state.ui.screen) scrollToTopOf(item.key);
             else if (item.key === 'myListings') {
               /* قرار 21: S-01 شاشة فرعية بلا شريط — دخولها forward

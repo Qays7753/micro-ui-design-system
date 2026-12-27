@@ -221,6 +221,18 @@
   inset: -4px 0;
 }
 
+/* جولة عيوب الإشعارات 27/12 — الكسور والوحدة على الزر الداكن: هذا الزر
+   ليس .mds-button بل سطح page-notice-action الخاص (brand-anchor داكن)،
+   فقاعدة أزرار Money (الكسور text-secondary للرقم العادي) تركتها رمادية
+   #5B666C فوق الداكن #0E3E46 فلا تُقرأ. كما فُعل مع .mds-button في ملف
+   Money نفسه: السياق هنا سطح الزر هذا — الكسر والوحدة بلون نص الزر كله
+   (on-anchor)، والمحدِّدات (0,3,0) بعد قاعدة §5 عند Money تغلبها. */
+.mds-notifications-page-notice-action .mds-money,
+.mds-notifications-page-notice-action .mds-money .mds-money-fraction,
+.mds-notifications-page-notice-action .mds-money .mds-money-unit {
+  color: inherit;
+}
+
 /* ── الهيكل ── */
 .mds-notifications-page-skeleton {
   position: relative;

@@ -1,4 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { ar } from '../../i18n/ar';
 import { ContactBar, toInternational } from './ContactBar';
@@ -197,5 +199,50 @@ describe('ContactBar — MARKET 2.1.7 options (B3, M-09)', () => {
     expect(line?.textContent).toBe('0791234567');
     // the copy button still carries the raw number in its aria-label
     expect(screen.getByLabelText(ar['contact.copyNumber'].text.replace('{name}', 'أ'))).not.toBeNull();
+  });
+});
+
+describe('ContactBar pair="channel" + offline (13-market S14)', () => {
+  const NAME = 'مؤسسة الخطيب للتغليف';
+
+  it('the channel pair: اتصل wears the anchor colors and واتساب the WhatsApp green — NOT primary/secondary', () => {
+    const { container } = render(<ContactBar value="079 123 4567" label={NAME} pair="channel" />);
+    const call = screen.getByRole('link', { name: ar['sr.contactCall'].text.replace('{name}', NAME) });
+    const wa = screen.getByRole('link', { name: ar['sr.contactWhatsapp'].text.replace('{name}', NAME) });
+    expect(call.className).toContain('mds-contact-bar-channel-call');
+    expect(call.className).not.toContain('mds-button--primary');
+    expect(call.className).not.toContain('mds-button--secondary');
+    expect(wa.className).toContain('mds-contact-bar-channel-whatsapp');
+    expect(container.querySelector('.mds-contact-bar--channel')).not.toBeNull();
+  });
+
+  it('primaryChannel swaps the PLACES alone, not the colors (S14 «يتبدل المكان، لا اللون»)', () => {
+    const { container } = render(<ContactBar value="079 123 4567" label={NAME} pair="channel" primaryChannel="whatsapp" />);
+    const row = container.querySelector('.mds-contact-bar-row');
+    const first = row?.children[0] as HTMLElement;
+    expect(first.className).toContain('mds-contact-bar-channel-whatsapp');
+    const links = row?.querySelectorAll('.mds-contact-bar-link');
+    expect(links?.length).toBe(2);
+    // the colors ride the channel classes, never the primary/secondary swap
+    expect(first.className).not.toContain('mds-button--primary');
+  });
+
+  it('offline: both buttons sit neutral with NO href — the links never open (S14 بلا إنترنت)', () => {
+    const { container } = render(<ContactBar value="079 123 4567" label={NAME} pair="channel" offline />);
+    expect(container.querySelector('.mds-contact-bar--offline')).not.toBeNull();
+    const links = Array.from(container.querySelectorAll('.mds-contact-bar-link')) as HTMLAnchorElement[];
+    expect(links.length).toBe(2);
+    for (const a of links) {
+      expect(a.getAttribute('href')).toBeNull();
+      expect(a.getAttribute('aria-disabled')).toBe('true');
+    }
+  });
+
+  it('the offline CSS and the channel pair carry the model measurements', () => {
+    const css = readFileSync(join(__dirname, 'ContactBar.css'), 'utf8');
+    expect(css).toContain('.mds-contact-bar--channel .mds-contact-bar-link');
+    expect(css).toContain('var(--mds-color-contact-whatsapp)');
+    expect(css).toContain('var(--mds-color-contact-whatsapp-pressed)');
+    expect(css).toContain('.mds-contact-bar--offline .mds-contact-bar-link');
   });
 });

@@ -80,7 +80,13 @@ export function saveState(state: SimState): void {
   // م4 — شريط المطوّر أداة وليس جزءًا التجربة: لا يُحفظ — يبدأ مخفيًا عند
   // كل فتح ويظهر فقط بمفتاح لوحة المحاكاة.
   const toggles = { ...rest.toggles, devBar: false };
-  const snap: Snapshot = { version: DATA_VERSION, state: { ...rest, toggles, pricing: { saved: pricingSaved, openSavedId: null, draft: null, dirty: false, exitAsk: false, saveFailed: false, deletedNotice: false, rollback: null } } };
+  /* السوق 2.0: سلسلة الجولة (nextFlow) وعدّاد تبويبها (nextHomePress)
+   * عابرة للجلسة (كui — وقال المنسق «المخزن يبقيها عبر الجولة» أي داخل
+   * الجلسة): لا تُحفظان على الجهاز — فتح جديد يبدأ الرئيسية (ف-ح9:
+   * التبويب الذي يُفتح أول مرة يبدأ من صفر)، لا القسم الذي غادرته
+   * جلسة غابرة. رصده اختبار الجولة المدموجة (تلوث الجلسة التالية). */
+  const { nextFlow: _nextFlow, nextHomePress: _nextHomePress, ...marketRest } = rest.market;
+  const snap: Snapshot = { version: DATA_VERSION, state: { ...rest, market: marketRest, toggles, pricing: { saved: pricingSaved, openSavedId: null, draft: null, dirty: false, exitAsk: false, saveFailed: false, deletedNotice: false, rollback: null } } };
   window.localStorage.setItem(keyFor(DATA_VERSION), JSON.stringify(snap));
 }
 
@@ -111,6 +117,10 @@ function hydrate(state: unknown): SimState {
     tasks: base.tasks,
     toggles: { ...base.toggles, ...(s.toggles ?? {}) },
     identity: { ...base.identity, ...(s.identity ?? {}) },
+    // السوق 2.0: سلسلة الجولة وعدّاد تبويبها عابرة للجلسة — تُروى من
+    // البذرة دائماً مهما حملت اللقطة (اللقطات القديمة بلا الحقلين
+    // أصلاً، والجديدة يطرحهما الحفظ نفسه).
+    market: { ...base.market, ...(s.market ?? {}), nextFlow: base.market.nextFlow, nextHomePress: base.market.nextHomePress },
     // أدواتي-1: اللقطات القديمة قد تنقص حقول التسعير العابرة الجديدة —
     // تُدمج على الافتراضي كي تبقى المحفوظات القديمة مقروءة (معيار 33).
     pricing: { ...base.pricing, ...(s.pricing ?? {}) },

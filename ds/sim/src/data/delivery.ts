@@ -52,7 +52,9 @@ export const DELIVERIES: readonly Delivery[] = [
     status: 'inProgress',
     evidence: 'photo',
     evidenceProvided: null,
-    description: 'كوز قماش للخياطة المتعاونة — من مخزن الورشة',
+    // جولة عيوب الإشعارات 27/12: بقايا المشروع القديم — بضاعة ت3 من
+    // منتجات Zman Greens (منتجاتي م2) لا «كوز قماش» عالم الخياطة القديم.
+    description: 'طقم شموع معطرة — 3 عطور',
   },
   {
     id: 'ت4',

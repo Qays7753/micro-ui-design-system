@@ -194,3 +194,54 @@ describe('QuantityStepper MANAGE (MANAGE-COMPONENTS-SPECS §3.3, PLAN-MANAGE MA3
     expect(container.querySelector('[data-ds-check="quantity-value"]')?.textContent).toBe('2.5');
   });
 });
+
+describe('QuantityStepper variant="face" + total (13-market S12)', () => {
+  it('the face variant wraps each icon in the 40 radius-md white face', () => {
+    const { container } = render(<QuantityStepper label="الكمية" value={2} min={2} step={2} variant="face" />);
+    expect(container.querySelectorAll('.mds-quantity-stepper-face').length).toBe(2);
+    expect(container.querySelector('.mds-quantity-stepper-face')?.className).toContain('mds-quantity-stepper-face');
+    const css = readFileSync(join(__dirname, 'QuantityStepper.css'), 'utf8');
+    expect(css).toContain('.mds-quantity-stepper-face');
+    expect(css).toContain('.mds-quantity-stepper-total');
+  });
+
+  it('the total slot renders the app label over the app amount node', () => {
+    const { container } = render(
+      <QuantityStepper
+        label="الكمية"
+        value={2}
+        min={2}
+        step={2}
+        variant="face"
+        totalLabel="المجموع تقريباً"
+        total={<b>17.000 د</b>}
+      />,
+    );
+    expect(screen.getByText('المجموع تقريباً')).not.toBeNull();
+    expect(screen.getByText('17.000 د')).not.toBeNull();
+    expect(container.querySelector('.mds-quantity-stepper-total')).not.toBeNull();
+    expect(container.querySelector('.mds-quantity-stepper--with-total')).not.toBeNull();
+  });
+
+  it('stepping updates the total through the app (onChange drives it)', async () => {
+    function Harness() {
+      const [qty, setQty] = useState(2);
+      return (
+        <QuantityStepper
+          label="الكمية"
+          value={qty}
+          min={2}
+          step={2}
+          variant="face"
+          totalLabel="المجموع تقريباً"
+          total={<span data-testid="total">{`${qty * 8500} د`}</span>}
+          onChange={setQty}
+        />
+      );
+    }
+    render(<Harness />);
+    expect(screen.getByTestId('total').textContent).toBe('17000 د');
+    fireEvent.click(screen.getByRole('button', { name: ar['quantity.increase'].text }));
+    expect(screen.getByTestId('total').textContent).toBe('34000 د');
+  });
+});

@@ -1384,6 +1384,11 @@ export const arBase = {
   'lab.tools': { kind: 'screen-reader', text: 'أدوات المختبر' },
   'lab.toolsTitle': { kind: 'title', text: 'أدوات المختبر' },
   'lab.h.toggle': { kind: 'title', text: 'إعداد يعمل فوراً' },
+  /* 13-market (الجزء 2 بند 1): صفحات مختبر مكوّنات تفاصيل الإعلان —
+     بطاقات الشرائح، والعدّاد مع «المجموع تقريباً»، وحالات زرّي S14. */
+  'lab.h.marketKitTiers': { kind: 'title', text: 'بطاقات الشرائح S12' },
+  'lab.h.marketKitStepper': { kind: 'title', text: 'الكمية والمجموع' },
+  'lab.h.marketKitContact': { kind: 'title', text: 'حالات الاتصال S14' },
   'title.toggle': { kind: 'title', text: 'المفتاح' },
   'lab.h.switch': { kind: 'title', text: 'زر التشغيل والإطفاء' },
   'title.switch': { kind: 'title', text: 'الزر' },
