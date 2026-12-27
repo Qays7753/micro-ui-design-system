@@ -9,16 +9,16 @@
  * (PLAN-DELIVERY §4 البند 4)، والمبالغ كلها عبر Money، والأرقام غربية
  * 0–9 حصرًا (الموجز §8، ر-24).
  */
-import { ActivityLog, ContactBar, IsolatedText, KeyValueList, Money, NextActionCard, OrderRow, RatingStars, RouteLine, StatusBadge, Well,  } from '@micro/ds';
+import { ActivityLog, Button, ContactBar, FavoriteIcon, FilterChips, IsolatedText, KeyValueList, Money, NextActionCard, OrderRow, RatingStars, RouteLine, StatusBadge, Well,  } from '@micro/ds';
 import type { ActivityItem } from '@micro/ds';
 import type { ReactNode } from 'react';
 import { ARRIVAL_SLOTS, bookingNumber, bookingStateLabel, clockOf, dateTimeDisplay, dayDisplay, driverNumber, moneyD, nextActionCard, resolveTimes, SIM_NOW, isPast,  } from '../data/bookings';
 import { PROJECTS, SIM_TODAY } from '../data';
 import type { Booking, BookingDriver, BookingTone, BookingViewer, BookingRouteStop } from '../data/bookings';
 import type { RouteStop } from '@micro/ds';
-import type { NeedsDecision } from './types';
-import { FINISHED_STATES, UPCOMING_STATES } from './types';
-import { dateDisplay, time12 } from '../format';
+import type { DeliveryFilters, NeedsDecision } from './types';
+import { FINISHED_STATES, GOVERNORATES, UPCOMING_STATES, VEHICLE_TYPES, WEEK_DAYS } from './types';
+import { dateDisplay, time12, weekdayAr } from '../format';
 import { dinarText, moneyText } from '../screens/parts';
 import { SuggestionSection } from '../screens/owner/SuggestSheet';
 import { useSim } from '../state/store';
@@ -639,6 +639,136 @@ export function driverNumberOf(d: BookingDriver): string {
  *  (الرقم مع المثنى حشو)، و«N سائقين» للثلاثة حتى العشرة، و«N سائقاً»
  *  فوقها. كان دليل المالك يقول «2 سائقين يطابقان» ودليل الزائر
  *  «2 سائقاً» للمجموعة نفسها. */
+/**
+ * صف خلايا فلاتر الدليل وسطر نتيجته (دليل السائقين — انتقل إلى الثالث
+ * 27/12؛ المرجع نموذج 13-market ‏S07–S11 وS17–S19 حرفياً): أربع خلايا
+ * متساوية (من/إلى/اليوم/السيارة) بقوائم منسدلة تحت خلاياها بعرض ثابت
+ * (المحافظات والأيام 216 والسيارات 288 — MICRO-CARS-1.0)، واليوم تبدأ
+ * قائمته من اليوم نفسه («اليوم» ثم «غداً» كما S10)، والخلية المختارة
+ * داكنة وفي السيارة الاسم القصير («شاحنة»). والسطر (§2.4): العدد بوزن
+ * 600 يميناً، ثم «امسح الكل» إن وُجد فلتر، و«المفضلون» يساراً على
+ * السطر نفسه — حبة فيها قلب المكتبة 16 (للزائر بلا مفضلين — V-01:
+ * «ولا رقاقة «المفضلون»»).
+ */
+export function DirectoryFilters({
+  filters,
+  onPatch,
+  onClear,
+  count,
+  favorites = true,
+}: {
+  filters: DeliveryFilters;
+  onPatch: (patch: Partial<DeliveryFilters>) => void;
+  onClear: () => void;
+  count: number;
+  favorites?: boolean;
+}) {
+  const projectGov = 'عمّان';
+  const govMenuOptions = (prefix: string) =>
+    GOVERNORATES.flatMap((g) =>
+      g === projectGov
+        ? [{ value: `${prefix}:عمّان`, label: g, caption: 'محافظة مشروعك' }]
+        : [{ value: `${prefix}:${g}`, label: g }],
+    );
+  /* S10: القائمة تبدأ من اليوم نفسه — الجمعة «اليوم» ثم السبت «غداً»
+     ثم بقية الأسبوع (WEEK_DAYS من السبت: نبدأ من فهرس اليوم). */
+  const todayIndex = WEEK_DAYS.indexOf(weekdayAr(SIM_TODAY));
+  const dayMenuOptions = WEEK_DAYS.slice(todayIndex)
+    .concat(WEEK_DAYS.slice(0, todayIndex))
+    .flatMap((d, i) =>
+      i === 0
+        ? [{ value: `day:${d}`, label: d, caption: 'اليوم' }]
+        : i === 1
+          ? [{ value: `day:${d}`, label: d, caption: 'غداً' }]
+          : [{ value: `day:${d}`, label: d }],
+    );
+  const carMenuOptions = VEHICLE_TYPES.map((v) => ({
+    value: `car:${v.kind}`,
+    label: v.kind,
+    caption: v.carries,
+  }));
+  const cells = [
+    {
+      value: filters.from ? `from:${filters.from}` : 'from',
+      label: 'من',
+      selectedLabel: filters.from || undefined,
+      menu: { clearLabel: 'أي محافظة', options: govMenuOptions('from'), size: 'standard' as const },
+    },
+    {
+      value: filters.to ? `to:${filters.to}` : 'to',
+      label: 'إلى',
+      selectedLabel: filters.to || undefined,
+      menu: { clearLabel: 'أي محافظة', options: govMenuOptions('to'), size: 'standard' as const },
+    },
+    {
+      value: filters.day ? `day:${filters.day}` : 'day',
+      label: 'اليوم',
+      selectedLabel: filters.day || undefined,
+      menu: { clearLabel: 'أي يوم', options: dayMenuOptions, size: 'standard' as const },
+    },
+    {
+      value: filters.vehicle ? `car:${filters.vehicle}` : 'car',
+      label: 'السيارة',
+      selectedLabel: filters.vehicle || undefined,
+      /* MICRO-CARS-1.0: الاسم القصير في الخلية (76 على 360) — قارئ
+         الشاشة يسمع الكامل (selectedLabel فوق). */
+      shortLabel: VEHICLE_TYPES.find((v) => v.kind === filters.vehicle)?.short,
+      menu: { clearLabel: 'أي سيارة', options: carMenuOptions, size: 'wide' as const },
+    },
+  ];
+  const appliedValues = [
+    filters.from ? `from:${filters.from}` : null,
+    filters.to ? `to:${filters.to}` : null,
+    filters.day ? `day:${filters.day}` : null,
+    filters.vehicle ? `car:${filters.vehicle}` : null,
+  ].filter((x): x is string => x !== null);
+  const onCellsChange = (next: string[]) => {
+    const patch: Partial<DeliveryFilters> = { from: '', to: '', day: '', vehicle: '' };
+    for (const item of next) {
+      if (item.startsWith('from:')) patch.from = item.slice('from:'.length);
+      else if (item.startsWith('to:')) patch.to = item.slice('to:'.length);
+      else if (item.startsWith('day:')) patch.day = item.slice('day:'.length);
+      else if (item.startsWith('car:')) patch.vehicle = item.slice('car:'.length);
+    }
+    onPatch(patch);
+  };
+  const hasFilter = Boolean(filters.from || filters.to || filters.day || filters.vehicle || filters.favoritesOnly);
+  return (
+    <>
+      <div className="sim-delivery-cells">
+        <FilterChips
+          leading={[]}
+          layout="cells"
+          cells={cells}
+          value={appliedValues}
+          onChange={onCellsChange}
+          label="فلاتر الدليل"
+          allLabel="الكل"
+        />
+      </div>
+      <div className="sim-result-line" role="status" aria-live="polite">
+        <b className="sim-result-line__count">{driversCountWord(count)}</b>
+        {hasFilter ? (
+          <Button variant="text" size="sm" onPress={onClear}>
+            امسح الكل
+          </Button>
+        ) : null}
+        {favorites ? (
+          <button
+            type="button"
+            className={['sim-fav-toggle', filters.favoritesOnly ? 'sim-fav-toggle--on' : ''].filter(Boolean).join(' ')}
+            aria-pressed={filters.favoritesOnly === true}
+            onClick={() => onPatch({ favoritesOnly: !filters.favoritesOnly })}
+          >
+            <FavoriteIcon size={16} weight={filters.favoritesOnly ? 'fill' : 'regular'} aria-hidden="true" />
+            المفضلون
+          </button>
+        ) : null}
+      </div>
+    </>
+  );
+}
+
 export function driversCountWord(n: number): string {
   if (n === 0) return 'لا سائقين';
   if (n === 1) return 'سائق واحد';

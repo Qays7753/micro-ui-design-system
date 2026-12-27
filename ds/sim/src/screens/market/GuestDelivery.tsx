@@ -24,7 +24,8 @@ import {
 import { useSim, useSimDispatch } from '../../state/store';
 import { directoryDrivers } from '../../data/bookings';
 import type { BookingDriver } from '../../data/bookings';
-import { driverPhoto, liveDriver, driversCountWord } from '../../delivery/parts';
+import { DirectoryFilters, driverPhoto, liveDriver } from '../../delivery/parts';
+import { driverMatchesFilters } from '../owner/DeliveryScreen';
 import { DriverFileBody } from '../owner/DriverFileScreen';
 
 /* ── V-01: الدليل للزائر ────────────────────────────────────────────── */
@@ -56,6 +57,12 @@ export function GuestDelivery() {
   }
 
   const drivers = directoryDrivers([...state.bookingDrivers]);
+  /* فلاتر الدليل للزائر (V-01: «O-01 نفسها بهذه الفروق» — والفروق
+     * المذكورة بلا نجمة مفضلين ورقاقة «المفضلون» وبلا «حجوزاتي»):
+     * الخلايا الأربع وسطر النتيجة بالشكل المشترك نفسه (S07–S11)،
+     * والمطابقة بفلترة مباشرة هنا — عدّ النتيجة حياً كدليل المالك. */
+  const filters = state.delivery.filters;
+  const matched = drivers.filter((d) => driverMatchesFilters(d, filters));
   return (
     <>
       {/* أعلى الدليل: شريط معلومة لا يُغلق (V-01). */}
@@ -64,15 +71,19 @@ export function GuestDelivery() {
         label="التوصيل لأصحاب المشاريع. يمكنك تصفح السائقين، والحجز بعد تسجيل الدخول."
         placement="inline"
       />
-      {/* عيب جولة التصليح 7: صيغة عدد السائقين الموحدة للدليلين —
-          «سائقان» كما في دليل المالك، لا «N سائقاً». */}
-      <p className="sim-delivery-count">{driversCountWord(drivers.length)}</p>
+      <DirectoryFilters
+        filters={filters}
+        onPatch={(patch) => dispatch({ type: 'delivery/filters', patch })}
+        onClear={() => dispatch({ type: 'delivery/filtersClear' })}
+        count={matched.length}
+        favorites={false}
+      />
       {/* عيب جولة التصليح 5 (V-01: لا نجمة مفضلين للزائر): القلب يظهر
           لأن المكوّن يرسمه دومًا حتى بلا onFavorite — عيب مكتبة مسجّل
           بالدليل للوكيل الأول في DIAGNOSIS-PHONE #39 ويبقى ظاهرًا حتى
           يصلحه (إخفاء عيب المكتبة من المحاكاة ممنوع). */}
       <div className="sim-delivery-grid">
-        {drivers.map((d) => (
+        {matched.map((d) => (
           <GuestDriverCardOf key={d.id} d={d} />
         ))}
       </div>
@@ -100,7 +111,8 @@ function GuestDriverCardOf({ d }: { d: BookingDriver }) {
           ? { isNew: true }
           : { value: String(d.rating.value.toFixed(1)), count: d.rating.count }
       }
-      meta={`${d.vehicle.kind} · ${d.home.area} · ${'isNew' in d.rating ? 'سائق جديد' : `${d.rating.deliveries} توصيلة`}`}
+      /* S07: «بكب · 47 توصيلة» — الصنف والعدد فقط. */
+      meta={`${d.vehicle.kind} · ${'isNew' in d.rating ? 'سائق جديد' : `${d.rating.deliveries} توصيلة`}`}
       onPress={() => dispatch({ type: 'delivery/openDriver', id: d.id })}
     />
   );

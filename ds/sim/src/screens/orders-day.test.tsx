@@ -318,16 +318,28 @@ describe('القرار 81أ (MICRO-ORDERS-CALENDAR): الطيّ من تمرير 
     document.documentElement.scrollTop = 0;
   });
 
-  test('R4-5 + R2-A13: لا صف يتيم للتبديل في القائمة — الزر في نهاية صف الأفعال نفسه', async () => {
+  test('أمر 27/12 (O02): شريط الأدوات نفسه في العرضين — لا صف أفعال نصي، والتبديل لا يحرّك إلا أيقونة الزر الأخير', async () => {
     await ownerOrders();
-    await switchView('list');
-    // الصف اليتيم حُذف
+    // الصف اليتيم حُذف، وصف الأزرار النصية («أضف طلباً لليوم»/«المنتجات») معه:
+    // القائمة تفتح على صف الأدوات نفسه (الشهر بسهميه ثم + الداكن فالمنتجات
+    // فزر العرض) — مبدّل واحد لا زرين نصيين.
     expect(document.querySelector('.sim-view-toggle-row')).toBeNull();
-    // والزر موجود داخل صف الأفعال
-    const actionsRow = document.querySelector('.sim-actions-row') as HTMLElement;
-    expect(actionsRow).toBeTruthy();
+    const toolsRow = () => document.querySelector('.sim-ordcal-tools');
+    // مواضع الأزرار الثلاثة قبل التبديل
+    const posBefore = [...document.querySelectorAll('.sim-ordcal-tools button')]
+      .map((b) => b.getAttribute('aria-label'));
+    expect(posBefore).toEqual(['الشهر السابق', 'الشهر التالي', 'أضف طلباً ليوم 27/11/2026', 'المنتجات', 'اعرض كقائمة']);
+    await switchView('list');
+    // نفس الصف ما زال في مكانه (لا صف يتيم ولا أزرار نصية)
+    expect(document.querySelector('.sim-ordcal-tools')).toBe(toolsRow());
+    expect(document.querySelector('.sim-actions-row')).toBeNull();
+    expect(document.querySelector(".sim-screen__body[data-sim-orders-view='list'] .sim-ordcal-tools")).toBeTruthy();
+    // والزر الأخير وحده بدل أيقونته وعنوانه
+    const posAfter = [...document.querySelectorAll('.sim-ordcal-tools button')]
+      .map((b) => b.getAttribute('aria-label'));
+    expect(posAfter).toEqual(['الشهر السابق', 'الشهر التالي', 'أضف طلباً ليوم 27/11/2026', 'المنتجات', 'اعرض كتقويم']);
     const toggle = screen.getByRole('button', { name: 'اعرض كتقويم' });
-    expect(actionsRow.contains(toggle)).toBe(true);
+    expect(toggle.closest('.mds-period-switcher')).toBeTruthy();
   });
 
   test('75د/R4-6 (بقرار 81أ): العدد مرة واحدة في عنوان اليوم — التراكوتا في العنوان وحده، و«N متأخرة» إن وُجدت وحدها', async () => {
@@ -342,7 +354,7 @@ describe('القرار 81أ (MICRO-ORDERS-CALENDAR): الطيّ من تمرير 
     expect(head.getAttribute('data-ds-signal-line')).toBe('l6-today');
     expect(head.querySelector('.sim-today-dot')).toBeTruthy();
     expect(head.querySelector('.sim-ordcal-hd__today')?.textContent).toBe('اليوم');
-    // كثافة اليوم (26/12/2026): 13 طلباً — العدد العربي للجملة
+    // كثافة اليوم (26/12/2026): 13 طلبًا — العدد العربي للجملة
     expect(head.querySelector('.sim-ordcal-hd__count')?.textContent).toContain('13 طلبًا');
     // القرار 4: شارة «لا متأخرة» حُذفت — لا كلمة «متأخرة» حين لا
     // متأخر في البيانات (البذرة لا متأخر فيها)، ولا شارة إطلاقاً
@@ -351,7 +363,7 @@ describe('القرار 81أ (MICRO-ORDERS-CALENDAR): الطيّ من تمرير 
     expect(document.querySelectorAll('.sim-ordcal-hd__count').length).toBe(1);
   });
 
-  test('القرار 77: لا صف أفعال مستقل في التقويم — زر + وسمّه الكامل وأيقونة المنتجات على سطر المبدّل', async () => {
+  test('القرار 77: لا صف أفعال مستقل في العرضين — الأزرار الثلاثة على سطر المبدّل دائماً', async () => {
     await ownerOrders();
     // (1) صف الأفعال المستقل حُذف من عرض التقويم — وجوده كسر مباشر.
     expect(document.querySelector(".sim-screen__body[data-sim-orders-view='calendar'] .sim-actions-row")).toBeNull();
@@ -364,12 +376,35 @@ describe('القرار 81أ (MICRO-ORDERS-CALENDAR): الطيّ من تمرير 
     expect(products.closest('.mds-period-switcher')).toBeTruthy();
     // (4) البلطة الثالثة: التبديل إلى القائمة (ج6 كما هو).
     expect(screen.getByRole('button', { name: /اعرض كقائمة/ }).closest('.mds-period-switcher')).toBeTruthy();
-    // (5) في القائمة يبقى صف الأفعال (R4-5: زر التبديل في نهايته) —
-    //     التبديل يظهر الصف ويزيل البلاطات عن سطر لا مبدّل فيه.
+    // (5) في القائمة يبقى الشريط نفسه بالأزرار الثلاثة نفسها (O02):
+    //     زر + ما زال على سطر المبدّل — الشريط واحد في العرضين.
     await switchView('list');
     await waitFor(() => {
-      expect(document.querySelector(".sim-screen__body[data-sim-orders-view='list'] .sim-actions-row")).toBeTruthy();
+      expect(document.querySelector(".sim-screen__body[data-sim-orders-view='list'] .sim-ordcal-tools")).toBeTruthy();
     });
-    expect(screen.getByRole('button', { name: /أضف طلباً ليوم 27\/11\/2026/ }).closest('.mds-period-switcher')).toBeNull();
+    expect(screen.getByRole('button', { name: /أضف طلباً ليوم 27\/11\/2026/ }).closest('.mds-period-switcher')).toBeTruthy();
+  });
+
+  test('O02 (أمر 27/12): عناوين مجموعات القائمة — متأخرة أولاً، واليوم بنقطته وعدده الكلامي بلا تاريخ، وغداً، فاليوم والتاريخ، والكمية في نهاية العنوان لا تُقص', async () => {
+    await ownerOrders();
+    await switchView('list');
+    const heads = [...document.querySelectorAll('.mds-agenda-list-heading--day')];
+    expect(heads.length).toBeGreaterThan(0);
+    const texts = heads.map((h) => (h.textContent ?? '').trim());
+    // البذرة لا متأخر فيها: أول عنوان «اليوم» (لا «متأخرة»)، بلا تاريخ،
+    // وعدده كلامي عربي: 13 طلبًا
+    expect(texts[0]).toBe('اليوم13 طلبًا');
+    // «اليوم» بالنقطة واللون (hl)، ولا نقطة لغيره
+    expect(heads[0]!.querySelector('.mds-agenda-list-heading-dot')).not.toBeNull();
+    expect(heads[0]!.querySelector('.mds-agenda-list-hl')?.textContent).toBe('اليوم');
+    // غداً بلا تاريخ وبعدده الكلامي
+    expect(texts).toContain('غداًطلبان');
+    // الأيام البعيدة باسم اليوم والتاريخ بلا سنة
+    expect(texts.some((t) => t.startsWith('الأحد 29/11'))).toBe(true);
+    // الكمية × 600 في نهاية عنوان طلبها في القائمة (البندان 215 و216)
+    const row600 = [...document.querySelectorAll('.mds-object-row')]
+      .find((r) => (r.textContent ?? '').includes('600'));
+    expect(row600).toBeTruthy();
+    expect(row600!.querySelector('.mds-object-row-title-end')?.textContent).toContain('× 600');
   });
 });
