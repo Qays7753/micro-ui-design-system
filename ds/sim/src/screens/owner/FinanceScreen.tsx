@@ -51,6 +51,7 @@ import {
 import { SearchNextHost } from '../search/SearchNext';
 import { FINANCE_HERO } from '../../texts';
 import { DEBT_KIND_WORDS, FUNDS, MOVEMENT_OP_WORDS, SIM_TODAY, WEEK_START, debtAgeWord, endOfDayBalances, fundBalance, totalBalance, debtsSummary } from '../../data';
+import type { DebtKind } from '../../data';
 import type { Debt } from '../../data/types';
 import { useOpenedMark } from '../../motion/useOpenedMark';
 import { movementSearchText } from '../barSearch';
@@ -79,7 +80,7 @@ function fundIcon(kind: string) {
 }
 
 /** أسماء بطاقتي الصندوقين في «فلوسك» (القرار 88 §3/M01): «الكاش»
- *  و«الحساب» — الاسم الرسمي الكامل «درج الكاش» يبقى للوصف في صفوف
+ *  و«الحساب» — الاسم الرسمي الكامل «الكاش» يبقى للوصف في صفوف
  *  الحركات وورقة الصندوق ونموذج التحويل (من البيانات نفسها). */
 const MONEY_CARD_NAME: Record<string, string> = {
   'fund-cash': 'الكاش',
@@ -171,17 +172,20 @@ export function FinanceScreen() {
 
   // The period's movements (this week), up to 5 rows — خلف المفتاح القديم
   // فقط: مع بطاقة الميزان (MONEY_NEXT_READY) تعرض الشاشة آخر خمس
-  // دائماً (P-30 — أسهم الأسبوع تخص البطاقة وحدها).
+  // دائماً (P-30 — أسهم الأسبوع تخص البطاقة وحدها). أمر المالك 28/12
+  // (العيب 3): الأحدث أولاً في العرضين — كانت المعاينة القديمة تصعد
+  // من الأقدم (25/11 فوق 26/11)، وجولة بطاقة الميزان كانت تقلب آخر
+  // الخمس فيصير حركةَ 26/11 فوق حركات 27/11.
   const periodMovements = view.movements
     .filter((m) => m.saved && m.date >= weekDays[0]! && m.date <= weekDays[6]!)
     .filter(movementMatches)
-    .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+    .sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
   const recentMovements = view.movements
     .filter((m) => m.saved)
     .filter(movementMatches)
     .sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
   const visibleMovements = MONEY_NEXT_READY
-    ? recentMovements.slice(0, 5).reverse()
+    ? recentMovements.slice(0, 5)
     : periodMovements.slice(0, 5);
   // S3: الصناديق والمستحقات المفتوحة تُفلتر بالبحث المعتمد (قسم فارغ
   // يختفي كعادته — الأقسام تُبنى من بيانات حية).
@@ -197,17 +201,27 @@ export function FinanceScreen() {
   // القرار 75 (أ.2): مجموعتان — «لك» ثم «عليك»، كلٌّ بسطحه وصفوفه.
   const forYouDebts = openDebts.filter((d) => d.side === 'forYou');
   const againstYouDebts = openDebts.filter((d) => d.side === 'againstYou');
-  // سطر العدّ في بطاقتي «لك» و«عليك» (القرار 88 §3/M01): «عند 3 زبائن»
-  // و«لـ4 مورّدين» من البيانات — كلمة المورّدين بلامها كما في المواصفة
-  // (M01 نفسها)، والعدد معزول بسطر الكلمة في المكتبة (IsolatedText).
-  // القرار 79أ (الحالات): المشروع الجديد بلا ديون — الرقم 0.000 د وسطر
-  // الوصف «لا أحد» في البطاقتين معاً.
+  // سطر العدّ في بطاقتي «لك» و«عليك» (القرار 88 §3/M01): الكلمة تتبع
+  // البيانات (أمر المالك 28/12 — العيب 1: الأربعة تحت «عليك» مورد ودين
+  // قديم ومبلغ مستدان من شخص ورد لزبون، فلا تكذب عليها «مورّدين») —
+  // كل ديون الصف زبائن → «زبائن»، وكلها موردين → «مورّدين»، وما خلط
+  // أصنافاً → «أشخاص». والعدد معزول بسطر الكلمة في المكتبة
+  // (IsolatedText). القرار 79أ (الحالات): المشروع الجديد بلا ديون —
+  // الرقم 0.000 د وسطر الوصف «لا أحد» في البطاقتين معاً.
+  const CUSTOMER_DEBT_KINDS = new Set<DebtKind>(['saleRemainder', 'priorReceivable', 'customerRefund']);
+  const SUPPLIER_DEBT_KINDS = new Set<DebtKind>(['supplier']);
+  const countedNoun = (debts: readonly { kind: DebtKind }[]) =>
+    debts.every((d) => CUSTOMER_DEBT_KINDS.has(d.kind))
+      ? { zero: 'زبائن', one: 'زبون واحد', two: 'زبونين', few: 'زبائن', many: 'زبوناً' }
+      : debts.every((d) => SUPPLIER_DEBT_KINDS.has(d.kind))
+        ? { zero: 'مورّدين', one: 'مورّد واحد', two: 'مورّدين', few: 'مورّدين', many: 'مورّداً' }
+        : { zero: 'أشخاص', one: 'شخص واحد', two: 'شخصين', few: 'أشخاص', many: 'شخصاً' };
   const forYouCounted = summary.forYouParties === 0
     ? 'لا أحد'
-    : `عند ${pluralAr(summary.forYouParties, { zero: 'زبائن', one: 'زبون واحد', two: 'زبونين', few: 'زبائن', many: 'زبوناً' })}`;
+    : `عند ${pluralAr(summary.forYouParties, countedNoun(forYouDebts))}`;
   const againstYouCounted = summary.againstYouParties === 0
     ? 'لا أحد'
-    : `لـ${pluralAr(summary.againstYouParties, { zero: 'مورّدين', one: 'مورّد واحد', two: 'مورّدين', few: 'مورّدين', many: 'مورّداً' })}`;
+    : `لـ${pluralAr(summary.againstYouParties, countedNoun(againstYouDebts))}`;
   // القرار 88 §2: شريط حجم المبلغ للصف كله — الأربعة بحجم واحد يحدده
   // أطولها (رصيدا الصندوقين ومجموعا «لك» و«عليك»). 
   const band = moneyBandOf([

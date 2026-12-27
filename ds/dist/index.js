@@ -7975,7 +7975,7 @@ function _i({ size: e = 28, className: n, ...a }) {
       ...a,
       children: [
         /* @__PURE__ */ t("g", { fill: "currentColor", children: f0 }),
-        /* @__PURE__ */ t("g", { fill: "var(--mds-color-on-dark)", children: g0 })
+        /* @__PURE__ */ t("g", { fill: "var(--mds-color-on-dark)", transform: "translate(128 128) scale(0.95) translate(-128 -128)", children: g0 })
       ]
     }
   );
