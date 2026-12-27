@@ -8,6 +8,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { scrollToTopOf } from '../motion/scrollRestore';
+import { NOTIFY_ORDERS_NEXT_READY } from '../state/featureFlags';
 import { useScreenKey, useScreenPinned } from '../motion/screenPresence';
 import type { ComponentType, ReactNode } from 'react';
 import {
@@ -336,7 +337,13 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore, barAct
               <IconButton
                 variant="secondary"
                 label={unread ? `الإشعارات، ${unread} غير مقروءة` : 'الإشعارات'}
-                onPress={() => dispatch({ type: 'ui/openSheet', id: 'notifications' })}
+                onPress={() =>
+                  // أمر المالك 26/12 (الجزء 3-أ): خلف المفتاح الجرس يفتح
+                  // الصفحة الكاملة؛ على main يبقى على ورقة NotificationCenter.
+                  NOTIFY_ORDERS_NEXT_READY
+                    ? dispatch({ type: 'ui/navigate', screen: 'notifications', kind: 'forward' })
+                    : dispatch({ type: 'ui/openSheet', id: 'notifications' })
+                }
               >
                 <NotificationsIcon />
                 {/* R2-B10: لغة شارات واحدة — الجرس بشارة عددية بنمط شارة
@@ -353,7 +360,13 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore, barAct
               <NotificationsButton
                 value={unread}
                 label={unread ? `الإشعارات، ${unread} غير مقروءة` : 'الإشعارات'}
-                onPress={() => dispatch({ type: 'ui/openSheet', id: 'notifications' })}
+                onPress={() =>
+                  // أمر المالك 26/12 (الجزء 3-أ): خلف المفتاح الجرس يفتح
+                  // الصفحة الكاملة؛ على main يبقى على ورقة NotificationCenter.
+                  NOTIFY_ORDERS_NEXT_READY
+                    ? dispatch({ type: 'ui/navigate', screen: 'notifications', kind: 'forward' })
+                    : dispatch({ type: 'ui/openSheet', id: 'notifications' })
+                }
               />
             )}
             {/* ت17 — التفكير يعبر إغلاق اللوحة: الجسر يظهر التحميل على

@@ -6,6 +6,7 @@
  * يعرض الدعوة، والقص مربع لل ودائرة للشخص (§2).
  */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { vi } from 'vitest';
 import { afterEach, describe, expect, it } from 'vitest';
 import { HelpScreen, HELP_FAQ } from './HelpScreen';
 import { deviceKindOf, iosMajorOf, InstallSheet } from './InstallSheet';
@@ -70,14 +71,21 @@ describe('H01/H02 — المساعدة', () => {
     expect(screen.queryByText(HELP_FAQ[0]!.a)).toBeNull();
   });
 
-  it('«لم تجد جوابك؟» بلا رقم لا يظهر القسم كله (§1)', () => {
+  it('«لم تجد جوابك؟» و«تواصل معنا، على واتساب» — الرقم 0777717753 يفتح واتساب خارجه', () => {
     render(
       <SimProvider>
         <HelpScreen />
       </SimProvider>,
     );
-    expect(screen.queryByText('لم تجد جوابك؟')).toBeNull();
-    expect(screen.queryByText('تواصل معنا')).toBeNull();
+    expect(screen.getByText('لم تجد جوابك؟')).toBeTruthy();
+    expect(screen.getByText('تواصل معنا')).toBeTruthy();
+    expect(screen.getByText('على واتساب')).toBeTruthy();
+    const row = screen.getByText('تواصل معنا').closest('button')!;
+    const openSpy = vi.fn();
+    vi.stubGlobal('open', openSpy);
+    fireEvent.click(row);
+    expect(openSpy).toHaveBeenCalledWith('https://wa.me/962777717753', '_blank', 'noopener');
+    vi.unstubAllGlobals();
   });
 });
 
@@ -100,10 +108,22 @@ describe('H05-H08 — نزّل مايكرو على هاتفك', () => {
     expect(deviceKindOf('Mozilla/5.0 (Linux; Android 14) Instagram 250.0', null, true)).toBe('in-app-browser');
   });
 
-  it('iosMajorOf يقرأ الإصدار من UA', () => {
-    expect(iosMajorOf('Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X)')).toBe(26);
-    expect(iosMajorOf('Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X)')).toBe(17);
+  it('iosMajorOf: سفاري 26 يكتب OS 18_6 كذباً والإصدار الحقيقي في Version/26 — تُقرأ Version أولاً', () => {
+    /* هوية سفاري 26 الحقيقية على iPhone: النظام يقول 18_6 وVersion/26
+        هو الإصدار الفعلي للمتصفح (بلاغ المالك 27/12/2026). */
+    expect(iosMajorOf('Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1')).toBe(26);
+    /* سفاري 16.4 القديم: Version/16 تطابق رقم النظام */
+    expect(iosMajorOf('Mozilla/5.0 (iPhone; CPU iPhone OS 16_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.4 Mobile/15E148 Safari/604.1')).toBe(16);
+    /* بلا Version (متصفح آخر على iOS): من رقم النظام */
+    expect(iosMajorOf('Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15')).toBe(17);
     expect(iosMajorOf('Mozilla/5.0 (Linux; Android 14)')).toBeNull();
+  });
+
+  it('الجهاز بهوية سفاري 26 الحقيقية: أربع خطوات (iOS حديث) لا ثلاثة', () => {
+    const safari26 = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1';
+    expect(deviceKindOf(safari26, iosMajorOf(safari26), false)).toBe('ios-new');
+    const safari164 = 'Mozilla/5.0 (iPhone; CPU iPhone OS 16_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.4 Mobile/15E148 Safari/604.1';
+    expect(deviceKindOf(safari164, iosMajorOf(safari164), false)).toBe('ios-old');
   });
 
   it('الورقة: أيقونة مايكرو و«يفتح مثل أي تطبيق» و«فهمت» يغلقها', async () => {

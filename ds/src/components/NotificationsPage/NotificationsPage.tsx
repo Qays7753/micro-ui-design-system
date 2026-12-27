@@ -25,6 +25,7 @@ export function NotificationsPage({
   state = 'ready',
   groups,
   notices = [],
+  above,
   offline = false,
   hidden = false,
   loadingTitle,
@@ -120,6 +121,8 @@ export function NotificationsPage({
             </div>
           </div>
         ))}
+
+        {above}
 
         {state === 'loading' ? (
           <>

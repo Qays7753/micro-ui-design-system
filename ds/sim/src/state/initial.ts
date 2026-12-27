@@ -226,6 +226,7 @@ export function initialState(): SimState {
     project: 'yasmine',
     buyer: false,
     amountsHidden: false,
+    photos: { project: null, person: null },
     // §3.1: أول فتح «شهر» (معيار 8: الاختيار محفوظ بين الزيارات).
     dashboardPeriod: 'month',
     movements: MOVEMENTS.map((m) => ({ ...m })),

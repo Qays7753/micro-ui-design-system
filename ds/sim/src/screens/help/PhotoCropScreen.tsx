@@ -58,10 +58,9 @@ export function PhotoCropScreen({ target }: { target: CropTarget }) {
     if (!ctx) return;
     ctx.drawImage(img, v.x - side / 2, v.y - side / 2, side, side, 0, 0, 512, 512);
     const out = canvas.toDataURL('image/png');
-    dispatch({
-      type: 'settings/apply',
-      patch: isProject ? { projectLogo: out } : { personPhoto: out },
-    });
+    /* §2 (أمر المالك 27/12/2026): الصورة تبقى بعد إعادة الفتح —
+        شريحة photos المحفوظة (settings/apply وحده عابر في ui). */
+    dispatch({ type: 'photos/set', target, dataUrl: out });
     dispatch({ type: 'ui/back' });
   };
 

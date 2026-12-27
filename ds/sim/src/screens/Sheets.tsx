@@ -12,7 +12,7 @@
  * كاملة منذ S4 (AskScreen في ../ask تركّب في الموزع أدناه على المسار
  * نفسه) — والورقة القديمة AskSheet حُذفت في جولة الثالث (بلا مستهلك).
  */
-import { ActionBar, AmountField, KeyValueList, ConfirmSheet, FilterChips, AmountKeypad, Button, ContactBar, DateQuickChips, DebtCard, EmptyState, ChoiceGrid, DateLine, EntityMark, FundCard, FundPicker, Gallery, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, MovementRow, MovementTypeControl, OrderCard, PartyPicker, NotificationCenter, NextActionCard, ObjectRow, ObjectSheet, OpCollectPayIcon, OpExpenseIcon, OpOwnerIcon, OpSaleIcon, PhotoUploader, PriceTierTable, QuickActions, ReportSheet, ReviewCard, StatusBadge, SaveState, SegmentedControl, Sheet, SupplierHeader, Surface, TextArea, TextField, TimePicker, TransferRow,  } from '@micro/ds';
+import { ActionBar, AmountField, BackIcon, KeyValueList, ConfirmSheet, FilterChips, AmountKeypad, Button, ContactBar, DateQuickChips, DebtCard, EmptyState, ChoiceGrid, DateLine, EntityMark, FundCard, FundPicker, Gallery, Money, MoneyBetweenIcon, MoneyInIcon, MoneyOutIcon, MovementRow, MovementTypeControl, OrderCard, PartyPicker, NotificationCenter, NextActionCard, ObjectRow, ObjectSheet, OpCollectPayIcon, OpExpenseIcon, OpOwnerIcon, OpSaleIcon, PhotoUploader, PriceTierTable, QuickActions, ReportSheet, ReviewCard, StatusBadge, SaveState, SegmentedControl, Sheet, SupplierHeader, Surface, TextArea, TextField, TimePicker, TransferRow,  } from '@micro/ds';
 import type { SegmentOption } from '@micro/ds';
 import { useEffect, useState } from 'react';
 import { Fragment, type ReactNode } from 'react';
@@ -29,6 +29,7 @@ import { dinarText, LaterMark, moneyText, simPhotoDataUrl, todayNeedsYouList } f
 import { PanelLaterSheet, PanelPhotoSheet } from './AccountPanel';
 import { SaveButton } from '../motion/saveButton';
 import { MONEY_NEXT_READY } from '../state/featureFlags';
+import { InstallSheet } from './help/InstallSheet';
 import {
   CancelMovementSheet,
   editBlockerOf,
@@ -373,6 +374,43 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
   const debt = state.debts.find((d) => d.id === refId);
   const fund = FUNDS.find((f) => f.id === refId);
 
+  if (movement && MONEY_NEXT_READY && movement.cancelled) {
+    /* V06 (MICRO-EDIT-MOVEMENT §4): الملغاة تبقى في مكانها — المبلغ
+     *  مشطوباً بشارة «ملغاة»، وأسطرها: النوع، و«كان من»، ومتى، و«أُلغيت»
+     *  بوقتها — بلا زرّي الإلغاء والتعديل (لا شيء يُعدَّل بعد الإلغاء)
+     *  وبلا سطر الملاحظة. */
+    const Circle = movement.type === 'transfer' ? MoneyBetweenIcon : movement.type === 'in' ? MoneyInIcon : MoneyOutIcon;
+    const fundLine =
+      movement.type === 'transfer'
+        ? `من ${FUND_CARD_NAME[movement.from!]} إلى ${FUND_CARD_NAME[movement.to!]}`
+        : (FUND_CARD_NAME[movement.fund!] ?? '');
+    const typeLine =
+      movement.category
+        ? `${MOVEMENT_OP_WORDS[movement.op]}، ${EXPENSE_CATEGORIES.find((c) => c.value === movement.category)?.label ?? ''}`
+        : MOVEMENT_OP_WORDS[movement.op];
+    /* وقت الإلغاء: آخر تعديل في سجلها (حركة الإلغاء تدفع editاً بوقته) */
+    const cancelTime = movement.edits?.[movement.edits.length - 1];
+    return (
+      <Sheet label={title} onDismiss={onDismiss} {...landedOnClosed(dispatch)}>
+        <div className="sim-edit-amount">
+          <span className="sim-edit-amount-icon" aria-hidden="true">
+            <Circle size={32} />
+          </span>
+          <span className="sim-edit-amount-value">
+            <Money size="inherit" fils="small" value={moneyText(movement.amount)} direction={movement.type === 'transfer' ? 'transfer' : movement.type} />
+          </span>
+          <StatusBadge tone="neutral" label="ملغاة" />
+        </div>
+        <div className="sim-edit-lines">
+          <DetailLine label="النوع" value={typeLine} />
+          <DetailLine label="كان من" value={fundLine} />
+          <DetailLine label="متى" value={`${dateDisplay(movement.date)}، ${time12(movement.time)}`} />
+          {cancelTime ? <DetailLine label="أُلغيت" value={`${dateDisplay(cancelTime.date)}، ${time12(cancelTime.time)}`} /> : null}
+        </div>
+      </Sheet>
+    );
+  }
+
   if (movement && MONEY_NEXT_READY && !sticky.draft) {
     /* V01 (MICRO-EDIT-MOVEMENT §2 — شكل النموذج حرفياً): العنوان على سطر
      *  زر الإغلاق (عنوان الورقة عقد المكتبة 22 بإذن المالك)، والدائرة
@@ -413,11 +451,23 @@ export function ObjectSheetShell({ title, refId, onDismiss }: { title: string; r
             />
           ) : null}
           {movement.edits?.length ? (
-            <DetailLine
-              label="التعديل"
-              value={`كيف كانت${movement.edits.length > 1 ? `، عُدّلت ${pluralArEdits(movement.edits.length)}` : ''}`}
-              onPress={() => dispatch({ type: 'ui/openSheet', id: `history:${movement.id}` })}
-            />
+            /* V07: صف «كيف كانت قبل التعديل» بطاقة مستقلة تحت الأسطر —
+                بأيقونته وسهمه و«عُدّلت مرتين» سطراً ثانياً. */
+            <button
+              type="button"
+              className="sim-edit-history-row"
+              onClick={() => dispatch({ type: 'ui/openSheet', id: `history:${movement.id}` })}
+            >
+              {/* رسم النموذج نفسه (V07): ساعة تدور عكساً */}
+              <svg width="22" height="22" viewBox="0 0 256 256" fill="var(--mds-color-text-secondary)" aria-hidden="true">
+                <path d="M136,80v43.47l36.12,21.67a8,8,0,0,1-8.24,13.72l-40-24A8,8,0,0,1,120,128V80a8,8,0,0,1,16,0Zm-8-48A95.44,95.44,0,0,0,60.08,60.15C52.81,67.51,46.35,74.59,40,82V64a8,8,0,0,0-16,0v40a8,8,0,0,0,8,8H72a8,8,0,0,0,0-16H49c7.15-8.42,14.27-16.35,22.39-24.57a80,80,0,1,1,1.66,114.75,8,8,0,1,0-11,11.64A96,96,0,1,0,128,32Z" />
+              </svg>
+              <span className="sim-edit-history-row__text">
+                <b>كيف كانت قبل التعديل</b>
+                {movement.edits.length > 1 ? <small>عُدّلت {pluralArEdits(movement.edits.length)}</small> : null}
+              </span>
+              <BackIcon size={16} />
+            </button>
           ) : null}
         </div>
         {isEditableMovement(movement) ? (
@@ -1475,6 +1525,11 @@ export function SharedSheets({ onNotice }: { onNotice?: (label: string) => void 
   if (sheet.startsWith('blocked:')) {
     const [, id, blocker] = sheet.split(':');
     return <EditBlockedSheet key={sheet} id={id ?? ''} blockedId={blocker ?? ''} onDismiss={close} />;
+  }
+  // ورقة «نزّل مايكرو على هاتفك» (MICRO-HELP-PHOTO-INSTALL §3) — مدخلها
+  // صف اللوحة عند الثاني: ui/openSheet {id: 'install'}.
+  if (sheet === 'install') {
+    return <InstallSheet onDismiss={close} />;
   }
   if (sheet.startsWith('object:')) {
     const refId = sheet.slice('object:'.length);
