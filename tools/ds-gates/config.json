@@ -91,6 +91,7 @@
     ]
   },
   "unified_props": [
+    "above",
     "accept",
     "accessibilityLabel",
     "action",
@@ -104,6 +105,7 @@
     "age",
     "ageDays",
     "align",
+    "all",
     "allFiltersLabel",
     "allLabel",
     "allowZero",
@@ -1068,7 +1070,9 @@
     "returnFrom": "AskButton's close-return origin (micro-r6 §4 «إغلاق المحادثة»): the conversation's live snapshot the bar mark returns from when the sheet closes.",
     "returnRun": "AskButton's replay bump (micro-r6 §4): raised once per close so the return replays from returnFrom (run re-plays the one motion).",
     "voiceLevel": "AskPanel's listen level 0..1 (micro-r6 §3 «يستمع»): a number or a per-frame function (no React re-render); under motion.brand.logo.listen.floor (0.06) reads as silence.",
-    "working": "AskAnswer's working state (micro-r6 §4, القرار 93): the answer's ONE mark rides the same node — working shows AskThinking inside it and the mark plays 'think'; the text lands in the same node when the stream completes."
+    "working": "AskAnswer's working state (micro-r6 §4, القرار 93): the answer's ONE mark rides the same node — working shows AskThinking inside it and the mark plays 'think'; the text lands in the same node when the stream completes.",
+    "above": "NotificationsPage's host card above the list (micro-r4/1-notifications §9: one node renders before the first group — «رسالة الصباح» opens «مشروعي الآن», not part of the list nor the bell count; absent → nothing drawn, the current shape unchanged)",
+    "all": "FilterChips' manual «كل الفلاتر» cell flag (السوق 2.0 §2.1/S05 — البند 221): a cell that opens the host's all-filters destination on onCellOpen instead of the collapsed AllFiltersCell; marks the cell with mds-filter-cell--all (the same contract, one flag — tool 46 skips it)"
   },
   "raw_values_allowlist": {
     "ds/src/components/ChartBalance/ChartBalance.css": [

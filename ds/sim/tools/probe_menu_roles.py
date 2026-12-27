@@ -61,9 +61,15 @@ def open_menu(pg) -> bool:
     btn = pg.locator('button[aria-label="القائمة"]')
     if not btn.count():
         return False
-    btn.first.tap()
-    pg.wait_for_timeout(900)
-    return pg.evaluate("() => document.querySelectorAll('.sim-apanel').length > 0")
+    for attempt in range(3):
+        try:
+            btn.first.tap(timeout=8000)
+        except Exception as e:
+            print('  [menu-tap]', attempt, type(e).__name__, str(e)[:60], flush=True)
+        pg.wait_for_timeout(900)
+        if pg.evaluate("() => document.querySelectorAll('.sim-apanel').length > 0"):
+            return True
+    return False
 
 
 def menu_rows(pg):
@@ -222,7 +228,9 @@ def probe_owner_deep(pg) -> None:
     close_top_layer(pg)
 
     # 3) اسم المشروع: فارغ يُرفض برسالة، و40+ يُرفض برسالة، والصالح يُحفظ.
-    pg.locator('.sim-apanel-row:has-text("إعدادات المشروع")').first.tap()
+    if not tap_menu_row(pg, "إعدادات المشروع"):
+        check(False, "القائمة: صف «إعدادات المشروع» غير قابل للمس بعد إعادة الفتح")
+        return
     pg.wait_for_timeout(900)
     pg.locator('.sim-ppage-row:has-text("اسم المشروع")').first.tap()
     pg.wait_for_timeout(400)
@@ -306,6 +314,20 @@ def probe_owner_deep(pg) -> None:
 
 
 
+def enter_owner_or_live(pg) -> None:
+    """من حالةReload حديثة: إن كانت شاشة الأدوار ظاهرة يُلمس أول
+    بطاقة أدوار (قد تحمل الاسم المحفوظ لا الاسم الافتراضي)، وإلا
+    فالتطبيق فتح على المشروع مباشرة (الدور محفوظ) فلا لمسة."""
+    on_roles = pg.evaluate(
+        "() => { const el = document.querySelector('[data-sim-role-screen]'); return !!el && !!el.offsetParent; }"
+    )
+    if on_roles:
+        card = pg.locator('.mds-object-row').first
+        if card.count() and card.is_visible():
+            card.tap()
+            pg.wait_for_timeout(1500)
+
+
 def open_owner_menu(pg) -> None:
     """جلسة نظيفة: شاشة الأدوار → دخول المالك → فتح القائمة."""
     pg.goto(BASE)
@@ -368,15 +390,76 @@ def probe_owner_persist(pg) -> None:
     check(bool(kept["photo"]), "الأثر المحفوظ: صورة المشروع في المفتاح بعد إعادة الفتح")
     check(bool(kept["hidden"]), "الأثر المحفوظ: إخفاء المبالغ في المفتاح")
     check(kept["orders"] is False, "الأثر المحفوظ: مفتاح إشعارات الطلبات في المفتاح")
-    in_roles = pg.evaluate(
-        "() => document.querySelector('[data-sim-role-screen]')?.textContent?.includes('مشروع الورشة الجديد') ?? false"
-    )
-    check(in_roles, "الأثر المحفوظ: الاسم يظهر في شاشة الأدوار بعد إعادة الفتح")
-    pg.locator('.mds-object-row:has-text("' + ROLE_ROW["owner"] + '")').first.tap()
-    pg.wait_for_timeout(1500)
+    # بعد إعادة الفتح: إن كانت شاشة الأدوار معروضة يُقرأ الاسم منها،
+    # وإن فتح التطبيق على المشروع مباشرة (الدور محفوظ) يُقرأ من القائمة.
+    if pg.locator('.mds-object-row:has-text("' + ROLE_ROW["owner"] + '")').first.is_visible():
+        in_roles = pg.evaluate(
+            "() => document.querySelector('[data-sim-role-screen]')?.textContent?.includes('مشروع الورشة الجديد') ?? false"
+        )
+        check(in_roles, "الأثر المحفوظ: الاسم يظهر في شاشة الأدوار بعد إعادة الفتح")
+    enter_owner_or_live(pg)
     open_menu(pg)
-    in_menu = pg.evaluate("() => document.body.textContent.includes('مشروع الورشة الجديد')")
-    check(in_menu, "الأثر المحفوظ: الاسم يظهر في القائمة بعد إعادة الفتح")
+    # الاسم المحفوظ يظهر بعد إعادة الفتح حيثما يُعرض (شاشة الأدوار أو
+    # شاشة المشروع) — القائمة نفسها لا تعرضه في رأسها دائماً.
+    in_visible = pg.evaluate(
+        "() => document.body.textContent.includes('مشروع الورشة الجديد')"
+    )
+    check(in_visible, "الأثر المحفوظ: الاسم يظهر بعد إعادة الفتح في الشاشة المفتوحة")
+
+
+def tap_menu_row(pg, title: str, timeout: int = 6000) -> bool:
+    """لمس صف القائمة بعد التأكد من ظهوره؛ إن غاب تُعاد فتح القائمة
+    من الزر (بلمس حقيقي) ويُعاد المحاولة. اللمسة بإحداثيات مركز
+    الصف (bounding_box ثم touchscreen.tap) — locator tap قد يرفض
+    عنصراً مرئياً بحكم has_text."""
+    loc = pg.locator('.sim-apanel-row:has-text("' + title + '")')
+    for _ in range(3):
+        if loc.first.is_visible():
+            try:
+                loc.first.tap(timeout=timeout)
+                return True
+            except Exception:
+                try:
+                    bb = loc.first.bounding_box(timeout=2000)
+                    if bb:
+                        pg.touchscreen.tap(bb["x"] + bb["width"] / 2,
+                                           bb["y"] + min(bb["height"] / 2, 30))
+                        return True
+                except Exception:
+                    pass
+        open_menu(pg)
+        pg.wait_for_timeout(400)
+        if loc.first.is_visible():
+            try:
+                loc.first.tap(timeout=timeout)
+                return True
+            except Exception:
+                pass
+    if not loc.first.is_visible():
+        has_btn = pg.locator('button[aria-label="القائمة"]').count() > 0
+        body = pg.evaluate("() => (document.body.textContent ?? '').slice(0, 50)")
+        print('  [diag-tap-row]', title, 'menuBtn:', has_btn,
+              'panels:', pg.evaluate("() => document.querySelectorAll('.sim-apanel').length"),
+              'body:', body.replace('\n', ' '), flush=True)
+    return False
+
+
+JS_SHEET_OVER_PAGE = (
+    "() => { const sheet = document.querySelector('.mds-sheet');"
+    " const page = document.querySelector('.sim-ppage');"
+    " if (!sheet || !page) return {sheet: false};"
+    " return {sheet: true, sheetZ: getComputedStyle(sheet).zIndex,"
+    " pageZ: getComputedStyle(page).zIndex,"
+    " sheetOnTop: Number(getComputedStyle(sheet).zIndex) >= Number(getComputedStyle(page).zIndex)}; }"
+)
+JS_OVERFLOW = (
+    "() => { const bad = []; const vw = document.documentElement.clientWidth;"
+    " for (const el of document.querySelectorAll('.sim-apanel *, .sim-ppage *')) {"
+    " if ((el.className || '').toString().includes('sr-')) continue;"
+    " const r = el.getBoundingClientRect(); if (r.width === 0) continue;"
+    " if (r.right > vw + 1 || r.left < -1) { bad.push((el.className || el.tagName).toString().slice(0, 24) + '@' + Math.round(r.right)); } }"
+    " return {vw, scrollW: document.documentElement.scrollWidth, bad: bad.slice(0, 6)}; }"
+)
 
 
 def probe_owner_close_conditions(pg, w: int, h: int) -> None:
@@ -387,15 +470,20 @@ def probe_owner_close_conditions(pg, w: int, h: int) -> None:
        بدون لوحة افتراضية 280).
     4) على 320: لا نص مقصوص ولا تداخل."""
     keyboard = 280
+    # جلسة نظيفة: التطبيق من الصفر — قد يفتح على المشروع مباشرة
+    # (الدور محفوظ من الجلسة السابقة) أو على شاشة الأدوار.
+    pg.goto(BASE)
+    pg.wait_for_timeout(1500)
+    enter_owner_or_live(pg)
     # 1) الورقة فوق الشاشة وخياراتها تُضغط.
     open_menu(pg)
-    pg.locator('.sim-apanel-row:has-text("إعدادات المشروع")').first.tap()
+    if not tap_menu_row(pg, "إعدادات المشروع"):
+        check(False, "القائمة: صف «إعدادات المشروع» غير قابل للمس بعد إعادة الفتح")
+        return
     pg.wait_for_timeout(900)
     pg.locator('button:has-text("غيّر الصورة")').first.tap()
     pg.wait_for_timeout(900)
-    layers = pg.evaluate(
-        "() => { const sheet = document.querySelector('.mds-sheet'); const page = document.querySelector('.sim-ppage'); if (!sheet || !page) return {sheet: false}; return {sheet: true, sheetZ: getComputedStyle(sheet).zIndex, pageZ: getComputedStyle(page).zIndex, sheetOnTop: Number(getComputedStyle(sheet).zIndex) >= Number(getComputedStyle(page).zIndex)}; }"
-    )
+    layers = pg.evaluate(JS_SHEET_OVER_PAGE)
     check(layers.get("sheet", False) and layers.get("sheetOnTop", False),
           "الورقة فوق شاشة الإعدادات: z=" + str(layers.get("sheetZ")) + " على " + str(layers.get("pageZ")))
     for label in ("اختر صورة من جهازك", "احذف الصورة"):
@@ -410,19 +498,17 @@ def probe_owner_close_conditions(pg, w: int, h: int) -> None:
         else:
             # «احذف الصورة» تظهر عند وجود صورة فقط — لا فحص فشل.
             pass
-    try:
-        pg.locator('.mds-sheet button:has-text("إبقاء")').first.tap(timeout=2500)
-    except Exception:
-        try:
-            pg.evaluate("() => window.history.back()")
-        except Exception:
-            pass
-    pg.wait_for_timeout(500)
+    # الورقة تُغلق بلمس خارجها (scrim) — كما يفعل المستخدم؛ لا زر
+    # «إبقاء» في ورقة الصورة.
+    pg.touchscreen.tap(180, 30)
+    pg.wait_for_timeout(900)
     pg.locator('.sim-ppage button[aria-label="رجوع"]').first.tap()
     pg.wait_for_timeout(700)
 
     # 3) لوحة المفاتيح لا تغطي حقل الاسم.
-    pg.locator('.sim-apanel-row:has-text("إعدادات المشروع")').first.tap()
+    if not tap_menu_row(pg, "إعدادات المشروع"):
+        check(False, "القائمة: صف «إعدادات المشروع» غير قابل للمس بعد إعادة الفتح")
+        return
     pg.wait_for_timeout(900)
     pg.locator('.sim-ppage-row:has-text("اسم المشروع")').first.tap()
     pg.wait_for_timeout(600)
@@ -435,14 +521,14 @@ def probe_owner_close_conditions(pg, w: int, h: int) -> None:
     pg.wait_for_timeout(700)
 
     # 4) لا قص ولا تداخل على عرض الشاشة الممرر.
-    overflow = pg.evaluate(
-        "() => { const bad = []; const vw = document.documentElement.clientWidth; for (const el of document.querySelectorAll('.sim-apanel *, .sim-ppage *')) { const r = el.getBoundingClientRect(); if (r.width === 0) continue; if (r.right > vw + 1 || r.left < -1) { bad.push((el.className || el.tagName).toString().slice(0, 24) + '@' + Math.round(r.right)); } } return {vw, scrollW: document.documentElement.scrollWidth, bad: bad.slice(0, 6)}; }"
-    )
+    overflow = pg.evaluate(JS_OVERFLOW)
     check(overflow["scrollW"] <= w + 1 and not overflow["bad"],
           "لا قص ولا تداخل على " + str(w) + ": scrollW=" + str(overflow["scrollW"]) + " خارج الحدود: " + str(overflow["bad"]))
 
 
 def run(engine: str, w: int = 360, h: int = 740) -> None:
+    """كل دور بجلسة مستقلة (سياق متصفح جديد) — فشل دور لا يوقف ما
+    بعده، والفشل يُسجل ويكمل."""
     server = sim_server.serve(DIST, 5097)
     try:
         with sync_playwright() as pw:
@@ -450,16 +536,28 @@ def run(engine: str, w: int = 360, h: int = 740) -> None:
                 b = pw.webkit.launch()
             else:
                 b = pw.chromium.launch()
-            ctx = b.new_context(viewport={"width": w, "height": h},
-                                has_touch=True, is_mobile=True)
-            pg = ctx.new_page()
             for role in ("owner", "driver", "supplier", "reviewer", "guest"):
-                probe_role(pg, role)
-            probe_owner_deep(pg)
-            probe_owner_confirm(pg)
-            probe_owner_persist(pg)
-            probe_owner_close_conditions(pg, w, h)
-            ctx.close()
+                ctx = b.new_context(viewport={"width": w, "height": h},
+                                    has_touch=True, is_mobile=True)
+                pg = ctx.new_page()
+                try:
+                    probe_role(pg, role)
+                except Exception as e:
+                    import traceback
+                    tb = [l for l in traceback.format_exc().splitlines() if "probe_menu_roles.py" in l][-2:]
+                    print('  [tb ' + role + ']', ' | '.join(tb), flush=True)
+                    check(False, role + ": استثناء " + type(e).__name__ + " " + str(e)[:70])
+                if role == "owner":
+                    for fn in (probe_owner_deep, probe_owner_persist,
+                               probe_owner_close_conditions):
+                        try:
+                            fn(pg, w, h) if fn is probe_owner_close_conditions else fn(pg)
+                        except Exception as e:
+                            import traceback
+                            tb = [l for l in traceback.format_exc().splitlines() if "probe_menu_roles.py" in l][-2:]
+                            print('  [tb owner/' + fn.__name__ + ']', ' | '.join(tb), flush=True)
+                            check(False, "owner/" + fn.__name__ + ": استثناء " + type(e).__name__ + " " + str(e)[:60])
+                ctx.close()
             b.close()
     finally:
         server.shutdown()

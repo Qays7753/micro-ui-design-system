@@ -163,6 +163,18 @@ button,
   font-weight: var(--mds-type-welcome-title-weight);
 }
 
+/* خ6 نفسها (اسأل مايكرو §2.2): رباعية عنوان الشاشة — الفئة كانت
+   تُستعمل في تحية «اسأل» (AskPanel) وحده بلا تعريف لها في المكتبة،
+   فالترحيب «كيف أساعدك اليوم؟» يظهر بحجم الجسم 16 بدل 28/36/600
+   (قياس النموذج MICRO-ASK-journey: h1 = t-title-screen). التعريف
+   كما في رموزها. */
+.mds-type-title-screen {
+  font-family: var(--mds-type-title-screen-font);
+  font-size: var(--mds-type-title-screen-size);
+  line-height: var(--mds-type-title-screen-line);
+  font-weight: var(--mds-type-title-screen-weight);
+}
+
 /* خ6 (لوحة المؤشرات §3.8): رباعية عنوان البطاقة — الفئة كانت تُستعمل
    في InsightCard وStatement وChartCard وProjectSwitcher بلا تعريف لها
    في المكتبة، فالعناوين والمجاميع تظهر بحجم الجسم العادي 16 بلا وزن.

@@ -60,6 +60,20 @@ describe('AskPanel (BATCH2-SPECS §7.1)', () => {
     expect(field.getAttribute('enterkeyhint')).toBe('send');
   });
 
+  it('§3.1 «النمو»: the field re-measures its height on every text change — the box grows with the words (jsdom: the wiring; the live growth is the browser probe against the model)', async () => {
+    const { container } = render(<AskPanel label="المالية" onDismiss={() => {}} />);
+    const field = container.querySelector('.mds-ask-panel-field') as HTMLTextAreaElement;
+    // growth = height reset then scrollHeight — jsdom measures 0, the
+    // contract is the WRITING itself (the style carries the measure,
+    // never an empty inline height once the words exist).
+    fireEvent.change(field, { target: { value: 'سؤال طويل من خمسة أسطر يملأ المربع فيكبر مع النص' } });
+    await waitFor(() => expect(field.style.height).toBe('0px'));
+    // external value changes re-measure too (the app writes the ready
+    // question — the box grows with it, and the send clears it back).
+    fireEvent.change(field, { target: { value: '' } });
+    await waitFor(() => expect(field.style.height).toBe('0px'));
+  });
+
   it('typing swaps the mic for the send; the send fires with the text', async () => {
     const onSend = vi.fn();
     const { container } = render(<AskPanel label="المالية" onDismiss={() => {}} onSend={onSend} />);

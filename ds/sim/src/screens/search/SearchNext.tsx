@@ -434,8 +434,15 @@ function SearchNextPage({
   const bar = useSearchNextBar();
   const open = state.ui.searchOpen;
   const applied = state.ui.search;
-  const [draft, setDraft] = useState(applied);
-  const [debounced, setDebounced] = useState(applied);
+  /* أمر المالك 28/12 (الجزء 2 — §6: «نتيجة ← شاشتها ← رجوع: شاشة البحث
+   * كما كانت، بكلمتها ونتائجها»): العودة من شاشة نتيجة إلى شاشتها
+   * تركّب المضيف من جديد (الشاشة فُكّت) بمدخل البحث مفتوحاً وجلسة
+   * كلمته في المخزن — المسودة تبدأ منها فترجع النتائج بكلمتها، ولا
+   * يأخذ الحقل تركيزه فلا تُفتح لوحة المفاتيح (التركيب لا فتح جديداً). */
+  const session = state.ui.searchReturn;
+  const sessionWord = open && session !== null && session.screen === screen ? session.query : applied;
+  const [draft, setDraft] = useState(sessionWord);
+  const [debounced, setDebounced] = useState(sessionWord);
   const [recents, setRecents] = useState<string[]>(() => loadRecentSearches(screen));
   const [offline, setOffline] = useState(() => (typeof navigator === 'undefined' ? false : !navigator.onLine));
   const items = useMemo(() => simBarSearchItems(state, screen) ?? [], [state, screen]);
@@ -507,7 +514,10 @@ function SearchNextPage({
             offline={offline}
             onItemPress={(it, query) => {
               setRecents(pushRecentSearch(screen, query));
-              dispatch({ type: 'ui/searchClose' });
+              /* §6: الجلسة تُذكر قبل الفتح — ورقة تفتح فوق البحث المفتوح
+               * فيبقى تحتها بكلمته، وشاشة تفتح فيستعيدها رجوعها (ui/back
+               * يفتح البحث بجلسته والمضيف يبني مسودته منها). */
+              dispatch({ type: 'ui/searchSession', screen, query });
               if (Array.isArray(it.open)) {
                 for (const a of it.open) dispatch(a as never);
               } else {
@@ -568,9 +578,16 @@ export function SearchNextGuest({ children, screen = 'market' as Screen }: { chi
   const spec = PAGE_SPECS[screen] ?? PAGE_SPECS.market!;
   const open = state.ui.searchOpen;
   const applied = state.ui.search;
-  const [draft, setDraft] = useState('');
-  const [debounced, setDebounced] = useState('');
-  const [recents, setRecents] = useState<string[]>(() => loadRecentSearches(screen));
+  /* §6 للزائر أيضاً (أمر المالك 28/12، الجزء 2): العودة من شاشة نتيجة
+   * تركّب مضيف الزائر من جديد والبحث مفتوح بجلسة كلمته — النتائج
+   * بكلمتها ولا لوحة مفاتيح (تركيب لا فتحاً). */
+  const session = state.ui.searchReturn;
+  const sessionWord = open && session !== null && session.screen === screen ? session.query : '';
+  const [draft, setDraft] = useState(sessionWord);
+  const [debounced, setDebounced] = useState(sessionWord);
+  /* «بحثت عنه» سجلّ الزائر وحده (أمر المالك 28/12، الجزء 3: لا يرى
+   * كلمات المالك). */
+  const [recents, setRecents] = useState<string[]>(() => loadRecentSearches(screen, true));
   const [offline, setOffline] = useState(() => (typeof navigator === 'undefined' ? false : !navigator.onLine));
   const items = useMemo(() => simBarSearchItems(state, screen) ?? [], [state, screen]);
   const marketExtras = useMemo(() => (screen === 'market' ? marketExtraItems() : []), [screen]);
@@ -630,23 +647,30 @@ export function SearchNextGuest({ children, screen = 'market' as Screen }: { chi
             loading={draft.trim() !== debounced.trim()}
             offline={offline}
             onItemPress={(it, query) => {
-              setRecents(pushRecentSearch(screen, query));
-              dispatch({ type: 'ui/searchClose' });
+              setRecents(pushRecentSearch(screen, query, true));
+              /* §6: الجلسة للزائر أيضاً — رجوع شاشة النتيجة يعيد شاشة
+               * البحث بكلمتها ونتائجها. */
+              dispatch({ type: 'ui/searchSession', screen, query });
               dispatch(it.open as never);
             }}
             onRecentPress={(text) => {
               setDraft(text);
               setDebounced(text);
             }}
-            onRecentRemove={(text) => setRecents(removeRecentSearch(screen, text))}
-            onClearRecents={() => setRecents(clearRecentSearches(screen))}
+            onRecentRemove={(text) => setRecents(removeRecentSearch(screen, text, true))}
+            onClearRecents={() => setRecents(clearRecentSearches(screen, true))}
             onCommit={(text) => {
               const clean = text.trim();
               if (!clean) return;
-              setRecents(pushRecentSearch(screen, clean));
+              setRecents(pushRecentSearch(screen, clean, true));
               dispatch({ type: 'ui/searchClose' });
             }}
-            onPickCategory={() => dispatch({ type: 'ui/searchClose' })}
+            onPickCategory={() => {
+              /* «الأقسام» المرسومة (§6) للزائر كالمالك: تفتح «كل الأقسام»
+               * — كانت تغلق البحث فقط فلا فعل للبلاطة. */
+              dispatch({ type: 'ui/searchClose' });
+              dispatch({ type: 'ui/navigate', screen: 'marketAllCats', kind: 'forward' });
+            }}
           />
         }
         onOpen={() => dispatch({ type: 'ui/searchOpen' })}
@@ -659,7 +683,7 @@ export function SearchNextGuest({ children, screen = 'market' as Screen }: { chi
         onSubmit={(text) => {
           const clean = text.trim();
           if (!clean) return;
-          setRecents(pushRecentSearch(screen, clean));
+          setRecents(pushRecentSearch(screen, clean, true));
           dispatch({ type: 'ui/searchClose' });
         }}
       >

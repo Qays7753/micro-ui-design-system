@@ -30,7 +30,7 @@ export function initialUi(): UiState {
   return { screen: 'today', navKind: 'tab', prevScreen: null, navStack: [], selectedDate: null, ordersView: savedView, openListing: null, sheet: null, sheetStack: [],
     accountPanel: false, panelPage: null, landPending: null,
   cancelToast: null, land: null, lastDetrack: null, heldNew: [], askPending: null, askResult: null, askUnread: false,
-    driverRatingsUnread: false, askPrefill: null, inviteArmed: false, tipOpen: false, askReturnShot: null, askReturnRun: 0, responsibilitySeen: false, search: '', searchOpen: false, lastMarketScreen: null,
+    driverRatingsUnread: false, askPrefill: null, inviteArmed: false, tipOpen: false, askReturnShot: null, askReturnRun: 0, responsibilitySeen: false, search: '', searchOpen: false, searchReturn: null, lastMarketScreen: null,
     settingsEdits: menuSaved.settingsEdits ?? { nameOverrides: {}, projectLogo: null, personPhoto: null, personName: null },
     notifyPrefs: menuSaved.notify ?? { enabled: true, orders: true, finance: true, delivery: true, market: true }, recon: null };
 }
