@@ -188,9 +188,6 @@ export function Sheet({
   // فلا تعديل قيمة قبل تعريفها.
   const openedAtRef = useRef(0);
   const quietMsRef = useRef(0);
-  // بند 227 (نفس عقيدة SidePanel): زوج pointerdown داخل لوح الورقة —
-  // نقرة الافتتاح الشبحية بلا زوج داخلها فلا تُقبل على المحتوى.
-  const panelPointerPairRef = useRef(false);
 
   // #34: the inner-close ghost pair rides the root's CAPTURE phase — the
   // capture pointerup runs BEFORE the row's own usePress handler (the one
@@ -250,8 +247,6 @@ export function Sheet({
     // The swap is a NEW open: the newborn settle window (#16) restarts
     // so a fast second tap cannot dismiss the just-swapped sheet.
     openedAtRef.current = performance.now();
-    // فتح جديد: بلا زوج قديم (بند 227).
-    panelPointerPairRef.current = false;
   }, []);
 
   // The reset runs AFTER the host's state update lands (a later
@@ -573,8 +568,6 @@ export function Sheet({
   // never a raw duration in the source.
   useEffect(() => {
     openedAtRef.current = performance.now();
-    // فتح جديد: بلا زوج قديم (بند 227).
-    panelPointerPairRef.current = false;
     if (typeof document === 'undefined') return;
     // Optional-call: some test environments stub getComputedStyle with a
     // bare object that carries no getPropertyValue — the token reads as
@@ -629,10 +622,9 @@ export function Sheet({
       onPointerDownCapture={(e) => {
         // #34: a press that starts INSIDE this sheet's panel — the row
         // whose usePress may close the sheet at its pointerup.
-        const inPanel = panelRef.current?.contains(e.target as Node) ?? false;
-        innerPressId.current = inPanel ? e.pointerId : null;
-        // بند 227: النقرة الحقيقية داخل اللوحة لها زوجها دائمًا.
-        if (inPanel) panelPointerPairRef.current = true;
+        innerPressId.current = panelRef.current?.contains(e.target as Node)
+          ? e.pointerId
+          : null;
         hostDownCapture?.(e);
       }}
       onPointerUpCapture={(e) => {
@@ -684,18 +676,6 @@ export function Sheet({
         className="mds-sheet-panel"
         tabIndex={-1}
         style={dragY ? { transform: `translateY(${dragY}px)` } : undefined}
-        onClickCapture={(e) => {
-          // بند 227: النقرة الشبحية لنقرة الافتتاح — بلا زوج
-          // pointerdown داخل اللوحة — لا تصل إلى المحتوى (صورة الحساب
-          // أو صف تحت الإصبع). تفعيل لوحة المفاتيح (detail 0) ليس
-          // شبحًا، والزوج يُسحب بعد كل نقرة فيُعاد التسليح.
-          if (pointerEventsLive.seen && !panelPointerPairRef.current && e.detail > 0) {
-            e.preventDefault();
-            e.stopPropagation();
-            return;
-          }
-          panelPointerPairRef.current = false;
-        }}
       >
         {full ? (
           /* §3.5: the context-bar header — «رجوع» FIRST (a text button

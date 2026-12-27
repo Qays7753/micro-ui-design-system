@@ -173,13 +173,6 @@ export function SidePanel({
   const quietMsRef = useRef(0);
   /** Whether a drag locked in this gesture (click suppression guard). */
   const dragLockedRef = useRef(false);
-  /** بند 227 (عطل لمس المنسق): هل رأى اللوحة pointerdown داخلها في هذه
-   *  اللمسة؟ نقرة المستخدم الحقيقية على أي محتوى داخل اللوحة تُبنى دائمًا
-   *  على زوجها (onPanelPointerDown يراه)، أما النقرة الشبحية لنقرة الافتتاح
-   *  نفسها فلا — pointerdownها وقع على الفاتح خارج اللوحة، والنقرة تُعاد
-   *  توجيهها تحت الإصبع إلى ما فتح تحتها (صورة الحساب) فتفتح طبقة ثانية
-   *  بتقليل الحركة حيث يظهر كل شيء فورًا. */
-  const panelPointerPairRef = useRef(false);
   /** The static-presentation opt-out (the lab's specimen stage): a
    *  re-hosted presentation shows the anatomy without taking the page
    *  hostage — no scrim close, no drag, no Escape, no focus, no
@@ -367,8 +360,6 @@ export function SidePanel({
     livePanels.add(token);
     if (!presentation) sidePanelOpened(token);
     openedAtRef.current = performance.now();
-    // فتح جديد: بلا زوج قديم — النقرة الشبحية لنقرة الافتتاح تُرفض (227).
-    panelPointerPairRef.current = false;
     if (typeof document !== 'undefined') {
       // #16's owner token — read from the computed style; a stubbed
       // getComputedStyle (some test environments) or a page without the
@@ -583,9 +574,6 @@ export function SidePanel({
   const panelWidth = () => panelRef.current?.getBoundingClientRect().width ?? 0;
 
   const onPanelPointerDown = (e: React.PointerEvent) => {
-    // زوج النقرة (بند 227) يُسجَّل لكل pointerdown داخل اللوحة حتى في
-    // العرض الثابت — فلا يُكتم أي تفاعل مشروع في عيّنة المختبر.
-    panelPointerPairRef.current = true;
     if (presentationRef.current) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     drag.current = {
@@ -714,34 +702,22 @@ export function SidePanel({
     };
   }, [presence, entered, dragOffset, dirSign, requestDismiss]);
 
+  // A drag gesture that locked suppresses its trailing click so releasing
+  // the finger on a row never activates it — once, then rearmed.
+  const onClickCapture = (e: React.MouseEvent) => {
+    if (dragLockedRef.current) {
+      e.preventDefault();
+      e.stopPropagation();
+      dragLockedRef.current = false;
+    }
+  };
+
   // ج7 (MAIN-SCREENS-1.1 §5.3, السائق column): under the driver density
   // (the driver interface's DensityProvider large) every motion duration
   // rides × 0.75 — the CSS modifier carries the calc, and the component's
   // parsed-duration fallbacks read the SAME computed duration so every
   // settle path scales with it.
   const { density } = useDensity();
-
-  // بند 227 (عطل لمس المنسق — نفس عقيدة #17 على الستار): النقرة التي
-  // فتحت اللوحة تُعاد توجيهها تحت الإصبع بعد pointerup حين يجعل تقليل
-  // الحركة اللوحة موجودة فورًا — فتقع على صورة الحساب (أو أي محتوى)
-  // وتفتح طبقة ثانية. لا تُقبل النقرة بلا زوج pointerdown داخل اللوحة
-  // (النقرة الحقيقية دائمًا له زوج)، وتفعيل لوحة المفاتيح (detail 0)
-  // ليس شبحًا. تُسحب العلامة بعد كل نقرة فيُعاد التسليح لللمسة التالية.
-  const onClickCapture = (e: React.MouseEvent) => {
-    if (dragLockedRef.current) {
-      e.preventDefault();
-      e.stopPropagation();
-      dragLockedRef.current = false;
-      panelPointerPairRef.current = false;
-      return;
-    }
-    if (pointerEventsLive.seen && !panelPointerPairRef.current && e.detail > 0) {
-      e.preventDefault();
-      e.stopPropagation();
-      return;
-    }
-    panelPointerPairRef.current = false;
-  };
   const classes = [
     'mds-side-panel',
     density === 'large' ? 'mds-side-panel--driver' : '',

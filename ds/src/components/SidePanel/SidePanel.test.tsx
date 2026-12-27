@@ -98,31 +98,6 @@ describe('SidePanel (ACCOUNT-PANEL-1.0 §ج, ب2, ب3)', () => {
     }
   });
 
-  it('بند 227: النقرة الشبحية لنقرة الافتتاح لا تصل إلى محتوى اللوحة — والنقرة الحقيقية ولوحة المفاتيح تصلان', async () => {
-    const onPhoto = vi.fn();
-    const { container } = host(
-      <SidePanel open labelledBy={TITLE_ID} onDismiss={() => {}}>
-        <TitleLine />
-        <button type="button" onClick={onPhoto}>صورة الحساب</button>
-      </SidePanel>,
-    );
-    await waitFor(() => expect(container.querySelector('.mds-side-panel--open')).not.toBeNull());
-    const panel = container.querySelector('.mds-side-panel-panel') as HTMLElement;
-    const photo = panel.querySelector('button') as HTMLElement;
-    // الشبح: نقرة موثوقة (detail 1) بلا pointerdown داخل اللوحة —
-    // نقرة الافتتاح أعاد توجيهها تحت الإصبع بعد فتح اللوحة بتقليل
-    // الحركة. تُكتم ولا يصل أي منها إلى المحتوى.
-    fireEvent.click(photo, { detail: 1 });
-    expect(onPhoto).not.toHaveBeenCalled();
-    // النقرة الحقيقية: زوج pointerdown داخل اللوحة ثم النقرة — تصل.
-    fireEvent.pointerDown(photo, { pointerId: 7 });
-    fireEvent.click(photo, { detail: 1 });
-    expect(onPhoto).toHaveBeenCalledTimes(1);
-    // تفعيل لوحة المفاتيح (detail 0) ليس شبحًا — يصل أيضًا.
-    fireEvent.click(photo);
-    expect(onPhoto).toHaveBeenCalledTimes(2);
-  });
-
   it('the app flipping open=false plays the exit with onClosed and WITHOUT onDismiss', async () => {
     const onDismiss = vi.fn();
     const onClosed = vi.fn();

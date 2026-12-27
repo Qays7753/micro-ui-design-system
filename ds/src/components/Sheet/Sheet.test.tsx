@@ -743,26 +743,4 @@ describe('Sheet pages (A9 — السوق 2.1.12)', () => {
     expect(pages[0]?.getAttribute('aria-hidden')).toBe(null);
     expect(pages[1]?.getAttribute('aria-hidden')).toBe('true');
   });
-  it('بند 227: النقرة الشبحية لنقرة الافتتاح لا تصل إلى محتوى الورقة — والحقيقية ولوحة المفاتيح تصلان', () => {
-    const onPhoto = vi.fn();
-    const { container } = render(
-      <Sheet label={TITLE} onDismiss={() => {}}>
-        <button type="button" onClick={onPhoto}>صورة الحساب</button>
-      </Sheet>,
-    );
-    // زر الاختبار بالاسم لا أول زر — زر الإغلاق يسبقه داخل اللوحة.
-    const photo = [...container.querySelectorAll('button')]
-      .find((b) => b.textContent === 'صورة الحساب') as HTMLElement;
-    // الشبح: نقرة موثوقة (detail 1) بلا pointerdown داخل اللوحة.
-    fireEvent.click(photo, { detail: 1 });
-    expect(onPhoto).not.toHaveBeenCalled();
-    // الحقيقية: زوج pointerdown داخل اللوحة ثم النقرة.
-    fireEvent.pointerDown(photo, { pointerId: 3 });
-    fireEvent.click(photo, { detail: 1 });
-    expect(onPhoto).toHaveBeenCalledTimes(1);
-    // لوحة المفاتيح (detail 0) ليست شبحًا.
-    fireEvent.click(photo);
-    expect(onPhoto).toHaveBeenCalledTimes(2);
-  });
-
 });
