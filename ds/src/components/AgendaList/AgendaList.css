@@ -39,6 +39,31 @@
   color: var(--mds-color-text-primary);
 }
 
+/* نموذج 6-orders (O02، .dh — عنوان مجموعة قائمة الطلبات): 48 ارتفاعاً
+   و18/600 (title-card) بلا حشوة عمودية — العنوان يلتصق بما فوقه وتحته
+   كما في النموذج (المجموعات متراصة)، والعدد الكلامي بجانب الكلمة.
+   يفتحها التطبيق بتمرير count صريح؛ دونها العنوان القائم كما هو. */
+.mds-agenda-list-heading--day {
+  align-items: center;
+  min-block-size: var(--mds-size-touch-min);
+  padding-block: 0;
+  font-family: var(--mds-type-title-card-font);
+  font-size: var(--mds-type-title-card-size);
+  line-height: var(--mds-type-title-card-line);
+  font-weight: var(--mds-type-title-card-weight);
+}
+
+/* نقطة «اليوم» (O02، .dh i): مربع 8 بلون brand-signal ونصف قطر كامل —
+   وحدة الإشارة نفسها التي في عنوان اليوم في التقويم (أ5) لكن النقطة
+   هنا 8 كما في النموذج (هناك 6 فوق شريط التقويم). */
+.mds-agenda-list-heading-dot {
+  flex: none;
+  inline-size: var(--mds-space-8);
+  block-size: var(--mds-space-8);
+  border-radius: var(--mds-radius-full);
+  background-color: var(--mds-color-brand-signal);
+}
+
 /* The day count («27/11، 1» — the comma is sr.listSeparator's own text):
    flows right after the date — its caption TYPE rides the shared
    .mds-type-caption class (the ds-dup rule's own pattern, #89-b), so this

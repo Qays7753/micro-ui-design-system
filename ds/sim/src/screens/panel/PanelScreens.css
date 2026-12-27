@@ -517,3 +517,147 @@
 .sim-apanel-row-danger .sim-apanel-photo-ic {
   color: var(--mds-color-status-problem-fg, #B3261E);
 }
+
+/* ── K05/K06: القيم والشعار والصفوف ──────────────────────────── */
+/* القيمة القابلة للتعديل بلون brand-text (#0B6A75) — النموذج K05. */
+.sim-ppage-value-editable {
+  color: var(--mds-color-brand-text, #0B6A75);
+}
+
+/* القيمة الثابتة (البريد والسطر ضمن حساب Google) ثانوية. */
+.sim-ppage-value-fixed {
+  color: var(--mds-color-text-secondary, #5B666C);
+}
+
+/* أفاتار K05: 56 برسم الشخص وشارّة الكاميرا (كأن الحساب في K01). */
+.sim-ppage-avatar--photo {
+  inline-size: 56px;
+  block-size: 56px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--mds-color-brand-signal, #D97757);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* شعار Google في دائرة 36 بحدود (النموذج K06). */
+.sim-apanel-google {
+  flex: none;
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: var(--mds-radius-full);
+  border: 1px solid var(--mds-color-surface-edge, #D5DCE0);
+  background: var(--mds-color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sim-apanel-google img {
+  inline-size: 20px;
+  block-size: 20px;
+  display: block;
+}
+
+/* «مرتبط» بلون status-done-fg (#0E7550) بوزن 600 — النموذج K06. */
+.sim-ppage-linked {
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  font-weight: 600;
+  color: var(--mds-color-status-done-fg, #0E7550);
+}
+
+/* أيقونات صفوف K06: 24 بلون secondary، والحذف بأحمر الخطأ عبر
+   صفه (sim-apanel-row-danger يلوّن نصه والأيقونة ضمنه). */
+.sim-ppage-row-ic {
+  color: var(--mds-color-text-secondary, #5B666C);
+}
+
+.sim-apanel-row-danger .sim-ppage-row-ic {
+  color: var(--mds-color-status-problem-fg, #B3261E);
+}
+
+/* ── K07/K08 ─────────────────────────────────────────────────── */
+/* أنشئ مشروعاً جديداً: plus بلون brand-selected-fg (#0B6A75). */
+.sim-ppage-plus {
+  color: var(--mds-color-brand-text, #0B6A75);
+}
+
+/* أسهم صفوف الأعمال: caret-left 20 ثانوي (النموذج K07). */
+.sim-ppage-caret {
+  color: var(--mds-color-text-secondary, #5B666C);
+}
+
+/* رسمتا الأعمال داخل مربع 44: تحتفظ بنسبها كما في النموذج. */
+.sim-apanel-row-square > span:not(.sim-apanel-row-square-art) {
+  inline-size: 100%;
+  block-size: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sim-apanel-row-square > span svg {
+  max-inline-size: 100%;
+  max-block-size: 100%;
+}
+
+/* K08: الصورة الكبيرة 112 radius-xl وسط البطاقة والكاميرا شارتها. */
+.sim-ppage-card--center {
+  flex-direction: column;
+  align-items: center;
+  padding: var(--mds-space-24) var(--mds-space-16) var(--mds-space-16);
+}
+
+.sim-ppage-photo-lg {
+  position: relative;
+  flex: none;
+  inline-size: 112px;
+  block-size: 112px;
+  border-radius: var(--mds-radius-xl, 24px);
+  overflow: hidden;
+  background: var(--mds-color-brand-signal, #D97757);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sim-ppage-photo-lg .sim-apanel-row-square-art {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* ── K10: شعار مايكرو الكامل في بطاقة ────────────────────────── */
+.sim-ppage-card--logo {
+  flex-direction: column;
+  align-items: center;
+  padding: 28px var(--mds-space-16) 24px;
+}
+
+/* لوغو 120×28 كما في النموذج (img-02.svg بموضعه الأصلي -12/-9
+   على 144×45 داخل قناع). */
+.sim-ppage-logo {
+  inline-size: 120px;
+  block-size: 28px;
+  overflow: hidden;
+  position: relative;
+  display: block;
+}
+
+.sim-ppage-logo svg {
+  position: absolute;
+  inset-inline-start: -12px;
+  top: -9px;
+  inline-size: 144px;
+  block-size: 45px;
+  display: block;
+}
+
+/* أفاتار حرف (السائق والمورد والمراجع — بلا صورة، K11/K12). */
+.sim-apanel-avatar-letter {
+  font-family: var(--mds-type-title-card-font, inherit);
+  font-weight: 600;
+  font-size: var(--mds-type-title-card-size, 1.125rem);
+  color: var(--mds-color-surface);
+}

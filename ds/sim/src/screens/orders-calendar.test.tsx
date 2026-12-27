@@ -143,8 +143,8 @@ describe('شاشة «الطلبات» (القرار 81أ) — تركيب مبا�
     expect(stateRef?.selectedDate).toBe('2026-12-01');
     const grid = document.querySelector('.mds-month-grid') as HTMLElement;
     expect(grid.getAttribute('data-month')).toBe('12/2026');
-    // 1/12 صار يوم الـ15 طلباً (الوكيل الرابع — بيانات Zman Greens):
-    // السهم يختار أول الشهر والقائمة له — العنوان يوم الـ15 طلباً وصفوفه فيه
+    // 1/12 صار يوم الـ15 طلبًا (الوكيل الرابع — بيانات Zman Greens):
+    // السهم يختار أول الشهر والقائمة له — العنوان يوم الـ15 طلبًا وصفوفه فيه
     // (العدّ يستثني صفوف الخروج h15: طلبا 27/11 يظهران يلفحان 120 قبل السقوط)
     const hd = document.querySelector('.sim-ordcal-hd') as HTMLElement;
     expect(hd.textContent).toContain('الثلاثاء 01/12');
@@ -203,7 +203,7 @@ describe('شاشة «الطلبات» (القرار 81أ) — تركيب مبا�
     const undo = await screen.findByRole('button', { name: 'تراجع' });
     await press(undo);
     await waitFor(() => {
-      // كثافة اليوم: 13 طلباً في يوم 27/11 — التراجع يعيد الصف فتعود
+      // كثافة اليوم: 13 طلبًا في يوم 27/11 — التراجع يعيد الصف فتعود
       // القائمة كاملة كما كانت.
       expect(document.querySelectorAll('.mds-order-row').length).toBe(13);
     });
@@ -252,5 +252,22 @@ describe('شاشة «الطلبات» (القرار 81أ) — تركيب مبا�
     expect(late).toBeTruthy();
     await press(late);
     expect(stateRef?.ordersView).toBe('list');
+    // O02 (أمر 27/12): مجموعة «متأخرة» أول مجموعات القائمة — عنوانها
+    // كعناوين الأيام (بلا نقطة) وبعددها الكلامي، وصف المتأخر تاريخه
+    // في عمود النهاية وتحته شارة «متأخر» (لا التاريخ في السطر الثاني).
+    const groups = [...document.querySelectorAll('.mds-agenda-list-group')];
+    expect(groups.length).toBeGreaterThan(1);
+    const firstHead = groups[0]!.querySelector('.mds-agenda-list-heading--day') as HTMLElement;
+    expect((firstHead.textContent ?? '').trim()).toBe('متأخرةطلب واحد');
+    expect(firstHead.querySelector('.mds-agenda-list-heading-dot')).toBeNull();
+    const odRow = groups[0]!.querySelector('.mds-object-row') as HTMLElement;
+    expect(odRow.querySelector('.mds-agenda-list-time')?.textContent).toContain('25/11');
+    expect(odRow.querySelector('.mds-status-badge')?.textContent).toContain('متأخر');
+    expect(odRow.textContent).not.toContain('25/11/2026');
+    // ثم «اليوم» بنقطته وعدده الكلامي — البذرة فيها 13 طلبًا بعد مغادرة 1210؟
+    // لا: 1210 غادر اليوم إلى الماضي فيبقى 12: «اليوم12 طلبًا»
+    const todayHead = groups[1]!.querySelector('.mds-agenda-list-heading--day') as HTMLElement;
+    expect((todayHead.textContent ?? '').trim()).toBe('اليوم12 طلبًا');
+    expect(todayHead.querySelector('.mds-agenda-list-heading-dot')).not.toBeNull();
   });
 });
