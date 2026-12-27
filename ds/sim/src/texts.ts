@@ -79,7 +79,7 @@ export const SCREEN_NAMES = {
   adminHoldings: 'لدى الإدارة',
   adminBooking: 'الحجز لدى الإدارة',
   adminSignals: 'الإشارات المتكررة',
-  adminDocs: 'الأوراق',
+  adminDocs: 'الوثائق',
   adminRoad: 'طلبات سائق لطريق',
   adminProject: 'المشروع',
   // S-مراجع (خطة 1.4): الشاشات المشتركة والزائر.
