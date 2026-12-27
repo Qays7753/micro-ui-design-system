@@ -57,7 +57,7 @@ describe('ت17 — حالة Ask في المخزن', () => {
       return (
         <>
           <AskWatcher />
-          <button type="button" onClick={() => dispatch({ type: 'ui/askSubmit', question: 'ما رصيد درج الكاش؟' })}>
+          <button type="button" onClick={() => dispatch({ type: 'ui/askSubmit', question: 'ما رصيد الكاش؟' })}>
             اسأل
           </button>
           <span data-testid="pending">{String(state.ui.askPending)}</span>
@@ -71,7 +71,7 @@ describe('ت17 — حالة Ask في المخزن', () => {
       </SimProvider>,
     );
     fireEvent.click(a.getByText('اسأل'));
-    expect(a.getByTestId('pending').textContent).toBe('ما رصيد درج الكاش؟');
+    expect(a.getByTestId('pending').textContent).toBe('ما رصيد الكاش؟');
     act(() => {
       vi.advanceTimersByTime(1300);
     });

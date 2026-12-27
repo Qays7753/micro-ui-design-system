@@ -26,7 +26,15 @@ Chromium وWebKit»، والقاعدة «رجوع الهاتف يساوي زر �
 التوازن: بعد آخر رجعة في كل مسار history.state يجب أن يكون null (جذر
 بلا مدخلات فانتوم فوقه).
 
-Usage: uv run python back_walk.py [chromium|webkit|both]
+البند 228 (مُغلق): دخول المالك والزائر من شاشة الأدوار كان يحتاج
+كبت النقرة المصنّعة بمستمع التقاط في الاختبار (_suppress_ghost_click)
+لأن الدرع — المسلّح في نافذة الانتقال وحدها — معطّل عند دخول التطبيق
+(لا طبقة خارجة). بعد تسليح درع نافذة الدخول في screenPresence
+(أول تركيب للمضيف يفعّل useGhostClickShield نافذة استقرار) لم يعد
+الكبت لازمًا: الدخول يُقاس سليمًا بلا أي كبت، محركين، مالكًا وزائرًا
+(المسبار probe_228_entry.py يثبت المشهد على المحركين).
+
+Usage: uv run python back_walk.py [chromium|webkit|both] [--old-market]
 """
 import glob
 import json
@@ -135,35 +143,16 @@ def scroll_y(page):
     return page.evaluate("window.scrollY")
 
 
-def _suppress_ghost_click(page):
-    """كبت النقرة المصنّعة بعد لمسة الدخول (نمط #34 — البند 120): دخول
-    التطبيق من شاشة الأدوار بلا طبقة خارجة فلا درع useGhostClickShield،
-    وعلى ويبكِت تسقط النقرة على بلاطة قسم فتفتحها (مقيساً — مسجّل في
-    DIAGNOSIS لصاحب الدرع). المس الحقيقي يعمل بtouchend قبلها فلا يُمس."""
-    page.evaluate(
-        "() => { if (!window.__ghostSup) { window.__ghostSup = (e) =>"
-        " { e.preventDefault(); e.stopPropagation(); };"
-        " document.addEventListener('click', window.__ghostSup, true); } }"
-    )
-
-
-def _release_ghost_click(page):
-    page.evaluate(
-        "() => { if (window.__ghostSup) {"
-        " document.removeEventListener('click', window.__ghostSup, true);"
-        " delete window.__ghostSup; } }"
-    )
-
-
 def enter_owner(page):
     page.goto(URL, wait_until="networkidle")
     page.evaluate("() => window.localStorage.clear()")
     page.reload(wait_until="networkidle")
     page.wait_for_selector("[data-sim-role-screen]", timeout=12000)
-    _suppress_ghost_click(page)
+    # البند 228: بلا كبت — درع نافذة الدخول (screenPresence) يبتلع
+    # النقرة المصنّعة للمسة الدخول نفسها؛ هبوطها كان على شاشة الأدوار
+    # قبل تركيب المضيف فلا زوج لها في الدرع.
     tap(page, role="button", name="Zman Greens")
     settle(page, 800)
-    _release_ghost_click(page)
 
 
 def enter_guest(page):
@@ -171,10 +160,8 @@ def enter_guest(page):
     page.evaluate("() => window.localStorage.clear()")
     page.reload(wait_until="networkidle")
     page.wait_for_selector("[data-sim-role-screen]", timeout=12000)
-    _suppress_ghost_click(page)
     tap(page, role="button", name="بلا حساب")
     settle(page, 900)
-    _release_ghost_click(page)
 
 
 def open_section(page):
@@ -421,10 +408,8 @@ def run_old_market(engine):
         page.evaluate("() => window.localStorage.clear()")
         page.reload(wait_until="networkidle")
         page.wait_for_selector("[data-sim-role-screen]", timeout=12000)
-        _suppress_ghost_click(page)
         tap(page, role="button", name="Zman Greens")
         settle(page, 800)
-        _release_ghost_click(page)
         tap(page, role="tab", name="السوق")
         settle(page, 1200)
         card = page.locator(".mds-listing-card, .sim-market-grid2 [role=list] > *").first
@@ -759,12 +744,12 @@ def run_tour_engine(pw, engine):
         page.evaluate("() => window.localStorage.clear()")
         page.reload(wait_until="networkidle")
         page.wait_for_selector("[data-sim-role-screen]", timeout=12000)
-        _suppress_ghost_click(page)
+        # البند 228: بلا كبت — درع نافذة الدخول (screenPresence) يبتلع
+        # النقرة المصنّعة لمسة الدخول في الجولة كما في الدخول العادي.
         if not tap_tour(page, role="button", name=row_text, wait_ms=900):
             check(f"{role}: اختيار الدور", f"صف {row_text} لم يُلمس", False)
             ctx.close()
             continue
-        _release_ghost_click(page)
         for title, fwd, backs, root in walks:
             walk(page, role, title, fwd, backs, root)
         ctx.close()

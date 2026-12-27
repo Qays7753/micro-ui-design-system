@@ -392,7 +392,7 @@ export function editBlockerOf(
 }
 
 /** أسماء البطاقات (النموذج V02: «الكاش» و«الحساب» — أسماء بطاقات
- *  «فلوسك» نفسها، لا أسماء الجرد «درج الكاش»). */
+ *  «فلوسك» نفسها، لا أسماء الجرد «الكاش»). */
 export const FUND_CARD_NAME: Record<FundId, string> = { cash: 'الكاش', account: 'الحساب' };
 
 

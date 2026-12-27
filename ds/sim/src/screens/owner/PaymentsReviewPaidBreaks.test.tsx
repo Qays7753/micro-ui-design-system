@@ -177,7 +177,7 @@ describe('أمر 24/12 ج1 — أجوبة الدفعات عبر الشاشة (ا
     // التصنيف ومصدر الدفع ثم «حفظ» — فعل واحد بالنموذج القائم نفسه.
     press([...sheet!.querySelectorAll('button')].find((b) => (b.textContent ?? '').trim() === 'كهرباء ومياه')!);
     await settle(120);
-    press([...sheet!.querySelectorAll('button')].find((b) => (b.textContent ?? '').trim() === 'درج الكاش')!);
+    press([...sheet!.querySelectorAll('button')].find((b) => (b.textContent ?? '').trim() === 'الكاش')!);
     await settle(120);
     press([...sheet!.querySelectorAll('button')].find((b) => (b.textContent ?? '').trim() === 'حفظ')!);
     await settle(600);

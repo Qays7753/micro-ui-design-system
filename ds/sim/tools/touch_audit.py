@@ -595,7 +595,7 @@ def audit_voice_long_press(a: Audit, page, label: str, full: bool = False):
     # رحلة إلى بطاقة تنتظر: الجملة مكتوبة (نية س6 كاملة) فتظهر البطاقة
     a.tap(ask_sel, "زر اسأل (فتح عادية لرحلة البطاقة)")
     a.wait_sheet()
-    a.fill("[data-ds-check=ask-panel] textarea", "سجّل مصروف 3 دنانير مواصلات من درج الكاش")
+    a.fill("[data-ds-check=ask-panel] textarea", "سجّل مصروف 3 دنانير مواصلات من الكاش")
     a.tap('button[aria-label="أرسل"]', "«أرسل» (جملة س6)")
     time.sleep(2.4)
     card = page.evaluate("() => Boolean(document.querySelector('[data-sim-ask-card]'))")
@@ -1053,10 +1053,23 @@ def main():
                      f"اللوحة ({ind_ok}) ثم «{a.body()}»", ind_ok and a.body() == "today")
 
             a.tap('.mds-context-bar [aria-label*="الإشعارات"]', "الجرس")
-            s = a.wait_sheet()
-            unread = a.first_text(".mds-sheet .sim-later__note")
-            a.record("اليوم", "الجرس", f"ورقة الإشعارات: {unread}", s and s["label"] == "الإشعارات")
-            a.close_by_scrim("إغلاق الإشعارات")
+            # أمر المالك 28/12 (الجزء 3): الجرس يفتح الصفحة الكاملة خلف
+            # NOTIFY_ORDERS_NEXT والورقة القائمة دونه — العقدان يُفحصان
+            # بصرامة كاملة، لا تُرخِ أحدهما.
+            time.sleep(1.0)
+            if a.body() == "notifications":
+                notif_rows = a.count(".mds-object-row")
+                a.record("اليوم", "الجرس (صفحة الإشعارات — المفتاح مفتوح)",
+                         f"الصفحة دخلت ({a.body()}) و{notif_rows} صفاً — الرجوع يعيد إلى اليوم",
+                         a.body() == "notifications" and notif_rows >= 3)
+                page.go_back()
+                time.sleep(0.8)
+                a.record("اليوم", "رجوع الجرس (الصفحة)", f"عاد إلى {a.body()}", a.body() == "today")
+            else:
+                s = a.wait_sheet()
+                unread = a.first_text(".mds-sheet .sim-later__note")
+                a.record("اليوم", "الجرس", f"ورقة الإشعارات: {unread}", s and s["label"] == "الإشعارات")
+                a.close_by_scrim("إغلاق الإشعارات")
 
             # S4 (خطة 1.8، والقرار 22): الزر اسمه «اسأل مايكرو» كله عربي —
             # ويفتح الشاشة الكاملة: AskPanel presentation="screen" (K2.1)
@@ -1177,7 +1190,7 @@ def main():
             # حين يكون أحد الصناديق سالبًا — والبذرة موجبة (595.500)
             # فالزر لا يوجد في DOM أصلًا وجولة اللمس كانت تتعثر
             # عليه. الخطوة تُنشئ الحالة بنفسها (سحب شخصي 3000 من
-            # درج الكاش عبر الزر السريع «سحب») ثم تفحص البطاقة
+            # الكاش عبر الزر السريع «سحب») ثم تفحص البطاقة
             # والزر وورقة المطابقة كما كانت — بلا أي حذف للفحص.
             a.tap('button:has-text("سحب")', "الزر السريع «سحب»")
             time.sleep(1.0)
@@ -1287,15 +1300,27 @@ def main():
             # الرقم» قبل النصف العلوي الموحد.
             a.tap('.mds-hero-source', "«في صندوقين» في البطل")
             time.sleep(0.8)  # smooth scroll settles
-            # سماحية 1px: التمريرة block:'start' تحاذي قمة القسم بقمة
-            # المنظر، وكسور البكسل عند الاستقرار (WebKit قياساً: ‎-0.4px)
-            # ليست قفزاً — القسم حاضر في المنظر والفحص يبقى صارماً فيه.
-            funds_in_view = page.evaluate(
-                "() => { const el = document.getElementById('finance-funds');"
-                " if (!el) return false; const r = el.getBoundingClientRect();"
-                " return r.top >= -1 && r.top < window.innerHeight; }"
-            )
-            a.record("المالية", "«في صندوقين» (البطل)", f"ينزل إلى قسم الصناديق (ظاهر: {funds_in_view}) بلا ورقة", funds_in_view and not a.sheet()["open"])
+            # أمر المالك 28/12 (الجزء 3): خلف MONEY_NEXT يفتح صفحة
+            # الصناديق (F01) بدل النزول إلى القسم — العقدان يُفحصان
+            # بصراحة كاملة، لا تُرخِ أحدهما.
+            if a.body() == "funds":
+                fund_cards = a.count(".mds-tile")
+                a.record("المالية", "«في صندوقين» (صفحة الصناديق — المفتاح مفتوح)",
+                         f"صفحة الصناديق دخلت ({a.body()}) وبطاقتاها ({fund_cards}) — الرجوع يعيد إلى المالية",
+                         a.body() == "funds" and fund_cards >= 2)
+                page.go_back()
+                time.sleep(0.8)
+                a.record("المالية", "رجوع «في صندوقين» (الصفحة)", f"عاد إلى {a.body()}", a.body() == "finance")
+            else:
+                # سماحية 1px: التمريرة block:'start' تحاذي قمة القسم بقمة
+                # المنظر، وكسور البكسل عند الاستقرار (WebKit قياساً: ‎-0.4px)
+                # ليست قفزاً — القسم حاضر في المنظر والفحص يبقى صارماً فيه.
+                funds_in_view = page.evaluate(
+                    "() => { const el = document.getElementById('finance-funds');"
+                    " if (!el) return false; const r = el.getBoundingClientRect();"
+                    " return r.top >= -1 && r.top < window.innerHeight; }"
+                )
+                a.record("المالية", "«في صندوقين» (البطل)", f"ينزل إلى قسم الصناديق (ظاهر: {funds_in_view}) بلا ورقة", funds_in_view and not a.sheet()["open"])
             # (القرار 81ب-4: «حوّل» حُذف من سطر «فلوسك» — نموذج التحويل
             # فُحص من زر «تحويل» في الدرج أعلاه، فعل واحد في مكان واحد.
             # خطوة «حوّل» في سطر «فلوسك» القديمة أعادها دمج ec675119 خطأً
@@ -1710,7 +1735,7 @@ def main():
                      # حُذف بقرار، وأقسام الصفحة: السيارة والوثائق ومتى
                      # وأين والأسعار (صفوف ObjectRow) والتقييمات — الرحلة
                      # تفحص الأربعة الجديدة بلا إرخاء (لا تنتظر القديم).
-                     a.body() == "driverFile" and a.has("السيارة") and a.has("الأوراق")
+                     a.body() == "driverFile" and a.has("السيارة") and a.has("الوثائق")
                      and a.has("متى وأين") and a.has("الأسعار") and a.has("التقييمات")
                      and entity_header["present"] and entity_header["mark64"] and no_pageheader_dup["titles"] == 0)
             # «احجز توصيلاً» يفتح نموذج الحجز (O-05) — قياس موضع الشريط
@@ -2952,7 +2977,7 @@ def main():
             s = a.wait_sheet()
             a.record("A-12", "صف الوثيقة يفتح ورقتها",
                      f"ورقة «{s['label'] if s else '—'}» بشريط اتصال السائق ({a.has('اتصل')})",
-                     bool(s and s["label"] == "وثيقة الهوية" and a.has("اتصل")))
+                     bool(s and s["label"] == "ورقة الهوية" and a.has("اتصل")))
             a.close_by_scrim("إغلاق ورقة الوثيقة")
             a.tap('button[aria-label*="رجوع"]', "رجوع إلى A-01")
             time.sleep(0.5)
@@ -3177,7 +3202,7 @@ def main():
             banner = page.evaluate("(() => { const b = document.querySelector('.sim-status-banner'); if (!b) return null; return { text: b.textContent.trim(), first: b.parentElement && b.parentElement.firstElementChild === b }; })()")
             a.record("G-07", "لافتة الانقطاع أول المحتوى",
                      f"اللافتة ظاهرة ({bool(banner)}) بنصها ({banner['text'] if banner else '—'}) وهي أول المحتوى ({banner['first'] if banner else False})",
-                     bool(banner and "لا يوجد اتصال بالإنترنت" in banner["text"] and banner["first"]))
+                     bool(banner and "لا يوجد إنترنت" in banner["text"] and banner["first"]))
             a.shot("driver-g07-offline")
             # G-06: البلاغ عن الحجز 20912 من قائمة ⋯ — يفشل بلا اتصال.
             a.tap('.mds-tab-bar button:has-text("عملي")', "تبويب «عملي» (G-06)")
@@ -3191,8 +3216,8 @@ def main():
             s = a.wait_sheet()
             send_disabled = page.evaluate("(() => { const b = [...document.querySelectorAll('.mds-sheet button')].find((x) => x.textContent.includes('أرسل البلاغ')); return b ? b.disabled : null; })()")
             a.record("G-06", "ورقة البلاغ بأسبابها",
-                     f"ورقة «{s['label'] if s else '—'}» والزر معطل قبل السبب ({send_disabled}) ولسياق الانقطاع ({a.has('لا يوجد اتصال بالإنترنت')})",
-                     bool(s and s["label"] == "بلّغ الإدارة" and send_disabled is True and a.has("لا يوجد اتصال بالإنترنت")))
+                     f"ورقة «{s['label'] if s else '—'}» والزر معطل قبل السبب ({send_disabled}) ولسياق الانقطاع ({a.has('لا يوجد إنترنت')})",
+                     bool(s and s["label"] == "بلّغ الإدارة" and send_disabled is True and a.has("لا يوجد إنترنت")))
             a.tap('.mds-sheet label.mds-radio-row:has-text("جاء شخص آخر، أو سيارة أخرى")', "سبب: «جاء شخص آخر، أو سيارة أخرى»")
             time.sleep(0.4)
             a.tap('.mds-sheet button:has-text("أرسل البلاغ")', "«أرسل البلاغ» (بلا اتصال — U10)")
