@@ -134,3 +134,63 @@ describe('الرحلة خلف المفتاح: رئيسية → قسم → فلت
     expect(screen.getByRole('button', { name: /اعرض \d+ إعلان/ })).toBeTruthy();
   });
 });
+
+describe('عيبان للمالك في SIM-PENDING: التبويب يعيد الرئيسية، والزائر يرى السوق الجديدة', () => {
+  test('المالك: ضغط تبويب «السوق» داخل القسم يعيد رئيسية السوق الجديدة', async () => {
+    renderApp();
+    await openMarketTab();
+    await press(screen.getByRole('button', { name: 'التغليف' }));
+    expect(document.querySelector('[data-sim-screen-body="marketNext-section"]')).not.toBeNull();
+    /* التبويب مختار داخل القسم (سلسلة الجولة محلية فالشاشة 'market') —
+     * ضغطه كان يمرر فقط (عيب المالك) والآن يعيد الرئيسية. */
+    await press(screen.getAllByRole('tab').find((b) => b.textContent === 'السوق')!);
+    expect(document.querySelector('[data-sim-screen-body="marketNext-home"]')).not.toBeNull();
+    expect(document.querySelector('[data-sim-screen-body="marketNext-section"]')).toBeNull();
+    /* ورأس الشاشة الفرعية غادر (شريط الرئيسية عاد مع الرئيسية). */
+    expect(document.querySelector('.sim-next-topbar')).toBeNull();
+  });
+
+  test('المالك: الضغط على التبويب في الرئيسية نفسها يعيدها إلى الأعلى (ر-17)', async () => {
+    renderApp();
+    await openMarketTab();
+    act(() => {
+      document.documentElement.scrollTop = 300;
+    });
+    await press(screen.getAllByRole('tab').find((b) => b.textContent === 'السوق')!);
+    expect(document.querySelector('[data-sim-screen-body="marketNext-home"]')).not.toBeNull();
+    expect(document.documentElement.scrollTop).toBe(0);
+  });
+
+  test('المورد: ضغط تبويب «السوق» داخل القسم يعيد الرئيسية (شريط المورد — قرار 50)', async () => {
+    renderApp();
+    await press(screen.getByText('مخبز الأصيل للجملة'));
+    /* المورد يفتح على السوق (قرار 50) — والجولة الجديدة خلف المفتاح. */
+    expect(document.querySelector('[data-sim-screen-body="marketNext-home"]')).not.toBeNull();
+    await press(screen.getByRole('button', { name: 'التغليف' }));
+    expect(document.querySelector('[data-sim-screen-body="marketNext-section"]')).not.toBeNull();
+    await press(screen.getAllByRole('tab').find((b) => b.textContent === 'السوق')!);
+    expect(document.querySelector('[data-sim-screen-body="marketNext-home"]')).not.toBeNull();
+    expect(document.querySelector('[data-sim-screen-body="marketNext-section"]')).toBeNull();
+  });
+
+  test('الزائر: يرى رئيسية السوق الجديدة (هيكله وبحث القرار 40) ويدخل قسماً برأس بلا «اسأل» ثم يرجع', async () => {
+    renderApp();
+    await press(screen.getByText('بلا حساب'));
+    /* هيكل الزائر بلا شريط تبويبات (القرار 40) — والجولة الجديدة داخله. */
+    expect(document.querySelector('.mds-guest-shell')).toBeTruthy();
+    expect(screen.queryByRole('tablist')).toBeNull();
+    expect(document.querySelector('[data-sim-screen-body="marketNext-home"]')).not.toBeNull();
+    expect(document.querySelector('.sim-next-toolrow')).not.toBeNull();
+    /* بحث المحتوى أول الجسم (القرار 40 كما الرئيسية القائمة). */
+    expect(screen.getByPlaceholderText('ابحث في السوق')).toBeTruthy();
+    /* يدخل قسماً: شاشة فرعية برأسها — وبلا «اسأل» (البند 127: شريط
+     * الزائر الفرعي بلا اسأل ولا إشعارات). */
+    await press(screen.getByRole('button', { name: 'التغليف' }));
+    expect(document.querySelector('[data-sim-screen-body="marketNext-section"]')).not.toBeNull();
+    expect(screen.queryByRole('button', { name: 'اسأل مايكرو' })).toBeNull();
+    /* الرجوع يعيد رئيسية الزائر. */
+    await press(screen.getByRole('button', { name: 'رجوع' }));
+    expect(document.querySelector('[data-sim-screen-body="marketNext-home"]')).not.toBeNull();
+    expect(document.querySelector('[data-sim-screen-body="marketNext-section"]')).toBeNull();
+  });
+});
