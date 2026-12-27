@@ -42,15 +42,26 @@
 /* نموذج 6-orders (O02، .dh — عنوان مجموعة قائمة الطلبات): 48 ارتفاعاً
    و18/600 (title-card) بلا حشوة عمودية — العنوان يلتصق بما فوقه وتحته
    كما في النموذج (المجموعات متراصة)، والعدد الكلامي بجانب الكلمة.
-   يفتحها التطبيق بتمرير count صريح؛ دونها العنوان القائم كما هو. */
+   يفتحها التطبيق بتمرير count صريح؛ دونها العنوان القائم كما هو.
+   أمر المالك 27/12 (الجزء 2 — الفجوة): للنموذج .dh gap:8 فالنقطة
+   والكلمة والعدد مفصولة 8 — نقطة ملاصقة لكلمتها بلا فاصل كانت
+   «● اليوم» متلاصقة معها و«اليوم13 طلباً» كذلك؛ فجوة الحاوية تفصل
+   النقطة عن مجرى الكلمة، وهامش العدد داخل المجرى يفصله عنها بالمقدار
+   نفسه (يبقى داخل مجرى الكلمة فلا ينفصل في innerText كما في R3
+   — لا فاصلة هنا تنفصل أصلاً: العدد الكلامي بلا «،»). */
 .mds-agenda-list-heading--day {
   align-items: center;
+  gap: var(--mds-space-8);
   min-block-size: var(--mds-size-touch-min);
   padding-block: 0;
   font-family: var(--mds-type-title-card-font);
   font-size: var(--mds-type-title-card-size);
   line-height: var(--mds-type-title-card-line);
   font-weight: var(--mds-type-title-card-weight);
+}
+
+.mds-agenda-list-heading--day .mds-agenda-list-count {
+  margin-inline-start: var(--mds-space-8);
 }
 
 /* نقطة «اليوم» (O02، .dh i): مربع 8 بلون brand-signal ونصف قطر كامل —

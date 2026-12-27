@@ -69,7 +69,7 @@ export const NOTIFY_ORDERS_NEXT_READY = false;
  * ومفتوحاً يرسم PageSearch. المفتاح مطفأ على main: لا مدخل يصل
  * إليه ولا يتغير شيء يراه المستخدم؛ يفتحه المنسق بعد فحصه.
  */
-export const SEARCH_NEXT_READY = false;
+export const SEARCH_NEXT_READY = true;
 
 /**
  * القائمة الجانبية وشاشات ما بعدها (conf98 الجزء 3 — أمر المالك
