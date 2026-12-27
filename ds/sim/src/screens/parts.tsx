@@ -8,6 +8,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { scrollToTopOf } from '../motion/scrollRestore';
+import { NOTIFY_ORDERS_NEXT_READY, MARKET_NEXT_READY } from '../state/featureFlags';
 import { useScreenKey, useScreenPinned } from '../motion/screenPresence';
 import type { ComponentType, ReactNode } from 'react';
 import {
@@ -41,6 +42,7 @@ import {
   TabBarTab,
   TableIcon,
   ChartBars,
+  MicroLogoTip,
   formatMoney,
   getMoneyTexts,
   useAmountVisibility,
@@ -58,6 +60,8 @@ import type { Debt, Delivery, Movement, Order } from '../data/types';
 import { dateDisplay, filsToMoneyString, time12 } from '../format';
 import { useSim, useSimDispatch } from '../state/store';
 import type { SimState } from '../state/types';
+import { askVoiceLongPress } from '../ask/voice';
+import { askMarkRef } from '../motion/logoRefs';
 import { MARKET_BROWSE_SCREENS } from '../state/types';
 import type { Screen } from '../state/types';
 import { useLiveExpiry } from '../motion/useLiveExpiry';
@@ -79,7 +83,7 @@ import type { SimAction, SimState as SimStateT } from '../state/types';
  *  الغائبة لا بحث في شريطها. الجزء 1: الشاشة تُمرَّر من الشريط
  *  (بمفتاح التثبيت في طبقة الخروج) لا من المخزن — فلا يتبدّل سجلّ
  *  بحث الصفحة المغادَرة إلى سجلّ الجديدة أثناء خروجها. */
-function simBarSearchItems(state: SimStateT, screen: string): BarSearchItem[] | null {
+export function simBarSearchItems(state: SimStateT, screen: string): BarSearchItem[] | null {
   if (state.role === 'owner' && screen === 'today') {
     const needs = todayNeedsYouList(state);
     const soon = projectView(state)
@@ -240,6 +244,13 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore, barAct
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // MICRO-R6 §3 — البطاقة تحت الزر: أول يومين، مرة في اليوم، تفتح في
+  // اللحظة نفسها التي تبدأ فيها الدعوة (المكوّن يؤخّر ظهورها إلى 1000
+  // ويمسك بقاءها 6000 وأي ضغطة تخفيها) — تحل محل inviteTip القديم.
+  // فتحها وسجل يومها عند سلاح الدعوة في الموزّع (invite/arm) — تعيش
+  // بعد انتهاء الدعوة نفسها، وonDismiss وحده يطفئها.
+  const tipOpen = !isGuest && ui.tipOpen;
+
   return (
     <>
       <ContextBar
@@ -326,7 +337,13 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore, barAct
               <IconButton
                 variant="secondary"
                 label={unread ? `الإشعارات، ${unread} غير مقروءة` : 'الإشعارات'}
-                onPress={() => dispatch({ type: 'ui/openSheet', id: 'notifications' })}
+                onPress={() =>
+                  // أمر المالك 26/12 (الجزء 3-أ): خلف المفتاح الجرس يفتح
+                  // الصفحة الكاملة؛ على main يبقى على ورقة NotificationCenter.
+                  NOTIFY_ORDERS_NEXT_READY
+                    ? dispatch({ type: 'ui/navigate', screen: 'notifications', kind: 'forward' })
+                    : dispatch({ type: 'ui/openSheet', id: 'notifications' })
+                }
               >
                 <NotificationsIcon />
                 {/* R2-B10: لغة شارات واحدة — الجرس بشارة عددية بنمط شارة
@@ -343,7 +360,13 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore, barAct
               <NotificationsButton
                 value={unread}
                 label={unread ? `الإشعارات، ${unread} غير مقروءة` : 'الإشعارات'}
-                onPress={() => dispatch({ type: 'ui/openSheet', id: 'notifications' })}
+                onPress={() =>
+                  // أمر المالك 26/12 (الجزء 3-أ): خلف المفتاح الجرس يفتح
+                  // الصفحة الكاملة؛ على main يبقى على ورقة NotificationCenter.
+                  NOTIFY_ORDERS_NEXT_READY
+                    ? dispatch({ type: 'ui/navigate', screen: 'notifications', kind: 'forward' })
+                    : dispatch({ type: 'ui/openSheet', id: 'notifications' })
+                }
               />
             )}
             {/* ت17 — التفكير يعبر إغلاق اللوحة: الجسر يظهر التحميل على
@@ -361,10 +384,18 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore, barAct
                 <AskButton
                   selected={ui.askUnread}
                   onPress={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}
+                  onLongPress={() => askVoiceLongPress(dispatch)}
                   showLabel={false}
+                  /* MICRO-R6 §3: السلاح يلعب الحركة فوراً (الهدوء عند
+                     البوابة)؛ النهاية الطبيعية وحدها تسجل اليوم ولحظته
+                     (الثانية بعد 6 ساعات من هذه اللحظة). */
                   invite={ui.inviteArmed}
-                  inviteAllowed={() => ui.sheet === null && ui.askPending === null}
-                  onInviteEnd={() => dispatch({ type: 'invite/end', day: todayISO() })}
+                  onInviteEnd={(played) => {
+                    if (played) dispatch({ type: 'invite/end', day: todayISO(), at: Date.now() });
+                  }}
+                  /* r6 §4: مرجع الشعار الواحد — هدف الفتح ومرساة البطاقة
+                     ومنطلق الرحلة ومقصد العودة. */
+                  markRef={askMarkRef}
                 />
               </span>
             )}
@@ -372,6 +403,19 @@ export function ContextBarShell({ backTo, variant = 'sub', title, onMore, barAct
         }
         caption={scrolled}
       />
+      {/* r6 §4: البطاقة في عنصر position:relative بعرض الشاشة (بلا ارتفاع
+          فلا يحرك التخطيط) — سهمها على مركز الشعار وتختفي بأي ضغطة تصل
+          إلى هدفها. */}
+      <span className="sim-ask-tip-host" aria-hidden="true">
+        <MicroLogoTip
+          open={tipOpen}
+          anchor={askMarkRef}
+          title="اسأل مايكرو عن مشروعك"
+          onDismiss={() => dispatch({ type: 'tip/dismiss' })}
+        >
+          اضغط للكتابة، واضغط مطولاً للكلام.
+        </MicroLogoTip>
+      </span>
     </>
   );
 }
@@ -399,8 +443,17 @@ export function OwnerTabBar() {
       /* قرار 21 (سوق v1 — سلوك TabBar): في M-01 إعادة التمرير إلى
        * الأعلى، ومن أي شاشة سوق أخرى العودة إلى M-01 بمسح الفلاتر،
        * ومن تبويب آخر آخر شاشة سوق كما تُركت. */
-      if (ui.screen === 'market') scrollToTopOf('market');
-      else dispatch({ type: 'market/pressTab' });
+      if (ui.screen === 'market') {
+        /* السوق 2.0 (عيب المالك في SIM-PENDING): داخل الجولة سلسلة
+         * الشاشات محلية (القسم/النتائج/الفلاتر) فإعادة التمرير لا
+         * تكفي — الضغط يمر من المخزن (pressTab يوقظ الجولة إلى
+         * رئيسيتها ويصفّر فلاترها كما قرار 21). المفتاح مطفأ فسلوك
+         * M-01 القديم كما هو تماماً. */
+        if (MARKET_NEXT_READY) dispatch({ type: 'market/pressTab' });
+        else scrollToTopOf('market');
+        return;
+      }
+      dispatch({ type: 'market/pressTab' });
       return;
     }
     // ر-17: الضغط على التبويب النشط يعيد إلى الأعلى (ويمسح موضع الشاشة).
@@ -586,7 +639,10 @@ export function todayNeedsYouList(s: SimState): NeedsItem[] {
   const proposal = view.deliveries.find((d) => d.status === 'failed' && !d.issueClosed);
   // عيب جولة التصليح 7هـ: بلا رمز البطاقة الداخلي في السطر.
   if (proposal) out.push({ kind: 'proposal', ref: proposal.id, line: 'مقترح تعذّر ينتظر موافقتك' });
-  for (const m of view.movements.filter((m) => !m.saved)) {
+  /* V06 (MICRO-EDIT-MOVEMENT خلف MONEY_NEXT_READY، سطر واحد عند
+   *  الثالث): الملغاة saved=false كذلك فلا تُعدّ مسودة — حراسة وحدها
+   *  لا تغير شيئاً ما دام المفتاح مطفأاً (لا ملغاة في البذرة). */
+  for (const m of view.movements.filter((m) => !m.saved && !m.cancelled)) {
     out.push({ kind: 'draft', ref: m.id, line: `مسودة ${m.type === 'out' ? 'خارج' : m.type === 'in' ? 'داخل' : 'تحويل'} ${moneyText(m.amount)} د · ${m.note}` });
   }
   return out;
@@ -747,6 +803,15 @@ export function financeNeedsYou(s: SimState): NeedsItem[] {
  * تكرر القاعدة بيدٍ موازية فمكن أن تنفصل عن المكتبة فقُطعت اليد —
  * الوحدة «د» عند من يستدعيها، والناتج رقم مجرد بكسوره كما خرج من
  * المنسّق. */
+/** ب1-4 (بند 213) ثم النقل (أمر المكتبة، خيار 4): القاعدة نفسها — المبلغ
+ * مع وحدته «د» في مسافة غير قابلة للكسر (U+00A0) — انتقلت إلى المكتبة:
+ * display في formatMoney يفصل «د» عن الرقم بـU+00A0، فلم تعد هنا يدٌ
+ * موازية تكررها. المدخل رقم المكتبة المجرد (كما تخرجه moneyText —
+ * «1,250.000») والمنسّق يعيد تركيبه بوحدته في مسافة واحدة. */
+export function dinarText(amountText: string): string {
+  return formatMoney(amountText, { texts: getMoneyTexts() }).display;
+}
+
 export function moneyText(fils: number): string {
   const r = formatMoney(filsToMoneyString(fils), { texts: getMoneyTexts() });
   // الإشارة حقل مستقل في نتيجة المنسّق (سالب الإدخال بلا تدفق: إشارة
@@ -868,7 +933,7 @@ export function WeekBars({ values, label, ariaLabel, onAskAbout, todayIndex }: W
               label={`جدول ${label}`}
               items={[
                 ['اليوم', 'الدخل'] as const,
-                ...values.map((v, i) => [DAY_LABELS[i] ?? String(i + 1), `${moneyText(v)} د`] as const),
+                ...values.map((v, i) => [DAY_LABELS[i] ?? String(i + 1), `${dinarText(moneyText(v))}`] as const),
               ]}
             />
           </div>

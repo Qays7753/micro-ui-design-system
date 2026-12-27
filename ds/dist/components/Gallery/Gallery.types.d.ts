@@ -41,6 +41,13 @@ export interface GalleryProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onCh
      *  screen margin from the sides; they scroll WITH the photo
      *  (never fixed). */
     overlays?: GalleryOverlays;
+    /** 13-market S12/S13 (the kit): the dots ride ON the photo — a
+     *  compact pill at bottom 12, centered (scrim-gallery background,
+     *  r-full, padding 6 8): idle dot 6 in white/55, the active one
+     *  stretches to 14 solid surface. The strip keeps its own 23.16
+     *  look (naked 8-dot rows under the photo) — this mode is the
+     *  market detail's literal kit look alone. Default `strip`. */
+    dots?: 'strip' | 'overlay';
     /** The current photo's index. */
     value?: number;
     /** Fires when the visible photo changes (scroll or the hidden

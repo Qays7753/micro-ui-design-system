@@ -17,7 +17,7 @@
  * (ن-خ18) — the unit text after the value, 4 away, body in
  * text-secondary, inside the isolation with the number («2.5 كغ»).
  */
-import type { Ref } from 'react';
+import type { ReactNode, Ref } from 'react';
 
 export interface QuantityStepperProps {
   /** The group's accessible name («الكمية») — also the field's name. */
@@ -45,6 +45,20 @@ export interface QuantityStepperProps {
   unit?: string;
   /** Disables the whole group (23.2). */
   disabled?: boolean;
+  /** 13-market S12/S13 (the kit): `face` — the buttons wear the model's
+   *  .ib look: a 48 zone with a 40 radius-md white face (hairline
+   *  surface-edge border, icon 20 text-primary, pressed = surface-pressed
+   *  on the face alone) instead of the round 48 circles. Default `round`
+   *  keeps §1.6 exactly as it was. */
+  variant?: 'round' | 'face';
+  /** 13-market S12/S13: the «المجموع تقريباً» slot — the block at the
+   *  row's end side (visually the LEFT edge in the RTL screen, the
+   *  model's .to): the label caption under it the app's amount node
+   *  (a Money). No default — the row stays the bare [− n +] line. */
+  total?: ReactNode;
+  /** The total slot's caption label («المجموع تقريباً») — the app's
+   *  words; the component owns none (§1.6-8). */
+  totalLabel?: string;
   /** React 19 ref-as-prop on the group root. */
   ref?: Ref<HTMLDivElement>;
   /** Standard pass-throughs. */

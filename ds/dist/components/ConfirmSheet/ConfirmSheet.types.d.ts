@@ -11,15 +11,19 @@
  * two buttons. Banned: fields, lists, more than two buttons (23.24).
  * Free design-value props banned (23.18).
  */
-import type { Ref } from 'react';
+import type { ReactNode, Ref } from 'react';
 export interface ConfirmSheetProps {
     /** The title (22/30/600), centered (23.24 ConfirmSheet header). */
     label: string;
-    /** The result sentence (`body` 16/24 text-secondary, centered). */
-    caption: string;
+    /** The result sentence (`body` 16/24 text-secondary, centered).
+     * conf97 ب1-3 (البند 186 — إذن صريح من المالك): نص أو عقدة —
+     *  العقدة تركّب Money داخل الجملة (المبلغ عبر Money لا نصاً
+     *  خاماً، قاعدة الوحدة 15 وو-2 بند 8). النص يبقى مقبولًا
+     *  والشكل لا يتغير. */
+    caption: string | ReactNode;
     /** The destructive action's text (the filled red button, e.g.
-     *  «احذف الحركة»). */
-    value: string;
+     *  «احذف الحركة»). نص أو عقدة — نفس إذن caption. */
+    value: string | ReactNode;
     /** #50 (DIAGNOSIS-PHONE, Decision 34): `false` = the NON-destructive
      *  confirmation — the one that binds another party (P11: «وافق» على
      *  سعر أو موعد جديد): the action button is `primary` (never a

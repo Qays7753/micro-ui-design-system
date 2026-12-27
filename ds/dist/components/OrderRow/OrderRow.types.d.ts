@@ -61,6 +61,11 @@ export interface OrderRowRoute {
 export interface OrderRowProps extends Omit<HTMLAttributes<HTMLDivElement>, 'label' | 'caption'> {
     /** The customer's name (free text — NO EntityMark, ق2). */
     label: string;
+    /** البندان 215 و216: نهاية العنوان التي لا تُقص — الكمية مثل
+     * «× 150». الاسم وحده يُقص بـ«…»، والنهاية تبقى ظاهرة على
+     * السطر نفسه، وسطر واحد وارتفاع الصف كما هو. قارئ الشاشة
+     * يسمع العنوان كاملًا مرة واحدة. بلا افتراضي. */
+    labelEnd?: string;
     /** The second line's parts, « · »-separated (ن-خ5). */
     caption: ReadonlyArray<string | OrderCaptionPart>;
     /** DELIVERY 2.3.6: the route line (from → to) as the row's second

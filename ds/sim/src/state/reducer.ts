@@ -5,8 +5,9 @@
  * never happens, an over-payment never lands, delivering twice is recorded
  * once, and accepting one quote retires the others (السؤال 12).
  */
-import { SIM_TODAY, orderPaid } from '../data';
-import type { Delivery, Debt, Listing, Movement, Order, OrderStatus } from '../data/types';
+import { SIM_TODAY, orderPaid, fundBalance } from '../data';
+import type { Delivery, Debt, Listing, Movement, MovementEdit, Order, OrderStatus } from '../data/types';
+import { tipDaysOk } from './inviteEligibility';
 import { initialState, initialTasks, initialUi } from './initial';
 import { TASKS } from '../tasks/tasks';
 import type { SimAction, SimState } from './types';
@@ -15,6 +16,8 @@ import type { OpEffect, RefundChoice } from './manageOps';
 import { collectPay, expense, ownerMoney, transfer } from './ownerForms';
 import type { CollectPayInput, ExpenseInput, NewDebt, OwnerMoneyInput, TransferInput } from './ownerForms';
 import { MARKET_BROWSE_SCREENS } from './types';
+/* البند 212ج: النوع بimport type بدل شرح import() الداخلي. */
+import type { PaymentOccurrence } from './paymentSchedule';
 import { deliveryReducer } from '../delivery/reducer';
 import { marketReducer } from './marketReducer';
 import { occurrencesOf } from './paymentSchedule';
@@ -124,7 +127,7 @@ function withClosedOccurrence(
   // الحارس: دفعة مدفوعة لا تُدفع ثانية (منع التكرار من الحالة).
   if (existing?.state === 'paid') return state;
   void movementIds;
-  const rec: import('./paymentSchedule').PaymentOccurrence = existing
+  const rec: PaymentOccurrence = existing
     ? { ...existing, state: 'paid', linkedMovementId: payMovementId }
     : {
         id: `${occurrence.scheduleId}:${occurrence.dueOn}`,
@@ -519,10 +522,195 @@ export function reducer(state: SimState, action: SimAction): SimState {
         },
       };
     }
+    case 'movement/undo': {
+      /* ك11 (رحلة اسأل §6): «تراجع» يعكس عملية الرحلة الواحدة — الحركة
+       * نفسها تُرفع فتعود الأرصدة كما كانت (فعل واحد، عكس واحد). لا
+       * يمسّ ديناً ولا طلباً: حركات الرحلة بلا ربط. */
+      const m = state.movements.find((x) => x.id === action.id);
+      if (!m || !m.saved) return state;
+      return { ...state, movements: state.movements.filter((x) => x.id !== action.id) };
+    }
+    case 'movement/edit': {
+      /* V02-V04 (MICRO-EDIT-MOVEMENT §3): تحديث مباشر — القيم الجديدة
+       *  تسري مرة واحدة (الرصيد بعد الحفظ هو ما رآه المستخدم في
+       *  «بعد الحفظ»)، وسجل التعديل يحمل القيم القديمة للحقول المتغيرة
+       *  وحدها (V08: كل نسخة تعرض ما اختلف فيها وحدها). الحركة
+       *  المحفوظة وحدها تُعدَّل — لا مسودة ولا ملغاة. */
+      const m = state.movements.find((x) => x.id === action.id);
+      if (!m || !m.saved || m.cancelled) return state;
+      const v = action.values;
+      const before: MovementEdit['before'] = {};
+      if (v.amount !== undefined && v.amount !== m.amount) before.amount = m.amount;
+      if (v.fund !== undefined && v.fund !== m.fund) before.fund = m.fund;
+      if (v.note !== undefined && v.note !== m.note) before.note = m.note;
+      if (Object.keys(before).length === 0) return state;
+      const now = new Date();
+      const edit: MovementEdit = {
+        date: SIM_TODAY,
+        time: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
+        before,
+      };
+      return {
+        ...state,
+        movements: state.movements.map((x) =>
+          x.id === action.id ? { ...x, ...v, edits: [...(x.edits ?? []), edit] } : x,
+        ),
+      };
+    }
+    case 'movement/cancel': {
+      /* V05/V06 (§4): الإلغاء لا يحذف — saved تصير false فتسقط من كل
+       *  رصيد وربح (كل المجاميع القائمة على m.saved)، وcancelled ترسمها
+       *  مشطوبة بشارة «ملغاة» في مكانها. */
+      const m = state.movements.find((x) => x.id === action.id);
+      if (!m || !m.saved || m.cancelled) return state;
+      /* V06: وقت الإلغاء يُسجَّل في سجل الحركة (سطر «أُلغيت» بوقته) —
+       *  edit بلا before (لا شيء تغيّر: سُحبت من الرصيد). */
+      const now = new Date();
+      const cancelEdit: MovementEdit = {
+        date: SIM_TODAY,
+        time: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
+        before: {},
+      };
+      return {
+        ...state,
+        movements: state.movements.map((x) =>
+          x.id === action.id ? { ...x, saved: false, cancelled: true, edits: [...(x.edits ?? []), cancelEdit] } : x,
+        ),
+        ui: { ...state.ui, cancelToast: action.id },
+      };
+    }
+    case 'photos/set': {
+      /* قص الصورة (§2): حفظ المقصوص في الشريحة المحفوظة — يبقى بعد
+       *  إعادة الفتح، ومعه settingsEdits كي تراه لوحة الجلسة فوراً. */
+      const { target, dataUrl } = action;
+      return {
+        ...state,
+        photos: { ...state.photos, [target]: dataUrl },
+        ui: {
+          ...state.ui,
+          settingsEdits: {
+            ...state.ui.settingsEdits,
+            ...(target === 'project' ? { projectLogo: dataUrl } : { personPhoto: dataUrl }),
+          },
+        },
+      };
+    }
+    case 'funds/addAccount': {
+      /* F03 (§3): إضافة الحساب — «كم فيه الآن؟» يفتتحه برصيده، و«لا
+       *  أعرف الآن» تتركه غير معروف (F07). حركة الافتتاح باسمه. */
+      const now = new Date();
+      const opening: Movement | null =
+        action.amount !== null && action.amount > 0
+          ? {
+              id: nextMovementId(state.movements),
+              op: 'opening',
+              date: SIM_TODAY,
+              time: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
+              type: 'in',
+              fund: 'account',
+              amount: Math.round(action.amount),
+              party: null,
+              note: 'رصيد الحساب عند إضافته',
+              saved: true,
+            }
+          : null;
+      return {
+        ...state,
+        movements: opening ? [...state.movements, opening] : state.movements,
+        fundsAccountMissing: false,
+        fundsAccountUnknown: action.amount === null,
+      };
+    }
+    case 'funds/writeAccountBalance': {
+      /* F07: «اكتب رصيدك» — حركة افتتاح تحسم الرصيد غير المعروف. */
+      const now = new Date();
+      const opening: Movement = {
+        id: nextMovementId(state.movements),
+        op: 'opening',
+        date: SIM_TODAY,
+        time: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
+        type: 'in',
+        fund: 'account',
+        amount: Math.max(0, Math.round(action.amount)),
+        party: null,
+        note: 'رصيد الحساب',
+        saved: true,
+      };
+      return {
+        ...state,
+        movements: [...state.movements, opening],
+        fundsAccountUnknown: false,
+      };
+    }
+    case 'funds/merge': {
+      /* F04 (MICRO-FUNDS §4): الدمج تحويل رصيد الحساب كله إلى الكاش —
+       *  مجموع فلوسك لا يتغير (التحويل لا يمسّ الربح)، وحركات الحساب
+       *  القديمة تبقى باسمه، ومكانه يصير الإطار المتقطع. */
+      const account = state.movements.some((f) => f.fund === 'account' || f.from === 'account');
+      const balance = fundBalance(state.movements, 'account');
+      const now = new Date();
+      const transfer: Movement = {
+        id: nextMovementId(state.movements),
+        op: 'transfer',
+        date: SIM_TODAY,
+        time: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
+        type: 'transfer',
+        from: 'account',
+        to: 'cash',
+        amount: balance,
+        party: null,
+        note: 'دمج الصندوقين — صار كله في الكاش',
+        saved: true,
+      };
+      return {
+        ...state,
+        movements: account ? [...state.movements, transfer] : state.movements,
+        fundsMerged: true,
+      };
+    }
+    case 'funds/split': {
+      /* F06 (§5): سؤال واحد «كم في الحساب الآن؟» — الفصل تحويل من
+       *  الكاش بالمبلغ المكتوب (صفر مقبول)، فيرجع صندوقين. */
+      const amount = Math.max(0, Math.round(action.amount));
+      const now = new Date();
+      const transfer: Movement = {
+        id: nextMovementId(state.movements),
+        op: 'transfer',
+        date: SIM_TODAY,
+        time: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
+        type: 'transfer',
+        from: 'cash',
+        to: 'account',
+        amount,
+        party: null,
+        note: 'فصل الحساب',
+        saved: true,
+      };
+      return {
+        ...state,
+        movements: [...state.movements, transfer],
+        fundsMerged: false,
+      };
+    }
+    case 'movement/cancelToastDismiss': {
+      return { ...state, ui: { ...state.ui, cancelToast: null } };
+    }
+    case 'movement/undoCancel': {
+      /* «تراجع» بعد الإلغاء يعيد كل شيء — الحركة تعود محفوظة بقيمها
+       *  نفسها فتعود كل الأرصدة كما كانت (أمر المالك 26/12/2026). */
+      const m = state.movements.find((x) => x.id === action.id);
+      if (!m || !m.cancelled) return state;
+      const { cancelled: _drop, ...rest } = m;
+      return {
+        ...state,
+        movements: state.movements.map((x) => (x.id === action.id ? { ...rest, saved: true } : x)),
+        ui: { ...state.ui, cancelToast: null },
+      };
+    }
     case 'draft/save': {
       // Promoting the unsaved draft (س6: after saving the AskDraftCard the
       // movement joins the data and every balance changes).
-      const draft = state.movements.find((m) => !m.saved);
+      const draft = state.movements.find((m) => !m.saved && !m.cancelled);
       if (!draft) return state;
       const promoted: Movement = { ...draft, id: nextMovementId(state.movements), saved: true };
       return {
@@ -535,7 +723,7 @@ export function reducer(state: SimState, action: SimAction): SimState {
       };
     }
     case 'draft/discard': {
-      const draft = state.movements.find((m) => !m.saved);
+      const draft = state.movements.find((m) => !m.saved && !m.cancelled);
       if (!draft) return state;
       return { ...state, movements: state.movements.filter((m) => m.id !== draft.id) };
     }
@@ -660,7 +848,7 @@ export function reducer(state: SimState, action: SimAction): SimState {
                 ...o,
                 state: 'open' as const,
                 linkedMovementId: null,
-              } as import('./paymentSchedule').PaymentOccurrence)
+              } as PaymentOccurrence)
             : o,
         ),
       };
@@ -670,7 +858,7 @@ export function reducer(state: SimState, action: SimAction): SimState {
       const existing = state.paymentOccurrences.find(
         (o) => o.scheduleId === action.scheduleId && o.dueOn === action.dueOn,
       );
-      const rec: import('./paymentSchedule').PaymentOccurrence = existing
+      const rec: PaymentOccurrence = existing
         ? { ...existing, state: 'skipped' }
         : {
             id: `${action.scheduleId}:${action.dueOn}`,
@@ -1013,7 +1201,7 @@ export function reducer(state: SimState, action: SimAction): SimState {
     case 'delivery/create': {
       const d: SimState['deliveries'][number] = {
         id: nextDeliveryId(state.deliveries),
-        owner: state.project === 'reef' ? 'حلويات بيت الريف' : 'ورشة الياسمين',
+        owner: state.project === 'reef' ? 'حلويات بيت الريف' : 'Zman Greens',
         from: action.input.from,
         to: action.input.to,
         date: action.input.date,
@@ -1072,6 +1260,31 @@ export function reducer(state: SimState, action: SimAction): SimState {
         // The quote notification becomes read (ر4.2).
         notifications: state.notifications.map((n) =>
           n.key === 'quote_submitted' && n.object === d.id ? { ...n, read: true } : n,
+        ),
+      };
+    }
+    case 'quote/undo': {
+      // أمر المالك 26/12 (الجزء 3-أ): «وافق» ثم «تراجع» خلال 5 ثوانٍ —
+      // يعكس القرار فوراً: العرض المقبول يعود سارياً، والطلب يعود
+      // بانتظار القرار، وإشعار العرض يعود غير مقروء. عروضُ قُبِضت قبل
+      // هذا القبول تبقى على حالها (لا حالة تعود لغير المقبول — بيانات
+      // التجربة عرض ساري واحد لكل طلب).
+      const d = state.deliveries.find((x) => x.id === action.deliveryId);
+      const accepted = d?.quotes.find((q) => q.state === 'accepted');
+      if (!d || !accepted || d.status !== 'accepted') return state;
+      return {
+        ...state,
+        deliveries: state.deliveries.map((x) =>
+          x.id === d.id
+            ? {
+                ...x,
+                quotes: x.quotes.map((q) => (q === accepted ? { ...q, state: 'valid' as const } : q)),
+                status: 'quoteArrived',
+              }
+            : x,
+        ),
+        notifications: state.notifications.map((n) =>
+          n.key === 'quote_submitted' && n.object === d.id ? { ...n, read: false } : n,
         ),
       };
     }
@@ -1366,6 +1579,12 @@ export function reducer(state: SimState, action: SimAction): SimState {
           sheet: null,
           sheetStack: [],
         },
+        /* جولة السوق 2.0: الرجوع INTO السوق (من تفاصيل الإعلان — شاشة ui
+         * حقيقية فوق الحاوية) رجوعٌ داخل الجولة أيضاً: علم forward في
+         * سلسلتها يطفأ وإلا صفرت الشاشة العائدة تمريرها المحفوظ عند
+         * تركيبها (عيب رصد المنسق: التمرير 200 صار 0). الرجوع في وجهة
+         * غير السوق لا يمس السلسلة — حقل بيانات خامل حينها. */
+        market: { ...state.market, nextFlow: { ...state.market.nextFlow, forward: false } },
       };
     }
     case 'ui/searchApply':
@@ -1466,14 +1685,50 @@ export function reducer(state: SimState, action: SimAction): SimState {
     case 'ask/labelUsed':
       if (state.askLabelUsed) return state;
       return { ...state, askLabelUsed: true };
+    // ── الضغطة الطويلة (القرار 86 — MICRO-ASK-VOICE-1.0 §5/§4-8): حالة
+    //    صوت المضيف — «المضيف يحفظ أن التلميح ظهر. المكتبة لا تخزن». كل
+    //    سطر يسجّل مرة ولا يعود (idempotent كask/labelUsed نفسه).
+    case 'ask/voiceAsked':
+      if (state.askVoice.asked) return state;
+      return { ...state, askVoice: { ...state.askVoice, asked: true } };
+    case 'ask/voiceHintShown':
+      if (state.askVoice.hintDone) return state;
+      return { ...state, askVoice: { ...state.askVoice, hintDone: true } };
+    case 'ask/voiceShortcut':
+      if (state.askVoice.shortcut) return state;
+      return { ...state, askVoice: { ...state.askVoice, shortcut: true } };
+    case 'ask/return':
+      // MICRO-R6 §4: الإغلاق يسلّم لقطة المحادثة إلى شعار الزر —
+      // والعداد يُرفع مرة لكل إغلاق فتعيد AskButton العودة (from+run).
+      return {
+        ...state,
+        ui: { ...state.ui, askReturnShot: action.shot, askReturnRun: state.ui.askReturnRun + 1 },
+      };
     case 'invite/arm':
-      // InviteGate يسلّح عند دخول «مشروعي الآن» (وضع التقييم: كل دخول —
-      // والقواعد الحقيقية: يفحص الأهلية قبل السلاح).
+      // MICRO-R6 §3: اكتمل الهدوء — الحركة تلعب الآن (وضع التقييم
+      // تخطى قواعد اليوم عند البوابة). ومع السلاح تفتح البطاقة إن
+      // كانت أهلها: أول يومين، مرة في اليوم — يومها يُسجّل لحظة
+      // فتحها فلا تعود (r6 §3: تحل محل inviteTip).
       if (state.ui.inviteArmed) return state;
-      return { ...state, ui: { ...state.ui, inviteArmed: true } };
+      const tipNow = tipDaysOk(state.installDay, action.day) && state.tipDay !== action.day;
+      return {
+        ...state,
+        ...(tipNow ? { tipDay: action.day } : {}),
+        ui: { ...state.ui, inviteArmed: true, tipOpen: tipNow },
+      };
     case 'invite/end':
-      // onInviteEnd (لُعبت أو أُلغيت) — «مرة واحدة في اليوم كحد أقصى».
-      return { ...state, lastInviteDay: action.day, ui: { ...state.ui, inviteArmed: false } };
+      // MICRO-R6 §3: onInviteEnd — آخر يوم للدعوة ولحظتها (الثانية بعد
+      // 6 ساعات على الأقل من الأولى).
+      return {
+        ...state,
+        lastInviteDay: action.day,
+        lastInviteAt: action.at ?? Date.now(),
+        ui: { ...state.ui, inviteArmed: false },
+      };
+    case 'tip/dismiss':
+      // MICRO-R6 §3: انقشعت (مدتها أو أي ضغطة) — سجل اليوم يمنع عودتها.
+      if (!state.ui.tipOpen) return state;
+      return { ...state, ui: { ...state.ui, tipOpen: false } };
 
     // ── ح26 «وصل هنا» — المعلّق يُفعّل عند onClosed ويُطفأ عند onLandedEnd ──
     // 2026-12-05 (الدمج الأخير): أوراق الحفظ صارت تفعّل المعلّق من خاصية
