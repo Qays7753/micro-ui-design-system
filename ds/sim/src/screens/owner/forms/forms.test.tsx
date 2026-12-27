@@ -236,8 +236,8 @@ describe('فحص المنسق 0.19.0 — النماذج الأربعة (الاف
     expect(pickers.length).toBeGreaterThanOrEqual(2);
     const selectedIn = (root: Element | null | undefined) =>
       root?.querySelector('[role="radio"][aria-checked="true"]')?.textContent ?? '';
-    // الافتراضي: من درج الكاش (رصيده 892.750) إلى الحساب (رصيده 1.379.000).
-    expect(selectedIn(pickers[0])).toContain('درج الكاش');
+    // الافتراضي: من الكاش (رصيده 892.750) إلى الحساب (رصيده 1.379.000).
+    expect(selectedIn(pickers[0])).toContain('الكاش');
     expect(selectedIn(pickers[0])).toMatch(/892/);
     expect(selectedIn(pickers[1])).toContain('الحساب');
     expect(selectedIn(pickers[1])).toMatch(/1,379/); // رصيد الحساب 1.379.000
@@ -246,6 +246,6 @@ describe('فحص المنسق 0.19.0 — النماذج الأربعة (الاف
     await press(screen.getByRole('button', { name: 'تبديل الصندوقين' }));
     const flipped = document.querySelectorAll('.mds-fund-picker');
     expect(selectedIn(flipped[0])).toContain('الحساب');
-    expect(selectedIn(flipped[1])).toContain('درج الكاش');
+    expect(selectedIn(flipped[1])).toContain('الكاش');
   });
 });

@@ -100,7 +100,7 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     expect(bankTile?.textContent).toContain('1,524.750'); // 1.379.000 + 145.750
   });
 
-  test('ر2.2: تحويل 45 من درج الكاش إلى الحساب من زر «تحويل» في الدرج (81ب)', async () => {
+  test('ر2.2: تحويل 45 من الكاش إلى الحساب من زر «تحويل» في الدرج (81ب)', async () => {
     await ownerFinance();
     // القرار 81ب: «حوّل» حُذف من عنوان «فلوسك» — «تحويل» زر في الدرج
     // وحده (فعل واحد في مكان واحد) ويفتح نموذج التحويل P-66 (من/إلى
@@ -109,7 +109,7 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     await clickEl(screen.getByRole('button', { name: 'تحويل بين الصناديق' }));
     await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
     expect(document.querySelector('.mds-sheet-title')?.textContent).toBe('تحويل');
-    // الافتراضي من النقد (درج الكاش) إلى الحساب — اكتب المبلغ واحفظ.
+    // الافتراضي من النقد (الكاش) إلى الحساب — اكتب المبلغ واحفظ.
     type(/المبلغ/, '45');
     const save = document.querySelector('.mds-sheet .mds-action-bar button')!; // §4.1-3: الحفظ في شريط إجراءات الورقة
     await press(save);
@@ -128,7 +128,7 @@ describe('جولة المستخدم — المالية تعمل من أولها 
     expect(save.hasAttribute('disabled')).toBe(true);
     type(/المبلغ/, '45');
     // الصندوقان نفسهما (الافتراضيان مختلفان — اجعل «إلى» كـ«من»)
-    await pickFund(/^درج الكاش/, 1);
+    await pickFund(/^الكاش/, 1);
     expect(screen.getByText('من وإلى لا يكونان الصندوق نفسه.')).toBeTruthy();
     await pickFund(/^الحساب/, 1);
     expect(screen.queryByText('من وإلى لا يكونان الصندوق نفسه.')).toBeNull();
@@ -158,7 +158,7 @@ describe('جولة المستخدم — المالية تعمل من أولها 
       .closest('button')!;
     expect(save.hasAttribute('disabled')).toBe(true);
     type(/المبلغ/, '35');
-    await pickFund(/^درج الكاش/);
+    await pickFund(/^الكاش/);
     await press(save);
     // المتبقي 152.500 د ظاهر في صف الدين
     expect(screen.getAllByText(/^152$/).length).toBeGreaterThanOrEqual(1);
@@ -167,7 +167,7 @@ describe('جولة المستخدم — المالية تعمل من أولها 
   test('ورقة الصندوق تحمل رصيده وحركاته، والمسودة تُجاهل من ورقتها', async () => {
     await ownerFinance();
     // بطاقة «الكاش» (القرار 88 §3/M01: الاسم على البطاقة، والاسم الكامل
-    // «درج الكاش» يبقى للبيانات) — الضغط يفتح ورقة الصندوق.
+    // «الكاش» يبقى للبيانات) — الضغط يفتح ورقة الصندوق.
     const cashCard = [...document.querySelectorAll('#finance-funds .mds-tile')]
       .find((el) => el.querySelector('.mds-tile-header-label')?.textContent === 'الكاش')!;
     await press(cashCard);

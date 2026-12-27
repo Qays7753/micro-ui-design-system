@@ -92,7 +92,7 @@ export function ReconSheet({ onDismiss }: { onDismiss: () => void }) {
   const dispatch = useSimDispatch();
   const state = useSim();
   const session = state.ui.recon;
-  // مفتاح لوحة المحاكاة: رصيد درج الكاش الافتتاحي غير معروف (§7.3).
+  // مفتاح لوحة المحاكاة: رصيد الكاش الافتتاحي غير معروف (§7.3).
   const unknownFund: FundId | null = state.toggles.unknownOpening ? 'cash' : null;
   // P-50 المحلية: اختيار كل صندوق (مطابق/غير مطابق) وقيمة الموجود.
   const [choice, setChoice] = useState<Record<string, 'match' | 'mismatch' | undefined>>({});
@@ -303,7 +303,7 @@ export function ReconSheet({ onDismiss }: { onDismiss: () => void }) {
           لاحقاً
         </Button>
         {unknownFund ? (
-          <p>رصيد درج الكاش المسجَّل غير معروف. راجع فلوسك. أدخل الموجود في الصناديق.</p>
+          <p>رصيد الكاش المسجَّل غير معروف. راجع فلوسك. أدخل الموجود في الصناديق.</p>
         ) : (
           <p>
             رصيدك المسجَّل {moneyText(total)} ({breakdown}). هل يطابق الموجود فعلاً؟
