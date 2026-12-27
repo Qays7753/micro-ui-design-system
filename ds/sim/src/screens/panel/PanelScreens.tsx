@@ -52,8 +52,11 @@ import { Sheet } from '@micro/ds';
 import { AccountPanel } from './AccountPanel';
 import optionProject from '../start/art/option-project.svg?raw';
 import googleLogo from './assets/google-logo.png';
-import artSell from './assets/art-sell.svg?raw';
-import artDeliver from './assets/art-deliver.svg?raw';
+/* رسمتا StartArt الأصليتان (tile-market وtile-delivery) كاملتان
+   داخل المربع — النسختان في assets هنا كانتا ملوّثتين بقتصة HTML
+   ألصقت بالملف فأظهرت أجزاء حروف داخل المربع (عيب المنسق 1-1). */
+import artSell from '../start/art/tile-market.svg?raw';
+import artDeliver from '../start/art/tile-delivery.svg?raw';
 import microLogo from './assets/micro-logo.svg?raw';
 import './PanelScreens.css';
 
