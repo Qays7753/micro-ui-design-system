@@ -1,0 +1,306 @@
+/**
+ * ChartQuad.css — الشكل المعتمد في 25/12: مربع في الوسط، وأربعة أعمدة تخرج
+ * منه، واللون يلتف حول الكلام. المقاسات تتبع عرض البطاقة من داخلها:
+ * 320 فأكثر (هاتف 385)، ثم 285، ثم أقل (هاتف 320).
+ */
+.mds-chart-quad {
+  padding-block-start: var(--mds-layout-chart-quad-padding-top, 14px);
+}
+
+.mds-chart-quad-grid {
+  --mds-chart-quad-half: var(--mds-size-chart-quad-center, 47px);
+  --mds-chart-quad-number: var(--mds-type-number-lg-size, 1.75rem);
+  --mds-chart-quad-center-size: var(--mds-type-chart-ring-total-size, 1.5rem);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--mds-space-4, 4px);
+  margin: var(--mds-layout-chart-quad-gap-top, 10px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mds-chart-quad-grid--step-2 { --mds-chart-quad-number: var(--mds-type-title-section-size, 1.375rem); }
+.mds-chart-quad-grid--step-3 { --mds-chart-quad-number: var(--mds-type-title-card-size, 1.125rem); }
+.mds-chart-quad-grid--step-4 { --mds-chart-quad-number: var(--mds-type-money-tile-name-size, .9375rem); }
+
+.mds-chart-quad-cell {
+  position: relative;
+  min-inline-size: 0;
+  block-size: var(--mds-size-chart-quad-cell, 124px);
+  overflow: hidden;
+  border-radius: var(--mds-radius-entity-64, 14px);
+  background-color: var(--mds-color-status-neutral-bg, #EEF1F3);
+}
+
+/* ── الأعمدة: من الخط الأوسط إلى الخارج ── */
+@keyframes mds-chart-quad-grow {
+  from { inline-size: 0; }
+}
+
+.mds-chart-quad-bar {
+  position: absolute;
+  inset-block: 0;
+  inline-size: calc(100% * var(--mds-chart-quad-size));
+  background-color: var(--mds-chart-quad-color);
+  animation: mds-chart-quad-grow var(--mds-motion-chart-grow, 900ms) var(--mds-motion-ease-chart-grow, cubic-bezier(.3, .9, .4, 1)) both;
+  transition: inline-size var(--mds-motion-chart-change, 600ms) var(--mds-motion-ease-chart-grow, cubic-bezier(.3, .9, .4, 1));
+}
+
+.mds-chart-quad-cell:nth-child(even) .mds-chart-quad-bar {
+  left: 0;
+  border-radius: 0 var(--mds-radius-xs, 6px) var(--mds-radius-xs, 6px) 0;
+}
+
+.mds-chart-quad-cell:nth-child(odd) .mds-chart-quad-bar {
+  right: 0;
+  border-radius: var(--mds-radius-xs, 6px) 0 0 var(--mds-radius-xs, 6px);
+}
+
+.mds-chart-quad-cell--2 .mds-chart-quad-bar { animation-delay: var(--mds-motion-chart-step, 80ms); }
+.mds-chart-quad-cell--3 .mds-chart-quad-bar { animation-delay: calc(2 * var(--mds-motion-chart-step, 80ms)); }
+.mds-chart-quad-cell--4 .mds-chart-quad-bar { animation-delay: calc(3 * var(--mds-motion-chart-step, 80ms)); }
+
+/* ── النص: في المساحة التي بجانب المربع، ولا يتحرك ── */
+.mds-chart-quad-text {
+  position: absolute;
+  inset-block: 0;
+  display: flex;
+  flex-direction: column;
+  inline-size: calc(100% - var(--mds-chart-quad-half) - var(--mds-space-4, 4px));
+}
+
+.mds-chart-quad-cell:nth-child(even) .mds-chart-quad-text { right: 0; }
+.mds-chart-quad-cell:nth-child(odd) .mds-chart-quad-text { left: 0; }
+
+.mds-chart-quad-cell--3 .mds-chart-quad-text,
+.mds-chart-quad-cell--4 .mds-chart-quad-text {
+  flex-direction: column-reverse;
+}
+
+.mds-chart-quad-name {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  block-size: var(--mds-size-chart-quad-name, 38px);
+  font-size: var(--mds-type-label-size, .875rem);
+  font-weight: 500;
+  line-height: var(--mds-type-label-line, 1.25rem);
+  white-space: nowrap;
+}
+
+.mds-chart-quad-number {
+  display: block;
+  margin-block: auto;
+  font-size: var(--mds-chart-quad-number);
+  line-height: var(--mds-type-number-lg-line, 2.25rem);
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* اللون يلتف حول الكلام: نسخة من النص خلفه بلون المربع، وحولها 32
+   ظلاً على بيضوي 7 × 5، وعشرة داخله تملأ ما بين الحروف. بلا فلتر ولا قناع. */
+.mds-chart-quad-halo {
+  --mds-chart-quad-paper: var(--mds-color-status-neutral-bg, #EEF1F3);
+
+  color: var(--mds-chart-quad-paper);
+  text-shadow:
+    7.0px 0 1px var(--mds-chart-quad-paper),
+    6.9px 1.0px 1px var(--mds-chart-quad-paper),
+    6.5px 1.9px 1px var(--mds-chart-quad-paper),
+    5.8px 2.8px 1px var(--mds-chart-quad-paper),
+    4.9px 3.5px 1px var(--mds-chart-quad-paper),
+    3.9px 4.2px 1px var(--mds-chart-quad-paper),
+    2.7px 4.6px 1px var(--mds-chart-quad-paper),
+    1.4px 4.9px 1px var(--mds-chart-quad-paper),
+    0 5.0px 1px var(--mds-chart-quad-paper),
+    -1.4px 4.9px 1px var(--mds-chart-quad-paper),
+    -2.7px 4.6px 1px var(--mds-chart-quad-paper),
+    -3.9px 4.2px 1px var(--mds-chart-quad-paper),
+    -4.9px 3.5px 1px var(--mds-chart-quad-paper),
+    -5.8px 2.8px 1px var(--mds-chart-quad-paper),
+    -6.5px 1.9px 1px var(--mds-chart-quad-paper),
+    -6.9px 1.0px 1px var(--mds-chart-quad-paper),
+    -7.0px 0 1px var(--mds-chart-quad-paper),
+    -6.9px -1.0px 1px var(--mds-chart-quad-paper),
+    -6.5px -1.9px 1px var(--mds-chart-quad-paper),
+    -5.8px -2.8px 1px var(--mds-chart-quad-paper),
+    -4.9px -3.5px 1px var(--mds-chart-quad-paper),
+    -3.9px -4.2px 1px var(--mds-chart-quad-paper),
+    -2.7px -4.6px 1px var(--mds-chart-quad-paper),
+    -1.4px -4.9px 1px var(--mds-chart-quad-paper),
+    0 -5.0px 1px var(--mds-chart-quad-paper),
+    1.4px -4.9px 1px var(--mds-chart-quad-paper),
+    2.7px -4.6px 1px var(--mds-chart-quad-paper),
+    3.9px -4.2px 1px var(--mds-chart-quad-paper),
+    4.9px -3.5px 1px var(--mds-chart-quad-paper),
+    5.8px -2.8px 1px var(--mds-chart-quad-paper),
+    6.5px -1.9px 1px var(--mds-chart-quad-paper),
+    6.9px -1.0px 1px var(--mds-chart-quad-paper),
+    4.0px 0 1px var(--mds-chart-quad-paper),
+    3.2px 1.5px 1px var(--mds-chart-quad-paper),
+    1.2px 2.4px 1px var(--mds-chart-quad-paper),
+    -1.2px 2.4px 1px var(--mds-chart-quad-paper),
+    -3.2px 1.5px 1px var(--mds-chart-quad-paper),
+    -4.0px 0 1px var(--mds-chart-quad-paper),
+    -3.2px -1.5px 1px var(--mds-chart-quad-paper),
+    -1.2px -2.4px 1px var(--mds-chart-quad-paper),
+    1.2px -2.4px 1px var(--mds-chart-quad-paper),
+    3.2px -1.5px 1px var(--mds-chart-quad-paper);
+}
+
+.mds-chart-quad-halo .mds-chart-kit-unit {
+  opacity: 1;
+}
+
+/* ── المربع في الوسط ── */
+.mds-chart-quad-center {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  inline-size: calc(var(--mds-chart-quad-half) * 2);
+  block-size: calc(var(--mds-chart-quad-half) * 2);
+  border-radius: var(--mds-radius-money-tile, 20px);
+  background-color: var(--mds-color-brand-anchor, #0E3E46);
+  box-shadow: 0 0 0 var(--mds-space-4, 4px) var(--mds-color-surface, #FFFFFF);
+  color: var(--mds-color-on-anchor, #FFFFFF);
+  transform: translate(-50%, -50%);
+}
+
+.mds-chart-quad-center--step-2 { --mds-chart-quad-center-size: var(--mds-type-title-card-size, 1.125rem); }
+.mds-chart-quad-center--step-3 { --mds-chart-quad-center-size: var(--mds-type-money-tile-name-size, .9375rem); }
+.mds-chart-quad-center--step-4 { --mds-chart-quad-center-size: var(--mds-type-caption-size, .8125rem); }
+
+.mds-chart-quad-center-label {
+  color: var(--mds-color-on-anchor-secondary, #A8C4C9);
+  font-size: var(--mds-type-label-size, .875rem);
+  line-height: var(--mds-type-label-line, 1.25rem);
+  white-space: nowrap;
+}
+
+.mds-chart-quad-center-number {
+  font-size: var(--mds-chart-quad-center-size);
+  line-height: var(--mds-type-title-section-line, 1.875rem);
+  white-space: nowrap;
+}
+
+/* ── هاتف 350 إلى 384 ── */
+@container (max-width: 320px) {
+  .mds-chart-quad-grid {
+    --mds-chart-quad-number: var(--mds-type-money-tile-amount-a-size, 1.625rem);
+  }
+
+  .mds-chart-quad-grid--step-2 { --mds-chart-quad-number: var(--mds-type-chart-quad-number-medium-2-size, 1.25rem); }
+  .mds-chart-quad-grid--step-3 { --mds-chart-quad-number: var(--mds-type-number-17-size, 1.0625rem); }
+  .mds-chart-quad-grid--step-4 { --mds-chart-quad-number: var(--mds-type-label-size, .875rem); }
+}
+
+/* ── هاتف أقل من 350 ── */
+@container (max-width: 285px) {
+  .mds-chart-quad-grid {
+    --mds-chart-quad-half: var(--mds-size-chart-quad-center-small, 40px);
+    --mds-chart-quad-number: var(--mds-type-title-section-size, 1.375rem);
+    --mds-chart-quad-center-size: var(--mds-type-title-card-size, 1.125rem);
+  }
+
+  .mds-chart-quad-grid--step-2 { --mds-chart-quad-number: var(--mds-type-title-card-size, 1.125rem); }
+  .mds-chart-quad-grid--step-3 { --mds-chart-quad-number: var(--mds-type-body-size, 1rem); }
+  .mds-chart-quad-grid--step-4 { --mds-chart-quad-number: var(--mds-type-micro-size, .75rem); }
+  .mds-chart-quad-center--step-2 { --mds-chart-quad-center-size: var(--mds-type-body-size, 1rem); }
+  .mds-chart-quad-center--step-3 { --mds-chart-quad-center-size: var(--mds-type-caption-size, .8125rem); }
+  .mds-chart-quad-center--step-4 { --mds-chart-quad-center-size: var(--mds-type-tab-badge-size, .6875rem); }
+
+  .mds-chart-quad-name,
+  .mds-chart-quad-center-label {
+    font-size: var(--mds-type-caption-size, .8125rem);
+  }
+}
+
+/* ── الخط الكبير: قائمة بلونها واسمها ورقمها، بلا أعمدة ── */
+@container (max-width: 15.9rem) or ((min-width: 285.1px) and (max-width: 17.8rem)) {
+  .mds-chart-quad-grid {
+    display: block;
+  }
+
+  .mds-chart-quad-halo {
+    display: none;
+  }
+
+  .mds-chart-quad-center,
+  .mds-chart-quad-cell {
+    position: relative;
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 var(--mds-space-12, 12px);
+    block-size: auto;
+    min-block-size: var(--mds-size-touch-min, 48px);
+    padding: var(--mds-space-8, 8px) var(--mds-space-12, 12px);
+    border-radius: var(--mds-radius-entity-64, 14px);
+  }
+
+  .mds-chart-quad-center {
+    inset: auto;
+    inline-size: auto;
+    box-shadow: none;
+    transform: none;
+  }
+
+  .mds-chart-quad-cell {
+    margin-block-start: var(--mds-space-4, 4px);
+    padding-inline-start: calc(var(--mds-space-12, 12px) + var(--mds-size-swatch, 12px) + var(--mds-space-8, 8px));
+  }
+
+  .mds-chart-quad-cell .mds-chart-quad-text:not(.mds-chart-quad-halo) {
+    position: static;
+    flex: 1;
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 var(--mds-space-12, 12px);
+    inline-size: auto;
+  }
+
+  .mds-chart-quad-center-label,
+  .mds-chart-quad-cell .mds-chart-quad-name {
+    display: block;
+    block-size: auto;
+    font-size: var(--mds-type-label-size, .875rem);
+    line-height: var(--mds-type-label-line, 1.25rem);
+    white-space: normal;
+  }
+
+  .mds-chart-quad-center-number,
+  .mds-chart-quad-cell .mds-chart-quad-number {
+    flex: none;
+    margin: 0;
+    margin-inline-start: auto;
+    font-size: var(--mds-type-body-size, 1rem);
+    line-height: var(--mds-type-body-strong-line, 1.5rem);
+  }
+
+  .mds-chart-quad-grid .mds-chart-quad-cell .mds-chart-quad-bar {
+    inset: 50% auto auto;
+    inset-inline-start: var(--mds-space-12, 12px);
+    inline-size: var(--mds-size-swatch, 12px);
+    block-size: var(--mds-size-swatch, 12px);
+    margin-block-start: calc(var(--mds-size-swatch, 12px) / -2);
+    border-radius: var(--mds-radius-2xs, 4px);
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-chart-quad-bar {
+    animation: none;
+    transition: none;
+  }
+}

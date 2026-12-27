@@ -24,10 +24,24 @@
   .shifted .mds-object-row-label:last-child { margin-inline-start: 30px; }  /* الفحص 37 — نص على خطين */
   .mds-status-badge { display: inline-flex; gap: 4px; padding: 4px 8px; background: #E7F0F0; color: #0E5A5A; border-radius: 6px; font-size: 12px; }
   .sticky-head { position: sticky; top: 0; background: transparent; } /* الفحص 12 — شفاف */
+  /* البند 182 — تغطية جزئية: حاوية لاصقة شفافة نصها يرسم خارج ما
+     يغطيه ابنها المعتم (السند لا يغطي كل المرسوم) — تبقى مخالفة
+     بالقياس الفعلي: عيّنة تصيب النص بلا أرضية معتمة فوق اللاصق */
+  .sticky-partial { position: sticky; top: 0; display: flex; }
+  .sticky-partial .cover { background: #E8ECEF; width: 90px; height: 40px; flex: none; }
+  .sticky-partial .cover ~ span { margin: 0 8px; }
   .mds-button--sm { min-height: 48px; padding: 0 16px; border-radius: 12px; border: 0; }
   .mds-button--primary { background: #0E3E46; color: #fff; }
   .mds-button--secondary { background: #fff; color: #0E3E46; border: 1px solid #C9D2D6; }
   .mds-action-bar { display: flex; padding: 12px 16px; background: #fff; }
+  /* الفحص 48/49 (القرار 75): أسطح متتالية بصف واحد، وقراءة معروضة مرتين */
+  .mds-hero-surface { display: flex; flex-direction: column; padding: 16px; background: #fff; border-radius: 16px; }
+  .mds-hero-label, .mds-metric-label { font-size: 13px; color: #667; margin: 0; }
+  .mds-hero-value, .mds-metric-value { font-size: 32px; font-weight: 700; margin: 0; }
+  .mds-section-count, .mds-section-caption { font-size: 13px; color: #667; margin: 0; }
+  .mds-object-row-title { font-weight: 600; }
+  .mds-object-row-value { font-weight: 600; margin-inline-start: auto; }
+
   .mds-empty-state { display: flex; flex-direction: column; gap: 16px; background: #fff; border-radius: 16px; padding: 16px; }
   .mds-empty-state-sentence { margin: 0; }
   .mds-entity-mark { display: inline-flex; width: 44px; height: 44px; background: #F0E7E1; border-radius: 10px; align-items: center; justify-content: center; }
@@ -69,6 +83,18 @@
      اختياراً واحداً فورياً (2.2.5) ولا ورقة فلتر: مخالفة قائمة */
   .bad-sheet-2 { position: fixed; inset: 0; background: #fff; z-index: 55; padding: 16px; }
   .bad-sheet-2 .mds-object-row { height: 56px; display: flex; align-items: center; }
+  /* الفحص 50 (R2 §1 + ف9) — أساس الشبكة نفسه، والانحراف في مركّبها:
+     الخصائص منطقية (ف9) والقيما الواحدة خارجية تُركت 8 (البلاطة
+     الثالثة) ودرز داخلي نُفّخ إلى 28 (سفلية الأولى) */
+  .mds-tile-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 16px; }
+  .mds-tile { background: #fff; border-radius: 8px; min-height: 84px; display: flex; align-items: center; justify-content: center; font-weight: 600; }
+  .tile-outer-start-end { border-start-end-radius: 28px; }
+  .tile-outer-end { border-end-end-radius: 28px; }
+  .bad-inner-28 { border-start-start-radius: 28px; border-end-end-radius: 28px; }
+  /* الفحص 49 (ف3 + C1): عائلات القراءة — البطل والمقاييس ورؤوس الأقسام */
+  .mds-metric-small { display: flex; flex-direction: column; min-width: 64px; padding: 8px; background: #fff; border-radius: 8px; }
+  .mds-metric-label { font-size: 12px; color: #5A666C; }
+  .mds-metric-amount { margin: 0; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -91,14 +117,20 @@
     <button type="button" class="mds-segmented-segment mds-segmented-segment--selected">السائقون</button>
     <button type="button" class="mds-segmented-segment">حجوزاتي</button>
   </div>
-  <!-- الملحق ب — الفحص 44: صف فلاتر يتمرر أفقياً -->
-  <div class="mds-filter-chips" role="group" aria-label="فلاتر" data-ds-check="bad-scrolling-filters">
-    <button type="button" class="mds-filter-chip">الكل</button>
-    <button type="button" class="mds-filter-chip">عمّان</button>
-    <button type="button" class="mds-filter-chip">الزرقاء</button>
-    <button type="button" class="mds-filter-chip">إربد</button>
-    <button type="button" class="mds-filter-chip">العقبة</button>
-    <button type="button" class="mds-filter-chip">الكرك</button>
+  <!-- الملحق ب — الفحص 44 (بعد R2 §3): (1) خلايا تتمرر = مخالفة
+       قائمة (P4: الخلايا ثابتة لا تتمرر أبداً)، و(2) شريط فلاتر يتمرر
+       بلا إطلالة ≥ scroll-peek-min للرقاقة التالية (ف20) — الرقاقة
+       الثالثة المقطوعة ظاهر منها 20px فقط -->
+  <div class="mds-filter-cells" role="group" aria-label="فلاتر الدليل" data-ds-check="bad-scrolling-cells" style="max-width:180px; overflow-x:auto">
+    <button type="button" class="mds-filter-cell" style="min-width:100px">الكل</button>
+    <button type="button" class="mds-filter-cell" style="min-width:100px">عمّان</button>
+    <button type="button" class="mds-filter-cell" style="min-width:100px">الزرقاء</button>
+  </div>
+  <div class="mds-filter-chips" role="group" aria-label="فلاتر" data-ds-check="bad-scrolling-filters" style="max-width:236px">
+    <button type="button" class="mds-filter-chip" style="min-width:100px">الكل</button>
+    <button type="button" class="mds-filter-chip" style="min-width:100px">عمّان</button>
+    <button type="button" class="mds-filter-chip" style="min-width:100px">الزرقاء</button>
+    <button type="button" class="mds-filter-chip" style="min-width:100px">إربد</button>
   </div>
   <!-- الملحق ب — الفحص 46: خلية تفتح ورقة فيها كل الفلاتر (لا فلترها وحده) -->
   <div class="mds-filter-cells" role="group" aria-label="فلاتر الدليل">
@@ -127,7 +159,14 @@
     <div role="listbox"><div role="option">أي يوم</div><div role="option">السبت</div></div>
     <button type="button" id="bad-sheet-close">إغلاق</button>
   </div>
+
+  <!-- 48 (ط.1/القرار 75): سطحان متتاليان أشقاء، كل منهما صف ObjectRow واحد -->
+  <div class="p48-run" style="display:flex;flex-direction:column;gap:12px;">
+    <div class="mds-surface"><button type="button" class="mds-object-row"><span class="mds-object-row-label">حجز عمّان</span></button></div>
+    <div class="mds-surface"><button type="button" class="mds-object-row"><span class="mds-object-row-label">حجز الزرقاء</span></button></div>
+  </div>
   <script>
+
     // 128: الخلية تفتح ورقة صفوفها لا تغلق بالاختيار — مثال مخالف للبصمة
     (function () {
       var sheet2 = document.getElementById('bad-sheet-2');
@@ -174,6 +213,10 @@
     <div class="mds-search-field" role="search">بحث داخل المحتوى</div> <!-- الفحص 13 -->
 
     <div class="sticky-head">رأس ملتصق شفاف</div>                  <!-- الفحص 12 -->
+
+    <!-- البند 182 — الفحص 12 بالقياس: رأس عاري شفاف يفشل، وتغطية
+         جزئية (نص يرسم خارج ابن معتم) تفشل أيضاً -->
+    <div class="sticky-partial"><div class="cover"></div><span>نص يرسم بلا سند معتم</span></div>  <!-- الفحص 12/182 -->
 
     <!-- الفحص 4 — سطحان بفاصل 4px -->
     <div class="mds-surface" style="margin:0 16px">سطح أول</div>
@@ -271,6 +314,53 @@
 
     <!-- الفحص 1 — عنصر أعرض من الصفحة (خارج أي ممر تمرير) -->
     <div class="wide">أعرض من الشاشة</div>
+    <!-- الفحص 47 (مراجعة الهاتف، البند 136) — شبكة الأقسام المنهارة: ثماني
+         بلاطات على عمودين ضخمين والاسم يتسع بسطرين في بلاطة الأربعة —
+         عين المالك رأت هذا بعينها على هاتفه (كانت كل الفحوص خضراء) -->
+    <div style="margin:16px">
+      <div data-ds-check="quick-actions" class="mds-quick-actions-grid mds-quick-actions-grid--rows-2">
+        <div class="mds-quick-actions-grid-track" style="display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))">
+          <div class="mds-quick-actions-tile" style="display:flex;flex-direction:column;align-items:center;gap:8px;min-height:96px;padding:12px 4px;background:#fff;border:1px solid #C9D2D6;border-radius:12px"><span class="mds-quick-actions-tile-label" style="font-size:14px">التغليف</span></div>
+          <div class="mds-quick-actions-tile" style="display:flex;flex-direction:column;align-items:center;gap:8px;min-height:96px;padding:12px 4px;background:#fff;border:1px solid #C9D2D6;border-radius:12px"><span class="mds-quick-actions-tile-label" style="font-size:14px">مواد غذائية</span></div>
+          <div class="mds-quick-actions-tile" style="display:flex;flex-direction:column;align-items:center;gap:8px;min-height:96px;padding:12px 4px;background:#fff;border:1px solid #C9D2D6;border-radius:12px"><span class="mds-quick-actions-tile-label" style="font-size:14px">معدات مطاعم</span></div>
+          <div class="mds-quick-actions-tile" style="display:flex;flex-direction:column;align-items:center;gap:8px;min-height:96px;padding:12px 4px;background:#fff;border:1px solid #C9D2D6;border-radius:12px"><span class="mds-quick-actions-tile-label" style="font-size:14px">العدد</span></div>
+          <div class="mds-quick-actions-tile" style="display:flex;flex-direction:column;align-items:center;gap:8px;min-height:96px;padding:12px 4px;background:#fff;border:1px solid #C9D2D6;border-radius:12px"><span class="mds-quick-actions-tile-label" style="font-size:14px">التنظيف</span></div>
+          <div class="mds-quick-actions-tile" style="display:flex;flex-direction:column;align-items:center;gap:8px;min-height:96px;padding:12px 4px;background:#fff;border:1px solid #C9D2D6;border-radius:12px"><span class="mds-quick-actions-tile-label" style="font-size:14px">الصيانة</span></div>
+          <div class="mds-quick-actions-tile" style="display:flex;flex-direction:column;align-items:center;gap:8px;min-height:96px;padding:12px 4px;background:#fff;border:1px solid #C9D2D6;border-radius:12px"><span class="mds-quick-actions-tile-label" style="font-size:14px">معدات صناعية</span></div>
+          <div class="mds-quick-actions-tile" style="display:flex;flex-direction:column;align-items:center;gap:8px;min-height:96px;padding:12px 4px;background:#fff;border:1px solid #C9D2D6;border-radius:12px"><span class="mds-quick-actions-tile-label" style="font-size:14px">كل الأقسام</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- الفحص 50 (R2 §1 + ف9) — شبكة مكسورة: الثالثة بلا زاويتها
+         الخارجية (8 بدل 28)، والأولى درزها الداخلي السفلي 28 (الدرز
+         الداخلي لا يكون 28 أبداً) -->
+    <div class="mds-tile-grid">
+      <div class="mds-tile bad-inner-28">درج الكاش</div>
+      <div class="mds-tile tile-outer-start-end">الحساب</div>
+      <div class="mds-tile">لك</div>
+      <div class="mds-tile tile-outer-end">عليك</div>
+    </div>
+
+    <!-- الفحص 49 (ف3 + C1): البطل «أكمل 12» يكرر مقياس «التوصيلات 12»
+         من غير أن يسمّي كيانه (ف3 — رقم مكرر بلا وظيفة)، ورأس
+         «المتأخرة (12)» يكرر مقياس «المتأخرة 12» بالملصق والقيمة
+         معاً (C1) -->
+    <div class="mds-hero-surface">
+      <span class="mds-hero-label">أكمل</span>
+      <span class="mds-hero-value">12</span>
+    </div>
+    <div style="display:flex; gap:8px">
+      <div class="mds-metric-small">
+        <span class="mds-metric-label">التوصيلات</span>
+        <p class="mds-metric-amount">12</p>
+      </div>
+      <div class="mds-metric-small">
+        <span class="mds-metric-label">المتأخرة</span>
+        <p class="mds-metric-amount">12</p>
+      </div>
+    </div>
+    <div class="mds-section-header"><h2 class="mds-section-title">المتأخرة</h2><span>(12)</span></div>
   </main>
 </body>
 </html>

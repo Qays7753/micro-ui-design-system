@@ -102,7 +102,10 @@ export function ReviewCard({
             <div className="mds-review-card-header" data-ds-expand-content="">
               <span className="mds-review-card-title">{label}</span>
               {amount ? (
-                <Money value={amount.value} className="mds-review-card-amount" />
+                /* البند 191: the meaning's color passes to Money — لك green
+                   (in) and عليك / payment schedules petrol (out); omitted
+                   keeps the ordinary number (the orders' price, §2.5). */
+                <Money value={amount.value} direction={amount.direction} className="mds-review-card-amount" />
               ) : null}
             </div>
             {caption ? (

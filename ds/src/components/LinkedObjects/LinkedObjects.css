@@ -72,6 +72,24 @@
   border-color: var(--mds-color-surface-edge);
 }
 
+/* القرار 85 §3/§6: a linked MOVEMENT's leading circle takes its
+   meaning's color; with the amounts hidden every circle keeps its gray
+   shape (the reader never reads the icon either way). */
+.mds-linked-chip--in .mds-linked-chip-icon,
+.mds-linked-row--in .mds-linked-row-icon {
+  color: var(--mds-role-money-in);
+}
+
+.mds-linked-chip--out .mds-linked-chip-icon,
+.mds-linked-row--out .mds-linked-row-icon {
+  color: var(--mds-role-money-out);
+}
+
+.mds-linked-chip--transfer .mds-linked-chip-icon,
+.mds-linked-row--transfer .mds-linked-row-icon {
+  color: var(--mds-color-brand-signal);
+}
+
 .mds-linked-chip-icon {
   display: inline-flex;
   align-items: center;

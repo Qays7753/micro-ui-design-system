@@ -40,8 +40,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  /* the entity-image-edge inset lives on the photo itself */
-  padding: var(--mds-size-entity-image-edge);
+  /* the photo runs edge-to-edge (R2 §2: 1:1 to the card edges) — the old
+     --mds-size-entity-image-edge never existed (the real entity-image-edge
+     token is a color), and its invalid padding computed to 0 which is the
+     designed look, so it is gone entirely. */
 }
 
 /* Owner decision (REPORT-B fix round 2, amending §5.1): the no-photo
@@ -88,14 +90,68 @@
   object-fit: contain;
 }
 
-/* The content column: 4 horizontal padding inside the card's 8. */
+/* The content column: 4 horizontal padding inside the card's 8.
+   75هـ.2: the rows ride layout.row-line-gap (4) and the first row
+   starts layout.card-media-padding (12) under the photo. */
 .mds-listing-card-body {
   display: flex;
   flex-direction: column;
-  gap: var(--mds-space-4);
+  gap: var(--mds-layout-row-line-gap);
   padding-inline: var(--mds-space-4);
-  margin-block-start: var(--mds-space-8);
+  margin-block-start: var(--mds-layout-card-media-padding);
   flex: 1;
+}
+
+/* R2 §2 (بطاقة إعلان السوق — يحل محل 75هـ.2): الجذر بلا حشوة حول
+   الصورة (يُلغى layout.card-media-padding في هذا الاستعمال) — الصورة
+   1:1 حتى الحواف وزاويتاها العلويتان من البطاقة نفسها (overflow:
+   hidden)، والبطاقة الصغيرة (شاهدتها مؤخراً) تحتفظ بغلافها كما هو. */
+.mds-listing-card--market:not(.mds-listing-card--mini) {
+  padding: 0;
+  border-radius: var(--mds-radius-lg);
+  overflow: hidden;
+}
+
+/* R2 §2: الصورة مربعة دائماً في نمط السوق (كانت 4:3)، بلا إطار داخلي
+   ولا حشوة entity-image-edge — تملأ عرض البطاقة من الحافة للحافة. */
+.mds-listing-card--market:not(.mds-listing-card--mini) .mds-listing-card-figure {
+  aspect-ratio: 1 / 1;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+}
+
+/* R2 §2 (كتلة النص): حشوة space.12 من الجوانب، وspace.8 فوق،
+   وspace.12 تحت — وبلا card-media-padding (الصورة تلاصق الجذر)،
+   وارتفاعها الأدنى size.listing-card-text-min (6em) حتى تتساوى
+   البطاقات في الصف حين يكون العنوان سطراً واحداً. */
+.mds-listing-card--market:not(.mds-listing-card--mini) .mds-listing-card-body {
+  padding: var(--mds-space-8) var(--mds-space-12) var(--mds-space-12);
+  margin-block-start: 0;
+  min-block-size: var(--mds-size-listing-card-text-min);
+}
+
+/* R2 §2 (العنوان): type.label (14/500) بلون text-primary، سطران حداً
+   ثم «…»، مع حجز السطرين دائماً — والسطر الثالث يُرخى عند ضيق
+   البطاقة نسبة لخطها (خط 200%) في استعلام الحاوية أدناه. */
+.mds-listing-card--market:not(.mds-listing-card--mini) .mds-listing-card-title {
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: var(--mds-type-label-weight);
+  color: var(--mds-color-text-primary);
+  /* R2 §2 «سطران حداً ثم …»: الكلامب الفعلي بالمثلث القديم
+     (-webkit-box) لأن القياسي line-clamp غير معرَّف في محركي هذا
+     الجهاز (قياس مباشر: getPropertyValue('line-clamp')='' والارتفاع
+     بلا قص — البند 104/4 كتب القياسي يوم كانت نسخ المتصفح تعرفه)؛
+     يبقى القياسي بجانبه للمحركات القادمة. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  min-block-size: calc(2 * var(--mds-type-label-line));
+  overflow-wrap: anywhere;
 }
 
 .mds-listing-card-title {
@@ -104,14 +160,17 @@
   line-height: var(--mds-type-body-strong-line);
   font-weight: var(--mds-type-body-strong-weight);
   color: var(--mds-color-text-primary);
-  /* ق2 (C2.1: سطران ثم «…»). البند 104/4: الكلامب القياسي line-clamp
-     بدل الثلاثية القديمة display:-webkit-box مع -webkit-box-orient و
-     -webkit-line-clamp — القديمة على ويبكِت تكسر السطر عند nbsp داخل
-     الوحدة الملحومة (لحم C2.4 في نص العنوان) فتنهي «،» سطراً مرسوماً
-     (فحص 9)، والقياسي يحترم اللحم على المحركين معاً — بالقياس على
-     320/360-f200: القديمة كروميوم صامدة وويبكِت مكسورة، والقياسية
-     صامدة على الاثنين. */
-  display: block;
+  /* ق2 (C2.1: سطران ثم «…»). المثلث القديم (-webkit-box مع
+     -webkit-box-orient و-webkit-line-clamp) هو الكلامب الفعلي:
+     القياسي line-clamp الذي اعتمده البند 104/4 غير معرَّف في محركي
+     هذا الجهاز (قياس مباشر: '' وwebkitLineClamp=none والعنوان بلا
+     قص) فبقي العنوان يفيض أسطره — أُعيد المثلث ويبقى القياسي بجانبه
+     للمحركات التي تعرفه. تحفظ 104/4 القديم (الكسر عند nbsp في ويبكِت)
+     لا يطالع هنا: نصوص عناوين السوق الحالية بلا لحم nbsp، والمسبار
+     يقيس القص نفسه محركين بخطي 100/200. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   line-clamp: 2;
   overflow: hidden;
   /* ق2: the 2-line box reserves BOTH lines even for one-word titles. */
@@ -125,7 +184,7 @@
   align-items: baseline;
   gap: var(--mds-space-4);
   color: var(--mds-color-text-primary);
-  font-family: var(--mds-type-number-font);
+  font-family: var(--mds-type-number-lg-font);
   font-variant-numeric: tabular-nums;
 }
 
@@ -164,14 +223,19 @@
 }
 
 /* The stack: the card's single inner box — column by default (figure
-   above body), and the flip turns IT into the row (the card keeps its
-   padded shell around the row). It fills the card so the grid's equal
-   heights hold. */
+   above body), and the flip turns IT into the row. It fills the card
+   so the grid's equal heights hold. R2 §2 صفر الجذر حشوة (صورة حتى
+   الحواف) — والانقلاب (قوائم خارج الشبكة وحدها) يستعيد غلافه الثماني
+   على المكدس نفسه فلا تلاصق الصورة حافة القائمة. */
 .mds-listing-card-stack {
   display: flex;
   flex-direction: column;
   flex: 1;
   min-width: 0;
+}
+
+.mds-listing-card--flip .mds-listing-card-stack {
+  padding: var(--mds-space-8);
 }
 
 /* The pressed paint of the link form (ح01: press-scale surface +
@@ -185,7 +249,7 @@
 /* Focus ring (2.1.1 states table): ring.width in role.focus-ring
    with the focus-ring offset, radius.lg. */
 .mds-listing-card--market:focus-visible {
-  outline: var(--mds-border-focus-ring-width) solid var(--mds-color-role-focus-ring);
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
   outline-offset: var(--mds-border-focus-ring-offset);
   border-radius: var(--mds-radius-lg);
 }
@@ -201,24 +265,16 @@
   background-color: var(--mds-color-surface);
 }
 
-/* Unavailable: the photo grays out (a filter, not a new asset) and
-   the card never opens — no cursor, no pressed paint. */
-.mds-listing-card--unavailable {
-  cursor: default;
-}
-
+/* R2 §2 (غير متاح): الصورة بتشبع 0 وشفافية 60% — والبطاقة تبقى
+   قابلة للفتح («وتبقى البطاقة قابلة للفتح») فيبقى ضغطها ورسمته
+   كما هو؛ الشارة والسعر المستبدل يحملان الحالة. */
 .mds-listing-card--unavailable .mds-listing-card-figure {
   filter: grayscale(1);
+  opacity: .6;
 }
 
-.mds-listing-card--unavailable:active,
-.mds-listing-card--unavailable.mds-listing-card--pressed {
-  transform: none;
-  background-color: var(--mds-color-surface);
-}
-
-/* --- The save button (the DriverCard favorite pattern) -------------
-   The 32 toast-bg circle at overlay-inset 4, top END corner; its 48
+/* --- The save button (R2 §2: دائرة 32 بخلفية surface بشفافية 90%
+   وأيقونته brand-text) — overlay-inset 4, top END corner; its 48
    touch zone is centered on it and extends into the photo. The press
    scales THE CIRCLE alone (motion.press-scale.button) and the icon
    swaps by opacity on the quick step (A8: motion.duration.xs). */
@@ -237,7 +293,9 @@
   border: none;
   background: none;
   padding: 0;
-  color: var(--mds-color-on-dark);
+  /* R2 §2: الأيقونة (BookmarkSimple 20 — Fill حين يُحفظ) بلون
+     brand-text على دائرة السطح الشفافة، لا الأبيض فوق الداكن. */
+  color: var(--mds-color-brand-text);
   cursor: pointer;
 }
 
@@ -247,7 +305,8 @@
   position: absolute;
   inset: calc((var(--mds-size-touch-min) - var(--mds-size-overlay-button)) / 2);
   border-radius: 50%;
-  background-color: var(--mds-color-toast-bg);
+  /* R2 §2: خلفية surface بشفافية 90%. */
+  background-color: color-mix(in srgb, var(--mds-color-surface) 90%, transparent);
   transition: transform var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
 }
 
@@ -319,22 +378,22 @@
   }
 }
 
-/* --- The verified badge: the EntityMark badge shape — an 18 white
-   circle, Fill 14, hairline surface ring — top START corner, same
-   inset; not a button. */
+/* --- R2 §2: موثّق — أيقونة SealCheck 16 Fill بلون brand-text على
+   الصورة في الزاوية العليا من جهة البداية، داخل دائرة 24
+   (size.badge) بخلفية surface. انتقل من سطر الميتا (75هـ.2) إلى
+   الصورة — والكلمة تُقرأ للقارئ وحدها (listing.verifiedWord). */
 .mds-listing-card-verified {
   position: absolute;
   inset-block-start: var(--mds-layout-overlay-inset);
   inset-inline-start: var(--mds-layout-overlay-inset);
+  inline-size: var(--mds-size-badge);
+  block-size: var(--mds-size-badge);
+  border-radius: 50%;
+  background-color: var(--mds-color-surface);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--mds-size-entity-badge);
-  height: var(--mds-size-entity-badge);
-  border-radius: 50%;
-  background-color: var(--mds-color-surface);
-  border: var(--mds-border-hairline) solid var(--mds-color-surface);
-  color: var(--mds-color-role-done-fg);
+  color: var(--mds-color-brand-text);
 }
 
 /* --- The status tag over the photo: bottom START corner at the same
@@ -371,35 +430,89 @@
   white-space: nowrap;
 }
 
+/* R2-D3 (العين الجديدة): the mini card's amount — the digits ride ALONE
+   in their LTR island and the unit «د» flows AFTER them as plain text
+   with Money's own unit gap (--mds-layout-amount-unit-gap by name), so
+   RTL reads «من 35,000 د» exactly like the full card (measured live:
+   the old whole-display island glued «د» inside and RTL read
+   «من د 35,000»). */
+.mds-listing-card-price-amount {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--mds-layout-amount-unit-gap);
+}
+
+.mds-listing-card-price-digits {
+  /* the isolation rides the BDI ELEMENT itself (dir="ltr") — the CSS
+     property unicode-bidi is only partially supported on the iOS
+     Safari 16.4 browserslist target (the AmountField isolation's own
+     precedent: the element, not the property). */
+  white-space: nowrap;
+}
+
+.mds-listing-card-price-unit-mini {
+  white-space: nowrap;
+}
+
 /* The on-request price replaces the whole line (label-strong). */
 .mds-listing-card-price-onrequest {
   color: var(--mds-color-text-primary);
 }
 
-/* --- The caption rows: one line each, «…» when long. The app orders
-   its line so the AREA truncates before the city (2.1.1: the card
-   takes the line as one unbreakable run). */
-.mds-listing-card-line {
+/* R2 §2 («عند التواصل» و«غير متاح» بلف واحد): كلمة بلا خط السعر
+   العريض — type.label بلون text-secondary، فالسطر يبقى في مكانه
+   ويُفهم فوراً أنه ليس رقماً (لا «—»). */
+.mds-listing-card-price--unavailable {
   color: var(--mds-color-text-secondary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: var(--mds-type-label-weight);
 }
 
-/* The time row: the caption + Truck 16 at its end when it delivers. */
-.mds-listing-card-time {
+/* R2 §2 (ظهور الصورة بعد تحميلها): شفافية بمدة motion.duration.sm
+   فوق البئر/الهيكل — البئر طبقة الأساس دائماً والصورة فوقها. */
+.mds-listing-card-photo {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--mds-motion-duration-sm) var(--mds-motion-ease-micro);
+}
+
+.mds-listing-card-photo--loaded {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-listing-card-photo {
+    transition: none;
+  }
+}
+
+/* --- R2 §2 — سطر الميتا الواحد: «{المدينة} · {منذ}» وحده بلون
+   text-secondary، سطر واحد «…» عند الطول، والفاصل ملتصق
+   بفراغين غير قابلين للكسر (C2.4). اسم المورد غاب عن البطاقة
+   (في M-09) و«موثّق» أيقونة فوق الصورة. */
+.mds-listing-card-meta {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: var(--mds-space-4);
   color: var(--mds-color-text-secondary);
   white-space: nowrap;
   overflow: hidden;
+}
+
+.mds-listing-card-meta-part {
+  min-width: 0;
+  overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.mds-listing-card-time-icon {
-  flex-shrink: 0;
-  color: var(--mds-color-text-secondary);
+.mds-listing-card-meta-part:first-child {
+  text-overflow: clip;
 }
 
 /* The stale hint: ToneWaiting 14, 4, then the caption. */
@@ -430,10 +543,14 @@
 }
 
 /* --- The mini card: 120 wide, photo 104, one-line title, the prefix
-   + amount alone in label-strong; no overlays, no rows. */
+   + amount alone in label-strong; no overlays, no rows.
+   ملاحظة المالك بعد 0.17.5 (شريط «شاهدتها مؤخراً»): البطاقات في
+   الصف الواحد ارتفاع واحد (ق2 — الجذر align-self: stretch)، فالنسخة
+   الصغيرة لم تعد تلغيه بflex-start: بطاقة «السعر عند التواصل» بلا
+   سطر سعر كانت أقصر 20px بخط 100% و40px بخط 200% — الآن الصف كله
+   يتمدد لطول أطول بطاقة فيه. */
 .mds-listing-card--mini {
   inline-size: var(--mds-size-listing-mini-width);
-  align-self: flex-start;
 }
 
 .mds-listing-card--mini .mds-listing-card-title {
@@ -454,39 +571,77 @@
   font-weight: var(--mds-type-label-strong-weight);
 }
 
-/* Market loading: the square figure pulses in the skeleton color. */
+/* Market loading (R2 §2 التحميل): المربع 1:1 ينبض بلون الهيكل ثم
+   ثلاثة مستطيلات بعرض 50% و90% و60%. */
 .mds-listing-card-figure-filler {
   width: 100%;
   height: 100%;
   border-radius: 0;
 }
 
-/* --- The horizontal flip (2.1.1, large font): a container query on
-   the CARD's width — the text column (card − the 8+8 shell − the 4+4
-   body padding) drops under size.listing-card-text-min (6em of body).
+.mds-listing-card-skeleton-1 {
+  inline-size: 50%;
+}
+
+.mds-listing-card-skeleton-2 {
+  inline-size: 90%;
+}
+
+.mds-listing-card-skeleton-3 {
+  inline-size: 60%;
+}
+
+/* --- The horizontal flip (2.1.1, large font) — LIST-ONLY after the
+   owner's Decision 72أ (17/12/2026): بطاقة الشبكة تبقى عمودية بعرض
+   المحتوى عند أي خط — the decision replaces «البطاقة الأفقية عند
+   الخط الكبير» FOR THE GRID (the old spec text stays the pattern of
+   lists OUTSIDE the grid: DriverCard-style rows and any card rendered
+   at content width in a list). The flip is OPT-IN: the `flip`† option
+   sets the mds-listing-card--flip class — no class, no flip anywhere
+   (the sim's market grid never passes it; check 13.47 guards that).
+   The measured geometry below is unchanged (#137's threshold): a
+   container query on the CARD's width — the text column (card − the
+   8+8 shell − the 4+4 body padding) drops under size.listing-card-text-min (6em of body).
    The condition is a PURE LITERAL (no var(), measured on Chromium AND
    WebKit): an em routed through a custom property — even a registered
    one — freezes at its declaring element's font and the query never
    re-evaluates, while the literal tracks the query container's own
-   font (the host's scale). The 8px/4px are space-8/space-4 spelled
-   out — the allowlisted raw values of this file, with the evidence
-   above. So 360 at 150% and 320 at 125% flip (ق5) while 100% never
-   does. The mini card never flips. */
-@container (max-width: calc(6em + 2 * 8px + 2 * 4px)) {
-  .mds-listing-card--market:not(.mds-listing-card--mini) .mds-listing-card-stack {
+   font (the host's scale). The 4px is space-4 spelled out (the
+   allowlisted raw value of this file, with the evidence above).
+   MEASURED BOX (#137, مراجعة الهاتف): a container query evaluates the
+   container's CONTENT box (border − the 8+8 shell), while the spec's
+   «عرض النص» is the border-box arithmetic: text = border − 16 − 8,
+   so «text < 6em» ⇔ «border < 6em + 24» ⇔ «content < 6em + 8». The
+   old literal 6em + 24 measured the CONTENT box — 16px too eager:
+   360 at 130% (content 142 < 148.8) flipped and starved the text
+   column to 34px while the spec's own numbers (134 ≥ 124.8) say it
+   must NOT flip — the money (ق3: never clipped) then escaped the
+   document edge (page hscroll 90px). With 6em + 8 on the content box:
+   360 at 150% and 320 at 125% flip (ق5) while 100%–130% never does.
+   The mini card never flips. */
+@container (max-width: calc(6em + 2 * 4px)) {
+  /* R2 §2 (خط 200%): البطاقة تبقى عمودية في عمودين (القرار 72) —
+     والعنوان يُرخى إلى 3 أسطر حين يضيق نصيب السطر من العرض نسبة إلى
+     الخط (عملياً خط 200% على 360/320) قبل «…». */
+  .mds-listing-card--market:not(.mds-listing-card--mini) .mds-listing-card-title {
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+
+  .mds-listing-card--market.mds-listing-card--flip:not(.mds-listing-card--mini) .mds-listing-card-stack {
     flex-direction: row;
     align-items: flex-start;
   }
 
   /* The photo: square at size.photo-tile (96), radius.inset. */
-  .mds-listing-card--market:not(.mds-listing-card--mini) .mds-listing-card-figure--square {
+  .mds-listing-card--market.mds-listing-card--flip:not(.mds-listing-card--mini) .mds-listing-card-figure--square {
     flex: 0 0 auto;
     inline-size: var(--mds-size-photo-tile);
     aspect-ratio: 1 / 1;
     border-radius: var(--mds-radius-md); /* radius.inset — same 12 — retired by A11/sh8 */
   }
 
-  .mds-listing-card--market:not(.mds-listing-card--mini) .mds-listing-card-body {
+  .mds-listing-card--market.mds-listing-card--flip:not(.mds-listing-card--mini) .mds-listing-card-body {
     margin-block-start: 0;
     margin-inline-start: var(--mds-space-12);
     min-width: 0;
@@ -495,11 +650,11 @@
 
   /* 96 does not fit the tag over the photo — the twin in the text
      column becomes its FIRST row. */
-  .mds-listing-card--market:not(.mds-listing-card--mini) .mds-listing-card-tag {
+  .mds-listing-card--market.mds-listing-card--flip:not(.mds-listing-card--mini) .mds-listing-card-tag {
     display: none;
   }
 
-  .mds-listing-card--market:not(.mds-listing-card--mini) .mds-listing-card-tag-inline {
+  .mds-listing-card--market.mds-listing-card--flip:not(.mds-listing-card--mini) .mds-listing-card-tag-inline {
     display: inline-flex;
     max-inline-size: 100%;
   }

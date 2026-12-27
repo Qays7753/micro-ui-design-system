@@ -12,6 +12,19 @@
  * unified 23.18 vocabulary.
  */
 import type { ReactNode, Ref } from 'react';
+/** القرار 79 (MICRO-POLISH-R2 §1) — the header's END action: a text
+ * button with an icon riding the «الكل» anatomy (label-strong
+ * brand-text, the 48 touch zone, the same baseline). The finance
+ * section's own «حوّل» (ArrowsLeftRight 20) is the first carrier. */
+export interface SectionAction {
+    /** The action's own word («حوّل») — a verb, dictionary text from the app. */
+    label: string;
+    /** The icon at the label's end (20); the forward caret stays the
+     * default when omitted. */
+    icon?: ReactNode;
+    /** Fires on press (23.2's press pattern, same as «الكل»). */
+    onPress: () => void;
+}
 export interface SectionProps {
     /** The section title (`title-section` 22/30/600). */
     label: string;
@@ -26,6 +39,11 @@ export interface SectionProps {
     /** Fires when «الكل» is pressed; when undefined AND the section is empty
      *  the link is not rendered at all (owner decision, REPORT). */
     onPress?: () => void;
+    /** القرار 79 (MICRO-POLISH-R2 §1): the header's END action («حوّل» —
+     * a text button with an icon 20). REPLACES the «الكل» link while
+     * passed: one end action per header line, and the section's own verb
+     * sits beside its name («فعل على الصنابيق، بجانب اسمها»). */
+    action?: SectionAction;
     /** The section body — one Surface or more (9.2). */
     children?: ReactNode;
     /** React 19 ref-as-prop on the root element. */

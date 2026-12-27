@@ -85,3 +85,16 @@ describe('InsightCard (MANAGE-SPECS 2.10)', () => {
     expect(screen.getByText('بيانات غير مكتملة')).not.toBeNull();
   });
 });
+
+
+describe('InsightCard القرار 85 (§2.6 exception)', () => {
+  it('a sentence part may carry the meaning — «ينقصك 1,069.750» renders the number red', () => {
+    const { container } = render(
+      <InsightCard
+        title="صافي قيمة المشروع"
+        sentence={['إذا حصّلت ما لك ودفعت ما عليك، ينقصك ', { money: '1,069.750', direction: 'loss' }, ' د.']}
+      />,
+    );
+    expect(container.querySelector('.mds-money--loss')).not.toBeNull();
+  });
+});

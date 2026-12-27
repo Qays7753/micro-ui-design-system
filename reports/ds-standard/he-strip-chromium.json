@@ -1,0 +1,98 @@
+{
+ "f100": {
+  "chips": {
+   "hbarSpace": 0,
+   "clientH": 48,
+   "scrollH": 48,
+   "scrollW": 504,
+   "clientW": 358,
+   "scrollbarWidth": "none",
+   "n": 5,
+   "heights": [
+    48,
+    48,
+    48,
+    48,
+    48
+   ],
+   "spread": 0,
+   "gaps": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "gapValues": [
+    8
+   ]
+  },
+  "seenStrip": {
+   "hbarSpace": 0,
+   "scrollbarWidth": "none",
+   "over": 26,
+   "n": 3,
+   "heights": [
+    180,
+    180,
+    180
+   ],
+   "spread": 0
+  },
+  "bodyOverX": 0,
+  "keyboardFocusBringsLastChip": {
+   "focusable": true,
+   "visible": true,
+   "chipRight": 134,
+   "rowLeft": 16,
+   "rowRight": 374
+  }
+ },
+ "f200": {
+  "chips": {
+   "hbarSpace": 0,
+   "clientH": 48,
+   "scrollH": 48,
+   "scrollW": 780,
+   "clientW": 358,
+   "scrollbarWidth": "none",
+   "n": 5,
+   "heights": [
+    48,
+    48,
+    48,
+    48,
+    48
+   ],
+   "spread": 0,
+   "gaps": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "gapValues": [
+    8
+   ]
+  },
+  "seenStrip": {
+   "hbarSpace": 0,
+   "scrollbarWidth": "none",
+   "over": 26,
+   "n": 3,
+   "heights": [
+    224,
+    224,
+    224
+   ],
+   "spread": 0
+  },
+  "bodyOverX": 0,
+  "keyboardFocusBringsLastChip": {
+   "focusable": true,
+   "visible": true,
+   "chipRight": 211,
+   "rowLeft": 16,
+   "rowRight": 374
+  }
+ }
+}

@@ -9,6 +9,11 @@ import type { HTMLAttributes, Ref } from 'react';
 export interface ChartBarItem {
   /** The axis label — from the app via formatPeriod (3.12 item 1). */
   readonly label: string;
+  /** البند 5 من 1.2 (لوحة المؤشرات، معتمد): القصير تحت المحور —
+   *  «22/11» — حين لا يتسع الاسم الكامل («22/11/2026 – 28/11/2026»)
+   *  في خانة عرضها 24. الاسم الكامل يبقى للّمس (شارة القراءة) ولقارئ
+   *  الشاشة؛ الغياب = الاسم الكامل كما كان. */
+  readonly shortLabel?: string;
   /** The bar's value; a negative one draws BELOW the zero line (§8.2). */
   readonly value: number;
   /** MANAGE 3.12 (ن-خ28): incomplete data — no fill, an outline alone. */
@@ -18,6 +23,12 @@ export interface ChartBarItem {
 export interface ChartBarsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
   /** The bars, 2–12 (more is the app's aggregation — 8.1 item 2). */
   items: readonly ChartBarItem[];
+  /** §8.0 «الأحدث»: the LATEST point's index — the APP designates it (a
+   *  week chart marks TODAY, which is not always the last slot: the
+   *  owner's phone review, 18/12 — the terracotta must sit above
+   *  TODAY's name). The default stays the last item (a closed series'
+   *  own latest). */
+  latest?: number;
   /** Hidden amounts: the written values and the touch badge hide; the
    *  bars stay (§8.0 المخفية). */
   hidden?: boolean;

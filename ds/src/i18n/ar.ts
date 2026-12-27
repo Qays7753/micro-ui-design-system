@@ -53,6 +53,9 @@ export const arBase = {
   'button.recordPayment': { kind: 'button', text: 'سجّل دفعة' },
   'button.deleteMovement': { kind: 'button', text: 'احذف الحركة' },
   'button.back': { kind: 'button', text: 'رجوع' },
+  /* 79ج (MICRO-POLISH-R2 §7): نص زر الإلغاء في بحث الشريط — يحل محل
+     سهم الرجوع داخل المربع. */
+  'button.cancel': { kind: 'button', text: 'إلغاء' },
   'button.retry': { kind: 'button', text: 'أعد المحاولة' },
   'button.recordMovement': { kind: 'button', text: 'سجّل حركة' },
   'button.reviewAndSave': { kind: 'button', text: 'راجع واحفظ' },
@@ -91,11 +94,14 @@ export const arBase = {
   'movement.in': { kind: 'badge', text: 'داخل' },
   'movement.counted': { kind: 'badge', text: '32 حركة' },
   'row.sampleTitle': { kind: 'title', text: 'سلمى الحوراني' },
+  // القرار 83 (المنتج أولاً): عنوان الطلب ما يبيعه المشروع — للعينات
+  // التي كان عنوانها اسم العميل.
+  'row.sampleProduct': { kind: 'title', text: 'فستان سهرة' },
   'sheet.sampleTitle': { kind: 'title', text: 'تفاصيل الحركة' },
   // Lab demo sheets (2.1): every pressable opens its real sample sheet
   'sheet.projectTitle': { kind: 'title', text: 'تبديل المشروع' },
   'sheet.notificationsTitle': { kind: 'title', text: 'الإشعارات' },
-  'sheet.askTitle': { kind: 'title', text: 'Ask Micro' },
+  'sheet.askTitle': { kind: 'title', text: 'اسأل مايكرو' },
   'sheet.close': { kind: 'button', text: 'أغلق' },
   'sheet.sourceTitle': { kind: 'title', text: 'مصدر الرقم' },
   'sheet.allTitle': { kind: 'title', text: 'كل ما يحتاجك' },
@@ -109,19 +115,59 @@ export const arBase = {
   // NotificationCenter (BATCH2-SPECS §1.23): the «سابقاً» group title
   // and the empty sheet's one sentence (§1.23-8: اليوم، سابقاً).
   'notify.earlier': { kind: 'title', text: 'سابقاً' },
+  /* micro-r5/2-notifications-search (القرار 91 — النسخ أولاً): نصوص
+     مكوّنات الإشعارات والبحث الخمسة. مفاتيح الدفعة القديمة التي
+     استبدلتها (countBell وtopCard وpageDemo وdueIn وapproveAt
+     وemptyOwnerHint) حُذفت مع الخيارات الميتة التي كانت تخدمها،
+     وبند 206 (سقف كلمات approveAt) أُغلق بالحذف لا بالصياغة. */
+  'notify.yesterday': { kind: 'title', text: 'أمس' },
+  'notify.markAllRead': { kind: 'button', text: 'اجعل الكل مقروءاً' },
+  'notify.emptyPage': { kind: 'empty', text: 'لا إشعارات بعد' },
+  'notifications.arrive': { kind: 'button', text: 'وصل إشعار' },
+  'notify.pageReset': { kind: 'button', text: 'أعد العينة' },
+  'notify.pageApproved': { kind: 'sentence', text: 'وافقت. تأكد الحجز.' },
+  'notify.pageAllFine': { kind: 'sentence', text: 'كل شيء سليم.' },
+  'notify.reject': { kind: 'button', text: 'ارفض' },
+  'notify.allFine': { kind: 'button', text: 'كل شيء سليم' },
+  'notify.problem': { kind: 'button', text: 'فيه مشكلة' },
   'notify.empty': { kind: 'empty', text: 'الإشعارات تظهر هنا.' },
-  'ask.placeholder': { kind: 'placeholder', text: 'اسأل Micro' },
+  'notify.newItem': { kind: 'button', text: 'إشعار جديد' },
+  'notify.footerLine': { kind: 'sentence', text: 'تبقى الإشعارات 30 يوماً' },
+  'notify.emptyDriver': { kind: 'help', text: 'هنا تصلك ردود السائقين، وأخبار التوصيل.' },
+  'notify.noticeDemo': { kind: 'button', text: 'خبر الشبكة' },
+  'notify.replayBanner': { kind: 'button', text: 'أعد البطاقة' },
+  'notify.bannerDemo': { kind: 'badge', text: 'البطاقة النازلة' },
+  'notify.bannerAmountDemo': { kind: 'badge', text: 'البطاقة بمبلغ' },
+  'state.waitingYou': { kind: 'badge', text: 'بانتظارك' },
+  'state.decided': { kind: 'badge', text: 'مستحسم' },
+  'state.gone': { kind: 'badge', text: 'محذوف الهدف' },
+  'state.returnedRow': { kind: 'badge', text: 'راجع إليه' },
+  'title.notificationsBell': { kind: 'title', text: 'جرس الإشعارات' },
+  'title.notificationBanner': { kind: 'title', text: 'بطاقة الإشعار' },
+  'title.notificationsPage': { kind: 'title', text: 'صفحة الإشعارات' },
+  'title.notificationRow': { kind: 'title', text: 'صف الإشعار' },
+  'title.pageSearch': { kind: 'title', text: 'بحث الصفحة' },
+  'lab.h.notificationsBell': { kind: 'title', text: 'جرس العدد' },
+  'lab.h.notificationBanner': { kind: 'title', text: 'البطاقة النازلة' },
+  'lab.h.notificationsPage': { kind: 'title', text: 'صفحة الإشعارات' },
+  'lab.h.notificationRow': { kind: 'title', text: 'صف الإشعار' },
+  'lab.h.pageSearch': { kind: 'title', text: 'مربع بحث الصفحة' },
+  'lab.notificationBannerHint': { kind: 'help', text: 'تبقى خمس ثوانٍ ثم تصعد، وسحبها لأعلى يخفيها.' },
+  'lab.notificationRowHint': { kind: 'help', text: 'الاسم عريض والمبلغ يخفى مع الصفحة.' },
+  'lab.notificationsPageHint': { kind: 'help', text: 'مجموعات زمنية وبطاقة شبكة وفارغة برسم الجرس.' },
+  'lab.pageSearchHint': { kind: 'help', text: 'الحقل دائماً موجود فلوحة المفاتيح تفتح فوراً.' },
+  'ask.placeholder': { kind: 'placeholder', text: 'اسأل مايكرو' },
   'ask.amountLabel': { kind: 'badge', text: 'السؤال' },
   'button.askSend': { kind: 'button', text: 'أرسل' },
   'kv.orderTitle': { kind: 'badge', text: 'الطلب' },
-  'kv.customer': { kind: 'badge', text: 'العميل' },
+  'kv.customer': { kind: 'badge', text: 'الزبون' },
   'kv.delivery': { kind: 'badge', text: 'التسليم' },
   'kv.phone': { kind: 'badge', text: 'الهاتف' },
   'title.sheet': { kind: 'title', text: 'الورقة' },
   'confirm.sampleTitle': { kind: 'title', text: 'حذف الحركة؟' },
   'confirm.sampleSentence': { kind: 'help', text: 'ستُحذف الحركة نهائياً ولا يمكن التراجع عنها.' },
   'title.confirmSheet': { kind: 'title', text: 'ورقة التأكيد' },
-  'row.sampleCaption': { kind: 'help', text: 'فستان سهرة · درج الكاش' },
+  'row.sampleCaption': { kind: 'help', text: 'فستان سهرة · الكاش' },
   'row.sampleTime': { kind: 'help', text: '10:24 ص' },
   'title.objectRow': { kind: 'title', text: 'الصف' },
   'state.oneLine': { kind: 'badge', text: 'سطر واحد' },
@@ -238,7 +284,7 @@ export const arBase = {
   'dateQuick.chipName': { kind: 'screen-reader', text: '{label}، {value}' },
   'field.saleDate': { kind: 'badge', text: 'تاريخ البيع' },
   'field.dueDate': { kind: 'badge', text: 'تاريخ الاستحقاق' },
-  'field.party': { kind: 'badge', text: 'اختر العميل' },
+  'field.party': { kind: 'badge', text: 'اختر الزبون' },
   'field.supplierParty': { kind: 'badge', text: 'المورد' },
   'title.dateQuickChips': { kind: 'title', text: 'التواريخ السريعة' },
   'lab.h.dateQuickChips': { kind: 'title', text: 'رقائق تاريخ سريعة' },
@@ -318,20 +364,23 @@ export const arBase = {
   'month.srCellToday': { kind: 'screen-reader', text: '{name}، {today}' },
   'month.srCellCount': { kind: 'screen-reader', text: '{name}، {counted}' },
   'month.srCellAttention': { kind: 'screen-reader', text: '{name}، فيه طلبات متأخرة' },
+  // MICRO-ORDERS-CALENDAR ج5 (tile): the selected word rides the tile's
+  // own cell name — «{name}، مختار».
+  'month.srCellSelected': { kind: 'screen-reader', text: '{name}، مختار' },
   // K3.2 (the collapse handle): the button's own names, exactly the
   // standard's words — «اطوِ إلى أسبوع» / «اعرض الشهر كاملاً».
   'month.collapseToWeek': { kind: 'button', text: 'اطوِ إلى أسبوع' },
   'month.expandToMonth': { kind: 'button', text: 'اعرض الشهر كاملاً' },
   'datePicker.srName': { kind: 'screen-reader', text: '{label}، {date}' },
   // PartyPicker (§1.10): the role words, the add row, the empty line.
-  'party.roleClient': { kind: 'badge', text: 'عميلاً' },
+  'party.roleClient': { kind: 'badge', text: 'زبوناً' },
   'party.roleSupplier': { kind: 'badge', text: 'مورداً' },
   'party.roleParty': { kind: 'badge', text: 'طرفاً' },
   'party.add': { kind: 'badge', text: 'أضف «{name}» {role} جديداً' },
   'party.srAdd': { kind: 'screen-reader', text: 'أضف {name} {role} جديداً' },
   'party.srName': { kind: 'screen-reader', text: '{label}، {name}' },
   'party.srNone': { kind: 'screen-reader', text: '{label}، لم يُختر' },
-  'party.empty': { kind: 'empty', text: 'العملاء يظهرون هنا. اكتب اسماً لإضافته.' },
+  'party.empty': { kind: 'empty', text: 'الزبائن يظهرون هنا. اكتب اسماً لإضافته.' },
   'party.choose': { kind: 'help', text: 'اختر الطرف.' },
   // FundPicker (addendum §3.5): the words of the forms.
   'fund.from': { kind: 'badge', text: 'من:' },
@@ -350,7 +399,7 @@ export const arBase = {
   'photo.add': { kind: 'button', text: 'أضف صورة' },
   'photo.cover': { kind: 'badge', text: 'الغلاف' },
   'photo.shootNow': { kind: 'button', text: 'صوّر الآن' },
-  'photo.pickFromPhone': { kind: 'button', text: 'اختر من الهاتف' },
+  'photo.pickFromPhone': { kind: 'button', text: 'اختر من الصور' },
   'photo.changePhoto': { kind: 'button', text: 'غيّر الصورة' },
   'photo.srSingle': { kind: 'screen-reader', text: 'صورة السائق' },
   'photo.makeCover': { kind: 'button', text: 'اجعلها الغلاف' },
@@ -380,13 +429,51 @@ export const arBase = {
   'voice.review': { kind: 'badge', text: 'راجع النص' },
   'voice.recording': { kind: 'badge', text: 'يسجّل' },
   'voice.recordingWord': { kind: 'badge', text: 'يسجّل' },
+  // §6 (البند 7 كما عُدّل بحسب القرار 86): بعد ✓ يُعن النص نفسه ثم هذه
+  // الجملة، والتركيز على زر الإرسال لا في الحقل. {text} يحمل النص
+  // المؤلّف — نمط الاستبدال المعتمد نفسه (ask.contextPrefix).
+  'voice.reviewAnnouncement': { kind: 'screen-reader', text: '{text}، راجع النص قبل الإرسال.' },
   'voice.tenLeft': { kind: 'help', text: 'بقي 10 ثوانٍ' },
   'voice.endedAtMinute': { kind: 'help', text: 'انتهى التسجيل بعد دقيقة.' },
   'voice.heardNothing': { kind: 'error', text: 'لم يُسمع كلام. حاول مرة أخرى.' },
-  'voice.permission': { kind: 'error', text: 'الميكروفون غير مسموح لـMicro. فعّله من إعدادات المتصفح.' },
+  'voice.permission': { kind: 'error', text: 'الميكروفون غير مسموح لمايكرو. فعّله من إعدادات المتصفح.' },
+  // MICRO-ASK-VOICE-1.0 §4 حالة 11: المتصفح لا يدعم التسجيل — المحادثة
+  // للكتابة، ولا زر mic أصلاً، وهذا السطر يقول لماذا.
+  'voice.unsupported': { kind: 'error', text: 'التسجيل غير متاح في هذا المتصفح. اكتب طلبك.' },
+  // §4 حالة 9: سمح والمتصفح لم يبدأ وحده — mic ظاهر والسطر يدعو إليه
+  // (الضغطة الطويلة فتحت بلا تسجيل).
+  'voice.pressToRecord': { kind: 'help', text: 'اضغط الميكروفون للتسجيل.' },
+  // §5: التلميح مرة واحدة في العمر — بعد أول رسالة صوتية تُرسل من mic،
+  // سطر فوق مربع الكتابة يختفي مع أول لمسة (من استعمل الاختصار قبلها لا
+  // يراه). المضيف يحفظ أنه ظهر؛ المكتبة ترسمه فقط.
+  'ask.voiceHint': { kind: 'sentence', text: 'المرة القادمة: اضغط مطولاً على شعار مايكرو لتسجّل مباشرة.' },
   'voice.started': { kind: 'screen-reader', text: 'بدأ التسجيل' },
   'voice.ended': { kind: 'screen-reader', text: 'انتهى التسجيل. راجع النص قبل الإرسال.' },
+  // MICRO-ASK-VOICE-1.0 (القرار 86، §3 الخطوة 3): حالة «لحظة…» قبل أن
+  // يلتقط الميكروفون فعلاً — بلا موجة ولا وقت ولا ✓ (القاعدة 4: لا موجة
+  // قبل الالتقاط فلا يضيع أول الكلام). مسالمة كسلتها «يسجّل».
+  'voice.moment': { kind: 'badge', text: 'لحظة…' },
+  // «ألغِ» داخل المربع (3.2): يحذف التسجيل وحده — لا محادثة ولا بطاقة
+  // ولا نصاً كان مكتوباً — ويُعالَج كإلغاء في تقارير بدأ/انتهى/أُلغي.
+  'voice.cancel': { kind: 'button', text: 'ألغِ التسجيل' },
   'title.voiceInput': { kind: 'title', text: 'الإدخال الصوتي' },
+  // R6 (micro-r6، القرار 93): صفحة حركة الشعار في المختبر — كل كلماتها
+  // من هنا. «اللحظة بالميلي ثانية» صيغة صفحة التجربة نفسها.
+  'title.microLogo': { kind: 'title', text: 'حركة الشعار' },
+  'lab.h.microLogo': { kind: 'title', text: 'شعار مايكرو المتحرك' },
+  'microLogo.askButton': { kind: 'button', text: 'اسأل مايكرو' },
+  'microLogo.atLabel': { kind: 'help', text: 'اللحظة بالميلي ثانية' },
+  'microLogo.pinned': { kind: 'button', text: 'مثبّت' },
+  'microLogo.playLive': { kind: 'button', text: 'حرّر التثبيت' },
+  'microLogo.reduced': { kind: 'button', text: 'تقليل الحركة' },
+  'microLogo.unread': { kind: 'button', text: 'نقطة غير مقروء' },
+  'microLogo.splash': { kind: 'button', text: 'صورة البدء' },
+  'microLogo.replay': { kind: 'button', text: 'أعد الحركة' },
+  'microLogo.restLockup': { kind: 'caption', text: 'ساكن: الرمز والاسم' },
+  'microLogo.restSymbol': { kind: 'caption', text: 'ساكن: الرمز وحده' },
+  'microLogo.restUnread': { kind: 'caption', text: 'ساكن: مع غير مقروء' },
+  'microLogo.pressHint': { kind: 'sentence', text: 'زر الشريط في المسرح يُضغط فعلاً: اضغطه واستمر لترى press.' },
+  'microLogo.pressAndHold': { kind: 'button', text: 'اضغط زر الشريط' },
   'lab.h.voiceInput': { kind: 'title', text: 'تسجيل صوتي' },
   'lab.voiceInputHint': { kind: 'help', text: 'اضغط الميكروفون للتسجيل، ثم راجع النص.' },
   // SlideToConfirm (§1.13).
@@ -513,8 +600,64 @@ export const arBase = {
   'l.age_months': { kind: 'help', text: 'منذ {n} أشهر' },
   'l.age_months_many': { kind: 'help', text: 'منذ {n} شهراً' },
   // MA3 lab labels (the manage options' garden).
-  'lab.modeDetailed': { kind: 'badge', text: 'تفصيلي' },
-  'lab.modeCompact': { kind: 'badge', text: 'مختصر' },
+  'lab.money79zTitle': { kind: 'title', text: '79ز: الشكل الواحد' },
+  // القرار 85 (MICRO-MONEY-3.0): عينات ألوان المال في صفحة المال.
+  'lab.money85Title': { kind: 'title', text: 'ألوان المال' },
+  'lab.money85Loss': { kind: 'badge', text: 'خسارة' },
+  'lab.money85Below': { kind: 'badge', text: 'تحت الصفر' },
+  // القرار 89 (MICRO-R3-2 4-edit-movement §3 — BeforeAfter): جدول أثر
+  // التعديل تحت النموذج — سطر الخمول حين لم يتغير شيء، وشارة العبور
+  // تحت الصفر بجانب الرقم الآتي (V04). العنوان «بعد الحفظ»/«بعد
+  // الإلغاء» من التطبيق (heading).
+  'beforeAfter.idle': { kind: 'sentence', text: 'لم تغيّر شيئاً بعد.' },
+  'beforeAfter.belowZero': { kind: 'badge', text: 'تحت الصفر' },
+  'lab.money85Zero': { kind: 'badge', text: 'صفر باتجاه' },
+  'lab.money85Hero': { kind: 'badge', text: 'مقاس 40' },
+  'lab.money85Long': { kind: 'badge', text: 'رقم طويل' },
+  'lab.money85Circles': { kind: 'badge', text: 'الدوائر الثلاث' },
+  'lab.moneyUnitNone': { kind: 'help', text: 'بلا «د» — رأس اليوم' },
+  // القرار 89 (MICRO-FINANCE-WEEK-1.0 §2.1): رأس البطاقة للمبدّل.
+  'lab.periodCardRow': { kind: 'help', text: 'رأس البطاقة — الأسبوع الحالي' },
+  'lab.periodCardFarRow': { kind: 'help', text: 'رأس البطاقة — قبل أسبوعين' },
+  'lab.periodCardFarRowSub': { kind: 'help', text: 'قبل أسبوعين' },
+  // القرار 89 (MICRO-EDIT-MOVEMENT-1.0 §3): جدول أثر التعديل.
+  'lab.h.beforeAfter': { kind: 'title', text: 'جدول «بعد الحفظ»' },
+  'lab.beforeAfterHint': { kind: 'help', text: 'ما الآن، ثم ما يصير بعد الحفظ.' },
+  'lab.beforeAfterChanges': { kind: 'help', text: 'تغيّر الصندوقان' },
+  'lab.beforeAfterBelow': { kind: 'help', text: 'عبور تحت الصفر' },
+  'lab.beforeAfterIdle': { kind: 'help', text: 'لم يتغير شيء' },
+  'lab.beforeAfterHidden': { kind: 'help', text: 'أرصدة مخفية' },
+  'lab.metricMoneyNode': { kind: 'title', text: 'قيمة عقدة Money' },
+  'lab.metricMoneyNodeLabel': { kind: 'caption', text: 'المجموع لديه' },
+  'lab.reviewDirection': { kind: 'badge', text: 'مبلغ بمعنى' },
+  'lab.money79zSep': { kind: 'badge', text: '—' },
+  'lab.tileContentHeight': { kind: 'title', text: 'ارتفاع المحتوى 79أ' },
+  'lab.chipsKinds': { kind: 'title', text: 'الأنواع الثلاثة ف12' },
+  'lab.filtersCounter': { kind: 'button', text: 'الفلاتر' },
+  'lab.chipsOneLine': { kind: 'title', text: 'سطر واحد ف20' },
+  /* M-08 §2.2.3: عنوان عينة سطر الفلاتر المطبقة في المختبر. */
+  'lab.chipsApplied': { kind: 'title', text: 'المطبقة، تُزال بضغطها' },
+  'lab.tileAtCustomers': { kind: 'caption', text: 'عند 3 زبائن' },
+  'lab.tileAtSuppliers': { kind: 'caption', text: 'عند 4 موردين' },
+  // القرار 88 (بطاقات المال — MICRO-MONEY-TILES-1.0): حديقة البطاقات
+  // في صفحة Tile بحالات القسم 5 كلها. أسطر الوصف kind 'help' (سقف
+  // 8 كلمات — ليست عناوين أقسام)، وأسطر «عند …» من المفاتيح القائمة
+  // حتى دفعة الكلمات (القرار 88 §3.1: كلمة «زبون» تدخل مع دفعة
+  // 0.21.0 واحدة، وقائمة الممنوعات تحكم حتى حين).
+  'lab.moneyTilesGrid': { kind: 'help', text: 'بطاقات المال 88 — «فلوسك» الأربع' },
+  'lab.moneyTilesBalance': { kind: 'help', text: '«رصيدك» — بلاطتان' },
+  'lab.moneyTilesBelowZero': { kind: 'help', text: 'تحت الصفر — الشارة مكان الكلمة' },
+  'lab.moneyTilesHidden': { kind: 'help', text: 'المبالغ مخفية — الدائرتان رماديتان بشكلهما' },
+  'lab.moneyTilesUnknown': { kind: 'help', text: 'رصيد غير معروف — لا صفر' },
+  'lab.moneyTilesZero': { kind: 'help', text: 'صفر معروف ولا أحد عليه لك' },
+  'lab.moneyTilesLoading': { kind: 'help', text: 'تحميل — هيكل للمبلغ والاسم والأيقونة ظاهران' },
+  'lab.moneyTilesBig': { kind: 'help', text: 'أرقام كبيرة — الشريط c' },
+  'lab.moneyTilesEmpty': { kind: 'help', text: 'صندوق واحد (89) — مكان الثاني إطار متقطع' },
+  'lab.fundsGhostWord': { kind: 'button', text: 'أضف الحساب' },
+  'lab.fundsGhostSub': { kind: 'help', text: 'بنك أو محفظة' },
+  'lab.moneyTilesNoOne': { kind: 'caption', text: 'لا أحد' },
+  'lab.moneyTilesWriteBalance': { kind: 'caption', text: 'اكتب رصيدك' },
+  'lab.moneyTilesUnsaved': { kind: 'caption', text: 'حركة لم تُحفظ' },
   'lab.muted': { kind: 'badge', text: 'مكتوم' },
   'lab.balance': { kind: 'badge', text: 'الرصيد' },
   'lab.fractionalQty': { kind: 'badge', text: 'كمية كسرية' },
@@ -527,8 +670,8 @@ export const arBase = {
   // the §5.3 template fix ({age} — the age keys already say منذ).
     'a.add_box': { kind: 'badge', text: 'إضافة صندوق' },
   'a.add_component': { kind: 'badge', text: 'إضافة مكوّن' },
-  'a.add_prior': { kind: 'title', text: 'إضافة مستحق سابق' },
-  'a.add_prior_payable': { kind: 'title', text: 'إضافة التزام سابق' },
+  'a.add_prior': { kind: 'title', text: 'إضافة دين قديم لك' },
+  'a.add_prior_payable': { kind: 'title', text: 'إضافة دين قديم عليك' },
   'a.add_product': { kind: 'badge', text: 'إضافة منتج' },
   'a.add_to_tracker': { kind: 'help', text: 'إضافة إلى متتبّع الطلبات' },
   'a.archive': { kind: 'badge', text: 'أرشفة' },
@@ -555,24 +698,24 @@ export const arBase = {
   'a.show_more': { kind: 'badge', text: 'إظهار المزيد' },
   'a.split': { kind: 'badge', text: 'فصل الصندوقين' },
   'a.start': { kind: 'badge', text: 'ابدأ' },
-  'a.start_recon': { kind: 'badge', text: 'ابدأ المطابقة' },
+  'a.start_recon': { kind: 'badge', text: 'ابدأ المراجعة' },
   'a.tomorrow': { kind: 'badge', text: 'غداً' },
   'a.unarchive': { kind: 'badge', text: 'إلغاء الأرشفة' },
   'a.undo_delivery': { kind: 'badge', text: 'إلغاء التسليم' },
   'a.view_all': { kind: 'badge', text: 'عرض الكل' },
   'ads': { kind: 'badge', text: 'إعلانات' },
   'c.biggest_expense': { kind: 'help', text: '{category}: {amount} من أصل {total}' },
-  'c.empty': { kind: 'help', text: 'سجّل أول عملية بيع، وستظهر مؤشراتك هنا' },
+  'c.empty': { kind: 'help', text: 'سجّل أول عملية بيع، وستظهر أرقامك هنا' },
   'c.equipment': { kind: 'help', text: 'منها معدات بقيمة {amount}' },
   'c.materials_alert': { kind: 'error', text: 'مشتريات المواد في هذه الفترة {amount}، وقد تكفي لفترات قادمة' },
   'c.networth': { kind: 'help', text: 'إذا حصّلت مستحقاتك وسددت التزاماتك، يتبقى لك {amount}' },
-  'c.networth_unknown': { kind: 'help', text: 'صافي قيمة المشروع: غير معروف حتى المطابقة' },
-  'c.profit': { kind: 'title', text: 'صافي ربحك {amount}' },
+  'c.networth_unknown': { kind: 'help', text: 'قيمة مشروعك: غير معروف. راجع فلوسك' },
+  'c.profit': { kind: 'title', text: 'ربحك {amount}' },
   'c.ratio': { kind: 'error', text: 'من كل 10 دنانير مبيعات يتبقى لك {x} ربحاً. سحوباتك الشخصية {w}' },
   'c.title_biggest_expense': { kind: 'title', text: 'أكبر بند مصروف' },
   'c.title_ratio': { kind: 'badge', text: 'الربح والسحوبات' },
-  'c.title_top_profit': { kind: 'badge', text: 'الأعلى ربحاً' },
-  'c.title_top_sales': { kind: 'badge', text: 'الأعلى مبيعاً' },
+  'c.title_top_profit': { kind: 'badge', text: 'الأكثر ربحاً' },
+  'c.title_top_sales': { kind: 'badge', text: 'الأكثر مبيعاً' },
   'c.top_profit': { kind: 'error', text: '{product}: {amount} ربح متوقع ({per_unit} للوحدة) — حسب تكلفة منتجاتك' },
   'c.top_sales': { kind: 'help', text: '{product}: {amount} ({qty} {unit})' },
   'c.withdrawals_only': { kind: 'title', text: 'سحوباتك الشخصية {w}' },
@@ -587,34 +730,34 @@ export const arBase = {
   'd.cancel_op': { kind: 'sentence', text: 'سيتم إلغاء هذه الحركة بحركة عكسية، وتبقى ظاهرة في السجل.' },
   'd.cancel_sale': { kind: 'badge', text: 'سيُلغى الطلب.' },
   'd.hide_tracker': { kind: 'sentence', text: 'سيُخفى الطلب من المتتبّع، وتبقى حركاته المالية كما هي.' },
-  'd.merge': { kind: 'help', text: 'سيصبح رصيد النقد {amount}.' },
+  'd.merge': { kind: 'help', text: 'سيصبح رصيد الكاش {amount}.' },
   'd.price_hint': { kind: 'help', text: 'لتسجيل خصم، استخدم «لن يُحصَّل» أو «مرتجع»' },
-  'd.recon_done': { kind: 'badge', text: 'اكتملت المطابقة' },
+  'd.recon_done': { kind: 'badge', text: 'فلوسك مطابقة' },
   'd.recon_later': { kind: 'badge', text: 'لاحقاً' },
   'd.short_remaining': { kind: 'badge', text: 'بقي {amount}' },
-  'd.undo_delivery': { kind: 'sentence', text: 'سيُلغى الإيراد ويعود الطلب «مجدولاً»، وتتحول المبالغ المحصَّلة إلى دفعات مقدمة. لن يتغير رصيد الصندوق.' },
+  'd.undo_delivery': { kind: 'sentence', text: 'سيُلغى الإيراد ويعود الطلب «قادماً»، وتتحول المبالغ المحصَّلة إلى دفعات مقدمة. لن يتغير رصيد الصندوق.' },
   'd.writeoff_loan': { kind: 'help', text: 'سيُحتسب {amount} سحباً شخصياً.' },
   'd.writeoff_prior': { kind: 'help', text: 'سيُخصم {amount} من الرصيد الافتتاحي.' },
   'd.writeoff_sale': { kind: 'help', text: 'سيُخصم {amount} من إيراد الطلب.' },
   'e.empty_activity': { kind: 'error', text: 'لا توجد حركات في هذه الفترة' },
   'e.empty_orders_day': { kind: 'error', text: 'لا توجد طلبات في هذا اليوم' },
   'e.empty_payables': { kind: 'error', text: 'لا توجد التزامات عليك' },
-  'e.empty_period': { kind: 'error', text: 'لا توجد بيانات لهذه الفترة' },
+  'e.empty_period': { kind: 'error', text: 'لا شيء مسجّل في هذه الفترة' },
   'e.empty_products': { kind: 'error', text: 'لا توجد منتجات بعد. أضف منتجاً ليُقترح عليك عند البيع' },
   'e.empty_receivables': { kind: 'error', text: 'لا توجد مستحقات لك' },
   'e.empty_search': { kind: 'error', text: 'لا توجد نتائج' },
   'e.empty_tracker': { kind: 'error', text: 'لا توجد طلبات في المتتبّع' },
   'equipment': { kind: 'badge', text: 'معدات' },
-  'f.account': { kind: 'badge', text: 'حساب' },
+  'f.account': { kind: 'badge', text: 'الحساب' },
   'f.actual_date': { kind: 'title', text: 'تاريخ التسليم الفعلي' },
   'f.add_line': { kind: 'badge', text: 'إضافة منتج' },
   'f.amount': { kind: 'badge', text: 'المبلغ' },
   'f.box': { kind: 'badge', text: 'الصندوق' },
-  'f.cash': { kind: 'badge', text: 'نقد' },
+  'f.cash': { kind: 'badge', text: 'الكاش' },
   'f.category': { kind: 'badge', text: 'التصنيف' },
   'f.component_cost': { kind: 'badge', text: 'التكلفة' },
   'f.component_name': { kind: 'badge', text: 'المكوّن' },
-  'f.customer': { kind: 'badge', text: 'اسم العميل' },
+  'f.customer': { kind: 'badge', text: 'اسم الزبون' },
   'f.delivery_cost': { kind: 'badge', text: 'تكلفة التوصيل' },
   'f.final_price': { kind: 'badge', text: 'السعر النهائي' },
   'f.keep_amount': { kind: 'help', text: 'كم المبلغ الذي ستحتفظ به؟' },
@@ -631,8 +774,8 @@ export const arBase = {
   'f.prepayment_full': { kind: 'badge', text: 'المبلغ كاملاً' },
   'f.prepayment_part': { kind: 'badge', text: 'جزء' },
   'f.prepayment_q': { kind: 'title', text: 'هل استلمت دفعة؟' },
-  'f.prior_payable': { kind: 'badge', text: 'التزام سابق' },
-  'f.prior_receivable': { kind: 'badge', text: 'مستحق سابق' },
+  'f.prior_payable': { kind: 'badge', text: 'دين قديم عليك' },
+  'f.prior_receivable': { kind: 'badge', text: 'دين قديم لك' },
   'f.quantity': { kind: 'badge', text: 'الكمية' },
   'f.refund_later': { kind: 'badge', text: 'لاحقاً' },
   'f.refund_now': { kind: 'badge', text: 'رددته الآن' },
@@ -657,8 +800,8 @@ export const arBase = {
   'l.delivery_part': { kind: 'title', text: 'منها توصيل {amount}' },
   'l.edited': { kind: 'badge', text: 'معدَّلة' },
   'l.expected_profit': { kind: 'badge', text: 'ربح متوقع' },
-  'l.incomplete': { kind: 'title', text: 'بيانات غير مكتملة' },
-  'l.kind_customer_refund': { kind: 'badge', text: 'رد لعميل' },
+  'l.incomplete': { kind: 'title', text: 'تسجيلك ناقص' },
+  'l.kind_customer_refund': { kind: 'badge', text: 'رد لزبون' },
   'l.kind_sale_remainder': { kind: 'title', text: 'متبقٍ على طلب' },
   'l.kind_supplier': { kind: 'badge', text: 'مورد' },
   'l.last_edit': { kind: 'title', text: 'آخر تعديل {date}' },
@@ -670,7 +813,7 @@ export const arBase = {
   'l.prior_no_profit': { kind: 'help', text: 'لا يؤثر على ربح الفترة' },
   'l.reversal_of': { kind: 'title', text: 'تلغي حركة {date}' },
   'l.unit_cost_unknown': { kind: 'badge', text: 'غير معروفة' },
-  'l.unknown_balance': { kind: 'help', text: 'غير معروف حتى المطابقة' },
+  'l.unknown_balance': { kind: 'help', text: 'غير معروف. راجع فلوسك' },
   'materials_packaging': { kind: 'badge', text: 'مواد وتغليف' },
   'op.cancel_sale': { kind: 'badge', text: 'إلغاء طلب' },
   'op.collect': { kind: 'badge', text: 'تحصيل' },
@@ -680,12 +823,12 @@ export const arBase = {
   'op.expense': { kind: 'title', text: 'مصروف أو شراء' },
   'op.owner': { kind: 'help', text: 'إيداع أو سحب شخصي' },
   'op.pay': { kind: 'badge', text: 'سداد' },
-  'op.reconcile': { kind: 'badge', text: 'المطابقة' },
+  'op.reconcile': { kind: 'badge', text: 'راجع فلوسك' },
   'op.sale': { kind: 'title', text: 'بيع أو طلب' },
   'op.transfer': { kind: 'badge', text: 'تحويل' },
   'op.withdraw': { kind: 'badge', text: 'سحب' },
   'other': { kind: 'badge', text: 'أخرى' },
-  'qa.collect_pay': { kind: 'button', text: 'تحصيل وسداد' },
+  'qa.collect_pay': { kind: 'button', text: 'تحصيل أو سداد' },
   'qa.expense': { kind: 'button', text: 'مصروف' },
   'qa.owner': { kind: 'button', text: 'إيداع وسحب' },
   'qa.sale': { kind: 'button', text: 'بيع' },
@@ -726,32 +869,32 @@ export const arBase = {
   'rep.expenses': { kind: 'badge', text: 'المصاريف' },
   'rep.expenses_by_category': { kind: 'title', text: 'المصاريف حسب التصنيف' },
   'rep.have': { kind: 'badge', text: 'ما لديك' },
-  'rep.income': { kind: 'badge', text: 'قائمة الدخل' },
-  'rep.income_open': { kind: 'badge', text: 'قائمة الدخل' },
+  'rep.income': { kind: 'badge', text: 'كيف حُسب ربحك' },
+  'rep.income_open': { kind: 'badge', text: 'كيف حُسب ربحك' },
   'rep.net_profit': { kind: 'badge', text: 'صافي الربح' },
   'rep.net_sales': { kind: 'badge', text: 'صافي المبيعات' },
-  'rep.networth': { kind: 'title', text: 'صافي قيمة المشروع' },
+  'rep.networth': { kind: 'title', text: 'قيمة مشروعك' },
   'rep.opening': { kind: 'badge', text: 'الرصيد الافتتاحي' },
   'rep.owe': { kind: 'badge', text: 'ما عليك' },
-  'rep.position': { kind: 'badge', text: 'المركز المالي' },
+  'rep.position': { kind: 'badge', text: 'ما لك وما عليك' },
   'rep.profit_since': { kind: 'help', text: 'صافي الربح منذ البداية' },
-  'rep.returns': { kind: 'badge', text: 'المرتجعات والخصومات' },
+  'rep.returns': { kind: 'badge', text: 'المرجّع والخصم' },
   'rep.sales': { kind: 'badge', text: 'المبيعات' },
-  'rep.sources': { kind: 'title', text: 'مصادر صافي القيمة' },
+  'rep.sources': { kind: 'title', text: 'من أين جاءت قيمة مشروعك' },
   'rep.unexplained': { kind: 'title', text: 'الفرق غير المفسَّر' },
   'rep.withdrawals': { kind: 'badge', text: 'السحوبات الشخصية' },
   's.activity': { kind: 'badge', text: 'الحركات' },
   's.balance': { kind: 'badge', text: 'رصيدك {amount}' },
-  's.balance_unknown': { kind: 'help', text: 'رصيدك غير معروف حتى المطابقة' },
-  's.balances': { kind: 'badge', text: 'المستحقات والالتزامات' },
+  's.balance_unknown': { kind: 'help', text: 'رصيدك غير معروف. راجع فلوسك' },
+  's.balances': { kind: 'badge', text: 'لك وعليك' },
   's.boxes': { kind: 'badge', text: 'الصناديق' },
-  's.dashboard': { kind: 'badge', text: 'لوحة المؤشرات' },
+  's.dashboard': { kind: 'badge', text: 'أرقام مشروعك' },
   's.now': { kind: 'badge', text: 'مشروعي الآن' },
   's.overdue_orders': { kind: 'badge', text: 'الطلبات المتأخرة' },
   's.overdue_receivable': { kind: 'help', text: '{name}: {amount} منذ {age}' },
-  's.overdue_receivables': { kind: 'badge', text: 'المستحقات المتأخرة' },
-  's.payables': { kind: 'error', text: 'الالتزامات عليك {amount} (منها {pre} دفعات مقدمة لطلبات قادمة)' },
-  's.payables_no_pre': { kind: 'title', text: 'الالتزامات عليك {amount}' },
+  's.overdue_receivables': { kind: 'badge', text: 'فلوس لك تأخرت' },
+  's.payables': { kind: 'error', text: 'عليك {amount} (منها {pre} دفعات مقدمة لطلبات قادمة)' },
+  's.payables_no_pre': { kind: 'title', text: 'عليك {amount}' },
   's.products': { kind: 'badge', text: 'منتجاتي' },
   's.quick_actions': { kind: 'badge', text: 'عمليات سريعة' },
   's.receivables': { kind: 'title', text: 'المستحقات لك {amount}' },
@@ -763,12 +906,15 @@ export const arBase = {
   'sr.collapse': { kind: 'screen-reader', text: 'طي' },
   'sr.dinar': { kind: 'screen-reader', text: 'دينار' },
   'sr.dinars': { kind: 'screen-reader', text: 'دنانير (للأعداد 3–10)' },
+  'sr.unknownAmount': { kind: 'screen-reader', text: 'غير معروف' },
   'sr.expand': { kind: 'screen-reader', text: 'توسيع' },
   'sr.fils': { kind: 'screen-reader', text: 'فلس' },
   'sr.has_orders': { kind: 'screen-reader', text: 'فيه طلبات' },
   'sr.hidden_amount': { kind: 'screen-reader', text: 'المبلغ مخفي' },
-  'sr.in': { kind: 'screen-reader', text: 'داخل' },
-  'sr.minus': { kind: 'screen-reader', text: 'سالب' },
+  // القرار 85 §6: «تحويل 20 ديناراً، من درج الكاش إلى الحساب» — كلمة
+  // التحويل من المبلغ نفسه، والذيل من الصف.
+  'sr.transfer': { kind: 'screen-reader', text: 'تحويل' },
+  'sr.in': { kind: 'screen-reader', text: 'دخل' },
   'sr.month.1': { kind: 'screen-reader', text: 'كانون الثاني' },
   'sr.month.10': { kind: 'screen-reader', text: 'تشرين الأول' },
   'sr.month.11': { kind: 'screen-reader', text: 'تشرين الثاني' },
@@ -783,7 +929,7 @@ export const arBase = {
   'sr.month.9': { kind: 'screen-reader', text: 'أيلول' },
   'sr.next_month': { kind: 'screen-reader', text: 'الشهر التالي' },
   'sr.next_week': { kind: 'screen-reader', text: 'الأسبوع التالي' },
-  'sr.out': { kind: 'screen-reader', text: 'خارج' },
+  'sr.out': { kind: 'screen-reader', text: 'خرج' },
   'sr.prev_month': { kind: 'screen-reader', text: 'الشهر السابق' },
   'sr.prev_week': { kind: 'screen-reader', text: 'الأسبوع السابق' },
   'sr.read_only': { kind: 'screen-reader', text: 'للقراءة فقط' },
@@ -799,15 +945,15 @@ export const arBase = {
   'sr.weekday.6': { kind: 'screen-reader', text: 'السبت' },
   'st.cancelled': { kind: 'badge', text: 'ملغى' },
   'st.completed': { kind: 'badge', text: 'مكتمل' },
-  'st.delivered_unpaid': { kind: 'help', text: 'مُسلَّم – بانتظار الدفع' },
+  'st.delivered_unpaid': { kind: 'help', text: 'بانتظار الدفع' },
   'st.overdue': { kind: 'badge', text: 'متأخر' },
-  'st.scheduled': { kind: 'badge', text: 'مجدول' },
+  'st.scheduled': { kind: 'badge', text: 'قادم' },
   't.all': { kind: 'badge', text: 'الكل' },
   't.archived_section': { kind: 'badge', text: 'المنتجات المؤرشفة' },
   't.boxes_q': { kind: 'title', text: 'كم صندوقاً تستخدم؟' },
   't.calendar': { kind: 'badge', text: 'تقويم' },
-  't.cash_account': { kind: 'title', text: 'نقد + حساب' },
-  't.cash_only': { kind: 'badge', text: 'نقد فقط' },
+  't.cash_account': { kind: 'title', text: 'الكاش + الحساب' },
+  't.cash_only': { kind: 'badge', text: 'الكاش فقط' },
   't.collected_now': { kind: 'help', text: 'هل حصّلت مبلغاً الآن؟' },
   't.date_today': { kind: 'badge', text: 'التاريخ: اليوم' },
   't.date_value': { kind: 'badge', text: 'التاريخ: {date}' },
@@ -824,14 +970,14 @@ export const arBase = {
   't.settings': { kind: 'badge', text: 'الإعدادات' },
   't.since_unit': { kind: 'badge', text: 'للوحدة' },
   't.split_amount': { kind: 'badge', text: 'مبلغ الحساب' },
-  't.unknown_hint': { kind: 'help', text: 'يمكنك تحديده لاحقاً من المطابقة' },
+  't.unknown_hint': { kind: 'help', text: 'يمكنك تحديده لاحقاً من «راجع فلوسك»' },
   't.unknown_now': { kind: 'title', text: 'لا أعرف الآن' },
   'tab.finance': { kind: 'badge', text: 'المالية' },
   'tab.orders': { kind: 'badge', text: 'الطلبات' },
   'tools': { kind: 'badge', text: 'أدوات' },
   'transport': { kind: 'badge', text: 'تنقّل' },
   'utilities': { kind: 'badge', text: 'كهرباء ومياه' },
-  'w.negative_box': { kind: 'error', text: 'أصبح رصيدك بالسالب، قد تكون هناك عملية غير مسجّلة' },
+  'w.negative_box': { kind: 'error', text: 'رصيدك تحت الصفر. ربما نسيت تسجيل شيء.' },
   // NotificationCenter (§1.23) — the lab garden.
   'title.notificationCenter': { kind: 'title', text: 'مركز الإشعارات' },
   'lab.h.notificationCenter': { kind: 'title', text: 'ورقة الإشعارات' },
@@ -879,6 +1025,21 @@ export const arBase = {
   'monthGrid.plainOrders': { kind: 'badge', text: 'طلبات سادة' },
   'monthGrid.plainView': { kind: 'badge', text: 'عرض سادة' },
   'monthGrid.collapsible': { kind: 'badge', text: 'قابل للطيّ' },
+  // البند 157 (القرار 73أ): الطي المتتبع بالإصبع — درجات السلم المثبتة
+  // والاكتساح الحي (المضيف يمرر التقدّم والمكتبة ترسمه فقط).
+  'monthGrid.collapseP0': { kind: 'badge', text: 'تقدّم 0' },
+  'monthGrid.collapsePHalf': { kind: 'badge', text: 'تقدّم ½' },
+  'monthGrid.collapseP1': { kind: 'badge', text: 'تقدّم 1' },
+  'monthGrid.collapseSweep': { kind: 'badge', text: 'اكتساح حي' },
+  // MICRO-ORDERS-CALENDAR-1.0 (أ2/أ3): the tile gardens — the approved
+  // orders calendar's own anatomy, its ten states, and the live fold.
+  // (بند 180: سقف كلمات النوع — badge كلمتان وhelp ثمان — فاختُزلت
+  // النصوص إلى سقفها وتفاصيل الحديقة في تعليقها بApp.tsx، وغابت كلمة
+  // محظورة في مانج «قبض» من تلميح الطي.)
+  'monthGrid.tileStates': { kind: 'badge', text: 'مربعات الطلبات' },
+  'monthGrid.tileTodaySelected': { kind: 'badge', text: 'اليوم والمختار' },
+  'monthGrid.tileFold': { kind: 'badge', text: 'الشهر ينطوي' },
+  'monthGrid.tileFoldHint': { kind: 'help', text: 'مرّر داخل الصندوق فينطوي الشهر لأسبوع اليوم المختار' },
   'state.monthTitle': { kind: 'badge', text: 'عنوان الشهر' },
   'lab.periodDayRow': { kind: 'badge', text: 'تنقّل يومي' },
   'lab.periodMonthOnlyRow': { kind: 'badge', text: 'شهر فقط' },
@@ -906,12 +1067,12 @@ export const arBase = {
   'lab.h.contextBar': { kind: 'title', text: 'الشريط العلوي الثابت' },
   'lab.h.projectSwitcher': { kind: 'title', text: 'مبدّل المشروع والدور' },
   'lab.h.notificationsButton': { kind: 'title', text: 'جرس الإشعارات' },
-  'lab.h.askButton': { kind: 'title', text: 'زر المساعد Micro' },
+  'lab.h.askButton': { kind: 'title', text: 'زر المساعد مايكرو' },
   'lab.h.confirmSheet': { kind: 'title', text: 'ورقة تأكيد الحذف' },
   // --- SidePanel / لوحة الحساب (ACCOUNT-PANEL-1.0، وحدة أ16) ---
   'title.sidePanel': { kind: 'title', text: 'اللوحة الجانبية' },
   'lab.h.sidePanel': { kind: 'title', text: 'لوحة الحساب الجانبية' },
-  'account.myProjects': { kind: 'title', text: 'مشاريعي وأدواري' },
+  'account.myProjects': { kind: 'title', text: 'مشاريعي وأعمالي' },
   'account.settingsProject': { kind: 'badge', text: 'إعدادات المشروع' },
   'account.settingsApp': { kind: 'badge', text: 'إعدادات التطبيق' },
   'account.settingsAccount': { kind: 'badge', text: 'إعدادات الحساب' },
@@ -921,7 +1082,7 @@ export const arBase = {
   'account.notificationsOn': { kind: 'badge', text: 'تعمل' },
   'account.notificationsClosed': { kind: 'badge', text: 'مغلقة' },
   'account.hideAmountsHint': { kind: 'help', text: 'لا تظهر الأرقام المالية في التطبيق.' },
-  'account.versionLine': { kind: 'help', text: 'Micro، الإصدار {version}' },
+  'account.versionLine': { kind: 'help', text: 'مايكرو، الإصدار {version}' },
   'account.driverLine': { kind: 'help', text: 'السائق {number}' },
   'account.changePhoto': { kind: 'badge', text: 'غيّر الصورة' },
   'account.addPhoto': { kind: 'badge', text: 'أضف صورة' },
@@ -940,9 +1101,30 @@ export const arBase = {
   'hero.resumeReceiving': { kind: 'button', text: 'استأنف الاستقبال' },
   'hero.updateFailed': { kind: 'error', text: 'تعذّر التحديث.' },
   'hero.retry': { kind: 'button', text: 'حاول مرة أخرى' },
+  /* لوحة المؤشرات §2.1 (البند 1 من 1.2): الزران في مجموعة باسم
+     «اختصارات» لقارئ الشاشة. */
+  'hero.shortcutsSr': { kind: 'screen-reader', text: 'اختصارات' },
   'orders.showAsList': { kind: 'button', text: 'اعرض كقائمة' },
   'orders.showAsCalendar': { kind: 'button', text: 'اعرض كتقويم' },
   'orders.ordersOfDay': { kind: 'title', text: 'طلبات {day}' },
+  /* صف الأدوات (micro-r3-2/1-orders §1 + micro-r3-2/3-market §1.3،
+     دفعة 0.21.0): كلمات مختبر المكوّن وصف السوق. */
+  'toolRow.group': { kind: 'title', text: 'أدوات الطلبات' },
+  'toolRow.marketGroup': { kind: 'title', text: 'أدوات السوق' },
+  'toolRow.calendarMode': { kind: 'badge', text: 'وضع التقويم' },
+  'toolRow.listMode': { kind: 'badge', text: 'وضع القائمة' },
+  'toolRow.viewMode': { kind: 'screen-reader', text: 'طريقة عرض الطلبات' },
+  'toolRow.marketRow': { kind: 'badge', text: 'صف السوق' },
+  'toolRow.location': { kind: 'button', text: 'كل الأردن' },
+  'toolRow.saved': { kind: 'button', text: 'المحفوظة' },
+  'toolRow.myAds': { kind: 'button', text: 'إعلاناتي' },
+  'toolRow.products': { kind: 'button', text: 'المنتجات' },
+  'toolRow.addOrder': { kind: 'button', text: 'أضف طلباً' },
+  /* 0.21.0 (MICRO-CARS-1.0 + §2.2): كلمات مختبر خلايا الفلاتر. */
+  'filter.carTypes': { kind: 'sentence', text: 'أنواع السيارات السبع — القائمة 288 والاسم القصير في الخلية' },
+  'filter.marketCells': { kind: 'sentence', text: 'فلاتر السوق — القائمة 216' },
+  'filter.branch': { kind: 'caption', text: 'الفرع' },
+  'filter.clearBranch': { kind: 'option', text: 'أي فرع' },
   'lab.h.objectRow': { kind: 'title', text: 'صف في قائمة' },
   'lab.h.objectCard': { kind: 'title', text: 'بطاقة كائن موسّعة' },
   'lab.h.metric': { kind: 'title', text: 'الرقم البطل' },
@@ -952,6 +1134,7 @@ export const arBase = {
   'lab.scale100': { kind: 'button', text: '100%' },
   'lab.scale200': { kind: 'button', text: '200%' },
   'title.money': { kind: 'title', text: 'المبلغ' },
+  'title.beforeAfter': { kind: 'title', text: 'BeforeAfter' },
   'title.amountToggle': { kind: 'title', text: 'إخفاء المبالغ وإظهارها' },
   'title.statusBadge': { kind: 'title', text: 'شارة الحالة' },
   'state.tones': { kind: 'badge', text: 'النغمات' },
@@ -983,6 +1166,8 @@ export const arBase = {
   'state.fourSegments': { kind: 'badge', text: 'أربعة أجزاء' },
   'title.filterChips': { kind: 'title', text: 'رقائق التصفية' },
   'filter.allFilters': { kind: 'title', text: 'كل الفلاتر' },
+  /* M-08 §2.2.3: فعل إزالة رقاقة المختار — اسم الوصول لكل رقاقة مطبقة. */
+  'filter.remove': { kind: 'button', text: 'أزل' },
   'ask.suggestions': { kind: 'title', text: 'اقتراحات' },
   'filter.clearFrom': { kind: 'option', text: 'أي محافظة' },
   'filter.clearTo': { kind: 'option', text: 'أي محافظة' },
@@ -1094,19 +1279,24 @@ export const arBase = {
   'state.tabular': { kind: 'badge', text: 'أرقام جدولية' },
 
   // --- Money aria words (BRIEF 23.17; assembled in lib/format-money.ts) ---
-  'money.ariaMinus': { kind: 'screen-reader', text: 'سالب' },
   'money.ariaDinar': { kind: 'screen-reader', text: 'دينار' },
   'money.ariaFils': { kind: 'screen-reader', text: 'فلس' },
   'money.ariaAnd': { kind: 'screen-reader', text: 'و' },
   'money.ariaHidden': { kind: 'screen-reader', text: 'المبلغ مخفي' },
+  // القرار 85 §6: «تحت الصفر بـ3 دنانير» — ف19: لا «سالب» ولا «ناقص»؛
+  // البادئة تلتصق بالرقم مباشرة في lib/format-money.
+  'money.ariaBelowZero': { kind: 'screen-reader', text: 'تحت الصفر بـ' },
   'money.ariaMissing': { kind: 'screen-reader', text: 'القيمة غير متوفرة' },
+  // القرار 85 §2.2/§5: شارة أي رصيد تحت الصفر (FundCard وHeroSurface
+  // تعرضانها آلياً مع القيمة السالبة — توضيح 8: الشارات تتبع القيمة).
+  'money.badgeBelowZero': { kind: 'badge', text: 'تحت الصفر' },
 
   // --- Screen-reader announcements (BRIEF 23.17, verbatim where quoted) ---
   'sr.notifications': { kind: 'screen-reader', text: 'الإشعارات' },
   'sr.notificationsCount': { kind: 'screen-reader', text: 'الإشعارات، {counted}' },
   'sr.askUnread': { kind: 'screen-reader', text: 'اسأل مايكرو، فيه جواب جديد' },
   'sr.financeNeedsYou': { kind: 'screen-reader', text: 'المالية، يحتاجك' },
-  'sr.askThinking': { kind: 'screen-reader', text: 'يعمل Micro على الجواب' },
+  'sr.askThinking': { kind: 'screen-reader', text: 'يعمل مايكرو على الجواب' },
   'sr.askAnswered': { kind: 'screen-reader', text: 'وصل الجواب' },
   'sr.quoteArrived': { kind: 'screen-reader', text: 'وصل عرض سعر من {name}' },
   'sr.searchResults': { kind: 'screen-reader', text: '{counted}' },
@@ -1115,6 +1305,9 @@ export const arBase = {
   'ask.stateLabeled': { kind: 'badge', text: 'بلاطة بتسمية' },
   'ask.foldAfterOpen': { kind: 'button', text: 'أوقف التسمية' },
   'ask.showLabelAgain': { kind: 'button', text: 'أعد التسمية' },
+  /* القرار 74(هـ): أفعال الجواب — «انسخ» تحت آخر جواب مكتمل وحده. */
+  'ask.actions': { kind: 'title', text: 'أفعال الجواب' },
+  'ask.copyAnswer': { kind: 'button', text: 'انسخ' },
   'ask.stateInvite': { kind: 'badge', text: 'الدعوة (ح41)' },
   'ask.armInvite': { kind: 'button', text: 'سلّح الدعوة' },
   'ask.inviteTip': { kind: 'sentence', text: 'اسأل مايكرو' },
@@ -1191,7 +1384,14 @@ export const arBase = {
   'lab.tools': { kind: 'screen-reader', text: 'أدوات المختبر' },
   'lab.toolsTitle': { kind: 'title', text: 'أدوات المختبر' },
   'lab.h.toggle': { kind: 'title', text: 'إعداد يعمل فوراً' },
+  /* 13-market (الجزء 2 بند 1): صفحات مختبر مكوّنات تفاصيل الإعلان —
+     بطاقات الشرائح، والعدّاد مع «المجموع تقريباً»، وحالات زرّي S14. */
+  'lab.h.marketKitTiers': { kind: 'title', text: 'بطاقات الشرائح S12' },
+  'lab.h.marketKitStepper': { kind: 'title', text: 'الكمية والمجموع' },
+  'lab.h.marketKitContact': { kind: 'title', text: 'حالات الاتصال S14' },
   'title.toggle': { kind: 'title', text: 'المفتاح' },
+  'lab.h.switch': { kind: 'title', text: 'زر التشغيل والإطفاء' },
+  'title.switch': { kind: 'title', text: 'الزر' },
   'title.radio': { kind: 'title', text: 'مجموعة الراديو' },
   'sr.clearSearch': { kind: 'screen-reader', text: 'امسح البحث' },
   // K1.2/K1.3 (DESIGN-STANDARD-4.0, A4): the bar's own search texts.
@@ -1200,9 +1400,19 @@ export const arBase = {
   'search.searching': { kind: 'help', text: 'جارٍ البحث…' },
   'search.empty': { kind: 'empty', text: 'لا نتائج لـ«{query}» في {screen}.' },
   'search.emptyHint': { kind: 'help', text: 'جرّب كلمة أقصر أو تحقق من الإملاء.' },
+  /* R4-3 (العين الجديدة): the first open with nothing to show — a light
+     guidance line instead of a wordless dark scrim (one line, the field's
+     own placeholder tone). */
+  // search.idleHint حُذف: ف18 (79ج/R2 §7) حذف السطر الإرشادي من الشاشة — المفتاح مات بلا مستخدم.
   'search.error': { kind: 'error', text: 'تعذّر البحث.' },
   'search.applied': { kind: 'badge', text: 'بحث: {query}' },
   'search.resultsCount': { kind: 'screen-reader', text: '{count} نتائج في {screen}' },
+  /* R2-S5 (العين الجديدة): the recents block's own section header — the
+     rows floated nameless under the bar (a «سلمى» row read as a result,
+     not a record), and the row's own remove names WHAT it removes (the
+     old label «امسح البحث» is the field's action, not the row's). */
+  'search.recentTitle': { kind: 'title', text: 'عمليات البحث الأخيرة' },
+  'sr.removeRecent': { kind: 'screen-reader', text: 'إزالة «{text}» من عمليات البحث الأخيرة' },
   'search.in': { kind: 'placeholder', text: 'ابحث في {area}' },
   'lab.h.searchField': { kind: 'title', text: 'بحث داخل قسم' },
   'lab.h.textArea': { kind: 'title', text: 'نص متعدد الأسطر' },
@@ -1216,12 +1426,21 @@ export const arBase = {
   'state.manageForm': { kind: 'badge', text: 'نموذج مانج' },
   'state.fractionFull': { kind: 'badge', text: 'خانات كاملة' },
   'title.checkbox': { kind: 'title', text: 'مربع الاختيار' },
+  'steps-count': { kind: 'screen-reader', text: '{n} خطوات' },
+  'start.stepBrowser': { kind: 'sentence', text: 'افتح متصفحك واكتب العنوان' },
+  'start.stepGoogle': { kind: 'sentence', text: 'اضغط زر Google' },
+  'start.stepEmail': { kind: 'sentence', text: 'اكتب بريدك' },
+  'startCard.selectedSr': { kind: 'screen-reader', text: '{label}. مختار' },
+  'photo.crop.hint': { kind: 'screen-reader', text: 'حرّك الصورة بإصبعك، والأسهم تحرّك، وزرا زائد وناقص يكبّران' },
+  'photo.crop.zoom': { kind: 'screen-reader', text: 'التكبير' },
+  'photo.crop.zoomIn': { kind: 'screen-reader', text: 'كبّر' },
+  'photo.crop.zoomOut': { kind: 'screen-reader', text: 'صغّر' }
+} as const;
 
 // --- Domains (plan B, stage 5): ar-domains.ts, one linking line (PLAN-B) ---
 
 // ---------------------------------------------------------------------------
 
-} as const;
 
 /* The domain dictionary (seven domains, agent-2 private file) joins `ar`
    here — one linking line; its keys become ArKey members and the copy
@@ -1295,8 +1514,14 @@ export const pluralNouns = {
   quotes: { zero: 'لا عروض', one: 'عرض واحد', two: 'عرضان', few: 'عروض', many: 'عرض' },
   results: { zero: 'لا نتائج', one: 'نتيجة واحدة', two: 'نتيجتان', few: 'نتائج', many: 'نتيجة' },
   unread: { zero: 'لا شيء غير مقروء', one: 'غير مقروء واحد', two: 'غير مقروءان', few: 'غير مقروءة', many: 'غير مقروءة' },
+  // micro-r4/1-notifications §2 (دفعة 0.21.0): «الإشعارات، 3 جديدة» —
+  // الجدد منذ آخر فتح، لا غير المقروء.
+  newNotifications: { zero: 'لا جديدة', one: 'واحد جديد', two: 'اثنان جديدان', few: 'جديدة', many: 'جديدة' },
   // MonthGrid (§3.5-7): the counted items of a day in a cell's name.
   dayItems: { zero: 'لا عناصر', one: 'عنصر واحد', two: 'عنصران', few: 'عناصر', many: 'عنصر' },
+  // MICRO-ORDERS-CALENDAR أ5/ج5 (tile): the orders calendar's own count
+  // words — «لا طلبات»، «طلب واحد»، «طلبان»، «3 طلبات»، «11 طلبًا».
+  dayOrders: { zero: 'لا طلبات', one: 'طلب واحد', two: 'طلبان', few: 'طلبات', many: 'طلبًا' },
   // PriceTierBuilder (السوق 2.1.11): the counted tier of the minimum
   // hint «أضف {count} على الأقل» — the dual is the accusative after
   // «أضف» (like movements' genitive after «من», BRIEF 24.8's own note).
@@ -1315,7 +1540,6 @@ export type PluralNoun = keyof typeof pluralNouns;
 export function getMoneyTexts(): MoneyAriaTexts {
   return {
     unit: t('money.unit'),
-    minus: t('money.ariaMinus'),
     dinar: t('money.ariaDinar'),
     fils: t('money.ariaFils'),
     and: t('money.ariaAnd'),
@@ -1325,6 +1549,8 @@ export function getMoneyTexts(): MoneyAriaTexts {
     missing: t('money.ariaMissing'),
     inWord: t('sr.in'),
     outWord: t('sr.out'),
+    transferWord: t('sr.transfer'),
+    belowZero: t('money.ariaBelowZero'),
     hiddenGlyph: t('money.hiddenGlyph'),
     missingGlyph: t('money.missing'),
   };

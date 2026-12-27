@@ -1,0 +1,64 @@
+{
+ "f100": {
+  "rows": [
+   {
+    "rowLabel": "ورشة الياسمين للخياطة",
+    "first": {
+     "top": 541,
+     "height": 56,
+     "width": 292
+    },
+    "name": {
+     "top": 541,
+     "height": 24,
+     "left": 49,
+     "right": 341,
+     "clientW": 292,
+     "scrollW": 292,
+     "truncated": false
+    },
+    "firstLineFreeTail": 0,
+    "badge": {
+     "top": 573,
+     "height": 24,
+     "left": 187,
+     "right": 341,
+     "text": "بانتظار موافقته على السعر",
+     "belowName": true
+    },
+    "nameWrapped": true
+   }
+  ]
+ },
+ "f200": {
+  "rows": [
+   {
+    "rowLabel": "ورشة الياسمين للخياطة",
+    "first": {
+     "top": 534,
+     "height": 88,
+     "width": 292
+    },
+    "name": {
+     "top": 534,
+     "height": 48,
+     "left": 49,
+     "right": 341,
+     "clientW": 292,
+     "scrollW": 292,
+     "truncated": false
+    },
+    "firstLineFreeTail": 0,
+    "badge": {
+     "top": 590,
+     "height": 32,
+     "left": 181,
+     "right": 341,
+     "text": "بانتظار موافقته على السعر",
+     "belowName": true
+    },
+    "nameWrapped": true
+   }
+  ]
+ }
+}

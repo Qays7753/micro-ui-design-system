@@ -160,7 +160,7 @@ function partToNode(part: string | InsightSentencePart): React.ReactNode {
   return (
     <>
       {part.label ? `${part.label} ` : ''}
-      <Money value={part.money} />
+      <Money value={part.money} direction={part.direction} />
     </>
   );
 }

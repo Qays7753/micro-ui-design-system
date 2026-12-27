@@ -142,4 +142,27 @@ describe('ActionBar (BRIEF 9.2, 23.16, 27.3/27.4)', () => {
     expect(ActionBarStates).toContain('loading');
     expect(ActionBarStates).toContain('disabled');
   });
+
+  it('أدواتي §1.2-1: emphasis=secondary swaps the ONE action button to the secondary variant, everything else unchanged', () => {
+    const { container } = render(
+      <ActionBar label={PRIMARY} onPress={() => {}} emphasis="secondary" />,
+    );
+    // exactly ONE action button — no primary variant anywhere, the
+    // secondary variant instead (brand-selected-bg + brand-anchor ink:
+    // the live profit line above it is the bar's hero, «احفظ الحساب»
+    // recedes).
+    expect(container.querySelectorAll('button').length).toBe(1);
+    expect(container.querySelector('.mds-button--primary')).toBeNull();
+    const action = container.querySelector('.mds-action-bar-primary') as HTMLElement;
+    expect(action.className).toContain('mds-button--secondary');
+    // the 23.20 fill rule still applies to the SAME class
+    const css = readFileSync(join(__dirname, 'ActionBar.css'), 'utf8');
+    expect(css).toContain('.mds-action-bar-primary');
+  });
+
+  it('emphasis defaults to primary — the default bar stays untouched', () => {
+    const { container } = render(<ActionBar label={PRIMARY} onPress={() => {}} />);
+    const action = container.querySelector('.mds-action-bar-primary') as HTMLElement;
+    expect(action.className).toContain('mds-button--primary');
+  });
 });

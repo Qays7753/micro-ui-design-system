@@ -2,21 +2,24 @@
  * LedgerRow.types.ts — props of the manage ledger row (MANAGE-SPECS 2.7).
  */
 import type { HTMLAttributes, ReactNode, Ref } from 'react';
-import type { MoneyInput } from '../../lib/format-money';
+import type { MoneyDirection, MoneyInput } from '../../lib/format-money';
 
 /** ن-خ5: one caption part — plain text or a Money fragment. */
 export interface LedgerCaptionPart {
   readonly money: MoneyInput;
   readonly label?: string;
-  readonly mode?: 'compact' | 'detailed';
 }
 
-/** The amount object (3.1): value + direction + muted. */
+/** The amount object (3.1 + القرار 85 توضيح 2): value + direction + muted. */
 export interface LedgerAmount {
   /** The amount («25.000 د»). */
   readonly value: MoneyInput;
-  /** none · in · out — the sign and the color (3.1). */
-  readonly direction: 'none' | 'in' | 'out';
+  /** The unified meaning (القرار 85): none keeps the value's own sign
+   *  (below zero → «−» red); in/out/transfer/loss render the magnitude
+   *  UNSIGNED in the meaning's color, and in/out/transfer lead the row
+   *  with their circle (§3 — loss carries no circle: its word
+   *  «خسارتك» is the label). */
+  readonly direction: 'none' | MoneyDirection;
   /** The cancelled/reversal muted look (text-secondary, sign kept). */
   readonly muted?: boolean;
 }

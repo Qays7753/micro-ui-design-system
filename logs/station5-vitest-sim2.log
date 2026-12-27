@@ -1,0 +1,733 @@
+
+ RUN  v5.1.2 /home/z/my-project/micro-ui-design-system/ds/sim
+
+stderr | src/screens/delivery-day.test.tsx > المجموعة 4 — يوم التوصيل على نموذج 3.3 > ر-ص1: الدليل يعرض المستقبِلين، وضغط البطاقة يفتح ملف السائق (O-04)
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > المجموعة 4 — يوم التوصيل على نموذج 3.3 > ر-ص1: الدليل يعرض المستقبِلين، وضغط البطاقة يفتح ملف السائق (O-04)
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > المجموعة 4 — يوم التوصيل على نموذج 3.3 > ر-ص1: الدليل يعرض المستقبِلين، وضغط البطاقة يفتح ملف السائق (O-04)
+In HTML, <div> cannot be a descendant of <p>.
+This will cause a hydration error.
+
+  ...
+    <Shell>
+      <AmountVisibilityProvider hidden={false}>
+        <div className="sim-app si..." style={{}} data-sim-app="ready" data-sim-font={undefined} ...>
+          <SymbolArrivalGate>
+          <main className="sim-shell-..." data-sim-screen="driverFile">
+            <ScreenPresence screenKey="driverFile" navKind="forward" labScale={1}>
+              <div className="sim-screen...">
+                <div>
+                <div className="sim-screen..." data-ds-screen="enter-forward">
+                  <ScreenRouter>
+                    <DriverFileScreen>
+                      <div className="sim-screen" data-sim-screen-body="driverFile">
+                        <ContextBar>
+                        <div className="sim-screen...">
+                          <DriverFileBody driver={{id:"D-1042", ...}}>
+                            <div className="sim-entity...">
+                              <EntityMark>
+                              <div className="sim-entity...">
+                                <p>
+>                               <p className="sim-entity-header__rating">
+                                  <RatingStars mode="display" value={4.8}>
+>                                   <div
+>                                     ref={undefined}
+>                                     id={undefined}
+>                                     style={undefined}
+>                                     className="mds-rating-stars mds-rating-stars--display"
+>                                     data-ds-check="rating-stars"
+>                                     role="img"
+>                                     aria-label="4.8 من 5"
+>                                   >
+                                  ...
+                                ...
+                            ...
+          ...
+        ...
+
+<p> cannot contain a nested <div>.
+See this log for the ancestor stack trace.
+
+stderr | src/screens/delivery-day.test.tsx > المجموعة 4 — يوم التوصيل على نموذج 3.3 > ر-ص1: نموذج الحجز من ملف السائق — شاشة عمق بثلاث خطوات (P9.1/القرار 28) حتى راجع الطلب
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > المجموعة 4 — يوم التوصيل على نموذج 3.3 > ر-ص1: نموذج الحجز من ملف السائق — شاشة عمق بثلاث خطوات (P9.1/القرار 28) حتى راجع الطلب
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > المجموعة 4 — يوم التوصيل على نموذج 3.3 > ر-ص2 (قرار 34): «وافق» في حجوزاتي يفتح ورقة تأكيد تسمي المبلغ، وبها يقبل سعر 3.5 د — الحجز يصير مؤكدًا (ص2→ص4)
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > المجموعة 4 — يوم التوصيل على نموذج 3.3 > ر-ص2 (قرار 34): «وافق» في حجوزاتي يفتح ورقة تأكيد تسمي المبلغ، وبها يقبل سعر 3.5 د — الحجز يصير مؤكدًا (ص2→ص4)
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > المجموعة 4 — يوم التوصيل على نموذج 3.3 > ر-ص2 (قرار 34): «وافق» في حجوزاتي يفتح ورقة تأكيد تسمي المبلغ، وبها يقبل سعر 3.5 د — الحجز يصير مؤكدًا (ص2→ص4)
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > المجموعة 4 — يوم التوصيل على نموذج 3.3 > ر-ص3 (قرار 34): «كل شيء سليم» فوري وToast «تراجع» يعيد الصف في مكانه، ثم التقييم يبقى
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > المجموعة 4 — يوم التوصيل على نموذج 3.3 > ر-ص3 (قرار 34): «كل شيء سليم» فوري وToast «تراجع» يعيد الصف في مكانه، ثم التقييم يبقى
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > المجموعة 4 — يوم التوصيل على نموذج 3.3 > ر-ص3 (قرار 34): «كل شيء سليم» فوري وToast «تراجع» يعيد الصف في مكانه، ثم التقييم يبقى
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > المجموعة 4 — يوم التوصيل على نموذج 3.3 > ر-ص3 (قرار 34): «كل شيء سليم» فوري وToast «تراجع» يعيد الصف في مكانه، ثم التقييم يبقى
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > المجموعة 4 — يوم التوصيل على نموذج 3.3 > ر-ص3 (قرار 34): «كل شيء سليم» فوري وToast «تراجع» يعيد الصف في مكانه، ثم التقييم يبقى
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > المجموعة 4 — يوم التوصيل على نموذج 3.3 > ر-ص12 (قرار 34): «استلمت» في حجوزاتي فوري وToast «تراجع» يعيد صفه
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > المجموعة 4 — يوم التوصيل على نموذج 3.3 > ر-ص12 (قرار 34): «استلمت» في حجوزاتي فوري وToast «تراجع» يعيد صفه
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > المجموعة 4 — يوم التوصيل على نموذج 3.3 > ر-ص12 (قرار 34): «استلمت» في حجوزاتي فوري وToast «تراجع» يعيد صفه
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > S-توصيل — خلايا الفلاتر (الملحق ب: ب1/ب5/ب6 — بدل ورقة O-02 الموحدة) > كل خلية تفتح قائمتها وحدها: المحافظات 13 واليوم 8 مفرداً والسيارة 7، والاختيار يغلق ويحدّث فوراً، وامسح الكل عند فلترين
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > S-توصيل — خلايا الفلاتر (الملحق ب: ب1/ب5/ب6 — بدل ورقة O-02 الموحدة) > كل خلية تفتح قائمتها وحدها: المحافظات 13 واليوم 8 مفرداً والسيارة 7، والاختيار يغلق ويحدّث فوراً، وامسح الكل عند فلترين
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > S-توصيل — خلايا الفلاتر (الملحق ب: ب1/ب5/ب6 — بدل ورقة O-02 الموحدة) > «المفضلون» رقاقة تبديل في سطر النتيجة: تشغيلها يقصّ الدليل إلى المفضلين
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > S-توصيل — خلايا الفلاتر (الملحق ب: ب1/ب5/ب6 — بدل ورقة O-02 الموحدة) > «المفضلون» رقاقة تبديل في سطر النتيجة: تشغيلها يقصّ الدليل إلى المفضلين
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > S-توصيل — O-06 وO-16 > O-16: مفتاح إيقاف حجز التوصيل — الشريط في الدليل وحجوزاتي، وزر الحجز معطل بنصه
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > S-توصيل — O-06 وO-16 > O-16: مفتاح إيقاف حجز التوصيل — الشريط في الدليل وحجوزاتي، وزر الحجز معطل بنصه
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/delivery-day.test.tsx > S-توصيل — O-06 وO-16 > O-16: مفتاح إيقاف حجز التوصيل — الشريط في الدليل وحجوزاتي، وزر الحجز معطل بنصه
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+ ✓ src/screens/delivery-day.test.tsx (12 tests) 9359ms
+   ✓ المجموعة 4 — يوم التوصيل على نموذج 3.3 (6)
+     ✓ ر-ص1: الدليل يعرض المستقبِلين، وضغط البطاقة يفتح ملف السائق (O-04) 665ms
+     ✓ ر-ص1: نموذج الحجز من ملف السائق — شاشة عمق بثلاث خطوات (P9.1/القرار 28) حتى راجع الطلب 963ms
+     ✓ ر-ص2 (قرار 34): «وافق» في حجوزاتي يفتح ورقة تأكيد تسمي المبلغ، وبها يقبل سعر 3.5 د — الحجز يصير مؤكدًا (ص2→ص4) 499ms
+     ✓ ر-ص3 (قرار 34): «كل شيء سليم» فوري وToast «تراجع» يعيد الصف في مكانه، ثم التقييم يبقى 819ms
+     ✓ ر-ص12 (قرار 34): «استلمت» في حجوزاتي فوري وToast «تراجع» يعيد صفه 602ms
+     ✓ ر-س3/ر-س4: السائق يوافق على الطلب الجديد بوقت جلب — ثم يستلم ويسلّم (س1→س3→س5) 1041ms
+   ✓ S-توصيل — O-14 ووضع الاختيار في الدليل (2)
+     ✓ ر-ص10/O-14: «احجز توصيلاً» على طلب مانج يفتح ورقة الاختيار بقسميها، واختيار سائق يفتح النموذج معبّأ الاسم والعنوان بلا مبلغ (§0.6) 528ms
+     ✓ O-14 «كل السائقين»: الدليل بوضع الاختيار بلافتته، والبطاقة تختار (لا تفتح الملف)، والاختيار يفتح النموذج بسياق الطلب 587ms
+   ✓ S-توصيل — خلايا الفلاتر (الملحق ب: ب1/ب5/ب6 — بدل ورقة O-02 الموحدة) (2)
+     ✓ كل خلية تفتح قائمتها وحدها: المحافظات 13 واليوم 8 مفرداً والسيارة 7، والاختيار يغلق ويحدّث فوراً، وامسح الكل عند فلترين 1034ms
+     ✓ «المفضلون» رقاقة تبديل في سطر النتيجة: تشغيلها يقصّ الدليل إلى المفضلين 419ms
+   ✓ S-توصيل — O-06 وO-16 (2)
+     ✓ O-06: موقع مشروع الريف ناقص — الإرسال يفتح «نحتاج بعض المعلومات»، والحفظ يعبّئ المسودة ويكمل إلى O-07 ولا يُسأل ثانية 1145ms
+     ✓ O-16: مفتاح إيقاف حجز التوصيل — الشريط في الدليل وحجوزاتي، وزر الحجز معطل بنصه 1056ms
+stderr | src/screens/barSearch.test.tsx > S3 — بحث مربع الشريط (K1.3) في المحاكاة > الصفحة التي لا بحث فيها: لا بحث في شريطها — دليل السائقين (O-01) مربعه عنوان عارٍ لا زر
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/barSearch.test.tsx > S3 — بحث مربع الشريط (K1.3) في المحاكاة > الصفحة التي لا بحث فيها: لا بحث في شريطها — دليل السائقين (O-01) مربعه عنوان عارٍ لا زر
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+ ✓ src/screens/barSearch.test.tsx (13 tests) 8205ms
+   ✓ S3 — بحث مربع الشريط (K1.3) في المحاكاة (7)
+     ✓ الضغط على المربع يفتح البحث في الصفحة نفسها: الحقل بالاسم، والكتابة تعرض النتائج الحية، والمطابق بوزن 600 763ms
+     ✓ لا نتائج: حالة empty بلغة المكتبة — «لا نتائج لـ«…» في السوق.» 566ms
+     ✓ الاعتماد يفلتر الشاشة ويسطر «بحث: …»، والمسح من السطر يعيدها كاملة، ومغادرة الشاشة تمسح البحث 1368ms
+     ✓ الكتابة بلا اعتماد ثم الخروج = إلغاء: لا فلترة صامتة تخفي البيانات 358ms
+     ✓ الصفحة التي لا بحث فيها: لا بحث في شريطها — دليل السائقين (O-01) مربعه عنوان عارٍ لا زر 337ms
+     ✓ عمليات البحث الأخيرة على الجهاز: لكل شاشة، تُحفظ بالاعتماد، و× لكل صف، و«امسح الكل» (قرار 62) 845ms
+   ✓ S3 — السائق والمراجع (21.1 عموداهما) (6)
+     ✓ السائق «الطلبات»: النتائج الحية بالمستلم (21.1: رقم الحجز أو المشروع أو المستلم)، والاعتماد يفلتر ويُسطر، والمسح يعيد 819ms
+     ✓ السائق «عملي» و«سجلّي»: الاعتماد برقم الحجز يفلترهما بالنص المشترك نفسه 1207ms
+     ✓ المراجع «المراجعة»: الاعتماد بعنوان الإعلان يفلتر الطابور، والمسح يعيده 564ms
+     ✓ المراجع «البلاغات»: الاعتماد بعنوان الإعلان المبلَّغ عنه يفلتر البلاغات 558ms
+     ✓ المراجع «السائقون»: لا SearchField في المحتوى (L8/القرار 27)، والاعتماد بالاسم يفلتر الدليل (21.1: الاسم أو الهاتف أو اللوحة أو الرقم) 636ms
+ ✓ src/screens/orders-day.test.tsx (9 tests) 7865ms
+   ✓ جولة المستخدم — الطلبات تعمل من أولها لآخرها (9)
+     ✓ بند 1 + المجموعة 2: التقويم الافتراضي بشبكة المربعات، وبلاطة التبديل نفس الشاشة، ورجوع أندرويد يعود للقائمة 969ms
+     ✓ المجموعة 2: اختيار يوم من الشبكة يبدّل طلبات اليوم المحدد تحتها بلا تمرير تلقائي، وسطر اليوم الفارغ وحده 1107ms
+     ✓ ر3.1: طلب جديد لسلمى 45 د غدًا 4:00 م بحالة مؤكد 1089ms
+     ✓ الوقت منتقي لا كتابة: م + 4 + 00 تصير 16:00، ولا خطأ وقت ممكن 973ms
+     ✓ الحفظ معطّل بلا عميل، والموعد يصل معبأ باليوم المحدد (K3.3)، والسبب مكتوب 1817ms
+     ✓ ر3.3: تسليم طلب 1175 من ورقته — حالته صارت «مُسلّم – بانتظار الدفع» وتظهر بأجندة يومها بشارة الحالة 452ms
+     ✓ اعتماد طلب «يحتاج مراجعة» (1203) يرفع العلم ويبقى مجدولًا في يومه 553ms
+     ✓ ورقة الطلب تحمل بياناته كاملة (السعر، الموعد، الحالة، الارتباط) 375ms
+     ✓ ا-12: طلبا حلويات بيت الريف يظهران بعد التبديل وطلبا ياسمين يختفيان 527ms
+ ✓ src/screens/supplier/supplier-day.test.tsx (4 tests) 5183ms
+   ✓ جولة المورد — محرر S-05 ونشره (4)
+     ✓ S-05: ثلاث خطوات — «التالي» لا يعبر الناقص، وبعد إكمالها المعاينة والنشر الفوري للموثوق 2103ms
+     ✓ S-05: «احفظ كمسودة» بلا تحقيق — إلى تبويب «مسودات» بآخر تعديل 597ms
+     ✓ M-08 picker: الضغط على المنطقة يختار ويغلق ويكتب الموقع في المسودة (المنطقة إلزامية) 2038ms
+     ✓ S-02: «تحديث سريع» من صف المنشور يفتح ورقته بسعر الإعلان ويحفظ فوراً 443ms
+stderr | src/screens/screens.test.tsx > SA7أ — the owner screens (§5.1) > التوصيل (المجموعة 4): حجوزاتي أولًا بأفعالها الثلاثة، والدليل شاشة فرعية بخلاياه (ب2/ب1)
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/screens.test.tsx > SA7أ — the owner screens (§5.1) > التوصيل (المجموعة 4): حجوزاتي أولًا بأفعالها الثلاثة، والدليل شاشة فرعية بخلاياه (ب2/ب1)
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+ ✓ src/screens/screens.test.tsx (11 tests) 5084ms
+   ✓ SA7أ — the owner screens (§5.1) (11)
+     ✓ مشروعي الآن (MAIN-SCREENS-1.1 — النصف العلوي الموحد + و-1): بطل مبيعات اليوم وشبكة الأربع و«بيع» مميزة، ورصيدك بالمقياس، و«يحتاجك» حتى 3 بترتيبه، وبلا بلاطات (ق2)، والمتأخرة قبل اليوم والغد (ق3) 451ms
+     ✓ المالية: the hero with the live total and diff, the draft row, the markers at the batch-2 places 731ms
+     ✓ الطلبات: المجموعة 2 — التقويم الافتراضي (شبكة المربعات واليوم المحدد تحته)، وبلاطة التبديل، والقائمة أجندة من اليوم 1130ms
+     ✓ التوصيل (المجموعة 4): حجوزاتي أولًا بأفعالها الثلاثة، والدليل شاشة فرعية بخلاياه (ب2/ب1) 360ms
+     ✓ السوق (مواصفة السوق M-01): الأفعال الثلاثة والفلاتر السريعة والأقسام بصفين والشبكة، وبحث المربع يفلتر 688ms
+     ✓ M-03/M-05: خلية «يوصّل إلى» تفتح ورقة الفلتر — مربعات مكتبية بعدادات والصفرية معطلة آخراً وزر «عرض N» يطبق 1236ms
+     ✓ المجموعة 3: لوحة الحساب (مربع الحساب وحده) — مشاريع المالك وإخفاء المبالغ والإعدادات والخروج والإصدار 477ms
+stderr | src/screens/driver/driver.test.tsx > D-05 (خطة 1.3): طلبان في مجموعة واحدة — صف أفعال بزر «وافق على الكل» وحده يفتح D-07، ورأس المجموعة بلا ضغط
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/driver/driver.test.tsx > D-05 (خطة 1.3): طلبان في مجموعة واحدة — صف أفعال بزر «وافق على الكل» وحده يفتح D-07، ورأس المجموعة بلا ضغط
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/driver/driver.test.tsx > D-05 (خطة 1.3): طلبان في مجموعة واحدة — صف أفعال بزر «وافق على الكل» وحده يفتح D-07، ورأس المجموعة بلا ضغط
+In HTML, <div> cannot be a descendant of <p>.
+This will cause a hydration error.
+
+  ...
+    <Shell>
+      <AmountVisibilityProvider hidden={false}>
+        <div className="sim-app si..." style={{}} data-sim-app="ready" data-sim-font={undefined} ...>
+          <SymbolArrivalGate>
+          <main className="sim-shell-..." data-sim-screen="driverFile">
+            <ScreenPresence screenKey="driverFile" navKind="forward" labScale={1}>
+              <div className="sim-screen...">
+                <div>
+                <div className="sim-screen..." data-ds-screen="enter-forward">
+                  <ScreenRouter>
+                    <DriverFileScreen>
+                      <div className="sim-screen" data-sim-screen-body="driverFile">
+                        <ContextBar>
+                        <div className="sim-screen...">
+                          <DriverFileBody driver={{id:"D-1042", ...}}>
+                            <div className="sim-entity...">
+                              <EntityMark>
+                              <div className="sim-entity...">
+                                <p>
+>                               <p className="sim-entity-header__rating">
+                                  <RatingStars mode="display" value={4.8}>
+>                                   <div
+>                                     ref={undefined}
+>                                     id={undefined}
+>                                     style={undefined}
+>                                     className="mds-rating-stars mds-rating-stars--display"
+>                                     data-ds-check="rating-stars"
+>                                     role="img"
+>                                     aria-label="4.8 من 5"
+>                                   >
+                                  ...
+                                ...
+                            ...
+          ...
+        ...
+
+<p> cannot contain a nested <div>.
+See this log for the ancestor stack trace.
+
+stderr | src/screens/driver/driver.test.tsx > D-05 (خطة 1.3): طلبان في مجموعة واحدة — صف أفعال بزر «وافق على الكل» وحده يفتح D-07، ورأس المجموعة بلا ضغط
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/driver/driver.test.tsx > D-05 (خطة 1.3): طلبان في مجموعة واحدة — صف أفعال بزر «وافق على الكل» وحده يفتح D-07، ورأس المجموعة بلا ضغط
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+ ✓ src/screens/driver/driver.test.tsx (7 tests) 4975ms
+   ✓ المجموعة 4 — واجهة السائق (الجزء 9) (5)
+     ✓ D-06: تفاصيل الطلب الجديد — بطاقة س1 بزرّيها «وافق» و«اعتذر»، وقسم المشروع، والمسار 352ms
+     ✓ D-11 سجلّي: التقييم والأجزاء الثلاثة، وD-13 ملفي: الحالة والاستقبال 312ms
+     ✓ D-13: إيقاف الاستقبال بالتأكيد ثم استئنافه — والشريط المثبت يظهر 793ms
+   ✓ D-05 (خطة 1.3): طلبان في مجموعة واحدة — صف أفعال بزر «وافق على الكل» وحده يفتح D-07، ورأس المجموعة بلا ضغط 1817ms
+   ✓ D-03/D-04 (إصلاح الأسلاك): بعد الإرسال المقدمة تعرض الحالة، والقبول يفتح «مرحباً بك» بمهام أول يوم — كانت D-04 بلا طريق إليها 1158ms
+stderr | src/screens/finance-day.test.tsx > جولة المستخدم — المالية تعمل من أولها لآخرها > ر2.1: تسجيل حركة داخل 145.750 في حساب من سلمى الحوراني
+Encountered two children with the same key, `مؤسسة الخطيب للأقمشة والأستك`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `سلمى الحوراني`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `أبو محمد (بقالة النور)`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `مؤسسة الخطيب للأقمشة والأستك`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `رنا العبادي`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `خالد الزعبي`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/finance-day.test.tsx > جولة المستخدم — المالية تعمل من أولها لآخرها > ر2.1: تسجيل حركة داخل 145.750 في حساب من سلمى الحوراني
+Encountered two children with the same key, `مؤسسة الخطيب للأقمشة والأستك`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `سلمى الحوراني`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `أبو محمد (بقالة النور)`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `مؤسسة الخطيب للأقمشة والأستك`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `رنا العبادي`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `خالد الزعبي`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/finance-day.test.tsx > جولة المستخدم — المالية تعمل من أولها لآخرها > ر2.1: تسجيل حركة داخل 145.750 في حساب من سلمى الحوراني
+Encountered two children with the same key, `سلمى الحوراني`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/finance-day.test.tsx > جولة المستخدم — المالية تعمل من أولها لآخرها > ر2.1: تسجيل حركة داخل 145.750 في حساب من سلمى الحوراني
+Encountered two children with the same key, `سلمى الحوراني`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+ ✓ src/screens/finance-day.test.tsx (7 tests) 5060ms
+   ✓ جولة المستخدم — المالية تعمل من أولها لآخرها (7)
+     ✓ ر2.1: تسجيل حركة داخل 145.750 في حساب من سلمى الحوراني 1180ms
+     ✓ ر2.2: تحويل 45 من نقد إلى حساب — ومن وإلى لا يكونان الصندوق نفسه 1060ms
+     ✓ الحفظ معطّل بلا نوع أو مبلغ، والسبب مكتوب للمستخدم 379ms
+     ✓ ر2.3: تحصيل على د1 — المبلغ الأكبر يُرفض برسالة المواصفة، والصحيح يُحصّل 614ms
+     ✓ ورقة الصندوق تحمل رصيده وحركاته، والمسودة تُجاهل من ورقتها 463ms
+     ✓ حفظ المسودة من ورقتها يرفعها للحركات (س6) 1159ms
+Not implemented: Window's open() method
+Not implemented: Window's open() method
+ ✓ src/screens/market/m15-reached.test.tsx (2 tests) 4532ms
+   ✓ M-15 — هل وصلت للمورد؟ (2)
+     ✓ قبل الثلاثين ثانية: عودة التطبيق لا تفتح السؤال 2338ms
+     ✓ بعد الثلاثين ثانية: العودة تفتح السؤال فوق أي شاشة — و«نعم» تغلق — ومرة واحدة لكل إعلان في اليوم 2192ms
+stderr | src/screens/common/common.test.tsx > S-مراجع — الشاشات المشتركة (خطة 1.4) > G-01/V-04: الزائر ينشئ حسابًا فيختار استعماله ويبني مشروعه بسرعة
+In HTML, <div> cannot be a descendant of <p>.
+This will cause a hydration error.
+
+  ...
+    <div className="sim-app si..." style={{}} data-sim-app="ready" data-sim-font={undefined} data-sim-dev-bar={undefined}>
+      <SymbolArrivalGate>
+      <main className="sim-shell-..." data-sim-screen="market">
+        <ScreenPresence screenKey="market" navKind="tab" labScale={1}>
+          <div className="sim-screen...">
+            <div className="sim-screen..." data-ds-screen="idle">
+              <ScreenRouter>
+                <GuestMarket>
+                  <GuestShell className="sim-screen..." data-sim-screen-body="market">
+                    <div ref={undefined} id={undefined} style={undefined} className="mds-guest-..." ...>
+                      <header>
+                      <div className="mds-guest-..." ref={{...}}>
+                        <h1>
+                        <div>
+                        <div>
+                        <GuestDelivery>
+                          <DriverFileBody driver={{id:"D-1042", ...}} guest={true}>
+                            <div className="sim-entity...">
+                              <EntityMark>
+                              <div className="sim-entity...">
+                                <p>
+>                               <p className="sim-entity-header__rating">
+                                  <RatingStars mode="display" value={4.8}>
+>                                   <div
+>                                     ref={undefined}
+>                                     id={undefined}
+>                                     style={undefined}
+>                                     className="mds-rating-stars mds-rating-stars--display"
+>                                     data-ds-check="rating-stars"
+>                                     role="img"
+>                                     aria-label="4.8 من 5"
+>                                   >
+                                  ...
+                                ...
+                            ...
+      ...
+    ...
+
+<p> cannot contain a nested <div>.
+See this log for the ancestor stack trace.
+
+stderr | src/screens/common/common.test.tsx > S-مراجع — الشاشات المشتركة (خطة 1.4) > G-02: نص المسؤولية عند أول «راجع الطلب» ثم لا يتكرر
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+stderr | src/screens/common/common.test.tsx > S-مراجع — الشاشات المشتركة (خطة 1.4) > G-02: نص المسؤولية عند أول «راجع الطلب» ثم لا يتكرر
+Encountered two children with the same key, `عمر الزعبي-8:45 ص`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `عمر الزعبي-3:00 م`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+ ✓ src/screens/common/common.test.tsx (4 tests) 4142ms
+   ✓ S-مراجع — الشاشات المشتركة (خطة 1.4) (4)
+     ✓ G-01/V-04: الزائر ينشئ حسابًا فيختار استعماله ويبني مشروعه بسرعة 1016ms
+     ✓ G-02: نص المسؤولية عند أول «راجع الطلب» ثم لا يتكرر 998ms
+     ✓ G-05: من لوحة الحساب إلى «جرّب الإشعار» بإشعار حقيقي يصل المركز 376ms
+     ✓ G-06/G-07: البلاغ يسجل لدى الإدارة — وبلا اتصال يفشل ويبقى بأعد المحاولة 1750ms
+ ✓ src/screens/account-panel.test.tsx (5 tests) 4098ms
+   ✓ المجموعة 3 — لوحة الحساب (MAIN-SCREENS §5) (5)
+     ✓ رجوع أندرويد (popstate) يغلق اللوحة 926ms
+     ✓ علامة المالك تفتح ورقة الصورة (صوّر الآن/اختر من الهاتف/احذف الصورة)، والسائق لا ورقة رفع له — تحريرها في D-16 (خطة 1.3) 999ms
+     ✓ سجّل الخروج يعيد شاشة الأدوار والبيانات تبقى (غيّر الدور يعيدها) 892ms
+     ✓ الإشعارات في السريعة تقود إلى شاشة G-05 نفسها وتغلق اللوحة مع دخول الصفحة معًا 1052ms
+ ✓ src/screens/reviewer/admin-day.test.tsx (3 tests) 3100ms
+   ✓ جولة الإدارة — S-مراجع (خطة 1.5) (3)
+     ✓ A-08→A-09: الحجز لدى الإدارة يُغلق بورقته بترتيبها وقراره يصل الطرفين 930ms
+     ✓ A-11→A-06/A-16: الإشارات تفتح السجل، والتنبيه يصل، والتجاهل يخرج الطرف 1033ms
+     ✓ A-15: المشروع من البحث — معلوماته وحجوزاته وإيقاف حجز التوصيل بفحصه 1135ms
+ ✓ src/screens/reviewer/reviewer-day.test.tsx (5 tests) 2703ms
+   ✓ جولة المستخدم — المراجع يبتّ في كل شيء (5)
+     ✓ ر6.1: ع8 معتمد بعد تأشير البنود السبعة واتصال التحقق — والزر معطّل قبلهما بسببه 753ms
+     ✓ ر6.2: ع3 مرفوض بسبب جاهز غير فارغ 514ms
+     ✓ تعديل ع4: اعتماد التعديل يجعل 2.750 المنشور 374ms
+     ✓ البلاغات: أبقِ العرض يمحو البلاغات، وأوقف العرض يخفيه من السوق 374ms
+     ✓ ر6.3: يزن معتمد بعد رؤية حقوله ووثائقه الثلاث — من A-01 إلى A-03 685ms
+ ✓ src/screens/ask-day.test.tsx (8 tests) 2343ms
+   ✓ جولة المستخدم — اسأل مايكرو (K2 كاملة) (8)
+     ✓ K2.4: المحادثة الفارغة — الترحيب واقتراحات الدور 347ms
+     ✓ إخفاء المبالغ يسري على الأجوبة 449ms
+ ✓ src/screens/settings-day.test.tsx (5 tests) 2155ms
+   ✓ صفحات الإعدادات الثلاث (ACCOUNT-PANEL-1.0 §6) (5)
+     ✓ لوحة الحساب تحمل صفوف الإعدادات الثلاثة وتفتح صفحة المشروع (P-11) 495ms
+     ✓ P-11: الاسم الإلزامي — الخطأ «أدخل الاسم»، و«حفظ» يظهر مع التغيير 392ms
+     ✓ إعدادات التطبيق: التثبيت وحول Micro والإشعارات 431ms
+     ✓ إعدادات الحساب: الحذف بخطوتين (ConfirmSheet) ثم العودة لشاشة الأدوار 476ms
+     ✓ زر الرجوع يعيد إلى الشاشة التي جاءت منها (ح09) 359ms
+ ✓ src/App.test.tsx (4 tests) 1869ms
+   ✓ App (the SA6 shell) (4)
+     ✓ م4: the dev bar is hidden by default in the experience — the panel key alone shows it 901ms
+     ✓ the version badge (below the roles screen only, م4) opens the panel on a long press (decision 4) 674ms
+ ✓ src/screens/reviewer/reviewer.test.tsx (5 tests) 1735ms
+   ✓ SA7د — the reviewer screens (§5.1) (5)
+     ✓ المراجعة: the queue oldest-first — real rows that open the decision sheets 339ms
+     ✓ السائقون (A-05): كل السائقين بالدليل — الصف يفتح سجل السائق (A-06) 568ms
+     ✓ A-02/A-03: يزن — من «طلبات السائقين» إلى مراجعته بوثائقه وقرارها 375ms
+ ✓ src/screens/supplier/supplier.test.tsx (4 tests) 1586ms
+   ✓ SA7ج — المورد في مواصفة السوق (S-01) (4)
+     ✓ إعلاناتي: التبويبات الخمسة بأعدادها وصفوفه بشاراتها وأزرارها السريعة (قرار 11) 554ms
+     ✓ «أضف إعلاناً» يفتح محرر S-05 بثلاث خطوات (القرار 10)، والصور أولاً 536ms
+ ✓ src/motion/MotionLab.test.tsx (8 tests) 1133ms
+   ✓ مختبر الحركة (§10) (5)
+     ✓ ح06 — شغّل الإغلاق يفتح الورقة ثم يغلقها تلقائيًا بعد دخولها 556ms
+ ✓ src/screens/market/guest.test.tsx (4 tests) 1006ms
+   ✓ SA7هـ — the visitor market (مواصفة السوق) (4)
+     ✓ الحفظ قبل الدخول يفتح ورقة الدخول (M-12) ثم ينفذ الفعل بعده 326ms
+ ✓ src/screens/guestSubBar.test.tsx (1 test) 911ms
+   ✓ البند 127 — الشريط الفرعي للزائر (القرار 35) (1)
+     ✓ الزائر في M-09 بلا إشعارات وبلا «اسأل»، والمالك في الشاشة نفسها معه الزران 910ms
+ ✓ src/screens/notifications-day.test.tsx (3 tests) 894ms
+   ✓ جولة المستخدم — الجرس يقرأ (3)
+     ✓ جرس المالك: 5 إشعارات بنصوصها، وغير المقروء بنقطة، والضغط يفتح الكائن 505ms
+ ✓ src/whatsNew.test.tsx (6 tests) 421ms
+ ✓ src/motion/MotionProvider.test.tsx (12 tests) 307ms
+ ✓ src/ask/AskScreen.test.tsx (7 tests) 298ms
+ ✓ src/motion/sheetMotionBridge.test.tsx (10 tests) 205ms
+ ✓ src/motion/m8.test.tsx (9 tests) 222ms
+ ✓ src/motion/m9.test.tsx (8 tests) 193ms
+ ✓ src/motion/useEdgeBack.test.tsx (8 tests) 97ms
+ ✓ src/motion/m11.test.tsx (9 tests) 95ms
+ ✓ src/motion/saveButton.test.tsx (4 tests) 97ms
+ ✓ src/motion/m11d.test.tsx (7 tests) 74ms
+ ✓ src/motion/m11c.test.tsx (6 tests) 84ms
+ ✓ src/motion/screenPresence.test.tsx (4 tests) 79ms
+ ✓ src/motion/m12.test.tsx (6 tests) 86ms
+ ✓ src/screens/reportToast.test.tsx (1 test) 85ms
+ ✓ src/motion/inviteGate.test.tsx (5 tests) 66ms
+ ✓ src/state/store.test.tsx (2 tests) 47ms
+ ✓ src/motion/valueSwap.test.tsx (7 tests) 54ms
+ ✓ src/motion/m11b.test.tsx (4 tests) 44ms
+ ✓ src/motion/useOpenedMark.test.tsx (4 tests) 32ms
+ ✓ src/motion/useKeyboardOffset.test.tsx (6 tests) 39ms
+ ✓ src/motion/motionMath.test.ts (9 tests) 39ms
+ ✓ src/ask/ask.test.ts (37 tests) 36ms
+ ✓ src/data/bookings.test.ts (63 tests) 38ms
+ ✓ src/motion/landed.test.tsx (5 tests) 30ms
+ ✓ src/state/reducer.test.ts (48 tests) 30ms
+ ✓ src/tasks/tasks.test.ts (28 tests) 24ms
+ ✓ src/state/storage.test.ts (8 tests) 22ms
+ ✓ src/data/index.test.ts (38 tests) 12ms
+ ✓ src/delivery/apply.test.ts (9 tests) 11ms
+ ✓ src/motion/tokens.test.ts (20 tests) 10ms
+ ✓ src/state/inviteEligibility.test.ts (8 tests) 4ms
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 11 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: el?.scrollIntoView is not a function
+ ❯ onStepAction src/screens/owner/BookingFormScreen.tsx:221:11
+    219|       // تنزل الشاشة إلى قسم الخطوة المعني (الزر لا يُعطَّل قبل الضغط).
+    220|       const el = document.querySelector('[data-form-step="current"]');
+    221|       el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+       |           ^
+    222|       return;
+    223|     }
+ ❯ ../src/lib/use-press.ts:123:39
+ ❯ executeDispatch node_modules/react-dom/cjs/react-dom-client.development.js:19116:9
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ processDispatchQueue node_modules/react-dom/cjs/react-dom-client.development.js:19166:19
+ ❯ node_modules/react-dom/cjs/react-dom-client.development.js:19767:9
+ ❯ batchedUpdates$1 node_modules/react-dom/cjs/react-dom-client.development.js:3255:40
+ ❯ dispatchEventForPluginEventSystem node_modules/react-dom/cjs/react-dom-client.development.js:19320:7
+ ❯ dispatchEvent node_modules/react-dom/cjs/react-dom-client.development.js:23585:11
+ ❯ dispatchDiscreteEvent node_modules/react-dom/cjs/react-dom-client.development.js:23553:11
+
+This error originated in "src/screens/delivery-day.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "ر-ص1: نموذج الحجز من ملف السائق — شاشة عمق بثلاث خطوات (P9.1/القرار 28) حتى راجع الطلب". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: document.querySelector(...)?.scrollTo is not a function
+ ❯ onStepAction src/screens/owner/BookingFormScreen.tsx:227:89
+    225|       setStep(step + 1);
+    226|       setErrors([]);
+    227|       document.querySelector('[data-sim-screen-body="bookingForm"] .si…
+       |                                                                                         ^
+    228|     } else if (draft.from.isProjectLocation && !draft.from.governorate…
+    229|       // سلوك «أرسل الطلب» (3.3): نقصت معلومات المشروع → O-06 أولاً.
+ ❯ ../src/lib/use-press.ts:123:39
+ ❯ executeDispatch node_modules/react-dom/cjs/react-dom-client.development.js:19116:9
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ processDispatchQueue node_modules/react-dom/cjs/react-dom-client.development.js:19166:19
+ ❯ node_modules/react-dom/cjs/react-dom-client.development.js:19767:9
+ ❯ batchedUpdates$1 node_modules/react-dom/cjs/react-dom-client.development.js:3255:40
+ ❯ dispatchEventForPluginEventSystem node_modules/react-dom/cjs/react-dom-client.development.js:19320:7
+ ❯ dispatchEvent node_modules/react-dom/cjs/react-dom-client.development.js:23585:11
+ ❯ dispatchDiscreteEvent node_modules/react-dom/cjs/react-dom-client.development.js:23553:11
+
+This error originated in "src/screens/delivery-day.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "ر-ص1: نموذج الحجز من ملف السائق — شاشة عمق بثلاث خطوات (P9.1/القرار 28) حتى راجع الطلب". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: el?.scrollIntoView is not a function
+ ❯ onStepAction src/screens/owner/BookingFormScreen.tsx:221:11
+    219|       // تنزل الشاشة إلى قسم الخطوة المعني (الزر لا يُعطَّل قبل الضغط).
+    220|       const el = document.querySelector('[data-form-step="current"]');
+    221|       el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+       |           ^
+    222|       return;
+    223|     }
+ ❯ ../src/lib/use-press.ts:123:39
+ ❯ executeDispatch node_modules/react-dom/cjs/react-dom-client.development.js:19116:9
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ processDispatchQueue node_modules/react-dom/cjs/react-dom-client.development.js:19166:19
+ ❯ node_modules/react-dom/cjs/react-dom-client.development.js:19767:9
+ ❯ batchedUpdates$1 node_modules/react-dom/cjs/react-dom-client.development.js:3255:40
+ ❯ dispatchEventForPluginEventSystem node_modules/react-dom/cjs/react-dom-client.development.js:19320:7
+ ❯ dispatchEvent node_modules/react-dom/cjs/react-dom-client.development.js:23585:11
+ ❯ dispatchDiscreteEvent node_modules/react-dom/cjs/react-dom-client.development.js:23553:11
+
+This error originated in "src/screens/delivery-day.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "ر-ص1: نموذج الحجز من ملف السائق — شاشة عمق بثلاث خطوات (P9.1/القرار 28) حتى راجع الطلب". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: document.querySelector(...)?.scrollTo is not a function
+ ❯ onStepAction src/screens/owner/BookingFormScreen.tsx:227:89
+    225|       setStep(step + 1);
+    226|       setErrors([]);
+    227|       document.querySelector('[data-sim-screen-body="bookingForm"] .si…
+       |                                                                                         ^
+    228|     } else if (draft.from.isProjectLocation && !draft.from.governorate…
+    229|       // سلوك «أرسل الطلب» (3.3): نقصت معلومات المشروع → O-06 أولاً.
+ ❯ ../src/lib/use-press.ts:123:39
+ ❯ executeDispatch node_modules/react-dom/cjs/react-dom-client.development.js:19116:9
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ processDispatchQueue node_modules/react-dom/cjs/react-dom-client.development.js:19166:19
+ ❯ node_modules/react-dom/cjs/react-dom-client.development.js:19767:9
+ ❯ batchedUpdates$1 node_modules/react-dom/cjs/react-dom-client.development.js:3255:40
+ ❯ dispatchEventForPluginEventSystem node_modules/react-dom/cjs/react-dom-client.development.js:19320:7
+ ❯ dispatchEvent node_modules/react-dom/cjs/react-dom-client.development.js:23585:11
+ ❯ dispatchDiscreteEvent node_modules/react-dom/cjs/react-dom-client.development.js:23553:11
+
+This error originated in "src/screens/delivery-day.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "ر-ص1: نموذج الحجز من ملف السائق — شاشة عمق بثلاث خطوات (P9.1/القرار 28) حتى راجع الطلب". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: document.querySelector(...)?.scrollTo is not a function
+ ❯ onStepAction src/screens/owner/BookingFormScreen.tsx:227:89
+    225|       setStep(step + 1);
+    226|       setErrors([]);
+    227|       document.querySelector('[data-sim-screen-body="bookingForm"] .si…
+       |                                                                                         ^
+    228|     } else if (draft.from.isProjectLocation && !draft.from.governorate…
+    229|       // سلوك «أرسل الطلب» (3.3): نقصت معلومات المشروع → O-06 أولاً.
+ ❯ ../src/lib/use-press.ts:123:39
+ ❯ executeDispatch node_modules/react-dom/cjs/react-dom-client.development.js:19116:9
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ processDispatchQueue node_modules/react-dom/cjs/react-dom-client.development.js:19166:19
+ ❯ node_modules/react-dom/cjs/react-dom-client.development.js:19767:9
+ ❯ batchedUpdates$1 node_modules/react-dom/cjs/react-dom-client.development.js:3255:40
+ ❯ dispatchEventForPluginEventSystem node_modules/react-dom/cjs/react-dom-client.development.js:19320:7
+ ❯ dispatchEvent node_modules/react-dom/cjs/react-dom-client.development.js:23585:11
+ ❯ dispatchDiscreteEvent node_modules/react-dom/cjs/react-dom-client.development.js:23553:11
+
+This error originated in "src/screens/delivery-day.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "O-06: موقع مشروع الريف ناقص — الإرسال يفتح «نحتاج بعض المعلومات»، والحفظ يعبّئ المسودة ويكمل إلى O-07 ولا يُسأل ثانية". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: document.querySelector(...)?.scrollTo is not a function
+ ❯ onStepAction src/screens/owner/BookingFormScreen.tsx:227:89
+    225|       setStep(step + 1);
+    226|       setErrors([]);
+    227|       document.querySelector('[data-sim-screen-body="bookingForm"] .si…
+       |                                                                                         ^
+    228|     } else if (draft.from.isProjectLocation && !draft.from.governorate…
+    229|       // سلوك «أرسل الطلب» (3.3): نقصت معلومات المشروع → O-06 أولاً.
+ ❯ ../src/lib/use-press.ts:123:39
+ ❯ executeDispatch node_modules/react-dom/cjs/react-dom-client.development.js:19116:9
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ processDispatchQueue node_modules/react-dom/cjs/react-dom-client.development.js:19166:19
+ ❯ node_modules/react-dom/cjs/react-dom-client.development.js:19767:9
+ ❯ batchedUpdates$1 node_modules/react-dom/cjs/react-dom-client.development.js:3255:40
+ ❯ dispatchEventForPluginEventSystem node_modules/react-dom/cjs/react-dom-client.development.js:19320:7
+ ❯ dispatchEvent node_modules/react-dom/cjs/react-dom-client.development.js:23585:11
+ ❯ dispatchDiscreteEvent node_modules/react-dom/cjs/react-dom-client.development.js:23553:11
+
+This error originated in "src/screens/delivery-day.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "O-06: موقع مشروع الريف ناقص — الإرسال يفتح «نحتاج بعض المعلومات»، والحفظ يعبّئ المسودة ويكمل إلى O-07 ولا يُسأل ثانية". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: document.querySelector(...)?.scrollTo is not a function
+ ❯ onStepAction src/screens/owner/BookingFormScreen.tsx:227:89
+    225|       setStep(step + 1);
+    226|       setErrors([]);
+    227|       document.querySelector('[data-sim-screen-body="bookingForm"] .si…
+       |                                                                                         ^
+    228|     } else if (draft.from.isProjectLocation && !draft.from.governorate…
+    229|       // سلوك «أرسل الطلب» (3.3): نقصت معلومات المشروع → O-06 أولاً.
+ ❯ ../src/lib/use-press.ts:123:39
+ ❯ executeDispatch node_modules/react-dom/cjs/react-dom-client.development.js:19116:9
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ processDispatchQueue node_modules/react-dom/cjs/react-dom-client.development.js:19166:19
+ ❯ node_modules/react-dom/cjs/react-dom-client.development.js:19767:9
+ ❯ batchedUpdates$1 node_modules/react-dom/cjs/react-dom-client.development.js:3255:40
+ ❯ dispatchEventForPluginEventSystem node_modules/react-dom/cjs/react-dom-client.development.js:19320:7
+ ❯ dispatchEvent node_modules/react-dom/cjs/react-dom-client.development.js:23585:11
+ ❯ dispatchDiscreteEvent node_modules/react-dom/cjs/react-dom-client.development.js:23553:11
+
+This error originated in "src/screens/driver/driver.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "D-05 (خطة 1.3): طلبان في مجموعة واحدة — صف أفعال بزر «وافق على الكل» وحده يفتح D-07، ورأس المجموعة بلا ضغط". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: el?.scrollIntoView is not a function
+ ❯ onStepAction src/screens/owner/BookingFormScreen.tsx:221:11
+    219|       // تنزل الشاشة إلى قسم الخطوة المعني (الزر لا يُعطَّل قبل الضغط).
+    220|       const el = document.querySelector('[data-form-step="current"]');
+    221|       el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+       |           ^
+    222|       return;
+    223|     }
+ ❯ ../src/lib/use-press.ts:123:39
+ ❯ executeDispatch node_modules/react-dom/cjs/react-dom-client.development.js:19116:9
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ processDispatchQueue node_modules/react-dom/cjs/react-dom-client.development.js:19166:19
+ ❯ node_modules/react-dom/cjs/react-dom-client.development.js:19767:9
+ ❯ batchedUpdates$1 node_modules/react-dom/cjs/react-dom-client.development.js:3255:40
+ ❯ dispatchEventForPluginEventSystem node_modules/react-dom/cjs/react-dom-client.development.js:19320:7
+ ❯ dispatchEvent node_modules/react-dom/cjs/react-dom-client.development.js:23585:11
+ ❯ dispatchDiscreteEvent node_modules/react-dom/cjs/react-dom-client.development.js:23553:11
+
+This error originated in "src/screens/driver/driver.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "D-05 (خطة 1.3): طلبان في مجموعة واحدة — صف أفعال بزر «وافق على الكل» وحده يفتح D-07، ورأس المجموعة بلا ضغط". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: document.querySelector(...)?.scrollTo is not a function
+ ❯ onStepAction src/screens/owner/BookingFormScreen.tsx:227:89
+    225|       setStep(step + 1);
+    226|       setErrors([]);
+    227|       document.querySelector('[data-sim-screen-body="bookingForm"] .si…
+       |                                                                                         ^
+    228|     } else if (draft.from.isProjectLocation && !draft.from.governorate…
+    229|       // سلوك «أرسل الطلب» (3.3): نقصت معلومات المشروع → O-06 أولاً.
+ ❯ ../src/lib/use-press.ts:123:39
+ ❯ executeDispatch node_modules/react-dom/cjs/react-dom-client.development.js:19116:9
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ processDispatchQueue node_modules/react-dom/cjs/react-dom-client.development.js:19166:19
+ ❯ node_modules/react-dom/cjs/react-dom-client.development.js:19767:9
+ ❯ batchedUpdates$1 node_modules/react-dom/cjs/react-dom-client.development.js:3255:40
+ ❯ dispatchEventForPluginEventSystem node_modules/react-dom/cjs/react-dom-client.development.js:19320:7
+ ❯ dispatchEvent node_modules/react-dom/cjs/react-dom-client.development.js:23585:11
+ ❯ dispatchDiscreteEvent node_modules/react-dom/cjs/react-dom-client.development.js:23553:11
+
+This error originated in "src/screens/driver/driver.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "D-05 (خطة 1.3): طلبان في مجموعة واحدة — صف أفعال بزر «وافق على الكل» وحده يفتح D-07، ورأس المجموعة بلا ضغط". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: document.querySelector(...)?.scrollTo is not a function
+ ❯ onStepAction src/screens/owner/BookingFormScreen.tsx:227:89
+    225|       setStep(step + 1);
+    226|       setErrors([]);
+    227|       document.querySelector('[data-sim-screen-body="bookingForm"] .si…
+       |                                                                                         ^
+    228|     } else if (draft.from.isProjectLocation && !draft.from.governorate…
+    229|       // سلوك «أرسل الطلب» (3.3): نقصت معلومات المشروع → O-06 أولاً.
+ ❯ ../src/lib/use-press.ts:123:39
+ ❯ executeDispatch node_modules/react-dom/cjs/react-dom-client.development.js:19116:9
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ processDispatchQueue node_modules/react-dom/cjs/react-dom-client.development.js:19166:19
+ ❯ node_modules/react-dom/cjs/react-dom-client.development.js:19767:9
+ ❯ batchedUpdates$1 node_modules/react-dom/cjs/react-dom-client.development.js:3255:40
+ ❯ dispatchEventForPluginEventSystem node_modules/react-dom/cjs/react-dom-client.development.js:19320:7
+ ❯ dispatchEvent node_modules/react-dom/cjs/react-dom-client.development.js:23585:11
+ ❯ dispatchDiscreteEvent node_modules/react-dom/cjs/react-dom-client.development.js:23553:11
+
+This error originated in "src/screens/common/common.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "G-02: نص المسؤولية عند أول «راجع الطلب» ثم لا يتكرر". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: document.querySelector(...)?.scrollTo is not a function
+ ❯ onStepAction src/screens/owner/BookingFormScreen.tsx:227:89
+    225|       setStep(step + 1);
+    226|       setErrors([]);
+    227|       document.querySelector('[data-sim-screen-body="bookingForm"] .si…
+       |                                                                                         ^
+    228|     } else if (draft.from.isProjectLocation && !draft.from.governorate…
+    229|       // سلوك «أرسل الطلب» (3.3): نقصت معلومات المشروع → O-06 أولاً.
+ ❯ ../src/lib/use-press.ts:123:39
+ ❯ executeDispatch node_modules/react-dom/cjs/react-dom-client.development.js:19116:9
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ processDispatchQueue node_modules/react-dom/cjs/react-dom-client.development.js:19166:19
+ ❯ node_modules/react-dom/cjs/react-dom-client.development.js:19767:9
+ ❯ batchedUpdates$1 node_modules/react-dom/cjs/react-dom-client.development.js:3255:40
+ ❯ dispatchEventForPluginEventSystem node_modules/react-dom/cjs/react-dom-client.development.js:19320:7
+ ❯ dispatchEvent node_modules/react-dom/cjs/react-dom-client.development.js:23585:11
+ ❯ dispatchDiscreteEvent node_modules/react-dom/cjs/react-dom-client.development.js:23553:11
+
+This error originated in "src/screens/common/common.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "G-02: نص المسؤولية عند أول «راجع الطلب» ثم لا يتكرر". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  52 passed (52)
+      Tests  522 passed (522)
+     Errors  11 errors
+   Start at  15:49:27
+   Duration  131.01s (tests 64%, environment 18%, import 11%, transform 4%, setup 3%)
+
+    Isolate  52 workers spawned · ~520ms startup each (spawn + environment, per file)
+             at least ~26.54s faster with isolate: false — reuses workers across files instead of one per file
+

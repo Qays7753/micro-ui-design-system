@@ -16,6 +16,34 @@ describe('SlotPicker (BATCH2-SPECS §3.6)', () => {
     expect(screen.getAllByRole('radio').length).toBe(6);
   });
 
+  it('ع4: the slot digits ride the isolation alone and the ص/م letter stays OUTSIDE it', () => {
+    render(<SlotPicker items={GROUPS} value="" onChange={() => {}} />);
+    const chip = screen.getByRole('radio', { name: '9:00 ص' }) as HTMLElement;
+    // the chip still reads «9:00 ص» but only «9:00» sits inside the bdi
+    const bdi = chip.querySelector('bdi[dir="ltr"]') as HTMLElement;
+    expect(bdi).not.toBeNull();
+    expect(bdi.textContent).toBe('9:00');
+    expect(chip.textContent).toBe('9:00 ص');
+  });
+
+  it('الفراغ الضائع: the whole label sits in ONE element inside the flex button', () => {
+    render(<SlotPicker items={GROUPS} value="" onChange={() => {}} />);
+    const chip = screen.getByRole('radio', { name: '9:00 ص' }) as HTMLElement;
+    const bdi = chip.querySelector('bdi[dir="ltr"]') as HTMLElement;
+    // the button is a flex container: a raw text node beside the bdi becomes
+    // its own flex item and its leading space collapses («9:00ص»). The fix
+    // wraps the whole text (bdi + letter) in ONE element so inline
+    // whitespace processing survives. The live gap itself is measured in
+    // scripts-local/a4r4-probe-time-gap.py on both engines at 360/320.
+    const holder = bdi.parentElement as HTMLElement;
+    expect(holder.tagName).toBe('SPAN');
+    expect(holder.className).toBe('mds-slot-picker-slot-label');
+    // the holder is a DIRECT child of the flex button — no raw text nodes
+    // ride the button itself
+    expect(holder.parentElement).toBe(chip);
+    expect(holder.textContent).toBe('9:00 ص');
+  });
+
   it('at most one selected slot (ق2)', () => {
     render(<SlotPicker items={GROUPS} value="4:00 م" onChange={() => {}} />);
     expect(document.querySelectorAll('[aria-checked="true"]').length).toBe(1);

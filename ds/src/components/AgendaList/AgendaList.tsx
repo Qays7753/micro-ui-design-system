@@ -173,11 +173,19 @@ export function AgendaList({
           </h4>
           <Surface>
             {day.rows.map((row) => (
+              /* المطابقة مع الصورة/أ6: الوقت في نهاية السطر الأول بنفس
+                 صيغة ووزن صفوف التقويم — caption ثانوي لا قيمة مالية
+                 (16/600 كان يقلب «ص 10:00» بعزل ltr على السطر كله
+                 ويثقله) — وR3 يفصل أرقام الوقت في عزلها والصاد/الميم
+                 خارجَيه، والشارة تحتها في سطر النهاية الثاني؛
+                 layout="share" يبقي وقت السطر الأول فوق النص دائماً
+                 (الوصف الطويل كان يُنزله سطراً — طلب 1192). */
               <ObjectRow
                 key={`${row.label}-${row.time}`}
                 label={row.label}
                 caption={row.caption}
-                value={<bdi dir="ltr">{row.time}</bdi>}
+                value={row.time ? <span className="mds-agenda-list-time">{IsolatedText({ text: row.time })}</span> : undefined}
+                layout="share"
                 trailing={row.badge ?? (row.tone ? <StatusBadge tone={row.tone} /> : undefined)}
                 onPress={row.onPress}
                 leading={mark === false ? false : row.label}

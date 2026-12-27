@@ -39,6 +39,7 @@ function barHeight(value: number, min: number, max: number): string {
 
 export function ChartBars({
   items,
+  latest: latestProp,
   hidden = false,
   className,
   id,
@@ -59,7 +60,13 @@ export function ChartBars({
   // The zero line's real offset from the plot's top (§8.2).
   const zeroOffset = min < 0 ? `${((max - 0) / span) * 100}%` : '100%';
   const anyNegative = min < 0;
-  const latest = items.length - 1;
+  // §8.0 «الأحدث»: the app designates the latest point (a week chart's
+  // TODAY is not always the last slot — the owner's phone review); a
+  // closed series keeps the last item as its own latest.
+  const latest =
+    typeof latestProp === 'number' && latestProp >= 0 && latestProp < items.length
+      ? latestProp
+      : items.length - 1;
   const anyIncomplete = items.some((d) => d.incomplete);
 
   // 3.12: a week label too long for its slot — only the FIRST and LAST
@@ -89,7 +96,12 @@ export function ChartBars({
       const slot = liveSlots[0];
       const text = slot?.querySelector<HTMLElement>('.mds-chart-bars-label-text');
       if (!slot || !text) return;
-      setLabelMode(text.scrollWidth > slot.clientWidth + 1 ? 'ends' : 'all');
+      /* خ3: الصفحة الإضافية للأولى والأخيرة صارت أوسع من خانتها، فقياس
+         الاتساع يبقى على خانة الأصل (parentElement) — النص يتسع في
+         خانته أم لا، لا في صندوقه الموسع. */
+      const slotBox = slot.parentElement as HTMLElement | null;
+      if (!slotBox) return;
+      setLabelMode(text.scrollWidth > slotBox.clientWidth + 1 ? 'ends' : 'all');
     };
     recheckLabels.current = check;
     check();
@@ -118,9 +130,12 @@ export function ChartBars({
     setScrub(idx);
   };
 
+  /* خ5 (لوحة §3.8): مع إخفاء المبالغ لا يبقى أي رقم في اسم قارئ
+     الشاشة — الأسماء وحدها (والعلامة الدالة على النقص إن وُجدت).
+     الأرقام قِيَم مالية، ومن يعرفها يعرف هامش الربح (البند 14). */
   const srName = items
     .map((d) =>
-      [d.label, String(d.value), d.incomplete ? t('chart.incompleteSr') : '']
+      [d.label, hidden ? '' : String(d.value), d.incomplete ? t('chart.incompleteSr') : '']
         .filter(Boolean)
         .join(t('sr.listSeparator')),
     )
@@ -150,8 +165,12 @@ export function ChartBars({
         onPointerUp={() => setScrub(null)}
         onPointerCancel={() => setScrub(null)}
       >
+        {/* خ2: خط الصفر داخل غلاف منطقة الرسم وحدها (ارتفاع الأعمدة
+            بلا حزام التسميات) فلا ينزل عن قاعدتها. */}
         {anyNegative ? (
-          <span className="mds-chart-bars-zero" style={{ insetBlockStart: zeroOffset }} aria-hidden="true" />
+          <span className="mds-chart-bars-area" aria-hidden="true">
+            <span className="mds-chart-bars-zero" style={{ insetBlockStart: zeroOffset }} />
+          </span>
         ) : null}
         {items.map((d: ChartBarItem, i) => (
           <span key={d.label} className="mds-chart-bars-slot" data-ds-scrub={scrub === i || undefined}>
@@ -161,13 +180,15 @@ export function ChartBars({
                  zeroOffset) and spans to the plot bottom; the bar grows
                  from the zone's top (transform-origin: top). The zone is
                  the full slot, so barHeight's % resolves against the slot
-                 and the proportions match the positive bars. */
+                 and the proportions match the positive bars.
+                 خ4: العمود السالب الناقص حدّ بلا تعبئة كما الموجب — */
               <span className="mds-chart-bars-barzone">
                 <span
                   className={[
                     'mds-chart-bars-bar',
                     'mds-chart-bars-bar--negative',
                     i === latest ? 'mds-chart-bars-bar--latest-negative' : '',
+                    d.incomplete ? 'mds-chart-bars-bar--incomplete' : '',
                     scrub === i ? 'mds-chart-bars-bar--scrub' : '',
                   ]
                     .filter(Boolean)
@@ -200,22 +221,40 @@ export function ChartBars({
             )}
             {scrub === i && !hidden ? (
               <span className="mds-chart-bars-badge">
-                <Money value={Math.abs(d.value)} flow={d.value < 0 ? 'out' : 'in'} size="md" />
+                {/* البند 5 من 1.2: حين يعرض المحور القصير تسمية الشارة
+                    اللمسية تعرض الاسم الكامل («22/11/2026 – 28/11/2026»)
+                    كما في §3.5: «اللمس يُظهر قيمة العمود» كاملة — وبلا
+                    قصير تبقى الشارة المبلغ وحده كما كانت. */}
+                {d.shortLabel ? (
+                  <span className="mds-chart-bars-badge-label">{d.label}</span>
+                ) : null}
+                {/* القرار 85 §2.7: the touched/beside value takes its color from
+                    the §2.4 table with NO sign — a loss bar reads red
+                    (the label beside it names it), a profit bar green. */}
+                <Money value={Math.abs(d.value)} direction={d.value < 0 ? 'loss' : 'in'} size="md" />
               </span>
             ) : null}
-            {d.value < 0 && !hidden ? (
+            {/* خ4 (لوحة §3.8) + البند 6 من 1.2: القيمة المكتوبة من
+                دالة المكتبة (79ز: «−35.000 د» لا «−35») فوق العمود تحت
+                خط الصفر، ولا تُكتب البتة حين يزيد عدد الأعمدة على 6
+                (تظهر عند اللمس) — والدرع يقيها الإخفاء كما البقية. */}
+            {d.value < 0 && !hidden && items.length <= 6 ? (
               <span
-                className="mds-chart-bars-negative-value mds-type-caption"
+                className="mds-chart-bars-negative-value"
                 style={{ insetBlockEnd: `calc(100% - ${zeroOffset} + var(--mds-space-4))` }}
               >
-                −{Math.abs(d.value)}
+                {/* §2.7: «الخسارة تحت الخط وبالأحمر» — the written value
+                    above a below-zero bar rides the loss red, unsigned. */}
+                <Money value={Math.abs(d.value)} direction="loss" size="md" />
               </span>
             ) : null}
             <span className="mds-chart-bars-label">
               {labelMode === 'ends' && i !== 0 && i !== latest ? null : (
                 <span className="mds-chart-bars-label-text mds-type-caption">
-                  {/* R3 (check 21): the axis date («23/11») isolated LTR. */}
-                  {IsolatedText({ text: d.label })}
+                  {/* R3 (check 21): the axis date («23/11») isolated LTR.
+                      البند 5 من 1.2: القصير تحت المحور، والكامل لقارئ
+                      الشاشة (srName أعلاه) ولشارة اللمس. */}
+                  {IsolatedText({ text: d.shortLabel ?? d.label })}
                 </span>
               )}
             </span>

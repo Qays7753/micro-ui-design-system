@@ -48,3 +48,7 @@ import { KeyValueList, Money, Well } from '@micro/ds';
   ]}
 />
 ```
+
+## ألوان المال (القرار 85 — في 0.20.0)
+
+`direction` على البند يعلن قيمة النص مبلغاً — تُعرض عبر Money بلون المعنى (in أخضر / out بترولي / transfer تراكوتا / loss أحمر)؛ قيمة العقدة تؤلف Moneyها بنفسها.

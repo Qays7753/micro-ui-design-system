@@ -1,0 +1,246 @@
+
+ RUN  v5.1.1 /home/z/my-project/ds
+
+ ✓ src/components/FilterChips/FilterChips.cells.test.tsx (17 tests) 214ms
+stderr | src/components/FilterChips/FilterChips.test.tsx > FilterChips 79(…) / القسم 3 + ف12 + ف20 (MICRO-POLISH-R2-1.0) > ف12 — a select chip carries the caret at the END and opens a list, never toggles
+Unknown event handler property `onChipOpen`. It will be ignored.
+
+ ❯ src/components/FilterChips/FilterChips.test.tsx (25 tests | 8 failed) 148ms
+   ✓ FilterChips (BRIEF 9.1, 23.16, 23.2) (9)
+     ✓ renders a labelled group of chip buttons (29.1) 63ms
+     ✓ marks the selected chips with aria-pressed and the check icon (9.1, 23.2) 11ms
+     ✓ toggles a chip into and out of the selection through onChange (23.18) 20ms
+     ✓ keeps multiple chips selected at once (multi-select) 6ms
+     ✓ disables the whole row and single chips (23.24(15)) 4ms
+     ✓ ignores presses on a disabled chip (23.24(15)) 4ms
+     ✓ renders many chips for the horizontal scroll row (23.16) 3ms
+     ✓ starts the row with the FIRST chip flush at the container edge, nothing before it (rule 33: first chip fully visible at scroll 0) 2ms
+     ✓ passes data attributes through to the scroll container (lab hooks) 2ms
+   ✓ FilterChips touch region (DIAGNOSIS-PHONE #24 — أ17) (1)
+     ✓ the chip box rides size.touch-min while the DRAWN pill stays size.chip on the ::after 1ms
+   ✓ FilterChips drawn-pill repairs (the closure round — measured after #24) (2)
+     ✓ the box keeps its full radius — the focus ring follows the chip's full radius (23.2) 0ms
+     ✓ the selected label keeps its strong typography and anchor color on the box it inherits from 1ms
+   ✓ FilterChips press visibility (the closure round — ds-states measured) (2)
+     ✓ the chip's OWN box paints the press — never a silent element under 23.2 0ms
+     ✓ the rest-selected box rule stays fill-free — the fill lives on the drawn pill 0ms
+   ✓ FilterChips paint order (the repair round — the label above the pill) (1)
+     ✓ the label and the ✓ paint above the ::after pill — never an empty chip 0ms
+   ❯ FilterChips 79(…) / القسم 3 + ف12 + ف20 (MICRO-POLISH-R2-1.0) (10)
+     × ف20 — the default strip is ONE line that scrolls: no wrapping at any width 7ms
+     ✓ ف20 — the hidden scrollbar and the peek guarantee ride the base strip (ف1) 0ms
+     × القسم 3 — the chip's own inline padding is space.12 (not the old 16) 2ms
+     × ف12 — a select chip carries the caret at the END and opens a list, never toggles 5ms
+     × ف12 — an unchosen select chip shows the FILTER NAME and stays unselected 2ms
+     × القسم 3 — the caret rotates 180° while the list is open (motion.duration.xs) 1ms
+     × القسم 3 — the counter chip: «الفلاتر» with the filters icon, selected + «· N» when applied, opens the full screen 2ms
+     × القسم 3 — the counter chip with no applied filters stays unselected with no «· N» 2ms
+     × ف12 (cells) — the caret rides ONLY the cell that opens a list 5ms
+     ✓ القسم 3 (cells) — the caret rotates 180° while the menu is open 0ms
+ ✓ src/components/FilterChips/FilterChips.links.test.tsx (4 tests) 66ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/FilterChips/FilterChips.test.tsx > FilterChips 79(…) / القسم 3 + ف12 + ف20 (MICRO-POLISH-R2-1.0) > ف20 — the default strip is ONE line that scrolls: no wrapping at any width
+AssertionError: expected '\n.mds-filter-chips {\n  display: fle…' to contain 'flex-wrap: nowrap'
+
+- Expected
++ Received
+
+- flex-wrap: nowrap
++
++ .mds-filter-chips {
++   display: flex;
++   align-items: center;
++   gap: var(--mds-layout-chip-gap);
++   box-sizing: border-box;
++   width: 100%;
++   min-height: var(--mds-size-touch-min);
++   /* #84 (الملحق ب، P4 + الفحص 44): لا صف فلاتر يتمرر أفقياً — «الحركات:
++      ثلاث رقائق تتسع في صف بلا تمرير». عند الضيق (320، أو خط 200%)
++      الرقاقات تلتف لسطرين بدل الفيض: wrap يمنع scrollWidth > clientWidth
++      من الأساس، وصف التمرير القديم (9.1) حلّ محلّه قرار الملحق ب. */
++   flex-wrap: wrap;
++   /* أ17 (#24): the row's own block padding would stack on the chip's
++      touch box and grow the row past 48 — it stays 0. */
++   padding-block: 0;
++   padding-inline: 0;
++   overflow-x: visible;
++   /* iOS Safari (16.4+, a target) ignores scrollbar-width — the WebKit rule
++      below hides the bar there; documented deviation like TextField's
++      ::selection (REPORT S4-3). */
++   /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
++   scrollbar-width: none;
++ }
+
+ ❯ src/components/FilterChips/FilterChips.test.tsx:220:18
+    218|     const css = readFileSync(join(__dirname, 'FilterChips.css'), 'utf8…
+    219|     const base = css.match(/\n\.mds-filter-chips \{[^}]*\}/s)?.[0] ?? …
+    220|     expect(base).toContain('flex-wrap: nowrap');
+       |                  ^
+    221|     expect(base).toContain('overflow-x: auto');
+    222|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  src/components/FilterChips/FilterChips.test.tsx > FilterChips 79(…) / القسم 3 + ف12 + ف20 (MICRO-POLISH-R2-1.0) > القسم 3 — the chip's own inline padding is space.12 (not the old 16)
+AssertionError: expected '\n.mds-filter-chip {\n  display: inli…' to contain 'padding-inline: var(--mds-space-12)'
+
+- Expected
++ Received
+
+- padding-inline: var(--mds-space-12)
++
++ .mds-filter-chip {
++   display: inline-flex;
++   flex: 0 0 auto;
++   position: relative;
++   align-items: center;
++   justify-content: center;
++   gap: var(--mds-layout-chip-gap);
++   max-width: var(--mds-size-chip-max-width);
++   box-sizing: border-box;
++   min-height: var(--mds-size-touch-min);
++   padding-block: calc((var(--mds-size-touch-min) - var(--mds-size-chip)) / 2);
++   padding-inline: var(--mds-layout-chip-padding);
++   border: none;
++   border-radius: var(--mds-radius-full);
++   background-color: transparent;
++   font-family: var(--mds-type-label-font);
++   font-size: var(--mds-type-label-size);
++   line-height: var(--mds-type-label-line);
++   font-weight: var(--mds-type-label-weight);
++   color: var(--mds-color-text-primary);
++   white-space: nowrap;
++   cursor: pointer;
++ }
+
+ ❯ src/components/FilterChips/FilterChips.test.tsx:234:18
+    232|     const css = readFileSync(join(__dirname, 'FilterChips.css'), 'utf8…
+    233|     const chip = css.match(/\n\.mds-filter-chip \{[^}]*\}/s)?.[0] ?? '…
+    234|     expect(chip).toContain('padding-inline: var(--mds-space-12)');
+       |                  ^
+    235|   });
+    236|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  src/components/FilterChips/FilterChips.test.tsx > FilterChips 79(…) / القسم 3 + ف12 + ف20 (MICRO-POLISH-R2-1.0) > ف12 — a select chip carries the caret at the END and opens a list, never toggles
+AssertionError: expected  to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/components/FilterChips/FilterChips.test.tsx:249:61
+    247|     const [city, verified] = [...container.querySelectorAll('.mds-filt…
+    248|     // select: the caret at the END, no Check glyph, the VALUE rides a…
+    249|     expect(city.querySelectorAll('.mds-filter-chip-caret')).toHaveLeng…
+       |                                                             ^
+    250|     expect(city.querySelector('.mds-filter-chip-check')).toBeNull();
+    251|     expect(city.textContent).toContain('عمّان');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  src/components/FilterChips/FilterChips.test.tsx > FilterChips 79(…) / القسم 3 + ف12 + ف20 (MICRO-POLISH-R2-1.0) > ف12 — an unchosen select chip shows the FILTER NAME and stays unselected
+AssertionError: expected  to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/components/FilterChips/FilterChips.test.tsx:271:61
+    269|     expect(city.textContent).toContain('المدينة');
+    270|     expect(city.classList.contains('mds-filter-chip--selected')).toBe(…
+    271|     expect(city.querySelectorAll('.mds-filter-chip-caret')).toHaveLeng…
+       |                                                             ^
+    272|   });
+    273|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  src/components/FilterChips/FilterChips.test.tsx > FilterChips 79(…) / القسم 3 + ف12 + ف20 (MICRO-POLISH-R2-1.0) > القسم 3 — the caret rotates 180° while the list is open (motion.duration.xs)
+AssertionError: expected '' to contain 'rotate(180deg)'
+
+- Expected
++ Received
+
+- rotate(180deg)
+
+ ❯ src/components/FilterChips/FilterChips.test.tsx:277:21
+    275|     const css = readFileSync(join(__dirname, 'FilterChips.css'), 'utf8…
+    276|     const rotated = css.match(/--open \.mds-filter-chip-caret[^{]*\{[^…
+    277|     expect(rotated).toContain('rotate(180deg)');
+       |                     ^
+    278|     expect(rotated).toContain('var(--mds-motion-duration-xs)');
+    279|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  src/components/FilterChips/FilterChips.test.tsx > FilterChips 79(…) / القسم 3 + ف12 + ف20 (MICRO-POLISH-R2-1.0) > القسم 3 — the counter chip: «الفلاتر» with the filters icon, selected + «· N» when applied, opens the full screen
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ src/components/FilterChips/FilterChips.test.tsx:297:24
+    295|     const all = [...container.querySelectorAll('.mds-filter-chip')];
+    296|     const last = all[all.length - 1]!;
+    297|     expect(all.length).toBe(2);
+       |                        ^
+    298|     expect(last.querySelector('.mds-filter-chip-counter-icon')).not.to…
+    299|     expect(last.textContent).toContain('الفلاتر · 2');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  src/components/FilterChips/FilterChips.test.tsx > FilterChips 79(…) / القسم 3 + ف12 + ف20 (MICRO-POLISH-R2-1.0) > القسم 3 — the counter chip with no applied filters stays unselected with no «· N»
+AssertionError: expected 'موثّق' to contain 'الفلاتر'
+
+Expected: "الفلاتر"
+Received: "موثّق"
+
+ ❯ src/components/FilterChips/FilterChips.test.tsx:317:46
+    315|     );
+    316|     const all = [...container.querySelectorAll('.mds-filter-chip')];
+    317|     expect(all[all.length - 1]!.textContent).toContain('الفلاتر');
+       |                                              ^
+    318|     expect(all[all.length - 1]!.textContent).not.toContain('·');
+    319|     expect(all[all.length - 1]!.classList.contains('mds-filter-chip--s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  src/components/FilterChips/FilterChips.test.tsx > FilterChips 79(…) / القسم 3 + ف12 + ف20 (MICRO-POLISH-R2-1.0) > ف12 (cells) — the caret rides ONLY the cell that opens a list
+AssertionError: expected …(1) to have a length of +0 but got 1
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ src/components/FilterChips/FilterChips.test.tsx:344:68
+    342|     const [withMenu, withoutMenu] = [...container.querySelectorAll('.m…
+    343|     expect(withMenu.querySelectorAll('.mds-filter-cell-caret')).toHave…
+    344|     expect(withoutMenu.querySelectorAll('.mds-filter-cell-caret')).toH…
+       |                                                                    ^
+    345|   });
+    346|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  8 failed | 38 passed (46)
+   Start at  20:50:49
+   Duration  2.95s (environment 53%, tests 17%, import 12%, transform 10%, setup 8%)
+
+    Isolate  3 workers spawned · ~544ms startup each (spawn + environment, per file)
+             at least ~1.09s faster with isolate: false — reuses workers across files instead of one per file
+

@@ -1,0 +1,98 @@
+{
+ "f100": {
+  "surface": true,
+  "essentials": {
+   "h2": true,
+   "h2Text": "شرنك تغليف شفاف 50 سم ",
+   "price": true,
+   "meta": true,
+   "metaText": "منذ ساعة · شوهد 410 مرة",
+   "order": true
+  },
+  "supplier": {
+   "row": true,
+   "role": "button",
+   "height": 80,
+   "mark": "44x44",
+   "city": "الزرقاء",
+   "verified": true,
+   "action": "إعلانات أخرى"
+  },
+  "dealing": {
+   "cells": true,
+   "display": "grid",
+   "cols": 2,
+   "colGap": "12px",
+   "pairs": [
+    {
+     "x": 201,
+     "w": 156,
+     "h": 26
+    },
+    {
+     "x": 33,
+     "w": 156,
+     "h": 26
+    },
+    {
+     "x": 201,
+     "w": 156,
+     "h": 26
+    }
+   ],
+   "inSurface": true,
+   "equalWidths": true
+  },
+  "identityBeforeDealing": true,
+  "overflowX": 0,
+  "supplierTapOpensResults": true
+ },
+ "f200": {
+  "surface": true,
+  "essentials": {
+   "h2": true,
+   "h2Text": "شرنك تغليف شفاف 50 سم ",
+   "price": true,
+   "meta": true,
+   "metaText": "منذ ساعة · شوهد 410 مرة",
+   "order": true
+  },
+  "supplier": {
+   "row": true,
+   "role": "button",
+   "height": 196,
+   "mark": "44x44",
+   "city": "الزرقاء",
+   "verified": true,
+   "action": "إعلانات أخرى"
+  },
+  "dealing": {
+   "cells": true,
+   "display": "grid",
+   "cols": 2,
+   "colGap": "12px",
+   "pairs": [
+    {
+     "x": 201,
+     "w": 156,
+     "h": 156
+    },
+    {
+     "x": 33,
+     "w": 156,
+     "h": 156
+    },
+    {
+     "x": 201,
+     "w": 156,
+     "h": 104
+    }
+   ],
+   "inSurface": true,
+   "equalWidths": true
+  },
+  "identityBeforeDealing": true,
+  "overflowX": 0,
+  "supplierTapOpensResults": true
+ }
+}

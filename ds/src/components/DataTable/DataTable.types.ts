@@ -9,11 +9,19 @@
  * beyond the missing-value «—» and the empty row.
  */
 import type { HTMLAttributes, ReactNode, Ref } from 'react';
+import type { MoneyDirection, MoneyInput } from '../../lib/format-money';
 
 /** One cell: the app's text, its number (western digits, tabular, LTR
- *  isolation), or a composed node (Money for amounts — its own visibility
- *  discipline 23.22 rides inside). */
-export type DataTableCell = string | number | ReactNode;
+ *  isolation), a composed node (Money for amounts — its own visibility
+ *  discipline 23.22 rides inside), or the money object (القرار 85 §2.4:
+ *  a cell that IS an amount with its meaning — «موجب أخضر، سالب أحمر
+ *  و«−»» in the months table — rendered through Money in the meaning's
+ *  color). */
+export type DataTableCell =
+  | string
+  | number
+  | ReactNode
+  | { readonly money: MoneyInput; readonly direction?: MoneyDirection };
 
 /** One row of cells in column order. Row 0 of `items` is the HEADER row
  *  (plain strings); the rest are data rows. */

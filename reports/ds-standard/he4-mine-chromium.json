@@ -1,0 +1,84 @@
+{
+ "f100": {
+  "tabs": [
+   "الكل (12)",
+   "منشورة (4)",
+   "تحتاج إجراء (4)",
+   "قيد المراجعة (1)",
+   "مسودات (1)",
+   "موقوفة (2)"
+  ],
+  "tabCount": 6,
+  "firstTabIsAll": true,
+  "rowCount": 12,
+  "firstRow": {
+   "h": 208,
+   "mark": "64x64",
+   "nameClamp": "2",
+   "nameWhite": "normal",
+   "caption": "السبب: الصور من كتالوج المصنع لا من المنتج الم",
+   "captionOneLine": true,
+   "badgeAtEnd": true,
+   "badgeAfterText": false,
+   "badgeNotBesideName": true,
+   "quickAction": true,
+   "more": true
+  },
+  "firstRowsBadges": [
+   "مرفوض",
+   "يحتاج تعديلاً",
+   "يحتاج تأكيد التوفر"
+  ],
+  "bodyOverX": 0,
+  "ghostCheck": {
+   "layer": true,
+   "enterAttr": "enter-tab",
+   "layers": 2,
+   "runningA": 1,
+   "runningB": 1,
+   "progressed": true,
+   "animStates": 1
+  }
+ },
+ "f200": {
+  "tabs": [
+   "الكل (12)",
+   "منشورة (4)",
+   "تحتاج إجراء (4)",
+   "قيد المراجعة (1)",
+   "مسودات (1)",
+   "موقوفة (2)"
+  ],
+  "tabCount": 6,
+  "firstTabIsAll": true,
+  "rowCount": 12,
+  "firstRow": {
+   "h": 300,
+   "mark": "64x64",
+   "nameClamp": "2",
+   "nameWhite": "normal",
+   "caption": "السبب: الصور من كتالوج المصنع لا من المنتج الم",
+   "captionOneLine": true,
+   "badgeAtEnd": true,
+   "badgeAfterText": false,
+   "badgeNotBesideName": true,
+   "quickAction": true,
+   "more": true
+  },
+  "firstRowsBadges": [
+   "مرفوض",
+   "يحتاج تعديلاً",
+   "يحتاج تأكيد التوفر"
+  ],
+  "bodyOverX": 0,
+  "ghostCheck": {
+   "layer": true,
+   "enterAttr": "enter-tab",
+   "layers": 2,
+   "runningA": 1,
+   "runningB": 1,
+   "progressed": true,
+   "animStates": 1
+  }
+ }
+}

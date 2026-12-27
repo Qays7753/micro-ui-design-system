@@ -19,6 +19,12 @@ Spec entry:  {"id": "icon-button", "width": {"token": "size.touch-min"},
               widened by addendum 1.6 و-2 item 7: the EntityMark initial is
               among the centered things). A missing child is a FAIL — a check
               that finds nothing proves nothing.
+              {"id": "radio", "gap": {"from": ".mds-radio-circle",
+               "to": ".mds-radio-text", "px": 12}}          — control→text
+              gap (ملاصقة 0.18.0): the inline-axis distance between the
+              `from` and `to` children of every marked element, measured
+              at the lab's font scale 100% AND 200% (the root font-size
+              override the lab's own scale key applies) — both must hold.
 Token paths resolve against docs/design-system/tokens.json at the target root.
 Runs on Chromium AND WebKit; every engine must pass.
 """
@@ -67,6 +73,24 @@ CENTER_PARENT_JS = """
       dy: (c.y + c.height / 2) - (pp.y + pp.height / 2),
     };
   }))
+"""
+
+# Control→text gap (ملاصقة Radio/Checkbox 0.18.0): the inline-axis distance
+# between the `from` and `to` children of a marked element — RTL-aware (the
+# first child sits at the inline start, its visual left edge in RTL; the
+# gap stays positive; an overlap reads negative so it can never pass).
+GAP_JS = """
+(args) => args.elements.map(el => {
+  const f = el.querySelector(args.from);
+  const t = el.querySelector(args.to);
+  if (!f || !t) return null;
+  const fr = f.getBoundingClientRect(), tr = t.getBoundingClientRect();
+  let gap;
+  if (tr.right <= fr.left) gap = fr.left - tr.right;
+  else if (fr.right <= tr.left) gap = tr.left - fr.right;
+  else gap = -((Math.min(fr.right, tr.right)) - (Math.max(fr.left, tr.left)));
+  return { gap: Math.round(gap * 100) / 100 };
+})
 """
 
 
@@ -159,7 +183,52 @@ def run(gate: Gate, target, args):
                     page.goto(url, wait_until="load", timeout=20000)
                     wait_lab_ready(page)
                     page.wait_for_timeout(150)
+                    # ── Control→text gaps run at BOTH font scales first
+                    #    (ملاصقة Radio/Checkbox: the lab's own scale key
+                    #    applies a root font-size override — the same
+                    #    override is applied here, then restored, so the
+                    #    width/height/center passes below stay at 100%). ──
+                    gap_entries = [e for e in checks if "gap" in e]
+                    for entry in gap_entries:
+                        cid = entry["id"]
+                        gspec = entry["gap"]
+                        handle = page.query_selector_all(f'[data-ds-check="{cid}"]')
+                        if not handle:
+                            problems.append(f"[{cid}] no element with data-ds-check=\"{cid}\" on the page")
+                            continue
+                        want = expected_value(gspec, tokens)
+                        non_exempt = [
+                            el for i, el in enumerate(handle)
+                            if not page.evaluate(
+                                """(args) => args.els[args.i].hasAttribute('data-ds-exempt')
+                                            || args.els[args.i].closest('[data-ds-exempt]') !== null""",
+                                {"els": handle, "i": i},
+                            )
+                        ]
+                        for scale, css_font in (("f100", "100%"), ("f200", "200%")):
+                            page.evaluate(
+                                "(v) => { document.documentElement.style.fontSize = v; }", css_font)
+                            page.wait_for_timeout(120)
+                            gaps = page.evaluate(
+                                GAP_JS,
+                                {"elements": non_exempt,
+                                 "from": gspec["from"], "to": gspec["to"]})
+                            for i, g in enumerate(gaps):
+                                measured += 1
+                                if g is None:
+                                    problems.append(
+                                        f"[{cid} #{i}@{scale}] gap children '{gspec['from']}'/'{gspec['to']}' "
+                                        "not found — a check that finds nothing proves nothing")
+                                    continue
+                                if abs(g["gap"] - want) > TOLERANCE:
+                                    problems.append(
+                                        f"[{cid} #{i}@{scale}] gap {g['gap']:.2f}px != {want:g}px "
+                                        f"(tolerance ±{TOLERANCE}px, {gspec})")
+                        page.evaluate(
+                            "() => { document.documentElement.style.fontSize = ''; }")
                     for entry in checks:
+                        if "gap" in entry:
+                            continue
                         cid = entry["id"]
                         handle = page.query_selector_all(f'[data-ds-check="{cid}"]')
                         if not handle:

@@ -1,0 +1,228 @@
+/*
+ * ChartBars.css — BATCH2-SPECS §8.1/8.2 + MANAGE 3.12. Every value is a
+ * token reference; no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-chart-bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+}
+
+/* The plot: the full width, the chart's height. The drawing area (all
+   bar geometry) is its top part — chart-height MINUS the label band —
+   and the label band (خ3: below the drawing, never inside it) fills the
+   rest. m21 keeps its contract: the labels sit inside the box. */
+.mds-chart-bars-plot {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  block-size: var(--mds-size-chart-height);
+  min-inline-size: 0;
+  touch-action: pan-y; /* م3: vertical scroll passes; the horizontal drag alone reads the value */
+}
+
+/* خ2 (لوحة §3.8): منطقة الرسم وحدها — صندوق احتواء خط الصفر. قبلها
+   كان الخط متموضعاً في صندوق حشو الرسم (ارتفاع الرسم مع حزام
+   التسميات) فينزل عن قاعدة الأعمدة بـ(نسبة الصفر × حزام التسميات).
+   داخل هذا الغلاف تحل نسب الـinset على ارتفاع الأعمدة وحده. */
+.mds-chart-bars-area {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  block-size: calc(var(--mds-size-chart-height) - var(--mds-size-chart-label-height));
+}
+
+.mds-chart-bars-slot {
+  position: relative;
+  flex: 1 1 0;
+  min-inline-size: 0;
+  /* خ2/خ3: الخانة بارتفاع منطقة الرسم وحدها — الأعمدة ونسبها
+     أعلاه، وحزام التسميات تحتها بلا تركيب. */
+  block-size: calc(var(--mds-size-chart-height) - var(--mds-size-chart-label-height));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+/* The bar zone: the FULL slot, so a bar's % block-size and % block inset
+   both resolve against the slot (= the plot) and the bars keep the true
+   value proportions. The bars position themselves inside it (inline
+   styles): positives stand on the zero line (insetBlockEnd =
+   calc(100% − zeroOffset)) or the plot bottom (0% without negatives);
+   negatives hang from the zero line (insetBlockStart = zeroOffset). */
+.mds-chart-bars-barzone {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  /* A8/F5.6 (ح19): تلاشٍ للرسم كله — chart.appear, once, the whole
+     drawing at once (no growth, no stagger). */
+  animation: mds-chart-bars-in var(--mds-motion-chart-appear) var(--mds-motion-ease-micro)
+    both 1;
+}
+
+@keyframes mds-chart-bars-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.mds-chart-bars-bar {
+  position: absolute;
+  inset-inline: 0;
+  /* خ1 (لوحة §3.8 / §3.5): عرض العمود quality.bar-width-ratio من
+     خانته (0.6) — فالفراغ بين عمودين متجاورين 40% من الخانة — وحده
+     الأقصى size.bar-max-width (24). الرمز القديم size.chart-bar-max
+     لم يكن موجوداً أصلاً فكانت var() بلا قيمة والأعمدة ملتصقة. */
+  inline-size: calc(var(--mds-quality-bar-width-ratio) * 100%);
+  max-inline-size: var(--mds-size-bar-max-width);
+  margin-inline: auto;
+  border-radius: var(--mds-radius-2xs) var(--mds-radius-2xs) 0 0;
+  background-color: var(--mds-role-chart-series);
+  /* A8/F5.6 (ح19): no per-bar growth and no stagger — the bars carry no
+     animation of their own; the WHOLE drawing fades in once on the
+     barzone below (updates never remount, so no replay — ق-ر4). */
+}
+
+/* The LATEST bar: chart-highlight (§8.1) — or highlight-negative when
+   the data carries negatives (§8.2). */
+.mds-chart-bars-bar--latest {
+  background-color: var(--mds-role-chart-highlight);
+}
+
+.mds-chart-bars-bar--latest-negative {
+  background-color: var(--mds-role-chart-highlight-negative);
+}
+
+/* §8.2: the negative bar — hangs BELOW the zero line (inline
+   insetBlockStart = zeroOffset places its top edge on the line), in
+   status-problem-fg, rounded at its FAR end from zero. */
+.mds-chart-bars-bar--negative {
+  background-color: var(--mds-color-status-problem-fg);
+  border-radius: 0 0 var(--mds-radius-2xs) var(--mds-radius-2xs);
+  transform-origin: top;
+}
+
+/* MANAGE 3.12 (ن-خ28): the incomplete bar — NO fill, the outline alone
+   (size.incomplete-stroke, brand-data), the radii as-is. */
+.mds-chart-bars-bar--incomplete {
+  background-color: transparent;
+  border: var(--mds-size-incomplete-stroke) solid var(--mds-color-brand-data);
+  box-sizing: border-box;
+  animation: none;
+}
+
+/* 23.13: the bar under the finger — chart-scrub. */
+.mds-chart-bars-bar--scrub {
+  background-color: var(--mds-role-chart-scrub);
+}
+
+/* The touch badge (23.13): above the scrubbed bar. */
+.mds-chart-bars-badge {
+  position: absolute;
+  inset-block-start: var(--mds-space-8);
+  inset-inline: 0;
+  display: flex;
+  /* البند 5 من 1.2: الاسم الكامل والمبلغ معا في الشارة — مسافة رمز
+     بينهما (المبلغ وحده حين لا قصير: المسافة لا تظهر). */
+  gap: var(--mds-space-4);
+  justify-content: center;
+  /* F12.4: no layer outside layer.* — the badge rides the content layer
+     token over the bars (the Gallery precedent: an explicit content-layer
+     stacking order paints over plain siblings without inventing a raw
+     layer value). */
+  z-index: var(--mds-layer-content);
+}
+
+/* §8.2: the negative's written value — INSIDE the bar zone under the
+   zero line's bar (m21: never below the plot into the label row). */
+.mds-chart-bars-negative-value {
+  position: absolute;
+  inset-block-end: var(--mds-size-chart-label-height);
+  inset-inline: 0;
+  text-align: center;
+  color: var(--mds-color-text-secondary);
+}
+
+/* The zero line at its real position (inline style). */
+.mds-chart-bars-zero {
+  position: absolute;
+  inset-inline: 0;
+  block-size: 0;
+  border-block-start: var(--mds-border-hairline) solid var(--mds-role-chart-zero-line);
+}
+
+/* The axis label: BELOW the drawing area — خ3 (لوحة §3.8): التسمية
+   تحت أدنى نقطة في الرسم لا داخله، فلا تركب عموداً سالباً بعد الآن.
+   حزامها (chart-label-height) محجوز داخل ارتفاع الرسم الكلي. */
+.mds-chart-bars-label {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline: 0;
+  display: flex;
+  justify-content: center;
+  min-inline-size: 0;
+  text-align: center;
+}
+
+/* خ3: أول تسمية وآخرها تمتدان إلى داخل الرسم (صفحة إضافية بعرض خانة
+   نحو مركز الرسم) فلا تقص عند إطار اللوحة حين تضيق الخانة («026») —
+   النص يحتضن حافة الإطار ويمتد إلى الداخل، لا يخرج من البطاقة. */
+.mds-chart-bars-slot:first-child .mds-chart-bars-label {
+  inset-inline-end: calc(-1 * 100%);
+  justify-content: flex-start;
+}
+
+.mds-chart-bars-slot:last-child .mds-chart-bars-label {
+  inset-inline-start: calc(-1 * 100%);
+  justify-content: flex-end;
+}
+
+.mds-chart-bars-label-text {
+  color: var(--mds-color-text-secondary);
+  white-space: nowrap;
+  max-inline-size: 100%;
+  overflow: hidden;
+}
+
+/* MANAGE 3.12: the incomplete legend — a stroked square 12 + 4 + the
+   caption; ONLY when an incomplete bar exists (ق2). */
+.mds-chart-bars-legend {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  margin-block-start: var(--mds-size-chart-label-height);
+}
+
+.mds-chart-bars-legend-swatch {
+  inline-size: var(--mds-size-swatch);
+  block-size: var(--mds-size-swatch);
+  flex: none;
+  border: var(--mds-size-incomplete-stroke) solid var(--mds-color-brand-data);
+  border-radius: var(--mds-radius-2xs);
+  box-sizing: border-box;
+}
+
+.mds-chart-bars-legend-text {
+  color: var(--mds-color-text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* A8/§3.9 (الرسوم): the final state with NO animation — the gate's
+     reduced contract (BRIEF 23.14) stops animations outright; the chart
+     simply appears. */
+  .mds-chart-bars-barzone {
+    animation: none;
+  }
+}
+
+/* البند 5 من 1.2: شارة اللمس تعرض الاسم الكامل قبل المبلغ حين يعرض
+ * المحور القصير (§3.5: «الشارة تعرض الاسم الكامل والمبلغ بإشارته»). */
+.mds-chart-bars-badge-label {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+  white-space: nowrap;
+}

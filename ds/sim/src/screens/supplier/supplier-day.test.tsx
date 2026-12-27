@@ -79,7 +79,8 @@ describe('جولة المورد — محرر S-05 ونشره', () => {
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
-    fireEvent.click(screen.getByText('طقم').closest('button')!);
+    // صف الوحدة صار ObjectRow (usePress) — ضغط أحداث المؤشر (جرد الوكيل الخامس).
+    await press(screen.getByText('طقم').closest('button')!);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
@@ -101,9 +102,16 @@ describe('جولة المورد — محرر S-05 ونشره', () => {
     expect(screen.getAllByText('سيظهر إعلانك في السوق فوراً.').length).toBeGreaterThan(0);
     await press(screen.getByRole('button', { name: 'انشر' }));
     await waitFor(() => {
-      // نُشر فوراً: عاد إلى إعلاناتي على تبويب «منشورة» والإعلان الجديد فيه.
-      expect(screen.getAllByText('قوالب كيك ألمنيوم مقاس 8 بوصة').length).toBeGreaterThan(0);
-      expect(screen.getAllByText('تحديث سريع').length).toBeGreaterThan(0);
+      // نُشر فوراً: عاد إلى إعلاناتي والإعلان الجديد في مجموعة «منشورة»
+      // (§5: بلا تبويبات — المجموعة هي القائمة) وبلا زر في صفه.
+      const publishedGroup = [...document.querySelectorAll('.sim-market-group')].find(
+        (g) => (g.querySelector('.sim-market-group__title')?.textContent ?? '').includes('منشورة'),
+      ) as HTMLElement;
+      expect(publishedGroup).toBeTruthy();
+      expect(
+        [...publishedGroup.querySelectorAll('.mds-order-row')].some((r) => r.textContent?.includes('قوالب كيك ألمنيوم مقاس 8 بوصة')),
+      ).toBe(true);
+      expect(publishedGroup.querySelectorAll('.mds-order-row-action').length).toBe(0);
     });
   });
 
@@ -156,7 +164,8 @@ describe('جولة المورد — محرر S-05 ونشره', () => {
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
-    fireEvent.click(screen.getByText('طقم').closest('button')!);
+    // صف الوحدة صار ObjectRow (usePress) — ضغط أحداث المؤشر (جرد الوكيل الخامس).
+    await press(screen.getByText('طقم').closest('button')!);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
@@ -173,15 +182,15 @@ describe('جولة المورد — محرر S-05 ونشره', () => {
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
-    // الصفحة الأولى: المدن — «إربد» تنقل إلى مناطقها.
-    fireEvent.click(screen.getByText('إربد').closest('button')!);
+    // الصفحة الأولى: المدن — «إربد» تنقل إلى مناطقها (ObjectRow — usePress).
+    await press(screen.getByText('إربد').closest('button')!);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
     // بلا صف «كل إربد»: منطقة موقع الإعلان إلزامية (المواصفة M-08/4.1).
     expect(screen.queryByText(/كل إربد/)).toBeNull();
     // الضغط على منطقة يختار ويغلق الورقة فوراً ويكتب المسودة.
-    fireEvent.click(screen.getByText('ابان').closest('button')!);
+    await press(screen.getByText('ابان').closest('button')!);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 120));
     });
@@ -193,13 +202,19 @@ describe('جولة المورد — محرر S-05 ونشره', () => {
     expect(screen.queryByText('ابان')).toBeNull();
   });
 
-  test('S-02: «تحديث سريع» من صف المنشور يفتح ورقته بسعر الإعلان ويحفظ فوراً', async () => {
+  test('S-02: «تحديث سريع» من صفحة الإعلان يفتح ورقته بسعر الإعلان (§5: الصف المنشور بلا زر)', async () => {
     await supplier();
     await press(screen.getByRole('tab', { name: /إعلاناتي/ }));
-    // تبويب «منشورة» ثم الزر في الصف.
-    await press(screen.getByText(/منشورة \(/).closest('button') ?? screen.getByText(/منشورة \(/));
+    // §5: صفوف المنشورة بلا زر — الضغط على الصف يفتح الإعلان،
+    // و«تحديث سريع» في شريط المورد في صفحة الإعلان (M-09).
+    const publishedGroup = [...document.querySelectorAll('.sim-market-group')].find(
+      (g) => (g.querySelector('.sim-market-group__title')?.textContent ?? '').includes('منشورة'),
+    ) as HTMLElement;
+    expect(publishedGroup.querySelectorAll('.mds-order-row-action').length).toBe(0);
+    const firstRow = publishedGroup.querySelector('.mds-order-row') as HTMLElement;
+    await press(firstRow.querySelector('.mds-order-row-content')!);
     await waitFor(() => {
-      expect(screen.getAllByText('تحديث سريع').length).toBeGreaterThan(0);
+      expect(document.querySelector('[data-sim-screen-body="marketListing"]')).toBeTruthy();
     });
     await press(screen.getAllByText('تحديث سريع')[0]!.closest('button') ?? screen.getAllByText('تحديث سريع')[0]!);
     await waitFor(() => {

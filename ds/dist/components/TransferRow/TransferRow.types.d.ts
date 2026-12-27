@@ -19,7 +19,9 @@ export interface TransferRowProps extends Omit<ButtonHTMLAttributes<HTMLButtonEl
     to: string;
     /** The second line: the description when there is one, else «تحويل». */
     caption?: string;
-    /** The amount; Money renders it with NO sign (§2.2 ق1). */
+    /** The amount; Money renders it terracotta (role.money-transfer)
+     *  UNSIGNED (القرار 85 §1 rule 5) — the circle and the color carry
+     *  the meaning. */
     value: MoneyInput;
     /** A7 (`mark`† on the operational rows): when set, the row renders the
      *  party's EntityMark (its letter from this string) INSTEAD of the

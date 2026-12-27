@@ -70,3 +70,29 @@ describe('LedgerRow mark† (A7 — C5)', () => {
     expect(container.querySelector('.mds-ledger-row--with-mark')).not.toBeNull();
   });
 });
+
+
+describe('LedgerRow القرار 85 (§3/§8)', () => {
+  it('direction in/out/transfer lead their circles at 28; loss colors red with NO circle', () => {
+    const { container: cIn } = render(<LedgerRow label="بيع" caption={['ن']} amount={{ value: 25, direction: 'in' }} />);
+    expect(cIn.querySelector('.mds-ledger-row--with-circle')).not.toBeNull();
+    expect(cIn.querySelector('.mds-ledger-row-circle svg')?.getAttribute('width')).toBe('28');
+    expect(cIn.querySelector('.mds-money--in')).not.toBeNull();
+    const { container: cTr } = render(<LedgerRow label="تحويل" caption={['ن']} amount={{ value: 20, direction: 'transfer' }} />);
+    expect(cTr.querySelector('.mds-ledger-row--transfer .mds-ledger-row-circle')).not.toBeNull();
+    expect(cTr.querySelector('.mds-money--transfer')).not.toBeNull();
+    const { container: cLoss } = render(<LedgerRow label="خسارتك" caption={['ن']} amount={{ value: 140, direction: 'loss' }} />);
+    expect(cLoss.querySelector('.mds-ledger-row-circle')).toBeNull();
+    expect(cLoss.querySelector('.mds-money--loss')).not.toBeNull();
+    const { container: cNone } = render(<LedgerRow label="ن" caption={['ن']} amount={{ value: -3, direction: 'none' }} />);
+    expect(cNone.querySelector('.mds-ledger-row--with-circle')).toBeNull();
+    expect(cNone.querySelector('.mds-money--below')).not.toBeNull();
+  });
+
+  it('the A7 mark still wins when the host passes it', () => {
+    const { container } = render(<LedgerRow label="بيع" caption={['ن']} mark="س" amount={{ value: 25, direction: 'in' }} />);
+    expect(container.querySelector('.mds-ledger-row--with-mark')).not.toBeNull();
+    expect(container.querySelector('.mds-ledger-row--with-circle')).toBeNull();
+    expect(container.querySelector('.mds-entity-mark')).not.toBeNull();
+  });
+});

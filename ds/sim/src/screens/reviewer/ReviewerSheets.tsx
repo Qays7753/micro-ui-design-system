@@ -4,31 +4,18 @@
  * التحقق»، its own reject form, and the preview as the shopper sees it —
  * the app's ListingCard + PriceTierTable node), the REAL ObjectSheet for
  * the edit review (ع4's published vs edited price + «اعتمد التعديل») and
- * for the reports decision (بلاغات ع6 + «أبقِ العرض» / «أوقف العرض» — keep
+ * for the reports decision (بلاغات ع6 + «أبقِ الإعلان» / «أوقف الإعلان» — keep
  * and stop are the reports' own verbs, an app composition of real
  * components, not DecisionCard's fixed approve/reject vocabulary), and the
  * REAL DriverApprovalCard (§6.3) for the driver's approval with its data
  * rows as a KeyValueList and the attachments.
  */
-import {
-  ActionBar,
-  Button,
-  DecisionCard,
-  DriverApprovalCard,
-  EntityMark,
-  KeyValueList,
-  ListingCard,
-  Money,
-  ObjectRow,
-  ObjectSheet,
-  PriceTierTable,
-  Well,
-} from '@micro/ds';
+import { ActionBar, Button, DecisionCard, DriverApprovalCard, EntityMark, KeyValueList, ListingCard, Money, ObjectRow, ObjectSheet, PriceTierTable, Well,  } from '@micro/ds';
 import type { DecisionDetails } from '@micro/ds';
 import { useSim, useSimDispatch } from '../../state/store';
 import { REJECT_REASONS, VERIFY_ITEMS } from '../../data/review';
 import type { Listing } from '../../data/types';
-import { moneyText } from '../parts';
+import { dinarText, moneyText } from '../parts';
 
 /** The listing preview as the shopper sees it — the app's own nodes
  *  (§6.2: ListingCard + PriceTierTable inside the decision's sheet). */
@@ -101,14 +88,14 @@ export function DecisionSheet({ listing, mode, onDismiss }: { listing: Listing; 
             ))}
           </div>
           <ActionBar
-            label="أبقِ العرض"
+            label="أبقِ الإعلان"
             onPress={() => {
               dispatch({ type: 'listing/stop', listingId: listing.id, stop: false });
               dispatch({ type: 'ui/openSheet', id: null });
             }}
           />
           <Button variant="text" onPress={() => { dispatch({ type: 'listing/stop', listingId: listing.id, stop: true }); dispatch({ type: 'ui/openSheet', id: null }); }}>
-            أوقف العرض
+            أوقف الإعلان
           </Button>
         </div>
       </ObjectSheet>
@@ -125,8 +112,8 @@ export function DecisionSheet({ listing, mode, onDismiss }: { listing: Listing; 
     >
       <div className="sim-sheet__body">
         <div className="sim-rows">
-          <ObjectRow label="المنشور الآن" value={<span className="sim-money">{`${moneyText(listing.price ?? 0)} د`}</span>} />
-          <ObjectRow label="المعدّل بانتظار المراجعة" value={<span className="sim-money">{`${moneyText(listing.editedPrice ?? 0)} د`}</span>} />
+          <ObjectRow label="المنشور الآن" value={<span className="sim-money">{`${dinarText(moneyText(listing.price ?? 0))}`}</span>} />
+          <ObjectRow label="المعدّل بانتظار المراجعة" value={<span className="sim-money">{`${dinarText(moneyText(listing.editedPrice ?? 0))}`}</span>} />
         </div>
         <ActionBar
           label="اعتمد التعديل"

@@ -50,6 +50,7 @@ export function IconButton({
     'mds-icon-button',
     effectiveDensity === 'large' ? 'mds-icon-button--large' : '',
     variant === 'secondary' ? 'mds-icon-button--secondary' : '',
+    variant === 'primary' ? 'mds-icon-button--primary' : '',
     isPressed ? 'mds-icon-button--pressed' : '',
     className,
   ]
@@ -57,19 +58,21 @@ export function IconButton({
     .join(' ');
 
   return (
+    /* ف1: pressProps BEFORE rest — the caller's own onClick (if any) wins
+       over the hook's keyboard fallback (one press, one call). */
     <button
       ref={ref}
       id={id}
       style={style}
       data-ds-check="icon-button"
-      {...rest}
       {...pressProps}
+      {...rest}
       type="button"
       className={classes}
       aria-label={label}
       disabled={disabled}
     >
-      {variant === 'secondary' ? (
+      {variant === 'secondary' || variant === 'primary' ? (
         <span className="mds-icon-button-tile" aria-hidden="true" data-ds-check="icon-button-secondary" />
       ) : null}
       {children}

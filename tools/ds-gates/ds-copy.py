@@ -87,7 +87,13 @@ def check_text(key, kind, text):
             # waiver the lexicon check applies); the ABSOLUTE rules
             # (exclamation marks, three dots) never yield.
             problems.append(f"banned phrase «{phrase}» (BRIEF 24.2)")
-    if kind == "button" and text in BANNED_BUTTONS:
+    # 79ج (R2 §7): the override waives the heuristic lists too — the
+    # same documented semantics the banned-phrase check applies one
+    # block above («the override waives ALL heuristic limits; the
+    # ABSOLUTE rules — exclamation marks, three dots — never yield»).
+    # button.cancel is the sanctioned case: R2 §7 approves «إلغاء» as
+    # the search-exit word verbatim (K1.3: الخروج بلا اعتماد = إلغاء).
+    if kind == "button" and text in BANNED_BUTTONS and not override:
         problems.append(f"generic one-word button «{text}» (BRIEF 24.2)")
     if EXCLAMATION in text:
         problems.append("exclamation mark (BRIEF 24.2: none anywhere in the UI)")

@@ -1,0 +1,6 @@
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+PASS ds-motion/tokens/chromium | 1068 animated elements, 33 token durations; reduce stops everything or fades
+PASS ds-motion/tokens/webkit | 1064 animated elements, 33 token durations; reduce stops everything or fades
+total: 2 ok, 0 failed

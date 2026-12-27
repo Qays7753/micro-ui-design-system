@@ -27,7 +27,7 @@ async function settle() {
 
 /** مسار المالك حتى ضغطة تواصل حقيقية في M-09 (تسجّل الوقت للمشغّل). */
 async function contactFirstListing() {
-  await press(screen.getByText('ورشة الياسمين للخياطة'));
+  await press(screen.getByText('Zman Greens'));
   await settle();
   const tab = screen.getAllByRole('tab').find((b) => b.textContent === 'السوق')!;
   await press(tab);

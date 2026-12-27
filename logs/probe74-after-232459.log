@@ -1,0 +1,12 @@
+warning: `VIRTUAL_ENV=/home/z/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+[after] target: http://127.0.0.1:45383/micro-ui-design-system/
+[after] chromium 100%: maxAbsDx=0 bottomSpread=0 dayHspread=0 latest=[5] dir=rtl
+[after] chromium 130%: maxAbsDx=0 bottomSpread=0.0 dayHspread=0 latest=[5] dir=rtl
+[after] chromium 200%: maxAbsDx=0 bottomSpread=0 dayHspread=0 latest=[5] dir=rtl
+[after] chromium wrapProbe: bottomSpread=0 dayHeights=[20, 20, 20, 20, 20, 20, 20] liftedSlots=[]
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+[after] webkit 100%: maxAbsDx=0 bottomSpread=0 dayHspread=0 latest=[5] dir=rtl
+[after] webkit 130%: maxAbsDx=0 bottomSpread=0.0 dayHspread=0 latest=[5] dir=rtl
+[after] webkit 200%: maxAbsDx=0 bottomSpread=0 dayHspread=0 latest=[5] dir=rtl
+[after] webkit wrapProbe: bottomSpread=0 dayHeights=[20, 20, 20, 20, 20, 20, 20] liftedSlots=[]
+written: /home/z/my-project/reports/ds-standard/probe-74-finance-chart.json

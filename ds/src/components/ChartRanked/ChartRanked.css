@@ -72,9 +72,25 @@
   padding: 0;
   font: inherit;
   cursor: pointer;
-  color: var(--mds-color-brand-anchor);
-  text-decoration: underline;
+  /* 79/ف21 (MICRO-POLISH-R2-1.0): لا خط تحت نص داخل عنصر قابل للضغط
+     كله — «عرض الكل» رابط نصي بلون brand-text وحده (R2 §6 نمط
+     «كيف حُسبت؟» نفسه: زر نصي بلون brand-text بلا خط تحته). */
+  color: var(--mds-color-brand-text);
+  text-decoration: none;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* 204 (23.2): الضغط والتعطيل يغيّران الأسلوب المحسوب للزر نفسه —
+   لون brand-anchor-pressed عند الضغط (نمط «اجعل الكل مقروءاً» نفسه)،
+   ولون disabled-fg عند التعطيل. لا زر تفاعلي صامت اللمس. */
+.mds-chart-ranked-all:active,
+.mds-chart-ranked-all[data-pressed] {
+  color: var(--mds-color-brand-anchor-pressed);
+}
+
+.mds-chart-ranked-all:disabled {
+  color: var(--mds-color-disabled-fg);
+  cursor: default;
 }
 
 @media (prefers-reduced-motion: reduce) {

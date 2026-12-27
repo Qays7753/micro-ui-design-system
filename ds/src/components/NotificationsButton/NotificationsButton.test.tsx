@@ -59,3 +59,16 @@ describe('NotificationsButton (BRIEF 9.1, 23.24(2))', () => {
     expect(css).toContain('var(--mds-color-canvas)');
   });
 });
+
+describe('micro-r4/1 §2 count — the deleted variant (moved to NotificationsBell)', () => {
+  it('no count classes or states remain in the component', () => {
+    const css = readFileSync(join(__dirname, 'NotificationsButton.css'), 'utf8');
+    expect(css).not.toContain('.mds-notifications-count');
+    expect(css).not.toContain('.mds-notifications-tile');
+    expect(css).not.toContain('.mds-notifications-bell');
+    expect(NotificationsButtonStates).not.toContain('countVariant');
+    expect(NotificationsButtonStates).not.toContain('countNinePlus');
+    expect(NotificationsButtonStates).not.toContain('swingOnArrival');
+  });
+});
+

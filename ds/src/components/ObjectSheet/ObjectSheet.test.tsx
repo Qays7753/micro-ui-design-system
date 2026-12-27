@@ -12,6 +12,34 @@ import { ObjectSheet } from './ObjectSheet';
 import { ObjectSheetStates } from './ObjectSheet.states';
 
 describe('ObjectSheet (BATCH2-SPECS §1.19)', () => {
+  /* conf92 (صفحة الطلب والعنوان): accessibilityLabel اختياري —
+   * الاسم المقروء حين يختلف عن العنوان الظاهر. السلوك الافتراضي
+   * (بدونه) بلا تغيير: الاسم المقروء هو العنوان نفسه. */
+  it('بلا accessibilityLabel: الاسم المقروء هو العنوان (الافتراضي بلا تغيير)', async () => {
+    const onDismiss = vi.fn();
+    render(<ObjectSheet label="جلسة قياس" value="طلب 1210" onDismiss={onDismiss} />);
+    const sheet = document.querySelector('.mds-sheet') as HTMLElement;
+    expect(sheet.getAttribute('aria-label')).toBe('جلسة قياس');
+    // العنوان الظاهر أيضًا «جلسة قياس» وحده
+    expect(document.body.textContent).toContain('جلسة قياس');
+  });
+
+  it('مع accessibilityLabel: الاسم المقروء يغلب والعنوان الظاهر كما هو', async () => {
+    const onDismiss = vi.fn();
+    render(
+      <ObjectSheet
+        label="جلسة قياس"
+        accessibilityLabel="جلسة قياس، طلب 1210"
+        value="طلب 1210"
+        onDismiss={onDismiss}
+      />,
+    );
+    const sheet = document.querySelector('.mds-sheet') as HTMLElement;
+    expect(sheet.getAttribute('aria-label')).toBe('جلسة قياس، طلب 1210');
+    // العنوان الظاهر بلا الرقم المكرر
+    expect(document.body.textContent).toContain('جلسة قياس');
+  });
+
   afterEach(() => cleanup());
 
   it('composes Sheet with the structured object header (§1.19-2 part 1)', () => {

@@ -25,7 +25,10 @@ export interface DebtCardProps
   label: string;
   /** The remaining amount; Money renders it in the debt form «لك 45 د». */
   value: MoneyInput;
-  /** Who owes whom (owed-to-you → لك, you-owe → عليك). */
+  /** Who owes whom (owed-to-you → لك, you-owe → عليك) — it also picks
+   *  the القرار 85 meaning: لك rides the FILLED green circle with a
+   *  green amount, عليك the HOLLOW petrol circle with a petrol amount
+   *  (§2.3: «لك»/«عليك» في البلاطة والصفوف والورقة — دائرة ولون). */
   debt: DebtSideProp;
   /** The second line: «يستحق 30/11/2026» (no date → omit). */
   caption?: string;

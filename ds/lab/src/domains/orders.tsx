@@ -240,8 +240,18 @@ function OrdersCompose() {
           ) : null}
           <IconButton label={search ? ar['button.back'].text : t('title.searchField')} onPress={() => setSearch(!search)} className="lab-key" />
           <Section label={t('title.needsYou')} caption={2}>
-            <OrderCard label="سلمى الحوراني" caption="فستان سهرة" value={45} time="التسليم اليوم 4:00 م" tone="done" />
-            <OrderCard label="خالد الزعبي" caption="بدلة كاملة" value={120} time="غداً 12:00 م" tone="problem" />
+            {/* البند 168 (جولة متابعة 79): البطاقتان مجموعة واحدة —
+                طلبان محتاجان قراراً من النوع نفسه (عقد P1 للقراءة
+                المتتابعة) — فتُدمجان في سطح واحد مثل قسم «الجارية» تحتَه،
+                وبطاقات السطح تركب في غلاف عمود بفجوة 12 (space-12) كما
+                تركب الصفوف داخل أسطح المحاكاة (sim-rows) — فلا تبقى
+                بين سطحين فجوة 8 (13.4: ≥ surface-to-surface). */}
+            <Surface>
+              <div className="lab-cards">
+                <OrderCard label="سلمى الحوراني" caption="فستان سهرة" value={45} time="التسليم اليوم 4:00 م" tone="done" />
+                <OrderCard label="خالد الزعبي" caption="بدلة كاملة" value={120} time="غداً 12:00 م" tone="problem" />
+              </div>
+            </Surface>
           </Section>
           <Section label={ar['orders.active'].text} caption={2}>
             <Surface>

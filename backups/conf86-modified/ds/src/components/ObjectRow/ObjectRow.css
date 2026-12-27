@@ -1,0 +1,259 @@
+/*
+ * ObjectRow.css — BRIEF 23.4 + 23.2. Every value is a token reference; no
+ * raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-object-row {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-row-gap);
+  width: 100%;
+  padding: var(--mds-layout-row-padding-block) var(--mds-layout-row-padding-inline);
+  /* Heights (و-1 هـ1): the height follows what starts the row — an entity
+     row renders the EntityMark 44, so it is 72, one line or two; the
+     one-line row centers its text vertically (align-items: center). The
+     icon row (ت4) rides the row-plain 56. */
+  min-height: var(--mds-size-row-with-mark);
+  background-color: transparent;
+  border: none;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  /* C2.2 (البند 104): the text column's floor (min-inline-size below) and
+     the end's content width (flex-shrink: 0 below) share one line; when
+     they cannot («إن لم يتسعا»)، the END wraps below the text («تنزل
+     النهاية تحت النص») — the row grows a line, nothing is cut. Without
+     this, a squeezed caption column (77px on 320-f200) broke every
+     separator-bearing unit mid-unit (overflow-wrap: anywhere above) and
+     check 9's separators dangled at drawn line edges. */
+  flex-wrap: wrap;
+}
+
+/* The text column takes the remaining space and gives its overflow to
+   the title's ellipsis (23.4 item 3).
+   خ9 (لوحة المؤشرات §3.8 / C2): عمود النص يُعرَض بعرض محتواه كاملاً
+   (max-content) ولا ينكمش — فإذا لم يتّسع العنوان مع عمود النهاية
+   على السطر نفسه نزلت النهاية تحته (flex-wrap على الصف) وأخذ
+   العنوان سطره كاملاً بلا قص، كما في C2: «المبلغ ينزل تحت
+   التسمية». القص بـ«…» يبقى ملاذاً أخيراً وحده: عنوان أطول من
+   الصف كله (سقف 100%) فيُقص داخل عرضه الكامل. الأرضية (min-width)
+   تبقى للعناوين القصيرة. */
+.mds-object-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-row-line-gap);
+  flex-grow: 1;
+  flex-shrink: 0;
+  flex-basis: max-content;
+  max-inline-size: 100%;
+  /* C2.2: the text column never shrinks under the row-text floor; the end
+     column wraps below instead (flex-wrap on the row). The title's
+     ellipsis keeps working above the floor. */
+  min-inline-size: var(--mds-size-row-text-min-width);
+}
+
+.mds-object-row-title {
+  /* type quartet shared via .mds-type-body-strong (base.css, ds-dup) */
+  color: var(--mds-color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mds-object-row-caption {
+  /* type trio shared via .mds-type-caption (base.css, ds-dup) */
+  color: var(--mds-color-text-secondary);
+  /* DIAGNOSIS-PHONE #13 (the 0.3.19 narrow-display round): the caption
+     WRAPS instead of clinging to one line. The old nowrap+ellipsis could
+     never engage inside real compositions — the row's intrinsic width
+     carried the full 200% caption line (387-402px on a 360/320 screen)
+     out past the viewport, and the caption was cut at the SCREEN edge
+     with no «…» at all. At 100% captions fit one line (23.4's anatomy
+     unchanged); at 200% the caption breaks to a second line and the row
+     grows in height — the same documented 200% story as Button's label
+     (23.20: «بخط 200% تنكسر لسطرين ويزيد الارتفاع») and the batch
+     text-scale rule (no clipping at 200%). The TITLE keeps its
+     documented one-line ellipsis (23.4: «يُقص بـ«…»»). overflow-wrap:
+     anywhere is the word-level half of the same promise: a squeezed text
+     column (the end column never shrinks, 23.4 item 5) breaks even a
+     single over-wide word instead of spilling it past the row — the same
+     safety LineItemRow's quantity text carries. */
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* The end column: width by content, NEVER truncated (23.4 item 5) —
+   the VALUE's own line is the floor. DIAGNOSIS-PHONE #2's decision: the
+   column's flex BASIS is capped at half the row (max-inline-size: 50%)
+   so a long secondary trailing line can never claim more than half the
+   row and starve the title's column to zero (the uncapped basis of a
+   650px one-line trailing collapsed the main column to 0px — the title
+   vanished and the caption stacked 36 lines); the pathological line
+   wraps inside the capped box exactly as before (the #13 caption
+   precedent, now for the end column). C2.2 (#104): the column no longer
+   SHRINKS below its content («بعرض محتواه» literally) — under width
+   pressure it keeps its width and the ROW wraps the end below the text
+   instead (the row's flex-wrap), so the value's nowrap line and the
+   time's one line are preserved exactly, never truncated. At normal
+   widths real end columns (value + time) sit far below half the row:
+   the cap binds only the pathological line the diagnosis warned
+   about.
+   #144 (مراجعة الهاتف): الحد الأدنى الصريح — السقف (50%) كان يقبض
+   «الحد الأدنى التلقائي» للخانة نفسه (اقتراح الحجم يُثبَّط بالسقف)،
+   ففي 320×200% قيمة «+145.750 د» (163px، nowrap) اقتُطعت داخل خانة
+   111px وخرجت عن حافة العرض بلا تمرير يسترجعها (RTL). الحد الصريح
+   min-content يرجع للقاعدة أصلها: سطر القيمة هو الأرضية، والسقف
+   يبقى للسطر الزائف الطويل وحده (حدّه الأدنى صغير). */
+.mds-object-row-end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--mds-layout-row-line-gap);
+  flex-shrink: 0;
+  min-inline-size: min-content;
+  max-inline-size: 50%;
+}
+
+.mds-object-row-value {
+  /* type quartet shared via .mds-type-amount-row (base.css, ds-dup) */
+  color: var(--mds-color-text-primary);
+  font-variant-numeric: var(--mds-font-numeric);
+  white-space: nowrap;
+}
+
+.mds-object-row-time {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+  /* DIAGNOSIS-PHONE #2's library decision (the #13 precedent extended
+     to the end column's secondary line): the trailing time/secondary text
+     WRAPS under width pressure (320 / 200% font) instead of pushing the
+     row past the viewport — the word-level min-content is the mechanism
+     that kills the push. 23.4 item 5's "never truncated" is PRESERVED:
+     nothing gains an ellipsis, the line simply breaks like the caption's
+     own 200% story; the VALUE above it keeps the money discipline
+     (nowrap — the number never breaks, the documented horizontal-scroll
+     contract carries a number wider than the screen). */
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Press (23.2 + 1.7 ت13): the row inset — surface-pressed with the
+   pressed-row inset from the surface's edges and the r-sm 8 corner (ت13:
+   16 before, to sit inside a surface whose own corner is now 16 — the
+   signature reads and the highlight floats). The box SHRINKS by the two
+   insets (width calc + margins, so a width:100% row never overflows its
+   parent) while the row's own inline padding absorbs the same 8px: the
+   CONTENT box stays byte-identical — every child sits exactly where it
+   was, only the painted highlight narrows. */
+/* R2-C5 = R4-30 (العين الجديدة؛ قرار المنسّق التنفيذي: «الصف غير
+   القابل للفتح: بلا سهم وبلا هيئة ضغط»): the component already emits
+   mds-object-row--passive for a row without onPress (a div, no
+   pressProps, and no arrow by construction), but the :active face below
+   still painted on it — a tap on a dead row answered with the pressed
+   surface and nothing else, so the driver-record rows that do not open
+   looked exactly like the one that does. The press rule now skips the
+   passive row entirely: the shape promises the behaviour, and a row
+   that opens nothing never promises opening. */
+.mds-object-row:not(.mds-object-row--passive):active,
+.mds-object-row:not(.mds-object-row--passive)[data-pressed],
+.mds-object-row:not(.mds-object-row--passive).mds-object-row--pressed {
+  background-color: var(--mds-color-surface-pressed);
+  border-radius: var(--mds-radius-sm);
+  width: calc(100% - 2 * var(--mds-layout-pressed-row-inset));
+  margin-inline: var(--mds-layout-pressed-row-inset);
+  padding-inline: calc(var(--mds-layout-row-padding-inline) - var(--mds-layout-pressed-row-inset));
+}
+
+/* Landed (ح26, A10 — Conflict 12 resolved on the ladder): the geometry
+   only lives here — the floating-inset shape the light rides; the light
+   itself is motion.css's mds-landed-hold + mds-landed-fade pair keyed by
+   data-ds-landed, in motion.landed.color (Decision 20: brand-signal-tint)
+   with the ladder's own reduced mark (landed.reduced — a static light
+   then a 150 fade), so no animation and no reduced override belongs to
+   this file anymore. */
+.mds-object-row--landed {
+  border-radius: var(--mds-radius-sm);
+  width: calc(100% - 2 * var(--mds-layout-pressed-row-inset));
+  margin-inline: var(--mds-layout-pressed-row-inset);
+  padding-inline: calc(var(--mds-layout-row-padding-inline) - var(--mds-layout-pressed-row-inset));
+}
+
+.mds-object-row:focus-visible {
+  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
+  outline-offset: calc(-1 * var(--mds-border-focus-ring-offset));
+}
+
+/* Disabled (23.24(15)): the row's own color dims — children inherit. */
+.mds-object-row:disabled {
+  cursor: default;
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-object-row:disabled .mds-object-row-title,
+.mds-object-row:disabled .mds-object-row-caption,
+.mds-object-row:disabled .mds-object-row-value,
+.mds-object-row:disabled .mds-object-row-time {
+  color: inherit;
+}
+
+.mds-object-row:disabled:active,
+.mds-object-row:disabled[data-pressed] {
+  background-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-object-row {
+    transition: none;
+  }
+}
+
+/* ت4 (1.7): the icon row — height row-plain 56, the leading icon 20 in
+   text-secondary (no mark box). */
+.mds-object-row--icon {
+  min-height: var(--mds-size-row-plain);
+  /* القرار 75(أ): the divider lead this row hands its list surface —
+     the line starts after the 20 icon + its gap (at the text's own
+     start), never under the icon. */
+  --mds-row-divider-lead: calc(
+    var(--mds-layout-row-divider-inset-20) + var(--mds-layout-row-gap)
+  );
+}
+
+/* القرار 75(أ): the mark row's divider lead — the line starts after
+   the 44 EntityMark + its gap (the row-divider-inset token pair's mark
+   value), at the text's own start. */
+.mds-object-row--mark {
+  --mds-row-divider-lead: calc(
+    var(--mds-layout-row-divider-inset-44) + var(--mds-layout-row-gap)
+  );
+}
+
+.mds-object-row-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* DIAGNOSIS-PHONE #21 (the roles screen): the slot is a MINIMUM, never a
+     fixed box. The ت4 icon is 20 so the auto box is exactly 20 (unchanged);
+     a LARGER node — the project-switcher row passes an EntityMark 44 —
+     sized its own content here, so the fixed 20 clipped the box and let
+     the mark overflow −26.5px INTO the name column while the row's own
+     layout.row-gap stayed a dead letter. min-inline-size/min-block-size
+     keep the empty-slot floor at 20 while the content sizes the box, so
+     the flex gap between the mark and the text column is REAL again —
+     whatever the node, the mark-to-name distance is layout.row-gap. */
+  min-inline-size: var(--mds-size-icon-20);
+  min-block-size: var(--mds-size-icon-20);
+  color: var(--mds-color-text-secondary);
+}
+
+/* القرار 21 (#51): the accent word in the title and the plain-text
+   total paint brand-signal-text — «اليوم» و«المجموع بلونه» في سطر
+   اليوم (L6). The type itself never changes — only the color. */
+.mds-object-row-hl,
+.mds-object-row-value--hl {
+  color: var(--mds-color-brand-signal-text);
+}

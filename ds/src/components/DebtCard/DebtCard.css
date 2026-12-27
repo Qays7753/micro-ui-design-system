@@ -33,7 +33,14 @@
   flex-direction: column;
   gap: var(--mds-layout-row-line-gap);
   flex: 1;
-  min-width: 0;
+  /* §8-2 (القرار 85): a RESPONSIVE floor (the rows' own pattern, tuned
+     for the head's 44 mark): without it a >7-khanat debt amount's
+     min-content crushed the name into a 10px letter tower (the probe's
+     320/100 finding). When floor+mark+end cannot share the line the
+     END wraps under the name (§2.4 item 6, the documented card
+     behavior); the sim's real debt values (12.500، 1,280) keep the
+     amount beside the name everywhere. */
+  min-inline-size: min(var(--mds-size-row-text-min-width), 24%);
   align-items: flex-start;
 }
 
@@ -44,7 +51,47 @@
   gap: var(--mds-layout-row-line-gap);
 }
 
+/* §8-2/ف18 (القرار 85): the value line (circle + the debt Money) wraps
+   UNDER ITSELF under extreme pressure (200% with a >7-khanat amount) —
+   the Money drops below the circle INSIDE the end column instead of
+   escaping the card's edge; at normal widths nothing wraps. */
 /* Progress and the action follow at 12 gaps. */
+/* القرار 85 §2.3/§3: the debt circle at 28 beside the amount — the
+   value line carries [circle][لك 45.000 د] with the meaning's color. */
+.mds-debt-card-value {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-2);
+  /* §8-2/ف18 (القرار 85): the value line (circle + the debt Money) wraps
+     UNDER ITSELF under extreme pressure (200% with a >7-khanat amount) —
+     the Money drops below the circle INSIDE the end column instead of
+     escaping the card's edge; at normal widths nothing wraps. */
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  row-gap: var(--mds-space-2);
+}
+
+.mds-debt-card-circle {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.mds-debt-card-circle--in {
+  color: var(--mds-role-money-in);
+}
+
+.mds-debt-card-circle--out {
+  color: var(--mds-role-money-out);
+}
+
+/* §6 (القرار 85 — البند 192): hidden amounts — the debt circle beside
+   the amount keeps its shape (filled/hollow) but rests text-secondary;
+   the meaning's color goes with the amount, the shape stays for the
+   color-blind reading (§3). */
+.mds-debt-card--amounts-hidden .mds-debt-card-circle {
+  color: var(--mds-color-text-secondary);
+}
+
 .mds-debt-card-progress {
   margin-top: var(--mds-space-12);
 }

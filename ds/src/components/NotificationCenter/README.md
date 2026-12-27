@@ -58,3 +58,7 @@
 عنصر `NotificationItem`: `value` (هوية الهدف)، `label` (النص — عقدة)،
 `leading` (العلامة)، `time`، `mode` (`'today' \| 'earlier'`)،
 `unread`.
+
+## ما حُذف
+
+خيار `variant="page"` (micro-r4/1-notifications §1–§7، دفعة 0.21.0) انتقل إلى مكوّنه الخاص `NotificationsPage` (micro-r5/2-notifications-search، القرار 91: النسخ أولاً) مع خصائصه (`onMarkAllRead` و`emptyHint`) وحقول العنصر (`media` و`stamp` و`context` و`actions` و`result` و`due`) وحالاته الخمس (`page*`) — حُذفت من هنا كلها. الورقة (الصيغة الوحيدة الباقية) كما كانت تماماً.

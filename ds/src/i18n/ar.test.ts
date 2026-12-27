@@ -75,7 +75,8 @@ describe('ar dictionary (BRIEF 24)', () => {
 
   it('binds money aria texts from the dictionary', () => {
     expect(getMoneyTexts().unit).toBe('د');
-    expect(getMoneyTexts().minus).toBe('سالب');
+    expect(getMoneyTexts().belowZero).toBe('تحت الصفر بـ');
+    expect(getMoneyTexts().transferWord).toBe('تحويل');
     expect(getMoneyTexts().hidden).toBe('المبلغ مخفي');
     expect(getMoneyTexts().hiddenGlyph).toBe('••••');
   });

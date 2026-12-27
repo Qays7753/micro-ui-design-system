@@ -1,0 +1,165 @@
+{
+  "phase": "before",
+  "engines": {
+    "chromium": {
+      "segmented320": [
+        {
+          "trackW": 288,
+          "trackScrollW": 303,
+          "trackClientW": 286,
+          "per": [
+            {
+              "text": "داخل",
+              "w": 72,
+              "right": 284,
+              "left": 212,
+              "clipped": false,
+              "lines": 1
+            },
+            {
+              "text": "خارج",
+              "w": 72,
+              "right": 208,
+              "left": 136,
+              "clipped": false,
+              "lines": 1
+            },
+            {
+              "text": "تحويل",
+              "w": 72,
+              "right": 132,
+              "left": 60,
+              "clipped": false,
+              "lines": 1
+            },
+            {
+              "text": "الكل",
+              "w": 72,
+              "right": 56,
+              "left": -16,
+              "clipped": false,
+              "lines": 1
+            }
+          ],
+          "maxSegRight": 284,
+          "minSegLeft": -16
+        }
+      ],
+      "objectRow200": [
+        {
+          "title": "سلمى الحوراني",
+          "clipped": false,
+          "titleClientW": 214,
+          "titleScrollW": 214,
+          "endBeside": false,
+          "titleTop": -1601,
+          "endTop": -1457,
+          "endBelow": true,
+          "rowH": 260
+        },
+        {
+          "title": "سلمى الحوراني",
+          "clipped": true,
+          "titleClientW": 120,
+          "titleScrollW": 175,
+          "endBeside": true,
+          "titleTop": -1341,
+          "endTop": -1301,
+          "endBelow": false,
+          "rowH": 196
+        },
+        {
+          "title": "سلمى الحوراني",
+          "clipped": false,
+          "titleClientW": 214,
+          "titleScrollW": 214,
+          "endBeside": false,
+          "titleTop": -269,
+          "endTop": -125,
+          "endBelow": true,
+          "rowH": 300
+        }
+      ]
+    },
+    "webkit": {
+      "segmented320": [
+        {
+          "trackW": 288,
+          "trackScrollW": 303,
+          "trackClientW": 286,
+          "per": [
+            {
+              "text": "داخل",
+              "w": 72,
+              "right": 284,
+              "left": 212,
+              "clipped": false,
+              "lines": 1
+            },
+            {
+              "text": "خارج",
+              "w": 72,
+              "right": 208,
+              "left": 136,
+              "clipped": false,
+              "lines": 1
+            },
+            {
+              "text": "تحويل",
+              "w": 72,
+              "right": 132,
+              "left": 60,
+              "clipped": false,
+              "lines": 1
+            },
+            {
+              "text": "الكل",
+              "w": 72,
+              "right": 56,
+              "left": -16,
+              "clipped": false,
+              "lines": 1
+            }
+          ],
+          "maxSegRight": 284,
+          "minSegLeft": -16
+        }
+      ],
+      "objectRow200": [
+        {
+          "title": "سلمى الحوراني",
+          "clipped": false,
+          "titleClientW": 214,
+          "titleScrollW": 214,
+          "endBeside": false,
+          "titleTop": -1601.5,
+          "endTop": -1457.5,
+          "endBelow": true,
+          "rowH": 260
+        },
+        {
+          "title": "سلمى الحوراني",
+          "clipped": true,
+          "titleClientW": 120.3,
+          "titleScrollW": 175,
+          "endBeside": true,
+          "titleTop": -1341.5,
+          "endTop": -1301.5,
+          "endBelow": false,
+          "rowH": 196
+        },
+        {
+          "title": "سلمى الحوراني",
+          "clipped": false,
+          "titleClientW": 214,
+          "titleScrollW": 214,
+          "endBeside": false,
+          "titleTop": -269.5,
+          "endTop": -125.5,
+          "endBelow": true,
+          "rowH": 300
+        }
+      ]
+    }
+  }
+}

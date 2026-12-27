@@ -9,26 +9,37 @@
   gap: var(--mds-space-8);
 }
 
-/* The plot: the full width, the chart's height; the slots share it
-   equally (the slot = the width ÷ count — 288÷n at 320). */
+/* The plot: the full width, the chart's height. The drawing area (all
+   bar geometry) is its top part — chart-height MINUS the label band —
+   and the label band (خ3: below the drawing, never inside it) fills the
+   rest. m21 keeps its contract: the labels sit inside the box. */
 .mds-chart-bars-plot {
   position: relative;
   display: flex;
-  align-items: flex-end;
-  /* m21: the plot owns its labels' height — they sit INSIDE its box
-     (never below it into the next section's space). */
-  block-size: calc(var(--mds-size-chart-height) - var(--mds-size-chart-label-height));
-  padding-block-end: var(--mds-size-chart-label-height);
-  box-sizing: content-box;
+  align-items: flex-start;
+  block-size: var(--mds-size-chart-height);
   min-inline-size: 0;
   touch-action: pan-y; /* م3: vertical scroll passes; the horizontal drag alone reads the value */
+}
+
+/* خ2 (لوحة §3.8): منطقة الرسم وحدها — صندوق احتواء خط الصفر. قبلها
+   كان الخط متموضعاً في صندوق حشو الرسم (ارتفاع الرسم مع حزام
+   التسميات) فينزل عن قاعدة الأعمدة بـ(نسبة الصفر × حزام التسميات).
+   داخل هذا الغلاف تحل نسب الـinset على ارتفاع الأعمدة وحده. */
+.mds-chart-bars-area {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  block-size: calc(var(--mds-size-chart-height) - var(--mds-size-chart-label-height));
 }
 
 .mds-chart-bars-slot {
   position: relative;
   flex: 1 1 0;
   min-inline-size: 0;
-  block-size: 100%;
+  /* خ2/خ3: الخانة بارتفاع منطقة الرسم وحدها — الأعمدة ونسبها
+     أعلاه، وحزام التسميات تحتها بلا تركيب. */
+  block-size: calc(var(--mds-size-chart-height) - var(--mds-size-chart-label-height));
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -60,8 +71,12 @@
 .mds-chart-bars-bar {
   position: absolute;
   inset-inline: 0;
-  inline-size: 100%;
-  max-inline-size: var(--mds-size-chart-bar-max);
+  /* خ1 (لوحة §3.8 / §3.5): عرض العمود quality.bar-width-ratio من
+     خانته (0.6) — فالفراغ بين عمودين متجاورين 40% من الخانة — وحده
+     الأقصى size.bar-max-width (24). الرمز القديم size.chart-bar-max
+     لم يكن موجوداً أصلاً فكانت var() بلا قيمة والأعمدة ملتصقة. */
+  inline-size: calc(var(--mds-quality-bar-width-ratio) * 100%);
+  max-inline-size: var(--mds-size-bar-max-width);
   margin-inline: auto;
   border-radius: var(--mds-radius-2xs) var(--mds-radius-2xs) 0 0;
   background-color: var(--mds-role-chart-series);
@@ -109,6 +124,9 @@
   inset-block-start: var(--mds-space-8);
   inset-inline: 0;
   display: flex;
+  /* البند 5 من 1.2: الاسم الكامل والمبلغ معا في الشارة — مسافة رمز
+     بينهما (المبلغ وحده حين لا قصير: المسافة لا تظهر). */
+  gap: var(--mds-space-4);
   justify-content: center;
   /* F12.4: no layer outside layer.* — the badge rides the content layer
      token over the bars (the Gallery precedent: an explicit content-layer
@@ -135,16 +153,30 @@
   border-block-start: var(--mds-border-hairline) solid var(--mds-role-chart-zero-line);
 }
 
-/* The axis label under the slot (3.12: first + last when they don't
-   fit — the component measures and hides the middle). */
+/* The axis label: BELOW the drawing area — خ3 (لوحة §3.8): التسمية
+   تحت أدنى نقطة في الرسم لا داخله، فلا تركب عموداً سالباً بعد الآن.
+   حزامها (chart-label-height) محجوز داخل ارتفاع الرسم الكلي. */
 .mds-chart-bars-label {
   position: absolute;
-  inset-block-end: 0;
+  inset-block-start: 100%;
   inset-inline: 0;
   display: flex;
   justify-content: center;
   min-inline-size: 0;
   text-align: center;
+}
+
+/* خ3: أول تسمية وآخرها تمتدان إلى داخل الرسم (صفحة إضافية بعرض خانة
+   نحو مركز الرسم) فلا تقص عند إطار اللوحة حين تضيق الخانة («026») —
+   النص يحتضن حافة الإطار ويمتد إلى الداخل، لا يخرج من البطاقة. */
+.mds-chart-bars-slot:first-child .mds-chart-bars-label {
+  inset-inline-end: calc(-1 * 100%);
+  justify-content: flex-start;
+}
+
+.mds-chart-bars-slot:last-child .mds-chart-bars-label {
+  inset-inline-start: calc(-1 * 100%);
+  justify-content: flex-end;
 }
 
 .mds-chart-bars-label-text {
@@ -183,4 +215,14 @@
   .mds-chart-bars-barzone {
     animation: none;
   }
+}
+
+/* البند 5 من 1.2: شارة اللمس تعرض الاسم الكامل قبل المبلغ حين يعرض
+ * المحور القصير (§3.5: «الشارة تعرض الاسم الكامل والمبلغ بإشارته»). */
+.mds-chart-bars-badge-label {
+  font-family: var(--mds-type-caption-font);
+  font-size: var(--mds-type-caption-size);
+  line-height: var(--mds-type-caption-line);
+  color: var(--mds-color-text-secondary);
+  white-space: nowrap;
 }

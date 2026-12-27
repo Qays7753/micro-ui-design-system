@@ -36,6 +36,18 @@ describe('Checkbox (ADDENDUM §3.1)', () => {
     expect(css).toContain('--mds-motion-check-draw');
   });
 
+  it('keeps 12 between the box and the label (§3.1: المربع ثم 12 ثم التسمية — ملاصقة 0.18.0)', () => {
+    // الفجوة في التشريح المشترك: نص صف التحكم (base.css) يركب --mds-space-12 —
+    // الرمز القديم ‎--mds-space-3 لم يوجد على سلم المسافات قط فحسبت 0
+    // فالتصق نص الخيار بالمربع (الوكيل الأول 12/2026: قياس ملاصقة 0.18.0).
+    const base = readFileSync(join(__dirname, '../../base.css'), 'utf8');
+    const block = base.slice(base.indexOf('.mds-control-text'), base.indexOf('}', base.indexOf('.mds-control-text')));
+    expect(block).toContain('var(--mds-space-12)');
+    expect(block).not.toContain('--mds-space-3');
+    const { container } = render(<Checkbox label={LABEL} />);
+    expect(container.querySelector('.mds-checkbox-text.mds-control-text')).not.toBeNull();
+  });
+
   it('shows the problem border and the fix-it line on error (ADDENDUM §3.1-4)', () => {
     const { container } = render(<Checkbox label={LABEL} state="error" />);
     expect(container.querySelector('.mds-checkbox--error')).not.toBeNull();
@@ -49,6 +61,22 @@ describe('Checkbox (ADDENDUM §3.1)', () => {
     const input = container.querySelector('input[type="checkbox"]') as HTMLInputElement;
     expect(input.disabled).toBe(true);
     expect(container.querySelector('.mds-checkbox--disabled')).not.toBeNull();
+  });
+
+  it('the trailing counter (M-05): the app\'s ready text at the row\'s end, disabled-fg on disabled rows', () => {
+    const { container } = render(
+      <Checkbox label={LABEL} count="(3)" onChange={() => undefined} />,
+    );
+    const count = container.querySelector('.mds-checkbox-count');
+    expect(count?.textContent).toBe('(3)');
+    // caption type rides the row's anatomy
+    expect(count?.className).toContain('mds-type-caption');
+
+    const { container: zero } = render(
+      <Checkbox label={LABEL} count="(0)" selected={false} disabled />,
+    );
+    const zeroRow = zero.querySelector('.mds-checkbox--disabled');
+    expect(zeroRow?.querySelector('.mds-checkbox-count')?.textContent).toBe('(0)');
   });
 });
 

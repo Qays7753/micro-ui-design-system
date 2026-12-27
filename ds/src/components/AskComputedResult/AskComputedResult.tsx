@@ -2,26 +2,50 @@
  * AskComputedResult — a computed number inside an answer
  * (BATCH2-SPECS §7.5).
  *
- * - A Surface with the surface-edge border (on the panel's white
- *   background): MetricSmall (the label + the number-lg), then 8, then
- *   the source link «كيف حُسبت؟» (caption-strong, underlined 23.24(9)).
+ * - Decision 79 (MICRO-POLISH-R2 §6, ف3/ف7/ف21): NO box and NO
+ *   «النتيجة» label — the NUMBER FIRST alone in type.number-lg, then
+ *   the context sentence under it, then «كيف حُسبت؟» as a text button
+ *   in brand-text with NO underline (ف21: the element itself presses;
+ *   the drawn underline was the old 23.24(9) link look). The number
+ *   appears ONCE — the sentence's own amount stays the sentence's
+ *   (the sim must not repeat the figure; ف3's exhibit was the box
+ *   repeating «294.750 د» under a sentence already carrying it).
  * - ق1: NO source (items) → the component does not render at all.
  * - The link opens the second sheet (sheet-2): «مصدر الرقم», the way
  *   line, and the source rows.
  * - Screen reader (§7.5 item 7): «<label>، <value>» and the link reads
  *   «كيف حُسبت <label>».
  */
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { t } from '../../i18n/ar';
-import { MetricSmall } from '../MetricSmall/index';
 import { Sheet } from '../Sheet/index';
 import { Surface } from '../Surface/index';
 import type { AskComputedResultProps } from './AskComputedResult.types';
 import './AskComputedResult.css';
 
+/* 167 (ف21 — عزل التواريخ في سطر السياق): caption نص عار يستقبل
+ * تواريخ من المضيف («من 23/11 إلى 29/11») — المضيف لا يستطيع حمل
+ * JSX في string، فالمكوّن نفسه يعزل مقاطع التاريخ/الوقت داخل
+ * bdi dir="ltr" (نفس قرار الفحص 21: أي تاريخ/وقت داخل عزل) — عزل
+ * بيانات أي مضيف مستقبلي، لا إصلاح عرض واحد. النص العربي حولها
+ * يبقى نصًّا واحدًا متصلًا. */
+const DATE_OR_TIME_RE = /(\d{1,2}\/\d{1,2}(?:\/\d{2,4})?|\d{1,2}:\d{2})/g;
+
+function isolateCaption(caption: string) {
+  const parts = caption.split(DATE_OR_TIME_RE);
+  return parts.map((part, i) =>
+    DATE_OR_TIME_RE.test(part) ? (
+      <bdi key={i} dir="ltr">{part}</bdi>
+    ) : (
+      <Fragment key={i}>{part}</Fragment>
+    ),
+  );
+}
+
 export function AskComputedResult({
   label,
   value,
+  direction,
   items,
   trailing,
   className,
@@ -36,7 +60,10 @@ export function AskComputedResult({
 
   return (
     <>
-      <Surface
+      {/* 79 (§6): الرقم أولًا بلا صندوق ولا عنوان «النتيجة» (ف3/ف7) —
+          ثم جملة السياق caption، ثم «كيف حُسبت؟» نصي بلون brand-text
+          بلا خط تحته (ف21). */}
+      <div
         ref={ref}
         id={id}
         style={style}
@@ -44,20 +71,42 @@ export function AskComputedResult({
         data-ds-check="ask-computed-result"
         {...rest}
       >
-        <MetricSmall label={label} value={value} trailing={trailing} />
-        <button
-          type="button"
-          className="mds-ask-computed-link mds-type-caption-strong"
-          aria-label={t('sr.howCalculated', { label })}
-          onClick={() => setOpen(true)}
-        >
-          {t('ask.howCalculated')}
-        </button>
-      </Surface>
+        <div className="mds-ask-computed-row">
+          {/* ع5 (التصليح 0.20.0): المبلغ يُرسم كما يرسمه Money نفسه —
+              الأرقام وحدها داخل عزل LTR، والوحدة عنصر أخ خارج العزل
+              فيضعها اتجاه السطر يسار الرقم («د 1,280» لا «1,280 د»)،
+              بفجوة الوحدة الرمزية نفسها وبنمط وحدة Money (§5: بلون
+              text-secondary ووزن 400 — الوحدة لا تلوّن أبدًا). ع5 وُجد
+              لأن العزل كان يحيط بالرقم ومعه الوحدة فتنعكس جهتها؛
+              والعزل هنا للرقم وحده. */}
+          <span className="mds-ask-computed-value mds-number-lg">
+            <bdi
+              className={direction !== undefined ? `mds-ask-computed-value--${direction}` : undefined}
+              dir="ltr"
+            >
+              {value}
+            </bdi>
+            {trailing ? <span className="mds-ask-computed-unit">{trailing}</span> : null}
+          </span>
+          {/* §2.3: «كيف حُسبت؟» في النهاية — on the number's own row, at the
+              end side, between the hairlines. */}
+          <button
+            type="button"
+            className="mds-ask-computed-link mds-type-label"
+            aria-label={t('sr.howCalculated', { label })}
+            onClick={() => setOpen(true)}
+          >
+            {t('ask.howCalculated')}
+          </button>
+        </div>
+        {items.caption ? (
+          <p className="mds-ask-computed-context mds-type-caption">{isolateCaption(items.caption)}</p>
+        ) : null}
+      </div>
       {open ? (
         <Sheet label={t('ask.numberSource')} onDismiss={() => setOpen(false)}>
           <div className="mds-sheet-body">
-            <span className="mds-ask-computed-way mds-type-caption">{items.caption}</span>
+            <span className="mds-ask-computed-way mds-type-caption">{isolateCaption(items.caption)}</span>
             <Surface>{items.rows}</Surface>
           </div>
         </Sheet>

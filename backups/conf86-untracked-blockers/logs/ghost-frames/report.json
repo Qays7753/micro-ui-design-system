@@ -1,0 +1,256 @@
+{
+  "chromium/سوق→إعلان (أماماً)": {
+    "ok": true,
+    "problems": [],
+    "evidence": {
+      "frames": 51,
+      "leaving_frames": 22,
+      "target": "marketListing",
+      "post_anim_frames": 4,
+      "jump_delta": 0,
+      "jump_marker": "السوقاضغط للبحث في السوق"
+    }
+  },
+  "chromium/إعلان→سوق (رجوع)": {
+    "ok": true,
+    "problems": [],
+    "evidence": {
+      "frames": 51,
+      "leaving_frames": 17,
+      "target": "market",
+      "post_anim_frames": 0,
+      "jump_delta": 0,
+      "jump_marker": "تفاصيل الإعلان"
+    }
+  },
+  "chromium/توصيل→دليل (أماماً)": {
+    "ok": true,
+    "problems": [],
+    "evidence": {
+      "frames": 51,
+      "leaving_frames": 23,
+      "target": "driverDirectory",
+      "post_anim_frames": 5,
+      "jump_delta": 0,
+      "jump_marker": "التوصيلاضغط للبحث في التوص"
+    }
+  },
+  "chromium/دليل→ملف سائق (أماماً)": {
+    "ok": true,
+    "problems": [],
+    "evidence": {
+      "frames": 51,
+      "leaving_frames": 22,
+      "target": "driverFile",
+      "post_anim_frames": 4,
+      "jump_delta": 0,
+      "jump_marker": "دليل السائقين"
+    }
+  },
+  "chromium/ملف سائق→دليل (رجوع)": {
+    "ok": true,
+    "problems": [],
+    "evidence": {
+      "frames": 51,
+      "leaving_frames": 18,
+      "target": "driverDirectory",
+      "post_anim_frames": 0,
+      "jump_delta": 0,
+      "jump_marker": "ملف السائق"
+    }
+  },
+  "chromium/دليل→توصيل (رجوع)": {
+    "ok": true,
+    "problems": [],
+    "evidence": {
+      "frames": 51,
+      "leaving_frames": 18,
+      "target": "delivery",
+      "post_anim_frames": 0,
+      "jump_delta": 0,
+      "jump_marker": "دليل السائقين"
+    }
+  },
+  "chromium/تبويب→مشروعي الآن": {
+    "ok": true,
+    "problems": [],
+    "evidence": {
+      "frames": 33,
+      "leaving_frames": 0,
+      "target": "today"
+    }
+  },
+  "chromium/تبويب→المالية": {
+    "ok": true,
+    "problems": [],
+    "evidence": {
+      "frames": 34,
+      "leaving_frames": 0,
+      "target": "finance"
+    }
+  },
+  "chromium/تبويب→الطلبات": {
+    "ok": true,
+    "problems": [],
+    "evidence": {
+      "frames": 33,
+      "leaving_frames": 0,
+      "target": "orders"
+    }
+  },
+  "chromium/تبويب→التوصيل": {
+    "ok": true,
+    "problems": [],
+    "evidence": {
+      "frames": 33,
+      "leaving_frames": 0,
+      "target": "delivery"
+    }
+  },
+  "chromium/تبويب→السوق": {
+    "ok": true,
+    "problems": [],
+    "evidence": {
+      "frames": 34,
+      "leaving_frames": 0,
+      "target": "market"
+    }
+  },
+  "chromium/سوق ممرَّرة→إعلان (لا قفزة)": {
+    "ok": true,
+    "problems": [],
+    "evidence": {
+      "frames": 51,
+      "leaving_frames": 23,
+      "target": "marketListing",
+      "post_anim_frames": 5,
+      "jump_delta": 0,
+      "jump_marker": "السوقاضغط للبحث في السوق"
+    }
+  },
+  "chromium/إعلان→سوق (رجوع إلى ممرَّرة)": {
+    "ok": true,
+    "problems": [],
+    "evidence": {
+      "frames": 50,
+      "leaving_frames": 16,
+      "target": "market",
+      "post_anim_frames": 0,
+      "jump_delta": 0,
+      "jump_marker": "تفاصيل الإعلان"
+    }
+  },
+  "chromium/تقليل الحركة (تبديل فوري)": {
+    "ok": true,
+    "problems": [],
+    "evidence": {
+      "frames": 33,
+      "leaving_frames": 0,
+      "target": "orders",
+      "idle_frames": 33
+    }
+  },
+  "chromium/خفيف: سوق→إعلان (أماماً)": {
+    "ok": true,
+    "problems": [],
+    "evidence": {
+      "frames": 51,
+      "leaving_frames": 22,
+      "target": "marketListing",
+      "post_anim_frames": 6,
+      "jump_delta": 0,
+      "jump_marker": "السوقاضغط للبحث في السوق"
+    }
+  },
+  "chromium/خفيف: إعلان→سوق (رجوع)": {
+    "ok": true,
+    "problems": [],
+    "evidence": {
+      "frames": 50,
+      "leaving_frames": 17,
+      "target": "market",
+      "post_anim_frames": 6,
+      "jump_delta": 0,
+      "jump_marker": "تفاصيل الإعلان"
+    }
+  },
+  "chromium/خفيف: تبويب (لا تلاشٍ متقاطع)": {
+    "ok": true,
+    "problems": [],
+    "evidence": {
+      "frames": 34,
+      "leaving_frames": 0,
+      "target": "finance"
+    }
+  },
+  "chromium/وضع السائق: سوق→إعلان (أماماً)": {
+    "ok": true,
+    "problems": [],
+    "evidence": {
+      "frames": 51,
+      "leaving_frames": 22,
+      "target": "marketListing",
+      "post_anim_frames": 8,
+      "jump_delta": 0,
+      "jump_marker": "السوقاضغط للبحث في السوق"
+    }
+  },
+  "chromium/وضع السائق: إعلان→سوق (رجوع)": {
+    "ok": true,
+    "problems": [],
+    "evidence": {
+      "frames": 50,
+      "leaving_frames": 17,
+      "target": "market",
+      "post_anim_frames": 0,
+      "jump_delta": 0,
+      "jump_marker": "تفاصيل الإعلان"
+    }
+  },
+  "chromium/انتقال سريع متتالٍ": {
+    "ok": true,
+    "problems": [],
+    "evidence": {}
+  },
+  "chromium/مالية→الحركات (أماماً)": {
+    "ok": true,
+    "problems": [],
+    "evidence": {
+      "frames": 49,
+      "leaving_frames": 19,
+      "target": "movements",
+      "post_anim_frames": 0,
+      "jump_delta": 0,
+      "jump_marker": "الماليةاضغط للبحث في المال"
+    }
+  },
+  "chromium/الحركات (لاصقة، ممرَّرة)→مالية (رجوع)": {
+    "ok": true,
+    "problems": [],
+    "evidence": {
+      "frames": 35,
+      "leaving_frames": 14,
+      "target": "finance",
+      "post_anim_frames": 0,
+      "jump_delta": 0,
+      "jump_marker": "الحركاتاضغط للبحث في الحرك"
+    }
+  },
+  "chromium/السحب من الحافة (رجوع)": {
+    "ok": true,
+    "problems": [],
+    "evidence": {
+      "underlay": {
+        "display": "block",
+        "opacity": "0.816667",
+        "rect": [
+          48,
+          50,
+          360
+        ]
+      },
+      "layerTransform": "matrix(1, 0, 0, 1, -195, 0)",
+      "after": "finance"
+    }
+  }
+}

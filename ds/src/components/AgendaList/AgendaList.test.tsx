@@ -56,6 +56,31 @@ describe('AgendaList (BATCH2-SPECS §3.4)', () => {
     expect(screen.getByText('مرايل عمل × 6')).not.toBeNull();
   });
 
+  it('the row\'s time rides the caption anatomy at the title line\'s end — never the amount value slot (أ6، المطابقة مع الصورة)', () => {
+    // المطابقة مع الصورة: الوقت في نهاية السطر الأول بنفس صيغة ووزن
+    // صفوف التقويم — caption ثانوي (13/400) لا قيمة مالية (16/600) —
+    // وبعزل R3 للأرقام (bdi) والصاد/الميم خارجهما فلا ينقلب «ص 10:00»،
+    // وlayout="share" يبقيه فوق النص دائماً (الوصف الطويل كان يُنزله).
+    const { container } = render(<AgendaList items={DAYS} />);
+    const time = container.querySelector('.mds-agenda-list-time');
+    expect(time).not.toBeNull();
+    expect(time?.textContent).toContain('11:05');
+    // العزل داخل فترة الوقت: أرقام في bdi والصاد/الميم نص خام خارجهما
+    expect(time?.querySelector('bdi')?.textContent).toBe('11:05');
+    expect(time?.textContent).toContain('ص');
+    // الفتحة المالية فارغة (الوقت ليس قيمة amount-row)
+    const row = time?.closest('.mds-object-row');
+    expect(row?.querySelector('.mds-object-row-value .mds-agenda-list-time')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'AgendaList.css'), 'utf8');
+    expect(css).toMatch(/\.mds-agenda-list-time \{[^}]*var\(--mds-type-caption-size\)/s);
+    expect(css).toMatch(/\.mds-agenda-list-time \{[^}]*var\(--mds-color-text-secondary\)/s);
+    // والصف يطلب مشاركة السطر الأول (ObjectRow layout="share")
+    expect(row?.className).toContain('mds-object-row--share');
+    const objCss = readFileSync(join(__dirname, '../ObjectRow/ObjectRow.css'), 'utf8');
+    expect(objCss).toMatch(/--share \.mds-object-row-end \{[^}]*align-self: flex-start/s);
+    expect(objCss).toMatch(/--share \.mds-object-row-text \{[^}]*flex-basis: 0/s);
+  });
+
   it('rows keep the given (time) order (ق2)', () => {
     const { container } = render(<AgendaList items={DAYS} />);
     const names = [...container.querySelectorAll('.mds-object-row-title')].map((n) => n.textContent);
@@ -218,5 +243,19 @@ describe('AgendaList highlight (القرار 21 — DIAGNOSIS #108, نمط Objec
     // without the prop nothing paints anywhere (the composition opts in)
     const plain = render(<AgendaList items={DAYS} />);
     expect(plain.container.querySelectorAll('.mds-agenda-list-hl').length).toBe(0);
+  });
+});
+
+describe('R2-S4 (العين الجديدة): الرأس اللاصق تحت ستارة البحث — درجة layer.sticky لا layer.bars', () => {
+  it('the pinned day heading sits at layer.sticky (10) so the search scrim (30, trapped in the bar context at 20) still covers it', () => {
+    // The reviewer measured it live: with the search open, the sticky
+    // heading («اليوم · 27/11/2026، 2») painted a floating white strip OVER
+    // the darkened screen — the heading carried the BAR's rung (20) and
+    // the scrim (30) lives trapped inside the bar's own stacking context,
+    // so the later-in-DOM heading won the paint. A content heading's rung
+    // is layer.sticky — under the bar and under the scrim, sticky intact.
+    const css = readFileSync(join(__dirname, 'AgendaList.css'), 'utf8');
+    expect(css).toMatch(/\.mds-agenda-list-heading\s*\{[^}]*z-index:\s*var\(--mds-layer-sticky\)/s);
+    expect(css).not.toMatch(/\.mds-agenda-list-heading\s*\{[^}]*z-index:\s*var\(--mds-layer-bars\)/s);
   });
 });

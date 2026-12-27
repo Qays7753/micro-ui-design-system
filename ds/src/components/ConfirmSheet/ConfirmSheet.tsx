@@ -34,6 +34,7 @@ export function ConfirmSheet({
   caption,
   value,
   destructive = true,
+  dismissLabel,
   onPress,
   onDismiss,
   className,
@@ -87,7 +88,13 @@ export function ConfirmSheet({
             className="mds-confirm-sheet-back"
             onPress={onDismiss}
           >
-            {t('button.back')}
+            {/* «أدواتي» (MICRO-TOOLS-1.0 §1.2 item 2): the host names the
+                dismiss when «رجوع» reads backwards for its flow (U3 item
+                4: «تابع التعديل» on the unsaved-exit confirm); omitted =
+                the default «رجوع» below. The 1284 a11y contract (the
+                dismiss button keeps the initial focus) is unchanged
+                either way. */}
+            {dismissLabel ?? t('button.back')}
           </Button>
           {/* #50: the non-destructive confirmation binds another party —
               primary, never a status color (P11), and the head above

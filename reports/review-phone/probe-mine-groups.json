@@ -1,0 +1,224 @@
+{
+ "chromium": {
+  "f100": {
+   "screen": "myListings",
+   "rootFont": "16px",
+   "h1": "إعلاناتي",
+   "h1Tag": true,
+   "groups": [
+    "تحتاج إجراء (4):4",
+    "قيد المراجعة (1):1",
+    "منشورة (4):4",
+    "موقوفة (2):2",
+    "مسودات (1):1"
+   ],
+   "groupsN": 5,
+   "addInBar": true,
+   "statsCells": [
+    "منشورة4",
+    "مشاهدات1,554",
+    "تواصل47"
+   ],
+   "statsCols": 3,
+   "row": {
+    "badgeInline": true,
+    "badgeFirstInCaption": false,
+    "priceTypography": {
+     "size": "14px",
+     "weight": "500"
+    },
+    "thumb": {
+     "w": 56,
+     "h": 56,
+     "radius": "10px"
+    },
+    "metaHasReason": "الصور من كتالوج المصنع لا من المنتج المجهز",
+    "metaNoReasonWord": true,
+    "actionInTextCol": true,
+    "actionMoreSameLine": true,
+    "hasAction": true,
+    "hasMore": true,
+    "actionW": 127,
+    "noListingId": true,
+    "contentDirection": "row"
+   },
+   "published": {
+    "noAction": true,
+    "metaLine": "320 مشاهدة · 14 تواصل",
+    "hasMore": true
+   },
+   "vendorAtBottom": true,
+   "vendorRows": 2,
+   "overflowX": 0
+  },
+  "f200": {
+   "screen": "myListings",
+   "rootFont": "32px",
+   "h1": "إعلاناتي",
+   "h1Tag": true,
+   "groups": [
+    "تحتاج إجراء (4):4",
+    "قيد المراجعة (1):1",
+    "منشورة (4):4",
+    "موقوفة (2):2",
+    "مسودات (1):1"
+   ],
+   "groupsN": 5,
+   "addInBar": true,
+   "statsCells": [
+    "منشورة4",
+    "مشاهدات1,554",
+    "تواصل47"
+   ],
+   "statsCols": 1,
+   "row": {
+    "badgeInline": true,
+    "badgeFirstInCaption": false,
+    "priceTypography": {
+     "size": "28px",
+     "weight": "500"
+    },
+    "thumb": {
+     "w": 56,
+     "h": 56,
+     "radius": "10px"
+    },
+    "metaHasReason": "الصور من كتالوج المصنع لا من المنتج المجهز",
+    "metaNoReasonWord": true,
+    "actionInTextCol": true,
+    "actionMoreSameLine": true,
+    "hasAction": true,
+    "hasMore": true,
+    "actionW": 262,
+    "noListingId": true,
+    "contentDirection": "column"
+   },
+   "published": {
+    "noAction": true,
+    "metaLine": "320 مشاهدة · 14 تواصل",
+    "hasMore": true
+   },
+   "vendorAtBottom": true,
+   "vendorRows": 2,
+   "overflowX": 0
+  },
+  "md5": {
+   "f100": "a3cae0f5b2c1de470d55e47e3631d98a",
+   "f200": "5241436c143d90abcaa9e603f93efd46",
+   "differ": true
+  },
+  "failures": []
+ },
+ "webkit": {
+  "f100": {
+   "screen": "myListings",
+   "rootFont": "16px",
+   "h1": "إعلاناتي",
+   "h1Tag": true,
+   "groups": [
+    "تحتاج إجراء (4):4",
+    "قيد المراجعة (1):1",
+    "منشورة (4):4",
+    "موقوفة (2):2",
+    "مسودات (1):1"
+   ],
+   "groupsN": 5,
+   "addInBar": true,
+   "statsCells": [
+    "منشورة4",
+    "مشاهدات1,554",
+    "تواصل47"
+   ],
+   "statsCols": 3,
+   "row": {
+    "badgeInline": true,
+    "badgeFirstInCaption": false,
+    "priceTypography": {
+     "size": "14px",
+     "weight": "500"
+    },
+    "thumb": {
+     "w": 56,
+     "h": 56,
+     "radius": "10px"
+    },
+    "metaHasReason": "الصور من كتالوج المصنع لا من المنتج المجهز",
+    "metaNoReasonWord": true,
+    "actionInTextCol": true,
+    "actionMoreSameLine": true,
+    "hasAction": true,
+    "hasMore": true,
+    "actionW": 128,
+    "noListingId": true,
+    "contentDirection": "row"
+   },
+   "published": {
+    "noAction": true,
+    "metaLine": "320 مشاهدة · 14 تواصل",
+    "hasMore": true
+   },
+   "vendorAtBottom": true,
+   "vendorRows": 2,
+   "overflowX": 0
+  },
+  "f200": {
+   "screen": "myListings",
+   "rootFont": "32px",
+   "h1": "إعلاناتي",
+   "h1Tag": true,
+   "groups": [
+    "تحتاج إجراء (4):4",
+    "قيد المراجعة (1):1",
+    "منشورة (4):4",
+    "موقوفة (2):2",
+    "مسودات (1):1"
+   ],
+   "groupsN": 5,
+   "addInBar": true,
+   "statsCells": [
+    "منشورة4",
+    "مشاهدات1,554",
+    "تواصل47"
+   ],
+   "statsCols": 1,
+   "row": {
+    "badgeInline": true,
+    "badgeFirstInCaption": false,
+    "priceTypography": {
+     "size": "28px",
+     "weight": "500"
+    },
+    "thumb": {
+     "w": 56,
+     "h": 56,
+     "radius": "10px"
+    },
+    "metaHasReason": "الصور من كتالوج المصنع لا من المنتج المجهز",
+    "metaNoReasonWord": true,
+    "actionInTextCol": true,
+    "actionMoreSameLine": true,
+    "hasAction": true,
+    "hasMore": true,
+    "actionW": 262,
+    "noListingId": true,
+    "contentDirection": "column"
+   },
+   "published": {
+    "noAction": true,
+    "metaLine": "320 مشاهدة · 14 تواصل",
+    "hasMore": true
+   },
+   "vendorAtBottom": true,
+   "vendorRows": 2,
+   "overflowX": 0
+  },
+  "md5": {
+   "f100": "4732feeaf6f7c0ddd10b41e132e40681",
+   "f200": "7b3ae13d83f0943c06d75dcee58a66ff",
+   "differ": true
+  },
+  "failures": []
+ },
+ "mode": "بعد",
+ "pass": true
+}

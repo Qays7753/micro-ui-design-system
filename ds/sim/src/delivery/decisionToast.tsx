@@ -5,10 +5,10 @@
  * البيانات (booking/undoConfirmArrival وbooking/undoReceivedMoney).
  *
  * النموذج: سطر تراجع «حُذف من المتتبّع» في «الطلبات» نفسه (useToastExit
- * + sim-toast-undo + sim-toast--closing).
+ * + Button text/sm في مقعد التوست + mds-toast--closing — 1ج الجزء 3).
  */
 import { useState } from 'react';
-import { Toast } from '@micro/ds';
+import { Button, Toast } from '@micro/ds';
 import { useSimDispatch } from '../state/store';
 import { useToastExit } from '../motion/toastMotion';
 import type { Booking } from '../data/bookings';
@@ -52,18 +52,22 @@ export function useDecisionToast() {
         label={toast.label}
         onDismiss={toastExit.dismiss}
         trailing={
-          <button
-            type="button"
-            className="sim-toast-undo"
-            onClick={() => {
+          /* 1ج (الجزء 3، بند 1): زر التراجع من المكتبة — مقعد التوست
+           * (Toast.css: mds-toast-action button بلون on-dark-action)
+           * يملك معالجة on-dark فالشكل كما هو، وصنف sim-toast-undo
+           * الخام استُبدل به. */
+          <Button
+            variant="text"
+            size="sm"
+            onPress={() => {
               toast.undo();
               setToast(null);
             }}
           >
             تراجع
-          </button>
+          </Button>
         }
-        className={toastExit.closing ? 'sim-toast--closing' : undefined}
+        className={toastExit.closing ? 'mds-toast--closing' : undefined}
       />
     ) : null;
 

@@ -1,0 +1,179 @@
+{
+  "verdict": "PASS",
+  "probe": "79z-money",
+  "rows": [
+    {
+      "engine": "chromium",
+      "font": 100,
+      "rootFont": "16px",
+      "measure": {
+        "nine": {
+          "valueText": "9.000",
+          "valueDir": "ltr",
+          "fracText": ".000",
+          "unitText": "د",
+          "srText": "9 دينار",
+          "fontSize": "16px",
+          "fracColor": "rgb(16, 23, 25)"
+        },
+        "grouped": {
+          "valueText": "1,472.000",
+          "valueDir": "ltr",
+          "fracText": ".000",
+          "unitText": "د",
+          "srText": "1472 دينار",
+          "fontSize": "16px",
+          "fracColor": "rgb(16, 23, 25)"
+        },
+        "zero": {
+          "valueText": "0.000",
+          "valueDir": "ltr",
+          "fracText": ".000",
+          "unitText": "د",
+          "srText": "0 دينار",
+          "fontSize": "16px",
+          "fracColor": "rgb(16, 23, 25)"
+        },
+        "negative": {
+          "valueText": "−3.000",
+          "valueDir": "ltr",
+          "fracText": ".000",
+          "unitText": "د",
+          "srText": "سالب 3 دينار",
+          "fontSize": "16px",
+          "fracColor": "rgb(16, 23, 25)"
+        }
+      }
+    },
+    {
+      "engine": "chromium",
+      "font": 200,
+      "rootFont": "32px",
+      "measure": {
+        "nine": {
+          "valueText": "9.000",
+          "valueDir": "ltr",
+          "fracText": ".000",
+          "unitText": "د",
+          "srText": "9 دينار",
+          "fontSize": "32px",
+          "fracColor": "rgb(16, 23, 25)"
+        },
+        "grouped": {
+          "valueText": "1,472.000",
+          "valueDir": "ltr",
+          "fracText": ".000",
+          "unitText": "د",
+          "srText": "1472 دينار",
+          "fontSize": "32px",
+          "fracColor": "rgb(16, 23, 25)"
+        },
+        "zero": {
+          "valueText": "0.000",
+          "valueDir": "ltr",
+          "fracText": ".000",
+          "unitText": "د",
+          "srText": "0 دينار",
+          "fontSize": "32px",
+          "fracColor": "rgb(16, 23, 25)"
+        },
+        "negative": {
+          "valueText": "−3.000",
+          "valueDir": "ltr",
+          "fracText": ".000",
+          "unitText": "د",
+          "srText": "سالب 3 دينار",
+          "fontSize": "32px",
+          "fracColor": "rgb(16, 23, 25)"
+        }
+      }
+    },
+    {
+      "engine": "webkit",
+      "font": 100,
+      "rootFont": "16px",
+      "measure": {
+        "nine": {
+          "valueText": "9.000",
+          "valueDir": "ltr",
+          "fracText": ".000",
+          "unitText": "د",
+          "srText": "9 دينار",
+          "fontSize": "16px",
+          "fracColor": "rgb(16, 23, 25)"
+        },
+        "grouped": {
+          "valueText": "1,472.000",
+          "valueDir": "ltr",
+          "fracText": ".000",
+          "unitText": "د",
+          "srText": "1472 دينار",
+          "fontSize": "16px",
+          "fracColor": "rgb(16, 23, 25)"
+        },
+        "zero": {
+          "valueText": "0.000",
+          "valueDir": "ltr",
+          "fracText": ".000",
+          "unitText": "د",
+          "srText": "0 دينار",
+          "fontSize": "16px",
+          "fracColor": "rgb(16, 23, 25)"
+        },
+        "negative": {
+          "valueText": "−3.000",
+          "valueDir": "ltr",
+          "fracText": ".000",
+          "unitText": "د",
+          "srText": "سالب 3 دينار",
+          "fontSize": "16px",
+          "fracColor": "rgb(16, 23, 25)"
+        }
+      }
+    },
+    {
+      "engine": "webkit",
+      "font": 200,
+      "rootFont": "32px",
+      "measure": {
+        "nine": {
+          "valueText": "9.000",
+          "valueDir": "ltr",
+          "fracText": ".000",
+          "unitText": "د",
+          "srText": "9 دينار",
+          "fontSize": "32px",
+          "fracColor": "rgb(16, 23, 25)"
+        },
+        "grouped": {
+          "valueText": "1,472.000",
+          "valueDir": "ltr",
+          "fracText": ".000",
+          "unitText": "د",
+          "srText": "1472 دينار",
+          "fontSize": "32px",
+          "fracColor": "rgb(16, 23, 25)"
+        },
+        "zero": {
+          "valueText": "0.000",
+          "valueDir": "ltr",
+          "fracText": ".000",
+          "unitText": "د",
+          "srText": "0 دينار",
+          "fontSize": "32px",
+          "fracColor": "rgb(16, 23, 25)"
+        },
+        "negative": {
+          "valueText": "−3.000",
+          "valueDir": "ltr",
+          "fracText": ".000",
+          "unitText": "د",
+          "srText": "سالب 3 دينار",
+          "fontSize": "32px",
+          "fracColor": "rgb(16, 23, 25)"
+        }
+      }
+    }
+  ],
+  "bad": []
+}

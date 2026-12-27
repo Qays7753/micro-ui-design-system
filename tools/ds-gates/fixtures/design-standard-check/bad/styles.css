@@ -4,3 +4,11 @@
   z-index: 3;
   box-shadow: 2px 4px 8px rgba(0, 0, 0, .3);
 }
+
+/* 13.20 (ف9 — جولة متابعة 79): الزوايا وحشوات التمرير الفيزيائية —
+   التهجئة الفيزيائية عيب حتى بقيمة 0 (نمط §7 بعينه) */
+.violating-corners {
+  border-top-left-radius: 0;
+  border-bottom-right-radius: 4px;
+  scroll-padding-left: 8px;
+}

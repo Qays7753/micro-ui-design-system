@@ -1,12 +1,12 @@
 /**
  * NotificationCenter.types.ts — props of the notifications sheet
- * (BATCH2-SPECS §1.23).
+ * (BATCH2-SPECS §1.23 + micro-r4/1-notifications, decisions 87–90).
  *
- * The sheet the bell (NotificationsButton) opens: temporal groups with
- * PINNED titles (23.24(5)) — «اليوم»، «سابقاً» — each a Surface of
- * ObjectRow notifications. NEVER an object's event log (that is
- * ActivityLog). The sheet rides Sheet's `full` variant (ت6's
- * always-92% list): canvas with white surfaces at a FIXED height.
+ * The bell (NotificationsButton) opens it: the always-92%-full Sheet
+ * with temporal groups of ObjectRow notifications — the component's
+ * ONLY form. micro-r4/1 §1–§7's page moved to its own component
+ * `NotificationsPage` (micro-r5/2-notifications-search، القرار 91);
+ * the `page` variant was deleted from here with it.
  */
 import type { HTMLAttributes, ReactNode, Ref } from 'react';
 
@@ -15,23 +15,22 @@ import type { HTMLAttributes, ReactNode, Ref } from 'react';
 export interface NotificationItem {
   /** The object's stable identity — handed to onPress. */
   value: string;
-  /** The notification line («وصل عرض سعر من عمر الزعبي») — an amount
-   *  inside the line rides a Money node so it hides with the page
-   *  (§1.23-6, the ActivityLog precedent). */
+  /** The notification line («وصل عرض سعر من عمر الزعبي») — the verb
+   *  first and the name bold (§4); an amount inside the line rides a
+   *  Money node so it hides with the page (§1.23-6, N13). */
   label: ReactNode;
-  /** The mark at the row's start — the party's EntityMark or the type
-   *  icon (§1.23-2; the app passes it with its own mapping, rule 4). */
+  /** The mark at the row's start (the sheet's ObjectRow mark — §1.23-2;
+   *  the app passes it with its own mapping, rule 4). */
   leading?: ReactNode;
   /** The notification's time as displayed («قبل 5 دقائق») — the row's
-   *  caption line under the text (the sentence keeps the width it
-   *  needs; the 2.1أ mock's approved layout). */
+   *  caption line under the text (the sheet). */
   time?: string;
-  /** The group the app assigned («اليوم»، «سابقاً») — the render never
-   *  touches the clock (§1.23-2; the ActivityLog day precedent). */
-  mode?: 'today' | 'earlier';
+  /** The group the app assigned: «اليوم»، «أمس»، «سابقاً» (§3 — the
+   *  sheet maps «أمس» into «سابقاً»: its own two-group form). The
+   *  render never touches the clock (§1.23-2). */
+  mode?: 'today' | 'yesterday' | 'earlier';
   /** The unread flag (default false — read): the dot at the row's end
-   *  and the body-strong title; a read row carries neither (§1.23-2,
-   *  criterion 1). */
+   *  and the strong title; a read row carries neither (§1.23-2, §3). */
   unread?: boolean;
 }
 
@@ -39,13 +38,11 @@ export interface NotificationCenterProps
   extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
   /** The notifications, display order inside their groups (§1.23-2). */
   items: readonly NotificationItem[];
-  /** idle · loading · empty — loading rests the group skeletons; empty
-   *  composes EmptyState with no button (§1.23-4). */
+  /** idle · loading · empty — loading rests the two skeleton groups
+   *  (23.10); empty composes EmptyState with no button (§1.23-4). */
   state?: 'idle' | 'loading' | 'empty';
   /** A row press opens the target object (the app mounts it) and makes
-   *  the notification read (§1.23-2) — the LinkedObjects onPress
-   *  precedent; the spec's own prop list names no handler for the
-   *  press it mandates. */
+   *  the notification read (§1.23-2). */
   onPress?: (item: NotificationItem) => void;
   /** Fires when the sheet asks to close (Sheet's own contract). */
   onDismiss: () => void;

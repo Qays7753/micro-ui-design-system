@@ -1,3 +1,3 @@
 import type { AskComputedResultProps } from './AskComputedResult.types';
 import './AskComputedResult.css';
-export declare function AskComputedResult({ label, value, items, trailing, className, id, style, ref, ...rest }: AskComputedResultProps): import("react").JSX.Element | null;
+export declare function AskComputedResult({ label, value, direction, items, trailing, className, id, style, ref, ...rest }: AskComputedResultProps): import("react").JSX.Element | null;

@@ -37,8 +37,15 @@
   background-color: var(--mds-color-surface);
 }
 
+/* البند 200: the draft ring rides brand-anchor — the delivery spec's own
+   table (micro-final §2.1.2: the carrying delivery ring is border.draft in
+   brand-anchor, RouteLine's paints from StatusTrack's tokens) and BATCH2
+   §1.17's current-point ring agree. The gate measured the Fourth's
+   suggested --mds-role-draft-edge (brand-signal) OUT: ds-signal m18/m20 —
+   signal paint neither on surface/brand-anchor here nor beside the
+   problem ring in the same surface. */
 .mds-route-line-dot--ring-draft {
-  border: var(--mds-border-track-line) solid var(--mds-color-border-draft);
+  border: var(--mds-border-track-line) solid var(--mds-color-brand-anchor);
   background-color: var(--mds-color-surface);
 }
 

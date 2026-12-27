@@ -1,0 +1,75 @@
+
+ RUN  v5.1.1 /home/z/my-project/micro-ui-design-system/ds
+
+ ❯ src/components/ListingCard/ListingCard.test.tsx (36 tests | 1 failed) 195ms
+   ✓ ListingCard (BATCH2-SPECS §5.1) (9)
+     ✓ 75هـ.2: THE meta row — supplier + the single «موثّق» badge + city, ALL in ONE caption row under the price 28ms
+     ✓ renders title, price with unit and supplier 50ms
+     ✓ tiers price renders «من» first 4ms
+     ✓ unavailable: neutral badge, NO price number (§5.1 item 2) 3ms
+     ✓ locked (visitor): no number in the page at all (ق3) 2ms
+     ✓ no image: camera glyph in the well (owner decision amending §5.1), the supplier mark in its own line 3ms
+     ✓ loading: skeleton, no real text 2ms
+     ✓ the aria reads title, price, unit, supplier (§5.1 item 7) 4ms
+     ✓ the batch-2 form keeps its BUTTON root when no market option is present 4ms
+   ✓ ListingCard market options (A9 — السوق 2.1.1) (24)
+     ✓ the market card reads as a LINK with the full composed name 6ms
+     ✓ ق2: the save button never fires the card onPress — onSave answers 8ms
+     ✓ the save button: «احفظ الإعلان، {title}» + aria-pressed, the Fill alone carries the state 4ms
+     ✓ no onSave and not saved: NO save button at all (#39: never a dead button) 4ms
+     ✓ ق4: at most TWO elements over the photo — save + tag and nothing more (75هـ.2: موثّق moved to the meta row) 5ms
+     ✓ the verified badge and the tag are not buttons 4ms
+     ✓ the tag twin rides the text column for the horizontal card (both stay in the DOM; CSS picks one) 4ms
+     ✓ ق1: the 4:3 ratio is reserved by CSS before load — the default figure (75هـ.2: the market grid went 4:3) 3ms
+     ✓ ق3: the price parts never break inside — nowrap parts, wrapping row, unit drops alone 3ms
+     ✓ ق3: the Money amount rides Money detailed (decision 26) — three decimals 3ms
+     ✓ «السعر عند التواصل» replaces the whole price line 2ms
+     ✓ the body rows ride layout.row-line-gap and the title sits layout.card-media-padding under the photo (75هـ.2) 3ms
+     ✓ stale: ToneWaiting 14 + the hint caption 4ms
+     ✓ notice: a StatusBadge under the price with its tone 3ms
+     ✓ the failed photo carries the category icon 32 on the well — no empty space (concept §8.6) 5ms
+     ✓ state=unavailable: grayscale photo, the Prohibit tag «لم يعد متاحاً», the rows disappear, «أزل» replaces them — and the card NEVER opens 12ms
+     ✓ state=unavailable without onRemove: no dead «أزل» button (#39) 2ms
+     ✓ state=preview: no press, no save, no focus, no role 2ms
+     ✓ market loading: the SQUARE skeleton photo + four skeleton lines 2ms
+     ✓ mini: 120 wide, no overlays, one-line title, prefix + amount alone in label-strong, no unit 2ms
+     ✓ ق5 (القرار 72أ): بطاقة الشبكة لا تنقلب أبداً — عمودية بعرض المحتوى عند أي خط، والقلب نمط القوائم خارج الشبكة وحدها (opt-in) 5ms
+     ✓ the horizontal flip rides the card: the 96 photo (radius.inset) + 12 + the text column 0ms
+     ✓ the market root keeps the press paint and the focus ring of the shared rules 0ms
+     ✓ the save button presses and disables ON ITS ROOT (23.2 — the gate reads the element itself, never the ::before disc) 0ms
+   ✓ R2-D3 (العين الجديدة): «من 35,000 د» بعزل صحيح في البطاقة المصغرة — والوحدة تدفق نص لا داخل الجزيرة (2)
+     ✓ the digits ride ALONE in the LTR island and «د» flows after it as a separate span (Money's own anatomy) 2ms
+     ✓ the unit gap is Money's own token by name — and the VALUE passes through as-is (R4-49 belongs to the data layer, never the card) 2ms
+   ❯ ListingCard mini strips — one height (ملاحظة المالك بعد 0.17.5) (1)
+     × البطاقة الصغيرة لا تلغي تمدد الصف: بطاقات الشريط الواحد ارتفاع واحد (ق2) 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/ListingCard/ListingCard.test.tsx > ListingCard mini strips — one height (ملاحظة المالك بعد 0.17.5) > البطاقة الصغيرة لا تلغي تمدد الصف: بطاقات الشريط الواحد ارتفاع واحد (ق2)
+AssertionError: expected '.mds-listing-card--mini {\n  inline-s…' not to match /align-self:\s*flex-start/
+
+- Expected:
+/align-self:\s*flex-start/
+
++ Received:
+".mds-listing-card--mini {
+  inline-size: var(--mds-size-listing-mini-width);
+  align-self: flex-start;
+}"
+
+ ❯ src/components/ListingCard/ListingCard.test.tsx:377:27
+    375|     const miniBlock = CSS.match(/\.mds-listing-card--mini\s*\{[^}]*\}/…
+    376|     expect(miniBlock).toContain('inline-size');
+    377|     expect(miniBlock).not.toMatch(/align-self:\s*flex-start/);
+       |                           ^
+    378|   });
+    379| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 35 passed (36)
+   Start at  19:17:38
+   Duration  1.07s (environment 45%, tests 21%, transform 15%, import 12%, setup 8%)
+

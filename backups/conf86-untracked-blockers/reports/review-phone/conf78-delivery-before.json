@@ -1,0 +1,336 @@
+{
+ "webkit": {
+  "f100": {
+   "gaps": [
+    {
+     "idx": 0,
+     "cls": "mds-surface.mds-surface--list",
+     "top": 64,
+     "h": 94.5,
+     "gapBefore": 8,
+     "mtVar": "0px",
+     "mbVar": "0px",
+     "padTop": "8px",
+     "padBottom": "8px"
+    },
+    {
+     "idx": 1,
+     "cls": "mds-quick-actions-grid",
+     "top": 190.5,
+     "h": 80,
+     "gapBefore": 32,
+     "mtVar": "0px",
+     "mbVar": "0px",
+     "padTop": "0px",
+     "padBottom": "0px"
+    },
+    {
+     "idx": 2,
+     "cls": "mds-section",
+     "top": 302.5,
+     "h": 672,
+     "gapBefore": 32,
+     "mtVar": "0px",
+     "mbVar": "0px",
+     "padTop": "0px",
+     "padBottom": "0px"
+    },
+    {
+     "idx": 3,
+     "cls": "mds-section",
+     "top": 1006.5,
+     "h": 172,
+     "gapBefore": 32,
+     "mtVar": "0px",
+     "mbVar": "0px",
+     "padTop": "0px",
+     "padBottom": "0px"
+    },
+    {
+     "idx": 4,
+     "cls": "mds-section",
+     "top": 1210.5,
+     "h": 1082,
+     "gapBefore": 32,
+     "mtVar": "0px",
+     "mbVar": "0px",
+     "padTop": "0px",
+     "padBottom": "0px"
+    },
+    {
+     "idx": 5,
+     "cls": "mds-disclosure",
+     "top": 2324.5,
+     "h": 56,
+     "gapBefore": 32,
+     "mtVar": "0px",
+     "mbVar": "0px",
+     "padTop": "0px",
+     "padBottom": "0px"
+    }
+   ],
+   "cards": [
+    {
+     "idx": 0,
+     "top": 357.5,
+     "h": 68,
+     "visible": true,
+     "btnGap": -58,
+     "btnHeights": [
+      68,
+      48
+     ]
+    },
+    {
+     "idx": 1,
+     "top": 437.5,
+     "h": 92,
+     "visible": true,
+     "btnGap": null,
+     "btnHeights": [
+      92
+     ]
+    },
+    {
+     "idx": 2,
+     "top": 541.5,
+     "h": 92,
+     "visible": true,
+     "btnGap": null,
+     "btnHeights": [
+      92
+     ]
+    },
+    {
+     "idx": 3,
+     "top": 645.5,
+     "h": 68,
+     "visible": true,
+     "btnGap": -58,
+     "btnHeights": [
+      68,
+      48
+     ]
+    },
+    {
+     "idx": 4,
+     "top": 725.5,
+     "h": 68,
+     "visible": true,
+     "btnGap": -58,
+     "btnHeights": [
+      68,
+      48
+     ]
+    },
+    {
+     "idx": 5,
+     "top": 805.5,
+     "h": 72,
+     "visible": false,
+     "btnGap": -60,
+     "btnHeights": [
+      72,
+      48
+     ]
+    },
+    {
+     "idx": 6,
+     "top": 889.5,
+     "h": 68,
+     "visible": false,
+     "btnGap": -58,
+     "btnHeights": [
+      68,
+      48
+     ]
+    }
+   ],
+   "barBottom": 56,
+   "summary": {
+    "top": 64,
+    "height": 94.5,
+    "rowH": 76.5,
+    "label": {
+     "fs": "16px",
+     "lh": "26px"
+    },
+    "labelVar": "16px",
+    "labelResolved": "16px"
+   },
+   "cardsIn844": 5,
+   "cardGap": 12,
+   "cardGapVars": {
+    "mb": "0px",
+    "mt": "0px"
+   },
+   "hOverflow": 0
+  },
+  "f200": {
+   "gaps": [
+    {
+     "idx": 0,
+     "cls": "mds-surface.mds-surface--list",
+     "top": 71,
+     "h": 134,
+     "gapBefore": 8,
+     "mtVar": "0px",
+     "mbVar": "0px",
+     "padTop": "8px",
+     "padBottom": "8px"
+    },
+    {
+     "idx": 1,
+     "cls": "mds-quick-actions-grid",
+     "top": 237,
+     "h": 212,
+     "gapBefore": 32,
+     "mtVar": "0px",
+     "mbVar": "0px",
+     "padTop": "0px",
+     "padBottom": "0px"
+    },
+    {
+     "idx": 2,
+     "cls": "mds-section",
+     "top": 481,
+     "h": 1090,
+     "gapBefore": 32,
+     "mtVar": "0px",
+     "mbVar": "0px",
+     "padTop": "0px",
+     "padBottom": "0px"
+    },
+    {
+     "idx": 3,
+     "cls": "mds-section",
+     "top": 1603,
+     "h": 310,
+     "gapBefore": 32,
+     "mtVar": "0px",
+     "mbVar": "0px",
+     "padTop": "0px",
+     "padBottom": "0px"
+    },
+    {
+     "idx": 4,
+     "cls": "mds-section",
+     "top": 1945,
+     "h": 1639.5,
+     "gapBefore": 32,
+     "mtVar": "0px",
+     "mbVar": "0px",
+     "padTop": "0px",
+     "padBottom": "0px"
+    },
+    {
+     "idx": 5,
+     "cls": "mds-disclosure",
+     "top": 3616.5,
+     "h": 72,
+     "gapBefore": 32,
+     "mtVar": "0px",
+     "mbVar": "0px",
+     "padTop": "0px",
+     "padBottom": "0px"
+    }
+   ],
+   "cards": [
+    {
+     "idx": 0,
+     "top": 566,
+     "h": 72,
+     "visible": true,
+     "btnGap": -60,
+     "btnHeights": [
+      72,
+      48
+     ]
+    },
+    {
+     "idx": 1,
+     "top": 650,
+     "h": 248,
+     "visible": false,
+     "btnGap": null,
+     "btnHeights": [
+      248
+     ]
+    },
+    {
+     "idx": 2,
+     "top": 910,
+     "h": 208,
+     "visible": false,
+     "btnGap": null,
+     "btnHeights": [
+      208
+     ]
+    },
+    {
+     "idx": 3,
+     "top": 1130,
+     "h": 128,
+     "visible": false,
+     "btnGap": -88,
+     "btnHeights": [
+      128,
+      48
+     ]
+    },
+    {
+     "idx": 4,
+     "top": 1270,
+     "h": 72,
+     "visible": false,
+     "btnGap": -60,
+     "btnHeights": [
+      72,
+      48
+     ]
+    },
+    {
+     "idx": 5,
+     "top": 1354,
+     "h": 116,
+     "visible": false,
+     "btnGap": -82,
+     "btnHeights": [
+      116,
+      48
+     ]
+    },
+    {
+     "idx": 6,
+     "top": 1482,
+     "h": 72,
+     "visible": false,
+     "btnGap": -60,
+     "btnHeights": [
+      72,
+      48
+     ]
+    }
+   ],
+   "barBottom": 63,
+   "summary": {
+    "top": 71,
+    "height": 134,
+    "rowH": 116,
+    "label": {
+     "fs": "32px",
+     "lh": "52px"
+    },
+    "labelVar": "32px",
+    "labelResolved": "32px"
+   },
+   "cardsIn844": 1,
+   "cardGap": 12,
+   "cardGapVars": {
+    "mb": "0px",
+    "mt": "0px"
+   },
+   "hOverflow": 0
+  }
+ }
+}

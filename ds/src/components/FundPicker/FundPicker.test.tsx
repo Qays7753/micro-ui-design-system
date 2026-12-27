@@ -96,13 +96,15 @@ describe('FundPicker (ADDENDUM §3.5)', () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 
-  it('the negative balance keeps its «−» with no color (§3.5-2)', () => {
+  it('the negative balance keeps its «−» and reads below-zero red (§3.5-2 + القرار 85 §2.2)', () => {
     const { container } = render(<FundPicker label="من الصندوق" items={FUNDS} />);
     const wallet = container.querySelectorAll('[role="radio"]')[2] as HTMLElement;
     expect(wallet.textContent).toContain('−');
     expect(wallet.textContent).toContain('3');
-    // the aria words: «الرصيد سالب 3 دنانير»
-    expect(wallet.getAttribute('aria-label')).toContain('سالب 3');
+    // §2.2: any balance below zero is red — Money paints it (no direction needed)
+    expect(wallet.querySelector('.mds-money--below')).not.toBeNull();
+    // the aria words (§6): «تحت الصفر بـ3 دنانير» — ف19: never «سالب»
+    expect(wallet.getAttribute('aria-label')).toContain('تحت الصفر بـ3');
   });
 
   it('the 5+ field opens the sheet with row-plain rows; picking closes it (§3.5-2)', () => {

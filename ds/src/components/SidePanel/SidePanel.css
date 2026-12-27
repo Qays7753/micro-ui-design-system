@@ -22,6 +22,7 @@
   z-index: var(--mds-layer-sheet);
 }
 
+
 /* The scrim: the same `scrim` color the sheet rides, dimming WITH the
    panel's entrance and exit (ب2 + the motion table: معاً). The newborn
    settle window and the ghost guard live in the component. */
@@ -74,6 +75,12 @@
   /* The resting hide: fully past the start edge. Physical +X in RTL; the
      logical mirror below flips it for an LTR page. */
   transform: translateX(100%);
+  /* 79/ف1 (MICRO-POLISH-R2-1.0): لا شريط تمرير ظاهر في أي عنصر يتمرر —
+     iOS Safari (16.4+, a target) ignores scrollbar-width, so the WebKit
+     rule below hides the bar there too; documented deviation like
+     FilterChips and TextField's ::selection (REPORT S4-3). */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
 }
 
 [dir='ltr'] .mds-side-panel-panel {
@@ -189,6 +196,21 @@
   transition-duration: calc(var(--mds-motion-exit-lg) * var(--mds-motion-driver-factor));
 }
 
+/* R2-A2 (العين الجديدة؛ قرار المنسّق التنفيذي): the focus-landing
+   CONTAINER paints no ring. The panel opens by a TOUCH, focus() lands
+   on this container for the reader's announcement — a Chromium
+   :focus-visible match there would wrap the WHOLE panel in the keyboard
+   ring. The container is never a Tab target (tabIndex=-1), so the
+   keyboard path keeps its rings on the real focusables inside. */
+.mds-side-panel-panel:focus-visible {
+  outline: none;
+}
+
 .mds-side-panel--driver.mds-side-panel--returning .mds-side-panel-panel {
   transition-duration: calc(var(--mds-motion-duration-md) * var(--mds-motion-driver-factor));
+}
+
+
+.mds-side-panel-panel::-webkit-scrollbar {
+  display: none;
 }

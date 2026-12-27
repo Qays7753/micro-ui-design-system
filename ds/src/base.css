@@ -78,6 +78,20 @@ button,
   min-width: 0;
 }
 
+.mds-clamp-2 {
+  /* §8 fix 2 (القرار 85 / MICRO-MONEY-3.0): the money rows' long name
+     breaks to TWO lines and the amount keeps its column — the one owner
+     of the clamp pair both engines honor (the OrderRow/ListingCard
+     precedent: -webkit-line-clamp AND line-clamp together). */
+  white-space: normal;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
 .mds-number-lg {
   font-family: var(--mds-type-number-lg-font);
   font-size: var(--mds-type-number-lg-size);
@@ -137,6 +151,69 @@ button,
   font-size: var(--mds-type-title-section-size);
   line-height: var(--mds-type-title-section-line);
   font-weight: var(--mds-type-title-section-weight);
+}
+
+/* conf97 ب2 (micro-final/2-start §11.1): رمز خط عنوان الترحيب
+   وحده — Rubik/display 32/42 بوزن 600، عبر متغيرات الرمز
+   الجديد welcome-title (الإضافة الوحيدة في tokens.json). */
+.mds-type-welcome-title {
+  font-family: var(--mds-type-welcome-title-font);
+  font-size: var(--mds-type-welcome-title-size);
+  line-height: var(--mds-type-welcome-title-line);
+  font-weight: var(--mds-type-welcome-title-weight);
+}
+
+/* خ6 (لوحة المؤشرات §3.8): رباعية عنوان البطاقة — الفئة كانت تُستعمل
+   في InsightCard وStatement وChartCard وProjectSwitcher بلا تعريف لها
+   في المكتبة، فالعناوين والمجاميع تظهر بحجم الجسم العادي 16 بلا وزن.
+   التعريف كما في رموزها: 18/26 بوزن 600. */
+.mds-type-title-card {
+  font-family: var(--mds-type-title-card-font);
+  font-size: var(--mds-type-title-card-size);
+  line-height: var(--mds-type-title-card-line);
+  font-weight: var(--mds-type-title-card-weight);
+}
+
+/* شهر صف الأدوات (design-kit/6-orders .mo — القرار 91: نسخ حرفي):
+   600 بخط العرض 16/24 — أرقام «11/2026» بين سهمي الشهر. */
+.mds-type-tool-row-month {
+  font-family: var(--mds-type-tool-row-month-font);
+  font-size: var(--mds-type-tool-row-month-size);
+  line-height: var(--mds-type-tool-row-month-line);
+  font-weight: var(--mds-type-tool-row-month-weight);
+}
+
+/* الإشعارات (micro-r4/1-notifications §3–§4، دفعة 0.21.0): جملة
+   الإشعار 15/24 — غير المقروء وزن 500 والاسم 700، والمقروء 400
+   والاسم 600 — والوقت 12/16. الأوزان الأربعة برموزها الخاصة (لا
+   قيم خام في صفحة المكوّن). */
+.mds-type-notification-line,
+.mds-type-notification-line-strong,
+.mds-type-notification-name,
+.mds-type-notification-name-read,
+.mds-type-notification-time {
+  font-family: var(--mds-type-notification-line-font);
+  font-size: var(--mds-type-notification-line-size);
+  line-height: var(--mds-type-notification-line-line);
+  font-weight: var(--mds-type-notification-line-weight);
+}
+
+.mds-type-notification-line-strong {
+  font-weight: var(--mds-type-notification-line-strong-weight);
+}
+
+.mds-type-notification-name {
+  font-weight: var(--mds-type-notification-name-weight);
+}
+
+.mds-type-notification-name-read {
+  font-weight: var(--mds-type-notification-name-read-weight);
+}
+
+.mds-type-notification-time {
+  font-size: var(--mds-type-notification-time-size);
+  line-height: var(--mds-type-notification-time-line);
+  font-weight: var(--mds-type-notification-time-weight);
 }
 
 /* The body-strong quartet (BRIEF 23.x): shared by ObjectRow titles and
@@ -217,11 +294,16 @@ button,
 }
 
 /* The label column inside a control row: shared by Checkbox, Radio and
-   Toggle text blocks. */
+   Toggle text blocks. Radio/Checkbox addendum references: the circle /
+   the box, «then 12, then the label» — the control→text gap is
+   --mds-space-12 (the old --mds-space-3 never existed on the ladder, so
+   the margin computed 0 and the option text sat glued to the circle and
+   the square). Toggle overrides it to 0: its anatomy starts the label at
+   the row's own padding and puts the switch at the end (addendum §1.7). */
 .mds-control-text {
   display: flex;
   flex-direction: column;
-  margin-inline-start: var(--mds-space-3);
+  margin-inline-start: var(--mds-space-12);
   min-width: 0;
 }
 
@@ -296,3 +378,19 @@ button,
   justify-content: center;
   padding-block: var(--mds-space-8);
 }
+
+/* ── تشريح مشترك (البند 205 — ds-dup): ما يتركب في مكوّنين حرفياً
+   يسكن هنا صنفاً واحداً لا نسختين (سابقة mds-picker-field-* وmds-clamp-2
+   القائمة فوق) ── */
+
+/* الحشوة الفنية: الرسم المار (svg أو img) يملأ صندوقه كاملاً بلا قص
+   (object-fit: contain) — إطار StartArt وصندوق رسم StartCard-tile
+   يشتركان فيه حرفياً. */
+.mds-art-fill svg,
+.mds-art-fill img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  display: block;
+}
+

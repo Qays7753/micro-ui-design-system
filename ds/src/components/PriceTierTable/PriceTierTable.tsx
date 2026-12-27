@@ -24,6 +24,7 @@ import './PriceTierTable.css';
 
 export function PriceTierTable({
   items,
+  variant = 'table',
   columns = 'range',
   unit,
   highlight,
@@ -48,6 +49,46 @@ export function PriceTierTable({
         <span className="mds-price-tier-table-locked-row" aria-hidden="true" />
         <span className="mds-price-tier-table-locked-row" aria-hidden="true" />
         <span className="mds-price-tier-table-locked-row" aria-hidden="true" />
+      </div>
+    );
+  }
+
+  /* 13-market S12/S13 (the kit): the cards shape — a named list of tier
+   * chips (the table's caption word still names it); the highlight chip
+   * carries the highlightSr word. Not a table element: the chips are
+   * status cells, not tabular data rows. */
+  if (variant === 'cards') {
+    return (
+      <div
+        ref={ref}
+        id={id}
+        style={style}
+        role="list"
+        aria-label={t('tier.tableName')}
+        className={['mds-price-tier-cards', className].filter(Boolean).join(' ')}
+        data-ds-check="price-tier-table"
+        {...rest}
+      >
+        {items.map((tier, i) => {
+          const mine = highlight === i;
+          return (
+            <div
+              key={`${tier.from}-card-${i}`}
+              role="listitem"
+              aria-label={mine ? t('tier.highlightSr') : undefined}
+              className={['mds-price-tier-card', mine ? 'mds-price-tier-card--yours' : '']
+                .filter(Boolean)
+                .join(' ')}
+            >
+              <span className="mds-price-tier-card-qty mds-type-caption">
+                {t('tier.fromQty', { n: tier.from, unit: unit ?? '' })}
+              </span>
+              <span className="mds-price-tier-card-price">
+                <Money value={tier.price} />
+              </span>
+            </div>
+          );
+        })}
       </div>
     );
   }
@@ -96,7 +137,7 @@ export function PriceTierTable({
                       <span>{t('tier.fromQty', { n: tier.from, unit: unit ?? '' })}</span>
                     </span>
                   </td>
-                  <td><Money value={tier.price} mode="detailed" /></td>
+                  <td><Money value={tier.price} /></td>
                 </>
               ) : (
                 <>

@@ -1,15 +1,28 @@
 /*
  * Toggle.css — ADDENDUM §1.7. Every value is a token reference; no raw
  * hex/px/ms in this file (ds-raw-values).
+ *
+ * The button at the end is the Switch drawing itself (1-toggle §4: the row
+ * carries the same .sw contract — «هذه هي رسمته التي يحملها»): the track,
+ * the thumb, the check, the ON/OFF/disabled/focus/reduced-motion colors and
+ * the slide all ride Switch.css (.mds-switch-* — input:checked + track),
+ * so this file keeps the ROW alone: the text column, the row's gap, the
+ * row-scoped press and the disabled text colors.
  */
 
 /* The row rides the shared .mds-control-row anatomy (base.css); the real
    switch input is visually hidden via the shared .mds-sr-input (base.css). */
 
+/* Addendum §1.7 (merged into the one selector — stylelint
+   no-duplicate-selectors): the label starts at the row's own padding
+   (no inset) — the shared .mds-control-text margin belongs to rows with
+   a leading control visual (Radio circle / Checkbox box), not to
+   Toggle's label-first anatomy. */
 .mds-toggle-text {
   /* The label column rides the shared .mds-control-text (base.css). */
   /* 320: the label takes the row minus the paddings, the track and 12 (§1.7-6). */
   flex: 1;
+  margin-inline-start: 0;
 }
 
 .mds-toggle-label {
@@ -21,117 +34,43 @@
   margin-block-start: var(--mds-space-4);
 }
 
-/* The switch: the track 52×32 r-full; OFF = border-field, ON = brand-anchor. */
-.mds-toggle-switch {
+/* The drawing's place in the row: the track sits at the row's END with the
+   ladder's own text→switch gap — 1-تونغل §1: space-12 (the addendum's
+   «ثم 12، ثم التسمية»); the pre-Switch wrapper span is gone, so the gap
+   rides the track itself. */
+.mds-toggle .mds-switch-track {
   flex: none;
-  margin-inline-start: var(--mds-space-3);
-  display: inline-flex;
+  margin-inline-start: var(--mds-space-12);
 }
 
-.mds-toggle-track {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  inline-size: var(--mds-size-toggle-track-52);
-  block-size: var(--mds-size-toggle-track-32);
-  border-radius: var(--mds-radius-full);
-  border: var(--mds-border-field) solid var(--mds-color-border-field);
-  background: var(--mds-color-surface);
-  transition: background-color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro),
-    border-color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
-}
-
-/* The thumb (A14/Y7, Decision 49; F5.6 #74): OFF is the SMALL 16 circle
-   (size.toggle-thumb-off) in border-field at the track's start — the old
-   white-on-white 24 circle read as an empty field (1:1). ON GROWS it
-   16→24 (white on brand-anchor) so the state change carries a SHAPE
-   channel beside color, and slides it to the END — BOTH rides transform
-   now (F5.6's M4 ban: no width/height/inset animation). The thumb's box
-   STAYS 16 and scale(1.5) draws the 24; translateX slides it. */
-.mds-toggle-thumb {
-  position: absolute;
-  inset-inline-start: var(--mds-space-8);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  inline-size: var(--mds-size-toggle-thumb-off);
-  block-size: var(--mds-size-toggle-thumb-off);
-  border-radius: var(--mds-radius-full);
-  background: var(--mds-color-border-field);
-  box-shadow: none;
-  color: transparent;
-  /* Only transform + colors animate (26c): scale carries 16→24 and
-     translateX carries the slide — one compositor property. */
-  transition: transform var(--mds-motion-duration-xs) var(--mds-motion-ease-micro),
-    background-color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro),
-    color var(--mds-motion-duration-xs) var(--mds-motion-ease-micro);
-  /* The slide distance (LTR +): track 52 − ON thumb 24 − start pad 4 −
-     end pad 4 = 20 toward the physical end; RTL flips the sign. */
-  --mds-toggle-slide: calc(100% - var(--mds-size-toggle-thumb) - 2 * var(--mds-space-4));
-}
-
-/* §1.7-2: the check rides the thumb ONLY on the ON state (the OFF thumb is
-   bare — the audit caught the visible OFF check before this rule). */
-.mds-toggle-thumb svg {
-  opacity: 0;
-}
-
-.mds-toggle--selected .mds-toggle-thumb svg {
-  opacity: 1;
-}
-
-/* ON: the track fills brand-anchor and the thumb rides to the END. */
-.mds-toggle--selected .mds-toggle-track {
-  background: var(--mds-color-brand-anchor);
-  border-color: var(--mds-color-brand-anchor);
-}
-
-.mds-toggle--selected .mds-toggle-thumb {
-  /* transform ONLY (F5.6): grow the 16 box to the 24 draw, and slide
-     to the track's physical END — the box itself never animates.
-     translateX is PHYSICAL: LTR slides +20 (right), RTL −20 (left);
-     Micro is RTL-first, so the RTL rule below is the live one. */
-  transform: translateX(var(--mds-toggle-slide)) scale(calc(var(--mds-size-toggle-thumb) / var(--mds-size-toggle-thumb-off)));
-  background: var(--mds-color-surface);
-  color: var(--mds-color-brand-anchor);
-}
-
-/* RTL (Micro's default): the end is on the LEFT, so the physical
-   slide flips its sign. */
-[dir='rtl'] .mds-toggle--selected .mds-toggle-thumb {
-  transform: translateX(calc(-1 * var(--mds-toggle-slide))) scale(calc(var(--mds-size-toggle-thumb) / var(--mds-size-toggle-thumb-off)));
-}
-
-.mds-toggle:active .mds-toggle-track {
+/* مضغوط: الكرة تكبر تحت الإصبع والمسار يغمق للحظة — the ROW's whole
+   label is the press zone (ق1), the model's own row rules
+   (1-toggle §3: label:active input:enabled+.sw) scoped here while the
+   drawing stays one file with the standalone Switch. */
+.mds-toggle:active .mds-switch-input:enabled + .mds-switch-track {
   background: var(--mds-color-surface-pressed);
 }
 
-.mds-toggle--selected:active .mds-toggle-track {
+.mds-toggle:active .mds-switch-input:enabled:checked + .mds-switch-track {
   background: var(--mds-color-brand-anchor-pressed);
+  border-color: var(--mds-color-brand-anchor-pressed);
+}
+
+.mds-toggle:active .mds-switch-input:enabled + .mds-switch-track .mds-switch-thumb {
+  transform: scale(0.8);
+}
+
+.mds-toggle:active .mds-switch-input:enabled:checked + .mds-switch-track .mds-switch-thumb {
+  transform: translateX(var(--mds-switch-slide)) scale(1.08);
 }
 
 .mds-toggle--disabled {
   cursor: default;
 }
 
-.mds-toggle--disabled .mds-toggle-track {
-  background: var(--mds-color-disabled-bg);
-  border-color: var(--mds-color-disabled-fg);
-}
-
+/* The row's own text grays with the state; the drawing's disabled colors
+   (and the ON+disabled gray track — the model's .on.di) ride Switch.css. */
 .mds-toggle--disabled .mds-toggle-label,
 .mds-toggle--disabled .mds-toggle-caption {
   color: var(--mds-color-disabled-fg);
-}
-
-.mds-toggle-input:focus-visible + .mds-toggle-text + .mds-toggle-switch .mds-toggle-track {
-  outline: var(--mds-border-focus-ring-width) solid var(--mds-role-focus-ring);
-  outline-offset: var(--mds-border-focus-ring-offset);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mds-toggle-thumb,
-  .mds-toggle-track {
-    transition: none;
-  }
 }

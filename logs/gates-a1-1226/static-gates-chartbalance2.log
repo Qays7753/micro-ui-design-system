@@ -1,0 +1,45 @@
+== ds-structure
+PASS ds-structure/components | 129 component folders, all in the closed list with ('{name}.tsx', '{name}.css', 'index.ts') files
+total: 2 ok, 0 failed
+== ds-registry
+FAIL ds-registry/hand-drawn/webkit | mds-tool-row-ads-count
+total: 0 ok, 9 failed
+== ds-banned
+PASS ds-banned/machine-paths | 1819 files scanned, no machine-absolute paths
+total: 5 ok, 0 failed
+== ds-imports
+PASS ds-imports/deep | icons and fonts via their indexes, components via folder indexes
+total: 4 ok, 0 failed
+== ds-dup
+PASS ds-dup/css | 129 component css files, no block >3 declarations shared between two components
+total: 1 ok, 0 failed
+== ds-browsers
+PASS ds-browsers/css-syntax | 143 css files scanned; ['@scope', 'light-dark(', 'mask-image'] absent (per-decision support: ds lint stylelint)
+total: 3 ok, 0 failed
+== ds-lowend
+PASS ds-lowend/component-chunks | not applicable yet: 129 components — K12 per-component builds are exercised by the lab/consumer builds
+total: 3 ok, 0 failed
+== ds-standalone-mode
+PASS ds-standalone-mode/file://-alone/webkit | opened file:// with 0 subresource requests, no absolute paths
+total: 2 ok, 0 failed
+== ds-tabular
+PASS ds-tabular/numbers/webkit | 2 tabular elements, widths equal, tabular-nums applied
+total: 2 ok, 0 failed
+== ds-bidi
+PASS ds-bidi/numeric-order/webkit | 5 marked elements, 14 numeric runs: visual order == logical, sign before first digit, fils after the whole
+total: 2 ok, 0 failed
+== ds-compose
+PASS ds-compose/page/webkit | no [data-ds-check=compose] screen — composition criteria scope to the demo-compose screen (ds-signal precedent)
+total: 2 ok, 0 failed
+== ds-copy
+FAIL ds-copy/entry | ar.ts:134 'notify.dueIn': kind 'badge' allows 2 words, entry has 4: «ينتهي بعد {minutes} دقيقة»
+total: 1 ok, 10 failed
+== ds-raw-values
+FAIL ds-raw-values/violation | ds/src/components/NotificationsButton/NotificationsButton.css:117 raw px value '2px' — …nd: calc(var(--mds-space-8) - 2px);   display: inline…
+total: 18 ok, 4 failed
+== ds-font-shift
+PASS ds-font-shift/shift/webkit | font swap shift 0.00px <= 2px across 30 markers
+total: 2 ok, 0 failed
+== ds-props
+FAIL ds-props/unknown-prop | ds/src/components/ObjectRow/ObjectRow.types.ts:30 prop 'danger' is outside the unified 23.18 vocabulary
+total: 1 ok, 2 failed

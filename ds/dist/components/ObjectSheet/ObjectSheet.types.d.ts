@@ -18,6 +18,10 @@ export type ObjectSheetState = 'idle' | 'loading' | 'error' | 'locked';
 export interface ObjectSheetProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'title'> {
     /** The object's title — `title-section`, two lines max (§1.19-2). */
     label: string;
+    /** conf92 (صفحة الطلب): الاسم المقروء للقارئ حين يختلف عن
+     *  العنوان الظاهر — «{العنوان}، طلب {الرقم}». اختياري: بدونه
+     *  الاسم المقروء هو العنوان نفسه (السلوك الافتراضي بلا تغيير). */
+    accessibilityLabel?: string;
     /** The header's EntityMark 64 (§1.19-2 part 1) — the app passes
      *  `<EntityMark size="lg">` (a person's initial or a type icon). */
     leading?: ReactNode;

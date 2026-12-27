@@ -1,0 +1,28 @@
+{
+  "gate": "ds-states",
+  "target": "/home/z/my-project",
+  "exit": 1,
+  "checks": [
+    {
+      "id": "ds-states/interaction/chromium",
+      "ok": true,
+      "detail": "824 interactive elements, every :active and :disabled differs from rest"
+    },
+    {
+      "id": "ds-states/interaction/webkit",
+      "ok": false,
+      "detail": "824 interactive elements, 1 violations"
+    },
+    {
+      "id": "ds-states/violation/webkit",
+      "ok": false,
+      "detail": "<button> «مواد وتغليف» shows no :active style change (23.2: الضغط يغيّر الخلفية/الشكل)"
+    },
+    {
+      "id": "ds-states/exempt-scope-fixture",
+      "ok": true,
+      "detail": "bare data-ds-exempt stays scanned; view-toggle excluded"
+    }
+  ],
+  "failed": 2
+}

@@ -1,0 +1,626 @@
+{
+ "rows": [
+  {
+   "engine": "chromium",
+   "font": 100,
+   "rootFont": "16px",
+   "binaryOpen": {
+    "h": 298,
+    "progress": null,
+    "collapsing": false,
+    "collapsed": false
+   },
+   "pinned0": {
+    "h": 298,
+    "progress": "0",
+    "collapsing": false,
+    "collapsed": false
+   },
+   "pinnedHalf": {
+    "h": 236,
+    "progress": "0.5",
+    "collapsing": true,
+    "collapsed": false
+   },
+   "pinned1": {
+    "h": 130,
+    "progress": "1",
+    "collapsing": false,
+    "collapsed": true
+   },
+   "midState": {
+    "progress": "0.5",
+    "collapsing": true,
+    "collapsed": false,
+    "rowCount": 5,
+    "folded": 1,
+    "folding": 1,
+    "anchor": 1,
+    "anchorHidden": false,
+    "foldedHidden": 1,
+    "anchorMinHeight": "50px",
+    "rootVar": "0.5"
+   },
+   "sweep": [
+    {
+     "p": 0.0,
+     "h": 298,
+     "progress": "0"
+    },
+    {
+     "p": 0.05,
+     "h": 291.390625,
+     "progress": "0.05"
+    },
+    {
+     "p": 0.1,
+     "h": 284.796875,
+     "progress": "0.1"
+    },
+    {
+     "p": 0.15,
+     "h": 278.1875,
+     "progress": "0.15"
+    },
+    {
+     "p": 0.2,
+     "h": 271.984375,
+     "progress": "0.2"
+    },
+    {
+     "p": 0.25,
+     "h": 266,
+     "progress": "0.25"
+    },
+    {
+     "p": 0.3,
+     "h": 259.984375,
+     "progress": "0.3"
+    },
+    {
+     "p": 0.35,
+     "h": 253.984375,
+     "progress": "0.35"
+    },
+    {
+     "p": 0.4,
+     "h": 247.984375,
+     "progress": "0.4"
+    },
+    {
+     "p": 0.45,
+     "h": 241.984375,
+     "progress": "0.45"
+    },
+    {
+     "p": 0.5,
+     "h": 236,
+     "progress": "0.5"
+    },
+    {
+     "p": 0.55,
+     "h": 229.984375,
+     "progress": "0.55"
+    },
+    {
+     "p": 0.6,
+     "h": 223.984375,
+     "progress": "0.6"
+    },
+    {
+     "p": 0.65,
+     "h": 217.984375,
+     "progress": "0.65"
+    },
+    {
+     "p": 0.7,
+     "h": 205.578125,
+     "progress": "0.7"
+    },
+    {
+     "p": 0.75,
+     "h": 193,
+     "progress": "0.75"
+    },
+    {
+     "p": 0.8,
+     "h": 180.375,
+     "progress": "0.8"
+    },
+    {
+     "p": 0.85,
+     "h": 167.78125,
+     "progress": "0.85"
+    },
+    {
+     "p": 0.9,
+     "h": 155.171875,
+     "progress": "0.9"
+    },
+    {
+     "p": 0.95,
+     "h": 142.578125,
+     "progress": "0.95"
+    },
+    {
+     "p": 1.0,
+     "h": 130,
+     "progress": "1"
+    }
+   ],
+   "binaryCollapsed": {
+    "h": 130,
+    "progress": null,
+    "collapsing": false,
+    "collapsed": true
+   }
+  },
+  {
+   "engine": "chromium",
+   "font": 200,
+   "rootFont": "32px",
+   "binaryOpen": {
+    "h": 346,
+    "progress": null,
+    "collapsing": false,
+    "collapsed": false
+   },
+   "pinned0": {
+    "h": 346,
+    "progress": "0",
+    "collapsing": false,
+    "collapsed": false
+   },
+   "pinnedHalf": {
+    "h": 284,
+    "progress": "0.5",
+    "collapsing": true,
+    "collapsed": false
+   },
+   "pinned1": {
+    "h": 178,
+    "progress": "1",
+    "collapsing": false,
+    "collapsed": true
+   },
+   "midState": {
+    "progress": "0.5",
+    "collapsing": true,
+    "collapsed": false,
+    "rowCount": 5,
+    "folded": 1,
+    "folding": 1,
+    "anchor": 1,
+    "anchorHidden": false,
+    "foldedHidden": 1,
+    "anchorMinHeight": "50px",
+    "rootVar": "0.5"
+   },
+   "sweep": [
+    {
+     "p": 0.0,
+     "h": 346,
+     "progress": "0"
+    },
+    {
+     "p": 0.05,
+     "h": 339.390625,
+     "progress": "0.05"
+    },
+    {
+     "p": 0.1,
+     "h": 332.796875,
+     "progress": "0.1"
+    },
+    {
+     "p": 0.15,
+     "h": 326.1875,
+     "progress": "0.15"
+    },
+    {
+     "p": 0.2,
+     "h": 319.984375,
+     "progress": "0.2"
+    },
+    {
+     "p": 0.25,
+     "h": 314,
+     "progress": "0.25"
+    },
+    {
+     "p": 0.3,
+     "h": 307.984375,
+     "progress": "0.3"
+    },
+    {
+     "p": 0.35,
+     "h": 301.984375,
+     "progress": "0.35"
+    },
+    {
+     "p": 0.4,
+     "h": 295.984375,
+     "progress": "0.4"
+    },
+    {
+     "p": 0.45,
+     "h": 289.984375,
+     "progress": "0.45"
+    },
+    {
+     "p": 0.5,
+     "h": 284,
+     "progress": "0.5"
+    },
+    {
+     "p": 0.55,
+     "h": 277.984375,
+     "progress": "0.55"
+    },
+    {
+     "p": 0.6,
+     "h": 271.984375,
+     "progress": "0.6"
+    },
+    {
+     "p": 0.65,
+     "h": 265.984375,
+     "progress": "0.65"
+    },
+    {
+     "p": 0.7,
+     "h": 253.578125,
+     "progress": "0.7"
+    },
+    {
+     "p": 0.75,
+     "h": 241,
+     "progress": "0.75"
+    },
+    {
+     "p": 0.8,
+     "h": 228.375,
+     "progress": "0.8"
+    },
+    {
+     "p": 0.85,
+     "h": 215.78125,
+     "progress": "0.85"
+    },
+    {
+     "p": 0.9,
+     "h": 203.171875,
+     "progress": "0.9"
+    },
+    {
+     "p": 0.95,
+     "h": 190.578125,
+     "progress": "0.95"
+    },
+    {
+     "p": 1.0,
+     "h": 178,
+     "progress": "1"
+    }
+   ],
+   "binaryCollapsed": {
+    "h": 178,
+    "progress": null,
+    "collapsing": false,
+    "collapsed": true
+   }
+  },
+  {
+   "engine": "webkit",
+   "font": 100,
+   "rootFont": "16px",
+   "binaryOpen": {
+    "h": 298,
+    "progress": null,
+    "collapsing": false,
+    "collapsed": false
+   },
+   "pinned0": {
+    "h": 298,
+    "progress": "0",
+    "collapsing": false,
+    "collapsed": false
+   },
+   "pinnedHalf": {
+    "h": 236,
+    "progress": "0.5",
+    "collapsing": true,
+    "collapsed": false
+   },
+   "pinned1": {
+    "h": 130,
+    "progress": "1",
+    "collapsing": false,
+    "collapsed": true
+   },
+   "midState": {
+    "progress": "0.5",
+    "collapsing": true,
+    "collapsed": false,
+    "rowCount": 5,
+    "folded": 1,
+    "folding": 1,
+    "anchor": 1,
+    "anchorHidden": false,
+    "foldedHidden": 1,
+    "anchorMinHeight": "50px",
+    "rootVar": "0.5"
+   },
+   "sweep": [
+    {
+     "p": 0.0,
+     "h": 298,
+     "progress": "0"
+    },
+    {
+     "p": 0.05,
+     "h": 291.390625,
+     "progress": "0.05"
+    },
+    {
+     "p": 0.1,
+     "h": 284.796875,
+     "progress": "0.1"
+    },
+    {
+     "p": 0.15,
+     "h": 278.1875,
+     "progress": "0.15"
+    },
+    {
+     "p": 0.2,
+     "h": 271.984375,
+     "progress": "0.2"
+    },
+    {
+     "p": 0.25,
+     "h": 266,
+     "progress": "0.25"
+    },
+    {
+     "p": 0.3,
+     "h": 259.984375,
+     "progress": "0.3"
+    },
+    {
+     "p": 0.35,
+     "h": 253.984375,
+     "progress": "0.35"
+    },
+    {
+     "p": 0.4,
+     "h": 247.984375,
+     "progress": "0.4"
+    },
+    {
+     "p": 0.45,
+     "h": 241.984375,
+     "progress": "0.45"
+    },
+    {
+     "p": 0.5,
+     "h": 236,
+     "progress": "0.5"
+    },
+    {
+     "p": 0.55,
+     "h": 229.984375,
+     "progress": "0.55"
+    },
+    {
+     "p": 0.6,
+     "h": 223.984375,
+     "progress": "0.6"
+    },
+    {
+     "p": 0.65,
+     "h": 217.984375,
+     "progress": "0.65"
+    },
+    {
+     "p": 0.7,
+     "h": 205.578125,
+     "progress": "0.7"
+    },
+    {
+     "p": 0.75,
+     "h": 193,
+     "progress": "0.75"
+    },
+    {
+     "p": 0.8,
+     "h": 180.375,
+     "progress": "0.8"
+    },
+    {
+     "p": 0.85,
+     "h": 167.78125,
+     "progress": "0.85"
+    },
+    {
+     "p": 0.9,
+     "h": 155.171875,
+     "progress": "0.9"
+    },
+    {
+     "p": 0.95,
+     "h": 142.578125,
+     "progress": "0.95"
+    },
+    {
+     "p": 1.0,
+     "h": 130,
+     "progress": "1"
+    }
+   ],
+   "binaryCollapsed": {
+    "h": 130,
+    "progress": null,
+    "collapsing": false,
+    "collapsed": true
+   }
+  },
+  {
+   "engine": "webkit",
+   "font": 200,
+   "rootFont": "32px",
+   "binaryOpen": {
+    "h": 346,
+    "progress": null,
+    "collapsing": false,
+    "collapsed": false
+   },
+   "pinned0": {
+    "h": 346,
+    "progress": "0",
+    "collapsing": false,
+    "collapsed": false
+   },
+   "pinnedHalf": {
+    "h": 284,
+    "progress": "0.5",
+    "collapsing": true,
+    "collapsed": false
+   },
+   "pinned1": {
+    "h": 178,
+    "progress": "1",
+    "collapsing": false,
+    "collapsed": true
+   },
+   "midState": {
+    "progress": "0.5",
+    "collapsing": true,
+    "collapsed": false,
+    "rowCount": 5,
+    "folded": 1,
+    "folding": 1,
+    "anchor": 1,
+    "anchorHidden": false,
+    "foldedHidden": 1,
+    "anchorMinHeight": "50px",
+    "rootVar": "0.5"
+   },
+   "sweep": [
+    {
+     "p": 0.0,
+     "h": 346,
+     "progress": "0"
+    },
+    {
+     "p": 0.05,
+     "h": 339.390625,
+     "progress": "0.05"
+    },
+    {
+     "p": 0.1,
+     "h": 332.796875,
+     "progress": "0.1"
+    },
+    {
+     "p": 0.15,
+     "h": 326.1875,
+     "progress": "0.15"
+    },
+    {
+     "p": 0.2,
+     "h": 319.984375,
+     "progress": "0.2"
+    },
+    {
+     "p": 0.25,
+     "h": 314,
+     "progress": "0.25"
+    },
+    {
+     "p": 0.3,
+     "h": 307.984375,
+     "progress": "0.3"
+    },
+    {
+     "p": 0.35,
+     "h": 301.984375,
+     "progress": "0.35"
+    },
+    {
+     "p": 0.4,
+     "h": 295.984375,
+     "progress": "0.4"
+    },
+    {
+     "p": 0.45,
+     "h": 289.984375,
+     "progress": "0.45"
+    },
+    {
+     "p": 0.5,
+     "h": 284,
+     "progress": "0.5"
+    },
+    {
+     "p": 0.55,
+     "h": 277.984375,
+     "progress": "0.55"
+    },
+    {
+     "p": 0.6,
+     "h": 271.984375,
+     "progress": "0.6"
+    },
+    {
+     "p": 0.65,
+     "h": 265.984375,
+     "progress": "0.65"
+    },
+    {
+     "p": 0.7,
+     "h": 253.578125,
+     "progress": "0.7"
+    },
+    {
+     "p": 0.75,
+     "h": 241,
+     "progress": "0.75"
+    },
+    {
+     "p": 0.8,
+     "h": 228.375,
+     "progress": "0.8"
+    },
+    {
+     "p": 0.85,
+     "h": 215.78125,
+     "progress": "0.85"
+    },
+    {
+     "p": 0.9,
+     "h": 203.171875,
+     "progress": "0.9"
+    },
+    {
+     "p": 0.95,
+     "h": 190.578125,
+     "progress": "0.95"
+    },
+    {
+     "p": 1.0,
+     "h": 178,
+     "progress": "1"
+    }
+   ],
+   "binaryCollapsed": {
+    "h": 178,
+    "progress": null,
+    "collapsing": false,
+    "collapsed": true
+   }
+  }
+ ],
+ "bad": [],
+ "verdict": "PASS"
+}

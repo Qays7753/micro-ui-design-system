@@ -34,8 +34,10 @@ export function ChartRanked({
   const restCount = items.length - shown.length;
   const top = Math.max(...items.map((d: ChartRankedItem) => d.value), 1);
 
+  /* خ5 (لوحة §3.8): مع إخفاء المبالغ لا يبقى أي رقم في اسم قارئ
+     الشاشة — الأسماء وحدها (والأشرطة بأطوالها لا تُخفى). */
   const srName = items
-    .map((d) => [d.label, String(d.value)].filter(Boolean).join(t('sr.listSeparator')))
+    .map((d) => [d.label, hidden ? '' : String(d.value)].filter(Boolean).join(t('sr.listSeparator')))
     .join(t('sr.listSeparator'));
 
   return (
@@ -56,7 +58,7 @@ export function ChartRanked({
             <span className="mds-chart-ranked-name mds-type-label">{IsolatedText({ text: d.label })}</span>
             {hidden ? null : (
               <span className="mds-chart-ranked-value mds-type-amount-row">
-                <Money value={d.value} />
+                <Money value={d.value} direction={d.direction} />
               </span>
             )}
           </span>

@@ -1,0 +1,96 @@
+{
+  "targets": {
+    "timepicker-sheet-value": {
+      "chromium": {
+        "text": "4:00م",
+        "letter": {
+          "ch": "م",
+          "x": 156,
+          "right": 165
+        },
+        "digitsMinX": 169,
+        "digitOrderOk": true
+      },
+      "webkit": {
+        "text": "4:00م",
+        "letter": {
+          "ch": "م",
+          "x": 156.9375,
+          "right": 165.9375
+        },
+        "digitsMinX": 168.9375,
+        "digitOrderOk": true
+      }
+    },
+    "timepicker-field": {
+      "chromium": {
+        "text": "4:00م",
+        "letter": {
+          "ch": "م",
+          "x": 279,
+          "right": 288
+        },
+        "digitsMinX": 292,
+        "digitOrderOk": true
+      },
+      "webkit": {
+        "text": "4:00م",
+        "letter": {
+          "ch": "م",
+          "x": 280.859375,
+          "right": 289.859375
+        },
+        "digitsMinX": 292.859375,
+        "digitOrderOk": true
+      }
+    },
+    "slotpicker-chip": {
+      "chromium": {
+        "text": "9:00ص",
+        "letter": {
+          "ch": "ص",
+          "x": 157,
+          "right": 175
+        },
+        "digitsMinX": 175,
+        "digitOrderOk": true
+      },
+      "webkit": {
+        "text": "9:00ص",
+        "letter": {
+          "ch": "ص",
+          "x": 156.33041381835938,
+          "right": 174.13833618164062
+        },
+        "digitsMinX": 174.140625,
+        "digitOrderOk": true
+      }
+    },
+    "objectrow-value": {
+      "chromium": {
+        "text": "11:05ص",
+        "letter": {
+          "ch": "ص",
+          "x": 49,
+          "right": 65
+        },
+        "digitsMinX": 68,
+        "digitOrderOk": true
+      },
+      "webkit": {
+        "text": "11:05ص",
+        "letter": {
+          "ch": "ص",
+          "x": 49,
+          "right": 66
+        },
+        "digitsMinX": 68,
+        "digitOrderOk": true
+      }
+    }
+  },
+  "problems": {
+    "chromium": [],
+    "webkit": []
+  }
+}

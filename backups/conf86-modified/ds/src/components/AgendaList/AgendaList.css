@@ -1,0 +1,92 @@
+/*
+ * AgendaList.css — BATCH2-SPECS §3.4. Every value is a token reference;
+ * no raw hex/px/ms in this file (ds-raw-values).
+ */
+
+.mds-agenda-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-layout-group-to-group);
+  width: 100%;
+}
+
+/* The pinned day heading (23.24 (5)): sticky under the strip, the label
+   with the count at its end, one baseline, surface background. The count
+   rides inside the label's single flow span (93/check 9) — the heading
+   itself stays flex (sticky, baseline) with ONE item, so its innerText is
+   the one drawn line and no flex-item boundary can start a «، » fragment.
+   R2-S4 (العين الجديدة): the rung is layer.sticky (10) — a sticky heading
+   INSIDE the content, never the bar's own rung (layer.bars 20). The search
+   scrim (layer.scrim 30) is trapped inside the BAR's own stacking context
+   (the bar itself paints at 20), so a heading at 20 that follows the bar
+   in DOM order painted OVER the darkened screen (a floating white strip
+   cutting the scrim — measured live: «اليوم · 27/11/2026، 2» stayed white
+   above the dim). At 10 the heading rides under the bar and under the
+   scrim, and its sticky duty is untouched (the rung is about stacking
+   against siblings, not the stick itself). */
+.mds-agenda-list-heading {
+  position: sticky;
+  top: 0;
+  z-index: var(--mds-layer-sticky);
+  display: flex;
+  align-items: baseline;
+  padding: var(--mds-space-8) 0;
+  background-color: var(--mds-color-canvas);
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+  color: var(--mds-color-text-primary);
+}
+
+/* The day count («27/11، 1» — the comma is sr.listSeparator's own text):
+   flows right after the date — its caption TYPE rides the shared
+   .mds-type-caption class (the ds-dup rule's own pattern, #89-b), so this
+   rule keeps only the color. The old margin-inline-start: auto detached
+   the count (and its comma) to the row's far end — a comma 200px from
+   the date it punctuates. */
+.mds-agenda-list-count {
+  color: var(--mds-color-text-secondary);
+}
+
+/* القرار 21 (DESIGN-STANDARD-4.0، DIAGNOSIS #108): the heading's opening
+   word paints brand-signal-text (P1's group heads) — the same accent as
+   ObjectRow's highlight (#51) and L6's «اليوم». Only the color; the type
+   itself never changes, and the count («، 1») stays text-secondary. */
+.mds-agenda-list-hl {
+  color: var(--mds-color-brand-signal-text);
+}
+
+/* The day group: heading then the Surface of rows. */
+.mds-agenda-list-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-space-8);
+}
+
+/* MANAGE 3.11: the scroll region owns the days (pinned stays above it). */
+.mds-agenda-list-scroll {
+  overflow-y: auto;
+  /* DIAGNOSIS #48 (L9): contain only while the region ACTUALLY scrolls —
+     a container whose content fits must hand the drag to the page (the
+     header's sticky containment needs it exactly when it scrolls). The
+     component measures (scrollHeight > clientHeight) and toggles the
+     --scrolls class below; auto keeps overflow chaining off the axis
+     the region cannot scroll. */
+  overscroll-behavior: auto;
+  /* 79/ف1 (MICRO-POLISH-R2-1.0): لا شريط تمرير ظاهر في أي عنصر يتمرر —
+     iOS Safari (16.4+, a target) ignores scrollbar-width, so the WebKit
+     rule below hides the bar there too; documented deviation like
+     FilterChips and TextField's ::selection (REPORT S4-3). */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
+}
+
+
+.mds-agenda-list-scroll--scrolls {
+  overscroll-behavior: contain;
+}
+
+.mds-agenda-list-scroll::-webkit-scrollbar {
+  display: none;
+}

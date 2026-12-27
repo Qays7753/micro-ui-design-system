@@ -1,0 +1,7 @@
+     ✓ the 2×2 block carries FOUR outer corners — tone start/start-end/end-start/end (23.9) 4ms
+     × القرار 79 (§1): height="content" — بلا size.tile-height: الارتفاع بحسب المحتوى والمسافة بين الاسم والرقم space.8 (الرمز يبقى لغيره) 5ms
+/* The 2×2 grid: tile width = (content − 12) / 2 comes from the grid itself;
+   gap 12 (23.9). On tablet the block stays 2×2 inside the 720 content.
+/* The outer corner of the 2×2 block is 28 (23.9: كما في وحدات الرمز
+   pair, so a 2×2 grid draws all four outer corners exactly (23.9:
+6

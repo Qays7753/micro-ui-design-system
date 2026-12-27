@@ -1,6 +1,8 @@
 node_modules/
 ds/consumer-test/node_modules/
 ds/consumer-test/dist/
+ds/host-check/node_modules/
+ds/host-check/dist/
 ds/consumer-test/pnpm-lock.yaml
 ds/micro-ds-*.tgz
 .venv/
@@ -25,3 +27,8 @@ skills/
 .env
 bun.lock
 *.deb
+
+# host-check: تقارير القياس الخام (ملخصها في docs/design-system/HOST-CHECK.md)
+logs/host-check/
+logs/host-check-proof/
+logs/host-check-prefix/

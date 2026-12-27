@@ -3,7 +3,7 @@
  * (MANAGE-SPECS 2.11).
  */
 import type { HTMLAttributes, Ref } from 'react';
-import type { MoneyInput } from '../../lib/format-money';
+import type { MoneyDirection, MoneyInput } from '../../lib/format-money';
 /** One statement row. */
 export interface StatementRow {
     /** item | subtotal | total | note — the row's own shape (2.11; the
@@ -16,6 +16,11 @@ export interface StatementRow {
     readonly amount?: {
         readonly value: MoneyInput;
         readonly unknown?: boolean;
+        /** The amount's meaning (القرار 85 §2.4): in → green (المبيعات، دخل
+         *  الأسبوع)، out → petrol (المصاريف وبنودها، بلا «−»)، loss → red
+         *  with NO sign («خسارتك» is the label); omitted keeps the ordinary
+         *  ink — totals like «المركز المالي» stay ordinary (§2.2). */
+        readonly direction?: MoneyDirection;
     };
     /** indent 1 adds statement-indent at the START. */
     readonly indent?: 0 | 1;

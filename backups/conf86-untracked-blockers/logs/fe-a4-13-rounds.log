@@ -1,0 +1,27 @@
+=== 13 chromium marketAllCats 08:22:45 ===
+13 chromium marketAllCats exit=0 08:24:42
+=== 13 chromium marketCategory 08:24:42 ===
+13 chromium marketCategory exit=0 08:27:07
+=== 13 chromium marketResults 08:27:07 ===
+13 chromium marketResults exit=0 08:29:32
+=== 13 chromium marketListing 08:29:32 ===
+13 chromium marketListing exit=0 08:31:36
+=== 13 chromium myListings 08:31:36 ===
+13 chromium myListings exit=1 08:33:24
+=== 13 chromium listingEditor 08:33:24 ===
+13 chromium listingEditor exit=0 08:35:18
+=== 13 webkit market 08:35:18 ===
+13 webkit market exit=1 08:37:15
+=== 13 webkit marketAllCats 08:37:15 ===
+13 webkit marketAllCats exit=0 08:39:20
+=== 13 webkit marketCategory 08:39:20 ===
+13 webkit marketCategory exit=1 08:41:51
+=== 13 webkit marketResults 08:41:51 ===
+13 webkit marketResults exit=0 08:44:23
+=== 13 webkit marketListing 08:44:23 ===
+13 webkit marketListing exit=0 08:46:35
+=== 13 webkit myListings 08:46:35 ===
+13 webkit myListings exit=1 08:48:29
+=== 13 webkit listingEditor 08:48:29 ===
+13 webkit listingEditor exit=0 08:50:30
+=== ALL DONE 08:50:30 ===

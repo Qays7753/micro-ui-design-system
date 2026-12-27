@@ -233,8 +233,11 @@ export function formatPeriod(
     };
   }
   if (normalized.size === 'week') {
+    // تحسينات 12/2026 (الوكيل الأول): نطاق الأسبوع يعرض السنة كاملة
+    // «22/11/2026 – 28/11/2026» — بالشكل نفسه الذي تعرضه الفترة الحرة
+    // (فلا يُقرأ نطاق سنة كاملة بلا سنة)، والمنطوق باقٍ بإيجازه.
     return {
-      text: `${formatDayMonth(start)} – ${formatDayMonth(end)}`,
+      text: `${formatDateParts(start)} – ${formatDateParts(end)}`,
       spoken: `${spokenDayMonth(start)} ${t('period.spokenTo')} ${spokenSide(end, start)}`,
     };
   }
@@ -249,11 +252,6 @@ export function formatPeriod(
     text: isToday ? t('dateWord.today') : formatDateParts(start),
     spoken: `${start.day} ${spokenMonth(start.month)} ${start.year}`,
   };
-}
-
-/** «29/11» — the week label's short side (day+month only). */
-function formatDayMonth(date: SimpleDate): string {
-  return `${pad2(date.day)}/${pad2(date.month)}`;
 }
 
 /** The closing side of a spoken range — its own month, and the year (also

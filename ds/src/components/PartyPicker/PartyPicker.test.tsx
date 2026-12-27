@@ -100,8 +100,8 @@ describe('PartyPicker (BATCH2-SPECS §1.10)', () => {
     press(screen.getByRole('button', { name: ar['party.srNone'].text.replace('{label}', 'العميل') }));
     const input = document.querySelector('.mds-party-sheet input') as HTMLInputElement;
     fireEvent.change(input, { target: { value: 'خالد' } });
-    const add = screen.getByRole('button', { name: ar['party.srAdd'].text.replace('{name}', 'خالد').replace('{role}', 'عميلاً') }) as HTMLElement;
-    expect(add.textContent).toContain('أضف «خالد» عميلاً جديداً');
+    const add = screen.getByRole('button', { name: ar['party.srAdd'].text.replace('{name}', 'خالد').replace('{role}', 'زبوناً') }) as HTMLElement;
+    expect(add.textContent).toContain('أضف «خالد» زبوناً جديداً');
     // supplier mode swaps the word
     rerenderSupplier(container);
   });
@@ -112,7 +112,7 @@ describe('PartyPicker (BATCH2-SPECS §1.10)', () => {
     press(screen.getByRole('button', { name: ar['party.srNone'].text.replace('{label}', 'العميل') }));
     const input = document.querySelector('.mds-party-sheet input') as HTMLInputElement;
     fireEvent.change(input, { target: { value: 'خالد الزعبي' } });
-    press(screen.getByRole('button', { name: ar['party.srAdd'].text.replace('{name}', 'خالد الزعبي').replace('{role}', 'عميلاً') }));
+    press(screen.getByRole('button', { name: ar['party.srAdd'].text.replace('{name}', 'خالد الزعبي').replace('{role}', 'زبوناً') }));
     expect(onChange).toHaveBeenCalledWith({ value: 'خالد الزعبي', label: 'خالد الزعبي' });
   });
 

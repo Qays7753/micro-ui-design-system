@@ -1,24 +1,51 @@
 /*
- * AskContextChip.css — BATCH2-SPECS §7.2. Every value is a token
- * reference; no raw hex/px/ms in this file (ds-raw-values).
+ * AskContextChip.css — BATCH2-SPECS §7.2 + القرار 75(ز3). Every value is a
+ * token reference; no raw hex/px/ms in this file (ds-raw-values).
  */
 
-/* Not interactive (ق1): a plain element, chip height, r-full,
-   surface-well, the chip padding; one line, clipped. */
+/* القرار 75(ز3): the chip is no longer a PILL — the header reads as the
+   Micro symbol and one quiet line, never a bead competing with the
+   conversation. The caption type quartet in text-secondary, NO
+   background (the white screen floor carries it), NO padding box, NO
+   frame — the same single-line ellipsis the pill had (K2.1: a wrapped
+   « · » separator starts/ends a drawn line — check 9). */
+/* 79د (MICRO-POLISH-R2 §6, ف10): رقاقة الرأس = اسم الشاشة وحده
+   بـtype.label بلا إطار ولا خلفية well، مع CaretDown 12 في
+   النهاية — لا «تسأل عن:» مرسومة ولا اسم مشروع (في التحية). */
 .mds-ask-context-chip {
   display: inline-flex;
   align-items: center;
-  block-size: var(--mds-size-chip);
+  gap: var(--mds-space-4);
   max-inline-size: 100%;
-  padding-inline: var(--mds-layout-chip-padding);
-  border-radius: var(--mds-radius-full);
-  background-color: var(--mds-color-surface-well);
-  color: var(--mds-color-text-secondary);
+  min-inline-size: 0;
+  font-family: var(--mds-type-label-font);
+  font-size: var(--mds-type-label-size);
+  line-height: var(--mds-type-label-line);
+  font-weight: var(--mds-type-label-weight);
+  color: var(--mds-color-text-primary);
+}
+
+/* The first row (the label + the caret) — its own inline-flex so the
+   ONE-line chip keeps today's exact layout (the wrapper is transparent
+   to it: one child, the row's own gap) and the TWO-LINE header stacks
+   this row above the caption (§2.1). min-inline-size: 0 lets the row
+   shrink so the text's ellipsis still works inside it. */
+.mds-ask-context-chip-line {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mds-space-4);
+  max-inline-size: 100%;
   min-inline-size: 0;
 }
 
-.mds-ask-context-chip-text {
+.mds-ask-context-chip-caret {
+  display: inline-flex;
+  flex: none;
   color: var(--mds-color-text-secondary);
+}
+
+.mds-ask-context-chip-text {
+  color: inherit;
   /* K2.1 (Decision 47's screen): the chip's text is ONE line — it
      ellipsizes whatever the zoom, never wrapping (a wrapped « · »
      separator starts/ends a drawn line — check 9, the sim's ask round
@@ -29,4 +56,37 @@
   overflow: hidden;
   text-overflow: ellipsis;
   min-inline-size: 0;
+}
+
+/* MICRO-ASK-CHAT-1.0 §2.1 (decision 84's `caption` option): the
+   TWO-LINE header — the project line in type.label-strong with
+   caret-down 16, and below it the caption line in type.micro's size at
+   weight 400 («من: مشروعي الآن»). The two drawn lines are whole (never
+   clipped — ف10's cut line was its own exhibit), so the stack keeps the
+   reading rhythm the quartets carry: 20 + 16 inside the 56 context-bar
+   header. The label's own quartet (label-strong 14/20/600) rides the
+   text span; the caret's 16 comes with the option in the tsx. */
+.mds-ask-context-chip--caption {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  font-family: var(--mds-type-label-strong-font);
+  font-size: var(--mds-type-label-strong-size);
+  line-height: var(--mds-type-label-strong-line);
+  font-weight: var(--mds-type-label-strong-weight);
+}
+
+/* §2.1: «وتحته „من: مشروعي الآن“ بحجم type.micro ووزن 400» — the
+   micro quartet's size and line with the text family's own 400 weight
+   (micro's default 600 is a badge voice, not a quiet second line). */
+.mds-ask-context-chip-caption {
+  font-family: var(--mds-type-micro-font);
+  font-size: var(--mds-type-micro-size);
+  line-height: var(--mds-type-micro-line);
+  font-weight: var(--mds-font-text-weights-400);
+  color: var(--mds-color-text-secondary);
+  max-inline-size: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }

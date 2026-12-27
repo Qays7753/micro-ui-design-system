@@ -78,3 +78,38 @@ describe('DebtSummary tabular digits (DIAGNOSIS-PHONE #47 — ل10.3)', () => {
     expect(base).toContain('font-variant-numeric: var(--mds-font-numeric)');
   });
 });
+
+
+describe('DebtSummary القرار 85 (§2.3/§3)', () => {
+  it('each column leads its label with the circle at 24 — green لك, petrol عليك — and colors its total', () => {
+    const { container } = render(
+      <DebtSummary forYou={{ value: '82.500', counted: 'عند 3' }} againstYou={{ value: '1,472.000', counted: 'عند 4' }} />,
+    );
+    const circles = container.querySelectorAll('.mds-debt-summary-circle svg');
+    expect(circles).toHaveLength(2);
+    expect(circles[0]?.getAttribute('width')).toBe('24');
+    expect(container.querySelector('.mds-debt-summary-circle--for-you')).not.toBeNull();
+    expect(container.querySelector('.mds-debt-summary-circle--against-you')).not.toBeNull();
+    const moneys = container.querySelectorAll('.mds-money');
+    expect(moneys[0]?.classList.contains('mds-money--in')).toBe(true);
+    expect(moneys[1]?.classList.contains('mds-money--out')).toBe(true);
+  });
+
+  it('§6 (البند 192): hidden amounts — both tiles’ circles rest gray, their shapes intact', () => {
+    const { container } = render(
+      <AmountVisibilityProvider hidden>
+        <DebtSummary forYou={{ value: 45, counted: 'عميل واحد' }} againstYou={{ value: 1280, counted: 'مورد واحد' }} />
+      </AmountVisibilityProvider>,
+    );
+    expect(container.querySelector('.mds-debt-summary--amounts-hidden')).not.toBeNull();
+    // the circles' own modifiers stay — filled/hollow still read
+    expect(container.querySelector('.mds-debt-summary-circle--for-you')).not.toBeNull();
+    expect(container.querySelector('.mds-debt-summary-circle--against-you')).not.toBeNull();
+    const css = readFileSync(join(__dirname, 'DebtSummary.css'), 'utf8');
+    const forYouIdx = css.indexOf('.mds-debt-summary-circle--for-you');
+    const hiddenIdx = css.indexOf('.mds-debt-summary--amounts-hidden .mds-debt-summary-circle');
+    expect(forYouIdx).toBeGreaterThan(-1);
+    expect(hiddenIdx).toBeGreaterThan(forYouIdx);
+    expect(css).toMatch(/\.mds-debt-summary--amounts-hidden \.mds-debt-summary-circle\s*\{[^}]*--mds-color-text-secondary/s);
+  });
+});

@@ -85,7 +85,7 @@ export function RouteLine({
     return (
       <div
         ref={ref} id={id} style={style}
-        className={['mds-route-line', 'mds-route-line--provinces', className].filter(Boolean).join(' ')}
+        className={['mds-route-line', className].filter(Boolean).join(' ')}
         data-ds-check="route-line"
         {...rest}
       >
@@ -102,7 +102,7 @@ export function RouteLine({
     return (
       <div
         ref={ref} id={id} style={style}
-        className={['mds-route-line', 'mds-route-line--compact', className].filter(Boolean).join(' ')}
+        className={['mds-route-line', className].filter(Boolean).join(' ')}
         data-ds-check="route-line"
         {...rest}
       >

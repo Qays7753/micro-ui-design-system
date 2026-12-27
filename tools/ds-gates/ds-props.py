@@ -22,6 +22,12 @@ from common import CONFIG, Gate, gate_main, source_files, strip_comments, rel_of
 BANNED_JSX = CONFIG["banned_props_jsx"]
 BANNED_TYPES = CONFIG["banned_props_types"]
 UNIFIED = set(CONFIG["unified_props"])
+# إعفاء محصور موثق (نمط registry_exceptions وraw_values_allowlist): القرار 91
+# «النسخ أولاً» — ملفات أنواع رسوم micro-r5 تحمل color كحقل بيانات (لون
+# السلسلة من التطبيق، لا اسم tone) فتُعفى وحدها؛ المنع باقٍ في كل ملف آخر.
+BANNED_TYPES_EXEMPT = CONFIG.get("banned_props_types_exceptions", {})
+for _k in ("_note",):
+    BANNED_TYPES_EXEMPT.pop(_k, None)
 
 
 def prop_blocks(code):
@@ -63,6 +69,9 @@ def run(gate: Gate, target, args):
         # interface / type literal props
         for line, prop in prop_blocks(code):
             if prop in BANNED_TYPES:
+                exempt_files = BANNED_TYPES_EXEMPT.get(prop, {})
+                if isinstance(exempt_files, dict) and rel in exempt_files:
+                    continue  # documented per-file exception (config note)
                 banned_hits.append(f"{rel}:{line} prop '{prop}' is a banned alias (BRIEF 23.18)")
             elif prop not in UNIFIED and not prop.startswith(("aria-", "data-")):
                 unknown_hits.append(f"{rel}:{line} prop '{prop}' is outside the unified 23.18 vocabulary")

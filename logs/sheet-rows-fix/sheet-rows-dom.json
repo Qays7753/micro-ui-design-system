@@ -1,0 +1,397 @@
+{
+ "total": 78,
+ "passed": 76,
+ "failed": 2,
+ "checks": [
+  {
+   "check": "m08-filter/open",
+   "ok": true,
+   "detail": "الورقة مفتوحة"
+  },
+  {
+   "check": "m08-filter/rows",
+   "ok": true,
+   "detail": "14 صف"
+  },
+  {
+   "check": "m08-filter/row1(عمان)/edge",
+   "ok": true,
+   "detail": "حافة النص 340 مقابل حافة العنوان 340"
+  },
+  {
+   "check": "m08-filter/row1(عمان)/height56",
+   "ok": true,
+   "detail": "الارتفاع 56"
+  },
+  {
+   "check": "m08-filter/row1(عمان)/end-one-line",
+   "ok": true,
+   "detail": "سهم [220.4,240.4] داخل النهاية [220.4,240.4]"
+  },
+  {
+   "check": "m08-filter/row2(إربد)/edge",
+   "ok": true,
+   "detail": "حافة النص 340 مقابل حافة العنوان 340"
+  },
+  {
+   "check": "m08-filter/row2(إربد)/height56",
+   "ok": true,
+   "detail": "الارتفاع 56"
+  },
+  {
+   "check": "m08-filter/row2(إربد)/end-one-line",
+   "ok": true,
+   "detail": "سهم [276.4,296.4] داخل النهاية [276.4,296.4]"
+  },
+  {
+   "check": "m08-filter/row3(الزرقاء)/edge",
+   "ok": true,
+   "detail": "حافة النص 340 مقابل حافة العنوان 340"
+  },
+  {
+   "check": "m08-filter/row3(الزرقاء)/height56",
+   "ok": true,
+   "detail": "الارتفاع 56"
+  },
+  {
+   "check": "m08-filter/row3(الزرقاء)/end-one-line",
+   "ok": true,
+   "detail": "سهم [332.4,352.4] داخل النهاية [332.4,352.4]"
+  },
+  {
+   "check": "m08-filter/count-in-end",
+   "ok": true,
+   "detail": "نص النهاية «(8)»"
+  },
+  {
+   "check": "m08-filter/no-value-slot",
+   "ok": true,
+   "detail": "العدد ليس في خانة value (كان ينزل السهم تحتها)"
+  },
+  {
+   "check": "m08-filter/zero-cities-disabled-last",
+   "ok": true,
+   "detail": "8 مدينة صفرية معطلة آخر القائمة"
+  },
+  {
+   "check": "m08-filter/zero-count-text",
+   "ok": true,
+   "detail": "عدد الصفرية (0) في النهاية"
+  },
+  {
+   "check": "m08-filter/search-edge",
+   "ok": true,
+   "detail": "البحث 340 والعنوان 340"
+  },
+  {
+   "check": "m08-search/open",
+   "ok": true,
+   "detail": "الورقة مفتوحة"
+  },
+  {
+   "check": "m08-search/rows",
+   "ok": true,
+   "detail": "1 صف"
+  },
+  {
+   "check": "m08-search/row1(خلدا)/edge",
+   "ok": true,
+   "detail": "حافة النص 340 مقابل حافة العنوان 340"
+  },
+  {
+   "check": "m08-search/row1(خلدا)/height56",
+   "ok": true,
+   "detail": "الارتفاع 56"
+  },
+  {
+   "check": "m08-search/city-inline",
+   "ok": true,
+   "detail": "المدينة «عمان» في النهاية على السطر نفسه لا caption تحته"
+  },
+  {
+   "check": "more/open",
+   "ok": true,
+   "detail": "الورقة مفتوحة"
+  },
+  {
+   "check": "more/rows",
+   "ok": true,
+   "detail": "4 صف"
+  },
+  {
+   "check": "more/row1(شارك)/edge",
+   "ok": true,
+   "detail": "حافة النص 340 مقابل حافة العنوان 340"
+  },
+  {
+   "check": "more/row1(شارك)/height56",
+   "ok": true,
+   "detail": "الارتفاع 56"
+  },
+  {
+   "check": "more/row2(أوقف الإعلان)/edge",
+   "ok": true,
+   "detail": "حافة النص 340 مقابل حافة العنوان 340"
+  },
+  {
+   "check": "more/row2(أوقف الإعلان)/height56",
+   "ok": true,
+   "detail": "الارتفاع 56"
+  },
+  {
+   "check": "more/row3(احذف نهائياً)/edge",
+   "ok": true,
+   "detail": "حافة النص 340 مقابل حافة العنوان 340"
+  },
+  {
+   "check": "more/row3(احذف نهائياً)/height56",
+   "ok": true,
+   "detail": "الارتفاع 56"
+  },
+  {
+   "check": "more/rows-words",
+   "ok": true,
+   "detail": "الصفوف ['شارك', 'أوقف الإعلان', 'احذف نهائياً', 'أبلغ عن الإعلان']"
+  },
+  {
+   "check": "category-back/open",
+   "ok": true,
+   "detail": "الورقة مفتوحة"
+  },
+  {
+   "check": "category-back/rows",
+   "ok": true,
+   "detail": "8 صف"
+  },
+  {
+   "check": "category-back/row1(← تجهيزات المت)/edge",
+   "ok": true,
+   "detail": "حافة النص 340 مقابل حافة العنوان 340"
+  },
+  {
+   "check": "category-back/row2(كل تجهيزات الم)/edge",
+   "ok": false,
+   "detail": "حافة النص 324 مقابل حافة العنوان 340"
+  },
+  {
+   "check": "category-back/row3(معدات أرفف وعر)/edge",
+   "ok": false,
+   "detail": "حافة النص 324 مقابل حافة العنوان 340"
+  },
+  {
+   "check": "category-back/back-first",
+   "ok": true,
+   "detail": "صف الرجوع «← تجهيزات المتاجر والمستودعات»"
+  },
+  {
+   "check": "editor/step2",
+   "ok": true,
+   "detail": "الخطوة 2 ظاهرة وفيها وحدة البيع"
+  },
+  {
+   "check": "unit-picker/open",
+   "ok": true,
+   "detail": "الورقة مفتوحة"
+  },
+  {
+   "check": "unit-picker/rows",
+   "ok": true,
+   "detail": "18 صف"
+  },
+  {
+   "check": "unit-picker/row1(حبة)/edge",
+   "ok": true,
+   "detail": "حافة النص 340 مقابل حافة العنوان 340"
+  },
+  {
+   "check": "unit-picker/row1(حبة)/height56",
+   "ok": true,
+   "detail": "الارتفاع 56"
+  },
+  {
+   "check": "unit-picker/row2(كرتونة)/edge",
+   "ok": true,
+   "detail": "حافة النص 340 مقابل حافة العنوان 340"
+  },
+  {
+   "check": "unit-picker/row2(كرتونة)/height56",
+   "ok": true,
+   "detail": "الارتفاع 56"
+  },
+  {
+   "check": "unit-picker/row3(علبة)/edge",
+   "ok": true,
+   "detail": "حافة النص 340 مقابل حافة العنوان 340"
+  },
+  {
+   "check": "unit-picker/row3(علبة)/height56",
+   "ok": true,
+   "detail": "الارتفاع 56"
+  },
+  {
+   "check": "unit-picker/first-row",
+   "ok": true,
+   "detail": "صف الوحدة الأول موجود"
+  },
+  {
+   "check": "editor/step3",
+   "ok": true,
+   "detail": "الخطوة 3 ظاهرة وفيها الموقع"
+  },
+  {
+   "check": "m08-picker-cities/open",
+   "ok": true,
+   "detail": "الورقة مفتوحة"
+  },
+  {
+   "check": "m08-picker-cities/rows",
+   "ok": true,
+   "detail": "14 صف"
+  },
+  {
+   "check": "m08-picker-cities/row1(عمان)/edge",
+   "ok": true,
+   "detail": "حافة النص 340 مقابل حافة العنوان 340"
+  },
+  {
+   "check": "m08-picker-cities/row1(عمان)/height56",
+   "ok": true,
+   "detail": "الارتفاع 56"
+  },
+  {
+   "check": "m08-picker-cities/row1(عمان)/end-one-line",
+   "ok": true,
+   "detail": "سهم [220.1,240.1] داخل النهاية [220.1,240.7]"
+  },
+  {
+   "check": "m08-picker-cities/row2(إربد)/edge",
+   "ok": true,
+   "detail": "حافة النص 340 مقابل حافة العنوان 340"
+  },
+  {
+   "check": "m08-picker-cities/row2(إربد)/height56",
+   "ok": true,
+   "detail": "الارتفاع 56"
+  },
+  {
+   "check": "m08-picker-cities/row2(إربد)/end-one-line",
+   "ok": true,
+   "detail": "سهم [276.1,296.1] داخل النهاية [276.1,296.7]"
+  },
+  {
+   "check": "m08-picker-cities/row3(الزرقاء)/edge",
+   "ok": true,
+   "detail": "حافة النص 340 مقابل حافة العنوان 340"
+  },
+  {
+   "check": "m08-picker-cities/row3(الزرقاء)/height56",
+   "ok": true,
+   "detail": "الارتفاع 56"
+  },
+  {
+   "check": "m08-picker-cities/row3(الزرقاء)/end-one-line",
+   "ok": true,
+   "detail": "سهم [332.1,352.1] داخل النهاية [332.1,352.7]"
+  },
+  {
+   "check": "m08-picker-areas/open",
+   "ok": true,
+   "detail": "الورقة مفتوحة"
+  },
+  {
+   "check": "m08-picker-areas/rows",
+   "ok": true,
+   "detail": "22 صف"
+  },
+  {
+   "check": "m08-picker-areas/row1(← عمان)/edge",
+   "ok": true,
+   "detail": "حافة النص 340 مقابل حافة العنوان 340"
+  },
+  {
+   "check": "m08-picker-areas/row1(← عمان)/height56",
+   "ok": true,
+   "detail": "الارتفاع 56"
+  },
+  {
+   "check": "m08-picker-areas/row2(شارع عبدالله غ)/edge",
+   "ok": true,
+   "detail": "حافة النص 340 مقابل حافة العنوان 340"
+  },
+  {
+   "check": "m08-picker-areas/row2(شارع عبدالله غ)/height56",
+   "ok": true,
+   "detail": "الارتفاع 56"
+  },
+  {
+   "check": "m08-picker-areas/row3(ضاحية الأرز)/edge",
+   "ok": true,
+   "detail": "حافة النص 340 مقابل حافة العنوان 340"
+  },
+  {
+   "check": "m08-picker-areas/row3(ضاحية الأرز)/height56",
+   "ok": true,
+   "detail": "الارتفاع 56"
+  },
+  {
+   "check": "m08-picker-areas/back-first",
+   "ok": true,
+   "detail": "صف الرجوع «← عمان»"
+  },
+  {
+   "check": "m15/sheet-opens",
+   "ok": true,
+   "detail": "ورقة «هل وصلت للمورد؟» فتحت بعد 30 ثانية"
+  },
+  {
+   "check": "m15-reasons/open",
+   "ok": true,
+   "detail": "الورقة مفتوحة"
+  },
+  {
+   "check": "m15-reasons/rows",
+   "ok": true,
+   "detail": "4 صف"
+  },
+  {
+   "check": "m15-reasons/row1(لم يرد)/edge",
+   "ok": true,
+   "detail": "حافة النص 340 مقابل حافة العنوان 340"
+  },
+  {
+   "check": "m15-reasons/row1(لم يرد)/height56",
+   "ok": true,
+   "detail": "الارتفاع 56"
+  },
+  {
+   "check": "m15-reasons/row2(الرقم غير صحيح)/edge",
+   "ok": true,
+   "detail": "حافة النص 340 مقابل حافة العنوان 340"
+  },
+  {
+   "check": "m15-reasons/row2(الرقم غير صحيح)/height56",
+   "ok": true,
+   "detail": "الارتفاع 56"
+  },
+  {
+   "check": "m15-reasons/row3(غير متوفر)/edge",
+   "ok": true,
+   "detail": "حافة النص 340 مقابل حافة العنوان 340"
+  },
+  {
+   "check": "m15-reasons/row3(غير متوفر)/height56",
+   "ok": true,
+   "detail": "الارتفاع 56"
+  },
+  {
+   "check": "m15/reason-words",
+   "ok": true,
+   "detail": "أسباب M-15 كما هي"
+  },
+  {
+   "check": "console/no-page-errors",
+   "ok": true,
+   "detail": "0 أخطاء صفحة"
+  }
+ ]
+}

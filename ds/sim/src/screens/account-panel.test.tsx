@@ -34,7 +34,7 @@ async function ownerPanel() {
       <App />
     </SimProvider>,
   );
-  await press(screen.getByText('ورشة الياسمين للخياطة'));
+  await press(screen.getByText('Zman Greens'));
   await press(screen.getByRole('button', { name: 'القائمة' }));
   await screen.findByText('مشاريعي');
 }
@@ -60,11 +60,11 @@ describe('المجموعة 3 — لوحة الحساب (MAIN-SCREENS §5)', () =
     await ownerPanel();
     await press(document.querySelector('.sim-account-mark')!);
     expect(screen.getByText('صوّر الآن')).toBeTruthy();
-    expect(screen.getByText('اختر من الهاتف')).toBeTruthy();
+    expect(screen.getByText('اختر من الصور')).toBeTruthy();
     // بلا صورة محفوظة: لا صف حذف
     expect(screen.queryByText('احذف الصورة')).toBeNull();
     // «اختر من الهاتف» يضع الصورة وتظهر ورقة الحذف في الفتح التالي
-    await press(screen.getByText('اختر من الهاتف'));
+    await press(screen.getByText('اختر من الصور'));
     await act(async () => {
       await new Promise((r) => setTimeout(r, 150));
     });
@@ -95,7 +95,7 @@ describe('المجموعة 3 — لوحة الحساب (MAIN-SCREENS §5)', () =
     // شاشة الأدوار عادت
     expect(screen.getByText('عمر الزعبي')).toBeTruthy();
     // البيانات باقية: العودة للمالك تدخل شاشته الرئيسية نفسها
-    await press(screen.getByText('ورشة الياسمين للخياطة'));
+    await press(screen.getByText('Zman Greens'));
     await act(async () => {
       await new Promise((r) => setTimeout(r, 250));
     });

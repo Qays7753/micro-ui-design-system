@@ -75,3 +75,13 @@ describe('PaymentProgress (BATCH2-SPECS §2.6)', () => {
     expect(fill?.style.getPropertyValue('--mds-payment-progress-share')).toBe('0%');
   });
 });
+
+
+describe('PaymentProgress القرار 85 (§2.3)', () => {
+  it('direction colors the caption amounts — «لك» green, «عليك» petrol; the bar keeps its fill', () => {
+    const { container: cIn } = render(<PaymentProgress value="35.000" total="80.000" direction="in" />);
+    expect(cIn.querySelectorAll('.mds-money--in').length).toBe(2);
+    const { container: cOut } = render(<PaymentProgress value="35.000" total="80.000" direction="out" />);
+    expect(cOut.querySelectorAll('.mds-money--out').length).toBe(2);
+  });
+});

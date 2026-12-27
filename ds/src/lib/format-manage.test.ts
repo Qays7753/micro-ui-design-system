@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import {
-  formatManageMoney,
   formatManageDate,
   formatManagePeriod,
   formatManageAge,
@@ -8,35 +7,10 @@ import {
 } from './format-manage';
 import { t } from '../i18n/ar';
 
-/** §1.1's own criterion table — every limit of MANAGE's tables. */
-describe('formatManageMoney (MANAGE-COMPONENTS-SPECS §1.1)', () => {
-  it('detailed: 3 decimals ALWAYS (ق آلي)', () => {
-    expect(formatManageMoney(1250, 'detailed')).toBe('1,250.000');
-    expect(formatManageMoney('45', 'detailed')).toBe('45.000');
-    expect(formatManageMoney('0', 'detailed')).toBe('0.000');
-  });
-
-  it('compact: integers bare, fractions at 3 (ق آلي)', () => {
-    expect(formatManageMoney(1250, 'compact')).toBe('1,250');
-    expect(formatManageMoney(12.35, 'compact')).toBe('12.350');
-    expect(formatManageMoney('1,250,000.125', 'compact')).toBe('1,250,000.125');
-  });
-
-  it('negative keeps U+2212, no unit anywhere (ق آلي)', () => {
-    expect(formatManageMoney(-3, 'compact')).toBe('−3');
-    expect(formatManageMoney('-3', 'compact')).toBe('\u22123');
-    // The unit is NEVER part of the output — Money adds it.
-    expect(formatManageMoney(45, 'compact')).not.toContain('د');
-  });
-
-  it('the money direction rides the value\'s own sign (د4: from the server)', () => {
-    // in/out/transfer colors and the '+' are the flow's concern — the
-    // manage function owns the plain number with its own sign.
-    expect(formatManageMoney(-35, 'detailed')).toBe('−35.000');
-    expect(formatManageMoney(35, 'detailed')).toBe('35.000');
-  });
-});
-
+/** 79(ز) / ف2: formatManageMoney is REMOVED — the ONE money rule
+ * (three decimals + grouping ALWAYS) lives in formatMoney alone; the
+ * parallel compact shape is repealed. Its cases moved to
+ * format-money.test.ts / format-money.79z.test.ts. */
 describe('formatManageDate (§1.1)', () => {
   it('«05/03/2026» with leading zeros (ق آلي)', () => {
     expect(formatManageDate('2026-03-05')).toBe('05/03/2026');

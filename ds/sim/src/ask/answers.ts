@@ -3,13 +3,19 @@
  * data selectors (the addendum's own values are the ORIGINAL state's). The
  * parts mirror the Ask component vocabulary; dinar amounts ride amount
  * parts so hidden amounts (23.22) can blank every number inside answers.
+ * DIAGNOSIS 219 (الشكل النهائي): عدّ المواعيد/الأطراف/الحركات/المهام
+ * يركب قناة عدّ مستقلة (t:'count') كما المبالغ — لا رقم فوق كلمة
+ * في أي جزء نصي، والعدد ليس مبلغًا فلا يُخفى مع «إخفاء المبالغ».
  */
 import { dateDisplay, time12 } from '../format';
+import { FUNDS } from '../data';
 import type { AskCell, AskInlinePart, AskPart, AskQuestionRow, SimStateLike } from './types';
 
 const w = (text: string): AskInlinePart => ({ t: 'word', text });
 const a = (fils: number): AskInlinePart => ({ t: 'amount', fils });
 const p = (signed: number): AskInlinePart => ({ t: 'pct', signed });
+/* DIAGNOSIS 219: قناة العدّ — الرقم في جزئه المستقل كما المبلغ، لا فوق كلمة. */
+const c = (n: number): AskInlinePart => ({ t: 'count', n });
 
 const cell = (text: string): AskCell => ({ text });
 const cellAmount = (fils: number): AskCell => ({ amount: fils });
@@ -23,14 +29,13 @@ function incomeBetween(s: SimStateLike, from: string, to: string): { total: numb
   return { total: rows.reduce((t, m) => t + m.amount, 0), count: rows.length };
 }
 
-/** Total balance across the funds = total of all saved movement effects. */
+/** Total balance across the funds = Σ the boxes alone. الحركات بلا
+ *  صندوق قيودُ إيرادٍ لا نقدٌ (ترميز Q5 في manageOps: رجل الإيراد بلا
+ *  صندوق والتحصيل وحده صندوقي) فلا تدخل الأرصدة — وإلا كتب «كم في
+ *  الصناديق؟» إيرادَ الفترة نقداً. قرار المالك 24/12/2026: صندوقان
+ *  فقط — الكاش والحساب. */
 function totalOf(s: SimStateLike): number {
-  return s.movements.reduce((t, m) => {
-    if (!m.saved) return t;
-    if (m.type === 'in') return t + m.amount;
-    if (m.type === 'out') return t - m.amount;
-    return t; // a transfer nets zero
-  }, 0);
+  return (['cash', 'account'] as const).reduce((t, id) => t + fundOf(s, id), 0);
 }
 
 /** One fund's live balance (fils) — a transfer leaves it and enters the other. */
@@ -48,14 +53,15 @@ function fundOf(s: SimStateLike, id: 'cash' | 'account'): number {
   return bal;
 }
 
-/** Party-count grammar: عميل واحد / عميلين / ثلاثة عملاء — بلا أرقام في
- *  أجزاء الكلمات (23.22: المبالغ في أجزاء المبلغ وحدها؛ والعدد الملفوظ هنا
- *  لا يصل رقمًا). */
-function partiesWord(n: number): string {
-  if (n === 1) return 'عميل واحد';
-  if (n === 2) return 'عميلين';
-  if (n === 3) return 'ثلاثة عملاء';
-  return `${n} عملاء`;
+/** Party-count grammar (DIAGNOSIS 219 — القناة المستقلة): زبون واحد /
+ *  زبونين / ثلاثة زبائن — والعدد الأكبر في جزء عدّ مستقل، لا رقم
+ *  فوق كلمة (23.22: المبالغ في أجزاء المبلغ وحدها، والعدد ليس
+ *  مبلغًا فلا يُخفى). */
+function partiesInline(n: number): AskInlinePart[] {
+  if (n === 1) return [w('زبون واحد')];
+  if (n === 2) return [w('زبونين')];
+  if (n === 3) return [w('ثلاثة زبائن')];
+  return [c(n), w(' زبائن')];
 }
 
 /** Open «لك» debts, oldest overdue first. */
@@ -65,28 +71,31 @@ function openForYou(s: SimStateLike) {
 
 /** The order's status word — مانج's five (§4.1) حرفيًا. */
 const STATUS_WORDS: Record<string, string> = {
-  scheduled: 'مجدول',
+  scheduled: 'قادم',
   overdue: 'متأخر',
-  deliveredUnpaid: 'مُسلّم – بانتظار الدفع',
+  deliveredUnpaid: 'بانتظار الدفع',
   completed: 'مكتمل',
   cancelled: 'ملغى',
 };
 
-/** Arabic count sentence for «موعد»: 0/1/2/N. */
-function appointmentsSentence(n: number): string {
-  if (n === 0) return 'لا مواعيد اليوم.';
-  if (n === 1) return 'عندك موعد واحد اليوم.';
-  if (n === 2) return 'عندك موعدان اليوم.';
-  if (n <= 10) return `عندك ${n} مواعيد اليوم.`;
-  return `عندك ${n} موعدًا اليوم.`;
+/** Arabic count sentence for «موعد» (DIAGNOSIS 219 — القناة المستقلة):
+ *  العد في جزء عدّ مستقل، وصيغة الكلمة كما كانت (3-10 مواعيد،
+ *  11+ موعدًا) — لا رقم فوق كلمة. */
+function appointmentsParts(n: number): AskInlinePart[] {
+  if (n === 0) return [w('لا مواعيد اليوم.')];
+  if (n === 1) return [w('عندك موعد واحد اليوم.')];
+  if (n === 2) return [w('عندك موعدان اليوم.')];
+  if (n <= 10) return [w('عندك '), c(n), w(' مواعيد اليوم.')];
+  return [w('عندك '), c(n), w(' موعدًا اليوم.')];
 }
 
-/** Arabic count sentence for «مهمة جارية»: 0/1/2/N. */
-function missionsSentence(n: number): string {
-  if (n === 0) return 'لا مهام جارية.';
-  if (n === 1) return 'عندك مهمة جارية.';
-  if (n === 2) return 'عندك مهمتان جاريتان.';
-  return `عندك ${n} مهام جارية.`;
+/** Arabic count sentence for «مهمة جارية» (DIAGNOSIS 219 — القناة
+ *  المستقلة نفسها): 0/1/2 كلمات، و3+ العد في جزئه. */
+function missionsParts(n: number): AskInlinePart[] {
+  if (n === 0) return [w('لا مهام جارية.')];
+  if (n === 1) return [w('عندك مهمة جارية.')];
+  if (n === 2) return [w('عندك مهمتان جاريتان.')];
+  return [w('عندك '), c(n), w(' مهام جارية.')];
 }
 
 export const QUESTIONS: readonly AskQuestionRow[] = [
@@ -127,19 +136,22 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
     keys: ['صناديق'],
     build: (s) => {
       const total = totalOf(s);
-      const accountNegative = fundOf(s, 'account') < 0;
+      // قرار المالك 24/12/2026: صندوقان فقط — درج الكاش والحساب (§5.2.2).
+      const negativeFund = (['cash', 'account'] as const)
+        .filter((id) => fundOf(s, id) < 0)
+        .map((id) => FUNDS.find((f) => f.id === id)!.name);
       const funds = (['cash', 'account'] as const).map((id) => [
-        cell(id === 'cash' ? 'نقد' : 'حساب'),
+        cell(FUNDS.find((f) => f.id === id)!.name),
         cellAmount(fundOf(s, id)),
       ] as const);
       return [
         {
           kind: 'answer',
-          inline: accountNegative
-            ? [w('في الصناديق '), a(total), w(' د. الحساب رصيده سالب.')]
+          inline: negativeFund.length
+            ? [w('في الصناديق '), a(total), w(` د. ${negativeFund.join(' و')} رصيده سالب.`)]
             : [w('في الصناديق '), a(total), w(' د.')],
         },
-        { kind: 'computed', fils: total, source: 'الصندوقان' },
+        { kind: 'computed', fils: total, source: 'الصناديق' },
         { kind: 'table', headers: ['الصندوق', 'الرصيد'], rows: funds },
       ];
     },
@@ -159,7 +171,8 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
           : [
               w('المستحقات لك '),
               a(total),
-              w(` د عند ${partiesWord(open.length)}`),
+              w(' د عند '),
+              ...partiesInline(open.length),
               ...overdue.slice(0, 1).flatMap((d) => [w(` مستحق ${d.party} متأخر.`)]),
             ];
       const rows = open.map((d) => [
@@ -186,7 +199,7 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
     build: (s, nowMinutes) => {
       const today = s.orders.filter((o) => o.project === 'yasmine' && o.dueDate === '2026-11-27');
       const sorted = [...today].sort((x, y) => (x.time ?? '').localeCompare(y.time ?? ''));
-      const inline: AskInlinePart[] = [w(appointmentsSentence(sorted.length))];
+      const inline: AskInlinePart[] = appointmentsParts(sorted.length);
       const rows = sorted.map((o) => [
         cell(time12(o.time) ?? '—'),
         cell(o.customer),
@@ -194,7 +207,7 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
       ] as const);
       const parts: AskPart[] = [
         { kind: 'answer', inline },
-        { kind: 'table', headers: ['الوقت', 'العميل', 'الطلب'], rows },
+        { kind: 'table', headers: ['الوقت', 'الزبون', 'الطلب'], rows },
       ];
       const next = sorted.find((o) => {
         const [h, m] = (o.time ?? '').split(':').map((x) => Number.parseInt(x, 10));
@@ -228,7 +241,7 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
     keys: ['سجل', 'مصروف'],
     build: () => [
       { kind: 'answer', inline: [w('هذه مسودة. راجعها واحفظها.')] },
-      { kind: 'draft', type: 'out', amount: 7_000, fund: 'نقد', party: null, note: 'طباعة ملصق أسعار' },
+      { kind: 'draft', type: 'out', amount: 7_000, fund: 'الكاش', party: null, note: 'طباعة ملصق أسعار' },
     ],
   },
   // س7 — سجّل بيع 25 دينار لرنا العبادي
@@ -244,8 +257,8 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
   // س8 — مين أكثر عميل دفع هالشهر؟
   {
     role: 'owner',
-    question: 'مين أكثر عميل دفع هالشهر؟',
-    keys: ['اكثر', 'عميل'],
+    question: 'مين أكثر زبون دفع هالشهر؟',
+    keys: ['اكثر', 'زبون'],
     build: (s) => {
       const map = new Map<string, { total: number; ids: string[] }>();
       for (const m of s.movements) {
@@ -269,10 +282,10 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
       return [
         {
           kind: 'answer',
-          inline: [w(`${top.party}: `), a(top.total), w(` د من ${top.ids.length} حركات.`)],
+          inline: [w(`${top.party}: `), a(top.total), w(' د من '), c(top.ids.length), w(' حركات.')],
         },
         { kind: 'computed', fils: top.total, source: top.ids.join('، ') },
-        { kind: 'table', headers: ['العميل', 'المدفوع'], rows },
+        { kind: 'table', headers: ['الزبون', 'المدفوع'], rows },
       ];
     },
   },
@@ -290,10 +303,7 @@ export const QUESTIONS: readonly AskQuestionRow[] = [
     keys: ['مهام'],
     build: (s) => {
       const mine = s.deliveries.filter((d) => d.driver === 'عمر الزعبي' && d.status === 'inProgress');
-      const inline: AskInlinePart[] =
-        mine.length === 0
-          ? [w(missionsSentence(0))]
-          : [w(missionsSentence(mine.length))];
+      const inline: AskInlinePart[] = missionsParts(mine.length);
       const parts: AskPart[] = [{ kind: 'answer', inline }];
       if (mine[0]) {
         parts.push({ kind: 'nav', label: `توصيل ${mine[0].id}`, target: mine[0].id });

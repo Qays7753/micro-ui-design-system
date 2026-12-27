@@ -345,3 +345,229 @@ describe('HeroSurface 200% unit ride (the repair round, item 7c)', () => {
     expect(unit.textContent).toBe(UNIT);
   });
 });
+
+describe('HeroSurface layout="headline" + actions (لوحة المؤشرات §2.1–§2.4, البند 1 من 1.2)', () => {
+  const ACTIONS = [
+    {
+      label: 'المؤشرات',
+      srLabel: 'لوحة المؤشرات',
+      icon: <span className="mds-icon" aria-hidden="true" />,
+      onPress: () => {},
+    },
+    { label: 'أدواتي', icon: <span className="mds-icon" aria-hidden="true" />, onPress: () => {} },
+  ];
+
+  it('renders the §2.1 order: name (22/600) + diff in one row, number + source row, sparkline, divider', () => {
+    const { container } = render(
+      <HeroSurface
+        layout="headline"
+        label="مبيعات اليوم"
+        value="12.500"
+        trailing={UNIT}
+        direction="↑ أعلى من أمس"
+        debt="من 10 حركات"
+        draft={[1, 2, 3]}
+      />,
+    );
+    const root = container.querySelector('.mds-hero-surface') as HTMLElement;
+    expect(root.className).toContain('mds-hero-surface--headline');
+    // الصف 1: الاسم والفرق والعين
+    const row = container.querySelector('.mds-hero-headline') as HTMLElement;
+    expect(row).not.toBeNull();
+    const name = row.querySelector('.mds-hero-headline-name') as HTMLElement;
+    expect(name.textContent).toBe('مبيعات اليوم');
+    expect(name.className).toContain('mds-type-title-section');
+    expect((row.querySelector('.mds-hero-headline-diff') as HTMLElement).textContent).toBe('↑ أعلى من أمس');
+    expect(row.querySelector('.mds-amount-visibility-toggle')).not.toBeNull();
+    // الصف 2: الرقم والمصدر معاً
+    const amount = container.querySelector('.mds-hero-amount--headline') as HTMLElement;
+    expect(amount).not.toBeNull();
+    expect((amount.querySelector('.mds-hero-value-whole') as HTMLElement).textContent).toBe('12');
+    expect((amount.querySelector('.mds-hero-source') as HTMLElement).textContent).toBe('من 10 حركات');
+    // الصف 3: التراكوتا المرن، الصف 4: الفاصل — وبلا زرين: الحشوة السفلى لخط
+    expect(container.querySelector('.mds-hero-headline-spark')).not.toBeNull();
+    expect(container.querySelector('.mds-hero-divider')).not.toBeNull();
+    expect(container.querySelector('.mds-hero-actions')).toBeNull();
+    expect(root.className).toContain('mds-hero-surface--no-actions');
+  });
+
+  it('renders AT MOST two action buttons with their sr names in a group named «اختصارات»', () => {
+    const onPress = vi.fn();
+    const { container } = render(
+      <HeroSurface
+        layout="headline"
+        label="مبيعات اليوم"
+        value="12.500"
+        trailing={UNIT}
+        actions={[...ACTIONS, { label: 'ثالث', icon: <span />, onPress: () => {} }]}
+      />,
+    );
+    const group = container.querySelector('.mds-hero-actions') as HTMLElement;
+    expect(group.getAttribute('role')).toBe('group');
+    expect(group.getAttribute('aria-label')).toBe('اختصارات');
+    const buttons = group.querySelectorAll('.mds-hero-action');
+    expect(buttons.length).toBe(2); // زران كحد أقصى (§2.3)
+    expect(buttons[0].getAttribute('aria-label')).toBe('لوحة المؤشرات'); // srLabel حين يختلف
+    expect(buttons[1].getAttribute('aria-label')).toBe('أدواتي');
+    fireEvent.pointerDown(buttons[0]);
+    fireEvent.pointerUp(buttons[0]);
+    fireEvent.click(buttons[0]);
+    expect(onPress).not.toHaveBeenCalled(); // الزر الأول في ACTIONS يضغط onPress الخاص به
+    // البطاقة نفسها لا تُضغط: لا data-pressed على السطح
+    expect((container.querySelector('.mds-hero-surface') as HTMLElement).hasAttribute('data-pressed')).toBe(false);
+  });
+
+  it('the action button presses fire their own handlers (ح02 + role.pressed-on-anchor)', () => {
+    const first = vi.fn();
+    const { container } = render(
+      <HeroSurface
+        layout="headline"
+        label="مبيعات اليوم"
+        value="12.500"
+        actions={[{ label: 'المؤشرات', icon: <span />, onPress: first }, ACTIONS[1]]}
+      />,
+    );
+    const button = container.querySelector('.mds-hero-action') as HTMLButtonElement;
+    fireEvent.pointerDown(button);
+    expect(button.className).toContain('mds-hero-action--pressed');
+    fireEvent.pointerUp(button);
+    fireEvent.click(button);
+    expect(first).toHaveBeenCalledTimes(1);
+  });
+
+  it('loading (§2.2): the name shows, the diff and source are absent, the sparkline slot is reserved, the divider and BOTH buttons stay', () => {
+    const { container } = render(
+      <HeroSurface
+        layout="headline"
+        loading
+        label="مبيعات اليوم"
+        direction="↑ أعلى من أمس"
+        debt="من 10 حركات"
+        actions={ACTIONS}
+      />,
+    );
+    expect((container.querySelector('.mds-hero-headline-name') as HTMLElement).textContent).toBe('مبيعات اليوم');
+    expect(container.querySelector('.mds-hero-headline-diff')).toBeNull();
+    expect(container.querySelector('.mds-hero-source')).toBeNull();
+    expect(container.querySelector('.mds-hero-headline-spark')).not.toBeNull(); // المكان محجوز
+    expect(container.querySelector('.mds-hero-divider')).not.toBeNull();
+    expect(container.querySelectorAll('.mds-hero-action').length).toBe(2);
+  });
+
+  it('hidden amounts (§2.2): «••••» with the unit, the diff keeps its words, the sparkline slot stays', () => {
+    const { container } = render(
+      <AmountVisibilityProvider hidden>
+        <HeroSurface
+          layout="headline"
+          label="مبيعات اليوم"
+          value="12.500"
+          trailing={UNIT}
+          direction="↑ أعلى من أمس"
+          draft={[1, 2, 3]}
+        />
+      </AmountVisibilityProvider>,
+    );
+    expect((container.querySelector('.mds-hero-value-glyph') as HTMLElement).textContent).toBe(
+      getMoneyTexts().hiddenGlyph,
+    );
+    expect((container.querySelector('.mds-hero-unit') as HTMLElement).textContent).toBe(UNIT);
+    expect((container.querySelector('.mds-hero-headline-diff') as HTMLElement).textContent).toBe('↑ أعلى من أمس');
+    expect(container.querySelector('.mds-hero-headline-spark')).not.toBeNull();
+  });
+
+  it('draftScale (§2.1/§2.4): zero يُمرَّر للخط — نقطة الصفر تلامس القاعدة، وperiod (الافتراضي) يبقى أدنى الفترة', () => {
+    const { container: zero } = render(
+      <HeroSurface
+        layout="headline"
+        label="مبيعات اليوم"
+        value="12.500"
+        draft={[0, 10, 6, 0]}
+        draftScale="zero"
+      />,
+    );
+    const { container: period } = render(
+      <HeroSurface
+        layout="headline"
+        label="رصيدك"
+        value="595.500"
+        draft={[10, 11, 10.5, 12]}
+      />,
+    );
+    const h = 32; // size.hero-sparkline-height في jsdom قبل القياس الحي
+    const pad = 3 + 1; // dot-signal 6/2 + signal-line 2/2
+    const yOf = (root: HTMLElement, i: number) =>
+      Number(
+        (root.querySelector('.mds-hero-sparkline-line') as SVGPolylineElement)
+          .getAttribute('points')!
+          .split(' ')[i]
+          .split(',')[1],
+      );
+    // zero: أول نقطة (قيمتها 0) على القاعدة
+    expect(yOf(zero as unknown as HTMLElement, 0)).toBeCloseTo(h - pad, 1);
+    // period: أدنى الفترة (10) هو الذي يلامس القاعدة، لا الصفر — والمحور
+    // معكوس (y يكبر نزولاً)، فالقاعدة أكبر y لا أصغره، والقمة أصغره.
+    const ys = [0, 1, 2, 3].map((i) => yOf(period as unknown as HTMLElement, i));
+    expect(Math.max(...ys)).toBeCloseTo(h - pad, 1);
+    expect(Math.min(...ys)).toBeCloseTo(pad, 1); // القمة (12) عند الحشوة العليا
+  });
+
+  it('the CSS contracts: 192 min-height, the divider role token, the action fill, and the 48 touch extension', () => {
+    const css = readFileSync(join(__dirname, 'HeroSurface.css'), 'utf8');
+    expect(css).toContain('min-height: var(--mds-size-hero-headline-min-height)');
+    expect(css).toContain('var(--mds-role-hero-divider)');
+    expect(css).toContain('background-color: var(--mds-role-hero-action-bg)');
+    expect(css).toContain('background-color: var(--mds-role-pressed-on-anchor)');
+    expect(css).toContain('min-height: var(--mds-size-control-xs)');
+    // 48 = 40 مرئي + 4 فوق و4 تحت بامتداد غير مرئي
+    expect(css).toMatch(/\.mds-hero-action::before[\s\S]*?inset-block: calc\(-1 \* var\(--mds-space-4\)\)/);
+    // 320 مع نسبة: الاسم ينزل إلى title-card — والحاوية تقيس صندوق محتوى
+    // البطاقة (288 على 360 و248 على 320) فكانت 20rem تطال 360 أيضاً؛
+    // 16rem=256 هي التي تفصل (248 يطابق و288 لا).
+    expect(css).toContain('@container (max-width: 16rem)');
+    // الخط الكبير: الفرق سطراً كاملاً والعين مع الاسم
+    expect(css).toContain("data-diff-below='on']");
+  });
+
+  it('item 12: size.hero-headline-min-height is 192 in the tokens', () => {
+    expect(tokens.size['hero-headline-min-height']).toBe(192);
+    expect(tokens.role['hero-action-bg']).toBe('value-flash-on-anchor');
+    expect(tokens.role['hero-divider']).toBe('value-flash-on-anchor');
+  });
+
+  it('stack (the default) keeps every existing hero untouched: no headline classes, no actions rendered', () => {
+    const { container } = render(
+      <HeroSurface label={LABEL} value="1,245.750" trailing={UNIT} debt={DEBT} actions={ACTIONS} />,
+    );
+    const root = container.querySelector('.mds-hero-surface') as HTMLElement;
+    expect(root.className).not.toContain('mds-hero-surface--headline');
+    expect(container.querySelector('.mds-hero-actions')).toBeNull(); // §2.3: الزران للبطاقة الجديدة وحدها
+    expect(container.querySelector('.mds-hero-header')).not.toBeNull();
+  });
+});
+
+
+describe('HeroSurface القرار 85 (§2.6/§5/ف11)', () => {
+  it('a below-zero total shows «تحت الصفر» in the label line before the toggle — the digits stay white', () => {
+    const { container } = render(
+      <HeroSurface label="رصيدك" value="−3.000" trailing="د" />,
+    );
+    const header = container.querySelector('.mds-hero-header');
+    expect(header?.querySelector('.mds-status-badge--problem')?.textContent).toContain(ar['money.badgeBelowZero'].text);
+    // the always-white rule lives in Money.css (§2.6); the badge's place
+    // in the header lives here.
+    const moneyCss = readFileSync(join(__dirname, '../Money/Money.css'), 'utf8');
+    expect(moneyCss).toMatch(/\.mds-hero-surface \.mds-money\s*\{[^}]*color: inherit/s);
+    const css = readFileSync(join(__dirname, 'HeroSurface.css'), 'utf8');
+    expect(css).toMatch(/\.mds-hero-header \.mds-status-badge\s*\{[^}]*margin-inline-start/s);
+  });
+  it('a positive total carries no badge; hidden drops it with the color', () => {
+    const { container } = render(<HeroSurface label="رصيدك" value="595.500" trailing="د" />);
+    expect(container.querySelector('.mds-status-badge--problem')).toBeNull();
+    const { container: hidden } = render(
+      <AmountVisibilityProvider hidden>
+        <HeroSurface label="رصيدك" value="−3.000" trailing="د" />
+      </AmountVisibilityProvider>,
+    );
+    expect(hidden.querySelector('.mds-status-badge--problem')).toBeNull();
+  });
+});

@@ -63,7 +63,6 @@ export function PartyPicker({
   const [open, setOpen] = useState(false);
   const classes = [
     'mds-party-field',
-    state === 'error' ? 'mds-party-field--error' : '',
     disabled ? 'mds-party-field--disabled' : '',
     className,
   ]

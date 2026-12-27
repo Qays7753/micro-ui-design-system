@@ -9,25 +9,13 @@
  * الرد داخل بطاقة الخطوة التالية (2.2.6): قسم Well بالجملة والصفين
  * («الحالي» و«المقترح») وزرّي وافق/ارفض للطرف الذي يجب أن يرد.
  */
-import {
-  ActionBar,
-  AmountField,
-  Button,
-  Checkbox,
-  ConfirmSheet,
-  DateQuickChips,
-  FilterChips,
-  KeyValueList,
-  Money,
-  Sheet,
-  Well,
-} from '@micro/ds';
+import { ActionBar, AmountField, Button, Checkbox, ConfirmSheet, DateQuickChips, FilterChips, KeyValueList, Money, Sheet, Well,  } from '@micro/ds';
 import { useState } from 'react';
 import { useSim, useSimDispatch } from '../../state/store';
 import { moneyD, resolveTimes } from '../../data/bookings';
 import { dateDisplay, time12 } from '../../format';
 import type { ArrivalChoice, Booking } from '../../data/bookings';
-import { moneyText } from '../parts';
+import { dinarText, moneyText } from '../parts';
 
 /* ── G-08: الورقة ────────────────────────────────────────────────────── */
 
@@ -63,7 +51,7 @@ export function SuggestSheet({ bookingId, onDismiss }: { bookingId: string; onDi
         {wantPrice ? (
           <>
             <KeyValueList
-              items={[{ label: 'السعر الحالي', value: currentFee != null ? <Money value={moneyText(currentFee)} mode="compact" /> : '—' }]}
+              items={[{ label: 'السعر الحالي', value: currentFee != null ? <Money value={moneyText(currentFee)} /> : '—' }]}
             />
             <AmountField
               label="السعر الجديد"
@@ -229,8 +217,8 @@ export function SuggestionSection({ b, viewer }: { b: Booking; viewer: 'owner' |
         >
           <div className="sim-sheet__body">
             <p className="sim-form-section__caption">
-              يصير هذا اتفاقكما{ sug.price !== undefined ? ` بـ ${moneyD(sug.price)} د` : '' }
-              {` بدل ${moneyD(b.offeredPrice ?? b.expectedPrice ?? 0)} د`}
+              يصير هذا اتفاقكما{ sug.price !== undefined ? ` بـ ${dinarText(moneyD(sug.price))}` : '' }
+              {` بدل ${dinarText(moneyD(b.offeredPrice ?? b.expectedPrice ?? 0))}`}
               {sug.deliveryDate ? ` — التوصيل ${dateDisplay(sug.deliveryDate)}` : ''}.
             </p>
             <div className="sim-sheet__actions">
@@ -241,7 +229,7 @@ export function SuggestionSection({ b, viewer }: { b: Booking; viewer: 'owner' |
                   setApproving(false);
                 }}
               >
-                {sug.price !== undefined ? `وافق على ${moneyD(sug.price)} د` : 'وافق على الموعد'}
+                {sug.price !== undefined ? `وافق على ${dinarText(moneyD(sug.price))}` : 'وافق على الموعد'}
               </Button>
               <Button variant="text" onPress={() => setApproving(false)}>
                 رجوع

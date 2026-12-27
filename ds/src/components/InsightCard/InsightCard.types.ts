@@ -3,12 +3,18 @@
  * (MANAGE-SPECS 2.10).
  */
 import type { HTMLAttributes, ReactNode, Ref } from 'react';
-import type { MoneyInput } from '../../lib/format-money';
+import type { MoneyDirection, MoneyInput } from '../../lib/format-money';
 
-/** The main sentence's parts — text or a Money fragment. */
+/** The main sentence's parts — text or a Money fragment. §2.6's ONE
+ *  exception (القرار 85): the card's NUMBER is its title, so a part may
+ *  carry the meaning — «ينقصك 1,069.750» renders the number red — while
+ *  every other sentence amount keeps the text color. */
 export interface InsightSentencePart {
   readonly money: MoneyInput;
   readonly label?: string;
+  /** §2.6's one exception (القرار 85): the card's NUMBER may carry the
+   *  meaning — «ينقصك 1,069.750» — and takes its color alone. */
+  readonly direction?: MoneyDirection;
 }
 
 /** One sub-line (the tone owns the color, the icon is optional 14). */

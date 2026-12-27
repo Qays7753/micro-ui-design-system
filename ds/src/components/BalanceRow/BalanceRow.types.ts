@@ -2,7 +2,7 @@
  * BalanceRow.types.ts — props of the manage balance row
  * (MANAGE-SPECS 2.8).
  */
-import type { HTMLAttributes, Ref } from 'react';
+import type { HTMLAttributes, ReactNode, Ref } from 'react';
 import type { MoneyInput } from '../../lib/format-money';
 
 export interface BalanceRowProps extends Omit<HTMLAttributes<HTMLDivElement>, 'label'> {
@@ -10,14 +10,28 @@ export interface BalanceRowProps extends Omit<HTMLAttributes<HTMLDivElement>, 'l
   label: string;
   /** The kind's words («متبقٍ على طلب») — the app's. Rides `caption`
    *  (the spec's «kind» is the banned alias; the words are the row's
-   *  second-line caption). */
-  caption?: string;
-  /** The remaining amount — no sign, no direction color (ق2). */
+   *  second-line caption).
+   *  البند 153: a STRING caption isolates its date/time/phone runs with
+   *  the shared IsolatedText (the ObjectRow contract — check 21 green
+   *  with «يستحق 30/11 · طلب 1175» inside), and a NODE caption passes
+   *  through untouched (the host's own markup). */
+  caption?: string | ReactNode;
+  /** The remaining amount — no sign (ق2); `direction` colors it. */
   amount: MoneyInput;
+  /** The unified money meaning (القرار 85 §2.3): in = «لك» — the FILLED
+   *  green circle (money-in) leads and the amount rides role.money-in;
+   *  out = «عليك» — the HOLLOW petrol circle (money-out) and
+   *  role.money-out. Row layout only: the sentence layout is a sentence
+   *  and its amount keeps the text color (§2.6). The reader hears the
+   *  debt word the visual omits — «لك 45 ديناراً» (§6, through Money's
+   *  srDebt). */
+  direction?: 'in' | 'out';
   /** The age in DAYS from the server — the row formats it through the
    *  shared age words (ق1: the same table for the same inputs). */
   ageDays?: number;
-  /** compact · detailed — Money's mode. */
+  /** The figure's size (3.1): compact = the row amount (md),
+   *  detailed = the large figure (number-lg). Money's own shape
+   *  is ONE since 79(ز) — this prop no longer touches it. */
   mode?: 'compact' | 'detailed';
   /** row (the 72 row) · sentence (the row-plain template line). */
   layout?: 'row' | 'sentence';
@@ -29,6 +43,13 @@ export interface BalanceRowProps extends Omit<HTMLAttributes<HTMLDivElement>, 'l
   mark?: string;
   /** The row's press. */
   onPress?: () => void;
+  /** ح26 (البند 153 — the light DebtCard carried): the row its sheet
+   *  touched lights once after the sheet closes; the app resets it to
+   *  false on onLandedEnd. Same ladder as the 2.2 rows (frequent 200
+   *  hold + 600 fade; rare 400 + 800). */
+  landed?: false | 'frequent' | 'rare';
+  /** fires when the landing light completes (ت11 — the timer channel). */
+  onLandedEnd?: () => void;
   /** React 19 ref-as-prop on the root element. */
   ref?: Ref<HTMLDivElement>;
   /** Standard pass-throughs. */

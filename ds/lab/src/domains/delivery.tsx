@@ -515,8 +515,14 @@ function DeliveryCompose() {
             {/* the BookingRow itself (2.2.12): OrderRow + route + attention.
                 #93/check 6: the rows ride a Surface — a row never sits
                 outside its surface host (the #67-3 lesson, same as the
-                decision rows above). */}
-            <Surface>
+                decision rows above).
+                البند 168 (جولة متابعة 79): أجندة «القادمة» وسطح صفوف
+                الحجز هذا مجموعتان لا مجموعة واحدة — أيامٌ مجمّعة ثم
+                عرض الصف نفسه — فالفجوة المقيسة بين السطحين ترتقي إلى
+                layout.surface-to-surface: الهامش يساوي الفرق بين
+                الرمزين فتكون المسافة المقيسة الرمز نفسه بالضبط
+                (فجوة العمود title-to-surface + الهامش = 12). */}
+            <Surface className="lab-surface-after-agenda">
             <OrderRow
               label="عمر الزعبي"
               caption={['الجلب 11:30 ص', { label: '', money: 25 }, '20931']}

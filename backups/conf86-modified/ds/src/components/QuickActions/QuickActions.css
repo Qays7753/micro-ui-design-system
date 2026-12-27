@@ -1,0 +1,313 @@
+/* QuickActions — MANAGE-COMPONENTS-SPECS §2.1.
+   The row bleeds to the screen edges and scrolls with the page; the
+   chips ride the touch floor of 48; nothing is fixed or sticky. */
+
+/* The row: bleeds past the column padding to both edges (negative
+   margins), scroll-padding restored inside. Plain flow — no fixed,
+   no sticky, no snap, no arrows (ق2, §2.1 item 5). */
+.mds-quick-actions-scroller {
+  margin-inline: calc(-1 * var(--mds-layout-screen-margin-phone));
+  padding-inline: var(--mds-layout-screen-margin-phone);
+  overflow-x: auto;
+  overflow-y: hidden;
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  min-height: var(--mds-size-touch-min);
+  /* L9 (#66): the actions strip stops on its chips — proximity (a short
+     drag never jumps) with each chip's start on the content line. */
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--mds-layout-screen-margin-phone);
+}
+
+/* iOS Safari ignores scrollbar-width — the WebKit rule hides it too. */
+.mds-quick-actions-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.mds-quick-actions-chips {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-chip-gap);
+  width: max-content;
+}
+
+/* The chip: 48 high (touch floor), content width, capped at 200 with
+   «…» (23.20); the 1.7-ت3 secondary look on canvas: surface fill +
+   hairline surface-edge. Content: icon 20 brand-text, 8 gap, one-line
+   label-strong. */
+.mds-quick-actions-chip {
+  /* 92 (L9/البند 66): EACH chip is the strip's snap point — the snap used
+     to ride the ONE wrapper element (a single 499px child), so a wheel
+     flick always fell back to left=0 and a drag never settled on a chip
+     line; on the chips themselves the strip stops on the chip's start
+     (the probe's alignment read: −33 was never a chip start before). */
+  scroll-snap-align: start;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--mds-layout-button-icon-gap);
+  min-height: var(--mds-size-touch-min);
+  max-width: var(--mds-size-chip-max-width);
+  padding-inline: var(--mds-layout-chip-padding);
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  color: var(--mds-color-text-primary);
+}
+
+.mds-quick-actions-chip-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--mds-color-brand-text);
+}
+
+
+/* 200%: the chip grows WITH the text, never below 48, still one line —
+   the scroller absorbs the width (§2.1 item 6). */
+.mds-quick-actions-chip:active,
+.mds-quick-actions-chip[data-pressed] {
+  transform: scale(var(--mds-motion-press-scale-button));
+}
+
+.mds-quick-actions-chip--disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: var(--mds-color-disabled-bg);
+}
+
+.mds-quick-actions-chip--disabled .mds-quick-actions-chip-icon {
+  color: var(--mds-color-disabled-fg);
+}
+
+/* The list: a Surface of row-plain rows (§2.1 item 2) — icon 24
+   brand-text, row-gap, full label body-strong, nothing at the end. */
+.mds-quick-actions-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mds-quick-actions-row {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-layout-row-gap);
+  width: 100%;
+  min-height: var(--mds-size-row-plain);
+  padding-inline: var(--mds-layout-row-padding-inline);
+  background: none;
+  border: none;
+  text-align: start;
+  color: var(--mds-color-text-primary);
+}
+
+.mds-quick-actions-row:active,
+.mds-quick-actions-row[data-pressed] {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-quick-actions-row-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--mds-color-brand-text);
+}
+
+.mds-quick-actions-row-label {
+  font-family: var(--mds-type-body-strong-font);
+  font-size: var(--mds-type-body-strong-size);
+  line-height: var(--mds-type-body-strong-line);
+  font-weight: var(--mds-type-body-strong-weight);
+  /* 200%: the full label wraps (§2.1 item 6). */
+  overflow-wrap: anywhere;
+}
+
+.mds-quick-actions-row--disabled {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-quick-actions-row--disabled .mds-quick-actions-row-icon {
+  color: var(--mds-color-disabled-fg);
+}
+
+/* The native :disabled half — the probe (and the platform) set the
+   attribute directly, so the muted style must ride the pseudo too. */
+.mds-quick-actions-chip:disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: var(--mds-color-disabled-bg);
+}
+.mds-quick-actions-chip:disabled .mds-quick-actions-chip-icon {
+  color: var(--mds-color-disabled-fg);
+}
+.mds-quick-actions-row:disabled {
+  color: var(--mds-color-disabled-fg);
+  background-color: var(--mds-color-disabled-bg);
+}
+.mds-quick-actions-row:disabled .mds-quick-actions-chip-icon {
+  color: var(--mds-color-disabled-fg);
+}
+
+/* ============================================================
+ * MAIN-SCREENS 3.3 — the grid (ج9). (3.4 — the pair (ج10) was deleted in B4, القرار 47.)
+ * Both sit INSIDE the page's content width — no edge bleeding
+ * (that is the row's), no horizontal scroll anywhere.
+ * ========================================================== */
+
+/* The grid track: equal columns by the visible count (2/3/4), gap
+   chip-gap (8). The inline style carries gridTemplateColumns from the
+   measured collapse — rows=2 rests at TWO ROWS of the per-row count
+   (4×2 for the market's eight, البند 136) and collapses to 2 columns
+   only when the widest short name cannot fit its per-row tile within
+   two lines (نحو 200%) or the column breaks the touch floor;
+   rows=1 keeps 1.1's size.quick-action-min rule unchanged. */
+.mds-quick-actions-grid-track {
+  display: grid;
+  /* Both gaps ride chip-gap (8) — the shorthand, like AmountKeypad. */
+  gap: var(--mds-layout-chip-gap);
+  align-items: stretch;
+}
+
+/* MARKET 2.1.2 (B3): the categories grid — rows=2 is TWO rows of 4
+   (M-01's own exception to 1.1(11)'s «no second row»: categories
+   navigate, they are not actions; two rows show the concept's 7).
+   The track's inline gridTemplateColumns carries the per-row column
+   count (#136); this rule documents the two-row resting flow. */
+.mds-quick-actions-grid--rows-2 .mds-quick-actions-grid-track {
+  /* 2.1.2: at 200% under size.quick-action-min the grid becomes two
+     columns (4 rows) — as in 1.1. The collapse decision itself reads
+     the container and the labels' own widths (the #35 fixed-point
+     rule, refined by #136: two columns only when the short names
+     really do not fit at two lines, or the column under-runs
+     size.touch-min); no override is needed here. */
+  grid-auto-flow: row;
+}
+
+/* 2.1.2: the «المزيد» LINK tile (moreHref) — an anchor with the tile's
+   own look; the shared role rule carries its focus ring. */
+a.mds-quick-actions-tile {
+  text-decoration: none;
+}
+
+/* DECISION 55 (M-01/M-02) as amended by DECISION 75(ز): the CATEGORY
+   tiles — rows=2 is the categories grid's own marker (2.1.2), and
+   there the section icon rides INSIDE the shared K6 mark circle
+   (.mds-mark-circle in base.css — the same disc as EmptyState's,
+   ds-dup owns it there once): the icon is FORCED to
+   size.category-icon (32) and the tile grows to size.category-tile
+   (96) to fit the circle + the label. 75(ز) recolors the CATEGORY
+   disc away from the K6 signal pair: «دوائر أقسام السوق بلون
+   brand-selected-bg والأيقونة brand-text» — terracotta stays a
+   SIGNAL (16 category circles are not 16 calls for attention), and
+   check 34 passes with no exception. The shared .mds-mark-circle
+   itself (EmptyState's K6 empty mark) keeps the signal pair — this
+   scoped rows-2 rule (two classes over one) overrides disc bg + ink
+   for the categories alone. */
+.mds-quick-actions-grid--rows-2 .mds-quick-actions-tile {
+  min-height: var(--mds-size-category-tile);
+}
+
+.mds-quick-actions-grid--rows-2 .mds-quick-actions-tile-icon {
+  background-color: var(--mds-color-brand-selected-bg);
+  color: var(--mds-color-brand-text);
+}
+
+.mds-quick-actions-grid--rows-2 .mds-quick-actions-tile-icon svg {
+  width: var(--mds-size-category-icon);
+  height: var(--mds-size-category-icon);
+}
+
+/* The operations grid (rows=1) keeps its plain icon — the circle is
+   the CATEGORIES' own mark, never the operations'. */
+
+/* The tile: min-height size.quick-action (80) and grows with the
+   text; a row's tiles stretch to the tallest (grid default stretch).
+   Padding 12 block / 4 inline, radius.md, centered column content:
+   icon 24 → space-8 → label-strong up to TWO lines then «…». */
+.mds-quick-actions-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* DIAGNOSIS-PHONE #44: the icon pins to the tile's TOP — vertical
+     centering lifted the icon ~10px whenever a label wrapped to two
+     lines (flexbok centers the whole column, so the icon floats above
+     the one-line tiles' icons). Pinned at the top the four icons sit
+     on one line whatever the labels do (the fixed min-height keeps
+     the tile's rhythm); ش3 documents the tile's own growth rule. */
+  justify-content: flex-start;
+  gap: var(--mds-space-8);
+  min-height: var(--mds-size-quick-action);
+  padding-block: var(--mds-space-12);
+  padding-inline: var(--mds-space-4);
+  border-radius: var(--mds-radius-md);
+  background-color: var(--mds-color-surface);
+  border: var(--mds-border-hairline) solid var(--mds-color-surface-edge);
+  color: var(--mds-color-text-primary);
+  text-align: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mds-quick-actions-tile-icon {
+  display: inline-flex;
+  color: var(--mds-color-brand-text);
+}
+
+.mds-quick-actions-tile-icon svg {
+  width: var(--mds-size-icon-24);
+  height: var(--mds-size-icon-24);
+}
+
+.mds-quick-actions-tile-label {
+  /* Two lines then «…» (3.3): the clamp holds the two-line budget,
+     the ellipsis the rest; 200% grows it — never a third line. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+/* The featured tile (one max, always first): the petroleum signals of
+   3.1 — border.draft (2) in brand-anchor and petroleum ink (icon Fill
+   + label). NO brand-selected-bg fill (3.1: invisible on canvas). */
+.mds-quick-actions-tile--featured {
+  border: var(--mds-border-draft) solid var(--mds-color-brand-anchor);
+  color: var(--mds-color-brand-anchor);
+}
+
+.mds-quick-actions-tile--featured .mds-quick-actions-tile-icon {
+  color: var(--mds-color-brand-anchor);
+}
+
+/* Pressed: the normal tile rides surface-pressed; the featured rides
+   brand-selected-bg (its press state, 3.3's table) + the shared
+   press-scale. Both via data-pressed (usePress) and :active. */
+.mds-quick-actions-tile:active,
+.mds-quick-actions-tile[data-pressed] {
+  transform: scale(var(--mds-motion-press-scale-button));
+}
+
+.mds-quick-actions-tile:active:not(.mds-quick-actions-tile--featured),
+.mds-quick-actions-tile[data-pressed]:not(.mds-quick-actions-tile--featured) {
+  background-color: var(--mds-color-surface-pressed);
+}
+
+.mds-quick-actions-tile--featured:active,
+.mds-quick-actions-tile--featured[data-pressed] {
+  background-color: var(--mds-color-brand-selected-bg);
+}
+
+/* Disabled: icon+label muted, surface unchanged, no press. A featured
+   tile never disables (3.3: unavailable ⇒ not featured). */
+.mds-quick-actions-tile--disabled {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-quick-actions-tile--disabled .mds-quick-actions-tile-icon {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-quick-actions-tile:disabled {
+  color: var(--mds-color-disabled-fg);
+}
+
+.mds-quick-actions-tile:disabled .mds-quick-actions-tile-icon {
+  color: var(--mds-color-disabled-fg);
+}
