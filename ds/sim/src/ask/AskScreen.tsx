@@ -71,6 +71,7 @@ import type { AskResult } from './types';
 import { useAskVoiceSession, VOICE_ASK_TEXTS } from './voice';
 import { dateDisplay, time12 } from '../format';
 import { useToastExit } from '../motion/toastMotion';
+import { askMarkRef } from '../motion/logoRefs';
 import {
   JOURNEY_RECEIPT_HOLD_MS,
   JOURNEY_SAVE_MS,
@@ -358,6 +359,13 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
    * محادثة تمسحان اللقطة فلا تنقل علامة جديدة من مكان قديم. */
   const landingRef = useRef<HTMLSpanElement | null>(null);
   const [shot, setShot] = useState<MicroLogoSnapshot | null>(null);
+  /* عيب المنسق 27/12 (الجزء 2-1): إغلاق محادثة فيها أسئلة لم يحرّك شعار
+   * الزر (صفر طفرات) — اللقطة كانت حالة تركيب تُمسح بإعادة تركيب
+   * الورقة في كل فتح (الصفحة تعيد تركيب AskScreen فـshot يعود null)
+   * فأي إغلاق لمحادثة مفتوحة سابقاً بلا سؤال جديد = لا رحلة. المرساة:
+   * علامة السؤال الأول نفسها — مرجعها هنا، وتُلتقط حيّة عند الإغلاق
+   * حين لا لقطة (shot ?? live) فتعود الرحلة من مكانها الفعلي. */
+  const firstMarkRef = useRef<HTMLSpanElement | null>(null);
 
   // §7.10 ق1: السؤال المعدّ من AskAboutThis يصل الحقل قابلاً للتحرير بلا
   // إرسال — يُقرأ مرة واحدة ثم يُمسح من الحالة.
@@ -1047,6 +1055,13 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
         ref={panelRef as unknown as Ref<HTMLDivElement>}
         label={contextLabel}
         caption={contextCaption}
+        /* MICRO-R6 §3/§4 — رحلة الفتح: شعار الوسط يهبط من شعار الزر
+           (from=علامة الشريط) فيصل عند 400 ثم تكمل «start» حتى 1060
+           (الوصول في النموذج رحلة، لا ظهوراً في مكانه). كانت الرحلة
+           غائبة: landingFrom لا يُمرَّر فلا جسم انتقال عند الفتح
+           (رصد قياس الطبقة المتحركة: صفر إطار في 12 — أمر المالك
+           27/12 الجزء 2). */
+        landingFrom={askMarkRef}
         value={question}
         state={state.toggles.offline ? 'offline' : 'idle'}
         onChange={setQuestion}
@@ -1055,8 +1070,10 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
           /* MICRO-R6 §4 (إغلاق المحادثة): الشعار يعود إلى الزر — اللقطة
            * الحية لحظة الإغلاق (شعار الوسط إن كانت المحادثة فارغة، وإلا
            * لقطة السؤال الأول) تُسلّم إلى AskButton عبر الحالة فتلعب
-           * العودة من مكان المحادثة، والعداد يُرفع مرة لكل إغلاق. */
-          const live = turns.length === 0 ? captureMicroLogo(landingRef) : shot;
+           * العودة من مكان المحادثة، والعداد يُرفع مرة لكل إغلاق.
+           * سؤال أول في هذا التركيب؟ الحالة. محادثة أعيد فتحها؟ لقطة
+           * العلامة الحية (أعلاه — عيب المنسق 27/12). */
+          const live = turns.length === 0 ? captureMicroLogo(landingRef) : (shot ?? captureMicroLogo(firstMarkRef));
           if (live) dispatch({ type: 'ask/return', shot: live });
           onDismiss();
         }}
@@ -1150,6 +1167,10 @@ export function AskScreen({ onDismiss }: { onDismiss: () => void }) {
               : 'answer';
           const messageMark = (
             <MicroLogo
+              /* عيب المنسق 27/12: مرجع علامة السؤال الأول — لقطة العودة
+                 الحية عند إغلاق محادثة أُعيد فتحها (shot ممسوحة بإعادة
+                 التركيب) فلا يعود الشعار صامتاً إلى الزر (صفر طفرات). */
+              ref={i === 0 ? firstMarkRef : undefined}
               size={getToken('size.logo-message')}
               from={i === 0 ? shot : undefined}
               motion={markMotion}

@@ -21,6 +21,7 @@
  * لا مدخل مستخدم والمفتاح مطفأ معه على main).
  */
 import {
+  ArrowBackIcon,
   BackIcon,
   ClockIcon,
   ContactBar,
@@ -133,7 +134,9 @@ export function MarketDetailKit() {
       <div className="sim-screen sim-screen--sub" data-sim-screen-body="marketListing-kit">
         <header className="kit-tb">
           <KitPress className="kit-b" sr={KIT.back} fire={() => dispatch({ type: 'ui/back' })}>
-            <span className="kit-ib"><BackIcon size={22} /></span>
+            {/* S12: سهم الرجوع الممتلئ (ArrowBackIcon — مسار النموذج
+                ‏M221.66 نفسه)، لا الشرطة ‏› (رصد المنسق 27/12). */}
+            <span className="kit-ib"><ArrowBackIcon size={22} /></span>
           </KitPress>
           <h1 className="kit-title">{KIT.title}</h1>
         </header>
@@ -145,8 +148,14 @@ export function MarketDetailKit() {
   }
 
   const supplier = marketSupplierById(listing.supplierId);
-  const isMine = listing.supplierId === 'aseel' && state.role === 'supplier';
+  /* «إعلانك» على كل القوائم (شرط البطاقة في الرئيسية والقسم:
+   * supplierId==='aseel' && !isGuest) يجب أن يفتح صفحة إعلانك نفسها
+   * (رصد المنسق 27/12: بطاقة موسومة «إعلانك» تفتح مورّداً آخر
+   * «مخبز الأصيل للجملة» بزريّ اتصال — المالك Zman Greens صاحب
+   * إعلانه). إعلانك: الإحصاءات وشريط تحديث سريع/عدّل بلا زرّي
+   * اتصال ولا مورّد آخر (المواصفة: عرض المورد لإعلته). */
   const isGuest = state.role === 'guest' && !state.buyer;
+  const isMine = listing.supplierId === 'aseel' && !isGuest;
   const unavailable = listing.availability === 'temporarilyUnavailable';
   const unit = unitSingular(listing.unit);
   const photos = Array.from({ length: Math.max(listing.photos, 1) }, (_, i) => ({
@@ -168,17 +177,31 @@ export function MarketDetailKit() {
   const estimate = tiered && tierIndex >= 0 ? qty * Number(tiers[tierIndex].price) : null;
 
   const back = () => dispatch({ type: 'ui/back' });
-  const toggleSave = () => dispatch({ type: 'market/toggleSave', id: listing.id });
+  /* الحفظ يحتاج حساباً (الجزء 2 بند 4): الزائر بلا حساب تقوده ضغطة
+   * الحفظ إلى ورقة الدخول كما في شاشة التفاصيل القائمة (M-12) — لا
+   * حفظ صامت لزائر. */
+  const toggleSave = () => {
+    if (isGuest) {
+      dispatch({ type: 'ui/openSheet', id: 'market-login:save' });
+      return;
+    }
+    dispatch({ type: 'market/toggleSave', id: listing.id });
+  };
 
   return (
     <div className="sim-screen sim-screen--sub" data-sim-screen-body="marketListing-kit">
       {/* الشريط 56 (S12): رجوع، الاسم 17/500، «⋯»، اسأل. */}
       <header className="kit-tb">
         <KitPress className="kit-b" sr={KIT.back} fire={back}>
-          <span className="kit-ib"><BackIcon size={22} /></span>
+          {/* S12: سهم الرجوع الممتلئ كالنموذج (رصد المنسق 27/12) — لا ‏›. */}
+          <span className="kit-ib"><ArrowBackIcon size={22} /></span>
         </KitPress>
         <h1 className="kit-title">{KIT.title}</h1>
-        <KitPress className="kit-b" sr={KIT.moreLabel} fire={() => dispatch({ type: 'ui/openSheet', id: 'market-more' })}>
+        {/* «⋯» يفتح ورقة خيارات النموذج (المشاركة والإبلاغ) على الإعلان
+            الظاهر نفسه: الرقم في معرف الورقة كما صفوف إعلاناتي — مدخل
+            ‎?detail= يعرض إعلاناً غير المفتوح في مسار التنقل فلو قرأت الورقة
+            رقم المفتوح لشاركت/أبلغت عن إعلان آخر غير المرئي. */}
+        <KitPress className="kit-b" sr={KIT.moreLabel} fire={() => dispatch({ type: 'ui/openSheet', id: `market-more:${listing.id}` })}>
           <span className="kit-ib"><MoreIcon size={20} /></span>
         </KitPress>
         <KitPress className="kit-b kit-b--ask" sr={KIT.askSr} fire={() => dispatch({ type: 'ui/openSheet', id: 'ask' })}>
@@ -250,11 +273,14 @@ export function MarketDetailKit() {
           </>
         ) : null}
 
-        {/* غير متاح مؤقتاً: سطر الحال (الحالة الثانية) — والزران معطّلان
-            في الشريط أدناه. */}
+        {/* غير متاح مؤقتاً: رسالة المكتبة بوضعها البطاقي (inline:
+            سطح أبيض وخط شعري واستدارة البطاقات والأيقونة بجانب
+            النص — رصد المنسق 27/12: الحواف حادة والأيقونة فوق النص
+            والعرض أضيق من بطاقات الصفحة) — والزران معطّلان في الشريط
+            أدناه. */}
         {unavailable && !isMine ? (
           <div className="kit-banner">
-            <InlineBanner tone="waiting" label={MK.details.staleTemp} />
+            <InlineBanner tone="waiting" placement="inline" label={MK.details.staleTemp} />
           </div>
         ) : null}
 
@@ -365,7 +391,10 @@ export function MarketDetailKit() {
 
       {/* الشريط السفلي الثابت (S13 .act وS14): اتصل بترولي وواتساب أخضر —
           أو شريط المورد في إعلانك (الحالة الثالثة)، أو الزران معطّلين
-          لغير المتاح. */}
+          لغير المتاح. وبلا إنترنت (S14): الزران محايدان — الزوج الحي
+          (ContactBar) يحمله offline بلا روابط أصلاً، والشريط البديل
+          (قبل ورقة النصيحة/للزائر) يحمل صنف الحال نفسها والمسوّدات
+          المحلية (الدخول والنصيحة) تبقى تعمل بلا شبكة. */}
       {isMine ? (
         <div className="kit-act">
           <KitPress className="kit-bt kit-bt--primary" fire={() => dispatch({ type: 'ui/openSheet', id: 'market-quick' })}>
@@ -376,7 +405,7 @@ export function MarketDetailKit() {
           </KitPress>
         </div>
       ) : isGuest || !state.market.safetySeen ? (
-        <div className="kit-act">
+        <div className={state.toggles.offline ? 'kit-act kit-act--offline' : 'kit-act'}>
           <KitPress
             className="kit-bt kit-bt--primary"
             fire={() => dispatch({ type: 'ui/openSheet', id: isGuest ? 'market-login:call' : 'market-safety' })}
@@ -407,6 +436,7 @@ export function MarketDetailKit() {
           value={revealed ? listing.phone : ''}
           channels={listing.whatsapp ? 'both' : 'call'}
           disabled={unavailable}
+          offline={state.toggles.offline}
           message={whatsappMessage(listing)}
           onBeforeOpen={async () => {
             dispatch({ type: 'market/contact', id: listing.id, at: Date.now() });
