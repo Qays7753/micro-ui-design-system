@@ -13,10 +13,12 @@
  * تُفتح من «في صندوقين» في بطاقة «رصيدك».
  */
 import {
+  Checkbox,
   FundBankIcon,
   FundCashIcon,
   FundsMergeIcon,
   FundsReviewIcon,
+  PlusIcon,
   Money,
   ObjectRow,
   Surface,
@@ -41,8 +43,13 @@ export function FundsScreen() {
   const state = useSim();
   const dispatch = useSimDispatch();
   const merged = state.fundsMerged === true;
+  /* F02/F03: الحساب لم يُضَف بعد — مكانه إطار «أضف الحساب».
+   *  F07: أُضيف بلا رصيد معلوم — بطاقته والمجموع «غير معروف». */
+  const accountMissing = state.fundsAccountMissing === true;
+  const accountUnknown = state.fundsAccountUnknown === true && !merged && !accountMissing;
   const [mergeAsk, setMergeAsk] = useState(false);
   const [splitAsk, setSplitAsk] = useState(false);
+  const [addAsk, setAddAsk] = useState(false);
 
   const balances = useMemo(
     () => FUNDS.map((f) => fundBalance(state.movements, f.id)),
@@ -56,10 +63,14 @@ export function FundsScreen() {
       <div className="sim-screen" data-sim-screen-body="funds">
         <ContextBarShell backTo="المالية" title="الصناديق" />
         <div className="sim-screen__body">
-          {/* F01: «معك الآن» والمجموع 30 */}
+          {/* F01: «معك الآن» والمجموع 30 — وF07: «غير معروف» بلا أرقام */}
           <div className="sim-funds-total">
             <small>معك الآن</small>
-            <Money size="lg" value={filsToMoneyString(total)} />
+            {accountUnknown ? (
+              <span className="sim-funds-unknown">غير معروف</span>
+            ) : (
+              <Money size="lg" value={filsToMoneyString(total)} />
+            )}
           </div>
           <div className="mds-tile-grid">
             {/* الكاش يميناً — ضغطها يفتح حركاتها (ورقة الصندوق) */}
@@ -72,7 +83,18 @@ export function FundsScreen() {
               value={<Money size="inherit" fils="small" value={filsToMoneyString(merged ? total : balances[0]!)} />}
               onPress={() => dispatch({ type: 'ui/openSheet', id: 'object:cash' })}
             />
-            {merged ? (
+            {accountMissing ? (
+              /* F02: الحساب لم يُضَف — إطار متقطع «أضف الحساب» في مكانه */
+              <Tile
+                align="center"
+                corner="none"
+                empty
+                label="أضف الحساب"
+                leading={<PlusIcon size={28} />}
+                trailing="بنك أو محفظة"
+                onPress={() => setAddAsk(true)}
+              />
+            ) : merged ? (
               /* F05: بعد الدمج — إطار متقطع «افصل الحساب» في مكانها */
               <Tile
                 align="center"
@@ -90,8 +112,21 @@ export function FundsScreen() {
                 amountBand={band}
                 label="الحساب"
                 leading={<FundBankIcon />}
-                value={<Money size="inherit" fils="small" value={filsToMoneyString(balances[1]!)} />}
-                onPress={() => dispatch({ type: 'ui/openSheet', id: 'object:account' })}
+                /* F07: «غير معروف» بلا أرقام، وسطره «اكتب رصيدك» يفتح
+                    ورقة كتابة الرصيد */
+                value={
+                  accountUnknown ? (
+                    <span className="sim-funds-unknown sim-funds-unknown--tile">غير معروف</span>
+                  ) : (
+                    <Money size="inherit" fils="small" value={filsToMoneyString(balances[1]!)} />
+                  )
+                }
+                trailing={accountUnknown ? 'اكتب رصيدك' : undefined}
+                onPress={() =>
+                  accountUnknown
+                    ? setAddAsk(true)
+                    : dispatch({ type: 'ui/openSheet', id: 'object:account' })
+                }
               />
             )}
           </div>
@@ -101,7 +136,41 @@ export function FundsScreen() {
             {/* F01 (.rw في النموذج): أيقونة 22 في البداية والسهم في
                 النهاية — ميزان «راجع فلوسك» وسهمُو «ادمج الصندوقين»
                 رسما النموذج نفسه (FundsReviewIcon/FundsMergeIcon). */}
-            {!merged ? (
+            {accountMissing ? (
+              /* F02: «راجع فلوسك» وحدها — لا تحويل ولا دمج بصندوق واحد */
+              <ObjectRow
+                label="راجع فلوسك"
+                caption="عدّ ما معك وقارنه"
+                leading={<FundsReviewIcon size={22} />}
+                trailing={<BackIcon size={16} />}
+                onPress={() => dispatch({ type: 'ui/navigate', screen: 'moneyReview', kind: 'forward' })}
+              />
+            ) : accountUnknown ? (
+              /* F07: الأفعال الثلاثة — «ادمج الصندوقين» تحته «راجع فلوسك
+                  أولاً» وضغطه يفتح المراجعة (§6). */
+              <>
+                <ObjectRow
+                  label="حوّل بينهما"
+                  leading={<TransferIcon size={22} />}
+                  trailing={<BackIcon size={16} />}
+                  onPress={() => dispatch({ type: 'ui/openSheet', id: 'movement:transfer' })}
+                />
+                <ObjectRow
+                  label="راجع فلوسك"
+                  caption="عدّ ما معك وقارنه"
+                  leading={<FundsReviewIcon size={22} />}
+                  trailing={<BackIcon size={16} />}
+                  onPress={() => dispatch({ type: 'ui/navigate', screen: 'moneyReview', kind: 'forward' })}
+                />
+                <ObjectRow
+                  label="ادمج الصندوقين"
+                  caption="راجع فلوسك أولاً"
+                  leading={<FundsMergeIcon size={22} />}
+                  trailing={<BackIcon size={16} />}
+                  onPress={() => dispatch({ type: 'ui/navigate', screen: 'moneyReview', kind: 'forward' })}
+                />
+              </>
+            ) : !merged ? (
               <>
                 <ObjectRow
                   label="حوّل بينهما"
@@ -143,6 +212,12 @@ export function FundsScreen() {
           />
         ) : null}
         {splitAsk ? <SplitSheet total={total} onDismiss={() => setSplitAsk(false)} /> : null}
+        {addAsk ? (
+          <AddAccountSheet
+            writeOnly={accountUnknown}
+            onDismiss={() => setAddAsk(false)}
+          />
+        ) : null}
       </div>
     </SimEdgeBack>
   );
@@ -241,5 +316,57 @@ function SplitBox({ label, amount, icon }: { label: string; amount: number | nul
       <small>{label}</small>
       {amount !== null ? <Money value={filsToMoneyString(amount)} /> : null}
     </div>
+  );
+}
+
+/** F03: «أضف الحساب» — كم فيه الآن؟ أو «لا أعرف الآن، أكتبه لاحقاً»،
+ *  والزر يعمل بأيهما (§3). وفي وضع كتابة الرصيد (F07 «اكتب رصيدك») حقل
+ *  المبلغ وحده بلا خيار «لا أعرف». */
+function AddAccountSheet({ writeOnly, onDismiss }: { writeOnly: boolean; onDismiss: () => void }) {
+  const dispatch = useSimDispatch();
+  const [amount, setAmount] = useState('');
+  const [unknown, setUnknown] = useState(false);
+  const fils = Math.round(Number.parseFloat(amount) * 1000);
+  const valid = Number.isFinite(fils) && fils > 0;
+
+  return (
+    <Sheet label={writeOnly ? 'اكتب رصيد الحساب' : 'أضف الحساب'} onDismiss={onDismiss}>
+      {!writeOnly ? (
+        <p className="sim-funds-add-hint">للفلوس التي في البنك أو في محفظة إلكترونية.</p>
+      ) : null}
+      <AmountField
+        label="كم فيه الآن؟"
+        value={amount}
+        onChange={setAmount}
+        state={amount.trim() !== '' && !valid ? 'error' : 'idle'}
+      />
+      {!writeOnly ? (
+        <label className="sim-funds-add-unknown">
+          <Checkbox
+            label="لا أعرف الآن، أكتبه لاحقاً"
+            selected={unknown}
+            onChange={(next) => setUnknown(Boolean(next))}
+          />
+        </label>
+      ) : null}
+      <div className="sim-install-act--white">
+        <Button
+          variant="primary"
+          disabled={!writeOnly && !unknown && !valid}
+          onPress={() => {
+            if (writeOnly) {
+              if (valid) dispatch({ type: 'funds/writeAccountBalance', amount: fils });
+            } else if (unknown) {
+              dispatch({ type: 'funds/addAccount', amount: null });
+            } else if (valid) {
+              dispatch({ type: 'funds/addAccount', amount: fils });
+            }
+            onDismiss();
+          }}
+        >
+          {writeOnly ? 'احفظ الرصيد' : 'أضف الحساب'}
+        </Button>
+      </div>
+    </Sheet>
   );
 }
