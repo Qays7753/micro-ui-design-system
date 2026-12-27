@@ -197,6 +197,12 @@ export const ORDER_FILTERS = [
   { value: 'log', label: 'السجل' },
 ] as const;
 
+/** صيغ اسم «طلب» الأربع لـarabicCount (نموذج 6-orders O02: العدد في عنوان
+ * المجموعة كلمات عربية، لا رقماً خاماً). مصدر واحد لكل من يعدّ الطلبات
+ * للمستخدم: قائمة «الطلبات» و«رسالة الصباح» في الإشعارات — حتى لا
+ * تتفرق الصيغ فيختلّ العدد المعروض بين شاشة وأخرى. */
+export const ORDERS_NOUN = { one: 'طلب', two: 'طلبان', few: 'طلبات', many: 'طلبًا' } as const;
+
 /** The finance hero (§5.1 البلاطات + HeroSurface المالية) + MAIN-SCREENS 2.3. */
 export const FINANCE_HERO = {
   /** MAIN-SCREENS 2.3 (P-30): تسمية البطل «رصيدك». */

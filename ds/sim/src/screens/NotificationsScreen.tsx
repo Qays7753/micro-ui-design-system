@@ -24,8 +24,11 @@ import { useState } from 'react';
 import { AskButton, Button, NotificationsPage, Surface, Toast } from '@micro/ds';
 import { useSim, useSimDispatch } from '../state/store';
 import { useScrollRestore } from '../motion/scrollRestore';
-import { moneyText, simPhotoDataUrl, todayNeedsYouList } from './parts';
+import { moneyText, projectView, simPhotoDataUrl, todayNeedsYouList } from './parts';
 import { askVoiceLongPress } from '../ask/voice';
+import { arabicCount } from '../lib/arabicCount';
+import { ORDERS_NOUN } from '../texts';
+import { SIM_TODAY } from '../data';
 import type { NotificationData } from '@micro/ds';
 import type { SimNotification } from '../data';
 
@@ -246,11 +249,17 @@ export function NotificationsScreen() {
   // «رسالة الصباح»: أرقام الحالة — طلبات اليوم وفلوس تأخرت (المواصفة:
   // «فقط في يوم فيه شيء»؛ حين لا شيء لا تُرسل).
   const overdue = todayNeedsYouList(state).filter((x) => x.kind === 'overdueReceivable').length;
-  const ordersToday = state.role === 'owner' || state.role === null
-    ? (state.deliveries.filter((d) => d.owner === 'Zman Greens' && d.date === '2026-11-27').length || 2)
-    : 0;
+  /* أمر المالك 27/12 (الجزء 1 — رقم غير صادق): العدد من مصدر شاشة
+   * «الطلبات» نفسه (projectView: طلبات المشروع النشط المستحقة اليوم)
+   * بلا أي رقم احتياطي — صفر يعني سكوتاً عن الطلبات لا اختراع «طلبان».
+   * والصيغة arabicCount بصيغ «طلب» نفسها التي في عنوان «اليوم» في
+   * القائمة («13 طلباً») فالرقم المعروض هنا ذاك هناك. */
+  const ordersToday =
+    state.role === 'owner' || state.role === null
+      ? projectView(state).orders.filter((o) => o.dueDate === SIM_TODAY).length
+      : 0;
   const morningBits = [
-    ordersToday > 0 ? (ordersToday === 1 ? 'طلب واحد اليوم' : ordersToday === 2 ? 'طلبان اليوم' : `${ordersToday} طلبات اليوم`) : null,
+    ordersToday > 0 ? `${arabicCount(ordersToday, ORDERS_NOUN)} اليوم` : null,
     overdue > 0 ? `فلوس لك تأخرت عند ${overdue === 1 ? 'زبون واحد' : `${overdue} زبائن`}` : null,
   ].filter(Boolean).join('، و');
   const showMorning = role === 'owner' && morningBits.length > 0;
