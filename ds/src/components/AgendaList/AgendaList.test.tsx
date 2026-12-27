@@ -148,6 +148,10 @@ describe('AgendaList نمط 6-orders (O02 — قائمة الطلبات)', () =>
     expect(css).toMatch(/\.mds-agenda-list-heading--day \{[^}]*min-block-size: var\(--mds-size-touch-min\)/s);
     expect(css).toMatch(/\.mds-agenda-list-heading--day \{[^}]*var\(--mds-type-title-card-size\)/s);
     expect(css).toMatch(/\.mds-agenda-list-heading--day \{[^}]*var\(--mds-type-title-card-weight\)/s);
+    // أمر المالك 27/12 (الجزء 2 — الفجوة): النموذج .dh gap:8 — النقطة
+    // والكلمة والعدد مفصولة 8، لا ملاصقة («● اليوم13 طلباً»)
+    expect(css).toMatch(/\.mds-agenda-list-heading--day \{[^}]*gap: var\(--mds-space-8\)/s);
+    expect(css).toMatch(/\.mds-agenda-list-heading--day \.mds-agenda-list-count \{[^}]*margin-inline-start: var\(--mds-space-8\)/s);
     // النقطة: 8×8 (space-8) بلون brand-signal
     expect(css).toMatch(/\.mds-agenda-list-heading-dot \{[^}]*var\(--mds-space-8\)/s);
     expect(css).toMatch(/\.mds-agenda-list-heading-dot \{[^}]*var\(--mds-color-brand-signal\)/s);
