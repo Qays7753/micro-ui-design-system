@@ -16,6 +16,10 @@ import type { Tone } from '../../tokens/tokens';
 export interface AgendaRow {
   /** The customer name (the letter mark renders from it). */
   label: string;
+  /** البندان 215 و216 (قائمة الطلبات O02): نهاية العنوان التي لا تُقص —
+   *  الكمية مثل «× 600»؛ الاسم وحده يُقص بـ«…» وهذه تبقى ظاهرة على
+   *  السطر نفسه كما في صف التقويم. الصف كما كان دونها. */
+  labelEnd?: string;
   /** The content caption. */
   caption?: string;
   /** The time text at the row's end: «4:00 م» or «10:00 ص – 11:30 ص». */
@@ -33,6 +37,17 @@ export interface AgendaDay {
   label: string;
   /** The day's rows, sorted by time by the app (ق2 checks the order). */
   rows: readonly AgendaRow[];
+  /** نموذج 6-orders (O02، عنوان مجموعة القائمة): «اليوم» بلونه
+   *  (brand-signal-text) ونقطته 8 قبله. بلا العلم يُرسم العنوان
+   *  الحالي نفسه. */
+  today?: boolean;
+  /** العدد بصيغة كلمات عربية («طلبان» / «13 طلباً») بدل الرقم الخام
+   *  «، N» — يفتح نموذج عنوان O02 (48 ارتفاعاً و18/600)، وتغيبه
+   *  يبقي العنوان القائم حرفياً. صيغة صريحة تعني لا عدد إطلاقاً. */
+  count?: string;
+  /** مفتاح التمرير الأولي (initialDate يطابقه) حين تختلف التسمية
+   *  عنه — ISO ‏«2026-11-27» والتسمية «اليوم». */
+  date?: string;
 }
 
 export interface AgendaListProps extends HTMLAttributes<HTMLDivElement> {
