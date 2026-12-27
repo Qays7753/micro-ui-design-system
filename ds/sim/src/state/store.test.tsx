@@ -5,7 +5,31 @@
 import { act, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import type { ReactNode } from 'react';
-import { SimProvider, useSim, useSimDispatch } from './store';
+import { SimProvider, useSim, useSimDispatch, userIsMidWork } from './store';
+import { initialState } from './initial';
+import type { SimState } from './types';
+
+/** حالة حية بترقيع خفيف فوق البذرة — كما تفعل الشاشات في اختباراتها. */
+function liveStateOf(patch: {
+  role?: 'owner';
+  sheet?: string;
+  openListing?: string;
+  pricingDirty?: boolean;
+  screen?: string;
+}): SimState {
+  const base = initialState();
+  const screen = (patch.screen as SimState['ui']['screen']) ?? base.ui.screen;
+  return {
+    ...base,
+    pricing: patch.pricingDirty ? { ...base.pricing, dirty: true } : base.pricing,
+    ui: {
+      ...base.ui,
+      screen,
+      sheet: (patch.sheet as SimState['ui']['sheet']) ?? null,
+      openListing: patch.openListing ?? null,
+    },
+  };
+}
 
 function Probe() {
   const state = useSim();
@@ -72,5 +96,31 @@ describe('SA3 · the store provider', () => {
     const third = renderProbe();
     expect(screen.getByTestId('movements').textContent).toBe('67'); // 66 saved + draft (تاريخ اللوحة)
     third.unmount();
+  });
+});
+
+describe('أمر المالك 28/12 — الجزء 2: تأجيل إعادة الفتح بعد التحديث', () => {
+  /* userIsMidWork هو فيصل main.tsx: ورقة أو نموذج مفتوح ينتظر إغلاقه
+   * قبل إعادة التحميل. تُختبر كدالة نقية على الحالة — لا متصفح. */
+  it('لا انتظار على جلسة هادئة: لا ورقة ولا قصة ولا مسودة ولا شاشة نموذج', () => {
+    const s = liveStateOf({ role: 'owner' });
+    expect(userIsMidWork(s)).toBe(false);
+  });
+
+  it('ورقة مفتوحة تنتظر (كل نماذج المال أوراق) والقصة المفتوحة كذلك', () => {
+    expect(userIsMidWork(liveStateOf({ sheet: 'ask' }))).toBe(true);
+    expect(userIsMidWork(liveStateOf({ openListing: '20931' }))).toBe(true);
+  });
+
+  it('مسودة تسعير غير محفوظة تنتظر، والمحفوظة النظيفة لا', () => {
+    expect(userIsMidWork(liveStateOf({ pricingDirty: true }))).toBe(true);
+    expect(userIsMidWork(liveStateOf({}))).toBe(false);
+  });
+
+  it('شاشات النماذج تنتظر: الحجز ومحرر الإعلان والمشروع السريع والتقديم والقصّتان', () => {
+    for (const screen of ['bookingForm', 'listingEditor', 'quickProject', 'driverApply', 'cropProject', 'cropPerson']) {
+      expect(userIsMidWork(liveStateOf({ screen }))).toBe(true);
+    }
+    expect(userIsMidWork(liveStateOf({ screen: 'finance' }))).toBe(false);
   });
 });
