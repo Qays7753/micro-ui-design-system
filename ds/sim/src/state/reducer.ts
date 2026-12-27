@@ -1616,6 +1616,8 @@ export function reducer(state: SimState, action: SimAction): SimState {
       // ميتة فوق الشاشة بعد إغلاق القصة. القصة تركيب بلا سلسلة: فتحها
       // يفرّغ السلسلة كلها مع الورقة الحية.
       return { ...state, ui: { ...state.ui, openListing: action.id, sheet: null, sheetStack: [] } };
+    case 'ui/panelPage':
+      return { ...state, ui: { ...state.ui, panelPage: action.id } };
     case 'ui/accountPanel':
       // المجموعة 3 (MAIN-SCREENS §5): فتح لوحة الحساب من مربع الحساب
       // وإغلاقها من كل طريق (الستار/السحب/Escape/زر الإغلاق/رجوع أندرويد

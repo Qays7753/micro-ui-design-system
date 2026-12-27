@@ -10,7 +10,7 @@
  * 3 خطوات» ثم كل خطوة بموضعها.
  */
 import { t } from '../../i18n/ar';
-import { ToneDoneIcon } from '../../icons/ToneDoneIcon';
+import { ToneDoneIcon } from '../../icons';
 import type { StepListProps, StepListStep, StepListStepState } from './StepList.types';
 import './StepList.css';
 

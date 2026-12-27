@@ -85,7 +85,9 @@ describe('جولة المستخدم — اسأل مايكرو (K2 كاملة)', 
        تقرأ نص السطر كاملًا من عنصر السياق بدل getByText المجزأ. */
     const ctxLines = [...document.querySelectorAll('.mds-ask-computed-context')]
       .map((el) => el.textContent);
-    expect(ctxLines.filter((t) => t === '7 حركات «داخل» من 22/11 إلى 27/11').length).toBeGreaterThanOrEqual(1);
+    /* نافذة الأسبوع كما ترسمها الشاشات: WEEK_START..WEEK_END (الأحد إلى
+       السبت) — صدق الأرقام: الجواب من مصدر شاشته لا نافذة يدوية. */
+    expect(ctxLines.filter((t) => t === '7 حركات «داخل» من 22/11 إلى 28/11').length).toBeGreaterThanOrEqual(1);
   });
 
   test('س3: المستحقات تجيب بأبو محمد المتأخر وصف يفتح المتبقٍ عليه', async () => {
