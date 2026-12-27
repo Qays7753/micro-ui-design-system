@@ -653,3 +653,11 @@
   block-size: 45px;
   display: block;
 }
+
+/* أفاتار حرف (السائق والمورد والمراجع — بلا صورة، K11/K12). */
+.sim-apanel-avatar-letter {
+  font-family: var(--mds-type-title-card-font, inherit);
+  font-weight: 600;
+  font-size: var(--mds-type-title-card-size, 1.125rem);
+  color: var(--mds-color-surface);
+}
