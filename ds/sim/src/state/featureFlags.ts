@@ -19,7 +19,7 @@ export const PAYMENTS_REVIEW_READY = true;
 /* فحص 2-start-short (conf98 الجزء 2) وحده يبني بـ
  * START_FLOW_READY=1 vite-mode للقياس على 360×640؛
  * الافتراضي على main يبقى false ثابتًا (لا مدخل). */
-export const START_FLOW_READY = false;
+export const START_FLOW_READY = true;
 
 /**
  * السوق 2.0 (MICRO-MARKET-2.0، أمر المنسق 26/12/2026 — الجولة الأولى):
@@ -58,7 +58,7 @@ export const MONEY_NEXT_READY = import.meta.env.VITE_MONEY_NEXT === '1';
  * وmicro-r4/3). المفتاح مطفأ على main: لا مدخل يصل إليها ولا يتغير
  * شيء يراه المستخدم؛ يفتحه المنسق بعد فحصه.
  */
-export const NOTIFY_ORDERS_NEXT_READY = false;
+export const NOTIFY_ORDERS_NEXT_READY = true;
 
 /**
  * البحث الجديد (أمر المالك 27/12/2026 — الجزء 2): مربع اسم الصفحة
@@ -77,7 +77,7 @@ export const SEARCH_NEXT_READY = false;
  * على main: لا مدخل يصل إليها؛ الإدخال للقياس ‎?panel=<id> وحده
  * وهو مطفأ معه.
  */
-export const PANEL_NEXT_READY = false;
+export const PANEL_NEXT_READY = true;
 
 /**
  * «أرقام مشروعك» القادمة (أمر المالك 27/12/2026 — الجزء 1): لوحة
@@ -89,4 +89,4 @@ export const PANEL_NEXT_READY = false;
  * مدخل القياس للمنسق ‎?dash=normal|hidden|loss|new يعمل والمفتاح
  * مفتوح فقط (DashNextEntry في DashboardNext.tsx — نمط ‎?panel).
  */
-export const DASHBOARD_NEXT_READY = false;
+export const DASHBOARD_NEXT_READY = true;
