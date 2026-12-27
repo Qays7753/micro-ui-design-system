@@ -22,6 +22,18 @@
  *   قسم داخل السوق من التطبيق كله. الآن كل دخول أمامي في السلسلة
  *   يدفع مدخلاً، ورجوع النظام يرقّيها خطوة (زر الرجوع في رأس الشاشة
  *   نفسه)، وضغط تبويب «السوق» يصفّرها فتنظّف مدخلاتها دفعة واحدة.
+ *
+ * جولة رجوع الهاتف (أمر المنسق 27/12 — رجوع «المحفوظة»، رصده الخامس
+ * على المحركين): مغادرة السوق بالتبويب من داخل السلسلة (قسم ← تبويب
+ * آخر، أو تبويب «المحفوظة» عند المورد) كانت تترك مدخلات simFlow
+ * عالقة فوق الجذر — المخزن يحفظ عمق السلسلة (ت9) فلا يرى الأثر تغيرًا،
+ * والمستخدم على شاشة أخرى بلا سلسلة: أول رجوع يستهلك المدخل العالق
+ * بلا أثر (popstate يسقط من كل الفروع — «الضغطة الأولى تُبتلع»)
+ * والثاني يخرج من التطبيق. السبب ليس حساب الدفعات المؤجلة (سجل الجسر
+ * المُقاس: لا defer ولا echo في المشهد كله) بل أن مغادرة التبويب لا
+ * تصالح مدخلات السلسلة. الآن: المغادرة بالتبويب تنظف مدخلاتها (go
+ * واحد)، والعودة إلى السوق تدفعها من جديد (تس ت9 يستعيد الموضع
+ * ويعمل الرجوع) — وبند 1 (تقويم الطلبات) له نفس العقد تماماً.
  */
 
 import { useEffect, useLayoutEffect, useRef } from 'react';
@@ -74,6 +86,14 @@ export function HistoryBridge() {
   // (وإلا خرجت رجعة وهمية المستخدم من التطبيق على التقويم الأول).
   const prevOrdersViewRef = useRef<'list' | 'calendar'>(state.ui.ordersView);
   const pushedOrdersViewRef = useRef(false);
+  // مغادرة التبويب والمدخلات العالقة (رجوع «المحفوظة»): هل مدخلات
+  // السلسلة/التقويم خارج التاريخ الآن والسلسلة ما تزال عميقة في
+  // المخزن؟ عند العودة بالتبويب تُدفع من جديد كلها.
+  const flowStrandedRef = useRef(false);
+  const calStrandedRef = useRef(false);
+  // عدد مدخلات السلسلة فوق الجذر الآن (التنظيف لا يطلق إلا إن وُجدت —
+  // فلا go على جذر بلا مدخلات لو تعمّقت السلسلة وهي غير مرئية).
+  const flowPushedRef = useRef(0);
 
   // ت6 — popstate: الورقة العليا أولًا، ثم قصة العرض، ثم الشاشة، ثم التقويم.
   useEffect(() => {
@@ -86,7 +106,22 @@ export function HistoryBridge() {
         pendingPushRef.current = null;
         if (queued === '__panel__') window.history.pushState({ simPanel: 1 }, '');
         else if (queued === '__flow__') window.history.pushState({ simFlow: 1 }, '');
-        else if (queued !== null && queued.startsWith('__listing__:')) {
+        else if (queued === '__calrestore__') window.history.pushState({ simOrdersView: 1 }, '');
+        else if (queued !== null && queued.startsWith('__flowclean__:')) {
+          // مغادرة التبويب حطّ: مدخلات السلسلة العالقة تُنظف الآن (go
+          // واحد يطلق صدًى واحدًا يُتجاهل) — التنظيف المؤجل حتى لا يسابق
+          // رجعة أثر الشاشات/الورقة في الطريق نفسه.
+          ignorePopRef.current += 1;
+          window.history.go(-Number(queued.slice('__flowclean__:'.length)));
+        } else if (queued !== null && queued.startsWith('__flowrestore__:')) {
+          const d = Number(queued.slice('__flowrestore__:'.length));
+          for (let i = 2; i <= d; i += 1) window.history.pushState({ simFlow: i }, '');
+        } else if (queued === '__calclean__') {
+          ignorePopRef.current += 1;
+          window.history.back();
+        } else if (queued !== null && queued.startsWith('__screen__:')) {
+          window.history.pushState({ simScreen: queued.slice('__screen__:'.length) }, '');
+        } else if (queued !== null && queued.startsWith('__listing__:')) {
           window.history.pushState({ simListing: queued.slice('__listing__:'.length) }, '');
         } else if (queued !== null) window.history.pushState({ simSheet: queued }, '');
         return;
@@ -273,7 +308,14 @@ export function HistoryBridge() {
         // التاريخ) يصير مدخل الشاشة: لا دفعة فوقه ولا رجعة فانتوم تحته.
         window.history.replaceState({ simScreen: fwd }, '');
       } else {
-        window.history.pushState({ simScreen: fwd }, '');
+        // ح39 للأوراق واللوحة والسلسلة نفسها هنا: دفع مدخل الشاشة فوق
+        // عبور مؤجل (رجعة إغلاق ما زالت في الطريق) يفسد التوازن — يؤجَّل
+        // حتى يحط الرجوع فيُدفع عندها.
+        if (ignorePopRef.current > 0) {
+          pendingPushRef.current = `__screen__:${fwd}`;
+        } else {
+          window.history.pushState({ simScreen: fwd }, '');
+        }
       }
       if (prevSheetRef.current !== null) replacedSheetRef.current = true;
       return;
@@ -296,16 +338,55 @@ export function HistoryBridge() {
   // (forward:false) يعود خطوة، وضغط تبويب «السوق» يصفر السلسلة
   // (forward:true مع انكماش) فتنظّف مدخلاتها دفعة واحدة — وترجيع
   // ui/back إلى داخل السوق يطأئ forward وحده بلا تغيير عمق فلا أثر.
+  //
+  // المدخلات العالقة (رجوع «المحفوظة»): مغادرة السوق بالتبويب من داخل
+  // السلسلة تنظف مدخلاتها (المخزن يحفظ العمق — ت9)، والعودة بالتبويب
+  // تدفعها من جديد كلها قبل أي تعميق (لا يمكن تعميق السلسلة وهي غير
+  // مرئية). التنظيف يؤجل إن كانت رجعة أثر آخر في الطريق (شاشة فوق
+  // السلسلة أو ورقة تُغلق بالتبويب نفسه) حتى يحط صداه — نفس درس ح39.
   useEffect(() => {
     const depth = state.market.nextFlow.views.length;
     const prev = prevFlowDepthRef.current;
     prevFlowDepthRef.current = depth;
+    // مغادرة/عودة بالتبويب: تصالح المدخلات مع ظهور السوق (العمق نفسه).
+    // المغادرة تُرصد من أي شاشة غير السوق (شاشة فوق السلسلة — تفاصيل
+    // إعلان — لا تغيّر «مرئية» فتفوت الانتقال): كل تنقل بنوع tab إلى
+    // غير السوق هو مغادرة تبويب، والعودة إليه بنوع tab هي الاستعادة.
+    const visible = state.ui.screen === 'market';
+    if (state.ui.navKind === 'tab' && !visible && depth > 1 && !flowStrandedRef.current && flowPushedRef.current > 0) {
+      // المغادرة: مدخلات المستويات (depth-1) فوق الجذر تُنظف معاً —
+      // فوراً إن لم يكن رجوع في الطريق، وإلا بعد صداه (درس ح39).
+      flowStrandedRef.current = true;
+      flowPushedRef.current = 0;
+      if (ignorePopRef.current > 0) {
+        pendingPushRef.current = `__flowclean__:${depth - 1}`;
+      } else {
+        ignorePopRef.current += 1;
+        window.history.go(-(depth - 1));
+      }
+      return;
+    }
+    if (state.ui.navKind === 'tab' && visible && depth > 1 && flowStrandedRef.current) {
+      // العودة: السلسلة كما تُركت (ت9) ومدخلاتها تعمل من جديد.
+      flowStrandedRef.current = false;
+      flowPushedRef.current = depth - 1;
+      if (ignorePopRef.current > 0) {
+        pendingPushRef.current = `__flowrestore__:${depth}`;
+      } else {
+        for (let i = 2; i <= depth; i += 1) window.history.pushState({ simFlow: i }, '');
+      }
+      return;
+    }
+    // والسلسلة معلقة (مغادرة بلا مدخلات): لا عمليات عمق — الاستعادة
+    // عند العودة تدفع الكل، فلا دفعة يتيمة فوق جذر بلا أختها تحته.
+    if (flowStrandedRef.current) return;
     if (prev === depth) return;
     if (depth > prev) {
       if (ignorePopRef.current > 0) {
         pendingPushRef.current = '__flow__';
       } else {
         window.history.pushState({ simFlow: depth }, '');
+        flowPushedRef.current += 1;
       }
       return;
     }
@@ -320,19 +401,47 @@ export function HistoryBridge() {
       if (steps > 0) {
         ignorePopRef.current += 1;
         window.history.go(-steps);
+        flowPushedRef.current = depth - 1;
       }
       return;
     }
     ignorePopRef.current += 1;
+    flowPushedRef.current = depth - 1;
     window.history.back();
-  }, [state.market.nextFlow.views.length, state.market.nextFlow.forward]);
+  }, [state.market.nextFlow.views.length, state.market.nextFlow.forward, state.ui.screen, state.ui.navKind]);
 
   // بند 1 — طريقة عرض الطلبات: التقويم يدفع، والقائمة تعود (نفس التوازن —
-  // إلا التقويم الأول الذي لم يُدفع له مدخل: لا رجعة فوق مكانه).
+  // إلا التقويم الأول الذي لم يُدفع له مدخل: لا رجعة فوق مكانه). ومغادرة
+  // التبويب والتقويم مفتوح تنظف مدخله (نمط المدخلات العالقة نفسه)،
+  // والعودة إلى الطلبات تدفعه من جديد — والعرض نفسه يبقى كما تُرك.
   useEffect(() => {
     const view = state.ui.ordersView;
     const prev = prevOrdersViewRef.current;
     prevOrdersViewRef.current = view;
+    // مغادرة/عودة بالتبويب: تصالح مدخل التقويم مع ظهور الطلبات — نفس
+    // نمط السلسلة (المغادرة من أي شاشة غير الطلبات بنوع tab).
+    const visible = state.ui.screen === 'orders';
+    if (state.ui.navKind === 'tab' && !visible && view === 'calendar' && pushedOrdersViewRef.current && !calStrandedRef.current) {
+      calStrandedRef.current = true;
+      pushedOrdersViewRef.current = false;
+      if (ignorePopRef.current > 0) {
+        pendingPushRef.current = '__calclean__';
+      } else {
+        ignorePopRef.current += 1;
+        window.history.back();
+      }
+      return;
+    }
+    if (state.ui.navKind === 'tab' && visible && view === 'calendar' && calStrandedRef.current) {
+      calStrandedRef.current = false;
+      pushedOrdersViewRef.current = true;
+      if (ignorePopRef.current > 0) {
+        pendingPushRef.current = '__calrestore__';
+      } else {
+        window.history.pushState({ simOrdersView: 1 }, '');
+      }
+      return;
+    }
     if (prev === view) return;
     if (view === 'calendar') {
       window.history.pushState({ simOrdersView: 1 }, '');
@@ -348,7 +457,7 @@ export function HistoryBridge() {
     pushedOrdersViewRef.current = false;
     ignorePopRef.current += 1;
     window.history.back();
-  }, [state.ui.ordersView]);
+  }, [state.ui.ordersView, state.ui.screen, state.ui.navKind]);
 
   return null;
 }

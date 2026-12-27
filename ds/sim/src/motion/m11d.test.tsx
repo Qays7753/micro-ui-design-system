@@ -231,3 +231,148 @@ describe('ت6 — بوابة standalone على حافة الرجوع', () => {
     a.unmount();
   });
 });
+
+describe('المدخلات العالقة — رجوع «المحفوظة» (أمر المنسق 27/12)', () => {
+  /* المغادرة بالتبويب من سلسلة السوق العميقة تترك مدخلات simFlow عالقة
+   * فوق الجذر (رصد الخامس: أول رجوع يُبتلع والثاني يخرج من التطبيق) —
+   * الآن: المغادرة تنظفها (go واحد)، والعودة إلى السوق تدفعها من جديد،
+   * ورجوع النظام من القسم المستعاد يرقّي خطوة. */
+  function StrandHarness() {
+    const dispatch = useSimDispatch();
+    const state = useSim();
+    return (
+      <>
+        <HistoryBridge />
+        <span data-testid="screen">{state.ui.screen}</span>
+        <span data-testid="depth">{state.market.nextFlow.views.length}</span>
+        <span data-testid="view">{state.market.nextFlow.views[state.market.nextFlow.views.length - 1]?.name ?? 'none'}</span>
+        <span data-testid="cal">{state.ui.ordersView}</span>
+        <button type="button" data-testid="flow-deep" onClick={() => dispatch({ type: 'market/nextFlow', views: [{ name: 'home' }, { name: 'section', categoryId: 'c1' }], forward: true })}>
+          deep
+        </button>
+        <button type="button" data-testid="tab-out" onClick={() => dispatch({ type: 'ui/navigate', screen: 'today', kind: 'tab' })}>
+          out
+        </button>
+        <button type="button" data-testid="market-tab" onClick={() => dispatch({ type: 'market/pressTab' })}>
+          market
+        </button>
+        <button type="button" data-testid="cal-off" onClick={() => dispatch({ type: 'ui/ordersView', view: 'list' })}>
+          list
+        </button>
+        <button type="button" data-testid="cal-on" onClick={() => dispatch({ type: 'ui/ordersView', view: 'calendar' })}>
+          cal
+        </button>
+        <button type="button" data-testid="orders-tab" onClick={() => dispatch({ type: 'ui/navigate', screen: 'orders', kind: 'tab' })}>
+          orders
+        </button>
+      </>
+    );
+  }
+
+  function renderStrand() {
+    return render(
+      <SimProvider>
+        <StrandHarness />
+      </SimProvider>,
+    );
+  }
+
+  it('مغادرة السوق بالتبويب من داخل القسم تنظف مدخلات السلسلة (go)', () => {
+    const go = vi.spyOn(window.history, 'go').mockImplementation(() => {});
+    const a = renderStrand();
+    act(() => {
+      a.getByTestId('market-tab').click();
+    });
+    act(() => {
+      a.getByTestId('flow-deep').click();
+    });
+    expect(window.history.state?.simFlow).toBe(2);
+    act(() => {
+      a.getByTestId('tab-out').click();
+    });
+    expect(go).toHaveBeenCalledWith(-1);
+    // صدى go يُستهلك — لا أثر آخر.
+    act(() => {
+      firePop();
+    });
+    expect(a.getByTestId('screen').textContent).toBe('today');
+    a.unmount();
+    go.mockRestore();
+  });
+
+  it('العودة إلى السوق بالتبويب تدفع مدخلات السلسلة من جديد ويعمل الرجوع منها', () => {
+    const go = vi.spyOn(window.history, 'go').mockImplementation(() => {});
+    const pushes: unknown[][] = [];
+    vi.spyOn(window.history, 'pushState').mockImplementation((st) => {
+      pushes.push([st]);
+      return undefined;
+    }) as unknown as typeof window.history.pushState;
+    const a = renderStrand();
+    act(() => {
+      a.getByTestId('market-tab').click();
+    });
+    act(() => {
+      a.getByTestId('flow-deep').click();
+    });
+    act(() => {
+      a.getByTestId('tab-out').click();
+    });
+    act(() => {
+      firePop();
+    });
+    // العودة بالتبويب إلى السوق: القسم كما تُرك (ت9) ومدخله يُدفع من جديد.
+    act(() => {
+      a.getByTestId('market-tab').click();
+    });
+    expect(a.getByTestId('view').textContent).toBe('section');
+    expect(pushes.some((args) => (args[0] as { simFlow?: number })?.simFlow === 2)).toBe(true);
+    // رجوع النظام من القسم المستعاد: ترقية خطوة إلى الرئيسية (بلا back).
+    const back = vi.spyOn(window.history, 'back').mockImplementation(() => {});
+    act(() => {
+      firePop();
+    });
+    expect(a.getByTestId('view').textContent).toBe('home');
+    expect(back).not.toHaveBeenCalled();
+    a.unmount();
+    go.mockRestore();
+  });
+
+  it('مغادرة الطلبات بالتبويب والتقويم مفتوح تنظف مدخله، والعودة تدفعه من جديد', () => {
+    const back = vi.spyOn(window.history, 'back').mockImplementation(() => {});
+    const a = renderStrand();
+    act(() => {
+      a.getByTestId('orders-tab').click();
+    });
+    act(() => {
+      a.getByTestId('cal-off').click();
+    });
+    act(() => {
+      a.getByTestId('cal-on').click();
+    });
+    expect(window.history.state?.simOrdersView).toBe(1);
+    act(() => {
+      a.getByTestId('tab-out').click();
+    });
+    expect(back).toHaveBeenCalledTimes(1);
+    act(() => {
+      firePop();
+    });
+    // العودة إلى الطلبات: التقويم كما تُرك ومدخله يعود.
+    const pushes: unknown[][] = [];
+    vi.spyOn(window.history, 'pushState').mockImplementation((st) => {
+      pushes.push([st]);
+      return undefined;
+    }) as unknown as typeof window.history.pushState;
+    act(() => {
+      a.getByTestId('orders-tab').click();
+    });
+    expect(a.getByTestId('cal').textContent).toBe('calendar');
+    expect(pushes.some((args) => (args[0] as { simOrdersView?: number })?.simOrdersView === 1)).toBe(true);
+    // رجوع النظام من التقويم المستعاد: يعود إلى القائمة (بلا back إضافي).
+    act(() => {
+      firePop();
+    });
+    expect(a.getByTestId('cal').textContent).toBe('list');
+    a.unmount();
+  });
+});
