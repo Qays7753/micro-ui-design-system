@@ -81,6 +81,7 @@ import { staggerRootAttrs, useStaggerOnce } from '../../motion/stagger';
 import { SIM_TODAY, orderStatusOf } from '../../data';
 import { dateDisplay, time12, weekdayAr } from '../../format';
 import { arabicCount } from '../../lib/arabicCount';
+import { ORDERS_NOUN } from '../../texts';
 import type { Order, OrderStatus } from '../../data/types';
 import { orderSearchText } from '../barSearch';
 import { nextDayIso } from '../../delivery/parts';
@@ -96,9 +97,6 @@ const STATUS: Record<OrderStatus, { tone: Tone; label: string } | null> = {
   completed: null,
   cancelled: { tone: 'neutral', label: 'ملغى' },
 };
-
-/** أ5 — صيغ العدد («لا طلبات»، «طلب واحد»، «طلبان»، «3 طلبات»، «11 طلباً»). */
-const ORDERS_NOUN = { one: 'طلب', two: 'طلبان', few: 'طلبات', many: 'طلبًا' } as const;
 
 /** ISO 'YYYY-MM-DD' → 'D/M/YYYY' (MonthGrid/PeriodSwitcher's date words). */
 function isoToDmy(iso: string): string {
