@@ -84,6 +84,10 @@ export declare const tokens: {
         readonly "color-art-signal-halo": "#E38C6E";
         readonly "color-art-sky": "#E6EEF0";
         readonly "color-photo-crop-scrim": "rgb(14 62 70 / 78%)";
+        readonly "contact-whatsapp": "#25D366";
+        readonly "contact-whatsapp-pressed": "#1EB457";
+        readonly "scrim-gallery": "rgb(16 23 25 / 56%)";
+        readonly "gallery-dot-idle": "rgb(255 255 255 / 55%)";
     };
     readonly role: {
         readonly "focus-ring": "brand-text";

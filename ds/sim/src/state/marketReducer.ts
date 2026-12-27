@@ -171,6 +171,9 @@ export function marketReducer(state: SimState, action: MarketAction): SimState {
         return {
           ...withMarket(state, {
             filters: clearedFilters(state.market.filters),
+            /* السلسلة في المخزن: تُصفّر إلى الرئيسية (والحاوية تركبها
+             * من جديد بمفتاح العدّاد فتبدأ من الأعلى — ر-17). */
+            nextFlow: { views: [{ name: 'home' }], forward: true },
             nextHomePress: state.market.nextHomePress + 1,
           }),
           ui: {
@@ -460,6 +463,14 @@ export function marketReducer(state: SimState, action: MarketAction): SimState {
       // M-15: فتح السؤال — يُسجَّل فوراً (مرة لكل إعلان في اليوم).
       const asked = state.market.reachedAsked.includes(action.id) ? state.market.reachedAsked : [...state.market.reachedAsked, action.id];
       return withMarket(state, { reachedAsked: asked, reachedFor: action.id });
+    }
+    case 'market/nextFlow': {
+      /* جولة السوق 2.0: السلسلة في المخزن لا في الحاوية — فتح تفاصيل
+       * الإعلان شاشة ui حقيقية يفكك الحاوية فيضيع الرجوع إلى القسم
+       * نفسه بموضعه (رصد المنسق: التمرير 200 صار 0)، فالحاوية تكتب
+       * سلسلتها هنا وتقرأها عند عودتها (ت9 يعيد موضع كل شاشة
+       * بمفتاحها كما كانت). */
+      return withMarket(state, { nextFlow: { views: action.views, forward: action.forward } });
     }
     case 'market/contact': {
       const contactedToday = state.market.contactedToday.includes(action.id) ? state.market.contactedToday : [...state.market.contactedToday, action.id];

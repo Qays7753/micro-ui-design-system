@@ -2031,3 +2031,9 @@ button.lab-pending:disabled {
   font-size: var(--mds-type-label-size);
   color: var(--mds-color-text-primary);
 }
+
+/* 13-market kit (الجزء 2): صف العدّاد تحت بطاقات الشرائح — S12 حرفياً
+   (.qt margin-top 8 داخل بطاقة .pc). */
+.lab-market-kit-qt {
+  margin-top: 8px;
+}

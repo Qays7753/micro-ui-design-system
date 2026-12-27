@@ -201,8 +201,11 @@ export function initialMarket(): MarketState {
     contactedAt: {},
     reachedAsked: [],
     reachedFor: null,
-    // السوق 2.0 (خلف MARKET_NEXT_READY): عدّاد ضغطات تبويب «السوق»
-    // أثناء الجولة — 0 حتى أول ضغطة (توقظ الجولة إلى رئيسيتها).
+    /* جولة السوق 2.0 (الرئيسية أصل السلسلة، ودخولها أمامي — ت9):
+     * السلسلة في المخزن لا في الحاوية (رجوع تفاصيل الإعلان). */
+    nextFlow: { views: [{ name: 'home' }], forward: true },
+    /* السوق 2.0 (خلف MARKET_NEXT_READY): عدّاد ضغطات تبويب «السوق»
+     * أثناء الجولة — 0 حتى أول ضغطة (مفتاح تركيب الحاوية). */
     nextHomePress: 0,
   };
 }
