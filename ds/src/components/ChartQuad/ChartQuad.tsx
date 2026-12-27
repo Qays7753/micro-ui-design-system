@@ -2,13 +2,23 @@
  * ChartQuad.tsx — أربعة أرقام حول رقم رئيسي في مربع.
  *
  * - كل لون عمود يخرج من الوسط: اليمين يمتد يميناً، واليسار يساراً.
- *   طوله بنسبة رقمه إلى أكبر الأربعة. الأكبر يصل إلى الطرف.
- * - النص لا يتغير لونه ولا مكانه. حيث يصله اللون يلتف حوله: طبقة خلف
- *   النص بلون المربع، على شكل الكلمة (`mds-chart-quad-halo`).
+ *   طوله بنسبة رقمه إلى أكبر الأربعة، و«يقف قبل النص» دائماً: لا يمر
+ *   تحت الكلام أبداً.
+ * - عيب المالك (المنسق 27/12، أرقام مشروعك): هالة بيضاء (text-shadow
+ *   في ChartQuad.css) حول النص والأرقام فوق الخلايا الملونة («عليك
+ *   1,472.000» و«قادمة 17»). أُلغيت الطبقة المكررة التي ترسم النص
+ *   بلون الورق وهالته، وصار العمود يقف عند حد النص فلا يجد النصُّ
+ *   تحته لوناً قط — تباينه على الأرضية المحايدة وحدها (نص داكن على
+ *   ‎#EEF1F3 ≈ 12:1 ≥ 4.5 كما طلب المالك).
+ * - النص لا يتغير لونه ولا مكانه. حيث لا يتسع الرقم حصته تُقاس
+ *   الحصة بعد الرسم فتتسع على حساب العمود (العمود يقصر)؛ وإن لم يبق
+ *   للعمود أثر مرئي (أقل عمود) أو لم يتسع رقم المربع ولو بأصغر خط
+ *   — صار المربع كله قائمة بلا أعمدة (نمط «الخط الكبير» نفسه): مبلغ
+ *   السبع خانات (1,472,000.000) لا يُقصّ ولا يتداخل على أي عرض.
  * - الصفر والناقص والسالب بلا عمود. ومخفية: الأربعة بطول واحد.
- * - بخط كبير جداً: قائمة بلا أعمدة.
+ * - بخط كبير جداً: قائمة بلا أعمدة (قاعدة الحاوية كما كانت).
  */
-import { useId, useRef } from 'react';
+import { useId, useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { ChartFigure, HIDDEN_LABEL, MISSING_LABEL, names, useOnScreen } from '../../lib/chart-kit/index';
 import type { ChartQuadProps } from './ChartQuad.types';
@@ -18,6 +28,8 @@ import './ChartQuad.css';
 const LEAST = 0.1;
 /** كل الأعمدة حين تُخفى المبالغ. يقف قبل النص. */
 const HIDDEN_SIZE = 0.34;
+/** أرضية خط رقم المربع — تحتها تصير القائمة. */
+const CENTER_MIN_FS = 11;
 
 /** من 0 (بلا عمود) إلى 1 (حتى الطرف). */
 function barSize(value: number | null, largest: number): number {
@@ -28,6 +40,15 @@ function barSize(value: number | null, largest: number): number {
 /** درجة حجم الخط: 1 العادي، ثم أصغر كلما كبر الرقم. */
 function step(value: number, limits: readonly [number, number, number]): number {
   return 1 + limits.filter((limit) => value >= limit).length;
+}
+
+/**
+ * قرار القائمة (نقي وقابل للاختبار): لا يبقى للعمود أثر مرئي في
+ * خلية (أقل عمود = عُشر عرضها) حين تتسع حصة النص لرقمها.
+ */
+export function quadTextCramped(cellW: number, zoneW: number, gap: number): boolean {
+  if (cellW <= 0 || zoneW <= 0) return false;
+  return cellW - zoneW - gap < LEAST * cellW;
 }
 
 type BarStyle = CSSProperties & Record<'--mds-chart-quad-size' | '--mds-chart-quad-color', string>;
@@ -52,6 +73,67 @@ export function ChartQuad({
   const centerStep = hidden ? 1 : step(Math.abs(center.value ?? 0), [10_000, 100_000, 1_000_000]);
   const words = { hidden, hiddenLabel, missingLabel };
 
+  /* أرقام مشروعك (أمر المنسق 27/12): القائمة حين لا يتسع الرقم —
+   * بيانات جديدة تعيد القياس من الشبكة (قد تعود القائمة شبكة). */
+  const [list, setList] = useState(false);
+  const listKey = items.map((i) => `${i.id}:${i.text ?? ''}:${i.value ?? ''}`).join('|');
+  const firstListKey = useRef(true);
+  useLayoutEffect(() => {
+    if (firstListKey.current) {
+      firstListKey.current = false;
+    } else {
+      setList(false);
+    }
+  }, [listKey]);
+  const listRef2 = useRef(list);
+  listRef2.current = list;
+  useLayoutEffect(() => {
+    const ul = listRef.current;
+    if (!ul) return undefined;
+    const measure = () => {
+      if (listRef2.current) return;
+      let cramped = false;
+      ul.querySelectorAll<HTMLElement>('.mds-chart-quad-cell').forEach((li) => {
+        const zone = li.querySelector<HTMLElement>('.mds-chart-quad-text');
+        if (!zone) return;
+        const spill = zone.scrollWidth - zone.clientWidth;
+        if (spill > 0.5) {
+          /* الرقم أعرض من حصته: الحصة تتسع على حساب العمود (العمود
+           * يقف قبل النص — لا يمر تحته) */
+          li.style.setProperty('--mds-chart-quad-text-inline', `${zone.scrollWidth}px`);
+        } else {
+          li.style.removeProperty('--mds-chart-quad-text-inline');
+        }
+        const cellW = li.clientWidth;
+        const zoneW = spill > 0.5 ? zone.scrollWidth : zone.clientWidth;
+        if (quadTextCramped(cellW, zoneW, 4)) cramped = true;
+      });
+      const centerNum = ul.querySelector<HTMLElement>('.mds-chart-quad-center-number');
+      if (centerNum) {
+        const over = centerNum.scrollWidth - centerNum.clientWidth;
+        if (over > 0.5) {
+          const fs = parseFloat(getComputedStyle(centerNum).fontSize);
+          const fit = fs * (centerNum.clientWidth / centerNum.scrollWidth);
+          if (fit < CENTER_MIN_FS) {
+            cramped = true; // المربع لا يتسع ولو بأصغر خط — القائمة
+          } else {
+            centerNum.style.fontSize = `${fit}px`;
+          }
+        } else {
+          centerNum.style.fontSize = '';
+        }
+      }
+      if (cramped) setList(true);
+    };
+    measure();
+    if (typeof ResizeObserver === 'function') {
+      const ro = new ResizeObserver(measure);
+      ro.observe(ul);
+      return () => ro.disconnect();
+    }
+    return undefined;
+  });
+
   return (
     <section
       {...rest}
@@ -62,7 +144,11 @@ export function ChartQuad({
       <h2 id={titleId} className="mds-chart-kit-title">
         {title}
       </h2>
-      <ul ref={listRef} role="list" className={`mds-chart-quad-grid mds-chart-quad-grid--step-${numberStep}`}>
+      <ul
+        ref={listRef}
+        role="list"
+        className={`mds-chart-quad-grid mds-chart-quad-grid--step-${numberStep}${list ? ' mds-chart-quad-grid--list' : ''}`}
+      >
         <li className={`mds-chart-quad-center mds-chart-quad-center--step-${centerStep}`}>
           <span className="mds-chart-quad-center-label">{center.label}</span>
           <span className="mds-chart-kit-number mds-chart-quad-center-number">
@@ -75,27 +161,19 @@ export function ChartQuad({
             '--mds-chart-quad-size': size.toFixed(3),
             '--mds-chart-quad-color': item.color,
           };
-          const text = (
-            <>
-              <span className="mds-chart-quad-name">{item.name}</span>
-              <span className="mds-chart-kit-number mds-chart-quad-number">
-                <ChartFigure text={item.text} unit={item.unit} missing={item.value === null} {...words} />
-              </span>
-            </>
-          );
           return (
             <li key={item.id} className={`mds-chart-quad-cell mds-chart-quad-cell--${index + 1}`} style={bar}>
               {size > 0 ? (
-                <>
-                  <span className="mds-chart-quad-bar" aria-hidden="true" />
-                  <span className="mds-chart-quad-text mds-chart-quad-halo" aria-hidden="true">
-                    {text}
-                  </span>
-                </>
+                <span className="mds-chart-quad-bar" aria-hidden="true" />
               ) : (
                 <span className="mds-chart-quad-bar mds-chart-quad-bar--none" aria-hidden="true" />
               )}
-              <span className="mds-chart-quad-text">{text}</span>
+              <span className="mds-chart-quad-text">
+                <span className="mds-chart-quad-name">{item.name}</span>
+                <span className="mds-chart-kit-number mds-chart-quad-number">
+                  <ChartFigure text={item.text} unit={item.unit} missing={item.value === null} {...words} />
+                </span>
+              </span>
             </li>
           );
         })}
