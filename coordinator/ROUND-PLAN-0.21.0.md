@@ -246,3 +246,47 @@ Chromium ‏360 و390، والمفاتيح مفتوحة:
 1. لكل فرع من الـ33: قارن محتواه بـmain ملفاً بملف. الناقص يُعرض على المالك.
 2. الحذف بعد قائمة مكتوبة يوافق عليها المالك. الوسوم archive تُفحص أيضاً.
 3. يبقى: main، وgh-pages (المحاكي المنشور)، وفرع المنسق حتى تنتقل ملفاته إلى main.
+
+### جرد 27/12 قبل التنظيف (مقارنة السجل الكامل، لا حذف حصل)
+كل فرع أو وسم فيه commits ليست في main، وعدد ملفاته التي لم يعرفها سجل main (بلا dist وreports):
+- TAG_archive_design-system-c-wip-2026-12-11 commits:1 new-files:0
+- TAG_archive_feature-google-only-access-gateway-2026-11-18-2026-12-11 commits:3 new-files:2
+- TAG_archive_feature-integration-readiness-2026-11-21-2026-12-11 commits:1 new-files:1
+- TAG_archive_review-component-readiness-20261117-2026-12-11 commits:3 new-files:1
+- ccr-1bbe1186-fys05f commits:116 new-files:74
+- gh-pages commits:87 new-files:34
+- rescue_agent-1-archive-20261224-s4sandbox commits:1 new-files:0
+- rescue_agent-1-archive-sandbox-snapshot commits:5 new-files:55
+- rescue_agent-1-save-20261225-201946 commits:26 new-files:10
+- rescue_agent-1-save-20261226-233658 commits:16 new-files:4
+- rescue_agent-1-save-20261227-0819 commits:6 new-files:2
+- rescue_agent-1-save-20261227-1012 commits:1 new-files:0
+- rescue_agent-1-save-20261227-1130 commits:3 new-files:2
+- rescue_agent-2-save-20261225-1830 commits:9 new-files:8
+- rescue_agent-2-save-20261226-0930 commits:6 new-files:1
+- rescue_agent-2-save-20261226-1330 commits:10 new-files:2
+- rescue_agent-2-save-20261226-1500 commits:12 new-files:6
+- rescue_agent-2-save-20261226-1704 commits:6 new-files:7
+- rescue_agent-2-save-20261226-1830 commits:6 new-files:5
+- rescue_agent-2-save-20261226-1908 commits:8 new-files:6
+- rescue_agent-2-save-20261226-2100 commits:7 new-files:3
+- rescue_agent-2-save-20261227-0949 commits:7 new-files:0
+- rescue_agent-2-save-20261227-1407 commits:1 new-files:0
+- rescue_agent-3-save-20261226-1427 commits:8 new-files:0
+- rescue_agent-3-save-20261226-1912 commits:7 new-files:19
+- rescue_agent-3-save-20261226-2153 commits:8 new-files:0
+- rescue_agent-3-save-20261227-0930 commits:3 new-files:1
+- rescue_agent-3-save-20261227-102446 commits:14 new-files:0
+- rescue_agent-3-save-20261227-140538 commits:1 new-files:0
+- rescue_agent-3-zman-save-20261225-1922 commits:5 new-files:4
+- rescue_agent-4-save-20261226-1100 commits:13 new-files:8
+- rescue_agent-4-save-20261226-1615 commits:6 new-files:1
+- rescue_agent-4-save-20261226-1655 commits:8 new-files:5
+- rescue_agent-4-save-20261227-0704 commits:11 new-files:39
+- rescue_agent-4-save-20261227-0818 commits:10 new-files:1
+- rescue_agent-4-save-20261227-140740 commits:2 new-files:4
+- rescue_agent-5 commits:1 new-files:10
+- rescue_agent-5-save-20261226-1918 commits:9 new-files:5
+- rescue_agent-5-save-20261227-0947 commits:13 new-files:3
+- rescue_agent-5-save-20261227-1411 commits:1 new-files:0
+قاعدة المالك: لا تُفقد أي معلومة، ولا حذف قبل وقوف الخمسة وموافقته على القائمة. قبل أي حذف: وسم واحد archive يضم رؤوس كل الأفرع والوسوم، ويُتحقق بنسخة جديدة أن كل commit موجود فيها. نسخ git المحلية قد تكون مبتورة (shallow)، فالمقارنة بنسخة كاملة وحدها.
