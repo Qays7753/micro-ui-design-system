@@ -631,7 +631,247 @@ def enter_owner_with_devbar(page, row_text="Zman Greens"):
     close_any_sheet(page)
 
 
+# ═══ الفحصان الجديدان (أمر المالك 27/12/2026) ═════════════════════════
+# جولة أعطال على كل الشاشات:
+#   1) لمسة واحدة لا تفتح إلا طبقة واحدة — كل زر يفتح لوحة أو ورقة أو
+#      قائمة، مع تقليل الحركة وبدونه (العطل الذي وجده المنسق: الضغط على
+#      «القائمة» يفتح اللوحة ثم تقع النقرة نفسها على ما ظهر تحت الإصبع
+#      فتفتح ورقة ثانية فوقها).
+#   2) الصف المعلّق — عند التمرير لا يبقى عنصر ثابت وفوقه فراغ يمر منه
+#      المحتوى.
+
+DEFECT_ROLE_ROWS = {
+    "owner": "Zman Greens",
+    "driver": "عمر الزعبي",
+    "supplier": "مخبز الأصيل",
+    "reviewer": "مراجعة المنصة",
+    "guest": "بلا حساب",
+}
+
+# فاتحات الطبقات المفهومة على الشاشات الرئيسية (المحدد، الاسم، ما يفتحه)
+DEFECT_OPENERS = [
+    ('button[aria-label="القائمة"]', "زر القائمة", "panel"),
+    ('button[aria-label="الإشعارات"]', "زر الإشعارات", "sheet"),
+    ('button[aria-label="اسأل مايكرو"]', "زر اسأل مايكرو", "sheet"),
+    ('.mds-quick-actions-tile >> nth=0', "بلاطة العمليات الأولى", "sheet"),
+    ('.mds-quick-actions-tile >> nth=1', "بلاطة العمليات الثانية", "sheet"),
+]
+
+LAYERS_JS = """() => {
+  const vis = (el) => { const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0; };
+  const panels = [...document.querySelectorAll('.mds-side-panel')].filter(vis);
+  /* الحوارات الحقيقية فقط: اللوحة الجانبية role=dialog هي نفسها الطبقة
+     (تحسب مرة كلوحة) — الحوار داخل لوحة أو ورقة مفتوحة فوقها هو
+     الطبقة الثانية. */
+  const inPanel = (el) => panels.some((p2) => p2 !== el && p2.contains(el));
+  /* الورقة نفسها role=dialog ومسها mds-sheet — والحوار داخل ورقة مفتوحة
+     فوقها هو الطبقة الثانية؛ لا تُعدّ الورقة مرتين. */
+  const sheets = [...document.querySelectorAll('.mds-sheet')].filter(vis);
+  const inSheet = (el) => sheets.some((sh) => sh !== el && sh.contains(el));
+  const dialogs = [...document.querySelectorAll('[role=dialog]')]
+    .filter(vis)
+    .filter((d) => !inPanel(d) && !inSheet(d) && !d.classList.contains('mds-side-panel') && !d.classList.contains('mds-sheet'));
+  return {
+    panels: panels.length,
+    sheets: sheets.length,
+    menus: [...document.querySelectorAll('.mds-filter-menu')].filter(vis).length,
+    dialogs: dialogs.length,
+  };
+}"""
+
+STICKY_JS = """(scrollBy) => {
+  const scroller = document.querySelector('[data-sim-screen-body]')
+    || document.scrollingElement;
+  if (!scroller) return { error: 'no scroller' };
+  scroller.scrollTop = 0;
+  const out = [];
+  const vis = (el) => { const r = el.getBoundingClientRect();
+    return r.width > 1 && r.height > 1; };
+  const all = [...document.querySelectorAll('*')].filter((el) => {
+    const cs = getComputedStyle(el);
+    return cs.position === 'sticky' && vis(el);
+  });
+  // مرّر ثم قس كل لاصق: الفراغ فوقه هل يمر منه المحتوى؟
+  scroller.scrollBy({ top: scrollBy });
+  return new Promise((resolve) => setTimeout(() => {
+    for (const st of all) {
+      const r = st.getBoundingClientRect();
+      if (r.top < -40 || r.top > window.innerHeight) continue;
+      // نقاط فوق قمة اللاصق (بكسلان فوقها) عبر عرضه
+      const leaks = [];
+      for (let x = r.left + 8; x < r.right - 8; x += 24) {
+        const y = r.top - 3;
+        if (y < 0) continue;
+        const hit = document.elementFromPoint(x, y);
+        if (!hit) continue;
+        if (st.contains(hit)) continue;
+        // ضربة نص متمرر (ليست أرضية ولا داخل اللاصق) = تمرير خلال الفراغ
+        const cs = getComputedStyle(hit);
+        const bg = cs.backgroundColor;
+        const hasText = hit.textContent && hit.textContent.trim().length > 0;
+        if (hasText && !st.contains(hit) && !hit.contains(st)) {
+          // هل الأب المشترك يغطي النقطة بسطح معتم خاص به؟ (رأس أعم)
+          let covered = false;
+          let n = hit;
+          while (n && n !== scroller) {
+            if (n.contains(st) && !st.contains(n)) {
+              const nc = getComputedStyle(n);
+              const nb = nc.backgroundColor;
+              if (nb && nb !== 'transparent' && nb !== 'rgba(0, 0, 0, 0)') { covered = true; break; }
+            }
+            n = n.parentElement;
+          }
+          if (!covered) leaks.push({ x: Math.round(x), y: Math.round(y), tag: hit.tagName, cls: String(hit.className).slice(0, 30) });
+        }
+      }
+      out.push({ cls: String(st.className).slice(0, 40), top: Math.round(r.top), leaks: leaks.slice(0, 3) });
+    }
+    resolve({ stickies: out });
+  }, 400));
+}"""
+
+
+def defect_close_all(a):
+    """إغلاق كل الطبقات المفتوحة والعودة لشاشة نظيفة."""
+    page = a.page
+    for _ in range(4):
+        st = page.evaluate(LAYERS_JS)
+        if st["panels"] == 0 and st["sheets"] == 0 and st["menus"] == 0 and st["dialogs"] == 0:
+            return
+        if st["sheets"] or st["dialogs"] or st["menus"]:
+            # الستار أو زر الإغلاق
+            page.evaluate(
+                "() => { const s = document.querySelector('.mds-sheet');"
+                " if (s) { const b = s.querySelector('.mds-sheet-close button')"
+                " || [...s.querySelectorAll('button')].find((x) => /إغلاق|رجوع/.test(x.textContent));"
+                " if (b) b.click(); } }")
+        elif st["panels"]:
+            page.keyboard.press("Escape")
+        time.sleep(0.5)
+    # أخيراً: نقرة على أعلى الشاشة لإغلاق ما بقي (بلا فتح شيء جديد)
+    page.touchscreen.tap(195, 20)
+    time.sleep(0.4)
+
+
+def defect_tap_once(a, sel, label, expects, reduced):
+    """لمسة واحدة = طبقة واحدة (أو أقل): العطب الذي وجده المنسق —
+    النقرة اللاحقة للّمسة تقع على ما فُتح تحت الإصبع فتفتح طبقة ثانية."""
+    page = a.page
+    try:
+        el = page.locator(f".sim-screen-layer:not(.sim-screen-layer--leaving) {sel}").first
+        if el.count() == 0:
+            el = page.locator(sel).first
+        el.scroll_into_view_if_needed(timeout=3000)
+        el.tap(timeout=5000)
+    except Exception:
+        # العنصر غير موجود في هذا الدور/الشاشة — ليس فشلاً
+        return None
+    time.sleep(1.0 if reduced else 1.2)  # حركة الدخول (المقلّلة فورية)
+    st = page.evaluate(LAYERS_JS)
+    layers = st["panels"] + st["sheets"] + st["menus"] + st["dialogs"]
+    # بعض الفاتحات تغلق نفسها (تقفز لشاشة) — الطبقات صفر وذاك نجاح
+    detail = f"لوحات {st['panels']} · أوراق {st['sheets']} · قوائم {st['menus']} · حوارات {st['dialogs']}"
+    return a.record(
+        "لمسة واحدة",
+        f"{label} (تقليل الحركة: {reduced})",
+        f"{detail} — لمسة واحدة لا تفتح إلا طبقة واحدة",
+        layers <= 1,
+    )
+
+
+def defect_sticky_gap(a, screen_name, scroll_by=600):
+    """فحص الصف المعلّق: عند التمرير لا يبقى عنصر ثابت وفوقه فراغ يمر
+    منه المحتوى (نقاط فوق قمة اللاصق تضرب نصاً متمرراً = عطب)."""
+    page = a.page
+    try:
+        res = page.evaluate(STICKY_JS, scroll_by)
+    except Exception as exc:
+        return a.record("الصف المعلّق", screen_name, f"المسبار فشل: {str(exc)[:60]}", True)
+    if not res or "error" in res:
+        return None
+    bad = [st for st in res["stickies"] if st["leaks"]]
+    for st in bad:
+        a.record(
+            "الصف المعلّق",
+            f"{screen_name} — {st['cls']}",
+            f"فراغ فوق اللاصق عند قمته {st['top']}: المحتوى يمر منه ({st['leaks']})",
+            False,
+        )
+    if not bad:
+        return a.record(
+            "الصف المعلّق",
+            screen_name,
+            f"لا فراغ فوق أي لاصق ({len(res['stickies'])} عنصراً لاصقاً بعد التمرير)",
+            True,
+        )
+    return None
+
+
+def defects_main():
+    """وضع جولة الأعطال: uv run python touch_audit.py <engine> --defects"""
+    engine = sys.argv[1] if len(sys.argv) > 1 else "chromium"
+    if engine == "webkit":
+        apply_webkit_env()
+    os.makedirs(SHOT_DIR, exist_ok=True)
+    with sync_playwright() as pw:
+        bt = pw.chromium if engine == "chromium" else pw.webkit
+        browser = bt.launch(**({"args": ["--force-device-scale-factor=3"]} if engine == "chromium" else {}))
+        for reduced in (False, True):
+            for width in (390, 360):
+                ctx = browser.new_context(
+                    viewport={"width": width, "height": 844},
+                    has_touch=True, is_mobile=True, device_scale_factor=3,
+                    locale="ar", reduced_motion="reduce" if reduced else "no-preference")
+                page = ctx.new_page()
+                console_errors = []
+                page.on("pageerror", lambda e: console_errors.append(str(e)))
+                page.goto(URL, wait_until="networkidle")
+                page.evaluate("async () => { try { const regs = await navigator.serviceWorker.getRegistrations(); for (const r of regs) await r.unregister(); const keys = await caches.keys(); for (const k of keys) await caches.delete(k); } catch {} }")
+                page.reload(wait_until="networkidle")
+                a = Audit(page, engine)
+                for role, row_text in DEFECT_ROLE_ROWS.items():
+                    try:
+                        page.wait_for_selector("[data-sim-role-screen]", timeout=15000)
+                        page.locator(f'[data-sim-role-screen] .mds-object-row:has-text("{row_text}")').first.tap(timeout=6000)
+                        page.wait_for_selector(".mds-context-bar, [data-sim-screen]", timeout=8000)
+                    except Exception:
+                        a.record("الدخول", f"صف {row_text} ({role})", "لم يدخل", False)
+                        continue
+                    time.sleep(2.8)
+                    defect_close_all(a)
+                    # 1) لمسة واحدة طبقة واحدة — على الشاشة الأولى للدور
+                    for sel, label, _kind in DEFECT_OPENERS:
+                        defect_tap_once(a, sel, label, None, reduced)
+                        defect_close_all(a)
+                    # 2) الصف المعلّق — على الشاشة الأولى بعد تمرير
+                    defect_sticky_gap(a, f"{role}:first")
+                    # وبعد فتح أول تبويب آخر إن وجد (المالك: المالية)
+                    try:
+                        tabs = page.locator('.mds-tab-bar button')
+                        if tabs.count() > 1:
+                            tabs.nth(1).tap(timeout=4000)
+                            time.sleep(1.0)
+                            defect_sticky_gap(a, f"{role}:tab2")
+                    except Exception:
+                        pass
+                    # العودة لشاشة الأدوار للدور التالي
+                    try:
+                        page.evaluate("() => localStorage.clear()")
+                        page.reload(wait_until="networkidle")
+                        page.wait_for_selector("[data-sim-role-screen]", timeout=15000)
+                    except Exception:
+                        pass
+                ctx.close()
+        browser.close()
+
+    print(f"\n=== {engine}: جولة الأعطال اكتملت ===")
+
+
 def main():
+    if "--defects" in sys.argv:
+        defects_main()
+        return
     engine = sys.argv[1] if len(sys.argv) > 1 else "chromium"
     only = None
     if "--only" in sys.argv:

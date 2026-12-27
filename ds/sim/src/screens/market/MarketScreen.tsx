@@ -235,8 +235,16 @@ export function MarketScreen() {
    * في ملفاتها الجديدة (MarketNext*.tsx) والمفتاح مطفأ على main فلا
    * مدخل يصل إليها ولا يتغير شيء يراه المستخدم (يفتحه المنسق وحده
    * بعد فحص الصور). */
+  /* عيب المالك في SIM-PENDING («داخل القسم، ضغط تبويب «السوق» لا يعيد
+   * إلى رئيسية السوق الجديدة»): سلسلة الجولة محلية فالتبويب خارجها —
+   * فالعدّاد (يذيده المخفّض عند ضغط التبويب والشاشة 'market' نفسها)
+   * صار مفتاح تركيب الجولة: كل ضغطة تركبها من جديد فتبدأ رئيسيتها،
+   * والفلاتر صفّرها المخفّض قبل الوصول (قرار 21)، والتمرير من الأعلى
+   * (ر-17 كما التبويب النشط — تركيب جديد يبدأ forward). بلا العدّاد
+   * يبقى السلوك القائم: تركيب واحد لكل إقامة في الشاشة. */
+  const nextHomePress = useSim().market.nextHomePress;
   if (MARKET_NEXT_READY) {
-    return <MarketNextFlow />;
+    return <MarketNextFlow key={nextHomePress} />;
   }
   return (
     <div className="sim-screen" data-sim-screen-body="market">

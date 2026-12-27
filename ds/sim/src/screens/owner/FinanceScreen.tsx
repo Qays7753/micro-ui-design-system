@@ -42,13 +42,13 @@ import { PAYMENTS_REVIEW_READY, MONEY_NEXT_READY } from '../../state/featureFlag
 import { WeekBalanceCard } from './WeekBalanceCard';
 import { staggerRootAttrs, useStaggerOnce } from '../../motion/stagger';
 import {
-  ContextBarShell,
   QuickActionsDrawer,
   WeekBars,
   moneyText, dinarText,
   whenLine,
   projectView,
 } from '../parts';
+import { SearchNextHost } from '../search/SearchNext';
 import { FINANCE_HERO } from '../../texts';
 import { DEBT_KIND_WORDS, FUNDS, MOVEMENT_OP_WORDS, SIM_TODAY, WEEK_START, debtAgeWord, endOfDayBalances, fundBalance, totalBalance, debtsSummary } from '../../data';
 import type { Debt } from '../../data/types';
@@ -217,11 +217,10 @@ export function FinanceScreen() {
   ]);
 
   return (
-    <div className="sim-screen" data-sim-screen-body="finance">
-      {/* MAIN-SCREENS 1.2/2.1 (ج-محاكاة 1): الشريط الرئيسي ولا PageHeader —
-          اسم الشاشة في مربع الشريط (القرار 39) وهو h1 الوحيد. م5: البطل
-          داخل جسم الشاشة بهوامشه كما في المختبر. */}
-      <ContextBarShell variant="main" />
+    /* الجزء 2 (البحث الجديد — أمر المالك 27/12): المضيف يرسم الشكل
+       القائم نفسه خلف SEARCH_NEXT_READY=false، وPageSearch عند فتحه —
+       الشريط الرئيسي انتقل إلى المضيف (سطر الربط هذا وحده). */
+    <SearchNextHost screen="finance">
       <div className="sim-screen__body" {...staggerRootAttrs(stagger)}>
       <HeroSurface
         data-section-kind="now"
@@ -547,6 +546,6 @@ export function FinanceScreen() {
       </Section>
 
       </div>
-    </div>
+    </SearchNextHost>
   );
 }
